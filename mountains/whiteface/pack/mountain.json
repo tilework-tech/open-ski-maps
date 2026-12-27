@@ -1,75 +1,250 @@
 {
-  "id": "whiteface",
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "whiteface-new-york",
+  "slug": "whiteface",
   "name": "Whiteface Mountain",
+  "region": "Ice Coast",
   "state": "New York",
-  "abbr": "NY",
-  "latitude": 44.366,
-  "longitude": -73.903,
-  "eastScale": 79712,
-  "southScale": 111121,
-  "radius": 6000,
-  "project": "2014_New_York_Clinton_Essex_Lake_Champlain_QL2_LiDAR",
-  "epsg": 26918,
-  "corridors": {
-    "7221550": "Esther Trail",
-    "7221551": "Marble Mountain Trail",
-    "7221552": "Wilmington Trail",
-    "7801923": "Connery Pond Trail",
-    "7801924": "Whiteface Landing Trail"
+  "country": "US",
+  "center": [
+    44.366,
+    -73.903
+  ],
+  "bounds": [
+    -73.97827097551185,
+    44.3120048055723,
+    -73.82772902448816,
+    44.4199951944277
+  ],
+  "timezone": "America/New_York",
+  "projection": {
+    "origin": [
+      44.366,
+      -73.903
+    ],
+    "metersPerDegree": [
+      111121,
+      79712
+    ]
   },
-  "markers": [],
-  "accessLabels": {},
-  "featuredWays": [],
-  "vectors": {
-    "osm": "https://download.geofabrik.de/north-america/us/new-york/new-york-261226.osm.pbf",
-    "hydro": "https://hydro.nationalmap.gov/arcgis/rest/services/3DHP_all/MapServer/50/query",
-    "extent": [
-      -73.993,
-      44.296,
-      -73.813,
-      44.436
-    ],
-    "winterSports": 428125408,
-    "hiking": [
-      7221550,
-      7221551,
-      7221552,
-      7801923,
-      7801924
-    ],
-    "gladeAreas": [],
-    "gladeWays": [
-      1595010539,
-      1595123031
-    ],
-    "excludedLifts": {},
-    "liftOverrides": {},
-    "roadNames": [
-      "Whiteface Mountain Veterans Memorial Highway"
-    ],
-    "buildingLabels": {},
-    "areaOnlyTrails": [],
-    "wayCorridors": [
-      {
-        "name": "The Slides · Slide 6",
-        "ways": [
-          205297074
-        ]
-      },
-      {
-        "name": "The Slides · Slide 7",
-        "ways": [
-          205297077
+  "radius_m": 6000,
+  "elevation": {
+    "base_m": 372,
+    "summit_m": 1400
+  },
+  "stats": {
+    "lifts": 11,
+    "trails": 100,
+    "vertical_m": 1028,
+    "glades": 9
+  },
+  "nightSkiing": {
+    "available": null,
+    "source": "OpenStreetMap lighting tags"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Whiteface Main Base Lodge",
+      "point": [
+        3308,
+        1369
+      ]
+    },
+    {
+      "name": "Bear Den Lodge",
+      "point": [
+        3486,
+        942
+      ]
+    },
+    {
+      "name": "Legacy Lodge · Mid-Station",
+      "point": [
+        2193,
+        747
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "All terrain",
+      "icon": "peak",
+      "target": [
+        1970,
+        527
+      ],
+      "elevation_m": 640,
+      "eye": [
+        6461,
+        3345,
+        2812
+      ],
+      "width_m": 4950,
+      "narrow": {
+        "target": [
+          1981,
+          347
+        ],
+        "elevation_m": 724,
+        "eye": [
+          5765,
+          2985,
+          2509
         ]
       }
+    },
+    {
+      "name": "The Slides",
+      "icon": "camera",
+      "target": [
+        670,
+        520
+      ],
+      "elevation_m": 1160,
+      "eye": [
+        1610,
+        1040,
+        740
+      ],
+      "width_m": 2010
+    },
+    {
+      "name": "Little Whiteface",
+      "icon": "camera",
+      "target": [
+        1460,
+        1040
+      ],
+      "elevation_m": 995,
+      "eye": [
+        1440,
+        850,
+        1450
+      ],
+      "width_m": 2240
+    },
+    {
+      "name": "Top-down",
+      "icon": "focus",
+      "target": [
+        1870,
+        465
+      ],
+      "elevation_m": 844,
+      "eye": [
+        0,
+        6470,
+        1
+      ],
+      "width_m": 4770
+    },
+    {
+      "name": "Bear Den",
+      "icon": "camera",
+      "target": [
+        3140,
+        930
+      ],
+      "elevation_m": 560,
+      "eye": [
+        1050,
+        620,
+        540
+      ],
+      "width_m": 1370
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        44.3657845,
+        -73.9029843
+      ],
+      "elevation_m": 1480
+    },
+    "base": {
+      "coordinates": [
+        44.3536671,
+        -73.8614958
+      ],
+      "elevation_m": 373
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/BTV/67,48/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KPBG/observations?limit=240",
+      "label": "NWS BTV and KPBG"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo · NWS BTV and KPBG",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap layers are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "by": "scripts/engine-pack.mjs",
+    "at": "2026-12-27T09:20:23.262Z",
+    "osm": "2026-12-26T21:21:21Z",
+    "elevation": [
+      "2014_New_York_Clinton_Essex_Lake_Champlain_QL2_LiDAR"
     ],
-    "roadWays": [
-      20077108,
-      20077117,
-      20078368,
-      155164962,
-      155164968,
-      423409223
+    "warnings": [
+      "Status and waits are illustrative. Terrain flags and winter route access are unverified."
     ]
-  }
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  },
+  "website": "https://whiteface.com/"
 }

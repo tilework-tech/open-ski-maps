@@ -1,0 +1,228 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "mount-sunapee-new-hampshire",
+  "name": "Mount Sunapee",
+  "slug": "mount-sunapee",
+  "region": "Ice Coast",
+  "state": "New Hampshire",
+  "country": "US",
+  "website": "https://www.mountsunapee.com/",
+  "center": [43.332, -72.08],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [-72.0896, 43.3133, -72.06184, 43.33454],
+  "elevation": {
+    "base_m": 382,
+    "summit_m": 830
+  },
+  "lifts": {
+    "205154240": {
+      "name": "Spruce Triple",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "minutes": 4
+    },
+    "205154242": {
+      "name": "Sunapee Express Quad",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": true
+    },
+    "205154243": {
+      "name": "North Peak Triple",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false
+    },
+    "205154245": {
+      "name": "Clipper Ship Quad",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false
+    },
+    "205154248": {
+      "name": "Sunbowl Express Quad",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": true
+    },
+    "242371283": {
+      "name": "Little Carpet",
+      "archetype": "carpet",
+      "seats": 1
+    },
+    "242371284": {
+      "name": "Middle Carpet",
+      "archetype": "carpet",
+      "seats": 1
+    },
+    "242371285": null,
+    "242371286": {
+      "name": "Flying Carpet",
+      "archetype": "carpet",
+      "seats": 1
+    },
+    "242371287": null
+  },
+  "trails": {
+    "655024263": {
+      "difficulty": null
+    },
+    "655024264": {
+      "difficulty": null
+    }
+  },
+  "corridors": {
+    "3888871": "Monadnock-Sunapee Greenway",
+    "7412086": "Goshen Trail",
+    "7412087": "Mountain Road Trail",
+    "17943086": "Sunapee-Ragged-Kearsarge Greenway"
+  },
+  "routes": {
+    "537829159": {
+      "name": "Summit Trail",
+      "kind": "hike"
+    },
+    "537829160": {
+      "name": "Summit Trail",
+      "kind": "hike"
+    },
+    "787011156": {
+      "name": "Rim Trail",
+      "kind": "hike"
+    },
+    "1507386014": {
+      "name": "Old Flying Goose",
+      "kind": "tour"
+    },
+    "1507386015": {
+      "name": "Tin Can",
+      "kind": "tour"
+    },
+    "1507386017": {
+      "name": "Lower Summit Glades",
+      "kind": "tour"
+    },
+    "1507387360": {
+      "name": "Three Musketeers Glade",
+      "kind": "tour"
+    },
+    "1507387361": {
+      "name": "Old Lift Line",
+      "kind": "tour"
+    },
+    "1507387362": {
+      "name": "Old Elliot T-Bar Lift Line",
+      "kind": "tour"
+    },
+    "1509382299": {
+      "name": "Bob's Glade",
+      "kind": "tour"
+    }
+  },
+  "lodges": {
+    "1036005224": {
+      "name": "Sunapee Lodge · Main Base",
+      "url": "https://www.mountsunapee.com/",
+      "description": "The main lodge sits between the Sunapee Express and the South Peak learning area. Clipper Ship heads west from here."
+    },
+    "1036005227": {
+      "name": "Spruce Lodge",
+      "url": "https://www.mountsunapee.com/",
+      "description": "The North Peak and Spruce triples load on opposite sides of this base lodge. Goosefeathers Pub is inside."
+    },
+    "1209376976": {
+      "name": "Summit Lodge",
+      "url": "https://www.mountsunapee.com/",
+      "description": "The ridge lodge is just south of the Sunapee Express. Sunbowl Express reaches the same ridge from the east."
+    }
+  },
+  "places": {
+    "Mount Sunapee": {
+      "description": "The summit overlooks Lake Sunapee to the northeast. The Greenway follows the ridge toward Lake Solitude.",
+      "url": "https://www.mountsunapee.com/"
+    },
+    "North Peak": {
+      "description": "The named summit lies south of the upper terminal of the North Peak Triple.",
+      "url": "https://www.mountsunapee.com/"
+    }
+  },
+  "roads": ["Mt Sunapee Access Road", "Sunapee State Park road"],
+  "areas": [
+    {
+      "name": "Sunapee Lodge · Main Base",
+      "coordinates": [43.330659, -72.080395]
+    },
+    {
+      "name": "Spruce Lodge",
+      "coordinates": [43.33218, -72.07873]
+    },
+    {
+      "name": "Summit Lodge",
+      "coordinates": [43.314052, -72.074476]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "All terrain",
+      "icon": "peak",
+      "target": [420, 760],
+      "elevation_m": 579,
+      "eye": [1650, 1550, -3060],
+      "width_m": 3150,
+      "narrow": {
+        "target": [180, 930],
+        "elevation_m": 608,
+        "eye": [-1100, 2460, -4600]
+      }
+    },
+    {
+      "name": "Sunbowl",
+      "icon": "camera",
+      "target": [815, 1510],
+      "elevation_m": 640,
+      "eye": [1720, 900, -1140],
+      "width_m": 2050
+    },
+    {
+      "name": "North Peak",
+      "icon": "camera",
+      "target": [445, 580],
+      "elevation_m": 547,
+      "eye": [-740, 690, -1460],
+      "width_m": 1500
+    },
+    {
+      "name": "Top-down",
+      "icon": "focus",
+      "target": [245, 930],
+      "elevation_m": 624,
+      "eye": [0, 4210, 1],
+      "width_m": 2940
+    },
+    {
+      "name": "Lake Sunapee",
+      "icon": "camera",
+      "target": [680, -1500],
+      "elevation_m": 502,
+      "eye": [-1560, 1650, 4520],
+      "width_m": 5900
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [43.3142423, -72.0736959],
+      "elevation_m": 827
+    },
+    "base": {
+      "coordinates": [43.3306355, -72.0803943],
+      "elevation_m": 398
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/GYX/15,31/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KVSF/observations?limit=240",
+      "label": "NWS GYX and KVSF"
+    }
+  }
+}

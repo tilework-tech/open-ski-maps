@@ -1,0 +1,32 @@
+[
+  {
+    "id": "gunstock-1",
+    "targetType": "lodge",
+    "targetId": "219697412",
+    "title": "Lighting and hours",
+    "body": "Night view highlights individual trail segments tagged as lit. Check posted hours and closures at the base before riding.",
+    "category": "access",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T09:52:00Z"
+  },
+  {
+    "id": "gunstock-2",
+    "targetType": "offmap",
+    "targetId": "486404639",
+    "title": "Ridge Trail",
+    "body": "OpenStreetMap records ski touring here. Check the local uphill policy, seasonal restrictions and direction of travel. The adjoining Belknap Range hiking trail has different access.",
+    "category": "access",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T09:52:00Z"
+  },
+  {
+    "id": "gunstock-3",
+    "targetType": "offmap",
+    "targetId": "18800317",
+    "title": "Gunstock Nordic",
+    "body": "A separate Nordic network shares this mountain. Check pass requirements, hours and grooming before entering.",
+    "category": "access",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T09:52:00Z"
+  }
+]

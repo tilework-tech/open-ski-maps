@@ -1,5 +1,5 @@
 import { startAnalytics } from './analytics'
-import { MountainRegistry as mountains, loadMountainPack, regions, type Mountain } from './registry'
+import { MountainRegistry as mountains, areaName, findMountain, openPack, regions, type Mountain } from './registry'
 import { atlas } from './atlas'
 import { directory, feet, badge } from './directory'
 import { icon } from './icons'
@@ -41,7 +41,7 @@ get('#stats').innerHTML =
 function info(m?: Mountain) {
   const box = get('#details')
   box.innerHTML = m
-    ? `${badge(m)}<h2 id="detail-title"></h2><p>${regions[m.region]} · ${Math.round(m.miles)} mi from Killington</p>
+    ? `${badge(m)}<h2 id="detail-title"></h2><p>${areaName(m)} · ${Math.round(m.miles)} mi from Killington</p>
  <div class="facts"><span><b>${feet(m)}</b>Vertical</span><span><b>${m.trails}</b>Trails</span><span><b>${m.lifts}</b>Lifts</span></div>
  <p>The 3D map is in development. Help document trails, lifts and local access.</p>
  <a class="primary" data-cta="contribute" href="https://github.com/tilework-tech/open-ski-maps">Contribute on GitHub ${icon('external')}</a>`
@@ -64,7 +64,6 @@ const pills = Object.entries({ '': 'All regions', ...regions }).map(([code, name
   const b = document.createElement('button')
   b.textContent = name
   if (code === 'NY') b.title = 'Adirondacks & Catskills'
-  if (code === 'SNE') b.title = 'Massachusetts, Connecticut & Rhode Island'
   b.onclick = () => changeRegion(code)
   get('#regions').append(b)
   return { b, code }
@@ -72,6 +71,8 @@ const pills = Object.entries({ '': 'All regions', ...regions }).map(([code, name
 function changeRegion(code: string) {
   region = code
   for (const pill of pills) pill.b.setAttribute('aria-pressed', String(code === pill.code))
+  const count = live.filter((m) => !code || m.region === code).length
+  get('#live-count').innerHTML = `<i class="dot live"></i><b>${count}</b> live 3D ${count === 1 ? 'map' : 'maps'}`
   if (!map.hidden) focus(code)
   else filter(code)
 }
@@ -106,7 +107,12 @@ async function render() {
   const path = route()
   dialog.close()
   stage.replaceChildren()
-  const mountain = mountains.find((m) => path === '/m/' + m.slug)
+  const address = path.match(/^\/m\/([a-z0-9-]+)$/)?.[1]
+  const mountain = address ? findMountain(address) : undefined
+  if (mountain && mountain.slug !== address) {
+    navigate('/m/' + mountain.slug, true)
+    return
+  }
   const viewing = mountain?.status === 'live'
   site.hidden = viewing
   stage.hidden = !viewing
@@ -128,25 +134,33 @@ async function render() {
     return
   }
   const back = () => navigate('/explore', true)
-  stage.innerHTML = '<div class="loading"><button>← All Mountains</button><p></p></div>'
-  stage.querySelector('button')!.onclick = back
-  stage.querySelector('p')!.textContent = 'Drawing ' + mountain.name + '…'
+  const loading = document.createElement('div')
+  loading.className = 'loading'
+  loading.innerHTML = '<button>← All Mountains</button><p></p>'
+  loading.querySelector('button')!.onclick = back
+  loading.querySelector('p')!.textContent = 'Drawing ' + mountain.name + '…'
+  const canvas = document.createElement('div')
+  canvas.className = 'map'
+  stage.replaceChildren(canvas, loading)
   try {
-    const [pack, viewer] = await Promise.all([loadMountainPack(mountain.slug), import('./viewer/main.js')])
+    const [pack, { mountSkiMap }] = await Promise.all([openPack(mountain.slug), import('../../engine/index.js')])
+    // Aborting the signal removes the map and frees its graphics memory.
     if (signal.aborted) return
-    await viewer.mountSkiMap(stage, pack, {
+    const map = mountSkiMap(canvas, pack, {
       signal,
-      live,
-      back,
-      switchTo: (slug: string) => navigate('/m/' + slug, true),
-      nori,
+      mountains: live,
+      onMountain: (slug) => navigate('/m/' + slug, true),
+      home: url('/explore'),
+      onHome: back,
+      liveWeather: import.meta.env.VITE_LIVE_WEATHER === 'true' && !sandbox,
+      openLink: sandbox && nori ? (link) => nori.open(link) : undefined,
     })
+    await map.ready
+    loading.remove()
   } catch (error) {
     if (signal.aborted) return
     current.abort()
-    stage.innerHTML =
-      '<div class="loading"><button>← All Mountains</button><p>Terrain could not load. Reload to retry.</p></div>'
-    stage.querySelector('button')!.onclick = back
+    loading.querySelector('p')!.textContent = 'Terrain could not load. Reload to retry.'
     console.error(error)
   }
 }

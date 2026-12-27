@@ -1,0 +1,14 @@
+{
+"license": "ODbL-1.0",
+"source": "https://download.geofabrik.de/north-america/us/massachusetts/massachusetts-261226.osm.pbf",
+"features": [
+{"id":"143873076","name":"Berkshire Express","path":[[233,-380],[244,-335],[266,-248],[291,-151],[317,-48],[344,59],[369,159],[374,179],[379,196],[403,292],[431,405],[449,475],[475,576],[497,665],[499,670],[510,714]],"archetype":"six","seats":6,"detachable":true,"rise_m":336,"minutes":3.9,"estimated":true,"terminal":"plain"},
+{"id":"143873077","name":"Whitetail Quad","path":[[418,-127],[428,-90],[440,-46],[461,31],[485,117],[514,223],[534,298],[556,378],[582,471],[607,564],[626,632]],"archetype":"quad","seats":4,"detachable":false,"rise_m":287,"minutes":6.1,"estimated":true,"terminal":"plain"},
+{"id":"143873081","name":"Widow White’s Quad","path":[[592,-81],[625,-61],[682,-25],[762,25],[834,70],[929,129],[1025,190],[1078,223],[1193,295],[1288,354],[1307,366],[1312,369]],"archetype":"quad","seats":4,"detachable":false,"rise_m":269,"minutes":6.5,"estimated":true,"terminal":"plain"},
+{"id":"143873082","name":"Novice Chair","path":[[241,-388],[244,-377],[248,-362],[259,-323],[274,-263],[293,-192],[309,-133],[323,-78]],"archetype":"triple","seats":3,"detachable":false,"rise_m":56,"minutes":2.4,"estimated":true,"terminal":"plain"},
+{"id":"143873083","name":"Summit Triple","path":[[98,-437],[100,-428],[107,-393],[120,-331],[131,-275],[141,-229],[150,-182],[158,-144],[170,-84],[180,-36],[202,71],[209,106],[229,204],[239,253],[243,270],[251,310],[268,395],[293,515],[320,648],[332,707],[334,721],[340,747],[342,759],[346,777],[348,789]],"archetype":"triple","seats":3,"detachable":false,"rise_m":344,"minutes":9.5,"estimated":true,"terminal":"plain"},
+{"id":"143873084","name":"Grand Slam Chair","path":[[67,-458],[63,-447],[60,-441],[54,-425],[31,-365],[6,-298],[-21,-230],[-38,-185],[-51,-150],[-82,-69],[-89,-51],[-107,-6],[-128,51],[-157,125],[-171,162],[-179,185],[-197,230],[-202,244],[-215,278],[-223,299],[-226,305]],"archetype":"double","seats":2,"detachable":false,"rise_m":179,"minutes":6.1,"estimated":true,"terminal":"plain"},
+{"id":"205006654","name":"Alex's Park Carpet Lift","path":[[77,-421],[78,-318]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":19,"minutes":2.5,"estimated":true,"terminal":"plain"},
+{"id":"205006657","name":"Cricket Triple","path":[[263,-645],[271,-615],[281,-580],[293,-540],[304,-499],[315,-462]],"archetype":"triple","seats":3,"detachable":false,"rise_m":16,"minutes":1.4,"estimated":true,"terminal":"plain"}
+]
+}

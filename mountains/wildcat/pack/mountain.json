@@ -1,0 +1,292 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "wildcat",
+  "slug": "wildcat",
+  "name": "Wildcat Mountain",
+  "region": "Ice Coast",
+  "state": "New Hampshire",
+  "country": "US",
+  "website": "https://www.skiwildcat.com/",
+  "center": [
+    44.258,
+    -71.233
+  ],
+  "bounds": [
+    -71.30813336171705,
+    44.20400286184832,
+    -71.15786663828295,
+    44.31199713815168
+  ],
+  "timezone": "America/New_York",
+  "projection": {
+    "origin": [
+      44.258,
+      -71.233
+    ],
+    "metersPerDegree": [
+      111117,
+      79858
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 1211,
+    "base_m": 589
+  },
+  "stats": {
+    "lifts": 4,
+    "trails": 50,
+    "vertical_m": 622,
+    "glades": 7,
+    "steep32": 21,
+    "steep38": 9,
+    "cliffCells2m": 265270,
+    "lit": 0,
+    "areas": 7
+  },
+  "nightSkiing": {
+    "available": null
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Wildcat Mountain",
+      "point": [
+        2507,
+        -134
+      ]
+    },
+    {
+      "name": "Mount Washington",
+      "point": [
+        -5614,
+        -1388
+      ]
+    },
+    {
+      "name": "Wildcat D",
+      "point": [
+        752,
+        954
+      ]
+    },
+    {
+      "name": "Base Lodge",
+      "point": [
+        -505,
+        -677
+      ]
+    },
+    {
+      "name": "Bobcat Lodge",
+      "point": [
+        -416,
+        -566
+      ]
+    },
+    {
+      "name": "The Den",
+      "point": [
+        -597,
+        -528
+      ]
+    },
+    {
+      "name": "Bonus Woods",
+      "point": [
+        608,
+        -669
+      ]
+    },
+    {
+      "name": "Tree Skiing",
+      "point": [
+        -694,
+        -232
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Wildcat",
+      "target": [
+        -190,
+        30
+      ],
+      "elevation_m": 888.7096774193549,
+      "eye": [
+        -2650,
+        1680,
+        -3940
+      ],
+      "narrow": {
+        "target": [
+          -80,
+          0
+        ],
+        "elevation_m": 933.8709677419355,
+        "eye": [
+          -3100,
+          2050,
+          -4800
+        ]
+      },
+      "readout": [
+        752,
+        954
+      ],
+      "width_m": 6296,
+      "icon": "peak"
+    },
+    {
+      "name": "Lynx",
+      "target": [
+        130,
+        140
+      ],
+      "elevation_m": 908.0645161290322,
+      "eye": [
+        -900,
+        880,
+        -1830
+      ],
+      "readout": [
+        130,
+        140
+      ],
+      "width_m": 2776,
+      "icon": "camera"
+    },
+    {
+      "name": "Pinkham Notch",
+      "target": [
+        -3000,
+        0
+      ],
+      "elevation_m": 1159.6774193548388,
+      "eye": [
+        3700,
+        2380,
+        660
+      ],
+      "readout": [
+        -3000,
+        0
+      ],
+      "width_m": 5561,
+      "icon": "camera"
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        0,
+        0
+      ],
+      "elevation_m": 843.5483870967741,
+      "eye": [
+        0,
+        4830,
+        1
+      ],
+      "readout": [
+        0,
+        0
+      ],
+      "width_m": 6038,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        44.249414,
+        -71.223583
+      ],
+      "elevation_m": 1236
+    },
+    "base": {
+      "coordinates": [
+        44.264093,
+        -71.239324
+      ],
+      "elevation_m": 591
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/GYX/36,79/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KHIE/observations?limit=100",
+      "label": "KHIE"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo · KHIE",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "© OpenStreetMap contributors, ODbL 1.0"
+  },
+  "generated": {
+    "at": "2026-12-27T10:10:59.389Z",
+    "by": "scripts/engine.mjs",
+    "osm": "2026-12-26T21:21:21Z",
+    "elevation": [
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_Umbagog_LiDAR_2016_D16/TIFF/USGS_1M_19_x32y490_NH_Umbagog_LiDAR_2016_D16.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_Umbagog_LiDAR_2016_D16/TIFF/USGS_1M_19_x31y491_NH_Umbagog_LiDAR_2016_D16.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_Umbagog_LiDAR_2016_D16/TIFF/USGS_1M_19_x32y491_NH_Umbagog_LiDAR_2016_D16.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_Umbagog_LiDAR_2016_D16/TIFF/USGS_1M_19_x31y490_NH_Umbagog_LiDAR_2016_D16.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_CT_RiverNorthL6_P2_2015/TIFF/USGS_one_meter_x31y490_NH_CT_RiverNorthL6_P2_2015.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_CT_RiverNorthL6_P2_2015/TIFF/USGS_one_meter_x31y491_NH_CT_RiverNorthL6_P2_2015.tif"
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

@@ -1,119 +1,258 @@
 {
-  "id": "stratton",
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "stratton-vermont",
+  "slug": "stratton",
   "name": "Stratton Mountain",
-  "latitude": 43.103,
-  "longitude": -72.916,
-  "eastScale": 81200,
-  "southScale": 111100,
-  "radius": 6000,
-  "corridors": {
-    "391736": "Long Trail / Appalachian Trail",
-    "7137330": "Catamount Trail"
-  },
-  "markers": [],
-  "accessLabels": {},
-  "featuredWays": [
-    "885645018",
-    "885645029",
-    "885645031"
+  "region": "Ice Coast",
+  "state": "Vermont",
+  "country": "US",
+  "center": [
+    43.103,
+    -72.916
   ],
-  "vectors": {
-    "osm": "https://download.geofabrik.de/north-america/us/vermont/vermont-261226.osm.pbf",
-    "hydro": "https://hydro.nationalmap.gov/arcgis/rest/services/3DHP_all/MapServer/50/query",
-    "extent": [
-      -72.996,
-      43.043,
-      -72.836,
-      43.163
+  "bounds": [
+    -72.98989162561575,
+    43.048994599459945,
+    -72.84210837438424,
+    43.15700540054006
+  ],
+  "timezone": "America/New_York",
+  "projection": {
+    "origin": [
+      43.103,
+      -72.916
     ],
-    "winterSports": 682228180,
-    "hiking": [
-      391736
-    ],
-    "gladeAreas": [
-      406222222,
-      436299989,
-      436390030,
-      1032762067,
-      1105295200,
-      1105295209,
-      1105042888,
-      1575915096,
-      1575915097,
-      1575915098,
-      1575915099,
-      1575915100,
-      1575915101,
-      1575915102,
-      1575915103,
-      1575915104,
-      1575915105
-    ],
-    "gladeWays": [
-      263062628
-    ],
-    "excludedLifts": {
-      "1032762041": "Tube park"
+    "metersPerDegree": [
+      111100,
+      81200
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "base_m": 605,
+    "summit_m": 1183
+  },
+  "stats": {
+    "lifts": 16,
+    "trails": 133,
+    "vertical_m": 578,
+    "glades": 17,
+    "areas": 5
+  },
+  "nightSkiing": {
+    "available": null,
+    "source": "OpenStreetMap lighting tags"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
     },
-    "liftOverrides": {},
-    "roadNames": [
-      "Base Lodge Road",
-      "Stratton Mountain Access Road",
-      "Village Lodge Road",
-      "Sun Bowl Ridge Road",
-      "Sunbowl Ridge Road"
-    ],
-    "buildingLabels": {
-      "1086449738": "Stratton Village"
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
     },
-    "areaOnlyTrails": [
-      1032762067
-    ],
-    "wayCorridors": [
-      {
-        "name": "Stratton Pond Trail",
-        "hiking": true,
-        "ways": [
-          240742033,
-          1308016192,
-          1088536732
-        ]
-      },
-      {
-        "name": "Wanderer Summit Ascent",
-        "hiking": true,
-        "ways": [
-          1512638581,
-          1512615920,
-          1512638583
-        ]
-      },
-      {
-        "name": "Summit Meadows Ascent",
-        "hiking": true,
-        "ways": [
-          1512638579,
-          1512638582,
-          1512615923,
-          1512638583
-        ]
-      },
-      {
-        "name": "Summit Standard Ascent",
-        "hiking": true,
-        "ways": [
-          1512615924
-        ]
-      },
-      {
-        "name": "Woods Ascent",
-        "hiking": true,
-        "ways": [
-          1512638581,
-          1512638580,
-          1512617119
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Stratton Base Lodge",
+      "point": [
+        660,
+        -1159
+      ]
+    },
+    {
+      "name": "Sun Bowl Base Lodge",
+      "point": [
+        2107,
+        595
+      ]
+    },
+    {
+      "name": "Mid-Mountain Lodge",
+      "point": [
+        416,
+        -298
+      ]
+    },
+    {
+      "name": "Stratton Village",
+      "point": [
+        767,
+        -1140
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "All terrain",
+      "icon": "peak",
+      "target": [
+        700,
+        20
+      ],
+      "elevation_m": 834,
+      "eye": [
+        2890,
+        1710,
+        -3400
+      ],
+      "width_m": 4100,
+      "narrow": {
+        "target": [
+          730,
+          0
+        ],
+        "elevation_m": 895,
+        "eye": [
+          4480,
+          3100,
+          -5450
         ]
       }
+    },
+    {
+      "name": "Snow Bowl",
+      "icon": "camera",
+      "target": [
+        -245,
+        90
+      ],
+      "elevation_m": 927,
+      "eye": [
+        340,
+        1040,
+        -1870
+      ],
+      "width_m": 2120
+    },
+    {
+      "name": "Sun Bowl",
+      "icon": "camera",
+      "target": [
+        1270,
+        522
+      ],
+      "elevation_m": 837,
+      "eye": [
+        1890,
+        930,
+        -360
+      ],
+      "width_m": 2220
+    },
+    {
+      "name": "Top-down",
+      "icon": "focus",
+      "target": [
+        700,
+        0
+      ],
+      "elevation_m": 856,
+      "eye": [
+        0,
+        5620,
+        1
+      ],
+      "width_m": 4300
+    },
+    {
+      "name": "Village",
+      "icon": "camera",
+      "target": [
+        700,
+        -1090
+      ],
+      "elevation_m": 681,
+      "eye": [
+        460,
+        468,
+        -700
+      ],
+      "width_m": 1080
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        43.0862628,
+        -72.9248879
+      ],
+      "elevation_m": 1201
+    },
+    "base": {
+      "coordinates": [
+        43.1134327,
+        -72.90786
+      ],
+      "elevation_m": 648
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/ALY/96,87/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KDDH/observations?limit=240",
+      "label": "NWS Albany and KDDH"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo · NWS Albany and KDDH",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap layers are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "by": "scripts/engine-pack.mjs",
+    "at": "2026-12-27T09:04:08.892Z",
+    "osm": "2026-12-26T21:21:21Z",
+    "elevation": [
+      "VT_Statewide_A23"
+    ],
+    "warnings": [
+      "Status and waits are illustrative. Terrain flags and winter route access are unverified."
     ]
-  }
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  },
+  "website": "https://www.stratton.com/"
 }

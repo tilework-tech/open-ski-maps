@@ -1,0 +1,258 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openskimaps.com/schema/mountain-config/v1.json",
+  "title": "Mountain Builder config",
+  "description": "mountains/<slug>/config.json. Only name, slug, region, state, country and center are required. The builder finds the rest.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["name", "slug", "region", "state", "center"],
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "minLength": 1
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Defaults to slug-state"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "slug": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[a-z0-9-]+$"
+    },
+    "region": {
+      "type": "string",
+      "minLength": 1
+    },
+    "state": {
+      "type": "string",
+      "minLength": 1
+    },
+    "country": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Defaults to US",
+      "pattern": "^[A-Z]{2}$"
+    },
+    "website": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^https?://"
+    },
+    "center": {
+      "$ref": "#/$defs/coordinates"
+    },
+    "lockCenter": {
+      "type": "boolean",
+      "description": "Keep center as the terrain origin instead of moving it to the middle of the resort"
+    },
+    "radius_m": {
+      "type": "integer",
+      "description": "Defaults to the resort extent plus 1.2 km",
+      "minimum": 1500,
+      "maximum": 12000,
+      "multipleOf": 500
+    },
+    "bbox": {
+      "type": "array",
+      "description": "[west, south, east, north]. Limits which runs and lifts belong to this resort. Defaults to the OSM winter_sports area around center",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 4,
+      "maxItems": 4
+    },
+    "elevation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [],
+      "properties": {
+        "summit_m": {
+          "type": "number"
+        },
+        "base_m": {
+          "type": "number"
+        }
+      }
+    },
+    "nightSkiing": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["available"],
+      "properties": {
+        "available": {
+          "type": "boolean"
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "trails": {
+      "type": "object",
+      "description": "Changes by OSM way ID. null removes the run",
+      "additionalProperties": {
+        "type": ["object", "null"]
+      }
+    },
+    "lifts": {
+      "type": "object",
+      "description": "Changes by OSM way ID. null removes the lift",
+      "additionalProperties": {
+        "type": ["object", "null"]
+      }
+    },
+    "formerWays": {
+      "type": "array",
+      "description": "Reviewed OSM ways that are unmaintained cuts, whatever their tags say",
+      "items": {
+        "type": "integer"
+      }
+    },
+    "corridors": {
+      "type": "object",
+      "description": "OSM route relation ID → display name, for touring and hiking approaches",
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "routes": {
+      "type": "object",
+      "description": "Reviewed OSM ways to show as routes, whatever their tags say, by way ID",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "kind": {
+            "enum": ["tour", "hike", "track"],
+            "description": "Defaults to hike"
+          }
+        }
+      }
+    },
+    "backcountry": {
+      "type": "object",
+      "description": "Changes by backcountry ID, such as accessLabel and featured",
+      "additionalProperties": {
+        "type": ["object", "null"]
+      }
+    },
+    "markers": {
+      "type": "array",
+      "description": "Backcountry points that OSM lacks",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "kind", "coordinates"]
+      }
+    },
+    "lodges": {
+      "type": "object",
+      "description": "Changes by OSM building name or ID. null removes the lodge",
+      "additionalProperties": {
+        "type": ["object", "null"]
+      }
+    },
+    "places": {
+      "type": "object",
+      "description": "Changes by OSM name. A new entry needs coordinates and kind",
+      "additionalProperties": {
+        "type": ["object", "null"]
+      }
+    },
+    "roads": {
+      "type": "array",
+      "description": "Exact names of the roads to light. Defaults to access roads near the lodges",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "areas": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name"],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "place": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Name of a place or lodge"
+          },
+          "coordinates": {
+            "$ref": "#/$defs/coordinates"
+          }
+        }
+      }
+    },
+    "cameras": {
+      "type": "array",
+      "description": "Replaces the generated views. Same shape as the pack"
+    },
+    "weather": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [],
+      "properties": {
+        "summit": {
+          "type": "object"
+        },
+        "base": {
+          "type": "object"
+        },
+        "nws": {
+          "type": ["object", "null"]
+        }
+      }
+    },
+    "operations": {
+      "type": "object",
+      "description": "Sample status: closedLifts (a list of IDs) and waits (minutes by lift ID) for today and previous"
+    },
+    "attribution": {
+      "type": "array",
+      "description": "Extra credits",
+      "items": {
+        "type": "object",
+        "required": ["text"]
+      }
+    },
+    "brand": {
+      "type": "object"
+    }
+  },
+  "$defs": {
+    "coordinates": {
+      "type": "array",
+      "description": "WGS84 [latitude, longitude]",
+      "minItems": 2,
+      "maxItems": 2,
+      "prefixItems": [
+        {
+          "type": "number",
+          "minimum": -90,
+          "maximum": 90
+        },
+        {
+          "type": "number",
+          "minimum": -180,
+          "maximum": 180
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,269 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "belleayre",
+  "slug": "belleayre",
+  "name": "Belleayre Mountain Ski Center",
+  "region": "Ice Coast",
+  "state": "New York",
+  "country": "US",
+  "website": "https://www.belleayre.com/",
+  "center": [
+    42.12957,
+    -74.50124
+  ],
+  "bounds": [
+    -74.57380718511888,
+    42.07555293060607,
+    -74.42867281488111,
+    42.18358706939393
+  ],
+  "timezone": "America/New_York",
+  "projection": {
+    "origin": [
+      42.12957,
+      -74.50124
+    ],
+    "metersPerDegree": [
+      111076,
+      82682
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 1045,
+    "base_m": 616
+  },
+  "stats": {
+    "lifts": 8,
+    "trails": 67,
+    "vertical_m": 429,
+    "trailLength_km": 34.5,
+    "easy": 13,
+    "intermediate": 34,
+    "advanced": 13,
+    "expert": 8,
+    "glades": 7,
+    "lit": 0,
+    "longestRun_m": 2073,
+    "areas": 7
+  },
+  "nightSkiing": {
+    "available": null,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Discovery",
+      "point": [
+        -36,
+        -1268
+      ]
+    },
+    {
+      "name": "Overlook",
+      "point": [
+        -364,
+        -87
+      ]
+    },
+    {
+      "name": "Sunset",
+      "point": [
+        -951,
+        666
+      ]
+    },
+    {
+      "name": "Gondola Peak",
+      "point": [
+        -1465,
+        142
+      ]
+    },
+    {
+      "name": "Express summit",
+      "point": [
+        -884,
+        659
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Full mountain",
+      "target": [
+        -670,
+        -330
+      ],
+      "elevation_m": 666.1290322580645,
+      "eye": [
+        1760,
+        1820,
+        -3650
+      ],
+      "width_m": 5553,
+      "narrow": {
+        "target": [
+          -800,
+          -240
+        ],
+        "elevation_m": 808.0645161290322,
+        "eye": [
+          2020,
+          1760,
+          -5030
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Discovery",
+      "target": [
+        -190,
+        -847
+      ],
+      "elevation_m": 682.258064516129,
+      "eye": [
+        450,
+        760,
+        -1410
+      ],
+      "width_m": 2080,
+      "icon": "camera"
+    },
+    {
+      "name": "Upper mountain",
+      "target": [
+        -914,
+        272
+      ],
+      "elevation_m": 895.1612903225806,
+      "eye": [
+        310,
+        940,
+        -1750
+      ],
+      "width_m": 2513,
+      "icon": "camera"
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        -670,
+        -188
+      ],
+      "elevation_m": 811.2903225806451,
+      "eye": [
+        0,
+        4320,
+        1
+      ],
+      "width_m": 5400,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        42.123637,
+        -74.511932
+      ],
+      "elevation_m": 1014
+    },
+    "base": {
+      "coordinates": [
+        42.140986,
+        -74.501675
+      ],
+      "elevation_m": 631
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/ALY/50,35/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KMSV/observations?limit=240",
+      "label": "NWS KMSV"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo · NWS KMSV",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T09:45:00.000Z",
+    "by": "convert/convert.mjs",
+    "osm": "2026-12-26T21:21:21Z",
+    "elevation": [
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_Sandy_Ul_Du_Or_2013/TIFF/USGS_one_meter_x53y466_NY_Sandy_Ul_Du_Or_2013.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_Sandy_Ul_Du_Or_2013/TIFF/USGS_one_meter_x54y467_NY_Sandy_Ul_Du_Or_2013.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_Sandy_Ul_Du_Or_2013/TIFF/USGS_one_meter_x53y467_NY_Sandy_Ul_Du_Or_2013.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_Sandy_Ul_Du_Or_2013/TIFF/USGS_one_meter_x54y466_NY_Sandy_Ul_Du_Or_2013.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_FEMAR2_Central_2018_D19/TIFF/USGS_1M_18_x53y466_NY_FEMAR2_Central_2018_D19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_FEMAR2_Central_2018_D19/TIFF/USGS_1M_18_x54y467_NY_FEMAR2_Central_2018_D19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_FEMAR2_Central_2018_D19/TIFF/USGS_1M_18_x53y467_NY_FEMAR2_Central_2018_D19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_FEMAR2_Central_2018_D19/TIFF/USGS_1M_18_x54y468_NY_FEMAR2_Central_2018_D19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_FEMAR2_Central_2018_D19/TIFF/USGS_1M_18_x53y468_NY_FEMAR2_Central_2018_D19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_SouthEast4County_A22/TIFF/USGS_1M_18_x53y467_NY_SouthEast4County_A22.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_SouthEast4County_A22/TIFF/USGS_1M_18_x53y466_NY_SouthEast4County_A22.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_SouthEast4County_A22/TIFF/USGS_1M_18_x54y467_NY_SouthEast4County_A22.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_SouthEast4County_A22/TIFF/USGS_1M_18_x54y466_NY_SouthEast4County_A22.tif"
+    ],
+    "warnings": [
+      "See piste-areas.json for mapped polygons and grades. Closed boundary paths have no length, drop or slope."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

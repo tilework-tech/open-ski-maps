@@ -1,67 +1,242 @@
 {
-  "id": "bromley",
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "bromley-vermont",
+  "slug": "bromley",
   "name": "Bromley Mountain",
-  "latitude": 43.22,
-  "longitude": -72.94,
-  "eastScale": 81200,
-  "southScale": 111100,
-  "radius": 6000,
-  "corridors": {
-    "391736": "Long Trail / Appalachian Trail",
-    "7137330": "Catamount Trail"
-  },
-  "markers": [],
-  "accessLabels": {},
-  "featuredWays": [
-    "235735222",
-    "1096323870",
-    "1096323922"
+  "region": "Ice Coast",
+  "state": "Vermont",
+  "country": "US",
+  "center": [
+    43.22,
+    -72.94
   ],
-  "vectors": {
-    "osm": "https://download.geofabrik.de/north-america/us/vermont/vermont-261226.osm.pbf",
-    "hydro": "https://hydro.nationalmap.gov/arcgis/rest/services/3DHP_all/MapServer/50/query",
-    "extent": [
-      -73.02,
-      43.16,
-      -72.86,
-      43.28
+  "bounds": [
+    -73.01389162561576,
+    43.16599459945994,
+    -72.86610837438424,
+    43.274005400540055
+  ],
+  "timezone": "America/New_York",
+  "projection": {
+    "origin": [
+      43.22,
+      -72.94
     ],
-    "winterSports": 1096045891,
-    "hiking": [
-      391736
-    ],
-    "gladeAreas": [
-      1096055256,
-      1096323870,
-      1096323922
-    ],
-    "gladeWays": [],
-    "excludedLifts": {},
-    "liftOverrides": {},
-    "roadNames": [
-      "Vermont Route 11",
-      "Vermont Route 11 30",
-      "Bromley Lodge Road"
-    ],
-    "areaOnlyTrails": [
-      1096055256,
-      1096323870,
-      1096323922
-    ],
-    "buildingLabels": {
-      "995018876": "Bromley Base Lodge"
-    },
-    "wayCorridors": [
-      {
-        "name": "Uphill · Twister sections",
-        "hiking": false,
-        "ways": [
-          235726130,
-          235735220,
-          1096055252
-        ],
-        "source": "https://www.uphillnewengland.org/partner-mountains/bromley"
-      }
+    "metersPerDegree": [
+      111100,
+      81200
     ]
-  }
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "base_m": 602,
+    "summit_m": 998
+  },
+  "stats": {
+    "lifts": 8,
+    "trails": 70,
+    "vertical_m": 396,
+    "glades": 6,
+    "areas": 3
+  },
+  "nightSkiing": {
+    "available": null,
+    "source": "OpenStreetMap lighting tags"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Bromley Base Lodge",
+      "point": [
+        411,
+        715
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "All terrain",
+      "icon": "peak",
+      "target": [
+        205,
+        85
+      ],
+      "elevation_m": 747,
+      "eye": [
+        1170,
+        1280,
+        2810
+      ],
+      "width_m": 2900,
+      "narrow": {
+        "target": [
+          210,
+          35
+        ],
+        "elevation_m": 774,
+        "eye": [
+          510,
+          1440,
+          3110
+        ]
+      }
+    },
+    {
+      "name": "Blue Ribbon",
+      "icon": "camera",
+      "target": [
+        310,
+        -400
+      ],
+      "elevation_m": 869,
+      "eye": [
+        1300,
+        720,
+        600
+      ],
+      "width_m": 1520
+    },
+    {
+      "name": "Sun Mountain",
+      "icon": "camera",
+      "target": [
+        198,
+        0
+      ],
+      "elevation_m": 785,
+      "eye": [
+        -510,
+        944,
+        1720
+      ],
+      "width_m": 2140
+    },
+    {
+      "name": "Top-down",
+      "icon": "focus",
+      "target": [
+        218,
+        50
+      ],
+      "elevation_m": 749,
+      "eye": [
+        0,
+        4110,
+        1
+      ],
+      "width_m": 3050
+    },
+    {
+      "name": "Base area",
+      "icon": "camera",
+      "target": [
+        390,
+        650
+      ],
+      "elevation_m": 632,
+      "eye": [
+        280,
+        430,
+        640
+      ],
+      "width_m": 920
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        43.2277429,
+        -72.9395699
+      ],
+      "elevation_m": 998
+    },
+    "base": {
+      "coordinates": [
+        43.2135771,
+        -72.9349301
+      ],
+      "elevation_m": 602
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/ALY/95,94/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KRUT/observations?limit=240",
+      "label": "NWS Albany and KRUT"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Forest gaps filled from ESA WorldCover 2021 v200",
+      "url": "https://esa-worldcover.org/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo · NWS Albany and KRUT",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap layers are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "by": "scripts/engine-pack.mjs",
+    "at": "2026-12-27T09:04:12.074Z",
+    "osm": "2026-12-26T21:21:21Z",
+    "elevation": [
+      "VT_Statewide_A23"
+    ],
+    "warnings": [
+      "Status and waits are illustrative. Terrain flags and winter route access are unverified."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  },
+  "website": "https://www.bromley.com/"
 }

@@ -51,27 +51,33 @@ Do not add OpenStreetMap data to these files either. They are MIT licensed, and 
 - Describe hazards plainly. Someone may read your entry before skiing it.
 - Leave out unofficial glades if the people who maintain them want them kept quiet.
 
+## Correct a map
+
+Never edit files in `mountains/<slug>/pack/`. The next build replaces them. Put corrections in `mountains/<slug>/config.json`, keyed by OpenStreetMap ID, and run `npm run mountain -- <slug>`. A `null` removes the feature. [pipeline/config.schema.json](pipeline/config.schema.json) describes every field.
+
+```json
+{
+  "lifts": { "123": { "name": "Sunburst Six", "archetype": "bubble-6", "color": "#ff8118" }, "124": null },
+  "trails": { "456": { "difficulty": "expert", "glade": true } },
+  "backcountry": { "789": { "accessLabel": "Private land · No access assumed" } }
+}
+```
+
+- Runs tagged `freeride` go to Backcountry until a person reviews them. Set `trails.<id>.difficulty` to put one on the trail map, or list it in `formerWays`.
+- Lodge details stay empty until someone supplies them. Do not guess hours, menus or services.
+- `notes.json` holds community notes. Paste what **Copy JSON for PR** gives you.
+- To show a reviewed path or road as a route, list its way ID in `routes` with a name and a kind.
+- A rebuild reads today's OpenStreetMap, which may differ from the published pack. Read the review list, compare the maps, and update the row in [test/reviewed.test.mjs](test/reviewed.test.mjs) if the change is intended.
+- The first 40 maps after Killington came from earlier exporters. Their configs rebuild, but some lodges mapped as points, a few runs and Cannon's retired tramway can differ. Until someone reviews the rebuilt map, keep the pack and use `--weather`.
+
 ## Add a mountain
 
-1. Add one object to [mountains/index.json](mountains/index.json). Set a unique lowercase, hyphenated `slug`, `name`, two-letter `state`, `region` (VT, NH, ME, NY, SNE or QC), `center` as [longitude, latitude], `status` (`queued` or `planned` until ready), `vertical` in feet, numeric `trails` and `lifts`, booleans `glades` and `night`, and a `source` URL. See [data provenance](mountains/DATA.md). The site computes straight-line miles and 3D availability.
-2. To add MIT contribution layers, copy only the root `mountain.json` and four GeoJSON files from Killington. Set the new ID to the folder name and replace the metadata and contents with the new mountain’s data. All features must fall within its bounds. **Never copy another mountain’s pack.**
-3. To activate the 3D view, place the new mountain’s baked v6 files under `mountains/<slug>/pack/`. This works without the contribution layers. [Required filenames](mountains/schema/pack-files.json) are shared between the registry and the file check. Set the catalog status to `live` when the pack is ready and rebuild. The registry requires all listed files before showing **3D Live**, even if the catalog says `live`.
-4. Update the live selection in [the explorer tests](web/test/explorer.test.ts). Run `npm run check:mountains`, `npm test` and `npm run build`, then verify the pin, row, deep link and switcher. Check both the 3D and relief views.
+Follow [Add a mountain](README.md#add-a-mountain). The builder adds the mountain to [mountains/index.json](mountains/index.json) and marks it live. Then:
 
-### Import a manifest-based pack
-
-Run `npm run import:pack -- /path/to/mountains/<slug>` on the parent directory containing `pack.json` for OpenSkiMountainPack v1. Restore the full rasters first if the source ships them separately. A nested Engine `pack/` alone lacks the presentation and source records the [importer](tools/import-pack.mjs) needs.
-
-The projection ID must match the source slug. For Magic Mountain, keep `magic` in the input and register `magic-mountain` in the catalog. The importer writes to the registered folder and preserves the original projection. It resolves places against mapped peaks and buildings, builds camera views and weather credits, and refuses to overwrite an existing pack.
-
-### Render pack inputs
-
-- `mountain.json` holds a unique `id`, `latitude`, `longitude`, `eastScale` and `southScale` in meters per degree. Local X increases east and Z south. Include reviewed access metadata when available.
-- `field.json` stores base64 zlib grids. The inner 1201 × 1201 grid has 10 m cells. Heights (`h`) and the distant 321 × 321 grid (`far`, 125 m cells) are little-endian uint16 quarter meters. Inner `slope` (thirds of degrees) and `flags` are uint8.
-- `osm.json` contains projected `trails`, `lifts`, `offmap`, `roads`, `buildings` and `water` arrays. Keep data under the appropriate license. Provide matching 3072 × 3072 `cover.png` and `lighting.png` masks and a `snapshot.json` with today and previous weather reports. Use Killington as the field reference.
-- Optional `notes.json` supplies curated notes. Optional `scene.json` supplies camera presets, area jumps, labels with official URLs, lodge descriptions, model overrides, reviewed sample closures, weather locations and credits. Without a scene the engine starts in Overview. See [web architecture](web/docs.md).
-- Set lift properties in the source data or in `scene.liftStyles` keyed by lift name. For example, `bubble` selects the hood color, `mixed.chairsPerCabin` sets the Chondola sequence and `transfer` adds boarding at both ends. Use the shared lift kit for every pack.
-- Preserve `lit` per mapped trail segment and retain source way IDs in `ways` when grouping lines. Split a route where the lighting tags change. Night mode counts unique lit ways and keeps difficulty colors visible.
+1. Check the entry. `slug` is the web address, and `aliases` keeps older addresses working. `region` is VT, NH, ME, NY, MA or QC. Any other region shows under **All regions** only.
+2. Add the slug to the region list in [web/test/explorer.test.ts](web/test/explorer.test.ts) and a row to [test/reviewed.test.mjs](test/reviewed.test.mjs).
+3. If the scan in [test/decoupled.test.mjs](test/decoupled.test.mjs) reports a run whose name is ordinary words, such as "Time Zone", add the words to [test/common-words.txt](test/common-words.txt). Never add a word that identifies a place.
+4. Run `npm run check:mountains`, `npm test` and `npm run build`.
 
 ## Change code
 

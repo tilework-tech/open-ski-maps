@@ -1,0 +1,319 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "wildcat",
+  "name": "Wildcat Mountain",
+  "slug": "wildcat",
+  "region": "Ice Coast",
+  "state": "New Hampshire",
+  "country": "US",
+  "website": "https://www.skiwildcat.com/",
+  "center": [44.258, -71.233],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [-71.24402, 44.24836, -71.22045, 44.26616],
+  "elevation": {
+    "summit_m": 1211,
+    "base_m": 589
+  },
+  "lifts": {
+    "18835574": {
+      "name": "Wildcat Express Quad",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": true,
+      "terminal": "wedge"
+    },
+    "242375785": {
+      "name": "Tomcat Triple",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "242375786": {
+      "name": "Bobcat Triple",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "242375787": {
+      "name": "Snowcat Triple",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "trails": {
+    "250372570": {
+      "glade": true
+    },
+    "250374751": {
+      "glade": true
+    },
+    "250376208": {
+      "glade": true
+    },
+    "250382878": {
+      "glade": true
+    },
+    "250402292": {
+      "glade": true
+    },
+    "250413902": {
+      "glade": true
+    },
+    "250415371": {
+      "glade": true
+    }
+  },
+  "corridors": {
+    "3075304": "Tuckerman Ravine Trail",
+    "9692894": "Wildcat Ridge Trail",
+    "9694423": "Wildcat River Trail",
+    "18319298": "Appalachian Trail"
+  },
+  "routes": {
+    "18829156": {
+      "name": "Wildcat Valley Trail",
+      "kind": "tour"
+    },
+    "18833629": {
+      "name": "Appalachian Trail",
+      "kind": "hike"
+    },
+    "42185274": {
+      "name": "Tuckerman Ravine Trail",
+      "kind": "hike"
+    },
+    "44896401": {
+      "name": "John Sherburne Ski Trail",
+      "kind": "tour"
+    },
+    "44896442": {
+      "name": "Hillmans Highway",
+      "kind": "tour"
+    },
+    "44899227": {
+      "name": "Appalachian Trail",
+      "kind": "hike"
+    },
+    "51165396": {
+      "name": "Appalachian Trail",
+      "kind": "hike"
+    },
+    "55227740": {
+      "name": "Wildcat Ridge Trail",
+      "kind": "hike"
+    },
+    "267482356": {
+      "name": "Wild River Trail",
+      "kind": "hike"
+    },
+    "267483676": {
+      "name": "Wildcat River Trail",
+      "kind": "hike"
+    },
+    "482673262": {
+      "name": "Gulf of Slides Ski Trail",
+      "kind": "tour"
+    },
+    "483074541": {
+      "name": "GoS Bushwhack",
+      "kind": "tour"
+    },
+    "487189635": {
+      "name": "Crossover #7",
+      "kind": "tour"
+    },
+    "491783967": {
+      "name": "Crossover #2",
+      "kind": "tour"
+    },
+    "491783968": {
+      "name": "Crossover #3",
+      "kind": "tour"
+    },
+    "546554481": {
+      "name": "Wildcat River Trail",
+      "kind": "hike"
+    },
+    "546799121": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "554642745": {
+      "name": "Hayes Copp Ski Trail",
+      "kind": "tour"
+    },
+    "579997811": {
+      "name": "Graham Trail",
+      "kind": "tour"
+    },
+    "607800974": {
+      "name": "Crossover #5",
+      "kind": "tour"
+    },
+    "615041330": {
+      "name": "John Sherburne Ski Trail",
+      "kind": "tour"
+    },
+    "697105317": {
+      "name": "Connie's Way Xc",
+      "kind": "tour"
+    },
+    "697106267": {
+      "name": "Leavitt's Link",
+      "kind": "tour"
+    },
+    "860249786": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "860250311": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "886561758": {
+      "name": "Little Headwall",
+      "kind": "tour"
+    },
+    "1051033127": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "1051033128": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "1504242100": {
+      "name": "Thompson Brook Trail",
+      "kind": "tour"
+    },
+    "1504242101": {
+      "name": "Thompson Brook Trail",
+      "kind": "tour"
+    }
+  },
+  "lodges": {
+    "252491032": {
+      "name": "Wildcat Base Lodge",
+      "url": "https://www.skiwildcat.com/",
+      "description": "At the foot of Wildcat Express in Pinkham Notch.",
+      "dining": "Check the lodge for current dining options.",
+      "services": "Main base area"
+    },
+    "252491150": {
+      "name": "Bobcat Lodge",
+      "url": "https://www.skiwildcat.com/",
+      "description": "In the Wildcat base area.",
+      "dining": "Check the base area for current dining options.",
+      "services": "Check local signage for access."
+    },
+    "252491948": {
+      "name": "The Den",
+      "url": "https://www.skiwildcat.com/",
+      "description": "Near the base of the Wildcat lifts.",
+      "dining": "Check the base area for current dining options.",
+      "services": "Check local signage for access."
+    }
+  },
+  "roads": [
+    "White Mountain Road",
+    "Mount Washington Auto Road",
+    "Pinkham Notch Road"
+  ],
+  "areas": [
+    {
+      "name": "Wildcat Mountain",
+      "coordinates": [44.259206, -71.201607]
+    },
+    {
+      "name": "Mount Washington",
+      "coordinates": [44.270491, -71.3033]
+    },
+    {
+      "name": "Wildcat D",
+      "coordinates": [44.249414, -71.223583]
+    },
+    {
+      "name": "Base Lodge",
+      "coordinates": [44.264093, -71.239324]
+    },
+    {
+      "name": "Bobcat Lodge",
+      "coordinates": [44.263094, -71.238209]
+    },
+    {
+      "name": "The Den",
+      "coordinates": [44.262752, -71.240476]
+    },
+    {
+      "name": "Bonus Woods",
+      "coordinates": [44.264021, -71.225386]
+    },
+    {
+      "name": "Tree Skiing",
+      "coordinates": [44.260088, -71.24169]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Wildcat",
+      "target": [-190, 30],
+      "elevation_m": 888.7096774193549,
+      "eye": [-2650, 1680, -3940],
+      "narrow": {
+        "target": [-80, 0],
+        "elevation_m": 933.8709677419355,
+        "eye": [-3100, 2050, -4800]
+      },
+      "readout": [752, 954],
+      "width_m": 6296,
+      "icon": "peak"
+    },
+    {
+      "name": "Lynx",
+      "target": [130, 140],
+      "elevation_m": 908.0645161290322,
+      "eye": [-900, 880, -1830],
+      "readout": [130, 140],
+      "width_m": 2776,
+      "icon": "camera"
+    },
+    {
+      "name": "Pinkham Notch",
+      "target": [-3000, 0],
+      "elevation_m": 1159.6774193548388,
+      "eye": [3700, 2380, 660],
+      "readout": [-3000, 0],
+      "width_m": 5561,
+      "icon": "camera"
+    },
+    {
+      "name": "Top-down",
+      "target": [0, 0],
+      "elevation_m": 843.5483870967741,
+      "eye": [0, 4830, 1],
+      "readout": [0, 0],
+      "width_m": 6038,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [44.249414, -71.223583],
+      "elevation_m": 1236
+    },
+    "base": {
+      "coordinates": [44.264093, -71.239324],
+      "elevation_m": 591
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/GYX/36,79/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KHIE/observations?limit=100",
+      "label": "KHIE"
+    }
+  }
+}

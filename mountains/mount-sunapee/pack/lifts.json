@@ -1,0 +1,14 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"205154240","name":"Spruce Triple","archetype":"triple","seats":3,"path":[[226,-65],[256,-35],[287,-6],[339,42],[403,103],[469,165],[519,212],[560,251],[576,266],[610,298],[636,322]],"rise_m":127,"minutes":4,"estimated":false,"detachable":false},
+{"id":"205154242","name":"Sunapee Express Quad","archetype":"quad","seats":4,"path":[[-34,242],[-17,293],[-2,342],[26,437],[43,492],[67,573],[87,639],[111,720],[139,811],[168,908],[197,1005],[216,1068],[235,1133],[264,1228],[288,1308],[315,1399],[344,1493],[374,1594],[405,1699],[428,1775],[454,1860],[472,1919],[477,1936]],"rise_m":424,"minutes":6.1,"estimated":true,"detachable":true},
+{"id":"205154243","name":"North Peak Triple","archetype":"triple","seats":3,"path":[[110,77],[126,109],[153,162],[180,215],[218,291],[268,389],[286,424],[331,512],[374,598],[411,669],[445,737],[493,831],[534,913]],"rise_m":294,"minutes":7.1,"estimated":true,"detachable":false},
+{"id":"205154245","name":"Clipper Ship Quad","archetype":"quad","seats":4,"path":[[-191,82],[-233,75],[-299,65],[-309,64],[-353,58],[-433,46],[-528,32],[-570,25],[-644,14],[-687,8],[-710,4],[-724,2]],"rise_m":113,"minutes":4,"estimated":true,"detachable":false},
+{"id":"205154248","name":"Sunbowl Express Quad","archetype":"quad","seats":4,"path":[[1171,907],[1151,939],[1117,995],[1086,1048],[1045,1117],[1036,1132],[982,1224],[945,1285],[896,1368],[849,1448],[794,1540],[745,1621],[688,1718],[634,1808],[613,1844],[593,1877],[558,1937],[547,1955]],"rise_m":319,"minutes":4.2,"estimated":true,"detachable":true},
+{"id":"242371283","name":"Little Carpet","archetype":"carpet","seats":1,"path":[[-159,33],[-178,16]],"rise_m":2,"minutes":0.6,"estimated":true},
+{"id":"242371284","name":"Middle Carpet","archetype":"carpet","seats":1,"path":[[-136,-1],[-166,-25]],"rise_m":4,"minutes":0.9,"estimated":true},
+{"id":"242371286","name":"Flying Carpet","archetype":"carpet","seats":1,"path":[[-50,-40],[-144,-92]],"rise_m":15,"minutes":2.6,"estimated":true}
+]
+}

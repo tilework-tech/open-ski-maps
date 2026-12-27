@@ -1,0 +1,12 @@
+[
+  {
+    "id": "le-massif-access",
+    "targetType": "lift",
+    "targetId": "191007841",
+    "category": "access",
+    "title": "Check access to the marked zones",
+    "body": "These lines follow mapped backcountry ways. Access, maintenance, snow conditions and exits are unverified.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T09:50:00Z"
+  }
+]

@@ -1,0 +1,73 @@
+# Noridoc: engine
+
+Path: @/engine
+
+### Overview
+
+- The shared Three.js renderer. `mountSkiMap` in [index.js](index.js) draws any OpenSkiMountainPack v1 inside a container element.
+- It replaces a prototype that was hardwired to one resort. Everything specific to a mountain now comes from the pack, and [decoupled.test.mjs](../test/decoupled.test.mjs) fails if a renderer file names one.
+- This file documents the API and grid storage. [pack.schema.json](../pack.schema.json) describes every pack field, and [AGENTS.md](../AGENTS.md) holds the rules for changing the format.
+
+### How it fits into the larger codebase
+
+```
+mountains/<slug>/pack --> loadPack --> createPack --> index.js (state, controls)
+                                                       |-- world.js     WebGL 2
+                                                       |-- software.js  2D relief
+                                                       |-- inspect.js   cards, search, trail lines
+```
+
+- Packs come from [pipeline/](../pipeline/docs.md). The renderer does not run the JSON Schema. Full validation happens there, and [pack.js](pack.js) repeats only the checks a browser needs.
+- [pack.js](pack.js) and [conditions.js](conditions.js) use no DOM or WebGL because the pipeline imports them, for the grid codec and the weather snapshot. A change to either affects builds as well as the map.
+- [web/src/main.ts](../web/src/main.ts) is the host page. The engine never changes mountains or addresses itself. It reports the visitor's choice, and the [site](../web/docs.md) ends one map and mounts another.
+
+### Core Implementation
+
+- **API:** `mountSkiMap(container, source, options)` returns at once. The container needs a height. `source` is a pack folder URL, its `mountain.json` URL, or a pack object with grids as bytes or base64. [index.d.ts](index.d.ts) has the types.
+
+  | Returned       | Effect                                                                                 |
+  | -------------- | -------------------------------------------------------------------------------------- |
+  | `ready`        | Resolves to the decoded pack, or rejects after showing the reason in the container     |
+  | `destroy()`    | Removes the map and frees its graphics memory, also while loading                      |
+  | `select(id)`   | Pins a feature by pack ID. Returns whether it was found                                |
+  | `camera(view)` | Flies to a view by index or name. Returns whether it exists                            |
+  | `set(change)`  | Changes `time`, `weather`, `previous`, `paused` or `layers`. Unknown names are ignored |
+
+  | Option             | Effect                                                                                                            |
+  | ------------------ | ----------------------------------------------------------------------------------------------------------------- |
+  | `mountains`        | List of `{ slug, name, state }`. Replaces the title with a mountain switcher                                      |
+  | `onMountain(slug)` | Called when the visitor picks another mountain                                                                    |
+  | `home`             | Address of the All Mountains link, which appears beside the switcher                                              |
+  | `onHome()`         | Handles a plain click on that link. Clicks with a modifier key still open a new tab or window                     |
+  | `liveWeather`      | Fetches weather on load and then regularly, if the pack names its weather points. A failure keeps the last report |
+  | `openLink(url)`    | Receives external links, for hosts that control how visitors leave the page                                       |
+  | `layers`           | Starting layer switches by name, merged over the defaults                                                         |
+  | `renderer`         | `"2d"` forces the relief map that browsers without WebGL 2 get                                                    |
+  | `signal`           | Aborting it has the same effect as `destroy()`                                                                    |
+  | `fetch`            | Replaces `fetch` for pack files and weather                                                                       |
+
+- **Grid storage:** each `.bin` file is one zlib stream of square planes, row by row from the north-west corner. [pack.js](pack.js) predicts every cell from its west, north and north-west neighbors and stores the zigzag-coded difference. A plane starts with a byte that names its predictor, chosen by compressed size. In a `uint16` plane, all low bytes come before all high bytes. The coding is lossless. `mountain.json` gives each grid's size, type, spacing and scale, and a grid of another length is refused.
+- **Trust boundary:** `createPack` drops links that are not HTTP(S), refuses `dem` or `far` grids without a positive spacing and scale, refuses grids of the wrong length, and discards incomplete weather. Pack text is still untrusted after this, so it reaches the page through `textContent` or the `escape` helper in [hud.js](hud.js).
+- **Feature types:** `createPack` adds a runtime `type` to every feature: `trail`, `lift`, `offmap`, `lodge` or `place`. Pack files do not store it. [notes.js](notes.js) adds `pin` for dropped notes. Cards, search, status and notes all branch on `type`, while `kind` is the subtype from the pack.
+- **State:** `draw` in [index.js](index.js) owns one mutable `state` object (time, weather, layers, current view). Controls change it and call `update` or `conditions`, and the active renderer reads it. Both renderers offer almost the same methods, so the controls rarely need to know which one is running.
+- **Page isolation:** [ui.js](ui.js) creates a shadow root whose frame is a size container. [style.css](style.css) uses container queries, and `ui.local`, `ui.box`, `ui.width` and `ui.height` give positions relative to the map. Window sizes and raw `clientX` values are wrong for an embedded map.
+- **Ground cover:** [cover.js](cover.js) paints forest, roads, lift lines, runs, buildings and water into one texture at load. [terrain.js](terrain.js) colors the ground from it and also plants trees from it. Editing a trail, lift or road in a pack therefore changes the forest. Glades thin existing trees and never add any. A second texture holds the runs lit for night skiing, which glow in Night mode. The 2D relief draws the same runs as a glow beneath the trail colors.
+- **Lifts:** [lifts.js](lifts.js) lays out cables and towers, then draws each model with instancing. Distant lifts share one pool per model and color. Each sign gets its own detailed pool when the camera first comes close.
+- **Frame loop:** [world.js](world.js) keeps the last terrain color and depth. When only lifts move, it redraws just the lifts over that image.
+
+### Things to Know
+
+- **An area is not a descent.** Some runs are mapped only as an outline. With `area`, a trail's `path` is a closed outline, shaded in its grade color. It has no length, drop or pitch, and its card offers only the Full view. A glade area thins the forest inside it, and any other area clears it. On a backcountry feature, `area` marks a perimeter: it is drawn as a dashed line without shading, and the card says that it shows no descent.
+- **Route warnings come from the pack.** On backcountry features, `accessLabel` replaces the generic label for the route's kind on the card, and also shows under its marker. `maxSlope_deg` adds the steepest pitch, and `nearCliff` adds a possible cliff to that line.
+- **Retired lifts are history.** A `retired` lift is always closed and has no wait, whatever the operations file says. It still moves, while a lift that is closed for the day stops.
+- **Heights are relative.** Shader haze and cloud bands use a level where 0 is the resort base and 1 is its summit, so they sit correctly on tall and small mountains. The vertical has a lower limit to keep very flat resorts stable. Display height is exaggerated around a datum partway up the mountain.
+- **The first camera sets the hero side.** The place of the sun in the painted sky, the default lodge view and the area buttons all take their direction from `cameras[0].eye`. Changing that camera moves all of them. A lodge's own `view` overrides its framing.
+- **Shared lift endpoints are separated automatically.** When two lifts end at nearly the same point, each terminal slides along its own line to leave room for both bullwheels. Carpets and rope tows stay in place. Packs need no manual offset.
+- **Cleanup is a stack.** `draw` registers a cleanup for each resource once it exists. `release` aborts the shared signal, which removes page listeners, then runs the stack in reverse. The first entry loses the WebGL context if the renderer has not already done so, which covers a failure before the renderer exists. A failed load releases everything but keeps the host element to show the reason.
+- **The model cache is shared.** [astra/models.js](astra/models.js) caches lift geometry for the whole module, and disposing one map clears it for every map on the page.
+- **Keyboard ownership:** page-level shortcuts act only when `ui.listening()` is true. That means the map has focus, or nothing has focus and the pointer is over the map or the map fills the window. `ui.typing` reads the composed path because events from a shadow root report the host as their target.
+- **Missing status is not closed status.** Without an operations file, [operations.js](operations.js) reports `known: false`. Everything except retired lifts draws as open, cards say that status is not available, and the closed-trails switch is hidden. A feature that an existing file omits counts as open.
+- **Views borrow layers.** A camera can list layers to switch on. The next view switches off only those that were off before. If the visitor uses a layer's switch, that layer stops being borrowed.
+- **Live weather has its own link check.** [conditions.js](conditions.js) follows NWS links only to the official NWS API, so a pack cannot send a visitor's browser to another server.
+
+Created and maintained by Nori.

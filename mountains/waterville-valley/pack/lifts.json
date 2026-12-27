@@ -1,0 +1,16 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"18836420","name":"Tecumseh Express","path":[[980,-596],[928,-576],[878,-557],[808,-530],[721,-497],[642,-466],[601,-451],[533,-424],[438,-388],[367,-361],[288,-330],[235,-310],[200,-297],[146,-276],[75,-249],[2,-221],[-77,-191],[-161,-158],[-250,-124],[-326,-95],[-412,-62],[-464,-42],[-512,-23],[-525,-19],[-537,-14],[-573,0]],"archetype":"bubble-6","seats":6,"detachable":true,"rise_m":483,"minutes":6,"estimated":false,"terminal":"dome","color":"#617380"},
+{"id":"18836422","name":"Valley Run High Speed Quad","path":[[977,-508],[948,-476],[881,-413],[831,-366],[802,-339],[769,-308],[710,-253],[668,-213],[632,-179],[577,-128],[516,-71],[472,-30],[427,12],[378,59],[327,106],[262,168],[195,230],[148,275],[118,302],[100,319]],"archetype":"quad","seats":4,"detachable":true,"rise_m":208,"minutes":4.1,"estimated":true,"terminal":"wedge"},
+{"id":"18837877","name":"Pasture J-Bar","path":[[1051,-654],[811,-755]],"archetype":"surface","seats":1,"detachable":false,"rise_m":32,"minutes":1.9,"estimated":true,"terminal":"plain"},
+{"id":"86468740","name":"Northside Double","path":[[-139,-582],[-178,-534],[-219,-483],[-278,-410],[-342,-331],[-395,-265],[-430,-223],[-472,-170],[-491,-146],[-523,-107],[-562,-58],[-590,-23],[-615,7]],"archetype":"double","seats":2,"detachable":false,"rise_m":241,"minutes":5.8,"estimated":true,"terminal":"plain"},
+{"id":"143897034","name":"Lower Meadows Double","path":[[1209,-483],[1199,-473],[1173,-447],[1141,-414],[1088,-360],[1046,-317],[1003,-274]],"archetype":"double","seats":2,"detachable":false,"rise_m":49,"minutes":2.2,"estimated":true,"terminal":"plain"},
+{"id":"143897038","name":"Sunnyside Triple","path":[[244,146],[175,137],[123,130],[67,122],[42,119],[-14,111],[-85,102],[-160,92],[-242,81],[-282,75],[-340,67],[-380,62],[-449,53],[-492,47],[-525,43],[-584,35]],"archetype":"triple","seats":3,"detachable":false,"rise_m":303,"minutes":6.5,"estimated":true,"terminal":"plain"},
+{"id":"143938380","name":"Kinder Park Lift","path":[[1049,-666],[981,-700]],"archetype":"surface","seats":1,"detachable":false,"rise_m":9,"minutes":0.6,"estimated":true,"terminal":"plain"},
+{"id":"766381841","name":"Green Peak Triple","path":[[1012,-481],[978,-414],[939,-345],[896,-268],[851,-188],[828,-147],[800,-97],[748,-3],[685,109],[636,197],[580,297],[548,354],[512,419],[470,494],[445,538],[415,592],[401,618]],"archetype":"triple","seats":3,"detachable":false,"rise_m":304,"minutes":9.4,"estimated":true,"terminal":"plain"},
+{"id":"766382966","name":"High Country T-Bar","path":[[-697,-37],[-1186,70]],"archetype":"surface","seats":2,"detachable":false,"rise_m":122,"minutes":3.7,"estimated":true,"terminal":"plain","surface":"t-bar"},
+{"id":"1381824209","name":"White Peaks T-Bar","path":[[897,-592],[140,-292]],"archetype":"surface","seats":2,"detachable":false,"rise_m":256,"minutes":6.2,"estimated":true,"terminal":"plain","surface":"t-bar"}
+]
+}

@@ -1,42 +1,6 @@
 [
-  {
-    "id": "smugglers-notch-1",
-    "targetType": "offmap",
-    "targetId": "48775843",
-    "title": "Winter road closure",
-    "body": "The pass on VT 108 closes to vehicles in winter. The map shows the road alignment through the Notch. Check current restrictions and conditions before travel.",
-    "category": "closure",
-    "author": "Open Ski Maps",
-    "createdAt": "2026-12-27T09:00:00Z"
-  },
-  {
-    "id": "smugglers-notch-2",
-    "targetType": "offmap",
-    "targetId": "185980437",
-    "title": "Sterling Pond hiking trail",
-    "body": "This hiking path is included for orientation. Winter access, snow coverage and skiability are unverified.",
-    "category": "backcountry",
-    "author": "Open Ski Maps",
-    "createdAt": "2026-12-27T09:00:00Z"
-  },
-  {
-    "id": "smugglers-notch-3",
-    "targetType": "trail",
-    "targetId": "841354958",
-    "title": "The Black Hole",
-    "body": "This glade has a local triple-black rating. The shared map uses its highest difficulty color. The lidar profile includes a possible cliff. Follow posted closures and patrol guidance.",
-    "category": "hazard",
-    "author": "Open Ski Maps",
-    "createdAt": "2026-12-27T09:00:00Z"
-  },
-  {
-    "id": "smugglers-notch-4",
-    "targetType": "lift",
-    "targetId": "19699974",
-    "title": "Sterling and the Notch",
-    "body": "Birthday Bowls and Back Bowls have no verified lines in this dataset. Do not infer access or a return route from tree spacing or nearby hiking paths.",
-    "category": "backcountry",
-    "author": "Open Ski Maps",
-    "createdAt": "2026-12-27T09:00:00Z"
-  }
+{"id":"smugglers-notch-1","targetType":"offmap","targetId":"48775843","title":"Winter road closure","body":"The pass on VT 108 closes to vehicles in winter. The map shows the road alignment through the Notch. Check current restrictions and conditions before travel.","category":"closure","author":"Open Ski Maps","createdAt":"2026-12-27T09:00:00Z"},
+{"id":"smugglers-notch-2","targetType":"offmap","targetId":"185980437","title":"Sterling Pond hiking trail","body":"This hiking path is included for orientation. Winter access, snow coverage and skiability are unverified.","category":"backcountry","author":"Open Ski Maps","createdAt":"2026-12-27T09:00:00Z"},
+{"id":"smugglers-notch-3","targetType":"trail","targetId":"841354958","title":"The Black Hole","body":"This glade has a local triple-black rating. The shared map uses its highest difficulty color. The lidar profile includes a possible cliff. Follow posted closures and patrol guidance.","category":"hazard","author":"Open Ski Maps","createdAt":"2026-12-27T09:00:00Z"},
+{"id":"smugglers-notch-4","targetType":"lift","targetId":"19699974","title":"Sterling and the Notch","body":"Birthday Bowls and Back Bowls have no verified lines in this dataset. Do not infer access or a return route from tree spacing or nearby hiking paths.","category":"backcountry","author":"Open Ski Maps","createdAt":"2026-12-27T09:00:00Z"}
 ]

@@ -1,227 +1,272 @@
 {
-  "format": "OpenSkiMountainPack v1",
-  "region": "Vermont, USA",
-  "schema": "OpenSkiMountainPack",
+  "format": "OpenSkiMountainPack",
   "version": 1,
-  "statusSource": "sample-until-resort-feed",
-  "credits": {
-    "osm": "© OpenStreetMap contributors · ODbL 1.0",
-    "canopy": "Meta/WRI canopy height v2 · CC BY 4.0 · Imagery © 2016 Vantor",
-    "weather": "Open-Meteo · CC BY 4.0 and NWS Burlington",
-    "terrain": "USGS 3DEP and 3DHP"
-  },
-  "radius": 6000,
-  "slug": "smugglers-notch",
   "id": "smugglers-notch",
-  "eastScale": 79428,
-  "southScale": 111124,
-  "latitude": 44.575,
-  "longitude": -72.79,
-  "order": 2,
+  "slug": "smugglers-notch",
   "name": "Smugglers’ Notch Resort",
-  "shortName": "Smuggs",
-  "corridors": {
-    "391736": "Long Trail",
-    "7129170": "Sterling Pond Trail",
-    "7137330": "Catamount Trail"
-  },
-  "nws": [
-    "https://api.weather.gov/gridpoints/BTV/103,63/forecast/hourly",
-    "https://api.weather.gov/gridpoints/BTV/102,63/forecast/hourly"
+  "region": "Ice Coast",
+  "state": "Vermont",
+  "country": "US",
+  "website": "https://www.smuggs.com/",
+  "center": [
+    44.575,
+    -72.79
   ],
-  "views": [
-    [
-      "Smugglers’ Notch",
-      1340,
-      -110,
-      80,
-      -4880,
-      2100,
-      -4670
+  "bounds": [
+    -72.86554011179938,
+    44.52100626327346,
+    -72.71445988820064,
+    44.62899373672654
+  ],
+  "timezone": "America/New_York",
+  "projection": {
+    "origin": [
+      44.575,
+      -72.79
     ],
-    [
-      "Madonna",
-      1900,
-      158,
-      900,
-      -1850,
-      970,
-      -1570
-    ],
-    [
-      "Sterling",
-      1260,
-      185,
-      1060,
-      200,
-      1020,
-      -2300
-    ],
-    [
-      "Top-down",
-      1460,
-      85,
-      15,
-      0,
-      6230,
-      1
-    ],
-    [
-      "Morse Mountain",
-      1110,
-      -205,
-      -1040,
-      -2210,
-      1010,
-      -1130
+    "metersPerDegree": [
+      111124,
+      79428
     ]
-  ],
-  "portrait": [
-    1450,
-    100,
-    250,
-    -6030,
-    2710,
-    -5020
-  ],
-  "url": "https://www.smuggs.com/",
-  "resortBoundary": 1228354294,
-  "resortBounds": [
-    -72.7867371,
-    44.5566862,
-    -72.753349,
-    44.589718
-  ],
-  "peaks": [
-    356553783,
-    356553885
-  ],
-  "summit": 356553783,
-  "lodges": [
-    [
-      51348233,
-      "Base Lodge",
-      "Between the Madonna and Sterling doubles.",
-      "Base Lodge Cafeteria and Black Bear Tavern",
-      "125 Sterling Drive"
-    ],
-    [
-      979432329,
-      "The Village Lodge",
-      "At the foot of Morse Mountain, beside the Village Lift.",
-      "Morse Mountain Grille nearby",
-      "121 Village Center Drive"
-    ]
-  ],
-  "baseLodges": [
-    51348233,
-    979432329
-  ],
-  "roads": [
-    "Vermont Route 108 South",
-    "Sterling Drive",
-    "Village Center Drive",
-    "Morse Drive",
-    "Mogul Mouse Drive"
-  ],
-  "sampleClosed": [
-    46349729,
-    46370886
-  ],
-  "uphill": [],
-  "bubbles": {},
-  "terminals": {},
-  "gladeWays": [
-    910849800
-  ],
-  "gradeOverrides": {
-    "841354958": "expert"
   },
-  "excludedLifts": [],
-  "extraPistes": [
-    841354958
-  ],
-  "liftNames": {
-    "19699972": "Madonna I",
-    "46349729": "Madonna II",
-    "841354960": "Unnamed magic carpet"
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 1115,
+    "base_m": 339
   },
-  "occupancy": {
-    "46349729": 2,
-    "46349737": 2,
-    "46370296": 2,
-    "46370886": 2,
-    "46371620": 2
+  "stats": {
+    "lifts": 9,
+    "trails": 110,
+    "vertical_m": 776,
+    "trailLength_km": 51,
+    "easy": 15,
+    "intermediate": 63,
+    "advanced": 26,
+    "expert": 6,
+    "glades": 17,
+    "lit": 0,
+    "longestRun_m": 2394
   },
-  "liftTypes": {
-    "46371620": "t-bar"
+  "nightSkiing": {
+    "available": null,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
   },
-  "localGrades": {
-    "841354958": "Triple black diamond"
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
   },
-  "references": {
-    "notch": "https://www.vtstateparks.com/parks/smugglers-notch",
-    "blackHole": "https://www.onthesnow.com/northern-vermont/smugglers-notch-resort/trailmap",
-    "sterlingTBar": "https://liftblog.com/sterling-t-bar-smugglers-notch-vt/",
-    "worldcover": "ESA WorldCover 2021 v200 · CC BY 4.0",
-    "boundary": "https://www.openstreetmap.org/way/1228354294",
-    "osm": "https://download.geofabrik.de/north-america/us/vermont/vermont-261226.osm.pbf",
-    "lifts": "https://www.skiresort.info/ski-resort/smugglers-notch/ski-lifts/"
-  },
-  "weather": [
+  "areas": [
     {
-      "latitude": 44.56134,
-      "longitude": -72.758475,
-      "elevation": 1113,
-      "url": "https://api.weather.gov/gridpoints/BTV/103,63/forecast/hourly"
+      "name": "Base Lodge",
+      "point": [
+        1214,
+        294
+      ]
     },
     {
-      "latitude": 44.572354,
-      "longitude": -72.774716,
-      "elevation": 495,
-      "url": "https://api.weather.gov/gridpoints/BTV/102,63/forecast/hourly"
+      "name": "Village Lodge",
+      "point": [
+        242,
+        -1528
+      ]
+    },
+    {
+      "name": "Madonna Peak",
+      "point": [
+        2504,
+        1518
+      ]
+    },
+    {
+      "name": "Morse Mountain",
+      "point": [
+        3035,
+        -160
+      ]
     }
   ],
-  "sources": {
-    "lidar": {
-      "x68y495": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VT_Statewide_A23/TIFF/USGS_1M_18_x68y495_VT_Statewide_A23.tif",
-      "x67y494": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VT_Statewide_A23/TIFF/USGS_1M_18_x67y494_VT_Statewide_A23.tif",
-      "x66y495": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VT_Statewide_A23/TIFF/USGS_1M_18_x66y495_VT_Statewide_A23.tif",
-      "x66y494": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VT_Statewide_A23/TIFF/USGS_1M_18_x66y494_VT_Statewide_A23.tif",
-      "x67y495": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VT_Statewide_A23/TIFF/USGS_1M_18_x67y495_VT_Statewide_A23.tif",
-      "x68y494": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VT_Statewide_A23/TIFF/USGS_1M_18_x68y494_VT_Statewide_A23.tif"
+  "cameras": [
+    {
+      "name": "Smugglers’ Notch",
+      "target": [
+        1340,
+        80
+      ],
+      "elevation_m": 579.0322580645161,
+      "eye": [
+        -4880,
+        2100,
+        -4670
+      ],
+      "width_m": 8842,
+      "narrow": {
+        "target": [
+          1450,
+          250
+        ],
+        "elevation_m": 714.516129032258,
+        "eye": [
+          -6030,
+          2710,
+          -5020
+        ]
+      },
+      "icon": "peak"
     },
-    "canopy": [
-      "0302330002",
-      "0302330003",
-      "0302330020",
-      "0302330021"
-    ],
-    "canopyFallback": {
-      "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N42W075_Map.tif",
-      "pixels": 76941,
-      "trees": 73940
+    {
+      "name": "Madonna",
+      "target": [
+        1900,
+        900
+      ],
+      "elevation_m": 751.9354838709678,
+      "eye": [
+        -1850,
+        970,
+        -1570
+      ],
+      "width_m": 3266,
+      "icon": "camera"
     },
-    "outer": [
-      "n45w074",
-      "n45w073"
+    {
+      "name": "Sterling",
+      "target": [
+        1260,
+        1060
+      ],
+      "elevation_m": 769.3548387096774,
+      "eye": [
+        200,
+        1020,
+        -2300
+      ],
+      "width_m": 3155,
+      "icon": "camera"
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        1460,
+        15
+      ],
+      "elevation_m": 704.8387096774194,
+      "eye": [
+        0,
+        6230,
+        1
+      ],
+      "width_m": 7788,
+      "icon": "focus"
+    },
+    {
+      "name": "Morse Mountain",
+      "target": [
+        1110,
+        -1040
+      ],
+      "elevation_m": 517.741935483871,
+      "eye": [
+        -2210,
+        1010,
+        -1130
+      ],
+      "width_m": 3350,
+      "icon": "camera"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        44.56134,
+        -72.758475
+      ],
+      "elevation_m": 1113
+    },
+    "base": {
+      "coordinates": [
+        44.572354,
+        -72.774716
+      ],
+      "elevation_m": 495
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/BTV/103,63/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KMVL/observations?limit=240",
+      "label": "NWS KMVL"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Forest gaps filled from ESA WorldCover 2021 v200",
+      "url": "https://esa-worldcover.org/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo · NWS KMVL",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T10:11:20.752Z",
+    "by": "convert/convert.mjs",
+    "osm": "2026-12-26T21:21:21Z",
+    "elevation": [
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VT_Statewide_A23/TIFF/USGS_1M_18_x68y495_VT_Statewide_A23.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VT_Statewide_A23/TIFF/USGS_1M_18_x67y494_VT_Statewide_A23.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VT_Statewide_A23/TIFF/USGS_1M_18_x66y495_VT_Statewide_A23.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VT_Statewide_A23/TIFF/USGS_1M_18_x66y494_VT_Statewide_A23.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VT_Statewide_A23/TIFF/USGS_1M_18_x67y495_VT_Statewide_A23.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VT_Statewide_A23/TIFF/USGS_1M_18_x68y494_VT_Statewide_A23.tif"
     ],
-    "hydro": "https://hydro.nationalmap.gov/arcgis/rest/services/3DHP_all/MapServer/50/query",
-    "osm": "2026-12-26T21:21:21Z"
+    "warnings": []
   },
   "files": {
-    "terrain": "field.json",
-    "cliffs": "cliffs.json",
-    "canopy": "cover.png",
-    "lighting": "lighting.png",
-    "vectors": "osm.json",
-    "notes": "notes.json",
-    "weather": "snapshot.json"
-  },
-  "areaNames": [
-    "Base Lodge",
-    "Village Lodge",
-    "Madonna Peak",
-    "Morse Mountain"
-  ]
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
 }

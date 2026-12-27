@@ -1,0 +1,321 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "wachusett-mountain",
+  "name": "Wachusett Mountain",
+  "slug": "wachusett-mountain",
+  "region": "Ice Coast",
+  "state": "Massachusetts",
+  "country": "US",
+  "website": "https://www.wachusett.com/",
+  "center": [42.499, -71.887],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [-71.89544, 42.48862, -71.88166, 42.50387],
+  "elevation": {
+    "summit_m": 603,
+    "base_m": 314
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit runs"
+  },
+  "lifts": {
+    "90943168": {
+      "name": "Vickery Bowl Triple",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "90943173": {
+      "name": "Monadnock Express Quad",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": true,
+      "terminal": "plain"
+    },
+    "90943179": {
+      "name": "Minuteman Express Quad",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": true,
+      "terminal": "plain"
+    },
+    "90943188": {
+      "name": "Polar Express",
+      "archetype": "six",
+      "seats": 6,
+      "detachable": true,
+      "terminal": "plain"
+    },
+    "255822012": {
+      "name": "Ollie's Carpet",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "255822013": {
+      "name": "Polar Carpet",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "255822082": {
+      "name": "Easy Rider Carpet",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "1055164607": {
+      "name": "Whittier's Teaching Meadow",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "trails": {
+    "1246414071": {
+      "difficulty": null
+    }
+  },
+  "corridors": {
+    "5503042": "Midstate Trail"
+  },
+  "routes": {
+    "9481501": {
+      "name": "West Road",
+      "kind": "tour"
+    },
+    "9481693": {
+      "name": "Midstate Trail",
+      "kind": "hike"
+    },
+    "9494132": {
+      "name": "Echo Lake Road",
+      "kind": "tour"
+    },
+    "9494208": {
+      "name": "Midstate Trail",
+      "kind": "hike"
+    },
+    "9494328": {
+      "name": "State Administration Road",
+      "kind": "tour"
+    },
+    "75607124": {
+      "name": "Midstate Trail",
+      "kind": "hike"
+    },
+    "77078647": {
+      "name": "West Side Trail",
+      "kind": "hike"
+    },
+    "77078648": {
+      "name": "Harrington/Mid State Trail",
+      "kind": "hike"
+    },
+    "77078653": {
+      "name": "Semuhenna Trail",
+      "kind": "hike"
+    },
+    "77078654": {
+      "name": "Mountain House Trail",
+      "kind": "hike"
+    },
+    "77078657": {
+      "name": "Midstate Trail",
+      "kind": "hike"
+    },
+    "77306219": {
+      "name": "Old Indian Trail",
+      "kind": "hike"
+    },
+    "77306234": {
+      "name": "Balance Rock Trail",
+      "kind": "hike"
+    },
+    "77306237": {
+      "name": "Old Indian Trail",
+      "kind": "hike"
+    },
+    "96778118": {
+      "name": "Echo Lake Trail",
+      "kind": "hike"
+    },
+    "159915612": {
+      "name": "Harrington/Mid State Trail",
+      "kind": "hike"
+    },
+    "159915613": {
+      "name": "Bicentennial Trail",
+      "kind": "hike"
+    },
+    "160288609": {
+      "name": "Pine Hill Trail",
+      "kind": "hike"
+    },
+    "225053585": {
+      "name": "Midstate Trail",
+      "kind": "hike"
+    },
+    "835865351": {
+      "name": "Midstate Trail",
+      "kind": "hike"
+    },
+    "954738803": {
+      "name": "Midstate Trail",
+      "kind": "hike"
+    },
+    "954738809": {
+      "name": "Midstate Trail",
+      "kind": "hike"
+    },
+    "956121204": {
+      "name": "Midstate Trail",
+      "kind": "hike"
+    },
+    "956535973": {
+      "name": "Midstate Trail",
+      "kind": "hike"
+    },
+    "957662016": {
+      "name": "Mountain House Trail",
+      "kind": "hike"
+    },
+    "958158020": {
+      "name": "Midstate Trail",
+      "kind": "hike"
+    },
+    "958158023": {
+      "name": "Midstate Trail",
+      "kind": "hike"
+    },
+    "958248827": {
+      "name": "Midstate Trail",
+      "kind": "hike"
+    },
+    "958248828": {
+      "name": "Mountain House Trail",
+      "kind": "hike"
+    },
+    "958248829": {
+      "name": "Midstate Trail",
+      "kind": "hike"
+    },
+    "965260280": {
+      "name": "Harrington/Mid State Trail",
+      "kind": "hike"
+    },
+    "965373047": {
+      "name": "Midstate Trail",
+      "kind": "hike"
+    },
+    "1360080288": {
+      "name": "Echo Lake Road",
+      "kind": "tour"
+    }
+  },
+  "lodges": {
+    "90943187": {
+      "name": "Wachusett Base Lodge",
+      "url": "https://www.wachusett.com/",
+      "description": "At the foot of the Polar Express in Princeton.",
+      "dining": "Check the base lodge for daily dining options.",
+      "services": "Main base area"
+    },
+    "217267441": {
+      "name": "Bullock Lodge",
+      "url": "https://www.wachusett.com/",
+      "description": "Partway up Mount Wachusett.",
+      "dining": "Check seasonal opening hours at the base.",
+      "services": "On-mountain lodge"
+    }
+  },
+  "roads": [
+    "Redemption Rock Trail",
+    "Worcester Road",
+    "State Road East",
+    "Hager Park Road",
+    "Redemption Rock Trail South",
+    "Main Street",
+    "Mountain Road",
+    "Redemption Rock Trail North",
+    "George Stanton Highway"
+  ],
+  "areas": [
+    {
+      "name": "Mount Wachusett",
+      "coordinates": [42.489053, -71.886842]
+    },
+    {
+      "name": "Base Lodge",
+      "coordinates": [42.502403, -71.886112]
+    },
+    {
+      "name": "Bullock Lodge",
+      "coordinates": [42.499234, -71.885637]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Wachusett",
+      "target": [-70, 270],
+      "elevation_m": 443.5483870967742,
+      "eye": [430, 1150, -2770],
+      "narrow": {
+        "target": [-177, 260],
+        "elevation_m": 443.5483870967742,
+        "eye": [366, 1296, -2478]
+      },
+      "readout": [13, 1105],
+      "width_m": 3787,
+      "icon": "peak"
+    },
+    {
+      "name": "Polar Express",
+      "target": [26, 510],
+      "elevation_m": 488.7096774193549,
+      "eye": [150, 710, -1600],
+      "readout": [26, 510],
+      "width_m": 2196,
+      "icon": "camera"
+    },
+    {
+      "name": "Reservation",
+      "target": [0, 840],
+      "elevation_m": 495.1612903225806,
+      "eye": [-2790, 1450, 450],
+      "readout": [0, 840],
+      "width_m": 3970,
+      "icon": "camera"
+    },
+    {
+      "name": "Top-down",
+      "target": [-70, 270],
+      "elevation_m": 443.5483870967742,
+      "eye": [0, 3500, 1],
+      "readout": [-70, 270],
+      "width_m": 4375,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [42.489053, -71.886842],
+      "elevation_m": 611
+    },
+    "base": {
+      "coordinates": [42.502403, -71.886112],
+      "elevation_m": 314
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/BOX/43,102/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KFIT/observations?limit=100",
+      "label": "KFIT"
+    }
+  }
+}

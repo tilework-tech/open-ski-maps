@@ -1,0 +1,206 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "mont-sainte-anne-qc",
+  "name": "Mont-Sainte-Anne",
+  "slug": "mont-sainte-anne",
+  "region": "Ice Coast",
+  "state": "Québec",
+  "country": "CA",
+  "website": "https://mont-sainte-anne.com/en/",
+  "center": [47.075, -70.905],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [-70.94666, 47.07354, -70.90538, 47.10127],
+  "elevation": {
+    "base_m": 178,
+    "summit_m": 805
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lighting tags"
+  },
+  "lifts": {
+    "198869894": {
+      "name": "L'Étoile Filante",
+      "archetype": "gondola",
+      "seats": 8,
+      "detachable": true
+    },
+    "200084002": {
+      "name": "La Montée Magique",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false
+    },
+    "200084004": {
+      "name": "Le Mille-Pattes",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false
+    },
+    "200084006": {
+      "name": "L'Express du Sud",
+      "archetype": "bubble-4",
+      "seats": 4,
+      "detachable": true,
+      "color": "#085af8"
+    },
+    "200084331": {
+      "name": "L'Échappée",
+      "archetype": "surface",
+      "seats": 2,
+      "detachable": false,
+      "surface": "t-bar"
+    },
+    "200084332": {
+      "name": "L'Express du Nord",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": true
+    },
+    "200084333": {
+      "name": "La Tortue",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false
+    },
+    "200084334": {
+      "name": "La Corde Raide",
+      "archetype": "surface",
+      "seats": 2,
+      "detachable": false,
+      "surface": "t-bar"
+    },
+    "243716790": {
+      "name": "Panorama Express",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": true
+    }
+  },
+  "trails": {
+    "904601712": {
+      "difficulty": null
+    }
+  },
+  "corridors": {
+    "13370093": "Montee A",
+    "13370094": "Montee B",
+    "13370095": "Montee C",
+    "13370096": "Montee D"
+  },
+  "lodges": {
+    "391681263": {
+      "name": "Chalet du Sommet",
+      "url": "https://mont-sainte-anne.com/en/",
+      "description": "The summit chalet stands near L’Étoile Filante, between the south and north faces."
+    },
+    "391681269": {
+      "name": "Refuge du Versant Nord",
+      "url": "https://mont-sainte-anne.com/en/",
+      "description": "North-side shelter near the lower terminal of L’Express du Nord."
+    },
+    "391681273": {
+      "name": "Chalet Principal",
+      "url": "https://mont-sainte-anne.com/en/",
+      "description": "The main chalet sits beside the learning area at the foot of the south face."
+    },
+    "399353473": {
+      "name": "Chalet de la Crete",
+      "url": "https://mont-sainte-anne.com/en/",
+      "description": "The chalet lies along the ridge south of the summit."
+    }
+  },
+  "places": {
+    "Mont Sainte-Anne": {
+      "description": "Mapped peak · elevation from the local lidar grid.",
+      "url": "https://mont-sainte-anne.com/en/"
+    }
+  },
+  "roads": [
+    "Boulevard du Beau-Pré",
+    "Rue de la Tourbe",
+    "Boulevard les Neiges"
+  ],
+  "areas": [
+    {
+      "name": "Chalet du Sommet",
+      "coordinates": [47.087008, -70.930504]
+    },
+    {
+      "name": "Chalet Principal",
+      "coordinates": [47.075297, -70.906672]
+    },
+    {
+      "name": "Refuge du Versant Nord",
+      "coordinates": [47.098684, -70.939878]
+    },
+    {
+      "name": "Chalet de la Crete",
+      "coordinates": [47.080865, -70.934111]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "All terrain",
+      "icon": "peak",
+      "target": [-1241, -1066],
+      "elevation_m": 244,
+      "eye": [3122, 3383, 4337],
+      "width_m": 3977,
+      "narrow": {
+        "target": [-1017, -1201],
+        "elevation_m": 307,
+        "eye": [3774, 4839, 4839]
+      }
+    },
+    {
+      "name": "Versant Sud",
+      "icon": "camera",
+      "target": [-1148, -635],
+      "elevation_m": 489,
+      "eye": [1979, 2254, 1577],
+      "width_m": 3328
+    },
+    {
+      "name": "Versant Nord",
+      "icon": "camera",
+      "target": [-2373, -2017],
+      "elevation_m": 644,
+      "eye": [-683, 1280, -1288],
+      "width_m": 1906
+    },
+    {
+      "name": "Top-down",
+      "icon": "focus",
+      "target": [-1660, -1414],
+      "elevation_m": 553,
+      "eye": [0, 8116, 1],
+      "width_m": 3977,
+      "narrow": {
+        "target": [-1386, -1478],
+        "elevation_m": 553,
+        "eye": [0, 8376, 1]
+      }
+    },
+    {
+      "name": "Panorama",
+      "icon": "camera",
+      "target": [-1426, -660],
+      "elevation_m": 528,
+      "eye": [1380, 1726, 1291],
+      "width_m": 2514
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [47.0870059, -70.9304963],
+      "elevation_m": 786
+    },
+    "base": {
+      "coordinates": [47.0753109, -70.9066565],
+      "elevation_m": 177
+    },
+    "nws": null
+  }
+}

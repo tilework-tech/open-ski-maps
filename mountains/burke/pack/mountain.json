@@ -1,0 +1,255 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "burke",
+  "slug": "burke",
+  "name": "Burke Mountain",
+  "region": "Ice Coast",
+  "state": "Vermont",
+  "country": "US",
+  "website": "https://www.skiburke.com/",
+  "center": [
+    44.572,
+    -71.894
+  ],
+  "bounds": [
+    -71.96953630778528,
+    44.51800043199655,
+    -71.81846369221473,
+    44.62599956800346
+  ],
+  "timezone": "America/New_York",
+  "projection": {
+    "origin": [
+      44.572,
+      -71.894
+    ],
+    "metersPerDegree": [
+      111112,
+      79432
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 977,
+    "base_m": 371
+  },
+  "stats": {
+    "lifts": 5,
+    "trails": 74,
+    "vertical_m": 606,
+    "trailLength_km": 36.1,
+    "easy": 9,
+    "intermediate": 38,
+    "advanced": 20,
+    "expert": 5,
+    "glades": 14,
+    "lit": 0,
+    "longestRun_m": 3146
+  },
+  "nightSkiing": {
+    "available": null,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Sherburne Base",
+      "point": [
+        -1762,
+        -1738
+      ]
+    },
+    {
+      "name": "Mid-Burke Lodge",
+      "point": [
+        -618,
+        -1361
+      ]
+    },
+    {
+      "name": "Burke Summit",
+      "point": [
+        94,
+        163
+      ]
+    },
+    {
+      "name": "West Peak",
+      "point": [
+        -383,
+        98
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Burke Mountain",
+      "target": [
+        -730,
+        -1010
+      ],
+      "elevation_m": 532.5806451612904,
+      "eye": [
+        -2370,
+        1770,
+        -3920
+      ],
+      "width_m": 6139,
+      "narrow": {
+        "target": [
+          -620,
+          -935
+        ],
+        "elevation_m": 640.3225806451613,
+        "eye": [
+          -2400,
+          1680,
+          -3850
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "East Bowl",
+      "target": [
+        360,
+        -340
+      ],
+      "elevation_m": 824.1935483870968,
+      "eye": [
+        580,
+        700,
+        -1550
+      ],
+      "width_m": 2246,
+      "icon": "camera"
+    },
+    {
+      "name": "Sherburne",
+      "target": [
+        -1350,
+        -1390
+      ],
+      "elevation_m": 466.1290322580645,
+      "eye": [
+        -1550,
+        720,
+        -1100
+      ],
+      "width_m": 2541,
+      "icon": "camera"
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        -570,
+        -900
+      ],
+      "elevation_m": 650,
+      "eye": [
+        0,
+        4500,
+        1
+      ],
+      "width_m": 5625,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        44.570533,
+        -71.892817
+      ],
+      "elevation_m": 994
+    },
+    "base": {
+      "coordinates": [
+        44.587642,
+        -71.916182
+      ],
+      "elevation_m": 370
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/BTV/131,68/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KCDA/observations?limit=240",
+      "label": "NWS KCDA"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Forest gaps filled from ESA WorldCover 2021 v200",
+      "url": "https://esa-worldcover.org/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo · NWS KCDA",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T10:10:20.294Z",
+    "by": "convert/convert.mjs",
+    "osm": "2026-12-26T21:21:21Z",
+    "elevation": [
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VT_Statewide_A23/TIFF/USGS_1M_19_x27y494_VT_Statewide_A23.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VT_Statewide_A23/TIFF/USGS_1M_19_x26y495_VT_Statewide_A23.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VT_Statewide_A23/TIFF/USGS_1M_19_x26y494_VT_Statewide_A23.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VT_Statewide_A23/TIFF/USGS_1M_19_x27y495_VT_Statewide_A23.tif"
+    ],
+    "warnings": []
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

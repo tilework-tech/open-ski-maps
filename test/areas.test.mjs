@@ -1,0 +1,104 @@
+// Runs that OpenStreetMap maps only as an outline: a glade or a beginner area
+// without a centerline. The map must never pretend the outline is a descent.
+import test from "node:test";
+import assert from "node:assert/strict";
+import { createCanvas } from "@napi-rs/canvas";
+import { paintCover, paintLit } from "../engine/cover.js";
+import { createPack } from "../engine/pack.js";
+import { drawRoutes } from "../engine/routes.js";
+import { validatePack } from "../pipeline/lib/validate.mjs";
+import { resort } from "./fixtures/resort.mjs";
+
+const box = [
+  [-1000, -1600],
+  [-400, -1600],
+  [-400, -1200],
+  [-1000, -1200],
+  [-1000, -1600],
+];
+const inside = [-700, -1400];
+const zone = (extra = {}) => ({
+  id: "zone",
+  name: "Mapped Woods",
+  difficulty: "advanced",
+  path: box,
+  area: true,
+  ...extra,
+});
+function withRun(run) {
+  const raw = resort();
+  raw.trails.features.push(run);
+  return raw;
+}
+function ground(paint, run) {
+  const canvas = createCanvas(1, 1);
+  paint(createPack(withRun(run)), canvas);
+  const { width } = canvas,
+    at = (v) => Math.floor(((v + 2000) / 4000) * width);
+  const [red] = canvas
+    .getContext("2d")
+    .getImageData(at(inside[0]), at(inside[1]), 1, 1).data;
+  return red;
+}
+
+test("a glade area thins the trees inside it, and an open area clears them", () => {
+  const forest = ground(paintCover, zone({ path: [box[0], box[1]] }));
+  const glade = ground(paintCover, zone({ glade: true }));
+  const open = ground(paintCover, zone());
+  assert.ok(forest > 200, "dense outside any area");
+  assert.ok(glade > 30 && glade < 125, "spaced trees: " + glade);
+  assert.equal(open, 0);
+});
+test("a lit area glows all the way across at night", () => {
+  assert.equal(ground(paintLit, zone({ lit: true })), 255);
+  assert.equal(ground(paintLit, zone()), 0);
+});
+test("an area is shaded in its grade color, and a closed one only when asked for", () => {
+  const run = zone(),
+    square = [
+      [10, 10, false],
+      [90, 10, false],
+      [90, 90, false],
+      [10, 90, false],
+      [10, 10, false],
+    ];
+  function middle(change = {}, { shut = false, closed = false } = {}) {
+    const raw = withRun({ ...run, difficulty: "intermediate", ...change });
+    raw.operations.today.closedTrails = shut ? ["zone"] : [];
+    const pack = createPack(raw),
+      ctx = createCanvas(100, 100).getContext("2d");
+    drawRoutes(ctx, new Map([[pack.find("zone"), square]]), null, {
+      ops: pack.ops,
+      layers: { trails: true, closed },
+    });
+    return [...ctx.getImageData(50, 50, 1, 1).data];
+  }
+  const [r, g, b, alpha] = middle();
+  assert.ok(alpha > 20 && alpha < 160, "the ground stays visible");
+  assert.ok(b > r + 60 && b > g, "blue for intermediate");
+  assert.equal(middle({ area: undefined })[3], 0, "a loop is no area");
+  assert.equal(middle({}, { shut: true })[3], 0);
+  const faded = middle({}, { shut: true, closed: true })[3];
+  assert.ok(faded > 0 && faded < alpha);
+});
+test("an area must be a closed outline without a length, drop or pitch", () => {
+  assert.deepEqual(validatePack(withRun(zone())), []);
+  assert.match(
+    validatePack(withRun(zone({ path: box.slice(0, -1) }))).join(),
+    /zone.*outline/,
+  );
+  const { drop_m, maxSlope_deg, length_m } = {
+    length_m: 900,
+    drop_m: 100,
+    maxSlope_deg: 30,
+  };
+  for (const extra of [
+    { drop_m },
+    { maxSlope_deg },
+    { length_m, drop_m, maxSlope_deg },
+  ])
+    assert.match(
+      validatePack(withRun(zone(extra))).join(),
+      /zone.*length, drop or pitch/,
+    );
+});

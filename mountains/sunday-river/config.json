@@ -1,0 +1,341 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "sunday-river",
+  "name": "Sunday River",
+  "slug": "sunday-river",
+  "region": "Ice Coast",
+  "state": "Maine",
+  "country": "US",
+  "website": "https://www.sundayriver.com/",
+  "center": [44.475, -70.878],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [-70.91102, 44.45633, -70.84472, 44.49325],
+  "elevation": {
+    "summit_m": 956,
+    "base_m": 248
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "lifts": {
+    "181218173": {
+      "name": "Chondola",
+      "archetype": "chondola",
+      "seats": 6,
+      "detachable": true,
+      "terminal": "wedge"
+    },
+    "181218174": {
+      "name": "Upper Sundance Surface Lift",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "181218175": {
+      "name": "South Ridge Express",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": true,
+      "terminal": "wedge"
+    },
+    "181218314": {
+      "name": "White Cap Quad",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "181218315": {
+      "name": "North Peak Express",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": true,
+      "terminal": "wedge"
+    },
+    "181218316": {
+      "name": "Spruce Peak Triple",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "181218317": {
+      "name": "Quantum Leap Triple",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "198546880": {
+      "name": "White Heat Quad",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "198546882": {
+      "name": "Oz Quad",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "198546883": {
+      "name": "Aurora Peak Quad",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "198546884": {
+      "name": "Jordan 8",
+      "archetype": "bubble-8",
+      "seats": 8,
+      "detachable": true,
+      "terminal": "dome",
+      "color": "#ec2037"
+    },
+    "198546885": {
+      "name": "Little White Cap Quad",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "198546886": {
+      "name": "Jordan Mountain Double",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain",
+      "transfer": true
+    },
+    "198546887": {
+      "name": "Locke Mountain Triple",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "715995010": {
+      "name": "Alera Group Competition Lift",
+      "archetype": "surface",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain",
+      "surface": "t-bar"
+    },
+    "870598057": {
+      "name": "Merrill Hill Triple",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "1098881878": {
+      "name": "Middle Sundance Surface Lift",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "1098881879": {
+      "name": "Lower Sundance Surface Lift",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "1146572729": {
+      "name": "Merrill Hill II",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "1146791995": {
+      "name": "Barker 6",
+      "archetype": "bubble-6",
+      "seats": 6,
+      "detachable": true,
+      "terminal": "dome",
+      "color": "#ec2037"
+    }
+  },
+  "trails": {
+    "199387862": {
+      "difficulty": null
+    },
+    "263844330": {
+      "difficulty": null
+    },
+    "1223972070": {
+      "difficulty": null
+    }
+  },
+  "routes": {
+    "820506461": {
+      "name": "White Cap Summit",
+      "kind": "hike"
+    }
+  },
+  "lodges": {
+    "375634716": {
+      "name": "North Peak Lodge",
+      "description": "Near the upper terminal of the North Peak Express.",
+      "dining": "Check current hours and services locally.",
+      "services": "188 Sensation Work Road",
+      "url": "https://www.sundayriver.com/"
+    },
+    "375635809": {
+      "name": "Barker Base Lodge",
+      "description": "Near the lower terminals of Barker 6 and the Locke Mountain Triple.",
+      "dining": "Check current hours and services locally.",
+      "services": "Barker Mountain Road",
+      "url": "https://www.sundayriver.com/"
+    },
+    "375636594": {
+      "name": "South Ridge Base Lodge",
+      "description": "Below the Chondola and South Ridge Express.",
+      "dining": "Check current hours and services locally.",
+      "services": "15 South Ridge Road",
+      "url": "https://www.sundayriver.com/"
+    },
+    "375636596": {
+      "name": "White Cap Base Lodge",
+      "description": "Near the White Cap and Little White Cap quads.",
+      "dining": "Check current hours and services locally.",
+      "services": "White Cap",
+      "url": "https://www.sundayriver.com/"
+    }
+  },
+  "places": {
+    "Locke Mountain Triple · top": {
+      "kind": "station",
+      "coordinates": [44.457245, -70.867216]
+    },
+    "Barker 6 · top": {
+      "kind": "station",
+      "coordinates": [44.459414, -70.871892]
+    }
+  },
+  "roads": [
+    "Barker Mountain Road",
+    "White Cap Village Road",
+    "Sunday River Road",
+    "White Heat Road",
+    "Skiway Road",
+    "South Ridge Road",
+    "Hotel Hill Drive",
+    "Bear River Road",
+    "Sunday Punch Road",
+    "Mayville Road"
+  ],
+  "areas": [
+    {
+      "name": "South Ridge Base Lodge",
+      "coordinates": [44.473731, -70.856923]
+    },
+    {
+      "name": "Barker Base Lodge",
+      "coordinates": [44.469924, -70.861611]
+    },
+    {
+      "name": "Jordan Bowl",
+      "coordinates": [44.462383, -70.907159]
+    },
+    {
+      "name": "Oz",
+      "coordinates": [44.460619, -70.906053]
+    },
+    {
+      "name": "Aurora Peak",
+      "coordinates": [44.461663, -70.891008]
+    },
+    {
+      "name": "Spruce Peak",
+      "coordinates": [44.461861, -70.8849]
+    },
+    {
+      "name": "North Peak",
+      "coordinates": [44.470185, -70.879873]
+    },
+    {
+      "name": "Locke Mountain Triple · top",
+      "coordinates": [44.457245, -70.867216]
+    },
+    {
+      "name": "Barker 6 · top",
+      "coordinates": [44.459414, -70.871892]
+    },
+    {
+      "name": "White Cap",
+      "coordinates": [44.457038, -70.861447]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Sunday River",
+      "target": [151, 861],
+      "elevation_m": 339.03225806451616,
+      "eye": [1635, 2820, -6510],
+      "width_m": 9101,
+      "narrow": {
+        "target": [51, 192],
+        "elevation_m": 639.6774193548387,
+        "eye": [8187, 6550, -1637]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Jordan & Oz",
+      "target": [-1810, 1010],
+      "elevation_m": 637.741935483871,
+      "eye": [1110, 900, -2010],
+      "width_m": 3083,
+      "icon": "camera"
+    },
+    {
+      "name": "Aurora & Spruce",
+      "target": [-519, 847],
+      "elevation_m": 579.0322580645161,
+      "eye": [930, 1090, -2050],
+      "width_m": 3126,
+      "icon": "camera"
+    },
+    {
+      "name": "Top-down",
+      "target": [30, 110],
+      "elevation_m": 572.5806451612904,
+      "eye": [0, 7500, 1],
+      "width_m": 9375,
+      "icon": "focus"
+    },
+    {
+      "name": "Barker & White Cap",
+      "target": [1380, 1120],
+      "elevation_m": 545.483870967742,
+      "eye": [1330, 1330, -2820],
+      "width_m": 4237,
+      "icon": "camera"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [44.462383, -70.907159],
+      "elevation_m": 936
+    },
+    "base": {
+      "coordinates": [44.473731, -70.856923],
+      "elevation_m": 300
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/GYX/44,91/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KBML/observations?limit=240",
+      "label": "NWS KBML"
+    }
+  }
+}

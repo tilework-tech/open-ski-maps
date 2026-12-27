@@ -1,52 +1,7 @@
 [
-  {
-    "id": "sunday-river-1",
-    "targetType": "offmap",
-    "targetId": "uphill-1",
-    "title": "Jordan via Lollapalooza",
-    "body": "The line follows the mapped run. Check the uphill pass, opening hours and posted route before climbing. Follow on-mountain signs and avoid grooming equipment.",
-    "category": "access",
-    "author": "Open Ski Maps",
-    "createdAt": "2026-12-27T09:15:00Z"
-  },
-  {
-    "id": "sunday-river-2",
-    "targetType": "offmap",
-    "targetId": "uphill-2",
-    "title": "Barker via Lazy River",
-    "body": "This line stops at the mapped junction with Three Mile Trail. Check uphill pass requirements, current closures and signs for onward access.",
-    "category": "access",
-    "author": "Open Ski Maps",
-    "createdAt": "2026-12-27T09:15:00Z"
-  },
-  {
-    "id": "sunday-river-3",
-    "targetType": "offmap",
-    "targetId": "820506461",
-    "title": "White Cap hiking corridor",
-    "body": "OSM marks a mountain hiking path here. Winter access and skiability are unverified. Check posted closures and use the designated uphill route.",
-    "category": "backcountry",
-    "author": "Open Ski Maps",
-    "createdAt": "2026-12-27T09:15:00Z"
-  },
-  {
-    "id": "sunday-river-4",
-    "targetType": "lodge",
-    "targetId": "South Ridge Base Lodge",
-    "title": "Lighted sections",
-    "body": "Only segments tagged for lighting in OpenStreetMap glow at night. Dream Maker changes lighting partway down. Confirm actual operating hours and open runs at the base.",
-    "category": "tip",
-    "author": "Open Ski Maps",
-    "createdAt": "2026-12-27T09:15:00Z"
-  },
-  {
-    "id": "sunday-river-5",
-    "targetType": "lodge",
-    "targetId": "Barker Base Lodge",
-    "title": "Two separate landings",
-    "body": "The Locke and Barker sector labels mark the upper lift terminals. The geographic summit names in this area differ from the ski area names.",
-    "category": "tip",
-    "author": "Open Ski Maps",
-    "createdAt": "2026-12-27T09:15:00Z"
-  }
+{"id":"sunday-river-1","targetType":"offmap","targetId":"uphill-1","title":"Jordan via Lollapalooza","body":"The line follows the mapped run. Check the uphill pass, opening hours and posted route before climbing. Follow on-mountain signs and avoid grooming equipment.","category":"access","author":"Open Ski Maps","createdAt":"2026-12-27T09:15:00Z"},
+{"id":"sunday-river-2","targetType":"offmap","targetId":"uphill-2","title":"Barker via Lazy River","body":"This line stops at the mapped junction with Three Mile Trail. Check uphill pass requirements, current closures and signs for onward access.","category":"access","author":"Open Ski Maps","createdAt":"2026-12-27T09:15:00Z"},
+{"id":"sunday-river-3","targetType":"offmap","targetId":"820506461","title":"White Cap hiking corridor","body":"OSM marks a mountain hiking path here. Winter access and skiability are unverified. Check posted closures and use the designated uphill route.","category":"backcountry","author":"Open Ski Maps","createdAt":"2026-12-27T09:15:00Z"},
+{"id":"sunday-river-4","targetType":"lodge","targetId":"lodge-way-375636594","title":"Lighted sections","body":"Only segments tagged for lighting in OpenStreetMap glow at night. Dream Maker changes lighting partway down. Confirm actual operating hours and open runs at the base.","category":"tip","author":"Open Ski Maps","createdAt":"2026-12-27T09:15:00Z"},
+{"id":"sunday-river-5","targetType":"lodge","targetId":"lodge-way-375635809","title":"Two separate landings","body":"The Locke and Barker sector labels mark the upper lift terminals. The geographic summit names in this area differ from the ski area names.","category":"tip","author":"Open Ski Maps","createdAt":"2026-12-27T09:15:00Z"}
 ]

@@ -1,0 +1,122 @@
+[
+  {
+    "id": "gore-0",
+    "targetType": "offmap",
+    "targetId": "54219386",
+    "title": "Check winter access",
+    "body": "Mapped routes may cross restricted land or extend beyond the map. Confirm access, conditions and your return route before setting out.",
+    "category": "backcountry",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T09:21:00Z"
+  },
+  {
+    "id": "gore-1",
+    "targetType": "offmap",
+    "targetId": "807928099",
+    "title": "Check winter access",
+    "body": "Mapped routes may cross restricted land or extend beyond the map. Confirm access, conditions and your return route before setting out.",
+    "category": "backcountry",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T09:21:00Z"
+  },
+  {
+    "id": "gore-2",
+    "targetType": "offmap",
+    "targetId": "807928100",
+    "title": "Check winter access",
+    "body": "Mapped routes may cross restricted land or extend beyond the map. Confirm access, conditions and your return route before setting out.",
+    "category": "backcountry",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T09:21:00Z"
+  },
+  {
+    "id": "gore-3",
+    "targetType": "offmap",
+    "targetId": "807928101",
+    "title": "Check winter access",
+    "body": "Mapped routes may cross restricted land or extend beyond the map. Confirm access, conditions and your return route before setting out.",
+    "category": "backcountry",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T09:21:00Z"
+  },
+  {
+    "id": "gore-4",
+    "targetType": "offmap",
+    "targetId": "1093933798",
+    "title": "Hiking corridor",
+    "body": "This path is mapped for hiking. Winter access, snow cover and the suitability of stream crossings are unverified.",
+    "category": "backcountry",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T09:21:00Z"
+  },
+  {
+    "id": "gore-5",
+    "targetType": "offmap",
+    "targetId": "1098850797",
+    "title": "Hiking corridor",
+    "body": "This path is mapped for hiking. Winter access, snow cover and the suitability of stream crossings are unverified.",
+    "category": "backcountry",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T09:21:00Z"
+  },
+  {
+    "id": "gore-6",
+    "targetType": "offmap",
+    "targetId": "1098879238",
+    "title": "Hiking corridor",
+    "body": "This path is mapped for hiking. Winter access, snow cover and the suitability of stream crossings are unverified.",
+    "category": "backcountry",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T09:21:00Z"
+  },
+  {
+    "id": "gore-7",
+    "targetType": "pin",
+    "title": "Ski Bowl ascent",
+    "body": "The regional tourism office identifies this ascent. Check current uphill hours, restrictions and access at the Ski Bowl.",
+    "category": "backcountry",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T09:21:00Z",
+    "coordinates": [43.689209, -74.002873]
+  },
+  {
+    "id": "gore-8",
+    "targetType": "pin",
+    "title": "Ski Bowl ascent",
+    "body": "The regional tourism office identifies this ascent. Check current uphill hours, restrictions and access at the Ski Bowl.",
+    "category": "backcountry",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T09:21:00Z",
+    "coordinates": [43.691612, -73.998842]
+  },
+  {
+    "id": "gore-9",
+    "targetType": "trail",
+    "targetId": "252291354",
+    "title": "Twilight lighting",
+    "body": "Visit Lake George confirms lighting on Village Slopes. The OSM extract has no lighting tag. Confirm operating hours at North Creek Ski Bowl.",
+    "category": "tip",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T09:21:00Z"
+  },
+  {
+    "id": "gore-10",
+    "targetType": "trail",
+    "targetId": "1138455066",
+    "title": "Lidar cliff candidate",
+    "body": "The mapped path intersects a steep bare-earth band on the 2 m grid. Banks or crossings can produce false positives. This estimate has no field verification.",
+    "category": "hazard",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T09:21:00Z"
+  },
+  {
+    "id": "gore-11",
+    "targetType": "trail",
+    "targetId": "1213168093",
+    "title": "Lidar cliff candidate",
+    "body": "The mapped path intersects a steep bare-earth band on the 2 m grid. Banks or crossings can produce false positives. This estimate has no field verification.",
+    "category": "hazard",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T09:21:00Z"
+  }
+]

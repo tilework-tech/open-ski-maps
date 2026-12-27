@@ -1,0 +1,342 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "gore",
+  "name": "Gore Mountain",
+  "slug": "gore",
+  "region": "Ice Coast",
+  "state": "New York",
+  "country": "US",
+  "website": "https://goremountain.com/",
+  "center": [43.682, -74.02],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [-74.04883, 43.66575, -73.99126, 43.69846],
+  "elevation": {
+    "summit_m": 1093,
+    "base_m": 321
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "https://www.visitlakegeorge.com/listing/north-creek-ski-bowl/1484/"
+  },
+  "lifts": {
+    "39629644": {
+      "name": "Adirondack Express II",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": true,
+      "terminal": "wedge"
+    },
+    "39629645": {
+      "name": "North Quad",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "39629648": {
+      "name": "Topridge Quad",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "39629649": {
+      "name": "Northwoods Gondola",
+      "archetype": "gondola",
+      "seats": 8,
+      "detachable": true,
+      "terminal": "flat"
+    },
+    "137720822": {
+      "name": "Village Chair",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "137720828": {
+      "name": "Hudson Chair",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": true,
+      "terminal": "wedge"
+    },
+    "184393260": {
+      "name": "Burnt Ridge Quad",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": true,
+      "terminal": "wedge"
+    },
+    "252218568": {
+      "name": "Sunway",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "256580655": {
+      "name": "J-Bar",
+      "archetype": "surface",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "1209215483": {
+      "name": "Bear Cub",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "1218310839": {
+      "name": "High Peaks Quad",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "1218310852": {
+      "name": "Straight Brook Quad",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "1218799900": {
+      "name": "Greenway",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "1218799901": {
+      "name": "The Snow Train",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "trails": {
+    "252215653": {
+      "difficulty": null
+    },
+    "252218128": {
+      "difficulty": null
+    },
+    "252219705": {
+      "glade": true
+    },
+    "252283877": {
+      "difficulty": null
+    },
+    "252291354": {
+      "lit": true
+    },
+    "663552602": {
+      "difficulty": null
+    },
+    "776800201": {
+      "glade": true
+    },
+    "1213168093": {
+      "glade": true
+    },
+    "1213168094": {
+      "glade": true
+    },
+    "1213168096": {
+      "glade": true
+    },
+    "1218299123": {
+      "glade": true
+    },
+    "1218301450": {
+      "glade": true
+    },
+    "1218301451": {
+      "glade": true,
+      "difficulty": null
+    },
+    "1218310848": {
+      "glade": true
+    },
+    "1218310849": {
+      "glade": true
+    },
+    "1218310862": {
+      "glade": true
+    },
+    "1218310863": {
+      "glade": true
+    }
+  },
+  "corridors": {
+    "20261731": "Second Pond Trail",
+    "20262259": "Raymond Brook Ski Trail"
+  },
+  "routes": {
+    "54219386": {
+      "name": "Second Pond Trail",
+      "kind": "tour"
+    },
+    "807928099": {
+      "name": "Raymond Brook Ski Trail",
+      "kind": "tour"
+    },
+    "807928100": {
+      "name": "Rabbit Pond Ski Trail",
+      "kind": "tour"
+    },
+    "807928101": {
+      "name": "Ski Bowl Connector Trail",
+      "kind": "tour"
+    },
+    "1093933798": {
+      "name": "Schaefer Foot Trail",
+      "kind": "hike"
+    },
+    "1098850797": {
+      "name": "Schaefer/ Cloud",
+      "kind": "hike"
+    },
+    "1098879238": {
+      "name": "Schaefer/ Windy Hill",
+      "kind": "hike"
+    }
+  },
+  "lodges": {
+    "183766740": {
+      "name": "Gore Base Lodge",
+      "url": "https://goremountain.com/",
+      "description": "At the Northwoods Gondola base.",
+      "dining": "Check the lodge for current dining options.",
+      "services": "Main base area"
+    },
+    "252315260": {
+      "name": "Saddle Lodge",
+      "url": "https://goremountain.com/",
+      "description": "Mid-mountain above the Northwoods base.",
+      "dining": "Check the lodge for current dining options.",
+      "services": "Check lift access before heading up."
+    },
+    "815765733": {
+      "name": "North Creek Ski Bowl · Joe Minder Lodge",
+      "url": "https://goremountain.com/",
+      "description": "At the North Creek end of the mountain.",
+      "dining": "Check the Ski Bowl for current dining options.",
+      "services": "Village Slopes has twilight lighting. Check the schedule locally."
+    }
+  },
+  "roads": [
+    "Peaceful Valley Road",
+    "Ski Bowl Road",
+    "State Highway 8",
+    "State Highway 28N",
+    "Main Street",
+    "Bridge Street"
+  ],
+  "areas": [
+    {
+      "name": "Gore Mountain",
+      "coordinates": [43.672955, -74.048847]
+    },
+    {
+      "name": "Pete Gay Mountain",
+      "coordinates": [43.691108, -74.043836]
+    },
+    {
+      "name": "Little Pete Gay Mountain",
+      "coordinates": [43.692963, -74.031893]
+    },
+    {
+      "name": "Base Lodge",
+      "coordinates": [43.673234, -74.006916]
+    },
+    {
+      "name": "Saddle Lodge",
+      "coordinates": [43.679354, -74.032786]
+    },
+    {
+      "name": "Ski Bowl",
+      "coordinates": [43.694529, -73.990918]
+    },
+    {
+      "name": "Darby Woods",
+      "coordinates": [43.677635, -74.0421]
+    },
+    {
+      "name": "Otter Slide Glades",
+      "coordinates": [43.670605, -74.017371]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Gore",
+      "target": [180, -220],
+      "elevation_m": 617.741935483871,
+      "eye": [3650, 2590, -7810],
+      "narrow": {
+        "target": [60, -80],
+        "elevation_m": 650,
+        "eye": [5100, 3980, -8510]
+      },
+      "readout": [-2326, 1005],
+      "width_m": 11252,
+      "icon": "peak"
+    },
+    {
+      "name": "Northwoods",
+      "target": [530, 800],
+      "elevation_m": 617.741935483871,
+      "eye": [1800, 1400, 2700],
+      "readout": [530, 800],
+      "width_m": 4418,
+      "icon": "camera"
+    },
+    {
+      "name": "High Peaks",
+      "target": [-1620, 90],
+      "elevation_m": 850,
+      "eye": [900, 1800, -2900],
+      "readout": [-1620, 90],
+      "width_m": 4412,
+      "icon": "camera"
+    },
+    {
+      "name": "Ski Bowl",
+      "target": [1990, -1250],
+      "elevation_m": 488.7096774193549,
+      "eye": [2100, 1150, -1350],
+      "readout": [1990, -1250],
+      "width_m": 3436,
+      "icon": "camera"
+    },
+    {
+      "name": "Top-down",
+      "target": [0, 0],
+      "elevation_m": 650,
+      "eye": [0, 8700, 1],
+      "readout": [0, 0],
+      "width_m": 10875,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [43.672955, -74.048847],
+      "elevation_m": 1093
+    },
+    "base": {
+      "coordinates": [43.673234, -74.006916],
+      "elevation_m": 458
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/ALY/55,108/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KGFL/observations?limit=100",
+      "label": "KGFL"
+    }
+  }
+}

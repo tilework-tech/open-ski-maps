@@ -1,0 +1,284 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import * as T from "three";
+import { createLifts } from "../engine/lifts.js";
+import { geometry } from "../engine/astra/models.js";
+
+const lift = (archetype, seats, extra = {}) => ({
+  type: "lift",
+  id: archetype,
+  name: "Anything " + seats,
+  archetype,
+  seats,
+  path: [
+    [0, 0],
+    [160, 0],
+    [330, 0],
+  ],
+  ...extra,
+});
+const camera = new T.PerspectiveCamera(36, 1, 4, 34000);
+camera.position.set(30, 1450, 3000);
+const flat = () => 0;
+const create = (lifts, height = flat) =>
+  createLifts(new T.Scene(), lifts, height, { brand: "Testberg" });
+function each(group, read) {
+  const out = [];
+  group.traverseVisible((obj) => {
+    if (obj.isInstancedMesh)
+      for (let i = 0; i < obj.count; i++) out.push(read(obj, i));
+  });
+  return out;
+}
+const positions = (group) =>
+  each(group, (obj, i) => {
+    const m = new T.Matrix4();
+    obj.getMatrixAt(i, m);
+    return new T.Vector3().setFromMatrixPosition(m);
+  });
+const colors = (group) =>
+  each(group, (obj, i) => {
+    const c = new T.Color();
+    if (obj.instanceColor) obj.getColorAt(i, c);
+    return c.getHex();
+  });
+for (const [archetype, seats] of [
+  ["tram", 60],
+  ["chondola", 6],
+  ["gondola", 8],
+  ["bubble-8", 8],
+  ["bubble-6", 6],
+  ["bubble-4", 4],
+  ["eight", 8],
+  ["six", 6],
+  ["quad", 4],
+  ["triple", 3],
+  ["double", 2],
+  ["single", 1],
+  ["surface", 1],
+]) {
+  test(archetype + " runs both ways, pauses, resumes and hides", () => {
+    const lifts = create([lift(archetype, seats)]);
+    lifts.tick(0, camera);
+    const before = positions(lifts.group);
+    lifts.tick(1000, camera);
+    const after = positions(lifts.group);
+    const d = after.map((p, i) => p.x - before[i].x);
+    assert.ok(d.some((x) => x > 2) && d.some((x) => x < -2));
+    assert.ok(d.some((x) => x === 0));
+    lifts.update({ paused: true });
+    lifts.tick(2000, camera);
+    assert.deepEqual(positions(lifts.group), after);
+    lifts.update({ paused: false });
+    lifts.tick(3000, camera);
+    lifts.tick(4000, camera);
+    assert.notDeepEqual(positions(lifts.group), after);
+    lifts.update({ visible: false });
+    assert.equal(positions(lifts.group).length, 0);
+  });
+  test(archetype + " gains detail up close", () => {
+    const cam = camera.clone();
+    cam.position.set(60, 60, 60);
+    const lifts = create([lift(archetype, seats)]);
+    lifts.tick(0, cam);
+    const sizes = [];
+    let near = 0,
+      far = 0;
+    lifts.group.traverseVisible((obj) => {
+      if (!obj.isMesh || !obj.count) return;
+      const { position } = obj.geometry.attributes;
+      near += position.count;
+      sizes.push(
+        new T.Box3()
+          .setFromBufferAttribute(position)
+          .getSize(new T.Vector3())
+          .length(),
+      );
+    });
+    lifts.tick(1, camera);
+    lifts.group.traverseVisible((obj) => {
+      if (obj.isMesh && obj.count)
+        far += obj.geometry.attributes.position.count;
+    });
+    assert.ok(near > 3 * far, "detail appears when the camera is close");
+    assert.ok(sizes.every((s) => Number.isFinite(s) && s > 0));
+  });
+}
+test("a carpet lies on the snow and has no towers", () => {
+  const lifts = create([lift("carpet", 1)]);
+  lifts.tick(0, camera);
+  const all = positions(lifts.group);
+  assert.ok(all.length && all.every((p) => p.y < 6));
+});
+test("selection and closures change color, and a closed line stops", () => {
+  const f = lift("gondola", 8);
+  const lifts = create([f]);
+  lifts.tick(0, camera);
+  const standard = colors(lifts.group);
+  lifts.update({ highlight: f });
+  lifts.tick(100, camera);
+  assert.notDeepEqual(standard, colors(lifts.group));
+  lifts.update({ highlight: null, closed: () => true });
+  lifts.tick(200, camera);
+  assert.notDeepEqual(standard, colors(lifts.group));
+  const stopped = positions(lifts.group);
+  assert.ok(stopped.length > 4);
+  lifts.tick(5000, camera);
+  assert.deepEqual(stopped, positions(lifts.group));
+});
+test("the cable clears a high ridge along the whole line", () => {
+  const ground = (x) => Math.max(0, 68 - Math.abs(67 - x));
+  const { points } = create([lift("six", 6)], ground).paths[0];
+  for (let i = 1; i < points.length; i++)
+    for (let s = 0; s < 1; s += 0.1) {
+      const a = points[i - 1].clone().lerp(points[i], s);
+      assert.ok(a.y >= ground(a.x) + 12);
+    }
+});
+test("a longer wait fills the corral, and closing empties it", () => {
+  const cam = camera.clone();
+  cam.position.set(-45, 35, 42);
+  const lifts = create([lift("gondola", 8)]);
+  function guests(minutes) {
+    lifts.update({ closed: () => minutes === null, wait: () => minutes });
+    lifts.tick(200, cam);
+    return positions(lifts.group).filter((p) => p.x < -20).length;
+  }
+  const short = guests(2);
+  assert.ok(short >= 3);
+  assert.ok(guests(12) > short * 2);
+  assert.equal(guests(null), 0);
+});
+test("two lifts that meet at one station leave room for both bullwheels", () => {
+  const one = lift("gondola", 8, { id: "a" }),
+    two = lift("gondola", 8, {
+      id: "b",
+      path: [
+        [330, 0],
+        [500, 0],
+        [700, 0],
+      ],
+    });
+  const [a, b] = create([one, two]).paths;
+  assert.ok(a.points.at(-1).distanceTo(b.points[0]) > 40);
+});
+test("a raised base clears the lodge roof beside it", () => {
+  const { points } = create([lift("gondola", 8, { clearance_m: 39 })]).paths[0];
+  assert.ok(points[0].y - 14 > 22);
+});
+test("bubble color comes from the data", () => {
+  function orange(color) {
+    const cam = camera.clone();
+    cam.position.set(60, 60, 60);
+    const lifts = create([lift("bubble-6", 6, { color })]);
+    lifts.tick(0, cam);
+    let found = 0;
+    lifts.group.traverseVisible((obj) => {
+      const c = obj.isMesh && obj.count && obj.geometry.attributes.color;
+      for (let i = 0; i < (c?.count ?? 0); i++)
+        found += c.getX(i) > 0.5 && c.getX(i) > 2 * c.getZ(i);
+    });
+    return found;
+  }
+  // Safety markings stay amber either way.
+  assert.ok(orange("#ff7a00") > orange("#0873ee") + 500);
+});
+test("station signs accept accents, long names and no name", () => {
+  for (const sign of ["Télésiège Été", "A".repeat(60), "", "日本"]) {
+    const g = geometry("terminal-flat", true, { sign });
+    const box = new T.Box3().setFromBufferAttribute(g.attributes.position);
+    const size = box.getSize(new T.Vector3());
+    assert.ok(Number.isFinite(size.length()) && size.x < 24, sign);
+  }
+});
+
+test("naming a lift costs no extra draw call from a distance", () => {
+  const drawn = (lifts) => {
+    lifts.tick(0, camera);
+    let n = 0;
+    lifts.group.traverseVisible(
+      (obj) => (n += obj.isMesh && obj.count ? 1 : 0),
+    );
+    return n;
+  };
+  const quad = (name) => lift("quad", 4, { id: name, name });
+  assert.equal(
+    drawn(create([quad("One"), quad("Two"), quad("Three")])),
+    drawn(create([quad("One")])),
+  );
+});
+
+test("a tram shuttles: its two cabins pass midway and each returns the way it came", () => {
+  const long = lift("tram", 60, {
+    path: [
+      [0, 0],
+      [600, 0],
+      [1200, 0],
+    ],
+  });
+  const lifts = create([long]);
+  // Towers and stations never move, so what moves is the cabins.
+  lifts.tick(0, camera);
+  const start = positions(lifts.group),
+    track = [];
+  for (let t = 1; t <= 240; t++) {
+    lifts.tick(t * 1000, camera);
+    track.push(positions(lifts.group));
+  }
+  const moving = start
+    .map((p, i) => i)
+    .filter((i) => track.some((f) => f[i].distanceTo(start[i]) > 50));
+  assert.equal(moving.length, 2);
+  const [a, b] = moving;
+  for (const frame of track)
+    assert.ok(Math.abs(frame[a].x + frame[b].x - 1200) < 40, "opposite ends");
+  for (const i of moving) {
+    const x = track.map((f) => f[i].x);
+    assert.ok(
+      Math.min(...x) < 60 && Math.max(...x) > 1140,
+      "reaches both ends",
+    );
+    assert.ok(
+      track.every((f) => Math.abs(f[i].z - start[i].z) < 1),
+      "stays on its own cable",
+    );
+  }
+});
+test("a chondola carries cabins between its chairs", () => {
+  const models = new Set();
+  const lifts = create([lift("chondola", 6)]);
+  lifts.tick(0, camera);
+  lifts.group.traverseVisible((o) => {
+    if (o.isInstancedMesh && o.count > 0) models.add(o.name);
+  });
+  const only = (archetype, seats) => {
+    const names = new Set();
+    const l = create([lift(archetype, seats)]);
+    l.tick(0, camera);
+    l.group.traverseVisible(
+      (o) => o.isInstancedMesh && o.count > 0 && names.add(o.name),
+    );
+    return names;
+  };
+  // A tram has the same stations, so this leaves only the hanging cabins.
+  const others = new Set([...only("six", 6), ...only("tram", 60)]),
+    cabins = [...only("gondola", 8)].filter((n) => !others.has(n)),
+    chairs = [...only("six", 6)].filter((n) => !only("gondola", 8).has(n));
+  assert.ok(cabins.some((n) => models.has(n)));
+  assert.ok(chairs.some((n) => models.has(n)));
+});
+
+test("a retired lift still runs as history, and the same lift closed for the day stops", () => {
+  const old = lift("tram", 70, { retired: true }),
+    shut = lift("tram", 70);
+  const moves = (l) => {
+    const lifts = create([l]);
+    lifts.update({ closed: () => true });
+    lifts.tick(0, camera);
+    const before = positions(lifts.group);
+    lifts.tick(1000, camera);
+    return positions(lifts.group).some((p, i) => p.distanceTo(before[i]) > 1);
+  };
+  assert.ok(moves(old));
+  assert.ok(!moves(shut));
+});

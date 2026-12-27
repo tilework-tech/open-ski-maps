@@ -1,0 +1,249 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "dartmouth-skiway",
+  "name": "Dartmouth Skiway",
+  "slug": "dartmouth-skiway",
+  "region": "Ice Coast",
+  "state": "New Hampshire",
+  "country": "US",
+  "website": "https://skiway.dartmouth.edu/",
+  "center": [43.78402, -72.09655],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [-72.10729, 43.77753, -72.08581, 43.79052],
+  "elevation": {
+    "summit_m": 581,
+    "base_m": 278
+  },
+  "lifts": {
+    "242365341": {
+      "name": "Winslow Mountain Quad",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "242365342": {
+      "name": "Holt's Ledge Double",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "255589553": {
+      "name": "Big Bear Carpet",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "1144943276": {
+      "name": "Little Cub Carpet",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "trails": {
+    "1144943281": {
+      "difficulty": null
+    },
+    "1147052530": {
+      "difficulty": null
+    },
+    "1494631439": {
+      "difficulty": null
+    },
+    "1494631443": {
+      "difficulty": null
+    }
+  },
+  "corridors": {
+    "18319298": "Appalachian Trail"
+  },
+  "routes": {
+    "327007877": {
+      "name": "Appalachian Trail · Moose Mountain Trail (AT)",
+      "kind": "hike"
+    },
+    "893818909": {
+      "name": "Appalachian Trail · J Trail",
+      "kind": "hike"
+    },
+    "893818910": {
+      "name": "Appalachian Trail · Lambert Ridge Trail",
+      "kind": "hike"
+    },
+    "1107027028": {
+      "name": "Appalachian Trail · Lambert Ridge Trail",
+      "kind": "hike"
+    },
+    "1107333652": {
+      "name": "Appalachian Trail · Dorchester Road",
+      "kind": "hike"
+    },
+    "1107333653": {
+      "name": "Appalachian Trail · Skiway Trail",
+      "kind": "hike"
+    },
+    "1108107613": {
+      "name": "Appalachian Trail · Holts Ledge Trail",
+      "kind": "hike"
+    },
+    "1476495470": {
+      "name": "Appalachian Trail · Dorchester Road",
+      "kind": "hike"
+    },
+    "1476495471": {
+      "name": "Appalachian Trail",
+      "kind": "hike"
+    }
+  },
+  "backcountry": {
+    "318401023": {
+      "accessLabel": "Restricted · Forestry access"
+    },
+    "326850444": {
+      "accessLabel": "Restricted · Forestry access"
+    },
+    "327007877": {
+      "accessLabel": "Hiking only · Marked no skiing"
+    },
+    "327111878": {
+      "accessLabel": "Restricted · Forestry access"
+    },
+    "328225814": {
+      "accessLabel": "Restricted · Forestry access"
+    },
+    "356302587": {
+      "accessLabel": "Restricted · Forestry access"
+    },
+    "356302589": {
+      "accessLabel": "Restricted · Forestry access"
+    },
+    "893818909": {
+      "accessLabel": "Hiking only · Marked no skiing"
+    },
+    "893818910": {
+      "accessLabel": "Hiking only · Marked no skiing"
+    },
+    "1107333653": {
+      "accessLabel": "Hiking only · Marked no skiing"
+    },
+    "1108107613": {
+      "accessLabel": "Hiking only · Marked no skiing"
+    },
+    "1134383682": {
+      "accessLabel": "Restricted · Forestry access"
+    },
+    "1134383683": {
+      "accessLabel": "Restricted · Forestry access"
+    }
+  },
+  "lodges": {
+    "296382919": {
+      "name": "McLane Family Lodge",
+      "description": "Main lodge between the Winslow and Holt’s Ledge lifts.",
+      "dining": "Check current services and hours locally.",
+      "services": "39 Grafton Turnpike, Lyme, NH",
+      "url": "https://skiway.dartmouth.edu/"
+    }
+  },
+  "places": {
+    "Winslow Mountain": {
+      "kind": "station",
+      "coordinates": [43.78393, -72.087728]
+    },
+    "Holt’s Ledge Double summit": {
+      "kind": "station",
+      "coordinates": [43.778386, -72.104899]
+    }
+  },
+  "roads": [
+    "Baker Hill Road",
+    "Dorchester Road",
+    "Orford Road",
+    "Pleasant Street",
+    "Main Street",
+    "Grafton Turnpike",
+    "Union Street",
+    "Dartmouth College Highway"
+  ],
+  "areas": [
+    {
+      "name": "McLane Lodge",
+      "coordinates": [43.787818, -72.09971]
+    },
+    {
+      "name": "Holts Ledge",
+      "coordinates": [43.77295, -72.108184]
+    },
+    {
+      "name": "Winslow Ledge",
+      "coordinates": [43.776361, -72.077264]
+    },
+    {
+      "name": "Winslow Quad",
+      "coordinates": [43.78393, -72.087728]
+    },
+    {
+      "name": "Holt’s Double",
+      "coordinates": [43.778386, -72.104899]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Skiway",
+      "target": [-90, -35],
+      "elevation_m": 451.2903225806451,
+      "eye": [-1750, 1520, -2360],
+      "width_m": 4135,
+      "narrow": {
+        "target": [-50, -30],
+        "elevation_m": 482.258064516129,
+        "eye": [-2610, 2250, -3750]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Winslow",
+      "target": [235, -310],
+      "elevation_m": 411.2903225806452,
+      "eye": [-1250, 740, -1050],
+      "width_m": 2240,
+      "icon": "camera"
+    },
+    {
+      "name": "Holt’s Ledge",
+      "target": [-510, 40],
+      "elevation_m": 424.19354838709677,
+      "eye": [455, 795, -1600],
+      "width_m": 2305,
+      "icon": "camera"
+    },
+    {
+      "name": "Top-down",
+      "target": [-15, 0],
+      "elevation_m": 450,
+      "eye": [0, 3200, 1],
+      "width_m": 4000,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [43.78393, -72.087728],
+      "elevation_m": 552
+    },
+    "base": {
+      "coordinates": [43.787818, -72.09971],
+      "elevation_m": 294
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/GYX/11,53/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KLEB/observations?limit=240",
+      "label": "NWS KLEB"
+    }
+  }
+}

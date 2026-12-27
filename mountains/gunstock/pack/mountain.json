@@ -1,0 +1,265 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "gunstock",
+  "slug": "gunstock",
+  "name": "Gunstock Mountain Resort",
+  "region": "Ice Coast",
+  "state": "New Hampshire",
+  "country": "US",
+  "website": "https://www.gunstock.com/",
+  "center": [
+    43.53788,
+    -71.36536
+  ],
+  "bounds": [
+    -71.43971128503804,
+    43.483880431996546,
+    -71.29100871496195,
+    43.591879568003456
+  ],
+  "timezone": "America/New_York",
+  "projection": {
+    "origin": [
+      43.53788,
+      -71.36536
+    ],
+    "metersPerDegree": [
+      111112,
+      80698
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 684,
+    "base_m": 287
+  },
+  "stats": {
+    "lifts": 6,
+    "trails": 74,
+    "vertical_m": 397,
+    "trailLength_km": 26.6,
+    "easy": 12,
+    "intermediate": 32,
+    "advanced": 18,
+    "expert": 1,
+    "glades": 5,
+    "lit": 35,
+    "longestRun_m": 1429
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Main Lodge",
+      "point": [
+        -17,
+        -458
+      ]
+    },
+    {
+      "name": "Panorama Pub",
+      "point": [
+        -1071,
+        1272
+      ]
+    },
+    {
+      "name": "Belknap",
+      "point": [
+        -313,
+        2225
+      ]
+    },
+    {
+      "name": "Gunstock",
+      "point": [
+        -1062,
+        1314
+      ]
+    },
+    {
+      "name": "Mount Rowe",
+      "point": [
+        -1033,
+        -868
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Gunstock",
+      "target": [
+        -425,
+        230
+      ],
+      "elevation_m": 442.258064516129,
+      "eye": [
+        1470,
+        1530,
+        -3450
+      ],
+      "width_m": 5063,
+      "narrow": {
+        "target": [
+          -390,
+          270
+        ],
+        "elevation_m": 527.4193548387096,
+        "eye": [
+          2100,
+          1630,
+          -3980
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Pistol",
+      "target": [
+        -20,
+        230
+      ],
+      "elevation_m": 395.1612903225806,
+      "eye": [
+        500,
+        650,
+        -1470
+      ],
+      "width_m": 2104,
+      "icon": "camera"
+    },
+    {
+      "name": "Lake view",
+      "target": [
+        -480,
+        -800
+      ],
+      "elevation_m": 417.741935483871,
+      "eye": [
+        -880,
+        800,
+        3070
+      ],
+      "width_m": 4115,
+      "icon": "camera"
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        -400,
+        260
+      ],
+      "elevation_m": 520.9677419354839,
+      "eye": [
+        0,
+        4060,
+        1
+      ],
+      "width_m": 5075,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        43.526054,
+        -71.37852
+      ],
+      "elevation_m": 684
+    },
+    "base": {
+      "coordinates": [
+        43.542002,
+        -71.365571
+      ],
+      "elevation_m": 283
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/GYX/36,45/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KLCI/observations?limit=240",
+      "label": "NWS KLCI"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo · NWS KLCI",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T09:45:00.000Z",
+    "by": "convert/convert.mjs",
+    "osm": "2026-12-26T21:21:21Z",
+    "elevation": [
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_CT_RiverNorthL6_2015/TIFF/USGS_one_meter_x31y483_NH_CT_RiverNorthL6_2015.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_CT_RiverNorthL6_2015/TIFF/USGS_one_meter_x31y482_NH_CT_RiverNorthL6_2015.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_CT_RiverNorthL6_2015/TIFF/USGS_one_meter_x30y482_NH_CT_RiverNorthL6_2015.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_CT_RiverNorthL6_2015/TIFF/USGS_one_meter_x30y483_NH_CT_RiverNorthL6_2015.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_CT_River_North_L6_p3_2015/TIFF/USGS_one_meter_x31y483_NH_CT_River_North_L6_p3_2015.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_CT_River_North_L6_p3_2015/TIFF/USGS_one_meter_x30y482_NH_CT_River_North_L6_p3_2015.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_CT_River_North_L6_p3_2015/TIFF/USGS_one_meter_x30y483_NH_CT_River_North_L6_p3_2015.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_CT_River_North_L6_p3_2015/TIFF/USGS_one_meter_x31y482_NH_CT_River_North_L6_p3_2015.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_Coastal_2019_B19/TIFF/USGS_1M_19_x30y482_NH_Coastal_2019_B19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_Coastal_2019_B19/TIFF/USGS_1M_19_x31y483_NH_Coastal_2019_B19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_Coastal_2019_B19/TIFF/USGS_1M_19_x30y483_NH_Coastal_2019_B19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_Coastal_2019_B19/TIFF/USGS_1M_19_x31y482_NH_Coastal_2019_B19.tif"
+    ],
+    "warnings": []
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

@@ -1,42 +1,6 @@
 [
-  {
-    "id": "waterville-valley-1",
-    "targetType": "offmap",
-    "targetId": "uphill-1",
-    "title": "Valley Run segment",
-    "body": "This lower segment is shared by multiple routes. The map omits gaps and unverified links higher up. Check uphill pass requirements and follow marked routes and posted hours.",
-    "category": "access",
-    "author": "Open Ski Maps",
-    "createdAt": "2026-12-27T09:15:00Z"
-  },
-  {
-    "id": "waterville-valley-2",
-    "targetType": "offmap",
-    "targetId": "50502531",
-    "title": "Mount Tecumseh Trail",
-    "body": "This hiking path is separate from the designated resort uphill corridors. Ski access and winter conditions here are unverified.",
-    "category": "access",
-    "author": "Open Ski Maps",
-    "createdAt": "2026-12-27T09:15:00Z"
-  },
-  {
-    "id": "waterville-valley-3",
-    "targetType": "offmap",
-    "targetId": "50494184",
-    "title": "Beyond the map",
-    "body": "The available portion of this Nordic backcountry route ends at the map edge. Check access, snow and your return route before setting out.",
-    "category": "backcountry",
-    "author": "Open Ski Maps",
-    "createdAt": "2026-12-27T09:15:00Z"
-  },
-  {
-    "id": "waterville-valley-4",
-    "targetType": "lodge",
-    "targetId": "Base Lodge",
-    "title": "Alpine and Nordic networks",
-    "body": "The downhill layers cover the alpine area. The neighboring Nordic network has its own mapped boundary and trail access.",
-    "category": "tip",
-    "author": "Open Ski Maps",
-    "createdAt": "2026-12-27T09:15:00Z"
-  }
+{"id":"waterville-valley-1","targetType":"offmap","targetId":"uphill-1","title":"Valley Run segment","body":"This lower segment is shared by multiple routes. The map omits gaps and unverified links higher up. Check uphill pass requirements and follow marked routes and posted hours.","category":"access","author":"Open Ski Maps","createdAt":"2026-12-27T09:15:00Z"},
+{"id":"waterville-valley-2","targetType":"offmap","targetId":"50502531","title":"Mount Tecumseh Trail","body":"This hiking path is separate from the designated resort uphill corridors. Ski access and winter conditions here are unverified.","category":"access","author":"Open Ski Maps","createdAt":"2026-12-27T09:15:00Z"},
+{"id":"waterville-valley-3","targetType":"offmap","targetId":"50494184","title":"Beyond the map","body":"The available portion of this Nordic backcountry route ends at the map edge. Check access, snow and your return route before setting out.","category":"backcountry","author":"Open Ski Maps","createdAt":"2026-12-27T09:15:00Z"},
+{"id":"waterville-valley-4","targetType":"lodge","targetId":"lodge-way-255664435","title":"Alpine and Nordic networks","body":"The downhill layers cover the alpine area. The neighboring Nordic network has its own mapped boundary and trail access.","category":"tip","author":"Open Ski Maps","createdAt":"2026-12-27T09:15:00Z"}
 ]

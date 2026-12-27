@@ -1,0 +1,12 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"43031389","name":"Mid Mountain","path":[[134,-89],[180,-70],[246,-43],[297,-21],[395,19],[484,56],[537,78],[589,100],[625,115]],"archetype":"double","seats":2,"detachable":false,"rise_m":94,"minutes":3.9,"estimated":true,"terminal":"plain"},
+{"id":"43746400","name":"Vista Quad","path":[[85,-44],[129,-21],[189,10],[269,52],[348,93],[434,138],[529,187],[623,236],[711,282],[781,319],[889,375],[953,408],[1065,467],[1166,519],[1213,544],[1244,560]],"archetype":"quad","seats":4,"detachable":false,"rise_m":295,"minutes":9.8,"estimated":true,"terminal":"plain"},
+{"id":"44136246","name":"Wilderness","path":[[122,-178],[128,-179],[170,-184],[230,-190],[299,-198],[393,-209],[457,-216],[516,-223],[590,-231],[686,-242],[760,-250],[842,-259],[928,-269],[1033,-281],[1108,-289],[1246,-305],[1273,-308],[1279,-308],[1306,-311],[1413,-323],[1445,-327],[1517,-335],[1528,-336],[1539,-337],[1555,-339]],"archetype":"double","seats":2,"detachable":false,"rise_m":291,"minutes":10.7,"estimated":true,"terminal":"plain","midUnload":17},
+{"id":"44136482","name":"Snowflake","path":[[-8,-39],[34,4],[86,56],[132,103],[205,178],[235,208],[261,234],[296,270]],"archetype":"double","seats":2,"detachable":false,"rise_m":81,"minutes":3.2,"estimated":true,"terminal":"plain"},
+{"id":"44136506","name":"Timberline Quad","path":[[-1118,1051],[-1079,1043],[-1015,1030],[-958,1018],[-888,1003],[-828,991],[-745,974],[-664,957],[-568,937],[-501,923],[-421,906],[-365,895],[-354,892],[-267,875],[-208,863],[-133,848],[-65,833],[-32,826]],"archetype":"quad","seats":4,"detachable":false,"rise_m":286,"minutes":8.3,"estimated":true,"terminal":"plain","midUnload":12},
+{"id":"235562481","name":"Mighty Mite","path":[[130,-118],[230,-83]],"archetype":"surface","seats":1,"detachable":false,"rise_m":11,"minutes":0.8,"estimated":true,"terminal":"plain","surface":"rope"}
+]
+}

@@ -1,0 +1,288 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "stratton-vermont",
+  "name": "Stratton Mountain",
+  "slug": "stratton",
+  "region": "Ice Coast",
+  "state": "Vermont",
+  "country": "US",
+  "website": "https://www.stratton.com/",
+  "center": [43.103, -72.916],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [-72.92598, 43.08853, -72.88928, 43.11397],
+  "elevation": {
+    "base_m": 605,
+    "summit_m": 1183
+  },
+  "lifts": {
+    "30907653": {
+      "name": "Sunrise Express",
+      "archetype": "six",
+      "seats": 6,
+      "detachable": true
+    },
+    "30907662": {
+      "name": "Shooting Star",
+      "archetype": "six",
+      "seats": 6,
+      "detachable": true
+    },
+    "30907676": {
+      "name": "Ursa Express",
+      "archetype": "six",
+      "seats": 6,
+      "detachable": true
+    },
+    "30907682": {
+      "name": "American Express",
+      "archetype": "six",
+      "seats": 6,
+      "detachable": true
+    },
+    "30907718": {
+      "name": "Snow Bowl Express",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": true,
+      "minutes": 4.5
+    },
+    "30907748": {
+      "name": "Summit Gondola",
+      "archetype": "gondola",
+      "seats": 10,
+      "detachable": true,
+      "terminal": "wedge",
+      "minutes": 8
+    },
+    "30907754": {
+      "name": "South American",
+      "archetype": "quad",
+      "seats": 4
+    },
+    "30922669": {
+      "name": "Solstice",
+      "archetype": "quad",
+      "seats": 4
+    },
+    "32640398": {
+      "name": "Tamarack",
+      "archetype": "triple",
+      "seats": 3
+    },
+    "191577640": {
+      "name": "Cub Carpet",
+      "archetype": "carpet",
+      "seats": 1
+    },
+    "191577641": {
+      "name": "Redlands",
+      "archetype": "carpet",
+      "seats": 1
+    },
+    "1032762041": null,
+    "1032762061": {
+      "name": "Catamount",
+      "archetype": "carpet",
+      "seats": 1
+    },
+    "1105058793": {
+      "name": "Villager",
+      "archetype": "double",
+      "seats": 2,
+      "minutes": 5
+    },
+    "1373017260": {
+      "name": "Theodore Carpet",
+      "archetype": "carpet",
+      "seats": 1
+    },
+    "1373017262": {
+      "name": "Oso Carpet",
+      "archetype": "carpet",
+      "seats": 1
+    },
+    "1373017263": {
+      "name": "Tryo Tube",
+      "archetype": "carpet",
+      "seats": 1
+    }
+  },
+  "trails": {
+    "263062628": {
+      "glade": true
+    },
+    "1117525835": {
+      "difficulty": null
+    }
+  },
+  "corridors": {
+    "391736": "Long Trail / Appalachian Trail",
+    "7137330": "Catamount Trail"
+  },
+  "routes": {
+    "240742033": {
+      "name": "Stratton Pond Trail",
+      "kind": "hike"
+    },
+    "1088536732": {
+      "name": "Stratton Pond Trail",
+      "kind": "hike"
+    },
+    "1308016192": {
+      "name": "Stratton Pond Trail",
+      "kind": "hike"
+    },
+    "1512615920": {
+      "name": "Wanderer Summit Ascent",
+      "kind": "hike"
+    },
+    "1512615923": {
+      "name": "Summit Meadows Ascent",
+      "kind": "hike"
+    },
+    "1512615924": {
+      "name": "Summit Standard Ascent",
+      "kind": "hike"
+    },
+    "1512617119": {
+      "name": "Woods Ascent",
+      "kind": "hike"
+    },
+    "1512638579": {
+      "name": "Summit Meadows Ascent",
+      "kind": "hike"
+    },
+    "1512638580": {
+      "name": "Woods Ascent",
+      "kind": "hike"
+    },
+    "1512638581": {
+      "name": "Woods Ascent",
+      "kind": "hike"
+    },
+    "1512638582": {
+      "name": "Summit Meadows Ascent",
+      "kind": "hike"
+    },
+    "1512638583": {
+      "name": "Summit Meadows Ascent",
+      "kind": "hike"
+    }
+  },
+  "lodges": {
+    "95659428": {
+      "name": "Sun Bowl Base Lodge",
+      "url": "https://www.stratton.com/",
+      "description": "The eastern base has its own access road and the lower terminals of Sunrise Express and Solstice."
+    },
+    "1085119532": {
+      "name": "Stratton Base Lodge",
+      "url": "https://www.stratton.com/",
+      "description": "The gondola starts on the slope side of the main lodge. Village Square lies just east."
+    },
+    "1086449738": {
+      "name": "Stratton Village",
+      "url": "https://www.stratton.com/",
+      "description": "This marker shows the building at 1 Village Square, east of the main lodge."
+    },
+    "1104412644": {
+      "name": "Mid-Mountain Lodge",
+      "url": "https://www.stratton.com/",
+      "description": "Look for this stop just above the South American chair, across the slope from American Express."
+    }
+  },
+  "places": {
+    "Stratton Mountain": {
+      "description": "The geographic summit on the Long Trail lies south of the upper gondola terminal.",
+      "url": "https://www.stratton.com/"
+    }
+  },
+  "roads": [
+    "Stratton Mountain Access Road",
+    "Sun Bowl Ridge Road",
+    "Village Lodge Road",
+    "Base Lodge Road",
+    "Sunbowl Ridge Road"
+  ],
+  "areas": [
+    {
+      "name": "Stratton Base Lodge",
+      "coordinates": [43.113432, -72.907872]
+    },
+    {
+      "name": "Sun Bowl Base Lodge",
+      "coordinates": [43.097644, -72.890052]
+    },
+    {
+      "name": "Mid-Mountain Lodge",
+      "coordinates": [43.105682, -72.910877]
+    },
+    {
+      "name": "Stratton Village",
+      "coordinates": [43.113261, -72.906554]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "All terrain",
+      "icon": "peak",
+      "target": [700, 20],
+      "elevation_m": 834,
+      "eye": [2890, 1710, -3400],
+      "width_m": 4100,
+      "narrow": {
+        "target": [730, 0],
+        "elevation_m": 895,
+        "eye": [4480, 3100, -5450]
+      }
+    },
+    {
+      "name": "Snow Bowl",
+      "icon": "camera",
+      "target": [-245, 90],
+      "elevation_m": 927,
+      "eye": [340, 1040, -1870],
+      "width_m": 2120
+    },
+    {
+      "name": "Sun Bowl",
+      "icon": "camera",
+      "target": [1270, 522],
+      "elevation_m": 837,
+      "eye": [1890, 930, -360],
+      "width_m": 2220
+    },
+    {
+      "name": "Top-down",
+      "icon": "focus",
+      "target": [700, 0],
+      "elevation_m": 856,
+      "eye": [0, 5620, 1],
+      "width_m": 4300
+    },
+    {
+      "name": "Village",
+      "icon": "camera",
+      "target": [700, -1090],
+      "elevation_m": 681,
+      "eye": [460, 468, -700],
+      "width_m": 1080
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [43.0862628, -72.9248879],
+      "elevation_m": 1201
+    },
+    "base": {
+      "coordinates": [43.1134327, -72.90786],
+      "elevation_m": 648
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/ALY/96,87/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KDDH/observations?limit=240",
+      "label": "NWS Albany and KDDH"
+    }
+  }
+}

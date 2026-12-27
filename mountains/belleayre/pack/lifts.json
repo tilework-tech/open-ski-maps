@@ -1,0 +1,14 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"158017197","name":"Hawk Quad","path":[[-773,-703],[-780,-694],[-807,-660],[-851,-604],[-870,-579],[-911,-526],[-956,-468],[-1008,-402],[-1053,-344],[-1113,-267],[-1162,-204],[-1206,-147],[-1269,-67],[-1350,33],[-1378,69],[-1397,92],[-1433,136]],"archetype":"quad","seats":4,"detachable":false,"rise_m":285,"minutes":5,"estimated":false,"terminal":"plain"},
+{"id":"158022243","name":"Overlook Quad","path":[[-322,-243],[-330,-237],[-354,-219],[-415,-171],[-475,-124],[-530,-81],[-590,-34],[-654,16],[-717,66],[-787,120],[-836,159],[-887,199],[-897,206],[-970,263],[-1037,315],[-1067,337],[-1092,357],[-1113,374]],"archetype":"quad","seats":4,"detachable":false,"rise_m":275,"minutes":3,"estimated":false,"terminal":"plain"},
+{"id":"158089780","name":"Belleayre Express","path":[[52,-468],[17,-426],[-32,-369],[-87,-298],[-147,-226],[-268,-85],[-325,-14],[-388,64],[-456,149],[-499,197],[-577,291],[-649,380],[-728,477],[-823,588],[-857,627],[-884,659]],"archetype":"quad","seats":4,"detachable":true,"rise_m":342,"minutes":3,"estimated":false,"terminal":"wedge"},
+{"id":"158099560","name":"Kaatskill Katerpillar","path":[[48,-1342],[15,-1277]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":9,"minutes":1.7,"estimated":true,"terminal":"plain"},
+{"id":"256330905","name":"Lightning Quad","path":[[46,-1220],[27,-1180],[-3,-1115],[-29,-1059],[-64,-984],[-95,-917],[-125,-852],[-160,-778],[-180,-734],[-197,-699],[-214,-662],[-241,-604],[-276,-528],[-303,-471],[-338,-395],[-373,-319],[-405,-250]],"archetype":"quad","seats":4,"detachable":false,"rise_m":136,"minutes":5,"estimated":false,"terminal":"plain"},
+{"id":"751412810","name":"Catskill Thunder Gondola","path":[[4,-1217],[-13,-1201],[-41,-1174],[-129,-1092],[-221,-1005],[-318,-909],[-417,-812],[-517,-714],[-630,-605],[-729,-512],[-827,-411],[-944,-300],[-1070,-184],[-1182,-72],[-1332,76],[-1371,116],[-1384,129],[-1391,137]],"archetype":"gondola","seats":8,"detachable":true,"rise_m":413,"minutes":6.4,"estimated":false,"terminal":"wedge"},
+{"id":"1337599613","name":"Running Bear","path":[[100,-1270],[68,-1186]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":9,"minutes":2.1,"estimated":true,"terminal":"plain"},
+{"id":"1337599614","name":"Little Creek","path":[[56,-1304],[41,-1279]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":3,"minutes":0.7,"estimated":true,"terminal":"plain"}
+]
+}

@@ -1,0 +1,789 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "gunstock",
+  "name": "Gunstock Mountain Resort",
+  "slug": "gunstock",
+  "region": "Ice Coast",
+  "state": "New Hampshire",
+  "country": "US",
+  "website": "https://www.gunstock.com/",
+  "center": [43.53788, -71.36536],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [-71.37945, 43.52482, -71.35918, 43.54389],
+  "elevation": {
+    "summit_m": 684,
+    "base_m": 287
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "lifts": {
+    "18796615": {
+      "name": "Panorama High Speed Quad",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": true,
+      "terminal": "dome",
+      "minutes": 7
+    },
+    "18796617": {
+      "name": "Ramrod Quad",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain",
+      "minutes": 4
+    },
+    "18805701": {
+      "name": "Penny Pitou Silver Medal Quad",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain",
+      "minutes": 3
+    },
+    "219686231": {
+      "name": "Pistol Triple",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain",
+      "minutes": 6
+    },
+    "219687928": {
+      "name": "Tiger Triple",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain",
+      "minutes": 3
+    },
+    "242367011": {
+      "name": "Wonder Carpet",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "trails": {
+    "1230197285": {
+      "difficulty": null
+    },
+    "1230197286": {
+      "difficulty": null
+    },
+    "1230197291": {
+      "difficulty": null
+    },
+    "1358095433": {
+      "difficulty": null
+    },
+    "1358111795": {
+      "difficulty": null
+    },
+    "1358111797": {
+      "difficulty": null
+    },
+    "1358111799": {
+      "difficulty": null
+    },
+    "1358111801": {
+      "difficulty": null
+    },
+    "1358111802": {
+      "difficulty": null
+    },
+    "1358111804": {
+      "difficulty": null
+    },
+    "1358202311": {
+      "difficulty": null
+    }
+  },
+  "corridors": {
+    "11874092": "Belknap Range Trail",
+    "13650589": "Gunstock Mountain Trail",
+    "14969126": "Ridge Trail",
+    "15036432": "Brook Trail"
+  },
+  "routes": {
+    "18800317": {
+      "name": "Gunstock Nordic",
+      "kind": "tour"
+    },
+    "219682665": {
+      "name": "Gunstock Nordic · Beginner Lanes",
+      "kind": "tour"
+    },
+    "219682670": {
+      "name": "Gunstock Nordic · Beginner Lanes",
+      "kind": "tour"
+    },
+    "219682672": {
+      "name": "Gunstock Nordic · Breezy Knoll",
+      "kind": "tour"
+    },
+    "219682676": {
+      "name": "Gunstock Nordic · Try-Me",
+      "kind": "tour"
+    },
+    "219682682": {
+      "name": "Gunstock Nordic · Beginner Lanes",
+      "kind": "tour"
+    },
+    "219682686": {
+      "name": "Gunstock Nordic · Beginner Lanes",
+      "kind": "tour"
+    },
+    "219682692": {
+      "name": "Gunstock Nordic · Beginner Lanes",
+      "kind": "tour"
+    },
+    "219682694": {
+      "name": "Gunstock Nordic · Beginner Lanes",
+      "kind": "tour"
+    },
+    "219692458": {
+      "name": "Gunstock Nordic · Brook Run",
+      "kind": "tour"
+    },
+    "219693358": {
+      "name": "Gunstock Nordic · Brook Run",
+      "kind": "tour"
+    },
+    "219696026": {
+      "name": "Gunstock Nordic · Brook Run",
+      "kind": "tour"
+    },
+    "219696028": {
+      "name": "Gunstock Nordic · Brook Run",
+      "kind": "tour"
+    },
+    "219696033": {
+      "name": "Gunstock Nordic · Brook Run",
+      "kind": "tour"
+    },
+    "219704416": {
+      "name": "Gunstock Nordic · Quiver",
+      "kind": "tour"
+    },
+    "219704417": {
+      "name": "Gunstock Nordic · Broadhead",
+      "kind": "tour"
+    },
+    "219704423": {
+      "name": "Gunstock Nordic",
+      "kind": "tour"
+    },
+    "219704766": {
+      "name": "Gunstock Nordic · Quarry",
+      "kind": "tour"
+    },
+    "232465399": {
+      "name": "Gunstock Nordic · Pines",
+      "kind": "tour"
+    },
+    "232466630": {
+      "name": "Gunstock Nordic · Lakeside",
+      "kind": "tour"
+    },
+    "232466631": {
+      "name": "Gunstock Nordic · Lakeside",
+      "kind": "tour"
+    },
+    "232468837": {
+      "name": "Gunstock Nordic · Lakeside",
+      "kind": "tour"
+    },
+    "232539584": {
+      "name": "Gunstock Nordic · Try-Me",
+      "kind": "tour"
+    },
+    "256387120": {
+      "name": "Belknap Range Trail",
+      "kind": "hike"
+    },
+    "256387123": {
+      "name": "Belknap Range Trail · Red Trail",
+      "kind": "hike"
+    },
+    "286130586": {
+      "name": "Gunstock Nordic · Quarry",
+      "kind": "tour"
+    },
+    "286130589": {
+      "name": "Gunstock Nordic · Lakeside",
+      "kind": "tour"
+    },
+    "286130592": {
+      "name": "Gunstock Nordic · Pines",
+      "kind": "tour"
+    },
+    "286144781": {
+      "name": "Gunstock Nordic · Overlook",
+      "kind": "tour"
+    },
+    "286144782": {
+      "name": "Gunstock Nordic · Crossbow",
+      "kind": "tour"
+    },
+    "286144785": {
+      "name": "Gunstock Nordic · Target",
+      "kind": "tour"
+    },
+    "286144788": {
+      "name": "Gunstock Nordic · Chute",
+      "kind": "tour"
+    },
+    "286144789": {
+      "name": "Gunstock Nordic · Maple",
+      "kind": "tour"
+    },
+    "286144790": {
+      "name": "Gunstock Nordic · Nock",
+      "kind": "tour"
+    },
+    "286144793": {
+      "name": "Gunstock Nordic · Aim",
+      "kind": "tour"
+    },
+    "297249319": {
+      "name": "Gunstock Nordic · Brook Run",
+      "kind": "tour"
+    },
+    "297250920": {
+      "name": "Gunstock Nordic · Brook Run",
+      "kind": "tour"
+    },
+    "297254371": {
+      "name": "Gunstock Nordic · Brook Run",
+      "kind": "tour"
+    },
+    "297254899": {
+      "name": "Gunstock Nordic · Brook Run",
+      "kind": "tour"
+    },
+    "297256224": {
+      "name": "Gunstock Nordic · Quiver",
+      "kind": "tour"
+    },
+    "297256225": {
+      "name": "Gunstock Nordic · Longbow",
+      "kind": "tour"
+    },
+    "297256228": {
+      "name": "Gunstock Nordic · Wood Loop",
+      "kind": "tour"
+    },
+    "297256230": {
+      "name": "Gunstock Nordic · Cobble Mountain Loop",
+      "kind": "tour"
+    },
+    "398800543": {
+      "name": "Gunstock Nordic · Oak",
+      "kind": "tour"
+    },
+    "415353877": {
+      "name": "Belknap Range Trail · Blue Trail",
+      "kind": "hike"
+    },
+    "415353878": {
+      "name": "Gunstock Mountain Trail",
+      "kind": "hike"
+    },
+    "486404607": {
+      "name": "Belknap Range Trail · Klem-Mack Loop",
+      "kind": "hike"
+    },
+    "486404615": {
+      "name": "Belknap Range Trail · East Gilford Trail",
+      "kind": "hike"
+    },
+    "486404639": {
+      "name": "Ridge Trail",
+      "kind": "tour"
+    },
+    "486404640": {
+      "name": "Ridge Trail",
+      "kind": "tour"
+    },
+    "486413677": {
+      "name": "Belknap Range Trail · Round Pond-Piper Link",
+      "kind": "hike"
+    },
+    "486414822": {
+      "name": "Ridge Trail",
+      "kind": "tour"
+    },
+    "486415706": {
+      "name": "Gunstock Nordic · Cutoff",
+      "kind": "tour"
+    },
+    "555428691": {
+      "name": "Gunstock Nordic · Oak",
+      "kind": "tour"
+    },
+    "555690626": {
+      "name": "Belknap Range Trail · Boulder Trail",
+      "kind": "hike"
+    },
+    "561037563": {
+      "name": "Belknap Range Trail · Round Pond / Piper Link",
+      "kind": "hike"
+    },
+    "561079586": {
+      "name": "Brook Trail",
+      "kind": "hike"
+    },
+    "700648485": {
+      "name": "Gunstock Nordic · Maple",
+      "kind": "tour"
+    },
+    "700648488": {
+      "name": "Belknap Range Trail · Saddle Trail",
+      "kind": "hike"
+    },
+    "708236939": {
+      "name": "Gunstock Nordic · Rock Loop",
+      "kind": "tour"
+    },
+    "708236940": {
+      "name": "Gunstock Nordic · Cobble Mountain Loop",
+      "kind": "tour"
+    },
+    "708236941": {
+      "name": "Gunstock Nordic · Dryfire",
+      "kind": "tour"
+    },
+    "708237981": {
+      "name": "Gunstock Nordic · Lakeside",
+      "kind": "tour"
+    },
+    "708237982": {
+      "name": "Gunstock Nordic · Lakeside",
+      "kind": "tour"
+    },
+    "708237986": {
+      "name": "Gunstock Nordic · Fire Cut",
+      "kind": "tour"
+    },
+    "708238219": {
+      "name": "Gunstock Nordic · Birch",
+      "kind": "tour"
+    },
+    "869886332": {
+      "name": "Belknap Range Trail · Brook Trail/Belknap Range Trail (blue and yellow)",
+      "kind": "hike"
+    },
+    "1037709289": {
+      "name": "Gunstock Nordic · Oak",
+      "kind": "tour"
+    },
+    "1037709290": {
+      "name": "Gunstock Nordic · Cobble Mountain Loop",
+      "kind": "tour"
+    },
+    "1037710734": {
+      "name": "Gunstock Nordic · Connector",
+      "kind": "tour"
+    },
+    "1037710735": {
+      "name": "Gunstock Nordic · Knoll",
+      "kind": "tour"
+    },
+    "1046506691": {
+      "name": "Gunstock Nordic · Brook Run",
+      "kind": "tour"
+    },
+    "1081875098": {
+      "name": "Ridge Trail",
+      "kind": "tour"
+    },
+    "1085648048": {
+      "name": "Belknap Range Trail · Round Pond and RP/Piper Link Trail",
+      "kind": "hike"
+    },
+    "1105803775": {
+      "name": "Gunstock Nordic · Short Oak",
+      "kind": "tour"
+    },
+    "1105803776": {
+      "name": "Gunstock Nordic · Birch",
+      "kind": "tour"
+    },
+    "1105803777": {
+      "name": "Gunstock Nordic · Bullseye",
+      "kind": "tour"
+    },
+    "1119369364": {
+      "name": "Gunstock Nordic · Race",
+      "kind": "tour"
+    },
+    "1119369367": {
+      "name": "Gunstock Nordic · Oak",
+      "kind": "tour"
+    },
+    "1119369368": {
+      "name": "Gunstock Nordic · Oak",
+      "kind": "tour"
+    },
+    "1119370059": {
+      "name": "Gunstock Nordic · Lakeside",
+      "kind": "tour"
+    },
+    "1119370064": {
+      "name": "Gunstock Nordic · Pines",
+      "kind": "tour"
+    },
+    "1124148516": {
+      "name": "Gunstock Nordic · Short Oak",
+      "kind": "tour"
+    },
+    "1124148517": {
+      "name": "Gunstock Nordic · Short Oak",
+      "kind": "tour"
+    },
+    "1124148518": {
+      "name": "Gunstock Nordic · Broadhead",
+      "kind": "tour"
+    },
+    "1124148519": {
+      "name": "Gunstock Nordic",
+      "kind": "tour"
+    },
+    "1124150659": {
+      "name": "Gunstock Nordic · Oak",
+      "kind": "tour"
+    },
+    "1124293317": {
+      "name": "Belknap Range Trail · Brook Trail",
+      "kind": "hike"
+    },
+    "1124506905": {
+      "name": "Belknap Range Trail · East Gilford Trail",
+      "kind": "hike"
+    },
+    "1124506907": {
+      "name": "Brook Trail",
+      "kind": "tour"
+    },
+    "1124506908": {
+      "name": "Gunstock Mountain Trail",
+      "kind": "tour"
+    },
+    "1241743633": {
+      "name": "Gunstock Nordic · Oak",
+      "kind": "tour"
+    },
+    "1241743634": {
+      "name": "Gunstock Nordic · Oak",
+      "kind": "tour"
+    },
+    "1358115334": {
+      "name": "Gunstock Nordic · Quarry",
+      "kind": "tour"
+    },
+    "1358115336": {
+      "name": "Gunstock Nordic · Quarry",
+      "kind": "tour"
+    },
+    "1358115338": {
+      "name": "Gunstock Nordic · Target",
+      "kind": "tour"
+    },
+    "1358115339": {
+      "name": "Gunstock Nordic · Pines",
+      "kind": "tour"
+    },
+    "1358225562": {
+      "name": "Brook Trail",
+      "kind": "hike"
+    },
+    "1358225563": {
+      "name": "Brook Trail",
+      "kind": "hike"
+    },
+    "1359704279": {
+      "name": "Gunstock Nordic · Beginner Lanes",
+      "kind": "tour"
+    },
+    "1359705336": {
+      "name": "Gunstock Nordic · Cobble Mountain Loop",
+      "kind": "tour"
+    },
+    "1359845289": {
+      "name": "Gunstock Nordic · Lakeside",
+      "kind": "tour"
+    },
+    "1365513225": {
+      "name": "Gunstock Nordic · Compound",
+      "kind": "tour"
+    },
+    "1463910639": {
+      "name": "Gunstock Nordic · Beginner Hill",
+      "kind": "tour"
+    },
+    "1463910642": {
+      "name": "Gunstock Nordic · Brook Run",
+      "kind": "tour"
+    },
+    "1463910643": {
+      "name": "Gunstock Nordic · Brook Run",
+      "kind": "tour"
+    }
+  },
+  "backcountry": {
+    "18800317": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "219682665": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "219682670": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "219682672": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "219682676": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "219682682": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "219682686": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "219682692": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "219692458": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "219693358": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "219696028": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "219704416": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "219704417": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "219704423": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "219704766": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "232465399": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "232466630": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "286130589": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "286130592": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "286144781": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "286144782": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "286144785": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "286144788": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "286144789": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "286144790": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "286144793": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "297250920": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "297256224": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "297256225": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "297256228": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "297256230": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "398800543": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "486415706": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "708236939": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "708236941": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "708237982": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "708237986": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "708238219": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1037710734": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1037710735": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1105803775": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1105803776": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1105803777": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1119369364": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1124148518": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1124148519": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1365513225": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1463910639": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1463910643": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    }
+  },
+  "lodges": {
+    "154040990": {
+      "name": "Panorama Pub",
+      "description": "Summit restaurant near the Panorama High Speed Quad.",
+      "dining": "Check current services and hours locally.",
+      "services": "Gunstock Mountain",
+      "url": "https://www.gunstock.com/"
+    },
+    "219697412": {
+      "name": "The Main Lodge",
+      "description": "Base area near the Panorama High Speed Quad.",
+      "dining": "Check current services and hours locally.",
+      "services": "Panorama Drive",
+      "url": "https://www.gunstock.com/"
+    }
+  },
+  "roads": [
+    "Panorama Drive",
+    "Campground Road",
+    "Belknap Mountain Road",
+    "Cherry Valley Road",
+    "Mount Major Highway",
+    "Lakeshore Road",
+    "Laconia Bypass",
+    "Alpine Road"
+  ],
+  "areas": [
+    {
+      "name": "Main Lodge",
+      "coordinates": [43.542002, -71.365571]
+    },
+    {
+      "name": "Panorama Pub",
+      "coordinates": [43.526432, -71.378632]
+    },
+    {
+      "name": "Belknap",
+      "coordinates": [43.517855, -71.369239]
+    },
+    {
+      "name": "Gunstock",
+      "coordinates": [43.526054, -71.37852]
+    },
+    {
+      "name": "Mount Rowe",
+      "coordinates": [43.545692, -71.378161]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Gunstock",
+      "target": [-425, 230],
+      "elevation_m": 442.258064516129,
+      "eye": [1470, 1530, -3450],
+      "width_m": 5063,
+      "narrow": {
+        "target": [-390, 270],
+        "elevation_m": 527.4193548387096,
+        "eye": [2100, 1630, -3980]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Pistol",
+      "target": [-20, 230],
+      "elevation_m": 395.1612903225806,
+      "eye": [500, 650, -1470],
+      "width_m": 2104,
+      "icon": "camera"
+    },
+    {
+      "name": "Lake view",
+      "target": [-480, -800],
+      "elevation_m": 417.741935483871,
+      "eye": [-880, 800, 3070],
+      "width_m": 4115,
+      "icon": "camera"
+    },
+    {
+      "name": "Top-down",
+      "target": [-400, 260],
+      "elevation_m": 520.9677419354839,
+      "eye": [0, 4060, 1],
+      "width_m": 5075,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [43.526054, -71.37852],
+      "elevation_m": 684
+    },
+    "base": {
+      "coordinates": [43.542002, -71.365571],
+      "elevation_m": 283
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/GYX/36,45/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KLCI/observations?limit=240",
+      "label": "NWS KLCI"
+    }
+  }
+}

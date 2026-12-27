@@ -1,0 +1,217 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "jiminy-peak",
+  "name": "Jiminy Peak",
+  "slug": "jiminy-peak",
+  "region": "Ice Coast",
+  "state": "Massachusetts",
+  "country": "US",
+  "website": "https://www.jiminypeak.com/",
+  "center": [42.551, -73.292],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [-73.29676, 42.54135, -73.27269, 42.55731],
+  "elevation": {
+    "summit_m": 725,
+    "base_m": 380
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit runs"
+  },
+  "lifts": {
+    "143873076": {
+      "name": "Berkshire Express",
+      "archetype": "six",
+      "seats": 6,
+      "detachable": true,
+      "terminal": "plain"
+    },
+    "143873077": {
+      "name": "Whitetail Quad",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "143873081": {
+      "name": "Widow White’s Quad",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "143873082": {
+      "name": "Novice Chair",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "143873083": {
+      "name": "Summit Triple",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "143873084": {
+      "name": "Grand Slam Chair",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "205006654": {
+      "name": "Alex's Park Carpet Lift",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "205006657": {
+      "name": "Cricket Triple",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "corridors": {
+    "7041837": "Taconic Crest Trail"
+  },
+  "routes": {
+    "8679053": {
+      "name": "Taconic Crest Trail",
+      "kind": "hike"
+    },
+    "241045033": {
+      "name": "Taconic Skyline Trail",
+      "kind": "hike"
+    },
+    "241045034": {
+      "name": "Taconic Skyline Trail",
+      "kind": "hike"
+    },
+    "241045037": {
+      "name": "Taconic Skyline Trail",
+      "kind": "hike"
+    },
+    "1093471399": {
+      "name": "Taconic Skyline Trail",
+      "kind": "hike"
+    },
+    "1104200529": {
+      "name": "Taconic Skyline Trail",
+      "kind": "hike"
+    }
+  },
+  "lodges": {
+    "213402025": {
+      "name": "J.J.'s Lodge",
+      "url": "https://www.jiminypeak.com/",
+      "description": "Main base at Jiminy Peak in Hancock.",
+      "dining": "Check the base area for dining hours.",
+      "services": "Main base area"
+    },
+    "213402289": {
+      "name": "Crane Lodge",
+      "url": "https://www.jiminypeak.com/",
+      "description": "Beside J.J.’s Lodge in the base village.",
+      "dining": "Check the village for dining options.",
+      "services": "Base village"
+    }
+  },
+  "roads": [
+    "New Ashford Road",
+    "Corey Road",
+    "Brodie Mountain Road",
+    "South Main Street",
+    "North Main Street",
+    "Williamstown Road",
+    "Route 7"
+  ],
+  "areas": [
+    {
+      "name": "Jiminy Peak",
+      "coordinates": [42.544249, -73.286217]
+    },
+    {
+      "name": "J.J.’s Lodge",
+      "coordinates": [42.555114, -73.289029]
+    },
+    {
+      "name": "Crane Lodge",
+      "coordinates": [42.555069, -73.289662]
+    },
+    {
+      "name": "Zephyr turbine",
+      "coordinates": [42.54379, -73.292804]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Jiminy Peak",
+      "target": [745, 95],
+      "elevation_m": 572.5806451612904,
+      "eye": [-660, 1370, -3330],
+      "narrow": {
+        "target": [423, 105],
+        "elevation_m": 553.2258064516129,
+        "eye": [-513, 2099, -4955]
+      },
+      "readout": [475, 750],
+      "width_m": 4576,
+      "icon": "peak"
+    },
+    {
+      "name": "Zephyr",
+      "target": [-66, 801],
+      "elevation_m": 660.9677419354839,
+      "eye": [-280, 160, -240],
+      "readout": [-66, 801],
+      "width_m": 502,
+      "icon": "camera"
+    },
+    {
+      "name": "East face",
+      "target": [950, 100],
+      "elevation_m": 533.8709677419355,
+      "eye": [2100, 1250, -1800],
+      "readout": [950, 100],
+      "width_m": 3794,
+      "icon": "camera"
+    },
+    {
+      "name": "Top-down",
+      "target": [440, 95],
+      "elevation_m": 572.5806451612904,
+      "eye": [0, 3500, 1],
+      "readout": [440, 95],
+      "width_m": 4375,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [42.544249, -73.286217],
+      "elevation_m": 724
+    },
+    "base": {
+      "coordinates": [42.555114, -73.289029],
+      "elevation_m": 388
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/ALY/88,61/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KPSF/observations?limit=100",
+      "label": "KPSF"
+    }
+  },
+  "attribution": [
+    {
+      "text": "U.S. Wind Turbine Database · USGS, LBNL and ACP",
+      "url": "https://eerscmap.usgs.gov/uswtdb/",
+      "license": "Public domain"
+    }
+  ]
+}

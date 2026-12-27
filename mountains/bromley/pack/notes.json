@@ -1,22 +1,4 @@
 [
-  {
-    "id": "bromley-171655470",
-    "targetType": "lift",
-    "targetId": "171655470",
-    "title": "Shared ridge trail",
-    "body": "The Long Trail and Appalachian Trail share a footpath here. A hiking path does not establish a winter ski route. Check posted restrictions before leaving the ski area.",
-    "category": "access",
-    "author": "Open Ski Maps",
-    "createdAt": "2026-12-27T08:50:00Z"
-  },
-  {
-    "id": "bromley-1096323870",
-    "targetType": "trail",
-    "targetId": "1096323870",
-    "title": "Everglade boundary",
-    "body": "The outline marks an area of trees. No surveyed descent line is available here or in Avalanche Glade.",
-    "category": "tip",
-    "author": "Open Ski Maps",
-    "createdAt": "2026-12-27T08:50:00Z"
-  }
+{"id":"bromley-171655470","targetType":"lift","targetId":"171655470","title":"Shared ridge trail","body":"The Long Trail and Appalachian Trail share a footpath here. A hiking path does not establish a winter ski route. Check posted restrictions before leaving the ski area.","category":"access","author":"Open Ski Maps","createdAt":"2026-12-27T08:50:00Z"},
+{"id":"bromley-1096323870","targetType":"trail","targetId":"1096323870","title":"Everglade boundary","body":"The outline marks an area of trees. No surveyed descent line is available here or in Avalanche Glade.","category":"tip","author":"Open Ski Maps","createdAt":"2026-12-27T08:50:00Z"}
 ]

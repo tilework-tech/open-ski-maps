@@ -1,0 +1,257 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "mount-snow-vermont",
+  "name": "Mount Snow",
+  "slug": "mount-snow",
+  "region": "Ice Coast",
+  "state": "Vermont",
+  "country": "US",
+  "website": "https://www.mountsnow.com/",
+  "center": [42.96, -72.92],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [-72.92504, 42.94935, -72.88909, 42.97076],
+  "elevation": {
+    "base_m": 580,
+    "summit_m": 1094
+  },
+  "lifts": {
+    "143874598": {
+      "name": "Outpost #10",
+      "archetype": "triple",
+      "seats": 3,
+      "minutes": 8
+    },
+    "143874599": {
+      "name": "Nitro Express #2",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": true,
+      "minutes": 5
+    },
+    "143874600": {
+      "name": "Bluebird Express #17",
+      "archetype": "bubble-6",
+      "seats": 6,
+      "detachable": true,
+      "color": "#085af8"
+    },
+    "143874601": {
+      "name": "Ego Alley #12",
+      "archetype": "triple",
+      "seats": 3,
+      "minutes": 9
+    },
+    "143874607": {
+      "name": "Grand Summit Express #11",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": true,
+      "minutes": 7.5
+    },
+    "143874608": {
+      "name": "Sunbrook Express #19",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": true
+    },
+    "143874609": {
+      "name": "Grommet #1",
+      "archetype": "carpet",
+      "seats": 1,
+      "minutes": 1
+    },
+    "143874613": {
+      "name": "Beartrap #14",
+      "archetype": "double",
+      "seats": 2,
+      "minutes": 2
+    },
+    "143874614": {
+      "name": "Challenger #18",
+      "archetype": "triple",
+      "seats": 3,
+      "minutes": 7
+    },
+    "143874617": {
+      "name": "Canyon Express #9",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": true,
+      "minutes": 4.5
+    },
+    "143874619": {
+      "name": "Heavy Metal #3",
+      "archetype": "triple",
+      "seats": 3,
+      "minutes": 7
+    },
+    "255718224": {
+      "name": "Seasons #16",
+      "archetype": "double",
+      "seats": 2,
+      "minutes": 3
+    },
+    "255719023": {
+      "name": "Covered Bridge #4",
+      "archetype": "carpet",
+      "seats": 1,
+      "minutes": 2
+    },
+    "255724676": {
+      "name": "Apollo #27",
+      "archetype": "carpet",
+      "seats": 1,
+      "minutes": 1
+    },
+    "255724677": {
+      "name": "Gemini #25",
+      "archetype": "carpet",
+      "seats": 1,
+      "minutes": 1
+    },
+    "255724678": {
+      "name": "Discovery Shuttle #28",
+      "archetype": "triple",
+      "seats": 3,
+      "minutes": 1
+    },
+    "255724704": {
+      "name": "Mercury #5",
+      "archetype": "carpet",
+      "seats": 1,
+      "minutes": 1
+    },
+    "986482283": {
+      "name": "Sundance Express #7",
+      "archetype": "six",
+      "seats": 6,
+      "detachable": true
+    },
+    "1227668862": {
+      "name": "Voyager #24",
+      "archetype": "surface",
+      "seats": 1,
+      "surface": "rope"
+    }
+  },
+  "corridors": {
+    "7137330": "Catamount Trail"
+  },
+  "lodges": {
+    "101265270": {
+      "name": "Summit Lodge",
+      "url": "https://www.mountsnow.com/",
+      "description": "The summit lodge stands between the upper terminals on the main ridge, east of the geographic summit."
+    },
+    "255718060": {
+      "name": "Carinthia Base Lodge",
+      "url": "https://www.mountsnow.com/",
+      "description": "The southern base sits beside Nitro Express and Heavy Metal in the Carinthia park network."
+    },
+    "255718547": {
+      "name": "Sundance Base Lodge",
+      "url": "https://www.mountsnow.com/",
+      "description": "Sundance Express starts beside this building between the main base and Carinthia."
+    },
+    "255720183": {
+      "name": "Mount Snow Main Base Lodge",
+      "url": "https://www.mountsnow.com/",
+      "description": "Bluebird Express starts just uphill of the lodge and crosses the main face. Look for its blue six-seat bubbles."
+    }
+  },
+  "places": {
+    "Mount Snow": {
+      "description": "Geographic summit. Heights use USGS ground elevations.",
+      "url": "https://www.mountsnow.com/"
+    }
+  },
+  "roads": [
+    "North Access Road",
+    "Handle Road",
+    "Mount Snow Road",
+    "Carinthia Road",
+    "South Access Road",
+    "Carinthia Way"
+  ],
+  "areas": [
+    {
+      "name": "Mount Snow Main Base Lodge",
+      "coordinates": [42.967912, -72.894422]
+    },
+    {
+      "name": "Carinthia Base Lodge",
+      "coordinates": [42.958209, -72.890782]
+    },
+    {
+      "name": "Summit Lodge",
+      "coordinates": [42.960171, -72.920294]
+    },
+    {
+      "name": "Sundance Base Lodge",
+      "coordinates": [42.965005, -72.892143]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "All terrain",
+      "icon": "peak",
+      "target": [1219, 205],
+      "elevation_m": 645,
+      "eye": [4351, 2138, -840],
+      "width_m": 3950,
+      "narrow": {
+        "target": [1070, -239],
+        "elevation_m": 728,
+        "eye": [5306, 2607, -1024]
+      }
+    },
+    {
+      "name": "North Face",
+      "icon": "camera",
+      "target": [-50, -510],
+      "elevation_m": 882,
+      "eye": [-350, 940, -1630],
+      "width_m": 2050
+    },
+    {
+      "name": "Carinthia",
+      "icon": "camera",
+      "target": [1500, 340],
+      "elevation_m": 805,
+      "eye": [1650, 850, 410],
+      "width_m": 1770
+    },
+    {
+      "name": "Top-down",
+      "icon": "focus",
+      "target": [950, 0],
+      "elevation_m": 837,
+      "eye": [0, 4950, 1],
+      "width_m": 3650
+    },
+    {
+      "name": "Sunbrook",
+      "icon": "camera",
+      "target": [390, 620],
+      "elevation_m": 879,
+      "eye": [340, 850, 1540],
+      "width_m": 1750
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [42.9592534, -72.9237615],
+      "elevation_m": 1096
+    },
+    "base": {
+      "coordinates": [42.9679024, -72.8944122],
+      "elevation_m": 604
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/ALY/97,82/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KDDH/observations?limit=240",
+      "label": "NWS ALY and KDDH"
+    }
+  }
+}

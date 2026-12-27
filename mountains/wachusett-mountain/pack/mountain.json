@@ -1,0 +1,257 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "wachusett-mountain",
+  "slug": "wachusett-mountain",
+  "name": "Wachusett Mountain",
+  "region": "Ice Coast",
+  "state": "Massachusetts",
+  "country": "US",
+  "website": "https://www.wachusett.com/",
+  "center": [
+    42.499,
+    -71.887
+  ],
+  "bounds": [
+    -71.95999181275167,
+    42.44498973805023,
+    -71.81400818724833,
+    42.55301026194977
+  ],
+  "timezone": "America/New_York",
+  "projection": {
+    "origin": [
+      42.499,
+      -71.887
+    ],
+    "metersPerDegree": [
+      111090,
+      82201
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 603,
+    "base_m": 314
+  },
+  "stats": {
+    "lifts": 8,
+    "trails": 38,
+    "vertical_m": 289,
+    "glades": 0,
+    "steep32": 2,
+    "steep38": 0,
+    "cliffCells2m": 2296,
+    "lit": 21
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit runs"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Mount Wachusett",
+      "point": [
+        13,
+        1105
+      ]
+    },
+    {
+      "name": "Base Lodge",
+      "point": [
+        73,
+        -378
+      ]
+    },
+    {
+      "name": "Bullock Lodge",
+      "point": [
+        112,
+        -26
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Wachusett",
+      "target": [
+        -70,
+        270
+      ],
+      "elevation_m": 443.5483870967742,
+      "eye": [
+        430,
+        1150,
+        -2770
+      ],
+      "narrow": {
+        "target": [
+          -177,
+          260
+        ],
+        "elevation_m": 443.5483870967742,
+        "eye": [
+          366,
+          1296,
+          -2478
+        ]
+      },
+      "readout": [
+        13,
+        1105
+      ],
+      "width_m": 3787,
+      "icon": "peak"
+    },
+    {
+      "name": "Polar Express",
+      "target": [
+        26,
+        510
+      ],
+      "elevation_m": 488.7096774193549,
+      "eye": [
+        150,
+        710,
+        -1600
+      ],
+      "readout": [
+        26,
+        510
+      ],
+      "width_m": 2196,
+      "icon": "camera"
+    },
+    {
+      "name": "Reservation",
+      "target": [
+        0,
+        840
+      ],
+      "elevation_m": 495.1612903225806,
+      "eye": [
+        -2790,
+        1450,
+        450
+      ],
+      "readout": [
+        0,
+        840
+      ],
+      "width_m": 3970,
+      "icon": "camera"
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        -70,
+        270
+      ],
+      "elevation_m": 443.5483870967742,
+      "eye": [
+        0,
+        3500,
+        1
+      ],
+      "readout": [
+        -70,
+        270
+      ],
+      "width_m": 4375,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        42.489053,
+        -71.886842
+      ],
+      "elevation_m": 611
+    },
+    "base": {
+      "coordinates": [
+        42.502403,
+        -71.886112
+      ],
+      "elevation_m": 314
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/BOX/43,102/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KFIT/observations?limit=100",
+      "label": "KFIT"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo · KFIT",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "© OpenStreetMap contributors, ODbL 1.0"
+  },
+  "generated": {
+    "at": "2026-12-27T10:11:04.478Z",
+    "by": "scripts/engine.mjs",
+    "osm": "2026-12-26T21:21:21Z",
+    "elevation": [
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/MA_Western_B24/TIFF/USGS_1M_19_x25y471_MA_Western_B24.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/MA_Western_B24/TIFF/USGS_1M_19_x25y472_MA_Western_B24.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/MA_CentralEastern_2021_B21/TIFF/USGS_1M_19_x25y471_MA_CentralEastern_2021_B21.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/MA_CentralEastern_2021_B21/TIFF/USGS_1M_19_x26y472_MA_CentralEastern_2021_B21.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/MA_CentralEastern_2021_B21/TIFF/USGS_1M_19_x26y471_MA_CentralEastern_2021_B21.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/MA_CentralEastern_2021_B21/TIFF/USGS_1M_19_x25y472_MA_CentralEastern_2021_B21.tif"
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

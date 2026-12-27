@@ -1,0 +1,255 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "le-massif-qc",
+  "slug": "le-massif",
+  "name": "Le Massif de Charlevoix",
+  "region": "Ice Coast",
+  "state": "Québec",
+  "country": "CA",
+  "center": [
+    47.283,
+    -70.6
+  ],
+  "bounds": [
+    -70.67930947880454,
+    47.229031517593725,
+    -70.52069052119545,
+    47.33696848240628
+  ],
+  "timezone": "America/Toronto",
+  "projection": {
+    "origin": [
+      47.283,
+      -70.6
+    ],
+    "metersPerDegree": [
+      111176,
+      75653
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "base_m": 38,
+    "summit_m": 795
+  },
+  "stats": {
+    "lifts": 9,
+    "trails": 86,
+    "vertical_m": 757,
+    "glades": 14
+  },
+  "nightSkiing": {
+    "available": null,
+    "source": "OpenStreetMap lighting tags"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 0.7242
+    }
+  },
+  "areas": [
+    {
+      "name": "Chalet du Sommet",
+      "point": [
+        -679,
+        422
+      ]
+    },
+    {
+      "name": "Chalet de la Base",
+      "point": [
+        1911,
+        556
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "All terrain",
+      "icon": "peak",
+      "target": [
+        701,
+        248
+      ],
+      "elevation_m": 336,
+      "eye": [
+        5695,
+        3872,
+        2733
+      ],
+      "width_m": 4187,
+      "narrow": {
+        "target": [
+          668,
+          71
+        ],
+        "elevation_m": 380,
+        "eye": [
+          5325,
+          4420,
+          1385
+        ]
+      }
+    },
+    {
+      "name": "Grande-Pointe",
+      "icon": "camera",
+      "target": [
+        609,
+        546
+      ],
+      "elevation_m": 385,
+      "eye": [
+        2764,
+        2453,
+        62
+      ],
+      "width_m": 3630
+    },
+    {
+      "name": "Maillard",
+      "icon": "camera",
+      "target": [
+        708,
+        943
+      ],
+      "elevation_m": 375,
+      "eye": [
+        2667,
+        2388,
+        -43
+      ],
+      "width_m": 3516
+    },
+    {
+      "name": "Top-down",
+      "icon": "focus",
+      "target": [
+        149,
+        390
+      ],
+      "elevation_m": 465,
+      "eye": [
+        0,
+        5692,
+        1
+      ],
+      "width_m": 4187,
+      "narrow": {
+        "target": [
+          563,
+          341
+        ],
+        "elevation_m": 465,
+        "eye": [
+          0,
+          8993,
+          1
+        ]
+      }
+    },
+    {
+      "name": "Camp-Boule",
+      "icon": "camera",
+      "target": [
+        -556,
+        -265
+      ],
+      "elevation_m": 618,
+      "eye": [
+        1312,
+        1318,
+        -694
+      ],
+      "width_m": 1949
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        47.2791899,
+        -70.6089638
+      ],
+      "elevation_m": 712
+    },
+    "base": {
+      "coordinates": [
+        47.2779619,
+        -70.5747576
+      ],
+      "elevation_m": 54
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Lidar © Gouvernement du Québec, Ministère des Ressources naturelles et des Forêts",
+      "url": "https://www.donneesquebec.ca/recherche/dataset/produits-derives-de-base-du-lidar",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS",
+      "url": "https://registry.opendata.aws/terrain-tiles/"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap layers are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "by": "scripts/engine-pack.mjs",
+    "at": "2026-12-27T09:56:11.142Z",
+    "osm": "2026-12-27T09:44:29Z",
+    "elevation": [
+      "Québec MRNF MNT lidar"
+    ],
+    "warnings": [
+      "Status and waits are illustrative. Terrain flags and winter route access are unverified."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  },
+  "website": "https://www.lemassif.com/"
+}

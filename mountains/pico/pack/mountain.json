@@ -1,282 +1,269 @@
 {
+  "format": "OpenSkiMountainPack",
+  "version": 1,
   "id": "pico",
   "slug": "pico",
-  "latitude": 43.649,
-  "longitude": -72.835,
-  "eastScale": 80730,
-  "southScale": 111100,
-  "radius": 6000,
   "name": "Pico Mountain",
-  "shortName": "Pico",
-  "corridors": {
-    "391736": "Appalachian Trail / Long Trail",
-    "392991": "Appalachian Trail / Long Trail",
-    "7137330": "Catamount Trail"
-  },
-  "schema": "OpenSkiMountainPack",
-  "version": 1,
-  "statusSource": "sample-until-resort-feed",
-  "region": "Vermont, USA",
-  "summit": 356555193,
-  "peaks": [
-    356555193,
-    11161784680
+  "region": "Ice Coast",
+  "state": "Vermont",
+  "country": "US",
+  "website": "https://www.picomountain.com/",
+  "center": [
+    43.649,
+    -72.835
   ],
-  "resortBounds": [
-    -72.87,
-    43.632,
-    -72.81,
-    43.67
+  "bounds": [
+    -72.90932181345224,
+    43.594994599459945,
+    -72.76067818654775,
+    43.70300540054006
   ],
-  "excludedLifts": [
-    255729081,
-    255729082
-  ],
-  "extraPistes": [
-    556881011
-  ],
-  "gradeOverrides": {},
-  "gladeWays": [
-    273716420,
-    273716425,
-    273716438,
-    556882196,
-    907947828,
-    1107164672
-  ],
-  "roads": [
-    "Alpine Drive",
-    "Pico Pond Road",
-    "U.S. Route 4",
-    "US 4"
-  ],
-  "url": "https://www.picomountain.com/",
-  "nws": [
-    "https://api.weather.gov/gridpoints/BTV/107,20/forecast/hourly",
-    "https://api.weather.gov/gridpoints/BTV/107,21/forecast/hourly"
-  ],
-  "lodges": [
-    [
-      731952318,
-      "Pico Base Lodge",
-      "At the foot of Golden Express, just off Alpine Drive.",
-      "The Last Run Lounge occupies the third floor.",
-      "Main base · Check the uphill board before setting out."
+  "timezone": "America/New_York",
+  "projection": {
+    "origin": [
+      43.649,
+      -72.835
+    ],
+    "metersPerDegree": [
+      111100,
+      80730
     ]
-  ],
-  "views": [
-    [
-      "Pico Mountain",
-      -400,
-      232,
-      -180,
-      -1320,
-      1410,
-      -4410
-    ],
-    [
-      "Summit Express",
-      -280,
-      555,
-      495,
-      -680,
-      940,
-      -1660
-    ],
-    [
-      "Outpost slopes",
-      -970,
-      240,
-      -335,
-      -1400,
-      1060,
-      -990
-    ],
-    [
-      "Top-down",
-      -380,
-      250,
-      -100,
-      0,
-      5550,
-      1
-    ],
-    [
-      "Little Pico",
-      -380,
-      120,
-      -890,
-      1300,
-      980,
-      -1600
-    ]
-  ],
-  "sampleClosed": [
-    159736792,
-    159736787
-  ],
-  "uphill": [
-    [
-      "Pike to 49er",
-      [
-        [
-          267910959
-        ],
-        [
-          273715155,
-          10
-        ],
-        [
-          273715150
-        ]
-      ]
-    ],
-    [
-      "Swinger to Fool’s Gold",
-      [
-        [
-          1100861933
-        ],
-        [
-          1100861934
-        ],
-        [
-          267910960
-        ],
-        [
-          1105838865,
-          4
-        ],
-        [
-          273716427,
-          0,
-          18
-        ]
-      ]
-    ],
-    [
-      "Summit Glade",
-      [
-        [
-          267910959,
-          3
-        ],
-        [
-          273715446
-        ],
-        [
-          273715445,
-          24
-        ],
-        [
-          556882196
-        ],
-        [
-          273716425,
-          7
-        ],
-        [
-          907947833,
-          0,
-          6
-        ],
-        [
-          273715167
-        ],
-        [
-          907947831
-        ],
-        [
-          907947829
-        ]
-      ]
-    ]
-  ],
-  "order": 0,
-  "format": "OpenSkiMountainPack v1",
-  "portrait": [
-    -426,
-    245,
-    -210,
-    -1060,
-    1380,
-    -4150
-  ],
-  "areaNames": [
-    "Base Lodge",
-    "Pico Peak",
-    "Little Pico"
-  ],
-  "baseLodges": [
-    731952318
-  ],
-  "bubbles": {},
-  "terminals": {
-    "159736788": 2,
-    "159736793": 2
   },
-  "credits": {
-    "osm": "© OpenStreetMap contributors · ODbL 1.0",
-    "canopy": "Meta/WRI canopy height v2 · CC BY 4.0 · Imagery © 2016 Vantor",
-    "weather": "Open-Meteo · CC BY 4.0 and NWS Burlington",
-    "terrain": "USGS 3DEP and 3DHP"
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 1204,
+    "base_m": 610
   },
-  "references": {
-    "uphill": "https://www.uphillnewengland.org/partner-mountains/pico-mountain",
-    "outpost": "https://www.openstreetmap.org/way/1582405405",
-    "bonanza": "https://unofficialnetworks.com/2026/11/25/pico-mountain-chair-replacement/",
-    "lodge": "https://www.openstreetmap.org/way/731952318",
-    "worldcover": "ESA WorldCover 2021 v200 · CC BY 4.0"
+  "stats": {
+    "lifts": 5,
+    "trails": 77,
+    "vertical_m": 594,
+    "trailLength_km": 35.4,
+    "easy": 13,
+    "intermediate": 34,
+    "advanced": 24,
+    "expert": 4,
+    "glades": 13,
+    "lit": 0,
+    "longestRun_m": 1548,
+    "areas": 1
   },
-  "weather": [
+  "nightSkiing": {
+    "available": null,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
     {
-      "latitude": 43.639423,
-      "longitude": -72.836412,
-      "elevation": 1204,
-      "url": "https://api.weather.gov/gridpoints/BTV/107,20/forecast/hourly"
+      "name": "Base Lodge",
+      "point": [
+        -674,
+        -1398
+      ]
     },
     {
-      "latitude": 43.661583,
-      "longitude": -72.843349,
-      "elevation": 611,
-      "url": "https://api.weather.gov/gridpoints/BTV/107,21/forecast/hourly"
+      "name": "Pico Peak",
+      "point": [
+        -114,
+        1064
+      ]
+    },
+    {
+      "name": "Little Pico",
+      "point": [
+        1246,
+        1425
+      ]
     }
   ],
-  "sources": {
-    "lidar": {
-      "x67y484": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VT_Statewide_A23/TIFF/USGS_1M_18_x67y484_VT_Statewide_A23.tif",
-      "x66y484": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VT_Statewide_A23/TIFF/USGS_1M_18_x66y484_VT_Statewide_A23.tif",
-      "x66y485": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VT_Statewide_A23/TIFF/USGS_1M_18_x66y485_VT_Statewide_A23.tif",
-      "x67y485": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VT_Statewide_A23/TIFF/USGS_1M_18_x67y485_VT_Statewide_A23.tif",
-      "x66y483": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VT_Statewide_A23/TIFF/USGS_1M_18_x66y483_VT_Statewide_A23.tif",
-      "x68y484": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VT_Statewide_A23/TIFF/USGS_1M_18_x68y484_VT_Statewide_A23.tif",
-      "x68y483": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VT_Statewide_A23/TIFF/USGS_1M_18_x68y483_VT_Statewide_A23.tif",
-      "x67y483": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VT_Statewide_A23/TIFF/USGS_1M_18_x67y483_VT_Statewide_A23.tif",
-      "x68y485": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VT_Statewide_A23/TIFF/USGS_1M_18_x68y485_VT_Statewide_A23.tif"
+  "cameras": [
+    {
+      "name": "Pico Mountain",
+      "target": [
+        -400,
+        -180
+      ],
+      "elevation_m": 799.6774193548388,
+      "eye": [
+        -1320,
+        1410,
+        -4410
+      ],
+      "width_m": 6018,
+      "narrow": {
+        "target": [
+          -426,
+          -210
+        ],
+        "elevation_m": 808.0645161290322,
+        "eye": [
+          -1060,
+          1380,
+          -4150
+        ]
+      },
+      "icon": "peak"
     },
-    "canopy": [
-      "0302330202",
-      "0302330203"
-    ],
-    "canopyFallback": {
-      "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N42W075_Map.tif",
-      "pixels": 105785,
-      "trees": 105783
+    {
+      "name": "Summit Express",
+      "target": [
+        -280,
+        495
+      ],
+      "elevation_m": 1008.0645161290322,
+      "eye": [
+        -680,
+        940,
+        -1660
+      ],
+      "width_m": 2532,
+      "icon": "camera"
     },
-    "outer": [
-      "n44w073",
-      "n44w074"
+    {
+      "name": "Outpost slopes",
+      "target": [
+        -970,
+        -335
+      ],
+      "elevation_m": 804.8387096774194,
+      "eye": [
+        -1400,
+        1060,
+        -990
+      ],
+      "width_m": 2520,
+      "icon": "camera"
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        -380,
+        -100
+      ],
+      "elevation_m": 811.2903225806451,
+      "eye": [
+        0,
+        5550,
+        1
+      ],
+      "width_m": 6938,
+      "icon": "focus"
+    },
+    {
+      "name": "Little Pico",
+      "target": [
+        -380,
+        -890
+      ],
+      "elevation_m": 727.4193548387096,
+      "eye": [
+        1300,
+        980,
+        -1600
+      ],
+      "width_m": 2853,
+      "icon": "camera"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        43.639423,
+        -72.836412
+      ],
+      "elevation_m": 1204
+    },
+    "base": {
+      "coordinates": [
+        43.661583,
+        -72.843349
+      ],
+      "elevation_m": 611
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/BTV/107,20/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KRUT/observations?limit=240",
+      "label": "NWS KRUT"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Forest gaps filled from ESA WorldCover 2021 v200",
+      "url": "https://esa-worldcover.org/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo · NWS KRUT",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T10:11:14.605Z",
+    "by": "convert/convert.mjs",
+    "osm": "2026-12-26T21:21:21Z",
+    "elevation": [
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VT_Statewide_A23/TIFF/USGS_1M_18_x67y484_VT_Statewide_A23.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VT_Statewide_A23/TIFF/USGS_1M_18_x66y484_VT_Statewide_A23.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VT_Statewide_A23/TIFF/USGS_1M_18_x66y485_VT_Statewide_A23.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VT_Statewide_A23/TIFF/USGS_1M_18_x67y485_VT_Statewide_A23.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VT_Statewide_A23/TIFF/USGS_1M_18_x66y483_VT_Statewide_A23.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VT_Statewide_A23/TIFF/USGS_1M_18_x68y484_VT_Statewide_A23.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VT_Statewide_A23/TIFF/USGS_1M_18_x68y483_VT_Statewide_A23.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VT_Statewide_A23/TIFF/USGS_1M_18_x67y483_VT_Statewide_A23.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VT_Statewide_A23/TIFF/USGS_1M_18_x68y485_VT_Statewide_A23.tif"
     ],
-    "hydro": "https://hydro.nationalmap.gov/arcgis/rest/services/3DHP_all/MapServer/50/query",
-    "osm": "2026-12-26T21:21:21Z"
+    "warnings": []
   },
   "files": {
-    "terrain": "field.json",
-    "cliffs": "cliffs.json",
-    "canopy": "cover.png",
-    "lighting": "lighting.png",
-    "vectors": "osm.json",
-    "notes": "notes.json",
-    "weather": "snapshot.json"
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
   }
 }

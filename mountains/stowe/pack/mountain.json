@@ -1,251 +1,287 @@
 {
-  "format": "OpenSkiMountainPack v1",
-  "region": "Vermont, USA",
-  "schema": "OpenSkiMountainPack",
+  "format": "OpenSkiMountainPack",
   "version": 1,
-  "statusSource": "sample-until-resort-feed",
-  "credits": {
-    "osm": "© OpenStreetMap contributors · ODbL 1.0",
-    "canopy": "Meta/WRI canopy height v2 · CC BY 4.0 · Imagery © 2016 Vantor",
-    "weather": "Open-Meteo · CC BY 4.0 and NWS Burlington",
-    "terrain": "USGS 3DEP and 3DHP"
-  },
-  "radius": 6000,
-  "slug": "stowe",
   "id": "stowe",
-  "eastScale": 79489,
-  "southScale": 111123,
-  "latitude": 44.53,
-  "longitude": -72.795,
-  "order": 1,
+  "slug": "stowe",
   "name": "Stowe Mountain Resort",
-  "shortName": "Stowe",
-  "corridors": {
-    "391736": "Long Trail",
-    "6619363": "The Bruce Trail",
-    "6619384": "The Teardrop Trail",
-    "7129170": "Sterling Pond Trail",
-    "7137330": "Catamount Trail"
-  },
-  "nws": [
-    "https://api.weather.gov/gridpoints/BTV/101,62/forecast/hourly",
-    "https://api.weather.gov/gridpoints/BTV/102,61/forecast/hourly"
+  "region": "Ice Coast",
+  "state": "Vermont",
+  "country": "US",
+  "website": "https://www.stowe.com",
+  "center": [
+    44.53,
+    -72.795
   ],
-  "views": [
-    [
-      "Mansfield & Spruce",
-      420,
-      60,
-      360,
-      4730,
-      2400,
-      5690
+  "bounds": [
+    -72.87048214218319,
+    44.47600577738182,
+    -72.71951785781681,
+    44.58399422261818
+  ],
+  "timezone": "America/New_York",
+  "projection": {
+    "origin": [
+      44.53,
+      -72.795
     ],
-    [
-      "The Front Four",
-      -420,
-      355,
-      455,
-      2960,
-      1240,
-      535
-    ],
-    [
-      "The Chin",
-      -1430,
-      710,
-      -1170,
-      2310,
-      1160,
-      -740
-    ],
-    [
-      "Top-down",
-      150,
-      180,
-      -260,
-      0,
-      7120,
-      1
-    ],
-    [
-      "Spruce Peak",
-      1170,
-      130,
-      -1070,
-      -1600,
-      1170,
-      3320
+    "metersPerDegree": [
+      111123,
+      79489
     ]
-  ],
-  "portrait": [
-    300,
-    255,
-    70,
-    5590,
-    2900,
-    8400
-  ],
-  "url": "https://www.stowe.com",
-  "resortBoundary": 620836496,
-  "resortBounds": [
-    -72.8146282,
-    44.5076803,
-    -72.7649541,
-    44.551914
-  ],
-  "peaks": [
-    7684232186,
-    356554530
-  ],
-  "summit": 7684232186,
-  "lodges": [
-    [
-      46372052,
-      "Mansfield Base Lodge",
-      "At the foot of the Front Four, between FourRunner and Lookout.",
-      "Check dining hours at the lodge.",
-      "360 Mansfield Base"
-    ],
-    [
-      49961399,
-      "Midway Base Lodge",
-      "West of the lower Mansfield Gondola terminal.",
-      "Check seasonal service before visiting.",
-      "116 Mansfield Base"
-    ],
-    [
-      48465635,
-      "Cliff House",
-      "Mountainside restaurant at the upper gondola terminal, beneath the Mansfield ridge.",
-      "Check current reservations and service.",
-      "170 Mansfield Base"
-    ],
-    [
-      2614093402,
-      "Spruce Camp Base Lodge",
-      "At the Spruce Peak end of the Over Easy Transfer Gondola.",
-      "Check dining hours at the lodge.",
-      "Near Sunny Spruce and Meadows"
-    ]
-  ],
-  "baseLodges": [
-    46372052,
-    49961399,
-    2614093402
-  ],
-  "roads": [
-    "Mountain Road",
-    "Spruce Peak Road",
-    "Mansfield Base",
-    "Hourglass Drive"
-  ],
-  "sampleClosed": [
-    46350437,
-    19699996
-  ],
-  "uphill": [],
-  "bubbles": {},
-  "terminals": {
-    "19699124": 2,
-    "19699989": 0,
-    "19699990": 2,
-    "46350308": 2,
-    "46351339": 2,
-    "46351474": 2
   },
-  "gladeWays": [],
-  "gradeOverrides": {},
-  "excludedLifts": [],
-  "extraPistes": [
-    684185091
-  ],
-  "lodgeBuildings": {
-    "2614093402": 232910527
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 1117,
+    "base_m": 357
   },
-  "liftNames": {
-    "19699989": "Mansfield Gondola",
-    "46350308": "Sunrise Six"
+  "stats": {
+    "lifts": 12,
+    "trails": 147,
+    "vertical_m": 760,
+    "trailLength_km": 73.5,
+    "easy": 24,
+    "intermediate": 83,
+    "advanced": 19,
+    "expert": 21,
+    "glades": 8,
+    "lit": 0,
+    "longestRun_m": 3480,
+    "areas": 4
   },
-  "occupancy": {
-    "19699996": 2,
-    "46351339": 6
+  "nightSkiing": {
+    "available": null,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
   },
-  "transfer": [
-    46351339
-  ],
-  "detachable": [
-    19699989,
-    46351339,
-    46350308,
-    19699990,
-    19699124,
-    46351474
-  ],
-  "references": {
-    "notch": "https://www.vtstateparks.com/parks/smugglers-notch",
-    "overEasy": "https://liftblog.com/over-easy-stowe-vt/",
-    "derby": "https://www.openstreetmap.org/way/684185091",
-    "worldcover": "ESA WorldCover 2021 v200 · CC BY 4.0",
-    "boundary": "https://www.openstreetmap.org/way/620836496",
-    "osm": "https://download.geofabrik.de/north-america/us/vermont/vermont-261226.osm.pbf",
-    "lifts": "https://www.skiresort.info/ski-resort/stowe/ski-lifts/",
-    "mansfield": "https://fpr.vermont.gov/mt-mansfield-state-forest-0"
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
   },
-  "weather": [
+  "areas": [
     {
-      "latitude": 44.543949,
-      "longitude": -72.814311,
-      "elevation": 1338,
-      "url": "https://api.weather.gov/gridpoints/BTV/101,62/forecast/hourly"
+      "name": "Mansfield Base",
+      "point": [
+        842,
+        103
+      ]
     },
     {
-      "latitude": 44.529073,
-      "longitude": -72.784407,
-      "elevation": 461,
-      "url": "https://api.weather.gov/gridpoints/BTV/102,61/forecast/hourly"
+      "name": "Midway",
+      "point": [
+        367,
+        -181
+      ]
+    },
+    {
+      "name": "Cliff House",
+      "point": [
+        -1532,
+        -853
+      ]
+    },
+    {
+      "name": "Spruce Camp",
+      "point": [
+        1098,
+        -106
+      ]
+    },
+    {
+      "name": "Spruce Peak",
+      "point": [
+        966,
+        -2416
+      ]
+    },
+    {
+      "name": "Mt Mansfield",
+      "point": [
+        -1535,
+        -1550
+      ]
     }
   ],
-  "sources": {
-    "lidar": {
-      "x68y493": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VT_Statewide_A23/TIFF/USGS_1M_18_x68y493_VT_Statewide_A23.tif",
-      "x67y494": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VT_Statewide_A23/TIFF/USGS_1M_18_x67y494_VT_Statewide_A23.tif",
-      "x66y493": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VT_Statewide_A23/TIFF/USGS_1M_18_x66y493_VT_Statewide_A23.tif",
-      "x66y494": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VT_Statewide_A23/TIFF/USGS_1M_18_x66y494_VT_Statewide_A23.tif",
-      "x67y493": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VT_Statewide_A23/TIFF/USGS_1M_18_x67y493_VT_Statewide_A23.tif",
-      "x68y494": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VT_Statewide_A23/TIFF/USGS_1M_18_x68y494_VT_Statewide_A23.tif"
+  "cameras": [
+    {
+      "name": "Mansfield & Spruce",
+      "target": [
+        420,
+        360
+      ],
+      "elevation_m": 688.7096774193549,
+      "eye": [
+        4730,
+        2400,
+        5690
+      ],
+      "width_m": 9723,
+      "narrow": {
+        "target": [
+          300,
+          70
+        ],
+        "elevation_m": 814.516129032258,
+        "eye": [
+          5590,
+          2900,
+          8400
+        ]
+      },
+      "icon": "peak"
     },
-    "canopy": [
-      "0302330020",
-      "0302330021"
-    ],
-    "canopyFallback": {
-      "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N42W075_Map.tif",
-      "pixels": 45353,
-      "trees": 43510
+    {
+      "name": "The Front Four",
+      "target": [
+        -420,
+        455
+      ],
+      "elevation_m": 879.0322580645161,
+      "eye": [
+        2960,
+        1240,
+        535
+      ],
+      "width_m": 4067,
+      "icon": "camera"
     },
-    "outer": [
-      "n45w074",
-      "n45w073"
+    {
+      "name": "The Chin",
+      "target": [
+        -1430,
+        -1170
+      ],
+      "elevation_m": 1108.0645161290322,
+      "eye": [
+        2310,
+        1160,
+        -740
+      ],
+      "width_m": 3361,
+      "icon": "camera"
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        150,
+        -260
+      ],
+      "elevation_m": 766.1290322580645,
+      "eye": [
+        0,
+        7120,
+        1
+      ],
+      "width_m": 8900,
+      "icon": "focus"
+    },
+    {
+      "name": "Spruce Peak",
+      "target": [
+        1170,
+        -1070
+      ],
+      "elevation_m": 733.8709677419355,
+      "eye": [
+        -1600,
+        1170,
+        3320
+      ],
+      "width_m": 4833,
+      "icon": "camera"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        44.543949,
+        -72.814311
+      ],
+      "elevation_m": 1338
+    },
+    "base": {
+      "coordinates": [
+        44.529073,
+        -72.784407
+      ],
+      "elevation_m": 461
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/BTV/101,62/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KMVL/observations?limit=240",
+      "label": "NWS KMVL"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Forest gaps filled from ESA WorldCover 2021 v200",
+      "url": "https://esa-worldcover.org/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo · NWS KMVL",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T10:11:23.080Z",
+    "by": "convert/convert.mjs",
+    "osm": "2026-12-26T21:21:21Z",
+    "elevation": [
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VT_Statewide_A23/TIFF/USGS_1M_18_x68y493_VT_Statewide_A23.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VT_Statewide_A23/TIFF/USGS_1M_18_x67y494_VT_Statewide_A23.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VT_Statewide_A23/TIFF/USGS_1M_18_x66y493_VT_Statewide_A23.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VT_Statewide_A23/TIFF/USGS_1M_18_x66y494_VT_Statewide_A23.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VT_Statewide_A23/TIFF/USGS_1M_18_x67y493_VT_Statewide_A23.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VT_Statewide_A23/TIFF/USGS_1M_18_x68y494_VT_Statewide_A23.tif"
     ],
-    "hydro": "https://hydro.nationalmap.gov/arcgis/rest/services/3DHP_all/MapServer/50/query",
-    "osm": "2026-12-26T21:21:21Z"
+    "warnings": []
   },
   "files": {
-    "terrain": "field.json",
-    "cliffs": "cliffs.json",
-    "canopy": "cover.png",
-    "lighting": "lighting.png",
-    "vectors": "osm.json",
-    "notes": "notes.json",
-    "weather": "snapshot.json"
-  },
-  "areaNames": [
-    "Mansfield Base",
-    "Midway",
-    "Cliff House",
-    "Spruce Camp",
-    "Spruce Peak",
-    "Mt Mansfield"
-  ]
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
 }

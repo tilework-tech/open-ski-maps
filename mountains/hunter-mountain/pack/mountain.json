@@ -1,0 +1,251 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "hunter-new-york",
+  "slug": "hunter-mountain",
+  "name": "Hunter Mountain",
+  "region": "Ice Coast",
+  "state": "New York",
+  "country": "US",
+  "center": [
+    42.181,
+    -74.225
+  ],
+  "bounds": [
+    -74.2976251573545,
+    42.12698341690899,
+    -74.15237484264549,
+    42.235016583091
+  ],
+  "timezone": "America/New_York",
+  "projection": {
+    "origin": [
+      42.181,
+      -74.225
+    ],
+    "metersPerDegree": [
+      111077,
+      82616
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "base_m": 502,
+    "summit_m": 969
+  },
+  "stats": {
+    "lifts": 10,
+    "trails": 68,
+    "vertical_m": 467,
+    "glades": 3,
+    "areas": 1
+  },
+  "nightSkiing": {
+    "available": null,
+    "source": "OpenStreetMap lighting tags"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Hunter Base Lodge",
+      "point": [
+        1140,
+        -2623
+      ]
+    },
+    {
+      "name": "Hunter Summit Lodge",
+      "point": [
+        -418,
+        -2192
+      ]
+    },
+    {
+      "name": "Hunter East Learning Center",
+      "point": [
+        1296,
+        -2635
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "All terrain",
+      "icon": "peak",
+      "target": [
+        120,
+        -2430
+      ],
+      "elevation_m": 618,
+      "eye": [
+        2200,
+        1710,
+        -2980
+      ],
+      "width_m": 3650,
+      "narrow": {
+        "target": [
+          -165,
+          -2420
+        ],
+        "elevation_m": 676,
+        "eye": [
+          5570,
+          3400,
+          -3860
+        ]
+      }
+    },
+    {
+      "name": "Hunter North",
+      "icon": "camera",
+      "target": [
+        -930,
+        -2840
+      ],
+      "elevation_m": 660,
+      "eye": [
+        -1010,
+        880,
+        -1820
+      ],
+      "width_m": 1890
+    },
+    {
+      "name": "Hunter West",
+      "icon": "camera",
+      "target": [
+        -1040,
+        -2200
+      ],
+      "elevation_m": 737,
+      "eye": [
+        -1430,
+        720,
+        -140
+      ],
+      "width_m": 1620
+    },
+    {
+      "name": "Top-down",
+      "icon": "focus",
+      "target": [
+        0,
+        -2250
+      ],
+      "elevation_m": 798,
+      "eye": [
+        0,
+        4590,
+        1
+      ],
+      "width_m": 3900
+    },
+    {
+      "name": "Hunter East",
+      "icon": "camera",
+      "target": [
+        1210,
+        -2230
+      ],
+      "elevation_m": 602,
+      "eye": [
+        1010,
+        570,
+        -770
+      ],
+      "width_m": 1250
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        42.2007398,
+        -74.2300591
+      ],
+      "elevation_m": 969
+    },
+    "base": {
+      "coordinates": [
+        42.204537,
+        -74.210845
+      ],
+      "elevation_m": 512
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/ALY/59,40/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KMSV/observations?limit=240",
+      "label": "NWS ALY and KMSV"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo · NWS ALY and KMSV",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap layers are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "by": "scripts/engine-pack.mjs",
+    "at": "2026-12-27T09:36:51.500Z",
+    "osm": "2026-12-26T21:21:21Z",
+    "elevation": [
+      "NY_FEMAR2_Central_2018_D19"
+    ],
+    "warnings": [
+      "Status and waits are illustrative. Terrain flags and winter route access are unverified."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  },
+  "website": "https://www.huntermtn.com/"
+}

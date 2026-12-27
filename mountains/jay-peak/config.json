@@ -1,0 +1,272 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "jay-peak",
+  "name": "Jay Peak",
+  "slug": "jay-peak",
+  "region": "Ice Coast",
+  "state": "Vermont",
+  "country": "US",
+  "website": "https://jaypeakresort.com/",
+  "center": [44.929, -72.516],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [-72.53292, 44.9187, -72.5001, 44.93936],
+  "elevation": {
+    "summit_m": 1166,
+    "base_m": 560
+  },
+  "lifts": {
+    "199923159": {
+      "name": "Aerial Tram",
+      "archetype": "tram",
+      "seats": 60,
+      "detachable": false,
+      "terminal": "plain",
+      "minutes": 6.5
+    },
+    "199923178": {
+      "name": "Flyer Express Quad",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": true,
+      "terminal": "wedge"
+    },
+    "199923204": {
+      "name": "Bonaventure Quad",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "199923293": {
+      "name": "Taxi Quad",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "199923432": {
+      "name": "Jet Triple Chair",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "199923518": {
+      "name": "Metro Quad",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "199923519": {
+      "name": "Tramside Moving Carpet",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "199923636": {
+      "name": "Village Double Chair",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "236000877": {
+      "name": "Stateside Moving Carpet",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "corridors": {
+    "391736": "Long Trail",
+    "7137330": "Catamount Trail"
+  },
+  "routes": {
+    "563035347": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "576423828": {
+      "name": "Big Jay herd path",
+      "kind": "hike"
+    },
+    "576428613": {
+      "name": "Long Trail",
+      "kind": "hike"
+    },
+    "844672966": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "1259260282": {
+      "name": "Pumphouse Chute",
+      "kind": "tour"
+    },
+    "1365012590": {
+      "name": "Ascent Little/Big Jay",
+      "kind": "tour"
+    },
+    "1365012591": {
+      "name": "Ascent to Little Jay",
+      "kind": "tour"
+    },
+    "1365012594": {
+      "name": "Ascent to Big Jay",
+      "kind": "tour"
+    },
+    "1365012595": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "1467834663": {
+      "name": "Ascent to Little Jay",
+      "kind": "tour"
+    },
+    "1467834664": {
+      "name": "Ascent to Little Jay",
+      "kind": "tour"
+    },
+    "1534516333": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "1534516334": {
+      "name": "Ski tour",
+      "kind": "tour"
+    }
+  },
+  "lodges": {
+    "199995744": {
+      "name": "Stateside Hotel & Base Lodge",
+      "description": "At the end of Stateside Road.",
+      "dining": "Stateside Cafeteria, Howie’s Diner and the Bullwheel Bar",
+      "services": "Hotel and day lodge",
+      "url": "https://jaypeakresort.com/"
+    },
+    "200238255": {
+      "name": "Tramside Base Lodge",
+      "description": "At the lower terminal of the Aerial Tram.",
+      "dining": "Tramside Cafeteria",
+      "services": "Base lodge and ski school",
+      "url": "https://jaypeakresort.com/"
+    },
+    "234132987": {
+      "name": "Tram Haus Lodge",
+      "description": "On West Bowl Road, beside the Tramside base.",
+      "dining": "Alice’s Table and the Tower Bar",
+      "services": "Slopeside hotel",
+      "url": "https://jaypeakresort.com/"
+    },
+    "Sky Haus Deli": {
+      "name": "Sky Haus Deli",
+      "description": "At the upper tram station, beside the summit.",
+      "dining": "Summit deli",
+      "services": "Check tram status and deli hours before visiting.",
+      "url": "https://jaypeakresort.com/"
+    }
+  },
+  "roads": [
+    "Stateside Road",
+    "South Village Road",
+    "Vermont Route 105",
+    "Vermont Route 242",
+    "Jay Peak Road",
+    "West Bowl Road"
+  ],
+  "areas": [
+    {
+      "name": "Tramside",
+      "coordinates": [44.938847, -72.505967]
+    },
+    {
+      "name": "Stateside",
+      "coordinates": [44.929405, -72.504599]
+    },
+    {
+      "name": "Tram Haus",
+      "coordinates": [44.939144, -72.506626]
+    },
+    {
+      "name": "Sky Haus",
+      "coordinates": [44.924347, -72.525894]
+    },
+    {
+      "name": "Big Jay",
+      "coordinates": [44.915094, -72.540588]
+    },
+    {
+      "name": "Jay Peak",
+      "coordinates": [44.92423, -72.525691]
+    },
+    {
+      "name": "Little Jay",
+      "coordinates": [44.906696, -72.54145]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Jay Peak",
+      "target": [110, -245],
+      "elevation_m": 788.7096774193549,
+      "eye": [3350, 1280, -3080],
+      "width_m": 5909,
+      "narrow": {
+        "target": [93, -184],
+        "elevation_m": 854.516129032258,
+        "eye": [4050, 1740, -3670]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Tram face",
+      "target": [-490, 375],
+      "elevation_m": 1079.032258064516,
+      "eye": [1170, 620, -1090],
+      "width_m": 2144,
+      "icon": "camera"
+    },
+    {
+      "name": "Stateside",
+      "target": [370, 285],
+      "elevation_m": 833.8709677419355,
+      "eye": [2010, 830, -370],
+      "width_m": 2757,
+      "icon": "camera"
+    },
+    {
+      "name": "Top-down",
+      "target": [40, -185],
+      "elevation_m": 798.3870967741935,
+      "eye": [0, 5310, 1],
+      "width_m": 6638,
+      "icon": "focus"
+    },
+    {
+      "name": "Big Jay",
+      "target": [-1350, 1000],
+      "elevation_m": 1075.8064516129032,
+      "eye": [2200, 1340, 1890],
+      "width_m": 3994,
+      "icon": "camera"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [44.92423, -72.525691],
+      "elevation_m": 1174
+    },
+    "base": {
+      "coordinates": [44.938847, -72.505967],
+      "elevation_m": 565
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/BTV/108,81/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KEFK/observations?limit=240",
+      "label": "NWS KEFK"
+    }
+  }
+}

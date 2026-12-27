@@ -1,0 +1,12 @@
+{
+"license": "ODbL-1.0",
+"source": "https://download.geofabrik.de/north-america/us/massachusetts/massachusetts-261226.osm.pbf",
+"features": [
+{"id":"150810655","name":"Wilderness Peak Quad","path":[[-489,-191],[-476,-154],[-462,-112],[-439,-52],[-417,8],[-394,69],[-370,132],[-343,202],[-312,285],[-291,340],[-264,409],[-248,451],[-229,503],[-210,553]],"archetype":"quad","seats":4,"detachable":false,"rise_m":176,"minutes":5.9,"estimated":true,"terminal":"plain"},
+{"id":"150810657","name":"Summit Quad","path":[[-264,-420],[-242,-384],[-202,-322],[-162,-258],[-122,-199],[-78,-134],[-29,-60],[19,14],[42,51],[72,93],[126,171],[176,245],[194,273],[221,313],[236,336],[253,362]],"archetype":"quad","seats":4,"detachable":false,"rise_m":281,"minutes":7.1,"estimated":true,"terminal":"plain"},
+{"id":"255823445","name":"Bobcat Magic Carpet","path":[[-306,-523],[-280,-501],[-248,-474]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":7,"minutes":1.8,"estimated":true,"terminal":"plain"},
+{"id":"255823446","name":"Top Notch Double","path":[[-426,-312],[-424,-298],[-419,-268],[-412,-219],[-406,-178]],"archetype":"double","seats":2,"detachable":false,"rise_m":17,"minutes":1,"estimated":true,"terminal":"plain"},
+{"id":"255823447","name":"Tubing Magic Carpet","path":[[-603,-147],[-513,-194]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":10,"minutes":2.4,"estimated":true,"terminal":"plain"},
+{"id":"1148273585","name":"T-Bar Express","path":[[-252,-361],[-215,-304],[-164,-226],[-129,-173],[-90,-113],[-26,-15],[45,93],[99,174],[165,275],[209,342],[235,383],[253,409],[262,423]],"archetype":"quad","seats":4,"detachable":true,"rise_m":280,"minutes":3.3,"estimated":true,"terminal":"plain"}
+]
+}

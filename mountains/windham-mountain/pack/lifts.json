@@ -1,0 +1,16 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"139165770","name":"Whiteway Express Quad","path":[[-67,-543],[-43,-511],[-18,-480],[10,-443],[46,-397],[85,-348],[129,-291],[162,-247],[254,-130]],"archetype":"quad","seats":4,"detachable":true,"rise_m":117,"minutes":2.5,"estimated":false,"terminal":"dome"},
+{"id":"139165774","name":"East Peak Express Quad","path":[[61,-61],[103,-24],[218,79],[299,150],[381,223],[467,300],[536,363],[618,434],[713,518],[782,579],[825,618],[864,653]],"archetype":"quad","seats":4,"detachable":true,"rise_m":313,"minutes":6,"estimated":false,"terminal":"dome"},
+{"id":"139165777","name":"Wonderama Express Quad","path":[[-160,-541],[-170,-530],[-183,-516],[-234,-456],[-278,-405],[-325,-351],[-385,-282],[-435,-223],[-492,-158],[-546,-97],[-573,-67],[-602,-34],[-659,32],[-713,95],[-767,158],[-805,202],[-827,228]],"archetype":"quad","seats":4,"detachable":true,"rise_m":211,"minutes":3,"estimated":false,"terminal":"flat"},
+{"id":"139165779","name":"Baker Double","path":[[-291,-299],[-312,-260],[-347,-195],[-376,-139],[-408,-80],[-437,-25],[-481,58],[-503,101],[-529,149],[-564,214],[-585,254],[-603,289],[-611,303],[-637,353],[-674,423],[-703,476],[-781,623],[-789,639],[-793,647],[-797,654],[-817,693]],"archetype":"double","seats":2,"detachable":false,"rise_m":332,"minutes":8.5,"estimated":true,"terminal":"plain"},
+{"id":"256104664","name":"K Lift","path":[[17,-569],[47,-573],[97,-580],[125,-585],[134,-586]],"archetype":"triple","seats":3,"detachable":false,"rise_m":13,"minutes":0.9,"estimated":true,"terminal":"plain"},
+{"id":"256182016","name":"Enclave Carpet","path":[[-137,-725],[-131,-674]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":4,"minutes":1.2,"estimated":true,"terminal":"plain"},
+{"id":"256618532","name":"Wooly Bear Carpet","path":[[-168,-655],[-160,-587]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":6,"minutes":1.6,"estimated":true,"terminal":"plain"},
+{"id":"952809621","name":"Westside Six","path":[[-126,-541],[-131,-525],[-133,-519],[-146,-482],[-182,-374],[-221,-257],[-263,-132],[-303,-15],[-345,110],[-390,246],[-441,396],[-483,523],[-532,669],[-585,826],[-594,854],[-602,876],[-610,900]],"archetype":"six","seats":6,"detachable":true,"rise_m":395,"minutes":5,"estimated":false,"terminal":"dome"},
+{"id":"1029941421","name":"Whisper Run Upper Carpet","path":[[-51,-809],[-68,-675]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":10,"minutes":3.2,"estimated":true,"terminal":"plain"},
+{"id":"1029941422","name":"Whisper Run Lower Carpet","path":[[-2,-913],[-38,-837]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":4,"minutes":2,"estimated":true,"terminal":"plain"}
+]
+}

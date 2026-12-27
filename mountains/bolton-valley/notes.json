@@ -1,0 +1,42 @@
+[
+  {
+    "id": "bolton-valley-1",
+    "targetType": "offmap",
+    "targetId": "458236886",
+    "title": "Bolton–Trapp crossing",
+    "body": "This map shows only part of Catamount Trail Section 22. Check in at the Nordic center for current access and pass requirements. The route continues beyond the map.",
+    "category": "backcountry",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T09:00:00Z"
+  },
+  {
+    "id": "bolton-valley-2",
+    "targetType": "lodge",
+    "targetId": "91536946",
+    "title": "Five runs with mapped lights",
+    "body": "Choose Night and the Vista & night runs camera to see Beech Seal, Hide Away, Moonlight Park, Primer Loop and Valley Road. The lighting comes from OpenStreetMap. Confirm hours and open trails locally.",
+    "category": "tip",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T09:00:00Z"
+  },
+  {
+    "id": "bolton-valley-3",
+    "targetType": "offmap",
+    "targetId": "235716882",
+    "title": "Check uphill access",
+    "body": "A mapped ascent can close for grooming or mountain operations. Check the posted route and permitted hours before starting.",
+    "category": "access",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T09:00:00Z"
+  },
+  {
+    "id": "bolton-valley-4",
+    "targetType": "offmap",
+    "targetId": "1483946618",
+    "title": "Check uphill access",
+    "body": "A mapped ascent can close for grooming or mountain operations. Check the posted route and permitted hours before starting.",
+    "category": "access",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T09:00:00Z"
+  }
+]

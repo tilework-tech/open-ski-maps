@@ -1,5 +1,5 @@
 import { selectMountains, type Filters, type SortKey } from './explorer'
-import { MountainRegistry, regions, statuses, type Mountain } from './registry'
+import { MountainRegistry, areaName, statuses, type Mountain } from './registry'
 
 export const feet = (m: Mountain) => m.vertical.toLocaleString('en-US') + ' ft'
 export const badge = (m: Mountain) => `<span class="status ${m.status}">${statuses[m.status]}</span>`
@@ -45,10 +45,9 @@ export function directory(root: HTMLElement, choose: (m: Mountain) => void, clea
     body.replaceChildren(
       ...results.map((m) => {
         const row = document.createElement('tr')
-        const area = m.region === 'SNE' ? m.state : (regions[m.region] ?? m.state)
         for (const value of [
           m.name,
-          area,
+          areaName(m),
           '',
           feet(m),
           m.trails,

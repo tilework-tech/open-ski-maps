@@ -1,0 +1,619 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "bolton-valley",
+  "name": "Bolton Valley",
+  "slug": "bolton-valley",
+  "region": "Ice Coast",
+  "state": "Vermont",
+  "country": "US",
+  "website": "https://www.boltonvalley.com",
+  "center": [44.42, -72.85],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [-72.86473, 44.40727, -72.82968, 44.42582],
+  "elevation": {
+    "summit_m": 950,
+    "base_m": 475
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "lifts": {
+    "43031389": {
+      "name": "Mid Mountain",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "43746400": {
+      "name": "Vista Quad",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "44136246": {
+      "name": "Wilderness",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain",
+      "midUnload": 17
+    },
+    "44136482": {
+      "name": "Snowflake",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "44136506": {
+      "name": "Timberline Quad",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain",
+      "midUnload": 12
+    },
+    "235562481": {
+      "name": "Mighty Mite",
+      "archetype": "surface",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain",
+      "surface": "rope"
+    }
+  },
+  "corridors": {
+    "391736": "Long Trail",
+    "7137330": "Catamount Trail",
+    "20270652": "Wilderness uphill route",
+    "20270653": "Wilderness uphill route"
+  },
+  "routes": {
+    "19688543": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "30752748": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "30753747": {
+      "name": "Long Trail",
+      "kind": "hike"
+    },
+    "36078845": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "48682224": {
+      "name": "Long Trail",
+      "kind": "hike"
+    },
+    "235716882": {
+      "name": "Wilderness uphill route",
+      "kind": "tour"
+    },
+    "235716885": {
+      "name": "Wilderness uphill route",
+      "kind": "tour"
+    },
+    "235716889": {
+      "name": "Wilderness uphill route",
+      "kind": "tour"
+    },
+    "295458647": {
+      "name": "Long Trail",
+      "kind": "hike"
+    },
+    "363639501": {
+      "name": "Long Trail",
+      "kind": "hike"
+    },
+    "363639502": {
+      "name": "Long Trail",
+      "kind": "hike"
+    },
+    "363639503": {
+      "name": "Long Trail",
+      "kind": "hike"
+    },
+    "371998469": {
+      "name": "Long Trail",
+      "kind": "hike"
+    },
+    "458074766": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "458234014": {
+      "name": "Long Trail",
+      "kind": "hike"
+    },
+    "458234015": {
+      "name": "Long Trail",
+      "kind": "hike"
+    },
+    "458234017": {
+      "name": "Long Trail",
+      "kind": "hike"
+    },
+    "458234447": {
+      "name": "Raven's Wind",
+      "kind": "tour"
+    },
+    "458236885": {
+      "name": "Raven's Wind",
+      "kind": "tour"
+    },
+    "458236886": {
+      "name": "Bolton–Trapp Trail · Catamount Trail",
+      "kind": "tour"
+    },
+    "483217757": {
+      "name": "Long Trail",
+      "kind": "hike"
+    },
+    "483217761": {
+      "name": "Long Trail",
+      "kind": "hike"
+    },
+    "484277068": {
+      "name": "Long Trail",
+      "kind": "hike"
+    },
+    "484284588": {
+      "name": "Long Trail",
+      "kind": "hike"
+    },
+    "484286508": {
+      "name": "Long Trail",
+      "kind": "hike"
+    },
+    "484286509": {
+      "name": "Long Trail",
+      "kind": "hike"
+    },
+    "484286510": {
+      "name": "Long Trail",
+      "kind": "hike"
+    },
+    "684187778": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "804353632": {
+      "name": "Gardiner's Lane",
+      "kind": "tour"
+    },
+    "804353946": {
+      "name": "Big Blue",
+      "kind": "tour"
+    },
+    "814022614": {
+      "name": "Coyote",
+      "kind": "tour"
+    },
+    "814022638": {
+      "name": "Snow Hole",
+      "kind": "tour"
+    },
+    "814022678": {
+      "name": "North Slope",
+      "kind": "tour"
+    },
+    "814394951": {
+      "name": "Heavenly Highway",
+      "kind": "tour"
+    },
+    "816363360": {
+      "name": "Paradise Pass",
+      "kind": "tour"
+    },
+    "816363362": {
+      "name": "Stowe View",
+      "kind": "tour"
+    },
+    "816701238": {
+      "name": "Moose Glen",
+      "kind": "tour"
+    },
+    "816701239": {
+      "name": "Devil's Drop",
+      "kind": "tour"
+    },
+    "819209954": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "829450489": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "854059351": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "854059352": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "907804807": {
+      "name": "Gardiner's Lane",
+      "kind": "tour"
+    },
+    "1049971498": {
+      "name": "Long Trail",
+      "kind": "hike"
+    },
+    "1069282133": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "1069282135": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "1069282136": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "1094225009": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "1094225010": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "1121114937": {
+      "name": "Woodward Ski Trail",
+      "kind": "tour"
+    },
+    "1230389438": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "1230389439": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "1230389443": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "1230602519": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "1230602520": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "1230723438": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "1291522820": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "1291522821": {
+      "name": "Birch Loop",
+      "kind": "tour"
+    },
+    "1314067191": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "1314067194": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "1314067197": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "1314067198": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "1314067201": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "1314067202": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "1314067203": {
+      "name": "Bryant Trail",
+      "kind": "tour"
+    },
+    "1314067204": {
+      "name": "Bolton–Trapp Trail · Catamount Trail",
+      "kind": "tour"
+    },
+    "1314067207": {
+      "name": "Bolton–Trapp Trail · Catamount Trail",
+      "kind": "tour"
+    },
+    "1314067208": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "1411925601": {
+      "name": "Long Trail",
+      "kind": "hike"
+    },
+    "1413056485": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "1413056486": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "1462446087": {
+      "name": "Old Goats Trail",
+      "kind": "tour"
+    },
+    "1462446088": {
+      "name": "Old Goats Trail",
+      "kind": "tour"
+    },
+    "1483946618": {
+      "name": "Timberline uphill route",
+      "kind": "tour"
+    },
+    "1483946619": {
+      "name": "Timberline uphill route",
+      "kind": "tour"
+    },
+    "1594384895": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "1594384896": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "1594384897": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "1594384898": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "1594384899": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "1594384900": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "1594384901": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "1594384902": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "1594384903": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "1594384904": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "1594384905": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "1594384906": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "1594384909": {
+      "name": "Old Goats Trail",
+      "kind": "tour"
+    },
+    "1594384910": {
+      "name": "Paradise Pass",
+      "kind": "tour"
+    },
+    "1594384911": {
+      "name": "Stowe View",
+      "kind": "tour"
+    },
+    "1594384912": {
+      "name": "Moose Glen",
+      "kind": "tour"
+    },
+    "1594384913": {
+      "name": "Moose Glen",
+      "kind": "tour"
+    },
+    "1594384914": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "1594384915": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "1594384916": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "1594384917": {
+      "name": "Snow Hole",
+      "kind": "tour"
+    },
+    "1594384918": {
+      "name": "Snow Hole",
+      "kind": "tour"
+    },
+    "1594384920": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "1594384921": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "1594384922": {
+      "name": "Heavenly Highway",
+      "kind": "tour"
+    },
+    "1594384923": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "1594384925": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "1594384926": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "1594384927": {
+      "name": "Snow Hole",
+      "kind": "tour"
+    },
+    "1597041664": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "1597317296": {
+      "name": "Paradise Pass",
+      "kind": "tour"
+    },
+    "1597317297": {
+      "name": "Paradise Pass",
+      "kind": "tour"
+    },
+    "1597317298": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "1597317304": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "1597317311": {
+      "name": "Coyote",
+      "kind": "tour"
+    }
+  },
+  "lodges": {
+    "91536946": {
+      "name": "Bolton Valley Base Lodge",
+      "description": "Above the village parking area, between Snowflake and Wilderness.",
+      "dining": "Check dining hours at the lodge.",
+      "services": "4302 Bolton Valley Access Road",
+      "url": "https://www.boltonvalley.com"
+    },
+    "242645101": {
+      "name": "Timberline Lodge",
+      "description": "Lower base beside the Timberline Quad.",
+      "dining": "Check seasonal service before visiting.",
+      "services": "3220 Bolton Valley Access Road",
+      "url": "https://www.boltonvalley.com"
+    }
+  },
+  "roads": [
+    "Village Lane",
+    "Theodore Roosevelt Highway",
+    "Sports Club Drive",
+    "Bolton Valley Access Road"
+  ],
+  "areas": [
+    {
+      "name": "Bolton Base",
+      "coordinates": [44.421179, -72.849247]
+    },
+    {
+      "name": "Timberline",
+      "coordinates": [44.410029, -72.864039]
+    },
+    {
+      "name": "Bolton Mtn",
+      "coordinates": [44.44922, -72.839565]
+    },
+    {
+      "name": "Ricker Mtn",
+      "coordinates": [44.42054, -72.828038]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Bolton Valley",
+      "target": [330, 415],
+      "elevation_m": 614.516129032258,
+      "eye": [-4300, 1580, -1460],
+      "width_m": 6010,
+      "narrow": {
+        "target": [400, 560],
+        "elevation_m": 696.4516129032259,
+        "eye": [-5750, 2130, -1510]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Vista & night runs",
+      "target": [360, 98],
+      "elevation_m": 700.3225806451613,
+      "eye": [-1010, 556, -442],
+      "width_m": 1543,
+      "icon": "camera"
+    },
+    {
+      "name": "Wilderness",
+      "target": [1060, -244],
+      "elevation_m": 824.1935483870968,
+      "eye": [-1400, 720, -600],
+      "width_m": 2106,
+      "icon": "camera"
+    },
+    {
+      "name": "Top-down",
+      "target": [215, 400],
+      "elevation_m": 701.6129032258065,
+      "eye": [0, 4370, 1],
+      "width_m": 5463,
+      "icon": "focus"
+    },
+    {
+      "name": "Timberline",
+      "target": [-610, 960],
+      "elevation_m": 575.8064516129032,
+      "eye": [-1740, 710, 690],
+      "width_m": 2502,
+      "icon": "camera"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [44.42054, -72.828038],
+      "elevation_m": 1024
+    },
+    "base": {
+      "coordinates": [44.421179, -72.849247],
+      "elevation_m": 650
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/BTV/102,56/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KMVL/observations?limit=240",
+      "label": "NWS KMVL"
+    }
+  }
+}

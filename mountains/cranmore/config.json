@@ -1,0 +1,244 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "cranmore",
+  "name": "Cranmore Mountain Resort",
+  "slug": "cranmore",
+  "region": "Ice Coast",
+  "state": "New Hampshire",
+  "country": "US",
+  "website": "https://www.cranmore.com/",
+  "center": [44.056, -71.11],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [-71.11061, 44.05091, -71.08762, 44.06313],
+  "elevation": {
+    "summit_m": 510,
+    "base_m": 166
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "lifts": {
+    "242364581": {
+      "name": "Lookout Triple",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "242364582": {
+      "name": "C-More Double",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "242364583": {
+      "name": "Flying Carpet",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "242364584": {
+      "name": "Magic Carpet",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "242364585": {
+      "name": "Skimobile Express",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": true,
+      "terminal": "dome"
+    },
+    "242364586": {
+      "name": "South Quad",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "260125049": {
+      "name": "Schneider Triple Chair",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "1017192436": null
+  },
+  "corridors": {
+    "12421223": "Maple Villa Glade"
+  },
+  "routes": {
+    "739064066": {
+      "name": "Maple Villa Glade",
+      "kind": "tour"
+    },
+    "739064067": {
+      "name": "East Branch",
+      "kind": "tour"
+    },
+    "739064068": {
+      "name": "Intervale Dream",
+      "kind": "tour"
+    },
+    "739064069": {
+      "name": "Maple Villa Glade",
+      "kind": "tour"
+    },
+    "739064071": {
+      "name": "PBR",
+      "kind": "tour"
+    },
+    "739064072": {
+      "name": "Spine",
+      "kind": "tour"
+    },
+    "739064073": {
+      "name": "No. 3",
+      "kind": "tour"
+    },
+    "739064074": {
+      "name": "B & M",
+      "kind": "tour"
+    },
+    "739064075": {
+      "name": "Maple Villa Glade",
+      "kind": "tour"
+    },
+    "739064076": {
+      "name": "Maple Villa Glade",
+      "kind": "tour"
+    },
+    "915080614": {
+      "name": "Maple Villa Glade",
+      "kind": "tour"
+    },
+    "915085168": {
+      "name": "Poma Line",
+      "kind": "tour"
+    },
+    "915085169": {
+      "name": "Maple Villa Glade",
+      "kind": "tour"
+    },
+    "915085170": {
+      "name": "Maple Villa Glade",
+      "kind": "tour"
+    },
+    "915085171": {
+      "name": "Maple Villa Glade",
+      "kind": "tour"
+    },
+    "915085172": {
+      "name": "Twister",
+      "kind": "tour"
+    },
+    "915085173": {
+      "name": "Maple Villa Glade",
+      "kind": "tour"
+    },
+    "915085174": {
+      "name": "Roger That",
+      "kind": "tour"
+    }
+  },
+  "lodges": {
+    "334089271": {
+      "name": "Meister Hut",
+      "description": "Summit restaurant near the top of Skimobile Express.",
+      "dining": "Confirm hours and services locally.",
+      "services": "Cranmore summit",
+      "url": "https://www.cranmore.com/"
+    },
+    "1154602063": {
+      "name": "Fairbank Lodge",
+      "description": "Main base between Skimobile Express and South Quad.",
+      "dining": "Confirm hours and services locally.",
+      "services": "Skimobile Road",
+      "url": "https://www.cranmore.com/"
+    }
+  },
+  "roads": [
+    "North-South Road",
+    "Cranmore Road",
+    "White Mountain Highway",
+    "White Mountain Road",
+    "Skimobile Road",
+    "Eastman Road",
+    "Crawford Notch Road"
+  ],
+  "areas": [
+    {
+      "name": "Fairbank Lodge",
+      "coordinates": [44.056378, -71.1098]
+    },
+    {
+      "name": "Meister Hut",
+      "coordinates": [44.056909, -71.093215]
+    },
+    {
+      "name": "Cranmore Summit",
+      "coordinates": [44.057566, -71.092853]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Cranmore Mountain",
+      "target": [800, -245],
+      "elevation_m": 255.16129032258067,
+      "eye": [-3060, 1540, -390],
+      "width_m": 4310,
+      "narrow": {
+        "target": [730, -250],
+        "elevation_m": 324.19354838709677,
+        "eye": [-3610, 1670, -745]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Summit",
+      "target": [1310, -160],
+      "elevation_m": 491.93548387096774,
+      "eye": [-890, 460, -230],
+      "width_m": 1285,
+      "icon": "camera"
+    },
+    {
+      "name": "South Quad",
+      "target": [470, 110],
+      "elevation_m": 275.80645161290323,
+      "eye": [-900, 630, 770],
+      "width_m": 1677,
+      "icon": "camera"
+    },
+    {
+      "name": "Top-down",
+      "target": [750, -320],
+      "elevation_m": 391.93548387096774,
+      "eye": [0, 3450, 1],
+      "width_m": 4313,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [44.057566, -71.092853],
+      "elevation_m": 508
+    },
+    "base": {
+      "coordinates": [44.056378, -71.1098],
+      "elevation_m": 167
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/GYX/42,71/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KIZG/observations?limit=240",
+      "label": "NWS KIZG"
+    }
+  }
+}

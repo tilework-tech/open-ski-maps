@@ -1,0 +1,221 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "berkshire-east",
+  "name": "Berkshire East",
+  "slug": "berkshire-east",
+  "region": "Ice Coast",
+  "state": "Massachusetts",
+  "country": "US",
+  "website": "https://berkshireeast.com/",
+  "center": [42.61746, -72.8733],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [-72.88203, 42.61037, -72.86457, 42.62454],
+  "elevation": {
+    "summit_m": 468,
+    "base_m": 179
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit runs"
+  },
+  "lifts": {
+    "150810655": {
+      "name": "Wilderness Peak Quad",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "150810657": {
+      "name": "Summit Quad",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "255823445": {
+      "name": "Bobcat Magic Carpet",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "255823446": {
+      "name": "Top Notch Double",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "255823447": {
+      "name": "Tubing Magic Carpet",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "1148273585": {
+      "name": "T-Bar Express",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": true,
+      "terminal": "plain"
+    }
+  },
+  "corridors": {
+    "7416348": "Mahican-Mohawk Trail"
+  },
+  "routes": {
+    "8886912": {
+      "name": "Mahican-Mohawk Trail",
+      "kind": "hike"
+    },
+    "235558522": {
+      "name": "Mahican-Mohawk Trail",
+      "kind": "hike"
+    },
+    "509859195": {
+      "name": "Mahican-Mohawk Trail",
+      "kind": "hike"
+    },
+    "509892736": {
+      "name": "Mahican-Mohawk Trail",
+      "kind": "hike"
+    },
+    "516707774": {
+      "name": "Mahican-Mohawk Spur",
+      "kind": "hike"
+    },
+    "545385946": {
+      "name": "Hawley Bog Trail",
+      "kind": "hike"
+    }
+  },
+  "backcountry": {
+    "8886912": {
+      "accessLabel": "Restricted access · Check posted rules"
+    },
+    "8886918": {
+      "accessLabel": "Restricted access · Check posted rules"
+    },
+    "235558522": {
+      "accessLabel": "Hiking only · Skiing prohibited"
+    },
+    "509859183": {
+      "accessLabel": "Restricted access · Check posted rules"
+    },
+    "509892736": {
+      "accessLabel": "Restricted access · Check posted rules"
+    },
+    "509892743": {
+      "accessLabel": "Restricted access · Check posted rules"
+    }
+  },
+  "lodges": {
+    "212328954": {
+      "name": "Berkshire East Base Lodge · Crazy Horse Bar",
+      "url": "https://berkshireeast.com/",
+      "description": "The main lodge at the foot of Mount Institute.",
+      "dining": "Crazy Horse Bar & Grill is upstairs. Check local hours.",
+      "services": "Main base area"
+    },
+    "212328991": {
+      "name": "West Lodge",
+      "url": "https://berkshireeast.com/",
+      "description": "West of the main base in Charlemont.",
+      "dining": "Check the base area for dining options.",
+      "services": "West base area"
+    }
+  },
+  "roads": [
+    "Main Street",
+    "South River Road",
+    "Tea Street",
+    "Route 2",
+    "Mohawk Trail"
+  ],
+  "areas": [
+    {
+      "name": "Mount Institute",
+      "coordinates": [42.613589, -72.870119]
+    },
+    {
+      "name": "Base Lodge",
+      "coordinates": [42.620953, -72.877017]
+    },
+    {
+      "name": "West Lodge",
+      "coordinates": [42.619899, -72.87909]
+    },
+    {
+      "name": "Berkshire East turbine",
+      "coordinates": [42.61629, -72.866804]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Berkshire East",
+      "target": [0, 30],
+      "elevation_m": 320.9677419354839,
+      "eye": [-350, 1310, -2860],
+      "narrow": {
+        "target": [-100, 20],
+        "elevation_m": 320.9677419354839,
+        "eye": [-363, 1632, -3490]
+      },
+      "readout": [261, 430],
+      "width_m": 3956,
+      "icon": "peak"
+    },
+    {
+      "name": "Summit Quad",
+      "target": [-190, 65],
+      "elevation_m": 353.2258064516129,
+      "eye": [-120, 730, -1670],
+      "readout": [-190, 65],
+      "width_m": 2283,
+      "icon": "camera"
+    },
+    {
+      "name": "Deerfield Valley",
+      "target": [0, -510],
+      "elevation_m": 308.06451612903226,
+      "eye": [2700, 1420, -1000],
+      "readout": [0, -510],
+      "width_m": 4013,
+      "icon": "camera"
+    },
+    {
+      "name": "Top-down",
+      "target": [0, 30],
+      "elevation_m": 320.9677419354839,
+      "eye": [0, 3500, 1],
+      "readout": [0, 30],
+      "width_m": 4375,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [42.613589, -72.870119],
+      "elevation_m": 469
+    },
+    "base": {
+      "coordinates": [42.620953, -72.877017],
+      "elevation_m": 185
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/BOX/9,102/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KAQW/observations?limit=100",
+      "label": "KAQW"
+    }
+  },
+  "attribution": [
+    {
+      "text": "U.S. Wind Turbine Database · USGS, LBNL and ACP",
+      "url": "https://eerscmap.usgs.gov/uswtdb/",
+      "license": "Public domain"
+    }
+  ]
+}

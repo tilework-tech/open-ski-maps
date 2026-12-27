@@ -1,21 +1,28 @@
 # Open Ski Maps
 
-Public, MIT-licensed 3D ski maps. [README.md](README.md) lists folders and commands. [CONTRIBUTING.md](CONTRIBUTING.md) defines the data format.
+Public, MIT-licensed 3D ski maps. [README.md](README.md) lists folders and commands. [CONTRIBUTING.md](CONTRIBUTING.md) explains corrections and new mountains.
 
 ## Rules
 
 - This repository is public. Never commit keys, account IDs, internal links or personal contact details. Deployment values are GitHub Actions variables.
 - Never invent map data. Every feature needs a real `source`. Do not copy resort data. Keep OpenStreetMap-derived data in separate files marked ODbL, never in the MIT layers.
-- Run `npm test` and `npm run build` before you finish.
+- Run `npm test`, `npm run check:mountains`, `npm run lint` and `npm run build` before you finish.
+- Commit with `NORI_CHAT_RESOLVER=none git commit`, so that no internal link reaches this public repository.
 - Deploy only with the `deploy` workflow, run manually from `main`. Never sync files to the bucket from a computer.
+
+## Engine and packs
+
+- Keep `engine/` free of mountain names, coordinates and special cases. If a mountain needs something new, add an optional field to [pack.schema.json](pack.schema.json) and read it in the engine. `test/decoupled.test.mjs` enforces this.
+- Never edit `mountains/<slug>/pack/`. Change `config.json` or `notes.json` and rebuild, or import a whole pack.
+- Treat packs as untrusted. Put their text in the page with `textContent` or `escape`, and pass links through `createPack`.
+- A change to the format needs the schema, `pipeline/lib/validate.mjs`, the invented resort in `test/fixtures/resort.mjs` and [engine/docs.md](engine/docs.md). Changes that existing packs cannot satisfy need a new version number.
+- Three.js stays at 0.180. The lift lettering uses a font that is missing from 0.188.
 
 ## Web app
 
 - `web/index.html` holds the page content. `web/src/main.ts` connects it.
-- [web/docs.md](web/docs.md) explains the explorer, registry and mount lifecycle. Keep Three.js and pack assets lazy. Check both WebGL and the relief fallback.
-- [CONTRIBUTING.md](CONTRIBUTING.md) defines the render pack contract. Keep the derived data separate from the MIT contribution layers and preserve [source credits](mountains/DATA.md).
+- [web/docs.md](web/docs.md) explains the explorer, registry and mount lifecycle. Load the engine and packs only when a mountain opens, and always leave through the mount's abort signal, which frees its graphics memory.
 - The original USGS skyline source is archived in `tools/draw-skyline.mjs`. The homepage uses a decorative winter illustration.
-- Three.js stays at 0.180. The lift models import a font that is missing from 0.188.
 
 ## Analytics
 

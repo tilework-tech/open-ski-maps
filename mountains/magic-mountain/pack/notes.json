@@ -1,22 +1,4 @@
 [
-  {
-    "id": "magic-563746767",
-    "targetType": "lift",
-    "targetId": "563746767",
-    "title": "Uphill access",
-    "body": "Look for posted uphill information at the base. Only mapped portions of the low-snow alternative are shown. The dedicated woods ascent has no verified line here.",
-    "category": "access",
-    "author": "Open Ski Maps",
-    "createdAt": "2026-12-27T08:50:00Z"
-  },
-  {
-    "id": "magic-231026072",
-    "targetType": "trail",
-    "targetId": "231026072",
-    "title": "Black Line and Red Line",
-    "body": "These are separate expert runs. The Black Line Quad crosses the slope diagonally. Terrain warnings are derived from bare ground and may miss obstacles.",
-    "category": "hazard",
-    "author": "Open Ski Maps",
-    "createdAt": "2026-12-27T08:50:00Z"
-  }
+{"id":"magic-563746767","targetType":"lift","targetId":"563746767","title":"Uphill access","body":"Look for posted uphill information at the base. Only mapped portions of the low-snow alternative are shown. The dedicated woods ascent has no verified line here.","category":"access","author":"Open Ski Maps","createdAt":"2026-12-27T08:50:00Z"},
+{"id":"magic-231026072","targetType":"trail","targetId":"231026072","title":"Black Line and Red Line","body":"These are separate expert runs. The Black Line Quad crosses the slope diagonally. Terrain warnings are derived from bare ground and may miss obstacles.","category":"hazard","author":"Open Ski Maps","createdAt":"2026-12-27T08:50:00Z"}
 ]

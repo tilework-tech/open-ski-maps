@@ -4,30 +4,45 @@ Path: @/web
 
 ### Overview
 
-- [The homepage](index.html) and `/explore` share one explorer. [The router](src/main.ts) hides the hero on `/explore` and keeps the map and table mounted while a mountain is open. Returning restores the active view and filters.
-- A pin and its table row use the same selection handler. Available maps open at `/m/:slug`. Other mountains show a contribution dialog. The artifact uses hash routes such as `#/m/killington` inside its frame.
+- [The homepage](index.html) and `/explore` share one explorer: a regional map and a table of every mountain. [The router](src/main.ts) hides the hero on `/explore` and keeps the explorer mounted while a mountain is open, so returning restores the view and filters.
+- A mountain with a pack opens at `/m/<slug>` in the shared [engine](../engine/docs.md). Any other mountain shows a contribution dialog.
+- The site holds no renderer code. Adding a mountain is a data task for the [pipeline](../pipeline/docs.md).
 
 ### How it fits into the larger codebase
 
-- [CloudFront](../infra/site.cfn.yaml) serves the app shell for explorer and mountain deep links. [The router](src/main.ts) handles unknown slugs and keeps a return link available during loading and on failure.
-- [MountainRegistry](src/registry.ts) joins [catalog entries](../mountains/index.json) to files discovered by Vite under `mountains/<slug>/pack/`. Catalog centers use longitude then latitude. Distances are great-circle miles from the Killington entry.
-- The [importer](../tools/import-pack.mjs) reads a parent `pack.json` manifest. The projection ID matches the source slug, which can differ from the catalog slug (`magic` maps to `magic-mountain`). The registry checks [required files](../mountains/schema/pack-files.json) to determine availability in the map, table and switcher.
-- The importer copies the manifest’s `projection` file (`config.json`) to `pack/mountain.json` for [coordinate conversion](src/viewer/coordinates.js). The input’s `mountain.json` holds separate catalog metadata. Presentation, mapped places and weather settings become `pack/scene.json`.
+```
+mountains/index.json --> registry.ts --> atlas.ts, directory.ts   (explorer)
+                             ^               |  choose a mountain
+mountains/<slug>/pack        |               v
+   --> tools/packs.mjs --> virtual:packs --> main.ts --> mountSkiMap (engine/)
+```
+
+- **Live means a pack exists.** [tools/packs.mjs](../tools/packs.mjs) is a Vite plugin that provides `virtual:packs`, a map from each slug with a pack to a function that opens it. [registry.ts](src/registry.ts) joins it to the [catalog](../mountains/index.json) and marks exactly those mountains live, whatever status the catalog holds.
+- The catalog also supplies names, table facts, aliases and centers, in longitude, latitude order. The [builder and importer](../pipeline/lib/catalog.mjs) refresh its counts. Distances are great-circle miles from the Killington entry.
+- [import-pack.mjs](../tools/import-pack.mjs) adds a pack that was built elsewhere. It validates the pack, gives it the catalog slug and refuses to replace an existing one unless told to.
+- [CloudFront](../infra/site.cfn.yaml) serves the app shell for `/explore` and `/m/<slug>`. The router handles unknown slugs.
 
 ### Core Implementation
 
-- [The atlas](src/atlas.ts) projects mountain centers onto a Web Mercator relief map. Each camera frame [merges nearby pins](src/explorer.ts) by screen distance, so zooming separates clusters. Region selection fits the camera to the region’s mountains and sets the [table filter](src/directory.ts).
-- [Vite](../vite.config.ts) emits lazy chunks under `dist/mountains/<slug>/`. The router loads the shared [viewer](src/viewer/main.js) and only the selected pack in parallel. [Data activation](src/viewer/data.js) decompresses the terrain and checks grid dimensions. After texture decoding, the viewer starts [WebGL 2](src/viewer/world.js) or [Canvas relief](src/viewer/software.js).
-- [Terrain packing](../tools/pack-terrain.mjs) applies the Engine v1 [lossless grid codec](src/viewer/grid.js) to the near and distant elevations during builds. It selects a predictor by compressed size and encodes differences from neighboring samples. The viewer restores the original quarter-meter heights. Development reads the unmodified source grids.
-- [Lift animation](src/viewer/lifts.js) uses one [model kit](src/viewer/astra/models.js) for open and bubble chairs, surface lifts, gondolas and trams. Mixed lifts repeat a block of chairs and a cabin. A reversible tram moves two cabins in opposite lanes. Transfers board at both ends. [Historical lifts](src/viewer/status.js) have no wait and remain closed even when animated.
-- In Night mode, [routes](src/viewer/routes.js) draw a glow beneath lit segments to preserve the difficulty colors. The viewer counts unique mapped ways and hides the night badge when none are tagged.
-- Only one pack can be active. Route changes abort the previous mount, stop timers and animation, dispose of rendering resources and release the shared grids. Late imports and image decodes check the abort signal before continuing.
+- **Explorer:** [atlas.ts](src/atlas.ts) projects mountain centers onto a Web Mercator relief image. Each camera frame [merges nearby pins](src/explorer.ts) by screen distance, so zooming separates clusters. Choosing a region fits the map to its mountains, or filters the [table](src/directory.ts) when that is showing. Pins and table rows share one selection handler.
+- **Regions:** the filters are Vermont, New Hampshire, Maine, New York, Massachusetts and Québec. Connecticut and Rhode Island hills appear only under All regions.
+- **Opening a mountain:** the engine is a lazy import, and no pack is requested before a mountain opens. The router passes the engine a `signal`, the live mountains for its switcher, and `onMountain` and `onHome` callbacks, so all navigation stays in the router.
+- **Leaving:** every route change aborts the current signal. The engine then removes the map, its page listeners and its WebGL context. This also covers a map that is still loading, and an import that finishes late is ignored.
+- **Pack delivery** depends on the build:
+
+  | Build | What `virtual:packs` returns | Where the data is |
+  | --- | --- | --- |
+  | Development | A folder URL | Read from `mountains/<slug>/pack/` on request |
+  | Production | A folder URL | Static files under `mountains/<slug>/<content hash>/` |
+  | Artifact with `TERRAIN_STORE` | A pack object | Compressed per-mountain chunks, plus a document store for the `dem` and `hazards` grids |
 
 ### Things to Know
 
-- Standalone builds include all terrain in the lazy chunks. In `--mode artifact`, setting `TERRAIN_STORE` to an output directory writes field chunks there and puts their key prefix and count in the build. The artifact owner must seed and verify the `terrain` collection with viewer read and owner write access. Keep chunks referenced by earlier versions. Keys include the slug, a content hash and a sequence number.
-- The [loader](src/registry.ts) reads matching pages from the artifact store on selection and checks the sequence and count before decoding. Missing chunks trigger the router’s retry message. A store-backed build requires the artifact SDK and its populated store.
-- 3D Live means the pack files are present. [Trail, lift and queue readings](src/viewer/status.js) are illustrative.
-- [Weather](src/viewer/conditions.js) uses the saved snapshot by default. Refresh requires `VITE_LIVE_WEATHER=true`, scene weather settings and a top-level HTTP(S) page. Failed requests retain the last sample.
+- **Pack addresses change with their content.** Browsers may cache pack files for a year, so the hash covers every file in the pack. A changed pack gets a new address and the others keep theirs.
+- **The artifact is a second, sandboxed form of the site,** built with `--mode artifact`. It uses hash routes such as `#/m/killington`, and external links go through its host. The sandbox has no network and its bundle is limited to 50 MiB, so the two largest grids cannot be fetched or bundled.
+- **An artifact needs its store filled.** The build writes the grid parts as JSON files to the `TERRAIN_STORE` folder. They must be loaded into the `terrain` collection, with each file name (without `.json`) as the key. Keys include the slug, grid and content hash, so parts used by earlier versions must stay. [stored-pack.js](../tools/stored-pack.js) checks the order and count, and a missing part stops the map from loading.
+- **Aliases keep old addresses working.** The router replaces an alias such as `/m/burke-mountain` with the canonical address before it opens anything.
+- **Failures leave a way back.** If the engine or pack cannot load, the router aborts the mount and shows its own message with the All Mountains button.
+- **Weather is a saved snapshot by default.** Live weather needs `VITE_LIVE_WEATHER=true` at build time and is never used in the artifact. Lift and trail status is illustrative.
 
 Created and maintained by Nori.

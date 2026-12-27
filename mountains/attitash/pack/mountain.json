@@ -1,0 +1,260 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "attitash",
+  "slug": "attitash",
+  "name": "Attitash Mountain Resort",
+  "region": "Ice Coast",
+  "state": "New Hampshire",
+  "country": "US",
+  "website": "https://www.attitash.com/",
+  "center": [
+    44.075,
+    -71.24
+  ],
+  "bounds": [
+    -71.31490169152987,
+    44.02100043199655,
+    -71.16509830847012,
+    44.12899956800346
+  ],
+  "timezone": "America/New_York",
+  "projection": {
+    "origin": [
+      44.075,
+      -71.24
+    ],
+    "metersPerDegree": [
+      111112,
+      80105
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 696,
+    "base_m": 190
+  },
+  "stats": {
+    "lifts": 8,
+    "trails": 87,
+    "vertical_m": 506,
+    "trailLength_km": 40.4,
+    "easy": 22,
+    "intermediate": 45,
+    "advanced": 20,
+    "expert": 0,
+    "glades": 0,
+    "lit": 1,
+    "longestRun_m": 2201,
+    "areas": 2
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Attitash Base",
+      "point": [
+        832,
+        -862
+      ]
+    },
+    {
+      "name": "Bear Peak Base",
+      "point": [
+        -693,
+        -396
+      ]
+    },
+    {
+      "name": "Little Attitash",
+      "point": [
+        1499,
+        1234
+      ]
+    },
+    {
+      "name": "Flying Bear",
+      "point": [
+        -334,
+        1097
+      ]
+    },
+    {
+      "name": "Mountaineer",
+      "point": [
+        1628,
+        700
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Attitash & Bear Peak",
+      "target": [
+        535,
+        0
+      ],
+      "elevation_m": 395.1612903225806,
+      "eye": [
+        -700,
+        1600,
+        -4030
+      ],
+      "width_m": 5490,
+      "narrow": {
+        "target": [
+          370,
+          0
+        ],
+        "elevation_m": 482.258064516129,
+        "eye": [
+          -430,
+          2130,
+          -6750
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Bear Peak",
+      "target": [
+        -480,
+        240
+      ],
+      "elevation_m": 482.258064516129,
+      "eye": [
+        -430,
+        960,
+        -2080
+      ],
+      "width_m": 2914,
+      "icon": "camera"
+    },
+    {
+      "name": "Mountaineer",
+      "target": [
+        1010,
+        -30
+      ],
+      "elevation_m": 475.80645161290323,
+      "eye": [
+        180,
+        1050,
+        -2240
+      ],
+      "width_m": 3101,
+      "icon": "camera"
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        300,
+        20
+      ],
+      "elevation_m": 508.06451612903226,
+      "eye": [
+        0,
+        4400,
+        1
+      ],
+      "width_m": 5500,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        44.0687,
+        -71.219677
+      ],
+      "elevation_m": 695
+    },
+    "base": {
+      "coordinates": [
+        44.082758,
+        -71.229614
+      ],
+      "elevation_m": 191
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/GYX/37,71/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KIZG/observations?limit=240",
+      "label": "NWS KIZG"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo · NWS KIZG",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T10:10:17.457Z",
+    "by": "convert/convert.mjs",
+    "osm": "2026-12-26T21:21:21Z",
+    "elevation": [
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_CT_RiverNorthL6_P2_2015/TIFF/USGS_one_meter_x32y488_NH_CT_RiverNorthL6_P2_2015.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_Umbagog_LiDAR_2016_D16/TIFF/USGS_1M_19_x32y489_NH_Umbagog_LiDAR_2016_D16.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_Umbagog_LiDAR_2016_D16/TIFF/USGS_1M_19_x31y489_NH_Umbagog_LiDAR_2016_D16.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_Umbagog_LiDAR_2016_D16/TIFF/USGS_1M_19_x32y488_NH_Umbagog_LiDAR_2016_D16.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_Umbagog_LiDAR_2016_D16/TIFF/USGS_1M_19_x31y488_NH_Umbagog_LiDAR_2016_D16.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_NH_Gaps_D24/TIFF/USGS_1M_19_x31y488_NY_NH_Gaps_D24.tif"
+    ],
+    "warnings": []
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

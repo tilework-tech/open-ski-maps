@@ -1,0 +1,246 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "saskadena-six",
+  "slug": "saskadena-six",
+  "name": "Saskadena Six",
+  "region": "Ice Coast",
+  "state": "Vermont",
+  "country": "US",
+  "website": "https://www.saskadenasix.com",
+  "center": [
+    43.66289,
+    -72.54703
+  ],
+  "bounds": [
+    -72.62141723515046,
+    43.608887515885726,
+    -72.47264276484955,
+    43.71689248411427
+  ],
+  "timezone": "America/New_York",
+  "projection": {
+    "origin": [
+      43.66289,
+      -72.54703
+    ],
+    "metersPerDegree": [
+      111106,
+      80659
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 413,
+    "base_m": 223
+  },
+  "stats": {
+    "lifts": 2,
+    "trails": 40,
+    "vertical_m": 190,
+    "trailLength_km": 10.7,
+    "easy": 12,
+    "intermediate": 19,
+    "advanced": 8,
+    "expert": 1,
+    "glades": 2,
+    "lit": 0,
+    "longestRun_m": 1334
+  },
+  "nightSkiing": {
+    "available": null,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Base Lodge",
+      "point": [
+        255,
+        -219
+      ]
+    },
+    {
+      "name": "Quad summit",
+      "point": [
+        -138,
+        159
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Full mountain",
+      "target": [
+        -15,
+        -10
+      ],
+      "elevation_m": 279.03225806451616,
+      "eye": [
+        660,
+        700,
+        -1330
+      ],
+      "width_m": 2052,
+      "narrow": {
+        "target": [
+          -15,
+          0
+        ],
+        "elevation_m": 291.93548387096774,
+        "eye": [
+          710,
+          950,
+          -1990
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "The Face",
+      "target": [
+        -80,
+        50
+      ],
+      "elevation_m": 324.19354838709677,
+      "eye": [
+        90,
+        355,
+        -780
+      ],
+      "width_m": 1077,
+      "icon": "camera"
+    },
+    {
+      "name": "Learning area",
+      "target": [
+        334,
+        -120
+      ],
+      "elevation_m": 253.22580645161293,
+      "eye": [
+        260,
+        320,
+        -520
+      ],
+      "width_m": 830,
+      "icon": "camera"
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        0,
+        0
+      ],
+      "elevation_m": 314.51612903225805,
+      "eye": [
+        0,
+        1720,
+        1
+      ],
+      "width_m": 2150,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        43.661459,
+        -72.548741
+      ],
+      "elevation_m": 412
+    },
+    "base": {
+      "coordinates": [
+        43.664861,
+        -72.543869
+      ],
+      "elevation_m": 225
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/BTV/117,23/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KLEB/observations?limit=240",
+      "label": "NWS KLEB"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo · NWS KLEB",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Vermont Enhanced 911 Board · VCGI Building Footprints",
+      "url": "https://services1.arcgis.com/BkFxaEFNwHqX3tAw/arcgis/rest/services/FS_VCGI_OPENDATA_STRUCTURES_POLY_SP_v1/FeatureServer/0/query?geometry=-72.5448,43.6642,-72.5425,43.6656&geometryType=esriGeometryEnvelope&inSR=4326&outSR=4326&outFields=*&f=geojson"
+    },
+    {
+      "text": "Beginner carpet traced from Vermont VCGI color orthophotography",
+      "url": "https://maps.vcgi.vermont.gov/arcgis/rest/services/EGC_services/IMG_VCGI_CLR_WM_CACHE/ImageServer/exportImage?bbox=-72.5457,43.6625,-72.5415,43.6658&bboxSR=4326&imageSR=3857&size=1000,1080&format=jpg&f=image"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T09:45:00.000Z",
+    "by": "convert/convert.mjs",
+    "osm": "2026-12-26T21:21:21Z",
+    "elevation": [
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VT_Statewide_A23/TIFF/USGS_1M_18_x69y484_VT_Statewide_A23.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VT_Statewide_A23/TIFF/USGS_1M_18_x69y485_VT_Statewide_A23.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VT_Statewide_A23/TIFF/USGS_1M_18_x70y484_VT_Statewide_A23.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VT_Statewide_A23/TIFF/USGS_1M_18_x70y485_VT_Statewide_A23.tif"
+    ],
+    "warnings": [
+      "See piste-areas.json for mapped polygons and grades. Closed boundary paths have no length, drop or slope."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

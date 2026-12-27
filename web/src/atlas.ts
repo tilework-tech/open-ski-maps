@@ -43,10 +43,9 @@ export function atlas(root: HTMLElement, choose: (m: Mountain) => void, regionCh
   const scale = root.querySelector<HTMLElement>('.scale')!
   const svg = land.querySelector('svg')!
   for (const [state, d] of Object.entries(outlines)) {
-    const region = ['MA', 'CT', 'RI'].includes(state) ? 'SNE' : state
     const path = document.createElementNS(svg.namespaceURI!, 'path')
     path.setAttribute('d', d)
-    if (regions[region]) path.setAttribute('data-region', region)
+    if (regions[state]) path.setAttribute('data-region', state)
     svg.append(path)
   }
   const labels = places.map(([name, lon, lat], i) => {

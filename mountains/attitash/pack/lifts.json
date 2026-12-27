@@ -1,0 +1,14 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"204726132","name":"Abenaki Quad","path":[[-98,-640],[-100,-614],[-105,-561],[-113,-483],[-118,-425],[-123,-371],[-132,-274],[-142,-176],[-151,-75],[-161,28],[-170,129],[-173,155],[-181,240],[-194,372],[-201,454],[-211,558],[-226,709],[-227,728],[-230,756]],"archetype":"quad","seats":4,"detachable":false,"rise_m":336,"minutes":9.3,"estimated":false,"terminal":"plain"},
+{"id":"204726134","name":"Flying Bear Express","path":[[-766,-348],[-748,-287],[-731,-229],[-701,-126],[-666,-10],[-638,88],[-605,178],[-581,259],[-554,352],[-523,455],[-510,499],[-495,551],[-461,666],[-429,775],[-404,860],[-378,947],[-343,1066],[-340,1076],[-334,1097]],"archetype":"quad","seats":4,"detachable":true,"rise_m":447,"minutes":6,"estimated":false,"terminal":"wedge"},
+{"id":"204726143","name":"Kachina Triple","path":[[-658,-352],[-640,-322],[-610,-271],[-568,-199],[-561,-187],[-511,-104],[-468,-31],[-419,54],[-376,126],[-352,166],[-341,185]],"archetype":"triple","seats":3,"detachable":false,"rise_m":149,"minutes":4.8,"estimated":false,"terminal":"plain"},
+{"id":"205580573","name":"Flying Yankee","path":[[799,-821],[807,-802],[819,-773],[858,-679],[898,-580],[938,-483],[979,-385],[1024,-275],[1070,-163],[1118,-48],[1132,-14]],"archetype":"quad","seats":4,"detachable":true,"rise_m":269,"minutes":3.5,"estimated":false,"terminal":"wedge"},
+{"id":"205580574","name":"The Mountaineer","path":[[707,-821],[724,-795],[766,-726],[829,-621],[879,-538],[925,-463],[967,-393],[1000,-338],[1040,-271],[1112,-154],[1151,-89],[1243,64],[1306,168],[1341,225],[1367,269],[1383,295],[1430,373],[1479,454],[1503,493],[1546,566],[1595,646],[1628,700]],"archetype":"quad","seats":4,"detachable":true,"rise_m":505,"minutes":7,"estimated":false,"terminal":"dome"},
+{"id":"242374813","name":"Snowbelt","path":[[565,-804],[517,-775]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":5,"minutes":1.3,"estimated":true,"terminal":"plain"},
+{"id":"1052505314","name":"Progression Quad","path":[[585,-778],[590,-734],[592,-711],[599,-648],[607,-580],[620,-450],[630,-366],[637,-298],[647,-216],[653,-165],[661,-96],[669,-24],[674,15]],"archetype":"quad","seats":4,"detachable":false,"rise_m":193,"minutes":6.5,"estimated":false,"terminal":"plain"},
+{"id":"1065582923","name":"Learning Center Triple","path":[[561,-760],[567,-711],[574,-661],[582,-590],[592,-514],[594,-495]],"archetype":"triple","seats":3,"detachable":false,"rise_m":59,"minutes":3.8,"estimated":false,"terminal":"plain"}
+]
+}

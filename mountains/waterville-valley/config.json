@@ -1,0 +1,243 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "waterville-valley",
+  "name": "Waterville Valley",
+  "slug": "waterville-valley",
+  "region": "Ice Coast",
+  "state": "New Hampshire",
+  "country": "US",
+  "website": "https://www.waterville.com/",
+  "center": [43.96, -71.541],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [-71.55628, 43.9535, -71.52513, 43.9674],
+  "elevation": {
+    "summit_m": 1165,
+    "base_m": 556
+  },
+  "lifts": {
+    "18836420": {
+      "name": "Tecumseh Express",
+      "archetype": "bubble-6",
+      "seats": 6,
+      "detachable": true,
+      "terminal": "dome",
+      "color": "#617380",
+      "minutes": 6
+    },
+    "18836422": {
+      "name": "Valley Run High Speed Quad",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": true,
+      "terminal": "wedge"
+    },
+    "18837877": {
+      "name": "Pasture J-Bar",
+      "archetype": "surface",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "86468740": {
+      "name": "Northside Double",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "143897034": {
+      "name": "Lower Meadows Double",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "143897038": {
+      "name": "Sunnyside Triple",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "143938380": {
+      "name": "Kinder Park Lift",
+      "archetype": "surface",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "362488978": null,
+    "766381841": {
+      "name": "Green Peak Triple",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "766382966": {
+      "name": "High Country T-Bar",
+      "archetype": "surface",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain",
+      "surface": "t-bar"
+    },
+    "1381824209": {
+      "name": "White Peaks T-Bar",
+      "archetype": "surface",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain",
+      "surface": "t-bar"
+    }
+  },
+  "routes": {
+    "50494184": {
+      "name": "Kancamagus Brook XC Trail",
+      "kind": "tour"
+    },
+    "50502531": {
+      "name": "Mount Tecumseh Trail",
+      "kind": "hike"
+    },
+    "50502535": {
+      "name": "Mount Tecumseh Trail",
+      "kind": "hike"
+    },
+    "50502596": {
+      "name": "Sosman Trail",
+      "kind": "hike"
+    },
+    "473226450": {
+      "name": "Greeley Ponds Ski Trail",
+      "kind": "tour"
+    }
+  },
+  "lodges": {
+    "236480689": {
+      "name": "Schwendi Hütte",
+      "description": "Upper mountain restaurant near the Tecumseh Express unload.",
+      "dining": "Check current hours and services locally.",
+      "services": "Upper mountain",
+      "url": "https://www.waterville.com/"
+    },
+    "255664435": {
+      "name": "Base Lodge",
+      "description": "At the foot of Tecumseh Express and the Valley Run quad.",
+      "dining": "Check current hours and services locally.",
+      "services": "Ski Area Road",
+      "url": "https://www.waterville.com/"
+    }
+  },
+  "places": {
+    "Green Peak Triple · top": {
+      "kind": "station",
+      "coordinates": [43.954438, -71.536004]
+    },
+    "High Country T-Bar · top": {
+      "kind": "station",
+      "coordinates": [43.95937, -71.555777]
+    },
+    "White Peaks T-Bar · top": {
+      "kind": "station",
+      "coordinates": [43.962628, -71.539256]
+    }
+  },
+  "roads": [
+    "Tripoli Road",
+    "West Branch Road",
+    "Valley Road",
+    "Ski Area Road",
+    "Village Road",
+    "Waterville Road"
+  ],
+  "areas": [
+    {
+      "name": "Base Lodge",
+      "coordinates": [43.96531, -71.52793]
+    },
+    {
+      "name": "Schwendi Hütte",
+      "coordinates": [43.959406, -71.549111]
+    },
+    {
+      "name": "Tecumseh",
+      "coordinates": [43.966552, -71.556599]
+    },
+    {
+      "name": "Green Peak",
+      "coordinates": [43.954438, -71.536004]
+    },
+    {
+      "name": "High Country",
+      "coordinates": [43.95937, -71.555777]
+    },
+    {
+      "name": "White Peaks",
+      "coordinates": [43.962628, -71.539256]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Waterville Valley",
+      "target": [30, 50],
+      "elevation_m": 688.7096774193549,
+      "eye": [2570, 1640, -3440],
+      "width_m": 5746,
+      "narrow": {
+        "target": [31, -14],
+        "elevation_m": 786.1290322580645,
+        "eye": [3915, 1643, -452]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "High Country",
+      "target": [-860, 0],
+      "elevation_m": 1094.516129032258,
+      "eye": [1130, 510, -190],
+      "width_m": 1568,
+      "icon": "camera"
+    },
+    {
+      "name": "Green Peak",
+      "target": [570, 180],
+      "elevation_m": 688.7096774193549,
+      "eye": [1100, 550, -1280],
+      "width_m": 2219,
+      "icon": "camera"
+    },
+    {
+      "name": "Top-down",
+      "target": [0, 0],
+      "elevation_m": 766.1290322580645,
+      "eye": [0, 3880, 1],
+      "width_m": 4850,
+      "icon": "focus"
+    },
+    {
+      "name": "White Peaks",
+      "target": [445, -386],
+      "elevation_m": 706.7741935483871,
+      "eye": [1350, 670, -560],
+      "width_m": 2010,
+      "icon": "camera"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [43.966552, -71.556599],
+      "elevation_m": 1217
+    },
+    "base": {
+      "coordinates": [43.96531, -71.52793],
+      "elevation_m": 566
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/GYX/27,64/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KHIE/observations?limit=240",
+      "label": "NWS KHIE"
+    }
+  }
+}

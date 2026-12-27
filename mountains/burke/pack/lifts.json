@@ -1,0 +1,11 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"19680633","name":"T-Bar","path":[[-619,-1233],[-597,-1180],[-549,-1064],[-516,-985],[-474,-885],[-432,-788],[-423,-765],[-393,-697],[-345,-578],[-260,-395]],"archetype":"surface","seats":1,"detachable":false,"rise_m":327,"minutes":7,"estimated":false,"terminal":"plain","surface":"t-bar"},
+{"id":"105084501","name":"Sherburne Express","path":[[-1700,-1764],[-1665,-1729],[-1622,-1686],[-1580,-1643],[-1537,-1600],[-1493,-1556],[-1454,-1517],[-1390,-1453],[-1380,-1442],[-1331,-1393],[-1285,-1347],[-1233,-1295],[-1180,-1242],[-1120,-1181],[-1064,-1126],[-1010,-1071],[-961,-1022],[-884,-949]],"archetype":"quad","seats":4,"detachable":true,"rise_m":172,"minutes":7,"estimated":false,"terminal":"dome"},
+{"id":"191945891","name":"Mid-Burke Express","path":[[-694,-1464],[-686,-1446],[-667,-1404],[-644,-1349],[-613,-1277],[-570,-1175],[-523,-1066],[-493,-995],[-461,-921],[-423,-831],[-391,-758],[-334,-625],[-293,-527],[-245,-415],[-209,-333],[-179,-262],[-131,-150],[-74,-16],[-27,94],[-10,134]],"archetype":"quad","seats":4,"detachable":true,"rise_m":482,"minutes":8,"estimated":false,"terminal":"wedge"},
+{"id":"235742400","name":"J-Bar","path":[[-1750,-1703],[-1557,-1435]],"archetype":"surface","seats":1,"detachable":false,"rise_m":37,"minutes":2.4,"estimated":true,"terminal":"plain"},
+{"id":"235742403","name":"Carpet","path":[[-1717,-1717],[-1673,-1661]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":11,"minutes":1.7,"estimated":true,"terminal":"plain"}
+]
+}

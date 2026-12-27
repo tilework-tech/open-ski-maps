@@ -1,0 +1,708 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "middlebury-snow-bowl-vermont",
+  "name": "Middlebury Snow Bowl",
+  "slug": "middlebury-snow-bowl",
+  "region": "Ice Coast",
+  "state": "Vermont",
+  "country": "US",
+  "website": "https://middleburysnowbowl.com/",
+  "center": [43.939, -72.957],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [-72.96596, 43.92435, -72.94416, 43.94091],
+  "elevation": {
+    "base_m": 520,
+    "summit_m": 812
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "https://mountaintimes.info/2023/12/20/snowbowl-debuts-night-skiing/"
+  },
+  "lifts": {
+    "255716278": {
+      "name": "Sheehan Quad",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false
+    },
+    "255716279": {
+      "name": "Worth Mountain Triple",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false
+    },
+    "255716399": {
+      "name": "Bailey Falls Triple",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false
+    },
+    "255716894": {
+      "name": "Magic Carpet",
+      "archetype": "carpet",
+      "seats": 1
+    }
+  },
+  "trails": {
+    "275341527": {
+      "lit": true
+    },
+    "275341537": {
+      "lit": true
+    },
+    "275341542": {
+      "lit": true
+    },
+    "444989208": {
+      "lit": true
+    }
+  },
+  "corridors": {
+    "391736": "Long Trail",
+    "6848649": "Wilkinson Trails",
+    "7137330": "Catamount Trail",
+    "8441776": "Widow’s Clearing Trail",
+    "8442859": "Water Tower Sundown Trail"
+  },
+  "routes": {
+    "447087062": {
+      "name": "Rikert Nordic · Practice Loop Connector",
+      "kind": "tour"
+    },
+    "447087063": {
+      "name": "Rikert Nordic · Holland",
+      "kind": "tour"
+    },
+    "447087064": {
+      "name": "Rikert Nordic · Second Loop",
+      "kind": "tour"
+    },
+    "447087065": {
+      "name": "Rikert Nordic · Unnamed trail",
+      "kind": "tour"
+    },
+    "447087066": {
+      "name": "Rikert Nordic · Upson's Figure Eight",
+      "kind": "tour"
+    },
+    "447087067": {
+      "name": "Rikert Nordic · Myhre's Driveway",
+      "kind": "tour"
+    },
+    "447087068": {
+      "name": "Rikert Nordic · Frost Fields",
+      "kind": "tour"
+    },
+    "447087069": {
+      "name": "Rikert Nordic · Freeman",
+      "kind": "tour"
+    },
+    "447087070": {
+      "name": "Rikert Nordic · Unnamed trail",
+      "kind": "tour"
+    },
+    "447087071": {
+      "name": "Rikert Nordic · Battell",
+      "kind": "tour"
+    },
+    "447087072": {
+      "name": "Rikert Nordic · Unnamed trail",
+      "kind": "tour"
+    },
+    "447087073": {
+      "name": "Rikert Nordic · Viola White",
+      "kind": "tour"
+    },
+    "447087074": {
+      "name": "Rikert Nordic · Craigs Hill",
+      "kind": "tour"
+    },
+    "447087075": {
+      "name": "Rikert Nordic · Frost Fields",
+      "kind": "tour"
+    },
+    "447087076": {
+      "name": "Rikert Nordic · Unnamed trail",
+      "kind": "tour"
+    },
+    "447087077": {
+      "name": "Rikert Nordic · Frost",
+      "kind": "tour"
+    },
+    "447087078": {
+      "name": "Rikert Nordic · Frost",
+      "kind": "tour"
+    },
+    "447087079": {
+      "name": "Rikert Nordic · Practice Loops",
+      "kind": "tour"
+    },
+    "447087080": {
+      "name": "Rikert Nordic · Holland",
+      "kind": "tour"
+    },
+    "447087081": {
+      "name": "Rikert Nordic · Wagonwheel Road",
+      "kind": "tour"
+    },
+    "447087082": {
+      "name": "Rikert Nordic · First Loop",
+      "kind": "tour"
+    },
+    "447087083": {
+      "name": "Rikert Nordic · First Loop",
+      "kind": "tour"
+    },
+    "447087084": {
+      "name": "Rikert Nordic · Unnamed trail",
+      "kind": "tour"
+    },
+    "447087085": {
+      "name": "Rikert Nordic · Unnamed trail",
+      "kind": "tour"
+    },
+    "447087086": {
+      "name": "Rikert Nordic · Craig's Hill",
+      "kind": "tour"
+    },
+    "447087091": {
+      "name": "Rikert Nordic · S Turns",
+      "kind": "tour"
+    },
+    "447087106": {
+      "name": "Rikert Nordic · Unnamed trail",
+      "kind": "tour"
+    },
+    "447087110": {
+      "name": "Rikert Nordic · Practice Loops",
+      "kind": "tour"
+    },
+    "447087113": {
+      "name": "Rikert Nordic · Springhouse Loop",
+      "kind": "tour"
+    },
+    "447087114": {
+      "name": "Rikert Nordic · Brown Gate",
+      "kind": "tour"
+    },
+    "447087115": {
+      "name": "Rikert Nordic · Battell",
+      "kind": "tour"
+    },
+    "447087116": {
+      "name": "Rikert Nordic · Upson's Figure Eight",
+      "kind": "tour"
+    },
+    "447087118": {
+      "name": "Rikert Nordic · Rock Garden",
+      "kind": "tour"
+    },
+    "447087123": {
+      "name": "Rikert Nordic · Sheehan",
+      "kind": "tour"
+    },
+    "447087124": {
+      "name": "Rikert Nordic · Frost",
+      "kind": "tour"
+    },
+    "447087125": {
+      "name": "Rikert Nordic · Stadium",
+      "kind": "tour"
+    },
+    "447087126": {
+      "name": "Rikert Nordic · Frost",
+      "kind": "tour"
+    },
+    "447087128": {
+      "name": "Rikert Nordic · First Loop",
+      "kind": "tour"
+    },
+    "447087129": {
+      "name": "Rikert Nordic · Battell",
+      "kind": "tour"
+    },
+    "447087130": {
+      "name": "Rikert Nordic · Battell",
+      "kind": "tour"
+    },
+    "447087131": {
+      "name": "Rikert Nordic · Unnamed trail",
+      "kind": "tour"
+    },
+    "447087135": {
+      "name": "Rikert Nordic · Sheehan",
+      "kind": "tour"
+    },
+    "447087136": {
+      "name": "Rikert Nordic · Brandy Brook",
+      "kind": "tour"
+    },
+    "447087137": {
+      "name": "Rikert Nordic · Cook",
+      "kind": "tour"
+    },
+    "447087140": {
+      "name": "Rikert Nordic · Bower",
+      "kind": "tour"
+    },
+    "447087142": {
+      "name": "Rikert Nordic · Stadium",
+      "kind": "tour"
+    },
+    "447087143": {
+      "name": "Rikert Nordic · Gilmore",
+      "kind": "tour"
+    },
+    "447087144": {
+      "name": "Rikert Nordic · Upson's Figure Eight",
+      "kind": "tour"
+    },
+    "447087145": {
+      "name": "Rikert Nordic · Upson's Figure Eight",
+      "kind": "tour"
+    },
+    "447087147": {
+      "name": "Rikert Nordic · Practice Loop Connector",
+      "kind": "tour"
+    },
+    "447087149": {
+      "name": "Rikert Nordic · Blue Bed House",
+      "kind": "tour"
+    },
+    "447087151": {
+      "name": "Rikert Nordic · Battell Alternate",
+      "kind": "tour"
+    },
+    "447087156": {
+      "name": "Rikert Nordic · Upson's Figure Eight",
+      "kind": "tour"
+    },
+    "447087160": {
+      "name": "Rikert Nordic · Unnamed trail",
+      "kind": "tour"
+    },
+    "447087163": {
+      "name": "Rikert Nordic · Unnamed trail",
+      "kind": "tour"
+    },
+    "447087166": {
+      "name": "Rikert Nordic · Battell",
+      "kind": "tour"
+    },
+    "447087169": {
+      "name": "Rikert Nordic · Unnamed trail",
+      "kind": "tour"
+    },
+    "447087172": {
+      "name": "Rikert Nordic · Upson's Figure Eight",
+      "kind": "tour"
+    },
+    "447087174": {
+      "name": "Rikert Nordic · Cook",
+      "kind": "tour"
+    },
+    "447087176": {
+      "name": "Rikert Nordic · Hobbit",
+      "kind": "tour"
+    },
+    "447087178": {
+      "name": "Rikert Nordic · Frost",
+      "kind": "tour"
+    },
+    "447087181": {
+      "name": "Rikert Nordic · Battell",
+      "kind": "tour"
+    },
+    "447087182": {
+      "name": "Rikert Nordic · Thomas",
+      "kind": "tour"
+    },
+    "447087183": {
+      "name": "Rikert Nordic · Second Loop",
+      "kind": "tour"
+    },
+    "447087184": {
+      "name": "Rikert Nordic · Frost",
+      "kind": "tour"
+    },
+    "447087185": {
+      "name": "Rikert Nordic · Frost",
+      "kind": "tour"
+    },
+    "447087186": {
+      "name": "Rikert Nordic · Unnamed trail",
+      "kind": "tour"
+    },
+    "447087187": {
+      "name": "Rikert Nordic · Hobbit",
+      "kind": "tour"
+    },
+    "447087189": {
+      "name": "Rikert Nordic · Unnamed trail",
+      "kind": "tour"
+    },
+    "447087190": {
+      "name": "Rikert Nordic · Kiwi",
+      "kind": "tour"
+    },
+    "447087191": {
+      "name": "Rikert Nordic · Upson's Figure Eight",
+      "kind": "tour"
+    },
+    "447087192": {
+      "name": "Rikert Nordic · Gilmore",
+      "kind": "tour"
+    },
+    "447087193": {
+      "name": "Rikert Nordic · Crooked Brook",
+      "kind": "tour"
+    },
+    "447087195": {
+      "name": "Rikert Nordic · Upson's Figure Eight",
+      "kind": "tour"
+    },
+    "447087196": {
+      "name": "Rikert Nordic · Myhre's Driveway",
+      "kind": "tour"
+    },
+    "447087199": {
+      "name": "Rikert Nordic · Sheehan",
+      "kind": "tour"
+    },
+    "447087200": {
+      "name": "Rikert Nordic · Old Farm Road",
+      "kind": "tour"
+    },
+    "447087201": {
+      "name": "Rikert Nordic · Sugarhouse",
+      "kind": "tour"
+    },
+    "447087204": {
+      "name": "Rikert Nordic · Unnamed trail",
+      "kind": "tour"
+    },
+    "447087206": {
+      "name": "Rikert Nordic · Unnamed trail",
+      "kind": "tour"
+    },
+    "447087207": {
+      "name": "Rikert Nordic · Battell",
+      "kind": "tour"
+    },
+    "447087208": {
+      "name": "Rikert Nordic · Practice Loops",
+      "kind": "tour"
+    },
+    "447087209": {
+      "name": "Rikert Nordic · Mandy",
+      "kind": "tour"
+    },
+    "447087210": {
+      "name": "Rikert Nordic · Stadium",
+      "kind": "tour"
+    },
+    "447087211": {
+      "name": "Rikert Nordic · Battell",
+      "kind": "tour"
+    },
+    "447087212": {
+      "name": "Rikert Nordic · Unnamed trail",
+      "kind": "tour"
+    },
+    "447087213": {
+      "name": "Rikert Nordic · Sugarhouse",
+      "kind": "tour"
+    },
+    "447087214": {
+      "name": "Rikert Nordic · Inner Frost",
+      "kind": "tour"
+    },
+    "447087215": {
+      "name": "Rikert Nordic · Sheehan",
+      "kind": "tour"
+    },
+    "447087217": {
+      "name": "Rikert Nordic · Old Farm Road",
+      "kind": "tour"
+    },
+    "1210397402": {
+      "name": "Rikert Nordic · Viola White",
+      "kind": "tour"
+    },
+    "1210397403": {
+      "name": "Rikert Nordic · Stadium",
+      "kind": "tour"
+    },
+    "1210397404": {
+      "name": "Rikert Nordic · Battell",
+      "kind": "tour"
+    },
+    "1210397405": {
+      "name": "Rikert Nordic · Battell",
+      "kind": "tour"
+    },
+    "1210397406": {
+      "name": "Rikert Nordic · Battell",
+      "kind": "tour"
+    },
+    "1210397408": {
+      "name": "Rikert Nordic · Battell",
+      "kind": "tour"
+    },
+    "1210397410": {
+      "name": "Rikert Nordic · Gilmore",
+      "kind": "tour"
+    },
+    "1227920160": {
+      "name": "Rikert Nordic · Battell Alternate",
+      "kind": "tour"
+    },
+    "1227920161": {
+      "name": "Rikert Nordic · Practice Loops",
+      "kind": "tour"
+    },
+    "1227920162": {
+      "name": "Rikert Nordic · Practice Loops",
+      "kind": "tour"
+    },
+    "1227920163": {
+      "name": "Rikert Nordic · Viola White",
+      "kind": "tour"
+    },
+    "1227920164": {
+      "name": "Rikert Nordic · Sheehan",
+      "kind": "tour"
+    },
+    "1227920165": {
+      "name": "Rikert Nordic · Sheehan",
+      "kind": "tour"
+    },
+    "1227920166": {
+      "name": "Rikert Nordic · Second Loop",
+      "kind": "tour"
+    },
+    "1227920167": {
+      "name": "Rikert Nordic · Unnamed trail",
+      "kind": "tour"
+    },
+    "1227920168": {
+      "name": "Rikert Nordic · First Loop",
+      "kind": "tour"
+    },
+    "1227920169": {
+      "name": "Rikert Nordic · First Loop",
+      "kind": "tour"
+    },
+    "1227920170": {
+      "name": "Rikert Nordic · Craigs Hill",
+      "kind": "tour"
+    },
+    "1227920171": {
+      "name": "Rikert Nordic · Stadium",
+      "kind": "tour"
+    },
+    "1227920172": {
+      "name": "Rikert Nordic · Practice Loop Connector",
+      "kind": "tour"
+    },
+    "1227920173": {
+      "name": "Rikert Nordic · Practice Loops",
+      "kind": "tour"
+    },
+    "1227920174": {
+      "name": "Rikert Nordic · Practice Loops",
+      "kind": "tour"
+    },
+    "1227920175": {
+      "name": "Rikert Nordic · Practice Loops",
+      "kind": "tour"
+    },
+    "1227920176": {
+      "name": "Rikert Nordic · Practice Loops",
+      "kind": "tour"
+    },
+    "1229171461": {
+      "name": "Rikert Nordic · Stadium",
+      "kind": "tour"
+    },
+    "1229171463": {
+      "name": "Rikert Nordic · First Loop",
+      "kind": "tour"
+    },
+    "1229171465": {
+      "name": "Rikert Nordic · First Loop",
+      "kind": "tour"
+    },
+    "1229171467": {
+      "name": "Rikert Nordic · Craigs Hill",
+      "kind": "tour"
+    },
+    "1229171468": {
+      "name": "Rikert Nordic · Viola White",
+      "kind": "tour"
+    },
+    "1229171469": {
+      "name": "Rikert Nordic · Viola White",
+      "kind": "tour"
+    },
+    "1230751111": {
+      "name": "Rikert Nordic · Practice Loops",
+      "kind": "tour"
+    },
+    "1230751112": {
+      "name": "Rikert Nordic · Practice Loops",
+      "kind": "tour"
+    },
+    "1230751113": {
+      "name": "Rikert Nordic · Practice Loops",
+      "kind": "tour"
+    },
+    "1240316428": {
+      "name": "Rikert Nordic · First Loop",
+      "kind": "tour"
+    },
+    "1240316429": {
+      "name": "Rikert Nordic · Unnamed trail",
+      "kind": "tour"
+    },
+    "1240316430": {
+      "name": "Rikert Nordic · Sugarhouse",
+      "kind": "tour"
+    },
+    "1240316431": {
+      "name": "Rikert Nordic · Sugarhouse",
+      "kind": "tour"
+    },
+    "1240316432": {
+      "name": "Rikert Nordic · Viola White",
+      "kind": "tour"
+    },
+    "1240316433": {
+      "name": "Rikert Nordic · First Loop",
+      "kind": "tour"
+    },
+    "1240316434": {
+      "name": "Rikert Nordic · Unnamed trail",
+      "kind": "tour"
+    },
+    "1240316435": {
+      "name": "Rikert Nordic · Sheehan",
+      "kind": "tour"
+    },
+    "1240316436": {
+      "name": "Rikert Nordic · First Loop",
+      "kind": "tour"
+    },
+    "1240316437": {
+      "name": "Rikert Nordic · Crooked Brook",
+      "kind": "tour"
+    },
+    "1240316438": {
+      "name": "Rikert Nordic · Sheehan",
+      "kind": "tour"
+    },
+    "1240316439": {
+      "name": "Rikert Nordic · Craigs Hill",
+      "kind": "tour"
+    },
+    "1240316440": {
+      "name": "Rikert Nordic · Viola White",
+      "kind": "tour"
+    },
+    "1314047819": {
+      "name": "Rikert Nordic · Unnamed trail",
+      "kind": "tour"
+    },
+    "1314047822": {
+      "name": "Rikert Nordic · Blue Bed Meadow",
+      "kind": "tour"
+    },
+    "1480386148": {
+      "name": "Snow Snake · Nordic",
+      "kind": "tour"
+    },
+    "1480386149": {
+      "name": "Rikert Nordic · Unnamed trail",
+      "kind": "tour"
+    },
+    "1480386166": {
+      "name": "Sap Run · Nordic",
+      "kind": "tour"
+    }
+  },
+  "lodges": {
+    "444989220": {
+      "name": "Starr Shelter · Base Lodge",
+      "url": "https://middleburysnowbowl.com/",
+      "description": "The Snow Bowl’s base lodge sits between the Worth Mountain and Sheehan loading areas, just off Vermont Route 125."
+    }
+  },
+  "places": {
+    "Worth Mountain": {
+      "description": "The geographic summit is about two kilometres south of the Worth Mountain Triple’s upper terminal.",
+      "url": "https://middleburysnowbowl.com/"
+    }
+  },
+  "roads": ["Vermont Route 125"],
+  "areas": [
+    {
+      "name": "Starr Shelter · Base Lodge",
+      "coordinates": [43.939162, -72.95766]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "All terrain",
+      "icon": "peak",
+      "target": [166, 675],
+      "elevation_m": 629,
+      "eye": [1396, 1200, -1856],
+      "width_m": 2260,
+      "narrow": {
+        "target": [-91, 675],
+        "elevation_m": 594,
+        "eye": [-514, 2589, -2471]
+      }
+    },
+    {
+      "name": "Sheehan",
+      "icon": "camera",
+      "target": [210, 106],
+      "elevation_m": 611,
+      "eye": [510, 510, -820],
+      "width_m": 940
+    },
+    {
+      "name": "Bailey Falls",
+      "icon": "camera",
+      "target": [352, 1310],
+      "elevation_m": 685,
+      "eye": [1450, 1030, 670],
+      "width_m": 1810
+    },
+    {
+      "name": "Top-down",
+      "icon": "focus",
+      "target": [130, 748],
+      "elevation_m": 727,
+      "eye": [0, 3530, 1],
+      "width_m": 2300
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [43.9100636, -72.9634451],
+      "elevation_m": 987
+    },
+    "base": {
+      "coordinates": [43.9391362, -72.9576353],
+      "elevation_m": 556
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/BTV/101,32/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KRUT/observations?limit=240",
+      "label": "NWS BTV and KRUT"
+    }
+  }
+}

@@ -1,202 +1,265 @@
 {
-  "format": "OpenSkiMountainPack v1",
-  "region": "Vermont, USA",
-  "schema": "OpenSkiMountainPack",
+  "format": "OpenSkiMountainPack",
   "version": 1,
-  "statusSource": "sample-until-resort-feed",
-  "credits": {
-    "osm": "© OpenStreetMap contributors · ODbL 1.0",
-    "canopy": "Meta/WRI canopy height v2 · CC BY 4.0 · Imagery © 2016 Vantor",
-    "weather": "Open-Meteo · CC BY 4.0 and NWS Burlington",
-    "terrain": "USGS 3DEP and 3DHP"
-  },
-  "radius": 6000,
-  "slug": "bolton-valley",
   "id": "bolton-valley",
-  "eastScale": 79638,
-  "southScale": 111121,
-  "latitude": 44.42,
-  "longitude": -72.85,
-  "order": 0,
+  "slug": "bolton-valley",
   "name": "Bolton Valley",
-  "shortName": "Bolton",
-  "corridors": {
-    "391736": "Long Trail",
-    "7137330": "Catamount Trail",
-    "20270652": "Wilderness uphill route",
-    "20270653": "Wilderness uphill route"
-  },
-  "nws": [
-    "https://api.weather.gov/gridpoints/BTV/102,56/forecast/hourly",
-    "https://api.weather.gov/gridpoints/BTV/101,56/forecast/hourly"
+  "region": "Ice Coast",
+  "state": "Vermont",
+  "country": "US",
+  "website": "https://www.boltonvalley.com",
+  "center": [
+    44.42,
+    -72.85
   ],
-  "views": [
-    [
-      "Bolton Valley",
-      330,
-      -55,
-      415,
-      -4300,
-      1580,
-      -1460
+  "bounds": [
+    -72.92534091765238,
+    44.3660048055723,
+    -72.77465908234761,
+    44.4739951944277
+  ],
+  "timezone": "America/New_York",
+  "projection": {
+    "origin": [
+      44.42,
+      -72.85
     ],
-    [
-      "Vista & night runs",
-      360,
-      78,
-      98,
-      -1010,
-      556,
-      -442
-    ],
-    [
-      "Wilderness",
-      1060,
-      270,
-      -244,
-      -1400,
-      720,
-      -600
-    ],
-    [
-      "Top-down",
-      215,
-      80,
-      400,
-      0,
-      4370,
-      1
-    ],
-    [
-      "Timberline",
-      -610,
-      -115,
-      960,
-      -1740,
-      710,
-      690
+    "metersPerDegree": [
+      111121,
+      79638
     ]
-  ],
-  "portrait": [
-    400,
-    72,
-    560,
-    -5750,
-    2130,
-    -1510
-  ],
-  "url": "https://www.boltonvalley.com",
-  "resortBoundary": 905237707,
-  "resortBounds": [
-    -72.8704425,
-    44.407139,
-    -72.8298642,
-    44.4280248
-  ],
-  "peaks": [
-    356554223,
-    356552622
-  ],
-  "summit": 356554223,
-  "lodges": [
-    [
-      91536946,
-      "Bolton Valley Base Lodge",
-      "Above the village parking area, between Snowflake and Wilderness.",
-      "Check dining hours at the lodge.",
-      "4302 Bolton Valley Access Road"
-    ],
-    [
-      242645101,
-      "Timberline Lodge",
-      "Lower base beside the Timberline Quad.",
-      "Check seasonal service before visiting.",
-      "3220 Bolton Valley Access Road"
-    ]
-  ],
-  "baseLodges": [
-    91536946,
-    242645101
-  ],
-  "roads": [
-    "Bolton Valley Access Road",
-    "Village Lane",
-    "Sports Club Drive"
-  ],
-  "sampleClosed": [
-    43031389,
-    44136482
-  ],
-  "uphill": [],
-  "bubbles": {},
-  "terminals": {},
-  "gladeWays": [],
-  "gradeOverrides": {},
-  "excludedLifts": [],
-  "extraPistes": [],
-  "midStations": {
-    "44136246": 8406738385,
-    "44136506": 8406738320
   },
-  "references": {
-    "catamount": "https://catamounttrail.org/ski-the-trail/ct-section-list/section-22-bolton-valley-to-trapp-family-lodge/",
-    "nightWays": [
-      "https://www.openstreetmap.org/way/235537174",
-      "https://www.openstreetmap.org/way/235537180",
-      "https://www.openstreetmap.org/way/235542434",
-      "https://www.openstreetmap.org/way/235542436",
-      "https://www.openstreetmap.org/way/235542439"
-    ],
-    "worldcover": "ESA WorldCover 2021 v200 · CC BY 4.0",
-    "boundary": "https://www.openstreetmap.org/way/905237707",
-    "osm": "https://download.geofabrik.de/north-america/us/vermont/vermont-261226.osm.pbf",
-    "lifts": "https://www.skiresort.info/ski-resort/bolton-valley/test-result/lifts-cable-cars/"
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 950,
+    "base_m": 475
   },
-  "weather": [
+  "stats": {
+    "lifts": 6,
+    "trails": 84,
+    "vertical_m": 475,
+    "trailLength_km": 34.5,
+    "easy": 30,
+    "intermediate": 28,
+    "advanced": 21,
+    "expert": 5,
+    "glades": 16,
+    "lit": 5,
+    "longestRun_m": 1704
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
     {
-      "latitude": 44.42054,
-      "longitude": -72.828038,
-      "elevation": 1024,
-      "url": "https://api.weather.gov/gridpoints/BTV/102,56/forecast/hourly"
+      "name": "Bolton Base",
+      "point": [
+        60,
+        -131
+      ]
     },
     {
-      "latitude": 44.421179,
-      "longitude": -72.849247,
-      "elevation": 650,
-      "url": "https://api.weather.gov/gridpoints/BTV/101,56/forecast/hourly"
+      "name": "Timberline",
+      "point": [
+        -1118,
+        1108
+      ]
+    },
+    {
+      "name": "Bolton Mtn",
+      "point": [
+        831,
+        -3247
+      ]
+    },
+    {
+      "name": "Ricker Mtn",
+      "point": [
+        1749,
+        -60
+      ]
     }
   ],
-  "sources": {
-    "lidar": {
-      "x66y492": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VT_Statewide_A23/TIFF/USGS_1M_18_x66y492_VT_Statewide_A23.tif",
-      "x66y493": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VT_Statewide_A23/TIFF/USGS_1M_18_x66y493_VT_Statewide_A23.tif",
-      "x67y493": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VT_Statewide_A23/TIFF/USGS_1M_18_x67y493_VT_Statewide_A23.tif",
-      "x67y492": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VT_Statewide_A23/TIFF/USGS_1M_18_x67y492_VT_Statewide_A23.tif"
+  "cameras": [
+    {
+      "name": "Bolton Valley",
+      "target": [
+        330,
+        415
+      ],
+      "elevation_m": 614.516129032258,
+      "eye": [
+        -4300,
+        1580,
+        -1460
+      ],
+      "width_m": 6010,
+      "narrow": {
+        "target": [
+          400,
+          560
+        ],
+        "elevation_m": 696.4516129032259,
+        "eye": [
+          -5750,
+          2130,
+          -1510
+        ]
+      },
+      "icon": "peak"
     },
-    "canopy": [
-      "0302330020"
+    {
+      "name": "Vista & night runs",
+      "target": [
+        360,
+        98
+      ],
+      "elevation_m": 700.3225806451613,
+      "eye": [
+        -1010,
+        556,
+        -442
+      ],
+      "width_m": 1543,
+      "icon": "camera"
+    },
+    {
+      "name": "Wilderness",
+      "target": [
+        1060,
+        -244
+      ],
+      "elevation_m": 824.1935483870968,
+      "eye": [
+        -1400,
+        720,
+        -600
+      ],
+      "width_m": 2106,
+      "icon": "camera"
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        215,
+        400
+      ],
+      "elevation_m": 701.6129032258065,
+      "eye": [
+        0,
+        4370,
+        1
+      ],
+      "width_m": 5463,
+      "icon": "focus"
+    },
+    {
+      "name": "Timberline",
+      "target": [
+        -610,
+        960
+      ],
+      "elevation_m": 575.8064516129032,
+      "eye": [
+        -1740,
+        710,
+        690
+      ],
+      "width_m": 2502,
+      "icon": "camera"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        44.42054,
+        -72.828038
+      ],
+      "elevation_m": 1024
+    },
+    "base": {
+      "coordinates": [
+        44.421179,
+        -72.849247
+      ],
+      "elevation_m": 650
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/BTV/102,56/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KMVL/observations?limit=240",
+      "label": "NWS KMVL"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo · NWS KMVL",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T10:11:18.434Z",
+    "by": "convert/convert.mjs",
+    "osm": "2026-12-26T21:21:21Z",
+    "elevation": [
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VT_Statewide_A23/TIFF/USGS_1M_18_x66y492_VT_Statewide_A23.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VT_Statewide_A23/TIFF/USGS_1M_18_x66y493_VT_Statewide_A23.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VT_Statewide_A23/TIFF/USGS_1M_18_x67y493_VT_Statewide_A23.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VT_Statewide_A23/TIFF/USGS_1M_18_x67y492_VT_Statewide_A23.tif"
     ],
-    "canopyFallback": {},
-    "outer": [
-      "n45w074",
-      "n45w073"
-    ],
-    "hydro": "https://hydro.nationalmap.gov/arcgis/rest/services/3DHP_all/MapServer/50/query",
-    "osm": "2026-12-26T21:21:21Z"
+    "warnings": []
   },
   "files": {
-    "terrain": "field.json",
-    "cliffs": "cliffs.json",
-    "canopy": "cover.png",
-    "lighting": "lighting.png",
-    "vectors": "osm.json",
-    "notes": "notes.json",
-    "weather": "snapshot.json"
-  },
-  "areaNames": [
-    "Bolton Base",
-    "Timberline",
-    "Bolton Mtn",
-    "Ricker Mtn"
-  ]
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
 }

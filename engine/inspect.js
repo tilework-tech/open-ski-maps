@@ -1,0 +1,736 @@
+import { lodgePanel } from "./lodge.js";
+import { contains } from "./geometry.js";
+import { notebook } from "./notes.js";
+import { routeStyles, routeGroup, drawRoutes, gradeOf } from "./routes.js";
+import { ribbons } from "./ribbons.js";
+
+const feet = (m) => Math.round(m * 3.28084).toLocaleString("en-US") + " ft";
+const surfaces = { platter: "Platter", "t-bar": "T-bar", rope: "Rope tow" };
+const liftType = ({ archetype, surface }) =>
+  archetype === "surface"
+    ? surfaces[surface ?? "platter"]
+    : archetype.startsWith("bubble")
+      ? "Bubble chair"
+      : ({
+          tram: "Aerial tram",
+          gondola: "Gondola",
+          chondola: "Chondola",
+          carpet: "Carpet",
+        }[archetype] ?? "Chairlift");
+const placeType = {
+  peak: "Peak",
+  food: "Food & drink",
+  village: "Village",
+  station: "Station",
+  patrol: "Patrol",
+  viewpoint: "Viewpoint",
+};
+const title = (f) =>
+  f.name ||
+  (f.kind === "cut"
+    ? "Unnamed cut"
+    : f.area
+      ? f.glade
+        ? "Unnamed glade"
+        : "Unnamed area"
+      : "Unnamed trail");
+const kind = (f) =>
+  ({
+    pin: "Map note",
+    lodge: "Lodge",
+    lift: "Lift",
+    trail: !f.area ? "Trail" : f.glade ? "Glade area" : "Ski area",
+    place: placeType[f.kind],
+  })[f.type] ?? routeStyles[routeGroup(f)].label;
+const midpoint = (f) =>
+  f.path ? f.path[Math.floor(f.path.length / 2)] : [f.x, f.z];
+const node = (tag, text) => {
+  const el = document.createElement(tag);
+  el.textContent = text;
+  return el;
+};
+/** Selection, hover cards, search, notes and the drawn trail lines. */
+export function inspection({
+  state,
+  pack,
+  ui,
+  weather,
+  read,
+  close,
+  engine,
+  openLink,
+  gl,
+  enable,
+  reveal,
+}) {
+  const { $, signal } = ui,
+    { ops, trails, lifts, offmap, places, lodges } = pack,
+    { elevation, height, cell, flags } = pack,
+    labels = [...lodges, ...places];
+  const canvas = $("#map"),
+    trace = $("#trace"),
+    pen = trace.getContext("2d"),
+    pin = $("#cursor"),
+    card = node("div", "");
+  card.id = "feature";
+  card.role = "tooltip";
+  ui.root.append(card);
+  const panel = $("#lodge"),
+    lodge = lodgePanel({ panel, weather, link, onClose: () => clear() });
+  signal.addEventListener("abort", () => cancelAnimationFrame(raf));
+  let distance = 5000;
+  let current,
+    pinned = false,
+    start,
+    raf;
+  const projections = new Map();
+  const visible = (f) => state.layers[routeGroup(f)];
+  const book = notebook({
+    pack,
+    ui,
+    onSave(f) {
+      rebuildMarkers();
+      show(f, 0, 0, true);
+      engine().update();
+      if (f.type === "lodge") panel.scrollTop = panel.scrollHeight;
+    },
+  });
+  let markers = [];
+  function rebuildMarkers() {
+    $("#markers").replaceChildren();
+    markers = [
+      ...book.pins(),
+      ...offmap.filter((f) => f.approximate || f.featured),
+    ].map((f) => {
+      const btn = node("button", "");
+      btn.append(node("span", title(f)));
+      if (f.accessLabel) btn.append(node("small", f.accessLabel));
+      btn.hidden = true;
+      btn.className = f.type === "pin" ? "userPin" : "historicPin";
+      btn.title = f.type === "pin" ? "Map note" : "Backcountry · " + f.name;
+      btn.onpointerenter = (e) => {
+        if (!pinned && e.pointerType === "mouse") show(f, ...ui.local(e));
+      };
+      btn.onpointerleave = () => {
+        if (!pinned) clear();
+      };
+      btn.onclick = (e) => {
+        close();
+        clear();
+        show(f, ...ui.local(e), true);
+      };
+      $("#markers").append(btn);
+      return { f, btn };
+    });
+  }
+  rebuildMarkers();
+  function placeMarkers(project) {
+    const occupied = [];
+    for (const { f, btn } of markers) {
+      const [x, z] = midpoint(f);
+      const [u, v, behind] = project({ x, y: height(x, z), z, offset: 2 });
+      btn.hidden = !!(
+        behind ||
+        (f.type === "offmap" && !visible(f)) ||
+        u < 0 ||
+        u > ui.width() ||
+        v < 55 ||
+        v > ui.height() - 115
+      );
+      if (btn.hidden) continue;
+      const w = btn.offsetWidth;
+      const left = Math.max(6, Math.min(ui.width() - w - 6, u - w / 2));
+      btn.style.setProperty("--hook", u - left + "px");
+      btn.style.transform =
+        "translate(" +
+        Math.round(left) +
+        "px," +
+        Math.round(v - btn.offsetHeight - 15) +
+        "px)";
+      occupied.push([u, v, w]);
+    }
+    return occupied;
+  }
+  function dropMode(on) {
+    state.dropping = on;
+    $("#dropHint").hidden = !on;
+    $("#drop").setAttribute("aria-pressed", String(on));
+    ui.root.classList.toggle("dropping", on);
+    $("#dropHint span").textContent = "Tap terrain to place a note";
+  }
+  $("#placeNote").onclick = $("#drop").onclick = () => {
+    const active = !state.dropping;
+    close();
+    clear();
+    dropMode(active);
+  };
+  $("#dropHint button").onclick = () => dropMode(false);
+
+  function link(f, marker = false) {
+    const a = node("a", marker ? "" : "Official page ↗");
+    if (marker && f.type === "lodge") {
+      a.role = "button";
+      a.tabIndex = 0;
+      a.setAttribute("aria-haspopup", "dialog");
+      a.onkeydown = (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          a.click();
+        }
+      };
+    } else {
+      if (f.url) a.href = f.url;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+    }
+    if (marker) {
+      a.onpointerenter = (e) => {
+        if (e.pointerType === "mouse" && !pinned) show(f, ...ui.local(e));
+      };
+      a.onpointerleave = () => {
+        if (!pinned) clear();
+      };
+      a.onfocus = () => {
+        if (!pinned) {
+          const b = ui.box(a);
+          show(f, b.left, b.top);
+        }
+      };
+      a.onblur = () => {
+        if (!pinned) clear();
+      };
+    }
+    a.onclick = (e) => {
+      if (
+        marker &&
+        (f.type === "lodge" || !f.url || e.pointerType === "touch")
+      ) {
+        e.preventDefault();
+        show(f, ...ui.local(e), true);
+        return;
+      }
+      if (openLink) {
+        e.preventDefault();
+        openLink(f.url);
+      }
+    };
+    return a;
+  }
+  function draw() {
+    pen.clearRect(0, 0, trace.width, trace.height);
+    const points = projections.get(current);
+    trace.hidden = false;
+    drawRoutes(pen, projections, current, state);
+    ribbons(pen, projections, state, distance);
+    if (!points || current.type !== "lift" || gl) return;
+    pen.beginPath();
+    let first = true;
+    for (const [x, y, behind] of points) {
+      if (behind) {
+        first = true;
+        continue;
+      }
+      if (first) pen.moveTo(x, y);
+      else pen.lineTo(x, y);
+      first = false;
+    }
+    pen.lineJoin = pen.lineCap = "round";
+    pen.strokeStyle = "#192139b5";
+    pen.lineWidth = 7;
+    pen.stroke();
+    pen.strokeStyle = "#ffdc77";
+    pen.lineWidth = 3.5;
+    pen.stroke();
+  }
+  // Sample long segments against the DEM once for both linework and picking.
+  const samples = new Map();
+  function sample(f) {
+    if (samples.has(f)) return samples.get(f);
+    const points = [];
+    const add = (x, z) =>
+      points.push({ x, y: height(x, z), z, offset: 2, terrainCheck: true });
+    f.path.forEach(([x, z], i) => {
+      if (i) {
+        const [a, b] = f.path[i - 1],
+          n = Math.ceil(Math.hypot(x - a, z - b) / 25);
+        for (let j = 1; j < n; j++)
+          add(a + ((x - a) * j) / n, b + ((z - b) * j) / n);
+      }
+      add(x, z);
+    });
+    samples.set(f, points);
+    return points;
+  }
+  function project(fn, paths, range = 5000) {
+    distance = range;
+    if (trace.width !== ui.width() || trace.height !== ui.height()) {
+      trace.width = ui.width();
+      trace.height = ui.height();
+    }
+    projections.clear();
+    for (const f of [
+      ...(state.layers.trails
+        ? trails.filter((t) =>
+            ops.visible(t, state.previous, state.layers.closed),
+          )
+        : []),
+      ...(state.layers.lifts ? lifts : []),
+      ...offmap.filter(visible),
+    ]) {
+      const line = f.type === "lift" && paths?.find((l) => l.lift === f);
+      const points = line
+        ? line.points.map(({ x, y, z }) => fn({ x, y, z, offset: -6 }))
+        : sample(f).map(fn);
+      projections.set(f, points);
+    }
+    draw();
+  }
+  function select(f) {
+    if (current === f) return;
+    current = f;
+    state.highlight = f;
+    engine()?.updateLifts();
+    draw();
+  }
+  function clear() {
+    cancelAnimationFrame(raf);
+    if (state.dropping) dropMode(false);
+    if (pinned) engine()?.inset?.(false);
+    pinned = false;
+    panel.hidden = true;
+    panel.replaceChildren();
+    select(null);
+    card.replaceChildren();
+    pin.style.display = "none";
+    canvas.style.cursor = "";
+  }
+  function focus(f) {
+    const [x, z] = midpoint(f);
+    if (f.type === "lift") {
+      const i = Math.floor(f.path.length / 2),
+        [a, b] = f.path[i - 1];
+      engine().focus((x + a) / 2, (z + b) / 2, true);
+    } else engine().focus(x, z, false);
+  }
+  function show(f, x, y, lock = false) {
+    pinned = lock;
+    if (lock) {
+      cancelAnimationFrame(raf);
+      panel.hidden = true;
+      for (const b of ui.$$("#areas button")) b.removeAttribute("aria-pressed");
+    }
+    card.classList.toggle("locked", lock);
+    select(f);
+    card.replaceChildren();
+    delete card.dataset.statusSource;
+    card.scrollTop = 0;
+    const row = (tag, s) => card.append(node(tag, s));
+    if (!f) return;
+    if (typeof f === "string") {
+      row("span", f);
+      position(x, y);
+      return;
+    }
+    read(...midpoint(f));
+    if (lock && f.type === "lodge") {
+      lodge.show(f, state, feet(elevation(f.x, f.z)));
+      book.attach(panel, f);
+      engine().lodge(f);
+      return;
+    }
+    if (lock) {
+      const btn = node("button", "×");
+      btn.setAttribute("aria-label", "Dismiss");
+      btn.onclick = clear;
+      card.append(btn);
+    }
+    if (f.type === "offmap" || f.type === "pin") {
+      if (lock && ui.width() < 700) engine().inset?.(true, 0.19);
+      const label =
+        f.type === "pin"
+          ? f.coordinates.join(", ")
+          : [
+              f.accessLabel ||
+                (f.area && "Area boundary") ||
+                {
+                  hike: "Hiking corridor",
+                  cut: "Unmaintained",
+                  tour: "Ski tour",
+                  track: "Access unverified",
+                }[f.kind],
+              f.approximate && "Approximate",
+            ]
+              .filter(Boolean)
+              .join(" · ");
+      row("small", kind(f) + " · " + label);
+      row("h3", title(f));
+      if (f.kind === "track")
+        row(
+          "p",
+          f.access === "private" || f.access === "no"
+            ? "Restricted access · Do not enter."
+            : "Access may be restricted. A mapped road does not establish a public exit.",
+        );
+      if (f.area)
+        row(
+          "p",
+          "Mapped perimeter only. This outline does not show a descent.",
+        );
+      else if (["tour", "hike"].includes(f.kind) && !book.caution(f))
+        row(
+          "p",
+          f.kind === "hike"
+            ? "Mapped hiking corridor. Winter use and access are unverified."
+            : f.accessLabel
+              ? "Mapped corridor. Check current access and conditions."
+              : "Mapped touring corridor. Check current access and conditions.",
+        );
+      const ground = [
+        f.maxSlope_deg != null && f.maxSlope_deg + "° max terrain pitch",
+        f.nearCliff && "Possible cliff nearby",
+      ].filter(Boolean);
+      if (ground.length) row("p", ground.join(" · "));
+      if (lock) book.attach(card, f);
+      else {
+        const warning = book.caution(f);
+        if (warning) row("p", warning);
+        row("em", "Select for notes →");
+      }
+    } else if (f.type === "lodge" || f.type === "place") {
+      row("small", kind(f) + "  /  " + feet(elevation(f.x, f.z)));
+      row("h3", f.name);
+      if (f.description) row("p", f.description);
+      if (lock) {
+        if (f.url) card.append(link(f));
+      } else if (f.url || f.type === "lodge")
+        row(
+          "em",
+          f.type === "lodge"
+            ? "View lodge & activity →"
+            : "Open official page ↗",
+        );
+    } else {
+      const shut = ops.closed(f, state.previous);
+      card.dataset.statusSource = ops.source;
+      row(
+        "small",
+        kind(f) + "  /  " + (state.previous ? "Previous day" : "Today"),
+      );
+      row("h3", title(f));
+      if (f.type === "lift") {
+        row(
+          "strong",
+          liftType(f) + " · " + f.seats + " rider" + (f.seats === 1 ? "" : "s"),
+        );
+        if (f.minutes)
+          row(
+            "p",
+            feet(f.rise_m) +
+              " rise · " +
+              (f.estimated ? "≈ " : "") +
+              f.minutes +
+              " min ride",
+          );
+        const minutes = ops.wait(f, state.previous);
+        if (minutes != null)
+          row(
+            "p",
+            (ops.illustrative ? "Illustrative wait · " : "Wait · ") +
+              minutes +
+              " min",
+          );
+      } else {
+        const grade = gradeOf(f);
+        const badge = node("strong", grade.symbol + " " + grade.label);
+        badge.className = "grade";
+        badge.style.background = grade.ink;
+        card.append(badge);
+        if (f.area)
+          row(
+            "p",
+            "Mapped " +
+              (f.glade ? "glade" : "area") +
+              " boundary · No mapped centerline",
+          );
+        else if (f.length_m)
+          row(
+            "p",
+            (f.length_m / 1609.34).toFixed(2) +
+              " mi · " +
+              feet(f.drop_m) +
+              " drop · " +
+              f.maxSlope_deg +
+              "° max",
+          );
+        if (f.glade) {
+          const tag = node("strong", "Glade");
+          tag.className = "tag";
+          badge.after(tag);
+        }
+        if (f.lit) {
+          const tag = node("strong", "Night skiing");
+          tag.className = "tag";
+          badge.after(tag);
+        }
+      }
+      const status = node(
+        "em",
+        f.retired
+          ? "Retired · Historical animation"
+          : ops.known
+            ? (shut ? "Closed" : "Open") +
+              (ops.illustrative ? " · Illustrative status" : "")
+            : "Status not available",
+      );
+      status.className = !ops.known && !f.retired ? "" : shut ? "shut" : "open";
+      card.append(status);
+      if (lock) {
+        if (
+          f.type === "trail" &&
+          (!state.layers.trails || (shut && !state.layers.closed))
+        ) {
+          const revealLine = node(
+            "button",
+            shut ? "Show closed runs" : "Show trails",
+          );
+          revealLine.onclick = () => {
+            reveal(shut);
+            show(f, x, y, true);
+          };
+          card.append(revealLine);
+        }
+        const actions = node("div", "");
+        actions.className = "actions";
+        for (const action of f.area ? ["Full"] : ["Top", "Bottom", "Full"]) {
+          const b = node("button", action);
+          b.setAttribute("aria-label", action);
+          b.setAttribute("aria-keyshortcuts", action[0]);
+          b.append(node("kbd", action[0]));
+          b.onclick = () => {
+            for (const opt of actions.children)
+              opt.setAttribute("aria-pressed", String(opt === b));
+            engine().jump(f, action);
+          };
+          actions.append(b);
+        }
+        card.append(actions);
+        book.attach(card, f);
+      }
+    }
+    position(x, y);
+  }
+  function position(x, y) {
+    card.style.left =
+      (pinned
+        ? Math.max(
+            12,
+            ui.width() < 620 ? (ui.width() - card.offsetWidth) / 2 : 26,
+          )
+        : Math.min(ui.width() - card.offsetWidth - 9, x + 18)) + "px";
+    card.style.top =
+      (pinned
+        ? Math.max(
+            8,
+            ui.height() - card.offsetHeight - (ui.width() < 880 ? 154 : 157),
+          )
+        : Math.max(
+            9,
+            Math.min(
+              ui.height() - card.offsetHeight - 9,
+              y - card.offsetHeight / 2,
+            ),
+          )) + "px";
+  }
+  function nearest(x, y, hit) {
+    let best = ui.width() < 600 ? 13 : 8,
+      found = null;
+    for (const [f, points] of projections) {
+      for (let i = 1; i < points.length; i++) {
+        const [a, b, behind] = points[i - 1],
+          [u, v, hidden] = points[i];
+        if (
+          behind ||
+          hidden ||
+          x < Math.min(a, u) - best ||
+          x > Math.max(a, u) + best ||
+          y < Math.min(b, v) - best ||
+          y > Math.max(b, v) + best
+        )
+          continue;
+        const dx = u - a,
+          dy = v - b,
+          t = Math.max(
+            0,
+            Math.min(
+              1,
+              ((x - a) * dx + (y - b) * dy) / (dx * dx + dy * dy || 1),
+            ),
+          );
+        const d = Math.hypot(x - a - dx * t, y - b - dy * t);
+        if (d < best) {
+          found = f;
+          best = d;
+        }
+      }
+    }
+    if (hit && state.layers.places) {
+      const place = labels.find(
+        (l) => Math.hypot(l.x - hit[0], l.z - hit[1]) < 27,
+      );
+      if (place) return place;
+    }
+    if (found) return found;
+    if (hit && state.layers.steepness) {
+      const k = flags[cell(...hit)];
+      if (k)
+        return k & 8
+          ? "Lidar cliff candidate"
+          : k & 4
+            ? "Convex rollover"
+            : k & 2
+              ? "Over 38°"
+              : "Over 32°";
+    }
+    if (hit)
+      for (const f of projections.keys())
+        if (f.type === "trail" && f.area && contains(hit, f.path)) return f;
+  }
+  function inspect(e, lock) {
+    if (!engine()) return;
+    const [x, y] = ui.local(e),
+      hit = engine().pick(x, y);
+    const f = nearest(x, y, hit);
+    pin.style.display = hit ? "block" : "none";
+    pin.style.left = x + "px";
+    pin.style.top = y + "px";
+    canvas.style.cursor = f ? "pointer" : "";
+    show(f, x, y, lock && !!f && typeof f !== "string");
+    if (hit) read(...hit);
+  }
+  canvas.addEventListener("pointermove", (e) => {
+    if (
+      $("#editor").open ||
+      state.dropping ||
+      e.buttons ||
+      e.pointerType !== "mouse" ||
+      pinned
+    )
+      return;
+    cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(() => inspect(e, false));
+  });
+  document.addEventListener(
+    "keydown",
+    (e) => {
+      if (
+        !pinned ||
+        e.ctrlKey ||
+        e.metaKey ||
+        e.altKey ||
+        ui.typing(e) ||
+        !ui.listening()
+      )
+        return;
+      const k = e.key.toUpperCase();
+      if (["T", "B", "F"].includes(k))
+        card.querySelector('[aria-keyshortcuts="' + k + '"]')?.click();
+    },
+    { signal },
+  );
+  canvas.addEventListener("pointerdown", (e) => {
+    if (!pinned && !state.dropping) clear();
+    start = e;
+  });
+  canvas.addEventListener("pointerup", (e) => {
+    if (
+      start &&
+      e.button === 0 &&
+      start.pointerId === e.pointerId &&
+      e.isPrimary &&
+      Math.hypot(e.clientX - start.clientX, e.clientY - start.clientY) < 6
+    ) {
+      if (state.dropping) {
+        const hit = engine().pick(...ui.local(e));
+        if (hit) {
+          dropMode(false);
+          book.drop(hit);
+        } else
+          $("#dropHint span").textContent = "Choose a point on the terrain";
+      } else {
+        clear();
+        inspect(e, true);
+      }
+    }
+    start = null;
+  });
+  canvas.addEventListener("pointerleave", () => {
+    if (!pinned && !state.dropping) clear();
+  });
+  canvas.addEventListener("wheel", () => {
+    if (!pinned && !state.dropping) clear();
+  });
+  const search = $("#search input"),
+    results = $("#results");
+  /** Fly to a feature and pin its card, switching on its layer if needed. */
+  function open(f) {
+    close();
+    if (f.type === "offmap" && !visible(f)) enable(f);
+    if (f.type !== "lodge") focus(f);
+    show(f, 0, 0, true);
+  }
+  function list() {
+    const query = search.value.toLowerCase().trim();
+    const items = [
+      ...places.filter((p) => p.kind === "patrol"),
+      ...labels.filter((l) => l.kind !== "patrol"),
+      ...lifts,
+      ...trails.filter((t) => t.name),
+      ...book.pins(),
+      ...offmap.filter((f) => visible(f) || query),
+    ].filter((f) =>
+      title(f)
+        .toLowerCase()
+        .replaceAll("–", "-")
+        .includes(query.replaceAll("–", "-")),
+    );
+    results.replaceChildren();
+    for (const f of items) {
+      const b = node("button", title(f));
+      b.append(
+        node(
+          "span",
+          kind(f) +
+            (["trail", "lift"].includes(f.type) && ops.closed(f, state.previous)
+              ? f.retired
+                ? " · Retired"
+                : " · Closed"
+              : ""),
+        ),
+      );
+      b.onclick = () => open(f);
+      results.append(b);
+    }
+    if (!items.length) results.textContent = "No matches";
+  }
+  search.oninput = list;
+  return {
+    clear,
+    open,
+    show,
+    hover(f, e) {
+      if (!pinned) show(f, ...ui.local(e));
+    },
+    leave() {
+      if (!pinned) clear();
+    },
+    project,
+    markers: placeMarkers,
+    link,
+    refreshSearch: list,
+    find() {
+      search.value = "";
+      list();
+      search.focus({ preventScroll: true });
+    },
+  };
+}

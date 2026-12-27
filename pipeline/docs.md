@@ -1,0 +1,65 @@
+# Noridoc: pipeline
+
+Path: @/pipeline
+
+### Overview
+
+- One command, [build-mountain.mjs](build-mountain.mjs), turns `mountains/<slug>/config.json` and optional `notes.json` into a validated `mountains/<slug>/pack/`.
+- It exists so that adding a mountain is a data task. Anything a person must decide goes in the config, and anything the builder could not settle goes in its review list.
+- [README.md](../README.md) covers commands, [CONTRIBUTING.md](../CONTRIBUTING.md) has config examples, and [DATA.md](../mountains/DATA.md) covers data sources. [config.schema.json](config.schema.json) describes every config field.
+
+### How it fits into the larger codebase
+
+```
+config.json --> locate --> OSM map, streams, catalogs --> terrain.py --> layers, views
+                (OSM)      (.cache/<slug>/*.json)         (raster/)          |
+                                      engine <-- pack/ <-- validatePack <----+
+                                                  |
+                              mountains/index.json (explorer)
+```
+
+- The pipeline imports the format constants and grid codec from [engine/pack.js](../engine/pack.js) and the weather code from [engine/conditions.js](../engine/conditions.js), so the builder and the [renderer](../engine/docs.md) cannot disagree about either.
+- [lib/validate.mjs](lib/validate.mjs) checks packs against [pack.schema.json](../pack.schema.json), then checks cross-references and grids. The builder, [check-packs.mjs](check-packs.mjs), the [importer](../tools/import-pack.mjs) and the tests share it.
+- **A build puts its mountain on the site.** After saving, [lib/catalog.mjs](lib/catalog.mjs) marks the mountain live in [mountains/index.json](../mountains/index.json) and refreshes its trail, lift and night skiing facts from the pack. A mountain that is not listed is added, if its state is one the explorer knows. The counts leave out areas and retired lifts.
+- [tools/packs.mjs](../tools/packs.mjs) delivers the packs to the [website](../web/docs.md).
+
+### Core Implementation
+
+- **Two OpenStreetMap passes:** `locate` makes a light query around the config center, finds the resort's lifts and runs, and derives the final center and radius. A second, full query then covers exactly that square. `lockCenter` and `radius_m` override the derived values.
+- **Resort membership:** `membership` in [lib/osm.mjs](lib/osm.mjs) applies the first rule that fits:
+
+  | Rule                                                                                     | Then grows to                                                       |
+  | ---------------------------------------------------------------------------------------- | ------------------------------------------------------------------- |
+  | The config `bbox`                                                                        | Nothing                                                             |
+  | The winter sports area that matches the name or contains the center, with the most lifts | Runs and lifts that touch it, except those inside a neighbor's area |
+  | The lift nearest the center                                                              | Everything connected to it, with a looser touch distance            |
+
+- **Layers:** [lib/layers.mjs](lib/layers.mjs) is pure, with no network or files. The build calls it twice, because the steepness view needs the final runs to choose its spot. [lib/view.mjs](lib/view.mjs) generates cameras, area buttons and headline numbers.
+- **Mapped areas:** a run mapped as an area is drawn as a closed outline with `area: true`, unless a line has the same name. In that case the area only shows how wide the run is. Unnamed areas and areas that leave the terrain are skipped.
+- **Elevation order:** [lib/elevation.mjs](lib/elevation.mjs) lists the sources, best first. [raster/terrain.py](raster/terrain.py) works down the list, and each source fills only the gaps left by better ones.
+
+  | Country   | Sources in order                                                                             |
+  | --------- | -------------------------------------------------------------------------------------------- |
+  | US        | USGS 1 m lidar by `Best` rank, newest first on ties. USGS 10 m tiles. Terrain Tiles          |
+  | Canada    | NRCan HRDEM 1 m lidar, newest first. In Québec, the province's own 1 m sheets. Terrain Tiles |
+  | Elsewhere | Terrain Tiles                                                                                |
+
+- **Credits:** [lib/credits.mjs](lib/credits.mjs) holds the wording that each license asks for. A lidar survey is credited only if it measured part of the map. US maps always credit USGS, which also supplies their streams, but mention lidar only if it was used.
+- **Two grids:** slope and cliffs are measured on a 2 m grid in UTM, where distances are true meters. Results are then resampled to the 10 m display grid. Slope is averaged, but a cliff flag survives if any fine cell under it is a cliff. Rollovers are measured on the display grid.
+- **Saving:** `save` validates the complete pack in memory and throws on any problem before it removes the old `pack/`. A weather-only refresh takes the same path.
+
+### Things to Know
+
+- **Tags on relations:** some resorts tag a route relation and leave its ways untagged. `inheritPistes` copies the tags to member ways that have no piste type of their own. It runs before membership in both passes, so both see the same runs.
+- **Corrections are keyed by OSM ID,** and lodges and places can also use their name. A key that matches nothing is reported for review instead of being ignored, because OSM IDs change. An unknown config field stops the build before any download.
+- **One way can be a run and a route.** A tour up a run keeps the way's geometry but gets a `route-` ID. When pieces join into one feature, notes and corrections for any piece follow it.
+- **Freeride waits for a review.** Lines go to backcountry and areas are left out until a person sets a difficulty for that ID.
+- **The 3DEP catalog query must send `spatialRel`.** Without it, the service ignores the envelope and returns everything. A truncated answer stops the build.
+- **Québec's sheets hold false zeros outside their outline.** Each sheet is clipped to the outline from the province's index, so that the zeros are not read as ground.
+- **Dead links are normal.** The catalogs list rasters that no longer exist, so each is checked first. Only a "not found" answer counts as missing. Other failures are retried and then stop the build, so an outage cannot quietly lower the data quality.
+- **Cliffs need measured lidar.** Cells filled from coarser sources never get cliff flags, nor do cells at the seam, where a step between sources looks like a cliff. When lidar covers less than half the map, the builder removes all cliff flags and sets `cliffs: false`, which the renderer explains to visitors.
+- **Canopy gaps are hidden in a mask.** The Meta tiles mark missing pixels in a mask that survives reprojection only with `add_alpha`. Without it, the builder cannot tell a gap from open ground. Unless the gap is negligible, pixels missing from every tile are filled from ESA WorldCover, whose tree class becomes dense forest.
+- **There are two caches in `.cache/<slug>/`.** Downloaded answers are stored under a hash of their inputs. Raster output is reused while a stamp of the job and the full text of `terrain.py` matches. `--fresh` ignores both.
+- **Outages differ by source.** A failed weather snapshot keeps the last one, missing USGS streams fall back to OpenStreetMap, and missing NWS stations leave Open-Meteo alone, each with a review note. Outside the US, OpenStreetMap streams and Open-Meteo are the normal sources. The Open-Meteo time zone falls back to the last build. OpenStreetMap, elevation and canopy failures stop the build.
+
+Created and maintained by Nori.

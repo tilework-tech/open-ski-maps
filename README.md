@@ -2,19 +2,38 @@
 
 Open-source 3D maps of ski trails, glades, lifts and backcountry terrain, built by the people who ski them.
 
-[openskimaps.com](https://openskimaps.com) · 20 mountains in 3D across Vermont, New Hampshire, Maine and New York
+[openskimaps.com](https://openskimaps.com) · 41 mountains in 3D across Vermont, New Hampshire, Maine, New York, Massachusetts and Québec
 
 ![Sunset behind the Killington range](web/public/og.jpg)
 
-At `/explore`, choose a region and zoom into a cluster or filter the table by **3D Live**. Open a mountain from either view, switch mountains in the viewer or choose **All Mountains** to return. Planned and queued mountains remain visible. Direct links use `/m/<slug>`, for example `/m/jay-peak`.
+At `/explore`, choose a region and zoom into a cluster, or filter the table by **3D Live**. Open a mountain from either view, switch mountains in the viewer, or choose **All Mountains** to return. Direct links use `/m/<slug>`, for example `/m/jay-peak`.
 
-Try the aerial tram at Jay Peak, the mixed chairs and cabins on Sunday River’s Chondola, or the five mapped lit segments at Bolton Valley in Night mode. Lighting tags give no operating hours. WebGL 2 renders the 3D terrain. Other browsers get an interactive relief map.
+One [engine](engine) draws every mountain from a folder of data. It has no code for any single resort. WebGL 2 renders the 3D terrain. Other browsers get an interactive relief map.
 
-The viewer shows dated weather snapshots and sample operations. Live weather refresh is opt-in for standalone builds with a permitted provider plan and `VITE_LIVE_WEATHER=true`. There is no automated resort polling.
+Weather is a dated snapshot, and lift and trail operations are samples. Live weather is opt-in for standalone builds with a permitted provider plan and `VITE_LIVE_WEATHER=true`. There is no automated resort polling.
 
 ## Add what you know
 
-You do not need to write code. Killington's trails, glades, backcountry lines and places are GeoJSON files in [mountains/killington](mountains/killington). [CONTRIBUTING.md](CONTRIBUTING.md) explains how to add to them.
+You do not need to write code. To correct a run, lift, lodge or view, edit `mountains/<slug>/config.json`. To warn others about access or a closure, use **Add note** on the map, then **Copy JSON for PR**. [CONTRIBUTING.md](CONTRIBUTING.md) explains both, and the MIT layers for your own GPS tracks.
+
+## Add a mountain
+
+You need Node.js 22.12+ and [uv](https://docs.astral.sh/uv/). Set up once:
+
+```sh
+npm ci --ignore-scripts
+uv venv .venv && uv pip install --python .venv/bin/python -r pipeline/raster/requirements.txt
+```
+
+Then give the resort's rough center:
+
+```sh
+npm run mountain -- bromont --init --name "Bromont" --state Québec --country CA --center 45.2965,-72.6399
+```
+
+This downloads terrain, forest, map and weather data, writes and validates `mountains/bromont/pack/`, and puts the mountain on the explorer. It ends with a list of what a person should review. Correct `mountains/bromont/config.json` and run `npm run mountain -- bromont` again until the list is clean.
+
+To add a pack that was built elsewhere, run `npm run import:pack -- <pack folder>`. Its mountain must be in [mountains/index.json](mountains/index.json).
 
 ## Run it
 
@@ -27,10 +46,14 @@ npm run dev
 
 | Command | What it does |
 | --- | --- |
-| `npm test` | Runs the unit and infrastructure checks |
-| `npm run test:e2e` | Tests the app in desktop and mobile Chromium. Run `npx playwright install chromium` or set `CHROME` to the path of a local Chrome executable. Set `SITE_URL` to test a running build. |
-| `npm run check:mountains` | Validates contribution layers and checks required pack files |
-| `npm run build` | Checks types and builds the site with lazy map chunks under `dist/mountains/<slug>/` |
+| `npm test` | Site, infrastructure, engine and pack tests, including the scan for mountain names in the engine |
+| `npm run check:mountains` | Validates every pack and contributed layer |
+| `npm run test:e2e` | The site in desktop and mobile Chromium. Set `CHROME` to a local Chrome, and `SITE_URL` to test a running build |
+| `npm run test:browser` | The engine in Chrome on every mountain and four screen types. `ONLY=stowe,burke` picks some |
+| `npm run test:raster` | Terrain analysis. Run it inside the Python environment |
+| `npm run build` | Builds the self-contained site in `dist/` |
+| `npm run mountain -- <slug>` | Builds a mountain from its `config.json`. Add `--weather` to refresh only the weather |
+| `npm run lint` | Formatting of the engine, pipeline and their tests |
 | `npm run lifts:export` | Rebuilds the lift GLB files |
 
 ## What is where
@@ -38,10 +61,13 @@ npm run dev
 | Folder | Contents |
 | --- | --- |
 | [web](web) | The website: Vite, TypeScript and Three.js |
-| [mountains](mountains) | Map data and its schemas |
+| [engine](engine) | `mountSkiMap(container, pack, options)`, the shared 3D viewer |
+| [pipeline](pipeline) | Turns a small `config.json` into a map pack |
+| [pack.schema.json](pack.schema.json) | The OpenSkiMountainPack v1 format. Every field is described there |
+| [mountains](mountains) | Per mountain: `config.json` and `notes.json` from people, `pack/` from the builder |
 | [assets/lifts](assets/lifts) | Lift models as GLB files, and the code that generates them |
 | [infra](infra) | AWS hosting for the website |
-| [tools](tools) | Data checks and the skyline generator |
+| [tools](tools) | Vite plugin for packs, importer, data checks and the skyline generator |
 
 ## Analytics
 
@@ -51,4 +77,4 @@ openskimaps.com counts visits with PostHog. It keeps a random ID in the browser 
 
 These maps are not for navigation. Terrain, closures and snow change.
 
-Code, lift models and original contribution layers use the [MIT license](LICENSE). The explorer index and OpenStreetMap-derived features use ODbL. Read [data sources, transformations and attribution](mountains/DATA.md) and [library and font licenses](web/public/THIRD-PARTY.txt). Elevation data and summit names come from the U.S. Geological Survey, and Killington Peak's height from the National Geodetic Survey. Both are in the public domain. The National Park typeface uses the [Open Font License](web/public/fonts-license.txt). Open Ski Maps is independent and not affiliated with any resort. Resort and lift names belong to their owners.
+Code, lift models and original contribution layers use the [MIT license](LICENSE). The explorer index and OpenStreetMap-derived features use ODbL. Read [data sources, transformations and attribution](mountains/DATA.md) and [library and font licenses](web/public/THIRD-PARTY.txt). Elevation comes from the U.S. Geological Survey, Natural Resources Canada and the Gouvernement du Québec. Each map's info panel lists its own credits. The National Park typeface uses the [Open Font License](web/public/fonts-license.txt). Open Ski Maps is independent and not affiliated with any resort. Resort and lift names belong to their owners.

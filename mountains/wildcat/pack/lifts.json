@@ -1,0 +1,10 @@
+{
+"license": "ODbL-1.0",
+"source": "https://download.geofabrik.de/north-america/us/new-hampshire/new-hampshire-261226.osm.pbf",
+"features": [
+{"id":"18835574","name":"Wildcat Express Quad","path":[[-390,-663],[-355,-605],[-304,-521],[-255,-445],[-210,-375],[-146,-277],[-87,-186],[-23,-88],[30,-5],[52,29],[85,80],[120,136],[174,221],[226,304],[277,384],[344,490],[426,614],[484,706],[542,798],[588,866],[620,914],[630,929],[649,958]],"archetype":"quad","seats":4,"detachable":true,"rise_m":622,"minutes":6.8,"estimated":true,"terminal":"wedge"},
+{"id":"242375785","name":"Tomcat Triple","path":[[-298,-713],[-212,-619],[-166,-569],[-106,-504],[-45,-438],[13,-375],[44,-341],[79,-303],[147,-230],[199,-173],[251,-117],[297,-66],[325,-36],[396,41],[447,96],[481,133],[520,176],[532,188]],"archetype":"triple","seats":3,"detachable":false,"rise_m":419,"minutes":9.4,"estimated":true,"terminal":"plain"},
+{"id":"242375786","name":"Bobcat Triple","path":[[-481,-541],[-445,-464],[-429,-429],[-404,-375],[-367,-295],[-356,-272],[-311,-174],[-291,-131],[-265,-75],[-243,-28],[-224,13],[-201,63],[-159,153],[-149,174],[-144,184]],"archetype":"triple","seats":3,"detachable":false,"rise_m":230,"minutes":6,"estimated":true,"terminal":"plain"},
+{"id":"242375787","name":"Snowcat Triple","path":[[-540,-610],[-546,-589],[-565,-524],[-587,-451],[-603,-394],[-611,-367],[-644,-255],[-658,-207]],"archetype":"triple","seats":3,"detachable":false,"rise_m":71,"minutes":3.1,"estimated":true,"terminal":"plain"}
+]
+}

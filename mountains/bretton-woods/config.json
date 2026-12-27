@@ -1,0 +1,252 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "bretton-woods",
+  "name": "Bretton Woods",
+  "slug": "bretton-woods",
+  "region": "Ice Coast",
+  "state": "New Hampshire",
+  "country": "US",
+  "website": "https://www.brettonwoods.com/",
+  "center": [44.251, -71.468],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [-71.48267, 44.24145, -71.45295, 44.26041],
+  "elevation": {
+    "summit_m": 912,
+    "base_m": 485
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "lifts": {
+    "207260256": {
+      "name": "West Mountain Express High Speed Quad",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": true,
+      "terminal": "wedge"
+    },
+    "207260257": {
+      "name": "Bethlehem Express Quad II",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": true,
+      "terminal": "wedge"
+    },
+    "207260259": {
+      "name": "Zephyr High Speed Quad",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": true,
+      "terminal": "wedge"
+    },
+    "207260260": {
+      "name": "Rosebrook Summit Express Quad",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": true,
+      "terminal": "wedge"
+    },
+    "207260261": {
+      "name": "Learning Center Quad",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "242290455": {
+      "name": "Wonder Carpet",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "242290456": {
+      "name": "Red Carpet",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "259603475": {
+      "name": "Telegraph T-bar",
+      "archetype": "surface",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain",
+      "surface": "t-bar"
+    },
+    "766575397": {
+      "name": "Bretton Woods Skyway Gondola",
+      "archetype": "gondola",
+      "seats": 8,
+      "detachable": true,
+      "terminal": "flat"
+    }
+  },
+  "trails": {
+    "1005382841": {
+      "difficulty": null
+    }
+  },
+  "corridors": {
+    "1851100": "Flat Iron XC Ski Trail"
+  },
+  "routes": {
+    "137273595": {
+      "name": "Flat Iron XC Ski Trail",
+      "kind": "tour"
+    },
+    "137273596": {
+      "name": "Flat Iron XC Ski Trail",
+      "kind": "tour"
+    },
+    "137342542": {
+      "name": "Spruce Goose XC Ski Trail",
+      "kind": "tour"
+    },
+    "137342545": {
+      "name": "Spruce Goose XC Ski Trail",
+      "kind": "tour"
+    },
+    "137342547": {
+      "name": "Spruce Goose XC Ski Trail",
+      "kind": "tour"
+    },
+    "365016921": {
+      "name": "Zealand Road",
+      "kind": "tour"
+    },
+    "1005359982": {
+      "name": "Mount Stickney High Country Loop",
+      "kind": "tour"
+    },
+    "1112173229": {
+      "name": "Zealand Trail",
+      "kind": "tour"
+    }
+  },
+  "lodges": {
+    "951691948": {
+      "name": "Bretton Woods Base Lodge",
+      "description": "Near the lower terminals of the Skyway Gondola and Bethlehem Express.",
+      "dining": "Check current hours and services locally.",
+      "services": "Ski Area Road",
+      "url": "https://www.brettonwoods.com/"
+    },
+    "1005382840": {
+      "name": "Mount Stickney Warming Hut",
+      "description": "A mapped shelter near the Telegraph T-bar.",
+      "dining": "Check current hours and services locally.",
+      "services": "Mount Stickney",
+      "url": "https://www.brettonwoods.com/"
+    },
+    "1005388560": {
+      "name": "Rosebrook Lodge",
+      "description": "Beside the upper terminal of the Skyway Gondola, below Mount Rosebrook.",
+      "dining": "Check current hours and services locally.",
+      "services": "Upper mountain",
+      "url": "https://www.brettonwoods.com/"
+    }
+  },
+  "roads": [
+    "State Route 115",
+    "Crawford Ridge Road",
+    "Dartmouth College Road",
+    "Crawford Notch Road",
+    "Forest Lane",
+    "Base Station Road",
+    "US Route 3 South",
+    "US Route 3 North",
+    "US 302"
+  ],
+  "areas": [
+    {
+      "name": "Base Lodge",
+      "coordinates": [44.25982, -71.460062]
+    },
+    {
+      "name": "Rosebrook Lodge",
+      "coordinates": [44.245069, -71.470542]
+    },
+    {
+      "name": "Stickney Hut",
+      "coordinates": [44.243998, -71.455241]
+    },
+    {
+      "name": "Mt Oscar",
+      "coordinates": [44.25064, -71.48166]
+    },
+    {
+      "name": "Mt Stickney",
+      "coordinates": [44.236736, -71.457295]
+    },
+    {
+      "name": "Mt Rosebrook",
+      "coordinates": [44.243188, -71.471205]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Bretton Woods",
+      "target": [160, 15],
+      "elevation_m": 549.3548387096774,
+      "eye": [1390, 1600, -3520],
+      "width_m": 5136,
+      "narrow": {
+        "target": [77, 118],
+        "elevation_m": 668.7096774193549,
+        "eye": [4153, 2596, -3374]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Rosebrook",
+      "target": [-180, 615],
+      "elevation_m": 860.9677419354839,
+      "eye": [710, 362, -970],
+      "width_m": 1569,
+      "icon": "camera"
+    },
+    {
+      "name": "Stickney glades",
+      "target": [880, 440],
+      "elevation_m": 718.3870967741935,
+      "eye": [740, 680, -1450],
+      "width_m": 2205,
+      "icon": "camera"
+    },
+    {
+      "name": "Top-down",
+      "target": [0, 100],
+      "elevation_m": 669.3548387096774,
+      "eye": [0, 3990, 1],
+      "width_m": 4988,
+      "icon": "focus"
+    },
+    {
+      "name": "West Mountain",
+      "target": [-880, -310],
+      "elevation_m": 675.8064516129032,
+      "eye": [980, 690, -1460],
+      "width_m": 2361,
+      "icon": "camera"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [44.243188, -71.471205],
+      "elevation_m": 910
+    },
+    "base": {
+      "coordinates": [44.25982, -71.460062],
+      "elevation_m": 487
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/GYX/28,77/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KHIE/observations?limit=240",
+      "label": "NWS KHIE"
+    }
+  }
+}

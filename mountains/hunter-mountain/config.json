@@ -1,0 +1,220 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "hunter-new-york",
+  "name": "Hunter Mountain",
+  "slug": "hunter-mountain",
+  "region": "Ice Coast",
+  "state": "New York",
+  "country": "US",
+  "website": "https://www.huntermtn.com/",
+  "center": [42.181, -74.225],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [-74.24429, 42.19497, -74.20571, 42.21129],
+  "elevation": {
+    "base_m": 502,
+    "summit_m": 969
+  },
+  "lifts": {
+    "47793897": {
+      "name": "Kaatskill Flyer",
+      "archetype": "six",
+      "seats": 6,
+      "detachable": true
+    },
+    "48386081": {
+      "name": "F Lift",
+      "archetype": "triple",
+      "seats": 3
+    },
+    "217629681": {
+      "name": "Broadway Express",
+      "archetype": "six",
+      "seats": 6,
+      "detachable": true
+    },
+    "256592132": {
+      "name": "H Lift",
+      "archetype": "double",
+      "seats": 2
+    },
+    "256592815": {
+      "name": "20th Century Quad",
+      "archetype": "quad",
+      "seats": 4
+    },
+    "256592816": {
+      "name": "PL Pony Lift",
+      "archetype": "surface",
+      "seats": 1,
+      "surface": "rope"
+    },
+    "256592821": {
+      "name": "Hunter East Carpet",
+      "archetype": "carpet",
+      "seats": 1
+    },
+    "664534982": {
+      "name": "Northern Express",
+      "archetype": "six",
+      "seats": 6,
+      "detachable": true
+    },
+    "909115036": {
+      "name": "Zephyr Express",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": true
+    },
+    "1455922407": {
+      "name": "Otis Quad",
+      "archetype": "quad",
+      "seats": 4
+    }
+  },
+  "trails": {
+    "47793918": {
+      "difficulty": null
+    },
+    "48386087": {
+      "difficulty": null
+    },
+    "48386092": {
+      "difficulty": null
+    },
+    "909115033": {
+      "difficulty": null
+    },
+    "909115034": {
+      "difficulty": null
+    }
+  },
+  "corridors": {
+    "5461814": "Devil's Path",
+    "5463779": "Hunter Mountain Trail",
+    "5463780": "Diamond Notch Trail",
+    "5463781": "Becker Hollow Trail",
+    "5463782": "Spruceton Trail"
+  },
+  "routes": {
+    "364587891": {
+      "name": "Colonel's Chair · Fire Tower Trail",
+      "kind": "hike"
+    },
+    "619877954": {
+      "name": "Hunter Mountain Fire Tower · yellow connector",
+      "kind": "hike"
+    },
+    "1208192601": {
+      "name": "Colonel's Chair · Fire Tower Trail",
+      "kind": "hike"
+    }
+  },
+  "lodges": {
+    "48386107": {
+      "name": "Hunter Base Lodge",
+      "url": "https://www.huntermtn.com/",
+      "description": "Kaatskill Flyer climbs from the west side of the base. Broadway Express serves the lower part of the main face."
+    },
+    "48386108": {
+      "name": "Hunter East Learning Center",
+      "url": "https://www.huntermtn.com/",
+      "description": "The learning area lies just east of the main base, beside the 20th Century Quad and the Hunter East carpet."
+    },
+    "1473232424": {
+      "name": "Hunter Summit Lodge",
+      "url": "https://www.huntermtn.com/",
+      "description": "The lodge sits on Colonel’s Chair near the upper terminals of the Flyer and F Lift. The geographic summit is about 2.5 km farther south."
+    }
+  },
+  "places": {
+    "Hunter Mountain · Fire Tower": {
+      "description": "The geographic summit is close to the fire tower. Turn on Backcountry to see the mapped hiking corridors.",
+      "url": "https://www.huntermtn.com/"
+    }
+  },
+  "roads": [
+    "Deming Road",
+    "Liftside Drive",
+    "Hunter Drive",
+    "Ski Bowl Road",
+    "Hunter North Access Road",
+    "Hunter North Loading Area"
+  ],
+  "areas": [
+    {
+      "name": "Hunter Base Lodge",
+      "coordinates": [42.204614, -74.211201]
+    },
+    {
+      "name": "Hunter Summit Lodge",
+      "coordinates": [42.200734, -74.23006]
+    },
+    {
+      "name": "Hunter East Learning Center",
+      "coordinates": [42.204722, -74.209313]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "All terrain",
+      "icon": "peak",
+      "target": [120, -2430],
+      "elevation_m": 618,
+      "eye": [2200, 1710, -2980],
+      "width_m": 3650,
+      "narrow": {
+        "target": [-165, -2420],
+        "elevation_m": 676,
+        "eye": [5570, 3400, -3860]
+      }
+    },
+    {
+      "name": "Hunter North",
+      "icon": "camera",
+      "target": [-930, -2840],
+      "elevation_m": 660,
+      "eye": [-1010, 880, -1820],
+      "width_m": 1890
+    },
+    {
+      "name": "Hunter West",
+      "icon": "camera",
+      "target": [-1040, -2200],
+      "elevation_m": 737,
+      "eye": [-1430, 720, -140],
+      "width_m": 1620
+    },
+    {
+      "name": "Top-down",
+      "icon": "focus",
+      "target": [0, -2250],
+      "elevation_m": 798,
+      "eye": [0, 4590, 1],
+      "width_m": 3900
+    },
+    {
+      "name": "Hunter East",
+      "icon": "camera",
+      "target": [1210, -2230],
+      "elevation_m": 602,
+      "eye": [1010, 570, -770],
+      "width_m": 1250
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [42.2007398, -74.2300591],
+      "elevation_m": 969
+    },
+    "base": {
+      "coordinates": [42.204537, -74.210845],
+      "elevation_m": 512
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/ALY/59,40/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KMSV/observations?limit=240",
+      "label": "NWS ALY and KMSV"
+    }
+  }
+}

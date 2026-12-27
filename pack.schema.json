@@ -1,0 +1,1609 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openskimaps.com/schema/open-ski-mountain-pack/v1.json",
+  "title": "OpenSkiMountainPack v1",
+  "description": "One mountain as data. Each property is one file in the pack folder: `mountain` is mountain.json, `operations` is operations.sample.json. Validate one file with #/$defs/<name>. Positions called point or path are [x, z] integer meters from projection.origin, x east and z south. Properties called coordinates are [latitude, longitude] in WGS84. Lengths end in _m.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "mountain",
+    "trails",
+    "lifts",
+    "backcountry",
+    "lodges",
+    "streams",
+    "roads",
+    "notes"
+  ],
+  "properties": {
+    "mountain": {
+      "$ref": "#/$defs/mountain"
+    },
+    "trails": {
+      "$ref": "#/$defs/trails"
+    },
+    "lifts": {
+      "$ref": "#/$defs/lifts"
+    },
+    "backcountry": {
+      "$ref": "#/$defs/backcountry"
+    },
+    "lodges": {
+      "$ref": "#/$defs/lodges"
+    },
+    "streams": {
+      "$ref": "#/$defs/streams"
+    },
+    "roads": {
+      "$ref": "#/$defs/roads"
+    },
+    "notes": {
+      "$ref": "#/$defs/notes"
+    },
+    "operations": {
+      "$ref": "#/$defs/operations"
+    },
+    "weather": {
+      "$ref": "#/$defs/weather"
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Stable within the pack. OSM ways use the way ID",
+      "pattern": "^[\\w.:-]+$"
+    },
+    "point": {
+      "type": "array",
+      "description": "[x, z] meters from projection.origin",
+      "items": {
+        "type": "integer"
+      },
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "path": {
+      "type": "array",
+      "description": "At least two points",
+      "items": {
+        "$ref": "#/$defs/point"
+      },
+      "minItems": 2
+    },
+    "coordinates": {
+      "type": "array",
+      "description": "WGS84 [latitude, longitude]",
+      "minItems": 2,
+      "maxItems": 2,
+      "prefixItems": [
+        {
+          "type": "number",
+          "minimum": -90,
+          "maximum": 90
+        },
+        {
+          "type": "number",
+          "minimum": -180,
+          "maximum": 180
+        }
+      ]
+    },
+    "vector": {
+      "type": "array",
+      "description": "[x, up, z] in display meters",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "color": {
+      "type": "string",
+      "minLength": 1,
+      "description": "CSS hex color",
+      "pattern": "^#[0-9a-fA-F]{6}$"
+    },
+    "mountain": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "format",
+        "version",
+        "id",
+        "slug",
+        "name",
+        "region",
+        "state",
+        "country",
+        "center",
+        "bounds",
+        "timezone",
+        "projection",
+        "radius_m",
+        "elevation",
+        "nightSkiing",
+        "terrain",
+        "cameras",
+        "areas",
+        "attribution",
+        "license",
+        "generated"
+      ],
+      "properties": {
+        "format": {
+          "const": "OpenSkiMountainPack"
+        },
+        "version": {
+          "const": 1
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Key for notes saved on a visitor's device. Never change it after launch",
+          "pattern": "^[a-z0-9-]+$"
+        },
+        "slug": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Folder and URL name",
+          "pattern": "^[a-z0-9-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "region": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Group on the regional map, such as Ice Coast"
+        },
+        "state": {
+          "type": "string",
+          "minLength": 1,
+          "description": "State or province"
+        },
+        "country": {
+          "type": "string",
+          "minLength": 1,
+          "description": "ISO 3166-1 alpha-2",
+          "pattern": "^[A-Z]{2}$"
+        },
+        "website": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Official site. The map never requests it",
+          "pattern": "^https?://"
+        },
+        "center": {
+          "$ref": "#/$defs/coordinates"
+        },
+        "bounds": {
+          "type": "array",
+          "description": "Terrain extent as [west, south, east, north]",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 4,
+          "maxItems": 4
+        },
+        "timezone": {
+          "type": "string",
+          "minLength": 1,
+          "description": "IANA name, such as America/New_York"
+        },
+        "projection": {
+          "type": "object",
+          "description": "x = (lon - origin lon) × metersPerDegree[1], z = (origin lat - lat) × metersPerDegree[0]",
+          "additionalProperties": false,
+          "required": [
+            "origin",
+            "metersPerDegree"
+          ],
+          "properties": {
+            "origin": {
+              "$ref": "#/$defs/coordinates"
+            },
+            "metersPerDegree": {
+              "type": "array",
+              "description": "[latitude, longitude]",
+              "items": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "minItems": 2,
+              "maxItems": 2
+            }
+          }
+        },
+        "radius_m": {
+          "type": "integer",
+          "description": "Half the side of the square terrain",
+          "minimum": 1500,
+          "maximum": 12000,
+          "multipleOf": 500
+        },
+        "elevation": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "summit_m",
+            "base_m"
+          ],
+          "properties": {
+            "summit_m": {
+              "type": "number",
+              "description": "Top of the resort. Haze, cloud and snow bands scale with it"
+            },
+            "base_m": {
+              "type": "number",
+              "description": "Lowest lift or trail"
+            }
+          }
+        },
+        "stats": {
+          "type": "object",
+          "description": "Counts and totals for lists and tables",
+          "additionalProperties": {
+            "type": "number"
+          }
+        },
+        "nightSkiing": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "available"
+          ],
+          "properties": {
+            "available": {
+              "type": [
+                "boolean",
+                "null"
+              ],
+              "description": "null means unverified"
+            },
+            "source": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "terrain": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "dem",
+            "far",
+            "canopy",
+            "hazards"
+          ],
+          "properties": {
+            "dem": {
+              "type": "object",
+              "description": "Elevation of the detailed terrain. size must be odd, so a node sits on the origin",
+              "additionalProperties": false,
+              "required": [
+                "file",
+                "size",
+                "type",
+                "spacing_m",
+                "scale"
+              ],
+              "properties": {
+                "file": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "^[\\w.-]+$"
+                },
+                "size": {
+                  "type": "integer",
+                  "description": "Cells along one side. The grid is square, row-major, north-west first",
+                  "minimum": 2,
+                  "maximum": 4097
+                },
+                "type": {
+                  "const": "uint16"
+                },
+                "spacing_m": {
+                  "type": "number",
+                  "description": "Distance between nodes in meters",
+                  "exclusiveMinimum": 0
+                },
+                "scale": {
+                  "type": "number",
+                  "description": "Stored integer × scale = value",
+                  "exclusiveMinimum": 0
+                },
+                "planes": {
+                  "type": "integer",
+                  "description": "Square planes stored back to back",
+                  "minimum": 1
+                }
+              }
+            },
+            "far": {
+              "type": "object",
+              "description": "Elevation of the distant ridges",
+              "additionalProperties": false,
+              "required": [
+                "file",
+                "size",
+                "type",
+                "spacing_m",
+                "scale"
+              ],
+              "properties": {
+                "file": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "^[\\w.-]+$"
+                },
+                "size": {
+                  "type": "integer",
+                  "description": "Cells along one side. The grid is square, row-major, north-west first",
+                  "minimum": 2,
+                  "maximum": 4097
+                },
+                "type": {
+                  "const": "uint16"
+                },
+                "spacing_m": {
+                  "type": "number",
+                  "description": "Distance between nodes in meters",
+                  "exclusiveMinimum": 0
+                },
+                "scale": {
+                  "type": "number",
+                  "description": "Stored integer × scale = value",
+                  "exclusiveMinimum": 0
+                },
+                "planes": {
+                  "type": "integer",
+                  "description": "Square planes stored back to back",
+                  "minimum": 1
+                }
+              }
+            },
+            "canopy": {
+              "type": "object",
+              "description": "Forest: 0 open, 1 patchy, 2 dense",
+              "additionalProperties": false,
+              "required": [
+                "file",
+                "size",
+                "type"
+              ],
+              "properties": {
+                "file": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "^[\\w.-]+$"
+                },
+                "size": {
+                  "type": "integer",
+                  "description": "Cells along one side. The grid is square, row-major, north-west first",
+                  "minimum": 2,
+                  "maximum": 4097
+                },
+                "type": {
+                  "const": "uint8"
+                },
+                "spacing_m": {
+                  "type": "number",
+                  "description": "Distance between nodes in meters",
+                  "exclusiveMinimum": 0
+                },
+                "scale": {
+                  "type": "number",
+                  "description": "Stored integer × scale = value",
+                  "exclusiveMinimum": 0
+                },
+                "planes": {
+                  "type": "integer",
+                  "description": "Square planes stored back to back",
+                  "minimum": 1
+                }
+              }
+            },
+            "hazards": {
+              "type": "object",
+              "description": "Plane 0 holds flags: 1 over 32°, 2 over 38°, 4 rollover, 8 cliff candidate. Plane 1 holds slope in whole degrees",
+              "additionalProperties": false,
+              "required": [
+                "file",
+                "size",
+                "type",
+                "planes",
+                "resolution_m",
+                "cliffs"
+              ],
+              "properties": {
+                "file": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "^[\\w.-]+$"
+                },
+                "size": {
+                  "type": "integer",
+                  "description": "Cells along one side. The grid is square, row-major, north-west first",
+                  "minimum": 2,
+                  "maximum": 4097
+                },
+                "type": {
+                  "const": "uint8"
+                },
+                "spacing_m": {
+                  "type": "number",
+                  "description": "Distance between nodes in meters",
+                  "exclusiveMinimum": 0
+                },
+                "scale": {
+                  "type": "number",
+                  "description": "Stored integer × scale = value",
+                  "exclusiveMinimum": 0
+                },
+                "planes": {
+                  "type": "integer",
+                  "description": "Square planes stored back to back",
+                  "minimum": 1
+                },
+                "resolution_m": {
+                  "type": "number",
+                  "description": "Spacing of the elevation the hazards were measured on"
+                },
+                "cliffs": {
+                  "type": "boolean",
+                  "description": "false when the source was too coarse to find cliffs"
+                },
+                "lidarShare": {
+                  "type": "number",
+                  "description": "Part of the map measured with 1 m lidar. Cliffs are only marked there",
+                  "minimum": 0,
+                  "maximum": 1
+                }
+              }
+            }
+          }
+        },
+        "areas": {
+          "type": "array",
+          "description": "Buttons that jump to a sector",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "name",
+              "point"
+            ],
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "point": {
+                "$ref": "#/$defs/point"
+              }
+            }
+          },
+          "maxItems": 10
+        },
+        "cameras": {
+          "type": "array",
+          "description": "The first view opens the map",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "name",
+              "target",
+              "eye"
+            ],
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "icon": {
+                "enum": [
+                  "peak",
+                  "camera",
+                  "angle",
+                  "focus"
+                ]
+              },
+              "target": {
+                "$ref": "#/$defs/point"
+              },
+              "elevation_m": {
+                "type": "number",
+                "description": "Elevation of the target. Defaults to the ground"
+              },
+              "eye": {
+                "$ref": "#/$defs/vector",
+                "description": "Camera offset from the target as [x, up, z], in display meters where height is exaggerated 1.55×"
+              },
+              "narrow": {
+                "type": "object",
+                "description": "Changes for portrait screens",
+                "additionalProperties": false,
+                "required": [],
+                "properties": {
+                  "target": {
+                    "$ref": "#/$defs/point"
+                  },
+                  "elevation_m": {
+                    "type": "number"
+                  },
+                  "eye": {
+                    "$ref": "#/$defs/vector"
+                  },
+                  "scale": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  }
+                }
+              },
+              "readout": {
+                "$ref": "#/$defs/point",
+                "description": "Where to read elevation and slope"
+              },
+              "layers": {
+                "type": "array",
+                "description": "Layers this view turns on",
+                "items": {
+                  "enum": [
+                    "trails",
+                    "lifts",
+                    "trees",
+                    "steepness",
+                    "places",
+                    "water",
+                    "weather",
+                    "closed",
+                    "backcountry",
+                    "tracks"
+                  ]
+                }
+              },
+              "labels": {
+                "type": "array",
+                "description": "Places and lifts whose labels win when space is tight. Lifts with a label only show in views that list them",
+                "items": {
+                  "$ref": "#/$defs/id"
+                }
+              },
+              "width_m": {
+                "type": "number",
+                "description": "Ground width in the 2D fallback",
+                "exclusiveMinimum": 0
+              }
+            }
+          },
+          "minItems": 1,
+          "maxItems": 8
+        },
+        "weather": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "summit",
+            "base"
+          ],
+          "properties": {
+            "summit": {
+              "$ref": "#/$defs/station"
+            },
+            "base": {
+              "$ref": "#/$defs/station"
+            },
+            "nws": {
+              "type": "object",
+              "description": "United States only",
+              "additionalProperties": false,
+              "required": [
+                "forecast",
+                "observations"
+              ],
+              "properties": {
+                "forecast": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "^https://api\\.weather\\.gov/"
+                },
+                "observations": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "^https://api\\.weather\\.gov/"
+                },
+                "label": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Shown in the credits"
+                }
+              }
+            }
+          }
+        },
+        "attribution": {
+          "type": "array",
+          "description": "Required credits, shown in the info panel",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "text"
+            ],
+            "properties": {
+              "text": {
+                "type": "string",
+                "minLength": 1
+              },
+              "url": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "^https?://"
+              },
+              "license": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "minItems": 1
+        },
+        "license": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "data"
+          ],
+          "properties": {
+            "data": {
+              "type": "string",
+              "minLength": 1
+            },
+            "notice": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "generated": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "at",
+            "by"
+          ],
+          "properties": {
+            "at": {
+              "type": "string",
+              "minLength": 1,
+              "format": "date-time"
+            },
+            "by": {
+              "type": "string",
+              "minLength": 1
+            },
+            "osm": {
+              "type": "string",
+              "minLength": 1,
+              "description": "OpenStreetMap data timestamp"
+            },
+            "elevation": {
+              "type": "array",
+              "description": "Projects or products used",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "warnings": {
+              "type": "array",
+              "description": "Items a person should review",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        "files": {
+          "type": "object",
+          "description": "Names of the optional files that exist, relative to mountain.json",
+          "additionalProperties": false,
+          "required": [],
+          "properties": {
+            "operations": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[\\w.-]+$"
+            },
+            "weather": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[\\w.-]+$"
+            }
+          }
+        },
+        "brand": {
+          "type": "object",
+          "description": "Color for the crest on gondola cabins",
+          "additionalProperties": false,
+          "required": [],
+          "properties": {
+            "accent": {
+              "$ref": "#/$defs/color"
+            }
+          }
+        }
+      }
+    },
+    "station": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "coordinates",
+        "elevation_m"
+      ],
+      "properties": {
+        "coordinates": {
+          "$ref": "#/$defs/coordinates"
+        },
+        "elevation_m": {
+          "type": "number"
+        }
+      }
+    },
+    "trails": {
+      "type": "object",
+      "description": "Runs inside the resort",
+      "additionalProperties": false,
+      "required": [
+        "license",
+        "features"
+      ],
+      "properties": {
+        "license": {
+          "type": "string",
+          "minLength": 1,
+          "description": "SPDX ID of this layer. OpenStreetMap-derived layers are ODbL-1.0"
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "features": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "name",
+              "difficulty",
+              "path"
+            ],
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/id"
+              },
+              "name": {
+                "type": "string",
+                "description": "Empty when unnamed"
+              },
+              "difficulty": {
+                "enum": [
+                  "novice",
+                  "easy",
+                  "intermediate",
+                  "advanced",
+                  "expert",
+                  null
+                ],
+                "description": "The OSM grade, unmerged. null means unrated"
+              },
+              "path": {
+                "$ref": "#/$defs/path"
+              },
+              "glade": {
+                "type": "boolean",
+                "description": "Trees are thinned around it"
+              },
+              "lit": {
+                "type": "boolean",
+                "description": "Lit for night skiing"
+              },
+              "length_m": {
+                "type": "integer"
+              },
+              "drop_m": {
+                "type": "integer"
+              },
+              "maxSlope_deg": {
+                "type": "integer"
+              },
+              "area": {
+                "type": "boolean",
+                "description": "Mapped only as an area, so path is its closed outline. It has no length, drop or pitch"
+              }
+            },
+            "dependentRequired": {
+              "length_m": [
+                "drop_m",
+                "maxSlope_deg"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "lifts": {
+      "type": "object",
+      "description": "Lifts",
+      "additionalProperties": false,
+      "required": [
+        "license",
+        "features"
+      ],
+      "properties": {
+        "license": {
+          "type": "string",
+          "minLength": 1,
+          "description": "SPDX ID of this layer. OpenStreetMap-derived layers are ODbL-1.0"
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "features": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "name",
+              "archetype",
+              "seats",
+              "path"
+            ],
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/id"
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "archetype": {
+                "enum": [
+                  "tram",
+                  "gondola",
+                  "chondola",
+                  "bubble-8",
+                  "bubble-6",
+                  "bubble-4",
+                  "eight",
+                  "six",
+                  "quad",
+                  "triple",
+                  "double",
+                  "single",
+                  "surface",
+                  "carpet"
+                ],
+                "description": "Selects the 3D model. A chondola mixes cabins and chairs, and its seats are the chairs' seats"
+              },
+              "seats": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "path": {
+                "$ref": "#/$defs/path",
+                "description": "Boarding end first"
+              },
+              "detachable": {
+                "type": "boolean",
+                "description": "High speed"
+              },
+              "rise_m": {
+                "type": "integer"
+              },
+              "minutes": {
+                "type": "number"
+              },
+              "estimated": {
+                "type": "boolean",
+                "description": "Ride time is calculated"
+              },
+              "label": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Short label such as Stage 1, shown in views that list this lift"
+              },
+              "sign": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Lettering on the terminals. Defaults to the lift name"
+              },
+              "terminal": {
+                "enum": [
+                  "flat",
+                  "dome",
+                  "wedge",
+                  "plain"
+                ],
+                "description": "Station roof. Singles use vintage stations"
+              },
+              "color": {
+                "$ref": "#/$defs/color",
+                "description": "Bubble, cabin or seat accent"
+              },
+              "queue": {
+                "enum": [
+                  "left",
+                  "right"
+                ],
+                "description": "Side of the line where skiers wait, looking uphill"
+              },
+              "surface": {
+                "enum": [
+                  "platter",
+                  "t-bar",
+                  "rope"
+                ],
+                "description": "Carrier of a surface lift. Defaults to platter"
+              },
+              "midUnload": {
+                "type": "integer",
+                "description": "Path index of a mid-station where riders can get off",
+                "minimum": 1
+              },
+              "skipTowers": {
+                "type": "array",
+                "description": "Path indexes without a tower",
+                "items": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "transfer": {
+                "type": "boolean",
+                "description": "Riders board at both ends"
+              },
+              "clearance_m": {
+                "type": "number",
+                "description": "Cable height at the base when a roof is in the way"
+              },
+              "retired": {
+                "type": "boolean",
+                "description": "Out of service for good and shown as history. It moves, but is never open"
+              }
+            },
+            "dependentRequired": {
+              "minutes": [
+                "rise_m"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "backcountry": {
+      "type": "object",
+      "description": "Off-map routes and tracks. Never resort terrain",
+      "additionalProperties": false,
+      "required": [
+        "license",
+        "features"
+      ],
+      "properties": {
+        "license": {
+          "type": "string",
+          "minLength": 1,
+          "description": "SPDX ID of this layer. OpenStreetMap-derived layers are ODbL-1.0"
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "features": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "name",
+              "kind"
+            ],
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/id"
+              },
+              "name": {
+                "type": "string"
+              },
+              "kind": {
+                "enum": [
+                  "tour",
+                  "hike",
+                  "cut",
+                  "track"
+                ],
+                "description": "tour and hike follow mapped corridors, cut is an unmaintained run, track is a logging road or forest track"
+              },
+              "path": {
+                "$ref": "#/$defs/path"
+              },
+              "point": {
+                "$ref": "#/$defs/point"
+              },
+              "access": {
+                "type": "string",
+                "minLength": 1,
+                "description": "OSM access tag"
+              },
+              "accessLabel": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Short warning shown under the marker"
+              },
+              "featured": {
+                "type": "boolean",
+                "description": "Always show a marker"
+              },
+              "approximate": {
+                "type": "boolean",
+                "description": "Position is estimated"
+              },
+              "area": {
+                "type": "boolean",
+                "description": "path is the closed outline of an area and shows no descent"
+              },
+              "maxSlope_deg": {
+                "type": "integer",
+                "description": "Steepest ground along the path. Unverified",
+                "minimum": 0,
+                "maximum": 90
+              },
+              "nearCliff": {
+                "type": "boolean",
+                "description": "The path passes a lidar cliff candidate. Unverified"
+              }
+            },
+            "oneOf": [
+              {
+                "required": [
+                  "path"
+                ]
+              },
+              {
+                "required": [
+                  "point"
+                ]
+              }
+            ]
+          }
+        }
+      }
+    },
+    "lodges": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "license",
+        "lodges",
+        "places",
+        "buildings"
+      ],
+      "properties": {
+        "license": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "lodges": {
+          "type": "array",
+          "description": "Buildings that open a panel",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "name",
+              "point"
+            ],
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/id"
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "title": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Longer name for the panel"
+              },
+              "point": {
+                "$ref": "#/$defs/point"
+              },
+              "url": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Official page",
+                "pattern": "^https?://"
+              },
+              "description": {
+                "type": "string",
+                "minLength": 1
+              },
+              "dining": {
+                "type": "string",
+                "minLength": 1
+              },
+              "drinks": {
+                "type": "string",
+                "minLength": 1
+              },
+              "services": {
+                "type": "string",
+                "minLength": 1
+              },
+              "amenities": {
+                "type": "array",
+                "description": "OSM amenity values",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "busyness": {
+                "type": "object",
+                "description": "Estimated curve, never a live reading",
+                "additionalProperties": false,
+                "required": [
+                  "from",
+                  "typical"
+                ],
+                "properties": {
+                  "from": {
+                    "type": "integer",
+                    "description": "First hour, local time",
+                    "minimum": 0,
+                    "maximum": 23
+                  },
+                  "typical": {
+                    "type": "array",
+                    "description": "One value per hour",
+                    "items": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    },
+                    "minItems": 2,
+                    "maxItems": 16
+                  }
+                }
+              },
+              "view": {
+                "$ref": "#/$defs/vector"
+              }
+            }
+          }
+        },
+        "places": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "name",
+              "kind",
+              "point"
+            ],
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/id"
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "kind": {
+                "enum": [
+                  "peak",
+                  "food",
+                  "village",
+                  "station",
+                  "patrol",
+                  "viewpoint"
+                ]
+              },
+              "point": {
+                "$ref": "#/$defs/point"
+              },
+              "description": {
+                "type": "string",
+                "minLength": 1
+              },
+              "url": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "^https?://"
+              },
+              "lodge": {
+                "$ref": "#/$defs/id",
+                "description": "Attach a patrol marker to this lodge"
+              }
+            }
+          }
+        },
+        "buildings": {
+          "type": "array",
+          "description": "Footprints",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "path"
+            ],
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "path": {
+                "$ref": "#/$defs/path"
+              },
+              "height_m": {
+                "type": "number"
+              }
+            }
+          }
+        }
+      }
+    },
+    "streams": {
+      "type": "object",
+      "description": "Water",
+      "additionalProperties": false,
+      "required": [
+        "license",
+        "features"
+      ],
+      "properties": {
+        "license": {
+          "type": "string",
+          "minLength": 1,
+          "description": "SPDX ID of this layer. OpenStreetMap-derived layers are ODbL-1.0"
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "features": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "path"
+            ],
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "path": {
+                "$ref": "#/$defs/path"
+              },
+              "lake": {
+                "type": "boolean",
+                "description": "Closed outline"
+              }
+            }
+          }
+        }
+      }
+    },
+    "roads": {
+      "type": "object",
+      "description": "Access roads, lit at night",
+      "additionalProperties": false,
+      "required": [
+        "license",
+        "features"
+      ],
+      "properties": {
+        "license": {
+          "type": "string",
+          "minLength": 1,
+          "description": "SPDX ID of this layer. OpenStreetMap-derived layers are ODbL-1.0"
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "features": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "path"
+            ],
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "path": {
+                "$ref": "#/$defs/path"
+              }
+            }
+          }
+        }
+      }
+    },
+    "notes": {
+      "type": "array",
+      "description": "Community notes. Plain text only",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "targetType",
+          "category",
+          "title",
+          "body",
+          "author",
+          "createdAt"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Unique within the mountain"
+          },
+          "targetType": {
+            "enum": [
+              "trail",
+              "offmap",
+              "lift",
+              "lodge",
+              "pin"
+            ]
+          },
+          "targetId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "coordinates": {
+            "$ref": "#/$defs/coordinates"
+          },
+          "category": {
+            "enum": [
+              "closure",
+              "access",
+              "hazard",
+              "backcountry",
+              "tip"
+            ]
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S",
+            "maxLength": 90
+          },
+          "body": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S",
+            "maxLength": 900
+          },
+          "author": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S",
+            "maxLength": 50
+          },
+          "createdAt": {
+            "type": "string",
+            "minLength": 1,
+            "format": "date-time"
+          }
+        },
+        "if": {
+          "properties": {
+            "targetType": {
+              "const": "pin"
+            }
+          }
+        },
+        "then": {
+          "required": [
+            "coordinates"
+          ],
+          "not": {
+            "required": [
+              "targetId"
+            ]
+          }
+        },
+        "else": {
+          "required": [
+            "targetId"
+          ],
+          "not": {
+            "required": [
+              "coordinates"
+            ]
+          }
+        }
+      }
+    },
+    "day": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "lifts",
+        "closedTrails"
+      ],
+      "properties": {
+        "lifts": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "open"
+            ],
+            "properties": {
+              "open": {
+                "type": "boolean"
+              },
+              "wait_min": {
+                "type": "number",
+                "minimum": 0
+              }
+            }
+          }
+        },
+        "closedTrails": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        }
+      }
+    },
+    "operations": {
+      "type": "object",
+      "description": "Open, closed and wait times. Features that are not listed count as open. Never mix sample and real values in one file",
+      "additionalProperties": false,
+      "required": [
+        "illustrative",
+        "source",
+        "today"
+      ],
+      "properties": {
+        "illustrative": {
+          "type": "boolean",
+          "description": "true labels every status as a sample"
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "updatedAt": {
+          "type": "string",
+          "minLength": 1,
+          "format": "date-time"
+        },
+        "today": {
+          "$ref": "#/$defs/day"
+        },
+        "previous": {
+          "$ref": "#/$defs/day"
+        }
+      }
+    },
+    "reading": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "temp",
+        "wind",
+        "snow",
+        "low",
+        "high"
+      ],
+      "properties": {
+        "temp": {
+          "type": "number"
+        },
+        "wind": {
+          "type": "number"
+        },
+        "snow": {
+          "type": "number"
+        },
+        "low": {
+          "type": "number"
+        },
+        "high": {
+          "type": "number"
+        }
+      }
+    },
+    "report": {
+      "type": "object",
+      "required": [
+        "time",
+        "summit",
+        "base",
+        "cloud",
+        "snowing",
+        "wet",
+        "fog"
+      ],
+      "properties": {
+        "time": {
+          "type": "string",
+          "minLength": 1,
+          "format": "date-time"
+        },
+        "summit": {
+          "$ref": "#/$defs/reading"
+        },
+        "base": {
+          "$ref": "#/$defs/reading"
+        },
+        "cloud": {
+          "type": "number"
+        },
+        "snowing": {
+          "type": "boolean"
+        },
+        "wet": {
+          "type": "boolean"
+        },
+        "fog": {
+          "type": "boolean"
+        }
+      }
+    },
+    "weather": {
+      "type": "object",
+      "description": "Snapshot in °F, mph and inches",
+      "required": [
+        "today",
+        "previous"
+      ],
+      "properties": {
+        "today": {
+          "$ref": "#/$defs/report"
+        },
+        "previous": {
+          "$ref": "#/$defs/report"
+        },
+        "history": {
+          "type": "array"
+        },
+        "fields": {
+          "type": "array"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,1338 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "stowe",
+  "name": "Stowe Mountain Resort",
+  "slug": "stowe",
+  "region": "Ice Coast",
+  "state": "Vermont",
+  "country": "US",
+  "website": "https://www.stowe.com",
+  "center": [44.53, -72.795],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [-72.81491, 44.50462, -72.7649, 44.55194],
+  "elevation": {
+    "summit_m": 1117,
+    "base_m": 357
+  },
+  "lifts": {
+    "19699124": {
+      "name": "Sensation Quad",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": true,
+      "terminal": "wedge"
+    },
+    "19699989": {
+      "name": "Mansfield Gondola",
+      "archetype": "gondola",
+      "seats": 8,
+      "detachable": true,
+      "terminal": "flat"
+    },
+    "19699990": {
+      "name": "FourRunner Quad",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": true,
+      "terminal": "wedge"
+    },
+    "19699996": {
+      "name": "Toll House Double",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "46350308": {
+      "name": "Sunrise Six",
+      "archetype": "six",
+      "seats": 6,
+      "detachable": true,
+      "terminal": "wedge"
+    },
+    "46350437": {
+      "name": "Lookout Double",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "46351339": {
+      "name": "Over Easy Transfer Gondola",
+      "archetype": "gondola",
+      "seats": 6,
+      "detachable": true,
+      "terminal": "wedge",
+      "transfer": true
+    },
+    "46351474": {
+      "name": "Sunny Spruce Quad",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": true,
+      "terminal": "wedge"
+    },
+    "46351503": {
+      "name": "Meadows Quad",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "203822050": {
+      "name": "Adventure Triple",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "203822055": {
+      "name": "Meadows Carpet",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "1113491014": {
+      "name": "Adventure Carpet",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "corridors": {
+    "391736": "Long Trail",
+    "6619363": "The Bruce Trail",
+    "6619384": "The Teardrop Trail",
+    "7129170": "Sterling Pond Trail",
+    "7137330": "Catamount Trail"
+  },
+  "routes": {
+    "19701311": {
+      "name": "Ranch Brook Road",
+      "kind": "tour"
+    },
+    "37861256": {
+      "name": "Forest Road",
+      "kind": "tour"
+    },
+    "37861414": {
+      "name": "Long Trail",
+      "kind": "hike"
+    },
+    "37861434": {
+      "name": "Nebraska Notch Trail",
+      "kind": "tour"
+    },
+    "48464644": {
+      "name": "Long Trail",
+      "kind": "hike"
+    },
+    "48682938": {
+      "name": "Long Trail",
+      "kind": "hike"
+    },
+    "48775843": {
+      "name": "Smugglers’ Notch Road · VT 108",
+      "kind": "tour"
+    },
+    "48775860": {
+      "name": "Smugglers’ Notch Road · VT 108",
+      "kind": "tour"
+    },
+    "49947461": {
+      "name": "Eddy's Path",
+      "kind": "tour"
+    },
+    "49947516": {
+      "name": "Overland Trail",
+      "kind": "tour"
+    },
+    "49948875": {
+      "name": "Overland XC Trail",
+      "kind": "tour"
+    },
+    "49949339": {
+      "name": "Underhill Trail",
+      "kind": "tour"
+    },
+    "49953806": {
+      "name": "Forest Road",
+      "kind": "tour"
+    },
+    "51262713": {
+      "name": "The Teardrop Trail",
+      "kind": "tour"
+    },
+    "51262816": {
+      "name": "The Teardrop Trail",
+      "kind": "tour"
+    },
+    "51824296": {
+      "name": "Snuffy's",
+      "kind": "tour"
+    },
+    "51825067": {
+      "name": "Long Trail",
+      "kind": "hike"
+    },
+    "98572353": {
+      "name": "The Bruce Trail",
+      "kind": "tour"
+    },
+    "114452717": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "114452723": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "152429912": {
+      "name": "Long Trail",
+      "kind": "hike"
+    },
+    "152429914": {
+      "name": "Long Trail",
+      "kind": "hike"
+    },
+    "185980437": {
+      "name": "Sterling Pond Trail",
+      "kind": "hike"
+    },
+    "205074987": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "205076500": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "205078279": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "206174844": {
+      "name": "Steeple Ski Trail",
+      "kind": "tour"
+    },
+    "326311729": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "326311817": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "400287058": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "458067597": {
+      "name": "Marston Trail",
+      "kind": "tour"
+    },
+    "458072757": {
+      "name": "Long Trail",
+      "kind": "hike"
+    },
+    "458074743": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "458074747": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "458074762": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "458234017": {
+      "name": "Long Trail",
+      "kind": "hike"
+    },
+    "458237838": {
+      "name": "Long Trail",
+      "kind": "hike"
+    },
+    "484291682": {
+      "name": "The Bruce Trail",
+      "kind": "tour"
+    },
+    "484297467": {
+      "name": "The Teardrop Trail",
+      "kind": "tour"
+    },
+    "484418748": {
+      "name": "Long Trail",
+      "kind": "hike"
+    },
+    "484418753": {
+      "name": "Long Trail",
+      "kind": "hike"
+    },
+    "504290227": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "505309199": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "513713455": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "513713456": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "514275698": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "514277849": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "515921890": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "515921894": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "539443480": {
+      "name": "Long Trail",
+      "kind": "hike"
+    },
+    "539443498": {
+      "name": "Long Trail",
+      "kind": "hike"
+    },
+    "539474294": {
+      "name": "Upper Gorge Loop",
+      "kind": "tour"
+    },
+    "539474295": {
+      "name": "Papa's Trail",
+      "kind": "tour"
+    },
+    "539474297": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "539474298": {
+      "name": "Upper Gorge Loop",
+      "kind": "tour"
+    },
+    "539474299": {
+      "name": "Papa's Trail",
+      "kind": "tour"
+    },
+    "539480681": {
+      "name": "Ruschp Sterling Ridge Trail",
+      "kind": "tour"
+    },
+    "539480693": {
+      "name": "Marston Trail",
+      "kind": "tour"
+    },
+    "539480697": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "595159718": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "610198487": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "610198488": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "629577066": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "629577067": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "629587624": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "684180722": {
+      "name": "Old Camp",
+      "kind": "tour"
+    },
+    "684180723": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "684180725": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "684180726": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "684180727": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "684180729": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "684180736": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "684180740": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "684180742": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "684187771": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "684187772": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "684187773": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "684187775": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "684187776": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "684187777": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "684187778": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "684187781": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "684187782": {
+      "name": "Dewey Trail",
+      "kind": "tour"
+    },
+    "684187783": {
+      "name": "Dewey Trail",
+      "kind": "tour"
+    },
+    "684187785": {
+      "name": "Underhill Trail",
+      "kind": "tour"
+    },
+    "684187786": {
+      "name": "Steeple Alternate",
+      "kind": "tour"
+    },
+    "684187788": {
+      "name": "Dewey Trail",
+      "kind": "tour"
+    },
+    "684187789": {
+      "name": "Steeple Alternate",
+      "kind": "tour"
+    },
+    "684187790": {
+      "name": "Steeple Alternate",
+      "kind": "tour"
+    },
+    "684187791": {
+      "name": "Burt Trail",
+      "kind": "tour"
+    },
+    "684187794": {
+      "name": "Burt Trail",
+      "kind": "tour"
+    },
+    "697182015": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "697182016": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "697182017": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "697182018": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "697182022": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "697182024": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "697182025": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "698068225": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "852566418": {
+      "name": "Dewey Superhighway",
+      "kind": "tour"
+    },
+    "852712864": {
+      "name": "Long Trail",
+      "kind": "hike"
+    },
+    "852712865": {
+      "name": "Long Trail",
+      "kind": "hike"
+    },
+    "905258838": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "905272432": {
+      "name": "Long Trail",
+      "kind": "hike"
+    },
+    "905272433": {
+      "name": "Long Trail",
+      "kind": "hike"
+    },
+    "905272434": {
+      "name": "Long Trail",
+      "kind": "hike"
+    },
+    "905272436": {
+      "name": "Long Trail",
+      "kind": "hike"
+    },
+    "949545521": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "969321421": {
+      "name": "Snuffy's",
+      "kind": "tour"
+    },
+    "1104473231": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "1122855843": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "1122855844": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "1125849248": {
+      "name": "Nebraska Notch Trail",
+      "kind": "tour"
+    },
+    "1125849249": {
+      "name": "Nebraska Notch Trail",
+      "kind": "tour"
+    },
+    "1267164164": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "1306452760": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "1306452765": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "1314067212": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "1314067213": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "1314067215": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "1314067216": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "1314067225": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "1314067232": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "1314067233": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "1314067236": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "1314067237": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "1314067238": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "1314067239": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "1314067241": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "1314067242": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "1314067243": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "1314067244": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "1314067245": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "1314067247": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "1314067248": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "1314067250": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "1314067253": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "1314067254": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "1314067255": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "1314067262": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "1314067266": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "1314067267": {
+      "name": "Maple Run",
+      "kind": "tour"
+    },
+    "1314067268": {
+      "name": "Maple Run",
+      "kind": "tour"
+    },
+    "1323026519": {
+      "name": "Smugglers’ Notch Road · VT 108",
+      "kind": "tour"
+    },
+    "1323026520": {
+      "name": "Smugglers’ Notch Road · VT 108",
+      "kind": "tour"
+    },
+    "1362951766": {
+      "name": "Long Trail",
+      "kind": "tour"
+    },
+    "1444325615": {
+      "name": "The Bruce Trail",
+      "kind": "tour"
+    },
+    "1444325616": {
+      "name": "The Bruce Trail",
+      "kind": "tour"
+    },
+    "1547454964": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "1547454965": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "1547454971": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "1593101767": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "1593101771": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "1593101772": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "1593101773": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "1593101774": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "1593101775": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "1593101777": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "1593101778": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "1593406931": {
+      "name": "Papa's Trail",
+      "kind": "tour"
+    },
+    "1593406932": {
+      "name": "Papa's Trail",
+      "kind": "tour"
+    },
+    "1593406933": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "1593406934": {
+      "name": "Upper Gorge Loop",
+      "kind": "tour"
+    },
+    "1593406935": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "1593406936": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "1593406937": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "1593406938": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "1593406939": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "1593406940": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "1593406941": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "1593406942": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "1593406943": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "1593406944": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "1593406945": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "1593406946": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "1593406952": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "1593406953": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "1593406954": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "1593406955": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "1593406967": {
+      "name": "Long Trail",
+      "kind": "hike"
+    },
+    "1594323985": {
+      "name": "Long Trail",
+      "kind": "hike"
+    },
+    "1594323987": {
+      "name": "Long Trail",
+      "kind": "hike"
+    },
+    "1594323992": {
+      "name": "Long Trail",
+      "kind": "hike"
+    },
+    "1594323993": {
+      "name": "Smugglers’ Notch Road · VT 108",
+      "kind": "tour"
+    },
+    "1594323994": {
+      "name": "Long Trail",
+      "kind": "hike"
+    },
+    "1594323995": {
+      "name": "Long Trail",
+      "kind": "hike"
+    },
+    "1594323996": {
+      "name": "Long Trail",
+      "kind": "hike"
+    },
+    "1594323997": {
+      "name": "Long Trail",
+      "kind": "hike"
+    },
+    "1594323999": {
+      "name": "Long Trail",
+      "kind": "hike"
+    },
+    "1594324000": {
+      "name": "Long Trail",
+      "kind": "hike"
+    },
+    "1594324002": {
+      "name": "Long Trail",
+      "kind": "hike"
+    },
+    "1594324005": {
+      "name": "Long Trail",
+      "kind": "hike"
+    },
+    "1594324007": {
+      "name": "Long Trail",
+      "kind": "hike"
+    },
+    "1594324011": {
+      "name": "Long Trail",
+      "kind": "hike"
+    },
+    "1594324012": {
+      "name": "Long Trail",
+      "kind": "hike"
+    },
+    "1594324023": {
+      "name": "Steeple Ski Trail",
+      "kind": "tour"
+    },
+    "1594324024": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "1594324025": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "1594324026": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "1594342957": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "1594404065": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "1596712400": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "1596712401": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "1596712404": {
+      "name": "The Bruce Trail",
+      "kind": "tour"
+    },
+    "1596736429": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "1596736431": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "1596736432": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "1596736433": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "1596736434": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "1596736435": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "1596736436": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "1596736437": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "1596736438": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "1596736439": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "1596736440": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "1596736441": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "1596736442": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "1596736443": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "1596736444": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "1596736445": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "1596736446": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "1596736447": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "1596736448": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "1597041663": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "1597041665": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "1597041666": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "1597041667": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "1597041668": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "1597041669": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "1597041670": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "1597041671": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "1597041672": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "1597041674": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "1597041675": {
+      "name": "Long Trail",
+      "kind": "hike"
+    },
+    "1597041676": {
+      "name": "Dewey Superhighway",
+      "kind": "tour"
+    },
+    "1597041677": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "1597041678": {
+      "name": "Dewey Superhighway",
+      "kind": "tour"
+    },
+    "1597041679": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "1597041680": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "1597041681": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "1597041682": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "1597041683": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "1597041684": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "1597041685": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "1597041686": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "1597041687": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "1597041688": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "1597041689": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "1597041690": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "1597041691": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "1597041692": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "1597041693": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "1597041694": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "1597041695": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "1597041696": {
+      "name": "Overland XC Trail",
+      "kind": "tour"
+    },
+    "1597041697": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "1597041698": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "1597041699": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "1597041700": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "1597041701": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "1597041702": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "1597041703": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "1597041704": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "1597041705": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "1597041706": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "1597041707": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "1597041708": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "1597041709": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "1597041710": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "1597041711": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "1597041713": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "1597317283": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "1597317284": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "1597317285": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "1597317286": {
+      "name": "Ski tour",
+      "kind": "tour"
+    }
+  },
+  "lodges": {
+    "46372052": {
+      "name": "Mansfield Base Lodge",
+      "description": "At the foot of the Front Four, between FourRunner and Lookout.",
+      "dining": "Check dining hours at the lodge.",
+      "services": "360 Mansfield Base",
+      "url": "https://www.stowe.com"
+    },
+    "48465635": {
+      "name": "Cliff House",
+      "description": "Mountainside restaurant at the upper gondola terminal, beneath the Mansfield ridge.",
+      "dining": "Check current reservations and service.",
+      "services": "170 Mansfield Base",
+      "url": "https://www.stowe.com"
+    },
+    "49961399": {
+      "name": "Midway Base Lodge",
+      "description": "West of the lower Mansfield Gondola terminal.",
+      "dining": "Check seasonal service before visiting.",
+      "services": "116 Mansfield Base",
+      "url": "https://www.stowe.com"
+    },
+    "232910527": {
+      "name": "Spruce Camp Base Lodge",
+      "description": "At the Spruce Peak end of the Over Easy Transfer Gondola.",
+      "dining": "Check dining hours at the lodge.",
+      "services": "Near Sunny Spruce and Meadows",
+      "url": "https://www.stowe.com"
+    }
+  },
+  "roads": [
+    "Mountain Road",
+    "Spruce Peak Road",
+    "Hourglass Drive",
+    "Mansfield Base"
+  ],
+  "areas": [
+    {
+      "name": "Mansfield Base",
+      "coordinates": [44.529073, -72.784407]
+    },
+    {
+      "name": "Midway",
+      "coordinates": [44.531629, -72.790383]
+    },
+    {
+      "name": "Cliff House",
+      "coordinates": [44.537676, -72.814273]
+    },
+    {
+      "name": "Spruce Camp",
+      "coordinates": [44.530954, -72.781187]
+    },
+    {
+      "name": "Spruce Peak",
+      "coordinates": [44.551742, -72.782847]
+    },
+    {
+      "name": "Mt Mansfield",
+      "coordinates": [44.543949, -72.814311]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Mansfield & Spruce",
+      "target": [420, 360],
+      "elevation_m": 688.7096774193549,
+      "eye": [4730, 2400, 5690],
+      "width_m": 9723,
+      "narrow": {
+        "target": [300, 70],
+        "elevation_m": 814.516129032258,
+        "eye": [5590, 2900, 8400]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "The Front Four",
+      "target": [-420, 455],
+      "elevation_m": 879.0322580645161,
+      "eye": [2960, 1240, 535],
+      "width_m": 4067,
+      "icon": "camera"
+    },
+    {
+      "name": "The Chin",
+      "target": [-1430, -1170],
+      "elevation_m": 1108.0645161290322,
+      "eye": [2310, 1160, -740],
+      "width_m": 3361,
+      "icon": "camera"
+    },
+    {
+      "name": "Top-down",
+      "target": [150, -260],
+      "elevation_m": 766.1290322580645,
+      "eye": [0, 7120, 1],
+      "width_m": 8900,
+      "icon": "focus"
+    },
+    {
+      "name": "Spruce Peak",
+      "target": [1170, -1070],
+      "elevation_m": 733.8709677419355,
+      "eye": [-1600, 1170, 3320],
+      "width_m": 4833,
+      "icon": "camera"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [44.543949, -72.814311],
+      "elevation_m": 1338
+    },
+    "base": {
+      "coordinates": [44.529073, -72.784407],
+      "elevation_m": 461
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/BTV/101,62/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KMVL/observations?limit=240",
+      "label": "NWS KMVL"
+    }
+  }
+}

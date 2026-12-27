@@ -1,20 +1,12 @@
 import { defineConfig } from 'vite'
-import { packTerrain } from './tools/pack-terrain.mjs'
+import { packs } from './tools/packs.mjs'
 
 export default defineConfig(({ mode }) => ({
   base: mode === 'artifact' ? './' : '/',
   server: { allowedHosts: process.env.PREVIEW_HOST ? [process.env.PREVIEW_HOST] : [] },
   root: 'web',
-  plugins: [
-    {
-      name: 'terrain',
-      apply: 'build',
-      enforce: 'pre',
-      load(id) {
-        return packTerrain(id, mode === 'artifact' ? process.env.TERRAIN_STORE : undefined)
-      },
-    },
-  ],
+  // An artifact bundle keeps its largest grids in the document store.
+  plugins: [packs(mode === 'artifact' ? { artifact: true, store: process.env.TERRAIN_STORE } : {})],
   envDir: '..',
   build: {
     outDir: '../dist',
@@ -24,8 +16,8 @@ export default defineConfig(({ mode }) => ({
     rolldownOptions: {
       output: {
         chunkFileNames(chunk) {
-          const slug = chunk.facadeModuleId?.match(/\/mountains\/([a-z0-9-]+)\/pack\//)?.[1]
-          return (slug ? 'mountains/' + slug : 'assets') + '/[name]-[hash].js'
+          const slug = chunk.facadeModuleId?.match(/virtual:packs\/([a-z0-9-]+)$/)?.[1]
+          return slug ? `packs/${slug}-[hash].js` : 'assets/[name]-[hash].js'
         },
       },
     },

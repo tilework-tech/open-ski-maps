@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="data:," />
+    <style>
+      body {
+        margin: 0;
+        font: 20px serif;
+      }
+      #host {
+        position: absolute;
+        inset: 0;
+      }
+      /* A page that would break the map if styles leaked in. */
+      button {
+        color: red;
+        font-size: 40px;
+      }
+    </style>
+  </head>
+  <body>
+    <input id="outside" />
+    <div id="host"></div>
+    <script type="module">
+      import { mountSkiMap } from "/engine/index.js";
+      import { resort } from "/test/fixtures/resort.mjs";
+      Object.assign(window, { mountSkiMap, resort });
+    </script>
+  </body>
+</html>

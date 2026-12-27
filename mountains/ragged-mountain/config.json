@@ -1,0 +1,206 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "ragged-mountain",
+  "name": "Ragged Mountain Resort",
+  "slug": "ragged-mountain",
+  "region": "Ice Coast",
+  "state": "New Hampshire",
+  "country": "US",
+  "website": "https://www.raggedmountainresort.com/",
+  "center": [43.47869, -71.84403],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [-71.85568, 43.46991, -71.83405, 43.48567],
+  "elevation": {
+    "summit_m": 673,
+    "base_m": 337
+  },
+  "lifts": {
+    "242372832": {
+      "name": "Summit Six Express",
+      "archetype": "six",
+      "seats": 6,
+      "detachable": true,
+      "terminal": "wedge"
+    },
+    "242372833": {
+      "name": "Spear Mountain Express",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": true,
+      "terminal": "wedge"
+    },
+    "242372834": {
+      "name": "Meadows Carpet",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "242372835": {
+      "name": "Barnyard Triple",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "1472021875": {
+      "name": "Wanna Be Wild Carpet",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "trails": {
+    "1472018582": {
+      "difficulty": null
+    },
+    "1490999970": {
+      "difficulty": null
+    },
+    "1490999974": {
+      "difficulty": null
+    },
+    "1490999975": {
+      "difficulty": null
+    }
+  },
+  "formerWays": [
+    1474212804, 1474212805, 1474212806, 1474212807, 1474212808, 1474212809
+  ],
+  "corridors": {
+    "20354457": "Ragged Mountain ski tour"
+  },
+  "routes": {
+    "255599457": {
+      "name": "Pines",
+      "kind": "tour"
+    },
+    "1490999969": {
+      "name": "SRK Greenway",
+      "kind": "tour"
+    },
+    "1490999970": {
+      "name": "Ragged Mountain ski tour",
+      "kind": "tour"
+    },
+    "1490999972": {
+      "name": "Lower Ridge",
+      "kind": "tour"
+    }
+  },
+  "backcountry": {
+    "1474212804": {
+      "accessLabel": "Abandoned · Access unverified"
+    },
+    "1474212805": {
+      "accessLabel": "Abandoned · Access unverified"
+    },
+    "1474212806": {
+      "accessLabel": "Abandoned · Access unverified"
+    },
+    "1474212807": {
+      "accessLabel": "Abandoned · Access unverified"
+    },
+    "1474212808": {
+      "accessLabel": "Abandoned · Access unverified"
+    },
+    "1474212809": {
+      "accessLabel": "Abandoned · Access unverified"
+    }
+  },
+  "lodges": {
+    "1471991774": {
+      "name": "Meeting House Lodge",
+      "description": "Between Summit Six Express and the Meadows Carpet. Guest Services is just to the east.",
+      "dining": "Confirm hours and services at the lodge.",
+      "services": "Ragged Mountain Road · Danbury",
+      "url": "https://www.raggedmountainresort.com/"
+    }
+  },
+  "places": {
+    "Spear Mountain summit": {
+      "kind": "station",
+      "coordinates": [43.475009, -71.852571]
+    }
+  },
+  "roads": [
+    "U.S. Route 4",
+    "Salisbury Highway",
+    "Deckman's Road",
+    "Ragged Mountain Highway",
+    "Main Street",
+    "Franklin Highway",
+    "Ragged Mountain Road",
+    "Andover Road"
+  ],
+  "areas": [
+    {
+      "name": "Meeting House",
+      "coordinates": [43.484838, -71.842534]
+    },
+    {
+      "name": "Ragged Mountain",
+      "coordinates": [43.472164, -71.845451]
+    },
+    {
+      "name": "Spear Mountain",
+      "coordinates": [43.475009, -71.852571]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Both peaks",
+      "target": [-80, -25],
+      "elevation_m": 417.741935483871,
+      "eye": [650, 1280, -2860],
+      "width_m": 4000,
+      "narrow": {
+        "target": [-60, 30],
+        "elevation_m": 475.80645161290323,
+        "eye": [570, 1430, -4090]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Ragged Mountain",
+      "target": [260, 130],
+      "elevation_m": 488.7096774193549,
+      "eye": [480, 770, -1690],
+      "width_m": 2398,
+      "icon": "camera"
+    },
+    {
+      "name": "Spear Mountain",
+      "target": [-541, -50],
+      "elevation_m": 450,
+      "eye": [-80, 740, -1490],
+      "width_m": 2082,
+      "icon": "camera"
+    },
+    {
+      "name": "Top-down",
+      "target": [-50, 0],
+      "elevation_m": 482.258064516129,
+      "eye": [0, 3100, 1],
+      "width_m": 3875,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [43.472164, -71.845451],
+      "elevation_m": 677
+    },
+    "base": {
+      "coordinates": [43.484838, -71.842534],
+      "elevation_m": 343
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/GYX/21,40/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KLCI/observations?limit=240",
+      "label": "NWS KLCI"
+    }
+  }
+}

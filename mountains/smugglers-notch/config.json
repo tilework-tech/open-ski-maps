@@ -1,0 +1,652 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "smugglers-notch",
+  "name": "Smugglers’ Notch Resort",
+  "slug": "smugglers-notch",
+  "region": "Ice Coast",
+  "state": "Vermont",
+  "country": "US",
+  "website": "https://www.smuggs.com/",
+  "center": [44.575, -72.79],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [-72.78677, 44.55671, -72.75334, 44.58981],
+  "elevation": {
+    "summit_m": 1115,
+    "base_m": 339
+  },
+  "lifts": {
+    "19699972": {
+      "name": "Madonna I",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain",
+      "minutes": 12.7
+    },
+    "19699974": {
+      "name": "Sterling Lift",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain",
+      "minutes": 11
+    },
+    "46349729": {
+      "name": "Madonna II",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "46349737": {
+      "name": "Village Lift",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "46370296": {
+      "name": "Mogul Mouse's Magic Lift",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "46370886": {
+      "name": "Morse Highlands Lift",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "46371620": {
+      "name": "Sterling T-Bar",
+      "archetype": "surface",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain",
+      "surface": "t-bar"
+    },
+    "255730667": {
+      "name": "The Glider",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "841354960": {
+      "name": "Unnamed magic carpet",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "trails": {
+    "841354958": {
+      "difficulty": "expert"
+    },
+    "910849800": {
+      "glade": true
+    }
+  },
+  "corridors": {
+    "391736": "Long Trail",
+    "7129170": "Sterling Pond Trail",
+    "7137330": "Catamount Trail"
+  },
+  "routes": {
+    "48464644": {
+      "name": "Long Trail",
+      "kind": "hike"
+    },
+    "48682938": {
+      "name": "Long Trail",
+      "kind": "hike"
+    },
+    "48775843": {
+      "name": "Smugglers’ Notch Road · VT 108",
+      "kind": "tour"
+    },
+    "48775860": {
+      "name": "Smugglers’ Notch Road · VT 108",
+      "kind": "tour"
+    },
+    "51262713": {
+      "name": "Tear Drop Trail",
+      "kind": "tour"
+    },
+    "51262816": {
+      "name": "Tear Drop Trail",
+      "kind": "tour"
+    },
+    "51824296": {
+      "name": "Snuffy's",
+      "kind": "tour"
+    },
+    "51825067": {
+      "name": "Long Trail",
+      "kind": "hike"
+    },
+    "98572353": {
+      "name": "The Bruce Trail",
+      "kind": "tour"
+    },
+    "152429912": {
+      "name": "Long Trail",
+      "kind": "hike"
+    },
+    "152429914": {
+      "name": "Long Trail",
+      "kind": "hike"
+    },
+    "185980437": {
+      "name": "Sterling Pond Trail",
+      "kind": "hike"
+    },
+    "400287058": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "458067597": {
+      "name": "Marston Trail",
+      "kind": "tour"
+    },
+    "458072757": {
+      "name": "Long Trail",
+      "kind": "hike"
+    },
+    "512655885": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "513713455": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "513713456": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "514275698": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "514277849": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "539443480": {
+      "name": "Long Trail",
+      "kind": "hike"
+    },
+    "539443498": {
+      "name": "Long Trail",
+      "kind": "hike"
+    },
+    "539474294": {
+      "name": "Upper Gorge Loop",
+      "kind": "tour"
+    },
+    "539474295": {
+      "name": "Papa's Trail",
+      "kind": "tour"
+    },
+    "539474297": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "539474298": {
+      "name": "Upper Gorge Loop",
+      "kind": "tour"
+    },
+    "539474299": {
+      "name": "Papa's Trail",
+      "kind": "tour"
+    },
+    "539480681": {
+      "name": "Ruschp Sterling Ridge Trail",
+      "kind": "tour"
+    },
+    "539480693": {
+      "name": "Marston Trail",
+      "kind": "tour"
+    },
+    "539480697": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "609951280": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "697182022": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "852712864": {
+      "name": "Long Trail",
+      "kind": "hike"
+    },
+    "852712865": {
+      "name": "Long Trail",
+      "kind": "hike"
+    },
+    "905272432": {
+      "name": "Long Trail",
+      "kind": "hike"
+    },
+    "905272433": {
+      "name": "Long Trail",
+      "kind": "hike"
+    },
+    "905272434": {
+      "name": "Long Trail",
+      "kind": "hike"
+    },
+    "905272436": {
+      "name": "Long Trail",
+      "kind": "hike"
+    },
+    "968518041": {
+      "name": "Long Trail",
+      "kind": "hike"
+    },
+    "968518042": {
+      "name": "Long Trail",
+      "kind": "hike"
+    },
+    "969321421": {
+      "name": "Snuffy's",
+      "kind": "tour"
+    },
+    "977426624": {
+      "name": "Long Trail",
+      "kind": "hike"
+    },
+    "977426625": {
+      "name": "Long Trail",
+      "kind": "hike"
+    },
+    "1104473231": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "1314067266": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "1314067267": {
+      "name": "Maple Run",
+      "kind": "tour"
+    },
+    "1314067268": {
+      "name": "Maple Run",
+      "kind": "tour"
+    },
+    "1314067269": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "1323026519": {
+      "name": "Smugglers’ Notch Road · VT 108",
+      "kind": "tour"
+    },
+    "1323026520": {
+      "name": "Smugglers’ Notch Road · VT 108",
+      "kind": "tour"
+    },
+    "1362951766": {
+      "name": "Long Trail",
+      "kind": "tour"
+    },
+    "1593406931": {
+      "name": "Papa's Trail",
+      "kind": "tour"
+    },
+    "1593406932": {
+      "name": "Papa's Trail",
+      "kind": "tour"
+    },
+    "1593406933": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "1593406934": {
+      "name": "Upper Gorge Loop",
+      "kind": "tour"
+    },
+    "1593406935": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "1593406936": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "1593406937": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "1593406938": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "1593406939": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "1593406940": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "1593406941": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "1593406942": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "1593406943": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "1593406944": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "1593406945": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "1593406946": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "1593406952": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "1593406953": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "1593406954": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "1593406955": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "1593406967": {
+      "name": "Long Trail",
+      "kind": "hike"
+    },
+    "1593406968": {
+      "name": "Long Trail",
+      "kind": "hike"
+    },
+    "1594323985": {
+      "name": "Long Trail",
+      "kind": "hike"
+    },
+    "1594323987": {
+      "name": "Long Trail",
+      "kind": "hike"
+    },
+    "1594323992": {
+      "name": "Long Trail",
+      "kind": "hike"
+    },
+    "1594323993": {
+      "name": "Smugglers’ Notch Road · VT 108",
+      "kind": "tour"
+    },
+    "1594323994": {
+      "name": "Long Trail",
+      "kind": "hike"
+    },
+    "1594323995": {
+      "name": "Long Trail",
+      "kind": "hike"
+    },
+    "1594323996": {
+      "name": "Long Trail",
+      "kind": "hike"
+    },
+    "1594323997": {
+      "name": "Long Trail",
+      "kind": "hike"
+    },
+    "1594323999": {
+      "name": "Long Trail",
+      "kind": "hike"
+    },
+    "1594324000": {
+      "name": "Long Trail",
+      "kind": "hike"
+    },
+    "1594324002": {
+      "name": "Long Trail",
+      "kind": "hike"
+    },
+    "1594324005": {
+      "name": "Long Trail",
+      "kind": "hike"
+    },
+    "1594324007": {
+      "name": "Long Trail",
+      "kind": "hike"
+    },
+    "1594324011": {
+      "name": "Long Trail",
+      "kind": "hike"
+    },
+    "1594324012": {
+      "name": "Long Trail",
+      "kind": "hike"
+    },
+    "1596736429": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "1596736431": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "1596736432": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "1596736433": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "1596736434": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "1596736435": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "1596736436": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "1596736437": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "1596736438": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "1596736439": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "1596736440": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "1596736441": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "1596736442": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "1596736443": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "1596736444": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "1596736445": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "1596736446": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "1596736447": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "1596736448": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "1596736451": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "1597317283": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "1597317284": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "1597317285": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "1597317286": {
+      "name": "Ski tour",
+      "kind": "tour"
+    }
+  },
+  "lodges": {
+    "51348233": {
+      "name": "Base Lodge",
+      "description": "Between the Madonna and Sterling doubles.",
+      "dining": "Base Lodge Cafeteria and Black Bear Tavern",
+      "services": "125 Sterling Drive",
+      "url": "https://www.smuggs.com/"
+    },
+    "979432329": {
+      "name": "The Village Lodge",
+      "description": "At the foot of Morse Mountain, beside the Village Lift.",
+      "dining": "Morse Mountain Grille nearby",
+      "services": "121 Village Center Drive",
+      "url": "https://www.smuggs.com/"
+    }
+  },
+  "roads": [
+    "Morse Drive",
+    "Sterling Drive",
+    "Village Center Drive",
+    "Mogul Mouse Drive",
+    "Vermont Route 108 South"
+  ],
+  "areas": [
+    {
+      "name": "Base Lodge",
+      "coordinates": [44.572354, -72.774716]
+    },
+    {
+      "name": "Village Lodge",
+      "coordinates": [44.58875, -72.786953]
+    },
+    {
+      "name": "Madonna Peak",
+      "coordinates": [44.56134, -72.758475]
+    },
+    {
+      "name": "Morse Mountain",
+      "coordinates": [44.57644, -72.751789]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Smugglers’ Notch",
+      "target": [1340, 80],
+      "elevation_m": 579.0322580645161,
+      "eye": [-4880, 2100, -4670],
+      "width_m": 8842,
+      "narrow": {
+        "target": [1450, 250],
+        "elevation_m": 714.516129032258,
+        "eye": [-6030, 2710, -5020]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Madonna",
+      "target": [1900, 900],
+      "elevation_m": 751.9354838709678,
+      "eye": [-1850, 970, -1570],
+      "width_m": 3266,
+      "icon": "camera"
+    },
+    {
+      "name": "Sterling",
+      "target": [1260, 1060],
+      "elevation_m": 769.3548387096774,
+      "eye": [200, 1020, -2300],
+      "width_m": 3155,
+      "icon": "camera"
+    },
+    {
+      "name": "Top-down",
+      "target": [1460, 15],
+      "elevation_m": 704.8387096774194,
+      "eye": [0, 6230, 1],
+      "width_m": 7788,
+      "icon": "focus"
+    },
+    {
+      "name": "Morse Mountain",
+      "target": [1110, -1040],
+      "elevation_m": 517.741935483871,
+      "eye": [-2210, 1010, -1130],
+      "width_m": 3350,
+      "icon": "camera"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [44.56134, -72.758475],
+      "elevation_m": 1113
+    },
+    "base": {
+      "coordinates": [44.572354, -72.774716],
+      "elevation_m": 495
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/BTV/103,63/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KMVL/observations?limit=240",
+      "label": "NWS KMVL"
+    }
+  }
+}

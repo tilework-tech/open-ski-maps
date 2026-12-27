@@ -1,232 +1,293 @@
 {
+  "format": "OpenSkiMountainPack",
+  "version": 1,
   "id": "jay-peak",
   "slug": "jay-peak",
   "name": "Jay Peak",
-  "shortName": "Jay Peak",
-  "latitude": 44.929,
-  "longitude": -72.516,
-  "eastScale": 78940,
-  "southScale": 111100,
-  "radius": 6000,
-  "order": 0,
-  "url": "https://jaypeakresort.com/",
-  "region": "Vermont, USA",
-  "schema": "OpenSkiMountainPack",
-  "version": 1,
-  "format": "OpenSkiMountainPack v1",
-  "statusSource": "sample-until-resort-feed",
-  "corridors": {
-    "391736": "Long Trail",
-    "7137330": "Catamount Trail"
-  },
-  "hikingWays": [
-    576423828
+  "region": "Ice Coast",
+  "state": "Vermont",
+  "country": "US",
+  "website": "https://jaypeakresort.com/",
+  "center": [
+    44.929,
+    -72.516
   ],
-  "tourWays": [
-    1259260282
+  "bounds": [
+    -72.59200709399545,
+    44.874994599459946,
+    -72.43999290600456,
+    44.98300540054006
   ],
-  "excludedLifts": [],
-  "extraPistes": [],
-  "gradeOverrides": {},
-  "gladeWays": [],
-  "uphill": [],
-  "bubbles": {},
-  "terminals": {
-    "199923178": 2
-  },
-  "occupancy": {},
-  "historicalLifts": [],
-  "extraLifts": [],
-  "liftNames": {},
-  "detachable": [
-    199923178
-  ],
-  "sourceOSM": "https://download.geofabrik.de/north-america/us/vermont/vermont-261226.osm.pbf",
-  "osmState": "vermont",
-  "peaks": [
-    356553636,
-    356552567,
-    356553741
-  ],
-  "resortBounds": [
-    -72.535,
-    44.917,
-    -72.49,
-    44.954
-  ],
-  "winterSports": 1094522661,
-  "roads": [
-    "Stateside Road",
-    "Jay Peak Road",
-    "West Bowl Road",
-    "Vermont Route 242",
-    "South Village Road"
-  ],
-  "baseLodges": [
-    200238255,
-    199995744,
-    234132987
-  ],
-  "lodges": [
-    [
-      200238255,
-      "Tramside Base Lodge",
-      "At the lower terminal of the Aerial Tram.",
-      "Tramside Cafeteria",
-      "Base lodge and ski school"
+  "timezone": "America/New_York",
+  "projection": {
+    "origin": [
+      44.929,
+      -72.516
     ],
-    [
-      199995744,
-      "Stateside Hotel & Base Lodge",
-      "At the end of Stateside Road.",
-      "Stateside Cafeteria, Howie’s Diner and the Bullwheel Bar",
-      "Hotel and day lodge"
-    ],
-    [
-      234132987,
-      "Tram Haus Lodge",
-      "On West Bowl Road, beside the Tramside base.",
-      "Alice’s Table and the Tower Bar",
-      "Slopeside hotel"
-    ],
-    [
-      11737416751,
-      "Sky Haus Deli",
-      "At the upper tram station, beside the summit.",
-      "Summit deli",
-      "Check tram status and deli hours before visiting."
+    "metersPerDegree": [
+      111100,
+      78940
     ]
-  ],
-  "sampleClosed": [
-    199923636,
-    199923293
-  ],
-  "summit": 356553636,
-  "nws": [
-    "https://api.weather.gov/gridpoints/BTV/108,81/forecast/hourly",
-    "https://api.weather.gov/gridpoints/BTV/108,82/forecast/hourly"
-  ],
-  "station": "KEFK",
-  "views": [
-    [
-      "Jay Peak",
-      110,
-      215,
-      -245,
-      3350,
-      1280,
-      -3080
-    ],
-    [
-      "Tram face",
-      -490,
-      665,
-      375,
-      1170,
-      620,
-      -1090
-    ],
-    [
-      "Stateside",
-      370,
-      285,
-      285,
-      2010,
-      830,
-      -370
-    ],
-    [
-      "Top-down",
-      40,
-      230,
-      -185,
-      0,
-      5310,
-      1
-    ],
-    [
-      "Big Jay",
-      -1350,
-      660,
-      1000,
-      2200,
-      1340,
-      1890
-    ]
-  ],
-  "portrait": [
-    93,
-    317,
-    -184,
-    4050,
-    1740,
-    -3670
-  ],
-  "areaNames": [
-    "Tramside",
-    "Stateside",
-    "Tram Haus",
-    "Sky Haus"
-  ],
-  "credits": {
-    "osm": "© OpenStreetMap contributors · ODbL 1.0",
-    "canopy": "Meta/WRI canopy height v2 · CC BY 4.0 · Imagery © 2016 Vantor",
-    "weather": "Open-Meteo · CC BY 4.0 and NWS Burlington",
-    "terrain": "USGS 3DEP and 3DHP"
   },
-  "references": {
-    "worldcover": "ESA WorldCover 2021 v200 · CC BY 4.0",
-    "stations": [
-      "https://api.weather.gov/points/44.9242,-72.5257",
-      "https://api.weather.gov/points/44.9388,-72.506"
-    ],
-    "forest": "https://fpr.vermont.gov/jay-state-forest-big-jayblack-falls-tracts"
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 1166,
+    "base_m": 560
   },
-  "weather": [
+  "stats": {
+    "lifts": 9,
+    "trails": 100,
+    "vertical_m": 606,
+    "trailLength_km": 51.3,
+    "easy": 21,
+    "intermediate": 41,
+    "advanced": 38,
+    "expert": 0,
+    "glades": 25,
+    "lit": 0,
+    "longestRun_m": 2411
+  },
+  "nightSkiing": {
+    "available": null,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
     {
-      "latitude": 44.92423,
-      "longitude": -72.525691,
-      "elevation": 1174,
-      "url": "https://api.weather.gov/gridpoints/BTV/108,81/forecast/hourly"
+      "name": "Tramside",
+      "point": [
+        792,
+        -1094
+      ]
     },
     {
-      "latitude": 44.938847,
-      "longitude": -72.505967,
-      "elevation": 565,
-      "url": "https://api.weather.gov/gridpoints/BTV/108,82/forecast/hourly"
+      "name": "Stateside",
+      "point": [
+        900,
+        -45
+      ]
+    },
+    {
+      "name": "Tram Haus",
+      "point": [
+        740,
+        -1127
+      ]
+    },
+    {
+      "name": "Sky Haus",
+      "point": [
+        -781,
+        517
+      ]
+    },
+    {
+      "name": "Big Jay",
+      "point": [
+        -1941,
+        1545
+      ]
+    },
+    {
+      "name": "Jay Peak",
+      "point": [
+        -765,
+        530
+      ]
+    },
+    {
+      "name": "Little Jay",
+      "point": [
+        -2009,
+        2478
+      ]
     }
   ],
-  "sources": {
-    "lidar": {
-      "USGS_1M_18_x69y498_VT_Statewide_A23": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VT_Statewide_A23/TIFF/USGS_1M_18_x69y498_VT_Statewide_A23.tif",
-      "USGS_1M_18_x70y498_VT_Statewide_A23": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VT_Statewide_A23/TIFF/USGS_1M_18_x70y498_VT_Statewide_A23.tif",
-      "USGS_1M_18_x70y499_VT_Statewide_A23": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VT_Statewide_A23/TIFF/USGS_1M_18_x70y499_VT_Statewide_A23.tif",
-      "USGS_1M_18_x68y498_VT_Statewide_A23": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VT_Statewide_A23/TIFF/USGS_1M_18_x68y498_VT_Statewide_A23.tif",
-      "USGS_1M_18_x68y499_VT_Statewide_A23": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VT_Statewide_A23/TIFF/USGS_1M_18_x68y499_VT_Statewide_A23.tif",
-      "USGS_1M_18_x69y499_VT_Statewide_A23": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VT_Statewide_A23/TIFF/USGS_1M_18_x69y499_VT_Statewide_A23.tif"
+  "cameras": [
+    {
+      "name": "Jay Peak",
+      "target": [
+        110,
+        -245
+      ],
+      "elevation_m": 788.7096774193549,
+      "eye": [
+        3350,
+        1280,
+        -3080
+      ],
+      "width_m": 5909,
+      "narrow": {
+        "target": [
+          93,
+          -184
+        ],
+        "elevation_m": 854.516129032258,
+        "eye": [
+          4050,
+          1740,
+          -3670
+        ]
+      },
+      "icon": "peak"
     },
-    "canopy": [
-      "0302330001"
-    ],
-    "canopyFallback": {
-      "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N42W075_Map.tif",
-      "pixels": 4666,
-      "trees": 4559
+    {
+      "name": "Tram face",
+      "target": [
+        -490,
+        375
+      ],
+      "elevation_m": 1079.032258064516,
+      "eye": [
+        1170,
+        620,
+        -1090
+      ],
+      "width_m": 2144,
+      "icon": "camera"
     },
-    "outer": [
-      "n45w073",
-      "n46w073"
+    {
+      "name": "Stateside",
+      "target": [
+        370,
+        285
+      ],
+      "elevation_m": 833.8709677419355,
+      "eye": [
+        2010,
+        830,
+        -370
+      ],
+      "width_m": 2757,
+      "icon": "camera"
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        40,
+        -185
+      ],
+      "elevation_m": 798.3870967741935,
+      "eye": [
+        0,
+        5310,
+        1
+      ],
+      "width_m": 6638,
+      "icon": "focus"
+    },
+    {
+      "name": "Big Jay",
+      "target": [
+        -1350,
+        1000
+      ],
+      "elevation_m": 1075.8064516129032,
+      "eye": [
+        2200,
+        1340,
+        1890
+      ],
+      "width_m": 3994,
+      "icon": "camera"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        44.92423,
+        -72.525691
+      ],
+      "elevation_m": 1174
+    },
+    "base": {
+      "coordinates": [
+        44.938847,
+        -72.505967
+      ],
+      "elevation_m": 565
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/BTV/108,81/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KEFK/observations?limit=240",
+      "label": "NWS KEFK"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Forest gaps filled from ESA WorldCover 2021 v200",
+      "url": "https://esa-worldcover.org/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo · NWS KEFK",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T10:11:29.820Z",
+    "by": "convert/convert.mjs",
+    "osm": "2026-12-26T21:21:21Z",
+    "elevation": [
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VT_Statewide_A23/TIFF/USGS_1M_18_x69y498_VT_Statewide_A23.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VT_Statewide_A23/TIFF/USGS_1M_18_x70y498_VT_Statewide_A23.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VT_Statewide_A23/TIFF/USGS_1M_18_x70y499_VT_Statewide_A23.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VT_Statewide_A23/TIFF/USGS_1M_18_x68y498_VT_Statewide_A23.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VT_Statewide_A23/TIFF/USGS_1M_18_x68y499_VT_Statewide_A23.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VT_Statewide_A23/TIFF/USGS_1M_18_x69y499_VT_Statewide_A23.tif"
     ],
-    "hydro": "https://hydro.nationalmap.gov/arcgis/rest/services/3DHP_all/MapServer/50/query",
-    "osm": "2026-12-26T21:21:21Z"
+    "warnings": []
   },
   "files": {
-    "terrain": "field.json",
-    "cliffs": "cliffs.json",
-    "canopy": "cover.png",
-    "lighting": "lighting.png",
-    "vectors": "osm.json",
-    "notes": "notes.json",
-    "weather": "snapshot.json"
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
   }
 }

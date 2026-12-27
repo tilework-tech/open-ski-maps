@@ -1,0 +1,251 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "ragged-mountain",
+  "slug": "ragged-mountain",
+  "name": "Ragged Mountain Resort",
+  "region": "Ice Coast",
+  "state": "New Hampshire",
+  "country": "US",
+  "website": "https://www.raggedmountainresort.com/",
+  "center": [
+    43.47869,
+    -71.84403
+  ],
+  "bounds": [
+    -71.91819105308696,
+    43.42468557163687,
+    -71.76986894691305,
+    43.53269442836313
+  ],
+  "timezone": "America/New_York",
+  "projection": {
+    "origin": [
+      43.47869,
+      -71.84403
+    ],
+    "metersPerDegree": [
+      111102,
+      80905
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 673,
+    "base_m": 337
+  },
+  "stats": {
+    "lifts": 5,
+    "trails": 48,
+    "vertical_m": 336,
+    "trailLength_km": 21.6,
+    "easy": 18,
+    "intermediate": 17,
+    "advanced": 22,
+    "expert": 3,
+    "glades": 16,
+    "lit": 0,
+    "longestRun_m": 1475,
+    "areas": 16
+  },
+  "nightSkiing": {
+    "available": null,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Meeting House",
+      "point": [
+        121,
+        -683
+      ]
+    },
+    {
+      "name": "Ragged Mountain",
+      "point": [
+        -115,
+        725
+      ]
+    },
+    {
+      "name": "Spear Mountain",
+      "point": [
+        -691,
+        409
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Both peaks",
+      "target": [
+        -80,
+        -25
+      ],
+      "elevation_m": 417.741935483871,
+      "eye": [
+        650,
+        1280,
+        -2860
+      ],
+      "width_m": 4000,
+      "narrow": {
+        "target": [
+          -60,
+          30
+        ],
+        "elevation_m": 475.80645161290323,
+        "eye": [
+          570,
+          1430,
+          -4090
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Ragged Mountain",
+      "target": [
+        260,
+        130
+      ],
+      "elevation_m": 488.7096774193549,
+      "eye": [
+        480,
+        770,
+        -1690
+      ],
+      "width_m": 2398,
+      "icon": "camera"
+    },
+    {
+      "name": "Spear Mountain",
+      "target": [
+        -541,
+        -50
+      ],
+      "elevation_m": 450,
+      "eye": [
+        -80,
+        740,
+        -1490
+      ],
+      "width_m": 2082,
+      "icon": "camera"
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        -50,
+        0
+      ],
+      "elevation_m": 482.258064516129,
+      "eye": [
+        0,
+        3100,
+        1
+      ],
+      "width_m": 3875,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        43.472164,
+        -71.845451
+      ],
+      "elevation_m": 677
+    },
+    "base": {
+      "coordinates": [
+        43.484838,
+        -71.842534
+      ],
+      "elevation_m": 343
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/GYX/21,40/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KLCI/observations?limit=240",
+      "label": "NWS KLCI"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo · NWS KLCI",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T09:45:00.000Z",
+    "by": "convert/convert.mjs",
+    "osm": "2026-12-26T21:21:21Z",
+    "elevation": [
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_CT_RiverNorthL6_2015/TIFF/USGS_one_meter_x26y482_NH_CT_RiverNorthL6_2015.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_CT_RiverNorthL6_2015/TIFF/USGS_one_meter_x27y482_NH_CT_RiverNorthL6_2015.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_CT_RiverNorthL6_2015/TIFF/USGS_one_meter_x26y483_NH_CT_RiverNorthL6_2015.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_CT_RiverNorthL6_2015/TIFF/USGS_one_meter_x27y483_NH_CT_RiverNorthL6_2015.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_CT_River_North_L6_p3_2015/TIFF/USGS_one_meter_x27y483_NH_CT_River_North_L6_p3_2015.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_CT_River_North_L6_p3_2015/TIFF/USGS_one_meter_x27y482_NH_CT_River_North_L6_p3_2015.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_CT_River_North_L6_p3_2015/TIFF/USGS_one_meter_x26y482_NH_CT_River_North_L6_p3_2015.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_CT_River_North_L6_p3_2015/TIFF/USGS_one_meter_x26y483_NH_CT_River_North_L6_p3_2015.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_Coastal_2019_B19/TIFF/USGS_1M_19_x27y482_NH_Coastal_2019_B19.tif"
+    ],
+    "warnings": [
+      "See piste-areas.json for mapped polygons and grades. Closed boundary paths have no length, drop or slope."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

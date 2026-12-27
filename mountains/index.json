@@ -10,8 +10,8 @@
     ],
     "status": "live",
     "vertical": 2976,
-    "trails": 196,
-    "lifts": 22,
+    "trails": 191,
+    "lifts": 21,
     "glades": true,
     "night": false,
     "source": "https://openskimap.org/?obj=ac774efde21231d04a2cd3a7b6cfd380dfcb4bef"
@@ -28,7 +28,7 @@
     "status": "live",
     "vertical": 1932,
     "trails": 77,
-    "lifts": 7,
+    "lifts": 5,
     "glades": true,
     "night": false,
     "source": "https://openskimap.org/?obj=5263141e47dd13bf5e7529ecdeb1d1f61aecb0ae"
@@ -44,7 +44,7 @@
     ],
     "status": "live",
     "vertical": 2164,
-    "trails": 139,
+    "trails": 132,
     "lifts": 21,
     "glades": true,
     "night": false,
@@ -59,10 +59,10 @@
       -72.54764,
       43.66267
     ],
-    "status": "queued",
+    "status": "live",
     "vertical": 618,
-    "trails": 39,
-    "lifts": 3,
+    "trails": 40,
+    "lifts": 2,
     "glades": true,
     "night": false,
     "source": "https://openskimap.org/?obj=8966d0ea45002cbef23efd6b912df21d0e428822"
@@ -76,12 +76,12 @@
       -72.95506,
       43.93264
     ],
-    "status": "queued",
+    "status": "live",
     "vertical": 952,
     "trails": 27,
     "lifts": 4,
     "glades": true,
-    "night": false,
+    "night": true,
     "source": "https://openskimap.org/?obj=0589077799a0fce5af4bc382569b143114eafd5f"
   },
   {
@@ -95,7 +95,7 @@
     ],
     "status": "live",
     "vertical": 1290,
-    "trails": 67,
+    "trails": 70,
     "lifts": 8,
     "glades": true,
     "night": false,
@@ -103,6 +103,9 @@
   },
   {
     "slug": "magic-mountain",
+    "aliases": [
+      "magic"
+    ],
     "name": "Magic Mountain",
     "state": "VT",
     "region": "VT",
@@ -112,8 +115,8 @@
     ],
     "status": "live",
     "vertical": 1475,
-    "trails": 69,
-    "lifts": 6,
+    "trails": 68,
+    "lifts": 5,
     "glades": true,
     "night": false,
     "source": "https://openskimap.org/?obj=b46091ab4d973392d23af15f0bd86f684c91bae2"
@@ -130,7 +133,7 @@
     "status": "live",
     "vertical": 2552,
     "trails": 142,
-    "lifts": 18,
+    "lifts": 16,
     "glades": true,
     "night": false,
     "source": "https://openskimap.org/?obj=51088afbd7eaf31cf6e677c0b2b6e3ca621754ba"
@@ -146,8 +149,8 @@
     ],
     "status": "live",
     "vertical": 1892,
-    "trails": 159,
-    "lifts": 17,
+    "trails": 133,
+    "lifts": 16,
     "glades": true,
     "night": false,
     "source": "https://openskimap.org/?obj=29d4f3257670a7a1101c27d7df60cb103d5dcd6c"
@@ -163,7 +166,7 @@
     ],
     "status": "live",
     "vertical": 1982,
-    "trails": 79,
+    "trails": 76,
     "lifts": 5,
     "glades": true,
     "night": false,
@@ -180,7 +183,7 @@
     ],
     "status": "live",
     "vertical": 1648,
-    "trails": 121,
+    "trails": 107,
     "lifts": 19,
     "glades": true,
     "night": false,
@@ -197,7 +200,7 @@
     ],
     "status": "live",
     "vertical": 1556,
-    "trails": 85,
+    "trails": 84,
     "lifts": 6,
     "glades": true,
     "night": true,
@@ -214,7 +217,7 @@
     ],
     "status": "live",
     "vertical": 2335,
-    "trails": 155,
+    "trails": 147,
     "lifts": 12,
     "glades": true,
     "night": false,
@@ -231,7 +234,7 @@
     ],
     "status": "live",
     "vertical": 2532,
-    "trails": 111,
+    "trails": 110,
     "lifts": 9,
     "glades": true,
     "night": false,
@@ -282,7 +285,7 @@
     ],
     "status": "live",
     "vertical": 1990,
-    "trails": 84,
+    "trails": 81,
     "lifts": 10,
     "glades": true,
     "night": false,
@@ -299,7 +302,7 @@
     ],
     "status": "live",
     "vertical": 1394,
-    "trails": 113,
+    "trails": 115,
     "lifts": 9,
     "glades": true,
     "night": true,
@@ -316,7 +319,7 @@
     ],
     "status": "live",
     "vertical": 3154,
-    "trails": 101,
+    "trails": 100,
     "lifts": 11,
     "glades": true,
     "night": false,
@@ -350,14 +353,17 @@
     ],
     "status": "live",
     "vertical": 2767,
-    "trails": 145,
-    "lifts": 15,
+    "trails": 147,
+    "lifts": 14,
     "glades": true,
     "night": false,
     "source": "https://openskimap.org/?obj=ba6f009c039cdf1008684fbf790a3fef14ec068a"
   },
   {
-    "slug": "burke-mountain",
+    "slug": "burke",
+    "aliases": [
+      "burke-mountain"
+    ],
     "name": "Burke Mountain",
     "state": "VT",
     "region": "VT",
@@ -365,9 +371,9 @@
       -71.90029,
       44.58039
     ],
-    "status": "planned",
+    "status": "live",
     "vertical": 1990,
-    "trails": 76,
+    "trails": 74,
     "lifts": 5,
     "glades": true,
     "night": false,
@@ -399,10 +405,10 @@
       -72.07572,
       43.32393
     ],
-    "status": "planned",
+    "status": "live",
     "vertical": 1452,
-    "trails": 94,
-    "lifts": 10,
+    "trails": 87,
+    "lifts": 8,
     "glades": true,
     "night": false,
     "source": "https://openskimap.org/?obj=8107ea0d4b45b275d05b6566e2cf37be111e1ff7"
@@ -416,24 +422,24 @@
       -71.09912,
       44.05702
     ],
-    "status": "planned",
+    "status": "live",
     "vertical": 1126,
     "trails": 60,
-    "lifts": 8,
+    "lifts": 7,
     "glades": true,
     "night": true,
     "source": "https://openskimap.org/?obj=0ca8f9b88fbe461e372112f839f21ba8d01e27af"
   },
   {
     "slug": "wildcat",
-    "name": "Wildcat",
+    "name": "Wildcat Mountain",
     "state": "NH",
     "region": "NH",
     "center": [
       -71.23223,
       44.25725
     ],
-    "status": "planned",
+    "status": "live",
     "vertical": 2026,
     "trails": 50,
     "lifts": 4,
@@ -450,7 +456,7 @@
       -71.23547,
       44.07382
     ],
-    "status": "planned",
+    "status": "live",
     "vertical": 1657,
     "trails": 87,
     "lifts": 8,
@@ -467,7 +473,7 @@
       -71.36536,
       43.53788
     ],
-    "status": "planned",
+    "status": "live",
     "vertical": 1303,
     "trails": 74,
     "lifts": 6,
@@ -484,9 +490,9 @@
       -71.84487,
       43.47779
     ],
-    "status": "planned",
+    "status": "live",
     "vertical": 1102,
-    "trails": 51,
+    "trails": 48,
     "lifts": 5,
     "glades": true,
     "night": false,
@@ -535,9 +541,9 @@
       -72.09655,
       43.78402
     ],
-    "status": "planned",
+    "status": "live",
     "vertical": 985,
-    "trails": 55,
+    "trails": 53,
     "lifts": 4,
     "glades": true,
     "night": false,
@@ -554,14 +560,17 @@
     ],
     "status": "live",
     "vertical": 2317,
-    "trails": 146,
+    "trails": 149,
     "lifts": 20,
     "glades": true,
     "night": true,
     "source": "https://openskimap.org/?obj=54bceeb62ccd2209e50b8dc7e06b8daa1727ce34"
   },
   {
-    "slug": "saddleback-mountain",
+    "slug": "saddleback",
+    "aliases": [
+      "saddleback-mountain"
+    ],
     "name": "Saddleback Mountain",
     "state": "ME",
     "region": "ME",
@@ -569,7 +578,7 @@
       -70.52157,
       44.94234
     ],
-    "status": "planned",
+    "status": "live",
     "vertical": 1847,
     "trails": 76,
     "lifts": 5,
@@ -612,7 +621,10 @@
     "source": "https://openskimap.org/?obj=5e39ee03c92ff9381445a5956d47332e8182cddc"
   },
   {
-    "slug": "gore-mountain",
+    "slug": "gore",
+    "aliases": [
+      "gore-mountain"
+    ],
     "name": "Gore Mountain",
     "state": "NY",
     "region": "NY",
@@ -620,16 +632,19 @@
       -74.0192,
       43.6821
     ],
-    "status": "planned",
+    "status": "live",
     "vertical": 2531,
     "trails": 114,
     "lifts": 14,
     "glades": true,
-    "night": false,
+    "night": true,
     "source": "https://openskimap.org/?obj=e1f84d1db6400792fab6a62ebce29f661bc4a128"
   },
   {
     "slug": "hunter-mountain",
+    "aliases": [
+      "hunter"
+    ],
     "name": "Hunter Mountain",
     "state": "NY",
     "region": "NY",
@@ -637,9 +652,9 @@
       -74.225,
       42.20313
     ],
-    "status": "planned",
+    "status": "live",
     "vertical": 1532,
-    "trails": 69,
+    "trails": 68,
     "lifts": 10,
     "glades": true,
     "night": false,
@@ -654,9 +669,9 @@
       -74.51154,
       42.13086
     ],
-    "status": "planned",
+    "status": "live",
     "vertical": 1374,
-    "trails": 69,
+    "trails": 67,
     "lifts": 8,
     "glades": true,
     "night": false,
@@ -671,7 +686,7 @@
       -74.2566,
       42.29301
     ],
-    "status": "planned",
+    "status": "live",
     "vertical": 1417,
     "trails": 54,
     "lifts": 10,
@@ -700,12 +715,12 @@
     "slug": "jiminy-peak",
     "name": "Jiminy Peak",
     "state": "MA",
-    "region": "SNE",
+    "region": "MA",
     "center": [
       -73.28473,
       42.54933
     ],
-    "status": "planned",
+    "status": "live",
     "vertical": 1118,
     "trails": 44,
     "lifts": 8,
@@ -717,12 +732,12 @@
     "slug": "berkshire-east",
     "name": "Berkshire East",
     "state": "MA",
-    "region": "SNE",
+    "region": "MA",
     "center": [
       -72.8733,
       42.61746
     ],
-    "status": "planned",
+    "status": "live",
     "vertical": 939,
     "trails": 41,
     "lifts": 6,
@@ -732,18 +747,21 @@
   },
   {
     "slug": "wachusett-mountain",
+    "aliases": [
+      "wachusett"
+    ],
     "name": "Wachusett Mountain",
     "state": "MA",
-    "region": "SNE",
+    "region": "MA",
     "center": [
       -71.88855,
       42.49624
     ],
-    "status": "planned",
+    "status": "live",
     "vertical": 937,
     "trails": 38,
     "lifts": 8,
-    "glades": false,
+    "glades": true,
     "night": true,
     "source": "https://openskimap.org/?obj=4e00c4f2d352eea64e0aacf21a79040af75d7e73"
   },
@@ -751,7 +769,7 @@
     "slug": "ski-butternut",
     "name": "Ski Butternut",
     "state": "MA",
-    "region": "SNE",
+    "region": "MA",
     "center": [
       -73.31917,
       42.17852
@@ -768,7 +786,7 @@
     "slug": "bousquet-mountain",
     "name": "Bousquet Mountain",
     "state": "MA",
-    "region": "SNE",
+    "region": "MA",
     "center": [
       -73.27989,
       42.41531
@@ -785,7 +803,7 @@
     "slug": "mohawk-mountain",
     "name": "Mohawk Mountain",
     "state": "CT",
-    "region": "SNE",
+    "region": "CT",
     "center": [
       -73.31025,
       41.8351
@@ -802,7 +820,7 @@
     "slug": "yawgoo-valley",
     "name": "Yawgoo Valley",
     "state": "RI",
-    "region": "SNE",
+    "region": "RI",
     "center": [
       -71.52999,
       41.51731
@@ -819,7 +837,7 @@
     "slug": "ski-sundown",
     "name": "Ski Sundown",
     "state": "CT",
-    "region": "SNE",
+    "region": "CT",
     "center": [
       -72.94164,
       41.88318
@@ -841,9 +859,9 @@
       -74.55611,
       46.21647
     ],
-    "status": "planned",
+    "status": "live",
     "vertical": 2023,
-    "trails": 179,
+    "trails": 157,
     "lifts": 15,
     "glades": true,
     "night": true,
@@ -926,9 +944,9 @@
       -70.92602,
       47.0874
     ],
-    "status": "planned",
+    "status": "live",
     "vertical": 2051,
-    "trails": 84,
+    "trails": 78,
     "lifts": 9,
     "glades": true,
     "night": true,
@@ -943,9 +961,9 @@
       -70.59321,
       47.27986
     ],
-    "status": "planned",
+    "status": "live",
     "vertical": 2474,
-    "trails": 85,
+    "trails": 86,
     "lifts": 9,
     "glades": true,
     "night": false,

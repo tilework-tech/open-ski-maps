@@ -1,0 +1,191 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "saddleback",
+  "name": "Saddleback Mountain",
+  "slug": "saddleback",
+  "region": "Ice Coast",
+  "state": "Maine",
+  "country": "US",
+  "website": "https://www.saddlebackmaine.com/",
+  "center": [44.943, -70.519],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [-70.53991, 44.93187, -70.50323, 44.9528],
+  "elevation": {
+    "summit_m": 1219,
+    "base_m": 653
+  },
+  "lifts": {
+    "183043544": {
+      "name": "Kennebago Quad",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain",
+      "minutes": 6
+    },
+    "183043547": {
+      "name": "South Branch Quad",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain",
+      "minutes": 6.9
+    },
+    "838841697": {
+      "name": "Rangeley Express Quad",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": true,
+      "terminal": "wedge",
+      "minutes": 4.6
+    },
+    "963216868": {
+      "name": "Cupsuptic",
+      "archetype": "surface",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain",
+      "surface": "t-bar",
+      "minutes": 4
+    },
+    "1053695355": {
+      "name": "Sandy",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain",
+      "minutes": 3.5
+    }
+  },
+  "trails": {
+    "255268427": {
+      "glade": true
+    },
+    "255315501": {
+      "glade": true
+    }
+  },
+  "corridors": {
+    "2007932": "Appalachian Trail"
+  },
+  "routes": {
+    "35992074": {
+      "name": "Appalachian Trail",
+      "kind": "hike"
+    },
+    "912968326": {
+      "name": "Appalachian Trail",
+      "kind": "hike"
+    }
+  },
+  "lodges": {
+    "255093851": {
+      "name": "Saddleback Base Lodge",
+      "url": "https://www.saddlebackmaine.com/",
+      "description": "Beside the Rangeley Express Quad.",
+      "dining": "Check the lodge for current dining options.",
+      "services": "Main base area"
+    },
+    "The Nest · Mid-Mountain Lodge": {
+      "name": "The Nest · Mid-Mountain Lodge",
+      "url": "https://www.saddlebackmaine.com/",
+      "description": "Above the Rangeley Express unload. Location measured from the triangular roof in 2023 USDA aerial imagery.",
+      "dining": "Mountain restaurant. Check current opening hours.",
+      "services": "Check lift access before visiting."
+    }
+  },
+  "roads": ["Saddleback Mountain Road", "Main Street"],
+  "areas": [
+    {
+      "name": "Saddleback Junior",
+      "coordinates": [44.958108, -70.457562]
+    },
+    {
+      "name": "Saddleback Mountain",
+      "coordinates": [44.936458, -70.504556]
+    },
+    {
+      "name": "The Horn",
+      "coordinates": [44.951072, -70.487489]
+    },
+    {
+      "name": "Base Lodge",
+      "coordinates": [44.946113, -70.527198]
+    },
+    {
+      "name": "Mid-Mountain",
+      "coordinates": [44.935513, -70.517746]
+    },
+    {
+      "name": "Garrison Glades",
+      "coordinates": [44.947652, -70.52517]
+    },
+    {
+      "name": "Mrs. Duley Glades",
+      "coordinates": [44.950919, -70.531024]
+    },
+    {
+      "name": "Casablanca Glades and Chutes",
+      "coordinates": [44.940777, -70.504695]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Saddleback",
+      "target": [-240, 140],
+      "elevation_m": 850,
+      "eye": [-2080, 1770, -4880],
+      "narrow": {
+        "target": [-300, 90],
+        "elevation_m": 927.4193548387098,
+        "eye": [-3020, 2310, -6610]
+      },
+      "readout": [1140, 727],
+      "width_m": 6990,
+      "icon": "peak"
+    },
+    {
+      "name": "Kennebago",
+      "target": [660, 470],
+      "elevation_m": 1011.2903225806451,
+      "eye": [-1170, 960, -1750],
+      "readout": [660, 470],
+      "width_m": 2892,
+      "icon": "camera"
+    },
+    {
+      "name": "Rangeley",
+      "target": [-480, 150],
+      "elevation_m": 914.516129032258,
+      "eye": [-960, 960, -1930],
+      "readout": [-480, 150],
+      "width_m": 2950,
+      "icon": "camera"
+    },
+    {
+      "name": "Top-down",
+      "target": [-170, 0],
+      "elevation_m": 856.4516129032259,
+      "eye": [0, 5340, 1],
+      "readout": [-170, 0],
+      "width_m": 6675,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [44.936458, -70.504556],
+      "elevation_m": 1255
+    },
+    "base": {
+      "coordinates": [44.946113, -70.527198],
+      "elevation_m": 748
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/GYX/53,115/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/K8B0/observations?limit=100",
+      "label": "K8B0"
+    }
+  }
+}

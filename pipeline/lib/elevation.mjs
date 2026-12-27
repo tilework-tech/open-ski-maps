@@ -1,0 +1,129 @@
+import { exists, json } from "./http.mjs";
+import { terrariumTiles } from "./frame.mjs";
+
+const service =
+  "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer/query?";
+
+/** Order the catalog rows by resolution and quality, and drop dead links. */
+export async function pickRasters(rows, alive = exists) {
+  const fine = rows
+    .map(({ attributes: a }) => ({
+      project: a.Name,
+      url: a.URL,
+      spacing: a.LowPS,
+      best: a.Best ?? Infinity,
+      published: a.pubdate ?? 0,
+    }))
+    .filter((r) => r.spacing <= 1.5 && /\.tif$/i.test(r.url ?? ""))
+    .sort((a, b) => a.best - b.best || b.published - a.published);
+  const live = await Promise.all(fine.map((r) => alive(r.url)));
+  return {
+    lidar: fine.filter((_, i) => live[i]),
+    dead: fine.filter((_, i) => !live[i]).map((r) => r.url),
+  };
+}
+/** 1 m rasters from the US national catalog. */
+async function american(frame, ask) {
+  // Without spatialRel the service ignores the envelope and returns everything.
+  const query = new URLSearchParams({
+    f: "json",
+    where: "Category=1 AND LowPS<=1.5",
+    geometry: frame.bounds.join(),
+    geometryType: "esriGeometryEnvelope",
+    inSR: "4326",
+    spatialRel: "esriSpatialRelIntersects",
+    outFields: "Name,Best,LowPS,pubdate,URL",
+    returnGeometry: "false",
+  });
+  const answer = await ask(service + query, { timeout: 90000 });
+  if (!Array.isArray(answer.features) || answer.exceededTransferLimit)
+    throw new Error("Incomplete 3DEP catalog answer");
+  return answer.features;
+}
+
+const federal =
+    "https://datacube.services.geo.ca/stac/api/collections/hrdem-lidar/items?",
+  provincial =
+    "https://diffusion.mffp.gouv.qc.ca/Diffusion/DonneeGratuite/Foret/IMAGERIE/Produits_derives_LiDAR/Produit_derive_lidar/03-Telechargement/URL_Lidar.geojson";
+
+/**
+ * 1 m rasters for a Canadian mountain, best first: the federal mosaic, then
+ * Québec's own sheets. Those hold false zeros past the sheet, so each keeps its
+ * outline.
+ */
+export async function lidarSources(frame, { state }, ask = json) {
+  const query = new URLSearchParams({ bbox: frame.bounds.join(), limit: 100 });
+  const { features: items, links = [] } = await ask(federal + query, {
+    timeout: 90000,
+  });
+  if (!Array.isArray(items) || links.some((l) => l.rel === "next"))
+    throw new Error("Incomplete HRDEM catalog answer");
+  const found = items
+    .filter(
+      ({ properties: p, assets }) =>
+        assets.dtm && Math.abs(p["proj:transform"][0]) <= 1.5,
+    )
+    .sort((a, b) => b.properties.datetime.localeCompare(a.properties.datetime))
+    .map(({ id, assets }) => ({
+      provider: "nrcan",
+      project: id,
+      url: assets.dtm.href,
+    }));
+  if (state !== "Québec") return found;
+  const [west, south, east, north] = frame.bounds;
+  const { features: sheets } = await ask(provincial, { timeout: 180000 });
+  for (const { properties: p, geometry } of sheets) {
+    const points = geometry.coordinates.flat(
+        geometry.type === "MultiPolygon" ? 2 : 1,
+      ),
+      lon = points.map((q) => q[0]),
+      lat = points.map((q) => q[1]);
+    if (
+      p.MNT &&
+      Math.max(...lon) > west &&
+      Math.min(...lon) < east &&
+      Math.max(...lat) > south &&
+      Math.min(...lat) < north
+    )
+      found.push({
+        provider: "quebec",
+        project: p.Feuillet20K,
+        url: p.MNT,
+        outline: geometry,
+      });
+  }
+  return found;
+}
+
+/** Every elevation source for the frame, best first. */
+export async function elevationSources(frame, config) {
+  const [west, south, east, north] = frame.bounds;
+  // The analysis grid reaches a little past the frame.
+  const [dx, dy] = [0.005, 0.004];
+  const terrarium = terrariumTiles(
+    [west - dx, south - dy, east + dx, north + dy],
+    14,
+  );
+  if (config.country === "CA") {
+    const found = await lidarSources(frame, config),
+      live = await Promise.all(found.map((s) => exists(s.url)));
+    return {
+      lidar: found.filter((_, i) => live[i]),
+      dead: found.filter((_, i) => !live[i]).map((s) => s.url),
+      seamless: [],
+      terrarium,
+    };
+  }
+  if (config.country !== "US")
+    return { lidar: [], dead: [], seamless: [], terrarium };
+  const rows = await american(frame, json);
+  const seamless = [];
+  for (let lat = Math.ceil(south); lat <= Math.ceil(north); lat++)
+    for (let lon = Math.ceil(-east); lon <= Math.ceil(-west); lon++) {
+      const cell = "n" + lat + "w" + String(lon).padStart(3, "0");
+      seamless.push(
+        `https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/13/TIFF/current/${cell}/USGS_13_${cell}.tif`,
+      );
+    }
+  return { ...(await pickRasters(rows)), seamless, terrarium };
+}

@@ -1,0 +1,10 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"255716278","name":"Sheehan Quad","archetype":"quad","seats":4,"path":[[36,-61],[67,-24],[126,48],[189,125],[263,215],[339,307],[372,347]],"rise_m":124,"minutes":4,"estimated":true,"detachable":false},
+{"id":"255716279","name":"Worth Mountain Triple","archetype":"triple","seats":3,"path":[[-131,28],[-140,70],[-152,132],[-170,210],[-185,287],[-214,416],[-228,481],[-253,594],[-269,668],[-278,725],[-292,785],[-313,863],[-328,929],[-336,975],[-362,1090],[-374,1143]],"rise_m":249,"minutes":8.6,"estimated":true,"detachable":false},
+{"id":"255716399","name":"Bailey Falls Triple","archetype":"triple","seats":3,"path":[[968,1393],[921,1389],[868,1383],[760,1373],[649,1362],[555,1353],[457,1343],[386,1336],[274,1325],[225,1320],[127,1311],[78,1306],[-40,1295],[-141,1285],[-242,1275],[-286,1271]],"rise_m":290,"minutes":9.5,"estimated":true,"detachable":false},
+{"id":"255716894","name":"Magic Carpet","archetype":"carpet","seats":1,"path":[[-30,-122],[13,-134]],"rise_m":6,"minutes":1.1,"estimated":true}
+]
+}

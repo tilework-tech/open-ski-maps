@@ -1,0 +1,52 @@
+[
+  {
+    "id": "stowe-1",
+    "targetType": "offmap",
+    "targetId": "48775843",
+    "title": "Winter road closure",
+    "body": "The pass on VT 108 closes to vehicles in winter. The map shows the road alignment through the Notch. Check current restrictions and conditions before travel.",
+    "category": "closure",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T09:00:00Z"
+  },
+  {
+    "id": "stowe-2",
+    "targetType": "offmap",
+    "targetId": "185980437",
+    "title": "Sterling Pond hiking trail",
+    "body": "This hiking path is included for orientation. Winter access, snow coverage and skiability are unverified.",
+    "category": "backcountry",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T09:00:00Z"
+  },
+  {
+    "id": "stowe-3",
+    "targetType": "offmap",
+    "targetId": "98572353",
+    "title": "Beyond the downhill network",
+    "body": "The Bruce Trail is shown as a ski tour. Confirm current access and plan your return independently of the lifts.",
+    "category": "backcountry",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T09:00:00Z"
+  },
+  {
+    "id": "stowe-4",
+    "targetType": "offmap",
+    "targetId": "51262713",
+    "title": "West side of Mansfield",
+    "body": "The Teardrop is on the opposite side of the ridge from Stowe’s lift network. This map does not establish a connection across the summit.",
+    "category": "backcountry",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T09:00:00Z"
+  },
+  {
+    "id": "stowe-5",
+    "targetType": "lodge",
+    "targetId": "48465635",
+    "title": "The Chin",
+    "body": "Mount Mansfield’s high point is north of the upper gondola station. Vermont lists the summit at 4,393 ft. Map readings use a 10 m lidar grid and can differ slightly.",
+    "category": "tip",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T09:00:00Z"
+  }
+]

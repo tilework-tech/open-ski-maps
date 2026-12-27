@@ -1,0 +1,302 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "le-massif-qc",
+  "name": "Le Massif de Charlevoix",
+  "slug": "le-massif",
+  "region": "Ice Coast",
+  "state": "Québec",
+  "country": "CA",
+  "website": "https://www.lemassif.com/",
+  "center": [47.283, -70.6],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [-70.61627, 47.27045, -70.57269, 47.28928],
+  "elevation": {
+    "base_m": 38,
+    "summit_m": 795
+  },
+  "lifts": {
+    "50766717": {
+      "name": "Camp-Boule Express",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": true,
+      "minutes": 4.4
+    },
+    "50766720": {
+      "name": "Maillard Express",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": true,
+      "minutes": 8.1
+    },
+    "50766723": {
+      "name": "Grande-Pointe Express",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": true,
+      "minutes": 8.4
+    },
+    "191007841": {
+      "name": "Massif Express",
+      "archetype": "gondola",
+      "seats": 8,
+      "detachable": true,
+      "minutes": 7.9
+    },
+    "198548298": {
+      "name": "Tapis Magique",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false
+    },
+    "198548301": null,
+    "198548302": {
+      "name": "Téléski secteur débutant",
+      "archetype": "surface",
+      "seats": 1,
+      "detachable": false,
+      "minutes": 3.7
+    },
+    "1373769130": {
+      "name": "Magic carpet · 1373769130",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false
+    },
+    "1373769131": {
+      "name": "Magic carpet · 1373769131",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false
+    },
+    "1373769132": {
+      "name": "Téléski secteur débutant base",
+      "archetype": "surface",
+      "seats": 1,
+      "detachable": false,
+      "minutes": 2.9
+    }
+  },
+  "trails": {
+    "198651518": {
+      "difficulty": null
+    },
+    "198707282": {
+      "difficulty": null
+    },
+    "198707287": {
+      "difficulty": null
+    },
+    "198707288": {
+      "difficulty": null
+    },
+    "198707290": {
+      "difficulty": null
+    },
+    "198707293": {
+      "difficulty": null
+    },
+    "198707309": {
+      "difficulty": null
+    },
+    "198707313": {
+      "difficulty": null
+    },
+    "198707358": {
+      "difficulty": null
+    },
+    "198707359": {
+      "difficulty": null
+    },
+    "198707360": {
+      "difficulty": null
+    },
+    "198707361": {
+      "difficulty": null
+    },
+    "198869401": {
+      "difficulty": null
+    },
+    "198869405": {
+      "difficulty": null
+    },
+    "198869435": {
+      "difficulty": null
+    },
+    "198869441": {
+      "difficulty": null
+    },
+    "302836108": {
+      "difficulty": null
+    },
+    "1070421244": {
+      "difficulty": null
+    },
+    "1070421245": {
+      "difficulty": null
+    }
+  },
+  "formerWays": [
+    993520846, 993528429, 993528430, 993528431, 993528432, 993528433, 993528434,
+    993528435, 993587817
+  ],
+  "corridors": {
+    "13342451": "La Crête",
+    "13342452": "La Promenade",
+    "13342453": "La Forrestier",
+    "13342454": "L'Aventurière",
+    "13342455": "Le Lugeron"
+  },
+  "routes": {
+    "772272494": {
+      "name": "Ascension",
+      "kind": "tour"
+    },
+    "993520845": {
+      "name": "Ascension",
+      "kind": "tour"
+    },
+    "993528425": {
+      "name": "Ascension",
+      "kind": "tour"
+    },
+    "993528426": {
+      "name": "Ascension",
+      "kind": "tour"
+    },
+    "993528427": {
+      "name": "Ascension",
+      "kind": "tour"
+    },
+    "993528428": {
+      "name": "Ascension",
+      "kind": "tour"
+    },
+    "993914307": {
+      "name": "Ascension",
+      "kind": "tour"
+    }
+  },
+  "backcountry": {
+    "993520846": {
+      "accessLabel": "Backcountry descent · access unverified"
+    },
+    "993528429": {
+      "accessLabel": "Backcountry descent · access unverified"
+    },
+    "993528430": {
+      "accessLabel": "Backcountry descent · access unverified"
+    },
+    "993528431": {
+      "accessLabel": "Backcountry descent · access unverified"
+    },
+    "993528432": {
+      "accessLabel": "Backcountry descent · access unverified"
+    },
+    "993528433": {
+      "accessLabel": "Backcountry descent · access unverified"
+    },
+    "993528434": {
+      "accessLabel": "Backcountry descent · access unverified"
+    },
+    "993528435": {
+      "accessLabel": "Backcountry descent · access unverified"
+    },
+    "993587817": {
+      "accessLabel": "Backcountry descent · access unverified"
+    }
+  },
+  "lodges": {
+    "300484454": {
+      "name": "Chalet de la Base",
+      "url": "https://www.lemassif.com/",
+      "description": "Approximate lodge footprint at the foot of Grande-Pointe Express, near the river and the lower lift plaza."
+    },
+    "302833499": {
+      "name": "Chalet du Sommet",
+      "url": "https://www.lemassif.com/",
+      "description": "The upper arrival area looks toward the St. Lawrence estuary. The gondola connects it to the lower base."
+    }
+  },
+  "places": {
+    "Le Massif": {
+      "description": "Mapped peak · elevation from the local lidar grid.",
+      "url": "https://www.lemassif.com/"
+    }
+  },
+  "roads": ["Chemin du Massif", "Rue Principale", "Chemin du Fleuve"],
+  "areas": [
+    {
+      "name": "Chalet du Sommet",
+      "coordinates": [47.279204, -70.608975]
+    },
+    {
+      "name": "Chalet de la Base",
+      "coordinates": [47.277999, -70.57474]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "All terrain",
+      "icon": "peak",
+      "target": [701, 248],
+      "elevation_m": 336,
+      "eye": [5695, 3872, 2733],
+      "width_m": 4187,
+      "narrow": {
+        "target": [668, 71],
+        "elevation_m": 380,
+        "eye": [5325, 4420, 1385]
+      }
+    },
+    {
+      "name": "Grande-Pointe",
+      "icon": "camera",
+      "target": [609, 546],
+      "elevation_m": 385,
+      "eye": [2764, 2453, 62],
+      "width_m": 3630
+    },
+    {
+      "name": "Maillard",
+      "icon": "camera",
+      "target": [708, 943],
+      "elevation_m": 375,
+      "eye": [2667, 2388, -43],
+      "width_m": 3516
+    },
+    {
+      "name": "Top-down",
+      "icon": "focus",
+      "target": [149, 390],
+      "elevation_m": 465,
+      "eye": [0, 5692, 1],
+      "width_m": 4187,
+      "narrow": {
+        "target": [563, 341],
+        "elevation_m": 465,
+        "eye": [0, 8993, 1]
+      }
+    },
+    {
+      "name": "Camp-Boule",
+      "icon": "camera",
+      "target": [-556, -265],
+      "elevation_m": 618,
+      "eye": [1312, 1318, -694],
+      "width_m": 1949
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [47.2791899, -70.6089638],
+      "elevation_m": 712
+    },
+    "base": {
+      "coordinates": [47.2779619, -70.5747576],
+      "elevation_m": 54
+    },
+    "nws": null
+  }
+}

@@ -1,0 +1,11 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"242372832","name":"Summit Six Express","path":[[122,-645],[119,-627],[118,-619],[114,-594],[103,-522],[89,-422],[73,-317],[60,-230],[48,-144],[32,-35],[19,53],[7,132],[-9,239],[-31,392],[-46,493],[-62,598],[-69,647],[-76,689]],"archetype":"six","seats":6,"detachable":true,"rise_m":330,"minutes":4.6,"estimated":true,"terminal":"wedge"},
+{"id":"242372833","name":"Spear Mountain Express","path":[[67,-611],[57,-595],[33,-562],[-21,-486],[-82,-409],[-145,-321],[-214,-228],[-281,-139],[-346,-51],[-427,58],[-464,107],[-517,179],[-595,283],[-671,383],[-675,389],[-691,409]],"archetype":"quad","seats":4,"detachable":true,"rise_m":303,"minutes":4.4,"estimated":true,"terminal":"wedge"},
+{"id":"242372834","name":"Meadows Carpet","path":[[55,-713],[92,-668]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":4,"minutes":1.4,"estimated":true,"terminal":"plain"},
+{"id":"242372835","name":"Barnyard Triple","path":[[24,-703],[-9,-693],[-40,-684],[-126,-658],[-171,-644],[-228,-628],[-263,-617],[-298,-607],[-350,-591],[-387,-580],[-396,-578]],"archetype":"triple","seats":3,"detachable":false,"rise_m":60,"minutes":3.2,"estimated":true,"terminal":"plain"},
+{"id":"1472021875","name":"Wanna Be Wild Carpet","path":[[21,-676],[-26,-602]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":11,"minutes":2.1,"estimated":true,"terminal":"plain"}
+]
+}

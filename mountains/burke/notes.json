@@ -1,0 +1,52 @@
+[
+  {
+    "id": "burke-1",
+    "targetType": "pin",
+    "title": "Lower approach",
+    "body": "High Meadows Pass is one mapped section of the ascent from Sherburne. Follow posted uphill markings and check pass requirements.",
+    "category": "access",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T09:36:00Z",
+    "coordinates": [44.586832, -71.909321]
+  },
+  {
+    "id": "burke-2",
+    "targetType": "pin",
+    "title": "Big Dipper and Deer Run",
+    "body": "This mapped segment follows part of the day route. The gap between it and High Meadows Pass is intentional. Check local closures and avoid race training areas.",
+    "category": "access",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T09:36:00Z",
+    "coordinates": [44.576725, -71.893068]
+  },
+  {
+    "id": "burke-3",
+    "targetType": "offmap",
+    "targetId": "kingdom",
+    "title": "Darling Hill Nordic access",
+    "body": "The marker locates Mountain View Farm, a landmark on Darling Hill. Check Kingdom Trails for current winter routes and passes. Summer bike trails do not imply ski access.",
+    "category": "access",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T09:36:00Z"
+  },
+  {
+    "id": "burke-4",
+    "targetType": "offmap",
+    "targetId": "19689852",
+    "title": "CCC Road",
+    "body": "A section of this road shares the mapped Jungle glade. The forest track does not establish a winter exit or permission to cross private land.",
+    "category": "access",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T09:36:00Z"
+  },
+  {
+    "id": "burke-5",
+    "targetType": "offmap",
+    "targetId": "19690185",
+    "title": "Victory Road",
+    "body": "This gravel road continues beyond the mapped area. The line does not establish a ski route into Victory Basin. Check winter road access and land restrictions.",
+    "category": "access",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T09:36:00Z"
+  }
+]

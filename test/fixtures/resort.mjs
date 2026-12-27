@@ -1,0 +1,362 @@
+// An invented resort. It exercises every archetype and optional field without
+// real data, so tests that use it cannot pass because of one mountain's shape.
+import { encodeGrid } from "../../engine/pack.js";
+
+const RADIUS = 2000,
+  SPACING = 10,
+  SIZE = (2 * RADIUS) / SPACING + 1,
+  FAR = 81,
+  FAR_SPACING = 125,
+  CANOPY = 1024;
+const ground = (x, z) =>
+  420 + 430 * Math.exp(-(x * x + z * z) / 1.6e6) + 6 * Math.sin(x / 90);
+
+export function resort(change = {}) {
+  const dem = new Uint16Array(SIZE * SIZE),
+    hazards = new Uint8Array(2 * SIZE * SIZE);
+  for (let j = 0; j < SIZE; j++)
+    for (let i = 0; i < SIZE; i++) {
+      const x = i * SPACING - RADIUS,
+        z = j * SPACING - RADIUS,
+        k = j * SIZE + i;
+      dem[k] = Math.round(ground(x, z) * 4);
+      hazards[SIZE * SIZE + k] = 14;
+    }
+  for (let j = 210; j < 230; j++)
+    for (let i = 210; i < 230; i++) hazards[j * SIZE + i] = 2;
+  const far = new Uint16Array(FAR * FAR).map((_, k) =>
+    Math.round(
+      4 *
+        ground(
+          ((k % FAR) - 40) * FAR_SPACING,
+          (Math.floor(k / FAR) - 40) * FAR_SPACING,
+        ),
+    ),
+  );
+  const canopy = new Uint8Array(CANOPY * CANOPY).fill(2);
+  const day = (closedLift, closedTrail) => ({
+    lifts: {
+      tram: { open: true, wait_min: 12 },
+      cabin: { open: true, wait_min: 3 },
+      bubble: { open: true, wait_min: 9 },
+      [closedLift]: { open: false },
+    },
+    closedTrails: [closedTrail],
+  });
+  const reading = { temp: 20, wind: 12, snow: 1.5, low: 11, high: 24 };
+  const report = (time) => ({
+    time,
+    summit: reading,
+    base: { ...reading, temp: 28 },
+    cloud: 40,
+    snowing: false,
+    wet: false,
+    fog: false,
+  });
+  const line = (...points) => points;
+  const lift = (id, name, archetype, seats, path, extra = {}) => ({
+    id,
+    name,
+    archetype,
+    seats,
+    path,
+    rise_m: 200,
+    minutes: 6,
+    estimated: true,
+    ...extra,
+  });
+  return {
+    mountain: {
+      format: "OpenSkiMountainPack",
+      version: 1,
+      id: "testberg-xx",
+      slug: "testberg",
+      name: "Testberg",
+      region: "Nowhere",
+      state: "Imaginary",
+      country: "CA",
+      center: [46, -73],
+      bounds: [-73.026, 45.982, -72.974, 46.018],
+      timezone: "America/Toronto",
+      projection: { origin: [46, -73], metersPerDegree: [111100, 77300] },
+      radius_m: RADIUS,
+      elevation: { summit_m: 850, base_m: 480 },
+      nightSkiing: { available: true, source: "fixture" },
+      terrain: {
+        dem: {
+          file: "dem.bin",
+          size: SIZE,
+          type: "uint16",
+          spacing_m: SPACING,
+          scale: 0.25,
+        },
+        far: {
+          file: "far.bin",
+          size: FAR,
+          type: "uint16",
+          spacing_m: FAR_SPACING,
+          scale: 0.25,
+        },
+        canopy: { file: "canopy.bin", size: CANOPY, type: "uint8" },
+        hazards: {
+          file: "hazards.bin",
+          size: SIZE,
+          type: "uint8",
+          planes: 2,
+          resolution_m: 10,
+          cliffs: false,
+        },
+      },
+      areas: [
+        { name: "Summit", point: [0, 0] },
+        { name: "Village", point: [900, 900] },
+      ],
+      cameras: [
+        {
+          name: "Overview",
+          icon: "peak",
+          target: [0, 0],
+          eye: [1500, 900, 1900],
+        },
+        {
+          name: "Steep",
+          icon: "angle",
+          target: [100, 100],
+          eye: [500, 700, 900],
+          layers: ["steepness"],
+        },
+        {
+          name: "Cabins",
+          target: [500, 500],
+          eye: [900, 900, 900],
+          labels: ["cabin"],
+        },
+      ],
+      attribution: [{ text: "Invented for tests" }],
+      license: { data: "CC0-1.0" },
+      generated: { at: "2026-12-27T00:00:00Z", by: "fixture" },
+    },
+    trails: {
+      license: "CC0-1.0",
+      features: [
+        [
+          "t1",
+          "First Steps",
+          "novice",
+          {},
+          line([300, 300], [600, 700], [900, 880]),
+        ],
+        [
+          "t2",
+          "Long Way",
+          "easy",
+          { lit: true },
+          line([0, 20], [-300, 500], [-200, 1200]),
+        ],
+        [
+          "t3",
+          "Middle",
+          "intermediate",
+          {},
+          line([20, 0], [600, -100], [1200, 200]),
+        ],
+        ["t4", "Drop", "advanced", {}, line([0, -20], [100, -600], [0, -1200])],
+        [
+          "t5",
+          "Woods",
+          "expert",
+          { glade: true },
+          line([-20, 0], [-700, 0], [-1400, 100]),
+        ],
+        ["t6", "", null, {}, line([-500, -500], [-900, -900])],
+      ].map(([id, name, difficulty, extra, path]) => ({
+        id,
+        name,
+        difficulty,
+        path,
+        length_m: 900,
+        drop_m: 210,
+        maxSlope_deg: 24,
+        ...extra,
+      })),
+    },
+    lifts: {
+      license: "CC0-1.0",
+      features: [
+        lift(
+          "tram",
+          "Sky Tram",
+          "tram",
+          60,
+          line([900, 900], [450, 450], [10, 10]),
+        ),
+        lift(
+          "cabin",
+          "Valley Cabin",
+          "gondola",
+          8,
+          line([1300, 0], [700, 0], [30, 0]),
+          {
+            label: "Valley",
+            color: "#d9480f",
+          },
+        ),
+        lift(
+          "cabin2",
+          "Ridge Cabin",
+          "gondola",
+          8,
+          line([30, 0], [-300, -200], [-700, -300]),
+        ),
+        lift(
+          "bubble",
+          "Orange Six",
+          "bubble-6",
+          6,
+          line([0, 1200], [0, 600], [0, 30]),
+          {
+            detachable: true,
+            color: "#ff7a00",
+          },
+        ),
+        lift(
+          "old",
+          "Old Double",
+          "double",
+          2,
+          line([-1200, 0], [-600, 0], [-40, 0]),
+        ),
+        lift(
+          "bar",
+          "Learner T-Bar",
+          "surface",
+          2,
+          line([500, 900], [420, 760]),
+        ),
+        lift("rug", "Magic Rug", "carpet", 1, line([800, 950], [780, 900])),
+      ],
+    },
+    backcountry: {
+      license: "CC0-1.0",
+      features: [
+        {
+          id: "b1",
+          name: "Far Traverse",
+          kind: "tour",
+          path: line([-1500, -1500], [-300, -700]),
+        },
+        {
+          id: "b2",
+          name: "Forgotten Cut",
+          kind: "cut",
+          path: line([-900, 900], [-1300, 1500]),
+          accessLabel: "Private land",
+          featured: true,
+        },
+        {
+          id: "b3",
+          name: "Forest track",
+          kind: "track",
+          path: line([1500, 1500], [1100, 1300]),
+        },
+        {
+          id: "b4",
+          name: "Old Shelter",
+          kind: "hike",
+          point: [-1100, -400],
+          approximate: true,
+        },
+      ],
+    },
+    lodges: {
+      license: "CC0-1.0",
+      lodges: [
+        {
+          id: "base",
+          name: "Base Lodge",
+          point: [900, 940],
+          dining: "Soup and bread.",
+          busyness: {
+            from: 8,
+            typical: [0.2, 0.3, 0.3, 0.5, 0.8, 0.7, 0.4, 0.3, 0.2],
+          },
+        },
+        { id: "hut", name: "Top Hut", point: [40, -40] },
+      ],
+      places: [
+        {
+          id: "p1",
+          name: "Testberg Peak",
+          kind: "peak",
+          point: [0, 0],
+          description: "The top.",
+        },
+        {
+          id: "aid",
+          name: "First aid · Ski patrol",
+          kind: "patrol",
+          point: [900, 940],
+          lodge: "base",
+          description: "Ask at the desk.",
+        },
+      ],
+      buildings: [
+        {
+          name: "Base Lodge",
+          height_m: 22,
+          path: line(
+            [880, 920],
+            [920, 920],
+            [920, 960],
+            [880, 960],
+            [880, 920],
+          ),
+        },
+        { path: line([20, -50], [50, -50], [50, -30], [20, -30], [20, -50]) },
+      ],
+    },
+    streams: {
+      license: "CC0-1.0",
+      features: [
+        { name: "Brook", path: line([-200, 200], [-900, 1800]) },
+        {
+          lake: true,
+          path: line([1400, 1000], [1600, 1000], [1600, 1200], [1400, 1000]),
+        },
+      ],
+    },
+    roads: {
+      license: "CC0-1.0",
+      features: [{ name: "Hill Road", path: line([900, 1000], [1000, 1900]) }],
+    },
+    notes: [
+      {
+        id: "n1",
+        targetType: "offmap",
+        targetId: "b2",
+        category: "access",
+        title: "Crosses private land",
+        body: "Ask the owner before you go.",
+        author: "Tester",
+        createdAt: "2026-12-01T00:00:00Z",
+      },
+    ],
+    operations: {
+      illustrative: true,
+      source: "fixture",
+      today: day("old", "t4"),
+      previous: day("cabin2", "t3"),
+    },
+    weather: {
+      today: report("2026-12-27T15:00:00Z"),
+      previous: report("2026-12-26T17:00:00Z"),
+    },
+    grids: {
+      dem: encodeGrid(dem, SIZE),
+      far: encodeGrid(far, FAR),
+      canopy: encodeGrid(canopy, CANOPY),
+      hazards: encodeGrid(hazards, SIZE),
+    },
+    ...change,
+  };
+}

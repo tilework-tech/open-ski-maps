@@ -1,0 +1,303 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "sugarbush-vermont",
+  "name": "Sugarbush",
+  "slug": "sugarbush",
+  "region": "Ice Coast",
+  "state": "Vermont",
+  "country": "US",
+  "website": "https://www.sugarbush.com/",
+  "center": [44.153, -72.92],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [-72.9302, 44.12536, -72.89234, 44.17938],
+  "elevation": {
+    "summit_m": 1239,
+    "base_m": 455
+  },
+  "lifts": {
+    "19723217": {
+      "name": "Gate House Express Quad",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": true,
+      "minutes": 3.9
+    },
+    "32220826": {
+      "name": "Summit Quad",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "minutes": 6.4
+    },
+    "32220836": {
+      "name": "Green Mountain Express Quad",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": true,
+      "minutes": 5.7
+    },
+    "32220900": {
+      "name": "North Ridge Express Quad",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": true,
+      "minutes": 5.1
+    },
+    "32220921": {
+      "name": "Sunshine Quad",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "minutes": 4.8
+    },
+    "32221009": {
+      "name": "Inverness Quad",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "minutes": 8
+    },
+    "32584083": {
+      "name": "Village Quad",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "minutes": 4.2
+    },
+    "32585146": {
+      "name": "North Lynx Triple",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false
+    },
+    "44972460": {
+      "name": "Heaven's Gate Quad",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "minutes": 8
+    },
+    "44972462": {
+      "name": "Castlerock Double",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false,
+      "minutes": 15.7,
+      "skipTowers": [6, 11]
+    },
+    "44972464": {
+      "name": "Welcome Mat",
+      "archetype": "carpet",
+      "seats": 1
+    },
+    "44972466": {
+      "name": "Valley House Quad",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "minutes": 7.8
+    },
+    "44972468": {
+      "name": "Super Bravo Express Quad",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": true,
+      "minutes": 5.7
+    },
+    "44992147": {
+      "name": "Slide Brook Express Quad",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": true,
+      "transfer": true,
+      "minutes": 10
+    },
+    "235487980": {
+      "name": "Sun Kid Teaching Lift",
+      "archetype": "carpet",
+      "seats": 1
+    },
+    "235497470": {
+      "name": "Tommy's Toy",
+      "archetype": "surface",
+      "seats": 1
+    },
+    "235499055": null,
+    "235499057": null
+  },
+  "corridors": {
+    "391736": "Long Trail",
+    "7137330": "Catamount Trail"
+  },
+  "routes": {
+    "19724402": {
+      "name": "Slide Brook Road",
+      "kind": "track"
+    }
+  },
+  "backcountry": {
+    "19724402": {
+      "featured": true
+    }
+  },
+  "markers": [
+    {
+      "id": "slide-brook-basin",
+      "name": "Slide Brook Basin",
+      "kind": "tour",
+      "coordinates": [44.158545, -72.908838],
+      "approximate": true,
+      "accessLabel": "Unpatrolled terrain"
+    }
+  ],
+  "lodges": {
+    "32587077": {
+      "name": "Mt. Ellen Base Lodge",
+      "url": "https://www.sugarbush.com/",
+      "description": "The northern base at the end of Mount Ellen Road."
+    },
+    "44972333": {
+      "name": "Lincoln Peak Village",
+      "url": "https://www.sugarbush.com/",
+      "description": "Village center, marked at the hotel on 102 Forest Drive."
+    },
+    "44972483": {
+      "name": "Allyn's Lodge",
+      "url": "https://www.sugarbush.com/",
+      "description": "An on-mountain restaurant near the upper end of Super Bravo."
+    },
+    "44972489": {
+      "name": "Gate House Lodge",
+      "url": "https://www.sugarbush.com/",
+      "description": "At the foot of the Gate House Express in Lincoln Peak Village."
+    },
+    "44972491": {
+      "name": "Valley House Lodge",
+      "url": "https://www.sugarbush.com/",
+      "description": "Restaurant at the southern edge of the Lincoln Peak base area."
+    }
+  },
+  "places": {
+    "Lincoln Peak": {
+      "description": "Southern summit above Heaven’s Gate Quad, on the Long Trail.",
+      "url": "https://www.sugarbush.com/"
+    },
+    "Mount Ellen": {
+      "description": "The northern summit, above the Summit Quad.",
+      "url": "https://www.sugarbush.com/"
+    }
+  },
+  "roads": [
+    "Sugarbush Access Road",
+    "Mount Ellen Road",
+    "Sugarbush Village Road",
+    "German Flats Road"
+  ],
+  "areas": [
+    {
+      "name": "Lincoln Peak",
+      "coordinates": [44.126978, -72.927937]
+    },
+    {
+      "name": "Mount Ellen",
+      "coordinates": [44.160129, -72.928875]
+    },
+    {
+      "name": "Gate House Lodge",
+      "coordinates": [44.135871, -72.8957]
+    },
+    {
+      "name": "Mt. Ellen Base Lodge",
+      "coordinates": [44.177527, -72.9018]
+    },
+    {
+      "name": "Allyn's Lodge",
+      "coordinates": [44.128365, -72.915775]
+    },
+    {
+      "name": "Valley House Lodge",
+      "coordinates": [44.134728, -72.896062]
+    },
+    {
+      "name": "Lincoln Peak Village",
+      "coordinates": [44.135871, -72.894725]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Both peaks",
+      "target": [620, 448],
+      "elevation_m": 921,
+      "eye": [7220, 2260, -830],
+      "width_m": 7400,
+      "readout": [620, 448],
+      "narrow": {
+        "target": [540, 50],
+        "elevation_m": 856,
+        "eye": [4200, 4200, -7750]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Lincoln Peak",
+      "target": [670, 1960],
+      "elevation_m": 895,
+      "eye": [2660, 980, -1270],
+      "width_m": 3900,
+      "readout": [670, 1960],
+      "icon": "camera"
+    },
+    {
+      "name": "Slide Brook Basin",
+      "target": [560, -480],
+      "elevation_m": 834,
+      "eye": [1700, 1590, 490],
+      "width_m": 3400,
+      "readout": [560, -480],
+      "icon": "camera"
+    },
+    {
+      "name": "Top-down",
+      "target": [550, 50],
+      "elevation_m": 740,
+      "eye": [0, 11200, 1],
+      "width_m": 7700,
+      "readout": [550, 50],
+      "icon": "focus"
+    },
+    {
+      "name": "Mount Ellen",
+      "target": [400, -1670],
+      "elevation_m": 844,
+      "eye": [2510, 1090, -1460],
+      "width_m": 3900,
+      "readout": [400, -1670],
+      "icon": "camera"
+    },
+    {
+      "name": "Castlerock",
+      "target": [-40, 1550],
+      "elevation_m": 955,
+      "eye": [1180, 690, 510],
+      "width_m": 2400,
+      "readout": [-40, 1550],
+      "icon": "camera"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [44.1269743, -72.9279397],
+      "elevation_m": 1210
+    },
+    "base": {
+      "coordinates": [44.1358713, -72.8956993],
+      "elevation_m": 495
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/BTV/101,42/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KMPV/observations?limit=240",
+      "label": "NWS Burlington and KMPV"
+    }
+  }
+}

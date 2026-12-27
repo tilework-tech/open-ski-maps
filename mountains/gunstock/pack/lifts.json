@@ -1,0 +1,12 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"18796615","name":"Panorama High Speed Quad","path":[[-58,-300],[-130,-188],[-176,-116],[-214,-56],[-262,21],[-301,83],[-345,153],[-393,233],[-448,320],[-503,409],[-560,502],[-622,602],[-676,688],[-710,743],[-758,820],[-820,919],[-860,983],[-927,1092],[-979,1177],[-1025,1251],[-1056,1303]],"archetype":"quad","seats":4,"detachable":true,"rise_m":396,"minutes":7,"estimated":false,"terminal":"dome"},
+{"id":"18796617","name":"Ramrod Quad","path":[[-147,-326],[-207,-276],[-239,-245],[-287,-196],[-326,-161],[-374,-115],[-427,-64],[-542,46]],"archetype":"quad","seats":4,"detachable":false,"rise_m":125,"minutes":4,"estimated":false,"terminal":"plain"},
+{"id":"18805701","name":"Penny Pitou Silver Medal Quad","path":[[-188,-479],[-214,-487],[-258,-502],[-328,-523],[-395,-542],[-447,-558],[-542,-580]],"archetype":"quad","seats":4,"detachable":false,"rise_m":50,"minutes":3,"estimated":false,"terminal":"plain"},
+{"id":"219686231","name":"Pistol Triple","path":[[51,-158],[45,-122],[39,-72],[28,21],[18,113],[12,214],[-3,320],[-12,412],[-24,514],[-29,560],[-31,603]],"archetype":"triple","seats":3,"detachable":false,"rise_m":169,"minutes":6,"estimated":false,"terminal":"plain"},
+{"id":"219687928","name":"Tiger Triple","path":[[-304,-417],[-327,-392],[-402,-298],[-443,-247],[-480,-200],[-573,-83],[-614,-34],[-668,34],[-714,91],[-796,192],[-813,217]],"archetype":"triple","seats":3,"detachable":false,"rise_m":218,"minutes":3,"estimated":false,"terminal":"plain"},
+{"id":"242367011","name":"Wonder Carpet","path":[[-194,-405],[-231,-400]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":2,"minutes":0.9,"estimated":true,"terminal":"plain"}
+]
+}

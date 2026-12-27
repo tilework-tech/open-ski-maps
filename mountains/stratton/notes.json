@@ -1,0 +1,22 @@
+[
+  {
+    "id": "stratton-30907748",
+    "targetType": "lift",
+    "targetId": "30907748",
+    "title": "Beyond the gondola",
+    "body": "The Long Trail and Appalachian Trail share the ridge beyond the lift. The Stratton Pond Trail is a separate hiking corridor. Winter access and skiability are unverified.",
+    "category": "backcountry",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T08:50:00Z"
+  },
+  {
+    "id": "stratton-885645018",
+    "targetType": "trail",
+    "targetId": "885645018",
+    "title": "Test Pilot woods",
+    "body": "The glade outline and line are separate OSM surveys. The snow lanes represent lower tree density, not individual openings.",
+    "category": "tip",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T08:50:00Z"
+  }
+]

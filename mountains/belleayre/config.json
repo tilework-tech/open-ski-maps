@@ -1,0 +1,287 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "belleayre",
+  "name": "Belleayre Mountain Ski Center",
+  "slug": "belleayre",
+  "region": "Ice Coast",
+  "state": "New York",
+  "country": "US",
+  "website": "https://www.belleayre.com/",
+  "center": [42.12957, -74.50124],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [-74.52369, 42.11939, -74.49939, 42.14232],
+  "elevation": {
+    "summit_m": 1045,
+    "base_m": 616
+  },
+  "lifts": {
+    "158017197": {
+      "name": "Hawk Quad",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain",
+      "minutes": 5
+    },
+    "158022243": {
+      "name": "Overlook Quad",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain",
+      "minutes": 3
+    },
+    "158089780": {
+      "name": "Belleayre Express",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": true,
+      "terminal": "wedge",
+      "minutes": 3
+    },
+    "158099560": {
+      "name": "Kaatskill Katerpillar",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "256330905": {
+      "name": "Lightning Quad",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain",
+      "minutes": 5
+    },
+    "751412810": {
+      "name": "Catskill Thunder Gondola",
+      "archetype": "gondola",
+      "seats": 8,
+      "detachable": true,
+      "terminal": "wedge",
+      "minutes": 6.4
+    },
+    "1337599613": {
+      "name": "Running Bear",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "1337599614": {
+      "name": "Little Creek",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "trails": {
+    "158017195": {
+      "difficulty": null
+    },
+    "385856424": {
+      "difficulty": null
+    },
+    "385856426": {
+      "difficulty": null
+    },
+    "385856427": {
+      "difficulty": null
+    },
+    "385856429": {
+      "difficulty": null
+    },
+    "385864870": {
+      "difficulty": null
+    }
+  },
+  "formerWays": [
+    1362769392, 1362769393, 1362769394, 1362769395, 1362769396, 1362769397,
+    1362769398, 1362769399, 1362769400, 1362769401, 1362769404, 1362769405,
+    1362769406, 1362769408, 1362769410, 1362769411, 1362769412, 1362769413,
+    1362769414, 1362769415, 1362769418
+  ],
+  "routes": {
+    "1095500633": {
+      "name": "Porcupine Path · Nordic J",
+      "kind": "tour"
+    }
+  },
+  "backcountry": {
+    "1095500633": {
+      "accessLabel": "Nordic trail · Confirm access locally"
+    },
+    "1362769392": {
+      "accessLabel": "Private land · No access assumed"
+    },
+    "1362769393": {
+      "accessLabel": "Private land · No access assumed"
+    },
+    "1362769394": {
+      "accessLabel": "Private land · No access assumed"
+    },
+    "1362769395": {
+      "accessLabel": "Private land · No access assumed"
+    },
+    "1362769396": {
+      "accessLabel": "Private land · No access assumed"
+    },
+    "1362769397": {
+      "accessLabel": "Private land · No access assumed"
+    },
+    "1362769398": {
+      "accessLabel": "Private land · No access assumed"
+    },
+    "1362769399": {
+      "accessLabel": "Private land · No access assumed"
+    },
+    "1362769400": {
+      "accessLabel": "Private land · No access assumed"
+    },
+    "1362769401": {
+      "accessLabel": "Private land · No access assumed"
+    },
+    "1362769404": {
+      "accessLabel": "Private land · No access assumed"
+    },
+    "1362769405": {
+      "accessLabel": "Private land · No access assumed"
+    },
+    "1362769406": {
+      "accessLabel": "Private land · No access assumed"
+    },
+    "1362769408": {
+      "accessLabel": "Private land · No access assumed"
+    },
+    "1362769410": {
+      "accessLabel": "Private land · No access assumed"
+    },
+    "1362769411": {
+      "accessLabel": "Private land · No access assumed"
+    },
+    "1362769412": {
+      "accessLabel": "Private land · No access assumed"
+    },
+    "1362769413": {
+      "accessLabel": "Private land · No access assumed"
+    },
+    "1362769414": {
+      "accessLabel": "Private land · No access assumed"
+    },
+    "1362769415": {
+      "accessLabel": "Private land · No access assumed"
+    },
+    "1362769418": {
+      "accessLabel": "Private land · No access assumed"
+    }
+  },
+  "lodges": {
+    "290539469": {
+      "name": "Sunset Lodge",
+      "description": "Near the upper terminal of Belleayre Express.",
+      "dining": "Check current summit services before heading up.",
+      "services": "Summit ridge",
+      "url": "https://www.belleayre.com/"
+    },
+    "304815084": {
+      "name": "Overlook Lodge",
+      "description": "Upper base above the Overlook Quad loading area.",
+      "dining": "Confirm services and hours locally.",
+      "services": "Upper base",
+      "url": "https://www.belleayre.com/"
+    },
+    "1101272251": {
+      "name": "Discovery Lodge",
+      "description": "Lower base by Catskill Thunder Gondola and the beginner lifts.",
+      "dining": "Check posted hours and availability.",
+      "services": "Galli Curci Road · Lower base",
+      "url": "https://www.belleayre.com/"
+    }
+  },
+  "places": {
+    "Belleayre Express summit": {
+      "kind": "station",
+      "coordinates": [42.123637, -74.511932]
+    }
+  },
+  "roads": ["Galli Curci Road", "State Route 28"],
+  "areas": [
+    {
+      "name": "Discovery",
+      "coordinates": [42.140986, -74.501675]
+    },
+    {
+      "name": "Overlook",
+      "coordinates": [42.130353, -74.505642]
+    },
+    {
+      "name": "Sunset",
+      "coordinates": [42.123574, -74.512742]
+    },
+    {
+      "name": "Gondola Peak",
+      "coordinates": [42.128292, -74.518958]
+    },
+    {
+      "name": "Express summit",
+      "coordinates": [42.123637, -74.511932]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Full mountain",
+      "target": [-670, -330],
+      "elevation_m": 666.1290322580645,
+      "eye": [1760, 1820, -3650],
+      "width_m": 5553,
+      "narrow": {
+        "target": [-800, -240],
+        "elevation_m": 808.0645161290322,
+        "eye": [2020, 1760, -5030]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Discovery",
+      "target": [-190, -847],
+      "elevation_m": 682.258064516129,
+      "eye": [450, 760, -1410],
+      "width_m": 2080,
+      "icon": "camera"
+    },
+    {
+      "name": "Upper mountain",
+      "target": [-914, 272],
+      "elevation_m": 895.1612903225806,
+      "eye": [310, 940, -1750],
+      "width_m": 2513,
+      "icon": "camera"
+    },
+    {
+      "name": "Top-down",
+      "target": [-670, -188],
+      "elevation_m": 811.2903225806451,
+      "eye": [0, 4320, 1],
+      "width_m": 5400,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [42.123637, -74.511932],
+      "elevation_m": 1014
+    },
+    "base": {
+      "coordinates": [42.140986, -74.501675],
+      "elevation_m": 631
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/ALY/50,35/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KMSV/observations?limit=240",
+      "label": "NWS KMSV"
+    }
+  }
+}

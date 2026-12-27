@@ -1,0 +1,209 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "pico",
+  "name": "Pico Mountain",
+  "slug": "pico",
+  "region": "Ice Coast",
+  "state": "Vermont",
+  "country": "US",
+  "website": "https://www.picomountain.com/",
+  "center": [43.649, -72.835],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [-72.84976, 43.63868, -72.83238, 43.66269],
+  "elevation": {
+    "summit_m": 1204,
+    "base_m": 610
+  },
+  "lifts": {
+    "159736787": {
+      "name": "Knomes Knoll Triple",
+      "archetype": "triple",
+      "seats": 3,
+      "terminal": "plain"
+    },
+    "159736788": {
+      "name": "Summit Express Quad",
+      "archetype": "quad",
+      "seats": 4,
+      "terminal": "wedge"
+    },
+    "159736792": {
+      "name": "Little Pico Triple",
+      "archetype": "triple",
+      "seats": 3,
+      "terminal": "plain"
+    },
+    "159736793": {
+      "name": "Golden Express Quad",
+      "archetype": "quad",
+      "seats": 4,
+      "terminal": "wedge"
+    },
+    "255729081": null,
+    "255729082": null,
+    "1582405405": {
+      "name": "Outpost Rope Tow",
+      "archetype": "surface",
+      "seats": 1,
+      "terminal": "plain",
+      "surface": "rope"
+    }
+  },
+  "trails": {
+    "273716420": {
+      "glade": true
+    },
+    "273716425": {
+      "glade": true
+    },
+    "273716438": {
+      "glade": true
+    },
+    "556882196": {
+      "glade": true
+    },
+    "907947828": {
+      "glade": true
+    },
+    "1100861954": {
+      "difficulty": null
+    },
+    "1105838835": {
+      "difficulty": null
+    },
+    "1107164672": {
+      "glade": true
+    }
+  },
+  "corridors": {
+    "391736": "Appalachian Trail / Long Trail",
+    "392991": "Appalachian Trail / Long Trail",
+    "7137330": "Catamount Trail"
+  },
+  "routes": {
+    "19740979": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "48781537": {
+      "name": "Appalachian Trail / Long Trail",
+      "kind": "hike"
+    },
+    "334670182": {
+      "name": "Appalachian Trail / Long Trail",
+      "kind": "hike"
+    },
+    "358449663": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "585617053": {
+      "name": "Appalachian Trail / Long Trail",
+      "kind": "hike"
+    },
+    "585621875": {
+      "name": "Appalachian Trail / Long Trail",
+      "kind": "hike"
+    },
+    "585621876": {
+      "name": "Appalachian Trail / Long Trail",
+      "kind": "hike"
+    },
+    "760654022": {
+      "name": "Killington–Pico Interconnect",
+      "kind": "tour"
+    }
+  },
+  "lodges": {
+    "731952318": {
+      "name": "Pico Base Lodge",
+      "description": "At the foot of Golden Express, just off Alpine Drive.",
+      "dining": "The Last Run Lounge occupies the third floor.",
+      "services": "Main base · Check the uphill board before setting out.",
+      "url": "https://www.picomountain.com/"
+    }
+  },
+  "roads": [
+    "Vermont Route 100",
+    "Alpine Drive",
+    "Pico Pond Road",
+    "U.S. Route 4"
+  ],
+  "areas": [
+    {
+      "name": "Base Lodge",
+      "coordinates": [43.661583, -72.843349]
+    },
+    {
+      "name": "Pico Peak",
+      "coordinates": [43.639423, -72.836412]
+    },
+    {
+      "name": "Little Pico",
+      "coordinates": [43.636174, -72.819566]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Pico Mountain",
+      "target": [-400, -180],
+      "elevation_m": 799.6774193548388,
+      "eye": [-1320, 1410, -4410],
+      "width_m": 6018,
+      "narrow": {
+        "target": [-426, -210],
+        "elevation_m": 808.0645161290322,
+        "eye": [-1060, 1380, -4150]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Summit Express",
+      "target": [-280, 495],
+      "elevation_m": 1008.0645161290322,
+      "eye": [-680, 940, -1660],
+      "width_m": 2532,
+      "icon": "camera"
+    },
+    {
+      "name": "Outpost slopes",
+      "target": [-970, -335],
+      "elevation_m": 804.8387096774194,
+      "eye": [-1400, 1060, -990],
+      "width_m": 2520,
+      "icon": "camera"
+    },
+    {
+      "name": "Top-down",
+      "target": [-380, -100],
+      "elevation_m": 811.2903225806451,
+      "eye": [0, 5550, 1],
+      "width_m": 6938,
+      "icon": "focus"
+    },
+    {
+      "name": "Little Pico",
+      "target": [-380, -890],
+      "elevation_m": 727.4193548387096,
+      "eye": [1300, 980, -1600],
+      "width_m": 2853,
+      "icon": "camera"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [43.639423, -72.836412],
+      "elevation_m": 1204
+    },
+    "base": {
+      "coordinates": [43.661583, -72.843349],
+      "elevation_m": 611
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/BTV/107,20/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KRUT/observations?limit=240",
+      "label": "NWS KRUT"
+    }
+  }
+}

@@ -1,172 +1,19 @@
 [
-  {
-    "id": "killington-760654022",
-    "targetType": "offmap",
-    "targetId": "760654022",
-    "category": "backcountry",
-    "title": "Seasonal uphill corridor",
-    "body": "Links Killington and Pico. Check the uphill pass, waiver and current route status. The Old Swirl extension beyond the boundary is unmaintained and unchecked. Backcountry gear and skills are essential.",
-    "author": "Open Ski Maps",
-    "createdAt": "2026-12-27T00:00:00Z"
-  },
-  {
-    "id": "killington-1509284160",
-    "targetType": "offmap",
-    "targetId": "1509284160",
-    "category": "closure",
-    "title": "Former Ramshead summit cut",
-    "body": "Former ski cut on the northwest flank behind Snowdon and Ramshead. Outside the lift-maintained trail network. No resort maintenance or patrol is implied.",
-    "author": "Open Ski Maps",
-    "createdAt": "2026-12-27T00:00:00Z"
-  },
-  {
-    "id": "killington-1509284161",
-    "targetType": "offmap",
-    "targetId": "1509284161",
-    "category": "closure",
-    "title": "Former Ramshead summit cut",
-    "body": "Former ski cut on the northwest flank behind Snowdon and Ramshead. Outside the lift-maintained trail network. No resort maintenance or patrol is implied.",
-    "author": "Open Ski Maps",
-    "createdAt": "2026-12-27T00:00:00Z"
-  },
-  {
-    "id": "killington-1509284162",
-    "targetType": "offmap",
-    "targetId": "1509284162",
-    "category": "closure",
-    "title": "Former Ramshead summit cut",
-    "body": "Former ski cut on the northwest flank behind Snowdon and Ramshead. Outside the lift-maintained trail network. No resort maintenance or patrol is implied.",
-    "author": "Open Ski Maps",
-    "createdAt": "2026-12-27T00:00:00Z"
-  },
-  {
-    "id": "killington-1509284163",
-    "targetType": "offmap",
-    "targetId": "1509284163",
-    "category": "closure",
-    "title": "Former Ramshead summit cut",
-    "body": "Former ski cut on the northwest flank behind Snowdon and Ramshead. Outside the lift-maintained trail network. No resort maintenance or patrol is implied.",
-    "author": "Open Ski Maps",
-    "createdAt": "2026-12-27T00:00:00Z"
-  },
-  {
-    "id": "killington-1509284164",
-    "targetType": "offmap",
-    "targetId": "1509284164",
-    "category": "closure",
-    "title": "Former Ramshead summit cut",
-    "body": "Former ski cut on the northwest flank behind Snowdon and Ramshead. Outside the lift-maintained trail network. No resort maintenance or patrol is implied.",
-    "author": "Open Ski Maps",
-    "createdAt": "2026-12-27T00:00:00Z"
-  },
-  {
-    "id": "killington-1509284165",
-    "targetType": "offmap",
-    "targetId": "1509284165",
-    "category": "closure",
-    "title": "Former Ramshead summit cut",
-    "body": "Former ski cut on the northwest flank behind Snowdon and Ramshead. Outside the lift-maintained trail network. No resort maintenance or patrol is implied.",
-    "author": "Open Ski Maps",
-    "createdAt": "2026-12-27T00:00:00Z"
-  },
-  {
-    "id": "killington-1509390700",
-    "targetType": "offmap",
-    "targetId": "1509390700",
-    "category": "closure",
-    "title": "Lower Sunrise · No lift return",
-    "body": "Decommissioned around 1998 when the Northeast Passage triple was shortened. The lower area crosses private land used for Killington snowmobile tours. Entering without permission risks trespassing.",
-    "author": "Open Ski Maps",
-    "createdAt": "2026-12-27T00:00:00Z"
-  },
-  {
-    "id": "killington-1509390701",
-    "targetType": "offmap",
-    "targetId": "1509390701",
-    "category": "closure",
-    "title": "Lower Sunrise · No lift return",
-    "body": "Decommissioned around 1998 when the Northeast Passage triple was shortened. The lower area crosses private land used for Killington snowmobile tours. Entering without permission risks trespassing.",
-    "author": "Open Ski Maps",
-    "createdAt": "2026-12-27T00:00:00Z"
-  },
-  {
-    "id": "killington-1509390702",
-    "targetType": "offmap",
-    "targetId": "1509390702",
-    "category": "closure",
-    "title": "Lower Sunrise · No lift return",
-    "body": "Decommissioned around 1998 when the Northeast Passage triple was shortened. The lower area crosses private land used for Killington snowmobile tours. Entering without permission risks trespassing.",
-    "author": "Open Ski Maps",
-    "createdAt": "2026-12-27T00:00:00Z"
-  },
-  {
-    "id": "killington-1509390703",
-    "targetType": "offmap",
-    "targetId": "1509390703",
-    "category": "closure",
-    "title": "Lower Sunrise · No lift return",
-    "body": "Decommissioned around 1998 when the Northeast Passage triple was shortened. The lower area crosses private land used for Killington snowmobile tours. Entering without permission risks trespassing.",
-    "author": "Open Ski Maps",
-    "createdAt": "2026-12-27T00:00:00Z"
-  },
-  {
-    "id": "killington-1509390704",
-    "targetType": "offmap",
-    "targetId": "1509390704",
-    "category": "closure",
-    "title": "Lower Sunrise · No lift return",
-    "body": "Decommissioned around 1998 when the Northeast Passage triple was shortened. The lower area crosses private land used for Killington snowmobile tours. Entering without permission risks trespassing.",
-    "author": "Open Ski Maps",
-    "createdAt": "2026-12-27T00:00:00Z"
-  },
-  {
-    "id": "killington-1509390705",
-    "targetType": "offmap",
-    "targetId": "1509390705",
-    "category": "closure",
-    "title": "Lower Sunrise · No lift return",
-    "body": "Decommissioned around 1998 when the Northeast Passage triple was shortened. The lower area crosses private land used for Killington snowmobile tours. Entering without permission risks trespassing.",
-    "author": "Open Ski Maps",
-    "createdAt": "2026-12-27T00:00:00Z"
-  },
-  {
-    "id": "killington-1509390706",
-    "targetType": "offmap",
-    "targetId": "1509390706",
-    "category": "closure",
-    "title": "Lower Sunrise · No lift return",
-    "body": "Decommissioned around 1998 when the Northeast Passage triple was shortened. The lower area crosses private land used for Killington snowmobile tours. Entering without permission risks trespassing.",
-    "author": "Open Ski Maps",
-    "createdAt": "2026-12-27T00:00:00Z"
-  },
-  {
-    "id": "killington-1509390707",
-    "targetType": "offmap",
-    "targetId": "1509390707",
-    "category": "closure",
-    "title": "Lower Sunrise · No lift return",
-    "body": "Decommissioned around 1998 when the Northeast Passage triple was shortened. The lower area crosses private land used for Killington snowmobile tours. Entering without permission risks trespassing.",
-    "author": "Open Ski Maps",
-    "createdAt": "2026-12-27T00:00:00Z"
-  },
-  {
-    "id": "killington-1509391101",
-    "targetType": "offmap",
-    "targetId": "1509391101",
-    "category": "closure",
-    "title": "Lower Sunrise · No lift return",
-    "body": "Decommissioned around 1998 when the Northeast Passage triple was shortened. The lower area crosses private land used for Killington snowmobile tours. Entering without permission risks trespassing.",
-    "author": "Open Ski Maps",
-    "createdAt": "2026-12-27T00:00:00Z"
-  },
-  {
-    "id": "killington-upper-juggernaut",
-    "targetType": "offmap",
-    "targetId": "upper-juggernaut",
-    "category": "closure",
-    "title": "Year-round habitat closure",
-    "body": "The cut behind Peak Lodge above Solitude is former Upper Juggernaut. It closed permanently around 2018 to protect Bicknell’s thrush habitat when the South Ridge Quad returned. Not an active ski trail. Marker location is approximate.",
-    "author": "Open Ski Maps",
-    "createdAt": "2026-12-27T00:00:00Z"
-  }
+{"id":"killington-760654022","targetType":"offmap","targetId":"760654022","category":"backcountry","title":"Seasonal uphill corridor","body":"Links Killington and Pico. Check the uphill pass, waiver and current route status. The Old Swirl extension beyond the boundary is unmaintained and unchecked. Backcountry gear and skills are essential.","author":"Open Ski Maps","createdAt":"2026-12-27T00:00:00Z"},
+{"id":"killington-1509284160","targetType":"offmap","targetId":"1509284160","category":"closure","title":"Former Ramshead summit cut","body":"Former ski cut on the northwest flank behind Snowdon and Ramshead. Outside the lift-maintained trail network. No resort maintenance or patrol is implied.","author":"Open Ski Maps","createdAt":"2026-12-27T00:00:00Z"},
+{"id":"killington-1509284161","targetType":"offmap","targetId":"1509284161","category":"closure","title":"Former Ramshead summit cut","body":"Former ski cut on the northwest flank behind Snowdon and Ramshead. Outside the lift-maintained trail network. No resort maintenance or patrol is implied.","author":"Open Ski Maps","createdAt":"2026-12-27T00:00:00Z"},
+{"id":"killington-1509284162","targetType":"offmap","targetId":"1509284162","category":"closure","title":"Former Ramshead summit cut","body":"Former ski cut on the northwest flank behind Snowdon and Ramshead. Outside the lift-maintained trail network. No resort maintenance or patrol is implied.","author":"Open Ski Maps","createdAt":"2026-12-27T00:00:00Z"},
+{"id":"killington-1509284163","targetType":"offmap","targetId":"1509284163","category":"closure","title":"Former Ramshead summit cut","body":"Former ski cut on the northwest flank behind Snowdon and Ramshead. Outside the lift-maintained trail network. No resort maintenance or patrol is implied.","author":"Open Ski Maps","createdAt":"2026-12-27T00:00:00Z"},
+{"id":"killington-1509284164","targetType":"offmap","targetId":"1509284164","category":"closure","title":"Former Ramshead summit cut","body":"Former ski cut on the northwest flank behind Snowdon and Ramshead. Outside the lift-maintained trail network. No resort maintenance or patrol is implied.","author":"Open Ski Maps","createdAt":"2026-12-27T00:00:00Z"},
+{"id":"killington-1509284165","targetType":"offmap","targetId":"1509284165","category":"closure","title":"Former Ramshead summit cut","body":"Former ski cut on the northwest flank behind Snowdon and Ramshead. Outside the lift-maintained trail network. No resort maintenance or patrol is implied.","author":"Open Ski Maps","createdAt":"2026-12-27T00:00:00Z"},
+{"id":"killington-1509390700","targetType":"offmap","targetId":"1509390700","category":"closure","title":"Lower Sunrise · No lift return","body":"Decommissioned around 1998 when the Northeast Passage triple was shortened. The lower area crosses private land used for Killington snowmobile tours. Entering without permission risks trespassing.","author":"Open Ski Maps","createdAt":"2026-12-27T00:00:00Z"},
+{"id":"killington-1509390701","targetType":"offmap","targetId":"1509390701","category":"closure","title":"Lower Sunrise · No lift return","body":"Decommissioned around 1998 when the Northeast Passage triple was shortened. The lower area crosses private land used for Killington snowmobile tours. Entering without permission risks trespassing.","author":"Open Ski Maps","createdAt":"2026-12-27T00:00:00Z"},
+{"id":"killington-1509390702","targetType":"offmap","targetId":"1509390702","category":"closure","title":"Lower Sunrise · No lift return","body":"Decommissioned around 1998 when the Northeast Passage triple was shortened. The lower area crosses private land used for Killington snowmobile tours. Entering without permission risks trespassing.","author":"Open Ski Maps","createdAt":"2026-12-27T00:00:00Z"},
+{"id":"killington-1509390703","targetType":"offmap","targetId":"1509390703","category":"closure","title":"Lower Sunrise · No lift return","body":"Decommissioned around 1998 when the Northeast Passage triple was shortened. The lower area crosses private land used for Killington snowmobile tours. Entering without permission risks trespassing.","author":"Open Ski Maps","createdAt":"2026-12-27T00:00:00Z"},
+{"id":"killington-1509390704","targetType":"offmap","targetId":"1509390704","category":"closure","title":"Lower Sunrise · No lift return","body":"Decommissioned around 1998 when the Northeast Passage triple was shortened. The lower area crosses private land used for Killington snowmobile tours. Entering without permission risks trespassing.","author":"Open Ski Maps","createdAt":"2026-12-27T00:00:00Z"},
+{"id":"killington-1509390705","targetType":"offmap","targetId":"1509390705","category":"closure","title":"Lower Sunrise · No lift return","body":"Decommissioned around 1998 when the Northeast Passage triple was shortened. The lower area crosses private land used for Killington snowmobile tours. Entering without permission risks trespassing.","author":"Open Ski Maps","createdAt":"2026-12-27T00:00:00Z"},
+{"id":"killington-1509390706","targetType":"offmap","targetId":"1509390706","category":"closure","title":"Lower Sunrise · No lift return","body":"Decommissioned around 1998 when the Northeast Passage triple was shortened. The lower area crosses private land used for Killington snowmobile tours. Entering without permission risks trespassing.","author":"Open Ski Maps","createdAt":"2026-12-27T00:00:00Z"},
+{"id":"killington-1509390707","targetType":"offmap","targetId":"1509390707","category":"closure","title":"Lower Sunrise · No lift return","body":"Decommissioned around 1998 when the Northeast Passage triple was shortened. The lower area crosses private land used for Killington snowmobile tours. Entering without permission risks trespassing.","author":"Open Ski Maps","createdAt":"2026-12-27T00:00:00Z"},
+{"id":"killington-1509391101","targetType":"offmap","targetId":"1509391101","category":"closure","title":"Lower Sunrise · No lift return","body":"Decommissioned around 1998 when the Northeast Passage triple was shortened. The lower area crosses private land used for Killington snowmobile tours. Entering without permission risks trespassing.","author":"Open Ski Maps","createdAt":"2026-12-27T00:00:00Z"},
+{"id":"killington-upper-juggernaut","targetType":"offmap","targetId":"upper-juggernaut","category":"closure","title":"Year-round habitat closure","body":"The cut behind Peak Lodge above Solitude is former Upper Juggernaut. It closed permanently around 2018 to protect Bicknell’s thrush habitat when the South Ridge Quad returned. Not an active ski trail. Marker location is approximate.","author":"Open Ski Maps","createdAt":"2026-12-27T00:00:00Z"}
 ]

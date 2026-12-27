@@ -1,345 +1,314 @@
 {
-  "format": "OpenSkiMountainPack v1",
-  "schema": "OpenSkiMountainPack",
+  "format": "OpenSkiMountainPack",
   "version": 1,
-  "statusSource": "sample-until-resort-feed",
-  "credits": {
-    "osm": "© OpenStreetMap contributors · ODbL 1.0",
-    "canopy": "Meta/WRI canopy height v2 · CC BY 4.0 · Imagery © 2016 Vantor",
-    "weather": "Open-Meteo · CC BY 4.0 and NWS Gray, KBML",
-    "terrain": "USGS 3DEP and 3DHP"
-  },
-  "radius": 6000,
-  "slug": "sunday-river",
   "id": "sunday-river",
+  "slug": "sunday-river",
   "name": "Sunday River",
-  "shortName": "Sunday River",
-  "region": "Maine, USA",
-  "order": 2,
-  "osmState": "maine",
-  "longitude": -70.878,
-  "latitude": 44.475,
-  "eastScale": 79564,
-  "southScale": 111122,
-  "url": "https://www.sundayriver.com/",
-  "resortBoundary": 14637842,
-  "resortBounds": [
-    -70.9108028,
-    44.4567796,
-    -70.8451542,
-    44.4868693
+  "region": "Ice Coast",
+  "state": "Maine",
+  "country": "US",
+  "website": "https://www.sundayriver.com/",
+  "center": [
+    44.475,
+    -70.878
   ],
-  "peaks": [
-    11541291221,
-    11541255954,
-    11541255952,
-    11541255953,
-    11541255956,
-    11541255955,
-    11541255957,
-    358226809
+  "bounds": [
+    -70.95341098989493,
+    44.421005291481436,
+    -70.80258901010507,
+    44.52899470851857
   ],
-  "summit": 11541291221,
-  "hikingWays": [
-    820506461
-  ],
-  "roads": [
-    "Skiway Road",
-    "South Ridge Road",
-    "Sunday River Road",
-    "Barker Mountain Road",
-    "White Cap Village Road",
-    "White Heat Road",
-    "Hotel Hill Drive",
-    "Jordan Bowl Road",
-    "Jordan Road",
-    "Jordan Hotel Road",
-    "Sunday Punch Road"
-  ],
-  "sampleClosed": [
-    181218317,
-    198546885
-  ],
-  "uphill": [
-    [
-      "Jordan via Lollapalooza",
-      [
-        [
-          199384591,
-          0,
-          50
-        ]
-      ]
+  "timezone": "America/New_York",
+  "projection": {
+    "origin": [
+      44.475,
+      -70.878
     ],
-    [
-      "Barker via Lazy River",
-      [
-        [
-          199387869,
-          0,
-          23
-        ],
-        [
-          199387845,
-          0,
-          10
-        ],
-        [
-          199384586,
-          0,
-          40
-        ]
-      ]
-    ]
-  ],
-  "corridors": {},
-  "gladeWays": [],
-  "gradeOverrides": {
-    "199387862": "unrated",
-    "263844330": "unrated"
-  },
-  "extraPistes": [
-    199387862,
-    263844330,
-    1147458549,
-    1147458550
-  ],
-  "references": {
-    "boundary": "https://www.openstreetmap.org/relation/14637842",
-    "osm": "https://download.geofabrik.de/north-america/us/maine/maine-261226.osm.pbf",
-    "nightWays": [
-      "https://www.openstreetmap.org/way/199387847",
-      "https://www.openstreetmap.org/way/199387853",
-      "https://www.openstreetmap.org/way/199387859",
-      "https://www.openstreetmap.org/way/199387861",
-      "https://www.openstreetmap.org/way/199387863",
-      "https://www.openstreetmap.org/way/199387864",
-      "https://www.openstreetmap.org/way/199387867",
-      "https://www.openstreetmap.org/way/1497470018",
-      "https://www.openstreetmap.org/way/1497470023"
-    ],
-    "worldcover": "ESA WorldCover 2021 v200 · CC BY 4.0",
-    "parks": "https://mainelyskiing.com/sunday-river-guide/",
-    "connectors": "OSM ways 1147458549 and 1147458550 continue way 1071079552 north of the Merrill Hill boundary.",
-    "uphill": [
-      "https://snocountry.com/snow-report/maine/sunday-river/",
-      "https://mainelyskiing.com/sunday-river-guide/"
+    "metersPerDegree": [
+      111122,
+      79564
     ]
   },
-  "excludedLifts": [],
-  "detachable": [
-    181218173,
-    181218175,
-    181218315,
-    198546884,
-    1146791995
-  ],
-  "liftNames": {
-    "715995010": "Alera Group Competition Lift"
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 956,
+    "base_m": 248
   },
-  "transfer": [
-    198546886
-  ],
-  "bubbles": {
-    "198546884": "red",
-    "1146791995": "red"
+  "stats": {
+    "lifts": 20,
+    "trails": 149,
+    "vertical_m": 708,
+    "trailLength_km": 90.9,
+    "easy": 57,
+    "intermediate": 44,
+    "advanced": 23,
+    "expert": 22,
+    "glades": 14,
+    "lit": 9,
+    "longestRun_m": 2392
   },
-  "heated": [
-    198546884,
-    1146791995
-  ],
-  "mixed": {
-    "181218173": {
-      "chairsPerCabin": 4,
-      "cabinSeats": 8
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
     }
   },
-  "terminals": {
-    "181218173": 2,
-    "181218175": 2,
-    "181218315": 2,
-    "198546884": 1,
-    "1146791995": 1
-  },
-  "liftReferences": {
-    "181218173": "https://liftblog.com/2015/06/03/lift-profile-sunday-rivers-chondola/",
-    "198546884": "https://liftblog.com/jordan-8-sunday-river-me/",
-    "198546886": "https://www.newenglandskihistory.com/skiareaexpansions/Maine/sundayriver/jordanbowl.php",
-    "715995010": "https://liftblog.com/t-bar-sunday-river-maine/",
-    "1146791995": "https://liftblog.com/2023/02/16/bubble-six-pack-coming-to-sunday-rivers-barker-mountain/",
-    "types": "https://www.skiresort.com/en/ski-resort/sunday-river/ski-lifts/"
-  },
-  "engineAreas": [
-    "South Ridge Base Lodge",
-    "Barker Base Lodge",
-    "Jordan Bowl",
-    "Oz",
-    "Aurora Peak",
-    "Spruce Peak",
-    "North Peak",
-    "Locke Mountain Triple · top",
-    "Barker 6 · top",
-    "White Cap"
-  ],
-  "resortOuter": 322170679,
-  "liftLandings": {
-    "198546887": "Locke Mountain Triple · top",
-    "1146791995": "Barker 6 · top"
-  },
-  "lodges": [
-    [
-      375636594,
-      "South Ridge Base Lodge",
-      "Below the Chondola and South Ridge Express.",
-      "Check current hours and services locally.",
-      "15 South Ridge Road"
-    ],
-    [
-      375635809,
-      "Barker Base Lodge",
-      "Near the lower terminals of Barker 6 and the Locke Mountain Triple.",
-      "Check current hours and services locally.",
-      "Barker Mountain Road"
-    ],
-    [
-      375636596,
-      "White Cap Base Lodge",
-      "Near the White Cap and Little White Cap quads.",
-      "Check current hours and services locally.",
-      "White Cap"
-    ],
-    [
-      375634716,
-      "North Peak Lodge",
-      "Near the upper terminal of the North Peak Express.",
-      "Check current hours and services locally.",
-      "188 Sensation Work Road"
-    ]
-  ],
-  "baseLodges": [
-    375636594,
-    375635809,
-    375636596
-  ],
-  "views": [
-    [
-      "Sunday River",
-      151,
-      -482,
-      861,
-      1635,
-      2820,
-      -6510
-    ],
-    [
-      "Jordan & Oz",
-      -1810,
-      -19,
-      1010,
-      1110,
-      900,
-      -2010
-    ],
-    [
-      "Aurora & Spruce",
-      -519,
-      -110,
-      847,
-      930,
-      1090,
-      -2050
-    ],
-    [
-      "Top-down",
-      30,
-      -120,
-      110,
-      0,
-      7500,
-      1
-    ],
-    [
-      "Barker & White Cap",
-      1380,
-      -162,
-      1120,
-      1330,
-      1330,
-      -2820
-    ]
-  ],
-  "portrait": [
-    51,
-    -16,
-    192,
-    8187,
-    6550,
-    -1637
-  ],
-  "areaNames": [
-    "South Ridge",
-    "Barker Base",
-    "White Cap Base",
-    "North Lodge",
-    "Merrill",
-    "Aurora",
-    "Spruce",
-    "Oz",
-    "White Cap",
-    "North",
-    "Little White Cap",
-    "Jordan Bowl",
-    "Locke",
-    "Barker"
-  ],
-  "nws": [
-    "https://api.weather.gov/gridpoints/GYX/44,91/forecast/hourly",
-    "https://api.weather.gov/gridpoints/GYX/46,91/forecast/hourly"
-  ],
-  "station": "KBML",
-  "weather": [
+  "areas": [
     {
-      "latitude": 44.462383,
-      "longitude": -70.907159,
-      "elevation": 936,
-      "url": "https://api.weather.gov/gridpoints/GYX/44,91/forecast/hourly"
+      "name": "South Ridge Base Lodge",
+      "point": [
+        1677,
+        141
+      ]
     },
     {
-      "latitude": 44.473731,
-      "longitude": -70.856923,
-      "elevation": 300,
-      "url": "https://api.weather.gov/gridpoints/GYX/46,91/forecast/hourly"
+      "name": "Barker Base Lodge",
+      "point": [
+        1304,
+        564
+      ]
+    },
+    {
+      "name": "Jordan Bowl",
+      "point": [
+        -2320,
+        1402
+      ]
+    },
+    {
+      "name": "Oz",
+      "point": [
+        -2232,
+        1598
+      ]
+    },
+    {
+      "name": "Aurora Peak",
+      "point": [
+        -1035,
+        1482
+      ]
+    },
+    {
+      "name": "Spruce Peak",
+      "point": [
+        -549,
+        1460
+      ]
+    },
+    {
+      "name": "North Peak",
+      "point": [
+        -149,
+        535
+      ]
+    },
+    {
+      "name": "Locke Mountain Triple · top",
+      "point": [
+        858,
+        1973
+      ]
+    },
+    {
+      "name": "Barker 6 · top",
+      "point": [
+        486,
+        1732
+      ]
+    },
+    {
+      "name": "White Cap",
+      "point": [
+        1317,
+        1996
+      ]
     }
   ],
-  "sources": {
-    "lidar": {
-      "USGS_1M_19_x34y494_ME_WesternMtns_B24": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/ME_WesternMtns_B24/TIFF/USGS_1M_19_x34y494_ME_WesternMtns_B24.tif",
-      "USGS_1M_19_x35y494_ME_WesternMtns_B24": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/ME_WesternMtns_B24/TIFF/USGS_1M_19_x35y494_ME_WesternMtns_B24.tif",
-      "USGS_1M_19_x34y493_ME_WesternMtns_B24": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/ME_WesternMtns_B24/TIFF/USGS_1M_19_x34y493_ME_WesternMtns_B24.tif",
-      "USGS_1M_19_x35y493_ME_WesternMtns_B24": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/ME_WesternMtns_B24/TIFF/USGS_1M_19_x35y493_ME_WesternMtns_B24.tif"
+  "cameras": [
+    {
+      "name": "Sunday River",
+      "target": [
+        151,
+        861
+      ],
+      "elevation_m": 339.03225806451616,
+      "eye": [
+        1635,
+        2820,
+        -6510
+      ],
+      "width_m": 9101,
+      "narrow": {
+        "target": [
+          51,
+          192
+        ],
+        "elevation_m": 639.6774193548387,
+        "eye": [
+          8187,
+          6550,
+          -1637
+        ]
+      },
+      "icon": "peak"
     },
-    "canopy": [
-      "0302330130"
-    ],
-    "canopyFallback": {
-      "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N42W072_Map.tif",
-      "pixels": 20889,
-      "trees": 20819
+    {
+      "name": "Jordan & Oz",
+      "target": [
+        -1810,
+        1010
+      ],
+      "elevation_m": 637.741935483871,
+      "eye": [
+        1110,
+        900,
+        -2010
+      ],
+      "width_m": 3083,
+      "icon": "camera"
     },
-    "outer": [
-      "n45w072",
-      "n45w071"
+    {
+      "name": "Aurora & Spruce",
+      "target": [
+        -519,
+        847
+      ],
+      "elevation_m": 579.0322580645161,
+      "eye": [
+        930,
+        1090,
+        -2050
+      ],
+      "width_m": 3126,
+      "icon": "camera"
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        30,
+        110
+      ],
+      "elevation_m": 572.5806451612904,
+      "eye": [
+        0,
+        7500,
+        1
+      ],
+      "width_m": 9375,
+      "icon": "focus"
+    },
+    {
+      "name": "Barker & White Cap",
+      "target": [
+        1380,
+        1120
+      ],
+      "elevation_m": 545.483870967742,
+      "eye": [
+        1330,
+        1330,
+        -2820
+      ],
+      "width_m": 4237,
+      "icon": "camera"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        44.462383,
+        -70.907159
+      ],
+      "elevation_m": 936
+    },
+    "base": {
+      "coordinates": [
+        44.473731,
+        -70.856923
+      ],
+      "elevation_m": 300
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/GYX/44,91/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KBML/observations?limit=240",
+      "label": "NWS KBML"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Forest gaps filled from ESA WorldCover 2021 v200",
+      "url": "https://esa-worldcover.org/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo · NWS KBML",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T10:10:48.823Z",
+    "by": "convert/convert.mjs",
+    "osm": "2026-12-26T21:21:21Z",
+    "elevation": [
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/ME_WesternMtns_B24/TIFF/USGS_1M_19_x34y494_ME_WesternMtns_B24.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/ME_WesternMtns_B24/TIFF/USGS_1M_19_x35y494_ME_WesternMtns_B24.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/ME_WesternMtns_B24/TIFF/USGS_1M_19_x34y493_ME_WesternMtns_B24.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/ME_WesternMtns_B24/TIFF/USGS_1M_19_x35y493_ME_WesternMtns_B24.tif"
     ],
-    "hydro": "https://hydro.nationalmap.gov/arcgis/rest/services/3DHP_all/MapServer/50/query",
-    "osm": "2026-12-26T21:21:21Z"
+    "warnings": [
+      "Chondola carries chairs and cabins. Engine v1 represents the chairs only."
+    ]
   },
   "files": {
-    "terrain": "field.json",
-    "cliffs": "cliffs.json",
-    "canopy": "cover.png",
-    "lighting": "lighting.png",
-    "vectors": "osm.json",
-    "notes": "notes.json",
-    "weather": "snapshot.json"
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
   }
 }

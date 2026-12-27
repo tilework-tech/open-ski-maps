@@ -1,246 +1,243 @@
 {
-  "id": "sugarloaf",
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "sugarloaf-maine",
+  "slug": "sugarloaf",
   "name": "Sugarloaf",
+  "region": "Ice Coast",
   "state": "Maine",
-  "abbr": "ME",
-  "latitude": 45.031,
-  "longitude": -70.313,
-  "eastScale": 78804,
-  "southScale": 111134,
-  "radius": 6000,
-  "project": "ME_WesternMtns_B24",
-  "epsg": 26919,
-  "corridors": {
-    "2007932": "Appalachian Trail"
+  "country": "US",
+  "center": [
+    45.031,
+    -70.313
+  ],
+  "bounds": [
+    -70.38913826709305,
+    44.97701112170893,
+    -70.23686173290696,
+    45.08498887829107
+  ],
+  "timezone": "America/New_York",
+  "projection": {
+    "origin": [
+      45.031,
+      -70.313
+    ],
+    "metersPerDegree": [
+      111134,
+      78804
+    ]
   },
-  "markers": [],
-  "accessLabels": {},
-  "featuredWays": [],
-  "vectors": {
-    "osm": "https://download.geofabrik.de/north-america/us/maine/maine-261226.osm.pbf",
-    "hydro": "https://hydro.nationalmap.gov/arcgis/rest/services/3DHP_all/MapServer/50/query",
-    "extent": [
-      -70.403,
-      44.961,
-      -70.223,
-      45.101
-    ],
-    "winterSports": 18484946,
-    "hiking": [
-      2007932
-    ],
-    "gladeAreas": [
-      372778061,
-      770748719,
-      770748721
-    ],
-    "gladeWays": [],
-    "excludedLifts": {},
-    "liftOverrides": {
-      "140628525": {
-        "name": "Double Runner West"
+  "radius_m": 6000,
+  "elevation": {
+    "base_m": 425,
+    "summit_m": 1284
+  },
+  "stats": {
+    "lifts": 14,
+    "trails": 147,
+    "vertical_m": 859,
+    "glades": 3
+  },
+  "nightSkiing": {
+    "available": null,
+    "source": "OpenStreetMap lighting tags"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Sugarloaf Base Lodge",
+      "point": [
+        413,
+        -2509
+      ]
+    },
+    {
+      "name": "Bullwinkle’s",
+      "point": [
+        -1072,
+        -1454
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "All terrain",
+      "icon": "peak",
+      "target": [
+        -396,
+        -2004
+      ],
+      "elevation_m": 532,
+      "eye": [
+        -458,
+        3259,
+        -6895
+      ],
+      "width_m": 5300,
+      "narrow": {
+        "target": [
+          -550,
+          -1913
+        ],
+        "elevation_m": 642,
+        "eye": [
+          -504,
+          3583,
+          -7581
+        ]
       }
     },
-    "roadNames": [
-      "Access Road",
-      "West Mountain Road",
-      "Bucksaw Road",
-      "Main Street",
-      "Burnt Mountain Road",
-      "Carriage Trail",
-      "Old Inn Road",
-      "Snubber Drive"
+    {
+      "name": "Snowfields",
+      "icon": "camera",
+      "target": [
+        50,
+        -180
+      ],
+      "elevation_m": 1185,
+      "eye": [
+        570,
+        730,
+        -1410
+      ],
+      "width_m": 1560
+    },
+    {
+      "name": "West Mountain",
+      "icon": "camera",
+      "target": [
+        -1230,
+        -2380
+      ],
+      "elevation_m": 763,
+      "eye": [
+        -890,
+        1000,
+        -2010
+      ],
+      "width_m": 2600
+    },
+    {
+      "name": "Top-down",
+      "icon": "focus",
+      "target": [
+        20,
+        -1690
+      ],
+      "elevation_m": 844,
+      "eye": [
+        0,
+        7330,
+        1
+      ],
+      "width_m": 5520
+    },
+    {
+      "name": "Burnt Mountain",
+      "icon": "camera",
+      "target": [
+        1620,
+        -1050
+      ],
+      "elevation_m": 960,
+      "eye": [
+        1500,
+        1420,
+        -2430
+      ],
+      "width_m": 3250
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        45.0318106,
+        -70.3131008
+      ],
+      "elevation_m": 1288
+    },
+    "base": {
+      "coordinates": [
+        45.0535625,
+        -70.3077465
+      ],
+      "elevation_m": 536
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/GYX/59,120/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/K8B0/observations?limit=240",
+      "label": "NWS GYX and K8B0"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo · NWS GYX and K8B0",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap layers are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "by": "scripts/engine-pack.mjs",
+    "at": "2026-12-27T09:20:28.786Z",
+    "osm": "2026-12-26T21:21:21Z",
+    "elevation": [
+      "ME_WesternMtns_B24"
     ],
-    "buildingLabels": {},
-    "areaOnlyTrails": [],
-    "wayCorridors": [
-      {
-        "name": "Burnt Mountain Sidecountry Area · boundary",
-        "ways": [
-          372778061
-        ],
-        "boundary": true
-      },
-      {
-        "name": "Brackett Basin Sidecountry Terrain · boundary",
-        "ways": [
-          770748719
-        ],
-        "boundary": true
-      },
-      {
-        "name": "Eastern Territory · boundary",
-        "ways": [
-          770748721
-        ],
-        "boundary": true
-      },
-      {
-        "name": "Burnt Mountain Trail",
-        "ways": [
-          1510195778,
-          1520153083
-        ],
-        "hiking": true
-      },
-      {
-        "name": "Sugarloaf Side Trail",
-        "ways": [
-          277703105
-        ],
-        "hiking": true
-      },
-      {
-        "name": "Golden Road",
-        "ways": [
-          1510195777
-        ],
-        "osmGrade": "advanced"
-      },
-      {
-        "name": "Burnt Mountain Snowfields",
-        "ways": [
-          1510195779
-        ],
-        "osmGrade": "expert",
-        "glade": true
-      },
-      {
-        "name": "Adroscoggin Glade",
-        "ways": [
-          1510195780
-        ],
-        "osmGrade": "expert",
-        "glade": true
-      },
-      {
-        "name": "Kennebec Glade",
-        "ways": [
-          1510195781
-        ],
-        "osmGrade": "expert",
-        "glade": true
-      },
-      {
-        "name": "Little Androscoggin Glade",
-        "ways": [
-          1510195782
-        ],
-        "osmGrade": "expert",
-        "glade": true
-      },
-      {
-        "name": "Can't Dog 1",
-        "ways": [
-          1510195783
-        ],
-        "osmGrade": "expert",
-        "glade": true
-      },
-      {
-        "name": "Can't Dog 2",
-        "ways": [
-          1510195784
-        ],
-        "osmGrade": "expert",
-        "glade": true
-      },
-      {
-        "name": "Rough Cut Glade",
-        "ways": [
-          1510195785
-        ],
-        "osmGrade": "advanced",
-        "glade": true
-      },
-      {
-        "name": "Wiffletree Egress",
-        "ways": [
-          1510195786
-        ],
-        "osmGrade": "advanced"
-      },
-      {
-        "name": "Logging Road",
-        "ways": [
-          1510195787
-        ],
-        "osmGrade": "expert"
-      },
-      {
-        "name": "Snubber Egress",
-        "ways": [
-          1510195788
-        ],
-        "osmGrade": "intermediate"
-      },
-      {
-        "name": "Birler Glade 1",
-        "ways": [
-          1510205575
-        ],
-        "osmGrade": "expert",
-        "glade": true
-      },
-      {
-        "name": "Birler Glade 2",
-        "ways": [
-          1510205576
-        ],
-        "osmGrade": "expert",
-        "glade": true
-      },
-      {
-        "name": "Sweeper 2",
-        "ways": [
-          1510205577
-        ],
-        "osmGrade": "expert",
-        "glade": true
-      },
-      {
-        "name": "Sweeper 1",
-        "ways": [
-          1510205578
-        ],
-        "osmGrade": "expert",
-        "glade": true
-      },
-      {
-        "name": "Edger 1",
-        "ways": [
-          1510205579
-        ],
-        "osmGrade": "expert",
-        "glade": true
-      },
-      {
-        "name": "Edger 2",
-        "ways": [
-          1510205580
-        ],
-        "osmGrade": "expert",
-        "glade": true
-      },
-      {
-        "name": "Awesome",
-        "ways": [
-          1510197452
-        ],
-        "osmGrade": "extreme",
-        "glade": true
-      }
-    ],
-    "outerWays": [
-      304116178,
-      1347469454,
-      1347469455
-    ],
-    "joinedLifts": [
-      [
-        137779428,
-        1549238938
-      ]
+    "warnings": [
+      "Status and waits are illustrative. Terrain flags and winter route access are unverified."
     ]
-  }
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  },
+  "website": "https://www.sugarloaf.com/"
 }

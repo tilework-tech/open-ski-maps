@@ -1,0 +1,282 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "loon",
+  "name": "Loon Mountain",
+  "slug": "loon",
+  "region": "Ice Coast",
+  "state": "New Hampshire",
+  "country": "US",
+  "website": "https://www.loonmtn.com/",
+  "center": [44.046, -71.637],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [-71.6625, 44.03439, -71.6168, 44.05702],
+  "elevation": {
+    "summit_m": 929,
+    "base_m": 262
+  },
+  "lifts": {
+    "18840637": {
+      "name": "Seven Brothers Express Quad",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": true,
+      "terminal": "wedge"
+    },
+    "18840853": {
+      "name": "White Mountain Express Gondola",
+      "archetype": "gondola",
+      "seats": 4,
+      "detachable": true,
+      "terminal": "plain"
+    },
+    "143797779": null,
+    "143797783": {
+      "name": "Sarsaparilla Carpet Lift",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "143797791": {
+      "name": "Kissin' Cousin Double",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "143797792": {
+      "name": "Lincoln Express Quad",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": true,
+      "terminal": "wedge"
+    },
+    "143797802": {
+      "name": "North Peak Express Quad",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": true,
+      "terminal": "wedge"
+    },
+    "143797803": {
+      "name": "East Basin Double",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "242368822": {
+      "name": "Tote Road Quad",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain",
+      "transfer": true
+    },
+    "455840260": {
+      "name": "River's Edge",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain",
+      "minutes": 3
+    },
+    "931207835": {
+      "name": "Kancamagus 8",
+      "archetype": "bubble-8",
+      "seats": 8,
+      "detachable": true,
+      "terminal": "dome",
+      "color": "#085af8"
+    },
+    "1106622829": {
+      "name": "Timbertown Quad",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "corridors": {
+    "7729117": "Lincoln Woods Trail",
+    "7729123": "Osseo Trail",
+    "7966757": "Pemi East Side Trail"
+  },
+  "routes": {
+    "41253026": {
+      "name": "Mount Pemigewasset Trail",
+      "kind": "hike"
+    },
+    "50473891": {
+      "name": "Osseo Trail",
+      "kind": "hike"
+    },
+    "51527744": {
+      "name": "Lincoln Woods Trail",
+      "kind": "hike"
+    },
+    "51527754": {
+      "name": "Lincoln Woods Trail",
+      "kind": "hike"
+    },
+    "120211106": {
+      "name": "Lincoln Woods Trail",
+      "kind": "hike"
+    },
+    "120211108": {
+      "name": "Pemi East Side Trail",
+      "kind": "hike"
+    },
+    "234166423": {
+      "name": "J.E. Henry Trail",
+      "kind": "hike"
+    },
+    "1505292682": {
+      "name": "J.E. Henry Trail",
+      "kind": "hike"
+    }
+  },
+  "lodges": {
+    "234433545": {
+      "name": "Octagon Lodge",
+      "description": "By the lower gondola station and Seven Brothers Express.",
+      "dining": "Check the lodge for current dining options.",
+      "services": "Gondola base lodge",
+      "url": "https://www.loonmtn.com/"
+    },
+    "234434479": {
+      "name": "Summit Lodge",
+      "description": "By the upper gondola terminal on West Peak.",
+      "dining": "Summit restaurant",
+      "services": "Check gondola access before visiting.",
+      "url": "https://www.loonmtn.com/"
+    },
+    "Governor Adams Lodge": {
+      "name": "Governor Adams Lodge",
+      "description": "On Loon Brook Road, beside Kancamagus 8.",
+      "dining": "Governor’s Pavilion is mapped next door.",
+      "services": "Base lodge at the western end of the main base",
+      "url": "https://www.loonmtn.com/"
+    },
+    "Camp III Lodge": {
+      "name": "Camp III Lodge",
+      "description": "At the foot of the North Peak lift.",
+      "dining": "Mid-mountain restaurant",
+      "services": "Check North Peak access before setting out.",
+      "url": "https://www.loonmtn.com/"
+    },
+    "South Peak · Pemigewasset Base Camp": {
+      "name": "South Peak · Pemigewasset Base Camp",
+      "description": "Beside Lincoln Express at the South Peak base.",
+      "dining": "Check Base Camp for current dining options.",
+      "services": "Access from South Peak Road",
+      "url": "https://www.loonmtn.com/"
+    }
+  },
+  "roads": [
+    "Loon Mountain Road",
+    "Kancamagus Highway",
+    "Main Street",
+    "Daniel Webster Highway",
+    "South Peak Road",
+    "South Mountain Road",
+    "Loon Brook Road"
+  ],
+  "areas": [
+    {
+      "name": "Governor Adams",
+      "coordinates": [44.055334, -71.635066]
+    },
+    {
+      "name": "Octagon",
+      "coordinates": [44.056558, -71.629664]
+    },
+    {
+      "name": "Camp III",
+      "coordinates": [44.046999, -71.622315]
+    },
+    {
+      "name": "South Peak Base",
+      "coordinates": [44.047638, -71.651685]
+    },
+    {
+      "name": "Summit Lodge",
+      "coordinates": [44.03771, -71.628154]
+    },
+    {
+      "name": "North Peak",
+      "coordinates": [44.036189, -71.621192]
+    },
+    {
+      "name": "South Peak",
+      "coordinates": [44.029897, -71.635727]
+    },
+    {
+      "name": "Loon Mountain",
+      "coordinates": [44.034875, -71.620693]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Loon",
+      "target": [-70, -100],
+      "elevation_m": 611.2903225806451,
+      "eye": [-1140, 1510, -4890],
+      "width_m": 6554,
+      "narrow": {
+        "target": [-570, 0],
+        "elevation_m": 608.0645161290322,
+        "eye": [-1550, 3370, -8030]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "North Peak",
+      "target": [1120, 360],
+      "elevation_m": 679.0322580645161,
+      "eye": [-330, 760, -2490],
+      "width_m": 3280,
+      "icon": "camera"
+    },
+    {
+      "name": "South Peak",
+      "target": [-990, 650],
+      "elevation_m": 546.7741935483871,
+      "eye": [-2220, 1250, -2370],
+      "width_m": 4350,
+      "icon": "camera"
+    },
+    {
+      "name": "Top-down",
+      "target": [-110, -90],
+      "elevation_m": 591.9354838709678,
+      "eye": [0, 5960, 1],
+      "width_m": 7450,
+      "icon": "focus"
+    },
+    {
+      "name": "Gondola",
+      "target": [640, -140],
+      "elevation_m": 642.258064516129,
+      "eye": [560, 870, -3010],
+      "width_m": 3979,
+      "icon": "camera"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [44.034875, -71.620693],
+      "elevation_m": 935
+    },
+    "base": {
+      "coordinates": [44.055334, -71.635066],
+      "elevation_m": 295
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/GYX/24,67/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KHIE/observations?limit=240",
+      "label": "NWS KHIE"
+    }
+  }
+}

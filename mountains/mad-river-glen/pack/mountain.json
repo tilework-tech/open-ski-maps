@@ -1,43 +1,286 @@
 {
-  "id": "mad-river-glen",
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "mad-river-glen-vermont",
+  "slug": "mad-river-glen",
   "name": "Mad River Glen",
-  "latitude": 44.199,
-  "longitude": -72.927,
-  "eastScale": 80000,
-  "southScale": 111100,
-  "radius": 6000,
-  "corridors": {
-    "391736": "Long Trail",
-    "7137330": "Catamount Trail"
-  },
-  "markers": [],
-  "accessLabels": {},
-  "featuredWays": [],
-  "vectors": {
-    "osm": "https://download.geofabrik.de/north-america/us/vermont/vermont-261226.osm.pbf",
-    "hydro": "https://hydro.nationalmap.gov/arcgis/rest/services/3DHP_all/MapServer/50/query",
-    "extent": [
-      -73.01,
-      44.09,
-      -72.84,
-      44.26
+  "region": "Ice Coast",
+  "state": "Vermont",
+  "country": "US",
+  "website": "https://www.madriverglen.com/",
+  "center": [
+    44.199,
+    -72.927
+  ],
+  "bounds": [
+    -73.00200000000001,
+    44.14499459945994,
+    -72.852,
+    44.253005400540054
+  ],
+  "timezone": "America/New_York",
+  "projection": {
+    "origin": [
+      44.199,
+      -72.927
     ],
-    "winterSports": 1094318196,
-    "hiking": [
-      391736
-    ],
-    "gladeAreas": [],
-    "gladeWays": [
-      31481195,
-      39513504,
-      39513505
-    ],
-    "excludedLifts": {},
-    "liftOverrides": {},
-    "roadNames": [
-      "Mill Brook Road",
-      "Drake Woods Road",
-      "German Flats Road"
+    "metersPerDegree": [
+      111100,
+      80000
     ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 1110,
+    "base_m": 501
+  },
+  "stats": {
+    "lifts": 5,
+    "trails": 76,
+    "vertical_m": 609,
+    "glades": 7
+  },
+  "nightSkiing": {
+    "available": null,
+    "source": "OpenStreetMap lighting tags"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Stark's Nest",
+      "point": [
+        -321,
+        809
+      ]
+    },
+    {
+      "name": "Basebox",
+      "point": [
+        706,
+        -396
+      ]
+    },
+    {
+      "name": "Stark Mountain",
+      "point": [
+        -152,
+        1647
+      ]
+    },
+    {
+      "name": "Sunnyside Warming Hut",
+      "point": [
+        -624,
+        -268
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Stark Mountain",
+      "target": [
+        140,
+        80
+      ],
+      "elevation_m": 745,
+      "eye": [
+        2970,
+        1260,
+        -2160
+      ],
+      "width_m": 3250,
+      "readout": [
+        140,
+        80
+      ],
+      "narrow": {
+        "target": [
+          90,
+          0
+        ],
+        "elevation_m": 792,
+        "eye": [
+          2700,
+          1820,
+          -2850
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Single Chair",
+      "target": [
+        165,
+        288
+      ],
+      "elevation_m": 822,
+      "eye": [
+        1530,
+        825,
+        -405
+      ],
+      "width_m": 2140,
+      "readout": [
+        165,
+        288
+      ],
+      "icon": "camera"
+    },
+    {
+      "name": "Paradise & Chute",
+      "target": [
+        -265,
+        550
+      ],
+      "elevation_m": 940,
+      "eye": [
+        455,
+        590,
+        -824
+      ],
+      "width_m": 1550,
+      "readout": [
+        -265,
+        550
+      ],
+      "icon": "camera"
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        0,
+        200
+      ],
+      "elevation_m": 747,
+      "eye": [
+        0,
+        5150,
+        1
+      ],
+      "width_m": 3480,
+      "readout": [
+        0,
+        200
+      ],
+      "icon": "focus"
+    },
+    {
+      "name": "Sunnyside",
+      "target": [
+        -40,
+        -385
+      ],
+      "elevation_m": 808,
+      "eye": [
+        1370,
+        674,
+        -330
+      ],
+      "width_m": 2100,
+      "readout": [
+        -40,
+        -385
+      ],
+      "icon": "camera"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        44.1917116,
+        -72.9310139
+      ],
+      "elevation_m": 1108
+    },
+    "base": {
+      "coordinates": [
+        44.2025657,
+        -72.9181744
+      ],
+      "elevation_m": 504
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/BTV/100,45/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KMPV/observations?limit=240",
+      "label": "NWS Burlington and KMPV"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Forest gaps filled from ESA WorldCover 2021 v200",
+      "url": "https://esa-worldcover.org/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS",
+      "url": "https://registry.opendata.aws/terrain-tiles/"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo · NWS Burlington and KMPV",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap layers are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-27T08:30:00.000Z",
+    "by": "migrated from reviewed render inputs",
+    "osm": "2026-12-26T21:21:21Z",
+    "elevation": [
+      "USGS 3DEP VT Statewide A23"
+    ],
+    "warnings": [
+      "Status and waits are illustrative. Terrain flags and winter route access are unverified."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
   }
 }

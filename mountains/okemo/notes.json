@@ -1,0 +1,32 @@
+[
+  {
+    "id": "okemo-1",
+    "targetType": "lodge",
+    "targetId": "251437974",
+    "title": "Check the designated ascent",
+    "body": "Uphill routes can change. Confirm the day’s designated route and hours with mountain staff. The hiking and touring lines on this map do not establish permission.",
+    "category": "access",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T00:00:00Z"
+  },
+  {
+    "id": "okemo-2",
+    "targetType": "pin",
+    "title": "North base",
+    "body": "Coleman Brook Express starts near the inn. Quantum Six is farther uphill and has open chairs.",
+    "category": "access",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T00:00:00Z",
+    "coordinates": [43.42268, -72.716624]
+  },
+  {
+    "id": "okemo-3",
+    "targetType": "lift",
+    "targetId": "44077724",
+    "title": "Sunburst Six",
+    "body": "Look for the orange bubble chairs above Sugar House. The other orange bubble serves Evergreen Summit Express.",
+    "category": "access",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T00:00:00Z"
+  }
+]

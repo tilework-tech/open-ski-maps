@@ -1,0 +1,315 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "gore",
+  "slug": "gore",
+  "name": "Gore Mountain",
+  "region": "Ice Coast",
+  "state": "New York",
+  "country": "US",
+  "website": "https://goremountain.com/",
+  "center": [
+    43.682,
+    -74.02
+  ],
+  "bounds": [
+    -74.09441122121216,
+    43.62799751588573,
+    -73.94558877878784,
+    43.73600248411427
+  ],
+  "timezone": "America/New_York",
+  "projection": {
+    "origin": [
+      43.682,
+      -74.02
+    ],
+    "metersPerDegree": [
+      111106,
+      80633
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 1093,
+    "base_m": 321
+  },
+  "stats": {
+    "lifts": 14,
+    "trails": 114,
+    "vertical_m": 772,
+    "glades": 26,
+    "steep32": 51,
+    "steep38": 22,
+    "cliffCells2m": 44327,
+    "lit": 1,
+    "areas": 1
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "https://www.visitlakegeorge.com/listing/north-creek-ski-bowl/1484/"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Gore Mountain",
+      "point": [
+        -2326,
+        1005
+      ]
+    },
+    {
+      "name": "Pete Gay Mountain",
+      "point": [
+        -1922,
+        -1012
+      ]
+    },
+    {
+      "name": "Little Pete Gay Mountain",
+      "point": [
+        -959,
+        -1218
+      ]
+    },
+    {
+      "name": "Base Lodge",
+      "point": [
+        1055,
+        974
+      ]
+    },
+    {
+      "name": "Saddle Lodge",
+      "point": [
+        -1031,
+        294
+      ]
+    },
+    {
+      "name": "Ski Bowl",
+      "point": [
+        2345,
+        -1392
+      ]
+    },
+    {
+      "name": "Darby Woods",
+      "point": [
+        -1782,
+        485
+      ]
+    },
+    {
+      "name": "Otter Slide Glades",
+      "point": [
+        212,
+        1266
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Gore",
+      "target": [
+        180,
+        -220
+      ],
+      "elevation_m": 617.741935483871,
+      "eye": [
+        3650,
+        2590,
+        -7810
+      ],
+      "narrow": {
+        "target": [
+          60,
+          -80
+        ],
+        "elevation_m": 650,
+        "eye": [
+          5100,
+          3980,
+          -8510
+        ]
+      },
+      "readout": [
+        -2326,
+        1005
+      ],
+      "width_m": 11252,
+      "icon": "peak"
+    },
+    {
+      "name": "Northwoods",
+      "target": [
+        530,
+        800
+      ],
+      "elevation_m": 617.741935483871,
+      "eye": [
+        1800,
+        1400,
+        2700
+      ],
+      "readout": [
+        530,
+        800
+      ],
+      "width_m": 4418,
+      "icon": "camera"
+    },
+    {
+      "name": "High Peaks",
+      "target": [
+        -1620,
+        90
+      ],
+      "elevation_m": 850,
+      "eye": [
+        900,
+        1800,
+        -2900
+      ],
+      "readout": [
+        -1620,
+        90
+      ],
+      "width_m": 4412,
+      "icon": "camera"
+    },
+    {
+      "name": "Ski Bowl",
+      "target": [
+        1990,
+        -1250
+      ],
+      "elevation_m": 488.7096774193549,
+      "eye": [
+        2100,
+        1150,
+        -1350
+      ],
+      "readout": [
+        1990,
+        -1250
+      ],
+      "width_m": 3436,
+      "icon": "camera"
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        0,
+        0
+      ],
+      "elevation_m": 650,
+      "eye": [
+        0,
+        8700,
+        1
+      ],
+      "readout": [
+        0,
+        0
+      ],
+      "width_m": 10875,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        43.672955,
+        -74.048847
+      ],
+      "elevation_m": 1093
+    },
+    "base": {
+      "coordinates": [
+        43.673234,
+        -74.006916
+      ],
+      "elevation_m": 458
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/ALY/55,108/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KGFL/observations?limit=100",
+      "label": "KGFL"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Forest gaps filled from ESA WorldCover 2021 v200",
+      "url": "https://esa-worldcover.org/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo · KGFL",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "© OpenStreetMap contributors, ODbL 1.0"
+  },
+  "generated": {
+    "at": "2026-12-27T10:10:53.930Z",
+    "by": "scripts/engine.mjs",
+    "osm": "2026-12-26T21:21:21Z",
+    "elevation": [
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_NH_Gaps_D24/TIFF/USGS_1M_18_x58y485_NY_NH_Gaps_D24.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_NH_Gaps_D24/TIFF/USGS_1M_18_x57y485_NY_NH_Gaps_D24.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_NH_Gaps_D24/TIFF/USGS_1M_18_x58y484_NY_NH_Gaps_D24.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_NH_Gaps_D24/TIFF/USGS_1M_18_x57y484_NY_NH_Gaps_D24.tif"
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

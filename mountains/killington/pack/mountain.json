@@ -1,33 +1,338 @@
 {
+  "format": "OpenSkiMountainPack",
+  "version": 1,
   "id": "killington-vt",
-  "latitude": 43.61,
-  "longitude": -72.81,
-  "eastScale": 80730,
-  "southScale": 111100,
-  "radius": 6000,
-  "accessLabels": {
-    "1509390700": "Private land below",
-    "upper-juggernaut": "Closed year-round"
-  },
-  "featuredWays": ["1509390700"],
-  "formerWays": [
-    1509284160, 1509284161, 1509284162, 1509284163, 1509284164, 1509284165,
-    1509390700, 1509390701, 1509390702, 1509390703, 1509390704, 1509390705,
-    1509390706, 1509390707, 1509391101
+  "slug": "killington",
+  "name": "Killington",
+  "region": "Ice Coast",
+  "state": "Vermont",
+  "country": "US",
+  "website": "https://www.killington.com",
+  "center": [
+    43.61,
+    -72.81
   ],
-  "corridors": {
-    "391736": "Appalachian Trail / Long Trail",
-    "392991": "Appalachian Trail / Long Trail",
-    "5337690": "Bucklin Trail",
-    "7137330": "Catamount Trail"
+  "bounds": [
+    -72.88432,
+    43.556,
+    -72.73568,
+    43.664
+  ],
+  "timezone": "America/New_York",
+  "projection": {
+    "origin": [
+      43.61,
+      -72.81
+    ],
+    "metersPerDegree": [
+      111105.8,
+      80729.8
+    ]
   },
-  "markers": [
-    {
-      "id": "upper-juggernaut",
-      "name": "Upper Juggernaut",
-      "layer": "former",
-      "coordinates": [43.603834, -72.818894],
-      "approximate": true
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 1289,
+    "base_m": 356
+  },
+  "stats": {
+    "lifts": 21,
+    "trails": 191,
+    "vertical_m": 933,
+    "trailLength_km": 116.2,
+    "easy": 47,
+    "intermediate": 72,
+    "advanced": 51,
+    "expert": 21,
+    "glades": 22,
+    "lit": 0,
+    "longestRun_m": 5805
+  },
+  "nightSkiing": {
+    "available": false,
+    "source": "No lit trails mapped or advertised, reviewed 2026-12-27"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 1
     }
-  ]
+  },
+  "areas": [
+    {
+      "name": "Killington Peak",
+      "point": [
+        -819,
+        606
+      ]
+    },
+    {
+      "name": "Snowdon",
+      "point": [
+        -796,
+        -696
+      ]
+    },
+    {
+      "name": "Ramshead",
+      "point": [
+        913,
+        -1769
+      ]
+    },
+    {
+      "name": "Snowshed",
+      "point": [
+        1051,
+        -1770
+      ]
+    },
+    {
+      "name": "Skye Peak",
+      "point": [
+        742,
+        255
+      ]
+    },
+    {
+      "name": "Bear Mtn",
+      "point": [
+        2135,
+        885
+      ]
+    },
+    {
+      "name": "Sunrise",
+      "point": [
+        3015,
+        1509
+      ]
+    },
+    {
+      "name": "Skyeship",
+      "point": [
+        4300,
+        -492
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Killington Peak / K-1",
+      "icon": "peak",
+      "target": [
+        -100,
+        -40
+      ],
+      "elevation_m": 946.8,
+      "eye": [
+        2370,
+        1180,
+        -3260
+      ],
+      "readout": [
+        -819,
+        605
+      ],
+      "width_m": 3650
+    },
+    {
+      "name": "Superstar & Skye Peak",
+      "icon": "camera",
+      "target": [
+        590,
+        0
+      ],
+      "elevation_m": 1053.2,
+      "eye": [
+        1220,
+        645,
+        -1690
+      ],
+      "readout": [
+        742,
+        255
+      ],
+      "width_m": 2700
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        -1700,
+        995
+      ],
+      "elevation_m": 1062.9,
+      "eye": [
+        570,
+        960,
+        1740
+      ],
+      "readout": [
+        -1750,
+        1180
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2550
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        1400,
+        0
+      ],
+      "elevation_m": 856.5,
+      "eye": [
+        0,
+        8250,
+        1
+      ],
+      "narrow": {
+        "scale": 1.236
+      },
+      "readout": [
+        0,
+        0
+      ],
+      "width_m": 7200
+    },
+    {
+      "name": "Skyeship / Bear Mtn",
+      "icon": "camera",
+      "target": [
+        2430,
+        -200
+      ],
+      "elevation_m": 779,
+      "eye": [
+        770,
+        2580,
+        -4400
+      ],
+      "narrow": {
+        "target": [
+          2480,
+          -190
+        ],
+        "elevation_m": 772.6,
+        "eye": [
+          4680,
+          5050,
+          -2950
+        ],
+        "scale": 1.09
+      },
+      "readout": [
+        4295,
+        -506
+      ],
+      "labels": [
+        "255677466",
+        "3139481336",
+        "skyeship-midstation",
+        "32959286",
+        "32959391",
+        "255677467",
+        "sunrise-village"
+      ],
+      "width_m": 4900
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        43.6045502,
+        -72.8201486
+      ],
+      "elevation_m": 1293
+    },
+    "base": {
+      "coordinates": [
+        43.614555,
+        -72.7568023
+      ],
+      "elevation_m": 356
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/BTV/108,19/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KRUT/observations?limit=240",
+      "label": "NWS BTV and Rutland-Southern Vermont Regional Airport"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS",
+      "url": "https://registry.opendata.aws/terrain-tiles/"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo · NWS BTV and Rutland-Southern Vermont Regional Airport",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Dining guide by Killington Pico Area Association",
+      "url": "https://killingtonpico.org/dining-menus/"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-27T09:37:03.226Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-27T09:20:03Z",
+    "elevation": [
+      "VT_Statewide_A23 100%"
+    ],
+    "warnings": []
+  },
+  "brand": {
+    "accent": "#009fea"
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
 }

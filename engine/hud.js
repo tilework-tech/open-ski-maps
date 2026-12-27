@@ -1,0 +1,262 @@
+// The controls around the map. Text about one mountain comes from its pack.
+const escape = (text) =>
+  String(text).replace(
+    /[&<>"']/g,
+    (c) =>
+      ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[
+        c
+      ],
+  );
+
+export function placeName({ state, country }) {
+  const name =
+    country === "US"
+      ? "USA"
+      : new Intl.DisplayNames(["en"], { type: "region" }).of(country);
+  return state + ", " + name;
+}
+function brand(mountain, { mountains, home }) {
+  if (mountains?.length)
+    return `<div class="switcher">
+      ${home ? `<a id="back" href="${escape(home)}">← All Mountains</a>` : ""}
+      <select aria-label="Switch mountain">${mountains
+        .map(
+          (m) =>
+            `<option value="${escape(m.slug)}"${m.slug === mountain.slug ? " selected" : ""}>${escape(m.name)} · ${escape(m.state)}</option>`,
+        )
+        .join("")}</select>
+    </div>`;
+  return `<div class="brand">
+      <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <path fill="#ffd68c" d="M6 40a26 26 0 1 1 52-1L43 21l-7 9-10-14z" />
+        <path fill="currentColor" d="m1 49 25-28 13 18 5-5 17 18-18-11-6 5-11-15-6 11 7-4 6 10-12-2-11 6zM7 56l13-6 15 3 7-6 15 9z" />
+      </svg>
+      <div>
+        <h1>${escape(mountain.name)}</h1>
+        <small>${escape(placeName(mountain))}</small>
+      </div>
+    </div>`;
+}
+function about(mountain, exaggeration) {
+  const { terrain, attribution, generated } = mountain,
+    { hazards, dem } = terrain;
+  const date = new Date(generated.osm ?? generated.at).toLocaleDateString(
+    "en-US",
+    { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" },
+  );
+  const share = Number(hazards.lidarShare ?? 1);
+  const partial =
+    share < 0.98
+      ? ` Fine lidar covers ${Math.round(share * 100)}% of this map, and
+        cliffs elsewhere are not marked.`
+      : "";
+  return `
+      <p>
+        Slopes use a ${escape(dem.spacing_m)} m elevation grid. The 3D view exaggerates
+        height ${exaggeration}× for clarity. An orange or red patch marks
+        terrain over 32° or 38°. Yellow marks steep convex rolls where pitch
+        changes by more than 12° across ${escape(4 * dem.spacing_m)} m.
+      </p>
+      <p>
+        ${
+          hazards.cliffs
+            ? `Pink marks lidar cliff candidates measured at ${escape(hazards.resolution_m)} m
+        and retained on the ${escape(dem.spacing_m)} m grid. Small drops can be missed.${partial}`
+            : `No fine lidar covers this mountain, so cliffs are not marked and
+        steep ground can be missed.`
+        }
+        For visual review only. No route or avalanche guidance.
+      </p>
+      <p>
+        Trail colors show difficulty. Twin dark lines mark expert terrain.
+        Enable all trail lines for faded closures. Amber dashes show backcountry
+        features, including restricted cuts. Check access and community notes.
+        <span id="statusHelp"></span> Tree spacing illustrates mapped glades and
+        does not indicate safe access. Lift speeds and model sizes are
+        exaggerated. Trail metrics cover the selected continuous mapped run.
+        Ride times marked ≈ are estimates.
+      </p>
+      <p id="weatherHelp">
+        Weather is modeled for the summit and base. Previous Day uses local
+        noon and full-day totals. Snapshot dates stay fixed.
+      </p>
+      <p id="astro"></p>
+      <p id="credits">${attribution
+        .map(
+          ({ text, url, license }) =>
+            (url
+              ? `<a href="${escape(url)}" target="_blank" rel="noopener noreferrer">${escape(text)}</a>`
+              : escape(text)) + (license ? " · " + escape(license) : ""),
+        )
+        .join("<br />")}<br />Map data ${escape(date)}</p>`;
+}
+
+export function hud(mountain, options, exaggeration) {
+  const name = escape(mountain.name);
+  return `
+    <main>
+      <canvas
+        id="map"
+        tabindex="0"
+        role="application"
+        aria-label="${name} terrain. Drag to orbit, scroll to zoom, tap for elevation and slope."
+      ></canvas><canvas id="trace"></canvas><canvas id="snow"></canvas>
+      <div id="shade"></div>
+      <div id="labels"></div>
+      <div id="markers"></div>
+      <div id="cursor"></div>
+    </main>
+    <header>
+      ${brand(mountain, options)}
+      <div id="days"><button>Today</button><button>Previous Day</button></div>
+      <nav>
+        <button
+          aria-label="Find"
+          title="Find a lift, trail or place"
+          id="find"
+          data-icon="find"
+        ></button>
+        <button aria-label="Camera" data-icon="camera" id="camera">
+          <span></span><i data-icon="down"></i>
+        </button>
+        <button id="backcountry" aria-pressed="false" data-icon="route">
+          Backcountry<i data-icon="check"></i>
+        </button>
+        <button id="layers" aria-label="Layers" data-icon="layers">
+          <span>Layers</span>
+        </button>
+      </nav>
+    </header>
+    <aside id="lodge" hidden role="dialog" aria-label="Lodge details"></aside>
+    <aside id="key" aria-label="Trail difficulty"></aside>
+    <aside id="conditions"></aside>
+    <section id="search" hidden>
+      <small>Explore ${name}</small
+      ><input
+        type="search"
+        placeholder="Find a lift, trail or place"
+        aria-label="Search map"
+      />
+      <div id="results"></div>
+    </section>
+    <section id="cameras" hidden></section>
+    <section id="options" hidden></section>
+    <div id="dropHint" hidden>
+      <span>Tap terrain to place a note</span><button>Cancel</button>
+    </div>
+    <dialog id="editor" aria-labelledby="noteHeading">
+      <form>
+        <small id="target"></small>
+        <h2 id="noteHeading">Add note</h2>
+        <label
+          >Category<select name="category" aria-label="Category">
+            <option value="tip">Tip</option>
+            <option value="access">Access</option>
+            <option value="hazard">Hazard</option>
+            <option value="closure">Closure</option>
+            <option value="backcountry">Backcountry</option>
+          </select></label
+        >
+        <label
+          >Title<input
+            required
+            maxlength="90"
+            name="title"
+            placeholder="A short headline"
+        /></label>
+        <label
+          >Note<textarea
+            required
+            maxlength="900"
+            name="body"
+            placeholder="What should others know?"
+          ></textarea>
+        </label>
+        <label
+          >Author<input maxlength="50" name="author" placeholder="Anonymous"
+        /></label>
+        <p id="storage"></p>
+        <div>
+          <button type="button">Cancel</button
+          ><button type="submit">Save note</button>
+        </div>
+      </form>
+    </dialog>
+    <div id="tools">
+      <button
+        id="drop"
+        data-icon="drop"
+        aria-label="Drop map note"
+        title="Drop map note"
+      ></button>
+      <button id="play" aria-label="Pause lifts" title="Pause lifts"></button>
+      <button aria-label="Face north" title="Face north" id="north">
+        <b>N</b
+        ><svg viewBox="0 0 24 24">
+          <path fill="#ff9954" d="M12 0 6 13l6-3 6 3z" />
+          <path fill="#fff" d="m12 24-6-11 6-3 6 3z" />
+        </svg>
+      </button>
+      <div>
+        <button
+          data-icon="plus"
+          aria-label="Zoom in"
+          title="Zoom in"
+          id="zin"
+        ></button
+        ><button
+          data-icon="minus"
+          aria-label="Zoom out"
+          title="Zoom out"
+          id="zout"
+        ></button>
+      </div>
+      <button
+        id="home"
+        data-icon="home"
+        aria-label="Reset view"
+        title="Reset view"
+      ></button>
+    </div>
+    <div id="warnings" hidden>
+      <div>
+        <b></b> &gt;32° <b></b> &gt;38° <b></b> Rollover${mountain.terrain.hazards.cliffs ? " <b></b> Cliff" : ""}
+      </div>
+      Terrain estimate only · No route guidance
+    </div>
+    <footer>
+      <output></output>
+      <div id="areas" role="group" aria-label="Jump to area"></div>
+      <div id="climate">
+        <div>
+          <small>Time of day</small>
+          <div id="looks" role="group" aria-label="Time of day"></div>
+        </div>
+        <div>
+          <small id="wxTitle">Weather</small>
+          <div id="weatherChoices" role="group" aria-label="Weather"></div>
+        </div>
+      </div>
+      <div class="about">
+        <div id="hint">Drag to orbit &nbsp; · &nbsp; Scroll to zoom</div>
+        <button
+          id="info"
+          aria-label="Map information"
+          data-icon="info"
+        ></button>
+      </div>
+    </footer>
+    <section id="notes" hidden>
+      <small>Open Ski Maps</small>
+      <h2>${name}, ${escape(mountain.state)}</h2>
+      <p id="instructions">
+        Drag to orbit, pinch or scroll to zoom. Pan with right-drag, two
+        fingers, WASD or arrows. Double-tap terrain to recenter. Select a route
+        and use T, B or F for top, bottom or full view. Esc clears selection.
+        Tap or hover over the terrain to inspect it.
+      </p>
+      ${about(mountain, exaggeration)}
+      <button class="close">Close</button>
+    </section>
+    <div id="load">Drawing ${name}…</div>`;
+}

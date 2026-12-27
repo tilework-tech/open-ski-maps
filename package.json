@@ -14,11 +14,17 @@
     "dev": "vite",
     "build": "tsc && vite build",
     "preview": "vite preview",
-    "test": "vitest run",
-    "check:mountains": "node tools/check-mountains.mjs",
-    "lifts:export": "node assets/lifts/export.mjs",
+    "mountain": "node pipeline/build-mountain.mjs",
+    "import:pack": "node tools/import-pack.mjs",
+    "test": "vitest run && npm run test:engine",
+    "test:engine": "node --test --test-concurrency=2 'test/*.test.mjs'",
+    "test:raster": "python3 -m unittest discover -s pipeline/raster -p 'test_*.py'",
+    "test:browser": "node --test --test-concurrency=1 test/browser/engine.test.mjs",
     "test:e2e": "playwright test",
-    "import:pack": "node tools/import-pack.mjs"
+    "check:mountains": "node tools/check-mountains.mjs && node pipeline/check-packs.mjs",
+    "lint": "prettier --check engine pipeline test '!**/raster/**'",
+    "format": "prettier --write engine pipeline test '!**/raster/**'",
+    "lifts:export": "node assets/lifts/export.mjs"
   },
   "dependencies": {
     "@fontsource-variable/manrope": "^6.0.0",
@@ -31,14 +37,24 @@
     "three": "^0.180.0"
   },
   "devDependencies": {
+    "@napi-rs/canvas": "^1.2.1",
     "@playwright/test": "^1.66.1",
     "@types/node": "^24.19.5",
     "@types/three": "^0.180.0",
     "ajv": "^8.21.0",
+    "ajv-formats": "^3.0.1",
     "happy-dom": "^21.0.4",
+    "playwright": "^1.66.1",
+    "pngjs": "^7.0.0",
+    "prettier": "^3.10.3",
     "typescript": "^7.1.2",
     "vite": "^8.4.6",
     "vitest": "^5.1.2",
     "yaml": "^2.9.1"
+  },
+  "exports": {
+    "./engine": "./engine/index.js",
+    "./engine/pack": "./engine/pack.js",
+    "./pack.schema.json": "./pack.schema.json"
   }
 }

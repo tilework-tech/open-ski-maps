@@ -1,0 +1,10 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"242365341","name":"Winslow Mountain Quad","path":[[-245,-527],[-234,-521],[-203,-504],[-127,-462],[-42,-413],[48,-363],[128,-316],[204,-275],[279,-233],[374,-178],[471,-124],[565,-71],[661,-17],[704,7],[709,10]],"archetype":"quad","seats":4,"detachable":false,"rise_m":267,"minutes":8.2,"estimated":true,"terminal":"plain"},
+{"id":"242365342","name":"Holt's Ledge Double","path":[[-286,-344],[-302,-307],[-318,-265],[-335,-222],[-372,-133],[-394,-81],[-416,-23],[-450,61],[-479,131],[-508,202],[-533,275],[-568,357],[-596,429],[-622,505],[-649,574],[-671,626]],"archetype":"double","seats":2,"detachable":false,"rise_m":285,"minutes":7.9,"estimated":true,"terminal":"plain"},
+{"id":"255589553","name":"Big Bear Carpet","path":[[-253,-659],[-169,-640]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":15,"minutes":2.1,"estimated":true,"terminal":"plain"},
+{"id":"1144943276","name":"Little Cub Carpet","path":[[-270,-629],[-244,-623]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":4,"minutes":0.6,"estimated":true,"terminal":"plain"}
+]
+}

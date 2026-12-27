@@ -1,0 +1,65 @@
+// Credits for the sources a build used. Each license asks for its own wording.
+const surveys = {
+  usgs: {
+    text: "USGS 3DEP lidar and 3DHP streams",
+    url: "https://www.usgs.gov/3d-elevation-program",
+    license: "Public domain",
+  },
+  nrcan: {
+    text: "Lidar from NRCan HRDEM. Contains information licensed under the Open Government Licence – Canada",
+    url: "https://open.canada.ca/data/dataset/957782bf-847c-4644-a757-e383c0057995",
+    license: "OGL-Canada-2.0",
+  },
+  quebec: {
+    text: "Lidar © Gouvernement du Québec, Ministère des Ressources naturelles et des Forêts",
+    url: "https://www.donneesquebec.ca/recherche/dataset/produits-derives-de-base-du-lidar",
+    license: "CC-BY-4.0",
+  },
+};
+export const openStreetMap = {
+  text: "© OpenStreetMap contributors",
+  url: "https://www.openstreetmap.org/copyright",
+  license: "ODbL-1.0",
+};
+export const terrainTiles = {
+  text: "Terrain Tiles by Mapzen, distributed by AWS",
+  url: "https://registry.opendata.aws/terrain-tiles/",
+};
+export const canopyHeight = {
+  text: "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+  url: "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+  license: "CC-BY-4.0",
+};
+export const landCover = {
+  text: "Forest gaps filled from ESA WorldCover 2021 v200",
+  url: "https://esa-worldcover.org/",
+  license: "CC-BY-4.0",
+};
+export const survey = (provider) => surveys[provider];
+export const weather = (station) => ({
+  text: "Weather by Open-Meteo" + (station ? " · " + station : ""),
+  url: "https://open-meteo.com/",
+  license: "CC-BY-4.0",
+});
+
+/** `lidar` lists the 1 m sources that measured part of the map. */
+export function credits(config, stations, report, lidar) {
+  const list = [openStreetMap];
+  if (report.canopyGap > 0.0005) list.push(landCover);
+  if (config.country === "US")
+    list.push(
+      lidar.length
+        ? surveys.usgs
+        : { ...surveys.usgs, text: "USGS 3DEP and 3DHP" },
+    );
+  else
+    for (const provider of new Set(lidar.map((s) => s.provider)))
+      list.push(surveys[provider]);
+  return [
+    ...list,
+    terrainTiles,
+    canopyHeight,
+    weather(stations.nws?.label),
+    ...(config.attribution ?? []),
+  ];
+}

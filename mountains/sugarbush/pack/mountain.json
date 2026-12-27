@@ -1,67 +1,326 @@
 {
-  "id": "sugarbush",
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "sugarbush-vermont",
+  "slug": "sugarbush",
   "name": "Sugarbush",
-  "latitude": 44.153,
-  "longitude": -72.92,
-  "eastScale": 80000,
-  "southScale": 111100,
-  "radius": 6000,
-  "corridors": {
-    "391736": "Long Trail",
-    "7137330": "Catamount Trail"
+  "region": "Ice Coast",
+  "state": "Vermont",
+  "country": "US",
+  "website": "https://www.sugarbush.com/",
+  "center": [
+    44.153,
+    -72.92
+  ],
+  "bounds": [
+    -72.995,
+    44.09899459945994,
+    -72.845,
+    44.207005400540055
+  ],
+  "timezone": "America/New_York",
+  "projection": {
+    "origin": [
+      44.153,
+      -72.92
+    ],
+    "metersPerDegree": [
+      111100,
+      80000
+    ]
   },
-  "markers": [
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 1239,
+    "base_m": 455
+  },
+  "stats": {
+    "lifts": 16,
+    "trails": 142,
+    "vertical_m": 784,
+    "glades": 20
+  },
+  "nightSkiing": {
+    "available": null,
+    "source": "OpenStreetMap lighting tags"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
     {
-      "name": "Slide Brook Basin",
-      "id": "slide-brook-basin",
-      "layer": "tour",
-      "approximate": true,
-      "coordinates": [
-        44.158543958775525,
-        -72.9088402781806
-      ],
-      "source": "USGS 3DHP channel 4K1VJ × OSM way 44992147. Geographic context only."
+      "name": "Lincoln Peak",
+      "point": [
+        -635,
+        2891
+      ]
+    },
+    {
+      "name": "Mount Ellen",
+      "point": [
+        -710,
+        -792
+      ]
+    },
+    {
+      "name": "Gate House Lodge",
+      "point": [
+        1944,
+        1903
+      ]
+    },
+    {
+      "name": "Mt. Ellen Base Lodge",
+      "point": [
+        1456,
+        -2725
+      ]
+    },
+    {
+      "name": "Allyn's Lodge",
+      "point": [
+        338,
+        2737
+      ]
+    },
+    {
+      "name": "Valley House Lodge",
+      "point": [
+        1915,
+        2030
+      ]
+    },
+    {
+      "name": "Lincoln Peak Village",
+      "point": [
+        2022,
+        1903
+      ]
     }
   ],
-  "accessLabels": {
-    "slide-brook-basin": "Unpatrolled terrain"
-  },
-  "featuredWays": [
-    "19724402"
+  "cameras": [
+    {
+      "name": "Both peaks",
+      "target": [
+        620,
+        448
+      ],
+      "elevation_m": 921,
+      "eye": [
+        7220,
+        2260,
+        -830
+      ],
+      "width_m": 7400,
+      "readout": [
+        620,
+        448
+      ],
+      "narrow": {
+        "target": [
+          540,
+          50
+        ],
+        "elevation_m": 856,
+        "eye": [
+          4200,
+          4200,
+          -7750
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Lincoln Peak",
+      "target": [
+        670,
+        1960
+      ],
+      "elevation_m": 895,
+      "eye": [
+        2660,
+        980,
+        -1270
+      ],
+      "width_m": 3900,
+      "readout": [
+        670,
+        1960
+      ],
+      "icon": "camera"
+    },
+    {
+      "name": "Slide Brook Basin",
+      "target": [
+        560,
+        -480
+      ],
+      "elevation_m": 834,
+      "eye": [
+        1700,
+        1590,
+        490
+      ],
+      "width_m": 3400,
+      "readout": [
+        560,
+        -480
+      ],
+      "icon": "camera"
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        550,
+        50
+      ],
+      "elevation_m": 740,
+      "eye": [
+        0,
+        11200,
+        1
+      ],
+      "width_m": 7700,
+      "readout": [
+        550,
+        50
+      ],
+      "icon": "focus"
+    },
+    {
+      "name": "Mount Ellen",
+      "target": [
+        400,
+        -1670
+      ],
+      "elevation_m": 844,
+      "eye": [
+        2510,
+        1090,
+        -1460
+      ],
+      "width_m": 3900,
+      "readout": [
+        400,
+        -1670
+      ],
+      "icon": "camera"
+    },
+    {
+      "name": "Castlerock",
+      "target": [
+        -40,
+        1550
+      ],
+      "elevation_m": 955,
+      "eye": [
+        1180,
+        690,
+        510
+      ],
+      "width_m": 2400,
+      "readout": [
+        -40,
+        1550
+      ],
+      "icon": "camera"
+    }
   ],
-  "vectors": {
-    "osm": "https://download.geofabrik.de/north-america/us/vermont/vermont-261226.osm.pbf",
-    "hydro": "https://hydro.nationalmap.gov/arcgis/rest/services/3DHP_all/MapServer/50/query",
-    "extent": [
-      -73.01,
-      44.09,
-      -72.84,
-      44.26
-    ],
-    "winterSports": 1094579154,
-    "hiking": [
-      391736
-    ],
-    "gladeAreas": [
-      44972423,
-      44972536
-    ],
-    "gladeWays": [],
-    "excludedLifts": {
-      "235499055": "Former GMVS T-Bar",
-      "235499057": "Former GMVS Poma"
+  "weather": {
+    "summit": {
+      "coordinates": [
+        44.1269743,
+        -72.9279397
+      ],
+      "elevation_m": 1210
     },
-    "liftOverrides": {
-      "235497470": {
-        "type": "surface",
-        "note": "Surface lift type unconfirmed. OSM lists platter."
-      }
+    "base": {
+      "coordinates": [
+        44.1358713,
+        -72.8956993
+      ],
+      "elevation_m": 495
     },
-    "roadNames": [
-      "Mount Ellen Road",
-      "Sugarbush Access Road",
-      "German Flats Road",
-      "Sugarbush Village Road"
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/BTV/101,42/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KMPV/observations?limit=240",
+      "label": "NWS Burlington and KMPV"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Forest gaps filled from ESA WorldCover 2021 v200",
+      "url": "https://esa-worldcover.org/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS",
+      "url": "https://registry.opendata.aws/terrain-tiles/"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo · NWS Burlington and KMPV",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap layers are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-27T08:30:00.000Z",
+    "by": "migrated from reviewed render inputs",
+    "osm": "2026-12-26T21:21:21Z",
+    "elevation": [
+      "USGS 3DEP VT Statewide A23"
+    ],
+    "warnings": [
+      "Status and waits are illustrative. Terrain flags and winter route access are unverified."
     ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
   }
 }

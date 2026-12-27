@@ -6,6 +6,8 @@ import Ajv from 'ajv/dist/2020.js'
 const mountainsDir = fileURLToPath(new URL('../mountains/', import.meta.url))
 const schema = name => JSON.parse(readFileSync(join(mountainsDir, 'schema', `${name}.schema.json`), 'utf8'))
 
+// The mountain's identity, and what people write for the map builder.
+const BUILDER = ['mountain.json', 'config.json', 'notes.json']
 export const LAYERS = ['trails', 'glades', 'pois', 'backcountry']
 
 const ajv = new Ajv({ allErrors: true, strict: false })
@@ -58,14 +60,9 @@ function inside([west, south, east, north], [lon, lat]) {
 /** Returns a list of problems in one mountain folder. An empty list means it is valid. */
 export function checkMountain(dir) {
   const errors = []
-  const pack = join(dir, 'pack')
-  if (existsSync(pack)) {
-    const required = JSON.parse(readFileSync(join(mountainsDir, 'schema/pack-files.json'), 'utf8'))
-    for (const file of required) {
-      if (!existsSync(join(pack, file))) errors.push(`${basename(dir)}/pack/${file}: file not found`)
-    }
-    if (!existsSync(join(dir, 'mountain.json')) && !readdirSync(dir).some(name => name.endsWith('.geojson'))) return errors
-  }
+  // Most mountains have a map pack and no contributed layers. pipeline/check-packs.mjs checks packs.
+  const layers = existsSync(join(dir, 'mountain.json')) || readdirSync(dir).some(name => name.endsWith('.geojson'))
+  if (existsSync(join(dir, 'pack')) && !layers) return errors
   const mountain = read(dir, 'mountain.json', errors)
   if (!mountain) return errors
 
@@ -78,7 +75,7 @@ export function checkMountain(dir) {
     if (model && !existsSync(join(liftsDir, model, 'carrier.glb'))) errors.push(`${label}: no lift model "${model}" in assets/lifts`)
   }
   for (const file of readdirSync(dir)) {
-    if (file.endsWith('json') && file !== 'mountain.json' && !LAYERS.includes(file.replace(/\.geojson$/, ''))) {
+    if (file.endsWith('json') && !BUILDER.includes(file) && !LAYERS.includes(file.replace(/\.geojson$/, ''))) {
       errors.push(`${basename(dir)}/${file}: not a known layer. Use ${LAYERS.map(layer => `${layer}.geojson`).join(', ')}.`)
     }
   }

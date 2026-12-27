@@ -1,0 +1,17 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"18840637","name":"Seven Brothers Express Quad","path":[[646,-1126],[648,-1090],[650,-1054],[653,-1008],[655,-971],[661,-884],[665,-808],[671,-715],[675,-637],[681,-551],[686,-466],[691,-380],[695,-309],[698,-255],[703,-172],[707,-117]],"archetype":"quad","seats":4,"detachable":true,"rise_m":225,"minutes":3.5,"estimated":true,"terminal":"wedge"},
+{"id":"18840853","name":"White Mountain Express Gondola","path":[[582,-1169],[587,-1123],[592,-1067],[600,-976],[610,-873],[620,-764],[630,-661],[639,-563],[650,-446],[662,-326],[675,-187],[686,-62],[699,74],[708,166],[733,430],[746,568],[759,710],[771,834],[773,855],[774,870],[778,913]],"archetype":"gondola","seats":4,"detachable":true,"rise_m":531,"minutes":7.2,"estimated":true,"terminal":"plain"},
+{"id":"143797783","name":"Sarsaparilla Carpet Lift","path":[[91,-978],[-43,-891]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":18,"minutes":3.8,"estimated":true,"terminal":"plain"},
+{"id":"143797791","name":"Kissin' Cousin Double","path":[[121,-956],[108,-911],[96,-870],[68,-768],[56,-727],[28,-628],[17,-593]],"archetype":"double","seats":2,"detachable":false,"rise_m":102,"minutes":2.8,"estimated":true,"terminal":"plain"},
+{"id":"143797792","name":"Lincoln Express Quad","path":[[-1171,-122],[-1135,-81],[-1106,-49],[-1057,8],[-992,81],[-916,168],[-840,254],[-784,317],[-720,390],[-653,466],[-590,538],[-515,623],[-483,660],[-440,709],[-415,736],[-333,830],[-275,896],[-228,949],[-152,1036],[-146,1043],[-121,1070]],"archetype":"quad","seats":4,"detachable":true,"rise_m":451,"minutes":5.5,"estimated":true,"terminal":"wedge"},
+{"id":"143797802","name":"North Peak Express Quad","path":[[1194,-151],[1202,-85],[1210,-25],[1223,78],[1237,185],[1246,256],[1253,308],[1263,383],[1278,507],[1291,607],[1303,701],[1315,793],[1331,922],[1345,1026],[1361,1151],[1365,1187],[1366,1195],[1369,1216]],"archetype":"quad","seats":4,"detachable":true,"rise_m":477,"minutes":4.9,"estimated":true,"terminal":"wedge"},
+{"id":"143797803","name":"East Basin Double","path":[[1098,-87],[1080,-24],[1062,32],[1036,121],[1013,197],[991,269],[980,306],[958,378],[933,461],[916,518],[891,603],[864,692],[841,769],[817,848],[796,916]],"archetype":"double","seats":2,"detachable":false,"rise_m":375,"minutes":8.1,"estimated":true,"terminal":"plain"},
+{"id":"242368822","name":"Tote Road Quad","path":[[-70,1076],[5,1041],[74,1009],[144,976],[207,947],[274,915],[335,886],[409,852],[438,838]],"archetype":"quad","seats":4,"detachable":false,"rise_m":34,"minutes":4.1,"estimated":true,"terminal":"plain","transfer":true},
+{"id":"455840260","name":"River's Edge","path":[[-1368,-246],[-1330,-222],[-1283,-193],[-1261,-180],[-1228,-159],[-1214,-150]],"archetype":"double","seats":2,"detachable":false,"rise_m":37,"minutes":3,"estimated":false,"terminal":"plain"},
+{"id":"931207835","name":"Kancamagus 8","path":[[223,-1044],[233,-984],[247,-898],[263,-803],[281,-696],[299,-589],[316,-488],[336,-371],[351,-282],[366,-189],[379,-112],[389,-55],[406,44],[419,125]],"archetype":"bubble-8","seats":8,"detachable":true,"rise_m":325,"minutes":4.1,"estimated":true,"terminal":"dome","color":"#085af8"},
+{"id":"1106622829","name":"Timbertown Quad","path":[[-1960,344],[-1917,354],[-1879,364],[-1826,376],[-1765,391],[-1674,413],[-1591,433],[-1527,449],[-1466,463],[-1388,482],[-1300,504],[-1226,521],[-1176,534]],"archetype":"quad","seats":4,"detachable":false,"rise_m":139,"minutes":5.9,"estimated":true,"terminal":"plain"}
+]
+}

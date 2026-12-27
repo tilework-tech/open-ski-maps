@@ -1,0 +1,255 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "mount-sunapee-new-hampshire",
+  "slug": "mount-sunapee",
+  "name": "Mount Sunapee",
+  "region": "Ice Coast",
+  "state": "New Hampshire",
+  "country": "US",
+  "center": [
+    43.332,
+    -72.08
+  ],
+  "bounds": [
+    -72.15398182513162,
+    43.27799411335835,
+    -72.00601817486837,
+    43.38600588664165
+  ],
+  "timezone": "America/New_York",
+  "projection": {
+    "origin": [
+      43.332,
+      -72.08
+    ],
+    "metersPerDegree": [
+      111099,
+      81101
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "base_m": 382,
+    "summit_m": 830
+  },
+  "stats": {
+    "lifts": 8,
+    "trails": 87,
+    "vertical_m": 448,
+    "glades": 13
+  },
+  "nightSkiing": {
+    "available": null,
+    "source": "OpenStreetMap lighting tags"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Sunapee Lodge · Main Base",
+      "point": [
+        -32,
+        149
+      ]
+    },
+    {
+      "name": "Spruce Lodge",
+      "point": [
+        103,
+        -20
+      ]
+    },
+    {
+      "name": "Summit Lodge",
+      "point": [
+        448,
+        1994
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "All terrain",
+      "icon": "peak",
+      "target": [
+        420,
+        760
+      ],
+      "elevation_m": 579,
+      "eye": [
+        1650,
+        1550,
+        -3060
+      ],
+      "width_m": 3150,
+      "narrow": {
+        "target": [
+          180,
+          930
+        ],
+        "elevation_m": 608,
+        "eye": [
+          -1100,
+          2460,
+          -4600
+        ]
+      }
+    },
+    {
+      "name": "Sunbowl",
+      "icon": "camera",
+      "target": [
+        815,
+        1510
+      ],
+      "elevation_m": 640,
+      "eye": [
+        1720,
+        900,
+        -1140
+      ],
+      "width_m": 2050
+    },
+    {
+      "name": "North Peak",
+      "icon": "camera",
+      "target": [
+        445,
+        580
+      ],
+      "elevation_m": 547,
+      "eye": [
+        -740,
+        690,
+        -1460
+      ],
+      "width_m": 1500
+    },
+    {
+      "name": "Top-down",
+      "icon": "focus",
+      "target": [
+        245,
+        930
+      ],
+      "elevation_m": 624,
+      "eye": [
+        0,
+        4210,
+        1
+      ],
+      "width_m": 2940
+    },
+    {
+      "name": "Lake Sunapee",
+      "icon": "camera",
+      "target": [
+        680,
+        -1500
+      ],
+      "elevation_m": 502,
+      "eye": [
+        -1560,
+        1650,
+        4520
+      ],
+      "width_m": 5900
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        43.3142423,
+        -72.0736959
+      ],
+      "elevation_m": 827
+    },
+    "base": {
+      "coordinates": [
+        43.3306355,
+        -72.0803943
+      ],
+      "elevation_m": 398
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/GYX/15,31/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KVSF/observations?limit=240",
+      "label": "NWS GYX and KVSF"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Forest gaps filled from ESA WorldCover 2021 v200",
+      "url": "https://esa-worldcover.org/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo · NWS GYX and KVSF",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap layers are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "by": "scripts/engine-pack.mjs",
+    "at": "2026-12-27T09:36:47.757Z",
+    "osm": "2026-12-26T21:21:21Z",
+    "elevation": [
+      "NH_CT_River_North_L6_p3_2015"
+    ],
+    "warnings": [
+      "Status and waits are illustrative. Terrain flags and winter route access are unverified."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  },
+  "website": "https://www.mountsunapee.com/"
+}

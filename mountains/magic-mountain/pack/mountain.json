@@ -1,80 +1,239 @@
 {
-  "id": "magic",
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "magic-vermont",
+  "slug": "magic-mountain",
   "name": "Magic Mountain",
-  "latitude": 43.192,
-  "longitude": -72.773,
-  "eastScale": 81200,
-  "southScale": 111100,
-  "radius": 6000,
-  "corridors": {},
-  "markers": [],
-  "accessLabels": {},
-  "featuredWays": [
-    "231027736",
-    "231026070",
-    "231037225",
-    "231026072",
-    "230916161"
+  "region": "Ice Coast",
+  "state": "Vermont",
+  "country": "US",
+  "center": [
+    43.192,
+    -72.773
   ],
-  "vectors": {
-    "osm": "https://download.geofabrik.de/north-america/us/vermont/vermont-261226.osm.pbf",
-    "hydro": "https://hydro.nationalmap.gov/arcgis/rest/services/3DHP_all/MapServer/50/query",
-    "extent": [
-      -72.853,
-      43.132,
-      -72.693,
-      43.252
+  "bounds": [
+    -72.84689162561575,
+    43.137994599459944,
+    -72.69910837438424,
+    43.24600540054006
+  ],
+  "timezone": "America/New_York",
+  "projection": {
+    "origin": [
+      43.192,
+      -72.773
     ],
-    "winterSports": 452295412,
-    "hiking": [],
-    "gladeAreas": [],
-    "gladeWays": [],
-    "excludedLifts": {
-      "233126116": "Tubing park"
+    "metersPerDegree": [
+      111100,
+      81200
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "base_m": 419,
+    "summit_m": 870
+  },
+  "stats": {
+    "lifts": 5,
+    "trails": 68,
+    "vertical_m": 451,
+    "glades": 12
+  },
+  "nightSkiing": {
+    "available": null,
+    "source": "OpenStreetMap lighting tags"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
     },
-    "liftOverrides": {},
-    "roadNames": [
-      "Magic Mountain Access Road",
-      "Magic Circle",
-      "Vermont Route 11"
-    ],
-    "wayCorridors": [
-      {
-        "name": "Uphill · Low-snow alternative",
-        "hiking": false,
-        "ways": [
-          233003694,
-          [
-            230916339,
-            8,
-            9
-          ],
-          231012319,
-          [
-            233407383,
-            0,
-            18
-          ],
-          230916338
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Magic Base Lodge · Black Line Tavern",
+      "point": [
+        31,
+        -1076
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "All terrain",
+      "icon": "peak",
+      "target": [
+        630,
+        -515
+      ],
+      "elevation_m": 538,
+      "eye": [
+        -2200,
+        1170,
+        -2210
+      ],
+      "width_m": 2710,
+      "narrow": {
+        "target": [
+          630,
+          -456
         ],
-        "source": "https://www.uphillnewengland.org/partner-mountains/magic-mountain"
-      },
-      {
-        "name": "Magic to Timber Ridge connector",
-        "hiking": true,
-        "ways": [
-          233472442,
-          233472443
-        ]
-      },
-      {
-        "name": "Timber Ridge to Magic connector",
-        "hiking": true,
-        "ways": [
-          233528586,
-          233528587
+        "elevation_m": 596,
+        "eye": [
+          -2300,
+          1620,
+          -2390
         ]
       }
+    },
+    {
+      "name": "Black Line",
+      "icon": "angle",
+      "target": [
+        692,
+        -367
+      ],
+      "elevation_m": 677,
+      "eye": [
+        -1220,
+        742,
+        -570
+      ],
+      "width_m": 1900,
+      "layers": [
+        "steepness"
+      ]
+    },
+    {
+      "name": "Green Chair",
+      "icon": "camera",
+      "target": [
+        610,
+        -831
+      ],
+      "elevation_m": 565,
+      "eye": [
+        -910,
+        590,
+        -890
+      ],
+      "width_m": 1660
+    },
+    {
+      "name": "Top-down",
+      "icon": "focus",
+      "target": [
+        650,
+        -470
+      ],
+      "elevation_m": 631,
+      "eye": [
+        0,
+        3720,
+        1
+      ],
+      "width_m": 2580
+    },
+    {
+      "name": "Base area",
+      "icon": "camera",
+      "target": [
+        80,
+        -1020
+      ],
+      "elevation_m": 442,
+      "eye": [
+        -340,
+        394,
+        -550
+      ],
+      "width_m": 810
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        43.1884094,
+        -72.7606518
+      ],
+      "elevation_m": 898
+    },
+    "base": {
+      "coordinates": [
+        43.2016939,
+        -72.7726044
+      ],
+      "elevation_m": 419
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/ALY/101,93/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KVSF/observations?limit=240",
+      "label": "NWS Albany and KVSF"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo · NWS Albany and KVSF",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap layers are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "by": "scripts/engine-pack.mjs",
+    "at": "2026-12-27T09:04:15.727Z",
+    "osm": "2026-12-26T21:21:21Z",
+    "elevation": [
+      "VT_Statewide_A23"
+    ],
+    "warnings": [
+      "Status and waits are illustrative. Terrain flags and winter route access are unverified."
     ]
-  }
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  },
+  "website": "https://magicmtn.com/"
 }

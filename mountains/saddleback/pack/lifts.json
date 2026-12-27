@@ -1,0 +1,11 @@
+{
+"license": "ODbL-1.0",
+"source": "https://download.geofabrik.de/north-america/us/maine/maine-261226.osm.pbf",
+"features": [
+{"id":"183043544","name":"Kennebago Quad","path":[[370,233],[393,272],[428,329],[468,394],[511,465],[548,526],[579,578],[619,643],[675,736],[722,812],[768,887]],"archetype":"quad","seats":4,"detachable":false,"rise_m":294,"minutes":6,"estimated":false,"terminal":"plain"},
+{"id":"183043547","name":"South Branch Quad","path":[[-1017,-1034],[-990,-996],[-938,-923],[-881,-843],[-822,-761],[-761,-675],[-699,-588],[-636,-500],[-569,-406],[-532,-355],[-519,-335]],"archetype":"quad","seats":4,"detachable":false,"rise_m":104,"minutes":6.9,"estimated":false,"terminal":"plain"},
+{"id":"838841697","name":"Rangeley Express Quad","path":[[-556,-436],[-532,-395],[-504,-350],[-469,-291],[-428,-223],[-372,-130],[-318,-38],[-272,37],[-256,63],[-213,135],[-178,194],[-117,295],[-93,336],[-66,381],[-49,409],[-11,473],[47,568],[78,621],[132,711],[165,766]],"archetype":"quad","seats":4,"detachable":true,"rise_m":358,"minutes":4.6,"estimated":false,"terminal":"wedge"},
+{"id":"963216868","name":"Cupsuptic","path":[[-602,57],[-158,604]],"archetype":"surface","seats":2,"detachable":false,"rise_m":194,"minutes":4,"estimated":false,"terminal":"plain","surface":"t-bar"},
+{"id":"1053695355","name":"Sandy","path":[[-603,-370],[-584,-306],[-565,-242],[-542,-156],[-528,-103],[-510,-38],[-502,-10],[-492,31]],"archetype":"quad","seats":4,"detachable":false,"rise_m":69,"minutes":3.5,"estimated":false,"terminal":"plain"}
+]
+}

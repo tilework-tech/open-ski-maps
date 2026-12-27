@@ -1,0 +1,15 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"207260256","name":"West Mountain Express High Speed Quad","path":[[-342,-835],[-377,-794],[-431,-730],[-489,-663],[-546,-594],[-607,-522],[-667,-452],[-730,-377],[-792,-304],[-858,-225],[-925,-146],[-992,-67],[-1027,-24],[-1063,18]],"archetype":"quad","seats":4,"detachable":true,"rise_m":250,"minutes":3.8,"estimated":true,"terminal":"wedge"},
+{"id":"207260257","name":"Bethlehem Express Quad II","path":[[576,-935],[567,-913],[544,-861],[505,-776],[461,-675],[433,-610],[383,-502],[343,-408],[300,-314],[253,-210],[211,-115],[166,-14],[129,69],[93,151],[33,285],[-15,395],[-27,420]],"archetype":"quad","seats":4,"detachable":true,"rise_m":312,"minutes":5.1,"estimated":true,"terminal":"wedge"},
+{"id":"207260259","name":"Zephyr High Speed Quad","path":[[504,-966],[467,-918],[410,-843],[351,-766],[277,-670],[218,-594],[142,-498],[70,-403],[-4,-308],[-85,-203],[-165,-100],[-244,2],[-324,105],[-402,207],[-419,228]],"archetype":"quad","seats":4,"detachable":true,"rise_m":322,"minutes":5.1,"estimated":true,"terminal":"wedge"},
+{"id":"207260260","name":"Rosebrook Summit Express Quad","path":[[299,355],[285,368],[255,398],[187,464],[122,527],[56,591],[-18,664],[-102,745],[-186,828],[-209,853]],"archetype":"quad","seats":4,"detachable":true,"rise_m":184,"minutes":2.5,"estimated":true,"terminal":"wedge"},
+{"id":"207260261","name":"Learning Center Quad","path":[[661,-919],[668,-879],[674,-831],[681,-780],[688,-721],[692,-686],[693,-674]],"archetype":"quad","seats":4,"detachable":false,"rise_m":26,"minutes":1.8,"estimated":true,"terminal":"plain"},
+{"id":"242290455","name":"Wonder Carpet","path":[[682,-944],[692,-934]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":1,"minutes":0.3,"estimated":true,"terminal":"plain"},
+{"id":"242290456","name":"Red Carpet","path":[[697,-927],[715,-900]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":3,"minutes":0.8,"estimated":true,"terminal":"plain"},
+{"id":"259603475","name":"Telegraph T-bar","path":[[882,204],[895,263],[916,347],[937,432],[953,492],[987,624],[1001,679],[1018,744],[1030,791]],"archetype":"surface","seats":2,"detachable":false,"rise_m":113,"minutes":4.5,"estimated":true,"terminal":"plain","surface":"t-bar"},
+{"id":"766575397","name":"Bretton Woods Skyway Gondola","path":[[634,-928],[610,-883],[570,-810],[512,-705],[462,-615],[390,-481],[349,-408],[273,-270],[183,-105],[111,25],[43,151],[-35,293],[-110,429],[-168,535],[-196,586],[-221,633]],"archetype":"gondola","seats":8,"detachable":true,"rise_m":395,"minutes":6.1,"estimated":true,"terminal":"flat"}
+]
+}

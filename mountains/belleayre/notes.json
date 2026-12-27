@@ -1,0 +1,42 @@
+[
+  {
+    "id": "belleayre-1",
+    "targetType": "offmap",
+    "targetId": "1362769394",
+    "title": "Highmount",
+    "body": "These old ski cuts lie outside the Belleayre winter-sports boundary. Access and continuity are unverified. Respect private land and closures.",
+    "category": "backcountry",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T09:52:00Z"
+  },
+  {
+    "id": "belleayre-2",
+    "targetType": "lift",
+    "targetId": "158089780",
+    "title": "Former Superchief",
+    "body": "Look for Belleayre Express on current maps. The former Tomahawk is now Hawk Quad.",
+    "category": "tip",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T09:52:00Z"
+  },
+  {
+    "id": "belleayre-3",
+    "targetType": "lodge",
+    "targetId": "1101272251",
+    "title": "Base areas",
+    "body": "Discovery Lodge serves the lower base. Overlook Lodge sits farther uphill. Confirm lift status and ski connections before leaving your base.",
+    "category": "tip",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T09:52:00Z"
+  },
+  {
+    "id": "belleayre-4",
+    "targetType": "offmap",
+    "targetId": "1095500633",
+    "title": "Nordic trail J",
+    "body": "The state trail plan identifies Porcupine Path as a cross-country ski route. Confirm winter access and grooming at Discovery Lodge. This route does not establish uphill access to alpine trails.",
+    "category": "access",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T09:55:00Z"
+  }
+]

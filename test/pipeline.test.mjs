@@ -1,0 +1,763 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {
+  frameFor,
+  landCoverTiles,
+  quadkeys,
+  terrariumTiles,
+} from "../pipeline/lib/frame.mjs";
+import { pickRasters } from "../pipeline/lib/elevation.mjs";
+import { buildLayers } from "../pipeline/lib/layers.mjs";
+import { resolveConfig } from "../pipeline/lib/config.mjs";
+
+const config = (extra = {}) =>
+  resolveConfig({
+    name: "Mount Example",
+    slug: "example",
+    region: "Ice Coast",
+    state: "Vermont",
+    center: [44, -72],
+    lockCenter: true,
+    radius_m: 2000,
+    bbox: [-72.02, 43.99, -71.98, 44.01],
+    ...extra,
+  });
+const frame = (c) => frameFor(c, c.radius_m);
+let next = 1_000_000;
+const at = (f, points) =>
+  points.map(([x, z]) => {
+    const [lat, lon] = f.locate(x, z);
+    return { lat, lon };
+  });
+const way = (tags, points, id = next++) => ({
+  type: "way",
+  id,
+  tags,
+  geometry: at(frame(config()), points),
+});
+const slope = (x, z) => 700 - 0.3 * z;
+const build = (elements, extra = {}) => {
+  const c = config(extra);
+  return buildLayers({
+    config: c,
+    frame: frame(c),
+    elements,
+    streams: [],
+    elevation: slope,
+    slopeAt: () => 17,
+    // Hazard bits as on the grid: 1 is over 32°, 8 is a cliff candidate.
+    flagsAt: (x, z) => (Math.hypot(x, z + 300) < 60 ? 9 : 1),
+  });
+};
+const run = (tags, points, id) =>
+  way({ "piste:type": "downhill", ...tags }, points, id);
+const uphill = [
+  [0, 600],
+  [0, 0],
+  [0, -600],
+];
+
+test("canopy tiles are found for any place on Earth", () => {
+  assert.deepEqual(quadkeys([-72.8844, 43.556, -72.7356, 43.664], 10).sort(), [
+    "0302330202",
+    "0302330203",
+    "0302330220",
+    "0302330221",
+  ]);
+  assert.deepEqual(quadkeys([6.86, 45.92, 6.87, 45.93], 3), ["120"]);
+  assert.deepEqual(quadkeys([170.1, -43.6, 170.2, -43.5], 2), ["31"]);
+});
+test("distant terrain tiles cover the whole frame", () => {
+  const tiles = terrariumTiles([-72.2, 43.8, -71.8, 44.2], 11);
+  const lon = tiles.map(({ x }) => (x / 2 ** 11) * 360 - 180);
+  assert.ok(Math.min(...lon) <= -72.2);
+  assert.ok(Math.max(...lon) + 360 / 2 ** 11 >= -71.8);
+  const lat = (y) =>
+    (Math.atan(Math.sinh(Math.PI * (1 - (2 * y) / 2 ** 11))) * 180) / Math.PI;
+  const rows = tiles.map(({ y }) => y);
+  assert.ok(lat(Math.min(...rows)) >= 44.2);
+  assert.ok(lat(Math.max(...rows) + 1) <= 43.8);
+  assert.equal(tiles.length, new Set(rows).size * new Set(lon).size);
+});
+test("lidar beats coarser rasters, newest best project first, dead links dropped", async () => {
+  const row = (Name, LowPS, Best, pubdate, file) => ({
+    attributes: {
+      Name,
+      LowPS,
+      Best,
+      pubdate,
+      URL: "https://example.org/" + file,
+    },
+  });
+  const rows = [
+    row("n45w073", 10.3, 1, 20240101, "seamless.tif"),
+    row("Old_2013", 1, 900, 20140101, "old.tif"),
+    row("New_2023", 1, 20, 20250101, "new.tif"),
+    row("Gone_2020", 1, 30, 20210101, "gone.tif"),
+  ];
+  const alive = async (url) => !url.includes("gone");
+  const { lidar } = await pickRasters(rows, alive);
+  assert.deepEqual(
+    lidar.map((r) => r.project),
+    ["New_2023", "Old_2013"],
+  );
+  assert.deepEqual((await pickRasters([rows[0]], alive)).lidar, []);
+});
+
+const archetypes = [
+  [{ aerialway: "gondola", "aerialway:occupancy": "8" }, "gondola", 8],
+  [{ aerialway: "mixed_lift", "aerialway:occupancy": "6" }, "chondola", 6],
+  [{ aerialway: "cable_car", "aerialway:occupancy": "60" }, "tram", 60],
+  [
+    {
+      aerialway: "chair_lift",
+      "aerialway:occupancy": "6",
+      "aerialway:bubble": "yes",
+    },
+    "bubble-6",
+    6,
+  ],
+  [{ aerialway: "chair_lift", "aerialway:occupancy": "6" }, "six", 6],
+  [{ aerialway: "chair_lift", name: "Summit Express Quad" }, "quad", 4],
+  [{ aerialway: "chair_lift", name: "Valley Triple" }, "triple", 3],
+  [{ aerialway: "chair_lift", "aerialway:occupancy": "1" }, "single", 1],
+  [{ aerialway: "platter" }, "surface", 1],
+  [{ aerialway: "t-bar" }, "surface", 2],
+  [{ aerialway: "rope_tow" }, "surface", 1],
+  [{ aerialway: "magic_carpet" }, "carpet", 1],
+];
+for (const [tags, archetype, seats] of archetypes)
+  test("OSM " + JSON.stringify(tags) + " becomes a " + archetype, () => {
+    const [lift] = build([way({ name: "Lift", ...tags }, uphill)]).lifts
+      .features;
+    assert.equal(lift.archetype, archetype);
+    assert.equal(lift.seats, seats);
+    assert.equal(lift.rise_m, 360);
+    assert.ok(lift.minutes > 0);
+  });
+test("lifts board at the bottom even when OSM draws them downhill", () => {
+  const [lift] = build([
+    way({ aerialway: "chair_lift", name: "Backwards" }, [...uphill].reverse()),
+  ]).lifts.features;
+  assert.deepEqual(lift.path[0], [0, 600]);
+});
+test("retired lifts, goods lines and pylons are left out", () => {
+  const { lifts } = build([
+    way({ aerialway: "chair_lift", name: "Gone", abandoned: "yes" }, uphill),
+    way({ aerialway: "chair_lift", name: "Shut", disused: "yes" }, uphill),
+    way({ aerialway: "goods", name: "Freight" }, uphill),
+    way({ aerialway: "zip_line", name: "Zip" }, uphill),
+    way({ aerialway: "gondola" }, [
+      [0, 0],
+      [0, 4],
+    ]),
+    { type: "node", id: 8, lat: 44, lon: -72, tags: { aerialway: "pylon" } },
+    way({ aerialway: "chair_lift", name: "Running" }, uphill),
+  ]);
+  assert.deepEqual(
+    lifts.features.map((l) => l.name),
+    ["Running"],
+  );
+});
+test("config corrects or removes a lift without touching code", () => {
+  const { lifts } = build(
+    [
+      way({ aerialway: "chair_lift", name: "Old Triple" }, uphill, 50),
+      way({ aerialway: "chair_lift", name: "Gone" }, uphill, 51),
+    ],
+    {
+      lifts: {
+        50: { name: "New Six", archetype: "bubble-6", color: "#ff7a00" },
+        51: null,
+      },
+    },
+  );
+  assert.equal(lifts.features.length, 1);
+  assert.equal(lifts.features[0].name, "New Six");
+  assert.equal(lifts.features[0].seats, 6);
+  assert.equal(lifts.features[0].color, "#ff7a00");
+});
+test("a correction for something OSM no longer has is reported", () => {
+  const { warnings } = build([], { lifts: { 77: { name: "Ghost" } } });
+  assert.match(warnings.join("\n"), /77/);
+});
+
+test("all five grades stay separate, with glade and night flags", () => {
+  const grades = ["novice", "easy", "intermediate", "advanced", "expert"];
+  const { trails } = build([
+    ...grades.map((g, i) =>
+      run({ name: g, "piste:difficulty": g }, [
+        [i * 90, -300],
+        [i * 90, 300],
+      ]),
+    ),
+    run({ name: "Trees", "piste:difficulty": "expert", gladed: "yes" }, uphill),
+    run({ name: "Lights", "piste:difficulty": "easy", lit: "yes" }, uphill),
+  ]);
+  const get = (n) => trails.features.find((t) => t.name === n);
+  for (const g of grades) assert.equal(get(g).difficulty, g);
+  assert.equal(get("Trees").glade, true);
+  assert.equal(get("Lights").lit, true);
+  assert.ok(!get("easy").lit && !get("easy").glade);
+  assert.equal(get("easy").drop_m, 180);
+});
+test("one run mapped in pieces becomes one line, but a change of grade splits it", () => {
+  const { trails } = build([
+    run({ name: "Long", "piste:difficulty": "easy" }, [
+      [0, -300],
+      [0, 0],
+    ]),
+    run({ name: "Long", "piste:difficulty": "easy" }, [
+      [0, 0],
+      [0, 200],
+    ]),
+    run({ name: "Long", "piste:difficulty": "advanced" }, [
+      [0, 200],
+      [0, 400],
+    ]),
+  ]);
+  assert.deepEqual(trails.features.map((t) => t.path.length).sort(), [2, 3]);
+});
+test("runs of a neighboring resort outside the bbox are left out", () => {
+  const { trails } = build([
+    run({ name: "Ours", "piste:difficulty": "easy" }, uphill),
+    run({ name: "Theirs", "piste:difficulty": "easy" }, [
+      [0, -1500],
+      [0, -1900],
+    ]),
+  ]);
+  assert.deepEqual(
+    trails.features.map((t) => t.name),
+    ["Ours"],
+  );
+});
+test("freeride and former runs go to backcountry for review, never to the trail map", () => {
+  const elements = [
+    run({ name: "Maybe", "piste:difficulty": "freeride" }, uphill, 60),
+    run({ name: "Reviewed", "piste:difficulty": "easy" }, uphill, 61),
+    way({ "abandoned:piste:type": "downhill", name: "Lost" }, uphill, 62),
+  ];
+  const { trails, backcountry, warnings } = build(elements, {
+    formerWays: [61],
+  });
+  assert.deepEqual(trails.features, []);
+  assert.deepEqual(
+    backcountry.features.map((f) => [f.name, f.kind]),
+    [
+      ["Maybe", "cut"],
+      ["Reviewed", "cut"],
+      ["Lost", "cut"],
+    ],
+  );
+  assert.match(warnings.join("\n"), /freeride/i);
+  const promoted = build(elements, {
+    trails: { 60: { difficulty: "expert" } },
+  });
+  assert.equal(promoted.trails.features[0]?.name, "Maybe");
+  const unrated = build(elements, { trails: { 60: { difficulty: null } } });
+  assert.equal(unrated.trails.features[0]?.difficulty, null);
+  assert.ok(!promoted.backcountry.features.some((f) => f.id === "60"));
+});
+test("tours clip at the map edge without a false connector and are not repeated as roads", () => {
+  const { backcountry } = build([
+    way({ "piste:type": "skitour", highway: "track" }, [
+      [1500, 0],
+      [2600, 30],
+      [2800, 60],
+      [1500, 90],
+    ]),
+  ]);
+  const [a, b, ...rest] = backcountry.features;
+  assert.deepEqual([a.kind, b.kind, rest.length], ["tour", "tour", 0]);
+  assert.equal(a.path.at(-1)[0], 2000);
+  assert.equal(b.path[0][0], 2000);
+  assert.notDeepEqual(a.path.at(-1), b.path[0]);
+});
+test("a named corridor relation joins its pieces under one name", () => {
+  const f = frame(config());
+  const member = (ref, points) => ({
+    type: "way",
+    ref,
+    geometry: at(f, points),
+  });
+  const { backcountry } = build(
+    [
+      {
+        type: "relation",
+        id: 9,
+        tags: { route: "hiking", name: "raw" },
+        members: [
+          member(1001, [
+            [-500, 0],
+            [0, 0],
+          ]),
+          member(1002, [
+            [0, 0],
+            [500, 0],
+          ]),
+        ],
+      },
+    ],
+    { corridors: { 9: "Ridge Path" } },
+  );
+  assert.equal(backcountry.features.length, 1);
+  assert.equal(backcountry.features[0].name, "Ridge Path");
+  assert.equal(backcountry.features[0].path.length, 3);
+});
+test("a note or correction for a piece follows it into the joined line", () => {
+  const pieces = [
+    [-500, 0],
+    [0, 0],
+    [500, 0],
+  ];
+  const { backcountry, trails, follow } = build(
+    [
+      way(
+        { "piste:type": "skitour", name: "Traverse" },
+        pieces.slice(0, 2),
+        71,
+      ),
+      way({ "piste:type": "skitour", name: "Traverse" }, pieces.slice(1), 72),
+      run({ name: "Long", "piste:difficulty": "easy" }, uphill.slice(0, 2), 73),
+      run({ name: "Long", "piste:difficulty": "easy" }, uphill.slice(1), 74),
+    ],
+    { backcountry: { 72: { accessLabel: "Private land" } } },
+  );
+  assert.equal(backcountry.features.length, 1);
+  assert.equal(backcountry.features[0].accessLabel, "Private land");
+  const note = (targetType, targetId) =>
+    follow({ id: "n", targetType, targetId }).targetId;
+  assert.equal(note("offmap", "72"), backcountry.features[0].id);
+  assert.equal(note("trail", "74"), trails.features[0].id);
+  assert.equal(note("trail", "999"), "999");
+});
+test("a reviewed way joins the routes whatever its tags say", () => {
+  const { backcountry, warnings } = build(
+    [
+      way(
+        { highway: "secondary", name: "Route 108", "piste:type": "nordic" },
+        uphill,
+        76,
+      ),
+      way({ highway: "path", name: "Unlisted path" }, uphill, 77),
+    ],
+    { routes: { 76: { name: "Notch Road", kind: "tour" }, 78: {} } },
+  );
+  assert.deepEqual(
+    backcountry.features.map((f) => [f.id, f.name, f.kind]),
+    [["76", "Notch Road", "tour"]],
+  );
+  assert.match(warnings.join("\n"), /routes\.78/);
+  const both = build(
+    [run({ name: "Piste", "piste:difficulty": "easy" }, uphill, 79)],
+    { routes: { 79: { kind: "tour" } } },
+  );
+  // One way, two features: the run keeps the ID and the tour gets its own.
+  assert.equal(both.trails.features[0].id, "79");
+  const [tour] = both.backcountry.features;
+  assert.notEqual(tour.id, "79");
+  const at = (targetType) => both.follow({ targetType, targetId: "79" });
+  assert.equal(at("offmap").targetId, tour.id);
+  assert.equal(at("trail").targetId, "79");
+});
+test("logging roads are tracks, and driveways are nothing", () => {
+  const { backcountry } = build([
+    way({ highway: "track", access: "private" }, uphill),
+    way({ highway: "service", surface: "gravel" }, uphill),
+    way({ highway: "service", surface: "gravel", service: "driveway" }, uphill),
+  ]);
+  assert.deepEqual(
+    backcountry.features.map((f) => [f.kind, f.access]),
+    [
+      ["track", "private"],
+      ["track", undefined],
+    ],
+  );
+});
+
+const square = (x, z, r = 20) => [
+  [x - r, z - r],
+  [x + r, z - r],
+  [x + r, z + r],
+  [x - r, z + r],
+  [x - r, z - r],
+];
+test("lodges come from OSM, and unknown services are never invented", () => {
+  const { lodges } = build([
+    way({ aerialway: "chair_lift", name: "Main Quad" }, uphill),
+    way({ building: "yes", name: "Example Base Lodge" }, square(40, 620)),
+    way({ building: "house", name: "Someone's House" }, square(1500, 1500)),
+  ]);
+  assert.deepEqual(
+    lodges.lodges.map((l) => l.name),
+    ["Example Base Lodge"],
+  );
+  assert.equal(lodges.lodges[0].dining, undefined);
+  assert.equal(lodges.buildings.length, 2);
+});
+test("the builder supplies views, areas and labels that refer to real features", () => {
+  const { view, trails, lifts, lodges } = build([
+    way({ aerialway: "chair_lift", name: "Main Quad" }, uphill),
+    run({ name: "Run", "piste:difficulty": "easy" }, uphill),
+    way({ building: "yes", name: "Example Base Lodge" }, square(40, 620)),
+    {
+      type: "node",
+      id: 5,
+      ...at(frame(config()), [[0, -640]])[0],
+      tags: { natural: "peak", name: "Mount Example" },
+    },
+  ]);
+  assert.ok(view.cameras.length >= 3);
+  assert.ok(view.cameras.some((c) => c.layers?.includes("steepness")));
+  const [hero] = view.cameras;
+  assert.ok(hero.eye[2] > 0, "the camera sits downhill of its target");
+  assert.ok(view.areas.some((a) => a.name === "Mount Example"));
+  const ids = [...trails.features, ...lifts.features, ...lodges.lodges].map(
+    (f) => f.id,
+  );
+  const labels = view.cameras.flatMap((c) => c.labels ?? []);
+  assert.ok(labels.length);
+  for (const id of labels) assert.ok(ids.includes(id), id);
+});
+test("access roads near the base are lit, and unrelated streets are not", () => {
+  const { roads } = build([
+    way({ aerialway: "chair_lift", name: "Main Quad" }, uphill),
+    way({ highway: "tertiary", name: "Mountain Road" }, [
+      [30, 650],
+      [30, 1900],
+    ]),
+    way({ highway: "residential", name: "Far Street" }, [
+      [-1900, -1900],
+      [-1500, -1900],
+    ]),
+  ]);
+  assert.deepEqual(
+    roads.features.map((r) => r.name),
+    ["Mountain Road"],
+  );
+});
+test("an unknown config key is refused before any download", () => {
+  assert.throws(() => config({ elevaton: {} }), /elevaton/);
+  assert.throws(() => resolveConfig({ name: "x" }), /slug/);
+});
+
+test("the resort is the winter sports area with its lifts, not a namesake next door", () => {
+  const nordic = way(
+    { landuse: "winter_sports", name: "Mount Example Outdoor Center" },
+    square(0, 1500, 200),
+  );
+  const resort = {
+    type: "relation",
+    id: 900,
+    tags: { landuse: "winter_sports", name: "Mount Example" },
+    members: [
+      {
+        type: "way",
+        role: "outer",
+        ref: 901,
+        geometry: at(frame(config()), square(0, 0, 900)),
+      },
+    ],
+  };
+  const { lifts, resortBy } = build(
+    [
+      nordic,
+      resort,
+      way({ aerialway: "chair_lift", name: "Main Quad" }, uphill),
+      way({ aerialway: "chair_lift", name: "Second Quad" }, uphill),
+      way({ aerialway: "magic_carpet", name: "Nordic Carpet" }, [
+        [0, 1550],
+        [0, 1500],
+      ]),
+    ],
+    { bbox: undefined },
+  );
+  assert.match(resortBy, /Mount Example$/);
+  assert.deepEqual(
+    lifts.features.map((l) => l.name),
+    ["Main Quad", "Second Quad"],
+  );
+});
+test("without a mapped area, the resort is the lifts and runs that connect", () => {
+  const { lifts, trails } = build(
+    [
+      way({ aerialway: "chair_lift", name: "Ours" }, uphill),
+      run({ name: "Joined", "piste:difficulty": "easy" }, [
+        [200, 500],
+        [200, -500],
+      ]),
+      way({ aerialway: "chair_lift", name: "Neighbor" }, [
+        [1500, 1500],
+        [1500, 900],
+      ]),
+    ],
+    { bbox: undefined },
+  );
+  assert.deepEqual(
+    lifts.features.map((l) => l.name),
+    ["Ours"],
+  );
+  assert.equal(trails.features.length, 1);
+});
+
+test("land cover tiles are named by their south-west corner in every hemisphere", () => {
+  const names = (bounds) =>
+    landCoverTiles(bounds).map((u) => /_([NS]\d+[EW]\d+)_/.exec(u)[1]);
+  assert.deepEqual(names([-72.9, 43.5, -72.7, 43.7]), ["N42W075"]);
+  assert.deepEqual(names([170.1, -43.6, 170.2, -43.5]), ["S45E168"]);
+  assert.deepEqual(names([-0.1, 44.9, 0.1, 45.1]).sort(), [
+    "N42E000",
+    "N42W003",
+    "N45E000",
+    "N45W003",
+  ]);
+});
+
+test("a resort mapped as two outlines keeps both, and grows to runs that touch it", () => {
+  const f = frame(config());
+  const outer = (ref, x) => ({
+    type: "way",
+    role: "outer",
+    ref,
+    geometry: at(f, square(x, 0, 700)),
+  });
+  const line = (x, z) => [
+    [x, z + 300],
+    [x, z - 300],
+  ];
+  const { lifts, trails } = build(
+    [
+      {
+        type: "relation",
+        id: 910,
+        tags: { landuse: "winter_sports", name: "Mount Example" },
+        members: [outer(911, -900), outer(912, 900)],
+      },
+      way(
+        { landuse: "winter_sports", name: "Next Door" },
+        square(0, -1700, 250),
+      ),
+      way({ aerialway: "chair_lift", name: "West A" }, line(-900, 0)),
+      way({ aerialway: "chair_lift", name: "West B" }, line(-800, 0)),
+      way({ aerialway: "chair_lift", name: "East" }, line(900, 0)),
+      run({ name: "Outside but joined", "piste:difficulty": "expert" }, [
+        [900, -300],
+        [1000, -1200],
+        [900, -1900],
+      ]),
+      run({ name: "Theirs", "piste:difficulty": "easy" }, [
+        [880, -1290],
+        [100, -1600],
+        [0, -1700],
+        [50, -1800],
+      ]),
+    ],
+    { bbox: undefined },
+  );
+  assert.deepEqual(
+    lifts.features.map((l) => l.name),
+    ["West A", "West B", "East"],
+  );
+  assert.deepEqual(
+    trails.features.map((t) => t.name),
+    ["Outside but joined"],
+  );
+});
+test("two unnamed patrol posts both appear", () => {
+  const post = (id, x, z) => ({
+    type: "node",
+    id,
+    ...at(frame(config()), [[x, z]])[0],
+    tags: { amenity: "ski_patrol" },
+  });
+  const { lodges } = build([
+    way({ aerialway: "chair_lift", name: "Main Quad" }, uphill),
+    post(70, 20, 610),
+    post(71, 20, -610),
+  ]);
+  assert.deepEqual(
+    lodges.places.map((p) => [p.id, p.kind]),
+    [
+      ["70", "patrol"],
+      ["71", "patrol"],
+    ],
+  );
+});
+test("a corrected seat count also corrects the ride time", () => {
+  const chair = [way({ aerialway: "chair_lift", name: "Mystery" }, uphill, 80)];
+  const ride = (lifts) => build(chair, { lifts }).lifts.features[0].minutes;
+  assert.ok(ride({ 80: { seats: 6 } }) < ride({ 80: { seats: 2 } }) * 0.6);
+});
+test("a patrol place can name its lodge by ID or by name", () => {
+  for (const lodge of ["90", "Example Base Lodge"]) {
+    const { lodges } = build(
+      [
+        way({ aerialway: "chair_lift", name: "Main Quad" }, uphill),
+        way(
+          { building: "yes", name: "Example Base Lodge" },
+          square(40, 620),
+          90,
+        ),
+      ],
+      { places: { Patrol: { kind: "patrol", lodge } } },
+    );
+    assert.deepEqual(lodges.places[0].point, [40, 620]);
+    assert.equal(lodges.places[0].lodge, "90");
+  }
+});
+test("a tour that leaves and returns keeps a different ID for each piece", () => {
+  const tour = (points, id) =>
+    way({ "piste:type": "skitour", name: "Loop" }, points, id);
+  const { backcountry } = build([
+    tour(
+      [
+        [1500, 0],
+        [2600, 30],
+        [2800, 600],
+        [1500, 900],
+      ],
+      100,
+    ),
+    tour(
+      [
+        [1500, 900],
+        [1200, 900],
+      ],
+      200,
+    ),
+  ]);
+  const ids = backcountry.features.map((f) => f.id);
+  assert.equal(ids.length, 2);
+  assert.equal(new Set(ids).size, 2);
+});
+
+test("a run tagged only on its route relation is part of the resort", () => {
+  const points = [
+    [30, 500],
+    [30, -500],
+  ];
+  const { trails } = build(
+    [
+      way({ aerialway: "chair_lift", name: "Main Quad" }, uphill),
+      way({}, points, 95),
+      {
+        type: "relation",
+        id: 96,
+        tags: {
+          type: "route",
+          route: "piste",
+          "piste:type": "downhill",
+          "piste:difficulty": "advanced",
+          name: "Relation Run",
+        },
+        members: [
+          { type: "way", ref: 95, geometry: at(frame(config()), points) },
+        ],
+      },
+    ],
+    { bbox: undefined },
+  );
+  assert.deepEqual(
+    trails.features.map((t) => [t.name, t.difficulty]),
+    [["Relation Run", "advanced"]],
+  );
+});
+
+test("a lake that reaches off the map does not stop the build", () => {
+  const f = frame(config());
+  const lake = (id, geometry) => ({
+    type: "relation",
+    id,
+    tags: { natural: "water", name: "Lake " + id },
+    members: geometry.map((g, i) => ({
+      type: "way",
+      role: "outer",
+      ref: id * 10 + i,
+      geometry: g,
+    })),
+  });
+  const { streams } = build([
+    lake(40, [at(f, square(500, 500)), []]),
+    lake(41, [[null, null], []]),
+  ]);
+  assert.deepEqual(
+    streams.features.map((s) => s.name),
+    ["Lake 40"],
+  );
+});
+
+test("a run mapped only as an area is drawn as one, unless a line already shows it", () => {
+  const outline = square(0, 0, 150);
+  const { trails, warnings } = build([
+    run(
+      { name: "The Woods", "piste:difficulty": "advanced", gladed: "yes" },
+      outline,
+      70,
+    ),
+    run({ name: "Main", "piste:difficulty": "easy", area: "yes" }, outline, 71),
+    run({ name: "Main", "piste:difficulty": "easy" }, uphill, 72),
+  ]);
+  const woods = trails.features.find((t) => t.id === "70");
+  assert.deepEqual(
+    [woods.name, woods.area, woods.glade, woods.difficulty],
+    ["The Woods", true, true, "advanced"],
+  );
+  assert.equal(woods.length_m, undefined);
+  assert.deepEqual(trails.features.map((t) => t.id).sort(), ["70", "72"]);
+  assert.doesNotMatch(warnings.join(), /\b7[012]\b/);
+});
+test("two glades that share a name are both drawn, and a run's own width is not", () => {
+  const glade = { "piste:difficulty": "expert", gladed: "yes" };
+  const { trails } = build([
+    run({ name: "Riches", ...glade }, square(-900, 0, 150), 90),
+    run({ name: "Riches", ...glade }, square(900, 0, 150), 91),
+    run({ ...glade }, square(900, 900, 150), 92),
+    run({ "piste:difficulty": "easy", area: "yes" }, square(0, 0, 150), 93),
+    run({ name: "Main", "piste:difficulty": "easy" }, uphill, 94),
+  ]);
+  assert.deepEqual(
+    trails.features.filter((t) => t.area).map((t) => t.id),
+    ["90", "91", "92"],
+  );
+});
+test("tours and cuts report their steepest ground, nearby cliffs and outlines", () => {
+  const { backcountry } = build([
+    way({ "piste:type": "skitour", name: "Slide" }, uphill, 95),
+    way({ "piste:type": "skitour", name: "Bowl", area: "yes" }, square(0, 900)),
+    way({ "piste:type": "skitour", name: "Gentle" }, [
+      [900, 0],
+      [900, 500],
+    ]),
+    way({ highway: "track" }, uphill, 96),
+    way({ "abandoned:piste:type": "downhill", name: "Lost" }, uphill, 97),
+  ]);
+  const get = (n) => backcountry.features.find((f) => f.name === n);
+  assert.deepEqual(
+    [get("Slide").maxSlope_deg, get("Slide").nearCliff],
+    [17, true],
+  );
+  assert.equal(get("Gentle").nearCliff, undefined);
+  assert.deepEqual(
+    [get("Lost").maxSlope_deg, get("Lost").nearCliff],
+    [17, true],
+  );
+  assert.equal(get("Bowl").area, true);
+  assert.equal(get("Bowl").maxSlope_deg, undefined);
+  assert.equal(get("Forest track").maxSlope_deg, undefined);
+});
+test("a freeride area waits for a review, like a freeride line", () => {
+  const elements = [
+    run(
+      { name: "Edge", "piste:difficulty": "freeride", area: "yes" },
+      square(0, 0, 150),
+      80,
+    ),
+  ];
+  const { trails, warnings } = build(elements);
+  assert.deepEqual(trails.features, []);
+  assert.match(warnings.join(), /freeride.*80.*Edge/i);
+  const reviewed = build(elements, {
+    trails: { 80: { difficulty: "expert" } },
+  });
+  assert.equal(reviewed.trails.features[0]?.area, true);
+});

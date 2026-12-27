@@ -1,0 +1,62 @@
+[
+  {
+    "id": "berkshire-east-8886912",
+    "targetType": "offmap",
+    "targetId": "8886912",
+    "title": "Restricted access",
+    "body": "This mapped segment is marked restricted. Confirm permission before entering.",
+    "category": "access",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T09:45:00Z"
+  },
+  {
+    "id": "berkshire-east-235558522",
+    "targetType": "offmap",
+    "targetId": "235558522",
+    "title": "No skiing",
+    "body": "This stretch of the Mahican-Mohawk Trail is marked ski=no in OpenStreetMap. Stay off it on skis. Check posted rules before entering on foot.",
+    "category": "access",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T09:45:00Z"
+  },
+  {
+    "id": "berkshire-east-509859195",
+    "targetType": "offmap",
+    "targetId": "509859195",
+    "title": "Check trail access",
+    "body": "Follow posted hiking rules. This map shows no verified ski link across the Deerfield River or along Route 2.",
+    "category": "access",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T09:45:00Z"
+  },
+  {
+    "id": "berkshire-east-509892736",
+    "targetType": "offmap",
+    "targetId": "509892736",
+    "title": "Restricted access",
+    "body": "This mapped segment is marked restricted. Confirm permission before entering.",
+    "category": "access",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T09:45:00Z"
+  },
+  {
+    "id": "berkshire-east-516707774",
+    "targetType": "offmap",
+    "targetId": "516707774",
+    "title": "Check trail access",
+    "body": "Follow posted hiking rules. This map shows no verified ski link across the Deerfield River or along Route 2.",
+    "category": "access",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T09:45:00Z"
+  },
+  {
+    "id": "berkshire-east-545385946",
+    "targetType": "offmap",
+    "targetId": "545385946",
+    "title": "Check trail access",
+    "body": "Follow posted hiking rules. This map shows no verified ski link across the Deerfield River or along Route 2.",
+    "category": "access",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T09:45:00Z"
+  }
+]

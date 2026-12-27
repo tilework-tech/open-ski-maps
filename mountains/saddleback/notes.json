@@ -1,0 +1,22 @@
+[
+  {
+    "id": "saddleback-0",
+    "targetType": "offmap",
+    "targetId": "35992074",
+    "title": "Hiking corridor",
+    "body": "This path is mapped for hiking. Winter access, snow cover and the suitability of stream crossings are unverified.",
+    "category": "backcountry",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T09:21:00Z"
+  },
+  {
+    "id": "saddleback-1",
+    "targetType": "offmap",
+    "targetId": "912968326",
+    "title": "Hiking corridor",
+    "body": "This path is mapped for hiking. Winter access, snow cover and the suitability of stream crossings are unverified.",
+    "category": "backcountry",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T09:21:00Z"
+  }
+]

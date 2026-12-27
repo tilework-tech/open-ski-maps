@@ -1,0 +1,15 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"199923159","name":"Aerial Tram","path":[[781,-1095],[578,-885],[-357,76],[-783,514]],"archetype":"tram","seats":60,"detachable":false,"rise_m":597,"minutes":6.5,"estimated":false,"terminal":"plain"},
+{"id":"199923178","name":"Flyer Express Quad","path":[[678,-1094],[629,-1050],[550,-979],[469,-906],[386,-831],[286,-741],[208,-671],[123,-594],[30,-511],[-31,-456],[-95,-399],[-156,-343],[-246,-262],[-286,-227],[-334,-183],[-404,-121],[-467,-63],[-542,4],[-616,70],[-701,147],[-710,155],[-810,245],[-906,331],[-917,341],[-934,357]],"archetype":"quad","seats":4,"detachable":true,"rise_m":492,"minutes":7.5,"estimated":true,"terminal":"wedge"},
+{"id":"199923204","name":"Bonaventure Quad","path":[[822,-15],[782,-9],[721,-1],[641,11],[552,23],[468,35],[360,50],[263,64],[159,79],[78,91],[-10,103],[-135,121],[-222,133],[-301,144],[-358,152],[-376,155],[-402,159],[-431,163],[-479,170]],"archetype":"quad","seats":4,"detachable":false,"rise_m":409,"minutes":10.1,"estimated":true,"terminal":"plain"},
+{"id":"199923293","name":"Taxi Quad","path":[[818,-75],[769,-78],[700,-83],[628,-89],[561,-94],[484,-99],[405,-105],[322,-111],[286,-114]],"archetype":"quad","seats":4,"detachable":false,"rise_m":98,"minutes":3.9,"estimated":true,"terminal":"plain"},
+{"id":"199923432","name":"Jet Triple Chair","path":[[931,154],[906,188],[858,252],[818,305],[770,371],[708,452],[688,480],[649,532],[598,601],[548,667],[490,745],[442,809],[389,882],[343,942],[332,957],[325,965]],"archetype":"triple","seats":3,"detachable":false,"rise_m":354,"minutes":7.8,"estimated":true,"terminal":"plain"},
+{"id":"199923518","name":"Metro Quad","path":[[705,-1059],[679,-1033],[644,-997],[603,-955],[562,-914],[540,-892],[519,-870],[466,-814],[418,-764],[360,-703],[289,-629],[221,-558],[160,-494],[123,-456],[102,-434]],"archetype":"quad","seats":4,"detachable":false,"rise_m":148,"minutes":6.4,"estimated":true,"terminal":"plain"},
+{"id":"199923519","name":"Tramside Moving Carpet","path":[[775,-1044],[723,-989]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":10,"minutes":1.8,"estimated":true,"terminal":"plain"},
+{"id":"199923636","name":"Village Double Chair","path":[[1198,-773],[1161,-746],[1110,-710],[1064,-675],[1016,-640],[957,-597],[901,-556],[843,-515],[784,-471],[713,-421],[662,-384],[630,-361],[608,-344]],"archetype":"double","seats":2,"detachable":false,"rise_m":102,"minutes":5.3,"estimated":true,"terminal":"plain"},
+{"id":"236000877","name":"Stateside Moving Carpet","path":[[922,-140],[849,-184]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":11,"minutes":2,"estimated":true,"terminal":"plain"}
+]
+}

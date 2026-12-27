@@ -1,0 +1,14 @@
+{
+"license": "ODbL-1.0",
+"source": "https://download.geofabrik.de/north-america/us/massachusetts/massachusetts-261226.osm.pbf",
+"features": [
+{"id":"90943168","name":"Vickery Bowl Triple","path":[[-19,-22],[-39,5],[-71,49],[-105,95],[-144,148],[-186,205],[-247,288]],"archetype":"triple","seats":3,"detachable":false,"rise_m":87,"minutes":2.9,"estimated":true,"terminal":"plain"},
+{"id":"90943173","name":"Monadnock Express Quad","path":[[154,-312],[160,-290],[173,-247],[189,-193],[209,-128],[227,-68],[246,-4],[265,59],[284,123],[304,191],[326,263],[339,309],[352,351]],"archetype":"quad","seats":4,"detachable":true,"rise_m":90,"minutes":2.3,"estimated":true,"terminal":"plain"},
+{"id":"90943179","name":"Minuteman Express Quad","path":[[11,-327],[-10,-298],[-44,-252],[-76,-209],[-107,-168],[-149,-111],[-192,-52],[-233,4],[-273,58],[-321,122],[-365,181],[-426,265],[-483,341],[-537,414],[-585,479],[-612,516]],"archetype":"quad","seats":4,"detachable":true,"rise_m":180,"minutes":3.5,"estimated":true,"terminal":"plain"},
+{"id":"90943188","name":"Polar Express","path":[[79,-270],[72,-198],[65,-114],[60,-66],[52,25],[43,124],[32,246],[24,341],[13,466],[1,599],[-8,696],[-16,786],[-25,885],[-34,986],[-36,1005]],"archetype":"six","seats":6,"detachable":true,"rise_m":285,"minutes":4.4,"estimated":true,"terminal":"plain"},
+{"id":"255822012","name":"Ollie's Carpet","path":[[-27,-454],[-91,-485]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":6,"minutes":1.7,"estimated":true,"terminal":"plain"},
+{"id":"255822013","name":"Polar Carpet","path":[[66,-269],[63,-245]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":3,"minutes":0.6,"estimated":true,"terminal":"plain"},
+{"id":"255822082","name":"Easy Rider Carpet","path":[[199,-355],[262,-271]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":11,"minutes":2.5,"estimated":true,"terminal":"plain"},
+{"id":"1055164607","name":"Whittier's Teaching Meadow","path":[[388,194],[398,298]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":12,"minutes":2.5,"estimated":true,"terminal":"plain"}
+]
+}

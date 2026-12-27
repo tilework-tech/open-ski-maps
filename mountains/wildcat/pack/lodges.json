@@ -1,0 +1,32 @@
+{
+"license": "ODbL-1.0",
+"source": "https://download.geofabrik.de/north-america/us/new-hampshire/new-hampshire-261226.osm.pbf",
+"lodges": [
+{"id":"lodge:way:252491032","name":"Wildcat Base Lodge","point":[-505,-677],"url":"https://www.skiwildcat.com/","description":"At the foot of Wildcat Express in Pinkham Notch.","dining":"Check the lodge for current dining options.","services":"Main base area"},
+{"id":"lodge:way:252491150","name":"Bobcat Lodge","point":[-416,-566],"url":"https://www.skiwildcat.com/","description":"In the Wildcat base area.","dining":"Check the base area for current dining options.","services":"Check local signage for access."},
+{"id":"lodge:way:252491948","name":"The Den","point":[-597,-528],"url":"https://www.skiwildcat.com/","description":"Near the base of the Wildcat lifts.","dining":"Check the base area for current dining options.","services":"Check local signage for access."}
+],
+"places": [
+{"id":"peak:357731054","name":"Wildcat Mountain","kind":"peak","point":[2507,-134]},
+{"id":"peak:2432687944","name":"Mount Washington","kind":"peak","point":[-5614,-1388]},
+{"id":"peak:5550578026","name":"Wildcat D","kind":"peak","point":[752,954]}
+],
+"buildings": [
+{"path":[[-657,-209],[-653,-207],[-656,-203],[-660,-205],[-657,-209]]},
+{"path":[[-533,-226],[-532,-205],[-527,-201],[-518,-207],[-518,-230],[-532,-232],[-533,-226]]},
+{"path":[[-270,-800],[-263,-793],[-253,-801],[-260,-808],[-270,-800]]},
+{"path":[[-286,-846],[-275,-836],[-249,-866],[-259,-876],[-286,-846]]},
+{"name":"Wildcat Base Lodge","path":[[-520,-683],[-534,-666],[-526,-660],[-503,-663],[-499,-663],[-499,-664],[-493,-665],[-484,-676],[-485,-683],[-488,-685],[-489,-690],[-507,-686],[-508,-690],[-517,-690],[-517,-684],[-520,-683]]},
+{"path":[[-541,-617],[-531,-614],[-536,-604],[-545,-608],[-544,-613],[-541,-617]]},
+{"name":"Gondola Building","path":[[-415,-601],[-398,-610],[-393,-599],[-385,-585],[-388,-583],[-383,-572],[-395,-565],[-406,-584],[-415,-601]]},
+{"name":"Bobcat Lodge","path":[[-415,-581],[-435,-561],[-421,-547],[-402,-566],[-405,-575],[-415,-581]]},
+{"path":[[-398,-669],[-393,-673],[-382,-658],[-386,-653],[-389,-654],[-392,-659],[-398,-669]]},
+{"path":[[-306,-713],[-298,-704],[-293,-711],[-303,-721],[-307,-718],[-306,-713]]},
+{"path":[[524,184],[528,180],[534,184],[543,190],[537,196],[534,193],[532,194],[526,189],[524,184]]},
+{"path":[[638,949],[645,944],[659,962],[650,968],[643,956],[638,949]]},
+{"path":[[-148,182],[-141,181],[-141,185],[-147,186],[-148,182]]},
+{"name":"The Den","path":[[-607,-531],[-604,-521],[-587,-526],[-590,-536],[-607,-531]]},
+{"path":[[-488,-542],[-485,-533],[-473,-540],[-481,-548],[-488,-542]]},
+{"path":[[671,990],[677,997],[682,993],[677,986],[671,990]]}
+]
+}

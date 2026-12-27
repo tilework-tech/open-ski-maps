@@ -1,0 +1,224 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "bromley-vermont",
+  "name": "Bromley Mountain",
+  "slug": "bromley",
+  "region": "Ice Coast",
+  "state": "Vermont",
+  "country": "US",
+  "website": "https://www.bromley.com/",
+  "center": [43.22, -72.94],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [-72.94476, 43.21214, -72.93172, 43.23001],
+  "elevation": {
+    "base_m": 602,
+    "summit_m": 998
+  },
+  "lifts": {
+    "171655467": {
+      "name": "Blue Ribbon Quad",
+      "archetype": "quad",
+      "seats": 4
+    },
+    "171655468": {
+      "name": "East Meadow Chairlift",
+      "archetype": "double",
+      "seats": 2
+    },
+    "171655469": {
+      "name": "Alpine Chairlift",
+      "archetype": "double",
+      "seats": 2
+    },
+    "171655470": {
+      "name": "Sun Mountain Express",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": true
+    },
+    "171655471": {
+      "name": "Sun Chairlift",
+      "archetype": "double",
+      "seats": 2
+    },
+    "171655472": {
+      "name": "Plaza Chairlift",
+      "archetype": "double",
+      "seats": 2
+    },
+    "235726126": {
+      "name": "Lord's Prayer T-Bar",
+      "archetype": "surface",
+      "seats": 2,
+      "surface": "t-bar"
+    },
+    "235726133": {
+      "name": "Star Carpet",
+      "archetype": "carpet",
+      "seats": 1
+    }
+  },
+  "trails": {
+    "1096045897": {
+      "difficulty": null
+    },
+    "1096055265": {
+      "difficulty": null
+    },
+    "1096055275": {
+      "difficulty": null
+    },
+    "1096323877": {
+      "difficulty": null
+    },
+    "1096323880": {
+      "difficulty": null
+    },
+    "1096323889": {
+      "difficulty": null
+    },
+    "1096323923": {
+      "difficulty": null
+    },
+    "1096352139": {
+      "difficulty": null
+    },
+    "1096352140": {
+      "difficulty": null
+    },
+    "1096724843": {
+      "difficulty": null
+    },
+    "1096724858": {
+      "difficulty": null
+    },
+    "1096724859": {
+      "difficulty": null
+    },
+    "1096724861": {
+      "difficulty": null
+    },
+    "1096724863": {
+      "difficulty": null
+    },
+    "1096724864": {
+      "difficulty": null
+    },
+    "1096724865": {
+      "difficulty": null
+    },
+    "1096724882": {
+      "difficulty": null
+    },
+    "1096724884": {
+      "difficulty": null
+    },
+    "1096724896": {
+      "difficulty": null
+    },
+    "1096724897": {
+      "difficulty": null
+    }
+  },
+  "corridors": {
+    "391736": "Long Trail / Appalachian Trail",
+    "7137330": "Catamount Trail"
+  },
+  "routes": {
+    "235726130": {
+      "name": "Uphill · Twister sections",
+      "kind": "tour"
+    },
+    "235735220": {
+      "name": "Uphill · Twister sections",
+      "kind": "tour"
+    },
+    "1096055252": {
+      "name": "Uphill · Twister sections",
+      "kind": "tour"
+    }
+  },
+  "lodges": {
+    "995018876": {
+      "name": "Bromley Base Lodge",
+      "url": "https://www.bromley.com/",
+      "description": "The lodge sits between the beginner area and Sun Mountain Express, just uphill of Route 11."
+    }
+  },
+  "places": {
+    "Bromley Mountain": {
+      "description": "The Long Trail and Appalachian Trail cross this ridge above the south-facing ski slopes.",
+      "url": "https://www.bromley.com/"
+    }
+  },
+  "roads": ["Vermont Route 11", "Vermont Route 11 30"],
+  "areas": [
+    {
+      "name": "Bromley Base Lodge",
+      "coordinates": [43.213564, -72.934938]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "All terrain",
+      "icon": "peak",
+      "target": [205, 85],
+      "elevation_m": 747,
+      "eye": [1170, 1280, 2810],
+      "width_m": 2900,
+      "narrow": {
+        "target": [210, 35],
+        "elevation_m": 774,
+        "eye": [510, 1440, 3110]
+      }
+    },
+    {
+      "name": "Blue Ribbon",
+      "icon": "camera",
+      "target": [310, -400],
+      "elevation_m": 869,
+      "eye": [1300, 720, 600],
+      "width_m": 1520
+    },
+    {
+      "name": "Sun Mountain",
+      "icon": "camera",
+      "target": [198, 0],
+      "elevation_m": 785,
+      "eye": [-510, 944, 1720],
+      "width_m": 2140
+    },
+    {
+      "name": "Top-down",
+      "icon": "focus",
+      "target": [218, 50],
+      "elevation_m": 749,
+      "eye": [0, 4110, 1],
+      "width_m": 3050
+    },
+    {
+      "name": "Base area",
+      "icon": "camera",
+      "target": [390, 650],
+      "elevation_m": 632,
+      "eye": [280, 430, 640],
+      "width_m": 920
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [43.2277429, -72.9395699],
+      "elevation_m": 998
+    },
+    "base": {
+      "coordinates": [43.2135771, -72.9349301],
+      "elevation_m": 602
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/ALY/95,94/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KRUT/observations?limit=240",
+      "label": "NWS Albany and KRUT"
+    }
+  }
+}

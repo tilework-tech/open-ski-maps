@@ -1,0 +1,333 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "okemo",
+  "name": "Okemo Mountain Resort",
+  "slug": "okemo",
+  "region": "Ice Coast",
+  "state": "Vermont",
+  "country": "US",
+  "website": "https://www.okemo.com/",
+  "center": [43.407, -72.733],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [-72.75218, 43.38738, -72.71438, 43.42716],
+  "elevation": {
+    "summit_m": 1013,
+    "base_m": 352
+  },
+  "lifts": {
+    "44077715": {
+      "name": "Solitude Express Quad",
+      "archetype": "quad",
+      "seats": 4,
+      "terminal": "wedge",
+      "minutes": 5
+    },
+    "44077716": {
+      "name": "Morning Star Triple",
+      "archetype": "triple",
+      "seats": 3,
+      "terminal": "wedge",
+      "minutes": 6
+    },
+    "44077717": {
+      "name": "Quantum Six",
+      "archetype": "six",
+      "seats": 6,
+      "terminal": "wedge"
+    },
+    "44077718": {
+      "name": "Coleman Brook Express Quad",
+      "archetype": "quad",
+      "seats": 4,
+      "terminal": "wedge"
+    },
+    "44077722": {
+      "name": "Glades Peak Quad",
+      "archetype": "quad",
+      "seats": 4,
+      "terminal": "plain",
+      "minutes": 8
+    },
+    "44077724": {
+      "name": "Sunburst Six",
+      "archetype": "bubble-6",
+      "seats": 6,
+      "terminal": "plain",
+      "color": "#ff8118",
+      "minutes": 6
+    },
+    "52460237": {
+      "name": "South Face Express Quad",
+      "archetype": "quad",
+      "seats": 4,
+      "terminal": "wedge",
+      "minutes": 5
+    },
+    "52460238": {
+      "name": "South Ridge Quad B",
+      "archetype": "quad",
+      "seats": 4,
+      "terminal": "plain",
+      "minutes": 6
+    },
+    "52460239": {
+      "name": "South Ridge Quad A",
+      "archetype": "quad",
+      "seats": 4,
+      "terminal": "plain",
+      "minutes": 6
+    },
+    "255727372": {
+      "name": "Sachem Quad",
+      "archetype": "quad",
+      "seats": 4,
+      "terminal": "plain"
+    },
+    "255727417": {
+      "name": "F-10 Carpet",
+      "archetype": "carpet",
+      "seats": 1,
+      "terminal": "plain"
+    },
+    "255727473": {
+      "name": "Snow Star Carpet",
+      "archetype": "carpet",
+      "seats": 1,
+      "terminal": "plain"
+    },
+    "255728267": {
+      "name": "Evergreen Summit Express",
+      "archetype": "bubble-4",
+      "seats": 4,
+      "terminal": "plain",
+      "color": "#ff8118"
+    },
+    "255728268": {
+      "name": "Black Ridge Triple",
+      "archetype": "triple",
+      "seats": 3,
+      "terminal": "plain"
+    },
+    "255728269": {
+      "name": "The Pull",
+      "archetype": "surface",
+      "seats": 2,
+      "terminal": "plain",
+      "surface": "t-bar"
+    },
+    "255728270": {
+      "name": "Starlight Carpet",
+      "archetype": "carpet",
+      "seats": 1,
+      "terminal": "plain"
+    },
+    "255728271": {
+      "name": "Stargazer Carpet",
+      "archetype": "carpet",
+      "seats": 1,
+      "terminal": "plain"
+    },
+    "255728272": {
+      "name": "Orion's Belt Carpet",
+      "archetype": "carpet",
+      "seats": 1,
+      "terminal": "plain"
+    },
+    "562232716": {
+      "name": "Sunshine Quad",
+      "archetype": "quad",
+      "seats": 4,
+      "terminal": "plain",
+      "minutes": 6.3
+    },
+    "1384193788": {
+      "name": "Ski School Carpet",
+      "archetype": "carpet",
+      "seats": 1,
+      "terminal": "plain"
+    },
+    "1384193870": {
+      "name": "Skywalker Carpet",
+      "archetype": "carpet",
+      "seats": 1,
+      "terminal": "plain"
+    }
+  },
+  "trails": {
+    "1577583789": {
+      "difficulty": "easy"
+    },
+    "1581722699": {
+      "difficulty": null
+    }
+  },
+  "corridors": {
+    "3404361": "Healdville Trail",
+    "7137330": "Catamount Trail"
+  },
+  "routes": {
+    "19710880": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "254080404": {
+      "name": "Healdville Trail",
+      "kind": "hike"
+    },
+    "854806660": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "1314030649": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "1314030652": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    }
+  },
+  "lodges": {
+    "251437974": {
+      "name": "Clock Tower Base Lodge",
+      "description": "Main base above Ludlow, beside the South Ridge quads.",
+      "dining": "Base lodge dining and seasonal après-ski.",
+      "services": "Access from Okemo Ridge Road · Confirm uphill routes before departure.",
+      "url": "https://www.okemo.com/"
+    },
+    "251714384": {
+      "name": "Summit Lodge",
+      "description": "Ridgeline stop between the Sunburst and Evergreen terminals.",
+      "dining": "Summit dining with views of the Green Mountains.",
+      "services": "On-mountain access · Check last lift times.",
+      "url": "https://www.okemo.com/"
+    },
+    "257997670": {
+      "name": "Solitude Lodge",
+      "description": "Mid-mountain stop near the foot of Solitude Express.",
+      "dining": "Seasonal dining in the Solitude area.",
+      "services": "Solitude Express climbs back toward the ridge.",
+      "url": "https://www.okemo.com/"
+    },
+    "Jackson Gore Inn": {
+      "name": "Jackson Gore Inn",
+      "description": "Slopeside lodging at the north end of the resort.",
+      "dining": "Coleman Brook Tavern in the inn.",
+      "services": "Jackson Gore Road · Coleman Brook Express and beginner carpets nearby.",
+      "url": "https://www.okemo.com/"
+    },
+    "Sugar House Lodge": {
+      "name": "Sugar House Lodge",
+      "description": "On the main face above the Clock Tower base.",
+      "dining": "Seasonal dining near the foot of Sunburst Six.",
+      "services": "Sunburst Six and Black Ridge Triple nearby.",
+      "url": "https://www.okemo.com/"
+    }
+  },
+  "roads": [
+    "Okemo Way",
+    "Andover Street",
+    "North Village Road",
+    "Okemo Mountain Road",
+    "Main Street",
+    "Pond Street",
+    "Okemo Ridge Road",
+    "Vermont Route 103 North",
+    "Vermont Route 100 South",
+    "Vermont Route 100 North",
+    "Jackson Gore Road",
+    "Okemo Trailside Extension",
+    "Vermont Route 103 South",
+    "Vermont Route 103",
+    "Mountain Road"
+  ],
+  "areas": [
+    {
+      "name": "Clock Tower",
+      "coordinates": [43.401779, -72.717095]
+    },
+    {
+      "name": "Jackson Gore",
+      "coordinates": [43.42268, -72.716624]
+    },
+    {
+      "name": "Summit Lodge",
+      "coordinates": [43.406703, -72.74535]
+    },
+    {
+      "name": "Solitude",
+      "coordinates": [43.415965, -72.724354]
+    },
+    {
+      "name": "Sugar House",
+      "coordinates": [43.405326, -72.721517]
+    },
+    {
+      "name": "Ludlow Mtn",
+      "coordinates": [43.403958, -72.751481]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Okemo Mountain",
+      "target": [270, -184],
+      "elevation_m": 730.6451612903226,
+      "eye": [5590, 1640, -570],
+      "width_m": 7317,
+      "narrow": {
+        "target": [-140, -345],
+        "elevation_m": 746.7741935483871,
+        "eye": [4640, 4140, 6700]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Sunburst Six",
+      "target": [-120, 180],
+      "elevation_m": 791.9354838709678,
+      "eye": [2380, 1250, 530],
+      "width_m": 3425,
+      "icon": "camera"
+    },
+    {
+      "name": "South Face",
+      "target": [-820, 1020],
+      "elevation_m": 830.6451612903226,
+      "eye": [1520, 1270, 1720],
+      "width_m": 3279,
+      "icon": "camera"
+    },
+    {
+      "name": "Top-down",
+      "target": [-160, -100],
+      "elevation_m": 804.8387096774194,
+      "eye": [0, 7650, 1],
+      "width_m": 9563,
+      "icon": "focus"
+    },
+    {
+      "name": "Jackson Gore",
+      "target": [130, -1320],
+      "elevation_m": 733.8709677419355,
+      "eye": [2270, 1320, -1440],
+      "width_m": 3744,
+      "icon": "camera"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [43.403958, -72.751481],
+      "elevation_m": 1014
+    },
+    "base": {
+      "coordinates": [43.401779, -72.717095],
+      "elevation_m": 398
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/BTV/112,10/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KRUT/observations?limit=240",
+      "label": "NWS KRUT"
+    }
+  }
+}

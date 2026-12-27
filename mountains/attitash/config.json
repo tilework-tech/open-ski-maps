@@ -1,0 +1,503 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "attitash",
+  "name": "Attitash Mountain Resort",
+  "slug": "attitash",
+  "region": "Ice Coast",
+  "state": "New Hampshire",
+  "country": "US",
+  "website": "https://www.attitash.com/",
+  "center": [44.075, -71.24],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [-71.25395, 44.06453, -71.21701, 44.08311],
+  "elevation": {
+    "summit_m": 696,
+    "base_m": 190
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "lifts": {
+    "204726132": {
+      "name": "Abenaki Quad",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain",
+      "minutes": 9.3
+    },
+    "204726134": {
+      "name": "Flying Bear Express",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": true,
+      "terminal": "wedge",
+      "minutes": 6
+    },
+    "204726143": {
+      "name": "Kachina Triple",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain",
+      "minutes": 4.8
+    },
+    "205580573": {
+      "name": "Flying Yankee",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": true,
+      "terminal": "wedge",
+      "minutes": 3.5
+    },
+    "205580574": {
+      "name": "The Mountaineer",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": true,
+      "terminal": "dome",
+      "minutes": 7
+    },
+    "242374813": {
+      "name": "Snowbelt",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "1052505314": {
+      "name": "Progression Quad",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain",
+      "minutes": 6.5
+    },
+    "1065582923": {
+      "name": "Learning Center Triple",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain",
+      "minutes": 3.8
+    }
+  },
+  "corridors": {
+    "7891744": "Attitash Trail"
+  },
+  "routes": {
+    "18800032": {
+      "name": "Bear Notch Nordic · Neuts Brook Road",
+      "kind": "tour"
+    },
+    "18815114": {
+      "name": "Bear Notch Nordic",
+      "kind": "tour"
+    },
+    "269870853": {
+      "name": "Bear Notch Nordic",
+      "kind": "tour"
+    },
+    "367821289": {
+      "name": "Bear Notch Nordic",
+      "kind": "tour"
+    },
+    "552253269": {
+      "name": "Attitash Trail",
+      "kind": "hike"
+    },
+    "1346976891": {
+      "name": "Bear Notch Nordic",
+      "kind": "tour"
+    },
+    "1346976893": {
+      "name": "Bear Notch Nordic",
+      "kind": "tour"
+    },
+    "1346976894": {
+      "name": "Bear Notch Nordic",
+      "kind": "tour"
+    },
+    "1346976895": {
+      "name": "Bear Notch Nordic",
+      "kind": "tour"
+    },
+    "1346976896": {
+      "name": "Bear Notch Nordic",
+      "kind": "tour"
+    },
+    "1346976897": {
+      "name": "Bear Notch Nordic",
+      "kind": "tour"
+    },
+    "1346976898": {
+      "name": "Bear Notch Nordic",
+      "kind": "tour"
+    },
+    "1346976899": {
+      "name": "Bear Notch Nordic",
+      "kind": "tour"
+    },
+    "1346976900": {
+      "name": "Bear Notch Nordic",
+      "kind": "tour"
+    },
+    "1360708766": {
+      "name": "Bear Notch Nordic",
+      "kind": "tour"
+    },
+    "1360714214": {
+      "name": "Bear Notch Nordic",
+      "kind": "tour"
+    },
+    "1360714215": {
+      "name": "Bear Notch Nordic",
+      "kind": "tour"
+    },
+    "1360714216": {
+      "name": "Bear Notch Nordic",
+      "kind": "tour"
+    },
+    "1360714217": {
+      "name": "Bear Notch Nordic",
+      "kind": "tour"
+    },
+    "1360714219": {
+      "name": "Bear Notch Nordic",
+      "kind": "tour"
+    },
+    "1360714220": {
+      "name": "Bear Notch Nordic",
+      "kind": "tour"
+    },
+    "1360714221": {
+      "name": "Bear Notch Nordic",
+      "kind": "tour"
+    },
+    "1360714222": {
+      "name": "Bear Notch Nordic",
+      "kind": "tour"
+    },
+    "1360714223": {
+      "name": "Bear Notch Nordic",
+      "kind": "tour"
+    },
+    "1360714224": {
+      "name": "Bear Notch Nordic",
+      "kind": "tour"
+    },
+    "1360714225": {
+      "name": "Bear Notch Nordic",
+      "kind": "tour"
+    },
+    "1360714226": {
+      "name": "Bear Notch Nordic",
+      "kind": "tour"
+    },
+    "1360714227": {
+      "name": "Bear Notch Nordic",
+      "kind": "tour"
+    },
+    "1360714228": {
+      "name": "Bear Notch Nordic",
+      "kind": "tour"
+    },
+    "1360714229": {
+      "name": "Bear Notch Nordic",
+      "kind": "tour"
+    },
+    "1360714231": {
+      "name": "Bear Notch Nordic",
+      "kind": "tour"
+    },
+    "1360714233": {
+      "name": "Bear Notch Nordic",
+      "kind": "tour"
+    },
+    "1360714234": {
+      "name": "Bear Notch Nordic",
+      "kind": "tour"
+    },
+    "1360714235": {
+      "name": "Bear Notch Nordic",
+      "kind": "tour"
+    },
+    "1360714236": {
+      "name": "Bear Notch Nordic",
+      "kind": "tour"
+    },
+    "1360714239": {
+      "name": "Bear Notch Nordic",
+      "kind": "tour"
+    },
+    "1360714240": {
+      "name": "Bear Notch Nordic",
+      "kind": "tour"
+    },
+    "1360714241": {
+      "name": "Bear Notch Nordic",
+      "kind": "tour"
+    },
+    "1360714243": {
+      "name": "Bear Notch Nordic",
+      "kind": "tour"
+    },
+    "1360714245": {
+      "name": "Bear Notch Nordic · Mount Langdon Trail",
+      "kind": "tour"
+    },
+    "1360714246": {
+      "name": "Bear Notch Nordic",
+      "kind": "tour"
+    },
+    "1360714247": {
+      "name": "Bear Notch Nordic",
+      "kind": "tour"
+    },
+    "1360714248": {
+      "name": "Bear Notch Nordic",
+      "kind": "tour"
+    }
+  },
+  "backcountry": {
+    "18800032": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "18815114": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "269870853": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "367821289": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1346976891": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1346976893": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1346976894": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1346976895": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1346976896": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1346976897": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1346976898": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1346976899": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1346976900": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1360708766": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1360714214": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1360714215": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1360714216": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1360714217": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1360714219": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1360714220": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1360714221": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1360714222": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1360714223": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1360714224": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1360714225": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1360714226": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1360714227": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1360714228": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1360714229": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1360714231": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1360714233": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1360714234": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1360714235": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1360714236": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1360714239": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1360714240": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1360714241": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1360714243": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1360714245": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1360714246": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1360714247": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1360714248": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    }
+  },
+  "lodges": {
+    "255927858": {
+      "name": "Bear Peak Base Lodge",
+      "description": "Western base between Flying Bear Express and Kachina Triple.",
+      "dining": "Confirm hours and services locally.",
+      "services": "Bear Peak · Route 302",
+      "url": "https://www.attitash.com/"
+    },
+    "255928026": {
+      "name": "Attitash Base Lodge",
+      "description": "Main base near the Mountaineer and Flying Yankee.",
+      "dining": "Confirm hours and services locally.",
+      "services": "Attitash · Route 302",
+      "url": "https://www.attitash.com/"
+    }
+  },
+  "places": {
+    "Bear Peak · Flying Bear summit": {
+      "kind": "station",
+      "coordinates": [44.065127, -71.24417]
+    },
+    "Attitash · Mountaineer summit": {
+      "kind": "station",
+      "coordinates": [44.0687, -71.219677]
+    }
+  },
+  "roads": [
+    "Pinkham Notch Road",
+    "Main Street",
+    "Crawford Notch Road",
+    "Old Goodrich Falls Road",
+    "Grand Summit Road",
+    "White Mountain Road",
+    "West Side Road"
+  ],
+  "areas": [
+    {
+      "name": "Attitash Base",
+      "coordinates": [44.082758, -71.229614]
+    },
+    {
+      "name": "Bear Peak Base",
+      "coordinates": [44.078564, -71.248651]
+    },
+    {
+      "name": "Little Attitash",
+      "coordinates": [44.063894, -71.221287]
+    },
+    {
+      "name": "Flying Bear",
+      "coordinates": [44.065127, -71.24417]
+    },
+    {
+      "name": "Mountaineer",
+      "coordinates": [44.0687, -71.219677]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Attitash & Bear Peak",
+      "target": [535, 0],
+      "elevation_m": 395.1612903225806,
+      "eye": [-700, 1600, -4030],
+      "width_m": 5490,
+      "narrow": {
+        "target": [370, 0],
+        "elevation_m": 482.258064516129,
+        "eye": [-430, 2130, -6750]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Bear Peak",
+      "target": [-480, 240],
+      "elevation_m": 482.258064516129,
+      "eye": [-430, 960, -2080],
+      "width_m": 2914,
+      "icon": "camera"
+    },
+    {
+      "name": "Mountaineer",
+      "target": [1010, -30],
+      "elevation_m": 475.80645161290323,
+      "eye": [180, 1050, -2240],
+      "width_m": 3101,
+      "icon": "camera"
+    },
+    {
+      "name": "Top-down",
+      "target": [300, 20],
+      "elevation_m": 508.06451612903226,
+      "eye": [0, 4400, 1],
+      "width_m": 5500,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [44.0687, -71.219677],
+      "elevation_m": 695
+    },
+    "base": {
+      "coordinates": [44.082758, -71.229614],
+      "elevation_m": 191
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/GYX/37,71/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KIZG/observations?limit=240",
+      "label": "NWS KIZG"
+    }
+  }
+}

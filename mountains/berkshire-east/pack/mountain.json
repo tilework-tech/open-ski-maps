@@ -1,0 +1,274 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "berkshire-east",
+  "slug": "berkshire-east",
+  "name": "Berkshire East",
+  "region": "Ice Coast",
+  "state": "Massachusetts",
+  "country": "US",
+  "website": "https://berkshireeast.com/",
+  "center": [
+    42.61746,
+    -72.8733
+  ],
+  "bounds": [
+    -72.94643059906149,
+    42.56344973805023,
+    -72.80016940093851,
+    42.67147026194977
+  ],
+  "timezone": "America/New_York",
+  "projection": {
+    "origin": [
+      42.61746,
+      -72.8733
+    ],
+    "metersPerDegree": [
+      111090,
+      82045
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 468,
+    "base_m": 179
+  },
+  "stats": {
+    "lifts": 6,
+    "trails": 41,
+    "vertical_m": 289,
+    "glades": 6,
+    "steep32": 11,
+    "steep38": 7,
+    "cliffCells2m": 24067,
+    "lit": 15
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit runs"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Mount Institute",
+      "point": [
+        261,
+        430
+      ]
+    },
+    {
+      "name": "Base Lodge",
+      "point": [
+        -305,
+        -388
+      ]
+    },
+    {
+      "name": "West Lodge",
+      "point": [
+        -475,
+        -271
+      ]
+    },
+    {
+      "name": "Berkshire East turbine",
+      "point": [
+        533,
+        130
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Berkshire East",
+      "target": [
+        0,
+        30
+      ],
+      "elevation_m": 320.9677419354839,
+      "eye": [
+        -350,
+        1310,
+        -2860
+      ],
+      "narrow": {
+        "target": [
+          -100,
+          20
+        ],
+        "elevation_m": 320.9677419354839,
+        "eye": [
+          -363,
+          1632,
+          -3490
+        ]
+      },
+      "readout": [
+        261,
+        430
+      ],
+      "width_m": 3956,
+      "icon": "peak"
+    },
+    {
+      "name": "Summit Quad",
+      "target": [
+        -190,
+        65
+      ],
+      "elevation_m": 353.2258064516129,
+      "eye": [
+        -120,
+        730,
+        -1670
+      ],
+      "readout": [
+        -190,
+        65
+      ],
+      "width_m": 2283,
+      "icon": "camera"
+    },
+    {
+      "name": "Deerfield Valley",
+      "target": [
+        0,
+        -510
+      ],
+      "elevation_m": 308.06451612903226,
+      "eye": [
+        2700,
+        1420,
+        -1000
+      ],
+      "readout": [
+        0,
+        -510
+      ],
+      "width_m": 4013,
+      "icon": "camera"
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        0,
+        30
+      ],
+      "elevation_m": 320.9677419354839,
+      "eye": [
+        0,
+        3500,
+        1
+      ],
+      "readout": [
+        0,
+        30
+      ],
+      "width_m": 4375,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        42.613589,
+        -72.870119
+      ],
+      "elevation_m": 469
+    },
+    "base": {
+      "coordinates": [
+        42.620953,
+        -72.877017
+      ],
+      "elevation_m": 185
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/BOX/9,102/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KAQW/observations?limit=100",
+      "label": "KAQW"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Forest gaps filled from ESA WorldCover 2021 v200",
+      "url": "https://esa-worldcover.org/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo · KAQW",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "U.S. Wind Turbine Database · USGS, LBNL and ACP",
+      "url": "https://eerscmap.usgs.gov/uswtdb/",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "© OpenStreetMap contributors, ODbL 1.0"
+  },
+  "generated": {
+    "at": "2026-12-27T10:11:00.690Z",
+    "by": "scripts/engine.mjs",
+    "osm": "2026-12-26T21:21:21Z",
+    "elevation": [
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/MA_Western_B24/TIFF/USGS_1M_18_x67y472_MA_Western_B24.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/MA_Western_B24/TIFF/USGS_1M_18_x68y472_MA_Western_B24.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/MA_Western_B24/TIFF/USGS_1M_18_x67y473_MA_Western_B24.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/MA_Western_B24/TIFF/USGS_1M_18_x66y472_MA_Western_B24.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/MA_Western_B24/TIFF/USGS_1M_18_x68y473_MA_Western_B24.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/MA_Western_B24/TIFF/USGS_1M_18_x66y473_MA_Western_B24.tif"
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

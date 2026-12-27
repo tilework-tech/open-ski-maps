@@ -1,0 +1,195 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "burke",
+  "name": "Burke Mountain",
+  "slug": "burke",
+  "region": "Ice Coast",
+  "state": "Vermont",
+  "country": "US",
+  "website": "https://www.skiburke.com/",
+  "center": [44.572, -71.894],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [-71.9167, 44.56995, -71.88387, 44.59081],
+  "elevation": {
+    "summit_m": 977,
+    "base_m": 371
+  },
+  "lifts": {
+    "19680633": {
+      "name": "T-Bar",
+      "archetype": "surface",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain",
+      "surface": "t-bar",
+      "minutes": 7
+    },
+    "105084501": {
+      "name": "Sherburne Express",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": true,
+      "terminal": "dome",
+      "minutes": 7
+    },
+    "191945891": {
+      "name": "Mid-Burke Express",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": true,
+      "terminal": "wedge",
+      "minutes": 8
+    },
+    "235742400": {
+      "name": "J-Bar",
+      "archetype": "surface",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "235742403": {
+      "name": "Carpet",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "trails": {
+    "1391491648": {
+      "difficulty": null
+    },
+    "1479865482": {
+      "difficulty": null
+    }
+  },
+  "routes": {
+    "19689852": {
+      "name": "CCC Road",
+      "kind": "track"
+    },
+    "19690185": {
+      "name": "Victory Road",
+      "kind": "track"
+    },
+    "562507917": {
+      "name": "West Peak Trail",
+      "kind": "hike"
+    },
+    "562507918": {
+      "name": "Red Trail",
+      "kind": "hike"
+    },
+    "832237550": {
+      "name": "West Peak Trail",
+      "kind": "hike"
+    }
+  },
+  "markers": [
+    {
+      "id": "kingdom",
+      "name": "Kingdom Trails · Mountain View Farm",
+      "kind": "tour",
+      "coordinates": [44.590378, -71.96124],
+      "approximate": true,
+      "accessLabel": "Nordic network · check access"
+    },
+    {
+      "id": "welcome",
+      "name": "East Burke · Kingdom Trails Welcome Centre",
+      "kind": "tour",
+      "coordinates": [44.587642, -71.945012],
+      "accessLabel": "Visitor information · Check winter access"
+    }
+  ],
+  "lodges": {
+    "105091206": {
+      "name": "Sherburne Base Lodge",
+      "description": "Lower base beside Sherburne Express.",
+      "dining": "Confirm hours and services locally.",
+      "services": "223 Sherburne Lodge Road",
+      "url": "https://www.skiburke.com/"
+    },
+    "105091211": {
+      "name": "Mid-Burke Lodge",
+      "description": "Mid-mountain base near the T-Bar and Mid-Burke Express.",
+      "dining": "Confirm hours and services locally.",
+      "services": "2555 Mountain Road",
+      "url": "https://www.skiburke.com/"
+    }
+  },
+  "roads": ["Vermont Route 114", "Mountain Road", "Sherburne Lodge Road"],
+  "areas": [
+    {
+      "name": "Sherburne Base",
+      "coordinates": [44.587642, -71.916182]
+    },
+    {
+      "name": "Mid-Burke Lodge",
+      "coordinates": [44.584249, -71.90178]
+    },
+    {
+      "name": "Burke Summit",
+      "coordinates": [44.570533, -71.892817]
+    },
+    {
+      "name": "West Peak",
+      "coordinates": [44.571118, -71.898822]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Burke Mountain",
+      "target": [-730, -1010],
+      "elevation_m": 532.5806451612904,
+      "eye": [-2370, 1770, -3920],
+      "width_m": 6139,
+      "narrow": {
+        "target": [-620, -935],
+        "elevation_m": 640.3225806451613,
+        "eye": [-2400, 1680, -3850]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "East Bowl",
+      "target": [360, -340],
+      "elevation_m": 824.1935483870968,
+      "eye": [580, 700, -1550],
+      "width_m": 2246,
+      "icon": "camera"
+    },
+    {
+      "name": "Sherburne",
+      "target": [-1350, -1390],
+      "elevation_m": 466.1290322580645,
+      "eye": [-1550, 720, -1100],
+      "width_m": 2541,
+      "icon": "camera"
+    },
+    {
+      "name": "Top-down",
+      "target": [-570, -900],
+      "elevation_m": 650,
+      "eye": [0, 4500, 1],
+      "width_m": 5625,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [44.570533, -71.892817],
+      "elevation_m": 994
+    },
+    "base": {
+      "coordinates": [44.587642, -71.916182],
+      "elevation_m": 370
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/BTV/131,68/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KCDA/observations?limit=240",
+      "label": "NWS KCDA"
+    }
+  }
+}

@@ -1,0 +1,252 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "cranmore",
+  "slug": "cranmore",
+  "name": "Cranmore Mountain Resort",
+  "region": "Ice Coast",
+  "state": "New Hampshire",
+  "country": "US",
+  "website": "https://www.cranmore.com/",
+  "center": [
+    44.056,
+    -71.11
+  ],
+  "bounds": [
+    -71.1848773882767,
+    44.00200043199654,
+    -71.0351226117233,
+    44.10999956800345
+  ],
+  "timezone": "America/New_York",
+  "projection": {
+    "origin": [
+      44.056,
+      -71.11
+    ],
+    "metersPerDegree": [
+      111112,
+      80131
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 510,
+    "base_m": 166
+  },
+  "stats": {
+    "lifts": 7,
+    "trails": 60,
+    "vertical_m": 344,
+    "trailLength_km": 25.2,
+    "easy": 17,
+    "intermediate": 25,
+    "advanced": 18,
+    "expert": 0,
+    "glades": 6,
+    "lit": 7,
+    "longestRun_m": 906
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Fairbank Lodge",
+      "point": [
+        16,
+        -42
+      ]
+    },
+    {
+      "name": "Meister Hut",
+      "point": [
+        1345,
+        -101
+      ]
+    },
+    {
+      "name": "Cranmore Summit",
+      "point": [
+        1374,
+        -174
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Cranmore Mountain",
+      "target": [
+        800,
+        -245
+      ],
+      "elevation_m": 255.16129032258067,
+      "eye": [
+        -3060,
+        1540,
+        -390
+      ],
+      "width_m": 4310,
+      "narrow": {
+        "target": [
+          730,
+          -250
+        ],
+        "elevation_m": 324.19354838709677,
+        "eye": [
+          -3610,
+          1670,
+          -745
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Summit",
+      "target": [
+        1310,
+        -160
+      ],
+      "elevation_m": 491.93548387096774,
+      "eye": [
+        -890,
+        460,
+        -230
+      ],
+      "width_m": 1285,
+      "icon": "camera"
+    },
+    {
+      "name": "South Quad",
+      "target": [
+        470,
+        110
+      ],
+      "elevation_m": 275.80645161290323,
+      "eye": [
+        -900,
+        630,
+        770
+      ],
+      "width_m": 1677,
+      "icon": "camera"
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        750,
+        -320
+      ],
+      "elevation_m": 391.93548387096774,
+      "eye": [
+        0,
+        3450,
+        1
+      ],
+      "width_m": 4313,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        44.057566,
+        -71.092853
+      ],
+      "elevation_m": 508
+    },
+    "base": {
+      "coordinates": [
+        44.056378,
+        -71.1098
+      ],
+      "elevation_m": 167
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/GYX/42,71/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KIZG/observations?limit=240",
+      "label": "NWS KIZG"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Forest gaps filled from ESA WorldCover 2021 v200",
+      "url": "https://esa-worldcover.org/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo · NWS KIZG",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T10:10:22.767Z",
+    "by": "convert/convert.mjs",
+    "osm": "2026-12-26T21:21:21Z",
+    "elevation": [
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_CT_RiverNorthL6_P2_2015/TIFF/USGS_one_meter_x32y488_NH_CT_RiverNorthL6_P2_2015.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_Umbagog_LiDAR_2016_D16/TIFF/USGS_1M_19_x33y489_NH_Umbagog_LiDAR_2016_D16.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_Umbagog_LiDAR_2016_D16/TIFF/USGS_1M_19_x32y489_NH_Umbagog_LiDAR_2016_D16.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_Umbagog_LiDAR_2016_D16/TIFF/USGS_1M_19_x32y488_NH_Umbagog_LiDAR_2016_D16.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_Umbagog_LiDAR_2016_D16/TIFF/USGS_1M_19_x33y488_NH_Umbagog_LiDAR_2016_D16.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/ME_SouthCentral_B22/TIFF/USGS_1M_19_x33y488_ME_SouthCentral_B22.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/ME_SouthCentral_B22/TIFF/USGS_1M_19_x33y489_ME_SouthCentral_B22.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/ME_WesternMtns_B24/TIFF/USGS_1M_19_x33y489_ME_WesternMtns_B24.tif"
+    ],
+    "warnings": []
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

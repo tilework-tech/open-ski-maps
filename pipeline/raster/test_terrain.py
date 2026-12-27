@@ -1,0 +1,81 @@
+import unittest
+
+import numpy as np
+from rasterio.transform import from_bounds
+
+import terrain
+
+
+class Hazards(unittest.TestCase):
+    def test_slope_in_degrees_on_2m_cells(self):
+        plane = np.tile(np.arange(10) * 2.0, (8, 1))
+        self.assertTrue(np.allclose(terrain.pitch(plane), 45))
+
+    def test_cliff_across_gentle_terrain(self):
+        dem = np.full((12, 12), 100.0)
+        dem[:, 6:] += 8
+        cliffs = terrain.cliff_bands(dem)
+        self.assertTrue(cliffs[:, 5:7].all())
+        self.assertFalse(cliffs[:, :5].any() or cliffs[:, 7:].any())
+
+    def test_small_cliffs_need_24_square_meters(self):
+        dem = np.zeros((3, 10))
+        dem[:, 5:] = 8
+        self.assertFalse(terrain.cliff_bands(dem[:2]).any())
+        self.assertTrue(terrain.cliff_bands(dem)[:, 4:6].all())
+
+    def test_spikes_and_low_scarps_are_not_cliffs(self):
+        dem = np.zeros((12, 12))
+        dem[2, 2] = 12
+        dem[:, 7:] = 3
+        self.assertFalse(terrain.cliff_bands(dem).any())
+
+    def test_a_convex_lip_is_a_rollover_and_a_runout_is_not(self):
+        x = np.arange(-15, 16) * 10.0
+        lip = np.tile(1000 - 0.65 * x - 0.008 * x * x, (31, 1))
+        runout = np.tile(1000 - 0.65 * x + 0.008 * x * x, (31, 1))
+        self.assertTrue(terrain.rollovers(lip, 10)[15, 15])
+        self.assertFalse(terrain.rollovers(runout, 10)[15, 15])
+
+    def test_a_steep_ramp_is_not_a_cliff(self):
+        ramp = np.tile(np.arange(20) * 2.0 * np.tan(np.radians(46)), (20, 1))
+        self.assertFalse(terrain.cliff_bands(ramp).any())
+
+    def test_gentle_rolls_are_not_rollovers(self):
+        x = np.arange(-15, 16) * 10.0
+        roll = np.tile(1000 - 0.3 * x - 0.008 * x * x, (31, 1))
+        self.assertFalse(terrain.rollovers(roll, 10)[15, 15])
+
+    def test_an_even_slope_has_no_rollover(self):
+        x = np.arange(31) * 10.0
+        self.assertFalse(terrain.rollovers(np.tile(x * np.tan(np.radians(40)), (31, 1)), 10).any())
+
+
+class Canopy(unittest.TestCase):
+    def test_forest_density_classes(self):
+        meters = np.repeat([[0.0, 6.0, 15.0]], 30, 0).repeat(30, 1)
+        classes = terrain.classify(meters)
+        self.assertEqual([classes[15, c] for c in (15, 45, 75)], [0, 1, 2])
+
+
+class Projection(unittest.TestCase):
+    def test_zones_for_vermont_maine_and_new_zealand(self):
+        self.assertEqual(terrain.utm(-72.8, 43.6), "EPSG:26918")
+        self.assertEqual(terrain.utm(-70.3, 45.0), "EPSG:26919")
+        self.assertEqual(terrain.utm(170.2, -43.6), "EPSG:32759")
+
+    def test_undeclared_nodata_is_removed(self):
+        block = np.ma.masked_array([[-999999.0, 500.0, -3.4e38]], mask=False)
+        self.assertEqual(np.isnan(terrain.clean(block)).tolist(), [[True, False, True]])
+
+    def test_a_sheet_outline_removes_false_zeros_and_the_blended_edge(self):
+        west = dict(type="Polygon", coordinates=[[[0, 0], [50, 0], [50, 100], [0, 100], [0, 0]]])
+        found = terrain.within(np.ones((100, 100), "f4"), west, from_bounds(0, 0, 100, 100, 100, 100), "EPSG:4326")
+        kept = np.isfinite(found)
+        self.assertTrue(kept[:, :47].all())
+        # Resampling mixes the zeros into the last cells before the outline.
+        self.assertFalse(kept[:, 48:].any())
+
+
+if __name__ == "__main__":
+    unittest.main()

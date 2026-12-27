@@ -1,0 +1,22 @@
+[
+  {
+    "id": "sugarloaf-137778679",
+    "targetType": "lift",
+    "targetId": "137778679",
+    "title": "The Snowfields",
+    "body": "The open ground around the summit is exposed. Check current access with patrol. Sparse trees are not a route recommendation.",
+    "category": "hazard",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T09:00:00Z"
+  },
+  {
+    "id": "sugarloaf-137778672",
+    "targetType": "lift",
+    "targetId": "137778672",
+    "title": "Brackett Basin and Burnt Mountain",
+    "body": "Backcountry shows mapped perimeters, Golden Road and selected lines. Boundaries are not ski routes. Check gates and restrictions before entering.",
+    "category": "access",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T09:00:00Z"
+  }
+]

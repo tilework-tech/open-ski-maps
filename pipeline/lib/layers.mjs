@@ -1,0 +1,780 @@
+// Turn raw OpenStreetMap elements into pack layers. Pure: no network or files.
+import {
+  centroid,
+  clip,
+  contains,
+  distance,
+  nearestOnPath,
+  ring,
+  rings,
+  same,
+  simplify,
+} from "./geometry.mjs";
+import {
+  inheritPistes,
+  isDownhill,
+  isLift,
+  latLon,
+  membership,
+} from "./osm.mjs";
+import { views } from "./view.mjs";
+
+const ODBL = "ODbL-1.0";
+const yes = (v) => ["yes", "true", "1"].includes(v);
+const omit = (o) =>
+  Object.fromEntries(Object.entries(o).filter(([, v]) => v !== undefined));
+
+const GRADES = ["novice", "easy", "intermediate", "advanced", "expert"];
+const gradeOf = (tag) =>
+  tag === "extreme" ? "expert" : GRADES.includes(tag) ? tag : null;
+const gladed = (t) =>
+  yes(t.gladed) ||
+  t["piste:grooming"] === "glade" ||
+  yes(t["piste:gladed"]) ||
+  undefined;
+const lighted = (t) => yes(t.lit) || yes(t["piste:lit"]) || undefined;
+
+const numbers = {
+  single: 1,
+  double: 2,
+  triple: 3,
+  quad: 4,
+  six: 6,
+  sixer: 6,
+  "6-pack": 6,
+  "six-pack": 6,
+  eight: 8,
+};
+function seatsOf(t) {
+  const tagged = parseInt(t["aerialway:occupancy"]);
+  if (tagged > 0) return tagged;
+  const word = (t.name ?? "")
+    .toLowerCase()
+    .match(/\b(6-pack|six-pack|single|double|triple|quad|sixer|six|eight)\b/);
+  if (word) return numbers[word[1]];
+  return {
+    gondola: 8,
+    cable_car: 60,
+    mixed_lift: 6,
+    "t-bar": 2,
+    platter: 1,
+    "j-bar": 1,
+    rope_tow: 1,
+    drag_lift: 1,
+    magic_carpet: 1,
+  }[t.aerialway];
+}
+function archetypeOf(t, seats) {
+  if (t.aerialway === "cable_car") return "tram";
+  if (t.aerialway === "gondola") return "gondola";
+  if (t.aerialway === "magic_carpet") return "carpet";
+  if (t.aerialway === "mixed_lift") return "chondola";
+  if (t.aerialway !== "chair_lift") return "surface";
+  const size = [8, 6, 4, 3, 2, 1].find((n) => seats >= n);
+  if (yes(t["aerialway:bubble"]) && size >= 4) return "bubble-" + size;
+  return {
+    8: "eight",
+    6: "six",
+    4: "quad",
+    3: "triple",
+    2: "double",
+    1: "single",
+  }[size];
+}
+function minutesOf(t) {
+  const value = t["aerialway:duration"];
+  if (!value) return;
+  const parts = value.split(":").map(Number);
+  // OSM writes minutes, mm:ss or hh:mm:ss.
+  const minutes =
+    parts.length === 1
+      ? parts[0]
+      : parts.length === 2
+        ? parts[0] + parts[1] / 60
+        : parts[0] * 60 + parts[1] + parts[2] / 60;
+  return minutes > 0 && minutes < 60 ? minutes : undefined;
+}
+const seatsFor = { eight: 8, six: 6, quad: 4, triple: 3, double: 2, single: 1 };
+const liftNames = {
+  tram: "Tram",
+  gondola: "Gondola",
+  carpet: "Magic carpet",
+  surface: "Surface lift",
+};
+
+export function buildLayers({
+  config,
+  frame,
+  elements: raw,
+  streams = [],
+  elevation,
+  slopeAt,
+  flagsAt = () => 0,
+  steepest,
+}) {
+  const warnings = [],
+    elements = inheritPistes(raw);
+  const line = (geometry) => geometry.map((g) => g && frame.project(latLon(g)));
+  const whole = (path) => path.every((p) => p && frame.inside(p));
+  const member = membership(config, frame, elements);
+  const used = {
+    trails: new Set(),
+    lifts: new Set(),
+    lodges: new Set(),
+    places: new Set(),
+    backcountry: new Set(),
+    routes: new Set(),
+  };
+  function change(kind, keys, feature) {
+    const table = config[kind] ?? {};
+    for (const key of keys) {
+      if (!(key in table)) continue;
+      used[kind].add(key);
+      if (table[key] === null) return null;
+      const { coordinates, ...fields } = table[key];
+      Object.assign(feature, fields);
+      if (coordinates) feature.point = frame.project(coordinates);
+    }
+    return feature;
+  }
+
+  function profile(path) {
+    let length = 0,
+      steep = 0,
+      nearCliff = false,
+      high = -Infinity,
+      low = Infinity;
+    for (let i = 1; i < path.length; i++) {
+      const [x, z] = path[i - 1],
+        [u, v] = path[i],
+        flat = Math.hypot(u - x, v - z),
+        steps = Math.max(1, Math.ceil(flat / 6));
+      length += Math.hypot(flat, elevation(u, v) - elevation(x, z));
+      for (let j = 0; j <= steps; j++) {
+        const a = x + ((u - x) * j) / steps,
+          b = z + ((v - z) * j) / steps,
+          h = elevation(a, b);
+        high = Math.max(high, h);
+        low = Math.min(low, h);
+        steep = Math.max(steep, slopeAt(a, b));
+        nearCliff ||= (flagsAt(a, b) & 8) > 0;
+      }
+    }
+    return {
+      length_m: Math.round(length),
+      drop_m: Math.round(high - low),
+      maxSlope_deg: Math.round(steep),
+      nearCliff: nearCliff || undefined,
+    };
+  }
+  const along = (path) => {
+    const { length_m, drop_m, maxSlope_deg } = profile(path);
+    return { length_m, drop_m, maxSlope_deg };
+  };
+
+  // Pieces of one run or route become one feature. Its ID stands for all of them.
+  const joined = { trail: new Map(), offmap: new Map() };
+  function join(type, from, into) {
+    const pieces = joined[type];
+    for (const [piece, id] of pieces) if (id === from) pieces.set(piece, into);
+    pieces.set(from, into);
+  }
+  const ways = new Map(
+    elements
+      .filter((e) => e.type === "way" && e.geometry)
+      .map((e) => [e.id, e]),
+  );
+  const former = new Set(config.formerWays);
+  // A person may also decide that a run has no grade.
+  const reviewed = (e) =>
+    config.trails?.[e.id] && "difficulty" in config.trails[e.id];
+  const trails = [],
+    lifts = [],
+    cuts = new Set();
+  const areas = [];
+  let cropped = 0;
+  for (const e of ways.values()) {
+    const t = e.tags ?? {};
+    if (former.has(e.id) || t["abandoned:piste:type"] === "downhill") {
+      cuts.add(e.id);
+      continue;
+    }
+    if (!isDownhill(t) || !member.has(e)) continue;
+    let path = line(e.geometry);
+    if (yes(t.area) || (ring(path) && t.area !== "no" && !t.oneway)) {
+      areas.push({ e, path });
+      continue;
+    }
+    const grade = t["piste:difficulty"];
+    const promoted = reviewed(e);
+    if (grade === "freeride" && !promoted) {
+      cuts.add(e.id);
+      if (config.trails?.[e.id] !== null)
+        warnings.push(
+          `Freeride run ${e.id} (${t.name ?? "unnamed"}) went to backcountry. Review it, then set trails.${e.id}.difficulty or formerWays`,
+        );
+      else used.trails.add(String(e.id));
+      continue;
+    }
+    if (!whole(path)) {
+      cropped++;
+      path = clip(path, frame.radius).sort((a, b) => b.length - a.length)[0];
+      if (!path) continue;
+    }
+    const feature = change("trails", [String(e.id)], {
+      id: String(e.id),
+      name: t.name ?? t["piste:name"] ?? "",
+      difficulty: gradeOf(grade),
+      path,
+      glade: gladed(t),
+      lit: lighted(t),
+    });
+    if (feature) trails.push(omit(feature));
+  }
+  // An area next to a line of the same name only shows how wide the run is.
+  for (const { e, path } of areas) {
+    const t = e.tags,
+      name = t.name ?? t["piste:name"] ?? "",
+      grade = gradeOf(t["piste:difficulty"]);
+    // Many runs have both a line and an outline of how wide they are.
+    const lines = trails.filter((run) => !run.area);
+    if (
+      name
+        ? lines.some((run) => run.name === name)
+        : !grade || lines.some((run) => run.path.some((p) => contains(p, path)))
+    )
+      continue;
+    if (!path.every(Boolean) || !whole(path)) {
+      warnings.push(
+        `Area ${e.id} (${name || "unnamed"}) crosses the edge of the terrain and is not drawn. Raise radius_m`,
+      );
+      continue;
+    }
+    if (t["piste:difficulty"] === "freeride" && !reviewed(e)) {
+      if (config.trails?.[e.id] !== null)
+        warnings.push(
+          `Freeride area ${e.id} (${name}) is not drawn. Review it, then set trails.${e.id}.difficulty`,
+        );
+      else used.trails.add(String(e.id));
+      continue;
+    }
+    const feature = change("trails", [String(e.id)], {
+      id: String(e.id),
+      name,
+      difficulty: grade,
+      path: ring(path) ? path : [...path, path[0]],
+      area: true,
+      glade: gladed(t),
+      lit: lighted(t),
+    });
+    if (feature) trails.push(omit(feature));
+  }
+  if (cropped)
+    warnings.push(
+      cropped +
+        " runs cross the edge of the terrain. Raise radius_m to show them whole",
+    );
+  // Chain pieces that continue the same run. Stop at a branch or a change of tags.
+  for (const t of [...trails]) {
+    if (!t.name || t.area || !trails.includes(t)) continue;
+    for (const end of [true, false])
+      for (;;) {
+        const joint = t.path.at(end ? -1 : 0);
+        const next = trails.filter(
+          (u) =>
+            u !== t &&
+            !u.area &&
+            ["name", "glade", "difficulty", "lit"].every(
+              (k) => u[k] === t[k],
+            ) &&
+            same(u.path.at(end ? 0 : -1), joint),
+        );
+        if (next.length !== 1) break;
+        const [u] = next;
+        t.path = end
+          ? t.path.concat(u.path.slice(1))
+          : u.path.concat(t.path.slice(1));
+        trails.splice(trails.indexOf(u), 1);
+        join("trail", u.id, t.id);
+      }
+  }
+  for (const t of trails) if (!t.area) Object.assign(t, along(t.path));
+
+  for (const e of ways.values()) {
+    if (!isLift(e) || !member.has(e)) continue;
+    const t = e.tags,
+      path = line(e.geometry);
+    // Cabin rails inside a station are tagged like lifts.
+    if (t.aerialway !== "magic_carpet" && distance(path[0], path.at(-1)) < 40)
+      continue;
+    if (!whole(path)) {
+      warnings.push(
+        "Lift " + (t.name ?? e.id) + " leaves the terrain. Raise radius_m",
+      );
+      continue;
+    }
+    if (elevation(...path[0]) > elevation(...path.at(-1)) + 3) path.reverse();
+    let seats = seatsOf(t);
+    const id = String(e.id),
+      fix = config.lifts?.[id];
+    if (!seats) {
+      seats = 2;
+      if (fix !== null && !fix?.seats && !fix?.archetype)
+        warnings.push(
+          `Lift ${id} (${t.name ?? "unnamed"}) has no seat count in OSM. Set lifts.${id}.seats`,
+        );
+    }
+    const feature = change("lifts", [id], {
+      id,
+      name: t.name ?? "",
+      archetype: archetypeOf(t, seats),
+      seats,
+      path,
+      surface: { "t-bar": "t-bar", rope_tow: "rope" }[t.aerialway],
+    });
+    if (!feature) continue;
+    // A corrected model implies its seat count, and a corrected count its model.
+    if (fix?.archetype && !fix.seats)
+      feature.seats = +(
+        /\d$/.exec(fix.archetype)?.[0] ??
+        seatsFor[fix.archetype] ??
+        feature.seats
+      );
+    else if (fix?.seats && !fix.archetype)
+      feature.archetype = archetypeOf(t, fix.seats);
+    // After the corrections, because a new seat count changes the lift's speed.
+    feature.detachable ??=
+      /express|high[- ]speed|flyer|detachable/i.test(feature.name) ||
+      yes(t["aerialway:detachable"]) ||
+      yes(t.detachable) ||
+      feature.seats >= 6 ||
+      undefined;
+    feature.name ||= liftNames[feature.archetype] ?? "Chairlift";
+    const { length_m, drop_m } = profile(path);
+    const speed =
+      feature.archetype === "carpet"
+        ? 0.7
+        : feature.archetype === "tram"
+          ? 8
+          : feature.archetype === "gondola"
+            ? 5.5
+            : feature.detachable && feature.archetype !== "surface"
+              ? 5
+              : 2.3;
+    const minutes = feature.minutes ?? minutesOf(t);
+    lifts.push(
+      omit({
+        ...feature,
+        rise_m: drop_m,
+        minutes: +(minutes ?? length_m / (60 * speed)).toFixed(1),
+        estimated: minutes ? undefined : true,
+      }),
+    );
+  }
+
+  const backcountry = offmap();
+  function offmap() {
+    const names = new Map(),
+      extra = new Map();
+    for (const e of elements) {
+      if (
+        e.type !== "relation" ||
+        !/hiking|ski|piste/.test(e.tags?.route ?? "")
+      )
+        continue;
+      const wanted = config.corridors?.[e.id];
+      const touring =
+        /ski|piste/.test(e.tags.route) &&
+        !isDownhill(e.tags) &&
+        !/nordic/.test(e.tags["piste:type"] ?? "nordic");
+      if (!wanted && !touring) continue;
+      for (const m of e.members) {
+        if (m.type !== "way" || !m.geometry?.some(Boolean)) continue;
+        if (!ways.has(m.ref))
+          extra.set(m.ref, { id: m.ref, geometry: m.geometry, tags: {} });
+        if (!names.has(m.ref)) names.set(m.ref, wanted ?? e.tags.name);
+      }
+    }
+    const unpaved = new Set([
+      "dirt",
+      "gravel",
+      "ground",
+      "unpaved",
+      "fine_gravel",
+      "compacted",
+      "earth",
+      "grass",
+      "rock",
+    ]);
+    const runs = new Set([
+      ...trails.map((f) => f.id),
+      ...joined.trail.keys(),
+      ...lifts.map((f) => f.id),
+    ]);
+    const number = (f) => parseInt(f.id.replace("route-", ""));
+    const out = [];
+    for (const { id, geometry, tags: t = {} } of [
+      ...ways.values(),
+      ...extra.values(),
+    ]) {
+      const tour = t["piste:type"]?.split(";").includes("skitour");
+      const road =
+        t.highway === "track" ||
+        (["service", "unclassified"].includes(t.highway) &&
+          !["driveway", "parking_aisle"].includes(t.service) &&
+          unpaved.has(t.surface));
+      const listed = config.routes?.[id];
+      if (listed) used.routes.add(String(id));
+      const walked = names.has(id) && !tour && t.highway === "path";
+      const kind = cuts.has(id)
+        ? "cut"
+        : listed
+          ? (listed.kind ?? "hike")
+          : walked
+            ? "hike"
+            : tour || names.has(id)
+              ? "tour"
+              : road && !t["piste:type"]
+                ? "track"
+                : null;
+      if (!kind) continue;
+      // A tour up a run uses the same way, but IDs are unique across layers.
+      const own = (runs.has(String(id)) ? "route-" : "") + id;
+      if (own !== String(id)) join("offmap", String(id), own);
+      const name =
+        listed?.name ??
+        names.get(id) ??
+        t.name ??
+        {
+          cut: "",
+          tour: "Ski tour",
+          hike: "Hiking route",
+          track: t.highway === "track" ? "Forest track" : "Unpaved road",
+        }[kind];
+      for (const [i, piece] of clip(line(geometry), frame.radius).entries())
+        out.push({
+          id: own + (i ? "-" + i : ""),
+          name,
+          kind,
+          path: kind === "track" ? simplify(piece, 1.5) : piece,
+          access: t.access,
+          area: (kind === "tour" && yes(t.area) && ring(piece)) || undefined,
+          ...((listed || names.has(id) || (tour && t.name)) && {
+            corridor: true,
+          }),
+        });
+    }
+    // Join touching pieces of one named corridor into a single line.
+    for (const f of [...out]) {
+      if (!f.corridor || !out.includes(f)) continue;
+      for (const start of [true, false])
+        for (;;) {
+          const end = f.path.at(start ? 0 : -1);
+          const next = out.filter(
+            (o) =>
+              o !== f &&
+              o.corridor &&
+              o.name === f.name &&
+              o.access === f.access &&
+              (same(o.path[0], end) || same(o.path.at(-1), end)),
+          );
+          if (next.length !== 1) break;
+          const [o] = next;
+          if (!same(o.path.at(start ? -1 : 0), end)) o.path.reverse();
+          f.path = start
+            ? [...o.path.slice(0, -1), ...f.path]
+            : [...f.path, ...o.path.slice(1)];
+          const [keep, gone] =
+            number(o) < number(f) ? [o.id, f.id] : [f.id, o.id];
+          f.id = keep;
+          join("offmap", gone, keep);
+          if (o.kind === "hike") f.kind = "hike";
+          out.splice(out.indexOf(o), 1);
+        }
+    }
+    for (const { coordinates, ...marker } of config.markers ?? [])
+      out.push({ ...marker, point: frame.project(coordinates) });
+    return out
+      .map(({ corridor, ...f }) =>
+        change(
+          "backcountry",
+          [
+            ...[...joined.offmap]
+              .filter(([, id]) => id === f.id)
+              .map(([p]) => p),
+            f.id,
+          ],
+          f,
+        ),
+      )
+      .filter(Boolean)
+      .map((f) => {
+        // Where people ski, warn about the ground. An outline shows no line.
+        if (!["tour", "cut"].includes(f.kind) || !f.path || f.area) return f;
+        const { maxSlope_deg, nearCliff } = profile(f.path);
+        return { ...f, maxSlope_deg, nearCliff };
+      })
+      .map(omit);
+  }
+
+  const ends = lifts.flatMap((l) => [l.path[0], l.path.at(-1)]);
+  const toLift = (p) => Math.min(Infinity, ...ends.map((q) => distance(p, q)));
+  const toResort = (p) =>
+    Math.min(
+      Infinity,
+      ...[...lifts, ...trails].map((f) => nearestOnPath(p, f.path)),
+    );
+
+  const footprints = [];
+  for (const e of ways.values()) {
+    if (!e.tags?.building || e.geometry.length < 4) continue;
+    const path = line(e.geometry);
+    if (!path.every((p) => p && frame.inside(p, 100))) continue;
+    footprints.push({ e, path, point: centroid(path) });
+  }
+  const spots = elements
+    .filter(
+      (e) =>
+        e.tags && (e.type === "node" || (e.type === "way" && !e.tags.highway)),
+    )
+    .map((e) => ({
+      e,
+      t: e.tags,
+      point:
+        e.type === "node"
+          ? frame.project([e.lat, e.lon])
+          : centroid(line(e.geometry).filter(Boolean)),
+    }))
+    .filter(({ point }) => frame.inside(point, 100));
+  const lodgeName =
+    /\b(base|day|ski|summit|mid|peak|mountain)\W?(lodge|station|house|center|centre)\b|\blodge\b|\bwarming hut\b|\bskier services\b|\bclubhouse\b/i;
+  const stay = (t) =>
+    /hotel|motel|apartment|chalet|guest_house|hostel|house|residential/.test(
+      (t.tourism ?? "") + (t.building ?? ""),
+    ) || /\b(condo|condominium|inn|hotel|village)\b/i.test(t.name ?? "");
+  const lodges = [],
+    named = { ...config.lodges };
+  for (const { e, path, point } of footprints) {
+    const t = e.tags,
+      keys = [String(e.id), t.name].filter(Boolean),
+      listed = keys.some((k) => named[k]);
+    const found =
+      lodgeName.test(t.name ?? "") && !stay(t) && toLift(point) < 200;
+    if (!listed && !(found && t.name)) {
+      for (const k of keys) if (k in (config.lodges ?? {})) used.lodges.add(k);
+      continue;
+    }
+    if (listed && keys.every((k) => used.lodges.has(k))) continue;
+    const amenities = [
+      ...new Set(
+        spots
+          .filter(
+            ({ point: q, t }) =>
+              (contains(q, path) || distance(q, point) < 45) &&
+              (t.amenity || t.shop),
+          )
+          .map(({ t }) => t.amenity ?? "shop:" + t.shop)
+          .filter((v) => v !== "parking"),
+      ),
+    ];
+    const feature = change("lodges", keys, {
+      id: String(e.id),
+      name: t.name ?? "Lodge",
+      point,
+      url: /^https?:/.test(t.website ?? "") ? t.website : undefined,
+      amenities: amenities.length ? amenities : undefined,
+      busyness: {
+        from: 8,
+        typical: [0.2, 0.27, 0.24, 0.42, 0.66, 0.62, 0.38, 0.29, 0.2],
+      },
+    });
+    if (feature) lodges.push(omit(feature));
+  }
+
+  const places = [];
+  const taken = (name) => lodges.some((l) => l.name === name);
+  function place(id, name, kind, point, more = {}) {
+    if (
+      taken(name) ||
+      places.some(
+        (p) =>
+          p.name === name && p.kind === kind && distance(p.point, point) < 80,
+      )
+    )
+      return;
+    const feature = change("places", [id, name], {
+      id,
+      name,
+      kind,
+      point,
+      ...more,
+    });
+    if (feature) places.push(omit(feature));
+  }
+  const listedPlace = (t, e) =>
+    config.places?.[t.name] || config.places?.[e.id];
+  for (const { e, t, point } of spots) {
+    const id = String(e.id);
+    if (
+      t.natural === "peak" &&
+      t.name &&
+      (listedPlace(t, e) || toResort(point) < 600)
+    )
+      place(id, t.name, "peak", point);
+    else if (
+      t.emergency === "first_aid" ||
+      t.amenity === "ski_patrol" ||
+      /\bski patrol\b|\bfirst aid\b/i.test(t.name ?? "")
+    ) {
+      const lodge = lodges.find((l) => distance(l.point, point) < 60);
+      if (toResort(point) < 400)
+        place(id, t.name ?? "First aid · Ski patrol", "patrol", point, {
+          lodge: lodge?.id,
+        });
+    } else if (
+      t.name &&
+      (listedPlace(t, e) ||
+        (/^(restaurant|cafe|bar|pub|fast_food)$/.test(t.amenity ?? "") &&
+          toLift(point) < 200 &&
+          !lodges.some((l) => distance(l.point, point) < 45)))
+    )
+      place(id, t.name, "food", point);
+  }
+  // Config entries that OSM does not have.
+  for (const [name, entry] of Object.entries(config.places ?? {}))
+    if (
+      entry &&
+      !used.places.has(name) &&
+      entry.kind &&
+      (entry.coordinates || entry.lodge)
+    )
+      place(
+        name.toLowerCase().replace(/[^a-z0-9]+/g, "-"),
+        name,
+        entry.kind,
+        entry.coordinates ? frame.project(entry.coordinates) : [0, 0],
+      );
+  for (const p of places)
+    if (p.lodge) {
+      const host = lodges.find((l) => [l.id, l.name].includes(p.lodge));
+      if (host) Object.assign(p, { lodge: host.id, point: host.point });
+      else warnings.push("Place " + p.name + " names unknown lodge " + p.lodge);
+    }
+
+  const lodgeAt = (point) => lodges.some((l) => distance(l.point, point) < 20);
+  const buildings = footprints.map(({ e, path, point }) =>
+    omit({
+      name: e.tags.name,
+      height_m: lodgeAt(point) ? 22 : undefined,
+      path: simplify(path, 0.7),
+    }),
+  );
+
+  const water = [];
+  for (const e of elements) {
+    const t = e.tags ?? {};
+    const lake = t.natural === "water";
+    if (!lake && !/^(river|stream|canal|ditch)$/.test(t.waterway ?? ""))
+      continue;
+    if (e.type === "way") {
+      if (lake) {
+        const path = line(e.geometry);
+        if (whole(path))
+          water.push(
+            omit({ name: t.name, lake: true, path: simplify(path, 2) }),
+          );
+      } else
+        for (const path of clip(line(e.geometry), frame.radius))
+          water.push(omit({ name: t.name, path: simplify(path, 2) }));
+    } else if (e.type === "relation")
+      for (const path of rings(
+        e.members
+          .filter((m) => m.role !== "inner" && m.geometry?.every(Boolean))
+          .map((m) => line(m.geometry)),
+      ))
+        if (whole(path))
+          water.push(
+            omit({ name: t.name, lake: true, path: simplify(path, 2) }),
+          );
+  }
+  for (const { name, coordinates } of streams)
+    for (const path of clip(
+      coordinates.map(([lon, lat]) => frame.project([lat, lon])),
+      frame.radius,
+    ))
+      water.push(omit({ name: name || undefined, path: simplify(path, 2) }));
+
+  const wanted = config.roads && new Set(config.roads);
+  const bases = [...lodges.map((l) => l.point), ...lifts.map((l) => l.path[0])];
+  const roads = [];
+  for (const e of ways.values()) {
+    const t = e.tags ?? {};
+    const access =
+      /^(trunk|primary|secondary|tertiary|unclassified)$/.test(
+        t.highway ?? "",
+      ) &&
+      (/^(trunk|primary)$/.test(t.highway) ||
+        bases.some(
+          (b) => nearestOnPath(b, line(e.geometry).filter(Boolean)) < 700,
+        ));
+    if (wanted ? !(t.highway && wanted.has(t.name)) : !access) continue;
+    for (const path of clip(line(e.geometry), frame.radius))
+      roads.push(omit({ name: t.name ?? t.ref, path: simplify(path, 1) }));
+  }
+
+  for (const [kind, seen] of Object.entries(used))
+    for (const key of Object.keys(config[kind] ?? {}))
+      if (
+        !seen.has(key) &&
+        !(kind === "places" && config.places[key]?.coordinates) &&
+        !(kind === "trails" && cuts.has(+key))
+      )
+        warnings.push(`config ${kind}.${key} matches nothing in OpenStreetMap`);
+  if (!lifts.length) warnings.push("No lifts found");
+  if (!trails.length) warnings.push("No runs found");
+
+  const layer = (features, extra = {}) => ({
+    license: ODBL,
+    source: "OpenStreetMap contributors",
+    ...extra,
+    features,
+  });
+  return {
+    trails: layer(trails),
+    lifts: layer(lifts),
+    backcountry: layer(backcountry),
+    lodges: {
+      license: ODBL,
+      source: "OpenStreetMap contributors",
+      lodges,
+      places,
+      buildings,
+    },
+    streams: layer(water, {
+      source: streams.length
+        ? "OpenStreetMap contributors and USGS 3DHP"
+        : "OpenStreetMap contributors",
+    }),
+    roads: layer(roads),
+    view: views({
+      config,
+      frame,
+      trails,
+      lifts,
+      lodges,
+      places,
+      elevation,
+      steepest,
+    }),
+    resortBy: member.by,
+    /** Point a note at the feature that now holds its piece. */
+    follow: (note) =>
+      joined[note.targetType]?.has(note.targetId)
+        ? {
+            ...note,
+            targetId: joined[note.targetType].get(note.targetId),
+          }
+        : note,
+    warnings,
+  };
+}

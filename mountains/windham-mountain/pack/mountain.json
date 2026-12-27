@@ -1,0 +1,258 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "windham-mountain",
+  "slug": "windham-mountain",
+  "name": "Windham Mountain",
+  "region": "Ice Coast",
+  "state": "New York",
+  "country": "US",
+  "website": "https://www.windhammountainclub.com/",
+  "center": [
+    42.29301,
+    -74.2566
+  ],
+  "bounds": [
+    -74.32946416904488,
+    42.23901043199655,
+    -74.18373583095513,
+    42.34700956800346
+  ],
+  "timezone": "America/New_York",
+  "projection": {
+    "origin": [
+      42.29301,
+      -74.2566
+    ],
+    "metersPerDegree": [
+      111112,
+      82345
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 929,
+    "base_m": 495
+  },
+  "stats": {
+    "lifts": 10,
+    "trails": 54,
+    "vertical_m": 434,
+    "trailLength_km": 30,
+    "easy": 13,
+    "intermediate": 25,
+    "advanced": 9,
+    "expert": 7,
+    "glades": 0,
+    "lit": 0,
+    "longestRun_m": 2244
+  },
+  "nightSkiing": {
+    "available": null,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Base Lodge",
+      "point": [
+        -54,
+        -631
+      ]
+    },
+    {
+      "name": "Wheelhouse",
+      "point": [
+        234,
+        -114
+      ]
+    },
+    {
+      "name": "Cave Mountain",
+      "point": [
+        852,
+        788
+      ]
+    },
+    {
+      "name": "East Peak",
+      "point": [
+        864,
+        653
+      ]
+    },
+    {
+      "name": "West Peak",
+      "point": [
+        -610,
+        900
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Both peaks",
+      "target": [
+        20,
+        -95
+      ],
+      "elevation_m": 665.483870967742,
+      "eye": [
+        160,
+        1580,
+        -3810
+      ],
+      "width_m": 5160,
+      "narrow": {
+        "target": [
+          0,
+          0
+        ],
+        "elevation_m": 762.9032258064516,
+        "eye": [
+          610,
+          1700,
+          -5530
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "West Peak",
+      "target": [
+        -570,
+        50
+      ],
+      "elevation_m": 743.5483870967741,
+      "eye": [
+        200,
+        1000,
+        -2200
+      ],
+      "width_m": 3031,
+      "icon": "camera"
+    },
+    {
+      "name": "East Peak",
+      "target": [
+        750,
+        60
+      ],
+      "elevation_m": 740.3225806451612,
+      "eye": [
+        -210,
+        900,
+        -2220
+      ],
+      "width_m": 3006,
+      "icon": "camera"
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        0,
+        0
+      ],
+      "elevation_m": 740.3225806451612,
+      "eye": [
+        0,
+        4260,
+        1
+      ],
+      "width_m": 5325,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        42.28491,
+        -74.264008
+      ],
+      "elevation_m": 915
+    },
+    "base": {
+      "coordinates": [
+        42.298689,
+        -74.257256
+      ],
+      "elevation_m": 514
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/ALY/57,44/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KALB/observations?limit=240",
+      "label": "NWS KALB"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo · NWS KALB",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T09:45:00.000Z",
+    "by": "convert/convert.mjs",
+    "osm": "2026-12-26T21:21:21Z",
+    "elevation": [
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_FEMAR2_Central_2018_D19/TIFF/USGS_1M_18_x55y468_NY_FEMAR2_Central_2018_D19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_FEMAR2_Central_2018_D19/TIFF/USGS_1M_18_x56y468_NY_FEMAR2_Central_2018_D19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_FEMAR2_Central_2018_D19/TIFF/USGS_1M_18_x55y469_NY_FEMAR2_Central_2018_D19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_FEMAR2_Central_2018_D19/TIFF/USGS_1M_18_x56y469_NY_FEMAR2_Central_2018_D19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/Schoharie_Creek_Watershed_Expansion_QL2_LiDAR/TIFF/USGS_1M_18_x55y469_Schoharie_Creek_Watershed_Expansion_QL2_LiDAR.tif"
+    ],
+    "warnings": []
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

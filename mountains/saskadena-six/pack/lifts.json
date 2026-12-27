@@ -1,0 +1,8 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors · Beginner carpet traced from Vermont VCGI color orthophotography",
+"features": [
+{"id":"141914144","name":"Quad Chair 1","path":[[207,-269],[183,-239],[132,-176],[86,-119],[15,-30],[-47,46],[-82,90],[-105,118],[-125,143],[-138,159]],"archetype":"quad","seats":4,"detachable":false,"rise_m":186,"minutes":5,"estimated":false,"terminal":"plain"},
+{"id":"255800296","name":"Beginner Carpet","path":[[392,-152],[378,-56]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":11,"minutes":2.3,"estimated":true,"terminal":"plain"}
+]
+}

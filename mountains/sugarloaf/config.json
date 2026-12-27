@@ -1,0 +1,319 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "sugarloaf-maine",
+  "name": "Sugarloaf",
+  "slug": "sugarloaf",
+  "region": "Ice Coast",
+  "state": "Maine",
+  "country": "US",
+  "website": "https://www.sugarloaf.com/",
+  "center": [45.031, -70.313],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [-70.336, 45.02961, -70.29661, 45.06744],
+  "elevation": {
+    "base_m": 425,
+    "summit_m": 1284
+  },
+  "lifts": {
+    "137778467": {
+      "name": "Double Runner East",
+      "archetype": "double",
+      "seats": 2,
+      "minutes": 6.8
+    },
+    "137778468": {
+      "name": "Sugarloaf SuperQuad",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": true,
+      "minutes": 6.2
+    },
+    "137778469": {
+      "name": "Bateau T-Bar",
+      "archetype": "surface",
+      "seats": 2,
+      "surface": "t-bar"
+    },
+    "137778470": {
+      "name": "Skyline",
+      "archetype": "quad",
+      "seats": 4,
+      "minutes": 7.7
+    },
+    "137778670": {
+      "name": "Whiffletree SuperQuad",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": true,
+      "minutes": 4.4
+    },
+    "137778672": {
+      "name": "King Pine",
+      "archetype": "quad",
+      "seats": 4,
+      "minutes": 7.1
+    },
+    "137778674": {
+      "name": "Skidway",
+      "archetype": "double",
+      "seats": 2
+    },
+    "137778679": {
+      "name": "Timberline",
+      "archetype": "quad",
+      "seats": 4,
+      "minutes": 9.1
+    },
+    "137778680": {
+      "name": "West Mountain",
+      "archetype": "double",
+      "seats": 2,
+      "minutes": 13.9
+    },
+    "137779427": {
+      "name": "Moosecalator",
+      "archetype": "carpet",
+      "seats": 1
+    },
+    "137779428": {
+      "name": "Snubber",
+      "archetype": "triple",
+      "seats": 3,
+      "minutes": 10.9
+    },
+    "137779429": {
+      "name": "Sawduster",
+      "archetype": "double",
+      "seats": 2
+    },
+    "140628525": {
+      "name": "Double Runner West",
+      "archetype": "double",
+      "seats": 2,
+      "minutes": 9.8
+    },
+    "1212433403": {
+      "name": "Bucksaw Express",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": true,
+      "minutes": 6.6
+    }
+  },
+  "trails": {
+    "961184757": {
+      "difficulty": null
+    }
+  },
+  "corridors": {
+    "2007932": "Appalachian Trail"
+  },
+  "routes": {
+    "277703105": {
+      "name": "Sugarloaf Side Trail",
+      "kind": "hike"
+    },
+    "372778061": {
+      "name": "Burnt Mountain Sidecountry Area",
+      "kind": "tour"
+    },
+    "770748719": {
+      "name": "Brackett Basin Sidecountry Terrain",
+      "kind": "tour"
+    },
+    "770748721": {
+      "name": "Eastern Territory",
+      "kind": "tour"
+    },
+    "1510195777": {
+      "name": "Golden Road",
+      "kind": "tour"
+    },
+    "1510195778": {
+      "name": "Burnt Mountain Trail",
+      "kind": "hike"
+    },
+    "1510195779": {
+      "name": "Burnt Mountain Snowfields",
+      "kind": "tour"
+    },
+    "1510195780": {
+      "name": "Adroscoggin Glade",
+      "kind": "tour"
+    },
+    "1510195781": {
+      "name": "Kennebec Glade",
+      "kind": "tour"
+    },
+    "1510195782": {
+      "name": "Little Androscoggin Glade",
+      "kind": "tour"
+    },
+    "1510195783": {
+      "name": "Can't Dog 1",
+      "kind": "tour"
+    },
+    "1510195784": {
+      "name": "Can't Dog 2",
+      "kind": "tour"
+    },
+    "1510195785": {
+      "name": "Rough Cut Glade",
+      "kind": "tour"
+    },
+    "1510195786": {
+      "name": "Wiffletree Egress",
+      "kind": "tour"
+    },
+    "1510195787": {
+      "name": "Logging Road",
+      "kind": "tour"
+    },
+    "1510195788": {
+      "name": "Snubber Egress",
+      "kind": "tour"
+    },
+    "1510197452": {
+      "name": "Awesome",
+      "kind": "tour"
+    },
+    "1510205575": {
+      "name": "Birler Glade 1",
+      "kind": "tour"
+    },
+    "1510205576": {
+      "name": "Birler Glade 2",
+      "kind": "tour"
+    },
+    "1510205577": {
+      "name": "Sweeper 2",
+      "kind": "tour"
+    },
+    "1510205578": {
+      "name": "Sweeper 1",
+      "kind": "tour"
+    },
+    "1510205579": {
+      "name": "Edger 1",
+      "kind": "tour"
+    },
+    "1510205580": {
+      "name": "Edger 2",
+      "kind": "tour"
+    },
+    "1520153083": {
+      "name": "Burnt Mountain Trail",
+      "kind": "hike"
+    }
+  },
+  "backcountry": {
+    "372778061": {},
+    "770748719": {},
+    "770748721": {}
+  },
+  "lodges": {
+    "280169682": {
+      "name": "Bullwinkle’s",
+      "url": "https://www.sugarloaf.com/",
+      "description": "This on-mountain stop is close to the upper end of Bucksaw Express, above West Mountain."
+    },
+    "372416479": {
+      "name": "Sugarloaf Base Lodge",
+      "url": "https://www.sugarloaf.com/",
+      "description": "The SuperQuad leaves from the west side of the base area. Whiffletree serves the eastern side."
+    }
+  },
+  "places": {
+    "Burnt Mountain · Burnt Hill": {
+      "description": "OSM labels the high point east of Brackett Basin as Burnt Hill.",
+      "url": "https://www.sugarloaf.com/"
+    },
+    "Sugarloaf Mountain": {
+      "description": "Geographic summit. Heights use USGS ground elevations.",
+      "url": "https://www.sugarloaf.com/"
+    }
+  },
+  "roads": [
+    "Burnt Mountain Road",
+    "Main Street",
+    "Access Road",
+    "West Mountain Road",
+    "Old Inn Road",
+    "Snubber Drive",
+    "Carriage Trail",
+    "Bucksaw Road"
+  ],
+  "areas": [
+    {
+      "name": "Sugarloaf Base Lodge",
+      "coordinates": [45.053576, -70.307759]
+    },
+    {
+      "name": "Bullwinkle’s",
+      "coordinates": [45.044083, -70.326603]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "All terrain",
+      "icon": "peak",
+      "target": [-396, -2004],
+      "elevation_m": 532,
+      "eye": [-458, 3259, -6895],
+      "width_m": 5300,
+      "narrow": {
+        "target": [-550, -1913],
+        "elevation_m": 642,
+        "eye": [-504, 3583, -7581]
+      }
+    },
+    {
+      "name": "Snowfields",
+      "icon": "camera",
+      "target": [50, -180],
+      "elevation_m": 1185,
+      "eye": [570, 730, -1410],
+      "width_m": 1560
+    },
+    {
+      "name": "West Mountain",
+      "icon": "camera",
+      "target": [-1230, -2380],
+      "elevation_m": 763,
+      "eye": [-890, 1000, -2010],
+      "width_m": 2600
+    },
+    {
+      "name": "Top-down",
+      "icon": "focus",
+      "target": [20, -1690],
+      "elevation_m": 844,
+      "eye": [0, 7330, 1],
+      "width_m": 5520
+    },
+    {
+      "name": "Burnt Mountain",
+      "icon": "camera",
+      "target": [1620, -1050],
+      "elevation_m": 960,
+      "eye": [1500, 1420, -2430],
+      "width_m": 3250
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [45.0318106, -70.3131008],
+      "elevation_m": 1288
+    },
+    "base": {
+      "coordinates": [45.0535625, -70.3077465],
+      "elevation_m": 536
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/GYX/59,120/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/K8B0/observations?limit=240",
+      "label": "NWS GYX and K8B0"
+    }
+  }
+}

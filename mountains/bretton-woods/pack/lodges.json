@@ -1,0 +1,25 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"lodges": [
+{"id":"lodge-way-951691948","name":"Bretton Woods Base Lodge","point":[634,-980],"description":"Near the lower terminals of the Skyway Gondola and Bethlehem Express.","dining":"Check current hours and services locally.","services":"Ski Area Road","url":"https://www.brettonwoods.com/"},
+{"id":"lodge-way-1005388560","name":"Rosebrook Lodge","point":[-203,659],"description":"Beside the upper terminal of the Skyway Gondola, below Mount Rosebrook.","dining":"Check current hours and services locally.","services":"Upper mountain","url":"https://www.brettonwoods.com/"},
+{"id":"lodge-way-1005382840","name":"Mount Stickney Warming Hut","point":[1019,778],"description":"A mapped shelter near the Telegraph T-bar.","dining":"Check current hours and services locally.","services":"Mount Stickney","url":"https://www.brettonwoods.com/"}
+],
+"places": [
+{"id":"peak-357730511","name":"Mount Oscar","kind":"peak","point":[-1091,40]},
+{"id":"peak-357730820","name":"Mount Stickney","kind":"peak","point":[855,1585]},
+{"id":"peak-6869661370","name":"Mount Rosebrook","kind":"peak","point":[-256,868]}
+],
+"buildings": [
+{"name":"Bretton Woods Realty","path":[[914,-1074],[928,-1079],[934,-1063],[920,-1058],[914,-1074]]},
+{"name":"Bretton Woods Base Lodge","path":[[641,-1006],[651,-1001],[647,-994],[652,-992],[649,-985],[658,-981],[655,-975],[660,-972],[650,-950],[644,-952],[641,-944],[619,-954],[619,-956],[598,-966],[603,-978],[601,-979],[611,-1001],[621,-996],[627,-1009],[640,-1003],[641,-1006]]},
+{"name":"Kids Ski School","path":[[664,-984],[661,-976],[667,-973],[664,-967],[670,-965],[672,-969],[688,-962],[692,-971],[684,-975],[688,-984],[677,-989],[673,-980],[664,-984]]},
+{"name":"Waffle Cabin","path":[[647,-943],[649,-948],[653,-946],[652,-942],[647,-943]]},
+{"name":"Bretton Woods Members Lounge","path":[[705,-949],[703,-946],[706,-943],[709,-945],[718,-942],[717,-939],[721,-937],[722,-940],[727,-937],[731,-937],[733,-938],[735,-939],[737,-941],[738,-943],[737,-945],[737,-948],[736,-949],[738,-950],[740,-948],[743,-951],[737,-958],[735,-955],[736,-953],[733,-951],[732,-952],[730,-953],[728,-954],[720,-957],[723,-963],[718,-966],[716,-959],[713,-960],[711,-960],[709,-960],[707,-960],[706,-958],[705,-956],[704,-955],[704,-952],[705,-949]]},
+{"name":"Mount Stickney Warming Hut","path":[[1014,774],[1015,783],[1023,782],[1022,773],[1014,774]]},
+{"path":[[5,430],[-2,436],[0,439],[-5,443],[9,463],[22,453],[5,430]]},
+{"name":"Rosebrook Lodge","path":[[-204,694],[-225,647],[-219,645],[-217,650],[-212,648],[-213,645],[-202,640],[-198,647],[-195,655],[-193,663],[-190,671],[-189,679],[-188,687],[-204,694]]},
+{"path":[[-449,223],[-442,227],[-445,231],[-451,227],[-449,223]]}
+]
+}

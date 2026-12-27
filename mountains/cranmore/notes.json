@@ -1,0 +1,42 @@
+[
+  {
+    "id": "cranmore-1",
+    "targetType": "pin",
+    "title": "South Slope",
+    "body": "This is a mapped section of the uphill route. Confirm permitted hours and pass requirements. Lighting tags do not establish night access.",
+    "category": "access",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T09:36:00Z",
+    "coordinates": [44.055658, -71.104322]
+  },
+  {
+    "id": "cranmore-2",
+    "targetType": "pin",
+    "title": "Skimeister",
+    "body": "Observe posted uphill signs. This segment alone does not establish a complete route from the base.",
+    "category": "access",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T09:36:00Z",
+    "coordinates": [44.061283, -71.098394]
+  },
+  {
+    "id": "cranmore-3",
+    "targetType": "offmap",
+    "targetId": "739064066",
+    "title": "Maple Villa Glade",
+    "body": "This separate backcountry network extends beyond the map. Check access and current conditions with Granite Backcountry Alliance.",
+    "category": "access",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T09:36:00Z"
+  },
+  {
+    "id": "cranmore-4",
+    "targetType": "offmap",
+    "targetId": "915085168",
+    "title": "Poma Line",
+    "body": "A backcountry descent outside the resort boundary. Check local access and plan an independent return route.",
+    "category": "access",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T09:36:00Z"
+  }
+]

@@ -1,0 +1,302 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "cannon",
+  "name": "Cannon Mountain",
+  "slug": "cannon",
+  "region": "Ice Coast",
+  "state": "New Hampshire",
+  "country": "US",
+  "website": "https://www.cannonmt.com/",
+  "center": [44.163, -71.7],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [-71.71579, 44.15712, -71.68825, 44.17991],
+  "elevation": {
+    "summit_m": 1232,
+    "base_m": 561
+  },
+  "lifts": {
+    "158306409": {
+      "name": "Mittersill Double",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain",
+      "minutes": 10
+    },
+    "158306410": {
+      "name": "Cannonball Quad",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain",
+      "minutes": 7
+    },
+    "158306411": {
+      "name": "Peabody Express Quad",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": true,
+      "terminal": "wedge"
+    },
+    "158306412": {
+      "name": "Cannon Mountain Aerial Tramway II",
+      "archetype": "tram",
+      "seats": 70,
+      "detachable": false,
+      "terminal": "plain",
+      "retired": true,
+      "minutes": 10
+    },
+    "158306413": {
+      "name": "Zoomer Triple",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain",
+      "minutes": 6
+    },
+    "158306414": {
+      "name": "Eagle Cliff Triple",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "242291491": {
+      "name": "Tuckerbrook Quad",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain",
+      "minutes": 7
+    },
+    "242291492": {
+      "name": "Brookside Triple",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "242291493": {
+      "name": "Huckerbrook Handle Tow",
+      "archetype": "surface",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain",
+      "surface": "rope"
+    },
+    "776607936": {
+      "name": "Valar",
+      "archetype": "surface",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain",
+      "surface": "t-bar"
+    }
+  },
+  "trails": {
+    "253650161": {
+      "glade": true
+    },
+    "451070638": {
+      "difficulty": null
+    },
+    "451070640": {
+      "difficulty": null
+    },
+    "451084973": {
+      "difficulty": null
+    },
+    "546467600": {
+      "glade": true
+    },
+    "1466796479": {
+      "glade": true
+    },
+    "1466796480": {
+      "glade": true
+    },
+    "1494621569": {
+      "difficulty": null
+    }
+  },
+  "corridors": {
+    "7729143": "Franconia Ridge Trail",
+    "7729182": "Old Bridle Path",
+    "7729184": "Falling Waters Trail",
+    "7729187": "Greenleaf Trail"
+  },
+  "routes": {
+    "37656320": {
+      "name": "Old Bridle Path",
+      "kind": "hike"
+    },
+    "37656321": {
+      "name": "Falling Waters Trail",
+      "kind": "hike"
+    },
+    "37656326": {
+      "name": "Franconia Ridge Trail",
+      "kind": "hike"
+    },
+    "37656327": {
+      "name": "Greenleaf Trail",
+      "kind": "hike"
+    },
+    "51141855": {
+      "name": "Kinsman Ridge Trail",
+      "kind": "hike"
+    },
+    "120487444": {
+      "name": "Hi-Cannon Trail",
+      "kind": "hike"
+    },
+    "567542174": {
+      "name": "Coppermine Trail",
+      "kind": "tour"
+    },
+    "1082128910": {
+      "name": "Tucker Brook Trail",
+      "kind": "tour"
+    },
+    "1144507946": {
+      "name": "Coppermine Trail",
+      "kind": "tour"
+    }
+  },
+  "lodges": {
+    "253835930": {
+      "name": "Summit Lodge",
+      "description": "Mountain Station, just north of Cannon Mountain’s summit.",
+      "dining": "Café 4080",
+      "services": "Check summit access and hours before visiting.",
+      "url": "https://www.cannonmt.com/"
+    },
+    "253847942": {
+      "name": "Tram Base Lodge",
+      "description": "At the historical tram terminal on Tramway Drive.",
+      "dining": "Tramway Country Store is mapped at the base.",
+      "services": "Tram II is retired. Check local access.",
+      "url": "https://www.cannonmt.com/"
+    },
+    "254036858": {
+      "name": "Peabody Base Lodge",
+      "description": "At the foot of the Peabody Express Quad.",
+      "dining": "Lafayette Cafeteria is upstairs.",
+      "services": "Main base lodge",
+      "url": "https://www.cannonmt.com/"
+    },
+    "254037275": {
+      "name": "Notchview Base Lodge",
+      "description": "Near Peabody Base Lodge, on the Franconia Notch side.",
+      "dining": "Lafayette Cafeteria is nearby in Peabody.",
+      "services": "Day lodge",
+      "url": "https://www.cannonmt.com/"
+    }
+  },
+  "roads": [
+    "Tramway Drive",
+    "Mittersill Road",
+    "Profile Road",
+    "Franconia Notch Parkway",
+    "Styles Bridges Highway",
+    "Daniel Webster Highway"
+  ],
+  "areas": [
+    {
+      "name": "Peabody",
+      "coordinates": [44.177329, -71.7019]
+    },
+    {
+      "name": "Notchview",
+      "coordinates": [44.177401, -71.701013]
+    },
+    {
+      "name": "Summit Lodge",
+      "coordinates": [44.158212, -71.698425]
+    },
+    {
+      "name": "Tram Base",
+      "coordinates": [44.170093, -71.688724]
+    },
+    {
+      "name": "Mount Lafayette",
+      "coordinates": [44.160714, -71.644381]
+    },
+    {
+      "name": "Mount Lincoln",
+      "coordinates": [44.148833, -71.644568]
+    },
+    {
+      "name": "Cannon Mountain",
+      "coordinates": [44.15669, -71.698625]
+    },
+    {
+      "name": "Mittersill Peak",
+      "coordinates": [44.163549, -71.708239]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Cannon",
+      "target": [-260, -492],
+      "elevation_m": 811.2903225806451,
+      "eye": [1370, 1340, -4640],
+      "width_m": 6275,
+      "narrow": {
+        "target": [-559, -570],
+        "elevation_m": 850,
+        "eye": [1920, 2440, -5900]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Mittersill",
+      "target": [-680, -600],
+      "elevation_m": 869.3548387096774,
+      "eye": [-1270, 1000, -3000],
+      "width_m": 4260,
+      "icon": "camera"
+    },
+    {
+      "name": "Tramway",
+      "target": [610, -90],
+      "elevation_m": 814.516129032258,
+      "eye": [1920, 930, -1090],
+      "width_m": 2995,
+      "icon": "camera"
+    },
+    {
+      "name": "Top-down",
+      "target": [-40, -430],
+      "elevation_m": 820.9677419354839,
+      "eye": [0, 5800, 1],
+      "width_m": 7250,
+      "icon": "focus"
+    },
+    {
+      "name": "Franconia Notch",
+      "target": [2080, -170],
+      "elevation_m": 875.8064516129032,
+      "eye": [1580, 1920, -6470],
+      "width_m": 8664,
+      "icon": "camera"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [44.15669, -71.698625],
+      "elevation_m": 1243
+    },
+    "base": {
+      "coordinates": [44.177329, -71.7019],
+      "elevation_m": 622
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/GYX/21,72/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KHIE/observations?limit=240",
+      "label": "NWS KHIE"
+    }
+  }
+}

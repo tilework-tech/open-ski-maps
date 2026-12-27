@@ -1,0 +1,274 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "mont-sainte-anne-qc",
+  "slug": "mont-sainte-anne",
+  "name": "Mont-Sainte-Anne",
+  "region": "Ice Coast",
+  "state": "Québec",
+  "country": "CA",
+  "center": [
+    47.075,
+    -70.905
+  ],
+  "bounds": [
+    -70.98399934167216,
+    47.02102957579247,
+    -70.82600065832784,
+    47.12897042420754
+  ],
+  "timezone": "America/Toronto",
+  "projection": {
+    "origin": [
+      47.075,
+      -70.905
+    ],
+    "metersPerDegree": [
+      111172,
+      75950
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "base_m": 178,
+    "summit_m": 805
+  },
+  "stats": {
+    "lifts": 9,
+    "trails": 78,
+    "vertical_m": 627,
+    "glades": 13
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lighting tags"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 0.9714
+    }
+  },
+  "areas": [
+    {
+      "name": "Chalet du Sommet",
+      "point": [
+        -1937,
+        -1335
+      ]
+    },
+    {
+      "name": "Chalet Principal",
+      "point": [
+        -127,
+        -33
+      ]
+    },
+    {
+      "name": "Refuge du Versant Nord",
+      "point": [
+        -2649,
+        -2633
+      ]
+    },
+    {
+      "name": "Chalet de la Crete",
+      "point": [
+        -2211,
+        -652
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "All terrain",
+      "icon": "peak",
+      "target": [
+        -1241,
+        -1066
+      ],
+      "elevation_m": 244,
+      "eye": [
+        3122,
+        3383,
+        4337
+      ],
+      "width_m": 3977,
+      "narrow": {
+        "target": [
+          -1017,
+          -1201
+        ],
+        "elevation_m": 307,
+        "eye": [
+          3774,
+          4839,
+          4839
+        ]
+      }
+    },
+    {
+      "name": "Versant Sud",
+      "icon": "camera",
+      "target": [
+        -1148,
+        -635
+      ],
+      "elevation_m": 489,
+      "eye": [
+        1979,
+        2254,
+        1577
+      ],
+      "width_m": 3328
+    },
+    {
+      "name": "Versant Nord",
+      "icon": "camera",
+      "target": [
+        -2373,
+        -2017
+      ],
+      "elevation_m": 644,
+      "eye": [
+        -683,
+        1280,
+        -1288
+      ],
+      "width_m": 1906
+    },
+    {
+      "name": "Top-down",
+      "icon": "focus",
+      "target": [
+        -1660,
+        -1414
+      ],
+      "elevation_m": 553,
+      "eye": [
+        0,
+        8116,
+        1
+      ],
+      "width_m": 3977,
+      "narrow": {
+        "target": [
+          -1386,
+          -1478
+        ],
+        "elevation_m": 553,
+        "eye": [
+          0,
+          8376,
+          1
+        ]
+      }
+    },
+    {
+      "name": "Panorama",
+      "icon": "camera",
+      "target": [
+        -1426,
+        -660
+      ],
+      "elevation_m": 528,
+      "eye": [
+        1380,
+        1726,
+        1291
+      ],
+      "width_m": 2514
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        47.0870059,
+        -70.9304963
+      ],
+      "elevation_m": 786
+    },
+    "base": {
+      "coordinates": [
+        47.0753109,
+        -70.9066565
+      ],
+      "elevation_m": 177
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Forest gaps filled from ESA WorldCover 2021 v200",
+      "url": "https://esa-worldcover.org/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Lidar from NRCan HRDEM. Contains information licensed under the Open Government Licence – Canada",
+      "url": "https://open.canada.ca/data/dataset/957782bf-847c-4644-a757-e383c0057995",
+      "license": "OGL-Canada-2.0"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS",
+      "url": "https://registry.opendata.aws/terrain-tiles/"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap layers are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "by": "scripts/engine-pack.mjs",
+    "at": "2026-12-27T09:51:50.590Z",
+    "osm": "2026-12-27T09:44:29Z",
+    "elevation": [
+      "NRCan HRDEM"
+    ],
+    "warnings": [
+      "Status and waits are illustrative. Terrain flags and winter route access are unverified."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  },
+  "website": "https://mont-sainte-anne.com/en/"
+}

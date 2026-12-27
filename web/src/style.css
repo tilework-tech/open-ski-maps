@@ -220,11 +220,28 @@ p {
   width: 18px;
   height: 18px;
 }
+.scope {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 24px;
+  margin: 20px 0;
+}
 #regions {
   display: flex;
   flex-wrap: wrap;
   gap: 9px;
-  margin: 20px 0;
+}
+#live-count {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #d9d7e4;
+  font-size: 14px;
+  white-space: nowrap;
+}
+#live-count b {
+  color: #fffaf1;
 }
 #regions button {
   padding: 9px 17px;
@@ -413,7 +430,8 @@ p {
 .dot:not(:first-child) {
   margin-left: 9px;
 }
-.legend .dot.live {
+.legend .dot.live,
+#live-count .dot {
   box-shadow: none;
 }
 .zoom {
@@ -611,11 +629,15 @@ th span {
   margin-top: 22px;
   width: 100%;
 }
+#stage .map,
+.loading {
+  position: fixed;
+  inset: 0;
+}
 .loading {
   display: grid;
   place-content: center;
   gap: 28px;
-  height: 100dvh;
   text-align: center;
   background: #18182a;
   font-weight: 750;
@@ -635,7 +657,14 @@ th span {
     overflow: auto;
     scrollbar-width: none;
     padding: 4px;
+  }
+  .scope {
+    flex-direction: column;
+    align-items: stretch;
     margin: 14px -4px;
+  }
+  #live-count {
+    padding-left: 6px;
   }
   #regions button {
     font-size: 13px;

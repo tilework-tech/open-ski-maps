@@ -1,0 +1,210 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "whiteface-new-york",
+  "name": "Whiteface Mountain",
+  "slug": "whiteface",
+  "region": "Ice Coast",
+  "state": "New York",
+  "country": "US",
+  "website": "https://whiteface.com/",
+  "center": [44.366, -73.903],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [-73.90187, 44.35119, -73.85903, 44.37302],
+  "elevation": {
+    "base_m": 372,
+    "summit_m": 1400
+  },
+  "lifts": {
+    "20074852": {
+      "name": "Freeway",
+      "archetype": "double",
+      "seats": 2
+    },
+    "32051122": {
+      "name": "Cloudsplitter Gondola",
+      "archetype": "gondola",
+      "seats": 8,
+      "detachable": true,
+      "sign": " ",
+      "minutes": 15
+    },
+    "32051123": {
+      "name": "Warhorse",
+      "archetype": "double",
+      "seats": 2
+    },
+    "32051125": {
+      "name": "Little Whiteface",
+      "archetype": "double",
+      "seats": 2
+    },
+    "32051126": {
+      "name": "Falcon Flyer",
+      "archetype": "quad",
+      "seats": 4
+    },
+    "32051128": {
+      "name": "Face Lift",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": true
+    },
+    "32051129": {
+      "name": "Summit Quad",
+      "archetype": "quad",
+      "seats": 4
+    },
+    "32111921": {
+      "name": "Lookout Mountain Triple",
+      "archetype": "triple",
+      "seats": 3
+    },
+    "1012174058": {
+      "name": "Cub Carpet",
+      "archetype": "carpet",
+      "seats": 1,
+      "minutes": 4
+    },
+    "1012174059": {
+      "name": "Coyote Cruiser",
+      "archetype": "carpet",
+      "seats": 1
+    },
+    "1212896782": {
+      "name": "The Notch",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": true
+    }
+  },
+  "trails": {
+    "1595010539": {
+      "glade": true
+    },
+    "1595123031": {
+      "glade": true
+    }
+  },
+  "corridors": {
+    "7221550": "Esther Trail",
+    "7221551": "Marble Mountain Trail",
+    "7221552": "Wilmington Trail",
+    "7801923": "Connery Pond Trail",
+    "7801924": "Whiteface Landing Trail"
+  },
+  "routes": {
+    "205297074": {
+      "name": "The Slides · Slide 6",
+      "kind": "tour"
+    },
+    "205297077": {
+      "name": "The Slides · Slide 7",
+      "kind": "tour"
+    }
+  },
+  "lodges": {
+    "238809856": {
+      "name": "Bear Den Lodge",
+      "url": "https://whiteface.com/",
+      "description": "The Notch starts by the Bear Den learning area and ends above the mid-mountain lodge."
+    },
+    "248729499": {
+      "name": "Whiteface Main Base Lodge",
+      "url": "https://whiteface.com/",
+      "description": "Cloudsplitter Gondola climbs from the main base to Little Whiteface. The higher summit rises beyond the gondola."
+    },
+    "1012174056": {
+      "name": "Legacy Lodge · Mid-Station",
+      "url": "https://whiteface.com/",
+      "description": "Legacy Lodge replaced the former Mid-Station lodge near Little Whiteface and the upper terminal of The Notch."
+    }
+  },
+  "places": {
+    "Little Whiteface Mountain": {
+      "description": "The Cloudsplitter Gondola reaches this secondary summit.",
+      "url": "https://whiteface.com/"
+    },
+    "Whiteface Mountain": {
+      "description": "Geographic summit. Heights use USGS ground elevations.",
+      "url": "https://whiteface.com/"
+    }
+  },
+  "roads": ["Whiteface Mountain Veterans Memorial Highway"],
+  "areas": [
+    {
+      "name": "Whiteface Main Base Lodge",
+      "coordinates": [44.35368, -73.861501]
+    },
+    {
+      "name": "Bear Den Lodge",
+      "coordinates": [44.357523, -73.859268]
+    },
+    {
+      "name": "Legacy Lodge · Mid-Station",
+      "coordinates": [44.359278, -73.875488]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "All terrain",
+      "icon": "peak",
+      "target": [1970, 527],
+      "elevation_m": 640,
+      "eye": [6461, 3345, 2812],
+      "width_m": 4950,
+      "narrow": {
+        "target": [1981, 347],
+        "elevation_m": 724,
+        "eye": [5765, 2985, 2509]
+      }
+    },
+    {
+      "name": "The Slides",
+      "icon": "camera",
+      "target": [670, 520],
+      "elevation_m": 1160,
+      "eye": [1610, 1040, 740],
+      "width_m": 2010
+    },
+    {
+      "name": "Little Whiteface",
+      "icon": "camera",
+      "target": [1460, 1040],
+      "elevation_m": 995,
+      "eye": [1440, 850, 1450],
+      "width_m": 2240
+    },
+    {
+      "name": "Top-down",
+      "icon": "focus",
+      "target": [1870, 465],
+      "elevation_m": 844,
+      "eye": [0, 6470, 1],
+      "width_m": 4770
+    },
+    {
+      "name": "Bear Den",
+      "icon": "camera",
+      "target": [3140, 930],
+      "elevation_m": 560,
+      "eye": [1050, 620, 540],
+      "width_m": 1370
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [44.3657845, -73.9029843],
+      "elevation_m": 1480
+    },
+    "base": {
+      "coordinates": [44.3536671, -73.8614958],
+      "elevation_m": 373
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/BTV/67,48/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KPBG/observations?limit=240",
+      "label": "NWS BTV and KPBG"
+    }
+  }
+}

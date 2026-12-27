@@ -1,0 +1,52 @@
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { LAYERS, OPTIONAL } from "../../engine/pack.js";
+
+const read = (file) => JSON.parse(readFileSync(file, "utf8"));
+
+// One feature per line keeps the files compact and their diffs readable.
+function stringify(value) {
+  const compact = (v) => JSON.stringify(v);
+  if (Array.isArray(value))
+    return "[\n" + value.map(compact).join(",\n") + "\n]\n";
+  const parts = Object.entries(value).map(
+    ([key, v]) =>
+      compact(key) +
+      ": " +
+      (Array.isArray(v) && v.length && typeof v[0] === "object"
+        ? "[\n" + v.map(compact).join(",\n") + "\n]"
+        : compact(v)),
+  );
+  return "{\n" + parts.join(",\n") + "\n}\n";
+}
+export function readPack(folder) {
+  const mountain = read(join(folder, "mountain.json"));
+  const raw = { mountain, grids: {} };
+  for (const name of LAYERS) raw[name] = read(join(folder, name + ".json"));
+  for (const name of Object.keys(OPTIONAL)) {
+    const file = mountain.files?.[name];
+    if (file) raw[name] = read(join(folder, file));
+  }
+  for (const [name, { file }] of Object.entries(mountain.terrain))
+    raw.grids[name] = new Uint8Array(readFileSync(join(folder, file)));
+  return raw;
+}
+export function writePack(folder, raw) {
+  mkdirSync(folder, { recursive: true });
+  const files = {};
+  for (const [name, file] of Object.entries(OPTIONAL))
+    if (raw[name]) {
+      files[name] = file;
+      writeFileSync(join(folder, file), stringify(raw[name]));
+    }
+  for (const name of LAYERS)
+    writeFileSync(join(folder, name + ".json"), stringify(raw[name]));
+  for (const [name, { file }] of Object.entries(raw.mountain.terrain))
+    writeFileSync(join(folder, file), raw.grids[name]);
+  writeFileSync(
+    join(folder, "mountain.json"),
+    JSON.stringify({ ...raw.mountain, files }, null, 2) + "\n",
+  );
+}
+export const readJson = (file, fallback) =>
+  existsSync(file) ? read(file) : fallback;

@@ -1,0 +1,226 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "middlebury-snow-bowl-vermont",
+  "slug": "middlebury-snow-bowl",
+  "name": "Middlebury Snow Bowl",
+  "region": "Ice Coast",
+  "state": "Vermont",
+  "country": "US",
+  "center": [
+    43.939,
+    -72.957
+  ],
+  "bounds": [
+    -73.03173096851334,
+    43.884999945999944,
+    -72.88226903148664,
+    43.993000054000056
+  ],
+  "timezone": "America/New_York",
+  "projection": {
+    "origin": [
+      43.939,
+      -72.957
+    ],
+    "metersPerDegree": [
+      111111,
+      80288
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "base_m": 520,
+    "summit_m": 812
+  },
+  "stats": {
+    "lifts": 4,
+    "trails": 27,
+    "vertical_m": 292,
+    "glades": 3
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "https://mountaintimes.info/2023/12/20/snowbowl-debuts-night-skiing/"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Starr Shelter · Base Lodge",
+      "point": [
+        -53,
+        -18
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "All terrain",
+      "icon": "peak",
+      "target": [
+        166,
+        675
+      ],
+      "elevation_m": 629,
+      "eye": [
+        1396,
+        1200,
+        -1856
+      ],
+      "width_m": 2260,
+      "narrow": {
+        "target": [
+          -91,
+          675
+        ],
+        "elevation_m": 594,
+        "eye": [
+          -514,
+          2589,
+          -2471
+        ]
+      }
+    },
+    {
+      "name": "Sheehan",
+      "icon": "camera",
+      "target": [
+        210,
+        106
+      ],
+      "elevation_m": 611,
+      "eye": [
+        510,
+        510,
+        -820
+      ],
+      "width_m": 940
+    },
+    {
+      "name": "Bailey Falls",
+      "icon": "camera",
+      "target": [
+        352,
+        1310
+      ],
+      "elevation_m": 685,
+      "eye": [
+        1450,
+        1030,
+        670
+      ],
+      "width_m": 1810
+    },
+    {
+      "name": "Top-down",
+      "icon": "focus",
+      "target": [
+        130,
+        748
+      ],
+      "elevation_m": 727,
+      "eye": [
+        0,
+        3530,
+        1
+      ],
+      "width_m": 2300
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        43.9100636,
+        -72.9634451
+      ],
+      "elevation_m": 987
+    },
+    "base": {
+      "coordinates": [
+        43.9391362,
+        -72.9576353
+      ],
+      "elevation_m": 556
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/BTV/101,32/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KRUT/observations?limit=240",
+      "label": "NWS BTV and KRUT"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Forest gaps filled from ESA WorldCover 2021 v200",
+      "url": "https://esa-worldcover.org/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo · NWS BTV and KRUT",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap layers are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "by": "scripts/engine-pack.mjs",
+    "at": "2026-12-27T09:32:54.758Z",
+    "osm": "2026-12-26T21:21:21Z",
+    "elevation": [
+      "VT_Statewide_A23"
+    ],
+    "warnings": [
+      "Status and waits are illustrative. Terrain flags and winter route access are unverified."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  },
+  "website": "https://middleburysnowbowl.com/"
+}

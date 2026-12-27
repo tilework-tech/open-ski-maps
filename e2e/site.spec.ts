@@ -1,5 +1,11 @@
+import { readFileSync } from 'node:fs'
 import { expect, test, type Page } from '@playwright/test'
 
+type Entry = { slug: string; name: string; region: string; status: string; night: boolean }
+const catalog: Entry[] = JSON.parse(readFileSync('mountains/index.json', 'utf8'))
+const live = catalog.filter((m) => m.status === 'live')
+
+// The Nori preview routes with a hash inside a frame. Everything else is the same.
 const errors = new WeakMap<Page, string[]>()
 test.beforeEach(async ({ page }) => {
   const issues: string[] = []
@@ -11,57 +17,86 @@ test.beforeEach(async ({ page }) => {
   page.on('request', (req) => {
     if (/posthog|open-meteo|api.weather.gov/.test(req.url())) issues.push(req.url())
   })
+  // Every WebGL context the page ever creates, to prove that maps let go of theirs.
+  await page.addInitScript(() => {
+    // Weak, so that watching a map does not keep it in memory.
+    const contexts: WeakRef<WebGL2RenderingContext>[] = []
+    const open = () => contexts.map((c) => c.deref()).filter((c) => c && !c.isContextLost())
+    Object.assign(window, { liveContexts: () => open().length })
+    const original = HTMLCanvasElement.prototype.getContext
+    HTMLCanvasElement.prototype.getContext = function (this: HTMLCanvasElement, ...args: unknown[]) {
+      const context = (original as (...a: unknown[]) => unknown).apply(this, args)
+      const gl = context as WebGL2RenderingContext
+      if (args[0] === 'webgl2' && gl && !open().includes(gl)) contexts.push(new WeakRef(gl))
+      return context
+    } as typeof original
+  })
 })
 test.afterEach(({ page }) => {
   expect(errors.get(page)).toEqual([])
 })
-async function checkViewer(page: Page) {
-  await expect(page).toHaveURL(/\/m\/killington$/)
-  await expect(page.getByRole('button', { name: 'Killington Peak', exact: true }).first()).toBeVisible({
-    timeout: 45000,
-  })
-  await expect(page.getByText('Snowdon Peak', { exact: true }).first()).toBeAttached({ timeout: 45000 })
-  await expect(page.getByText(/Drawing Killington/)).toHaveCount(0, { timeout: 45000 })
-  const scene = page.getByRole('img', { name: /Killington terrain/ })
-  await expect(scene).toBeVisible()
-  expect(await scene.evaluate((c) => !!(c as HTMLCanvasElement).getContext('webgl2'))).toBe(true)
-  const layer = page.getByRole('button', { name: 'Backcountry', exact: true })
-  await layer.click()
-  await expect(layer).toHaveAttribute('aria-pressed', 'true')
-  await expect(page.getByLabel('Switch mountain')).toHaveValue('killington')
-  await page.getByText('All Mountains', { exact: false }).first().click()
-  await expect(page).toHaveURL(/\/explore$/)
-  await expect(scene).toHaveCount(0)
+const contexts = (page: Page) =>
+  page.evaluate(() => (window as unknown as { liveContexts(): number }).liveContexts())
+const terrain = (page: Page) => page.getByRole('application', { name: / terrain\./ })
+async function drawn(page: Page, slug: string) {
+  await expect(page).toHaveURL(new RegExp('/m/' + slug + '$'))
+  await expect(page.getByLabel('Switch mountain')).toHaveValue(slug, { timeout: 60000 })
+  await expect(page.locator('#load')).toHaveCount(0, { timeout: 60000 })
+  await expect(page.locator('.loading')).toHaveCount(0)
+  await expect(terrain(page)).toHaveCount(1)
+  await expect.poll(() => contexts(page)).toBe(1)
 }
+function packRequests(page: Page) {
+  const slugs: string[] = []
+  page.on('request', (req) => {
+    const pack = new URL(req.url()).pathname.match(/\/mountains\/([a-z0-9-]+)\/.*(mountain\.json|\.bin)/)
+    if (pack) slugs.push(pack[1])
+  })
+  return slugs
+}
+async function settled(page: Page) {
+  await expect(page.getByRole('region', { name: 'Regional map' })).toHaveAttribute('aria-busy', 'false')
+}
+async function pinFor(page: Page, name: string) {
+  const map = page.getByRole('region', { name: 'Regional map' })
+  const escaped = name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+  const group = map.getByRole('button', { name: new RegExp('mountains · (.*, )?' + escaped + '(,|$)') })
+  for (let i = 0; i < 10; i++) {
+    await settled(page)
+    if (!(await group.count())) break
+    await group.first().click()
+  }
+  const pin = map.getByRole('button', { name: new RegExp('^' + escaped + ' · 3D Live') })
+  await expect(pin).toBeVisible()
+  return pin
+}
+
 test('homepage, animated region and cluster zoom, then pin to terrain and back', async ({ page }) => {
   await page.goto('/')
   await expect(page.getByRole('heading', { name: 'Open Ski Maps' })).toBeVisible()
+  await expect(page.locator('#stats')).toContainText(new RegExp(live.length + '\\s*live 3D maps'))
+  await expect(page.locator('#stats')).toContainText(/6\s*regions/)
   await page.getByText('Explore the Ice Coast', { exact: true }).first().click()
   await expect(page).toHaveURL(/\/explore$/)
   const map = page.getByRole('region', { name: 'Regional map' })
   const scale = map.getByLabel('Map scale')
   const original = await scale.innerText()
   await page.getByRole('button', { name: 'Vermont', exact: true }).click()
+  await expect(map).toHaveAttribute('aria-busy', 'true')
+  await settled(page)
   await expect(scale).not.toHaveText(original)
-  const mid = await scale.innerText()
-  await expect(scale).not.toHaveText(mid)
-  const group = map.getByRole('button', { name: /mountains.*Killington/i }).first()
-  await expect(map).toHaveAttribute('aria-busy', 'false')
-  await expect(group).toBeVisible()
-  for (let i = 0; i < 6; i++) {
-    await expect(map).toHaveAttribute('aria-busy', 'false')
-    if (!(await group.count())) break
-    const size = parseInt(await group.innerText())
-    await group.click()
-    await expect(map).toHaveAttribute('aria-busy', 'false')
-    if (await group.count()) expect(parseInt(await group.innerText())).toBeLessThanOrEqual(size)
-  }
-  const pin = map.getByRole('button', { name: /^Killington.*3D/ })
-  await expect(pin).toBeVisible()
+  const pin = await pinFor(page, 'Killington')
   await pin.hover()
   await expect(map.getByRole('tooltip')).toContainText(/trails/i)
   await pin.click()
-  await checkViewer(page)
+  await drawn(page, 'killington')
+  const layer = page.getByRole('button', { name: 'Backcountry', exact: true })
+  await layer.click()
+  await expect(layer).toHaveAttribute('aria-pressed', 'true')
+  await page.getByRole('link', { name: /All Mountains/ }).click()
+  await expect(page).toHaveURL(/\/explore$/)
+  await expect(terrain(page)).toHaveCount(0)
+  await expect.poll(() => contexts(page)).toBe(0)
   await expect(pin).toBeVisible()
 })
 test('table numeric sorting, search, filters, contribution and terrain round-trip', async ({ page }) => {
@@ -71,7 +106,7 @@ test('table numeric sorting, search, filters, contribution and terrain round-tri
   const drops = (await page.locator('tbody td:nth-child(4)').allInnerTexts()).map((t) =>
     Number(t.replace(/\D/g, '')),
   )
-  expect(drops.length).toBeGreaterThan(20)
+  expect(drops).toHaveLength(catalog.length)
   expect(drops).toEqual([...drops].sort((a, b) => b - a))
   const search = page.getByRole('searchbox', { name: 'Search mountains' })
   const planned = page.getByRole('row', { name: /Planned/ }).first()
@@ -82,21 +117,46 @@ test('table numeric sorting, search, filters, contribution and terrain round-tri
   await page.keyboard.press('Escape')
   await search.clear()
   await page.getByLabel('Filter by status').selectOption('live')
-  await expect(page.locator('tbody tr')).toHaveCount(20)
+  await expect(page.locator('tbody tr')).toHaveCount(live.length)
   await expect(planned).toHaveCount(0)
-  await expect(page.getByRole('row', { name: /^Killington/ })).toBeVisible()
   await search.fill('kill')
   await expect(page.locator('tbody tr')).toHaveCount(1)
   await page.getByRole('row', { name: /^Killington/ }).click()
-  await checkViewer(page)
+  await drawn(page, 'killington')
+  await page.goBack()
+  await expect(page).toHaveURL(/\/explore$/)
   await expect(search).toHaveValue('kill')
   await expect(page.locator('tbody tr')).toHaveCount(1)
+  await expect.poll(() => contexts(page)).toBe(0)
 })
-test('direct links and invalid paths recover', async ({ page }) => {
+test('direct links, older addresses and invalid paths recover', async ({ page }) => {
   await page.goto('/m/missing')
   await expect(page.getByText(/Mountain not found/)).toBeVisible()
-  await page.goto('/m/killington')
-  await checkViewer(page)
+  await page.getByRole('button', { name: 'Close' }).click()
+  await expect(page).toHaveURL(/\/explore$/)
+  await page.goto('/m/burke-mountain')
+  await drawn(page, 'burke')
+  await page.goto('/m/hunter')
+  await drawn(page, 'hunter-mountain')
+})
+test('leaving while a mountain is still loading leaves nothing behind', async ({ page }) => {
+  let release = () => {}
+  const held = new Promise<void>((resolve) => (release = resolve))
+  const asked = new Promise<void>((resolve) =>
+    page.route(/dem\.bin/, async (route) => {
+      resolve()
+      await held
+      await route.continue().catch(() => {})
+    }),
+  )
+  await page.goto('/m/stowe')
+  await asked
+  await page.getByRole('button', { name: /All Mountains/ }).click()
+  await expect(page).toHaveURL(/\/explore$/)
+  release()
+  await page.waitForTimeout(3000)
+  await expect(terrain(page)).toHaveCount(0)
+  expect(await contexts(page)).toBe(0)
 })
 
 test('a region polygon changes the table scope and filters are reversible', async ({ page }) => {
@@ -149,143 +209,81 @@ test('touch pinch zooms in continuously without opening a resort', async ({ page
   await expect(page.getByRole('dialog')).toHaveCount(0)
 })
 
-test('the switcher remounts real terrain and routes without leaking controls', async ({ page }) => {
-  await page.goto('/m/killington')
-  for (const [slug, terrain, feature] of [
-    ['sugarbush', 'Sugarbush', 'Slide Brook Express Quad'],
-    ['mad-river-glen', 'Mad River Glen', 'Single Chair'],
-    ['killington', 'Killington', 'K-1 Express Gondola'],
-  ]) {
-    const select = page.getByLabel('Switch mountain')
-    await expect(select.locator('option[value="' + slug + '"]')).toHaveCount(1)
-    await select.selectOption(slug)
-    await expect(page).toHaveURL(new RegExp('/m/' + slug + '$'))
-    const canvas = page.getByRole('img', { name: new RegExp(terrain + ' terrain') })
-    await expect(canvas).toBeVisible()
-    await expect(page.getByText(/Drawing .*…/)).toHaveCount(0, { timeout: 30000 })
-    await page.getByRole('button', { name: 'Find', exact: true }).click()
-    await page.getByLabel('Search map').fill(feature)
-    await expect(page.locator('#results button').first()).toContainText(feature)
-    await expect(page.locator('#map')).toHaveCount(1)
-    await expect(page.getByLabel('Switch mountain')).toHaveValue(slug)
-    await page.keyboard.press('Escape')
-  }
-  await page.getByRole('button', { name: '← All Mountains' }).click()
-  await expect(page).toHaveURL(/\/explore$/)
-})
-
-test('all four regional cameras resolve live pins without fetching terrain', async ({ page }) => {
-  const packs: string[] = []
-  page.on('request', (req) => {
-    if (req.url().includes('/mountains/')) packs.push(req.url())
-  })
+test('every region zooms until each of its live pins stands alone, without fetching terrain', async ({
+  page,
+}) => {
+  test.setTimeout(900000)
+  const packs = packRequests(page)
   await page.goto('/explore')
   const map = page.getByRole('region', { name: 'Regional map' })
-  for (const [area, name] of [
-    ['Vermont', 'Pico'],
-    ['New Hampshire', 'Cannon'],
-    ['Maine', 'Sugarloaf'],
-    ['New York', 'Whiteface'],
+  for (const [area, code] of [
+    ['Vermont', 'VT'],
+    ['New Hampshire', 'NH'],
+    ['Maine', 'ME'],
+    ['New York', 'NY'],
+    ['Massachusetts', 'MA'],
+    ['Québec', 'QC'],
   ]) {
     await page.getByRole('button', { name: area, exact: true }).click()
-    const group = map.getByRole('button', { name: new RegExp('mountains.*' + name) })
-    for (let i = 0; i < 8; i++) {
-      await expect(map).toHaveAttribute('aria-busy', 'false')
-      if (!(await group.count())) break
-      await group.first().click()
+    await expect(page.locator('#live-count')).toHaveText(
+      live.filter((m) => m.region === code).length + ' live 3D maps',
+    )
+    for (const { name } of live.filter((m) => m.region === code)) {
+      await page.getByRole('button', { name: area, exact: true }).click()
+      await pinFor(page, name)
+      await map.getByLabel('Fit all mountains').click()
+      await settled(page)
     }
-    const pin = map.getByRole('button', { name: new RegExp('^' + name + '.*3D Live') })
-    await expect(pin).toBeVisible()
   }
   expect(packs).toEqual([])
 })
 
 test('open every map from the live table and switcher', async ({ page }) => {
-  test.setTimeout(600000)
+  test.setTimeout(1500000)
   await page.goto('/explore')
   await page.getByRole('button', { name: 'Table', exact: true }).click()
   await page.getByLabel('Filter by status').selectOption('live')
   const rows = page.locator('tbody tr')
-  await expect(rows).toHaveCount(20)
-  const requested: string[] = []
-  page.on('request', (req) => {
-    const pack = new URL(req.url()).pathname.match(/\/mountains\/([a-z0-9-]+)\//)
-    if (pack) requested.push(pack[1])
+  await expect(rows).toHaveCount(live.length)
+  const requested = packRequests(page)
+  const [first, ...rest] = live
+  await page.getByRole('row', { name: new RegExp('^' + first.name) }).click()
+  for (const m of [first, ...rest]) {
+    if (m !== first) await page.getByLabel('Switch mountain').selectOption(m.slug)
+    await drawn(page, m.slug)
+    expect([...new Set(requested.splice(0))]).toEqual([m.slug])
+    await page.getByRole('button', { name: 'Night', exact: true }).click()
+    await expect(page.locator('#conditions .availability')).toHaveCount(m.night ? 1 : 0)
+    if (process.env.PROOF)
+      await page.screenshot({ path: `${process.env.PROOF}/${m.slug}-${test.info().project.name}.png` })
+  }
+  await page.getByRole('link', { name: /All Mountains/ }).click()
+  await expect.poll(() => contexts(page)).toBe(0)
+})
+
+for (const [slug, search, text] of [
+  ['mont-tremblant', 'Duncan Express', /Chairlift/],
+  ['mont-sainte-anne', 'Étoile', /Gondola/],
+  ['le-massif', 'Massif Express', /Gondola/],
+  ['wachusett-mountain', 'Polar', /Chairlift/],
+  ['sunday-river', 'Chondola', /Chondola · 6 riders/],
+  ['jay-peak', 'Aerial Tram', /Aerial tram · 60 riders/],
+  ['cannon', 'Aerial Tramway', /Retired/],
+  ['ragged-mountain', 'The Abyss', /Glade area/i],
+  ['gunstock', 'Gunstock Nordic', /Managed Nordic trail/],
+] as const)
+  test(`${slug} finds ${search}`, async ({ page }) => {
+    await page.goto('/m/' + slug)
+    await drawn(page, slug)
+    await page.getByRole('button', { name: 'Find', exact: true }).click()
+    await page.getByLabel('Search map').fill(search)
+    await page.locator('#results button').first().click()
+    await expect(page.locator('#feature')).toContainText(text)
   })
-  const names = await rows.getByRole('button').allInnerTexts()
-  await rows.first().click()
-  const menu = page.getByLabel('Switch mountain')
-  for (const [i, name] of names.entries()) {
-    if (i)
-      await menu.selectOption(
-        (await menu
-          .locator('option')
-          .filter({ hasText: name.trim() + ' ·' })
-          .first()
-          .getAttribute('value')) as string,
-      )
-    const terrain = page.getByRole('img', { name: new RegExp('^' + name.trim() + ' terrain') })
-    await expect(terrain).toBeVisible({ timeout: 45000 })
-    await expect(page.locator('#load')).toHaveCount(0, { timeout: 45000 })
-    expect(
-      await terrain.evaluate((c) => (c as HTMLCanvasElement).getContext('webgl2')?.isContextLost()),
-    ).toBe(false)
-    const slug = await menu.inputValue()
-    await expect(page).toHaveURL(new RegExp('/m/' + slug + '$'))
-    expect([...new Set(requested.splice(0))]).toEqual([slug])
-    if (name === 'Bolton Valley') {
-      await page.getByRole('button', { name: 'Night', exact: true }).click()
-      await expect(page.locator('#nightBadge')).toContainText('5 mapped segments')
-    }
-    if (name === 'Jay Peak') {
-      await page.getByRole('button', { name: 'Find', exact: true }).click()
-      await page.getByLabel('Search map').fill('Tram')
-      await expect(page.locator('#results button').first()).toContainText(/Tram/i)
-      await page.keyboard.press('Escape')
-    }
-  }
-})
-test('Northern Vermont switches among real packs and limits the night badge to mapped lights', async ({
-  page,
-}) => {
-  test.setTimeout(180000)
-  await page.goto('/m/bolton-valley')
-  for (const [slug, lodge] of [
-    ['bolton-valley', 'Bolton Valley Base Lodge'],
-    ['stowe', 'Cliff House'],
-    ['smugglers-notch', 'The Village Lodge'],
-  ]) {
-    const menu = page.getByLabel('Switch mountain')
-    if (slug !== 'bolton-valley') await menu.selectOption(slug)
-    await expect(menu).toHaveValue(slug)
-    await expect(page.locator('#load')).toHaveCount(0, { timeout: 45000 })
-    await page.getByRole('button', { name: 'Night', exact: true }).click()
-    await expect(page.locator('#nightBadge')).toHaveCount(slug === 'bolton-valley' ? 1 : 0)
-    await page.getByRole('button', { name: 'Find', exact: true }).click()
-    await page.getByLabel('Search map').fill(lodge)
-    await page.locator('#results button').first().click()
-    await expect(page.locator('#lodge h2')).toHaveText(lodge)
-    await page.locator('#lodge .dismiss').click()
-  }
-})
-test('Wave 7 switches among real packs and limits the night badge to mapped lights', async ({ page }) => {
-  test.setTimeout(180000)
-  await page.goto('/m/waterville-valley')
-  for (const [slug, lodge] of [
-    ['waterville-valley', 'Base Lodge'],
-    ['bretton-woods', 'Rosebrook Lodge'],
-    ['sunday-river', 'South Ridge Base Lodge'],
-  ]) {
-    const menu = page.getByLabel('Switch mountain')
-    if (slug !== 'waterville-valley') await menu.selectOption(slug)
-    await expect(menu).toHaveValue(slug)
-    await expect(page.locator('#load')).toHaveCount(0, { timeout: 45000 })
-    await page.getByRole('button', { name: 'Night', exact: true }).click()
-    await expect(page.locator('#nightBadge')).toHaveCount(slug === 'waterville-valley' ? 0 : 1)
-    await page.getByRole('button', { name: 'Find', exact: true }).click()
-    await page.getByLabel('Search map').fill(lodge)
-    await page.locator('#results button').first().click()
-    await expect(page.locator('#lodge h2')).toHaveText(lodge)
-    await page.locator('#lodge .dismiss').click()
-  }
+test('Québec maps credit Canadian sources', async ({ page }) => {
+  await page.goto('/m/mont-tremblant')
+  await drawn(page, 'mont-tremblant')
+  await page.locator('#info').click()
+  await expect(page.locator('#credits')).toContainText('Open Government Licence – Canada')
+  await expect(page.locator('#credits')).not.toContainText(/USGS|NWS/)
 })

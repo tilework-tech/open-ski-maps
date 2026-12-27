@@ -1,0 +1,22 @@
+[
+  {
+    "id": "whiteface-32051129",
+    "targetType": "lift",
+    "targetId": "32051129",
+    "title": "The Slides",
+    "body": "Slide lines are terrain references only. Mapped difficulty and demo status do not establish access. Check patrol instructions and all gates.",
+    "category": "hazard",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T09:00:00Z"
+  },
+  {
+    "id": "whiteface-205296479",
+    "targetType": "trail",
+    "targetId": "205296479",
+    "title": "Empire",
+    "body": "The cliff overlay flags abrupt bare-earth drops. It cannot account for snow cover or obstacles.",
+    "category": "hazard",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T09:00:00Z"
+  }
+]

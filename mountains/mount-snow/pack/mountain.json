@@ -1,67 +1,258 @@
 {
-  "id": "mount-snow",
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "mount-snow-vermont",
+  "slug": "mount-snow",
   "name": "Mount Snow",
+  "region": "Ice Coast",
   "state": "Vermont",
-  "abbr": "VT",
-  "latitude": 42.96,
-  "longitude": -72.92,
-  "eastScale": 81594,
-  "southScale": 111093,
-  "radius": 6000,
-  "project": "VT_Statewide_A23",
-  "epsg": 26918,
-  "corridors": {
-    "7137330": "Catamount Trail"
+  "country": "US",
+  "center": [
+    42.96,
+    -72.92
+  ],
+  "bounds": [
+    -72.99353481873668,
+    42.90599119656504,
+    -72.84646518126333,
+    43.01400880343496
+  ],
+  "timezone": "America/New_York",
+  "projection": {
+    "origin": [
+      42.96,
+      -72.92
+    ],
+    "metersPerDegree": [
+      111093,
+      81594
+    ]
   },
-  "markers": [],
-  "accessLabels": {},
-  "featuredWays": [],
-  "vectors": {
-    "osm": "https://download.geofabrik.de/north-america/us/vermont/vermont-261226.osm.pbf",
-    "hydro": "https://hydro.nationalmap.gov/arcgis/rest/services/3DHP_all/MapServer/50/query",
-    "extent": [
-      -73.01,
-      42.89,
-      -72.83,
-      43.03
-    ],
-    "winterSports": 860260235,
-    "hiking": [],
-    "gladeAreas": [
-      1104828349,
-      1122191951,
-      1122191952,
-      1152513328,
-      1152513329,
-      1152973639,
-      1152587485,
-      1152746363,
-      1152746378,
-      1152822298,
-      1152973668,
-      1111135612
-    ],
-    "gladeWays": [],
-    "excludedLifts": {},
-    "liftOverrides": {},
-    "roadNames": [
-      "Mount Snow Road",
-      "Carinthia Road",
-      "North Access Road",
-      "South Access Road",
-      "Handle Road",
-      "Carinthia Way"
-    ],
-    "buildingLabels": {},
-    "areaOnlyTrails": [
-      1122191951,
-      1122191952,
-      1152513328,
-      1152973639
-    ],
-    "wayCorridors": []
+  "radius_m": 6000,
+  "elevation": {
+    "base_m": 580,
+    "summit_m": 1094
   },
-  "demoOpen": [
-    143903019
-  ]
+  "stats": {
+    "lifts": 19,
+    "trails": 107,
+    "vertical_m": 514,
+    "glades": 5,
+    "areas": 4
+  },
+  "nightSkiing": {
+    "available": null,
+    "source": "OpenStreetMap lighting tags"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Mount Snow Main Base Lodge",
+      "point": [
+        2087,
+        -879
+      ]
+    },
+    {
+      "name": "Carinthia Base Lodge",
+      "point": [
+        2384,
+        199
+      ]
+    },
+    {
+      "name": "Summit Lodge",
+      "point": [
+        -24,
+        -19
+      ]
+    },
+    {
+      "name": "Sundance Base Lodge",
+      "point": [
+        2273,
+        -556
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "All terrain",
+      "icon": "peak",
+      "target": [
+        1219,
+        205
+      ],
+      "elevation_m": 645,
+      "eye": [
+        4351,
+        2138,
+        -840
+      ],
+      "width_m": 3950,
+      "narrow": {
+        "target": [
+          1070,
+          -239
+        ],
+        "elevation_m": 728,
+        "eye": [
+          5306,
+          2607,
+          -1024
+        ]
+      }
+    },
+    {
+      "name": "North Face",
+      "icon": "camera",
+      "target": [
+        -50,
+        -510
+      ],
+      "elevation_m": 882,
+      "eye": [
+        -350,
+        940,
+        -1630
+      ],
+      "width_m": 2050
+    },
+    {
+      "name": "Carinthia",
+      "icon": "camera",
+      "target": [
+        1500,
+        340
+      ],
+      "elevation_m": 805,
+      "eye": [
+        1650,
+        850,
+        410
+      ],
+      "width_m": 1770
+    },
+    {
+      "name": "Top-down",
+      "icon": "focus",
+      "target": [
+        950,
+        0
+      ],
+      "elevation_m": 837,
+      "eye": [
+        0,
+        4950,
+        1
+      ],
+      "width_m": 3650
+    },
+    {
+      "name": "Sunbrook",
+      "icon": "camera",
+      "target": [
+        390,
+        620
+      ],
+      "elevation_m": 879,
+      "eye": [
+        340,
+        850,
+        1540
+      ],
+      "width_m": 1750
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        42.9592534,
+        -72.9237615
+      ],
+      "elevation_m": 1096
+    },
+    "base": {
+      "coordinates": [
+        42.9679024,
+        -72.8944122
+      ],
+      "elevation_m": 604
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/ALY/97,82/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KDDH/observations?limit=240",
+      "label": "NWS ALY and KDDH"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo · NWS ALY and KDDH",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap layers are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "by": "scripts/engine-pack.mjs",
+    "at": "2026-12-27T09:20:19.313Z",
+    "osm": "2026-12-26T21:21:21Z",
+    "elevation": [
+      "VT_Statewide_A23"
+    ],
+    "warnings": [
+      "Status and waits are illustrative. Terrain flags and winter route access are unverified."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  },
+  "website": "https://www.mountsnow.com/"
 }

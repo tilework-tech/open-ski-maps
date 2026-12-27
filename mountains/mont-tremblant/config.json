@@ -1,0 +1,317 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "mont-tremblant-qc",
+  "name": "Mont-Tremblant",
+  "slug": "mont-tremblant",
+  "region": "Ice Coast",
+  "state": "Québec",
+  "country": "CA",
+  "website": "https://www.tremblant.ca/",
+  "center": [46.213, -74.56],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [-74.58984, 46.19874, -74.52238, 46.23419],
+  "elevation": {
+    "base_m": 229,
+    "summit_m": 876
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lighting tags"
+  },
+  "lifts": {
+    "30734563": {
+      "name": "Soleil Express",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": true
+    },
+    "30734564": {
+      "name": "Expo Express",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": true
+    },
+    "30734565": {
+      "name": "Duncan Express",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": true
+    },
+    "30747751": {
+      "name": "TGV",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": true,
+      "minutes": 5
+    },
+    "30794016": {
+      "name": "Flying Mile Express",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": true,
+      "minutes": 5
+    },
+    "30794017": {
+      "name": "Télécabine panoramique · Express",
+      "archetype": "gondola",
+      "seats": 8,
+      "detachable": true,
+      "minutes": 9
+    },
+    "30794224": {
+      "name": "Edge",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false
+    },
+    "30800613": {
+      "name": "Cabriolet",
+      "archetype": "gondola",
+      "seats": 6,
+      "detachable": true
+    },
+    "31534915": {
+      "name": "Lowell Thomas Express",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": true,
+      "minutes": 4
+    },
+    "31780320": {
+      "name": "Porte du Soleil",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false
+    },
+    "236298386": {
+      "name": "Casino Express",
+      "archetype": "gondola",
+      "seats": 8,
+      "detachable": true
+    },
+    "258788001": {
+      "name": "Équilibre II",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false
+    },
+    "258788002": {
+      "name": "Équilibre I",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false
+    },
+    "1007186790": {
+      "name": "Onésime",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false
+    },
+    "1293300645": null,
+    "1359660371": null,
+    "1590526601": {
+      "name": "Orée",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false
+    }
+  },
+  "trails": {
+    "1007186805": {
+      "difficulty": null
+    },
+    "1289480891": {
+      "difficulty": null
+    },
+    "1426754179": {
+      "difficulty": null
+    },
+    "1428886879": {
+      "difficulty": null
+    },
+    "1428886884": {
+      "difficulty": null
+    }
+  },
+  "corridors": {
+    "12210596": "Tour du Timber",
+    "12266831": "Johannsen",
+    "12266832": "Vertigo",
+    "12266833": "Caps",
+    "12266835": "Sasquatch"
+  },
+  "routes": {
+    "288108338": {
+      "name": "Sommets",
+      "kind": "tour"
+    },
+    "288108339": {
+      "name": "Parben",
+      "kind": "tour"
+    },
+    "288108360": {
+      "name": "Nord-Sud",
+      "kind": "tour"
+    },
+    "288108369": {
+      "name": "Grand-Nord",
+      "kind": "tour"
+    },
+    "560200432": {
+      "name": "Sasquatch",
+      "kind": "tour"
+    },
+    "673359923": {
+      "name": "Ski touring corridor",
+      "kind": "tour"
+    },
+    "673359924": {
+      "name": "Ski touring corridor",
+      "kind": "tour"
+    },
+    "673359925": {
+      "name": "O'Connell",
+      "kind": "tour"
+    },
+    "895746277": {
+      "name": "Ski touring corridor",
+      "kind": "tour"
+    },
+    "1133609261": {
+      "name": "Ski touring corridor",
+      "kind": "tour"
+    },
+    "1133610458": {
+      "name": "Grand-Téton",
+      "kind": "tour"
+    },
+    "1133612099": {
+      "name": "Ski touring corridor",
+      "kind": "tour"
+    },
+    "1414271745": {
+      "name": "Ski touring corridor",
+      "kind": "tour"
+    },
+    "1414273037": {
+      "name": "Ski touring corridor",
+      "kind": "tour"
+    },
+    "1414273038": {
+      "name": "Ski touring corridor",
+      "kind": "tour"
+    },
+    "1414273039": {
+      "name": "Ski touring corridor",
+      "kind": "tour"
+    }
+  },
+  "lodges": {
+    "287963419": {
+      "name": "Le Grand Manitou",
+      "url": "https://www.tremblant.ca/",
+      "description": "At the top of the gondola, the south side meets the routes toward Duncan Express and Soleil Express."
+    },
+    "1289480849": {
+      "name": "Chalet des Voyageurs",
+      "url": "https://www.tremblant.ca/",
+      "description": "The Cabriolet links this lower village entrance to the main lift plaza on Versant Sud."
+    }
+  },
+  "places": {
+    "Pic White": {
+      "description": "Mapped peak · elevation from the local lidar grid.",
+      "url": "https://www.tremblant.ca/"
+    }
+  },
+  "roads": [
+    "Chemin Duplessis",
+    "Chemin des Voyageurs",
+    "Chemin du Versant-Soleil",
+    "Chemin du Lac-Supérieur",
+    "Montée Ryan",
+    "Chemin de la Chapelle"
+  ],
+  "areas": [
+    {
+      "name": "Le Grand Manitou",
+      "coordinates": [46.220071, -74.553404]
+    },
+    {
+      "name": "Chalet des Voyageurs",
+      "coordinates": [46.209851, -74.585348]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "All terrain",
+      "icon": "peak",
+      "target": [-255, -524],
+      "elevation_m": 354,
+      "eye": [-2165, 5476, 6367],
+      "width_m": 6666,
+      "narrow": {
+        "target": [-56, 25],
+        "elevation_m": 310,
+        "eye": [-7817, 6488, 2658]
+      }
+    },
+    {
+      "name": "Versant Sud",
+      "icon": "camera",
+      "target": [-667, -416],
+      "elevation_m": 565,
+      "eye": [-2639, 2449, 902],
+      "width_m": 3645
+    },
+    {
+      "name": "Versant Nord",
+      "icon": "camera",
+      "target": [1733, -1012],
+      "elevation_m": 615,
+      "eye": [2498, 2220, -519],
+      "width_m": 3321
+    },
+    {
+      "name": "Top-down",
+      "icon": "focus",
+      "target": [306, -407],
+      "elevation_m": 604,
+      "eye": [0, 10719, 1],
+      "width_m": 6666,
+      "narrow": {
+        "target": [701, -503],
+        "elevation_m": 604,
+        "eye": [0, 14027, 1]
+      }
+    },
+    {
+      "name": "Edge",
+      "icon": "camera",
+      "target": [1102, -2180],
+      "elevation_m": 682,
+      "eye": [1278, 1151, -165],
+      "width_m": 1697
+    },
+    {
+      "name": "Soleil",
+      "icon": "camera",
+      "target": [46, 202],
+      "elevation_m": 601,
+      "eye": [-1184, 2147, 2139],
+      "width_m": 3196
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [46.2200615, -74.5534083],
+      "elevation_m": 866
+    },
+    "base": {
+      "coordinates": [46.2098472, -74.5853408],
+      "elevation_m": 234
+    },
+    "nws": null
+  }
+}

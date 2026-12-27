@@ -1,19 +1,32 @@
 {
-  "summit": [
-    43.2277429,
-    -72.9395699,
-    998
-  ],
-  "base": [
-    43.2135771,
-    -72.9349301,
-    602
-  ],
-  "grid": "ALY/95,94",
-  "station": "KRUT",
-  "points": [
-    "Bromley Mountain",
-    "Bromley Base Lodge"
-  ],
-  "source": "OSM peak node 553722154 and building way 995018876. USGS EPQS 1 m bare-earth elevations. NWS summit grid and first listed station."
+"today": {"time":"2026-12-27T08:45:00.000Z","summit":{"temp":26,"wind":14,"snow":0,"low":25,"high":37},"base":{"temp":30,"wind":12,"snow":0,"low":29,"high":41},"cloud":13,"snowing":false,"wet":false,"fog":false,"visibility":98425.192,"description":"Clear","nws":"Partly Cloudy"},
+"previous": {"time":"2026-12-26T17:00:00.000Z","summit":{"temp":28,"wind":14,"snow":0,"low":18,"high":32},"base":{"temp":34,"wind":15,"snow":0,"low":23,"high":37},"cloud":3,"snowing":false,"wet":false,"fog":false,"visibility":123359.576,"description":"Clear","nws":"Clear"},
+"history": [
+{"time":"2026-12-26T09:00:00.000Z","summit":[19.6,21.6,0,100,3],"base":[24.3,24.5,0,100,3],"station":"Cloudy"},
+{"time":"2026-12-26T10:00:00.000Z","summit":[19.4,21.7,0,100,3],"base":[24,24.1,0,100,3],"station":"Cloudy"},
+{"time":"2026-12-26T11:00:00.000Z","summit":[18.9,21.5,0,100,3],"base":[23.5,24.3,0,0,0],"station":"Clear"},
+{"time":"2026-12-26T12:00:00.000Z","summit":[18.3,22.1,0,100,3],"base":[22.8,24,0,100,3],"station":"Clear"},
+{"time":"2026-12-26T13:00:00.000Z","summit":[18.9,17.9,0,0,0],"base":[23.6,17.8,0,0,0],"station":"Clear"},
+{"time":"2026-12-26T14:00:00.000Z","summit":[21.8,20,0,100,45],"base":[26.8,19.6,0,100,3],"station":"Clear"},
+{"time":"2026-12-26T15:00:00.000Z","summit":[24.5,18.7,0,0,0],"base":[29.7,21.8,0,0,0],"station":"Clear"},
+{"time":"2026-12-26T16:00:00.000Z","summit":[26.3,14.7,0,0,0],"base":[31.4,17,0,0,0],"station":"Clear"},
+{"time":"2026-12-26T17:00:00.000Z","summit":[27.8,14.3,0,0,0],"base":[33.5,14.8,0,0,0],"station":"Clear"},
+{"time":"2026-12-26T18:00:00.000Z","summit":[30.1,11.3,0,2,0],"base":[35.8,11.5,0,1,0],"station":"Clear"},
+{"time":"2026-12-26T19:00:00.000Z","summit":[31.5,16.2,0,8,0],"base":[36.7,16.6,0,6,0],"station":"Clear"},
+{"time":"2026-12-26T20:00:00.000Z","summit":[30.5,18.2,0,0,0],"base":[35.5,18.1,0,0,0],"station":"Cloudy"},
+{"time":"2026-12-26T21:00:00.000Z","summit":[30.7,18.4,0,7,0],"base":[35,19.2,0,13,0],"station":"Cloudy"},
+{"time":"2026-12-26T22:00:00.000Z","summit":[30.6,17.7,0,32,1],"base":[34.9,17.3,0,45,1],"station":"Cloudy"},
+{"time":"2026-12-26T23:00:00.000Z","summit":[29.9,19.2,0,0,0],"base":[34.2,19.7,0,0,0],"station":"Cloudy"},
+{"time":"2026-12-27T00:00:00.000Z","summit":[28.6,17.5,0,0,0],"base":[32.9,18.2,0,0,0],"station":"Cloudy"},
+{"time":"2026-12-27T01:00:00.000Z","summit":[27.3,15.9,0,100,3],"base":[32.6,18.9,0,100,3],"station":null},
+{"time":"2026-12-27T02:00:00.000Z","summit":[26.3,16.1,0,100,3],"base":[32.4,18.5,0,100,3],"station":"Cloudy"},
+{"time":"2026-12-27T03:00:00.000Z","summit":[27,16.8,0,100,45],"base":[32,19.2,0,100,3],"station":"Cloudy"},
+{"time":"2026-12-27T04:00:00.000Z","summit":[27.1,18,0,0,0],"base":[31.8,19.2,0,0,0],"station":"Clear"},
+{"time":"2026-12-27T05:00:00.000Z","summit":[26.7,16.2,0,100,45],"base":[31.1,18.1,0,100,45],"station":"Clear"},
+{"time":"2026-12-27T06:00:00.000Z","summit":[25.2,13.9,0,100,3],"base":[29.9,15.4,0,100,3],"station":"Mostly Clear"},
+{"time":"2026-12-27T07:00:00.000Z","summit":[24.6,12,0,0,0],"base":[29.1,11.4,0,0,0],"station":"Clear"},
+{"time":"2026-12-27T08:00:00.000Z","summit":[25.3,12.5,0,0,0],"base":[30,10.4,0,0,0],"station":"Clear"}
+],
+"fields": ["°F","mph","snow in","cloud %","WMO"],
+"sources": {"meteo":"https://api.open-meteo.com/v1/forecast?latitude=43.2277429,43.2135771&longitude=-72.9395699,-72.9349301&elevation=998,602&current=temperature_2m,wind_speed_10m,snowfall,cloud_cover,weather_code,visibility&hourly=temperature_2m,wind_speed_10m,snowfall,cloud_cover,weather_code,visibility&past_days=2&forecast_days=2&temperature_unit=fahrenheit&wind_speed_unit=mph&precipitation_unit=inch&timeformat=unixtime","nws":"https://api.weather.gov/gridpoints/ALY/95,94/forecast/hourly","station":"https://api.weather.gov/stations/KRUT/observations?limit=240"}
 }

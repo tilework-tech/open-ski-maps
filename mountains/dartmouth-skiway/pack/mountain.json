@@ -1,0 +1,265 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "dartmouth-skiway",
+  "slug": "dartmouth-skiway",
+  "name": "Dartmouth Skiway",
+  "region": "Ice Coast",
+  "state": "New Hampshire",
+  "country": "US",
+  "website": "https://skiway.dartmouth.edu/",
+  "center": [
+    43.78402,
+    -72.09655
+  ],
+  "bounds": [
+    -72.17120657973322,
+    43.73002043199654,
+    -72.02189342026676,
+    43.83801956800345
+  ],
+  "timezone": "America/New_York",
+  "projection": {
+    "origin": [
+      43.78402,
+      -72.09655
+    ],
+    "metersPerDegree": [
+      111112,
+      80368
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 581,
+    "base_m": 278
+  },
+  "stats": {
+    "lifts": 4,
+    "trails": 53,
+    "vertical_m": 303,
+    "trailLength_km": 19.2,
+    "easy": 13,
+    "intermediate": 28,
+    "advanced": 8,
+    "expert": 0,
+    "glades": 7,
+    "lit": 0,
+    "longestRun_m": 1888
+  },
+  "nightSkiing": {
+    "available": null,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "McLane Lodge",
+      "point": [
+        -254,
+        -422
+      ]
+    },
+    {
+      "name": "Holts Ledge",
+      "point": [
+        -935,
+        1230
+      ]
+    },
+    {
+      "name": "Winslow Ledge",
+      "point": [
+        1550,
+        851
+      ]
+    },
+    {
+      "name": "Winslow Quad",
+      "point": [
+        709,
+        10
+      ]
+    },
+    {
+      "name": "Holt’s Double",
+      "point": [
+        -671,
+        626
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Skiway",
+      "target": [
+        -90,
+        -35
+      ],
+      "elevation_m": 451.2903225806451,
+      "eye": [
+        -1750,
+        1520,
+        -2360
+      ],
+      "width_m": 4135,
+      "narrow": {
+        "target": [
+          -50,
+          -30
+        ],
+        "elevation_m": 482.258064516129,
+        "eye": [
+          -2610,
+          2250,
+          -3750
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Winslow",
+      "target": [
+        235,
+        -310
+      ],
+      "elevation_m": 411.2903225806452,
+      "eye": [
+        -1250,
+        740,
+        -1050
+      ],
+      "width_m": 2240,
+      "icon": "camera"
+    },
+    {
+      "name": "Holt’s Ledge",
+      "target": [
+        -510,
+        40
+      ],
+      "elevation_m": 424.19354838709677,
+      "eye": [
+        455,
+        795,
+        -1600
+      ],
+      "width_m": 2305,
+      "icon": "camera"
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        -15,
+        0
+      ],
+      "elevation_m": 450,
+      "eye": [
+        0,
+        3200,
+        1
+      ],
+      "width_m": 4000,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        43.78393,
+        -72.087728
+      ],
+      "elevation_m": 552
+    },
+    "base": {
+      "coordinates": [
+        43.787818,
+        -72.09971
+      ],
+      "elevation_m": 294
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/GYX/11,53/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KLEB/observations?limit=240",
+      "label": "NWS KLEB"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo · NWS KLEB",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T09:45:00.000Z",
+    "by": "convert/convert.mjs",
+    "osm": "2026-12-26T21:21:21Z",
+    "elevation": [
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_CT_RiverNorthL6_2015/TIFF/USGS_one_meter_x73y486_NH_CT_RiverNorthL6_2015.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_CT_RiverNorthL6_2015/TIFF/USGS_one_meter_x73y485_NH_CT_RiverNorthL6_2015.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_CT_RiverNorthL6_2015/TIFF/USGS_one_meter_x72y486_NH_CT_RiverNorthL6_2015.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_CT_RiverNorthL6_2015/TIFF/USGS_one_meter_x72y485_NH_CT_RiverNorthL6_2015.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_CT_RiverNorthL6_P2_2015/TIFF/USGS_one_meter_x72y485_NH_CT_RiverNorthL6_P2_2015.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_CT_RiverNorthL6_P2_2015/TIFF/USGS_one_meter_x72y486_NH_CT_RiverNorthL6_P2_2015.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_CT_RiverNorthL6_P2_2015/TIFF/USGS_one_meter_x73y485_NH_CT_RiverNorthL6_P2_2015.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_CT_RiverNorthL6_P2_2015/TIFF/USGS_one_meter_x73y486_NH_CT_RiverNorthL6_P2_2015.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VT_Connecticut_River_2016/TIFF/USGS_one_meter_x72y485_VT_Connecticut_River_2016.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VT_Connecticut_River_2016/TIFF/USGS_one_meter_x72y486_VT_Connecticut_River_2016.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VT_Statewide_A23/TIFF/USGS_1M_18_x72y486_VT_Statewide_A23.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VT_Statewide_A23/TIFF/USGS_1M_18_x72y485_VT_Statewide_A23.tif"
+    ],
+    "warnings": []
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

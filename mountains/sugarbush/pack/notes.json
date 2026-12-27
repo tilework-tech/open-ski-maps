@@ -1,32 +1,5 @@
 [
-  {
-    "id": "sugarbush-slide-brook-basin",
-    "targetType": "offmap",
-    "targetId": "slide-brook-basin",
-    "title": "Basin reference only",
-    "body": "The marker sits where the lift crosses Slide Brook. No descent, exit or patrol coverage is implied. Check local restrictions before leaving marked terrain.",
-    "category": "backcountry",
-    "author": "Open Ski Maps",
-    "createdAt": "2026-12-27T08:30:00Z"
-  },
-  {
-    "id": "sugarbush-44992147",
-    "targetType": "lift",
-    "targetId": "44992147",
-    "title": "Two-way connection",
-    "body": "This chair crosses Slide Brook Basin between the Lincoln Peak and Mount Ellen lift networks. Check actual service before relying on the connection.",
-    "category": "tip",
-    "author": "Open Ski Maps",
-    "createdAt": "2026-12-27T08:30:00Z"
-  },
-  {
-    "id": "sugarbush-19724402",
-    "targetType": "offmap",
-    "targetId": "19724402",
-    "title": "Mapped forest track",
-    "body": "A mapped track does not establish winter access or a public exit. Confirm landowner permission.",
-    "category": "access",
-    "author": "Open Ski Maps",
-    "createdAt": "2026-12-27T08:30:00Z"
-  }
+{"id":"sugarbush-slide-brook-basin","targetType":"offmap","targetId":"slide-brook-basin","title":"Basin reference only","body":"The marker sits where the lift crosses Slide Brook. No descent, exit or patrol coverage is implied. Check local restrictions before leaving marked terrain.","category":"backcountry","author":"Open Ski Maps","createdAt":"2026-12-27T08:30:00Z"},
+{"id":"sugarbush-44992147","targetType":"lift","targetId":"44992147","title":"Two-way connection","body":"This chair crosses Slide Brook Basin between the Lincoln Peak and Mount Ellen lift networks. Check actual service before relying on the connection.","category":"tip","author":"Open Ski Maps","createdAt":"2026-12-27T08:30:00Z"},
+{"id":"sugarbush-19724402","targetType":"offmap","targetId":"19724402","title":"Mapped forest track","body":"A mapped track does not establish winter access or a public exit. Confirm landowner permission.","category":"access","author":"Open Ski Maps","createdAt":"2026-12-27T08:30:00Z"}
 ]

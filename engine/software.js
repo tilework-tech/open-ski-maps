@@ -1,0 +1,213 @@
+import { endpoints } from "./navigation.js";
+import { paintCover } from "./cover.js";
+import { clamp } from "./pack.js";
+
+/** North-up relief on a 2D canvas, for browsers without WebGL 2. */
+export function software(canvas, state, place, pack, ui) {
+  const { radius, size: n, dem: h, demScale, flags, height } = pack,
+    { cameras } = pack.mountain,
+    { $ } = ui,
+    lit = pack.trails.filter((t) => t.lit);
+  const ctx = canvas.getContext("2d"),
+    cover = document.createElement("canvas"),
+    base = document.createElement("canvas");
+  paintCover(pack, cover);
+  base.width = base.height = n;
+  const b = base.getContext("2d", { willReadFrequently: true });
+  let cx = 0,
+    cz = 0,
+    scale = 1,
+    drag,
+    drawn = false;
+  $("#hint").textContent = "2D relief";
+  $("#hint").style.display = "block";
+  $("#north").disabled = true;
+  $("#instructions").textContent =
+    "WebGL is unavailable. This north-up relief map shows the same elevation data. Drag to pan, use + and − to zoom, and tap to inspect a point.";
+  function draw() {
+    const w = canvas.width,
+      hh = canvas.height;
+    ctx.fillStyle = "#232239";
+    ctx.fillRect(0, 0, w, hh);
+    ctx.save();
+    ctx.translate(w / 2 - cx * scale, hh / 2 - cz * scale);
+    ctx.scale(scale, scale);
+    ctx.drawImage(base, -radius, -radius, 2 * radius, 2 * radius);
+    function lines(paths, c, weight) {
+      ctx.lineWidth = weight / scale;
+      ctx.strokeStyle = c;
+      for (const { path: p } of paths) {
+        ctx.beginPath();
+        p.forEach(([x, z], i) => (i ? ctx.lineTo(x, z) : ctx.moveTo(x, z)));
+        ctx.stroke();
+      }
+    }
+    if (state.layers.water) lines(pack.water, "#42bff5", 1.5);
+    if (state.layers.places) lines(pack.buildings, "#ffe599", 2);
+    if (state.style === 3) {
+      lines(pack.roads, "#ffb462", 2);
+      // The trail colors are drawn over this glow.
+      if (state.layers.trails) lines(lit, "#ffdd8d", 7);
+    }
+    ctx.restore();
+    place(
+      (l) => [w / 2 + (l.x - cx) * scale, hh / 2 + (l.z - cz) * scale, false],
+      0,
+    );
+  }
+  function update() {
+    b.drawImage(cover, 0, 0, n, n);
+    const image = b.getImageData(0, 0, n, n),
+      d = image.data;
+    for (let i = 0; i < h.length; i++) {
+      const light =
+        clamp(
+          0.57 +
+            ((h[i + 1] - h[i - 1]) * 0.65 + (h[i + n] - h[i - n]) * 0.45) *
+              (demScale / 25),
+        ) || 0.4;
+      const v = d[4 * i] > 120 && state.layers.trees ? 0.58 : 1;
+      const low = [
+          [62, 39, 83],
+          [12, 62, 121],
+          [43, 25, 80],
+          [11, 17, 44],
+          [40, 53, 80],
+          [64, 87, 119],
+          [26, 45, 66],
+          [121, 153, 169],
+        ][state.style],
+        high = [
+          [255, 198, 130],
+          [255, 254, 243],
+          [255, 105, 136],
+          [117, 150, 214],
+          [201, 220, 250],
+          [224, 233, 255],
+          [149, 177, 196],
+          [233, 248, 255],
+        ][state.style];
+      const warn = state.layers.steepness && flags[i];
+      d.set(
+        warn
+          ? warn & 8
+            ? [255, 43, 169]
+            : warn & 4
+              ? [255, 222, 83]
+              : warn & 2
+                ? [255, 48, 74]
+                : [255, 133, 27]
+          : low.map((a, j) => {
+              const base =
+                (a + (high[j] - a) * light * v * (1 - state.sky.wet * 0.22)) *
+                (state.sky.time === "Morning" ? [1.09, 0.92, 0.87][j] : 1);
+              const over =
+                state.sky.cloudiness * 0.3 +
+                state.sky.veil *
+                  0.54 *
+                  clamp((h[i] * demScale - pack.base) / pack.vertical - 0.12);
+              return (
+                base * (1 - over) +
+                over * (state.style === 3 ? [57, 73, 108] : [182, 200, 215])[j]
+              );
+            }),
+        i * 4,
+      );
+    }
+    b.putImageData(image, 0, 0);
+    draw();
+  }
+  function camera(i) {
+    const { target, eye, width_m } = cameras[i];
+    [cx, cz] = target;
+    const width = width_m ?? Math.hypot(...eye) * 0.9;
+    scale = Math.min(canvas.width, canvas.height) / width;
+    draw();
+  }
+  function resize() {
+    if (!ui.width() || !ui.height()) return;
+    const first = !drawn;
+    canvas.width = ui.width();
+    canvas.height = ui.height();
+    if (first) camera(state.view);
+    else draw();
+    drawn = true;
+  }
+  function pick(x, z) {
+    const p = [
+      cx + (x - canvas.width / 2) / scale,
+      cz + (z - canvas.height / 2) / scale,
+    ];
+    if (p.every((v) => Math.abs(v) < radius)) return p;
+  }
+  function zoom(f) {
+    scale = clamp(scale / f, 0.05, 2);
+    draw();
+  }
+  canvas.onpointerdown = (e) => {
+    drag = e;
+    canvas.setPointerCapture(e.pointerId);
+  };
+  canvas.onpointermove = (e) => {
+    if (drag) {
+      cx = clamp(
+        cx + (drag.clientX - e.clientX) / scale,
+        500 - radius,
+        radius - 500,
+      );
+      cz = clamp(
+        cz + (drag.clientY - e.clientY) / scale,
+        500 - radius,
+        radius - 500,
+      );
+      drag = e;
+      draw();
+    }
+  };
+  canvas.onpointerup = canvas.onpointercancel = () => (drag = null);
+  canvas.onwheel = (e) => {
+    e.preventDefault();
+    zoom(e.deltaY > 0 ? 1.2 : 0.82);
+  };
+  update();
+  resize();
+  return {
+    lodge(f) {
+      cx = f.x;
+      cz = f.z;
+      scale = Math.min(canvas.width, canvas.height) / 480;
+      draw();
+    },
+    jump(f, action) {
+      const xs = f.path.map((p) => p[0]),
+        zs = f.path.map((p) => p[1]);
+      if (action === "Full") {
+        cx = (Math.min(...xs) + Math.max(...xs)) / 2;
+        cz = (Math.min(...zs) + Math.max(...zs)) / 2;
+        scale =
+          Math.min(
+            canvas.width / (Math.max(...xs) - Math.min(...xs) + 120),
+            canvas.height / (Math.max(...zs) - Math.min(...zs) + 120),
+          ) * 0.6;
+      } else {
+        [cx, cz] = endpoints(f, height)[action === "Top" ? 0 : 1];
+        scale = Math.min(canvas.width, canvas.height) / 380;
+      }
+      draw();
+    },
+    focus(x, z) {
+      cx = x;
+      cz = z;
+      scale = 0.45;
+      draw();
+    },
+    updateLifts() {},
+    update,
+    camera,
+    resize,
+    pick,
+    zoom,
+    north() {},
+    dispose() {},
+  };
+}

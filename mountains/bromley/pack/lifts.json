@@ -1,0 +1,14 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"171655467","name":"Blue Ribbon Quad","archetype":"quad","seats":4,"path":[[595,-57],[559,-111],[531,-154],[482,-229],[435,-300],[386,-374],[341,-443],[322,-472],[277,-541],[240,-596],[210,-643],[168,-707],[129,-766],[103,-806],[92,-822],[82,-837]],"rise_m":279,"minutes":7.1,"estimated":true},
+{"id":"171655468","name":"East Meadow Chairlift","archetype":"double","seats":2,"path":[[451,649],[459,598],[464,553],[470,482],[477,403],[482,346],[491,261],[498,184],[506,101],[508,41],[508,25]],"rise_m":121,"minutes":4.6,"estimated":true},
+{"id":"171655469","name":"Alpine Chairlift","archetype":"double","seats":2,"path":[[394,663],[383,611],[376,579],[366,536],[341,419],[326,350],[305,257],[287,174],[278,132],[253,19],[243,-27],[232,-77]],"rise_m":201,"minutes":5.7,"estimated":true},
+{"id":"171655470","name":"Sun Mountain Express","archetype":"quad","seats":4,"path":[[351,776],[350,770],[320,614],[304,531],[280,409],[262,313],[241,208],[218,88],[196,-26],[170,-157],[147,-280],[127,-381],[103,-506],[86,-592],[68,-687],[48,-788],[41,-821]],"rise_m":394,"minutes":5.6,"estimated":true,"detachable":true},
+{"id":"171655471","name":"Sun Chairlift","archetype":"double","seats":2,"path":[[388,666],[377,614],[370,583],[360,537],[334,421],[319,353],[298,259],[280,176],[271,135],[246,22],[236,-24],[224,-80],[201,-183],[188,-240],[172,-312],[160,-367],[132,-494],[129,-510]],"rise_m":303,"minutes":9,"estimated":true},
+{"id":"171655472","name":"Plaza Chairlift","archetype":"double","seats":2,"path":[[332,702],[316,697],[306,693],[288,687],[253,675],[205,659],[116,628],[63,610],[5,590],[-86,559],[-129,544],[-154,535],[-191,522],[-211,516]],"rise_m":98,"minutes":4.2,"estimated":true},
+{"id":"235726126","name":"Lord's Prayer T-Bar","archetype":"surface","seats":2,"path":[[315,733],[-57,789]],"rise_m":71,"minutes":2.8,"estimated":true,"surface":"t-bar"},
+{"id":"235726133","name":"Star Carpet","archetype":"carpet","seats":1,"path":[[510,639],[533,562]],"rise_m":9,"minutes":1.9,"estimated":true}
+]
+}

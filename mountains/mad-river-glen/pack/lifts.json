@@ -1,0 +1,11 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"19718178","name":"Practice Slope Double","archetype":"double","seats":2,"path":[[736,-408],[705,-450],[666,-505],[619,-569],[566,-641],[516,-711],[505,-727]],"detachable":false,"rise_m":87,"minutes":2.7,"estimated":false},
+{"id":"19718489","name":"Sunnyside Double","archetype":"double","seats":2,"path":[[607,-369],[599,-368],[558,-364],[451,-357],[353,-350],[316,-347],[229,-341],[113,-332],[11,-325],[-39,-321],[-108,-315],[-168,-313],[-248,-307],[-362,-298],[-490,-288],[-570,-283],[-605,-281],[-621,-280]],"detachable":false,"rise_m":426,"minutes":9.5,"estimated":true,"midUnload":9,"skipTowers":[1,5]},
+{"id":"19720440","name":"Birdland Double","archetype":"double","seats":2,"path":[[178,-378],[113,-415],[61,-444],[-21,-491],[-90,-530],[-194,-589],[-254,-623],[-330,-666],[-423,-718]],"detachable":false,"rise_m":151,"minutes":4.8,"estimated":false},
+{"id":"19721665","name":"Single Chair","archetype":"single","seats":1,"path":[[717,-364],[711,-358],[706,-351],[697,-340],[644,-279],[587,-212],[519,-134],[435,-36],[380,28],[323,94],[244,186],[195,244],[125,324],[45,417],[22,445],[15,452],[6,463],[-53,532],[-103,589],[-163,660],[-212,717],[-275,789],[-297,814],[-311,830],[-314,834],[-326,847]],"detachable":false,"rise_m":602,"minutes":8.7,"estimated":false,"midUnload":15,"skipTowers":[1,24],"queue":"left"},
+{"id":"236348296","name":"Callie's Corner Handle Tow","archetype":"surface","seats":1,"path":[[729,-344],[706,-300]],"rise_m":8,"minutes":0.6,"estimated":true,"surface":"rope"}
+]
+}
