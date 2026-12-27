@@ -334,7 +334,8 @@ test("a turn that skims a hillside keeps every tree", async (t) => {
   const seen = await ui.page.evaluate(() =>
     [...window.blocks.values()].map((counts) => [...counts]),
   );
-  assert.ok(seen.length > 100, "most of the forest came into view");
+  // Small or bare hills have fewer blocks of forest than Ascutney.
+  assert.ok(seen.length > 20, seen.length + " blocks of forest came into view");
   assert.deepEqual(
     seen.filter((counts) => counts.length > 1),
     [],
