@@ -1,0 +1,19 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"lodges": [
+{"id":"lodge-way-759624371","name":"Lyndon Outing Club Lodge","point":[-295,-141],"description":"At the foot of the rope tow on Lily Pond Road.","dining":"Check the club’s snow report for volunteer-run sessions.","services":"1580 Lily Pond Road, Lyndonville, VT","url":"https://www.skilyndon.com/"}
+],
+"places": [
+{"id":"station-759623467","name":"T-Bar summit","kind":"station","point":[204,9]}
+],
+"buildings": [
+{"name":"Lyndon Outing Club Lodge","path":[[-300,-148],[-294,-148],[-294,-150],[-285,-150],[-285,-126],[-292,-126],[-293,-138],[-302,-137],[-303,-145],[-300,-145],[-300,-148]]},
+{"path":[[-298,-204],[-296,-213],[-316,-218],[-319,-210],[-298,-204]]},
+{"path":[[-261,144],[-269,141],[-271,147],[-272,146],[-277,159],[-267,162],[-261,144]]},
+{"path":[[-320,151],[-312,151],[-312,130],[-320,130],[-320,151]]},
+{"path":[[-240,244],[-238,263],[-229,262],[-232,243],[-240,244]]},
+{"path":[[-252,-50],[-252,-53],[-248,-53],[-248,-55],[-240,-54],[-241,-48],[-252,-50]]},
+{"path":[[-248,-34],[-247,-44],[-236,-42],[-237,-33],[-248,-34]]}
+]
+}

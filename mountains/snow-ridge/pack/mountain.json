@@ -1,0 +1,264 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "snow-ridge",
+  "slug": "snow-ridge",
+  "name": "Snow Ridge",
+  "region": "Ice Coast",
+  "state": "New York",
+  "country": "US",
+  "website": "https://snowridge.com",
+  "center": [
+    43.6398,
+    -75.42063
+  ],
+  "bounds": [
+    -75.49498865658694,
+    43.58579702983664,
+    -75.34627134341306,
+    43.69380297016336
+  ],
+  "timezone": "America/New_York",
+  "projection": {
+    "origin": [
+      43.6398,
+      -75.42063
+    ],
+    "metersPerDegree": [
+      111105,
+      80690
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 539,
+    "base_m": 397
+  },
+  "stats": {
+    "lifts": 5,
+    "trails": 26,
+    "vertical_m": 142,
+    "trailLength_km": 12.2,
+    "easy": 3,
+    "intermediate": 11,
+    "advanced": 16,
+    "expert": 3,
+    "glades": 7,
+    "areas": 7,
+    "lit": 0,
+    "longestRun_m": 817
+  },
+  "nightSkiing": {
+    "available": null,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Lodge",
+      "point": [
+        13,
+        -3
+      ]
+    },
+    {
+      "name": "Summit",
+      "point": [
+        -656,
+        -100
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Snow Ridge",
+      "target": [
+        -310,
+        0
+      ],
+      "elevation_m": 460.9677419354839,
+      "eye": [
+        1420,
+        935,
+        -155
+      ],
+      "width_m": 2134,
+      "narrow": {
+        "target": [
+          -320,
+          -95
+        ],
+        "elevation_m": 455.80645161290323,
+        "eye": [
+          2720,
+          1850,
+          -170
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Bunny Bowl",
+      "target": [
+        -80,
+        40
+      ],
+      "elevation_m": 419.6774193548387,
+      "eye": [
+        520,
+        390,
+        10
+      ],
+      "width_m": 813,
+      "icon": "camera"
+    },
+    {
+      "name": "Snow Pocket",
+      "target": [
+        -325,
+        430
+      ],
+      "elevation_m": 459.6774193548387,
+      "eye": [
+        930,
+        635,
+        240
+      ],
+      "width_m": 1439,
+      "icon": "camera"
+    },
+    {
+      "name": "Little Mountain",
+      "target": [
+        -245,
+        -490
+      ],
+      "elevation_m": 446.7741935483871,
+      "eye": [
+        795,
+        570,
+        -145
+      ],
+      "width_m": 1236,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        -300,
+        0
+      ],
+      "elevation_m": 462.9032258064516,
+      "eye": [
+        0,
+        2590,
+        1
+      ],
+      "width_m": 3238,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        43.6407,
+        -75.42876
+      ],
+      "elevation_m": 538
+    },
+    "base": {
+      "coordinates": [
+        43.6407,
+        -75.42146
+      ],
+      "elevation_m": 404
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/BUF/146,97/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KART/observations?limit=500",
+      "label": "NWS Buffalo and KART"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo · NWS Buffalo and KART",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T13:53:32.573Z",
+    "by": "convert/convert.mjs",
+    "osm": "2026-12-27T13:42:45Z",
+    "elevation": [
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_FEMA_R2_B1_2016/TIFF/USGS_one_meter_x46y483_NY_FEMA_R2_B1_2016.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_FEMA_R2_B1_2016/TIFF/USGS_one_meter_x45y484_NY_FEMA_R2_B1_2016.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_FEMA_R2_B1_2016/TIFF/USGS_one_meter_x45y483_NY_FEMA_R2_B1_2016.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_FEMA_R2_B1_2016/TIFF/USGS_one_meter_x46y484_NY_FEMA_R2_B1_2016.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_FEMAR2_Central_2018_D19/TIFF/USGS_1M_18_x47y484_NY_FEMAR2_Central_2018_D19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_FEMAR2_Central_2018_D19/TIFF/USGS_1M_18_x47y483_NY_FEMAR2_Central_2018_D19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_FEMAR2_Central_2018_D19/TIFF/USGS_1M_18_x46y483_NY_FEMAR2_Central_2018_D19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_FEMAR2_Central_2018_D19/TIFF/USGS_1M_18_x45y483_NY_FEMAR2_Central_2018_D19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_FEMAR2_Central_2018_D19/TIFF/USGS_1M_18_x45y484_NY_FEMAR2_Central_2018_D19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_Hudson_D22/TIFF/USGS_1M_18_x47y483_NY_Hudson_D22.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_Hudson_D22/TIFF/USGS_1M_18_x45y484_NY_Hudson_D22.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_Hudson_D22/TIFF/USGS_1M_18_x46y483_NY_Hudson_D22.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_Hudson_D22/TIFF/USGS_1M_18_x46y484_NY_Hudson_D22.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_Hudson_D22/TIFF/USGS_1M_18_x47y484_NY_Hudson_D22.tif"
+    ],
+    "warnings": [
+      "Operations and waits are illustrative. Check posted access and closures. Terrain alerts lack field verification."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

@@ -1,0 +1,9 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"242111773","name":"Chair #2","path":[[259,322],[243,316],[179,295],[177,294],[147,282],[84,258],[43,243],[25,236],[-24,218],[-42,211],[-60,205]],"archetype":"double","seats":2,"detachable":false,"rise_m":64,"minutes":2.5,"estimated":true,"terminal":"plain"},
+{"id":"242111774","name":"Chair #1","path":[[273,416],[254,435],[202,487],[154,533],[120,568],[92,597],[68,621]],"archetype":"double","seats":2,"detachable":false,"rise_m":69,"minutes":2.2,"estimated":true,"terminal":"plain"},
+{"id":"1357952403","name":"Chair 3","path":[[269,596],[261,597],[236,601],[182,610],[141,616],[111,621],[86,625],[74,627],[73,627],[61,629]],"archetype":"double","seats":2,"detachable":false,"rise_m":71,"minutes":1.6,"estimated":true,"terminal":"plain"}
+]
+}

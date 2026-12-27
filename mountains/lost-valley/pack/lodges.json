@@ -1,0 +1,13 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"lodges": [
+{"id":"lodge-way-822070840","name":"Base Lodge","point":[272,460],"description":"Near the bottom of Chair 1.","dining":"Lost Valley Brewing Co. and the Brewpub are in the lodge.","services":"200 Lost Valley Road, Auburn, ME","url":"https://www.lostvalleyski.com/"}
+],
+"places": [
+{"id":"station-1357952403","name":"Chair 3 top","kind":"station","point":[61,629]}
+],
+"buildings": [
+{"name":"Base Lodge","path":[[265,428],[265,432],[262,432],[261,451],[260,462],[258,462],[258,465],[260,465],[262,491],[281,489],[281,486],[282,486],[281,479],[287,479],[284,458],[281,458],[281,445],[276,445],[277,429],[265,428]]}
+]
+}

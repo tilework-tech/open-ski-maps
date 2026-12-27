@@ -1,0 +1,10 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"88981352","name":"Iroquois Quad Chair","path":[[194,8],[169,-9],[127,-35],[74,-68],[20,-102],[-50,-146],[-85,-168],[-99,-177],[-140,-204]],"archetype":"quad","seats":4,"detachable":false,"rise_m":98,"minutes":3,"estimated":true,"terminal":"plain"},
+{"id":"88981354","name":"Bigwin Quad Chair","path":[[238,-4],[238,-8],[237,-44],[236,-77],[234,-150],[232,-220],[230,-281],[228,-346],[227,-383]],"archetype":"quad","seats":4,"detachable":false,"rise_m":62,"minutes":2.8,"estimated":true,"terminal":"plain"},
+{"id":"257957174","name":"Algonquin Quad Chair","path":[[198,88],[172,113],[124,157],[76,201],[21,251],[-34,306],[-56,327],[-75,348]],"archetype":"quad","seats":4,"detachable":false,"rise_m":84,"minutes":2.9,"estimated":true,"terminal":"plain"},
+{"id":"257957175","name":"Handle Tow","path":[[228,108],[230,254]],"archetype":"surface","surface":"rope","seats":1,"detachable":false,"rise_m":15,"minutes":1.1,"estimated":true,"terminal":"plain"}
+]
+}

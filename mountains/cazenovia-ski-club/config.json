@@ -1,0 +1,306 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "cazenovia-ski-club",
+  "name": "Cazenovia Ski Club",
+  "slug": "cazenovia-ski-club",
+  "region": "Ice Coast",
+  "state": "New York",
+  "country": "US",
+  "website": "https://skicaz.com/",
+  "center": [
+    42.97715,
+    -75.8527
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -75.85932,
+    42.9752,
+    -75.85219,
+    42.97952
+  ],
+  "elevation": {
+    "summit_m": 436,
+    "base_m": 290
+  },
+  "lifts": {
+    "256497224": {
+      "name": "Bunny Hill Rope Tow",
+      "archetype": "surface",
+      "surface": "rope",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "256497225": {
+      "name": "Hall T-Bar",
+      "archetype": "surface",
+      "surface": "t-bar",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "1333658240": {
+      "name": "Main Rope Tow",
+      "archetype": "surface",
+      "surface": "rope",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "routes": {
+    "238675770": {
+      "name": "North Country Trail Connector",
+      "kind": "tour"
+    },
+    "240589744": {
+      "name": "CPF Gorge Trail",
+      "kind": "tour"
+    },
+    "240589745": {
+      "name": "CPF Gorge Trail",
+      "kind": "tour"
+    },
+    "240736436": {
+      "name": "Lower Loop",
+      "kind": "tour"
+    },
+    "240736439": {
+      "name": "Lorenzo's Ski Loops",
+      "kind": "tour"
+    },
+    "390169638": {
+      "name": "CPF Gorge Trail",
+      "kind": "tour"
+    },
+    "390169639": {
+      "name": "CPF Gorge Trail",
+      "kind": "tour"
+    },
+    "1189453185": {
+      "name": "Lorenzo's Ski Loops",
+      "kind": "tour"
+    },
+    "1189453187": {
+      "name": "Lorenzo's Ski Loops",
+      "kind": "tour"
+    },
+    "1189453188": {
+      "name": "Lorenzo's Ski Loops",
+      "kind": "tour"
+    },
+    "1189453189": {
+      "name": "Lorenzo's Ski Loops",
+      "kind": "tour"
+    },
+    "1189453190": {
+      "name": "Lorenzo's Ski Loops",
+      "kind": "tour"
+    },
+    "1189453191": {
+      "name": "Lorenzo's Ski Loops",
+      "kind": "tour"
+    },
+    "1189453197": {
+      "name": "Lorenzo's Ski Loops",
+      "kind": "tour"
+    },
+    "1189453210": {
+      "name": "CPF Gorge Trail",
+      "kind": "tour"
+    },
+    "1189453211": {
+      "name": "CPF Gorge Trail",
+      "kind": "tour"
+    },
+    "1191241905": {
+      "name": "Lorenzo's Ski Loops",
+      "kind": "tour"
+    },
+    "1191241906": {
+      "name": "Lorenzo's Ski Loops",
+      "kind": "tour"
+    },
+    "1194535313": {
+      "name": "CPF Gorge Trail",
+      "kind": "tour"
+    },
+    "1194535314": {
+      "name": "CPF Gorge Trail",
+      "kind": "tour"
+    }
+  },
+  "backcountry": {
+    "238675770": {
+      "accessLabel": "Nordic multi-use trail · Check access and grooming with the local network"
+    },
+    "240589744": {
+      "accessLabel": "Nordic multi-use trail · Check access and grooming with the local network"
+    },
+    "240736436": {
+      "accessLabel": "Nordic multi-use trail · Check access and grooming with the local network"
+    },
+    "240736439": {
+      "accessLabel": "Nordic multi-use trail · Check access and grooming with the local network"
+    },
+    "1189453185": {
+      "accessLabel": "Nordic multi-use trail · Check access and grooming with the local network"
+    },
+    "1189453187": {
+      "accessLabel": "Nordic multi-use trail · Check access and grooming with the local network"
+    },
+    "1189453188": {
+      "accessLabel": "Nordic multi-use trail · Check access and grooming with the local network"
+    },
+    "1189453191": {
+      "accessLabel": "Nordic multi-use trail · Check access and grooming with the local network"
+    },
+    "1189453197": {
+      "accessLabel": "Nordic multi-use trail · Check access and grooming with the local network"
+    }
+  },
+  "lodges": {
+    "A-frame Lodge": {
+      "name": "A-frame Lodge",
+      "description": "Beside the tow lines at the base.",
+      "dining": "Bring drinking water and food. No concessions or rental equipment.",
+      "services": "5251 Rathbun Road, Cazenovia, NY",
+      "url": "https://skicaz.com/"
+    }
+  },
+  "places": {
+    "T-Bar summit": {
+      "kind": "station",
+      "coordinates": [
+        42.976817,
+        -75.85879
+      ]
+    }
+  },
+  "roads": [
+    "Forman Street",
+    "Cazenovia Road",
+    "Gorge Road",
+    "Albany Street",
+    "Rathbun Road",
+    "Syracuse Road",
+    "Falls Boulevard",
+    "Ledyard Avenue",
+    "Farnham Street",
+    "Sweetland Street",
+    "Nelson Street",
+    "Rippleton Road"
+  ],
+  "areas": [
+    {
+      "name": "Base lodge",
+      "coordinates": [
+        42.977366,
+        -75.852823
+      ]
+    },
+    {
+      "name": "Summit",
+      "coordinates": [
+        42.976817,
+        -75.85879
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Cazenovia Ski Club",
+      "target": [
+        -202,
+        -15
+      ],
+      "elevation_m": 337.0967741935484,
+      "eye": [
+        895,
+        515,
+        275
+      ],
+      "width_m": 1336,
+      "narrow": {
+        "target": [
+          -220,
+          -4
+        ],
+        "elevation_m": 366.77419354838713,
+        "eye": [
+          1045,
+          495,
+          40
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "T-Bar",
+      "target": [
+        -395,
+        27
+      ],
+      "elevation_m": 403.5483870967742,
+      "eye": [
+        412,
+        220,
+        100
+      ],
+      "width_m": 597,
+      "icon": "camera"
+    },
+    {
+      "name": "Bunny Hill",
+      "target": [
+        -89,
+        -50
+      ],
+      "elevation_m": 301.61290322580646,
+      "eye": [
+        320,
+        195,
+        78
+      ],
+      "width_m": 478,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        -225,
+        0
+      ],
+      "elevation_m": 349.35483870967744,
+      "eye": [
+        0,
+        970,
+        1
+      ],
+      "width_m": 1213,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        42.976817,
+        -75.85879
+      ],
+      "elevation_m": 436
+    },
+    "base": {
+      "coordinates": [
+        42.976916,
+        -75.852811
+      ],
+      "elevation_m": 291
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/BGM/62,97/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KSYR/observations?limit=500",
+      "label": "NWS Binghamton and KSYR"
+    }
+  }
+}

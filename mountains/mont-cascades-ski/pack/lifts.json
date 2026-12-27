@@ -1,0 +1,12 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"258780893","name":"Triple","path":[[590,214],[552,209],[490,201],[420,192],[347,182],[275,173],[197,162],[122,152],[89,148],[48,143]],"archetype":"triple","seats":3,"detachable":false,"rise_m":137,"minutes":4.1,"estimated":true,"terminal":"plain"},
+{"id":"258780894","name":"East Quad","path":[[-240,-465],[-228,-436],[-208,-384],[-184,-329],[-153,-261],[-125,-192],[-96,-125],[-84,-95],[-47,-10],[-21,56],[0,106],[18,148],[27,168]],"archetype":"quad","seats":4,"detachable":false,"rise_m":118,"minutes":5.1,"estimated":true,"terminal":"plain"},
+{"id":"258780895","name":"Promenade","path":[[-310,-497],[-312,-464],[-318,-331],[-322,-257],[-325,-193],[-329,-109],[-334,-12],[-338,75],[-341,128],[-344,194],[-346,245]],"archetype":"quad","seats":4,"detachable":false,"rise_m":128,"minutes":5.5,"estimated":true,"terminal":"plain"},
+{"id":"258780896","name":"Panda","path":[[-382,-459],[-418,-391]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":11,"minutes":1.9,"estimated":true,"terminal":"plain"},
+{"id":"330106281","name":"Mini","path":[[-360,-483],[-367,-452],[-372,-405],[-376,-376],[-379,-341]],"archetype":"double","seats":2,"detachable":false,"rise_m":27,"minutes":1.1,"estimated":true,"terminal":"plain"},
+{"id":"1131696347","name":"Viking","path":[[-445,-472],[-477,-332]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":18,"minutes":3.5,"estimated":true,"terminal":"plain"}
+]
+}

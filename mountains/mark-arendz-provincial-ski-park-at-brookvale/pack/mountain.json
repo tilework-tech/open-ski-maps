@@ -1,0 +1,250 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "mark-arendz-provincial-ski-park-at-brookvale",
+  "slug": "mark-arendz-provincial-ski-park-at-brookvale",
+  "name": "Mark Arendz Provincial Ski Park at Brookvale",
+  "region": "Ice Coast",
+  "state": "Prince Edward Island",
+  "country": "CA",
+  "website": "https://www.tourismpei.com/brookvale-activity-park",
+  "center": [
+    46.28045,
+    -63.40947
+  ],
+  "bounds": [
+    -63.487320293884856,
+    46.226472292793076,
+    -63.33161970611514,
+    46.33442770720693
+  ],
+  "timezone": "America/Halifax",
+  "projection": {
+    "origin": [
+      46.28045,
+      -63.40947
+    ],
+    "metersPerDegree": [
+      111157,
+      77071
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 109,
+    "base_m": 41
+  },
+  "stats": {
+    "lifts": 2,
+    "trails": 17,
+    "vertical_m": 68,
+    "trailLength_km": 4.8,
+    "easy": 9,
+    "intermediate": 2,
+    "advanced": 5,
+    "expert": 0,
+    "glades": 0,
+    "areas": 0,
+    "lit": 0,
+    "longestRun_m": 732
+  },
+  "nightSkiing": {
+    "available": null,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Alpine",
+      "point": [
+        -74,
+        -237
+      ]
+    },
+    {
+      "name": "Nordic",
+      "point": [
+        -1108,
+        839
+      ]
+    },
+    {
+      "name": "Top",
+      "point": [
+        104,
+        174
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        5,
+        -7
+      ],
+      "elevation_m": 58.38709677419354,
+      "eye": [
+        -321,
+        536,
+        -762
+      ],
+      "icon": "peak",
+      "width_m": 1232,
+      "narrow": {
+        "target": [
+          -11,
+          19
+        ],
+        "elevation_m": 75.80645161290329,
+        "eye": [
+          -470,
+          782,
+          -1113
+        ]
+      }
+    },
+    {
+      "name": "Lodge",
+      "target": [
+        -71,
+        -233
+      ],
+      "elevation_m": 41.61290322580646,
+      "eye": [
+        200,
+        208,
+        -295
+      ],
+      "icon": "camera",
+      "width_m": 516
+    },
+    {
+      "name": "Pitch",
+      "target": [
+        5,
+        -7
+      ],
+      "elevation_m": 58.38709677419354,
+      "eye": [
+        -270,
+        900,
+        -640
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 1421
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        5,
+        -7
+      ],
+      "elevation_m": 58.38709677419354,
+      "eye": [
+        0,
+        5700,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 7125
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        46.278885,
+        -63.408121
+      ],
+      "elevation_m": 109
+    },
+    "base": {
+      "coordinates": [
+        46.282015,
+        -63.410521
+      ],
+      "elevation_m": 42
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Forest gaps filled from ESA WorldCover 2021 v200",
+      "url": "https://esa-worldcover.org/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Lidar from NRCan HRDEM. Contains information licensed under the Open Government Licence – Canada",
+      "url": "https://open.canada.ca/data/dataset/957782bf-847c-4644-a757-e383c0057995",
+      "license": "OGL-Canada-2.0"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS",
+      "url": "https://registry.opendata.aws/terrain-tiles/"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T15:15:00.000Z",
+    "by": "convert/convert.mjs",
+    "osm": "2026-12-27T15:10:00Z",
+    "elevation": [
+      "https://canelevation-dem.s3.ca-central-1.amazonaws.com/hrdem-lidar/PEI-Prince_Edward_Island_2020-1m-dtm.tif"
+    ],
+    "warnings": [
+      "Streams may be incomplete. Terrain analysis is unverified."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

@@ -1,0 +1,12 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"256608942","name":"You Can Do It","path":[[-263,-37],[-276,-79]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":3,"minutes":1,"estimated":true,"terminal":"plain"},
+{"id":"256609665","name":"Double Chair","path":[[-314,-20],[-263,-22],[-202,-23],[-137,-25],[-87,-27],[-51,-28],[-2,-29],[68,-31],[130,-33],[187,-34],[252,-36],[271,-37],[347,-39],[433,-42]],"archetype":"double","seats":2,"detachable":false,"rise_m":120,"minutes":5.5,"estimated":true,"terminal":"plain"},
+{"id":"256609666","name":"Thunder Bolt","path":[[-315,-12],[-293,-13]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":1,"minutes":0.5,"estimated":true,"terminal":"plain"},
+{"id":"256609667","name":"Movin' Up","path":[[-276,12],[-246,1]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":4,"minutes":0.8,"estimated":true,"terminal":"plain"},
+{"id":"256609668","name":"Triple Chair","path":[[-322,48],[-275,54],[-214,60],[-164,66],[-134,68],[-68,75],[-39,79],[7,83],[26,86]],"archetype":"triple","seats":3,"detachable":false,"rise_m":90,"minutes":2.6,"estimated":true,"terminal":"plain"},
+{"id":"256609670","name":"Little Thunder Double","path":[[-319,166],[-308,165],[-278,162],[-223,157],[-185,153]],"archetype":"double","seats":2,"detachable":false,"rise_m":20,"minutes":1,"estimated":true,"terminal":"plain"}
+]
+}

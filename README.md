@@ -2,7 +2,7 @@
 
 Open-source 3D maps of ski trails, glades, lifts and backcountry terrain, built by the people who ski them.
 
-[openskimaps.com](https://openskimaps.com) · 149 mountains in 3D from Tennessee to Newfoundland
+[openskimaps.com](https://openskimaps.com) · 209 mountains in 3D from Tennessee to Newfoundland
 
 ![Sunset behind the Killington range](web/public/og.jpg)
 

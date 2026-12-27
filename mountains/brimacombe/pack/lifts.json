@@ -1,0 +1,13 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"206984084","name":"Main Street Quad Chair","path":[[324,-235],[301,-187],[278,-139],[264,-109],[246,-71],[211,0],[165,97],[145,137]],"archetype":"quad","seats":4,"detachable":false,"rise_m":76,"minutes":3.1,"estimated":true,"terminal":"plain"},
+{"id":"206985850","name":"Boulevard Quad Chair","path":[[364,-280],[346,-238],[323,-182],[296,-117],[270,-55],[243,11],[204,102],[188,141]],"archetype":"quad","seats":4,"detachable":false,"rise_m":76,"minutes":3.4,"estimated":true,"terminal":"plain"},
+{"id":"257949360","name":"Magic Carpet","path":[[253,-236],[222,-156]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":10,"minutes":2,"estimated":true,"terminal":"plain"},
+{"id":"257949875","name":"Bowl Quad Chair","path":[[61,-263],[65,-221],[69,-179],[75,-117],[83,-35],[85,-8],[90,40],[96,105],[99,141]],"archetype":"quad","seats":4,"detachable":false,"rise_m":88,"minutes":3,"estimated":true,"terminal":"plain"},
+{"id":"257949878","name":"T-Bar #5","path":[[-151,-291],[-97,-76]],"archetype":"surface","surface":"t-bar","seats":2,"detachable":false,"rise_m":29,"minutes":1.6,"estimated":true,"terminal":"plain"},
+{"id":"257949879","name":"West Quad Chair","path":[[-282,-200],[-262,-158],[-230,-93],[-200,-31],[-176,19],[-138,96],[-104,165],[-86,202],[-79,217]],"archetype":"quad","seats":4,"detachable":false,"rise_m":87,"minutes":3.4,"estimated":true,"terminal":"plain"},
+{"id":"257949881","name":"T-Bar #8","path":[[-479,17],[-153,338]],"archetype":"surface","surface":"t-bar","seats":2,"detachable":false,"rise_m":74,"minutes":3.4,"estimated":true,"terminal":"plain"}
+]
+}

@@ -1,0 +1,248 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "granite-gorge",
+  "slug": "granite-gorge",
+  "name": "Granite Gorge Mountain Park",
+  "region": "Ice Coast",
+  "state": "New Hampshire",
+  "country": "US",
+  "website": "https://granitegorge.com/",
+  "center": [
+    42.96877,
+    -72.21268
+  ],
+  "bounds": [
+    -72.28622563506657,
+    42.91476071040219,
+    -72.13913436493344,
+    43.02277928959781
+  ],
+  "timezone": "America/New_York",
+  "projection": {
+    "origin": [
+      42.96877,
+      -72.21268
+    ],
+    "metersPerDegree": [
+      111092,
+      81582
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 401,
+    "base_m": 246
+  },
+  "stats": {
+    "lifts": 4,
+    "trails": 16,
+    "vertical_m": 155,
+    "trailLength_km": 5,
+    "easy": 6,
+    "intermediate": 5,
+    "advanced": 3,
+    "expert": 2,
+    "glades": 2,
+    "areas": 0,
+    "lit": 0,
+    "longestRun_m": 700
+  },
+  "nightSkiing": {
+    "available": null,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Base lodge",
+      "point": [
+        67,
+        -251
+      ]
+    },
+    {
+      "name": "Pinnacle",
+      "point": [
+        -24,
+        192
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Granite Gorge",
+      "target": [
+        4,
+        -32
+      ],
+      "elevation_m": 304.8387096774194,
+      "eye": [
+        -225,
+        528,
+        -923
+      ],
+      "width_m": 1359,
+      "narrow": {
+        "target": [
+          32,
+          -25
+        ],
+        "elevation_m": 319.03225806451616,
+        "eye": [
+          295,
+          703,
+          -1422
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Pinnacle",
+      "target": [
+        -61,
+        76
+      ],
+      "elevation_m": 359.03225806451616,
+      "eye": [
+        -170,
+        370,
+        -415
+      ],
+      "width_m": 727,
+      "icon": "camera"
+    },
+    {
+      "name": "Park Avenue",
+      "target": [
+        165,
+        -152
+      ],
+      "elevation_m": 282.258064516129,
+      "eye": [
+        236,
+        220,
+        -260
+      ],
+      "width_m": 518,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        0,
+        -20
+      ],
+      "elevation_m": 314.51612903225805,
+      "eye": [
+        0,
+        1280,
+        1
+      ],
+      "width_m": 1600,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        42.967042,
+        -72.212974
+      ],
+      "elevation_m": 400
+    },
+    "base": {
+      "coordinates": [
+        42.970624,
+        -72.212153
+      ],
+      "elevation_m": 250
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/GYX/13,15/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KEEN/observations?limit=500",
+      "label": "NWS Gray and KEEN"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Forest gaps filled from ESA WorldCover 2021 v200",
+      "url": "https://esa-worldcover.org/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo · NWS Gray and KEEN",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T13:47:28.383Z",
+    "by": "convert/convert.mjs",
+    "osm": "2026-12-27T13:37:36Z",
+    "elevation": [
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_CT_RiverNorthL6_P1_2015/TIFF/USGS_one_meter_x73y477_NH_CT_RiverNorthL6_P1_2015.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_CT_RiverNorthL6_P1_2015/TIFF/USGS_one_meter_x72y476_NH_CT_RiverNorthL6_P1_2015.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_CT_RiverNorthL6_P1_2015/TIFF/USGS_one_meter_x73y476_NH_CT_RiverNorthL6_P1_2015.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_CT_RiverNorthL6_P1_2015/TIFF/USGS_one_meter_x72y477_NH_CT_RiverNorthL6_P1_2015.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_CT_RiverNorthL6_2015/TIFF/USGS_one_meter_x73y477_NH_CT_RiverNorthL6_2015.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_CT_RiverNorthL6_2015/TIFF/USGS_one_meter_x72y476_NH_CT_RiverNorthL6_2015.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_CT_RiverNorthL6_2015/TIFF/USGS_one_meter_x72y477_NH_CT_RiverNorthL6_2015.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_CT_RiverNorthL6_2015/TIFF/USGS_one_meter_x73y476_NH_CT_RiverNorthL6_2015.tif"
+    ],
+    "warnings": [
+      "Operations and waits are illustrative. Check posted access and closures. Terrain alerts lack field verification."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

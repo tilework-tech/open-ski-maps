@@ -1,0 +1,24 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"lodges": [
+{"id":"lodge-way-230146741","name":"North Lodge","point":[-339,-478],"description":"Main base near Promenade and the learning area.","dining":"Tickets, rentals and snow school. Check the daily report for services.","services":"448 chemin du Mont-des-Cascades, Cantley","url":"https://montcascades.ca/"},
+{"id":"lodge-way-1211140100","name":"World Cup Lodge","point":[586,251],"description":"At the foot of the Triple on the World Cup side.","dining":"Normally open on weekends. Confirm hours with the resort.","services":"World Cup sector, Cantley","url":"https://montcascades.ca/"}
+],
+"places": [
+{"id":"station-258780894","name":"East Quad summit","kind":"station","point":[27,168]}
+],
+"buildings": [
+{"name":"North Lodge","path":[[-358,-489],[-333,-499],[-321,-468],[-346,-457],[-358,-489]]},
+{"path":[[0,-537],[9,-535],[10,-540],[25,-536],[24,-533],[30,-532],[28,-520],[20,-521],[10,-519],[4,-525],[-2,-526],[0,-537]]},
+{"path":[[61,-541],[72,-537],[77,-549],[85,-546],[82,-536],[88,-534],[83,-518],[56,-527],[61,-541]]},
+{"path":[[283,-470],[293,-454],[281,-447],[272,-463],[283,-470]]},
+{"path":[[333,-346],[344,-334],[331,-322],[319,-334],[333,-346]]},
+{"path":[[287,-299],[307,-307],[313,-293],[293,-284],[287,-299]]},
+{"path":[[153,-344],[160,-336],[150,-327],[143,-335],[153,-344]]},
+{"path":[[324,-410],[336,-420],[343,-411],[331,-401],[324,-410]]},
+{"path":[[345,-420],[354,-423],[357,-416],[345,-412],[344,-415],[346,-416],[345,-420]]},
+{"path":[[299,-454],[307,-457],[310,-450],[302,-447],[299,-454]]},
+{"name":"World Cup Lodge","path":[[582,239],[596,243],[590,264],[575,259],[582,239]]}
+]
+}

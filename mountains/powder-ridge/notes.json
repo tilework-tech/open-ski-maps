@@ -1,0 +1,32 @@
+[
+  {
+    "id": "powder-ridge-1",
+    "targetType": "lodge",
+    "targetId": "475394942",
+    "title": "Finding your building",
+    "body": "Look for Building B for Fire at the Ridge and ski patrol. Rentals and tubing check-in are in Building A.",
+    "category": "tip",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T13:54:30Z"
+  },
+  {
+    "id": "powder-ridge-2",
+    "targetType": "lodge",
+    "targetId": "475394942",
+    "title": "Uphill access",
+    "body": "The resort allows uphill travel on three designated trails to skier’s left of the Middlefield lift. Bring a lift pass and a helmet. Confirm the posted route before climbing.",
+    "category": "access",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T13:54:30Z"
+  },
+  {
+    "id": "powder-ridge-3",
+    "targetType": "lodge",
+    "targetId": "475394942",
+    "title": "Evening and lift service",
+    "body": "Powder Ridge offers night skiing. No individual ski ways have lighting tags here, so the map keeps them moonlit. Check the daily report about 747 and Riglet before relying on either lift.",
+    "category": "tip",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T13:54:30Z"
+  }
+]

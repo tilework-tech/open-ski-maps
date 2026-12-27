@@ -1,0 +1,10 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"255833618","name":"Bunny Tow","path":[[289,-72],[266,33]],"archetype":"surface","surface":"rope","seats":1,"detachable":false,"rise_m":10,"minutes":0.8,"estimated":true,"terminal":"plain"},
+{"id":"255833619","name":"Double Chair","path":[[253,-79],[226,-38],[179,33],[123,117],[72,195],[47,232]],"archetype":"double","seats":2,"detachable":false,"rise_m":94,"minutes":2.8,"estimated":true,"terminal":"plain"},
+{"id":"255833620","name":"T-Bar","path":[[216,-78],[-14,211]],"archetype":"surface","surface":"t-bar","seats":2,"detachable":false,"rise_m":93,"minutes":2.8,"estimated":true,"terminal":"plain"},
+{"id":"255833621","name":"Pony Tow","path":[[208,-82],[134,13]],"archetype":"surface","surface":"rope","seats":1,"detachable":false,"rise_m":17,"minutes":0.9,"estimated":true,"terminal":"plain"}
+]
+}

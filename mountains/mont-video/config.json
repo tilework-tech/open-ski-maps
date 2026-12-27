@@ -1,0 +1,251 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "mont-video",
+  "name": "Mont Vidéo",
+  "slug": "mont-video",
+  "region": "Ice Coast",
+  "state": "Québec",
+  "country": "CA",
+  "website": "https://montvideo.ca/",
+  "center": [
+    48.41684,
+    -77.7799
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -77.7846,
+    48.41431,
+    -77.77641,
+    48.41939
+  ],
+  "elevation": {
+    "summit_m": 471,
+    "base_m": 372
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "lifts": {
+    "354944018": null,
+    "354944019": {
+      "name": "Tapis magique C",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "354944020": {
+      "name": "Téléski A",
+      "archetype": "surface",
+      "surface": "t-bar",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "354944021": {
+      "name": "Télésiège quadruple B",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "trails": {
+    "354944022": {
+      "difficulty": null
+    },
+    "354944026": {
+      "glade": true
+    },
+    "354944028": {
+      "glade": true
+    },
+    "354944030": {
+      "glade": true
+    },
+    "354944031": {
+      "glade": true
+    },
+    "354944037": {
+      "glade": true
+    },
+    "354944040": {
+      "glade": true
+    },
+    "354944041": {
+      "glade": true
+    }
+  },
+  "routes": {
+    "1578883638": {
+      "name": "West side · St. Marc",
+      "kind": "tour"
+    },
+    "1578883639": {
+      "name": "West side · Vidéo",
+      "kind": "tour"
+    },
+    "1578883640": {
+      "name": "West side · OSM 1578883640",
+      "kind": "tour"
+    },
+    "1578883641": {
+      "name": "West side · OSM 1578883641",
+      "kind": "tour"
+    },
+    "1578883642": {
+      "name": "West side · OSM 1578883642",
+      "kind": "tour"
+    }
+  },
+  "backcountry": {
+    "1578883638": {
+      "accessLabel": "Abandoned sector · Access unverified · Check at chalet"
+    },
+    "1578883639": {
+      "accessLabel": "Abandoned sector · Access unverified · Check at chalet"
+    },
+    "1578883640": {
+      "accessLabel": "Abandoned sector · Access unverified · Check at chalet"
+    },
+    "1578883641": {
+      "accessLabel": "Abandoned sector · Access unverified · Check at chalet"
+    },
+    "1578883642": {
+      "accessLabel": "Abandoned sector · Access unverified · Check at chalet"
+    }
+  },
+  "lodges": {
+    "940557452": {
+      "name": "Chalet du Mont Vidéo",
+      "description": "East of the quad loading area.",
+      "dining": "Resto-bar La Veillée and visitor services.",
+      "services": "43 chemin du Mont-Vidéo · Barraute",
+      "url": "https://montvideo.ca/"
+    }
+  },
+  "places": {
+    "Télésiège quadruple B · Summit": {
+      "kind": "station",
+      "coordinates": [
+        48.415491,
+        -77.781724
+      ]
+    }
+  },
+  "roads": [
+    "Chemin du Mont-Vidéo"
+  ],
+  "areas": [
+    {
+      "name": "Chalet",
+      "coordinates": [
+        48.418621,
+        -77.776306
+      ]
+    },
+    {
+      "name": "Summit",
+      "coordinates": [
+        48.415491,
+        -77.781724
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        -15,
+        0
+      ],
+      "elevation_m": 398.38709677419354,
+      "eye": [
+        500,
+        620,
+        -1000
+      ],
+      "icon": "peak",
+      "width_m": 1598,
+      "narrow": {
+        "target": [
+          -5,
+          -5
+        ],
+        "elevation_m": 410,
+        "eye": [
+          609,
+          755,
+          -1218
+        ]
+      }
+    },
+    {
+      "name": "Chalet",
+      "target": [
+        251,
+        -194
+      ],
+      "elevation_m": 374.51612903225805,
+      "eye": [
+        150,
+        186,
+        -300
+      ],
+      "icon": "camera",
+      "width_m": 479
+    },
+    {
+      "name": "Pitch",
+      "target": [
+        -15,
+        0
+      ],
+      "elevation_m": 422.258064516129,
+      "eye": [
+        0,
+        1700,
+        700
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2298
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        -15,
+        0
+      ],
+      "elevation_m": 422.258064516129,
+      "eye": [
+        0,
+        5600,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 7000
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        48.415491,
+        -77.781724
+      ],
+      "elevation_m": 470
+    },
+    "base": {
+      "coordinates": [
+        48.418621,
+        -77.776306
+      ],
+      "elevation_m": 368
+    },
+    "nws": null
+  }
+}

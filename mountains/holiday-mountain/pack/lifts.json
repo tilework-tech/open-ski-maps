@@ -1,0 +1,11 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"256586168","name":"Neversink Triple","path":[[-64,202],[-56,240],[-39,317],[-19,402],[0,486],[10,533],[17,564]],"archetype":"triple","seats":3,"detachable":false,"rise_m":93,"minutes":2.8,"estimated":true,"terminal":"plain"},
+{"id":"1227025568","name":"Magic Carpet","path":[[-123,134],[-117,137],[-77,159],[-36,182]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":8,"minutes":2.4,"estimated":true,"terminal":"plain"},
+{"id":"1377606447","name":"Turkey Trot Quad","path":[[-162,8],[-121,25],[-65,48],[1,76],[67,103],[112,121],[146,135],[222,164],[293,194],[345,214],[410,240],[466,263],[533,290],[578,309],[598,317]],"archetype":"quad","seats":4,"detachable":false,"rise_m":112,"minutes":6,"estimated":true,"terminal":"plain"},
+{"id":"1580972985","name":"Quickway Triple","path":[[-284,-156],[62,-186]],"archetype":"triple","seats":3,"detachable":false,"rise_m":71,"minutes":2.6,"estimated":true,"terminal":"plain"},
+{"id":"1592256512","name":"Independence Rope Tow","path":[[204,297],[463,329]],"archetype":"surface","surface":"rope","seats":1,"detachable":false,"rise_m":37,"minutes":1.9,"estimated":true,"terminal":"plain"}
+]
+}

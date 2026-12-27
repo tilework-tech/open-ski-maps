@@ -1,0 +1,42 @@
+[
+  {
+    "id": "woods-valley-1",
+    "targetType": "lodge",
+    "targetId": "990877483",
+    "title": "No uphill walking",
+    "body": "Woods Valley prohibits uphill walking in every season. Check with management before any after-hours visit. Nearby tracks do not grant access across the ski area.",
+    "category": "access",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T13:49:00Z"
+  },
+  {
+    "id": "woods-valley-2",
+    "targetType": "lodge",
+    "targetId": "990877483",
+    "title": "Learning Zone",
+    "body": "The resort lists two Wonder Carpets for beginners. Both are absent from the mapped lift lines. Check the lodge for equipment rentals and lessons.",
+    "category": "tip",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T13:49:00Z"
+  },
+  {
+    "id": "woods-valley-3",
+    "targetType": "lodge",
+    "targetId": "990877483",
+    "title": "Natural snow and dusk",
+    "body": "The resort groups Woody’s Way with its natural glades. These runs close at dusk. Check the daily report for tree damage and closures, especially on Hemlocks.",
+    "category": "hazard",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T13:49:00Z"
+  },
+  {
+    "id": "woods-valley-4",
+    "targetType": "lodge",
+    "targetId": "990877483",
+    "title": "Lift changes",
+    "body": "The old T-bar was removed. The resort lists a new quad under construction. Check the lift board for current service before leaving the lodge.",
+    "category": "access",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T13:49:00Z"
+  }
+]

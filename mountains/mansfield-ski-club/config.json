@@ -1,0 +1,232 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "mansfield-ski-club",
+  "name": "Mansfield Ski Club",
+  "slug": "mansfield-ski-club",
+  "region": "Ice Coast",
+  "state": "Ontario",
+  "country": "CA",
+  "website": "https://www.mansfieldskiclub.com/",
+  "center": [
+    44.19878,
+    -80.057
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -80.06153,
+    44.19534,
+    -80.05255,
+    44.20206
+  ],
+  "elevation": {
+    "summit_m": 385,
+    "base_m": 265
+  },
+  "lifts": {
+    "257964613": null,
+    "257964614": {
+      "name": "Javelin Triple Chair",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "257964615": {
+      "name": "Magic Carpet",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "257964616": {
+      "name": "Low's Quad Chair",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "257964617": {
+      "name": "Big Tree T-Bar",
+      "archetype": "surface",
+      "surface": "t-bar",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "257964618": {
+      "name": "Devil's Staircase T-Bar",
+      "archetype": "surface",
+      "surface": "t-bar",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "257964619": {
+      "name": "Summit Quad Chair",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "trails": {
+    "1230739380": {
+      "difficulty": null
+    },
+    "1230739381": {
+      "difficulty": null
+    },
+    "1230739388": {
+      "difficulty": null
+    }
+  },
+  "lodges": {
+    "749538364": {
+      "name": "Main Chalet",
+      "description": "Mansfield base near the Javelin chair.",
+      "dining": "Cafeteria and Hearth Room. Check club hours before visiting.",
+      "services": "628213 15 Sideroad, Mulmur",
+      "url": "https://www.mansfieldskiclub.com/"
+    },
+    "749546376": {
+      "name": "Chili Shack",
+      "description": "Between the base of Low’s and the T-bars.",
+      "dining": "Check availability at the Main Chalet.",
+      "services": "Mansfield Ski Club, Mulmur",
+      "url": "https://www.mansfieldskiclub.com/"
+    }
+  },
+  "places": {
+    "Summit Quad · Top": {
+      "kind": "station",
+      "coordinates": [
+        44.19779,
+        -80.059865
+      ]
+    }
+  },
+  "roads": [
+    "5th Line East",
+    "15th Sideroad",
+    "5th Line E",
+    "Airport Road"
+  ],
+  "areas": [
+    {
+      "name": "Lodge",
+      "coordinates": [
+        44.197421,
+        -80.053347
+      ]
+    },
+    {
+      "name": "Chili Shack",
+      "coordinates": [
+        44.20004,
+        -80.053948
+      ]
+    },
+    {
+      "name": "Summit",
+      "coordinates": [
+        44.19779,
+        -80.059865
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        27,
+        -32
+      ],
+      "elevation_m": 300.9677419354839,
+      "eye": [
+        931,
+        924,
+        -720
+      ],
+      "icon": "peak",
+      "width_m": 1870,
+      "narrow": {
+        "target": [
+          -45,
+          -50
+        ],
+        "elevation_m": 317.741935483871,
+        "eye": [
+          1300,
+          1140,
+          -1070
+        ]
+      }
+    },
+    {
+      "name": "Lodge",
+      "target": [
+        297,
+        149
+      ],
+      "elevation_m": 269.35483870967744,
+      "eye": [
+        360,
+        400,
+        -325
+      ],
+      "icon": "camera",
+      "width_m": 786
+    },
+    {
+      "name": "Pitch",
+      "target": [
+        -20,
+        0
+      ],
+      "elevation_m": 319.03225806451616,
+      "eye": [
+        790,
+        1690,
+        -615
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2455
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        -20,
+        0
+      ],
+      "elevation_m": 319.03225806451616,
+      "eye": [
+        0,
+        5600,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 7000
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        44.19779,
+        -80.059865
+      ],
+      "elevation_m": 385
+    },
+    "base": {
+      "coordinates": [
+        44.197421,
+        -80.053347
+      ],
+      "elevation_m": 302
+    },
+    "nws": null
+  }
+}

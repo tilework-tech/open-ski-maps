@@ -1,0 +1,494 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "ascutney-outdoors",
+  "name": "Ascutney Outdoors",
+  "slug": "ascutney-outdoors",
+  "region": "Ice Coast",
+  "state": "Vermont",
+  "country": "US",
+  "website": "https://www.ascutneyoutdoors.org/",
+  "center": [
+    43.46247,
+    -72.46388
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -72.46905,
+    43.45949,
+    -72.4581,
+    43.46546
+  ],
+  "elevation": {
+    "summit_m": 379,
+    "base_m": 223
+  },
+  "lifts": {
+    "771158862": {
+      "name": "T-Bar",
+      "archetype": "surface",
+      "surface": "t-bar",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "771158863": {
+      "name": "Rope Tow",
+      "archetype": "surface",
+      "surface": "rope",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "1090779565": {
+      "name": "Tubing Lift",
+      "archetype": "surface",
+      "surface": "rope",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "1090779615": null
+  },
+  "trails": {
+    "1090779571": {
+      "difficulty": null
+    }
+  },
+  "routes": {
+    "19748644": {
+      "name": "Windsor Trail",
+      "kind": "hike"
+    },
+    "19749655": {
+      "name": "Brownsville Trail",
+      "kind": "hike"
+    },
+    "445841743": {
+      "name": "Weathersfield Trail",
+      "kind": "hike"
+    },
+    "906720758": {
+      "name": "Futures Trail",
+      "kind": "hike"
+    },
+    "969447460": {
+      "name": "Brownsville Trail",
+      "kind": "hike"
+    },
+    "969447462": {
+      "name": "Brownsville Trail",
+      "kind": "hike"
+    },
+    "1090779566": {
+      "name": "Skin Track",
+      "kind": "tour"
+    },
+    "1090779567": {
+      "name": "Skin Track",
+      "kind": "tour"
+    },
+    "1090779605": {
+      "name": "Skin Track",
+      "kind": "tour"
+    },
+    "1482743066": {
+      "name": "Skin Track",
+      "kind": "tour"
+    },
+    "1482743067": {
+      "name": "Skin Track",
+      "kind": "tour"
+    },
+    "1482743068": {
+      "name": "Fifth Avenue",
+      "kind": "tour"
+    },
+    "1482743069": {
+      "name": "Skin Track",
+      "kind": "tour"
+    },
+    "1482743070": {
+      "name": "Skin Track",
+      "kind": "tour"
+    },
+    "1482743072": {
+      "name": "Fifth Avenue",
+      "kind": "tour"
+    },
+    "1482763962": {
+      "name": "Nine Lives",
+      "kind": "tour"
+    },
+    "1482763963": {
+      "name": "Unnamed backcountry cut",
+      "kind": "tour"
+    },
+    "1482763964": {
+      "name": "West Slope",
+      "kind": "tour"
+    },
+    "1482763965": {
+      "name": "Unnamed backcountry cut",
+      "kind": "tour"
+    },
+    "1482763966": {
+      "name": "The Face",
+      "kind": "tour"
+    },
+    "1482763967": {
+      "name": "The Face",
+      "kind": "tour"
+    },
+    "1482763968": {
+      "name": "The Face",
+      "kind": "tour"
+    },
+    "1482763969": {
+      "name": "Skateway",
+      "kind": "tour"
+    },
+    "1482763970": {
+      "name": "Skateway",
+      "kind": "tour"
+    },
+    "1482763972": {
+      "name": "Sitzmark",
+      "kind": "tour"
+    },
+    "1482763973": {
+      "name": "Old Ox",
+      "kind": "tour"
+    },
+    "1482763974": {
+      "name": "Unnamed backcountry cut",
+      "kind": "tour"
+    },
+    "1482763975": {
+      "name": "Unnamed backcountry cut",
+      "kind": "tour"
+    },
+    "1482763976": {
+      "name": "Sunset",
+      "kind": "tour"
+    },
+    "1482763977": {
+      "name": "Unnamed backcountry cut",
+      "kind": "tour"
+    },
+    "1482763978": {
+      "name": "Ely's Alley",
+      "kind": "tour"
+    },
+    "1482763980": {
+      "name": "Fleet",
+      "kind": "tour"
+    },
+    "1482763981": {
+      "name": "Unnamed backcountry cut",
+      "kind": "tour"
+    },
+    "1482763982": {
+      "name": "Unnamed backcountry cut",
+      "kind": "tour"
+    },
+    "1482763983": {
+      "name": "Miller's Mile",
+      "kind": "tour"
+    },
+    "1482763984": {
+      "name": "Thunder",
+      "kind": "tour"
+    },
+    "1482763986": {
+      "name": "Broadway",
+      "kind": "tour"
+    },
+    "1482764726": {
+      "name": "Broadway",
+      "kind": "tour"
+    },
+    "1482764727": {
+      "name": "The Bowl",
+      "kind": "tour"
+    },
+    "1483603480": {
+      "name": "Unnamed backcountry cut",
+      "kind": "tour"
+    },
+    "1483603481": {
+      "name": "Skin Track",
+      "kind": "tour"
+    },
+    "1483603482": {
+      "name": "Unnamed backcountry cut",
+      "kind": "tour"
+    },
+    "1483603484": {
+      "name": "Unnamed backcountry cut",
+      "kind": "tour"
+    },
+    "1483603485": {
+      "name": "Fifth Avenue",
+      "kind": "tour"
+    },
+    "1483603486": {
+      "name": "Fifth Avenue",
+      "kind": "tour"
+    },
+    "1483603487": {
+      "name": "Skin Track",
+      "kind": "tour"
+    },
+    "1483603488": {
+      "name": "Skin Track",
+      "kind": "tour"
+    }
+  },
+  "backcountry": {
+    "1090779566": {
+      "accessLabel": "Touring terrain · Follow posted access"
+    },
+    "1482743068": {
+      "accessLabel": "Touring terrain · Follow posted access"
+    },
+    "1482743072": {
+      "accessLabel": "Touring terrain · Follow posted access"
+    },
+    "1482763962": {
+      "accessLabel": "Unpatrolled upper mountain · Check snow cover and closures"
+    },
+    "1482763963": {
+      "accessLabel": "Unpatrolled upper mountain · Check snow cover and closures"
+    },
+    "1482763964": {
+      "accessLabel": "Unpatrolled upper mountain · Check snow cover and closures"
+    },
+    "1482763965": {
+      "accessLabel": "Unpatrolled upper mountain · Check snow cover and closures"
+    },
+    "1482763966": {
+      "accessLabel": "Unpatrolled upper mountain · Check snow cover and closures"
+    },
+    "1482763967": {
+      "accessLabel": "Unpatrolled upper mountain · Check snow cover and closures"
+    },
+    "1482763968": {
+      "accessLabel": "Unpatrolled upper mountain · Check snow cover and closures"
+    },
+    "1482763969": {
+      "accessLabel": "Unpatrolled upper mountain · Check snow cover and closures"
+    },
+    "1482763970": {
+      "accessLabel": "Unpatrolled upper mountain · Check snow cover and closures"
+    },
+    "1482763972": {
+      "accessLabel": "Unpatrolled upper mountain · Check snow cover and closures"
+    },
+    "1482763973": {
+      "accessLabel": "Unpatrolled upper mountain · Check snow cover and closures"
+    },
+    "1482763974": {
+      "accessLabel": "Unpatrolled upper mountain · Check snow cover and closures"
+    },
+    "1482763975": {
+      "accessLabel": "Unpatrolled upper mountain · Check snow cover and closures"
+    },
+    "1482763976": {
+      "accessLabel": "Unpatrolled upper mountain · Check snow cover and closures"
+    },
+    "1482763977": {
+      "accessLabel": "Unpatrolled upper mountain · Check snow cover and closures"
+    },
+    "1482763978": {
+      "accessLabel": "Unpatrolled upper mountain · Check snow cover and closures"
+    },
+    "1482763980": {
+      "accessLabel": "Unpatrolled upper mountain · Check snow cover and closures"
+    },
+    "1482763981": {
+      "accessLabel": "Unpatrolled upper mountain · Check snow cover and closures"
+    },
+    "1482763982": {
+      "accessLabel": "Unpatrolled upper mountain · Check snow cover and closures"
+    },
+    "1482763983": {
+      "accessLabel": "Unpatrolled upper mountain · Check snow cover and closures"
+    },
+    "1482763984": {
+      "accessLabel": "Unpatrolled upper mountain · Check snow cover and closures"
+    },
+    "1482763986": {
+      "accessLabel": "Unpatrolled upper mountain · Check snow cover and closures"
+    },
+    "1482764726": {
+      "accessLabel": "Unpatrolled upper mountain · Check snow cover and closures"
+    },
+    "1482764727": {
+      "accessLabel": "Unpatrolled upper mountain · Check snow cover and closures"
+    },
+    "1483603480": {
+      "accessLabel": "Unpatrolled upper mountain · Check snow cover and closures"
+    },
+    "1483603482": {
+      "accessLabel": "Unpatrolled upper mountain · Check snow cover and closures"
+    },
+    "1483603484": {
+      "accessLabel": "Unpatrolled upper mountain · Check snow cover and closures"
+    },
+    "1483603485": {
+      "accessLabel": "Unpatrolled upper mountain · Check snow cover and closures"
+    },
+    "1483603486": {
+      "accessLabel": "Unpatrolled upper mountain · Check snow cover and closures"
+    },
+    "1483603487": {
+      "accessLabel": "Touring terrain · Follow posted access"
+    }
+  },
+  "lodges": {
+    "745979712": {
+      "name": "Ascutney Outdoors Center",
+      "description": "At the foot of the T-Bar in Brownsville.",
+      "dining": "Warm up here when the volunteer team opens the center.",
+      "services": "449 Ski Tow Road, Brownsville, Vermont",
+      "url": "https://www.ascutneyoutdoors.org/"
+    }
+  },
+  "places": {
+    "T-Bar top": {
+      "kind": "station",
+      "coordinates": [
+        43.460499,
+        -72.460939
+      ]
+    }
+  },
+  "roads": [
+    "Ski Tow Road",
+    "Skyhawk Lane",
+    "Vermont Route 44",
+    "Mountains Edge Road",
+    "Deer Run Road",
+    "U.S. Route 5 South",
+    "U.S. Route 5"
+  ],
+  "areas": [
+    {
+      "name": "Base lodge",
+      "coordinates": [
+        43.463469,
+        -72.466265
+      ]
+    },
+    {
+      "name": "Mt Ascutney",
+      "coordinates": [
+        43.443775,
+        -72.454365
+      ]
+    },
+    {
+      "name": "T-Bar top",
+      "coordinates": [
+        43.460499,
+        -72.460939
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Lower hill",
+      "target": [
+        23,
+        -40
+      ],
+      "elevation_m": 258.38709677419354,
+      "eye": [
+        -335,
+        641,
+        -1190
+      ],
+      "width_m": 1741,
+      "narrow": {
+        "target": [
+          -82,
+          18
+        ],
+        "elevation_m": 251.93548387096774,
+        "eye": [
+          -1027,
+          552,
+          -651
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "T-Bar",
+      "target": [
+        50,
+        110
+      ],
+      "elevation_m": 320.9677419354839,
+      "eye": [
+        -415,
+        305,
+        -340
+      ],
+      "width_m": 771,
+      "icon": "camera"
+    },
+    {
+      "name": "Mount Ascutney",
+      "target": [
+        385,
+        823
+      ],
+      "elevation_m": 479.0322580645161,
+      "eye": [
+        -1060,
+        1430,
+        -2630
+      ],
+      "width_m": 3970,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        -35,
+        0
+      ],
+      "elevation_m": 301.61290322580646,
+      "eye": [
+        0,
+        1460,
+        1
+      ],
+      "width_m": 1825,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        43.460499,
+        -72.460939
+      ],
+      "elevation_m": 379
+    },
+    "base": {
+      "coordinates": [
+        43.463532,
+        -72.465907
+      ],
+      "elevation_m": 251
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/BTV/121,14/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KVSF/observations?limit=500",
+      "label": "NWS Burlington and KVSF"
+    }
+  }
+}

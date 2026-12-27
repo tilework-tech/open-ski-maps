@@ -1,0 +1,256 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "thunder-ridge",
+  "slug": "thunder-ridge",
+  "name": "Thunder Ridge Ski Area",
+  "region": "Ice Coast",
+  "state": "New York",
+  "country": "US",
+  "website": "https://thunderridgeski.com/",
+  "center": [
+    41.50829,
+    -73.58098
+  ],
+  "bounds": [
+    -73.65284833720624,
+    41.45426709428798,
+    -73.50911166279376,
+    41.56231290571203
+  ],
+  "timezone": "America/New_York",
+  "projection": {
+    "origin": [
+      41.50829,
+      -73.58098
+    ],
+    "metersPerDegree": [
+      111064,
+      83486
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 267,
+    "base_m": 147
+  },
+  "stats": {
+    "lifts": 6,
+    "trails": 19,
+    "vertical_m": 120,
+    "trailLength_km": 5.2,
+    "easy": 7,
+    "intermediate": 4,
+    "advanced": 7,
+    "expert": 0,
+    "glades": 0,
+    "areas": 0,
+    "lit": 3,
+    "longestRun_m": 744
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Main Lodge",
+      "point": [
+        -291,
+        -56
+      ]
+    },
+    {
+      "name": "Double top",
+      "point": [
+        433,
+        -42
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Overview",
+      "target": [
+        -26,
+        32
+      ],
+      "elevation_m": 182.90322580645164,
+      "eye": [
+        -967,
+        551,
+        -536
+      ],
+      "width_m": 1544,
+      "narrow": {
+        "target": [
+          5,
+          65
+        ],
+        "elevation_m": 195.16129032258067,
+        "eye": [
+          -1320,
+          875,
+          -70
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Base",
+      "target": [
+        -215,
+        21
+      ],
+      "elevation_m": 158.38709677419354,
+      "eye": [
+        -515,
+        365,
+        73
+      ],
+      "width_m": 794,
+      "icon": "camera"
+    },
+    {
+      "name": "Summit",
+      "target": [
+        308,
+        -48
+      ],
+      "elevation_m": 242.90322580645164,
+      "eye": [
+        -450,
+        320,
+        -16
+      ],
+      "width_m": 691,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        38,
+        0
+      ],
+      "elevation_m": 198.38709677419354,
+      "eye": [
+        0,
+        1440,
+        1
+      ],
+      "width_m": 1800,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        41.508668,
+        -73.575794
+      ],
+      "elevation_m": 267
+    },
+    "base": {
+      "coordinates": [
+        41.50847,
+        -73.584741
+      ],
+      "elevation_m": 148
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/OKX/42,80/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KDXR/observations?limit=500",
+      "label": "NWS Upton and KDXR"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Forest gaps filled from ESA WorldCover 2021 v200",
+      "url": "https://esa-worldcover.org/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo · NWS Upton and KDXR",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Microsoft Global ML Building Footprints",
+      "url": "https://github.com/microsoft/GlobalMLBuildingFootprints",
+      "license": "CDLA-Permissive-2.0"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T13:58:35.870Z",
+    "by": "convert/convert.mjs",
+    "osm": "2026-12-27T13:48:49Z",
+    "elevation": [
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/CT_Statewide_C16/TIFF/USGS_1M_18_x62y459_CT_Statewide_C16.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/CT_Statewide_C16/TIFF/USGS_1M_18_x62y460_CT_Statewide_C16.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/CT_Statewide_C16/TIFF/USGS_1M_18_x62y461_CT_Statewide_C16.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_FEMAR2_Central_2018_D19/TIFF/USGS_1M_18_x62y460_NY_FEMAR2_Central_2018_D19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_FEMAR2_Central_2018_D19/TIFF/USGS_1M_18_x62y459_NY_FEMAR2_Central_2018_D19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_FEMAR2_Central_2018_D19/TIFF/USGS_1M_18_x61y459_NY_FEMAR2_Central_2018_D19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_FEMAR2_Central_2018_D19/TIFF/USGS_1M_18_x61y460_NY_FEMAR2_Central_2018_D19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_SouthEast4County_A22/TIFF/USGS_1M_18_x61y460_NY_SouthEast4County_A22.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_SouthEast4County_A22/TIFF/USGS_1M_18_x62y461_NY_SouthEast4County_A22.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_SouthEast4County_A22/TIFF/USGS_1M_18_x62y460_NY_SouthEast4County_A22.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_SouthEast4County_A22/TIFF/USGS_1M_18_x61y461_NY_SouthEast4County_A22.tif"
+    ],
+    "warnings": [
+      "Operations and waits are illustrative. Check posted access and closures. Terrain alerts lack field verification."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

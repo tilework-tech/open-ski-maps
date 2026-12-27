@@ -1,0 +1,251 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "mansfield-ski-club",
+  "slug": "mansfield-ski-club",
+  "name": "Mansfield Ski Club",
+  "region": "Ice Coast",
+  "state": "Ontario",
+  "country": "CA",
+  "website": "https://www.mansfieldskiclub.com/",
+  "center": [
+    44.19878,
+    -80.057
+  ],
+  "bounds": [
+    -80.13205817008182,
+    44.14478237589546,
+    -79.98194182991818,
+    44.25277762410454
+  ],
+  "timezone": "America/Toronto",
+  "projection": {
+    "origin": [
+      44.19878,
+      -80.057
+    ],
+    "metersPerDegree": [
+      111116,
+      79938
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 385,
+    "base_m": 265
+  },
+  "stats": {
+    "lifts": 6,
+    "trails": 20,
+    "vertical_m": 120,
+    "trailLength_km": 6.4,
+    "easy": 3,
+    "intermediate": 7,
+    "advanced": 7,
+    "expert": 0,
+    "glades": 0,
+    "areas": 0,
+    "lit": 0,
+    "longestRun_m": 541
+  },
+  "nightSkiing": {
+    "available": null,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Lodge",
+      "point": [
+        292,
+        151
+      ]
+    },
+    {
+      "name": "Chili Shack",
+      "point": [
+        244,
+        -140
+      ]
+    },
+    {
+      "name": "Summit",
+      "point": [
+        -229,
+        110
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        27,
+        -32
+      ],
+      "elevation_m": 300.9677419354839,
+      "eye": [
+        931,
+        924,
+        -720
+      ],
+      "icon": "peak",
+      "width_m": 1870,
+      "narrow": {
+        "target": [
+          -45,
+          -50
+        ],
+        "elevation_m": 317.741935483871,
+        "eye": [
+          1300,
+          1140,
+          -1070
+        ]
+      }
+    },
+    {
+      "name": "Lodge",
+      "target": [
+        297,
+        149
+      ],
+      "elevation_m": 269.35483870967744,
+      "eye": [
+        360,
+        400,
+        -325
+      ],
+      "icon": "camera",
+      "width_m": 786
+    },
+    {
+      "name": "Pitch",
+      "target": [
+        -20,
+        0
+      ],
+      "elevation_m": 319.03225806451616,
+      "eye": [
+        790,
+        1690,
+        -615
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2455
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        -20,
+        0
+      ],
+      "elevation_m": 319.03225806451616,
+      "eye": [
+        0,
+        5600,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 7000
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        44.19779,
+        -80.059865
+      ],
+      "elevation_m": 385
+    },
+    "base": {
+      "coordinates": [
+        44.197421,
+        -80.053347
+      ],
+      "elevation_m": 302
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Forest gaps filled from ESA WorldCover 2021 v200",
+      "url": "https://esa-worldcover.org/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Lidar from NRCan HRDEM. Contains information licensed under the Open Government Licence – Canada",
+      "url": "https://open.canada.ca/data/dataset/957782bf-847c-4644-a757-e383c0057995",
+      "license": "OGL-Canada-2.0"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS",
+      "url": "https://registry.opendata.aws/terrain-tiles/"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T14:15:00.000Z",
+    "by": "convert/convert.mjs",
+    "osm": "2026-12-27T14:05:00Z",
+    "elevation": [
+      "https://canelevation-dem.s3.ca-central-1.amazonaws.com/hrdem-lidar/ON-Georgian_Bay_2022-1m-dtm.tif",
+      "https://canelevation-dem.s3.ca-central-1.amazonaws.com/hrdem-lidar/ON-Huron_GeorgianBay_spring_2023-1m-dtm.tif"
+    ],
+    "warnings": [
+      "Streams may be incomplete. Terrain analysis is unverified."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

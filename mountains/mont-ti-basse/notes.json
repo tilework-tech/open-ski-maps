@@ -1,0 +1,32 @@
+[
+  {
+    "id": "mont-ti-basse-1",
+    "targetType": "lodge",
+    "targetId": "80867011",
+    "category": "tip",
+    "title": "Breakfast at the base",
+    "body": "The restaurant serves weekend breakfast from 8 a.m. during the season. Check the station calendar for opening dates.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T14:30:00Z"
+  },
+  {
+    "id": "mont-ti-basse-2",
+    "targetType": "lodge",
+    "targetId": "80867011",
+    "category": "access",
+    "title": "Tubing area",
+    "body": "The short tow south of the chalet serves snow tubes. Use the ski lifts for downhill runs. The former lift farther south is abandoned.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T14:30:00Z"
+  },
+  {
+    "id": "mont-ti-basse-3",
+    "targetType": "lodge",
+    "targetId": "80867011",
+    "category": "tip",
+    "title": "The name Ti-Basse",
+    "body": "The hill took its name in 1963 in honour of Pierre “Ti-Basse” Saint-Onge, an Innu man remembered in the history of Baie-Comeau.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T14:30:00Z"
+  }
+]

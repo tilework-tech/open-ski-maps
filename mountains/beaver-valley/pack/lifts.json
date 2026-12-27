@@ -1,0 +1,12 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"257966212","name":"Magic Carpet","path":[[401,-157],[254,-111]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":16,"minutes":3.7,"estimated":true,"terminal":"plain"},
+{"id":"257966213","name":"Founders","path":[[411,-203],[366,-194],[310,-182],[250,-170],[188,-157],[125,-144],[58,-130],[-8,-117],[-77,-103],[-159,-86],[-245,-68],[-320,-53]],"archetype":"quad","seats":4,"detachable":false,"rise_m":144,"minutes":5.5,"estimated":true,"terminal":"plain"},
+{"id":"257966214","name":"North","path":[[443,-303],[405,-301],[341,-298],[265,-294],[190,-290],[121,-286],[51,-282],[-35,-278],[-126,-273],[-211,-269],[-278,-265],[-339,-262]],"archetype":"quad","seats":4,"detachable":false,"rise_m":147,"minutes":5.8,"estimated":true,"terminal":"plain"},
+{"id":"257966215","name":"Avalanche","path":[[-82,244],[-110,224],[-166,184],[-173,179],[-226,141],[-282,101],[-305,85],[-316,77]],"archetype":"quad","seats":4,"detachable":false,"rise_m":116,"minutes":2.3,"estimated":true,"terminal":"plain"},
+{"id":"257966216","name":"Au Chute","path":[[8,512],[15,471],[18,451],[21,429],[32,361],[41,306],[45,284]],"archetype":"double","seats":2,"detachable":false,"rise_m":52,"minutes":1.7,"estimated":true,"terminal":"plain"},
+{"id":"257966217","name":"South","path":[[40,567],[9,582],[-26,600],[-66,619],[-117,645],[-158,665],[-216,694]],"archetype":"triple","seats":3,"detachable":false,"rise_m":96,"minutes":2.2,"estimated":true,"terminal":"plain"}
+]
+}

@@ -1,0 +1,253 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "hidden-valley",
+  "slug": "hidden-valley",
+  "name": "Hidden Valley Resort",
+  "region": "Ice Coast",
+  "state": "Pennsylvania",
+  "country": "US",
+  "website": "https://www.hiddenvalleyresort.com/",
+  "center": [
+    40.05892,
+    -79.25252
+  ],
+  "bounds": [
+    -79.32284348804501,
+    40.004883471306606,
+    -79.182196511955,
+    40.112956528693395
+  ],
+  "timezone": "America/New_York",
+  "projection": {
+    "origin": [
+      40.05892,
+      -79.25252
+    ],
+    "metersPerDegree": [
+      111036,
+      85320
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 882,
+    "base_m": 733
+  },
+  "stats": {
+    "lifts": 7,
+    "trails": 36,
+    "vertical_m": 149,
+    "trailLength_km": 11.5,
+    "easy": 11,
+    "intermediate": 15,
+    "advanced": 13,
+    "expert": 0,
+    "glades": 5,
+    "areas": 3,
+    "lit": 0,
+    "longestRun_m": 937
+  },
+  "nightSkiing": {
+    "available": null,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Main",
+      "point": [
+        -491,
+        121
+      ]
+    },
+    {
+      "name": "Avalanche",
+      "point": [
+        223,
+        -298
+      ]
+    },
+    {
+      "name": "Summit",
+      "point": [
+        -432,
+        809
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Valley",
+      "target": [
+        -11,
+        131
+      ],
+      "elevation_m": 779.6774193548388,
+      "eye": [
+        -666,
+        1105,
+        -1306
+      ],
+      "width_m": 2295,
+      "narrow": {
+        "target": [
+          1,
+          47
+        ],
+        "elevation_m": 748.0645161290322,
+        "eye": [
+          1435,
+          1610,
+          -731
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Main Lodge",
+      "target": [
+        -409,
+        222
+      ],
+      "elevation_m": 783.5483870967741,
+      "eye": [
+        -330,
+        425,
+        -540
+      ],
+      "width_m": 953,
+      "icon": "camera"
+    },
+    {
+      "name": "Avalanche",
+      "target": [
+        310,
+        -60
+      ],
+      "elevation_m": 791.9354838709678,
+      "eye": [
+        250,
+        550,
+        -800
+      ],
+      "width_m": 1253,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        0,
+        160
+      ],
+      "elevation_m": 808.0645161290322,
+      "eye": [
+        0,
+        2600,
+        -1
+      ],
+      "width_m": 3250,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        40.051634,
+        -79.257583
+      ],
+      "elevation_m": 882
+    },
+    "base": {
+      "coordinates": [
+        40.062748,
+        -79.24959
+      ],
+      "elevation_m": 733
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/CTP/25,18/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KLBE/observations?limit=500",
+      "label": "NWS State College and KLBE"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Forest gaps filled from ESA WorldCover 2021 v200",
+      "url": "https://esa-worldcover.org/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo · NWS State College and KLBE",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T14:39:43.263Z",
+    "by": "convert/convert.mjs",
+    "osm": "2026-12-27T14:33:28Z",
+    "elevation": [
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/PA_WesternPA_2019_D20/TIFF/USGS_1M_17_x64y443_PA_WesternPA_2019_D20.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/PA_WesternPA_2019_D20/TIFF/USGS_1M_17_x64y445_PA_WesternPA_2019_D20.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/PA_WesternPA_2019_D20/TIFF/USGS_1M_17_x64y444_PA_WesternPA_2019_D20.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/PA_WesternPA_2019_D20/TIFF/USGS_1M_17_x65y444_PA_WesternPA_2019_D20.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/PA_WesternPA_2019_D20/TIFF/USGS_1M_17_x65y445_PA_WesternPA_2019_D20.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/PA_WesternPA_2019_D20/TIFF/USGS_1M_17_x65y443_PA_WesternPA_2019_D20.tif"
+    ],
+    "warnings": [
+      "Operations and waits are illustrative. Check posted access and closures. Terrain alerts lack field verification."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

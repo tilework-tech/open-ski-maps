@@ -9,6 +9,7 @@ export const regions: Record<string, string> = {
   NY: 'New York',
   MA: 'Massachusetts',
   CT: 'Connecticut',
+  RI: 'Rhode Island',
   NJ: 'New Jersey',
   PA: 'Pennsylvania',
   MD: 'Maryland',
@@ -20,10 +21,9 @@ export const regions: Record<string, string> = {
   ON: 'Ontario',
   NB: 'New Brunswick',
   NS: 'Nova Scotia',
+  PE: 'Prince Edward Island',
   NL: 'Newfoundland and Labrador',
 }
-// Listed under All regions only.
-const others: Record<string, string> = { RI: 'Rhode Island' }
 export const statuses: Record<string, string> = {
   live: '3D Live',
   queued: 'Pipeline Queued',
@@ -40,7 +40,7 @@ const origin = index.find((m) => m.slug === 'killington')!.center
 export const MountainRegistry: Mountain[] = (index as Entry[]).map((m) => ({
   ...m,
   miles: distance(origin, m.center),
-  area: regions[m.region] ?? others[m.region],
+  area: regions[m.region],
   opens: Object.hasOwn(packs, m.slug) ? undefined : previews[m.slug],
   status:
     Object.hasOwn(packs, m.slug) || previews[m.slug] ? 'live' : m.status === 'queued' ? 'queued' : 'planned',

@@ -1,0 +1,12 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"450664250","name":"F. Triple Nord","path":[[-1129,-94],[-1121,-79],[-1104,-53],[-1063,12],[-1009,98],[-969,161],[-930,224],[-905,264],[-878,307],[-866,325]],"archetype":"triple","seats":3,"detachable":false,"rise_m":100,"minutes":3.7,"estimated":true,"terminal":"plain"},
+{"id":"785744420","name":"A. Quad","path":[[-705,-196],[-714,-162],[-728,-103],[-742,-46],[-752,-5],[-766,52],[-780,107],[-787,139],[-791,155],[-796,173],[-806,216]],"archetype":"quad","seats":4,"detachable":false,"rise_m":104,"minutes":3.2,"estimated":true,"terminal":"plain"},
+{"id":"785744421","name":"B. Double Nord","path":[[-1260,-66],[-1230,-29],[-1170,47],[-1151,70],[-1103,130],[-1077,163],[-1026,227],[-928,349],[-902,381]],"archetype":"double","seats":2,"detachable":false,"rise_m":103,"minutes":4.2,"estimated":true,"terminal":"plain"},
+{"id":"785744424","name":"E. Bébé Double","path":[[-629,-128],[-623,-88],[-613,-12],[-607,24],[-600,77],[-592,133],[-583,196],[-578,234]],"archetype":"double","seats":2,"detachable":false,"rise_m":45,"minutes":2.7,"estimated":true,"terminal":"plain"},
+{"id":"785744425","name":"G. Triple Sud","path":[[-248,600],[-283,592],[-339,581],[-416,565],[-476,553],[-571,533],[-653,517],[-711,505],[-765,494],[-799,487]],"archetype":"triple","seats":3,"detachable":false,"rise_m":103,"minutes":4.1,"estimated":true,"terminal":"plain"},
+{"id":"785744426","name":"H. Tapis magique couvert","path":[[-665,-114],[-680,-73]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":4,"minutes":1,"estimated":true,"terminal":"plain"}
+]
+}

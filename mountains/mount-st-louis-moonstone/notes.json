@@ -1,0 +1,42 @@
+[
+  {
+    "id": "mount-st-louis-moonstone-1",
+    "targetType": "lodge",
+    "targetId": "1151977057",
+    "category": "access",
+    "title": "Two base areas",
+    "body": "Take Highway 400 exit 131 for Mount St. Louis. Remember which base you parked at and check both crossover trails before switching sides.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T14:15:00Z"
+  },
+  {
+    "id": "mount-st-louis-moonstone-2",
+    "targetType": "lodge",
+    "targetId": "1151977057",
+    "category": "tip",
+    "title": "Night skiing",
+    "body": "The resort offers evening skiing on more terrain than this map shows. Only Venture Mogul Run has a positive lighting tag in this OpenStreetMap extract. Check the resort’s night report before heading out.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T14:15:00Z"
+  },
+  {
+    "id": "mount-st-louis-moonstone-3",
+    "targetType": "lodge",
+    "targetId": "1151977057",
+    "category": "tip",
+    "title": "Carpets and terrain parks",
+    "body": "The two Kinder belts share one mapped line. Butternut has no mapped line here. Park layouts can change with the snow. Check the resort guide for today’s features.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T14:15:00Z"
+  },
+  {
+    "id": "mount-st-louis-moonstone-4",
+    "targetType": "lodge",
+    "targetId": "1151977057",
+    "category": "hazard",
+    "title": "Beyond the runs",
+    "body": "Forest tracks may cross private land. A mapped track does not grant access. Streams may be missing. Follow local signs and closures. Lift waits and operating status are illustrative.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T14:15:00Z"
+  }
+]

@@ -1,0 +1,24 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"lodges": [
+{"id":"lodge-way-1426728896","name":"Alpine Lodge","point":[-74,-237],"description":"At the base of the quad chair.","dining":"Rentals downstairs and a canteen upstairs.","services":"2018 Route 13, Brookvale","url":"https://www.tourismpei.com/brookvale-activity-park"},
+{"id":"lodge-way-47683782","name":"Nordic Lodge","point":[-1108,839],"description":"Separate entrance for cross-country skiing.","dining":"Rentals downstairs, seating and a small kitchen.","services":"1800 Route 13, Brookvale","url":"https://www.tourismpei.com/brookvale-activity-park"}
+],
+"places": [
+{"id":"station-364988438","name":"Quad · Top","kind":"station","point":[104,174]}
+],
+"buildings": [
+{"name":"Nordic Lodge","path":[[-1120,833],[-1106,829],[-1105,830],[-1102,829],[-1098,841],[-1106,843],[-1105,846],[-1112,848],[-1113,845],[-1116,846],[-1120,833]]},
+{"name":"Maintenance 2","path":[[-268,-139],[-261,-127],[-290,-111],[-297,-123],[-268,-139]]},
+{"path":[[-239,-138],[-249,-135],[-252,-146],[-242,-149],[-239,-138]]},
+{"name":"Maintenance 2","path":[[-253,-79],[-277,-71],[-281,-84],[-258,-92],[-253,-79]]},
+{"name":"Ski Patrol","path":[[-158,-163],[-170,-143],[-160,-137],[-149,-157],[-158,-163]]},
+{"name":"Valve House","path":[[101,164],[104,170],[109,168],[106,161],[101,164]]},
+{"name":"Locker Building","path":[[-97,-208],[-106,-202],[-106,-201],[-113,-197],[-116,-203],[-110,-206],[-111,-208],[-100,-214],[-97,-208]]},
+{"name":"Alpine Lodge","path":[[-94,-228],[-87,-215],[-47,-236],[-54,-249],[-57,-247],[-58,-249],[-64,-246],[-63,-244],[-81,-235],[-82,-236],[-85,-234],[-86,-237],[-92,-234],[-90,-230],[-94,-228]]},
+{"path":[[-104,260],[-113,269],[-103,279],[-94,269],[-104,260]]},
+{"path":[[-124,-118],[-134,-110],[-139,-117],[-128,-125],[-124,-118]]},
+{"path":[[-129,-125],[-138,-119],[-143,-125],[-134,-132],[-129,-125]]}
+]
+}

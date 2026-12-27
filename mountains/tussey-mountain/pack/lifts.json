@@ -1,0 +1,9 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"48779236","name":"Little Bear Double","path":[[-126,-266],[-98,-241],[-63,-210],[-32,-182],[-21,-172],[-15,-166]],"archetype":"double","seats":2,"detachable":false,"rise_m":14,"minutes":1.1,"estimated":true,"terminal":"plain"},
+{"id":"48779240","name":"Utah Quad","path":[[-23,-126],[4,-91],[27,-60],[57,-19],[72,0],[81,13],[115,58],[151,105],[191,158],[221,199],[230,211],[240,225]],"archetype":"quad","seats":4,"detachable":false,"rise_m":136,"minutes":3.3,"estimated":true,"terminal":"plain"},
+{"id":"48779249","name":"Tussey T-Bar","path":[[-138,-29],[121,297]],"archetype":"surface","surface":"t-bar","seats":2,"detachable":false,"rise_m":133,"minutes":3.2,"estimated":true,"terminal":"plain"}
+]
+}

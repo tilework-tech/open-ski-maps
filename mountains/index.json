@@ -825,8 +825,8 @@
       -71.52999,
       41.51731
     ],
-    "status": "planned",
-    "vertical": 185,
+    "status": "live",
+    "vertical": 180,
     "trails": 14,
     "lifts": 4,
     "glades": false,
@@ -2583,5 +2583,1008 @@
     "glades": true,
     "night": false,
     "source": "https://openskimap.org/?obj=f925374f52ee352c407a54b9a5f14f8f3f35696a"
+  },
+  {
+    "slug": "centre-de-ski-mont-bechervaise",
+    "name": "Centre de ski Mont Béchervaise",
+    "state": "QC",
+    "region": "QC",
+    "center": [
+      -64.54305,
+      48.84163
+    ],
+    "status": "live",
+    "vertical": 804,
+    "trails": 23,
+    "lifts": 2,
+    "glades": true,
+    "night": false,
+    "source": "https://openskimap.org/?obj=508011c1e4ce53f35bade0d9899fd6d9e43df766"
+  },
+  {
+    "slug": "gallix",
+    "name": "Gallix",
+    "state": "QC",
+    "region": "QC",
+    "center": [
+      -66.71004,
+      50.1753
+    ],
+    "status": "live",
+    "vertical": 554,
+    "trails": 22,
+    "lifts": 3,
+    "glades": true,
+    "night": false,
+    "source": "https://openskimap.org/?obj=06dcb7befe77ca8dbe2a6e610e50403fb1d23ad5"
+  },
+  {
+    "slug": "searchmont-resort",
+    "name": "Searchmont Resort",
+    "state": "ON",
+    "region": "ON",
+    "center": [
+      -84.0449,
+      46.76677
+    ],
+    "status": "live",
+    "vertical": 623,
+    "trails": 22,
+    "lifts": 4,
+    "glades": false,
+    "night": false,
+    "source": "https://openskimap.org/?obj=acf98e56a3ab6ac1fdc702835ad737ae68622058"
+  },
+  {
+    "slug": "smokey-mountain-ski-club",
+    "name": "Smokey Mountain Ski Club",
+    "state": "NL",
+    "region": "NL",
+    "center": [
+      -66.92094,
+      52.97795
+    ],
+    "status": "live",
+    "vertical": 696,
+    "trails": 27,
+    "lifts": 4,
+    "glades": true,
+    "night": false,
+    "source": "https://openskimap.org/?obj=5f049fa511ae919e1b009c8419f71067cf63427c"
+  },
+  {
+    "slug": "sugarloaf-provincial-park",
+    "name": "Sugarloaf Provincial Park",
+    "state": "NB",
+    "region": "NB",
+    "center": [
+      -66.69202,
+      47.97889
+    ],
+    "status": "live",
+    "vertical": 515,
+    "trails": 15,
+    "lifts": 3,
+    "glades": true,
+    "night": true,
+    "source": "https://openskimap.org/?obj=8385607ead709eeed8d2acaf638273dafb76f337"
+  },
+  {
+    "slug": "white-hills",
+    "name": "White Hills",
+    "state": "NL",
+    "region": "NL",
+    "center": [
+      -54.04647,
+      48.16178
+    ],
+    "status": "live",
+    "vertical": 525,
+    "trails": 22,
+    "lifts": 2,
+    "glades": false,
+    "night": false,
+    "source": "https://openskimap.org/?obj=12fac582d8fc0619fff0cf24aa9f41c2184ffbba"
+  },
+  {
+    "slug": "ascutney-outdoors",
+    "name": "Ascutney Outdoors",
+    "state": "VT",
+    "region": "VT",
+    "center": [
+      -72.46388,
+      43.46247
+    ],
+    "status": "live",
+    "vertical": 512,
+    "trails": 28,
+    "lifts": 3,
+    "glades": true,
+    "night": false,
+    "source": "https://openskimap.org/?obj=f2d3f1e215f7e54f0062dd044b5e0fa0764bb13b"
+  },
+  {
+    "slug": "granite-gorge",
+    "name": "Granite Gorge Mountain Park",
+    "state": "NH",
+    "region": "NH",
+    "center": [
+      -72.21268,
+      42.96877
+    ],
+    "status": "live",
+    "vertical": 509,
+    "trails": 16,
+    "lifts": 4,
+    "glades": true,
+    "night": false,
+    "source": "https://openskimap.org/?obj=65c79334a44128cba93011f526e937ed96a79126"
+  },
+  {
+    "slug": "willard-mountain",
+    "name": "Willard Mountain",
+    "state": "NY",
+    "region": "NY",
+    "center": [
+      -73.5197,
+      43.0212
+    ],
+    "status": "live",
+    "vertical": 459,
+    "trails": 15,
+    "lifts": 5,
+    "glades": false,
+    "night": false,
+    "source": "https://openskimap.org/?obj=6aeaad7444d0083f4afa4c516f1528e676e0a256"
+  },
+  {
+    "slug": "mccauley-mountain",
+    "name": "McCauley Mountain Ski Area",
+    "state": "NY",
+    "region": "NY",
+    "center": [
+      -74.96178,
+      43.69567
+    ],
+    "status": "live",
+    "vertical": 515,
+    "trails": 21,
+    "lifts": 5,
+    "glades": false,
+    "night": false,
+    "source": "https://openskimap.org/?obj=367ab5aa27576eec7a90701646bd99e9b689fb53"
+  },
+  {
+    "slug": "snow-ridge",
+    "name": "Snow Ridge",
+    "state": "NY",
+    "region": "NY",
+    "center": [
+      -75.42063,
+      43.6398
+    ],
+    "status": "live",
+    "vertical": 466,
+    "trails": 26,
+    "lifts": 5,
+    "glades": true,
+    "night": false,
+    "source": "https://openskimap.org/?obj=f30d1166d286a1c7eb53ac281736bfb0f7695f45"
+  },
+  {
+    "slug": "woods-valley",
+    "name": "Woods Valley",
+    "state": "NY",
+    "region": "NY",
+    "center": [
+      -75.37969,
+      43.2992
+    ],
+    "status": "live",
+    "vertical": 492,
+    "trails": 19,
+    "lifts": 2,
+    "glades": true,
+    "night": false,
+    "source": "https://openskimap.org/?obj=94b56a0c23e9d4ff76a42c933017a15ec1e67e5e"
+  },
+  {
+    "slug": "mount-southington",
+    "name": "Mount Southington Ski Area",
+    "state": "CT",
+    "region": "CT",
+    "center": [
+      -72.92914,
+      41.58137
+    ],
+    "status": "live",
+    "vertical": 364,
+    "trails": 14,
+    "lifts": 6,
+    "glades": false,
+    "night": true,
+    "source": "https://openskimap.org/?obj=f45fae331568dab0a9cc11b6e421d308b9526e11"
+  },
+  {
+    "slug": "powder-ridge",
+    "name": "Powder Ridge Mountain Park & Resort",
+    "state": "CT",
+    "region": "CT",
+    "center": [
+      -72.73887,
+      41.50224
+    ],
+    "status": "live",
+    "vertical": 423,
+    "trails": 16,
+    "lifts": 8,
+    "glades": false,
+    "night": false,
+    "source": "https://openskimap.org/?obj=fac42701c8f1addc2ed860fcdfd84ef6ee0cab75"
+  },
+  {
+    "slug": "thunder-ridge",
+    "name": "Thunder Ridge Ski Area",
+    "state": "NY",
+    "region": "NY",
+    "center": [
+      -73.58098,
+      41.50829
+    ],
+    "status": "live",
+    "vertical": 394,
+    "trails": 19,
+    "lifts": 6,
+    "glades": false,
+    "night": true,
+    "source": "https://openskimap.org/?obj=37fe3ad0ee6a598976687b5ed1c132c481d6188d"
+  },
+  {
+    "slug": "mont-rigaud",
+    "name": "Mont Rigaud",
+    "state": "QC",
+    "region": "QC",
+    "center": [
+      -74.33499,
+      45.4659
+    ],
+    "status": "live",
+    "vertical": 364,
+    "trails": 16,
+    "lifts": 3,
+    "glades": true,
+    "night": false,
+    "source": "https://openskimap.org/?obj=a960ae1969b583612b9bc118612c69c83bdbfb0b"
+  },
+  {
+    "slug": "ski-montcalm",
+    "name": "Ski Montcalm",
+    "state": "QC",
+    "region": "QC",
+    "center": [
+      -73.81957,
+      46.04167
+    ],
+    "status": "live",
+    "vertical": 371,
+    "trails": 22,
+    "lifts": 6,
+    "glades": true,
+    "night": false,
+    "source": "https://openskimap.org/?obj=e78367f7b4ea224123ad43adc096689d9199c5c7"
+  },
+  {
+    "slug": "ski-saint-bruno",
+    "name": "Ski Saint-Bruno",
+    "state": "QC",
+    "region": "QC",
+    "center": [
+      -73.33169,
+      45.55578
+    ],
+    "status": "live",
+    "vertical": 443,
+    "trails": 22,
+    "lifts": 7,
+    "glades": true,
+    "night": false,
+    "source": "https://openskimap.org/?obj=b6a4ea696c3ce7ff680fcb2878b769de28c9e155"
+  },
+  {
+    "slug": "cazenovia-ski-club",
+    "name": "Cazenovia Ski Club",
+    "state": "NY",
+    "region": "NY",
+    "center": [
+      -75.8527,
+      42.97715
+    ],
+    "status": "live",
+    "vertical": 479,
+    "trails": 13,
+    "lifts": 3,
+    "glades": true,
+    "night": false,
+    "source": "https://openskimap.org/?obj=0575eec7c7053baf19513b47ffce202a3f246f73"
+  },
+  {
+    "slug": "holiday-mountain",
+    "name": "Holiday Mountain",
+    "state": "NY",
+    "region": "NY",
+    "center": [
+      -74.61073,
+      41.62767
+    ],
+    "status": "live",
+    "vertical": 374,
+    "trails": 21,
+    "lifts": 5,
+    "glades": false,
+    "night": true,
+    "source": "https://openskimap.org/?obj=b899c8adf8c77b1dd1f0b52482a1c933c62c3a5b"
+  },
+  {
+    "slug": "lyndon-outing-club",
+    "name": "Lyndon Outing Club",
+    "state": "VT",
+    "region": "VT",
+    "center": [
+      -71.98355,
+      44.53207
+    ],
+    "status": "live",
+    "vertical": 404,
+    "trails": 17,
+    "lifts": 2,
+    "glades": false,
+    "night": false,
+    "source": "https://openskimap.org/?obj=b43bf93ce975155351dff3e60c15cdc11422ea59"
+  },
+  {
+    "slug": "bear-creek-mountain-resort-ski-slopes",
+    "name": "Bear Creek Mountain Resort",
+    "state": "PA",
+    "region": "PA",
+    "center": [
+      -75.62977,
+      40.47495
+    ],
+    "status": "live",
+    "vertical": 479,
+    "trails": 22,
+    "lifts": 6,
+    "glades": true,
+    "night": false,
+    "source": "https://openskimap.org/?obj=3078e997deb12b6686a9f0db8a3865acd3c0b733"
+  },
+  {
+    "slug": "big-boulder-ski-resort-area",
+    "name": "Big Boulder Ski Resort Area",
+    "state": "PA",
+    "region": "PA",
+    "center": [
+      -75.60144,
+      41.04832
+    ],
+    "status": "live",
+    "vertical": 377,
+    "trails": 18,
+    "lifts": 7,
+    "glades": true,
+    "night": false,
+    "source": "https://openskimap.org/?obj=d80406be9f977e44ccd65c57449b9ec22da23855"
+  },
+  {
+    "slug": "tussey-mountain",
+    "name": "Tussey Mountain",
+    "state": "PA",
+    "region": "PA",
+    "center": [
+      -77.75262,
+      40.76839
+    ],
+    "status": "live",
+    "vertical": 495,
+    "trails": 16,
+    "lifts": 3,
+    "glades": true,
+    "night": true,
+    "source": "https://openskimap.org/?obj=fd00fdefb3462da486a46ffe87a05820428c206d"
+  },
+  {
+    "slug": "belle-neige",
+    "name": "Belle Neige",
+    "state": "QC",
+    "region": "QC",
+    "center": [
+      -74.22002,
+      46.00202
+    ],
+    "status": "live",
+    "vertical": 423,
+    "trails": 25,
+    "lifts": 4,
+    "glades": true,
+    "night": false,
+    "source": "https://openskimap.org/?obj=33802bf489d7fa59096dcde101307d682fd6b1ec"
+  },
+  {
+    "slug": "centre-vorlage",
+    "name": "Centre Vorlage",
+    "state": "QC",
+    "region": "QC",
+    "center": [
+      -75.9381,
+      45.64482
+    ],
+    "status": "live",
+    "vertical": 433,
+    "trails": 22,
+    "lifts": 4,
+    "glades": true,
+    "night": false,
+    "source": "https://openskimap.org/?obj=fe2866748ad2d4d5363fc65ebf6d1a0f5395cd53"
+  },
+  {
+    "slug": "mont-cascades-ski",
+    "name": "Mont Cascades Ski",
+    "state": "QC",
+    "region": "QC",
+    "center": [
+      -75.84578,
+      45.58816
+    ],
+    "status": "live",
+    "vertical": 489,
+    "trails": 27,
+    "lifts": 6,
+    "glades": true,
+    "night": true,
+    "source": "https://openskimap.org/?obj=63b75cce88cfc42d7c7c6f6e7244b89144a395a6"
+  },
+  {
+    "slug": "mansfield-ski-club",
+    "name": "Mansfield Ski Club",
+    "state": "ON",
+    "region": "ON",
+    "center": [
+      -80.057,
+      44.19878
+    ],
+    "status": "live",
+    "vertical": 394,
+    "trails": 20,
+    "lifts": 6,
+    "glades": false,
+    "night": false,
+    "source": "https://openskimap.org/?obj=dce55b31a87b4bde8e7299c2081059c58a6bb346"
+  },
+  {
+    "slug": "mount-st-louis-moonstone",
+    "name": "Mount St. Louis Moonstone",
+    "state": "ON",
+    "region": "ON",
+    "center": [
+      -79.66641,
+      44.62296
+    ],
+    "status": "live",
+    "vertical": 515,
+    "trails": 41,
+    "lifts": 10,
+    "glades": false,
+    "night": true,
+    "source": "https://openskimap.org/?obj=59502ccf9594422399bf75afaa641f1943de0dc2"
+  },
+  {
+    "slug": "the-heights-ski-country-club",
+    "name": "The Heights Ski & Country Club",
+    "state": "ON",
+    "region": "ON",
+    "center": [
+      -79.68346,
+      44.55244
+    ],
+    "status": "live",
+    "vertical": 358,
+    "trails": 26,
+    "lifts": 5,
+    "glades": true,
+    "night": false,
+    "source": "https://openskimap.org/?obj=2cc476e8029cfdf456d8e261ff997c3fe57c8adf"
+  },
+  {
+    "slug": "buffalo-ski-club",
+    "name": "Buffalo Ski Club",
+    "state": "NY",
+    "region": "NY",
+    "center": [
+      -78.69604,
+      42.67729
+    ],
+    "status": "live",
+    "vertical": 476,
+    "trails": 37,
+    "lifts": 6,
+    "glades": false,
+    "night": false,
+    "source": "https://openskimap.org/?obj=1b3cf146441575653e9139beba2f246baa5a1ee8"
+  },
+  {
+    "slug": "lonesome-pine-trails",
+    "name": "Lonesome Pine Trails",
+    "state": "ME",
+    "region": "ME",
+    "center": [
+      -68.59487,
+      47.24245
+    ],
+    "status": "live",
+    "vertical": 436,
+    "trails": 18,
+    "lifts": 2,
+    "glades": true,
+    "night": true,
+    "source": "https://openskimap.org/?obj=91604b5bd1a440e66148432dca35dd2e723d8552"
+  },
+  {
+    "slug": "ski-sawmill-family",
+    "name": "Ski Sawmill Family Resort",
+    "state": "PA",
+    "region": "PA",
+    "center": [
+      -77.29161,
+      41.51745
+    ],
+    "status": "live",
+    "vertical": 364,
+    "trails": 12,
+    "lifts": 5,
+    "glades": true,
+    "night": false,
+    "source": "https://openskimap.org/?obj=b444752fcee1a3ce5745eb664c06e157ac98f52b"
+  },
+  {
+    "slug": "bryce",
+    "name": "Bryce Resort",
+    "state": "VA",
+    "region": "VA",
+    "center": [
+      -78.76671,
+      38.81373
+    ],
+    "status": "live",
+    "vertical": 433,
+    "trails": 12,
+    "lifts": 6,
+    "glades": false,
+    "night": false,
+    "source": "https://openskimap.org/?obj=03e8538093aa18eebbfc0cc34aea9e72737a5567"
+  },
+  {
+    "slug": "hidden-valley",
+    "name": "Hidden Valley Resort",
+    "state": "PA",
+    "region": "PA",
+    "center": [
+      -79.25252,
+      40.05892
+    ],
+    "status": "live",
+    "vertical": 489,
+    "trails": 36,
+    "lifts": 7,
+    "glades": true,
+    "night": false,
+    "source": "https://openskimap.org/?obj=04a5001a288a997399f4bca3661a2ee0d26e17e3"
+  },
+  {
+    "slug": "winterplace",
+    "name": "Winterplace Ski Resort",
+    "state": "WV",
+    "region": "WV",
+    "center": [
+      -81.11927,
+      37.59514
+    ],
+    "status": "live",
+    "vertical": 522,
+    "trails": 27,
+    "lifts": 10,
+    "glades": true,
+    "night": true,
+    "source": "https://openskimap.org/?obj=8cd0e5b9f5a6086fe6eb0135c29784435808d163"
+  },
+  {
+    "slug": "beaver-valley",
+    "name": "Beaver Valley Ski Club",
+    "state": "ON",
+    "region": "ON",
+    "center": [
+      -80.55124,
+      44.35636
+    ],
+    "status": "live",
+    "vertical": 486,
+    "trails": 30,
+    "lifts": 6,
+    "glades": true,
+    "night": false,
+    "source": "https://openskimap.org/?obj=0d9126b0f39537f2e8ae5b4be473496996b0bb00"
+  },
+  {
+    "slug": "ben-eoin",
+    "name": "Ski Ben Eoin",
+    "state": "NS",
+    "region": "NS",
+    "center": [
+      -60.4282,
+      45.97007
+    ],
+    "status": "live",
+    "vertical": 482,
+    "trails": 17,
+    "lifts": 2,
+    "glades": false,
+    "night": true,
+    "source": "https://openskimap.org/?obj=bf04287461fb1a2b0937a830a6a389d7cb2c74e2"
+  },
+  {
+    "slug": "devils-glen-country-club",
+    "name": "Devil's Glen Country Club",
+    "state": "ON",
+    "region": "ON",
+    "center": [
+      -80.20405,
+      44.35326
+    ],
+    "status": "live",
+    "vertical": 495,
+    "trails": 25,
+    "lifts": 4,
+    "glades": true,
+    "night": false,
+    "source": "https://openskimap.org/?obj=72cd57e1c500830358e8e621305f30712e81577d"
+  },
+  {
+    "slug": "mont-kanasuta",
+    "name": "Mont Kanasuta",
+    "state": "QC",
+    "region": "QC",
+    "center": [
+      -79.40309,
+      48.17901
+    ],
+    "status": "live",
+    "vertical": 482,
+    "trails": 15,
+    "lifts": 2,
+    "glades": true,
+    "night": true,
+    "source": "https://openskimap.org/?obj=381c03a5b99ba84aec5abd3c81d01ee1d3b49e10"
+  },
+  {
+    "slug": "mont-ti-basse",
+    "name": "Mont Ti-Basse",
+    "state": "QC",
+    "region": "QC",
+    "center": [
+      -68.17151,
+      49.28902
+    ],
+    "status": "live",
+    "vertical": 384,
+    "trails": 14,
+    "lifts": 4,
+    "glades": true,
+    "night": true,
+    "source": "https://openskimap.org/?obj=b8c26e882bd2f5562daf3cfb3a412082169cc511"
+  },
+  {
+    "slug": "ski-la-tuque",
+    "name": "Ski La Tuque",
+    "state": "QC",
+    "region": "QC",
+    "center": [
+      -72.77227,
+      47.43298
+    ],
+    "status": "live",
+    "vertical": 472,
+    "trails": 21,
+    "lifts": 3,
+    "glades": true,
+    "night": true,
+    "source": "https://openskimap.org/?obj=84c596d8f923fb8981e46034320bed205e76190c"
+  },
+  {
+    "slug": "mount-pleasant-of-edinboro",
+    "name": "Mount Pleasant of Edinboro",
+    "state": "PA",
+    "region": "PA",
+    "center": [
+      -80.07449,
+      41.85126
+    ],
+    "status": "live",
+    "vertical": 331,
+    "trails": 17,
+    "lifts": 4,
+    "glades": true,
+    "night": true,
+    "source": "https://openskimap.org/?obj=799d4b137a1bf1c3453a52674289932850537347"
+  },
+  {
+    "slug": "northeast-slopes",
+    "name": "Northeast Slopes",
+    "state": "VT",
+    "region": "VT",
+    "center": [
+      -72.25277,
+      44.07113
+    ],
+    "status": "live",
+    "vertical": 341,
+    "trails": 16,
+    "lifts": 3,
+    "glades": true,
+    "night": false,
+    "source": "https://openskimap.org/?obj=417415bae14bee212558f569ef31a58f65dea81a"
+  },
+  {
+    "slug": "peekn-peak",
+    "name": "Peek'n Peak Ski Area",
+    "state": "NY",
+    "region": "NY",
+    "center": [
+      -79.74043,
+      42.06384
+    ],
+    "status": "live",
+    "vertical": 351,
+    "trails": 25,
+    "lifts": 10,
+    "glades": true,
+    "night": true,
+    "source": "https://openskimap.org/?obj=4a70580006db14f084698eb63dc4db03e220ecda"
+  },
+  {
+    "slug": "blue-hills",
+    "name": "Blue Hills Ski Area",
+    "state": "MA",
+    "region": "MA",
+    "center": [
+      -71.11917,
+      42.21528
+    ],
+    "status": "live",
+    "vertical": 312,
+    "trails": 15,
+    "lifts": 4,
+    "glades": false,
+    "night": true,
+    "source": "https://openskimap.org/?obj=ce12cf879e40086a49f3c3f2a567e532b72a3ab6"
+  },
+  {
+    "slug": "otis-ridge",
+    "name": "Otis Ridge",
+    "state": "MA",
+    "region": "MA",
+    "center": [
+      -73.10131,
+      42.19546
+    ],
+    "status": "live",
+    "vertical": 318,
+    "trails": 12,
+    "lifts": 4,
+    "glades": true,
+    "night": true,
+    "source": "https://openskimap.org/?obj=89be4a538bd3cd39788d2b9685dc1238c4e3a8bd"
+  },
+  {
+    "slug": "titcomb-mountain",
+    "name": "Titcomb Mountain",
+    "state": "ME",
+    "region": "ME",
+    "center": [
+      -70.17141,
+      44.64825
+    ],
+    "status": "live",
+    "vertical": 305,
+    "trails": 17,
+    "lifts": 3,
+    "glades": true,
+    "night": false,
+    "source": "https://openskimap.org/?obj=c5187b505ff8b3fd4c96c3d657392a62a774c8ab"
+  },
+  {
+    "slug": "hidden-valley-highlands",
+    "name": "Hidden Valley Highlands Ski Area",
+    "state": "ON",
+    "region": "ON",
+    "center": [
+      -79.13223,
+      45.35457
+    ],
+    "status": "live",
+    "vertical": 328,
+    "trails": 13,
+    "lifts": 4,
+    "glades": true,
+    "night": false,
+    "source": "https://openskimap.org/?obj=8b869941b8a5773b1c7effe058eea475fd621518"
+  },
+  {
+    "slug": "horseshoe-valley",
+    "name": "Horseshoe Valley Resort",
+    "state": "ON",
+    "region": "ON",
+    "center": [
+      -79.67333,
+      44.54681
+    ],
+    "status": "live",
+    "vertical": 302,
+    "trails": 29,
+    "lifts": 6,
+    "glades": false,
+    "night": true,
+    "source": "https://openskimap.org/?obj=e60a38601caaf68c3154b8092bc6be2b478fef69"
+  },
+  {
+    "slug": "kamiskotia",
+    "name": "Mount Jamieson Resort",
+    "state": "ON",
+    "region": "ON",
+    "center": [
+      -81.54124,
+      48.5368
+    ],
+    "status": "live",
+    "vertical": 348,
+    "trails": 26,
+    "lifts": 2,
+    "glades": true,
+    "night": false,
+    "source": "https://openskimap.org/?obj=96c84b264a2ce5bc7030399ba773185df3def0ec"
+  },
+  {
+    "slug": "mont-video",
+    "name": "Mont Vidéo",
+    "state": "QC",
+    "region": "QC",
+    "center": [
+      -77.7799,
+      48.41684
+    ],
+    "status": "live",
+    "vertical": 325,
+    "trails": 20,
+    "lifts": 3,
+    "glades": true,
+    "night": true,
+    "source": "https://openskimap.org/?obj=a0f175e3a1d059925b58d52e8410deedf69303bd"
+  },
+  {
+    "slug": "station-petit-chic-chocs",
+    "name": "Station Petit Chic-Chocs",
+    "state": "QC",
+    "region": "QC",
+    "center": [
+      -66.69545,
+      49.05002
+    ],
+    "status": "live",
+    "vertical": 509,
+    "trails": 11,
+    "lifts": 1,
+    "glades": true,
+    "night": false,
+    "source": "https://openskimap.org/?obj=6bab1683240ee666dbbb98bea4dca85cc911e9f4"
+  },
+  {
+    "slug": "vallee-bleue",
+    "name": "Vallée Bleue",
+    "state": "QC",
+    "region": "QC",
+    "center": [
+      -74.21949,
+      46.02383
+    ],
+    "status": "live",
+    "vertical": 325,
+    "trails": 28,
+    "lifts": 3,
+    "glades": true,
+    "night": false,
+    "source": "https://openskimap.org/?obj=78688106352077e2f6ad2f2a55e1be73e5380f1e"
+  },
+  {
+    "slug": "lost-valley",
+    "name": "Lost Valley Ski Area",
+    "state": "ME",
+    "region": "ME",
+    "center": [
+      -70.28414,
+      44.13996
+    ],
+    "status": "live",
+    "vertical": 233,
+    "trails": 26,
+    "lifts": 3,
+    "glades": true,
+    "night": true,
+    "source": "https://openskimap.org/?obj=d6a722d4a7962b1014b2c3ba86fe813a9e423162"
+  },
+  {
+    "slug": "nashoba-valley",
+    "name": "Nashoba Valley Ski Area",
+    "state": "MA",
+    "region": "MA",
+    "center": [
+      -71.44876,
+      42.5426
+    ],
+    "status": "live",
+    "vertical": 230,
+    "trails": 17,
+    "lifts": 12,
+    "glades": true,
+    "night": true,
+    "source": "https://openskimap.org/?obj=60b83421587126e2d51ce3f1dab7da936f38f2f6"
+  },
+  {
+    "slug": "brimacombe",
+    "name": "Brimacombe",
+    "state": "ON",
+    "region": "ON",
+    "center": [
+      -78.5777,
+      44.02443
+    ],
+    "status": "live",
+    "vertical": 295,
+    "trails": 29,
+    "lifts": 7,
+    "glades": false,
+    "night": true,
+    "source": "https://openskimap.org/?obj=2d5c06eea65f3619ebb4dd2a81a49175e66f1c69"
+  },
+  {
+    "slug": "mark-arendz-provincial-ski-park-at-brookvale",
+    "name": "Mark Arendz Provincial Ski Park at Brookvale",
+    "state": "PE",
+    "region": "PE",
+    "center": [
+      -63.40947,
+      46.28045
+    ],
+    "status": "live",
+    "vertical": 223,
+    "trails": 17,
+    "lifts": 2,
+    "glades": true,
+    "night": false,
+    "source": "https://openskimap.org/?obj=058a5f1d15dac801fd40a796a114c0524536813f"
+  },
+  {
+    "slug": "snow-valley",
+    "name": "Snow Valley Ski Resort",
+    "state": "ON",
+    "region": "ON",
+    "center": [
+      -79.79092,
+      44.41032
+    ],
+    "status": "live",
+    "vertical": 285,
+    "trails": 47,
+    "lifts": 8,
+    "glades": false,
+    "night": true,
+    "source": "https://openskimap.org/?obj=894b95d4687e417cfe7c0f2bb534237dd082eef5"
   }
 ]

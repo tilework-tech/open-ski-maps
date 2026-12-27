@@ -1,0 +1,222 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "centre-de-ski-mont-bechervaise",
+  "name": "Centre de ski Mont Béchervaise",
+  "slug": "centre-de-ski-mont-bechervaise",
+  "region": "Ice Coast",
+  "state": "Québec",
+  "country": "CA",
+  "website": "https://www.montbechervaise.ca/",
+  "center": [
+    48.84163,
+    -64.54305
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -64.54654,
+    48.83626,
+    -64.53865,
+    48.84764
+  ],
+  "elevation": {
+    "summit_m": 343,
+    "base_m": 98
+  },
+  "lifts": {
+    "305994550": {
+      "name": "Télésiège quadruple",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "1033476159": {
+      "name": "Tapis magique",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "trails": {
+    "1028643463": {
+      "difficulty": null
+    },
+    "1028643464": {
+      "difficulty": null
+    }
+  },
+  "routes": {
+    "1029118563": {
+      "name": "Sous Bois",
+      "kind": "tour"
+    },
+    "1029118564": {
+      "name": "475",
+      "kind": "tour"
+    },
+    "1029118565": {
+      "name": "Buissonnière",
+      "kind": "tour"
+    },
+    "1029118566": {
+      "name": "Coulée",
+      "kind": "tour"
+    }
+  },
+  "backcountry": {
+    "1029118563": {
+      "accessLabel": "Check posted access and conditions at the chalet"
+    },
+    "1029118564": {
+      "accessLabel": "Check posted access and conditions at the chalet"
+    },
+    "1029118565": {
+      "accessLabel": "Check posted access and conditions at the chalet"
+    },
+    "1029118566": {
+      "accessLabel": "Check posted access and conditions at the chalet"
+    }
+  },
+  "lodges": {
+    "1033201934": {
+      "name": "Chalet Béchervaise",
+      "description": "At the base of the quad, above Rue Eden.",
+      "dining": "Check touring hours before climbing.",
+      "services": "Gaspé · Québec",
+      "url": "https://www.montbechervaise.ca/"
+    }
+  },
+  "places": {
+    "Sommet · Béchervaise": {
+      "kind": "station",
+      "coordinates": [
+        48.846486,
+        -64.542654
+      ]
+    }
+  },
+  "roads": [
+    "Boulevard de Saint-Majorique",
+    "Montée de Wakeham",
+    "Boulevard de York Sud",
+    "Rue Fontenelle",
+    "Rue Coffin",
+    "Boulevard de York Est",
+    "Rue Eden",
+    "Boulevard de Pointe-Navarre",
+    "Boulevard de Gaspé",
+    "Boulevard de Forillon"
+  ],
+  "areas": [
+    {
+      "name": "Lodge",
+      "coordinates": [
+        48.83636,
+        -64.542586
+      ]
+    },
+    {
+      "name": "Summit",
+      "coordinates": [
+        48.846486,
+        -64.542654
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        56,
+        30
+      ],
+      "elevation_m": 164.19354838709677,
+      "eye": [
+        400,
+        1440,
+        2283
+      ],
+      "icon": "peak",
+      "width_m": 3411,
+      "narrow": {
+        "target": [
+          78,
+          23
+        ],
+        "elevation_m": 164.8387096774194,
+        "eye": [
+          315,
+          1131,
+          1793
+        ]
+      }
+    },
+    {
+      "name": "Lodge",
+      "target": [
+        28,
+        588
+      ],
+      "elevation_m": 98.38709677419354,
+      "eye": [
+        180,
+        190,
+        245
+      ],
+      "icon": "camera",
+      "width_m": 448
+    },
+    {
+      "name": "Pitch",
+      "target": [
+        26,
+        0
+      ],
+      "elevation_m": 200.32258064516128,
+      "eye": [
+        187,
+        1450,
+        1068
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2263
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        26,
+        0
+      ],
+      "elevation_m": 200.32258064516128,
+      "eye": [
+        0,
+        4800,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 6000
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        48.846486,
+        -64.542654
+      ],
+      "elevation_m": 343
+    },
+    "base": {
+      "coordinates": [
+        48.83636,
+        -64.542586
+      ],
+      "elevation_m": 94
+    },
+    "nws": null
+  }
+}

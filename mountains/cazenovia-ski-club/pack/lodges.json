@@ -1,0 +1,13 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors · NYS Building Footprints · NYSERDA / Microsoft Release 1.1 · 2017",
+"lodges": [
+{"id":"lodge-nys-1208688","name":"A-frame Lodge","point":[-10,-24],"description":"Beside the tow lines at the base.","dining":"Bring drinking water and food. No concessions or rental equipment.","services":"5251 Rathbun Road, Cazenovia, NY","url":"https://skicaz.com/"}
+],
+"places": [
+{"id":"station-256497225","name":"T-Bar summit","kind":"station","point":[-496,37]}
+],
+"buildings": [
+{"name":"A-frame Lodge","path":[[-14,-15],[-15,-30],[-4,-31],[-4,-22],[-6,-22],[-5,-16],[-14,-15]]}
+]
+}

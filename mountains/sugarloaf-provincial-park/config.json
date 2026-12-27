@@ -1,0 +1,287 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "sugarloaf-provincial-park",
+  "name": "Sugarloaf Provincial Park",
+  "slug": "sugarloaf-provincial-park",
+  "region": "Ice Coast",
+  "state": "New Brunswick",
+  "country": "CA",
+  "website": "https://parcsugarloafpark.ca/",
+  "center": [
+    47.97889,
+    -66.69202
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -66.69725,
+    47.976,
+    -66.68561,
+    47.9829
+  ],
+  "elevation": {
+    "summit_m": 200,
+    "base_m": 43
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "lifts": {
+    "365004545": {
+      "name": "T-Bar",
+      "archetype": "surface",
+      "surface": "t-bar",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "365004549": {
+      "name": "Quad Chair",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "1309165884": {
+      "name": "Magic Carpet",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "trails": {
+    "365004544": {
+      "difficulty": null
+    },
+    "1309165885": {
+      "difficulty": null
+    }
+  },
+  "routes": {
+    "391223374": {
+      "name": "Nordic · Terry Fox Trail",
+      "kind": "tour"
+    },
+    "526158123": {
+      "name": "Nordic · XC-Ski Trail #3",
+      "kind": "tour"
+    },
+    "526158124": {
+      "name": "Nordic · XC Trail #2",
+      "kind": "tour"
+    },
+    "852792635": {
+      "name": "Nordic · XC-Trail #1",
+      "kind": "tour"
+    },
+    "852792636": {
+      "name": "Nordic · XC-Ski Trail #4",
+      "kind": "tour"
+    },
+    "1466816529": {
+      "name": "Nordic · Connector",
+      "kind": "tour"
+    },
+    "1466816530": {
+      "name": "Nordic · Connector",
+      "kind": "tour"
+    },
+    "1466816531": {
+      "name": "Nordic · Connector",
+      "kind": "tour"
+    },
+    "1466816532": {
+      "name": "Nordic · Connector",
+      "kind": "tour"
+    },
+    "1466816533": {
+      "name": "Nordic · Connector",
+      "kind": "tour"
+    }
+  },
+  "backcountry": {
+    "391223374": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "526158123": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "526158124": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "852792635": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "852792636": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1466816529": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1466816530": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1466816531": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1466816532": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1466816533": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    }
+  },
+  "lodges": {
+    "350428857": {
+      "name": "Sugarloaf Base Lodge",
+      "description": "Beside the quad and beginner carpet in Atholville.",
+      "dining": "Ski and snowboard rentals, cafeteria and restaurant.",
+      "services": "596 Val-d’Amour Road, NB",
+      "url": "https://parcsugarloafpark.ca/"
+    }
+  },
+  "places": {
+    "Quad Chair · Top": {
+      "kind": "station",
+      "coordinates": [
+        47.976839,
+        -66.687345
+      ]
+    }
+  },
+  "roads": [
+    "Route 132 Ouest",
+    "Route 132 Est",
+    "Boulevard Perron Ouest",
+    "Route Gaspé Highway",
+    "Ramsay Street",
+    "Roseberry Street",
+    "Atholville Street",
+    "St-Quentin Street",
+    "Rue Notre Dame",
+    "Val d'Amour Road",
+    "Restigouche Drive",
+    "Vanier Street",
+    "Andrew Street",
+    "Water Street"
+  ],
+  "areas": [
+    {
+      "name": "Lodge",
+      "coordinates": [
+        47.982748,
+        -66.693708
+      ]
+    },
+    {
+      "name": "Summit",
+      "coordinates": [
+        47.976839,
+        -66.687345
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        -4,
+        -52
+      ],
+      "elevation_m": 79.67741935483878,
+      "eye": [
+        -452,
+        1120,
+        -1454
+      ],
+      "icon": "peak",
+      "width_m": 2363,
+      "narrow": {
+        "target": [
+          -45,
+          -24
+        ],
+        "elevation_m": 92.58064516129036,
+        "eye": [
+          -467,
+          1158,
+          -1503
+        ]
+      }
+    },
+    {
+      "name": "Lodge",
+      "target": [
+        -130,
+        -430
+      ],
+      "elevation_m": 46.774193548387075,
+      "eye": [
+        -84,
+        220,
+        -270
+      ],
+      "icon": "camera",
+      "width_m": 448
+    },
+    {
+      "name": "Pitch",
+      "target": [
+        0,
+        0
+      ],
+      "elevation_m": 124.19354838709683,
+      "eye": [
+        -273,
+        1350,
+        -877
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2041
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        0,
+        0
+      ],
+      "elevation_m": 124.19354838709683,
+      "eye": [
+        0,
+        7800,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 9750
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        47.976839,
+        -66.687345
+      ],
+      "elevation_m": 200
+    },
+    "base": {
+      "coordinates": [
+        47.982119,
+        -66.693989
+      ],
+      "elevation_m": 43
+    },
+    "nws": null
+  },
+  "attribution": [
+    {
+      "text": "Ground outside lidar coverage from NRCan MRDEM, 30 m. Contains information licensed under the Open Government Licence – Canada",
+      "url": "https://open.canada.ca/data/dataset/18752265-bda3-498c-a4ba-9dfe68cb98da",
+      "license": "OGL-Canada-2.0"
+    }
+  ]
+}

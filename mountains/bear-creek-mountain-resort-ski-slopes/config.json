@@ -1,0 +1,224 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "bear-creek-mountain-resort-ski-slopes",
+  "name": "Bear Creek Mountain Resort",
+  "slug": "bear-creek-mountain-resort-ski-slopes",
+  "region": "Ice Coast",
+  "state": "Pennsylvania",
+  "country": "US",
+  "website": "https://www.bcmountainresort.com/",
+  "center": [
+    40.47495,
+    -75.62977
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -75.63401,
+    40.46977,
+    -75.62559,
+    40.47969
+  ],
+  "elevation": {
+    "summit_m": 351,
+    "base_m": 205
+  },
+  "lifts": {
+    "140402464": {
+      "name": "E Lift",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "140402466": {
+      "name": "B Lift",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "140402467": {
+      "name": "A Lift",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "140402468": {
+      "name": "Learning Carpet",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "140402469": {
+      "name": "F Lift",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "140402470": {
+      "name": "Snowtubing Carpet",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "routes": {
+    "215833275": {
+      "name": "Multi-use · Hills at Lockridge Path",
+      "kind": "tour"
+    },
+    "620167850": {
+      "name": "Bear Creek Trail 1",
+      "kind": "hike"
+    }
+  },
+  "backcountry": {
+    "215833275": {
+      "accessLabel": "Paved multi-use path · Check snow and access"
+    },
+    "620167850": {
+      "accessLabel": "Seasonal access · Check with the resort"
+    }
+  },
+  "lodges": {
+    "281592888": {
+      "name": "Bear Creek Lodge",
+      "description": "Base complex beside the plaza and Discovery teaching area. Macungie, PA",
+      "services": "The Bear’s Den is on the upper level of the lodge.",
+      "url": "https://www.bcmountainresort.com/"
+    }
+  },
+  "places": {
+    "B Lift summit": {
+      "kind": "station",
+      "coordinates": [
+        40.4706,
+        -75.633178
+      ]
+    }
+  },
+  "roads": [
+    "Chestnut Street",
+    "State Street",
+    "Gap Road",
+    "Walker Road",
+    "Doe Mountain Lane",
+    "West Main Street"
+  ],
+  "areas": [
+    {
+      "name": "Lodge",
+      "coordinates": [
+        40.476373,
+        -75.625666
+      ]
+    },
+    {
+      "name": "Summit",
+      "coordinates": [
+        40.4706,
+        -75.633178
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Bear Creek",
+      "target": [
+        -25,
+        35
+      ],
+      "elevation_m": 274.51612903225805,
+      "eye": [
+        1550,
+        1050,
+        -510
+      ],
+      "width_m": 2425,
+      "narrow": {
+        "target": [
+          -20,
+          15
+        ],
+        "elevation_m": 275.80645161290323,
+        "eye": [
+          2970,
+          1970,
+          -900
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Discovery",
+      "target": [
+        195,
+        -170
+      ],
+      "elevation_m": 224.19354838709677,
+      "eye": [
+        480,
+        340,
+        -125
+      ],
+      "width_m": 752,
+      "icon": "camera"
+    },
+    {
+      "name": "F Lift",
+      "target": [
+        70,
+        -230
+      ],
+      "elevation_m": 264.19354838709677,
+      "eye": [
+        690,
+        520,
+        -280
+      ],
+      "width_m": 1135,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        -25,
+        40
+      ],
+      "elevation_m": 275.80645161290323,
+      "eye": [
+        0,
+        1930,
+        -1
+      ],
+      "width_m": 2413,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        40.4706,
+        -75.633178
+      ],
+      "elevation_m": 351
+    },
+    "base": {
+      "coordinates": [
+        40.476148,
+        -75.626515
+      ],
+      "elevation_m": 214
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/PHI/30,100/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KRDG/observations?limit=500",
+      "label": "NWS Mount Holly and KRDG"
+    }
+  }
+}

@@ -1,0 +1,236 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "otis-ridge",
+  "name": "Otis Ridge",
+  "slug": "otis-ridge",
+  "region": "Ice Coast",
+  "state": "Massachusetts",
+  "country": "US",
+  "website": "https://www.otisridge.com/",
+  "center": [
+    42.19546,
+    -73.10131
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -73.1047,
+    42.19281,
+    -73.09719,
+    42.1972
+  ],
+  "elevation": {
+    "summit_m": 475,
+    "base_m": 378
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "lifts": {
+    "255833618": {
+      "name": "Bunny Tow",
+      "archetype": "surface",
+      "surface": "rope",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "255833619": {
+      "name": "Double Chair",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "255833620": {
+      "name": "T-Bar",
+      "archetype": "surface",
+      "surface": "t-bar",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "255833621": {
+      "name": "Pony Tow",
+      "archetype": "surface",
+      "surface": "rope",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "trails": {
+    "407069359": {
+      "difficulty": null
+    }
+  },
+  "routes": {
+    "407069349": {
+      "name": "Lift Line",
+      "kind": "tour"
+    },
+    "407069352": {
+      "name": "J-Bar Line",
+      "kind": "tour"
+    }
+  },
+  "backcountry": {
+    "407069349": {
+      "accessLabel": "Off operator map · Check posted access"
+    },
+    "407069352": {
+      "accessLabel": "Off operator map · Check posted access"
+    }
+  },
+  "lodges": {
+    "214952601": {
+      "name": "Base Lodge",
+      "description": "At the Double Chair in Otis, Massachusetts. 159 Monterey Road, Otis, MA",
+      "services": "Look for the rental shop beside the T-bar.",
+      "url": "https://www.otisridge.com/"
+    },
+    "214952645": {
+      "name": "Grouse House",
+      "description": "Slopeside west of the base lodge. Monterey Road, Otis, MA",
+      "services": "Restaurant at the foot of the hill. Check current dining hours.",
+      "url": "https://www.otisridge.com/"
+    }
+  },
+  "places": {
+    "Double Chair unloading": {
+      "kind": "station",
+      "coordinates": [
+        42.193371,
+        -73.100741
+      ]
+    }
+  },
+  "roads": [
+    "West Center Road",
+    "North Main Road",
+    "Monterey Road",
+    "Harrington Road",
+    "Massachusetts Turnpike",
+    "South Main Road",
+    "North Main Street"
+  ],
+  "areas": [
+    {
+      "name": "Base Lodge",
+      "coordinates": [
+        42.196351,
+        -73.098368
+      ]
+    },
+    {
+      "name": "Grouse House",
+      "coordinates": [
+        42.196729,
+        -73.100196
+      ]
+    },
+    {
+      "name": "Summit",
+      "coordinates": [
+        42.193371,
+        -73.100741
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Otis Ridge",
+      "target": [
+        62,
+        15
+      ],
+      "elevation_m": 411.2903225806452,
+      "eye": [
+        130,
+        547,
+        -672
+      ],
+      "width_m": 1095,
+      "narrow": {
+        "target": [
+          0,
+          29
+        ],
+        "elevation_m": 411.2903225806452,
+        "eye": [
+          185,
+          820,
+          -1350
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Base",
+      "target": [
+        225,
+        -87
+      ],
+      "elevation_m": 385.48387096774195,
+      "eye": [
+        50,
+        202,
+        -290
+      ],
+      "width_m": 446,
+      "icon": "camera"
+    },
+    {
+      "name": "Ridge Run",
+      "target": [
+        36,
+        88
+      ],
+      "elevation_m": 441.61290322580646,
+      "eye": [
+        350,
+        310,
+        -235
+      ],
+      "width_m": 654,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        52,
+        48
+      ],
+      "elevation_m": 424.19354838709677,
+      "eye": [
+        0,
+        1120,
+        -1
+      ],
+      "width_m": 1400,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        42.193371,
+        -73.100741
+      ],
+      "elevation_m": 473
+    },
+    "base": {
+      "coordinates": [
+        42.196171,
+        -73.098247
+      ],
+      "elevation_m": 379
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/ALY/97,46/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KPSF/observations?limit=500",
+      "label": "NWS Albany and KPSF"
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"lodges": [
+{"id":"lodge-way-976088713","name":"Base Lodge","point":[181,-163],"description":"Beside the tow lines on Route 25.","dining":"Tickets, food and restrooms. Bring your own ski equipment.","services":"10397 VT Route 25, East Corinth, VT","url":"https://www.northeastslopes.org/"}
+],
+"places": [
+{"id":"station-759658202","name":"T-Bar top","kind":"station","point":[-187,105]}
+],
+"buildings": [
+{"path":[[159,-169],[161,-167],[164,-164],[166,-166],[168,-168],[163,-173],[159,-169]]},
+{"path":[[165,-158],[169,-162],[166,-166],[164,-164],[162,-162],[164,-160],[165,-158]]},
+{"name":"Base Lodge","path":[[173,-166],[182,-155],[189,-161],[180,-172],[173,-166]]},
+{"path":[[193,-147],[195,-149],[191,-154],[188,-152],[193,-147]]},
+{"path":[[167,-251],[182,-236],[188,-242],[173,-257],[167,-251]]},
+{"path":[[187,-238],[193,-232],[199,-239],[194,-244],[187,-238]]},
+{"path":[[223,-116],[230,-110],[233,-114],[225,-119],[223,-116]]}
+]
+}

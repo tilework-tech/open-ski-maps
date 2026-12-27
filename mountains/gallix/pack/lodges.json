@@ -1,0 +1,23 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"lodges": [
+{"id":"lodge-way-618332263","name":"Chalet principal","point":[19,0],"description":"Beside the chair on the east side of Mont-Trouble.","dining":"Arrange north sector access here.","services":"Gallix · Côte-Nord","url":"https://www.skigallix.com/"}
+],
+"places": [
+{"id":"station-258769298","name":"Mont-Trouble","kind":"station","point":[-715,107]}
+],
+"buildings": [
+{"path":[[4,55],[16,52],[13,35],[1,36],[4,55]]},
+{"name":"Chalet principal","path":[[34,19],[14,23],[4,-18],[25,-23],[34,19]]},
+{"path":[[22,-143],[27,-134],[32,-137],[27,-145],[22,-143]]},
+{"path":[[152,-60],[147,-53],[166,-41],[171,-49],[152,-60]]},
+{"path":[[57,-82],[59,-75],[67,-77],[65,-84],[57,-82]]},
+{"name":"Embarcadère Station Gallix","path":[[-59,60],[-53,60],[-48,59],[-48,78],[-58,78],[-59,60]]},
+{"name":"Refuge Station Gallix","path":[[-591,-401],[-585,-397],[-580,-404],[-586,-408],[-591,-401]]},
+{"name":"Débarcadère Station Gallix","path":[[-713,112],[-719,113],[-719,103],[-713,103],[-713,112]]},
+{"path":[[-729,104],[-729,99],[-736,99],[-736,105],[-729,104]]},
+{"name":"Belvédère","path":[[-778,207],[-772,207],[-772,216],[-778,216],[-778,207]]},
+{"name":"Petit Belvédère","path":[[-637,-194],[-638,-196],[-636,-197],[-635,-194],[-637,-194]]}
+]
+}

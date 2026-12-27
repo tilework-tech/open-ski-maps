@@ -1,0 +1,29 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"305994551","name":"Casse-cou","difficulty":"expert","path":[[-90,169],[-133,220],[-169,264]],"lit":false,"glade":false,"length_m":127,"drop_m":27,"maxSlope_deg":17},
+{"id":"305994552","name":"Petit sauteur","difficulty":"easy","path":[[50,277],[37,360],[14,420],[-16,445]],"lit":false,"glade":false,"length_m":192,"drop_m":44,"maxSlope_deg":19},
+{"id":"305994553","name":"Carrefour","difficulty":"easy","path":[[63,93],[54,114],[45,142],[32,173],[12,215],[0,242],[-13,286],[-17,321],[-20,373],[-16,445],[-15,470],[-10,503]],"lit":false,"glade":false,"length_m":436,"drop_m":93,"maxSlope_deg":18},
+{"id":"305994554","name":"Challenge","difficulty":"intermediate","path":[[202,41],[211,57],[208,105],[170,238],[140,347],[102,443],[97,456],[54,518],[13,521]],"lit":false,"glade":false,"length_m":565,"drop_m":113,"maxSlope_deg":21},
+{"id":"305994555","name":"Chic-Choc","difficulty":"intermediate","path":[[29,-540],[53,-518],[57,-509],[54,-425],[52,-380],[53,-349],[54,-344],[66,-318],[70,-288],[58,-159],[57,-107],[56,-81],[57,-23],[70,31],[63,93]],"lit":false,"glade":false,"length_m":669,"drop_m":151,"maxSlope_deg":23},
+{"id":"305994556","name":"Demi-Lune","difficulty":"expert","path":[[-169,-354],[-120,-314],[-112,-262],[-96,-205],[-93,-172],[-101,-128],[-125,-48],[-121,6],[-124,79],[-129,152],[-133,220]],"lit":false,"glade":false,"length_m":621,"drop_m":138,"maxSlope_deg":29},
+{"id":"305994558","name":"Familiale","difficulty":"easy","path":[[29,-540],[47,-556],[53,-564],[82,-598],[103,-613],[131,-606],[179,-582],[200,-561],[272,-480],[286,-446],[280,-417],[270,-405],[245,-373],[223,-333],[218,-287],[217,-274],[222,-241],[226,-199],[231,-138],[233,-91],[220,-22],[215,3],[211,21],[202,41]],"lit":false,"glade":false,"length_m":885,"drop_m":132,"maxSlope_deg":21},
+{"id":"305994561","name":"Imprévue","difficulty":"expert","path":[[-5,-399],[-5,-338],[-13,-310],[-14,-268],[-16,-189],[-19,-172],[-30,-99],[-33,-19],[-52,46],[-52,74],[-44,121],[-60,178],[-54,241],[-61,321],[-69,388],[-79,435]],"lit":false,"glade":false,"length_m":870,"drop_m":202,"maxSlope_deg":22},
+{"id":"305994563","name":"Interdite","difficulty":"expert","path":[[57,-509],[81,-484],[94,-434],[117,-347],[141,-238],[149,-201],[178,-79],[189,-23],[202,41],[189,80],[168,138],[119,261],[95,326],[67,402],[38,484],[13,521]],"lit":false,"glade":false,"length_m":1120,"drop_m":241,"maxSlope_deg":23},
+{"id":"305994564","name":"McCallum","difficulty":"intermediate","path":[[5,-520],[7,-493],[9,-468],[5,-429],[-5,-399],[-38,-343],[-58,-308],[-58,-242],[-54,-207],[-54,-180],[-62,-128],[-64,-75],[-64,-27],[-86,23],[-91,109],[-90,169],[-83,253],[-93,325],[-91,415]],"lit":false,"glade":false,"length_m":987,"drop_m":232,"maxSlope_deg":21},
+{"id":"305994566","name":"Mur","difficulty":"expert","path":[[107,-463],[158,-435],[209,-406],[245,-373]],"lit":false,"glade":false,"length_m":178,"drop_m":55,"maxSlope_deg":39},
+{"id":"305994567","name":"Sournoise","difficulty":"advanced","path":[[29,-540],[60,-539],[76,-531],[102,-503],[107,-463],[115,-428],[134,-376],[137,-361],[144,-315],[174,-263],[196,-202],[220,-160],[231,-138]],"lit":false,"glade":false,"length_m":491,"drop_m":104,"maxSlope_deg":26},
+{"id":"305994569","name":"Surprise","difficulty":"intermediate","path":[[29,-540],[17,-534],[5,-520],[-30,-498],[-98,-441],[-146,-391],[-169,-354],[-173,-340],[-172,-333],[-170,-322],[-167,-285],[-166,-241],[-165,-224],[-172,-161],[-196,-67],[-213,30],[-219,75],[-211,122],[-183,188],[-169,264],[-129,349],[-91,415],[-79,435],[-52,472],[-10,503],[13,521]],"lit":false,"glade":false,"length_m":1258,"drop_m":245,"maxSlope_deg":25},
+{"id":"305994576","name":"Chasse-Neige","difficulty":"easy","path":[[146,78],[103,121],[83,154],[81,171],[83,191],[91,213],[86,235],[80,248],[50,277],[-17,321]],"lit":false,"glade":false,"length_m":327,"drop_m":72,"maxSlope_deg":18},
+{"id":"1028643461","name":"Chute","difficulty":"expert","path":[[60,-539],[72,-555],[91,-554],[119,-533],[150,-514],[185,-492],[217,-456],[244,-429],[255,-418],[270,-405]],"lit":false,"glade":false,"length_m":286,"drop_m":69,"maxSlope_deg":33},
+{"id":"1028643462","name":"Cachetière","difficulty":"advanced","path":[[137,-361],[160,-343],[192,-309],[207,-295],[218,-287]],"lit":false,"glade":false,"length_m":115,"drop_m":30,"maxSlope_deg":31},
+{"id":"1028643463","name":"Traverse","difficulty":null,"path":[[102,443],[76,444],[52,448],[26,449],[-15,470]],"lit":false,"glade":false,"length_m":123,"drop_m":10,"maxSlope_deg":18},
+{"id":"1028643464","name":"Jet","difficulty":null,"path":[[29,-540],[33,-474],[27,-390],[24,-322],[19,-279],[10,-161],[3,-95],[-11,38],[-19,142],[-29,265],[-39,355],[-46,425],[-52,472]],"lit":false,"glade":false,"length_m":1046,"drop_m":241,"maxSlope_deg":23},
+{"id":"1028643465","name":"Conquête","difficulty":"advanced","path":[[24,-322],[30,-306],[27,-246],[25,-195],[23,-96],[22,-31],[20,28],[18,148],[15,236],[15,286],[12,376],[14,420]],"lit":false,"glade":false,"length_m":764,"drop_m":175,"maxSlope_deg":24},
+{"id":"1028643466","name":"Vieux Chemin","difficulty":"easy","path":[[-120,-314],[-92,-284],[-66,-250],[-58,-242],[-36,-190],[-25,-177],[-19,-172]],"lit":false,"glade":false,"length_m":180,"drop_m":32,"maxSlope_deg":20},
+{"id":"1028643467","name":"La promenade","difficulty":"easy","path":[[57,-107],[98,-67],[166,-4],[202,41]],"lit":false,"glade":false,"length_m":209,"drop_m":19,"maxSlope_deg":15},
+{"id":"1028643469","name":"Passe","difficulty":"easy","path":[[202,41],[171,65],[146,78],[116,73],[99,80],[63,93]],"lit":false,"glade":false,"length_m":156,"drop_m":19,"maxSlope_deg":17},
+{"id":"1029118562","name":"L'intrépide","difficulty":"advanced","path":[[-166,-241],[-140,-233],[-108,-223],[-81,-211],[-54,-207]],"lit":false,"glade":false,"length_m":120,"drop_m":21,"maxSlope_deg":22}
+]
+}

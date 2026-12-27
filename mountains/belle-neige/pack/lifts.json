@@ -1,0 +1,10 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"95596133","name":"Quad 1","path":[[278,69],[250,63],[235,60],[191,50],[138,38],[79,26],[12,11],[-66,-6],[-105,-15],[-153,-25],[-208,-37],[-240,-44]],"archetype":"quad","seats":4,"detachable":false,"rise_m":127,"minutes":4,"estimated":true,"terminal":"plain"},
+{"id":"258790457","name":"La Fenster","path":[[311,-3],[299,-4],[264,-8],[204,-14],[140,-21],[67,-29],[18,-34],[-52,-41],[-126,-49],[-203,-57],[-241,-61]],"archetype":"quad","seats":4,"detachable":false,"rise_m":125,"minutes":4.1,"estimated":true,"terminal":"plain"},
+{"id":"258790458","name":"Tapis magique","path":[[329,-47],[264,-91]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":14,"minutes":1.9,"estimated":true,"terminal":"plain"},
+{"id":"258790459","name":"T-bar 4","path":[[343,-92],[108,-298]],"archetype":"surface","surface":"t-bar","seats":2,"detachable":false,"rise_m":52,"minutes":2.3,"estimated":true,"terminal":"plain"}
+]
+}

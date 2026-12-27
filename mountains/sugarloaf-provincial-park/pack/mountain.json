@@ -1,0 +1,250 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "sugarloaf-provincial-park",
+  "slug": "sugarloaf-provincial-park",
+  "name": "Sugarloaf Provincial Park",
+  "region": "Ice Coast",
+  "state": "New Brunswick",
+  "country": "CA",
+  "website": "https://parcsugarloafpark.ca/",
+  "center": [
+    47.97889,
+    -66.69202
+  ],
+  "bounds": [
+    -66.77238883939359,
+    47.92492826426681,
+    -66.61165116060641,
+    48.03285173573319
+  ],
+  "timezone": "America/Moncton",
+  "projection": {
+    "origin": [
+      47.97889,
+      -66.69202
+    ],
+    "metersPerDegree": [
+      111189.9,
+      74655.8
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 200,
+    "base_m": 43
+  },
+  "stats": {
+    "lifts": 3,
+    "trails": 15,
+    "vertical_m": 157,
+    "trailLength_km": 7.4,
+    "easy": 3,
+    "intermediate": 5,
+    "advanced": 5,
+    "expert": 0,
+    "glades": 0,
+    "areas": 0,
+    "lit": 3,
+    "longestRun_m": 1109
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Lodge",
+      "point": [
+        -126,
+        -429
+      ]
+    },
+    {
+      "name": "Summit",
+      "point": [
+        349,
+        228
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        -4,
+        -52
+      ],
+      "elevation_m": 79.67741935483878,
+      "eye": [
+        -452,
+        1120,
+        -1454
+      ],
+      "icon": "peak",
+      "width_m": 2363,
+      "narrow": {
+        "target": [
+          -45,
+          -24
+        ],
+        "elevation_m": 92.58064516129036,
+        "eye": [
+          -467,
+          1158,
+          -1503
+        ]
+      }
+    },
+    {
+      "name": "Lodge",
+      "target": [
+        -130,
+        -430
+      ],
+      "elevation_m": 46.774193548387075,
+      "eye": [
+        -84,
+        220,
+        -270
+      ],
+      "icon": "camera",
+      "width_m": 448
+    },
+    {
+      "name": "Pitch",
+      "target": [
+        0,
+        0
+      ],
+      "elevation_m": 124.19354838709683,
+      "eye": [
+        -273,
+        1350,
+        -877
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2041
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        0,
+        0
+      ],
+      "elevation_m": 124.19354838709683,
+      "eye": [
+        0,
+        7800,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 9750
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        47.976839,
+        -66.687345
+      ],
+      "elevation_m": 200
+    },
+    "base": {
+      "coordinates": [
+        47.982119,
+        -66.693989
+      ],
+      "elevation_m": 43
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Forest gaps filled from ESA WorldCover 2021 v200",
+      "url": "https://esa-worldcover.org/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Lidar from NRCan HRDEM. Contains information licensed under the Open Government Licence – Canada",
+      "url": "https://open.canada.ca/data/dataset/957782bf-847c-4644-a757-e383c0057995",
+      "license": "OGL-Canada-2.0"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS",
+      "url": "https://registry.opendata.aws/terrain-tiles/"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Ground outside lidar coverage from NRCan MRDEM, 30 m. Contains information licensed under the Open Government Licence – Canada",
+      "url": "https://open.canada.ca/data/dataset/18752265-bda3-498c-a4ba-9dfe68cb98da",
+      "license": "OGL-Canada-2.0"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T13:46:46Z",
+    "by": "convert/convert.mjs",
+    "osm": "2026-12-27T13:32:36Z",
+    "elevation": [
+      "https://canelevation-dem.s3.ca-central-1.amazonaws.com/hrdem-lidar/NB-NBDNR-2016-1m-dtm.tif",
+      "https://canelevation-dem.s3.ca-central-1.amazonaws.com/hrdem-lidar/QC-600016_19_Gaspesie_MTM6_2016_2017-1m-dtm.tif",
+      "https://canelevation-dem.s3.ca-central-1.amazonaws.com/hrdem-lidar/QC-600020_08_Gaspesie_BasStLaurent_MTM6_2020-1m-dtm.tif"
+    ],
+    "warnings": [
+      "Sample operations only. Stream coverage may be incomplete. Cliff flags have no field verification."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

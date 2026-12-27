@@ -1,0 +1,41 @@
+[
+  {
+    "id": "mccauley-mountain-1",
+    "targetType": "pin",
+    "title": "Finding the chalet",
+    "body": "From Old Forge, follow McCauley Road to the base chalet near the rope tows. The resort offers free Wi-Fi inside.",
+    "category": "tip",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T13:49:00Z",
+    "coordinates": [
+      43.698019,
+      -74.963715
+    ]
+  },
+  {
+    "id": "mccauley-mountain-2",
+    "targetType": "pin",
+    "title": "Check the lift board",
+    "body": "The Big Chair is a triple. The resort lists one T-bar and a beginner conveyor. Two T-bar lines remain mapped and the new conveyor has no confirmed alignment. Check which lift serves your return before heading to Mac’s Back.",
+    "category": "access",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T13:49:00Z",
+    "coordinates": [
+      43.698019,
+      -74.963715
+    ]
+  },
+  {
+    "id": "mccauley-mountain-3",
+    "targetType": "pin",
+    "title": "Beyond the ski hill",
+    "body": "The North Country Trail is a hiking corridor. Its presence and the forest tracks shown here do not establish ski access. Check winter conditions and land boundaries locally.",
+    "category": "backcountry",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T13:49:00Z",
+    "coordinates": [
+      43.698019,
+      -74.963715
+    ]
+  }
+]

@@ -1,0 +1,240 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "smokey-mountain-ski-club",
+  "slug": "smokey-mountain-ski-club",
+  "name": "Smokey Mountain Ski Club",
+  "region": "Ice Coast",
+  "state": "Newfoundland and Labrador",
+  "country": "CA",
+  "website": "https://skismokey.ca/",
+  "center": [
+    52.97795,
+    -66.92094
+  ],
+  "bounds": [
+    -67.01026373003987,
+    52.92403481397913,
+    -66.83161626996014,
+    53.03186518602087
+  ],
+  "timezone": "America/Goose_Bay",
+  "projection": {
+    "origin": [
+      52.97795,
+      -66.92094
+    ],
+    "metersPerDegree": [
+      111285.9,
+      67171.4
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 810,
+    "base_m": 598
+  },
+  "stats": {
+    "lifts": 4,
+    "trails": 27,
+    "vertical_m": 212,
+    "trailLength_km": 10.3,
+    "easy": 11,
+    "intermediate": 7,
+    "advanced": 9,
+    "expert": 0,
+    "glades": 0,
+    "areas": 0,
+    "lit": 0,
+    "longestRun_m": 743
+  },
+  "nightSkiing": {
+    "available": null,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 30,
+      "cliffs": false,
+      "lidarShare": 0
+    }
+  },
+  "areas": [
+    {
+      "name": "Lodge",
+      "point": [
+        -30,
+        -67
+      ]
+    },
+    {
+      "name": "Summit",
+      "point": [
+        -826,
+        -12
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        -423,
+        76
+      ],
+      "elevation_m": 657.741935483871,
+      "eye": [
+        1748,
+        1333,
+        90
+      ],
+      "icon": "peak",
+      "width_m": 2750,
+      "narrow": {
+        "target": [
+          -438,
+          17
+        ],
+        "elevation_m": 673.2258064516129,
+        "eye": [
+          1966,
+          1499,
+          101
+        ]
+      }
+    },
+    {
+      "name": "Lodge",
+      "target": [
+        -33,
+        -70
+      ],
+      "elevation_m": 588.0645161290323,
+      "eye": [
+        312,
+        220,
+        16
+      ],
+      "icon": "camera",
+      "width_m": 478
+    },
+    {
+      "name": "Pitch",
+      "target": [
+        -455,
+        125
+      ],
+      "elevation_m": 682.258064516129,
+      "eye": [
+        1014,
+        1350,
+        52
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2112
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        -455,
+        125
+      ],
+      "elevation_m": 682.258064516129,
+      "eye": [
+        0,
+        7800,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 9750
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        52.978058,
+        -66.933237
+      ],
+      "elevation_m": 810
+    },
+    "base": {
+      "coordinates": [
+        52.977177,
+        -66.921952
+      ],
+      "elevation_m": 603
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS",
+      "url": "https://registry.opendata.aws/terrain-tiles/"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Ground outside lidar coverage from NRCan MRDEM, 30 m. Contains information licensed under the Open Government Licence – Canada",
+      "url": "https://open.canada.ca/data/dataset/18752265-bda3-498c-a4ba-9dfe68cb98da",
+      "license": "OGL-Canada-2.0"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T13:46:46Z",
+    "by": "convert/convert.mjs",
+    "osm": "2026-12-27T13:32:36Z",
+    "elevation": [
+      "https://canelevation-dem.s3.ca-central-1.amazonaws.com/mrdem-30/mrdem-30-dtm.tif"
+    ],
+    "warnings": [
+      "Sample operations only. Stream coverage may be incomplete. Cliff flags have no field verification.",
+      "30 m MRDEM only. No cliff estimates."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

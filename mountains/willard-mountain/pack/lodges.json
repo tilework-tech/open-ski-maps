@@ -1,0 +1,13 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"lodges": [
+{"id":"lodge-way-107447937","name":"Willard Mountain Ski Lodge","point":[312,60],"description":"East of the two summit chairs.","dining":"Find Colonel’s Canteen and the Thirst Aid Room here.","services":"The Intervale Road, Greenwich, New York","url":"https://www.willardmountain.com/"}
+],
+"places": [
+{"id":"station-137723324","name":"Summit chairs","kind":"station","point":[-221,78]}
+],
+"buildings": [
+{"name":"Willard Mountain Ski Lodge","path":[[290,87],[297,75],[297,69],[288,64],[292,55],[302,61],[302,47],[309,41],[315,44],[322,30],[334,37],[328,48],[333,51],[327,63],[331,64],[328,70],[321,66],[315,75],[308,71],[297,90],[290,87]]}
+]
+}

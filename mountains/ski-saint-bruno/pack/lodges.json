@@ -1,0 +1,15 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"lodges": [
+{"id":"lodge-way-910261273","name":"Chalet Saint-Bruno","point":[-229,-314],"description":"Between the A and B chairlifts on the north side.","dining":"Check the ski school meeting point before heading to a carpet.","services":"550 rang des Vingt-Cinq Est, Saint-Bruno-de-Montarville","url":"https://skisaintbruno.ca/conditions-de-glisse/"}
+],
+"places": [
+{"id":"station-51128460","name":"A summit","kind":"station","point":[233,37]}
+],
+"buildings": [
+{"path":[[-185,-326],[-202,-309],[-196,-303],[-205,-294],[-181,-272],[-156,-298],[-185,-326]]},
+{"name":"Chalet Saint-Bruno","path":[[-255,-318],[-228,-291],[-218,-300],[-229,-311],[-215,-325],[-232,-342],[-255,-318]]},
+{"path":[[-464,-495],[-449,-479],[-429,-497],[-443,-514],[-464,-495]]}
+]
+}

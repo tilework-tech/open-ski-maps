@@ -1,0 +1,207 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "ski-la-tuque",
+  "name": "Ski La Tuque",
+  "slug": "ski-la-tuque",
+  "region": "Ice Coast",
+  "state": "Québec",
+  "country": "CA",
+  "website": "https://www.ville.latuque.qc.ca/fr/loisirs-et-culture/ski-la-tuque/informations-generales",
+  "center": [
+    47.43298,
+    -72.77227
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -72.77672,
+    47.42912,
+    -72.76684,
+    47.43637
+  ],
+  "elevation": {
+    "summit_m": 313,
+    "base_m": 169
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "lifts": {
+    "354951123": {
+      "name": "T-bar",
+      "archetype": "surface",
+      "surface": "t-bar",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "354951125": {
+      "name": "Tapis magique",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "354951130": {
+      "name": "Télésiège double",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "trails": {
+    "354951132": {
+      "difficulty": null
+    },
+    "354951154": {
+      "glade": true
+    },
+    "354951159": {
+      "glade": true
+    },
+    "1569775183": {
+      "glade": true
+    },
+    "1569775184": {
+      "difficulty": null
+    },
+    "1569775185": {
+      "difficulty": null
+    }
+  },
+  "lodges": {
+    "502205475": {
+      "name": "Chalet Ski La Tuque",
+      "description": "Beside the T-bar and the school slope.",
+      "dining": "Terrace and Bar l’Avalanche.",
+      "services": "700 rue Desbiens, La Tuque",
+      "url": "https://www.ville.latuque.qc.ca/fr/loisirs-et-culture/ski-la-tuque/informations-generales"
+    }
+  },
+  "places": {
+    "Télésiège double · Summit": {
+      "kind": "station",
+      "coordinates": [
+        47.429751,
+        -72.769791
+      ]
+    }
+  },
+  "roads": [
+    "Rue Desbiens",
+    "Rue Saint-François",
+    "Route 155 Nord"
+  ],
+  "areas": [
+    {
+      "name": "Chalet",
+      "coordinates": [
+        47.435094,
+        -72.775968
+      ]
+    },
+    {
+      "name": "Summit",
+      "coordinates": [
+        47.429751,
+        -72.769791
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        128,
+        5
+      ],
+      "elevation_m": 188.70967741935488,
+      "eye": [
+        -816,
+        792,
+        -1148
+      ],
+      "icon": "peak",
+      "width_m": 2020,
+      "narrow": {
+        "target": [
+          103,
+          -32
+        ],
+        "elevation_m": 246.1290322580645,
+        "eye": [
+          -910,
+          1085,
+          -1240
+        ]
+      }
+    },
+    {
+      "name": "Chalet",
+      "target": [
+        -285,
+        -230
+      ],
+      "elevation_m": 184.8387096774194,
+      "eye": [
+        -174,
+        190,
+        -244
+      ],
+      "icon": "camera",
+      "width_m": 444
+    },
+    {
+      "name": "Pitch",
+      "target": [
+        -5,
+        45
+      ],
+      "elevation_m": 240.32258064516128,
+      "eye": [
+        -493,
+        1700,
+        -693
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2376
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        -5,
+        45
+      ],
+      "elevation_m": 240.32258064516128,
+      "eye": [
+        0,
+        5700,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 7125
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        47.429751,
+        -72.769791
+      ],
+      "elevation_m": 312
+    },
+    "base": {
+      "coordinates": [
+        47.435094,
+        -72.775968
+      ],
+      "elevation_m": 170
+    },
+    "nws": null
+  }
+}

@@ -1,0 +1,259 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "lyndon-outing-club",
+  "name": "Lyndon Outing Club",
+  "slug": "lyndon-outing-club",
+  "region": "Ice Coast",
+  "state": "Vermont",
+  "country": "US",
+  "website": "https://www.skilyndon.com/",
+  "center": [
+    44.53207,
+    -71.98355
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -71.98753,
+    44.52909,
+    -71.97974,
+    44.53526
+  ],
+  "elevation": {
+    "summit_m": 381,
+    "base_m": 258
+  },
+  "lifts": {
+    "105084501": null,
+    "235742400": null,
+    "235742403": null,
+    "759623467": {
+      "name": "T-Bar",
+      "archetype": "surface",
+      "surface": "t-bar",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "759623975": {
+      "name": "Rope Tow",
+      "archetype": "surface",
+      "surface": "rope",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "trails": {
+    "759663843": {
+      "difficulty": "intermediate"
+    },
+    "1091104871": {
+      "difficulty": null
+    },
+    "1091104872": {
+      "difficulty": "intermediate"
+    },
+    "1091104873": {
+      "difficulty": "easy"
+    },
+    "1091104874": {
+      "difficulty": "advanced"
+    },
+    "1091104875": {
+      "difficulty": "advanced"
+    },
+    "1091104876": {
+      "difficulty": "intermediate"
+    },
+    "1091104877": {
+      "difficulty": null
+    },
+    "1091104878": {
+      "difficulty": "intermediate"
+    },
+    "1091104879": {
+      "difficulty": "advanced"
+    },
+    "1091104880": {
+      "difficulty": "expert"
+    },
+    "1091104881": {
+      "difficulty": null
+    },
+    "1091104882": {
+      "difficulty": "intermediate"
+    },
+    "1091104883": {
+      "difficulty": null
+    },
+    "1091104884": {
+      "difficulty": null
+    },
+    "1091104885": {
+      "difficulty": null
+    },
+    "1091104886": {
+      "difficulty": null
+    },
+    "1091104887": {
+      "difficulty": null
+    }
+  },
+  "routes": {
+    "562507918": {
+      "name": "Red Trail",
+      "kind": "hike"
+    },
+    "1533002885": {
+      "name": "Campfire Loop",
+      "kind": "hike"
+    }
+  },
+  "backcountry": {
+    "562507918": {
+      "accessLabel": "Hiking route · Check seasonal access"
+    },
+    "1533002885": {
+      "accessLabel": "Kingdom Trails · Check winter access and pass requirements"
+    }
+  },
+  "lodges": {
+    "759624371": {
+      "name": "Lyndon Outing Club Lodge",
+      "description": "At the foot of the rope tow on Lily Pond Road.",
+      "dining": "Check the club’s snow report for volunteer-run sessions.",
+      "services": "1580 Lily Pond Road, Lyndonville, VT",
+      "url": "https://www.skilyndon.com/"
+    }
+  },
+  "places": {
+    "T-Bar summit": {
+      "kind": "station",
+      "coordinates": [
+        44.531989,
+        -71.980979
+      ]
+    }
+  },
+  "roads": [
+    "Lynburke Road",
+    "Broad Street",
+    "Hill Street",
+    "Lily Pond Road",
+    "Depot Street",
+    "Main Street",
+    "Memorial Drive"
+  ],
+  "areas": [
+    {
+      "name": "Base lodge",
+      "coordinates": [
+        44.533339,
+        -71.987267
+      ]
+    },
+    {
+      "name": "Summit",
+      "coordinates": [
+        44.531989,
+        -71.980979
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Lyndon Outing Club",
+      "target": [
+        -45,
+        0
+      ],
+      "elevation_m": 294.51612903225805,
+      "eye": [
+        -945,
+        540,
+        330
+      ],
+      "width_m": 1422,
+      "narrow": {
+        "target": [
+          -32,
+          -16
+        ],
+        "elevation_m": 311.2903225806452,
+        "eye": [
+          -1290,
+          595,
+          -70
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "T-Bar",
+      "target": [
+        115,
+        4
+      ],
+      "elevation_m": 359.6774193548387,
+      "eye": [
+        -440,
+        260,
+        -180
+      ],
+      "width_m": 677,
+      "icon": "camera"
+    },
+    {
+      "name": "Rope tow",
+      "target": [
+        -215,
+        -133
+      ],
+      "elevation_m": 274.51612903225805,
+      "eye": [
+        -288,
+        170,
+        91
+      ],
+      "width_m": 433,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        -30,
+        0
+      ],
+      "elevation_m": 308.06451612903226,
+      "eye": [
+        0,
+        1090,
+        1
+      ],
+      "width_m": 1363,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        44.531989,
+        -71.980979
+      ],
+      "elevation_m": 381
+    },
+    "base": {
+      "coordinates": [
+        44.532547,
+        -71.986625
+      ],
+      "elevation_m": 258
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/BTV/129,66/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KCDA/observations?limit=500",
+      "label": "NWS Burlington and KCDA"
+    }
+  }
+}

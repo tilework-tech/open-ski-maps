@@ -1,0 +1,249 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "bryce",
+  "slug": "bryce",
+  "name": "Bryce Resort",
+  "region": "Ice Coast",
+  "state": "Virginia",
+  "country": "US",
+  "website": "https://bryceresort.com/",
+  "center": [
+    38.81373,
+    -78.76671
+  ],
+  "bounds": [
+    -78.8357922424096,
+    38.759681788995785,
+    -78.69762775759041,
+    38.867778211004214
+  ],
+  "timezone": "America/New_York",
+  "projection": {
+    "origin": [
+      38.81373,
+      -78.76671
+    ],
+    "metersPerDegree": [
+      111012,
+      86853
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 515,
+    "base_m": 383
+  },
+  "stats": {
+    "lifts": 6,
+    "trails": 12,
+    "vertical_m": 132,
+    "trailLength_km": 4.5,
+    "easy": 4,
+    "intermediate": 6,
+    "advanced": 2,
+    "expert": 0,
+    "glades": 0,
+    "areas": 0,
+    "lit": 0,
+    "longestRun_m": 821
+  },
+  "nightSkiing": {
+    "available": null,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Main Lodge",
+      "point": [
+        82,
+        -408
+      ]
+    },
+    {
+      "name": "Summit",
+      "point": [
+        -128,
+        366
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Bryce",
+      "target": [
+        24,
+        33
+      ],
+      "elevation_m": 410,
+      "eye": [
+        -781,
+        680,
+        -451
+      ],
+      "width_m": 1412,
+      "narrow": {
+        "target": [
+          10,
+          -6
+        ],
+        "elevation_m": 384.8387096774194,
+        "eye": [
+          -172,
+          829,
+          -1087
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Base",
+      "target": [
+        70,
+        -310
+      ],
+      "elevation_m": 400.32258064516134,
+      "eye": [
+        90,
+        300,
+        -370
+      ],
+      "width_m": 606,
+      "icon": "camera"
+    },
+    {
+      "name": "Chair 3",
+      "target": [
+        135,
+        306
+      ],
+      "elevation_m": 474.51612903225805,
+      "eye": [
+        480,
+        420,
+        110
+      ],
+      "width_m": 809,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        35,
+        20
+      ],
+      "elevation_m": 453.2258064516129,
+      "eye": [
+        0,
+        1740,
+        -1
+      ],
+      "width_m": 2175,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        38.810433,
+        -78.768184
+      ],
+      "elevation_m": 515
+    },
+    "base": {
+      "coordinates": [
+        38.816982,
+        -78.766457
+      ],
+      "elevation_m": 383
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/LWX/37,60/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KFRR/observations?limit=500",
+      "label": "NWS Sterling and KFRR"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo · NWS Sterling and KFRR",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T14:38:00.178Z",
+    "by": "convert/convert.mjs",
+    "osm": "2026-12-27T14:29:21Z",
+    "elevation": [
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VA_FEMA_R3_Northeast_2016/TIFF/USGS_one_meter_x68y431_VA_FEMA_R3_Northeast_2016.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VA_FEMA_R3_Northeast_2016/TIFF/USGS_one_meter_x68y430_VA_FEMA_R3_Northeast_2016.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VA_FEMA_R3_Northeast_2016/TIFF/USGS_one_meter_x69y431_VA_FEMA_R3_Northeast_2016.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VA_West_Chesapeake_Bay_Watershed_Lidar_2017_B17/TIFF/USGS_1M_17_x69y431_VA_West_Chesapeake_Bay_Watershed_Lidar_2017_B17.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VA_West_Chesapeake_Bay_Watershed_Lidar_2017_B17/TIFF/USGS_1M_17_x69y430_VA_West_Chesapeake_Bay_Watershed_Lidar_2017_B17.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VA_West_Chesapeake_Bay_Watershed_Lidar_2017_B17/TIFF/USGS_1M_17_x68y430_VA_West_Chesapeake_Bay_Watershed_Lidar_2017_B17.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VA_West_Chesapeake_Bay_Watershed_Lidar_2017_B17/TIFF/USGS_1M_17_x70y431_VA_West_Chesapeake_Bay_Watershed_Lidar_2017_B17.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VA_West_Chesapeake_Bay_Watershed_Lidar_2017_B17/TIFF/USGS_1M_17_x70y430_VA_West_Chesapeake_Bay_Watershed_Lidar_2017_B17.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VA_West_Chesapeake_Bay_Watershed_Lidar_2017_B17/TIFF/USGS_1M_17_x68y431_VA_West_Chesapeake_Bay_Watershed_Lidar_2017_B17.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VA_NorthernShenandoah_2020_D20/TIFF/USGS_1M_17_x70y430_VA_NorthernShenandoah_2020_D20.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VA_NorthernShenandoah_2020_D20/TIFF/USGS_1M_17_x69y430_VA_NorthernShenandoah_2020_D20.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VA_NorthernShenandoah_2020_D20/TIFF/USGS_1M_17_x70y431_VA_NorthernShenandoah_2020_D20.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VA_NorthernShenandoah_2020_D20/TIFF/USGS_1M_17_x68y430_VA_NorthernShenandoah_2020_D20.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VA_NorthernShenandoah_2020_D20/TIFF/USGS_1M_17_x69y431_VA_NorthernShenandoah_2020_D20.tif"
+    ],
+    "warnings": [
+      "Operations and waits are illustrative. Check posted access and closures. Terrain alerts lack field verification."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

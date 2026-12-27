@@ -1,0 +1,8 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"305994550","name":"Télésiège quadruple","path":[[13,521],[14,478],[14,432],[15,370],[16,305],[17,249],[17,235],[20,72],[21,-12],[23,-154],[24,-235],[25,-322],[27,-406],[28,-496],[29,-540]],"archetype":"quad","seats":4,"detachable":false,"rise_m":245,"minutes":7.9,"estimated":true,"terminal":"plain"},
+{"id":"1033476159","name":"Tapis magique","path":[[74,541],[121,480]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":11,"minutes":1.9,"estimated":true,"terminal":"plain"}
+]
+}

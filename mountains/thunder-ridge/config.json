@@ -1,0 +1,500 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "thunder-ridge",
+  "name": "Thunder Ridge Ski Area",
+  "slug": "thunder-ridge",
+  "region": "Ice Coast",
+  "state": "New York",
+  "country": "US",
+  "website": "https://thunderridgeski.com/",
+  "center": [
+    41.50829,
+    -73.58098
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -73.58534,
+    41.50448,
+    -73.57504,
+    41.51117
+  ],
+  "elevation": {
+    "summit_m": 267,
+    "base_m": 147
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "lifts": {
+    "256608942": {
+      "name": "You Can Do It",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "256609665": {
+      "name": "Double Chair",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "256609666": {
+      "name": "Thunder Bolt",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "256609667": {
+      "name": "Movin' Up",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "256609668": {
+      "name": "Triple Chair",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "256609670": {
+      "name": "Little Thunder Double",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "trails": {
+    "547309110": {
+      "difficulty": null
+    }
+  },
+  "corridors": {
+    "12149193": "South Spillway Trail",
+    "12149194": "Blue Trail",
+    "12149195": "North Spillway Trail",
+    "12149196": "Highlands Trail",
+    "12149198": "Yellow Trail",
+    "14532851": "Hudson Valley Greenway Trail (Pawling to Hopewell Junction)",
+    "14533203": "Hudson Valley Greenway Trail (Brewster to Pawling)",
+    "14543384": "Maybrook Trailway - hiking - Putnam Trailway to Hopewell Junction",
+    "17458780": "Deer Pond Farm Trails",
+    "19715820": "Cliff Trail"
+  },
+  "routes": {
+    "10184130": {
+      "name": "Deer Pond Farm Trails · Agneil Trail",
+      "kind": "hike"
+    },
+    "452615479": {
+      "name": "Yellow Trail",
+      "kind": "hike"
+    },
+    "452615485": {
+      "name": "South Spillway Trail",
+      "kind": "hike"
+    },
+    "452615488": {
+      "name": "North Spillway Trail",
+      "kind": "hike"
+    },
+    "452615499": {
+      "name": "Blue Trail",
+      "kind": "hike"
+    },
+    "452615503": {
+      "name": "Highlands Trail",
+      "kind": "hike"
+    },
+    "452615522": {
+      "name": "Highlands Trail",
+      "kind": "hike"
+    },
+    "452615572": {
+      "name": "Yellow Trail",
+      "kind": "hike"
+    },
+    "452798128": {
+      "name": "Highlands Trail · Highlands / Yellow Trail",
+      "kind": "hike"
+    },
+    "832421195": {
+      "name": "Hudson Valley Greenway Trail (Brewster to Pawling) · Maybrook Trailway",
+      "kind": "hike"
+    },
+    "832441496": {
+      "name": "Hudson Valley Greenway Trail (Brewster to Pawling) · Maybrook Trailway",
+      "kind": "hike"
+    },
+    "832441497": {
+      "name": "Hudson Valley Greenway Trail (Brewster to Pawling) · Maybrook Trailway",
+      "kind": "hike"
+    },
+    "832441498": {
+      "name": "Hudson Valley Greenway Trail (Brewster to Pawling) · Maybrook Trailway",
+      "kind": "hike"
+    },
+    "832441499": {
+      "name": "Hudson Valley Greenway Trail (Brewster to Pawling) · Maybrook Trailway",
+      "kind": "hike"
+    },
+    "832456197": {
+      "name": "Hudson Valley Greenway Trail (Brewster to Pawling) · Maybrook Trailway",
+      "kind": "hike"
+    },
+    "832456198": {
+      "name": "Hudson Valley Greenway Trail (Brewster to Pawling) · Maybrook Trailway",
+      "kind": "hike"
+    },
+    "832456199": {
+      "name": "Hudson Valley Greenway Trail (Brewster to Pawling) · Maybrook Trailway",
+      "kind": "hike"
+    },
+    "832456200": {
+      "name": "Hudson Valley Greenway Trail (Brewster to Pawling) · Maybrook Trailway",
+      "kind": "hike"
+    },
+    "832456201": {
+      "name": "Hudson Valley Greenway Trail (Brewster to Pawling) · Maybrook Trailway",
+      "kind": "hike"
+    },
+    "832456204": {
+      "name": "Hudson Valley Greenway Trail (Brewster to Pawling) · Maybrook Trailway",
+      "kind": "hike"
+    },
+    "832456205": {
+      "name": "Hudson Valley Greenway Trail (Brewster to Pawling) · Maybrook Trailway",
+      "kind": "hike"
+    },
+    "832465599": {
+      "name": "Hudson Valley Greenway Trail (Pawling to Hopewell Junction) · Maybrook Trailway",
+      "kind": "hike"
+    },
+    "1270967643": {
+      "name": "Deer Pond Farm Trails · Lady Bird Trail",
+      "kind": "hike"
+    },
+    "1270967644": {
+      "name": "Deer Pond Farm Trails · Upper Brook Trail",
+      "kind": "hike"
+    },
+    "1270967645": {
+      "name": "Deer Pond Farm Trails · Upper Brook Trail",
+      "kind": "hike"
+    },
+    "1270967646": {
+      "name": "Deer Pond Farm Trails · Old Appletree Trail",
+      "kind": "hike"
+    },
+    "1270967648": {
+      "name": "Deer Pond Farm Trails",
+      "kind": "hike"
+    },
+    "1270967649": {
+      "name": "Deer Pond Farm Trails · Cathedral Trail",
+      "kind": "hike"
+    },
+    "1270967650": {
+      "name": "Deer Pond Farm Trails",
+      "kind": "hike"
+    },
+    "1270967651": {
+      "name": "Deer Pond Farm Trails · Bilberry Trail",
+      "kind": "hike"
+    },
+    "1270967652": {
+      "name": "Deer Pond Farm Trails · Link Up Trail",
+      "kind": "hike"
+    },
+    "1270967658": {
+      "name": "Deer Pond Farm Trails · Cathedral Trail",
+      "kind": "hike"
+    },
+    "1270967661": {
+      "name": "Deer Pond Farm Trails · Upper Pines Trail",
+      "kind": "hike"
+    },
+    "1270967665": {
+      "name": "Deer Pond Farm Trails · Cathedral Trail",
+      "kind": "hike"
+    },
+    "1270967666": {
+      "name": "Deer Pond Farm Trails · Flat Top Mountain Trail",
+      "kind": "hike"
+    },
+    "1270967671": {
+      "name": "Deer Pond Farm Trails",
+      "kind": "hike"
+    },
+    "1270967672": {
+      "name": "Deer Pond Farm Trails · Bobcat Trail",
+      "kind": "hike"
+    },
+    "1270967673": {
+      "name": "Deer Pond Farm Trails · Highlands Trail",
+      "kind": "hike"
+    },
+    "1270967674": {
+      "name": "Deer Pond Farm Trails · Laurel Trail",
+      "kind": "hike"
+    },
+    "1270967678": {
+      "name": "Deer Pond Farm Trails · Oak Ledge Trail",
+      "kind": "hike"
+    },
+    "1270967681": {
+      "name": "Deer Pond Farm Trails · Dealy Trail",
+      "kind": "hike"
+    },
+    "1270967683": {
+      "name": "Deer Pond Farm Trails · Quail Trail",
+      "kind": "hike"
+    },
+    "1270967684": {
+      "name": "Deer Pond Farm Trails",
+      "kind": "hike"
+    },
+    "1270967686": {
+      "name": "Deer Pond Farm Trails · Lady Bird Trail",
+      "kind": "hike"
+    },
+    "1270967688": {
+      "name": "Deer Pond Farm Trails",
+      "kind": "hike"
+    },
+    "1271014032": {
+      "name": "Deer Pond Farm Trails · Big Bear Trail",
+      "kind": "hike"
+    },
+    "1271014033": {
+      "name": "Deer Pond Farm Trails · White Oak Trail",
+      "kind": "hike"
+    },
+    "1271014034": {
+      "name": "Deer Pond Farm Trails",
+      "kind": "hike"
+    },
+    "1271014035": {
+      "name": "Deer Pond Farm Trails · David Beers Trail",
+      "kind": "hike"
+    },
+    "1271014036": {
+      "name": "Deer Pond Farm Trails · Chris' Trail",
+      "kind": "hike"
+    },
+    "1271014039": {
+      "name": "Deer Pond Farm Trails · Greenwoods Trail",
+      "kind": "hike"
+    },
+    "1271014058": {
+      "name": "Deer Pond Farm Trails · Bobby's Field",
+      "kind": "hike"
+    },
+    "1271014059": {
+      "name": "Deer Pond Farm Trails · Carolyn's Trail",
+      "kind": "hike"
+    },
+    "1271014064": {
+      "name": "Deer Pond Farm Trails · Wolf Oaks Trail",
+      "kind": "hike"
+    },
+    "1271014067": {
+      "name": "Deer Pond Farm Trails · Bruce's Trail",
+      "kind": "hike"
+    },
+    "1271014068": {
+      "name": "Deer Pond Farm Trails · Ledges Loop Trail",
+      "kind": "hike"
+    },
+    "1271014074": {
+      "name": "Deer Pond Farm Trails · Big Bear Trail",
+      "kind": "hike"
+    },
+    "1271014076": {
+      "name": "Deer Pond Farm Trails · Kirkby View Trail",
+      "kind": "hike"
+    },
+    "1271014078": {
+      "name": "Deer Pond Farm Trails · Coyote Trail",
+      "kind": "hike"
+    },
+    "1271014090": {
+      "name": "Deer Pond Farm Trails · Big Bear Trail",
+      "kind": "hike"
+    },
+    "1271014091": {
+      "name": "Deer Pond Farm Trails · Meadow Trail",
+      "kind": "hike"
+    },
+    "1271014095": {
+      "name": "Deer Pond Farm Trails · Agneil Trail",
+      "kind": "hike"
+    },
+    "1271014098": {
+      "name": "Deer Pond Farm Trails · Lowlands Trail",
+      "kind": "hike"
+    },
+    "1271014099": {
+      "name": "Deer Pond Farm Trails · Old Stage Coach Road",
+      "kind": "hike"
+    },
+    "1442236978": {
+      "name": "Cliff Trail · Cliff Trail (yellow)",
+      "kind": "hike"
+    },
+    "1442236979": {
+      "name": "Cliff Trail · Cliff Trail (yellow)",
+      "kind": "hike"
+    },
+    "1442236980": {
+      "name": "Cliff Trail · Cliff Trail (yellow)",
+      "kind": "hike"
+    },
+    "1472953843": {
+      "name": "Blue Trail",
+      "kind": "hike"
+    }
+  },
+  "lodges": {
+    "Main Lodge": {
+      "name": "Main Lodge",
+      "description": "Beside the You Can Do It carpet.",
+      "dining": "Upstairs dining overlooks the beginner slope.",
+      "services": "50 Thunder Ridge Road, Patterson, NY",
+      "url": "https://thunderridgeski.com/"
+    }
+  },
+  "places": {
+    "Double Chair top": {
+      "kind": "station",
+      "coordinates": [
+        41.508668,
+        -73.575794
+      ]
+    }
+  },
+  "roads": [
+    "Thunder Ridge Road",
+    "Birch Hill Road",
+    "State Highway 22",
+    "State Highway 55"
+  ],
+  "areas": [
+    {
+      "name": "Main Lodge",
+      "coordinates": [
+        41.508794,
+        -73.584466
+      ]
+    },
+    {
+      "name": "Double top",
+      "coordinates": [
+        41.508668,
+        -73.575794
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Overview",
+      "target": [
+        -26,
+        32
+      ],
+      "elevation_m": 182.90322580645164,
+      "eye": [
+        -967,
+        551,
+        -536
+      ],
+      "width_m": 1544,
+      "narrow": {
+        "target": [
+          5,
+          65
+        ],
+        "elevation_m": 195.16129032258067,
+        "eye": [
+          -1320,
+          875,
+          -70
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Base",
+      "target": [
+        -215,
+        21
+      ],
+      "elevation_m": 158.38709677419354,
+      "eye": [
+        -515,
+        365,
+        73
+      ],
+      "width_m": 794,
+      "icon": "camera"
+    },
+    {
+      "name": "Summit",
+      "target": [
+        308,
+        -48
+      ],
+      "elevation_m": 242.90322580645164,
+      "eye": [
+        -450,
+        320,
+        -16
+      ],
+      "width_m": 691,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        38,
+        0
+      ],
+      "elevation_m": 198.38709677419354,
+      "eye": [
+        0,
+        1440,
+        1
+      ],
+      "width_m": 1800,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        41.508668,
+        -73.575794
+      ],
+      "elevation_m": 267
+    },
+    "base": {
+      "coordinates": [
+        41.50847,
+        -73.584741
+      ],
+      "elevation_m": 148
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/OKX/42,80/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KDXR/observations?limit=500",
+      "label": "NWS Upton and KDXR"
+    }
+  }
+}

@@ -1,0 +1,250 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "titcomb-mountain",
+  "name": "Titcomb Mountain",
+  "slug": "titcomb-mountain",
+  "region": "Ice Coast",
+  "state": "Maine",
+  "country": "US",
+  "website": "https://www.titcombmountain.com/",
+  "center": [
+    44.64825,
+    -70.17141
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -70.1748,
+    44.64482,
+    -70.1683,
+    44.65112
+  ],
+  "elevation": {
+    "summit_m": 212,
+    "base_m": 119
+  },
+  "lifts": {
+    "242231301": {
+      "name": "Lift 1",
+      "archetype": "surface",
+      "surface": "t-bar",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "242231302": {
+      "name": "Forster’s Flyer",
+      "archetype": "surface",
+      "surface": "t-bar",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "255158207": {
+      "name": "Pony Tow",
+      "archetype": "surface",
+      "surface": "rope",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "corridors": {
+    "1878190": "Whistle Stop Trail"
+  },
+  "routes": {
+    "11427636": {
+      "name": "Whistle Stop Trail",
+      "kind": "hike"
+    },
+    "823153221": {
+      "name": "Whistle Stop Trail",
+      "kind": "hike"
+    },
+    "823153222": {
+      "name": "Whistle Stop Trail",
+      "kind": "hike"
+    },
+    "1010886604": {
+      "name": "Whistle Stop Trail",
+      "kind": "hike"
+    },
+    "1010886605": {
+      "name": "Whistle Stop Trail",
+      "kind": "hike"
+    },
+    "1010886606": {
+      "name": "Whistle Stop Trail",
+      "kind": "hike"
+    },
+    "1010886607": {
+      "name": "Whistle Stop Trail",
+      "kind": "hike"
+    },
+    "1010886608": {
+      "name": "Whistle Stop Trail",
+      "kind": "hike"
+    },
+    "1010886609": {
+      "name": "Whistle Stop Trail",
+      "kind": "hike"
+    },
+    "1050894824": {
+      "name": "Whistle Stop Trail",
+      "kind": "hike"
+    },
+    "1050894826": {
+      "name": "Whistle Stop Trail",
+      "kind": "hike"
+    },
+    "1050894827": {
+      "name": "Whistle Stop Trail",
+      "kind": "hike"
+    },
+    "1050894828": {
+      "name": "Whistle Stop Trail",
+      "kind": "hike"
+    }
+  },
+  "lodges": {
+    "379474427": {
+      "name": "Base Lodge",
+      "description": "Between the T-bars in Farmington, Maine. 180 Ski Slope Road, Farmington, ME",
+      "services": "Cafeteria, fireplace and patio.",
+      "url": "https://www.titcombmountain.com/"
+    }
+  },
+  "places": {
+    "Lift 1 unloading": {
+      "kind": "station",
+      "coordinates": [
+        44.645442,
+        -70.171738
+      ]
+    }
+  },
+  "roads": [
+    "Ski Slope Road",
+    "Farmington Falls Road",
+    "Wilton Road",
+    "Whittier Road",
+    "Fairbanks Road",
+    "Bridge Street",
+    "Morrison Hill Road",
+    "Main Street",
+    "Intervale Road",
+    "US Route 2 East",
+    "United States Highway 2"
+  ],
+  "areas": [
+    {
+      "name": "Base Lodge",
+      "coordinates": [
+        44.649744,
+        -70.170402
+      ]
+    },
+    {
+      "name": "Summit",
+      "coordinates": [
+        44.645442,
+        -70.171738
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Titcomb",
+      "target": [
+        -18,
+        15
+      ],
+      "elevation_m": 162.25806451612902,
+      "eye": [
+        148,
+        545,
+        -743
+      ],
+      "width_m": 1167,
+      "narrow": {
+        "target": [
+          -52,
+          16
+        ],
+        "elevation_m": 159.67741935483872,
+        "eye": [
+          181,
+          700,
+          -1090
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Base",
+      "target": [
+        78,
+        -162
+      ],
+      "elevation_m": 119.67741935483878,
+      "eye": [
+        85,
+        205,
+        -270
+      ],
+      "width_m": 437,
+      "icon": "camera"
+    },
+    {
+      "name": "T-bars",
+      "target": [
+        -36,
+        45
+      ],
+      "elevation_m": 171.93548387096774,
+      "eye": [
+        427,
+        384,
+        -180
+      ],
+      "width_m": 752,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        -21,
+        25
+      ],
+      "elevation_m": 164.8387096774194,
+      "eye": [
+        0,
+        1250,
+        -1
+      ],
+      "width_m": 1563,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        44.645442,
+        -70.171738
+      ],
+      "elevation_m": 212
+    },
+    "base": {
+      "coordinates": [
+        44.649366,
+        -70.169923
+      ],
+      "elevation_m": 120
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/GYX/67,103/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KWVL/observations?limit=500",
+      "label": "NWS Gray and KWVL"
+    }
+  }
+}

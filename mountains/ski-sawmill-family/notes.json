@@ -1,0 +1,42 @@
+[
+  {
+    "id": "ski-sawmill-family-1",
+    "targetType": "lodge",
+    "targetId": "392534458",
+    "title": "Four lifts for skiers",
+    "body": "The double and triple chairs and the Lumberjack and White Birch T-bars serve the ski hill. The fifth mapped lift is a separate tubing conveyor. Check the ski report for service.",
+    "category": "tip",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T14:21:06Z"
+  },
+  {
+    "id": "ski-sawmill-family-2",
+    "targetType": "lodge",
+    "targetId": "392534458",
+    "title": "Two sections of Pete’s Run",
+    "body": "Upper and Lower Pete’s Run each have a mapped line and a wooded boundary. The outlines show the extent of the same two sections. Check posted closures before entering.",
+    "category": "tip",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T14:21:06Z"
+  },
+  {
+    "id": "ski-sawmill-family-3",
+    "targetType": "lodge",
+    "targetId": "392534458",
+    "title": "Evening tickets",
+    "body": "Sawmill sells evening tickets. No individual runs have lighting tags here, so the night view stays moonlit. Check the report for chair hours and open trails.",
+    "category": "access",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T14:21:06Z"
+  },
+  {
+    "id": "ski-sawmill-family-4",
+    "targetType": "lodge",
+    "targetId": "392534458",
+    "title": "Beyond the hill",
+    "body": "The Mid-State Trail is hiking context. Nearby forest tracks may be private. Check posted access before following any route.",
+    "category": "access",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T14:21:06Z"
+  }
+]

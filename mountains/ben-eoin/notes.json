@@ -1,0 +1,32 @@
+[
+  {
+    "id": "ben-eoin-1",
+    "targetType": "lodge",
+    "targetId": "342537901",
+    "category": "access",
+    "title": "Tickets and hours",
+    "body": "Check Ski Ben Eoin’s public ticket options and operating hours before travelling. The quad and Magic Carpet serve different parts of the base.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T14:32:26Z"
+  },
+  {
+    "id": "ben-eoin-2",
+    "targetType": "lodge",
+    "targetId": "342537901",
+    "category": "tip",
+    "title": "Night skiing",
+    "body": "Eleven mapped downhill segments carry explicit lighting tags. The six unnamed segments stay dark on this map. Check the hill’s evening schedule and follow posted closures.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T14:32:26Z"
+  },
+  {
+    "id": "ben-eoin-3",
+    "targetType": "lodge",
+    "targetId": "342537901",
+    "category": "hazard",
+    "title": "Beyond the marked runs",
+    "body": "Mapped forest tracks may cross private land. A line on this map does not establish access or a ski route. Streams may be missing. Follow posted signs. Lift waits and closures are examples.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T14:32:26Z"
+  }
+]

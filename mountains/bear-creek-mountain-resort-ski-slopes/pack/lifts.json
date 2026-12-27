@@ -1,0 +1,12 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"140402464","name":"E Lift","path":[[238,-259],[211,-236],[189,-218],[153,-188],[122,-162],[86,-132],[79,-126],[46,-99],[6,-66],[-4,-57]],"archetype":"triple","seats":3,"detachable":false,"rise_m":53,"minutes":2.3,"estimated":true,"terminal":"plain"},
+{"id":"140402466","name":"B Lift","path":[[276,-133],[246,-101],[214,-66],[200,-50],[144,11],[87,73],[27,139],[-39,210],[-78,252],[-162,344],[-227,416],[-289,483]],"archetype":"quad","seats":4,"detachable":false,"rise_m":137,"minutes":6.1,"estimated":true,"terminal":"plain"},
+{"id":"140402467","name":"A Lift","path":[[277,-55],[252,-29],[215,10],[172,54],[128,100],[80,151],[33,200],[-17,253],[-72,310],[-130,371],[-181,424],[-221,465],[-245,491],[-273,520]],"archetype":"quad","seats":4,"detachable":false,"rise_m":135,"minutes":5.9,"estimated":true,"terminal":"plain"},
+{"id":"140402468","name":"Learning Carpet","path":[[253,-234],[97,-104]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":26,"minutes":4.9,"estimated":true,"terminal":"plain"},
+{"id":"140402469","name":"F Lift","path":[[176,-464],[159,-434],[131,-385],[99,-331],[73,-286],[45,-237],[20,-193],[-14,-134],[-43,-84],[-79,-21],[-105,24],[-119,47]],"archetype":"quad","seats":4,"detachable":false,"rise_m":118,"minutes":4.4,"estimated":true,"terminal":"plain"},
+{"id":"140402470","name":"Snowtubing Carpet","path":[[254,77],[129,239]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":38,"minutes":5,"estimated":true,"terminal":"plain"}
+]
+}

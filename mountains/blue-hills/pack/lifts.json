@@ -1,0 +1,10 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"255805182","name":"Summit Double","path":[[11,62],[43,85],[73,108],[111,137],[157,172],[206,209],[243,236],[289,271]],"archetype":"double","seats":2,"detachable":false,"rise_m":96,"minutes":2.6,"estimated":true,"terminal":"plain"},
+{"id":"903463065","name":"Treeline carpet","path":[[143,-241],[139,-154]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":8,"minutes":2.1,"estimated":true,"terminal":"plain"},
+{"id":"903463066","name":"Tea Party carpet","path":[[15,-99],[25,-134]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":2,"minutes":0.9,"estimated":true,"terminal":"plain"},
+{"id":"903463067","name":"Fenway carpet","path":[[48,-219],[100,-209]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":7,"minutes":1.3,"estimated":true,"terminal":"plain"}
+]
+}

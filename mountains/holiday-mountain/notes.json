@@ -1,0 +1,32 @@
+[
+  {
+    "id": "holiday-mountain-1",
+    "targetType": "lodge",
+    "targetId": "1227025569",
+    "title": "From South Lodge",
+    "body": "Find tickets, rentals and ski school here. The Neversink Triple and Turkey Trot Quad serve the main slopes. The Quickway Triple serves the north side.",
+    "category": "tip",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T14:02:00Z"
+  },
+  {
+    "id": "holiday-mountain-2",
+    "targetType": "lodge",
+    "targetId": "1227025569",
+    "title": "Evening skiing",
+    "body": "Five trail segments have explicit lighting tags. Other slopes stay moonlit on this map even if the resort schedules more evening terrain. Check the daily report for actual openings.",
+    "category": "access",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T14:02:00Z"
+  },
+  {
+    "id": "holiday-mountain-3",
+    "targetType": "lodge",
+    "targetId": "1227025569",
+    "title": "Trail names and ratings",
+    "body": "The resort map marks Turkey Trot blue. Benson’s Glade is mapped as a groomed green run. Independence Run and its terrain park share one mapped line.",
+    "category": "tip",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T14:02:00Z"
+  }
+]

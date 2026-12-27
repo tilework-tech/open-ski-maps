@@ -1,0 +1,196 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "northeast-slopes",
+  "name": "Northeast Slopes",
+  "slug": "northeast-slopes",
+  "region": "Ice Coast",
+  "state": "Vermont",
+  "country": "US",
+  "website": "https://www.northeastslopes.org/",
+  "center": [
+    44.07113,
+    -72.25277
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -72.25587,
+    44.0689,
+    -72.24941,
+    44.07385
+  ],
+  "elevation": {
+    "summit_m": 350,
+    "base_m": 246
+  },
+  "lifts": {
+    "759658202": {
+      "name": "T-Bar Lift",
+      "archetype": "surface",
+      "surface": "t-bar",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "759658443": {
+      "name": "Big Rope Tow",
+      "archetype": "surface",
+      "surface": "rope",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "759658819": {
+      "name": "Small Rope Tow",
+      "archetype": "surface",
+      "surface": "rope",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "trails": {
+    "976088682": {
+      "difficulty": null
+    },
+    "976088683": {
+      "difficulty": null
+    },
+    "976088684": {
+      "difficulty": null
+    }
+  },
+  "lodges": {
+    "976088713": {
+      "name": "Base Lodge",
+      "description": "Beside the tow lines on Route 25.",
+      "dining": "Tickets, food and restrooms. Bring your own ski equipment.",
+      "services": "10397 VT Route 25, East Corinth, VT",
+      "url": "https://www.northeastslopes.org/"
+    }
+  },
+  "places": {
+    "T-Bar top": {
+      "kind": "station",
+      "coordinates": [
+        44.070185,
+        -72.255104
+      ]
+    }
+  },
+  "roads": [
+    "Waits River Road",
+    "Vermont Route 25"
+  ],
+  "areas": [
+    {
+      "name": "Lodge",
+      "coordinates": [
+        44.072597,
+        -72.250511
+      ]
+    },
+    {
+      "name": "Summit",
+      "coordinates": [
+        44.070185,
+        -72.255104
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Overview",
+      "target": [
+        14,
+        -20
+      ],
+      "elevation_m": 279.6774193548387,
+      "eye": [
+        81,
+        676,
+        -877
+      ],
+      "width_m": 1388,
+      "narrow": {
+        "target": [
+          28,
+          -49
+        ],
+        "elevation_m": 304.8387096774194,
+        "eye": [
+          424,
+          543,
+          -557
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Base",
+      "target": [
+        181,
+        -163
+      ],
+      "elevation_m": 249.35483870967744,
+      "eye": [
+        260,
+        245,
+        -99
+      ],
+      "width_m": 463,
+      "icon": "camera"
+    },
+    {
+      "name": "Summit",
+      "target": [
+        -186,
+        105
+      ],
+      "elevation_m": 349.35483870967744,
+      "eye": [
+        -300,
+        218,
+        130
+      ],
+      "width_m": 491,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        0,
+        -27
+      ],
+      "elevation_m": 297.0967741935484,
+      "eye": [
+        0,
+        1080,
+        1
+      ],
+      "width_m": 1350,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        44.070185,
+        -72.255104
+      ],
+      "elevation_m": 349
+    },
+    "base": {
+      "coordinates": [
+        44.072633,
+        -72.25076
+      ],
+      "elevation_m": 247
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/BTV/123,43/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KMPV/observations?limit=500",
+      "label": "NWS Burlington and KMPV"
+    }
+  }
+}

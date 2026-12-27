@@ -1,0 +1,32 @@
+[
+  {
+    "id": "granite-gorge-1",
+    "targetType": "lodge",
+    "targetId": "450429235",
+    "title": "Back on the hill",
+    "body": "Granite Gorge reopened in winter 2022–23. The Pinnacle Double serves the upper hill. Glider has a beginner carpet, Park Avenue has a tow and tubing has its own carpet.",
+    "category": "tip",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T13:44:18Z"
+  },
+  {
+    "id": "granite-gorge-2",
+    "targetType": "lodge",
+    "targetId": "450429235",
+    "title": "Uphill access",
+    "body": "Check the uphill policy, waiver and posted hours before setting out. A valid ticket or qualifying pass is required. Follow the designated route on Sunset only when permitted. Grooming and snowmaking can close access.",
+    "category": "access",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T13:44:18Z"
+  },
+  {
+    "id": "granite-gorge-3",
+    "targetType": "lodge",
+    "targetId": "450429235",
+    "title": "Glades and evening skiing",
+    "body": "Wazoli Glades and Venture Out follow mapped centerlines. Their boundaries are unknown. Check the daily report for evening terrain and lift schedules.",
+    "category": "tip",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T13:44:18Z"
+  }
+]

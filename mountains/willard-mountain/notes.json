@@ -1,0 +1,32 @@
+[
+  {
+    "id": "willard-mountain-1",
+    "targetType": "lodge",
+    "targetId": "107447937",
+    "title": "A family hill since 1957",
+    "body": "Two summit chairs run side by side. The north and south labels describe their positions. Willard lists four surface lifts. Only three have mapped lines here, including the tubing tow.",
+    "category": "tip",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T13:44:18Z"
+  },
+  {
+    "id": "willard-mountain-2",
+    "targetType": "lodge",
+    "targetId": "107447937",
+    "title": "Learning terrain",
+    "body": "Look for Bunny Hop and the Large Learning Center near the base. The operator also lists Bear Path and a smaller learning area. Follow the signs on site for those unmapped trails.",
+    "category": "access",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T13:44:18Z"
+  },
+  {
+    "id": "willard-mountain-3",
+    "targetType": "lodge",
+    "targetId": "107447937",
+    "title": "After dark",
+    "body": "Willard offers night skiing. Check the operator’s report for the evening schedule and use posted signs for open runs. Nearby paths and forest tracks can cross private land.",
+    "category": "tip",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T13:44:18Z"
+  }
+]

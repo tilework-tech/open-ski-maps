@@ -1,0 +1,238 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "devils-glen-country-club",
+  "slug": "devils-glen-country-club",
+  "name": "Devil's Glen Country Club",
+  "region": "Ice Coast",
+  "state": "Ontario",
+  "country": "CA",
+  "website": "https://www.devilsglen.com/",
+  "center": [
+    44.35326,
+    -80.20405
+  ],
+  "bounds": [
+    -80.27930492606203,
+    44.29926383372781,
+    -80.12879507393797,
+    44.40725616627219
+  ],
+  "timezone": "America/Toronto",
+  "projection": {
+    "origin": [
+      44.35326,
+      -80.20405
+    ],
+    "metersPerDegree": [
+      111119,
+      79729
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 521,
+    "base_m": 370
+  },
+  "stats": {
+    "lifts": 4,
+    "trails": 25,
+    "vertical_m": 151,
+    "trailLength_km": 9.1,
+    "easy": 11,
+    "intermediate": 5,
+    "advanced": 3,
+    "expert": 6,
+    "glades": 1,
+    "areas": 0,
+    "lit": 0,
+    "longestRun_m": 730
+  },
+  "nightSkiing": {
+    "available": null,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Lodge",
+      "point": [
+        244,
+        -129
+      ]
+    },
+    {
+      "name": "Summit",
+      "point": [
+        23,
+        379
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        -91,
+        -22
+      ],
+      "elevation_m": 422.9032258064516,
+      "eye": [
+        407,
+        996,
+        -1253
+      ],
+      "icon": "peak",
+      "width_m": 2064,
+      "narrow": {
+        "target": [
+          -112,
+          41
+        ],
+        "elevation_m": 460.9677419354839,
+        "eye": [
+          569,
+          1567,
+          -1983
+        ]
+      }
+    },
+    {
+      "name": "Lodge",
+      "target": [
+        240,
+        -130
+      ],
+      "elevation_m": 370,
+      "eye": [
+        133,
+        326,
+        -410
+      ],
+      "icon": "camera",
+      "width_m": 676
+    },
+    {
+      "name": "Pitch",
+      "target": [
+        -91,
+        -22
+      ],
+      "elevation_m": 422.9032258064516,
+      "eye": [
+        281,
+        687,
+        -865
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 1425
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        -52,
+        15
+      ],
+      "elevation_m": 442.9032258064516,
+      "eye": [
+        0,
+        5100,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 6375
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        44.349849,
+        -80.203762
+      ],
+      "elevation_m": 514
+    },
+    "base": {
+      "coordinates": [
+        44.354421,
+        -80.20099
+      ],
+      "elevation_m": 372
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Lidar from NRCan HRDEM. Contains information licensed under the Open Government Licence – Canada",
+      "url": "https://open.canada.ca/data/dataset/957782bf-847c-4644-a757-e383c0057995",
+      "license": "OGL-Canada-2.0"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS",
+      "url": "https://registry.opendata.aws/terrain-tiles/"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T14:30:00.000Z",
+    "by": "convert/convert.mjs",
+    "osm": "2026-12-27T14:32:26Z",
+    "elevation": [
+      "https://canelevation-dem.s3.ca-central-1.amazonaws.com/hrdem-lidar/ON-Georgian_Bay_2022-1m-dtm.tif"
+    ],
+    "warnings": [
+      "Streams may be incomplete. Terrain analysis is unverified."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

@@ -1,0 +1,239 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "yawgoo-valley",
+  "slug": "yawgoo-valley",
+  "name": "Yawgoo Valley Ski Area",
+  "region": "Ice Coast",
+  "state": "Rhode Island",
+  "country": "US",
+  "website": "https://yawgoo.com/",
+  "center": [
+    41.51703,
+    -71.52976
+  ],
+  "bounds": [
+    -71.60163866880706,
+    41.463007094287974,
+    -71.45788133119294,
+    41.57105290571202
+  ],
+  "timezone": "America/New_York",
+  "projection": {
+    "origin": [
+      41.51703,
+      -71.52976
+    ],
+    "metersPerDegree": [
+      111064,
+      83474
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 90,
+    "base_m": 35
+  },
+  "stats": {
+    "lifts": 4,
+    "trails": 14,
+    "vertical_m": 55,
+    "trailLength_km": 2.8,
+    "easy": 7,
+    "intermediate": 2,
+    "advanced": 4,
+    "expert": 0,
+    "glades": 0,
+    "areas": 0,
+    "lit": 0,
+    "longestRun_m": 417
+  },
+  "nightSkiing": {
+    "available": null,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Lodge",
+      "point": [
+        224,
+        -30
+      ]
+    },
+    {
+      "name": "Summit",
+      "point": [
+        -245,
+        47
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Overview",
+      "target": [
+        12,
+        -2
+      ],
+      "elevation_m": 60.32258064516134,
+      "eye": [
+        705,
+        567,
+        -285
+      ],
+      "width_m": 1186,
+      "narrow": {
+        "target": [
+          5,
+          0
+        ],
+        "elevation_m": 66.12903225806451,
+        "eye": [
+          705,
+          550,
+          -72
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Base",
+      "target": [
+        186,
+        0
+      ],
+      "elevation_m": 37.741935483870975,
+      "eye": [
+        174,
+        175,
+        -80
+      ],
+      "width_m": 324,
+      "icon": "camera"
+    },
+    {
+      "name": "Summit",
+      "target": [
+        -210,
+        20
+      ],
+      "elevation_m": 88.06451612903231,
+      "eye": [
+        -120,
+        181,
+        143
+      ],
+      "width_m": 325,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        0,
+        0
+      ],
+      "elevation_m": 62.90322580645159,
+      "eye": [
+        0,
+        820,
+        1
+      ],
+      "width_m": 1025,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        41.516607,
+        -71.532695
+      ],
+      "elevation_m": 90
+    },
+    "base": {
+      "coordinates": [
+        41.517309,
+        -71.527232
+      ],
+      "elevation_m": 35
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/BOX/62,60/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KWST/observations?limit=500",
+      "label": "NWS Boston and KWST"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo · NWS Boston and KWST",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T15:09:05.634Z",
+    "by": "convert/convert.mjs",
+    "osm": "2026-12-27T15:01:06Z",
+    "elevation": [
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/RI_Statewide_D22/TIFF/USGS_1M_19_x29y460_RI_Statewide_D22.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/RI_Statewide_D22/TIFF/USGS_1M_19_x28y460_RI_Statewide_D22.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/RI_Statewide_D22/TIFF/USGS_1M_19_x28y461_RI_Statewide_D22.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/RI_Statewide_D22/TIFF/USGS_1M_19_x29y461_RI_Statewide_D22.tif"
+    ],
+    "warnings": [
+      "Operations and waits are illustrative. Check posted access and closures. Terrain alerts lack field verification."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

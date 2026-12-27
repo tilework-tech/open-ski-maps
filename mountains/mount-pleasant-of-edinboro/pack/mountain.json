@@ -1,0 +1,251 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "mount-pleasant-of-edinboro",
+  "slug": "mount-pleasant-of-edinboro",
+  "name": "Mount Pleasant of Edinboro",
+  "region": "Ice Coast",
+  "state": "Pennsylvania",
+  "country": "US",
+  "website": "https://www.skimountpleasant.com/",
+  "center": [
+    41.85126,
+    -80.07449
+  ],
+  "bounds": [
+    -80.14674172500993,
+    41.79724001260467,
+    -80.00223827499006,
+    41.90527998739534
+  ],
+  "timezone": "America/New_York",
+  "projection": {
+    "origin": [
+      41.85126,
+      -80.07449
+    ],
+    "metersPerDegree": [
+      111070,
+      83043
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 458,
+    "base_m": 357
+  },
+  "stats": {
+    "lifts": 4,
+    "trails": 17,
+    "vertical_m": 101,
+    "trailLength_km": 5,
+    "easy": 7,
+    "intermediate": 5,
+    "advanced": 11,
+    "expert": 0,
+    "glades": 10,
+    "areas": 6,
+    "lit": 6,
+    "longestRun_m": 641
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Lodge",
+      "point": [
+        288,
+        -75
+      ]
+    },
+    {
+      "name": "Hurst House",
+      "point": [
+        -242,
+        -77
+      ]
+    },
+    {
+      "name": "Summit",
+      "point": [
+        -372,
+        -107
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Overview",
+      "target": [
+        -23,
+        -13
+      ],
+      "elevation_m": 388.7096774193548,
+      "eye": [
+        357,
+        469,
+        -707
+      ],
+      "width_m": 1151,
+      "narrow": {
+        "target": [
+          17,
+          16
+        ],
+        "elevation_m": 396.45161290322585,
+        "eye": [
+          977,
+          724,
+          -125
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Base",
+      "target": [
+        288,
+        -76
+      ],
+      "elevation_m": 359.03225806451616,
+      "eye": [
+        260,
+        245,
+        -99
+      ],
+      "width_m": 463,
+      "icon": "camera"
+    },
+    {
+      "name": "Summit",
+      "target": [
+        -372,
+        -106
+      ],
+      "elevation_m": 457.741935483871,
+      "eye": [
+        -300,
+        218,
+        130
+      ],
+      "width_m": 491,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        -15,
+        -20
+      ],
+      "elevation_m": 404.8387096774194,
+      "eye": [
+        0,
+        1250,
+        1
+      ],
+      "width_m": 1563,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        41.852223,
+        -80.07897
+      ],
+      "elevation_m": 458
+    },
+    "base": {
+      "coordinates": [
+        41.851998,
+        -80.071564
+      ],
+      "elevation_m": 366
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/CLE/137,87/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KERI/observations?limit=500",
+      "label": "NWS Cleveland and KERI"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Forest gaps filled from ESA WorldCover 2021 v200",
+      "url": "https://esa-worldcover.org/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo · NWS Cleveland and KERI",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T14:47:09.413Z",
+    "by": "convert/convert.mjs",
+    "osm": "2026-12-27T14:38:36Z",
+    "elevation": [
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/PA_WesternPA_2019_D20/TIFF/USGS_1M_17_x57y463_PA_WesternPA_2019_D20.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/PA_WesternPA_2019_D20/TIFF/USGS_1M_17_x58y464_PA_WesternPA_2019_D20.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/PA_WesternPA_2019_D20/TIFF/USGS_1M_17_x57y464_PA_WesternPA_2019_D20.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/PA_WesternPA_2019_D20/TIFF/USGS_1M_17_x58y463_PA_WesternPA_2019_D20.tif"
+    ],
+    "warnings": [
+      "Operations and waits are illustrative. Check posted access and closures. Terrain alerts lack field verification."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

@@ -1,0 +1,17 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"472249221","name":"1 · Les Capucins","difficulty":"advanced","path":[[-244,-207],[-263,-181],[-253,-97],[-157,30],[-36,188],[21,242],[60,265],[94,263],[122,238]],"lit":false,"glade":false,"length_m":693,"drop_m":156,"maxSlope_deg":30},
+{"id":"472249222","name":"2 · L’Anse Blanche","difficulty":"intermediate","path":[[-244,-207],[-240,-169],[-205,-128],[-156,-65],[37,184],[122,238]],"lit":false,"glade":false,"length_m":608,"drop_m":155,"maxSlope_deg":27},
+{"id":"472249224","name":"","difficulty":"expert","path":[[-156,-65],[-140,-24],[-140,2],[-157,30]],"lit":false,"glade":false,"length_m":103,"drop_m":12,"maxSlope_deg":14},
+{"id":"472249225","name":"4 · Le Village-de-l’Anse","difficulty":"easy","path":[[-244,-207],[-217,-242],[-164,-268],[-115,-270],[-40,-248],[38,-175],[111,-82],[151,-21],[153,-7],[161,32],[168,95],[164,158],[151,197],[122,238]],"lit":false,"glade":false,"length_m":817,"drop_m":155,"maxSlope_deg":19},
+{"id":"472249227","name":"5 · Le Grand-Fond","difficulty":"advanced","path":[[-217,-242],[-150,-164],[-77,-87],[-29,-23],[-17,-6],[69,101],[114,172],[122,238]],"lit":false,"glade":false,"length_m":619,"drop_m":151,"maxSlope_deg":29},
+{"id":"472249228","name":"6 · Le Petit-Fond","difficulty":"advanced","path":[[-150,-164],[-91,-159],[-44,-129],[-20,-76],[-6,-50],[3,-32],[60,46],[101,85],[127,127],[122,238]],"lit":false,"glade":false,"length_m":555,"drop_m":136,"maxSlope_deg":24},
+{"id":"472249230","name":"","difficulty":"intermediate","path":[[-6,-50],[-29,-23],[-63,8],[-71,45]],"lit":false,"glade":false,"length_m":120,"drop_m":5,"maxSlope_deg":15},
+{"id":"472249231","name":"","difficulty":"advanced","path":[[3,-32],[37,-29],[77,-25]],"lit":false,"glade":false,"length_m":75,"drop_m":13,"maxSlope_deg":16},
+{"id":"472249233","name":"8 · Le Village-du-Cap","difficulty":"advanced","path":[[-164,-268],[-109,-212],[-38,-151],[4,-93],[37,-29],[91,52],[101,85]],"lit":false,"glade":true,"length_m":461,"drop_m":105,"maxSlope_deg":27},
+{"id":"472249234","name":"3 · Le Faubourg","difficulty":"intermediate","path":[[-40,-248],[14,-116],[77,-25],[117,41],[127,79],[127,127]],"lit":false,"glade":false,"length_m":431,"drop_m":105,"maxSlope_deg":22},
+{"id":"472249236","name":"7 · La Petite Rivière","difficulty":"novice","path":[[153,-7],[209,37],[228,84],[212,158],[166,215],[122,238]],"lit":false,"glade":false,"length_m":326,"drop_m":52,"maxSlope_deg":23}
+]
+}

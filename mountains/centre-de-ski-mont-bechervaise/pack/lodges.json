@@ -1,0 +1,16 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"lodges": [
+{"id":"lodge-way-1033201934","name":"Chalet Béchervaise","point":[34,586],"description":"At the base of the quad, above Rue Eden.","dining":"Check touring hours before climbing.","services":"Gaspé · Québec","url":"https://www.montbechervaise.ca/"}
+],
+"places": [
+{"id":"station-305994550","name":"Sommet · Béchervaise","kind":"station","point":[29,-540]}
+],
+"buildings": [
+{"name":"Chalet Béchervaise","path":[[9,579],[6,589],[44,599],[46,589],[44,589],[47,581],[40,579],[38,586],[9,579]]},
+{"path":[[48,594],[45,602],[51,604],[53,595],[48,594]]},
+{"path":[[50,583],[48,588],[55,590],[56,585],[50,583]]},
+{"path":[[95,628],[93,642],[105,644],[107,630],[95,628]]}
+]
+}

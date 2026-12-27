@@ -1,0 +1,240 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "northeast-slopes",
+  "slug": "northeast-slopes",
+  "name": "Northeast Slopes",
+  "region": "Ice Coast",
+  "state": "Vermont",
+  "country": "US",
+  "website": "https://www.northeastslopes.org/",
+  "center": [
+    44.07113,
+    -72.25277
+  ],
+  "bounds": [
+    -72.32766701660216,
+    44.017131403963496,
+    -72.17787298339783,
+    44.1251285960365
+  ],
+  "timezone": "America/New_York",
+  "projection": {
+    "origin": [
+      44.07113,
+      -72.25277
+    ],
+    "metersPerDegree": [
+      111114,
+      80110
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 350,
+    "base_m": 246
+  },
+  "stats": {
+    "lifts": 3,
+    "trails": 16,
+    "vertical_m": 104,
+    "trailLength_km": 2.9,
+    "easy": 2,
+    "intermediate": 9,
+    "advanced": 3,
+    "expert": 0,
+    "glades": 1,
+    "areas": 1,
+    "lit": 0,
+    "longestRun_m": 439
+  },
+  "nightSkiing": {
+    "available": null,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Lodge",
+      "point": [
+        181,
+        -163
+      ]
+    },
+    {
+      "name": "Summit",
+      "point": [
+        -187,
+        105
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Overview",
+      "target": [
+        14,
+        -20
+      ],
+      "elevation_m": 279.6774193548387,
+      "eye": [
+        81,
+        676,
+        -877
+      ],
+      "width_m": 1388,
+      "narrow": {
+        "target": [
+          28,
+          -49
+        ],
+        "elevation_m": 304.8387096774194,
+        "eye": [
+          424,
+          543,
+          -557
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Base",
+      "target": [
+        181,
+        -163
+      ],
+      "elevation_m": 249.35483870967744,
+      "eye": [
+        260,
+        245,
+        -99
+      ],
+      "width_m": 463,
+      "icon": "camera"
+    },
+    {
+      "name": "Summit",
+      "target": [
+        -186,
+        105
+      ],
+      "elevation_m": 349.35483870967744,
+      "eye": [
+        -300,
+        218,
+        130
+      ],
+      "width_m": 491,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        0,
+        -27
+      ],
+      "elevation_m": 297.0967741935484,
+      "eye": [
+        0,
+        1080,
+        1
+      ],
+      "width_m": 1350,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        44.070185,
+        -72.255104
+      ],
+      "elevation_m": 349
+    },
+    "base": {
+      "coordinates": [
+        44.072633,
+        -72.25076
+      ],
+      "elevation_m": 247
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/BTV/123,43/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KMPV/observations?limit=500",
+      "label": "NWS Burlington and KMPV"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo · NWS Burlington and KMPV",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T14:48:23.413Z",
+    "by": "convert/convert.mjs",
+    "osm": "2026-12-27T14:37:36Z",
+    "elevation": [
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VT_Statewide_A23/TIFF/USGS_1M_18_x72y489_VT_Statewide_A23.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VT_Statewide_A23/TIFF/USGS_1M_18_x72y488_VT_Statewide_A23.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VT_Statewide_A23/TIFF/USGS_1M_18_x71y488_VT_Statewide_A23.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VT_Statewide_A23/TIFF/USGS_1M_18_x71y489_VT_Statewide_A23.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VT_Connecticut_River_2016/TIFF/USGS_one_meter_x72y489_VT_Connecticut_River_2016.tif"
+    ],
+    "warnings": [
+      "Operations and waits are illustrative. Check posted access and closures. Terrain alerts lack field verification."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

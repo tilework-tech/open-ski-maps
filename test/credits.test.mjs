@@ -26,7 +26,7 @@ test("every map credits its street map, forest and weather sources with a link",
   }
 });
 test("US maps credit USGS, and Canadian maps credit Canada or Québec instead", () => {
-  assert.equal(canadian.length, 52);
+  assert.equal(canadian.length, 82);
   for (const m of mountains)
     if (m.country === "US") assert.match(text(m), /USGS/, m.slug);
     else {
@@ -54,6 +54,13 @@ test("maps with gap fill or footprints credit those sources too", () => {
   assert.match(credit("blue-mountain"), /Ontario DTM.*Licence – Ontario/);
   assert.match(credit("cape-smokey"), /GeoNOVA.*Licence – Nova Scotia/);
   assert.match(credit("marble-mountain"), /NRCan MRDEM, 30 m.*OGL-Canada/);
+  assert.match(credit("snow-valley"), /Ontario DTM.*Licence – Ontario/);
+  assert.match(credit("lonesome-pine-trails"), /NRCan HRDEM.*OGL-Canada/);
+  assert.match(credit("thunder-ridge"), /Microsoft.*Footprints.*CDLA/);
+  assert.match(credit("white-hills"), /microsoft\/CanadianBuildingFootprints/);
+  assert.match(credit("cazenovia-ski-club"), /New York State Building/);
+  assert.match(credit("smokey-mountain-ski-club"), /NRCan MRDEM, 30 m/);
+  assert.doesNotMatch(credit("smokey-mountain-ski-club"), /lidar from/i);
   assert.doesNotMatch(credit("mont-ste-marie"), /Open Government Licence/);
 });
 test("maps add no source without an open license beyond the known ones", () => {
@@ -61,6 +68,7 @@ test("maps add no source without an open license beyond the known ones", () => {
   const known = [
     "https://registry.opendata.aws/terrain-tiles/",
     "https://gis-fema.hub.arcgis.com/pages/usa-structures",
+    "https://services6.arcgis.com/EbVsqZ18sv1kVJ3k/arcgis/rest/services/NYS_Building_Footprints/",
     "https://maps.vcgi.vermont.gov/",
     "https://services1.arcgis.com/BkFxaEFNwHqX3tAw/",
     "https://killingtonpico.org/dining-menus/",
@@ -99,7 +107,7 @@ function model() {
   };
 }
 test("live weather in Canada asks Open-Meteo only", async () => {
-  assert.equal(canadian.length, 52);
+  assert.equal(canadian.length, 82);
   for (const m of canadian) {
     const hosts = new Set();
     const { today } = await conditions(m).fetchWeather({

@@ -1,0 +1,251 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "winterplace",
+  "slug": "winterplace",
+  "name": "Winterplace Ski Resort",
+  "region": "Ice Coast",
+  "state": "West Virginia",
+  "country": "US",
+  "website": "https://winterplace.com/",
+  "center": [
+    37.59514,
+    -81.11927
+  ],
+  "bounds": [
+    -81.18721016735928,
+    37.54108058870699,
+    -81.05132983264072,
+    37.64919941129301
+  ],
+  "timezone": "America/New_York",
+  "projection": {
+    "origin": [
+      37.59514,
+      -81.11927
+    ],
+    "metersPerDegree": [
+      110989,
+      88313
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 1082,
+    "base_m": 923
+  },
+  "stats": {
+    "lifts": 10,
+    "trails": 27,
+    "vertical_m": 159,
+    "trailLength_km": 9,
+    "easy": 14,
+    "intermediate": 8,
+    "advanced": 6,
+    "expert": 0,
+    "glades": 2,
+    "areas": 1,
+    "lit": 25,
+    "longestRun_m": 1032
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Center",
+      "point": [
+        -302,
+        -600
+      ]
+    },
+    {
+      "name": "Mountainhouse",
+      "point": [
+        117,
+        -90
+      ]
+    },
+    {
+      "name": "Summit",
+      "point": [
+        336,
+        489
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Winterplace",
+      "target": [
+        41,
+        -122
+      ],
+      "elevation_m": 1001.6129032258065,
+      "eye": [
+        560,
+        1038,
+        -1258
+      ],
+      "width_m": 2156,
+      "narrow": {
+        "target": [
+          -30,
+          -125
+        ],
+        "elevation_m": 932.5806451612902,
+        "eye": [
+          -577,
+          1400,
+          -1503
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Center",
+      "target": [
+        -268,
+        -424
+      ],
+      "elevation_m": 950,
+      "eye": [
+        -290,
+        470,
+        -490
+      ],
+      "width_m": 923,
+      "icon": "camera"
+    },
+    {
+      "name": "Upper hill",
+      "target": [
+        207,
+        205
+      ],
+      "elevation_m": 1012.5806451612902,
+      "eye": [
+        -520,
+        550,
+        -490
+      ],
+      "width_m": 1127,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        0,
+        -70
+      ],
+      "elevation_m": 993.2258064516129,
+      "eye": [
+        0,
+        2260,
+        -1
+      ],
+      "width_m": 2825,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        37.590734,
+        -81.115465
+      ],
+      "elevation_m": 1082
+    },
+    "base": {
+      "coordinates": [
+        37.59924,
+        -81.121784
+      ],
+      "elevation_m": 923
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/RLX/84,35/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KBKW/observations?limit=500",
+      "label": "NWS Charleston and KBKW"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo · NWS Charleston and KBKW",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T14:38:08.290Z",
+    "by": "convert/convert.mjs",
+    "osm": "2026-12-27T14:29:21Z",
+    "elevation": [
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/WV_FEMA_R3_East_2016/TIFF/USGS_one_meter_x48y417_WV_FEMA_R3_East_2016.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/WV_FEMA_R3_East_2016/TIFF/USGS_one_meter_x49y417_WV_FEMA_R3_East_2016.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/WV_FEMA_R3_East_2016/TIFF/USGS_one_meter_x49y416_WV_FEMA_R3_East_2016.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VA_FEMA-NRCS_SouthCentral_2017_D17/TIFF/USGS_1M_17_x48y416_VA_FEMA-NRCS_SouthCentral_2017_D17.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VA_FEMA-NRCS_SouthCentral_2017_D17/TIFF/USGS_1M_17_x49y416_VA_FEMA-NRCS_SouthCentral_2017_D17.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VA_FEMA-NRCS_SouthCentral_2017_D17/TIFF/USGS_1M_17_x49y417_VA_FEMA-NRCS_SouthCentral_2017_D17.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VA_FEMA-NRCS_SouthCentral_2017_D17/TIFF/USGS_1M_17_x48y417_VA_FEMA-NRCS_SouthCentral_2017_D17.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/WV_FEMAR3_Southcentral_2018_D19/TIFF/USGS_1M_17_x48y417_WV_FEMAR3_Southcentral_2018_D19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/WV_FEMAR3_Southcentral_2018_D19/TIFF/USGS_1M_17_x48y416_WV_FEMAR3_Southcentral_2018_D19.tif"
+    ],
+    "warnings": [
+      "Operations and waits are illustrative. Check posted access and closures. Terrain alerts lack field verification."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

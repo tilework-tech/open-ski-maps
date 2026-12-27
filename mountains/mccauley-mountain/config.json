@@ -1,0 +1,278 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "mccauley-mountain",
+  "name": "McCauley Mountain Ski Area",
+  "slug": "mccauley-mountain",
+  "region": "Ice Coast",
+  "state": "New York",
+  "country": "US",
+  "website": "https://mccauleyny.com/",
+  "center": [
+    43.69567,
+    -74.96178
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -74.96745,
+    43.69224,
+    -74.95552,
+    43.69948
+  ],
+  "elevation": {
+    "summit_m": 707,
+    "base_m": 550
+  },
+  "lifts": {
+    "256598287": {
+      "name": "Big Chair",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "256598289": {
+      "name": "East Rope Tow",
+      "archetype": "surface",
+      "surface": "rope",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "256598291": {
+      "name": "Big T",
+      "archetype": "surface",
+      "surface": "t-bar",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "256598292": {
+      "name": "Mac's Back",
+      "archetype": "surface",
+      "surface": "t-bar",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "256598294": {
+      "name": "West Rope Tow",
+      "archetype": "surface",
+      "surface": "rope",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "1038118775": null
+  },
+  "corridors": {
+    "11140000": "North Country National Scenic Trail"
+  },
+  "routes": {
+    "20093912": {
+      "name": "North Country National Scenic Trail · Railroad Avenue",
+      "kind": "hike"
+    },
+    "20094555": {
+      "name": "North Country National Scenic Trail · Park Avenue",
+      "kind": "hike"
+    },
+    "20101596": {
+      "name": "Big Otter Lake Trail",
+      "kind": "hike"
+    },
+    "20103190": {
+      "name": "North Country National Scenic Trail · Birch Street",
+      "kind": "hike"
+    },
+    "20103781": {
+      "name": "North Country National Scenic Trail · Park Avenue",
+      "kind": "hike"
+    },
+    "168442946": {
+      "name": "North Country National Scenic Trail · South Shore Road",
+      "kind": "hike"
+    },
+    "168442947": {
+      "name": "North Country National Scenic Trail · South Shore Road",
+      "kind": "hike"
+    },
+    "233692758": {
+      "name": "North Country National Scenic Trail · State Route 28",
+      "kind": "hike"
+    },
+    "233692766": {
+      "name": "North Country National Scenic Trail · State Route 28",
+      "kind": "hike"
+    },
+    "276862486": {
+      "name": "North Country National Scenic Trail · South Shore Road",
+      "kind": "hike"
+    },
+    "277742705": {
+      "name": "Bald Mountain Fire Tower Trail",
+      "kind": "hike"
+    },
+    "294265655": {
+      "name": "North Country National Scenic Trail · Tobie Trail",
+      "kind": "hike"
+    },
+    "294265656": {
+      "name": "North Country National Scenic Trail · Tobie Trail",
+      "kind": "hike"
+    },
+    "808122790": {
+      "name": "North Country National Scenic Trail · Birch Street",
+      "kind": "hike"
+    },
+    "808122791": {
+      "name": "North Country National Scenic Trail · Pullman Avenue",
+      "kind": "hike"
+    },
+    "808122793": {
+      "name": "North Country National Scenic Trail · Tobie Trail",
+      "kind": "hike"
+    },
+    "808122794": {
+      "name": "North Country National Scenic Trail · Joy Tract Road",
+      "kind": "hike"
+    },
+    "808122795": {
+      "name": "North Country National Scenic Trail · South Shore Road",
+      "kind": "hike"
+    }
+  },
+  "lodges": {
+    "Base Chalet": {
+      "name": "Base Chalet",
+      "description": "Beside the rope tows on McCauley Road. Old Forge, New York",
+      "services": "Free Wi-Fi inside the chalet.",
+      "url": "https://mccauleyny.com/"
+    }
+  },
+  "places": {
+    "Big Chair summit": {
+      "kind": "station",
+      "coordinates": [
+        43.693744,
+        -74.960812
+      ]
+    }
+  },
+  "roads": [
+    "McCauley Road",
+    "State Route 28",
+    "Gray Lake Road"
+  ],
+  "areas": [
+    {
+      "name": "Lodge",
+      "coordinates": [
+        43.698019,
+        -74.963715
+      ]
+    },
+    {
+      "name": "Summit",
+      "coordinates": [
+        43.693744,
+        -74.960812
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "McCauley",
+      "target": [
+        -28,
+        -38
+      ],
+      "elevation_m": 627.4193548387096,
+      "eye": [
+        100,
+        900,
+        -1270
+      ],
+      "width_m": 1950,
+      "narrow": {
+        "target": [
+          -55,
+          -45
+        ],
+        "elevation_m": 624.1935483870968,
+        "eye": [
+          30,
+          1380,
+          -1950
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Chalet",
+      "target": [
+        -155,
+        -250
+      ],
+      "elevation_m": 562.9032258064516,
+      "eye": [
+        -260,
+        390,
+        -440
+      ],
+      "width_m": 804,
+      "icon": "camera"
+    },
+    {
+      "name": "Big Chair",
+      "target": [
+        45,
+        142
+      ],
+      "elevation_m": 666.1290322580645,
+      "eye": [
+        500,
+        580,
+        -570
+      ],
+      "width_m": 1193,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        0,
+        0
+      ],
+      "elevation_m": 630.6451612903226,
+      "eye": [
+        0,
+        1800,
+        1
+      ],
+      "width_m": 2250,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        43.693744,
+        -74.960812
+      ],
+      "elevation_m": 707
+    },
+    "base": {
+      "coordinates": [
+        43.698982,
+        -74.96204
+      ],
+      "elevation_m": 550
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/ALY/24,104/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KRME/observations?limit=500",
+      "label": "NWS Albany and KRME"
+    }
+  }
+}

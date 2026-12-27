@@ -1,0 +1,25 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"881662071","name":"Easy Acres","difficulty":"easy","path":[[44,-157],[38,-180],[11,-210],[-29,-240],[-53,-256],[-101,-276],[-140,-304],[-195,-356]],"lit":false,"glade":false,"length_m":322,"drop_m":41,"maxSlope_deg":11},
+{"id":"881662072","name":"Broadway","difficulty":"easy","path":[[135,202],[134,189],[128,139],[106,54],[71,-22],[69,-29],[50,-82],[34,-118],[31,-126],[24,-147],[8,-191],[-20,-217],[-65,-235],[-111,-244],[-135,-246],[-177,-250],[-199,-252],[-232,-255],[-287,-280]],"lit":false,"glade":false,"length_m":742,"drop_m":118,"maxSlope_deg":16},
+{"id":"881662073","name":"Copy Cat","difficulty":"intermediate","path":[[324,425],[295,388],[259,350],[220,305],[208,290],[185,261],[158,233],[135,202],[113,180],[68,128],[32,84],[11,69],[-32,40],[-121,-43],[-166,-98],[-199,-138],[-212,-154],[-271,-225],[-312,-269]],"lit":false,"glade":false,"length_m":959,"drop_m":150,"maxSlope_deg":22},
+{"id":"881662074","name":"Bowl","difficulty":"intermediate","path":[[32,84],[30,52],[40,25],[56,-3],[69,-29]],"lit":false,"glade":false,"length_m":126,"drop_m":32,"maxSlope_deg":24},
+{"id":"881662075","name":"Pepper's Pride","difficulty":"advanced","path":[[11,69],[10,45],[3,4],[-11,-26],[-34,-59],[-56,-92],[-77,-133],[-106,-188],[-122,-225],[-128,-235],[-135,-246]],"lit":false,"glade":false,"length_m":363,"drop_m":81,"maxSlope_deg":22},
+{"id":"881662076","name":"The Sting","difficulty":"advanced","path":[[-34,-59],[-52,-61],[-76,-72],[-97,-94],[-104,-98],[-142,-122],[-163,-134],[-199,-138]],"lit":false,"glade":false,"length_m":197,"drop_m":52,"maxSlope_deg":27},
+{"id":"881662077","name":"Hemlocks","difficulty":"expert","path":[[-104,-98],[-108,-115],[-127,-144],[-138,-170],[-139,-198],[-128,-235]],"lit":false,"glade":true,"length_m":152,"drop_m":31,"maxSlope_deg":29},
+{"id":"881662078","name":"Upper Timmy's","difficulty":"intermediate","path":[[309,432],[283,429],[249,412],[215,383],[192,363],[160,330],[128,285],[104,251],[108,228],[135,202]],"lit":false,"glade":false,"length_m":345,"drop_m":30,"maxSlope_deg":17},
+{"id":"881662079","name":"Timmy's Run","difficulty":"advanced","path":[[104,251],[89,233],[69,208],[34,172],[3,141],[-22,130],[-55,117],[-85,108],[-110,90],[-138,55],[-156,40],[-171,31],[-181,17],[-206,-16],[-250,-65],[-294,-121],[-319,-193],[-336,-234]],"lit":false,"glade":false,"length_m":690,"drop_m":118,"maxSlope_deg":22},
+{"id":"881662080","name":"Snow Park","difficulty":"advanced","path":[[89,233],[73,233],[54,215],[14,181],[-40,147],[-77,121],[-85,108]],"lit":false,"glade":false,"length_m":221,"drop_m":28,"maxSlope_deg":12},
+{"id":"881662081","name":"Woody's Way","difficulty":"advanced","path":[[283,429],[259,443],[227,439],[203,427],[178,399],[138,376],[111,338],[89,298],[91,273],[104,251]],"lit":false,"glade":true,"length_m":315,"drop_m":29,"maxSlope_deg":14},
+{"id":"881662082","name":"Freya's Woods","difficulty":"advanced","path":[[259,443],[226,415],[203,399],[167,376],[147,353],[127,329],[89,298]],"lit":false,"glade":true,"length_m":226,"drop_m":25,"maxSlope_deg":13},
+{"id":"881662083","name":"Fly Away","difficulty":"easy","path":[[339,427],[370,415],[385,403],[398,394],[412,366],[419,331],[413,302],[407,277],[400,228],[391,180],[369,146],[340,117],[316,102],[277,60],[272,33],[272,20],[257,6],[239,2],[219,6],[209,9],[185,16],[163,10],[131,-2],[111,-10],[69,-29]],"lit":false,"glade":false,"length_m":724,"drop_m":84,"maxSlope_deg":22},
+{"id":"881662084","name":"Sidewinder","difficulty":"easy","path":[[385,403],[379,383],[367,358],[364,354],[349,332],[316,305],[300,278],[298,246],[299,210],[301,165],[309,123],[311,116],[316,102]],"lit":false,"glade":false,"length_m":334,"drop_m":31,"maxSlope_deg":15},
+{"id":"881662085","name":"Roundabout","difficulty":"easy","path":[[370,415],[348,389],[329,368],[315,351],[297,324],[276,311],[248,300],[208,290]],"lit":false,"glade":false,"length_m":214,"drop_m":21,"maxSlope_deg":13},
+{"id":"881662086","name":"Deer Glade","difficulty":"advanced","path":[[364,354],[370,304],[361,239],[349,190],[333,141],[311,116]],"lit":false,"glade":true,"length_m":253,"drop_m":25,"maxSlope_deg":13},
+{"id":"881662087","name":"Rabbit's Hole","difficulty":"expert","path":[[134,189],[155,159],[164,134],[162,97],[148,54],[126,21],[111,-10]],"lit":false,"glade":true,"length_m":224,"drop_m":40,"maxSlope_deg":28},
+{"id":"881662088","name":"Valhalla","difficulty":"expert","path":[[257,6],[247,-33],[232,-63],[203,-95],[175,-106],[144,-120],[97,-119],[52,-120],[34,-118]],"lit":false,"glade":true,"length_m":302,"drop_m":60,"maxSlope_deg":30},
+{"id":"881662089","name":"Valkyres","difficulty":"expert","path":[[219,6],[206,-19],[179,-49],[153,-68],[115,-81],[78,-84],[50,-82]],"lit":false,"glade":true,"length_m":214,"drop_m":48,"maxSlope_deg":29}
+]
+}

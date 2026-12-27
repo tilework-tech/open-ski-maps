@@ -1,0 +1,12 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"256338175","name":"Tamarack Chair","path":[[379,-503],[335,-485],[279,-463],[217,-438],[163,-416],[97,-390],[47,-369],[-5,-349],[-74,-321],[-144,-293],[-213,-265],[-279,-239],[-304,-229],[-331,-218],[-363,-205],[-373,-201]],"archetype":"double","seats":2,"detachable":false,"rise_m":142,"minutes":6,"estimated":true,"terminal":"plain"},
+{"id":"256338176","name":"Old Sitz T-Bar","path":[[7,-88],[-326,-30]],"archetype":"surface","surface":"t-bar","seats":2,"detachable":false,"rise_m":89,"minutes":2.5,"estimated":true,"terminal":"plain"},
+{"id":"256338177","name":"Sitzmarker Chair","path":[[203,63],[161,65],[113,67],[57,69],[-5,72],[-18,73],[-85,76],[-154,79],[-221,82],[-246,83],[-281,85]],"archetype":"double","seats":2,"detachable":false,"rise_m":109,"minutes":3.6,"estimated":true,"terminal":"plain"},
+{"id":"256338178","name":"Buffalo T-Bar","path":[[341,450],[226,460],[-155,494],[-178,496],[-335,510]],"archetype":"surface","surface":"t-bar","seats":2,"detachable":false,"rise_m":119,"minutes":5,"estimated":true,"terminal":"plain"},
+{"id":"1334103531","name":"Magic Carpet","path":[[389,-494],[335,-449]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":8,"minutes":1.7,"estimated":true,"terminal":"plain"},
+{"id":"1334103532","name":"Multi-Star Handle Tow","path":[[365,-432],[230,-276]],"archetype":"surface","surface":"rope","seats":1,"detachable":false,"rise_m":18,"minutes":1.5,"estimated":true,"terminal":"plain"}
+]
+}

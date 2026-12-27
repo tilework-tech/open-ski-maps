@@ -1,0 +1,33 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"330106282","name":"Toutou","difficulty":"novice","path":[[-384,-328],[-393,-300],[-421,-295],[-437,-309],[-449,-347],[-442,-370]],"lit":false,"glade":false,"length_m":144,"drop_m":14,"maxSlope_deg":18},
+{"id":"330106283","name":"Premiere","difficulty":"novice","path":[[-384,-328],[-415,-338],[-434,-353],[-442,-370],[-436,-397],[-420,-427],[-397,-464]],"lit":false,"glade":false,"length_m":183,"drop_m":26,"maxSlope_deg":16},
+{"id":"330108962","name":"Cascades","difficulty":"intermediate","path":[[-369,251],[-416,128],[-438,71],[-446,37],[-420,-10],[-384,-73],[-378,-92],[-374,-104],[-379,-163],[-379,-222],[-360,-275],[-332,-321],[-294,-324]],"lit":false,"glade":false,"length_m":664,"drop_m":100,"maxSlope_deg":23},
+{"id":"330108966","name":"Alliance","difficulty":"intermediate","path":[[-294,114],[-286,71],[-269,45],[-240,3],[-218,-25],[-198,-47],[-198,-73],[-210,-107],[-229,-157],[-261,-269],[-267,-306],[-269,-315],[-270,-327],[-279,-384],[-296,-492]],"lit":false,"glade":false,"length_m":663,"drop_m":110,"maxSlope_deg":25},
+{"id":"330108969","name":"Promenade","difficulty":"intermediate","path":[[-343,260],[-325,253],[-317,228],[-308,169],[-294,114],[-306,68],[-329,42],[-346,25],[-347,4],[-339,-38],[-319,-112],[-314,-126],[-298,-166],[-291,-259],[-294,-324],[-291,-396],[-298,-452],[-303,-491]],"lit":true,"glade":false,"length_m":805,"drop_m":127,"maxSlope_deg":22},
+{"id":"330108972","name":"Express","difficulty":"intermediate","path":[[-416,128],[-403,108],[-397,95],[-376,47],[-347,4]],"lit":false,"glade":false,"length_m":145,"drop_m":26,"maxSlope_deg":22},
+{"id":"330109393","name":"Pioneer","difficulty":"intermediate","path":[[-240,3],[-286,-98],[-296,-131],[-298,-166]],"lit":false,"glade":false,"length_m":186,"drop_m":45,"maxSlope_deg":21},
+{"id":"330109394","name":"Facade","difficulty":"advanced","path":[[-198,-47],[-163,-59],[-159,-80],[-161,-103],[-176,-143],[-205,-231],[-267,-306]],"lit":false,"glade":false,"length_m":323,"drop_m":74,"maxSlope_deg":21},
+{"id":"330221551","name":"Alouette","difficulty":"intermediate","path":[[88,97],[96,56],[103,9],[101,-13],[96,-49],[84,-111],[58,-248],[50,-288],[47,-303],[4,-343],[-13,-359],[-27,-374]],"lit":true,"glade":false,"length_m":520,"drop_m":94,"maxSlope_deg":23},
+{"id":"330221552","name":"Crazy Creek","difficulty":"advanced","path":[[-26,-90],[-22,-95],[-12,-107],[-6,-123],[-17,-160],[-26,-185],[-25,-205],[-26,-221],[-17,-234],[-8,-281],[-4,-312],[-10,-341],[-27,-374]],"lit":false,"glade":false,"length_m":308,"drop_m":53,"maxSlope_deg":34},
+{"id":"330221553","name":"Fun Run","difficulty":"advanced","path":[[101,-13],[106,-19],[120,-34],[134,-56],[150,-101],[151,-136],[146,-182],[137,-218],[106,-238],[69,-267],[60,-275],[50,-288]],"lit":false,"glade":false,"length_m":342,"drop_m":75,"maxSlope_deg":25},
+{"id":"330221554","name":"Cresta","difficulty":"intermediate","path":[[51,-46],[42,-47],[6,-51],[-16,-66],[-21,-70],[-26,-90],[-30,-104],[-31,-146],[-39,-169],[-54,-182],[-76,-187],[-90,-189],[-107,-216],[-117,-230],[-146,-244],[-167,-255],[-185,-278],[-207,-298],[-270,-327]],"lit":false,"glade":false,"length_m":474,"drop_m":59,"maxSlope_deg":30},
+{"id":"330221555","name":"Link","difficulty":"novice","path":[[-27,-374],[-39,-389],[-51,-401],[-95,-431],[-156,-472],[-238,-475]],"lit":false,"glade":false,"length_m":246,"drop_m":16,"maxSlope_deg":17},
+{"id":"330221556","name":"Creek Traverse","difficulty":"novice","path":[[-207,-298],[-172,-318],[-138,-331],[-86,-342],[-37,-356],[-30,-365],[-27,-374]],"lit":false,"glade":false,"length_m":202,"drop_m":15,"maxSlope_deg":16},
+{"id":"330221557","name":"Touraine","difficulty":"intermediate","path":[[82,96],[78,71],[66,22],[55,-31],[51,-46],[40,-95],[25,-164],[9,-290],[4,-343]],"lit":true,"glade":false,"length_m":458,"drop_m":95,"maxSlope_deg":24},
+{"id":"330221558","name":"Detour","difficulty":"intermediate","path":[[72,111],[51,116],[30,109],[9,94],[-3,67],[-7,44],[-11,20],[-7,-22],[-14,-56],[-16,-66]],"lit":false,"glade":false,"length_m":239,"drop_m":44,"maxSlope_deg":21},
+{"id":"330222872","name":"Competition","difficulty":"expert","path":[[59,125],[554,195],[570,198]],"lit":false,"glade":false,"length_m":533,"drop_m":134,"maxSlope_deg":28},
+{"id":"330222873","name":"Hogan","difficulty":"intermediate","path":[[102,165],[105,181],[96,201],[77,227],[74,231],[69,242],[64,260],[69,282],[77,299],[91,312],[109,320],[144,330],[190,332],[276,316],[294,316],[362,318],[385,313],[407,302],[432,287],[450,267],[465,255],[472,248],[490,235],[505,225]],"lit":false,"glade":false,"length_m":630,"drop_m":121,"maxSlope_deg":29},
+{"id":"330222874","name":"Exhibition","difficulty":"advanced","path":[[44,152],[505,225],[560,232]],"lit":false,"glade":false,"length_m":540,"drop_m":137,"maxSlope_deg":29},
+{"id":"330222875","name":"Gratton","difficulty":"intermediate","path":[[87,116],[126,95],[152,79],[166,65],[188,45],[213,26],[237,8],[252,-6],[265,-8],[280,-7],[290,-6],[297,-12],[300,-25],[300,-56],[300,-74],[308,-82],[327,-91],[352,-93],[383,-96],[414,-95],[457,-85],[487,-71],[507,-60],[525,-39],[538,-20],[558,-1],[571,14],[571,21],[570,28],[568,52],[566,64],[566,90],[566,123],[554,166],[554,195]],"lit":false,"glade":false,"length_m":832,"drop_m":129,"maxSlope_deg":31},
+{"id":"1131696348","name":"Upper Hogan","difficulty":"intermediate","path":[[15,175],[-23,221],[-16,256],[3,272],[25,270],[77,299]],"lit":false,"glade":false,"length_m":206,"drop_m":36,"maxSlope_deg":23},
+{"id":"1487771065","name":"Hunter (Sous-Bois / Glade)","difficulty":"intermediate","path":[[77,299],[109,283],[137,269],[168,260],[202,260],[244,273],[274,296],[294,316]],"lit":false,"glade":true,"length_m":247,"drop_m":38,"maxSlope_deg":20},
+{"id":"1487771241","name":"","difficulty":"intermediate","path":[[-339,-38],[-378,-92]],"lit":false,"glade":false,"length_m":68,"drop_m":11,"maxSlope_deg":15},
+{"id":"1487772567","name":"Detour Detour","difficulty":"intermediate","path":[[-7,44],[18,36],[13,21],[22,1],[36,-21],[55,-31]],"lit":false,"glade":false,"length_m":113,"drop_m":12,"maxSlope_deg":23},
+{"id":"1487772748","name":"","difficulty":"advanced","path":[[42,-78],[19,-82],[6,-79],[-6,-123]],"lit":false,"glade":false,"length_m":84,"drop_m":14,"maxSlope_deg":22},
+{"id":"1488473023","name":"","difficulty":null,"path":[[-332,-321],[-384,-328]],"lit":false,"glade":false,"length_m":52,"drop_m":1,"maxSlope_deg":3},
+{"id":"1488473047","name":"","difficulty":null,"path":[[-298,-452],[-316,-458],[-323,-492]],"lit":false,"glade":false,"length_m":54,"drop_m":3,"maxSlope_deg":7}
+]
+}

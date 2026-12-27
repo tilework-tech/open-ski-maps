@@ -1,0 +1,19 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"lodges": [
+{"id":"lodge-way-1125907283","name":"Main Lodge","point":[288,-75],"description":"Across the road from the parking area.","dining":"Follow the boardwalk behind the yellow house to the lodge and Slopeside Grille.","services":"Cambridge Springs, PA","url":"https://www.skimountpleasant.com/"},
+{"id":"lodge-way-1024906837","name":"Hurst House","point":[-242,-77],"description":"On the upper part of the hill.","dining":"Check access with the resort before visiting.","services":"Mount Pleasant, PA","url":"https://www.skimountpleasant.com/"}
+],
+"places": [
+{"id":"station-1024906836","name":"Highlander top","kind":"station","point":[-372,-107]}
+],
+"buildings": [
+{"name":"Hurst House","path":[[-239,-81],[-238,-74],[-244,-73],[-246,-80],[-239,-81]]},
+{"name":"Main Lodge","path":[[280,-87],[275,-69],[296,-64],[300,-82],[280,-87]]},
+{"path":[[377,-23],[375,-15],[394,-11],[396,-19],[377,-23]]},
+{"path":[[257,152],[253,166],[260,168],[258,174],[243,170],[248,150],[257,152]]},
+{"path":[[287,137],[285,147],[295,149],[297,139],[287,137]]},
+{"path":[[317,-57],[314,-45],[347,-36],[350,-49],[317,-57]]}
+]
+}

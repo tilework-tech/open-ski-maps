@@ -1,0 +1,248 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "ski-la-tuque",
+  "slug": "ski-la-tuque",
+  "name": "Ski La Tuque",
+  "region": "Ice Coast",
+  "state": "Québec",
+  "country": "CA",
+  "website": "https://www.ville.latuque.qc.ca/fr/loisirs-et-culture/ski-la-tuque/informations-generales",
+  "center": [
+    47.43298,
+    -72.77227
+  ],
+  "bounds": [
+    -72.85180403659096,
+    47.37901311947458,
+    -72.69273596340905,
+    47.48694688052542
+  ],
+  "timezone": "America/Toronto",
+  "projection": {
+    "origin": [
+      47.43298,
+      -72.77227
+    ],
+    "metersPerDegree": [
+      111179.3,
+      75439.4
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 313,
+    "base_m": 169
+  },
+  "stats": {
+    "lifts": 3,
+    "trails": 21,
+    "vertical_m": 144,
+    "trailLength_km": 6.5,
+    "easy": 5,
+    "intermediate": 8,
+    "advanced": 5,
+    "expert": 0,
+    "glades": 3,
+    "lit": 9,
+    "longestRun_m": 1095
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Chalet",
+      "point": [
+        -279,
+        -235
+      ]
+    },
+    {
+      "name": "Summit",
+      "point": [
+        187,
+        359
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        128,
+        5
+      ],
+      "elevation_m": 188.70967741935488,
+      "eye": [
+        -816,
+        792,
+        -1148
+      ],
+      "icon": "peak",
+      "width_m": 2020,
+      "narrow": {
+        "target": [
+          103,
+          -32
+        ],
+        "elevation_m": 246.1290322580645,
+        "eye": [
+          -910,
+          1085,
+          -1240
+        ]
+      }
+    },
+    {
+      "name": "Chalet",
+      "target": [
+        -285,
+        -230
+      ],
+      "elevation_m": 184.8387096774194,
+      "eye": [
+        -174,
+        190,
+        -244
+      ],
+      "icon": "camera",
+      "width_m": 444
+    },
+    {
+      "name": "Pitch",
+      "target": [
+        -5,
+        45
+      ],
+      "elevation_m": 240.32258064516128,
+      "eye": [
+        -493,
+        1700,
+        -693
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2376
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        -5,
+        45
+      ],
+      "elevation_m": 240.32258064516128,
+      "eye": [
+        0,
+        5700,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 7125
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        47.429751,
+        -72.769791
+      ],
+      "elevation_m": 312
+    },
+    "base": {
+      "coordinates": [
+        47.435094,
+        -72.775968
+      ],
+      "elevation_m": 170
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Lidar from NRCan HRDEM. Contains information licensed under the Open Government Licence – Canada",
+      "url": "https://open.canada.ca/data/dataset/957782bf-847c-4644-a757-e383c0057995",
+      "license": "OGL-Canada-2.0"
+    },
+    {
+      "text": "Lidar © Gouvernement du Québec, Ministère des Ressources naturelles et des Forêts",
+      "url": "https://www.donneesquebec.ca/recherche/dataset/produits-derives-de-base-du-lidar",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS",
+      "url": "https://registry.opendata.aws/terrain-tiles/"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T14:30:00.000Z",
+    "by": "Wave 64 · convert/export.mjs",
+    "osm": "2026-12-27T14:30:00Z",
+    "elevation": [
+      "https://canelevation-dem.s3.ca-central-1.amazonaws.com/hrdem-lidar/NRCAN-FHIMP_PICAI_QC_SaguenayLacStJeanMontmorency_2023-1m-dtm.tif",
+      "https://canelevation-dem.s3.ca-central-1.amazonaws.com/hrdem-lidar/QC-600021_47_RiviereSaintMaurice_2021-1m-dtm.tif",
+      "https://canelevation-dem.s3.ca-central-1.amazonaws.com/hrdem-lidar/QC-600018-18_LidarDIF_Mauricie_MTM8_2018-1m-dtm.tif",
+      "https://canelevation-dem.s3.ca-central-1.amazonaws.com/hrdem-lidar/QC-600016-07_SOR_2016-1m-dtm.tif",
+      "https://canelevation-dem.s3.ca-central-1.amazonaws.com/hrdem-lidar/QC-Mauricie_Nord-1m-dtm.tif",
+      "https://diffusion.mffp.gouv.qc.ca/Diffusion/DonneeGratuite/Foret/IMAGERIE/Produits_derives_LiDAR/31P/31P07NO/MNT_31P07NO.tif",
+      "https://diffusion.mffp.gouv.qc.ca/Diffusion/DonneeGratuite/Foret/IMAGERIE/Produits_derives_LiDAR/31P/31P07NE/MNT_31P07NE.tif"
+    ],
+    "warnings": [
+      "Operations and waits are illustrative. Stream coverage may be incomplete. Check local closures and access."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

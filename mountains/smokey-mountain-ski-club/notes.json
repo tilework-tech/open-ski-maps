@@ -1,0 +1,22 @@
+[
+  {
+    "id": "smokey-mountain-ski-club-1",
+    "targetType": "lodge",
+    "targetId": "844180941",
+    "category": "tip",
+    "title": "Meet at the lodge",
+    "body": "Look for the canteen and Toby’s Place near the foot of the quad. The club lists two Pomas and a carpet alongside the chair. Check the daily report for service.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T13:37:31Z"
+  },
+  {
+    "id": "smokey-mountain-ski-club-2",
+    "targetType": "lodge",
+    "targetId": "844180941",
+    "category": "access",
+    "title": "Stay inside the markers",
+    "body": "Respect snow fences and out-of-bounds signs. Nearby Nordic trails belong to a separate network. Check access with the club. Terrain here comes from a 30 m grid and misses small drops.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T13:37:31Z"
+  }
+]

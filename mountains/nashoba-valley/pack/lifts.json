@@ -1,0 +1,18 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"215697993","name":"Sundance Triple","path":[[60,-205],[56,-167],[56,-163],[52,-125],[48,-76],[42,-15],[38,36],[28,142],[26,158],[24,179],[23,189]],"archetype":"triple","seats":3,"detachable":false,"rise_m":68,"minutes":4,"estimated":false,"terminal":"plain"},
+{"id":"215697994","name":"Chief Triple","path":[[359,149],[319,164],[318,165],[264,186],[194,214],[156,229],[115,245],[88,256],[80,259]],"archetype":"triple","seats":3,"detachable":false,"rise_m":70,"minutes":2.2,"estimated":true,"terminal":"plain"},
+{"id":"215698001","name":"Snowdance Double","path":[[157,-175],[153,-163],[141,-124],[123,-62],[107,-12],[87,54],[69,112],[58,148],[45,190],[42,197]],"archetype":"double","seats":2,"detachable":false,"rise_m":70,"minutes":3.5,"estimated":false,"terminal":"plain"},
+{"id":"215698003","name":"Wardance Triple","path":[[312,83],[289,97],[265,111],[240,126],[199,150],[161,172],[121,196],[95,211],[77,221],[66,228]],"archetype":"triple","seats":3,"detachable":false,"rise_m":70,"minutes":2.1,"estimated":true,"terminal":"plain"},
+{"id":"215698006","name":"Papoose","path":[[271,-11],[238,16]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":5,"minutes":1,"estimated":true,"terminal":"plain"},
+{"id":"215698009","name":"Tubing Carpet West","path":[[-454,30],[-585,162]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":22,"minutes":4.5,"estimated":true,"terminal":"plain"},
+{"id":"215698013","name":"Tubing Carpet East","path":[[-396,77],[-473,147],[-546,207]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":23,"minutes":4.8,"estimated":true,"terminal":"plain"},
+{"id":"255806957","name":"Lil' Hawk","path":[[108,-173],[94,-145]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":5,"minutes":0.8,"estimated":true,"terminal":"plain"},
+{"id":"255806958","name":"Peacepipe","path":[[233,-100],[198,-32]],"archetype":"surface","surface":"rope","seats":1,"detachable":false,"rise_m":9,"minutes":0.6,"estimated":true,"terminal":"plain"},
+{"id":"255806959","name":"Pow","path":[[272,-46],[215,-2]],"archetype":"surface","surface":"rope","seats":1,"detachable":false,"rise_m":8,"minutes":0.5,"estimated":true,"terminal":"plain"},
+{"id":"255806961","name":"Wow","path":[[270,-48],[212,-5]],"archetype":"surface","surface":"rope","seats":1,"detachable":false,"rise_m":10,"minutes":0.5,"estimated":true,"terminal":"plain"},
+{"id":"267927781","name":"Totem","path":[[295,24],[276,34]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":1,"minutes":0.5,"estimated":true,"terminal":"plain"}
+]
+}

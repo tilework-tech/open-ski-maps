@@ -1,0 +1,13 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"lodges": [
+{"id":"lodge-way-299524538","name":"Main Chalet","point":[4,280],"description":"Beside the parking area on Kamiskotia Road.","dining":"Food and washrooms. Check lift service here before heading out.","services":"5050 Kamiskotia Road, Timmins","url":"https://mountjamieson.ca/"}
+],
+"places": [
+{"id":"station-257829147","name":"Downhill · Top","kind":"station","point":[-16,-10]}
+],
+"buildings": [
+{"name":"Main Chalet","path":[[-12,288],[-12,271],[20,271],[20,288],[-12,288]]}
+]
+}

@@ -1,0 +1,518 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "hidden-valley",
+  "name": "Hidden Valley Resort",
+  "slug": "hidden-valley",
+  "region": "Ice Coast",
+  "state": "Pennsylvania",
+  "country": "US",
+  "website": "https://www.hiddenvalleyresort.com/",
+  "center": [
+    40.05892,
+    -79.25252
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -79.26094,
+    40.05113,
+    -79.24492,
+    40.06347
+  ],
+  "elevation": {
+    "summit_m": 882,
+    "base_m": 733
+  },
+  "lifts": {
+    "256650181": {
+      "name": "Blizzard Lift",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "256650182": {
+      "name": "Sunrise Lift",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "256650183": {
+      "name": "Sunset Lift",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "256650185": {
+      "name": "Bobcat Conveyor",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "256650186": {
+      "name": "Rippers Conveyor",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "256650187": {
+      "name": "Avalanche Lift",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "391691673": {
+      "name": "Crossover Handle Tow",
+      "archetype": "surface",
+      "surface": "rope",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain",
+      "aliases": [
+        "Tracker Tow"
+      ]
+    }
+  },
+  "trails": {
+    "391691621": {
+      "glade": true
+    },
+    "391691695": {
+      "glade": true
+    },
+    "1223674659": {
+      "glade": true
+    },
+    "1223674722": {
+      "glade": true
+    },
+    "1233190644": {
+      "glade": true
+    }
+  },
+  "corridors": {
+    "7192246": "Laurel Highlands Hiking Trail",
+    "11225494": "Jones Mill Run Trail",
+    "14341224": "Kooser Hiking"
+  },
+  "routes": {
+    "15078930": {
+      "name": "Jones Mill Run Trail · Jones Mill Road",
+      "kind": "hike"
+    },
+    "388950755": {
+      "name": "Laurel Highlands Hiking Trail",
+      "kind": "hike"
+    },
+    "388950756": {
+      "name": "Laurel Highlands Hiking Trail",
+      "kind": "hike"
+    },
+    "388950757": {
+      "name": "Laurel Highlands Hiking Trail",
+      "kind": "hike"
+    },
+    "427115229": {
+      "name": "Laurel Highlands Hiking Trail",
+      "kind": "hike"
+    },
+    "427115242": {
+      "name": "Jones Mill Run Trail",
+      "kind": "hike"
+    },
+    "427119005": {
+      "name": "Laurel Highlands Hiking Trail",
+      "kind": "hike"
+    },
+    "427613119": {
+      "name": "Jones Mill Run Trail",
+      "kind": "hike"
+    },
+    "427613120": {
+      "name": "Laurel Highlands Hiking Trail",
+      "kind": "hike"
+    },
+    "427613137": {
+      "name": "Laurel Highlands Hiking Trail",
+      "kind": "hike"
+    },
+    "427613141": {
+      "name": "Jones Mill Run Trail",
+      "kind": "hike"
+    },
+    "427613142": {
+      "name": "Jones Mill Run Trail",
+      "kind": "hike"
+    },
+    "427616837": {
+      "name": "Jones Mill Run Trail",
+      "kind": "hike"
+    },
+    "427673092": {
+      "name": "Jones Mill Run Trail",
+      "kind": "hike"
+    },
+    "435265722": {
+      "name": "Laurel Highlands Hiking Trail",
+      "kind": "hike"
+    },
+    "447065414": {
+      "name": "Laurel Highlands Hiking Trail",
+      "kind": "hike"
+    },
+    "447067743": {
+      "name": "Laurel Highlands Hiking Trail",
+      "kind": "hike"
+    },
+    "447068430": {
+      "name": "Laurel Highlands Hiking Trail",
+      "kind": "hike"
+    },
+    "447069196": {
+      "name": "Laurel Highlands Hiking Trail",
+      "kind": "hike"
+    },
+    "447069791": {
+      "name": "Laurel Highlands Hiking Trail",
+      "kind": "hike"
+    },
+    "447071589": {
+      "name": "Laurel Highlands Hiking Trail",
+      "kind": "hike"
+    },
+    "447073856": {
+      "name": "Laurel Highlands Hiking Trail",
+      "kind": "hike"
+    },
+    "489702078": {
+      "name": "Laurel Highlands Hiking Trail",
+      "kind": "hike"
+    },
+    "489702079": {
+      "name": "Laurel Highlands Hiking Trail",
+      "kind": "hike"
+    },
+    "489702080": {
+      "name": "Laurel Highlands Hiking Trail · Laurel Highlands Connecting Trail",
+      "kind": "hike"
+    },
+    "489702081": {
+      "name": "Laurel Highlands Hiking Trail",
+      "kind": "hike"
+    },
+    "489702084": {
+      "name": "Laurel Highlands Hiking Trail",
+      "kind": "hike"
+    },
+    "489702086": {
+      "name": "Laurel Highlands Hiking Trail",
+      "kind": "hike"
+    },
+    "489702088": {
+      "name": "Laurel Highlands Hiking Trail",
+      "kind": "hike"
+    },
+    "489703868": {
+      "name": "Laurel Highlands Hiking Trail",
+      "kind": "hike"
+    },
+    "544367432": {
+      "name": "Laurel Highlands Hiking Trail",
+      "kind": "hike"
+    },
+    "570793082": {
+      "name": "Laurel Highlands Hiking Trail · LHHT - Turnpike Shelter Trail",
+      "kind": "hike"
+    },
+    "626170018": {
+      "name": "Laurel Highlands Hiking Trail",
+      "kind": "hike"
+    },
+    "626170019": {
+      "name": "Laurel Highlands Hiking Trail",
+      "kind": "hike"
+    },
+    "626170021": {
+      "name": "Laurel Highlands Hiking Trail",
+      "kind": "hike"
+    },
+    "626170025": {
+      "name": "Laurel Highlands Hiking Trail · LHHT - PA31 Shelter Trail",
+      "kind": "hike"
+    },
+    "818283442": {
+      "name": "Shaffer Run Trail Loop",
+      "kind": "tour"
+    },
+    "818283443": {
+      "name": "Shaffer Run Trail Loop",
+      "kind": "tour"
+    },
+    "865463883": {
+      "name": "Jones Mill Run Trail",
+      "kind": "hike"
+    },
+    "865474351": {
+      "name": "North Woods Trail Connector",
+      "kind": "tour"
+    },
+    "865474352": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "865474353": {
+      "name": "North Woods Trail Loop",
+      "kind": "tour"
+    },
+    "865474354": {
+      "name": "North Woods Trail Loop",
+      "kind": "tour"
+    },
+    "865474356": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "865474357": {
+      "name": "Shaffer Run Trail Loop",
+      "kind": "tour"
+    },
+    "865477370": {
+      "name": "Kooser Hiking · Pyle Farm Trail",
+      "kind": "hike"
+    },
+    "865477371": {
+      "name": "Kooser Hiking",
+      "kind": "hike"
+    },
+    "865477372": {
+      "name": "Kooser Hiking · Pyle Farm Trail",
+      "kind": "hike"
+    },
+    "865477373": {
+      "name": "Kooser Hiking · Craighead Trail",
+      "kind": "hike"
+    },
+    "865477374": {
+      "name": "Kooser Hiking · Pyle Farm Trail",
+      "kind": "hike"
+    },
+    "865477375": {
+      "name": "Kooser Hiking · Kincora Trail",
+      "kind": "hike"
+    },
+    "865518845": {
+      "name": "Mountain View Trail Loop",
+      "kind": "tour"
+    },
+    "920547118": {
+      "name": "Laurel Highlands Hiking Trail",
+      "kind": "hike"
+    },
+    "920547119": {
+      "name": "Laurel Highlands Hiking Trail",
+      "kind": "hike"
+    },
+    "920547120": {
+      "name": "North Woods Trail Loop",
+      "kind": "tour"
+    },
+    "920547121": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "955293229": {
+      "name": "Laurel Highlands Hiking Trail",
+      "kind": "hike"
+    },
+    "955614078": {
+      "name": "Laurel Highlands Hiking Trail",
+      "kind": "hike"
+    },
+    "1077504068": {
+      "name": "Laurel Highlands Hiking Trail",
+      "kind": "hike"
+    },
+    "1077507913": {
+      "name": "Laurel Highlands Hiking Trail",
+      "kind": "hike"
+    },
+    "1077507914": {
+      "name": "Laurel Highlands Hiking Trail",
+      "kind": "hike"
+    },
+    "1210986072": {
+      "name": "Laurel Highlands Hiking Trail",
+      "kind": "hike"
+    },
+    "1210986073": {
+      "name": "Laurel Highlands Hiking Trail",
+      "kind": "hike"
+    },
+    "1373537294": {
+      "name": "North Woods Trail Loop",
+      "kind": "tour"
+    }
+  },
+  "backcountry": {
+    "920547119": {
+      "accessLabel": "Restricted · Forestry access"
+    }
+  },
+  "lodges": {
+    "391691679": {
+      "name": "Main Lodge",
+      "description": "Hidden Valley’s main base, near the Sunrise and Sunset chairs. 1 Craighead Drive, Hidden Valley, PA",
+      "services": "Glaciers Pub and Sunrise Sunset Café are here.",
+      "url": "https://www.hiddenvalleyresort.com/"
+    },
+    "Avalanche Lodge": {
+      "name": "Avalanche Lodge",
+      "description": "Near the base of the Avalanche quad. Hidden Valley, PA",
+      "services": "Quick meals and a warming stop.",
+      "url": "https://www.hiddenvalleyresort.com/"
+    }
+  },
+  "places": {
+    "Sunset summit": {
+      "kind": "station",
+      "coordinates": [
+        40.051634,
+        -79.257583
+      ]
+    }
+  },
+  "roads": [
+    "Pennsylvania Turnpike",
+    "State Route 31",
+    "Quarry Road",
+    "Lake Road",
+    "Valley View Road",
+    "Summit Drive",
+    "Craighead Drive",
+    "Glades Pike",
+    "Craighead Road"
+  ],
+  "areas": [
+    {
+      "name": "Main",
+      "coordinates": [
+        40.05783,
+        -79.258275
+      ]
+    },
+    {
+      "name": "Avalanche",
+      "coordinates": [
+        40.061604,
+        -79.249906
+      ]
+    },
+    {
+      "name": "Summit",
+      "coordinates": [
+        40.051634,
+        -79.257583
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Valley",
+      "target": [
+        -11,
+        131
+      ],
+      "elevation_m": 779.6774193548388,
+      "eye": [
+        -666,
+        1105,
+        -1306
+      ],
+      "width_m": 2295,
+      "narrow": {
+        "target": [
+          1,
+          47
+        ],
+        "elevation_m": 748.0645161290322,
+        "eye": [
+          1435,
+          1610,
+          -731
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Main Lodge",
+      "target": [
+        -409,
+        222
+      ],
+      "elevation_m": 783.5483870967741,
+      "eye": [
+        -330,
+        425,
+        -540
+      ],
+      "width_m": 953,
+      "icon": "camera"
+    },
+    {
+      "name": "Avalanche",
+      "target": [
+        310,
+        -60
+      ],
+      "elevation_m": 791.9354838709678,
+      "eye": [
+        250,
+        550,
+        -800
+      ],
+      "width_m": 1253,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        0,
+        160
+      ],
+      "elevation_m": 808.0645161290322,
+      "eye": [
+        0,
+        2600,
+        -1
+      ],
+      "width_m": 3250,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        40.051634,
+        -79.257583
+      ],
+      "elevation_m": 882
+    },
+    "base": {
+      "coordinates": [
+        40.062748,
+        -79.24959
+      ],
+      "elevation_m": 733
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/CTP/25,18/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KLBE/observations?limit=500",
+      "label": "NWS State College and KLBE"
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"196661976","name":"Wide Load","path":[[-2,-176],[33,-130],[74,-77],[110,-31],[145,15],[170,47],[192,76],[204,91]],"archetype":"six","seats":6,"detachable":false,"rise_m":74,"minutes":2.5,"estimated":true,"terminal":"plain"},
+{"id":"197746672","name":"Triple Chair","path":[[-214,-63],[-187,-5],[-149,75],[-132,109],[-105,166],[-77,228],[-31,323]],"archetype":"triple","seats":3,"detachable":false,"rise_m":72,"minutes":3.2,"estimated":true,"terminal":"plain"},
+{"id":"197746675","name":"Quad Chair","path":[[159,-265],[189,-228],[237,-168],[287,-106],[331,-52],[371,-1],[408,46]],"archetype":"quad","seats":4,"detachable":false,"rise_m":83,"minutes":3,"estimated":true,"terminal":"plain"},
+{"id":"257963385","name":"Wonderland Express","path":[[14,-247],[99,-206]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":8,"minutes":2.3,"estimated":true,"terminal":"plain"},
+{"id":"257963387","name":"Polar Express","path":[[134,-279],[152,-185]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":13,"minutes":2.3,"estimated":true,"terminal":"plain"},
+{"id":"257963388","name":"Snowflake Express","path":[[4,-205],[64,-193]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":5,"minutes":1.5,"estimated":true,"terminal":"plain"},
+{"id":"257963389","name":"Magic Carpet","path":[[-78,-55],[-60,-20]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":4,"minutes":1,"estimated":true,"terminal":"plain"},
+{"id":"257963390","name":"Kidz Village Express","path":[[-173,-62],[-106,-28]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":6,"minutes":1.8,"estimated":true,"terminal":"plain"}
+]
+}

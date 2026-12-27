@@ -1,0 +1,11 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"256598287","name":"Big Chair","path":[[-21,-368],[-15,-331],[-8,-292],[2,-235],[11,-178],[23,-112],[29,-72],[38,-21],[50,46],[63,122],[70,163],[76,198],[78,214]],"archetype":"triple","seats":3,"detachable":false,"rise_m":158,"minutes":4.5,"estimated":true,"terminal":"plain"},
+{"id":"256598289","name":"East Rope Tow","path":[[-117,-262],[-67,-116]],"archetype":"surface","surface":"rope","seats":1,"detachable":false,"rise_m":30,"minutes":1.1,"estimated":true,"terminal":"plain"},
+{"id":"256598291","name":"Big T","path":[[-81,-277],[45,157]],"archetype":"surface","surface":"t-bar","seats":2,"detachable":false,"rise_m":146,"minutes":3.4,"estimated":true,"terminal":"plain"},
+{"id":"256598292","name":"Mac's Back","path":[[-402,-124],[-347,139]],"archetype":"surface","surface":"t-bar","seats":2,"detachable":false,"rise_m":44,"minutes":2,"estimated":true,"terminal":"plain"},
+{"id":"256598294","name":"West Rope Tow","path":[[-205,-233],[-189,-88]],"archetype":"surface","surface":"rope","seats":1,"detachable":false,"rise_m":20,"minutes":1.1,"estimated":true,"terminal":"plain"}
+]
+}

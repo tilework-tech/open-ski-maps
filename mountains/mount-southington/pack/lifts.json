@@ -1,0 +1,12 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"143791582","name":"Thunderbolt Triple","path":[[303,-139],[274,-136],[208,-130],[131,-124],[58,-117],[1,-112],[-50,-107],[-130,-100],[-173,-97],[-199,-94],[-229,-92],[-269,-88],[-282,-87],[-299,-85]],"archetype":"triple","seats":3,"detachable":false,"rise_m":104,"minutes":4.5,"estimated":true,"terminal":"plain"},
+{"id":"143791584","name":"Glacier Conveyor","path":[[302,-219],[287,-219]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":1,"minutes":0.4,"estimated":true,"terminal":"plain"},
+{"id":"143791586","name":"Stardust Triple","path":[[313,-57],[206,-40],[142,-29],[76,-19],[14,-9],[-35,-1],[-65,4],[-147,17],[-183,23],[-259,35],[-311,43],[-320,45]],"archetype":"triple","seats":3,"detachable":false,"rise_m":106,"minutes":4.7,"estimated":true,"terminal":"plain"},
+{"id":"143791587","name":"Avalanche Double","path":[[304,-82],[184,-66],[99,-54],[13,-42],[-60,-32],[-129,-22],[-192,-14],[-303,2]],"archetype":"double","seats":2,"detachable":false,"rise_m":109,"minutes":4.5,"estimated":true,"terminal":"plain"},
+{"id":"143791590","name":"Northstar Triple","path":[[309,66],[247,95],[196,119],[125,156]],"archetype":"triple","seats":3,"detachable":false,"rise_m":24,"minutes":1.5,"estimated":true,"terminal":"plain"},
+{"id":"255839086","name":"Whoopee Handle Tow","path":[[258,-217],[196,-219]],"archetype":"surface","surface":"rope","seats":1,"detachable":false,"rise_m":12,"minutes":0.5,"estimated":true,"terminal":"plain"}
+]
+}

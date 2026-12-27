@@ -1,0 +1,18 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"lodges": [
+{"id":"lodge-way-450429235","name":"Main Lodge","point":[67,-251],"description":"Near the base of the Pinnacle Double in Roxbury.","dining":"The Roxbury Bar & Grill welcomes skiers and non-skiers.","services":"NH Route 9, Roxbury, New Hampshire","url":"https://granitegorge.com/"}
+],
+"places": [
+{"id":"station-242365861","name":"Pinnacle Double top","kind":"station","point":[-24,192]}
+],
+"buildings": [
+{"name":"Main Lodge","path":[[60,-261],[56,-244],[74,-240],[77,-258],[60,-261]]},
+{"path":[[54,-247],[54,-244],[51,-242],[49,-241],[46,-243],[45,-246],[45,-248],[48,-250],[51,-251],[53,-249],[54,-247]]},
+{"path":[[44,-216],[48,-215],[47,-210],[44,-211],[44,-216]]},
+{"path":[[57,-206],[57,-200],[47,-200],[47,-196],[40,-196],[41,-210],[49,-210],[49,-207],[57,-206]]},
+{"path":[[288,-157],[296,-152],[292,-145],[284,-149],[288,-157]]},
+{"path":[[-32,-246],[-34,-240],[-32,-239],[-31,-242],[-27,-241],[-26,-243],[-32,-246]]}
+]
+}

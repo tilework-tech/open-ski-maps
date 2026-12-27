@@ -1,0 +1,250 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "lonesome-pine-trails",
+  "slug": "lonesome-pine-trails",
+  "name": "Lonesome Pine Trails",
+  "region": "Ice Coast",
+  "state": "Maine",
+  "country": "US",
+  "website": "https://www.lonesomepines.org/",
+  "center": [
+    47.24245,
+    -68.59487
+  ],
+  "bounds": [
+    -68.67411872211436,
+    47.18848151759372,
+    -68.51562127788564,
+    47.296418482406274
+  ],
+  "timezone": "America/New_York",
+  "projection": {
+    "origin": [
+      47.24245,
+      -68.59487
+    ],
+    "metersPerDegree": [
+      111176,
+      75711
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 303,
+    "base_m": 170
+  },
+  "stats": {
+    "lifts": 2,
+    "trails": 18,
+    "vertical_m": 133,
+    "trailLength_km": 6.7,
+    "easy": 1,
+    "intermediate": 13,
+    "advanced": 4,
+    "expert": 0,
+    "glades": 0,
+    "areas": 0,
+    "lit": 7,
+    "longestRun_m": 779
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "The Lodge",
+      "point": [
+        26,
+        -403
+      ]
+    },
+    {
+      "name": "Summit",
+      "point": [
+        71,
+        311
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Overview",
+      "target": [
+        -80,
+        -136
+      ],
+      "elevation_m": 232.58064516129036,
+      "eye": [
+        -555,
+        300,
+        -527
+      ],
+      "width_m": 1028,
+      "narrow": {
+        "target": [
+          -17,
+          -112
+        ],
+        "elevation_m": 232.58064516129036,
+        "eye": [
+          -100,
+          605,
+          -1006
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Base",
+      "target": [
+        30,
+        -349
+      ],
+      "elevation_m": 171.29032258064518,
+      "eye": [
+        -125,
+        275,
+        -380
+      ],
+      "width_m": 607,
+      "icon": "camera"
+    },
+    {
+      "name": "Summit",
+      "target": [
+        71,
+        311
+      ],
+      "elevation_m": 299.6774193548387,
+      "eye": [
+        115,
+        251,
+        345
+      ],
+      "width_m": 552,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        0,
+        -30
+      ],
+      "elevation_m": 232.58064516129036,
+      "eye": [
+        0,
+        1480,
+        1
+      ],
+      "width_m": 1850,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        47.239653,
+        -68.593932
+      ],
+      "elevation_m": 298
+    },
+    "base": {
+      "coordinates": [
+        47.245589,
+        -68.595015
+      ],
+      "elevation_m": 172
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/CAR/50,188/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KFVE/observations?limit=500",
+      "label": "NWS Caribou and KFVE"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Forest gaps filled from ESA WorldCover 2021 v200",
+      "url": "https://esa-worldcover.org/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Lidar from NRCan HRDEM. Contains information licensed under the Open Government Licence – Canada",
+      "url": "https://open.canada.ca/data/dataset/957782bf-847c-4644-a757-e383c0057995",
+      "license": "OGL-Canada-2.0"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo · NWS Caribou and KFVE",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T14:24:55.587Z",
+    "by": "convert/convert.mjs",
+    "osm": "2026-12-27T14:16:06Z",
+    "elevation": [
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/ME_CrownofMaine_2018_A18/TIFF/USGS_1M_19_x52y524_ME_CrownofMaine_2018_A18.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/ME_CrownofMaine_2018_A18/TIFF/USGS_1M_19_x52y523_ME_CrownofMaine_2018_A18.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/ME_CrownofMaine_2018_A18/TIFF/USGS_1M_19_x53y524_ME_CrownofMaine_2018_A18.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/ME_CrownofMaine_2018_A18/TIFF/USGS_1M_19_x53y523_ME_CrownofMaine_2018_A18.tif",
+      "https://canelevation-dem.s3.ca-central-1.amazonaws.com/hrdem-lidar/NB-ERD_2017-1m-dtm.tif"
+    ],
+    "warnings": [
+      "Operations and waits are illustrative. Check posted access and closures. Terrain alerts lack field verification."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

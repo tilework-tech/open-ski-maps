@@ -1,0 +1,269 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "mont-cascades-ski",
+  "name": "Mont Cascades Ski",
+  "slug": "mont-cascades-ski",
+  "region": "Ice Coast",
+  "state": "Québec",
+  "country": "CA",
+  "website": "https://montcascades.ca/",
+  "center": [
+    45.58816,
+    -75.84578
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -75.85239,
+    45.58467,
+    -75.83772,
+    45.59313
+  ],
+  "elevation": {
+    "summit_m": 294,
+    "base_m": 145
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "lifts": {
+    "258780893": {
+      "name": "Triple",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "258780894": {
+      "name": "East Quad",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "258780895": {
+      "name": "Promenade",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "258780896": {
+      "name": "Panda",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "330106281": {
+      "name": "Mini",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "1131696347": {
+      "name": "Viking",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "trails": {
+    "330222872": {
+      "difficulty": "expert"
+    },
+    "1487771065": {
+      "glade": true
+    },
+    "1488473023": {
+      "difficulty": null
+    },
+    "1488473047": {
+      "difficulty": null
+    }
+  },
+  "routes": {
+    "195419694": {
+      "name": "38",
+      "kind": "tour"
+    },
+    "386036524": {
+      "name": "Trail 47",
+      "kind": "tour"
+    },
+    "520896505": {
+      "name": "Carbide-Wilson",
+      "kind": "tour"
+    },
+    "1171435927": {
+      "name": "Trail 47",
+      "kind": "tour"
+    },
+    "1171435928": {
+      "name": "Trail 47",
+      "kind": "tour"
+    },
+    "1171435930": {
+      "name": "Trail 47",
+      "kind": "tour"
+    },
+    "1171435931": {
+      "name": "Trail 47",
+      "kind": "tour"
+    }
+  },
+  "backcountry": {
+    "101411443": {
+      "accessLabel": "Destination access only · Dec–Feb"
+    }
+  },
+  "lodges": {
+    "230146741": {
+      "name": "North Lodge",
+      "description": "Main base near Promenade and the learning area.",
+      "dining": "Tickets, rentals and snow school. Check the daily report for services.",
+      "services": "448 chemin du Mont-des-Cascades, Cantley",
+      "url": "https://montcascades.ca/"
+    },
+    "1211140100": {
+      "name": "World Cup Lodge",
+      "description": "At the foot of the Triple on the World Cup side.",
+      "dining": "Normally open on weekends. Confirm hours with the resort.",
+      "services": "World Cup sector, Cantley",
+      "url": "https://montcascades.ca/"
+    }
+  },
+  "places": {
+    "East Quad summit": {
+      "kind": "station",
+      "coordinates": [
+        45.586648,
+        -75.845434
+      ]
+    }
+  },
+  "roads": [
+    "Route 105",
+    "Chemin du Mont-des-Cascades"
+  ],
+  "areas": [
+    {
+      "name": "North",
+      "coordinates": [
+        45.592461,
+        -75.850124
+      ]
+    },
+    {
+      "name": "World Cup",
+      "coordinates": [
+        45.585902,
+        -75.838271
+      ]
+    },
+    {
+      "name": "Summit",
+      "coordinates": [
+        45.586648,
+        -75.845434
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        -12,
+        -77
+      ],
+      "elevation_m": 202.25806451612902,
+      "eye": [
+        455,
+        746,
+        -1202
+      ],
+      "icon": "peak",
+      "width_m": 1858,
+      "narrow": {
+        "target": [
+          -120,
+          -2
+        ],
+        "elevation_m": 144.8387096774194,
+        "eye": [
+          -1029,
+          1701,
+          -1148
+        ]
+      }
+    },
+    {
+      "name": "Chalet",
+      "target": [
+        -340,
+        -482
+      ],
+      "elevation_m": 159.67741935483872,
+      "eye": [
+        80,
+        208,
+        -347
+      ],
+      "icon": "camera",
+      "width_m": 515
+    },
+    {
+      "name": "Pitch",
+      "target": [
+        34,
+        -60
+      ],
+      "elevation_m": 226.1290322580645,
+      "eye": [
+        488,
+        1700,
+        -1287
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2734
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        34,
+        -60
+      ],
+      "elevation_m": 226.1290322580645,
+      "eye": [
+        0,
+        5700,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 7125
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        45.586648,
+        -75.845434
+      ],
+      "elevation_m": 285
+    },
+    "base": {
+      "coordinates": [
+        45.592461,
+        -75.850124
+      ],
+      "elevation_m": 166
+    },
+    "nws": null
+  }
+}

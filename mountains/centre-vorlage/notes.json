@@ -1,0 +1,32 @@
+[
+  {
+    "id": "centre-vorlage-1",
+    "targetType": "lodge",
+    "targetId": "467760656",
+    "category": "access",
+    "title": "Touring from the base",
+    "body": "A pass is required for both climbs. Fox Run is the steeper option. La Grande Boucle is longer and gentler. Only Fox Run has a mapped touring line here.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T14:15:00Z"
+  },
+  {
+    "id": "centre-vorlage-2",
+    "targetType": "lodge",
+    "targetId": "467760656",
+    "category": "tip",
+    "title": "First turns",
+    "body": "The magic carpet area is free. Confirm its opening at the base before getting ready.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T14:15:00Z"
+  },
+  {
+    "id": "centre-vorlage-3",
+    "targetType": "lodge",
+    "targetId": "467760656",
+    "category": "tip",
+    "title": "After sunset",
+    "body": "Vorlage offers evening skiing. No individual downhill way here has an affirmative OSM lighting tag. Check the resort report for the evening lineup.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T14:15:00Z"
+  }
+]

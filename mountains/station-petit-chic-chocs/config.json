@@ -1,0 +1,188 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "station-petit-chic-chocs",
+  "name": "Station Petit Chic-Chocs",
+  "slug": "station-petit-chic-chocs",
+  "region": "Ice Coast",
+  "state": "Québec",
+  "country": "CA",
+  "website": "https://www.centrepleinaircap-chat.com/activit%C3%A9s",
+  "center": [
+    49.05002,
+    -66.69545
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -66.69955,
+    49.04714,
+    -66.69183,
+    49.05295
+  ],
+  "elevation": {
+    "summit_m": 207,
+    "base_m": 52
+  },
+  "lifts": {
+    "472249219": {
+      "name": "T-bar double",
+      "archetype": "surface",
+      "surface": "t-bar",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "trails": {
+    "472249221": {
+      "difficulty": "advanced"
+    },
+    "472249228": {
+      "difficulty": "advanced"
+    },
+    "472249233": {
+      "difficulty": "advanced",
+      "glade": true
+    },
+    "472249234": {
+      "difficulty": "intermediate"
+    },
+    "472249237": {
+      "difficulty": "intermediate"
+    }
+  },
+  "lodges": {
+    "472249239": {
+      "name": "Chalet d’accueil",
+      "description": "At the foot of the T-bar beside the rink.",
+      "dining": "Tickets, rentals, ski school, canteen and bar.",
+      "services": "74 rue des Érables · Cap-Chat",
+      "url": "https://www.centrepleinaircap-chat.com/activit%C3%A9s"
+    }
+  },
+  "places": {
+    "T-bar double · Summit": {
+      "kind": "station",
+      "coordinates": [
+        49.051881,
+        -66.698788
+      ]
+    }
+  },
+  "roads": [
+    "Rue Notre-Dame Est",
+    "Rue Notre-Dame",
+    "Rue Notre-Dame Ouest",
+    "Rue des Érables"
+  ],
+  "areas": [
+    {
+      "name": "Chalet",
+      "coordinates": [
+        49.04734,
+        -66.693289
+      ]
+    },
+    {
+      "name": "Summit",
+      "coordinates": [
+        49.051881,
+        -66.698788
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        -40,
+        0
+      ],
+      "elevation_m": 96.45161290322585,
+      "eye": [
+        300,
+        705,
+        1180
+      ],
+      "icon": "peak",
+      "width_m": 1759,
+      "narrow": {
+        "target": [
+          0,
+          0
+        ],
+        "elevation_m": 114.51612903225805,
+        "eye": [
+          350,
+          870,
+          1350
+        ]
+      }
+    },
+    {
+      "name": "Chalet",
+      "target": [
+        141,
+        267
+      ],
+      "elevation_m": 50,
+      "eye": [
+        171,
+        207,
+        312
+      ],
+      "icon": "camera",
+      "width_m": 515
+    },
+    {
+      "name": "Pitch",
+      "target": [
+        -40,
+        0
+      ],
+      "elevation_m": 124.19354838709683,
+      "eye": [
+        0,
+        1700,
+        700
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2298
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        -40,
+        0
+      ],
+      "elevation_m": 124.19354838709683,
+      "eye": [
+        0,
+        5600,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 7000
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        49.051881,
+        -66.698788
+      ],
+      "elevation_m": 207
+    },
+    "base": {
+      "coordinates": [
+        49.04734,
+        -66.693289
+      ],
+      "elevation_m": 52
+    },
+    "nws": null
+  }
+}

@@ -1,0 +1,278 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "buffalo-ski-club",
+  "name": "Buffalo Ski Club",
+  "slug": "buffalo-ski-club",
+  "region": "Ice Coast",
+  "state": "New York",
+  "country": "US",
+  "website": "https://www.buffaloskicenter.com/",
+  "center": [
+    42.67729,
+    -78.69604
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -78.70114,
+    42.67107,
+    -78.69074,
+    42.68257
+  ],
+  "elevation": {
+    "summit_m": 453,
+    "base_m": 308
+  },
+  "lifts": {
+    "256338175": {
+      "name": "Tamarack Chair",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "256338176": {
+      "name": "Old Sitz T-Bar",
+      "archetype": "surface",
+      "surface": "t-bar",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "256338177": {
+      "name": "Sitzmarker Chair",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "256338178": {
+      "name": "Buffalo T-Bar",
+      "archetype": "surface",
+      "surface": "t-bar",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "1328580189": null,
+    "1334103531": {
+      "name": "Magic Carpet",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "1334103532": {
+      "name": "Multi-Star Handle Tow",
+      "archetype": "surface",
+      "surface": "rope",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "corridors": {
+    "3202789": "Erie Cattaraugus Rail Trail",
+    "14344773": "Eternal Flame Trail",
+    "14344774": "Ward Hill Trail"
+  },
+  "routes": {
+    "178903497": {
+      "name": "Erie Cattaraugus Rail Trail",
+      "kind": "hike"
+    },
+    "178903513": {
+      "name": "Erie Cattaraugus Rail Trail",
+      "kind": "hike"
+    },
+    "178903543": {
+      "name": "Erie Cattaraugus Rail Trail",
+      "kind": "hike"
+    },
+    "708984086": {
+      "name": "Ward Hill Trail",
+      "kind": "hike"
+    },
+    "708984088": {
+      "name": "Eternal Flame Trail",
+      "kind": "hike"
+    },
+    "942948802": {
+      "name": "Ward Hill Trail",
+      "kind": "hike"
+    },
+    "942948803": {
+      "name": "Ward Hill Trail",
+      "kind": "hike"
+    },
+    "1077721873": {
+      "name": "Ward Hill Trail",
+      "kind": "hike"
+    },
+    "1077721874": {
+      "name": "Ward Hill Trail",
+      "kind": "hike"
+    }
+  },
+  "lodges": {
+    "1200906859": {
+      "name": "Buffalo Lodge",
+      "description": "At the upper end of the Buffalo T-Bar.",
+      "dining": "Check club access before arrival.",
+      "services": "Lower East Hill Road, Colden, NY",
+      "url": "https://www.buffaloskicenter.com/"
+    },
+    "Tamarack Lodge": {
+      "name": "Tamarack Lodge",
+      "description": "At the learning area beside the Tamarack chair.",
+      "dining": "Check ticket availability before travelling.",
+      "services": "7414 State Road, Colden, NY",
+      "url": "https://www.buffaloskicenter.com/"
+    },
+    "Sitzmarker Lodge": {
+      "name": "Sitzmarker Lodge",
+      "description": "Upper access near the Sitzmarker chair.",
+      "dining": "Check club access before arrival.",
+      "services": "Lower East Hill Road, Colden, NY",
+      "url": "https://www.buffaloskicenter.com/"
+    }
+  },
+  "places": {
+    "Tamarack top": {
+      "kind": "station",
+      "coordinates": [
+        42.679099,
+        -78.700591
+      ]
+    }
+  },
+  "roads": [
+    "State Road",
+    "Lower East Hill Road"
+  ],
+  "areas": [
+    {
+      "name": "Tamarack",
+      "coordinates": [
+        42.682061,
+        -78.690684
+      ]
+    },
+    {
+      "name": "Sitzmarker",
+      "coordinates": [
+        42.677137,
+        -78.699395
+      ]
+    },
+    {
+      "name": "Buffalo",
+      "coordinates": [
+        42.672978,
+        -78.699407
+      ]
+    },
+    {
+      "name": "Summit",
+      "coordinates": [
+        42.679099,
+        -78.700591
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Overview",
+      "target": [
+        230,
+        -12
+      ],
+      "elevation_m": 382.90322580645164,
+      "eye": [
+        1284,
+        707,
+        -129
+      ],
+      "width_m": 1839,
+      "narrow": {
+        "target": [
+          37,
+          -119
+        ],
+        "elevation_m": 382.90322580645164,
+        "eye": [
+          1096,
+          2022,
+          -1659
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Base",
+      "target": [
+        370,
+        -505
+      ],
+      "elevation_m": 320.9677419354839,
+      "eye": [
+        310,
+        320,
+        -155
+      ],
+      "width_m": 590,
+      "icon": "camera"
+    },
+    {
+      "name": "Summit",
+      "target": [
+        -373,
+        -201
+      ],
+      "elevation_m": 446.1290322580645,
+      "eye": [
+        -332,
+        260,
+        110
+      ],
+      "width_m": 545,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        0,
+        0
+      ],
+      "elevation_m": 382.90322580645164,
+      "eye": [
+        0,
+        1820,
+        1
+      ],
+      "width_m": 2275,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        42.679099,
+        -78.700591
+      ],
+      "elevation_m": 450
+    },
+    "base": {
+      "coordinates": [
+        42.681818,
+        -78.691416
+      ],
+      "elevation_m": 308
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/BUF/43,38/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KBUF/observations?limit=500",
+      "label": "NWS Buffalo and KBUF"
+    }
+  }
+}

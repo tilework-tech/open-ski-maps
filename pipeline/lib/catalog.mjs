@@ -20,6 +20,7 @@ const codes = {
   Ontario: "ON",
   "New Brunswick": "NB",
   "Nova Scotia": "NS",
+  "Prince Edward Island": "PE",
   "Newfoundland and Labrador": "NL",
 };
 export const findEntry = (catalog, slug) =>

@@ -1,0 +1,23 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"976088670","name":"Sugar House","difficulty":"advanced","path":[[-72,-129],[-64,-163],[-50,-180],[-27,-207],[4,-230],[25,-244],[49,-247]],"lit":false,"glade":false,"length_m":187,"drop_m":47,"maxSlope_deg":27},
+{"id":"976088671","name":"Lower Powerline","difficulty":"intermediate","path":[[-72,-129],[-43,-139],[-6,-161],[40,-187],[77,-211],[85,-213],[96,-215]],"lit":false,"glade":false,"length_m":197,"drop_m":47,"maxSlope_deg":23},
+{"id":"976088672","name":"Upper Powerline","difficulty":"intermediate","path":[[-183,99],[-169,67],[-162,35],[-150,-7],[-147,-19],[-130,-38],[-118,-63],[-100,-97],[-72,-129]],"lit":false,"glade":false,"length_m":264,"drop_m":54,"maxSlope_deg":22},
+{"id":"976088673","name":"Jug Handle","difficulty":"easy","path":[[-183,99],[-193,80],[-208,35],[-204,19],[-195,4],[-184,-5],[-160,-6],[-150,-7]],"lit":false,"glade":false,"length_m":153,"drop_m":18,"maxSlope_deg":15},
+{"id":"976088674","name":"Northside","difficulty":"intermediate","path":[[-183,99],[-132,57],[140,-170],[145,-173]],"lit":false,"glade":false,"length_m":439,"drop_m":103,"maxSlope_deg":20},
+{"id":"976088675","name":"Holland's Tunnel","difficulty":"intermediate","path":[[-183,99],[-177,105],[-172,108],[-162,125],[-161,134],[-159,151],[-162,158],[-143,179],[-123,191],[-104,192],[-77,189],[-58,178],[-42,162],[-34,146],[-32,133],[-33,117],[-33,77]],"lit":false,"glade":false,"length_m":301,"drop_m":32,"maxSlope_deg":20},
+{"id":"976088676","name":"Sunny Side","difficulty":"intermediate","path":[[-183,99],[-150,106],[-107,106],[-86,104],[-73,102],[-33,77],[-37,32]],"lit":false,"glade":false,"length_m":207,"drop_m":33,"maxSlope_deg":21},
+{"id":"976088677","name":"Waterfall","difficulty":"intermediate","path":[[-132,57],[-114,55],[-96,52],[-46,35],[-37,32]],"lit":false,"glade":false,"length_m":102,"drop_m":25,"maxSlope_deg":26},
+{"id":"976088678","name":"Main Slope","difficulty":"intermediate","path":[[-37,32],[-4,4],[128,-107],[173,-147]],"lit":false,"glade":false,"length_m":285,"drop_m":70,"maxSlope_deg":22},
+{"id":"976088679","name":"The Face","difficulty":"advanced","path":[[-4,4],[33,15],[54,19],[70,22],[92,3],[122,-22],[138,-55],[128,-107]],"lit":false,"glade":false,"length_m":240,"drop_m":43,"maxSlope_deg":26},
+{"id":"976088680","name":"New Face","difficulty":"advanced","path":[[70,22],[80,26],[91,29],[108,32],[121,27],[131,16],[138,-6],[138,-48],[138,-55]],"lit":false,"glade":false,"length_m":147,"drop_m":33,"maxSlope_deg":26},
+{"id":"976088681","name":"Easy Street","difficulty":"easy","path":[[180,-26],[214,-108]],"lit":false,"glade":false,"length_m":90,"drop_m":15,"maxSlope_deg":16},
+{"id":"976088682","name":"","difficulty":null,"path":[[49,-247],[69,-238],[96,-215]],"lit":false,"glade":false,"length_m":57,"drop_m":2,"maxSlope_deg":14},
+{"id":"976088683","name":"","difficulty":null,"path":[[96,-215],[122,-196],[145,-173],[151,-167]],"lit":false,"glade":false,"length_m":73,"drop_m":2,"maxSlope_deg":12},
+{"id":"976088684","name":"","difficulty":null,"path":[[214,-108],[203,-119],[202,-120],[173,-147]],"lit":false,"glade":false,"length_m":57,"drop_m":1,"maxSlope_deg":12},
+{"id":"976088694","name":"Porcupine Wood","difficulty":"intermediate","path":[[-161,134],[-156,133],[-140,130],[-110,122],[-95,111],[-86,104]],"lit":false,"glade":false,"length_m":84,"drop_m":16,"maxSlope_deg":21},
+{"id":"976088707","name":"Rabbit Patch","area":true,"difficulty":"intermediate","path":[[-84,136],[-74,143],[-54,143],[-36,138],[-38,124],[-50,100],[-64,101],[-74,110],[-84,136]],"lit":false,"glade":true}
+]
+}

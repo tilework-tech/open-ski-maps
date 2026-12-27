@@ -1,0 +1,246 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "cazenovia-ski-club",
+  "slug": "cazenovia-ski-club",
+  "name": "Cazenovia Ski Club",
+  "region": "Ice Coast",
+  "state": "New York",
+  "country": "US",
+  "website": "https://skicaz.com/",
+  "center": [
+    42.97715,
+    -75.8527
+  ],
+  "bounds": [
+    -75.92636934741236,
+    42.92314119656504,
+    -75.77903065258764,
+    43.03115880343496
+  ],
+  "timezone": "America/New_York",
+  "projection": {
+    "origin": [
+      42.97715,
+      -75.8527
+    ],
+    "metersPerDegree": [
+      111093,
+      81445
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 436,
+    "base_m": 290
+  },
+  "stats": {
+    "lifts": 3,
+    "trails": 13,
+    "vertical_m": 146,
+    "trailLength_km": 3.2,
+    "easy": 5,
+    "intermediate": 4,
+    "advanced": 2,
+    "expert": 2,
+    "glades": 0,
+    "areas": 0,
+    "lit": 0,
+    "longestRun_m": 405
+  },
+  "nightSkiing": {
+    "available": null,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Base lodge",
+      "point": [
+        -10,
+        -24
+      ]
+    },
+    {
+      "name": "Summit",
+      "point": [
+        -496,
+        37
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Cazenovia Ski Club",
+      "target": [
+        -202,
+        -15
+      ],
+      "elevation_m": 337.0967741935484,
+      "eye": [
+        895,
+        515,
+        275
+      ],
+      "width_m": 1336,
+      "narrow": {
+        "target": [
+          -220,
+          -4
+        ],
+        "elevation_m": 366.77419354838713,
+        "eye": [
+          1045,
+          495,
+          40
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "T-Bar",
+      "target": [
+        -395,
+        27
+      ],
+      "elevation_m": 403.5483870967742,
+      "eye": [
+        412,
+        220,
+        100
+      ],
+      "width_m": 597,
+      "icon": "camera"
+    },
+    {
+      "name": "Bunny Hill",
+      "target": [
+        -89,
+        -50
+      ],
+      "elevation_m": 301.61290322580646,
+      "eye": [
+        320,
+        195,
+        78
+      ],
+      "width_m": 478,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        -225,
+        0
+      ],
+      "elevation_m": 349.35483870967744,
+      "eye": [
+        0,
+        970,
+        1
+      ],
+      "width_m": 1213,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        42.976817,
+        -75.85879
+      ],
+      "elevation_m": 436
+    },
+    "base": {
+      "coordinates": [
+        42.976916,
+        -75.852811
+      ],
+      "elevation_m": 291
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/BGM/62,97/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KSYR/observations?limit=500",
+      "label": "NWS Binghamton and KSYR"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo · NWS Binghamton and KSYR",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "New York State Building Footprints · NYSERDA and Microsoft, 2017",
+      "url": "https://services6.arcgis.com/EbVsqZ18sv1kVJ3k/arcgis/rest/services/NYS_Building_Footprints/FeatureServer"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T14:03:46.418Z",
+    "by": "convert/convert.mjs",
+    "osm": "2026-12-27T13:56:51Z",
+    "elevation": [
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_MadisonOtsegoCo_2015/TIFF/USGS_one_meter_x42y476_NY_MadisonOtsegoCo_2015.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_MadisonOtsegoCo_2015/TIFF/USGS_one_meter_x43y477_NY_MadisonOtsegoCo_2015.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_MadisonOtsegoCo_2015/TIFF/USGS_one_meter_x43y476_NY_MadisonOtsegoCo_2015.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_MadisonOtsegoCo_2015/TIFF/USGS_one_meter_x42y477_NY_MadisonOtsegoCo_2015.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_FEMA_R2_B1_2016/TIFF/USGS_one_meter_x42y476_NY_FEMA_R2_B1_2016.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_FEMA_R2_B1_2016/TIFF/USGS_one_meter_x42y477_NY_FEMA_R2_B1_2016.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_FEMAR2_Central_2018_D19/TIFF/USGS_1M_18_x42y476_NY_FEMAR2_Central_2018_D19.tif"
+    ],
+    "warnings": [
+      "Operations and waits are illustrative. Check posted access and closures. Terrain alerts lack field verification."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

@@ -1,0 +1,13 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors · Microsoft Global ML Building Footprints · CDLA Permissive 2.0",
+"lodges": [
+{"id":"lodge-ms-030232333-lodge","name":"Main Lodge","point":[-291,-56],"description":"Beside the You Can Do It carpet.","dining":"Upstairs dining overlooks the beginner slope.","services":"50 Thunder Ridge Road, Patterson, NY","url":"https://thunderridgeski.com/"}
+],
+"places": [
+{"id":"station-256609665","name":"Double Chair top","kind":"station","point":[433,-42]}
+],
+"buildings": [
+{"name":"Main Lodge","path":[[-271,-53],[-276,-69],[-287,-65],[-289,-70],[-307,-63],[-304,-56],[-309,-55],[-304,-41],[-271,-53]]}
+]
+}

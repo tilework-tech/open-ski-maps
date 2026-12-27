@@ -1,0 +1,8 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"354937481","name":"T-bar","path":[[3,334],[-45,-328]],"archetype":"surface","surface":"t-bar","seats":2,"detachable":false,"rise_m":142,"minutes":4.9,"estimated":true,"terminal":"plain"},
+{"id":"354937484","name":"Télésiège quadruple","path":[[-14,342],[-18,302],[-24,246],[-32,166],[-39,100],[-48,17],[-59,-86],[-63,-137],[-68,-187],[-74,-253],[-76,-283],[-81,-336]],"archetype":"quad","seats":4,"detachable":false,"rise_m":144,"minutes":5.1,"estimated":true,"terminal":"plain"}
+]
+}

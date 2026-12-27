@@ -1,0 +1,251 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "mark-arendz-provincial-ski-park-at-brookvale",
+  "name": "Mark Arendz Provincial Ski Park at Brookvale",
+  "slug": "mark-arendz-provincial-ski-park-at-brookvale",
+  "region": "Ice Coast",
+  "state": "Prince Edward Island",
+  "country": "CA",
+  "website": "https://www.tourismpei.com/brookvale-activity-park",
+  "center": [
+    46.28045,
+    -63.40947
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -63.41251,
+    46.27778,
+    -63.40538,
+    46.28304
+  ],
+  "elevation": {
+    "summit_m": 109,
+    "base_m": 41
+  },
+  "lifts": {
+    "364988438": {
+      "name": "Quad Chair",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "1583490803": {
+      "name": "Magic Carpet",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "trails": {
+    "1590812823": {
+      "difficulty": null
+    }
+  },
+  "routes": {
+    "47518331": {
+      "name": "Brookvale Nordic",
+      "kind": "tour"
+    },
+    "47638993": {
+      "name": "Brookvale Nordic · Plantation Ski Trail",
+      "kind": "tour"
+    },
+    "52474000": {
+      "name": "Brookvale Nordic · Yellow Cross Country Ski Trail",
+      "kind": "tour"
+    },
+    "153654359": {
+      "name": "Brookvale Nordic · Maple Leaf Cross Country Ski Trail (E loop)",
+      "kind": "tour"
+    },
+    "153654371": {
+      "name": "Brookvale Nordic · Maple Leaf Cross Country Ski Trail (D loop)",
+      "kind": "tour"
+    },
+    "153654378": {
+      "name": "Brookvale Nordic · Paul's Plunge cross country ski trail",
+      "kind": "tour"
+    },
+    "907563640": {
+      "name": "Brookvale Nordic · Yellow Cross Country Ski Trail",
+      "kind": "tour"
+    },
+    "907563641": {
+      "name": "Brookvale Nordic · Cross Country Ski Trail, yellow",
+      "kind": "tour"
+    }
+  },
+  "backcountry": {
+    "47518331": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "47638993": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "52474000": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "153654359": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "153654371": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "153654378": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "907563641": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    }
+  },
+  "lodges": {
+    "47683782": {
+      "name": "Nordic Lodge",
+      "description": "Separate entrance for cross-country skiing.",
+      "dining": "Rentals downstairs, seating and a small kitchen.",
+      "services": "1800 Route 13, Brookvale",
+      "url": "https://www.tourismpei.com/brookvale-activity-park"
+    },
+    "1426728896": {
+      "name": "Alpine Lodge",
+      "description": "At the base of the quad chair.",
+      "dining": "Rentals downstairs and a canteen upstairs.",
+      "services": "2018 Route 13, Brookvale",
+      "url": "https://www.tourismpei.com/brookvale-activity-park"
+    }
+  },
+  "places": {
+    "Quad · Top": {
+      "kind": "station",
+      "coordinates": [
+        46.278885,
+        -63.408121
+      ]
+    }
+  },
+  "roads": [
+    "Route 13",
+    "Trans Canada Highway",
+    "Route 225"
+  ],
+  "areas": [
+    {
+      "name": "Alpine",
+      "coordinates": [
+        46.282582,
+        -63.41043
+      ]
+    },
+    {
+      "name": "Nordic",
+      "coordinates": [
+        46.272902,
+        -63.423846
+      ]
+    },
+    {
+      "name": "Top",
+      "coordinates": [
+        46.278885,
+        -63.408121
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        5,
+        -7
+      ],
+      "elevation_m": 58.38709677419354,
+      "eye": [
+        -321,
+        536,
+        -762
+      ],
+      "icon": "peak",
+      "width_m": 1232,
+      "narrow": {
+        "target": [
+          -11,
+          19
+        ],
+        "elevation_m": 75.80645161290329,
+        "eye": [
+          -470,
+          782,
+          -1113
+        ]
+      }
+    },
+    {
+      "name": "Lodge",
+      "target": [
+        -71,
+        -233
+      ],
+      "elevation_m": 41.61290322580646,
+      "eye": [
+        200,
+        208,
+        -295
+      ],
+      "icon": "camera",
+      "width_m": 516
+    },
+    {
+      "name": "Pitch",
+      "target": [
+        5,
+        -7
+      ],
+      "elevation_m": 58.38709677419354,
+      "eye": [
+        -270,
+        900,
+        -640
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 1421
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        5,
+        -7
+      ],
+      "elevation_m": 58.38709677419354,
+      "eye": [
+        0,
+        5700,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 7125
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        46.278885,
+        -63.408121
+      ],
+      "elevation_m": 109
+    },
+    "base": {
+      "coordinates": [
+        46.282015,
+        -63.410521
+      ],
+      "elevation_m": 42
+    },
+    "nws": null
+  }
+}

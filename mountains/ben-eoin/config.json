@@ -1,0 +1,215 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "ben-eoin",
+  "name": "Ski Ben Eoin",
+  "slug": "ben-eoin",
+  "region": "Ice Coast",
+  "state": "Nova Scotia",
+  "country": "CA",
+  "website": "https://www.skibeneoin.com/",
+  "center": [
+    45.97007,
+    -60.4282
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -60.43733,
+    45.96771,
+    -60.42933,
+    45.97565
+  ],
+  "elevation": {
+    "summit_m": 156,
+    "base_m": 9
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "lifts": {
+    "257023429": {
+      "name": "Quad Chair",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "296559717": {
+      "name": "Magic Carpet",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "trails": {
+    "342537883": {
+      "difficulty": null
+    },
+    "1481113642": {
+      "difficulty": null
+    },
+    "1481113643": {
+      "difficulty": null
+    },
+    "1482586725": {
+      "difficulty": null
+    },
+    "1482586726": {
+      "difficulty": null
+    },
+    "1482626945": {
+      "difficulty": null
+    },
+    "1482626946": {
+      "difficulty": null
+    }
+  },
+  "lodges": {
+    "342537901": {
+      "name": "Main Chalet",
+      "description": "At the foot of the quad, above Bras d’Or Lake.",
+      "dining": "The Snow Depot is inside the chalet. Rentals and the warming area are east of here.",
+      "services": "5101 East Bay Highway, Ben Eoin, Nova Scotia",
+      "url": "https://www.skibeneoin.com/"
+    }
+  },
+  "places": {
+    "Quad · Top": {
+      "kind": "station",
+      "coordinates": [
+        45.969242,
+        -60.431477
+      ]
+    }
+  },
+  "roads": [
+    "East Bay Highway"
+  ],
+  "areas": [
+    {
+      "name": "Lodge",
+      "coordinates": [
+        45.974568,
+        -60.43607
+      ]
+    },
+    {
+      "name": "Summit",
+      "coordinates": [
+        45.969242,
+        -60.431477
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        -480,
+        -171
+      ],
+      "elevation_m": 51.290322580645125,
+      "eye": [
+        -753,
+        946,
+        -1160
+      ],
+      "icon": "peak",
+      "width_m": 2094,
+      "narrow": {
+        "target": [
+          -456,
+          -128
+        ],
+        "elevation_m": 72.58064516129036,
+        "eye": [
+          -752,
+          1006,
+          -1303
+        ]
+      }
+    },
+    {
+      "name": "Lodge",
+      "target": [
+        -608,
+        -504
+      ],
+      "elevation_m": 10,
+      "eye": [
+        -259,
+        326,
+        -399
+      ],
+      "icon": "camera",
+      "width_m": 721
+    },
+    {
+      "name": "Pitch",
+      "target": [
+        -480,
+        -171
+      ],
+      "elevation_m": 51.290322580645125,
+      "eye": [
+        -520,
+        653,
+        -800
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 1445
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        -346,
+        -222
+      ],
+      "elevation_m": 79.0322580645161,
+      "eye": [
+        0,
+        5100,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 6375
+    },
+    {
+      "name": "Bras d’Or Lake",
+      "target": [
+        -430,
+        -465
+      ],
+      "elevation_m": 40.9677419354839,
+      "eye": [
+        490,
+        730,
+        1530
+      ],
+      "icon": "camera",
+      "width_m": 2206
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        45.969242,
+        -60.431477
+      ],
+      "elevation_m": 156
+    },
+    "base": {
+      "coordinates": [
+        45.974568,
+        -60.43607
+      ],
+      "elevation_m": 9
+    },
+    "nws": null
+  }
+}

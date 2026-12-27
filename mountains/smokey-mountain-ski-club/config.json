@@ -1,0 +1,573 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "smokey-mountain-ski-club",
+  "name": "Smokey Mountain Ski Club",
+  "slug": "smokey-mountain-ski-club",
+  "region": "Ice Coast",
+  "state": "Newfoundland and Labrador",
+  "country": "CA",
+  "website": "https://skismokey.ca/",
+  "center": [
+    52.97795,
+    -66.92094
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -66.93658,
+    52.97261,
+    -66.9206,
+    52.98175
+  ],
+  "elevation": {
+    "summit_m": 810,
+    "base_m": 598
+  },
+  "lifts": {
+    "296524626": {
+      "name": "Poma Lift C",
+      "archetype": "surface",
+      "surface": "platter",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "938136047": {
+      "name": "Poma Lift D",
+      "archetype": "surface",
+      "surface": "platter",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "938153972": {
+      "name": "Skytrac Quad",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "938156501": {
+      "name": "Magic Carpet",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "routes": {
+    "844180874": {
+      "name": "Nordic · Vello's Trail",
+      "kind": "tour"
+    },
+    "844180877": {
+      "name": "Nordic · Vello's Trail",
+      "kind": "tour"
+    },
+    "844180900": {
+      "name": "Nordic",
+      "kind": "tour"
+    },
+    "844180902": {
+      "name": "Nordic",
+      "kind": "tour"
+    },
+    "844180903": {
+      "name": "Nordic · Birches Return",
+      "kind": "tour"
+    },
+    "844180904": {
+      "name": "Nordic · Dumbell Tour",
+      "kind": "tour"
+    },
+    "844180905": {
+      "name": "Nordic",
+      "kind": "tour"
+    },
+    "844180908": {
+      "name": "Nordic",
+      "kind": "tour"
+    },
+    "844180909": {
+      "name": "Nordic",
+      "kind": "tour"
+    },
+    "844180910": {
+      "name": "Nordic",
+      "kind": "tour"
+    },
+    "844180914": {
+      "name": "Nordic",
+      "kind": "tour"
+    },
+    "844180915": {
+      "name": "Nordic",
+      "kind": "tour"
+    },
+    "844180918": {
+      "name": "Nordic · Birches Return",
+      "kind": "tour"
+    },
+    "844180919": {
+      "name": "Nordic · Alf's Summit North Access",
+      "kind": "tour"
+    },
+    "844180920": {
+      "name": "Nordic · Alf's Summit North Access",
+      "kind": "tour"
+    },
+    "844180924": {
+      "name": "Nordic · Alf's Summit",
+      "kind": "tour"
+    },
+    "844180925": {
+      "name": "Nordic · New Birches",
+      "kind": "tour"
+    },
+    "844180926": {
+      "name": "Nordic · Birches Return",
+      "kind": "tour"
+    },
+    "844180927": {
+      "name": "Nordic · New Birches",
+      "kind": "tour"
+    },
+    "844180928": {
+      "name": "Nordic · Birches",
+      "kind": "tour"
+    },
+    "844180929": {
+      "name": "Nordic · Alf's Summit",
+      "kind": "tour"
+    },
+    "844180931": {
+      "name": "Nordic",
+      "kind": "tour"
+    },
+    "938209277": {
+      "name": "Nordic · Alf's Summit",
+      "kind": "tour"
+    },
+    "938607107": {
+      "name": "Nordic · Dumbell Tour",
+      "kind": "tour"
+    },
+    "938607108": {
+      "name": "Nordic · Dumbell Tour",
+      "kind": "tour"
+    },
+    "938607109": {
+      "name": "Nordic · Rideout's Run",
+      "kind": "tour"
+    },
+    "938640095": {
+      "name": "Nordic · Jody's Trail",
+      "kind": "tour"
+    },
+    "940537951": {
+      "name": "Nordic · Koch Trail",
+      "kind": "tour"
+    },
+    "940539197": {
+      "name": "Nordic · Dumbell Tour",
+      "kind": "tour"
+    },
+    "940739747": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "962455938": {
+      "name": "Nordic · Test Circuit",
+      "kind": "tour"
+    },
+    "962456247": {
+      "name": "Nordic · Test Circuit",
+      "kind": "tour"
+    },
+    "1016179245": {
+      "name": "Nordic · Rideout's Run",
+      "kind": "tour"
+    },
+    "1016182128": {
+      "name": "Nordic",
+      "kind": "tour"
+    },
+    "1024331787": {
+      "name": "Nordic · Koch Trail",
+      "kind": "tour"
+    },
+    "1027477054": {
+      "name": "Nordic",
+      "kind": "tour"
+    },
+    "1060342659": {
+      "name": "Nordic · Koch Trail",
+      "kind": "tour"
+    },
+    "1060342660": {
+      "name": "Nordic · Koch Trail",
+      "kind": "tour"
+    },
+    "1257265238": {
+      "name": "Nordic · Dumbell Tour",
+      "kind": "tour"
+    },
+    "1257265239": {
+      "name": "Nordic · Koch Trail",
+      "kind": "tour"
+    },
+    "1257265240": {
+      "name": "Nordic · Koch Trail",
+      "kind": "tour"
+    },
+    "1257265241": {
+      "name": "Nordic · Koch Trail - 7.5km Turnaround",
+      "kind": "tour"
+    },
+    "1257265242": {
+      "name": "Nordic · Koch Trail",
+      "kind": "tour"
+    },
+    "1257265243": {
+      "name": "Nordic · Koch Trail",
+      "kind": "tour"
+    },
+    "1257265244": {
+      "name": "Nordic · Koch Trail",
+      "kind": "tour"
+    },
+    "1257265245": {
+      "name": "Nordic · Koch Trail",
+      "kind": "tour"
+    },
+    "1257265246": {
+      "name": "Nordic · Koch Trail - 2.7km Turnaround",
+      "kind": "tour"
+    },
+    "1257265247": {
+      "name": "Nordic · Dumbell Tour",
+      "kind": "tour"
+    },
+    "1257265248": {
+      "name": "Nordic · Koch Trail",
+      "kind": "tour"
+    },
+    "1257265249": {
+      "name": "Nordic · Koch Trail",
+      "kind": "tour"
+    },
+    "1257265250": {
+      "name": "Nordic · Koch Trail - 5km Turnaround",
+      "kind": "tour"
+    },
+    "1257265251": {
+      "name": "Nordic · Dumbell Tour",
+      "kind": "tour"
+    },
+    "1257265252": {
+      "name": "Nordic · Dumbell Tour",
+      "kind": "tour"
+    },
+    "1257265253": {
+      "name": "Nordic · Koch Trail",
+      "kind": "tour"
+    },
+    "1257265254": {
+      "name": "Nordic · Dumbell Tour",
+      "kind": "tour"
+    },
+    "1257265256": {
+      "name": "Nordic · Dumbell Tour",
+      "kind": "tour"
+    },
+    "1257265257": {
+      "name": "Nordic · Dumbell Tour",
+      "kind": "tour"
+    },
+    "1257265258": {
+      "name": "Nordic · Jody's Trail",
+      "kind": "tour"
+    },
+    "1257265259": {
+      "name": "Nordic · Dumbell Tour",
+      "kind": "tour"
+    },
+    "1257265260": {
+      "name": "Nordic · Jody's Trail",
+      "kind": "tour"
+    },
+    "1257265261": {
+      "name": "Nordic · Old Birches",
+      "kind": "tour"
+    },
+    "1257265262": {
+      "name": "Nordic · Alf's Summit North Access",
+      "kind": "tour"
+    },
+    "1257528407": {
+      "name": "Nordic · Dumbell Tour",
+      "kind": "tour"
+    },
+    "1257528408": {
+      "name": "Nordic · Dumbell Tour",
+      "kind": "tour"
+    },
+    "1257528409": {
+      "name": "Nordic · Dumbell Tour",
+      "kind": "tour"
+    },
+    "1286843677": {
+      "name": "Nordic",
+      "kind": "tour"
+    },
+    "1334531738": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "1334754454": {
+      "name": "Nordic · New Ski trail 2024",
+      "kind": "tour"
+    }
+  },
+  "backcountry": {
+    "844180874": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "844180900": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "844180902": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "844180903": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "844180904": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "844180905": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "844180908": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "844180909": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "844180910": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "844180914": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "844180915": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "844180919": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "844180920": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "844180924": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "844180925": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "844180928": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "844180931": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "938607109": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "938640095": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "940537951": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "962455938": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "962456247": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1016179245": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1016182128": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1027477054": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1257265238": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1257265241": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1257265246": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1257265250": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1257265261": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1257265262": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1286843677": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1334754454": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    }
+  },
+  "lodges": {
+    "844180941": {
+      "name": "Smokey Mountain Lodge",
+      "description": "At the foot of the hill near the Skytrac quad.",
+      "dining": "Toby’s Place, canteen, rentals and pro shop.",
+      "services": "Smokey Mountain Road, Labrador City, NL",
+      "url": "https://skismokey.ca/"
+    }
+  },
+  "places": {
+    "Skytrac Quad · Top": {
+      "kind": "station",
+      "coordinates": [
+        52.978058,
+        -66.933237
+      ]
+    }
+  },
+  "roads": [
+    "Nichols-Adam Highway",
+    "Smokey Mountain Road",
+    "Trans-Labrador Highway"
+  ],
+  "areas": [
+    {
+      "name": "Lodge",
+      "coordinates": [
+        52.978552,
+        -66.921387
+      ]
+    },
+    {
+      "name": "Summit",
+      "coordinates": [
+        52.978058,
+        -66.933237
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        -423,
+        76
+      ],
+      "elevation_m": 657.741935483871,
+      "eye": [
+        1748,
+        1333,
+        90
+      ],
+      "icon": "peak",
+      "width_m": 2750,
+      "narrow": {
+        "target": [
+          -438,
+          17
+        ],
+        "elevation_m": 673.2258064516129,
+        "eye": [
+          1966,
+          1499,
+          101
+        ]
+      }
+    },
+    {
+      "name": "Lodge",
+      "target": [
+        -33,
+        -70
+      ],
+      "elevation_m": 588.0645161290323,
+      "eye": [
+        312,
+        220,
+        16
+      ],
+      "icon": "camera",
+      "width_m": 478
+    },
+    {
+      "name": "Pitch",
+      "target": [
+        -455,
+        125
+      ],
+      "elevation_m": 682.258064516129,
+      "eye": [
+        1014,
+        1350,
+        52
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2112
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        -455,
+        125
+      ],
+      "elevation_m": 682.258064516129,
+      "eye": [
+        0,
+        7800,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 9750
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        52.978058,
+        -66.933237
+      ],
+      "elevation_m": 810
+    },
+    "base": {
+      "coordinates": [
+        52.977177,
+        -66.921952
+      ],
+      "elevation_m": 603
+    },
+    "nws": null
+  },
+  "attribution": [
+    {
+      "text": "Ground outside lidar coverage from NRCan MRDEM, 30 m. Contains information licensed under the Open Government Licence – Canada",
+      "url": "https://open.canada.ca/data/dataset/18752265-bda3-498c-a4ba-9dfe68cb98da",
+      "license": "OGL-Canada-2.0"
+    }
+  ]
+}

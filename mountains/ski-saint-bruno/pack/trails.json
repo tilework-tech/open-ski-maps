@@ -1,0 +1,28 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"355183294","name":"","difficulty":"easy","path":[[-249,-62],[-252,-110],[-260,-138],[-278,-177],[-291,-205],[-298,-228],[-298,-256],[-293,-270],[-288,-281],[-279,-305]],"lit":false,"glade":false,"length_m":257,"drop_m":26,"maxSlope_deg":15},
+{"id":"355183295","name":"Fer à cheval","difficulty":"advanced","path":[[122,121],[147,117],[151,101],[149,89],[147,76],[97,11],[57,-42],[-2,-119],[-55,-191],[-99,-257]],"lit":false,"glade":false,"length_m":492,"drop_m":95,"maxSlope_deg":21},
+{"id":"355183296","name":"La Richelieu","difficulty":"easy","path":[[-40,172],[-37,188],[-54,194],[-65,190],[-119,145],[-146,89],[-179,34],[-249,-62],[-309,-126],[-356,-197],[-407,-272],[-418,-317],[-432,-337],[-444,-335]],"lit":false,"glade":false,"length_m":715,"drop_m":97,"maxSlope_deg":14},
+{"id":"355183297","name":"La Huot","difficulty":"advanced","path":[[233,37],[228,56],[213,70],[203,70],[187,58],[166,14],[134,-31],[96,-73],[75,-94],[58,-113],[-5,-194],[-36,-229],[-99,-257],[-139,-288],[-160,-326]],"lit":false,"glade":false,"length_m":611,"drop_m":116,"maxSlope_deg":42},
+{"id":"355183298","name":"Rabastalière","difficulty":"easy","path":[[-54,-30],[-54,-33],[-57,-52],[-64,-87],[-91,-139],[-128,-195],[-161,-243],[-208,-269],[-288,-281]],"lit":false,"glade":false,"length_m":382,"drop_m":61,"maxSlope_deg":16},
+{"id":"355183299","name":"","difficulty":"easy","path":[[293,105],[315,123],[356,167],[359,194],[354,218],[348,242],[345,251],[329,294],[287,348],[260,364],[242,374],[238,377]],"lit":false,"glade":false,"length_m":349,"drop_m":47,"maxSlope_deg":14},
+{"id":"355183300","name":"","difficulty":"advanced","path":[[203,70],[181,89],[149,89]],"lit":false,"glade":false,"length_m":61,"drop_m":5,"maxSlope_deg":9},
+{"id":"355183301","name":"","difficulty":"intermediate","path":[[233,37],[254,56],[276,78],[293,105]],"lit":false,"glade":false,"length_m":93,"drop_m":18,"maxSlope_deg":16},
+{"id":"355183302","name":"De la Trinité","difficulty":"expert","path":[[170,146],[183,171],[214,281],[242,374]],"lit":false,"glade":false,"length_m":246,"drop_m":55,"maxSlope_deg":20},
+{"id":"355183303","name":"Rabastalière","difficulty":"advanced","path":[[122,121],[119,106],[103,80],[59,39],[-1,-1]],"lit":false,"glade":false,"length_m":184,"drop_m":42,"maxSlope_deg":22},
+{"id":"355183304","name":"La Dinielli","difficulty":"easy","path":[[184,126],[238,133],[283,165],[329,227],[345,251]],"lit":false,"glade":false,"length_m":217,"drop_m":26,"maxSlope_deg":10},
+{"id":"355183305","name":"Sous-bois","difficulty":"advanced","path":[[241,104],[260,123],[289,143],[317,165],[329,186],[354,218]],"lit":false,"glade":true,"length_m":164,"drop_m":19,"maxSlope_deg":14},
+{"id":"355183306","name":"","difficulty":"easy","path":[[170,146],[121,178],[77,187],[43,188],[15,187],[-28,140]],"lit":false,"glade":false,"length_m":231,"drop_m":28,"maxSlope_deg":18},
+{"id":"355183307","name":"Parc Sensatio","difficulty":"expert","path":[[233,37],[233,28],[218,8],[165,-39],[122,-70],[75,-94]],"lit":false,"glade":false,"length_m":220,"drop_m":53,"maxSlope_deg":36},
+{"id":"355183308","name":"Dulude","difficulty":"intermediate","path":[[-31,151],[-50,135],[-85,93],[-132,30],[-172,-25],[-202,-71],[-260,-138]],"lit":false,"glade":false,"length_m":376,"drop_m":69,"maxSlope_deg":15},
+{"id":"355183309","name":"La Montarville","difficulty":"intermediate","path":[[170,146],[218,174],[269,206],[287,233],[291,254],[282,292],[260,364]],"lit":false,"glade":false,"length_m":288,"drop_m":49,"maxSlope_deg":15},
+{"id":"355183310","name":"Parcours du débutant (3)","difficulty":"easy","path":[[-170,-56],[-171,-101],[-181,-121],[-207,-158],[-248,-215],[-262,-228],[-272,-210],[-293,-270]],"lit":false,"glade":false,"length_m":288,"drop_m":31,"maxSlope_deg":11},
+{"id":"355183311","name":"Parcours du débutant (2)","difficulty":"easy","path":[[-321,-223],[-318,-235],[-319,-253],[-338,-290],[-377,-341],[-395,-349],[-408,-350]],"lit":false,"glade":false,"length_m":170,"drop_m":17,"maxSlope_deg":8},
+{"id":"355183312","name":"Sous-bois","difficulty":"advanced","path":[[63,155],[35,167],[18,160],[4,141],[-12,91],[-26,35],[-37,6],[-54,-33]],"lit":false,"glade":true,"length_m":259,"drop_m":36,"maxSlope_deg":22},
+{"id":"355183313","name":"La Couture","difficulty":"intermediate","path":[[122,121],[111,144],[91,154],[63,155],[36,144],[22,116],[15,57],[-1,-1],[-57,-52]],"lit":false,"glade":false,"length_m":336,"drop_m":54,"maxSlope_deg":22},
+{"id":"915303493","name":"Bassin","difficulty":"easy","path":[[-40,172],[-31,151],[-28,140],[-25,126],[-32,87],[-48,46],[-49,25],[-53,3],[-54,-30]],"lit":false,"glade":false,"length_m":210,"drop_m":21,"maxSlope_deg":12},
+{"id":"915303494","name":"La Passe","difficulty":"easy","path":[[170,146],[184,126],[203,117],[241,104],[269,100],[293,105]],"lit":false,"glade":false,"length_m":139,"drop_m":6,"maxSlope_deg":10}
+]
+}

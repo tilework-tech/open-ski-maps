@@ -1,0 +1,23 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"1154839163","name":"Indian Run","difficulty":"intermediate","path":[[13,186],[16,174],[15,166],[8,153],[0,139],[-9,123],[-15,101],[-16,77],[-15,13],[-13,-32],[-9,-89],[-10,-133],[-11,-149],[-8,-164],[-3,-171],[33,-206],[36,-209]],"lit":true,"glade":false,"length_m":427,"drop_m":66,"maxSlope_deg":14},
+{"id":"1154839164","name":"Nashoba Trail","difficulty":"intermediate","path":[[0,139],[-14,145],[-37,151],[-51,157],[-57,161],[-60,166],[-65,178],[-71,181],[-75,178],[-80,170],[-84,159],[-84,149],[-80,128],[-74,104],[-72,95],[-60,64],[-53,50],[-44,26],[-44,15],[-48,-1],[-49,-9],[-48,-16],[-44,-31],[-42,-48],[-44,-59],[-47,-69],[-46,-77],[-37,-95],[-23,-124],[-11,-149]],"lit":true,"glade":false,"length_m":444,"drop_m":55,"maxSlope_deg":20},
+{"id":"1154839165","name":"Sundance","difficulty":"intermediate","path":[[16,174],[22,151],[25,132],[22,91],[23,51],[27,-13],[30,-82],[31,-132],[32,-171],[33,-206]],"lit":true,"glade":false,"length_m":387,"drop_m":65,"maxSlope_deg":14},
+{"id":"1154839166","name":"Nashoba Glades","difficulty":"intermediate","path":[[33,189],[38,150],[48,100],[60,32],[72,-39],[82,-90],[83,-115],[77,-148],[76,-185],[82,-209]],"lit":true,"glade":false,"length_m":410,"drop_m":68,"maxSlope_deg":14},
+{"id":"1154839167","name":"Snowboard Learning Area","difficulty":"novice","path":[[102,-139],[129,-204]],"lit":true,"glade":false,"length_m":71,"drop_m":5,"maxSlope_deg":8},
+{"id":"1154839168","name":"Nashoba Slope","difficulty":"intermediate","path":[[33,189],[70,126],[93,78],[133,-13],[158,-90],[166,-134],[173,-166]],"lit":true,"glade":false,"length_m":391,"drop_m":68,"maxSlope_deg":16},
+{"id":"1154839169","name":"Dogleg","difficulty":"intermediate","path":[[60,213],[79,192],[103,157],[125,113],[139,82],[151,69],[166,61],[185,61],[209,70],[241,81],[261,80]],"lit":true,"glade":false,"length_m":294,"drop_m":61,"maxSlope_deg":21},
+{"id":"1154839170","name":"Wardance","difficulty":"advanced","path":[[79,192],[113,167],[149,138],[187,112],[219,97],[261,80],[308,58]],"lit":true,"glade":false,"length_m":276,"drop_m":66,"maxSlope_deg":22},
+{"id":"1154839171","name":"Papoose","difficulty":"novice","path":[[255,29],[293,4]],"lit":true,"glade":false,"length_m":46,"drop_m":4,"maxSlope_deg":9},
+{"id":"1154839172","name":"Pow-Wow","difficulty":"novice","path":[[228,8],[274,-27]],"lit":true,"glade":false,"length_m":58,"drop_m":7,"maxSlope_deg":11},
+{"id":"1154839173","name":"Peacepipe","difficulty":"novice","path":[[207,-18],[251,-67]],"lit":true,"glade":false,"length_m":66,"drop_m":8,"maxSlope_deg":11},
+{"id":"1154839174","name":"Bull Run","difficulty":"advanced","path":[[76,243],[92,234],[109,223],[166,192],[214,162],[261,134],[303,112],[328,96]],"lit":true,"glade":false,"length_m":301,"drop_m":67,"maxSlope_deg":23},
+{"id":"1154839175","name":"Chief","difficulty":"advanced","path":[[92,234],[159,209],[219,187],[284,162],[329,143],[351,134]],"lit":true,"glade":false,"length_m":287,"drop_m":67,"maxSlope_deg":23},
+{"id":"1154839176","name":"Warrior","difficulty":"advanced","path":[[81,274],[133,263],[183,244],[226,227],[284,207],[329,191],[331,191],[355,178],[367,167]],"lit":true,"glade":false,"length_m":316,"drop_m":68,"maxSlope_deg":24},
+{"id":"1154839177","name":"Big Bow","difficulty":"intermediate","path":[[81,274],[88,285],[104,300],[128,312],[144,319],[164,323]],"lit":true,"glade":false,"length_m":101,"drop_m":16,"maxSlope_deg":12},
+{"id":"1154839178","name":"Tomahawk Trail","difficulty":"intermediate","path":[[164,323],[194,323],[236,319],[265,311],[288,298],[301,283],[314,264],[325,235],[335,218],[349,203],[361,184],[367,167],[368,158]],"lit":true,"glade":false,"length_m":298,"drop_m":53,"maxSlope_deg":18},
+{"id":"1154839179","name":"Lobo","difficulty":"advanced","path":[[164,323],[167,311],[176,296],[187,286],[204,281],[223,285],[241,285],[253,282],[273,275],[287,260],[299,238],[309,216],[316,203],[329,191]],"lit":true,"glade":false,"length_m":242,"drop_m":49,"maxSlope_deg":21}
+]
+}

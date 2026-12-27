@@ -1,0 +1,813 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "peekn-peak",
+  "name": "Peek'n Peak Ski Area",
+  "slug": "peekn-peak",
+  "region": "Ice Coast",
+  "state": "New York",
+  "country": "US",
+  "website": "https://pknpk.com/",
+  "center": [
+    42.06384,
+    -79.74043
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -79.74681,
+    42.058,
+    -79.73438,
+    42.06936
+  ],
+  "elevation": {
+    "summit_m": 538,
+    "base_m": 431
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "lifts": {
+    "136097905": {
+      "name": "Chairlift 1",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "136098718": {
+      "name": "Chairlift 6",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "136098719": {
+      "name": "Chairlift 4",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "139931074": {
+      "name": "Chairlift 8",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "139931075": {
+      "name": "Chairlift 3",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "256601335": {
+      "name": "Chairlift 2",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "256601646": {
+      "name": "Park Carpet",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "256601647": {
+      "name": "Chairlift 5",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "256602110": {
+      "name": "School Carpet",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "256602111": {
+      "name": "Chairlift 7",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "trails": {
+    "1024990061": {
+      "difficulty": null
+    }
+  },
+  "routes": {
+    "1011537934": {
+      "name": "Wilderness Lodge · North Field",
+      "kind": "tour"
+    },
+    "1011537935": {
+      "name": "Wilderness Lodge",
+      "kind": "tour"
+    },
+    "1011537936": {
+      "name": "Wilderness Lodge",
+      "kind": "tour"
+    },
+    "1011537937": {
+      "name": "Wilderness Lodge",
+      "kind": "tour"
+    },
+    "1011537938": {
+      "name": "Wilderness Lodge",
+      "kind": "tour"
+    },
+    "1011537939": {
+      "name": "Wilderness Lodge",
+      "kind": "tour"
+    },
+    "1011537940": {
+      "name": "Wilderness Lodge",
+      "kind": "tour"
+    },
+    "1011537941": {
+      "name": "Wilderness Lodge",
+      "kind": "tour"
+    },
+    "1011537942": {
+      "name": "Wilderness Lodge",
+      "kind": "tour"
+    },
+    "1011537943": {
+      "name": "Wilderness Lodge",
+      "kind": "tour"
+    },
+    "1011537944": {
+      "name": "Wilderness Lodge",
+      "kind": "tour"
+    },
+    "1011537945": {
+      "name": "Wilderness Lodge",
+      "kind": "tour"
+    },
+    "1011538794": {
+      "name": "Wilderness Lodge · South Field",
+      "kind": "tour"
+    },
+    "1011540031": {
+      "name": "Wilderness Lodge · \"A\" Frame",
+      "kind": "tour"
+    },
+    "1011543245": {
+      "name": "Wilderness Lodge · Peak Trail",
+      "kind": "tour"
+    },
+    "1011543246": {
+      "name": "Wilderness Lodge · Bill's Bypass",
+      "kind": "tour"
+    },
+    "1011543247": {
+      "name": "Wilderness Lodge · Beaver Dam",
+      "kind": "tour"
+    },
+    "1011573595": {
+      "name": "Wilderness Lodge · Swamp Fox",
+      "kind": "tour"
+    },
+    "1011573596": {
+      "name": "Wilderness Lodge",
+      "kind": "tour"
+    },
+    "1011573597": {
+      "name": "Wilderness Lodge · All Ya Gotta Do",
+      "kind": "tour"
+    },
+    "1011573598": {
+      "name": "Wilderness Lodge · Cow Lane",
+      "kind": "tour"
+    },
+    "1011573599": {
+      "name": "Wilderness Lodge · \"A\" Frame",
+      "kind": "tour"
+    },
+    "1011573600": {
+      "name": "Wilderness Lodge · Rabbit",
+      "kind": "tour"
+    },
+    "1011573602": {
+      "name": "Wilderness Lodge · Central Avenue",
+      "kind": "tour"
+    },
+    "1011573603": {
+      "name": "Wilderness Lodge · Practice Field",
+      "kind": "tour"
+    },
+    "1011573604": {
+      "name": "Wilderness Lodge · Coach Ned's Way",
+      "kind": "tour"
+    },
+    "1011573605": {
+      "name": "Wilderness Lodge · West Main",
+      "kind": "tour"
+    },
+    "1011573606": {
+      "name": "Wilderness Lodge · Roger's Way",
+      "kind": "tour"
+    },
+    "1011580649": {
+      "name": "Wilderness Lodge · Question Mark",
+      "kind": "tour"
+    },
+    "1011580650": {
+      "name": "Wilderness Lodge · The Boys",
+      "kind": "tour"
+    },
+    "1011580651": {
+      "name": "Wilderness Lodge · KC Cut",
+      "kind": "tour"
+    },
+    "1011580653": {
+      "name": "Wilderness Lodge · Exclaimation Way",
+      "kind": "tour"
+    },
+    "1011580654": {
+      "name": "Wilderness Lodge · Exclaimation Point",
+      "kind": "tour"
+    },
+    "1011580655": {
+      "name": "Wilderness Lodge · High Road",
+      "kind": "tour"
+    },
+    "1011580656": {
+      "name": "Wilderness Lodge · The Path Less Taken",
+      "kind": "tour"
+    },
+    "1011580657": {
+      "name": "Wilderness Lodge · Cliffside",
+      "kind": "tour"
+    },
+    "1011580658": {
+      "name": "Wilderness Lodge · Logging Road",
+      "kind": "tour"
+    },
+    "1011580659": {
+      "name": "Wilderness Lodge",
+      "kind": "tour"
+    },
+    "1011580660": {
+      "name": "Wilderness Lodge · Elevation",
+      "kind": "tour"
+    },
+    "1011580661": {
+      "name": "Wilderness Lodge · Doc's Hill",
+      "kind": "tour"
+    },
+    "1011580662": {
+      "name": "Wilderness Lodge",
+      "kind": "tour"
+    },
+    "1011580664": {
+      "name": "Wilderness Lodge · Ryan's Run",
+      "kind": "tour"
+    },
+    "1011580665": {
+      "name": "Wilderness Lodge",
+      "kind": "tour"
+    },
+    "1011580666": {
+      "name": "Wilderness Lodge",
+      "kind": "tour"
+    },
+    "1011593907": {
+      "name": "Wilderness Lodge · Secret",
+      "kind": "tour"
+    },
+    "1011593908": {
+      "name": "Wilderness Lodge · Cardiac Hill",
+      "kind": "tour"
+    },
+    "1011593909": {
+      "name": "Wilderness Lodge",
+      "kind": "tour"
+    },
+    "1011593910": {
+      "name": "Wilderness Lodge · Wildcat Hollow",
+      "kind": "tour"
+    },
+    "1011593911": {
+      "name": "Wilderness Lodge · Zig Zag",
+      "kind": "tour"
+    },
+    "1011594055": {
+      "name": "Wilderness Lodge",
+      "kind": "tour"
+    },
+    "1011804524": {
+      "name": "Wilderness Lodge",
+      "kind": "tour"
+    },
+    "1011913355": {
+      "name": "Wilderness Lodge",
+      "kind": "tour"
+    },
+    "1011913356": {
+      "name": "Wilderness Lodge",
+      "kind": "tour"
+    },
+    "1011913357": {
+      "name": "Wilderness Lodge",
+      "kind": "tour"
+    },
+    "1011916399": {
+      "name": "Wilderness Lodge · Middle Road",
+      "kind": "tour"
+    },
+    "1011916400": {
+      "name": "Wilderness Lodge · Wounded Knee",
+      "kind": "tour"
+    },
+    "1011918923": {
+      "name": "Wilderness Lodge · Ruth's Rue",
+      "kind": "tour"
+    },
+    "1011918924": {
+      "name": "Wilderness Lodge · Ruth's Rue",
+      "kind": "tour"
+    },
+    "1011918925": {
+      "name": "Wilderness Lodge · Miss T's Ridge",
+      "kind": "tour"
+    },
+    "1011918926": {
+      "name": "Wilderness Lodge",
+      "kind": "tour"
+    },
+    "1011918928": {
+      "name": "Wilderness Lodge · Snowshoe Trail",
+      "kind": "tour"
+    },
+    "1011918929": {
+      "name": "Wilderness Lodge · Jim's Hunt",
+      "kind": "tour"
+    },
+    "1011918931": {
+      "name": "Wilderness Lodge · Inclination",
+      "kind": "tour"
+    },
+    "1011939767": {
+      "name": "Wilderness Lodge · Rabbit",
+      "kind": "tour"
+    },
+    "1011939768": {
+      "name": "Wilderness Lodge · \"A\" Frame",
+      "kind": "tour"
+    },
+    "1012135152": {
+      "name": "Wilderness Lodge · Zig Zag",
+      "kind": "tour"
+    },
+    "1012157503": {
+      "name": "Wilderness Lodge",
+      "kind": "tour"
+    },
+    "1012250549": {
+      "name": "Wilderness Lodge · Central Avenue",
+      "kind": "tour"
+    },
+    "1012250550": {
+      "name": "Wilderness Lodge · Central Avenue",
+      "kind": "tour"
+    },
+    "1012250551": {
+      "name": "Wilderness Lodge · Central Avenue",
+      "kind": "tour"
+    },
+    "1012250552": {
+      "name": "Wilderness Lodge · \"A\" Frame",
+      "kind": "tour"
+    },
+    "1012250554": {
+      "name": "Wilderness Lodge · Zig Zag",
+      "kind": "tour"
+    },
+    "1012250555": {
+      "name": "Wilderness Lodge",
+      "kind": "tour"
+    },
+    "1012250556": {
+      "name": "Wilderness Lodge · North Field",
+      "kind": "tour"
+    },
+    "1012250557": {
+      "name": "Wilderness Lodge · North Field",
+      "kind": "tour"
+    },
+    "1012250558": {
+      "name": "Wilderness Lodge",
+      "kind": "tour"
+    },
+    "1021557243": {
+      "name": "Wilderness Lodge",
+      "kind": "tour"
+    },
+    "1021557244": {
+      "name": "Wilderness Lodge",
+      "kind": "tour"
+    },
+    "1021557245": {
+      "name": "Wilderness Lodge",
+      "kind": "tour"
+    },
+    "1362768405": {
+      "name": "Wilderness Lodge · KC Cut",
+      "kind": "tour"
+    },
+    "1362768406": {
+      "name": "Wilderness Lodge · KC Cut",
+      "kind": "tour"
+    },
+    "1362768407": {
+      "name": "Wilderness Lodge · Logging Road",
+      "kind": "tour"
+    }
+  },
+  "backcountry": {
+    "1011537934": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1011537935": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1011537936": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1011537937": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1011537938": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1011537939": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1011537940": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1011537941": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1011537942": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1011537943": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1011537944": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1011537945": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1011538794": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1011540031": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1011543245": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1011543246": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1011543247": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1011573595": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1011573596": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1011573597": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1011573598": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1011573599": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1011573600": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1011573602": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1011573603": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1011573604": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1011573605": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1011573606": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1011580649": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1011580650": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1011580651": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1011580653": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1011580654": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1011580655": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1011580656": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1011580657": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1011580658": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1011580659": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1011580660": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1011580661": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1011580662": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1011580664": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1011580665": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1011580666": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1011593907": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1011593908": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1011593909": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1011593910": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1011593911": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1011594055": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1011804524": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1011913355": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1011913356": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1011913357": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1011916399": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1011916400": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1011918923": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1011918924": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1011918925": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1011918926": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1011918928": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1011918929": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1011918931": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1012157503": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1012250555": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1012250558": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1021557243": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1021557244": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1021557245": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1362768405": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    }
+  },
+  "lodges": {
+    "820005217": {
+      "name": "Sugar Shack",
+      "description": "Beside the base of Chairlift 8.",
+      "dining": "Check current food service and lift hours.",
+      "services": "Camelot area, NY",
+      "url": "https://pknpk.com/"
+    },
+    "820007819": {
+      "name": "The Retreat",
+      "description": "Near chairs 1 and 2.",
+      "dining": "Check tubing hours and tickets separately.",
+      "services": "Peek’n Peak Resort, NY",
+      "url": "https://pknpk.com/"
+    },
+    "820008125": {
+      "name": "Main Ski Lodge",
+      "description": "Central base off Old Road.",
+      "dining": "First aid and ski services. Check daily opening times.",
+      "services": "Clymer, NY",
+      "url": "https://pknpk.com/"
+    }
+  },
+  "places": {
+    "Chair 3 top": {
+      "kind": "station",
+      "coordinates": [
+        42.063138,
+        -79.744502
+      ]
+    }
+  },
+  "roads": [
+    "Jamestown Road",
+    "Whitehill Road",
+    "Sunnyside Road",
+    "Old Road",
+    "Old Road Camelot"
+  ],
+  "areas": [
+    {
+      "name": "Main",
+      "coordinates": [
+        42.06474,
+        -79.736805
+      ]
+    },
+    {
+      "name": "Retreat",
+      "coordinates": [
+        42.067756,
+        -79.74014
+      ]
+    },
+    {
+      "name": "Sugar Shack",
+      "coordinates": [
+        42.060482,
+        -79.734643
+      ]
+    },
+    {
+      "name": "Summit",
+      "coordinates": [
+        42.063138,
+        -79.744502
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Overview",
+      "target": [
+        33,
+        2
+      ],
+      "elevation_m": 479.6774193548387,
+      "eye": [
+        1188,
+        751,
+        -677
+      ],
+      "width_m": 1950,
+      "narrow": {
+        "target": [
+          167,
+          -52
+        ],
+        "elevation_m": 438.38709677419354,
+        "eye": [
+          866,
+          1663,
+          1282
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Base",
+      "target": [
+        301,
+        -101
+      ],
+      "elevation_m": 437.0967741935484,
+      "eye": [
+        260,
+        245,
+        -99
+      ],
+      "width_m": 463,
+      "icon": "camera"
+    },
+    {
+      "name": "Summit",
+      "target": [
+        -337,
+        78
+      ],
+      "elevation_m": 530.6451612903226,
+      "eye": [
+        -300,
+        218,
+        130
+      ],
+      "width_m": 491,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        24,
+        -5
+      ],
+      "elevation_m": 484.8387096774194,
+      "eye": [
+        0,
+        2250,
+        1
+      ],
+      "width_m": 2813,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        42.063138,
+        -79.744502
+      ],
+      "elevation_m": 538
+    },
+    "base": {
+      "coordinates": [
+        42.066856,
+        -79.738968
+      ],
+      "elevation_m": 438
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/BUF/11,6/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KJHW/observations?limit=500",
+      "label": "NWS Buffalo and KJHW"
+    }
+  }
+}

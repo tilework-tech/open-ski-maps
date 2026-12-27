@@ -1,0 +1,10 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"255801266","name":"Conan Lift","path":[[168,57],[135,56],[105,55],[41,54],[-28,52],[-108,50],[-179,49],[-245,47]],"archetype":"double","seats":2,"detachable":false,"rise_m":54,"minutes":3,"estimated":true,"terminal":"plain"},
+{"id":"255801267","name":"Proud Mary","path":[[211,-31],[188,-30],[140,-29],[54,-26],[9,-25],[-98,-22],[-153,-21],[-200,-19]],"archetype":"double","seats":2,"detachable":false,"rise_m":52,"minutes":3,"estimated":true,"terminal":"plain"},
+{"id":"255801268","name":"Rope Tow","path":[[185,12],[58,10]],"archetype":"surface","surface":"rope","seats":1,"detachable":false,"rise_m":22,"minutes":0.9,"estimated":true,"terminal":"plain"},
+{"id":"1500993638","name":"Tubing Rope Tow","path":[[-52,-114],[-189,-138]],"archetype":"surface","surface":"rope","seats":1,"detachable":false,"rise_m":17,"minutes":1,"estimated":true,"terminal":"plain"}
+]
+}

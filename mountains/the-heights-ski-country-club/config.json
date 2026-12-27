@@ -1,0 +1,200 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "the-heights-ski-country-club",
+  "name": "The Heights Ski & Country Club",
+  "slug": "the-heights-ski-country-club",
+  "region": "Ice Coast",
+  "state": "Ontario",
+  "country": "CA",
+  "website": "https://www.theheights.ski/",
+  "center": [
+    44.55244,
+    -79.68346
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -79.68879,
+    44.54863,
+    -79.67956,
+    44.55627
+  ],
+  "elevation": {
+    "summit_m": 376,
+    "base_m": 267
+  },
+  "lifts": {
+    "257961134": null,
+    "644494374": {
+      "name": "Chalet Express (A Lift)",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "644494375": {
+      "name": "Exhibition Chair (B Lift)",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "644494376": null,
+    "644494377": {
+      "name": "Trailblazer Chair (C Lift)",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "644494378": {
+      "name": "Magic Carpet (E Lift)",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "1019743658": null,
+    "1594333104": {
+      "name": "F Lift",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "lodges": {
+    "1330188583": {
+      "name": "The Heights Clubhouse",
+      "description": "At the foot of Chalet Express.",
+      "dining": "Private club. Arrange guest access with a member.",
+      "services": "1106 Horseshoe Valley Road West, Oro-Medonte",
+      "url": "https://www.theheights.ski/"
+    }
+  },
+  "places": {
+    "Exhibition · Top": {
+      "kind": "station",
+      "coordinates": [
+        44.549416,
+        -79.682768
+      ]
+    }
+  },
+  "roads": [
+    "Sarah Burke Memorial Highway",
+    "Oro-Medonte Line 2 North",
+    "Birch Grove Drive",
+    "Horseshoe Valley Road West"
+  ],
+  "areas": [
+    {
+      "name": "Lodge",
+      "coordinates": [
+        44.551351,
+        -79.680112
+      ]
+    },
+    {
+      "name": "Summit",
+      "coordinates": [
+        44.549416,
+        -79.682768
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        -46,
+        -10
+      ],
+      "elevation_m": 317.741935483871,
+      "eye": [
+        714,
+        863,
+        -865
+      ],
+      "icon": "peak",
+      "width_m": 1769,
+      "narrow": {
+        "target": [
+          -70,
+          -39
+        ],
+        "elevation_m": 331.93548387096774,
+        "eye": [
+          1490,
+          1360,
+          -1120
+        ]
+      }
+    },
+    {
+      "name": "Lodge",
+      "target": [
+        262,
+        118
+      ],
+      "elevation_m": 272.5806451612903,
+      "eye": [
+        360,
+        400,
+        -325
+      ],
+      "icon": "camera",
+      "width_m": 786
+    },
+    {
+      "name": "Pitch",
+      "target": [
+        0,
+        15
+      ],
+      "elevation_m": 317.741935483871,
+      "eye": [
+        770,
+        1940,
+        -970
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2877
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        0,
+        15
+      ],
+      "elevation_m": 317.741935483871,
+      "eye": [
+        0,
+        5600,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 7000
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        44.549416,
+        -79.682768
+      ],
+      "elevation_m": 376
+    },
+    "base": {
+      "coordinates": [
+        44.551351,
+        -79.680112
+      ],
+      "elevation_m": 314
+    },
+    "nws": null
+  }
+}

@@ -1,0 +1,231 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "snow-ridge",
+  "name": "Snow Ridge",
+  "slug": "snow-ridge",
+  "region": "Ice Coast",
+  "state": "New York",
+  "country": "US",
+  "website": "https://snowridge.com",
+  "center": [
+    43.6398,
+    -75.42063
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -75.42932,
+    43.63353,
+    -75.42013,
+    43.64607
+  ],
+  "elevation": {
+    "summit_m": 539,
+    "base_m": 397
+  },
+  "lifts": {
+    "20100488": {
+      "name": "Snow Pocket",
+      "archetype": "surface",
+      "surface": "t-bar",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "20100496": {
+      "name": "North Chair",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "256605899": {
+      "name": "Little Mountain Chair",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "256605901": null,
+    "697713324": {
+      "name": "Ridge Runner",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "1333776758": {
+      "name": "Bunny Bowl",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "routes": {
+    "68310404": {
+      "name": "Ogdensburg Branch",
+      "kind": "hike"
+    }
+  },
+  "backcountry": {
+    "68310404": {
+      "accessLabel": "Shared corridor · Snowmobile and ATV traffic · Check access"
+    }
+  },
+  "lodges": {
+    "818209883": {
+      "name": "Base Lodge",
+      "description": "West Road, next to the Bunny Bowl learning area. Turin, New York",
+      "services": "Wax House Café and Tavern230 at the base.",
+      "url": "https://snowridge.com"
+    }
+  },
+  "places": {
+    "Ridge Runner summit": {
+      "kind": "station",
+      "coordinates": [
+        43.6407,
+        -75.42876
+      ]
+    }
+  },
+  "roads": [
+    "North State Street",
+    "Cherry Street",
+    "McAlpine Street",
+    "South State Street",
+    "State Highway 12D",
+    "West Road",
+    "State Highway 26",
+    "Bea Luck Road",
+    "State Route 26",
+    "Snow Ridge Drive"
+  ],
+  "areas": [
+    {
+      "name": "Lodge",
+      "coordinates": [
+        43.639827,
+        -75.420469
+      ]
+    },
+    {
+      "name": "Summit",
+      "coordinates": [
+        43.6407,
+        -75.42876
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Snow Ridge",
+      "target": [
+        -310,
+        0
+      ],
+      "elevation_m": 460.9677419354839,
+      "eye": [
+        1420,
+        935,
+        -155
+      ],
+      "width_m": 2134,
+      "narrow": {
+        "target": [
+          -320,
+          -95
+        ],
+        "elevation_m": 455.80645161290323,
+        "eye": [
+          2720,
+          1850,
+          -170
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Bunny Bowl",
+      "target": [
+        -80,
+        40
+      ],
+      "elevation_m": 419.6774193548387,
+      "eye": [
+        520,
+        390,
+        10
+      ],
+      "width_m": 813,
+      "icon": "camera"
+    },
+    {
+      "name": "Snow Pocket",
+      "target": [
+        -325,
+        430
+      ],
+      "elevation_m": 459.6774193548387,
+      "eye": [
+        930,
+        635,
+        240
+      ],
+      "width_m": 1439,
+      "icon": "camera"
+    },
+    {
+      "name": "Little Mountain",
+      "target": [
+        -245,
+        -490
+      ],
+      "elevation_m": 446.7741935483871,
+      "eye": [
+        795,
+        570,
+        -145
+      ],
+      "width_m": 1236,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        -300,
+        0
+      ],
+      "elevation_m": 462.9032258064516,
+      "eye": [
+        0,
+        2590,
+        1
+      ],
+      "width_m": 3238,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        43.6407,
+        -75.42876
+      ],
+      "elevation_m": 538
+    },
+    "base": {
+      "coordinates": [
+        43.6407,
+        -75.42146
+      ],
+      "elevation_m": 404
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/BUF/146,97/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KART/observations?limit=500",
+      "label": "NWS Buffalo and KART"
+    }
+  }
+}

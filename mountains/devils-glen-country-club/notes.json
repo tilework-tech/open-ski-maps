@@ -1,0 +1,32 @@
+[
+  {
+    "id": "devils-glen-country-club-1",
+    "targetType": "lodge",
+    "targetId": "238809857",
+    "category": "access",
+    "title": "Member guest access",
+    "body": "Devil’s Glen is a private club. A current member with guest privileges must sign you in. Arrange the visit with your host before travelling.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T14:32:26Z"
+  },
+  {
+    "id": "devils-glen-country-club-2",
+    "targetType": "lodge",
+    "targetId": "238809857",
+    "category": "tip",
+    "title": "Skiing the trees",
+    "body": "The club lists Siren, Elysian Fields and Hallelujah Glades as resort runs. Check the trail report and signs before entering the trees.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T14:32:26Z"
+  },
+  {
+    "id": "devils-glen-country-club-3",
+    "targetType": "lodge",
+    "targetId": "238809857",
+    "category": "hazard",
+    "title": "Beyond the marked runs",
+    "body": "Mapped forest tracks may cross private land. A line on this map does not establish access or a ski route. Streams may be missing. Follow posted signs. Lift waits and closures are examples.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T14:32:26Z"
+  }
+]

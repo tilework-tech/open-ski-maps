@@ -1,0 +1,42 @@
+[
+  {
+    "id": "otis-ridge-1",
+    "targetType": "lodge",
+    "targetId": "214952601",
+    "category": "tip",
+    "title": "Meet by the double",
+    "body": "Base Lodge sits beside the Double Chair. Find rentals by the T-bar and the Grouse House restaurant farther west. The old ski camp dorm now hosts groups.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T14:58:18Z"
+  },
+  {
+    "id": "otis-ridge-2",
+    "targetType": "lodge",
+    "targetId": "214952601",
+    "category": "access",
+    "title": "Five lifts on the snow report",
+    "body": "The operator lists Snowflake Express as a fifth lift. The carpet has no mapped alignment here. The Bunny Tow is tagged Handle Tow in OpenStreetMap.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T14:58:18Z"
+  },
+  {
+    "id": "otis-ridge-3",
+    "targetType": "lodge",
+    "targetId": "214952601",
+    "category": "tip",
+    "title": "An original trail",
+    "body": "Ridge Run dates to the mountain’s opening in 1946. The operator calls the slalom trail Sandy’s Slalom.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T14:58:18Z"
+  },
+  {
+    "id": "otis-ridge-4",
+    "targetType": "lodge",
+    "targetId": "214952601",
+    "category": "access",
+    "title": "Check posted boundaries",
+    "body": "Lift Line and J-Bar Line are absent from the operator map. The shaded glade outline has no verified rating. None of these features establishes permission to ski. Check posted closures and night operations.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T14:58:18Z"
+  }
+]

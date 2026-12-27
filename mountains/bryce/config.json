@@ -1,0 +1,237 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "bryce",
+  "name": "Bryce Resort",
+  "slug": "bryce",
+  "region": "Ice Coast",
+  "state": "Virginia",
+  "country": "US",
+  "website": "https://bryceresort.com/",
+  "center": [
+    38.81373,
+    -78.76671
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -78.76928,
+    38.80845,
+    -78.76276,
+    38.81784
+  ],
+  "elevation": {
+    "summit_m": 515,
+    "base_m": 383
+  },
+  "lifts": {
+    "256731207": {
+      "name": "Tubing Conveyor",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "256731208": {
+      "name": "Bunny Slope Carpet",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "256731209": {
+      "name": "Little Nip Carpet",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "256731210": {
+      "name": "Chairlift #2",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain",
+      "minutes": 5
+    },
+    "256731211": {
+      "name": "Chairlift #1",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain",
+      "minutes": 5
+    },
+    "1381818000": {
+      "name": "Chairlift #3",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "corridors": {
+    "11384550": "Great Eastern Trail · Headwaters"
+  },
+  "routes": {
+    "727334892": {
+      "name": "Great Eastern Trail · Headwaters · North Mountain Trail",
+      "kind": "hike"
+    },
+    "831917926": {
+      "name": "Great Eastern Trail · Headwaters · North Mountain Trail",
+      "kind": "hike"
+    },
+    "834303628": {
+      "name": "Great Eastern Trail · Headwaters · Crooked Run Road",
+      "kind": "hike"
+    },
+    "834303630": {
+      "name": "Great Eastern Trail · Headwaters · North Mountain Trail",
+      "kind": "hike"
+    },
+    "834303632": {
+      "name": "Great Eastern Trail · Headwaters",
+      "kind": "hike"
+    },
+    "1382067409": {
+      "name": "Great Eastern Trail · Headwaters",
+      "kind": "hike"
+    }
+  },
+  "lodges": {
+    "896552406": {
+      "name": "Main Lodge",
+      "description": "At the foot of the slopes in Basye. 1982 Fairway Drive, Basye, VA",
+      "services": "The Copper Kettle and ski shop are in the lodge.",
+      "url": "https://bryceresort.com/"
+    }
+  },
+  "places": {
+    "Chair 1 summit": {
+      "kind": "station",
+      "coordinates": [
+        38.810433,
+        -78.768184
+      ]
+    }
+  },
+  "roads": [
+    "Killmon Road",
+    "Orkney Grade",
+    "Aspen Way",
+    "Resort Road",
+    "Fairway Drive",
+    "Locher Road"
+  ],
+  "areas": [
+    {
+      "name": "Main Lodge",
+      "coordinates": [
+        38.817405,
+        -78.765766
+      ]
+    },
+    {
+      "name": "Summit",
+      "coordinates": [
+        38.810433,
+        -78.768184
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Bryce",
+      "target": [
+        24,
+        33
+      ],
+      "elevation_m": 410,
+      "eye": [
+        -781,
+        680,
+        -451
+      ],
+      "width_m": 1412,
+      "narrow": {
+        "target": [
+          10,
+          -6
+        ],
+        "elevation_m": 384.8387096774194,
+        "eye": [
+          -172,
+          829,
+          -1087
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Base",
+      "target": [
+        70,
+        -310
+      ],
+      "elevation_m": 400.32258064516134,
+      "eye": [
+        90,
+        300,
+        -370
+      ],
+      "width_m": 606,
+      "icon": "camera"
+    },
+    {
+      "name": "Chair 3",
+      "target": [
+        135,
+        306
+      ],
+      "elevation_m": 474.51612903225805,
+      "eye": [
+        480,
+        420,
+        110
+      ],
+      "width_m": 809,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        35,
+        20
+      ],
+      "elevation_m": 453.2258064516129,
+      "eye": [
+        0,
+        1740,
+        -1
+      ],
+      "width_m": 2175,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        38.810433,
+        -78.768184
+      ],
+      "elevation_m": 515
+    },
+    "base": {
+      "coordinates": [
+        38.816982,
+        -78.766457
+      ],
+      "elevation_m": 383
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/LWX/37,60/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KFRR/observations?limit=500",
+      "label": "NWS Sterling and KFRR"
+    }
+  }
+}

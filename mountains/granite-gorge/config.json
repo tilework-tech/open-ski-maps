@@ -1,0 +1,275 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "granite-gorge",
+  "name": "Granite Gorge Mountain Park",
+  "slug": "granite-gorge",
+  "region": "Ice Coast",
+  "state": "New Hampshire",
+  "country": "US",
+  "website": "https://granitegorge.com/",
+  "center": [
+    42.96877,
+    -72.21268
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -72.21724,
+    42.96634,
+    -72.208,
+    42.97134
+  ],
+  "elevation": {
+    "summit_m": 401,
+    "base_m": 246
+  },
+  "lifts": {
+    "242365861": {
+      "name": "Pinnacle Double Chair",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "242365863": {
+      "name": "Glider Carpet",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "242365865": {
+      "name": "Park Ave Tow",
+      "archetype": "surface",
+      "surface": "rope",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "242365867": {
+      "name": "Tubing Carpet",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "routes": {
+    "186613547": {
+      "name": "Cheshire Rail Trail",
+      "kind": "hike"
+    },
+    "257199320": {
+      "name": "Cheshire Rail Trail",
+      "kind": "hike"
+    },
+    "450841312": {
+      "name": "Old Norse Road",
+      "kind": "tour"
+    },
+    "451925428": {
+      "name": "Reservoir Street Trail",
+      "kind": "tour"
+    },
+    "993717295": {
+      "name": "Cheshire Rail Trail",
+      "kind": "hike"
+    },
+    "993717296": {
+      "name": "Cheshire Rail Trail",
+      "kind": "hike"
+    },
+    "1005961392": {
+      "name": "Cheshire Rail Trail",
+      "kind": "hike"
+    },
+    "1005961393": {
+      "name": "Cheshire Rail Trail",
+      "kind": "hike"
+    },
+    "1183788033": {
+      "name": "Cheshire Rail Trail",
+      "kind": "hike"
+    },
+    "1215489453": {
+      "name": "Cheshire Rail Trail",
+      "kind": "hike"
+    },
+    "1215489455": {
+      "name": "Cheshire Rail Trail",
+      "kind": "hike"
+    },
+    "1236167888": {
+      "name": "Cheshire Rail Trail",
+      "kind": "hike"
+    },
+    "1236167891": {
+      "name": "Cheshire Rail Trail",
+      "kind": "hike"
+    },
+    "1316288470": {
+      "name": "Cheshire Rail Trail",
+      "kind": "hike"
+    },
+    "1340113091": {
+      "name": "Cheshire Rail Trail",
+      "kind": "hike"
+    },
+    "1340113092": {
+      "name": "Cheshire Rail Trail",
+      "kind": "hike"
+    },
+    "1340113094": {
+      "name": "Cheshire Rail Trail",
+      "kind": "hike"
+    }
+  },
+  "backcountry": {
+    "450841312": {
+      "accessLabel": "Multi-use path · Skiing mapped, confirm winter access"
+    },
+    "451925428": {
+      "accessLabel": "Multi-use path · Skiing mapped, confirm winter access"
+    }
+  },
+  "lodges": {
+    "450429235": {
+      "name": "Main Lodge",
+      "description": "Near the base of the Pinnacle Double in Roxbury.",
+      "dining": "The Roxbury Bar & Grill welcomes skiers and non-skiers.",
+      "services": "NH Route 9, Roxbury, New Hampshire",
+      "url": "https://granitegorge.com/"
+    }
+  },
+  "places": {
+    "Pinnacle Double top": {
+      "kind": "station",
+      "coordinates": [
+        42.967042,
+        -72.212974
+      ]
+    }
+  },
+  "roads": [
+    "Marlboro Street",
+    "Houghton Ledge Road",
+    "Route 10",
+    "State Route 101",
+    "State Route 10",
+    "Main Street",
+    "Route 9",
+    "Franklin Pierce Highway",
+    "NH Route 9"
+  ],
+  "areas": [
+    {
+      "name": "Base lodge",
+      "coordinates": [
+        42.971029,
+        -72.211859
+      ]
+    },
+    {
+      "name": "Pinnacle",
+      "coordinates": [
+        42.967042,
+        -72.212974
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Granite Gorge",
+      "target": [
+        4,
+        -32
+      ],
+      "elevation_m": 304.8387096774194,
+      "eye": [
+        -225,
+        528,
+        -923
+      ],
+      "width_m": 1359,
+      "narrow": {
+        "target": [
+          32,
+          -25
+        ],
+        "elevation_m": 319.03225806451616,
+        "eye": [
+          295,
+          703,
+          -1422
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Pinnacle",
+      "target": [
+        -61,
+        76
+      ],
+      "elevation_m": 359.03225806451616,
+      "eye": [
+        -170,
+        370,
+        -415
+      ],
+      "width_m": 727,
+      "icon": "camera"
+    },
+    {
+      "name": "Park Avenue",
+      "target": [
+        165,
+        -152
+      ],
+      "elevation_m": 282.258064516129,
+      "eye": [
+        236,
+        220,
+        -260
+      ],
+      "width_m": 518,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        0,
+        -20
+      ],
+      "elevation_m": 314.51612903225805,
+      "eye": [
+        0,
+        1280,
+        1
+      ],
+      "width_m": 1600,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        42.967042,
+        -72.212974
+      ],
+      "elevation_m": 400
+    },
+    "base": {
+      "coordinates": [
+        42.970624,
+        -72.212153
+      ],
+      "elevation_m": 250
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/GYX/13,15/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KEEN/observations?limit=500",
+      "label": "NWS Gray and KEEN"
+    }
+  }
+}

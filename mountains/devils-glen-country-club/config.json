@@ -1,0 +1,196 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "devils-glen-country-club",
+  "name": "Devil's Glen Country Club",
+  "slug": "devils-glen-country-club",
+  "region": "Ice Coast",
+  "state": "Ontario",
+  "country": "CA",
+  "website": "https://www.devilsglen.com/",
+  "center": [
+    44.35326,
+    -80.20405
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -80.20989,
+    44.34902,
+    -80.19867,
+    44.35729
+  ],
+  "elevation": {
+    "summit_m": 521,
+    "base_m": 370
+  },
+  "lifts": {
+    "207531513": {
+      "name": "Heavenly",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "207531517": {
+      "name": "Magic Carpet",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "207531529": {
+      "name": "Hades",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "257965619": {
+      "name": "Revelation",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "trails": {
+    "1366695457": {
+      "glade": true
+    }
+  },
+  "lodges": {
+    "238809857": {
+      "name": "Clubhouse",
+      "description": "Beside the Magic Carpet, near Hades Quad.",
+      "dining": "Check with the club for dining and guest services.",
+      "services": "Main Road, Glen Huron, Ontario",
+      "url": "https://www.devilsglen.com/"
+    }
+  },
+  "places": {
+    "Heavenly · Top": {
+      "kind": "station",
+      "coordinates": [
+        44.349849,
+        -80.203762
+      ]
+    }
+  },
+  "roads": [
+    "North Road",
+    "Main Road",
+    "South Road",
+    "County Road 124",
+    "Cerberus Trail"
+  ],
+  "areas": [
+    {
+      "name": "Lodge",
+      "coordinates": [
+        44.354421,
+        -80.20099
+      ]
+    },
+    {
+      "name": "Summit",
+      "coordinates": [
+        44.349849,
+        -80.203762
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        -91,
+        -22
+      ],
+      "elevation_m": 422.9032258064516,
+      "eye": [
+        407,
+        996,
+        -1253
+      ],
+      "icon": "peak",
+      "width_m": 2064,
+      "narrow": {
+        "target": [
+          -112,
+          41
+        ],
+        "elevation_m": 460.9677419354839,
+        "eye": [
+          569,
+          1567,
+          -1983
+        ]
+      }
+    },
+    {
+      "name": "Lodge",
+      "target": [
+        240,
+        -130
+      ],
+      "elevation_m": 370,
+      "eye": [
+        133,
+        326,
+        -410
+      ],
+      "icon": "camera",
+      "width_m": 676
+    },
+    {
+      "name": "Pitch",
+      "target": [
+        -91,
+        -22
+      ],
+      "elevation_m": 422.9032258064516,
+      "eye": [
+        281,
+        687,
+        -865
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 1425
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        -52,
+        15
+      ],
+      "elevation_m": 442.9032258064516,
+      "eye": [
+        0,
+        5100,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 6375
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        44.349849,
+        -80.203762
+      ],
+      "elevation_m": 514
+    },
+    "base": {
+      "coordinates": [
+        44.354421,
+        -80.20099
+      ],
+      "elevation_m": 372
+    },
+    "nws": null
+  }
+}

@@ -1,0 +1,15 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"lodges": [
+{"id":"lodge-node-2620026360","name":"Tamarack Lodge","point":[439,-530],"description":"At the learning area beside the Tamarack chair.","dining":"Check ticket availability before travelling.","services":"7414 State Road, Colden, NY","url":"https://www.buffaloskicenter.com/"},
+{"id":"lodge-node-2620026318","name":"Sitzmarker Lodge","point":[-275,17],"description":"Upper access near the Sitzmarker chair.","dining":"Check club access before arrival.","services":"Lower East Hill Road, Colden, NY","url":"https://www.buffaloskicenter.com/"},
+{"id":"lodge-way-1200906859","name":"Buffalo Lodge","point":[-276,479],"description":"At the upper end of the Buffalo T-Bar.","dining":"Check club access before arrival.","services":"Lower East Hill Road, Colden, NY","url":"https://www.buffaloskicenter.com/"}
+],
+"places": [
+{"id":"station-256338175","name":"Tamarack top","kind":"station","point":[-373,-201]}
+],
+"buildings": [
+{"name":"Buffalo Lodge","path":[[-280,476],[-279,476],[-279,471],[-269,472],[-269,490],[-280,490],[-280,476]]}
+]
+}

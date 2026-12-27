@@ -1,0 +1,22 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"661408177","name":"Shredwood Forest","difficulty":"intermediate","path":[[-524,5],[-429,-33],[-283,-76],[-132,-83],[-98,-91],[-62,-111]],"lit":false,"glade":false,"length_m":490,"drop_m":87,"maxSlope_deg":15},
+{"id":"661408183","name":"The Festival","difficulty":"advanced","path":[[-544,52],[-111,-39]],"lit":false,"glade":false,"length_m":450,"drop_m":83,"maxSlope_deg":19},
+{"id":"661408185","name":"Upper Middlefield","difficulty":"intermediate","path":[[-579,120],[-133,20]],"lit":false,"glade":false,"length_m":465,"drop_m":83,"maxSlope_deg":16},
+{"id":"661408186","name":"Lower Middlefield","difficulty":"intermediate","path":[[-133,20],[116,-35]],"lit":false,"glade":false,"length_m":258,"drop_m":42,"maxSlope_deg":18},
+{"id":"661408188","name":"The Chute","difficulty":"intermediate","path":[[-62,-111],[-7,-114],[25,-107],[65,-70]],"lit":false,"glade":false,"length_m":144,"drop_m":22,"maxSlope_deg":15},
+{"id":"661408190","name":"Pipe","difficulty":"advanced","path":[[-111,-39],[25,-67]],"lit":false,"glade":false,"length_m":141,"drop_m":26,"maxSlope_deg":14},
+{"id":"661408192","name":"Dragon's Back","difficulty":"advanced","path":[[-575,160],[-458,137],[-232,90],[-91,62]],"lit":false,"glade":false,"length_m":502,"drop_m":86,"maxSlope_deg":19},
+{"id":"661408194","name":"Viper","difficulty":"advanced","path":[[-458,137],[-440,156],[-406,151],[-381,145],[-351,149],[-324,146],[-305,142],[-288,148],[-272,144],[-255,131],[-240,108],[-232,90]],"lit":false,"glade":false,"length_m":272,"drop_m":50,"maxSlope_deg":23},
+{"id":"661408196","name":"Mini Field","difficulty":"easy","path":[[-91,62],[-69,73],[130,36]],"lit":false,"glade":false,"length_m":230,"drop_m":37,"maxSlope_deg":20},
+{"id":"661408198","name":"Upper 747 Trail","difficulty":"intermediate","path":[[-577,224],[-573,223],[-199,170],[-91,156],[-87,155]],"lit":false,"glade":false,"length_m":504,"drop_m":96,"maxSlope_deg":25},
+{"id":"661408200","name":"Lower 747 Trail","difficulty":"easy","path":[[-87,155],[144,124]],"lit":false,"glade":false,"length_m":235,"drop_m":32,"maxSlope_deg":14},
+{"id":"661408202","name":"Moonshine Crossing","difficulty":"easy","path":[[-573,223],[-541,294],[-497,366],[-470,381],[-438,373],[-392,354],[-387,335]],"lit":false,"glade":false,"length_m":298,"drop_m":36,"maxSlope_deg":25},
+{"id":"661408203","name":"Jug Run","difficulty":"intermediate","path":[[-387,335],[-332,366],[-307,362],[-287,356],[-259,339],[-210,308],[-158,260],[-136,233],[-133,228],[-114,197],[-91,156]],"lit":false,"glade":false,"length_m":399,"drop_m":57,"maxSlope_deg":16},
+{"id":"661408204","name":"Mini Cross","difficulty":"easy","path":[[-446,202],[-445,238],[-433,258],[-417,282],[-397,300],[-378,307],[-354,291],[-337,288]],"lit":false,"glade":false,"length_m":183,"drop_m":22,"maxSlope_deg":15},
+{"id":"661408205","name":"Mini Cross","difficulty":"easy","path":[[-387,335],[-367,316],[-337,288],[-308,260],[-199,170]],"lit":false,"glade":false,"length_m":253,"drop_m":38,"maxSlope_deg":12},
+{"id":"1340033155","name":"Jib Park","difficulty":"easy","path":[[44,31],[121,17]],"lit":false,"glade":false,"length_m":79,"drop_m":12,"maxSlope_deg":19}
+]
+}

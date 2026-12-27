@@ -69,7 +69,7 @@ async function open(width: number, height: number) {
   const [, , imageWidth, imageHeight] = land.querySelector('svg')!.getAttribute('viewBox')!.split(' ').map(Number)
   return { root, focus, chosen, named, alone, ground, image: { width: imageWidth, height: imageHeight } }
 }
-const sizes = { desktop: [1266, 648], phone: [355, 565] } as const
+const sizes = { desktop: [1266, 648], laptop: [1266, 576], phone: [355, 565] } as const
 
 for (const [device, [width, height]] of Object.entries(sizes)) {
   // The three zoom buttons stand in the top right corner, 43 pixels each.

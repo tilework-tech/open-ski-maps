@@ -1,0 +1,9 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"256497224","name":"Bunny Hill Rope Tow","path":[[-30,-54],[-172,-58]],"archetype":"surface","surface":"rope","seats":1,"detachable":false,"rise_m":28,"minutes":1.1,"estimated":true,"terminal":"plain"},
+{"id":"256497225","name":"Hall T-Bar","path":[[-9,26],[-395,35],[-496,37]],"archetype":"surface","surface":"t-bar","seats":2,"detachable":false,"rise_m":144,"minutes":3.7,"estimated":true,"terminal":"plain"},
+{"id":"1333658240","name":"Main Rope Tow","path":[[-14,2],[-323,3]],"archetype":"surface","surface":"rope","seats":1,"detachable":false,"rise_m":89,"minutes":2.3,"estimated":true,"terminal":"plain"}
+]
+}

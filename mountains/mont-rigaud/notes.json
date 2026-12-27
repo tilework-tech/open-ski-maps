@@ -1,0 +1,32 @@
+[
+  {
+    "id": "mont-rigaud-1",
+    "targetType": "lodge",
+    "targetId": "1027569517",
+    "category": "tip",
+    "title": "Two quads at the base",
+    "body": "Look for Poma Express A and Doppelmayr B. The resort lists two learner carpets, but only one has a mapped alignment.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T13:58:00Z"
+  },
+  {
+    "id": "mont-rigaud-2",
+    "targetType": "lodge",
+    "targetId": "1027569517",
+    "category": "access",
+    "title": "Climbing at Rigaud",
+    "body": "Use a touring pass and the signed ascent routes during posted daytime hours. Descend on open downhill runs. The forest tracks here do not mark the resort’s touring routes.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T13:58:00Z"
+  },
+  {
+    "id": "mont-rigaud-3",
+    "targetType": "lodge",
+    "targetId": "1027569517",
+    "category": "hazard",
+    "title": "Evening limits",
+    "body": "Pic Bois and the touring trails are unlit. Check the operator’s evening list and follow closures. No downhill way has an individual lighting tag.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T13:58:00Z"
+  }
+]

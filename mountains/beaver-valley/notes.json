@@ -1,0 +1,32 @@
+[
+  {
+    "id": "beaver-valley-1",
+    "targetType": "lodge",
+    "targetId": "738187639",
+    "category": "access",
+    "title": "Member guest access",
+    "body": "Beaver Valley is a private ski club. Arrange guest access with a member, who must accompany you at sign-in. Guests must sign the lift ticket waiver.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T14:32:26Z"
+  },
+  {
+    "id": "beaver-valley-2",
+    "targetType": "lodge",
+    "targetId": "738187639",
+    "category": "tip",
+    "title": "Finding the beginner area",
+    "body": "The Magic Carpet serves Matt’s Meadow near the Main Clubhouse. Check the club map before heading over to the South Triple.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T14:32:26Z"
+  },
+  {
+    "id": "beaver-valley-3",
+    "targetType": "lodge",
+    "targetId": "738187639",
+    "category": "hazard",
+    "title": "Beyond the marked runs",
+    "body": "Mapped forest tracks may cross private land. A line on this map does not establish access or a ski route. Streams may be missing. Follow posted signs. Lift waits and closures are examples.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T14:32:26Z"
+  }
+]

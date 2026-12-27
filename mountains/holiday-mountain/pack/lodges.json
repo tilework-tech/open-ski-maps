@@ -1,0 +1,21 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"lodges": [
+{"id":"lodge-way-1227025569","name":"South Lodge","point":[-11,130],"description":"Between the learning area and the Neversink Triple.","dining":"Guest services, ski school, rentals, cafeteria and Lift Room bar.","services":"99 Holiday Mountain Road, Monticello, NY","url":"https://skiholidaymtn.com/"}
+],
+"places": [
+{"id":"station-1377606447","name":"Turkey Trot summit","kind":"station","point":[598,317]}
+],
+"buildings": [
+{"path":[[653,9],[658,2],[661,4],[673,-14],[699,1],[684,27],[653,9]]},
+{"name":"North Lodge","path":[[-297,-209],[-273,-221],[-253,-180],[-275,-169],[-280,-179],[-273,-182],[-283,-202],[-291,-198],[-297,-209]]},
+{"path":[[-338,-156],[-325,-166],[-311,-148],[-324,-138],[-338,-156]]},
+{"path":[[-205,-52],[-190,-63],[-171,-38],[-185,-27],[-205,-52]]},
+{"name":"Roman Candle Lower Lift Shack","path":[[-59,202],[-58,202],[-58,200],[-60,200],[-59,202]]},
+{"name":"South Lodge","path":[[-10,167],[4,163],[2,153],[5,152],[2,142],[-1,143],[-4,135],[-2,134],[-6,122],[-9,122],[-12,113],[-9,111],[-12,103],[-15,104],[-17,95],[-34,99],[-25,128],[-27,128],[-22,140],[-20,140],[-10,167]]},
+{"name":"Roman Candle Upper Lift Shack","path":[[20,559],[22,559],[21,556],[20,557],[20,559]]},
+{"path":[[63,530],[65,529],[64,527],[62,528],[63,530]]},
+{"path":[[311,-240],[257,-284],[267,-297],[322,-253],[311,-240]]}
+]
+}

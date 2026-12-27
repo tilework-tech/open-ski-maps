@@ -1,0 +1,227 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "ski-saint-bruno",
+  "name": "Ski Saint-Bruno",
+  "slug": "ski-saint-bruno",
+  "region": "Ice Coast",
+  "state": "Québec",
+  "country": "CA",
+  "website": "https://skisaintbruno.ca/conditions-de-glisse/",
+  "center": [
+    45.55578,
+    -73.33169
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -73.33788,
+    45.55189,
+    -73.32659,
+    45.55943
+  ],
+  "elevation": {
+    "summit_m": 181,
+    "base_m": 46
+  },
+  "lifts": {
+    "51128458": {
+      "name": "D · Triple",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "51128459": {
+      "name": "B · Quad",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "51128460": {
+      "name": "A · Triple",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "51128461": {
+      "name": "Tapis 1",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "51128566": {
+      "name": "C · Quad",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "258777839": {
+      "name": "Tapis 2",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "258777840": {
+      "name": "Fil Neige 1",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "trails": {
+    "355183305": {
+      "glade": true
+    },
+    "355183312": {
+      "glade": true
+    }
+  },
+  "routes": {
+    "910004171": {
+      "name": "Ski tour · OSM 910004171",
+      "kind": "tour"
+    },
+    "910019769": {
+      "name": "Ski tour · OSM 910019769",
+      "kind": "tour"
+    }
+  },
+  "lodges": {
+    "910261273": {
+      "name": "Chalet Saint-Bruno",
+      "description": "Between the A and B chairlifts on the north side.",
+      "dining": "Check the ski school meeting point before heading to a carpet.",
+      "services": "550 rang des Vingt-Cinq Est, Saint-Bruno-de-Montarville",
+      "url": "https://skisaintbruno.ca/conditions-de-glisse/"
+    }
+  },
+  "places": {
+    "A summit": {
+      "kind": "station",
+      "coordinates": [
+        45.555447,
+        -73.328706
+      ]
+    }
+  },
+  "roads": [
+    "Boulevard Sir-Wilfrid-Laurier",
+    "Rang des Vingt-Cinq Est"
+  ],
+  "areas": [
+    {
+      "name": "Chalet",
+      "coordinates": [
+        45.558605,
+        -73.334623
+      ]
+    },
+    {
+      "name": "Summit",
+      "coordinates": [
+        45.555447,
+        -73.328706
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        -97,
+        -46
+      ],
+      "elevation_m": 64.19354838709683,
+      "eye": [
+        -65,
+        712,
+        -1231
+      ],
+      "icon": "peak",
+      "width_m": 1779,
+      "narrow": {
+        "target": [
+          -79,
+          -18
+        ],
+        "elevation_m": 64.83870967741939,
+        "eye": [
+          -982,
+          1105,
+          -1090
+        ]
+      }
+    },
+    {
+      "name": "Chalet",
+      "target": [
+        -232,
+        -316
+      ],
+      "elevation_m": 43.54838709677426,
+      "eye": [
+        -155,
+        240,
+        -340
+      ],
+      "icon": "camera",
+      "width_m": 555
+    },
+    {
+      "name": "Pitch",
+      "target": [
+        -82,
+        6
+      ],
+      "elevation_m": 117.74193548387098,
+      "eye": [
+        -514,
+        1500,
+        -650
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2142
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        -82,
+        6
+      ],
+      "elevation_m": 117.74193548387098,
+      "eye": [
+        0,
+        5700,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 7125
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        45.555447,
+        -73.328706
+      ],
+      "elevation_m": 181
+    },
+    "base": {
+      "coordinates": [
+        45.558605,
+        -73.334623
+      ],
+      "elevation_m": 65
+    },
+    "nws": null
+  }
+}

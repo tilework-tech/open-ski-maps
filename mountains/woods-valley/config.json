@@ -1,0 +1,263 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "woods-valley",
+  "name": "Woods Valley",
+  "slug": "woods-valley",
+  "region": "Ice Coast",
+  "state": "New York",
+  "country": "US",
+  "website": "https://www.woodsvalleyskiarea.com/",
+  "center": [
+    43.2992,
+    -75.37969
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -75.38433,
+    43.29471,
+    -75.37403,
+    43.30311
+  ],
+  "elevation": {
+    "summit_m": 324,
+    "base_m": 174
+  },
+  "lifts": {
+    "256618990": null,
+    "256618991": {
+      "name": "Big Chair I",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "256618992": {
+      "name": "Little Chair II",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "trails": {
+    "881662081": {
+      "glade": true
+    }
+  },
+  "corridors": {
+    "11140000": "North Country National Scenic Trail"
+  },
+  "routes": {
+    "20138350": {
+      "name": "North Country National Scenic Trail · State Highway 46",
+      "kind": "hike"
+    },
+    "20138401": {
+      "name": "North Country National Scenic Trail · State Highway 46",
+      "kind": "hike"
+    },
+    "20140483": {
+      "name": "North Country National Scenic Trail · Ridge Mills Road",
+      "kind": "hike"
+    },
+    "20143496": {
+      "name": "North Country National Scenic Trail · Rome Westernville Road",
+      "kind": "hike"
+    },
+    "20145574": {
+      "name": "North Country National Scenic Trail · State Highway 46",
+      "kind": "hike"
+    },
+    "20146518": {
+      "name": "North Country National Scenic Trail · Rome-Westernville Road",
+      "kind": "hike"
+    },
+    "20146525": {
+      "name": "North Country National Scenic Trail · Rome-Westernville Road",
+      "kind": "hike"
+    },
+    "20148412": {
+      "name": "North Country National Scenic Trail · Main Street",
+      "kind": "hike"
+    },
+    "50845192": {
+      "name": "North Country National Scenic Trail · Townline Road",
+      "kind": "hike"
+    },
+    "137466134": {
+      "name": "North Country National Scenic Trail · State Highway 46",
+      "kind": "hike"
+    },
+    "137466135": {
+      "name": "North Country National Scenic Trail · State Highway 46",
+      "kind": "hike"
+    },
+    "153484633": {
+      "name": "North Country National Scenic Trail · State Highway 46",
+      "kind": "hike"
+    },
+    "153484642": {
+      "name": "North Country National Scenic Trail · State Highway 46",
+      "kind": "hike"
+    },
+    "153505041": {
+      "name": "North Country National Scenic Trail · Rome-Westernville Road",
+      "kind": "hike"
+    },
+    "153505042": {
+      "name": "North Country National Scenic Trail · Rome-Westernville Road",
+      "kind": "hike"
+    },
+    "743547497": {
+      "name": "North Country National Scenic Trail · Rome Westernville Road",
+      "kind": "hike"
+    },
+    "743547498": {
+      "name": "North Country National Scenic Trail · Rome Westernville Road",
+      "kind": "hike"
+    },
+    "948319575": {
+      "name": "North Country National Scenic Trail · State Highway 46",
+      "kind": "hike"
+    }
+  },
+  "lodges": {
+    "990877483": {
+      "name": "Base Lodge",
+      "description": "Beside the Learning Zone at the foot of the slopes. 9100 State Route 46, Westernville",
+      "services": "Rentals, lessons and food service.",
+      "url": "https://www.woodsvalleyskiarea.com/"
+    }
+  },
+  "places": {
+    "Big Chair summit": {
+      "kind": "station",
+      "coordinates": [
+        43.295258,
+        -75.375672
+      ]
+    }
+  },
+  "roads": [
+    "State Highway 46",
+    "Ridge Mills Road",
+    "Rome Westernville Road",
+    "Rome-Westernville Road",
+    "Dopp Hill Road North",
+    "Town Line Road",
+    "George Street",
+    "Townline Road"
+  ],
+  "areas": [
+    {
+      "name": "Lodge",
+      "coordinates": [
+        43.301621,
+        -75.382364
+      ]
+    },
+    {
+      "name": "Summit",
+      "coordinates": [
+        43.295258,
+        -75.375672
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Woods Valley",
+      "target": [
+        -25,
+        14
+      ],
+      "elevation_m": 233.8709677419355,
+      "eye": [
+        465,
+        890,
+        -1290
+      ],
+      "width_m": 2043,
+      "narrow": {
+        "target": [
+          -25,
+          14
+        ],
+        "elevation_m": 233.8709677419355,
+        "eye": [
+          -510,
+          1010,
+          -1390
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Learning Zone",
+      "target": [
+        -170,
+        -300
+      ],
+      "elevation_m": 190.64516129032262,
+      "eye": [
+        -490,
+        470,
+        -330
+      ],
+      "width_m": 944,
+      "icon": "camera"
+    },
+    {
+      "name": "Big Chair",
+      "target": [
+        90,
+        110
+      ],
+      "elevation_m": 277.0967741935484,
+      "eye": [
+        -800,
+        820,
+        -630
+      ],
+      "width_m": 1634,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        0,
+        0
+      ],
+      "elevation_m": 250,
+      "eye": [
+        0,
+        2050,
+        1
+      ],
+      "width_m": 2563,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        43.295258,
+        -75.375672
+      ],
+      "elevation_m": 324
+    },
+    "base": {
+      "coordinates": [
+        43.301747,
+        -75.38351
+      ],
+      "elevation_m": 174
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/BGM/76,114/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KRME/observations?limit=500",
+      "label": "NWS Binghamton and KRME"
+    }
+  }
+}

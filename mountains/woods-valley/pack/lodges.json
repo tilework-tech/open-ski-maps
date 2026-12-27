@@ -1,0 +1,15 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"lodges": [
+{"id":"lodge-way-990877483","name":"Base Lodge","point":[-217,-269],"description":"Beside the Learning Zone at the foot of the slopes. 9100 State Route 46, Westernville","services":"Rentals, lessons and food service.","url":"https://www.woodsvalleyskiarea.com/"}
+],
+"places": [
+{"id":"station-256618991","name":"Big Chair summit","kind":"station","point":[326,438]}
+],
+"buildings": [
+{"name":"Woods Valley Ski Area","path":[[-227,-326],[-237,-317],[-233,-311],[-231,-313],[-224,-306],[-217,-312],[-227,-326]]},
+{"path":[[-204,-297],[-192,-283],[-203,-274],[-209,-282],[-215,-289],[-204,-297]]},
+{"name":"Base Lodge","path":[[-209,-282],[-221,-274],[-220,-273],[-231,-264],[-226,-256],[-215,-266],[-211,-263],[-202,-272],[-209,-282]]}
+]
+}

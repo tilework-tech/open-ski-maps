@@ -1,0 +1,42 @@
+[
+  {
+    "id": "bryce-1",
+    "targetType": "lodge",
+    "targetId": "896552406",
+    "category": "tip",
+    "title": "Meet at the Copper Kettle",
+    "body": "The Copper Kettle is in Main Lodge beside the ski shop at the foot of the slopes.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T14:35:00Z"
+  },
+  {
+    "id": "bryce-2",
+    "targetType": "lodge",
+    "targetId": "896552406",
+    "category": "access",
+    "title": "Five ski lifts",
+    "body": "Three chairs and two learning carpets serve skiers. The sixth lift on this map is the tubing conveyor.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T14:35:00Z"
+  },
+  {
+    "id": "bryce-3",
+    "targetType": "lodge",
+    "targetId": "896552406",
+    "category": "tip",
+    "title": "On the Lift 3 side",
+    "body": "Speak Easy is a green run. Prost and 80 Proof are blue. Randy’s Remedy is black. Check the conditions board for closures.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T14:35:00Z"
+  },
+  {
+    "id": "bryce-4",
+    "targetType": "lodge",
+    "targetId": "896552406",
+    "category": "backcountry",
+    "title": "Summer bike trails",
+    "body": "The bike park shares the hillside with ski runs. A mapped bike trail or forest road gives no permission for winter travel.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T14:35:00Z"
+  }
+]

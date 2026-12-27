@@ -1,0 +1,13 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"96610192","name":"Big Boulder Chair","path":[[225,-30],[205,22],[186,71],[170,111],[142,182],[127,222],[117,247],[98,296],[85,327],[57,400]],"archetype":"triple","seats":3,"detachable":false,"rise_m":113,"minutes":3.4,"estimated":true,"terminal":"plain"},
+{"id":"96610194","name":"Carpet Lift","path":[[-123,-182],[-154,-113]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":6,"minutes":1.8,"estimated":true,"terminal":"plain"},
+{"id":"96610195","name":"Harmony","path":[[94,-179],[78,-118],[44,7],[26,75],[8,140],[-11,211],[-25,265],[-53,367],[-63,404]],"archetype":"quad","seats":4,"detachable":false,"rise_m":115,"minutes":4.5,"estimated":true,"terminal":"plain"},
+{"id":"96610200","name":"Tannenbaum","path":[[-9,-176],[-29,-132],[-49,-88],[-71,-40],[-92,7],[-133,98],[-149,134],[-162,163]],"archetype":"double","seats":2,"detachable":false,"rise_m":53,"minutes":2.7,"estimated":true,"terminal":"plain"},
+{"id":"1128429576","name":"Blue Heron","path":[[-27,-193],[-367,220]],"archetype":"quad","seats":4,"detachable":false,"rise_m":64,"minutes":3.9,"estimated":true,"terminal":"plain"},
+{"id":"1128429577","name":"Tubing Only Carpet · East","path":[[-235,-111],[-319,50]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":26,"minutes":4.4,"estimated":true,"terminal":"plain"},
+{"id":"1128429578","name":"Tubing Only Carpet · West","path":[[-285,-113],[-368,45]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":23,"minutes":4.3,"estimated":true,"terminal":"plain"}
+]
+}

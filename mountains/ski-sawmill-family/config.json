@@ -1,0 +1,234 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "ski-sawmill-family",
+  "name": "Ski Sawmill Family Resort",
+  "slug": "ski-sawmill-family",
+  "region": "Ice Coast",
+  "state": "Pennsylvania",
+  "country": "US",
+  "website": "https://skisawmill.com/",
+  "center": [
+    41.51745,
+    -77.29161
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -77.29284,
+    41.51339,
+    -77.28765,
+    41.51931
+  ],
+  "elevation": {
+    "summit_m": 623,
+    "base_m": 512
+  },
+  "lifts": {
+    "256718285": {
+      "name": "Paul Bunyan Double",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "256719185": {
+      "name": "Triple Chairlift",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "256719186": {
+      "name": "Lumberjack",
+      "archetype": "surface",
+      "surface": "t-bar",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "256719187": {
+      "name": "White Birch",
+      "archetype": "surface",
+      "surface": "t-bar",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "1222877294": {
+      "name": "Tall Tale tubing carpet",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "corridors": {
+    "1022044": "Mid-State Trail"
+  },
+  "routes": {
+    "747041051": {
+      "name": "Mid-State Trail",
+      "kind": "hike"
+    }
+  },
+  "lodges": {
+    "392534458": {
+      "name": "Main Lodge",
+      "description": "At the base of the double and triple chairs.",
+      "dining": "Check the ski report for lift hours.",
+      "services": "Morris, Pennsylvania",
+      "url": "https://skisawmill.com/"
+    },
+    "392534460": {
+      "name": "Mountain Inn",
+      "description": "Near the base parking area.",
+      "dining": "Confirm reservations with the resort.",
+      "services": "Morris, Pennsylvania",
+      "url": "https://skisawmill.com/"
+    },
+    "392534461": {
+      "name": "Group Mountain Lodge",
+      "description": "East of the Mountain Inn.",
+      "dining": "Check group arrangements with the resort.",
+      "services": "Morris, Pennsylvania",
+      "url": "https://skisawmill.com/"
+    }
+  },
+  "places": {
+    "Triple top": {
+      "kind": "station",
+      "coordinates": [
+        41.513893,
+        -77.290771
+      ]
+    }
+  },
+  "roads": [
+    "Oregon Hill Road"
+  ],
+  "areas": [
+    {
+      "name": "Main Lodge",
+      "coordinates": [
+        41.518702,
+        -77.29058
+      ]
+    },
+    {
+      "name": "Inn",
+      "coordinates": [
+        41.519413,
+        -77.289406
+      ]
+    },
+    {
+      "name": "Group Lodge",
+      "coordinates": [
+        41.519881,
+        -77.288459
+      ]
+    },
+    {
+      "name": "Summit",
+      "coordinates": [
+        41.513893,
+        -77.290771
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Overview",
+      "target": [
+        45,
+        -75
+      ],
+      "elevation_m": 568.7096774193549,
+      "eye": [
+        -471,
+        300,
+        -480
+      ],
+      "width_m": 920,
+      "narrow": {
+        "target": [
+          119,
+          -21
+        ],
+        "elevation_m": 568.7096774193549,
+        "eye": [
+          223,
+          744,
+          -928
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Base",
+      "target": [
+        102,
+        -120
+      ],
+      "elevation_m": 511.93548387096774,
+      "eye": [
+        -130,
+        295,
+        -420
+      ],
+      "width_m": 662,
+      "icon": "camera"
+    },
+    {
+      "name": "Summit",
+      "target": [
+        77,
+        390
+      ],
+      "elevation_m": 620.9677419354839,
+      "eye": [
+        105,
+        220,
+        295
+      ],
+      "width_m": 478,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        0,
+        80
+      ],
+      "elevation_m": 568.7096774193549,
+      "eye": [
+        0,
+        1340,
+        1
+      ],
+      "width_m": 1675,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        41.513893,
+        -77.290771
+      ],
+      "elevation_m": 623
+    },
+    "base": {
+      "coordinates": [
+        41.518611,
+        -77.289897
+      ],
+      "elevation_m": 514
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/CTP/84,92/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KIPT/observations?limit=500",
+      "label": "NWS State College and KIPT"
+    }
+  }
+}

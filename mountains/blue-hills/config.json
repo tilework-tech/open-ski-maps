@@ -1,0 +1,383 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "blue-hills",
+  "name": "Blue Hills Ski Area",
+  "slug": "blue-hills",
+  "region": "Ice Coast",
+  "state": "Massachusetts",
+  "country": "US",
+  "website": "https://www.bluehillsboston.com/",
+  "center": [
+    42.21528,
+    -71.11917
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -71.11954,
+    42.21225,
+    -71.11478,
+    42.21813
+  ],
+  "elevation": {
+    "summit_m": 176,
+    "base_m": 81
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "lifts": {
+    "255805182": {
+      "name": "Summit Double",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "903463065": {
+      "name": "Treeline carpet",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "903463066": {
+      "name": "Tea Party carpet",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "903463067": {
+      "name": "Fenway carpet",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "1356167591": null
+  },
+  "corridors": {
+    "389001": "Skyline Trail",
+    "11504323": "Red Dot Loop"
+  },
+  "routes": {
+    "8878667": {
+      "name": "Skyline Trail · Eliot Circle",
+      "kind": "hike"
+    },
+    "48093901": {
+      "name": "Skyline Trail",
+      "kind": "hike"
+    },
+    "70597326": {
+      "name": "Skyline Trail · Headquarters Path",
+      "kind": "hike"
+    },
+    "71321569": {
+      "name": "Skyline Trail · Eliot Circle",
+      "kind": "hike"
+    },
+    "71321570": {
+      "name": "Skyline Trail · Eliot Circle",
+      "kind": "hike"
+    },
+    "71370835": {
+      "name": "Skyline Trail",
+      "kind": "hike"
+    },
+    "76860943": {
+      "name": "Skyline Trail",
+      "kind": "hike"
+    },
+    "81232703": {
+      "name": "Skyline Trail",
+      "kind": "hike"
+    },
+    "81232724": {
+      "name": "Skyline Trail · North Skyline Trail",
+      "kind": "hike"
+    },
+    "222626302": {
+      "name": "Skyline Trail · Wildcat Notch Trail",
+      "kind": "hike"
+    },
+    "222626303": {
+      "name": "Skyline Trail · South Skyline Trail",
+      "kind": "hike"
+    },
+    "222626511": {
+      "name": "Skyline Trail · Skyline Trail South",
+      "kind": "hike"
+    },
+    "222626512": {
+      "name": "Skyline Trail · Skyline Trail South",
+      "kind": "hike"
+    },
+    "222626513": {
+      "name": "Skyline Trail · Skyline Trail South",
+      "kind": "hike"
+    },
+    "242732266": {
+      "name": "Skyline Trail",
+      "kind": "hike"
+    },
+    "277172582": {
+      "name": "Skyline Trail · Wildcat Notch Trail",
+      "kind": "hike"
+    },
+    "277173751": {
+      "name": "Skyline Trail · Skyline Trail South",
+      "kind": "hike"
+    },
+    "308641740": {
+      "name": "Skyline Trail · North Skyline Trail",
+      "kind": "hike"
+    },
+    "364211548": {
+      "name": "Red Dot Loop · Bouncing Brook Path",
+      "kind": "hike"
+    },
+    "364443104": {
+      "name": "Skyline Trail · North Skyline Trail",
+      "kind": "hike"
+    },
+    "364443105": {
+      "name": "Skyline Trail · North Skyline Trail",
+      "kind": "hike"
+    },
+    "383193799": {
+      "name": "Skyline Trail",
+      "kind": "hike"
+    },
+    "383193800": {
+      "name": "Skyline Trail",
+      "kind": "hike"
+    },
+    "383193811": {
+      "name": "Red Dot Loop",
+      "kind": "hike"
+    },
+    "401820773": {
+      "name": "Skyline Trail",
+      "kind": "hike"
+    },
+    "504766011": {
+      "name": "Skyline Trail · Wildcat Notch Trail",
+      "kind": "hike"
+    },
+    "551964260": {
+      "name": "Skyline Trail",
+      "kind": "hike"
+    },
+    "600082190": {
+      "name": "Skyline Trail · Breakneck Ledge Path",
+      "kind": "hike"
+    },
+    "678740669": {
+      "name": "Skyline Trail",
+      "kind": "hike"
+    },
+    "837125730": {
+      "name": "Red Dot Loop",
+      "kind": "hike"
+    },
+    "1317401278": {
+      "name": "Skyline Trail",
+      "kind": "hike"
+    },
+    "1360761322": {
+      "name": "Skyline Trail",
+      "kind": "hike"
+    },
+    "1360761323": {
+      "name": "Skyline Trail",
+      "kind": "hike"
+    },
+    "1533099341": {
+      "name": "Skyline Trail",
+      "kind": "hike"
+    }
+  },
+  "lodges": {
+    "76859916": {
+      "name": "Base Lodge",
+      "description": "Beside the Summit Double in Canton, Massachusetts. 4001 Washington Street, Canton, MA",
+      "services": "Cafeteria and restrooms. Rentals are in the Red Barn.",
+      "url": "https://www.bluehillsboston.com/"
+    },
+    "76859917": {
+      "name": "Red Barn",
+      "description": "On the beginner side of the base area. Washington Street, Canton, MA",
+      "services": "Rentals, shop and lessons.",
+      "url": "https://www.bluehillsboston.com/"
+    }
+  },
+  "places": {
+    "Summit Double unloading": {
+      "kind": "station",
+      "coordinates": [
+        42.21284,
+        -71.11567
+      ]
+    }
+  },
+  "roads": [
+    "Yankee Division Highway",
+    "Hyde Park Avenue",
+    "West Milton Street",
+    "Blue Hills Parkway",
+    "Washington Street",
+    "Milton Street",
+    "Veterans of Foreign Wars Parkway",
+    "Neponset Valley Parkway",
+    "Neponset Street",
+    "Amvets Highway",
+    "Turnpike Street",
+    "Bridge Street",
+    "Common Street",
+    "High Street",
+    "Providence Highway",
+    "Brook Road",
+    "Reedsdale Road",
+    "Brush Hill Road",
+    "Randolph Avenue",
+    "Canton Avenue",
+    "Green Street",
+    "Blue Hill Avenue",
+    "Adams Street",
+    "Boston Providence Turnpike",
+    "North Main Street",
+    "Warren Street",
+    "Sergeant William G. Walsh Memorial Expressway",
+    "Mazzeo Drive",
+    "Pendergast Circle",
+    "Veterans of Foreign Wars Parkway Rotary",
+    "Hemenway Drive",
+    "Sawmill Lane",
+    "Blue Hill Drive",
+    "Boston-Providence Turnpike",
+    "Cummins Highway",
+    "Southeast Expressway HOV Lane",
+    "Central Avenue"
+  ],
+  "areas": [
+    {
+      "name": "Base Lodge",
+      "coordinates": [
+        42.215379,
+        -71.119291
+      ]
+    },
+    {
+      "name": "Red Barn",
+      "coordinates": [
+        42.215766,
+        -71.118976
+      ]
+    },
+    {
+      "name": "Summit",
+      "coordinates": [
+        42.21284,
+        -71.11567
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Blue Hills",
+      "target": [
+        148,
+        2
+      ],
+      "elevation_m": 120.32258064516134,
+      "eye": [
+        -685,
+        538,
+        -234
+      ],
+      "width_m": 1127,
+      "narrow": {
+        "target": [
+          136,
+          4
+        ],
+        "elevation_m": 118.38709677419354,
+        "eye": [
+          -1200,
+          770,
+          -514
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Base",
+      "target": [
+        15,
+        -38
+      ],
+      "elevation_m": 90,
+      "eye": [
+        -300,
+        230,
+        -110
+      ],
+      "width_m": 492,
+      "icon": "camera"
+    },
+    {
+      "name": "Headwall",
+      "target": [
+        224,
+        172
+      ],
+      "elevation_m": 143.5483870967742,
+      "eye": [
+        -343,
+        268,
+        -109
+      ],
+      "width_m": 561,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        154,
+        7
+      ],
+      "elevation_m": 116.45161290322585,
+      "eye": [
+        0,
+        1230,
+        -1
+      ],
+      "width_m": 1538,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        42.21284,
+        -71.11567
+      ],
+      "elevation_m": 176
+    },
+    "base": {
+      "coordinates": [
+        42.214722,
+        -71.119037
+      ],
+      "elevation_m": 81
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/BOX/71,94/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KOWD/observations?limit=500",
+      "label": "NWS Boston and KOWD"
+    }
+  }
+}

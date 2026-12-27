@@ -1,0 +1,10 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"207531513","name":"Heavenly","path":[[-52,-290],[-48,-250],[-43,-210],[-34,-124],[-28,-76],[-24,-41],[-19,3],[-5,131],[6,226],[14,298],[18,335],[21,362],[23,379]],"archetype":"quad","seats":4,"detachable":false,"rise_m":137,"minutes":5,"estimated":true,"terminal":"plain"},
+{"id":"207531517","name":"Magic Carpet","path":[[178,-122],[131,-84]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":8,"minutes":1.5,"estimated":true,"terminal":"plain"},
+{"id":"207531529","name":"Hades","path":[[268,-33],[254,22],[243,68],[216,178],[209,207],[195,264],[178,336],[166,385]],"archetype":"quad","seats":4,"detachable":false,"rise_m":150,"minutes":3.3,"estimated":true,"terminal":"plain"},
+{"id":"257965619","name":"Revelation","path":[[-96,-294],[-164,-282],[-226,-272],[-243,-269],[-327,-255],[-388,-243],[-426,-236]],"archetype":"quad","seats":4,"detachable":false,"rise_m":78,"minutes":2.5,"estimated":true,"terminal":"plain"}
+]
+}

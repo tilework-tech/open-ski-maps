@@ -1,0 +1,241 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "mount-southington",
+  "slug": "mount-southington",
+  "name": "Mount Southington Ski Area",
+  "region": "Ice Coast",
+  "state": "Connecticut",
+  "country": "US",
+  "website": "https://mountsouthington.com/",
+  "center": [
+    41.58137,
+    -72.92914
+  ],
+  "bounds": [
+    -73.00108934765925,
+    41.52734758069599,
+    -72.85719065234076,
+    41.63539241930401
+  ],
+  "timezone": "America/New_York",
+  "projection": {
+    "origin": [
+      41.58137,
+      -72.92914
+    ],
+    "metersPerDegree": [
+      111065,
+      83392
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 172,
+    "base_m": 61
+  },
+  "stats": {
+    "lifts": 6,
+    "trails": 14,
+    "vertical_m": 111,
+    "trailLength_km": 4.2,
+    "easy": 6,
+    "intermediate": 7,
+    "advanced": 2,
+    "expert": 0,
+    "glades": 0,
+    "areas": 1,
+    "lit": 14,
+    "longestRun_m": 728
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Red Barn",
+      "point": [
+        354,
+        -80
+      ]
+    },
+    {
+      "name": "Stardust top",
+      "point": [
+        -320,
+        45
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Overview",
+      "target": [
+        57,
+        -20
+      ],
+      "elevation_m": 99.0322580645161,
+      "eye": [
+        830,
+        538,
+        613
+      ],
+      "width_m": 1455,
+      "narrow": {
+        "target": [
+          48,
+          -26
+        ],
+        "elevation_m": 104.83870967741939,
+        "eye": [
+          1080,
+          714,
+          -42
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Base",
+      "target": [
+        260,
+        -64
+      ],
+      "elevation_m": 82.25806451612902,
+      "eye": [
+        480,
+        320,
+        80
+      ],
+      "width_m": 728,
+      "icon": "camera"
+    },
+    {
+      "name": "Summit",
+      "target": [
+        -205,
+        -42
+      ],
+      "elevation_m": 148.06451612903226,
+      "eye": [
+        430,
+        270,
+        35
+      ],
+      "width_m": 636,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        0,
+        -20
+      ],
+      "elevation_m": 111.9354838709678,
+      "eye": [
+        0,
+        1180,
+        1
+      ],
+      "width_m": 1475,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        41.580965,
+        -72.932977
+      ],
+      "elevation_m": 167
+    },
+    "base": {
+      "coordinates": [
+        41.582622,
+        -72.925507
+      ],
+      "elevation_m": 62
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/BOX/14,55/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KMMK/observations?limit=500",
+      "label": "NWS Boston and KMMK"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo · NWS Boston and KMMK",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T13:56:45.881Z",
+    "by": "convert/convert.mjs",
+    "osm": "2026-12-27T13:47:50Z",
+    "elevation": [
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/CT_Statewide_C16/TIFF/USGS_1M_18_x66y460_CT_Statewide_C16.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/CT_Statewide_C16/TIFF/USGS_1M_18_x67y460_CT_Statewide_C16.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/CT_Statewide_C16/TIFF/USGS_1M_18_x67y462_CT_Statewide_C16.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/CT_Statewide_C16/TIFF/USGS_1M_18_x67y461_CT_Statewide_C16.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/CT_Statewide_C16/TIFF/USGS_1M_18_x66y461_CT_Statewide_C16.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/CT_Statewide_C16/TIFF/USGS_1M_18_x66y462_CT_Statewide_C16.tif"
+    ],
+    "warnings": [
+      "Operations and waits are illustrative. Check posted access and closures. Terrain alerts lack field verification."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

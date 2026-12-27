@@ -1,0 +1,33 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"name":"Sarah Burke Memorial Highway","path":[[-5702,-576],[-5647,-482]]},
+{"name":"Sarah Burke Memorial Highway","path":[[-5728,-618],[-5718,-602]]},
+{"name":"Horseshoe Boulevard","path":[[-15,-471],[-56,-540],[-64,-552]]},
+{"name":"Horseshoe Boulevard","path":[[202,-162],[162,-197],[154,-204],[140,-216],[124,-231],[120,-234],[102,-250],[91,-263],[79,-278],[78,-279],[53,-325],[50,-332],[44,-346],[20,-399],[-15,-471]]},
+{"name":"Birch Grove Drive","path":[[-15,-471],[-8,-476],[0,-481],[24,-497],[33,-504],[92,-540],[186,-605],[242,-634],[270,-636],[347,-626],[371,-621],[390,-609],[403,-593],[413,-576],[447,-503],[458,-491]]},
+{"name":"Horseshoe Valley Road West","path":[[-4997,2414],[-4835,2319],[-4829,2315],[-4698,2234]]},
+{"name":"Horseshoe Valley Road West","path":[[-4170,1906],[-4157,1898],[-4148,1891],[-4124,1876],[-3808,1672]]},
+{"name":"Horseshoe Valley Road West","path":[[-5982,3126],[-5939,3089],[-5785,2923],[-5754,2894],[-5731,2875],[-5601,2791],[-5468,2709],[-5456,2702]]},
+{"name":"Horseshoe Valley Road West","path":[[307,-771],[339,-789],[366,-803],[1244,-1316],[1261,-1327],[1732,-1612],[2112,-1840],[2147,-1863]]},
+{"name":"Horseshoe Valley Road West","path":[[-1681,406],[-1382,230],[-1304,185],[-535,-281],[-180,-487]]},
+{"name":"Horseshoe Valley Road West","path":[[-3808,1672],[-3580,1530],[-3179,1234],[-2856,1075],[-2699,976],[-2339,749],[-2310,735],[-2147,673],[-2107,656],[-2042,618],[-1681,406]]},
+{"name":"Horseshoe Valley Road West","path":[[-4646,2201],[-4423,2063],[-4323,2001],[-4266,1965],[-4219,1936],[-4180,1912],[-4170,1906]]},
+{"name":"Horseshoe Valley Road West","path":[[-6000,3137],[-5982,3126]]},
+{"name":"Horseshoe Valley Road West","path":[[2147,-1863],[2976,-2368],[3220,-2498],[3615,-2741],[3833,-2873],[3862,-2891],[4514,-3280]]},
+{"name":"Horseshoe Valley Road West","path":[[-4698,2234],[-4646,2201]]},
+{"name":"Horseshoe Valley Road West","path":[[-5142,2505],[-4997,2414]]},
+{"name":"Horseshoe Valley Road West","path":[[-5155,2512],[-5147,2507],[-5142,2505]]},
+{"name":"Horseshoe Valley Road West","path":[[-5272,2587],[-5155,2512]]},
+{"name":"Horseshoe Valley Road West","path":[[-5456,2702],[-5344,2631]]},
+{"name":"Sarah Burke Memorial Highway","path":[[-5718,-602],[-5702,-576]]},
+{"name":"Sarah Burke Memorial Highway","path":[[-5647,-482],[-5639,-470]]},
+{"name":"Sarah Burke Memorial Highway","path":[[-5745,-646],[-5728,-618]]},
+{"name":"Sarah Burke Memorial Highway","path":[[-5817,-753],[-5895,-874]]},
+{"name":"Sarah Burke Memorial Highway","path":[[-5808,-738],[-5817,-753]]},
+{"name":"Sarah Burke Memorial Highway","path":[[-5745,-646],[-5808,-738]]},
+{"name":"Sarah Burke Memorial Highway","path":[[-5895,-874],[-5914,-904],[-6000,-1040]]},
+{"name":"Horseshoe Valley Road West","path":[[-180,-487],[-64,-552],[151,-682],[252,-739],[307,-771]]}
+]
+}
