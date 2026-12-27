@@ -148,12 +148,17 @@ async function idle(gl, signal) {
     await new Promise((r) => setTimeout(r, 10));
     signal.throwIfAborted();
   };
-  const fence = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
+  let fence = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
+  // A context that is lost forgets the fence, and must not be asked about it
+  // once it is back.
+  gl.canvas.addEventListener("webglcontextlost", () => (fence = null), {
+    once: true,
+    signal,
+  });
   gl.flush();
-  // A context that was lost forgets the fence, and then there is no status.
-  while (gl.getSyncParameter(fence, gl.SYNC_STATUS) === gl.UNSIGNALED)
+  while (fence && gl.getSyncParameter(fence, gl.SYNC_STATUS) === gl.UNSIGNALED)
     await pause();
-  gl.deleteSync(fence);
+  if (fence) gl.deleteSync(fence);
   while (gl.isContextLost()) await pause();
 }
 

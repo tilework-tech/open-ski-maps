@@ -433,20 +433,29 @@ test("a graphics context that is lost during loading only delays the map", async
       const canvas = window.lost.canvas,
         lose = window.lost.getExtension("WEBGL_lose_context");
       // Lose it once the map waits for the GPU, or while files still load.
-      const { fenceSync } = WebGL2RenderingContext.prototype;
-      if (!pause)
+      const { fenceSync } = WebGL2RenderingContext.prototype,
+        later = window.setTimeout;
+      if (!pause) {
+        const back = new Promise((r) =>
+          canvas.addEventListener("webglcontextrestored", r),
+        );
         await new Promise((r) => {
           WebGL2RenderingContext.prototype.fenceSync = function (...args) {
             r();
+            // Let the map look again only when the context is back already.
+            window.setTimeout = (f, ...rest) =>
+              later(() => back.then(() => f()), ...rest);
             return fenceSync.apply(this, args);
           };
         });
+      }
       WebGL2RenderingContext.prototype.fenceSync = fenceSync;
       canvas.addEventListener("webglcontextlost", () =>
-        setTimeout(() => lose.restoreContext(), pause),
+        later(() => lose.restoreContext(), pause),
       );
       lose.loseContext();
       await opening;
+      window.setTimeout = later;
     }, pause);
     await ui.frames(6);
     assert.ok((await ui.memory()).textureBytes > 20e6);
