@@ -8,7 +8,6 @@ export interface SkiMap {
     time?: string;
     weather?: string;
     previous?: boolean;
-    paused?: boolean;
     layers?: Record<string, boolean>;
   }): void;
   /** Shows live lift and trail status. Null or old status brings the sample back. */

@@ -852,9 +852,6 @@ output {
 #warnings b:last-child {
   background: #ff3ca9;
 }
-#play {
-  order: 3;
-}
 #looks {
   gap: 9px;
 }
@@ -2251,7 +2248,7 @@ a[role="button"] {
   border: 1px solid #ffffff6b;
   text-shadow: 0 1px 2px #0005;
 }
-@container ski (max-width: 1000px) {
+@container ski (max-width: 1180px) {
   #key:not([hidden]) {
     left: auto;
     right: var(--pad);
@@ -2376,5 +2373,247 @@ a[role="button"] {
   }
   .switcher a {
     font-size: 10px;
+  }
+}
+
+/* The amber dashes need the dark casing that they have on the map. */
+#offmap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+#offmap i {
+  width: 24px;
+  height: 9px;
+  border-radius: 5px;
+  background:
+    repeating-linear-gradient(90deg, var(--ink) 0 5px, transparent 5px 8px)
+      center / 21px 3px no-repeat,
+    #322539;
+}
+#results:not(:has(button)) {
+  padding: 10px 12px;
+}
+/* The field shows the focus. A second ring around its label adds nothing. */
+#editor label:has(:focus-visible) {
+  outline: none;
+}
+#editor :is(input, textarea, select, button):focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+#editor form > div button {
+  min-height: 44px;
+  padding-inline: 14px;
+}
+@media (pointer: coarse) {
+  /* No keyboard to press them on. */
+  kbd {
+    display: none;
+  }
+}
+@container ski (max-width: 880px) {
+  #notes {
+    max-height: calc(100cqh - 2 * var(--pad) - 128px);
+  }
+  .ski-root.dropping #warnings {
+    visibility: hidden;
+  }
+}
+/* Tablets stack the area buttons over the readout, so leave room for both. */
+@container ski (min-width: 701px) and (max-width: 880px) and (min-height: 611px) {
+  #areas {
+    bottom: 134px;
+  }
+}
+/* Phones: every control is at least 44px, and fields have 16px text, because
+   iOS zooms the page into smaller ones. */
+@container ski (max-width: 700px) and (orientation: portrait) {
+  nav button,
+  #tools button,
+  #tools div button,
+  #tools #north {
+    width: 44px;
+    height: 44px;
+  }
+  #tools {
+    gap: 6px;
+    justify-items: center;
+  }
+  /* The letter overlaps the button above, and must not take its taps. */
+  #tools #north {
+    left: 0;
+    margin-top: 10px;
+  }
+  #north b {
+    pointer-events: none;
+  }
+  .switcher {
+    flex-direction: row;
+    align-items: center;
+    padding: 0 6px 0 0;
+    border-radius: 12px;
+  }
+  .switcher a {
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    font-size: 18px;
+  }
+  .switcher a span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .switcher select {
+    height: 44px;
+    max-width: calc(100cqw - 2 * var(--pad) - 210px);
+    padding: 0;
+    background: transparent;
+    font-size: 16px;
+    letter-spacing: -0.4px;
+    text-overflow: ellipsis;
+  }
+  .switcher option {
+    background: #27243c;
+  }
+  #days {
+    top: 56px;
+  }
+  #backcountry {
+    top: 52px;
+    width: auto;
+    height: 44px;
+  }
+  #options,
+  #search,
+  #cameras,
+  #conditions,
+  #key:not([hidden]) {
+    top: 118px;
+  }
+  #options,
+  #cameras {
+    max-height: calc(100cqh - 132px);
+  }
+  #conditions {
+    width: min(232px, calc(100cqw - 134px));
+  }
+  .skyname {
+    font-size: 14px;
+  }
+  .stamp,
+  .band,
+  .skyname em,
+  .wxnote,
+  .availability {
+    font-size: 10px;
+  }
+  .band strong {
+    font-size: 11px;
+  }
+  #warnings div {
+    font-size: 10px;
+  }
+  #climate small {
+    font-size: 10px;
+  }
+  #climate #looks button {
+    height: 44px;
+    font-size: clamp(8px, 2.6cqw, 12px);
+  }
+  #weatherChoices {
+    padding: 2px;
+  }
+  #weatherChoices button {
+    height: 44px;
+  }
+  /* The map buttons reach down beside these rows on a short screen. */
+  #areas {
+    bottom: 184px;
+    max-width: calc(100% - 56px);
+    padding: 0;
+  }
+  #areas button {
+    height: 44px;
+  }
+  output {
+    bottom: 142px;
+  }
+  .about {
+    bottom: 136px;
+  }
+  #info {
+    width: 44px;
+    height: 44px;
+  }
+  #notes {
+    bottom: calc(var(--pad) + 146px);
+    max-height: calc(100cqh - 2 * var(--pad) - 146px);
+  }
+  #notes button,
+  #placeNote,
+  .choices button,
+  #feature .actions button,
+  #feature .beta button,
+  #lodge .beta button {
+    min-height: 44px;
+  }
+  #search input {
+    height: 44px;
+    font-size: 16px;
+  }
+  #dropHint button {
+    margin: -11px -16px -11px -8px;
+    padding: 0 16px;
+    height: 44px;
+  }
+  #feature.locked {
+    left: var(--pad) !important;
+    bottom: calc(var(--pad) + 148px);
+    width: calc(100cqw - 2 * var(--pad) - 54px);
+    min-width: 0;
+    max-height: 42cqh;
+  }
+  #feature.locked > button:first-child {
+    width: 44px;
+    height: 44px;
+    margin: -11px -14px 0 4px;
+    background: none;
+  }
+  #lodge .dismiss {
+    width: 44px;
+    height: 44px;
+  }
+  .ski-root:has(#feature.locked:not(:empty)) #tools {
+    top: 118px;
+    transform: none;
+  }
+}
+/* A short phone screen, such as one with the browser's bars showing, has no
+   room for every map button. Layers also offers to drop a note. */
+@container ski (max-width: 700px) and (max-height: 700px) and (orientation: portrait) {
+  #key:not([hidden]) {
+    gap: 0;
+    padding: 5px 8px;
+  }
+  #drop {
+    display: none;
+  }
+  #tools,
+  .ski-root:has(#feature.locked:not(:empty)) #tools {
+    top: auto;
+    bottom: calc(var(--pad) + 134px);
+    transform: none;
+  }
+  .about {
+    right: 52px;
+  }
+}
+@container ski (max-width: 345px) {
+  .ski-root {
+    --pad: 8px;
   }
 }

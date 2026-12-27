@@ -102,7 +102,7 @@ export function mountSkiMap(container, source, options = {}) {
     select: (id) => map?.select(id) ?? false,
     /** Fly to a camera view by index or name. */
     camera: (view) => map?.camera(view) ?? false,
-    /** Change { time, weather, previous, paused, layers: { name: boolean } }. */
+    /** Change { time, weather, previous, layers: { name: boolean } }. */
     set: (change) => map?.set(change),
     /**
      * Show live lift and trail status, in the form of operations.sample.json with
@@ -138,7 +138,6 @@ async function draw(pack, ui, options, cleanups) {
     previous: false,
     time: "Live",
     weatherChoice: "Live",
-    paused: false,
     weather: data.today,
     sky,
     view: 0,
@@ -189,7 +188,9 @@ async function draw(pack, ui, options, cleanups) {
         (g) =>
           `<span><b style="color:${g.ink}">${g.symbol}</b> ${g.label}</span>`,
       )
-      .join("") + '<span id="fade" hidden>Faded = Closed</span>';
+      .join("") +
+    '<span id="fade">Faded = Closed</span>' +
+    `<span id="offmap"><i style="--ink:${routeStyles.backcountry.color}"></i>Backcountry</span>`;
   const row = (key, name) =>
     `<label>${name}<input data-layer="${key}" type="checkbox" role="switch"></label>`;
   // Layers with nothing to show would only raise false hopes.
@@ -457,10 +458,15 @@ async function draw(pack, ui, options, cleanups) {
       close(id);
       if (id === "find" && !$("#search").hidden) details.find();
     };
+  close();
   document.addEventListener(
     "keydown",
     (e) => {
       if (e.key === "Escape" && !$("#editor").open && ui.listening()) {
+        // Hiding the focused control would drop the keyboard's place.
+        const { activeElement } = ui.root.getRootNode();
+        for (const [id, panel] of Object.entries(menus))
+          if ($("#" + panel).contains(activeElement)) $("#" + id).focus();
         close();
         details.clear();
       }
@@ -492,7 +498,7 @@ async function draw(pack, ui, options, cleanups) {
 
   // Conditions
   const days = [...$("#days").children],
-    lit = pack.trails.filter((t) => t.lit).length;
+    lights = pack.trails.filter((t) => t.lit);
   $("#days").hidden = !data.previous && !ops.hasPrevious;
   days.forEach(
     (button, i) =>
@@ -518,8 +524,12 @@ async function draw(pack, ui, options, cleanups) {
   }
   function nightSkiing() {
     if (state.style !== 3) return "";
-    if (lit)
-      return "Night skiing: " + lit + (lit > 1 ? " lit trails" : " lit trail");
+    if (lights.length) {
+      const open = lights.filter((t) => !ops.closed(t, state.previous)).length;
+      return open
+        ? "Night skiing: " + open + (open > 1 ? " lit trails" : " lit trail")
+        : "Night skiing · lit trails closed";
+    }
     return mountain.nightSkiing.available
       ? "Night skiing · lit trails are not mapped"
       : "";
@@ -633,17 +643,6 @@ async function draw(pack, ui, options, cleanups) {
   chips.forEach((b, i) =>
     paint(b.querySelector("canvas"), palette[i], true, { time: times[i] }),
   );
-  function playback() {
-    const button = $("#play");
-    button.title = state.paused ? "Play lifts" : "Pause lifts";
-    button.setAttribute("aria-label", button.title);
-    button.innerHTML = icon(state.paused ? "play" : "pause");
-    engine?.updateLifts();
-  }
-  $("#play").onclick = () => {
-    state.paused = !state.paused;
-    playback();
-  };
 
   // Layers a view turned on go back to how the visitor had them.
   const borrowed = new Set();
@@ -681,12 +680,14 @@ async function draw(pack, ui, options, cleanups) {
   function update(refresh = false) {
     const { layers } = state;
     remeasure();
-    $("#key").hidden = !layers.trails;
-    $("#fade").hidden = !layers.closed;
+    const offmap = layers.backcountry && !backcountry.hidden;
+    $("#key").hidden = !layers.trails && !offmap;
+    for (const el of $("#key").children) el.hidden = !layers.trails;
+    if (!layers.closed) $("#fade").hidden = true;
+    $("#offmap").hidden = !offmap;
     if (!refresh) details.clear();
     const sample = $("#conditions .sample");
     if (sample) sample.hidden = !layers.lifts;
-    $("#play").hidden = !gl || !layers.lifts;
     $("#cursor").style.display = "none";
     chips.forEach((b, i) =>
       b.setAttribute("aria-pressed", String(times[i] === state.time)),
@@ -779,7 +780,6 @@ async function draw(pack, ui, options, cleanups) {
     () => cancelAnimationFrame(animation),
   );
   borrow(cameras[0]);
-  playback();
   conditions();
   read(...(cameras[0].readout ?? cameras[0].target));
   await engine.start?.();
@@ -841,14 +841,12 @@ async function draw(pack, ui, options, cleanups) {
       }
       return now;
     },
-    set({ time, weather: choice, previous, paused, layers }) {
+    set({ time, weather: choice, previous, layers }) {
       if (times.includes(time)) state.time = time;
       if (weathers.includes(choice)) state.weatherChoice = choice;
       if (previous !== undefined) state.previous = previous;
       for (const [key, on] of Object.entries(layers ?? {}))
         if (key in state.layers) state.layers[key] = on;
-      if (paused !== undefined) state.paused = paused;
-      playback();
       conditions();
     },
   };

@@ -12,10 +12,9 @@ const columns: Record<SortKey, string> = {
   lifts: 'Lifts',
   glades: 'Glades / Backcountry',
   night: 'Night skiing',
-  miles: 'From Killington',
 }
 export function directory(root: HTMLElement, choose: (m: Mountain) => void, clear: () => void) {
-  const filters: Filters = { sort: 'miles' }
+  const filters: Filters = { sort: 'name' }
   const search = root.querySelector('input')!,
     select = root.querySelector('select')!,
     body = root.querySelector('tbody')!
@@ -26,7 +25,7 @@ export function directory(root: HTMLElement, choose: (m: Mountain) => void, clea
     th.innerHTML = `<button aria-label="${columns[key]}">${columns[key]} <span></span></button>`
     th.firstElementChild!.addEventListener('click', () => {
       filters.descending =
-        filters.sort === key ? !filters.descending : !['name', 'state', 'status', 'miles'].includes(key)
+        filters.sort === key ? !filters.descending : !['name', 'state', 'status'].includes(key)
       filters.sort = key
       render()
     })
@@ -54,7 +53,6 @@ export function directory(root: HTMLElement, choose: (m: Mountain) => void, clea
           m.lifts,
           m.glades ? 'Yes' : '—',
           m.night ? 'Yes' : '—',
-          Math.round(m.miles) + ' mi',
         ])
           row.insertCell().textContent = String(value)
         row.cells[2].innerHTML = badge(m)

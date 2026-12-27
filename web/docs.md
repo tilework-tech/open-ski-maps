@@ -18,13 +18,14 @@ mountains/<slug>/pack        |               v
 ```
 
 - **Live means a pack exists.** [tools/packs.mjs](../tools/packs.mjs) is a Vite plugin that provides `virtual:packs`, a map from each slug with a pack to a function that opens it. [registry.ts](src/registry.ts) joins it to the [catalog](../mountains/index.json) and marks those mountains live, whatever status the catalog holds. The one exception is a partial build, described below.
-- The catalog also supplies names, table facts, aliases and centers, in longitude, latitude order. The [builder and importer](../pipeline/lib/catalog.mjs) refresh its counts. Distances are great-circle miles from the Killington entry.
+- The catalog also supplies names, table facts, aliases and centers, in longitude, latitude order. The [builder and importer](../pipeline/lib/catalog.mjs) refresh its counts.
 - [import-pack.mjs](../tools/import-pack.mjs) adds a pack that was built elsewhere. It validates the pack, gives it the catalog slug and refuses to replace an existing one unless told to.
 - [CloudFront](../infra/site.cfn.yaml) serves the app shell for `/explore` and `/m/<slug>`. The router handles unknown slugs.
 
 ### Core Implementation
 
 - **Explorer:** [atlas.ts](src/atlas.ts) projects mountain centers onto a Web Mercator relief image. Each camera frame [merges nearby pins](src/explorer.ts) by screen distance, so zooming separates clusters. The merge runs on every frame, so it must stay fast as the catalog grows. Choosing a region fits the map to its mountains, or filters the [table](src/directory.ts) when that is showing. The fitted map is at least about 50 miles wide, so a region with one mountain still shows its surroundings. It shifts when a pin, or the cluster that holds it, would lie under the zoom buttons or past the edge. Pins and table rows share one selection handler.
+- **No mountain comes first.** The table and the map's switcher list mountains by name until the visitor picks another order.
 - **Table search** matches the mountain name, the region code and the full state or province name, with or without accents.
 - **Regions:** `regions` in [registry.ts](src/registry.ts) lists the filters.
 - **Regional map image:** [bake-atlas.mjs](../tools/bake-atlas.mjs) draws the relief, the outlines and `frame.json`, which tells [atlas.ts](src/atlas.ts) which map tiles the image covers. The inputs are [public terrain tiles and Natural Earth shapes](../mountains/DATA.md#explorer), with the shapes pinned to one commit, so the map can be redrawn at any time. The land fades to the sea color at the edges, so the image has no visible border. The image is much larger than the area of the mountains. A phone that fits them from side to side also shows the land far north and south of them, and a wide screen shows land to the east and west.
@@ -53,7 +54,7 @@ mountains/<slug>/pack        |               v
 - **Partial builds are only for these sandboxed previews.** One bundle cannot hold every map. `ONLY=stowe,burke` builds the listed packs, and an unknown slug stops the build. `VITE_PREVIEWS` is a JSON object from slug to web address for maps that another preview holds. Those maps count as live, but open a dialog with a link and stay out of the switcher. The production build sets neither, holds every map and has no size limit.
 - **An artifact needs its store filled.** The build writes the grid parts as JSON files to the `TERRAIN_STORE` folder. They must be loaded into the `terrain` collection, with each file name (without `.json`) as the key. Keys include the slug, grid and content hash, so parts used by earlier versions must stay. [stored-pack.js](../tools/stored-pack.js) checks the order and count, and a missing part stops the map from loading.
 - **Aliases keep old addresses working.** The router replaces an alias such as `/m/burke-mountain` with the canonical address before it opens anything.
-- **Failures leave a way back.** If the engine or pack cannot load, the router aborts the mount and shows its own message with the All Mountains button.
+- **Failures leave a way back.** If the engine or pack cannot load, the router aborts the mount and shows its own message with the All Mountains button and a button to try again.
 - **Weather is a saved snapshot by default.** Live weather needs `VITE_LIVE_WEATHER=true` at build time and is never used in the artifact.
 - **Lift and trail status is a sample unless a live file exists.** Once the map is ready, [live-ops.ts](src/live-ops.ts) reads `/live/ops/index.json`, and then the mountain's own file only if the index lists it. [main.ts](src/main.ts) repeats this every 10 minutes until the visitor leaves. A failed request never blocks the map: the last status stays until the [engine](../engine/docs.md) finds it too old. The artifact makes no request. The committed index is empty, which avoids failed requests, and [nothing publishes live files yet](../docs/live-feeds.md#publish).
 
