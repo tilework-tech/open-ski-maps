@@ -1,0 +1,20 @@
+{
+  "$schema": "../schema/mountain.schema.json",
+  "id": "killington",
+  "name": "Killington",
+  "region": "Vermont, USA",
+  "website": "https://www.killington.com",
+  "status": "in-progress",
+  "summit": {
+    "name": "Killington Peak",
+    "elevation_m": 1289,
+    "coordinates": [-72.8201, 43.60451],
+    "source": "Position: USGS Geographic Names Information System. Elevation: National Geodetic Survey data sheet OD1332 (NAVD 88)."
+  },
+  "bounds": [-72.9, 43.55, -72.7, 43.7],
+  "lifts": [
+    { "name": "K-1 Express Gondola", "type": "gondola", "riders": 8, "model": "k1" },
+    { "name": "Snowdon Six Express", "type": "chairlift", "riders": 6, "model": "snowdon" },
+    { "name": "Skye Peak Express", "type": "chairlift", "riders": 4, "model": "skye" }
+  ]
+}

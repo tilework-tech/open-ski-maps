@@ -1,0 +1,14 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Killington Peak",
+        "kind": "summit",
+        "source": "USGS Geographic Names Information System (public domain)"
+      },
+      "geometry": { "type": "Point", "coordinates": [-72.8201, 43.60451] }
+    }
+  ]
+}

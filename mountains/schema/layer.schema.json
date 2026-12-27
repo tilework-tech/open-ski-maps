@@ -1,0 +1,214 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Layer",
+  "description": "GeoJSON for trails, glades, pois and backcountry. Each layer validates against $defs/<layer>.",
+  "$defs": {
+    "position": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 2,
+      "maxItems": 3
+    },
+    "positions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/position"
+      },
+      "minItems": 2
+    },
+    "point": {
+      "type": "object",
+      "required": [
+        "type",
+        "coordinates"
+      ],
+      "properties": {
+        "type": {
+          "const": "Point"
+        },
+        "coordinates": {
+          "$ref": "#/$defs/position"
+        }
+      }
+    },
+    "lineOrArea": {
+      "type": "object",
+      "required": [
+        "type",
+        "coordinates"
+      ],
+      "properties": {
+        "type": {
+          "enum": [
+            "LineString",
+            "Polygon"
+          ]
+        }
+      },
+      "if": {
+        "properties": {
+          "type": {
+            "const": "Polygon"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "coordinates": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/ring"
+            },
+            "minItems": 1
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "coordinates": {
+            "$ref": "#/$defs/positions"
+          }
+        }
+      }
+    },
+    "difficulty": {
+      "enum": [
+        "green",
+        "blue",
+        "black",
+        "double-black"
+      ]
+    },
+    "text": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "trails": {
+      "type": "object",
+      "properties": {
+        "properties": {
+          "type": "object",
+          "required": [
+            "name",
+            "source",
+            "difficulty"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "name": {
+              "$ref": "#/$defs/text"
+            },
+            "source": {
+              "$ref": "#/$defs/text",
+              "description": "How you know this: your GPS track, a visit, or a public-domain dataset."
+            },
+            "notes": {
+              "$ref": "#/$defs/text"
+            },
+            "difficulty": {
+              "$ref": "#/$defs/difficulty"
+            }
+          }
+        },
+        "geometry": {
+          "$ref": "#/$defs/lineOrArea"
+        }
+      }
+    },
+    "glades": {
+      "$ref": "#/$defs/trails"
+    },
+    "backcountry": {
+      "type": "object",
+      "properties": {
+        "properties": {
+          "type": "object",
+          "required": [
+            "name",
+            "source",
+            "difficulty",
+            "egress"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "name": {
+              "$ref": "#/$defs/text"
+            },
+            "source": {
+              "$ref": "#/$defs/text",
+              "description": "How you know this: your GPS track, a visit, or a public-domain dataset."
+            },
+            "notes": {
+              "$ref": "#/$defs/text"
+            },
+            "difficulty": {
+              "$ref": "#/$defs/difficulty"
+            },
+            "egress": {
+              "$ref": "#/$defs/text",
+              "description": "How skiers get back to a lift or road."
+            },
+            "hazards": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/text"
+              }
+            }
+          }
+        },
+        "geometry": {
+          "$ref": "#/$defs/lineOrArea"
+        }
+      }
+    },
+    "pois": {
+      "type": "object",
+      "properties": {
+        "properties": {
+          "type": "object",
+          "required": [
+            "name",
+            "source",
+            "kind"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "name": {
+              "$ref": "#/$defs/text"
+            },
+            "source": {
+              "$ref": "#/$defs/text",
+              "description": "How you know this: your GPS track, a visit, or a public-domain dataset."
+            },
+            "notes": {
+              "$ref": "#/$defs/text"
+            },
+            "kind": {
+              "enum": [
+                "summit",
+                "lodge",
+                "restaurant",
+                "patrol",
+                "parking",
+                "viewpoint",
+                "other"
+              ]
+            }
+          }
+        },
+        "geometry": {
+          "$ref": "#/$defs/point"
+        }
+      }
+    },
+    "ring": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/position"
+      },
+      "minItems": 4
+    }
+  }
+}

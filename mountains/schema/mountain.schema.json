@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Mountain",
+  "description": "mountains/<id>/mountain.json",
+  "type": "object",
+  "required": ["id", "name", "region", "summit", "bounds", "status", "lifts"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "description": "Same as the folder name." },
+    "name": { "type": "string", "minLength": 1 },
+    "region": { "type": "string", "minLength": 1 },
+    "website": { "type": "string", "pattern": "^https://" },
+    "status": { "enum": ["in-progress", "live"], "description": "live once the 3D map is on the site." },
+    "bounds": {
+      "description": "West, south, east, north in degrees (WGS 84). Every feature must fall inside.",
+      "type": "array",
+      "prefixItems": [
+        { "type": "number", "minimum": -180, "maximum": 180 },
+        { "type": "number", "minimum": -90, "maximum": 90 },
+        { "type": "number", "minimum": -180, "maximum": 180 },
+        { "type": "number", "minimum": -90, "maximum": 90 }
+      ],
+      "minItems": 4,
+      "maxItems": 4
+    },
+    "summit": {
+      "type": "object",
+      "required": ["name", "elevation_m", "coordinates", "source"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "elevation_m": { "type": "number" },
+        "coordinates": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 },
+        "source": { "type": "string", "pattern": "\\S" }
+      }
+    },
+    "lifts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "type", "riders"],
+        "additionalProperties": false,
+        "properties": {
+          "name": { "type": "string", "minLength": 1 },
+          "type": { "enum": ["gondola", "chairlift", "tram", "surface"] },
+          "riders": { "type": "integer", "minimum": 1, "description": "People per cabin or chair." },
+          "model": { "type": "string", "description": "Folder in assets/lifts, when a 3D model exists." }
+        }
+      }
+    }
+  }
+}

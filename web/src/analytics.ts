@@ -1,0 +1,101 @@
+import type { PostHog } from 'posthog-js-lite'
+
+type Properties = Record<string, string | number | boolean>
+
+interface DebugToggle {
+  enable(): boolean
+  disable(): boolean
+  status(): boolean
+}
+
+declare global {
+  interface Window {
+    openSkiAnalytics: DebugToggle
+  }
+}
+
+const LIVE_HOSTS = ['openskimaps.com', 'www.openskimaps.com']
+const CAMPAIGN_PARAMETERS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content']
+const DEBUG_KEY = 'openskimaps.analytics.debug'
+
+function cleanPageUrl(value: unknown): string {
+  const url = new URL(String(value))
+  const query = new URLSearchParams([...url.searchParams].filter(([name]) => CAMPAIGN_PARAMETERS.includes(name)))
+  return url.origin + url.pathname + (query.size ? `?${query}` : '')
+}
+
+const originOf = (value: unknown): string => (URL.canParse(String(value)) ? new URL(String(value)).origin : '')
+
+function debugToggle(): DebugToggle {
+  let enabled = false
+  try {
+    enabled = localStorage.getItem(DEBUG_KEY) === 'true'
+  } catch {
+    // Storage can be blocked. The toggle then lasts for one page view.
+  }
+  const set = (value: boolean) => {
+    enabled = value
+    try {
+      localStorage.setItem(DEBUG_KEY, String(value))
+    } catch {
+      // See above.
+    }
+    return enabled
+  }
+  return { enable: () => set(true), disable: () => set(false), status: () => enabled }
+}
+
+/**
+ * Anonymous usage analytics for the official site. Any other host, or a build without a key,
+ * never loads the SDK. `window.openSkiAnalytics` only controls console output.
+ */
+export function startAnalytics({ key, host }: { key?: string; host?: string }) {
+  const debug = debugToggle()
+  window.openSkiAnalytics = debug
+
+  let live = Boolean(key) && LIVE_HOSTS.includes(location.hostname)
+  let client: PostHog | undefined
+  let queue: [string, Properties][] = []
+
+  function track(event: string, properties: Properties = {}) {
+    if (debug.status()) console.info('[analytics]', event, properties)
+    if (!live) return
+    if (client) client.capture(event, properties)
+    else queue.push([event, properties])
+  }
+
+  async function load() {
+    const { PostHog } = await import('posthog-js-lite')
+    client = new PostHog(key!, {
+      host: host || 'https://us.i.posthog.com',
+      flushAt: 1,
+      personProfiles: 'identified_only',
+      preloadFeatureFlags: false,
+      before_send(event) {
+        if (!event?.properties) return event
+        const { properties } = event
+        properties.$current_url = cleanPageUrl(properties.$current_url)
+        properties.$referrer = originOf(properties.$referrer)
+        // PostHog fills in the visitor's IP address when an event has none.
+        properties.$ip = '0.0.0.0'
+        return event
+      },
+    })
+    for (const [event, properties] of queue) client.capture(event, properties)
+    queue = []
+  }
+
+  track('$pageview')
+  if (live) {
+    // Blocked storage or an ad blocker makes loading fail. The page must not notice.
+    const start = () =>
+      void load().catch(() => {
+        live = false
+        queue = []
+      })
+    if (document.readyState === 'complete') start()
+    else window.addEventListener('load', start, { once: true })
+  }
+
+  return { track }
+}

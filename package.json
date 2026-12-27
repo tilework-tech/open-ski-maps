@@ -1,0 +1,36 @@
+{
+  "name": "open-ski-maps",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Open-source 3D ski mountain and backcountry trail maps",
+  "homepage": "https://openskimaps.com",
+  "repository": "github:tilework-tech/open-ski-maps",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "check:mountains": "node tools/check-mountains.mjs",
+    "lifts:export": "node assets/lifts/export.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/national-park": "^6.0.0",
+    "posthog-js-lite": "^4.14.9",
+    "three": "^0.180.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "@types/three": "^0.180.0",
+    "ajv": "^8.21.0",
+    "happy-dom": "^21.0.4",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2",
+    "yaml": "^2.9.1"
+  }
+}
