@@ -4,7 +4,12 @@ import test, { after, before } from "node:test";
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
 import { PNG } from "pngjs";
-import { installProbe, pinDate } from "../../bench/probe.js";
+import {
+  installProbe,
+  isError,
+  pinDate,
+  hideUnsteadyText,
+} from "../../bench/probe.js";
 import { bundle, launchOptions, serve } from "../../bench/serve.mjs";
 import { slugs } from "../packs.mjs";
 
@@ -22,7 +27,11 @@ after(async () => {
   site?.close();
 });
 
-async function openPage(t, size = { width: 1050, height: 720 }) {
+async function openPage(
+  t,
+  size = { width: 1050, height: 720 },
+  { init, headers } = {},
+) {
   const page = await browser.newPage({
       viewport: size,
       reducedMotion: "reduce",
@@ -30,16 +39,28 @@ async function openPage(t, size = { width: 1050, height: 720 }) {
     cdp = await page.context().newCDPSession(page),
     errors = [];
   page.setDefaultTimeout(120000);
+  const workers = [];
+  page.on("worker", (w) => workers.push(w));
   page.on("pageerror", (e) => errors.push(e.stack));
-  page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
+  page.on("console", (m) => isError(m) && errors.push(m.text()));
   await page.addInitScript(pinDate, Date.UTC(2026, 11, 27, 17));
   await page.addInitScript(installProbe);
+  if (init) await page.addInitScript(init);
+  if (headers)
+    await page.route(site.base + "0/", async (route) => {
+      const response = await route.fetch();
+      await route.fulfill({
+        response,
+        headers: { ...response.headers(), ...headers },
+      });
+    });
   t.after(() => page.close());
   await page.goto(site.base + "0/");
   await page.waitForFunction(() => window.bench);
   return {
     page,
     errors,
+    workers,
     open: (slug) => page.evaluate((s) => window.bench.open(s), slug),
     close: () => page.evaluate(() => window.bench.close()),
     set: (change) => page.evaluate((c) => window.map.set(c), change),
@@ -173,14 +194,287 @@ test("flying to any lift terminal builds no new geometry", async (t) => {
   assert.deepEqual(ui.errors, []);
 });
 
-test("a full-size map keeps its GPU textures under 100 MB", async (t) => {
+test("a full-size map keeps its GPU textures small in any light and weather", async (t) => {
   const ui = await openPage(t, { width: 1440, height: 900 });
-  await ui.open("bolton-valley");
-  await ui.set({ time: "Night", layers: { steepness: true } });
+  await ui.open("killington");
+  const size = async (change) => {
+    await ui.set({ layers: { weather: true, steepness: true }, ...change });
+    await ui.frames(6);
+    return (await ui.memory()).textureBytes / 1e6;
+  };
+  const clear = await size({ time: "Midday", weather: "Clear" });
+  assert.ok(clear > 20, "the probe sees the textures");
+  assert.ok(clear < 48, clear + " MB in clear daylight");
+  const cloudy = await size({ time: "Midday", weather: "Overcast" });
+  assert.ok(cloudy < 53.5, cloudy + " MB under clouds");
+  // Glowing lights add bloom, and the stars have their own texture.
+  const night = await size({ time: "Night", weather: "Snow" });
+  assert.ok(night < 61, night + " MB on a snowy night");
+  const again = await size({ time: "Midday", weather: "Clear" });
+  assert.ok(again < clear + 4, "a night sky does not stay in memory");
+});
+
+// Chairs move until the map is paused, so leave them out.
+const still = {
+  time: "Alpenglow",
+  weather: "Overcast",
+  paused: true,
+  layers: { lifts: false },
+};
+/** The map in one light, with nothing moving. */
+async function portrait(t, slug, options, size) {
+  const ui = await openPage(t, size, options);
+  await ui.open(slug);
+  await ui.page.evaluate(hideUnsteadyText);
+  await ui.set(still);
+  await ui.quiet();
   await ui.frames(6);
-  const { textureBytes } = await ui.memory();
-  assert.ok(textureBytes > 20e6, "the probe sees the textures");
-  assert.ok(textureBytes < 100e6, (textureBytes / 1e6).toFixed(1) + " MB");
+  return { ui, pixels: PNG.sync.read(await ui.page.screenshot()).data };
+}
+const visible = (a, b) => {
+  assert.equal(a.length, b.length);
+  let n = 0;
+  for (let j = 0; j < a.length; j += 4)
+    if (Math.max(...[0, 1, 2].map((c) => Math.abs(a[j + c] - b[j + c]))) > 16)
+      n++;
+  return n / (a.length / 4);
+};
+// A strict page: no network but the pack, and workers only from blobs.
+const strictPolicy =
+  "sandbox allow-scripts; default-src 'none'; script-src 'self' 'unsafe-inline' 'unsafe-eval' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; worker-src blob:; connect-src *";
+/** Run `code` in every worker of the page before its own script. */
+const inWorkers = (code) => ({
+  content: `{
+    const Native = window.Blob;
+    window.Blob = class extends Native {
+      constructor(parts, options) {
+        super([${JSON.stringify(code)}, ...parts], options);
+      }
+    };
+  }`,
+});
+
+test("a map opens the same way with and without workers", async (t) => {
+  const normal = await portrait(t, "bolton-valley");
+  assert.deepEqual(normal.ui.errors, []);
+  assert.ok(normal.ui.workers.length > 0, "workers did the heavy work");
+  assert.equal(normal.ui.page.workers().length, 0, "and have left");
+  const cases = {
+    "workers blocked by the page's policy": {
+      headers: { "content-security-policy": "worker-src 'none'" },
+    },
+    "a browser without workers": { init: () => delete window.Worker },
+    // Older Safari has workers without OffscreenCanvas.
+    "a worker without canvases": {
+      init: inWorkers("delete self.OffscreenCanvas;"),
+    },
+    "a worker that fails halfway": {
+      init: inWorkers("OffscreenCanvas.prototype.getContext = () => null;"),
+    },
+  };
+  for (const [name, options] of Object.entries(cases)) {
+    const other = await portrait(t, "bolton-valley", options);
+    assert.equal(visible(normal.pixels, other.pixels), 0, name);
+    // The page did the work, which takes it far longer than reading a result.
+    const longest = (ui) =>
+      ui.page.evaluate(() => Math.max(...window.__probe.long.map((l) => l[1])));
+    assert.ok(
+      (await longest(other.ui)) > 1.5 * (await longest(normal.ui)),
+      name + " still had help",
+    );
+    assert.equal(other.ui.page.workers().length, 0, name);
+  }
+});
+
+test("a map in a sandboxed frame uses its workers", async (t) => {
+  const ui = await openPage(t);
+  await ui.page.route(site.base + "0/?framed", async (route) => {
+    const response = await route.fetch({ url: site.base + "0/" });
+    await route.fulfill({
+      response,
+      headers: {
+        ...response.headers(),
+        "content-security-policy": strictPolicy,
+      },
+    });
+  });
+  await ui.page.route("**/mountains/**", async (route) => {
+    const response = await route.fetch();
+    await route.fulfill({
+      response,
+      headers: { ...response.headers(), "access-control-allow-origin": "*" },
+    });
+  });
+  await ui.page.route("**/0/assets/**", async (route) => {
+    const response = await route.fetch();
+    await route.fulfill({
+      response,
+      headers: { ...response.headers(), "access-control-allow-origin": "*" },
+    });
+  });
+  await ui.page.evaluate(() => {
+    const frame = document.createElement("iframe");
+    frame.src = "./?framed";
+    frame.sandbox = "allow-scripts";
+    frame.style.cssText = "position:fixed;inset:0;width:100%;height:100%";
+    document.body.append(frame);
+  });
+  const frame = await (await ui.page.waitForSelector("iframe")).contentFrame();
+  await frame.waitForFunction(() => window.bench);
+  await frame.evaluate(() => window.bench.open("bolton-valley"));
+  assert.equal(await frame.evaluate(() => origin), "null");
+  assert.equal(ui.workers.length, 2);
+  assert.equal(ui.page.workers().length, 0);
+  assert.deepEqual(ui.errors, []);
+});
+
+test("the ground looks the same in every texture format a device may have", async (t) => {
+  const hide = (names) => {
+    const proto = WebGL2RenderingContext.prototype,
+      native = proto.getExtension;
+    proto.getExtension = function (name) {
+      return names.includes(name) ? null : native.call(this, name);
+    };
+  };
+  const formats = {
+    phone: ["EXT_texture_compression_bptc"],
+    neither: ["EXT_texture_compression_bptc", "WEBGL_compressed_texture_etc"],
+  };
+  const desktop = await portrait(t, "killington"),
+    bytes = async ({ ui }) => (await ui.memory()).textureBytes;
+  for (const [name, names] of Object.entries(formats)) {
+    const other = await portrait(t, "killington", {
+      init: { content: `(${hide})(${JSON.stringify(names)})` },
+    });
+    const share = visible(desktop.pixels, other.pixels);
+    assert.ok(share < 0.0005, name + ": " + share);
+    assert.deepEqual(other.ui.errors, []);
+    if (name === "phone")
+      assert.equal(await bytes(other), await bytes(desktop));
+    else assert.ok((await bytes(other)) > (await bytes(desktop)) + 9e6);
+  }
+});
+
+test("a larger window gets a sky as sharp as a map opened at that size", async (t) => {
+  const small = { width: 700, height: 380 },
+    large = { width: 1280, height: 860 };
+  const ui = await openPage(t, small);
+  await ui.open("bolton-valley");
+  await ui.set(still);
+  await ui.frames(4);
+  await ui.page.setViewportSize(large);
+  await ui.page.evaluate(hideUnsteadyText);
+  await ui.quiet();
+  // The view keeps its place for the opening camera, so ask for it again.
+  await ui.page.evaluate(() => window.map.camera(0));
+  await ui.quiet();
+  await ui.frames(6);
+  const grown = PNG.sync.read(await ui.page.screenshot()).data,
+    fresh = await portrait(t, "bolton-valley", {}, large);
+  assert.ok(visible(grown, fresh.pixels) < 0.0002);
+});
+
+test("leaving while the workers prepare the map stops them", async (t) => {
+  const ui = await openPage(t);
+  const outcome = await ui.page.evaluate(async () => {
+    const opening = window.bench.open("killington").then(
+      () => "opened",
+      (e) => e.name,
+    );
+    while (
+      !performance.getEntriesByName(
+        location.origin + "/mountains/killington/pack/hazards.bin",
+      ).length
+    )
+      await new Promise((r) => setTimeout(r, 1));
+    window.map.destroy();
+    return opening;
+  });
+  assert.equal(outcome, "AbortError");
+  assert.equal(ui.workers.length, 2, "there were workers to stop");
+  await ui.page.waitForTimeout(1000);
+  assert.equal(ui.page.workers().length, 0);
+  assert.equal((await ui.memory()).buffers, 0);
+  assert.deepEqual(ui.errors, []);
+});
+
+test("an open map holds no copy of what the GPU already has", async (t) => {
+  const ui = await openPage(t);
+  const { bytes: empty } = await ui.held();
+  await ui.open("killington");
+  await ui.quiet();
+  const { bytes } = await ui.held();
+  // Terrain, trees and lifts stay in memory for questions about the map. The
+  // 13 MB ground mask and the compressed files must not.
+  assert.ok(bytes - empty < 69.5e6, ((bytes - empty) / 1e6).toFixed(1) + " MB");
+});
+
+test("a graphics context that is lost during loading only delays the map", async (t) => {
+  const ui = await openPage(
+    t,
+    { width: 800, height: 600 },
+    {
+      init: () => {
+        const native = HTMLCanvasElement.prototype.getContext;
+        HTMLCanvasElement.prototype.getContext = function (kind, ...rest) {
+          const context = native.call(this, kind, ...rest);
+          if (kind === "webgl2") window.lost ??= context;
+          return context;
+        };
+      },
+    },
+  );
+  // A quick loss can be over before the map looks, and a slow one is not.
+  for (const pause of [0, 3000]) {
+    await ui.page.evaluate(async (pause) => {
+      window.lost = null;
+      const opening = window.bench.open("bolton-valley");
+      while (!window.lost) await new Promise((r) => setTimeout(r, 1));
+      const canvas = window.lost.canvas,
+        lose = window.lost.getExtension("WEBGL_lose_context");
+      // Lose it once the map waits for the GPU, or while files still load.
+      const { fenceSync } = WebGL2RenderingContext.prototype;
+      if (!pause)
+        await new Promise((r) => {
+          WebGL2RenderingContext.prototype.fenceSync = function (...args) {
+            r();
+            return fenceSync.apply(this, args);
+          };
+        });
+      WebGL2RenderingContext.prototype.fenceSync = fenceSync;
+      canvas.addEventListener("webglcontextlost", () =>
+        setTimeout(() => lose.restoreContext(), pause),
+      );
+      lose.loseContext();
+      await opening;
+    }, pause);
+    await ui.frames(6);
+    assert.ok((await ui.memory()).textureBytes > 20e6);
+    if (!pause) await ui.close();
+  }
+  assert.ok((await ui.page.evaluate(() => window.__probe.draws)) > 20);
+  assert.deepEqual(ui.errors, []);
+});
+
+test("a damaged grid says what is wrong, also from a worker", async (t) => {
+  const ui = await openPage(t);
+  await ui.page.route("**/dem.bin", (route) =>
+    route.fulfill({ body: Buffer.from("not a grid at all") }),
+  );
+  const { message, shown } = await ui.page.evaluate(async () => {
+    const message = await window.bench.open("bolton-valley").then(
+      () => "opened",
+      (e) => e.message,
+    );
+    const shown = window.bench.root().querySelector("[role=alert]").textContent;
+    return { message, shown };
+  });
+  assert.match(message, /zlib/i);
+  assert.ok(shown.includes(message));
+  // Chrome tells about a stopped worker a while later, more so when it is busy.
+  for (let i = 0; i < 50 && ui.page.workers().length; i++)
+    await ui.page.waitForTimeout(100);
+  assert.equal(ui.page.workers().length, 0);
 });
 
 /** Press on the map and turn it, then look before and after letting go. */

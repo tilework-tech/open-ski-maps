@@ -70,7 +70,7 @@ export function inspection({
 }) {
   const { $, signal } = ui,
     { ops, trails, lifts, offmap, places, lodges } = pack,
-    { elevation, height, cell, flags } = pack,
+    { elevation, height, cell } = pack,
     labels = [...lodges, ...places];
   const canvas = $("#map"),
     trace = $("#trace"),
@@ -612,7 +612,7 @@ export function inspection({
     }
     if (found) return found;
     if (hit && state.layers.steepness) {
-      const k = flags[cell(...hit)];
+      const k = pack.flags[cell(...hit)];
       if (k)
         return k & 8
           ? "Lidar cliff candidate"

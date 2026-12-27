@@ -1,0 +1,80 @@
+import { join, prepare } from "./prepare.js";
+import Preparer from "./worker.js?worker&inline";
+
+/**
+ * Start two workers for one map while its files load. The returned function
+ * takes a pack with compressed grids and resolves to what `prepare` makes. The
+ * page does the work itself if it may not have workers.
+ */
+export function preparer(signal) {
+  const workers = [];
+  let failed = false;
+  const stop = () => {
+    for (const worker of workers.splice(0)) worker.terminate();
+  };
+  const fail = () => {
+    failed = true;
+    stop();
+  };
+  signal.addEventListener("abort", stop, { once: true });
+  // Some browsers throw when the page's policy blocks a worker, and others say
+  // so in an event.
+  try {
+    for (let i = 0; i < 2; i++) {
+      const worker = new Preparer();
+      workers.push(worker);
+      worker.onerror = (e) => {
+        e.preventDefault();
+        fail();
+      };
+    }
+  } catch {
+    fail();
+  }
+  /** What the workers made, or null when they could not. */
+  async function away(raw, want) {
+    let leave;
+    const ask = (worker, message, moved) =>
+      new Promise((resolve, reject) => {
+        worker.onmessage = ({ data }) => resolve(data);
+        // A damaged pack ends up here too. The page then finds the same fault
+        // and reports it.
+        worker.onerror = (e) => {
+          e.preventDefault();
+          reject(e);
+        };
+        worker.onmessageerror = reject;
+        // This copies the compressed grids. The host may still need its own. It
+        // throws when the host's object holds something that cannot be copied.
+        worker.postMessage({ raw, want, ...message }, moved);
+      });
+    const work = async () => {
+      if (!want) return ask(workers[0], { part: "grids" });
+      const { port1, port2 } = new MessageChannel();
+      return join(
+        ...(await Promise.all([
+          ask(workers[0], { part: "mask", link: port1 }, [port1]),
+          ask(workers[1], { part: "terrain", link: port2 }, [port2]),
+        ])),
+      );
+    };
+    try {
+      return await Promise.race([
+        work().catch(() => null),
+        new Promise((_, reject) => {
+          leave = () => reject(signal.reason);
+          signal.addEventListener("abort", leave);
+        }),
+      ]);
+    } finally {
+      // A listener that stays would keep the whole result in memory.
+      signal.removeEventListener("abort", leave);
+      stop();
+    }
+  }
+  return async (raw, want) => {
+    signal.throwIfAborted();
+    const made = failed ? null : await away(raw, want);
+    return made ?? prepare(raw, want, () => document.createElement("canvas"));
+  };
+}

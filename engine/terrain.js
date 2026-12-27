@@ -1,10 +1,13 @@
 import * as T from "three";
-import { paintCover, paintLit } from "./cover.js";
+import { REST } from "./bc7.js";
+import { BARE, GAP, LEAN } from "./etc2.js";
 import { EXAGGERATION } from "./pack.js";
 import { forest } from "./forest.js";
 import { groundTiles } from "./ground.js";
-import { random } from "./random.js";
+import { COLORS, groundColors } from "./palette.js";
+import { masks } from "./prepare.js";
 import { swap } from "./shader.js";
+import { litTexture } from "./surface.js";
 
 // Read the sun's depth texture in place of the packed colors three.js expects.
 const sunLoop = swap(
@@ -18,52 +21,102 @@ const sunLoop = swap(
     "texture2D( depths, uv ).r",
   );
 
-/** Warning flags as 5-bit red, green and blue. The shader rescales red. */
-function hazardPixels(flags) {
-  const out = new Uint16Array(flags.length);
-  for (let i = 0; i < out.length; i++) {
-    const v = flags[i];
-    out[i] =
-      ((v & 2 ? 30 : v & 1 ? 15 : 0) << 11) |
-      ((v & 4 ? 31 : 0) << 6) |
-      ((v & 8 ? 31 : 0) << 1) |
-      1;
-  }
-  return out;
+// How each device's texture format holds forest, lit roads and water.
+const formats = {
+  bc7: {
+    extension: "EXT_texture_compression_bptc",
+    format: T.RGBA_BPTC_Format,
+    read: "fine",
+  },
+  etc2: {
+    extension: "WEBGL_compressed_texture_etc",
+    format: T.RGBA_ETC2_EAC_Format,
+    read: "lines",
+  },
+  plain: {},
+};
+/** The smallest format for the ground mask that a graphics context can read. */
+export const maskFormat = (gl) =>
+  Object.keys(formats).find(
+    (kind) =>
+      !formats[kind].extension || gl.getExtension(formats[kind].extension),
+  );
+// The full size is compressed and has no smaller ones. Those are in a second
+// texture, so mix the two like a GPU mixes sizes. Reading both is faster than
+// a branch around either.
+const readMask = (kind, size) =>
+  kind === "plain"
+    ? " vec3 mask=texture2D(coverMap,uv0).rgb;"
+    : `
+ vec2 du=dFdx(uv0),dv=dFdy(uv0);
+ float wide=max(dot(du,du),dot(dv,dv))*${(size * size).toFixed(1)};
+ float stretch=clamp(wide/max(abs(du.x*dv.y-du.y*dv.x)*${(size * size).toFixed(1)},1e-6),1.,${ANISOTROPY}.);
+ float smaller=clamp(.5*log2(max(wide,1e-6)/(stretch*stretch)),0.,1.);
+ vec3 mask=mix(${formats[kind].read}(texture2D(coverMap,uv0)),texture2D(coverHalf,uv0).rgb,smaller);
+`;
+const ANISOTROPY = 4;
+const plainMap = (pixels, size) =>
+  sampled(
+    new T.DataTexture(
+      pixels,
+      size,
+      size,
+      T.RGBAFormat,
+      T.UnsignedShort5551Type,
+    ),
+    true,
+  );
+/** The two textures of the ground mask. The second may be missing. */
+const coverMaps = ({ kind, size, data, half }) =>
+  half
+    ? [
+        sampled(
+          new T.CompressedTexture(
+            [{ data, width: size, height: size }],
+            size,
+            size,
+            formats[kind].format,
+          ),
+          false,
+        ),
+        plainMap(half, size / 2),
+      ]
+    : [plainMap(data, size), null];
+const createCanvas = () => document.createElement("canvas");
+const litMap = ({ size, pixels }) =>
+  sampled(new T.DataTexture(pixels, size, size, T.RedFormat), true);
+function sampled(texture, mipmaps) {
+  Object.assign(texture, {
+    generateMipmaps: mipmaps,
+    // three.js skips the anisotropy of a texture unless this names mipmaps, also
+    // for one that has a single size.
+    minFilter: T.LinearMipmapLinearFilter,
+    magFilter: T.LinearFilter,
+    anisotropy: ANISOTROPY,
+    needsUpdate: true,
+  });
+  // The GPU has its own copy. A lost context paints the mask again.
+  texture.onUpdate = () => {
+    texture.mipmaps = [];
+    texture.image = { width: 0, height: 0 };
+  };
+  return texture;
 }
 
-/** The ground and forest. `sunDepth` is the depth texture of the sun's view. */
-export function landscape(scene, pack, gl, sunDepth) {
-  const { radius, size, dem, far, flags, height } = pack,
+/**
+ * The ground and forest, from what `prepare` made. `sunDepth` is the depth
+ * texture of the sun's view.
+ */
+export function landscape(scene, pack, land, gl, sunDepth) {
+  const { radius, size } = pack,
     extent = 2 * radius,
-    { canopy, far: farSpec } = pack.mountain.terrain,
-    nightRuns = pack.trails.some((t) => t.lit);
-  // Paint each mask into a canvas that lasts until the GPU has a copy. A lost
-  // context asks for them again.
-  const masks = [];
-  let previous = false;
-  function mask(paintOn, options) {
-    const canvas = document.createElement("canvas"),
-      texture = new T.CanvasTexture(canvas);
-    Object.assign(texture, { flipY: false, anisotropy: 4 }, options);
-    const paint = () => {
-      paintOn(pack, canvas);
-      texture.needsUpdate = true;
-    };
-    texture.onUpdate = () => (canvas.width = canvas.height = 0);
-    paint();
-    masks.push({ texture, canvas, paint });
-    return { texture, canvas, paint };
-  }
-  // The cover holds flat levels, so five bits per channel lose nothing visible.
-  const cover = mask(paintCover, { internalFormat: "RGB5_A1" }),
-    lights = nightRuns
-      ? mask((pack, canvas) => paintLit(pack, canvas, previous), {
-          format: T.RedFormat,
-        })
-      : null;
+    nightRuns = !!land.lights,
+    { kind: maskKind, size: maskSize } = land.cover;
+  let covers = coverMaps(land.cover),
+    lights = nightRuns ? litMap(land.lights) : null,
+    previous = false;
   const hazards = new T.DataTexture(
-    hazardPixels(flags),
+    land.hazards,
     size,
     size,
     T.RGBAFormat,
@@ -73,9 +126,10 @@ export function landscape(scene, pack, gl, sunDepth) {
   hazards.needsUpdate = true;
   const uniforms = {
     sunDepth: { value: sunDepth },
-    lights: { value: lights?.texture ?? null },
+    lights: { value: lights },
     cloudiness: { value: 0 },
-    coverMap: { value: cover.texture },
+    coverMap: { value: covers[0] },
+    coverHalf: { value: covers[1] },
     steepMap: { value: hazards },
     styleId: { value: 0 },
     treesOn: { value: 1 },
@@ -84,7 +138,8 @@ export function landscape(scene, pack, gl, sunDepth) {
     steepOn: { value: 0 },
     deck: { value: 0 },
     hazeAmount: { value: 0 },
-    morning: { value: 0 },
+    // 1 in daylight under a closed deck of clouds.
+    grey: { value: 0 },
     veilAmount: { value: 0 },
     rainAmount: { value: 0 },
     // Terrain extent, display datum, resort base and vertical in meters.
@@ -92,6 +147,7 @@ export function landscape(scene, pack, gl, sunDepth) {
       value: new T.Vector4(extent, pack.datum, pack.base, pack.vertical),
     },
   };
+  for (const name of COLORS) uniforms[name] = { value: new T.Vector3() };
   function material(kind) {
     const mat = new T.MeshLambertMaterial(),
       near = kind === "near",
@@ -124,10 +180,17 @@ export function landscape(scene, pack, gl, sunDepth) {
       s.fragmentShader =
         `
  varying vec3 loc;
- uniform sampler2D coverMap,steepMap,lights;
+ uniform sampler2D coverMap,coverHalf,steepMap,lights;
  uniform vec4 frame;
- uniform float cloudiness,styleId,treesOn,trailsOn,waterOn,steepOn,deck,hazeAmount,veilAmount,rainAmount,morning;
- vec3 palette(vec3 a,vec3 b,vec3 c){return styleId<.5?a:(styleId<1.5?b:c);}
+ uniform float cloudiness,styleId,treesOn,trailsOn,waterOn,steepOn,deck,hazeAmount,veilAmount,rainAmount,grey;
+ uniform vec3 ${COLORS};
+ // Red refines the forest in alpha.
+ vec3 fine(vec4 t){return vec3(t.a+t.r*${(REST / 255).toFixed(5)},t.gb);}
+ // One gray holds both kinds of line, and refines the forest close to its middle.
+ vec3 lines(vec4 t){
+  float v=t.g*255.-${BARE}.,line=clamp(abs(v)/${GAP}.-1.,0.,1.);
+  return vec3(t.a+v*(1.-line)*${(LEAN / 255).toFixed(6)},clamp(-v/${BARE}.,0.,1.)*line,clamp(v/${255 - BARE}.,0.,1.)*line);
+ }
  float hash(vec2 q){vec3 p=fract(vec3(q.xyx)*.1031);p+=dot(p,p.yzx+33.33);return fract((p.x+p.y)*p.z);}
  ` +
         swap(
@@ -136,7 +199,7 @@ export function landscape(scene, pack, gl, sunDepth) {
           `
  float dist=length(vViewPosition)*mix(1.,.42,smoothstep(2800.,6800.,cameraPosition.y));
  vec2 uv0=loc.xz/frame.x+.5;
-${near ? " vec3 mask=texture2D(coverMap,uv0).rgb;" : ""}
+${near ? readMask(maskKind, maskSize) : ""}
 ${warns ? " vec3 steep=texture2D(steepMap,uv0).rgb*vec3(31./30.,1.,1.);\n vec2 danger=steep.rg*steepOn;" : ""}
  float shadow=clamp(reflectedLight.directDiffuse.r,0.,1.);
  float sun=smoothstep(.01,.85,shadow)*.65+shadow*.35;
@@ -145,20 +208,7 @@ ${warns ? " vec3 steep=texture2D(steepMap,uv0).rgb*vec3(31./30.,1.,1.);\n vec2 d
  float level=(elev-frame.z)/frame.w;
  float fleck=hash(floor(loc.xz/3.));
  float patchy=.05*sin(loc.x*.017+sin(loc.z*.027))+.035*cos(loc.z*.051+sin(loc.x*.04));
- vec3 woodsDark=palette(vec3(.138,.177,.282),vec3(.045,.175,.249),vec3(.086,.073,.21));
- vec3 woodsLight=palette(vec3(.463,.295,.338),vec3(.235,.459,.485),vec3(.58,.19,.42));
- vec3 shade=palette(vec3(.55,.533,.745),vec3(.402,.611,.90),vec3(.36,.34,.67));
- vec3 snow=palette(vec3(1.29,.858,.52),vec3(1.32,1.20,1.01),vec3(1.28,.48,.53));
  bool night=styleId==3.;
- bool grey=styleId==1.&&deck>0.;
- if(night){
-  woodsDark=vec3(.06,.082,.204); woodsLight=vec3(.22,.36,.585);
-  shade=vec3(.185,.247,.464); snow=vec3(.69,.85,1.07);
- }else if(grey){
-  woodsDark=vec3(.13,.205,.30); woodsLight=vec3(.35,.445,.56);
-  shade=vec3(.50,.62,.77);snow=vec3(.96,.97,1.);
- }
- if(morning>0.){shade*=vec3(1.02,.84,.95);snow*=vec3(1.03,.85,.75);woodsLight*=vec3(1.4,.98,.94);}
  vec3 tone=mix(shade,snow,sun);
  
  ${
@@ -193,23 +243,15 @@ ${warns ? " if(max(danger.r,danger.g)>.09)discard;" : ""}
  tone+=smoothstep(.7,1.02,level)*.084;
  `
        : `
- vec3 distant=palette(vec3(.54,.319,.412),vec3(.30,.48,.66),vec3(.345,.19,.43));
- if(night)distant=vec3(.128,.18,.36);
- if(grey)distant=vec3(.42,.55,.68);
  tone=mix(distant*.83,distant*1.3,sun);
  `
  }
- vec3 haze=palette(vec3(1.13,.554,.373),vec3(.84,.94,1.1),vec3(1.,.39,.45));
- vec3 mid=palette(vec3(.54,.385,.505),vec3(.41,.65,.89),vec3(.53,.274,.56));
- if(night){haze=vec3(.287,.405,.708);mid=vec3(.238,.295,.564);}
- if(grey){haze=vec3(.83,.868,.94);mid=vec3(.60,.70,.81);}
- if(rainAmount>0.&&!night){haze=vec3(.37,.46,.56);mid=vec3(.26,.33,.41);}
  float low=1.-smoothstep(.29,.93,level);
  tone=mix(tone,mid,hazeAmount*clamp((dist-1150.)/4500.,0.,.66)*(.36+.41*low));
  float fog=smoothstep(3300.,15600.,dist+low*650.);
  tone=mix(tone,haze,hazeAmount*fog*.77);
  float cloud=deck*mix(1.,.38,smoothstep(2600.,5000.,cameraPosition.y))*(1.-smoothstep(0.,.13,abs(level-.6+.028*sin(loc.x*.007+loc.z*.004))))*smoothstep(500.,4200.,dist);
- tone=mix(tone,night?mid:grey?haze:vec3(.77,.61,.87),cloud*.69);
+ tone=mix(tone,night?mid:grey>0.?haze:vec3(.77,.61,.87),cloud*.69);
  tone=mix(tone,haze,cloudiness*smoothstep(650.,8000.,dist)*.68);
  if(veilAmount>0.){
  float bank=smoothstep(.29,.85,level+.057*sin(.004*loc.x+loc.z*.009)+patchy*.363);
@@ -235,84 +277,19 @@ ${warns ? " if(max(danger.r,danger.g)>.09)discard;" : ""}
     };
     return mat;
   }
-  function ground(kind, options) {
+  for (const kind of ["far", "near"]) {
     const mat = material(kind);
-    for (const g of groundTiles(options)) {
+    for (const g of groundTiles(land[kind])) {
       const mesh = new T.Mesh(g, mat);
       mesh.receiveShadow = mesh.castShadow = kind === "near";
       scene.add(mesh);
     }
   }
-  const shown = (meters) => (meters - pack.datum) * EXAGGERATION;
-  {
-    const n = farSpec.size - 1,
-      d = farSpec.spacing_m,
-      hole = radius - d;
-    ground("far", {
-      n,
-      spacing: d,
-      tile: 160,
-      elevation(i, j) {
-        const x = (i - n / 2) * d,
-          z = (j - n / 2) * d;
-        return Math.max(Math.abs(x), Math.abs(z)) <= radius
-          ? height(x, z) - 8
-          : shown(far[j * (n + 1) + i] * farSpec.scale);
-      },
-      // Leave a hole under the detailed terrain.
-      solid: (i, j) =>
-        Math.max(Math.abs(i + 0.5 - n / 2), Math.abs(j + 0.5 - n / 2)) * d >=
-        hole,
-    });
-  }
-  ground("near", {
-    n: (size - 1) / 2,
-    spacing: 2 * pack.spacing,
-    tile: 200,
-    elevation: (i, j) => shown(dem[(j * size + i) * 2] * pack.demScale),
-  });
-  // Read the forest in strips. One full readback would hold 38 MB at once.
-  const cells = canopy.size,
-    perMeter = cells / extent,
-    densities = new Uint8Array(cells * cells),
-    pen = cover.canvas.getContext("2d");
-  for (let top = 0; top < cells; top += 256) {
-    const rows = Math.min(256, cells - top),
-      strip = pen.getImageData(0, top, cells, rows).data;
-    for (let i = 0; i < cells * rows; i++)
-      densities[top * cells + i] = strip[i * 4];
-  }
-  const rand = random(),
-    points = [];
-  // Staggered strata cover the entire frame, including the outer valleys.
-  const stride = 19;
-  for (let row = 0; row < Math.floor(extent / stride); row++) {
-    for (let col = 0; col < Math.floor(extent / stride); col++) {
-      const x = -radius + (col + 0.1 + rand() * 0.8) * stride,
-        z = -radius + (row + 0.1 + rand() * 0.8) * stride;
-      const density =
-        densities[
-          Math.floor((x + radius) * perMeter) +
-            cells * Math.floor((z + radius) * perMeter)
-        ];
-      if (!density) continue;
-      const glade = density < 125;
-      const clump = Math.sin(x * 0.036) * Math.cos(z * 0.028);
-      if (rand() > (glade ? 0.19 : density < 200 ? 0.54 : 0.88 + 0.16 * clump))
-        continue;
-      const s = (glade ? 19 : 25) + (glade ? 10 : 21) * rand() + clump * 4;
-      points.push([x, height(x, z) - 4, z, s]);
-    }
-  }
-  for (let j = points.length - 1; j > 0; j--) {
-    const k = Math.floor(rand() * (j + 1));
-    [points[j], points[k]] = [points[k], points[j]];
-  }
   // Hazard patches cut trees away with `discard`, which turns off early depth
   // tests on most GPUs. Use that shader only while the patches show.
   const plain = material("tree"),
     cut = material("tree-steep");
-  const stand = forest(points, gl),
+  const stand = forest(land.forest, gl),
     trees = stand.group;
   scene.add(trees);
   return {
@@ -321,21 +298,27 @@ ${warns ? " if(max(danger.r,danger.g)>.09)discard;" : ""}
     /** Paint and send again what a lost GPU context forgot. */
     restore() {
       stand.restore();
-      for (const { paint } of masks) paint();
+      const again = masks(pack, { mask: maskKind, previous }, createCanvas);
+      // The old textures went with the context.
+      covers = coverMaps(again.cover);
+      [uniforms.coverMap.value, uniforms.coverHalf.value] = covers;
+      if (lights) uniforms.lights.value = lights = litMap(again.lights);
     },
     dispose() {
-      for (const { texture, canvas } of masks) {
-        texture.dispose();
-        canvas.width = canvas.height = 0;
-      }
-      for (const item of [hazards, plain, cut, stand]) item.dispose();
+      for (const item of [...covers, lights, hazards, plain, cut, stand])
+        item?.dispose();
     },
     detail: (cam, focus, pushed) => stand.thin(cam.position, focus, pushed),
     update(state) {
       const { trails, trees: wood, steepness: warning, water } = state.layers;
       if (previous !== state.previous) {
         previous = state.previous;
-        lights?.paint();
+        // Lights stay off on runs that are closed that day.
+        if (lights) {
+          lights.dispose();
+          lights = litMap(litTexture(pack, createCanvas, previous));
+          uniforms.lights.value = lights;
+        }
       }
       trees.visible = wood;
       for (const mesh of trees.children) mesh.material = warning ? cut : plain;
@@ -344,7 +327,7 @@ ${warns ? " if(max(danger.r,danger.g)>.09)discard;" : ""}
         treesOn: wood,
         waterOn: water,
         steepOn: warning,
-        morning: state.sky.time === "Morning",
+        grey: state.style === 1 && state.sky.deck > 0,
         styleId: state.style,
         deck: state.sky.deck,
         hazeAmount: state.sky.haze,
@@ -353,6 +336,8 @@ ${warns ? " if(max(danger.r,danger.g)>.09)discard;" : ""}
         cloudiness: state.sky.cloudiness,
       }))
         uniforms[name].value = +value;
+      const colors = groundColors(state.style, state.sky);
+      for (const name of COLORS) uniforms[name].value.fromArray(colors[name]);
     },
   };
 }

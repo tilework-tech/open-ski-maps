@@ -1,0 +1,48 @@
+{
+  "desktop": {
+    "v1": {
+      "Clear day": 122601348,
+      "Cloudy day": 122601348,
+      "Snowy alpenglow": 127070076,
+      "Clear night": 127070076,
+      "Snowy night": 127070076
+    },
+    "pass2": {
+      "Clear day": 78658240,
+      "Cloudy day": 78658240,
+      "Snowy alpenglow": 81637392,
+      "Clear night": 81637392,
+      "Snowy night": 81637392
+    },
+    "pass3": {
+      "Clear day": 47633101,
+      "Cloudy day": 53053805,
+      "Snowy alpenglow": 56032957,
+      "Clear night": 54960667,
+      "Snowy night": 60381371
+    }
+  },
+  "mobile": {
+    "v1": {
+      "Clear day": 115936668,
+      "Cloudy day": 115936668,
+      "Snowy alpenglow": 118491348,
+      "Clear night": 118491348,
+      "Snowy night": 118491348
+    },
+    "pass2": {
+      "Clear day": 71993560,
+      "Cloudy day": 71993560,
+      "Snowy alpenglow": 73696680,
+      "Clear night": 73696680,
+      "Snowy night": 73696680
+    },
+    "pass3": {
+      "Clear day": 40968421,
+      "Cloudy day": 49665249,
+      "Snowy alpenglow": 51368369,
+      "Clear night": 47019955,
+      "Snowy night": 55716783
+    }
+  }
+}

@@ -13,8 +13,14 @@ export function installProbe() {
     frames: [],
     recording: false,
     canvases: [],
+    long: [],
   };
   window.__probe = p;
+  // Work that keeps the page from answering for more than 50 ms.
+  new PerformanceObserver((list) => {
+    for (const { startTime, duration } of list.getEntries())
+      p.long.push([startTime, duration]);
+  }).observe({ type: "longtask", buffered: true });
   // Hold numbers, never GPU objects or contexts. A strong reference here would
   // keep every closed map alive and look like a leak in the engine.
   const ids = new WeakMap();
@@ -81,7 +87,8 @@ export function installProbe() {
     0x8229: 1, 0x822b: 2, 0x8051: 3, 0x8058: 4, 0x8c43: 4, 0x8c41: 3,
     0x881a: 8, 0x8814: 16, 0x822d: 2, 0x822f: 4, 0x822e: 4, 0x8230: 8,
     0x8c3a: 4, 0x81a5: 2, 0x81a6: 4, 0x8cac: 4, 0x88f0: 4, 0x1908: 4,
-    0x1907: 3, 0x8059: 4, 0x8057: 2, 0x8056: 2, 0x8d62: 2,
+    0x1907: 3, 0x8059: 4, 0x8057: 2, 0x8056: 2, 0x8d62: 2, 0x8d88: 8,
+    0x83f3: 1, 0x8e8c: 1, 0x9278: 1,
   }; // prettier-ignore
   const chain = (w, h, levels) => {
     let total = 0;
@@ -141,7 +148,14 @@ export function installProbe() {
       }
     });
   p.native = native;
-  // Canvases made by script hold their pixels in main memory.
+  // Canvases that script draws on hold their pixels in main memory. One with a
+  // graphics context does not.
+  const onGpu = new WeakSet(),
+    getContext = HTMLCanvasElement.prototype.getContext;
+  HTMLCanvasElement.prototype.getContext = function (kind, ...rest) {
+    if (kind !== "2d") onGpu.add(this);
+    return getContext.call(this, kind, ...rest);
+  };
   const create = document.createElement.bind(document);
   document.createElement = (name, ...rest) => {
     const el = create(name, ...rest);
@@ -153,7 +167,7 @@ export function installProbe() {
     return {
       canvasBytes: p.canvases.reduce((total, ref) => {
         const c = ref.deref();
-        return total + (c ? c.width * c.height * 4 : 0);
+        return total + (c && !onGpu.has(c) ? c.width * c.height * 4 : 0);
       }, 0),
       textures: p.textures.size,
       textureBytes: sum(p.textures) + sum(p.renderbuffers),
@@ -214,6 +228,43 @@ export function installProbe() {
     return p.frames;
   };
 }
+
+/**
+ * Chrome draws the text of two bars that sit on half pixels in one of two ways,
+ * by chance of when their fonts arrive. Hide those bars before comparing pixels.
+ */
+export function hideUnsteadyText() {
+  const style = document.createElement("style");
+  style.textContent = "#days, #key { visibility: hidden !important }";
+  window.bench.root().append(style);
+}
+
+/**
+ * Developer tools slow down the page and not its workers. This holds back each
+ * answer of an inline worker as if the worker had been `rate` times slower.
+ */
+export function slowWorkers(rate) {
+  const slow = `{
+    const post = self.postMessage.bind(self);
+    let asked;
+    self.addEventListener("message", () => (asked = performance.now()));
+    self.postMessage = (...args) =>
+      setTimeout(post, ${rate - 1} * (performance.now() - asked), ...args);
+  }\n`;
+  const Native = window.Blob;
+  window.Blob = class extends Native {
+    constructor(parts, options) {
+      super(
+        /javascript/.test(options?.type) ? [slow, ...parts] : parts,
+        options,
+      );
+    }
+  };
+}
+
+/** Chrome reports refused WebGL calls as warnings. Each is a missing picture. */
+export const isError = (message) =>
+  message.type() === "error" || /INVALID_|WebGL: too/.test(message.text());
 
 // Pin the calendar only. performance.now() must keep running for timings.
 export function pinDate(now) {

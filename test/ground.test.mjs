@@ -2,9 +2,12 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import * as T from "three";
 import { groundTiles } from "../engine/ground.js";
+import { tileData } from "../engine/tiles.js";
 
 const spacing = 20,
   elevation = (i, j) => 90 * Math.sin(i * 0.7) + 60 * Math.cos(j * 1.1) + i * j;
+const ground = (options) =>
+  groundTiles(tileData({ spacing, elevation, ...options }));
 /** The same ground as one three.js plane. */
 function whole(n, keep = () => true) {
   const g = new T.PlaneGeometry(n * spacing, n * spacing, n, n);
@@ -46,24 +49,24 @@ const triangles = (list) =>
     .sort();
 
 test("tiles cover the ground with the same surface and shading as one mesh", () => {
-  const tiles = groundTiles({ n: 12, spacing, elevation, tile: 4 });
+  const tiles = ground({ n: 12, tile: [4, 4] });
   assert.ok(tiles.length > 1);
   assert.deepEqual(triangles(tiles), triangles([whole(12)]));
 });
 test("a hole for detailed terrain keeps its rim shading", () => {
   const solid = (i, j) => i < 3 || i > 8 || j < 3 || j > 8;
   assert.deepEqual(
-    triangles(groundTiles({ n: 12, spacing, elevation, tile: 6, solid })),
+    triangles(ground({ n: 12, tile: [6, 6], solid })),
     triangles([whole(12, solid)]),
   );
 });
 test("a grid that does not divide into whole tiles loses nothing", () => {
   assert.deepEqual(
-    triangles(groundTiles({ n: 11, spacing, elevation, tile: 4 })),
+    triangles(ground({ n: 11, tile: [4, 3] })),
     triangles([whole(11)]),
   );
   assert.deepEqual(
-    triangles(groundTiles({ n: 3, spacing, elevation, tile: 200 })),
+    triangles(ground({ n: 3, tile: [200, 200] })),
     triangles([whole(3)]),
   );
 });

@@ -17,7 +17,7 @@
 // everywhere.
 import fs from "node:fs";
 import { chromium } from "playwright";
-import { installProbe, pinDate } from "./probe.js";
+import { installProbe, isError, pinDate, slowWorkers } from "./probe.js";
 import { compare, percentile, summarize } from "./report.mjs";
 import { built, bundle, launchOptions, serve } from "./serve.mjs";
 
@@ -48,7 +48,7 @@ const devices = {
     deviceScaleFactor: 1,
     cpu: 1,
   },
-  // A 4x slower main thread and a typical 4G link.
+  // Everything 4x slower, also workers, and a typical 4G link.
   mobile: {
     viewport: { width: 390, height: 844 },
     deviceScaleFactor: 3,
@@ -78,10 +78,11 @@ async function open(browser, device) {
   page.setDefaultTimeout(240000);
   const errors = [];
   page.on("pageerror", (e) => errors.push(e.message));
-  page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
+  page.on("console", (m) => isError(m) && errors.push(m.text()));
   // Fixed daylight keeps scenes identical between runs.
   await page.addInitScript(pinDate, Date.UTC(2026, 11, 27, 17));
   await page.addInitScript(installProbe);
+  if (cpu > 1) await page.addInitScript(slowWorkers, cpu);
   await cdp.send("Performance.enable");
   await cdp.send("Network.enable");
   if (network)
@@ -129,6 +130,7 @@ async function load(browser, device, url) {
     const wait = () => {
       if (!window.bench?.ready || !p.gl || p.triangles < 1000)
         return p.native(wait);
+      p.answered = performance.now();
       p.gl.readPixels(
         0,
         0,
@@ -145,8 +147,15 @@ async function load(browser, device, url) {
   await page.goto(url + "?mountain=" + mountain, { waitUntil: "commit" });
   await page.waitForFunction(() => window.__probe?.shown);
   const m = await metrics(cdp);
+  // The browser reports a long task a moment after it ends.
+  await page.waitForTimeout(300);
   const at = await page.evaluate(() => ({
+    // Reading the pixels waits for the GPU. That wait is not the engine's.
+    long: window.__probe.long
+      .map(([t, d]) => Math.min(t + d, window.__probe.answered) - t)
+      .filter((d) => d > 50),
     shown: window.__probe.shown,
+    answered: window.__probe.answered,
     received: Math.max(
       ...performance.getEntriesByType("resource").map((e) => e.responseEnd),
     ),
@@ -159,8 +168,11 @@ async function load(browser, device, url) {
     result: {
       interactive: at.shown,
       startup: at.shown - at.received,
-      script: m.ScriptDuration * 1000,
+      script: m.ScriptDuration * 1000 - (at.shown - at.answered),
       bytes: at.bytes,
+      // How long the page could not answer, past 50 ms per task.
+      blocked: at.long.reduce((sum, d) => sum + d - 50, 0),
+      longest: Math.max(0, ...at.long),
     },
   };
 }

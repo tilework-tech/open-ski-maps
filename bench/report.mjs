@@ -49,6 +49,8 @@ export function rows(r) {
       add("Load to interactive", d.load.interactive, ms);
       add("Startup after download", d.load.startup, ms);
       add("Script time during load", d.load.script, ms);
+      add("Page blocked during load", d.load.blocked ?? 0, ms);
+      add("Longest block during load", d.load.longest ?? 0, ms);
       add("Transfer", d.load.bytes, mb);
       add("JS heap and arrays", d.heap.total, mb);
       add("2D canvas memory", d.gpu.canvasBytes, mb);

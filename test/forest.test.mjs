@@ -3,12 +3,13 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import * as T from "three";
 import { forest } from "../engine/forest.js";
+import { arrange } from "../engine/prepare.js";
 
 // A wood 12 km across, wider than the distance at which it starts to thin.
 const points = [];
 for (let x = -6000; x < 6000; x += 90)
   for (let z = -6000; z < 6000; z += 90) points.push([x, 40, z, 12]);
-const wood = forest(points, { getExtension: () => null });
+const wood = forest(arrange(points), { getExtension: () => null });
 const focus = new T.Vector3(1800, 150, -900);
 /** Clusters of trees in each block, seen from a heading around the focus. */
 function drawn(heading, distance, tilt = 0.5) {

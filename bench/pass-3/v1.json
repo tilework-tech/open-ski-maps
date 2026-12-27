@@ -1,0 +1,841 @@
+{
+  "label": "v1",
+  "mountain": "killington",
+  "runs": 3,
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "code": 338246,
+  "devices": {
+    "desktop": {
+      "load": {
+        "interactive": 6791.0999999996275,
+        "startup": 6732.799999998882,
+        "script": 301.329,
+        "bytes": 2250104,
+        "blocked": 2118,
+        "longest": 1724
+      },
+      "heap": {
+        "total": 82770119,
+        "arrays": 73204631,
+        "listeners": 197,
+        "nodes": 727
+      },
+      "gpu": {
+        "canvasBytes": 50798740,
+        "textures": 9,
+        "textureBytes": 122601348,
+        "buffers": 216,
+        "bufferBytes": 43153376,
+        "programs": 12
+      },
+      "scenarios": {
+        "idle": {
+          "frames": 44,
+          "interval": {
+            "mean": 68.17954545454549,
+            "p50": 66.70000000000073,
+            "p95": 83.39999999999937,
+            "p99": 145.14300000000054
+          },
+          "js": {
+            "mean": 0.659090909133242,
+            "p50": 0.6999999992549419,
+            "p95": 0.8000000007450581,
+            "p99": 0.9000000007078052
+          },
+          "draws": 15,
+          "triangles": 103337,
+          "uploaded": 168512,
+          "worst": 0.9000000022351742,
+          "layouts": 0,
+          "busy": 0.014298027379585345
+        },
+        "orbit": {
+          "frames": 25,
+          "interval": {
+            "mean": 1297.948,
+            "p50": 1516.5999999999985,
+            "p95": 1599.9800000000002,
+            "p99": 1612.5919999999992
+          },
+          "js": {
+            "mean": 10.79599999986589,
+            "p50": 11.699999999254942,
+            "p95": 14.959999999776482,
+            "p99": 15.304000000283123
+          },
+          "draws": 85.08,
+          "triangles": 1826253.8,
+          "uploaded": 282928.64,
+          "worst": 15.400000000372529,
+          "layouts": 0.36,
+          "busy": 0.010722598819386123
+        },
+        "glide": {
+          "frames": 37,
+          "interval": {
+            "mean": 1316.6162162162163,
+            "p50": 1466.5999999999913,
+            "p95": 1516.620000000004,
+            "p99": 1554.6119999999955
+          },
+          "js": {
+            "mean": 7.918918918818235,
+            "p50": 7.800000000745058,
+            "p95": 10.579999999701977,
+            "p99": 12.499999998509885
+          },
+          "draws": 85.8108108108108,
+          "triangles": 1848237.810810811,
+          "uploaded": 168512,
+          "worst": 12.900000000372529,
+          "layouts": 0,
+          "busy": 0.008022235083892958
+        },
+        "lifts": {
+          "frames": 12,
+          "interval": {
+            "mean": 676.3583333333323,
+            "p50": 266.70000000001164,
+            "p95": 2063.254999999999,
+            "p99": 2679.2109999999984
+          },
+          "js": {
+            "mean": 242.16666666666666,
+            "p50": 1.650000000372529,
+            "p95": 1304.255000001004,
+            "p99": 2529.1710000019907
+          },
+          "draws": 41.25,
+          "triangles": 1104374.8333333333,
+          "uploaded": 1248226.6666666667,
+          "worst": 2835.400000002235,
+          "layouts": 0.08333333333333333,
+          "busy": 0.4186398307517355
+        },
+        "flight": {
+          "frames": 2,
+          "interval": {
+            "mean": 320.8000000000029,
+            "p50": 275,
+            "p95": 377.37499999998397,
+            "p99": 382.0349999999828
+          },
+          "js": {
+            "mean": 5.299999998882413,
+            "p50": 5.299999998882413,
+            "p95": 5.659999999217689,
+            "p99": 5.691999999247491
+          },
+          "draws": 66,
+          "triangles": 1563187,
+          "uploaded": 177584,
+          "worst": 5.699999999254942,
+          "layouts": 2,
+          "busy": 0.015431830169236405
+        },
+        "toggle": {
+          "frames": 52,
+          "interval": {
+            "mean": 57.6903846153845,
+            "p50": 16.75,
+            "p95": 234.1349999999889,
+            "p99": 333.3000000000026
+          },
+          "js": {
+            "mean": 0.4538461538748099,
+            "p50": 0.10000000149011612,
+            "p95": 1.2449999999254944,
+            "p99": 2.2100000008195626
+          },
+          "draws": 8.23076923076923,
+          "triangles": 141185.84615384616,
+          "uploaded": 85564.15384615384,
+          "worst": 2.400000002235174,
+          "layouts": 0.07692307692307693,
+          "busy": 0.027216153228106558
+        },
+        "heavy": {
+          "frames": 25,
+          "interval": {
+            "mean": 1410.6080000000004,
+            "p50": 1683.2999999999884,
+            "p95": 1839.9199999999953,
+            "p99": 1883.276000000016
+          },
+          "js": {
+            "mean": 14.195999999642373,
+            "p50": 14.800000000745058,
+            "p95": 20.37999999821186,
+            "p99": 21.615999999642376
+          },
+          "draws": 85.44,
+          "triangles": 1838109,
+          "uploaded": 177584,
+          "worst": 22,
+          "layouts": 0.16,
+          "busy": 0.012262824402976179
+        },
+        "heavyIdle": {
+          "frames": 13,
+          "interval": {
+            "mean": 149.99230769230724,
+            "p50": 150,
+            "p95": 156.70000000000582,
+            "p99": 164.62000000000583
+          },
+          "js": {
+            "mean": 0.9615384621115831,
+            "p50": 0.9000000022351742,
+            "p95": 1.1000000014901161,
+            "p99": 1.1000000014901161
+          },
+          "draws": 15,
+          "triangles": 103337,
+          "uploaded": 177584,
+          "worst": 1.1000000014901161,
+          "layouts": 0,
+          "busy": 0.009760676721630689
+        },
+        "rain": {
+          "frames": 25,
+          "interval": {
+            "mean": 1383.9479999999994,
+            "p50": 1633.2999999999884,
+            "p95": 1783.2799999999872,
+            "p99": 1858.6080000000086
+          },
+          "js": {
+            "mean": 13.164000000059605,
+            "p50": 14.099999997764826,
+            "p95": 17.119999999180436,
+            "p99": 18.440000000298024
+          },
+          "draws": 85.44,
+          "triangles": 1838109,
+          "uploaded": 177584,
+          "worst": 18.5,
+          "layouts": 0.08,
+          "busy": 0.01135062041899405
+        },
+        "recompiled": 18
+      },
+      "switch": {
+        "empty": {
+          "heap": {
+            "total": 3498656,
+            "arrays": 849504,
+            "listeners": 13,
+            "nodes": 26
+          },
+          "gpu": {
+            "canvasBytes": 0,
+            "textures": 0,
+            "textureBytes": 0,
+            "buffers": 0,
+            "bufferBytes": 0,
+            "programs": 0
+          }
+        },
+        "visits": [
+          {
+            "slug": "killington",
+            "took": 6436.20000000298,
+            "open": {
+              "heap": {
+                "total": 82753171,
+                "arrays": 73204631,
+                "listeners": 197,
+                "nodes": 727
+              },
+              "gpu": {
+                "canvasBytes": 50798740,
+                "textures": 9,
+                "textureBytes": 122601348,
+                "buffers": 216,
+                "bufferBytes": 43153376,
+                "programs": 12
+              }
+            },
+            "closed": {
+              "heap": {
+                "total": 5979095,
+                "arrays": 887975,
+                "listeners": 13,
+                "nodes": 26
+              },
+              "gpu": {
+                "canvasBytes": 0,
+                "textures": 2,
+                "textureBytes": 8,
+                "buffers": 0,
+                "bufferBytes": 0,
+                "programs": 12
+              }
+            }
+          },
+          {
+            "slug": "bolton-valley",
+            "took": 6527.800000000745,
+            "open": {
+              "heap": {
+                "total": 78833587,
+                "arrays": 70513239,
+                "listeners": 107,
+                "nodes": 613
+              },
+              "gpu": {
+                "canvasBytes": 67575952,
+                "textures": 11,
+                "textureBytes": 144970972,
+                "buffers": 181,
+                "bufferBytes": 42343256,
+                "programs": 24
+              }
+            },
+            "closed": {
+              "heap": {
+                "total": 6212846,
+                "arrays": 887986,
+                "listeners": 13,
+                "nodes": 26
+              },
+              "gpu": {
+                "canvasBytes": 0,
+                "textures": 4,
+                "textureBytes": 16,
+                "buffers": 0,
+                "bufferBytes": 0,
+                "programs": 24
+              }
+            }
+          },
+          {
+            "slug": "whiteface",
+            "took": 6526.599999997765,
+            "open": {
+              "heap": {
+                "total": 78493928,
+                "arrays": 70226088,
+                "listeners": 112,
+                "nodes": 617
+              },
+              "gpu": {
+                "canvasBytes": 50798740,
+                "textures": 13,
+                "textureBytes": 122601364,
+                "buffers": 209,
+                "bufferBytes": 44241140,
+                "programs": 36
+              }
+            },
+            "closed": {
+              "heap": {
+                "total": 6342606,
+                "arrays": 887986,
+                "listeners": 13,
+                "nodes": 26
+              },
+              "gpu": {
+                "canvasBytes": 0,
+                "textures": 6,
+                "textureBytes": 24,
+                "buffers": 0,
+                "bufferBytes": 0,
+                "programs": 36
+              }
+            }
+          },
+          {
+            "slug": "stowe",
+            "took": 6533.800000000745,
+            "open": {
+              "heap": {
+                "total": 79850105,
+                "arrays": 70647881,
+                "listeners": 121,
+                "nodes": 633
+              },
+              "gpu": {
+                "canvasBytes": 50798740,
+                "textures": 15,
+                "textureBytes": 122601372,
+                "buffers": 205,
+                "bufferBytes": 42679252,
+                "programs": 48
+              }
+            },
+            "closed": {
+              "heap": {
+                "total": 6429062,
+                "arrays": 887986,
+                "listeners": 13,
+                "nodes": 26
+              },
+              "gpu": {
+                "canvasBytes": 0,
+                "textures": 8,
+                "textureBytes": 32,
+                "buffers": 0,
+                "bufferBytes": 0,
+                "programs": 48
+              }
+            }
+          },
+          {
+            "slug": "killington",
+            "took": 6510.900000002235,
+            "open": {
+              "heap": {
+                "total": 83429768,
+                "arrays": 73204660,
+                "listeners": 197,
+                "nodes": 727
+              },
+              "gpu": {
+                "canvasBytes": 50798740,
+                "textures": 17,
+                "textureBytes": 122601380,
+                "buffers": 216,
+                "bufferBytes": 43153376,
+                "programs": 60
+              }
+            },
+            "closed": {
+              "heap": {
+                "total": 6582926,
+                "arrays": 887986,
+                "listeners": 13,
+                "nodes": 26
+              },
+              "gpu": {
+                "canvasBytes": 0,
+                "textures": 10,
+                "textureBytes": 40,
+                "buffers": 0,
+                "bufferBytes": 0,
+                "programs": 60
+              }
+            }
+          }
+        ]
+      }
+    },
+    "mobile": {
+      "load": {
+        "interactive": 11213.199999999255,
+        "startup": 8665.599999997765,
+        "script": 610.215000000745,
+        "bytes": 2250104,
+        "blocked": 5036,
+        "longest": 3584
+      },
+      "heap": {
+        "total": 82800343,
+        "arrays": 73204631,
+        "listeners": 197,
+        "nodes": 727
+      },
+      "gpu": {
+        "canvasBytes": 50798740,
+        "textures": 9,
+        "textureBytes": 115936668,
+        "buffers": 212,
+        "bufferBytes": 42548704,
+        "programs": 12
+      },
+      "scenarios": {
+        "idle": {
+          "frames": 50,
+          "interval": {
+            "mean": 59.99599999999999,
+            "p50": 66.59999999999854,
+            "p95": 100,
+            "p99": 108.68000000000224
+          },
+          "js": {
+            "mean": 1.9999999999254943,
+            "p50": 1.849999999627471,
+            "p95": 3.5100000001490113,
+            "p99": 5.9880000011622965
+          },
+          "draws": 15,
+          "triangles": 103337,
+          "uploaded": 168512,
+          "worst": 6.900000002235174,
+          "layouts": 0,
+          "busy": 0.04967670368399546
+        },
+        "orbit": {
+          "frames": 25,
+          "interval": {
+            "mean": 855.9639999999999,
+            "p50": 999.9000000000015,
+            "p95": 1079.9800000000018,
+            "p99": 1108.6079999999997
+          },
+          "js": {
+            "mean": 34.672000000029804,
+            "p50": 34.19999999925494,
+            "p95": 49.22000000104308,
+            "p99": 53.02799999907613
+          },
+          "draws": 67.12,
+          "triangles": 1555468.6,
+          "uploaded": 282928.64,
+          "worst": 53.69999999925494,
+          "layouts": 0.04,
+          "busy": 0.047316660552474195
+        },
+        "glide": {
+          "frames": 37,
+          "interval": {
+            "mean": 889.1513513513513,
+            "p50": 983.3000000000029,
+            "p95": 1066.5199999999998,
+            "p99": 1066.6639999999977
+          },
+          "js": {
+            "mean": 24.983783783642828,
+            "p50": 23.700000002980232,
+            "p95": 37.559999998658895,
+            "p99": 39.48000000163913
+          },
+          "draws": 68.13513513513513,
+          "triangles": 1586599.7027027027,
+          "uploaded": 168512,
+          "worst": 40.20000000298023,
+          "layouts": 0,
+          "busy": 0.03695584994384885
+        },
+        "lifts": {
+          "frames": 14,
+          "interval": {
+            "mean": 416.6461538461545,
+            "p50": 449.90000000000873,
+            "p95": 746.6000000000059,
+            "p99": 848.729000000007
+          },
+          "js": {
+            "mean": 57.2846153851312,
+            "p50": 8,
+            "p95": 308.6600000001491,
+            "p99": 469.3749999992544
+          },
+          "draws": 35.285714285714285,
+          "triangles": 1089404.5714285714,
+          "uploaded": 964917.4285714285,
+          "worst": 524.1999999992549,
+          "layouts": 0,
+          "busy": 0.17514354289501546
+        },
+        "flight": {
+          "frames": 3,
+          "interval": {
+            "mean": 275,
+            "p50": 275,
+            "p95": 372.47000000000264,
+            "p99": 381.13400000000286
+          },
+          "js": {
+            "mean": 20.899999999751646,
+            "p50": 21.199999999254942,
+            "p95": 25.519999999925496,
+            "p99": 25.9039999999851
+          },
+          "draws": 73.33333333333333,
+          "triangles": 1550387,
+          "uploaded": 177584,
+          "worst": 26,
+          "layouts": 1.6666666666666667,
+          "busy": 0.0573922878436501
+        },
+        "toggle": {
+          "frames": 38,
+          "interval": {
+            "mean": 78.50526315789504,
+            "p50": 49.90000000000873,
+            "p95": 383.24999999999636,
+            "p99": 418.31500000000153
+          },
+          "js": {
+            "mean": 2.074285714221852,
+            "p50": 1.699999999254942,
+            "p95": 7.825000001490114,
+            "p99": 9.297999999523162
+          },
+          "draws": 13.157894736842104,
+          "triangles": 222520.63157894736,
+          "uploaded": 117087.78947368421,
+          "worst": 9.399999998509884,
+          "layouts": 0.10526315789473684,
+          "busy": 0.08071844035033357
+        },
+        "heavy": {
+          "frames": 25,
+          "interval": {
+            "mean": 944.6279999999999,
+            "p50": 1099.8999999999942,
+            "p95": 1213.279999999993,
+            "p99": 1229.2920000000001
+          },
+          "js": {
+            "mean": 53.56399999991059,
+            "p50": 56.19999999925494,
+            "p95": 78.72000000029803,
+            "p99": 82.94000000074506
+          },
+          "draws": 67.28,
+          "triangles": 1561430.6,
+          "uploaded": 177584,
+          "worst": 83.80000000074506,
+          "layouts": 0.6,
+          "busy": 0.06601276145056226
+        },
+        "heavyIdle": {
+          "frames": 21,
+          "interval": {
+            "mean": 92.85714285714286,
+            "p50": 99.89999999999418,
+            "p95": 166.70000000001164,
+            "p99": 179.90000000001166
+          },
+          "js": {
+            "mean": 2.819047619189535,
+            "p50": 3.100000001490116,
+            "p95": 4.899999998509884,
+            "p99": 5.939999999105932
+          },
+          "draws": 15,
+          "triangles": 103337,
+          "uploaded": 177584,
+          "worst": 6.199999999254942,
+          "layouts": 0,
+          "busy": 0.046204225787180093
+        },
+        "rain": {
+          "frames": 25,
+          "interval": {
+            "mean": 923.96,
+            "p50": 1083.2999999999884,
+            "p95": 1176.6399999999908,
+            "p99": 1192.007999999996
+          },
+          "js": {
+            "mean": 48.51199999958277,
+            "p50": 53.5,
+            "p95": 64.63999999985099,
+            "p99": 70.27999999940396
+          },
+          "draws": 67.28,
+          "triangles": 1561430.6,
+          "uploaded": 177584,
+          "worst": 70.39999999850988,
+          "layouts": 0.56,
+          "busy": 0.061242887612173974
+        },
+        "recompiled": 18
+      },
+      "switch": {
+        "empty": {
+          "heap": {
+            "total": 3541044,
+            "arrays": 849504,
+            "listeners": 13,
+            "nodes": 26
+          },
+          "gpu": {
+            "canvasBytes": 0,
+            "textures": 0,
+            "textureBytes": 0,
+            "buffers": 0,
+            "bufferBytes": 0,
+            "programs": 0
+          }
+        },
+        "visits": [
+          {
+            "slug": "killington",
+            "took": 8519.5,
+            "open": {
+              "heap": {
+                "total": 82797499,
+                "arrays": 73204631,
+                "listeners": 197,
+                "nodes": 727
+              },
+              "gpu": {
+                "canvasBytes": 50798740,
+                "textures": 9,
+                "textureBytes": 115936668,
+                "buffers": 212,
+                "bufferBytes": 42548704,
+                "programs": 12
+              }
+            },
+            "closed": {
+              "heap": {
+                "total": 6005619,
+                "arrays": 887975,
+                "listeners": 13,
+                "nodes": 26
+              },
+              "gpu": {
+                "canvasBytes": 0,
+                "textures": 2,
+                "textureBytes": 8,
+                "buffers": 0,
+                "bufferBytes": 0,
+                "programs": 12
+              }
+            }
+          },
+          {
+            "slug": "bolton-valley",
+            "took": 7830.900000002235,
+            "open": {
+              "heap": {
+                "total": 78901563,
+                "arrays": 70513239,
+                "listeners": 107,
+                "nodes": 613
+              },
+              "gpu": {
+                "canvasBytes": 67575952,
+                "textures": 11,
+                "textureBytes": 138306292,
+                "buffers": 182,
+                "bufferBytes": 42467992,
+                "programs": 24
+              }
+            },
+            "closed": {
+              "heap": {
+                "total": 6242250,
+                "arrays": 887986,
+                "listeners": 13,
+                "nodes": 26
+              },
+              "gpu": {
+                "canvasBytes": 0,
+                "textures": 4,
+                "textureBytes": 16,
+                "buffers": 0,
+                "bufferBytes": 0,
+                "programs": 24
+              }
+            }
+          },
+          {
+            "slug": "whiteface",
+            "took": 7786.300000000745,
+            "open": {
+              "heap": {
+                "total": 78558080,
+                "arrays": 70226088,
+                "listeners": 112,
+                "nodes": 617
+              },
+              "gpu": {
+                "canvasBytes": 50798740,
+                "textures": 13,
+                "textureBytes": 115936684,
+                "buffers": 199,
+                "bufferBytes": 43140020,
+                "programs": 36
+              }
+            },
+            "closed": {
+              "heap": {
+                "total": 6374962,
+                "arrays": 887986,
+                "listeners": 13,
+                "nodes": 26
+              },
+              "gpu": {
+                "canvasBytes": 0,
+                "textures": 6,
+                "textureBytes": 24,
+                "buffers": 0,
+                "bufferBytes": 0,
+                "programs": 36
+              }
+            }
+          },
+          {
+            "slug": "stowe",
+            "took": 8022.699999999255,
+            "open": {
+              "heap": {
+                "total": 79914321,
+                "arrays": 70647881,
+                "listeners": 121,
+                "nodes": 633
+              },
+              "gpu": {
+                "canvasBytes": 50798740,
+                "textures": 15,
+                "textureBytes": 115936692,
+                "buffers": 205,
+                "bufferBytes": 42408596,
+                "programs": 48
+              }
+            },
+            "closed": {
+              "heap": {
+                "total": 6454934,
+                "arrays": 887986,
+                "listeners": 13,
+                "nodes": 26
+              },
+              "gpu": {
+                "canvasBytes": 0,
+                "textures": 8,
+                "textureBytes": 32,
+                "buffers": 0,
+                "bufferBytes": 0,
+                "programs": 48
+              }
+            }
+          },
+          {
+            "slug": "killington",
+            "took": 8238.39999999851,
+            "open": {
+              "heap": {
+                "total": 83458004,
+                "arrays": 73204660,
+                "listeners": 197,
+                "nodes": 727
+              },
+              "gpu": {
+                "canvasBytes": 50798740,
+                "textures": 17,
+                "textureBytes": 115936700,
+                "buffers": 212,
+                "bufferBytes": 42548704,
+                "programs": 60
+              }
+            },
+            "closed": {
+              "heap": {
+                "total": 6606750,
+                "arrays": 887986,
+                "listeners": 13,
+                "nodes": 26
+              },
+              "gpu": {
+                "canvasBytes": 0,
+                "textures": 10,
+                "textureBytes": 40,
+                "buffers": 0,
+                "bufferBytes": 0,
+                "programs": 60
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

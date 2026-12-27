@@ -226,3 +226,11 @@ test("a retired lift is never open and has no wait, whatever the status file say
     }
   }
 });
+test("a grid with too little or too much data is refused", () => {
+  const spec = { size: 10, type: "uint8" };
+  for (const cells of [81, 144])
+    assert.throws(
+      () => decodeGrid(encodeGrid(new Uint8Array(cells), cells ** 0.5), spec),
+      /does not match size 10/,
+    );
+});
