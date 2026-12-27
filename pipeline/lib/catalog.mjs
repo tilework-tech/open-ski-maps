@@ -11,11 +11,16 @@ const codes = {
   "Rhode Island": "RI",
   "New Jersey": "NJ",
   Pennsylvania: "PA",
+  Maryland: "MD",
   "West Virginia": "WV",
   Virginia: "VA",
   "North Carolina": "NC",
+  Tennessee: "TN",
   Québec: "QC",
   Ontario: "ON",
+  "New Brunswick": "NB",
+  "Nova Scotia": "NS",
+  "Newfoundland and Labrador": "NL",
 };
 export const findEntry = (catalog, slug) =>
   catalog.find((m) => m.slug === slug || m.aliases?.includes(slug));

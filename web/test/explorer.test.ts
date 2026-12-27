@@ -13,6 +13,27 @@ test('a tight group breaks into pairs then single mountains as scale increases',
   expect(sizes(4)).toEqual([2, 2])
   expect(sizes(16)).toEqual([1, 1, 1, 1])
 })
+test('the closest pins merge first, and the first of two equal pairs wins', () => {
+  const merged = (...points: number[][]) =>
+    cluster(
+      points.map(([x, y], id) => ({ x, y, id })),
+      44,
+    ).map((g) => g.members.map((m) => m.id).sort())
+  expect(merged([0, 0], [40, 0], [70, 0])).toEqual([[0], [1, 2]])
+  expect(merged([30, 10], [0, 0], [0, 20], [60, 10])).toEqual([[0, 1, 2], [3]])
+})
+test('at every scale the pins have room, and none gets lost', () => {
+  const points = MountainRegistry.map((m) => ({ x: m.center[0], y: m.center[1], slug: m.slug }))
+  for (const zoom of [5, 20, 100, 500]) {
+    const groups = cluster(
+      points.map((p) => ({ ...p, x: p.x * zoom, y: p.y * zoom })),
+      44,
+    )
+    expect(groups.flatMap((g) => g.members.map((m) => m.slug)).sort()).toEqual(points.map((p) => p.slug).sort())
+    for (const [i, a] of groups.entries())
+      for (const b of groups.slice(i + 1)) expect(Math.hypot(a.x - b.x, a.y - b.y)).toBeGreaterThanOrEqual(44)
+  }
+})
 test('distances use miles along a great circle', () => {
   expect(distance([0, 0], [0, 1])).toBeCloseTo(69.09, 1)
 })

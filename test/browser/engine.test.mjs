@@ -19,7 +19,7 @@ before(async () => {
     root,
     configFile: false,
     logLevel: "error",
-    server: { port: 0, host: "127.0.0.1", hmr: false },
+    server: { port: 0, host: "127.0.0.1", hmr: false, watch: null },
     optimizeDeps: { entries: ["test/browser/page.html"] },
   });
   await server.listen();
@@ -197,15 +197,27 @@ for (const [name, { open: decode, source }] of Object.entries(mountains))
         exact: true,
       });
       assert.equal((await trace())[amber] ?? 0, 0);
-      await hud.click();
-      await frames();
-      assert.ok((await trace())[amber] > 10);
-      await click("Layers");
-      const control = page.getByRole("switch", { name: "Backcountry routes" });
-      assert.ok(await control.isChecked());
-      await control.click();
-      assert.equal(await hud.getAttribute("aria-pressed"), "false");
-      await click("Layers");
+      const routes = pack.offmap.filter((f) => f.kind !== "track");
+      if (!routes.length) assert.ok(await hud.isHidden());
+      else {
+        await hud.click();
+        await frames();
+        // Some hills only have routes beyond the edge of the overview.
+        const { target, width_m } =
+          pack.mountain.cameras[Math.max(0, overhead)];
+        const near = ([x, z]) =>
+          Math.hypot(x - target[0], z - target[1]) < width_m / 4;
+        if (routes.some((f) => f.path?.some(near)))
+          assert.ok((await trace())[amber] > 10);
+        await click("Layers");
+        const control = page.getByRole("switch", {
+          name: "Backcountry routes",
+        });
+        assert.ok(await control.isChecked());
+        await control.click();
+        assert.equal(await hud.getAttribute("aria-pressed"), "false");
+        await click("Layers");
+      }
 
       // Time and weather are separate
       await click("Night");
@@ -227,11 +239,17 @@ for (const [name, { open: decode, source }] of Object.entries(mountains))
 
       // Lift cards, hotkeys and motion
       await page.evaluate(() => map.camera(0));
-      const lift = pack.lifts.find((l) => pack.ops.wait(l, false) > 0);
-      await ui.find(lift.name);
+      // A hill that closed for good has no lift with a wait, or one that moves.
+      const running = pack.lifts.find((l) => pack.ops.wait(l, false) > 0),
+        lift = running ?? pack.lifts[0];
+      // Find can list a station with the lift's name first.
+      await page.evaluate((id) => map.select(id), lift.id);
       const card = $("#feature");
       assert.ok((await card.innerText()).includes(lift.name));
-      assert.match(await card.innerText(), /Illustrative wait/);
+      assert.match(
+        await card.innerText(),
+        running ? /Illustrative wait/ : /Closed/,
+      );
       if (setup.touch) await click("Bottom");
       else await page.keyboard.press("b");
       assert.equal(
@@ -240,7 +258,7 @@ for (const [name, { open: decode, source }] of Object.entries(mountains))
           .getAttribute("aria-pressed"),
         "true",
       );
-      if (!flat) {
+      if (!flat && running) {
         const a = await ui.shot(`${name} ${size} lift`);
         let moved = 0;
         for (let i = 0; i < 10 && moved <= 20; i++) {
@@ -475,13 +493,18 @@ test("page keys belong to the page until the map is in use", async (t) => {
     document.body.style.height = "4000px";
     map.set({ paused: true });
   });
+  // The browser scrolls the page for an arrow key that nobody claims. Software
+  // rendering can delay that scroll by seconds, so watch the claim instead.
+  await page.evaluate(() => {
+    window.claims = [];
+    addEventListener("keydown", (e) => {
+      if (e.key === "ArrowDown") claims.push(e.defaultPrevented);
+    });
+  });
+  const claims = () => page.evaluate(() => claims.splice(0));
   await page.mouse.move(5, 5);
   await page.keyboard.press("ArrowDown");
-  await page.waitForFunction(() => scrollY > 0);
-  // Let the page's own scroll animation finish before resetting it.
-  await page.waitForTimeout(600);
-  await page.evaluate(() => scrollTo(0, 0));
-  await page.waitForFunction(() => scrollY === 0);
+  assert.deepEqual(await claims(), [false]);
   await page.mouse.click(700, 400);
   await page.keyboard.press("Escape");
   const before = await ui.shot("keys");
@@ -489,7 +512,7 @@ test("page keys belong to the page until the map is in use", async (t) => {
   await page.waitForTimeout(400);
   await page.keyboard.up("ArrowDown");
   await ui.frames();
-  assert.equal(await page.evaluate(() => scrollY), 0);
+  assert.deepEqual([...new Set(await claims())], [true]);
   assert.ok(changed(before, await ui.shot("keys")) > 1000, "the map pans");
 });
 

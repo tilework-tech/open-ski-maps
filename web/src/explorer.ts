@@ -2,30 +2,46 @@ import type { Mountain } from './registry'
 
 export type Point = { x: number; y: number }
 export function cluster<T extends Point>(points: T[], radius: number) {
-  const groups = points.map((p) => ({ x: p.x, y: p.y, members: [p] }))
+  const groups = points.map((p) => ({ x: p.x, y: p.y, members: [p], next: -1, gap: radius, merged: false }))
+  // Every group remembers its nearest later neighbor, so that a merge rechecks only a few.
+  const look = (i: number) => {
+    const g = groups[i]
+    g.next = -1
+    g.gap = radius
+    for (let j = i + 1; j < groups.length; j++) consider(g, j)
+  }
+  const consider = (g: (typeof groups)[number], j: number) => {
+    const other = groups[j]
+    const d = other.merged ? Infinity : Math.hypot(g.x - other.x, g.y - other.y)
+    // Of two neighbors just as near, the earlier one wins.
+    if (d < g.gap || (d === g.gap && j < g.next)) {
+      g.gap = d
+      g.next = j
+    }
+  }
+  groups.forEach((_, i) => look(i))
   // Merge nearest neighbors until all screen-space targets have room.
-  while (groups.length > 1) {
-    let nearest = radius,
-      a = -1,
-      b = -1
-    for (let i = 0; i < groups.length; i++)
-      for (let j = i + 1; j < groups.length; j++) {
-        const d = Math.hypot(groups[i].x - groups[j].x, groups[i].y - groups[j].y)
-        if (d < nearest) {
-          nearest = d
-          a = i
-          b = j
-        }
-      }
+  for (;;) {
+    let a = -1
+    groups.forEach((g, i) => {
+      if (!g.merged && g.next >= 0 && (a < 0 || g.gap < groups[a].gap)) a = i
+    })
     if (a < 0) break
     const g = groups[a],
-      other = groups.splice(b, 1)[0]
+      b = g.next,
+      other = groups[b]
+    other.merged = true
     g.members.push(...other.members)
     const weight = other.members.length / g.members.length
     g.x += (other.x - g.x) * weight
     g.y += (other.y - g.y) * weight
+    groups.forEach((h, i) => {
+      if (h.merged) return
+      if (i === a || h.next === a || h.next === b) look(i)
+      else if (i < a) consider(h, a)
+    })
   }
-  return groups
+  return groups.filter((g) => !g.merged).map(({ x, y, members }) => ({ x, y, members }))
 }
 export function distance([lon, lat]: number[], [lng, y]: number[]) {
   const rad = Math.PI / 180

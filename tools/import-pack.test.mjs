@@ -95,6 +95,11 @@ test.each([
   ['Virginia', 'VA'],
   ['North Carolina', 'NC'],
   ['Ontario', 'ON'],
+  ['Maryland', 'MD'],
+  ['Tennessee', 'TN'],
+  ['New Brunswick', 'NB'],
+  ['Nova Scotia', 'NS'],
+  ['Newfoundland and Labrador', 'NL'],
   // On the state line. The first state holds the base.
   ['New York / Massachusetts', 'NY'],
 ])('a new mountain in %s joins region %s', async (state, region) => {
