@@ -1,0 +1,19 @@
+{
+  "summit": [
+    44.1269743,
+    -72.9279397,
+    1210
+  ],
+  "base": [
+    44.1358713,
+    -72.8956993,
+    495
+  ],
+  "grid": "BTV/101,42",
+  "station": "KMPV",
+  "points": [
+    "Lincoln Peak",
+    "Gate House Lodge"
+  ],
+  "source": "OSM positions and USGS 3DEP 1 m bare-earth elevations. NWS points API and first listed station."
+}

@@ -1,0 +1,192 @@
+{
+  "labels": [
+    {
+      "key": "Stark's Nest",
+      "description": "Warming hut by the Long Trail, just north of the Single Chair’s upper station.",
+      "lodge": true,
+      "near": "Single Chair",
+      "name": "Stark's Nest",
+      "url": "https://www.madriverglen.com/",
+      "x": -321,
+      "z": 809,
+      "peak": false
+    },
+    {
+      "key": "Basebox",
+      "description": "The main base building beside the Single Chair loading area.",
+      "lodge": true,
+      "near": "Single Chair",
+      "base": true,
+      "name": "Basebox",
+      "url": "https://www.madriverglen.com/",
+      "x": 706,
+      "z": -396,
+      "peak": false
+    },
+    {
+      "key": "Stark Mountain",
+      "description": "The summit lies south of the Single Chair and Stark’s Nest on the ridge.",
+      "name": "Stark Mountain",
+      "url": "https://www.madriverglen.com/",
+      "x": -152,
+      "z": 1647,
+      "peak": true
+    },
+    {
+      "key": "Sunnyside Warming Hut",
+      "description": "A small shelter at the top of the Sunnyside Double.",
+      "lodge": true,
+      "near": "Sunnyside Double",
+      "name": "Sunnyside Warming Hut",
+      "url": "https://www.madriverglen.com/",
+      "x": -624,
+      "z": -268,
+      "peak": false
+    }
+  ],
+  "cameras": [
+    "Stark Mountain",
+    "Single Chair",
+    "Paradise & Chute",
+    "Top-down",
+    "Sunnyside"
+  ],
+  "views": [
+    [
+      140,
+      148,
+      80,
+      2970,
+      1260,
+      -2160
+    ],
+    [
+      165,
+      266,
+      288,
+      1530,
+      825,
+      -405
+    ],
+    [
+      -265,
+      450,
+      550,
+      455,
+      590,
+      -824
+    ],
+    [
+      0,
+      150,
+      200,
+      0,
+      5150,
+      1
+    ],
+    [
+      -40,
+      245,
+      -385,
+      1370,
+      674,
+      -330
+    ]
+  ],
+  "mobileViews": [
+    [
+      90,
+      220,
+      0,
+      2700,
+      1820,
+      -2850
+    ],
+    null,
+    null,
+    null,
+    null
+  ],
+  "relief": [
+    [
+      140,
+      80,
+      3250
+    ],
+    [
+      165,
+      288,
+      2140
+    ],
+    [
+      -265,
+      550,
+      1550
+    ],
+    [
+      0,
+      200,
+      3480
+    ],
+    [
+      -40,
+      -385,
+      2100
+    ]
+  ],
+  "readings": [
+    [
+      140,
+      80
+    ],
+    [
+      165,
+      288
+    ],
+    [
+      -265,
+      550
+    ],
+    [
+      0,
+      200
+    ],
+    [
+      -40,
+      -385
+    ]
+  ],
+  "areas": [
+    [
+      "Stark's Nest",
+      0
+    ],
+    [
+      "Basebox",
+      1
+    ],
+    [
+      "Stark Mountain",
+      2
+    ],
+    [
+      "Sunnyside Warming Hut",
+      3
+    ]
+  ],
+  "weather": {
+    "summit": [
+      44.1917116,
+      -72.9310139,
+      1108
+    ],
+    "base": [
+      44.2025657,
+      -72.9181744,
+      504
+    ],
+    "forecast": "https://api.weather.gov/gridpoints/BTV/100,45/forecast/hourly",
+    "station": "https://api.weather.gov/stations/KMPV/observations?limit=240"
+  },
+  "credits": "USGS 3DEP VT Statewide A23 · 3DHP · Mapzen · Canopy adapted from Meta and WRI (2026) CC BY 4.0 · imagery © 2016 Vantor · ESA WorldCover 2021 v200 CC BY 4.0 · Open-Meteo CC BY 4.0 · NWS Burlington"
+}

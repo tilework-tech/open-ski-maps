@@ -1,3 +1,4 @@
+import { inflateSync } from 'node:zlib'
 import { expect, test } from 'vitest'
 import { cluster, distance, selectMountains } from '../src/explorer'
 import { MountainRegistry, loadMountainPack } from '../src/registry'
@@ -35,3 +36,14 @@ test('available packs can be loaded and missing or unknown packs fail clearly', 
   await expect(loadMountainPack('killington')).resolves.toBeTruthy()
   await expect(loadMountainPack('unknown')).rejects.toThrow(/unavailable/i)
 })
+
+test.each(['sugarbush', 'mad-river-glen'])(
+  'the %s pack has usable elevation and named lifts',
+  async (slug) => {
+    const pack = await loadMountainPack(slug)
+    expect(pack.osm.lifts.some((lift: { name: string }) => lift.name.length > 0)).toBe(true)
+    const elevations = inflateSync(Buffer.from(pack.field.h, 'base64'))
+    expect(elevations.byteLength).toBe(1201 * 1201 * 2)
+    expect(elevations.readUInt16LE(0)).not.toBe(elevations.readUInt16LE(1201 * 600 * 2))
+  },
+)

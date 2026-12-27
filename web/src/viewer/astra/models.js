@@ -2,8 +2,8 @@
 import * as T from "three";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import { batch } from "./parts.js";
-import { tower, terminal } from "./line.js";
-import { chair } from "./chair.js";
+import { tower, terminal, lattice, vintageStation } from "./line.js";
+import { chair, singleChair } from "./chair.js";
 import { gondola } from "./gondola.js";
 
 const assets = new Map();
@@ -97,7 +97,11 @@ export function geometry(kind, close) {
   const key = kind + close;
   if (!assets.has(key)) {
     let model;
-    if (!close || kind === "platter") model = proxy(kind);
+    if (kind === "chair1") model = singleChair(close);
+    else if (kind === "lattice") model = lattice(close);
+    else if (["vault", "truss", "unload"].includes(kind))
+      model = vintageStation(kind, close);
+    else if (!close || kind === "platter") model = proxy(kind);
     else if (kind === "gondola") model = gondola();
     else if (kind === "bubble") model = chair(6);
     else if (kind === "tower") model = tower(2);

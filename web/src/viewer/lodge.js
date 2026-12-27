@@ -1,8 +1,10 @@
+import { showLodge as basicLodge } from "./basic-lodge";
 import { scene, mountain } from "./data";
 export const isLodge = (f) =>
-  !!f?.url && Object.hasOwn(scene.guide ?? {}, f.name);
+  !!f?.lodge || (!!f?.url && Object.hasOwn(scene.guide ?? {}, f.name));
 const reports = new Map();
 export function showLodge(panel, f, state, feet, official, clear) {
+  if (f.lodge) return basicLodge(panel, f, state, feet, official, clear);
   const [name, food, bar, services, popularity] = scene.guide[f.name];
   const weekend = /Sat|Sun/.test(
     new Intl.DateTimeFormat("en-US", {

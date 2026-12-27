@@ -292,6 +292,14 @@ export function world(canvas, context, state, place) {
   }
   function camera(i, instant = false) {
     const narrow = w / h < 0.86;
+    if (state.scene.mobileViews) {
+      const mobile = narrow && state.scene.mobileViews[i];
+      const [x,y,z,dx,dy,dz] = mobile || state.scene.views[i];
+      const focus = new T.Vector3(x,y,z);
+      const offset = new T.Vector3(dx,dy,dz).multiplyScalar(narrow && !mobile ? 1.28 : 1);
+      move(focus,focus.clone().add(offset),instant);
+      return;
+    }
     const [x, y, z, dx, rise, dz] =
       narrow && i === 4 && state.scene.narrow
         ? state.scene.narrow

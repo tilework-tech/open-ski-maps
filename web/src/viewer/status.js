@@ -7,6 +7,7 @@ function seedFor(feature) {
   return seed;
 }
 export function closed(f, previous) {
+  if (f.seats && f.demoClosed) return !!f.demoClosed[+previous];
   if (f.seats && scene.closures)
     return scene.closures[+previous].includes(f.name);
   return (seedFor(f) + (previous ? 2 : 4)) % 5 === 0;

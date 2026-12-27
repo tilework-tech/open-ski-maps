@@ -58,6 +58,10 @@ Do not add OpenStreetMap data to these files either. They are MIT licensed, and 
 3. To activate the 3D view, place the new mountain’s baked v6 files under `mountains/<slug>/pack/`. This works without the contribution layers. [Required filenames](mountains/schema/pack-files.json) are shared between the registry and the file check. No edits to the UI or status are necessary. Rebuild after adding or replacing pack files.
 4. Run `npm run check:mountains`, then verify the pin, row, deep link and switcher. The file check verifies presence. Inspect the data and rendering separately.
 
+### Import a Vermont Wave 2 pack
+
+After registering the slug, run `npm run import:pack -- /path/to/mountains/<slug>` with the complete unpacked v1 directory. This adapter expects the Wave 2 presentation, lift specifications and source records. It keeps the local projection from `config.json`, resolves place labels against the vectors and writes the viewer files and source notes. Review the weather and data credits for other sources. It refuses to overwrite an existing pack. Run the checks above and rebuild.
+
 ### Render pack inputs
 
 - `mountain.json` holds a unique `id`, `latitude`, `longitude`, `eastScale` and `southScale` in meters per degree. Local X increases east and Z south. Include reviewed access metadata when available.

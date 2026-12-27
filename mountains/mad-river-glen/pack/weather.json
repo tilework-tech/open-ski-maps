@@ -1,0 +1,19 @@
+{
+  "summit": [
+    44.1917116,
+    -72.9310139,
+    1108
+  ],
+  "base": [
+    44.2025657,
+    -72.9181744,
+    504
+  ],
+  "grid": "BTV/100,45",
+  "station": "KMPV",
+  "points": [
+    "Stark's Nest",
+    "Basebox"
+  ],
+  "source": "OSM positions and USGS 3DEP 1 m bare-earth elevations. NWS points API and first listed station."
+}

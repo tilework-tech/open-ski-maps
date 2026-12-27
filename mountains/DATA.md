@@ -16,3 +16,7 @@ The MIT contribution layers in each mountain directory are separate from the fol
 - Canopy masks adapt [Meta and WRI Canopy Height Maps v2](https://registry.opendata.aws/dataforgood-fb-forestsv2/) (2026) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Source imagery © 2016 Vantor. The maps were resampled on the local terrain grid and combined with vector features.
 - The bundled conditions use [Open-Meteo](https://open-meteo.com/) under CC BY 4.0 and National Weather Service Burlington and Rutland observations. Values are summarized in US units. Lift openings, closures, wait times and lodge activity are illustrative.
 - Lodge references include the [Killington Pico Area Association](https://killingtonpico.org/dining-menus/) and [The Killington Group](https://www.killingtongroup.com/guide-to-skiing-killington/). Seasonal offerings can change.
+
+## Sugarbush and Mad River Glen render packs
+
+See the source notes for [Sugarbush](sugarbush/pack/sources.md) and [Mad River Glen](mad-river-glen/pack/sources.md) for ODbL vector data, mapped label positions, canopy and terrain sources, lift references, access caveats and weather attribution. Lift openings, closures and queues are examples.

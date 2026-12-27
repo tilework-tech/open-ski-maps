@@ -1,0 +1,67 @@
+{
+  "id": "sugarbush",
+  "name": "Sugarbush",
+  "latitude": 44.153,
+  "longitude": -72.92,
+  "eastScale": 80000,
+  "southScale": 111100,
+  "radius": 6000,
+  "corridors": {
+    "391736": "Long Trail",
+    "7137330": "Catamount Trail"
+  },
+  "markers": [
+    {
+      "name": "Slide Brook Basin",
+      "id": "slide-brook-basin",
+      "layer": "tour",
+      "approximate": true,
+      "coordinates": [
+        44.158543958775525,
+        -72.9088402781806
+      ],
+      "source": "USGS 3DHP channel 4K1VJ × OSM way 44992147. Geographic context only."
+    }
+  ],
+  "accessLabels": {
+    "slide-brook-basin": "Unpatrolled terrain"
+  },
+  "featuredWays": [
+    "19724402"
+  ],
+  "vectors": {
+    "osm": "https://download.geofabrik.de/north-america/us/vermont/vermont-261226.osm.pbf",
+    "hydro": "https://hydro.nationalmap.gov/arcgis/rest/services/3DHP_all/MapServer/50/query",
+    "extent": [
+      -73.01,
+      44.09,
+      -72.84,
+      44.26
+    ],
+    "winterSports": 1094579154,
+    "hiking": [
+      391736
+    ],
+    "gladeAreas": [
+      44972423,
+      44972536
+    ],
+    "gladeWays": [],
+    "excludedLifts": {
+      "235499055": "Former GMVS T-Bar",
+      "235499057": "Former GMVS Poma"
+    },
+    "liftOverrides": {
+      "235497470": {
+        "type": "surface",
+        "note": "Surface lift type unconfirmed. OSM lists platter."
+      }
+    },
+    "roadNames": [
+      "Mount Ellen Road",
+      "Sugarbush Access Road",
+      "German Flats Road",
+      "Sugarbush Village Road"
+    ]
+  }
+}

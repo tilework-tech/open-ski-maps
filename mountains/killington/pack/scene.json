@@ -388,7 +388,8 @@
   "liftStyles": {
     "Skyeship Express Gondola Stage 1": {
       "stage": 1,
-      "terminal": 4
+      "terminal": 4,
+      "clearance": 39
     },
     "Skyeship Express Gondola Stage 2": {
       "stage": 2,
@@ -407,7 +408,8 @@
         14,
         8
       ],
-      "queueSide": -1
+      "queueSide": -1,
+      "terminal": 0
     },
     "Snowdon Quad": {
       "queueSide": -1

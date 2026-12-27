@@ -17,7 +17,8 @@
     "test": "vitest run",
     "check:mountains": "node tools/check-mountains.mjs",
     "lifts:export": "node assets/lifts/export.mjs",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "import:pack": "node tools/import-pack.mjs"
   },
   "dependencies": {
     "@fontsource-variable/manrope": "^6.0.0",

@@ -19,22 +19,22 @@ function heading(a, b) {
 }
 
 function layout(lift, height) {
-  const carpet = lift.type === "magic_carpet";
+  const carpet = ["magic_carpet", "surface", "rope_tow"].includes(lift.type);
   const stations = [];
   lift.p.forEach(([x, z], i) => {
     if (i && x === lift.p[i - 1][0] && z === lift.p[i - 1][1]) return;
-    const top = i === 0 || i === lift.p.length - 1;
+    const top =
+      i === 0 || i === lift.p.length - 1 || lift.skipPylons?.includes(i);
     stations.push(
       new T.Vector3(x, height(x, z) + (carpet ? 2 : top ? 21 : 32), z),
     );
   });
   if (stations.length < 2) return { lift, stations };
+  if (lift.clearance)
+    stations[0].y = height(stations[0].x, stations[0].z) + lift.clearance;
   // Leave space for both bullwheels inside a shared mid-station.
-  const middle = lift.stage;
-  if (middle) {
-    // Clear the adjacent lodge roof with the oversized return cabin.
-    if (middle === 1) stations[0].y = height(stations[0].x, stations[0].z) + 39;
-    const start = middle === 2;
+  if (lift.stage) {
+    const start = lift.stage === 2;
     const center = stations.at(start ? 0 : -1),
       toward = stations.at(start ? 1 : -2);
     const shift = Math.min(0.4, 29 / center.distanceTo(toward));
@@ -74,11 +74,12 @@ function layout(lift, height) {
       );
     }
     // Keep both terminal approaches horizontal up to the end of each hood.
+    const hoodLength = lift.type === "chair_lift" && lift.seats === 1 ? 14 : 35;
     for (const ordered of [points, [...points].reverse()]) {
       const anchor = ordered[0],
         flat = [];
       for (const p of ordered) {
-        if (Math.hypot(p.x - anchor.x, p.z - anchor.z) > 35) break;
+        if (Math.hypot(p.x - anchor.x, p.z - anchor.z) > hoodLength) break;
         flat.push(p);
       }
       const y = Math.max(...flat.map((p) => p.y));
@@ -90,7 +91,7 @@ function layout(lift, height) {
 
 // Each leg follows its own side of the cable. Slow the carriers as they
 // round the bullwheels, as in the Astra showroom's circulating span.
-function loop(points) {
+function loop(points, detachable) {
   const route = [];
   for (const side of [1, -1]) {
     const line = side === 1 ? points : [...points].reverse();
@@ -124,7 +125,7 @@ function loop(points) {
   let length = 0;
   const segments = route.map(({ p: a, arc }, i) => {
     const { p: b, arc: next } = route[(i + 1) % route.length];
-    const distance = a.distanceTo(b) * (arc || next ? 2 : 1);
+    const distance = a.distanceTo(b) * (detachable && (arc || next) ? 2 : 1);
     const start = length;
     length += distance;
     return { a, b, start, distance, yaw: heading(a, b) };
@@ -133,10 +134,10 @@ function loop(points) {
 }
 
 function component(lift) {
-  if (lift.type === "gondola") return ["gondola", lift.terminal ?? 0];
-  if (lift.type === "platter") return ["platter", 3];
-  if (lift.bubble && lift.seats === 6) return ["bubble", 1];
-  return ["chair" + (lift.seats || 4), lift.terminal ?? 3];
+  if (lift.type === "gondola") return "gondola";
+  if (lift.type === "platter") return "platter";
+  if (lift.bubble) return "bubble";
+  return "chair" + (lift.seats || 4);
 }
 function instanced(group, geometry, material, count, name, dynamic = false) {
   const mesh = new T.InstancedMesh(geometry, material, count);
@@ -150,13 +151,20 @@ function instanced(group, geometry, material, count, name, dynamic = false) {
 
 export function createLifts(scene, features, height) {
   const group = new T.Group();
-  group.name = "Lift system";
+  group.name = "Astra • Lift lines";
   scene.add(group);
   const paths = features
     .filter((f) => f.p?.length > 1)
     .map((f) => layout(f, height))
     .filter((f) => f.stations.length >= 2);
-  const queue = corral(group, paths, height);
+  // Two-way links board at both ends of the same circulating line.
+  const boarding = paths.flatMap((path) => {
+    if (!path.lift.transfer) return [path];
+    const reverse = Object.create(path);
+    reverse.points = [...path.points].reverse();
+    return [path, reverse];
+  });
+  const queue = corral(group, boarding, height);
   const support = [],
     cables = [],
     counts = new Map(),
@@ -170,24 +178,40 @@ export function createLifts(scene, features, height) {
         cables.push({ a: points[i - 1], b: points[i], path });
       continue;
     }
-    const [kind, terminal] = component(lift);
-    const { segments, length } = loop(points);
+    const kind = component(lift);
+    const single = kind === "chair1";
+    const detachable = lift.detachable ?? true;
+    const { segments, length } = loop(points, detachable);
     for (const { a, b } of segments) cables.push({ a, b, path });
     stations.forEach((p, i) => {
       const end = i === 0 || i === stations.length - 1;
-      const asset = end ? "terminal" + terminal : "tower";
+      if (lift.skipPylons?.includes(i)) return;
+      const unload = i === lift.midUnload;
+      const asset = unload
+        ? "unload"
+        : end
+          ? single
+            ? i === 0
+              ? "vault"
+              : "truss"
+            : "terminal" + (lift.terminal ?? 3)
+          : single
+            ? "lattice"
+            : "tower";
       const yaw =
         heading(
           stations[Math.max(i - 1, 0)],
           stations[Math.min(i + 1, stations.length - 1)],
         ) + (i === 0 ? Math.PI : 0);
-      const sy = end ? scale : (p.y - height(p.x, p.z) + 2) / 8;
+      const sy = end || unload ? scale : (p.y - height(p.x, p.z) + 2) / 8;
       support.push({ p, yaw, asset, sy, path });
       count(asset);
     });
-    const speed =
-      kind === "gondola" ? 21 : /express|six/i.test(lift.name) ? 17 : 11;
-    const n = Math.max(4, Math.round(length / (kind === "gondola" ? 86 : 72)));
+    const speed = kind === "gondola" ? 21 : (lift.detachable ?? /express|six/i.test(lift.name)) ? 17 : 11;
+    const n = Math.max(
+      4,
+      Math.round(length / (kind === "gondola" ? 86 : single ? 39 : 72)),
+    );
     count(kind, n);
     moving.push({ kind, n, segments, length, speed, path, offset: 0 });
   }
@@ -267,8 +291,8 @@ export function createLifts(scene, features, height) {
         quaternion.setFromUnitVectors(axis, dir.normalize()),
         size.set(
           distance + 0.12,
-          path.carpet ? 2 : width,
-          path.carpet ? 6 : width,
+          path.carpet ? (path.lift.type === "rope_tow" ? 0.7 : 2) : width,
+          path.carpet ? (path.lift.type === "rope_tow" ? 0.7 : 6) : width,
         ),
       );
       ropes.setMatrixAt(i, matrix);

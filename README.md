@@ -6,7 +6,7 @@ Open-source 3D maps of ski trails, glades, lifts and backcountry terrain, built 
 
 ![Sunset behind the Killington range](web/public/og.jpg)
 
-Use the map or table at `/explore` to find a mountain. Pick a region, zoom into a group, then select Killington to open `/m/killington`. WebGL 2 renders the 3D terrain. Other browsers get an interactive relief map. **All Mountains** returns to the explorer.
+Use the map or table at `/explore` to find a mountain. Pick a region and zoom into a group. Open Killington, Sugarbush or Mad River Glen in 3D and switch mountains in the viewer. Direct links use `/m/<slug>`, for example `/m/killington`. WebGL 2 renders the 3D terrain. Other browsers get an interactive relief map. **All Mountains** returns to the explorer.
 
 The viewer shows dated weather snapshots and sample operations. Live weather refresh is opt-in for standalone builds with a permitted provider plan and `VITE_LIVE_WEATHER=true`. There is no automated resort polling.
 

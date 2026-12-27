@@ -1,0 +1,43 @@
+{
+  "id": "mad-river-glen",
+  "name": "Mad River Glen",
+  "latitude": 44.199,
+  "longitude": -72.927,
+  "eastScale": 80000,
+  "southScale": 111100,
+  "radius": 6000,
+  "corridors": {
+    "391736": "Long Trail",
+    "7137330": "Catamount Trail"
+  },
+  "markers": [],
+  "accessLabels": {},
+  "featuredWays": [],
+  "vectors": {
+    "osm": "https://download.geofabrik.de/north-america/us/vermont/vermont-261226.osm.pbf",
+    "hydro": "https://hydro.nationalmap.gov/arcgis/rest/services/3DHP_all/MapServer/50/query",
+    "extent": [
+      -73.01,
+      44.09,
+      -72.84,
+      44.26
+    ],
+    "winterSports": 1094318196,
+    "hiking": [
+      391736
+    ],
+    "gladeAreas": [],
+    "gladeWays": [
+      31481195,
+      39513504,
+      39513505
+    ],
+    "excludedLifts": {},
+    "liftOverrides": {},
+    "roadNames": [
+      "Mill Brook Road",
+      "Drake Woods Road",
+      "German Flats Road"
+    ]
+  }
+}

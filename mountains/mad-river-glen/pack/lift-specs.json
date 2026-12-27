@@ -1,0 +1,39 @@
+{
+  "Birdland Double": {
+    "detachable": false,
+    "minutes": 4.8,
+    "estimated": false,
+    "demoClosed": [
+      false,
+      true
+    ]
+  },
+  "Practice Slope Double": {
+    "detachable": false,
+    "minutes": 2.7,
+    "estimated": false,
+    "demoClosed": [
+      true,
+      false
+    ]
+  },
+  "Single Chair": {
+    "detachable": false,
+    "minutes": 8.7,
+    "estimated": false,
+    "midUnload": 15,
+    "skipPylons": [
+      1,
+      24
+    ],
+    "queueSide": -1
+  },
+  "Sunnyside Double": {
+    "detachable": false,
+    "midUnload": 9,
+    "skipPylons": [
+      1,
+      5
+    ]
+  }
+}

@@ -147,3 +147,28 @@ test('touch pinch zooms in continuously without opening a resort', async ({ page
   await expect(page).toHaveURL(/\/explore$/)
   await expect(page.getByRole('dialog')).toHaveCount(0)
 })
+
+test('the switcher remounts real terrain and routes without leaking controls', async ({ page }) => {
+  await page.goto('/m/killington')
+  for (const [slug, terrain, feature] of [
+    ['sugarbush', 'Sugarbush', 'Slide Brook Express Quad'],
+    ['mad-river-glen', 'Mad River Glen', 'Single Chair'],
+    ['killington', 'Killington', 'K-1 Express Gondola'],
+  ]) {
+    const select = page.getByLabel('Switch mountain')
+    await expect(select.locator('option[value="' + slug + '"]')).toHaveCount(1)
+    await select.selectOption(slug)
+    await expect(page).toHaveURL(new RegExp('/m/' + slug + '$'))
+    const canvas = page.getByRole('img', { name: new RegExp(terrain + ' terrain') })
+    await expect(canvas).toBeVisible()
+    await expect(page.getByText(/Drawing .*…/)).toHaveCount(0, { timeout: 30000 })
+    await page.getByRole('button', { name: 'Find', exact: true }).click()
+    await page.getByLabel('Search map').fill(feature)
+    await expect(page.locator('#results button').first()).toContainText(feature)
+    await expect(page.locator('#map')).toHaveCount(1)
+    await expect(page.getByLabel('Switch mountain')).toHaveValue(slug)
+    await page.keyboard.press('Escape')
+  }
+  await page.getByRole('button', { name: '← All Mountains' }).click()
+  await expect(page).toHaveURL(/\/explore$/)
+})

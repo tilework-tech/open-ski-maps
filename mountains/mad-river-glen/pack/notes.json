@@ -1,0 +1,32 @@
+[
+  {
+    "id": "mad-river-glen-48788102",
+    "targetType": "trail",
+    "targetId": "48788102",
+    "title": "19th Hole · unmapped woods",
+    "body": "19th Hole is an informal name. No verified route or boundary was available for these woods. This note belongs to Antelope and does not mark an entrance.",
+    "category": "backcountry",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T08:30:00Z"
+  },
+  {
+    "id": "mad-river-glen-19721665",
+    "targetType": "lift",
+    "targetId": "19721665",
+    "title": "Single Chair",
+    "body": "Look for the intermediate unloading platform on this one-person chair. Stark’s Nest sits near the upper station.",
+    "category": "tip",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T08:30:00Z"
+  },
+  {
+    "id": "mad-river-glen-893384612",
+    "targetType": "trail",
+    "targetId": "893384612",
+    "title": "Steep natural terrain",
+    "body": "The lidar analysis detected a possible drop near this line. Snow cover and small ledges can change the conditions you encounter. Check with patrol.",
+    "category": "hazard",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T08:30:00Z"
+  }
+]
