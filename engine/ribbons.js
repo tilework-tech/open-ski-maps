@@ -1,7 +1,11 @@
-export function ribbons(ctx, projections, state, distance) {
+/** 0 close up, where the models show, and 1 where only lines can. */
+export function remoteness(distance) {
   const t = Math.max(0, Math.min(1, (distance - 550) / 3200));
-  if (!t) return;
-  const strength = t * t * (3 - 2 * t);
+  return t * t * (3 - 2 * t);
+}
+export function ribbons(ctx, projections, state, distance) {
+  const strength = remoteness(distance);
+  if (!strength) return;
   ctx.save();
   ctx.lineJoin = ctx.lineCap = "round";
   ctx.globalAlpha = Math.min(1, strength * 2);

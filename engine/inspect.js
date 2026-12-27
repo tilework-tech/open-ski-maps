@@ -2,7 +2,7 @@ import { lodgePanel } from "./lodge.js";
 import { contains } from "./geometry.js";
 import { notebook } from "./notes.js";
 import { routeStyles, routeGroup, drawRoutes, gradeOf } from "./routes.js";
-import { ribbons } from "./ribbons.js";
+import { remoteness, ribbons } from "./ribbons.js";
 
 const feet = (m) => Math.round(m * 3.28084).toLocaleString("en-US") + " ft";
 const surfaces = {
@@ -226,7 +226,9 @@ export function inspection({
     pen.clearRect(0, 0, trace.width, trace.height);
     const points = projections.get(current);
     trace.hidden = false;
-    drawRoutes(pen, projections, current, state);
+    // The 2D relief paints the lamps into its ground.
+    const glow = gl ? remoteness(distance) : 0;
+    drawRoutes(pen, projections, current, state, glow);
     ribbons(pen, projections, state, distance);
     if (!points || current.type !== "lift" || gl) return;
     pen.beginPath();

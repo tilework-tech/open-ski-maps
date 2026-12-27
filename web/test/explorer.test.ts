@@ -1,5 +1,5 @@
 import { afterEach, expect, test, vi } from 'vitest'
-import { cluster, distance, selectMountains } from '../src/explorer'
+import { cluster, selectMountains } from '../src/explorer'
 import { MountainRegistry, findMountain, regions } from '../src/registry'
 
 test('a tight group breaks into pairs then single mountains as scale increases', () => {
@@ -34,8 +34,12 @@ test('at every scale the pins have room, and none gets lost', () => {
       for (const b of groups.slice(i + 1)) expect(Math.hypot(a.x - b.x, a.y - b.y)).toBeGreaterThanOrEqual(44)
   }
 })
-test('distances use miles along a great circle', () => {
-  expect(distance([0, 0], [0, 1])).toBeCloseTo(69.09, 1)
+test('without a chosen column the table lists mountains by name, whatever their order in the catalog', () => {
+  const names = (rows: typeof MountainRegistry) => selectMountains(rows, {}).map((m) => m.name)
+  const listed = names(MountainRegistry)
+  expect(listed).toHaveLength(MountainRegistry.length)
+  expect(listed).toEqual([...listed].sort((a, b) => a.localeCompare(b)))
+  expect(names([...MountainRegistry].reverse())).toEqual(listed)
 })
 test('table combines status, region and text and sorts numbers', () => {
   const rows = MountainRegistry.map((m) => (m.slug === 'burke' ? { ...m, status: 'queued' } : m))

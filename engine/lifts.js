@@ -379,8 +379,7 @@ export function createLifts(scene, features, height, look = {}) {
     return part.mesh;
   }
   const fastest = Math.max(0, ...moving.map((line) => line.speed * line.rush));
-  let paused = false,
-    nearest = 0,
+  let nearest = 0,
     last,
     dirty = true;
   const viewer = new T.Vector3(Infinity, Infinity, Infinity);
@@ -391,10 +390,8 @@ export function createLifts(scene, features, height, look = {}) {
     closed,
     wait,
     highlight,
-    paused: freeze = false,
   } = {}) {
     group.visible = visible;
-    paused = freeze;
     dirty = true;
     for (const path of paths) {
       path.selected = highlight === path.lift;
@@ -470,7 +467,7 @@ export function createLifts(scene, features, height, look = {}) {
     }
     const still = !dirty && viewer.equals(camera.position);
     if (still) {
-      if (paused || !dt || moving.every((line) => line.path.stopped)) {
+      if (!dt || moving.every((line) => line.path.stopped)) {
         last = t;
         return false;
       }
@@ -481,7 +478,7 @@ export function createLifts(scene, features, height, look = {}) {
     last = t;
     dirty = false;
     viewer.copy(camera.position);
-    let closest = queue.update(viewer, paused ? 0 : dt);
+    let closest = queue.update(viewer, dt);
     if (!still) {
       begin(fixed);
       for (const { pool, p, cos, sin, sy, path } of support)
@@ -491,7 +488,7 @@ export function createLifts(scene, features, height, look = {}) {
     begin(carriers);
     for (const line of moving) {
       const { path, models, size, speed, segments, at } = line;
-      if (!paused && !path.stopped)
+      if (!path.stopped)
         line.offset = (line.offset + speed * dt) % line.at.cycle;
       let k = 0;
       for (let i = 0; i < models.length; i++) {
