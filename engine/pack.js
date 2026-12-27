@@ -85,16 +85,28 @@ export function decodeGrid(bytes, { size, type, planes = 1 }) {
     const kind = raw[p * stride],
       low = p * stride + 1,
       base = p * area;
-    for (let i = 0; i < area; i++) {
-      const zig = raw[low + i] | (wide ? raw[low + area + i] << 8 : 0),
-        x = i % size,
-        k = base + i;
-      const west = x ? out[k - 1] : 0,
-        north = i >= size ? out[k - size] : 0,
-        corner = x && i >= size ? out[k - size - 1] : 0;
-      out[k] =
-        (predict(kind, west, north, corner) + ((zig >>> 1) ^ -(zig & 1))) &
-        mask;
+    // Millions of cells pass through here, so carry the neighbors along the row
+    // and skip the call to predict.
+    for (let y = 0, i = 0; y < size; y++) {
+      let west = 0,
+        corner = 0;
+      for (let x = 0; x < size; x++, i++) {
+        const zig = raw[low + i] | (wide ? raw[low + area + i] << 8 : 0),
+          north = y ? out[base + i - size] : 0;
+        let guess = 0;
+        if (kind === 2) {
+          const most = west > north ? west : north,
+            least = west > north ? north : west;
+          guess =
+            corner >= most
+              ? least
+              : corner <= least
+                ? most
+                : west + north - corner;
+        } else if (kind) guess = west + north - corner;
+        west = out[base + i] = (guess + ((zig >>> 1) ^ -(zig & 1))) & mask;
+        corner = north;
+      }
     }
   }
   return out;

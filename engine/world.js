@@ -9,6 +9,7 @@ import { createLifts } from "./lifts.js";
 import { frameFeature } from "./navigation.js";
 import { disposeModels } from "./astra/models.js";
 import { EXAGGERATION, clamp } from "./pack.js";
+import { occluder } from "./occlusion.js";
 
 /** The WebGL scene: terrain, forest, buildings, lifts and the camera. */
 export function world(canvas, context, state, place, pack, ui) {
@@ -18,18 +19,14 @@ export function world(canvas, context, state, place, pack, ui) {
   // Everything is framed from the side the opening view looks from.
   const [heroX, , heroZ] = cameras[0].eye,
     hero = new T.Vector3(heroX, 0, heroZ).normalize();
-  const roof =
-    (Math.max(
-      ...pack.lifts
-        .concat(pack.trails)
-        .flatMap((f) => f.path.map((p) => height(...p))),
-    ) || 0) + 250;
   const renderer = new T.WebGLRenderer({
     canvas,
     context,
     alpha: false,
     antialias: false,
   });
+  // Reading compile logs blocks the main thread until the GPU catches up.
+  renderer.debug.checkShaderErrors = !!import.meta.env?.DEV;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = T.PCFShadowMap;
   renderer.shadowMap.autoUpdate = false;
@@ -43,7 +40,17 @@ export function world(canvas, context, state, place, pack, ui) {
   orbit.screenSpacePanning = false;
   orbit.rotateSpeed = 0.54;
   const light = new T.DirectionalLight(0xffffff, Math.PI * 1.23);
-  light.shadow.mapSize.set(2048, 2048);
+  const shadowSize = 2048,
+    sunDepth = new T.DepthTexture(shadowSize, shadowSize, T.UnsignedShortType);
+  light.shadow.mapSize.setScalar(shadowSize);
+  // Shadows are read from the depth texture. three.js also needs a color
+  // target, so give it the smallest kind in place of 8 bytes per texel.
+  light.shadow.map = new T.WebGLRenderTarget(shadowSize, shadowSize, {
+    format: T.RedFormat,
+    minFilter: T.NearestFilter,
+    magFilter: T.NearestFilter,
+    depthTexture: sunDepth,
+  });
   light.castShadow = true;
   Object.assign(light.shadow.camera, {
     left: -3150,
@@ -57,7 +64,7 @@ export function world(canvas, context, state, place, pack, ui) {
   light.shadow.normalBias = 2.3;
   light.shadow.bias = -0.00023;
   scene.add(light, new T.AmbientLight(0xffdfec, 1.45));
-  const land = landscape(scene, pack),
+  const land = landscape(scene, pack, context, sunDepth),
     updateProps = structures(scene, pack);
   const transport = new T.Scene(),
     lifts = createLifts(transport, pack.lifts, height, {
@@ -77,12 +84,22 @@ export function world(canvas, context, state, place, pack, ui) {
       wait: (f) => pack.ops.wait(f, state.previous),
     });
   }
+  // Clear air uses zero density. Removing the fog would compile every shader
+  // again when the weather changes.
+  scene.fog = transport.fog = new T.FogExp2(0xffffff, 0);
   const hdr = renderer.extensions.has("EXT_color_buffer_float");
   const rt = new T.WebGLRenderTarget(1, 1, {
     depthTexture: new T.DepthTexture(1, 1),
     type: hdr ? T.HalfFloatType : T.UnsignedByteType,
   });
   const bloom = new UnrealBloomPass(new T.Vector2(64, 64), 0.46, 0.4, 1.45);
+  // Blurs never test depth, and each target would bring its own buffer.
+  for (const target of [
+    bloom.renderTargetBright,
+    ...bloom.renderTargetsHorizontal,
+    ...bloom.renderTargetsVertical,
+  ])
+    target.depthBuffer = false;
   const output = new OutputPass();
   output.renderToScreen = true;
   // Reuse terrain color and depth while only the carriers are moving.
@@ -105,15 +122,16 @@ export function world(canvas, context, state, place, pack, ui) {
     renderer.autoClear = true;
   }
   const sky = document.createElement("canvas");
-  sky.width = 4350;
-  sky.height = 750;
   const tex = new T.CanvasTexture(sky);
+  // The GPU has its own copy, so drop the pixels until the next repaint.
+  tex.onUpdate = () => (sky.width = sky.height = 0);
   tex.colorSpace = T.SRGBColorSpace;
   scene.background = tex;
   scene.backgroundIntensity = 1.29;
   let navigating = false;
   let w,
     h,
+    focal, // Device pixels per map unit, one unit from the eye.
     dirty = true,
     flight = null,
     style = -1,
@@ -121,23 +139,46 @@ export function world(canvas, context, state, place, pack, ui) {
   const ray = new T.Raycaster(),
     v = new T.Vector3(),
     pointer = new T.Vector2();
-  // Keep projected routes behind intervening terrain.
+  // Keep projected routes behind intervening terrain. The answer for a point
+  // depends only on where the eye is, so it lasts until the eye moves. While the
+  // visitor moves the map, a point also keeps its answer for up to three frames
+  // if the view turned less than about 5 degrees. Once the map holds still, one
+  // more pass over the lines tests every point.
+  const hides = occluder(pack),
+    viewProjection = new T.Matrix4(),
+    eye = new T.Vector3(Infinity, 0, 0);
+  let look = 0,
+    traveled = 0,
+    reach = 0,
+    exact = true,
+    reused = false,
+    turn = 0;
   function blocked(l) {
-    const d = cam.position,
-      dx = d.x - l.x,
-      dz = d.z - l.z,
-      dy = d.y - l.y;
-    const steps = Math.ceil(Math.hypot(dx, dz) / 45);
-    for (let n = 1; n < steps; n++) {
-      const t = n / steps,
-        y = l.y + dy * t;
-      if (y > roof && dy > 0) break;
-      const x = l.x + t * dx,
-        z = l.z + t * dz;
-      if (Math.max(Math.abs(x), Math.abs(z)) > radius) break;
-      if (height(x, z) > y + 8) return true;
+    if (l.eye === look) return l.hidden;
+    if (!exact && look < l.due && traveled - l.from < reach) {
+      reused = true;
+      return l.hidden;
     }
-    return false;
+    l.hidden = hides(eye, l);
+    l.eye = look;
+    l.from = traveled;
+    // Spread the next tests over three frames, so none of them does it all.
+    l.due = look + (exact ? 1 + (turn = (turn + 1) % 3) : 3);
+    return l.hidden;
+  }
+  /** Screen position of a map point, and whether something hides it. */
+  function project(l, out = []) {
+    v.set(l.x, l.y + (l.offset ?? 20), l.z).applyMatrix4(viewProjection);
+    out[0] = (0.5 + v.x / 2) * w;
+    out[1] = (0.5 - v.y / 2) * h;
+    out[2] =
+      v.z > 1 ||
+      v.z < 0 ||
+      (!!l.terrainCheck &&
+        Math.abs(v.x) < 1.15 &&
+        Math.abs(v.y) < 1.15 &&
+        blocked(l));
+    return out;
   }
   function draw() {
     const floor = height(cam.position.x, cam.position.z) + 20;
@@ -168,24 +209,24 @@ export function world(canvas, context, state, place, pack, ui) {
     renderer.render(scene, cam);
     if (!moving && hdr && state.style !== 1) bloom.render(renderer, null, rt);
     composite();
-    place(
-      (l) => {
-        v.set(l.x, l.y + (l.offset ?? 20), l.z).project(cam);
-        return [
-          (0.5 + v.x / 2) * w,
-          (0.5 - v.y / 2) * h,
-          v.z > 1 ||
-            v.z < 0 ||
-            (l.terrainCheck &&
-              Math.abs(v.x) < 1.15 &&
-              Math.abs(v.y) < 1.15 &&
-              blocked(l)),
-        ];
-      },
-      orbit.getAzimuthalAngle(),
-      lifts.paths,
-      cam.position.distanceTo(orbit.target),
+    overlay(!moving);
+  }
+  /** Draw the lines and labels over the scene. */
+  function overlay(settled) {
+    viewProjection.multiplyMatrices(
+      cam.projectionMatrix,
+      cam.matrixWorldInverse,
     );
+    const range = cam.position.distanceTo(orbit.target);
+    exact = settled;
+    reused = false;
+    if (!eye.equals(cam.position)) {
+      traveled += look ? eye.distanceTo(cam.position) : 0;
+      reach = 0.08 * range;
+      eye.copy(cam.position);
+      look++;
+    }
+    place(project, orbit.getAzimuthalAngle(), lifts.paths, range);
   }
   function render(t) {
     if (keys.size) {
@@ -221,19 +262,21 @@ export function world(canvas, context, state, place, pack, ui) {
       dirty = true;
       if (frac >= 1) flight = null;
     }
-    const changed = lifts.tick(t, cam);
+    const changed = lifts.tick(t, cam, dirty ? undefined : focal);
     if (dirty) {
       dirty = false;
       draw();
-    } else if (changed) composite();
+    } else {
+      if (changed) composite();
+      if (reused) overlay(true);
+    }
     frame = requestAnimationFrame(render);
   }
   function update() {
     const a = state.sky;
     const fogColor = [0xcb948a, 0xbccddd, 0xaa7aab, 0x27385f][a.style];
-    scene.fog = transport.fog = a.fogDensity
-      ? new T.FogExp2(fogColor, a.fogDensity)
-      : null;
+    scene.fog.color.setHex(fogColor);
+    scene.fog.density = a.fogDensity || 0;
     land.update(state);
     updateProps(state);
     updateLifts();
@@ -286,6 +329,8 @@ export function world(canvas, context, state, place, pack, ui) {
     }
     const appearance = [a.time, a.weather, a.cloudiness].join();
     if (appearance !== style) {
+      sky.width = 4350;
+      sky.height = 750;
       paint(sky, state.style, false, a);
       tex.needsUpdate = true;
       style = appearance;
@@ -343,6 +388,7 @@ export function world(canvas, context, state, place, pack, ui) {
     renderer.setSize(w, h, false);
     rt.setSize(canvas.width, canvas.height);
     bloom.setSize(canvas.width * 0.56, canvas.height * 0.56);
+    focal = canvas.height / 2 / Math.tan((cam.fov * Math.PI) / 360);
     dirty = true;
   }
   let frame,
@@ -499,7 +545,71 @@ export function world(canvas, context, state, place, pack, ui) {
   resize();
   update();
   camera(0, true);
-  frame = requestAnimationFrame(render);
+  let disposed = false;
+  /**
+   * Compile every shader and finish the first frame, so the map appears
+   * complete when the loading cover goes. Close-up lifts follow in idle time.
+   */
+  async function start() {
+    const passes = new T.Scene(),
+      quad = new T.PlaneGeometry();
+    for (const material of [
+      bloom.materialHighPassFilter,
+      ...bloom.separableBlurMaterials,
+      bloom.compositeMaterial,
+      bloom.blendMaterial,
+    ])
+      passes.add(new T.Mesh(quad, material));
+    renderer.setRenderTarget(rt);
+    renderer.compile(scene, cam);
+    if (land.spare) renderer.compile(land.spare, cam, scene);
+    renderer.compile(passes, cam);
+    renderer.setRenderTarget(null);
+    renderer.compile(transport, cam);
+    const compiling = () => renderer.info.programs.some((p) => !p.isReady());
+    while (!disposed && compiling()) await new Promise((r) => setTimeout(r, 8));
+    if (disposed) return;
+    // Reading a program's inputs waits for the GPU, so do it behind the cover
+    // and not when the weather or a layer first needs the program.
+    for (const program of renderer.info.programs) {
+      program.getUniforms();
+      program.getAttributes();
+    }
+    await new Promise((shown, failed) => {
+      frame = requestAnimationFrame((t) => {
+        try {
+          render(t);
+          shown();
+        } catch (error) {
+          failed(error);
+        }
+      });
+      // Browsers draw no frames in a background tab. The map is ready there
+      // too, and draws when someone looks.
+      const once = { once: true, signal };
+      signal.addEventListener("abort", shown, { once: true });
+      document.addEventListener("visibilitychange", shown, once);
+      if (document.hidden) shown();
+    });
+    const later = window.requestIdleCallback ?? ((f) => setTimeout(f, 200));
+    const prepare = () => {
+      if (disposed) return;
+      const busy = flight || navigating || keys.size;
+      if (busy || lifts.prepare()) later(prepare);
+    };
+    later(prepare);
+  }
+  // The GPU forgets shadows and global settings when it drops the page.
+  canvas.addEventListener(
+    "webglcontextrestored",
+    () => {
+      land.restore();
+      renderer.shadowMap.needsUpdate = true;
+      style = -1;
+      update();
+    },
+    { signal },
+  );
   function focus(x, z, near) {
     const a = new T.Vector3(x, height(x, z) + (near ? 24 : 12), z);
     move(
@@ -514,6 +624,8 @@ export function world(canvas, context, state, place, pack, ui) {
     );
   }
   return {
+    start,
+    redraw: () => (dirty = true),
     jump,
     lodge,
     inset,
@@ -526,6 +638,7 @@ export function world(canvas, context, state, place, pack, ui) {
     focus,
     updateLifts,
     dispose() {
+      disposed = true;
       cancelAnimationFrame(frame);
       orbit.dispose();
       for (const root of [scene, transport])
@@ -538,6 +651,7 @@ export function world(canvas, context, state, place, pack, ui) {
       land.dispose();
       disposeModels();
       for (const item of [rt, bloom, output, tex]) item.dispose();
+      sky.width = sky.height = 0;
       renderer.dispose();
       renderer.forceContextLoss();
     },

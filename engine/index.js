@@ -123,16 +123,18 @@ async function draw(pack, ui, options, cleanups) {
   };
   let data = pack.weather ?? { today: unknown, previous: null },
     live = false;
+  const sky = weather.atmosphere(new Date(), data.today);
   const state = {
     ops,
-    style: 3,
+    // The first sky is painted before the controls run, so start it right.
+    style: sky.style,
     auto: true,
     previous: false,
     time: "Live",
     weatherChoice: "Live",
     paused: false,
     weather: data.today,
-    sky: weather.atmosphere(new Date(), data.today),
+    sky,
     view: 0,
     layers: { ...defaults, ...options.layers },
   };
@@ -331,15 +333,49 @@ async function draw(pack, ui, options, cleanups) {
     $("#labels").append(group);
     return group;
   });
+  // Measuring the page forces a layout, so keep each size until something
+  // resizes or the controls change.
+  const report = $("#conditions"),
+    warnings = $("#warnings"),
+    needle = $("#north svg"),
+    styles = pins.map(() => ({ visibility: "", transform: "" }));
+  let boxes;
+  function remeasure() {
+    boxes = null;
+  }
+  // Cards hide panels on phones, and late fonts resize labels.
+  const resized = new ResizeObserver(() => {
+    remeasure();
+    engine?.redraw?.();
+  });
+  for (const el of [report, warnings, ...pins]) resized.observe(el);
+  cleanups.push(() => resized.disconnect());
+  function sizeOf(el) {
+    let size = boxes.sizes.get(el);
+    if (!size) boxes.sizes.set(el, (size = [el.offsetWidth, el.offsetHeight]));
+    return size;
+  }
+  function restyle(i, name, value) {
+    if (styles[i][name] === value) return;
+    pins[i].style[name] = styles[i][name] = value;
+  }
   function place(project, yaw, paths, range) {
-    details.project(project, paths, range);
-    const report = ui.box($("#conditions"));
-    $("#warnings").style.top = report.bottom + 8 + "px";
-    const alert = ui.box($("#warnings"));
-    const occupied = details.markers(project),
-      w = ui.width(),
-      h = ui.height();
-    $("#north svg").style.transform = "rotate(" + yaw + "rad)";
+    if (!boxes) {
+      const panel = ui.box(report);
+      warnings.style.top = panel.bottom + 8 + "px";
+      boxes = {
+        panel,
+        alert: ui.box(warnings),
+        w: ui.width(),
+        h: ui.height(),
+        sizes: new Map(),
+      };
+      pins.forEach(sizeOf);
+    }
+    const { panel, alert, w, h } = boxes;
+    details.project(project, paths, range, w, h);
+    const occupied = details.markers(project, sizeOf, w, h);
+    needle.style.transform = "rotate(" + yaw + "rad)";
     const favorites = cameras[state.view].labels ?? [];
     const rank = (i) => {
       const at = favorites.indexOf(markers[i].id);
@@ -350,8 +386,8 @@ async function draw(pack, ui, options, cleanups) {
       const p = pins[i],
         l = markers[i],
         [x, y, behind] = project(l),
-        wid = p.offsetWidth,
-        top = y - p.offsetHeight - (w < 700 && l.lift ? 15 : 25);
+        [wid, tall] = sizeOf(p),
+        top = y - tall - (w < 700 && l.lift ? 15 : 25);
       const skip =
         behind ||
         (range < 240 && !l.lift) ||
@@ -359,7 +395,7 @@ async function draw(pack, ui, options, cleanups) {
           ? !favorites.includes(l.id) || !state.layers.lifts
           : !state.layers.places) ||
         top < (w < 600 ? 66 : 88) ||
-        (top < report.bottom + 5 && x - wid / 2 < report.right + 5) ||
+        (top < panel.bottom + 5 && x - wid / 2 < panel.right + 5) ||
         (top < alert.bottom + 4 && x - wid / 2 < alert.right + 4) ||
         x < wid / 2 + 6 ||
         x > w - wid / 2 - 6 ||
@@ -371,14 +407,17 @@ async function draw(pack, ui, options, cleanups) {
             Math.abs(y - v) < (l.lift && w < 700 ? 34 : l.lift ? 39 : 62),
         ) ||
         occupied.length >= (w < 620 ? 6 : 9);
-      p.style.visibility = skip ? "hidden" : "visible";
+      restyle(i, "visibility", skip ? "hidden" : "visible");
       if (!skip) {
-        p.style.transform =
+        restyle(
+          i,
+          "transform",
           "translate(" +
-          Math.round(x - wid / 2) +
-          "px," +
-          Math.round(top) +
-          "px)";
+            Math.round(x - wid / 2) +
+            "px," +
+            Math.round(top) +
+            "px)",
+        );
         occupied.push([x, y, wid]);
       }
     }
@@ -594,6 +633,7 @@ async function draw(pack, ui, options, cleanups) {
   $("#home").onclick = () => engine.camera(state.view);
   function update(refresh = false) {
     const { layers } = state;
+    remeasure();
     $("#key").hidden = !layers.trails;
     $("#fade").hidden = !layers.closed;
     if (!refresh) details.clear();
@@ -691,9 +731,12 @@ async function draw(pack, ui, options, cleanups) {
   playback();
   conditions();
   read(...(cameras[0].readout ?? cameras[0].target));
+  await engine.start?.();
+  signal.throwIfAborted();
   load.remove();
   const observer = new ResizeObserver(() => {
     if (!ui.width() || !ui.height()) return;
+    remeasure();
     engine.resize();
     precipitation();
   });

@@ -107,8 +107,9 @@ for (const [archetype, seats] of [
 test("a carpet lies on the snow and has no towers", () => {
   const lifts = create([lift("carpet", 1)]);
   lifts.tick(0, camera);
-  const all = positions(lifts.group);
-  assert.ok(all.length && all.every((p) => p.y < 6));
+  const box = new T.Box3().setFromObject(lifts.group);
+  assert.ok(box.max.x - box.min.x > 300);
+  assert.ok(box.max.y < 6 && positions(lifts.group).length === 0);
 });
 test("selection and closures change color, and a closed line stops", () => {
   const f = lift("gondola", 8);
@@ -323,3 +324,53 @@ for (const near of [false, true])
     assert.ok(walls(false).every((n) => n > 0));
     assert.ok(walls(true).every((n) => n === 0));
   });
+
+test("models built ahead of time leave nothing to build on approach", () => {
+  const f = lift("quad", 4),
+    lifts = create([f, lift("gondola", 8, { sign: "日本" })]);
+  lifts.tick(0, camera);
+  while (lifts.prepare());
+  const meshes = () => {
+    let n = 0;
+    lifts.group.traverse((o) => (n += o.isMesh ? 1 : 0));
+    return n;
+  };
+  const before = meshes();
+  const cam = camera.clone();
+  cam.position.set(60, 60, 60);
+  lifts.tick(1, cam);
+  assert.equal(meshes(), before);
+});
+test("a lift in view still moves smoothly when frames are skipped", () => {
+  const lifts = create([lift("quad", 4)]);
+  // One map unit from the eye covers 100 pixels, so 3000 m away is far.
+  lifts.tick(0, camera, 100);
+  const start = positions(lifts.group);
+  assert.equal(lifts.tick(16, camera, 100), false, "too small to see");
+  let t = 16;
+  while (!lifts.tick((t += 16), camera, 100)) assert.ok(t < 3000);
+  const now = positions(lifts.group);
+  // No time is lost: carriers are where an unskipped clock puts them.
+  const steady = create([lift("quad", 4)]);
+  steady.tick(0, camera);
+  steady.tick(t, camera);
+  const expected = positions(steady.group);
+  assert.ok(now.some((p, i) => p.distanceTo(start[i]) > 0));
+  now.forEach((p, i) => assert.ok(p.distanceTo(expected[i]) < 0.01));
+});
+test("a lift without a name still gets a station up close", () => {
+  const lifts = create([lift("quad", 4, { name: undefined })]);
+  const cam = camera.clone();
+  cam.position.set(60, 60, 60);
+  while (lifts.prepare());
+  lifts.tick(0, cam);
+  assert.ok(positions(lifts.group).length > 0);
+});
+test("an open-air cabin shows more of itself up close", () => {
+  const corners = (near) =>
+    carriers("gondola", 8, { openAir: true }, near).reduce(
+      (most, shape) => Math.max(most, shape.length),
+      0,
+    );
+  assert.ok(corners(true) > corners(false));
+});

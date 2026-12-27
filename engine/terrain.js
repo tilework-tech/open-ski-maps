@@ -1,37 +1,76 @@
 import * as T from "three";
 import { paintCover, paintLit } from "./cover.js";
 import { EXAGGERATION } from "./pack.js";
+import { forest } from "./forest.js";
+import { groundTiles } from "./ground.js";
 import { random } from "./random.js";
+import { swap } from "./shader.js";
 
-export function landscape(scene, pack) {
+// Read the sun's depth texture in place of the packed colors three.js expects.
+const sunLoop = swap(
+    T.ShaderChunk.lights_fragment_begin,
+    "directionalShadowMap[ i ]",
+    "sunDepth",
+  ),
+  sunDepthPars = swap(
+    T.ShaderChunk.shadowmap_pars_fragment,
+    "unpackRGBAToDepth( texture2D( depths, uv ) )",
+    "texture2D( depths, uv ).r",
+  );
+
+/** Warning flags as 5-bit red, green and blue. The shader rescales red. */
+function hazardPixels(flags) {
+  const out = new Uint16Array(flags.length);
+  for (let i = 0; i < out.length; i++) {
+    const v = flags[i];
+    out[i] =
+      ((v & 2 ? 30 : v & 1 ? 15 : 0) << 11) |
+      ((v & 4 ? 31 : 0) << 6) |
+      ((v & 8 ? 31 : 0) << 1) |
+      1;
+  }
+  return out;
+}
+
+/** The ground and forest. `sunDepth` is the depth texture of the sun's view. */
+export function landscape(scene, pack, gl, sunDepth) {
   const { radius, size, dem, far, flags, height } = pack,
     extent = 2 * radius,
-    { canopy, far: farSpec } = pack.mountain.terrain;
-  const cover = document.createElement("canvas"),
-    lit = document.createElement("canvas");
-  paintCover(pack, cover);
-  paintLit(pack, lit);
-  const tex = new T.CanvasTexture(cover);
-  tex.flipY = false;
-  tex.needsUpdate = true;
-  tex.anisotropy = 4;
-  const data = new Uint8Array(size * size * 4);
-  flags.forEach((v, i) => {
-    data[i * 4] = v & 2 ? 255 : v & 1 ? 127 : 0;
-    data[i * 4 + 2] = v & 8 ? 255 : 0;
-    data[i * 4 + 1] = v & 4 ? 255 : 0;
-  });
-  const hazards = new T.DataTexture(data, size, size);
+    { canopy, far: farSpec } = pack.mountain.terrain,
+    nightRuns = pack.trails.some((t) => t.lit);
+  // Paint each mask into a canvas that lasts until the GPU has a copy. A lost
+  // context asks for them again.
+  const masks = [];
+  function mask(paintOn, options) {
+    const canvas = document.createElement("canvas"),
+      texture = new T.CanvasTexture(canvas);
+    Object.assign(texture, { flipY: false, anisotropy: 4 }, options);
+    const paint = () => {
+      paintOn(pack, canvas);
+      texture.needsUpdate = true;
+    };
+    texture.onUpdate = () => (canvas.width = canvas.height = 0);
+    paint();
+    masks.push({ texture, canvas, paint });
+    return { texture, canvas };
+  }
+  // The cover holds flat levels, so five bits per channel lose nothing visible.
+  const cover = mask(paintCover, { internalFormat: "RGB5_A1" }),
+    lights = nightRuns ? mask(paintLit, { format: T.RedFormat }).texture : null;
+  const hazards = new T.DataTexture(
+    hazardPixels(flags),
+    size,
+    size,
+    T.RGBAFormat,
+    T.UnsignedShort5551Type,
+  );
   hazards.magFilter = T.LinearFilter;
   hazards.needsUpdate = true;
-  const lights = new T.CanvasTexture(lit);
-  lights.flipY = false;
-  lights.needsUpdate = true;
-  lights.anisotropy = 4;
   const uniforms = {
+    sunDepth: { value: sunDepth },
     lights: { value: lights },
     cloudiness: { value: 0 },
-    coverMap: { value: tex },
+    coverMap: { value: cover.texture },
     steepMap: { value: hazards },
     styleId: { value: 0 },
     treesOn: { value: 1 },
@@ -49,21 +88,32 @@ export function landscape(scene, pack) {
     },
   };
   function material(kind) {
-    const mat = new T.MeshLambertMaterial();
-    mat.customProgramCacheKey = () => kind;
+    const mat = new T.MeshLambertMaterial(),
+      near = kind === "near",
+      tree = kind.startsWith("tree"),
+      warns = near || kind === "tree-steep";
+    mat.customProgramCacheKey = () => kind + (near && nightRuns ? "-lit" : "");
     mat.onBeforeCompile = (s) => {
       Object.assign(s.uniforms, uniforms);
+      if (near || tree)
+        s.fragmentShader = swap(
+          swap(
+            s.fragmentShader,
+            "#include <shadowmap_pars_fragment>",
+            "uniform sampler2D sunDepth;\n" + sunDepthPars,
+          ),
+          "#include <lights_fragment_begin>",
+          sunLoop,
+        );
+      if (tree) stand.shade(s);
       s.vertexShader =
         "varying vec3 loc;\n" +
-        s.vertexShader.replace(
+        swap(
+          s.vertexShader,
           "#include <project_vertex>",
           `
  #include <project_vertex>
- #ifdef USE_INSTANCING
- loc=(instanceMatrix*vec4(transformed,1.)).xyz;
- #else
  loc=transformed;
- #endif
  `,
         );
       s.fragmentShader =
@@ -75,13 +125,14 @@ export function landscape(scene, pack) {
  vec3 palette(vec3 a,vec3 b,vec3 c){return styleId<.5?a:(styleId<1.5?b:c);}
  float hash(vec2 q){vec3 p=fract(vec3(q.xyx)*.1031);p+=dot(p,p.yzx+33.33);return fract((p.x+p.y)*p.z);}
  ` +
-        s.fragmentShader.replace(
+        swap(
+          s.fragmentShader,
           "#include <opaque_fragment>",
           `
  float dist=length(vViewPosition)*mix(1.,.42,smoothstep(2800.,6800.,cameraPosition.y));
  vec2 uv0=loc.xz/frame.x+.5;
- vec3 mask=texture2D(coverMap,uv0).rgb;
- vec2 danger=texture2D(steepMap,uv0).rg*steepOn;
+${near ? " vec3 mask=texture2D(coverMap,uv0).rgb;" : ""}
+${warns ? " vec3 steep=texture2D(steepMap,uv0).rgb*vec3(31./30.,1.,1.);\n vec2 danger=steep.rg*steepOn;" : ""}
  float shadow=clamp(reflectedLight.directDiffuse.r,0.,1.);
  float sun=smoothstep(.01,.85,shadow)*.65+shadow*.35;
  float elev=loc.y/${EXAGGERATION.toFixed(2)}+frame.y;
@@ -106,7 +157,7 @@ export function landscape(scene, pack) {
  vec3 tone=mix(shade,snow,sun);
  
  ${
-   kind === "near"
+   near
      ? `
  float timber=smoothstep(.42,.75,mask.r)*treesOn;
  if(rainAmount>0.){
@@ -123,17 +174,16 @@ export function landscape(scene, pack) {
  tone*=1.-.27*(1.-smoothstep(.02,.15+fwidth(elev),line));
  }
  tone=mix(tone,night?vec3(.15,.34,.535):vec3(.18,.72,.94),mask.b*waterOn);
- float litRun=texture2D(lights,uv0).r;
- float rock=smoothstep(.32,.76,texture2D(steepMap,uv0).r);
+ float rock=smoothstep(.32,.76,steep.r);
  tone=mix(tone,woodsDark+sun*.22,rock*.7);
  if(night){
  tone+=smoothstep(.68,1.,sun)*vec3(.08,.1,.13)*(1.-timber);
- tone=mix(tone,vec3(1.6,1.35,.81),litRun*trailsOn);
+${nightRuns ? " tone=mix(tone,vec3(1.6,1.35,.81),texture2D(lights,uv0).r*trailsOn);" : ""}
  }
  `
-     : kind === "tree"
+     : tree
        ? `
- if(max(danger.r,danger.g)>.09)discard;
+${warns ? " if(max(danger.r,danger.g)>.09)discard;" : ""}
  tone=mix(woodsDark*.63,woodsLight,sun*.84)+patchy*.32;
  tone+=smoothstep(.7,1.02,level)*.084;
  `
@@ -162,14 +212,14 @@ export function landscape(scene, pack) {
  tone=mix(tone,(night?vec3(.26,.32,.51):mix(haze,vec3(.848,.893,.914),.77))+patchy*.24,veil*veilAmount);
  }
  ${
-   kind === "near"
+   near
      ? `
  if(night)tone=mix(tone,vec3(1.65,.84,.33),mask.g);
  vec3 heat=danger.r>.71?vec3(1.29,.095,.22):vec3(1.27,.49,.065);
  heat=mix(heat,vec3(1.28,1.02,.23),smoothstep(.1,.65,danger.g));
  float stripes=smoothstep(.4,.56,fract((loc.x+loc.z)/22.));
  tone=mix(tone,heat*(.86+sun*.19-.15*stripes),smoothstep(.07,.37,max(danger.r,danger.g))*.96);
- tone=mix(tone,vec3(1.,.16,.69),smoothstep(.04,.46,texture2D(steepMap,uv0).b)*steepOn);
+ tone=mix(tone,vec3(1.,.16,.69),smoothstep(.04,.46,steep.b)*steepOn);
  `
      : ""
  }
@@ -180,52 +230,54 @@ export function landscape(scene, pack) {
     };
     return mat;
   }
-  function ground(n, d, raw, step, scale, kind) {
-    const g = new T.PlaneGeometry(n * d, n * d, n, n);
-    g.rotateX(-Math.PI / 2);
-    const pos = g.attributes.position;
-    for (let j = 0; j <= n; j++)
-      for (let i = 0; i <= n; i++) {
-        const k = j * (n + 1) + i,
-          x = (i - n * 0.5) * d,
-          z = (j - n * 0.5) * d;
-        const y =
-          (raw[(j * (n * step + 1) + i) * step] * scale - pack.datum) *
-          EXAGGERATION;
-        pos.setY(
-          k,
-          kind === "far" && Math.max(Math.abs(x), Math.abs(z)) <= radius
-            ? height(x, z) - 8
-            : y,
-        );
-      }
-    if (kind === "far") {
-      const idx = [];
-      for (let j = 0; j < n; j++)
-        for (let i = 0; i < n; i++) {
-          if (
-            Math.max(Math.abs(i + 0.5 - n / 2), Math.abs(j + 0.5 - n / 2)) * d <
-            radius - farSpec.spacing_m
-          )
-            continue;
-          const k = j * (n + 1) + i;
-          idx.push(k, k + n + 1, k + 1, k + 1, k + n + 1, k + n + 2);
-        }
-      g.setIndex(idx);
+  function ground(kind, options) {
+    const mat = material(kind);
+    for (const g of groundTiles(options)) {
+      const mesh = new T.Mesh(g, mat);
+      mesh.receiveShadow = mesh.castShadow = kind === "near";
+      scene.add(mesh);
     }
-    g.computeVertexNormals();
-    const mesh = new T.Mesh(g, material(kind));
-    mesh.receiveShadow = kind === "near";
-    mesh.castShadow = kind === "near";
-    scene.add(mesh);
-    return mesh;
   }
-  ground(farSpec.size - 1, farSpec.spacing_m, far, 1, farSpec.scale, "far");
-  ground((size - 1) / 2, 2 * pack.spacing, dem, 2, pack.demScale, "near");
+  const shown = (meters) => (meters - pack.datum) * EXAGGERATION;
+  {
+    const n = farSpec.size - 1,
+      d = farSpec.spacing_m,
+      hole = radius - d;
+    ground("far", {
+      n,
+      spacing: d,
+      tile: 160,
+      elevation(i, j) {
+        const x = (i - n / 2) * d,
+          z = (j - n / 2) * d;
+        return Math.max(Math.abs(x), Math.abs(z)) <= radius
+          ? height(x, z) - 8
+          : shown(far[j * (n + 1) + i] * farSpec.scale);
+      },
+      // Leave a hole under the detailed terrain.
+      solid: (i, j) =>
+        Math.max(Math.abs(i + 0.5 - n / 2), Math.abs(j + 0.5 - n / 2)) * d >=
+        hole,
+    });
+  }
+  ground("near", {
+    n: (size - 1) / 2,
+    spacing: 2 * pack.spacing,
+    tile: 200,
+    elevation: (i, j) => shown(dem[(j * size + i) * 2] * pack.demScale),
+  });
+  // Read the forest in strips. One full readback would hold 38 MB at once.
   const cells = canopy.size,
     perMeter = cells / extent,
-    mask = cover.getContext("2d").getImageData(0, 0, cells, cells).data,
-    rand = random(),
+    densities = new Uint8Array(cells * cells),
+    pen = cover.canvas.getContext("2d");
+  for (let top = 0; top < cells; top += 256) {
+    const rows = Math.min(256, cells - top),
+      strip = pen.getImageData(0, top, cells, rows).data;
+    for (let i = 0; i < cells * rows; i++)
+      densities[top * cells + i] = strip[i * 4];
+  }
+  const rand = random(),
     points = [];
   // Staggered strata cover the entire frame, including the outer valleys.
   const stride = 19;
@@ -234,10 +286,9 @@ export function landscape(scene, pack) {
       const x = -radius + (col + 0.1 + rand() * 0.8) * stride,
         z = -radius + (row + 0.1 + rand() * 0.8) * stride;
       const density =
-        mask[
-          4 *
-            (Math.floor((x + radius) * perMeter) +
-              cells * Math.floor((z + radius) * perMeter))
+        densities[
+          Math.floor((x + radius) * perMeter) +
+            cells * Math.floor((z + radius) * perMeter)
         ];
       if (!density) continue;
       const glade = density < 125;
@@ -252,72 +303,33 @@ export function landscape(scene, pack) {
     const k = Math.floor(rand() * (j + 1));
     [points[j], points[k]] = [points[k], points[j]];
   }
-  const vertices = [];
-  for (let [base, rad, tip] of [
-    [0, 0.31, 0.72],
-    [0.32, 0.245, 1],
-  ]) {
-    for (let i = 0; i < 5; i++) {
-      const a = i * Math.PI * 0.4,
-        b = a + Math.PI * 0.4;
-      vertices.push(
-        rad * Math.cos(b),
-        base,
-        rad * Math.sin(b),
-        rad * Math.cos(a),
-        base,
-        rad * Math.sin(a),
-        0,
-        tip,
-        0,
-      );
-    }
-  }
-  const geo = new T.BufferGeometry();
-  geo.setAttribute("position", new T.Float32BufferAttribute(vertices, 3));
-  geo.computeVertexNormals();
-  const trees = new T.Group();
-  const forestMaterial = material("tree");
-  const blocks = new Map();
-  for (const point of points) {
-    const k = Math.floor(point[0] / 1000) + 100 * Math.floor(point[2] / 1000);
-    if (!blocks.has(k)) blocks.set(k, []);
-    blocks.get(k).push(point);
-  }
-  const m = new T.Matrix4(),
-    scale = new T.Vector3();
-  for (const strata of blocks.values()) {
-    const mesh = new T.InstancedMesh(geo, forestMaterial, strata.length);
-    strata.forEach(([x, y, z, s], i) =>
-      mesh.setMatrixAt(
-        i,
-        m
-          .makeRotationY(i * 7.5)
-          .scale(scale.set(s, s, s))
-          .setPosition(x, y, z),
-      ),
-    );
-    // Bounds cover every transform, even when distance reduces the draw count.
-    mesh.computeBoundingSphere();
-    mesh.castShadow = mesh.receiveShadow = true;
-    trees.add(mesh);
-  }
+  // Hazard patches cut trees away with `discard`, which turns off early depth
+  // tests on most GPUs. Use that shader only while the patches show.
+  const plain = material("tree"),
+    cut = material("tree-steep");
+  const stand = forest(points, gl),
+    trees = stand.group;
   scene.add(trees);
   return {
+    // Shaders to compile ahead of their first use.
+    spare: trees.children[0] && new T.Mesh(trees.children[0].geometry, cut),
+    /** Paint and send again what a lost GPU context forgot. */
+    restore() {
+      stand.restore();
+      for (const { paint } of masks) paint();
+    },
     dispose() {
-      for (const texture of [tex, lights, hazards]) texture.dispose();
-      for (const canvas of [cover, lit]) canvas.width = canvas.height = 0;
-    },
-    detail(cam) {
-      for (const mesh of trees.children) {
-        const d = mesh.boundingSphere.center.distanceTo(cam.position);
-        const fraction = 1 - 0.61 * Math.min(1, Math.max(0, (d - 4800) / 2600));
-        mesh.count = Math.floor(mesh.instanceMatrix.count * fraction);
+      for (const { texture, canvas } of masks) {
+        texture.dispose();
+        canvas.width = canvas.height = 0;
       }
+      for (const item of [hazards, plain, cut, stand]) item.dispose();
     },
+    detail: (cam) => stand.thin(cam.position),
     update(state) {
       const { trails, trees: wood, steepness: warning, water } = state.layers;
       trees.visible = wood;
+      for (const mesh of trees.children) mesh.material = warning ? cut : plain;
       for (const [name, value] of Object.entries({
         trailsOn: trails,
         treesOn: wood,

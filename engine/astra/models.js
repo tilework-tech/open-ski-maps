@@ -2,7 +2,13 @@
 import * as T from "three";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import { batch } from "./parts.js";
-import { tower, terminal, lattice, vintageStation } from "./line.js";
+import {
+  tower,
+  terminal,
+  terminalSign,
+  lattice,
+  vintageStation,
+} from "./line.js";
 import { chair, singleChair } from "./chair.js";
 import { gondola } from "./gondola.js";
 
@@ -13,6 +19,7 @@ const assets = new Map();
 // One vertex-colored material per model keeps both draw calls and night illumination bounded.
 function flatten(model) {
   const meshes = batch(model, []).children;
+  if (!meshes.length) return null;
   const parts = meshes.map(({ geometry, material }) => {
     const color = material.color.clone();
     if (material.transparent) color.multiplyScalar(1.4);
@@ -128,6 +135,7 @@ function proxy(kind, color, close) {
 function build(kind, close, look) {
   const [family, detail] = kind.split(/-(.*)/);
   if (family === "terminal") return terminal(detail, look.sign, look.color);
+  if (family === "terminalsign") return terminalSign(look.sign, look.color);
   if (family === "tower") return tower(2);
   if (family === "lattice") return lattice(close);
   if (["vault", "truss", "unload"].includes(family))
@@ -139,9 +147,26 @@ function build(kind, close, look) {
 }
 // These are light enough to need no detailed kit.
 const plain = (kind) => /^(platter|tbar|jbar|cabriolet)$/.test(kind);
+/** Kinds that look the same at any distance, so they need no second model. */
+export const constant = (kind) => /^(platter|tbar|jbar)$/.test(kind);
 const vintage = (kind) => /^(lattice|vault|truss|unload|chair-1)$/.test(kind);
 
-/** Merged, vertex-colored geometry. `look` holds sign, color, brand and accent. */
+/**
+ * What to draw up close. A terminal's body is large and every terminal with the
+ * same roof shares it, so only the lettering belongs to one station.
+ */
+export function details(kind, look) {
+  if (!kind.startsWith("terminal")) return [{ kind, look }];
+  const { sign, color } = look;
+  return [
+    { kind, look: {} },
+    { kind: "terminalsign", look: { sign, color } },
+  ];
+}
+/**
+ * Merged, vertex-colored geometry, or null for a sign without letters. `look`
+ * holds sign, color, brand and accent.
+ */
 export function geometry(kind, close, look = {}) {
   const key = [
     kind,
@@ -162,6 +187,6 @@ export function geometry(kind, close, look = {}) {
 }
 /** Release every cached model, for example when the map is removed. */
 export function disposeModels() {
-  for (const geo of assets.values()) geo.dispose();
+  for (const geo of assets.values()) geo?.dispose();
   assets.clear();
 }

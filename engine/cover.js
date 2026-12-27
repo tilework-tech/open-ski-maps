@@ -57,7 +57,7 @@ export function paintCover(pack, canvas) {
 /** Runs lit for night skiing, in white. */
 export function paintLit(pack, canvas) {
   const lit = pack.trails.filter((t) => t.lit);
-  canvas.width = canvas.height = lit.length ? 2048 : 1;
+  canvas.width = canvas.height = 2048;
   const ctx = canvas.getContext("2d");
   ctx.fillStyle = "#000";
   ctx.fillRect(0, 0, canvas.width, canvas.height);

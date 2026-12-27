@@ -296,8 +296,17 @@ function enclosure(g, style, sign, tint) {
         0.066,
       );
     }
-    lettering(g, sign, tint, 0.56, center + 0.1 * s, 1.33, 5.34 * s, s, 10);
+    if (sign) fascia(g, sign, tint, s);
   }
+}
+/** The lettering on one side of a terminal, centered along its enclosure. */
+const fascia = (g, sign, tint, s) =>
+  lettering(g, sign, tint, 0.56, -2.5 + 0.1 * s, 1.33, 5.34 * s, s, 10);
+/** Only a terminal's lettering, for stations that share one body. */
+export function terminalSign(sign = "", color) {
+  const g = new Group();
+  for (const s of sides) fascia(g, sign, color ? brighten(color) : blue, s);
+  return g;
 }
 
 function drive(g) {

@@ -19,11 +19,11 @@
     "test": "vitest run && npm run test:engine",
     "test:engine": "node --test --test-concurrency=2 'test/*.test.mjs'",
     "test:raster": "python3 -m unittest discover -s pipeline/raster -p 'test_*.py'",
-    "test:browser": "node --test --test-concurrency=1 test/browser/engine.test.mjs",
+    "test:browser": "node --test --test-concurrency=1 test/browser/engine.test.mjs test/browser/performance.test.mjs",
     "test:e2e": "playwright test",
     "check:mountains": "node tools/check-mountains.mjs && node pipeline/check-packs.mjs",
-    "lint": "prettier --check engine pipeline test '!**/raster/**'",
-    "format": "prettier --write engine pipeline test '!**/raster/**'",
+    "lint": "prettier --check engine pipeline test bench '!**/raster/**'",
+    "format": "prettier --write engine pipeline test bench '!**/raster/**'",
     "lifts:export": "node assets/lifts/export.mjs"
   },
   "dependencies": {
