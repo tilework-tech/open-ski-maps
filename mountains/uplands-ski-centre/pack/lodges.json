@@ -1,0 +1,15 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"lodges": [
+{"id":"lodge-way-661928976","name":"Uplands Office & Chalet","point":[203,-60],"description":"Beside the parking area at the end of Uplands Avenue.","dining":"Start here for lift tickets and rental arrangements.","services":"Thornhill, Vaughan","url":"https://golfnorth.ca/ski/"},
+{"id":"lodge-way-661928977","name":"Rental Shop","point":[16,-26],"description":"Across the bridges from the chalet, beside the learning area.","dining":"Equipment pickup near the slopes.","services":"Follow the signed path to the base.","url":"https://golfnorth.ca/ski/"}
+],
+"places": [
+{"id":"station-257943538","name":"Top","kind":"station","point":[-86,232]}
+],
+"buildings": [
+{"name":"Uplands Office & Chalet","path":[[213,-79],[215,-64],[211,-64],[211,-60],[212,-60],[213,-55],[212,-55],[213,-49],[196,-46],[195,-53],[194,-53],[193,-58],[194,-58],[193,-64],[194,-64],[192,-76],[213,-79]]},
+{"name":"Rental Shop","path":[[10,-41],[31,-23],[21,-11],[0,-30],[10,-41]]}
+]
+}

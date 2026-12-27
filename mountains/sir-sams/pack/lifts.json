@@ -1,0 +1,9 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"365128221","name":"4x4","path":[[-316,-125],[-289,-91],[-252,-43],[-223,-7],[-171,60],[-136,104],[-113,133],[-94,157]],"archetype":"quad","seats":4,"detachable":false,"rise_m":80,"minutes":2.7,"estimated":true,"terminal":"plain"},
+{"id":"365128239","name":"Main Street","path":[[145,-242],[146,-200],[148,-132],[149,-53],[151,34],[153,108],[153,129]],"archetype":"quad","seats":4,"detachable":false,"rise_m":77,"minutes":2.8,"estimated":true,"terminal":"plain"},
+{"id":"365128244","name":"Time Tunnel","path":[[244,-211],[225,149]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":68,"minutes":8.7,"estimated":true,"terminal":"plain"}
+]
+}

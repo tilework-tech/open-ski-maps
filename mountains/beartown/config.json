@@ -1,0 +1,176 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "beartown",
+  "name": "Beartown Ski Area",
+  "slug": "beartown",
+  "region": "Ice Coast",
+  "state": "New York",
+  "country": "US",
+  "website": "https://www.beartownskiarea.com/",
+  "center": [
+    44.76407,
+    -73.5837
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -73.58794,
+    44.76198,
+    -73.5837,
+    44.76525
+  ],
+  "elevation": {
+    "summit_m": 302,
+    "base_m": 262
+  },
+  "lifts": {
+    "1333769743": {
+      "name": "T-Bar",
+      "archetype": "surface",
+      "surface": "t-bar",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "1333769744": {
+      "name": "Poma Platter",
+      "archetype": "surface",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain",
+      "surface": "platter"
+    }
+  },
+  "lodges": {
+    "809720365": {
+      "name": "Base Lodge",
+      "description": "At the foot of the slopes in West Chazy. 285 Beartown Road, West Chazy, NY",
+      "services": "Concessions and a fireplace in the lodge. Check the weather before leaving.",
+      "url": "https://www.beartownskiarea.com/"
+    }
+  },
+  "places": {
+    "T-Bar top": {
+      "kind": "station",
+      "coordinates": [
+        44.762963,
+        -73.587439
+      ]
+    }
+  },
+  "roads": [
+    "Beartown Road",
+    "Military Turnpike"
+  ],
+  "areas": [
+    {
+      "name": "Lodge",
+      "coordinates": [
+        44.76416,
+        -73.583725
+      ]
+    },
+    {
+      "name": "Tow top",
+      "coordinates": [
+        44.762963,
+        -73.587439
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Overview",
+      "target": [
+        -142,
+        37
+      ],
+      "elevation_m": 280.9677419354839,
+      "eye": [
+        432,
+        260,
+        111
+      ],
+      "width_m": 645,
+      "narrow": {
+        "target": [
+          -130,
+          39
+        ],
+        "elevation_m": 283.5483870967742,
+        "eye": [
+          650,
+          331,
+          -66
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Base",
+      "target": [
+        0,
+        0
+      ],
+      "elevation_m": 264.19354838709677,
+      "eye": [
+        170,
+        118,
+        56
+      ],
+      "width_m": 268,
+      "icon": "camera"
+    },
+    {
+      "name": "Tow top",
+      "target": [
+        -292,
+        110
+      ],
+      "elevation_m": 300.9677419354839,
+      "eye": [
+        150,
+        104,
+        67
+      ],
+      "width_m": 243,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        -150,
+        46
+      ],
+      "elevation_m": 280.3225806451613,
+      "eye": [
+        0,
+        612,
+        1
+      ],
+      "width_m": 765,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        44.762963,
+        -73.587439
+      ],
+      "elevation_m": 301
+    },
+    "base": {
+      "coordinates": [
+        44.763512,
+        -73.584205
+      ],
+      "elevation_m": 262
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/BTV/74,68/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KPBG/observations?limit=500",
+      "label": "NWS Burlington and KPBG"
+    }
+  }
+}

@@ -1,0 +1,42 @@
+[
+  {
+    "id": "ski-bradford-1",
+    "targetType": "lodge",
+    "targetId": "213585667",
+    "title": "Learning terrain",
+    "body": "Drone is the beginner area beside the surface lifts. Its mapped boundary appears alongside 14 downhill lines. The three chairlifts are triples.",
+    "category": "tip",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T15:25:00Z"
+  },
+  {
+    "id": "ski-bradford-2",
+    "targetType": "lodge",
+    "targetId": "213585667",
+    "title": "Check the snow report",
+    "body": "Bradford offers evening skiing. No individual downhill way here has a confirmed lighting tag, so the night view stays moonlit. Check the resort report for current hours and openings.",
+    "category": "access",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T15:25:00Z"
+  },
+  {
+    "id": "ski-bradford-3",
+    "targetType": "lodge",
+    "targetId": "213585667",
+    "title": "Finding the lifts",
+    "body": "The operator also lists a Bumble Bee rope tow. Its line is absent from the mapped inventory. Check the base signs for its location and status.",
+    "category": "tip",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T15:25:00Z"
+  },
+  {
+    "id": "ski-bradford-4",
+    "targetType": "lodge",
+    "targetId": "213585667",
+    "title": "Beyond the trail map",
+    "body": "Forest tracks show mapped paths only. Check ownership and posted access before leaving the ski area. A track does not establish winter access or a safe descent.",
+    "category": "access",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T15:25:00Z"
+  }
+]

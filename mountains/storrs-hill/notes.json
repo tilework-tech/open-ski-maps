@@ -1,0 +1,45 @@
+[
+  {
+    "id": "storrs-hill-1",
+    "targetType": "lodge",
+    "targetId": "924569831",
+    "title": "Heistad Hill",
+    "body": "The club maintains the 50 m Heistad Hill ski jump. The inrun and landing are for coached jumping. Stay clear of the landing and runout.",
+    "category": "access",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T15:47:22+00:00"
+  },
+  {
+    "id": "storrs-hill-2",
+    "targetType": "lodge",
+    "targetId": "924569831",
+    "title": "Evening skiing",
+    "body": "The club dates night skiing on Founders Way to 1939. The map uses the name Main Trail from OpenStreetMap. Check the club’s schedule for public sessions.",
+    "category": "tip",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T15:47:22+00:00"
+  },
+  {
+    "id": "storrs-hill-3",
+    "targetType": "lodge",
+    "targetId": "924569831",
+    "title": "Seven posted trails",
+    "body": "The club lists seven trails including The Glades. No verified ski polygon identifies those woods. The five downhill lines and terrain park follow mapped geometry.",
+    "category": "tip",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T15:47:22+00:00"
+  },
+  {
+    "id": "heistad-hill",
+    "targetType": "pin",
+    "coordinates": [
+      43.6341563,
+      -72.2508113
+    ],
+    "title": "Heistad Hill · K50",
+    "body": "Coached ski jumping only. Stay off the inrun and landing.",
+    "category": "hazard",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T15:47:22+00:00"
+  }
+]

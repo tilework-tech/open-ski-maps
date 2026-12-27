@@ -1,0 +1,13 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"lodges": [
+{"id":"lodge-way-103706841","name":"Chalet du Mont Fortin","point":[150,7],"description":"Near the top of the Poma, below the chairlift summit.","dining":"Check the city’s daily report before heading down.","services":"Jonquière · Saguenay","url":"https://montfortin.saguenay.ca/"}
+],
+"places": [
+{"id":"station-259798285","name":"Sommet","kind":"station","point":[-198,-110]}
+],
+"buildings": [
+{"name":"Chalet du Mont Fortin","path":[[124,15],[144,33],[152,24],[144,17],[174,-17],[162,-28],[124,15]]}
+]
+}

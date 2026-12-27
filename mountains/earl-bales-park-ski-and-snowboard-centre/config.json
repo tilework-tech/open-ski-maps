@@ -1,0 +1,182 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "earl-bales-park-ski-and-snowboard-centre",
+  "name": "Earl Bales Park Ski and Snowboard Centre",
+  "slug": "earl-bales-park-ski-and-snowboard-centre",
+  "region": "Ice Coast",
+  "state": "Ontario",
+  "country": "CA",
+  "website": "https://www.toronto.ca/explore-enjoy/parks-recreation/program-activities/ice-snow-activities/downhill-skiing-snowboarding-centres/",
+  "center": [
+    43.75309,
+    -79.43047
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -79.43287,
+    43.75176,
+    -79.42811,
+    43.75472
+  ],
+  "elevation": {
+    "summit_m": 184,
+    "base_m": 142
+  },
+  "lifts": {
+    "30734168": {
+      "name": "Rope Tow",
+      "archetype": "surface",
+      "surface": "rope",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "1051410838": {
+      "name": "Quad Chair",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "lodges": {
+    "30734164": {
+      "name": "Earl Bales Chalet",
+      "description": "At the top of the main hill, beside the beginner slope.",
+      "dining": "Tickets, rentals and indoor washrooms during ski season.",
+      "services": "Earl Bales Park, North York",
+      "url": "https://www.toronto.ca/explore-enjoy/parks-recreation/program-activities/ice-snow-activities/downhill-skiing-snowboarding-centres/"
+    }
+  },
+  "places": {
+    "Top": {
+      "kind": "station",
+      "coordinates": [
+        43.752388,
+        -79.430905
+      ]
+    }
+  },
+  "roads": [
+    "Yonge Street",
+    "Bathurst Street",
+    "Eglinton Avenue East",
+    "Black Creek Drive",
+    "Allen Road",
+    "Eglinton Avenue West",
+    "Sheppard Avenue West",
+    "Highway 7",
+    "Raoul Wallenberg Road"
+  ],
+  "areas": [
+    {
+      "name": "Chalet",
+      "coordinates": [
+        43.752559,
+        -79.431873
+      ]
+    },
+    {
+      "name": "Top",
+      "coordinates": [
+        43.752388,
+        -79.430905
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        -1,
+        -16
+      ],
+      "elevation_m": 162.90322580645164,
+      "eye": [
+        436,
+        457,
+        193
+      ],
+      "icon": "peak",
+      "width_m": 826,
+      "narrow": {
+        "target": [
+          -1,
+          -16
+        ],
+        "elevation_m": 162.90322580645164,
+        "eye": [
+          490,
+          408,
+          -355
+        ]
+      }
+    },
+    {
+      "name": "Chalet",
+      "target": [
+        -113,
+        59
+      ],
+      "elevation_m": 180.9677419354839,
+      "eye": [
+        108,
+        180,
+        -161
+      ],
+      "icon": "camera",
+      "width_m": 331
+    },
+    {
+      "name": "Pitch",
+      "target": [
+        -6,
+        0
+      ],
+      "elevation_m": 163.5483870967742,
+      "eye": [
+        50,
+        780,
+        -220
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 1015
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        -6,
+        0
+      ],
+      "elevation_m": 163.5483870967742,
+      "eye": [
+        0,
+        12000,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 15000
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        43.752388,
+        -79.430905
+      ],
+      "elevation_m": 183
+    },
+    "base": {
+      "coordinates": [
+        43.753873,
+        -79.428781
+      ],
+      "elevation_m": 143
+    },
+    "nws": null
+  }
+}

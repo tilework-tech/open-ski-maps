@@ -1,0 +1,13 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"498268567","name":"Croyle","difficulty":"advanced","path":[[-200,-164],[22,-146]],"lit":false,"glade":false,"length_m":230,"drop_m":57,"maxSlope_deg":20},
+{"id":"498268568","name":"North Bowl","difficulty":"advanced","path":[[-228,-76],[32,-96]],"lit":false,"glade":false,"length_m":267,"drop_m":58,"maxSlope_deg":23},
+{"id":"498268575","name":"Buttermilk","difficulty":"intermediate","path":[[-64,320],[59,-17]],"lit":false,"glade":false,"length_m":364,"drop_m":60,"maxSlope_deg":16},
+{"id":"498268576","name":"Tiger","difficulty":"advanced","path":[[-10,259],[54,169],[107,15]],"lit":false,"glade":false,"length_m":279,"drop_m":49,"maxSlope_deg":31},
+{"id":"498268577","name":"Summit","difficulty":"easy","path":[[156,169],[148,37]],"lit":false,"glade":false,"length_m":134,"drop_m":20,"maxSlope_deg":12},
+{"id":"1318424015","name":"Jug Handle","difficulty":"intermediate","path":[[-293,109],[-278,122],[-258,117],[-234,91],[-236,65]],"lit":false,"glade":false,"length_m":103,"drop_m":11,"maxSlope_deg":14},
+{"id":"1471786143","name":"Peter's Pride","difficulty":"intermediate","path":[[-269,58],[38,-60]],"lit":true,"glade":false,"length_m":334,"drop_m":59,"maxSlope_deg":23}
+]
+}

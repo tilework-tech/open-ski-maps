@@ -1,0 +1,22 @@
+[
+  {
+    "id": "ski-mont-avalanche-1",
+    "targetType": "lodge",
+    "targetId": "441153192",
+    "category": "access",
+    "title": "Touring access",
+    "body": "The operator requires a touring ticket or pass. Check the day’s designated ascent and closures before setting out.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T16:04:00Z"
+  },
+  {
+    "id": "ski-mont-avalanche-2",
+    "targetType": "lodge",
+    "targetId": "441153192",
+    "category": "tip",
+    "title": "Reading the map",
+    "body": "The operator lists 18 pistes and glades, a triple chair and a carpet. OSM supplies eight unnamed lines and the chair. Use the posted trail map for grades and the carpet location.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T16:04:00Z"
+  }
+]

@@ -1,0 +1,26 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"lodges": [
+{"id":"lodge-way-392779944","name":"Base Lodge","point":[295,-197],"description":"Between the Boulder and Black Granite chairs. 757 Spring Mount Road, Schwenksville, PA","services":"Check the conditions page for ticket availability and opening hours.","url":"https://springmountainadventures.com/conditions/"},
+{"id":"lodge-way-392779998","name":"Lenape Lodge","point":[401,-143],"description":"East of the main lodge, near the end of the parking area. Spring Mount Road, Schwenksville, PA","services":"Confirm building access with the resort before visiting.","url":"https://springmountainadventures.com/conditions/"}
+],
+"places": [
+{"id":"station-51086772","name":"Stonehill top","kind":"station","point":[-209,238]}
+],
+"buildings": [
+{"name":"Base Lodge","path":[[268,-214],[259,-207],[269,-195],[283,-206],[279,-196],[300,-187],[303,-193],[306,-191],[307,-184],[311,-185],[311,-180],[319,-180],[318,-191],[323,-193],[326,-199],[277,-221],[275,-216],[269,-211],[268,-214]]},
+{"path":[[238,-220],[229,-206],[241,-198],[250,-212],[238,-220]]},
+{"path":[[327,-139],[324,-131],[335,-127],[338,-134],[327,-139]]},
+{"path":[[318,-154],[312,-141],[321,-138],[326,-151],[318,-154]]},
+{"path":[[313,-100],[311,-95],[317,-91],[320,-96],[313,-100]]},
+{"path":[[174,-181],[169,-175],[176,-168],[168,-159],[153,-173],[161,-181],[159,-182],[165,-189],[174,-181]]},
+{"path":[[182,-184],[178,-174],[187,-170],[192,-180],[182,-184]]},
+{"name":"Lenape Lodge","path":[[396,-151],[391,-143],[406,-135],[411,-143],[396,-151]]},
+{"path":[[-192,-252],[-192,-246],[-186,-246],[-186,-252],[-192,-252]]},
+{"path":[[426,-240],[425,-234],[433,-232],[433,-231],[446,-229],[447,-239],[436,-240],[436,-239],[426,-240]]},
+{"path":[[36,-315],[44,-305],[38,-300],[30,-309],[36,-315]]},
+{"path":[[55,-309],[40,-295],[45,-289],[48,-292],[51,-289],[61,-297],[59,-298],[62,-301],[55,-309]]},
+{"path":[[29,-290],[35,-283],[41,-289],[36,-295],[29,-290]]}
+]
+}

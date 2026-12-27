@@ -1,0 +1,179 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "mont-apic",
+  "name": "Mont Apic",
+  "slug": "mont-apic",
+  "region": "Ice Coast",
+  "state": "Québec",
+  "country": "CA",
+  "website": "https://www.montapic.com/",
+  "center": [
+    46.22761,
+    -71.66761
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -71.6707,
+    46.22482,
+    -71.66456,
+    46.22981
+  ],
+  "elevation": {
+    "summit_m": 319,
+    "base_m": 232
+  },
+  "lifts": {
+    "585945721": {
+      "name": "R2 · T-bar",
+      "archetype": "surface",
+      "surface": "t-bar",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "585945724": {
+      "name": "R1 · T-bar",
+      "archetype": "surface",
+      "surface": "t-bar",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "lodges": {
+    "Chalet du Mont Apic": {
+      "name": "Chalet du Mont Apic",
+      "description": "Beside the parking area between the T-bars.",
+      "dining": "Ticket office and weekend meals from LeCycle.",
+      "services": "1361 route de Bellemare · Saint-Pierre-Baptiste",
+      "url": "https://www.montapic.com/"
+    }
+  },
+  "places": {
+    "Sommet": {
+      "kind": "station",
+      "coordinates": [
+        46.22671,
+        -71.665588
+      ]
+    }
+  },
+  "roads": [
+    "Route Bellemare",
+    "Route 165 Sud",
+    "Route 116",
+    "Route 165",
+    "Route 116 Est"
+  ],
+  "areas": [
+    {
+      "name": "Chalet",
+      "coordinates": [
+        46.228735,
+        -71.669062
+      ]
+    },
+    {
+      "name": "Summit",
+      "coordinates": [
+        46.22671,
+        -71.665588
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        0,
+        10
+      ],
+      "elevation_m": 269.35483870967744,
+      "eye": [
+        -740,
+        509,
+        -648
+      ],
+      "icon": "peak",
+      "width_m": 1384,
+      "narrow": {
+        "target": [
+          5,
+          15
+        ],
+        "elevation_m": 274.51612903225805,
+        "eye": [
+          -990,
+          670,
+          -860
+        ]
+      }
+    },
+    {
+      "name": "Chalet",
+      "target": [
+        -112,
+        -125
+      ],
+      "elevation_m": 234.51612903225805,
+      "eye": [
+        -198,
+        145,
+        -120
+      ],
+      "icon": "camera",
+      "width_m": 341
+    },
+    {
+      "name": "Pitch",
+      "target": [
+        0,
+        0
+      ],
+      "elevation_m": 274.51612903225805,
+      "eye": [
+        0,
+        1200,
+        520
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 1635
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        0,
+        0
+      ],
+      "elevation_m": 274.51612903225805,
+      "eye": [
+        0,
+        5600,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 7000
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        46.22671,
+        -71.665588
+      ],
+      "elevation_m": 319
+    },
+    "base": {
+      "coordinates": [
+        46.228735,
+        -71.669062
+      ],
+      "elevation_m": 235
+    },
+    "nws": null
+  }
+}

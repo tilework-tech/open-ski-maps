@@ -1,0 +1,243 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "victor-constant",
+  "slug": "victor-constant",
+  "name": "Victor Constant Ski Area",
+  "region": "Ice Coast",
+  "state": "New York",
+  "country": "US",
+  "website": "https://westpoint.armymwr.com/programs/victor-constant-ski-area",
+  "center": [
+    41.39288,
+    -73.98207
+  ],
+  "bounds": [
+    -74.05391596225691,
+    41.33888188993385,
+    -73.91022403774308,
+    41.446878110066145
+  ],
+  "timezone": "America/New_York",
+  "projection": {
+    "origin": [
+      41.39288,
+      -73.98207
+    ],
+    "metersPerDegree": [
+      111115,
+      83512
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 297,
+    "base_m": 142
+  },
+  "stats": {
+    "lifts": 2,
+    "trails": 8,
+    "vertical_m": 155,
+    "trailLength_km": 2.8,
+    "easy": 1,
+    "intermediate": 5,
+    "advanced": 2,
+    "expert": 0,
+    "glades": 0,
+    "areas": 0,
+    "lit": 0,
+    "longestRun_m": 727
+  },
+  "nightSkiing": {
+    "available": null,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Lodge",
+      "point": [
+        -105,
+        -338
+      ]
+    },
+    {
+      "name": "Summit",
+      "point": [
+        135,
+        304
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Overview",
+      "target": [
+        3,
+        -56
+      ],
+      "elevation_m": 205.48387096774195,
+      "eye": [
+        -850,
+        494,
+        -100
+      ],
+      "width_m": 1235,
+      "narrow": {
+        "target": [
+          -26,
+          -2
+        ],
+        "elevation_m": 197.0967741935484,
+        "eye": [
+          -739,
+          647,
+          -842
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Base",
+      "target": [
+        -104,
+        -340
+      ],
+      "elevation_m": 154.5161290322581,
+      "eye": [
+        -249,
+        145,
+        -29
+      ],
+      "width_m": 362,
+      "icon": "camera"
+    },
+    {
+      "name": "Summit",
+      "target": [
+        135,
+        304
+      ],
+      "elevation_m": 295.80645161290323,
+      "eye": [
+        -249,
+        145,
+        -29
+      ],
+      "width_m": 362,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        6,
+        -5
+      ],
+      "elevation_m": 205.48387096774195,
+      "eye": [
+        0,
+        1773,
+        1
+      ],
+      "width_m": 2216,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        41.390144,
+        -73.980453
+      ],
+      "elevation_m": 296
+    },
+    "base": {
+      "coordinates": [
+        41.395787,
+        -73.983687
+      ],
+      "elevation_m": 143
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/OKX/29,73/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KSWF/observations?limit=500",
+      "label": "NWS Upton and KSWF"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo · NWS Upton and KSWF",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T15:51:12.493Z",
+    "by": "convert/convert.mjs",
+    "osm": "2026-12-27T15:41:45Z",
+    "elevation": [
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_FEMAR2_Central_2018_D19/TIFF/USGS_1M_18_x58y458_NY_FEMAR2_Central_2018_D19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_FEMAR2_Central_2018_D19/TIFF/USGS_1M_18_x58y459_NY_FEMAR2_Central_2018_D19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_FEMAR2_Central_2018_D19/TIFF/USGS_1M_18_x59y458_NY_FEMAR2_Central_2018_D19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_FEMAR2_Central_2018_D19/TIFF/USGS_1M_18_x59y459_NY_FEMAR2_Central_2018_D19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_SouthEast4County_A22/TIFF/USGS_1M_18_x57y458_NY_SouthEast4County_A22.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_SouthEast4County_A22/TIFF/USGS_1M_18_x57y459_NY_SouthEast4County_A22.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_SouthEast4County_A22/TIFF/USGS_1M_18_x58y458_NY_SouthEast4County_A22.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_SouthEast4County_A22/TIFF/USGS_1M_18_x58y459_NY_SouthEast4County_A22.tif"
+    ],
+    "warnings": [
+      "Operations and waits are illustrative. Check posted access and closures. Terrain alerts lack field verification."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

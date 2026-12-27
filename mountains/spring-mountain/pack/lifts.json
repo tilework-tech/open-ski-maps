@@ -1,0 +1,10 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"51086769","name":"Black Granite Double","path":[[294,-113],[263,-66],[232,-15],[198,41],[161,101],[122,165],[86,223],[60,266],[38,306],[20,337]],"archetype":"double","seats":2,"detachable":false,"rise_m":77,"minutes":3.9,"estimated":true,"terminal":"plain"},
+{"id":"51086770","name":"Boulder Triple","path":[[211,-156],[201,-122],[186,-72],[171,-20],[151,46],[136,99],[134,104]],"archetype":"triple","seats":3,"detachable":false,"rise_m":34,"minutes":2,"estimated":true,"terminal":"plain"},
+{"id":"51086771","name":"Rocktop Double","path":[[-132,-269],[-135,-226],[-138,-168],[-143,-95],[-143,-81],[-147,-16],[-151,49],[-156,120],[-160,197],[-165,268],[-167,310]],"archetype":"double","seats":2,"detachable":false,"rise_m":103,"minutes":4.3,"estimated":true,"terminal":"plain"},
+{"id":"51086772","name":"Stonehill Double","path":[[-198,-254],[-200,-193],[-201,-149],[-201,-138],[-202,-66],[-203,-48],[-206,74],[-208,198],[-209,238]],"archetype":"double","seats":2,"detachable":false,"rise_m":106,"minutes":3.7,"estimated":true,"terminal":"plain"}
+]
+}

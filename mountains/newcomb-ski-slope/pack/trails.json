@@ -1,0 +1,8 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"1085254494","name":"Main Slope","difficulty":"easy","path":[[75,57],[11,-26],[-69,-145]],"lit":false,"glade":false,"length_m":252,"drop_m":42,"maxSlope_deg":22},
+{"id":"1085254495","name":"Trail Slope","difficulty":"easy","path":[[55,132],[30,134],[9,122],[-24,91],[-39,74],[-56,57],[-81,30],[-89,14],[-92,-5],[-94,-22],[-93,-40],[-87,-78],[-89,-93],[-96,-108],[-104,-123]],"lit":false,"glade":false,"length_m":342,"drop_m":47,"maxSlope_deg":22}
+]
+}

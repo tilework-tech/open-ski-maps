@@ -1,0 +1,25 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"207238211","name":"Shooting Star","difficulty":"novice","path":[[-81,-397],[-67,-397],[-54,-396],[-42,-392],[-30,-384],[-21,-374],[-16,-361]],"lit":true,"glade":false,"length_m":82,"drop_m":10,"maxSlope_deg":11},
+{"id":"207238212","name":"Milky Way","difficulty":"novice","path":[[-108,-369],[-78,-353],[-29,-330]],"lit":true,"glade":false,"length_m":89,"drop_m":12,"maxSlope_deg":9},
+{"id":"207238213","name":"Scimitar","difficulty":null,"path":[[249,-171],[238,-190],[228,-204],[216,-217],[196,-229],[168,-240],[134,-251],[84,-267]],"lit":true,"glade":false,"length_m":205,"drop_m":50,"maxSlope_deg":21},
+{"id":"207238214","name":"Falcon","difficulty":"intermediate","path":[[-10,160],[-44,172],[-69,190]],"lit":false,"glade":false,"length_m":68,"drop_m":12,"maxSlope_deg":17},
+{"id":"207238215","name":"Twister","difficulty":"intermediate","path":[[180,165],[177,181],[175,194],[164,208],[148,218],[117,228],[62,228],[-12,222],[-58,209],[-89,194],[-121,184],[-170,173],[-205,163]],"lit":true,"glade":false,"length_m":436,"drop_m":67,"maxSlope_deg":19},
+{"id":"207238216","name":"Boomerang","difficulty":"advanced","path":[[76,-188],[60,-187],[40,-187],[20,-184],[2,-180]],"lit":true,"glade":false,"length_m":75,"drop_m":9,"maxSlope_deg":14},
+{"id":"207238217","name":"Comet","difficulty":"novice","path":[[-131,-317],[-128,-298],[-121,-283],[-107,-269],[-87,-257]],"lit":true,"glade":false,"length_m":79,"drop_m":9,"maxSlope_deg":11},
+{"id":"207238218","name":"Falcon","difficulty":"intermediate","path":[[109,123],[106,138],[101,149],[92,158],[73,163],[41,164],[6,161],[-10,160],[-22,159],[-46,152],[-64,138],[-77,120]],"lit":true,"glade":false,"length_m":228,"drop_m":37,"maxSlope_deg":20},
+{"id":"207238219","name":"Monarch","difficulty":"novice","path":[[-178,283],[-198,275],[-217,263],[-233,252],[-252,234]],"lit":true,"glade":false,"length_m":90,"drop_m":11,"maxSlope_deg":11},
+{"id":"207238220","name":"Night Hawk","difficulty":"easy","path":[[131,93],[116,104],[102,110],[83,114],[58,114],[28,111],[-21,107],[-69,104],[-104,101]],"lit":true,"glade":false,"length_m":245,"drop_m":47,"maxSlope_deg":17},
+{"id":"207238221","name":"Challenger","difficulty":"advanced","path":[[150,69],[134,59],[119,54],[94,53],[52,53],[5,54],[-30,59],[-70,71],[-112,85],[-153,103],[-185,122]],"lit":true,"glade":false,"length_m":360,"drop_m":63,"maxSlope_deg":24},
+{"id":"207238222","name":"Grasshopper","difficulty":"novice","path":[[-151,248],[-167,235],[-187,225],[-209,216],[-231,209]],"lit":true,"glade":false,"length_m":91,"drop_m":12,"maxSlope_deg":11},
+{"id":"207238223","name":"Little Dipper","difficulty":"novice","path":[[-132,-334],[-113,-323],[-89,-309],[-52,-292]],"lit":true,"glade":false,"length_m":91,"drop_m":13,"maxSlope_deg":11},
+{"id":"207238224","name":"Escarpment Run","difficulty":"easy","path":[[180,132],[176,112],[165,86],[156,59],[153,29],[154,18],[155,9],[164,-16],[182,-42],[211,-77],[233,-102],[248,-129]],"lit":true,"glade":false,"length_m":296,"drop_m":20,"maxSlope_deg":15},
+{"id":"207238225","name":"Boomerang","difficulty":"advanced","path":[[224,-110],[199,-128],[175,-141],[139,-154],[105,-171],[76,-188],[69,-201],[63,-220],[56,-252]],"lit":true,"glade":false,"length_m":242,"drop_m":53,"maxSlope_deg":25},
+{"id":"207238226","name":"Sidewinder","difficulty":"intermediate","path":[[62,25],[52,10],[44,-10],[43,-50],[46,-94],[45,-113],[40,-128],[31,-144],[17,-164]],"lit":true,"glade":false,"length_m":206,"drop_m":41,"maxSlope_deg":18},
+{"id":"207238227","name":"Quarry Run","difficulty":null,"path":[[287,-105],[270,-118],[259,-132],[253,-149],[255,-166],[262,-189],[267,-198],[278,-220],[284,-237],[284,-255],[278,-266],[268,-275],[251,-282],[232,-287],[217,-290],[164,-292],[119,-288],[70,-279]],"lit":true,"glade":false,"length_m":403,"drop_m":65,"maxSlope_deg":17},
+{"id":"1232758207","name":"Butternut","difficulty":"intermediate","path":[[227,-120],[214,-131],[199,-142],[194,-149],[192,-154],[188,-165],[186,-177],[185,-181],[182,-186],[175,-190],[171,-194],[168,-200],[166,-207],[160,-224],[159,-230],[154,-239]],"lit":true,"glade":false,"length_m":151,"drop_m":34,"maxSlope_deg":21},
+{"id":"1460591133","name":"Bumble Bee","difficulty":"easy","path":[[-194,312],[-274,267]],"lit":false,"glade":false,"length_m":92,"drop_m":10,"maxSlope_deg":10}
+]
+}

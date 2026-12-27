@@ -1,0 +1,12 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"1220661194","name":"Diamond Head","difficulty":"intermediate","path":[[80,30],[20,49],[-4,63],[-35,72],[-72,66],[-153,56],[-301,46]],"lit":false,"glade":false,"length_m":395,"drop_m":56,"maxSlope_deg":20},
+{"id":"1220661195","name":"The Chute","difficulty":"advanced","path":[[29,31],[-62,38],[-112,48]],"lit":false,"glade":false,"length_m":144,"drop_m":24,"maxSlope_deg":27},
+{"id":"1220661196","name":"Clubhouse Bend","difficulty":"novice","path":[[79,22],[68,23],[56,26],[27,23],[18,23],[-30,-30]],"lit":false,"glade":false,"length_m":135,"drop_m":23,"maxSlope_deg":16},
+{"id":"1220661197","name":"Eager Beaver","difficulty":"advanced","path":[[-133,39],[-144,-3]],"lit":false,"glade":false,"length_m":44,"drop_m":6,"maxSlope_deg":13},
+{"id":"1220661198","name":"North Slope","difficulty":"novice","path":[[90,5],[84,-22],[47,-46],[17,-53],[-50,-33],[-121,-12],[-144,-3],[-154,0],[-222,8],[-267,30],[-302,35]],"lit":false,"glade":false,"length_m":439,"drop_m":54,"maxSlope_deg":14},
+{"id":"1220661199","name":"Ma's Fur Coat","difficulty":"easy","path":[[121,-88],[65,-46]],"lit":false,"glade":false,"length_m":70,"drop_m":3,"maxSlope_deg":13}
+]
+}

@@ -1,0 +1,7 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"391309527","name":"Quad Chair Lift","path":[[-311,-188],[-276,-175],[-208,-142],[-142,-116],[-63,-87],[19,-56],[88,-28],[169,5],[251,36]],"archetype":"quad","seats":4,"detachable":false,"rise_m":91,"minutes":4.5,"estimated":true,"terminal":"plain"}
+]
+}

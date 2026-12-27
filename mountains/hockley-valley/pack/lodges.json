@@ -1,0 +1,13 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"lodges": [
+{"id":"lodge-way-178605725","name":"Hockley Valley Resort","point":[71,-255],"description":"At the resort base on Hockley Road.","dining":"Ski Café and resort dining.","services":"Hockley Road, Mono","url":"https://hockley.com/ski-snowboarding/"}
+],
+"places": [
+{"id":"station-207368857","name":"Summit","kind":"station","point":[102,163]}
+],
+"buildings": [
+{"name":"Hockley Valley Resort","path":[[77,-305],[48,-281],[50,-279],[46,-277],[47,-274],[43,-274],[39,-272],[38,-259],[32,-252],[36,-246],[16,-227],[25,-214],[52,-235],[54,-237],[56,-236],[63,-240],[68,-235],[76,-239],[95,-218],[126,-244],[123,-247],[130,-254],[122,-261],[115,-255],[105,-267],[82,-247],[81,-249],[84,-251],[85,-255],[77,-264],[74,-262],[72,-265],[70,-262],[68,-264],[94,-286],[77,-305]]}
+]
+}

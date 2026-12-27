@@ -1,0 +1,8 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"1367080699","name":"Easy slope","difficulty":"easy","path":[[-23,151],[-11,142],[10,107],[26,42],[28,11],[31,-32],[34,-123],[32,-151],[24,-170],[11,-180],[-1,-186]],"lit":false,"glade":false,"length_m":370,"drop_m":49,"maxSlope_deg":15},
+{"id":"1367080700","name":"Intermediate slope","difficulty":"intermediate","path":[[-23,151],[-41,132],[-52,88],[-46,54],[-39,36],[-28,5],[-26,-33],[-23,-63],[-18,-113],[5,-124],[10,-159],[7,-170],[-2,-177]],"lit":false,"glade":false,"length_m":364,"drop_m":50,"maxSlope_deg":14}
+]
+}

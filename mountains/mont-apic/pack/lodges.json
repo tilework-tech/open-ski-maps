@@ -1,0 +1,13 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors · Microsoft Global ML Building Footprints · Canada 030231212 · CDLA-Permissive-2.0",
+"lodges": [
+{"id":"lodge-msft-ca-030231212-46228738-71669059","name":"Chalet du Mont Apic","point":[-112,-125],"description":"Beside the parking area between the T-bars.","dining":"Ticket office and weekend meals from LeCycle.","services":"1361 route de Bellemare · Saint-Pierre-Baptiste","url":"https://www.montapic.com/"}
+],
+"places": [
+{"id":"station-585945721","name":"Sommet","kind":"station","point":[156,100]}
+],
+"buildings": [
+{"name":"Chalet du Mont Apic","path":[[-114,-112],[-99,-129],[-110,-139],[-125,-122],[-114,-112]]}
+]
+}

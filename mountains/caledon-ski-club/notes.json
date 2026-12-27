@@ -1,0 +1,42 @@
+[
+  {
+    "id": "caledon-ski-club-1",
+    "targetType": "lodge",
+    "targetId": "238809865",
+    "category": "access",
+    "title": "Private club access",
+    "body": "Caledon is a private ski club. Arrange a visit with a member who can sign you in. The road between the lodges and the nearby forest tracks do not grant ski access.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T15:25:15Z"
+  },
+  {
+    "id": "caledon-ski-club-2",
+    "targetType": "lodge",
+    "targetId": "238809865",
+    "category": "tip",
+    "title": "Which lodge?",
+    "body": "Meet the ski school at Main Lodge. Use West Lodge for rentals and member services. The club has two separate entrances on Mississauga Road.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T15:25:15Z"
+  },
+  {
+    "id": "caledon-ski-club-3",
+    "targetType": "lodge",
+    "targetId": "275004068",
+    "category": "access",
+    "title": "Check in with your host",
+    "body": "Guests need a member to sign them in. Ask about today’s open terrain before heading to the lifts.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T15:25:15Z"
+  },
+  {
+    "id": "caledon-ski-club-4",
+    "targetType": "lodge",
+    "targetId": "275004068",
+    "category": "tip",
+    "title": "Reading the west hill",
+    "body": "The club advertises 25 slopes, six chairs and two carpets. The map has 26 OSM lines, including connectors and older names. Lift labels describe the nearby terrain. The old line called Glade here does not match the location of Snowy’s Glade on the club map.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T15:25:15Z"
+  }
+]

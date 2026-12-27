@@ -1,0 +1,12 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"776603805","name":"Main Trail","difficulty":null,"path":[[23,269],[19,273],[15,273],[9,269],[1,262],[-11,246],[-15,243],[-27,238],[-39,224],[-21,147],[-10,115],[-2,34],[14,-58],[17,-73],[25,-109],[31,-136],[35,-156]],"lit":true,"glade":false,"length_m":483,"drop_m":94,"maxSlope_deg":19},
+{"id":"776603806","name":"Back Trail","difficulty":null,"path":[[-39,224],[-51,207],[-59,195],[-76,179],[-87,164],[-96,143],[-104,124],[-101,113],[-94,94],[-83,78],[-75,52],[-74,39],[-80,24],[-90,6],[-90,-12],[-81,-26],[-44,-59],[-24,-61],[5,-82],[25,-109]],"lit":false,"glade":false,"length_m":431,"drop_m":76,"maxSlope_deg":18},
+{"id":"776603807","name":"","difficulty":null,"path":[[75,-12],[76,-74],[76,-116],[73,-130]],"lit":false,"glade":false,"length_m":121,"drop_m":23,"maxSlope_deg":18},
+{"id":"924853908","name":"","difficulty":null,"path":[[-10,115],[29,109],[60,104]],"lit":true,"glade":false,"length_m":72,"drop_m":10,"maxSlope_deg":15},
+{"id":"924853909","name":"Terrain Park","difficulty":"expert","path":[[60,104],[75,-12]],"lit":true,"glade":false,"length_m":120,"drop_m":25,"maxSlope_deg":16},
+{"id":"1090626624","name":"","difficulty":null,"path":[[73,-130],[69,-136],[63,-141],[56,-144],[46,-149],[35,-156],[28,-160],[25,-165],[22,-170]],"lit":false,"glade":false,"length_m":67,"drop_m":6,"maxSlope_deg":21}
+]
+}

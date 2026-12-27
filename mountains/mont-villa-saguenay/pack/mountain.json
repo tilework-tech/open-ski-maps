@@ -1,0 +1,248 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "mont-villa-saguenay",
+  "slug": "mont-villa-saguenay",
+  "name": "Mont Villa Saguenay",
+  "region": "Ice Coast",
+  "state": "Québec",
+  "country": "CA",
+  "website": "https://parcdunerivealautre.ca/activites/ski-alpin",
+  "center": [
+    48.54748,
+    -71.63082
+  ],
+  "bounds": [
+    -71.71208516865164,
+    48.493523631278,
+    -71.54955483134836,
+    48.601436368722
+  ],
+  "timezone": "America/Toronto",
+  "projection": {
+    "origin": [
+      48.54748,
+      -71.63082
+    ],
+    "metersPerDegree": [
+      111200.96,
+      73832.37
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 121,
+    "base_m": 67
+  },
+  "stats": {
+    "lifts": 2,
+    "trails": 5,
+    "vertical_m": 54,
+    "trailLength_km": 1.1,
+    "easy": 4,
+    "intermediate": 0,
+    "advanced": 0,
+    "expert": 1,
+    "glades": 0,
+    "lit": 0,
+    "longestRun_m": 292,
+    "areas": 1
+  },
+  "nightSkiing": {
+    "available": null,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Chalet",
+      "point": [
+        -51,
+        -68
+      ]
+    },
+    {
+      "name": "Summit",
+      "point": [
+        -76,
+        -68
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        -1,
+        77
+      ],
+      "elevation_m": 79.0322580645161,
+      "eye": [
+        -72,
+        250,
+        503
+      ],
+      "icon": "peak",
+      "width_m": 708,
+      "narrow": {
+        "target": [
+          6,
+          78
+        ],
+        "elevation_m": 78.38709677419354,
+        "eye": [
+          -61,
+          296,
+          555
+        ]
+      }
+    },
+    {
+      "name": "Chalet",
+      "target": [
+        -69,
+        -85
+      ],
+      "elevation_m": 122.25806451612902,
+      "eye": [
+        64,
+        114,
+        138
+      ],
+      "icon": "camera",
+      "width_m": 238
+    },
+    {
+      "name": "Pitch",
+      "target": [
+        -23,
+        62
+      ],
+      "elevation_m": 93.87096774193549,
+      "eye": [
+        0,
+        620,
+        140
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 795
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        -23,
+        62
+      ],
+      "elevation_m": 93.87096774193549,
+      "eye": [
+        0,
+        4600,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 5750
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        48.548092,
+        -71.631849
+      ],
+      "elevation_m": 121
+    },
+    "base": {
+      "coordinates": [
+        48.546221,
+        -71.632229
+      ],
+      "elevation_m": 68
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Forest gaps filled from ESA WorldCover 2021 v200",
+      "url": "https://esa-worldcover.org/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Lidar from NRCan HRDEM. Contains information licensed under the Open Government Licence – Canada",
+      "url": "https://open.canada.ca/data/dataset/957782bf-847c-4644-a757-e383c0057995",
+      "license": "OGL-Canada-2.0"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS",
+      "url": "https://registry.opendata.aws/terrain-tiles/"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T17:15:00.000Z",
+    "by": "Wave 92 · convert/export.mjs",
+    "osm": "2026-12-27T17:14:07Z",
+    "elevation": [
+      "https://canelevation-dem.s3.ca-central-1.amazonaws.com/hrdem-lidar/QC-600016_18_Lac_Saint_Jean_Nord_MTM7_2016_2018-1m-dtm.tif",
+      "https://canelevation-dem.s3.ca-central-1.amazonaws.com/hrdem-lidar/NRCAN-FHIMP_PICAI_QC_SaguenayLacStJeanMontmorency_2023-1m-dtm.tif",
+      "https://canelevation-dem.s3.ca-central-1.amazonaws.com/hrdem-lidar/QC-600019_22_SaguenayLacStJean_MTM7_2019-1m-dtm.tif",
+      "https://canelevation-dem.s3.ca-central-1.amazonaws.com/hrdem-lidar/QC-600016-08_SOR_2016-1m-dtm.tif",
+      "https://canelevation-dem.s3.ca-central-1.amazonaws.com/hrdem-lidar/QC-R02_2015_F07_2302-1m-dtm.tif",
+      "https://canelevation-dem.s3.ca-central-1.amazonaws.com/hrdem-lidar/QC-600012-22_LacStJeanOuest_MTM7_2013-1m-dtm.tif"
+    ],
+    "warnings": [
+      "Operations and waits are illustrative. Stream coverage may be incomplete. Check local closures and access."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

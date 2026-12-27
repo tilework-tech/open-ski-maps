@@ -1,0 +1,8 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"354933533","name":"Télésiège double","path":[[118,-26],[69,-26],[-14,-26],[-52,-26],[-100,-25],[-132,-25]],"archetype":"double","seats":2,"detachable":false,"rise_m":69,"minutes":1.9,"estimated":true,"terminal":"plain"},
+{"id":"354933534","name":"Tapis école","path":[[127,-159],[184,-103]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":11,"minutes":1.9,"estimated":true,"terminal":"plain"}
+]
+}

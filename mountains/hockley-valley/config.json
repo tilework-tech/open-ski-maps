@@ -1,0 +1,195 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "hockley-valley",
+  "name": "Hockley Valley Resort",
+  "slug": "hockley-valley",
+  "region": "Ice Coast",
+  "state": "Ontario",
+  "country": "CA",
+  "website": "https://hockley.com/ski-snowboarding/",
+  "center": [
+    43.97532,
+    -80.04785
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -80.05092,
+    43.97288,
+    -80.04447,
+    43.97768
+  ],
+  "elevation": {
+    "summit_m": 400,
+    "base_m": 331
+  },
+  "lifts": {
+    "207368854": {
+      "name": "Slalom Quad",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "207368855": {
+      "name": "Handle Tow",
+      "archetype": "surface",
+      "surface": "rope",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "207368856": {
+      "name": "Magic Carpet",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "207368857": {
+      "name": "Base Quad",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "1493538978": null,
+    "1493538979": null,
+    "1493538980": null
+  },
+  "lodges": {
+    "178605725": {
+      "name": "Hockley Valley Resort",
+      "description": "At the resort base on Hockley Road.",
+      "dining": "Ski Café and resort dining.",
+      "services": "Hockley Road, Mono",
+      "url": "https://hockley.com/ski-snowboarding/"
+    }
+  },
+  "places": {
+    "Summit": {
+      "kind": "station",
+      "coordinates": [
+        43.973853,
+        -80.046579
+      ]
+    }
+  },
+  "roads": [
+    "Highway 10",
+    "3rd Line EHS",
+    "Highway 9",
+    "Hockley Road",
+    "Broadway"
+  ],
+  "areas": [
+    {
+      "name": "Lodge",
+      "coordinates": [
+        43.977615,
+        -80.046965
+      ]
+    },
+    {
+      "name": "Top",
+      "coordinates": [
+        43.973853,
+        -80.046579
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        27,
+        -27
+      ],
+      "elevation_m": 345.48387096774195,
+      "eye": [
+        -229,
+        541,
+        -661
+      ],
+      "icon": "peak",
+      "width_m": 1105,
+      "narrow": {
+        "target": [
+          -4,
+          -21
+        ],
+        "elevation_m": 341.61290322580646,
+        "eye": [
+          -337,
+          784,
+          -985
+        ]
+      }
+    },
+    {
+      "name": "Chalet",
+      "target": [
+        50,
+        -262
+      ],
+      "elevation_m": 331.93548387096774,
+      "eye": [
+        110,
+        290,
+        -240
+      ],
+      "icon": "camera",
+      "width_m": 490
+    },
+    {
+      "name": "Pitch",
+      "target": [
+        0,
+        5
+      ],
+      "elevation_m": 363.5483870967742,
+      "eye": [
+        -210,
+        1500,
+        -605
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2039
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        0,
+        5
+      ],
+      "elevation_m": 363.5483870967742,
+      "eye": [
+        0,
+        7000,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 8750
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        43.973853,
+        -80.046579
+      ],
+      "elevation_m": 400
+    },
+    "base": {
+      "coordinates": [
+        43.976994,
+        -80.048274
+      ],
+      "elevation_m": 331
+    },
+    "nws": null
+  }
+}

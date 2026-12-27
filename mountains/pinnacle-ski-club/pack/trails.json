@@ -1,0 +1,13 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"1366700903","name":"Main Slope","difficulty":"easy","path":[[-85,-28],[-80,-50],[43,-31],[49,-15],[42,-8]],"lit":false,"glade":false,"length_m":176,"drop_m":25,"maxSlope_deg":18},
+{"id":"1366700905","name":"Country Trail","difficulty":"easy","path":[[-80,-50],[-74,-61],[-67,-71],[-56,-77],[-46,-79],[-28,-77],[-8,-71],[4,-66],[18,-58],[27,-49],[34,-43],[43,-31]],"lit":false,"glade":false,"length_m":155,"drop_m":23,"maxSlope_deg":16},
+{"id":"1366700907","name":"Bunny Hill","difficulty":"novice","path":[[56,18],[48,22],[46,30],[48,43],[48,47],[51,56],[56,60],[60,60]],"lit":false,"glade":false,"length_m":55,"drop_m":5,"maxSlope_deg":9},
+{"id":"1366700908","name":"Camel","difficulty":"intermediate","path":[[-85,-28],[-83,-19],[-73,-10],[-63,-4],[-49,5],[-34,11],[-17,16],[15,25],[29,26],[36,23],[43,17],[47,9],[48,2],[42,-8]],"lit":false,"glade":false,"length_m":180,"drop_m":27,"maxSlope_deg":22},
+{"id":"1366700909","name":"The Bowl","difficulty":"intermediate","path":[[-63,-4],[-36,-3],[-17,0],[10,7],[25,10],[41,9],[47,9]],"lit":false,"glade":false,"length_m":114,"drop_m":19,"maxSlope_deg":24},
+{"id":"1366700910","name":"Suicide","difficulty":"advanced","path":[[-83,-19],[-55,33],[-47,49],[-39,64],[-31,90],[-26,97],[-16,100],[-6,97],[1,88],[10,75],[14,68],[19,60],[25,48],[35,33],[43,17]],"lit":false,"glade":false,"length_m":249,"drop_m":30,"maxSlope_deg":23},
+{"id":"1366700911","name":"Headwall","difficulty":"advanced","path":[[-47,49],[-6,49],[14,49],[25,48]],"lit":false,"glade":false,"length_m":76,"drop_m":21,"maxSlope_deg":35}
+]
+}

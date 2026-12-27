@@ -1,0 +1,42 @@
+[
+  {
+    "id": "mount-pisgah-1",
+    "category": "tip",
+    "title": "Skiing and tubing",
+    "body": "The Village of Saranac Lake operates this hill. One T-bar serves six ski trails. Tube World and the tow beside it serve tubing, with separate operations. Check the village schedule for each activity.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T15:52:07Z",
+    "targetType": "lodge",
+    "targetId": "325281204"
+  },
+  {
+    "id": "mount-pisgah-2",
+    "category": "access",
+    "title": "At the ticket window",
+    "body": "Check opening dates and session hours with the village before heading out. The ticket window is at 92 Mount Pisgah Drive. The base lodge has concessions.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T15:52:07Z",
+    "targetType": "lodge",
+    "targetId": "325281204"
+  },
+  {
+    "id": "mount-pisgah-3",
+    "category": "tip",
+    "title": "After dark",
+    "body": "Check with the village for evening sessions. The lighting tags on nearby Nordic loops do not identify any Pisgah downhill trail, so the ski hill stays moonlit here.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T15:52:07Z",
+    "targetType": "lodge",
+    "targetId": "325281204"
+  },
+  {
+    "id": "mount-pisgah-4",
+    "category": "backcountry",
+    "title": "Jackrabbit Trail",
+    "body": "These sections belong to a separate cross-country route. Follow the signed trail through easements, respect private land and check the Barkeater Trails Alliance for access updates. The map shows only part of the route.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T15:52:07Z",
+    "targetType": "offmap",
+    "targetId": "320111263"
+  }
+]

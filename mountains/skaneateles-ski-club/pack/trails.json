@@ -1,0 +1,13 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"1334566944","name":"North Glade","difficulty":"easy","path":[[-517,176],[-501,156],[-467,132],[-406,113],[-370,103],[-345,98],[-319,93],[-278,85]],"lit":false,"glade":false,"length_m":265,"drop_m":34,"maxSlope_deg":15},
+{"id":"1334566945","name":"Main Slope","difficulty":"easy","path":[[-278,85],[-195,68],[-95,49],[-57,48],[-49,48],[-7,53],[11,57]],"lit":false,"glade":false,"length_m":301,"drop_m":61,"maxSlope_deg":20},
+{"id":"1334566948","name":"Chute","difficulty":"advanced","path":[[-497,172],[-493,178],[-489,186],[-484,190],[-472,191],[-448,194],[-410,195],[-371,191],[-337,189],[-304,186],[-267,189],[-236,189],[-212,186],[-201,181],[-195,168],[-191,151],[-184,126]],"lit":false,"glade":false,"length_m":370,"drop_m":51,"maxSlope_deg":17},
+{"id":"1334566949","name":"Glade","difficulty":"intermediate","path":[[-493,178],[-319,141]],"lit":false,"glade":false,"length_m":180,"drop_m":25,"maxSlope_deg":16},
+{"id":"1334566950","name":"Thruway","difficulty":"easy","path":[[-319,141],[-184,126],[-47,98],[-19,90],[0,80],[9,69],[11,57]],"lit":false,"glade":false,"length_m":360,"drop_m":67,"maxSlope_deg":18},
+{"id":"1334566951","name":"Suicide","difficulty":"advanced","path":[[-467,132],[-416,90],[-384,71],[-366,59],[-361,46],[-371,38],[-379,29],[-379,13],[-367,0],[-332,-15],[-274,-34],[-231,-45],[-207,-52],[-189,-52],[-173,-46],[-151,-33],[-129,-7],[-95,49]],"lit":false,"glade":false,"length_m":534,"drop_m":73,"maxSlope_deg":21},
+{"id":"1334566952","name":"Bowl","difficulty":"easy","path":[[-345,98],[-326,60],[-295,37],[-241,25],[-191,19],[-149,25],[-95,49]],"lit":false,"glade":false,"length_m":295,"drop_m":59,"maxSlope_deg":21}
+]
+}

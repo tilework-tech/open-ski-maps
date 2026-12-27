@@ -1,0 +1,267 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "arrowhead-recreation-area",
+  "slug": "arrowhead-recreation-area",
+  "name": "Arrowhead Recreation Area",
+  "region": "Ice Coast",
+  "state": "New Hampshire",
+  "country": "US",
+  "website": "https://arrowheadnh.com/",
+  "center": [
+    43.35996,
+    -72.33143
+  ],
+  "bounds": [
+    -72.40556264801819,
+    43.305959459994604,
+    -72.2572973519818,
+    43.4139605400054
+  ],
+  "timezone": "America/New_York",
+  "projection": {
+    "origin": [
+      43.35996,
+      -72.33143
+    ],
+    "metersPerDegree": [
+      111110,
+      80936
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 231,
+    "base_m": 183
+  },
+  "stats": {
+    "lifts": 1,
+    "trails": 2,
+    "vertical_m": 48,
+    "trailLength_km": 0.4,
+    "easy": 2,
+    "intermediate": 0,
+    "advanced": 0,
+    "expert": 0,
+    "glades": 0,
+    "areas": 0,
+    "lit": 2,
+    "longestRun_m": 266
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Lodge",
+      "point": [
+        -127,
+        -359
+      ]
+    },
+    {
+      "name": "Summit",
+      "point": [
+        46,
+        -134
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Overview",
+      "target": [
+        -49,
+        -210
+      ],
+      "elevation_m": 203.5483870967742,
+      "eye": [
+        240,
+        314,
+        -393
+      ],
+      "width_m": 697,
+      "narrow": {
+        "target": [
+          -60,
+          -218
+        ],
+        "elevation_m": 204.8387096774194,
+        "eye": [
+          -220,
+          360,
+          -480
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Base",
+      "target": [
+        -99,
+        -330
+      ],
+      "elevation_m": 184.19354838709677,
+      "eye": [
+        144,
+        110,
+        -127
+      ],
+      "width_m": 277,
+      "icon": "camera"
+    },
+    {
+      "name": "Summit",
+      "target": [
+        46,
+        -134
+      ],
+      "elevation_m": 222.90322580645164,
+      "eye": [
+        140,
+        120,
+        -105
+      ],
+      "width_m": 265,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        -49,
+        -210
+      ],
+      "elevation_m": 203.5483870967742,
+      "eye": [
+        0,
+        750,
+        1
+      ],
+      "width_m": 938,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        43.361166,
+        -72.330862
+      ],
+      "elevation_m": 226
+    },
+    "base": {
+      "coordinates": [
+        43.362822,
+        -72.332394
+      ],
+      "elevation_m": 184
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/GYX/6,32/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KVSF/observations?limit=500",
+      "label": "NWS Gray and KVSF"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Forest gaps filled from ESA WorldCover 2021 v200",
+      "url": "https://esa-worldcover.org/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo · NWS Gray and KVSF",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Lodge outline from USA Structures, Oak Ridge National Laboratory and FEMA",
+      "url": "https://www.arcgis.com/home/item.html?id=0ec8512ad21e4bb987d7e848d14e7e24",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T17:39:20.391Z",
+    "by": "convert/convert.mjs",
+    "osm": "2026-12-27T17:29:36Z",
+    "elevation": [
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VT_Statewide_A23/TIFF/USGS_1M_18_x70y481_VT_Statewide_A23.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VT_Statewide_A23/TIFF/USGS_1M_18_x70y482_VT_Statewide_A23.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VT_Statewide_A23/TIFF/USGS_1M_18_x71y481_VT_Statewide_A23.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VT_Statewide_A23/TIFF/USGS_1M_18_x71y480_VT_Statewide_A23.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VT_Statewide_A23/TIFF/USGS_1M_18_x71y482_VT_Statewide_A23.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VT_Statewide_A23/TIFF/USGS_1M_18_x70y480_VT_Statewide_A23.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_CT_River_North_L6_p3_2015/TIFF/USGS_one_meter_x71y482_NH_CT_River_North_L6_p3_2015.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_CT_River_North_L6_p3_2015/TIFF/USGS_one_meter_x72y481_NH_CT_River_North_L6_p3_2015.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_CT_River_North_L6_p3_2015/TIFF/USGS_one_meter_x71y480_NH_CT_River_North_L6_p3_2015.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_CT_River_North_L6_p3_2015/TIFF/USGS_one_meter_x70y481_NH_CT_River_North_L6_p3_2015.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_CT_River_North_L6_p3_2015/TIFF/USGS_one_meter_x71y481_NH_CT_River_North_L6_p3_2015.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_CT_River_North_L6_p3_2015/TIFF/USGS_one_meter_x70y480_NH_CT_River_North_L6_p3_2015.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_CT_River_North_L6_p3_2015/TIFF/USGS_one_meter_x72y482_NH_CT_River_North_L6_p3_2015.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_CT_River_North_L6_p3_2015/TIFF/USGS_one_meter_x72y480_NH_CT_River_North_L6_p3_2015.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_CT_RiverNorthL6_2015/TIFF/USGS_one_meter_x72y482_NH_CT_RiverNorthL6_2015.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_CT_RiverNorthL6_2015/TIFF/USGS_one_meter_x70y481_NH_CT_RiverNorthL6_2015.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_CT_RiverNorthL6_2015/TIFF/USGS_one_meter_x72y480_NH_CT_RiverNorthL6_2015.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_CT_RiverNorthL6_2015/TIFF/USGS_one_meter_x71y480_NH_CT_RiverNorthL6_2015.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_CT_RiverNorthL6_2015/TIFF/USGS_one_meter_x71y482_NH_CT_RiverNorthL6_2015.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_CT_RiverNorthL6_2015/TIFF/USGS_one_meter_x72y481_NH_CT_RiverNorthL6_2015.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_CT_RiverNorthL6_2015/TIFF/USGS_one_meter_x71y481_NH_CT_RiverNorthL6_2015.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_CT_RiverNorthL6_2015/TIFF/USGS_one_meter_x70y480_NH_CT_RiverNorthL6_2015.tif"
+    ],
+    "warnings": [
+      "Operations and waits are illustrative. Check posted access and closures. Terrain alerts lack field verification."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

@@ -1,0 +1,12 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"588520202","name":"Parc à neige","difficulty":null,"path":[[11,196],[73,221],[93,146],[107,31],[39,13],[11,196]],"lit":false,"glade":false,"area":true},
+{"id":"588520204","name":"Piste · centre","difficulty":"easy","path":[[-57,-52],[-46,-26],[-44,-4],[-47,20],[-51,40],[-56,55],[-60,82],[-60,105],[-62,130],[-86,141]],"lit":false,"glade":false,"length_m":219,"drop_m":52,"maxSlope_deg":21},
+{"id":"588520205","name":"Piste · branche est","difficulty":"easy","path":[[-46,-26],[-35,-10],[-27,11],[-26,35],[-25,54],[-20,74],[-18,97],[-24,116],[-36,126],[-62,130]],"lit":false,"glade":false,"length_m":196,"drop_m":42,"maxSlope_deg":23},
+{"id":"588520206","name":"Piste · est","difficulty":"easy","path":[[-57,-52],[-28,-29],[-1,-1],[12,16],[13,42],[13,71],[3,101],[-10,121],[-50,136],[-86,141]],"lit":false,"glade":false,"length_m":292,"drop_m":52,"maxSlope_deg":17},
+{"id":"588520207","name":"Piste · près des T-bars","difficulty":"expert","path":[[-68,-63],[-57,-52],[-57,-25],[-62,0],[-66,31],[-68,70],[-72,106],[-79,127],[-86,141]],"lit":false,"glade":false,"length_m":219,"drop_m":52,"maxSlope_deg":22},
+{"id":"588520208","name":"Piste · ouest","difficulty":"easy","path":[[-91,-69],[-96,-49],[-100,-27],[-105,1],[-113,56],[-115,90],[-115,121],[-110,134]],"lit":false,"glade":false,"length_m":213,"drop_m":53,"maxSlope_deg":19}
+]
+}

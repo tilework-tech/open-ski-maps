@@ -1,0 +1,8 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"517076990","name":"T-bar · South","path":[[-9,238],[-419,286]],"archetype":"surface","surface":"t-bar","seats":2,"detachable":false,"rise_m":101,"minutes":3.1,"estimated":true,"terminal":"plain"},
+{"id":"517083465","name":"T-bar · North","path":[[-16,219],[-459,275]],"archetype":"surface","surface":"t-bar","seats":2,"detachable":false,"rise_m":102,"minutes":3.3,"estimated":true,"terminal":"plain"}
+]
+}

@@ -1,0 +1,9 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors · L’Expert alignment · NRCan HRDEM 2021 and operator map, approximate",
+"features": [
+{"id":"317053804","name":"L’Expert","path":[[56,90],[-645,-246]],"archetype":"quad","seats":4,"detachable":false,"rise_m":143,"minutes":5.7,"estimated":true,"terminal":"plain"},
+{"id":"317326303","name":"L’Envolée","path":[[209,-125],[143,-195],[39,-303],[-18,-363],[-75,-423],[-120,-470],[-141,-492],[-182,-535],[-254,-611],[-295,-654],[-360,-722],[-372,-735]],"archetype":"quad","seats":4,"detachable":false,"rise_m":143,"minutes":6.2,"estimated":true,"terminal":"plain"},
+{"id":"360400386","name":"Familiale","path":[[260,-113],[259,-501]],"archetype":"surface","surface":"t-bar","seats":2,"detachable":false,"rise_m":57,"minutes":2.8,"estimated":true,"terminal":"plain"}
+]
+}

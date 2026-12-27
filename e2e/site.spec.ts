@@ -14,6 +14,7 @@ const regions = [
   ['Rhode Island', 'RI'],
   ['New Jersey', 'NJ'],
   ['Pennsylvania', 'PA'],
+  ['Ohio', 'OH'],
   ['Maryland', 'MD'],
   ['West Virginia', 'WV'],
   ['Virginia', 'VA'],
@@ -97,7 +98,7 @@ test('homepage, animated region and cluster zoom, then pin to terrain and back',
   await page.goto('/')
   await expect(page.getByRole('heading', { name: 'Open Ski Maps' })).toBeVisible()
   await expect(page.locator('#stats')).toContainText(new RegExp(live.length + '\\s*live 3D maps'))
-  await expect(page.locator('#stats')).toContainText(/20\s*regions/)
+  await expect(page.locator('#stats')).toContainText(/21\s*regions/)
   await page.getByText('Explore the Ice Coast', { exact: true }).first().click()
   await expect(page).toHaveURL(/\/explore$/)
   const map = page.getByRole('region', { name: 'Regional map' })
@@ -121,7 +122,7 @@ test('homepage, animated region and cluster zoom, then pin to terrain and back',
   await expect.poll(() => contexts(page)).toBe(0)
   await expect(pin).toBeVisible()
 })
-test('table numeric sorting, search, filters, contribution and terrain round-trip', async ({ page }) => {
+test('table numeric sorting, search, filters and terrain round-trip', async ({ page }) => {
   await page.goto('/explore')
   await page.getByRole('button', { name: 'Table', exact: true }).click()
   await page.getByRole('button', { name: 'Vertical drop', exact: true }).click()
@@ -131,16 +132,12 @@ test('table numeric sorting, search, filters, contribution and terrain round-tri
   expect(drops).toHaveLength(catalog.length)
   expect(drops).toEqual([...drops].sort((a, b) => b - a))
   const search = page.getByRole('searchbox', { name: 'Search mountains' })
-  const planned = page.getByRole('row', { name: /Planned/ }).first()
-  const name = await planned.getByRole('button').innerText()
-  await search.fill(name)
-  await planned.click()
-  await expect(page.getByRole('dialog').getByText('Contribute on GitHub')).toBeVisible()
-  await page.keyboard.press('Escape')
-  await search.clear()
-  await page.getByLabel('Filter by status').selectOption('live')
-  await expect(page.locator('tbody tr')).toHaveCount(live.length)
-  await expect(planned).toHaveCount(0)
+  for (const status of ['planned', 'live']) {
+    await page.getByLabel('Filter by status').selectOption(status)
+    const count = catalog.filter((m) => m.status === status).length
+    await expect(page.locator('tbody tr')).toHaveCount(count)
+    await expect(page.getByText('No matches')).toBeVisible({ visible: !count })
+  }
   await search.fill('killing')
   await expect(page.locator('tbody tr')).toHaveCount(1)
   await page.getByRole('row', { name: /^Killington/ }).click()

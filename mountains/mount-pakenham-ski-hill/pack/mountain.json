@@ -1,0 +1,246 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "mount-pakenham-ski-hill",
+  "slug": "mount-pakenham-ski-hill",
+  "name": "Mount Pakenham Ski Hill",
+  "region": "Ice Coast",
+  "state": "Ontario",
+  "country": "CA",
+  "website": "https://shop.mountpakenham.com/",
+  "center": [
+    45.32169,
+    -76.33341
+  ],
+  "bounds": [
+    -76.40993670782103,
+    45.26770306483831,
+    -76.25688329217897,
+    45.375676935161685
+  ],
+  "timezone": "America/Toronto",
+  "projection": {
+    "origin": [
+      45.32169,
+      -76.33341
+    ],
+    "metersPerDegree": [
+      111138,
+      78404
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 214,
+    "base_m": 134
+  },
+  "stats": {
+    "lifts": 6,
+    "trails": 15,
+    "vertical_m": 80,
+    "trailLength_km": 4.8,
+    "easy": 10,
+    "intermediate": 5,
+    "advanced": 12,
+    "expert": 0,
+    "glades": 9,
+    "areas": 12,
+    "lit": 10,
+    "longestRun_m": 601
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Lodge",
+      "point": [
+        194,
+        -193
+      ]
+    },
+    {
+      "name": "Top",
+      "point": [
+        79,
+        355
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        -53,
+        -5
+      ],
+      "elevation_m": 143.5483870967742,
+      "eye": [
+        486,
+        719,
+        -833
+      ],
+      "icon": "peak",
+      "width_m": 1504,
+      "narrow": {
+        "target": [
+          -92,
+          -39
+        ],
+        "elevation_m": 140.9677419354839,
+        "eye": [
+          720,
+          1181,
+          -1383
+        ]
+      }
+    },
+    {
+      "name": "Chalet",
+      "target": [
+        202,
+        -160
+      ],
+      "elevation_m": 140.32258064516128,
+      "eye": [
+        110,
+        290,
+        -240
+      ],
+      "icon": "camera",
+      "width_m": 490
+    },
+    {
+      "name": "Pitch",
+      "target": [
+        -48,
+        40
+      ],
+      "elevation_m": 175.16129032258067,
+      "eye": [
+        510,
+        1500,
+        -875
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2262
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        -48,
+        40
+      ],
+      "elevation_m": 175.16129032258067,
+      "eye": [
+        0,
+        7000,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 8750
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        45.318496,
+        -76.332402
+      ],
+      "elevation_m": 214
+    },
+    "base": {
+      "coordinates": [
+        45.322419,
+        -76.330489
+      ],
+      "elevation_m": 135
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Forest gaps filled from ESA WorldCover 2021 v200",
+      "url": "https://esa-worldcover.org/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Lidar from NRCan HRDEM. Contains information licensed under the Open Government Licence – Canada",
+      "url": "https://open.canada.ca/data/dataset/957782bf-847c-4644-a757-e383c0057995",
+      "license": "OGL-Canada-2.0"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS",
+      "url": "https://registry.opendata.aws/terrain-tiles/"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T16:45:00.000Z",
+    "by": "convert/convert.mjs",
+    "osm": "2026-12-27T16:46:51Z",
+    "elevation": [
+      "https://canelevation-dem.s3.ca-central-1.amazonaws.com/hrdem-lidar/VILLE_OTTAWA-Ottawa_Gatineau_2019-1m-dtm.tif",
+      "https://canelevation-dem.s3.ca-central-1.amazonaws.com/hrdem-lidar/ON-SPL_ON_Renfrew_UTM18_2022-1m-dtm.tif",
+      "https://canelevation-dem.s3.ca-central-1.amazonaws.com/hrdem-lidar/ON-SPL_ON_Perth_UTM18_2024-1m-dtm.tif",
+      "https://canelevation-dem.s3.ca-central-1.amazonaws.com/hrdem-lidar/ON-SPL_ON_Denbigh_UTM18_2024-1m-dtm.tif"
+    ],
+    "warnings": [
+      "Streams may be incomplete. Terrain analysis is unverified."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

@@ -1,0 +1,225 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "chicopee",
+  "name": "Chicopee",
+  "slug": "chicopee",
+  "region": "Ice Coast",
+  "state": "Ontario",
+  "country": "CA",
+  "website": "https://www.discoverchicopee.com/",
+  "center": [
+    43.4345,
+    -80.42029
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -80.42333,
+    43.43122,
+    -80.41709,
+    43.43702
+  ],
+  "elevation": {
+    "summit_m": 373,
+    "base_m": 317
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "lifts": {
+    "143865910": {
+      "name": "Apple Bowl Triple",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "143865911": {
+      "name": "Red Quad",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "143865912": {
+      "name": "North Quad",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "209214399": {
+      "name": "Surface Lift 1",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "671587758": null,
+    "671587760": null,
+    "1220661171": {
+      "name": "Surface Lift 3",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "1461325545": {
+      "name": "Surface Lift 2",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "trails": {
+    "1220661161": {
+      "difficulty": null
+    }
+  },
+  "lodges": {
+    "68308998": {
+      "name": "Chicopee Chalet",
+      "description": "Between the parking lots, near the North chair and the pond.",
+      "dining": "Food, equipment rentals and lockers at the base.",
+      "services": "396 Morrison Road, Kitchener",
+      "url": "https://www.discoverchicopee.com/"
+    }
+  },
+  "places": {
+    "Red · Top": {
+      "kind": "station",
+      "coordinates": [
+        43.433276,
+        -80.421451
+      ]
+    }
+  },
+  "roads": [
+    "Victoria Street North",
+    "Edna Street",
+    "River Road East",
+    "Bruce Street",
+    "Fairway Road North",
+    "Morrison Road",
+    "Victoria Street"
+  ],
+  "areas": [
+    {
+      "name": "Chalet",
+      "coordinates": [
+        43.436012,
+        -80.41824
+      ]
+    },
+    {
+      "name": "Top",
+      "coordinates": [
+        43.433276,
+        -80.421451
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        -15,
+        -14
+      ],
+      "elevation_m": 339.03225806451616,
+      "eye": [
+        335,
+        632,
+        -643
+      ],
+      "icon": "peak",
+      "width_m": 1202,
+      "narrow": {
+        "target": [
+          -15,
+          -14
+        ],
+        "elevation_m": 339.03225806451616,
+        "eye": [
+          508,
+          959,
+          -976
+        ]
+      }
+    },
+    {
+      "name": "Chalet",
+      "target": [
+        161,
+        -167
+      ],
+      "elevation_m": 317.0967741935484,
+      "eye": [
+        -120,
+        210,
+        -240
+      ],
+      "icon": "camera",
+      "width_m": 426
+    },
+    {
+      "name": "Pitch",
+      "target": [
+        -15,
+        -14
+      ],
+      "elevation_m": 339.03225806451616,
+      "eye": [
+        310,
+        1390,
+        -595
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 1929
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        5,
+        35
+      ],
+      "elevation_m": 339.03225806451616,
+      "eye": [
+        0,
+        6700,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 8375
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        43.433276,
+        -80.421451
+      ],
+      "elevation_m": 371
+    },
+    "base": {
+      "coordinates": [
+        43.435004,
+        -80.418252
+      ],
+      "elevation_m": 318
+    },
+    "nws": null
+  },
+  "attribution": [
+    {
+      "text": "Lidar gaps filled from the Ontario DTM. Contains information licensed under the Open Government Licence – Ontario",
+      "url": "https://data.ontario.ca/dataset/ontario-digital-terrain-model-lidar-derived",
+      "license": "Open Government Licence – Ontario"
+    }
+  ]
+}

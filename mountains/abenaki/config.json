@@ -1,0 +1,605 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "abenaki",
+  "name": "Abenaki Ski Area",
+  "slug": "abenaki",
+  "region": "Ice Coast",
+  "state": "New Hampshire",
+  "country": "US",
+  "website": "https://www.wolfeboronh.us/245/Abenaki-Ski-Area",
+  "center": [
+    43.60441,
+    -71.22644
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -71.23262,
+    43.60616,
+    -71.22822,
+    43.60994
+  ],
+  "elevation": {
+    "summit_m": 245,
+    "base_m": 183
+  },
+  "lifts": {
+    "242286385": {
+      "name": "Main Rope Tow",
+      "archetype": "surface",
+      "surface": "rope",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "1363902357": {
+      "name": "Kiddie Tow",
+      "archetype": "surface",
+      "surface": "rope",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "routes": {
+    "18806403": {
+      "name": "Wolfeboro Nordic · Grand View",
+      "kind": "tour"
+    },
+    "467331667": {
+      "name": "Wolfeboro Nordic · Home Run",
+      "kind": "tour"
+    },
+    "467331668": {
+      "name": "Wolfeboro Nordic · Lower Bog Hill Run",
+      "kind": "tour"
+    },
+    "467331669": {
+      "name": "Wolfeboro Nordic · Upper Bog Hill Run",
+      "kind": "tour"
+    },
+    "467331671": {
+      "name": "Wolfeboro Nordic · Holy Chute",
+      "kind": "tour"
+    },
+    "467331672": {
+      "name": "Wolfeboro Nordic · Abenaki Loop",
+      "kind": "tour"
+    },
+    "467331673": {
+      "name": "Wolfeboro Nordic · Abenaki Loop",
+      "kind": "tour"
+    },
+    "467989456": {
+      "name": "Wolfeboro Nordic · The Climb",
+      "kind": "tour"
+    },
+    "467989457": {
+      "name": "Wolfeboro Nordic · The Climb",
+      "kind": "tour"
+    },
+    "568682566": {
+      "name": "Wolfeboro Nordic · M&M's Meadow",
+      "kind": "tour"
+    },
+    "568682568": {
+      "name": "Wolfeboro Nordic · Tuttle Trail",
+      "kind": "tour"
+    },
+    "568682569": {
+      "name": "Wolfeboro Nordic · Criss Cross",
+      "kind": "tour"
+    },
+    "568682570": {
+      "name": "Wolfeboro Nordic · Mum's Run",
+      "kind": "tour"
+    },
+    "568682571": {
+      "name": "Wolfeboro Nordic · Steve's Run",
+      "kind": "tour"
+    },
+    "568682572": {
+      "name": "Wolfeboro Nordic · Eye Opener",
+      "kind": "tour"
+    },
+    "568682573": {
+      "name": "Sewall Woods · Sewall Road Trail",
+      "kind": "tour"
+    },
+    "568682574": {
+      "name": "Wolfeboro Nordic · Short Stuff",
+      "kind": "tour"
+    },
+    "568682576": {
+      "name": "Wolfeboro Nordic · Cal's Run",
+      "kind": "tour"
+    },
+    "568682577": {
+      "name": "Wolfeboro Nordic · Cal's Run",
+      "kind": "tour"
+    },
+    "568682578": {
+      "name": "Wolfeboro Nordic · Lookout Loop",
+      "kind": "tour"
+    },
+    "568682579": {
+      "name": "Wolfeboro Nordic · The Schuss",
+      "kind": "tour"
+    },
+    "568682580": {
+      "name": "Wolfeboro Nordic · Denny's Way",
+      "kind": "tour"
+    },
+    "568682581": {
+      "name": "Wolfeboro Nordic · Amber's Frolic",
+      "kind": "tour"
+    },
+    "568682582": {
+      "name": "Wolfeboro Nordic · Terrace Loop",
+      "kind": "tour"
+    },
+    "568682583": {
+      "name": "Wolfeboro Nordic · Terrace Loop",
+      "kind": "tour"
+    },
+    "568682584": {
+      "name": "Wolfeboro Nordic · JC's Journey",
+      "kind": "tour"
+    },
+    "568682585": {
+      "name": "Wolfeboro Nordic · Verna's Run",
+      "kind": "tour"
+    },
+    "568682586": {
+      "name": "Wolfeboro Nordic · Lower Bridge Trail",
+      "kind": "tour"
+    },
+    "568682587": {
+      "name": "Wolfeboro Nordic · Connector",
+      "kind": "tour"
+    },
+    "568682588": {
+      "name": "Wolfeboro Nordic · Mountain View Loop",
+      "kind": "tour"
+    },
+    "568682590": {
+      "name": "Wolfeboro Nordic · Pit Rim",
+      "kind": "tour"
+    },
+    "568682591": {
+      "name": "Wolfeboro Nordic · Mum's Run",
+      "kind": "tour"
+    },
+    "568682593": {
+      "name": "Wolfeboro Nordic · Cal's Run",
+      "kind": "tour"
+    },
+    "568682595": {
+      "name": "Wolfeboro Nordic · Cal's Run",
+      "kind": "tour"
+    },
+    "568682597": {
+      "name": "Wolfeboro Nordic · Sewall Road Trail",
+      "kind": "tour"
+    },
+    "1037420877": {
+      "name": "Wolfeboro Nordic · Tyler's Crossing",
+      "kind": "tour"
+    },
+    "1037421080": {
+      "name": "Wolfeboro Nordic · Short Cut",
+      "kind": "tour"
+    },
+    "1037422571": {
+      "name": "Wolfeboro Nordic · Bean Bender",
+      "kind": "tour"
+    },
+    "1037423876": {
+      "name": "Wolfeboro Nordic · Pike's Pasture",
+      "kind": "tour"
+    },
+    "1037424891": {
+      "name": "Wolfeboro Nordic",
+      "kind": "tour"
+    },
+    "1037705710": {
+      "name": "Wolfeboro Nordic · Internet Trail",
+      "kind": "tour"
+    },
+    "1037773195": {
+      "name": "Wolfeboro Nordic · Jackson's Jaunt",
+      "kind": "tour"
+    },
+    "1037776423": {
+      "name": "Wolfeboro Nordic · The Schuss",
+      "kind": "tour"
+    },
+    "1044707316": {
+      "name": "Wolfeboro Nordic · Grand View",
+      "kind": "tour"
+    },
+    "1044707317": {
+      "name": "Wolfeboro Nordic · Grand View",
+      "kind": "tour"
+    },
+    "1044707319": {
+      "name": "Wolfeboro Nordic · Grand View",
+      "kind": "tour"
+    },
+    "1123118375": {
+      "name": "Wolfeboro Nordic · Lower Bridge Trail",
+      "kind": "tour"
+    },
+    "1123118376": {
+      "name": "Wolfeboro Nordic · Lower Bridge Trail",
+      "kind": "tour"
+    },
+    "1123118378": {
+      "name": "Wolfeboro Nordic · Mum's Run",
+      "kind": "tour"
+    },
+    "1123118379": {
+      "name": "Wolfeboro Nordic · Tuttle Trail",
+      "kind": "tour"
+    },
+    "1123118380": {
+      "name": "Wolfeboro Nordic · Tuttle Trail",
+      "kind": "tour"
+    },
+    "1123118384": {
+      "name": "Sewall Woods · Terrace Loop",
+      "kind": "tour"
+    },
+    "1123118385": {
+      "name": "Wolfeboro Nordic · Terrace Loop",
+      "kind": "tour"
+    },
+    "1123118386": {
+      "name": "Wolfeboro Nordic · Terrace Loop",
+      "kind": "tour"
+    },
+    "1123123556": {
+      "name": "Wolfeboro Nordic · Internet Trail",
+      "kind": "tour"
+    },
+    "1230093273": {
+      "name": "Wolfeboro Nordic · Pike's Pasture",
+      "kind": "tour"
+    },
+    "1230093276": {
+      "name": "Wolfeboro Nordic · Upper Bog Hill Run",
+      "kind": "tour"
+    },
+    "1230093278": {
+      "name": "Wolfeboro Nordic · Upper Bog Hill Run",
+      "kind": "tour"
+    },
+    "1230093279": {
+      "name": "Wolfeboro Nordic · Jackson's Jaunt",
+      "kind": "tour"
+    },
+    "1359707810": {
+      "name": "Wolfeboro Nordic · Almost Thayer Trail",
+      "kind": "tour"
+    },
+    "1359707811": {
+      "name": "Wolfeboro Nordic · Almost Thayer Trail",
+      "kind": "tour"
+    },
+    "1359710122": {
+      "name": "Wolfeboro Nordic · Jackson's Jaunt",
+      "kind": "tour"
+    },
+    "1362379934": {
+      "name": "Wolfeboro Nordic · Lookout Loop",
+      "kind": "tour"
+    },
+    "1362379935": {
+      "name": "Wolfeboro Nordic · The Schuss",
+      "kind": "tour"
+    },
+    "1362391272": {
+      "name": "Wolfeboro Nordic · Penny Lane",
+      "kind": "tour"
+    },
+    "1362398103": {
+      "name": "Wolfeboro Nordic · JC's Journey",
+      "kind": "tour"
+    },
+    "1363300829": {
+      "name": "Wolfeboro Nordic · Mountain View Loop",
+      "kind": "tour"
+    },
+    "1363821056": {
+      "name": "Wolfeboro Nordic",
+      "kind": "tour"
+    },
+    "1363902355": {
+      "name": "Wolfeboro Nordic · Home Run",
+      "kind": "tour"
+    },
+    "1363902358": {
+      "name": "Wolfeboro Nordic · Holy Chute",
+      "kind": "tour"
+    },
+    "1363902361": {
+      "name": "Wolfeboro Nordic · JC's Journey",
+      "kind": "tour"
+    },
+    "1363902366": {
+      "name": "Wolfeboro Nordic · JC's Journey",
+      "kind": "tour"
+    },
+    "1479428538": {
+      "name": "Wolfeboro Nordic · The Climb",
+      "kind": "tour"
+    },
+    "1479428539": {
+      "name": "Wolfeboro Nordic · Pike's Pasture",
+      "kind": "tour"
+    }
+  },
+  "backcountry": {
+    "18806403": {
+      "accessLabel": "Nordic trail · Check local access and grooming"
+    },
+    "467331667": {
+      "accessLabel": "Nordic trail · Check local access and grooming"
+    },
+    "467331668": {
+      "accessLabel": "Nordic trail · Check local access and grooming"
+    },
+    "467331669": {
+      "accessLabel": "Nordic trail · Check local access and grooming"
+    },
+    "467331671": {
+      "accessLabel": "Nordic trail · Check local access and grooming"
+    },
+    "467331672": {
+      "accessLabel": "Nordic trail · Check local access and grooming"
+    },
+    "467989456": {
+      "accessLabel": "Nordic trail · Check local access and grooming"
+    },
+    "568682566": {
+      "accessLabel": "Nordic trail · Check local access and grooming"
+    },
+    "568682568": {
+      "accessLabel": "Nordic trail · Check local access and grooming"
+    },
+    "568682569": {
+      "accessLabel": "Nordic trail · Check local access and grooming"
+    },
+    "568682570": {
+      "accessLabel": "Nordic trail · Check local access and grooming"
+    },
+    "568682571": {
+      "accessLabel": "Nordic trail · Check local access and grooming"
+    },
+    "568682572": {
+      "accessLabel": "Nordic trail · Check local access and grooming"
+    },
+    "568682573": {
+      "accessLabel": "Nordic trail · Check local access and grooming"
+    },
+    "568682574": {
+      "accessLabel": "Nordic trail · Check local access and grooming"
+    },
+    "568682576": {
+      "accessLabel": "Nordic trail · Check local access and grooming"
+    },
+    "568682578": {
+      "accessLabel": "Nordic trail · Check local access and grooming"
+    },
+    "568682579": {
+      "accessLabel": "Nordic trail · Check local access and grooming"
+    },
+    "568682580": {
+      "accessLabel": "Nordic trail · Check local access and grooming"
+    },
+    "568682581": {
+      "accessLabel": "Nordic trail · Check local access and grooming"
+    },
+    "568682582": {
+      "accessLabel": "Nordic trail · Check local access and grooming"
+    },
+    "568682584": {
+      "accessLabel": "Nordic trail · Check local access and grooming"
+    },
+    "568682585": {
+      "accessLabel": "Nordic trail · Check local access and grooming"
+    },
+    "568682586": {
+      "accessLabel": "Nordic trail · Check local access and grooming"
+    },
+    "568682587": {
+      "accessLabel": "Nordic trail · Check local access and grooming"
+    },
+    "568682588": {
+      "accessLabel": "Nordic trail · Check local access and grooming"
+    },
+    "568682590": {
+      "accessLabel": "Nordic trail · Check local access and grooming"
+    },
+    "568682597": {
+      "accessLabel": "Nordic trail · Check local access and grooming"
+    },
+    "1037420877": {
+      "accessLabel": "Nordic trail · Check local access and grooming"
+    },
+    "1037421080": {
+      "accessLabel": "Nordic trail · Check local access and grooming"
+    },
+    "1037422571": {
+      "accessLabel": "Nordic trail · Check local access and grooming"
+    },
+    "1037423876": {
+      "accessLabel": "Nordic trail · Check local access and grooming"
+    },
+    "1037424891": {
+      "accessLabel": "Nordic trail · Check local access and grooming"
+    },
+    "1037705710": {
+      "accessLabel": "Nordic trail · Check local access and grooming"
+    },
+    "1037773195": {
+      "accessLabel": "Nordic trail · Check local access and grooming"
+    },
+    "1037776423": {
+      "accessLabel": "Nordic trail · Check local access and grooming"
+    },
+    "1123118384": {
+      "accessLabel": "Nordic trail · Check local access and grooming"
+    },
+    "1230093273": {
+      "accessLabel": "Nordic trail · Check local access and grooming"
+    },
+    "1359707810": {
+      "accessLabel": "Nordic trail · Check local access and grooming"
+    },
+    "1362391272": {
+      "accessLabel": "Nordic trail · Check local access and grooming"
+    },
+    "1363821056": {
+      "accessLabel": "Nordic trail · Check local access and grooming"
+    },
+    "1479428539": {
+      "accessLabel": "Nordic trail · Check local access and grooming"
+    }
+  },
+  "lodges": {
+    "Base Lodge": {
+      "name": "Base Lodge",
+      "description": "East of the main tow near the turnaround. Approximate location.",
+      "dining": "Buy ski tickets in the lodge. Check town hours for the Kiddie Tow.",
+      "services": "390 Pine Hill Road, Wolfeboro, NH",
+      "url": "https://www.wolfeboronh.us/245/Abenaki-Ski-Area"
+    }
+  },
+  "places": {
+    "Main tow top": {
+      "kind": "station",
+      "coordinates": [
+        43.606795,
+        -71.230354
+      ]
+    }
+  },
+  "roads": [
+    "Center Street",
+    "Pine Hill Road",
+    "South Main Street",
+    "State Route 28"
+  ],
+  "areas": [
+    {
+      "name": "Lodge",
+      "coordinates": [
+        43.609567,
+        -71.229722
+      ]
+    },
+    {
+      "name": "Summit",
+      "coordinates": [
+        43.606795,
+        -71.230354
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Overview",
+      "target": [
+        -319,
+        -423
+      ],
+      "elevation_m": 211.29032258064518,
+      "eye": [
+        -55,
+        342,
+        -610
+      ],
+      "width_m": 877,
+      "narrow": {
+        "target": [
+          -331,
+          -417
+        ],
+        "elevation_m": 211.93548387096774,
+        "eye": [
+          -54,
+          360,
+          -660
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Base",
+      "target": [
+        -270,
+        -548
+      ],
+      "elevation_m": 182.90322580645164,
+      "eye": [
+        -20,
+        132,
+        -195
+      ],
+      "width_m": 295,
+      "icon": "camera"
+    },
+    {
+      "name": "Summit",
+      "target": [
+        -316,
+        -265
+      ],
+      "elevation_m": 243.5483870967742,
+      "eye": [
+        -15,
+        119,
+        -187
+      ],
+      "width_m": 278,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        -319,
+        -407
+      ],
+      "elevation_m": 214.51612903225805,
+      "eye": [
+        0,
+        680,
+        1
+      ],
+      "width_m": 850,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        43.606795,
+        -71.230354
+      ],
+      "elevation_m": 245
+    },
+    "base": {
+      "coordinates": [
+        43.609279,
+        -71.229995
+      ],
+      "elevation_m": 184
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/GYX/41,50/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KLCI/observations?limit=500",
+      "label": "NWS Gray and KLCI"
+    }
+  }
+}

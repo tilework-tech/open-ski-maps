@@ -1,0 +1,225 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "ski-lakeridge",
+  "name": "Ski Lakeridge",
+  "slug": "ski-lakeridge",
+  "region": "Ice Coast",
+  "state": "Ontario",
+  "country": "CA",
+  "website": "https://ski-lakeridge.com/",
+  "center": [
+    44.02942,
+    -79.05968
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -79.06403,
+    44.0264,
+    -79.05616,
+    44.03304
+  ],
+  "elevation": {
+    "summit_m": 374,
+    "base_m": 298
+  },
+  "lifts": {
+    "257946978": {
+      "name": "Clare's",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "257946979": {
+      "name": "West Chair",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "257946980": {
+      "name": "Centre Chair",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "257946981": {
+      "name": "Rieky’s Express",
+      "archetype": "six",
+      "seats": 6,
+      "detachable": true,
+      "terminal": "plain",
+      "minutes": 1.7
+    },
+    "257947944": null,
+    "257947945": null,
+    "257947946": null,
+    "257947947": null,
+    "257947948": null,
+    "257947949": null,
+    "1220662923": {
+      "name": "Nicky's",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "1460589846": {
+      "name": "Roger's",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "trails": {
+    "365103950": {
+      "difficulty": null
+    },
+    "365103962": {
+      "difficulty": null
+    },
+    "878566259": {
+      "difficulty": "intermediate"
+    },
+    "878566265": {
+      "difficulty": null
+    }
+  },
+  "lodges": {
+    "1514063816": {
+      "name": "Lakeridge Chalet",
+      "description": "Beside the beginner area and Clare’s carpet.",
+      "dining": "Check ticket and rental arrangements before skiing.",
+      "services": "Chalk Lake Road, Durham Region",
+      "url": "https://ski-lakeridge.com/"
+    }
+  },
+  "places": {
+    "Rieky’s · Top": {
+      "kind": "station",
+      "coordinates": [
+        44.030806,
+        -79.060453
+      ]
+    }
+  },
+  "roads": [
+    "Lake Ridge Road",
+    "Chalk Lake Road",
+    "Buzek Lane",
+    "Highway 7/12"
+  ],
+  "areas": [
+    {
+      "name": "Chalet",
+      "coordinates": [
+        44.027854,
+        -79.062973
+      ]
+    },
+    {
+      "name": "Top",
+      "coordinates": [
+        44.030806,
+        -79.060453
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        -40,
+        40
+      ],
+      "elevation_m": 330.64516129032256,
+      "eye": [
+        120,
+        710,
+        910
+      ],
+      "icon": "peak",
+      "width_m": 1451,
+      "narrow": {
+        "target": [
+          -40,
+          40
+        ],
+        "elevation_m": 330.64516129032256,
+        "eye": [
+          196,
+          1157,
+          1483
+        ]
+      }
+    },
+    {
+      "name": "Chalet",
+      "target": [
+        -230,
+        140
+      ],
+      "elevation_m": 320.9677419354839,
+      "eye": [
+        190,
+        260,
+        285
+      ],
+      "icon": "camera",
+      "width_m": 538
+    },
+    {
+      "name": "Pitch",
+      "target": [
+        -40,
+        40
+      ],
+      "elevation_m": 330.64516129032256,
+      "eye": [
+        120,
+        1800,
+        910
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2526
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        -40,
+        40
+      ],
+      "elevation_m": 330.64516129032256,
+      "eye": [
+        0,
+        7000,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 8750
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        44.030806,
+        -79.060453
+      ],
+      "elevation_m": 374
+    },
+    "base": {
+      "coordinates": [
+        44.027692,
+        -79.056661
+      ],
+      "elevation_m": 298
+    },
+    "nws": null
+  }
+}

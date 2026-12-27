@@ -1,0 +1,14 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"lodges": [
+{"id":"lodge-way-809720365","name":"Base Lodge","point":[-2,-10],"description":"At the foot of the slopes in West Chazy. 285 Beartown Road, West Chazy, NY","services":"Concessions and a fireplace in the lodge. Check the weather before leaving.","url":"https://www.beartownskiarea.com/"}
+],
+"places": [
+{"id":"station-1333769743","name":"T-Bar top","kind":"station","point":[-296,123]}
+],
+"buildings": [
+{"name":"Base Lodge","path":[[0,-16],[5,-12],[4,-10],[8,-7],[3,2],[-19,-10],[-14,-17],[-3,-10],[0,-16]]},
+{"path":[[-40,65],[-44,66],[-44,59],[-35,59],[-34,68],[-40,68],[-40,65]]}
+]
+}

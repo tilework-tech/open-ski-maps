@@ -1,0 +1,13 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"lodges": [
+{"id":"lodge-way-663083898","name":"Boston Mills Lodge","point":[106,-33],"description":"Main lodge beside the learning area. 7100 Riverview Road, Peninsula, OH","services":"Café on the left as you enter. Joe Rider’s is upstairs.","url":"https://www.bmbw.com/"}
+],
+"places": [
+{"id":"station-180853645","name":"Lift 2 summit","kind":"station","point":[-45,327]}
+],
+"buildings": [
+{"name":"Boston Mills Lodge","path":[[58,-50],[69,-68],[78,-63],[94,-87],[120,-70],[101,-42],[123,-28],[130,-38],[139,-32],[132,-22],[140,-17],[132,-5],[125,-10],[118,0],[107,-8],[112,-15],[97,-25],[100,-29],[98,-30],[97,-28],[95,-29],[96,-31],[95,-32],[92,-28],[58,-50]]}
+]
+}

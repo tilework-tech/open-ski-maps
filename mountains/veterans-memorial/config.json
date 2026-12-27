@@ -1,0 +1,195 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "veterans-memorial",
+  "name": "Veterans Memorial Ski Area",
+  "slug": "veterans-memorial",
+  "region": "Ice Coast",
+  "state": "New Hampshire",
+  "country": "US",
+  "website": "https://www.skithevets.org/",
+  "center": [
+    43.44298,
+    -71.69112
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -71.69409,
+    43.44073,
+    -71.68902,
+    43.44546
+  ],
+  "elevation": {
+    "summit_m": 306,
+    "base_m": 235
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "lifts": {
+    "215321757": {
+      "name": "T-Bar",
+      "archetype": "surface",
+      "surface": "t-bar",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "215321758": {
+      "name": "Rope Tow",
+      "archetype": "surface",
+      "surface": "rope",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "1563601935": {
+      "name": "Bunny Belt",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "lodges": {
+    "Base Lodge": {
+      "name": "Base Lodge",
+      "description": "At the foot of the rope tow, east of the T-bar. Approximate location.",
+      "dining": "The grill has opened for community ski weekends. Check today’s hours at the lodge.",
+      "services": "266 Flaghole Road, Franklin, NH · Bring your own equipment.",
+      "url": "https://www.skithevets.org/"
+    }
+  },
+  "places": {
+    "T-Bar top": {
+      "kind": "station",
+      "coordinates": [
+        43.441585,
+        -71.691306
+      ]
+    }
+  },
+  "roads": [
+    "West Main Street",
+    "Daniel Webster Highway",
+    "South Main Street",
+    "Webster Lake Road",
+    "Franklin Highway",
+    "North Main Street",
+    "Flaghole Road",
+    "Central Street",
+    "Old Turnpike Road"
+  ],
+  "areas": [
+    {
+      "name": "Lodge",
+      "coordinates": [
+        43.444888,
+        -71.691182
+      ]
+    },
+    {
+      "name": "Summit",
+      "coordinates": [
+        43.441585,
+        -71.691306
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Overview",
+      "target": [
+        -58,
+        -29
+      ],
+      "elevation_m": 252.5806451612903,
+      "eye": [
+        -225,
+        476,
+        -690
+      ],
+      "width_m": 1085,
+      "narrow": {
+        "target": [
+          -55,
+          -21
+        ],
+        "elevation_m": 261.61290322580646,
+        "eye": [
+          -224,
+          475,
+          -689
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Base",
+      "target": [
+        0,
+        -200
+      ],
+      "elevation_m": 236.4516129032258,
+      "eye": [
+        -45,
+        150,
+        -205
+      ],
+      "width_m": 322,
+      "icon": "camera"
+    },
+    {
+      "name": "Summit",
+      "target": [
+        -15,
+        155
+      ],
+      "elevation_m": 304.8387096774194,
+      "eye": [
+        -55,
+        155,
+        -210
+      ],
+      "width_m": 333,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        -30,
+        -20
+      ],
+      "elevation_m": 270,
+      "eye": [
+        0,
+        990,
+        1
+      ],
+      "width_m": 1238,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        43.441585,
+        -71.691306
+      ],
+      "elevation_m": 306
+    },
+    "base": {
+      "coordinates": [
+        43.444879,
+        -71.692469
+      ],
+      "elevation_m": 236
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/GYX/27,39/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KLCI/observations?limit=500",
+      "label": "NWS Gray and KLCI"
+    }
+  }
+}

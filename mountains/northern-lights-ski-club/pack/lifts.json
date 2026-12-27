@@ -1,0 +1,7 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"938481102","name":"Northern Lights T-Bar","path":[[-73,244],[51,-240]],"archetype":"surface","surface":"t-bar","seats":2,"detachable":false,"rise_m":96,"minutes":3.7,"estimated":true,"terminal":"plain"}
+]
+}

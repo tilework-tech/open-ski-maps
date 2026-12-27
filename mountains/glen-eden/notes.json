@@ -1,0 +1,42 @@
+[
+  {
+    "id": "glen-eden-1",
+    "targetType": "lodge",
+    "targetId": "257530673",
+    "category": "access",
+    "title": "Skiing at Kelso",
+    "body": "Conservation Halton operates Glen Eden at Kelso Conservation Area in Milton. Buy a lift ticket or use a valid ski pass. Check the resort’s slope report before travelling.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T15:25:15Z"
+  },
+  {
+    "id": "glen-eden-2",
+    "targetType": "lodge",
+    "targetId": "257530673",
+    "category": "tip",
+    "title": "Two lodges",
+    "body": "Find Snowflake Café at East Lodge near Limestone. West Lodge is on the Updraft side of the hill. The resort lists three chairlifts and three carpets.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T15:25:15Z"
+  },
+  {
+    "id": "glen-eden-3",
+    "targetType": "lodge",
+    "targetId": "257531365",
+    "category": "tip",
+    "title": "Reading the trail lights",
+    "body": "The resort lists 17 runs. Falcon and Boomerang each have two mapped sections, giving 19 lines. Only 17 carry lighting tags. One Falcon section and Bumble Bee have no tag. Check today’s hours with the resort.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T15:25:15Z"
+  },
+  {
+    "id": "glen-eden-4",
+    "targetType": "lodge",
+    "targetId": "257531365",
+    "category": "access",
+    "title": "West Lodge",
+    "body": "Sunset Grill is at West Lodge. Forest tracks in the conservation area do not establish winter access. Check posted trail restrictions.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T15:25:15Z"
+  }
+]

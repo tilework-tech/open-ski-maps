@@ -1,0 +1,22 @@
+[
+  {
+    "id": "tri-town-ski-and-snowboard-village-1",
+    "targetType": "lodge",
+    "targetId": "1265610014",
+    "category": "tip",
+    "title": "Meet at the chalet",
+    "body": "The upstairs lunch area has a woodstove. The two ski lifts start below the chalet. Check the volunteer-run hill’s opening announcement before travelling.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T16:48:51Z"
+  },
+  {
+    "id": "tri-town-ski-and-snowboard-village-2",
+    "targetType": "lodge",
+    "targetId": "1265610014",
+    "category": "access",
+    "title": "Choose the right tow",
+    "body": "Red Rocket reaches the summit. The shorter handle tow serves the beginner slope. The separate carpet serves tubing. Loop is the short connector between Richelieu and Skiers Grant.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T16:48:51Z"
+  }
+]

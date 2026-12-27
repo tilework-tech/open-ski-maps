@@ -1,0 +1,13 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"180853644","name":"Buena Vista","path":[[1,-65],[-43,-56],[-96,-45],[-155,-32],[-216,-20],[-236,-15]],"archetype":"quad","seats":4,"detachable":false,"rise_m":60,"minutes":1.8,"estimated":true,"terminal":"plain"},
+{"id":"180853645","name":"Lift 2","path":[[74,16],[54,70],[38,110],[18,162],[-3,219],[-27,281],[-45,327]],"archetype":"triple","seats":3,"detachable":false,"rise_m":60,"minutes":2.5,"estimated":true,"terminal":"plain"},
+{"id":"180853646","name":"Lift 6","path":[[28,-118],[16,-119],[-13,-120],[-36,-121],[-91,-123],[-141,-125],[-203,-128],[-217,-128]],"archetype":"triple","seats":3,"detachable":false,"rise_m":59,"minutes":1.8,"estimated":true,"terminal":"plain"},
+{"id":"180853647","name":"Lift 3","path":[[25,-10],[7,46],[-7,91],[-21,131],[-39,189],[-50,221],[-64,265]],"archetype":"triple","seats":3,"detachable":false,"rise_m":53,"minutes":2.1,"estimated":true,"terminal":"plain"},
+{"id":"256778791","name":"Lift 1","path":[[171,39],[182,71],[196,109],[222,186]],"archetype":"double","seats":2,"detachable":false,"rise_m":23,"minutes":1.1,"estimated":true,"terminal":"plain"},
+{"id":"256778792","name":"Carpet Lift","path":[[166,54],[189,123]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":11,"minutes":1.8,"estimated":true,"terminal":"plain"},
+{"id":"256778951","name":"Lift 4","path":[[13,-30],[-76,10],[-147,43],[-215,74],[-271,99]],"archetype":"triple","seats":3,"detachable":false,"rise_m":61,"minutes":2.3,"estimated":true,"terminal":"plain"}
+]
+}

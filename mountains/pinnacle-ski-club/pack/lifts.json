@@ -1,0 +1,8 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"1362605330","name":"Main Rope Tow","path":[[42,-8],[-85,-28]],"archetype":"surface","surface":"rope","seats":1,"detachable":false,"rise_m":24,"minutes":0.9,"estimated":true,"terminal":"plain"},
+{"id":"1366700906","name":"Bunny Rope Tow","path":[[60,60],[56,18]],"archetype":"surface","surface":"rope","seats":1,"detachable":false,"rise_m":5,"minutes":0.3,"estimated":true,"terminal":"plain"}
+]
+}

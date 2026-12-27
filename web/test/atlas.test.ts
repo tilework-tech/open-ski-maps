@@ -69,6 +69,8 @@ async function open(width: number, height: number) {
   const [, , imageWidth, imageHeight] = land.querySelector('svg')!.getAttribute('viewBox')!.split(' ').map(Number)
   return { root, focus, chosen, named, alone, ground, image: { width: imageWidth, height: imageHeight } }
 }
+/** One long task would keep every pin that it replaces in memory until it ends. */
+const breathe = () => new Promise((resolve) => setTimeout(resolve))
 const sizes = { desktop: [1266, 648], laptop: [1266, 576], phone: [355, 565] } as const
 
 for (const [device, [width, height]] of Object.entries(sizes)) {
@@ -110,16 +112,18 @@ test('the map names every region', async () => {
   const names = [...root.querySelectorAll('#names .state')].map((node) => node.textContent)
   expect(names.sort()).toEqual(Object.values(regions).sort())
 })
-test('zooming in on any mountain ends at its own pin, which opens it', async () => {
+test('zooming in on any mountain ends at its own pin, which opens it', { timeout: 60_000 }, async () => {
   const map = await open(...sizes.phone)
   for (const m of live) {
+    await breathe()
     map.alone(m).node.click()
     expect(map.chosen.at(-1)).toBe(m.slug)
   }
 })
-test('each pin stands in or beside the outline of its own state or province', async () => {
+test('each pin stands in or beside the outline of its own state or province', { timeout: 60_000 }, async () => {
   const map = await open(...sizes.desktop)
   for (const m of live) {
+    await breathe()
     const p = map.ground(map.alone(m))
     const outline = map.root.querySelector(`path[data-region="${m.region}"]`)!.getAttribute('d')!
     expect(outline, 'every border closes').toMatch(/^(M[^MZ]+Z)+$/)

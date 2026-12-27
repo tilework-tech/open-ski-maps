@@ -2,7 +2,7 @@
 
 Open-source 3D maps of ski trails, glades, lifts and backcountry terrain, built by the people who ski them.
 
-[openskimaps.com](https://openskimaps.com) · 209 mountains in 3D from Tennessee to Newfoundland
+[openskimaps.com](https://openskimaps.com) · 290 mountains in 3D from Tennessee to Newfoundland
 
 ![Sunset behind the Killington range](web/public/og.jpg)
 
@@ -28,10 +28,10 @@ uv venv .venv && uv pip install --python .venv/bin/python -r pipeline/raster/req
 Then give the resort's rough center. Outside the United States, add the country, for example `--state Québec --country CA`:
 
 ```sh
-npm run mountain -- cochrans --init --name "Cochran's" --state Vermont --center 44.3922,-72.9819
+npm run mountain -- mad-river-mountain --init --name "Mad River Mountain" --state Ohio --center 40.3166,-83.6754
 ```
 
-This downloads terrain, forest, map and weather data, writes and validates `mountains/cochrans/pack/`, and puts the mountain on the explorer. It ends with a list of what a person should review. Correct `mountains/cochrans/config.json` and run `npm run mountain -- cochrans` again until the list is clean.
+This downloads terrain, forest, map and weather data, writes and validates `mountains/mad-river-mountain/pack/`, and puts the mountain on the explorer. It ends with a list of what a person should review. Correct `mountains/mad-river-mountain/config.json` and run `npm run mountain -- mad-river-mountain` again until the list is clean.
 
 To add a pack that was built elsewhere, run `npm run import:pack -- <pack folder>`. Its mountain must be in [mountains/index.json](mountains/index.json).
 
@@ -80,4 +80,4 @@ openskimaps.com counts visits with PostHog. It keeps a random ID in the browser 
 
 These maps are not for navigation. Terrain, closures and snow change.
 
-Code, lift models and original contribution layers use the [MIT license](LICENSE). The explorer index and OpenStreetMap-derived features use ODbL. Read [data sources, transformations and attribution](mountains/DATA.md) and [library and font licenses](web/public/THIRD-PARTY.txt). Elevation comes from the U.S. Geological Survey, Natural Resources Canada, and the governments of Québec, Ontario and Nova Scotia. Each map's info panel lists its own credits. The National Park typeface uses the [Open Font License](web/public/fonts-license.txt). Open Ski Maps is independent and not affiliated with any resort. Resort and lift names belong to their owners.
+Code, lift models and original contribution layers use the [MIT license](LICENSE). The explorer index and OpenStreetMap-derived features use ODbL. Read [data sources, transformations and attribution](mountains/DATA.md) and [library and font licenses](web/public/THIRD-PARTY.txt). Elevation comes from the U.S. Geological Survey, Natural Resources Canada, and the governments of Québec, Ontario and Nova Scotia. A few lodge outlines come from other open sources. Each map's info panel lists its own credits. The National Park typeface uses the [Open Font License](web/public/fonts-license.txt). Open Ski Maps is independent and not affiliated with any resort. Resort and lift names belong to their owners.

@@ -1,0 +1,17 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"lodges": [
+{"id":"lodge-way-1265610014","name":"Tri Town Chalet","point":[246,-75],"description":"Beside the T-bar and beginner tow.","dining":"Tickets, rentals and a lunch area.","services":"974368 Highway 567 · North Cobalt","url":"https://tritownskivillage.ca/"}
+],
+"places": [
+{"id":"station-1220658497","name":"Summit","kind":"station","point":[-174,81]}
+],
+"buildings": [
+{"name":"Tri Town Chalet","path":[[236,-88],[235,-64],[256,-63],[257,-87],[236,-88]]},
+{"path":[[169,-143],[167,-133],[191,-129],[193,-139],[169,-143]]},
+{"path":[[225,-128],[229,-116],[237,-118],[241,-106],[252,-109],[246,-134],[225,-128]]},
+{"path":[[288,-265],[279,-261],[276,-269],[285,-272],[288,-265]]},
+{"path":[[277,-323],[290,-301],[281,-296],[270,-315],[273,-317],[271,-320],[277,-323]]}
+]
+}

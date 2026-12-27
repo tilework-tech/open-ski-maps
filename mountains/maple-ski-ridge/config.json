@@ -1,0 +1,227 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "maple-ski-ridge",
+  "name": "Maple Ski Ridge",
+  "slug": "maple-ski-ridge",
+  "region": "Ice Coast",
+  "state": "New York",
+  "country": "US",
+  "website": "https://www.mapleskiridge.com/hours-info",
+  "center": [
+    42.81596,
+    -74.03372
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -74.03709,
+    42.81304,
+    -74.02886,
+    42.81837
+  ],
+  "elevation": {
+    "summit_m": 246,
+    "base_m": 163
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "lifts": {
+    "256597489": {
+      "name": "Triple Chair",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "256597491": {
+      "name": "Double Chair",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "256597492": {
+      "name": "Handle Tow",
+      "archetype": "surface",
+      "surface": "rope",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "256597493": {
+      "name": "Turtle Tow",
+      "archetype": "surface",
+      "surface": "rope",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "1465134872": null,
+    "1465344355": null
+  },
+  "routes": {
+    "429006808": {
+      "name": "Gifford Farm trail",
+      "kind": "tour"
+    },
+    "429006809": {
+      "name": "Gifford Farm trail",
+      "kind": "tour"
+    },
+    "429006810": {
+      "name": "Gifford Farm trail",
+      "kind": "tour"
+    },
+    "429006844": {
+      "name": "Ski tour",
+      "kind": "tour"
+    }
+  },
+  "backcountry": {
+    "429006808": {
+      "accessLabel": "Private farm trail · Check winter permission and posted limits"
+    },
+    "429006844": {
+      "accessLabel": "Private farm trail · Check winter permission and posted limits"
+    }
+  },
+  "lodges": {
+    "Base Lodge": {
+      "name": "Base Lodge",
+      "description": "Main lodge beside the beginner tows. Approximate footprint. 2725 Mariaville Road, Schenectady, NY",
+      "services": "Non-skiers are welcome. You can bring your own food.",
+      "url": "https://www.mapleskiridge.com/hours-info"
+    }
+  },
+  "places": {
+    "Triple Chair top": {
+      "kind": "station",
+      "coordinates": [
+        42.815402,
+        -74.036292
+      ]
+    }
+  },
+  "roads": [
+    "Amsterdam Road",
+    "Curry Road",
+    "North Ballston Avenue",
+    "Mariaville Road",
+    "Duanesburg Road",
+    "New York State Thruway",
+    "Mohawk Avenue"
+  ],
+  "areas": [
+    {
+      "name": "Lodge",
+      "coordinates": [
+        42.817058,
+        -74.032336
+      ]
+    },
+    {
+      "name": "Summit",
+      "coordinates": [
+        42.815402,
+        -74.036292
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Overview",
+      "target": [
+        77,
+        20
+      ],
+      "elevation_m": 191.93548387096774,
+      "eye": [
+        199,
+        440,
+        -596
+      ],
+      "width_m": 959,
+      "narrow": {
+        "target": [
+          26,
+          -62
+        ],
+        "elevation_m": 189.35483870967744,
+        "eye": [
+          734,
+          903,
+          -525
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Base",
+      "target": [
+        113,
+        -122
+      ],
+      "elevation_m": 203.5483870967742,
+      "eye": [
+        75,
+        166,
+        -225
+      ],
+      "width_m": 362,
+      "icon": "camera"
+    },
+    {
+      "name": "Summit",
+      "target": [
+        -210,
+        62
+      ],
+      "elevation_m": 246.1290322580645,
+      "eye": [
+        75,
+        166,
+        -225
+      ],
+      "width_m": 362,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        -60,
+        -24
+      ],
+      "elevation_m": 191.93548387096774,
+      "eye": [
+        0,
+        1564,
+        1
+      ],
+      "width_m": 1955,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        42.815402,
+        -74.036292
+      ],
+      "elevation_m": 246
+    },
+    "base": {
+      "coordinates": [
+        42.816671,
+        -74.029654
+      ],
+      "elevation_m": 163
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/ALY/61,69/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KALB/observations?limit=500",
+      "label": "NWS Albany and KALB"
+    }
+  }
+}

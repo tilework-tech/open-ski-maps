@@ -1,0 +1,22 @@
+[
+  {
+    "id": "mount-dufour-1",
+    "targetType": "lodge",
+    "targetId": "1379177987",
+    "category": "tip",
+    "title": "From the parking lot",
+    "body": "The chalet sits between the two lifts. Look for the separate first aid building near the quad.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T16:48:51Z"
+  },
+  {
+    "id": "mount-dufour-2",
+    "targetType": "lodge",
+    "targetId": "1379177987",
+    "category": "access",
+    "title": "Beginner terrain",
+    "body": "The Poma serves Beginner Trail. The operator rates Valley Trail green, but it starts at the top of the quad. Check the posted trail report for closures.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T16:48:51Z"
+  }
+]

@@ -1,0 +1,18 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"386857713","name":"La Familiale","difficulty":"easy","path":[[144,138],[152,117],[159,95],[160,75],[158,40],[151,-12],[138,-87],[134,-125],[132,-158],[125,-180],[114,-196],[85,-221],[62,-230],[34,-233],[14,-231],[-80,-223],[-100,-219],[-108,-215],[-133,-198],[-155,-180],[-168,-170],[-175,-163]],"lit":false,"glade":false,"length_m":670,"drop_m":85,"maxSlope_deg":19},
+{"id":"386857714","name":"La Clément","difficulty":"intermediate","path":[[158,40],[140,3],[121,-30],[94,-70],[80,-88],[57,-111],[1,-159],[-22,-175],[-31,-176],[-40,-178],[-62,-177],[-91,-171],[-102,-166],[-110,-163],[-121,-161],[-146,-161],[-162,-163],[-175,-163]],"lit":false,"glade":false,"length_m":449,"drop_m":80,"maxSlope_deg":23},
+{"id":"386857715","name":"L'Hydro","difficulty":"intermediate","path":[[159,95],[146,69],[132,47],[102,13],[69,-21],[14,-78],[-33,-125],[-57,-149],[-67,-157],[-81,-165],[-102,-166]],"lit":false,"glade":false,"length_m":384,"drop_m":69,"maxSlope_deg":23},
+{"id":"386857716","name":"Le sous-bois","difficulty":"advanced","path":[[102,13],[77,15],[60,15],[47,11],[25,0],[-30,-40],[-36,-49],[-39,-60],[-34,-81],[-31,-99],[-30,-109],[-33,-125]],"lit":false,"glade":true,"length_m":242,"drop_m":41,"maxSlope_deg":26},
+{"id":"386857717","name":"La St-Georges","difficulty":"intermediate","path":[[144,138],[124,158],[111,167],[84,177],[-9,197],[-30,196],[-51,189],[-68,177],[-91,155],[-108,131],[-116,114],[-115,101],[-111,80],[-111,73],[-111,63],[-116,39],[-141,-12],[-173,-82],[-181,-104],[-184,-120],[-184,-136],[-184,-148],[-175,-163]],"lit":false,"glade":false,"length_m":615,"drop_m":85,"maxSlope_deg":21},
+{"id":"386857718","name":"L'Experte","difficulty":"advanced","path":[[111,167],[89,157],[59,133],[22,99],[-40,37],[-71,8],[-101,-15],[-141,-47],[-159,-63],[-173,-82]],"lit":false,"glade":false,"length_m":389,"drop_m":81,"maxSlope_deg":24},
+{"id":"386857719","name":"La Débâcle","difficulty":"expert","path":[[59,133],[20,121],[-9,112],[-88,92],[-102,84],[-111,73]],"lit":false,"glade":false,"length_m":188,"drop_m":42,"maxSlope_deg":27},
+{"id":"386857720","name":"La Mario Bureau","difficulty":"advanced","path":[[20,121],[0,125],[-15,136],[-34,150],[-47,151],[-62,148],[-75,140],[-89,122],[-102,102],[-106,89],[-111,73]],"lit":false,"glade":false,"length_m":188,"drop_m":35,"maxSlope_deg":24},
+{"id":"386857721","name":"Mini-Parc","difficulty":"easy","path":[[-139,73],[-160,37],[-174,11],[-191,-32],[-205,-57],[-208,-70],[-208,-79],[-205,-92],[-195,-107],[-184,-120]],"lit":false,"glade":false,"length_m":219,"drop_m":25,"maxSlope_deg":18},
+{"id":"1349289557","name":"Pente-école","difficulty":"novice","path":[[-170,78],[-194,28],[-228,-43]],"lit":false,"glade":false,"length_m":136,"drop_m":22,"maxSlope_deg":13},
+{"id":"1349289558","name":"La Clémentine","difficulty":"advanced","path":[[94,-70],[85,-122],[77,-140],[56,-167],[38,-181],[26,-186],[11,-192],[-2,-192],[-20,-188],[-31,-176]],"lit":false,"glade":false,"length_m":211,"drop_m":38,"maxSlope_deg":28},
+{"id":"1349289559","name":"Le sentier de toutous","difficulty":"intermediate","path":[[114,-196],[64,-199],[44,-200],[24,-199],[-2,-192]],"lit":false,"glade":false,"length_m":118,"drop_m":16,"maxSlope_deg":17}
+]
+}

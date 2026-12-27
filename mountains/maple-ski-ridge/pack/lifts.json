@@ -1,0 +1,10 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"256597489","name":"Triple Chair","path":[[332,-79],[285,-67],[208,-47],[169,-36],[110,-21],[37,-2],[15,4],[-41,19],[-119,39],[-162,50],[-210,62]],"archetype":"triple","seats":3,"detachable":false,"rise_m":83,"minutes":4.1,"estimated":true,"terminal":"plain"},
+{"id":"256597491","name":"Double Chair","path":[[81,-112],[32,-99],[-18,-85],[-100,-62],[-164,-44],[-204,-32]],"archetype":"double","seats":2,"detachable":false,"rise_m":50,"minutes":2.2,"estimated":true,"terminal":"plain"},
+{"id":"256597492","name":"Handle Tow","path":[[87,-189],[-118,-183]],"archetype":"surface","surface":"rope","seats":1,"detachable":false,"rise_m":22,"minutes":1.5,"estimated":true,"terminal":"plain"},
+{"id":"256597493","name":"Turtle Tow","path":[[89,-196],[-117,-192]],"archetype":"surface","surface":"rope","seats":1,"detachable":false,"rise_m":22,"minutes":1.5,"estimated":true,"terminal":"plain"}
+]
+}

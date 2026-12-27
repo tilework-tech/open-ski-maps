@@ -1,0 +1,7 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"242225738","name":"Rope Tow","path":[[-9,-89],[-82,107]],"archetype":"surface","surface":"rope","seats":1,"detachable":false,"rise_m":41,"minutes":1.5,"estimated":true,"terminal":"plain"}
+]
+}

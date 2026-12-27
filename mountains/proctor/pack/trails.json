@@ -1,0 +1,11 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"770747190","name":"","difficulty":"intermediate","path":[[247,133],[261,104],[278,61],[316,17]],"lit":false,"glade":false,"length_m":139,"drop_m":25,"maxSlope_deg":21},
+{"id":"770747191","name":"Burden Trail","difficulty":"advanced","path":[[63,398],[110,395],[157,374],[181,345],[209,296],[221,253],[231,215],[240,175],[247,133]],"lit":false,"glade":false,"length_m":375,"drop_m":101,"maxSlope_deg":25},
+{"id":"770747192","name":"Blackwater Trail","difficulty":"advanced","path":[[63,398],[78,350],[101,286],[124,204],[139,126],[158,54],[160,16]],"lit":false,"glade":false,"length_m":414,"drop_m":121,"maxSlope_deg":29},
+{"id":"770747193","name":"Doc's Run","difficulty":"advanced","path":[[63,398],[38,419],[4,410],[-9,380],[4,363],[7,354],[23,349],[38,338],[40,316],[40,275],[33,263],[31,249],[22,216],[-2,196],[-16,180],[-38,166],[-59,145],[-81,126],[-89,116],[-83,103],[-65,92],[-1,74],[71,30],[110,11],[138,-6]],"lit":false,"glade":false,"length_m":721,"drop_m":125,"maxSlope_deg":34},
+{"id":"1362926932","name":"","difficulty":null,"path":[[247,133],[225,118],[193,86],[188,50],[174,28],[169,20]],"lit":false,"glade":false,"length_m":145,"drop_m":19,"maxSlope_deg":15}
+]
+}

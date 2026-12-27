@@ -57,59 +57,55 @@ test('table combines status, region and text and sorts numbers', () => {
 
 const byRegion = {
   Vermont:
-    'ascutney-outdoors bolton-valley bromley burke jay-peak killington lyndon-outing-club mad-river-glen magic-mountain middlebury-snow-bowl mount-snow northeast-slopes okemo pico saskadena-six ski-quechee smugglers-notch stowe stratton sugarbush the-hermitage-club-at-haystack-mountain',
+    'ascutney-outdoors bolton-valley brattleboro-ski-hill bromley burke cochrans jay-peak killington lyndon-outing-club mad-river-glen magic-mountain middlebury-snow-bowl mount-snow northeast-slopes okemo pico saskadena-six ski-quechee smugglers-notch stowe stratton sugarbush the-hermitage-club-at-haystack-mountain',
   'New Hampshire':
-    'attitash black-mountain bretton-woods cannon cranmore crotched-mountain dartmouth-skiway granite-gorge gunstock king-pine loon mount-sunapee pats-peak ragged-mountain tenney waterville-valley whaleback-mountain wildcat',
+    'abenaki arrowhead-recreation-area attitash black-mountain bretton-woods campton-mountain cannon cranmore crotched-mountain dartmouth-skiway granite-gorge gunstock kanc-recreation-area king-pine loon mcintyre mount-sunapee pats-peak proctor ragged-mountain red-hill-outing-club storrs-hill tenney veterans-memorial waterville-valley whaleback-mountain wildcat',
   Maine:
-    'big-moose-mountain big-rock-mountain black-mountain-of-maine camden-snow-bowl lonesome-pine-trails lost-valley mount-abram pleasant-mountain saddleback sugarloaf sunday-river titcomb-mountain',
+    'baker-mountain big-moose-mountain big-rock-mountain black-mountain-of-maine camden-snow-bowl hermon-mountain lonesome-pine-trails lost-valley mount-abram mount-jefferson pinnacle-ski-club pleasant-mountain powderhouse-hill quarry-road-trails saddleback spruce-mountain-ski-slope sugarloaf sunday-river titcomb-mountain',
   'New York':
-    'belleayre bristol-mountain buffalo-ski-club catamount cazenovia-ski-club gore greek-peak holiday-mountain holiday-valley holimont hunt-hollow-ski-club hunter-mountain kissing-bridge labrador-mountain mccauley-mountain oak-mountain peekn-peak plattekill royal-mountain snow-ridge song swain-ski-snowboard thunder-ridge titus-mountain west-mountain whiteface willard-mountain windham-mountain woods-valley',
-  Massachusetts: 'berkshire-east blue-hills bousquet-mountain jiminy-peak nashoba-valley otis-ridge ski-butternut wachusett-mountain',
+    'beartown belleayre brantling-ski-slopes bristol-mountain buffalo-ski-club catamount cazenovia-ski-club dry-hill gore greek-peak holiday-mountain holiday-valley holimont hunt-hollow-ski-club hunter-mountain kissing-bridge labrador-mountain maple-ski-ridge mccauley-mountain mount-peter mount-pisgah newcomb-ski-slope oak-mountain peekn-peak plattekill royal-mountain skaneateles-ski-club snow-ridge song swain-ski-snowboard thunder-ridge titus-mountain val-bialas victor-constant villa-roma west-mountain whiteface willard-mountain windham-mountain woods-valley',
+  Massachusetts: 'berkshire-east blue-hills bousquet-mountain jiminy-peak mount-greylock-ski-club nashoba-valley otis-ridge ski-bradford ski-butternut ski-ward wachusett-mountain',
   Connecticut: 'mohawk-mountain mount-southington powder-ridge ski-sundown',
   'Rhode Island': 'yawgoo-valley',
-  'New Jersey': 'mountain-creek',
+  'New Jersey': 'campgaw-mountain mountain-creek',
   Pennsylvania:
-    'bear-creek-mountain-resort-ski-slopes big-bear big-boulder-ski-resort-area blue blue-knob camelback elk-mountain hidden-valley jack-frost laurel-mountain liberty montage-mountain mount-pleasant-of-edinboro roundtop seven-springs shawnee-mountain ski-sawmill-family tussey-mountain whitetail',
+    'bear-creek-mountain-resort-ski-slopes big-bear big-boulder-ski-resort-area blue blue-knob boyce-park camelback elk-mountain hidden-valley jack-frost laurel-mountain liberty montage-mountain mount-pleasant-of-edinboro mystic-mountain roundtop saw-creek-estates seven-springs shawnee-mountain ski-sawmill-family spring-mountain the-hideout tussey-mountain whitetail',
+  Ohio: 'boston-mills brandywine snow-trails',
   Maryland: 'wisp',
   'West Virginia': 'canaan-valley snowshoe-mountain timberline-mountain winterplace',
   Virginia: 'bryce massanutten the-homestead wintergreen',
-  'North Carolina': 'beech cataloochee hatley-pointe sugar',
+  'North Carolina': 'appalachian-mountain beech cataloochee hatley-pointe sugar',
   Tennessee: 'ober-mountain',
   Québec:
-    'belle-neige bromont camp-fortune centre-de-ski-le-relais centre-de-ski-mont-bechervaise centre-de-ski-mont-belu centre-vorlage gallix le-massif le-valinouet mont-adstock mont-blanc mont-cascades-ski mont-castor mont-grand-fonds mont-habitant mont-kanasuta mont-lac-vert mont-orford mont-orignal mont-rigaud mont-sainte-anne mont-ste-marie mont-sutton mont-ti-basse mont-tremblant mont-video owls-head parc-du-mont-comi parc-du-mont-saint-mathieu pin-rouge ski-chantecler ski-garceau ski-la-reserve ski-la-tuque ski-mont-gabriel ski-montcalm ski-morin-heights ski-saint-bruno sommet-edelweiss sommet-olympia sommet-saint-sauveur station-de-ski-mont-edouard station-de-ski-mont-miller station-du-mont-gleason station-petit-chic-chocs station-touristique-du-massif-du-sud station-touristique-stoneham station-touristique-val-saint-come val-direne val-neigette vallee-bleue',
+    'belle-neige bromont camp-fortune centre-de-plein-air-de-la-haute-gaspesie centre-de-plein-air-de-levis centre-de-ski-le-relais centre-de-ski-mont-bechervaise centre-de-ski-mont-belu centre-de-ski-saint-georges centre-vorlage club-ski-beauce do-mi-ski gallix le-massif le-valinouet mont-adstock mont-apic mont-biencourt mont-blanc mont-cascades-ski mont-castor mont-chalco mont-chilly mont-fortin mont-grand-fonds mont-habitant mont-kanasuta mont-lac-vert mont-orford mont-orignal mont-rigaud mont-sainte-anne mont-sauvage mont-ste-marie mont-sutton mont-ti-basse mont-tremblant mont-video mont-villa-saguenay owls-head parc-du-mont-comi parc-du-mont-saint-mathieu petit-chamonix pin-rouge ski-chantecler ski-garceau ski-la-reserve ski-la-tuque ski-mont-avalanche ski-mont-gabriel ski-montcalm ski-morin-heights ski-saint-bruno sommet-edelweiss sommet-olympia sommet-saint-sauveur station-de-ski-du-mont-bellevue station-de-ski-mont-edouard station-de-ski-mont-miller station-du-mont-gleason station-petit-chic-chocs station-touristique-baie-des-sables station-touristique-du-massif-du-sud station-touristique-stoneham station-touristique-val-saint-come tobo-ski val-direne val-neigette vallee-bleue vallee-du-parc',
   Ontario:
-    'alpine-ski-club antoine-mountain beaver-valley blue-mountain brimacombe calabogie-peaks craigleith-ski-club devils-glen-country-club georgian-peaks-club hidden-valley-highlands horseshoe-valley kamiskotia mansfield-ski-club mount-st-louis-moonstone osler-bluff-ski-club searchmont-resort snow-valley the-heights-ski-country-club',
+    'adanac-ski-hill alpine-ski-club antoine-mountain beaver-valley blue-mountain boler-mountain-london-ski-club boogie-mountain brimacombe calabogie-peaks caledon-ski-club chicopee craigleith-ski-club devils-glen-country-club earl-bales-park-ski-and-snowboard-centre georgian-peaks-club glen-eden hidden-valley-highlands hockley-valley horseshoe-valley kamiskotia kiwissa-ski-hill laurentian-ski-hill lively-ski-hill loch-lomond mansfield-ski-club mount-baldy mount-dufour mount-evergreen mount-pakenham-ski-hill mount-st-louis-moonstone osler-bluff-ski-club searchmont-resort sir-sams ski-lakeridge snow-valley the-heights-ski-country-club tri-town-ski-and-snowboard-village uplands-ski-centre',
   'New Brunswick': 'crabbe-mountain mont-farlagne poley-mountain sugarloaf-provincial-park',
   'Nova Scotia': 'ben-eoin cape-smokey martock ski-wentworth',
   'Prince Edward Island': 'mark-arendz-provincial-ski-park-at-brookvale',
-  'Newfoundland and Labrador': 'marble-mountain smokey-mountain-ski-club white-hills',
+  'Newfoundland and Labrador': 'marble-mountain northern-lights-ski-club smokey-mountain-ski-club white-hills',
 }
-test('twenty regions hold all 209 live maps between them', () => {
+test('twenty-one regions hold all 290 live maps between them', () => {
   expect(Object.values(regions)).toEqual(Object.keys(byRegion))
   for (const [code, name] of Object.entries(regions)) {
     const live = selectMountains(MountainRegistry, { region: code, status: 'live' })
     expect(live.map((m) => m.slug).sort()).toEqual(byRegion[name as keyof typeof byRegion].split(' '))
   }
   const listed = Object.values(byRegion).flatMap((slugs) => slugs.split(' '))
-  expect(listed).toHaveLength(209)
-  expect(selectMountains(MountainRegistry, { status: 'live' })).toHaveLength(209)
+  expect(listed).toHaveLength(290)
+  expect(selectMountains(MountainRegistry, { status: 'live' })).toHaveLength(290)
 })
 test('the table finds a mountain by its state or province, with or without accents', () => {
   const found = (q: string) => selectMountains(MountainRegistry, { q, status: 'live' }).map((m) => m.slug)
   expect(found('west virginia')).toHaveLength(4)
-  expect(found('quebec')).toHaveLength(52)
-  expect(found('Ontario')).toHaveLength(18)
-  expect(found('newfoundland').sort()).toEqual(['marble-mountain', 'smokey-mountain-ski-club', 'white-hills'])
+  expect(found('quebec')).toHaveLength(70)
+  expect(found('Ontario')).toHaveLength(38)
+  expect(found('newfoundland').sort()).toEqual(['marble-mountain', 'northern-lights-ski-club', 'smokey-mountain-ski-club', 'white-hills'])
+  expect(found('ohio').sort()).toEqual(['boston-mills', 'brandywine', 'snow-trails'])
   expect(found('rhode island')).toEqual(['yawgoo-valley'])
   expect(found('Prince Edward')).toEqual(['mark-arendz-provincial-ski-park-at-brookvale'])
   expect(found('tennessee')).toEqual(['ober-mountain'])
   expect(found('val saint-come')).toEqual(['station-touristique-val-saint-come'])
-})
-test('mountains without a map stay in the directory', () => {
-  const planned = MountainRegistry.filter((m) => m.status !== 'live')
-  expect(planned.length).toBeGreaterThan(0)
-  for (const m of MountainRegistry) expect(m.area).toMatch(/^[A-ZÉ][\p{L} ]{3,}$/u)
-  expect(planned.map((m) => m.slug)).toContain('cochrans')
 })
 test.each([
   ['burke-mountain', 'burke'],

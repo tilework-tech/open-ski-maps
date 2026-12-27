@@ -1,0 +1,54 @@
+[
+  {
+    "id": "maple-ski-ridge-1",
+    "targetType": "pin",
+    "title": "Two ways to learn",
+    "body": "Handle Tow serves Bunny Hill. Turtle Tow runs alongside Turtle Slope. The double and triple chairs serve the longer runs.",
+    "category": "tip",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T15:48:03Z",
+    "coordinates": [
+      42.817058,
+      -74.032336
+    ]
+  },
+  {
+    "id": "maple-ski-ridge-2",
+    "targetType": "pin",
+    "title": "Nordic sessions",
+    "body": "Maple limits uphill travel to designated Nordic sessions. Lifts stop during Nordic Nights. Check the current schedule and stay inside the groomed edge.",
+    "category": "access",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T15:48:03Z",
+    "coordinates": [
+      42.817058,
+      -74.032336
+    ]
+  },
+  {
+    "id": "maple-ski-ridge-3",
+    "targetType": "pin",
+    "title": "Eight named trails",
+    "body": "The operator counts eight trails. The map separates upper and lower sections and short links. Eight segments have lighting tags, including both halves of Ridge Run. Check opening dates and hours before traveling.",
+    "category": "tip",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T15:48:03Z",
+    "coordinates": [
+      42.817058,
+      -74.032336
+    ]
+  },
+  {
+    "id": "maple-ski-ridge-4",
+    "targetType": "pin",
+    "title": "Gifford Farm",
+    "body": "The ski-tagged footpaths west of Maple cross farm property. There is no mapped ski link from the resort. Check permission and posted restrictions before using them.",
+    "category": "backcountry",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T15:48:03Z",
+    "coordinates": [
+      42.817058,
+      -74.032336
+    ]
+  }
+]

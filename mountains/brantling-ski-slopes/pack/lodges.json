@@ -1,0 +1,18 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"lodges": [
+{"id":"lodge-way-828655939","name":"Brantling Lodge","point":[102,-112],"description":"Across Fish Farm Road from the parking area. 4015 Fish Farm Road, Sodus, NY","services":"Café downstairs and a bar upstairs.","url":"https://www.brantling.com/trail-information"}
+],
+"places": [
+{"id":"station-256333982","name":"T-bar top","kind":"station","point":[-74,20]}
+],
+"buildings": [
+{"path":[[145,212],[144,204],[157,201],[159,209],[145,212]]},
+{"path":[[111,-1],[111,-6],[118,-7],[118,-2],[111,-1]]},
+{"path":[[-171,-25],[-170,-10],[-176,-10],[-176,-25],[-171,-25]]},
+{"name":"Brantling Lodge","path":[[112,-92],[99,-90],[93,-132],[105,-134],[112,-92]]},
+{"path":[[-169,-29],[-158,-31],[-155,-15],[-159,-14],[-158,-9],[-163,-7],[-161,2],[-174,4],[-176,-7],[-165,-9],[-169,-29]]},
+{"path":[[-178,132],[-180,127],[-176,126],[-175,129],[-174,129],[-174,131],[-178,132]]}
+]
+}

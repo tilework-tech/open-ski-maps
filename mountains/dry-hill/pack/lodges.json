@@ -1,0 +1,19 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"lodges": [
+{"id":"lodge-way-809297146","name":"Base Lodge","point":[16,-149],"description":"Between the T-bar and double chair at the foot of the hill.","dining":"Dry Hill Lounge is inside the lodge. Check the operator’s current hours.","services":"18160 Alpine Ridge Road, Watertown, NY","url":"https://www.skidryhill.com/"}
+],
+"places": [
+{"id":"station-256497226","name":"Double chair top","kind":"station","point":[65,292]}
+],
+"buildings": [
+{"name":"Base Lodge","path":[[-6,-142],[-3,-158],[9,-156],[9,-154],[15,-154],[16,-164],[32,-162],[31,-151],[35,-150],[33,-139],[22,-141],[21,-139],[6,-141],[6,-141],[-6,-142]]},
+{"path":[[-236,-33],[-230,-46],[-218,-40],[-219,-36],[-213,-33],[-215,-28],[-208,-24],[-213,-15],[-222,-20],[-219,-24],[-236,-33]]},
+{"name":"Ski Patrol First Aid Building","path":[[76,-150],[68,-150],[68,-161],[76,-161],[76,-150]]},
+{"path":[[40,-138],[35,-139],[36,-147],[41,-146],[40,-138]]},
+{"path":[[73,-171],[74,-186],[85,-185],[83,-170],[73,-171]]},
+{"name":"Pump House","path":[[85,-229],[88,-236],[98,-231],[94,-224],[85,-229]]},
+{"path":[[32,282],[33,277],[40,279],[39,284],[32,282]]}
+]
+}

@@ -1,0 +1,241 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "glen-eden",
+  "name": "Glen Eden",
+  "slug": "glen-eden",
+  "region": "Ice Coast",
+  "state": "Ontario",
+  "country": "CA",
+  "website": "https://gleneden.on.ca/",
+  "center": [
+    43.50407,
+    -79.94383
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -79.94789,
+    43.50059,
+    -79.93976,
+    43.50814
+  ],
+  "elevation": {
+    "summit_m": 322,
+    "base_m": 235
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "lifts": {
+    "207235826": {
+      "name": "Ridge Chairlift",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "207235828": {
+      "name": "Updraft Chairlift",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "207235829": {
+      "name": "Shuttle Carpet",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "207235832": {
+      "name": "Caterpillar Carpet",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "207235833": {
+      "name": "Limestone Chairlift",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "1460591132": {
+      "name": "Cricket Carpet",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "trails": {
+    "207238213": {
+      "difficulty": null
+    },
+    "207238227": {
+      "difficulty": null
+    }
+  },
+  "lodges": {
+    "257530673": {
+      "name": "East Lodge",
+      "description": "Near the Limestone chair at the eastern base.",
+      "dining": "Snowflake Café and nearby rentals.",
+      "services": "Kelso Conservation Area, Milton",
+      "url": "https://gleneden.on.ca/"
+    },
+    "257531365": {
+      "name": "West Lodge",
+      "description": "On the Updraft side of the hill.",
+      "dining": "Sunset Grill and access to the west slopes.",
+      "services": "Kelso Conservation Area, Milton",
+      "url": "https://gleneden.on.ca/"
+    }
+  },
+  "places": {
+    "Ridge · Top": {
+      "kind": "station",
+      "coordinates": [
+        43.503071,
+        -79.941728
+      ]
+    }
+  },
+  "roads": [
+    "Martin Street",
+    "Tremaine Road",
+    "Kelso Road",
+    "Ontario Street North",
+    "Ontario Street South",
+    "Regional Road 25",
+    "Steeles Avenue East",
+    "Kelso Service Road"
+  ],
+  "areas": [
+    {
+      "name": "East",
+      "coordinates": [
+        43.506122,
+        -79.943447
+      ]
+    },
+    {
+      "name": "West",
+      "coordinates": [
+        43.503539,
+        -79.945771
+      ]
+    },
+    {
+      "name": "Top",
+      "coordinates": [
+        43.503071,
+        -79.941728
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        -2,
+        -50
+      ],
+      "elevation_m": 276.4516129032258,
+      "eye": [
+        -1000,
+        825,
+        -490
+      ],
+      "icon": "peak",
+      "width_m": 1732,
+      "narrow": {
+        "target": [
+          -39,
+          25
+        ],
+        "elevation_m": 276.4516129032258,
+        "eye": [
+          -1630,
+          1345,
+          -799
+        ]
+      }
+    },
+    {
+      "name": "Chalet",
+      "target": [
+        20,
+        -220
+      ],
+      "elevation_m": 250,
+      "eye": [
+        -260,
+        300,
+        -190
+      ],
+      "icon": "camera",
+      "width_m": 550
+    },
+    {
+      "name": "Pitch",
+      "target": [
+        -2,
+        -50
+      ],
+      "elevation_m": 276.4516129032258,
+      "eye": [
+        -1000,
+        1800,
+        -490
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2646
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        -2,
+        -50
+      ],
+      "elevation_m": 276.4516129032258,
+      "eye": [
+        0,
+        7000,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 8750
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        43.503071,
+        -79.941728
+      ],
+      "elevation_m": 321
+    },
+    "base": {
+      "coordinates": [
+        43.505492,
+        -79.944003
+      ],
+      "elevation_m": 247
+    },
+    "nws": null
+  },
+  "attribution": [
+    {
+      "text": "Lidar gaps filled from the Ontario DTM. Contains information licensed under the Open Government Licence – Ontario",
+      "url": "https://data.ontario.ca/dataset/ontario-digital-terrain-model-lidar-derived",
+      "license": "Open Government Licence – Ontario"
+    }
+  ]
+}

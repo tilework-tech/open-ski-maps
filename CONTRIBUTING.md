@@ -68,7 +68,7 @@ Never edit files in `mountains/<slug>/pack/`. The next build replaces them. Put 
 - `notes.json` holds community notes. Paste what **Copy JSON for PR** gives you.
 - To show a reviewed path or road as a route, list its way ID in `routes` with a name and a kind.
 - A rebuild reads today's OpenStreetMap, which may differ from the published pack. Read the review list, compare the maps, and update the row in [test/reviewed.test.mjs](test/reviewed.test.mjs) if the change is intended.
-- The first 208 maps after Killington came from earlier exporters. Their configs rebuild, but some lodges that OpenStreetMap lacks or maps as points, a few runs and Cannon's retired tramway can differ. Val Neigette is closed for good, but a rebuild draws new sample openings for it. The builder also lacks the Ontario, Nova Scotia and 30 m national surveys that fill lidar gaps on the maps that credit them. Until someone reviews the rebuilt map, keep the pack and use `--weather`.
+- The first 289 maps after Killington came from earlier exporters. Their configs rebuild, but some lodges that OpenStreetMap lacks or maps as points, a few runs and Cannon's retired tramway can differ. A rebuild draws new sample openings, so a hill, lift or run that a note calls closed can show as open. Val Neigette is closed for good. To keep a lift closed, list its ID in `operations.closedLifts`. The builder also lacks the Ontario, Nova Scotia and 30 m national surveys that fill lidar gaps on the maps that credit them. Until someone reviews the rebuilt map, keep the pack and use `--weather`.
 
 ## Add a mountain
 

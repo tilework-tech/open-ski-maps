@@ -1,0 +1,23 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"1220636980","name":"Learn to Ski Area","difficulty":"novice","path":[[8,-101],[-1,-107],[-39,-117]],"lit":false,"glade":false,"length_m":51,"drop_m":7,"maxSlope_deg":16},
+{"id":"1220636982","name":"Gentle Ben","difficulty":"easy","path":[[209,-157],[198,-179],[192,-202],[178,-222],[110,-235],[52,-231],[-22,-176]],"lit":false,"glade":false,"length_m":295,"drop_m":38,"maxSlope_deg":21},
+{"id":"1220636983","name":"Bunny Slope","difficulty":"intermediate","path":[[191,-160],[166,-160],[126,-178],[92,-184],[54,-175],[2,-169]],"lit":false,"glade":false,"length_m":198,"drop_m":35,"maxSlope_deg":19},
+{"id":"1220636984","name":"Surprise","difficulty":"intermediate","path":[[85,-48],[68,-81],[29,-118],[-16,-135],[-29,-151]],"lit":false,"glade":false,"length_m":163,"drop_m":32,"maxSlope_deg":17},
+{"id":"1220636985","name":"Otter Slide","difficulty":"intermediate","path":[[198,-125],[140,-107],[44,-117]],"lit":false,"glade":false,"length_m":159,"drop_m":25,"maxSlope_deg":17},
+{"id":"1220636986","name":"Lover's Lane","difficulty":"easy","path":[[206,-122],[170,-87],[117,-49],[94,-42]],"lit":false,"glade":false,"length_m":140,"drop_m":4,"maxSlope_deg":18},
+{"id":"1220636987","name":"Chicken Trail","difficulty":"easy","path":[[143,-71],[132,-82],[118,-105]],"lit":false,"glade":false,"length_m":43,"drop_m":8,"maxSlope_deg":18},
+{"id":"1220636988","name":"Skyline","difficulty":"advanced","path":[[124,96],[90,73],[26,18],[-17,-16],[-70,-44]],"lit":false,"glade":false,"length_m":248,"drop_m":50,"maxSlope_deg":26},
+{"id":"1220636989","name":"Sidewinder","difficulty":"easy","path":[[126,90],[141,75],[155,49],[168,14],[169,-17],[163,-37],[147,-60]],"lit":false,"glade":false,"length_m":169,"drop_m":13,"maxSlope_deg":12},
+{"id":"1220636990","name":"Upper Surprise","difficulty":null,"path":[[143,58],[125,22],[110,-19],[93,-37]],"lit":false,"glade":false,"length_m":109,"drop_m":10,"maxSlope_deg":18},
+{"id":"1220636991","name":"Pete's Fancy","difficulty":"advanced","path":[[125,80],[106,14],[98,-3],[80,-14],[47,-38],[20,-52],[-20,-67],[-59,-75]],"lit":false,"glade":false,"length_m":269,"drop_m":48,"maxSlope_deg":24},
+{"id":"1220636992","name":"B-Slalom","difficulty":"advanced","path":[[123,111],[104,120],[92,117],[27,98],[10,72],[0,48],[-83,-22]],"lit":false,"glade":false,"length_m":273,"drop_m":50,"maxSlope_deg":28},
+{"id":"1220636993","name":"Mary Glen","difficulty":"easy","path":[[92,117],[48,129],[5,124],[-35,151],[-65,173],[-129,163],[-195,187],[-217,196],[-233,182],[-247,156],[-232,124],[-216,83],[-171,54],[-138,14],[-100,-22]],"lit":false,"glade":false,"length_m":624,"drop_m":49,"maxSlope_deg":17},
+{"id":"1220636994","name":"Shortcut","difficulty":"advanced","path":[[-137,156],[-150,129],[-156,50]],"lit":false,"glade":false,"length_m":111,"drop_m":18,"maxSlope_deg":27},
+{"id":"1220636995","name":"Shuss","difficulty":"advanced","path":[[5,94],[-13,104],[-46,128],[-63,131],[-76,124],[-88,104],[-109,35],[-106,-3]],"lit":false,"glade":false,"length_m":231,"drop_m":37,"maxSlope_deg":40},
+{"id":"1220636996","name":"Roller Coaster","difficulty":"intermediate","path":[[-65,173],[-77,192],[-97,216],[-135,220],[-168,219],[-193,202],[-205,194]],"lit":false,"glade":false,"length_m":171,"drop_m":17,"maxSlope_deg":17},
+{"id":"1220636997","name":"Terrain Park","difficulty":"intermediate","path":[[78,-188],[63,-189],[18,-181],[-20,-171]],"lit":false,"glade":false,"length_m":101,"drop_m":12,"maxSlope_deg":15}
+]
+}

@@ -1,0 +1,208 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "ski-ward",
+  "name": "Ski Ward",
+  "slug": "ski-ward",
+  "region": "Ice Coast",
+  "state": "Massachusetts",
+  "country": "US",
+  "website": "https://skiward.com/mountain-info/conditions/",
+  "center": [
+    42.30001,
+    -71.68111
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -71.68371,
+    42.2979,
+    -71.67895,
+    42.30266
+  ],
+  "elevation": {
+    "summit_m": 162,
+    "base_m": 106
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "lifts": {
+    "143792868": {
+      "name": "T-Bar",
+      "archetype": "surface",
+      "surface": "t-bar",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "143792869": {
+      "name": "Triple Chair",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "208645239": {
+      "name": "Handle Pull",
+      "archetype": "surface",
+      "surface": "rope",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "208645240": null,
+    "255820276": null,
+    "255820277": {
+      "name": "Conveyor Lift",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "lodges": {
+    "208645228": {
+      "name": "Base Lodge",
+      "description": "Ski Ward Lodge, by the triple chair. 1000 Main Street, Shrewsbury, MA",
+      "services": "Check the snow report for daily lift and tubing hours.",
+      "url": "https://skiward.com/mountain-info/conditions/"
+    }
+  },
+  "places": {
+    "Triple Chair top": {
+      "kind": "station",
+      "coordinates": [
+        42.298606,
+        -71.681049
+      ]
+    }
+  },
+  "roads": [
+    "Main Street",
+    "Belmont Street",
+    "Spring Street",
+    "Grafton Street",
+    "Hartford Turnpike",
+    "Boston Turnpike",
+    "Boston Worcester Turnpike",
+    "Boylston Street",
+    "Grafton Circle",
+    "Memorial Drive",
+    "Turnpike Road",
+    "Lake Avenue",
+    "West Main Street",
+    "Southwest Cutoff"
+  ],
+  "areas": [
+    {
+      "name": "Lodge",
+      "coordinates": [
+        42.301558,
+        -71.682847
+      ]
+    },
+    {
+      "name": "Summit",
+      "coordinates": [
+        42.298606,
+        -71.681049
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Overview",
+      "target": [
+        -34,
+        -40
+      ],
+      "elevation_m": 115.16129032258061,
+      "eye": [
+        -433,
+        250,
+        -16
+      ],
+      "width_m": 625,
+      "narrow": {
+        "target": [
+          0,
+          -46
+        ],
+        "elevation_m": 131.9354838709678,
+        "eye": [
+          -348,
+          579,
+          -463
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Base",
+      "target": [
+        -142,
+        -172
+      ],
+      "elevation_m": 120.9677419354839,
+      "eye": [
+        -251,
+        145,
+        -9
+      ],
+      "width_m": 363,
+      "icon": "camera"
+    },
+    {
+      "name": "Summit",
+      "target": [
+        5,
+        156
+      ],
+      "elevation_m": 159.67741935483872,
+      "eye": [
+        -251,
+        145,
+        -9
+      ],
+      "width_m": 363,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        13,
+        -7
+      ],
+      "elevation_m": 115.16129032258061,
+      "eye": [
+        0,
+        1108,
+        1
+      ],
+      "width_m": 1385,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        42.298606,
+        -71.681049
+      ],
+      "elevation_m": 162
+    },
+    "base": {
+      "coordinates": [
+        42.301117,
+        -71.682847
+      ],
+      "elevation_m": 108
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/BOX/51,95/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KORH/observations?limit=500",
+      "label": "NWS Boston and KORH"
+    }
+  }
+}
