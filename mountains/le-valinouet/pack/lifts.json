@@ -1,0 +1,11 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"259805000","name":"Quad Nord-Ouest","path":[[-1248,587],[-1178,635],[-1144,658],[-1103,686],[-1026,738],[-960,783],[-887,833],[-804,889],[-736,935],[-659,987],[-589,1035],[-513,1087],[-453,1127],[-382,1176],[-301,1231],[-199,1300]],"archetype":"quad","seats":4,"detachable":false,"rise_m":300,"minutes":9.5,"estimated":true,"terminal":"plain"},
+{"id":"260475258","name":"Quad principal","path":[[29,73],[56,116],[87,165],[140,248],[185,318],[233,393],[280,467],[327,538],[378,617],[441,715],[481,774],[541,863],[631,1015],[643,1033]],"archetype":"quad","seats":4,"detachable":false,"rise_m":289,"minutes":8.5,"estimated":true,"terminal":"plain"},
+{"id":"260475259","name":"T-bar","path":[[33,-39],[264,175]],"archetype":"surface","surface":"t-bar","seats":2,"detachable":false,"rise_m":61,"minutes":2.3,"estimated":true,"terminal":"plain"},
+{"id":"260475261","name":"Tapis magique","path":[[57,49],[113,88]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":11,"minutes":1.6,"estimated":true,"terminal":"plain"},
+{"id":"260475262","name":"Triple","path":[[11,140],[42,186],[96,269],[172,384],[220,457],[271,536],[307,590],[355,662],[402,735],[422,765],[490,869],[527,920],[545,944],[593,1009],[615,1039]],"archetype":"triple","seats":3,"detachable":false,"rise_m":285,"minutes":8.2,"estimated":true,"terminal":"plain"}
+]
+}

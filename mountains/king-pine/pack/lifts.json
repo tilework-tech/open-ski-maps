@@ -1,0 +1,11 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"242368167","name":"Bear Rug Carpet","path":[[-186,-49],[-208,-47]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":0,"minutes":0.5,"estimated":true,"terminal":"plain"},
+{"id":"242368168","name":"Cubby Carpet (approx.)","path":[[-253,-107],[-276,-173]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":10,"minutes":1.7,"estimated":true,"terminal":"plain"},
+{"id":"242368169","name":"Powder Bear Triple","path":[[-270,-121],[-281,-156],[-307,-243],[-325,-304],[-340,-354],[-366,-438],[-387,-507],[-408,-577],[-440,-684]],"archetype":"triple","seats":3,"detachable":false,"rise_m":90,"minutes":4.3,"estimated":true,"terminal":"plain"},
+{"id":"242368170","name":"Polar Bear Triple","path":[[-143,-208],[-158,-242],[-166,-260],[-195,-330],[-222,-393],[-249,-455],[-277,-520],[-298,-571],[-313,-606]],"archetype":"triple","seats":3,"detachable":false,"rise_m":94,"minutes":3.2,"estimated":true,"terminal":"plain"},
+{"id":"242368171","name":"Black Bear Triple","path":[[8,-675],[-17,-674],[-55,-673],[-105,-671],[-193,-668],[-258,-666],[-286,-665],[-324,-664]],"archetype":"triple","seats":3,"detachable":false,"rise_m":100,"minutes":2.6,"estimated":true,"terminal":"plain"}
+]
+}

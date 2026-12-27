@@ -1,0 +1,26 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"lodges": [
+{"id":"lodge-way-1052105114","name":"Clubhouse","point":[539,126],"description":"Private members-only club at the foot of Barnstormer.","dining":"Member dining, lockers and guest equipment rentals. Confirm access with the club.","services":"183 Gatehouse Trail, Wilmington, VT","url":"https://www.hermitageclub.com/club"},
+{"id":"lodge-way-972985690","name":"Mid-Mountain Cabin","point":[-464,45],"description":"On Haystack Mountain above the Clubhouse.","dining":"Ski-in lunch for club members and authorized guests. Check with the club for service times.","services":"Chamonix Trail, Wilmington, VT","url":"https://www.hermitageclub.com/club"}
+],
+"places": [
+{"id":"station-154925074","name":"Barnstormer landing","kind":"station","point":[-1133,37]}
+],
+"buildings": [
+{"path":[[713,22],[714,38],[754,37],[754,20],[713,22]]},
+{"path":[[660,25],[660,42],[701,41],[700,24],[660,25]]},
+{"path":[[610,24],[609,41],[650,43],[651,26],[610,24]]},
+{"path":[[606,69],[605,85],[645,88],[646,71],[606,69]]},
+{"path":[[663,71],[663,88],[704,87],[703,70],[663,71]]},
+{"path":[[717,68],[719,85],[759,81],[758,64],[717,68]]},
+{"name":"Haystack Snowmaking","path":[[475,-96],[488,-101],[497,-78],[484,-73],[475,-96]]},
+{"name":"Mid-Mountain Cabin","path":[[-474,48],[-463,63],[-449,52],[-464,31],[-470,36],[-465,42],[-474,48]]},
+{"name":"Clubhouse","path":[[528,83],[557,83],[558,94],[562,94],[563,138],[557,138],[558,147],[554,148],[554,153],[536,153],[536,149],[530,149],[530,140],[523,140],[523,136],[516,136],[516,114],[521,114],[521,106],[528,106],[528,83]]},
+{"name":"Barnstormer Load Station","path":[[484,147],[484,156],[507,157],[508,148],[484,147]]},
+{"name":"Barnstormer Chair Barn","path":[[457,159],[457,173],[507,174],[507,161],[457,159]]},
+{"name":"Grenoble","path":[[678,131],[698,132],[698,173],[677,172],[678,131]]},
+{"name":"Grenoble","path":[[704,193],[724,192],[722,233],[702,232],[704,193]]}
+]
+}

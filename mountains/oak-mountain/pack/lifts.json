@@ -1,0 +1,9 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"232204354","name":"Einstein's Express","path":[[105,306],[105,262],[104,167],[103,68],[103,-26],[102,-132],[101,-243],[100,-356],[100,-461],[99,-556],[99,-607]],"archetype":"quad","seats":4,"detachable":false,"rise_m":182,"minutes":6.8,"estimated":true,"terminal":"plain"},
+{"id":"232243381","name":"Bunny T-Bar","path":[[58,282],[-53,248]],"archetype":"surface","surface":"t-bar","seats":2,"detachable":false,"rise_m":21,"minutes":0.9,"estimated":true,"terminal":"plain"},
+{"id":"232243386","name":"Village T-Bar","path":[[17,162],[-154,-151]],"archetype":"surface","surface":"t-bar","seats":2,"detachable":false,"rise_m":85,"minutes":2.7,"estimated":true,"terminal":"plain"}
+]
+}

@@ -1,0 +1,52 @@
+[
+  {
+    "id": "station-touristique-val-saint-come-1",
+    "category": "tip",
+    "title": "World Cup moguls",
+    "body": "The Alexandre-Bilodeau course hosts World Cup moguls. Look for La Alex Bilodeau in Find, near the main base.",
+    "author": "Open Ski Maps",
+    "targetType": "lodge",
+    "targetId": "460192591",
+    "createdAt": "2026-12-27T11:08:00Z"
+  },
+  {
+    "id": "station-touristique-val-saint-come-2",
+    "category": "tip",
+    "title": "Evening skiing",
+    "body": "The resort offers evening skiing. No individual ski lines carry verified lighting tags here, so Night shows moonlight. Check the resort schedule for today’s illuminated runs.",
+    "author": "Open Ski Maps",
+    "targetType": "lodge",
+    "targetId": "460192591",
+    "createdAt": "2026-12-27T11:08:00Z"
+  },
+  {
+    "id": "station-touristique-val-saint-come-3",
+    "category": "access",
+    "title": "Alpine touring",
+    "body": "Use the designated ascent during authorized hours and descend on open runs. The forest tracks on this map do not identify the resort ascent.",
+    "author": "Open Ski Maps",
+    "targetType": "lodge",
+    "targetId": "460192591",
+    "createdAt": "2026-12-27T11:08:00Z"
+  },
+  {
+    "id": "station-touristique-val-saint-come-4",
+    "category": "tip",
+    "title": "West base",
+    "body": "The Auberge sits near Millepieds, west of the main chalet.",
+    "author": "Open Ski Maps",
+    "targetType": "lodge",
+    "targetId": "1107368611",
+    "createdAt": "2026-12-27T11:08:00Z"
+  },
+  {
+    "id": "station-touristique-val-saint-come-5",
+    "category": "hazard",
+    "title": "Terrain limits",
+    "body": "Streams may be missing from OpenStreetMap. The cliff and pitch layers are unverified terrain estimates. Confirm access before using any track.",
+    "author": "Open Ski Maps",
+    "targetType": "lodge",
+    "targetId": "460192591",
+    "createdAt": "2026-12-27T11:08:00Z"
+  }
+]

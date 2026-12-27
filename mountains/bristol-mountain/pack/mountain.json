@@ -1,0 +1,249 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "bristol-mountain",
+  "slug": "bristol-mountain",
+  "name": "Bristol Mountain Ski Resort",
+  "region": "Ice Coast",
+  "state": "New York",
+  "country": "US",
+  "website": "https://www.bristolmountain.com/",
+  "center": [
+    42.74314,
+    -77.41487
+  ],
+  "bounds": [
+    -77.48814796775768,
+    42.689128765663256,
+    -77.3415920322423,
+    42.79715123433674
+  ],
+  "timezone": "America/New_York",
+  "projection": {
+    "origin": [
+      42.74314,
+      -77.41487
+    ],
+    "metersPerDegree": [
+      111088,
+      81880
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 655,
+    "base_m": 307
+  },
+  "stats": {
+    "lifts": 6,
+    "trails": 40,
+    "vertical_m": 348,
+    "trailLength_km": 19.6,
+    "easy": 13,
+    "intermediate": 22,
+    "advanced": 4,
+    "expert": 1,
+    "glades": 0,
+    "lit": 37,
+    "longestRun_m": 1411
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Rocket Lodge",
+      "point": [
+        856,
+        -240
+      ]
+    },
+    {
+      "name": "Sunset Lodge",
+      "point": [
+        876,
+        -151
+      ]
+    },
+    {
+      "name": "Summit",
+      "point": [
+        -394,
+        -36
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Bristol",
+      "target": [
+        281,
+        -5
+      ],
+      "elevation_m": 417.0967741935484,
+      "eye": [
+        2720,
+        1345,
+        -380
+      ],
+      "width_m": 3823,
+      "narrow": {
+        "target": [
+          85,
+          -15
+        ],
+        "elevation_m": 501.61290322580646,
+        "eye": [
+          4320,
+          1670,
+          -520
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Rocket",
+      "target": [
+        160,
+        -242
+      ],
+      "elevation_m": 482.258064516129,
+      "eye": [
+        1150,
+        580,
+        210
+      ],
+      "width_m": 1631,
+      "icon": "camera"
+    },
+    {
+      "name": "Morning Star",
+      "target": [
+        -152,
+        485
+      ],
+      "elevation_m": 564.1935483870968,
+      "eye": [
+        770,
+        555,
+        837
+      ],
+      "width_m": 1582,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        60,
+        0
+      ],
+      "elevation_m": 520.9677419354839,
+      "eye": [
+        0,
+        3100,
+        1
+      ],
+      "width_m": 3875,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        42.743464,
+        -77.419682
+      ],
+      "elevation_m": 645
+    },
+    "base": {
+      "coordinates": [
+        42.7453,
+        -77.404416
+      ],
+      "elevation_m": 305
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/BUF/86,47/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KROC/observations?limit=240",
+      "label": "NWS Buffalo and KROC"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo · NWS Buffalo and KROC",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T10:45:00.000Z",
+    "by": "convert/convert.mjs",
+    "osm": "2026-12-27T10:45:36Z",
+    "elevation": [
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_FEMAR2_Central_2018_D19/TIFF/USGS_1M_18_x30y475_NY_FEMAR2_Central_2018_D19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_FEMAR2_Central_2018_D19/TIFF/USGS_1M_18_x30y474_NY_FEMAR2_Central_2018_D19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_FEMAR2_Central_2018_D19/TIFF/USGS_1M_18_x29y475_NY_FEMAR2_Central_2018_D19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_FEMAR2_Central_2018_D19/TIFF/USGS_1M_18_x29y474_NY_FEMAR2_Central_2018_D19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_FEMAR2_Central_2018_D19/TIFF/USGS_1M_18_x30y473_NY_FEMAR2_Central_2018_D19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_FEMAR2_Central_2018_D19/TIFF/USGS_1M_18_x29y473_NY_FEMAR2_Central_2018_D19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_3County_2019_A19/TIFF/USGS_1M_18_x29y475_NY_3County_2019_A19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_3County_2019_A19/TIFF/USGS_1M_18_x29y473_NY_3County_2019_A19.tif"
+    ],
+    "warnings": [
+      "Status and waits are illustrative. Terrain flags and winter route access are unverified."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

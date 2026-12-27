@@ -1,0 +1,15 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"lodges": [
+{"id":"lodge-way-410941998","name":"Quechee Ski Lodge","point":[264,434],"description":"On Quechee Main Street below Quadzilla.","dining":"Base lodge dining. Check with the ski school for lesson and rental availability.","services":"3369 Quechee Main Street, Quechee, VT","url":"https://quecheeskiandsportsschool.com/tickets-equipment/"}
+],
+"places": [
+{"id":"station-410942002","name":"Quadzilla landing","kind":"station","point":[-122,-427]}
+],
+"buildings": [
+{"path":[[191,-340],[198,-342],[200,-323],[192,-323],[177,-320],[176,-326],[192,-329],[191,-340]]},
+{"name":"Quechee Ski Lodge","path":[[256,451],[258,446],[266,450],[271,440],[275,440],[281,427],[274,424],[277,419],[271,416],[267,425],[270,427],[269,431],[260,427],[258,432],[251,428],[246,438],[248,439],[245,446],[256,451]]},
+{"name":"Ski Ticket Booth","path":[[205,272],[210,278],[215,274],[210,268],[205,272]]}
+]
+}

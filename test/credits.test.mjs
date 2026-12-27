@@ -26,7 +26,7 @@ test("every map credits its street map, forest and weather sources with a link",
   }
 });
 test("US maps credit USGS, and Canadian maps credit Canada or Québec instead", () => {
-  assert.equal(canadian.length, 3);
+  assert.equal(canadian.length, 19);
   for (const m of mountains)
     if (m.country === "US") assert.match(text(m), /USGS/, m.slug);
     else {
@@ -37,6 +37,21 @@ test("US maps credit USGS, and Canadian maps credit Canada or Québec instead", 
         m.slug,
       );
     }
+});
+test("maps with gap fill or footprints credit those sources too", () => {
+  const credit = (slug) => text(mountains.find((m) => m.slug === slug));
+  for (const slug of [
+    "ski-garceau",
+    "station-touristique-val-saint-come",
+    "mont-grand-fonds",
+  ]) {
+    assert.match(credit(slug), /Open Government Licence – Canada/, slug);
+    assert.match(credit(slug), /Gouvernement du Québec.*CC-BY-4\.0/, slug);
+  }
+  assert.match(credit("tenney"), /FEMA USA Structures/);
+  assert.match(credit("elk-mountain"), /Microsoft.*Footprints.*ODbL-1\.0/);
+  assert.match(credit("camden-snow-bowl"), /Microsoft.*Footprints.*ODbL-1\.0/);
+  assert.doesNotMatch(credit("mont-ste-marie"), /Open Government Licence/);
 });
 const hour = 3600;
 function model() {
@@ -65,7 +80,7 @@ function model() {
   };
 }
 test("live weather in Canada asks Open-Meteo only", async () => {
-  assert.equal(canadian.length, 3);
+  assert.equal(canadian.length, 19);
   for (const m of canadian) {
     const hosts = new Set();
     const { today } = await conditions(m).fetchWeather({

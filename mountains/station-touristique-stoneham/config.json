@@ -1,0 +1,272 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "station-touristique-stoneham",
+  "name": "Station touristique Stoneham",
+  "slug": "station-touristique-stoneham",
+  "region": "Ice Coast",
+  "state": "Québec",
+  "country": "CA",
+  "website": "https://ski-stoneham.com/",
+  "center": [
+    47.02965,
+    -71.39311
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -71.40632,
+    47.01889,
+    -71.38333,
+    47.04165
+  ],
+  "elevation": {
+    "summit_m": 593,
+    "base_m": 248
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "lifts": {
+    "199289104": {
+      "name": "La Tempête Express",
+      "archetype": "bubble-4",
+      "seats": 4,
+      "detachable": true,
+      "terminal": "dome",
+      "color": "#617380"
+    },
+    "199289106": {
+      "name": "L’Alizé",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "199289107": {
+      "name": "C-Tapis magique",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "199289108": {
+      "name": "B-Tapis magique",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "199289109": {
+      "name": "L’Aurore Boréale",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "199289110": {
+      "name": "L’Éclipse",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "routes": {
+    "903384247": {
+      "name": "Sentier de Randonnée Alpine",
+      "kind": "tour"
+    },
+    "1468425554": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "1468425555": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "1468425556": {
+      "name": "Backcountry descent · 1468425556",
+      "kind": "tour"
+    },
+    "1468425557": {
+      "name": "Backcountry descent · 1468425557",
+      "kind": "tour"
+    },
+    "1468425558": {
+      "name": "Ski tour",
+      "kind": "tour"
+    }
+  },
+  "backcountry": {
+    "1468425556": {
+      "accessLabel": "Outside ski area · Access unverified"
+    },
+    "1468425557": {
+      "accessLabel": "Outside ski area · Access unverified"
+    }
+  },
+  "lodges": {
+    "611289798": {
+      "name": "Chalet principal",
+      "description": "Near La Tempête Express. Approximate location from the base footprint.",
+      "dining": "Check dining hours at the chalet.",
+      "services": "Stoneham-et-Tewkesbury",
+      "url": "https://ski-stoneham.com/"
+    }
+  },
+  "places": {
+    "La Tempête · Sommet": {
+      "kind": "station",
+      "coordinates": [
+        47.031063,
+        -71.404826
+      ]
+    },
+    "L’Aurore Boréale · Sommet": {
+      "kind": "station",
+      "coordinates": [
+        47.0409,
+        -71.391489
+      ]
+    },
+    "L’Éclipse · Sommet": {
+      "kind": "station",
+      "coordinates": [
+        47.020236,
+        -71.398263
+      ]
+    }
+  },
+  "roads": [
+    "Chemin du Hibou",
+    "Chemin des Skieurs",
+    "Chemin des Alpages",
+    "Chemin des Neiges",
+    "Boucle de la Station"
+  ],
+  "areas": [
+    {
+      "name": "Chalet",
+      "coordinates": [
+        47.027796,
+        -71.383542
+      ]
+    },
+    {
+      "name": "Tempête",
+      "coordinates": [
+        47.031063,
+        -71.404826
+      ]
+    },
+    {
+      "name": "Aurore",
+      "coordinates": [
+        47.0409,
+        -71.391489
+      ]
+    },
+    {
+      "name": "Éclipse",
+      "coordinates": [
+        47.020236,
+        -71.398263
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        0,
+        -10
+      ],
+      "elevation_m": 401.61290322580646,
+      "eye": [
+        3750,
+        1940,
+        240
+      ],
+      "icon": "peak",
+      "width_m": 5286,
+      "narrow": {
+        "target": [
+          20,
+          0
+        ],
+        "elevation_m": 398.38709677419354,
+        "eye": [
+          1500,
+          3020,
+          4770
+        ]
+      }
+    },
+    {
+      "name": "Aurore",
+      "target": [
+        380,
+        -695
+      ],
+      "elevation_m": 424.19354838709677,
+      "eye": [
+        1450,
+        1050,
+        -350
+      ],
+      "icon": "camera",
+      "width_m": 2280
+    },
+    {
+      "name": "Éclipse",
+      "target": [
+        65,
+        645
+      ],
+      "elevation_m": 414.51612903225805,
+      "eye": [
+        1420,
+        940,
+        320
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2166
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        0,
+        -70
+      ],
+      "elevation_m": 420.9677419354839,
+      "eye": [
+        0,
+        4610,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 5763
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        47.0409,
+        -71.391489
+      ],
+      "elevation_m": 593
+    },
+    "base": {
+      "coordinates": [
+        47.027796,
+        -71.383542
+      ],
+      "elevation_m": 249
+    },
+    "nws": null
+  }
+}

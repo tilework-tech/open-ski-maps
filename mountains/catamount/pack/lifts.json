@@ -1,0 +1,13 @@
+{
+"license": "ODbL-1.0",
+"source": "https://download.geofabrik.de/north-america/us/new-york/new-york-261226.osm.pbf + https://download.geofabrik.de/north-america/us/massachusetts/massachusetts-261226.osm.pbf",
+"features": [
+{"id":"20061420","name":"Ridge Quad","path":[[58,-361],[35,-326],[3,-278],[-39,-216],[-79,-155],[-127,-83],[-165,-26],[-204,32],[-246,95],[-255,108],[-295,169],[-359,264],[-424,362],[-455,407],[-489,458],[-516,500]],"archetype":"quad","seats":4,"detachable":false,"rise_m":291,"minutes":7.8,"estimated":true,"terminal":"plain"},
+{"id":"170831074","name":"East carpet","path":[[150,-318],[145,-231]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":12,"minutes":2.1,"estimated":true,"terminal":"plain"},
+{"id":"185230703","name":"West carpet","path":[[90,-345],[69,-314]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":5,"minutes":1,"estimated":false,"terminal":"plain"},
+{"id":"1141571855","name":"Glades Triple","path":[[-14,-415],[-52,-351],[-86,-294],[-122,-233],[-161,-168],[-200,-103],[-241,-33],[-283,36],[-309,80],[-339,131],[-390,217],[-414,258],[-452,321],[-480,369]],"archetype":"triple","seats":3,"detachable":false,"rise_m":279,"minutes":6.9,"estimated":true,"terminal":"plain"},
+{"id":"1141571862","name":"Catamount Quad","path":[[126,-300],[100,-260],[84,-233],[62,-198],[38,-160],[15,-124],[-9,-86],[-32,-49],[-54,-13],[-76,21],[-95,52],[-112,79],[-123,97]],"archetype":"quad","seats":4,"detachable":false,"rise_m":108,"minutes":3.5,"estimated":true,"terminal":"plain"},
+{"id":"170831073","name":"Meadows Triple","path":[[303,-290],[313,-256],[325,-213],[355,-103],[362,-76],[375,-28],[409,96],[450,245],[457,270]],"archetype":"triple","seats":3,"detachable":false,"rise_m":162,"minutes":4.4,"estimated":true,"terminal":"plain"},
+{"id":"895351677","name":"Promenade Triple","path":[[321,-300],[348,-260],[395,-192],[433,-138],[488,-58],[541,18],[583,78],[603,107],[653,180],[672,207],[677,214]],"archetype":"triple","seats":3,"detachable":false,"rise_m":162,"minutes":4.3,"estimated":false,"terminal":"plain"}
+]
+}

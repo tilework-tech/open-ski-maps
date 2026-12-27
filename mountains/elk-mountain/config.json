@@ -1,0 +1,218 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "elk-mountain",
+  "name": "Elk Mountain Ski Resort",
+  "slug": "elk-mountain",
+  "region": "Ice Coast",
+  "state": "Pennsylvania",
+  "country": "US",
+  "website": "https://www.elkskier.com/",
+  "center": [
+    41.71967,
+    -75.55791
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -75.56644,
+    41.71114,
+    -75.55109,
+    41.72545
+  ],
+  "elevation": {
+    "summit_m": 814,
+    "base_m": 533
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "lifts": {
+    "96605542": {
+      "name": "Lift C East Chair",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "96605544": {
+      "name": "Lift D Middle Chair",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "96605546": {
+      "name": "Lift A Beginner's Chair",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "96605548": {
+      "name": "Lift F North Chair",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "96605549": {
+      "name": "Lift E North Chair",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "96605551": {
+      "name": "Lift B East Chair",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "208860939": {
+      "name": "Lift G Cable Tow",
+      "archetype": "surface",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain",
+      "surface": "rope"
+    },
+    "1451007278": null
+  },
+  "routes": {
+    "10719376": {
+      "name": "D&H Rail-Trail",
+      "kind": "tour"
+    }
+  },
+  "backcountry": {
+    "10719376": {
+      "accessLabel": "Shared rail trail · Nordic skiing and snowmobiles"
+    }
+  },
+  "lodges": {
+    "Elk Base Lodge": {
+      "name": "Elk Base Lodge",
+      "description": "At the East chairs. The lodge footprint is approximate, near the mapped resort entrance.",
+      "dining": "Check posted hours and services.",
+      "services": "Union Dale, PA",
+      "url": "https://www.elkskier.com/"
+    }
+  },
+  "roads": [
+    "Ralph Lomma Way",
+    "Elk Mountain Road"
+  ],
+  "areas": [
+    {
+      "name": "Base Lodge",
+      "coordinates": [
+        41.723271,
+        -75.55344
+      ]
+    },
+    {
+      "name": "North Knob",
+      "coordinates": [
+        41.715357,
+        -75.560458
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Elk Mountain",
+      "target": [
+        30,
+        -10
+      ],
+      "elevation_m": 637.0967741935484,
+      "eye": [
+        1008,
+        1479,
+        -2102
+      ],
+      "width_m": 3451,
+      "narrow": {
+        "target": [
+          -88,
+          -25
+        ],
+        "elevation_m": 766.1290322580645,
+        "eye": [
+          1286,
+          1937,
+          -2635
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "East chairs",
+      "target": [
+        180,
+        -68
+      ],
+      "elevation_m": 650,
+      "eye": [
+        780,
+        550,
+        -650
+      ],
+      "width_m": 1443,
+      "icon": "camera"
+    },
+    {
+      "name": "North Knob",
+      "target": [
+        -110,
+        220
+      ],
+      "elevation_m": 727.4193548387096,
+      "eye": [
+        -600,
+        640,
+        -550
+      ],
+      "width_m": 1294,
+      "icon": "camera"
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        25,
+        0
+      ],
+      "elevation_m": 682.258064516129,
+      "eye": [
+        0,
+        2180,
+        -1
+      ],
+      "width_m": 2725,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        41.715357,
+        -75.560458
+      ],
+      "elevation_m": 821
+    },
+    "base": {
+      "coordinates": [
+        41.723271,
+        -75.55344
+      ],
+      "elevation_m": 550
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/BGM/81,41/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KAVP/observations?limit=240",
+      "label": "NWS Binghamton and KAVP"
+    }
+  }
+}

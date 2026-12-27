@@ -1,0 +1,18 @@
+{
+"license": "ODbL-1.0",
+"source": "https://overpass-api.de/api/interpreter + Base Lodge Microsoft US Building Footprints · ODbL · https://minedbuildings.z5.web.core.windows.net/legacy/usbuildings-v2/Maine.geojson.zip",
+"lodges": [
+{"id":"lodge:base-lodge","name":"Base Lodge","point":[465,-338],"url":"https://camdensnowbowl.com/","description":"The A-frame between the Triple and Double near Hosmer Pond.","dining":"Check current offerings at the lodge.","services":"Main base"}
+],
+"places": [
+{"id":"peak:358223280","name":"Ragged Mountain","kind":"peak","point":[-820,117]}
+],
+"buildings": [
+{"path":[[-834,290],[-832,290],[-832,292],[-833,293],[-834,290]]},
+{"path":[[-844,294],[-840,292],[-838,298],[-842,299],[-844,294]]},
+{"path":[[-846,281],[-842,283],[-847,292],[-850,289],[-846,281]]},
+{"path":[[-875,313],[-873,317],[-875,318],[-877,314],[-875,313]]},
+{"path":[[-866,309],[-853,310],[-854,317],[-867,316],[-866,309]]},
+{"name":"Base Lodge","path":[[454,-340],[461,-327],[476,-335],[469,-349],[454,-340]]}
+]
+}

@@ -1,0 +1,19 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"lodges": [
+{"id":"lodge-way-818185652","name":"Main Lodge","point":[229,221],"description":"At the base of Royal Mountain, near the Bunny Runner carpet.","dining":"Concessions and the Velcro Lounge. Check the ski area’s posted hours.","services":"3072 State Highway 10, Caroga Lake, NY","url":"https://www.royalmountain.com/"}
+],
+"places": [
+{"id":"station-256603580","name":"Hadley landing","kind":"station","point":[-207,160]}
+],
+"buildings": [
+{"path":[[245,241],[247,232],[255,233],[254,243],[245,241]]},
+{"name":"Main Lodge","path":[[240,243],[224,241],[226,221],[220,221],[221,206],[228,207],[227,213],[242,214],[240,243]]},
+{"path":[[289,115],[303,115],[303,124],[289,124],[289,115]]},
+{"path":[[251,101],[261,99],[264,111],[254,113],[251,101]]},
+{"path":[[269,129],[259,125],[264,114],[274,118],[269,129]]},
+{"path":[[-219,186],[-229,188],[-227,199],[-217,197],[-219,186]]},
+{"path":[[281,60],[290,63],[284,83],[275,80],[281,60]]}
+]
+}

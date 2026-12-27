@@ -1,0 +1,15 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"208140474","name":"L'Étoile","path":[[-658,-271],[-652,-259],[-638,-227],[-618,-183],[-597,-138],[-583,-106],[-576,-92],[-542,-15],[-514,46],[-480,119],[-441,207],[-407,282],[-377,347],[-368,368]],"archetype":"quad","seats":4,"detachable":false,"rise_m":183,"minutes":5.3,"estimated":true,"terminal":"plain"},
+{"id":"208140476","name":"Sommet Express","path":[[-513,-410],[-504,-389],[-486,-348],[-457,-279],[-421,-196],[-385,-111],[-341,-9],[-292,105],[-248,209],[-217,280],[-171,389],[-159,417]],"archetype":"six","seats":6,"detachable":true,"rise_m":205,"minutes":3,"estimated":false,"terminal":"dome"},
+{"id":"208140477","name":"Le Piedmont","path":[[865,-364],[841,-336],[801,-288],[750,-228],[700,-168],[648,-106],[590,-38],[530,34],[470,105],[423,162],[405,183],[392,199]],"archetype":"quad","seats":4,"detachable":false,"rise_m":180,"minutes":5.5,"estimated":true,"terminal":"plain"},
+{"id":"208140478","name":"Avila Express","path":[[680,-410],[663,-378],[630,-317],[586,-234],[558,-183],[519,-110],[473,-25],[415,83],[389,131],[381,146],[368,170]],"archetype":"quad","seats":4,"detachable":true,"rise_m":183,"minutes":3,"estimated":false,"terminal":"dome"},
+{"id":"208140481","name":"La Flèche d’Argent","path":[[-35,-568],[-31,-554],[-8,-475],[16,-392],[34,-330],[52,-266],[73,-195],[101,-98],[120,-31],[146,59],[176,162],[189,207],[193,224]],"archetype":"quad","seats":4,"detachable":true,"rise_m":192,"minutes":2.7,"estimated":false,"terminal":"dome"},
+{"id":"258795596","name":"Petit Viking","path":[[-845,-219],[-818,-178]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":7,"minutes":1.2,"estimated":true,"terminal":"plain"},
+{"id":"258795597","name":"Babalou","path":[[605,-439],[599,-433],[584,-419],[545,-381],[514,-351],[492,-330],[486,-325]],"archetype":"double","seats":2,"detachable":false,"rise_m":24,"minutes":1.2,"estimated":true,"terminal":"plain"},
+{"id":"887681739","name":"Côte 71","path":[[-951,-230],[-936,-208],[-891,-149],[-831,-67],[-789,-11],[-725,76],[-680,137],[-630,204],[-581,271],[-557,303],[-531,338]],"archetype":"quad","seats":4,"detachable":true,"rise_m":180,"minutes":2.8,"estimated":false,"terminal":"dome"},
+{"id":"1437072785","name":"Tapis Magique 1","path":[[934,-310],[901,-250]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":12,"minutes":1.7,"estimated":true,"terminal":"plain"}
+]
+}

@@ -1,0 +1,28 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"lodges": [
+{"id":"lodge-way-240228174","name":"Base Mountain Lodge","point":[230,-509],"description":"Off Barrett Chute Road, below Lakeview Quad.","dining":"For prepaid tickets, bring your QR code to the kiosks left of the main entrance.","services":"Calabogie, Ontario","url":"https://www.calabogie.com/"},
+{"id":"lodge-way-261793470","name":"Top Hut","point":[24,680],"description":"Near the Lakeview Quad unloading area.","dining":"Check with the resort for access and hours.","services":"Dicksons Mountain","url":"https://www.calabogie.com/"}
+],
+"places": [
+{"id":"peak-7683189353","name":"Dicksons Mountain","kind":"peak","point":[-102,779]}
+],
+"buildings": [
+{"name":"Calabogie Peaks Hotel","path":[[490,-454],[477,-474],[466,-482],[449,-491],[457,-507],[478,-497],[483,-493],[488,-489],[505,-464],[490,-454]]},
+{"path":[[367,-506],[327,-520],[331,-534],[371,-520],[367,-506]]},
+{"name":"Base Mountain Lodge","path":[[228,-520],[228,-511],[253,-509],[252,-495],[209,-499],[211,-521],[228,-520]]},
+{"name":"Top Hut","path":[[16,677],[30,675],[31,683],[18,685],[16,677]]},
+{"path":[[-152,-493],[-147,-481],[-123,-491],[-128,-503],[-152,-493]]},
+{"path":[[-116,-485],[-113,-472],[-99,-476],[-102,-488],[-116,-485]]},
+{"path":[[-115,-522],[-106,-497],[-80,-506],[-86,-523],[-99,-519],[-101,-527],[-115,-522]]},
+{"path":[[276,-492],[286,-494],[287,-490],[314,-495],[318,-478],[281,-470],[276,-492]]},
+{"path":[[253,-436],[253,-430],[257,-430],[258,-436],[253,-436]]},
+{"path":[[39,611],[39,617],[42,617],[43,611],[39,611]]},
+{"path":[[-67,590],[-63,590],[-62,586],[-65,585],[-67,590]]},
+{"path":[[374,-514],[426,-498],[423,-486],[370,-503],[374,-514]]},
+{"name":"Monkman’s Hut","path":[[215,-9],[210,-8],[209,-14],[213,-15],[215,-9]]},
+{"path":[[-205,-561],[-208,-570],[-193,-575],[-190,-565],[-205,-561]]},
+{"path":[[170,-527],[171,-536],[192,-534],[192,-525],[170,-527]]}
+]
+}

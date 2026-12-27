@@ -1,0 +1,258 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "black-mountain-of-maine",
+  "slug": "black-mountain-of-maine",
+  "name": "Black Mountain of Maine",
+  "region": "Ice Coast",
+  "state": "Maine",
+  "country": "US",
+  "website": "https://www.skiblackmountain.org/",
+  "center": [
+    44.57973,
+    -70.6215
+  ],
+  "bounds": [
+    -70.69704676974604,
+    44.52573626327346,
+    -70.54595323025396,
+    44.63372373672654
+  ],
+  "timezone": "America/New_York",
+  "projection": {
+    "origin": [
+      44.57973,
+      -70.6215
+    ],
+    "metersPerDegree": [
+      111124,
+      79421
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 670,
+    "base_m": 291
+  },
+  "stats": {
+    "lifts": 3,
+    "trails": 34,
+    "vertical_m": 379,
+    "trailLength_km": 15.9,
+    "easy": 4,
+    "intermediate": 7,
+    "advanced": 10,
+    "expert": 4,
+    "glades": 9,
+    "lit": 0,
+    "longestRun_m": 2085
+  },
+  "nightSkiing": {
+    "available": null,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Base lodge",
+      "point": [
+        641,
+        295
+      ]
+    },
+    {
+      "name": "Summit",
+      "point": [
+        -642,
+        49
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Rumford",
+      "target": [
+        -30,
+        7
+      ],
+      "elevation_m": 396.45161290322585,
+      "eye": [
+        3090,
+        1610,
+        730
+      ],
+      "width_m": 4450,
+      "narrow": {
+        "target": [
+          -20,
+          0
+        ],
+        "elevation_m": 444.8387096774194,
+        "eye": [
+          3860,
+          1830,
+          580
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Alpine face",
+      "target": [
+        -28,
+        218
+      ],
+      "elevation_m": 442.258064516129,
+      "eye": [
+        1740,
+        770,
+        660
+      ],
+      "width_m": 2517,
+      "icon": "camera"
+    },
+    {
+      "name": "Northern glades",
+      "target": [
+        -238,
+        -335
+      ],
+      "elevation_m": 475.80645161290323,
+      "eye": [
+        1390,
+        883,
+        -988
+      ],
+      "width_m": 2400,
+      "icon": "camera"
+    },
+    {
+      "name": "Whitecap tours",
+      "target": [
+        -2590,
+        770
+      ],
+      "elevation_m": 498.38709677419354,
+      "eye": [
+        2700,
+        2210,
+        3450
+      ],
+      "width_m": 6133,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        -30,
+        0
+      ],
+      "elevation_m": 482.258064516129,
+      "eye": [
+        0,
+        2820,
+        1
+      ],
+      "width_m": 3525,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        44.579289,
+        -70.629584
+      ],
+      "elevation_m": 616
+    },
+    "base": {
+      "coordinates": [
+        44.577075,
+        -70.613429
+      ],
+      "elevation_m": 289
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/GYX/52,98/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KAUG/observations?limit=240",
+      "label": "NWS Gray and KAUG"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Forest gaps filled from ESA WorldCover 2021 v200",
+      "url": "https://esa-worldcover.org/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo · NWS Gray and KAUG",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T10:30:00.000Z",
+    "by": "convert/convert.mjs",
+    "osm": "2026-12-26T21:21:21Z",
+    "elevation": [
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/ME_WesternMtns_B24/TIFF/USGS_1M_19_x37y494_ME_WesternMtns_B24.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/ME_WesternMtns_B24/TIFF/USGS_1M_19_x36y495_ME_WesternMtns_B24.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/ME_WesternMtns_B24/TIFF/USGS_1M_19_x36y494_ME_WesternMtns_B24.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/ME_WesternMtns_B24/TIFF/USGS_1M_19_x37y495_ME_WesternMtns_B24.tif"
+    ],
+    "warnings": [
+      "Status and waits are illustrative. Terrain flags and winter route access are unverified."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

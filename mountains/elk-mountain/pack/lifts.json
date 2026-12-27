@@ -1,0 +1,13 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"96605542","name":"Lift C East Chair","path":[[397,-336],[335,-253],[304,-211],[266,-160],[229,-110],[187,-54],[141,7],[96,69],[51,129],[8,186],[-41,253],[-68,289],[-132,375],[-150,399],[-163,416],[-174,432]],"archetype":"double","seats":2,"detachable":false,"rise_m":264,"minutes":7.2,"estimated":true,"terminal":"plain"},
+{"id":"96605544","name":"Lift D Middle Chair","path":[[306,-431],[284,-403],[256,-367],[222,-322],[187,-276],[136,-210],[103,-168],[35,-80],[15,-54],[-8,-24]],"archetype":"double","seats":2,"detachable":false,"rise_m":99,"minutes":3.8,"estimated":true,"terminal":"plain"},
+{"id":"96605546","name":"Lift A Beginner's Chair","path":[[424,-337],[399,-305],[375,-273],[345,-232],[324,-204],[318,-195]],"archetype":"double","seats":2,"detachable":false,"rise_m":24,"minutes":1.3,"estimated":true,"terminal":"plain"},
+{"id":"96605548","name":"Lift F North Chair","path":[[38,-550],[23,-508],[-2,-435],[-31,-354],[-59,-276],[-90,-187],[-119,-105],[-152,-13],[-183,73],[-213,160],[-243,244],[-279,345],[-280,349],[-282,353],[-295,392]],"archetype":"quad","seats":4,"detachable":false,"rise_m":273,"minutes":7.5,"estimated":true,"terminal":"plain"},
+{"id":"96605549","name":"Lift E North Chair","path":[[49,-548],[33,-503],[8,-432],[-21,-351],[-48,-273],[-79,-183],[-108,-101],[-117,-74],[-140,-9],[-171,78],[-201,163],[-230,248],[-266,349],[-267,354],[-269,359],[-274,374],[-286,407]],"archetype":"double","seats":2,"detachable":false,"rise_m":274,"minutes":7.6,"estimated":true,"terminal":"plain"},
+{"id":"96605551","name":"Lift B East Chair","path":[[403,-331],[395,-319],[381,-300],[341,-246],[301,-193],[215,-77],[178,-27],[141,22],[106,69],[73,114],[64,125],[35,164],[1,210],[-30,253],[-57,289],[-119,372],[-137,396],[-151,416],[-168,438]],"archetype":"double","seats":2,"detachable":false,"rise_m":264,"minutes":7.2,"estimated":true,"terminal":"plain"},
+{"id":"208860939","name":"Lift G Cable Tow","path":[[376,422],[211,445]],"archetype":"surface","seats":1,"detachable":false,"rise_m":35,"minutes":1.2,"estimated":true,"terminal":"plain","surface":"rope"}
+]
+}

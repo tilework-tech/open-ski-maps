@@ -1,0 +1,19 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"lodges": [
+{"id":"lodge-way-378209546","name":"Chalet principal","point":[-795,-274],"description":"At the west end of the mapped quad, by the information office.","dining":"The base area offers rentals, ski school and dining at Pub Le Sommet.","services":"1000 chemin des Loisirs, La Malbaie","url":"https://montgrandfonds.com/fr/"}
+],
+"places": [
+{"id":"peak-6193702812","name":"Mont Grand-Fonds","kind":"peak","point":[469,-307]}
+],
+"buildings": [
+{"path":[[-814,-148],[-809,-127],[-796,-130],[-801,-151],[-814,-148]]},
+{"path":[[-835,-300],[-835,-287],[-825,-286],[-824,-300],[-835,-300]]},
+{"path":[[-771,-309],[-765,-298],[-754,-304],[-760,-315],[-771,-309]]},
+{"name":"Chalet principal","path":[[-784,-301],[-820,-259],[-806,-248],[-771,-290],[-784,-301]]},
+{"path":[[-816,-242],[-818,-231],[-801,-228],[-800,-240],[-816,-242]]},
+{"path":[[-932,1307],[-928,1309],[-930,1312],[-934,1309],[-932,1307]]},
+{"path":[[-936,1293],[-932,1296],[-935,1300],[-936,1299],[-937,1300],[-939,1299],[-938,1298],[-939,1297],[-936,1293]]}
+]
+}

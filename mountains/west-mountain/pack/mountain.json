@@ -1,0 +1,253 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "west-mountain",
+  "slug": "west-mountain",
+  "name": "West Mountain",
+  "region": "Ice Coast",
+  "state": "New York",
+  "country": "US",
+  "website": "https://westmountain.com/",
+  "center": [
+    43.28882,
+    -73.7349
+  ],
+  "bounds": [
+    -73.80894573558267,
+    43.234819459994604,
+    -73.66085426441732,
+    43.3428205400054
+  ],
+  "timezone": "America/New_York",
+  "projection": {
+    "origin": [
+      43.28882,
+      -73.7349
+    ],
+    "metersPerDegree": [
+      111110,
+      81031
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 440,
+    "base_m": 131
+  },
+  "stats": {
+    "lifts": 6,
+    "trails": 25,
+    "vertical_m": 309,
+    "trailLength_km": 10,
+    "easy": 8,
+    "intermediate": 13,
+    "advanced": 2,
+    "expert": 1,
+    "glades": 0,
+    "lit": 0,
+    "longestRun_m": 1140
+  },
+  "nightSkiing": {
+    "available": null,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Main Lodge",
+      "point": [
+        781,
+        377
+      ]
+    },
+    {
+      "name": "Northwest Lodge",
+      "point": [
+        340,
+        -468
+      ]
+    },
+    {
+      "name": "West Express",
+      "point": [
+        -388,
+        457
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "West",
+      "target": [
+        30,
+        32
+      ],
+      "elevation_m": 259.6774193548387,
+      "eye": [
+        2200,
+        1040,
+        -1210
+      ],
+      "icon": "peak",
+      "width_m": 3397,
+      "narrow": {
+        "target": [
+          110,
+          55
+        ],
+        "elevation_m": 288.7096774193549,
+        "eye": [
+          2770,
+          1460,
+          -1060
+        ]
+      }
+    },
+    {
+      "name": "Northwest",
+      "target": [
+        -225,
+        -125
+      ],
+      "elevation_m": 314.51612903225805,
+      "eye": [
+        655,
+        730,
+        -1450
+      ],
+      "icon": "camera",
+      "width_m": 2188
+    },
+    {
+      "name": "Face",
+      "target": [
+        285,
+        338
+      ],
+      "elevation_m": 237.0967741935484,
+      "eye": [
+        1110,
+        530,
+        -170
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 1552
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        0,
+        0
+      ],
+      "elevation_m": 288.7096774193549,
+      "eye": [
+        0,
+        2590,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 3238
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        43.284707,
+        -73.739688
+      ],
+      "elevation_m": 440
+    },
+    "base": {
+      "coordinates": [
+        43.285427,
+        -73.725262
+      ],
+      "elevation_m": 131
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/ALY/68,92/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KGFL/observations?limit=240",
+      "label": "NWS Albany and KGFL"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Forest gaps filled from ESA WorldCover 2021 v200",
+      "url": "https://esa-worldcover.org/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo · NWS Albany and KGFL",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T10:15:00.000Z",
+    "by": "convert/convert.mjs",
+    "osm": "2026-12-26T21:00:00Z",
+    "elevation": [
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_Hudson_D22/TIFF/USGS_1M_18_x60y479_NY_Hudson_D22.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_Hudson_D22/TIFF/USGS_1M_18_x60y480_NY_Hudson_D22.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_Hudson_D22/TIFF/USGS_1M_18_x59y479_NY_Hudson_D22.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_Hudson_D22/TIFF/USGS_1M_18_x59y480_NY_Hudson_D22.tif"
+    ],
+    "warnings": [
+      "Status and waits are illustrative. Terrain flags and winter route access are unverified."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

@@ -1,0 +1,270 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "titus-mountain",
+  "slug": "titus-mountain",
+  "name": "Titus Mountain",
+  "region": "Ice Coast",
+  "state": "New York",
+  "country": "US",
+  "website": "https://www.titusmountain.com/",
+  "center": [
+    44.75498,
+    -74.23936
+  ],
+  "bounds": [
+    -74.3152603681168,
+    44.700979459994606,
+    -74.16345963188321,
+    44.8089805400054
+  ],
+  "timezone": "America/New_York",
+  "projection": {
+    "origin": [
+      44.75498,
+      -74.23936
+    ],
+    "metersPerDegree": [
+      111110,
+      79051
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 610,
+    "base_m": 320
+  },
+  "stats": {
+    "lifts": 8,
+    "trails": 37,
+    "vertical_m": 290,
+    "trailLength_km": 21.9,
+    "easy": 16,
+    "intermediate": 22,
+    "advanced": 9,
+    "expert": 3,
+    "glades": 11,
+    "lit": 15,
+    "longestRun_m": 1553,
+    "areas": 13
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Lower Lodge",
+      "point": [
+        319,
+        -929
+      ]
+    },
+    {
+      "name": "Upper Lodge",
+      "point": [
+        307,
+        416
+      ]
+    },
+    {
+      "name": "Middle Mountain",
+      "point": [
+        -282,
+        -125
+      ]
+    },
+    {
+      "name": "Lower Mountain",
+      "point": [
+        -557,
+        -797
+      ]
+    },
+    {
+      "name": "Upper Mountain",
+      "point": [
+        308,
+        1515
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Titus",
+      "target": [
+        100,
+        -20
+      ],
+      "elevation_m": 417.741935483871,
+      "eye": [
+        2540,
+        1900,
+        -2840
+      ],
+      "icon": "peak",
+      "width_m": 5322,
+      "narrow": {
+        "target": [
+          -50,
+          -120
+        ],
+        "elevation_m": 417.741935483871,
+        "eye": [
+          910,
+          2500,
+          -3670
+        ]
+      }
+    },
+    {
+      "name": "Lower",
+      "target": [
+        -110,
+        -1040
+      ],
+      "elevation_m": 382.258064516129,
+      "eye": [
+        1050,
+        830,
+        -940
+      ],
+      "icon": "camera",
+      "width_m": 2044
+    },
+    {
+      "name": "Upper",
+      "target": [
+        200,
+        850
+      ],
+      "elevation_m": 491.93548387096774,
+      "eye": [
+        670,
+        1020,
+        -1290
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2220
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        0,
+        0
+      ],
+      "elevation_m": 424.19354838709677,
+      "eye": [
+        0,
+        3940,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 4925
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        44.741345,
+        -74.235464
+      ],
+      "elevation_m": 610
+    },
+    "base": {
+      "coordinates": [
+        44.763341,
+        -74.235325
+      ],
+      "elevation_m": 328
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/BTV/53,63/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KSLK/observations?limit=240",
+      "label": "NWS Burlington and KSLK"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Forest gaps filled from ESA WorldCover 2021 v200",
+      "url": "https://esa-worldcover.org/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo · NWS Burlington and KSLK",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T10:15:00.000Z",
+    "by": "convert/convert.mjs",
+    "osm": "2026-12-26T21:00:00Z",
+    "elevation": [
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_FEMA_R2_B2_2016/TIFF/USGS_one_meter_x55y496_NY_FEMA_R2_B2_2016.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_FEMA_R2_B2_2016/TIFF/USGS_one_meter_x55y495_NY_FEMA_R2_B2_2016.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_FEMA_R2_B2_2016/TIFF/USGS_one_meter_x55y497_NY_FEMA_R2_B2_2016.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_FEMA_R2_B2_2016/TIFF/USGS_one_meter_x56y497_NY_FEMA_R2_B2_2016.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_FEMA_R2_B2_2016/TIFF/USGS_one_meter_x56y495_NY_FEMA_R2_B2_2016.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_FEMA_R2_B2_2016/TIFF/USGS_one_meter_x56y496_NY_FEMA_R2_B2_2016.tif"
+    ],
+    "warnings": [
+      "Status and waits are illustrative. Terrain flags and winter route access are unverified."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

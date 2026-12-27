@@ -1,0 +1,17 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors · FEMA USA Structures · ORNL",
+"lodges": [
+{"id":"lodge-fema-84784141","name":"Tenney Base Lodge","point":[422,-248],"description":"Beside the Hornet Double. The lodge location is approximate and follows the FEMA building footprint.","dining":"Check current services and hours locally.","services":"Tenney Mountain base area","url":"https://www.skitenney.com/"}
+],
+"places": [
+{"id":"peak-357728169","name":"Tenney Mountain","kind":"peak","point":[-1660,708]},
+{"id":"station-568785740","name":"Hornet summit","kind":"station","point":[-1020,673]}
+],
+"buildings": [
+{"path":[[-1009,674],[-1008,676],[-1010,677],[-1011,675],[-1009,674]]},
+{"path":[[473,-316],[472,-317],[471,-318],[470,-319],[470,-321],[470,-323],[471,-324],[473,-325],[474,-325],[476,-325],[478,-325],[479,-324],[480,-322],[480,-321],[480,-319],[479,-317],[478,-316],[476,-316],[475,-315],[473,-316]]},
+{"path":[[-50,-104],[-51,-99],[-57,-100],[-56,-105],[-50,-104]]},
+{"name":"Tenney Base Lodge","path":[[415,-234],[408,-234],[410,-267],[430,-265],[430,-258],[439,-257],[437,-238],[430,-238],[429,-228],[415,-229],[415,-234]]}
+]
+}

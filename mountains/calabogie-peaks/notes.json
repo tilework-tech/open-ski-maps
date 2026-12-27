@@ -1,0 +1,32 @@
+[
+  {
+    "id": "calabogie-peaks-1",
+    "targetType": "lodge",
+    "targetId": "240228174",
+    "title": "Collecting tickets",
+    "body": "Bring your prepaid ticket QR code to the kiosks left of the main lodge entrance. The resort also sells separate beginner carpet access.",
+    "category": "tip",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T11:13:00Z"
+  },
+  {
+    "id": "calabogie-peaks-2",
+    "targetType": "lodge",
+    "targetId": "240228174",
+    "title": "Glades and tracks",
+    "body": "The resort lists Lake Glades and China Glades. Their outlines are missing from this extract. Follow posted openings. Nearby forest tracks do not establish uphill access.",
+    "category": "access",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T11:13:00Z"
+  },
+  {
+    "id": "calabogie-peaks-3",
+    "targetType": "lodge",
+    "targetId": "240228174",
+    "title": "Reading the terrain",
+    "body": "OpenStreetMap may omit streams. Tracks may cross private land. Lidar slope and cliff estimates are unverified in the field.",
+    "category": "hazard",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T11:13:00Z"
+  }
+]

@@ -1,0 +1,237 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "bousquet-mountain",
+  "name": "Bousquet Mountain",
+  "slug": "bousquet-mountain",
+  "region": "Ice Coast",
+  "state": "Massachusetts",
+  "country": "US",
+  "website": "https://bousquetmountain.com/",
+  "center": [
+    42.415,
+    -73.27964
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -73.28485,
+    42.41123,
+    -73.27609,
+    42.4194
+  ],
+  "elevation": {
+    "summit_m": 549,
+    "base_m": 344
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "lifts": {
+    "143871152": {
+      "name": "Blue Chair (Double)",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "255826987": {
+      "name": "Learning Area Carpet",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "255826989": null,
+    "1237404073": {
+      "name": "Yellow Chair (Triple)",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "trails": {
+    "1237407891": {
+      "glade": true
+    }
+  },
+  "corridors": {
+    "10329174": "Burbank Trail"
+  },
+  "routes": {
+    "362496450": {
+      "name": "Burbank Trail",
+      "kind": "hike"
+    },
+    "362498287": {
+      "name": "Burbank Trail",
+      "kind": "hike"
+    },
+    "362498292": {
+      "name": "Burbank Trail",
+      "kind": "hike"
+    },
+    "643540360": {
+      "name": "Yokun Ridge Trail",
+      "kind": "hike"
+    },
+    "844809538": {
+      "name": "Yokun Ridge Trail",
+      "kind": "hike"
+    },
+    "1067635968": {
+      "name": "Mahanna Cobble Trail",
+      "kind": "hike"
+    }
+  },
+  "lodges": {
+    "1237409026": {
+      "name": "Base Lodge",
+      "description": "At the foot of the Blue and Yellow chairs.",
+      "dining": "Check posted hours and services at the lodge.",
+      "services": "Pittsfield, MA",
+      "url": "https://bousquetmountain.com/"
+    }
+  },
+  "places": {
+    "Yellow Chair landing": {
+      "kind": "station",
+      "coordinates": [
+        42.413046,
+        -73.28422
+      ]
+    }
+  },
+  "roads": [
+    "Lebanon Mountain Road",
+    "Pittsfield Road",
+    "Veterans Memorial Highway",
+    "Bank Row",
+    "Tyler Street",
+    "West Housatonic Street",
+    "Dalton Avenue",
+    "North Street",
+    "Central Berkshire Boulevard",
+    "South Street",
+    "Merrill Road",
+    "Danforth Avenue",
+    "Center Street",
+    "East Street",
+    "Park Place",
+    "First Street",
+    "West Street",
+    "State Road"
+  ],
+  "areas": [
+    {
+      "name": "Base lodge",
+      "coordinates": [
+        42.419141,
+        -73.277113
+      ]
+    },
+    {
+      "name": "Summit",
+      "coordinates": [
+        42.413046,
+        -73.28422
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Bousquet",
+      "target": [
+        -10,
+        -20
+      ],
+      "elevation_m": 389.35483870967744,
+      "eye": [
+        610,
+        884,
+        -1850
+      ],
+      "width_m": 2674,
+      "narrow": {
+        "target": [
+          0,
+          -5
+        ],
+        "elevation_m": 415.80645161290323,
+        "eye": [
+          500,
+          910,
+          -2110
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Yellow Chair",
+      "target": [
+        -134,
+        22
+      ],
+      "elevation_m": 457.0967741935484,
+      "eye": [
+        498,
+        510,
+        -910
+      ],
+      "width_m": 1445,
+      "icon": "camera"
+    },
+    {
+      "name": "Learning area",
+      "target": [
+        193,
+        -311
+      ],
+      "elevation_m": 347.4193548387097,
+      "eye": [
+        190,
+        275,
+        -410
+      ],
+      "width_m": 661,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        0,
+        0
+      ],
+      "elevation_m": 435.1612903225806,
+      "eye": [
+        0,
+        1690,
+        1
+      ],
+      "width_m": 2113,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        42.413046,
+        -73.28422
+      ],
+      "elevation_m": 549
+    },
+    "base": {
+      "coordinates": [
+        42.419141,
+        -73.277113
+      ],
+      "elevation_m": 344
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/ALY/89,55/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KPSF/observations?limit=240",
+      "label": "NWS Albany and KPSF"
+    }
+  }
+}

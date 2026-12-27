@@ -1,0 +1,24 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"643540361","name":"Drifter","difficulty":"easy","path":[[-62,137],[-26,158],[31,212],[73,218],[138,198],[198,189],[221,158],[232,103],[229,35],[251,-61],[247,-154],[233,-222],[212,-281]],"lit":true,"glade":false,"length_m":785,"drop_m":102,"maxSlope_deg":22},
+{"id":"643540362","name":"Jewett","difficulty":"advanced","path":[[-339,189],[-262,180],[-182,166],[-128,150],[-72,139]],"lit":true,"glade":false,"length_m":284,"drop_m":80,"maxSlope_deg":30},
+{"id":"643540363","name":"Louise's Folly","difficulty":"advanced","path":[[-388,264],[-375,303],[-346,323],[-304,333],[-267,318],[-236,294],[-213,268],[-200,269],[-162,297],[-115,333],[-68,344],[-6,363],[27,347],[79,290],[110,281],[157,251],[185,215]],"lit":false,"glade":false,"length_m":734,"drop_m":133,"maxSlope_deg":33},
+{"id":"643540364","name":"Russell Slope","difficulty":"intermediate","path":[[79,-98],[127,-151],[189,-248],[206,-277]],"lit":true,"glade":false,"length_m":225,"drop_m":46,"maxSlope_deg":18},
+{"id":"643540365","name":"Roberto's Chute","difficulty":"advanced","path":[[-346,154],[-293,148],[-253,121]],"lit":true,"glade":false,"length_m":109,"drop_m":38,"maxSlope_deg":34},
+{"id":"643540366","name":"Easy Rider","difficulty":"intermediate","path":[[-371,187],[-373,144],[-356,107],[-332,96],[-283,104],[-263,108]],"lit":true,"glade":false,"length_m":185,"drop_m":42,"maxSlope_deg":19},
+{"id":"643540367","name":"Yokun Slope","difficulty":"intermediate","path":[[-235,113],[-190,115],[-135,110],[-78,130]],"lit":true,"glade":false,"length_m":165,"drop_m":34,"maxSlope_deg":20},
+{"id":"643540368","name":"Grand Slalom","difficulty":"advanced","path":[[-246,103],[-207,-4],[-145,-136],[-120,-197],[-96,-283],[-57,-355]],"lit":true,"glade":false,"length_m":515,"drop_m":130,"maxSlope_deg":26},
+{"id":"643540369","name":"North Slope","difficulty":"easy","path":[[-53,-183],[-49,-253],[-36,-322],[-18,-354]],"lit":false,"glade":false,"length_m":180,"drop_m":29,"maxSlope_deg":12},
+{"id":"643540370","name":"Harris Slope","difficulty":"easy","path":[[27,-251],[28,-291],[30,-323],[47,-361]],"lit":true,"glade":false,"length_m":116,"drop_m":23,"maxSlope_deg":17},
+{"id":"643540371","name":"Nikki's Run","difficulty":"advanced","path":[[-209,99],[-173,44],[-153,-8],[-126,-62]],"lit":false,"glade":false,"length_m":192,"drop_m":60,"maxSlope_deg":28},
+{"id":"643540372","name":"Upper Beeline","difficulty":"advanced","path":[[-92,61],[-12,-63],[13,-102]],"lit":true,"glade":false,"length_m":200,"drop_m":47,"maxSlope_deg":27},
+{"id":"643540373","name":"Lower Beeline","difficulty":"intermediate","path":[[25,-124],[64,-191],[109,-265],[166,-363]],"lit":true,"glade":false,"length_m":283,"drop_m":58,"maxSlope_deg":15},
+{"id":"643540374","name":"Main Street","difficulty":"intermediate","path":[[-133,90],[-90,-39],[-27,-137],[29,-230],[140,-372]],"lit":true,"glade":false,"length_m":554,"drop_m":116,"maxSlope_deg":18},
+{"id":"643540375","name":"East Slope","difficulty":"intermediate","path":[[120,-69],[166,-64],[209,-96],[238,-130]],"lit":false,"glade":false,"length_m":148,"drop_m":28,"maxSlope_deg":18},
+{"id":"643540376","name":"Parker Trail","difficulty":"advanced","path":[[-52,73],[-34,63],[2,66],[38,53],[74,-4],[98,-69]],"lit":true,"glade":false,"length_m":240,"drop_m":61,"maxSlope_deg":26},
+{"id":"1237407891","name":"Icicles","difficulty":"advanced","path":[[-297,86],[-240,13]],"lit":false,"glade":true,"length_m":104,"drop_m":48,"maxSlope_deg":37},
+{"id":"1237407892","name":"Dino's Chute","difficulty":"advanced","path":[[-34,49],[-9,29],[37,-64]],"lit":false,"glade":false,"length_m":144,"drop_m":46,"maxSlope_deg":28}
+]
+}

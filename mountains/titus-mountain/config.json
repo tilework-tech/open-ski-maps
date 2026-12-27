@@ -1,0 +1,303 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "titus-mountain",
+  "name": "Titus Mountain",
+  "slug": "titus-mountain",
+  "region": "Ice Coast",
+  "state": "New York",
+  "country": "US",
+  "website": "https://www.titusmountain.com/",
+  "center": [
+    44.75498,
+    -74.23936
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -74.24701,
+    44.74025,
+    -74.23288,
+    44.76789
+  ],
+  "elevation": {
+    "summit_m": 610,
+    "base_m": 320
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "lifts": {
+    "139165765": {
+      "name": "Chairlift VII",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "139165768": {
+      "name": "Chairlift VI",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "139165769": {
+      "name": "Chairlift IV",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "139165775": {
+      "name": "Chairlift VIII",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "256610915": {
+      "name": "Chairlift I",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "256610917": null,
+    "256610919": {
+      "name": "Chairlift III",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "256610922": {
+      "name": "Chairlift V",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "1333328208": {
+      "name": "Teddy's Magic Carpet",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "trails": {
+    "1333328192": {
+      "glade": true
+    },
+    "1333328194": {
+      "glade": true
+    },
+    "1333328197": {
+      "glade": true
+    },
+    "1333328200": {
+      "glade": true
+    },
+    "1333328201": {
+      "glade": true
+    },
+    "1333328202": {
+      "glade": true
+    },
+    "1333328203": {
+      "glade": true
+    },
+    "1333328210": {
+      "glade": true
+    },
+    "1333328212": {
+      "glade": true
+    },
+    "1333328213": {
+      "glade": true
+    },
+    "1333328214": {
+      "glade": true
+    }
+  },
+  "lodges": {
+    "810123534": {
+      "name": "Lower Lodge",
+      "description": "Between Chairlift III and Chairlift IV.",
+      "dining": "Check current hours and services locally.",
+      "services": "215 Johnson Road, Malone",
+      "url": "https://www.titusmountain.com/"
+    },
+    "810138514": {
+      "name": "Upper Lodge",
+      "description": "At the base of Chairlift VIII.",
+      "dining": "Check current hours and services locally.",
+      "services": "636 Fayette Road, Malone",
+      "url": "https://www.titusmountain.com/"
+    }
+  },
+  "places": {
+    "Middle Mountain landing": {
+      "kind": "station",
+      "coordinates": [
+        44.756105,
+        -74.242927
+      ]
+    },
+    "Lower Mountain landing": {
+      "kind": "station",
+      "coordinates": [
+        44.762153,
+        -74.246406
+      ]
+    },
+    "Upper Mountain landing": {
+      "kind": "station",
+      "coordinates": [
+        44.741345,
+        -74.235464
+      ]
+    }
+  },
+  "roads": [
+    "Johnson Road",
+    "Fayette Road",
+    "Adirondack Trail"
+  ],
+  "areas": [
+    {
+      "name": "Lower Lodge",
+      "coordinates": [
+        44.763341,
+        -74.235325
+      ]
+    },
+    {
+      "name": "Upper Lodge",
+      "coordinates": [
+        44.751236,
+        -74.235476
+      ]
+    },
+    {
+      "name": "Middle Mountain",
+      "coordinates": [
+        44.756105,
+        -74.242927
+      ]
+    },
+    {
+      "name": "Lower Mountain",
+      "coordinates": [
+        44.762153,
+        -74.246406
+      ]
+    },
+    {
+      "name": "Upper Mountain",
+      "coordinates": [
+        44.741345,
+        -74.235464
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Titus",
+      "target": [
+        100,
+        -20
+      ],
+      "elevation_m": 417.741935483871,
+      "eye": [
+        2540,
+        1900,
+        -2840
+      ],
+      "icon": "peak",
+      "width_m": 5322,
+      "narrow": {
+        "target": [
+          -50,
+          -120
+        ],
+        "elevation_m": 417.741935483871,
+        "eye": [
+          910,
+          2500,
+          -3670
+        ]
+      }
+    },
+    {
+      "name": "Lower",
+      "target": [
+        -110,
+        -1040
+      ],
+      "elevation_m": 382.258064516129,
+      "eye": [
+        1050,
+        830,
+        -940
+      ],
+      "icon": "camera",
+      "width_m": 2044
+    },
+    {
+      "name": "Upper",
+      "target": [
+        200,
+        850
+      ],
+      "elevation_m": 491.93548387096774,
+      "eye": [
+        670,
+        1020,
+        -1290
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2220
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        0,
+        0
+      ],
+      "elevation_m": 424.19354838709677,
+      "eye": [
+        0,
+        3940,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 4925
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        44.741345,
+        -74.235464
+      ],
+      "elevation_m": 610
+    },
+    "base": {
+      "coordinates": [
+        44.763341,
+        -74.235325
+      ],
+      "elevation_m": 328
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/BTV/53,63/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KSLK/observations?limit=240",
+      "label": "NWS Burlington and KSLK"
+    }
+  }
+}

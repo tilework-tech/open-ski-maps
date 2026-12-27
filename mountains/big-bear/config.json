@@ -1,0 +1,217 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "big-bear",
+  "name": "Big Bear Ski Resort",
+  "slug": "big-bear",
+  "region": "Ice Coast",
+  "state": "Pennsylvania",
+  "country": "US",
+  "website": "https://www.ski-bigbear.com/",
+  "center": [
+    41.52561,
+    -75.02108
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -75.02575,
+    41.52284,
+    -75.01264,
+    41.52924
+  ],
+  "elevation": {
+    "summit_m": 393,
+    "base_m": 214
+  },
+  "lifts": {
+    "198651561": {
+      "name": "Magic Carpet 2",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "198651562": {
+      "name": "Thundercloud Lift 1",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "198651563": {
+      "name": "Grizzly Lift",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "198651567": {
+      "name": "Magic Carpet 1",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "198651568": {
+      "name": "Little Bear Lift",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "198651569": {
+      "name": "Thundercloud Lift 2",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "routes": {
+    "1007147194": {
+      "name": "Masthope Nature Trail",
+      "kind": "hike"
+    },
+    "1007147199": {
+      "name": "Masthope Nature Trail",
+      "kind": "hike"
+    }
+  },
+  "lodges": {
+    "198639311": {
+      "name": "Summit Lodge",
+      "description": "The lodge sits above Snowbird, across from the Marketplace.",
+      "dining": "The Summit Restaurant and The Scramble cafeteria are inside.",
+      "services": "Masthope · Lackawaxen, Pennsylvania",
+      "url": "https://www.ski-bigbear.com/"
+    }
+  },
+  "places": {
+    "Thundercloud summit": {
+      "kind": "station",
+      "coordinates": [
+        41.523341,
+        -75.023956
+      ]
+    }
+  },
+  "roads": [
+    "Masthope Plank Road",
+    "Karl Hope Boulevard",
+    "Powder Horn Drive",
+    "Summit Court",
+    "State Highway 97",
+    "State Route 97"
+  ],
+  "areas": [
+    {
+      "name": "Summit lodge",
+      "coordinates": [
+        41.523233,
+        -75.025142
+      ]
+    },
+    {
+      "name": "Lift top",
+      "coordinates": [
+        41.523341,
+        -75.023956
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Big Bear",
+      "target": [
+        125,
+        -42
+      ],
+      "elevation_m": 243.5483870967742,
+      "eye": [
+        1009,
+        881,
+        -1232
+      ],
+      "width_m": 2275,
+      "narrow": {
+        "target": [
+          75,
+          -10
+        ],
+        "elevation_m": 201.61290322580646,
+        "eye": [
+          1254,
+          1003,
+          -1300
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Thundercloud",
+      "target": [
+        215,
+        -67
+      ],
+      "elevation_m": 295.16129032258067,
+      "eye": [
+        795,
+        560,
+        -751
+      ],
+      "width_m": 1536,
+      "icon": "camera"
+    },
+    {
+      "name": "Snowbird",
+      "target": [
+        -227,
+        95
+      ],
+      "elevation_m": 357.741935483871,
+      "eye": [
+        -180,
+        433,
+        -660
+      ],
+      "width_m": 1012,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        85,
+        0
+      ],
+      "elevation_m": 301.61290322580646,
+      "eye": [
+        0,
+        1840,
+        1
+      ],
+      "width_m": 2300,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        41.523341,
+        -75.023956
+      ],
+      "elevation_m": 392
+    },
+    "base": {
+      "coordinates": [
+        41.527861,
+        -75.013999
+      ],
+      "elevation_m": 214
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/BGM/100,35/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KMSV/observations?limit=240",
+      "label": "NWS Binghamton and KMSV"
+    }
+  }
+}

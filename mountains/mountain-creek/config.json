@@ -1,0 +1,414 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "mountain-creek",
+  "name": "Mountain Creek",
+  "slug": "mountain-creek",
+  "region": "Ice Coast",
+  "state": "New Jersey",
+  "country": "US",
+  "website": "https://mountaincreek.com/",
+  "center": [
+    41.17811,
+    -74.51618
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -74.53462,
+    41.16387,
+    -74.49889,
+    41.1934
+  ],
+  "elevation": {
+    "summit_m": 448,
+    "base_m": 138
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit runs"
+  },
+  "lifts": {
+    "11761181": {
+      "name": "South Peak Express",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": true,
+      "terminal": "plain",
+      "minutes": 7
+    },
+    "11761564": {
+      "name": "The Cabriolet",
+      "archetype": "gondola",
+      "seats": 8,
+      "detachable": true,
+      "terminal": "flat",
+      "openAir": true,
+      "minutes": 5
+    },
+    "11763135": {
+      "name": "Bear Peak Express",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": true,
+      "terminal": "plain",
+      "minutes": 5
+    },
+    "80373979": {
+      "name": "Granite Peak Quad",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain",
+      "minutes": 4
+    },
+    "80373980": {
+      "name": "Sojourn Double",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain",
+      "minutes": 12
+    },
+    "80374423": {
+      "name": "Vernon Triple",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain",
+      "minutes": 8
+    },
+    "80568915": {
+      "name": "Sugar Quad",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "80572466": {
+      "name": "South surface lift",
+      "archetype": "surface",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "1199291366": {
+      "name": "East carpet",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "1199291367": {
+      "name": "West carpet",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "1199291408": {
+      "name": "North carpet",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "corridors": {
+    "2007688": "Appalachian Trail",
+    "12043340": "NJ State Long Trail",
+    "14071007": "Boulder Garden Trail",
+    "20235356": "Timber Trail",
+    "21113207": "Hemlock Trail"
+  },
+  "routes": {
+    "283213843": {
+      "name": "Appalachian Trail",
+      "kind": "hike"
+    }
+  },
+  "backcountry": {
+    "11761071": {
+      "accessLabel": "Private access · Permission required"
+    },
+    "11767751": {
+      "accessLabel": "Private access · Permission required"
+    },
+    "792380030": {
+      "accessLabel": "Private access · Permission required"
+    },
+    "899662322": {
+      "accessLabel": "Foot access only · No ski access"
+    },
+    "1190891358": {
+      "accessLabel": "Private access · Permission required"
+    },
+    "1193417301": {
+      "accessLabel": "Private access · Permission required"
+    },
+    "1199291413": {
+      "accessLabel": "Private access · Permission required"
+    },
+    "1199291419": {
+      "accessLabel": "Access prohibited · Do not enter"
+    },
+    "1199324225": {
+      "accessLabel": "Private access · Permission required"
+    },
+    "1199324226": {
+      "accessLabel": "Private access · Permission required"
+    },
+    "1199990314": {
+      "accessLabel": "Private access · Permission required"
+    },
+    "1199990336": {
+      "accessLabel": "Private access · Permission required"
+    },
+    "1199990347": {
+      "accessLabel": "Private access · Permission required"
+    },
+    "1199990348": {
+      "accessLabel": "Private access · Permission required"
+    },
+    "1202406750": {
+      "accessLabel": "Private access · Permission required"
+    },
+    "1202406751": {
+      "accessLabel": "Private access · Permission required"
+    },
+    "1202406752": {
+      "accessLabel": "Private access · Permission required"
+    },
+    "1202406755": {
+      "accessLabel": "Private access · Permission required"
+    },
+    "1202406756": {
+      "accessLabel": "Private access · Permission required"
+    },
+    "1202406757": {
+      "accessLabel": "Access prohibited · Do not enter"
+    },
+    "1202406758": {
+      "accessLabel": "Private access · Permission required"
+    },
+    "1202406776": {
+      "accessLabel": "Private access · Permission required"
+    },
+    "1202983551": {
+      "accessLabel": "Private access · Permission required"
+    },
+    "1202983587": {
+      "accessLabel": "Private access · Permission required"
+    },
+    "1202983621": {
+      "accessLabel": "Private access · Permission required"
+    },
+    "1203329635": {
+      "accessLabel": "Private access · Permission required"
+    },
+    "1203540096": {
+      "accessLabel": "Private access · Permission required"
+    },
+    "1203540106": {
+      "accessLabel": "Access prohibited · Do not enter"
+    },
+    "1205267367": {
+      "accessLabel": "Private access · Permission required"
+    },
+    "1206282649": {
+      "accessLabel": "Private access · Permission required"
+    },
+    "1211138991": {
+      "accessLabel": "Private access · Permission required"
+    }
+  },
+  "lodges": {
+    "231775237": {
+      "name": "South Lodge",
+      "url": "https://mountaincreek.com/",
+      "description": "At the shared base of South Peak and Bear Peak.",
+      "dining": "Kink is upstairs.",
+      "services": "South base"
+    },
+    "491216905": {
+      "name": "Red Tail Lodge",
+      "url": "https://mountaincreek.com/",
+      "description": "Vernon base, east of the Cabriolet.",
+      "dining": "Schuss is on the mezzanine.",
+      "services": "Vernon base"
+    }
+  },
+  "roads": [
+    "McAfee - Vernon Road",
+    "Breakneck Road",
+    "Vernon Warwick Road",
+    "Hamburg Turnpike",
+    "Red Lodge Drive",
+    "Vernon Crossing",
+    "Vernon Stockholm Road"
+  ],
+  "areas": [
+    {
+      "name": "Vernon Peak",
+      "coordinates": [
+        41.179595,
+        -74.503219
+      ]
+    },
+    {
+      "name": "Granite Peak",
+      "coordinates": [
+        41.176283,
+        -74.509341
+      ]
+    },
+    {
+      "name": "South Peak",
+      "coordinates": [
+        41.164231,
+        -74.522673
+      ]
+    },
+    {
+      "name": "Bear Peak",
+      "coordinates": [
+        41.168884,
+        -74.53049
+      ]
+    },
+    {
+      "name": "Red Tail Lodge",
+      "coordinates": [
+        41.190747,
+        -74.505283
+      ]
+    },
+    {
+      "name": "South Lodge",
+      "coordinates": [
+        41.178785,
+        -74.53092
+      ]
+    },
+    {
+      "name": "Moonspin Glade",
+      "coordinates": [
+        41.182556,
+        -74.503314
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Four peaks",
+      "target": [
+        44,
+        -19
+      ],
+      "elevation_m": 299.03225806451616,
+      "eye": [
+        -1616,
+        2308,
+        -3759
+      ],
+      "narrow": {
+        "target": [
+          -172,
+          -56
+        ],
+        "elevation_m": 301.61290322580646,
+        "eye": [
+          1798,
+          3888,
+          -5481
+        ]
+      },
+      "readout": [
+        1086,
+        -165
+      ],
+      "width_m": 5872,
+      "icon": "peak"
+    },
+    {
+      "name": "Vernon",
+      "target": [
+        880,
+        -840
+      ],
+      "elevation_m": 304.8387096774194,
+      "eye": [
+        -480,
+        1200,
+        -2000
+      ],
+      "readout": [
+        880,
+        -840
+      ],
+      "width_m": 2977,
+      "icon": "camera"
+    },
+    {
+      "name": "Bear Peak",
+      "layers": [
+        "steepness"
+      ],
+      "target": [
+        -1050,
+        565
+      ],
+      "elevation_m": 295.16129032258067,
+      "eye": [
+        -680,
+        1200,
+        -1850
+      ],
+      "readout": [
+        -1050,
+        565
+      ],
+      "width_m": 2884,
+      "icon": "camera"
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        1250,
+        -1300
+      ],
+      "elevation_m": 301.61290322580646,
+      "eye": [
+        0,
+        11950,
+        1
+      ],
+      "readout": [
+        1250,
+        -1300
+      ],
+      "width_m": 14938,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        41.179595,
+        -74.503219
+      ],
+      "elevation_m": 409
+    },
+    "base": {
+      "coordinates": [
+        41.190747,
+        -74.505283
+      ],
+      "elevation_m": 172
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/PHI/64,137/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KFWN/observations?limit=500",
+      "label": "NWS Mount Holly and KFWN"
+    }
+  }
+}

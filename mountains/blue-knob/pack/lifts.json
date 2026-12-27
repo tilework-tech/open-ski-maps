@@ -1,0 +1,11 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"151173084","name":"Upper Triple","path":[[103,255],[61,278],[-42,333],[-138,385],[-235,437],[-276,459]],"archetype":"triple","seats":3,"detachable":false,"rise_m":47,"minutes":3.1,"estimated":true,"terminal":"plain"},
+{"id":"151173085","name":"Eastern Double","path":[[444,-650],[426,-622],[381,-556],[284,-415],[184,-268],[125,-182],[79,-115],[39,-55],[31,-44],[-42,63],[-153,226],[-223,329],[-286,421],[-302,444]],"archetype":"double","seats":2,"detachable":false,"rise_m":307,"minutes":9.9,"estimated":true,"terminal":"plain"},
+{"id":"151173086","name":"Western Triple","path":[[-276,-339],[-276,-307],[-274,-225],[-272,-140],[-269,-48],[-267,45],[-265,147],[-263,214],[-261,282],[-261,295],[-260,343],[-259,392],[-258,421]],"archetype":"triple","seats":3,"detachable":false,"rise_m":222,"minutes":5.7,"estimated":true,"terminal":"plain"},
+{"id":"151173087","name":"Western Double","path":[[417,-672],[400,-646],[366,-596],[328,-539],[220,-380],[162,-295],[135,-253],[93,-192],[58,-140],[24,-89],[-17,-29],[-61,36],[-119,121],[-136,148],[-205,250],[-251,317],[-309,403],[-329,433]],"archetype":"double","seats":2,"detachable":false,"rise_m":310,"minutes":10,"estimated":true,"terminal":"plain"},
+{"id":"1221894432","name":"Summit carpet","path":[[-37,440],[-199,496]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":28,"minutes":4.1,"estimated":true,"terminal":"plain"}
+]
+}

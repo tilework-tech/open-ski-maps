@@ -1,0 +1,12 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"44670021","name":"Phoebe Snow","path":[[-578,-596],[-565,-560],[-551,-523],[-515,-422],[-476,-313],[-449,-237],[-429,-181],[-415,-142],[-400,-102],[-372,-23],[-355,26]],"archetype":"quad","seats":4,"detachable":false,"rise_m":186,"minutes":5,"estimated":true,"terminal":"plain"},
+{"id":"44670029","name":"Long Haul","path":[[-397,-599],[-307,-520],[-251,-472],[-192,-420],[-95,-335],[-35,-283],[24,-231],[96,-168],[175,-99],[242,-41],[318,25],[363,65],[419,113],[478,165],[537,217],[589,262]],"archetype":"triple","seats":3,"detachable":false,"rise_m":279,"minutes":9.7,"estimated":true,"terminal":"plain"},
+{"id":"44670030","name":"Iron Horse Lift","path":[[-95,-75],[-64,-51],[-17,-16],[36,25],[93,67],[147,108],[210,155],[260,193],[316,236],[379,284],[460,345],[521,391]],"archetype":"triple","seats":3,"detachable":false,"rise_m":148,"minutes":5.7,"estimated":true,"terminal":"plain"},
+{"id":"44670031","name":"Shuttle Lift","path":[[-257,296],[-219,305],[-164,319],[-104,333],[-51,346],[25,365],[95,382],[152,396],[218,412],[296,431],[371,449],[456,470],[499,480]],"archetype":"triple","seats":3,"detachable":false,"rise_m":135,"minutes":5.7,"estimated":true,"terminal":"plain"},
+{"id":"44670032","name":"Short Haul","path":[[-203,133],[-184,145],[-148,168],[-138,175],[-126,182]],"archetype":"double","seats":2,"detachable":false,"rise_m":13,"minutes":0.7,"estimated":true,"terminal":"plain"},
+{"id":"256656195","name":"Magic Carpet Lift","path":[[-56,168],[53,289]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":30,"minutes":4,"estimated":true,"terminal":"plain"}
+]
+}

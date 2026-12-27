@@ -1,0 +1,32 @@
+[
+  {
+    "id": "mont-blanc-1",
+    "targetType": "lodge",
+    "targetId": "435311506",
+    "title": "Three sectors",
+    "body": "The resort spans Mont Blanc, Mont Faustin and Mont Blanc Nord. Use the Nord camera to see the far side. The main chalet cafeteria welcomes nonskiers.",
+    "category": "tip",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T10:42:00Z"
+  },
+  {
+    "id": "mont-blanc-2",
+    "targetType": "lodge",
+    "targetId": "435311506",
+    "title": "Uphill access",
+    "body": "The touring trails are on private property. Carry valid access, use marked ascents only and leave the ascent trails by 2:30 p.m. The operator prohibits skiing down those routes. Check for closures before you leave.",
+    "category": "access",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T10:42:00Z"
+  },
+  {
+    "id": "mont-blanc-3",
+    "targetType": "lodge",
+    "targetId": "435311506",
+    "title": "Reading the terrain",
+    "body": "OSM streams may be incomplete. Forest tracks can cross private land. The slope and cliff layers are unverified estimates from bare-earth lidar.",
+    "category": "hazard",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T10:42:00Z"
+  }
+]

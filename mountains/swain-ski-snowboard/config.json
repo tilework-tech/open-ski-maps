@@ -1,0 +1,227 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "swain-ski-snowboard",
+  "name": "Swain Ski & Snowboard Resort",
+  "slug": "swain-ski-snowboard",
+  "region": "Ice Coast",
+  "state": "New York",
+  "country": "US",
+  "website": "https://swain.com/",
+  "center": [
+    42.47311,
+    -77.85496
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -77.86493,
+    42.46855,
+    -77.84726,
+    42.4772
+  ],
+  "elevation": {
+    "summit_m": 569,
+    "base_m": 402
+  },
+  "lifts": {
+    "256608378": {
+      "name": "Quad 3",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "256608379": {
+      "name": "Double Chair",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "256608380": {
+      "name": "Quad 1",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "256608381": {
+      "name": "Quad 2",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "1334328646": {
+      "name": "Magic Carpet",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "routes": {
+    "548925032": {
+      "name": "Finger Lakes / North Country Trail",
+      "kind": "hike"
+    },
+    "548925033": {
+      "name": "Finger Lakes / North Country Trail",
+      "kind": "hike"
+    },
+    "548925034": {
+      "name": "Finger Lakes / North Country Trail",
+      "kind": "hike"
+    },
+    "548925036": {
+      "name": "Finger Lakes / North Country Trail",
+      "kind": "hike"
+    },
+    "835101444": {
+      "name": "Finger Lakes / North Country Trail",
+      "kind": "hike"
+    },
+    "835101451": {
+      "name": "Finger Lakes / North Country Trail",
+      "kind": "hike"
+    },
+    "835101459": {
+      "name": "Finger Lakes / North Country Trail",
+      "kind": "hike"
+    }
+  },
+  "lodges": {
+    "821678979": {
+      "name": "Swain Ski Lodge",
+      "description": "The main lodge faces the lower slopes near the chairlifts.",
+      "dining": "Shawmut Grille overlooks the ski hill. Mercer’s Cafe serves cafeteria meals.",
+      "services": "Swain, New York",
+      "url": "https://swain.com/"
+    }
+  },
+  "places": {
+    "Quad 1 summit": {
+      "kind": "station",
+      "coordinates": [
+        42.470085,
+        -77.856249
+      ]
+    }
+  },
+  "roads": [
+    "Mill Street",
+    "West Main Street",
+    "County Road 24"
+  ],
+  "areas": [
+    {
+      "name": "Main lodge",
+      "coordinates": [
+        42.476684,
+        -77.854644
+      ]
+    },
+    {
+      "name": "Lift top",
+      "coordinates": [
+        42.470085,
+        -77.856249
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Swain",
+      "target": [
+        -140,
+        -45
+      ],
+      "elevation_m": 459.0322580645161,
+      "eye": [
+        -187,
+        900,
+        -1427
+      ],
+      "width_m": 2122,
+      "narrow": {
+        "target": [
+          -130,
+          0
+        ],
+        "elevation_m": 408.06451612903226,
+        "eye": [
+          -290,
+          1380,
+          -2740
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Maverick",
+      "target": [
+        -252,
+        0
+      ],
+      "elevation_m": 490.64516129032256,
+      "eye": [
+        -337,
+        450,
+        -800
+      ],
+      "width_m": 1222,
+      "icon": "camera"
+    },
+    {
+      "name": "Clark",
+      "target": [
+        164,
+        -49
+      ],
+      "elevation_m": 480.3225806451613,
+      "eye": [
+        267,
+        492,
+        -763
+      ],
+      "width_m": 1183,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        0,
+        0
+      ],
+      "elevation_m": 491.2903225806451,
+      "eye": [
+        0,
+        1840,
+        1
+      ],
+      "width_m": 2300,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        42.470085,
+        -77.856249
+      ],
+      "elevation_m": 569
+    },
+    "base": {
+      "coordinates": [
+        42.476495,
+        -77.853112
+      ],
+      "elevation_m": 403
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/BUF/72,32/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KDSV/observations?limit=240",
+      "label": "NWS Buffalo and KDSV"
+    }
+  }
+}

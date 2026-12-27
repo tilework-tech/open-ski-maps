@@ -1,0 +1,268 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "mont-blanc",
+  "name": "Ski Mont Blanc",
+  "slug": "mont-blanc",
+  "region": "Ice Coast",
+  "state": "Québec",
+  "country": "CA",
+  "website": "https://skimontblanc.com/",
+  "center": [
+    46.10329,
+    -74.4884
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -74.49945,
+    46.09743,
+    -74.47803,
+    46.10937
+  ],
+  "elevation": {
+    "summit_m": 543,
+    "base_m": 341
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "lifts": {
+    "150208735": {
+      "name": "Quad Faustin",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "150208736": {
+      "name": "Quad Nord",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "150208737": {
+      "name": "Triple Blanc",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "150208738": {
+      "name": "Quad Blanc",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "150215024": {
+      "name": "Triple Faustin",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "785463990": {
+      "name": "Marmotte",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain",
+      "minutes": 3
+    },
+    "785746034": {
+      "name": "Tapis Blanc",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "routes": {
+    "673369343": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "912224488": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "912224489": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "912224490": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "914869788": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "1445905702": {
+      "name": "Sentier des Érables",
+      "kind": "tour"
+    },
+    "1445908367": {
+      "name": "Montée Panda",
+      "kind": "tour"
+    },
+    "1445908368": {
+      "name": "Montée Panda",
+      "kind": "tour"
+    },
+    "1445908369": {
+      "name": "Azote Nord",
+      "kind": "tour"
+    },
+    "1445908370": {
+      "name": "Montée Yodel",
+      "kind": "tour"
+    },
+    "1445908371": {
+      "name": "Passe de la Cobalt",
+      "kind": "tour"
+    }
+  },
+  "lodges": {
+    "435311506": {
+      "name": "Chalet Mont Blanc",
+      "description": "Near the Quad Blanc and Triple Blanc lifts. Approximate location.",
+      "dining": "The cafeteria also welcomes visitors without skis.",
+      "services": "Mont Blanc base",
+      "url": "https://skimontblanc.com/"
+    }
+  },
+  "roads": [
+    "Rue de la Pisciculture",
+    "Rue Saint-Faustin",
+    "Rue Principale",
+    "Route 117",
+    "Chemin des Lacs"
+  ],
+  "areas": [
+    {
+      "name": "Chalet",
+      "coordinates": [
+        46.108951,
+        -74.483036
+      ]
+    },
+    {
+      "name": "Nord",
+      "coordinates": [
+        46.099069,
+        -74.494489
+      ]
+    },
+    {
+      "name": "Blanc",
+      "coordinates": [
+        46.102345,
+        -74.483632
+      ]
+    },
+    {
+      "name": "Faustin",
+      "coordinates": [
+        46.10149,
+        -74.484267
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        -45,
+        -20
+      ],
+      "elevation_m": 439.0322580645161,
+      "eye": [
+        -690,
+        1400,
+        -2550
+      ],
+      "icon": "peak",
+      "width_m": 3737,
+      "narrow": {
+        "target": [
+          -55,
+          0
+        ],
+        "elevation_m": 437.0967741935484,
+        "eye": [
+          -810,
+          1990,
+          -4160
+        ]
+      }
+    },
+    {
+      "name": "Nord",
+      "target": [
+        -580,
+        240
+      ],
+      "elevation_m": 440.32258064516134,
+      "eye": [
+        -1110,
+        790,
+        -630
+      ],
+      "icon": "camera",
+      "width_m": 1876
+    },
+    {
+      "name": "Faustin",
+      "target": [
+        125,
+        -75
+      ],
+      "elevation_m": 452.58064516129036,
+      "eye": [
+        -590,
+        820,
+        -1300
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2058
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        -55,
+        0
+      ],
+      "elevation_m": 440.32258064516134,
+      "eye": [
+        0,
+        2600,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 3250
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        46.102345,
+        -74.483632
+      ],
+      "elevation_m": 543
+    },
+    "base": {
+      "coordinates": [
+        46.108951,
+        -74.483036
+      ],
+      "elevation_m": 368
+    },
+    "nws": null
+  }
+}

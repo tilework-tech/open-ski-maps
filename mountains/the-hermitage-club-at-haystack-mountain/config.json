@@ -1,0 +1,374 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "the-hermitage-club-at-haystack-mountain",
+  "name": "The Hermitage Club at Haystack Mountain",
+  "slug": "the-hermitage-club-at-haystack-mountain",
+  "region": "Ice Coast",
+  "state": "Vermont",
+  "country": "US",
+  "website": "https://www.hermitageclub.com/club",
+  "center": [
+    42.92378,
+    -72.90139
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -72.91621,
+    42.91847,
+    -72.88503,
+    42.92912
+  ],
+  "elevation": {
+    "summit_m": 978,
+    "base_m": 549
+  },
+  "lifts": {
+    "154925074": {
+      "name": "Barnstormer",
+      "archetype": "bubble-6",
+      "seats": 6,
+      "detachable": true,
+      "terminal": "plain",
+      "color": "#617380",
+      "minutes": 5.5
+    },
+    "154925104": {
+      "name": "The Witches",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain",
+      "minutes": 4
+    },
+    "255726821": {
+      "name": "The Tage",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain",
+      "minutes": 7.1
+    },
+    "569785801": {
+      "name": "Stag's Leap",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain",
+      "minutes": 6.6
+    },
+    "1052122556": {
+      "name": "Magic Carpet Lift",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "trails": {
+    "893851224": {
+      "difficulty": null
+    },
+    "1089301359": {
+      "difficulty": null
+    },
+    "1089301360": {
+      "difficulty": null
+    },
+    "1089301384": {
+      "difficulty": null
+    },
+    "1089301386": {
+      "difficulty": null
+    },
+    "1089301388": {
+      "difficulty": null
+    }
+  },
+  "routes": {
+    "19720032": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "1063676873": {
+      "name": "Catamount Trail Section 4",
+      "kind": "tour"
+    },
+    "1090255633": {
+      "name": "Valley Trail",
+      "kind": "hike"
+    },
+    "1090255654": {
+      "name": "Little John Trail",
+      "kind": "hike"
+    },
+    "1097804248": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "1097804249": {
+      "name": "Flood Dam Trail",
+      "kind": "tour"
+    },
+    "1097804250": {
+      "name": "East Branch Trail",
+      "kind": "tour"
+    },
+    "1097804251": {
+      "name": "East Branch Trail",
+      "kind": "tour"
+    },
+    "1097804252": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "1097804255": {
+      "name": "East Branch Trail",
+      "kind": "tour"
+    },
+    "1097804256": {
+      "name": "East Branch Trail",
+      "kind": "tour"
+    },
+    "1097814080": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "1097824908": {
+      "name": "East Branch Trail",
+      "kind": "tour"
+    },
+    "1152513352": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "1152987406": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "1152987407": {
+      "name": "Catamount Trail Section 4",
+      "kind": "tour"
+    },
+    "1153935700": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "1153935701": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "1153935702": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "1153935703": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "1153935704": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "1153935710": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "1153935711": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "1154529987": {
+      "name": "East Branch Trail",
+      "kind": "tour"
+    },
+    "1155150528": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "1155150529": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "1176292844": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "1176292845": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "1328998595": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "1328998597": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "1328998599": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "1328998600": {
+      "name": "Catamount Trail",
+      "kind": "tour"
+    },
+    "1393286149": {
+      "name": "Valley Trail",
+      "kind": "hike"
+    }
+  },
+  "lodges": {
+    "972985690": {
+      "name": "Mid-Mountain Cabin",
+      "description": "On Haystack Mountain above the Clubhouse.",
+      "dining": "Ski-in lunch for club members and authorized guests. Check with the club for service times.",
+      "services": "Chamonix Trail, Wilmington, VT",
+      "url": "https://www.hermitageclub.com/club"
+    },
+    "1052105114": {
+      "name": "Clubhouse",
+      "description": "Private members-only club at the foot of Barnstormer.",
+      "dining": "Member dining, lockers and guest equipment rentals. Confirm access with the club.",
+      "services": "183 Gatehouse Trail, Wilmington, VT",
+      "url": "https://www.hermitageclub.com/club"
+    }
+  },
+  "places": {
+    "Barnstormer landing": {
+      "kind": "station",
+      "coordinates": [
+        42.923447,
+        -72.915268
+      ]
+    }
+  },
+  "roads": [
+    "Vermont Route 9 West",
+    "Handle Road",
+    "West Main Street",
+    "Vermont Route 100 North",
+    "Gatehouse Trail",
+    "Fannie Hill Road",
+    "Vermont Route 100"
+  ],
+  "areas": [
+    {
+      "name": "Clubhouse",
+      "coordinates": [
+        42.922646,
+        -72.894788
+      ]
+    },
+    {
+      "name": "Cabin",
+      "coordinates": [
+        42.923375,
+        -72.907073
+      ]
+    },
+    {
+      "name": "Summit",
+      "coordinates": [
+        42.923447,
+        -72.915268
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Haystack",
+      "target": [
+        166,
+        201
+      ],
+      "elevation_m": 682.258064516129,
+      "eye": [
+        2203,
+        1172,
+        -1822
+      ],
+      "width_m": 3862,
+      "narrow": {
+        "target": [
+          36,
+          5
+        ],
+        "elevation_m": 632.5806451612904,
+        "eye": [
+          3379,
+          1428,
+          -845
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "The Witches",
+      "target": [
+        -578,
+        480
+      ],
+      "elevation_m": 814.516129032258,
+      "eye": [
+        1120,
+        490,
+        380
+      ],
+      "width_m": 1600,
+      "icon": "camera"
+    },
+    {
+      "name": "Barnstormer",
+      "target": [
+        -300,
+        66
+      ],
+      "elevation_m": 793.8709677419355,
+      "eye": [
+        1420,
+        520,
+        -450
+      ],
+      "width_m": 1972,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        0,
+        0
+      ],
+      "elevation_m": 749.3548387096774,
+      "eye": [
+        0,
+        3300,
+        1
+      ],
+      "width_m": 4125,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        42.923447,
+        -72.915268
+      ],
+      "elevation_m": 978
+    },
+    "base": {
+      "coordinates": [
+        42.922646,
+        -72.894788
+      ],
+      "elevation_m": 617
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/ALY/98,80/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KDDH/observations?limit=500",
+      "label": "NWS Albany and KDDH"
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"198651561","name":"Magic Carpet 2","path":[[-264,136],[-316,219]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":11,"minutes":2.4,"estimated":true,"terminal":"plain"},
+{"id":"198651562","name":"Thundercloud Lift 1","path":[[591,-250],[546,-223],[491,-190],[441,-160],[378,-122],[307,-79],[278,-61],[226,-29],[199,-13],[135,26],[57,73],[-30,125],[-87,160],[-166,207],[-201,229],[-240,252]],"archetype":"double","seats":2,"detachable":false,"rise_m":178,"minutes":7.2,"estimated":true,"terminal":"plain"},
+{"id":"198651563","name":"Grizzly Lift","path":[[257,-322],[225,-287],[181,-237],[141,-192],[87,-132],[49,-90],[-17,-16],[-32,2],[-89,66],[-143,126],[-195,184],[-215,206]],"archetype":"double","seats":2,"detachable":false,"rise_m":137,"minutes":5.2,"estimated":true,"terminal":"plain"},
+{"id":"198651567","name":"Magic Carpet 1","path":[[-265,134],[-320,222]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":11,"minutes":2.5,"estimated":true,"terminal":"plain"},
+{"id":"198651568","name":"Little Bear Lift","path":[[-180,-70],[-196,-22],[-226,69],[-246,131],[-274,215]],"archetype":"double","seats":2,"detachable":false,"rise_m":45,"minutes":2.2,"estimated":true,"terminal":"plain"},
+{"id":"198651569","name":"Thundercloud Lift 2","path":[[586,-258],[542,-231],[486,-197],[437,-167],[373,-128],[303,-86],[274,-68],[221,-36],[194,-20],[131,19],[53,66],[-34,119],[-92,154],[-170,201],[-205,222],[-243,245]],"archetype":"double","seats":2,"detachable":false,"rise_m":178,"minutes":7.2,"estimated":true,"terminal":"plain"}
+]
+}

@@ -1,0 +1,252 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "labrador-mountain",
+  "slug": "labrador-mountain",
+  "name": "Labrador Mountain",
+  "region": "Ice Coast",
+  "state": "New York",
+  "country": "US",
+  "website": "https://www.skicny.com/labrador/",
+  "center": [
+    42.7391,
+    -76.036703
+  ],
+  "bounds": [
+    -76.1099764933138,
+    42.68508876566326,
+    -75.96342950668621,
+    42.79311123433674
+  ],
+  "timezone": "America/New_York",
+  "projection": {
+    "origin": [
+      42.7391,
+      -76.036703
+    ],
+    "metersPerDegree": [
+      111088,
+      81885
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 566,
+    "base_m": 361
+  },
+  "stats": {
+    "lifts": 5,
+    "trails": 23,
+    "vertical_m": 205,
+    "trailLength_km": 13.5,
+    "easy": 9,
+    "intermediate": 7,
+    "advanced": 8,
+    "expert": 0,
+    "glades": 1,
+    "lit": 0,
+    "longestRun_m": 1218,
+    "areas": 1
+  },
+  "nightSkiing": {
+    "available": null,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Main",
+      "point": [
+        525,
+        -300
+      ]
+    },
+    {
+      "name": "Mini",
+      "point": [
+        526,
+        -511
+      ]
+    },
+    {
+      "name": "Jacopie",
+      "point": [
+        -196,
+        325
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Labrador",
+      "target": [
+        25,
+        -55
+      ],
+      "elevation_m": 379.03225806451616,
+      "eye": [
+        1900,
+        895,
+        -315
+      ],
+      "width_m": 2655,
+      "narrow": {
+        "target": [
+          -1,
+          -75
+        ],
+        "elevation_m": 495.1612903225806,
+        "eye": [
+          3182,
+          1321,
+          -261
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Jacopie",
+      "target": [
+        173,
+        44
+      ],
+      "elevation_m": 430.64516129032256,
+      "eye": [
+        875,
+        454,
+        -357
+      ],
+      "width_m": 1311,
+      "icon": "camera"
+    },
+    {
+      "name": "Badger",
+      "target": [
+        0,
+        -390
+      ],
+      "elevation_m": 446.1290322580645,
+      "eye": [
+        1090,
+        615,
+        120
+      ],
+      "width_m": 1572,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        0,
+        0
+      ],
+      "elevation_m": 459.6774193548387,
+      "eye": [
+        0,
+        2070,
+        1
+      ],
+      "width_m": 2588,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        42.736174,
+        -76.039097
+      ],
+      "elevation_m": 561
+    },
+    "base": {
+      "coordinates": [
+        42.741801,
+        -76.030292
+      ],
+      "elevation_m": 364
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/BGM/58,85/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KITH/observations?limit=500",
+      "label": "NWS Binghamton and KITH"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo · NWS Binghamton and KITH",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T10:45:00.000Z",
+    "by": "convert/convert.mjs",
+    "osm": "2026-12-27T10:46:36Z",
+    "elevation": [
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_MadisonOtsegoCo_2015/TIFF/USGS_one_meter_x42y473_NY_MadisonOtsegoCo_2015.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_MadisonOtsegoCo_2015/TIFF/USGS_one_meter_x42y474_NY_MadisonOtsegoCo_2015.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_FEMA_R2_B1_2016/TIFF/USGS_one_meter_x42y474_NY_FEMA_R2_B1_2016.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_FEMA_R2_B1_2016/TIFF/USGS_one_meter_x41y474_NY_FEMA_R2_B1_2016.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_FEMAR2_Central_2018_D19/TIFF/USGS_1M_18_x41y474_NY_FEMAR2_Central_2018_D19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_FEMAR2_Central_2018_D19/TIFF/USGS_1M_18_x42y473_NY_FEMAR2_Central_2018_D19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_FEMAR2_Central_2018_D19/TIFF/USGS_1M_18_x40y474_NY_FEMAR2_Central_2018_D19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_FEMAR2_Central_2018_D19/TIFF/USGS_1M_18_x42y474_NY_FEMAR2_Central_2018_D19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_FEMAR2_Central_2018_D19/TIFF/USGS_1M_18_x41y473_NY_FEMAR2_Central_2018_D19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_FEMAR2_Central_2018_D19/TIFF/USGS_1M_18_x40y473_NY_FEMAR2_Central_2018_D19.tif"
+    ],
+    "warnings": [
+      "Status and waits are illustrative. Terrain flags and winter route access are unverified."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

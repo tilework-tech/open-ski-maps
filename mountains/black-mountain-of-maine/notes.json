@@ -1,0 +1,32 @@
+[
+  {
+    "id": "black-mountain-of-maine-1",
+    "targetType": "lodge",
+    "targetId": "242107175",
+    "title": "Nordic courses and lights",
+    "body": "Consult the Nordic stadium map for course loops and current grooming. No alpine runs carry positive lighting tags in this extract.",
+    "category": "access",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T10:32:00Z"
+  },
+  {
+    "id": "black-mountain-of-maine-2",
+    "targetType": "offmap",
+    "targetId": "849607229",
+    "title": "Black & White Glades",
+    "body": "Mahoosuc Land Trust reports storm damage and blowdowns. Check restrictions, current hazards and the uphill ticket policy before entering. These lines do not establish an open route.",
+    "category": "hazard",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T10:32:00Z"
+  },
+  {
+    "id": "black-mountain-of-maine-3",
+    "targetType": "trail",
+    "targetId": "773909732",
+    "title": "Backcountry terrain",
+    "body": "Saco, Bagaduce and Wisserunsett lead into backcountry terrain. Check with patrol for closures and access requirements. A mapped grade does not establish safe passage.",
+    "category": "backcountry",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T10:32:00Z"
+  }
+]

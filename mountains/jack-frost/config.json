@@ -1,0 +1,240 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "jack-frost",
+  "name": "Jack Frost Mountain Resort",
+  "slug": "jack-frost",
+  "region": "Ice Coast",
+  "state": "Pennsylvania",
+  "country": "US",
+  "website": "https://www.jfbb.com/",
+  "center": [
+    41.11026,
+    -75.65176
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -75.65764,
+    41.10629,
+    -75.64563,
+    41.11517
+  ],
+  "elevation": {
+    "summit_m": 604,
+    "base_m": 444
+  },
+  "lifts": {
+    "96606623": {
+      "name": "Pocono Lift",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "96606624": {
+      "name": "D-Lift II",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "96606631": {
+      "name": "D-Lift I",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "96606634": {
+      "name": "Tobyhanna Lift",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "96606635": {
+      "name": "Snow Monsters Carpet",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "96606638": {
+      "name": "Paradise Lift",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "96606641": {
+      "name": "A Lift",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "trails": {
+    "390160779": {
+      "glade": true
+    }
+  },
+  "routes": {
+    "520214704": {
+      "name": "Bear Trail",
+      "kind": "hike"
+    },
+    "520214705": {
+      "name": "Leonardsville Trail",
+      "kind": "hike"
+    },
+    "520214706": {
+      "name": "Stage Trail",
+      "kind": "hike"
+    },
+    "943129299": {
+      "name": "Shrub Swamp Trail",
+      "kind": "hike"
+    },
+    "1416600569": {
+      "name": "Stage Trail",
+      "kind": "hike"
+    }
+  },
+  "lodges": {
+    "390158388": {
+      "name": "Jack Frost Main Lodge",
+      "description": "Parking and the main lodge are at the top. Start with a downhill run and ride back up.",
+      "dining": "Check the resort for current dining and rental hours.",
+      "services": "White Haven, Pennsylvania",
+      "url": "https://www.jfbb.com/"
+    }
+  },
+  "places": {
+    "Paradise summit": {
+      "kind": "station",
+      "coordinates": [
+        41.106982,
+        -75.6477
+      ]
+    }
+  },
+  "roads": [
+    "Jack Frost Mountain Road",
+    "Jack Frost Way",
+    "Z. H. Confair Memorial Highway",
+    "Pennsylvania Turnpike Northeast Extension",
+    "Buck Boulevard"
+  ],
+  "areas": [
+    {
+      "name": "Main lodge",
+      "coordinates": [
+        41.107451,
+        -75.653546
+      ]
+    },
+    {
+      "name": "Lift top",
+      "coordinates": [
+        41.106982,
+        -75.6477
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Jack Frost",
+      "target": [
+        10,
+        -35
+      ],
+      "elevation_m": 456.45161290322585,
+      "eye": [
+        248,
+        967,
+        -1436
+      ],
+      "width_m": 2186,
+      "narrow": {
+        "target": [
+          10,
+          -30
+        ],
+        "elevation_m": 443.5483870967742,
+        "eye": [
+          285,
+          1060,
+          -2010
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "East Mountain",
+      "target": [
+        300,
+        -25
+      ],
+      "elevation_m": 544.8387096774194,
+      "eye": [
+        306,
+        570,
+        -990
+      ],
+      "width_m": 1478,
+      "icon": "camera"
+    },
+    {
+      "name": "West slopes",
+      "target": [
+        -253,
+        -56
+      ],
+      "elevation_m": 553.2258064516129,
+      "eye": [
+        -415,
+        535,
+        -775
+      ],
+      "width_m": 1286,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        0,
+        0
+      ],
+      "elevation_m": 533.8709677419355,
+      "eye": [
+        0,
+        1840,
+        1
+      ],
+      "width_m": 2300,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        41.106982,
+        -75.6477
+      ],
+      "elevation_m": 604
+    },
+    "base": {
+      "coordinates": [
+        41.114186,
+        -75.648498
+      ],
+      "elevation_m": 444
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/PHI/26,128/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KMPO/observations?limit=240",
+      "label": "NWS Mount Holly and KMPO"
+    }
+  }
+}

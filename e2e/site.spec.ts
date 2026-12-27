@@ -4,6 +4,21 @@ import { expect, test, type Page } from '@playwright/test'
 type Entry = { slug: string; name: string; region: string; status: string; night: boolean }
 const catalog: Entry[] = JSON.parse(readFileSync('mountains/index.json', 'utf8'))
 const live = catalog.filter((m) => m.status === 'live')
+const regions = [
+  ['Vermont', 'VT'],
+  ['New Hampshire', 'NH'],
+  ['Maine', 'ME'],
+  ['New York', 'NY'],
+  ['Massachusetts', 'MA'],
+  ['Connecticut', 'CT'],
+  ['New Jersey', 'NJ'],
+  ['Pennsylvania', 'PA'],
+  ['West Virginia', 'WV'],
+  ['Virginia', 'VA'],
+  ['North Carolina', 'NC'],
+  ['Québec', 'QC'],
+  ['Ontario', 'ON'],
+] as const
 
 // The Nori preview routes with a hash inside a frame. Everything else is the same.
 const errors = new WeakMap<Page, string[]>()
@@ -75,7 +90,7 @@ test('homepage, animated region and cluster zoom, then pin to terrain and back',
   await page.goto('/')
   await expect(page.getByRole('heading', { name: 'Open Ski Maps' })).toBeVisible()
   await expect(page.locator('#stats')).toContainText(new RegExp(live.length + '\\s*live 3D maps'))
-  await expect(page.locator('#stats')).toContainText(/6\s*regions/)
+  await expect(page.locator('#stats')).toContainText(/13\s*regions/)
   await page.getByText('Explore the Ice Coast', { exact: true }).first().click()
   await expect(page).toHaveURL(/\/explore$/)
   const map = page.getByRole('region', { name: 'Regional map' })
@@ -119,13 +134,13 @@ test('table numeric sorting, search, filters, contribution and terrain round-tri
   await page.getByLabel('Filter by status').selectOption('live')
   await expect(page.locator('tbody tr')).toHaveCount(live.length)
   await expect(planned).toHaveCount(0)
-  await search.fill('kill')
+  await search.fill('killing')
   await expect(page.locator('tbody tr')).toHaveCount(1)
   await page.getByRole('row', { name: /^Killington/ }).click()
   await drawn(page, 'killington')
   await page.goBack()
   await expect(page).toHaveURL(/\/explore$/)
-  await expect(search).toHaveValue('kill')
+  await expect(search).toHaveValue('killing')
   await expect(page.locator('tbody tr')).toHaveCount(1)
   await expect.poll(() => contexts(page)).toBe(0)
 })
@@ -171,7 +186,7 @@ test('a region polygon changes the table scope and filters are reversible', asyn
   })
   expect(hit).toBeTruthy()
   await page.mouse.click(hit!.x, hit!.y)
-  await expect(page.getByRole('button', { name: 'Maine' })).toHaveAttribute('aria-pressed', 'true')
+  await expect(page.getByRole('button', { name: 'Maine', exact: true })).toHaveAttribute('aria-pressed', 'true')
   await page.getByRole('button', { name: 'Table', exact: true }).click()
   await expect(page.getByRole('row', { name: /Sugarloaf/ })).toBeVisible()
   await expect(page.getByRole('row', { name: /^Killington/ })).toHaveCount(0)
@@ -212,22 +227,14 @@ test('touch pinch zooms in continuously without opening a resort', async ({ page
 test('every region zooms until each of its live pins stands alone, without fetching terrain', async ({
   page,
 }) => {
-  test.setTimeout(900000)
+  test.setTimeout(1800000)
   const packs = packRequests(page)
   await page.goto('/explore')
   const map = page.getByRole('region', { name: 'Regional map' })
-  for (const [area, code] of [
-    ['Vermont', 'VT'],
-    ['New Hampshire', 'NH'],
-    ['Maine', 'ME'],
-    ['New York', 'NY'],
-    ['Massachusetts', 'MA'],
-    ['Québec', 'QC'],
-  ]) {
+  for (const [area, code] of regions) {
     await page.getByRole('button', { name: area, exact: true }).click()
-    await expect(page.locator('#live-count')).toHaveText(
-      live.filter((m) => m.region === code).length + ' live 3D maps',
-    )
+    const count = live.filter((m) => m.region === code).length
+    await expect(page.locator('#live-count')).toHaveText(`${count} live 3D ${count === 1 ? 'map' : 'maps'}`)
     for (const { name } of live.filter((m) => m.region === code)) {
       await page.getByRole('button', { name: area, exact: true }).click()
       await pinFor(page, name)
@@ -238,8 +245,36 @@ test('every region zooms until each of its live pins stands alone, without fetch
   expect(packs).toEqual([])
 })
 
+test('every live mountain has a pin on the map of all regions, and a row that search finds', async ({ page }) => {
+  await page.goto('/explore')
+  const map = page.getByRole('region', { name: 'Regional map' })
+  await expect(map.getByLabel('Map scale')).toHaveText(/mi$/)
+  await settled(page)
+  const box = (await map.boundingBox())!
+  const pins = await map.locator('#pins button').evaluateAll((nodes) =>
+    nodes.map((node) => {
+      const { x, y, width, height } = node.getBoundingClientRect()
+      const [cx, cy] = [x + width / 2, y + height / 2]
+      return { label: node.getAttribute('aria-label')!, cx, cy, hit: node.contains(document.elementFromPoint(cx, cy)) }
+    }),
+  )
+  for (const { label, cx, cy, hit } of pins) {
+    expect(hit, label).toBe(true)
+    expect(cx > box.x && cx < box.x + box.width && cy > box.y && cy < box.y + box.height, label).toBe(true)
+  }
+  const names = pins.flatMap(({ label }) =>
+    /^\d+ mountains · /.test(label) ? label.replace(/^\d+ mountains · /, '').split(', ') : [label.split(' · ')[0]],
+  )
+  for (const m of live) expect(names).toContain(m.name)
+  await page.getByRole('button', { name: 'Table', exact: true }).click()
+  for (const m of live) {
+    await page.getByRole('searchbox', { name: 'Search mountains' }).fill(m.name)
+    await expect(page.getByRole('row').filter({ has: page.getByRole('button', { name: m.name, exact: true }) })).toHaveCount(1)
+    expect(await page.locator('tbody tr').count(), m.name).toBeLessThan(5)
+  }
+})
 test('open every map from the live table and switcher', async ({ page }) => {
-  test.setTimeout(1500000)
+  test.setTimeout(3600000)
   await page.goto('/explore')
   await page.getByRole('button', { name: 'Table', exact: true }).click()
   await page.getByLabel('Filter by status').selectOption('live')
@@ -271,6 +306,13 @@ for (const [slug, search, text] of [
   ['cannon', 'Aerial Tramway', /Retired/],
   ['ragged-mountain', 'The Abyss', /Glade area/i],
   ['gunstock', 'Gunstock Nordic', /Managed Nordic trail/],
+  ['pats-peak', 'Gusty', /J-bar/],
+  ['mountain-creek', 'Cabriolet', /Open-air gondola/],
+  ['owls-head', 'Main Quad', /Sommet[\s\S]*Chairlift/],
+  ['bromont', 'Express du Village', /Chondola · 6 riders/],
+  ['camden-snow-bowl', 'Mizzensail Glade', /Glade area/i],
+  ['montage-mountain', 'Montage Nordic', /prohibits uphill travel/],
+  ['sugar', 'Handle Tow', /Retired/],
 ] as const)
   test(`${slug} finds ${search}`, async ({ page }) => {
     await page.goto('/m/' + slug)

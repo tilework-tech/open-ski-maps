@@ -1,0 +1,242 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "le-valinouet",
+  "slug": "le-valinouet",
+  "name": "Le Valinouët",
+  "region": "Ice Coast",
+  "state": "Québec",
+  "country": "CA",
+  "website": "https://valinouet.qc.ca/",
+  "center": [
+    48.65514,
+    -70.89378
+  ],
+  "bounds": [
+    -70.97521764590913,
+    48.601184621098355,
+    -70.81234235409089,
+    48.70909537890165
+  ],
+  "timezone": "America/Toronto",
+  "projection": {
+    "origin": [
+      48.65514,
+      -70.89378
+    ],
+    "metersPerDegree": [
+      111203,
+      73676
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 795,
+    "base_m": 441
+  },
+  "stats": {
+    "lifts": 5,
+    "trails": 38,
+    "vertical_m": 354,
+    "trailLength_km": 28.9,
+    "easy": 12,
+    "intermediate": 11,
+    "advanced": 3,
+    "expert": 12,
+    "glades": 0,
+    "lit": 0,
+    "longestRun_m": 1904
+  },
+  "nightSkiing": {
+    "available": null,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Chalet",
+      "point": [
+        -47,
+        102
+      ]
+    },
+    {
+      "name": "Sommet",
+      "point": [
+        643,
+        1033
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        -167,
+        660
+      ],
+      "elevation_m": 506.1290322580645,
+      "eye": [
+        -135,
+        1471,
+        -2617
+      ],
+      "icon": "peak",
+      "width_m": 3756,
+      "narrow": {
+        "target": [
+          0,
+          818
+        ],
+        "elevation_m": 462.9032258064516,
+        "eye": [
+          2380,
+          2920,
+          -1700
+        ]
+      }
+    },
+    {
+      "name": "Chalet",
+      "target": [
+        -67,
+        136
+      ],
+      "elevation_m": 482.258064516129,
+      "eye": [
+        -42,
+        520,
+        -812
+      ],
+      "icon": "camera",
+      "width_m": 1206
+    },
+    {
+      "name": "Pitch",
+      "target": [
+        -225,
+        735
+      ],
+      "elevation_m": 588.7096774193549,
+      "eye": [
+        -76,
+        1400,
+        -1479
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2547
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        -225,
+        735
+      ],
+      "elevation_m": 588.7096774193549,
+      "eye": [
+        0,
+        4900,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 6125
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        48.645851,
+        -70.885053
+      ],
+      "elevation_m": 795
+    },
+    "base": {
+      "coordinates": [
+        48.654223,
+        -70.894418
+      ],
+      "elevation_m": 503
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Forest gaps filled from ESA WorldCover 2021 v200",
+      "url": "https://esa-worldcover.org/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Lidar from NRCan HRDEM. Contains information licensed under the Open Government Licence – Canada",
+      "url": "https://open.canada.ca/data/dataset/957782bf-847c-4644-a757-e383c0057995",
+      "license": "OGL-Canada-2.0"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS",
+      "url": "https://registry.opendata.aws/terrain-tiles/"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T11:30:00.000Z",
+    "by": "convert/convert.mjs",
+    "osm": "2026-12-27T11:30:00Z",
+    "elevation": [
+      "https://canelevation-dem.s3.ca-central-1.amazonaws.com/hrdem-lidar/QC-600022_24_Mont_Valin_MTM7_2022-1m-dtm.tif"
+    ],
+    "warnings": [
+      "Status and waits are illustrative. Terrain flags and winter route access are unverified."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

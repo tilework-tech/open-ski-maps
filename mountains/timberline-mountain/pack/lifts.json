@@ -1,0 +1,10 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"867797056","name":"6-Person Chair","path":[[-308,-665],[-292,-626],[-272,-576],[-240,-494],[-210,-418],[-190,-367],[-157,-282],[-134,-223],[-118,-184],[-88,-107],[-49,-6],[-6,103],[29,191],[55,259],[92,353],[126,438],[141,477]],"archetype":"six","seats":6,"detachable":true,"rise_m":296,"minutes":4.2,"estimated":true,"terminal":"plain"},
+{"id":"867797057","name":"Quad Chair","path":[[-338,-642],[-315,-543],[-301,-478],[-288,-410],[-273,-334],[-257,-254],[-245,-192],[-235,-142]],"archetype":"quad","seats":4,"detachable":false,"rise_m":103,"minutes":3.8,"estimated":true,"terminal":"plain"},
+{"id":"1012582140","name":"Learning area surface lift","path":[[-148,-637],[-104,-569]],"archetype":"surface","surface":"rope","seats":1,"detachable":false,"rise_m":7,"minutes":0.6,"estimated":true,"terminal":"plain"},
+{"id":"1086972850","name":"Learning area carpet","path":[[-151,-635],[-106,-568]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":6,"minutes":1.9,"estimated":true,"terminal":"plain"}
+]
+}

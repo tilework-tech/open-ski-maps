@@ -1,0 +1,254 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "shawnee-mountain",
+  "slug": "shawnee-mountain",
+  "name": "Shawnee Mountain",
+  "region": "Ice Coast",
+  "state": "Pennsylvania",
+  "country": "US",
+  "website": "https://shawneemt.com/",
+  "center": [
+    41.035179,
+    -75.079917
+  ],
+  "bounds": [
+    -75.15126912272565,
+    40.98115171622169,
+    -75.00856487727434,
+    41.08920628377831
+  ],
+  "timezone": "America/New_York",
+  "projection": {
+    "origin": [
+      41.035179,
+      -75.079917
+    ],
+    "metersPerDegree": [
+      111055,
+      84090
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 351,
+    "base_m": 145
+  },
+  "stats": {
+    "lifts": 9,
+    "trails": 28,
+    "vertical_m": 206,
+    "trailLength_km": 10.2,
+    "easy": 12,
+    "intermediate": 11,
+    "advanced": 6,
+    "expert": 0,
+    "glades": 0,
+    "lit": 0,
+    "longestRun_m": 1111,
+    "areas": 1
+  },
+  "nightSkiing": {
+    "available": null,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Hope",
+      "point": [
+        -208,
+        -419
+      ]
+    },
+    {
+      "name": "Summit",
+      "point": [
+        627,
+        149
+      ]
+    },
+    {
+      "name": "Tomahawk",
+      "point": [
+        572,
+        138
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Shawnee",
+      "target": [
+        35,
+        -55
+      ],
+      "elevation_m": 188.70967741935488,
+      "eye": [
+        -800,
+        850,
+        -1650
+      ],
+      "width_m": 2526,
+      "narrow": {
+        "target": [
+          30,
+          -5
+        ],
+        "elevation_m": 240.32258064516128,
+        "eye": [
+          -1010,
+          1000,
+          -2415
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Tomahawk",
+      "target": [
+        295,
+        -95
+      ],
+      "elevation_m": 333.8709677419355,
+      "eye": [
+        -465,
+        505,
+        -665
+      ],
+      "width_m": 1195,
+      "icon": "camera"
+    },
+    {
+      "name": "Learning area",
+      "target": [
+        -265,
+        -275
+      ],
+      "elevation_m": 237.0967741935484,
+      "eye": [
+        -180,
+        218,
+        -378
+      ],
+      "width_m": 590,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        80,
+        0
+      ],
+      "elevation_m": 317.741935483871,
+      "eye": [
+        0,
+        2240,
+        1
+      ],
+      "width_m": 2800,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        41.033936,
+        -75.073115
+      ],
+      "elevation_m": 349
+    },
+    "base": {
+      "coordinates": [
+        41.038952,
+        -75.082391
+      ],
+      "elevation_m": 145
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/PHI/46,128/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KMPO/observations?limit=500",
+      "label": "NWS Mount Holly and KMPO"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Forest gaps filled from ESA WorldCover 2021 v200",
+      "url": "https://esa-worldcover.org/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo · NWS Mount Holly and KMPO",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T10:45:00.000Z",
+    "by": "convert/convert.mjs",
+    "osm": "2026-12-27T10:47:35Z",
+    "elevation": [
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NJ_NW_New_Jersey_6_County_Lidar_2017_B17/TIFF/USGS_1M_18_x49y455_NJ_NW_New_Jersey_6_County_Lidar_2017_B17.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NJ_NW_New_Jersey_6_County_Lidar_2017_B17/TIFF/USGS_1M_18_x48y454_NJ_NW_New_Jersey_6_County_Lidar_2017_B17.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NJ_NW_New_Jersey_6_County_Lidar_2017_B17/TIFF/USGS_1M_18_x49y454_NJ_NW_New_Jersey_6_County_Lidar_2017_B17.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/PA_Northcentral_2019_B19/TIFF/USGS_1M_18_x49y455_PA_Northcentral_2019_B19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/PA_Northcentral_2019_B19/TIFF/USGS_1M_18_x49y454_PA_Northcentral_2019_B19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/PA_Northcentral_2019_B19/TIFF/USGS_1M_18_x48y455_PA_Northcentral_2019_B19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/PA_Northcentral_2019_B19/TIFF/USGS_1M_18_x48y454_PA_Northcentral_2019_B19.tif"
+    ],
+    "warnings": [
+      "Status and waits are illustrative. Terrain flags and winter route access are unverified."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

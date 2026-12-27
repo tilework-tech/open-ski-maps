@@ -1,0 +1,22 @@
+[
+  {
+    "id": "bousquet-mountain-1",
+    "targetType": "lodge",
+    "targetId": "1237409026",
+    "title": "Night coverage",
+    "body": "Twelve ski runs have mapped lights. Tube Town and its conveyor serve tubing and are outside the ski inventory. Check posted hours before skiing.",
+    "category": "access",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T10:32:00Z"
+  },
+  {
+    "id": "bousquet-mountain-2",
+    "targetType": "offmap",
+    "targetId": "1067635968",
+    "title": "Mahanna Cobble and Yokun Ridge",
+    "body": "These are mapped hiking paths. Winter access varies across the ridge. Check local signs and follow posted restrictions.",
+    "category": "access",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T10:32:00Z"
+  }
+]

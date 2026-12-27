@@ -1,0 +1,15 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"lodges": [
+{"id":"lodge-way-489243246","name":"Chalet principal","point":[-47,102],"description":"Beside the lower terminal of the main quad.","dining":"Check in here for uphill tickets and directions to the two designated climbs.","services":"Route du Valinouët, Saint-David-de-Falardeau","url":"https://valinouet.qc.ca/"}
+],
+"places": [
+{"id":"station-260475258","name":"Sommet principal","kind":"station","point":[643,1033]}
+],
+"buildings": [
+{"name":"Chalet principal","path":[[-45,74],[-60,90],[-52,100],[-67,116],[-42,136],[-14,94],[-45,74]]},
+{"path":[[-4,15],[6,26],[1,31],[8,38],[-2,48],[-14,35],[-9,30],[-14,24],[-4,15]]},
+{"path":[[-62,204],[-47,215],[-74,249],[-86,238],[-62,204]]}
+]
+}

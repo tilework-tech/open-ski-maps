@@ -1,0 +1,251 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "canaan-valley",
+  "slug": "canaan-valley",
+  "name": "Canaan Valley Ski Resort",
+  "region": "Ice Coast",
+  "state": "West Virginia",
+  "country": "US",
+  "website": "https://www.canaanresort.com/",
+  "center": [
+    39.00531,
+    -79.43762
+  ],
+  "bounds": [
+    -79.50688806742092,
+    38.95126373639836,
+    -79.36835193257907,
+    39.05935626360164
+  ],
+  "timezone": "America/New_York",
+  "projection": {
+    "origin": [
+      39.00531,
+      -79.43762
+    ],
+    "metersPerDegree": [
+      111016,
+      86620
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 1304,
+    "base_m": 1046
+  },
+  "stats": {
+    "lifts": 6,
+    "trails": 39,
+    "vertical_m": 258,
+    "trailLength_km": 12.3,
+    "easy": 12,
+    "intermediate": 13,
+    "advanced": 15,
+    "expert": 2,
+    "glades": 3,
+    "lit": 0,
+    "longestRun_m": 1303,
+    "areas": 3
+  },
+  "nightSkiing": {
+    "available": null,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Bear Paw",
+      "point": [
+        -49,
+        -318
+      ]
+    },
+    {
+      "name": "Tubing",
+      "point": [
+        -231,
+        -729
+      ]
+    },
+    {
+      "name": "C-Lift",
+      "point": [
+        340,
+        653
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Canaan Valley",
+      "target": [
+        95,
+        20
+      ],
+      "elevation_m": 1150,
+      "eye": [
+        -1150,
+        1190,
+        -2010
+      ],
+      "width_m": 3254,
+      "narrow": {
+        "target": [
+          -30,
+          10
+        ],
+        "elevation_m": 1140.3225806451612,
+        "eye": [
+          -970,
+          1790,
+          -3020
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Meadows",
+      "target": [
+        -145,
+        80
+      ],
+      "elevation_m": 1144.1935483870968,
+      "eye": [
+        -1100,
+        760,
+        -1020
+      ],
+      "width_m": 2102,
+      "icon": "camera"
+    },
+    {
+      "name": "Timber Trail",
+      "target": [
+        380,
+        180
+      ],
+      "elevation_m": 1211.2903225806451,
+      "eye": [
+        1190,
+        770,
+        -1030
+      ],
+      "width_m": 2190,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        90,
+        -40
+      ],
+      "elevation_m": 1185.483870967742,
+      "eye": [
+        0,
+        2840,
+        1
+      ],
+      "width_m": 3550,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        38.999428,
+        -79.433695
+      ],
+      "elevation_m": 1302
+    },
+    "base": {
+      "coordinates": [
+        39.008174,
+        -79.438186
+      ],
+      "elevation_m": 1067
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/PBZ/104,4/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/K2G4/observations?limit=500",
+      "label": "NWS Pittsburgh and K2G4"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo · NWS Pittsburgh and K2G4",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T11:30:00.000Z",
+    "by": "convert/convert.mjs",
+    "osm": "2026-12-27T11:30:13Z",
+    "elevation": [
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VA_FEMA_R3_Northeast_2016/TIFF/USGS_one_meter_x64y432_VA_FEMA_R3_Northeast_2016.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VA_FEMA_R3_Northeast_2016/TIFF/USGS_one_meter_x63y432_VA_FEMA_R3_Northeast_2016.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VA_FEMA_R3_Northeast_2016/TIFF/USGS_one_meter_x64y433_VA_FEMA_R3_Northeast_2016.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/WV_FEMAHQ_2018_D18/TIFF/USGS_1M_17_x62y433_WV_FEMAHQ_2018_D18.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/WV_FEMAHQ_2018_D18/TIFF/USGS_1M_17_x62y432_WV_FEMAHQ_2018_D18.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/WV_FEMAHQ_2018_D18/TIFF/USGS_1M_17_x63y432_WV_FEMAHQ_2018_D18.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/WV_FEMAHQ_2018_D18/TIFF/USGS_1M_17_x64y433_WV_FEMAHQ_2018_D18.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/WV_FEMAHQ_2018_D18/TIFF/USGS_1M_17_x63y433_WV_FEMAHQ_2018_D18.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/WV_FEMAHQ_2018_D18/TIFF/USGS_1M_17_x64y432_WV_FEMAHQ_2018_D18.tif"
+    ],
+    "warnings": [
+      "Status and waits are illustrative. Terrain flags and winter route access are unverified."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

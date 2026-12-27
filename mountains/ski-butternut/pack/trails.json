@@ -1,0 +1,26 @@
+{
+"license": "ODbL-1.0",
+"source": "https://download.geofabrik.de/north-america/us/massachusetts/massachusetts-261226.osm.pbf",
+"features": [
+{"id":"143792510","name":"Whip","path":[[192,703],[193,694],[180,646],[128,619],[78,573],[-4,542],[-42,479],[-50,407],[-43,369],[-56,341],[-63,330]],"difficulty":"advanced","glade":false,"lit":false,"length_m":513,"drop_m":101,"maxSlope_deg":20},
+{"id":"143792513","name":"Pied Piper","path":[[360,680],[316,710],[266,721],[212,718],[192,703],[172,687],[103,663],[44,629],[9,583],[-88,541],[-128,496]],"difficulty":"easy","glade":false,"lit":false,"length_m":583,"drop_m":93,"maxSlope_deg":19},
+{"id":"143792514","name":"Upper Applejack","path":[[379,672],[394,662],[441,632],[481,593],[487,553],[511,530],[483,466],[469,403],[378,313],[360,271],[370,165],[317,29],[302,5]],"difficulty":"intermediate","glade":false,"lit":false,"length_m":810,"drop_m":158,"maxSlope_deg":19},
+{"id":"143792516","name":"Crosstown","path":[[-146,456],[-135,424],[-116,377],[-63,330],[-31,299],[-2,277],[21,249],[95,187],[137,188],[173,133],[202,89],[293,42],[307,-13],[386,-181]],"difficulty":"easy","glade":false,"lit":false,"length_m":878,"drop_m":82,"maxSlope_deg":22},
+{"id":"143792518","name":"Lucifer's Leap","path":[[394,662],[398,649],[389,549],[352,503],[307,463],[293,455],[181,158],[173,133]],"difficulty":"advanced","glade":false,"lit":false,"length_m":611,"drop_m":144,"maxSlope_deg":25},
+{"id":"143793257","name":"Downspout","path":[[-390,410],[-374,306],[-346,249],[-330,215],[-317,160],[-334,67],[-326,20],[-356,-91],[-382,-141],[-401,-221],[-358,-329],[-328,-360],[-278,-388],[-257,-404],[-261,-432],[-283,-445]],"difficulty":"advanced","glade":false,"lit":false,"length_m":980,"drop_m":207,"maxSlope_deg":23},
+{"id":"143793258","name":"Freewheeler","path":[[-349,491],[-372,435],[-390,410],[-415,376],[-535,58],[-491,-55],[-450,-225],[-468,-322],[-420,-409],[-335,-456],[-317,-461]],"difficulty":"intermediate","glade":false,"lit":false,"length_m":1107,"drop_m":218,"maxSlope_deg":19},
+{"id":"143793259","name":"West Way","path":[[-199,-32],[-249,-404],[-234,-420]],"difficulty":"advanced","glade":false,"lit":false,"length_m":408,"drop_m":94,"maxSlope_deg":18},
+{"id":"143793261","name":"Chute","path":[[-28,-10],[-43,-32],[-64,-108],[-45,-147],[-33,-205]],"difficulty":"advanced","glade":false,"lit":false,"length_m":213,"drop_m":47,"maxSlope_deg":17},
+{"id":"143793262","name":"Fiddler","path":[[-183,481],[-236,307],[-278,204],[-291,114],[-312,82],[-334,67]],"difficulty":"intermediate","glade":false,"lit":false,"length_m":454,"drop_m":64,"maxSlope_deg":15},
+{"id":"143793263","name":"Lower Applejack","path":[[302,5],[275,-27],[246,-122],[206,-163],[183,-271],[99,-369],[85,-427],[54,-475],[18,-480]],"difficulty":"intermediate","glade":false,"lit":false,"length_m":604,"drop_m":121,"maxSlope_deg":18},
+{"id":"143793264","name":"Dipsy","path":[[436,-18],[391,-7],[369,-9],[305,-142],[239,-255],[188,-333],[140,-382],[136,-440],[111,-463],[70,-483],[55,-496],[63,-521]],"difficulty":"intermediate","glade":false,"lit":false,"length_m":706,"drop_m":128,"maxSlope_deg":21},
+{"id":"143793267","name":"Uptown","path":[[-340,513],[-335,563],[-297,667],[-274,680],[-257,670],[-228,575],[-203,539],[-183,481],[-179,469],[-135,424]],"difficulty":"easy","glade":false,"lit":false,"length_m":491,"drop_m":51,"maxSlope_deg":16},
+{"id":"143793268","name":"Twist","path":[[-116,377],[-148,340],[-143,278],[-160,220],[-164,127],[-194,-6],[-199,-32]],"difficulty":"intermediate","glade":false,"lit":false,"length_m":434,"drop_m":73,"maxSlope_deg":12},
+{"id":"143793269","name":"Nut Hatch","path":[[-63,330],[-61,304],[-28,-10],[-2,-128],[-33,-205],[-56,-261],[-27,-352],[-55,-391],[-73,-463]],"difficulty":"easy","glade":false,"lit":false,"length_m":841,"drop_m":166,"maxSlope_deg":19},
+{"id":"143793270","name":"Main Street","path":[[-91,478],[-87,426],[-105,191],[-135,-246],[-113,-435]],"difficulty":"intermediate","glade":false,"lit":false,"length_m":936,"drop_m":192,"maxSlope_deg":21},
+{"id":"143900782","name":"Cruiser","path":[[445,-35],[413,-114],[386,-181],[331,-299],[228,-399],[124,-536],[97,-543]],"difficulty":"easy","glade":false,"lit":false,"length_m":643,"drop_m":124,"maxSlope_deg":23},
+{"id":"143900786","name":"Hob Nob","path":[[173,133],[170,128],[169,127],[110,64],[123,-6],[111,-64],[98,-111],[74,-215],[-18,-468],[-28,-480]],"difficulty":"intermediate","glade":false,"lit":false,"length_m":678,"drop_m":135,"maxSlope_deg":23},
+{"id":"255835855","name":"Paddy's","path":[[-238,-580],[-222,-587],[-98,-552],[-77,-530]],"difficulty":"novice","glade":false,"lit":false,"length_m":177,"drop_m":14,"maxSlope_deg":11},
+{"id":"434796044","name":"Race Course","path":[[-82,-139],[-87,-203],[-91,-303],[-97,-419],[-93,-437]],"difficulty":"advanced","glade":false,"lit":false,"length_m":308,"drop_m":73,"maxSlope_deg":19}
+]
+}

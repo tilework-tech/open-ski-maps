@@ -1,0 +1,13 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"96606623","name":"Pocono Lift","path":[[-304,17],[-302,50],[-296,125],[-291,190],[-285,260]],"archetype":"quad","seats":4,"detachable":false,"rise_m":26,"minutes":1.8,"estimated":true,"terminal":"plain"},
+{"id":"96606624","name":"D-Lift II","path":[[-158,-490],[-159,-443],[-162,-369],[-164,-288],[-167,-205],[-170,-118],[-173,-25],[-174,22],[-178,110],[-181,209],[-183,256]],"archetype":"double","seats":2,"detachable":false,"rise_m":119,"minutes":5.5,"estimated":true,"terminal":"plain"},
+{"id":"96606631","name":"D-Lift I","path":[[-148,-490],[-150,-443],[-153,-368],[-155,-288],[-158,-205],[-161,-118],[-164,-25],[-166,20],[-169,111],[-173,210],[-174,258]],"archetype":"double","seats":2,"detachable":false,"rise_m":119,"minutes":5.5,"estimated":true,"terminal":"plain"},
+{"id":"96606634","name":"Tobyhanna Lift","path":[[11,-448],[3,-338],[-1,-278],[-6,-223],[-10,-161],[-13,-119],[-18,-49],[-21,-9],[-23,21],[-29,92],[-35,175],[-39,233]],"archetype":"quad","seats":4,"detachable":false,"rise_m":123,"minutes":5,"estimated":true,"terminal":"plain"},
+{"id":"96606635","name":"Snow Monsters Carpet","path":[[-158,262],[-162,236]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":1,"minutes":0.6,"estimated":true,"terminal":"plain"},
+{"id":"96606638","name":"Paradise Lift","path":[[274,-436],[278,-381],[288,-259],[296,-174],[311,8],[317,84],[330,231],[338,329],[341,364]],"archetype":"quad","seats":4,"detachable":false,"rise_m":160,"minutes":5.9,"estimated":true,"terminal":"plain"},
+{"id":"96606641","name":"A Lift","path":[[131,-428],[125,-365],[120,-315],[105,-160],[99,-100],[92,-19],[87,23],[77,103],[70,158],[65,206]],"archetype":"quad","seats":4,"detachable":false,"rise_m":130,"minutes":4.7,"estimated":true,"terminal":"plain"}
+]
+}

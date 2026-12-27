@@ -1,0 +1,463 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "bromont-qc",
+  "name": "Bromont",
+  "slug": "bromont",
+  "region": "Ice Coast",
+  "state": "Québec",
+  "country": "CA",
+  "website": "https://www.bromontmontagne.com/",
+  "center": [
+    45.29137,
+    -72.63667
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -72.65156,
+    45.27815,
+    -72.62242,
+    45.30357
+  ],
+  "elevation": {
+    "base_m": 182,
+    "summit_m": 547
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lighting tags"
+  },
+  "lifts": {
+    "198872993": {
+      "name": "4 (L'Express du Village)",
+      "archetype": "chondola",
+      "seats": 6,
+      "detachable": true
+    },
+    "198872994": {
+      "name": "2 (Mt Soleil)",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false
+    },
+    "198872995": {
+      "name": "3 (La Directe)",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false
+    },
+    "198872996": {
+      "name": "1a (Tapis Magique)",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false
+    },
+    "332075947": {
+      "name": "7 (Versant du Midi)",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false
+    },
+    "332075948": {
+      "name": "8 (Versant de la Côte Ouest)",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false
+    },
+    "332075949": {
+      "name": "9 (Versant des Cantons)",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false
+    },
+    "332075950": {
+      "name": "6 (Express des Épinettes)",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": true
+    },
+    "332075960": {
+      "name": "5 (L'Express du Lac)",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": true
+    },
+    "1031494796": {
+      "name": "1b (Tapis Magique)",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false
+    },
+    "1031494797": {
+      "name": "1c (Tapis Magique)",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false
+    }
+  },
+  "corridors": {
+    "13371881": "L'Aigre-Douce",
+    "13371882": "La BBQ",
+    "13371883": "L'Épicée",
+    "13371959": "La Mielleuse"
+  },
+  "routes": {
+    "758138607": {
+      "name": "Calgary",
+      "kind": "tour"
+    },
+    "877672078": {
+      "name": "Miami",
+      "kind": "tour"
+    },
+    "877672089": {
+      "name": "Cornwall",
+      "kind": "tour"
+    },
+    "1366057661": {
+      "name": "Mielleuse",
+      "kind": "tour"
+    },
+    "1450682463": {
+      "name": "Trois-Rivieres",
+      "kind": "tour"
+    },
+    "1451000101": {
+      "name": "Chambly",
+      "kind": "tour"
+    },
+    "1451000503": {
+      "name": "Saint-Tite",
+      "kind": "tour"
+    },
+    "1451000975": {
+      "name": "Lavel",
+      "kind": "tour"
+    },
+    "1451001210": {
+      "name": "Saint-Lambert",
+      "kind": "tour"
+    },
+    "1451001586": {
+      "name": "Jasper",
+      "kind": "tour"
+    },
+    "1451002079": {
+      "name": "Grizzly",
+      "kind": "tour"
+    },
+    "1451002245": {
+      "name": "Foret des Cantons",
+      "kind": "tour"
+    },
+    "1451002267": {
+      "name": "Vernon",
+      "kind": "tour"
+    },
+    "1451002300": {
+      "name": "Kewlona",
+      "kind": "tour"
+    },
+    "1451002434": {
+      "name": "Moose Jaw",
+      "kind": "tour"
+    },
+    "1451003094": {
+      "name": "Cincinnati",
+      "kind": "tour"
+    },
+    "1451003242": {
+      "name": "Atlanta",
+      "kind": "tour"
+    },
+    "1451004816": {
+      "name": "Hartford",
+      "kind": "tour"
+    },
+    "1451004817": {
+      "name": "Fredericton",
+      "kind": "tour"
+    },
+    "1451004818": {
+      "name": "Wells",
+      "kind": "tour"
+    },
+    "1451004819": {
+      "name": "Halifax",
+      "kind": "tour"
+    },
+    "1451004820": {
+      "name": "Markham",
+      "kind": "tour"
+    },
+    "1451004821": {
+      "name": "Kitchener",
+      "kind": "tour"
+    },
+    "1451004823": {
+      "name": "Hearst",
+      "kind": "tour"
+    },
+    "1451004824": {
+      "name": "Pembroke",
+      "kind": "tour"
+    }
+  },
+  "backcountry": {
+    "1450682463": {
+      "accessLabel": "Area perimeter only · no descent mapped"
+    },
+    "1451000101": {
+      "accessLabel": "Area perimeter only · no descent mapped"
+    },
+    "1451000503": {
+      "accessLabel": "Area perimeter only · no descent mapped"
+    },
+    "1451000975": {
+      "accessLabel": "Area perimeter only · no descent mapped"
+    },
+    "1451001210": {
+      "accessLabel": "Area perimeter only · no descent mapped"
+    },
+    "1451001586": {
+      "accessLabel": "Area perimeter only · no descent mapped"
+    },
+    "1451002079": {
+      "accessLabel": "Area perimeter only · no descent mapped"
+    },
+    "1451002245": {
+      "accessLabel": "Area perimeter only · no descent mapped"
+    },
+    "1451002267": {
+      "accessLabel": "Area perimeter only · no descent mapped"
+    },
+    "1451002300": {
+      "accessLabel": "Area perimeter only · no descent mapped"
+    },
+    "1451002434": {
+      "accessLabel": "Area perimeter only · no descent mapped"
+    },
+    "1451003094": {
+      "accessLabel": "Area perimeter only · no descent mapped"
+    },
+    "1451003242": {
+      "accessLabel": "Area perimeter only · no descent mapped"
+    },
+    "1451004816": {
+      "accessLabel": "Area perimeter only · no descent mapped"
+    },
+    "1451004817": {
+      "accessLabel": "Area perimeter only · no descent mapped"
+    },
+    "1451004818": {
+      "accessLabel": "Area perimeter only · no descent mapped"
+    },
+    "1451004819": {
+      "accessLabel": "Area perimeter only · no descent mapped"
+    },
+    "1451004820": {
+      "accessLabel": "Area perimeter only · no descent mapped"
+    },
+    "1451004821": {
+      "accessLabel": "Area perimeter only · no descent mapped"
+    },
+    "1451004823": {
+      "accessLabel": "Area perimeter only · no descent mapped"
+    },
+    "1451004824": {
+      "accessLabel": "Area perimeter only · no descent mapped"
+    }
+  },
+  "lodges": {
+    "76960277": {
+      "name": "Chalet du Village",
+      "url": "https://www.bromontmontagne.com/",
+      "description": "Village base beside the chair and cabin loading area."
+    },
+    "843267761": {
+      "name": "Chalet du Sommet",
+      "url": "https://www.bromontmontagne.com/",
+      "description": "Upper chalet on Mont Brome, near the hybrid lift."
+    }
+  },
+  "places": {
+    "Mont Brome": {
+      "description": "Mapped peak · elevation from the local lidar grid.",
+      "url": "https://www.bromontmontagne.com/"
+    }
+  },
+  "roads": [
+    "Boulevard de Bromont",
+    "Chemin de Gaspé",
+    "Rue Champlain",
+    "Rue de Châteauguay",
+    "Rue de Montréal"
+  ],
+  "areas": [
+    {
+      "name": "Chalet du Sommet",
+      "coordinates": [
+        45.289381,
+        -72.638327
+      ]
+    },
+    {
+      "name": "Chalet du Village",
+      "coordinates": [
+        45.301178,
+        -72.637154
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "All terrain",
+      "icon": "peak",
+      "target": [
+        -201,
+        -148
+      ],
+      "elevation_m": 215,
+      "eye": [
+        1356,
+        3710,
+        -3989
+      ],
+      "width_m": 3528,
+      "narrow": {
+        "target": [
+          -321,
+          -103
+        ],
+        "elevation_m": 203,
+        "eye": [
+          773,
+          4638,
+          -5153
+        ]
+      }
+    },
+    {
+      "name": "Village",
+      "icon": "camera",
+      "target": [
+        -46,
+        -416
+      ],
+      "elevation_m": 369,
+      "eye": [
+        73,
+        1254,
+        -1397
+      ],
+      "width_m": 1845
+    },
+    {
+      "name": "Mont Soleil",
+      "icon": "camera",
+      "target": [
+        304,
+        -1131
+      ],
+      "elevation_m": 245,
+      "eye": [
+        -802,
+        686,
+        -101
+      ],
+      "width_m": 1041
+    },
+    {
+      "name": "Lac",
+      "icon": "camera",
+      "target": [
+        508,
+        262
+      ],
+      "elevation_m": 396,
+      "eye": [
+        1203,
+        1074,
+        66
+      ],
+      "width_m": 1585
+    },
+    {
+      "name": "Épinettes",
+      "icon": "camera",
+      "target": [
+        670,
+        686
+      ],
+      "elevation_m": 372,
+      "eye": [
+        858,
+        970,
+        -700
+      ],
+      "width_m": 1446
+    },
+    {
+      "name": "Midi",
+      "icon": "camera",
+      "target": [
+        -239,
+        1176
+      ],
+      "elevation_m": 400,
+      "eye": [
+        -885,
+        853,
+        438
+      ],
+      "width_m": 1281
+    },
+    {
+      "name": "Côte Ouest",
+      "icon": "camera",
+      "target": [
+        -634,
+        1042
+      ],
+      "elevation_m": 403,
+      "eye": [
+        -141,
+        748,
+        833
+      ],
+      "width_m": 1108
+    },
+    {
+      "name": "Cantons",
+      "icon": "camera",
+      "target": [
+        -886,
+        -334
+      ],
+      "elevation_m": 341,
+      "eye": [
+        -543,
+        1464,
+        -1631
+      ],
+      "width_m": 2217
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        45.2892105,
+        -72.6376006
+      ],
+      "elevation_m": 547
+    },
+    "base": {
+      "coordinates": [
+        45.3011881,
+        -72.6371576
+      ],
+      "elevation_m": 188
+    },
+    "nws": null
+  }
+}

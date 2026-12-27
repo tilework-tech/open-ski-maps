@@ -1,0 +1,23 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"392376108","name":"Lower Thunder","difficulty":"advanced","path":[[356,-138],[444,-133],[569,-140],[650,-141],[663,-182],[641,-225],[602,-262]],"lit":false,"glade":false,"length_m":444,"drop_m":57,"maxSlope_deg":23},
+{"id":"392376109","name":"Upper Thunder","difficulty":"advanced","path":[[-242,229],[-227,228],[-218,223],[349,-118]],"lit":false,"glade":false,"length_m":697,"drop_m":116,"maxSlope_deg":22},
+{"id":"392376110","name":"Short Cut","difficulty":"intermediate","path":[[135,-173],[232,-157],[356,-138]],"lit":false,"glade":false,"length_m":226,"drop_m":30,"maxSlope_deg":19},
+{"id":"392376111","name":"Cruisin'","difficulty":"easy","path":[[287,-321],[333,-340],[411,-341],[495,-306],[557,-262],[587,-269],[602,-262]],"lit":false,"glade":false,"length_m":344,"drop_m":37,"maxSlope_deg":23},
+{"id":"392376112","name":"Lower Eagle Pass","difficulty":"easy","path":[[345,-153],[333,-199],[300,-260],[303,-311]],"lit":false,"glade":false,"length_m":169,"drop_m":20,"maxSlope_deg":12},
+{"id":"392376113","name":"Devil's Dip","difficulty":"advanced","path":[[156,-176],[183,-188],[291,-255],[289,-312]],"lit":false,"glade":false,"length_m":219,"drop_m":46,"maxSlope_deg":23},
+{"id":"392376114","name":"Devil's Bowl","difficulty":"advanced","path":[[197,-187],[250,-190],[275,-209],[280,-235]],"lit":false,"glade":false,"length_m":114,"drop_m":25,"maxSlope_deg":25},
+{"id":"392376115","name":"Sheldon's Way","difficulty":"intermediate","path":[[114,10],[106,-42],[97,-75]],"lit":false,"glade":false,"length_m":87,"drop_m":8,"maxSlope_deg":14},
+{"id":"392376116","name":"Grizzly","difficulty":"intermediate","path":[[-64,92],[-14,21],[83,-70],[152,-162]],"lit":false,"glade":false,"length_m":339,"drop_m":55,"maxSlope_deg":21},
+{"id":"392376117","name":"Upper Polar Bear","difficulty":"intermediate","path":[[-132,88],[-90,81],[-85,54],[-11,-30],[111,-144],[136,-165]],"lit":false,"glade":false,"length_m":387,"drop_m":65,"maxSlope_deg":23},
+{"id":"392376118","name":"Lower Polar Bear","difficulty":"advanced","path":[[135,-180],[198,-248],[226,-322]],"lit":false,"glade":false,"length_m":178,"drop_m":46,"maxSlope_deg":26},
+{"id":"392376119","name":"Screaming Demon","difficulty":"expert","path":[[-75,-247],[24,-341],[78,-348],[265,-328]],"lit":false,"glade":false,"length_m":386,"drop_m":63,"maxSlope_deg":28},
+{"id":"392376120","name":"Lower Jamboree","difficulty":"easy","path":[[-83,-231],[-23,-209],[60,-194],[135,-173]],"lit":false,"glade":false,"length_m":227,"drop_m":15,"maxSlope_deg":10},
+{"id":"392376121","name":"Upper Jamboree","difficulty":"intermediate","path":[[-177,89],[-166,-16],[-123,-94],[-88,-127],[-88,-193],[-69,-222]],"lit":false,"glade":false,"length_m":348,"drop_m":58,"maxSlope_deg":19},
+{"id":"392376122","name":"Whispering Run","difficulty":"easy","path":[[-248,-77],[-327,-149],[-348,-194],[-299,-221],[-201,-240],[-119,-244],[-79,-237]],"lit":false,"glade":false,"length_m":437,"drop_m":37,"maxSlope_deg":12},
+{"id":"392376123","name":"Snowbird","difficulty":"easy","path":[[-270,246],[-204,93],[-224,15],[-237,-12],[-200,-80]],"lit":false,"glade":false,"length_m":357,"drop_m":43,"maxSlope_deg":19},
+{"id":"1222881663","name":"Terrain Park","difficulty":"intermediate","path":[[-184,111],[-169,103],[-148,81],[-113,47],[-68,-8],[-47,-46],[-11,-85],[29,-95],[60,-129],[116,-168]],"lit":false,"glade":false,"length_m":426,"drop_m":73,"maxSlope_deg":18}
+]
+}

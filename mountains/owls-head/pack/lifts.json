@@ -1,0 +1,12 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"258804438","name":"Bleu","path":[[-295,-289],[-307,-252],[-355,-104],[-405,53],[-438,153],[-471,255],[-492,321],[-515,390],[-528,431]],"archetype":"double","seats":2,"detachable":false,"rise_m":182,"minutes":5.7,"estimated":true,"terminal":"plain","aliases":["Blue Chair"]},
+{"id":"258804439","name":"Sommet","path":[[-247,-269],[-246,-188],[-246,-137],[-246,-25],[-245,68],[-245,83],[-245,188],[-245,246],[-244,334],[-244,407],[-244,432],[-244,563],[-243,672],[-243,785],[-246,828]],"archetype":"quad","seats":4,"detachable":true,"rise_m":364,"minutes":3.9,"estimated":true,"terminal":"dome","aliases":["Main Quad"]},
+{"id":"258804440","name":"Familiale","path":[[-203,-418],[-182,-386],[-153,-343],[-126,-303],[-99,-261],[-70,-218],[-33,-161],[-3,-116],[7,-100]],"archetype":"quad","seats":4,"detachable":false,"rise_m":59,"minutes":2.8,"estimated":true,"terminal":"plain","aliases":["Little Quad"]},
+{"id":"258804441","name":"Tapis magique","path":[[-246,-444],[-294,-436]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":4,"minutes":1.2,"estimated":true,"terminal":"plain"},
+{"id":"258804443","name":"Du Lac","path":[[445,-576],[434,-531],[419,-473],[404,-410],[389,-350],[368,-267],[348,-184],[328,-107],[315,-53],[293,35],[278,96],[263,155],[248,216],[236,265],[228,297]],"archetype":"quad","seats":4,"detachable":false,"rise_m":204,"minutes":6.7,"estimated":true,"terminal":"plain","aliases":["Lake Chair"]},
+{"id":"258804445","name":"Panorama","path":[[420,-1073],[414,-1049],[403,-999],[387,-928],[369,-853],[346,-753],[327,-672],[313,-610],[297,-541],[283,-480],[257,-369],[223,-222],[203,-137],[181,-41]],"archetype":"quad","seats":4,"detachable":true,"rise_m":175,"minutes":3.6,"estimated":true,"terminal":"dome","aliases":["Black Chair"]}
+]
+}

@@ -1,0 +1,213 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "plattekill",
+  "name": "Plattekill Mountain",
+  "slug": "plattekill",
+  "region": "Ice Coast",
+  "state": "New York",
+  "country": "US",
+  "website": "https://plattekill.com/",
+  "center": [
+    42.28738,
+    -74.65691
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -74.66307,
+    42.28005,
+    -74.64954,
+    42.2958
+  ],
+  "elevation": {
+    "summit_m": 1009,
+    "base_m": 711
+  },
+  "lifts": {
+    "256602795": {
+      "name": "Sunshine Triple Chair",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "256602796": {
+      "name": "Northface Double Chair",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "trails": {
+    "882156007": {
+      "difficulty": null
+    },
+    "882156019": {
+      "glade": true,
+      "width_m": 20
+    }
+  },
+  "routes": {
+    "856144396": {
+      "name": "cross country ski trail",
+      "kind": "hike"
+    },
+    "856144397": {
+      "name": "cross country ski trail",
+      "kind": "hike"
+    },
+    "1132087459": {
+      "name": "Forest track",
+      "kind": "track"
+    }
+  },
+  "backcountry": {
+    "856144396": {
+      "accessLabel": "Mapped cross-country ski trail · Verify winter access"
+    },
+    "856144397": {
+      "accessLabel": "Mapped cross-country ski trail · Verify winter access"
+    }
+  },
+  "lodges": {
+    "1467340946": {
+      "name": "Plattekill Base Lodge",
+      "url": "https://plattekill.com/",
+      "description": "Between the parking area and the Sunshine Triple in Roxbury.",
+      "dining": "Check dining hours at the lodge.",
+      "services": "Main base area"
+    }
+  },
+  "roads": [
+    "Plattekill Road",
+    "State Highway 30"
+  ],
+  "areas": [
+    {
+      "name": "North Plattekill",
+      "coordinates": [
+        42.285525,
+        -74.66353
+      ]
+    },
+    {
+      "name": "Plattekill Base Lodge",
+      "coordinates": [
+        42.290315,
+        -74.65326
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Plattekill",
+      "target": [
+        0,
+        -68
+      ],
+      "elevation_m": 781.6129032258065,
+      "eye": [
+        2170,
+        1273,
+        -391
+      ],
+      "narrow": {
+        "target": [
+          -51,
+          -193
+        ],
+        "elevation_m": 877.741935483871,
+        "eye": [
+          4152,
+          2041,
+          -260
+        ]
+      },
+      "readout": [
+        -546,
+        206
+      ],
+      "width_m": 3183,
+      "icon": "peak"
+    },
+    {
+      "name": "Blockbuster",
+      "target": [
+        -40,
+        -320
+      ],
+      "elevation_m": 856.4516129032259,
+      "eye": [
+        1170,
+        540,
+        -560
+      ],
+      "readout": [
+        -40,
+        -320
+      ],
+      "width_m": 1756,
+      "icon": "camera"
+    },
+    {
+      "name": "Sunshine Triple",
+      "target": [
+        -78,
+        -575
+      ],
+      "elevation_m": 882.9032258064516,
+      "eye": [
+        1210,
+        650,
+        480
+      ],
+      "readout": [
+        -78,
+        -575
+      ],
+      "width_m": 1819,
+      "icon": "camera"
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        -35,
+        -126
+      ],
+      "elevation_m": 882.258064516129,
+      "eye": [
+        0,
+        3120,
+        1
+      ],
+      "readout": [
+        -35,
+        -126
+      ],
+      "width_m": 3900,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        42.285525,
+        -74.66353
+      ],
+      "elevation_m": 1009
+    },
+    "base": {
+      "coordinates": [
+        42.290315,
+        -74.65326
+      ],
+      "elevation_m": 715
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/BGM/107,72/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KMSV/observations?limit=100",
+      "label": "NWS Binghamton and KMSV"
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"142855038","name":"Melon Patch","difficulty":"easy","path":[[563,208],[645,194]],"lit":false,"glade":false,"length_m":85,"drop_m":16,"maxSlope_deg":15},
+{"id":"256100177","name":"The Cure","difficulty":"expert","path":[[-386,487],[-333,505],[-320,498],[-302,508],[-269,522],[-228,537],[-204,543],[-181,534],[-160,515],[-134,512],[-109,498],[-92,478],[-80,460],[-61,449],[-37,441],[-13,413]],"lit":false,"glade":false,"length_m":456,"drop_m":114,"maxSlope_deg":35},
+{"id":"256436652","name":"Holy Mackerel","difficulty":"intermediate","path":[[-374,423],[-371,413],[-381,400],[-385,389],[-382,363],[-385,320],[-384,294],[-380,281],[-373,275],[-357,274],[-339,280],[-319,296],[-279,324],[-241,347],[-200,365],[-165,380],[-114,395],[-96,399],[-71,404],[-36,414],[-13,413],[7,411],[38,413],[54,411],[69,404],[75,400],[109,367],[120,344],[138,332],[151,332],[167,321],[181,299],[186,272],[198,263],[223,267],[249,282],[278,314],[321,339]],"lit":false,"glade":false,"length_m":1009,"drop_m":209,"maxSlope_deg":28},
+{"id":"256436763","name":"Frolic","difficulty":"easy","path":[[-419,174],[-388,212],[-329,240],[-299,254],[-252,283],[-178,289],[-87,282],[-73,281],[-62,280],[55,207],[82,195],[131,172],[225,187],[293,200],[327,242],[378,298]],"lit":false,"glade":false,"length_m":930,"drop_m":186,"maxSlope_deg":29},
+{"id":"256437313","name":"Crossover","difficulty":"intermediate","path":[[-96,399],[-78,363],[-75,344],[-73,322],[-73,281]],"lit":false,"glade":false,"length_m":124,"drop_m":21,"maxSlope_deg":21},
+{"id":"256437617","name":"Slip Thru","difficulty":"intermediate","path":[[-78,363],[-60,370],[-35,363],[-15,360],[8,339],[47,339],[60,340],[76,345],[98,346],[120,344]],"lit":false,"glade":false,"length_m":217,"drop_m":53,"maxSlope_deg":21},
+{"id":"256437928","name":"Northwest Passage","difficulty":"easy","path":[[-647,-24],[-588,34],[-566,61],[-547,82],[-518,114],[-488,136],[-451,159],[-419,174]],"lit":false,"glade":false,"length_m":309,"drop_m":44,"maxSlope_deg":16},
+{"id":"256438813","name":"Alley","difficulty":"intermediate","path":[[-419,174],[-392,166],[-364,171],[-345,177],[-310,175],[-270,172],[-231,171],[-183,181],[-144,165],[-119,152],[-106,156],[-77,156],[-58,148],[-40,139],[21,110],[55,95],[85,77]],"lit":false,"glade":false,"length_m":550,"drop_m":134,"maxSlope_deg":23},
+{"id":"256438843","name":"Chute","difficulty":"intermediate","path":[[-87,282],[-71,209],[-58,148]],"lit":false,"glade":false,"length_m":141,"drop_m":33,"maxSlope_deg":19},
+{"id":"256438880","name":"Turtle Back","difficulty":"intermediate","path":[[82,195],[67,148],[62,115],[71,95],[85,77],[100,63]],"lit":false,"glade":false,"length_m":153,"drop_m":36,"maxSlope_deg":21},
+{"id":"256439432","name":"Banister","difficulty":null,"path":[[100,63],[114,34],[137,10],[204,-45],[253,-94],[291,-135],[303,-159],[317,-218],[336,-273],[356,-343]],"lit":false,"glade":false,"length_m":507,"drop_m":100,"maxSlope_deg":20},
+{"id":"256440222","name":"Inchworm","difficulty":"easy","path":[[100,63],[117,57],[136,60],[148,65],[175,84],[191,107],[213,127],[238,142],[261,161],[287,190],[293,200]],"lit":false,"glade":false,"length_m":254,"drop_m":29,"maxSlope_deg":30},
+{"id":"256441312","name":"Brandt Pass","difficulty":"easy","path":[[293,200],[382,190],[462,190],[503,211],[531,242],[558,275]],"lit":false,"glade":false,"length_m":308,"drop_m":66,"maxSlope_deg":22},
+{"id":"256442942","name":"Race Face","difficulty":"intermediate","path":[[360,411],[689,375]],"lit":false,"glade":false,"length_m":341,"drop_m":81,"maxSlope_deg":20},
+{"id":"256444554","name":"Mach","difficulty":"intermediate","path":[[-419,174],[-383,140],[-293,96],[-249,84],[-196,60],[-134,-3],[3,-135],[128,-216],[228,-260],[298,-299],[338,-358]],"lit":false,"glade":false,"length_m":974,"drop_m":239,"maxSlope_deg":32},
+{"id":"256444562","name":"Go-Go","difficulty":"intermediate","path":[[-196,60],[-72,68],[-37,75],[2,88],[55,95]],"lit":false,"glade":false,"length_m":264,"drop_m":67,"maxSlope_deg":23},
+{"id":"256445392","name":"Evergreen Pass","difficulty":"easy","path":[[-588,34],[-519,11],[-489,-9],[-477,-40],[-472,-85]],"lit":false,"glade":false,"length_m":191,"drop_m":36,"maxSlope_deg":20},
+{"id":"256445614","name":"Midway","difficulty":"easy","path":[[-472,-85],[-443,-87],[-384,-109],[-334,-145],[-235,-189],[6,-287],[262,-386]],"lit":false,"glade":false,"length_m":829,"drop_m":227,"maxSlope_deg":26},
+{"id":"256446066","name":"Front Yard","difficulty":"intermediate","path":[[-624,-96],[-597,-83],[-558,-63],[-530,-69],[-472,-85]],"lit":false,"glade":false,"length_m":169,"drop_m":38,"maxSlope_deg":25},
+{"id":"256446067","name":"Gleason's Road","difficulty":"intermediate","path":[[-594,-154],[-560,-148],[-528,-125],[-495,-100],[-472,-85]],"lit":false,"glade":false,"length_m":146,"drop_m":28,"maxSlope_deg":20},
+{"id":"256446312","name":"A.O.A","difficulty":"advanced","path":[[-647,-24],[-650,-40],[-642,-64],[-624,-96],[-594,-154],[-595,-178],[-576,-259],[-552,-303],[-514,-333],[-466,-346],[-358,-343],[-260,-373],[-202,-377],[-113,-393],[-68,-412],[13,-439],[64,-454],[148,-443],[217,-417]],"lit":false,"glade":false,"length_m":1140,"drop_m":270,"maxSlope_deg":26},
+{"id":"256446514","name":"Connection","difficulty":"intermediate","path":[[-113,-393],[-85,-377],[-66,-362],[-49,-349],[-24,-324],[6,-287]],"lit":false,"glade":false,"length_m":163,"drop_m":20,"maxSlope_deg":17},
+{"id":"663551858","name":"Gnar Wall","difficulty":"advanced","path":[[69,404],[298,379]],"lit":false,"glade":false,"length_m":242,"drop_m":74,"maxSlope_deg":31},
+{"id":"909349859","name":"Coy Dog","difficulty":"intermediate","path":[[-299,254],[-259,233],[-231,232],[-205,224],[-195,206],[-183,181]],"lit":false,"glade":false,"length_m":155,"drop_m":41,"maxSlope_deg":21},
+{"id":"909349860","name":"The Meadows","difficulty":"easy","path":[[-396,453],[-432,391],[-465,336],[-490,289],[-468,221],[-419,174]],"lit":false,"glade":false,"length_m":333,"drop_m":50,"maxSlope_deg":19}
+]
+}

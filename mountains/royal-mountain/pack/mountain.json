@@ -1,0 +1,247 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "royal-mountain",
+  "slug": "royal-mountain",
+  "name": "Royal Mountain",
+  "region": "Ice Coast",
+  "state": "New York",
+  "country": "US",
+  "website": "https://www.royalmountain.com/",
+  "center": [
+    43.08362,
+    -74.50713
+  ],
+  "bounds": [
+    -74.58081291784355,
+    43.02961168271914,
+    -74.43344708215646,
+    43.137628317280864
+  ],
+  "timezone": "America/New_York",
+  "projection": {
+    "origin": [
+      43.08362,
+      -74.50713
+    ],
+    "metersPerDegree": [
+      111094,
+      81430
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 531,
+    "base_m": 372
+  },
+  "stats": {
+    "lifts": 4,
+    "trails": 22,
+    "vertical_m": 159,
+    "trailLength_km": 7.1,
+    "easy": 5,
+    "intermediate": 3,
+    "advanced": 7,
+    "expert": 7,
+    "glades": 8,
+    "lit": 0,
+    "longestRun_m": 727
+  },
+  "nightSkiing": {
+    "available": null,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Lodge",
+      "point": [
+        229,
+        221
+      ]
+    },
+    {
+      "name": "Hadley",
+      "point": [
+        -207,
+        160
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Royal",
+      "target": [
+        71,
+        93
+      ],
+      "elevation_m": 418.38709677419354,
+      "eye": [
+        1064,
+        438,
+        -87
+      ],
+      "width_m": 1442,
+      "narrow": {
+        "target": [
+          54,
+          11
+        ],
+        "elevation_m": 404.19354838709677,
+        "eye": [
+          1466,
+          616,
+          325
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Hadley",
+      "target": [
+        -33,
+        31
+      ],
+      "elevation_m": 455.1612903225806,
+      "eye": [
+        770,
+        286,
+        -135
+      ],
+      "width_m": 1041,
+      "icon": "camera"
+    },
+    {
+      "name": "Bunny Express",
+      "target": [
+        312,
+        306
+      ],
+      "elevation_m": 384.8387096774194,
+      "eye": [
+        355,
+        206,
+        40
+      ],
+      "width_m": 515,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        65,
+        20
+      ],
+      "elevation_m": 448.7096774193549,
+      "eye": [
+        0,
+        1570,
+        1
+      ],
+      "width_m": 1963,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        43.08218,
+        -74.509672
+      ],
+      "elevation_m": 531
+    },
+    "base": {
+      "coordinates": [
+        43.081631,
+        -74.504318
+      ],
+      "elevation_m": 397
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/ALY/44,79/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KALB/observations?limit=500",
+      "label": "NWS Albany and KALB"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Forest gaps filled from ESA WorldCover 2021 v200",
+      "url": "https://esa-worldcover.org/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo · NWS Albany and KALB",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T11:00:00.000Z",
+    "by": "convert/convert.mjs",
+    "osm": "2026-12-27T11:06:01Z",
+    "elevation": [
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_FEMA_R2_Northeast_2017/TIFF/USGS_one_meter_x53y478_NY_FEMA_R2_Northeast_2017.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_FEMA_R2_Northeast_2017/TIFF/USGS_one_meter_x54y477_NY_FEMA_R2_Northeast_2017.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_FEMA_R2_Northeast_2017/TIFF/USGS_one_meter_x54y478_NY_FEMA_R2_Northeast_2017.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_FEMA_R2_Northeast_2017/TIFF/USGS_one_meter_x53y477_NY_FEMA_R2_Northeast_2017.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_FEMAR2_Central_2018_D19/TIFF/USGS_1M_18_x53y478_NY_FEMAR2_Central_2018_D19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_FEMAR2_Central_2018_D19/TIFF/USGS_1M_18_x54y477_NY_FEMAR2_Central_2018_D19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_FEMAR2_Central_2018_D19/TIFF/USGS_1M_18_x53y477_NY_FEMAR2_Central_2018_D19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_FEMAR2_Central_2018_D19/TIFF/USGS_1M_18_x54y478_NY_FEMAR2_Central_2018_D19.tif"
+    ],
+    "warnings": [
+      "Status and waits are illustrative. Terrain flags and winter route access are unverified."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

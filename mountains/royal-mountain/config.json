@@ -1,0 +1,202 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "royal-mountain",
+  "name": "Royal Mountain",
+  "slug": "royal-mountain",
+  "region": "Ice Coast",
+  "state": "New York",
+  "country": "US",
+  "website": "https://www.royalmountain.com/",
+  "center": [
+    43.08362,
+    -74.50713
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -74.51157,
+    43.08002,
+    -74.50156,
+    43.08676
+  ],
+  "elevation": {
+    "summit_m": 531,
+    "base_m": 372
+  },
+  "lifts": {
+    "256603579": {
+      "name": "Bunny Express",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "256603580": {
+      "name": "Hadley Double",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "256603581": {
+      "name": "Kennedy Double",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "1496361443": {
+      "name": "Bunny Runner",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "routes": {
+    "1092251241": {
+      "name": "Spring Trail",
+      "kind": "hike"
+    },
+    "1092251243": {
+      "name": "Trail to Lake",
+      "kind": "hike"
+    }
+  },
+  "lodges": {
+    "818185652": {
+      "name": "Main Lodge",
+      "description": "At the base of Royal Mountain, near the Bunny Runner carpet.",
+      "dining": "Concessions and the Velcro Lounge. Check the ski area’s posted hours.",
+      "services": "3072 State Highway 10, Caroga Lake, NY",
+      "url": "https://www.royalmountain.com/"
+    }
+  },
+  "places": {
+    "Hadley landing": {
+      "kind": "station",
+      "coordinates": [
+        43.08218,
+        -74.509672
+      ]
+    }
+  },
+  "roads": [
+    "Capehorn Road",
+    "State Highway 10",
+    "State Highway 29A",
+    "State Highway 29",
+    "State Highway 10A"
+  ],
+  "areas": [
+    {
+      "name": "Lodge",
+      "coordinates": [
+        43.081631,
+        -74.504318
+      ]
+    },
+    {
+      "name": "Hadley",
+      "coordinates": [
+        43.08218,
+        -74.509672
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Royal",
+      "target": [
+        71,
+        93
+      ],
+      "elevation_m": 418.38709677419354,
+      "eye": [
+        1064,
+        438,
+        -87
+      ],
+      "width_m": 1442,
+      "narrow": {
+        "target": [
+          54,
+          11
+        ],
+        "elevation_m": 404.19354838709677,
+        "eye": [
+          1466,
+          616,
+          325
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Hadley",
+      "target": [
+        -33,
+        31
+      ],
+      "elevation_m": 455.1612903225806,
+      "eye": [
+        770,
+        286,
+        -135
+      ],
+      "width_m": 1041,
+      "icon": "camera"
+    },
+    {
+      "name": "Bunny Express",
+      "target": [
+        312,
+        306
+      ],
+      "elevation_m": 384.8387096774194,
+      "eye": [
+        355,
+        206,
+        40
+      ],
+      "width_m": 515,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        65,
+        20
+      ],
+      "elevation_m": 448.7096774193549,
+      "eye": [
+        0,
+        1570,
+        1
+      ],
+      "width_m": 1963,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        43.08218,
+        -74.509672
+      ],
+      "elevation_m": 531
+    },
+    "base": {
+      "coordinates": [
+        43.081631,
+        -74.504318
+      ],
+      "elevation_m": 397
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/ALY/44,79/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KALB/observations?limit=500",
+      "label": "NWS Albany and KALB"
+    }
+  }
+}

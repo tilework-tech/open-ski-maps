@@ -1,0 +1,248 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "elk-mountain",
+  "slug": "elk-mountain",
+  "name": "Elk Mountain Ski Resort",
+  "region": "Ice Coast",
+  "state": "Pennsylvania",
+  "country": "US",
+  "website": "https://www.elkskier.com/",
+  "center": [
+    41.71967,
+    -75.55791
+  ],
+  "bounds": [
+    -75.6300141183469,
+    41.66564903986747,
+    -75.4858058816531,
+    41.773690960132534
+  ],
+  "timezone": "America/New_York",
+  "projection": {
+    "origin": [
+      41.71967,
+      -75.55791
+    ],
+    "metersPerDegree": [
+      111068,
+      83213
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 814,
+    "base_m": 533
+  },
+  "stats": {
+    "lifts": 7,
+    "trails": 30,
+    "vertical_m": 281,
+    "trailLength_km": 17.1,
+    "easy": 6,
+    "intermediate": 11,
+    "advanced": 13,
+    "expert": 0,
+    "glades": 0,
+    "lit": 10,
+    "longestRun_m": 1891
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Base Lodge",
+      "point": [
+        372,
+        -400
+      ]
+    },
+    {
+      "name": "North Knob",
+      "point": [
+        -212,
+        479
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Elk Mountain",
+      "target": [
+        30,
+        -10
+      ],
+      "elevation_m": 637.0967741935484,
+      "eye": [
+        1008,
+        1479,
+        -2102
+      ],
+      "width_m": 3451,
+      "narrow": {
+        "target": [
+          -88,
+          -25
+        ],
+        "elevation_m": 766.1290322580645,
+        "eye": [
+          1286,
+          1937,
+          -2635
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "East chairs",
+      "target": [
+        180,
+        -68
+      ],
+      "elevation_m": 650,
+      "eye": [
+        780,
+        550,
+        -650
+      ],
+      "width_m": 1443,
+      "icon": "camera"
+    },
+    {
+      "name": "North Knob",
+      "target": [
+        -110,
+        220
+      ],
+      "elevation_m": 727.4193548387096,
+      "eye": [
+        -600,
+        640,
+        -550
+      ],
+      "width_m": 1294,
+      "icon": "camera"
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        25,
+        0
+      ],
+      "elevation_m": 682.258064516129,
+      "eye": [
+        0,
+        2180,
+        -1
+      ],
+      "width_m": 2725,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        41.715357,
+        -75.560458
+      ],
+      "elevation_m": 821
+    },
+    "base": {
+      "coordinates": [
+        41.723271,
+        -75.55344
+      ],
+      "elevation_m": 550
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/BGM/81,41/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KAVP/observations?limit=240",
+      "label": "NWS Binghamton and KAVP"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Forest gaps filled from ESA WorldCover 2021 v200",
+      "url": "https://esa-worldcover.org/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo · NWS Binghamton and KAVP",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Microsoft Global ML Building Footprints",
+      "url": "https://github.com/microsoft/GlobalMLBuildingFootprints",
+      "license": "ODbL-1.0"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T10:30:00.000Z",
+    "by": "convert/convert.mjs",
+    "osm": "2026-12-26T21:21:21Z",
+    "elevation": [
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/PA_Northcentral_2019_B19/TIFF/USGS_1M_18_x45y462_PA_Northcentral_2019_B19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/PA_Northcentral_2019_B19/TIFF/USGS_1M_18_x45y463_PA_Northcentral_2019_B19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/PA_Northcentral_2019_B19/TIFF/USGS_1M_18_x44y463_PA_Northcentral_2019_B19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/PA_Northcentral_2019_B19/TIFF/USGS_1M_18_x44y462_PA_Northcentral_2019_B19.tif"
+    ],
+    "warnings": [
+      "Status and waits are illustrative. Terrain flags and winter route access are unverified."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

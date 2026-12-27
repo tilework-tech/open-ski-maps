@@ -1,0 +1,374 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "sugar",
+  "name": "Sugar Mountain Resort",
+  "slug": "sugar",
+  "region": "Ice Coast",
+  "state": "North Carolina",
+  "country": "US",
+  "website": "https://skisugar.com/",
+  "center": [
+    36.12776,
+    -81.86687
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -81.87597,
+    36.12325,
+    -81.85813,
+    36.13163
+  ],
+  "elevation": {
+    "summit_m": 1595,
+    "base_m": 1237
+  },
+  "lifts": {
+    "256765880": null,
+    "256765881": null,
+    "256771700": {
+      "name": "Little Gray",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "256771701": {
+      "name": "Magic Carpet",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "256771702": {
+      "name": "Easy Street Express",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": true,
+      "terminal": "plain"
+    },
+    "256771703": {
+      "name": "Handle Tow",
+      "archetype": "surface",
+      "surface": "rope",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain",
+      "retired": true
+    },
+    "256771704": {
+      "name": "Big Birch",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "565055148": {
+      "name": "Summit Express",
+      "archetype": "six",
+      "seats": 6,
+      "detachable": true,
+      "terminal": "plain",
+      "minutes": 5
+    },
+    "565055164": {
+      "name": "GW Lift",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "1335778007": {
+      "name": "Oma's Express",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": true,
+      "terminal": "plain"
+    }
+  },
+  "corridors": {
+    "5480303": "Tanawha Trail",
+    "14314047": "Beacon Heights Trail"
+  },
+  "routes": {
+    "148359672": {
+      "name": "Tanawha Trail",
+      "kind": "hike"
+    },
+    "148359679": {
+      "name": "Tanawha Trail",
+      "kind": "hike"
+    },
+    "150283205": {
+      "name": "Tanawha Trail",
+      "kind": "hike"
+    },
+    "150283206": {
+      "name": "Tanawha Trail",
+      "kind": "hike"
+    },
+    "150283207": {
+      "name": "Tanawha Trail",
+      "kind": "hike"
+    },
+    "150283208": {
+      "name": "Tanawha Trail",
+      "kind": "hike"
+    },
+    "150283209": {
+      "name": "Tanawha Trail",
+      "kind": "hike"
+    },
+    "150283211": {
+      "name": "Tanawha Trail",
+      "kind": "hike"
+    },
+    "150283502": {
+      "name": "Tanawha Trail · Beacon Heights Trail",
+      "kind": "hike"
+    },
+    "307329812": {
+      "name": "Tanawha Trail",
+      "kind": "hike"
+    },
+    "307329815": {
+      "name": "Beacon Heights Trail",
+      "kind": "hike"
+    },
+    "307329817": {
+      "name": "Beacon Heights Trail",
+      "kind": "hike"
+    },
+    "453342704": {
+      "name": "Beacon Heights Trail",
+      "kind": "hike"
+    },
+    "606174113": {
+      "name": "Tanawha Trail",
+      "kind": "hike"
+    },
+    "606174114": {
+      "name": "Tanawha Trail",
+      "kind": "hike"
+    },
+    "606174121": {
+      "name": "Tanawha Trail",
+      "kind": "hike"
+    },
+    "606174123": {
+      "name": "Tanawha Trail",
+      "kind": "hike"
+    },
+    "606174124": {
+      "name": "Tanawha Trail",
+      "kind": "hike"
+    },
+    "606174125": {
+      "name": "Tanawha Trail",
+      "kind": "hike"
+    },
+    "606174126": {
+      "name": "Tanawha Trail",
+      "kind": "hike"
+    },
+    "1075221867": {
+      "name": "Tanawha Trail",
+      "kind": "hike"
+    },
+    "1075221869": {
+      "name": "Tanawha Trail",
+      "kind": "hike"
+    },
+    "1075221870": {
+      "name": "Tanawha Trail",
+      "kind": "hike"
+    },
+    "1075221871": {
+      "name": "Tanawha Trail",
+      "kind": "hike"
+    },
+    "1075221872": {
+      "name": "Tanawha Trail",
+      "kind": "hike"
+    },
+    "1075221876": {
+      "name": "Beacon Heights Trail",
+      "kind": "hike"
+    },
+    "1075221976": {
+      "name": "Tanawha Trail",
+      "kind": "hike"
+    },
+    "1075221977": {
+      "name": "Tanawha Trail",
+      "kind": "hike"
+    },
+    "1075221995": {
+      "name": "Tanawha Trail",
+      "kind": "hike"
+    },
+    "1075221997": {
+      "name": "Tanawha Trail",
+      "kind": "hike"
+    },
+    "1353957010": {
+      "name": "Tanawha Trail",
+      "kind": "hike"
+    },
+    "1353957011": {
+      "name": "Tanawha Trail",
+      "kind": "hike"
+    },
+    "1478422946": {
+      "name": "Tanawha Trail",
+      "kind": "hike"
+    },
+    "1478422947": {
+      "name": "Tanawha Trail",
+      "kind": "hike"
+    }
+  },
+  "lodges": {
+    "529335355": {
+      "name": "Sugar Mountain Base Lodge",
+      "description": "At the foot of the Summit Express.",
+      "dining": "Equipment rentals and a third-floor picnic area.",
+      "services": "1009 Sugar Mountain Drive, North Carolina",
+      "url": "https://skisugar.com/"
+    }
+  },
+  "places": {
+    "Summit Express top": {
+      "kind": "station",
+      "coordinates": [
+        36.124705,
+        -81.875368
+      ]
+    }
+  },
+  "roads": [
+    "Pineola Street",
+    "Sugar Mountain Drive",
+    "NC Highway 105 South",
+    "Sugar Top Drive",
+    "Elk Park Highway",
+    "Newland Highway",
+    "Cranberry Street",
+    "Millers Gap Highway",
+    "Linville Street",
+    "Sugar Ski Drive",
+    "Blowing Rock Highway",
+    "North Linville Avenue"
+  ],
+  "areas": [
+    {
+      "name": "Base Lodge",
+      "coordinates": [
+        36.130103,
+        -81.85906
+      ]
+    },
+    {
+      "name": "Lift top",
+      "coordinates": [
+        36.124705,
+        -81.875368
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Sugar",
+      "target": [
+        0,
+        0
+      ],
+      "elevation_m": 1391.9354838709678,
+      "eye": [
+        740,
+        1680,
+        -2130
+      ],
+      "width_m": 3515,
+      "narrow": {
+        "target": [
+          0,
+          0
+        ],
+        "elevation_m": 1398.3870967741937,
+        "eye": [
+          1750,
+          1890,
+          -1500
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Summit",
+      "target": [
+        -450,
+        240
+      ],
+      "elevation_m": 1482.258064516129,
+      "eye": [
+        1040,
+        805,
+        -480
+      ],
+      "width_m": 1750,
+      "icon": "camera"
+    },
+    {
+      "name": "Lower slopes",
+      "target": [
+        375,
+        -120
+      ],
+      "elevation_m": 1301.6129032258063,
+      "eye": [
+        660,
+        855,
+        -975
+      ],
+      "width_m": 1819,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        0,
+        0
+      ],
+      "elevation_m": 1391.9354838709678,
+      "eye": [
+        0,
+        3060,
+        1
+      ],
+      "width_m": 3825,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        36.124705,
+        -81.875368
+      ],
+      "elevation_m": 1594
+    },
+    "base": {
+      "coordinates": [
+        36.131131,
+        -81.858627
+      ],
+      "elevation_m": 1237
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/GSP/78,101/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KMRN/observations?limit=240",
+      "label": "NWS Greenville and KMRN"
+    }
+  }
+}

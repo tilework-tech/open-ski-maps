@@ -1,0 +1,17 @@
+{
+"license": "ODbL-1.0",
+"source": "https://download.geofabrik.de/north-america/us/new-york/new-york-261226.osm.pbf",
+"lodges": [
+{"id":"lodge:way:1467340946","name":"Plattekill Base Lodge","point":[301,-326],"url":"https://plattekill.com/","description":"Between the parking area and the Sunshine Triple in Roxbury.","dining":"Check dining hours at the lodge.","services":"Main base area"}
+],
+"places": [
+{"id":"peak:4953801998","name":"North Plattekill","kind":"peak","point":[-546,206]}
+],
+"buildings": [
+{"name":"Plattekill Base Lodge","path":[[312,-343],[317,-320],[312,-319],[313,-314],[299,-311],[298,-314],[295,-313],[294,-316],[297,-317],[295,-325],[294,-324],[290,-338],[296,-339],[295,-341],[308,-344],[308,-342],[312,-343]]},
+{"path":[[306,-233],[311,-222],[319,-226],[322,-222],[330,-226],[324,-237],[317,-233],[315,-237],[306,-233]]},
+{"path":[[366,-219],[359,-213],[363,-209],[369,-215],[366,-219]]},
+{"path":[[252,-235],[259,-225],[264,-229],[257,-238],[252,-235]]},
+{"path":[[506,-54],[512,-60],[506,-67],[499,-61],[506,-54]]}
+]
+}

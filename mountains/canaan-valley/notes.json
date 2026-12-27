@@ -1,0 +1,42 @@
+[
+  {
+    "id": "canaan-valley-1",
+    "targetType": "lodge",
+    "targetId": "250807781",
+    "title": "State park skiing",
+    "body": "Use designated open trails at Canaan Valley Resort State Park. Natural-snow terrain depends on coverage. Check the resort trail report before heading out.",
+    "category": "access",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T11:36:50Z"
+  },
+  {
+    "id": "canaan-valley-2",
+    "targetType": "lodge",
+    "targetId": "250807781",
+    "title": "From carpet to summit",
+    "body": "Critters Crawl has the beginner carpet. The resort lists 850 feet of vertical and a 1.25-mile descent on Timber Trail.",
+    "category": "tip",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T11:36:50Z"
+  },
+  {
+    "id": "canaan-valley-3",
+    "targetType": "lodge",
+    "targetId": "250807781",
+    "title": "White Grass Nordic trails",
+    "body": "White Grass operates a separate Nordic trail network nearby and charges an area-use fee. Check in there before using its trails.",
+    "category": "backcountry",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T11:36:50Z"
+  },
+  {
+    "id": "canaan-valley-4",
+    "targetType": "lodge",
+    "targetId": "1149328145",
+    "title": "Tubing lifts",
+    "body": "The six mapped lifts include two tubing conveyors. Only the tubing park has a local lighting tag, so alpine lines remain moonlit.",
+    "category": "tip",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T11:36:50Z"
+  }
+]

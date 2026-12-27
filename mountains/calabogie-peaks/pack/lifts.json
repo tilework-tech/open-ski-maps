@@ -1,0 +1,9 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"257835802","name":"Magic Carpet","path":[[55,-495],[3,-548]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":10,"minutes":1.8,"estimated":true,"terminal":"plain"},
+{"id":"257835803","name":"Solar Express","path":[[143,-447],[130,-404],[112,-345],[89,-270],[63,-189],[57,-167],[41,-115],[15,-33],[-3,27],[-36,131],[-60,211],[-76,263],[-92,314]],"archetype":"quad","seats":4,"detachable":false,"rise_m":190,"minutes":8,"estimated":false,"terminal":"plain"},
+{"id":"257835804","name":"Lakeview Quad","path":[[255,-432],[246,-388],[233,-302],[213,-196],[202,-100],[185,-34],[154,69],[134,169],[116,259],[99,347],[78,448],[56,560],[45,614]],"archetype":"quad","seats":4,"detachable":false,"rise_m":212,"minutes":10,"estimated":false,"terminal":"plain"}
+]
+}

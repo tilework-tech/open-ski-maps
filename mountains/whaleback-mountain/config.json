@@ -1,0 +1,218 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "whaleback-mountain",
+  "name": "Whaleback Mountain",
+  "slug": "whaleback-mountain",
+  "region": "Ice Coast",
+  "state": "New Hampshire",
+  "country": "US",
+  "website": "https://www.whaleback.com/",
+  "center": [
+    43.59802,
+    -72.18295
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -72.18878,
+    43.59289,
+    -72.1774,
+    43.60252
+  ],
+  "elevation": {
+    "summit_m": 545,
+    "base_m": 347
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "lifts": {
+    "252693149": {
+      "name": "Summit Double",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain",
+      "minutes": 6
+    },
+    "255618835": {
+      "name": "Magic Carpet",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "255618836": {
+      "name": "Rope Tow",
+      "archetype": "surface",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain",
+      "surface": "rope"
+    },
+    "654539996": {
+      "name": "West Side T-Bar",
+      "archetype": "surface",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain",
+      "surface": "t-bar",
+      "minutes": 3.5
+    },
+    "1469871875": {
+      "name": "Lower Spout Platter",
+      "archetype": "surface",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain",
+      "surface": "platter",
+      "minutes": 2
+    }
+  },
+  "lodges": {
+    "252785554": {
+      "name": "Whaleback Mountain Main Lodge",
+      "description": "At the foot of the mountain near the Summit Double.",
+      "dining": "Check the lodge for services and hours.",
+      "services": "160 Whaleback Mountain Road, Enfield, NH",
+      "url": "https://www.whaleback.com/"
+    }
+  },
+  "places": {
+    "Summit Chair landing": {
+      "kind": "station",
+      "coordinates": [
+        43.595284,
+        -72.183433
+      ]
+    }
+  },
+  "roads": [
+    "East Park Street",
+    "Hanover Street",
+    "Mascoma Street",
+    "Dartmouth College Highway",
+    "Bank Street",
+    "North Park Street",
+    "Methodist Hill Road",
+    "Eastman Hill Road",
+    "West Park Street",
+    "South Park Street",
+    "Whaleback Mountain Road",
+    "U.S. Route 4",
+    "Mechanic Street",
+    "US Route 4"
+  ],
+  "areas": [
+    {
+      "name": "Main Lodge",
+      "coordinates": [
+        43.601638,
+        -72.180238
+      ]
+    },
+    {
+      "name": "Summit",
+      "coordinates": [
+        43.595284,
+        -72.183433
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Whaleback",
+      "target": [
+        13,
+        -14
+      ],
+      "elevation_m": 397.0967741935484,
+      "eye": [
+        608,
+        1197,
+        -1773
+      ],
+      "width_m": 2780,
+      "narrow": {
+        "target": [
+          8,
+          5
+        ],
+        "elevation_m": 420.9677419354839,
+        "eye": [
+          544,
+          1020,
+          -1655
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "The Face",
+      "target": [
+        75,
+        -120
+      ],
+      "elevation_m": 417.741935483871,
+      "eye": [
+        175,
+        590,
+        -860
+      ],
+      "width_m": 1322,
+      "icon": "camera"
+    },
+    {
+      "name": "Ivory Run",
+      "target": [
+        -160,
+        0
+      ],
+      "elevation_m": 440.32258064516134,
+      "eye": [
+        -1140,
+        785,
+        -845
+      ],
+      "width_m": 2027,
+      "icon": "camera"
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        0,
+        0
+      ],
+      "elevation_m": 456.45161290322585,
+      "eye": [
+        0,
+        1740,
+        1
+      ],
+      "width_m": 2175,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        43.595284,
+        -72.183433
+      ],
+      "elevation_m": 544
+    },
+    "base": {
+      "coordinates": [
+        43.601638,
+        -72.180238
+      ],
+      "elevation_m": 349
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/GYX/9,44/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KLEB/observations?limit=240",
+      "label": "NWS Gray and KLEB"
+    }
+  }
+}

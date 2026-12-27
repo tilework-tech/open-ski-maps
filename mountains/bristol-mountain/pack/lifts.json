@@ -1,0 +1,12 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"143024812","name":"Sunset Double","path":[[798,-134],[761,-121],[710,-104],[641,-80],[574,-57],[502,-33],[444,-13],[415,-3],[381,9],[375,11]],"archetype":"double","seats":2,"detachable":false,"rise_m":113,"minutes":3,"estimated":false,"terminal":"plain"},
+{"id":"143024816","name":"Galaxy Express Quad","path":[[723,-483],[682,-481],[625,-479],[573,-477],[499,-474],[414,-471],[315,-467],[194,-463],[72,-458],[-34,-454],[-140,-450],[-244,-446],[-305,-444],[-406,-440],[-489,-437],[-519,-435]],"archetype":"quad","seats":4,"detachable":true,"rise_m":337,"minutes":5,"estimated":false,"terminal":"plain"},
+{"id":"143024822","name":"Lunar Launch","path":[[861,-59],[747,-20]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":10,"minutes":2,"estimated":false,"terminal":"plain"},
+{"id":"143024853","name":"Morning Star Quad","path":[[187,792],[176,783],[164,774],[145,759],[87,714],[22,664],[-43,613],[-108,563],[-178,509],[-231,468],[-296,417],[-366,363],[-451,297],[-506,254],[-537,231],[-547,223]],"archetype":"quad","seats":4,"detachable":false,"rise_m":161,"minutes":9,"estimated":false,"terminal":"plain"},
+{"id":"143024877","name":"Rocket Triple","path":[[790,-253],[749,-253],[705,-253],[683,-253],[614,-252],[525,-251],[439,-250],[367,-250],[269,-249],[175,-248],[122,-248],[53,-247],[-56,-246],[-141,-245],[-200,-245],[-226,-245],[-240,-245],[-338,-244],[-399,-243],[-440,-243]],"archetype":"triple","seats":3,"detachable":false,"rise_m":336,"minutes":9,"estimated":false,"terminal":"plain"},
+{"id":"632013364","name":"Comet Express Quad","path":[[800,-192],[782,-190],[749,-186],[642,-171],[547,-159],[450,-146],[327,-130],[273,-123],[165,-109],[80,-98],[-45,-82],[-151,-68],[-236,-57],[-324,-45],[-353,-41],[-394,-36]],"archetype":"quad","seats":4,"detachable":true,"rise_m":338,"minutes":5,"estimated":false,"terminal":"plain"}
+]
+}

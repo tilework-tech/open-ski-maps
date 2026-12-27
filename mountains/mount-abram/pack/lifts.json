@@ -1,0 +1,10 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"11460462","name":"Maine T","path":[[407,-354],[399,-332],[345,-207],[220,78],[194,134],[171,188],[136,270],[99,352],[72,418],[48,474],[35,505],[22,537]],"archetype":"surface","seats":2,"detachable":false,"rise_m":288,"minutes":7.4,"estimated":true,"terminal":"plain","surface":"t-bar"},
+{"id":"11460464","name":"Way Back Machine","path":[[360,-337],[334,-283],[304,-221],[277,-166],[251,-111],[212,-32],[178,39],[141,114],[111,176],[85,231],[55,293],[22,361],[-55,519],[-87,585],[-124,662],[-144,703],[-159,747]],"archetype":"double","seats":2,"detachable":false,"rise_m":316,"minutes":9,"estimated":true,"terminal":"plain"},
+{"id":"242120695","name":"Skyline Double","path":[[-276,-676],[-286,-630],[-297,-579],[-312,-514],[-328,-443],[-346,-359],[-357,-313],[-363,-286],[-381,-203],[-399,-122],[-410,-73],[-426,1],[-447,95],[-459,147],[-468,189]],"archetype":"double","seats":2,"detachable":false,"rise_m":131,"minutes":6.5,"estimated":true,"terminal":"plain"},
+{"id":"242120697","name":"Sawicki","path":[[-348,-675],[-369,-609]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":5,"minutes":1.6,"estimated":true,"terminal":"plain"}
+]
+}

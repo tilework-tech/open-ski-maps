@@ -1,0 +1,196 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "le-valinouet",
+  "name": "Le Valinouët",
+  "slug": "le-valinouet",
+  "region": "Ice Coast",
+  "state": "Québec",
+  "country": "CA",
+  "website": "https://valinouet.qc.ca/",
+  "center": [
+    48.65514,
+    -70.89378
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -70.91144,
+    48.64138,
+    -70.88028,
+    48.65619
+  ],
+  "elevation": {
+    "summit_m": 795,
+    "base_m": 441
+  },
+  "lifts": {
+    "259805000": {
+      "name": "Quad Nord-Ouest",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "260475258": {
+      "name": "Quad principal",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "260475259": {
+      "name": "T-bar",
+      "archetype": "surface",
+      "surface": "t-bar",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "260475261": {
+      "name": "Tapis magique",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "260475262": {
+      "name": "Triple",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "lodges": {
+    "489243246": {
+      "name": "Chalet principal",
+      "description": "Beside the lower terminal of the main quad.",
+      "dining": "Check in here for uphill tickets and directions to the two designated climbs.",
+      "services": "Route du Valinouët, Saint-David-de-Falardeau",
+      "url": "https://valinouet.qc.ca/"
+    }
+  },
+  "places": {
+    "Sommet principal": {
+      "kind": "station",
+      "coordinates": [
+        48.645851,
+        -70.885053
+      ]
+    }
+  },
+  "roads": [
+    "Route du Valinouët",
+    "Rue du Sommet"
+  ],
+  "areas": [
+    {
+      "name": "Chalet",
+      "coordinates": [
+        48.654223,
+        -70.894418
+      ]
+    },
+    {
+      "name": "Sommet",
+      "coordinates": [
+        48.645851,
+        -70.885053
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        -167,
+        660
+      ],
+      "elevation_m": 506.1290322580645,
+      "eye": [
+        -135,
+        1471,
+        -2617
+      ],
+      "icon": "peak",
+      "width_m": 3756,
+      "narrow": {
+        "target": [
+          0,
+          818
+        ],
+        "elevation_m": 462.9032258064516,
+        "eye": [
+          2380,
+          2920,
+          -1700
+        ]
+      }
+    },
+    {
+      "name": "Chalet",
+      "target": [
+        -67,
+        136
+      ],
+      "elevation_m": 482.258064516129,
+      "eye": [
+        -42,
+        520,
+        -812
+      ],
+      "icon": "camera",
+      "width_m": 1206
+    },
+    {
+      "name": "Pitch",
+      "target": [
+        -225,
+        735
+      ],
+      "elevation_m": 588.7096774193549,
+      "eye": [
+        -76,
+        1400,
+        -1479
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2547
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        -225,
+        735
+      ],
+      "elevation_m": 588.7096774193549,
+      "eye": [
+        0,
+        4900,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 6125
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        48.645851,
+        -70.885053
+      ],
+      "elevation_m": 795
+    },
+    "base": {
+      "coordinates": [
+        48.654223,
+        -70.894418
+      ],
+      "elevation_m": 503
+    },
+    "nws": null
+  }
+}

@@ -1,0 +1,252 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "black-mountain",
+  "slug": "black-mountain",
+  "name": "Black Mountain",
+  "region": "Ice Coast",
+  "state": "New Hampshire",
+  "country": "US",
+  "website": "https://www.blackmt.com/",
+  "center": [
+    44.1726,
+    -71.16527
+  ],
+  "bounds": [
+    -71.24029813555084,
+    44.11860917843967,
+    -71.09024186444917,
+    44.226590821560336
+  ],
+  "timezone": "America/New_York",
+  "projection": {
+    "origin": [
+      44.1726,
+      -71.16527
+    ],
+    "metersPerDegree": [
+      111130,
+      79970
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 748,
+    "base_m": 375
+  },
+  "stats": {
+    "lifts": 5,
+    "trails": 66,
+    "vertical_m": 373,
+    "trailLength_km": 18.1,
+    "easy": 18,
+    "intermediate": 20,
+    "advanced": 19,
+    "expert": 9,
+    "glades": 15,
+    "lit": 0,
+    "longestRun_m": 922
+  },
+  "nightSkiing": {
+    "available": null,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Base Lodge",
+      "point": [
+        113,
+        646
+      ]
+    },
+    {
+      "name": "Alpine Cabin",
+      "point": [
+        -242,
+        -322
+      ]
+    },
+    {
+      "name": "The Knoll",
+      "point": [
+        -231,
+        -229
+      ]
+    },
+    {
+      "name": "Summit",
+      "point": [
+        -280,
+        -536
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Black Mountain",
+      "target": [
+        -60,
+        35
+      ],
+      "elevation_m": 540.3225806451613,
+      "eye": [
+        642,
+        1136,
+        2742
+      ],
+      "width_m": 3796,
+      "narrow": {
+        "target": [
+          -60,
+          25
+        ],
+        "elevation_m": 543.5483870967741,
+        "eye": [
+          405,
+          1070,
+          2800
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "East Bowl",
+      "target": [
+        110,
+        135
+      ],
+      "elevation_m": 482.258064516129,
+      "eye": [
+        740,
+        540,
+        1290
+      ],
+      "width_m": 1978,
+      "icon": "camera"
+    },
+    {
+      "name": "Upper glades",
+      "target": [
+        -135,
+        -410
+      ],
+      "elevation_m": 598.3870967741935,
+      "eye": [
+        -740,
+        530,
+        1100
+      ],
+      "width_m": 1785,
+      "icon": "camera"
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        -40,
+        0
+      ],
+      "elevation_m": 537.0967741935484,
+      "eye": [
+        0,
+        3020,
+        1
+      ],
+      "width_m": 3775,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        44.177423,
+        -71.168771
+      ],
+      "elevation_m": 687
+    },
+    "base": {
+      "coordinates": [
+        44.166787,
+        -71.163857
+      ],
+      "elevation_m": 383
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/GYX/38,76/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KIZG/observations?limit=240",
+      "label": "NWS Gray and KIZG"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo · NWS Gray and KIZG",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T10:00:00.000Z",
+    "by": "convert/convert.mjs",
+    "osm": "2026-12-26T21:21:21Z",
+    "elevation": [
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_Umbagog_LiDAR_2016_D16/TIFF/USGS_1M_19_x32y490_NH_Umbagog_LiDAR_2016_D16.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_Umbagog_LiDAR_2016_D16/TIFF/USGS_1M_19_x33y489_NH_Umbagog_LiDAR_2016_D16.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_Umbagog_LiDAR_2016_D16/TIFF/USGS_1M_19_x32y489_NH_Umbagog_LiDAR_2016_D16.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_Umbagog_LiDAR_2016_D16/TIFF/USGS_1M_19_x33y490_NH_Umbagog_LiDAR_2016_D16.tif"
+    ],
+    "warnings": [
+      "Status and waits are illustrative. Terrain flags and winter route access are unverified."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

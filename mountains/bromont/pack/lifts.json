@@ -1,0 +1,17 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"198872993","name":"4 (L'Express du Village)","archetype":"chondola","seats":6,"path":[[-13,-1040],[-25,-804],[-38,-568],[-50,-332],[-52,-289],[-62,-103],[-64,-54],[-71,78],[-76,167],[-78,207]],"rise_m":356,"minutes":4.4,"estimated":true,"detachable":true},
+{"id":"198872994","name":"2 (Mt Soleil)","archetype":"quad","seats":4,"path":[[-54,-1176],[-35,-1174],[-5,-1170],[82,-1159],[151,-1150],[223,-1141],[276,-1135],[342,-1126],[395,-1120],[430,-1115],[482,-1109],[522,-1104],[596,-1094],[642,-1089],[662,-1086]],"rise_m":124,"minutes":5.3,"estimated":true,"detachable":false},
+{"id":"198872995","name":"3 (La Directe)","archetype":"quad","seats":4,"path":[[1,-1043],[-4,-945],[-6,-891],[-9,-824],[-12,-763],[-16,-681],[-19,-617],[-26,-462],[-26,-458],[-29,-396],[-33,-301],[-38,-189],[-42,-91],[-43,-58],[-49,72],[-52,139],[-53,167]],"rise_m":348,"minutes":9.2,"estimated":true,"detachable":false},
+{"id":"198872996","name":"1a (Tapis Magique)","archetype":"carpet","seats":1,"path":[[-44,-1246],[22,-1277]],"rise_m":9,"minutes":1.7,"estimated":true,"detachable":false},
+{"id":"332075947","name":"7 (Versant du Midi)","archetype":"quad","seats":4,"path":[[-634,1371],[-611,1360],[-574,1342],[-523,1316],[-433,1272],[-328,1220],[-249,1181],[-173,1144],[-127,1121],[-51,1084],[3,1057],[63,1028],[141,989],[151,984],[156,980]],"rise_m":188,"minutes":6.6,"estimated":true,"detachable":false},
+{"id":"332075948","name":"8 (Versant de la Côte Ouest)","archetype":"double","seats":2,"path":[[-697,1414],[-692,1386],[-683,1331],[-674,1282],[-667,1241],[-656,1173],[-651,1145],[-643,1098],[-632,1033],[-626,999],[-618,954],[-607,886],[-603,862],[-593,802],[-578,719],[-571,670]],"rise_m":198,"minutes":5.7,"estimated":true,"detachable":false},
+{"id":"332075949","name":"9 (Versant des Cantons)","archetype":"quad","seats":4,"path":[[-1129,-1062],[-1121,-1038],[-1093,-953],[-1057,-844],[-1037,-785],[-1019,-732],[-991,-647],[-977,-604],[-951,-528],[-921,-438],[-891,-347],[-861,-256],[-850,-223],[-818,-129],[-781,-16],[-762,39],[-722,160],[-698,232],[-666,328],[-652,371],[-644,394]],"rise_m":278,"minutes":11.4,"estimated":true,"detachable":false},
+{"id":"332075950","name":"6 (Express des Épinettes)","archetype":"quad","seats":4,"path":[[1053,374],[1020,401],[988,427],[969,442],[926,477],[877,517],[839,548],[802,579],[738,630],[693,667],[621,726],[526,804],[481,841],[415,895],[368,933],[332,962],[302,987],[287,999]],"rise_m":239,"minutes":3.4,"estimated":true,"detachable":true},
+{"id":"332075960","name":"5 (L'Express du Lac)","archetype":"quad","seats":4,"path":[[1045,292],[990,290],[907,286],[811,281],[718,276],[652,272],[555,267],[454,261],[359,256],[285,252],[190,247],[77,240],[-29,233]],"rise_m":295,"minutes":3.8,"estimated":true,"detachable":true},
+{"id":"1031494796","name":"1b (Tapis Magique)","archetype":"carpet","seats":1,"path":[[42,-1281],[78,-1234]],"rise_m":4,"minutes":1.4,"estimated":true,"detachable":false},
+{"id":"1031494797","name":"1c (Tapis Magique)","archetype":"carpet","seats":1,"path":[[83,-1231],[185,-1213]],"rise_m":14,"minutes":2.5,"estimated":true,"detachable":false}
+]
+}

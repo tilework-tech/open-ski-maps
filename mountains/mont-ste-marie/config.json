@@ -1,0 +1,218 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "mont-ste-marie",
+  "name": "Mont Ste-Marie",
+  "slug": "mont-ste-marie",
+  "region": "Ice Coast",
+  "state": "Québec",
+  "country": "CA",
+  "website": "https://montstemarie.com/",
+  "center": [
+    45.93688,
+    -75.86508
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -75.87494,
+    45.92878,
+    -75.85412,
+    45.94807
+  ],
+  "elevation": {
+    "summit_m": 510,
+    "base_m": 186
+  },
+  "lifts": {
+    "258782200": {
+      "name": "Vanier Express",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": true,
+      "terminal": "plain",
+      "minutes": 4.4
+    },
+    "258782201": {
+      "name": "Cheval Blanc Express",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": true,
+      "terminal": "plain",
+      "minutes": 4.7
+    },
+    "258782202": {
+      "name": "Promenade",
+      "archetype": "surface",
+      "surface": "platter",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain",
+      "minutes": 2.4
+    }
+  },
+  "trails": {
+    "363234198": {
+      "difficulty": null
+    },
+    "1371583006": {
+      "difficulty": null
+    }
+  },
+  "routes": {
+    "1366300324": {
+      "name": "Sudermann Ridge",
+      "kind": "tour"
+    }
+  },
+  "backcountry": {
+    "1366300324": {
+      "accessLabel": "Unpatrolled · Off-piste skiing prohibited"
+    }
+  },
+  "lodges": {
+    "234034534": {
+      "name": "Trappeur Lodge",
+      "description": "Cheval Blanc and Promenade base area.",
+      "dining": "Shuttle to the main lodge.",
+      "services": "Lac-Sainte-Marie",
+      "url": "https://montstemarie.com/"
+    },
+    "1069096042": {
+      "name": "Main Lodge",
+      "description": "Vanier base, beside the shuttle stop.",
+      "dining": "The shuttle connects this lodge to Trappeur.",
+      "services": "76 chemin de la Montagne",
+      "url": "https://montstemarie.com/"
+    }
+  },
+  "roads": [
+    "Chemin du Grand-Poisson-Blanc",
+    "Chemin de la Montagne",
+    "Rue des Condos",
+    "Chemin de la Promenade"
+  ],
+  "areas": [
+    {
+      "name": "Main lodge",
+      "coordinates": [
+        45.94129,
+        -75.874083
+      ]
+    },
+    {
+      "name": "Trappeur",
+      "coordinates": [
+        45.944377,
+        -75.872133
+      ]
+    },
+    {
+      "name": "Vanier",
+      "coordinates": [
+        45.928924,
+        -75.868593
+      ]
+    },
+    {
+      "name": "Cheval Blanc",
+      "coordinates": [
+        45.936529,
+        -75.850755
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        -100,
+        -120
+      ],
+      "elevation_m": 343.5483870967742,
+      "eye": [
+        -3010,
+        1710,
+        -1700
+      ],
+      "icon": "peak",
+      "width_m": 4821,
+      "narrow": {
+        "target": [
+          -90,
+          -130
+        ],
+        "elevation_m": 353.2258064516129,
+        "eye": [
+          -5500,
+          2480,
+          -2650
+        ]
+      }
+    },
+    {
+      "name": "Vanier",
+      "target": [
+        -350,
+        250
+      ],
+      "elevation_m": 350,
+      "eye": [
+        -1100,
+        1040,
+        -1850
+      ],
+      "icon": "camera",
+      "width_m": 2988
+    },
+    {
+      "name": "Cheval Blanc",
+      "target": [
+        70,
+        -685
+      ],
+      "elevation_m": 337.0967741935484,
+      "eye": [
+        -1570,
+        1040,
+        -1220
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2805
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        -120,
+        -120
+      ],
+      "elevation_m": 353.2258064516129,
+      "eye": [
+        0,
+        4720,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 5900
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        45.936529,
+        -75.850755
+      ],
+      "elevation_m": 548
+    },
+    "base": {
+      "coordinates": [
+        45.94129,
+        -75.874083
+      ],
+      "elevation_m": 219
+    },
+    "nws": null
+  }
+}

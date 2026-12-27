@@ -1,0 +1,492 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "ski-sundown",
+  "name": "Ski Sundown",
+  "slug": "ski-sundown",
+  "region": "Ice Coast",
+  "state": "Connecticut",
+  "country": "US",
+  "website": "https://skisundown.com/",
+  "center": [
+    41.88293,
+    -72.9422
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -72.94781,
+    41.88043,
+    -72.93547,
+    41.88592
+  ],
+  "elevation": {
+    "summit_m": 322,
+    "base_m": 151
+  },
+  "lifts": {
+    "30928467": {
+      "name": "Triple Barrel",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "32504839": {
+      "name": "Exhibition Quad",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "32504851": {
+      "name": "Sunnyside Express",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "94665440": {
+      "name": "Big Easy",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "255840636": {
+      "name": "Little Easy",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "corridors": {
+    "11216234": "Tunxis Trail",
+    "11216476": "Ted Wright Trail",
+    "11216478": "Fred Feibel Trail",
+    "11216479": "Barbour Woods Trail",
+    "11216481": "Tom Perry Trail",
+    "11222887": "Henry Buck Trail",
+    "11222891": "Walt Landgraf Trail",
+    "11222892": "Elliott Bronson Trail",
+    "11222894": "Agnes Bowen Trail"
+  },
+  "routes": {
+    "17180993": {
+      "name": "Tunxis Trail · Puddletown Road",
+      "kind": "hike"
+    },
+    "17196323": {
+      "name": "Tunxis Trail · Main Street",
+      "kind": "hike"
+    },
+    "17200193": {
+      "name": "Tunxis Trail · Farmington River Turnpike",
+      "kind": "hike"
+    },
+    "32522079": {
+      "name": "Tunxis Trail · Main Street",
+      "kind": "hike"
+    },
+    "192259756": {
+      "name": "Tunxis Trail",
+      "kind": "hike"
+    },
+    "392170398": {
+      "name": "Agnes Bowen Trail",
+      "kind": "hike"
+    },
+    "392172882": {
+      "name": "Elliott Bronson Trail · Elliot Bronson Trail (blue/red)",
+      "kind": "hike"
+    },
+    "392172884": {
+      "name": "Walt Landgraf Trail · Walt Landgraf Trail (red)",
+      "kind": "hike"
+    },
+    "398770739": {
+      "name": "Agnes Bowen Trail",
+      "kind": "hike"
+    },
+    "428652227": {
+      "name": "Ted Wright Trail",
+      "kind": "hike"
+    },
+    "428652228": {
+      "name": "Ted Wright Trail",
+      "kind": "hike"
+    },
+    "428652229": {
+      "name": "Ted Wright Trail",
+      "kind": "hike"
+    },
+    "428652230": {
+      "name": "Ted Wright Trail · Doyle Road",
+      "kind": "hike"
+    },
+    "428787354": {
+      "name": "Barbour Woods Trail",
+      "kind": "hike"
+    },
+    "428787355": {
+      "name": "Barbour Woods Trail",
+      "kind": "hike"
+    },
+    "428787359": {
+      "name": "Tom Perry Trail",
+      "kind": "hike"
+    },
+    "428787360": {
+      "name": "Tom Perry Trail",
+      "kind": "hike"
+    },
+    "428787363": {
+      "name": "Tom Perry Trail",
+      "kind": "hike"
+    },
+    "437581071": {
+      "name": "Tunxis Trail",
+      "kind": "hike"
+    },
+    "437581095": {
+      "name": "Tunxis Trail",
+      "kind": "hike"
+    },
+    "437581096": {
+      "name": "Tunxis Trail",
+      "kind": "hike"
+    },
+    "437581097": {
+      "name": "Tunxis Trail",
+      "kind": "hike"
+    },
+    "437581098": {
+      "name": "Tunxis Trail",
+      "kind": "hike"
+    },
+    "437581099": {
+      "name": "Tunxis Trail",
+      "kind": "hike"
+    },
+    "437581100": {
+      "name": "Tunxis Trail",
+      "kind": "hike"
+    },
+    "437581103": {
+      "name": "Tunxis Trail · Satan's Kingdom Road",
+      "kind": "hike"
+    },
+    "437581113": {
+      "name": "Tunxis Trail",
+      "kind": "hike"
+    },
+    "442056027": {
+      "name": "Tunxis Trail",
+      "kind": "hike"
+    },
+    "442056038": {
+      "name": "Tunxis Trail",
+      "kind": "hike"
+    },
+    "442059934": {
+      "name": "Tunxis Trail",
+      "kind": "hike"
+    },
+    "442059940": {
+      "name": "Tunxis Trail",
+      "kind": "hike"
+    },
+    "482330412": {
+      "name": "Tom Perry Trail",
+      "kind": "hike"
+    },
+    "482330416": {
+      "name": "Tunxis Trail",
+      "kind": "hike"
+    },
+    "482330419": {
+      "name": "Tom Perry Trail",
+      "kind": "hike"
+    },
+    "482330420": {
+      "name": "Tom Perry Trail",
+      "kind": "hike"
+    },
+    "587937599": {
+      "name": "Tunxis Trail · Farmington River Turnpike",
+      "kind": "hike"
+    },
+    "587937600": {
+      "name": "Tunxis Trail · Farmington River Turnpike",
+      "kind": "hike"
+    },
+    "816688502": {
+      "name": "Fred Feibel Trail",
+      "kind": "hike"
+    },
+    "816688503": {
+      "name": "Barbour Woods Trail",
+      "kind": "hike"
+    },
+    "816688505": {
+      "name": "Fred Feibel Trail",
+      "kind": "hike"
+    },
+    "816688506": {
+      "name": "Fred Feibel Trail",
+      "kind": "hike"
+    },
+    "817439738": {
+      "name": "Tunxis Trail · Ratlum Road",
+      "kind": "hike"
+    },
+    "817439739": {
+      "name": "Tunxis Trail · Breezy Hill Road",
+      "kind": "hike"
+    },
+    "817439740": {
+      "name": "Tunxis Trail · Albany Turnpike",
+      "kind": "hike"
+    },
+    "817439741": {
+      "name": "Tunxis Trail · Main Street",
+      "kind": "hike"
+    },
+    "817439744": {
+      "name": "Tunxis Trail · Ratlum Road",
+      "kind": "hike"
+    },
+    "817975906": {
+      "name": "Agnes Bowen Trail",
+      "kind": "hike"
+    },
+    "817975908": {
+      "name": "Agnes Bowen Trail",
+      "kind": "hike"
+    },
+    "835594319": {
+      "name": "Tunxis Trail",
+      "kind": "hike"
+    },
+    "945303461": {
+      "name": "Henry Buck Trail",
+      "kind": "hike"
+    },
+    "1013402412": {
+      "name": "Fred Feibel Trail",
+      "kind": "hike"
+    },
+    "1078932141": {
+      "name": "Tunxis Trail",
+      "kind": "hike"
+    },
+    "1082449470": {
+      "name": "Tunxis Trail · Farmington River Turnpike",
+      "kind": "hike"
+    },
+    "1082449472": {
+      "name": "Tunxis Trail · Farmington River Turnpike",
+      "kind": "hike"
+    },
+    "1207299658": {
+      "name": "Tunxis Trail",
+      "kind": "hike"
+    },
+    "1207299661": {
+      "name": "Tunxis Trail · Farmington River Turnpike",
+      "kind": "hike"
+    },
+    "1207299662": {
+      "name": "Tunxis Trail · Farmington River Turnpike",
+      "kind": "hike"
+    },
+    "1207299663": {
+      "name": "Tunxis Trail",
+      "kind": "hike"
+    },
+    "1245883942": {
+      "name": "Tunxis Trail",
+      "kind": "hike"
+    },
+    "1245883943": {
+      "name": "Tunxis Trail",
+      "kind": "hike"
+    },
+    "1327623103": {
+      "name": "Tunxis Trail",
+      "kind": "hike"
+    },
+    "1327623105": {
+      "name": "Tunxis Trail",
+      "kind": "hike"
+    },
+    "1337235776": {
+      "name": "Fred Feibel Trail",
+      "kind": "hike"
+    },
+    "1337235777": {
+      "name": "Fred Feibel Trail",
+      "kind": "hike"
+    },
+    "1337254469": {
+      "name": "Tunxis Trail",
+      "kind": "hike"
+    },
+    "1337254470": {
+      "name": "Tunxis Trail",
+      "kind": "hike"
+    },
+    "1337254471": {
+      "name": "Agnes Bowen Trail",
+      "kind": "hike"
+    },
+    "1337254472": {
+      "name": "Agnes Bowen Trail",
+      "kind": "hike"
+    },
+    "1337254473": {
+      "name": "Agnes Bowen Trail",
+      "kind": "hike"
+    },
+    "1337254474": {
+      "name": "Agnes Bowen Trail",
+      "kind": "hike"
+    }
+  },
+  "lodges": {
+    "255841879": {
+      "name": "Ski Sundown Lodge",
+      "description": "Above the base plaza near the Exhibition Quad.",
+      "dining": "Check posted hours and services at the lodge.",
+      "services": "126 Ratlum Road, New Hartford, CT",
+      "url": "https://skisundown.com/"
+    }
+  },
+  "places": {
+    "Exhibition landing": {
+      "kind": "station",
+      "coordinates": [
+        41.881967,
+        -72.940043
+      ]
+    }
+  },
+  "roads": [
+    "Litchfield Turnpike",
+    "New Hartford Road",
+    "Main Street",
+    "Ratlum Road",
+    "Albany Turnpike"
+  ],
+  "areas": [
+    {
+      "name": "Base lodge",
+      "coordinates": [
+        41.884677,
+        -72.946766
+      ]
+    },
+    {
+      "name": "Summit",
+      "coordinates": [
+        41.881967,
+        -72.940043
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Sundown",
+      "target": [
+        35,
+        0
+      ],
+      "elevation_m": 209.35483870967744,
+      "eye": [
+        -872,
+        725,
+        -1420
+      ],
+      "width_m": 2272,
+      "narrow": {
+        "target": [
+          29,
+          -19
+        ],
+        "elevation_m": 225.48387096774195,
+        "eye": [
+          -1280,
+          1030,
+          -1780
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Main face",
+      "target": [
+        57,
+        -15
+      ],
+      "elevation_m": 248.70967741935488,
+      "eye": [
+        -545,
+        529,
+        -890
+      ],
+      "width_m": 1463,
+      "icon": "camera"
+    },
+    {
+      "name": "Sunnyside",
+      "target": [
+        -322,
+        4
+      ],
+      "elevation_m": 166.1290322580645,
+      "eye": [
+        -100,
+        320,
+        -594
+      ],
+      "width_m": 853,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        50,
+        0
+      ],
+      "elevation_m": 236.4516129032258,
+      "eye": [
+        0,
+        1560,
+        1
+      ],
+      "width_m": 1950,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        41.881967,
+        -72.940043
+      ],
+      "elevation_m": 322
+    },
+    "base": {
+      "coordinates": [
+        41.884677,
+        -72.946766
+      ],
+      "elevation_m": 153
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/BOX/12,69/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KBDL/observations?limit=240",
+      "label": "NWS Boston and KBDL"
+    }
+  }
+}

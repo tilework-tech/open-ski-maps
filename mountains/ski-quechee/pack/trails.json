@@ -1,0 +1,28 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"410946621","name":"Pony Slope","difficulty":"novice","path":[[99,327],[20,331],[12,329],[-5,333],[9,349],[29,359],[39,382],[91,372],[108,368],[126,365],[134,344],[203,337],[214,323],[186,322],[114,325],[99,327]],"lit":false,"glade":false,"area":true},
+{"id":"410946623","name":"Quechee Express","difficulty":"advanced","path":[[-129,-446],[-120,-440],[-107,-428],[-104,-414],[-104,-397],[-97,-361],[-96,-359],[-83,-330],[-46,-267],[-27,-223],[-6,-182],[-3,-176],[16,-132],[34,-95],[43,-73],[50,-60]],"lit":false,"glade":false,"length_m":443,"drop_m":91,"maxSlope_deg":20},
+{"id":"410946624","name":"Little Kings Highway","difficulty":"intermediate","path":[[-129,-446],[-119,-448],[-94,-448],[-72,-442],[-46,-432],[-20,-430],[-3,-425],[-1,-416],[-1,-393],[-3,-375],[1,-360],[2,-342],[5,-326],[6,-321],[10,-293],[19,-279],[21,-275],[46,-253],[67,-226],[89,-193],[101,-175],[105,-160]],"lit":false,"glade":false,"length_m":434,"drop_m":63,"maxSlope_deg":15},
+{"id":"410946625","name":"Little King's Highway","difficulty":"intermediate","path":[[-46,-432],[-39,-410],[-35,-394],[-31,-381],[-26,-355],[-23,-343]],"lit":false,"glade":false,"length_m":93,"drop_m":13,"maxSlope_deg":13},
+{"id":"410946626","name":"Stagecoach","difficulty":"intermediate","path":[[-129,-446],[-135,-438],[-149,-415],[-165,-386],[-166,-381],[-166,-373],[-167,-370],[-170,-365],[-175,-355],[-179,-339],[-192,-317],[-202,-292],[-201,-280],[-196,-274],[-178,-254],[-166,-241],[-160,-233],[-159,-219],[-159,-212],[-169,-195],[-178,-182],[-190,-165],[-198,-149],[-197,-138],[-199,-132],[-199,-120],[-201,-105],[-204,-86],[-208,-72],[-211,-52],[-213,-33],[-213,-15],[-207,2]],"lit":false,"glade":false,"length_m":505,"drop_m":84,"maxSlope_deg":23},
+{"id":"410946627","name":"Water Line","difficulty":"intermediate","path":[[-166,-373],[-159,-369],[-156,-368],[-144,-365],[-122,-364],[-102,-362],[-97,-361],[-66,-357],[-48,-348],[-31,-344],[-23,-343],[-9,-335],[5,-326]],"lit":false,"glade":false,"length_m":183,"drop_m":25,"maxSlope_deg":17},
+{"id":"410946628","name":"Mel's Run","difficulty":"intermediate","path":[[19,-279],[15,-256],[13,-242],[10,-226],[8,-215],[-1,-206],[-6,-182],[-16,-160],[-25,-134],[-29,-114],[-32,-89],[-34,-76]],"lit":false,"glade":false,"length_m":220,"drop_m":53,"maxSlope_deg":19},
+{"id":"410946629","name":"Dewey's Drop","difficulty":"advanced","path":[[-179,-339],[-174,-333],[-171,-326],[-170,-325],[-162,-316],[-132,-290],[-115,-273],[-106,-257],[-101,-233],[-99,-211],[-97,-188],[-96,-165],[-92,-142],[-91,-120],[-87,-100],[-82,-85]],"lit":false,"glade":false,"length_m":297,"drop_m":80,"maxSlope_deg":22},
+{"id":"410946630","name":"","difficulty":"advanced","path":[[-170,-325],[-172,-304],[-171,-291],[-166,-275],[-160,-268],[-160,-262],[-159,-253],[-159,-243],[-160,-233]],"lit":false,"glade":false,"length_m":99,"drop_m":25,"maxSlope_deg":19},
+{"id":"410946631","name":"Clean Break","difficulty":"advanced","path":[[-159,-212],[-149,-180],[-142,-159],[-139,-141],[-132,-118],[-127,-103],[-128,-91]],"lit":false,"glade":false,"length_m":131,"drop_m":37,"maxSlope_deg":19},
+{"id":"966251830","name":"Little King's Highway","difficulty":"intermediate","path":[[-35,-394],[-3,-375]],"lit":false,"glade":false,"length_m":37,"drop_m":4,"maxSlope_deg":9},
+{"id":"966251834","name":"Maple Trail","difficulty":"intermediate","path":[[109,-35],[171,27],[182,48],[191,69],[167,134],[155,193],[152,201],[144,228],[140,267]],"lit":false,"glade":false,"length_m":350,"drop_m":81,"maxSlope_deg":20},
+{"id":"966251835","name":"Face","difficulty":"intermediate","path":[[105,-160],[114,-131],[111,-46],[109,-35],[88,82],[83,163],[84,173],[91,211],[140,267]],"lit":false,"glade":false,"length_m":464,"drop_m":114,"maxSlope_deg":19},
+{"id":"966251836","name":"Terrain Park","difficulty":"easy","path":[[-207,2],[-137,94],[-46,213],[-14,255],[-5,261]],"lit":false,"glade":false,"length_m":337,"drop_m":73,"maxSlope_deg":21},
+{"id":"966251837","name":"Plateau","difficulty":"intermediate","path":[[-77,-22],[-23,79],[38,214],[67,271],[121,289],[157,295]],"lit":false,"glade":false,"length_m":428,"drop_m":81,"maxSlope_deg":20},
+{"id":"966251838","name":"","difficulty":"intermediate","path":[[-128,-91],[-77,-22]],"lit":false,"glade":false,"length_m":88,"drop_m":21,"maxSlope_deg":21},
+{"id":"966251839","name":"","difficulty":"intermediate","path":[[-82,-85],[-77,-22]],"lit":false,"glade":false,"length_m":64,"drop_m":12,"maxSlope_deg":16},
+{"id":"966251840","name":"","difficulty":"intermediate","path":[[-34,-76],[-77,-22]],"lit":false,"glade":false,"length_m":70,"drop_m":10,"maxSlope_deg":17},
+{"id":"966251841","name":"","difficulty":"intermediate","path":[[-34,-76],[50,-60],[109,-35]],"lit":false,"glade":false,"length_m":150,"drop_m":7,"maxSlope_deg":17},
+{"id":"966251842","name":"","difficulty":"intermediate","path":[[-128,-91],[-168,-48],[-207,2]],"lit":false,"glade":false,"length_m":122,"drop_m":8,"maxSlope_deg":18},
+{"id":"966251843","name":"","difficulty":"easy","path":[[-5,261],[67,271]],"lit":false,"glade":false,"length_m":74,"drop_m":11,"maxSlope_deg":16},
+{"id":"966251844","name":"","difficulty":"intermediate","path":[[140,267],[157,295]],"lit":false,"glade":false,"length_m":33,"drop_m":3,"maxSlope_deg":7}
+]
+}

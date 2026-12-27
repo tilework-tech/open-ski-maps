@@ -1,0 +1,21 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"lodges": [
+{"id":"lodge-way-1390795433","name":"Main Lodge","point":[246,-385],"description":"At the foot of Song Mountain.","dining":"Rentals, customer service and ski school.","services":"1 Song Mountain Road, Tully, NY","url":"https://www.skicny.com/song/"},
+{"id":"lodge-way-1212901155","name":"Heuga’s Alpine","point":[261,-337],"description":"Between the main lodge and Diamond Cutter.","dining":"Restaurant and bar. Check posted hours.","services":"Tully, NY","url":"https://www.skicny.com/song/"}
+],
+"places": [
+{"id":"station-245329761","name":"Triple Chair landing","kind":"station","point":[-289,373]}
+],
+"buildings": [
+{"path":[[279,-305],[299,-304],[298,-285],[278,-286],[279,-305]]},
+{"name":"Heuga’s Alpine","path":[[256,-344],[274,-349],[278,-333],[258,-328],[257,-330],[254,-329],[251,-339],[257,-341],[256,-344]]},
+{"path":[[-319,401],[-314,397],[-320,389],[-325,393],[-319,401]]},
+{"name":"Main Lodge","path":[[243,-361],[246,-367],[255,-363],[257,-367],[260,-366],[265,-377],[274,-373],[280,-385],[263,-393],[265,-397],[259,-399],[257,-396],[253,-398],[248,-388],[243,-390],[248,-401],[224,-413],[218,-402],[224,-398],[223,-396],[220,-398],[213,-384],[240,-370],[237,-364],[243,-361]]},
+{"name":"Ski Patrol","path":[[168,-438],[167,-453],[140,-451],[141,-438],[150,-438],[150,-437],[168,-438]]},
+{"path":[[-375,-452],[-372,-461],[-378,-464],[-381,-454],[-375,-452]]},
+{"path":[[-342,-462],[-341,-470],[-357,-474],[-360,-461],[-351,-459],[-350,-464],[-348,-464],[-348,-463],[-342,-462]]},
+{"path":[[-95,-457],[-97,-469],[-107,-468],[-105,-455],[-95,-457]]}
+]
+}

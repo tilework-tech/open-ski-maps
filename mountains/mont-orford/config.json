@@ -1,0 +1,344 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "mont-orford-qc",
+  "name": "Mont-Orford",
+  "slug": "mont-orford",
+  "region": "Ice Coast",
+  "state": "Québec",
+  "country": "CA",
+  "website": "https://montorford.com/",
+  "center": [
+    45.31378,
+    -72.22845
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -72.24402,
+    45.30682,
+    -72.20934,
+    45.32365
+  ],
+  "elevation": {
+    "base_m": 315,
+    "summit_m": 838
+  },
+  "lifts": {
+    "105241452": {
+      "name": "3-Gondole Hybride",
+      "archetype": "chondola",
+      "seats": 6,
+      "detachable": true
+    },
+    "242170252": {
+      "name": "1-Quad Giroux Est",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false
+    },
+    "242170263": {
+      "name": "5-Quad Alfred D.",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false
+    },
+    "256851149": {
+      "name": "2-Quad Giroux Nord",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false
+    },
+    "258798276": {
+      "name": "4-Triple Rapido",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false
+    },
+    "258799726": {
+      "name": "Carpet · Giroux",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false
+    },
+    "905793134": {
+      "name": "Carpet · base",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false
+    },
+    "905793135": {
+      "name": "Carpet · upper",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false
+    }
+  },
+  "routes": {
+    "88278389": {
+      "name": "6 - Le Campagnol",
+      "kind": "tour"
+    },
+    "568994187": {
+      "name": "Le Lièvre",
+      "kind": "tour"
+    },
+    "568994192": {
+      "name": "Le Renard",
+      "kind": "tour"
+    },
+    "742871715": {
+      "name": "Le Campagnol",
+      "kind": "tour"
+    },
+    "742871716": {
+      "name": "Le tracé du Lynx",
+      "kind": "tour"
+    },
+    "742871717": {
+      "name": "Le tracé du Lynx",
+      "kind": "tour"
+    },
+    "742875623": {
+      "name": "L'Alouette",
+      "kind": "tour"
+    },
+    "742885019": {
+      "name": "La Tortue",
+      "kind": "tour"
+    },
+    "742885021": {
+      "name": "Le Carcajou",
+      "kind": "tour"
+    },
+    "894048971": {
+      "name": "Le Lièvre",
+      "kind": "tour"
+    },
+    "894061162": {
+      "name": "Le Lièvre",
+      "kind": "tour"
+    },
+    "894061163": {
+      "name": "Le Lièvre",
+      "kind": "tour"
+    },
+    "897991760": {
+      "name": "Le tracé du Lynx",
+      "kind": "tour"
+    },
+    "916832744": {
+      "name": "L'Alouette",
+      "kind": "tour"
+    },
+    "992509161": {
+      "name": "L'Urubu",
+      "kind": "tour"
+    },
+    "995843528": {
+      "name": "Adams",
+      "kind": "tour"
+    },
+    "1024007007": {
+      "name": "Le Mille-Pattes",
+      "kind": "tour"
+    },
+    "1037341115": {
+      "name": "L'Hermine",
+      "kind": "tour"
+    },
+    "1103228237": {
+      "name": "L'Alouette",
+      "kind": "tour"
+    },
+    "1127334100": {
+      "name": "Le Mille-Pattes",
+      "kind": "tour"
+    },
+    "1415431378": {
+      "name": "Le Campagnol",
+      "kind": "tour"
+    }
+  },
+  "lodges": {
+    "42529030": {
+      "name": "Chalet de la base",
+      "url": "https://montorford.com/",
+      "description": "The base building lies between the Giroux and Orford lift lines."
+    },
+    "894079851": {
+      "name": "Abri Orford",
+      "url": "https://montorford.com/",
+      "description": "Summit shelter near the hybrid lift on Mont Orford."
+    }
+  },
+  "places": {
+    "Mont Orford": {
+      "description": "Mapped peak · elevation from the local lidar grid.",
+      "url": "https://montorford.com/"
+    },
+    "Mont Giroux": {
+      "description": "Mapped peak · elevation from the local lidar grid.",
+      "url": "https://montorford.com/"
+    },
+    "Mont Alfred-DesRochers": {
+      "description": "Mapped peak · elevation from the local lidar grid.",
+      "url": "https://montorford.com/"
+    }
+  },
+  "roads": [
+    "Chemin du Parc",
+    "Chemin de la Montagne",
+    "Chemin Alfred-DesRochers",
+    "Route 112",
+    "Chemin du Mont-Orford"
+  ],
+  "areas": [
+    {
+      "name": "Abri Orford",
+      "coordinates": [
+        45.312592,
+        -72.240629
+      ]
+    },
+    {
+      "name": "Chalet de la base",
+      "coordinates": [
+        45.317487,
+        -72.221168
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "All terrain",
+      "icon": "peak",
+      "target": [
+        51,
+        -12
+      ],
+      "elevation_m": 412,
+      "eye": [
+        4349,
+        3827,
+        -1522
+      ],
+      "width_m": 3433,
+      "narrow": {
+        "target": [
+          0,
+          -268
+        ],
+        "elevation_m": 391,
+        "eye": [
+          4149,
+          3651,
+          -747
+        ]
+      }
+    },
+    {
+      "name": "Orford",
+      "icon": "camera",
+      "target": [
+        -182,
+        -176
+      ],
+      "elevation_m": 602,
+      "eye": [
+        1578,
+        1551,
+        -645
+      ],
+      "width_m": 2264
+    },
+    {
+      "name": "Giroux",
+      "icon": "camera",
+      "target": [
+        482,
+        74
+      ],
+      "elevation_m": 500,
+      "eye": [
+        93,
+        863,
+        -946
+      ],
+      "width_m": 1261
+    },
+    {
+      "name": "Top-down",
+      "icon": "focus",
+      "target": [
+        -18,
+        -162
+      ],
+      "elevation_m": 551,
+      "eye": [
+        0,
+        5006,
+        1
+      ],
+      "width_m": 3433,
+      "narrow": {
+        "target": [
+          283,
+          -207
+        ],
+        "elevation_m": 551,
+        "eye": [
+          0,
+          7398,
+          1
+        ]
+      }
+    },
+    {
+      "name": "Alfred-DesRochers",
+      "icon": "camera",
+      "target": [
+        -126,
+        -760
+      ],
+      "elevation_m": 501,
+      "eye": [
+        1415,
+        1292,
+        521
+      ],
+      "width_m": 1950
+    },
+    {
+      "name": "Giroux Est",
+      "icon": "camera",
+      "target": [
+        957,
+        424
+      ],
+      "elevation_m": 468,
+      "eye": [
+        1086,
+        1013,
+        -256
+      ],
+      "width_m": 1481
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        45.3118365,
+        -72.2417765
+      ],
+      "elevation_m": 847
+    },
+    "base": {
+      "coordinates": [
+        45.317501,
+        -72.2211659
+      ],
+      "elevation_m": 369
+    },
+    "nws": null
+  }
+}

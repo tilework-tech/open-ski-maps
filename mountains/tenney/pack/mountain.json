@@ -1,0 +1,261 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "tenney",
+  "slug": "tenney",
+  "name": "Tenney Mountain",
+  "region": "Ice Coast",
+  "state": "New Hampshire",
+  "country": "US",
+  "website": "https://www.skitenney.com/",
+  "center": [
+    43.74458,
+    -71.77053
+  ],
+  "bounds": [
+    -71.84501789571694,
+    43.6905794599946,
+    -71.69604210428305,
+    43.798580540005396
+  ],
+  "timezone": "America/New_York",
+  "projection": {
+    "origin": [
+      43.74458,
+      -71.77053
+    ],
+    "metersPerDegree": [
+      111110,
+      80550
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 653,
+    "base_m": 224
+  },
+  "stats": {
+    "lifts": 4,
+    "trails": 64,
+    "vertical_m": 429,
+    "trailLength_km": 23.8,
+    "easy": 12,
+    "intermediate": 33,
+    "advanced": 23,
+    "expert": 1,
+    "glades": 11,
+    "lit": 0,
+    "longestRun_m": 2095,
+    "areas": 5
+  },
+  "nightSkiing": {
+    "available": null,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Base Lodge",
+      "point": [
+        422,
+        -248
+      ]
+    },
+    {
+      "name": "Tenney",
+      "point": [
+        -1660,
+        708
+      ]
+    },
+    {
+      "name": "Hornet",
+      "point": [
+        -1020,
+        673
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Tenney",
+      "target": [
+        -140,
+        10
+      ],
+      "elevation_m": 420.9677419354839,
+      "eye": [
+        2849,
+        1453,
+        -1975
+      ],
+      "width_m": 4699,
+      "narrow": {
+        "target": [
+          -170,
+          85
+        ],
+        "elevation_m": 437.0967741935484,
+        "eye": [
+          2920,
+          1530,
+          -1530
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Hornet",
+      "target": [
+        -595,
+        270
+      ],
+      "elevation_m": 540.3225806451613,
+      "eye": [
+        1110,
+        670,
+        -800
+      ],
+      "width_m": 1904,
+      "icon": "camera"
+    },
+    {
+      "name": "Eclipse",
+      "target": [
+        -85,
+        -375
+      ],
+      "elevation_m": 333.8709677419355,
+      "eye": [
+        810,
+        660,
+        -1370
+      ],
+      "width_m": 2154,
+      "icon": "camera"
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        -160,
+        15
+      ],
+      "elevation_m": 437.0967741935484,
+      "eye": [
+        0,
+        3460,
+        1
+      ],
+      "width_m": 4325,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        43.738523,
+        -71.783193
+      ],
+      "elevation_m": 653
+    },
+    "base": {
+      "coordinates": [
+        43.746812,
+        -71.765291
+      ],
+      "elevation_m": 271
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/GYX/21,52/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/K1P1/observations?limit=240",
+      "label": "NWS Gray and K1P1"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Forest gaps filled from ESA WorldCover 2021 v200",
+      "url": "https://esa-worldcover.org/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo · NWS Gray and K1P1",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "FEMA USA Structures, with Oak Ridge National Laboratory",
+      "url": "https://gis-fema.hub.arcgis.com/pages/usa-structures"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T10:00:00.000Z",
+    "by": "convert/convert.mjs",
+    "osm": "2026-12-26T21:21:21Z",
+    "elevation": [
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_CT_RiverNorthL6_2015/TIFF/USGS_one_meter_x28y486_NH_CT_RiverNorthL6_2015.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_CT_RiverNorthL6_2015/TIFF/USGS_one_meter_x27y486_NH_CT_RiverNorthL6_2015.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_CT_RiverNorthL6_2015/TIFF/USGS_one_meter_x28y485_NH_CT_RiverNorthL6_2015.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_CT_RiverNorthL6_2015/TIFF/USGS_one_meter_x27y485_NH_CT_RiverNorthL6_2015.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_CT_RiverNorthL6_P2_2015/TIFF/USGS_one_meter_x27y486_NH_CT_RiverNorthL6_P2_2015.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_CT_RiverNorthL6_P2_2015/TIFF/USGS_one_meter_x27y485_NH_CT_RiverNorthL6_P2_2015.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_CT_RiverNorthL6_P2_2015/TIFF/USGS_one_meter_x28y485_NH_CT_RiverNorthL6_P2_2015.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_CT_RiverNorthL6_P2_2015/TIFF/USGS_one_meter_x28y486_NH_CT_RiverNorthL6_P2_2015.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_NH_Gaps_D24/TIFF/USGS_1M_19_x27y486_NY_NH_Gaps_D24.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_NH_Gaps_D24/TIFF/USGS_1M_19_x28y486_NY_NH_Gaps_D24.tif"
+    ],
+    "warnings": [
+      "Status and waits are illustrative. Terrain flags and winter route access are unverified."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

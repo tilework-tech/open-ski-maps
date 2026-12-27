@@ -1,0 +1,42 @@
+[
+  {
+    "id": "greek-peak-1",
+    "targetType": "lodge",
+    "title": "Meet at the main base",
+    "body": "The Visions quad loads near Katalima. The deck at Trax overlooks the ski base. Hope Lake Lodge is across Route 392 on Clute Road.",
+    "category": "tip",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T10:41:00Z",
+    "targetId": "835826104"
+  },
+  {
+    "id": "greek-peak-2",
+    "targetType": "lift",
+    "title": "Uphill access",
+    "body": "Greek Peak requires an uphill pass, helmet, reflective vest and headlamp. Check the posted morning windows and designated routes before starting.",
+    "category": "access",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T10:41:00Z",
+    "targetId": "256584744"
+  },
+  {
+    "id": "greek-peak-3",
+    "targetType": "trail",
+    "title": "Labyrinth Glade",
+    "body": "This expert tree run is mapped without lighting. Check the resort report for glade openings and snow cover.",
+    "category": "tip",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T10:41:00Z",
+    "targetId": "1465226557"
+  },
+  {
+    "id": "greek-peak-4",
+    "targetType": "lodge",
+    "title": "Evening laps",
+    "body": "Day and night openings can differ. The map shows tagged lighting, while the resort’s conditions report lists evening availability.",
+    "category": "tip",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T10:41:00Z",
+    "targetId": "835826120"
+  }
+]

@@ -1,0 +1,16 @@
+{
+"license": "ODbL-1.0",
+"source": "https://download.geofabrik.de/north-america/us/massachusetts/massachusetts-261226.osm.pbf",
+"features": [
+{"id":"143792509","name":"Jane's Quad","path":[[-301,-441],[-302,-390],[-304,-355],[-309,-227],[-312,-140],[-314,-80],[-318,17],[-322,129],[-324,163],[-327,257],[-330,322],[-334,421],[-336,470],[-337,504]],"archetype":"quad","seats":4,"detachable":false,"rise_m":218,"minutes":7.1,"estimated":true,"terminal":"plain"},
+{"id":"143792511","name":"Cruiser Quad","path":[[76,-529],[103,-492],[145,-435],[194,-367],[247,-294],[302,-220],[355,-147],[410,-71],[438,-32]],"archetype":"quad","seats":4,"detachable":false,"rise_m":127,"minutes":4.6,"estimated":true,"terminal":"plain"},
+{"id":"143792515","name":"Paddy Wagon","path":[[-91,-532],[-117,-539],[-155,-550],[-203,-563],[-228,-570]],"archetype":"double","seats":2,"detachable":false,"rise_m":15,"minutes":1,"estimated":true,"terminal":"plain"},
+{"id":"143792517","name":"Top Flight Quad","path":[[-34,-463],[-20,-423],[1,-364],[28,-287],[61,-193],[91,-108],[115,-40],[136,22],[157,82],[191,177],[224,272],[250,345],[278,427],[296,477],[313,528],[345,617],[359,658]],"archetype":"quad","seats":4,"detachable":false,"rise_m":282,"minutes":8.9,"estimated":true,"terminal":"plain"},
+{"id":"143792519","name":"Highline Quad","path":[[-137,-428],[-134,-379],[-131,-329],[-126,-255],[-121,-169],[-116,-93],[-109,11],[-103,113],[-96,222],[-88,338],[-82,433],[-80,470]],"archetype":"quad","seats":4,"detachable":false,"rise_m":194,"minutes":6.7,"estimated":true,"terminal":"plain"},
+{"id":"255835856","name":"Magic Carpet #1","path":[[-84,-605],[-104,-620]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":1,"minutes":0.6,"estimated":true,"terminal":"plain"},
+{"id":"255835857","name":"Magic Carpet #2","path":[[-101,-605],[-153,-624]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":6,"minutes":1.3,"estimated":true,"terminal":"plain"},
+{"id":"255835858","name":"Magic Carpet #3","path":[[-149,-634],[-202,-647]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":6,"minutes":1.3,"estimated":true,"terminal":"plain"},
+{"id":"255835859","name":"Magic Carpet #4","path":[[-203,-711],[-204,-669]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":4,"minutes":1,"estimated":true,"terminal":"plain"},
+{"id":"255836217","name":"Tubing Carpet Lift","path":[[225,-647],[218,-568]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":13,"minutes":1.9,"estimated":true,"terminal":"plain"}
+]
+}

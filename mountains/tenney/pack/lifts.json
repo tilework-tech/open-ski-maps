@@ -1,0 +1,10 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"568785740","name":"Hornet Double","path":[[470,-225],[412,-191],[295,-119],[254,-95],[165,-41],[114,-9],[8,55],[-68,100],[-133,140],[-212,188],[-301,241],[-379,288],[-483,350],[-574,406],[-651,452],[-767,523],[-926,618],[-1000,662],[-1012,668],[-1020,673]],"archetype":"double","seats":2,"detachable":false,"rise_m":392,"minutes":15,"estimated":false,"terminal":"plain"},
+{"id":"568785761","name":"Eclipse Triple","path":[[454,-416],[406,-411],[326,-403],[263,-397],[166,-387],[25,-372],[-61,-364],[-131,-357],[-221,-347],[-304,-341],[-416,-329],[-455,-325],[-476,-323]],"archetype":"triple","seats":3,"detachable":false,"rise_m":188,"minutes":7,"estimated":false,"terminal":"plain"},
+{"id":"777796759","name":"Terrain park rope tow","path":[[438,-337],[291,-351],[263,-356]],"archetype":"surface","surface":"rope","seats":1,"detachable":false,"rise_m":41,"minutes":1.3,"estimated":true,"terminal":"plain"},
+{"id":"777796763","name":"Platter Pull","path":[[869,4],[602,-49]],"archetype":"surface","surface":"platter","seats":1,"detachable":false,"rise_m":27,"minutes":2,"estimated":true,"terminal":"plain"}
+]
+}

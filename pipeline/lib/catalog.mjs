@@ -9,7 +9,13 @@ const codes = {
   Massachusetts: "MA",
   Connecticut: "CT",
   "Rhode Island": "RI",
+  "New Jersey": "NJ",
+  Pennsylvania: "PA",
+  "West Virginia": "WV",
+  Virginia: "VA",
+  "North Carolina": "NC",
   Québec: "QC",
+  Ontario: "ON",
 };
 export const findEntry = (catalog, slug) =>
   catalog.find((m) => m.slug === slug || m.aliases?.includes(slug));
@@ -35,7 +41,8 @@ export function register(file, slug, pack) {
   let entry = findEntry(catalog, slug);
   if (!entry) {
     const { name, state, center, elevation, website } = pack.mountain,
-      code = codes[state];
+      // A resort on a state line belongs to the first state it names.
+      code = codes[state.split(" / ")[0]];
     if (!code)
       throw new Error(
         `The explorer has no region for ${state}. Add ${slug} to mountains/index.json`,

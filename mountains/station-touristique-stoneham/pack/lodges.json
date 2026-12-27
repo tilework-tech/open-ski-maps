@@ -1,0 +1,22 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"lodges": [
+{"id":"lodge-way-611289798","name":"Chalet principal","point":[726,206],"description":"Near La Tempête Express. Approximate location from the base footprint.","dining":"Check dining hours at the chalet.","services":"Stoneham-et-Tewkesbury","url":"https://ski-stoneham.com/"}
+],
+"places": [
+{"id":"station-199289104","name":"La Tempête · Sommet","kind":"station","point":[-889,-157]},
+{"id":"station-199289109","name":"L’Aurore Boréale · Sommet","kind":"station","point":[123,-1250]},
+{"id":"station-199289110","name":"L’Éclipse · Sommet","kind":"station","point":[-391,1046]}
+],
+"buildings": [
+{"name":"Chalet principal","path":[[721,142],[700,149],[703,160],[716,205],[721,204],[723,210],[720,217],[717,223],[719,228],[729,234],[735,233],[740,224],[739,219],[742,218],[744,214],[744,210],[721,142]]},
+{"path":[[764,173],[744,178],[756,217],[784,231],[792,210],[774,200],[764,173]]},
+{"path":[[743,268],[746,279],[729,284],[735,307],[757,301],[765,333],[789,327],[780,293],[773,295],[764,262],[743,268]]},
+{"path":[[727,241],[732,258],[745,255],[740,238],[727,241]]},
+{"path":[[553,47],[559,76],[601,66],[593,29],[569,35],[571,43],[553,47]]},
+{"path":[[550,-132],[567,-121],[574,-130],[557,-141],[550,-132]]},
+{"path":[[587,-151],[574,-159],[582,-170],[594,-161],[587,-151]]},
+{"path":[[575,-162],[581,-171],[568,-178],[562,-169],[575,-162]]}
+]
+}

@@ -1,0 +1,206 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "parc-du-mont-comi",
+  "name": "Parc du Mont-Comi",
+  "slug": "parc-du-mont-comi",
+  "region": "Ice Coast",
+  "state": "Québec",
+  "country": "CA",
+  "website": "https://mont-comi.ca/",
+  "center": [
+    48.46809,
+    -68.19516
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -68.2104,
+    48.46069,
+    -68.1892,
+    48.47474
+  ],
+  "elevation": {
+    "summit_m": 572,
+    "base_m": 282
+  },
+  "lifts": {
+    "305637792": {
+      "name": "Télé 1",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "305637793": {
+      "name": "Télésiège double",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "305637795": {
+      "name": "T-bar école",
+      "archetype": "surface",
+      "surface": "t-bar",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "305637797": {
+      "name": "Poma",
+      "archetype": "surface",
+      "surface": "platter",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "routes": {
+    "305637778": {
+      "name": "Off-piste · south",
+      "kind": "tour"
+    },
+    "305637782": {
+      "name": "Off-piste · north",
+      "kind": "tour"
+    },
+    "305637788": {
+      "name": "Off-piste · central",
+      "kind": "tour"
+    }
+  },
+  "backcountry": {
+    "305637778": {
+      "accessLabel": "Check permissions and closures on site"
+    },
+    "305637782": {
+      "accessLabel": "Check permissions and closures on site"
+    },
+    "305637788": {
+      "accessLabel": "Check permissions and closures on site"
+    }
+  },
+  "lodges": {
+    "1123599680": {
+      "name": "Chalet principal",
+      "description": "At the foot of Télé 1, across from the beginner slope.",
+      "dining": "The main chalet has a cafeteria. Check opening hours before visiting.",
+      "services": "300 chemin du Plateau, Saint-Donat-de-Rimouski",
+      "url": "https://mont-comi.ca/"
+    }
+  },
+  "roads": [
+    "Avenue du Mont-Comi",
+    "Chemin du Plateau"
+  ],
+  "areas": [
+    {
+      "name": "Chalet",
+      "coordinates": [
+        48.468594,
+        -68.19585
+      ]
+    },
+    {
+      "name": "Sommet",
+      "coordinates": [
+        48.466058,
+        -68.210536
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        -323,
+        -31
+      ],
+      "elevation_m": 307.4193548387097,
+      "eye": [
+        2658,
+        1595,
+        -627
+      ],
+      "icon": "peak",
+      "width_m": 3953,
+      "narrow": {
+        "target": [
+          -291,
+          -52
+        ],
+        "elevation_m": 291.93548387096774,
+        "eye": [
+          2634,
+          2426,
+          -401
+        ]
+      }
+    },
+    {
+      "name": "Chalet",
+      "target": [
+        -65,
+        -39
+      ],
+      "elevation_m": 301.61290322580646,
+      "eye": [
+        700,
+        520,
+        -165
+      ],
+      "icon": "camera",
+      "width_m": 1109
+    },
+    {
+      "name": "Pitch",
+      "target": [
+        -430,
+        -50
+      ],
+      "elevation_m": 417.741935483871,
+      "eye": [
+        1275,
+        1400,
+        -301
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2397
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        -430,
+        -50
+      ],
+      "elevation_m": 417.741935483871,
+      "eye": [
+        0,
+        4900,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 6125
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        48.466058,
+        -68.210536
+      ],
+      "elevation_m": 571
+    },
+    "base": {
+      "coordinates": [
+        48.468594,
+        -68.19585
+      ],
+      "elevation_m": 350
+    },
+    "nws": null
+  }
+}

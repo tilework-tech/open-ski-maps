@@ -1,0 +1,519 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "seven-springs",
+  "name": "Seven Springs Mountain Resort",
+  "slug": "seven-springs",
+  "region": "Ice Coast",
+  "state": "Pennsylvania",
+  "country": "US",
+  "website": "https://www.7springs.com/",
+  "center": [
+    40.02282,
+    -79.30138
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -79.31579,
+    40.01223,
+    -79.29023,
+    40.03327
+  ],
+  "elevation": {
+    "summit_m": 914,
+    "base_m": 688
+  },
+  "lifts": {
+    "191518857": {
+      "name": "North Pole Lift",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "248393995": {
+      "name": "North Face Lift",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "248396949": {
+      "name": "Avalanche Lift",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "248396950": {
+      "name": "Cortina Lift",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "248396951": {
+      "name": "Tyrol Conveyor",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "248396952": {
+      "name": "Giant Steps Lift",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "248396953": {
+      "name": "Santa's Beard Rope Tow",
+      "archetype": "surface",
+      "surface": "rope",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "248396954": {
+      "name": "Easy Rider Conveyor",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "248396955": {
+      "name": "Gunnar Lift",
+      "archetype": "six",
+      "seats": 6,
+      "detachable": true,
+      "terminal": "plain"
+    },
+    "248396956": {
+      "name": "Tyrol Lift",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "248396957": {
+      "name": "Polar Bear Express",
+      "archetype": "six",
+      "seats": 6,
+      "detachable": true,
+      "terminal": "plain"
+    },
+    "248396958": {
+      "name": "Blitzen Lift",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "248396959": {
+      "name": "Stowe Beginner Conveyor",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "248396960": {
+      "name": "Southwind Lift",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "784106978": {
+      "name": "Eastern conveyor",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "1565570999": {
+      "name": "Western conveyor",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "trails": {
+    "1220652003": {
+      "glade": true
+    },
+    "1220652011": {
+      "glade": true
+    },
+    "1220652013": {
+      "glade": true
+    },
+    "1221204599": {
+      "glade": true
+    },
+    "1221204600": {
+      "glade": true
+    }
+  },
+  "corridors": {
+    "7192246": "Laurel Highlands Hiking Trail",
+    "14337034": "Seven Springs Hiking"
+  },
+  "routes": {
+    "391686901": {
+      "name": "Alpine Meadows Glades",
+      "kind": "tour"
+    },
+    "427115229": {
+      "name": "Laurel Highlands Hiking Trail",
+      "kind": "hike"
+    },
+    "427118999": {
+      "name": "Seven Springs Hiking",
+      "kind": "hike"
+    },
+    "427119005": {
+      "name": "Laurel Highlands Hiking Trail",
+      "kind": "hike"
+    },
+    "427613120": {
+      "name": "Laurel Highlands Hiking Trail",
+      "kind": "hike"
+    },
+    "427613137": {
+      "name": "Laurel Highlands Hiking Trail",
+      "kind": "hike"
+    },
+    "447065414": {
+      "name": "Laurel Highlands Hiking Trail",
+      "kind": "hike"
+    },
+    "447067743": {
+      "name": "Laurel Highlands Hiking Trail",
+      "kind": "hike"
+    },
+    "447068430": {
+      "name": "Laurel Highlands Hiking Trail",
+      "kind": "hike"
+    },
+    "447069196": {
+      "name": "Laurel Highlands Hiking Trail",
+      "kind": "hike"
+    },
+    "447069791": {
+      "name": "Laurel Highlands Hiking Trail",
+      "kind": "hike"
+    },
+    "447071589": {
+      "name": "Laurel Highlands Hiking Trail",
+      "kind": "hike"
+    },
+    "447073856": {
+      "name": "Laurel Highlands Hiking Trail",
+      "kind": "hike"
+    },
+    "489702078": {
+      "name": "Laurel Highlands Hiking Trail",
+      "kind": "hike"
+    },
+    "489702079": {
+      "name": "Laurel Highlands Hiking Trail",
+      "kind": "hike"
+    },
+    "489702080": {
+      "name": "Laurel Highlands Hiking Trail · Laurel Highlands Connecting Trail",
+      "kind": "hike"
+    },
+    "489702081": {
+      "name": "Laurel Highlands Hiking Trail",
+      "kind": "hike"
+    },
+    "489702084": {
+      "name": "Laurel Highlands Hiking Trail",
+      "kind": "hike"
+    },
+    "489702086": {
+      "name": "Laurel Highlands Hiking Trail",
+      "kind": "hike"
+    },
+    "489702088": {
+      "name": "Laurel Highlands Hiking Trail",
+      "kind": "hike"
+    },
+    "489703868": {
+      "name": "Laurel Highlands Hiking Trail",
+      "kind": "hike"
+    },
+    "606569375": {
+      "name": "Seven Springs Hiking",
+      "kind": "hike"
+    },
+    "626170025": {
+      "name": "Laurel Highlands Hiking Trail · LHHT - PA31 Shelter Trail",
+      "kind": "hike"
+    },
+    "865525201": {
+      "name": "Seven Springs Hiking",
+      "kind": "hike"
+    },
+    "865525208": {
+      "name": "Laurel Highlands Hiking Trail · LHHT - Grindle Ridge Shelter Trail",
+      "kind": "hike"
+    },
+    "865525209": {
+      "name": "Laurel Highlands Hiking Trail",
+      "kind": "hike"
+    },
+    "920547118": {
+      "name": "Laurel Highlands Hiking Trail",
+      "kind": "hike"
+    },
+    "920547119": {
+      "name": "Laurel Highlands Hiking Trail",
+      "kind": "hike"
+    },
+    "954542318": {
+      "name": "Seven Springs Hiking",
+      "kind": "hike"
+    },
+    "954542319": {
+      "name": "Seven Springs Hiking",
+      "kind": "hike"
+    },
+    "954545649": {
+      "name": "Seven Springs Hiking",
+      "kind": "hike"
+    },
+    "954553911": {
+      "name": "Seven Springs Hiking",
+      "kind": "hike"
+    },
+    "955293229": {
+      "name": "Laurel Highlands Hiking Trail",
+      "kind": "hike"
+    },
+    "955312148": {
+      "name": "Seven Springs Hiking",
+      "kind": "hike"
+    },
+    "997559093": {
+      "name": "Seven Springs Hiking",
+      "kind": "hike"
+    },
+    "997559094": {
+      "name": "Seven Springs Hiking",
+      "kind": "hike"
+    },
+    "997559099": {
+      "name": "Seven Springs Hiking",
+      "kind": "hike"
+    },
+    "997569937": {
+      "name": "Seven Springs Hiking",
+      "kind": "hike"
+    },
+    "997569938": {
+      "name": "Seven Springs Hiking",
+      "kind": "hike"
+    },
+    "997569939": {
+      "name": "Seven Springs Hiking",
+      "kind": "hike"
+    },
+    "997569940": {
+      "name": "Seven Springs Hiking",
+      "kind": "hike"
+    },
+    "997569941": {
+      "name": "Seven Springs Hiking",
+      "kind": "hike"
+    },
+    "997569942": {
+      "name": "Seven Springs Hiking",
+      "kind": "hike"
+    },
+    "997569944": {
+      "name": "Seven Springs Hiking",
+      "kind": "hike"
+    },
+    "997569945": {
+      "name": "Seven Springs Hiking",
+      "kind": "hike"
+    },
+    "997569946": {
+      "name": "Seven Springs Hiking",
+      "kind": "hike"
+    },
+    "1077507913": {
+      "name": "Laurel Highlands Hiking Trail",
+      "kind": "hike"
+    },
+    "1077507914": {
+      "name": "Laurel Highlands Hiking Trail",
+      "kind": "hike"
+    },
+    "1077511218": {
+      "name": "Laurel Highlands Hiking Trail",
+      "kind": "hike"
+    }
+  },
+  "backcountry": {
+    "920547119": {
+      "accessLabel": "Restricted · Forestry access"
+    }
+  },
+  "lodges": {
+    "249639499": {
+      "name": "Main Lodge",
+      "description": "In the main resort complex off Waterwheel Drive.",
+      "dining": "Check current resort hours for dining and guest services. The Ski Lodge has separate hours.",
+      "services": "Champion, Pennsylvania",
+      "url": "https://www.7springs.com/"
+    }
+  },
+  "places": {
+    "Avalanche landing": {
+      "kind": "station",
+      "coordinates": [
+        40.018173,
+        -79.298721
+      ]
+    },
+    "Gunnar landing": {
+      "kind": "station",
+      "coordinates": [
+        40.023973,
+        -79.310506
+      ]
+    }
+  },
+  "roads": [
+    "State Route 31",
+    "Village Drive",
+    "Ski Patrol Road",
+    "Ski View Avenue",
+    "Pheasant Street; North Gate Road",
+    "Southwind Drive",
+    "Glades Pike",
+    "Seven Springs Farm Road; Football Road",
+    "Waterwheel Drive"
+  ],
+  "areas": [
+    {
+      "name": "Main",
+      "coordinates": [
+        40.023054,
+        -79.297397
+      ]
+    },
+    {
+      "name": "Front",
+      "coordinates": [
+        40.018173,
+        -79.298721
+      ]
+    },
+    {
+      "name": "North",
+      "coordinates": [
+        40.023973,
+        -79.310506
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Seven Springs",
+      "target": [
+        28,
+        -1
+      ],
+      "elevation_m": 779.0322580645161,
+      "eye": [
+        2599,
+        1659,
+        -1687
+      ],
+      "width_m": 4393,
+      "narrow": {
+        "target": [
+          -254,
+          -185
+        ],
+        "elevation_m": 759.0322580645161,
+        "eye": [
+          -2070,
+          2887,
+          -2506
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Front Face",
+      "target": [
+        200,
+        212
+      ],
+      "elevation_m": 801.6129032258065,
+      "eye": [
+        840,
+        653,
+        -670
+      ],
+      "width_m": 1572,
+      "icon": "camera"
+    },
+    {
+      "name": "North Face",
+      "target": [
+        -500,
+        -565
+      ],
+      "elevation_m": 791.9354838709678,
+      "eye": [
+        -125,
+        709,
+        -1180
+      ],
+      "width_m": 1728,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        -110,
+        -220
+      ],
+      "elevation_m": 802.258064516129,
+      "eye": [
+        0,
+        2700,
+        1
+      ],
+      "width_m": 3375,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        40.023973,
+        -79.310506
+      ],
+      "elevation_m": 913
+    },
+    "base": {
+      "coordinates": [
+        40.032574,
+        -79.310564
+      ],
+      "elevation_m": 688
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/PBZ/103,50/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KJST/observations?limit=500",
+      "label": "NWS Pittsburgh and KJST"
+    }
+  }
+}

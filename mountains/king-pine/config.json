@@ -1,0 +1,331 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "king-pine",
+  "name": "King Pine Ski Area",
+  "slug": "king-pine",
+  "region": "Ice Coast",
+  "state": "New Hampshire",
+  "country": "US",
+  "website": "https://www.kingpine.com/",
+  "center": [
+    43.8669,
+    -71.08709
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -71.09503,
+    43.86682,
+    -71.08649,
+    43.87705
+  ],
+  "elevation": {
+    "summit_m": 243,
+    "base_m": 143
+  },
+  "lifts": {
+    "242368166": null,
+    "242368167": {
+      "name": "Bear Rug Carpet",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "242368168": {
+      "name": "Cubby Carpet (approx.)",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "242368169": {
+      "name": "Powder Bear Triple",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "242368170": {
+      "name": "Polar Bear Triple",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "242368171": {
+      "name": "Black Bear Triple",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "routes": {
+    "18806327": {
+      "name": "King Pine Nordic",
+      "kind": "tour"
+    },
+    "18824290": {
+      "name": "King Pine Nordic · Sunset Beach Road",
+      "kind": "tour"
+    },
+    "364845403": {
+      "name": "King Pine Nordic · Sunset Beach Road",
+      "kind": "tour"
+    },
+    "1103051808": {
+      "name": "King Pine Nordic",
+      "kind": "tour"
+    },
+    "1363577227": {
+      "name": "King Pine Nordic",
+      "kind": "tour"
+    },
+    "1363577228": {
+      "name": "King Pine Nordic",
+      "kind": "tour"
+    },
+    "1363577229": {
+      "name": "King Pine Nordic",
+      "kind": "tour"
+    },
+    "1363577230": {
+      "name": "King Pine Nordic",
+      "kind": "tour"
+    },
+    "1363577232": {
+      "name": "King Pine Nordic",
+      "kind": "tour"
+    },
+    "1363577233": {
+      "name": "King Pine Nordic",
+      "kind": "tour"
+    },
+    "1363577235": {
+      "name": "King Pine Nordic",
+      "kind": "tour"
+    },
+    "1363577237": {
+      "name": "King Pine Nordic",
+      "kind": "tour"
+    },
+    "1363577238": {
+      "name": "King Pine Nordic",
+      "kind": "tour"
+    },
+    "1363577239": {
+      "name": "King Pine Nordic",
+      "kind": "tour"
+    },
+    "1363577240": {
+      "name": "King Pine Nordic",
+      "kind": "tour"
+    },
+    "1363577241": {
+      "name": "King Pine Nordic",
+      "kind": "tour"
+    },
+    "1363577243": {
+      "name": "King Pine Nordic",
+      "kind": "tour"
+    }
+  },
+  "backcountry": {
+    "18806327": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "18824290": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1103051808": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1363577227": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1363577228": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1363577229": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1363577230": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1363577232": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1363577233": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1363577235": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1363577237": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1363577238": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1363577239": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1363577240": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1363577241": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1363577243": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    }
+  },
+  "lodges": {
+    "674514429": {
+      "name": "King Pine Base Lodge",
+      "description": "Near the Polar Bear Triple on the Purity Lake side.",
+      "dining": "Check the lodge for hours and services.",
+      "services": "East Madison, NH",
+      "url": "https://www.kingpine.com/"
+    }
+  },
+  "places": {
+    "Powder Bear summit": {
+      "kind": "station",
+      "coordinates": [
+        43.873056,
+        -71.092564
+      ]
+    },
+    "Black Bear summit": {
+      "kind": "station",
+      "coordinates": [
+        43.872876,
+        -71.091121
+      ]
+    }
+  },
+  "roads": [
+    "Eaton Road",
+    "East Madison Road"
+  ],
+  "areas": [
+    {
+      "name": "Base Lodge",
+      "coordinates": [
+        43.867908,
+        -71.089118
+      ]
+    },
+    {
+      "name": "Powder Bear",
+      "coordinates": [
+        43.873056,
+        -71.092564
+      ]
+    },
+    {
+      "name": "Black Bear",
+      "coordinates": [
+        43.872876,
+        -71.091121
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "King Pine",
+      "target": [
+        -283,
+        -495
+      ],
+      "elevation_m": 132.58064516129036,
+      "eye": [
+        802,
+        1129,
+        1330
+      ],
+      "width_m": 2400,
+      "narrow": {
+        "target": [
+          -287,
+          -532
+        ],
+        "elevation_m": 171.29032258064518,
+        "eye": [
+          755,
+          1060,
+          1296
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Black Bear",
+      "target": [
+        -220,
+        -702
+      ],
+      "elevation_m": 195.16129032258067,
+      "eye": [
+        875,
+        685,
+        -480
+      ],
+      "width_m": 1513,
+      "icon": "camera"
+    },
+    {
+      "name": "Purity Lake",
+      "target": [
+        -185,
+        -445
+      ],
+      "elevation_m": 172.58064516129036,
+      "eye": [
+        -1390,
+        1010,
+        140
+      ],
+      "width_m": 2155,
+      "icon": "camera"
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        -330,
+        -532
+      ],
+      "elevation_m": 190.64516129032262,
+      "eye": [
+        0,
+        1790,
+        1
+      ],
+      "width_m": 2238,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        43.873056,
+        -71.092564
+      ],
+      "elevation_m": 234
+    },
+    "base": {
+      "coordinates": [
+        43.867908,
+        -71.089118
+      ],
+      "elevation_m": 149
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/GYX/43,63/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KIZG/observations?limit=240",
+      "label": "NWS Gray and KIZG"
+    }
+  }
+}

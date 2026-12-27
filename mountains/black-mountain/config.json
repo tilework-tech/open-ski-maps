@@ -1,0 +1,1381 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "black-mountain",
+  "name": "Black Mountain",
+  "slug": "black-mountain",
+  "region": "Ice Coast",
+  "state": "New Hampshire",
+  "country": "US",
+  "website": "https://www.blackmt.com/",
+  "center": [
+    44.1726,
+    -71.16527
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -71.17,
+    44.16531,
+    -71.15989,
+    44.18097
+  ],
+  "elevation": {
+    "summit_m": 748,
+    "base_m": 375
+  },
+  "lifts": {
+    "242288236": {
+      "name": "J-Bar",
+      "archetype": "surface",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain",
+      "surface": "j-bar"
+    },
+    "242288237": {
+      "name": "Summit Double",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "242288238": {
+      "name": "East Bowl Triple",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "255552385": {
+      "name": "Platter Pull",
+      "archetype": "surface",
+      "surface": "platter",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "1004347498": {
+      "name": "Rope Tow",
+      "archetype": "surface",
+      "surface": "rope",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "routes": {
+    "18800677": {
+      "name": "Jackson XC · FR 238B · 52. Woodland Trail",
+      "kind": "tour"
+    },
+    "18800965": {
+      "name": "Jackson XC · 15. East Pasture Trail",
+      "kind": "tour"
+    },
+    "18802317": {
+      "name": "Jackson XC · FR 233 · 5a. Boggy Brook Trail",
+      "kind": "tour"
+    },
+    "18814125": {
+      "name": "Jackson XC · FR 5014 · 37. Keeney Trail",
+      "kind": "tour"
+    },
+    "18814307": {
+      "name": "Jackson XC · FR 512 · 65. Quail Trail",
+      "kind": "tour"
+    },
+    "18827422": {
+      "name": "Jackson XC · Black Mountain Ski Trail · 2. Black Mountain Cabin",
+      "kind": "tour"
+    },
+    "18829156": {
+      "name": "Jackson XC · Prospect Farm Road · 46. Wildcat Valley Trail",
+      "kind": "tour"
+    },
+    "262150197": {
+      "name": "Jackson XC · 17a. South Ellis River Trail",
+      "kind": "tour"
+    },
+    "262150198": {
+      "name": "Jackson XC · 17a. South Ellis River Trail",
+      "kind": "tour"
+    },
+    "262150199": {
+      "name": "Jackson XC · 17a. South Ellis River Trail",
+      "kind": "tour"
+    },
+    "267510731": {
+      "name": "Jackson XC · 1. Bald Land Trail",
+      "kind": "tour"
+    },
+    "267510734": {
+      "name": "Jackson XC · 63. Beaver Bog Trail",
+      "kind": "tour"
+    },
+    "267524103": {
+      "name": "Jackson XC · Hutmen's Trail · 28. Marsh Brook Trail",
+      "kind": "tour"
+    },
+    "328492032": {
+      "name": "Jackson XC · 67. Windy Hill Fields",
+      "kind": "tour"
+    },
+    "329590714": {
+      "name": "Jackson XC · 17b. North Ellis River Trail",
+      "kind": "tour"
+    },
+    "331161332": {
+      "name": "Jackson XC · Ellis River Trail · 40. River Bank Loop",
+      "kind": "tour"
+    },
+    "331161370": {
+      "name": "Jackson XC · 67. Windy Hill Fields",
+      "kind": "tour"
+    },
+    "334238389": {
+      "name": "Jackson XC · 17b. North Ellis River Trail",
+      "kind": "tour"
+    },
+    "334238390": {
+      "name": "Jackson XC · 36. The Bengt",
+      "kind": "tour"
+    },
+    "334238391": {
+      "name": "Jackson XC · 17b. North Ellis River Trail",
+      "kind": "tour"
+    },
+    "334240246": {
+      "name": "Jackson XC · Ellis River Trail · 35. Thom's Reach",
+      "kind": "tour"
+    },
+    "334241848": {
+      "name": "48. Winniweta Falls Trail",
+      "kind": "tour"
+    },
+    "481898761": {
+      "name": "Jackson XC · 46. Wildcat Valley Trail",
+      "kind": "tour"
+    },
+    "481898764": {
+      "name": "Jackson XC · 46. Wildcat Valley Trail",
+      "kind": "tour"
+    },
+    "481898765": {
+      "name": "Jackson XC · Halls Ledge Overlook · 23. Hall's Ledge Overlook",
+      "kind": "tour"
+    },
+    "481898766": {
+      "name": "Jackson XC · 46. Wildcat Valley Trail",
+      "kind": "tour"
+    },
+    "481898767": {
+      "name": "Jackson XC · 68. Beth Hendrick Trail",
+      "kind": "tour"
+    },
+    "481898769": {
+      "name": "Jackson XC · 69. Hubs Loop",
+      "kind": "tour"
+    },
+    "481898770": {
+      "name": "Jackson XC · FR 810A · 66. Carter Notch Spur",
+      "kind": "tour"
+    },
+    "481898771": {
+      "name": "Jackson XC · 64. Orchard Trail",
+      "kind": "tour"
+    },
+    "544118844": {
+      "name": "Jackson XC · Hutmen's Trail · 9. Dana Place Trail",
+      "kind": "tour"
+    },
+    "544118845": {
+      "name": "Jackson XC · 9. Dana Place Trail",
+      "kind": "tour"
+    },
+    "549913386": {
+      "name": "Jackson XC · Scenic vista spur · 1a. Bald Land Spur",
+      "kind": "tour"
+    },
+    "549913389": {
+      "name": "Jackson XC · FR 5033 · 52. Woodland Trail",
+      "kind": "tour"
+    },
+    "562463645": {
+      "name": "Jackson XC · 33. Kellog Trail",
+      "kind": "tour"
+    },
+    "651777255": {
+      "name": "Jackson XC · 67. Windy Hill Fields",
+      "kind": "tour"
+    },
+    "673671451": {
+      "name": "Doublehead Ski Trail",
+      "kind": "tour"
+    },
+    "860501502": {
+      "name": "Jackson XC · 44b. Wentworth Resort South",
+      "kind": "tour"
+    },
+    "904850463": {
+      "name": "Jackson XC · 44b. Wentworth Resort South",
+      "kind": "tour"
+    },
+    "904850464": {
+      "name": "Jackson XC · 44b. Wentworth Resort South",
+      "kind": "tour"
+    },
+    "904850467": {
+      "name": "Jackson XC · 10. Eagle Mountain Fields",
+      "kind": "tour"
+    },
+    "904850468": {
+      "name": "Jackson XC · Eagle Mountain Lane · 10. Eagle Mountain Fields",
+      "kind": "tour"
+    },
+    "904874840": {
+      "name": "Jackson XC · 44b. Wentworth Resort South",
+      "kind": "tour"
+    },
+    "904874841": {
+      "name": "Jackson XC · 44b. Wentworth Resort South",
+      "kind": "tour"
+    },
+    "904874842": {
+      "name": "Jackson XC · 44b. Wentworth Resort South",
+      "kind": "tour"
+    },
+    "904874843": {
+      "name": "Jackson XC · 44b. Wentworth Resort South",
+      "kind": "tour"
+    },
+    "904874844": {
+      "name": "Jackson XC · 17b. North Ellis River Trail",
+      "kind": "tour"
+    },
+    "904874845": {
+      "name": "Jackson XC · 17b. North Ellis River Trail",
+      "kind": "tour"
+    },
+    "1080299239": {
+      "name": "Jackson XC · 44b. Wentworth Resort South",
+      "kind": "tour"
+    },
+    "1080299240": {
+      "name": "Jackson XC · 44b. Wentworth Resort South",
+      "kind": "tour"
+    },
+    "1106674562": {
+      "name": "Jackson XC · 52. Woodland Trail",
+      "kind": "tour"
+    },
+    "1106674565": {
+      "name": "Jackson XC · FR 238 · 52. Woodland Trail",
+      "kind": "tour"
+    },
+    "1106674566": {
+      "name": "Jackson XC · FR 238 · 52. Woodland Trail",
+      "kind": "tour"
+    },
+    "1109167561": {
+      "name": "Jackson XC · 1. Bald Land Trail",
+      "kind": "tour"
+    },
+    "1109167562": {
+      "name": "Jackson XC · 1. Bald Land Trail",
+      "kind": "tour"
+    },
+    "1109167564": {
+      "name": "Jackson XC · 15. East Pasture Trail",
+      "kind": "tour"
+    },
+    "1109167565": {
+      "name": "Jackson XC · 15. East Pasture Trail",
+      "kind": "tour"
+    },
+    "1109167571": {
+      "name": "Jackson XC · 15. East Pasture Trail",
+      "kind": "tour"
+    },
+    "1109167572": {
+      "name": "Jackson XC · 15. East Pasture Trail",
+      "kind": "tour"
+    },
+    "1109653726": {
+      "name": "Jackson XC · FR 233 · 5a. Boggy Brook Trail",
+      "kind": "tour"
+    },
+    "1109653727": {
+      "name": "Jackson XC · FR 233 · 5a. Boggy Brook Trail",
+      "kind": "tour"
+    },
+    "1109653728": {
+      "name": "Jackson XC · FR 233 · 5a. Boggy Brook Trail",
+      "kind": "tour"
+    },
+    "1109653729": {
+      "name": "Jackson XC · FR 233 · 5a. Boggy Brook Trail",
+      "kind": "tour"
+    },
+    "1109653730": {
+      "name": "Jackson XC · FR 233 · 5a. Boggy Brook Trail",
+      "kind": "tour"
+    },
+    "1109905543": {
+      "name": "Jackson XC · FR 512 · 65. Quail Trail",
+      "kind": "tour"
+    },
+    "1109905544": {
+      "name": "Jackson XC · FR 512 · 65. Quail Trail",
+      "kind": "tour"
+    },
+    "1109905545": {
+      "name": "Jackson XC · Hutmen's Trail · 28. Marsh Brook Trail",
+      "kind": "tour"
+    },
+    "1109905546": {
+      "name": "Jackson XC · Hutmen's Trail · 28. Marsh Brook Trail",
+      "kind": "tour"
+    },
+    "1109905547": {
+      "name": "Jackson XC · Prospect Farm Road · 46. Wildcat Valley Trail",
+      "kind": "tour"
+    },
+    "1110159678": {
+      "name": "Jackson XC · FR 119A · 13. Wifferdill",
+      "kind": "tour"
+    },
+    "1110159679": {
+      "name": "Jackson XC · FR 325 · 38a. South Hall Trail",
+      "kind": "tour"
+    },
+    "1110159681": {
+      "name": "Jackson XC · 36. The Bengt",
+      "kind": "tour"
+    },
+    "1110159682": {
+      "name": "Jackson XC · 36. The Bengt",
+      "kind": "tour"
+    },
+    "1110159684": {
+      "name": "Jackson XC · 17a. South Ellis River Trail",
+      "kind": "tour"
+    },
+    "1110159685": {
+      "name": "Jackson XC · 17a. South Ellis River Trail",
+      "kind": "tour"
+    },
+    "1110159689": {
+      "name": "Jackson XC · 37. Keeney Trail",
+      "kind": "tour"
+    },
+    "1153041389": {
+      "name": "Jackson XC · 10. Eagle Mountain Fields",
+      "kind": "tour"
+    },
+    "1153041390": {
+      "name": "Jackson XC · 10. Eagle Mountain Fields",
+      "kind": "tour"
+    },
+    "1153041391": {
+      "name": "Jackson XC · 60. The Wave",
+      "kind": "tour"
+    },
+    "1153041393": {
+      "name": "Jackson XC · 8. John",
+      "kind": "tour"
+    },
+    "1153041394": {
+      "name": "Jackson XC · 10. Eagle Mountain Fields",
+      "kind": "tour"
+    },
+    "1153041396": {
+      "name": "Jackson XC · 8. John",
+      "kind": "tour"
+    },
+    "1153041397": {
+      "name": "Jackson XC · 8. John",
+      "kind": "tour"
+    },
+    "1153041398": {
+      "name": "Jackson XC · 10. Eagle Mountain Fields",
+      "kind": "tour"
+    },
+    "1153041399": {
+      "name": "Jackson XC · 60. The Wave",
+      "kind": "tour"
+    },
+    "1153041400": {
+      "name": "Jackson XC · 8. John",
+      "kind": "tour"
+    },
+    "1153041401": {
+      "name": "Jackson XC · 10. Eagle Mountain Fields",
+      "kind": "tour"
+    },
+    "1153041402": {
+      "name": "Jackson XC · 46. Wildcat Valley Trail",
+      "kind": "tour"
+    },
+    "1153041403": {
+      "name": "Jackson XC · 46. Wildcat Valley Trail",
+      "kind": "tour"
+    },
+    "1153041404": {
+      "name": "Jackson XC · 46. Wildcat Valley Trail",
+      "kind": "tour"
+    },
+    "1153041405": {
+      "name": "Jackson XC · 55. Alice's Alley",
+      "kind": "tour"
+    },
+    "1153041406": {
+      "name": "Jackson XC · 55. Alice's Alley",
+      "kind": "tour"
+    },
+    "1153041407": {
+      "name": "Jackson XC · 44a. Wentworth Resort North",
+      "kind": "tour"
+    },
+    "1153041408": {
+      "name": "Jackson XC · 44a. Wentworth Resort North",
+      "kind": "tour"
+    },
+    "1153041409": {
+      "name": "Jackson XC · 44a. Wentworth Resort North",
+      "kind": "tour"
+    },
+    "1153041410": {
+      "name": "Jackson XC · 53. Yodel Trail",
+      "kind": "tour"
+    },
+    "1153041411": {
+      "name": "Jackson XC · 8. John",
+      "kind": "tour"
+    },
+    "1153041412": {
+      "name": "Jackson XC · 20. Henry",
+      "kind": "tour"
+    },
+    "1153041413": {
+      "name": "Jackson XC · FR 238 · 52. Woodland Trail",
+      "kind": "tour"
+    },
+    "1153041414": {
+      "name": "Jackson XC · FR 238B · 52. Woodland Trail",
+      "kind": "tour"
+    },
+    "1153041415": {
+      "name": "Jackson XC · FR 238B · 52. Woodland Trail",
+      "kind": "tour"
+    },
+    "1153041416": {
+      "name": "Jackson XC · FR 238B · 52. Woodland Trail",
+      "kind": "tour"
+    },
+    "1153041417": {
+      "name": "Jackson XC · 1. Bald Land Trail",
+      "kind": "tour"
+    },
+    "1153041420": {
+      "name": "Jackson XC · Bald Land Trail · 52. Woodland Trail",
+      "kind": "tour"
+    },
+    "1153041422": {
+      "name": "Jackson XC · 62. Windy Hill Trail",
+      "kind": "tour"
+    },
+    "1153041423": {
+      "name": "Jackson XC · 67. Windy Hill Fields",
+      "kind": "tour"
+    },
+    "1153041424": {
+      "name": "Jackson XC · 67. Windy Hill Fields",
+      "kind": "tour"
+    },
+    "1153041425": {
+      "name": "Jackson XC · 67. Windy Hill Fields",
+      "kind": "tour"
+    },
+    "1153041426": {
+      "name": "Jackson XC · 67. Windy Hill Fields",
+      "kind": "tour"
+    },
+    "1153041427": {
+      "name": "Jackson XC · 67. Windy Hill Fields",
+      "kind": "tour"
+    },
+    "1153041428": {
+      "name": "Jackson XC · 67. Windy Hill Fields",
+      "kind": "tour"
+    },
+    "1153041429": {
+      "name": "Jackson XC · Black Mountain Road · 15. East Pasture Trail",
+      "kind": "tour"
+    },
+    "1153041430": {
+      "name": "Jackson XC · 15. East Pasture Trail",
+      "kind": "tour"
+    },
+    "1153041432": {
+      "name": "Jackson XC · Carter Notch Road · 46. Wildcat Valley Trail",
+      "kind": "tour"
+    },
+    "1153041433": {
+      "name": "Jackson XC · 63. Beaver Bog Trail",
+      "kind": "tour"
+    },
+    "1153041434": {
+      "name": "Jackson XC · 69. Hubs Loop",
+      "kind": "tour"
+    },
+    "1153041435": {
+      "name": "Jackson XC · 46. Wildcat Valley Trail",
+      "kind": "tour"
+    },
+    "1153041436": {
+      "name": "Jackson XC · Prospect Farm Road · 46. Wildcat Valley Trail",
+      "kind": "tour"
+    },
+    "1153041437": {
+      "name": "Jackson XC · FR 512 · 65. Quail Trail",
+      "kind": "tour"
+    },
+    "1153041438": {
+      "name": "Jackson XC · FR 512 · 65. Quail Trail",
+      "kind": "tour"
+    },
+    "1153041439": {
+      "name": "Jackson XC · Hutmen's Trail · 9. Dana Place Trail",
+      "kind": "tour"
+    },
+    "1153041441": {
+      "name": "Jackson XC · FR 512 · 65. Quail Trail",
+      "kind": "tour"
+    },
+    "1153041442": {
+      "name": "Jackson XC · 17a. South Ellis River Trail",
+      "kind": "tour"
+    },
+    "1153041443": {
+      "name": "Jackson XC · 17a. South Ellis River Trail",
+      "kind": "tour"
+    },
+    "1153041444": {
+      "name": "Jackson XC · 27. Lee's Connection",
+      "kind": "tour"
+    },
+    "1153041445": {
+      "name": "Jackson XC · Ellis River Trail · 35. Thom's Reach",
+      "kind": "tour"
+    },
+    "1153041446": {
+      "name": "Jackson XC · 17b. North Ellis River Trail",
+      "kind": "tour"
+    },
+    "1153041447": {
+      "name": "Jackson XC · 17b. North Ellis River Trail",
+      "kind": "tour"
+    },
+    "1153041448": {
+      "name": "Jackson XC · Winniweta Falls Trail · 17b. North Ellis River Trail",
+      "kind": "tour"
+    },
+    "1153041449": {
+      "name": "Jackson XC · 17b. North Ellis River Trail",
+      "kind": "tour"
+    },
+    "1153041450": {
+      "name": "Jackson XC · 17b. North Ellis River Trail",
+      "kind": "tour"
+    },
+    "1153041451": {
+      "name": "Jackson XC · 17b. North Ellis River Trail",
+      "kind": "tour"
+    },
+    "1153041452": {
+      "name": "Jackson XC · 17b. North Ellis River Trail",
+      "kind": "tour"
+    },
+    "1153041453": {
+      "name": "Jackson XC · 11. Dollof Place Run",
+      "kind": "tour"
+    },
+    "1153041454": {
+      "name": "Jackson XC · 17b. North Ellis River Trail",
+      "kind": "tour"
+    },
+    "1153041462": {
+      "name": "Jackson XC · FR 325 · 38a. South Hall Trail",
+      "kind": "tour"
+    },
+    "1153041465": {
+      "name": "Jackson XC · 36. The Bengt",
+      "kind": "tour"
+    },
+    "1153080916": {
+      "name": "Jackson XC · 44b. Wentworth Resort South",
+      "kind": "tour"
+    },
+    "1153080917": {
+      "name": "Jackson XC · 41. Troll Trail",
+      "kind": "tour"
+    },
+    "1153080918": {
+      "name": "Jackson XC · 44b. Wentworth Resort South",
+      "kind": "tour"
+    },
+    "1153080919": {
+      "name": "Jackson XC · 44b. Wentworth Resort South",
+      "kind": "tour"
+    },
+    "1153080920": {
+      "name": "Jackson XC · 44b. Wentworth Resort South",
+      "kind": "tour"
+    },
+    "1153080922": {
+      "name": "Jackson XC · 44b. Wentworth Resort South",
+      "kind": "tour"
+    },
+    "1153080923": {
+      "name": "Jackson XC · 44b. Wentworth Resort South",
+      "kind": "tour"
+    },
+    "1153080926": {
+      "name": "Jackson XC · 44b. Wentworth Resort South",
+      "kind": "tour"
+    },
+    "1153080927": {
+      "name": "Jackson XC · 44b. Wentworth Resort South",
+      "kind": "tour"
+    },
+    "1153080928": {
+      "name": "Jackson XC · 41. Troll Trail",
+      "kind": "tour"
+    },
+    "1153080929": {
+      "name": "Jackson XC · 44b. Wentworth Resort South",
+      "kind": "tour"
+    },
+    "1153082453": {
+      "name": "Jackson XC · 24. Jackson Village Trail",
+      "kind": "tour"
+    },
+    "1153082454": {
+      "name": "Jackson XC · 24. Jackson Village Trail",
+      "kind": "tour"
+    },
+    "1153082455": {
+      "name": "Jackson XC · 39. Swamp Run",
+      "kind": "tour"
+    },
+    "1153082456": {
+      "name": "Jackson XC · 24. Jackson Village Trail",
+      "kind": "tour"
+    },
+    "1153082457": {
+      "name": "Jackson XC · 24. Jackson Village Trail",
+      "kind": "tour"
+    },
+    "1153082458": {
+      "name": "Jackson XC · 19. Graustein Loop",
+      "kind": "tour"
+    },
+    "1153082459": {
+      "name": "Jackson XC · 26. Kissing Bridge Trail",
+      "kind": "tour"
+    },
+    "1153082460": {
+      "name": "Jackson XC · 26. Kissing Bridge Trail",
+      "kind": "tour"
+    },
+    "1153084070": {
+      "name": "Jackson XC · 1. Bald Land Trail",
+      "kind": "tour"
+    },
+    "1153084071": {
+      "name": "Jackson XC · 62. Windy Hill Trail",
+      "kind": "tour"
+    },
+    "1157217995": {
+      "name": "Jackson XC · 10. Eagle Mountain Fields",
+      "kind": "tour"
+    },
+    "1157217996": {
+      "name": "Jackson XC · 10. Eagle Mountain Fields",
+      "kind": "tour"
+    },
+    "1157218931": {
+      "name": "Jackson XC · 36. The Bengt",
+      "kind": "tour"
+    },
+    "1220058251": {
+      "name": "Jackson XC · East Pasture Trail · 2. Black Mountain Cabin",
+      "kind": "tour"
+    },
+    "1220058252": {
+      "name": "Jackson XC · Black Mountain Cutoff Trail · 2. Black Mountain Cabin",
+      "kind": "tour"
+    },
+    "1247316807": {
+      "name": "Jackson XC · 10. Eagle Mountain Fields",
+      "kind": "tour"
+    },
+    "1247316808": {
+      "name": "Jackson XC · 10. Eagle Mountain Fields",
+      "kind": "tour"
+    },
+    "1247316810": {
+      "name": "Jackson XC · 10. Eagle Mountain Fields",
+      "kind": "tour"
+    },
+    "1247316811": {
+      "name": "Jackson XC · 10. Eagle Mountain Fields",
+      "kind": "tour"
+    },
+    "1247318637": {
+      "name": "Jackson XC · 10. Eagle Mountain Fields",
+      "kind": "tour"
+    },
+    "1247318638": {
+      "name": "Jackson XC · 10. Eagle Mountain Fields",
+      "kind": "tour"
+    },
+    "1252593277": {
+      "name": "Jackson XC · 44b. Wentworth Resort South",
+      "kind": "tour"
+    },
+    "1252593279": {
+      "name": "Jackson XC · 44b. Wentworth Resort South",
+      "kind": "tour"
+    },
+    "1252593280": {
+      "name": "Jackson XC · 51. Woodchuck Trail",
+      "kind": "tour"
+    },
+    "1252593281": {
+      "name": "Jackson XC · 51. Woodchuck Trail",
+      "kind": "tour"
+    },
+    "1252593282": {
+      "name": "Jackson XC · 51. Woodchuck Trail",
+      "kind": "tour"
+    },
+    "1252593283": {
+      "name": "Jackson XC · 51. Woodchuck Trail",
+      "kind": "tour"
+    },
+    "1252593284": {
+      "name": "Jackson XC · 51. Woodchuck Trail",
+      "kind": "tour"
+    },
+    "1252593285": {
+      "name": "Jackson XC · 51. Woodchuck Trail",
+      "kind": "tour"
+    },
+    "1252593286": {
+      "name": "Jackson XC · 51. Woodchuck Trail",
+      "kind": "tour"
+    },
+    "1252593287": {
+      "name": "Jackson XC · 51. Woodchuck Trail",
+      "kind": "tour"
+    },
+    "1252593288": {
+      "name": "Jackson XC · 46. Wildcat Valley Trail",
+      "kind": "tour"
+    },
+    "1252593289": {
+      "name": "Jackson XC · 46. Wildcat Valley Trail",
+      "kind": "tour"
+    },
+    "1252593290": {
+      "name": "Jackson XC · 46. Wildcat Valley Trail",
+      "kind": "tour"
+    },
+    "1252593291": {
+      "name": "Jackson XC · 46. Wildcat Valley Trail",
+      "kind": "tour"
+    },
+    "1252593292": {
+      "name": "Jackson XC · 46. Wildcat Valley Trail",
+      "kind": "tour"
+    },
+    "1252593293": {
+      "name": "Jackson XC · 46. Wildcat Valley Trail",
+      "kind": "tour"
+    },
+    "1257616046": {
+      "name": "Jackson XC · 44b. Wentworth Resort South",
+      "kind": "tour"
+    },
+    "1257616047": {
+      "name": "Jackson XC · 44b. Wentworth Resort South",
+      "kind": "tour"
+    },
+    "1257616048": {
+      "name": "Jackson XC · 44b. Wentworth Resort South",
+      "kind": "tour"
+    },
+    "1257616049": {
+      "name": "Jackson XC · 44b. Wentworth Resort South",
+      "kind": "tour"
+    },
+    "1257616050": {
+      "name": "Jackson XC · 44b. Wentworth Resort South",
+      "kind": "tour"
+    },
+    "1257616051": {
+      "name": "Jackson XC · 44b. Wentworth Resort South",
+      "kind": "tour"
+    },
+    "1257616052": {
+      "name": "Jackson XC · 44b. Wentworth Resort South",
+      "kind": "tour"
+    },
+    "1257616053": {
+      "name": "Jackson XC · 44b. Wentworth Resort South",
+      "kind": "tour"
+    },
+    "1257616054": {
+      "name": "Jackson XC · 44b. Wentworth Resort South",
+      "kind": "tour"
+    },
+    "1257616055": {
+      "name": "Jackson XC · 44b. Wentworth Resort South",
+      "kind": "tour"
+    },
+    "1257617057": {
+      "name": "Jackson XC · 44b. Wentworth Resort South",
+      "kind": "tour"
+    },
+    "1257617058": {
+      "name": "Jackson XC · 44b. Wentworth Resort South",
+      "kind": "tour"
+    },
+    "1257617059": {
+      "name": "Jackson XC · 44b. Wentworth Resort South",
+      "kind": "tour"
+    },
+    "1257617060": {
+      "name": "Jackson XC · 44b. Wentworth Resort South",
+      "kind": "tour"
+    },
+    "1257617061": {
+      "name": "Jackson XC · 44b. Wentworth Resort South",
+      "kind": "tour"
+    },
+    "1363688457": {
+      "name": "46. Wildcat Valley Trail",
+      "kind": "tour"
+    },
+    "1374254935": {
+      "name": "Jackson XC · 44b. Wentworth Resort South",
+      "kind": "tour"
+    },
+    "1465994991": {
+      "name": "7. Circuit Trail",
+      "kind": "tour"
+    },
+    "1465994992": {
+      "name": "Jackson XC · 44b. Wentworth Resort South",
+      "kind": "tour"
+    },
+    "1465994993": {
+      "name": "Jackson XC · 41. Troll Trail",
+      "kind": "tour"
+    },
+    "1465994995": {
+      "name": "Jackson XC · 44b. Wentworth Resort South",
+      "kind": "tour"
+    }
+  },
+  "backcountry": {
+    "18800677": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "18800965": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "18802317": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "18814125": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "18814307": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "18827422": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "18829156": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "262150197": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "267510731": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "267510734": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "267524103": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "328492032": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "329590714": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "331161332": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "331161370": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "334238390": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "334238391": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "334240246": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "481898761": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "481898765": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "481898767": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "481898769": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "481898770": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "481898771": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "544118844": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "544118845": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "549913386": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "549913389": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "562463645": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "651777255": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "860501502": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "904850463": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "904850464": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "904850467": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "904850468": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "904874840": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "904874841": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1106674562": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1106674565": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1110159678": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1110159679": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1110159689": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1153041389": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1153041390": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1153041391": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1153041393": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1153041396": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1153041397": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1153041400": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1153041402": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1153041403": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1153041405": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1153041407": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1153041410": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1153041411": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1153041412": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1153041420": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1153041422": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1153041423": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1153041424": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1153041425": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1153041426": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1153041427": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1153041428": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1153041429": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1153041432": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1153041439": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1153041444": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1153041448": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1153041453": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1153080917": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1153080918": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1153080923": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1153082453": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1153082455": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1153082458": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1153082459": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1153082460": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1153084071": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1157217996": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1220058251": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1220058252": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1252593277": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1252593280": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1252593281": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1252593282": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1252593283": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1252593284": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1252593285": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1252593286": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1252593287": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1252593288": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1252593290": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1252593291": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1252593292": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1252593293": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1257616046": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1257616047": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1257616048": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1257616049": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1257616050": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1257616052": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1257616053": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1257616054": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1257616055": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1257617058": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1257617059": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1257617061": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1465994992": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1465994993": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    }
+  },
+  "lodges": {
+    "753289018": {
+      "name": "Alpine Cabin",
+      "description": "On the upper mountain by the Summit Double.",
+      "dining": "Check current services and hours locally.",
+      "services": "Above The Knoll",
+      "url": "https://www.blackmt.com/"
+    },
+    "753289020": {
+      "name": "Black Mountain Base Lodge",
+      "description": "At the foot of the south-facing slopes in Jackson.",
+      "dining": "Check current services and hours locally.",
+      "services": "Black Mountain Road",
+      "url": "https://www.blackmt.com/"
+    }
+  },
+  "places": {
+    "Summit Double landing": {
+      "kind": "station",
+      "coordinates": [
+        44.177423,
+        -71.168771
+      ]
+    }
+  },
+  "roads": [
+    "Carter Notch Road",
+    "Black Mountain Road",
+    "Pinkham Notch Road",
+    "Old Goodrich Falls Road",
+    "Dundee Road"
+  ],
+  "areas": [
+    {
+      "name": "Base Lodge",
+      "coordinates": [
+        44.166787,
+        -71.163857
+      ]
+    },
+    {
+      "name": "Alpine Cabin",
+      "coordinates": [
+        44.175498,
+        -71.168296
+      ]
+    },
+    {
+      "name": "The Knoll",
+      "coordinates": [
+        44.174661,
+        -71.168159
+      ]
+    },
+    {
+      "name": "Summit",
+      "coordinates": [
+        44.177423,
+        -71.168771
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Black Mountain",
+      "target": [
+        -60,
+        35
+      ],
+      "elevation_m": 540.3225806451613,
+      "eye": [
+        642,
+        1136,
+        2742
+      ],
+      "width_m": 3796,
+      "narrow": {
+        "target": [
+          -60,
+          25
+        ],
+        "elevation_m": 543.5483870967741,
+        "eye": [
+          405,
+          1070,
+          2800
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "East Bowl",
+      "target": [
+        110,
+        135
+      ],
+      "elevation_m": 482.258064516129,
+      "eye": [
+        740,
+        540,
+        1290
+      ],
+      "width_m": 1978,
+      "icon": "camera"
+    },
+    {
+      "name": "Upper glades",
+      "target": [
+        -135,
+        -410
+      ],
+      "elevation_m": 598.3870967741935,
+      "eye": [
+        -740,
+        530,
+        1100
+      ],
+      "width_m": 1785,
+      "icon": "camera"
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        -40,
+        0
+      ],
+      "elevation_m": 537.0967741935484,
+      "eye": [
+        0,
+        3020,
+        1
+      ],
+      "width_m": 3775,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        44.177423,
+        -71.168771
+      ],
+      "elevation_m": 687
+    },
+    "base": {
+      "coordinates": [
+        44.166787,
+        -71.163857
+      ],
+      "elevation_m": 383
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/GYX/38,76/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KIZG/observations?limit=240",
+      "label": "NWS Gray and KIZG"
+    }
+  }
+}

@@ -507,9 +507,9 @@
       -71.79464,
       43.1564
     ],
-    "status": "planned",
+    "status": "live",
     "vertical": 751,
-    "trails": 40,
+    "trails": 38,
     "lifts": 11,
     "glades": true,
     "night": true,
@@ -524,9 +524,9 @@
       -71.87895,
       43.00766
     ],
-    "status": "planned",
+    "status": "live",
     "vertical": 881,
-    "trails": 25,
+    "trails": 28,
     "lifts": 5,
     "glades": true,
     "night": true,
@@ -595,7 +595,7 @@
       -70.81552,
       44.05255
     ],
-    "status": "planned",
+    "status": "live",
     "vertical": 1240,
     "trails": 45,
     "lifts": 5,
@@ -612,10 +612,10 @@
       -70.71199,
       44.37581
     ],
-    "status": "planned",
+    "status": "live",
     "vertical": 1037,
     "trails": 47,
-    "lifts": 5,
+    "lifts": 4,
     "glades": true,
     "night": false,
     "source": "https://openskimap.org/?obj=5e39ee03c92ff9381445a5956d47332e8182cddc"
@@ -703,9 +703,9 @@
       -74.6563,
       42.28792
     ],
-    "status": "planned",
+    "status": "live",
     "vertical": 972,
-    "trails": 36,
+    "trails": 34,
     "lifts": 2,
     "glades": true,
     "night": false,
@@ -774,11 +774,11 @@
       -73.31917,
       42.17852
     ],
-    "status": "planned",
+    "status": "live",
     "vertical": 934,
-    "trails": 21,
+    "trails": 20,
     "lifts": 10,
-    "glades": false,
+    "glades": true,
     "night": false,
     "source": "https://openskimap.org/?obj=693e9c8d76f05e298edc758bb6c41d7879498a1f"
   },
@@ -791,10 +791,10 @@
       -73.27989,
       42.41531
     ],
-    "status": "planned",
+    "status": "live",
     "vertical": 691,
-    "trails": 19,
-    "lifts": 4,
+    "trails": 18,
+    "lifts": 3,
     "glades": true,
     "night": true,
     "source": "https://openskimap.org/?obj=031a23bc9ebb837beed75b7c4237a2d966bb1684"
@@ -808,7 +808,7 @@
       -73.31025,
       41.8351
     ],
-    "status": "planned",
+    "status": "live",
     "vertical": 581,
     "trails": 25,
     "lifts": 7,
@@ -842,7 +842,7 @@
       -72.94164,
       41.88318
     ],
-    "status": "planned",
+    "status": "live",
     "vertical": 559,
     "trails": 16,
     "lifts": 5,
@@ -876,7 +876,7 @@
       -72.22668,
       45.31523
     ],
-    "status": "planned",
+    "status": "live",
     "vertical": 1711,
     "trails": 66,
     "lifts": 8,
@@ -893,10 +893,10 @@
       -72.5586,
       45.09489
     ],
-    "status": "planned",
+    "status": "live",
     "vertical": 1490,
-    "trails": 87,
-    "lifts": 9,
+    "trails": 88,
+    "lifts": 6,
     "glades": true,
     "night": false,
     "source": "https://openskimap.org/?obj=67b5c6852f920dd04961d91ab13aa83a9b47c255"
@@ -910,7 +910,7 @@
       -72.63699,
       45.29085
     ],
-    "status": "planned",
+    "status": "live",
     "vertical": 1195,
     "trails": 99,
     "lifts": 11,
@@ -927,7 +927,7 @@
       -72.29543,
       45.07167
     ],
-    "status": "planned",
+    "status": "live",
     "vertical": 1558,
     "trails": 36,
     "lifts": 6,
@@ -978,10 +978,10 @@
       -74.13887,
       45.88206
     ],
-    "status": "planned",
+    "status": "live",
     "vertical": 691,
-    "trails": 63,
-    "lifts": 17,
+    "trails": 60,
+    "lifts": 9,
     "glades": true,
     "night": true,
     "source": "https://openskimap.org/?obj=78ac27731bb078db310933e9828665ca59858de2"
@@ -995,12 +995,777 @@
       -74.49039,
       46.10274
     ],
-    "status": "planned",
+    "status": "live",
     "vertical": 655,
     "trails": 57,
     "lifts": 7,
     "glades": true,
     "night": true,
     "source": "https://openskimap.org/?obj=9ba1da0fcaef1c5a5d1ced87bfe780e1a4c6cc78"
+  },
+  {
+    "slug": "black-mountain",
+    "name": "Black Mountain",
+    "state": "NH",
+    "region": "NH",
+    "center": [
+      -71.16527,
+      44.1726
+    ],
+    "status": "live",
+    "vertical": 1224,
+    "trails": 66,
+    "lifts": 5,
+    "glades": true,
+    "night": false,
+    "source": "https://openskimap.org/?obj=79a1ebea9bb231f8530b4764afc74ab3ef061c24"
+  },
+  {
+    "slug": "tenney",
+    "name": "Tenney Mountain",
+    "state": "NH",
+    "region": "NH",
+    "center": [
+      -71.77053,
+      43.74458
+    ],
+    "status": "live",
+    "vertical": 1407,
+    "trails": 64,
+    "lifts": 4,
+    "glades": true,
+    "night": false,
+    "source": "https://openskimap.org/?obj=7d26be88853e89f3377b2050201f439ebe390a0d"
+  },
+  {
+    "slug": "king-pine",
+    "name": "King Pine Ski Area",
+    "state": "NH",
+    "region": "NH",
+    "center": [
+      -71.08709,
+      43.8669
+    ],
+    "status": "live",
+    "vertical": 328,
+    "trails": 17,
+    "lifts": 5,
+    "glades": true,
+    "night": false,
+    "source": "https://openskimap.org/?obj=686d876607619cc6e0181728511173270b7429c8"
+  },
+  {
+    "slug": "whaleback-mountain",
+    "name": "Whaleback Mountain",
+    "state": "NH",
+    "region": "NH",
+    "center": [
+      -72.18295,
+      43.59802
+    ],
+    "status": "live",
+    "vertical": 650,
+    "trails": 40,
+    "lifts": 5,
+    "glades": true,
+    "night": true,
+    "source": "https://openskimap.org/?obj=c8c26f11a3b39a1171cc899d67435d90c997e76e"
+  },
+  {
+    "slug": "catamount",
+    "name": "Catamount Mountain",
+    "state": "NY",
+    "region": "NY",
+    "center": [
+      -73.47862,
+      42.16581
+    ],
+    "status": "live",
+    "vertical": 965,
+    "trails": 45,
+    "lifts": 7,
+    "glades": false,
+    "night": false,
+    "source": "https://openskimap.org/?obj=cb083bf97c150cb981c781367693cfc615b98d51"
+  },
+  {
+    "slug": "titus-mountain",
+    "name": "Titus Mountain",
+    "state": "NY",
+    "region": "NY",
+    "center": [
+      -74.23936,
+      44.75498
+    ],
+    "status": "live",
+    "vertical": 951,
+    "trails": 37,
+    "lifts": 8,
+    "glades": true,
+    "night": true,
+    "source": "https://openskimap.org/?obj=30bdb26aafeede97f796dd60b7fd2c735c4eb778"
+  },
+  {
+    "slug": "west-mountain",
+    "name": "West Mountain",
+    "state": "NY",
+    "region": "NY",
+    "center": [
+      -73.7349,
+      43.28882
+    ],
+    "status": "live",
+    "vertical": 1014,
+    "trails": 25,
+    "lifts": 6,
+    "glades": false,
+    "night": false,
+    "source": "https://openskimap.org/?obj=9aa9eb2e7e4946a91f4fef6e021de4cc353742df"
+  },
+  {
+    "slug": "blue",
+    "name": "Blue Mountain Resort",
+    "state": "PA",
+    "region": "PA",
+    "center": [
+      -75.51159,
+      40.81538
+    ],
+    "status": "live",
+    "vertical": 1083,
+    "trails": 39,
+    "lifts": 13,
+    "glades": true,
+    "night": true,
+    "source": "https://openskimap.org/?obj=4bca16dce4783e4eab06c9a39ee02168c67ca488"
+  },
+  {
+    "slug": "camelback",
+    "name": "Camelback Mountain Resort",
+    "state": "PA",
+    "region": "PA",
+    "center": [
+      -75.35092,
+      41.0486
+    ],
+    "status": "live",
+    "vertical": 804,
+    "trails": 37,
+    "lifts": 11,
+    "glades": false,
+    "night": true,
+    "source": "https://openskimap.org/?obj=f34b05b63db9dcbcc7e3ba106a82072ec6a197f9"
+  },
+  {
+    "slug": "elk-mountain",
+    "name": "Elk Mountain Ski Resort",
+    "state": "PA",
+    "region": "PA",
+    "center": [
+      -75.55791,
+      41.71967
+    ],
+    "status": "live",
+    "vertical": 922,
+    "trails": 30,
+    "lifts": 7,
+    "glades": true,
+    "night": true,
+    "source": "https://openskimap.org/?obj=6be6628be711e925f71a19ff354cdd0acc2e9220"
+  },
+  {
+    "slug": "black-mountain-of-maine",
+    "name": "Black Mountain of Maine",
+    "state": "ME",
+    "region": "ME",
+    "center": [
+      -70.6215,
+      44.57973
+    ],
+    "status": "live",
+    "vertical": 1243,
+    "trails": 34,
+    "lifts": 3,
+    "glades": true,
+    "night": false,
+    "source": "https://openskimap.org/?obj=3e195ef86e8d0357faac23bea3775f9af661d8d5"
+  },
+  {
+    "slug": "camden-snow-bowl",
+    "name": "Camden Snow Bowl",
+    "state": "ME",
+    "region": "ME",
+    "center": [
+      -69.14032,
+      44.21363
+    ],
+    "status": "live",
+    "vertical": 837,
+    "trails": 31,
+    "lifts": 4,
+    "glades": true,
+    "night": false,
+    "source": "https://openskimap.org/?obj=217767f4b5f73eb3d4c1ab7f5084952516bf912e"
+  },
+  {
+    "slug": "greek-peak",
+    "name": "Greek Peak",
+    "state": "NY",
+    "region": "NY",
+    "center": [
+      -76.14295,
+      42.50107
+    ],
+    "status": "live",
+    "vertical": 833,
+    "trails": 60,
+    "lifts": 9,
+    "glades": true,
+    "night": true,
+    "source": "https://openskimap.org/?obj=7562c396d81596d2faea3f12adbb2ca323603642"
+  },
+  {
+    "slug": "mountain-creek",
+    "name": "Mountain Creek",
+    "state": "NJ",
+    "region": "NJ",
+    "center": [
+      -74.51618,
+      41.17811
+    ],
+    "status": "live",
+    "vertical": 1017,
+    "trails": 44,
+    "lifts": 11,
+    "glades": true,
+    "night": true,
+    "source": "https://openskimap.org/?obj=1925d141bfd550bffbf608b766ebb3bed43eaa48"
+  },
+  {
+    "slug": "station-touristique-stoneham",
+    "name": "Station touristique Stoneham",
+    "state": "QC",
+    "region": "QC",
+    "center": [
+      -71.39311,
+      47.02965
+    ],
+    "status": "live",
+    "vertical": 1132,
+    "trails": 63,
+    "lifts": 6,
+    "glades": true,
+    "night": true,
+    "source": "https://openskimap.org/?obj=be5907f3a0e595753c3c944ee9f9957d9a2cd11d"
+  },
+  {
+    "slug": "bristol-mountain",
+    "name": "Bristol Mountain Ski Resort",
+    "state": "NY",
+    "region": "NY",
+    "center": [
+      -77.41487,
+      42.74314
+    ],
+    "status": "live",
+    "vertical": 1142,
+    "trails": 40,
+    "lifts": 6,
+    "glades": true,
+    "night": true,
+    "source": "https://openskimap.org/?obj=69a316b32d68d678d82b8614d9c6b9e51e06cae9"
+  },
+  {
+    "slug": "montage-mountain",
+    "name": "Montage Mountain Ski Area",
+    "state": "PA",
+    "region": "PA",
+    "center": [
+      -75.65887,
+      41.35269
+    ],
+    "status": "live",
+    "vertical": 1004,
+    "trails": 29,
+    "lifts": 6,
+    "glades": true,
+    "night": true,
+    "source": "https://openskimap.org/?obj=a81d1a654cb6d27a2c57ab333b861e73cab51385"
+  },
+  {
+    "slug": "oak-mountain",
+    "name": "Oak Mountain Ski Center",
+    "state": "NY",
+    "region": "NY",
+    "center": [
+      -74.36216,
+      43.51719
+    ],
+    "status": "live",
+    "vertical": 597,
+    "trails": 21,
+    "lifts": 3,
+    "glades": true,
+    "night": false,
+    "source": "https://openskimap.org/?obj=1b1e559c38116f042c97bb4298811de00600afdd"
+  },
+  {
+    "slug": "labrador-mountain",
+    "name": "Labrador Mountain",
+    "state": "NY",
+    "region": "NY",
+    "center": [
+      -76.0367,
+      42.7391
+    ],
+    "status": "live",
+    "vertical": 673,
+    "trails": 23,
+    "lifts": 5,
+    "glades": true,
+    "night": false,
+    "source": "https://openskimap.org/?obj=37892a58b713cc85394640beee6117367457a932"
+  },
+  {
+    "slug": "shawnee-mountain",
+    "name": "Shawnee Mountain",
+    "state": "PA",
+    "region": "PA",
+    "center": [
+      -75.07992,
+      41.03518
+    ],
+    "status": "live",
+    "vertical": 676,
+    "trails": 28,
+    "lifts": 9,
+    "glades": false,
+    "night": false,
+    "source": "https://openskimap.org/?obj=355c556419de6098b79e1a9f6b714c000068a8fe"
+  },
+  {
+    "slug": "song",
+    "name": "Song Mountain Resort",
+    "state": "NY",
+    "region": "NY",
+    "center": [
+      -76.16171,
+      42.77079
+    ],
+    "status": "live",
+    "vertical": 587,
+    "trails": 25,
+    "lifts": 4,
+    "glades": true,
+    "night": true,
+    "source": "https://openskimap.org/?obj=fa2eed8414df38d62dc3e7922c5747a79249bb4e"
+  },
+  {
+    "slug": "mont-ste-marie",
+    "name": "Mont Ste-Marie",
+    "state": "QC",
+    "region": "QC",
+    "center": [
+      -75.86508,
+      45.93688
+    ],
+    "status": "live",
+    "vertical": 1063,
+    "trails": 30,
+    "lifts": 3,
+    "glades": true,
+    "night": false,
+    "source": "https://openskimap.org/?obj=d24745dc804b0fcdeb509d24a353f5f7a7947d63"
+  },
+  {
+    "slug": "ski-garceau",
+    "name": "Ski Garceau",
+    "state": "QC",
+    "region": "QC",
+    "center": [
+      -74.21363,
+      46.33948
+    ],
+    "status": "live",
+    "vertical": 850,
+    "trails": 38,
+    "lifts": 3,
+    "glades": true,
+    "night": false,
+    "source": "https://openskimap.org/?obj=b7967e9ed10cee4768e4620d25ed4375ec7b5587"
+  },
+  {
+    "slug": "station-touristique-val-saint-come",
+    "name": "Station touristique Val Saint-Côme",
+    "state": "QC",
+    "region": "QC",
+    "center": [
+      -73.87548,
+      46.27571
+    ],
+    "status": "live",
+    "vertical": 876,
+    "trails": 46,
+    "lifts": 3,
+    "glades": false,
+    "night": false,
+    "source": "https://openskimap.org/?obj=dcd0e25e4e6f8e48c1db18efaa6f6332b164aede"
+  },
+  {
+    "slug": "royal-mountain",
+    "name": "Royal Mountain",
+    "state": "NY",
+    "region": "NY",
+    "center": [
+      -74.50713,
+      43.08362
+    ],
+    "status": "live",
+    "vertical": 522,
+    "trails": 22,
+    "lifts": 4,
+    "glades": true,
+    "night": false,
+    "source": "https://openskimap.org/?obj=7febf8c5794cbcb07b3ae029566c5d265eb6e1b9"
+  },
+  {
+    "slug": "ski-quechee",
+    "name": "Ski Quechee",
+    "state": "VT",
+    "region": "VT",
+    "center": [
+      -72.44551,
+      43.65978
+    ],
+    "status": "live",
+    "vertical": 600,
+    "trails": 21,
+    "lifts": 3,
+    "glades": false,
+    "night": false,
+    "source": "https://openskimap.org/?obj=322b5dcbed64160e4c4126c4d02ce26e5c7ab21f"
+  },
+  {
+    "slug": "the-hermitage-club-at-haystack-mountain",
+    "name": "The Hermitage Club at Haystack Mountain",
+    "state": "VT",
+    "region": "VT",
+    "center": [
+      -72.90139,
+      42.92378
+    ],
+    "status": "live",
+    "vertical": 1407,
+    "trails": 60,
+    "lifts": 5,
+    "glades": true,
+    "night": false,
+    "source": "https://openskimap.org/?obj=89b900f893a6988e2563ad210357a54307c711f9"
+  },
+  {
+    "slug": "calabogie-peaks",
+    "name": "Calabogie Peaks",
+    "state": "ON",
+    "region": "ON",
+    "center": [
+      -76.78608,
+      45.26992
+    ],
+    "status": "live",
+    "vertical": 702,
+    "trails": 27,
+    "lifts": 3,
+    "glades": false,
+    "night": false,
+    "source": "https://openskimap.org/?obj=f6950418728474f314474e4a9f083b8928636181"
+  },
+  {
+    "slug": "centre-de-ski-le-relais",
+    "name": "Centre de Ski Le Relais",
+    "state": "QC",
+    "region": "QC",
+    "center": [
+      -71.29645,
+      46.93597
+    ],
+    "status": "live",
+    "vertical": 728,
+    "trails": 33,
+    "lifts": 7,
+    "glades": true,
+    "night": true,
+    "source": "https://openskimap.org/?obj=12b42e95a8502f0786f21ea0733356b7f1674685"
+  },
+  {
+    "slug": "ski-la-reserve",
+    "name": "Ski La Réserve",
+    "state": "QC",
+    "region": "QC",
+    "center": [
+      -74.18777,
+      46.28243
+    ],
+    "status": "live",
+    "vertical": 814,
+    "trails": 31,
+    "lifts": 3,
+    "glades": true,
+    "night": false,
+    "source": "https://openskimap.org/?obj=7a7ac5152d0bb3575cbe2589326d3bfd577bca88"
+  },
+  {
+    "slug": "big-bear",
+    "name": "Big Bear Ski Resort",
+    "state": "PA",
+    "region": "PA",
+    "center": [
+      -75.02108,
+      41.52561
+    ],
+    "status": "live",
+    "vertical": 587,
+    "trails": 17,
+    "lifts": 6,
+    "glades": false,
+    "night": false,
+    "source": "https://openskimap.org/?obj=7adf49bcc5e9f369b1749003582b14effa4010c0"
+  },
+  {
+    "slug": "jack-frost",
+    "name": "Jack Frost Mountain Resort",
+    "state": "PA",
+    "region": "PA",
+    "center": [
+      -75.65176,
+      41.11026
+    ],
+    "status": "live",
+    "vertical": 525,
+    "trails": 21,
+    "lifts": 7,
+    "glades": true,
+    "night": false,
+    "source": "https://openskimap.org/?obj=4fbb65912b802e995555462c3a3952bce5cce852"
+  },
+  {
+    "slug": "swain-ski-snowboard",
+    "name": "Swain Ski & Snowboard Resort",
+    "state": "NY",
+    "region": "NY",
+    "center": [
+      -77.85496,
+      42.47311
+    ],
+    "status": "live",
+    "vertical": 548,
+    "trails": 32,
+    "lifts": 5,
+    "glades": true,
+    "night": false,
+    "source": "https://openskimap.org/?obj=b0b9519425df4d4c587f76eec37e302360d9603c"
+  },
+  {
+    "slug": "canaan-valley",
+    "name": "Canaan Valley Ski Resort",
+    "state": "WV",
+    "region": "WV",
+    "center": [
+      -79.43762,
+      39.00531
+    ],
+    "status": "live",
+    "vertical": 846,
+    "trails": 39,
+    "lifts": 6,
+    "glades": true,
+    "night": false,
+    "source": "https://openskimap.org/?obj=231b2f98395106bbc077717ef2b1a25d22383c4a"
+  },
+  {
+    "slug": "snowshoe-mountain",
+    "name": "Snowshoe Mountain",
+    "state": "WV",
+    "region": "WV",
+    "center": [
+      -79.99334,
+      38.42216
+    ],
+    "status": "live",
+    "vertical": 1565,
+    "trails": 67,
+    "lifts": 13,
+    "glades": true,
+    "night": true,
+    "source": "https://openskimap.org/?obj=1facaf3d92da6719b1c7aa95f763fbeda72222b3"
+  },
+  {
+    "slug": "timberline-mountain",
+    "name": "Timberline Mountain",
+    "state": "WV",
+    "region": "WV",
+    "center": [
+      -79.39684,
+      39.03652
+    ],
+    "status": "live",
+    "vertical": 971,
+    "trails": 26,
+    "lifts": 4,
+    "glades": true,
+    "night": true,
+    "source": "https://openskimap.org/?obj=d14a034493f9a3c6996be7b2e2d7aa988c0fe5f0"
+  },
+  {
+    "slug": "blue-knob",
+    "name": "Blue Knob All Seasons Resort",
+    "state": "PA",
+    "region": "PA",
+    "center": [
+      -78.55919,
+      40.29294
+    ],
+    "status": "live",
+    "vertical": 1017,
+    "trails": 31,
+    "lifts": 5,
+    "glades": true,
+    "night": true,
+    "source": "https://openskimap.org/?obj=bb999437b96b0531dd23d01aff6bf9462cf94e3c"
+  },
+  {
+    "slug": "holiday-valley",
+    "name": "Holiday Valley",
+    "state": "NY",
+    "region": "NY",
+    "center": [
+      -78.6767,
+      42.25749
+    ],
+    "status": "live",
+    "vertical": 791,
+    "trails": 72,
+    "lifts": 13,
+    "glades": true,
+    "night": true,
+    "source": "https://openskimap.org/?obj=0869c25a13555a8fab3f820e3556efc28939a558"
+  },
+  {
+    "slug": "seven-springs",
+    "name": "Seven Springs Mountain Resort",
+    "state": "PA",
+    "region": "PA",
+    "center": [
+      -79.30138,
+      40.02282
+    ],
+    "status": "live",
+    "vertical": 741,
+    "trails": 64,
+    "lifts": 16,
+    "glades": true,
+    "night": false,
+    "source": "https://openskimap.org/?obj=58ebc9836ec25e4498e8608b3a078c918ed1ce69"
+  },
+  {
+    "slug": "massanutten",
+    "name": "Massanutten Resort",
+    "state": "VA",
+    "region": "VA",
+    "center": [
+      -78.76048,
+      38.39785
+    ],
+    "status": "live",
+    "vertical": 1089,
+    "trails": 22,
+    "lifts": 9,
+    "glades": false,
+    "night": true,
+    "source": "https://openskimap.org/?obj=08bcd7a173c04efe03440e2dde2cb71e48c06bf8"
+  },
+  {
+    "slug": "sugar",
+    "name": "Sugar Mountain Resort",
+    "state": "NC",
+    "region": "NC",
+    "center": [
+      -81.86687,
+      36.12776
+    ],
+    "status": "live",
+    "vertical": 1175,
+    "trails": 27,
+    "lifts": 7,
+    "glades": false,
+    "night": false,
+    "source": "https://openskimap.org/?obj=125edf155ba3fa26990fab722fd3487b85667346"
+  },
+  {
+    "slug": "wintergreen",
+    "name": "Wintergreen Ski Resort",
+    "state": "VA",
+    "region": "VA",
+    "center": [
+      -78.93956,
+      37.9179
+    ],
+    "status": "live",
+    "vertical": 988,
+    "trails": 23,
+    "lifts": 9,
+    "glades": true,
+    "night": true,
+    "source": "https://openskimap.org/?obj=a00ec8c55ed346d773c504320a2b707dbfb97b24"
+  },
+  {
+    "slug": "le-valinouet",
+    "name": "Le Valinouët",
+    "state": "QC",
+    "region": "QC",
+    "center": [
+      -70.89378,
+      48.65514
+    ],
+    "status": "live",
+    "vertical": 1161,
+    "trails": 38,
+    "lifts": 5,
+    "glades": false,
+    "night": false,
+    "source": "https://openskimap.org/?obj=d07ab9fcb782b80a88c895a9aa3d8f1e803af18f"
+  },
+  {
+    "slug": "mont-grand-fonds",
+    "name": "Mont Grand-Fonds",
+    "state": "QC",
+    "region": "QC",
+    "center": [
+      -70.0918,
+      47.76899
+    ],
+    "status": "live",
+    "vertical": 1096,
+    "trails": 16,
+    "lifts": 3,
+    "glades": true,
+    "night": false,
+    "source": "https://openskimap.org/?obj=25caa6e00f5875fc204f0d762e63632589e0fcb0"
+  },
+  {
+    "slug": "parc-du-mont-comi",
+    "name": "Parc du Mont-Comi",
+    "state": "QC",
+    "region": "QC",
+    "center": [
+      -68.19516,
+      48.46809
+    ],
+    "status": "live",
+    "vertical": 951,
+    "trails": 20,
+    "lifts": 4,
+    "glades": true,
+    "night": false,
+    "source": "https://openskimap.org/?obj=e51c914940658334ecf006a31a8c1a65386f0b0d"
   }
 ]

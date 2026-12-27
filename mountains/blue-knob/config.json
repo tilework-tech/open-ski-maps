@@ -1,0 +1,314 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "blue-knob",
+  "name": "Blue Knob All Seasons Resort",
+  "slug": "blue-knob",
+  "region": "Ice Coast",
+  "state": "Pennsylvania",
+  "country": "US",
+  "website": "https://blueknob.com/",
+  "center": [
+    40.29294,
+    -78.55919
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -78.56543,
+    40.28797,
+    -78.55253,
+    40.29949
+  ],
+  "elevation": {
+    "summit_m": 960,
+    "base_m": 650
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "lifts": {
+    "151173084": {
+      "name": "Upper Triple",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "151173085": {
+      "name": "Eastern Double",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "151173086": {
+      "name": "Western Triple",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "151173087": {
+      "name": "Western Double",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "1221894432": {
+      "name": "Summit carpet",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "trails": {
+    "391657278": {
+      "glade": true
+    },
+    "391658733": {
+      "glade": true
+    },
+    "391658734": {
+      "glade": true
+    },
+    "391658735": {
+      "glade": true
+    },
+    "862437445": {
+      "glade": true
+    },
+    "862440848": {
+      "glade": true
+    },
+    "862440851": {
+      "glade": true
+    },
+    "862440852": {
+      "glade": true
+    },
+    "862440853": {
+      "glade": true
+    }
+  },
+  "routes": {
+    "19404218": {
+      "name": "Three Springs Trail",
+      "kind": "hike"
+    },
+    "224443333": {
+      "name": "Chappells Field Trail",
+      "kind": "hike"
+    },
+    "224443535": {
+      "name": "Mountain View Trail",
+      "kind": "hike"
+    },
+    "224444096": {
+      "name": "Chappells Field Trail",
+      "kind": "hike"
+    },
+    "224444097": {
+      "name": "Lost Turkey Trail",
+      "kind": "hike"
+    },
+    "464325194": {
+      "name": "Lost Turkey Trail",
+      "kind": "hike"
+    },
+    "464325196": {
+      "name": "Lost Turkey Trail",
+      "kind": "hike"
+    },
+    "464325457": {
+      "name": "Mountain View Trail",
+      "kind": "hike"
+    },
+    "813525254": {
+      "name": "Three Springs Trail",
+      "kind": "hike"
+    },
+    "1167099077": {
+      "name": "Mountain View Trail",
+      "kind": "hike"
+    },
+    "1189500574": {
+      "name": "Lost Turkey Trail",
+      "kind": "hike"
+    },
+    "1189500575": {
+      "name": "Lost Turkey Trail",
+      "kind": "hike"
+    },
+    "1189500576": {
+      "name": "Lost Turkey Trail",
+      "kind": "hike"
+    },
+    "1554382939": {
+      "name": "Lost Turkey Trail",
+      "kind": "hike"
+    },
+    "1554382940": {
+      "name": "Lost Turkey Trail",
+      "kind": "hike"
+    }
+  },
+  "backcountry": {
+    "224443333": {
+      "accessLabel": "Hiking only · Marked no skiing"
+    },
+    "224443535": {
+      "accessLabel": "Hiking only · Marked no skiing"
+    },
+    "224444096": {
+      "accessLabel": "Hiking only · Marked no skiing"
+    },
+    "224444097": {
+      "accessLabel": "Hiking only · Marked no skiing"
+    },
+    "464325461": {
+      "accessLabel": "Hiking only · Marked no skiing"
+    },
+    "1167099077": {
+      "accessLabel": "Hiking only · Marked no skiing"
+    }
+  },
+  "lodges": {
+    "391660701": {
+      "name": "Summit Lodge",
+      "description": "At the summit parking area above the ski runs.",
+      "dining": "Check current lodge hours and conditions before heading downhill.",
+      "services": "Claysburg, Pennsylvania",
+      "url": "https://blueknob.com/"
+    }
+  },
+  "places": {
+    "Summit landing": {
+      "kind": "station",
+      "coordinates": [
+        40.289041,
+        -78.563059
+      ]
+    }
+  },
+  "roads": [
+    "Knob Road",
+    "Valley Point Lane",
+    "Little Valley Road",
+    "Ski Access Road",
+    "Blue Knob Road"
+  ],
+  "areas": [
+    {
+      "name": "Lodge",
+      "coordinates": [
+        40.288572,
+        -78.563142
+      ]
+    },
+    {
+      "name": "Top",
+      "coordinates": [
+        40.289041,
+        -78.563059
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Blue Knob",
+      "target": [
+        -5,
+        -171
+      ],
+      "elevation_m": 730.6451612903226,
+      "eye": [
+        1400,
+        1257,
+        -1972
+      ],
+      "width_m": 3407,
+      "narrow": {
+        "target": [
+          -46,
+          -159
+        ],
+        "elevation_m": 737.741935483871,
+        "eye": [
+          1124,
+          1243,
+          -2116
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Summit",
+      "target": [
+        -218,
+        398
+      ],
+      "elevation_m": 940.3225806451612,
+      "eye": [
+        475,
+        332,
+        -556
+      ],
+      "width_m": 1004,
+      "icon": "camera"
+    },
+    {
+      "name": "Lower mountain",
+      "target": [
+        150,
+        -386
+      ],
+      "elevation_m": 764.8387096774194,
+      "eye": [
+        443,
+        475,
+        -900
+      ],
+      "width_m": 1387,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        0,
+        -60
+      ],
+      "elevation_m": 805.483870967742,
+      "eye": [
+        0,
+        2350,
+        1
+      ],
+      "width_m": 2938,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        40.289041,
+        -78.563059
+      ],
+      "elevation_m": 959
+    },
+    "base": {
+      "coordinates": [
+        40.298992,
+        -78.554286
+      ],
+      "elevation_m": 650
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/CTP/48,31/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KAOO/observations?limit=500",
+      "label": "NWS State College and KAOO"
+    }
+  }
+}

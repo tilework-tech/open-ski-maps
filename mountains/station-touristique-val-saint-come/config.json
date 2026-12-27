@@ -1,0 +1,260 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "station-touristique-val-saint-come",
+  "name": "Station touristique Val Saint-Côme",
+  "slug": "station-touristique-val-saint-come",
+  "region": "Ice Coast",
+  "state": "Québec",
+  "country": "CA",
+  "website": "https://www.valsaintcome.com/",
+  "center": [
+    46.27571,
+    -73.87548
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -73.88466,
+    46.2701,
+    -73.86628,
+    46.28459
+  ],
+  "elevation": {
+    "summit_m": 579,
+    "base_m": 312
+  },
+  "lifts": {
+    "360611668": {
+      "name": "Quad débrayable",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": true,
+      "terminal": "plain"
+    },
+    "360611669": {
+      "name": "Triple",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "360611670": {
+      "name": "Millepieds",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "trails": {
+    "1158223072": {
+      "difficulty": null
+    },
+    "1158223081": {
+      "difficulty": null
+    },
+    "1158223084": {
+      "difficulty": null
+    },
+    "1158223085": {
+      "difficulty": null
+    },
+    "1158223088": {
+      "difficulty": null
+    },
+    "1160899455": {
+      "difficulty": null
+    },
+    "1160899456": {
+      "difficulty": null
+    },
+    "1160899457": {
+      "difficulty": null
+    },
+    "1160899459": {
+      "difficulty": null
+    },
+    "1160899460": {
+      "difficulty": null
+    },
+    "1160899461": {
+      "difficulty": null
+    },
+    "1160899462": {
+      "difficulty": null
+    },
+    "1160899463": {
+      "difficulty": null
+    },
+    "1160899464": {
+      "difficulty": null
+    },
+    "1160899465": {
+      "difficulty": null
+    },
+    "1160899466": {
+      "difficulty": null
+    },
+    "1160899815": {
+      "difficulty": null
+    },
+    "1160899816": {
+      "difficulty": null
+    },
+    "1160899817": {
+      "difficulty": null
+    },
+    "1160900227": {
+      "difficulty": null
+    }
+  },
+  "lodges": {
+    "460192591": {
+      "name": "Chalet principal",
+      "description": "Approximate base location. Two buildings now share this mapped footprint.",
+      "dining": "Le Pitch is at the main chalet.",
+      "services": "501 rue Val Saint-Côme",
+      "url": "https://www.valsaintcome.com/"
+    },
+    "1107368611": {
+      "name": "Auberge Val Saint-Côme",
+      "description": "Near the Millepieds lift.",
+      "dining": "Hotel at the western base.",
+      "services": "200 rue de l’Auberge",
+      "url": "https://www.valsaintcome.com/"
+    }
+  },
+  "places": {
+    "Millepieds summit": {
+      "kind": "station",
+      "coordinates": [
+        46.2794,
+        -73.878742
+      ]
+    }
+  },
+  "roads": [
+    "Rue de l'Auberge",
+    "Rue des Skieurs",
+    "Avenue des Neiges",
+    "Rue de Val-Saint-Côme",
+    "Rue du Faubourg"
+  ],
+  "areas": [
+    {
+      "name": "Chalet",
+      "coordinates": [
+        46.271606,
+        -73.87162
+      ]
+    },
+    {
+      "name": "Auberge",
+      "coordinates": [
+        46.273082,
+        -73.882641
+      ]
+    },
+    {
+      "name": "Millepieds",
+      "coordinates": [
+        46.2794,
+        -73.878742
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        30,
+        0
+      ],
+      "elevation_m": 427.4193548387097,
+      "eye": [
+        -260,
+        1080,
+        2430
+      ],
+      "icon": "peak",
+      "width_m": 3340,
+      "narrow": {
+        "target": [
+          10,
+          10
+        ],
+        "elevation_m": 446.7741935483871,
+        "eye": [
+          130,
+          1600,
+          3150
+        ]
+      }
+    },
+    {
+      "name": "Millepieds",
+      "target": [
+        -280,
+        -55
+      ],
+      "elevation_m": 440.32258064516134,
+      "eye": [
+        -670,
+        690,
+        1060
+      ],
+      "icon": "camera",
+      "width_m": 1789
+    },
+    {
+      "name": "Moguls",
+      "target": [
+        290,
+        30
+      ],
+      "elevation_m": 439.0322580645161,
+      "eye": [
+        530,
+        700,
+        970
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 1635
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        0,
+        0
+      ],
+      "elevation_m": 437.0967741935484,
+      "eye": [
+        0,
+        2510,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 3138
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        46.2794,
+        -73.878742
+      ],
+      "elevation_m": 576
+    },
+    "base": {
+      "coordinates": [
+        46.271606,
+        -73.87162
+      ],
+      "elevation_m": 312
+    },
+    "nws": null
+  }
+}

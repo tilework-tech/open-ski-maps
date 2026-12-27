@@ -1,0 +1,264 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "mont-sutton-qc",
+  "name": "Mont Sutton",
+  "slug": "mont-sutton",
+  "region": "Ice Coast",
+  "state": "Québec",
+  "country": "CA",
+  "website": "https://www.montsutton.com/",
+  "center": [
+    45.10466,
+    -72.5617
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -72.57289,
+    45.08435,
+    -72.54495,
+    45.10544
+  ],
+  "elevation": {
+    "base_m": 394,
+    "summit_m": 852
+  },
+  "lifts": {
+    "332021995": null,
+    "332021996": null,
+    "332021998": {
+      "name": "VII",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false
+    },
+    "332022019": {
+      "name": "IV",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false
+    },
+    "332022024": {
+      "name": "II",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": true
+    },
+    "332022136": {
+      "name": "III",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false
+    },
+    "332022169": {
+      "name": "IV OW",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false
+    },
+    "332022171": null,
+    "397730089": {
+      "name": "V",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false
+    }
+  },
+  "trails": {
+    "871717657": {
+      "glade": true
+    },
+    "874460819": {
+      "glade": true
+    },
+    "874460822": {
+      "glade": true,
+      "difficulty": null
+    },
+    "874460823": {
+      "glade": true
+    },
+    "874460833": {
+      "glade": true
+    },
+    "874460841": {
+      "difficulty": null
+    },
+    "912584966": {
+      "glade": true
+    },
+    "912584967": {
+      "glade": true
+    }
+  },
+  "formerWays": [
+    397730097
+  ],
+  "corridors": {
+    "12178413": "Piste d'Ascension"
+  },
+  "backcountry": {
+    "397730097": {
+      "accessLabel": "Backcountry descent · access unverified"
+    }
+  },
+  "lodges": {
+    "111032935": {
+      "name": "Chalet Altitude 400",
+      "url": "https://www.montsutton.com/",
+      "description": "Base building by chair II, with Bar Le Tucker mapped inside."
+    },
+    "332022177": {
+      "name": "Refuge et camping altitude 840",
+      "url": "https://www.montsutton.com/",
+      "description": "Upper refuge near the top of chair V. The gladed terrain below includes Extase and Séduction."
+    }
+  },
+  "places": {
+    "Round Top": {
+      "description": "Mapped peak · elevation from the local lidar grid.",
+      "url": "https://www.montsutton.com/"
+    }
+  },
+  "roads": [
+    "Chemin Schweizer",
+    "Rue Principale Sud",
+    "Rue Maple",
+    "Rue Principale Nord",
+    "Chemin du Mont-Écho"
+  ],
+  "areas": [
+    {
+      "name": "Refuge et camping altitude 840",
+      "coordinates": [
+        45.087725,
+        -72.552183
+      ]
+    },
+    {
+      "name": "Chalet Altitude 400",
+      "coordinates": [
+        45.104408,
+        -72.561725
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "All terrain",
+      "icon": "peak",
+      "target": [
+        -19,
+        1120
+      ],
+      "elevation_m": 531,
+      "eye": [
+        -1492,
+        3247,
+        -4388
+      ],
+      "width_m": 2903,
+      "narrow": {
+        "target": [
+          -65,
+          1195
+        ],
+        "elevation_m": 525,
+        "eye": [
+          -1880,
+          3197,
+          -3761
+        ]
+      }
+    },
+    {
+      "name": "Chair II",
+      "icon": "camera",
+      "target": [
+        80,
+        638
+      ],
+      "elevation_m": 540,
+      "eye": [
+        -106,
+        1135,
+        -1297
+      ],
+      "width_m": 1696
+    },
+    {
+      "name": "Glades · V",
+      "icon": "camera",
+      "target": [
+        744,
+        1332
+      ],
+      "elevation_m": 675,
+      "eye": [
+        -105,
+        1123,
+        -1238
+      ],
+      "width_m": 1644
+    },
+    {
+      "name": "Top-down",
+      "icon": "focus",
+      "target": [
+        268,
+        1160
+      ],
+      "elevation_m": 600,
+      "eye": [
+        0,
+        6315,
+        1
+      ],
+      "width_m": 2903,
+      "narrow": {
+        "target": [
+          401,
+          1129
+        ],
+        "elevation_m": 600,
+        "eye": [
+          0,
+          5937,
+          1
+        ]
+      }
+    },
+    {
+      "name": "Chair VII",
+      "icon": "camera",
+      "target": [
+        1108,
+        1762
+      ],
+      "elevation_m": 727,
+      "eye": [
+        224,
+        782,
+        -821
+      ],
+      "width_m": 1135
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        45.0855029,
+        -72.5488924
+      ],
+      "elevation_m": 851
+    },
+    "base": {
+      "coordinates": [
+        45.104426,
+        -72.5616891
+      ],
+      "elevation_m": 402
+    },
+    "nws": null
+  }
+}

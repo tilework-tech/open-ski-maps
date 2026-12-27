@@ -1,0 +1,17 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"52067303","name":"Stevenson Express","path":[[225,-281],[229,-206],[233,-145],[237,-74],[242,6],[248,110],[252,171],[259,301],[265,401],[271,504],[273,525]],"archetype":"quad","seats":4,"detachable":true,"rise_m":248,"minutes":2.8,"estimated":true,"terminal":"plain"},
+{"id":"256639308","name":"Raceway","path":[[106,-233],[119,-161],[129,-103],[140,-40],[150,17],[161,79],[173,145],[184,209],[193,262],[197,280]],"archetype":"triple","seats":3,"detachable":false,"rise_m":137,"minutes":3.9,"estimated":true,"terminal":"plain"},
+{"id":"256639310","name":"The Glen","path":[[21,-231],[23,-182],[23,-164],[24,-142],[26,-62],[28,30],[30,89],[32,149],[33,209],[36,303],[36,332],[37,348]],"archetype":"double","seats":2,"detachable":false,"rise_m":142,"minutes":4.3,"estimated":true,"terminal":"plain"},
+{"id":"256640263","name":"Black Bear 6","path":[[-408,-236],[-414,-204],[-425,-152],[-441,-75],[-461,23],[-476,98],[-495,189],[-514,279],[-540,406],[-547,443],[-561,511],[-568,543]],"archetype":"bubble-6","seats":6,"detachable":true,"rise_m":206,"minutes":2.8,"estimated":true,"terminal":"plain","color":"#617380"},
+{"id":"256640265","name":"Bailey","path":[[-494,-239],[-504,-184],[-511,-144],[-518,-106],[-530,-38],[-542,26],[-557,106],[-571,183],[-591,293],[-602,354],[-611,408],[-618,442],[-627,496]],"archetype":"double","seats":2,"detachable":false,"rise_m":199,"minutes":5.6,"estimated":true,"terminal":"plain"},
+{"id":"256640267","name":"Meadows","path":[[-545,-222],[-575,-139],[-604,-60],[-623,-5],[-645,54],[-669,120],[-682,156]],"archetype":"triple","seats":3,"detachable":false,"rise_m":84,"minutes":3,"estimated":true,"terminal":"plain"},
+{"id":"256642832","name":"Coolmoor Carpet","path":[[-610,-363],[-665,-225]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":22,"minutes":3.6,"estimated":true,"terminal":"plain"},
+{"id":"1211959657","name":"Sunbowl","path":[[-23,-322],[-61,-313],[-144,-292],[-232,-270],[-316,-249],[-360,-238]],"archetype":"quad","seats":4,"detachable":false,"rise_m":36,"minutes":2.5,"estimated":true,"terminal":"plain"},
+{"id":"1211959658","name":"Kids Learning Center I","path":[[-37,-375],[-60,-373]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":1,"minutes":0.5,"estimated":true,"terminal":"plain"},
+{"id":"1211959659","name":"Kids Learning Center Carpet II","path":[[-64,-370],[-190,-345]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":18,"minutes":3.1,"estimated":true,"terminal":"plain"},
+{"id":"1211959660","name":"Ski & Ride Academy Carpet","path":[[-553,-350],[-556,-314]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":5,"minutes":0.9,"estimated":true,"terminal":"plain"}
+]
+}

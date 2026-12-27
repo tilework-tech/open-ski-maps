@@ -1,0 +1,11 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"11388583","name":"Rabbit Run Triple","path":[[7,-774],[-31,-747],[-89,-706],[-146,-666],[-213,-618],[-251,-591]],"archetype":"triple","seats":3,"detachable":false,"rise_m":45,"minutes":2.3,"estimated":true,"terminal":"plain"},
+{"id":"11388584","name":"Pine Quad","path":[[43,-749],[30,-714],[13,-666],[-16,-586],[-39,-522],[-64,-453],[-87,-388],[-108,-331],[-133,-260],[-157,-196],[-172,-153],[-191,-100]],"archetype":"quad","seats":4,"detachable":false,"rise_m":173,"minutes":5.2,"estimated":true,"terminal":"plain"},
+{"id":"11388586","name":"Summit Express","path":[[176,-657],[130,-549],[97,-472],[55,-374],[14,-276],[-42,-145],[-83,-48],[-115,26],[-140,85],[-143,91],[-146,98],[-149,105],[-165,144],[-206,239],[-248,338],[-275,402],[-299,459],[-306,473],[-317,499]],"archetype":"quad","seats":4,"detachable":true,"rise_m":372,"minutes":4.4,"estimated":true,"terminal":"dome"},
+{"id":"11388587","name":"Sunnyside Triple","path":[[876,333],[819,343],[651,371],[578,383],[523,392],[434,407],[363,419],[309,429],[303,430],[258,437],[193,448],[128,459],[46,473],[-10,482],[-75,493],[-156,507],[-178,511],[-274,527],[-305,532],[-335,537]],"archetype":"triple","seats":3,"detachable":false,"rise_m":380,"minutes":9.4,"estimated":true,"terminal":"plain"},
+{"id":"199805875","name":"Li'l Pine","path":[[54,-755],[30,-698]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":6,"minutes":1.5,"estimated":true,"terminal":"plain"}
+]
+}

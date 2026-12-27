@@ -1,0 +1,274 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "snowshoe-mountain",
+  "slug": "snowshoe-mountain",
+  "name": "Snowshoe Mountain",
+  "region": "Ice Coast",
+  "state": "West Virginia",
+  "country": "US",
+  "website": "https://www.snowshoemtn.com/",
+  "center": [
+    38.42216,
+    -79.99334
+  ],
+  "bounds": [
+    -80.06204727266481,
+    38.36810789376959,
+    -79.9246327273352,
+    38.476212106230406
+  ],
+  "timezone": "America/New_York",
+  "projection": {
+    "origin": [
+      38.42216,
+      -79.99334
+    ],
+    "metersPerDegree": [
+      111004,
+      87327
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 1471,
+    "base_m": 994
+  },
+  "stats": {
+    "lifts": 13,
+    "trails": 67,
+    "vertical_m": 477,
+    "trailLength_km": 32.7,
+    "easy": 30,
+    "intermediate": 21,
+    "advanced": 15,
+    "expert": 1,
+    "glades": 2,
+    "lit": 14,
+    "longestRun_m": 2034
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Arbuckle’s",
+      "point": [
+        -1941,
+        -184
+      ]
+    },
+    {
+      "name": "Village",
+      "point": [
+        -62,
+        1248
+      ]
+    },
+    {
+      "name": "Silver Creek",
+      "point": [
+        306,
+        -2023
+      ]
+    },
+    {
+      "name": "Eagle",
+      "point": [
+        61,
+        2273
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Snowshoe",
+      "target": [
+        -290,
+        -200
+      ],
+      "elevation_m": 1256.4516129032259,
+      "eye": [
+        4950,
+        3900,
+        -1250
+      ],
+      "width_m": 8031,
+      "narrow": {
+        "target": [
+          -740,
+          -150
+        ],
+        "elevation_m": 1291.9354838709678,
+        "eye": [
+          980,
+          4270,
+          -7900
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Basin",
+      "target": [
+        310,
+        1150
+      ],
+      "elevation_m": 1333.8709677419356,
+      "eye": [
+        1910,
+        1240,
+        210
+      ],
+      "width_m": 2859,
+      "icon": "camera"
+    },
+    {
+      "name": "Western Territory",
+      "target": [
+        -1120,
+        220
+      ],
+      "elevation_m": 1237.0967741935483,
+      "eye": [
+        -1520,
+        1160,
+        -1380
+      ],
+      "width_m": 2948,
+      "icon": "camera"
+    },
+    {
+      "name": "Silver Creek",
+      "target": [
+        30,
+        -2390
+      ],
+      "elevation_m": 1314.516129032258,
+      "eye": [
+        120,
+        760,
+        -1230
+      ],
+      "width_m": 1814,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        -500,
+        -200
+      ],
+      "elevation_m": 1279.032258064516,
+      "eye": [
+        0,
+        8400,
+        1
+      ],
+      "width_m": 10500,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        38.401683,
+        -79.992641
+      ],
+      "elevation_m": 1459
+    },
+    "base": {
+      "coordinates": [
+        38.423818,
+        -80.015567
+      ],
+      "elevation_m": 997
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/RLX/120,76/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KEKN/observations?limit=500",
+      "label": "NWS Charleston and KEKN"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Forest gaps filled from ESA WorldCover 2021 v200",
+      "url": "https://esa-worldcover.org/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo · NWS Charleston and KEKN",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T11:30:00.000Z",
+    "by": "convert/convert.mjs",
+    "osm": "2026-12-27T11:30:13Z",
+    "elevation": [
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/WV_FEMA_R3_East_2016/TIFF/USGS_one_meter_x59y425_WV_FEMA_R3_East_2016.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/WV_FEMA_R3_East_2016/TIFF/USGS_one_meter_x58y425_WV_FEMA_R3_East_2016.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/WV_FEMA_R3_East_2016/TIFF/USGS_one_meter_x58y426_WV_FEMA_R3_East_2016.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/WV_FEMA_R3_East_2016/TIFF/USGS_one_meter_x59y426_WV_FEMA_R3_East_2016.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/WV_FEMAHQ_2018_D18/TIFF/USGS_1M_17_x58y425_WV_FEMAHQ_2018_D18.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/WV_FEMAHQ_2018_D18/TIFF/USGS_1M_17_x58y426_WV_FEMAHQ_2018_D18.tif"
+    ],
+    "warnings": [
+      "Status and waits are illustrative. Terrain flags and winter route access are unverified."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

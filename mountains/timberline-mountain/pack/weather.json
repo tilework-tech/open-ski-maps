@@ -1,0 +1,36 @@
+{
+"today": {"time":"2026-12-27T11:30:00.000Z","summit":{"temp":29,"wind":7,"snow":0,"low":26,"high":32},"base":{"temp":31,"wind":5,"snow":0,"low":29,"high":34},"cloud":78,"snowing":false,"wet":false,"fog":false,"visibility":146653.552,"description":"Overcast","nws":"Mostly Sunny"},
+"previous": {"time":"2026-12-26T17:00:00.000Z","summit":{"temp":31,"wind":10,"snow":0,"low":17,"high":36},"base":{"temp":35,"wind":4,"snow":0,"low":20,"high":41},"cloud":65,"snowing":false,"wet":false,"fog":false,"visibility":134514.432,"description":"Partly cloudy","nws":"Clear"},
+"history": [
+{"time":"2026-12-26T12:00:00.000Z","summit":[19.5,9.8,0,2,0],"base":[21.8,5.5,0,2,0],"regional":"Clear"},
+{"time":"2026-12-26T13:00:00.000Z","summit":[20.4,6.4,0,7,0],"base":[22.4,6.3,0,2,0],"regional":"Clear"},
+{"time":"2026-12-26T14:00:00.000Z","summit":[23.8,7.5,0,7,0],"base":[25.6,7.4,0,2,0],"regional":"Clear"},
+{"time":"2026-12-26T15:00:00.000Z","summit":[27,9.6,0,0,0],"base":[30.3,5.8,0,100,3],"regional":"Clear"},
+{"time":"2026-12-26T16:00:00.000Z","summit":[30.3,9.8,0,0,0],"base":[33.6,4.7,0,0,0],"regional":"Clear"},
+{"time":"2026-12-26T17:00:00.000Z","summit":[30.9,9.8,0,83,3],"base":[35,3.9,0,77,2],"regional":null},
+{"time":"2026-12-26T18:00:00.000Z","summit":[32.6,8.3,0,46,1],"base":[38,6,0,30,1],"regional":"Clear"},
+{"time":"2026-12-26T19:00:00.000Z","summit":[35.2,6.9,0,8,0],"base":[40.2,4.8,0,4,0],"regional":null},
+{"time":"2026-12-26T20:00:00.000Z","summit":[36.3,7.6,0,9,0],"base":[41,5,0,5,0],"regional":"Clear"},
+{"time":"2026-12-26T21:00:00.000Z","summit":[34.8,5.9,0,4,0],"base":[39.3,5.8,0,3,0],"regional":"Clear"},
+{"time":"2026-12-26T22:00:00.000Z","summit":[32.9,7.3,0,51,2],"base":[36.1,6.7,0,51,2],"regional":"Clear"},
+{"time":"2026-12-26T23:00:00.000Z","summit":[32.9,5.8,0,0,0],"base":[35,6.4,0,0,0],"regional":"Clear"},
+{"time":"2026-12-27T00:00:00.000Z","summit":[31.9,6.7,0,33,1],"base":[32.9,7.5,0,19,0],"regional":"Clear"},
+{"time":"2026-12-27T01:00:00.000Z","summit":[31.5,7,0,3,0],"base":[32,7.8,0,1,0],"regional":"Clear"},
+{"time":"2026-12-27T02:00:00.000Z","summit":[32.4,6.1,0,52,2],"base":[31.5,7.9,0,43,1],"regional":"Clear"},
+{"time":"2026-12-27T03:00:00.000Z","summit":[31.9,6,0,98,3],"base":[31.3,6.5,0,98,3],"regional":"Clear"},
+{"time":"2026-12-27T04:00:00.000Z","summit":[32.1,6.6,0,98,3],"base":[31.1,6.7,0,98,3],"regional":null},
+{"time":"2026-12-27T05:00:00.000Z","summit":[30.9,6.7,0,50,2],"base":[30.3,6.5,0,43,1],"regional":null},
+{"time":"2026-12-27T06:00:00.000Z","summit":[30.8,3.7,0,35,1],"base":[30.1,5.9,0,45,1],"regional":null},
+{"time":"2026-12-27T07:00:00.000Z","summit":[31.1,4.6,0,98,3],"base":[31.7,6.5,0,98,3],"regional":"Clear"},
+{"time":"2026-12-27T08:00:00.000Z","summit":[30,2.5,0,19,0],"base":[32,4.3,0,15,0],"regional":"Clear"},
+{"time":"2026-12-27T09:00:00.000Z","summit":[30.2,2,0,89,3],"base":[32.4,3.4,0,81,3],"regional":"Clear"},
+{"time":"2026-12-27T10:00:00.000Z","summit":[30.8,4.2,0,100,3],"base":[32.3,3,0,100,3],"regional":"Clear"},
+{"time":"2026-12-27T11:00:00.000Z","summit":[28.5,7.4,0,100,3],"base":[31.3,4.8,0,100,3],"regional":"Clear"}
+],
+"fields": ["°F","mph","snow in","cloud %","WMO"],
+"nws": [
+{"point":{"latitude":39.032223,"longitude":-79.395211,"elevation":1298,"url":"https://api.weather.gov/gridpoints/PBZ/106,5/forecast/hourly"},"forecast":"Mostly Sunny","start":"2026-12-27T06:00:00-05:00","end":"2026-12-27T07:00:00-05:00"},
+{"point":{"latitude":39.042537,"longitude":-79.398954,"elevation":1009,"url":"https://api.weather.gov/gridpoints/PBZ/105,6/forecast/hourly"},"forecast":"Mostly Sunny","start":"2026-12-27T06:00:00-05:00","end":"2026-12-27T07:00:00-05:00"}
+],
+"observationStation": "K2G4"
+}

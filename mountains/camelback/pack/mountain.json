@@ -1,0 +1,247 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "camelback",
+  "slug": "camelback",
+  "name": "Camelback Mountain Resort",
+  "region": "Ice Coast",
+  "state": "Pennsylvania",
+  "country": "US",
+  "website": "https://www.skicamelback.com/",
+  "center": [
+    41.0486,
+    -75.35092
+  ],
+  "bounds": [
+    -75.42228655049779,
+    40.99457271622169,
+    -75.27955344950222,
+    41.10262728377831
+  ],
+  "timezone": "America/New_York",
+  "projection": {
+    "origin": [
+      41.0486,
+      -75.35092
+    ],
+    "metersPerDegree": [
+      111055,
+      84073
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 622,
+    "base_m": 377
+  },
+  "stats": {
+    "lifts": 11,
+    "trails": 37,
+    "vertical_m": 245,
+    "trailLength_km": 15.3,
+    "easy": 15,
+    "intermediate": 13,
+    "advanced": 6,
+    "expert": 3,
+    "glades": 0,
+    "lit": 24,
+    "longestRun_m": 1436
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Main Lodge",
+      "point": [
+        -409,
+        -321
+      ]
+    },
+    {
+      "name": "Resort",
+      "point": [
+        395,
+        -401
+      ]
+    },
+    {
+      "name": "Summit",
+      "point": [
+        -102,
+        698
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Camelback",
+      "target": [
+        -60,
+        70
+      ],
+      "elevation_m": 430.64516129032256,
+      "eye": [
+        260,
+        1521,
+        -2054
+      ],
+      "width_m": 3211,
+      "narrow": {
+        "target": [
+          -221,
+          68
+        ],
+        "elevation_m": 579.6774193548387,
+        "eye": [
+          179,
+          2447,
+          -3314
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Black Bear 6",
+      "target": [
+        -478,
+        105
+      ],
+      "elevation_m": 488.7096774193549,
+      "eye": [
+        -760,
+        645,
+        -600
+      ],
+      "width_m": 1454,
+      "icon": "camera"
+    },
+    {
+      "name": "Stevenson",
+      "target": [
+        140,
+        85
+      ],
+      "elevation_m": 514.516129032258,
+      "eye": [
+        735,
+        625,
+        -670
+      ],
+      "width_m": 1468,
+      "icon": "camera"
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        -145,
+        70
+      ],
+      "elevation_m": 508.06451612903226,
+      "eye": [
+        0,
+        2220,
+        -1
+      ],
+      "width_m": 2775,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        41.042315,
+        -75.352133
+      ],
+      "elevation_m": 649
+    },
+    "base": {
+      "coordinates": [
+        41.05149,
+        -75.355785
+      ],
+      "elevation_m": 420
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/PHI/36,127/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KMPO/observations?limit=240",
+      "label": "NWS Mount Holly and KMPO"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo · NWS Mount Holly and KMPO",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T10:30:00.000Z",
+    "by": "convert/convert.mjs",
+    "osm": "2026-12-26T21:21:21Z",
+    "elevation": [
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/PA_Northcentral_2019_B19/TIFF/USGS_1M_18_x46y454_PA_Northcentral_2019_B19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/PA_Northcentral_2019_B19/TIFF/USGS_1M_18_x47y455_PA_Northcentral_2019_B19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/PA_Northcentral_2019_B19/TIFF/USGS_1M_18_x46y455_PA_Northcentral_2019_B19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/PA_Northcentral_2019_B19/TIFF/USGS_1M_18_x47y454_PA_Northcentral_2019_B19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/PA_Northcentral_2019_B19/TIFF/USGS_1M_18_x47y456_PA_Northcentral_2019_B19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/PA_Northcentral_2019_B19/TIFF/USGS_1M_18_x46y456_PA_Northcentral_2019_B19.tif"
+    ],
+    "warnings": [
+      "Status and waits are illustrative. Terrain flags and winter route access are unverified."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

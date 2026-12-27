@@ -1,0 +1,175 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "mont-grand-fonds",
+  "name": "Mont Grand-Fonds",
+  "slug": "mont-grand-fonds",
+  "region": "Ice Coast",
+  "state": "Québec",
+  "country": "CA",
+  "website": "https://montgrandfonds.com/fr/",
+  "center": [
+    47.76899,
+    -70.0918
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -70.10273,
+    47.76386,
+    -70.08367,
+    47.77464
+  ],
+  "elevation": {
+    "summit_m": 728,
+    "base_m": 394
+  },
+  "lifts": {
+    "200662300": {
+      "name": "T-bar école",
+      "archetype": "surface",
+      "surface": "t-bar",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "200662302": {
+      "name": "Quad fixe",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "200662304": {
+      "name": "T-bar supérieur · OSM",
+      "archetype": "surface",
+      "surface": "t-bar",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "lodges": {
+    "378209546": {
+      "name": "Chalet principal",
+      "description": "At the west end of the mapped quad, by the information office.",
+      "dining": "The base area offers rentals, ski school and dining at Pub Le Sommet.",
+      "services": "1000 chemin des Loisirs, La Malbaie",
+      "url": "https://montgrandfonds.com/fr/"
+    }
+  },
+  "roads": [
+    "Boulevard Malcolm-Fraser",
+    "Chemin des Loisirs",
+    "Chemin de Grand-Fonds"
+  ],
+  "areas": [
+    {
+      "name": "Chalet",
+      "coordinates": [
+        47.771454,
+        -70.102406
+      ]
+    },
+    {
+      "name": "Sommet",
+      "coordinates": [
+        47.771751,
+        -70.085543
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        -32,
+        -62
+      ],
+      "elevation_m": 481.61290322580646,
+      "eye": [
+        -1866,
+        1257,
+        1483
+      ],
+      "icon": "peak",
+      "width_m": 3368,
+      "narrow": {
+        "target": [
+          -190,
+          -18
+        ],
+        "elevation_m": 470,
+        "eye": [
+          -2280,
+          1310,
+          59
+        ]
+      }
+    },
+    {
+      "name": "Chalet",
+      "target": [
+        -820,
+        -248
+      ],
+      "elevation_m": 404.8387096774194,
+      "eye": [
+        -613,
+        520,
+        73
+      ],
+      "icon": "camera",
+      "width_m": 1009
+    },
+    {
+      "name": "Pitch",
+      "target": [
+        -135,
+        -210
+      ],
+      "elevation_m": 495.1612903225806,
+      "eye": [
+        -1117,
+        1400,
+        133
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2245
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        -135,
+        -210
+      ],
+      "elevation_m": 495.1612903225806,
+      "eye": [
+        0,
+        4900,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 6125
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        47.771751,
+        -70.085543
+      ],
+      "elevation_m": 729
+    },
+    "base": {
+      "coordinates": [
+        47.771454,
+        -70.102406
+      ],
+      "elevation_m": 396
+    },
+    "nws": null
+  }
+}

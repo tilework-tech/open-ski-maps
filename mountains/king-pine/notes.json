@@ -1,0 +1,38 @@
+[
+  {
+    "id": "king-pine-access",
+    "targetType": "lodge",
+    "targetId": "674514429",
+    "title": "Access and coverage",
+    "body": "King Pine offers night skiing. None of the 17 downhill ways in this OSM extract identifies a lit segment. Check the posted night trail list. Cubby Carpet uses the approximate former tow alignment.",
+    "category": "access",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T10:09:00Z"
+  },
+  {
+    "id": "king-pine-uphill-1",
+    "targetType": "pin",
+    "title": "Scotch Pine uphill access",
+    "body": "SnoCountry lists this corridor for uphill travel with a pass. The line follows the mapped ski trail only. Check closures, hours and the marked uphill route with patrol.",
+    "category": "access",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T10:09:00Z",
+    "coordinates": [
+      43.870194,
+      -71.092527
+    ]
+  },
+  {
+    "id": "king-pine-uphill-2",
+    "targetType": "pin",
+    "title": "Slow Pokey Pine uphill access",
+    "body": "SnoCountry lists this corridor for uphill travel with a pass. The line follows the mapped ski trail only. Check closures, hours and the marked uphill route with patrol.",
+    "category": "access",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T10:09:00Z",
+    "coordinates": [
+      43.875405,
+      -71.089404
+    ]
+  }
+]

@@ -1,0 +1,293 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "crotched-mountain",
+  "name": "Crotched Mountain",
+  "slug": "crotched-mountain",
+  "region": "Ice Coast",
+  "state": "New Hampshire",
+  "country": "US",
+  "website": "https://www.crotchedmtn.com/",
+  "center": [
+    43.00868,
+    -71.87901
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -71.8851,
+    43.00201,
+    -71.87279,
+    43.01331
+  ],
+  "elevation": {
+    "summit_m": 585,
+    "base_m": 315
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit runs"
+  },
+  "lifts": {
+    "255586621": {
+      "name": "Crotched Rocket",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": true,
+      "terminal": "plain"
+    },
+    "255586622": {
+      "name": "Lift Off Carpet",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "255586623": {
+      "name": "Valley Quad",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "255586624": {
+      "name": "Rover Triple",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain",
+      "minutes": 3
+    },
+    "255586625": {
+      "name": "West Double",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "1382888232": null
+  },
+  "trails": {
+    "360387755": {
+      "difficulty": null
+    },
+    "360389374": {
+      "difficulty": null
+    },
+    "360390345": {
+      "difficulty": null
+    },
+    "547535228": {
+      "glade": true
+    },
+    "547535230": {
+      "glade": true
+    },
+    "547535233": {
+      "glade": true
+    }
+  },
+  "routes": {
+    "5569061": {
+      "name": "Antenna Access",
+      "kind": "track"
+    },
+    "161388770": {
+      "name": "Bennington Trail",
+      "kind": "hike"
+    },
+    "161388923": {
+      "name": "Shannon's Trail",
+      "kind": "hike"
+    },
+    "161389350": {
+      "name": "Summit West Trail",
+      "kind": "hike"
+    },
+    "161389565": {
+      "name": "Upper Link Trail",
+      "kind": "hike"
+    },
+    "161389591": {
+      "name": "Lower Link Trail",
+      "kind": "hike"
+    },
+    "161389984": {
+      "name": "Summit East Trail ",
+      "kind": "hike"
+    },
+    "161390740": {
+      "name": "Summit Link Trail",
+      "kind": "hike"
+    },
+    "161390742": {
+      "name": "Black Gum Loop Trail",
+      "kind": "hike"
+    },
+    "161391614": {
+      "name": "Ski Area Northern View Trail",
+      "kind": "hike"
+    },
+    "161391640": {
+      "name": "Orange Dot Trail",
+      "kind": "hike"
+    },
+    "161391741": {
+      "name": "Peak Trail",
+      "kind": "hike"
+    },
+    "161391760": {
+      "name": "Connector Trail",
+      "kind": "hike"
+    },
+    "316467446": {
+      "name": "Summit East Trail ",
+      "kind": "hike"
+    }
+  },
+  "lodges": {
+    "360390136": {
+      "name": "Crotched Base Lodge",
+      "url": "https://www.crotchedmtn.com/",
+      "description": "The two-story lodge below the Rocket on Francestown Road.",
+      "dining": "Check dining hours at the lodge.",
+      "services": "Main base area"
+    }
+  },
+  "roads": [
+    "Onset Road",
+    "Concord Street",
+    "Bennington Road",
+    "Francestown Road",
+    "State Route 202",
+    "Onset Road Extension",
+    "Concord Road",
+    "Main Street"
+  ],
+  "areas": [
+    {
+      "name": "Crotched Mountain",
+      "coordinates": [
+        42.998292,
+        -71.873908
+      ]
+    },
+    {
+      "name": "Crotched Base Lodge",
+      "coordinates": [
+        43.012128,
+        -71.878765
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Crotched Mountain",
+      "target": [
+        23,
+        73
+      ],
+      "elevation_m": 378.38709677419354,
+      "eye": [
+        -465,
+        1273,
+        -2075
+      ],
+      "narrow": {
+        "target": [
+          -76,
+          137
+        ],
+        "elevation_m": 412.58064516129036,
+        "eye": [
+          -315,
+          1322,
+          -2107
+        ]
+      },
+      "readout": [
+        416,
+        1154
+      ],
+      "width_m": 3098,
+      "icon": "peak"
+    },
+    {
+      "name": "Crotched Rocket",
+      "target": [
+        80,
+        121
+      ],
+      "elevation_m": 459.0322580645161,
+      "eye": [
+        570,
+        560,
+        -1060
+      ],
+      "readout": [
+        80,
+        121
+      ],
+      "width_m": 1659,
+      "icon": "camera"
+    },
+    {
+      "name": "West Double",
+      "target": [
+        -229,
+        -52
+      ],
+      "elevation_m": 401.61290322580646,
+      "eye": [
+        -646,
+        527,
+        -918
+      ],
+      "readout": [
+        -229,
+        -52
+      ],
+      "width_m": 1550,
+      "icon": "camera"
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        15,
+        130
+      ],
+      "elevation_m": 445.48387096774195,
+      "eye": [
+        0,
+        2310,
+        1
+      ],
+      "readout": [
+        15,
+        130
+      ],
+      "width_m": 2888,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        42.998292,
+        -71.873908
+      ],
+      "elevation_m": 627
+    },
+    "base": {
+      "coordinates": [
+        43.012128,
+        -71.878765
+      ],
+      "elevation_m": 319
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/GYX/24,18/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KAFN/observations?limit=100",
+      "label": "NWS Gray and KAFN"
+    }
+  }
+}

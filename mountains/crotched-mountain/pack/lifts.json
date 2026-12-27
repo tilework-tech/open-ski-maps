@@ -1,0 +1,11 @@
+{
+"license": "ODbL-1.0",
+"source": "https://download.geofabrik.de/north-america/us/new-hampshire/new-hampshire-261226.osm.pbf",
+"features": [
+{"id":"255586621","name":"Crotched Rocket","path":[[126,-290],[124,-265],[120,-233],[114,-187],[109,-135],[98,-41],[88,47],[85,72],[77,137],[66,234],[55,334],[51,370],[45,423],[36,503],[33,528],[31,552],[25,613],[25,621],[22,645]],"archetype":"quad","seats":4,"detachable":true,"rise_m":269,"minutes":3.3,"estimated":true,"terminal":"plain"},
+{"id":"255586622","name":"Lift Off Carpet","path":[[-63,-459],[-157,-443]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":10,"minutes":2.3,"estimated":true,"terminal":"plain"},
+{"id":"255586623","name":"Valley Quad","path":[[238,-260],[238,-241],[237,-208],[237,-169],[236,-71],[235,-15],[235,57],[234,147],[233,215],[232,279],[231,351],[231,384]],"archetype":"quad","seats":4,"detachable":false,"rise_m":167,"minutes":4.8,"estimated":true,"terminal":"plain"},
+{"id":"255586624","name":"Rover Triple","path":[[86,-321],[69,-288],[21,-190],[-9,-131],[-24,-99],[-38,-72]],"archetype":"triple","seats":3,"detachable":false,"rise_m":53,"minutes":3,"estimated":false,"terminal":"plain"},
+{"id":"255586625","name":"West Double","path":[[-61,-418],[-73,-370],[-88,-304],[-104,-240],[-114,-197],[-132,-123],[-149,-49],[-167,25],[-174,57],[-191,126],[-214,225],[-233,303],[-240,331],[-246,359]],"archetype":"double","seats":2,"detachable":false,"rise_m":148,"minutes":5.9,"estimated":true,"terminal":"plain"}
+]
+}

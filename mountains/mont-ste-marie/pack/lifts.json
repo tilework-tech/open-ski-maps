@@ -1,0 +1,9 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"258782200","name":"Vanier Express","path":[[-669,-407],[-643,-331],[-615,-243],[-590,-167],[-559,-72],[-538,-8],[-510,76],[-486,150],[-450,260],[-429,324],[-406,394],[-376,488],[-356,548],[-333,617],[-325,644],[-294,737],[-285,766],[-278,788],[-262,835]],"archetype":"quad","seats":4,"detachable":true,"rise_m":276,"minutes":4.4,"estimated":false,"terminal":"plain"},
+{"id":"258782201","name":"Cheval Blanc Express","path":[[-427,-1186],[-358,-1126],[-325,-1097],[-267,-1046],[-203,-991],[-172,-963],[-78,-881],[-56,-862],[-39,-847],[11,-804],[54,-766],[103,-724],[194,-644],[225,-617],[257,-589],[318,-536],[432,-436],[506,-372],[573,-313],[611,-280]],"archetype":"quad","seats":4,"detachable":true,"rise_m":325,"minutes":4.7,"estimated":false,"terminal":"plain"},
+{"id":"258782202","name":"Promenade","path":[[-493,-979],[-650,-767]],"archetype":"surface","surface":"platter","seats":1,"detachable":false,"rise_m":46,"minutes":2.4,"estimated":false,"terminal":"plain"}
+]
+}

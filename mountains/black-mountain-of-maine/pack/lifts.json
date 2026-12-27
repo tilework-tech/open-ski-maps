@@ -1,0 +1,9 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"11456069","name":"T-Bar","path":[[548,324],[-22,261]],"archetype":"surface","surface":"t-bar","seats":2,"detachable":false,"rise_m":138,"minutes":4.3,"estimated":true,"terminal":"plain"},
+{"id":"242107173","name":"Summit Lift","path":[[567,256],[559,255],[523,251],[430,235],[313,214],[208,196],[119,181],[-4,159],[-116,140],[-237,119],[-335,102],[-461,79],[-571,61],[-631,50],[-642,49]],"archetype":"triple","seats":3,"detachable":false,"rise_m":318,"minutes":9.2,"estimated":true,"terminal":"plain"},
+{"id":"242107174","name":"Novice Lift","path":[[560,217],[531,187],[486,137],[449,94],[404,44],[362,-3],[336,-31]],"archetype":"double","seats":2,"detachable":false,"rise_m":49,"minutes":2.4,"estimated":true,"terminal":"plain"}
+]
+}

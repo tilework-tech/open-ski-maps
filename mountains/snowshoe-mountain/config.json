@@ -1,0 +1,324 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "snowshoe-mountain",
+  "name": "Snowshoe Mountain",
+  "slug": "snowshoe-mountain",
+  "region": "Ice Coast",
+  "state": "West Virginia",
+  "country": "US",
+  "website": "https://www.snowshoemtn.com/",
+  "center": [
+    38.42216,
+    -79.99334
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -80.01674,
+    38.40088,
+    -79.98344,
+    38.44806
+  ],
+  "elevation": {
+    "summit_m": 1471,
+    "base_m": 994
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "lifts": {
+    "15625989": {
+      "name": "Western Express",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": true,
+      "terminal": "plain"
+    },
+    "15627937": {
+      "name": "Powder Monkey",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "15627939": {
+      "name": "Ballhooter High Speed Quad",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": true,
+      "terminal": "plain"
+    },
+    "94792119": {
+      "name": "Powderidge",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "94792124": {
+      "name": "Grabhammer",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "94792125": {
+      "name": "Soaring Eagle Express",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": true,
+      "terminal": "plain"
+    },
+    "256753701": {
+      "name": "Skidder",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "256753706": {
+      "name": "Silver Creek carpet",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "256753707": {
+      "name": "Flying Eagle",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "256753709": {
+      "name": "Cascade",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "256753710": {
+      "name": "Mountaineer",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "256753712": {
+      "name": "Cubb Run",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "1139090681": {
+      "name": "Village Access",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "routes": {
+    "518853007": {
+      "name": "Bears Den",
+      "kind": "hike"
+    },
+    "518853009": {
+      "name": "Bobcat",
+      "kind": "hike"
+    },
+    "518853010": {
+      "name": "Enchanted Forest",
+      "kind": "hike"
+    },
+    "1199332552": {
+      "name": "Upper Beaver Dam",
+      "kind": "hike"
+    },
+    "1303342346": {
+      "name": "Greenbrier River Trail",
+      "kind": "hike"
+    }
+  },
+  "lodges": {
+    "321575046": {
+      "name": "Silver Creek Lodge",
+      "description": "At the Silver Creek learning area, north of the summit village.",
+      "dining": "Lodging and dining near the night skiing slopes.",
+      "services": "Silver Creek · Snowshoe, WV",
+      "url": "https://www.snowshoemtn.com/"
+    },
+    "321606907": {
+      "name": "Mountain Lodge",
+      "description": "On the village ridge above Snowshoe Basin, near Ballhooter.",
+      "dining": "Lodging near the summit village.",
+      "services": "Snowshoe Basin · Snowshoe, WV",
+      "url": "https://www.snowshoemtn.com/"
+    },
+    "1139090682": {
+      "name": "Arbuckle’s Cabin",
+      "description": "At the foot of the Western Express, below Cupp Run and Shay’s Revenge.",
+      "dining": "Slopeside food and drinks. Check hours before descending.",
+      "services": "Western Territory · Snowshoe, WV",
+      "url": "https://www.snowshoemtn.com/"
+    }
+  },
+  "places": {
+    "Soaring Eagle landing": {
+      "kind": "station",
+      "coordinates": [
+        38.401683,
+        -79.992641
+      ]
+    }
+  },
+  "roads": [
+    "West Ridge Road North",
+    "Snowshoe Drive",
+    "Cass Road",
+    "Soaring Eagle Lane",
+    "Silver Creek Parkway"
+  ],
+  "areas": [
+    {
+      "name": "Arbuckle’s",
+      "coordinates": [
+        38.423818,
+        -80.015567
+      ]
+    },
+    {
+      "name": "Village",
+      "coordinates": [
+        38.410917,
+        -79.99405
+      ]
+    },
+    {
+      "name": "Silver Creek",
+      "coordinates": [
+        38.440385,
+        -79.989836
+      ]
+    },
+    {
+      "name": "Eagle",
+      "coordinates": [
+        38.401683,
+        -79.992641
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Snowshoe",
+      "target": [
+        -290,
+        -200
+      ],
+      "elevation_m": 1256.4516129032259,
+      "eye": [
+        4950,
+        3900,
+        -1250
+      ],
+      "width_m": 8031,
+      "narrow": {
+        "target": [
+          -740,
+          -150
+        ],
+        "elevation_m": 1291.9354838709678,
+        "eye": [
+          980,
+          4270,
+          -7900
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Basin",
+      "target": [
+        310,
+        1150
+      ],
+      "elevation_m": 1333.8709677419356,
+      "eye": [
+        1910,
+        1240,
+        210
+      ],
+      "width_m": 2859,
+      "icon": "camera"
+    },
+    {
+      "name": "Western Territory",
+      "target": [
+        -1120,
+        220
+      ],
+      "elevation_m": 1237.0967741935483,
+      "eye": [
+        -1520,
+        1160,
+        -1380
+      ],
+      "width_m": 2948,
+      "icon": "camera"
+    },
+    {
+      "name": "Silver Creek",
+      "target": [
+        30,
+        -2390
+      ],
+      "elevation_m": 1314.516129032258,
+      "eye": [
+        120,
+        760,
+        -1230
+      ],
+      "width_m": 1814,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        -500,
+        -200
+      ],
+      "elevation_m": 1279.032258064516,
+      "eye": [
+        0,
+        8400,
+        1
+      ],
+      "width_m": 10500,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        38.401683,
+        -79.992641
+      ],
+      "elevation_m": 1459
+    },
+    "base": {
+      "coordinates": [
+        38.423818,
+        -80.015567
+      ],
+      "elevation_m": 997
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/RLX/120,76/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KEKN/observations?limit=500",
+      "label": "NWS Charleston and KEKN"
+    }
+  }
+}

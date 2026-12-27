@@ -1,0 +1,329 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "catamount",
+  "name": "Catamount Mountain",
+  "slug": "catamount",
+  "region": "Ice Coast",
+  "state": "New York / Massachusetts",
+  "country": "US",
+  "website": "https://www.catamountski.com/",
+  "center": [
+    42.16581,
+    -73.47862
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -73.48637,
+    42.16061,
+    -73.46829,
+    42.17069
+  ],
+  "elevation": {
+    "summit_m": 576,
+    "base_m": 282
+  },
+  "lifts": {
+    "20061420": {
+      "name": "Ridge Quad",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "170831073": {
+      "name": "Meadows Triple",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "170831074": {
+      "name": "East carpet",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "185230703": {
+      "name": "West carpet",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain",
+      "minutes": 1
+    },
+    "895351677": {
+      "name": "Promenade Triple",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain",
+      "minutes": 4.3
+    },
+    "1141571855": {
+      "name": "Glades Triple",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "1141571862": {
+      "name": "Catamount Quad",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "1434261175": null,
+    "1434261178": null
+  },
+  "corridors": {
+    "11160927": "South Taconic Trail"
+  },
+  "routes": {
+    "9142210": {
+      "name": "South Taconic Trail",
+      "kind": "hike"
+    },
+    "251871480": {
+      "name": "Appalachian Trail",
+      "kind": "hike"
+    },
+    "295422452": {
+      "name": "Wood Thrush (Blue) Trail",
+      "kind": "hike"
+    },
+    "295422751": {
+      "name": "Gray Birch (Yellow) Trail",
+      "kind": "hike"
+    },
+    "295838348": {
+      "name": "Sunset Rock Trail",
+      "kind": "hike"
+    },
+    "295847413": {
+      "name": "Cedar Brook (Blue) Trail",
+      "kind": "hike"
+    },
+    "295847414": {
+      "name": "Gray Birch (Yellow) Trail",
+      "kind": "hike"
+    },
+    "298641801": {
+      "name": "Iron Works Trail",
+      "kind": "hike"
+    },
+    "636671696": {
+      "name": "Jug End Loop Trail",
+      "kind": "hike"
+    },
+    "636671697": {
+      "name": "Upper Jug End Loop Trail",
+      "kind": "hike"
+    },
+    "932130529": {
+      "name": "Ore Pit Pond Trail",
+      "kind": "hike"
+    },
+    "1018472103": {
+      "name": "Jug End Loop Trail",
+      "kind": "hike"
+    },
+    "1018472105": {
+      "name": "Jug End Loop Trail",
+      "kind": "hike"
+    },
+    "1043674973": {
+      "name": "South Taconic Trail",
+      "kind": "hike"
+    },
+    "1043674974": {
+      "name": "South Taconic Trail",
+      "kind": "hike"
+    },
+    "1043674975": {
+      "name": "Sunset Rock Trail",
+      "kind": "hike"
+    }
+  },
+  "backcountry": {
+    "9142237": {
+      "accessLabel": "Access prohibited · Do not enter"
+    },
+    "20059849": {
+      "accessLabel": "Private access · Permission required"
+    },
+    "20076591": {
+      "accessLabel": "Private access · Permission required"
+    },
+    "20078043": {
+      "accessLabel": "Private access · Permission required"
+    },
+    "1089757625": {
+      "accessLabel": "Private access · Permission required"
+    },
+    "1089768389": {
+      "accessLabel": "Private access · Permission required"
+    },
+    "1147075010": {
+      "accessLabel": "Private access · Permission required"
+    },
+    "1221420936": {
+      "accessLabel": "Private access · Permission required"
+    },
+    "1315233844": {
+      "accessLabel": "Private access · Permission required"
+    },
+    "1504773353": {
+      "accessLabel": "Private access · Permission required"
+    }
+  },
+  "lodges": {
+    "212985466": {
+      "name": "Berkshire Lodge",
+      "url": "https://www.catamountski.com/",
+      "description": "Between the Ridge Quad and Meadows Triple, near the state line.",
+      "dining": "Check current dining hours at the lodge.",
+      "services": "Base area"
+    }
+  },
+  "roads": [
+    "Hillsdale Road",
+    "Catamount Road",
+    "Main Street",
+    "State Highway 23",
+    "State Highway 22",
+    "South Egremont Road"
+  ],
+  "areas": [
+    {
+      "name": "Ridge top station",
+      "coordinates": [
+        42.161309,
+        -73.484864
+      ]
+    },
+    {
+      "name": "Berkshire Lodge",
+      "coordinates": [
+        42.169114,
+        -73.476938
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Catamount",
+      "target": [
+        5,
+        -50
+      ],
+      "elevation_m": 430,
+      "eye": [
+        340,
+        1335,
+        -2250
+      ],
+      "narrow": {
+        "target": [
+          -37,
+          -50
+        ],
+        "elevation_m": 430,
+        "eye": [
+          500,
+          1930,
+          -3290
+        ]
+      },
+      "readout": [
+        -516,
+        500
+      ],
+      "width_m": 3298,
+      "icon": "peak"
+    },
+    {
+      "name": "Ridge Quad",
+      "target": [
+        -282,
+        39
+      ],
+      "elevation_m": 439.6774193548387,
+      "eye": [
+        550,
+        715,
+        -1100
+      ],
+      "readout": [
+        -282,
+        39
+      ],
+      "width_m": 1778,
+      "icon": "camera"
+    },
+    {
+      "name": "Catapult",
+      "layers": [
+        "steepness"
+      ],
+      "target": [
+        -254,
+        218
+      ],
+      "elevation_m": 446.1290322580645,
+      "eye": [
+        -180,
+        730,
+        -870
+      ],
+      "readout": [
+        -254,
+        218
+      ],
+      "width_m": 1437,
+      "icon": "camera"
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        44,
+        -40
+      ],
+      "elevation_m": 430.64516129032256,
+      "eye": [
+        0,
+        3000,
+        1
+      ],
+      "readout": [
+        44,
+        -40
+      ],
+      "width_m": 3750,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        42.161309,
+        -73.484864
+      ],
+      "elevation_m": 575
+    },
+    "base": {
+      "coordinates": [
+        42.169114,
+        -73.476938
+      ],
+      "elevation_m": 283
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/ALY/85,42/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KPSF/observations?limit=500",
+      "label": "NWS Albany and KPSF"
+    }
+  }
+}

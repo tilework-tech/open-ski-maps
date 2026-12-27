@@ -1,0 +1,11 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"252693149","name":"Summit Double","path":[[151,-398],[148,-387],[147,-384],[138,-350],[122,-291],[102,-216],[79,-131],[62,-70],[46,-8],[27,61],[0,161],[-15,216],[-29,268],[-39,304]],"archetype":"double","seats":2,"detachable":false,"rise_m":197,"minutes":6,"estimated":false,"terminal":"plain"},
+{"id":"255618835","name":"Magic Carpet","path":[[124,-397],[112,-373]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":3,"minutes":0.6,"estimated":true,"terminal":"plain"},
+{"id":"255618836","name":"Rope Tow","path":[[41,-444],[3,-382]],"archetype":"surface","seats":1,"detachable":false,"rise_m":9,"minutes":0.5,"estimated":true,"terminal":"plain","surface":"rope"},
+{"id":"654539996","name":"West Side T-Bar","path":[[60,-404],[41,-370],[15,-327],[-11,-285],[-36,-243],[-50,-220],[-63,-201]],"archetype":"surface","seats":2,"detachable":false,"rise_m":55,"minutes":3.5,"estimated":false,"terminal":"plain","surface":"t-bar"},
+{"id":"1469871875","name":"Lower Spout Platter","path":[[262,-328],[332,-124]],"archetype":"surface","seats":1,"detachable":false,"rise_m":62,"minutes":2,"estimated":false,"terminal":"plain","surface":"platter"}
+]
+}

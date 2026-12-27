@@ -1,0 +1,11 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"242288236","name":"J-Bar","path":[[-104,753],[-220,650]],"archetype":"surface","seats":1,"detachable":false,"rise_m":35,"minutes":1.2,"estimated":true,"terminal":"plain","surface":"j-bar"},
+{"id":"242288237","name":"Summit Double","path":[[-10,672],[-23,615],[-43,524],[-63,437],[-88,325],[-118,189],[-136,109],[-166,-24],[-187,-121],[-233,-324],[-255,-423],[-261,-448],[-272,-501],[-280,-536]],"archetype":"double","seats":2,"detachable":false,"rise_m":307,"minutes":9.3,"estimated":true,"terminal":"plain"},
+{"id":"242288238","name":"East Bowl Triple","path":[[133,573],[127,558],[108,510],[89,463],[64,399],[14,276],[-13,207],[-41,137],[-61,85],[-88,19],[-116,-53],[-156,-152],[-188,-234],[-199,-262]],"archetype":"triple","seats":3,"detachable":false,"rise_m":214,"minutes":6.7,"estimated":true,"terminal":"plain"},
+{"id":"255552385","name":"Platter Pull","path":[[72,594],[-143,371]],"archetype":"surface","surface":"platter","seats":1,"detachable":false,"rise_m":55,"minutes":2.3,"estimated":true,"terminal":"plain"},
+{"id":"1004347498","name":"Rope Tow","path":[[161,566],[198,481]],"archetype":"surface","surface":"rope","seats":1,"detachable":false,"rise_m":24,"minutes":0.7,"estimated":true,"terminal":"plain"}
+]
+}

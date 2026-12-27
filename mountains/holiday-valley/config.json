@@ -1,0 +1,398 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "holiday-valley",
+  "name": "Holiday Valley",
+  "slug": "holiday-valley",
+  "region": "Ice Coast",
+  "state": "New York",
+  "country": "US",
+  "website": "https://www.holidayvalley.com/",
+  "center": [
+    42.25749,
+    -78.6767
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -78.69712,
+    42.25199,
+    -78.65694,
+    42.26311
+  ],
+  "elevation": {
+    "summit_m": 708,
+    "base_m": 467
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "lifts": {
+    "20036154": {
+      "name": "Tannenbaum Express Quad",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": true,
+      "terminal": "plain"
+    },
+    "20036160": {
+      "name": "Yodeler Quad",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "20038338": {
+      "name": "Cindy's Quad",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "136858705": {
+      "name": "Sunrise Quad",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "136858707": {
+      "name": "Morning Star Express Quad",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": true,
+      "terminal": "plain"
+    },
+    "136858710": {
+      "name": "Chute Quad",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "136858711": {
+      "name": "SnowPine Quad",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "136858715": {
+      "name": "Creekside Quad",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "136858716": {
+      "name": "Eagle Quad",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "136858717": {
+      "name": "Spruce Lake Quad",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "136858718": {
+      "name": "Mardi Gras Six Xpress",
+      "archetype": "six",
+      "seats": 6,
+      "detachable": true,
+      "terminal": "plain"
+    },
+    "256587367": {
+      "name": "Boardwalk",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "256639517": {
+      "name": "Ski School Tow",
+      "archetype": "surface",
+      "surface": "rope",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "trails": {
+    "256639529": {
+      "difficulty": null
+    },
+    "1359340723": {
+      "glade": true
+    },
+    "1359395437": {
+      "glade": true
+    },
+    "1493310014": {
+      "glade": true
+    }
+  },
+  "corridors": {
+    "11140000": "North Country National Scenic Trail",
+    "12725656": "Finger Lakes Trail"
+  },
+  "routes": {
+    "20039089": {
+      "name": "North Country National Scenic Trail · Little Rock City Road",
+      "kind": "hike"
+    },
+    "20041767": {
+      "name": "North Country National Scenic Trail · Stone Chimney Road",
+      "kind": "hike"
+    },
+    "369439315": {
+      "name": "North Country National Scenic Trail · Finger Lakes / North Country Trail",
+      "kind": "hike"
+    },
+    "369439317": {
+      "name": "North Country National Scenic Trail · Finger Lakes / North Country Trail",
+      "kind": "hike"
+    },
+    "369439318": {
+      "name": "North Country National Scenic Trail · Finger Lakes / North Country Trail",
+      "kind": "hike"
+    },
+    "525098331": {
+      "name": "North Country National Scenic Trail · Finger Lakes / North Country Trail",
+      "kind": "hike"
+    },
+    "525098332": {
+      "name": "North Country National Scenic Trail · Finger Lakes / North Country Trail",
+      "kind": "hike"
+    },
+    "525098335": {
+      "name": "North Country National Scenic Trail · Finger Lakes / North Country Trail",
+      "kind": "hike"
+    },
+    "1014466412": {
+      "name": "North Country National Scenic Trail",
+      "kind": "hike"
+    },
+    "1014466413": {
+      "name": "North Country National Scenic Trail · Finger Lakes / North Country Trail",
+      "kind": "hike"
+    },
+    "1014466415": {
+      "name": "North Country National Scenic Trail · Little Rock City Road",
+      "kind": "hike"
+    },
+    "1014466417": {
+      "name": "North Country National Scenic Trail · Hungry Hollow Road",
+      "kind": "hike"
+    },
+    "1014466421": {
+      "name": "North Country National Scenic Trail · Finger Lakes / North Country Trail",
+      "kind": "hike"
+    },
+    "1014466422": {
+      "name": "North Country National Scenic Trail · Finger Lakes / North Country Trail",
+      "kind": "hike"
+    },
+    "1014466424": {
+      "name": "North Country National Scenic Trail · Finger Lakes / North Country Trail",
+      "kind": "hike"
+    },
+    "1014466425": {
+      "name": "North Country National Scenic Trail · Finger Lakes / North Country Trail",
+      "kind": "hike"
+    },
+    "1014466428": {
+      "name": "North Country National Scenic Trail · State Highway 242",
+      "kind": "hike"
+    },
+    "1014466429": {
+      "name": "North Country National Scenic Trail · Finger Lakes / North Country Trail",
+      "kind": "hike"
+    },
+    "1014466430": {
+      "name": "North Country National Scenic Trail · Finger Lakes / North Country Trail",
+      "kind": "hike"
+    },
+    "1275113873": {
+      "name": "North Country National Scenic Trail · Finger Lakes / North Country Trail",
+      "kind": "hike"
+    },
+    "1275115062": {
+      "name": "North Country National Scenic Trail · Poverty Hill Road",
+      "kind": "hike"
+    },
+    "1468980667": {
+      "name": "North Country National Scenic Trail · Elliottville Maples Road",
+      "kind": "hike"
+    }
+  },
+  "lodges": {
+    "256666419": {
+      "name": "Yodeler Lodge",
+      "description": "In the middle of the resort, near Yodeler Quad.",
+      "dining": "Access to mostly intermediate and advanced terrain.",
+      "services": "Holiday Valley Road",
+      "url": "https://www.holidayvalley.com/"
+    },
+    "256666422": {
+      "name": "Tannenbaum Lodge",
+      "description": "At the upper end of Holiday Valley Road.",
+      "dining": "Picnic space near easier terrain.",
+      "services": "Ellicottville, New York",
+      "url": "https://www.holidayvalley.com/"
+    },
+    "256666428": {
+      "name": "Holiday Valley Lodge",
+      "description": "At the first stop on Holiday Valley Road.",
+      "dining": "Start here for rentals and lessons.",
+      "services": "Ellicottville, New York",
+      "url": "https://www.holidayvalley.com/"
+    }
+  },
+  "places": {
+    "Tannenbaum landing": {
+      "kind": "station",
+      "coordinates": [
+        42.255797,
+        -78.691388
+      ]
+    }
+  },
+  "roads": [
+    "Valley Village Road",
+    "East Washington Street",
+    "Holiday Valley Road",
+    "Jefferson Street",
+    "Snowpine Village",
+    "Washington Street",
+    "Salamanca Great Valley"
+  ],
+  "areas": [
+    {
+      "name": "Main",
+      "coordinates": [
+        42.262522,
+        -78.668302
+      ]
+    },
+    {
+      "name": "Yodeler",
+      "coordinates": [
+        42.262667,
+        -78.682347
+      ]
+    },
+    {
+      "name": "Tannenbaum",
+      "coordinates": [
+        42.262,
+        -78.685801
+      ]
+    },
+    {
+      "name": "Top",
+      "coordinates": [
+        42.255797,
+        -78.691388
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Valley",
+      "target": [
+        -133,
+        -45
+      ],
+      "elevation_m": 527.4193548387096,
+      "eye": [
+        115,
+        1945,
+        -3809
+      ],
+      "width_m": 5348,
+      "narrow": {
+        "target": [
+          -147,
+          89
+        ],
+        "elevation_m": 437.0967741935484,
+        "eye": [
+          -2934,
+          1704,
+          -842
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Mardi Gras",
+      "target": [
+        175,
+        -200
+      ],
+      "elevation_m": 586.1290322580645,
+      "eye": [
+        900,
+        660,
+        -980
+      ],
+      "width_m": 1857,
+      "icon": "camera"
+    },
+    {
+      "name": "Eagle",
+      "target": [
+        140,
+        245
+      ],
+      "elevation_m": 604.8387096774194,
+      "eye": [
+        380,
+        640,
+        785
+      ],
+      "width_m": 1352,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        0,
+        0
+      ],
+      "elevation_m": 585.483870967742,
+      "eye": [
+        0,
+        3450,
+        1
+      ],
+      "width_m": 4313,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        42.255797,
+        -78.691388
+      ],
+      "elevation_m": 707
+    },
+    "base": {
+      "coordinates": [
+        42.258678,
+        -78.657637
+      ],
+      "elevation_m": 467
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/BUF/45,19/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KJHW/observations?limit=500",
+      "label": "NWS Buffalo and KJHW"
+    }
+  }
+}

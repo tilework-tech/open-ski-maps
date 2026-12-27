@@ -1,0 +1,287 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "bromont-qc",
+  "slug": "bromont",
+  "name": "Bromont",
+  "region": "Ice Coast",
+  "state": "Québec",
+  "country": "CA",
+  "center": [
+    45.29137,
+    -72.63667
+  ],
+  "bounds": [
+    -72.71315573541034,
+    45.23738306483831,
+    -72.56018426458965,
+    45.34535693516169
+  ],
+  "timezone": "America/Toronto",
+  "projection": {
+    "origin": [
+      45.29137,
+      -72.63667
+    ],
+    "metersPerDegree": [
+      111138,
+      78446
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "base_m": 182,
+    "summit_m": 547
+  },
+  "stats": {
+    "lifts": 11,
+    "trails": 99,
+    "vertical_m": 365,
+    "glades": 3
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lighting tags"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Chalet du Sommet",
+      "point": [
+        -130,
+        221
+      ]
+    },
+    {
+      "name": "Chalet du Village",
+      "point": [
+        -38,
+        -1090
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "All terrain",
+      "icon": "peak",
+      "target": [
+        -201,
+        -148
+      ],
+      "elevation_m": 215,
+      "eye": [
+        1356,
+        3710,
+        -3989
+      ],
+      "width_m": 3528,
+      "narrow": {
+        "target": [
+          -321,
+          -103
+        ],
+        "elevation_m": 203,
+        "eye": [
+          773,
+          4638,
+          -5153
+        ]
+      }
+    },
+    {
+      "name": "Village",
+      "icon": "camera",
+      "target": [
+        -46,
+        -416
+      ],
+      "elevation_m": 369,
+      "eye": [
+        73,
+        1254,
+        -1397
+      ],
+      "width_m": 1845
+    },
+    {
+      "name": "Mont Soleil",
+      "icon": "camera",
+      "target": [
+        304,
+        -1131
+      ],
+      "elevation_m": 245,
+      "eye": [
+        -802,
+        686,
+        -101
+      ],
+      "width_m": 1041
+    },
+    {
+      "name": "Lac",
+      "icon": "camera",
+      "target": [
+        508,
+        262
+      ],
+      "elevation_m": 396,
+      "eye": [
+        1203,
+        1074,
+        66
+      ],
+      "width_m": 1585
+    },
+    {
+      "name": "Épinettes",
+      "icon": "camera",
+      "target": [
+        670,
+        686
+      ],
+      "elevation_m": 372,
+      "eye": [
+        858,
+        970,
+        -700
+      ],
+      "width_m": 1446
+    },
+    {
+      "name": "Midi",
+      "icon": "camera",
+      "target": [
+        -239,
+        1176
+      ],
+      "elevation_m": 400,
+      "eye": [
+        -885,
+        853,
+        438
+      ],
+      "width_m": 1281
+    },
+    {
+      "name": "Côte Ouest",
+      "icon": "camera",
+      "target": [
+        -634,
+        1042
+      ],
+      "elevation_m": 403,
+      "eye": [
+        -141,
+        748,
+        833
+      ],
+      "width_m": 1108
+    },
+    {
+      "name": "Cantons",
+      "icon": "camera",
+      "target": [
+        -886,
+        -334
+      ],
+      "elevation_m": 341,
+      "eye": [
+        -543,
+        1464,
+        -1631
+      ],
+      "width_m": 2217
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        45.2892105,
+        -72.6376006
+      ],
+      "elevation_m": 547
+    },
+    "base": {
+      "coordinates": [
+        45.3011881,
+        -72.6371576
+      ],
+      "elevation_m": 188
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Lidar from NRCan HRDEM. Contains information licensed under the Open Government Licence – Canada",
+      "url": "https://open.canada.ca/data/dataset/957782bf-847c-4644-a757-e383c0057995",
+      "license": "OGL-Canada-2.0"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS",
+      "url": "https://registry.opendata.aws/terrain-tiles/"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap layers are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "by": "scripts/engine-pack.mjs",
+    "at": "2026-12-27T10:13:08.200Z",
+    "osm": "2026-12-27T10:01:50Z",
+    "elevation": [
+      "NRCan HRDEM"
+    ],
+    "warnings": [
+      "Status and waits are illustrative. Terrain flags and winter route access are unverified."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  },
+  "website": "https://www.bromontmontagne.com/"
+}

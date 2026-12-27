@@ -1,0 +1,256 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "holiday-valley",
+  "slug": "holiday-valley",
+  "name": "Holiday Valley",
+  "region": "Ice Coast",
+  "state": "New York",
+  "country": "US",
+  "website": "https://www.holidayvalley.com/",
+  "center": [
+    42.25749,
+    -78.6767
+  ],
+  "bounds": [
+    -78.749413170779,
+    42.203473903203154,
+    -78.603986829221,
+    42.31150609679684
+  ],
+  "timezone": "America/New_York",
+  "projection": {
+    "origin": [
+      42.25749,
+      -78.6767
+    ],
+    "metersPerDegree": [
+      111078,
+      82516
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 708,
+    "base_m": 467
+  },
+  "stats": {
+    "lifts": 13,
+    "trails": 72,
+    "vertical_m": 241,
+    "trailLength_km": 32.3,
+    "easy": 24,
+    "intermediate": 23,
+    "advanced": 23,
+    "expert": 1,
+    "glades": 4,
+    "lit": 31,
+    "longestRun_m": 1350
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Main",
+      "point": [
+        693,
+        -559
+      ]
+    },
+    {
+      "name": "Yodeler",
+      "point": [
+        -466,
+        -575
+      ]
+    },
+    {
+      "name": "Tannenbaum",
+      "point": [
+        -751,
+        -501
+      ]
+    },
+    {
+      "name": "Top",
+      "point": [
+        -1212,
+        188
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Valley",
+      "target": [
+        -133,
+        -45
+      ],
+      "elevation_m": 527.4193548387096,
+      "eye": [
+        115,
+        1945,
+        -3809
+      ],
+      "width_m": 5348,
+      "narrow": {
+        "target": [
+          -147,
+          89
+        ],
+        "elevation_m": 437.0967741935484,
+        "eye": [
+          -2934,
+          1704,
+          -842
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Mardi Gras",
+      "target": [
+        175,
+        -200
+      ],
+      "elevation_m": 586.1290322580645,
+      "eye": [
+        900,
+        660,
+        -980
+      ],
+      "width_m": 1857,
+      "icon": "camera"
+    },
+    {
+      "name": "Eagle",
+      "target": [
+        140,
+        245
+      ],
+      "elevation_m": 604.8387096774194,
+      "eye": [
+        380,
+        640,
+        785
+      ],
+      "width_m": 1352,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        0,
+        0
+      ],
+      "elevation_m": 585.483870967742,
+      "eye": [
+        0,
+        3450,
+        1
+      ],
+      "width_m": 4313,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        42.255797,
+        -78.691388
+      ],
+      "elevation_m": 707
+    },
+    "base": {
+      "coordinates": [
+        42.258678,
+        -78.657637
+      ],
+      "elevation_m": 467
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/BUF/45,19/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KJHW/observations?limit=500",
+      "label": "NWS Buffalo and KJHW"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo · NWS Buffalo and KJHW",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T11:30:00.000Z",
+    "by": "convert/convert.mjs",
+    "osm": "2026-12-27T11:30:13Z",
+    "elevation": [
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_Southwest_B2_2017/TIFF/USGS_one_meter_x69y469_NY_Southwest_B2_2017.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_Southwest_B2_2017/TIFF/USGS_one_meter_x68y468_NY_Southwest_B2_2017.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_Southwest_B2_2017/TIFF/USGS_one_meter_x68y469_NY_Southwest_B2_2017.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_Southwest_B2_2017/TIFF/USGS_one_meter_x69y468_NY_Southwest_B2_2017.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_Southwest_B2_TL_2017/TIFF/USGS_one_meter_x68y468_NY_Southwest_B2_TL_2017.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_Southwest_B2_TL_2017/TIFF/USGS_one_meter_x69y468_NY_Southwest_B2_TL_2017.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_Southwest_East_2017/TIFF/USGS_one_meter_x68y469_NY_Southwest_East_2017.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_Southwest_East_2017/TIFF/USGS_one_meter_x68y468_NY_Southwest_East_2017.tif"
+    ],
+    "warnings": [
+      "Status and waits are illustrative. Terrain flags and winter route access are unverified."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

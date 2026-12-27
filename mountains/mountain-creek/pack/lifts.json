@@ -1,0 +1,17 @@
+{
+"license": "ODbL-1.0",
+"source": "https://overpass-api.de/api/interpreter",
+"features": [
+{"id":"11761181","name":"South Peak Express","path":[[-1227,-7],[-1220,8],[-1192,73],[-1176,114],[-1130,218],[-1084,321],[-1016,495],[-979,577],[-954,633],[-840,893],[-817,947],[-761,1075],[-715,1179],[-667,1287],[-620,1395],[-577,1492],[-562,1527]],"archetype":"quad","seats":4,"detachable":true,"rise_m":304,"minutes":7,"estimated":false,"terminal":"plain"},
+{"id":"11761564","name":"The Cabriolet","path":[[837,-1385],[842,-1365],[850,-1334],[873,-1244],[897,-1152],[955,-927],[974,-854],[984,-815],[986,-807],[990,-792],[1000,-756],[1004,-738],[1006,-732],[1011,-713],[1018,-686],[1028,-646],[1055,-535],[1073,-465],[1098,-361],[1101,-351],[1108,-321]],"archetype":"gondola","seats":8,"detachable":true,"rise_m":258,"minutes":5,"estimated":false,"terminal":"flat","openAir":true},
+{"id":"11763135","name":"Bear Peak Express","path":[[-1254,-4],[-1253,12],[-1250,68],[-1244,186],[-1241,241],[-1234,378],[-1229,459],[-1226,512],[-1217,667],[-1212,767],[-1205,888],[-1202,960]],"archetype":"quad","seats":4,"detachable":true,"rise_m":206,"minutes":5,"estimated":false,"terminal":"plain"},
+{"id":"80373979","name":"Granite Peak Quad","path":[[-36,-651],[-24,-631],[-8,-601],[33,-532],[74,-462],[171,-293],[204,-230],[251,-142],[282,-93],[319,-37],[353,21],[403,106],[438,168],[451,190]],"archetype":"quad","seats":4,"detachable":false,"rise_m":261,"minutes":4,"estimated":false,"terminal":"plain"},
+{"id":"80373980","name":"Sojourn Double","path":[[-912,693],[-870,679],[-808,659],[-761,643],[-692,621],[-627,600],[-559,578],[-490,555],[-421,532],[-358,512],[-282,487],[-199,460],[-148,443],[-72,419],[-14,400],[81,369],[101,362],[120,356],[170,339],[246,315],[315,292],[384,270],[438,252],[464,244]],"archetype":"double","seats":2,"detachable":false,"rise_m":178,"minutes":12,"estimated":false,"terminal":"plain"},
+{"id":"80374423","name":"Vernon Triple","path":[[442,-1365],[446,-1358],[466,-1320],[493,-1271],[515,-1230],[539,-1186],[558,-1150],[588,-1095],[615,-1045],[659,-964],[704,-881],[746,-802],[778,-744],[811,-682],[836,-637],[859,-594],[906,-507],[946,-433],[972,-386],[1002,-331],[1020,-297],[1028,-283],[1043,-254]],"archetype":"triple","seats":3,"detachable":false,"rise_m":287,"minutes":8,"estimated":false,"terminal":"plain"},
+{"id":"80568915","name":"Sugar Quad","path":[[1017,-1382],[1041,-1328],[1062,-1284],[1087,-1228],[1114,-1169],[1140,-1112],[1149,-1092]],"archetype":"quad","seats":4,"detachable":false,"rise_m":59,"minutes":2.3,"estimated":true,"terminal":"plain"},
+{"id":"80572466","name":"South surface lift","path":[[-1297,58],[-1367,129]],"archetype":"surface","seats":1,"detachable":false,"rise_m":7,"minutes":0.7,"estimated":true,"terminal":"plain"},
+{"id":"1199291366","name":"East carpet","path":[[800,-1478],[836,-1474]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":5,"minutes":0.9,"estimated":true,"terminal":"plain"},
+{"id":"1199291367","name":"West carpet","path":[[764,-1461],[802,-1418]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":5,"minutes":1.4,"estimated":true,"terminal":"plain"},
+{"id":"1199291408","name":"North carpet","path":[[659,-1643],[702,-1566]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":4,"minutes":2.1,"estimated":true,"terminal":"plain"}
+]
+}

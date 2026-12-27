@@ -1,0 +1,12 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"199289104","name":"La Tempête Express","path":[[637,189],[608,183],[565,173],[496,158],[383,133],[319,119],[229,99],[195,92],[69,64],[31,56],[-49,38],[-103,26],[-161,14],[-209,3],[-348,-28],[-462,-53],[-534,-68],[-605,-84],[-743,-123],[-807,-137],[-852,-148],[-889,-157]],"archetype":"bubble-4","seats":4,"detachable":true,"rise_m":339,"minutes":5.4,"estimated":true,"terminal":"dome","color":"#617380"},
+{"id":"199289106","name":"L’Alizé","path":[[704,373],[671,400],[635,429],[586,469],[546,502],[507,533],[412,610],[384,633],[326,681],[276,721],[233,757]],"archetype":"quad","seats":4,"detachable":false,"rise_m":129,"minutes":4.5,"estimated":true,"terminal":"plain"},
+{"id":"199289107","name":"C-Tapis magique","path":[[628,325],[520,407]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":20,"minutes":3.3,"estimated":true,"terminal":"plain"},
+{"id":"199289108","name":"B-Tapis magique","path":[[643,373],[599,406]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":7,"minutes":1.3,"estimated":true,"terminal":"plain"},
+{"id":"199289109","name":"L’Aurore Boréale","path":[[639,-179],[624,-210],[605,-248],[588,-282],[554,-353],[502,-458],[465,-535],[444,-578],[421,-625],[379,-712],[343,-785],[289,-896],[243,-991],[188,-1102],[174,-1132],[148,-1185],[137,-1208],[123,-1250]],"archetype":"quad","seats":4,"detachable":false,"rise_m":335,"minutes":9,"estimated":true,"terminal":"plain"},
+{"id":"199289110","name":"L’Éclipse","path":[[622,269],[599,287],[557,319],[497,365],[437,411],[366,466],[296,519],[215,581],[133,644],[56,703],[-34,771],[-138,852],[-232,924],[-324,994],[-391,1046]],"archetype":"quad","seats":4,"detachable":false,"rise_m":310,"minutes":9.6,"estimated":true,"terminal":"plain"}
+]
+}

@@ -1,0 +1,447 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "mount-abram",
+  "name": "Mount Abram",
+  "slug": "mount-abram",
+  "region": "Ice Coast",
+  "state": "Maine",
+  "country": "US",
+  "website": "https://www.mtabram.com/",
+  "center": [
+    44.37629,
+    -70.71115
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -70.72175,
+    44.36873,
+    -70.70223,
+    44.38289
+  ],
+  "elevation": {
+    "summit_m": 607,
+    "base_m": 289
+  },
+  "lifts": {
+    "11460462": {
+      "name": "Maine T",
+      "archetype": "surface",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain",
+      "surface": "t-bar"
+    },
+    "11460464": {
+      "name": "Way Back Machine",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "242120695": {
+      "name": "Skyline Double",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "242120697": {
+      "name": "Sawicki",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "242120699": null
+  },
+  "routes": {
+    "474414791": {
+      "name": "Mount Abram Nordic · McClain's Lane",
+      "kind": "tour"
+    },
+    "1098372005": {
+      "name": "Bethel Nordic · Uncorked",
+      "kind": "tour"
+    },
+    "1102466157": {
+      "name": "Bethel Nordic · Uncorked",
+      "kind": "tour"
+    },
+    "1236430366": {
+      "name": "Bethel Nordic · Dick's Best Guess",
+      "kind": "tour"
+    },
+    "1236430368": {
+      "name": "Bethel Nordic · Mill Brook",
+      "kind": "tour"
+    },
+    "1236430374": {
+      "name": "Bethel Nordic · Dick's Best Guess",
+      "kind": "tour"
+    },
+    "1236430375": {
+      "name": "Bethel Nordic · Mill Brook",
+      "kind": "tour"
+    },
+    "1236430377": {
+      "name": "Bethel Nordic · Tibbetts Loop",
+      "kind": "tour"
+    },
+    "1236430379": {
+      "name": "Bethel Nordic · Paradise Hill",
+      "kind": "tour"
+    },
+    "1236430381": {
+      "name": "Bethel Nordic · Tibbetts Loop",
+      "kind": "tour"
+    },
+    "1236430382": {
+      "name": "Bethel Nordic · Tibbetts Loop",
+      "kind": "tour"
+    },
+    "1236430383": {
+      "name": "Bethel Nordic · Mill Brook",
+      "kind": "tour"
+    },
+    "1236430384": {
+      "name": "Bethel Nordic · Mill Brook",
+      "kind": "tour"
+    },
+    "1236430394": {
+      "name": "Bethel Nordic · Mill Brook",
+      "kind": "tour"
+    },
+    "1236439136": {
+      "name": "Bethel Nordic · Grover's Grind",
+      "kind": "tour"
+    },
+    "1236439137": {
+      "name": "Bethel Nordic · Hemlock Drop",
+      "kind": "tour"
+    },
+    "1236439144": {
+      "name": "Bethel Nordic · Tibbetts Loop",
+      "kind": "tour"
+    },
+    "1236439145": {
+      "name": "Bethel Nordic · Tea Time",
+      "kind": "tour"
+    },
+    "1236439146": {
+      "name": "Bethel Nordic · Grover's Grind",
+      "kind": "tour"
+    },
+    "1236439147": {
+      "name": "Bethel Nordic · I-95",
+      "kind": "tour"
+    },
+    "1236439148": {
+      "name": "Bethel Nordic · Skyline",
+      "kind": "tour"
+    },
+    "1236439149": {
+      "name": "Bethel Nordic · Grover's Grind",
+      "kind": "tour"
+    },
+    "1236439150": {
+      "name": "Bethel Nordic · Grover's Grind",
+      "kind": "tour"
+    },
+    "1236439151": {
+      "name": "Bethel Nordic · Percolator",
+      "kind": "tour"
+    },
+    "1236439152": {
+      "name": "Bethel Nordic · Tibbetts Loop",
+      "kind": "tour"
+    },
+    "1236439155": {
+      "name": "Bethel Nordic · Mill Brook",
+      "kind": "tour"
+    },
+    "1236439157": {
+      "name": "Bethel Nordic · Moose",
+      "kind": "tour"
+    },
+    "1236439161": {
+      "name": "Bethel Nordic · Moose",
+      "kind": "tour"
+    },
+    "1236439163": {
+      "name": "Bethel Nordic · Moose",
+      "kind": "tour"
+    },
+    "1236439164": {
+      "name": "Bethel Nordic · I-95",
+      "kind": "tour"
+    },
+    "1236439165": {
+      "name": "Bethel Nordic · I-95",
+      "kind": "tour"
+    },
+    "1236439166": {
+      "name": "Bethel Nordic · Hemlock Drop",
+      "kind": "tour"
+    },
+    "1236439167": {
+      "name": "Bethel Nordic · Grover's Grind",
+      "kind": "tour"
+    },
+    "1236439168": {
+      "name": "Bethel Nordic · Hemlock Drop",
+      "kind": "tour"
+    },
+    "1236439169": {
+      "name": "Bethel Nordic · Grover's Grind",
+      "kind": "tour"
+    },
+    "1236439170": {
+      "name": "Bethel Nordic · Hemlock Drop",
+      "kind": "tour"
+    },
+    "1236439171": {
+      "name": "Bethel Nordic · Grover's Grind",
+      "kind": "tour"
+    },
+    "1236664790": {
+      "name": "Bethel Nordic · Dick's Best Guess",
+      "kind": "tour"
+    },
+    "1237101373": {
+      "name": "Bethel Nordic · Uncorked",
+      "kind": "tour"
+    },
+    "1237101376": {
+      "name": "Bethel Nordic · Uncorked",
+      "kind": "tour"
+    },
+    "1237101379": {
+      "name": "Bethel Nordic · Uncorked",
+      "kind": "tour"
+    },
+    "1237282645": {
+      "name": "Bethel Nordic · Corkscrew",
+      "kind": "tour"
+    },
+    "1237282646": {
+      "name": "Bethel Nordic · Mill Brook",
+      "kind": "tour"
+    },
+    "1238720769": {
+      "name": "Bethel Nordic · Tibbetts Loop",
+      "kind": "tour"
+    },
+    "1244773161": {
+      "name": "Bethel Nordic · Moose",
+      "kind": "tour"
+    }
+  },
+  "backcountry": {
+    "474414791": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1098372005": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1236430366": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1236430368": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1236430377": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1236430379": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1236439136": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1236439137": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1236439145": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1236439147": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1236439148": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1236439151": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1236439157": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1236439166": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1236439168": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1237282645": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    }
+  },
+  "lodges": {
+    "255088002": {
+      "name": "Main Lodge",
+      "description": "Main face near the Way Back Machine double.",
+      "dining": "Ask here about current services and uphill access.",
+      "services": "Greenwood, ME",
+      "url": "https://www.mtabram.com/"
+    },
+    "255088003": {
+      "name": "West Side Lodge",
+      "description": "Westside base near Skyline Double and Sawicki.",
+      "dining": "Check current hours at the base.",
+      "services": "Howe Hill Road, Greenwood, ME",
+      "url": "https://www.mtabram.com/"
+    }
+  },
+  "places": {
+    "Skyline landing": {
+      "kind": "station",
+      "coordinates": [
+        44.374589,
+        -70.717023
+      ]
+    }
+  },
+  "roads": [
+    "Howe Hill Road",
+    "Main Street",
+    "Upper Main Street",
+    "Walker's Mills Road",
+    "South Main Street"
+  ],
+  "areas": [
+    {
+      "name": "Main Lodge",
+      "coordinates": [
+        44.379808,
+        -70.706745
+      ]
+    },
+    {
+      "name": "Westside",
+      "coordinates": [
+        44.382562,
+        -70.715065
+      ]
+    },
+    {
+      "name": "Summit",
+      "coordinates": [
+        44.369514,
+        -70.712568
+      ]
+    },
+    {
+      "name": "Skyline",
+      "coordinates": [
+        44.374589,
+        -70.717023
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Mount Abram",
+      "target": [
+        15,
+        -6
+      ],
+      "elevation_m": 385.48387096774195,
+      "eye": [
+        536,
+        1631,
+        -2900
+      ],
+      "width_m": 4213,
+      "narrow": {
+        "target": [
+          -30,
+          5
+        ],
+        "elevation_m": 395.1612903225806,
+        "eye": [
+          480,
+          1880,
+          -3650
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Main face",
+      "target": [
+        220,
+        50
+      ],
+      "elevation_m": 443.5483870967742,
+      "eye": [
+        815,
+        810,
+        -1500
+      ],
+      "width_m": 2362,
+      "icon": "camera"
+    },
+    {
+      "name": "Westside",
+      "target": [
+        -360,
+        -250
+      ],
+      "elevation_m": 395.1612903225806,
+      "eye": [
+        -980,
+        640,
+        -1440
+      ],
+      "width_m": 2320,
+      "icon": "camera"
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        0,
+        0
+      ],
+      "elevation_m": 450,
+      "eye": [
+        0,
+        3010,
+        1
+      ],
+      "width_m": 3763,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        44.369514,
+        -70.712568
+      ],
+      "elevation_m": 607
+    },
+    "base": {
+      "coordinates": [
+        44.379808,
+        -70.706745
+      ],
+      "elevation_m": 289
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/GYX/51,88/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KIZG/observations?limit=240",
+      "label": "NWS Gray and KIZG"
+    }
+  }
+}

@@ -1,0 +1,42 @@
+[
+  {
+    "id": "the-hermitage-club-at-haystack-mountain-1",
+    "targetType": "lodge",
+    "targetId": "1052105114",
+    "title": "Members-only skiing",
+    "body": "Lift-served alpine skiing at Haystack Mountain is private and members-only. Guests must confirm arrangements with The Hermitage Club before visiting. A mapped trail does not grant access.",
+    "category": "access",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T11:11:19Z"
+  },
+  {
+    "id": "the-hermitage-club-at-haystack-mountain-2",
+    "targetType": "lodge",
+    "targetId": "1052105114",
+    "title": "Two different summits",
+    "body": "Barnstormer serves the ski area’s upper slopes. The geographic summit of Haystack Mountain lies farther southwest, beyond the lift terminal.",
+    "category": "tip",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T11:11:19Z"
+  },
+  {
+    "id": "the-hermitage-club-at-haystack-mountain-3",
+    "targetType": "lodge",
+    "targetId": "972985690",
+    "title": "Lunch at the cabin",
+    "body": "The club offers ski-in lunch here for members and authorized guests. Confirm service times with the club.",
+    "category": "access",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T11:11:19Z"
+  },
+  {
+    "id": "the-hermitage-club-at-haystack-mountain-4",
+    "targetType": "lodge",
+    "targetId": "1052105114",
+    "title": "Catamount Trail",
+    "body": "The Catamount Trail is a separate touring route. Follow posted access rules and respect private land along the way.",
+    "category": "backcountry",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T11:11:19Z"
+  }
+]

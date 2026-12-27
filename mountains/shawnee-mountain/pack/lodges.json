@@ -1,0 +1,22 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"lodges": [
+{"id":"lodge-way-280049909","name":"Hope Lodge","point":[-208,-419],"description":"At the base of Shawnee Mountain.","dining":"Cafeteria and a stone fireplace.","services":"East Stroudsburg, PA","url":"https://shawneemt.com/"},
+{"id":"lodge-way-280049911","name":"Summit Lodge","point":[627,149],"description":"Near the top of Tomahawk Express.","dining":"Refreshments on selected weekends and holidays.","services":"East Stroudsburg, PA","url":"https://shawneemt.com/"}
+],
+"places": [
+{"id":"station-246011923","name":"Tomahawk landing","kind":"station","point":[572,138]}
+],
+"buildings": [
+{"name":"Hope Lodge","path":[[-270,-406],[-230,-441],[-216,-426],[-232,-412],[-218,-397],[-193,-420],[-200,-428],[-166,-459],[-154,-446],[-161,-440],[-154,-432],[-223,-371],[-244,-395],[-253,-387],[-270,-406]]},
+{"name":"Summit Lodge","path":[[610,142],[632,132],[643,155],[621,165],[610,142]]},
+{"path":[[-95,-496],[-101,-489],[-88,-477],[-82,-484],[-95,-496]]},
+{"path":[[565,124],[559,129],[571,142],[577,136],[565,124]]},
+{"path":[[-42,-626],[-48,-618],[-41,-612],[-45,-608],[-37,-602],[-34,-605],[-24,-597],[-17,-606],[-42,-626]]},
+{"path":[[-15,-635],[-22,-626],[-12,-619],[-5,-627],[-15,-635]]},
+{"path":[[93,-684],[68,-668],[74,-658],[99,-675],[93,-684]]},
+{"path":[[-87,-550],[-98,-536],[-91,-531],[-80,-545],[-87,-550]]},
+{"path":[[108,38],[97,48],[104,56],[110,50],[108,47],[104,50],[103,48],[111,42],[108,38]]}
+]
+}

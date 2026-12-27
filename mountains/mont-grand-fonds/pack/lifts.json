@@ -1,0 +1,9 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"200662300","name":"T-bar école","path":[[-729,-187],[-384,84]],"archetype":"surface","surface":"t-bar","seats":2,"detachable":false,"rise_m":63,"minutes":3.2,"estimated":true,"terminal":"plain"},
+{"id":"200662302","name":"Quad fixe","path":[[-777,-225],[-727,-224],[-655,-221],[-567,-219],[-478,-216],[-393,-214],[-274,-210],[-189,-207],[-72,-204],[-28,-203],[60,-200],[115,-198],[180,-196],[222,-195],[276,-194],[391,-190],[451,-188],[488,-187]],"archetype":"quad","seats":4,"detachable":false,"rise_m":331,"minutes":9.5,"estimated":true,"terminal":"plain"},
+{"id":"200662304","name":"T-bar supérieur · OSM","path":[[-736,-273],[472,-238]],"archetype":"surface","surface":"t-bar","seats":2,"detachable":false,"rise_m":333,"minutes":9.1,"estimated":true,"terminal":"plain"}
+]
+}

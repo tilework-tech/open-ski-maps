@@ -1,0 +1,243 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "owls-head",
+  "slug": "owls-head",
+  "name": "Owl's Head",
+  "region": "Ice Coast",
+  "state": "Québec",
+  "country": "CA",
+  "website": "https://www.owlshead.com/",
+  "center": [
+    45.07083,
+    -72.2948
+  ],
+  "bounds": [
+    -72.37111840036633,
+    45.016829459994604,
+    -72.21848159963366,
+    45.1248305400054
+  ],
+  "timezone": "America/Toronto",
+  "projection": {
+    "origin": [
+      45.07083,
+      -72.2948
+    ],
+    "metersPerDegree": [
+      111110,
+      78618
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 714,
+    "base_m": 238
+  },
+  "stats": {
+    "lifts": 6,
+    "trails": 36,
+    "vertical_m": 476,
+    "trailLength_km": 19.5,
+    "easy": 11,
+    "intermediate": 11,
+    "advanced": 6,
+    "expert": 8,
+    "glades": 4,
+    "lit": 0,
+    "longestRun_m": 1541
+  },
+  "nightSkiing": {
+    "available": null,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Chalet",
+      "point": [
+        -252,
+        -365
+      ]
+    },
+    {
+      "name": "Summit",
+      "point": [
+        -254,
+        957
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Owl's Head",
+      "target": [
+        70,
+        -110
+      ],
+      "elevation_m": 393.2258064516129,
+      "eye": [
+        2870,
+        1550,
+        -2350
+      ],
+      "icon": "peak",
+      "width_m": 5025,
+      "narrow": {
+        "target": [
+          45,
+          -100
+        ],
+        "elevation_m": 398.38709677419354,
+        "eye": [
+          1510,
+          2020,
+          -3400
+        ]
+      }
+    },
+    {
+      "name": "Memphrémagog",
+      "target": [
+        240,
+        -60
+      ],
+      "elevation_m": 408.06451612903226,
+      "eye": [
+        -1640,
+        1375,
+        -1060
+      ],
+      "icon": "camera",
+      "width_m": 2985
+    },
+    {
+      "name": "Sommet",
+      "target": [
+        -220,
+        525
+      ],
+      "elevation_m": 540.3225806451613,
+      "eye": [
+        -380,
+        950,
+        -1340
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2107
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        0,
+        50
+      ],
+      "elevation_m": 427.4193548387097,
+      "eye": [
+        0,
+        3390,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 4238
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        45.062217,
+        -72.298031
+      ],
+      "elevation_m": 743
+    },
+    "base": {
+      "coordinates": [
+        45.074115,
+        -72.298005
+      ],
+      "elevation_m": 343
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Forest gaps filled from ESA WorldCover 2021 v200",
+      "url": "https://esa-worldcover.org/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Lidar © Gouvernement du Québec, Ministère des Ressources naturelles et des Forêts",
+      "url": "https://www.donneesquebec.ca/recherche/dataset/produits-derives-de-base-du-lidar",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS",
+      "url": "https://registry.opendata.aws/terrain-tiles/"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T10:15:00.000Z",
+    "by": "convert/convert.mjs",
+    "osm": "2026-12-26T21:00:00Z",
+    "elevation": [
+      "https://diffusion.mffp.gouv.qc.ca/Diffusion/DonneeGratuite/Foret/IMAGERIE/Produits_derives_LiDAR/31H/31H01SO/MNT_31H01SO.tif",
+      "https://diffusion.mffp.gouv.qc.ca/Diffusion/DonneeGratuite/Foret/IMAGERIE/Produits_derives_LiDAR/31H/31H01SE/MNT_31H01SE.tif"
+    ],
+    "warnings": [
+      "Status and waits are illustrative. Terrain flags and winter route access are unverified."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

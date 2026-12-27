@@ -1,0 +1,254 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "song",
+  "slug": "song",
+  "name": "Song Mountain Resort",
+  "region": "Ice Coast",
+  "state": "New York",
+  "country": "US",
+  "website": "https://www.skicny.com/song/",
+  "center": [
+    42.770787,
+    -76.161708
+  ],
+  "bounds": [
+    -76.23501909563433,
+    42.71677576566326,
+    -76.08839690436568,
+    42.82479823433674
+  ],
+  "timezone": "America/New_York",
+  "projection": {
+    "origin": [
+      42.770787,
+      -76.161708
+    ],
+    "metersPerDegree": [
+      111088,
+      81843
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 581,
+    "base_m": 402
+  },
+  "stats": {
+    "lifts": 4,
+    "trails": 25,
+    "vertical_m": 179,
+    "trailLength_km": 9.9,
+    "easy": 9,
+    "intermediate": 10,
+    "advanced": 6,
+    "expert": 0,
+    "glades": 0,
+    "lit": 10,
+    "longestRun_m": 1162
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Main",
+      "point": [
+        246,
+        -385
+      ]
+    },
+    {
+      "name": "Heuga’s",
+      "point": [
+        261,
+        -337
+      ]
+    },
+    {
+      "name": "Triple",
+      "point": [
+        -289,
+        373
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Song",
+      "target": [
+        -40,
+        -18
+      ],
+      "elevation_m": 433.8709677419355,
+      "eye": [
+        333,
+        767,
+        -1506
+      ],
+      "width_m": 2153,
+      "narrow": {
+        "target": [
+          -139,
+          -25
+        ],
+        "elevation_m": 485.48387096774195,
+        "eye": [
+          470,
+          789,
+          -1988
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Dipsy Doodle",
+      "target": [
+        -130,
+        95
+      ],
+      "elevation_m": 442.9032258064516,
+      "eye": [
+        334,
+        395,
+        -707
+      ],
+      "width_m": 1095,
+      "icon": "camera"
+    },
+    {
+      "name": "Gunshy",
+      "target": [
+        154,
+        -294
+      ],
+      "elevation_m": 351.2903225806452,
+      "eye": [
+        130,
+        250,
+        -397
+      ],
+      "width_m": 609,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        -45,
+        -20
+      ],
+      "elevation_m": 430.64516129032256,
+      "eye": [
+        0,
+        1700,
+        1
+      ],
+      "width_m": 2125,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        42.767429,
+        -76.165239
+      ],
+      "elevation_m": 581
+    },
+    "base": {
+      "coordinates": [
+        42.774253,
+        -76.158702
+      ],
+      "elevation_m": 406
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/BGM/53,86/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KITH/observations?limit=500",
+      "label": "NWS Binghamton and KITH"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo · NWS Binghamton and KITH",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T10:45:00.000Z",
+    "by": "convert/convert.mjs",
+    "osm": "2026-12-27T10:46:36Z",
+    "elevation": [
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_CayugaOswego_2018/TIFF/USGS_one_meter_x39y475_NY_CayugaOswego_2018.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_CayugaOswego_2018/TIFF/USGS_one_meter_x39y474_NY_CayugaOswego_2018.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_FEMA_R2_B1_2016/TIFF/USGS_one_meter_x40y475_NY_FEMA_R2_B1_2016.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_FEMA_R2_B1_2016/TIFF/USGS_one_meter_x41y475_NY_FEMA_R2_B1_2016.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_FEMA_R2_B1_2016/TIFF/USGS_one_meter_x41y474_NY_FEMA_R2_B1_2016.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_FEMAR2_Central_2018_D19/TIFF/USGS_1M_18_x41y474_NY_FEMAR2_Central_2018_D19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_FEMAR2_Central_2018_D19/TIFF/USGS_1M_18_x40y474_NY_FEMAR2_Central_2018_D19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_FEMAR2_Central_2018_D19/TIFF/USGS_1M_18_x39y474_NY_FEMAR2_Central_2018_D19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_FEMAR2_Central_2018_D19/TIFF/USGS_1M_18_x41y473_NY_FEMAR2_Central_2018_D19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_FEMAR2_Central_2018_D19/TIFF/USGS_1M_18_x41y475_NY_FEMAR2_Central_2018_D19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_FEMAR2_Central_2018_D19/TIFF/USGS_1M_18_x40y473_NY_FEMAR2_Central_2018_D19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_FEMAR2_Central_2018_D19/TIFF/USGS_1M_18_x39y475_NY_FEMAR2_Central_2018_D19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_FEMAR2_Central_2018_D19/TIFF/USGS_1M_18_x40y475_NY_FEMAR2_Central_2018_D19.tif"
+    ],
+    "warnings": [
+      "Status and waits are illustrative. Terrain flags and winter route access are unverified."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

@@ -1,0 +1,15 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"lodges": [
+{"id":"lodge-way-435372861","name":"Chalet principal","point":[368,-355],"description":"At the foot of the two chairlifts. Approximate building location.","dining":"The cafeteria faces Lac Ouareau. Bar le Sous-Bois is upstairs.","services":"Saint-Donat, Québec","url":"https://skilareserve.com/"}
+],
+"places": [
+{"id":"peak-1872863749","name":"La Réserve","kind":"peak","point":[-222,359]}
+],
+"buildings": [
+{"name":"Chalet principal","path":[[340,-369],[352,-381],[361,-374],[365,-377],[381,-360],[378,-358],[391,-345],[375,-327],[369,-332],[369,-339],[362,-347],[340,-369]]},
+{"path":[[322,-438],[343,-459],[355,-447],[334,-427],[322,-438]]},
+{"path":[[307,-453],[329,-473],[336,-467],[314,-447],[307,-453]]}
+]
+}

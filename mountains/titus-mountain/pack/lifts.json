@@ -1,0 +1,14 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"139165765","name":"Chairlift VII","path":[[180,399],[143,362],[96,314],[-13,205],[-93,123],[-173,42],[-255,-40],[-259,-45]],"archetype":"double","seats":2,"detachable":false,"rise_m":56,"minutes":4.6,"estimated":true,"terminal":"plain"},
+{"id":"139165768","name":"Chairlift VI","path":[[355,-852],[329,-823],[293,-781],[258,-741],[219,-697],[147,-614],[96,-557],[72,-529],[-3,-444],[-51,-388],[-77,-358],[-91,-342],[-165,-258],[-219,-197],[-282,-125]],"archetype":"double","seats":2,"detachable":false,"rise_m":156,"minutes":7.1,"estimated":true,"terminal":"plain"},
+{"id":"139165769","name":"Chairlift IV","path":[[363,-912],[319,-906],[285,-902],[243,-897],[198,-891],[145,-884],[90,-878],[33,-870],[-28,-863],[-107,-853],[-170,-845],[-229,-838],[-306,-828],[-388,-818],[-472,-807],[-557,-797]],"archetype":"triple","seats":3,"detachable":false,"rise_m":141,"minutes":6.8,"estimated":true,"terminal":"plain"},
+{"id":"139165775","name":"Chairlift VIII","path":[[334,437],[333,479],[332,523],[331,567],[330,625],[328,681],[327,727],[326,794],[325,836],[324,849],[323,926],[321,1000],[319,1075],[318,1115],[317,1162],[316,1207],[314,1262],[313,1306],[312,1366],[311,1420],[310,1465],[309,1490],[308,1515]],"archetype":"triple","seats":3,"detachable":false,"rise_m":197,"minutes":8,"estimated":true,"terminal":"plain"},
+{"id":"256610915","name":"Chairlift I","path":[[-105,-1379],[-130,-1349],[-170,-1301],[-222,-1237],[-258,-1194],[-330,-1106],[-383,-1043],[-430,-986],[-484,-920],[-533,-862],[-543,-849]],"archetype":"double","seats":2,"detachable":false,"rise_m":134,"minutes":5.1,"estimated":true,"terminal":"plain"},
+{"id":"256610919","name":"Chairlift III","path":[[264,-965],[219,-958],[182,-953],[116,-942],[72,-936]],"archetype":"double","seats":2,"detachable":false,"rise_m":26,"minutes":1.4,"estimated":true,"terminal":"plain"},
+{"id":"256610922","name":"Chairlift V","path":[[278,-862],[242,-857],[202,-851],[170,-846],[105,-836],[29,-825],[-33,-816],[-62,-812],[-152,-798],[-173,-795]],"archetype":"double","seats":2,"detachable":false,"rise_m":95,"minutes":3.4,"estimated":true,"terminal":"plain"},
+{"id":"1333328208","name":"Teddy's Magic Carpet","path":[[266,-932],[195,-908]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":9,"minutes":1.8,"estimated":true,"terminal":"plain"}
+]
+}

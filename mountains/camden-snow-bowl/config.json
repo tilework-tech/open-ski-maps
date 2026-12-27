@@ -1,0 +1,299 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "camden-snow-bowl",
+  "name": "Camden Snow Bowl",
+  "slug": "camden-snow-bowl",
+  "region": "Ice Coast",
+  "state": "Maine",
+  "country": "US",
+  "website": "https://camdensnowbowl.com/",
+  "center": [
+    44.21363,
+    -69.14032
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -69.14867,
+    44.21081,
+    -69.13348,
+    44.21774
+  ],
+  "elevation": {
+    "summit_m": 327,
+    "base_m": 72
+  },
+  "lifts": {
+    "242110553": {
+      "name": "Double Chair",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "242110554": {
+      "name": "Triple Chair",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "671313247": {
+      "name": "Tubing area carpet",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "1366697382": {
+      "name": "Slipway carpet",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "routes": {
+    "421688674": {
+      "name": "Georges Highland Path - Ragged Mountain",
+      "kind": "hike"
+    },
+    "475992025": {
+      "name": "Thorndike Brook Trail (Georges Highland Path)",
+      "kind": "hike"
+    },
+    "475993006": {
+      "name": "Ragged Mountain & Spruce Mountain Trail (Georges Highland Path)",
+      "kind": "hike"
+    },
+    "549167221": {
+      "name": "Georges Highland Path",
+      "kind": "hike"
+    },
+    "672331542": {
+      "name": "Hosmer Brook Trail",
+      "kind": "tour"
+    },
+    "672331543": {
+      "name": "Kuller Trail",
+      "kind": "tour"
+    }
+  },
+  "backcountry": {
+    "11445990": {
+      "accessLabel": "Private access · Permission required"
+    },
+    "11446247": {
+      "accessLabel": "Private access · Permission required"
+    }
+  },
+  "lodges": {
+    "Base Lodge": {
+      "name": "Base Lodge",
+      "url": "https://camdensnowbowl.com/",
+      "description": "The A-frame between the Triple and Double near Hosmer Pond.",
+      "dining": "Check current offerings at the lodge.",
+      "services": "Main base"
+    }
+  },
+  "roads": [
+    "Farwell Drive",
+    "Hope Road",
+    "Mountain Street",
+    "Main Street",
+    "West Street",
+    "Hosmer Pond Road",
+    "Commercial Street",
+    "Rockland Street",
+    "Barnestown Road",
+    "Elm Street",
+    "Camden Road",
+    "Heald Highway"
+  ],
+  "areas": [
+    {
+      "name": "Ragged Mountain",
+      "coordinates": [
+        44.212577,
+        -69.150597
+      ]
+    },
+    {
+      "name": "Base Lodge",
+      "coordinates": [
+        44.216672,
+        -69.134492
+      ]
+    },
+    {
+      "name": "The Graves Glade",
+      "coordinates": [
+        44.214926,
+        -69.135808
+      ]
+    },
+    {
+      "name": "Mizzensail Glade",
+      "coordinates": [
+        44.21399,
+        -69.139129
+      ]
+    },
+    {
+      "name": "Mainsail Glade",
+      "coordinates": [
+        44.212514,
+        -69.141147
+      ]
+    },
+    {
+      "name": "Topsail Glade",
+      "coordinates": [
+        44.212433,
+        -69.142814
+      ]
+    },
+    {
+      "name": "Scrimshaw Glade",
+      "coordinates": [
+        44.214305,
+        -69.140608
+      ]
+    },
+    {
+      "name": "Holy Stone Glade",
+      "coordinates": [
+        44.213009,
+        -69.143002
+      ]
+    },
+    {
+      "name": "Crows Nest Glade",
+      "coordinates": [
+        44.212847,
+        -69.147213
+      ]
+    },
+    {
+      "name": "Shipwreck Glade",
+      "coordinates": [
+        44.212757,
+        -69.146173
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Ragged Mountain",
+      "target": [
+        -36,
+        -94
+      ],
+      "elevation_m": 190,
+      "eye": [
+        1556,
+        950,
+        684
+      ],
+      "narrow": {
+        "target": [
+          -10,
+          -178
+        ],
+        "elevation_m": 190,
+        "eye": [
+          1879,
+          1149,
+          426
+        ]
+      },
+      "readout": [
+        -820,
+        117
+      ],
+      "width_m": 2434,
+      "icon": "peak"
+    },
+    {
+      "name": "Triple Chair",
+      "target": [
+        -50,
+        -40
+      ],
+      "elevation_m": 190,
+      "eye": [
+        1570,
+        800,
+        -500
+      ],
+      "readout": [
+        -50,
+        -40
+      ],
+      "width_m": 2290,
+      "icon": "camera"
+    },
+    {
+      "name": "Lookout",
+      "layers": [
+        "steepness"
+      ],
+      "target": [
+        -310,
+        0
+      ],
+      "elevation_m": 256.4516129032258,
+      "eye": [
+        840,
+        830,
+        -670
+      ],
+      "readout": [
+        -310,
+        0
+      ],
+      "width_m": 1697,
+      "icon": "camera"
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        -100,
+        0
+      ],
+      "elevation_m": 191.93548387096774,
+      "eye": [
+        0,
+        2480,
+        1
+      ],
+      "readout": [
+        -100,
+        0
+      ],
+      "width_m": 3100,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        44.212577,
+        -69.150597
+      ],
+      "elevation_m": 392
+    },
+    "base": {
+      "coordinates": [
+        44.216672,
+        -69.134492
+      ],
+      "elevation_m": 72
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/GYX/104,90/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KIWI/observations?limit=500",
+      "label": "NWS Gray and KIWI"
+    }
+  }
+}

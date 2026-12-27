@@ -1,0 +1,32 @@
+[
+  {
+    "id": "blue-knob-1",
+    "targetType": "lodge",
+    "targetId": "391660701",
+    "title": "Start at the top",
+    "body": "Parking and Summit Lodge are at the top. Check which lifts return to the summit before starting down. The map uses directional labels for unnamed chairs.",
+    "category": "access",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T11:35:29Z"
+  },
+  {
+    "id": "blue-knob-2",
+    "targetType": "lodge",
+    "targetId": "391660701",
+    "title": "Natural snow",
+    "body": "The resort reports Skyline, Forever, Laurel and Triple Glades separately as natural-cover terrain. Check the current report and posted ratings.",
+    "category": "tip",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T11:35:29Z"
+  },
+  {
+    "id": "blue-knob-3",
+    "targetType": "lodge",
+    "targetId": "391660701",
+    "title": "Beyond the runs",
+    "body": "Lost Turkey Trail is a hiking route. Confirm winter access with the park before using forest paths or tracks.",
+    "category": "backcountry",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T11:35:29Z"
+  }
+]

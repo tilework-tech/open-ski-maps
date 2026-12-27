@@ -2,7 +2,7 @@
 
 Open-source 3D maps of ski trails, glades, lifts and backcountry terrain, built by the people who ski them.
 
-[openskimaps.com](https://openskimaps.com) · 41 mountains in 3D across Vermont, New Hampshire, Maine, New York, Massachusetts and Québec
+[openskimaps.com](https://openskimaps.com) · 101 mountains in 3D from North Carolina to Québec
 
 ![Sunset behind the Killington range](web/public/og.jpg)
 
@@ -25,13 +25,13 @@ npm ci --ignore-scripts
 uv venv .venv && uv pip install --python .venv/bin/python -r pipeline/raster/requirements.txt
 ```
 
-Then give the resort's rough center:
+Then give the resort's rough center. Outside the United States, add the country, for example `--state Québec --country CA`:
 
 ```sh
-npm run mountain -- bromont --init --name "Bromont" --state Québec --country CA --center 45.2965,-72.6399
+npm run mountain -- cochrans --init --name "Cochran's" --state Vermont --center 44.3922,-72.9819
 ```
 
-This downloads terrain, forest, map and weather data, writes and validates `mountains/bromont/pack/`, and puts the mountain on the explorer. It ends with a list of what a person should review. Correct `mountains/bromont/config.json` and run `npm run mountain -- bromont` again until the list is clean.
+This downloads terrain, forest, map and weather data, writes and validates `mountains/cochrans/pack/`, and puts the mountain on the explorer. It ends with a list of what a person should review. Correct `mountains/cochrans/config.json` and run `npm run mountain -- cochrans` again until the list is clean.
 
 To add a pack that was built elsewhere, run `npm run import:pack -- <pack folder>`. Its mountain must be in [mountains/index.json](mountains/index.json).
 
@@ -67,7 +67,7 @@ npm run dev
 | [mountains](mountains) | Per mountain: `config.json` and `notes.json` from people, `pack/` from the builder |
 | [assets/lifts](assets/lifts) | Lift models as GLB files, and the code that generates them |
 | [infra](infra) | AWS hosting for the website |
-| [tools](tools) | Vite plugin for packs, importer, data checks and the skyline generator |
+| [tools](tools) | Vite plugin for packs, importer, data checks, and the generators of the regional map and the skyline |
 
 ## Analytics
 

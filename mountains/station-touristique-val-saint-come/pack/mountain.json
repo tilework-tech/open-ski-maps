@@ -1,0 +1,251 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "station-touristique-val-saint-come",
+  "slug": "station-touristique-val-saint-come",
+  "name": "Station touristique Val Saint-Côme",
+  "region": "Ice Coast",
+  "state": "Québec",
+  "country": "CA",
+  "website": "https://www.valsaintcome.com/",
+  "center": [
+    46.27571,
+    -73.87548
+  ],
+  "bounds": [
+    -73.95345980323096,
+    46.2217094599946,
+    -73.79750019676904,
+    46.329710540005394
+  ],
+  "timezone": "America/Toronto",
+  "projection": {
+    "origin": [
+      46.27571,
+      -73.87548
+    ],
+    "metersPerDegree": [
+      111110,
+      76943
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 579,
+    "base_m": 312
+  },
+  "stats": {
+    "lifts": 3,
+    "trails": 46,
+    "vertical_m": 267,
+    "trailLength_km": 19.9,
+    "easy": 5,
+    "intermediate": 11,
+    "advanced": 7,
+    "expert": 3,
+    "glades": 0,
+    "lit": 0,
+    "longestRun_m": 2094,
+    "areas": 2
+  },
+  "nightSkiing": {
+    "available": null,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Chalet",
+      "point": [
+        297,
+        456
+      ]
+    },
+    {
+      "name": "Auberge",
+      "point": [
+        -551,
+        292
+      ]
+    },
+    {
+      "name": "Millepieds",
+      "point": [
+        -251,
+        -410
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        30,
+        0
+      ],
+      "elevation_m": 427.4193548387097,
+      "eye": [
+        -260,
+        1080,
+        2430
+      ],
+      "icon": "peak",
+      "width_m": 3340,
+      "narrow": {
+        "target": [
+          10,
+          10
+        ],
+        "elevation_m": 446.7741935483871,
+        "eye": [
+          130,
+          1600,
+          3150
+        ]
+      }
+    },
+    {
+      "name": "Millepieds",
+      "target": [
+        -280,
+        -55
+      ],
+      "elevation_m": 440.32258064516134,
+      "eye": [
+        -670,
+        690,
+        1060
+      ],
+      "icon": "camera",
+      "width_m": 1789
+    },
+    {
+      "name": "Moguls",
+      "target": [
+        290,
+        30
+      ],
+      "elevation_m": 439.0322580645161,
+      "eye": [
+        530,
+        700,
+        970
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 1635
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        0,
+        0
+      ],
+      "elevation_m": 437.0967741935484,
+      "eye": [
+        0,
+        2510,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 3138
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        46.2794,
+        -73.878742
+      ],
+      "elevation_m": 576
+    },
+    "base": {
+      "coordinates": [
+        46.271606,
+        -73.87162
+      ],
+      "elevation_m": 312
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Lidar from NRCan HRDEM. Contains information licensed under the Open Government Licence – Canada",
+      "url": "https://open.canada.ca/data/dataset/957782bf-847c-4644-a757-e383c0057995",
+      "license": "OGL-Canada-2.0"
+    },
+    {
+      "text": "Lidar © Gouvernement du Québec, Ministère des Ressources naturelles et des Forêts",
+      "url": "https://www.donneesquebec.ca/recherche/dataset/produits-derives-de-base-du-lidar",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS",
+      "url": "https://registry.opendata.aws/terrain-tiles/"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T11:00:00.000Z",
+    "by": "convert/convert.mjs",
+    "osm": "2026-12-27T11:00:00Z",
+    "elevation": [
+      "https://canelevation-dem.s3.ca-central-1.amazonaws.com/hrdem-lidar/QC-DIF_Grand_Montreal_2018-1m-dtm.tif",
+      "https://diffusion.mffp.gouv.qc.ca/Diffusion/DonneeGratuite/Foret/IMAGERIE/Produits_derives_LiDAR/31I/31I05SO/MNT_31I05SO.tif"
+    ],
+    "warnings": [
+      "Status and waits are illustrative. Terrain flags and winter route access are unverified."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

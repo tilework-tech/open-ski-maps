@@ -1,0 +1,10 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"245329758","name":"Double Chair","path":[[122,-422],[115,-408],[110,-396],[86,-345],[60,-288],[33,-232],[-15,-127],[-29,-97],[-61,-30],[-77,7],[-91,37],[-123,105],[-148,159],[-203,277],[-221,315],[-246,369],[-253,383],[-257,390]],"archetype":"double","seats":2,"detachable":false,"rise_m":179,"minutes":6.6,"estimated":true,"terminal":"plain"},
+{"id":"245329761","name":"Triple Chair","path":[[71,-414],[65,-400],[49,-365],[32,-329],[6,-271],[-28,-197],[-73,-99],[-105,-28],[-121,7],[-136,41],[-165,104],[-192,163],[-214,210],[-238,264],[-264,319],[-280,356],[-289,373]],"archetype":"triple","seats":3,"detachable":false,"rise_m":176,"minutes":6.4,"estimated":true,"terminal":"plain"},
+{"id":"256606272","name":"Diamond Cutter","path":[[299,-265],[296,-219],[293,-179],[290,-129],[286,-68],[282,-7],[279,36],[277,77],[271,163],[265,251],[262,301],[261,315]],"archetype":"triple","seats":3,"detachable":false,"rise_m":141,"minutes":4.4,"estimated":true,"terminal":"plain"},
+{"id":"256606273","name":"Gunshy Double","path":[[162,-380],[157,-342],[153,-319],[148,-285],[143,-250],[132,-184]],"archetype":"double","seats":2,"detachable":false,"rise_m":29,"minutes":1.5,"estimated":true,"terminal":"plain"}
+]
+}

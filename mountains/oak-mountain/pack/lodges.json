@@ -1,0 +1,18 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"lodges": [
+{"id":"lodge-way-232204353","name":"Oak Mountain Lodge","point":[91,412],"description":"At the base of the quad in Speculator.","dining":"Acorn Pub & Eatery and winter café.","services":"Oak Mountain Drive, Speculator, NY","url":"https://oakmountainski.com/"}
+],
+"places": [
+{"id":"station-232204354","name":"Quad summit","kind":"station","point":[99,-607]}
+],
+"buildings": [
+{"name":"Oak Mountain Lodge","path":[[69,406],[81,403],[81,400],[93,397],[94,400],[106,397],[112,419],[100,422],[101,426],[89,429],[87,423],[75,427],[69,406]]},
+{"name":"Rental Shop","path":[[114,374],[122,373],[115,337],[107,338],[114,374]]},
+{"path":[[98,-737],[102,-739],[105,-733],[101,-731],[98,-737]]},
+{"path":[[106,-626],[113,-627],[114,-616],[108,-615],[106,-626]]},
+{"path":[[96,-724],[100,-726],[102,-721],[98,-719],[96,-724]]},
+{"path":[[91,-741],[93,-737],[99,-740],[97,-743],[91,-741]]}
+]
+}

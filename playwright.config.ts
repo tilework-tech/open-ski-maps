@@ -12,7 +12,7 @@ export default defineConfig({
     launchOptions: { executablePath: process.env.CHROME, args: ['--enable-unsafe-swiftshader'] },
   },
   projects: [
-    { name: 'desktop', use: { viewport: { width: 1440, height: 920 } } },
+    { name: 'desktop', use: { viewport: { width: 1440, height: 900 } } },
     { name: 'mobile', use: { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true } },
   ],
 })

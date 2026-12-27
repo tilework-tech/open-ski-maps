@@ -1,0 +1,253 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "montage-mountain",
+  "slug": "montage-mountain",
+  "name": "Montage Mountain Ski Area",
+  "region": "Ice Coast",
+  "state": "Pennsylvania",
+  "country": "US",
+  "website": "https://www.montagemountainresorts.com/",
+  "center": [
+    41.35269,
+    -75.65887
+  ],
+  "bounds": [
+    -75.73056743681663,
+    41.298665635011396,
+    -75.58717256318336,
+    41.40671436498861
+  ],
+  "timezone": "America/New_York",
+  "projection": {
+    "origin": [
+      41.35269,
+      -75.65887
+    ],
+    "metersPerDegree": [
+      111061,
+      83685
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 592,
+    "base_m": 286
+  },
+  "stats": {
+    "lifts": 6,
+    "trails": 29,
+    "vertical_m": 306,
+    "trailLength_km": 12.7,
+    "easy": 12,
+    "intermediate": 10,
+    "advanced": 4,
+    "expert": 3,
+    "glades": 2,
+    "lit": 24,
+    "longestRun_m": 921
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Main lodge",
+      "point": [
+        -274,
+        215
+      ]
+    },
+    {
+      "name": "Summit",
+      "point": [
+        589,
+        262
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Montage",
+      "target": [
+        -120,
+        -75
+      ],
+      "elevation_m": 397.0967741935484,
+      "eye": [
+        -1710,
+        1300,
+        -2230
+      ],
+      "width_m": 3870,
+      "narrow": {
+        "target": [
+          -30,
+          0
+        ],
+        "elevation_m": 456.45161290322585,
+        "eye": [
+          -2660,
+          1920,
+          -3050
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Northface",
+      "target": [
+        -420,
+        -300
+      ],
+      "elevation_m": 353.8709677419355,
+      "eye": [
+        -230,
+        550,
+        -885
+      ],
+      "width_m": 1334,
+      "icon": "camera"
+    },
+    {
+      "name": "Long Haul",
+      "target": [
+        106,
+        -96
+      ],
+      "elevation_m": 469.35483870967744,
+      "eye": [
+        -990,
+        815,
+        -1160
+      ],
+      "width_m": 2161,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        0,
+        0
+      ],
+      "elevation_m": 495.1612903225806,
+      "eye": [
+        0,
+        2770,
+        1
+      ],
+      "width_m": 3463,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        41.350331,
+        -75.651832
+      ],
+      "elevation_m": 589
+    },
+    "base": {
+      "coordinates": [
+        41.358056,
+        -75.665777
+      ],
+      "elevation_m": 287
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/BGM/80,24/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KAVP/observations?limit=240",
+      "label": "NWS Binghamton and KAVP"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Forest gaps filled from ESA WorldCover 2021 v200",
+      "url": "https://esa-worldcover.org/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo · NWS Binghamton and KAVP",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T10:45:00.000Z",
+    "by": "convert/convert.mjs",
+    "osm": "2026-12-27T10:44:33Z",
+    "elevation": [
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/PA_LuzerneCounty_2018/TIFF/USGS_one_meter_x43y459_PA_LuzerneCounty_2018.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/PA_LuzerneCounty_2018/TIFF/USGS_one_meter_x43y458_PA_LuzerneCounty_2018.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/PA_LuzerneCounty_2018/TIFF/USGS_one_meter_x44y458_PA_LuzerneCounty_2018.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/PA_LuzerneCounty_2018/TIFF/USGS_one_meter_x44y459_PA_LuzerneCounty_2018.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/PA_3_County_South_Central_2018_D18/TIFF/USGS_1M_18_x43y459_PA_3_County_South_Central_2018_D18.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/PA_Northcentral_2019_B19/TIFF/USGS_1M_18_x44y459_PA_Northcentral_2019_B19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/PA_Northcentral_2019_B19/TIFF/USGS_1M_18_x43y458_PA_Northcentral_2019_B19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/PA_Northcentral_2019_B19/TIFF/USGS_1M_18_x45y459_PA_Northcentral_2019_B19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/PA_Northcentral_2019_B19/TIFF/USGS_1M_18_x43y459_PA_Northcentral_2019_B19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/PA_Northcentral_2019_B19/TIFF/USGS_1M_18_x44y458_PA_Northcentral_2019_B19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/PA_Northcentral_2019_B19/TIFF/USGS_1M_18_x45y458_PA_Northcentral_2019_B19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/PA_17County_D24/TIFF/USGS_1M_18_x43y458_PA_17County_D24.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/PA_17County_D24/TIFF/USGS_1M_18_x43y459_PA_17County_D24.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/PA_17County_D24/TIFF/USGS_1M_18_x44y458_PA_17County_D24.tif"
+    ],
+    "warnings": [
+      "Status and waits are illustrative. Terrain flags and winter route access are unverified."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

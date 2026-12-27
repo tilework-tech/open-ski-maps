@@ -1,0 +1,215 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "owls-head",
+  "name": "Owl's Head",
+  "slug": "owls-head",
+  "region": "Ice Coast",
+  "state": "Québec",
+  "country": "CA",
+  "website": "https://www.owlshead.com/",
+  "center": [
+    45.07083,
+    -72.2948
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -72.30253,
+    45.06155,
+    -72.28833,
+    45.08179
+  ],
+  "elevation": {
+    "summit_m": 714,
+    "base_m": 238
+  },
+  "lifts": {
+    "258804438": {
+      "name": "Bleu",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain",
+      "aliases": [
+        "Blue Chair"
+      ]
+    },
+    "258804439": {
+      "name": "Sommet",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": true,
+      "terminal": "dome",
+      "aliases": [
+        "Main Quad"
+      ]
+    },
+    "258804440": {
+      "name": "Familiale",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain",
+      "aliases": [
+        "Little Quad"
+      ]
+    },
+    "258804441": {
+      "name": "Tapis magique",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "258804443": {
+      "name": "Du Lac",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain",
+      "aliases": [
+        "Lake Chair"
+      ]
+    },
+    "258804445": {
+      "name": "Panorama",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": true,
+      "terminal": "dome",
+      "aliases": [
+        "Black Chair"
+      ]
+    }
+  },
+  "routes": {
+    "995670651": {
+      "name": "Petit Hibou",
+      "kind": "tour"
+    }
+  },
+  "lodges": {
+    "104829604": {
+      "name": "Chalet",
+      "description": "At the base of the Sommet and Familiale lifts. Approximate location from the mapped footprint.",
+      "dining": "Check current hours and services locally.",
+      "services": "40 chemin du Mont Owl’s Head, Mansonville",
+      "url": "https://www.owlshead.com/"
+    }
+  },
+  "roads": [
+    "Chemin Owl's Head",
+    "Chemin du Mont-Owl's Head",
+    "Chemin du Lac"
+  ],
+  "areas": [
+    {
+      "name": "Chalet",
+      "coordinates": [
+        45.074115,
+        -72.298005
+      ]
+    },
+    {
+      "name": "Summit",
+      "coordinates": [
+        45.062217,
+        -72.298031
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Owl's Head",
+      "target": [
+        70,
+        -110
+      ],
+      "elevation_m": 393.2258064516129,
+      "eye": [
+        2870,
+        1550,
+        -2350
+      ],
+      "icon": "peak",
+      "width_m": 5025,
+      "narrow": {
+        "target": [
+          45,
+          -100
+        ],
+        "elevation_m": 398.38709677419354,
+        "eye": [
+          1510,
+          2020,
+          -3400
+        ]
+      }
+    },
+    {
+      "name": "Memphrémagog",
+      "target": [
+        240,
+        -60
+      ],
+      "elevation_m": 408.06451612903226,
+      "eye": [
+        -1640,
+        1375,
+        -1060
+      ],
+      "icon": "camera",
+      "width_m": 2985
+    },
+    {
+      "name": "Sommet",
+      "target": [
+        -220,
+        525
+      ],
+      "elevation_m": 540.3225806451613,
+      "eye": [
+        -380,
+        950,
+        -1340
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2107
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        0,
+        50
+      ],
+      "elevation_m": 427.4193548387097,
+      "eye": [
+        0,
+        3390,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 4238
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        45.062217,
+        -72.298031
+      ],
+      "elevation_m": 743
+    },
+    "base": {
+      "coordinates": [
+        45.074115,
+        -72.298005
+      ],
+      "elevation_m": 343
+    },
+    "nws": null
+  }
+}

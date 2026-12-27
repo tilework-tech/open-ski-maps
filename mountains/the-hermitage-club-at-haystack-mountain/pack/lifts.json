@@ -1,0 +1,11 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"154925074","name":"Barnstormer","path":[[503,154],[481,153],[473,152],[417,148],[363,144],[244,136],[154,129],[61,122],[-62,114],[-172,106],[-283,98],[-353,93],[-440,86],[-487,83],[-582,76],[-653,71],[-737,65],[-829,58],[-889,54],[-899,53],[-997,46],[-1021,44],[-1103,38],[-1110,38],[-1133,37]],"archetype":"bubble-6","seats":6,"detachable":true,"rise_m":360,"minutes":5.5,"estimated":false,"terminal":"plain","color":"#617380"},
+{"id":"154925104","name":"The Witches","path":[[-208,486],[-221,486],[-269,486],[-354,485],[-450,485],[-537,485],[-646,484],[-721,484],[-778,484],[-804,485]],"archetype":"triple","seats":3,"detachable":false,"rise_m":196,"minutes":4,"estimated":false,"terminal":"plain"},
+{"id":"255726821","name":"The Tage","path":[[764,-532],[713,-510],[642,-479],[541,-434],[432,-387],[327,-342],[219,-294],[99,-241],[-13,-193]],"archetype":"quad","seats":4,"detachable":false,"rise_m":133,"minutes":7.1,"estimated":false,"terminal":"plain"},
+{"id":"569785801","name":"Stag's Leap","path":[[1289,213],[1282,212],[1239,211],[1166,208],[1087,204],[1041,202],[995,200],[989,200],[951,198],[890,195],[826,192],[744,189],[654,184],[576,180],[490,176],[411,173]],"archetype":"quad","seats":4,"detachable":false,"rise_m":90,"minutes":6.6,"estimated":false,"terminal":"plain"},
+{"id":"1052122556","name":"Magic Carpet Lift","path":[[685,127],[616,126]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":7,"minutes":1.6,"estimated":true,"terminal":"plain"}
+]
+}

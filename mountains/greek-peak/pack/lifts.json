@@ -1,0 +1,15 @@
+{
+"license": "ODbL-1.0",
+"source": "https://overpass-api.de/api/interpreter",
+"features": [
+{"id":"256584743","name":"Lift 1","path":[[-242,-768],[-278,-726],[-314,-685],[-359,-633],[-366,-624],[-417,-565],[-438,-541],[-492,-478],[-547,-414],[-604,-348],[-653,-290],[-712,-223],[-747,-182],[-795,-126],[-828,-88],[-834,-81],[-857,-54]],"archetype":"double","seats":2,"detachable":false,"rise_m":225,"minutes":7,"estimated":true,"terminal":"plain"},
+{"id":"256584744","name":"Lift 1A - Visions Express","path":[[-199,-741],[-233,-702],[-276,-652],[-313,-608],[-361,-553],[-405,-502],[-455,-443],[-504,-386],[-552,-330],[-615,-257],[-678,-183],[-735,-117],[-783,-61],[-812,-28],[-841,6]],"archetype":"quad","seats":4,"detachable":false,"rise_m":224,"minutes":7.3,"estimated":true,"terminal":"plain"},
+{"id":"256584745","name":"Magic Carpet","path":[[-164,-714],[-173,-692]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":3,"minutes":0.6,"estimated":true,"terminal":"plain"},
+{"id":"256584746","name":"Boardwalk","path":[[-116,-724],[-142,-656]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":7,"minutes":1.7,"estimated":true,"terminal":"plain"},
+{"id":"256584747","name":"Lift 3","path":[[-15,-709],[-20,-653],[-26,-586],[-33,-512],[-40,-443],[-47,-373],[-50,-334]],"archetype":"triple","seats":3,"detachable":false,"rise_m":47,"minutes":2.8,"estimated":true,"terminal":"plain"},
+{"id":"256584748","name":"Lift 4","path":[[-14,-231],[-12,-218],[-1,-169],[12,-108],[24,-54],[43,37],[56,97],[74,179],[88,246],[93,270],[99,297],[117,380],[124,415],[135,465],[146,518],[155,558]],"archetype":"double","seats":2,"detachable":false,"rise_m":183,"minutes":6,"estimated":true,"terminal":"plain"},
+{"id":"256584749","name":"Lift 2","path":[[-144,-576],[-163,-525],[-196,-440],[-225,-365],[-251,-299],[-274,-237],[-309,-147],[-344,-56],[-375,25],[-401,92],[-439,191],[-464,256],[-490,324],[-537,446],[-555,490],[-558,500]],"archetype":"double","seats":2,"detachable":false,"rise_m":213,"minutes":8.5,"estimated":true,"terminal":"plain"},
+{"id":"256584750","name":"Lift 5","path":[[1586,283],[1560,282],[1508,281],[1479,280],[1426,278],[1379,276],[1335,275],[1254,272],[1205,270],[1153,269],[1102,267],[1047,265],[993,263],[937,261],[883,260],[823,258],[759,256],[699,254],[652,252],[599,250]],"archetype":"triple","seats":3,"detachable":false,"rise_m":197,"minutes":7.3,"estimated":true,"terminal":"plain"},
+{"id":"1018296169","name":"Tubing area carpet","path":[[-852,-861],[-833,-729]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":26,"minutes":3.2,"estimated":true,"terminal":"plain"}
+]
+}

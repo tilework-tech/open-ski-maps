@@ -1,0 +1,14 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"105241452","name":"3-Gondole Hybride","archetype":"chondola","seats":6,"path":[[523,-464],[451,-435],[394,-412],[364,-400],[310,-378],[227,-345],[153,-315],[45,-272],[-60,-229],[-140,-197],[-247,-154],[-293,-136],[-440,-75],[-520,-42],[-648,11],[-798,75],[-839,92],[-851,97],[-886,112]],"rise_m":471,"minutes":5.4,"estimated":true,"detachable":true},
+{"id":"242170252","name":"1-Quad Giroux Est","archetype":"quad","seats":4,"path":[[1442,309],[1378,325],[1338,334],[1262,352],[1216,363],[1174,373],[1089,393],[1033,406],[1011,411],[913,434],[800,461],[708,483],[674,490],[581,512],[547,521],[472,538]],"rise_m":305,"minutes":7.6,"estimated":true,"detachable":false},
+{"id":"242170263","name":"5-Quad Alfred D.","archetype":"quad","seats":4,"path":[[505,-527],[459,-544],[411,-562],[363,-580],[260,-618],[152,-657],[124,-668],[72,-687],[16,-708],[-1,-714],[-80,-742],[-147,-767],[-239,-801],[-328,-834],[-420,-867],[-522,-905],[-594,-931],[-655,-954],[-679,-962],[-716,-976],[-728,-980],[-758,-992]],"rise_m":264,"minutes":10,"estimated":true,"detachable":false},
+{"id":"256851149","name":"2-Quad Giroux Nord","archetype":"quad","seats":4,"path":[[523,-348],[519,-307],[514,-256],[508,-188],[501,-124],[492,-35],[484,50],[476,126],[471,176],[464,252],[456,334],[450,391],[444,447],[444,456],[440,497]],"rise_m":259,"minutes":6.5,"estimated":true,"detachable":false},
+{"id":"258798276","name":"4-Triple Rapido","archetype":"triple","seats":3,"path":[[150,-368],[124,-356],[88,-341],[23,-313],[-139,-242],[-209,-211],[-301,-172],[-380,-137],[-455,-104],[-507,-82],[-549,-63],[-730,15],[-823,56],[-873,78],[-906,92]],"rise_m":413,"minutes":9,"estimated":true,"detachable":false},
+{"id":"258799726","name":"Carpet · Giroux","archetype":"carpet","seats":1,"path":[[593,-329],[577,-220]],"rise_m":13,"minutes":2.6,"estimated":true,"detachable":false},
+{"id":"905793134","name":"Carpet · base","archetype":"carpet","seats":1,"path":[[456,-373],[383,-340]],"rise_m":11,"minutes":1.9,"estimated":true,"detachable":false},
+{"id":"905793135","name":"Carpet · upper","archetype":"carpet","seats":1,"path":[[380,-334],[241,-208]],"rise_m":32,"minutes":4.5,"estimated":true,"detachable":false}
+]
+}

@@ -1,0 +1,487 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "timberline-mountain",
+  "name": "Timberline Mountain",
+  "slug": "timberline-mountain",
+  "region": "Ice Coast",
+  "state": "West Virginia",
+  "country": "US",
+  "website": "https://timberlinemountain.com/",
+  "center": [
+    39.03652,
+    -79.39684
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -79.4045,
+    39.03153,
+    -79.38493,
+    39.04312
+  ],
+  "elevation": {
+    "summit_m": 1298,
+    "base_m": 1002
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "lifts": {
+    "867797056": {
+      "name": "6-Person Chair",
+      "archetype": "six",
+      "seats": 6,
+      "detachable": true,
+      "terminal": "plain"
+    },
+    "867797057": {
+      "name": "Quad Chair",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "1012582140": {
+      "name": "Learning area surface lift",
+      "archetype": "surface",
+      "surface": "rope",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "1086972850": {
+      "name": "Learning area carpet",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "routes": {
+    "323914702": {
+      "name": "Bald Knob",
+      "kind": "tour"
+    },
+    "323914704": {
+      "name": "Bartons Bend",
+      "kind": "tour"
+    },
+    "323914705": {
+      "name": "Bartons Loop",
+      "kind": "tour"
+    },
+    "323914706": {
+      "name": "Bartons Loop",
+      "kind": "tour"
+    },
+    "323914707": {
+      "name": "Bartons Loop",
+      "kind": "tour"
+    },
+    "323914708": {
+      "name": "Beech Lick",
+      "kind": "tour"
+    },
+    "323914709": {
+      "name": "Blackbirds Wing",
+      "kind": "tour"
+    },
+    "323914710": {
+      "name": "Boundary",
+      "kind": "tour"
+    },
+    "323914712": {
+      "name": "Crosscut",
+      "kind": "tour"
+    },
+    "323914713": {
+      "name": "Double Trouble",
+      "kind": "tour"
+    },
+    "323914714": {
+      "name": "Falls Overlook",
+      "kind": "tour"
+    },
+    "323914715": {
+      "name": "Fern Gully Spur",
+      "kind": "tour"
+    },
+    "323914716": {
+      "name": "Fern Gully",
+      "kind": "tour"
+    },
+    "323914717": {
+      "name": "Fern Gully",
+      "kind": "tour"
+    },
+    "323914718": {
+      "name": "Freeland Run",
+      "kind": "tour"
+    },
+    "323914719": {
+      "name": "Gandalfs Glade",
+      "kind": "tour"
+    },
+    "323914720": {
+      "name": "Hawthorne",
+      "kind": "tour"
+    },
+    "323914721": {
+      "name": "Heartland",
+      "kind": "tour"
+    },
+    "323914722": {
+      "name": "Liftshack Ascent",
+      "kind": "tour"
+    },
+    "323914723": {
+      "name": "Milksnake Run",
+      "kind": "tour"
+    },
+    "323914724": {
+      "name": "Plum Orchard",
+      "kind": "tour"
+    },
+    "323914725": {
+      "name": "Powderline Spur",
+      "kind": "tour"
+    },
+    "323914726": {
+      "name": "Powderline",
+      "kind": "tour"
+    },
+    "323914733": {
+      "name": "Springer Orchard",
+      "kind": "tour"
+    },
+    "323914735": {
+      "name": "Three Mile",
+      "kind": "tour"
+    },
+    "323914737": {
+      "name": "Upper Falls Spur",
+      "kind": "tour"
+    },
+    "323914738": {
+      "name": "Upper Falls Spur",
+      "kind": "tour"
+    },
+    "323914739": {
+      "name": "Upper Falls Ski Tour",
+      "kind": "tour"
+    },
+    "323914740": {
+      "name": "Upper Pucker",
+      "kind": "tour"
+    },
+    "323914741": {
+      "name": "Upper Springer Spur",
+      "kind": "tour"
+    },
+    "323914742": {
+      "name": "Upper Springer",
+      "kind": "tour"
+    },
+    "323914743": {
+      "name": "Weiss Knob Ascent",
+      "kind": "tour"
+    },
+    "323914744": {
+      "name": "Weiss Knob",
+      "kind": "tour"
+    },
+    "323914745": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "323914746": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "323914747": {
+      "name": "Springer Forest",
+      "kind": "tour"
+    },
+    "323914748": {
+      "name": "Wild Bills",
+      "kind": "tour"
+    },
+    "323914749": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "324035778": {
+      "name": "Three Mile",
+      "kind": "tour"
+    },
+    "324035783": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "324042213": {
+      "name": "Cathedral",
+      "kind": "tour"
+    },
+    "324051665": {
+      "name": "Sawmill",
+      "kind": "tour"
+    },
+    "324057858": {
+      "name": "Flatrock Bowl",
+      "kind": "tour"
+    },
+    "324057859": {
+      "name": "Highland View",
+      "kind": "tour"
+    },
+    "324057860": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "324057862": {
+      "name": "Three Springs Trail",
+      "kind": "tour"
+    },
+    "324057863": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "324059806": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "828576750": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "828576752": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "828576753": {
+      "name": "Saw Whet Trail",
+      "kind": "tour"
+    },
+    "828576754": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "828576755": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "900185216": {
+      "name": "Weiss Knob Slope",
+      "kind": "tour"
+    },
+    "900185217": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "900201892": {
+      "name": "White Grass · Double Poler's Dream",
+      "kind": "tour"
+    },
+    "900201893": {
+      "name": "White Grass",
+      "kind": "tour"
+    },
+    "900201894": {
+      "name": "White Grass",
+      "kind": "tour"
+    },
+    "900201895": {
+      "name": "White Grass · Bamboo Flats",
+      "kind": "tour"
+    },
+    "900201896": {
+      "name": "White Grass · Bonneville",
+      "kind": "tour"
+    },
+    "900201897": {
+      "name": "White Grass",
+      "kind": "tour"
+    },
+    "900201898": {
+      "name": "White Grass",
+      "kind": "tour"
+    },
+    "905242485": {
+      "name": "Bald Knob",
+      "kind": "tour"
+    },
+    "905242486": {
+      "name": "Ski tour",
+      "kind": "tour"
+    }
+  },
+  "backcountry": {
+    "900201892": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "900201893": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "900201895": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "900201896": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "900201897": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "900201898": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    }
+  },
+  "lodges": {
+    "250806295": {
+      "name": "Timberline Lodge",
+      "description": "At the base of the six-person chair and the mid-mountain quad.",
+      "dining": "Check the lodge for posted lift hours and current trail openings.",
+      "services": "Timberline Mountain · Davis, WV",
+      "url": "https://timberlinemountain.com/"
+    }
+  },
+  "places": {
+    "Summit landing": {
+      "kind": "station",
+      "coordinates": [
+        39.032223,
+        -79.395211
+      ]
+    }
+  },
+  "roads": [
+    "Appalachian Way",
+    "Park Road",
+    "Ridge Road",
+    "Mountainside Road",
+    "Valley View Road",
+    "Slopeside Road",
+    "Yoakum Run Road",
+    "Cedar Place",
+    "New Winterhaven Road",
+    "Timberline Drive",
+    "Timberline Road",
+    "Trails End Court",
+    "Upper Ridge Road",
+    "Winterhaven Drive",
+    "Winterset Drive",
+    "Woods End Drive",
+    "Bear Creek"
+  ],
+  "areas": [
+    {
+      "name": "Lodge",
+      "coordinates": [
+        39.042537,
+        -79.398954
+      ]
+    },
+    {
+      "name": "Summit",
+      "coordinates": [
+        39.032223,
+        -79.395211
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Timberline",
+      "target": [
+        50,
+        -90
+      ],
+      "elevation_m": 1146.774193548387,
+      "eye": [
+        -1070,
+        1130,
+        -2080
+      ],
+      "width_m": 3247,
+      "narrow": {
+        "target": [
+          -76,
+          -80
+        ],
+        "elevation_m": 1137.741935483871,
+        "eye": [
+          -1300,
+          1840,
+          -3040
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Quad",
+      "target": [
+        -180,
+        -395
+      ],
+      "elevation_m": 1056.4516129032259,
+      "eye": [
+        -500,
+        530,
+        -850
+      ],
+      "width_m": 1399,
+      "icon": "camera"
+    },
+    {
+      "name": "Upper slopes",
+      "target": [
+        170,
+        135
+      ],
+      "elevation_m": 1230.6451612903224,
+      "eye": [
+        -530,
+        670,
+        -1130
+      ],
+      "width_m": 1771,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        70,
+        -90
+      ],
+      "elevation_m": 1127.4193548387098,
+      "eye": [
+        0,
+        2750,
+        1
+      ],
+      "width_m": 3438,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        39.032223,
+        -79.395211
+      ],
+      "elevation_m": 1298
+    },
+    "base": {
+      "coordinates": [
+        39.042537,
+        -79.398954
+      ],
+      "elevation_m": 1009
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/PBZ/106,5/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/K2G4/observations?limit=500",
+      "label": "NWS Pittsburgh and K2G4"
+    }
+  }
+}

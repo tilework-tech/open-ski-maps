@@ -1,0 +1,290 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "mountain-creek",
+  "slug": "mountain-creek",
+  "name": "Mountain Creek",
+  "region": "Ice Coast",
+  "state": "New Jersey",
+  "country": "US",
+  "website": "https://mountaincreek.com/",
+  "center": [
+    41.17811,
+    -74.51618
+  ],
+  "bounds": [
+    -74.58779015431989,
+    41.12410459945994,
+    -74.44456984568012,
+    41.23211540054005
+  ],
+  "timezone": "America/New_York",
+  "projection": {
+    "origin": [
+      41.17811,
+      -74.51618
+    ],
+    "metersPerDegree": [
+      111100,
+      83787
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 448,
+    "base_m": 138
+  },
+  "stats": {
+    "lifts": 11,
+    "trails": 44,
+    "vertical_m": 310,
+    "glades": 1,
+    "steep32": 2,
+    "steep38": 0,
+    "cliffCells2m": 40362,
+    "lit": 1,
+    "areas": 3
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit runs"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Vernon Peak",
+      "point": [
+        1086,
+        -165
+      ]
+    },
+    {
+      "name": "Granite Peak",
+      "point": [
+        573,
+        203
+      ]
+    },
+    {
+      "name": "South Peak",
+      "point": [
+        -544,
+        1542
+      ]
+    },
+    {
+      "name": "Bear Peak",
+      "point": [
+        -1199,
+        1025
+      ]
+    },
+    {
+      "name": "Red Tail Lodge",
+      "point": [
+        913,
+        -1404
+      ]
+    },
+    {
+      "name": "South Lodge",
+      "point": [
+        -1235,
+        -75
+      ]
+    },
+    {
+      "name": "Moonspin Glade",
+      "point": [
+        1078,
+        -494
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Four peaks",
+      "target": [
+        44,
+        -19
+      ],
+      "elevation_m": 299.03225806451616,
+      "eye": [
+        -1616,
+        2308,
+        -3759
+      ],
+      "narrow": {
+        "target": [
+          -172,
+          -56
+        ],
+        "elevation_m": 301.61290322580646,
+        "eye": [
+          1798,
+          3888,
+          -5481
+        ]
+      },
+      "readout": [
+        1086,
+        -165
+      ],
+      "width_m": 5872,
+      "icon": "peak"
+    },
+    {
+      "name": "Vernon",
+      "target": [
+        880,
+        -840
+      ],
+      "elevation_m": 304.8387096774194,
+      "eye": [
+        -480,
+        1200,
+        -2000
+      ],
+      "readout": [
+        880,
+        -840
+      ],
+      "width_m": 2977,
+      "icon": "camera"
+    },
+    {
+      "name": "Bear Peak",
+      "layers": [
+        "steepness"
+      ],
+      "target": [
+        -1050,
+        565
+      ],
+      "elevation_m": 295.16129032258067,
+      "eye": [
+        -680,
+        1200,
+        -1850
+      ],
+      "readout": [
+        -1050,
+        565
+      ],
+      "width_m": 2884,
+      "icon": "camera"
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        1250,
+        -1300
+      ],
+      "elevation_m": 301.61290322580646,
+      "eye": [
+        0,
+        11950,
+        1
+      ],
+      "readout": [
+        1250,
+        -1300
+      ],
+      "width_m": 14938,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        41.179595,
+        -74.503219
+      ],
+      "elevation_m": 409
+    },
+    "base": {
+      "coordinates": [
+        41.190747,
+        -74.505283
+      ],
+      "elevation_m": 172
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/PHI/64,137/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KFWN/observations?limit=500",
+      "label": "NWS Mount Holly and KFWN"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo · NWS Mount Holly and KFWN",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "© OpenStreetMap contributors, ODbL 1.0"
+  },
+  "generated": {
+    "at": "2026-12-27T10:41:00Z",
+    "by": "scripts/engine.mjs",
+    "osm": "2026-12-27T10:34:18Z",
+    "elevation": [
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NJ_NW_New_Jersey_6_County_Lidar_2017_B17/TIFF/USGS_1M_18_x53y456_NJ_NW_New_Jersey_6_County_Lidar_2017_B17.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NJ_NW_New_Jersey_6_County_Lidar_2017_B17/TIFF/USGS_1M_18_x54y456_NJ_NW_New_Jersey_6_County_Lidar_2017_B17.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NJ_NW_New_Jersey_6_County_Lidar_2017_B17/TIFF/USGS_1M_18_x53y457_NJ_NW_New_Jersey_6_County_Lidar_2017_B17.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NJ_NW_New_Jersey_6_County_Lidar_2017_B17/TIFF/USGS_1M_18_x54y457_NJ_NW_New_Jersey_6_County_Lidar_2017_B17.tif"
+    ],
+    "warnings": [
+      "Status and waits are illustrative. Terrain flags and winter route access are unverified."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

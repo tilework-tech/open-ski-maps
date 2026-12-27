@@ -1,0 +1,272 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "montage-mountain",
+  "name": "Montage Mountain Ski Area",
+  "slug": "montage-mountain",
+  "region": "Ice Coast",
+  "state": "Pennsylvania",
+  "country": "US",
+  "website": "https://www.montagemountainresorts.com/",
+  "center": [
+    41.35269,
+    -75.65887
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -75.66801,
+    41.3474,
+    -75.65094,
+    41.35891
+  ],
+  "elevation": {
+    "summit_m": 592,
+    "base_m": 286
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "lifts": {
+    "44670021": {
+      "name": "Phoebe Snow",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "44670029": {
+      "name": "Long Haul",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "44670030": {
+      "name": "Iron Horse Lift",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "44670031": {
+      "name": "Shuttle Lift",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "44670032": {
+      "name": "Short Haul",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "256656195": {
+      "name": "Magic Carpet Lift",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "trails": {
+    "245530666": {
+      "glade": true
+    },
+    "419781069": {
+      "glade": true
+    }
+  },
+  "routes": {
+    "44670035": {
+      "name": "Montage Nordic · Summit",
+      "kind": "tour"
+    },
+    "44670039": {
+      "name": "Montage Nordic · Summit",
+      "kind": "tour"
+    },
+    "44670043": {
+      "name": "Montage Nordic · Summit",
+      "kind": "tour"
+    },
+    "44670044": {
+      "name": "Montage Nordic · Summit",
+      "kind": "tour"
+    },
+    "419782868": {
+      "name": "Montage Nordic",
+      "kind": "tour"
+    }
+  },
+  "backcountry": {
+    "44670035": {
+      "accessLabel": "Mapped Nordic trail · Montage prohibits uphill travel"
+    },
+    "419782868": {
+      "accessLabel": "Mapped Nordic trail · Montage prohibits uphill travel"
+    }
+  },
+  "lodges": {
+    "45096266": {
+      "name": "Montage Mountain Ski Lodge",
+      "description": "The main lodge sits midway up the mountain.",
+      "dining": "Check the lodge for dining hours and services.",
+      "services": "Montage Mountain Road, Scranton, PA",
+      "url": "https://www.montagemountainresorts.com/"
+    }
+  },
+  "places": {
+    "Long Haul summit": {
+      "kind": "station",
+      "coordinates": [
+        41.350331,
+        -75.651832
+      ]
+    }
+  },
+  "roads": [
+    "Springbrook Avenue",
+    "Adams Avenue",
+    "Pittston Avenue",
+    "State Route 307",
+    "Main Avenue",
+    "North Main Street",
+    "South Keyser Avenue",
+    "South Main Avenue",
+    "American Legion Memorial Highway",
+    "Montage Mountain Road",
+    "Glenmaura National Boulevard",
+    "Moosic Street",
+    "Cedar Avenue",
+    "South Main Street",
+    "Birney Avenue",
+    "Sanders Street",
+    "Birch Street",
+    "Pennsylvania Turnpike Northeast Extension",
+    "Mulberry Street",
+    "Davis Street",
+    "President Biden Expressway",
+    "Glendale Road",
+    "State Route 502",
+    "Lackawanna Avenue",
+    "Jefferson Avenue",
+    "Front Street",
+    "Harrison Avenue",
+    "Stafford Avenue",
+    "Union Street"
+  ],
+  "areas": [
+    {
+      "name": "Main lodge",
+      "coordinates": [
+        41.350754,
+        -75.662144
+      ]
+    },
+    {
+      "name": "Summit",
+      "coordinates": [
+        41.350331,
+        -75.651832
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Montage",
+      "target": [
+        -120,
+        -75
+      ],
+      "elevation_m": 397.0967741935484,
+      "eye": [
+        -1710,
+        1300,
+        -2230
+      ],
+      "width_m": 3870,
+      "narrow": {
+        "target": [
+          -30,
+          0
+        ],
+        "elevation_m": 456.45161290322585,
+        "eye": [
+          -2660,
+          1920,
+          -3050
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Northface",
+      "target": [
+        -420,
+        -300
+      ],
+      "elevation_m": 353.8709677419355,
+      "eye": [
+        -230,
+        550,
+        -885
+      ],
+      "width_m": 1334,
+      "icon": "camera"
+    },
+    {
+      "name": "Long Haul",
+      "target": [
+        106,
+        -96
+      ],
+      "elevation_m": 469.35483870967744,
+      "eye": [
+        -990,
+        815,
+        -1160
+      ],
+      "width_m": 2161,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        0,
+        0
+      ],
+      "elevation_m": 495.1612903225806,
+      "eye": [
+        0,
+        2770,
+        1
+      ],
+      "width_m": 3463,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        41.350331,
+        -75.651832
+      ],
+      "elevation_m": 589
+    },
+    "base": {
+      "coordinates": [
+        41.358056,
+        -75.665777
+      ],
+      "elevation_m": 287
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/BGM/80,24/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KAVP/observations?limit=240",
+      "label": "NWS Binghamton and KAVP"
+    }
+  }
+}

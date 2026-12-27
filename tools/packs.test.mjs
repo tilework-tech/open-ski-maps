@@ -101,6 +101,11 @@ test('an artifact build loads the same mountain with its large grids from the st
     expect(docs.asked.every((prefix) => prefix.startsWith(slug + '-'))).toBe(true)
   }
 })
+test('a build can hold part of the mountains', async () => {
+  const list = await open(await bundle('part', { only: ['whiteface'] }))
+  expect(Object.keys(list)).toEqual(['whiteface'])
+  await expect(bundle('typo', { only: ['whitefaec'] })).rejects.toThrow(/whitefaec/)
+}, 60000)
 test('an artifact build without a place for its grids stops', async () => {
   await expect(bundle('nowhere', { artifact: true })).rejects.toThrow(/TERRAIN_STORE/)
 })

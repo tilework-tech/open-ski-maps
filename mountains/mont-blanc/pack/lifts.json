@@ -1,0 +1,13 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"150208735","name":"Quad Faustin","path":[[-115,-484],[-100,-459],[-59,-392],[-4,-303],[47,-220],[97,-139],[139,-70],[175,-12],[224,69],[269,141],[305,200]],"archetype":"quad","seats":4,"detachable":false,"rise_m":198,"minutes":6,"estimated":true,"terminal":"plain"},
+{"id":"150208736","name":"Quad Nord","path":[[-787,78],[-763,107],[-729,149],[-682,209],[-647,252],[-604,306],[-571,346],[-546,378],[-495,440],[-481,458]],"archetype":"quad","seats":4,"detachable":false,"rise_m":172,"minutes":3.8,"estimated":true,"terminal":"plain"},
+{"id":"150208737","name":"Triple Blanc","path":[[398,-586],[397,-561],[396,-530],[394,-492],[392,-448],[390,-410],[388,-359],[383,-267],[381,-218],[378,-146],[373,-46],[370,12],[367,75],[367,83]],"archetype":"triple","seats":3,"detachable":false,"rise_m":176,"minutes":5,"estimated":true,"terminal":"plain"},
+{"id":"150208738","name":"Quad Blanc","path":[[387,-594],[385,-553],[381,-453],[375,-321],[367,-137],[364,-50],[358,76],[357,97]],"archetype":"quad","seats":4,"detachable":false,"rise_m":176,"minutes":5.2,"estimated":true,"terminal":"plain"},
+{"id":"150215024","name":"Triple Faustin","path":[[-93,-495],[-24,-379],[52,-252],[113,-152],[155,-80],[190,-22],[248,76],[301,163]],"archetype":"triple","seats":3,"detachable":false,"rise_m":196,"minutes":5.8,"estimated":true,"terminal":"plain"},
+{"id":"785463990","name":"Marmotte","path":[[-247,-483],[-247,-420]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":8,"minutes":3,"estimated":false,"terminal":"plain"},
+{"id":"785746034","name":"Tapis Blanc","path":[[407,-589],[399,-504]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":13,"minutes":2,"estimated":true,"terminal":"plain"}
+]
+}

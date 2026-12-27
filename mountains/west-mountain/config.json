@@ -1,0 +1,294 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "west-mountain",
+  "name": "West Mountain",
+  "slug": "west-mountain",
+  "region": "Ice Coast",
+  "state": "New York",
+  "country": "US",
+  "website": "https://westmountain.com/",
+  "center": [
+    43.28882,
+    -73.7349
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -73.74342,
+    43.28343,
+    -73.72553,
+    43.29341
+  ],
+  "elevation": {
+    "summit_m": 440,
+    "base_m": 131
+  },
+  "lifts": {
+    "142847479": {
+      "name": "Apex Chair",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "142852174": {
+      "name": "West Express",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "142852176": {
+      "name": "Face Chair",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "142855036": {
+      "name": "Magic carpet · North",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "142855037": {
+      "name": "Magic carpet · South",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "256443056": {
+      "name": "Tubing Carpet",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "trails": {
+    "256439432": {
+      "difficulty": null
+    }
+  },
+  "corridors": {
+    "12343312": "Western Ridge Trail",
+    "12343317": "Baker Trail",
+    "12343321": "Cottage Park Trail",
+    "12343322": "Ridge Run",
+    "12343323": "Red Oak Ridge Trail"
+  },
+  "routes": {
+    "525480787": {
+      "name": "Western Ridge Trail · Western Ridge Trail (yellow)",
+      "kind": "hike"
+    },
+    "527029233": {
+      "name": "Ridge Run · Ridge Run Trail (pink)",
+      "kind": "hike"
+    },
+    "527029823": {
+      "name": "Western Ridge Trail · Western Ridge Trail (yellow)",
+      "kind": "hike"
+    },
+    "527261399": {
+      "name": "Western Ridge Trail · Western Ridge Trail (yellow)",
+      "kind": "hike"
+    },
+    "527525355": {
+      "name": "Baker Trail · Baker Trail (green)",
+      "kind": "hike"
+    },
+    "568782894": {
+      "name": "Cottage Park Trail · Cottage Park Trail (orange)",
+      "kind": "hike"
+    },
+    "657059505": {
+      "name": "Red Oak Ridge Trail · Red Oak Ridge Trail (red)",
+      "kind": "hike"
+    },
+    "866802956": {
+      "name": "Western Ridge Trail · Western Ridge Trail (yellow)",
+      "kind": "hike"
+    },
+    "886969559": {
+      "name": "Western Ridge Trail · Western Ridge/Cottage Park Connector",
+      "kind": "hike"
+    },
+    "909191417": {
+      "name": "Western Ridge Trail · Western Ridge Trail (yellow)",
+      "kind": "hike"
+    },
+    "909191420": {
+      "name": "Cottage Park Trail · Cottage Park Trail (orange)",
+      "kind": "hike"
+    },
+    "909191421": {
+      "name": "Western Ridge Trail · Western Ridge Trail (yellow)",
+      "kind": "hike"
+    },
+    "909191422": {
+      "name": "Cottage Park Trail",
+      "kind": "hike"
+    }
+  },
+  "lodges": {
+    "256453220": {
+      "name": "Main Lodge",
+      "description": "Beside the Face Chair and West Express.",
+      "dining": "Check current hours and services locally.",
+      "services": "West Mountain Road",
+      "url": "https://westmountain.com/"
+    },
+    "256455026": {
+      "name": "Northwest Lodge",
+      "description": "At the foot of the Apex Chair.",
+      "dining": "Check current hours and services locally.",
+      "services": "Northwest Road",
+      "url": "https://westmountain.com/"
+    }
+  },
+  "places": {
+    "West Express landing": {
+      "kind": "station",
+      "coordinates": [
+        43.284707,
+        -73.739688
+      ]
+    }
+  },
+  "roads": [
+    "Upper Glen Street",
+    "State Route 9",
+    "West Mountain Road",
+    "Stonebridge Road",
+    "Aviation Road",
+    "Route 9",
+    "Northwest Road",
+    "Quaker Road",
+    "Saratoga Road",
+    "Glen Street"
+  ],
+  "areas": [
+    {
+      "name": "Main Lodge",
+      "coordinates": [
+        43.285427,
+        -73.725262
+      ]
+    },
+    {
+      "name": "Northwest Lodge",
+      "coordinates": [
+        43.293032,
+        -73.730704
+      ]
+    },
+    {
+      "name": "West Express",
+      "coordinates": [
+        43.284707,
+        -73.739688
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "West",
+      "target": [
+        30,
+        32
+      ],
+      "elevation_m": 259.6774193548387,
+      "eye": [
+        2200,
+        1040,
+        -1210
+      ],
+      "icon": "peak",
+      "width_m": 3397,
+      "narrow": {
+        "target": [
+          110,
+          55
+        ],
+        "elevation_m": 288.7096774193549,
+        "eye": [
+          2770,
+          1460,
+          -1060
+        ]
+      }
+    },
+    {
+      "name": "Northwest",
+      "target": [
+        -225,
+        -125
+      ],
+      "elevation_m": 314.51612903225805,
+      "eye": [
+        655,
+        730,
+        -1450
+      ],
+      "icon": "camera",
+      "width_m": 2188
+    },
+    {
+      "name": "Face",
+      "target": [
+        285,
+        338
+      ],
+      "elevation_m": 237.0967741935484,
+      "eye": [
+        1110,
+        530,
+        -170
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 1552
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        0,
+        0
+      ],
+      "elevation_m": 288.7096774193549,
+      "eye": [
+        0,
+        2590,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 3238
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        43.284707,
+        -73.739688
+      ],
+      "elevation_m": 440
+    },
+    "base": {
+      "coordinates": [
+        43.285427,
+        -73.725262
+      ],
+      "elevation_m": 131
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/ALY/68,92/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KGFL/observations?limit=240",
+      "label": "NWS Albany and KGFL"
+    }
+  }
+}

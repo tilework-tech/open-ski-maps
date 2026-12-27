@@ -1,0 +1,241 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "timberline-mountain",
+  "slug": "timberline-mountain",
+  "name": "Timberline Mountain",
+  "region": "Ice Coast",
+  "state": "West Virginia",
+  "country": "US",
+  "website": "https://timberlinemountain.com/",
+  "center": [
+    39.03652,
+    -79.39684
+  ],
+  "bounds": [
+    -79.46613846850384,
+    38.98247373639836,
+    -79.32754153149615,
+    39.090566263601644
+  ],
+  "timezone": "America/New_York",
+  "projection": {
+    "origin": [
+      39.03652,
+      -79.39684
+    ],
+    "metersPerDegree": [
+      111016,
+      86582
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 1298,
+    "base_m": 1002
+  },
+  "stats": {
+    "lifts": 4,
+    "trails": 26,
+    "vertical_m": 296,
+    "trailLength_km": 14.1,
+    "easy": 10,
+    "intermediate": 8,
+    "advanced": 5,
+    "expert": 3,
+    "glades": 2,
+    "lit": 10,
+    "longestRun_m": 1453
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Lodge",
+      "point": [
+        -183,
+        -668
+      ]
+    },
+    {
+      "name": "Summit",
+      "point": [
+        141,
+        477
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Timberline",
+      "target": [
+        50,
+        -90
+      ],
+      "elevation_m": 1146.774193548387,
+      "eye": [
+        -1070,
+        1130,
+        -2080
+      ],
+      "width_m": 3247,
+      "narrow": {
+        "target": [
+          -76,
+          -80
+        ],
+        "elevation_m": 1137.741935483871,
+        "eye": [
+          -1300,
+          1840,
+          -3040
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Quad",
+      "target": [
+        -180,
+        -395
+      ],
+      "elevation_m": 1056.4516129032259,
+      "eye": [
+        -500,
+        530,
+        -850
+      ],
+      "width_m": 1399,
+      "icon": "camera"
+    },
+    {
+      "name": "Upper slopes",
+      "target": [
+        170,
+        135
+      ],
+      "elevation_m": 1230.6451612903224,
+      "eye": [
+        -530,
+        670,
+        -1130
+      ],
+      "width_m": 1771,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        70,
+        -90
+      ],
+      "elevation_m": 1127.4193548387098,
+      "eye": [
+        0,
+        2750,
+        1
+      ],
+      "width_m": 3438,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        39.032223,
+        -79.395211
+      ],
+      "elevation_m": 1298
+    },
+    "base": {
+      "coordinates": [
+        39.042537,
+        -79.398954
+      ],
+      "elevation_m": 1009
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/PBZ/106,5/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/K2G4/observations?limit=500",
+      "label": "NWS Pittsburgh and K2G4"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo · NWS Pittsburgh and K2G4",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T11:30:00.000Z",
+    "by": "convert/convert.mjs",
+    "osm": "2026-12-27T11:30:13Z",
+    "elevation": [
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VA_FEMA_R3_Northeast_2016/TIFF/USGS_one_meter_x64y432_VA_FEMA_R3_Northeast_2016.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VA_FEMA_R3_Northeast_2016/TIFF/USGS_one_meter_x63y432_VA_FEMA_R3_Northeast_2016.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VA_FEMA_R3_Northeast_2016/TIFF/USGS_one_meter_x64y433_VA_FEMA_R3_Northeast_2016.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/WV_FEMAHQ_2018_D18/TIFF/USGS_1M_17_x63y432_WV_FEMAHQ_2018_D18.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/WV_FEMAHQ_2018_D18/TIFF/USGS_1M_17_x64y433_WV_FEMAHQ_2018_D18.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/WV_FEMAHQ_2018_D18/TIFF/USGS_1M_17_x63y433_WV_FEMAHQ_2018_D18.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/WV_FEMAHQ_2018_D18/TIFF/USGS_1M_17_x64y432_WV_FEMAHQ_2018_D18.tif"
+    ],
+    "warnings": [
+      "Status and waits are illustrative. Terrain flags and winter route access are unverified."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

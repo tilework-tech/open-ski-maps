@@ -1,0 +1,11 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"245329756","name":"Jacopie","path":[[534,-188],[456,-132],[402,-93],[343,-52],[278,-6],[207,43],[138,91],[91,124],[37,162],[-41,217],[-106,262],[-148,292],[-196,325]],"archetype":"triple","seats":3,"detachable":false,"rise_m":198,"minutes":6.6,"estimated":true,"terminal":"plain"},
+{"id":"245329757","name":"Badger","path":[[516,-479],[475,-474],[427,-468],[360,-460],[288,-452],[206,-443],[106,-431],[40,-423],[-36,-414],[-121,-405],[-208,-395],[-275,-387],[-353,-378],[-448,-367],[-505,-360],[-548,-355]],"archetype":"double","seats":2,"detachable":false,"rise_m":197,"minutes":7.9,"estimated":true,"terminal":"plain"},
+{"id":"245329759","name":"Ptarmigan","path":[[595,320],[564,325],[520,332],[467,340],[407,350],[334,362],[246,376],[158,389],[135,393],[104,398],[53,406],[-58,423],[-107,431],[-113,432],[-173,442],[-231,451]],"archetype":"double","seats":2,"detachable":false,"rise_m":202,"minutes":6.3,"estimated":true,"terminal":"plain"},
+{"id":"1333332798","name":"T-Bar","path":[[531,-196],[-160,291]],"archetype":"surface","surface":"t-bar","seats":2,"detachable":false,"rise_m":195,"minutes":6.3,"estimated":true,"terminal":"plain"},
+{"id":"1333332820","name":"Kid's Towne Rope Tow","path":[[531,-545],[520,-623]],"archetype":"surface","surface":"rope","seats":1,"detachable":false,"rise_m":1,"minutes":0.6,"estimated":true,"terminal":"plain"}
+]
+}

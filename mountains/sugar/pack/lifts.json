@@ -1,0 +1,14 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"256771700","name":"Little Gray","path":[[539,-236],[516,-226],[495,-218],[400,-177],[337,-151],[188,-88],[124,-61],[85,-45],[37,-24],[7,-12]],"archetype":"double","seats":2,"detachable":false,"rise_m":85,"minutes":4.2,"estimated":true,"terminal":"plain"},
+{"id":"256771701","name":"Magic Carpet","path":[[742,-374],[638,-348]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":10,"minutes":2.6,"estimated":true,"terminal":"plain"},
+{"id":"256771702","name":"Easy Street Express","path":[[621,-334],[571,-311],[524,-290],[457,-259],[391,-229],[343,-207],[281,-179],[225,-153],[174,-130],[126,-107]],"archetype":"quad","seats":4,"detachable":true,"rise_m":74,"minutes":1.8,"estimated":true,"terminal":"plain"},
+{"id":"256771703","name":"Handle Tow","path":[[-31,-146],[-101,-2],[-117,30]],"archetype":"surface","surface":"rope","seats":1,"detachable":false,"rise_m":40,"minutes":1.4,"estimated":true,"terminal":"plain","retired":true},
+{"id":"256771704","name":"Big Birch","path":[[703,-204],[673,-188],[607,-153],[540,-118],[466,-79],[382,-34],[313,3],[282,19],[256,33],[209,58],[186,70],[168,80]],"archetype":"quad","seats":4,"detachable":false,"rise_m":120,"minutes":4.5,"estimated":true,"terminal":"plain"},
+{"id":"565055148","name":"Summit Express","path":[[634,-259],[518,-209],[404,-161],[285,-110],[179,-65],[80,-22],[-58,37],[-134,70],[-280,132],[-450,205],[-574,258],[-721,320],[-727,323],[-733,326],[-765,339]],"archetype":"six","seats":6,"detachable":true,"rise_m":345,"minutes":5,"estimated":false,"terminal":"plain"},
+{"id":"565055164","name":"GW Lift","path":[[81,-176],[44,-154],[-11,-122],[-62,-91],[-133,-49],[-147,-41],[-222,4],[-281,39],[-409,115],[-487,162],[-571,211],[-670,271],[-717,298],[-738,311]],"archetype":"double","seats":2,"detachable":false,"rise_m":271,"minutes":7.2,"estimated":true,"terminal":"plain"},
+{"id":"1335778007","name":"Oma's Express","path":[[77,34],[69,40],[50,56],[28,74],[-4,101],[-45,135],[-92,174],[-145,218],[-197,261],[-252,306],[-276,326],[-328,369],[-390,421],[-420,445]],"archetype":"quad","seats":4,"detachable":true,"rise_m":137,"minutes":2.2,"estimated":true,"terminal":"plain"}
+]
+}

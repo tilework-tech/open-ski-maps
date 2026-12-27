@@ -1,0 +1,281 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "greek-peak",
+  "slug": "greek-peak",
+  "name": "Greek Peak",
+  "region": "Ice Coast",
+  "state": "New York",
+  "country": "US",
+  "website": "https://www.greekpeak.net/",
+  "center": [
+    42.50107,
+    -76.14295
+  ],
+  "bounds": [
+    -76.2160565405985,
+    42.44706459945994,
+    -76.0698434594015,
+    42.555075400540055
+  ],
+  "timezone": "America/New_York",
+  "projection": {
+    "origin": [
+      42.50107,
+      -76.14295
+    ],
+    "metersPerDegree": [
+      111100,
+      82072
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 637,
+    "base_m": 383
+  },
+  "stats": {
+    "lifts": 9,
+    "trails": 60,
+    "vertical_m": 254,
+    "glades": 3,
+    "steep32": 7,
+    "steep38": 1,
+    "cliffCells2m": 14999,
+    "lit": 30
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit runs"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "South Hill",
+      "point": [
+        -869,
+        -43
+      ]
+    },
+    {
+      "name": "Greek Peak",
+      "point": [
+        -562,
+        504
+      ]
+    },
+    {
+      "name": "Katalima",
+      "point": [
+        -143,
+        -822
+      ]
+    },
+    {
+      "name": "A-Frame",
+      "point": [
+        -175,
+        -638
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Greek Peak",
+      "target": [
+        197,
+        140
+      ],
+      "elevation_m": 511.2903225806451,
+      "eye": [
+        2427,
+        2022,
+        -2118
+      ],
+      "narrow": {
+        "target": [
+          64,
+          -170
+        ],
+        "elevation_m": 511.2903225806451,
+        "eye": [
+          4582,
+          2591,
+          -961
+        ]
+      },
+      "readout": [
+        -562,
+        504
+      ],
+      "width_m": 4754,
+      "icon": "peak"
+    },
+    {
+      "name": "Visions",
+      "target": [
+        -500,
+        -430
+      ],
+      "elevation_m": 501.61290322580646,
+      "eye": [
+        700,
+        990,
+        -1180
+      ],
+      "readout": [
+        -500,
+        -430
+      ],
+      "width_m": 2115,
+      "icon": "camera"
+    },
+    {
+      "name": "East slopes",
+      "layers": [
+        "steepness"
+      ],
+      "target": [
+        1050,
+        180
+      ],
+      "elevation_m": 514.516129032258,
+      "eye": [
+        1700,
+        900,
+        -300
+      ],
+      "readout": [
+        1050,
+        180
+      ],
+      "width_m": 2433,
+      "icon": "camera"
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        75,
+        0
+      ],
+      "elevation_m": 511.2903225806451,
+      "eye": [
+        0,
+        3700,
+        1
+      ],
+      "readout": [
+        75,
+        0
+      ],
+      "width_m": 4625,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        42.496534,
+        -76.149798
+      ],
+      "elevation_m": 637
+    },
+    "base": {
+      "coordinates": [
+        42.508469,
+        -76.144692
+      ],
+      "elevation_m": 409
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/BGM/56,74/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KN03/observations?limit=500",
+      "label": "NWS Binghamton and KN03"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Forest gaps filled from ESA WorldCover 2021 v200",
+      "url": "https://esa-worldcover.org/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo · NWS Binghamton and KN03",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "© OpenStreetMap contributors, ODbL 1.0"
+  },
+  "generated": {
+    "at": "2026-12-27T10:41:00Z",
+    "by": "scripts/engine.mjs",
+    "osm": "2026-12-27T10:35:21Z",
+    "elevation": [
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_FEMAR2_Central_2018_D19/TIFF/USGS_1M_18_x41y470_NY_FEMAR2_Central_2018_D19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_FEMAR2_Central_2018_D19/TIFF/USGS_1M_18_x39y470_NY_FEMAR2_Central_2018_D19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_FEMAR2_Central_2018_D19/TIFF/USGS_1M_18_x40y470_NY_FEMAR2_Central_2018_D19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_FEMAR2_Central_2018_D19/TIFF/USGS_1M_18_x40y471_NY_FEMAR2_Central_2018_D19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_FEMAR2_Central_2018_D19/TIFF/USGS_1M_18_x41y471_NY_FEMAR2_Central_2018_D19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_FEMAR2_Central_2018_D19/TIFF/USGS_1M_18_x39y471_NY_FEMAR2_Central_2018_D19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_FEMAR2_Central_2018_D19/TIFF/USGS_1M_18_x40y472_NY_FEMAR2_Central_2018_D19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_FEMAR2_Central_2018_D19/TIFF/USGS_1M_18_x39y472_NY_FEMAR2_Central_2018_D19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_FEMAR2_Central_2018_D19/TIFF/USGS_1M_18_x41y472_NY_FEMAR2_Central_2018_D19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_FingerLakes_2020_A20/TIFF/USGS_1M_18_x39y471_NY_FingerLakes_2020_A20.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_FingerLakes_2020_A20/TIFF/USGS_1M_18_x39y472_NY_FingerLakes_2020_A20.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_FingerLakes_2020_A20/TIFF/USGS_1M_18_x39y470_NY_FingerLakes_2020_A20.tif"
+    ],
+    "warnings": [
+      "Status and waits are illustrative. Terrain flags and winter route access are unverified."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

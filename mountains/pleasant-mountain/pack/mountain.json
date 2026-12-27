@@ -1,0 +1,257 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "pleasant-mountain",
+  "slug": "pleasant-mountain",
+  "name": "Pleasant Mountain",
+  "region": "Ice Coast",
+  "state": "Maine",
+  "country": "US",
+  "website": "https://www.pleasantmountain.com/",
+  "center": [
+    44.05202,
+    -70.81691
+  ],
+  "bounds": [
+    -70.89178832272556,
+    43.998029178439666,
+    -70.74203167727443,
+    44.10601082156033
+  ],
+  "timezone": "America/New_York",
+  "projection": {
+    "origin": [
+      44.05202,
+      -70.81691
+    ],
+    "metersPerDegree": [
+      111130,
+      80130
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 538,
+    "base_m": 158
+  },
+  "stats": {
+    "lifts": 5,
+    "trails": 45,
+    "vertical_m": 380,
+    "trailLength_km": 16.5,
+    "easy": 6,
+    "intermediate": 24,
+    "advanced": 11,
+    "expert": 4,
+    "glades": 2,
+    "lit": 20,
+    "longestRun_m": 926
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Base Lodge",
+      "point": [
+        107,
+        -764
+      ]
+    },
+    {
+      "name": "East Lodge",
+      "point": [
+        880,
+        303
+      ]
+    },
+    {
+      "name": "Big Bald",
+      "point": [
+        -95,
+        1340
+      ]
+    },
+    {
+      "name": "Summit",
+      "point": [
+        -317,
+        499
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Pleasant",
+      "target": [
+        45,
+        -5
+      ],
+      "elevation_m": 343.5483870967742,
+      "eye": [
+        1598,
+        1429,
+        -2700
+      ],
+      "width_m": 4309,
+      "narrow": {
+        "target": [
+          20,
+          40
+        ],
+        "elevation_m": 366.1290322580645,
+        "eye": [
+          1870,
+          1500,
+          -3530
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Moose Pond",
+      "target": [
+        10,
+        -90
+      ],
+      "elevation_m": 379.03225806451616,
+      "eye": [
+        -1980,
+        1170,
+        -900
+      ],
+      "width_m": 3087,
+      "icon": "camera"
+    },
+    {
+      "name": "Sunnyside",
+      "target": [
+        335,
+        370
+      ],
+      "elevation_m": 366.1290322580645,
+      "eye": [
+        1400,
+        700,
+        -620
+      ],
+      "width_m": 2104,
+      "icon": "camera"
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        40,
+        0
+      ],
+      "elevation_m": 346.77419354838713,
+      "eye": [
+        0,
+        3370,
+        1
+      ],
+      "width_m": 4213,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        44.04753,
+        -70.820866
+      ],
+      "elevation_m": 537
+    },
+    "base": {
+      "coordinates": [
+        44.058895,
+        -70.815575
+      ],
+      "elevation_m": 163
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/GYX/51,72/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KIZG/observations?limit=240",
+      "label": "NWS Gray and KIZG"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo · NWS Gray and KIZG",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T10:00:00.000Z",
+    "by": "convert/convert.mjs",
+    "osm": "2026-12-26T21:21:21Z",
+    "elevation": [
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/ME_SouthCentral_B22/TIFF/USGS_1M_19_x34y489_ME_SouthCentral_B22.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/ME_SouthCentral_B22/TIFF/USGS_1M_19_x35y488_ME_SouthCentral_B22.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/ME_SouthCentral_B22/TIFF/USGS_1M_19_x35y489_ME_SouthCentral_B22.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/ME_SouthCentral_B22/TIFF/USGS_1M_19_x36y489_ME_SouthCentral_B22.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/ME_SouthCentral_B22/TIFF/USGS_1M_19_x36y488_ME_SouthCentral_B22.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/ME_SouthCentral_B22/TIFF/USGS_1M_19_x34y488_ME_SouthCentral_B22.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/ME_WesternMtns_B24/TIFF/USGS_1M_19_x35y489_ME_WesternMtns_B24.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/ME_WesternMtns_B24/TIFF/USGS_1M_19_x36y489_ME_WesternMtns_B24.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/ME_WesternMtns_B24/TIFF/USGS_1M_19_x34y489_ME_WesternMtns_B24.tif"
+    ],
+    "warnings": [
+      "Status and waits are illustrative. Terrain flags and winter route access are unverified."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

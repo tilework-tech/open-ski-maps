@@ -1,0 +1,257 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "swain-ski-snowboard",
+  "slug": "swain-ski-snowboard",
+  "name": "Swain Ski & Snowboard Resort",
+  "region": "Ice Coast",
+  "state": "New York",
+  "country": "US",
+  "website": "https://swain.com/",
+  "center": [
+    42.47311,
+    -77.85496
+  ],
+  "bounds": [
+    -77.92792252158475,
+    42.41909584829225,
+    -77.78199747841526,
+    42.527124151707746
+  ],
+  "timezone": "America/New_York",
+  "projection": {
+    "origin": [
+      42.47311,
+      -77.85496
+    ],
+    "metersPerDegree": [
+      111082,
+      82234
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 569,
+    "base_m": 402
+  },
+  "stats": {
+    "lifts": 5,
+    "trails": 32,
+    "vertical_m": 167,
+    "trailLength_km": 11.8,
+    "easy": 11,
+    "intermediate": 13,
+    "advanced": 11,
+    "expert": 0,
+    "glades": 3,
+    "lit": 0,
+    "longestRun_m": 1131,
+    "areas": 3
+  },
+  "nightSkiing": {
+    "available": null,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Main lodge",
+      "point": [
+        26,
+        -397
+      ]
+    },
+    {
+      "name": "Lift top",
+      "point": [
+        -106,
+        336
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Swain",
+      "target": [
+        -140,
+        -45
+      ],
+      "elevation_m": 459.0322580645161,
+      "eye": [
+        -187,
+        900,
+        -1427
+      ],
+      "width_m": 2122,
+      "narrow": {
+        "target": [
+          -130,
+          0
+        ],
+        "elevation_m": 408.06451612903226,
+        "eye": [
+          -290,
+          1380,
+          -2740
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Maverick",
+      "target": [
+        -252,
+        0
+      ],
+      "elevation_m": 490.64516129032256,
+      "eye": [
+        -337,
+        450,
+        -800
+      ],
+      "width_m": 1222,
+      "icon": "camera"
+    },
+    {
+      "name": "Clark",
+      "target": [
+        164,
+        -49
+      ],
+      "elevation_m": 480.3225806451613,
+      "eye": [
+        267,
+        492,
+        -763
+      ],
+      "width_m": 1183,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        0,
+        0
+      ],
+      "elevation_m": 491.2903225806451,
+      "eye": [
+        0,
+        1840,
+        1
+      ],
+      "width_m": 2300,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        42.470085,
+        -77.856249
+      ],
+      "elevation_m": 569
+    },
+    "base": {
+      "coordinates": [
+        42.476495,
+        -77.853112
+      ],
+      "elevation_m": 403
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/BUF/72,32/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KDSV/observations?limit=240",
+      "label": "NWS Buffalo and KDSV"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Forest gaps filled from ESA WorldCover 2021 v200",
+      "url": "https://esa-worldcover.org/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo · NWS Buffalo and KDSV",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T11:15:00.000Z",
+    "by": "convert/convert.mjs",
+    "osm": "2026-12-27T11:10:02Z",
+    "elevation": [
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_Southwest_2_Co_2016/TIFF/USGS_one_meter_x26y472_NY_Southwest_2_Co_2016.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_Southwest_2_Co_2016/TIFF/USGS_one_meter_x27y472_NY_Southwest_2_Co_2016.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_Southwest_2_Co_2016/TIFF/USGS_one_meter_x27y470_NY_Southwest_2_Co_2016.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_Southwest_2_Co_2016/TIFF/USGS_one_meter_x25y471_NY_Southwest_2_Co_2016.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_Southwest_2_Co_2016/TIFF/USGS_one_meter_x25y470_NY_Southwest_2_Co_2016.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_Southwest_2_Co_2016/TIFF/USGS_one_meter_x26y471_NY_Southwest_2_Co_2016.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_Southwest_2_Co_2016/TIFF/USGS_one_meter_x27y471_NY_Southwest_2_Co_2016.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_Southwest_2_Co_2016/TIFF/USGS_one_meter_x25y472_NY_Southwest_2_Co_2016.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_Southwest_2_Co_2016/TIFF/USGS_one_meter_x26y470_NY_Southwest_2_Co_2016.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_Southwest_B2_2017/TIFF/USGS_one_meter_x25y472_NY_Southwest_B2_2017.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_Southwest_B2_2017/TIFF/USGS_one_meter_x25y471_NY_Southwest_B2_2017.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_SouthwestNY_2017_A17/TIFF/USGS_1M_18_x25y470_NY_SouthwestNY_2017_A17.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_3County_2019_A19/TIFF/USGS_1M_18_x26y472_NY_3County_2019_A19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_3County_2019_A19/TIFF/USGS_1M_18_x26y471_NY_3County_2019_A19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_3County_2019_A19/TIFF/USGS_1M_18_x27y472_NY_3County_2019_A19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_3County_2019_A19/TIFF/USGS_1M_18_x25y472_NY_3County_2019_A19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_3County_2019_A19/TIFF/USGS_1M_18_x27y471_NY_3County_2019_A19.tif"
+    ],
+    "warnings": [
+      "Status and waits are illustrative. Terrain flags and winter route access are unverified."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

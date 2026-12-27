@@ -1,0 +1,267 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "crotched-mountain",
+  "slug": "crotched-mountain",
+  "name": "Crotched Mountain",
+  "region": "Ice Coast",
+  "state": "New Hampshire",
+  "country": "US",
+  "website": "https://www.crotchedmtn.com/",
+  "center": [
+    43.00868,
+    -71.87901
+  ],
+  "bounds": [
+    -71.95260254262234,
+    42.95467119656504,
+    -71.80541745737764,
+    43.06268880343496
+  ],
+  "timezone": "America/New_York",
+  "projection": {
+    "origin": [
+      43.00868,
+      -71.87901
+    ],
+    "metersPerDegree": [
+      111093,
+      81530
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 585,
+    "base_m": 315
+  },
+  "stats": {
+    "lifts": 5,
+    "trails": 28,
+    "vertical_m": 270,
+    "glades": 4,
+    "steep32": 3,
+    "steep38": 0,
+    "cliffCells2m": 3468,
+    "lit": 25
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit runs"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Crotched Mountain",
+      "point": [
+        416,
+        1154
+      ]
+    },
+    {
+      "name": "Crotched Base Lodge",
+      "point": [
+        20,
+        -383
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Crotched Mountain",
+      "target": [
+        23,
+        73
+      ],
+      "elevation_m": 378.38709677419354,
+      "eye": [
+        -465,
+        1273,
+        -2075
+      ],
+      "narrow": {
+        "target": [
+          -76,
+          137
+        ],
+        "elevation_m": 412.58064516129036,
+        "eye": [
+          -315,
+          1322,
+          -2107
+        ]
+      },
+      "readout": [
+        416,
+        1154
+      ],
+      "width_m": 3098,
+      "icon": "peak"
+    },
+    {
+      "name": "Crotched Rocket",
+      "target": [
+        80,
+        121
+      ],
+      "elevation_m": 459.0322580645161,
+      "eye": [
+        570,
+        560,
+        -1060
+      ],
+      "readout": [
+        80,
+        121
+      ],
+      "width_m": 1659,
+      "icon": "camera"
+    },
+    {
+      "name": "West Double",
+      "target": [
+        -229,
+        -52
+      ],
+      "elevation_m": 401.61290322580646,
+      "eye": [
+        -646,
+        527,
+        -918
+      ],
+      "readout": [
+        -229,
+        -52
+      ],
+      "width_m": 1550,
+      "icon": "camera"
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        15,
+        130
+      ],
+      "elevation_m": 445.48387096774195,
+      "eye": [
+        0,
+        2310,
+        1
+      ],
+      "readout": [
+        15,
+        130
+      ],
+      "width_m": 2888,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        42.998292,
+        -71.873908
+      ],
+      "elevation_m": 627
+    },
+    "base": {
+      "coordinates": [
+        43.012128,
+        -71.878765
+      ],
+      "elevation_m": 319
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/GYX/24,18/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KAFN/observations?limit=100",
+      "label": "NWS Gray and KAFN"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo · NWS Gray and KAFN",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "© OpenStreetMap contributors, ODbL 1.0"
+  },
+  "generated": {
+    "at": "2026-12-27T12:14:40.062Z",
+    "by": "scripts/engine.mjs",
+    "osm": "2026-12-26T21:21:21Z",
+    "elevation": [
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_Coastal_2019_B19/TIFF/USGS_1M_19_x27y477_NH_Coastal_2019_B19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_Coastal_2019_B19/TIFF/USGS_1M_19_x27y476_NH_Coastal_2019_B19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_Coastal_2019_B19/TIFF/USGS_1M_19_x27y478_NH_Coastal_2019_B19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_Coastal_2019_B19/TIFF/USGS_1M_19_x26y477_NH_Coastal_2019_B19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_Coastal_2019_B19/TIFF/USGS_1M_19_x26y476_NH_Coastal_2019_B19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_Coastal_2019_B19/TIFF/USGS_1M_19_x26y478_NH_Coastal_2019_B19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_CT_RiverNorthL6_2015/TIFF/USGS_one_meter_x25y477_NH_CT_RiverNorthL6_2015.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_CT_RiverNorthL6_2015/TIFF/USGS_one_meter_x25y478_NH_CT_RiverNorthL6_2015.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_CT_RiverNorthL6_2015/TIFF/USGS_one_meter_x26y477_NH_CT_RiverNorthL6_2015.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_CT_RiverNorthL6_2015/TIFF/USGS_one_meter_x26y476_NH_CT_RiverNorthL6_2015.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_CT_RiverNorthL6_2015/TIFF/USGS_one_meter_x26y478_NH_CT_RiverNorthL6_2015.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_CT_RiverNorthL6_2015/TIFF/USGS_one_meter_x27y478_NH_CT_RiverNorthL6_2015.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_CT_RiverNorthL6_2015/TIFF/USGS_one_meter_x25y476_NH_CT_RiverNorthL6_2015.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_CT_RiverNorthL6_P1_2015/TIFF/USGS_one_meter_x27y478_NH_CT_RiverNorthL6_P1_2015.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_CT_RiverNorthL6_P1_2015/TIFF/USGS_one_meter_x26y476_NH_CT_RiverNorthL6_P1_2015.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_CT_RiverNorthL6_P1_2015/TIFF/USGS_one_meter_x26y478_NH_CT_RiverNorthL6_P1_2015.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_CT_RiverNorthL6_P1_2015/TIFF/USGS_one_meter_x25y477_NH_CT_RiverNorthL6_P1_2015.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_CT_RiverNorthL6_P1_2015/TIFF/USGS_one_meter_x26y477_NH_CT_RiverNorthL6_P1_2015.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_CT_RiverNorthL6_P1_2015/TIFF/USGS_one_meter_x25y478_NH_CT_RiverNorthL6_P1_2015.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_CT_RiverNorthL6_P1_2015/TIFF/USGS_one_meter_x25y476_NH_CT_RiverNorthL6_P1_2015.tif"
+    ],
+    "warnings": [
+      "Status and waits are illustrative. Terrain flags and winter route access are unverified."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

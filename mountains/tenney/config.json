@@ -1,0 +1,269 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "tenney",
+  "name": "Tenney Mountain",
+  "slug": "tenney",
+  "region": "Ice Coast",
+  "state": "New Hampshire",
+  "country": "US",
+  "website": "https://www.skitenney.com/",
+  "center": [
+    43.74458,
+    -71.77053
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -71.78477,
+    43.73793,
+    -71.75912,
+    43.74973
+  ],
+  "elevation": {
+    "summit_m": 653,
+    "base_m": 224
+  },
+  "lifts": {
+    "568785740": {
+      "name": "Hornet Double",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain",
+      "minutes": 15
+    },
+    "568785761": {
+      "name": "Eclipse Triple",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain",
+      "minutes": 7
+    },
+    "777796759": {
+      "name": "Terrain park rope tow",
+      "archetype": "surface",
+      "surface": "rope",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "777796763": {
+      "name": "Platter Pull",
+      "archetype": "surface",
+      "surface": "platter",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "trails": {
+    "777796776": {
+      "glade": true
+    },
+    "777796777": {
+      "glade": true
+    },
+    "777796779": {
+      "glade": true
+    },
+    "777796780": {
+      "glade": true
+    },
+    "1485019134": {
+      "glade": true
+    }
+  },
+  "routes": {
+    "146403173": {
+      "name": "Fauver Link Trail",
+      "kind": "hike"
+    },
+    "146403175": {
+      "name": "Sutherland Trail",
+      "kind": "hike"
+    },
+    "146403177": {
+      "name": "To Pike's Peak",
+      "kind": "hike"
+    },
+    "567223891": {
+      "name": "Little Pond Trail",
+      "kind": "hike"
+    },
+    "567223892": {
+      "name": "Cliffs Lookout",
+      "kind": "hike"
+    },
+    "567223894": {
+      "name": "Bald Knob Trail",
+      "kind": "hike"
+    },
+    "567223895": {
+      "name": "High Pasture Loop",
+      "kind": "hike"
+    },
+    "877543040": {
+      "name": "Fauver East Trail",
+      "kind": "hike"
+    },
+    "877543041": {
+      "name": "Fauver East Trail",
+      "kind": "hike"
+    },
+    "878752056": {
+      "name": "High Pasture Loop",
+      "kind": "hike"
+    },
+    "1005412332": {
+      "name": "Plymouth Mountain Trail",
+      "kind": "hike"
+    }
+  },
+  "lodges": {
+    "Tenney Base Lodge": {
+      "name": "Tenney Base Lodge",
+      "description": "Beside the Hornet Double. The lodge location is approximate and follows the FEMA building footprint.",
+      "dining": "Check current services and hours locally.",
+      "services": "Tenney Mountain base area",
+      "url": "https://www.skitenney.com/"
+    }
+  },
+  "places": {
+    "Hornet summit": {
+      "kind": "station",
+      "coordinates": [
+        43.738523,
+        -71.783193
+      ]
+    }
+  },
+  "roads": [
+    "Tenney Mountain Road",
+    "Tenney Mountain Highway",
+    "Eagles Nest Road",
+    "Rumney Route 25",
+    "Moosilauke Road",
+    "Mayhew Turnpike",
+    "Tenney Brook Road",
+    "Route 25"
+  ],
+  "areas": [
+    {
+      "name": "Base Lodge",
+      "coordinates": [
+        43.746812,
+        -71.765291
+      ]
+    },
+    {
+      "name": "Tenney",
+      "coordinates": [
+        43.738208,
+        -71.791138
+      ]
+    },
+    {
+      "name": "Hornet",
+      "coordinates": [
+        43.738523,
+        -71.783193
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Tenney",
+      "target": [
+        -140,
+        10
+      ],
+      "elevation_m": 420.9677419354839,
+      "eye": [
+        2849,
+        1453,
+        -1975
+      ],
+      "width_m": 4699,
+      "narrow": {
+        "target": [
+          -170,
+          85
+        ],
+        "elevation_m": 437.0967741935484,
+        "eye": [
+          2920,
+          1530,
+          -1530
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Hornet",
+      "target": [
+        -595,
+        270
+      ],
+      "elevation_m": 540.3225806451613,
+      "eye": [
+        1110,
+        670,
+        -800
+      ],
+      "width_m": 1904,
+      "icon": "camera"
+    },
+    {
+      "name": "Eclipse",
+      "target": [
+        -85,
+        -375
+      ],
+      "elevation_m": 333.8709677419355,
+      "eye": [
+        810,
+        660,
+        -1370
+      ],
+      "width_m": 2154,
+      "icon": "camera"
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        -160,
+        15
+      ],
+      "elevation_m": 437.0967741935484,
+      "eye": [
+        0,
+        3460,
+        1
+      ],
+      "width_m": 4325,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        43.738523,
+        -71.783193
+      ],
+      "elevation_m": 653
+    },
+    "base": {
+      "coordinates": [
+        43.746812,
+        -71.765291
+      ],
+      "elevation_m": 271
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/GYX/21,52/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/K1P1/observations?limit=240",
+      "label": "NWS Gray and K1P1"
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"360611668","name":"Quad débrayable","path":[[351,391],[259,200],[230,142],[197,72],[140,-45],[87,-156],[55,-222]],"archetype":"quad","seats":4,"detachable":true,"rise_m":201,"minutes":2.4,"estimated":true,"terminal":"plain"},
+{"id":"360611669","name":"Triple","path":[[295,353],[242,239],[206,163],[173,92],[115,-31],[99,-66],[64,-140],[29,-214]],"archetype":"triple","seats":3,"detachable":false,"rise_m":199,"minutes":4.8,"estimated":true,"terminal":"plain"},
+{"id":"360611670","name":"Millepieds","path":[[-473,254],[-441,158],[-373,-49],[-346,-127],[-282,-319],[-262,-378],[-251,-410]],"archetype":"quad","seats":4,"detachable":false,"rise_m":172,"minutes":5.2,"estimated":true,"terminal":"plain"}
+]
+}

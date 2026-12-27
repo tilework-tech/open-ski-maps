@@ -1,0 +1,252 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "jack-frost",
+  "slug": "jack-frost",
+  "name": "Jack Frost Mountain Resort",
+  "region": "Ice Coast",
+  "state": "Pennsylvania",
+  "country": "US",
+  "website": "https://www.jfbb.com/",
+  "center": [
+    41.11026,
+    -75.65176
+  ],
+  "bounds": [
+    -75.72319282338233,
+    41.05623320270854,
+    -75.58032717661766,
+    41.16428679729145
+  ],
+  "timezone": "America/New_York",
+  "projection": {
+    "origin": [
+      41.11026,
+      -75.65176
+    ],
+    "metersPerDegree": [
+      111056,
+      83995
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 604,
+    "base_m": 444
+  },
+  "stats": {
+    "lifts": 7,
+    "trails": 21,
+    "vertical_m": 160,
+    "trailLength_km": 9.1,
+    "easy": 5,
+    "intermediate": 8,
+    "advanced": 8,
+    "expert": 0,
+    "glades": 1,
+    "lit": 0,
+    "longestRun_m": 793
+  },
+  "nightSkiing": {
+    "available": null,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Main lodge",
+      "point": [
+        -150,
+        312
+      ]
+    },
+    {
+      "name": "Lift top",
+      "point": [
+        341,
+        364
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Jack Frost",
+      "target": [
+        10,
+        -35
+      ],
+      "elevation_m": 456.45161290322585,
+      "eye": [
+        248,
+        967,
+        -1436
+      ],
+      "width_m": 2186,
+      "narrow": {
+        "target": [
+          10,
+          -30
+        ],
+        "elevation_m": 443.5483870967742,
+        "eye": [
+          285,
+          1060,
+          -2010
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "East Mountain",
+      "target": [
+        300,
+        -25
+      ],
+      "elevation_m": 544.8387096774194,
+      "eye": [
+        306,
+        570,
+        -990
+      ],
+      "width_m": 1478,
+      "icon": "camera"
+    },
+    {
+      "name": "West slopes",
+      "target": [
+        -253,
+        -56
+      ],
+      "elevation_m": 553.2258064516129,
+      "eye": [
+        -415,
+        535,
+        -775
+      ],
+      "width_m": 1286,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        0,
+        0
+      ],
+      "elevation_m": 533.8709677419355,
+      "eye": [
+        0,
+        1840,
+        1
+      ],
+      "width_m": 2300,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        41.106982,
+        -75.6477
+      ],
+      "elevation_m": 604
+    },
+    "base": {
+      "coordinates": [
+        41.114186,
+        -75.648498
+      ],
+      "elevation_m": 444
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/PHI/26,128/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KMPO/observations?limit=240",
+      "label": "NWS Mount Holly and KMPO"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Forest gaps filled from ESA WorldCover 2021 v200",
+      "url": "https://esa-worldcover.org/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo · NWS Mount Holly and KMPO",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T11:15:00.000Z",
+    "by": "convert/convert.mjs",
+    "osm": "2026-12-27T11:10:02Z",
+    "elevation": [
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/PA_LuzerneCounty_2018/TIFF/USGS_one_meter_x43y456_PA_LuzerneCounty_2018.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/PA_3_County_South_Central_2018_D18/TIFF/USGS_1M_18_x43y456_PA_3_County_South_Central_2018_D18.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/PA_3_County_South_Central_2018_D18/TIFF/USGS_1M_18_x44y456_PA_3_County_South_Central_2018_D18.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/PA_3_County_South_Central_2018_D18/TIFF/USGS_1M_18_x43y455_PA_3_County_South_Central_2018_D18.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/PA_Northcentral_2019_B19/TIFF/USGS_1M_18_x43y456_PA_Northcentral_2019_B19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/PA_Northcentral_2019_B19/TIFF/USGS_1M_18_x44y456_PA_Northcentral_2019_B19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/PA_Northcentral_2019_B19/TIFF/USGS_1M_18_x45y456_PA_Northcentral_2019_B19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/PA_Northcentral_2019_B19/TIFF/USGS_1M_18_x45y455_PA_Northcentral_2019_B19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/PA_Northcentral_2019_B19/TIFF/USGS_1M_18_x43y455_PA_Northcentral_2019_B19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/PA_Northcentral_2019_B19/TIFF/USGS_1M_18_x44y455_PA_Northcentral_2019_B19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/PA_17County_D24/TIFF/USGS_1M_18_x43y455_PA_17County_D24.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/PA_17County_D24/TIFF/USGS_1M_18_x43y456_PA_17County_D24.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/PA_17County_D24/TIFF/USGS_1M_18_x44y456_PA_17County_D24.tif"
+    ],
+    "warnings": [
+      "Status and waits are illustrative. Terrain flags and winter route access are unverified."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

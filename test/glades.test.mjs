@@ -20,7 +20,15 @@ function shades(slug) {
     };
   return { pack, at };
 }
-for (const slug of ["ragged-mountain", "belleayre", "bromley", "stowe"])
+for (const slug of [
+  "ragged-mountain",
+  "belleayre",
+  "bromley",
+  "stowe",
+  "titus-mountain",
+  "canaan-valley",
+  "camden-snow-bowl",
+])
   test(slug + " glades are thinned once", () => {
     const { pack, at } = shades(slug);
     const found = [];

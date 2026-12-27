@@ -1,0 +1,12 @@
+[
+  {
+    "id": "whaleback-mountain-access",
+    "targetType": "lodge",
+    "targetId": "252785554",
+    "title": "Access and coverage",
+    "body": "Only segments with positive OSM lighting tags glow. Lower Ivory Run has both lit and unlit sections. Check posted hours and the marked uphill track before starting out.",
+    "category": "access",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T10:09:00Z"
+  }
+]

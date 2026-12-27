@@ -1,0 +1,250 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "plattekill",
+  "slug": "plattekill",
+  "name": "Plattekill Mountain",
+  "region": "Ice Coast",
+  "state": "New York",
+  "country": "US",
+  "website": "https://plattekill.com/",
+  "center": [
+    42.28738,
+    -74.65691
+  ],
+  "bounds": [
+    -74.7296575538635,
+    42.233364389488564,
+    -74.58416244613649,
+    42.341395610511434
+  ],
+  "timezone": "America/New_York",
+  "projection": {
+    "origin": [
+      42.28738,
+      -74.65691
+    ],
+    "metersPerDegree": [
+      111079,
+      82477
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 1009,
+    "base_m": 711
+  },
+  "stats": {
+    "lifts": 2,
+    "trails": 34,
+    "vertical_m": 298,
+    "glades": 1,
+    "steep32": 11,
+    "steep38": 5,
+    "cliffCells2m": 1818,
+    "lit": 0
+  },
+  "nightSkiing": {
+    "available": null
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "North Plattekill",
+      "point": [
+        -546,
+        206
+      ]
+    },
+    {
+      "name": "Plattekill Base Lodge",
+      "point": [
+        301,
+        -326
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Plattekill",
+      "target": [
+        0,
+        -68
+      ],
+      "elevation_m": 781.6129032258065,
+      "eye": [
+        2170,
+        1273,
+        -391
+      ],
+      "narrow": {
+        "target": [
+          -51,
+          -193
+        ],
+        "elevation_m": 877.741935483871,
+        "eye": [
+          4152,
+          2041,
+          -260
+        ]
+      },
+      "readout": [
+        -546,
+        206
+      ],
+      "width_m": 3183,
+      "icon": "peak"
+    },
+    {
+      "name": "Blockbuster",
+      "target": [
+        -40,
+        -320
+      ],
+      "elevation_m": 856.4516129032259,
+      "eye": [
+        1170,
+        540,
+        -560
+      ],
+      "readout": [
+        -40,
+        -320
+      ],
+      "width_m": 1756,
+      "icon": "camera"
+    },
+    {
+      "name": "Sunshine Triple",
+      "target": [
+        -78,
+        -575
+      ],
+      "elevation_m": 882.9032258064516,
+      "eye": [
+        1210,
+        650,
+        480
+      ],
+      "readout": [
+        -78,
+        -575
+      ],
+      "width_m": 1819,
+      "icon": "camera"
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        -35,
+        -126
+      ],
+      "elevation_m": 882.258064516129,
+      "eye": [
+        0,
+        3120,
+        1
+      ],
+      "readout": [
+        -35,
+        -126
+      ],
+      "width_m": 3900,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        42.285525,
+        -74.66353
+      ],
+      "elevation_m": 1009
+    },
+    "base": {
+      "coordinates": [
+        42.290315,
+        -74.65326
+      ],
+      "elevation_m": 715
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/BGM/107,72/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KMSV/observations?limit=100",
+      "label": "NWS Binghamton and KMSV"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo · NWS Binghamton and KMSV",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "© OpenStreetMap contributors, ODbL 1.0"
+  },
+  "generated": {
+    "at": "2026-12-27T12:14:43.092Z",
+    "by": "scripts/engine.mjs",
+    "osm": "2026-12-26T21:21:21Z",
+    "elevation": [
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_FEMAR2_Central_2018_D19/TIFF/USGS_1M_18_x52y469_NY_FEMAR2_Central_2018_D19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_FEMAR2_Central_2018_D19/TIFF/USGS_1M_18_x52y468_NY_FEMAR2_Central_2018_D19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_FEMAR2_Central_2018_D19/TIFF/USGS_1M_18_x53y468_NY_FEMAR2_Central_2018_D19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_FEMAR2_Central_2018_D19/TIFF/USGS_1M_18_x53y469_NY_FEMAR2_Central_2018_D19.tif"
+    ],
+    "warnings": [
+      "Status and waits are illustrative. Terrain flags and winter route access are unverified."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

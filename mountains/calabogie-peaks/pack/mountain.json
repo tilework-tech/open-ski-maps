@@ -1,0 +1,245 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "calabogie-peaks",
+  "slug": "calabogie-peaks",
+  "name": "Calabogie Peaks",
+  "region": "Ice Coast",
+  "state": "Ontario",
+  "country": "CA",
+  "website": "https://www.calabogie.com/",
+  "center": [
+    45.26992,
+    -76.78608
+  ],
+  "bounds": [
+    -76.86266629360632,
+    45.2159194599946,
+    -76.70949370639367,
+    45.323920540005396
+  ],
+  "timezone": "America/Toronto",
+  "projection": {
+    "origin": [
+      45.26992,
+      -76.78608
+    ],
+    "metersPerDegree": [
+      111110,
+      78343
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 372,
+    "base_m": 158
+  },
+  "stats": {
+    "lifts": 3,
+    "trails": 27,
+    "vertical_m": 214,
+    "trailLength_km": 13.9,
+    "easy": 10,
+    "intermediate": 11,
+    "advanced": 6,
+    "expert": 0,
+    "glades": 0,
+    "lit": 0,
+    "longestRun_m": 2005,
+    "areas": 1
+  },
+  "nightSkiing": {
+    "available": null,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Base Lodge",
+      "point": [
+        230,
+        -509
+      ]
+    },
+    {
+      "name": "Top Hut",
+      "point": [
+        24,
+        680
+      ]
+    },
+    {
+      "name": "Dicksons",
+      "point": [
+        -102,
+        779
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        35,
+        40
+      ],
+      "elevation_m": 216.4516129032258,
+      "eye": [
+        530,
+        1150,
+        -2260
+      ],
+      "icon": "peak",
+      "width_m": 3238,
+      "narrow": {
+        "target": [
+          0,
+          15
+        ],
+        "elevation_m": 264.8387096774194,
+        "eye": [
+          430,
+          1120,
+          -2110
+        ]
+      }
+    },
+    {
+      "name": "Lakeview",
+      "target": [
+        100,
+        280
+      ],
+      "elevation_m": 285.48387096774195,
+      "eye": [
+        700,
+        670,
+        -930
+      ],
+      "icon": "camera",
+      "width_m": 1679
+    },
+    {
+      "name": "Solar",
+      "target": [
+        -145,
+        -75
+      ],
+      "elevation_m": 266.1290322580645,
+      "eye": [
+        -550,
+        730,
+        -1000
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 1693
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        0,
+        0
+      ],
+      "elevation_m": 262.90322580645164,
+      "eye": [
+        0,
+        4100,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 5125
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        45.262909,
+        -76.787382
+      ],
+      "elevation_m": 375
+    },
+    "base": {
+      "coordinates": [
+        45.274501,
+        -76.783144
+      ],
+      "elevation_m": 159
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Lidar from NRCan HRDEM. Contains information licensed under the Open Government Licence – Canada",
+      "url": "https://open.canada.ca/data/dataset/957782bf-847c-4644-a757-e383c0057995",
+      "license": "OGL-Canada-2.0"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS",
+      "url": "https://registry.opendata.aws/terrain-tiles/"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T11:15:00.000Z",
+    "by": "convert/convert.mjs",
+    "osm": "2026-12-27T11:00:00Z",
+    "elevation": [
+      "https://canelevation-dem.s3.ca-central-1.amazonaws.com/hrdem-lidar/ON-SPL_ON_Renfrew_UTM18_2022-1m-dtm.tif"
+    ],
+    "warnings": [
+      "Status and waits are illustrative. Terrain flags and winter route access are unverified."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

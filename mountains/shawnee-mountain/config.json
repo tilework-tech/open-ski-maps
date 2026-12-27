@@ -1,0 +1,353 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "shawnee-mountain",
+  "name": "Shawnee Mountain",
+  "slug": "shawnee-mountain",
+  "region": "Ice Coast",
+  "state": "Pennsylvania",
+  "country": "US",
+  "website": "https://shawneemt.com/",
+  "center": [
+    41.035179,
+    -75.079917
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -75.08498,
+    41.02889,
+    -75.07129,
+    41.04106
+  ],
+  "elevation": {
+    "summit_m": 351,
+    "base_m": 145
+  },
+  "lifts": {
+    "246011919": {
+      "name": "D Double",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "246011921": {
+      "name": "B Quad",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "246011922": {
+      "name": "G Double",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "246011923": {
+      "name": "Tomahawk Express",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": true,
+      "terminal": "plain"
+    },
+    "246011925": {
+      "name": "E Double",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "246011926": {
+      "name": "F Double",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "256657079": {
+      "name": "Skiwee",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "256657080": {
+      "name": "H Carpet",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "256657081": {
+      "name": "I Carpet",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "256657082": null
+  },
+  "trails": {
+    "1573184962": {
+      "difficulty": "easy"
+    }
+  },
+  "corridors": {
+    "2007688": "Appalachian Trail",
+    "16736131": "Buckwood Trail",
+    "18326382": "Appalachian Trail",
+    "19899646": "Hidden Lake Trail"
+  },
+  "routes": {
+    "16102693": {
+      "name": "Appalachian Trail · Waring Drive",
+      "kind": "hike"
+    },
+    "16127189": {
+      "name": "Appalachian Trail · Delaware Avenue",
+      "kind": "hike"
+    },
+    "52030604": {
+      "name": "Appalachian Trail",
+      "kind": "hike"
+    },
+    "62212681": {
+      "name": "Appalachian Trail · Mountain Road",
+      "kind": "hike"
+    },
+    "62212686": {
+      "name": "Appalachian Trail",
+      "kind": "hike"
+    },
+    "360363724": {
+      "name": "Appalachian Trail · Lake Road",
+      "kind": "hike"
+    },
+    "698923675": {
+      "name": "Appalachian Trail",
+      "kind": "hike"
+    },
+    "717174524": {
+      "name": "McDade Recreational Trail",
+      "kind": "hike"
+    },
+    "717174525": {
+      "name": "McDade Recreational Trail",
+      "kind": "hike"
+    },
+    "798269251": {
+      "name": "Buckwood Trail",
+      "kind": "hike"
+    },
+    "800402363": {
+      "name": "Hidden Lake Trail",
+      "kind": "hike"
+    },
+    "800650382": {
+      "name": "McDade Recreational Trail",
+      "kind": "hike"
+    },
+    "800650383": {
+      "name": "McDade Recreational Trail",
+      "kind": "hike"
+    },
+    "1003167736": {
+      "name": "Appalachian Trail",
+      "kind": "hike"
+    },
+    "1454782481": {
+      "name": "Hidden Lake Trail",
+      "kind": "hike"
+    },
+    "1454782482": {
+      "name": "Hidden Lake Trail",
+      "kind": "hike"
+    },
+    "1454782484": {
+      "name": "Hidden Lake Trail",
+      "kind": "hike"
+    },
+    "1454782487": {
+      "name": "Hidden Lake Trail",
+      "kind": "hike"
+    },
+    "1454782488": {
+      "name": "Hidden Lake Trail",
+      "kind": "hike"
+    },
+    "1454789321": {
+      "name": "Hidden Lake Trail",
+      "kind": "hike"
+    },
+    "1485788127": {
+      "name": "Appalachian Trail",
+      "kind": "hike"
+    },
+    "1485788130": {
+      "name": "Buckwood Trail",
+      "kind": "hike"
+    },
+    "1485788131": {
+      "name": "Buckwood Trail · Sunfish Pond Fire Road/Buckwood Trail",
+      "kind": "hike"
+    }
+  },
+  "lodges": {
+    "280049909": {
+      "name": "Hope Lodge",
+      "description": "At the base of Shawnee Mountain.",
+      "dining": "Cafeteria and a stone fireplace.",
+      "services": "East Stroudsburg, PA",
+      "url": "https://shawneemt.com/"
+    },
+    "280049911": {
+      "name": "Summit Lodge",
+      "description": "Near the top of Tomahawk Express.",
+      "dining": "Refreshments on selected weekends and holidays.",
+      "services": "East Stroudsburg, PA",
+      "url": "https://shawneemt.com/"
+    }
+  },
+  "places": {
+    "Tomahawk landing": {
+      "kind": "station",
+      "coordinates": [
+        41.033936,
+        -75.073115
+      ]
+    }
+  },
+  "roads": [
+    "Keystone Tollway",
+    "Z. H. Confair Memorial Highway",
+    "Milford Road",
+    "Seven Bridge Road",
+    "Fruchey Road",
+    "Foxtown Hill Road",
+    "Shawnee Valley Drive",
+    "Broad Street",
+    "Marshalls Creek Bypass",
+    "Summit Lodge Lane",
+    "Hollow Road"
+  ],
+  "areas": [
+    {
+      "name": "Hope",
+      "coordinates": [
+        41.038952,
+        -75.082391
+      ]
+    },
+    {
+      "name": "Summit",
+      "coordinates": [
+        41.033837,
+        -75.072461
+      ]
+    },
+    {
+      "name": "Tomahawk",
+      "coordinates": [
+        41.033936,
+        -75.073115
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Shawnee",
+      "target": [
+        35,
+        -55
+      ],
+      "elevation_m": 188.70967741935488,
+      "eye": [
+        -800,
+        850,
+        -1650
+      ],
+      "width_m": 2526,
+      "narrow": {
+        "target": [
+          30,
+          -5
+        ],
+        "elevation_m": 240.32258064516128,
+        "eye": [
+          -1010,
+          1000,
+          -2415
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Tomahawk",
+      "target": [
+        295,
+        -95
+      ],
+      "elevation_m": 333.8709677419355,
+      "eye": [
+        -465,
+        505,
+        -665
+      ],
+      "width_m": 1195,
+      "icon": "camera"
+    },
+    {
+      "name": "Learning area",
+      "target": [
+        -265,
+        -275
+      ],
+      "elevation_m": 237.0967741935484,
+      "eye": [
+        -180,
+        218,
+        -378
+      ],
+      "width_m": 590,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        80,
+        0
+      ],
+      "elevation_m": 317.741935483871,
+      "eye": [
+        0,
+        2240,
+        1
+      ],
+      "width_m": 2800,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        41.033936,
+        -75.073115
+      ],
+      "elevation_m": 349
+    },
+    "base": {
+      "coordinates": [
+        41.038952,
+        -75.082391
+      ],
+      "elevation_m": 145
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/PHI/46,128/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KMPO/observations?limit=500",
+      "label": "NWS Mount Holly and KMPO"
+    }
+  }
+}

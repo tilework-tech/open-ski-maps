@@ -1,0 +1,27 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"390159178","name":"Frosty","difficulty":"easy","path":[[-363,281],[-438,28]],"lit":false,"glade":false,"length_m":265,"drop_m":26,"maxSlope_deg":13},
+{"id":"390159179","name":"Snowmonster Alley","difficulty":"novice","path":[[-148,231],[-142,265]],"lit":false,"glade":false,"length_m":35,"drop_m":1,"maxSlope_deg":4},
+{"id":"390159180","name":"Powder Puff","difficulty":"easy","path":[[-316,287],[-362,41]],"lit":false,"glade":false,"length_m":252,"drop_m":25,"maxSlope_deg":9},
+{"id":"390159181","name":"Snowflake","difficulty":"easy","path":[[-261,287],[-272,33]],"lit":false,"glade":false,"length_m":256,"drop_m":26,"maxSlope_deg":10},
+{"id":"390159182","name":"Ski School Discovery Slope","difficulty":"novice","path":[[-226,317],[-330,309]],"lit":false,"glade":false,"length_m":104,"drop_m":4,"maxSlope_deg":8},
+{"id":"390159183","name":"Ridge Run","difficulty":"intermediate","path":[[-452,1],[-382,-127],[-413,-198],[-374,-284],[-282,-359],[-180,-438],[-174,-480]],"lit":false,"glade":false,"length_m":614,"drop_m":81,"maxSlope_deg":16},
+{"id":"390159184","name":"Easy Rider","difficulty":"intermediate","path":[[-416,20],[-399,-36],[-343,-117],[-363,-169],[-374,-207],[-328,-268],[-314,-313]],"lit":false,"glade":false,"length_m":381,"drop_m":60,"maxSlope_deg":15},
+{"id":"390159185","name":"Jane's Lane","difficulty":"intermediate","path":[[-199,277],[-198,176],[-228,47],[-234,-11],[-217,-79],[-231,-118],[-239,-151],[-220,-181],[-224,-204],[-232,-224],[-245,-272],[-237,-377]],"lit":false,"glade":false,"length_m":682,"drop_m":106,"maxSlope_deg":21},
+{"id":"390160773","name":"Lehigh","difficulty":"intermediate","path":[[-89,249],[-131,168],[-155,46],[-151,-158],[-140,-376],[-28,-468]],"lit":false,"glade":false,"length_m":793,"drop_m":119,"maxSlope_deg":21},
+{"id":"390160774","name":"One Park","difficulty":"intermediate","path":[[-74,246],[-91,138],[-110,-43],[-89,-146],[-78,-300],[-46,-402],[-16,-459]],"lit":false,"glade":false,"length_m":733,"drop_m":119,"maxSlope_deg":23},
+{"id":"390160775","name":"Exhibition","difficulty":"intermediate","path":[[-15,224],[-12,124],[-45,-41],[8,-300],[43,-356],[18,-459]],"lit":false,"glade":false,"length_m":716,"drop_m":119,"maxSlope_deg":19},
+{"id":"390160776","name":"Dematte's Demise","difficulty":"intermediate","path":[[-9,220],[12,126],[36,54],[18,9],[17,-41],[33,-110],[48,-148],[60,-177],[62,-247],[53,-352],[105,-456]],"lit":false,"glade":false,"length_m":717,"drop_m":126,"maxSlope_deg":18},
+{"id":"390160777","name":"Thunderbolt","difficulty":"advanced","path":[[24,210],[40,136],[80,34],[62,-27],[79,-57],[97,-140],[117,-192],[146,-267],[164,-364],[158,-424]],"lit":false,"glade":false,"length_m":676,"drop_m":127,"maxSlope_deg":23},
+{"id":"390160778","name":"Challenge","difficulty":"advanced","path":[[68,227],[96,183],[110,132],[139,54],[143,-3],[160,-61],[179,-88],[204,-135],[198,-233],[227,-321],[206,-415]],"lit":false,"glade":false,"length_m":693,"drop_m":130,"maxSlope_deg":28},
+{"id":"390160779","name":"Thunderbolt Glades","difficulty":"advanced","path":[[67,221],[81,55]],"lit":false,"glade":true,"length_m":168,"drop_m":26,"maxSlope_deg":22},
+{"id":"390160780","name":"Sno Chute","difficulty":"intermediate","path":[[331,378],[325,372],[315,364],[306,356],[283,332],[234,298],[184,270]],"lit":false,"glade":false,"length_m":185,"drop_m":20,"maxSlope_deg":22},
+{"id":"390160781","name":"River Shot","difficulty":"advanced","path":[[307,83],[293,25],[312,-37],[359,-172],[339,-253],[322,-310],[330,-402],[306,-440]],"lit":false,"glade":false,"length_m":562,"drop_m":105,"maxSlope_deg":28},
+{"id":"390160782","name":"Floyd's Folly","difficulty":"advanced","path":[[344,86],[405,10],[453,-75],[422,-143],[370,-209]],"lit":false,"glade":false,"length_m":368,"drop_m":85,"maxSlope_deg":32},
+{"id":"390160783","name":"Telstar","difficulty":"advanced","path":[[346,385],[393,370],[447,312],[473,260],[452,206],[364,122]],"lit":false,"glade":false,"length_m":370,"drop_m":50,"maxSlope_deg":18},
+{"id":"390160784","name":"Solitude","difficulty":"advanced","path":[[406,331],[403,317],[399,296],[378,267],[365,232],[358,197],[358,166],[360,137],[352,107]],"lit":false,"glade":false,"length_m":239,"drop_m":34,"maxSlope_deg":23},
+{"id":"390160785","name":"Lightning","difficulty":"advanced","path":[[348,383],[374,374],[377,359],[382,313],[339,274],[293,170],[312,108]],"lit":false,"glade":false,"length_m":331,"drop_m":51,"maxSlope_deg":22}
+]
+}

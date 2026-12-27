@@ -1,0 +1,238 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "ski-sundown",
+  "slug": "ski-sundown",
+  "name": "Ski Sundown",
+  "region": "Ice Coast",
+  "state": "Connecticut",
+  "country": "US",
+  "website": "https://skisundown.com/",
+  "center": [
+    41.88293,
+    -72.9422
+  ],
+  "bounds": [
+    -73.01448741476109,
+    41.82891049896013,
+    -72.86991258523891,
+    41.93694950103988
+  ],
+  "timezone": "America/New_York",
+  "projection": {
+    "origin": [
+      41.88293,
+      -72.9422
+    ],
+    "metersPerDegree": [
+      111071,
+      83002
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 322,
+    "base_m": 151
+  },
+  "stats": {
+    "lifts": 5,
+    "trails": 16,
+    "vertical_m": 171,
+    "trailLength_km": 6,
+    "easy": 8,
+    "intermediate": 4,
+    "advanced": 3,
+    "expert": 1,
+    "glades": 0,
+    "lit": 0,
+    "longestRun_m": 846
+  },
+  "nightSkiing": {
+    "available": null,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Base lodge",
+      "point": [
+        -379,
+        -194
+      ]
+    },
+    {
+      "name": "Summit",
+      "point": [
+        179,
+        107
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Sundown",
+      "target": [
+        35,
+        0
+      ],
+      "elevation_m": 209.35483870967744,
+      "eye": [
+        -872,
+        725,
+        -1420
+      ],
+      "width_m": 2272,
+      "narrow": {
+        "target": [
+          29,
+          -19
+        ],
+        "elevation_m": 225.48387096774195,
+        "eye": [
+          -1280,
+          1030,
+          -1780
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Main face",
+      "target": [
+        57,
+        -15
+      ],
+      "elevation_m": 248.70967741935488,
+      "eye": [
+        -545,
+        529,
+        -890
+      ],
+      "width_m": 1463,
+      "icon": "camera"
+    },
+    {
+      "name": "Sunnyside",
+      "target": [
+        -322,
+        4
+      ],
+      "elevation_m": 166.1290322580645,
+      "eye": [
+        -100,
+        320,
+        -594
+      ],
+      "width_m": 853,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        50,
+        0
+      ],
+      "elevation_m": 236.4516129032258,
+      "eye": [
+        0,
+        1560,
+        1
+      ],
+      "width_m": 1950,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        41.881967,
+        -72.940043
+      ],
+      "elevation_m": 322
+    },
+    "base": {
+      "coordinates": [
+        41.884677,
+        -72.946766
+      ],
+      "elevation_m": 153
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/BOX/12,69/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KBDL/observations?limit=240",
+      "label": "NWS Boston and KBDL"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo · NWS Boston and KBDL",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T10:30:00.000Z",
+    "by": "convert/convert.mjs",
+    "osm": "2026-12-26T21:21:21Z",
+    "elevation": [
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/CT_Statewide_C16/TIFF/USGS_1M_18_x67y465_CT_Statewide_C16.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/CT_Statewide_C16/TIFF/USGS_1M_18_x66y464_CT_Statewide_C16.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/CT_Statewide_C16/TIFF/USGS_1M_18_x67y464_CT_Statewide_C16.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/CT_Statewide_C16/TIFF/USGS_1M_18_x66y465_CT_Statewide_C16.tif"
+    ],
+    "warnings": [
+      "Status and waits are illustrative. Terrain flags and winter route access are unverified."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

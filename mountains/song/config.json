@@ -1,0 +1,239 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "song",
+  "name": "Song Mountain Resort",
+  "slug": "song",
+  "region": "Ice Coast",
+  "state": "New York",
+  "country": "US",
+  "website": "https://www.skicny.com/song/",
+  "center": [
+    42.770787,
+    -76.161708
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -76.16854,
+    42.76678,
+    -76.15704,
+    42.77509
+  ],
+  "elevation": {
+    "summit_m": 581,
+    "base_m": 402
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "lifts": {
+    "245329758": {
+      "name": "Double Chair",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "245329761": {
+      "name": "Triple Chair",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "256606272": {
+      "name": "Diamond Cutter",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "256606273": {
+      "name": "Gunshy Double",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "corridors": {
+    "6205585": "Blue Trail"
+  },
+  "routes": {
+    "419358816": {
+      "name": "Blue Trail",
+      "kind": "hike"
+    },
+    "419592216": {
+      "name": "Blue Trail",
+      "kind": "hike"
+    },
+    "419592217": {
+      "name": "Foley Road",
+      "kind": "tour"
+    },
+    "419592218": {
+      "name": "Blue Trail",
+      "kind": "hike"
+    }
+  },
+  "backcountry": {
+    "419592217": {
+      "accessLabel": "Multi-use · Skiing mapped"
+    }
+  },
+  "lodges": {
+    "1212901155": {
+      "name": "Heuga’s Alpine",
+      "description": "Between the main lodge and Diamond Cutter.",
+      "dining": "Restaurant and bar. Check posted hours.",
+      "services": "Tully, NY",
+      "url": "https://www.skicny.com/song/"
+    },
+    "1390795433": {
+      "name": "Main Lodge",
+      "description": "At the foot of Song Mountain.",
+      "dining": "Rentals, customer service and ski school.",
+      "services": "1 Song Mountain Road, Tully, NY",
+      "url": "https://www.skicny.com/song/"
+    }
+  },
+  "places": {
+    "Triple Chair landing": {
+      "kind": "station",
+      "coordinates": [
+        42.767429,
+        -76.165239
+      ]
+    }
+  },
+  "roads": [
+    "Song Lake Road",
+    "State Route 281",
+    "Song Mountain Road",
+    "Route 11",
+    "Elm Street",
+    "State Street",
+    "State Route 80",
+    "Song Mountain Drive"
+  ],
+  "areas": [
+    {
+      "name": "Main",
+      "coordinates": [
+        42.774253,
+        -76.158702
+      ]
+    },
+    {
+      "name": "Heuga’s",
+      "coordinates": [
+        42.773821,
+        -76.158519
+      ]
+    },
+    {
+      "name": "Triple",
+      "coordinates": [
+        42.767429,
+        -76.165239
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Song",
+      "target": [
+        -40,
+        -18
+      ],
+      "elevation_m": 433.8709677419355,
+      "eye": [
+        333,
+        767,
+        -1506
+      ],
+      "width_m": 2153,
+      "narrow": {
+        "target": [
+          -139,
+          -25
+        ],
+        "elevation_m": 485.48387096774195,
+        "eye": [
+          470,
+          789,
+          -1988
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Dipsy Doodle",
+      "target": [
+        -130,
+        95
+      ],
+      "elevation_m": 442.9032258064516,
+      "eye": [
+        334,
+        395,
+        -707
+      ],
+      "width_m": 1095,
+      "icon": "camera"
+    },
+    {
+      "name": "Gunshy",
+      "target": [
+        154,
+        -294
+      ],
+      "elevation_m": 351.2903225806452,
+      "eye": [
+        130,
+        250,
+        -397
+      ],
+      "width_m": 609,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        -45,
+        -20
+      ],
+      "elevation_m": 430.64516129032256,
+      "eye": [
+        0,
+        1700,
+        1
+      ],
+      "width_m": 2125,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        42.767429,
+        -76.165239
+      ],
+      "elevation_m": 581
+    },
+    "base": {
+      "coordinates": [
+        42.774253,
+        -76.158702
+      ],
+      "elevation_m": 406
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/BGM/53,86/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KITH/observations?limit=500",
+      "label": "NWS Binghamton and KITH"
+    }
+  }
+}

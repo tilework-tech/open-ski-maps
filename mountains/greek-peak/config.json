@@ -1,0 +1,326 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "greek-peak",
+  "name": "Greek Peak",
+  "slug": "greek-peak",
+  "region": "Ice Coast",
+  "state": "New York",
+  "country": "US",
+  "website": "https://www.greekpeak.net/",
+  "center": [
+    42.50107,
+    -76.14295
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -76.15425,
+    42.49428,
+    -76.12284,
+    42.50932
+  ],
+  "elevation": {
+    "summit_m": 637,
+    "base_m": 383
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit runs"
+  },
+  "lifts": {
+    "256584743": {
+      "name": "Lift 1",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "256584744": {
+      "name": "Lift 1A - Visions Express",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "256584745": {
+      "name": "Magic Carpet",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "256584746": {
+      "name": "Boardwalk",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "256584747": {
+      "name": "Lift 3",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "256584748": {
+      "name": "Lift 4",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "256584749": {
+      "name": "Lift 2",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "256584750": {
+      "name": "Lift 5",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "1018296169": {
+      "name": "Tubing area carpet",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "trails": {
+    "842518913": {
+      "glade": true
+    },
+    "842518914": {
+      "glade": true
+    },
+    "1465226557": {
+      "glade": true
+    }
+  },
+  "corridors": {
+    "11140000": "North Country National Scenic Trail (NY)",
+    "11285678": "English Loop East",
+    "11285682": "Spanish Loop Trail",
+    "11285683": "Swedish Loop Trail",
+    "11285684": "Lithuanian Loop Trail",
+    "11285685": "Irish Loop Trail",
+    "12725658": "Finger Lakes Trail (Eastern Finger Lakes Region)",
+    "16408594": "Virgil Mt. Loop"
+  },
+  "routes": {
+    "20072176": {
+      "name": "North Country National Scenic Trail (NY)",
+      "kind": "hike"
+    },
+    "20073517": {
+      "name": "Swedish Loop Trail",
+      "kind": "hike"
+    },
+    "503565289": {
+      "name": "Virgil Mt. Loop",
+      "kind": "hike"
+    },
+    "620075240": {
+      "name": "North Country National Scenic Trail (NY)",
+      "kind": "hike"
+    },
+    "824405806": {
+      "name": "Spanish Loop Trail",
+      "kind": "hike"
+    },
+    "824405819": {
+      "name": "Irish Loop Trail",
+      "kind": "hike"
+    },
+    "824405820": {
+      "name": "Lithuanian Loop Trail",
+      "kind": "hike"
+    }
+  },
+  "backcountry": {
+    "20069410": {
+      "accessLabel": "Private access · Permission required"
+    },
+    "20069710": {
+      "accessLabel": "Private access · Permission required"
+    },
+    "20070258": {
+      "accessLabel": "Private access · Permission required"
+    },
+    "204348391": {
+      "accessLabel": "Private access · Permission required"
+    }
+  },
+  "lodges": {
+    "835826104": {
+      "name": "Katalima Base Lodge",
+      "url": "https://www.greekpeak.net/",
+      "description": "At the main base near the Visions quad.",
+      "dining": "Trax Pub & Grill overlooks the ski base.",
+      "services": "Main base"
+    },
+    "835826120": {
+      "name": "A-Frame Lodge",
+      "url": "https://www.greekpeak.net/",
+      "description": "South of the lower Visions terminal.",
+      "dining": "Check dining hours at the main lodge.",
+      "services": "Lower mountain"
+    }
+  },
+  "roads": [
+    "State Route 392",
+    "Clute Road",
+    "State Highway 215",
+    "South Cortland Virgil Road"
+  ],
+  "areas": [
+    {
+      "name": "South Hill",
+      "coordinates": [
+        42.501457,
+        -76.153538
+      ]
+    },
+    {
+      "name": "Greek Peak",
+      "coordinates": [
+        42.496534,
+        -76.149798
+      ]
+    },
+    {
+      "name": "Katalima",
+      "coordinates": [
+        42.508469,
+        -76.144692
+      ]
+    },
+    {
+      "name": "A-Frame",
+      "coordinates": [
+        42.506813,
+        -76.145082
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Greek Peak",
+      "target": [
+        197,
+        140
+      ],
+      "elevation_m": 511.2903225806451,
+      "eye": [
+        2427,
+        2022,
+        -2118
+      ],
+      "narrow": {
+        "target": [
+          64,
+          -170
+        ],
+        "elevation_m": 511.2903225806451,
+        "eye": [
+          4582,
+          2591,
+          -961
+        ]
+      },
+      "readout": [
+        -562,
+        504
+      ],
+      "width_m": 4754,
+      "icon": "peak"
+    },
+    {
+      "name": "Visions",
+      "target": [
+        -500,
+        -430
+      ],
+      "elevation_m": 501.61290322580646,
+      "eye": [
+        700,
+        990,
+        -1180
+      ],
+      "readout": [
+        -500,
+        -430
+      ],
+      "width_m": 2115,
+      "icon": "camera"
+    },
+    {
+      "name": "East slopes",
+      "layers": [
+        "steepness"
+      ],
+      "target": [
+        1050,
+        180
+      ],
+      "elevation_m": 514.516129032258,
+      "eye": [
+        1700,
+        900,
+        -300
+      ],
+      "readout": [
+        1050,
+        180
+      ],
+      "width_m": 2433,
+      "icon": "camera"
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        75,
+        0
+      ],
+      "elevation_m": 511.2903225806451,
+      "eye": [
+        0,
+        3700,
+        1
+      ],
+      "readout": [
+        75,
+        0
+      ],
+      "width_m": 4625,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        42.496534,
+        -76.149798
+      ],
+      "elevation_m": 637
+    },
+    "base": {
+      "coordinates": [
+        42.508469,
+        -76.144692
+      ],
+      "elevation_m": 409
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/BGM/56,74/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KN03/observations?limit=500",
+      "label": "NWS Binghamton and KN03"
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"142847479","name":"Apex Chair","path":[[324,-434],[274,-413],[202,-386],[147,-362],[74,-331],[-11,-295],[-68,-270],[-144,-240],[-220,-207],[-268,-186],[-320,-163],[-460,-104],[-499,-86],[-575,-53],[-615,-36],[-630,-30]],"archetype":"triple","seats":3,"detachable":false,"rise_m":285,"minutes":7.8,"estimated":true,"terminal":"plain"},
+{"id":"142852174","name":"West Express","path":[[710,315],[669,321],[587,331],[501,342],[411,354],[339,363],[316,366],[222,378],[158,387],[118,392],[19,405],[-1,407],[-72,416],[-187,431],[-258,441],[-339,451],[-370,455],[-388,457]],"archetype":"triple","seats":3,"detachable":false,"rise_m":309,"minutes":8.4,"estimated":true,"terminal":"plain"},
+{"id":"142852176","name":"Face Chair","path":[[719,357],[664,362],[588,368],[526,374],[443,381],[355,389],[335,391]],"archetype":"quad","seats":4,"detachable":false,"rise_m":89,"minutes":2.9,"estimated":true,"terminal":"plain"},
+{"id":"142855036","name":"Magic carpet · North","path":[[645,176],[577,190]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":11,"minutes":1.7,"estimated":true,"terminal":"plain"},
+{"id":"142855037","name":"Magic carpet · South","path":[[661,221],[567,233]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":16,"minutes":2.3,"estimated":true,"terminal":"plain"},
+{"id":"256443056","name":"Tubing Carpet","path":[[713,400],[580,418]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":31,"minutes":3.3,"estimated":true,"terminal":"plain"}
+]
+}

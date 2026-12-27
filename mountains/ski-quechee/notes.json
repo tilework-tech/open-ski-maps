@@ -1,0 +1,32 @@
+[
+  {
+    "id": "ski-quechee-1",
+    "targetType": "lodge",
+    "targetId": "410941998",
+    "title": "Day tickets",
+    "body": "Ski Quechee offers public day tickets. Check the ski school’s calendar before visiting. Lessons and rentals are sold separately.",
+    "category": "access",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T11:11:19Z"
+  },
+  {
+    "id": "ski-quechee-2",
+    "targetType": "lodge",
+    "targetId": "410941998",
+    "title": "At the base",
+    "body": "Look for the ticket booth near Quadzilla. The Pony Slope beside the tow is mapped as an area, so its outline has no run length.",
+    "category": "tip",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T11:11:19Z"
+  },
+  {
+    "id": "ski-quechee-3",
+    "targetType": "lodge",
+    "targetId": "410941998",
+    "title": "Beyond the ski hill",
+    "body": "The Appalachian Trail is a hiking corridor. Confirm winter access and trail rules before using paths or forest tracks.",
+    "category": "backcountry",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T11:11:19Z"
+  }
+]

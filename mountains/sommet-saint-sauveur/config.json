@@ -1,0 +1,722 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "sommet-saint-sauveur",
+  "name": "Sommet Saint-Sauveur",
+  "slug": "sommet-saint-sauveur",
+  "region": "Ice Coast",
+  "state": "Québec",
+  "country": "CA",
+  "website": "https://www.sommets.com/en/",
+  "center": [
+    45.88146,
+    -74.14328
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -74.1573,
+    45.87687,
+    -74.13073,
+    45.88725
+  ],
+  "elevation": {
+    "summit_m": 409,
+    "base_m": 197
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "lifts": {
+    "208140474": {
+      "name": "L'Étoile",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "208140476": {
+      "name": "Sommet Express",
+      "archetype": "six",
+      "seats": 6,
+      "detachable": true,
+      "terminal": "dome",
+      "minutes": 3
+    },
+    "208140477": {
+      "name": "Le Piedmont",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "208140478": {
+      "name": "Avila Express",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": true,
+      "terminal": "dome",
+      "minutes": 3
+    },
+    "208140481": {
+      "name": "La Flèche d’Argent",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": true,
+      "terminal": "dome",
+      "minutes": 2.7
+    },
+    "258795596": {
+      "name": "Petit Viking",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "258795597": {
+      "name": "Babalou",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "887681739": {
+      "name": "Côte 71",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": true,
+      "terminal": "dome",
+      "minutes": 2.8
+    },
+    "1437072785": {
+      "name": "Tapis Magique 1",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "trails": {
+    "1443885761": {
+      "difficulty": null
+    }
+  },
+  "routes": {
+    "176777907": {
+      "name": "CCC",
+      "kind": "tour"
+    },
+    "205940984": {
+      "name": "Loken",
+      "kind": "tour"
+    },
+    "205941985": {
+      "name": "Ski Loken +",
+      "kind": "tour"
+    },
+    "254049429": {
+      "name": "14 Western",
+      "kind": "tour"
+    },
+    "255309845": {
+      "name": "14 Western",
+      "kind": "tour"
+    },
+    "258828934": {
+      "name": "Loup Garou",
+      "kind": "tour"
+    },
+    "285294027": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "285295274": {
+      "name": "Whizzard Sud",
+      "kind": "tour"
+    },
+    "370257981": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "370257985": {
+      "name": "MOC",
+      "kind": "tour"
+    },
+    "370257990": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "370257991": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "370420367": {
+      "name": "MOC",
+      "kind": "tour"
+    },
+    "370420378": {
+      "name": "Rang 7",
+      "kind": "tour"
+    },
+    "370441125": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "370441127": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "370441129": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "370442951": {
+      "name": "Sentier Écologogique",
+      "kind": "tour"
+    },
+    "370446004": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "370450616": {
+      "name": "Wizzard",
+      "kind": "tour"
+    },
+    "430054930": {
+      "name": "MOC",
+      "kind": "tour"
+    },
+    "444453624": {
+      "name": "Wizzard",
+      "kind": "tour"
+    },
+    "444454194": {
+      "name": "WN",
+      "kind": "tour"
+    },
+    "444454820": {
+      "name": "FD",
+      "kind": "tour"
+    },
+    "449127843": {
+      "name": "MOC",
+      "kind": "tour"
+    },
+    "454116916": {
+      "name": "Whizzard",
+      "kind": "tour"
+    },
+    "462383878": {
+      "name": "CCC",
+      "kind": "tour"
+    },
+    "462383879": {
+      "name": "CCC",
+      "kind": "tour"
+    },
+    "462383880": {
+      "name": "CCC",
+      "kind": "tour"
+    },
+    "465674090": {
+      "name": "TAM",
+      "kind": "tour"
+    },
+    "475719912": {
+      "name": "Portageur",
+      "kind": "tour"
+    },
+    "475719913": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "475719914": {
+      "name": "Loup Garou",
+      "kind": "tour"
+    },
+    "523750705": {
+      "name": "Wizzard",
+      "kind": "tour"
+    },
+    "523750706": {
+      "name": "MOC",
+      "kind": "tour"
+    },
+    "523750707": {
+      "name": "WN",
+      "kind": "tour"
+    },
+    "561581283": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "561581284": {
+      "name": "Sigouin",
+      "kind": "tour"
+    },
+    "561581285": {
+      "name": "Colline",
+      "kind": "tour"
+    },
+    "561581287": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "561581288": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "561581292": {
+      "name": "Sigouin",
+      "kind": "tour"
+    },
+    "561581293": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "561581297": {
+      "name": "Colline",
+      "kind": "tour"
+    },
+    "561581298": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "561581300": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "561581302": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "571054361": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "571054363": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "584484387": {
+      "name": "Tiguydou",
+      "kind": "tour"
+    },
+    "624815804": {
+      "name": "MOC",
+      "kind": "tour"
+    },
+    "671578966": {
+      "name": "MOC",
+      "kind": "tour"
+    },
+    "671578967": {
+      "name": "MOC",
+      "kind": "tour"
+    },
+    "671578968": {
+      "name": "6X",
+      "kind": "tour"
+    },
+    "671578969": {
+      "name": "Johannsen",
+      "kind": "tour"
+    },
+    "671578973": {
+      "name": "Johannsen",
+      "kind": "tour"
+    },
+    "671578974": {
+      "name": "6X",
+      "kind": "tour"
+    },
+    "671578976": {
+      "name": "Pékan",
+      "kind": "tour"
+    },
+    "671578977": {
+      "name": "MOC",
+      "kind": "tour"
+    },
+    "671578978": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "671578979": {
+      "name": "Tour du lac",
+      "kind": "tour"
+    },
+    "671578980": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "671578981": {
+      "name": "Sentier Ogilvy",
+      "kind": "tour"
+    },
+    "673415232": {
+      "name": "Familiale",
+      "kind": "tour"
+    },
+    "673415240": {
+      "name": "6X",
+      "kind": "tour"
+    },
+    "673415241": {
+      "name": "MOC",
+      "kind": "tour"
+    },
+    "673415242": {
+      "name": "MOC",
+      "kind": "tour"
+    },
+    "673415243": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "673415244": {
+      "name": "Pékan",
+      "kind": "tour"
+    },
+    "673415245": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "673415246": {
+      "name": "WN",
+      "kind": "tour"
+    },
+    "673415247": {
+      "name": "Rang 7",
+      "kind": "tour"
+    },
+    "673415248": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "673415249": {
+      "name": "Wizzard",
+      "kind": "tour"
+    },
+    "673415254": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "673415255": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "673415263": {
+      "name": "MOC",
+      "kind": "tour"
+    },
+    "673415264": {
+      "name": "Tour du lac (le)",
+      "kind": "tour"
+    },
+    "673419575": {
+      "name": "Whizzard Sud",
+      "kind": "tour"
+    },
+    "673419578": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "673419581": {
+      "name": "Colline",
+      "kind": "tour"
+    },
+    "683382172": {
+      "name": "Portageur",
+      "kind": "tour"
+    },
+    "775812773": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "807875850": {
+      "name": "CCC",
+      "kind": "tour"
+    },
+    "807875851": {
+      "name": "CCC",
+      "kind": "tour"
+    },
+    "903190578": {
+      "name": "Sochi",
+      "kind": "tour"
+    },
+    "903207320": {
+      "name": "Turin",
+      "kind": "tour"
+    },
+    "903207321": {
+      "name": "Grenoble",
+      "kind": "tour"
+    },
+    "903207322": {
+      "name": "Vieille Po",
+      "kind": "tour"
+    },
+    "903207324": {
+      "name": "Tokyo",
+      "kind": "tour"
+    },
+    "903207325": {
+      "name": "Tokyo",
+      "kind": "tour"
+    },
+    "903820246": {
+      "name": "Rang 7",
+      "kind": "tour"
+    },
+    "903820247": {
+      "name": "Rang 7",
+      "kind": "tour"
+    },
+    "907203882": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "907205885": {
+      "name": "Johannsen",
+      "kind": "tour"
+    },
+    "1113352776": {
+      "name": "Loken",
+      "kind": "tour"
+    },
+    "1134350274": {
+      "name": "CCC",
+      "kind": "tour"
+    },
+    "1245033176": {
+      "name": "Terzi",
+      "kind": "tour"
+    },
+    "1245267286": {
+      "name": "Terzi Sud",
+      "kind": "tour"
+    },
+    "1245267287": {
+      "name": "Terzi Nord",
+      "kind": "tour"
+    },
+    "1245267288": {
+      "name": "Mirador",
+      "kind": "tour"
+    },
+    "1245267297": {
+      "name": "Colline",
+      "kind": "tour"
+    },
+    "1290805290": {
+      "name": "Colline",
+      "kind": "tour"
+    },
+    "1290805292": {
+      "name": "Solid Gold",
+      "kind": "tour"
+    },
+    "1360417562": {
+      "name": "Sigouin",
+      "kind": "tour"
+    },
+    "1360417563": {
+      "name": "Fortier",
+      "kind": "tour"
+    },
+    "1360417845": {
+      "name": "Golf",
+      "kind": "tour"
+    },
+    "1360471793": {
+      "name": "Rang 7",
+      "kind": "tour"
+    },
+    "1360471794": {
+      "name": "Rang 7",
+      "kind": "tour"
+    },
+    "1435797151": {
+      "name": "Wizzard",
+      "kind": "tour"
+    },
+    "1450666281": {
+      "name": "Loken",
+      "kind": "tour"
+    },
+    "1450666282": {
+      "name": "Loken",
+      "kind": "tour"
+    },
+    "1499733968": {
+      "name": "WN",
+      "kind": "tour"
+    },
+    "1529422382": {
+      "name": "TAM",
+      "kind": "tour"
+    },
+    "1531269971": {
+      "name": "Rang 7",
+      "kind": "tour"
+    },
+    "1531269972": {
+      "name": "Rang 7",
+      "kind": "tour"
+    }
+  },
+  "lodges": {
+    "208136158": {
+      "name": "Pavillon Avila",
+      "description": "Near the foot of Avila Express. Approximate location.",
+      "dining": "Upstairs cafeteria and Jack Rabbit restaurant.",
+      "services": "Versant Avila",
+      "url": "https://www.sommets.com/en/"
+    },
+    "208136159": {
+      "name": "Pavillon principal",
+      "description": "Saint-Sauveur base near L’Étoile. Approximate location.",
+      "dining": "Au pied de la côte cafeteria at the entrance.",
+      "services": "Versant Saint-Sauveur",
+      "url": "https://www.sommets.com/en/"
+    }
+  },
+  "roads": [
+    "Autoroute des Laurentides",
+    "Avenue de la Gare",
+    "Chemin du Lac-Millette",
+    "Boulevard du Curé-Labelle",
+    "Boulevard des Laurentides",
+    "Boulevard de Sainte-Adèle",
+    "Chemin Louis-Dufour",
+    "Montée Victor-Nymark",
+    "Chemin de la Gare",
+    "Chemin Avila"
+  ],
+  "areas": [
+    {
+      "name": "Principal",
+      "coordinates": [
+        45.884934,
+        -74.151693
+      ]
+    },
+    {
+      "name": "Avila",
+      "coordinates": [
+        45.88623,
+        -74.134621
+      ]
+    },
+    {
+      "name": "Mt Avila",
+      "coordinates": [
+        45.87966,
+        -74.139254
+      ]
+    },
+    {
+      "name": "Summit",
+      "coordinates": [
+        45.877482,
+        -74.144841
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        0,
+        0
+      ],
+      "elevation_m": 295.16129032258067,
+      "eye": [
+        -280,
+        1430,
+        -2570
+      ],
+      "icon": "peak",
+      "width_m": 3693,
+      "narrow": {
+        "target": [
+          0,
+          0
+        ],
+        "elevation_m": 301.61290322580646,
+        "eye": [
+          -300,
+          2100,
+          -4820
+        ]
+      }
+    },
+    {
+      "name": "Avila",
+      "target": [
+        540,
+        -70
+      ],
+      "elevation_m": 298.38709677419354,
+      "eye": [
+        420,
+        760,
+        -1250
+      ],
+      "icon": "camera",
+      "width_m": 1903
+    },
+    {
+      "name": "Côte 71",
+      "target": [
+        -580,
+        40
+      ],
+      "elevation_m": 301.61290322580646,
+      "eye": [
+        -420,
+        830,
+        -1160
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 1859
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        -320,
+        715
+      ],
+      "elevation_m": 308.06451612903226,
+      "eye": [
+        0,
+        5250,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 6563
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        45.877482,
+        -74.144841
+      ],
+      "elevation_m": 407
+    },
+    "base": {
+      "coordinates": [
+        45.884934,
+        -74.151693
+      ],
+      "elevation_m": 203
+    },
+    "nws": null
+  }
+}

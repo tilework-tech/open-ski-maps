@@ -1,0 +1,32 @@
+[
+  {
+    "id": "montage-mountain-1",
+    "targetType": "lodge",
+    "targetId": "45096266",
+    "title": "The lodge is halfway up",
+    "body": "Easier terrain sits above the lodge. The steeper Northface trails drop below it toward Phoebe Snow. Check the trail report before riding down.",
+    "category": "tip",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T10:50:44Z"
+  },
+  {
+    "id": "montage-mountain-2",
+    "targetType": "lodge",
+    "targetId": "45096266",
+    "title": "No uphill travel",
+    "body": "Montage prohibits uphill travel on all resort terrain. Nearby track and Nordic geometry records mapped features only. Respect private property and check with Guest Services.",
+    "category": "access",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T10:50:44Z"
+  },
+  {
+    "id": "montage-mountain-3",
+    "targetType": "trail",
+    "targetId": "419781069",
+    "title": "Natural snow on Snake",
+    "body": "Montage lists Snake as a gladed natural trail. Check the mountain report for conditions and closures.",
+    "category": "tip",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T10:50:44Z"
+  }
+]

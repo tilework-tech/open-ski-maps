@@ -274,19 +274,18 @@ p {
   touch-action: none;
   user-select: none;
   height: clamp(500px, 44vw, 720px);
-  background: #19263f;
+  /* The sea of the relief image, which fades to it at the edges. */
+  background: #1a263f;
   cursor: grab;
   contain: layout paint;
 }
 #site.compact #atlas {
-  height: max(500px, calc(100dvh - 278px));
+  height: max(500px, calc(100dvh - 324px));
 }
 #atlas:active {
   cursor: grabbing;
 }
 #land {
-  width: 2048px;
-  height: 1536px;
   transform-origin: 0 0;
   background: url(./relief.webp) center/100% 100%;
   position: absolute;

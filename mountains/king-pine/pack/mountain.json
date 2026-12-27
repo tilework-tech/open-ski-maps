@@ -1,0 +1,254 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "king-pine",
+  "slug": "king-pine",
+  "name": "King Pine Ski Area",
+  "region": "Ice Coast",
+  "state": "New Hampshire",
+  "country": "US",
+  "website": "https://www.kingpine.com/",
+  "center": [
+    43.8669,
+    -71.08709
+  ],
+  "bounds": [
+    -71.16173543418762,
+    43.81290286184832,
+    -71.01244456581239,
+    43.92089713815168
+  ],
+  "timezone": "America/New_York",
+  "projection": {
+    "origin": [
+      43.8669,
+      -71.08709
+    ],
+    "metersPerDegree": [
+      111117,
+      80380
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 243,
+    "base_m": 143
+  },
+  "stats": {
+    "lifts": 5,
+    "trails": 17,
+    "vertical_m": 100,
+    "trailLength_km": 6.6,
+    "easy": 7,
+    "intermediate": 6,
+    "advanced": 2,
+    "expert": 2,
+    "glades": 0,
+    "lit": 0,
+    "longestRun_m": 689
+  },
+  "nightSkiing": {
+    "available": null,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Base Lodge",
+      "point": [
+        -163,
+        -112
+      ]
+    },
+    {
+      "name": "Powder Bear",
+      "point": [
+        -440,
+        -684
+      ]
+    },
+    {
+      "name": "Black Bear",
+      "point": [
+        -324,
+        -664
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "King Pine",
+      "target": [
+        -283,
+        -495
+      ],
+      "elevation_m": 132.58064516129036,
+      "eye": [
+        802,
+        1129,
+        1330
+      ],
+      "width_m": 2400,
+      "narrow": {
+        "target": [
+          -287,
+          -532
+        ],
+        "elevation_m": 171.29032258064518,
+        "eye": [
+          755,
+          1060,
+          1296
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Black Bear",
+      "target": [
+        -220,
+        -702
+      ],
+      "elevation_m": 195.16129032258067,
+      "eye": [
+        875,
+        685,
+        -480
+      ],
+      "width_m": 1513,
+      "icon": "camera"
+    },
+    {
+      "name": "Purity Lake",
+      "target": [
+        -185,
+        -445
+      ],
+      "elevation_m": 172.58064516129036,
+      "eye": [
+        -1390,
+        1010,
+        140
+      ],
+      "width_m": 2155,
+      "icon": "camera"
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        -330,
+        -532
+      ],
+      "elevation_m": 190.64516129032262,
+      "eye": [
+        0,
+        1790,
+        1
+      ],
+      "width_m": 2238,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        43.873056,
+        -71.092564
+      ],
+      "elevation_m": 234
+    },
+    "base": {
+      "coordinates": [
+        43.867908,
+        -71.089118
+      ],
+      "elevation_m": 149
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/GYX/43,63/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KIZG/observations?limit=240",
+      "label": "NWS Gray and KIZG"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo · NWS Gray and KIZG",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T10:15:00.000Z",
+    "by": "convert/convert.mjs",
+    "osm": "2026-12-26T21:21:21Z",
+    "elevation": [
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_CT_RiverNorthL6_2015/TIFF/USGS_one_meter_x32y486_NH_CT_RiverNorthL6_2015.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_CT_RiverNorthL6_2015/TIFF/USGS_one_meter_x33y486_NH_CT_RiverNorthL6_2015.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_CT_RiverNorthL6_2015/TIFF/USGS_one_meter_x32y487_NH_CT_RiverNorthL6_2015.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_CT_RiverNorthL6_P2_2015/TIFF/USGS_one_meter_x32y486_NH_CT_RiverNorthL6_P2_2015.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_CT_RiverNorthL6_P2_2015/TIFF/USGS_one_meter_x33y486_NH_CT_RiverNorthL6_P2_2015.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_CT_RiverNorthL6_P2_2015/TIFF/USGS_one_meter_x32y487_NH_CT_RiverNorthL6_P2_2015.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_Umbagog_LiDAR_2016_D16/TIFF/USGS_1M_19_x33y487_NH_Umbagog_LiDAR_2016_D16.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_Umbagog_LiDAR_2016_D16/TIFF/USGS_1M_19_x32y486_NH_Umbagog_LiDAR_2016_D16.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_Umbagog_LiDAR_2016_D16/TIFF/USGS_1M_19_x32y487_NH_Umbagog_LiDAR_2016_D16.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_Umbagog_LiDAR_2016_D16/TIFF/USGS_1M_19_x33y486_NH_Umbagog_LiDAR_2016_D16.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/ME_SouthCentral_B22/TIFF/USGS_1M_19_x33y486_ME_SouthCentral_B22.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/ME_SouthCentral_B22/TIFF/USGS_1M_19_x33y487_ME_SouthCentral_B22.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_NH_Gaps_D24/TIFF/USGS_1M_19_x32y487_NY_NH_Gaps_D24.tif"
+    ],
+    "warnings": [
+      "Status and waits are illustrative. Terrain flags and winter route access are unverified."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

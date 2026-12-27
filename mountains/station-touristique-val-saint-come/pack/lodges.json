@@ -1,0 +1,18 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"lodges": [
+{"id":"lodge-way-460192591","name":"Chalet principal","point":[297,456],"description":"Approximate base location. Two buildings now share this mapped footprint.","dining":"Le Pitch is at the main chalet.","services":"501 rue Val Saint-Côme","url":"https://www.valsaintcome.com/"},
+{"id":"lodge-way-1107368611","name":"Auberge Val Saint-Côme","point":[-551,292],"description":"Near the Millepieds lift.","dining":"Hotel at the western base.","services":"200 rue de l’Auberge","url":"https://www.valsaintcome.com/"}
+],
+"places": [
+{"id":"station-360611670","name":"Millepieds summit","kind":"station","point":[-251,-410]}
+],
+"buildings": [
+{"name":"Chalet principal","path":[[302,501],[317,451],[311,449],[316,430],[296,425],[290,446],[280,443],[276,455],[297,464],[287,496],[302,501]]},
+{"name":"Auberge Val Saint-Côme","path":[[-575,277],[-548,320],[-528,307],[-554,264],[-575,277]]},
+{"name":"Centre d’excellence acrobatique de Val Saint-Côme","path":[[365,269],[383,266],[381,256],[363,259],[365,269]]},
+{"path":[[393,188],[394,199],[391,200],[390,188],[393,188]]},
+{"path":[[323,286],[327,292],[329,291],[326,284],[323,286]]}
+]
+}

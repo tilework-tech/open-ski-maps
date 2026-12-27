@@ -1,0 +1,12 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"250807784","name":"B-Lift","path":[[-364,-386],[-354,-341],[-341,-283],[-326,-214],[-307,-127],[-301,-102]],"archetype":"triple","seats":3,"detachable":false,"rise_m":63,"minutes":2.2,"estimated":true,"terminal":"plain"},
+{"id":"250807785","name":"A-Lift","path":[[35,-222],[49,-168],[67,-99],[81,-44],[95,7],[115,85],[137,170],[157,247],[176,320],[194,390],[216,476],[237,559],[259,648]],"archetype":"quad","seats":4,"detachable":false,"rise_m":222,"minutes":6.7,"estimated":true,"terminal":"plain"},
+{"id":"250807786","name":"C-Lift","path":[[75,-234],[90,-183],[111,-113],[129,-53],[145,0],[170,84],[181,121],[197,174],[224,267],[236,307],[245,339],[266,408],[297,511],[321,590],[329,619],[340,653]],"archetype":"triple","seats":3,"detachable":false,"rise_m":220,"minutes":6.9,"estimated":true,"terminal":"plain"},
+{"id":"1149328146","name":"Tubing carpet · East","path":[[-144,-796],[-45,-728],[48,-667]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":28,"minutes":5.5,"estimated":true,"terminal":"plain"},
+{"id":"1149328147","name":"Tubing carpet · West","path":[[-189,-742],[-131,-698],[-36,-628],[1,-601]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":26,"minutes":5.7,"estimated":true,"terminal":"plain"},
+{"id":"1237430307","name":"Magic Carpet","path":[[-230,-328],[-115,-295]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":9,"minutes":2.9,"estimated":true,"terminal":"plain"}
+]
+}

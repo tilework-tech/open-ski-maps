@@ -1,0 +1,9 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"143871152","name":"Blue Chair (Double)","path":[[211,-407],[183,-364],[154,-317],[122,-265],[87,-209],[53,-154],[16,-96],[-18,-41],[-48,7],[-67,37],[-109,105]],"archetype":"double","seats":2,"detachable":false,"rise_m":124,"minutes":4.5,"estimated":true,"terminal":"plain"},
+{"id":"255826987","name":"Learning Area Carpet","path":[[249,-362],[228,-295]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":8,"minutes":1.7,"estimated":true,"terminal":"plain"},
+{"id":"1237404073","name":"Yellow Chair (Triple)","path":[[170,-433],[118,-371],[63,-305],[2,-234],[-58,-161],[-122,-86],[-185,-12],[-249,65],[-315,143],[-326,156],[-362,198],[-377,217]],"archetype":"triple","seats":3,"detachable":false,"rise_m":205,"minutes":6.4,"estimated":true,"terminal":"plain"}
+]
+}

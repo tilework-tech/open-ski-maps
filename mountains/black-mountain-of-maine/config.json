@@ -1,0 +1,316 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "black-mountain-of-maine",
+  "name": "Black Mountain of Maine",
+  "slug": "black-mountain-of-maine",
+  "region": "Ice Coast",
+  "state": "Maine",
+  "country": "US",
+  "website": "https://www.skiblackmountain.org/",
+  "center": [
+    44.57973,
+    -70.6215
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -70.631,
+    44.57379,
+    -70.61357,
+    44.58657
+  ],
+  "elevation": {
+    "summit_m": 670,
+    "base_m": 291
+  },
+  "lifts": {
+    "11456069": {
+      "name": "T-Bar",
+      "archetype": "surface",
+      "surface": "t-bar",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "242107173": {
+      "name": "Summit Lift",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "242107174": {
+      "name": "Novice Lift",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "trails": {
+    "773909731": {
+      "glade": true
+    },
+    "773909732": {
+      "glade": true
+    },
+    "773909733": {
+      "glade": true
+    },
+    "773909734": {
+      "glade": true
+    },
+    "773909735": {
+      "glade": true
+    },
+    "773909736": {
+      "glade": true
+    },
+    "863792947": {
+      "glade": true,
+      "difficulty": null
+    },
+    "863826875": {
+      "glade": true,
+      "difficulty": null
+    },
+    "863826876": {
+      "glade": true,
+      "difficulty": null
+    },
+    "1443374091": {
+      "difficulty": null
+    },
+    "1443374092": {
+      "difficulty": null
+    },
+    "1443374093": {
+      "difficulty": null
+    },
+    "1443374094": {
+      "difficulty": null
+    },
+    "1443374095": {
+      "difficulty": null
+    },
+    "1443374395": {
+      "difficulty": null
+    }
+  },
+  "routes": {
+    "611309814": {
+      "name": "Orange/Red Trail",
+      "kind": "hike"
+    },
+    "820462263": {
+      "name": "Starr Trail (yellow)",
+      "kind": "hike"
+    },
+    "820465908": {
+      "name": "Black",
+      "kind": "hike"
+    },
+    "849607228": {
+      "name": "Merrymeeting",
+      "kind": "tour"
+    },
+    "849607229": {
+      "name": "Horseshoe glade",
+      "kind": "tour"
+    },
+    "860166968": {
+      "name": "Smokestack",
+      "kind": "tour"
+    },
+    "860166969": {
+      "name": "Waterfall",
+      "kind": "tour"
+    },
+    "860172871": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "860195744": {
+      "name": "Quarry Line",
+      "kind": "tour"
+    },
+    "860196422": {
+      "name": "Red Pine Line",
+      "kind": "tour"
+    },
+    "860196423": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "860196424": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "863535358": {
+      "name": "Bearclaw",
+      "kind": "tour"
+    },
+    "863792948": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "863792949": {
+      "name": "Ski tour",
+      "kind": "tour"
+    }
+  },
+  "lodges": {
+    "242107175": {
+      "name": "Black Mountain Ski Lodge",
+      "description": "East of the Summit Lift and Novice Lift terminals.",
+      "dining": "Check posted hours and services at the lodge.",
+      "services": "39 Glover Road, Rumford, ME",
+      "url": "https://www.skiblackmountain.org/"
+    }
+  },
+  "places": {
+    "Summit Lift landing": {
+      "kind": "station",
+      "coordinates": [
+        44.579289,
+        -70.629584
+      ]
+    }
+  },
+  "roads": [
+    "Glover Road",
+    "Main Street",
+    "Rumford Avenue",
+    "Franklin Street",
+    "Bridge Street",
+    "Lincoln Avenue",
+    "Hancock Street",
+    "Prospect Avenue"
+  ],
+  "areas": [
+    {
+      "name": "Base lodge",
+      "coordinates": [
+        44.577075,
+        -70.613429
+      ]
+    },
+    {
+      "name": "Summit",
+      "coordinates": [
+        44.579289,
+        -70.629584
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Rumford",
+      "target": [
+        -30,
+        7
+      ],
+      "elevation_m": 396.45161290322585,
+      "eye": [
+        3090,
+        1610,
+        730
+      ],
+      "width_m": 4450,
+      "narrow": {
+        "target": [
+          -20,
+          0
+        ],
+        "elevation_m": 444.8387096774194,
+        "eye": [
+          3860,
+          1830,
+          580
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Alpine face",
+      "target": [
+        -28,
+        218
+      ],
+      "elevation_m": 442.258064516129,
+      "eye": [
+        1740,
+        770,
+        660
+      ],
+      "width_m": 2517,
+      "icon": "camera"
+    },
+    {
+      "name": "Northern glades",
+      "target": [
+        -238,
+        -335
+      ],
+      "elevation_m": 475.80645161290323,
+      "eye": [
+        1390,
+        883,
+        -988
+      ],
+      "width_m": 2400,
+      "icon": "camera"
+    },
+    {
+      "name": "Whitecap tours",
+      "target": [
+        -2590,
+        770
+      ],
+      "elevation_m": 498.38709677419354,
+      "eye": [
+        2700,
+        2210,
+        3450
+      ],
+      "width_m": 6133,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        -30,
+        0
+      ],
+      "elevation_m": 482.258064516129,
+      "eye": [
+        0,
+        2820,
+        1
+      ],
+      "width_m": 3525,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        44.579289,
+        -70.629584
+      ],
+      "elevation_m": 616
+    },
+    "base": {
+      "coordinates": [
+        44.577075,
+        -70.613429
+      ],
+      "elevation_m": 289
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/GYX/52,98/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KAUG/observations?limit=240",
+      "label": "NWS Gray and KAUG"
+    }
+  }
+}

@@ -1,0 +1,252 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "mont-blanc",
+  "slug": "mont-blanc",
+  "name": "Ski Mont Blanc",
+  "region": "Ice Coast",
+  "state": "Québec",
+  "country": "CA",
+  "website": "https://skimontblanc.com/",
+  "center": [
+    46.10329,
+    -74.4884
+  ],
+  "bounds": [
+    -74.56613531126514,
+    46.049289459994604,
+    -74.41066468873485,
+    46.1572905400054
+  ],
+  "timezone": "America/Toronto",
+  "projection": {
+    "origin": [
+      46.10329,
+      -74.4884
+    ],
+    "metersPerDegree": [
+      111110,
+      77185
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 543,
+    "base_m": 341
+  },
+  "stats": {
+    "lifts": 7,
+    "trails": 57,
+    "vertical_m": 202,
+    "trailLength_km": 22.7,
+    "easy": 14,
+    "intermediate": 19,
+    "advanced": 16,
+    "expert": 10,
+    "glades": 5,
+    "lit": 12,
+    "longestRun_m": 1303,
+    "areas": 2
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Chalet",
+      "point": [
+        414,
+        -629
+      ]
+    },
+    {
+      "name": "Nord",
+      "point": [
+        -470,
+        469
+      ]
+    },
+    {
+      "name": "Blanc",
+      "point": [
+        368,
+        105
+      ]
+    },
+    {
+      "name": "Faustin",
+      "point": [
+        319,
+        200
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        -45,
+        -20
+      ],
+      "elevation_m": 439.0322580645161,
+      "eye": [
+        -690,
+        1400,
+        -2550
+      ],
+      "icon": "peak",
+      "width_m": 3737,
+      "narrow": {
+        "target": [
+          -55,
+          0
+        ],
+        "elevation_m": 437.0967741935484,
+        "eye": [
+          -810,
+          1990,
+          -4160
+        ]
+      }
+    },
+    {
+      "name": "Nord",
+      "target": [
+        -580,
+        240
+      ],
+      "elevation_m": 440.32258064516134,
+      "eye": [
+        -1110,
+        790,
+        -630
+      ],
+      "icon": "camera",
+      "width_m": 1876
+    },
+    {
+      "name": "Faustin",
+      "target": [
+        125,
+        -75
+      ],
+      "elevation_m": 452.58064516129036,
+      "eye": [
+        -590,
+        820,
+        -1300
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2058
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        -55,
+        0
+      ],
+      "elevation_m": 440.32258064516134,
+      "eye": [
+        0,
+        2600,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 3250
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        46.102345,
+        -74.483632
+      ],
+      "elevation_m": 543
+    },
+    "base": {
+      "coordinates": [
+        46.108951,
+        -74.483036
+      ],
+      "elevation_m": 368
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Lidar from NRCan HRDEM. Contains information licensed under the Open Government Licence – Canada",
+      "url": "https://open.canada.ca/data/dataset/957782bf-847c-4644-a757-e383c0057995",
+      "license": "OGL-Canada-2.0"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS",
+      "url": "https://registry.opendata.aws/terrain-tiles/"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T10:45:00.000Z",
+    "by": "convert/convert.mjs",
+    "osm": "2026-12-27T10:00:00Z",
+    "elevation": [
+      "https://canelevation-dem.s3.ca-central-1.amazonaws.com/hrdem-lidar/QC-600018-23_DIF_Grand_Mtl_2018-1m-dtm.tif"
+    ],
+    "warnings": [
+      "Status and waits are illustrative. Terrain flags and winter route access are unverified."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

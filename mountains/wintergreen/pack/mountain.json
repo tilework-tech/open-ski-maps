@@ -1,0 +1,257 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "wintergreen",
+  "slug": "wintergreen",
+  "name": "Wintergreen Ski Resort",
+  "region": "Ice Coast",
+  "state": "Virginia",
+  "country": "US",
+  "website": "https://www.wintergreenresort.com",
+  "center": [
+    37.9179,
+    -78.93956
+  ],
+  "bounds": [
+    -79.00779609689526,
+    37.86384351096896,
+    -78.87132390310474,
+    37.971956489031044
+  ],
+  "timezone": "America/New_York",
+  "projection": {
+    "origin": [
+      37.9179,
+      -78.93956
+    ],
+    "metersPerDegree": [
+      110995,
+      87930
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 1067,
+    "base_m": 766
+  },
+  "stats": {
+    "lifts": 9,
+    "trails": 23,
+    "vertical_m": 301,
+    "trailLength_km": 10.3,
+    "easy": 7,
+    "intermediate": 4,
+    "advanced": 9,
+    "expert": 1,
+    "glades": 1,
+    "lit": 9,
+    "longestRun_m": 1120,
+    "areas": 1
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Pavilion",
+      "point": [
+        -236,
+        322
+      ]
+    },
+    {
+      "name": "Inn",
+      "point": [
+        -333,
+        370
+      ]
+    },
+    {
+      "name": "Highlands",
+      "point": [
+        -580,
+        -339
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Wintergreen",
+      "target": [
+        -30,
+        0
+      ],
+      "elevation_m": 898.3870967741935,
+      "eye": [
+        2360,
+        1850,
+        -320
+      ],
+      "width_m": 3770,
+      "narrow": {
+        "target": [
+          -35,
+          0
+        ],
+        "elevation_m": 904.8387096774194,
+        "eye": [
+          1600,
+          2180,
+          -2460
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Highlands",
+      "target": [
+        -70,
+        -435
+      ],
+      "elevation_m": 911.2903225806451,
+      "eye": [
+        880,
+        1100,
+        -1110
+      ],
+      "width_m": 2242,
+      "icon": "camera"
+    },
+    {
+      "name": "Big Acorn",
+      "target": [
+        115,
+        440
+      ],
+      "elevation_m": 911.2903225806451,
+      "eye": [
+        975,
+        800,
+        -680
+      ],
+      "width_m": 1791,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        -40,
+        0
+      ],
+      "elevation_m": 908.0645161290322,
+      "eye": [
+        0,
+        3250,
+        1
+      ],
+      "width_m": 4063,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        37.920954,
+        -78.946156
+      ],
+      "elevation_m": 1067
+    },
+    "base": {
+      "coordinates": [
+        37.923441,
+        -78.934715
+      ],
+      "elevation_m": 766
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/LWX/35,19/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KCHO/observations?limit=240",
+      "label": "NWS Sterling and KCHO"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Forest gaps filled from ESA WorldCover 2021 v200",
+      "url": "https://esa-worldcover.org/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo · NWS Sterling and KCHO",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T11:30:00.000Z",
+    "by": "convert/convert.mjs",
+    "osm": "2026-12-27T11:31:18Z",
+    "elevation": [
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VA_ChesapeakeBaySouth_2015/TIFF/USGS_one_meter_x67y420_VA_ChesapeakeBaySouth_2015.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VA_ChesapeakeBaySouth_2015/TIFF/USGS_one_meter_x67y421_VA_ChesapeakeBaySouth_2015.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VA_ChesapeakeBaySouth_2015/TIFF/USGS_one_meter_x68y420_VA_ChesapeakeBaySouth_2015.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VA_ChesapeakeBaySouth_2015/TIFF/USGS_one_meter_x68y421_VA_ChesapeakeBaySouth_2015.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VA_West_Chesapeake_Bay_Watershed_Lidar_2017_B17/TIFF/USGS_1M_17_x67y421_VA_West_Chesapeake_Bay_Watershed_Lidar_2017_B17.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VA_West_Chesapeake_Bay_Watershed_Lidar_2017_B17/TIFF/USGS_1M_17_x67y420_VA_West_Chesapeake_Bay_Watershed_Lidar_2017_B17.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VA_NorthernShenandoah_2020_D20/TIFF/USGS_1M_17_x68y420_VA_NorthernShenandoah_2020_D20.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VA_NorthernShenandoah_2020_D20/TIFF/USGS_1M_17_x67y421_VA_NorthernShenandoah_2020_D20.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VA_NorthernShenandoah_2020_D20/TIFF/USGS_1M_17_x68y421_VA_NorthernShenandoah_2020_D20.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VA_NorthernShenandoah_2020_D20/TIFF/USGS_1M_17_x67y420_VA_NorthernShenandoah_2020_D20.tif"
+    ],
+    "warnings": [
+      "Status and waits are illustrative. Terrain flags and winter route access are unverified."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

@@ -1,0 +1,15 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"246011919","name":"D Double","path":[[-119,-446],[-94,-414],[-57,-368],[-14,-314],[30,-257],[76,-199],[133,-128],[199,-44],[258,30],[307,92],[342,136],[361,160],[401,211],[430,248],[463,289]],"archetype":"double","seats":2,"detachable":false,"rise_m":198,"minutes":7,"estimated":true,"terminal":"plain"},
+{"id":"246011921","name":"B Quad","path":[[-32,-562],[1,-526],[35,-491],[97,-425],[140,-380],[180,-338],[235,-279],[289,-222],[360,-147],[432,-70],[492,-7],[553,56],[581,87],[611,118]],"archetype":"quad","seats":4,"detachable":false,"rise_m":205,"minutes":7,"estimated":true,"terminal":"plain"},
+{"id":"246011922","name":"G Double","path":[[-270,-362],[-272,-318],[-274,-256],[-276,-202],[-276,-179]],"archetype":"double","seats":2,"detachable":false,"rise_m":25,"minutes":1.3,"estimated":true,"terminal":"plain"},
+{"id":"246011923","name":"Tomahawk Express","path":[[-87,-482],[5,-396],[69,-336],[142,-267],[234,-181],[290,-127],[318,-102],[409,-16],[495,65],[542,109],[572,138]],"archetype":"quad","seats":4,"detachable":true,"rise_m":204,"minutes":3.1,"estimated":true,"terminal":"plain"},
+{"id":"246011925","name":"E Double","path":[[-125,-441],[-99,-409],[-63,-363],[-21,-310],[-3,-287],[22,-256],[70,-195],[127,-123],[193,-40],[251,33],[301,96],[336,140],[356,166],[396,216],[425,253],[457,293]],"archetype":"double","seats":2,"detachable":false,"rise_m":198,"minutes":6.9,"estimated":true,"terminal":"plain"},
+{"id":"246011926","name":"F Double","path":[[-218,-346],[-207,-296],[-189,-218],[-168,-124],[-149,-39],[-129,53],[-108,146],[-88,239],[-63,350],[-38,462],[-12,579],[-2,623],[1,640]],"archetype":"double","seats":2,"detachable":false,"rise_m":195,"minutes":7.5,"estimated":true,"terminal":"plain"},
+{"id":"256657079","name":"Skiwee","path":[[-249,-312],[-250,-292]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":2,"minutes":0.5,"estimated":true,"terminal":"plain"},
+{"id":"256657080","name":"H Carpet","path":[[-278,-319],[-283,-200]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":18,"minutes":2.9,"estimated":true,"terminal":"plain"},
+{"id":"256657081","name":"I Carpet","path":[[-360,-311],[-384,-180]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":17,"minutes":3.2,"estimated":true,"terminal":"plain"}
+]
+}

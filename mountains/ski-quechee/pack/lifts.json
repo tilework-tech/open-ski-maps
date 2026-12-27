@@ -1,0 +1,9 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"410942000","name":"Pony Lift","path":[[182,320],[27,327]],"archetype":"surface","surface":"rope","seats":1,"detachable":false,"rise_m":14,"minutes":1.1,"estimated":true,"terminal":"plain"},
+{"id":"410942001","name":"T-Bar","path":[[32,385],[-31,316],[-70,273],[-108,229],[-143,190],[-181,146],[-226,96],[-233,87]],"archetype":"surface","surface":"t-bar","seats":2,"detachable":false,"rise_m":77,"minutes":2.9,"estimated":true,"terminal":"plain"},
+{"id":"410942002","name":"Quadzilla","path":[[190,283],[148,188],[114,110],[83,39],[47,-44],[6,-136],[-34,-227],[-77,-326],[-103,-384],[-114,-410],[-122,-427]],"archetype":"quad","seats":4,"detachable":false,"rise_m":181,"minutes":5.8,"estimated":true,"terminal":"plain"}
+]
+}

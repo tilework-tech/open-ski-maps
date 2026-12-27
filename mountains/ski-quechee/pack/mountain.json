@@ -1,0 +1,246 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "ski-quechee",
+  "slug": "ski-quechee",
+  "name": "Ski Quechee",
+  "region": "Ice Coast",
+  "state": "Vermont",
+  "country": "US",
+  "website": "https://quecheeskiandsportsschool.com/tickets-equipment/",
+  "center": [
+    43.65978,
+    -72.44551
+  ],
+  "bounds": [
+    -72.51989354635954,
+    43.60577751588573,
+    -72.37112645364046,
+    43.71378248411427
+  ],
+  "timezone": "America/New_York",
+  "projection": {
+    "origin": [
+      43.65978,
+      -72.44551
+    ],
+    "metersPerDegree": [
+      111106,
+      80663
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 378,
+    "base_m": 195
+  },
+  "stats": {
+    "lifts": 3,
+    "trails": 21,
+    "vertical_m": 183,
+    "trailLength_km": 4.6,
+    "easy": 3,
+    "intermediate": 15,
+    "advanced": 4,
+    "expert": 0,
+    "glades": 0,
+    "lit": 0,
+    "longestRun_m": 505,
+    "areas": 1
+  },
+  "nightSkiing": {
+    "available": null,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Lodge",
+      "point": [
+        264,
+        434
+      ]
+    },
+    {
+      "name": "Quadzilla",
+      "point": [
+        -122,
+        -427
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Quechee",
+      "target": [
+        37,
+        19
+      ],
+      "elevation_m": 253.8709677419355,
+      "eye": [
+        -500,
+        443,
+        957
+      ],
+      "width_m": 1459,
+      "narrow": {
+        "target": [
+          -13,
+          -8
+        ],
+        "elevation_m": 239.67741935483872,
+        "eye": [
+          306,
+          515,
+          1218
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Quadzilla",
+      "target": [
+        15,
+        0
+      ],
+      "elevation_m": 285.48387096774195,
+      "eye": [
+        320,
+        255,
+        680
+      ],
+      "width_m": 992,
+      "icon": "camera"
+    },
+    {
+      "name": "Pony Slope",
+      "target": [
+        102,
+        300
+      ],
+      "elevation_m": 196.4516129032258,
+      "eye": [
+        -130,
+        180,
+        335
+      ],
+      "width_m": 502,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        0,
+        0
+      ],
+      "elevation_m": 285.48387096774195,
+      "eye": [
+        0,
+        1650,
+        1
+      ],
+      "width_m": 2063,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        43.663623,
+        -72.447022
+      ],
+      "elevation_m": 378
+    },
+    "base": {
+      "coordinates": [
+        43.655874,
+        -72.442237
+      ],
+      "elevation_m": 193
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/BTV/120,23/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KLEB/observations?limit=500",
+      "label": "NWS Burlington and KLEB"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo · NWS Burlington and KLEB",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T11:00:00.000Z",
+    "by": "convert/convert.mjs",
+    "osm": "2026-12-27T11:06:01Z",
+    "elevation": [
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_CT_RiverNorthL6_2015/TIFF/USGS_one_meter_x71y485_NH_CT_RiverNorthL6_2015.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_CT_RiverNorthL6_2015/TIFF/USGS_one_meter_x71y484_NH_CT_RiverNorthL6_2015.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_CT_RiverNorthL6_P2_2015/TIFF/USGS_one_meter_x71y484_NH_CT_RiverNorthL6_P2_2015.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_CT_RiverNorthL6_P2_2015/TIFF/USGS_one_meter_x71y485_NH_CT_RiverNorthL6_P2_2015.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_CT_River_North_L6_p3_2015/TIFF/USGS_one_meter_x71y484_NH_CT_River_North_L6_p3_2015.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VT_Statewide_A23/TIFF/USGS_1M_18_x71y485_VT_Statewide_A23.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VT_Statewide_A23/TIFF/USGS_1M_18_x69y484_VT_Statewide_A23.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VT_Statewide_A23/TIFF/USGS_1M_18_x69y485_VT_Statewide_A23.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VT_Statewide_A23/TIFF/USGS_1M_18_x70y484_VT_Statewide_A23.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VT_Statewide_A23/TIFF/USGS_1M_18_x70y485_VT_Statewide_A23.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VT_Statewide_A23/TIFF/USGS_1M_18_x71y484_VT_Statewide_A23.tif"
+    ],
+    "warnings": [
+      "Status and waits are illustrative. Terrain flags and winter route access are unverified."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

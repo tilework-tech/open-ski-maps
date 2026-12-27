@@ -1,0 +1,400 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "bristol-mountain",
+  "name": "Bristol Mountain Ski Resort",
+  "slug": "bristol-mountain",
+  "region": "Ice Coast",
+  "state": "New York",
+  "country": "US",
+  "website": "https://www.bristolmountain.com/",
+  "center": [
+    42.74314,
+    -77.41487
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -77.42262,
+    42.734,
+    -77.40385,
+    42.74963
+  ],
+  "elevation": {
+    "summit_m": 655,
+    "base_m": 307
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "lifts": {
+    "143024812": {
+      "name": "Sunset Double",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain",
+      "minutes": 3
+    },
+    "143024816": {
+      "name": "Galaxy Express Quad",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": true,
+      "terminal": "plain",
+      "minutes": 5
+    },
+    "143024822": {
+      "name": "Lunar Launch",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain",
+      "minutes": 2
+    },
+    "143024853": {
+      "name": "Morning Star Quad",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain",
+      "minutes": 9
+    },
+    "143024877": {
+      "name": "Rocket Triple",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain",
+      "minutes": 9
+    },
+    "632013364": {
+      "name": "Comet Express Quad",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": true,
+      "terminal": "plain",
+      "minutes": 5
+    }
+  },
+  "routes": {
+    "143024838": {
+      "name": "Bristol Nordic · Gemini",
+      "kind": "tour"
+    },
+    "143024898": {
+      "name": "Bristol Nordic · Aries",
+      "kind": "tour"
+    },
+    "857280873": {
+      "name": "NPC Nordic · Beaver Trail",
+      "kind": "tour"
+    },
+    "857285435": {
+      "name": "NPC Nordic · Salamander Trail",
+      "kind": "tour"
+    },
+    "857285436": {
+      "name": "NPC Nordic · Conservation Trail",
+      "kind": "tour"
+    },
+    "857285437": {
+      "name": "NPC Nordic · Conservation Trail",
+      "kind": "tour"
+    },
+    "857285438": {
+      "name": "NPC Nordic · Beaver Trail",
+      "kind": "tour"
+    },
+    "857285439": {
+      "name": "NPC Nordic · Logging Road",
+      "kind": "tour"
+    },
+    "857285440": {
+      "name": "NPC Nordic · Logging Road",
+      "kind": "tour"
+    },
+    "857292109": {
+      "name": "NPC Nordic · Wilderness Loop",
+      "kind": "tour"
+    },
+    "857298539": {
+      "name": "NPC Nordic · Green",
+      "kind": "tour"
+    },
+    "857298540": {
+      "name": "NPC Nordic · Bluebird Field",
+      "kind": "tour"
+    },
+    "857298541": {
+      "name": "NPC Nordic · Conservation Trail",
+      "kind": "tour"
+    },
+    "857298542": {
+      "name": "NPC Nordic · Orange",
+      "kind": "tour"
+    },
+    "857353080": {
+      "name": "NPC Nordic · Red Pond Trail",
+      "kind": "tour"
+    },
+    "857353082": {
+      "name": "NPC Nordic · Logging Road",
+      "kind": "tour"
+    },
+    "857358713": {
+      "name": "NPC Nordic · Logging Road",
+      "kind": "tour"
+    },
+    "907907256": {
+      "name": "Bristol Nordic",
+      "kind": "tour"
+    },
+    "1144619157": {
+      "name": "NPC Nordic · Wilderness Loop",
+      "kind": "tour"
+    },
+    "1144619158": {
+      "name": "NPC Nordic · Wilderness Loop",
+      "kind": "tour"
+    },
+    "1144619160": {
+      "name": "NPC Nordic · Logging Road",
+      "kind": "tour"
+    },
+    "1144619161": {
+      "name": "NPC Nordic · Logging Road",
+      "kind": "tour"
+    },
+    "1144619164": {
+      "name": "NPC Nordic · Logging Road",
+      "kind": "tour"
+    },
+    "1144619165": {
+      "name": "NPC Nordic · Logging Road",
+      "kind": "tour"
+    },
+    "1144619166": {
+      "name": "NPC Nordic · Red Pond Trail",
+      "kind": "tour"
+    },
+    "1144619167": {
+      "name": "NPC Nordic · Conservation Trail",
+      "kind": "tour"
+    },
+    "1144619168": {
+      "name": "NPC Nordic · Salamander Trail",
+      "kind": "tour"
+    },
+    "1144619169": {
+      "name": "NPC Nordic · Beaver Trail",
+      "kind": "tour"
+    },
+    "1144619170": {
+      "name": "NPC Nordic · Beaver Trail",
+      "kind": "tour"
+    },
+    "1144619171": {
+      "name": "NPC Nordic · Beaver Trail",
+      "kind": "tour"
+    },
+    "1144619172": {
+      "name": "NPC Nordic · Beaver Trail",
+      "kind": "tour"
+    }
+  },
+  "backcountry": {
+    "143024838": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "143024898": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "857280873": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "857285435": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "857285436": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "857285438": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "857285439": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "857292109": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "857298539": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "857298540": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "857298542": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "857353080": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "907907256": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1144619171": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    }
+  },
+  "lodges": {
+    "143024826": {
+      "name": "Rocket Lodge",
+      "description": "Above the base of Rocket Triple.",
+      "dining": "Carver’s Kitchen is on the second floor.",
+      "services": "Bristol Valley Road, Canandaigua, NY",
+      "url": "https://www.bristolmountain.com/"
+    },
+    "143024860": {
+      "name": "Sunset Lodge",
+      "description": "At the foot of Sunset Double.",
+      "dining": "Sunrise Café is on the slope level.",
+      "services": "Bristol Valley Road, Canandaigua, NY",
+      "url": "https://www.bristolmountain.com/"
+    }
+  },
+  "places": {
+    "Comet summit": {
+      "kind": "station",
+      "coordinates": [
+        42.743464,
+        -77.419682
+      ]
+    }
+  },
+  "roads": [
+    "North Star Village",
+    "Bristol Valley Road",
+    "State Highway 21",
+    "Route 21 North",
+    "Northstar Village"
+  ],
+  "areas": [
+    {
+      "name": "Rocket Lodge",
+      "coordinates": [
+        42.7453,
+        -77.404416
+      ]
+    },
+    {
+      "name": "Sunset Lodge",
+      "coordinates": [
+        42.744499,
+        -77.404171
+      ]
+    },
+    {
+      "name": "Summit",
+      "coordinates": [
+        42.743464,
+        -77.419682
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Bristol",
+      "target": [
+        281,
+        -5
+      ],
+      "elevation_m": 417.0967741935484,
+      "eye": [
+        2720,
+        1345,
+        -380
+      ],
+      "width_m": 3823,
+      "narrow": {
+        "target": [
+          85,
+          -15
+        ],
+        "elevation_m": 501.61290322580646,
+        "eye": [
+          4320,
+          1670,
+          -520
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Rocket",
+      "target": [
+        160,
+        -242
+      ],
+      "elevation_m": 482.258064516129,
+      "eye": [
+        1150,
+        580,
+        210
+      ],
+      "width_m": 1631,
+      "icon": "camera"
+    },
+    {
+      "name": "Morning Star",
+      "target": [
+        -152,
+        485
+      ],
+      "elevation_m": 564.1935483870968,
+      "eye": [
+        770,
+        555,
+        837
+      ],
+      "width_m": 1582,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        60,
+        0
+      ],
+      "elevation_m": 520.9677419354839,
+      "eye": [
+        0,
+        3100,
+        1
+      ],
+      "width_m": 3875,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        42.743464,
+        -77.419682
+      ],
+      "elevation_m": 645
+    },
+    "base": {
+      "coordinates": [
+        42.7453,
+        -77.404416
+      ],
+      "elevation_m": 305
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/BUF/86,47/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KROC/observations?limit=240",
+      "label": "NWS Buffalo and KROC"
+    }
+  }
+}

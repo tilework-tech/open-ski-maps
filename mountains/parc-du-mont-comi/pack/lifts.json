@@ -1,0 +1,10 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"305637792","name":"Télé 1","path":[[-76,-138],[-134,-108],[-181,-84],[-234,-57],[-298,-25],[-360,7],[-415,35],[-479,68],[-555,106],[-617,138],[-673,166],[-729,195],[-774,218],[-865,264],[-899,282]],"archetype":"quad","seats":4,"detachable":false,"rise_m":230,"minutes":6.9,"estimated":true,"terminal":"plain"},
+{"id":"305637793","name":"Télésiège double","path":[[-96,137],[-141,146],[-186,156],[-260,171],[-316,183],[-369,194],[-479,216],[-576,236],[-638,249],[-692,260],[-787,279]],"archetype":"double","seats":2,"detachable":false,"rise_m":202,"minutes":5.3,"estimated":true,"terminal":"plain"},
+{"id":"305637795","name":"T-bar école","path":[[404,-19],[0,32]],"archetype":"surface","surface":"t-bar","seats":2,"detachable":false,"rise_m":67,"minutes":3,"estimated":true,"terminal":"plain"},
+{"id":"305637797","name":"Poma","path":[[-811,-666],[-866,-407],[-1027,-164]],"archetype":"surface","surface":"platter","seats":1,"detachable":false,"rise_m":182,"minutes":4.2,"estimated":true,"terminal":"plain"}
+]
+}

@@ -1,0 +1,17 @@
+{
+"license": "ODbL-1.0",
+"source": "https://download.geofabrik.de/north-america/us/new-hampshire/new-hampshire-261226.osm.pbf",
+"features": [
+{"id":"202502880","name":"Bluster Carpet","path":[[-159,-578],[-131,-430]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":22,"minutes":3.6,"estimated":true,"terminal":"plain"},
+{"id":"202502881","name":"Hurricane Quad","path":[[3,-732],[3,-690],[4,-636],[4,-579],[5,-541],[5,-446],[6,-380],[6,-327],[7,-259],[8,-194],[8,-184],[8,-106],[9,-26],[10,20],[10,63],[10,84],[10,97],[10,111]],"archetype":"quad","seats":4,"detachable":false,"rise_m":207,"minutes":6.4,"estimated":true,"terminal":"plain"},
+{"id":"202502882","name":"Beginner Carpet","path":[[-79,-612],[-59,-535]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":11,"minutes":1.9,"estimated":true,"terminal":"plain"},
+{"id":"202503219","name":"Turbulence Triple","path":[[-239,-682],[-240,-653],[-241,-595],[-243,-536],[-245,-474],[-246,-412],[-248,-351],[-249,-293],[-250,-283],[-252,-211],[-253,-145],[-255,-100],[-255,-71],[-256,-54]],"archetype":"triple","seats":3,"detachable":false,"rise_m":108,"minutes":4.6,"estimated":true,"terminal":"plain"},
+{"id":"202503220","name":"Peak Triple","path":[[-108,-730],[-102,-668],[-94,-595],[-90,-555],[-83,-485],[-76,-418],[-68,-346],[-57,-238],[-54,-212],[-50,-178],[-42,-103],[-37,-49],[-32,-2],[-27,39],[-23,84],[-20,106],[-16,150]],"archetype":"triple","seats":3,"detachable":false,"rise_m":215,"minutes":6.7,"estimated":true,"terminal":"plain"},
+{"id":"202503221","name":"Valley Double","path":[[-264,-684],[-265,-681],[-277,-611],[-297,-492],[-306,-440],[-321,-348],[-336,-257],[-351,-169],[-363,-97],[-375,-29],[-379,-7]],"archetype":"double","seats":2,"detachable":false,"rise_m":99,"minutes":5,"estimated":true,"terminal":"plain"},
+{"id":"202503222","name":"Vortex Double","path":[[-119,-499],[-107,-413],[-96,-333],[-81,-225],[-76,-185],[-66,-117],[-57,-48],[-51,-8],[-42,57],[-35,107],[-29,148]],"archetype":"double","seats":2,"detachable":false,"rise_m":187,"minutes":5,"estimated":true,"terminal":"plain"},
+{"id":"242372030","name":"Gusty J-Bar","path":[[-227,-572],[-227,-366]],"archetype":"surface","seats":1,"detachable":false,"rise_m":26,"minutes":1.5,"estimated":true,"terminal":"plain","surface":"j-bar"},
+{"id":"266010975","name":"Cascade Basin Triple","path":[[293,764],[252,745],[208,725],[136,691],[80,665],[40,647],[-44,608],[-116,575],[-169,550],[-207,532]],"archetype":"triple","seats":3,"detachable":false,"rise_m":101,"minutes":4.1,"estimated":true,"terminal":"plain"},
+{"id":"1563664347","name":"Willy-Wa","path":[[-32,-633],[-16,-600]],"archetype":"surface","seats":1,"detachable":false,"rise_m":3,"minutes":0.3,"estimated":true,"terminal":"plain","surface":"rope"},
+{"id":"1579361290","name":"F5 Tow","path":[[-81,-394],[-56,-194]],"archetype":"surface","seats":1,"detachable":false,"rise_m":43,"minutes":1.5,"estimated":true,"terminal":"plain","surface":"rope"}
+]
+}

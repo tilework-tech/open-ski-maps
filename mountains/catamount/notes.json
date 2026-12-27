@@ -1,0 +1,112 @@
+[
+  {
+    "id": "catamount-1",
+    "targetType": "offmap",
+    "targetId": "9142210",
+    "title": "South Taconic Trail",
+    "body": "This is a mapped hiking corridor. Check posted restrictions and winter access before setting out. No ski descent or connection to a lift is implied.",
+    "category": "access",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T10:20:52Z"
+  },
+  {
+    "id": "catamount-2",
+    "targetType": "offmap",
+    "targetId": "295422452",
+    "title": "Wood Thrush (Blue) Trail",
+    "body": "This is a mapped hiking corridor. Check posted restrictions and winter access before setting out. No ski descent or connection to a lift is implied.",
+    "category": "access",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T10:20:52Z"
+  },
+  {
+    "id": "catamount-3",
+    "targetType": "offmap",
+    "targetId": "295422751",
+    "title": "Gray Birch (Yellow) Trail",
+    "body": "This is a mapped hiking corridor. Check posted restrictions and winter access before setting out. No ski descent or connection to a lift is implied.",
+    "category": "access",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T10:20:52Z"
+  },
+  {
+    "id": "catamount-4",
+    "targetType": "offmap",
+    "targetId": "295847413",
+    "title": "Cedar Brook (Blue) Trail",
+    "body": "This is a mapped hiking corridor. Check posted restrictions and winter access before setting out. No ski descent or connection to a lift is implied.",
+    "category": "access",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T10:20:52Z"
+  },
+  {
+    "id": "catamount-5",
+    "targetType": "offmap",
+    "targetId": "298641801",
+    "title": "Iron Works Trail",
+    "body": "This is a mapped hiking corridor. Check posted restrictions and winter access before setting out. No ski descent or connection to a lift is implied.",
+    "category": "access",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T10:20:52Z"
+  },
+  {
+    "id": "catamount-6",
+    "targetType": "offmap",
+    "targetId": "932130529",
+    "title": "Ore Pit Pond Trail",
+    "body": "This is a mapped hiking corridor. Check posted restrictions and winter access before setting out. No ski descent or connection to a lift is implied.",
+    "category": "access",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T10:20:52Z"
+  },
+  {
+    "id": "catamount-7",
+    "targetType": "offmap",
+    "targetId": "1043674975",
+    "title": "Sunset Rock Trail",
+    "body": "This is a mapped hiking corridor. Check posted restrictions and winter access before setting out. No ski descent or connection to a lift is implied.",
+    "category": "access",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T10:20:52Z"
+  },
+  {
+    "id": "catamount-8",
+    "targetType": "offmap",
+    "targetId": "251871480",
+    "title": "Appalachian Trail",
+    "body": "This is a mapped hiking corridor. Check posted restrictions and winter access before setting out. No ski descent or connection to a lift is implied.",
+    "category": "access",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T10:20:52Z"
+  },
+  {
+    "id": "catamount-9",
+    "targetType": "offmap",
+    "targetId": "636671696",
+    "title": "Jug End Loop Trail",
+    "body": "This is a mapped hiking corridor. Check posted restrictions and winter access before setting out. No ski descent or connection to a lift is implied.",
+    "category": "access",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T10:20:52Z"
+  },
+  {
+    "id": "catamount-10",
+    "targetType": "offmap",
+    "targetId": "636671697",
+    "title": "Upper Jug End Loop Trail",
+    "body": "This is a mapped hiking corridor. Check posted restrictions and winter access before setting out. No ski descent or connection to a lift is implied.",
+    "category": "access",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T10:20:52Z"
+  },
+  {
+    "id": "catamount-11",
+    "targetType": "lodge",
+    "targetId": "212985466",
+    "title": "Before heading out",
+    "body": "Upper Bobcat is marked closed to skiing and foot traffic in OpenStreetMap. Confirm boundaries and night operations at the base.",
+    "category": "access",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T10:20:52Z"
+  }
+]

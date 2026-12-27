@@ -1,0 +1,32 @@
+[
+  {
+    "id": "seven-springs-1",
+    "targetType": "lodge",
+    "targetId": "249639499",
+    "title": "Check uphill access",
+    "body": "Seven Springs requires a season pass for uphill travel and limits it to designated routes. The North Face is off limits for climbing. Check the daily report or ask Ski Patrol at Avalanche.",
+    "category": "access",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T11:35:29Z"
+  },
+  {
+    "id": "seven-springs-2",
+    "targetType": "lodge",
+    "targetId": "249639499",
+    "title": "Evening terrain",
+    "body": "The resort offers night skiing. No individual piste in this extract has a positive lighting tag. Check the resort report for evening openings.",
+    "category": "tip",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T11:35:29Z"
+  },
+  {
+    "id": "seven-springs-3",
+    "targetType": "lodge",
+    "targetId": "249639499",
+    "title": "Alpine Meadows",
+    "body": "Find Alpine Meadows Glades under Backcountry. OSM maps this line as backcountry. Check closures and local rules before considering it.",
+    "category": "backcountry",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T11:35:29Z"
+  }
+]

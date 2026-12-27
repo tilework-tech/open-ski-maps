@@ -1,0 +1,321 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "pats-peak",
+  "name": "Pats Peak",
+  "slug": "pats-peak",
+  "region": "Ice Coast",
+  "state": "New Hampshire",
+  "country": "US",
+  "website": "https://www.patspeak.com/",
+  "center": [
+    43.15666,
+    -71.79468
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -71.80197,
+    43.14889,
+    -71.78732,
+    43.16392
+  ],
+  "elevation": {
+    "summit_m": 412,
+    "base_m": 177
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit runs"
+  },
+  "lifts": {
+    "202502880": {
+      "name": "Bluster Carpet",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "202502881": {
+      "name": "Hurricane Quad",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "202502882": {
+      "name": "Beginner Carpet",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "202503219": {
+      "name": "Turbulence Triple",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "202503220": {
+      "name": "Peak Triple",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "202503221": {
+      "name": "Valley Double",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "202503222": {
+      "name": "Vortex Double",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "242372030": {
+      "name": "Gusty J-Bar",
+      "archetype": "surface",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain",
+      "surface": "j-bar"
+    },
+    "266010975": {
+      "name": "Cascade Basin Triple",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "1563664347": {
+      "name": "Willy-Wa",
+      "archetype": "surface",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain",
+      "surface": "rope"
+    },
+    "1579361290": {
+      "name": "F5 Tow",
+      "archetype": "surface",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain",
+      "surface": "rope"
+    }
+  },
+  "trails": {
+    "256057460": {
+      "difficulty": null,
+      "glade": true
+    },
+    "256057692": {
+      "difficulty": null,
+      "glade": true
+    },
+    "256057871": {
+      "difficulty": null,
+      "glade": true
+    },
+    "256058147": {
+      "difficulty": null,
+      "glade": true
+    },
+    "256058402": {
+      "glade": true
+    },
+    "256058520": {
+      "difficulty": null,
+      "glade": true
+    },
+    "1563664352": {
+      "difficulty": null,
+      "glade": true
+    }
+  },
+  "routes": {
+    "5574472": {
+      "name": "Waterman Road",
+      "kind": "track"
+    },
+    "739683400": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "1412739825": {
+      "name": "Craney Pond Road",
+      "kind": "tour"
+    }
+  },
+  "lodges": {
+    "1235601086": {
+      "name": "Valley Lodge",
+      "url": "https://www.patspeak.com/",
+      "description": "West of the Main Base Lodge, near the Valley Double.",
+      "dining": "Check dining hours at the lodge.",
+      "services": "West base area"
+    },
+    "1235601087": {
+      "name": "Main Base Lodge",
+      "url": "https://www.patspeak.com/",
+      "description": "Main lodge at the foot of Pats Peak in Henniker.",
+      "dining": "Check dining hours at the lodge.",
+      "services": "Main base area"
+    }
+  },
+  "roads": [
+    "North Stark Highway",
+    "Weare Road",
+    "Maple Street",
+    "State Route 114",
+    "Flanders Road",
+    "Bridge Street",
+    "Stonehenge Drive"
+  ],
+  "areas": [
+    {
+      "name": "Craney Hill",
+      "coordinates": [
+        43.150602,
+        -71.798196
+      ]
+    },
+    {
+      "name": "Main Base Lodge",
+      "coordinates": [
+        43.162466,
+        -71.796192
+      ]
+    },
+    {
+      "name": "Valley Lodge",
+      "coordinates": [
+        43.162322,
+        -71.796869
+      ]
+    },
+    {
+      "name": "Tree Skiing",
+      "coordinates": [
+        43.159729,
+        -71.799696
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Pats Peak",
+      "target": [
+        78,
+        -173
+      ],
+      "elevation_m": 237.74193548387098,
+      "eye": [
+        337,
+        1304,
+        -2159
+      ],
+      "narrow": {
+        "target": [
+          -80,
+          -87
+        ],
+        "elevation_m": 270.6451612903226,
+        "eye": [
+          139,
+          1530,
+          -2717
+        ]
+      },
+      "readout": [
+        -286,
+        673
+      ],
+      "width_m": 3181,
+      "icon": "peak"
+    },
+    {
+      "name": "Cascade Basin",
+      "target": [
+        55,
+        645
+      ],
+      "elevation_m": 324.19354838709677,
+      "eye": [
+        480,
+        670,
+        1060
+      ],
+      "readout": [
+        55,
+        645
+      ],
+      "width_m": 1678,
+      "icon": "camera"
+    },
+    {
+      "name": "Vortex Double",
+      "target": [
+        -73,
+        -180
+      ],
+      "elevation_m": 302.258064516129,
+      "eye": [
+        -680,
+        510,
+        -1010
+      ],
+      "readout": [
+        -73,
+        -180
+      ],
+      "width_m": 1650,
+      "icon": "camera"
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        0,
+        38
+      ],
+      "elevation_m": 304.8387096774194,
+      "eye": [
+        0,
+        3060,
+        1
+      ],
+      "readout": [
+        0,
+        38
+      ],
+      "width_m": 3825,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        43.150602,
+        -71.798196
+      ],
+      "elevation_m": 429
+    },
+    "base": {
+      "coordinates": [
+        43.162466,
+        -71.796192
+      ],
+      "elevation_m": 188
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/GYX/25,26/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KCON/observations?limit=100",
+      "label": "NWS Gray and KCON"
+    }
+  }
+}

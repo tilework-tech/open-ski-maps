@@ -1,0 +1,42 @@
+[
+  {
+    "id": "jack-frost-1",
+    "targetType": "lodge",
+    "targetId": "390158388",
+    "title": "Start at the top",
+    "body": "Park near the Main Lodge and ski down to your first lift. Plan the ride back up before lifts close.",
+    "category": "tip",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T11:15:27Z"
+  },
+  {
+    "id": "jack-frost-2",
+    "targetType": "lodge",
+    "targetId": "390158388",
+    "title": "Check the uphill sign",
+    "body": "Jack Frost limits uphill travel to designated terrain during a morning window. Check the posted route at the lower patrol building and confirm the day’s hours with patrol.",
+    "category": "access",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T11:15:27Z"
+  },
+  {
+    "id": "jack-frost-3",
+    "targetType": "trail",
+    "targetId": "390160779",
+    "title": "Thunderbolt Glades",
+    "body": "The shaded corridor follows the mapped glade boundary. Check signs at the entrance for closures and current coverage.",
+    "category": "tip",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T11:15:27Z"
+  },
+  {
+    "id": "jack-frost-4",
+    "targetType": "lodge",
+    "targetId": "390158388",
+    "title": "Evening skiing is at Big Boulder",
+    "body": "Jack Frost and Big Boulder are separate hills. Check Big Boulder’s schedule before making the drive.",
+    "category": "tip",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T11:15:27Z"
+  }
+]

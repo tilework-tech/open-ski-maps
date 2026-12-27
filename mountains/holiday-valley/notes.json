@@ -1,0 +1,32 @@
+[
+  {
+    "id": "holiday-valley-1",
+    "targetType": "lodge",
+    "targetId": "256666428",
+    "title": "Uphill travel",
+    "body": "During winter operations, climb only in daylight on designated routes. Carry a ticket or pass during operating hours. Check the current uphill policy before leaving the lodge.",
+    "category": "access",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T11:35:29Z"
+  },
+  {
+    "id": "holiday-valley-2",
+    "targetType": "lodge",
+    "targetId": "256666428",
+    "title": "Three lodge stops",
+    "body": "For rentals and lessons, start here. Continue up Holiday Valley Road for Yodeler and then Tannenbaum.",
+    "category": "tip",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T11:35:29Z"
+  },
+  {
+    "id": "holiday-valley-3",
+    "targetType": "lodge",
+    "targetId": "256666428",
+    "title": "Finger Lakes Trail",
+    "body": "Sections of this hiking trail share the North Country route. A mapped crossing does not grant winter access to adjacent ski terrain.",
+    "category": "backcountry",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T11:35:29Z"
+  }
+]

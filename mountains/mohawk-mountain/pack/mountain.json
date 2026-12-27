@@ -1,0 +1,260 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "mohawk-mountain",
+  "slug": "mohawk-mountain",
+  "name": "Mohawk Mountain",
+  "region": "Ice Coast",
+  "state": "Connecticut",
+  "country": "US",
+  "website": "https://www.mohawkmtn.com/",
+  "center": [
+    41.83586,
+    -73.31049
+  ],
+  "bounds": [
+    -73.38272432816055,
+    41.78184001260466,
+    -73.23825567183945,
+    41.88987998739533
+  ],
+  "timezone": "America/New_York",
+  "projection": {
+    "origin": [
+      41.83586,
+      -73.31049
+    ],
+    "metersPerDegree": [
+      111070,
+      83063
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 457,
+    "base_m": 279
+  },
+  "stats": {
+    "lifts": 7,
+    "trails": 25,
+    "vertical_m": 178,
+    "glades": 0,
+    "steep32": 0,
+    "steep38": 0,
+    "cliffCells2m": 18454,
+    "lit": 0
+  },
+  "nightSkiing": {
+    "available": null
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Mohawk top station",
+      "point": [
+        281,
+        413
+      ]
+    },
+    {
+      "name": "Base Lodge",
+      "point": [
+        -394,
+        -260
+      ]
+    },
+    {
+      "name": "Pine Lodge",
+      "point": [
+        -299,
+        2
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Mohawk",
+      "target": [
+        -46,
+        7
+      ],
+      "elevation_m": 320.9677419354839,
+      "eye": [
+        -498,
+        911,
+        -1612
+      ],
+      "narrow": {
+        "target": [
+          -41,
+          76
+        ],
+        "elevation_m": 366.1290322580645,
+        "eye": [
+          -1690,
+          1330,
+          -1410
+        ]
+      },
+      "readout": [
+        281,
+        413
+      ],
+      "width_m": 2397,
+      "icon": "peak"
+    },
+    {
+      "name": "Pine Lodge",
+      "target": [
+        -286,
+        -6
+      ],
+      "elevation_m": 332.5806451612903,
+      "eye": [
+        -535,
+        452,
+        -372
+      ],
+      "readout": [
+        -286,
+        -6
+      ],
+      "width_m": 991,
+      "icon": "camera"
+    },
+    {
+      "name": "Timber",
+      "layers": [
+        "steepness"
+      ],
+      "target": [
+        308,
+        105
+      ],
+      "elevation_m": 372.5806451612903,
+      "eye": [
+        -610,
+        485,
+        -350
+      ],
+      "readout": [
+        308,
+        105
+      ],
+      "width_m": 1068,
+      "icon": "camera"
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        43,
+        44
+      ],
+      "elevation_m": 370.64516129032256,
+      "eye": [
+        0,
+        2400,
+        1
+      ],
+      "readout": [
+        43,
+        44
+      ],
+      "width_m": 3000,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        41.832142,
+        -73.307107
+      ],
+      "elevation_m": 456
+    },
+    "base": {
+      "coordinates": [
+        41.838201,
+        -73.315233
+      ],
+      "elevation_m": 279
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/ALY/93,28/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KOXC/observations?limit=500",
+      "label": "NWS Albany and KOXC"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo · NWS Albany and KOXC",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "© OpenStreetMap contributors, ODbL 1.0"
+  },
+  "generated": {
+    "at": "2026-12-27T10:20:52Z",
+    "by": "scripts/engine.mjs",
+    "osm": "2026-12-26T21:21:21Z",
+    "elevation": [
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/CT_Statewide_C16/TIFF/USGS_1M_18_x63y463_CT_Statewide_C16.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/CT_Statewide_C16/TIFF/USGS_1M_18_x64y464_CT_Statewide_C16.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/CT_Statewide_C16/TIFF/USGS_1M_18_x64y463_CT_Statewide_C16.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/CT_Statewide_C16/TIFF/USGS_1M_18_x63y464_CT_Statewide_C16.tif"
+    ],
+    "warnings": [
+      "Status and waits are illustrative. Terrain flags and winter route access are unverified."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

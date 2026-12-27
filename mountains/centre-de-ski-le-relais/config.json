@@ -1,0 +1,212 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "centre-de-ski-le-relais",
+  "name": "Centre de Ski Le Relais",
+  "slug": "centre-de-ski-le-relais",
+  "region": "Ice Coast",
+  "state": "Québec",
+  "country": "CA",
+  "website": "https://www.skirelais.com/",
+  "center": [
+    46.93597,
+    -71.29645
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -71.3043,
+    46.9278,
+    -71.29003,
+    46.94195
+  ],
+  "elevation": {
+    "summit_m": 427,
+    "base_m": 205
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "lifts": {
+    "199289190": {
+      "name": "B-Téléski simple",
+      "archetype": "surface",
+      "surface": "t-bar",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain",
+      "minutes": 2
+    },
+    "199289191": {
+      "name": "Le Quattro",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain",
+      "minutes": 10
+    },
+    "199289192": {
+      "name": "L’Hexago",
+      "archetype": "six",
+      "seats": 6,
+      "detachable": true,
+      "terminal": "plain",
+      "minutes": 6
+    },
+    "199289193": {
+      "name": "E-Téléski simple",
+      "archetype": "surface",
+      "surface": "t-bar",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "199289195": {
+      "name": "C-Tapis magique",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "276538892": {
+      "name": "Le fil neige",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain",
+      "minutes": 1
+    },
+    "300066429": {
+      "name": "Bout’chou",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain",
+      "minutes": 2
+    }
+  },
+  "lodges": {
+    "104317422": {
+      "name": "Chalet Le Relais",
+      "description": "At the base of L’Hexago near Boulevard du Lac.",
+      "dining": "Bistro Jack Rabbit has a terrace. Check current hours before visiting.",
+      "services": "Lac-Beauport, Québec",
+      "url": "https://www.skirelais.com/"
+    }
+  },
+  "roads": [
+    "Chemin du Tour-du-Lac",
+    "Boulevard du Lac",
+    "Chemin du Village"
+  ],
+  "areas": [
+    {
+      "name": "Chalet",
+      "coordinates": [
+        46.94137,
+        -71.299002
+      ]
+    },
+    {
+      "name": "Des Ormes",
+      "coordinates": [
+        46.933513,
+        -71.292845
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        -15,
+        -95
+      ],
+      "elevation_m": 291.2903225806452,
+      "eye": [
+        -940,
+        1120,
+        -2050
+      ],
+      "icon": "peak",
+      "width_m": 3148,
+      "narrow": {
+        "target": [
+          -25,
+          -74
+        ],
+        "elevation_m": 327.4193548387097,
+        "eye": [
+          -970,
+          1140,
+          -2280
+        ]
+      }
+    },
+    {
+      "name": "Quattro",
+      "target": [
+        -290,
+        -100
+      ],
+      "elevation_m": 293.2258064516129,
+      "eye": [
+        -830,
+        700,
+        -780
+      ],
+      "icon": "camera",
+      "width_m": 1671
+    },
+    {
+      "name": "Des Ormes",
+      "target": [
+        160,
+        30
+      ],
+      "elevation_m": 355.80645161290323,
+      "eye": [
+        -320,
+        650,
+        -1020
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 1564
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        0,
+        0
+      ],
+      "elevation_m": 327.4193548387097,
+      "eye": [
+        0,
+        4200,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 5250
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        46.933513,
+        -71.292845
+      ],
+      "elevation_m": 408
+    },
+    "base": {
+      "coordinates": [
+        46.94137,
+        -71.299002
+      ],
+      "elevation_m": 223
+    },
+    "nws": null
+  }
+}

@@ -1,0 +1,32 @@
+[
+  {
+    "id": "centre-de-ski-le-relais-1",
+    "targetType": "lodge",
+    "targetId": "104317422",
+    "title": "Evening skiing",
+    "body": "Le Relais posts day and evening openings separately. The night view highlights only ways tagged as lit in OpenStreetMap. Check the evening report for current access.",
+    "category": "tip",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T11:13:00Z"
+  },
+  {
+    "id": "centre-de-ski-le-relais-2",
+    "targetType": "lodge",
+    "targetId": "104317422",
+    "title": "Marked ascents",
+    "body": "Separate touring access is required. Check the signed starts near Dorothée and La Débutante and carry a white front light from 4 p.m. The uptracks are unpatrolled and uphill only.",
+    "category": "access",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T11:13:00Z"
+  },
+  {
+    "id": "centre-de-ski-le-relais-3",
+    "targetType": "lodge",
+    "targetId": "104317422",
+    "title": "Reading the terrain",
+    "body": "OpenStreetMap may omit streams. Tracks may cross private land. Lidar slope and cliff estimates are unverified in the field.",
+    "category": "hazard",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T11:13:00Z"
+  }
+]

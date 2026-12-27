@@ -1,0 +1,348 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "ski-butternut",
+  "name": "Ski Butternut",
+  "slug": "ski-butternut",
+  "region": "Ice Coast",
+  "state": "Massachusetts",
+  "country": "US",
+  "website": "https://skibutternut.com/",
+  "center": [
+    42.17857,
+    -73.31902
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -73.326,
+    42.17158,
+    -73.31234,
+    42.18547
+  ],
+  "elevation": {
+    "summit_m": 539,
+    "base_m": 252
+  },
+  "lifts": {
+    "143792509": {
+      "name": "Jane's Quad",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "143792511": {
+      "name": "Cruiser Quad",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "143792515": {
+      "name": "Paddy Wagon",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "143792517": {
+      "name": "Top Flight Quad",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "143792519": {
+      "name": "Highline Quad",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "255835856": {
+      "name": "Magic Carpet #1",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "255835857": {
+      "name": "Magic Carpet #2",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "255835858": {
+      "name": "Magic Carpet #3",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "255835859": {
+      "name": "Magic Carpet #4",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "255836217": {
+      "name": "Tubing Carpet Lift",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "corridors": {
+    "2991960": "Appalachian Trail"
+  },
+  "routes": {
+    "251871435": {
+      "name": "Appalachian Trail",
+      "kind": "hike"
+    },
+    "295276271": {
+      "name": "Pond Loop Trail",
+      "kind": "hike"
+    },
+    "472686092": {
+      "name": "Beartown Mountain Trail",
+      "kind": "tour"
+    },
+    "472686377": {
+      "name": "Mount Wilcox Trail",
+      "kind": "tour"
+    },
+    "520397685": {
+      "name": "Ski and Bridle Trail",
+      "kind": "tour"
+    },
+    "520397689": {
+      "name": "Lookout Trail",
+      "kind": "hike"
+    },
+    "520397690": {
+      "name": "Wildcat Trail",
+      "kind": "hike"
+    },
+    "743689534": {
+      "name": "Threemile Hill Trail",
+      "kind": "hike"
+    },
+    "743689538": {
+      "name": "Threemile Hill Trail",
+      "kind": "hike"
+    },
+    "743689540": {
+      "name": "Threemile Hill Trail",
+      "kind": "hike"
+    },
+    "1138344265": {
+      "name": "Whale Rock Trail",
+      "kind": "hike"
+    }
+  },
+  "backcountry": {
+    "8656611": {
+      "accessLabel": "Private access · Permission required"
+    },
+    "9137990": {
+      "accessLabel": "Private access · Permission required"
+    },
+    "9138058": {
+      "accessLabel": "Private access · Permission required"
+    },
+    "9138089": {
+      "accessLabel": "Private access · Permission required"
+    },
+    "472686092": {
+      "accessLabel": "Bridleway · OSM ski=yes · Verify winter access"
+    },
+    "472686377": {
+      "accessLabel": "Bridleway · OSM ski=yes · Verify winter access"
+    },
+    "520397685": {
+      "accessLabel": "Bridleway · OSM ski=yes · Verify winter access"
+    },
+    "523515746": {
+      "accessLabel": "Private access · Permission required"
+    },
+    "523515747": {
+      "accessLabel": "Private access · Permission required"
+    },
+    "1585096263": {
+      "accessLabel": "Private access · Permission required"
+    },
+    "1585096268": {
+      "accessLabel": "Private access · Permission required"
+    },
+    "1585096269": {
+      "accessLabel": "Private access · Permission required"
+    }
+  },
+  "lodges": {
+    "213357883": {
+      "name": "Lower Lodge",
+      "url": "https://skibutternut.com/",
+      "description": "At the base of the Top Flight Quad.",
+      "dining": "Check current dining hours at the lodge.",
+      "services": "Lower base area"
+    },
+    "213357909": {
+      "name": "Upper Lodge",
+      "url": "https://skibutternut.com/",
+      "description": "Between Jane’s Quad and the Highline Quad.",
+      "dining": "Check current dining hours at the lodge.",
+      "services": "Upper base area"
+    }
+  },
+  "roads": [
+    "State Road",
+    "Main Street",
+    "Stockbridge Road",
+    "South Egremont Road",
+    "Monterey Road",
+    "Maple Avenue",
+    "North Main Street",
+    "Egremont Road"
+  ],
+  "areas": [
+    {
+      "name": "Top Flight summit",
+      "coordinates": [
+        42.172646,
+        -73.314675
+      ]
+    },
+    {
+      "name": "Lower Lodge",
+      "coordinates": [
+        42.18317,
+        -73.319068
+      ]
+    },
+    {
+      "name": "Upper Lodge",
+      "coordinates": [
+        42.182837,
+        -73.321513
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Butternut",
+      "target": [
+        108,
+        -125
+      ],
+      "elevation_m": 329.35483870967744,
+      "eye": [
+        1183,
+        1286,
+        -2067
+      ],
+      "narrow": {
+        "target": [
+          -110,
+          22
+        ],
+        "elevation_m": 388.7096774193548,
+        "eye": [
+          -490,
+          1680,
+          -3000
+        ]
+      },
+      "readout": [
+        359,
+        658
+      ],
+      "width_m": 3383,
+      "icon": "peak"
+    },
+    {
+      "name": "West side",
+      "target": [
+        -350,
+        58
+      ],
+      "elevation_m": 391.93548387096774,
+      "eye": [
+        -270,
+        778,
+        -1180
+      ],
+      "readout": [
+        -350,
+        58
+      ],
+      "width_m": 1799,
+      "icon": "camera"
+    },
+    {
+      "name": "Downspout",
+      "layers": [
+        "steepness"
+      ],
+      "target": [
+        -360,
+        -28
+      ],
+      "elevation_m": 372.5806451612903,
+      "eye": [
+        90,
+        670,
+        -920
+      ],
+      "readout": [
+        -360,
+        -28
+      ],
+      "width_m": 1427,
+      "icon": "camera"
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        -60,
+        0
+      ],
+      "elevation_m": 391.93548387096774,
+      "eye": [
+        0,
+        3110,
+        1
+      ],
+      "readout": [
+        -60,
+        0
+      ],
+      "width_m": 3888,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        42.172646,
+        -73.314675
+      ],
+      "elevation_m": 539
+    },
+    "base": {
+      "coordinates": [
+        42.18317,
+        -73.319068
+      ],
+      "elevation_m": 256
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/ALY/90,44/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KPSF/observations?limit=500",
+      "label": "NWS Albany and KPSF"
+    }
+  }
+}

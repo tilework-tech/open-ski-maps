@@ -1,0 +1,262 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "catamount",
+  "slug": "catamount",
+  "name": "Catamount Mountain",
+  "region": "Ice Coast",
+  "state": "New York",
+  "country": "US",
+  "website": "https://www.catamountski.com/",
+  "center": [
+    42.16581,
+    -73.47862
+  ],
+  "bounds": [
+    -73.55122845888546,
+    42.11179293060607,
+    -73.40601154111455,
+    42.21982706939393
+  ],
+  "timezone": "America/New_York",
+  "projection": {
+    "origin": [
+      42.16581,
+      -73.47862
+    ],
+    "metersPerDegree": [
+      111076,
+      82635
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 576,
+    "base_m": 282
+  },
+  "stats": {
+    "lifts": 7,
+    "trails": 45,
+    "vertical_m": 294,
+    "glades": 0,
+    "steep32": 8,
+    "steep38": 1,
+    "cliffCells2m": 26969,
+    "lit": 0
+  },
+  "nightSkiing": {
+    "available": null
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Ridge top station",
+      "point": [
+        -516,
+        500
+      ]
+    },
+    {
+      "name": "Berkshire Lodge",
+      "point": [
+        139,
+        -367
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Catamount",
+      "target": [
+        5,
+        -50
+      ],
+      "elevation_m": 430,
+      "eye": [
+        340,
+        1335,
+        -2250
+      ],
+      "narrow": {
+        "target": [
+          -37,
+          -50
+        ],
+        "elevation_m": 430,
+        "eye": [
+          500,
+          1930,
+          -3290
+        ]
+      },
+      "readout": [
+        -516,
+        500
+      ],
+      "width_m": 3298,
+      "icon": "peak"
+    },
+    {
+      "name": "Ridge Quad",
+      "target": [
+        -282,
+        39
+      ],
+      "elevation_m": 439.6774193548387,
+      "eye": [
+        550,
+        715,
+        -1100
+      ],
+      "readout": [
+        -282,
+        39
+      ],
+      "width_m": 1778,
+      "icon": "camera"
+    },
+    {
+      "name": "Catapult",
+      "layers": [
+        "steepness"
+      ],
+      "target": [
+        -254,
+        218
+      ],
+      "elevation_m": 446.1290322580645,
+      "eye": [
+        -180,
+        730,
+        -870
+      ],
+      "readout": [
+        -254,
+        218
+      ],
+      "width_m": 1437,
+      "icon": "camera"
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        44,
+        -40
+      ],
+      "elevation_m": 430.64516129032256,
+      "eye": [
+        0,
+        3000,
+        1
+      ],
+      "readout": [
+        44,
+        -40
+      ],
+      "width_m": 3750,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        42.161309,
+        -73.484864
+      ],
+      "elevation_m": 575
+    },
+    "base": {
+      "coordinates": [
+        42.169114,
+        -73.476938
+      ],
+      "elevation_m": 283
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/ALY/85,42/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KPSF/observations?limit=500",
+      "label": "NWS Albany and KPSF"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Forest gaps filled from ESA WorldCover 2021 v200",
+      "url": "https://esa-worldcover.org/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo · NWS Albany and KPSF",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "© OpenStreetMap contributors, ODbL 1.0"
+  },
+  "generated": {
+    "at": "2026-12-27T10:20:52Z",
+    "by": "scripts/engine.mjs",
+    "osm": "2026-12-26T21:21:21Z",
+    "elevation": [
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/MA_Western_B24/TIFF/USGS_1M_18_x63y468_MA_Western_B24.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/MA_Western_B24/TIFF/USGS_1M_18_x63y467_MA_Western_B24.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/MA_Western_B24/TIFF/USGS_1M_18_x62y467_MA_Western_B24.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/MA_Western_B24/TIFF/USGS_1M_18_x62y468_MA_Western_B24.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_Hudson_D22/TIFF/USGS_1M_18_x62y468_NY_Hudson_D22.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_Hudson_D22/TIFF/USGS_1M_18_x62y467_NY_Hudson_D22.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_Hudson_D22/TIFF/USGS_1M_18_x61y468_NY_Hudson_D22.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_Hudson_D22/TIFF/USGS_1M_18_x61y467_NY_Hudson_D22.tif"
+    ],
+    "warnings": [
+      "Status and waits are illustrative. Terrain flags and winter route access are unverified."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

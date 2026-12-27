@@ -1,0 +1,243 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "ski-quechee",
+  "name": "Ski Quechee",
+  "slug": "ski-quechee",
+  "region": "Ice Coast",
+  "state": "Vermont",
+  "country": "US",
+  "website": "https://quecheeskiandsportsschool.com/tickets-equipment/",
+  "center": [
+    43.65978,
+    -72.44551
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -72.4489,
+    43.65581,
+    -72.44236,
+    43.66431
+  ],
+  "elevation": {
+    "summit_m": 378,
+    "base_m": 195
+  },
+  "lifts": {
+    "410942000": {
+      "name": "Pony Lift",
+      "archetype": "surface",
+      "surface": "rope",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "410942001": {
+      "name": "T-Bar",
+      "archetype": "surface",
+      "surface": "t-bar",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "410942002": {
+      "name": "Quadzilla",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "corridors": {
+    "392991": "Appalachian Trail"
+  },
+  "routes": {
+    "149171225": {
+      "name": "Appalachian Trail",
+      "kind": "hike"
+    },
+    "149171259": {
+      "name": "Appalachian Trail",
+      "kind": "hike"
+    },
+    "149171268": {
+      "name": "Appalachian Trail · Cloudland Road",
+      "kind": "hike"
+    },
+    "149171306": {
+      "name": "Appalachian Trail · Quechee West Hartford Road",
+      "kind": "hike"
+    },
+    "150289887": {
+      "name": "Appalachian Trail · Quechee West Hartford Road",
+      "kind": "hike"
+    },
+    "150289888": {
+      "name": "Appalachian Trail · Quechee West Hartford Road",
+      "kind": "hike"
+    },
+    "203412105": {
+      "name": "Appalachian Trail · Vermont Route 14",
+      "kind": "hike"
+    },
+    "1112299718": {
+      "name": "Appalachian Trail",
+      "kind": "hike"
+    },
+    "1112299719": {
+      "name": "Appalachian Trail",
+      "kind": "hike"
+    },
+    "1454794083": {
+      "name": "Appalachian Trail · Vermont Route 14",
+      "kind": "hike"
+    }
+  },
+  "backcountry": {
+    "149171225": {
+      "accessLabel": "Hiking only · Marked no skiing"
+    },
+    "149171259": {
+      "accessLabel": "Hiking only · Marked no skiing"
+    }
+  },
+  "lodges": {
+    "410941998": {
+      "name": "Quechee Ski Lodge",
+      "description": "On Quechee Main Street below Quadzilla.",
+      "dining": "Base lodge dining. Check with the ski school for lesson and rental availability.",
+      "services": "3369 Quechee Main Street, Quechee, VT",
+      "url": "https://quecheeskiandsportsschool.com/tickets-equipment/"
+    }
+  },
+  "places": {
+    "Quadzilla landing": {
+      "kind": "station",
+      "coordinates": [
+        43.663623,
+        -72.447022
+      ]
+    }
+  },
+  "roads": [
+    "Wheelock Road",
+    "Quechee Main Street",
+    "The Green",
+    "Woodstock Road",
+    "Pleasant Street",
+    "Central Street",
+    "U.S. Route 4",
+    "East Woodstock Road"
+  ],
+  "areas": [
+    {
+      "name": "Lodge",
+      "coordinates": [
+        43.655874,
+        -72.442237
+      ]
+    },
+    {
+      "name": "Quadzilla",
+      "coordinates": [
+        43.663623,
+        -72.447022
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Quechee",
+      "target": [
+        37,
+        19
+      ],
+      "elevation_m": 253.8709677419355,
+      "eye": [
+        -500,
+        443,
+        957
+      ],
+      "width_m": 1459,
+      "narrow": {
+        "target": [
+          -13,
+          -8
+        ],
+        "elevation_m": 239.67741935483872,
+        "eye": [
+          306,
+          515,
+          1218
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Quadzilla",
+      "target": [
+        15,
+        0
+      ],
+      "elevation_m": 285.48387096774195,
+      "eye": [
+        320,
+        255,
+        680
+      ],
+      "width_m": 992,
+      "icon": "camera"
+    },
+    {
+      "name": "Pony Slope",
+      "target": [
+        102,
+        300
+      ],
+      "elevation_m": 196.4516129032258,
+      "eye": [
+        -130,
+        180,
+        335
+      ],
+      "width_m": 502,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        0,
+        0
+      ],
+      "elevation_m": 285.48387096774195,
+      "eye": [
+        0,
+        1650,
+        1
+      ],
+      "width_m": 2063,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        43.663623,
+        -72.447022
+      ],
+      "elevation_m": 378
+    },
+    "base": {
+      "coordinates": [
+        43.655874,
+        -72.442237
+      ],
+      "elevation_m": 193
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/BTV/120,23/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KLEB/observations?limit=500",
+      "label": "NWS Burlington and KLEB"
+    }
+  }
+}

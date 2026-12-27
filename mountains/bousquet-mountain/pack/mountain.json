@@ -1,0 +1,238 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "bousquet-mountain",
+  "slug": "bousquet-mountain",
+  "name": "Bousquet Mountain",
+  "region": "Ice Coast",
+  "state": "Massachusetts",
+  "country": "US",
+  "website": "https://bousquetmountain.com/",
+  "center": [
+    42.415,
+    -73.27964
+  ],
+  "bounds": [
+    -73.35253515247236,
+    42.36098536203311,
+    -73.20674484752764,
+    42.469014637966886
+  ],
+  "timezone": "America/New_York",
+  "projection": {
+    "origin": [
+      42.415,
+      -73.27964
+    ],
+    "metersPerDegree": [
+      111081,
+      82310
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 549,
+    "base_m": 344
+  },
+  "stats": {
+    "lifts": 3,
+    "trails": 18,
+    "vertical_m": 205,
+    "trailLength_km": 5.2,
+    "easy": 3,
+    "intermediate": 6,
+    "advanced": 9,
+    "expert": 0,
+    "glades": 1,
+    "lit": 12,
+    "longestRun_m": 785
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Base lodge",
+      "point": [
+        208,
+        -460
+      ]
+    },
+    {
+      "name": "Summit",
+      "point": [
+        -377,
+        217
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Bousquet",
+      "target": [
+        -10,
+        -20
+      ],
+      "elevation_m": 389.35483870967744,
+      "eye": [
+        610,
+        884,
+        -1850
+      ],
+      "width_m": 2674,
+      "narrow": {
+        "target": [
+          0,
+          -5
+        ],
+        "elevation_m": 415.80645161290323,
+        "eye": [
+          500,
+          910,
+          -2110
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Yellow Chair",
+      "target": [
+        -134,
+        22
+      ],
+      "elevation_m": 457.0967741935484,
+      "eye": [
+        498,
+        510,
+        -910
+      ],
+      "width_m": 1445,
+      "icon": "camera"
+    },
+    {
+      "name": "Learning area",
+      "target": [
+        193,
+        -311
+      ],
+      "elevation_m": 347.4193548387097,
+      "eye": [
+        190,
+        275,
+        -410
+      ],
+      "width_m": 661,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        0,
+        0
+      ],
+      "elevation_m": 435.1612903225806,
+      "eye": [
+        0,
+        1690,
+        1
+      ],
+      "width_m": 2113,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        42.413046,
+        -73.28422
+      ],
+      "elevation_m": 549
+    },
+    "base": {
+      "coordinates": [
+        42.419141,
+        -73.277113
+      ],
+      "elevation_m": 344
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/ALY/89,55/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KPSF/observations?limit=240",
+      "label": "NWS Albany and KPSF"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo · NWS Albany and KPSF",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T10:30:00.000Z",
+    "by": "convert/convert.mjs",
+    "osm": "2026-12-26T21:21:21Z",
+    "elevation": [
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/MA_Western_B24/TIFF/USGS_1M_18_x63y470_MA_Western_B24.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/MA_Western_B24/TIFF/USGS_1M_18_x64y470_MA_Western_B24.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/MA_Western_B24/TIFF/USGS_1M_18_x63y471_MA_Western_B24.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/MA_Western_B24/TIFF/USGS_1M_18_x64y471_MA_Western_B24.tif"
+    ],
+    "warnings": [
+      "Status and waits are illustrative. Terrain flags and winter route access are unverified."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

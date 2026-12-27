@@ -1,0 +1,243 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "sugar",
+  "slug": "sugar",
+  "name": "Sugar Mountain Resort",
+  "region": "Ice Coast",
+  "state": "North Carolina",
+  "country": "US",
+  "website": "https://skisugar.com/",
+  "center": [
+    36.12776,
+    -81.86687
+  ],
+  "bounds": [
+    -81.93352333599947,
+    36.07368694730581,
+    -81.80021666400054,
+    36.181833052694195
+  ],
+  "timezone": "America/New_York",
+  "projection": {
+    "origin": [
+      36.12776,
+      -81.86687
+    ],
+    "metersPerDegree": [
+      110961,
+      90018
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 1595,
+    "base_m": 1237
+  },
+  "stats": {
+    "lifts": 8,
+    "trails": 27,
+    "vertical_m": 358,
+    "trailLength_km": 7.9,
+    "easy": 11,
+    "intermediate": 12,
+    "advanced": 3,
+    "expert": 1,
+    "glades": 0,
+    "lit": 0,
+    "longestRun_m": 1003
+  },
+  "nightSkiing": {
+    "available": null,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Base Lodge",
+      "point": [
+        703,
+        -260
+      ]
+    },
+    {
+      "name": "Lift top",
+      "point": [
+        -765,
+        339
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Sugar",
+      "target": [
+        0,
+        0
+      ],
+      "elevation_m": 1391.9354838709678,
+      "eye": [
+        740,
+        1680,
+        -2130
+      ],
+      "width_m": 3515,
+      "narrow": {
+        "target": [
+          0,
+          0
+        ],
+        "elevation_m": 1398.3870967741937,
+        "eye": [
+          1750,
+          1890,
+          -1500
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Summit",
+      "target": [
+        -450,
+        240
+      ],
+      "elevation_m": 1482.258064516129,
+      "eye": [
+        1040,
+        805,
+        -480
+      ],
+      "width_m": 1750,
+      "icon": "camera"
+    },
+    {
+      "name": "Lower slopes",
+      "target": [
+        375,
+        -120
+      ],
+      "elevation_m": 1301.6129032258063,
+      "eye": [
+        660,
+        855,
+        -975
+      ],
+      "width_m": 1819,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        0,
+        0
+      ],
+      "elevation_m": 1391.9354838709678,
+      "eye": [
+        0,
+        3060,
+        1
+      ],
+      "width_m": 3825,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        36.124705,
+        -81.875368
+      ],
+      "elevation_m": 1594
+    },
+    "base": {
+      "coordinates": [
+        36.131131,
+        -81.858627
+      ],
+      "elevation_m": 1237
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/GSP/78,101/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KMRN/observations?limit=240",
+      "label": "NWS Greenville and KMRN"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Forest gaps filled from ESA WorldCover 2021 v200",
+      "url": "https://esa-worldcover.org/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo · NWS Greenville and KMRN",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T11:30:00.000Z",
+    "by": "convert/convert.mjs",
+    "osm": "2026-12-27T11:31:18Z",
+    "elevation": [
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NC_Phase5_2018_A18/TIFF/USGS_1M_17_x41y400_NC_Phase5_2018_A18.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NC_Phase5_2018_A18/TIFF/USGS_1M_17_x42y400_NC_Phase5_2018_A18.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NC_Phase5_2018_A18/TIFF/USGS_1M_17_x42y401_NC_Phase5_2018_A18.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NC_Phase5_2018_A18/TIFF/USGS_1M_17_x41y401_NC_Phase5_2018_A18.tif"
+    ],
+    "warnings": [
+      "Status and waits are illustrative. Terrain flags and winter route access are unverified."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

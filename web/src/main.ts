@@ -1,5 +1,5 @@
 import { startAnalytics } from './analytics'
-import { MountainRegistry as mountains, areaName, findMountain, openPack, regions, type Mountain } from './registry'
+import { MountainRegistry as mountains, findMountain, openPack, regions, type Mountain } from './registry'
 import { atlas } from './atlas'
 import { directory, feet, badge } from './directory'
 import { icon } from './icons'
@@ -35,18 +35,25 @@ document.addEventListener('click', (e) => {
   }
 })
 const live = mountains.filter((m) => m.status === 'live')
+const here = live.filter((m) => !m.opens)
 get('#stats').innerHTML =
   `<span>${icon('mountain')}<b>${mountains.length}</b> mountains</span><span>${icon('map')}<b>${Object.keys(regions).length}</b> regions</span><span>${icon('cube')}<b>${live.length}</b> live 3D ${live.length === 1 ? 'map' : 'maps'}</span>`
 
 function info(m?: Mountain) {
   const box = get('#details')
   box.innerHTML = m
-    ? `${badge(m)}<h2 id="detail-title"></h2><p>${areaName(m)} · ${Math.round(m.miles)} mi from Killington</p>
+    ? `${badge(m)}<h2 id="detail-title"></h2><p>${m.area} · ${Math.round(m.miles)} mi from Killington</p>
  <div class="facts"><span><b>${feet(m)}</b>Vertical</span><span><b>${m.trails}</b>Trails</span><span><b>${m.lifts}</b>Lifts</span></div>
- <p>The 3D map is in development. Help document trails, lifts and local access.</p>
+ ${
+   m.opens
+     ? `<p>This 3D map is in another preview. Open it, then choose the mountain there.</p>
+ <a class="primary" href="">Open the 3D map ${icon('external')}</a>`
+     : `<p>The 3D map is in development. Help document trails, lifts and local access.</p>
  <a class="primary" data-cta="contribute" href="https://github.com/tilework-tech/open-ski-maps">Contribute on GitHub ${icon('external')}</a>`
+ }`
     : '<h2 id="detail-title">Mountain not found</h2><p>Choose a mountain from the explorer.</p>'
   if (m) box.querySelector('h2')!.textContent = m.name
+  if (m?.opens) box.querySelector<HTMLAnchorElement>('.primary')!.href = m.opens
   dialog.showModal()
 }
 dialog.querySelector('button')!.onclick = () => dialog.close()
@@ -54,7 +61,7 @@ dialog.onclick = (e) => {
   if (e.target === dialog) dialog.close()
 }
 function choose(m: Mountain) {
-  if (m.status === 'live') navigate('/m/' + m.slug)
+  if (here.includes(m)) navigate('/m/' + m.slug)
   else info(m)
 }
 const focus = atlas(map, choose, changeRegion)
@@ -70,7 +77,11 @@ const pills = Object.entries({ '': 'All regions', ...regions }).map(([code, name
 })
 function changeRegion(code: string) {
   region = code
-  for (const pill of pills) pill.b.setAttribute('aria-pressed', String(code === pill.code))
+  for (const pill of pills) {
+    pill.b.setAttribute('aria-pressed', String(code === pill.code))
+    // On a phone the row scrolls, and a tap on the map can choose a region out of sight.
+    if (code === pill.code) pill.b.parentElement!.scrollLeft = pill.b.offsetLeft - pill.b.parentElement!.offsetLeft - 40
+  }
   const count = live.filter((m) => !code || m.region === code).length
   get('#live-count').innerHTML = `<i class="dot live"></i><b>${count}</b> live 3D ${count === 1 ? 'map' : 'maps'}`
   if (!map.hidden) focus(code)
@@ -113,8 +124,8 @@ async function render() {
     navigate('/m/' + mountain.slug, true)
     return
   }
-  const viewing = mountain?.status === 'live'
-  site.hidden = viewing
+  const viewing = mountain && here.includes(mountain)
+  site.hidden = !!viewing
   stage.hidden = !viewing
   site.classList.toggle('compact', path !== '/')
   document.title =
@@ -148,7 +159,7 @@ async function render() {
     if (signal.aborted) return
     const map = mountSkiMap(canvas, pack, {
       signal,
-      mountains: live,
+      mountains: here,
       onMountain: (slug) => navigate('/m/' + slug, true),
       home: url('/explore'),
       onHome: back,

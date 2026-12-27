@@ -1,0 +1,11 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"256608378","name":"Quad 3","path":[[152,-376],[148,-331],[144,-291],[140,-230],[135,-169],[130,-102],[124,-33],[118,45],[107,182],[105,212],[102,242],[100,286]],"archetype":"quad","seats":4,"detachable":false,"rise_m":154,"minutes":4.9,"estimated":true,"terminal":"plain"},
+{"id":"256608379","name":"Double Chair","path":[[127,-384],[115,-333],[102,-281],[91,-235],[76,-176],[61,-118],[44,-50],[28,11],[13,71],[-16,185],[-22,207],[-40,278],[-47,309]],"archetype":"double","seats":2,"detachable":false,"rise_m":162,"minutes":5.3,"estimated":true,"terminal":"plain"},
+{"id":"256608380","name":"Quad 1","path":[[-94,-329],[-94,-285],[-95,-242],[-96,-188],[-97,-134],[-98,-91],[-98,-50],[-99,-34],[-100,27],[-101,83],[-102,138],[-103,210],[-104,255],[-104,277],[-105,302],[-106,336]],"archetype":"quad","seats":4,"detachable":false,"rise_m":162,"minutes":5,"estimated":true,"terminal":"plain"},
+{"id":"256608381","name":"Quad 2","path":[[-100,-329],[-101,-285],[-102,-241],[-103,-187],[-104,-135],[-105,-90],[-105,-51],[-106,-22]],"archetype":"quad","seats":4,"detachable":false,"rise_m":57,"minutes":2.3,"estimated":true,"terminal":"plain"},
+{"id":"1334328646","name":"Magic Carpet","path":[[-141,-354],[-143,-320]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":2,"minutes":0.8,"estimated":true,"terminal":"plain"}
+]
+}

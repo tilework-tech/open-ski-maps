@@ -1,0 +1,13 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"199289190","name":"B-Téléski simple","path":[[-144,-553],[-69,-448]],"archetype":"surface","surface":"t-bar","seats":1,"detachable":false,"rise_m":23,"minutes":2,"estimated":false,"terminal":"plain"},
+{"id":"199289191","name":"Le Quattro","path":[[-546,-200],[-528,-187],[-483,-154],[-428,-114],[-374,-74],[-285,-9],[-229,35],[-182,72],[-86,143],[-30,185],[32,230],[85,270],[174,340]],"archetype":"quad","seats":4,"detachable":false,"rise_m":222,"minutes":10,"estimated":false,"terminal":"plain"},
+{"id":"199289192","name":"L’Hexago","path":[[-264,-526],[-224,-470],[-191,-418],[-149,-347],[-99,-272],[-41,-186],[15,-111],[72,-24],[135,66],[185,131],[211,169]],"archetype":"six","seats":6,"detachable":true,"rise_m":204,"minutes":6,"estimated":false,"terminal":"plain"},
+{"id":"199289193","name":"E-Téléski simple","path":[[-437,-273],[-186,-92]],"archetype":"surface","surface":"t-bar","seats":1,"detachable":false,"rise_m":87,"minutes":2.3,"estimated":true,"terminal":"plain"},
+{"id":"199289195","name":"C-Tapis magique","path":[[-166,-509],[-107,-420]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":20,"minutes":2.6,"estimated":true,"terminal":"plain"},
+{"id":"276538892","name":"Le fil neige","path":[[252,210],[197,290],[177,313]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":9,"minutes":1,"estimated":false,"terminal":"plain"},
+{"id":"300066429","name":"Bout’chou","path":[[20,-594],[88,-554]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":9,"minutes":2,"estimated":false,"terminal":"plain"}
+]
+}

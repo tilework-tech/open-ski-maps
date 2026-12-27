@@ -18,14 +18,20 @@ const base64 = (bytes) => Buffer.from(bytes).toString('base64')
  * mountSkiMap needs: a folder URL, or in an artifact a pack object.
  *
  * `mountains` is the data folder. `store` is where an artifact build writes the
- * items for the document store.
- * @param {{ mountains?: string, store?: string, artifact?: boolean }} [options]
+ * items for the document store. `only` lists the slugs of a partial build.
+ * @param {{ mountains?: string, store?: string, artifact?: boolean, only?: string[] }} [options]
  */
-export function packs({ mountains = fileURLToPath(new URL('../mountains', import.meta.url)), store, artifact } = {}) {
+export function packs({ mountains = fileURLToPath(new URL('../mountains', import.meta.url)), store, artifact, only } = {}) {
   if (artifact && !store) throw new Error('Set TERRAIN_STORE to a folder for the document store items')
   const name = 'virtual:packs'
   const folder = (slug) => join(mountains, slug, 'pack')
-  const slugs = () => readdirSync(mountains).filter((s) => existsSync(join(folder(s), 'mountain.json')))
+  const built = () => readdirSync(mountains).filter((s) => existsSync(join(folder(s), 'mountain.json')))
+  const slugs = () => {
+    const all = built(),
+      missing = only?.filter((s) => !all.includes(s)) ?? []
+    if (missing.length) throw new Error('No pack for ' + missing.join(', '))
+    return only ?? all
+  }
   let config
 
   function publish(plugin, slug) {

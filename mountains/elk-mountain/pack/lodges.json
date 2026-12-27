@@ -1,0 +1,15 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors · Microsoft Global ML Building Footprints · ODbL 1.0",
+"lodges": [
+{"id":"lodge-ms-030232320-elk","name":"Elk Base Lodge","point":[372,-400],"description":"At the East chairs. The lodge footprint is approximate, near the mapped resort entrance.","dining":"Check posted hours and services.","services":"Union Dale, PA","url":"https://www.elkskier.com/"}
+],
+"places": [
+{"id":"peak-357301950","name":"North Knob","kind":"peak","point":[-212,479]}
+],
+"buildings": [
+{"path":[[-86,-756],[-68,-753],[-71,-740],[-89,-744],[-86,-756]]},
+{"path":[[-241,526],[-232,533],[-238,541],[-242,537],[-240,533],[-244,530],[-241,526]]},
+{"name":"Elk Base Lodge","path":[[335,-434],[368,-404],[360,-395],[370,-387],[367,-383],[385,-367],[381,-373],[384,-375],[387,-378],[390,-371],[392,-369],[388,-364],[392,-360],[397,-365],[401,-368],[400,-369],[404,-373],[397,-379],[390,-392],[395,-395],[392,-397],[393,-398],[379,-412],[373,-409],[367,-414],[371,-419],[343,-443],[335,-434]]}
+]
+}

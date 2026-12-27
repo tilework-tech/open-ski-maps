@@ -1,0 +1,255 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "mount-abram",
+  "slug": "mount-abram",
+  "name": "Mount Abram",
+  "region": "Ice Coast",
+  "state": "Maine",
+  "country": "US",
+  "website": "https://www.mtabram.com/",
+  "center": [
+    44.37629,
+    -70.71115
+  ],
+  "bounds": [
+    -70.78644175555277,
+    44.32229820675257,
+    -70.63585824444723,
+    44.430281793247424
+  ],
+  "timezone": "America/New_York",
+  "projection": {
+    "origin": [
+      44.37629,
+      -70.71115
+    ],
+    "metersPerDegree": [
+      111128,
+      79690
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 607,
+    "base_m": 289
+  },
+  "stats": {
+    "lifts": 4,
+    "trails": 47,
+    "vertical_m": 318,
+    "trailLength_km": 19.8,
+    "easy": 10,
+    "intermediate": 24,
+    "advanced": 10,
+    "expert": 6,
+    "glades": 3,
+    "lit": 0,
+    "longestRun_m": 1171,
+    "areas": 3
+  },
+  "nightSkiing": {
+    "available": null,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Main Lodge",
+      "point": [
+        351,
+        -391
+      ]
+    },
+    {
+      "name": "Westside",
+      "point": [
+        -312,
+        -697
+      ]
+    },
+    {
+      "name": "Summit",
+      "point": [
+        -113,
+        753
+      ]
+    },
+    {
+      "name": "Skyline",
+      "point": [
+        -468,
+        189
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Mount Abram",
+      "target": [
+        15,
+        -6
+      ],
+      "elevation_m": 385.48387096774195,
+      "eye": [
+        536,
+        1631,
+        -2900
+      ],
+      "width_m": 4213,
+      "narrow": {
+        "target": [
+          -30,
+          5
+        ],
+        "elevation_m": 395.1612903225806,
+        "eye": [
+          480,
+          1880,
+          -3650
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Main face",
+      "target": [
+        220,
+        50
+      ],
+      "elevation_m": 443.5483870967742,
+      "eye": [
+        815,
+        810,
+        -1500
+      ],
+      "width_m": 2362,
+      "icon": "camera"
+    },
+    {
+      "name": "Westside",
+      "target": [
+        -360,
+        -250
+      ],
+      "elevation_m": 395.1612903225806,
+      "eye": [
+        -980,
+        640,
+        -1440
+      ],
+      "width_m": 2320,
+      "icon": "camera"
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        0,
+        0
+      ],
+      "elevation_m": 450,
+      "eye": [
+        0,
+        3010,
+        1
+      ],
+      "width_m": 3763,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        44.369514,
+        -70.712568
+      ],
+      "elevation_m": 607
+    },
+    "base": {
+      "coordinates": [
+        44.379808,
+        -70.706745
+      ],
+      "elevation_m": 289
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/GYX/51,88/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KIZG/observations?limit=240",
+      "label": "NWS Gray and KIZG"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo · NWS Gray and KIZG",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T10:00:00.000Z",
+    "by": "convert/convert.mjs",
+    "osm": "2026-12-26T21:21:21Z",
+    "elevation": [
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/ME_WesternMtns_B24/TIFF/USGS_1M_19_x36y492_ME_WesternMtns_B24.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/ME_WesternMtns_B24/TIFF/USGS_1M_19_x35y491_ME_WesternMtns_B24.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/ME_WesternMtns_B24/TIFF/USGS_1M_19_x36y491_ME_WesternMtns_B24.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/ME_WesternMtns_B24/TIFF/USGS_1M_19_x36y493_ME_WesternMtns_B24.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/ME_WesternMtns_B24/TIFF/USGS_1M_19_x35y493_ME_WesternMtns_B24.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/ME_WesternMtns_B24/TIFF/USGS_1M_19_x35y492_ME_WesternMtns_B24.tif"
+    ],
+    "warnings": [
+      "Status and waits are illustrative. Terrain flags and winter route access are unverified."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

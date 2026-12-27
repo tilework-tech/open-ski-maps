@@ -1,0 +1,10 @@
+{
+"license": "ODbL-1.0",
+"source": "https://overpass-api.de/api/interpreter",
+"features": [
+{"id":"242110553","name":"Double Chair","path":[[493,-230],[458,-198],[430,-174],[403,-149],[326,-81],[297,-55],[279,-38]],"archetype":"double","seats":2,"detachable":false,"rise_m":67,"minutes":2.1,"estimated":true,"terminal":"plain"},
+{"id":"242110554","name":"Triple Chair","path":[[411,-379],[389,-366],[350,-343],[148,-224],[48,-166],[-51,-108],[-214,-12],[-227,-5],[-316,47],[-403,98],[-439,119],[-518,166],[-590,208],[-598,212],[-621,225]],"archetype":"triple","seats":3,"detachable":false,"rise_m":250,"minutes":8.9,"estimated":true,"terminal":"plain"},
+{"id":"671313247","name":"Tubing area carpet","path":[[506,-205],[496,-182]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":4,"minutes":0.6,"estimated":true,"terminal":"plain"},
+{"id":"1366697382","name":"Slipway carpet","path":[[417,-363],[402,-353]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":2,"minutes":0.4,"estimated":true,"terminal":"plain"}
+]
+}

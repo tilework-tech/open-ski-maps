@@ -1,0 +1,257 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "massanutten",
+  "name": "Massanutten Resort",
+  "slug": "massanutten",
+  "region": "Ice Coast",
+  "state": "Virginia",
+  "country": "US",
+  "website": "https://www.massresort.com/",
+  "center": [
+    38.39785,
+    -78.76048
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -78.7699,
+    38.39212,
+    -78.7505,
+    38.40497
+  ],
+  "elevation": {
+    "summit_m": 862,
+    "base_m": 530
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "lifts": {
+    "256741650": {
+      "name": "Carpet 7",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "256741651": {
+      "name": "Sunkid",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "256741652": {
+      "name": "Easy Rider",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "256741653": {
+      "name": "Lift 1 · West",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "256741654": {
+      "name": "Creekside",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "256741655": {
+      "name": "Peak Express",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": true,
+      "terminal": "plain"
+    },
+    "256741656": {
+      "name": "Ridge Triple",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "256742045": {
+      "name": "Flying carpet",
+      "archetype": "surface",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain",
+      "surface": "j-bar"
+    },
+    "963324142": null,
+    "1230203954": {
+      "name": "Lift 1 · East",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "corridors": {
+    "16221753": "Second Mountain Trail"
+  },
+  "routes": {
+    "367201930": {
+      "name": "Second Mountain Trail · Second Mountain",
+      "kind": "hike"
+    }
+  },
+  "lodges": {
+    "543145560": {
+      "name": "Massanutten Ski Lodge",
+      "description": "At the foot of Easy Street, near the Easy Rider chair.",
+      "dining": "Find the cafeteria and Elevations Lounge upstairs.",
+      "services": "McGaheysville, Virginia",
+      "url": "https://www.massresort.com/"
+    },
+    "907500712": {
+      "name": "Mid-Mountain Grill",
+      "description": "At the top of Creekside, below Peak Express.",
+      "dining": "Slopeside dining. Check opening hours before riding up.",
+      "services": "Massanutten, Virginia",
+      "url": "https://www.massresort.com/"
+    }
+  },
+  "places": {
+    "Peak Express summit": {
+      "kind": "station",
+      "coordinates": [
+        38.392841,
+        -78.768985
+      ]
+    }
+  },
+  "roads": [
+    "Massanutten Drive",
+    "Rainier Road",
+    "Hotel Drive",
+    "Spotswood Trail",
+    "Port Republic Road",
+    "South East Side Highway"
+  ],
+  "areas": [
+    {
+      "name": "Ski Lodge",
+      "coordinates": [
+        38.403489,
+        -78.754699
+      ]
+    },
+    {
+      "name": "Grill",
+      "coordinates": [
+        38.398688,
+        -78.761671
+      ]
+    },
+    {
+      "name": "Summit",
+      "coordinates": [
+        38.392841,
+        -78.768985
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Massanutten",
+      "target": [
+        25,
+        -60
+      ],
+      "elevation_m": 662.9032258064516,
+      "eye": [
+        230,
+        1840,
+        -2720
+      ],
+      "width_m": 4115,
+      "narrow": {
+        "target": [
+          0,
+          -10
+        ],
+        "elevation_m": 698.3870967741935,
+        "eye": [
+          1460,
+          1990,
+          -2340
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Upper slopes",
+      "target": [
+        -360,
+        250
+      ],
+      "elevation_m": 766.1290322580645,
+      "eye": [
+        1080,
+        920,
+        -680
+      ],
+      "width_m": 1967,
+      "icon": "camera"
+    },
+    {
+      "name": "Base area",
+      "target": [
+        470,
+        -500
+      ],
+      "elevation_m": 577.0967741935484,
+      "eye": [
+        580,
+        760,
+        -845
+      ],
+      "width_m": 1595,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        0,
+        0
+      ],
+      "elevation_m": 682.258064516129,
+      "eye": [
+        0,
+        3400,
+        1
+      ],
+      "width_m": 4250,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        38.392841,
+        -78.768985
+      ],
+      "elevation_m": 862
+    },
+    "base": {
+      "coordinates": [
+        38.404471,
+        -78.751906
+      ],
+      "elevation_m": 530
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/LWX/39,41/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KSHD/observations?limit=240",
+      "label": "NWS Sterling and KSHD"
+    }
+  }
+}

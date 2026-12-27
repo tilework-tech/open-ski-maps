@@ -1,0 +1,499 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "canaan-valley",
+  "name": "Canaan Valley Ski Resort",
+  "slug": "canaan-valley",
+  "region": "Ice Coast",
+  "state": "West Virginia",
+  "country": "US",
+  "website": "https://www.canaanresort.com/",
+  "center": [
+    39.00531,
+    -79.43762
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -79.44423,
+    38.99886,
+    -79.4276,
+    39.01298
+  ],
+  "elevation": {
+    "summit_m": 1304,
+    "base_m": 1046
+  },
+  "lifts": {
+    "250807784": {
+      "name": "B-Lift",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "250807785": {
+      "name": "A-Lift",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "250807786": {
+      "name": "C-Lift",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "1149328146": {
+      "name": "Tubing carpet · East",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "1149328147": {
+      "name": "Tubing carpet · West",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "1237430307": {
+      "name": "Magic Carpet",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "routes": {
+    "323914702": {
+      "name": "Bald Knob",
+      "kind": "tour"
+    },
+    "323914704": {
+      "name": "Bartons Bend",
+      "kind": "tour"
+    },
+    "323914705": {
+      "name": "Bartons Loop",
+      "kind": "tour"
+    },
+    "323914706": {
+      "name": "Bartons Loop",
+      "kind": "tour"
+    },
+    "323914707": {
+      "name": "Bartons Loop",
+      "kind": "tour"
+    },
+    "323914708": {
+      "name": "Beech Lick",
+      "kind": "tour"
+    },
+    "323914709": {
+      "name": "Blackbirds Wing",
+      "kind": "tour"
+    },
+    "323914710": {
+      "name": "Boundary",
+      "kind": "tour"
+    },
+    "323914712": {
+      "name": "Crosscut",
+      "kind": "tour"
+    },
+    "323914713": {
+      "name": "Double Trouble",
+      "kind": "tour"
+    },
+    "323914714": {
+      "name": "Falls Overlook",
+      "kind": "tour"
+    },
+    "323914715": {
+      "name": "Fern Gully Spur",
+      "kind": "tour"
+    },
+    "323914716": {
+      "name": "Fern Gully",
+      "kind": "tour"
+    },
+    "323914717": {
+      "name": "Fern Gully",
+      "kind": "tour"
+    },
+    "323914718": {
+      "name": "Freeland Run",
+      "kind": "tour"
+    },
+    "323914719": {
+      "name": "Gandalfs Glade",
+      "kind": "tour"
+    },
+    "323914720": {
+      "name": "Hawthorne",
+      "kind": "tour"
+    },
+    "323914721": {
+      "name": "Heartland",
+      "kind": "tour"
+    },
+    "323914722": {
+      "name": "Liftshack Ascent",
+      "kind": "tour"
+    },
+    "323914723": {
+      "name": "Milksnake Run",
+      "kind": "tour"
+    },
+    "323914724": {
+      "name": "Plum Orchard",
+      "kind": "tour"
+    },
+    "323914725": {
+      "name": "Powderline Spur",
+      "kind": "tour"
+    },
+    "323914726": {
+      "name": "Powderline",
+      "kind": "tour"
+    },
+    "323914733": {
+      "name": "Springer Orchard",
+      "kind": "tour"
+    },
+    "323914735": {
+      "name": "Three Mile",
+      "kind": "tour"
+    },
+    "323914737": {
+      "name": "Upper Falls Spur",
+      "kind": "tour"
+    },
+    "323914738": {
+      "name": "Upper Falls Spur",
+      "kind": "tour"
+    },
+    "323914739": {
+      "name": "Upper Falls Ski Tour",
+      "kind": "tour"
+    },
+    "323914740": {
+      "name": "Upper Pucker",
+      "kind": "tour"
+    },
+    "323914741": {
+      "name": "Upper Springer Spur",
+      "kind": "tour"
+    },
+    "323914742": {
+      "name": "Upper Springer",
+      "kind": "tour"
+    },
+    "323914743": {
+      "name": "Weiss Knob Ascent",
+      "kind": "tour"
+    },
+    "323914744": {
+      "name": "Weiss Knob",
+      "kind": "tour"
+    },
+    "323914745": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "323914746": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "323914747": {
+      "name": "Springer Forest",
+      "kind": "tour"
+    },
+    "323914748": {
+      "name": "Wild Bills",
+      "kind": "tour"
+    },
+    "323914749": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "324035778": {
+      "name": "Three Mile",
+      "kind": "tour"
+    },
+    "324035783": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "324042213": {
+      "name": "Cathedral",
+      "kind": "tour"
+    },
+    "324051665": {
+      "name": "Sawmill",
+      "kind": "tour"
+    },
+    "324057858": {
+      "name": "Flatrock Bowl",
+      "kind": "tour"
+    },
+    "324057859": {
+      "name": "Highland View",
+      "kind": "tour"
+    },
+    "324057860": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "324057862": {
+      "name": "Three Springs Trail",
+      "kind": "tour"
+    },
+    "324057863": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "324059806": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "828576750": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "828576752": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "828576753": {
+      "name": "Saw Whet Trail",
+      "kind": "tour"
+    },
+    "828576754": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "828576755": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "900185216": {
+      "name": "Weiss Knob Slope",
+      "kind": "tour"
+    },
+    "900185217": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "900201892": {
+      "name": "White Grass · Double Poler's Dream",
+      "kind": "tour"
+    },
+    "900201893": {
+      "name": "White Grass",
+      "kind": "tour"
+    },
+    "900201894": {
+      "name": "White Grass",
+      "kind": "tour"
+    },
+    "900201895": {
+      "name": "White Grass · Bamboo Flats",
+      "kind": "tour"
+    },
+    "900201896": {
+      "name": "White Grass · Bonneville",
+      "kind": "tour"
+    },
+    "900201897": {
+      "name": "White Grass",
+      "kind": "tour"
+    },
+    "900201898": {
+      "name": "White Grass",
+      "kind": "tour"
+    },
+    "905242485": {
+      "name": "Bald Knob",
+      "kind": "tour"
+    },
+    "905242486": {
+      "name": "Ski tour",
+      "kind": "tour"
+    }
+  },
+  "backcountry": {
+    "900201892": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "900201893": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "900201895": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "900201896": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "900201897": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "900201898": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    }
+  },
+  "lodges": {
+    "250807781": {
+      "name": "Bear Paw Lodge",
+      "description": "In the alpine base area beside the Weiss Haus and Valley Haus buildings.",
+      "dining": "Check the daily trail report and posted lift schedule.",
+      "services": "Canaan Valley Resort State Park · Davis, WV",
+      "url": "https://www.canaanresort.com/"
+    },
+    "1149328145": {
+      "name": "Bald Knob Haus",
+      "description": "At the snow tubing park north of the alpine base.",
+      "dining": "Check tubing sessions separately from ski lift hours.",
+      "services": "Canaan Valley Resort State Park · Davis, WV",
+      "url": "https://www.canaanresort.com/"
+    }
+  },
+  "places": {
+    "C-Lift landing": {
+      "kind": "station",
+      "coordinates": [
+        38.999428,
+        -79.433695
+      ]
+    }
+  },
+  "roads": [
+    "Appalachian Way",
+    "Park Road",
+    "WV Department Natural Resources Road",
+    "Yoakum Run Road",
+    "New Winterhaven Road",
+    "Timberline Road"
+  ],
+  "areas": [
+    {
+      "name": "Bear Paw",
+      "coordinates": [
+        39.008174,
+        -79.438186
+      ]
+    },
+    {
+      "name": "Tubing",
+      "coordinates": [
+        39.011877,
+        -79.440287
+      ]
+    },
+    {
+      "name": "C-Lift",
+      "coordinates": [
+        38.999428,
+        -79.433695
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Canaan Valley",
+      "target": [
+        95,
+        20
+      ],
+      "elevation_m": 1150,
+      "eye": [
+        -1150,
+        1190,
+        -2010
+      ],
+      "width_m": 3254,
+      "narrow": {
+        "target": [
+          -30,
+          10
+        ],
+        "elevation_m": 1140.3225806451612,
+        "eye": [
+          -970,
+          1790,
+          -3020
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Meadows",
+      "target": [
+        -145,
+        80
+      ],
+      "elevation_m": 1144.1935483870968,
+      "eye": [
+        -1100,
+        760,
+        -1020
+      ],
+      "width_m": 2102,
+      "icon": "camera"
+    },
+    {
+      "name": "Timber Trail",
+      "target": [
+        380,
+        180
+      ],
+      "elevation_m": 1211.2903225806451,
+      "eye": [
+        1190,
+        770,
+        -1030
+      ],
+      "width_m": 2190,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        90,
+        -40
+      ],
+      "elevation_m": 1185.483870967742,
+      "eye": [
+        0,
+        2840,
+        1
+      ],
+      "width_m": 3550,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        38.999428,
+        -79.433695
+      ],
+      "elevation_m": 1302
+    },
+    "base": {
+      "coordinates": [
+        39.008174,
+        -79.438186
+      ],
+      "elevation_m": 1067
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/PBZ/104,4/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/K2G4/observations?limit=500",
+      "label": "NWS Pittsburgh and K2G4"
+    }
+  }
+}

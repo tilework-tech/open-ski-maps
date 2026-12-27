@@ -1,0 +1,316 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "wintergreen",
+  "name": "Wintergreen Ski Resort",
+  "slug": "wintergreen",
+  "region": "Ice Coast",
+  "state": "Virginia",
+  "country": "US",
+  "website": "https://www.wintergreenresort.com",
+  "center": [
+    37.9179,
+    -78.93956
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -78.94666,
+    37.91129,
+    -78.93342,
+    37.92394
+  ],
+  "elevation": {
+    "summit_m": 1067,
+    "base_m": 766
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "lifts": {
+    "168743507": {
+      "name": "Highlands Express",
+      "archetype": "six",
+      "seats": 6,
+      "detachable": true,
+      "terminal": "plain"
+    },
+    "168743508": {
+      "name": "Blue Ridge Express",
+      "archetype": "six",
+      "seats": 6,
+      "detachable": true,
+      "terminal": "plain"
+    },
+    "168743509": {
+      "name": "Big Acorn",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "256745746": {
+      "name": "Loggers Alley",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "256746578": {
+      "name": "Treehouse Carpet",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "256746579": {
+      "name": "The Plunge",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "256746691": {
+      "name": "Carpet · Fun Park",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "747145349": {
+      "name": "Potato Patch",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "747145350": {
+      "name": "Carpet · Potato Patch",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "trails": {
+    "392350671": {
+      "difficulty": null
+    },
+    "747150306": {
+      "glade": true
+    },
+    "895264697": {
+      "difficulty": null
+    },
+    "895264699": {
+      "difficulty": null
+    },
+    "1243073990": {
+      "difficulty": null
+    }
+  },
+  "corridors": {
+    "13324198": "Torry Ridge Trail",
+    "18321044": "Appalachian Trail"
+  },
+  "routes": {
+    "236355530": {
+      "name": "Appalachian Trail",
+      "kind": "hike"
+    },
+    "286498107": {
+      "name": "Appalachian Trail",
+      "kind": "hike"
+    },
+    "286498109": {
+      "name": "Appalachian Trail",
+      "kind": "hike"
+    },
+    "372649070": {
+      "name": "Appalachian Trail",
+      "kind": "hike"
+    },
+    "416152118": {
+      "name": "Torry Ridge Trail",
+      "kind": "hike"
+    },
+    "416487987": {
+      "name": "Appalachian Trail",
+      "kind": "hike"
+    },
+    "416487988": {
+      "name": "Appalachian Trail",
+      "kind": "hike"
+    },
+    "416487989": {
+      "name": "Appalachian Trail",
+      "kind": "hike"
+    },
+    "895264698": {
+      "name": "Upper Cross Trail",
+      "kind": "tour"
+    },
+    "895264700": {
+      "name": "Big Acorn Exit",
+      "kind": "tour"
+    },
+    "895264701": {
+      "name": "Big Acorn Chair Lift Entrance",
+      "kind": "tour"
+    }
+  },
+  "backcountry": {
+    "895264698": {
+      "accessLabel": "Uphill travel prohibited · Wintergreen Resort"
+    }
+  },
+  "lodges": {
+    "318964975": {
+      "name": "Skyline Pavilion",
+      "description": "In the summit village near the top of Dobie.",
+      "dining": "Lift tickets, ski rentals and The Edge.",
+      "services": "Wintergreen, Virginia",
+      "url": "https://www.wintergreenresort.com"
+    },
+    "1242693859": {
+      "name": "Mountain Inn",
+      "description": "On Mountain Inn Loop, beside Skyline Pavilion.",
+      "dining": "Resort check-in, Terrace Café and Copper Mine.",
+      "services": "Wintergreen, Virginia",
+      "url": "https://www.wintergreenresort.com"
+    }
+  },
+  "places": {
+    "Highlands summit": {
+      "kind": "station",
+      "coordinates": [
+        37.920954,
+        -78.946156
+      ]
+    }
+  },
+  "roads": [
+    "Highlands",
+    "Mountain Inn Loop",
+    "Blackrock Drive",
+    "Wintergreen Drive"
+  ],
+  "areas": [
+    {
+      "name": "Pavilion",
+      "coordinates": [
+        37.914999,
+        -78.942244
+      ]
+    },
+    {
+      "name": "Inn",
+      "coordinates": [
+        37.914567,
+        -78.943347
+      ]
+    },
+    {
+      "name": "Highlands",
+      "coordinates": [
+        37.920954,
+        -78.946156
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Wintergreen",
+      "target": [
+        -30,
+        0
+      ],
+      "elevation_m": 898.3870967741935,
+      "eye": [
+        2360,
+        1850,
+        -320
+      ],
+      "width_m": 3770,
+      "narrow": {
+        "target": [
+          -35,
+          0
+        ],
+        "elevation_m": 904.8387096774194,
+        "eye": [
+          1600,
+          2180,
+          -2460
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Highlands",
+      "target": [
+        -70,
+        -435
+      ],
+      "elevation_m": 911.2903225806451,
+      "eye": [
+        880,
+        1100,
+        -1110
+      ],
+      "width_m": 2242,
+      "icon": "camera"
+    },
+    {
+      "name": "Big Acorn",
+      "target": [
+        115,
+        440
+      ],
+      "elevation_m": 911.2903225806451,
+      "eye": [
+        975,
+        800,
+        -680
+      ],
+      "width_m": 1791,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        -40,
+        0
+      ],
+      "elevation_m": 908.0645161290322,
+      "eye": [
+        0,
+        3250,
+        1
+      ],
+      "width_m": 4063,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        37.920954,
+        -78.946156
+      ],
+      "elevation_m": 1067
+    },
+    "base": {
+      "coordinates": [
+        37.923441,
+        -78.934715
+      ],
+      "elevation_m": 766
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/LWX/35,19/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KCHO/observations?limit=240",
+      "label": "NWS Sterling and KCHO"
+    }
+  }
+}

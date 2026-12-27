@@ -1,0 +1,251 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "station-touristique-stoneham",
+  "slug": "station-touristique-stoneham",
+  "name": "Station touristique Stoneham",
+  "region": "Ice Coast",
+  "state": "Québec",
+  "country": "CA",
+  "website": "https://ski-stoneham.com/",
+  "center": [
+    47.02965,
+    -71.39311
+  ],
+  "bounds": [
+    -71.47218430348717,
+    46.9756494599946,
+    -71.31403569651282,
+    47.083650540005394
+  ],
+  "timezone": "America/Toronto",
+  "projection": {
+    "origin": [
+      47.02965,
+      -71.39311
+    ],
+    "metersPerDegree": [
+      111110,
+      75878
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 593,
+    "base_m": 248
+  },
+  "stats": {
+    "lifts": 6,
+    "trails": 63,
+    "vertical_m": 345,
+    "trailLength_km": 32.5,
+    "easy": 12,
+    "intermediate": 18,
+    "advanced": 24,
+    "expert": 9,
+    "glades": 13,
+    "lit": 34,
+    "longestRun_m": 2395
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Chalet",
+      "point": [
+        726,
+        206
+      ]
+    },
+    {
+      "name": "Tempête",
+      "point": [
+        -889,
+        -157
+      ]
+    },
+    {
+      "name": "Aurore",
+      "point": [
+        123,
+        -1250
+      ]
+    },
+    {
+      "name": "Éclipse",
+      "point": [
+        -391,
+        1046
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        0,
+        -10
+      ],
+      "elevation_m": 401.61290322580646,
+      "eye": [
+        3750,
+        1940,
+        240
+      ],
+      "icon": "peak",
+      "width_m": 5286,
+      "narrow": {
+        "target": [
+          20,
+          0
+        ],
+        "elevation_m": 398.38709677419354,
+        "eye": [
+          1500,
+          3020,
+          4770
+        ]
+      }
+    },
+    {
+      "name": "Aurore",
+      "target": [
+        380,
+        -695
+      ],
+      "elevation_m": 424.19354838709677,
+      "eye": [
+        1450,
+        1050,
+        -350
+      ],
+      "icon": "camera",
+      "width_m": 2280
+    },
+    {
+      "name": "Éclipse",
+      "target": [
+        65,
+        645
+      ],
+      "elevation_m": 414.51612903225805,
+      "eye": [
+        1420,
+        940,
+        320
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2166
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        0,
+        -70
+      ],
+      "elevation_m": 420.9677419354839,
+      "eye": [
+        0,
+        4610,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 5763
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        47.0409,
+        -71.391489
+      ],
+      "elevation_m": 593
+    },
+    "base": {
+      "coordinates": [
+        47.027796,
+        -71.383542
+      ],
+      "elevation_m": 249
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Lidar from NRCan HRDEM. Contains information licensed under the Open Government Licence – Canada",
+      "url": "https://open.canada.ca/data/dataset/957782bf-847c-4644-a757-e383c0057995",
+      "license": "OGL-Canada-2.0"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS",
+      "url": "https://registry.opendata.aws/terrain-tiles/"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T10:45:00.000Z",
+    "by": "convert/convert.mjs",
+    "osm": "2026-12-27T10:00:00Z",
+    "elevation": [
+      "https://canelevation-dem.s3.ca-central-1.amazonaws.com/hrdem-lidar/NRCAN-FHIMP_PICAI_JCartier_PetitSaguenay_StJean_UTM19_2023-1m-dtm.tif"
+    ],
+    "warnings": [
+      "Status and waits are illustrative. Terrain flags and winter route access are unverified."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

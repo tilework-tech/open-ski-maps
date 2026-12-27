@@ -1,0 +1,10 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"256603579","name":"Bunny Express","path":[[413,344],[380,338],[321,328],[255,317],[214,310]],"archetype":"double","seats":2,"detachable":false,"rise_m":30,"minutes":1.5,"estimated":true,"terminal":"plain"},
+{"id":"256603580","name":"Hadley Double","path":[[333,-69],[306,-58],[236,-28],[173,-1],[117,23],[84,37],[1,72],[-60,98],[-149,136],[-190,153],[-207,160]],"archetype":"double","seats":2,"detachable":false,"rise_m":143,"minutes":4.4,"estimated":true,"terminal":"plain"},
+{"id":"256603581","name":"Kennedy Double","path":[[300,-71],[268,-59],[172,-25],[111,-4],[94,2],[69,11],[8,32],[-35,48],[-73,61],[-173,97],[-209,109],[-216,112]],"archetype":"double","seats":2,"detachable":false,"rise_m":136,"minutes":4.1,"estimated":true,"terminal":"plain"},
+{"id":"1496361443","name":"Bunny Runner","path":[[327,276],[240,261]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":11,"minutes":2.1,"estimated":true,"terminal":"plain"}
+]
+}

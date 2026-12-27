@@ -1,0 +1,11 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"30928467","name":"Triple Barrel","path":[[-308,-138],[-269,-113],[-258,-107],[-208,-77],[-168,-53],[-87,-4],[-74,4],[-9,43],[2,50],[53,80],[69,90],[117,119],[137,131]],"archetype":"triple","seats":3,"detachable":false,"rise_m":167,"minutes":4,"estimated":true,"terminal":"plain"},
+{"id":"32504839","name":"Exhibition Quad","path":[[-302,-199],[-262,-173],[-214,-143],[-166,-113],[-122,-85],[-78,-57],[-15,-16],[5,-3],[54,28],[97,55],[122,71],[158,94],[179,107]],"archetype":"quad","seats":4,"detachable":false,"rise_m":167,"minutes":4.3,"estimated":true,"terminal":"plain"},
+{"id":"32504851","name":"Sunnyside Express","path":[[-418,34],[-403,41],[-381,52],[-346,69],[-304,89],[-284,99],[-270,105]],"archetype":"triple","seats":3,"detachable":false,"rise_m":36,"minutes":1.2,"estimated":true,"terminal":"plain"},
+{"id":"94665440","name":"Big Easy","path":[[-359,-94],[-294,-33]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":14,"minutes":2.1,"estimated":true,"terminal":"plain"},
+{"id":"255840636","name":"Little Easy","path":[[-357,-98],[-334,-77]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":3,"minutes":0.7,"estimated":true,"terminal":"plain"}
+]
+}

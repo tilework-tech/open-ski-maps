@@ -1,0 +1,42 @@
+[
+  {
+    "id": "massanutten-1",
+    "targetType": "lodge",
+    "targetId": "543145560",
+    "category": "tip",
+    "title": "Meet at the lodge",
+    "body": "The cafeteria and Elevations Lounge are upstairs. Base Camp is at the foot of the slopes.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T11:30:13Z"
+  },
+  {
+    "id": "massanutten-2",
+    "targetType": "lodge",
+    "targetId": "543145560",
+    "category": "access",
+    "title": "Skinning rules",
+    "body": "Carry a lift ticket or season pass. Stay at the edge of open runs during operating hours. Massanutten excludes Slot, No Hessitation, Mueller’s Mile and terrain parks. Check posted restrictions before climbing.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T11:30:13Z"
+  },
+  {
+    "id": "massanutten-3",
+    "targetType": "lodge",
+    "targetId": "907500712",
+    "category": "tip",
+    "title": "Lunch above the base",
+    "body": "The grill is accessible from the slopes only. Check the resort dining schedule before heading up.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T11:30:13Z"
+  },
+  {
+    "id": "massanutten-4",
+    "targetType": "lodge",
+    "targetId": "543145560",
+    "category": "tip",
+    "title": "After dark",
+    "body": "Easy Street and Southern Comfort have mapped lighting. Check the evening report for the full list of open runs.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T11:30:13Z"
+  }
+]

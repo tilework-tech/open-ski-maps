@@ -60,7 +60,7 @@ export function selectMountains(rows: Mountain[], f: Filters) {
         (!f.status || m.status === f.status) &&
         (!f.glades || m.glades) &&
         (!f.night || m.night) &&
-        normalize(m.name + ' ' + m.state).includes(normalize(f.q ?? '')),
+        normalize([m.name, m.area, m.state].join(' ')).includes(normalize(f.q ?? '')),
     )
     .sort((a, b) => {
       const x = a[key],

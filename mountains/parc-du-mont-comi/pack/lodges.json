@@ -1,0 +1,16 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"lodges": [
+{"id":"lodge-way-1123599680","name":"Chalet principal","point":[-51,-56],"description":"At the foot of Télé 1, across from the beginner slope.","dining":"The main chalet has a cafeteria. Check opening hours before visiting.","services":"300 chemin du Plateau, Saint-Donat-de-Rimouski","url":"https://mont-comi.ca/"}
+],
+"places": [
+{"id":"peak-1108587479","name":"Mont Comi","kind":"peak","point":[-1137,226]}
+],
+"buildings": [
+{"path":[[-87,-83],[-66,-77],[-71,-59],[-92,-65],[-87,-83]]},
+{"name":"Chalet principal","path":[[-65,-61],[-60,-74],[-35,-64],[-28,-46],[-47,-39],[-52,-51],[-63,-56],[-61,-60],[-65,-61]]},
+{"path":[[-29,-45],[-22,-29],[-30,-26],[-37,-41],[-29,-45]]},
+{"path":[[-28,-9],[-20,4],[-35,12],[-42,-2],[-28,-9]]}
+]
+}

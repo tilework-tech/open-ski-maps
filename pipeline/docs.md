@@ -20,7 +20,7 @@ config.json --> locate --> OSM map, streams, catalogs --> terrain.py --> layers,
 
 - The pipeline imports the format constants and grid codec from [engine/pack.js](../engine/pack.js) and the weather code from [engine/conditions.js](../engine/conditions.js), so the builder and the [renderer](../engine/docs.md) cannot disagree about either.
 - [lib/validate.mjs](lib/validate.mjs) checks packs against [pack.schema.json](../pack.schema.json), then checks cross-references and grids. The builder, [check-packs.mjs](check-packs.mjs), the [importer](../tools/import-pack.mjs) and the tests share it.
-- **A build puts its mountain on the site.** After saving, [lib/catalog.mjs](lib/catalog.mjs) marks the mountain live in [mountains/index.json](../mountains/index.json) and refreshes its trail, lift and night skiing facts from the pack. A mountain that is not listed is added, if its state is one the explorer knows. The counts leave out areas and retired lifts.
+- **A build puts its mountain on the site.** After saving, [lib/catalog.mjs](lib/catalog.mjs) marks the mountain live in [mountains/index.json](../mountains/index.json) and refreshes its trail, lift and night skiing facts from the pack. A mountain that is not listed is added, if its state is one the explorer knows. A resort on a state line, such as `New York / Massachusetts`, belongs to the first state named. [Add a region](../web/docs.md#add-a-region) covers new states. The counts leave out areas and retired lifts.
 - [tools/packs.mjs](../tools/packs.mjs) delivers the packs to the [website](../web/docs.md).
 
 ### Core Implementation
@@ -35,6 +35,7 @@ config.json --> locate --> OSM map, streams, catalogs --> terrain.py --> layers,
   | The lift nearest the center                                                              | Everything connected to it, with a looser touch distance            |
 
 - **Layers:** [lib/layers.mjs](lib/layers.mjs) is pure, with no network or files. The build calls it twice, because the steepness view needs the final runs to choose its spot. [lib/view.mjs](lib/view.mjs) generates cameras, area buttons and headline numbers.
+- **Details from people:** `lifts` and `trails` in the config accept any field of the pack format. The builder reads T-bars, J-bars and rope tows from OpenStreetMap, but `openAir`, `aliases` and `width_m` come only from the config.
 - **Mapped areas:** a run mapped as an area is drawn as a closed outline with `area: true`, unless a line has the same name. In that case the area only shows how wide the run is. Unnamed areas and areas that leave the terrain are skipped.
 - **Elevation order:** [lib/elevation.mjs](lib/elevation.mjs) lists the sources, best first. [raster/terrain.py](raster/terrain.py) works down the list, and each source fills only the gaps left by better ones.
 

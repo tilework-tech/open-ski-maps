@@ -1,0 +1,332 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "blue",
+  "name": "Blue Mountain Resort",
+  "slug": "blue",
+  "region": "Ice Coast",
+  "state": "Pennsylvania",
+  "country": "US",
+  "website": "https://www.skibluemt.com/",
+  "center": [
+    40.81538,
+    -75.51159
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -75.52184,
+    40.80865,
+    -75.50478,
+    40.82245
+  ],
+  "elevation": {
+    "summit_m": 469,
+    "base_m": 139
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "lifts": {
+    "30280261": {
+      "name": "Challenge Express",
+      "archetype": "six",
+      "seats": 6,
+      "detachable": true,
+      "terminal": "plain",
+      "minutes": 4.3
+    },
+    "30280279": {
+      "name": "Comet Quad",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": true,
+      "terminal": "plain",
+      "minutes": 4.5
+    },
+    "44526180": {
+      "name": "Vista Chair",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "44526207": {
+      "name": "Valley School Triple",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain",
+      "minutes": 3
+    },
+    "96595900": {
+      "name": "Summit School Conveyor (approx.)",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "256636932": {
+      "name": "Valley Conveyor",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "256636934": null,
+    "1211956149": {
+      "name": "Main Street Express",
+      "archetype": "six",
+      "seats": 6,
+      "detachable": true,
+      "terminal": "plain",
+      "minutes": 4.5
+    },
+    "1222144681": null,
+    "1222144685": {
+      "name": "Frontier Conveyor Upper",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "1222144686": {
+      "name": "Frontier Conveyor Lifts Mid",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "1222144687": {
+      "name": "Frontier Conveyor Lifts Lower",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "1222144694": {
+      "name": "Valley Conveyor Lifts Upper",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "1222144695": {
+      "name": "Valley Conveyor Lifts Mid",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "1222144696": {
+      "name": "Valley Conveyor Lifts Lower",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "formerWays": [
+    1510578653,
+    1512156014
+  ],
+  "corridors": {
+    "18326382": "Appalachian Trail"
+  },
+  "routes": {
+    "169767036": {
+      "name": "Appalachian Trail",
+      "kind": "hike"
+    },
+    "543621970": {
+      "name": "Delps Side Trail",
+      "kind": "hike"
+    },
+    "1100613250": {
+      "name": "Appalachian Trail",
+      "kind": "hike"
+    },
+    "1100613275": {
+      "name": "Appalachian Trail",
+      "kind": "hike"
+    },
+    "1100613277": {
+      "name": "Appalachian Trail",
+      "kind": "hike"
+    },
+    "1100613279": {
+      "name": "Appalachian Trail",
+      "kind": "hike"
+    },
+    "1337728813": {
+      "name": "Appalachian Trail",
+      "kind": "hike"
+    },
+    "1337728814": {
+      "name": "Appalachian Trail",
+      "kind": "hike"
+    },
+    "1337728815": {
+      "name": "Appalachian Trail",
+      "kind": "hike"
+    }
+  },
+  "backcountry": {
+    "1510578653": {
+      "accessLabel": "Unofficial cut · Access unverified"
+    },
+    "1512156014": {
+      "accessLabel": "Unofficial cut · Access unverified"
+    }
+  },
+  "lodges": {
+    "30280159": {
+      "name": "Valley Lodge",
+      "description": "At the foot of Challenge Express.",
+      "dining": "Check posted hours and services.",
+      "services": "Palmerton, PA",
+      "url": "https://www.skibluemt.com/"
+    },
+    "30280459": {
+      "name": "Summit Lodge",
+      "description": "Near Vista Chair on Blue Mountain Drive.",
+      "dining": "Check posted hours and services.",
+      "services": "Palmerton, PA",
+      "url": "https://www.skibluemt.com/"
+    }
+  },
+  "places": {
+    "Comet summit": {
+      "kind": "station",
+      "coordinates": [
+        40.809833,
+        -75.508295
+      ]
+    }
+  },
+  "roads": [
+    "Blue Mountain Drive",
+    "Interchange Road",
+    "Lower Smith Gap Road",
+    "Lehigh Drive",
+    "Covered Bridge Road"
+  ],
+  "areas": [
+    {
+      "name": "Valley",
+      "coordinates": [
+        40.821999,
+        -75.513783
+      ]
+    },
+    {
+      "name": "Summit",
+      "coordinates": [
+        40.810923,
+        -75.520491
+      ]
+    },
+    {
+      "name": "Comet",
+      "coordinates": [
+        40.809833,
+        -75.508295
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Blue Mountain",
+      "target": [
+        -90,
+        0
+      ],
+      "elevation_m": 182.25806451612902,
+      "eye": [
+        -465,
+        1950,
+        -2835
+      ],
+      "width_m": 4340,
+      "narrow": {
+        "target": [
+          -185,
+          0
+        ],
+        "elevation_m": 327.4193548387097,
+        "eye": [
+          -294,
+          1845,
+          -2973
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Valley",
+      "target": [
+        -110,
+        -410
+      ],
+      "elevation_m": 204.8387096774194,
+      "eye": [
+        560,
+        550,
+        -630
+      ],
+      "width_m": 1258,
+      "icon": "camera"
+    },
+    {
+      "name": "Summit",
+      "target": [
+        -235,
+        480
+      ],
+      "elevation_m": 430.64516129032256,
+      "eye": [
+        820,
+        735,
+        350
+      ],
+      "width_m": 1444,
+      "icon": "camera"
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        -125,
+        0
+      ],
+      "elevation_m": 324.19354838709677,
+      "eye": [
+        0,
+        2540,
+        -1
+      ],
+      "width_m": 3175,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        40.809833,
+        -75.508295
+      ],
+      "elevation_m": 469
+    },
+    "base": {
+      "coordinates": [
+        40.821999,
+        -75.513783
+      ],
+      "elevation_m": 140
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/PHI/32,116/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KABE/observations?limit=240",
+      "label": "NWS Mount Holly and KABE"
+    }
+  }
+}

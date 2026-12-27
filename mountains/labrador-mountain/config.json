@@ -1,0 +1,422 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "labrador-mountain",
+  "name": "Labrador Mountain",
+  "slug": "labrador-mountain",
+  "region": "Ice Coast",
+  "state": "New York",
+  "country": "US",
+  "website": "https://www.skicny.com/labrador/",
+  "center": [
+    42.7391,
+    -76.036703
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -76.04464,
+    42.73287,
+    -76.02894,
+    42.74521
+  ],
+  "elevation": {
+    "summit_m": 566,
+    "base_m": 361
+  },
+  "lifts": {
+    "245329756": {
+      "name": "Jacopie",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "245329757": {
+      "name": "Badger",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "245329759": {
+      "name": "Ptarmigan",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "1333332798": {
+      "name": "T-Bar",
+      "archetype": "surface",
+      "surface": "t-bar",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "1333332820": {
+      "name": "Kid's Towne Rope Tow",
+      "archetype": "surface",
+      "surface": "rope",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "trails": {
+    "1333332802": {
+      "glade": true
+    }
+  },
+  "corridors": {
+    "5143274": "Onondaga Trail",
+    "6203271": "Skyline Trail",
+    "6205585": "Blue Trail"
+  },
+  "routes": {
+    "20070658": {
+      "name": "Onondaga Trail · Pardee Road",
+      "kind": "hike"
+    },
+    "156522276": {
+      "name": "Tinker Falls Trail",
+      "kind": "hike"
+    },
+    "211517208": {
+      "name": "Onondaga Trail",
+      "kind": "hike"
+    },
+    "224555050": {
+      "name": "Skyline Trail",
+      "kind": "hike"
+    },
+    "224555052": {
+      "name": "Onondaga Trail",
+      "kind": "hike"
+    },
+    "256583965": {
+      "name": "Onondaga Trail · State Route 13",
+      "kind": "hike"
+    },
+    "323303576": {
+      "name": "Onondaga Trail",
+      "kind": "hike"
+    },
+    "345348181": {
+      "name": "Onondaga Trail",
+      "kind": "hike"
+    },
+    "412175124": {
+      "name": "Onondaga Trail",
+      "kind": "hike"
+    },
+    "417100347": {
+      "name": "Onondaga Trail",
+      "kind": "hike"
+    },
+    "417103285": {
+      "name": "Skyline Trail",
+      "kind": "hike"
+    },
+    "417103292": {
+      "name": "Skyline Trail",
+      "kind": "hike"
+    },
+    "417103298": {
+      "name": "Skyline Trail",
+      "kind": "hike"
+    },
+    "417403040": {
+      "name": "Skyline Trail · Kettlebail Road",
+      "kind": "hike"
+    },
+    "417403050": {
+      "name": "Skyline Trail · Markham Hollow Road",
+      "kind": "hike"
+    },
+    "417403052": {
+      "name": "Skyline Trail",
+      "kind": "hike"
+    },
+    "417403053": {
+      "name": "Blue Trail",
+      "kind": "hike"
+    },
+    "417403055": {
+      "name": "Skyline Trail",
+      "kind": "hike"
+    },
+    "419358815": {
+      "name": "Blue Trail",
+      "kind": "hike"
+    },
+    "419358816": {
+      "name": "Blue Trail",
+      "kind": "hike"
+    },
+    "419592214": {
+      "name": "Skyline Trail",
+      "kind": "hike"
+    },
+    "419592216": {
+      "name": "Blue Trail",
+      "kind": "hike"
+    },
+    "419592217": {
+      "name": "Foley Road",
+      "kind": "tour"
+    },
+    "419592218": {
+      "name": "Blue Trail",
+      "kind": "hike"
+    },
+    "420417997": {
+      "name": "Skyline Trail",
+      "kind": "hike"
+    },
+    "420417999": {
+      "name": "Onondaga Trail",
+      "kind": "hike"
+    },
+    "420418000": {
+      "name": "Onondaga Trail",
+      "kind": "hike"
+    },
+    "420418001": {
+      "name": "Onondaga Trail",
+      "kind": "hike"
+    },
+    "420418002": {
+      "name": "Onondaga Trail",
+      "kind": "hike"
+    },
+    "420418003": {
+      "name": "Skyline Trail",
+      "kind": "hike"
+    },
+    "420418004": {
+      "name": "Onondaga Trail",
+      "kind": "hike"
+    },
+    "421575808": {
+      "name": "Onondaga Trail · State Route 13",
+      "kind": "hike"
+    },
+    "421575809": {
+      "name": "Onondaga Trail · State Route 13",
+      "kind": "hike"
+    },
+    "987445618": {
+      "name": "Onondaga Trail",
+      "kind": "hike"
+    },
+    "1082601088": {
+      "name": "Onondaga Trail · Crains Mills Road",
+      "kind": "hike"
+    },
+    "1188475176": {
+      "name": "Onondaga Trail",
+      "kind": "hike"
+    },
+    "1191687977": {
+      "name": "Onondaga Trail",
+      "kind": "hike"
+    },
+    "1191687978": {
+      "name": "Onondaga Trail",
+      "kind": "hike"
+    },
+    "1195400277": {
+      "name": "Skyline Trail",
+      "kind": "hike"
+    },
+    "1197838749": {
+      "name": "Skyline Trail",
+      "kind": "hike"
+    },
+    "1197838750": {
+      "name": "Skyline Trail",
+      "kind": "hike"
+    },
+    "1199484708": {
+      "name": "Onondaga Trail",
+      "kind": "hike"
+    },
+    "1201747964": {
+      "name": "Onondaga Trail",
+      "kind": "hike"
+    },
+    "1201747965": {
+      "name": "Onondaga Trail",
+      "kind": "hike"
+    },
+    "1429001641": {
+      "name": "Onondaga Trail",
+      "kind": "hike"
+    },
+    "1557217370": {
+      "name": "Skyline Trail",
+      "kind": "hike"
+    },
+    "1557217371": {
+      "name": "Skyline Trail",
+      "kind": "hike"
+    },
+    "1557217373": {
+      "name": "Skyline Trail",
+      "kind": "hike"
+    }
+  },
+  "backcountry": {
+    "419592217": {
+      "accessLabel": "Multi-use · Skiing mapped"
+    }
+  },
+  "lodges": {
+    "1343885819": {
+      "name": "Main Lodge",
+      "description": "Between Jacopie and Badger.",
+      "dining": "Rentals and lockers. The Puffin Bird is toward the Mini Lodge.",
+      "services": "6935 Route 91, Truxton, NY",
+      "url": "https://www.skicny.com/labrador/"
+    },
+    "1357527802": {
+      "name": "Mini Lodge",
+      "description": "Near the beginner rope tow.",
+      "dining": "Check posted hours.",
+      "services": "Truxton, NY",
+      "url": "https://www.skicny.com/labrador/"
+    }
+  },
+  "places": {
+    "Jacopie landing": {
+      "kind": "station",
+      "coordinates": [
+        42.736174,
+        -76.039097
+      ]
+    }
+  },
+  "roads": [
+    "State Route 91",
+    "State Route 13",
+    "Magpie Lane"
+  ],
+  "areas": [
+    {
+      "name": "Main",
+      "coordinates": [
+        42.741801,
+        -76.030292
+      ]
+    },
+    {
+      "name": "Mini",
+      "coordinates": [
+        42.7437,
+        -76.030279
+      ]
+    },
+    {
+      "name": "Jacopie",
+      "coordinates": [
+        42.736174,
+        -76.039097
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Labrador",
+      "target": [
+        25,
+        -55
+      ],
+      "elevation_m": 379.03225806451616,
+      "eye": [
+        1900,
+        895,
+        -315
+      ],
+      "width_m": 2655,
+      "narrow": {
+        "target": [
+          -1,
+          -75
+        ],
+        "elevation_m": 495.1612903225806,
+        "eye": [
+          3182,
+          1321,
+          -261
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Jacopie",
+      "target": [
+        173,
+        44
+      ],
+      "elevation_m": 430.64516129032256,
+      "eye": [
+        875,
+        454,
+        -357
+      ],
+      "width_m": 1311,
+      "icon": "camera"
+    },
+    {
+      "name": "Badger",
+      "target": [
+        0,
+        -390
+      ],
+      "elevation_m": 446.1290322580645,
+      "eye": [
+        1090,
+        615,
+        120
+      ],
+      "width_m": 1572,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        0,
+        0
+      ],
+      "elevation_m": 459.6774193548387,
+      "eye": [
+        0,
+        2070,
+        1
+      ],
+      "width_m": 2588,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        42.736174,
+        -76.039097
+      ],
+      "elevation_m": 561
+    },
+    "base": {
+      "coordinates": [
+        42.741801,
+        -76.030292
+      ],
+      "elevation_m": 364
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/BGM/58,85/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KITH/observations?limit=500",
+      "label": "NWS Binghamton and KITH"
+    }
+  }
+}

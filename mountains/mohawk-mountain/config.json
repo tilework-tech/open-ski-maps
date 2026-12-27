@@ -1,0 +1,352 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "mohawk-mountain",
+  "name": "Mohawk Mountain",
+  "slug": "mohawk-mountain",
+  "region": "Ice Coast",
+  "state": "Connecticut",
+  "country": "US",
+  "website": "https://www.mohawkmtn.com/",
+  "center": [
+    41.83586,
+    -73.31049
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -73.31591,
+    41.83104,
+    -73.3046,
+    41.83916
+  ],
+  "elevation": {
+    "summit_m": 457,
+    "base_m": 279
+  },
+  "lifts": {
+    "255838561": {
+      "name": "Deer Run Triple",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "255838562": {
+      "name": "Mohawk Triple",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "255838563": {
+      "name": "Robin's Nest",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "255838564": {
+      "name": "Nutmeg Triple",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "255838565": {
+      "name": "Arrowhead Triple",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "255838566": {
+      "name": "Boulder Summit Triple",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "255838567": {
+      "name": "Runway",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "corridors": {
+    "11161109": "Mattatuck Trail",
+    "11161205": "Mohawk Trail",
+    "20977165": "CCT Yellow Trail"
+  },
+  "routes": {
+    "17180457": {
+      "name": "Mohawk Trail",
+      "kind": "hike"
+    },
+    "17188382": {
+      "name": "Mohawk Trail",
+      "kind": "hike"
+    },
+    "17194635": {
+      "name": "Mattatuck Trail",
+      "kind": "hike"
+    },
+    "249262979": {
+      "name": "Appalachian Trail",
+      "kind": "hike"
+    },
+    "598214602": {
+      "name": "Appalachian Trail",
+      "kind": "hike"
+    },
+    "842207883": {
+      "name": "Mohawk Trail",
+      "kind": "hike"
+    },
+    "975663923": {
+      "name": "Caesar Brook Trail",
+      "kind": "hike"
+    },
+    "1012252016": {
+      "name": "Black Spruce Bog Trail",
+      "kind": "hike"
+    },
+    "1012361368": {
+      "name": "Caesar Brook Campsite Spur",
+      "kind": "hike"
+    },
+    "1031692389": {
+      "name": "Mountain View Trail",
+      "kind": "hike"
+    },
+    "1319902133": {
+      "name": "CCT Yellow Trail",
+      "kind": "hike"
+    }
+  },
+  "backcountry": {
+    "17179278": {
+      "accessLabel": "Private access · Permission required"
+    },
+    "17179295": {
+      "accessLabel": "Private access · Permission required"
+    },
+    "17180453": {
+      "accessLabel": "Private access · Permission required"
+    },
+    "17181656": {
+      "accessLabel": "Private access · Permission required"
+    },
+    "17183366": {
+      "accessLabel": "Private access · Permission required"
+    },
+    "17184561": {
+      "accessLabel": "Private access · Permission required"
+    },
+    "17184953": {
+      "accessLabel": "Private access · Permission required"
+    },
+    "17185957": {
+      "accessLabel": "Private access · Permission required"
+    },
+    "842207883": {
+      "accessLabel": "Private access · Permission required"
+    },
+    "944098586": {
+      "accessLabel": "Private access · Permission required"
+    },
+    "975670082": {
+      "accessLabel": "Private access · Permission required"
+    },
+    "975670083": {
+      "accessLabel": "Private access · Permission required"
+    },
+    "975724882": {
+      "accessLabel": "Private access · Permission required"
+    },
+    "975724883": {
+      "accessLabel": "Private access · Permission required"
+    },
+    "1031692389": {
+      "accessLabel": "Foot access only · No ski access"
+    },
+    "1082178716": {
+      "accessLabel": "Private access · Permission required"
+    },
+    "1082178717": {
+      "accessLabel": "Private access · Permission required"
+    },
+    "1099730579": {
+      "accessLabel": "Private access · Permission required"
+    },
+    "1099730580": {
+      "accessLabel": "Private access · Permission required"
+    }
+  },
+  "lodges": {
+    "257027197": {
+      "name": "Base Lodge",
+      "url": "https://www.mohawkmtn.com/",
+      "description": "At the base of Mohawk Mountain on Great Hollow Road.",
+      "dining": "Check current dining hours at the lodge.",
+      "services": "Base area"
+    },
+    "257027198": {
+      "name": "Pine Lodge",
+      "url": "https://www.mohawkmtn.com/",
+      "description": "On the mountain above the base lodge.",
+      "dining": "OSM lists a restaurant serving sandwiches and hot food. Check hours before visiting.",
+      "services": "On-mountain dining"
+    }
+  },
+  "roads": [
+    "Great Hollow Road",
+    "Furnace Brook Road",
+    "Bunker Hill Road",
+    "Sharon Turnpike",
+    "Cemetery Hill Road",
+    "Cornwall Bridge Road",
+    "Kent Road",
+    "Sharon-Goshen Turnpike",
+    "Route 7",
+    "Kent Road South"
+  ],
+  "areas": [
+    {
+      "name": "Mohawk top station",
+      "coordinates": [
+        41.832142,
+        -73.307107
+      ]
+    },
+    {
+      "name": "Base Lodge",
+      "coordinates": [
+        41.838201,
+        -73.315233
+      ]
+    },
+    {
+      "name": "Pine Lodge",
+      "coordinates": [
+        41.835842,
+        -73.31409
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Mohawk",
+      "target": [
+        -46,
+        7
+      ],
+      "elevation_m": 320.9677419354839,
+      "eye": [
+        -498,
+        911,
+        -1612
+      ],
+      "narrow": {
+        "target": [
+          -41,
+          76
+        ],
+        "elevation_m": 366.1290322580645,
+        "eye": [
+          -1690,
+          1330,
+          -1410
+        ]
+      },
+      "readout": [
+        281,
+        413
+      ],
+      "width_m": 2397,
+      "icon": "peak"
+    },
+    {
+      "name": "Pine Lodge",
+      "target": [
+        -286,
+        -6
+      ],
+      "elevation_m": 332.5806451612903,
+      "eye": [
+        -535,
+        452,
+        -372
+      ],
+      "readout": [
+        -286,
+        -6
+      ],
+      "width_m": 991,
+      "icon": "camera"
+    },
+    {
+      "name": "Timber",
+      "layers": [
+        "steepness"
+      ],
+      "target": [
+        308,
+        105
+      ],
+      "elevation_m": 372.5806451612903,
+      "eye": [
+        -610,
+        485,
+        -350
+      ],
+      "readout": [
+        308,
+        105
+      ],
+      "width_m": 1068,
+      "icon": "camera"
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        43,
+        44
+      ],
+      "elevation_m": 370.64516129032256,
+      "eye": [
+        0,
+        2400,
+        1
+      ],
+      "readout": [
+        43,
+        44
+      ],
+      "width_m": 3000,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        41.832142,
+        -73.307107
+      ],
+      "elevation_m": 456
+    },
+    "base": {
+      "coordinates": [
+        41.838201,
+        -73.315233
+      ],
+      "elevation_m": 279
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/ALY/93,28/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KOXC/observations?limit=500",
+      "label": "NWS Albany and KOXC"
+    }
+  }
+}

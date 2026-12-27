@@ -1,0 +1,19 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"20036154","name":"Tannenbaum Express Quad","path":[[-771,-448],[-802,-403],[-848,-336],[-957,-179],[-988,-134],[-1024,-84],[-1143,88],[-1212,188]],"archetype":"quad","seats":4,"detachable":true,"rise_m":143,"minutes":2.6,"estimated":true,"terminal":"plain"},
+{"id":"20036160","name":"Yodeler Quad","path":[[-493,-515],[-496,-493],[-505,-444],[-511,-407],[-542,-265],[-566,-160],[-588,-42]],"archetype":"quad","seats":4,"detachable":false,"rise_m":150,"minutes":3.7,"estimated":true,"terminal":"plain"},
+{"id":"20038338","name":"Cindy's Quad","path":[[713,-391],[728,-356],[734,-343],[753,-300],[780,-236],[802,-187],[808,-173],[813,-162],[838,-104],[868,-36],[898,35],[932,112],[951,156],[959,174],[962,181]],"archetype":"quad","seats":4,"detachable":false,"rise_m":139,"minutes":4.6,"estimated":true,"terminal":"plain"},
+{"id":"136858705","name":"Sunrise Quad","path":[[1087,-534],[1092,-492],[1102,-414],[1110,-343],[1119,-272],[1130,-180],[1139,-109],[1147,-49],[1158,41],[1161,63]],"archetype":"quad","seats":4,"detachable":false,"rise_m":136,"minutes":4.5,"estimated":true,"terminal":"plain"},
+{"id":"136858707","name":"Morning Star Express Quad","path":[[124,100],[106,101],[65,101],[-7,103],[-83,104],[-179,105],[-278,107],[-379,109],[-505,111],[-621,112],[-642,113]],"archetype":"quad","seats":4,"detachable":true,"rise_m":160,"minutes":2.6,"estimated":true,"terminal":"plain"},
+{"id":"136858710","name":"Chute Quad","path":[[-136,-569],[-140,-559],[-153,-530],[-186,-453],[-207,-404],[-231,-348],[-255,-294],[-277,-242],[-302,-184],[-315,-155]],"archetype":"quad","seats":4,"detachable":false,"rise_m":140,"minutes":3.4,"estimated":true,"terminal":"plain"},
+{"id":"136858711","name":"SnowPine Quad","path":[[1573,-132],[1563,-127],[1534,-111],[1500,-92],[1464,-73],[1425,-51],[1418,-48],[1402,-39],[1385,-30],[1308,12],[1304,14],[1299,17],[1226,56],[1190,76],[1111,119],[1070,141],[1024,166]],"archetype":"quad","seats":4,"detachable":false,"rise_m":155,"minutes":4.7,"estimated":true,"terminal":"plain"},
+{"id":"136858715","name":"Creekside Quad","path":[[806,-462],[812,-448],[838,-389],[852,-356],[865,-325],[887,-275],[907,-228]],"archetype":"quad","seats":4,"detachable":false,"rise_m":35,"minutes":1.9,"estimated":true,"terminal":"plain"},
+{"id":"136858716","name":"Eagle Quad","path":[[178,51],[180,74],[181,96],[185,165],[189,244],[193,315],[197,397],[202,480],[203,502],[205,538],[206,555]],"archetype":"quad","seats":4,"detachable":false,"rise_m":126,"minutes":3.8,"estimated":true,"terminal":"plain"},
+{"id":"136858717","name":"Spruce Lake Quad","path":[[-787,-456],[-833,-441],[-857,-434],[-904,-419],[-977,-396],[-1056,-372],[-1134,-348],[-1215,-322],[-1298,-297],[-1380,-271],[-1473,-242],[-1567,-213],[-1641,-189]],"archetype":"quad","seats":4,"detachable":false,"rise_m":136,"minutes":6.6,"estimated":true,"terminal":"plain"},
+{"id":"136858718","name":"Mardi Gras Six Xpress","path":[[665,-446],[610,-428],[519,-397],[433,-368],[337,-335],[240,-302],[136,-267],[37,-234],[-69,-198],[-170,-163],[-268,-127],[-374,-89],[-483,-50],[-542,-28],[-579,-15]],"archetype":"six","seats":6,"detachable":true,"rise_m":211,"minutes":4.4,"estimated":true,"terminal":"plain"},
+{"id":"256587367","name":"Boardwalk","path":[[739,-459],[711,-433]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":2,"minutes":0.9,"estimated":true,"terminal":"plain"},
+{"id":"256639517","name":"Ski School Tow","path":[[724,-385],[781,-255]],"archetype":"surface","surface":"rope","seats":1,"detachable":false,"rise_m":17,"minutes":1,"estimated":true,"terminal":"plain"}
+]
+}

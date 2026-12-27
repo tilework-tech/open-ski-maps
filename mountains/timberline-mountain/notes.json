@@ -1,0 +1,42 @@
+[
+  {
+    "id": "timberline-mountain-1",
+    "targetType": "lodge",
+    "targetId": "250806295",
+    "title": "Uphill policy",
+    "body": "Timberline prohibits uphill skinning and cross-country skis on the mountain. The nearby White Grass Nordic network has separate access and fees.",
+    "category": "access",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T11:36:50Z"
+  },
+  {
+    "id": "timberline-mountain-2",
+    "targetType": "lodge",
+    "targetId": "250806295",
+    "title": "Two ways up",
+    "body": "The high-speed six-person chair reaches the summit. The quad unloads halfway up and serves the night skiing area on selected evenings.",
+    "category": "tip",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T11:36:50Z"
+  },
+  {
+    "id": "timberline-mountain-3",
+    "targetType": "lodge",
+    "targetId": "250806295",
+    "title": "Learning area",
+    "body": "Timberline lists two beginner carpets. OpenStreetMap marks one of these parallel surface lifts as a rope tow. Follow current signs at the learning area.",
+    "category": "tip",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T11:36:50Z"
+  },
+  {
+    "id": "timberline-mountain-4",
+    "targetType": "lodge",
+    "targetId": "250806295",
+    "title": "Beyond the boundary",
+    "body": "Cherry Bowl is mapped as an off-map area without a surveyed downhill line. This map provides no descent route or access permission.",
+    "category": "backcountry",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T11:36:50Z"
+  }
+]

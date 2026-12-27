@@ -1,0 +1,425 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "ski-la-reserve",
+  "name": "Ski La Réserve",
+  "slug": "ski-la-reserve",
+  "region": "Ice Coast",
+  "state": "Québec",
+  "country": "CA",
+  "website": "https://skilareserve.com/",
+  "center": [
+    46.28243,
+    -74.18777
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -74.19525,
+    46.27779,
+    -74.18178,
+    46.28637
+  ],
+  "elevation": {
+    "summit_m": 689,
+    "base_m": 441
+  },
+  "lifts": {
+    "363229903": {
+      "name": "Télésiège ouest",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "363229905": {
+      "name": "Chaise quadruple",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain",
+      "minutes": 7
+    },
+    "473086571": {
+      "name": "Tapis magique",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain",
+      "minutes": 2
+    }
+  },
+  "routes": {
+    "262616631": {
+      "name": "Tour du Lac du Carcan",
+      "kind": "tour"
+    },
+    "262616632": {
+      "name": "Sentier du Mont Sourire",
+      "kind": "tour"
+    },
+    "262616634": {
+      "name": "Sentier du Carcan",
+      "kind": "tour"
+    },
+    "262616635": {
+      "name": "La Grande Chouette",
+      "kind": "tour"
+    },
+    "365992572": {
+      "name": "Mont Mont Ouareau (7)",
+      "kind": "tour"
+    },
+    "380694538": {
+      "name": "Sentier Inter-Centre",
+      "kind": "tour"
+    },
+    "380694542": {
+      "name": "Sentier des Randonneurs",
+      "kind": "tour"
+    },
+    "380694547": {
+      "name": "Sentier Inter-Centre",
+      "kind": "tour"
+    },
+    "392317107": {
+      "name": "Sentier Lac-Lemieux",
+      "kind": "tour"
+    },
+    "435850399": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "484768850": {
+      "name": "Zone Télemark",
+      "kind": "tour"
+    },
+    "527661486": {
+      "name": "Sentier 4",
+      "kind": "tour"
+    },
+    "527661491": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "527661497": {
+      "name": "Versant Nature · Extrême",
+      "kind": "tour"
+    },
+    "527661498": {
+      "name": "Sentier R1",
+      "kind": "tour"
+    },
+    "527975677": {
+      "name": "Sentier Lac-Lemieux",
+      "kind": "tour"
+    },
+    "538116925": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "549211349": {
+      "name": "Mont Mont Ouareau",
+      "kind": "tour"
+    },
+    "569030783": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "569030785": {
+      "name": "Le Violon (5)",
+      "kind": "tour"
+    },
+    "637666175": {
+      "name": "Sentier des Randonneurs",
+      "kind": "tour"
+    },
+    "660840988": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "662178502": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "683408255": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "865486419": {
+      "name": "Mont Kaaïkop (7)",
+      "kind": "tour"
+    },
+    "865486422": {
+      "name": "Le tour du lac (1)",
+      "kind": "tour"
+    },
+    "865486425": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "865489303": {
+      "name": "La Cédrière (10)",
+      "kind": "tour"
+    },
+    "865491945": {
+      "name": "Versant Nature · Escalier",
+      "kind": "tour"
+    },
+    "865491948": {
+      "name": "Sentier 4",
+      "kind": "tour"
+    },
+    "865769069": {
+      "name": "La Petite Virée (8)",
+      "kind": "tour"
+    },
+    "865769070": {
+      "name": "La Grande Virée (9)",
+      "kind": "tour"
+    },
+    "896351849": {
+      "name": "Sentier R2",
+      "kind": "tour"
+    },
+    "896351850": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "896357771": {
+      "name": "Versant Nature · Adrénaline",
+      "kind": "tour"
+    },
+    "896571852": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "899167198": {
+      "name": "Sentier du Cap de la fée",
+      "kind": "tour"
+    },
+    "902112965": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "979803465": {
+      "name": "Zone Télemark",
+      "kind": "tour"
+    },
+    "979803466": {
+      "name": "Zone Télemark",
+      "kind": "tour"
+    },
+    "979803467": {
+      "name": "Zone Télemark",
+      "kind": "tour"
+    },
+    "1037790179": {
+      "name": "Ascension Ski de montagne",
+      "kind": "tour"
+    },
+    "1206027542": {
+      "name": "La Cédrière (10)",
+      "kind": "tour"
+    },
+    "1206027543": {
+      "name": "La Cédrière (10)",
+      "kind": "tour"
+    },
+    "1239581288": {
+      "name": "Zone Télemark",
+      "kind": "tour"
+    },
+    "1239581289": {
+      "name": "Zone Télemark",
+      "kind": "tour"
+    },
+    "1239581290": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "1364501111": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "1364502126": {
+      "name": "Sentier du Cap du Mont d'Or",
+      "kind": "tour"
+    },
+    "1364502127": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "1364502128": {
+      "name": "Sentier du Cap du Mont d'Or",
+      "kind": "tour"
+    },
+    "1364972028": {
+      "name": "Sentier du Cap du Mont d'Or",
+      "kind": "tour"
+    },
+    "1596742584": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "1597032458": {
+      "name": "Zone Télemark",
+      "kind": "tour"
+    },
+    "1597032459": {
+      "name": "Zone Télemark",
+      "kind": "tour"
+    },
+    "1597032462": {
+      "name": "Zone Télemark",
+      "kind": "tour"
+    },
+    "1597032463": {
+      "name": "Ascension Ski de montagne",
+      "kind": "tour"
+    },
+    "1597032470": {
+      "name": "Sentier du Cap de la fée",
+      "kind": "tour"
+    }
+  },
+  "backcountry": {
+    "527661497": {
+      "accessLabel": "Expert only · Confirm opening and return route"
+    },
+    "865491945": {
+      "accessLabel": "Expert only · Confirm opening and return route"
+    },
+    "896357771": {
+      "accessLabel": "Expert only · Confirm opening and return route"
+    }
+  },
+  "lodges": {
+    "435372861": {
+      "name": "Chalet principal",
+      "description": "At the foot of the two chairlifts. Approximate building location.",
+      "dining": "The cafeteria faces Lac Ouareau. Bar le Sous-Bois is upstairs.",
+      "services": "Saint-Donat, Québec",
+      "url": "https://skilareserve.com/"
+    }
+  },
+  "roads": [
+    "Rue Principale",
+    "Route 125 Sud",
+    "Route 125",
+    "Chemin du Mont-La Réserve",
+    "Route 125 Nord",
+    "Avenue Alpine",
+    "Avenue Coursol",
+    "Avenue Ellis"
+  ],
+  "areas": [
+    {
+      "name": "Chalet",
+      "coordinates": [
+        46.285625,
+        -74.182987
+      ]
+    },
+    {
+      "name": "Summit",
+      "coordinates": [
+        46.279199,
+        -74.190656
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        -25,
+        -10
+      ],
+      "elevation_m": 520.3225806451612,
+      "eye": [
+        1450,
+        1070,
+        -1500
+      ],
+      "icon": "peak",
+      "width_m": 2931,
+      "narrow": {
+        "target": [
+          15,
+          -25
+        ],
+        "elevation_m": 555.1612903225806,
+        "eye": [
+          1060,
+          980,
+          -1530
+        ]
+      }
+    },
+    {
+      "name": "Versant Nature",
+      "target": [
+        -290,
+        520
+      ],
+      "elevation_m": 572.5806451612904,
+      "eye": [
+        -690,
+        740,
+        1110
+      ],
+      "icon": "camera",
+      "width_m": 1877
+    },
+    {
+      "name": "Steeps",
+      "target": [
+        -100,
+        80
+      ],
+      "elevation_m": 593.8709677419355,
+      "eye": [
+        470,
+        645,
+        -780
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 1395
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        0,
+        175
+      ],
+      "elevation_m": 556.4516129032259,
+      "eye": [
+        0,
+        2450,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 3063
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        46.279199,
+        -74.190656
+      ],
+      "elevation_m": 688
+    },
+    "base": {
+      "coordinates": [
+        46.285625,
+        -74.182987
+      ],
+      "elevation_m": 443
+    },
+    "nws": null
+  }
+}

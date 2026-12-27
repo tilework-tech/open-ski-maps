@@ -1,0 +1,297 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "ski-garceau",
+  "name": "Ski Garceau",
+  "slug": "ski-garceau",
+  "region": "Ice Coast",
+  "state": "Québec",
+  "country": "CA",
+  "website": "https://skigarceau.com/",
+  "center": [
+    46.33948,
+    -74.21363
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -74.22155,
+    46.33577,
+    -74.20345,
+    46.34368
+  ],
+  "elevation": {
+    "summit_m": 647,
+    "base_m": 388
+  },
+  "lifts": {
+    "361114748": {
+      "name": "Quad nord",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "361114749": {
+      "name": "Quad sud",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "398092533": {
+      "name": "Tapis magique",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "trails": {
+    "777860251": {
+      "difficulty": null
+    },
+    "816856717": {
+      "difficulty": null
+    },
+    "898472997": {
+      "difficulty": null
+    },
+    "898472998": {
+      "difficulty": null
+    }
+  },
+  "corridors": {
+    "12221356": "Sentier des Sommets"
+  },
+  "routes": {
+    "262616631": {
+      "name": "Tour du Lac du Carcan",
+      "kind": "tour"
+    },
+    "262616632": {
+      "name": "Sentier du Mont Sourire",
+      "kind": "tour"
+    },
+    "262616633": {
+      "name": "Sentier des Sommets",
+      "kind": "tour"
+    },
+    "262616634": {
+      "name": "Sentier du Carcan",
+      "kind": "tour"
+    },
+    "262616635": {
+      "name": "La Grande Chouette",
+      "kind": "tour"
+    },
+    "321565960": {
+      "name": "Les Cascades (ski)",
+      "kind": "tour"
+    },
+    "435824217": {
+      "name": "Sentier des Viornes",
+      "kind": "tour"
+    },
+    "460240917": {
+      "name": "Sentier Pimbina",
+      "kind": "tour"
+    },
+    "460240918": {
+      "name": "Haute Pimbina",
+      "kind": "tour"
+    },
+    "527661498": {
+      "name": "Sentier R1",
+      "kind": "tour"
+    },
+    "785728702": {
+      "name": "Sentier du Cap de la fée",
+      "kind": "tour"
+    },
+    "785728709": {
+      "name": "Sentier du Cap de la fée",
+      "kind": "tour"
+    },
+    "898472996": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "898472999": {
+      "name": "Sentier des Sommets · La Grande Chouette",
+      "kind": "tour"
+    },
+    "898473000": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "899167198": {
+      "name": "Sentier du Cap de la fée",
+      "kind": "tour"
+    },
+    "899167199": {
+      "name": "Sentier du Cap de la fée",
+      "kind": "tour"
+    },
+    "959649014": {
+      "name": "Sentier des Viornes",
+      "kind": "tour"
+    },
+    "1364502126": {
+      "name": "Sentier du Cap du Mont d'Or",
+      "kind": "tour"
+    },
+    "1364502127": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "1364502128": {
+      "name": "Sentier du Cap du Mont d'Or",
+      "kind": "tour"
+    },
+    "1597032465": {
+      "name": "Sentier du lac Simon",
+      "kind": "tour"
+    },
+    "1597032470": {
+      "name": "Sentier du Cap de la fée",
+      "kind": "tour"
+    }
+  },
+  "lodges": {
+    "424440800": {
+      "name": "Chalet Garceau",
+      "description": "At the base near the learning carpet.",
+      "dining": "Bistro T-Bar and Cantine Alpine serve the base area.",
+      "services": "Saint-Donat",
+      "url": "https://skigarceau.com/"
+    }
+  },
+  "places": {
+    "Garceau upper station": {
+      "kind": "station",
+      "coordinates": [
+        46.342891,
+        -74.207619
+      ]
+    }
+  },
+  "roads": [
+    "Chemin du Domaine-Garceau",
+    "Route 125 Nord",
+    "Rue Principale",
+    "Chemin des Cimes",
+    "Route 125 Sud",
+    "Route 125",
+    "Chemin du Lac-Blanc"
+  ],
+  "areas": [
+    {
+      "name": "Chalet",
+      "coordinates": [
+        46.337572,
+        -74.219485
+      ]
+    },
+    {
+      "name": "Upper station",
+      "coordinates": [
+        46.342891,
+        -74.207619
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        5,
+        15
+      ],
+      "elevation_m": 511.93548387096774,
+      "eye": [
+        -1070,
+        960,
+        1960
+      ],
+      "icon": "peak",
+      "width_m": 3038,
+      "narrow": {
+        "target": [
+          20,
+          0
+        ],
+        "elevation_m": 511.2903225806451,
+        "eye": [
+          -1850,
+          1410,
+          2160
+        ]
+      }
+    },
+    {
+      "name": "Chalet",
+      "target": [
+        -180,
+        100
+      ],
+      "elevation_m": 466.1290322580645,
+      "eye": [
+        -920,
+        615,
+        250
+      ],
+      "icon": "camera",
+      "width_m": 1418
+    },
+    {
+      "name": "Sous-bois",
+      "target": [
+        235,
+        -140
+      ],
+      "elevation_m": 546.7741935483871,
+      "eye": [
+        85,
+        935,
+        1240
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 1944
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        0,
+        0
+      ],
+      "elevation_m": 527.4193548387096,
+      "eye": [
+        0,
+        2840,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 3550
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        46.342891,
+        -74.207619
+      ],
+      "elevation_m": 641
+    },
+    "base": {
+      "coordinates": [
+        46.337572,
+        -74.219485
+      ],
+      "elevation_m": 390
+    },
+    "nws": null
+  }
+}

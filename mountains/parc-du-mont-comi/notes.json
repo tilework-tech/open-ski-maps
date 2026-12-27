@@ -1,0 +1,32 @@
+[
+  {
+    "id": "parc-du-mont-comi-1",
+    "targetType": "lodge",
+    "targetId": "1123599680",
+    "title": "Three faces",
+    "body": "The resort lists 30 runs across three faces. Check signs at the junction for the Poma sector. The six resort glades lack verified geometry in this extract.",
+    "category": "tip",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T11:35:00Z"
+  },
+  {
+    "id": "parc-du-mont-comi-2",
+    "targetType": "lodge",
+    "targetId": "1123599680",
+    "title": "Uphill access",
+    "body": "Backcountry shows three unnamed off-piste lines from OpenStreetMap. Their access and condition are unverified. Use the resort’s current alpine touring map for designated ascents.",
+    "category": "access",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T11:35:00Z"
+  },
+  {
+    "id": "parc-du-mont-comi-3",
+    "targetType": "lodge",
+    "targetId": "1123599680",
+    "title": "Reading the terrain",
+    "body": "Streams may be missing. Forest tracks can cross private land. Slope and cliff estimates have no field verification. Check posted closures before setting out.",
+    "category": "hazard",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T11:35:00Z"
+  }
+]

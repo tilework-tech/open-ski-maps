@@ -1,0 +1,187 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "oak-mountain",
+  "name": "Oak Mountain Ski Center",
+  "slug": "oak-mountain",
+  "region": "Ice Coast",
+  "state": "New York",
+  "country": "US",
+  "website": "https://oakmountainski.com/",
+  "center": [
+    43.51719,
+    -74.36216
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -74.36819,
+    43.51394,
+    -74.35581,
+    43.52611
+  ],
+  "elevation": {
+    "summit_m": 739,
+    "base_m": 557
+  },
+  "lifts": {
+    "232204354": {
+      "name": "Einstein's Express",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "232205983": null,
+    "232243381": {
+      "name": "Bunny T-Bar",
+      "archetype": "surface",
+      "surface": "t-bar",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "232243386": {
+      "name": "Village T-Bar",
+      "archetype": "surface",
+      "surface": "t-bar",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "lodges": {
+    "232204353": {
+      "name": "Oak Mountain Lodge",
+      "description": "At the base of the quad in Speculator.",
+      "dining": "Acorn Pub & Eatery and winter café.",
+      "services": "Oak Mountain Drive, Speculator, NY",
+      "url": "https://oakmountainski.com/"
+    }
+  },
+  "places": {
+    "Quad summit": {
+      "kind": "station",
+      "coordinates": [
+        43.522653,
+        -74.360936
+      ]
+    }
+  },
+  "roads": [
+    "Oak Mountain Drive",
+    "Adirondack Trail",
+    "State Highway 8",
+    "Novosel Way"
+  ],
+  "areas": [
+    {
+      "name": "Oak Mountain Lodge",
+      "coordinates": [
+        43.513482,
+        -74.361035
+      ]
+    },
+    {
+      "name": "Summit",
+      "coordinates": [
+        43.522653,
+        -74.360936
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Oak Mountain",
+      "target": [
+        35,
+        -45
+      ],
+      "elevation_m": 594.516129032258,
+      "eye": [
+        -359,
+        805,
+        1670
+      ],
+      "width_m": 2360,
+      "narrow": {
+        "target": [
+          25,
+          -85
+        ],
+        "elevation_m": 624.1935483870968,
+        "eye": [
+          -240,
+          985,
+          2300
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Village T-Bar",
+      "target": [
+        -80,
+        35
+      ],
+      "elevation_m": 599.6774193548387,
+      "eye": [
+        -200,
+        307,
+        610
+      ],
+      "width_m": 889,
+      "icon": "camera"
+    },
+    {
+      "name": "Nova",
+      "target": [
+        255,
+        -358
+      ],
+      "elevation_m": 643.5483870967741,
+      "eye": [
+        490,
+        400,
+        850
+      ],
+      "width_m": 1324,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        0,
+        -120
+      ],
+      "elevation_m": 622.9032258064516,
+      "eye": [
+        0,
+        2130,
+        1
+      ],
+      "width_m": 2663,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        43.522653,
+        -74.360936
+      ],
+      "elevation_m": 739
+    },
+    "base": {
+      "coordinates": [
+        43.513482,
+        -74.361035
+      ],
+      "elevation_m": 555
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/ALY/46,100/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KGFL/observations?limit=240",
+      "label": "NWS Albany and KGFL"
+    }
+  }
+}

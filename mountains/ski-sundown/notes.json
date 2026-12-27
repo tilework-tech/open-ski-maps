@@ -1,0 +1,22 @@
+[
+  {
+    "id": "ski-sundown-1",
+    "targetType": "lodge",
+    "targetId": "255841879",
+    "title": "Night coverage",
+    "body": "Sundown offers night skiing. No downhill ways in this extract carry a positive lighting tag. Check posted night openings. The Tunxis Trail through Nepaug is shown for hiking only.",
+    "category": "access",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T10:32:00Z"
+  },
+  {
+    "id": "ski-sundown-2",
+    "targetType": "lift",
+    "targetId": "32504839",
+    "title": "Exhibition Quad",
+    "body": "The New Hartford visitor directory confirms the quad installed for 2024–25. The mapped lift still lists three seats.",
+    "category": "access",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T10:32:00Z"
+  }
+]

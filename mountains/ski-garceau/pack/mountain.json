@@ -1,0 +1,249 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "ski-garceau",
+  "slug": "ski-garceau",
+  "name": "Ski Garceau",
+  "region": "Ice Coast",
+  "state": "Québec",
+  "country": "CA",
+  "website": "https://skigarceau.com/",
+  "center": [
+    46.33948,
+    -74.21363
+  ],
+  "bounds": [
+    -74.29170010695604,
+    46.285479459994605,
+    -74.13555989304395,
+    46.3934805400054
+  ],
+  "timezone": "America/Toronto",
+  "projection": {
+    "origin": [
+      46.33948,
+      -74.21363
+    ],
+    "metersPerDegree": [
+      111110,
+      76854
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 647,
+    "base_m": 388
+  },
+  "stats": {
+    "lifts": 3,
+    "trails": 38,
+    "vertical_m": 259,
+    "trailLength_km": 14.5,
+    "easy": 15,
+    "intermediate": 5,
+    "advanced": 7,
+    "expert": 7,
+    "glades": 8,
+    "lit": 0,
+    "longestRun_m": 1871
+  },
+  "nightSkiing": {
+    "available": null,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Chalet",
+      "point": [
+        -450,
+        212
+      ]
+    },
+    {
+      "name": "Upper station",
+      "point": [
+        462,
+        -379
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        5,
+        15
+      ],
+      "elevation_m": 511.93548387096774,
+      "eye": [
+        -1070,
+        960,
+        1960
+      ],
+      "icon": "peak",
+      "width_m": 3038,
+      "narrow": {
+        "target": [
+          20,
+          0
+        ],
+        "elevation_m": 511.2903225806451,
+        "eye": [
+          -1850,
+          1410,
+          2160
+        ]
+      }
+    },
+    {
+      "name": "Chalet",
+      "target": [
+        -180,
+        100
+      ],
+      "elevation_m": 466.1290322580645,
+      "eye": [
+        -920,
+        615,
+        250
+      ],
+      "icon": "camera",
+      "width_m": 1418
+    },
+    {
+      "name": "Sous-bois",
+      "target": [
+        235,
+        -140
+      ],
+      "elevation_m": 546.7741935483871,
+      "eye": [
+        85,
+        935,
+        1240
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 1944
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        0,
+        0
+      ],
+      "elevation_m": 527.4193548387096,
+      "eye": [
+        0,
+        2840,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 3550
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        46.342891,
+        -74.207619
+      ],
+      "elevation_m": 641
+    },
+    "base": {
+      "coordinates": [
+        46.337572,
+        -74.219485
+      ],
+      "elevation_m": 390
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Forest gaps filled from ESA WorldCover 2021 v200",
+      "url": "https://esa-worldcover.org/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Lidar from NRCan HRDEM. Contains information licensed under the Open Government Licence – Canada",
+      "url": "https://open.canada.ca/data/dataset/957782bf-847c-4644-a757-e383c0057995",
+      "license": "OGL-Canada-2.0"
+    },
+    {
+      "text": "Lidar © Gouvernement du Québec, Ministère des Ressources naturelles et des Forêts",
+      "url": "https://www.donneesquebec.ca/recherche/dataset/produits-derives-de-base-du-lidar",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS",
+      "url": "https://registry.opendata.aws/terrain-tiles/"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T11:00:00.000Z",
+    "by": "convert/convert.mjs",
+    "osm": "2026-12-27T11:00:00Z",
+    "elevation": [
+      "https://canelevation-dem.s3.ca-central-1.amazonaws.com/hrdem-lidar/QC-DIF_Grand_Montreal_2018-1m-dtm.tif",
+      "https://diffusion.mffp.gouv.qc.ca/Diffusion/DonneeGratuite/Foret/IMAGERIE/Produits_derives_LiDAR/31J/31J08SO/MNT_31J08SO.tif",
+      "https://diffusion.mffp.gouv.qc.ca/Diffusion/DonneeGratuite/Foret/IMAGERIE/Produits_derives_LiDAR/31J/31J08SE/MNT_31J08SE.tif"
+    ],
+    "warnings": [
+      "Status and waits are illustrative. Terrain flags and winter route access are unverified."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

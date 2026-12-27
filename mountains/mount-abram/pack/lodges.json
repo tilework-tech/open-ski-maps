@@ -1,0 +1,20 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"lodges": [
+{"id":"lodge-way-255088002","name":"Main Lodge","point":[351,-391],"description":"Main face near the Way Back Machine double.","dining":"Ask here about current services and uphill access.","services":"Greenwood, ME","url":"https://www.mtabram.com/"},
+{"id":"lodge-way-255088003","name":"West Side Lodge","point":[-312,-697],"description":"Westside base near Skyline Double and Sawicki.","dining":"Check current hours at the base.","services":"Howe Hill Road, Greenwood, ME","url":"https://www.mtabram.com/"}
+],
+"places": [
+{"id":"peak-358210898","name":"Mount Abram","kind":"peak","point":[-113,753]},
+{"id":"station-242120695","name":"Skyline landing","kind":"station","point":[-468,189]}
+],
+"buildings": [
+{"name":"Main Lodge","path":[[335,-403],[327,-388],[359,-372],[360,-374],[358,-375],[364,-386],[360,-389],[364,-396],[355,-401],[354,-399],[341,-406],[339,-401],[335,-403]]},
+{"name":"West Side Lodge","path":[[-319,-706],[-302,-703],[-305,-688],[-322,-693],[-319,-706]]},
+{"path":[[311,-396],[306,-399],[313,-409],[305,-414],[300,-406],[297,-401],[295,-398],[307,-390],[311,-396]]},
+{"name":"Maine T","path":[[404,-358],[412,-355],[409,-350],[408,-351],[408,-350],[403,-352],[404,-354],[402,-355],[404,-358]]},
+{"name":"Maine T","path":[[21,534],[24,536],[23,540],[19,538],[21,534]]},
+{"name":"Mini T-Bar","path":[[461,-346],[461,-339],[452,-339],[452,-342],[451,-342],[451,-345],[461,-346]]}
+]
+}

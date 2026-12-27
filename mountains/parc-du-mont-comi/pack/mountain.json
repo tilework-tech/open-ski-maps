@@ -1,0 +1,242 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "parc-du-mont-comi",
+  "slug": "parc-du-mont-comi",
+  "name": "Parc du Mont-Comi",
+  "region": "Ice Coast",
+  "state": "Québec",
+  "country": "CA",
+  "website": "https://mont-comi.ca/",
+  "center": [
+    48.46809,
+    -68.19516
+  ],
+  "bounds": [
+    -68.27629809704116,
+    48.41413268023992,
+    -68.11402190295884,
+    48.52204731976007
+  ],
+  "timezone": "America/Toronto",
+  "projection": {
+    "origin": [
+      48.46809,
+      -68.19516
+    ],
+    "metersPerDegree": [
+      111199,
+      73948
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 572,
+    "base_m": 282
+  },
+  "stats": {
+    "lifts": 4,
+    "trails": 20,
+    "vertical_m": 290,
+    "trailLength_km": 12.1,
+    "easy": 11,
+    "intermediate": 5,
+    "advanced": 1,
+    "expert": 3,
+    "glades": 0,
+    "lit": 0,
+    "longestRun_m": 1529
+  },
+  "nightSkiing": {
+    "available": null,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Chalet",
+      "point": [
+        -51,
+        -56
+      ]
+    },
+    {
+      "name": "Sommet",
+      "point": [
+        -1137,
+        226
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        -323,
+        -31
+      ],
+      "elevation_m": 307.4193548387097,
+      "eye": [
+        2658,
+        1595,
+        -627
+      ],
+      "icon": "peak",
+      "width_m": 3953,
+      "narrow": {
+        "target": [
+          -291,
+          -52
+        ],
+        "elevation_m": 291.93548387096774,
+        "eye": [
+          2634,
+          2426,
+          -401
+        ]
+      }
+    },
+    {
+      "name": "Chalet",
+      "target": [
+        -65,
+        -39
+      ],
+      "elevation_m": 301.61290322580646,
+      "eye": [
+        700,
+        520,
+        -165
+      ],
+      "icon": "camera",
+      "width_m": 1109
+    },
+    {
+      "name": "Pitch",
+      "target": [
+        -430,
+        -50
+      ],
+      "elevation_m": 417.741935483871,
+      "eye": [
+        1275,
+        1400,
+        -301
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2397
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        -430,
+        -50
+      ],
+      "elevation_m": 417.741935483871,
+      "eye": [
+        0,
+        4900,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 6125
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        48.466058,
+        -68.210536
+      ],
+      "elevation_m": 571
+    },
+    "base": {
+      "coordinates": [
+        48.468594,
+        -68.19585
+      ],
+      "elevation_m": 350
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Forest gaps filled from ESA WorldCover 2021 v200",
+      "url": "https://esa-worldcover.org/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Lidar from NRCan HRDEM. Contains information licensed under the Open Government Licence – Canada",
+      "url": "https://open.canada.ca/data/dataset/957782bf-847c-4644-a757-e383c0057995",
+      "license": "OGL-Canada-2.0"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS",
+      "url": "https://registry.opendata.aws/terrain-tiles/"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T11:30:00.000Z",
+    "by": "convert/convert.mjs",
+    "osm": "2026-12-27T11:30:00Z",
+    "elevation": [
+      "https://canelevation-dem.s3.ca-central-1.amazonaws.com/hrdem-lidar/QC-600020_07_BasStLaurent-Appalaches_MTM6_2020-1m-dtm.tif"
+    ],
+    "warnings": [
+      "Status and waits are illustrative. Terrain flags and winter route access are unverified."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

@@ -1,0 +1,24 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"lodges": [
+{"id":"lodge-way-1343885819","name":"Main Lodge","point":[525,-300],"description":"Between Jacopie and Badger.","dining":"Rentals and lockers. The Puffin Bird is toward the Mini Lodge.","services":"6935 Route 91, Truxton, NY","url":"https://www.skicny.com/labrador/"},
+{"id":"lodge-way-1357527802","name":"Mini Lodge","point":[526,-511],"description":"Near the beginner rope tow.","dining":"Check posted hours.","services":"Truxton, NY","url":"https://www.skicny.com/labrador/"}
+],
+"places": [
+{"id":"station-245329756","name":"Jacopie landing","kind":"station","point":[-196,325]}
+],
+"buildings": [
+{"name":"Main Lodge","path":[[515,-316],[515,-309],[518,-309],[519,-274],[542,-275],[541,-316],[515,-316]]},
+{"path":[[593,-207],[604,-207],[604,-191],[593,-191],[593,-207]]},
+{"path":[[615,-187],[627,-188],[628,-170],[616,-169],[615,-187]]},
+{"path":[[606,-166],[606,-160],[614,-160],[614,-167],[606,-166]]},
+{"path":[[589,-157],[603,-157],[603,-144],[595,-144],[595,-150],[590,-150],[589,-157]]},
+{"path":[[541,-340],[541,-324],[517,-324],[517,-339],[541,-340]]},
+{"path":[[559,91],[560,98],[561,98],[562,107],[573,105],[572,97],[571,97],[570,90],[559,91]]},
+{"path":[[602,315],[603,323],[616,321],[614,312],[602,315]]},
+{"path":[[512,-482],[523,-484],[524,-477],[513,-475],[512,-482]]},
+{"path":[[511,-525],[511,-537],[534,-538],[534,-525],[511,-525]]},
+{"name":"Mini Lodge","path":[[534,-522],[535,-501],[518,-500],[518,-521],[534,-522]]}
+]
+}

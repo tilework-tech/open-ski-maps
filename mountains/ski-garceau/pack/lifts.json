@@ -1,0 +1,9 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"361114748","name":"Quad nord","path":[[-439,239],[-407,217],[-349,177],[-291,138],[-225,92],[-156,45],[-87,-3],[-20,-48],[52,-98],[156,-169],[209,-205],[291,-262],[371,-317],[418,-348],[462,-379]],"archetype":"quad","seats":4,"detachable":false,"rise_m":253,"minutes":8.2,"estimated":true,"terminal":"plain"},
+{"id":"361114749","name":"Quad sud","path":[[-343,312],[-300,278],[-264,249],[-234,225],[-191,190],[-130,141],[-69,92],[-7,41],[58,-11],[108,-51],[179,-108],[208,-132],[256,-171],[333,-233],[406,-292],[458,-334],[473,-346]],"archetype":"quad","seats":4,"detachable":false,"rise_m":252,"minutes":7.8,"estimated":true,"terminal":"plain"},
+{"id":"398092533","name":"Tapis magique","path":[[-401,257],[-368,219]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":7,"minutes":1.2,"estimated":true,"terminal":"plain"}
+]
+}

@@ -1,0 +1,8 @@
+{
+"license": "ODbL-1.0",
+"source": "https://download.geofabrik.de/north-america/us/new-york/new-york-261226.osm.pbf",
+"features": [
+{"id":"256602795","name":"Sunshine Triple Chair","path":[[242,-309],[203,-346],[170,-377],[127,-419],[77,-467],[14,-528],[-34,-573],[-112,-649],[-157,-692],[-203,-736],[-233,-765],[-275,-805],[-296,-826],[-307,-836]],"archetype":"triple","seats":3,"detachable":false,"rise_m":256,"minutes":5.8,"estimated":true,"terminal":"plain"},
+{"id":"256602796","name":"Northface Double Chair","path":[[243,-256],[211,-235],[174,-211],[125,-179],[72,-145],[7,-103],[-44,-70],[-134,-11],[-171,13],[-196,29],[-247,61],[-325,113],[-363,137],[-393,156],[-438,186],[-453,195],[-462,201]],"archetype":"double","seats":2,"detachable":false,"rise_m":296,"minutes":6.5,"estimated":true,"terminal":"plain"}
+]
+}

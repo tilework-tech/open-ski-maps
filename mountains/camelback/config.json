@@ -1,0 +1,329 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "camelback",
+  "name": "Camelback Mountain Resort",
+  "slug": "camelback",
+  "region": "Ice Coast",
+  "state": "Pennsylvania",
+  "country": "US",
+  "website": "https://www.skicamelback.com/",
+  "center": [
+    41.0486,
+    -75.35092
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -75.36335,
+    41.04318,
+    -75.34289,
+    41.05248
+  ],
+  "elevation": {
+    "summit_m": 622,
+    "base_m": 377
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "lifts": {
+    "52067303": {
+      "name": "Stevenson Express",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": true,
+      "terminal": "plain"
+    },
+    "256638605": null,
+    "256638606": null,
+    "256639308": {
+      "name": "Raceway",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "256639310": {
+      "name": "The Glen",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "256639317": null,
+    "256639320": null,
+    "256640263": {
+      "name": "Black Bear 6",
+      "archetype": "bubble-6",
+      "seats": 6,
+      "detachable": true,
+      "terminal": "plain",
+      "color": "#617380"
+    },
+    "256640265": {
+      "name": "Bailey",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "256640267": {
+      "name": "Meadows",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "256642832": {
+      "name": "Coolmoor Carpet",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "1211959657": {
+      "name": "Sunbowl",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "1211959658": {
+      "name": "Kids Learning Center I",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "1211959659": {
+      "name": "Kids Learning Center Carpet II",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "1211959660": {
+      "name": "Ski & Ride Academy Carpet",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "routes": {
+    "417727725": {
+      "name": "Indian Trail",
+      "kind": "hike"
+    },
+    "417727726": {
+      "name": "Indian Trail",
+      "kind": "hike"
+    },
+    "417727729": {
+      "name": "North Trail Lower Loop",
+      "kind": "hike"
+    },
+    "417727732": {
+      "name": "North Trail",
+      "kind": "hike"
+    },
+    "417727750": {
+      "name": "South Trail",
+      "kind": "hike"
+    },
+    "635708233": {
+      "name": "Scout Trail",
+      "kind": "hike"
+    },
+    "635708234": {
+      "name": "South Trail",
+      "kind": "hike"
+    },
+    "635708241": {
+      "name": "Vista Trail",
+      "kind": "hike"
+    },
+    "776109302": {
+      "name": "Pocono Bike and Hike Trail",
+      "kind": "hike"
+    },
+    "1479077114": {
+      "name": "hiking trail",
+      "kind": "hike"
+    },
+    "1521039052": {
+      "name": "Pocono Bike and Hike Trail",
+      "kind": "hike"
+    },
+    "1521039054": {
+      "name": "Pocono Bike and Hike Trail",
+      "kind": "hike"
+    }
+  },
+  "backcountry": {
+    "417727725": {
+      "accessLabel": "Hiking · Big Pocono winter closure"
+    },
+    "417727729": {
+      "accessLabel": "Hiking · Big Pocono winter closure"
+    },
+    "417727732": {
+      "accessLabel": "Hiking · Big Pocono winter closure"
+    },
+    "417727750": {
+      "accessLabel": "Hiking · Big Pocono winter closure"
+    },
+    "635708233": {
+      "accessLabel": "Hiking · Big Pocono winter closure"
+    },
+    "635708241": {
+      "accessLabel": "Hiking · Big Pocono winter closure"
+    },
+    "1479077114": {
+      "accessLabel": "Hiking · Big Pocono winter closure"
+    }
+  },
+  "lodges": {
+    "257602886": {
+      "name": "Main Lodge",
+      "description": "Near the Black Bear 6 base station.",
+      "dining": "Check posted hours and services.",
+      "services": "Tannersville, PA",
+      "url": "https://www.skicamelback.com/"
+    },
+    "418008368": {
+      "name": "Camelback Resort",
+      "description": "Resort building on the east side of the ski area.",
+      "dining": "Check posted hours and services.",
+      "services": "Tannersville, PA",
+      "url": "https://www.skicamelback.com/"
+    }
+  },
+  "roads": [
+    "Z. H. Confair Memorial Highway",
+    "Route 611",
+    "Camelback Road",
+    "Camelback Drive",
+    "Resort Drive",
+    "Sullivan Trail"
+  ],
+  "areas": [
+    {
+      "name": "Main Lodge",
+      "coordinates": [
+        41.05149,
+        -75.355785
+      ]
+    },
+    {
+      "name": "Resort",
+      "coordinates": [
+        41.052211,
+        -75.346222
+      ]
+    },
+    {
+      "name": "Summit",
+      "coordinates": [
+        41.042315,
+        -75.352133
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Camelback",
+      "target": [
+        -60,
+        70
+      ],
+      "elevation_m": 430.64516129032256,
+      "eye": [
+        260,
+        1521,
+        -2054
+      ],
+      "width_m": 3211,
+      "narrow": {
+        "target": [
+          -221,
+          68
+        ],
+        "elevation_m": 579.6774193548387,
+        "eye": [
+          179,
+          2447,
+          -3314
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Black Bear 6",
+      "target": [
+        -478,
+        105
+      ],
+      "elevation_m": 488.7096774193549,
+      "eye": [
+        -760,
+        645,
+        -600
+      ],
+      "width_m": 1454,
+      "icon": "camera"
+    },
+    {
+      "name": "Stevenson",
+      "target": [
+        140,
+        85
+      ],
+      "elevation_m": 514.516129032258,
+      "eye": [
+        735,
+        625,
+        -670
+      ],
+      "width_m": 1468,
+      "icon": "camera"
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        -145,
+        70
+      ],
+      "elevation_m": 508.06451612903226,
+      "eye": [
+        0,
+        2220,
+        -1
+      ],
+      "width_m": 2775,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        41.042315,
+        -75.352133
+      ],
+      "elevation_m": 649
+    },
+    "base": {
+      "coordinates": [
+        41.05149,
+        -75.355785
+      ],
+      "elevation_m": 420
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/PHI/36,127/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KMPO/observations?limit=240",
+      "label": "NWS Mount Holly and KMPO"
+    }
+  }
+}

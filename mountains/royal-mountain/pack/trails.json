@@ -1,0 +1,28 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"278509470","name":"Royal","difficulty":"advanced","path":[[-186,190],[-120,187],[-46,186],[24,193],[177,195]],"lit":false,"glade":false,"length_m":384,"drop_m":123,"maxSlope_deg":26},
+{"id":"278509471","name":"Gladed Wench","difficulty":"advanced","path":[[-130,201],[-63,240],[-40,247],[17,257],[48,253],[88,241],[110,230],[125,206]],"lit":false,"glade":true,"length_m":301,"drop_m":91,"maxSlope_deg":31},
+{"id":"278509472","name":"Wilbury Way","difficulty":"advanced","path":[[-204,169],[149,141],[153,133],[156,124]],"lit":false,"glade":false,"length_m":391,"drop_m":117,"maxSlope_deg":26},
+{"id":"278851599","name":"Challenge","difficulty":"advanced","path":[[-210,123],[-199,131],[-190,133],[-181,131],[-114,98],[-90,94],[-47,98],[-15,104],[32,109],[113,112],[144,110],[208,96]],"lit":false,"glade":false,"length_m":451,"drop_m":123,"maxSlope_deg":30},
+{"id":"278851600","name":"Gladed Jester","difficulty":"advanced","path":[[22,71],[63,74],[89,82],[105,85],[123,83],[146,75],[161,57]],"lit":false,"glade":true,"length_m":158,"drop_m":48,"maxSlope_deg":26},
+{"id":"278851601","name":"Queen","difficulty":"intermediate","path":[[-223,106],[-184,55],[-134,7],[-79,-42],[-58,-58],[-47,-67],[-25,-80],[2,-90],[48,-98],[111,-104],[157,-101],[206,-94],[235,-90],[310,-81]],"lit":false,"glade":false,"length_m":629,"drop_m":136,"maxSlope_deg":21},
+{"id":"278851602","name":"Prince","difficulty":"intermediate","path":[[-264,92],[-247,52],[-220,-6],[-196,-60],[-183,-76],[-150,-103],[-109,-124],[-60,-143],[-23,-149],[28,-152],[116,-155],[124,-154],[156,-151],[198,-141],[250,-125],[279,-111],[312,-91]],"lit":false,"glade":false,"length_m":727,"drop_m":130,"maxSlope_deg":20},
+{"id":"278851603","name":"Knight","difficulty":"easy","path":[[-276,85],[-288,71],[-312,47],[-321,32],[-321,12],[-314,-9],[-296,-32],[-249,-82],[-212,-117],[-176,-145],[-151,-155],[-143,-164],[-137,-177],[-131,-191],[-109,-221],[-87,-237],[-68,-241],[-47,-240],[-25,-230],[19,-207],[66,-188],[124,-154]],"lit":false,"glade":false,"length_m":681,"drop_m":110,"maxSlope_deg":20},
+{"id":"278851604","name":"Lodge Run","difficulty":"easy","path":[[-143,-164],[-58,-149],[-29,-144],[-19,-141],[19,-120],[36,-110],[58,-93],[74,-80],[91,-61],[108,-38],[119,-20],[122,-15],[133,0],[136,6],[155,27],[175,56],[194,80],[208,96],[220,110],[230,127],[232,144],[225,169],[202,189],[177,195]],"lit":false,"glade":false,"length_m":602,"drop_m":64,"maxSlope_deg":16},
+{"id":"278851605","name":"Doc's Drop","difficulty":"advanced","path":[[-134,7],[-64,-11],[-44,-13],[-30,-18],[-23,-23],[4,-42]],"lit":false,"glade":false,"length_m":155,"drop_m":40,"maxSlope_deg":28},
+{"id":"278851606","name":"Board-A-Round","difficulty":"intermediate","path":[[-58,-58],[-20,-52],[4,-42],[29,-32],[62,-23],[119,-20]],"lit":false,"glade":false,"length_m":189,"drop_m":45,"maxSlope_deg":23},
+{"id":"278851607","name":"Terrain Park","difficulty":"advanced","path":[[119,-20],[166,-42],[200,-60],[235,-90]],"lit":false,"glade":false,"length_m":138,"drop_m":22,"maxSlope_deg":15},
+{"id":"278851608","name":"Captain Jack's","difficulty":"easy","path":[[-137,-177],[-142,-203],[-144,-218],[-141,-232],[-135,-244],[-116,-257],[-91,-267],[-61,-273],[-33,-275],[1,-270],[48,-259],[91,-246],[140,-224],[169,-206],[185,-189],[194,-179],[208,-172],[220,-161],[250,-125]],"lit":false,"glade":false,"length_m":514,"drop_m":66,"maxSlope_deg":14},
+{"id":"278851609","name":"Slope","difficulty":"novice","path":[[213,290],[405,325]],"lit":false,"glade":false,"length_m":197,"drop_m":27,"maxSlope_deg":15},
+{"id":"1496361433","name":"Upper Red Carpet","difficulty":"expert","path":[[-90,94],[-67,81],[-8,58],[133,0]],"lit":false,"glade":false,"length_m":256,"drop_m":80,"maxSlope_deg":32},
+{"id":"1496361434","name":"Lower Red Carpet","difficulty":"easy","path":[[133,0],[310,-68]],"lit":false,"glade":false,"length_m":191,"drop_m":25,"maxSlope_deg":13},
+{"id":"1496361435","name":"Princess Glades","difficulty":"expert","path":[[-285,61],[-277,43],[-272,11],[-259,-15],[-231,-49],[-219,-62]],"lit":false,"glade":true,"length_m":146,"drop_m":28,"maxSlope_deg":21},
+{"id":"1496361436","name":"Maiden Glades","difficulty":"expert","path":[[-219,-73],[-210,-90],[-195,-99],[-177,-114],[-161,-135]],"lit":false,"glade":true,"length_m":89,"drop_m":19,"maxSlope_deg":18},
+{"id":"1496361437","name":"Damsel Glades","difficulty":"expert","path":[[-129,-174],[-110,-179],[-80,-188],[-45,-191],[-25,-186],[7,-177],[42,-176],[65,-161]],"lit":false,"glade":true,"length_m":206,"drop_m":38,"maxSlope_deg":18},
+{"id":"1496361438","name":"Glosgow Glades","difficulty":"expert","path":[[-207,-132],[-212,-158],[-208,-177],[-205,-183],[-193,-212],[-163,-251],[-126,-272],[-91,-288],[-70,-293],[-55,-292],[-48,-281]],"lit":false,"glade":true,"length_m":268,"drop_m":40,"maxSlope_deg":20},
+{"id":"1496361439","name":"Gladed Jacksland","difficulty":"expert","path":[[-38,-271],[-21,-257],[16,-238],[70,-223],[102,-211],[143,-188],[177,-166],[184,-150]],"lit":false,"glade":true,"length_m":261,"drop_m":34,"maxSlope_deg":15},
+{"id":"1496361440","name":"Merchant Glades","difficulty":"expert","path":[[80,-84],[95,-85],[108,-82],[136,-78],[155,-81],[168,-81],[188,-75],[198,-70]],"lit":false,"glade":true,"length_m":123,"drop_m":22,"maxSlope_deg":16}
+]
+}

@@ -1,0 +1,32 @@
+[
+  {
+    "id": "le-valinouet-1",
+    "targetType": "lodge",
+    "targetId": "489243246",
+    "title": "Natural snow",
+    "body": "The Monts-Valin slopes rely entirely on natural snow. The resort lists 36 runs and six lifts. Five lift lines are mapped here.",
+    "category": "tip",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T11:35:00Z"
+  },
+  {
+    "id": "le-valinouet-2",
+    "targetType": "lodge",
+    "targetId": "489243246",
+    "title": "Uphill access",
+    "body": "La Trail à Théo climbs the main face and La Trail à Victor climbs the northwest side. Get an uphill ticket and follow posted routes. Their paths are missing here.",
+    "category": "access",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T11:35:00Z"
+  },
+  {
+    "id": "le-valinouet-3",
+    "targetType": "lodge",
+    "targetId": "489243246",
+    "title": "Reading the terrain",
+    "body": "Streams may be missing. Forest tracks can cross private land. Slope and cliff estimates have no field verification. Check posted closures before setting out.",
+    "category": "hazard",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T11:35:00Z"
+  }
+]

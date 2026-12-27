@@ -1,0 +1,27 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"232204352","name":"Upper Devils","difficulty":"advanced","path":[[93,-590],[74,-510],[67,-471],[55,-438],[26,-383],[-7,-355],[-62,-325]],"lit":false,"glade":false,"length_m":333,"drop_m":62,"maxSlope_deg":26},
+{"id":"232204355","name":"Ryan's Run","difficulty":"intermediate","path":[[93,-590],[94,-536],[93,-437],[94,-288],[94,-266],[94,-240],[94,-218],[93,-52],[98,175],[99,260]],"lit":false,"glade":false,"length_m":870,"drop_m":178,"maxSlope_deg":26},
+{"id":"232204356","name":"Lower Speculator","difficulty":"easy","path":[[-112,-155],[-93,-151],[-82,-155],[-62,-165],[-39,-174],[11,-173]],"lit":false,"glade":false,"length_m":130,"drop_m":19,"maxSlope_deg":19},
+{"id":"232204357","name":"Upper Speculator","difficulty":"easy","path":[[-63,-326],[-96,-283],[-111,-241],[-117,-211],[-116,-188],[-112,-155]],"lit":false,"glade":false,"length_m":187,"drop_m":18,"maxSlope_deg":9},
+{"id":"232204358","name":"Sacandaga","difficulty":"easy","path":[[93,-590],[46,-514],[-33,-424],[-61,-373],[-63,-326],[-48,-306],[-22,-257],[14,-205],[29,-183],[35,-176],[58,-135],[56,-69],[74,-1],[65,129],[84,261]],"lit":false,"glade":false,"length_m":959,"drop_m":179,"maxSlope_deg":18},
+{"id":"232204907","name":"Oak Mountain Run","difficulty":"advanced","path":[[-193,-99],[-182,-73],[-173,-53],[-149,4],[-104,81],[-58,141]],"lit":false,"glade":false,"length_m":290,"drop_m":82,"maxSlope_deg":25},
+{"id":"232204908","name":"The Thing","difficulty":"advanced","path":[[-93,-151],[-32,-52],[-9,2],[3,56],[33,134],[77,262]],"lit":false,"glade":false,"length_m":460,"drop_m":97,"maxSlope_deg":18},
+{"id":"232204910","name":"Fifth Ave","difficulty":"intermediate","path":[[-156,-152],[-162,-128],[-179,-112],[-193,-99],[-205,-90],[-234,-73],[-244,-58],[-249,-33],[-247,7],[-233,33],[-187,102],[-155,130],[-84,161]],"lit":false,"glade":false,"length_m":442,"drop_m":84,"maxSlope_deg":23},
+{"id":"232204911","name":"Crosscut","difficulty":"easy","path":[[-156,-152],[-171,-157],[-185,-160],[-204,-159],[-247,-146],[-264,-144],[-344,-106],[-386,-39],[-443,72],[-447,103],[-444,130],[-431,161],[-410,194],[-386,217],[-283,256],[-217,281],[-190,287],[-175,285],[-162,286],[-151,288],[-137,292],[-123,294],[-111,289],[-97,285],[-86,283],[-58,286]],"lit":false,"glade":false,"length_m":920,"drop_m":86,"maxSlope_deg":25},
+{"id":"232204912","name":"Lower Devils","difficulty":"intermediate","path":[[14,-205],[11,-173],[7,-132],[4,-101],[7,-76],[27,-3],[33,134]],"lit":false,"glade":false,"length_m":348,"drop_m":63,"maxSlope_deg":19},
+{"id":"232204913","name":"Sugarbush","difficulty":"easy","path":[[-247,-146],[-282,-111],[-313,-64],[-321,-40],[-325,-9],[-330,18],[-337,36],[-346,55],[-351,71],[-350,87],[-344,99],[-320,158],[-292,180],[-259,191],[-204,198],[-146,195],[-83,172]],"lit":false,"glade":false,"length_m":596,"drop_m":71,"maxSlope_deg":25},
+{"id":"232204915","name":"Tamarack","difficulty":"easy","path":[[94,-240],[78,-222],[68,-204],[52,-191],[29,-183]],"lit":false,"glade":false,"length_m":90,"drop_m":12,"maxSlope_deg":13},
+{"id":"232205449","name":"Upper Midway","difficulty":"easy","path":[[-48,-306],[94,-288]],"lit":false,"glade":false,"length_m":144,"drop_m":12,"maxSlope_deg":14},
+{"id":"232205450","name":"Lower Midway","difficulty":"easy","path":[[94,-218],[121,-207],[153,-162],[173,-133],[189,-96]],"lit":false,"glade":false,"length_m":162,"drop_m":23,"maxSlope_deg":13},
+{"id":"232205451","name":"TAG","difficulty":"intermediate","path":[[256,-236],[288,-209],[313,-170],[326,-147],[347,-138],[379,-132],[395,-122],[404,-94]],"lit":false,"glade":false,"length_m":227,"drop_m":60,"maxSlope_deg":23},
+{"id":"232205452","name":"Alternate","difficulty":"intermediate","path":[[116,-603],[133,-624],[143,-633],[156,-634],[178,-623],[194,-610],[200,-604],[214,-605],[233,-615],[251,-614],[269,-604],[297,-604],[322,-616],[337,-636],[361,-670],[391,-691],[410,-707],[428,-706],[441,-692]],"lit":false,"glade":false,"length_m":412,"drop_m":84,"maxSlope_deg":23},
+{"id":"232205453","name":"Skidway","difficulty":"advanced","path":[[116,-603],[175,-581],[210,-568],[243,-549],[269,-527],[309,-517],[344,-524],[376,-520],[401,-499],[439,-499],[473,-502]],"lit":false,"glade":false,"length_m":401,"drop_m":103,"maxSlope_deg":29},
+{"id":"232205454","name":"Bunny Hill","difficulty":"easy","path":[[-64,261],[6,282],[65,294]],"lit":false,"glade":false,"length_m":135,"drop_m":23,"maxSlope_deg":13},
+{"id":"232205455","name":"Kunjamuck","difficulty":"intermediate","path":[[116,-603],[147,-548],[164,-473],[180,-405],[239,-296],[250,-266],[256,-236],[249,-216],[189,-96],[147,-31],[127,62],[140,246],[131,259]],"lit":false,"glade":false,"length_m":941,"drop_m":174,"maxSlope_deg":22},
+{"id":"232205456","name":"Nova","difficulty":"easy","path":[[116,-603],[119,-635],[132,-648],[154,-669],[176,-690],[197,-721],[206,-747],[220,-782],[232,-825],[246,-861],[264,-889],[287,-903],[326,-918],[348,-927],[372,-935],[393,-927],[424,-901],[454,-870],[456,-849],[450,-810],[440,-769],[437,-730],[441,-692],[454,-611],[467,-551],[471,-524],[473,-502],[472,-471],[466,-437],[460,-403],[462,-358],[469,-198],[452,-128],[424,-115],[404,-94],[334,-7],[259,126],[163,247]],"lit":false,"glade":false,"length_m":1795,"drop_m":178,"maxSlope_deg":21},
+{"id":"278870337","name":"Madison Ave","difficulty":"easy","path":[[-89,254],[-73,214],[-64,196],[-52,179]],"lit":false,"glade":false,"length_m":84,"drop_m":3,"maxSlope_deg":6}
+]
+}

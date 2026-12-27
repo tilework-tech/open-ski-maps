@@ -1,33 +1,59 @@
+import image from './frame.json'
 import outlines from './regions.json'
 import { cluster, type Point } from './explorer'
 import { MountainRegistry, regions, type Mountain } from './registry'
 import { feet } from './directory'
 import { icon } from './icons'
 
-// Pixel space of the baked z7 Web Mercator mosaic, starting at tile 34/43.
+// Pixel space of the relief image. tools/bake-atlas.mjs draws it from Web Mercator tiles at zoom 7.
 const project = ([lon, lat]: number[]) => ({
-  x: (((lon + 180) / 360) * 128 - 34) * 256,
-  y: ((1 - Math.asinh(Math.tan((lat * Math.PI) / 180)) / Math.PI) * 64 - 43) * 256,
+  x: (((lon + 180) / 360) * 128 - image.west) * 256,
+  y: ((1 - Math.asinh(Math.tan((lat * Math.PI) / 180)) / Math.PI) * 64 - image.north) * 256,
 })
 const points = MountainRegistry.map((m) => ({ ...project(m.center), m }))
-const places: [string, number, number][] = [
+type Place = [string, number, number]
+const states: Place[] = [
   ['Québec', -73.03, 46.5],
+  ['Ontario', -78.6, 45.35],
   ['Maine', -68.7, 45.66],
   ['New York', -75.65, 43.03],
+  ['Pennsylvania', -77.6, 40.95],
+  ['Virginia', -78.1, 37.3],
+  ['West Virginia', -81, 38.75],
+  ['North Carolina', -79.2, 35.55],
   ['Vermont', -72.64, 44.8],
   ['New Hampshire', -71.44, 43.55],
   ['Massachusetts', -71.55, 42.22],
+  ['New Jersey', -74.5, 39.95],
+  ['Connecticut', -72.7, 41.55],
+]
+const cities: Place[] = [
   ['Montréal', -73.57, 45.5],
   ['Québec City', -71.21, 46.81],
   ['Boston', -71.06, 42.36],
-  ['Portland', -70.25, 43.66],
-  ['Albany', -73.76, 42.65],
-  ['Burlington', -73.21, 44.48],
-  ['Bangor', -68.77, 44.8],
+  ['New York City', -74, 40.71],
+  ['Philadelphia', -75.16, 39.95],
+  ['Pittsburgh', -79.99, 40.44],
+  ['Washington', -77.04, 38.9],
   ['Ottawa', -75.69, 45.42],
   ['Toronto', -79.38, 43.65],
   ['Buffalo', -78.87, 42.89],
-  ['New York City', -74, 40.71],
+  ['Portland', -70.25, 43.66],
+  ['Albany', -73.76, 42.65],
+  ['Hartford', -72.67, 41.76],
+  ['Richmond', -77.44, 37.54],
+  ['Charlotte', -80.84, 35.23],
+  ['Charleston', -81.63, 38.35],
+  ['Roanoke', -79.94, 37.27],
+  ['Asheville', -82.55, 35.6],
+  ['Syracuse', -76.15, 43.05],
+  ['Scranton', -75.66, 41.41],
+  ['Harrisburg', -76.88, 40.27],
+  ['Burlington', -73.21, 44.48],
+  ['Bangor', -68.77, 44.8],
+  ['Saguenay', -71.07, 48.43],
+  ['Rimouski', -68.52, 48.45],
+  ['Sherbrooke', -71.89, 45.4],
   ['Concord', -71.54, 43.21],
   ['Rutland', -72.97, 43.61],
   ['Hanover', -72.29, 43.7],
@@ -42,16 +68,18 @@ export function atlas(root: HTMLElement, choose: (m: Mountain) => void, regionCh
     tip = root.querySelector<HTMLElement>('[role=tooltip]')!
   const scale = root.querySelector<HTMLElement>('.scale')!
   const svg = land.querySelector('svg')!
+  svg.setAttribute('viewBox', `0 0 ${image.width} ${image.height}`)
+  Object.assign(land.style, { width: image.width + 'px', height: image.height + 'px' })
   for (const [state, d] of Object.entries(outlines)) {
     const path = document.createElementNS(svg.namespaceURI!, 'path')
     path.setAttribute('d', d)
     if (regions[state]) path.setAttribute('data-region', state)
     svg.append(path)
   }
-  const labels = places.map(([name, lon, lat], i) => {
+  const labels = [...states, ...cities].map(([name, lon, lat], i) => {
     const node = document.createElement('span')
     node.textContent = name
-    if (i < 6) node.className = 'state'
+    if (i < states.length) node.className = 'state'
     root.querySelector('#names')!.append(node)
     return { node, ...project([lon, lat]) }
   })
@@ -69,18 +97,27 @@ export function atlas(root: HTMLElement, choose: (m: Mountain) => void, regionCh
       r = Math.max(...xs),
       t = Math.min(...ys),
       b = Math.max(...ys)
-    return {
-      x: (l + r) / 2,
-      y: (t + b) / 2,
-      z: Math.min(28, (w - 95) / Math.max(1, r - l), (h - 144) / Math.max(1, b - t)),
+    let view: Camera
+    // Keep pins out from under the zoom buttons. Move the map down if there is room, or left.
+    for (const [right, top] of [
+      [0, 0],
+      [0, 110],
+      [52, 0],
+    ]) {
+      // At least 50 miles across, so that a region with one mountain still shows where it is.
+      const z = Math.min((w - 95 - right) / Math.max(90, r - l), (h - 144 - top) / Math.max(60, b - t))
+      view = bound({ x: (l + r + right / z) / 2, y: (t + b - top / z) / 2, z }, 0)
+      const { x, y } = view
+      if (!ps.some((p) => (p.x - x) * z + w / 2 > w - 76 && (p.y - y) * z + h / 2 < 164)) break
     }
+    return view!
   }
   function draw() {
     tip.hidden = true
     const { x, y } = screen({ x: 0, y: 0 })
     land.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(' + cam.z + ')'
     const miles =
-      (80 * 69.09) / Math.cosh(Math.PI * (1 - (2 * (cam.y / 256 + 43)) / 128)) / ((cam.z * 32768) / 360)
+      (80 * 69.09) / Math.cosh(Math.PI * (1 - (2 * (cam.y / 256 + image.north)) / 128)) / ((cam.z * 32768) / 360)
     scale.textContent = (miles >= 10 ? Math.round(miles) : miles.toFixed(1)) + ' mi'
     const groups = cluster(
       points.map((p) => ({ ...screen(p), m: p.m })),
@@ -171,11 +208,11 @@ export function atlas(root: HTMLElement, choose: (m: Mountain) => void, regionCh
       node.style.top = y + 'px'
     }
   }
-  function bound(p: Camera) {
-    const z = limit(p.z, min, 48)
+  function bound(p: Camera, least = min) {
+    const z = limit(p.z, least, 48)
     const clamp = (v: number, size: number, max: number) =>
       size / z > max ? max / 2 : limit(v, size / z / 2, max - size / z / 2)
-    return { x: clamp(p.x, w, 2048), y: clamp(p.y, h, 1536), z }
+    return { x: clamp(p.x, w, image.width), y: clamp(p.y, h, image.height), z }
   }
   function stop() {
     cancelAnimationFrame(frame)

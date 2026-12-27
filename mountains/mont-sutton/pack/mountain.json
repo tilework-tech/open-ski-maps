@@ -1,0 +1,254 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "mont-sutton-qc",
+  "slug": "mont-sutton",
+  "name": "Mont Sutton",
+  "region": "Ice Coast",
+  "state": "Québec",
+  "country": "CA",
+  "center": [
+    45.10466,
+    -72.5617
+  ],
+  "bounds": [
+    -72.63793597575696,
+    45.05067112170893,
+    -72.48546402424304,
+    45.158648878291075
+  ],
+  "timezone": "America/Toronto",
+  "projection": {
+    "origin": [
+      45.10466,
+      -72.5617
+    ],
+    "metersPerDegree": [
+      111134,
+      78703
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "base_m": 394,
+    "summit_m": 852
+  },
+  "stats": {
+    "lifts": 6,
+    "trails": 88,
+    "vertical_m": 458,
+    "glades": 17
+  },
+  "nightSkiing": {
+    "available": null,
+    "source": "OpenStreetMap lighting tags"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Refuge et camping altitude 840",
+      "point": [
+        749,
+        1882
+      ]
+    },
+    {
+      "name": "Chalet Altitude 400",
+      "point": [
+        -2,
+        28
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "All terrain",
+      "icon": "peak",
+      "target": [
+        -19,
+        1120
+      ],
+      "elevation_m": 531,
+      "eye": [
+        -1492,
+        3247,
+        -4388
+      ],
+      "width_m": 2903,
+      "narrow": {
+        "target": [
+          -65,
+          1195
+        ],
+        "elevation_m": 525,
+        "eye": [
+          -1880,
+          3197,
+          -3761
+        ]
+      }
+    },
+    {
+      "name": "Chair II",
+      "icon": "camera",
+      "target": [
+        80,
+        638
+      ],
+      "elevation_m": 540,
+      "eye": [
+        -106,
+        1135,
+        -1297
+      ],
+      "width_m": 1696
+    },
+    {
+      "name": "Glades · V",
+      "icon": "camera",
+      "target": [
+        744,
+        1332
+      ],
+      "elevation_m": 675,
+      "eye": [
+        -105,
+        1123,
+        -1238
+      ],
+      "width_m": 1644
+    },
+    {
+      "name": "Top-down",
+      "icon": "focus",
+      "target": [
+        268,
+        1160
+      ],
+      "elevation_m": 600,
+      "eye": [
+        0,
+        6315,
+        1
+      ],
+      "width_m": 2903,
+      "narrow": {
+        "target": [
+          401,
+          1129
+        ],
+        "elevation_m": 600,
+        "eye": [
+          0,
+          5937,
+          1
+        ]
+      }
+    },
+    {
+      "name": "Chair VII",
+      "icon": "camera",
+      "target": [
+        1108,
+        1762
+      ],
+      "elevation_m": 727,
+      "eye": [
+        224,
+        782,
+        -821
+      ],
+      "width_m": 1135
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        45.0855029,
+        -72.5488924
+      ],
+      "elevation_m": 851
+    },
+    "base": {
+      "coordinates": [
+        45.104426,
+        -72.5616891
+      ],
+      "elevation_m": 402
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Lidar from NRCan HRDEM. Contains information licensed under the Open Government Licence – Canada",
+      "url": "https://open.canada.ca/data/dataset/957782bf-847c-4644-a757-e383c0057995",
+      "license": "OGL-Canada-2.0"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS",
+      "url": "https://registry.opendata.aws/terrain-tiles/"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap layers are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "by": "scripts/engine-pack.mjs",
+    "at": "2026-12-27T10:08:33.336Z",
+    "osm": "2026-12-27T10:01:50Z",
+    "elevation": [
+      "NRCan HRDEM"
+    ],
+    "warnings": [
+      "Status and waits are illustrative. Terrain flags and winter route access are unverified."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  },
+  "website": "https://www.montsutton.com/"
+}

@@ -1,0 +1,22 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"191518857","name":"North Pole Lift","path":[[-368,-941],[-363,-904],[-357,-841],[-348,-766],[-344,-724],[-340,-688],[-331,-608],[-322,-522],[-318,-483],[-316,-461],[-307,-378],[-303,-346],[-301,-323]],"archetype":"quad","seats":4,"detachable":false,"rise_m":169,"minutes":4.7,"estimated":true,"terminal":"plain"},
+{"id":"248393995","name":"North Face Lift","path":[[-426,-954],[-429,-909],[-435,-847],[-441,-772],[-446,-716],[-453,-641],[-456,-598],[-464,-508],[-468,-457],[-475,-379],[-477,-358],[-479,-335],[-482,-293],[-487,-235],[-494,-159],[-500,-92]],"archetype":"quad","seats":4,"detachable":false,"rise_m":200,"minutes":6.5,"estimated":true,"terminal":"plain"},
+{"id":"248396949","name":"Avalanche Lift","path":[[678,309],[639,327],[600,345],[513,385],[469,405],[413,431],[339,465],[304,481],[278,492],[227,516]],"archetype":"quad","seats":4,"detachable":false,"rise_m":140,"minutes":3.8,"estimated":true,"terminal":"plain"},
+{"id":"248396950","name":"Cortina Lift","path":[[317,98],[283,116],[223,146],[155,181],[85,217],[7,257],[-63,293],[-129,327],[-146,336]],"archetype":"quad","seats":4,"detachable":false,"rise_m":113,"minutes":3.9,"estimated":true,"terminal":"plain"},
+{"id":"248396951","name":"Tyrol Conveyor","path":[[426,115],[356,107]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":6,"minutes":1.7,"estimated":true,"terminal":"plain"},
+{"id":"248396952","name":"Giant Steps Lift","path":[[-524,-1009],[-527,-995],[-535,-957],[-552,-882],[-570,-804],[-582,-746],[-598,-675],[-620,-580],[-637,-505],[-656,-419],[-666,-374],[-679,-315],[-697,-235],[-705,-199],[-722,-123]],"archetype":"triple","seats":3,"detachable":false,"rise_m":214,"minutes":6.8,"estimated":true,"terminal":"plain"},
+{"id":"248396953","name":"Santa's Beard Rope Tow","path":[[-259,142],[-392,84]],"archetype":"surface","surface":"rope","seats":1,"detachable":false,"rise_m":23,"minutes":1.1,"estimated":true,"terminal":"plain"},
+{"id":"248396954","name":"Easy Rider Conveyor","path":[[362,162],[331,205]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":11,"minutes":1.3,"estimated":true,"terminal":"plain"},
+{"id":"248396955","name":"Gunnar Lift","path":[[-784,-1083],[-783,-1035],[-782,-945],[-780,-845],[-779,-791],[-778,-719],[-776,-600],[-774,-497],[-773,-378],[-772,-343],[-770,-216],[-779,-128]],"archetype":"six","seats":6,"detachable":true,"rise_m":226,"minutes":3.3,"estimated":true,"terminal":"plain"},
+{"id":"248396956","name":"Tyrol Lift","path":[[436,143],[400,181],[356,229],[312,277],[270,323],[217,380],[172,427],[152,449]],"archetype":"triple","seats":3,"detachable":false,"rise_m":123,"minutes":3.2,"estimated":true,"terminal":"plain"},
+{"id":"248396957","name":"Polar Bear Express","path":[[199,81],[188,78],[165,74],[122,65],[37,48],[8,42],[-56,29],[-149,10],[-208,-1],[-273,-15],[-368,-34],[-429,-46],[-452,-51]],"archetype":"six","seats":6,"detachable":true,"rise_m":152,"minutes":2.3,"estimated":true,"terminal":"plain"},
+{"id":"248396958","name":"Blitzen Lift","path":[[156,-217],[82,-202],[16,-188],[-69,-171],[-150,-154],[-200,-144],[-253,-133],[-307,-122],[-391,-105],[-440,-95]],"archetype":"triple","seats":3,"detachable":false,"rise_m":130,"minutes":4.5,"estimated":true,"terminal":"plain"},
+{"id":"248396959","name":"Stowe Beginner Conveyor","path":[[336,62],[278,21]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":5,"minutes":1.7,"estimated":true,"terminal":"plain"},
+{"id":"248396960","name":"Southwind Lift","path":[[-183,325],[-229,313],[-292,298],[-361,281],[-441,262],[-502,247],[-536,238],[-545,236],[-557,233]],"archetype":"triple","seats":3,"detachable":false,"rise_m":39,"minutes":2.8,"estimated":true,"terminal":"plain"},
+{"id":"784106978","name":"Eastern conveyor","path":[[235,-469],[290,-606]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":25,"minutes":3.6,"estimated":true,"terminal":"plain"},
+{"id":"1565570999","name":"Western conveyor","path":[[186,-478],[238,-616]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":27,"minutes":3.6,"estimated":true,"terminal":"plain"}
+]
+}

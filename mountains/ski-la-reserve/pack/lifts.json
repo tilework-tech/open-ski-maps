@@ -1,0 +1,9 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"363229903","name":"Télésiège ouest","path":[[311,-362],[284,-330],[236,-275],[173,-202],[130,-152],[75,-88],[18,-22],[-61,71],[-140,162],[-167,193],[-217,252],[-262,303],[-277,322]],"archetype":"quad","seats":4,"detachable":false,"rise_m":247,"minutes":6.8,"estimated":true,"terminal":"plain"},
+{"id":"363229905","name":"Chaise quadruple","path":[[342,-306],[309,-267],[258,-205],[201,-137],[120,-39],[53,41],[2,102],[-20,130],[-78,199],[-108,235],[-147,282],[-206,352]],"archetype":"quad","seats":4,"detachable":false,"rise_m":241,"minutes":7,"estimated":false,"terminal":"plain"},
+{"id":"473086571","name":"Tapis magique","path":[[259,-382],[154,-273]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":22,"minutes":2,"estimated":false,"terminal":"plain"}
+]
+}

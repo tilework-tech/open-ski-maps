@@ -1,0 +1,189 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "calabogie-peaks",
+  "name": "Calabogie Peaks",
+  "slug": "calabogie-peaks",
+  "region": "Ice Coast",
+  "state": "Ontario",
+  "country": "CA",
+  "website": "https://www.calabogie.com/",
+  "center": [
+    45.26992,
+    -76.78608
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -76.79312,
+    45.26357,
+    -76.78009,
+    45.27535
+  ],
+  "elevation": {
+    "summit_m": 372,
+    "base_m": 158
+  },
+  "lifts": {
+    "257835802": {
+      "name": "Magic Carpet",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "257835803": {
+      "name": "Solar Express",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain",
+      "minutes": 8
+    },
+    "257835804": {
+      "name": "Lakeview Quad",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain",
+      "minutes": 10
+    }
+  },
+  "lodges": {
+    "240228174": {
+      "name": "Base Mountain Lodge",
+      "description": "Off Barrett Chute Road, below Lakeview Quad.",
+      "dining": "For prepaid tickets, bring your QR code to the kiosks left of the main entrance.",
+      "services": "Calabogie, Ontario",
+      "url": "https://www.calabogie.com/"
+    },
+    "261793470": {
+      "name": "Top Hut",
+      "description": "Near the Lakeview Quad unloading area.",
+      "dining": "Check with the resort for access and hours.",
+      "services": "Dicksons Mountain",
+      "url": "https://www.calabogie.com/"
+    }
+  },
+  "roads": [
+    "Calabogie Road",
+    "Barrett Chute Road",
+    "Alpine Lane"
+  ],
+  "areas": [
+    {
+      "name": "Base Lodge",
+      "coordinates": [
+        45.274501,
+        -76.783144
+      ]
+    },
+    {
+      "name": "Top Hut",
+      "coordinates": [
+        45.2638,
+        -76.785774
+      ]
+    },
+    {
+      "name": "Dicksons",
+      "coordinates": [
+        45.262909,
+        -76.787382
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        35,
+        40
+      ],
+      "elevation_m": 216.4516129032258,
+      "eye": [
+        530,
+        1150,
+        -2260
+      ],
+      "icon": "peak",
+      "width_m": 3238,
+      "narrow": {
+        "target": [
+          0,
+          15
+        ],
+        "elevation_m": 264.8387096774194,
+        "eye": [
+          430,
+          1120,
+          -2110
+        ]
+      }
+    },
+    {
+      "name": "Lakeview",
+      "target": [
+        100,
+        280
+      ],
+      "elevation_m": 285.48387096774195,
+      "eye": [
+        700,
+        670,
+        -930
+      ],
+      "icon": "camera",
+      "width_m": 1679
+    },
+    {
+      "name": "Solar",
+      "target": [
+        -145,
+        -75
+      ],
+      "elevation_m": 266.1290322580645,
+      "eye": [
+        -550,
+        730,
+        -1000
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 1693
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        0,
+        0
+      ],
+      "elevation_m": 262.90322580645164,
+      "eye": [
+        0,
+        4100,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 5125
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        45.262909,
+        -76.787382
+      ],
+      "elevation_m": 375
+    },
+    "base": {
+      "coordinates": [
+        45.274501,
+        -76.783144
+      ],
+      "elevation_m": 159
+    },
+    "nws": null
+  }
+}

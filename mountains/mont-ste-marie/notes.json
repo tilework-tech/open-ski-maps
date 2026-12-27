@@ -1,0 +1,52 @@
+[
+  {
+    "id": "mont-ste-marie-1",
+    "category": "tip",
+    "title": "Between the two peaks",
+    "body": "The shuttle runs between the main lodge at Vanier and Trappeur Lodge for Cheval Blanc and the Promenade Poma. When open, Frank Pouliotte returns from Cheval Blanc to the main lodge.",
+    "author": "Open Ski Maps",
+    "targetType": "lodge",
+    "targetId": "1069096042",
+    "createdAt": "2026-12-27T11:08:00Z"
+  },
+  {
+    "id": "mont-ste-marie-2",
+    "category": "access",
+    "title": "Stay on open pistes",
+    "body": "The resort prohibits off-piste skiing. Sudermann Ridge is tagged unpatrolled. Its trace in Backcountry does not grant access.",
+    "author": "Open Ski Maps",
+    "targetType": "lodge",
+    "targetId": "1069096042",
+    "createdAt": "2026-12-27T11:08:00Z"
+  },
+  {
+    "id": "mont-ste-marie-3",
+    "category": "tip",
+    "title": "Learning area",
+    "body": "The resort lists the Finkelstein Express carpet in front of the main lodge. It has no verified lift line in this extract.",
+    "author": "Open Ski Maps",
+    "targetType": "lodge",
+    "targetId": "1069096042",
+    "createdAt": "2026-12-27T11:08:00Z"
+  },
+  {
+    "id": "mont-ste-marie-4",
+    "category": "tip",
+    "title": "Return to Vanier",
+    "body": "Check the shuttle schedule at the base before moving between sectors.",
+    "author": "Open Ski Maps",
+    "targetType": "lodge",
+    "targetId": "234034534",
+    "createdAt": "2026-12-27T11:08:00Z"
+  },
+  {
+    "id": "mont-ste-marie-5",
+    "category": "hazard",
+    "title": "Terrain limits",
+    "body": "Streams may be missing from OpenStreetMap. The cliff and pitch layers are unverified terrain estimates. Confirm access before using any track.",
+    "author": "Open Ski Maps",
+    "targetType": "lodge",
+    "targetId": "1069096042",
+    "createdAt": "2026-12-27T11:08:00Z"
+  }
+]

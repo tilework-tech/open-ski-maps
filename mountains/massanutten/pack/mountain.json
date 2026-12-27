@@ -1,0 +1,252 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "massanutten",
+  "slug": "massanutten",
+  "name": "Massanutten Resort",
+  "region": "Ice Coast",
+  "state": "Virginia",
+  "country": "US",
+  "website": "https://www.massresort.com/",
+  "center": [
+    38.39785,
+    -78.76048
+  ],
+  "bounds": [
+    -78.82916446357434,
+    38.34379789376959,
+    -78.69179553642566,
+    38.451902106230406
+  ],
+  "timezone": "America/New_York",
+  "projection": {
+    "origin": [
+      38.39785,
+      -78.76048
+    ],
+    "metersPerDegree": [
+      111004,
+      87356
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 862,
+    "base_m": 530
+  },
+  "stats": {
+    "lifts": 9,
+    "trails": 22,
+    "vertical_m": 332,
+    "trailLength_km": 9.7,
+    "easy": 7,
+    "intermediate": 9,
+    "advanced": 5,
+    "expert": 1,
+    "glades": 0,
+    "lit": 2,
+    "longestRun_m": 1487
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Ski Lodge",
+      "point": [
+        505,
+        -626
+      ]
+    },
+    {
+      "name": "Grill",
+      "point": [
+        -104,
+        -93
+      ]
+    },
+    {
+      "name": "Summit",
+      "point": [
+        -743,
+        556
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Massanutten",
+      "target": [
+        25,
+        -60
+      ],
+      "elevation_m": 662.9032258064516,
+      "eye": [
+        230,
+        1840,
+        -2720
+      ],
+      "width_m": 4115,
+      "narrow": {
+        "target": [
+          0,
+          -10
+        ],
+        "elevation_m": 698.3870967741935,
+        "eye": [
+          1460,
+          1990,
+          -2340
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Upper slopes",
+      "target": [
+        -360,
+        250
+      ],
+      "elevation_m": 766.1290322580645,
+      "eye": [
+        1080,
+        920,
+        -680
+      ],
+      "width_m": 1967,
+      "icon": "camera"
+    },
+    {
+      "name": "Base area",
+      "target": [
+        470,
+        -500
+      ],
+      "elevation_m": 577.0967741935484,
+      "eye": [
+        580,
+        760,
+        -845
+      ],
+      "width_m": 1595,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        0,
+        0
+      ],
+      "elevation_m": 682.258064516129,
+      "eye": [
+        0,
+        3400,
+        1
+      ],
+      "width_m": 4250,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        38.392841,
+        -78.768985
+      ],
+      "elevation_m": 862
+    },
+    "base": {
+      "coordinates": [
+        38.404471,
+        -78.751906
+      ],
+      "elevation_m": 530
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/LWX/39,41/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KSHD/observations?limit=240",
+      "label": "NWS Sterling and KSHD"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Forest gaps filled from ESA WorldCover 2021 v200",
+      "url": "https://esa-worldcover.org/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo · NWS Sterling and KSHD",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T11:30:00.000Z",
+    "by": "convert/convert.mjs",
+    "osm": "2026-12-27T11:30:13Z",
+    "elevation": [
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VA_NorthernShenandoah_2020_D20/TIFF/USGS_1M_17_x69y425_VA_NorthernShenandoah_2020_D20.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VA_NorthernShenandoah_2020_D20/TIFF/USGS_1M_17_x68y425_VA_NorthernShenandoah_2020_D20.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VA_NorthernShenandoah_2020_D20/TIFF/USGS_1M_17_x69y426_VA_NorthernShenandoah_2020_D20.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VA_NorthernShenandoah_2020_D20/TIFF/USGS_1M_17_x70y425_VA_NorthernShenandoah_2020_D20.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VA_NorthernShenandoah_2020_D20/TIFF/USGS_1M_17_x70y426_VA_NorthernShenandoah_2020_D20.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VA_NorthernShenandoah_2020_D20/TIFF/USGS_1M_17_x68y426_VA_NorthernShenandoah_2020_D20.tif"
+    ],
+    "warnings": [
+      "Status and waits are illustrative. Terrain flags and winter route access are unverified."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

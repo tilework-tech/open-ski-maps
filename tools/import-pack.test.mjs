@@ -88,6 +88,22 @@ test('a built mountain in an unlisted state is reported, not dropped', async () 
   const pack = resort()
   expect(() => register(join(root, 'mountains/index.json'), 'far-away', pack)).toThrow(/Imaginary.*index\.json/)
 })
+test.each([
+  ['New Jersey', 'NJ'],
+  ['Pennsylvania', 'PA'],
+  ['West Virginia', 'WV'],
+  ['Virginia', 'VA'],
+  ['North Carolina', 'NC'],
+  ['Ontario', 'ON'],
+  // On the state line. The first state holds the base.
+  ['New York / Massachusetts', 'NY'],
+])('a new mountain in %s joins region %s', async (state, region) => {
+  const { register } = await import('../pipeline/lib/catalog.mjs')
+  const pack = resort()
+  Object.assign(pack.mountain, { slug: 'new-hill', state })
+  register(join(root, 'mountains/index.json'), 'new-hill', pack)
+  expect(read('index.json')[1]).toMatchObject({ state: region, region })
+})
 test('a newly built mountain that nobody listed appears in the catalog by itself', async () => {
   const { register } = await import('../pipeline/lib/catalog.mjs')
   const index = join(root, 'mountains/index.json')

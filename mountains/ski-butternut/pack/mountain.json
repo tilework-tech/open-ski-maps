@@ -1,0 +1,260 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "ski-butternut",
+  "slug": "ski-butternut",
+  "name": "Ski Butternut",
+  "region": "Ice Coast",
+  "state": "Massachusetts",
+  "country": "US",
+  "website": "https://skibutternut.com/",
+  "center": [
+    42.17857,
+    -73.31902
+  ],
+  "bounds": [
+    -73.39164252024352,
+    42.124553416908995,
+    -73.24639747975647,
+    42.232586583091006
+  ],
+  "timezone": "America/New_York",
+  "projection": {
+    "origin": [
+      42.17857,
+      -73.31902
+    ],
+    "metersPerDegree": [
+      111077,
+      82619
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 539,
+    "base_m": 252
+  },
+  "stats": {
+    "lifts": 10,
+    "trails": 20,
+    "vertical_m": 287,
+    "glades": 0,
+    "steep32": 1,
+    "steep38": 0,
+    "cliffCells2m": 33664,
+    "lit": 0
+  },
+  "nightSkiing": {
+    "available": null
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Top Flight summit",
+      "point": [
+        359,
+        658
+      ]
+    },
+    {
+      "name": "Lower Lodge",
+      "point": [
+        -4,
+        -511
+      ]
+    },
+    {
+      "name": "Upper Lodge",
+      "point": [
+        -206,
+        -474
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Butternut",
+      "target": [
+        108,
+        -125
+      ],
+      "elevation_m": 329.35483870967744,
+      "eye": [
+        1183,
+        1286,
+        -2067
+      ],
+      "narrow": {
+        "target": [
+          -110,
+          22
+        ],
+        "elevation_m": 388.7096774193548,
+        "eye": [
+          -490,
+          1680,
+          -3000
+        ]
+      },
+      "readout": [
+        359,
+        658
+      ],
+      "width_m": 3383,
+      "icon": "peak"
+    },
+    {
+      "name": "West side",
+      "target": [
+        -350,
+        58
+      ],
+      "elevation_m": 391.93548387096774,
+      "eye": [
+        -270,
+        778,
+        -1180
+      ],
+      "readout": [
+        -350,
+        58
+      ],
+      "width_m": 1799,
+      "icon": "camera"
+    },
+    {
+      "name": "Downspout",
+      "layers": [
+        "steepness"
+      ],
+      "target": [
+        -360,
+        -28
+      ],
+      "elevation_m": 372.5806451612903,
+      "eye": [
+        90,
+        670,
+        -920
+      ],
+      "readout": [
+        -360,
+        -28
+      ],
+      "width_m": 1427,
+      "icon": "camera"
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        -60,
+        0
+      ],
+      "elevation_m": 391.93548387096774,
+      "eye": [
+        0,
+        3110,
+        1
+      ],
+      "readout": [
+        -60,
+        0
+      ],
+      "width_m": 3888,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        42.172646,
+        -73.314675
+      ],
+      "elevation_m": 539
+    },
+    "base": {
+      "coordinates": [
+        42.18317,
+        -73.319068
+      ],
+      "elevation_m": 256
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/ALY/90,44/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KPSF/observations?limit=500",
+      "label": "NWS Albany and KPSF"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo · NWS Albany and KPSF",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "© OpenStreetMap contributors, ODbL 1.0"
+  },
+  "generated": {
+    "at": "2026-12-27T10:20:52Z",
+    "by": "scripts/engine.mjs",
+    "osm": "2026-12-26T21:21:21Z",
+    "elevation": [
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/MA_Western_B24/TIFF/USGS_1M_18_x63y468_MA_Western_B24.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/MA_Western_B24/TIFF/USGS_1M_18_x63y467_MA_Western_B24.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/MA_Western_B24/TIFF/USGS_1M_18_x64y467_MA_Western_B24.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/MA_Western_B24/TIFF/USGS_1M_18_x64y468_MA_Western_B24.tif"
+    ],
+    "warnings": [
+      "Status and waits are illustrative. Terrain flags and winter route access are unverified."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}
