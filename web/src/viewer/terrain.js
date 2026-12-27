@@ -111,7 +111,9 @@ export function landscape(scene) {
  tone=mix(tone,woodsDark+sun*.22,rock*.7);
  if(night){
  tone+=smoothstep(.68,1.,sun)*vec3(.08,.1,.13)*(1.-timber);
- tone=mix(tone,vec3(1.6,1.35,.81),lightMask.b*trailsOn);
+ float litPiste=lightMask.b*trailsOn;
+ tone=mix(tone,vec3(1.65,1.03,.48),litPiste);
+ tone+=vec3(.26,.19,.12)*smoothstep(.66,1.,litPiste);
  }
  `
      : kind === "tree"
@@ -287,7 +289,9 @@ export function landscape(scene) {
   scene.add(trees);
   return {
     dispose() {
-      for (const texture of [tex, lights, hazards]) texture.dispose();
+      tex.dispose();
+      lights.dispose();
+      hazards.dispose();
     },
     detail(cam) {
       for (const mesh of trees.children) {

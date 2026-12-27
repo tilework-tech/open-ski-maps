@@ -1,0 +1,245 @@
+{
+  "format": "OpenSkiMountainPack v1",
+  "schema": "OpenSkiMountainPack",
+  "version": 1,
+  "statusSource": "sample-until-resort-feed",
+  "credits": {
+    "osm": "© OpenStreetMap contributors · ODbL 1.0",
+    "canopy": "Meta/WRI canopy height v2 · CC BY 4.0 · Imagery © 2016 Vantor",
+    "weather": "Open-Meteo · CC BY 4.0 and NWS Gray, KHIE",
+    "terrain": "USGS 3DEP and 3DHP"
+  },
+  "radius": 6000,
+  "slug": "waterville-valley",
+  "id": "waterville-valley",
+  "name": "Waterville Valley",
+  "shortName": "Waterville",
+  "region": "New Hampshire, USA",
+  "order": 0,
+  "osmState": "new-hampshire",
+  "longitude": -71.541,
+  "latitude": 43.96,
+  "eastScale": 80260,
+  "southScale": 111112,
+  "url": "https://www.waterville.com/",
+  "resortBoundary": 1362922705,
+  "resortBounds": [
+    -71.5567221,
+    43.9535229,
+    -71.5171989,
+    43.9674143
+  ],
+  "peaks": [
+    357730887
+  ],
+  "summit": 357730887,
+  "hikingWays": [
+    50502531,
+    50502535,
+    50502596
+  ],
+  "roads": [
+    "Ski Area Road",
+    "Tripoli Road",
+    "Waterville Road",
+    "Valley Road",
+    "Village Road",
+    "West Branch Road"
+  ],
+  "sampleClosed": [
+    86468740,
+    143897034
+  ],
+  "uphill": [
+    [
+      "Valley Run segment",
+      [
+        [
+          143938002,
+          0,
+          8
+        ]
+      ]
+    ]
+  ],
+  "corridors": {},
+  "gladeWays": [],
+  "gradeOverrides": {},
+  "extraPistes": [],
+  "references": {
+    "boundary": "https://www.openstreetmap.org/way/1362922705",
+    "osm": "https://download.geofabrik.de/north-america/us/new-hampshire/new-hampshire-261226.osm.pbf",
+    "nightWays": [],
+    "worldcover": "ESA WorldCover 2021 v200 · CC BY 4.0",
+    "uphill": [
+      "https://www.uphillnewengland.org/partner-mountains/waterville-valley",
+      "https://www.skinh.com/activities/uphill-travel"
+    ]
+  },
+  "excludedLifts": [
+    362488978
+  ],
+  "detachable": [
+    18836420,
+    18836422
+  ],
+  "liftNames": {
+    "1381824209": "White Peaks T-Bar"
+  },
+  "bubbles": {
+    "18836420": "smoke"
+  },
+  "terminals": {
+    "18836420": 1,
+    "18836422": 2
+  },
+  "liftReferences": {
+    "18836420": "https://liftblog.com/tecumseh-express-waterville-valley-nh/",
+    "362488978": "https://liftblog.com/snows-mountain-waterville-valley-nh/",
+    "1381824209": "https://mnd.com/en/un-nouveau-teleski-mnd-pour-waterville-valley-resort/",
+    "types": "https://www.skiresort.com/en/ski-resort/waterville-valley/ski-lifts/"
+  },
+  "liftLandings": {
+    "766381841": "Green Peak Triple · top",
+    "766382966": "High Country T-Bar · top",
+    "1381824209": "White Peaks T-Bar · top"
+  },
+  "lodges": [
+    [
+      255664435,
+      "Base Lodge",
+      "At the foot of Tecumseh Express and the Valley Run quad.",
+      "Check current hours and services locally.",
+      "Ski Area Road"
+    ],
+    [
+      236480689,
+      "Schwendi Hütte",
+      "Upper mountain restaurant near the Tecumseh Express unload.",
+      "Check current hours and services locally.",
+      "Upper mountain"
+    ]
+  ],
+  "baseLodges": [
+    255664435
+  ],
+  "views": [
+    [
+      "Waterville Valley",
+      30,
+      60,
+      50,
+      2570,
+      1640,
+      -3440
+    ],
+    [
+      "High Country",
+      -860,
+      689,
+      0,
+      1130,
+      510,
+      -190
+    ],
+    [
+      "Green Peak",
+      570,
+      60,
+      180,
+      1100,
+      550,
+      -1280
+    ],
+    [
+      "Top-down",
+      0,
+      180,
+      0,
+      0,
+      3880,
+      1
+    ],
+    [
+      "White Peaks",
+      445,
+      88,
+      -386,
+      1350,
+      670,
+      -560
+    ]
+  ],
+  "portrait": [
+    31,
+    211,
+    -14,
+    3915,
+    1643,
+    -452
+  ],
+  "areaNames": [
+    "Base Lodge",
+    "Schwendi Hütte",
+    "Tecumseh",
+    "Green Peak",
+    "High Country",
+    "White Peaks"
+  ],
+  "nws": [
+    "https://api.weather.gov/gridpoints/GYX/27,64/forecast/hourly",
+    "https://api.weather.gov/gridpoints/GYX/28,64/forecast/hourly"
+  ],
+  "station": "KHIE",
+  "weather": [
+    {
+      "latitude": 43.966552,
+      "longitude": -71.556599,
+      "elevation": 1217,
+      "url": "https://api.weather.gov/gridpoints/GYX/27,64/forecast/hourly"
+    },
+    {
+      "latitude": 43.96531,
+      "longitude": -71.52793,
+      "elevation": 566,
+      "url": "https://api.weather.gov/gridpoints/GYX/28,64/forecast/hourly"
+    }
+  ],
+  "sources": {
+    "lidar": {
+      "USGS_one_meter_x30y487_NH_CT_RiverNorthL6_P2_2015": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_CT_RiverNorthL6_P2_2015/TIFF/USGS_one_meter_x30y487_NH_CT_RiverNorthL6_P2_2015.tif",
+      "USGS_one_meter_x28y487_NH_CT_RiverNorthL6_P2_2015": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_CT_RiverNorthL6_P2_2015/TIFF/USGS_one_meter_x28y487_NH_CT_RiverNorthL6_P2_2015.tif",
+      "USGS_one_meter_x29y487_NH_CT_RiverNorthL6_P2_2015": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_CT_RiverNorthL6_P2_2015/TIFF/USGS_one_meter_x29y487_NH_CT_RiverNorthL6_P2_2015.tif",
+      "USGS_1M_19_x29y488_NH_Umbagog_LiDAR_2016_D16": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_Umbagog_LiDAR_2016_D16/TIFF/USGS_1M_19_x29y488_NH_Umbagog_LiDAR_2016_D16.tif",
+      "USGS_1M_19_x30y488_NH_Umbagog_LiDAR_2016_D16": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_Umbagog_LiDAR_2016_D16/TIFF/USGS_1M_19_x30y488_NH_Umbagog_LiDAR_2016_D16.tif",
+      "USGS_1M_19_x29y487_NY_NH_Gaps_D24": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_NH_Gaps_D24/TIFF/USGS_1M_19_x29y487_NY_NH_Gaps_D24.tif",
+      "USGS_1M_19_x30y487_NY_NH_Gaps_D24": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_NH_Gaps_D24/TIFF/USGS_1M_19_x30y487_NY_NH_Gaps_D24.tif",
+      "USGS_1M_19_x29y488_NY_NH_Gaps_D24": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_NH_Gaps_D24/TIFF/USGS_1M_19_x29y488_NY_NH_Gaps_D24.tif",
+      "USGS_1M_19_x28y487_NY_NH_Gaps_D24": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_NH_Gaps_D24/TIFF/USGS_1M_19_x28y487_NY_NH_Gaps_D24.tif",
+      "USGS_1M_19_x30y488_NY_NH_Gaps_D24": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_NH_Gaps_D24/TIFF/USGS_1M_19_x30y488_NY_NH_Gaps_D24.tif"
+    },
+    "canopy": [
+      "0302330300"
+    ],
+    "canopyFallback": {
+      "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N42W072_Map.tif",
+      "pixels": 82913,
+      "trees": 81238
+    },
+    "outer": [
+      "n44w072",
+      "n45w072"
+    ],
+    "hydro": "https://hydro.nationalmap.gov/arcgis/rest/services/3DHP_all/MapServer/50/query",
+    "osm": "2026-12-26T21:21:21Z"
+  },
+  "files": {
+    "terrain": "field.json",
+    "cliffs": "cliffs.json",
+    "canopy": "cover.png",
+    "lighting": "lighting.png",
+    "vectors": "osm.json",
+    "notes": "notes.json",
+    "weather": "snapshot.json"
+  }
+}

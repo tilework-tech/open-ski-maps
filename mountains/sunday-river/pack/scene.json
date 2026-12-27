@@ -1,0 +1,362 @@
+{
+  "labels": [
+    {
+      "base": true,
+      "id": "South Ridge Base Lodge",
+      "osm": "way/375636594",
+      "name": "South Ridge Base Lodge",
+      "x": 1677,
+      "z": 141,
+      "description": "Below the Chondola and South Ridge Express.",
+      "food": "Check current hours and services locally.",
+      "services": "15 South Ridge Road",
+      "url": "https://www.sundayriver.com/",
+      "peak": false
+    },
+    {
+      "base": true,
+      "id": "Barker Base Lodge",
+      "osm": "way/375635809",
+      "name": "Barker Base Lodge",
+      "x": 1304,
+      "z": 564,
+      "description": "Near the lower terminals of Barker 6 and the Locke Mountain Triple.",
+      "food": "Check current hours and services locally.",
+      "services": "Barker Mountain Road",
+      "url": "https://www.sundayriver.com/",
+      "peak": false
+    },
+    {
+      "base": true,
+      "id": "White Cap Base Lodge",
+      "osm": "way/375636596",
+      "name": "White Cap Base Lodge",
+      "x": 2446,
+      "z": 602,
+      "description": "Near the White Cap and Little White Cap quads.",
+      "food": "Check current hours and services locally.",
+      "services": "White Cap",
+      "url": "https://www.sundayriver.com/",
+      "peak": false
+    },
+    {
+      "base": false,
+      "id": "North Peak Lodge",
+      "osm": "way/375634716",
+      "name": "North Peak Lodge",
+      "x": -163,
+      "z": 625,
+      "description": "Near the upper terminal of the North Peak Express.",
+      "food": "Check current hours and services locally.",
+      "services": "188 Sensation Work Road",
+      "url": "https://www.sundayriver.com/",
+      "peak": false
+    },
+    {
+      "name": "Merrill Hill",
+      "x": 222,
+      "z": -715,
+      "peak": true,
+      "url": "https://www.sundayriver.com/",
+      "description": "Merrill Hill · Maine, USA"
+    },
+    {
+      "name": "Aurora Peak",
+      "x": -1035,
+      "z": 1482,
+      "peak": true,
+      "url": "https://www.sundayriver.com/",
+      "description": "Aurora Peak · Maine, USA"
+    },
+    {
+      "name": "Spruce Peak",
+      "x": -549,
+      "z": 1460,
+      "peak": true,
+      "url": "https://www.sundayriver.com/",
+      "description": "Spruce Peak · Maine, USA"
+    },
+    {
+      "name": "Oz",
+      "x": -2232,
+      "z": 1598,
+      "peak": true,
+      "url": "https://www.sundayriver.com/",
+      "description": "Oz · Maine, USA"
+    },
+    {
+      "name": "White Cap",
+      "x": 1317,
+      "z": 1996,
+      "peak": true,
+      "url": "https://www.sundayriver.com/",
+      "description": "White Cap · Maine, USA"
+    },
+    {
+      "name": "North Peak",
+      "x": -149,
+      "z": 535,
+      "peak": true,
+      "url": "https://www.sundayriver.com/",
+      "description": "North Peak · Maine, USA"
+    },
+    {
+      "name": "Little White Cap",
+      "x": 2031,
+      "z": 2188,
+      "peak": true,
+      "url": "https://www.sundayriver.com/",
+      "description": "Little White Cap · Maine, USA"
+    },
+    {
+      "name": "Jordan Bowl",
+      "x": -2320,
+      "z": 1402,
+      "peak": true,
+      "url": "https://www.sundayriver.com/",
+      "description": "Jordan Bowl · Maine, USA"
+    },
+    {
+      "name": "Locke Mountain Triple · top",
+      "x": 858,
+      "z": 1973,
+      "peak": true,
+      "landing": true,
+      "url": "https://www.sundayriver.com/",
+      "description": "Locke Mountain Triple · top · Maine, USA"
+    },
+    {
+      "name": "Barker 6 · top",
+      "x": 486,
+      "z": 1732,
+      "peak": true,
+      "landing": true,
+      "url": "https://www.sundayriver.com/",
+      "description": "Barker 6 · top · Maine, USA"
+    }
+  ],
+  "lodgeFields": [
+    "Location",
+    "Hours and services",
+    "Area or address"
+  ],
+  "guide": {
+    "South Ridge Base Lodge": [
+      "South Ridge Base Lodge",
+      "Below the Chondola and South Ridge Express.",
+      "Check current hours and services locally.",
+      "15 South Ridge Road",
+      0.9
+    ],
+    "Barker Base Lodge": [
+      "Barker Base Lodge",
+      "Near the lower terminals of Barker 6 and the Locke Mountain Triple.",
+      "Check current hours and services locally.",
+      "Barker Mountain Road",
+      0.9
+    ],
+    "White Cap Base Lodge": [
+      "White Cap Base Lodge",
+      "Near the White Cap and Little White Cap quads.",
+      "Check current hours and services locally.",
+      "White Cap",
+      0.9
+    ],
+    "North Peak Lodge": [
+      "North Peak Lodge",
+      "Near the upper terminal of the North Peak Express.",
+      "Check current hours and services locally.",
+      "188 Sensation Work Road",
+      0.9
+    ]
+  },
+  "areas": [
+    [
+      "South Ridge",
+      0
+    ],
+    [
+      "Barker Base",
+      1
+    ],
+    [
+      "White Cap Base",
+      2
+    ],
+    [
+      "North Lodge",
+      3
+    ],
+    [
+      "Merrill",
+      4
+    ],
+    [
+      "Aurora",
+      5
+    ],
+    [
+      "Spruce",
+      6
+    ],
+    [
+      "Oz",
+      7
+    ],
+    [
+      "White Cap",
+      8
+    ],
+    [
+      "North",
+      9
+    ],
+    [
+      "Little White Cap",
+      10
+    ],
+    [
+      "Jordan Bowl",
+      11
+    ],
+    [
+      "Locke",
+      12
+    ],
+    [
+      "Barker",
+      13
+    ]
+  ],
+  "cameras": [
+    "Sunday River",
+    "Jordan & Oz",
+    "Aurora & Spruce",
+    "Top-down",
+    "Barker & White Cap"
+  ],
+  "mobileViews": [
+    [
+      51,
+      -16,
+      192,
+      8187,
+      6550,
+      -1637
+    ]
+  ],
+  "views": [
+    [
+      151,
+      -482,
+      861,
+      1635,
+      2820,
+      -6510
+    ],
+    [
+      -1810,
+      -19,
+      1010,
+      1110,
+      900,
+      -2010
+    ],
+    [
+      -519,
+      -110,
+      847,
+      930,
+      1090,
+      -2050
+    ],
+    [
+      30,
+      -120,
+      110,
+      0,
+      7500,
+      1
+    ],
+    [
+      1380,
+      -162,
+      1120,
+      1330,
+      1330,
+      -2820
+    ]
+  ],
+  "relief": [
+    [
+      151,
+      861,
+      9101
+    ],
+    [
+      -1810,
+      1010,
+      3083
+    ],
+    [
+      -519,
+      847,
+      3126
+    ],
+    [
+      30,
+      110,
+      9375
+    ],
+    [
+      1380,
+      1120,
+      4237
+    ]
+  ],
+  "readings": [
+    [
+      -2320,
+      1402
+    ],
+    [
+      -1810,
+      1010
+    ],
+    [
+      -519,
+      847
+    ],
+    [
+      30,
+      110
+    ],
+    [
+      1380,
+      1120
+    ]
+  ],
+  "closures": [
+    [
+      "Quantum Leap Triple"
+    ],
+    [
+      "Little White Cap Quad"
+    ]
+  ],
+  "weather": {
+    "summit": [
+      44.462383,
+      -70.907159,
+      936
+    ],
+    "base": [
+      44.473731,
+      -70.856923,
+      300
+    ],
+    "forecast": "https://api.weather.gov/gridpoints/GYX/44,91/forecast/hourly",
+    "station": "https://api.weather.gov/stations/KBML/observations?limit=240"
+  },
+  "credits": "© OpenStreetMap contributors · ODbL 1.0 · Meta/WRI canopy height v2 · CC BY 4.0 · Imagery © 2016 Vantor · Open-Meteo · CC BY 4.0 and NWS Gray, KBML · USGS 3DEP and 3DHP · ESA WorldCover 2021 v200 · CC BY 4.0"
+}

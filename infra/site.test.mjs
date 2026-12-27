@@ -41,3 +41,12 @@ test('the app owns region and mountain deep links, but not missing assets', () =
   }
   expect(request('openskimaps.com','/m/not-a-file.js').uri).toBe('/m/not-a-file.js')
 })
+
+test('all live deep links get the app shell and mountain asset requests retain their path', () => {
+  const catalog = JSON.parse(readFileSync(new URL('../mountains/index.json', import.meta.url)))
+  for (const {slug} of catalog.filter(m => m.status === 'live')) {
+    expect(request('openskimaps.com','/m/' + slug).uri).toBe('/index.html')
+    const chunk = '/mountains/' + slug + '/field-hash.js'
+    expect(request('openskimaps.com',chunk).uri).toBe(chunk)
+  }
+})

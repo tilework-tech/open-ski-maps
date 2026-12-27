@@ -1,0 +1,19 @@
+{
+  "summit": [
+    43.1884094,
+    -72.7606518,
+    898
+  ],
+  "base": [
+    43.2016939,
+    -72.7726044,
+    419
+  ],
+  "grid": "ALY/101,93",
+  "station": "KVSF",
+  "points": [
+    "Glebe Mountain",
+    "Magic Mountain Base Lodge"
+  ],
+  "source": "OSM peak node 356555041 and building way 233021633. USGS EPQS 1 m bare-earth elevations. NWS summit grid and first listed station."
+}

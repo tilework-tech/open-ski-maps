@@ -167,7 +167,14 @@ function hanger(root, width) {
   );
 }
 
-function canopy(root, width) {
+export const hoodPaint = {
+  orange: 0xff8118,
+  yellow: 0xffda19,
+  red: 0xec2037,
+  smoke: 0x617380,
+  blue: 0x085af8,
+};
+function canopy(root, width, tint) {
   const hood = group(root, "Hood", [-0.26, -2.12, 0]);
   // Sweep an elliptical section across the cabin, curling it around each hinge.
   const side = [
@@ -207,7 +214,9 @@ function canopy(root, width) {
   geometry.setAttribute("position", new Float32BufferAttribute(vertices, 3));
   geometry.setIndex(indices);
   geometry.computeVertexNormals();
-  add(hood, new Mesh(geometry, glass), [0, 0, 0]);
+  const glazing = glass.clone();
+  glazing.color.setHex(hoodPaint[tint]);
+  add(hood, new Mesh(geometry, glazing), [0, 0, 0]);
   for (const edge of [0, steps])
     pipe(
       hood,
@@ -224,7 +233,7 @@ function canopy(root, width) {
   }
 }
 
-function bench(root, count, pitch, accent) {
+function bench(root, count, pitch, accent, fabric) {
   const six = count === 6;
   const span = count * pitch;
   box(root, trim, [0, -2.795, 0], [0.59, 0.089, span + 0.075], 0.035);
@@ -245,7 +254,7 @@ function bench(root, count, pitch, accent) {
     const seat = group(root, "Seat " + (i + 1), [0, -2.707, z]);
     const cushion = box(
       seat,
-      vinyl,
+      fabric,
       [0.019, 0, 0],
       [0.59, 0.134, pitch - 0.008],
       0.048,
@@ -253,7 +262,7 @@ function bench(root, count, pitch, accent) {
     );
     const back = box(
       seat,
-      vinyl,
+      fabric,
       [-0.281, 0.337, 0],
       [0.129, 0.677, pitch - 0.008],
       0.049,
@@ -396,14 +405,14 @@ function restraint(root, count, pitch) {
   }
 }
 
-export function chair(n, bubble = n === 6) {
+export function chair(n, bubble = n === 6, tint = "blue") {
   const six = n === 6,
     pitch = six ? 0.54 : 0.545,
     half = (n * pitch) / 2,
     width = half + 0.173;
   const root = new Group();
   root.name = n + "-seat chair";
-  const accent = mat(six ? 0x1883ea : 0xe43632, 0.13, 0.33);
+  const accent = mat(six && tint !== "red" ? 0x1883ea : 0xe43632, 0.13, 0.33);
   hanger(root, width);
   rod(
     root,
@@ -472,12 +481,11 @@ export function chair(n, bubble = n === 6) {
         6,
       );
   }
-  bench(root, n, pitch, accent);
+  bench(root, n, pitch, accent, tint === "smoke" ? accent : vinyl);
   restraint(root, n, pitch);
-  if (bubble) canopy(root, width - 0.092);
+  if (bubble) canopy(root, width - 0.092, tint);
   return root;
 }
-
 // A fixed-grip single. The offset hanger leaves the loading side open.
 // The wire back, swing bar and bent footrest share the seat's outside rail.
 export function singleChair(detail) {

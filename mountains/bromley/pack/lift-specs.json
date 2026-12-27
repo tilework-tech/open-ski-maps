@@ -1,0 +1,17 @@
+{
+  "Alpine Chairlift": {
+    "demoClosed": [
+      true,
+      false
+    ]
+  },
+  "Plaza Chairlift": {
+    "demoClosed": [
+      false,
+      true
+    ]
+  },
+  "Sun Mountain Express": {
+    "detachable": true
+  }
+}

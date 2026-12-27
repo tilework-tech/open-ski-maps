@@ -1,0 +1,67 @@
+{
+  "id": "mount-snow",
+  "name": "Mount Snow",
+  "state": "Vermont",
+  "abbr": "VT",
+  "latitude": 42.96,
+  "longitude": -72.92,
+  "eastScale": 81594,
+  "southScale": 111093,
+  "radius": 6000,
+  "project": "VT_Statewide_A23",
+  "epsg": 26918,
+  "corridors": {
+    "7137330": "Catamount Trail"
+  },
+  "markers": [],
+  "accessLabels": {},
+  "featuredWays": [],
+  "vectors": {
+    "osm": "https://download.geofabrik.de/north-america/us/vermont/vermont-261226.osm.pbf",
+    "hydro": "https://hydro.nationalmap.gov/arcgis/rest/services/3DHP_all/MapServer/50/query",
+    "extent": [
+      -73.01,
+      42.89,
+      -72.83,
+      43.03
+    ],
+    "winterSports": 860260235,
+    "hiking": [],
+    "gladeAreas": [
+      1104828349,
+      1122191951,
+      1122191952,
+      1152513328,
+      1152513329,
+      1152973639,
+      1152587485,
+      1152746363,
+      1152746378,
+      1152822298,
+      1152973668,
+      1111135612
+    ],
+    "gladeWays": [],
+    "excludedLifts": {},
+    "liftOverrides": {},
+    "roadNames": [
+      "Mount Snow Road",
+      "Carinthia Road",
+      "North Access Road",
+      "South Access Road",
+      "Handle Road",
+      "Carinthia Way"
+    ],
+    "buildingLabels": {},
+    "areaOnlyTrails": [
+      1122191951,
+      1122191952,
+      1152513328,
+      1152973639
+    ],
+    "wayCorridors": []
+  },
+  "demoOpen": [
+    143903019
+  ]
+}

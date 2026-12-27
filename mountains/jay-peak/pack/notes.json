@@ -1,0 +1,62 @@
+[
+  {
+    "id": "jay-peak-1",
+    "targetType": "offmap",
+    "targetId": "576423828",
+    "title": "Beyond the ski area",
+    "body": "This mapped corridor extends into undeveloped terrain. Check posted restrictions and current conditions. The line does not establish winter access or a return route.",
+    "category": "access",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T09:00:00Z"
+  },
+  {
+    "id": "jay-peak-2",
+    "targetType": "offmap",
+    "targetId": "1365012594",
+    "title": "Beyond the ski area",
+    "body": "This mapped corridor extends into undeveloped terrain. Check posted restrictions and current conditions. The line does not establish winter access or a return route.",
+    "category": "access",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T09:00:00Z"
+  },
+  {
+    "id": "jay-peak-3",
+    "targetType": "offmap",
+    "targetId": "1365012590",
+    "title": "Beyond the ski area",
+    "body": "This mapped corridor extends into undeveloped terrain. Check posted restrictions and current conditions. The line does not establish winter access or a return route.",
+    "category": "access",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T09:00:00Z"
+  },
+  {
+    "id": "jay-peak-4",
+    "targetType": "offmap",
+    "targetId": "576428613",
+    "title": "Hiking corridor",
+    "body": "The Long Trail is mapped for context. Winter access and skiability are unverified.",
+    "category": "backcountry",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T09:00:00Z"
+  },
+  {
+    "id": "jay-peak-5",
+    "targetType": "trail",
+    "targetId": "236347411",
+    "title": "Lidar slope estimate",
+    "body": "Maximum local hillside slope along the mapped line is 53° on the 2 m grid. This measures bare earth, including banks and terrain beneath crossings. Snow cover and actual trail pitch may differ.",
+    "category": "hazard",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T09:00:00Z"
+  },
+  {
+    "id": "jay-peak-6",
+    "targetType": "trail",
+    "targetId": "236347408",
+    "title": "Lidar slope estimate",
+    "body": "Maximum local hillside slope along the mapped line is 45° on the 2 m grid. This measures bare earth, including banks and terrain beneath crossings. Snow cover and actual trail pitch may differ.",
+    "category": "hazard",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T09:00:00Z"
+  }
+]

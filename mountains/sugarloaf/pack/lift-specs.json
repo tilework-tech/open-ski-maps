@@ -1,0 +1,23 @@
+{
+  "Sugarloaf SuperQuad": {
+    "detachable": true
+  },
+  "Whiffletree SuperQuad": {
+    "detachable": true
+  },
+  "Bucksaw Express": {
+    "detachable": true
+  },
+  "Bateau T-Bar": {
+    "demoClosed": [
+      true,
+      false
+    ]
+  },
+  "Skidway": {
+    "demoClosed": [
+      false,
+      true
+    ]
+  }
+}

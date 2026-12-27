@@ -3,7 +3,8 @@ import * as T from "three";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import { batch } from "./parts.js";
 import { tower, terminal, lattice, vintageStation } from "./line.js";
-import { chair, singleChair } from "./chair.js";
+import { tram, tramStation } from "./tram.js";
+import { chair, singleChair, hoodPaint } from "./chair.js";
 import { gondola } from "./gondola.js";
 
 const assets = new Map();
@@ -46,7 +47,7 @@ function proxy(kind) {
       Math.PI,
     ).rotateZ(Math.PI / 2);
     part(
-      id === 1 ? 0x1597ff : id === 0 ? 0x374760 : silver,
+      id === 1 ? 0xff8118 : id === 0 ? 0x374760 : silver,
       -2.5,
       1.56,
       0,
@@ -61,9 +62,11 @@ function proxy(kind) {
     part(iron, 0, -4, 0, 0.88, 8, 0.88);
     part(silver, 0, -0.4, 0, 0.74, 0.52, 6.35);
     for (const s of [-1, 1]) part(iron, 0, -0.27, s * 3, 4.5, 0.59, 0.48);
-  } else if (kind === "platter") {
+  } else if (["platter", "tbar", "jbar"].includes(kind)) {
     part(iron, 0, -2, 0, 0.23, 4, 0.23);
-    part(0xd22b34, 0, -4, 0, 1, 0.15, 1);
+    if (kind === "tbar") part(0xe8572b, 0, -4, 0, 0.23, 0.24, 2.3);
+    else if (kind === "jbar") part(0xe8572b, 0, -4, 0.52, 0.23, 0.24, 1.22);
+    else part(0xd22b34, 0, -4, 0, 1, 0.15, 1);
   } else if (kind === "gondola") {
     part(iron, 0, -0.65, 0, 0.29, 1.4, 0.29);
     part(iron, 0, -3.13, 0, 2.31, 1.12, 2.09);
@@ -71,17 +74,18 @@ function proxy(kind) {
     part(silver, 0, -1.4, 0, 2.25, 0.36, 2.03);
     part(snow, 0, -2.7, 0, 2.35, 0.15, 2.13);
   } else {
-    const bubble = kind === "bubble",
-      width = bubble ? 3.5 : Number(kind.at(-1)) * 0.545 + 0.25;
+    const tint = kind.slice(0, -1),
+      width = Number(kind.at(-1)) * 0.545 + 0.25;
     part(iron, 0, -0.58, 0, 0.19, 1.16, 0.19);
     part(silver, 0, -1.12, 0, 0.17, 0.18, width);
     for (const s of [-1, 1])
       part(iron, -0.12, -2, s * (width - 0.15) * 0.5, 0.17, 1.72, 0.17);
-    part(iron, 0, -2.72, 0, 0.9, 0.3, width);
-    part(iron, -0.31, -2.31, 0, 0.32, 0.86, width);
-    if (bubble)
+    const upholstery = tint === "smoke" ? 0x1883ea : iron;
+    part(upholstery, 0, -2.72, 0, 0.9, 0.3, width);
+    part(upholstery, -0.31, -2.31, 0, 0.32, 0.86, width);
+    if (hoodPaint[tint])
       part(
-        0x0873ee,
+        hoodPaint[tint],
         0.04,
         -2.14,
         0,
@@ -101,9 +105,13 @@ export function geometry(kind, close) {
     else if (kind === "lattice") model = lattice(close);
     else if (["vault", "truss", "unload"].includes(kind))
       model = vintageStation(kind, close);
-    else if (!close || kind === "platter") model = proxy(kind);
+    else if (kind === "tram") model = tram(close);
+    else if (kind === "tramStation") model = tramStation(close);
+    else if (!close || ["tbar", "platter", "jbar"].includes(kind))
+      model = proxy(kind);
     else if (kind === "gondola") model = gondola();
-    else if (kind === "bubble") model = chair(6);
+    else if (hoodPaint[kind.slice(0, -1)])
+      model = chair(+kind.at(-1), true, kind.slice(0, -1));
     else if (kind === "tower") model = tower(2);
     else if (kind.startsWith("terminal")) model = terminal(Number(kind.at(-1)));
     else model = chair(Number(kind.at(-1)), false);

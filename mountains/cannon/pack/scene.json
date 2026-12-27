@@ -1,0 +1,285 @@
+{
+  "labels": [
+    {
+      "name": "Mount Lafayette",
+      "x": 4449,
+      "z": 254,
+      "peak": true,
+      "url": "https://www.cannonmt.com/",
+      "description": "Mount Lafayette · New Hampshire, USA"
+    },
+    {
+      "name": "Mount Lincoln",
+      "x": 4434,
+      "z": 1574,
+      "peak": true,
+      "url": "https://www.cannonmt.com/",
+      "description": "Mount Lincoln · New Hampshire, USA"
+    },
+    {
+      "name": "Cannon Mountain",
+      "x": 110,
+      "z": 701,
+      "peak": true,
+      "url": "https://www.cannonmt.com/",
+      "description": "Cannon Mountain · New Hampshire, USA"
+    },
+    {
+      "name": "Mittersill Peak",
+      "x": -659,
+      "z": -61,
+      "peak": true,
+      "url": "https://www.cannonmt.com/",
+      "description": "Mittersill Peak · New Hampshire, USA"
+    },
+    {
+      "base": true,
+      "id": "Peabody Base Lodge",
+      "osm": "way/254036858",
+      "name": "Peabody Base Lodge",
+      "x": -152,
+      "z": -1592,
+      "description": "At the foot of the Peabody Express Quad.",
+      "food": "Lafayette Cafeteria is upstairs.",
+      "services": "Main base lodge",
+      "url": "https://www.cannonmt.com/",
+      "peak": false
+    },
+    {
+      "base": true,
+      "id": "Notchview Base Lodge",
+      "osm": "way/254037275",
+      "name": "Notchview Base Lodge",
+      "x": -81,
+      "z": -1600,
+      "description": "Near Peabody Base Lodge, on the Franconia Notch side.",
+      "food": "Lafayette Cafeteria is nearby in Peabody.",
+      "services": "Day lodge",
+      "url": "https://www.cannonmt.com/",
+      "peak": false
+    },
+    {
+      "base": false,
+      "id": "Summit Lodge",
+      "osm": "way/253835930",
+      "name": "Summit Lodge",
+      "x": 126,
+      "z": 532,
+      "description": "Mountain Station, just north of Cannon Mountain’s summit.",
+      "food": "Café 4080",
+      "services": "Check summit access and hours before visiting.",
+      "url": "https://www.cannonmt.com/",
+      "peak": false
+    },
+    {
+      "base": true,
+      "id": "Tram Base Lodge",
+      "osm": "way/253847942",
+      "name": "Tram Base Lodge",
+      "x": 902,
+      "z": -788,
+      "description": "At the historical tram terminal on Tramway Drive.",
+      "food": "Tramway Country Store is mapped at the base.",
+      "services": "Tram II is retired. Check local access.",
+      "url": "https://www.cannonmt.com/",
+      "peak": false
+    }
+  ],
+  "guide": {
+    "Peabody Base Lodge": [
+      "Peabody Base Lodge",
+      "Lafayette Cafeteria is upstairs.",
+      "Check current offerings at the lodge.",
+      "Main base lodge",
+      0.9
+    ],
+    "Notchview Base Lodge": [
+      "Notchview Base Lodge",
+      "Lafayette Cafeteria is nearby in Peabody.",
+      "Check current offerings at the lodge.",
+      "Day lodge",
+      0.9
+    ],
+    "Summit Lodge": [
+      "Summit Lodge",
+      "Café 4080",
+      "Check current offerings at the lodge.",
+      "Check summit access and hours before visiting.",
+      0.9
+    ],
+    "Tram Base Lodge": [
+      "Tram Base Lodge",
+      "Tramway Country Store is mapped at the base.",
+      "Check current offerings at the lodge.",
+      "Tram II is retired. Check local access.",
+      0.9
+    ]
+  },
+  "areas": [
+    [
+      "Mount Lafayette",
+      0
+    ],
+    [
+      "Mount Lincoln",
+      1
+    ],
+    [
+      "Cannon Mountain",
+      2
+    ],
+    [
+      "Mittersill Peak",
+      3
+    ],
+    [
+      "Peabody",
+      4
+    ],
+    [
+      "Notchview",
+      5
+    ],
+    [
+      "Summit Lodge",
+      6
+    ],
+    [
+      "Tram Base",
+      7
+    ]
+  ],
+  "cameras": [
+    "Cannon",
+    "Mittersill",
+    "Tramway",
+    "Top-down",
+    "Franconia Notch"
+  ],
+  "mobileViews": [
+    [
+      -559,
+      310,
+      -570,
+      1920,
+      2440,
+      -5900
+    ]
+  ],
+  "views": [
+    [
+      -260,
+      250,
+      -492,
+      1370,
+      1340,
+      -4640
+    ],
+    [
+      -680,
+      340,
+      -600,
+      -1270,
+      1000,
+      -3000
+    ],
+    [
+      610,
+      255,
+      -90,
+      1920,
+      930,
+      -1090
+    ],
+    [
+      -40,
+      265,
+      -430,
+      0,
+      5800,
+      1
+    ],
+    [
+      2080,
+      350,
+      -170,
+      1580,
+      1920,
+      -6470
+    ]
+  ],
+  "relief": [
+    [
+      -260,
+      -492,
+      6275
+    ],
+    [
+      -680,
+      -600,
+      4260
+    ],
+    [
+      610,
+      -90,
+      2995
+    ],
+    [
+      -40,
+      -430,
+      7250
+    ],
+    [
+      2080,
+      -170,
+      8664
+    ]
+  ],
+  "readings": [
+    [
+      110,
+      701
+    ],
+    [
+      -680,
+      -600
+    ],
+    [
+      610,
+      -90
+    ],
+    [
+      -40,
+      -430
+    ],
+    [
+      2080,
+      -170
+    ]
+  ],
+  "closures": [
+    [
+      "Huckerbrook Handle Tow",
+      "Cannon Mountain Aerial Tramway II"
+    ],
+    [
+      "Brookside Triple",
+      "Cannon Mountain Aerial Tramway II"
+    ]
+  ],
+  "weather": {
+    "summit": [
+      44.15669,
+      -71.698625,
+      1243
+    ],
+    "base": [
+      44.177329,
+      -71.7019,
+      622
+    ],
+    "forecast": "https://api.weather.gov/gridpoints/GYX/21,72/forecast/hourly",
+    "station": "https://api.weather.gov/stations/KHIE/observations?limit=100"
+  },
+  "credits": "© OpenStreetMap contributors · ODbL 1.0 · Meta/WRI canopy height v2 · CC BY 4.0 · Imagery © 2016 Vantor · Open-Meteo · CC BY 4.0 and NWS Gray · USGS 3DEP and 3DHP · ESA WorldCover 2021 v200 · CC BY 4.0"
+}

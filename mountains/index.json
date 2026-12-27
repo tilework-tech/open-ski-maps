@@ -8,7 +8,7 @@
       -72.78887,
       43.61129
     ],
-    "status": "queued",
+    "status": "live",
     "vertical": 2976,
     "trails": 196,
     "lifts": 22,
@@ -25,7 +25,7 @@
       -72.84107,
       43.65068
     ],
-    "status": "queued",
+    "status": "live",
     "vertical": 1932,
     "trails": 77,
     "lifts": 7,
@@ -42,7 +42,7 @@
       -72.73328,
       43.40727
     ],
-    "status": "queued",
+    "status": "live",
     "vertical": 2164,
     "trails": 139,
     "lifts": 21,
@@ -93,7 +93,7 @@
       -72.93824,
       43.22107
     ],
-    "status": "queued",
+    "status": "live",
     "vertical": 1290,
     "trails": 67,
     "lifts": 8,
@@ -110,7 +110,7 @@
       -72.76431,
       43.19555
     ],
-    "status": "queued",
+    "status": "live",
     "vertical": 1475,
     "trails": 69,
     "lifts": 6,
@@ -127,7 +127,7 @@
       -72.91127,
       44.15237
     ],
-    "status": "queued",
+    "status": "live",
     "vertical": 2552,
     "trails": 142,
     "lifts": 18,
@@ -144,11 +144,11 @@
       -72.9073,
       43.10123
     ],
-    "status": "queued",
+    "status": "live",
     "vertical": 1892,
     "trails": 159,
     "lifts": 17,
-    "glades": false,
+    "glades": true,
     "night": false,
     "source": "https://openskimap.org/?obj=29d4f3257670a7a1101c27d7df60cb103d5dcd6c"
   },
@@ -161,7 +161,7 @@
       -72.92452,
       44.19752
     ],
-    "status": "queued",
+    "status": "live",
     "vertical": 1982,
     "trails": 79,
     "lifts": 5,
@@ -178,7 +178,7 @@
       -72.90706,
       42.96006
     ],
-    "status": "queued",
+    "status": "live",
     "vertical": 1648,
     "trails": 121,
     "lifts": 19,
@@ -195,7 +195,7 @@
       -72.85353,
       44.39585
     ],
-    "status": "planned",
+    "status": "live",
     "vertical": 1556,
     "trails": 85,
     "lifts": 6,
@@ -212,7 +212,7 @@
       -72.7899,
       44.52828
     ],
-    "status": "planned",
+    "status": "live",
     "vertical": 2335,
     "trails": 155,
     "lifts": 12,
@@ -229,7 +229,7 @@
       -72.77006,
       44.57326
     ],
-    "status": "planned",
+    "status": "live",
     "vertical": 2532,
     "trails": 111,
     "lifts": 9,
@@ -246,10 +246,10 @@
       -71.63949,
       44.04571
     ],
-    "status": "planned",
+    "status": "live",
     "vertical": 2186,
-    "trails": 89,
-    "lifts": 12,
+    "trails": 91,
+    "lifts": 11,
     "glades": true,
     "night": false,
     "source": "https://openskimap.org/?obj=84db66751dfc13969441d94cb66617193fe7407d"
@@ -263,7 +263,7 @@
       -71.70202,
       44.16851
     ],
-    "status": "planned",
+    "status": "live",
     "vertical": 2155,
     "trails": 114,
     "lifts": 9,
@@ -280,7 +280,7 @@
       -71.5407,
       43.96045
     ],
-    "status": "planned",
+    "status": "live",
     "vertical": 1990,
     "trails": 84,
     "lifts": 10,
@@ -297,7 +297,7 @@
       -71.46864,
       44.25093
     ],
-    "status": "planned",
+    "status": "live",
     "vertical": 1394,
     "trails": 113,
     "lifts": 9,
@@ -314,7 +314,7 @@
       -73.88272,
       44.3621
     ],
-    "status": "planned",
+    "status": "live",
     "vertical": 3154,
     "trails": 101,
     "lifts": 11,
@@ -331,9 +331,9 @@
       -72.51268,
       44.93527
     ],
-    "status": "planned",
+    "status": "live",
     "vertical": 1986,
-    "trails": 101,
+    "trails": 100,
     "lifts": 9,
     "glades": true,
     "night": false,
@@ -348,7 +348,7 @@
       -70.31583,
       45.04904
     ],
-    "status": "planned",
+    "status": "live",
     "vertical": 2767,
     "trails": 145,
     "lifts": 15,
@@ -552,7 +552,7 @@
       -70.87787,
       44.47472
     ],
-    "status": "planned",
+    "status": "live",
     "vertical": 2317,
     "trails": 146,
     "lifts": 20,

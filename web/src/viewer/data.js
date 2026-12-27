@@ -1,3 +1,4 @@
+import { decodeGrid } from "./grid";
 import { unzlibSync } from "fflate";
 // One active terrain at a time. Live bindings let all render passes share the same grids.
 export let h,
@@ -19,12 +20,16 @@ export function activate(pack) {
     lifts: osm.lifts.map((l) => ({ ...l, ...scene.liftStyles?.[l.name] })),
   };
   const raw = pack.field;
-  const decode = (s) =>
-    unzlibSync(Uint8Array.from(atob(s), (c) => c.charCodeAt(0)));
-  h = new Uint16Array(decode(raw.h).buffer);
-  far = new Uint16Array(decode(raw.far).buffer);
-  flags = decode(raw.flags);
-  slope = decode(raw.slope);
+  const bytes = (s) => Uint8Array.fromBase64
+    ? Uint8Array.fromBase64(s)
+    : Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+  const elevationGrid = (s, size) => raw.predicted
+    ? decodeGrid(bytes(s), {size, type: "uint16"})
+    : new Uint16Array(unzlibSync(bytes(s)).buffer);
+  h = elevationGrid(raw.h, 1201);
+  far = elevationGrid(raw.far, 321);
+  flags = unzlibSync(bytes(raw.flags));
+  slope = unzlibSync(bytes(raw.slope));
   if (
     h.length !== 1201 ** 2 ||
     far.length !== 321 ** 2 ||

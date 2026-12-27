@@ -37,6 +37,10 @@ export function showLodge(panel, f, state, feet, official, clear) {
     '<h4>Report crowd / line</h4><div class="choices"></div><div role="status"></div>';
   const q = (s) => panel.querySelector(s);
   q("h2").textContent = name;
+  if (scene.lodgeFields)
+    scene.lodgeFields.forEach((name, i) => {
+      panel.querySelectorAll(":scope > h4")[i].textContent = name;
+    });
   const paragraphs = panel.querySelectorAll(":scope > p");
   [food, bar, services].forEach(
     (text, i) => (paragraphs[i].textContent = text),

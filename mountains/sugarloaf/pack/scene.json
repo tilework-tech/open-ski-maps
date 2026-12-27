@@ -1,0 +1,191 @@
+{
+  "labels": [
+    {
+      "key": "Sugarloaf Base Lodge",
+      "near": "Sugarloaf SuperQuad",
+      "description": "The SuperQuad leaves from the west side of the base area. Whiffletree serves the eastern side.",
+      "lodge": true,
+      "base": true,
+      "name": "Sugarloaf Base Lodge",
+      "url": "https://www.sugarloaf.com/",
+      "x": 413,
+      "z": -2509,
+      "peak": false
+    },
+    {
+      "key": "Bullwinkles",
+      "near": "Bucksaw Express",
+      "description": "This on-mountain stop is close to the upper end of Bucksaw Express, above West Mountain.",
+      "lodge": true,
+      "base": false,
+      "name": "Bullwinkle’s",
+      "url": "https://www.sugarloaf.com/",
+      "x": -1072,
+      "z": -1454,
+      "peak": false
+    },
+    {
+      "key": "Burnt Hill",
+      "name": "Burnt Mountain · Burnt Hill",
+      "description": "OSM labels the high point east of Brackett Basin as Burnt Hill.",
+      "url": "https://www.sugarloaf.com/",
+      "x": 2421,
+      "z": -518,
+      "peak": true
+    },
+    {
+      "key": "Sugarloaf Mountain",
+      "description": "Geographic summit. Heights use USGS ground elevations.",
+      "name": "Sugarloaf Mountain",
+      "url": "https://www.sugarloaf.com/",
+      "x": -8,
+      "z": -90,
+      "peak": true
+    }
+  ],
+  "cameras": [
+    "All terrain",
+    "Snowfields",
+    "West Mountain",
+    "Top-down",
+    "Burnt Mountain"
+  ],
+  "views": [
+    [
+      -396,
+      -183,
+      -2004,
+      -458,
+      3259,
+      -6895
+    ],
+    [
+      50,
+      830,
+      -180,
+      570,
+      730,
+      -1410
+    ],
+    [
+      -1230,
+      175,
+      -2380,
+      -890,
+      1000,
+      -2010
+    ],
+    [
+      20,
+      300,
+      -1690,
+      0,
+      7330,
+      1
+    ],
+    [
+      1620,
+      480,
+      -1050,
+      1500,
+      1420,
+      -2430
+    ]
+  ],
+  "mobileViews": [
+    [
+      -550,
+      -13,
+      -1913,
+      -504,
+      3583,
+      -7581
+    ],
+    null,
+    null,
+    null,
+    null
+  ],
+  "relief": [
+    [
+      -396,
+      -2004,
+      5300
+    ],
+    [
+      50,
+      -180,
+      1560
+    ],
+    [
+      -1230,
+      -2380,
+      2600
+    ],
+    [
+      20,
+      -1690,
+      5520
+    ],
+    [
+      1620,
+      -1050,
+      3250
+    ]
+  ],
+  "readings": [
+    [
+      -396,
+      -2004
+    ],
+    [
+      50,
+      -180
+    ],
+    [
+      -1230,
+      -2380
+    ],
+    [
+      20,
+      -1690
+    ],
+    [
+      1620,
+      -1050
+    ]
+  ],
+  "areas": [
+    [
+      "Sugarloaf Base Lodge",
+      0
+    ],
+    [
+      "Bullwinkle’s",
+      1
+    ],
+    [
+      "Burnt Mountain · Burnt Hill",
+      2
+    ],
+    [
+      "Sugarloaf Mountain",
+      3
+    ]
+  ],
+  "weather": {
+    "summit": [
+      45.0318106,
+      -70.3131008,
+      1288
+    ],
+    "base": [
+      45.0535625,
+      -70.3077465,
+      536
+    ],
+    "forecast": "https://api.weather.gov/gridpoints/GYX/59,120/forecast/hourly",
+    "station": "https://api.weather.gov/stations/K8B0/observations?limit=240"
+  },
+  "credits": "USGS 3DEP ME_WesternMtns_B24 · 3DHP · 3DEP · Canopy adapted from Meta and WRI (2026) CC BY 4.0 · imagery © 2016 Vantor · Open-Meteo CC BY 4.0 · NWS GYX / K8B0"
+}

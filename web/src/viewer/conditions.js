@@ -190,7 +190,7 @@ export function summarize(models, forecast, observations = []) {
       time: iso(times[i]),
       summit: values(summitHour),
       base: values(baseHour),
-      rutland: station?.textDescription || null,
+      regional: station?.textDescription || null,
     };
   });
   return {

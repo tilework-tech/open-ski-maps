@@ -9,7 +9,7 @@ export default defineConfig({
   expect: { timeout: 15000 },
   use: {
     baseURL: process.env.SITE_URL || 'http://localhost:5173',
-    launchOptions: { args: ['--enable-unsafe-swiftshader'] },
+    launchOptions: { executablePath: process.env.CHROME, args: ['--enable-unsafe-swiftshader'] },
   },
   projects: [
     { name: 'desktop', use: { viewport: { width: 1440, height: 920 } } },

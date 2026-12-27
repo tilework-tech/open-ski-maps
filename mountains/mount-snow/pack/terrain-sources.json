@@ -1,0 +1,91 @@
+{
+  "canopy": {
+    "tiles": {
+      "0302332000": "https://dataforgood-fb-data.s3.amazonaws.com/forests/v2/global/dinov3_global_chm_v2_ml3/chm/0302332000.tif"
+    },
+    "pixels": 9437184,
+    "gapFillTiles": {},
+    "gapFillPixels": 0,
+    "gapFillTreeClassPixels": 0,
+    "dense": 7759038,
+    "sparse": 461710,
+    "open": 1216436,
+    "smoothingSigmaPixels": 0.85,
+    "thresholdsM": [
+      4.5,
+      8
+    ]
+  },
+  "distant": {
+    "tiles": {
+      "n43w074": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n43w074/USGS_1_n43w074.tif",
+      "n44w074": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n44w074/USGS_1_n44w074.tif",
+      "n43w073": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n43w073/USGS_1_n43w073.tif",
+      "n44w073": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n44w073/USGS_1_n44w073.tif"
+    },
+    "resolutionArcSec": 1,
+    "spacingM": 125,
+    "cells": 103041
+  },
+  "terrain": {
+    "query": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer/query?geometry=-72.99353481873668,42.90599119656504,-72.84646518126333,43.01400880343496&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=Name,URL,OBJECTID,VerticalDatum,AcquisitionDate,Cdate,pubdate&returnGeometry=false&f=json",
+    "tiles": {
+      "x66y477": {
+        "Name": "VT_Statewide_A23",
+        "URL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VT_Statewide_A23/TIFF/USGS_1M_18_x66y477_VT_Statewide_A23.tif",
+        "OBJECTID": 17054,
+        "VerticalDatum": "North American Vertical Datum of 1988 (NAVD 88)",
+        "AcquisitionDate": 1683936000000,
+        "Cdate": null,
+        "pubdate": 20260331
+      },
+      "x66y476": {
+        "Name": "VT_Statewide_A23",
+        "URL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VT_Statewide_A23/TIFF/USGS_1M_18_x66y476_VT_Statewide_A23.tif",
+        "OBJECTID": 62911,
+        "VerticalDatum": "North American Vertical Datum of 1988 (NAVD 88)",
+        "AcquisitionDate": 1683936000000,
+        "Cdate": null,
+        "pubdate": 20260331
+      },
+      "x67y476": {
+        "Name": "VT_Statewide_A23",
+        "URL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VT_Statewide_A23/TIFF/USGS_1M_18_x67y476_VT_Statewide_A23.tif",
+        "OBJECTID": 115727,
+        "VerticalDatum": "North American Vertical Datum of 1988 (NAVD 88)",
+        "AcquisitionDate": 1683936000000,
+        "Cdate": null,
+        "pubdate": 20260331
+      },
+      "x67y477": {
+        "Name": "VT_Statewide_A23",
+        "URL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VT_Statewide_A23/TIFF/USGS_1M_18_x67y477_VT_Statewide_A23.tif",
+        "OBJECTID": 119875,
+        "VerticalDatum": "North American Vertical Datum of 1988 (NAVD 88)",
+        "AcquisitionDate": 1683936000000,
+        "Cdate": null,
+        "pubdate": 20260331
+      }
+    },
+    "bounds": [
+      -72.99353481873668,
+      42.90599119656504,
+      -72.84646518126333,
+      43.01400880343496
+    ],
+    "epsg": 26918,
+    "spacingM": 10,
+    "displayCells": 1442401,
+    "analysisSpacingM": 2,
+    "analysisCellsWithMargin": 38378025,
+    "cliffCellsWithMargin2m": 10579,
+    "cliffCells10m": 2380,
+    "slopeAbove32Cells10m": 8797,
+    "slopeAbove38Cells10m": 1775,
+    "elevationM": [
+      471.72528076171875,
+      1096.5599365234375
+    ],
+    "maxDisplaySlope": 58.0
+  }
+}

@@ -1,0 +1,223 @@
+{
+  "id": "loon",
+  "slug": "loon",
+  "name": "Loon Mountain",
+  "shortName": "Loon",
+  "latitude": 44.046,
+  "longitude": -71.637,
+  "eastScale": 80150,
+  "southScale": 111100,
+  "radius": 6000,
+  "order": 2,
+  "url": "https://www.loonmtn.com/",
+  "region": "New Hampshire, USA",
+  "schema": "OpenSkiMountainPack",
+  "version": 1,
+  "format": "OpenSkiMountainPack v1",
+  "statusSource": "sample-until-resort-feed",
+  "corridors": {
+    "7729117": "Lincoln Woods Trail",
+    "7966757": "Pemi East Side Trail",
+    "7729123": "Osseo Trail"
+  },
+  "hikingWays": [
+    234166423,
+    1505292682,
+    41253026,
+    376690835,
+    376690836,
+    376690837,
+    376690838,
+    376690839,
+    376690840
+  ],
+  "tourWays": [],
+  "excludedLifts": [
+    143797779
+  ],
+  "extraPistes": [
+    143801113,
+    461623137
+  ],
+  "gradeOverrides": {},
+  "gladeWays": [],
+  "uphill": [],
+  "bubbles": {
+    "931207835": true
+  },
+  "terminals": {
+    "931207835": 1,
+    "143797792": 2,
+    "143797802": 2,
+    "18840637": 2
+  },
+  "occupancy": {},
+  "historicalLifts": [],
+  "extraLifts": [],
+  "liftNames": {
+    "18840853": "White Mountain Express Gondola"
+  },
+  "detachable": [
+    931207835,
+    143797792,
+    143797802,
+    18840637,
+    18840853
+  ],
+  "sourceOSM": "https://download.geofabrik.de/north-america/us/new-hampshire/new-hampshire-261226.osm.pbf",
+  "osmState": "new-hampshire",
+  "peaks": [
+    11374279245,
+    357730471,
+    357730778
+  ],
+  "resortBounds": [
+    -71.666,
+    44.031,
+    -71.614,
+    44.059
+  ],
+  "winterSports": 334246239,
+  "roads": [
+    "Kancamagus Highway",
+    "Main Street",
+    "South Peak Road",
+    "Loon Mountain Road",
+    "Loon Brook Road",
+    "South Mountain Road"
+  ],
+  "baseLodges": [
+    2612890145,
+    234433545,
+    2612890150
+  ],
+  "lodges": [
+    [
+      2612890145,
+      "Governor Adams Lodge",
+      "On Loon Brook Road, beside Kancamagus 8.",
+      "Governor’s Pavilion is mapped next door.",
+      "Base lodge at the western end of the main base"
+    ],
+    [
+      234433545,
+      "Octagon Lodge",
+      "By the lower gondola station and Seven Brothers Express.",
+      "Check the lodge for current dining options.",
+      "Gondola base lodge"
+    ],
+    [
+      2612876223,
+      "Camp III Lodge",
+      "At the foot of the North Peak lift.",
+      "Mid-mountain restaurant",
+      "Check North Peak access before setting out."
+    ],
+    [
+      2612890150,
+      "South Peak · Pemigewasset Base Camp",
+      "Beside Lincoln Express at the South Peak base.",
+      "Check Base Camp for current dining options.",
+      "Access from South Peak Road"
+    ],
+    [
+      234434479,
+      "Summit Lodge",
+      "By the upper gondola terminal on West Peak.",
+      "Summit restaurant",
+      "Check gondola access before visiting."
+    ]
+  ],
+  "sampleClosed": [
+    143797791,
+    455840260
+  ],
+  "summit": 11374279245,
+  "nws": [
+    "https://api.weather.gov/gridpoints/GYX/24,67/forecast/hourly",
+    "https://api.weather.gov/gridpoints/GYX/24,68/forecast/hourly"
+  ],
+  "retirementSource": "https://unofficialnetworks.com/2026/08/16/loon-little-sister-retirement/",
+  "station": "KHIE",
+  "views": [
+    [
+      "Loon",
+      -70,
+      -60,
+      -100,
+      -1140,
+      1510,
+      -4890
+    ],
+    [
+      "North Peak",
+      1120,
+      45,
+      360,
+      -330,
+      760,
+      -2490
+    ],
+    [
+      "South Peak",
+      -990,
+      -160,
+      650,
+      -2220,
+      1250,
+      -2370
+    ],
+    [
+      "Top-down",
+      -110,
+      -90,
+      -90,
+      0,
+      5960,
+      1
+    ],
+    [
+      "Gondola",
+      640,
+      -12,
+      -140,
+      560,
+      870,
+      -3010
+    ]
+  ],
+  "portrait": [
+    -570,
+    -65,
+    0,
+    -1550,
+    3370,
+    -8030
+  ],
+  "areaNames": [
+    "Governor Adams",
+    "Octagon",
+    "Camp III",
+    "South Peak Base",
+    "Summit Lodge"
+  ],
+  "credits": {
+    "osm": "© OpenStreetMap contributors · ODbL 1.0",
+    "canopy": "Meta/WRI canopy height v2 · CC BY 4.0 · Imagery © 2016 Vantor",
+    "weather": "Open-Meteo · CC BY 4.0 and NWS Gray",
+    "terrain": "USGS 3DEP and 3DHP"
+  },
+  "references": {
+    "worldcover": "ESA WorldCover 2021 v200 · CC BY 4.0",
+    "stations": [
+      "https://api.weather.gov/points/44.0349,-71.6207",
+      "https://api.weather.gov/points/44.0553,-71.6351"
+    ],
+    "retired": "https://unofficialnetworks.com/2026/08/16/loon-little-sister-retirement/",
+    "transfer": "https://liftblog.com/tag/loon-mountain/page/4/",
+    "bubble": "https://www.engelberth.com/loon-mountain-resorts-kancamagus-8-grand-opening/"
+  },
+  "transferLifts": [
+    242368822
+  ]
+}

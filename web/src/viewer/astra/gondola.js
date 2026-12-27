@@ -3,7 +3,7 @@ import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js'
 
 export function gondola(){
   const group=new T.Group()
-  group.name='K-1 • Cabin 53'
+  group.name='Gondola'
   const v=(...xyz)=>new T.Vector3(...xyz)
   const coat=(color,metalness=.18,roughness=.38,extra={})=>new T.MeshStandardMaterial({color,metalness,roughness,...extra})
   const midnight=coat(0x192832), enamel=coat(0x334e60,.44,.28), edge=coat(0x597487,.48,.26)
@@ -57,49 +57,6 @@ export function gondola(){
     geo.computeVertexNormals()
     put(geo,m)
   }
-  function lettering(map){
-    // Draw a connected, inclined wordmark with contrasting thick and fine strokes.
-    function stroke(points,w){
-      for(let i=1;i<points.length;i++){
-        const [a,b]=points[i-1],[c,d]=points[i],len=Math.hypot(d-b,c-a)
-        if(!len)continue
-        const u=(d-b)*w/len,h=(a-c)*w/len
-        decal(white,[[a+u,b+h],[a-u,b-h],[c-u,d-h],[c+u,d+h]],map)
-      }
-    }
-    let offset=-.535
-    const pen=(x,y)=>[offset+.021*x+.008*y,-3.165+.019*y]
-    for(const ch of 'Killington'){
-      const line=(w,...pts)=>stroke(pts.map(([x,y])=>pen(x,y)),w)
-      const down=(x,y=5)=>line(.014,[x,y],[x,.7],[x+.8,0],[x+2,.4],[x+3,1.6])
-      const oval=()=>line(.008,[4,4],[3,5],[1.5,5],[0,3.7],[0,1],[1,0],[2.4,0],[4,1.6],[4,4])
-      if(ch==='K'){
-        line(.014,[1,8],[0,1],[-1,0],[-2,0])
-        line(.006,[-4,5],[-4,6.7],[-2.5,8],[1,8])
-        line(.008,[6,8],[4.5,7.6],[1,4],[0,4])
-        line(.014,[1,4],[4,0],[5,.3],[6,1.6])
-      }
-      if(ch==='l'||ch==='i'||ch==='t'){
-        down(0,ch==='i'?5:8)
-        if(ch==='t')line(.006,[-1.6,5],[2.4,5])
-        if(ch==='i')line(.013,[0,6.6],[0,7.6])
-      }
-      if(ch==='n'){
-        line(.013,[0,5],[0,0])
-        line(.007,[0,2.4],[2.6,5],[3.5,5],[4,4.4])
-        down(4,4.5)
-      }
-      if(ch==='o'||ch==='g'){
-        oval()
-        line(.012,[.1,3.9],[.1,1])
-        if(ch==='g'){
-          line(.012,[4,5],[4,-1.6],[3,-3],[1,-3])
-          line(.006,[1,-3],[0,-2],[1,-1],[6,1])
-        }else line(.006,[4,3],[5.5,2.5],[6.2,3])
-      }
-      offset+=.021*({K:7,i:3.5,l:3.5,n:7,g:7,t:4,o:6}[ch])
-    }
-  }
   for(const side of signs){
     // Glazed end walls and the two sliding door leaves.
     for(const end of [true,false]){
@@ -121,14 +78,7 @@ export function gondola(){
         }))
       }
       if(end){
-        lettering((x,y)=>point(x,y,.007))
-        const badge=(x,y)=>point(x*.18-.735,y*.195-3.045,.042)
-        const shield=[[-1,1],[1,1],[1,-.24],[.85,-.65],[.55,-.98],[0,-1.2],[-.55,-.98],[-.85,-.65],[-1,-.24]]
-        decal(white,shield,(x,y)=>point(x*.18-.735,y*.195-3.045,.014))
-        decal(midnight,shield, (x,y)=>point(x*.15-.735,y*.162-3.045,.029))
-        decal(blue,[[-.52,.57],[.52,.57],[.52,.21],[0,.45],[-.52,.21]],badge)
-        decal(green,[[-.52,.08],[0,.38],[.52,.08],[.52,-.25],[0,.05],[-.52,-.25]],badge)
-        decal(white,[[-.52,-.58],[0,-.24],[.52,-.58]],badge)
+        decal(white,[[-.48,-3.21],[0,-2.86],[.48,-3.21],[0,-3.04]],(x,y)=>point(x,y,.007))
         for(const [i,segments] of ['acdfg','abcdg'].entries()){
           const map=(x,y)=>point(.687+i*.092+x*.063,y*.09-3.666,.006)
           for(const [k,x,y,w,h] of [['a',0,.87,1,.13],['b',.84,.43,.16,.57],['c',.84,0,.16,.5],['d',0,0,1,.13],['f',0,.43,.17,.57],['g',0,.43,1,.14]])

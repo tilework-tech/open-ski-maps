@@ -1,0 +1,19 @@
+{
+  "summit": [
+    42.9592534,
+    -72.9237615,
+    1096
+  ],
+  "base": [
+    42.9679024,
+    -72.8944122,
+    604
+  ],
+  "grid": "ALY/97,82",
+  "station": "KDDH",
+  "points": [
+    "Mount Snow",
+    "Main Base Lodge"
+  ],
+  "source": "OSM node 356555273 and way 255720183. USGS 3DEP ground samples on the map grid. NWS /points summit grid and observation station list."
+}

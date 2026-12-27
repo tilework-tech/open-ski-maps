@@ -1,0 +1,177 @@
+{
+  "format": "OpenSkiMountainPack v1",
+  "region": "Vermont, USA",
+  "schema": "OpenSkiMountainPack",
+  "version": 1,
+  "statusSource": "sample-until-resort-feed",
+  "credits": {
+    "osm": "© OpenStreetMap contributors · ODbL 1.0",
+    "canopy": "Meta/WRI canopy height v2 · CC BY 4.0 · Imagery © 2016 Vantor",
+    "weather": "Open-Meteo · CC BY 4.0 and NWS Burlington",
+    "terrain": "USGS 3DEP and 3DHP"
+  },
+  "radius": 6000,
+  "slug": "smugglers-notch",
+  "id": "smugglers-notch",
+  "eastScale": 79428,
+  "southScale": 111124,
+  "latitude": 44.575,
+  "longitude": -72.79,
+  "order": 2,
+  "name": "Smugglers’ Notch Resort",
+  "shortName": "Smuggs",
+  "corridors": {
+    "7129170": "Sterling Pond Trail",
+    "7137330": "Catamount Trail",
+    "391736": "Long Trail"
+  },
+  "nws": [
+    "https://api.weather.gov/gridpoints/BTV/103,63/forecast/hourly",
+    "https://api.weather.gov/gridpoints/BTV/102,63/forecast/hourly"
+  ],
+  "views": [
+    [
+      "Smugglers’ Notch",
+      1340,
+      -110,
+      80,
+      -4880,
+      2100,
+      -4670
+    ],
+    [
+      "Madonna",
+      1900,
+      158,
+      900,
+      -1850,
+      970,
+      -1570
+    ],
+    [
+      "Sterling",
+      1260,
+      185,
+      1060,
+      200,
+      1020,
+      -2300
+    ],
+    [
+      "Top-down",
+      1460,
+      85,
+      15,
+      0,
+      6230,
+      1
+    ],
+    [
+      "Morse Mountain",
+      1110,
+      -205,
+      -1040,
+      -2210,
+      1010,
+      -1130
+    ]
+  ],
+  "portrait": [
+    1450,
+    100,
+    250,
+    -6030,
+    2710,
+    -5020
+  ],
+  "url": "https://www.smuggs.com/",
+  "resortBoundary": 1228354294,
+  "resortBounds": [
+    -72.7867371,
+    44.5566862,
+    -72.753349,
+    44.589718
+  ],
+  "peaks": [
+    356553783,
+    356553885
+  ],
+  "summit": 356553783,
+  "lodges": [
+    [
+      51348233,
+      "Base Lodge",
+      "Between the Madonna and Sterling doubles.",
+      "Base Lodge Cafeteria and Black Bear Tavern",
+      "125 Sterling Drive"
+    ],
+    [
+      979432329,
+      "The Village Lodge",
+      "At the foot of Morse Mountain, beside the Village Lift.",
+      "Morse Mountain Grille nearby",
+      "121 Village Center Drive"
+    ]
+  ],
+  "baseLodges": [
+    51348233,
+    979432329
+  ],
+  "roads": [
+    "Vermont Route 108 South",
+    "Sterling Drive",
+    "Village Center Drive",
+    "Morse Drive",
+    "Mogul Mouse Drive"
+  ],
+  "sampleClosed": [
+    46349729,
+    46370886
+  ],
+  "uphill": [],
+  "bubbles": {},
+  "terminals": {},
+  "gladeWays": [
+    910849800
+  ],
+  "gradeOverrides": {
+    "841354958": "expert"
+  },
+  "excludedLifts": [],
+  "extraPistes": [
+    841354958
+  ],
+  "liftNames": {
+    "19699972": "Madonna I",
+    "46349729": "Madonna II",
+    "841354960": "Unnamed magic carpet"
+  },
+  "occupancy": {
+    "46349729": 2,
+    "46349737": 2,
+    "46370296": 2,
+    "46370886": 2,
+    "46371620": 2
+  },
+  "liftTypes": {
+    "46371620": "t-bar"
+  },
+  "localGrades": {
+    "841354958": "Triple black diamond"
+  },
+  "references": {
+    "notch": "https://www.vtstateparks.com/parks/smugglers-notch",
+    "blackHole": "https://www.onthesnow.com/northern-vermont/smugglers-notch-resort/trailmap",
+    "sterlingTBar": "https://liftblog.com/sterling-t-bar-smugglers-notch-vt/",
+    "worldcover": "ESA WorldCover 2021 v200 · CC BY 4.0",
+    "boundary": "https://www.openstreetmap.org/way/1228354294",
+    "osm": "https://download.geofabrik.de/north-america/us/vermont/vermont-261226.osm.pbf",
+    "lifts": "https://www.skiresort.info/ski-resort/smugglers-notch/ski-lifts/"
+  },
+  "areaNames": [
+    "Base Lodge",
+    "Village Lodge",
+    "Madonna Peak",
+    "Morse Mountain"
+  ]
+}

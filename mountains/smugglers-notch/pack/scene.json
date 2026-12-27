@@ -1,0 +1,211 @@
+{
+  "labels": [
+    {
+      "name": "Madonna Peak",
+      "x": 2504,
+      "z": 1518,
+      "peak": true,
+      "url": "https://www.smuggs.com/",
+      "description": "Madonna Peak · Vermont, USA"
+    },
+    {
+      "name": "Morse Mountain",
+      "x": 3035,
+      "z": -160,
+      "peak": true,
+      "url": "https://www.smuggs.com/",
+      "description": "Morse Mountain · Vermont, USA"
+    },
+    {
+      "base": true,
+      "id": "Base Lodge",
+      "osm": "way/51348233",
+      "name": "Base Lodge",
+      "x": 1214,
+      "z": 294,
+      "description": "Between the Madonna and Sterling doubles.",
+      "food": "Base Lodge Cafeteria and Black Bear Tavern",
+      "services": "125 Sterling Drive",
+      "url": "https://www.smuggs.com/",
+      "peak": false
+    },
+    {
+      "base": true,
+      "id": "The Village Lodge",
+      "osm": "way/979432329",
+      "name": "The Village Lodge",
+      "x": 242,
+      "z": -1528,
+      "description": "At the foot of Morse Mountain, beside the Village Lift.",
+      "food": "Morse Mountain Grille nearby",
+      "services": "121 Village Center Drive",
+      "url": "https://www.smuggs.com/",
+      "peak": false
+    }
+  ],
+  "guide": {
+    "Base Lodge": [
+      "Base Lodge",
+      "Base Lodge Cafeteria and Black Bear Tavern",
+      "Check current offerings at the lodge.",
+      "125 Sterling Drive",
+      0.9
+    ],
+    "The Village Lodge": [
+      "The Village Lodge",
+      "Morse Mountain Grille nearby",
+      "Check current offerings at the lodge.",
+      "121 Village Center Drive",
+      0.9
+    ]
+  },
+  "areas": [
+    [
+      "Madonna Peak",
+      0
+    ],
+    [
+      "Morse Mountain",
+      1
+    ],
+    [
+      "Base Lodge",
+      2
+    ],
+    [
+      "The Village Lodge",
+      3
+    ]
+  ],
+  "cameras": [
+    "Smugglers’ Notch",
+    "Madonna",
+    "Sterling",
+    "Top-down",
+    "Morse Mountain"
+  ],
+  "mobileViews": [
+    [
+      1450,
+      100,
+      250,
+      -6030,
+      2710,
+      -5020
+    ]
+  ],
+  "views": [
+    [
+      1340,
+      -110,
+      80,
+      -4880,
+      2100,
+      -4670
+    ],
+    [
+      1900,
+      158,
+      900,
+      -1850,
+      970,
+      -1570
+    ],
+    [
+      1260,
+      185,
+      1060,
+      200,
+      1020,
+      -2300
+    ],
+    [
+      1460,
+      85,
+      15,
+      0,
+      6230,
+      1
+    ],
+    [
+      1110,
+      -205,
+      -1040,
+      -2210,
+      1010,
+      -1130
+    ]
+  ],
+  "relief": [
+    [
+      1340,
+      80,
+      8842
+    ],
+    [
+      1900,
+      900,
+      3266
+    ],
+    [
+      1260,
+      1060,
+      3155
+    ],
+    [
+      1460,
+      15,
+      7788
+    ],
+    [
+      1110,
+      -1040,
+      3350
+    ]
+  ],
+  "readings": [
+    [
+      2504,
+      1518
+    ],
+    [
+      1900,
+      900
+    ],
+    [
+      1260,
+      1060
+    ],
+    [
+      1460,
+      15
+    ],
+    [
+      1110,
+      -1040
+    ]
+  ],
+  "closures": [
+    [
+      "Madonna II"
+    ],
+    [
+      "Morse Highlands Lift"
+    ]
+  ],
+  "weather": {
+    "summit": [
+      44.56134,
+      -72.758475,
+      1113
+    ],
+    "base": [
+      44.572354,
+      -72.774716,
+      495
+    ],
+    "forecast": "https://api.weather.gov/gridpoints/BTV/103,63/forecast/hourly",
+    "station": "https://api.weather.gov/stations/KMVL/observations?limit=240"
+  },
+  "credits": "© OpenStreetMap contributors · ODbL 1.0 · Meta/WRI canopy height v2 · CC BY 4.0 · Imagery © 2016 Vantor · Open-Meteo · CC BY 4.0 and NWS Burlington · USGS 3DEP and 3DHP · ESA WorldCover 2021 v200 · CC BY 4.0"
+}

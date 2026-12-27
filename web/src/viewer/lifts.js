@@ -33,8 +33,10 @@ function layout(lift, height) {
   if (lift.clearance)
     stations[0].y = height(stations[0].x, stations[0].z) + lift.clearance;
   // Leave space for both bullwheels inside a shared mid-station.
-  if (lift.stage) {
-    const start = lift.stage === 2;
+  if (lift.stage || lift.sharedStage) {
+    if (lift.sharedStage === 1)
+      stations[0].y = height(stations[0].x, stations[0].z) + 39;
+    const start = (lift.stage ?? lift.sharedStage) === 2;
     const center = stations.at(start ? 0 : -1),
       toward = stations.at(start ? 1 : -2);
     const shift = Math.min(0.4, 29 / center.distanceTo(toward));
@@ -133,10 +135,51 @@ function loop(points, detachable) {
   return { segments, length };
 }
 
+// Distance along the centerline keeps the two track ropes synchronized on bends.
+function tramLines(points, path) {
+  return [1, -1].map((side) => {
+    const strand = points.map((p, i) => {
+      const yaw = heading(
+        points[Math.max(0, i - 1)],
+        points[Math.min(points.length - 1, i + 1)],
+      );
+      return new T.Vector3(
+        p.x + side * lane * Math.sin(yaw),
+        p.y,
+        p.z + side * lane * Math.cos(yaw),
+      );
+    });
+    let length = 0;
+    const segments = strand.slice(1).map((b, i) => {
+      const a = strand[i],
+        start = length,
+        distance = points[i].distanceTo(points[i + 1]);
+      length += distance;
+      return { a, b, start, distance, yaw: heading(a, b) };
+    });
+    return {
+      cycle: ["tram"],
+      path,
+      segments,
+      length,
+      n: 1,
+      speed: 30,
+      side,
+      offset: length / 3,
+    };
+  });
+}
+
 function component(lift) {
+  if (["cable_car", "tramway"].includes(lift.type)) return "tram";
+  if (lift.type === "t-bar") return "tbar";
   if (lift.type === "gondola") return "gondola";
   if (lift.type === "platter") return "platter";
-  if (lift.bubble) return "bubble";
+  if (lift.type === "j-bar") return "jbar";
+  if (lift.bubble) {
+    const tint = lift.bubble === true ? "blue" : lift.bubble;
+    return tint + (lift.seats || 6);
+  }
   return "chair" + (lift.seats || 4);
 }
 function instanced(group, geometry, material, count, name, dynamic = false) {
@@ -181,8 +224,11 @@ export function createLifts(scene, features, height) {
     const kind = component(lift);
     const single = kind === "chair1";
     const detachable = lift.detachable ?? true;
-    const { segments, length } = loop(points, detachable);
-    for (const { a, b } of segments) cables.push({ a, b, path });
+    const tram = kind === "tram";
+    const terminal = tram
+      ? "tramStation"
+      : "terminal" +
+        (lift.terminal ?? (lift.bubble ? 1 : kind === "gondola" ? 0 : 3));
     stations.forEach((p, i) => {
       const end = i === 0 || i === stations.length - 1;
       if (lift.skipPylons?.includes(i)) return;
@@ -194,7 +240,7 @@ export function createLifts(scene, features, height) {
             ? i === 0
               ? "vault"
               : "truss"
-            : "terminal" + (lift.terminal ?? 3)
+            : terminal
           : single
             ? "lattice"
             : "tower";
@@ -207,13 +253,41 @@ export function createLifts(scene, features, height) {
       support.push({ p, yaw, asset, sy, path });
       count(asset);
     });
-    const speed = kind === "gondola" ? 21 : (lift.detachable ?? /express|six/i.test(lift.name)) ? 17 : 11;
-    const n = Math.max(
-      4,
-      Math.round(length / (kind === "gondola" ? 86 : single ? 39 : 72)),
+    if (tram) {
+      for (const line of tramLines(points, path)) {
+        count(kind);
+        moving.push(line);
+        for (const { a, b } of line.segments) cables.push({ a, b, path });
+      }
+      continue;
+    }
+    const { segments, length } = loop(points, detachable);
+    for (const { a, b } of segments) cables.push({ a, b, path });
+    const speed =
+      kind === "gondola"
+        ? 21
+        : (lift.detachable ?? /express|six/i.test(lift.name))
+          ? 17
+          : 11;
+    // A complete repeating block keeps spacing and order across the loop seam.
+    const cycle = lift.mixed
+      ? [...Array(lift.mixed.chairsPerCabin).fill(kind), "gondola"]
+      : [kind];
+    const spacing = kind === "gondola" ? 86 : single ? 39 : 72;
+    const repeats = Math.max(
+      cycle.length === 1 ? 4 : 1,
+      Math.round(length / (spacing * cycle.length)),
     );
-    count(kind, n);
-    moving.push({ kind, n, segments, length, speed, path, offset: 0 });
+    for (const carrier of cycle) count(carrier, repeats);
+    moving.push({
+      cycle,
+      n: repeats * cycle.length,
+      segments,
+      length,
+      speed,
+      path,
+      offset: 0,
+    });
   }
   // Keep the rope readable in overview and narrow it to grip scale on approach.
   const steel = new T.MeshBasicMaterial();
@@ -261,7 +335,8 @@ export function createLifts(scene, features, height) {
     dirty = true;
     for (const path of paths) {
       path.selected = highlight === path.lift;
-      path.closed = !!closed?.(path.lift);
+      path.closed = !!path.lift.historical || !!closed?.(path.lift);
+      path.stopped = path.closed && !path.lift.historical;
       path.minutes = wait?.(path.lift);
       path.tint.setHex(
         path.selected
@@ -332,7 +407,7 @@ export function createLifts(scene, features, height) {
     if (
       !dirty &&
       viewer.equals(camera.position) &&
-      (paused || !dt || moving.every((line) => line.path.closed))
+      (paused || !dt || moving.every((line) => line.path.stopped))
     )
       return false;
     dirty = false;
@@ -345,17 +420,23 @@ export function createLifts(scene, features, height) {
     for (const { asset, p, yaw, sy, path } of support)
       place(asset, p, yaw, sy, path);
     for (const line of moving) {
-      const { path, kind, length, n, speed, segments } = line;
-      if (!paused && !path.closed)
-        line.offset = (line.offset + speed * dt) % length;
+      const { path, cycle, length, n, speed, segments } = line;
+      if (!paused && !path.stopped)
+        line.offset =
+          (line.offset + speed * dt) % (line.side ? 2 * length : length);
       let k = 0;
       for (let i = 0; i < n; i++) {
-        const s = (line.offset + ((i + 0.4) * length) / n) % length;
+        // Trams slow down and reverse without crossing to the other track.
+        const s = line.side
+          ? (length *
+              (1 - line.side * Math.cos((Math.PI * line.offset) / length))) /
+            2
+          : (line.offset + ((i + 0.4) * length) / n) % length;
         if (s < segments[k].start) k = 0;
         while (k < segments.length - 1 && segments[k + 1].start <= s) k++;
         const { a, b, yaw, start, distance } = segments[k];
         pos.lerpVectors(a, b, (s - start) / distance);
-        place(kind, pos, yaw, scale, path);
+        place(cycle[i % cycle.length], pos, yaw, scale, path);
       }
     }
     for (const { far, near } of pools.values())

@@ -1,0 +1,185 @@
+{
+  "id": "jay-peak",
+  "slug": "jay-peak",
+  "name": "Jay Peak",
+  "shortName": "Jay Peak",
+  "latitude": 44.929,
+  "longitude": -72.516,
+  "eastScale": 78940,
+  "southScale": 111100,
+  "radius": 6000,
+  "order": 0,
+  "url": "https://jaypeakresort.com/",
+  "region": "Vermont, USA",
+  "schema": "OpenSkiMountainPack",
+  "version": 1,
+  "format": "OpenSkiMountainPack v1",
+  "statusSource": "sample-until-resort-feed",
+  "corridors": {
+    "391736": "Long Trail",
+    "7137330": "Catamount Trail"
+  },
+  "hikingWays": [
+    576423828
+  ],
+  "tourWays": [
+    1259260282
+  ],
+  "excludedLifts": [],
+  "extraPistes": [],
+  "gradeOverrides": {},
+  "gladeWays": [],
+  "uphill": [],
+  "bubbles": {},
+  "terminals": {
+    "199923178": 2
+  },
+  "occupancy": {},
+  "historicalLifts": [],
+  "extraLifts": [],
+  "liftNames": {},
+  "detachable": [
+    199923178
+  ],
+  "sourceOSM": "https://download.geofabrik.de/north-america/us/vermont/vermont-261226.osm.pbf",
+  "osmState": "vermont",
+  "peaks": [
+    356553636,
+    356552567,
+    356553741
+  ],
+  "resortBounds": [
+    -72.535,
+    44.917,
+    -72.49,
+    44.954
+  ],
+  "winterSports": 1094522661,
+  "roads": [
+    "Stateside Road",
+    "Jay Peak Road",
+    "West Bowl Road",
+    "Vermont Route 242",
+    "South Village Road"
+  ],
+  "baseLodges": [
+    200238255,
+    199995744,
+    234132987
+  ],
+  "lodges": [
+    [
+      200238255,
+      "Tramside Base Lodge",
+      "At the lower terminal of the Aerial Tram.",
+      "Tramside Cafeteria",
+      "Base lodge and ski school"
+    ],
+    [
+      199995744,
+      "Stateside Hotel & Base Lodge",
+      "At the end of Stateside Road.",
+      "Stateside Cafeteria, Howie’s Diner and the Bullwheel Bar",
+      "Hotel and day lodge"
+    ],
+    [
+      234132987,
+      "Tram Haus Lodge",
+      "On West Bowl Road, beside the Tramside base.",
+      "Alice’s Table and the Tower Bar",
+      "Slopeside hotel"
+    ],
+    [
+      11737416751,
+      "Sky Haus Deli",
+      "At the upper tram station, beside the summit.",
+      "Summit deli",
+      "Check tram status and deli hours before visiting."
+    ]
+  ],
+  "sampleClosed": [
+    199923636,
+    199923293
+  ],
+  "summit": 356553636,
+  "nws": [
+    "https://api.weather.gov/gridpoints/BTV/108,81/forecast/hourly",
+    "https://api.weather.gov/gridpoints/BTV/108,82/forecast/hourly"
+  ],
+  "station": "KEFK",
+  "views": [
+    [
+      "Jay Peak",
+      110,
+      215,
+      -245,
+      3350,
+      1280,
+      -3080
+    ],
+    [
+      "Tram face",
+      -490,
+      665,
+      375,
+      1170,
+      620,
+      -1090
+    ],
+    [
+      "Stateside",
+      370,
+      285,
+      285,
+      2010,
+      830,
+      -370
+    ],
+    [
+      "Top-down",
+      40,
+      230,
+      -185,
+      0,
+      5310,
+      1
+    ],
+    [
+      "Big Jay",
+      -1350,
+      660,
+      1000,
+      2200,
+      1340,
+      1890
+    ]
+  ],
+  "portrait": [
+    93,
+    317,
+    -184,
+    4050,
+    1740,
+    -3670
+  ],
+  "areaNames": [
+    "Tramside",
+    "Stateside",
+    "Tram Haus",
+    "Sky Haus"
+  ],
+  "credits": {
+    "osm": "© OpenStreetMap contributors · ODbL 1.0",
+    "canopy": "Meta/WRI canopy height v2 · CC BY 4.0 · Imagery © 2016 Vantor",
+    "weather": "Open-Meteo · CC BY 4.0 and NWS Burlington",
+    "terrain": "USGS 3DEP and 3DHP"
+  },
+  "references": {
+    "worldcover": "ESA WorldCover 2021 v200 · CC BY 4.0",
+    "stations": [
+      "https://api.weather.gov/points/44.9242,-72.5257",
+      "https://api.weather.gov/points/44.9388,-72.506"
+    ],
+    "forest": "https://fpr.vermont.gov/jay-state-forest-big-jayblack-falls-tracts"
+  }
+}

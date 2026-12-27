@@ -1,0 +1,19 @@
+{
+  "summit": [
+    43.2277429,
+    -72.9395699,
+    998
+  ],
+  "base": [
+    43.2135771,
+    -72.9349301,
+    602
+  ],
+  "grid": "ALY/95,94",
+  "station": "KRUT",
+  "points": [
+    "Bromley Mountain",
+    "Bromley Base Lodge"
+  ],
+  "source": "OSM peak node 553722154 and building way 995018876. USGS EPQS 1 m bare-earth elevations. NWS summit grid and first listed station."
+}

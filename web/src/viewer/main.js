@@ -204,6 +204,10 @@ export async function mountSkiMap(
       const { x, z } = labels[index];
       for (const other of $("#areas").children)
         other.setAttribute("aria-pressed", String(other === b));
+      if (scene.guide?.[labels[index].name]) {
+        details.show(labels[index], 0, 0, true);
+        return;
+      }
       engine.focus(x, z, false);
       read(x, z);
     };
@@ -260,6 +264,8 @@ export async function mountSkiMap(
     const weather = $("#conditions").getBoundingClientRect();
     $("#warnings").style.top = weather.bottom + 8 + "px";
     const alert = $("#warnings").getBoundingClientRect();
+    const legend = $("#key").getBoundingClientRect();
+    const showLights = state.style === 3 && osm.trails.some((t) => t.lit);
     const occupied = details.markers(project),
       w = innerWidth,
       h = innerHeight;
@@ -281,6 +287,11 @@ export async function mountSkiMap(
         top = y - p.offsetHeight - (w < 700 && l.lift ? 15 : 25);
       const skip =
         behind ||
+        (showLights && l.base && range > 600) ||
+        (top < legend.bottom + 5 &&
+          y > legend.top &&
+          x + wid / 2 > legend.left &&
+          x - wid / 2 < legend.right) ||
         (range < 240 && !l.lift) ||
         (l.lift ? state.view !== 4 || !state.layers[1] : !state.layers[4]) ||
         top < (w < 600 ? 66 : 88) ||
@@ -414,7 +425,9 @@ export async function mountSkiMap(
       " mph</span><span>" +
       b.snow +
       "″</span></div>";
-    const lit = osm.trails.filter((t) => t.lit).length;
+    const lit = new Set(
+      osm.trails.filter((t) => t.lit).flatMap((t) => t.ways ?? [t.id]),
+    ).size;
     $("#conditions").innerHTML =
       '<div class="stamp">' +
       (live && !state.previous ? "Live" : "Snapshot") +
@@ -433,8 +446,8 @@ export async function mountSkiMap(
         : "Modeled · wind · 24h snow") +
       "</div>" +
       (state.style === 3 && lit
-        ? '<div class="availability">Night skiing: ' +
-          (lit + " lit trails") +
+        ? '<div class="availability" id="nightBadge">☾ &nbsp; Night skiing · ' +
+          (lit + " mapped segments") +
           "</div>"
         : "") +
       '<div class="sample"><span>Sample lifts</span> <b>● Open</b> <b>⊖ Closed</b></div>' +

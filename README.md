@@ -2,11 +2,13 @@
 
 Open-source 3D maps of ski trails, glades, lifts and backcountry terrain, built by the people who ski them.
 
-**[openskimaps.com](https://openskimaps.com)** · First mountain: Killington, Vermont
+[openskimaps.com](https://openskimaps.com) · 20 mountains in 3D across Vermont, New Hampshire, Maine and New York
 
 ![Sunset behind the Killington range](web/public/og.jpg)
 
-Use the map or table at `/explore` to find a mountain. Pick a region and zoom into a group. Open Killington, Sugarbush or Mad River Glen in 3D and switch mountains in the viewer. Direct links use `/m/<slug>`, for example `/m/killington`. WebGL 2 renders the 3D terrain. Other browsers get an interactive relief map. **All Mountains** returns to the explorer.
+At `/explore`, choose a region and zoom into a cluster or filter the table by **3D Live**. Open a mountain from either view, switch mountains in the viewer or choose **All Mountains** to return. Planned and queued mountains remain visible. Direct links use `/m/<slug>`, for example `/m/jay-peak`.
+
+Try the aerial tram at Jay Peak, the mixed chairs and cabins on Sunday River’s Chondola, or the five mapped lit segments at Bolton Valley in Night mode. Lighting tags give no operating hours. WebGL 2 renders the 3D terrain. Other browsers get an interactive relief map.
 
 The viewer shows dated weather snapshots and sample operations. Live weather refresh is opt-in for standalone builds with a permitted provider plan and `VITE_LIVE_WEATHER=true`. There is no automated resort polling.
 
@@ -19,16 +21,16 @@ You do not need to write code. Killington's trails, glades, backcountry lines an
 Use Node.js 22.12 or later.
 
 ```sh
-npm install
+npm ci
 npm run dev
 ```
 
 | Command | What it does |
 | --- | --- |
 | `npm test` | Runs the unit and infrastructure checks |
-| `npm run test:e2e` | Tests the app in desktop and mobile Chromium. Install the browser first with `npx playwright install chromium`. Set `SITE_URL` to test a running build. |
-| `npm run check:mountains` | Checks the map data |
-| `npm run build` | Checks types and builds the site into `dist/` |
+| `npm run test:e2e` | Tests the app in desktop and mobile Chromium. Run `npx playwright install chromium` or set `CHROME` to the path of a local Chrome executable. Set `SITE_URL` to test a running build. |
+| `npm run check:mountains` | Validates contribution layers and checks required pack files |
+| `npm run build` | Checks types and builds the site with lazy map chunks under `dist/mountains/<slug>/` |
 | `npm run lifts:export` | Rebuilds the lift GLB files |
 
 ## What is where

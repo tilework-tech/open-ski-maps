@@ -1,0 +1,52 @@
+[
+  {
+    "id": "cannon-1",
+    "targetType": "lift",
+    "targetId": "158306412",
+    "title": "Retired in October 2025",
+    "body": "NH State Parks retired Tram II on October 26, 2025. The two moving cabins show its historical alignment. No passenger service is implied.",
+    "category": "closure",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T09:00:00Z"
+  },
+  {
+    "id": "cannon-2",
+    "targetType": "offmap",
+    "targetId": "1082128910",
+    "title": "Backcountry corridor",
+    "body": "This mapped ski trail is separate from the Tuckerbrook beginner lifts. Verify access, road restrictions and exit arrangements before traveling.",
+    "category": "access",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T09:00:00Z"
+  },
+  {
+    "id": "cannon-3",
+    "targetType": "offmap",
+    "targetId": "37656326",
+    "title": "Hiking corridor",
+    "body": "This exposed ridge is shown for geographic context. No ski descent or safe winter passage has been verified.",
+    "category": "backcountry",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T09:00:00Z"
+  },
+  {
+    "id": "cannon-4",
+    "targetType": "trail",
+    "targetId": "253640025",
+    "title": "Lidar slope estimate",
+    "body": "Maximum local hillside slope along the mapped line is 53° on the 2 m grid. This measures bare earth, including banks and terrain beneath crossings. Snow cover and actual trail pitch may differ.",
+    "category": "hazard",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T09:00:00Z"
+  },
+  {
+    "id": "cannon-5",
+    "targetType": "trail",
+    "targetId": "253263765",
+    "title": "Lidar slope estimate",
+    "body": "Maximum local hillside slope along the mapped line is 35.5° on the 2 m grid. This measures bare earth, including banks and terrain beneath crossings. Snow cover and actual trail pitch may differ.",
+    "category": "hazard",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T09:00:00Z"
+  }
+]

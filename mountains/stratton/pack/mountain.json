@@ -1,0 +1,119 @@
+{
+  "id": "stratton",
+  "name": "Stratton Mountain",
+  "latitude": 43.103,
+  "longitude": -72.916,
+  "eastScale": 81200,
+  "southScale": 111100,
+  "radius": 6000,
+  "corridors": {
+    "391736": "Long Trail / Appalachian Trail",
+    "7137330": "Catamount Trail"
+  },
+  "markers": [],
+  "accessLabels": {},
+  "featuredWays": [
+    "885645018",
+    "885645029",
+    "885645031"
+  ],
+  "vectors": {
+    "osm": "https://download.geofabrik.de/north-america/us/vermont/vermont-261226.osm.pbf",
+    "hydro": "https://hydro.nationalmap.gov/arcgis/rest/services/3DHP_all/MapServer/50/query",
+    "extent": [
+      -72.996,
+      43.043,
+      -72.836,
+      43.163
+    ],
+    "winterSports": 682228180,
+    "hiking": [
+      391736
+    ],
+    "gladeAreas": [
+      406222222,
+      436299989,
+      436390030,
+      1032762067,
+      1105295200,
+      1105295209,
+      1105042888,
+      1575915096,
+      1575915097,
+      1575915098,
+      1575915099,
+      1575915100,
+      1575915101,
+      1575915102,
+      1575915103,
+      1575915104,
+      1575915105
+    ],
+    "gladeWays": [
+      263062628
+    ],
+    "excludedLifts": {
+      "1032762041": "Tube park"
+    },
+    "liftOverrides": {},
+    "roadNames": [
+      "Base Lodge Road",
+      "Stratton Mountain Access Road",
+      "Village Lodge Road",
+      "Sun Bowl Ridge Road",
+      "Sunbowl Ridge Road"
+    ],
+    "buildingLabels": {
+      "1086449738": "Stratton Village"
+    },
+    "areaOnlyTrails": [
+      1032762067
+    ],
+    "wayCorridors": [
+      {
+        "name": "Stratton Pond Trail",
+        "hiking": true,
+        "ways": [
+          240742033,
+          1308016192,
+          1088536732
+        ]
+      },
+      {
+        "name": "Wanderer Summit Ascent",
+        "hiking": true,
+        "ways": [
+          1512638581,
+          1512615920,
+          1512638583
+        ]
+      },
+      {
+        "name": "Summit Meadows Ascent",
+        "hiking": true,
+        "ways": [
+          1512638579,
+          1512638582,
+          1512615923,
+          1512638583
+        ]
+      },
+      {
+        "name": "Summit Standard Ascent",
+        "hiking": true,
+        "ways": [
+          1512615924
+        ]
+      },
+      {
+        "name": "Woods Ascent",
+        "hiking": true,
+        "ways": [
+          1512638581,
+          1512638580,
+          1512617119
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "summit": [
+    45.0318106,
+    -70.3131008,
+    1288
+  ],
+  "base": [
+    45.0535625,
+    -70.3077465,
+    536
+  ],
+  "grid": "GYX/59,120",
+  "station": "K8B0",
+  "points": [
+    "Sugarloaf Mountain",
+    "Sugarloaf Base Lodge"
+  ],
+  "source": "OSM node 2690721108 and way 372416479. USGS 3DEP ground samples on the map grid. NWS /points summit grid and observation station list."
+}

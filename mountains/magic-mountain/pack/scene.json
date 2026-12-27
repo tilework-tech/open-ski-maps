@@ -1,0 +1,162 @@
+{
+  "labels": [
+    {
+      "key": "Magic Mountain Base Lodge",
+      "near": "Black Line Quad",
+      "description": "Black Line Tavern is inside the main lodge, near the foot of the Black Line Quad.",
+      "lodge": true,
+      "base": true,
+      "name": "Magic Base Lodge · Black Line Tavern",
+      "url": "https://magicmtn.com/",
+      "x": 31,
+      "z": -1076,
+      "peak": false
+    },
+    {
+      "key": "Glebe Mountain",
+      "description": "The geographic summit lies south of the Red Chair and Black Line Quad terminals.",
+      "name": "Glebe Mountain",
+      "url": "https://magicmtn.com/",
+      "x": 1003,
+      "z": 399,
+      "peak": true
+    }
+  ],
+  "cameras": [
+    "All terrain",
+    "Black Line",
+    "Green Chair",
+    "Top-down",
+    "Base area"
+  ],
+  "views": [
+    [
+      630,
+      -174,
+      -515,
+      -2200,
+      1170,
+      -2210
+    ],
+    [
+      692,
+      42,
+      -367,
+      -1220,
+      742,
+      -570
+    ],
+    [
+      610,
+      -131,
+      -831,
+      -910,
+      590,
+      -890
+    ],
+    [
+      650,
+      -30,
+      -470,
+      0,
+      3720,
+      1
+    ],
+    [
+      80,
+      -323,
+      -1020,
+      -340,
+      394,
+      -550
+    ]
+  ],
+  "mobileViews": [
+    [
+      630,
+      -84,
+      -456,
+      -2300,
+      1620,
+      -2390
+    ],
+    null,
+    null,
+    null,
+    null
+  ],
+  "relief": [
+    [
+      630,
+      -515,
+      2710
+    ],
+    [
+      692,
+      -367,
+      1900
+    ],
+    [
+      610,
+      -831,
+      1660
+    ],
+    [
+      650,
+      -470,
+      2580
+    ],
+    [
+      80,
+      -1020,
+      810
+    ]
+  ],
+  "readings": [
+    [
+      630,
+      -515
+    ],
+    [
+      692,
+      -367
+    ],
+    [
+      610,
+      -831
+    ],
+    [
+      650,
+      -470
+    ],
+    [
+      80,
+      -1020
+    ]
+  ],
+  "areas": [
+    [
+      "Magic Base Lodge · Black Line Tavern",
+      0
+    ],
+    [
+      "Glebe Mountain",
+      1
+    ]
+  ],
+  "weather": {
+    "summit": [
+      43.1884094,
+      -72.7606518,
+      898
+    ],
+    "base": [
+      43.2016939,
+      -72.7726044,
+      419
+    ],
+    "forecast": "https://api.weather.gov/gridpoints/ALY/101,93/forecast/hourly",
+    "station": "https://api.weather.gov/stations/KVSF/observations?limit=240"
+  },
+  "credits": "USGS 3DEP VT Statewide A23 · 3DHP · Canopy adapted from Meta and WRI (2026) CC BY 4.0 · imagery © 2016 Vantor · Open-Meteo CC BY 4.0 · NWS Albany"
+}

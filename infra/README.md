@@ -36,4 +36,4 @@ Run the `deploy` workflow from `main`:
 gh workflow run deploy.yml --ref main
 ```
 
-Hashed files in `assets/` are cached for a year and kept after later deploys, so open pages keep working. Everything else is cached for five minutes and invalidated.
+Hashed files in `assets/` and `mountains/` are cached for a year and kept after later deploys, so open pages keep working. Everything else is cached for five minutes and invalidated.

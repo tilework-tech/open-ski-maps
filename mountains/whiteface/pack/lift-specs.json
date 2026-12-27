@@ -1,0 +1,24 @@
+{
+  "Cloudsplitter Gondola": {
+    "unbranded": true,
+    "detachable": true
+  },
+  "Face Lift": {
+    "detachable": true
+  },
+  "The Notch": {
+    "detachable": true
+  },
+  "Freeway": {
+    "demoClosed": [
+      true,
+      false
+    ]
+  },
+  "Warhorse": {
+    "demoClosed": [
+      false,
+      true
+    ]
+  }
+}

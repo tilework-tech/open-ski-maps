@@ -1,0 +1,261 @@
+{
+  "format": "OpenSkiMountainPack v1",
+  "schema": "OpenSkiMountainPack",
+  "version": 1,
+  "statusSource": "sample-until-resort-feed",
+  "credits": {
+    "osm": "© OpenStreetMap contributors · ODbL 1.0",
+    "canopy": "Meta/WRI canopy height v2 · CC BY 4.0 · Imagery © 2016 Vantor",
+    "weather": "Open-Meteo · CC BY 4.0 and NWS Gray, KHIE",
+    "terrain": "USGS 3DEP and 3DHP"
+  },
+  "radius": 6000,
+  "slug": "bretton-woods",
+  "id": "bretton-woods",
+  "name": "Bretton Woods",
+  "shortName": "Bretton Woods",
+  "region": "New Hampshire, USA",
+  "order": 1,
+  "osmState": "new-hampshire",
+  "longitude": -71.468,
+  "latitude": 44.251,
+  "eastScale": 79867,
+  "southScale": 111117,
+  "url": "https://www.brettonwoods.com/",
+  "resortBoundary": 334259249,
+  "resortBounds": [
+    -71.4824283,
+    44.2383305,
+    -71.4520953,
+    44.2609938
+  ],
+  "peaks": [
+    6869661370,
+    357730511,
+    357730820
+  ],
+  "summit": 6869661370,
+  "hikingWays": [],
+  "roads": [
+    "Crawford Ridge Road",
+    "Forest Lane",
+    "US 302",
+    "Base Station Road",
+    "Dartmouth College Road",
+    "Crawford Notch Road"
+  ],
+  "sampleClosed": [
+    207260261,
+    207260259
+  ],
+  "uphill": [
+    [
+      "Range View segment",
+      [
+        [
+          258216796,
+          0,
+          30
+        ]
+      ]
+    ],
+    [
+      "Outer Bounds segment",
+      [
+        [
+          259583624,
+          0,
+          21
+        ]
+      ]
+    ]
+  ],
+  "corridors": {
+    "1851100": "Flat Iron XC Ski Trail"
+  },
+  "gladeWays": [],
+  "gradeOverrides": {},
+  "extraPistes": [],
+  "references": {
+    "boundary": "https://www.openstreetmap.org/way/334259249",
+    "osm": "https://download.geofabrik.de/north-america/us/new-hampshire/new-hampshire-261226.osm.pbf",
+    "nightWays": [
+      "https://www.openstreetmap.org/way/258216794",
+      "https://www.openstreetmap.org/way/259583621"
+    ],
+    "worldcover": "ESA WorldCover 2021 v200 · CC BY 4.0",
+    "uphill": [
+      "https://snocountry.com/snow-report/new-hampshire/bretton-woods/"
+    ]
+  },
+  "excludedLifts": [],
+  "detachable": [
+    207260256,
+    207260257,
+    207260259,
+    207260260,
+    766575397
+  ],
+  "liftNames": {
+    "207260257": "Bethlehem Express Quad II",
+    "766575397": "Bretton Woods Skyway Gondola"
+  },
+  "bubbles": {},
+  "terminals": {
+    "207260256": 2,
+    "207260257": 2,
+    "207260259": 2,
+    "207260260": 2,
+    "766575397": 0
+  },
+  "liftReferences": {
+    "207260257": "https://www.skinh.com/news/grand-opening-of-beqii-chairlift",
+    "766575397": "https://www.visitwhitemountains.com/listing/bretton-woods-skyway-gondola/733/",
+    "types": "https://www.skiresort.com/en/ski-resort/bretton-woods/ski-lifts/"
+  },
+  "accessRoads": [
+    18830032,
+    18844279,
+    1006797132
+  ],
+  "lodges": [
+    [
+      951691948,
+      "Bretton Woods Base Lodge",
+      "Near the lower terminals of the Skyway Gondola and Bethlehem Express.",
+      "Check current hours and services locally.",
+      "Ski Area Road"
+    ],
+    [
+      1005388560,
+      "Rosebrook Lodge",
+      "Beside the upper terminal of the Skyway Gondola, below Mount Rosebrook.",
+      "Check current hours and services locally.",
+      "Upper mountain"
+    ],
+    [
+      1005382840,
+      "Mount Stickney Warming Hut",
+      "A mapped shelter near the Telegraph T-bar.",
+      "Check current hours and services locally.",
+      "Mount Stickney"
+    ]
+  ],
+  "baseLodges": [
+    951691948
+  ],
+  "views": [
+    [
+      "Bretton Woods",
+      160,
+      -156,
+      15,
+      1390,
+      1600,
+      -3520
+    ],
+    [
+      "Rosebrook",
+      -180,
+      327,
+      615,
+      710,
+      362,
+      -970
+    ],
+    [
+      "Stickney glades",
+      880,
+      106,
+      440,
+      740,
+      680,
+      -1450
+    ],
+    [
+      "Top-down",
+      0,
+      30,
+      100,
+      0,
+      3990,
+      1
+    ],
+    [
+      "West Mountain",
+      -880,
+      40,
+      -310,
+      980,
+      690,
+      -1460
+    ]
+  ],
+  "portrait": [
+    77,
+    29,
+    118,
+    4153,
+    2596,
+    -3374
+  ],
+  "areaNames": [
+    "Base Lodge",
+    "Rosebrook Lodge",
+    "Stickney Hut",
+    "Mt Oscar",
+    "Mt Stickney",
+    "Mt Rosebrook"
+  ],
+  "nws": [
+    "https://api.weather.gov/gridpoints/GYX/28,77/forecast/hourly",
+    "https://api.weather.gov/gridpoints/GYX/28,78/forecast/hourly"
+  ],
+  "station": "KHIE",
+  "weather": [
+    {
+      "latitude": 44.243188,
+      "longitude": -71.471205,
+      "elevation": 910,
+      "url": "https://api.weather.gov/gridpoints/GYX/28,77/forecast/hourly"
+    },
+    {
+      "latitude": 44.25982,
+      "longitude": -71.460062,
+      "elevation": 487,
+      "url": "https://api.weather.gov/gridpoints/GYX/28,78/forecast/hourly"
+    }
+  ],
+  "sources": {
+    "lidar": {
+      "USGS_one_meter_x30y490_NH_CT_RiverNorthL6_P2_2015": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_CT_RiverNorthL6_P2_2015/TIFF/USGS_one_meter_x30y490_NH_CT_RiverNorthL6_P2_2015.tif",
+      "USGS_one_meter_x29y490_NH_CT_RiverNorthL6_P2_2015": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_CT_RiverNorthL6_P2_2015/TIFF/USGS_one_meter_x29y490_NH_CT_RiverNorthL6_P2_2015.tif",
+      "USGS_one_meter_x29y491_NH_CT_RiverNorthL6_P2_2015": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_CT_RiverNorthL6_P2_2015/TIFF/USGS_one_meter_x29y491_NH_CT_RiverNorthL6_P2_2015.tif",
+      "USGS_one_meter_x30y491_NH_CT_RiverNorthL6_P2_2015": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_CT_RiverNorthL6_P2_2015/TIFF/USGS_one_meter_x30y491_NH_CT_RiverNorthL6_P2_2015.tif",
+      "USGS_1M_19_x29y490_NH_Umbagog_LiDAR_2016_D16": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_Umbagog_LiDAR_2016_D16/TIFF/USGS_1M_19_x29y490_NH_Umbagog_LiDAR_2016_D16.tif",
+      "USGS_1M_19_x30y490_NH_Umbagog_LiDAR_2016_D16": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_Umbagog_LiDAR_2016_D16/TIFF/USGS_1M_19_x30y490_NH_Umbagog_LiDAR_2016_D16.tif"
+    },
+    "canopy": [
+      "0302330122"
+    ],
+    "canopyFallback": {
+      "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N42W072_Map.tif",
+      "pixels": 94502,
+      "trees": 94502
+    },
+    "outer": [
+      "n45w072"
+    ],
+    "hydro": "https://hydro.nationalmap.gov/arcgis/rest/services/3DHP_all/MapServer/50/query",
+    "osm": "2026-12-26T21:21:21Z"
+  },
+  "files": {
+    "terrain": "field.json",
+    "cliffs": "cliffs.json",
+    "canopy": "cover.png",
+    "lighting": "lighting.png",
+    "vectors": "osm.json",
+    "notes": "notes.json",
+    "weather": "snapshot.json"
+  }
+}

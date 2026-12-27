@@ -47,3 +47,63 @@ test.each(['sugarbush', 'mad-river-glen'])(
     expect(elevations.readUInt16LE(0)).not.toBe(elevations.readUInt16LE(1201 * 600 * 2))
   },
 )
+
+const ready =
+  'killington pico okemo sugarbush mad-river-glen stratton bromley magic-mountain bolton-valley stowe smugglers-notch jay-peak cannon loon mount-snow whiteface sugarloaf waterville-valley bretton-woods sunday-river'.split(
+    ' ',
+  )
+
+test('the live filter returns all four states and leaves unfinished mountains in the directory', () => {
+  const live = selectMountains(MountainRegistry, { status: 'live' })
+  expect(live.map((m) => m.slug).sort()).toEqual([...ready].sort())
+  for (const status of ['queued', 'planned'])
+    expect(selectMountains(MountainRegistry, { status }).length).toBeGreaterThan(0)
+})
+
+test.each(ready)('%s supplies decodable terrain, visible trails and lift lines', async (slug) => {
+  const pack = await loadMountainPack(slug)
+  for (const [key, bytes] of Object.entries({
+    h: 1201 ** 2 * 2,
+    far: 321 ** 2 * 2,
+    flags: 1201 ** 2,
+    slope: 1201 ** 2,
+  })) {
+    const data = inflateSync(Buffer.from(pack.field[key], 'base64'))
+    expect(data.length).toBe(bytes)
+    if (key === 'h') expect(data.some((v, i) => v !== data[i % 2])).toBe(true)
+  }
+  expect(pack.osm.lifts.some((l: any) => l.name && l.p.length > 1)).toBe(true)
+  expect(pack.osm.trails.some((t: any) => t.p.length > 1)).toBe(true)
+  if (slug === 'bolton-valley') expect(pack.osm.trails.filter((t: any) => t.lit)).toHaveLength(5)
+})
+test.each([
+  ['pico', 'Pico Base Lodge'],
+  ['okemo', 'Jackson Gore Inn'],
+])('the explorer opens %s with its own lodge details and notices', async (slug, lodge) => {
+  const pack = await loadMountainPack(slug)
+  expect(pack.entry.status).toBe('live')
+  expect(pack.scene.guide[lodge][0]).toBe(lodge)
+  expect(pack.notes.some((n: { targetId: string }) => n.targetId === lodge)).toBe(true)
+})
+test.each([
+  ['stratton', 'stratton', 'Summit Gondola'],
+  ['bromley', 'bromley', 'Sun Mountain Express'],
+  ['magic-mountain', 'magic', 'Black Line Quad'],
+])('the %s catalog link opens its Southern Vermont terrain', async (slug, id, lift) => {
+  const pack = await loadMountainPack(slug)
+  expect(pack.entry.glades).toBe(true)
+  expect(pack.mountain.id).toBe(id)
+  expect(pack.osm.lifts.some((l: { name: string }) => l.name === lift)).toBe(true)
+  expect(pack.scene.credits).toContain('NWS Albany')
+  expect(pack.scene.labels.some((l: { base: boolean }) => l.base)).toBe(true)
+})
+test.each([
+  ['mount-snow', 'Bluebird Express #17', 'ALY'],
+  ['whiteface', 'Cloudsplitter Gondola', 'BTV'],
+  ['sugarloaf', 'Bateau T-Bar', 'GYX'],
+])('opens %s with its local credits and lift line', async (slug, lift, office) => {
+  const pack = await loadMountainPack(slug)
+  expect(pack.scene.credits).toContain('NWS ' + office)
+  expect(pack.osm.lifts.some((l: { name: string }) => l.name === lift)).toBe(true)
+  expect(pack.scene.labels.some((l: { base: boolean }) => l.base)).toBe(true)
+})

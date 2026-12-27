@@ -1,0 +1,19 @@
+{
+  "summit": [
+    44.3657845,
+    -73.9029843,
+    1480
+  ],
+  "base": [
+    44.3536671,
+    -73.8614958,
+    373
+  ],
+  "grid": "BTV/67,48",
+  "station": "KPBG",
+  "points": [
+    "Whiteface Mountain",
+    "Whiteface Base Lodge"
+  ],
+  "source": "OSM node 357598568 and way 248729499. USGS 3DEP ground samples on the map grid. NWS /points summit grid and observation station list."
+}

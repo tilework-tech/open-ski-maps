@@ -1,0 +1,92 @@
+{
+  "canopy": {
+    "tiles": {
+      "0302321121": "https://dataforgood-fb-data.s3.amazonaws.com/forests/v2/global/dinov3_global_chm_v2_ml3/chm/0302321121.tif",
+      "0302321123": "https://dataforgood-fb-data.s3.amazonaws.com/forests/v2/global/dinov3_global_chm_v2_ml3/chm/0302321123.tif",
+      "0302321130": "https://dataforgood-fb-data.s3.amazonaws.com/forests/v2/global/dinov3_global_chm_v2_ml3/chm/0302321130.tif",
+      "0302321132": "https://dataforgood-fb-data.s3.amazonaws.com/forests/v2/global/dinov3_global_chm_v2_ml3/chm/0302321132.tif"
+    },
+    "pixels": 9437184,
+    "gapFillTiles": {},
+    "gapFillPixels": 0,
+    "gapFillTreeClassPixels": 0,
+    "dense": 7564888,
+    "sparse": 988506,
+    "open": 883790,
+    "smoothingSigmaPixels": 0.85,
+    "thresholdsM": [
+      4.5,
+      8
+    ]
+  },
+  "distant": {
+    "tiles": {
+      "n45w075": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n45w075/USGS_1_n45w075.tif",
+      "n45w074": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n45w074/USGS_1_n45w074.tif"
+    },
+    "resolutionArcSec": 1,
+    "spacingM": 125,
+    "cells": 103041
+  },
+  "terrain": {
+    "query": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer/query?geometry=-73.97827097551185,44.3120048055723,-73.82772902448816,44.4199951944277&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=Name,URL,OBJECTID,VerticalDatum,AcquisitionDate,Cdate,pubdate&returnGeometry=false&f=json",
+    "tiles": {
+      "x58y491": {
+        "Name": "2014_New_York_Clinton_Essex_Lake_Champlain_QL2_LiDAR",
+        "URL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/2014_New_York_Clinton_Essex_Lake_Champlain_QL2_LiDAR/TIFF/USGS_1M_18_x58y491_2014_New_York_Clinton_Essex_Lake_Champlain_QL2_LiDAR.tif",
+        "OBJECTID": 54661,
+        "VerticalDatum": "North American Vertical Datum of 1988 (NAVD 88)",
+        "AcquisitionDate": 1438732800000,
+        "Cdate": null,
+        "pubdate": 20240506
+      },
+      "x58y492": {
+        "Name": "2014_New_York_Clinton_Essex_Lake_Champlain_QL2_LiDAR",
+        "URL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/2014_New_York_Clinton_Essex_Lake_Champlain_QL2_LiDAR/TIFF/USGS_1M_18_x58y492_2014_New_York_Clinton_Essex_Lake_Champlain_QL2_LiDAR.tif",
+        "OBJECTID": 96461,
+        "VerticalDatum": "North American Vertical Datum of 1988 (NAVD 88)",
+        "AcquisitionDate": 1438732800000,
+        "Cdate": null,
+        "pubdate": 20240506
+      },
+      "x59y492": {
+        "Name": "2014_New_York_Clinton_Essex_Lake_Champlain_QL2_LiDAR",
+        "URL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/2014_New_York_Clinton_Essex_Lake_Champlain_QL2_LiDAR/TIFF/USGS_1M_18_x59y492_2014_New_York_Clinton_Essex_Lake_Champlain_QL2_LiDAR.tif",
+        "OBJECTID": 120823,
+        "VerticalDatum": "North American Vertical Datum of 1988 (NAVD 88)",
+        "AcquisitionDate": 1438732800000,
+        "Cdate": null,
+        "pubdate": 20240506
+      },
+      "x59y491": {
+        "Name": "2014_New_York_Clinton_Essex_Lake_Champlain_QL2_LiDAR",
+        "URL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/2014_New_York_Clinton_Essex_Lake_Champlain_QL2_LiDAR/TIFF/USGS_1M_18_x59y491_2014_New_York_Clinton_Essex_Lake_Champlain_QL2_LiDAR.tif",
+        "OBJECTID": 133766,
+        "VerticalDatum": "North American Vertical Datum of 1988 (NAVD 88)",
+        "AcquisitionDate": 1438732800000,
+        "Cdate": null,
+        "pubdate": 20240506
+      }
+    },
+    "bounds": [
+      -73.97827097551185,
+      44.3120048055723,
+      -73.82772902448816,
+      44.4199951944277
+    ],
+    "epsg": 26918,
+    "spacingM": 10,
+    "displayCells": 1442401,
+    "analysisSpacingM": 2,
+    "analysisCellsWithMargin": 37515625,
+    "cliffCellsWithMargin2m": 193814,
+    "cliffCells10m": 26862,
+    "slopeAbove32Cells10m": 82901,
+    "slopeAbove38Cells10m": 29064,
+    "elevationM": [
+      299.0,
+      1481.697509765625
+    ],
+    "maxDisplaySlope": 79.33333333333333
+  }
+}

@@ -1,0 +1,207 @@
+{
+  "id": "cannon",
+  "slug": "cannon",
+  "name": "Cannon Mountain",
+  "shortName": "Cannon",
+  "latitude": 44.163,
+  "longitude": -71.7,
+  "eastScale": 79990,
+  "southScale": 111100,
+  "radius": 6000,
+  "order": 1,
+  "url": "https://www.cannonmt.com/",
+  "region": "New Hampshire, USA",
+  "schema": "OpenSkiMountainPack",
+  "version": 1,
+  "format": "OpenSkiMountainPack v1",
+  "statusSource": "sample-until-resort-feed",
+  "corridors": {
+    "7729143": "Franconia Ridge Trail",
+    "7729182": "Old Bridle Path",
+    "7729184": "Falling Waters Trail",
+    "7729187": "Greenleaf Trail"
+  },
+  "hikingWays": [
+    51141855,
+    118664020,
+    118664021,
+    329733690,
+    120487444
+  ],
+  "tourWays": [
+    1082128910,
+    1115603530,
+    1223294731
+  ],
+  "excludedLifts": [],
+  "extraPistes": [],
+  "gradeOverrides": {},
+  "gladeWays": [
+    1466796480,
+    546467600,
+    1466796479,
+    253640534,
+    253650161
+  ],
+  "uphill": [],
+  "bubbles": {},
+  "terminals": {
+    "158306411": 2
+  },
+  "occupancy": {
+    "158306414": 3
+  },
+  "historicalLifts": [
+    158306412
+  ],
+  "extraLifts": [],
+  "liftNames": {
+    "158306412": "Cannon Mountain Aerial Tramway II"
+  },
+  "detachable": [
+    158306411
+  ],
+  "sourceOSM": "https://download.geofabrik.de/north-america/us/new-hampshire/new-hampshire-261226.osm.pbf",
+  "osmState": "new-hampshire",
+  "peaks": [
+    357731219,
+    13936827779,
+    357730240,
+    357730273
+  ],
+  "resortBounds": [
+    -71.719,
+    44.155,
+    -71.683,
+    44.182
+  ],
+  "winterSports": 334259037,
+  "roads": [
+    "Mittersill Road",
+    "Tramway Drive",
+    "Profile Road",
+    "Franconia Notch Parkway",
+    "Styles Bridges Highway"
+  ],
+  "baseLodges": [
+    254036858,
+    254037275,
+    253847942
+  ],
+  "lodges": [
+    [
+      254036858,
+      "Peabody Base Lodge",
+      "At the foot of the Peabody Express Quad.",
+      "Lafayette Cafeteria is upstairs.",
+      "Main base lodge"
+    ],
+    [
+      254037275,
+      "Notchview Base Lodge",
+      "Near Peabody Base Lodge, on the Franconia Notch side.",
+      "Lafayette Cafeteria is nearby in Peabody.",
+      "Day lodge"
+    ],
+    [
+      253835930,
+      "Summit Lodge",
+      "Mountain Station, just north of Cannon Mountain’s summit.",
+      "Café 4080",
+      "Check summit access and hours before visiting."
+    ],
+    [
+      253847942,
+      "Tram Base Lodge",
+      "At the historical tram terminal on Tramway Drive.",
+      "Tramway Country Store is mapped at the base.",
+      "Tram II is retired. Check local access."
+    ]
+  ],
+  "sampleClosed": [
+    242291493,
+    242291492
+  ],
+  "archiveOSM": "https://download.geofabrik.de/north-america/us/new-hampshire/new-hampshire-250101.osm.pbf",
+  "summit": 357731219,
+  "nws": [
+    "https://api.weather.gov/gridpoints/GYX/21,72/forecast/hourly",
+    "https://api.weather.gov/gridpoints/GYX/21,73/forecast/hourly"
+  ],
+  "station": "KHIE",
+  "views": [
+    [
+      "Cannon",
+      -260,
+      250,
+      -492,
+      1370,
+      1340,
+      -4640
+    ],
+    [
+      "Mittersill",
+      -680,
+      340,
+      -600,
+      -1270,
+      1000,
+      -3000
+    ],
+    [
+      "Tramway",
+      610,
+      255,
+      -90,
+      1920,
+      930,
+      -1090
+    ],
+    [
+      "Top-down",
+      -40,
+      265,
+      -430,
+      0,
+      5800,
+      1
+    ],
+    [
+      "Franconia Notch",
+      2080,
+      350,
+      -170,
+      1580,
+      1920,
+      -6470
+    ]
+  ],
+  "portrait": [
+    -559,
+    310,
+    -570,
+    1920,
+    2440,
+    -5900
+  ],
+  "areaNames": [
+    "Peabody",
+    "Notchview",
+    "Summit Lodge",
+    "Tram Base"
+  ],
+  "credits": {
+    "osm": "© OpenStreetMap contributors · ODbL 1.0",
+    "canopy": "Meta/WRI canopy height v2 · CC BY 4.0 · Imagery © 2016 Vantor",
+    "weather": "Open-Meteo · CC BY 4.0 and NWS Gray",
+    "terrain": "USGS 3DEP and 3DHP"
+  },
+  "references": {
+    "worldcover": "ESA WorldCover 2021 v200 · CC BY 4.0",
+    "stations": [
+      "https://api.weather.gov/points/44.1567,-71.6986",
+      "https://api.weather.gov/points/44.1773,-71.7019"
+    ],
+    "tram": "https://www.nhstateparks.org/find-parks-trails/cannon-mountain-aerial-tramway/"
+  }
+}

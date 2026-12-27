@@ -1,0 +1,72 @@
+[
+  {
+    "id": "loon-1",
+    "targetType": "offmap",
+    "targetId": "120211108",
+    "title": "White Mountain National Forest",
+    "body": "This is a hiking corridor. The mapped line does not establish ski access, a winter crossing or a connection to the lifts.",
+    "category": "backcountry",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T09:00:00Z"
+  },
+  {
+    "id": "loon-2",
+    "targetType": "offmap",
+    "targetId": "51527744",
+    "title": "White Mountain National Forest",
+    "body": "This is a hiking corridor. The mapped line does not establish ski access, a winter crossing or a connection to the lifts.",
+    "category": "backcountry",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T09:00:00Z"
+  },
+  {
+    "id": "loon-3",
+    "targetType": "offmap",
+    "targetId": "51527754",
+    "title": "White Mountain National Forest",
+    "body": "This is a hiking corridor. The mapped line does not establish ski access, a winter crossing or a connection to the lifts.",
+    "category": "backcountry",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T09:00:00Z"
+  },
+  {
+    "id": "loon-4",
+    "targetType": "offmap",
+    "targetId": "120211106",
+    "title": "White Mountain National Forest",
+    "body": "This is a hiking corridor. The mapped line does not establish ski access, a winter crossing or a connection to the lifts.",
+    "category": "backcountry",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T09:00:00Z"
+  },
+  {
+    "id": "loon-5",
+    "targetType": "offmap",
+    "targetId": "50473891",
+    "title": "White Mountain National Forest",
+    "body": "This is a hiking corridor. The mapped line does not establish ski access, a winter crossing or a connection to the lifts.",
+    "category": "backcountry",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T09:00:00Z"
+  },
+  {
+    "id": "loon-6",
+    "targetType": "trail",
+    "targetId": "1360454247",
+    "title": "Lidar slope estimate",
+    "body": "Maximum local hillside slope along the mapped line is 43° on the 2 m grid. This measures bare earth, including banks and terrain beneath crossings. Snow cover and actual trail pitch may differ.",
+    "category": "hazard",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T09:00:00Z"
+  },
+  {
+    "id": "loon-7",
+    "targetType": "trail",
+    "targetId": "143801384",
+    "title": "Lidar slope estimate",
+    "body": "Maximum local hillside slope along the mapped line is 55.5° on the 2 m grid. This measures bare earth, including banks and terrain beneath crossings. Snow cover and actual trail pitch may differ.",
+    "category": "hazard",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T09:00:00Z"
+  }
+]

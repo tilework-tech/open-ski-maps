@@ -20,3 +20,38 @@ The MIT contribution layers in each mountain directory are separate from the fol
 ## Sugarbush and Mad River Glen render packs
 
 See the source notes for [Sugarbush](sugarbush/pack/sources.md) and [Mad River Glen](mad-river-glen/pack/sources.md) for ODbL vector data, mapped label positions, canopy and terrain sources, lift references, access caveats and weather attribution. Lift openings, closures and queues are examples.
+
+
+## Pico and Okemo render packs
+
+The two `pack/` directories use the same v6 grid conventions as Killington. Each `mountain.json` lists 3DEP tile URLs, USGS 3DHP channel service, weather locations, canopy quadkeys and references. The 26 December 2026 Vermont extract from Geofabrik supplies OpenStreetMap geometry. The derived vectors, label positions and mask overlays are © OpenStreetMap contributors under ODbL 1.0. Keep them separate from original contributor GeoJSON.
+
+Terrain comes from USGS 3DEP VT Statewide A23 with USGS 1 arc-second distant elevations. Meta/WRI canopy v2 uses the same credits as Killington. ESA WorldCover 2021 v200 (CC BY 4.0) supplies tree classes for missing pixels in northwest Pico. Weather credits and sample operation caveats also match Killington. No field verification was performed. The 2 m cliff mask describes bare ground and can flag steep banks under bridges.
+
+## Southern Vermont render packs
+
+The source records for [Stratton](stratton/pack/sources.md), [Bromley](bromley/pack/sources.md) and [Magic Mountain](magic-mountain/pack/sources.md) describe ODbL features, lidar-derived warnings, tree cover, NWS Albany weather grids and mapped uphill segments. The catalog’s glade flag for Stratton reflects OSM glade lines and polygons including Test Pilot and Moonbeam. Catalog statistics count upstream features. Render packs consolidate matching trail segments and exclude tubing lifts.
+
+## Bolton Valley, Stowe and Smugglers’ Notch
+
+- The 26 December 2026 Vermont extract from Geofabrik supplies trails, lifts, lodge locations, boundaries, tracks and mask features. © OpenStreetMap contributors, ODbL 1.0. See each pack’s `config.json` for boundary IDs, reviewed exceptions and references. Night lighting follows tagged downhill ways. Closures, queues and waits are illustrative.
+- The terrain uses USGS Vermont Statewide A23 1 m lidar and outer 1 arc-second DEM tiles. Cliff candidates and steepness samples use a 2 m grid of bare earth. Channels come from USGS 3DHP. None of this establishes safe passage.
+- Forest masks resample Meta/WRI Canopy Height v2 (2026), CC BY 4.0, imagery © 2016 Vantor. ESA WorldCover 2021 v200, CC BY 4.0, fills missing classes at Stowe and Smugglers’ Notch. OpenStreetMap features influence clearing and thinning.
+- Summit and base estimates use Open-Meteo, CC BY 4.0, with NWS Burlington forecasts and Morrisville–Stowe (KMVL) observations. Embedded snapshots are dated. Keep live refresh disabled for public use until provider terms are confirmed.
+
+## Northern Vermont and White Mountains
+
+Jay Peak, Cannon and Loon use OSM-derived vectors under ODbL. Each pack records its dated Geofabrik extract, winter sports boundary and reviewed exceptions in config.json. Cannon includes the retired Aerial Tramway II as a historical model from way 158306412 version 8. Loon excludes the retired Little Sister Double. These decisions are preserved when packs are regenerated.
+
+See each pack’s mountain.json for USGS 3DEP terrain tiles, 3DHP streams, Meta/WRI canopy height v2, ESA WorldCover 2021 fallback and weather sources. Terrain flags mark unverified bare-earth slope and relief estimates. A hiking corridor shown on the Backcountry layer does not establish winter access or skiability.
+
+## Ice Coast Wave 6
+
+The render inputs for [Mount Snow](mount-snow/pack/sources.md), [Whiteface](whiteface/pack/sources.md) and [Sugarloaf](sugarloaf/pack/sources.md) use OpenStreetMap data under ODbL, USGS 3DEP and 3DHP, and canopy height from Meta and WRI. See each source record for credits and limitations.
+
+## Waterville Valley, Bretton Woods and Sunday River
+
+- Geofabrik’s New Hampshire and Maine extracts dated 26 December 2026 supply mapped boundaries, trails, lifts, lodge positions, tracks and features used in texture masks. © OpenStreetMap contributors, ODbL 1.0. Keep attribution with the derived data. See the configs for [Waterville Valley](waterville-valley/pack/config.json), [Bretton Woods](bretton-woods/pack/config.json) and [Sunday River](sunday-river/pack/config.json) for source links, lift references, lighting tags and reviewed exceptions.
+- Each `mountain.json` records USGS 3DEP 1 m lidar tiles, outer 1 arc-second elevation tiles and the USGS 3DHP layer 50 channel source. Cliff candidates and trail steepness use a 2 m bare-earth grid. These estimates and mapped backcountry routes do not establish safe passage or permission to enter.
+- Forest masks resample Meta/WRI Canopy Height Maps v2 (2026), CC BY 4.0, imagery © 2016 Vantor. ESA WorldCover 2021 v200, CC BY 4.0, supplies tree classes where canopy data is missing. See `sources.canopyFallback` for the affected pixels. OpenStreetMap features guide clearing and glade thinning.
+- Summit and base estimates use Open-Meteo under CC BY 4.0. NWS Gray supplies forecasts. Regional observations come from KHIE for the New Hampshire maps and KBML for Sunday River. Snapshots are dated. Keep live refresh disabled for public use pending provider approval. Openings, waits, queues and lodge activity are illustrative.

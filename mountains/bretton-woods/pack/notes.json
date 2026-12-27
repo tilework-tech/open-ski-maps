@@ -1,0 +1,52 @@
+[
+  {
+    "id": "bretton-woods-1",
+    "targetType": "offmap",
+    "targetId": "uphill-1",
+    "title": "Range View segment",
+    "body": "OpenStreetMap leaves a gap between Range View and Outer Bounds. Follow posted uphill signs and confirm access, hours and closures before setting out.",
+    "category": "access",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T09:15:00Z"
+  },
+  {
+    "id": "bretton-woods-2",
+    "targetType": "offmap",
+    "targetId": "uphill-2",
+    "title": "Outer Bounds segment",
+    "body": "OpenStreetMap leaves a gap between Range View and Outer Bounds. Follow posted uphill signs and confirm access, hours and closures before setting out.",
+    "category": "access",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T09:15:00Z"
+  },
+  {
+    "id": "bretton-woods-3",
+    "targetType": "offmap",
+    "targetId": "365016921",
+    "title": "Zealand Road restrictions",
+    "body": "OSM records a snow-related access restriction on this road. Do not rely on it for a winter exit. Check current Forest Service closures and signage.",
+    "category": "access",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T09:15:00Z"
+  },
+  {
+    "id": "bretton-woods-4",
+    "targetType": "offmap",
+    "targetId": "1005359982",
+    "title": "High Country Loop",
+    "body": "This mapped Nordic loop has a backcountry grooming tag. Verify snow coverage, trail access and return options before touring.",
+    "category": "backcountry",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T09:15:00Z"
+  },
+  {
+    "id": "bretton-woods-5",
+    "targetType": "lodge",
+    "targetId": "Bretton Woods Base Lodge",
+    "title": "Lighting tags",
+    "body": "Bigger Ben and Bretton’s Wood have lighting tags in OpenStreetMap. The map shows those tags only. Verify current operations and hours locally.",
+    "category": "tip",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T09:15:00Z"
+  }
+]

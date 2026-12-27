@@ -1,0 +1,33 @@
+{
+  "Tamarack": {
+    "demoClosed": [
+      true,
+      false
+    ]
+  },
+  "Solstice": {
+    "demoClosed": [
+      false,
+      true
+    ]
+  },
+  "American Express": {
+    "detachable": true
+  },
+  "Shooting Star": {
+    "detachable": true
+  },
+  "Ursa Express": {
+    "detachable": true
+  },
+  "Sunrise Express": {
+    "detachable": true
+  },
+  "Snow Bowl Express": {
+    "detachable": true
+  },
+  "Summit Gondola": {
+    "detachable": true,
+    "terminal": 2
+  }
+}

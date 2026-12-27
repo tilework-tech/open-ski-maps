@@ -9,7 +9,7 @@ test.beforeEach(async ({ page }) => {
   })
   page.on('pageerror', (e) => issues.push(e.message))
   page.on('request', (req) => {
-    if (req.url().includes('posthog')) issues.push(req.url())
+    if (/posthog|open-meteo|api.weather.gov/.test(req.url())) issues.push(req.url())
   })
 })
 test.afterEach(({ page }) => {
@@ -82,6 +82,7 @@ test('table numeric sorting, search, filters, contribution and terrain round-tri
   await page.keyboard.press('Escape')
   await search.clear()
   await page.getByLabel('Filter by status').selectOption('live')
+  await expect(page.locator('tbody tr')).toHaveCount(20)
   await expect(planned).toHaveCount(0)
   await expect(page.getByRole('row', { name: /^Killington/ })).toBeVisible()
   await search.fill('kill')
@@ -171,4 +172,120 @@ test('the switcher remounts real terrain and routes without leaking controls', a
   }
   await page.getByRole('button', { name: '← All Mountains' }).click()
   await expect(page).toHaveURL(/\/explore$/)
+})
+
+test('all four regional cameras resolve live pins without fetching terrain', async ({ page }) => {
+  const packs: string[] = []
+  page.on('request', (req) => {
+    if (req.url().includes('/mountains/')) packs.push(req.url())
+  })
+  await page.goto('/explore')
+  const map = page.getByRole('region', { name: 'Regional map' })
+  for (const [area, name] of [
+    ['Vermont', 'Pico'],
+    ['New Hampshire', 'Cannon'],
+    ['Maine', 'Sugarloaf'],
+    ['New York', 'Whiteface'],
+  ]) {
+    await page.getByRole('button', { name: area, exact: true }).click()
+    const group = map.getByRole('button', { name: new RegExp('mountains.*' + name) })
+    for (let i = 0; i < 8; i++) {
+      await expect(map).toHaveAttribute('aria-busy', 'false')
+      if (!(await group.count())) break
+      await group.first().click()
+    }
+    const pin = map.getByRole('button', { name: new RegExp('^' + name + '.*3D Live') })
+    await expect(pin).toBeVisible()
+  }
+  expect(packs).toEqual([])
+})
+
+test('open every map from the live table and switcher', async ({ page }) => {
+  test.setTimeout(600000)
+  await page.goto('/explore')
+  await page.getByRole('button', { name: 'Table', exact: true }).click()
+  await page.getByLabel('Filter by status').selectOption('live')
+  const rows = page.locator('tbody tr')
+  await expect(rows).toHaveCount(20)
+  const requested: string[] = []
+  page.on('request', (req) => {
+    const pack = new URL(req.url()).pathname.match(/\/mountains\/([a-z0-9-]+)\//)
+    if (pack) requested.push(pack[1])
+  })
+  const names = await rows.getByRole('button').allInnerTexts()
+  await rows.first().click()
+  const menu = page.getByLabel('Switch mountain')
+  for (const [i, name] of names.entries()) {
+    if (i)
+      await menu.selectOption(
+        (await menu
+          .locator('option')
+          .filter({ hasText: name.trim() + ' ·' })
+          .first()
+          .getAttribute('value')) as string,
+      )
+    const terrain = page.getByRole('img', { name: new RegExp('^' + name.trim() + ' terrain') })
+    await expect(terrain).toBeVisible({ timeout: 45000 })
+    await expect(page.locator('#load')).toHaveCount(0, { timeout: 45000 })
+    expect(
+      await terrain.evaluate((c) => (c as HTMLCanvasElement).getContext('webgl2')?.isContextLost()),
+    ).toBe(false)
+    const slug = await menu.inputValue()
+    await expect(page).toHaveURL(new RegExp('/m/' + slug + '$'))
+    expect([...new Set(requested.splice(0))]).toEqual([slug])
+    if (name === 'Bolton Valley') {
+      await page.getByRole('button', { name: 'Night', exact: true }).click()
+      await expect(page.locator('#nightBadge')).toContainText('5 mapped segments')
+    }
+    if (name === 'Jay Peak') {
+      await page.getByRole('button', { name: 'Find', exact: true }).click()
+      await page.getByLabel('Search map').fill('Tram')
+      await expect(page.locator('#results button').first()).toContainText(/Tram/i)
+      await page.keyboard.press('Escape')
+    }
+  }
+})
+test('Northern Vermont switches among real packs and limits the night badge to mapped lights', async ({
+  page,
+}) => {
+  test.setTimeout(180000)
+  await page.goto('/m/bolton-valley')
+  for (const [slug, lodge] of [
+    ['bolton-valley', 'Bolton Valley Base Lodge'],
+    ['stowe', 'Cliff House'],
+    ['smugglers-notch', 'The Village Lodge'],
+  ]) {
+    const menu = page.getByLabel('Switch mountain')
+    if (slug !== 'bolton-valley') await menu.selectOption(slug)
+    await expect(menu).toHaveValue(slug)
+    await expect(page.locator('#load')).toHaveCount(0, { timeout: 45000 })
+    await page.getByRole('button', { name: 'Night', exact: true }).click()
+    await expect(page.locator('#nightBadge')).toHaveCount(slug === 'bolton-valley' ? 1 : 0)
+    await page.getByRole('button', { name: 'Find', exact: true }).click()
+    await page.getByLabel('Search map').fill(lodge)
+    await page.locator('#results button').first().click()
+    await expect(page.locator('#lodge h2')).toHaveText(lodge)
+    await page.locator('#lodge .dismiss').click()
+  }
+})
+test('Wave 7 switches among real packs and limits the night badge to mapped lights', async ({ page }) => {
+  test.setTimeout(180000)
+  await page.goto('/m/waterville-valley')
+  for (const [slug, lodge] of [
+    ['waterville-valley', 'Base Lodge'],
+    ['bretton-woods', 'Rosebrook Lodge'],
+    ['sunday-river', 'South Ridge Base Lodge'],
+  ]) {
+    const menu = page.getByLabel('Switch mountain')
+    if (slug !== 'waterville-valley') await menu.selectOption(slug)
+    await expect(menu).toHaveValue(slug)
+    await expect(page.locator('#load')).toHaveCount(0, { timeout: 45000 })
+    await page.getByRole('button', { name: 'Night', exact: true }).click()
+    await expect(page.locator('#nightBadge')).toHaveCount(slug === 'waterville-valley' ? 0 : 1)
+    await page.getByRole('button', { name: 'Find', exact: true }).click()
+    await page.getByLabel('Search map').fill(lodge)
+    await page.locator('#results button').first().click()
+    await expect(page.locator('#lodge h2')).toHaveText(lodge)
+    await page.locator('#lodge .dismiss').click()
+  }
 })

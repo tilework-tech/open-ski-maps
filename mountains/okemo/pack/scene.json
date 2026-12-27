@@ -1,0 +1,261 @@
+{
+  "labels": [
+    {
+      "name": "Ludlow Mountain",
+      "x": -1492,
+      "z": 338,
+      "peak": true,
+      "url": "https://www.okemo.com/",
+      "description": "Ludlow Mountain · Vermont, USA"
+    },
+    {
+      "base": true,
+      "id": "Clock Tower Base Lodge",
+      "osm": "way/251437974",
+      "name": "Clock Tower Base Lodge",
+      "x": 1284,
+      "z": 580,
+      "description": "Main base above Ludlow, beside the South Ridge quads.",
+      "food": "Base lodge dining and seasonal après-ski.",
+      "services": "Access from Okemo Ridge Road · Confirm uphill routes before departure.",
+      "url": "https://www.okemo.com/",
+      "peak": false
+    },
+    {
+      "base": true,
+      "id": "Jackson Gore Inn",
+      "osm": "node/2614069855",
+      "name": "Jackson Gore Inn",
+      "x": 1322,
+      "z": -1742,
+      "description": "Slopeside lodging at the north end of the resort.",
+      "food": "Coleman Brook Tavern in the inn.",
+      "services": "Jackson Gore Road · Coleman Brook Express and beginner carpets nearby.",
+      "url": "https://www.okemo.com/",
+      "peak": false
+    },
+    {
+      "base": false,
+      "id": "Summit Lodge",
+      "osm": "way/251714384",
+      "name": "Summit Lodge",
+      "x": -997,
+      "z": 33,
+      "description": "Ridgeline stop between the Sunburst and Evergreen terminals.",
+      "food": "Summit dining with views of the Green Mountains.",
+      "services": "On-mountain access · Check last lift times.",
+      "url": "https://www.okemo.com/",
+      "peak": false
+    },
+    {
+      "base": false,
+      "id": "Solitude Lodge",
+      "osm": "way/257997670",
+      "name": "Solitude Lodge",
+      "x": 698,
+      "z": -996,
+      "description": "Mid-mountain stop near the foot of Solitude Express.",
+      "food": "Seasonal dining in the Solitude area.",
+      "services": "Solitude Express climbs back toward the ridge.",
+      "url": "https://www.okemo.com/",
+      "peak": false
+    },
+    {
+      "base": false,
+      "id": "Sugar House Lodge",
+      "osm": "node/2614072432",
+      "name": "Sugar House Lodge",
+      "x": 927,
+      "z": 186,
+      "description": "On the main face above the Clock Tower base.",
+      "food": "Seasonal dining near the foot of Sunburst Six.",
+      "services": "Sunburst Six and Black Ridge Triple nearby.",
+      "url": "https://www.okemo.com/",
+      "peak": false
+    }
+  ],
+  "guide": {
+    "Clock Tower Base Lodge": [
+      "Clock Tower Base Lodge",
+      "Base lodge dining and seasonal après-ski.",
+      "Check current offerings at the lodge.",
+      "Access from Okemo Ridge Road · Confirm uphill routes before departure.",
+      0.9
+    ],
+    "Jackson Gore Inn": [
+      "Jackson Gore Inn",
+      "Coleman Brook Tavern in the inn.",
+      "Check current offerings at the lodge.",
+      "Jackson Gore Road · Coleman Brook Express and beginner carpets nearby.",
+      0.9
+    ],
+    "Summit Lodge": [
+      "Summit Lodge",
+      "Summit dining with views of the Green Mountains.",
+      "Check current offerings at the lodge.",
+      "On-mountain access · Check last lift times.",
+      0.9
+    ],
+    "Solitude Lodge": [
+      "Solitude Lodge",
+      "Seasonal dining in the Solitude area.",
+      "Check current offerings at the lodge.",
+      "Solitude Express climbs back toward the ridge.",
+      0.9
+    ],
+    "Sugar House Lodge": [
+      "Sugar House Lodge",
+      "Seasonal dining near the foot of Sunburst Six.",
+      "Check current offerings at the lodge.",
+      "Sunburst Six and Black Ridge Triple nearby.",
+      0.9
+    ]
+  },
+  "areas": [
+    [
+      "Ludlow Mountain",
+      0
+    ],
+    [
+      "Clock Tower Base Lodge",
+      1
+    ],
+    [
+      "Jackson Gore Inn",
+      2
+    ],
+    [
+      "Summit Lodge",
+      3
+    ],
+    [
+      "Solitude Lodge",
+      4
+    ],
+    [
+      "Sugar House Lodge",
+      5
+    ]
+  ],
+  "cameras": [
+    "Okemo Mountain",
+    "Sunburst Six",
+    "South Face",
+    "Top-down",
+    "Jackson Gore"
+  ],
+  "views": [
+    [
+      270,
+      125,
+      -184,
+      5590,
+      1640,
+      -570
+    ],
+    [
+      -120,
+      220,
+      180,
+      2380,
+      1250,
+      530
+    ],
+    [
+      -820,
+      280,
+      1020,
+      1520,
+      1270,
+      1720
+    ],
+    [
+      -160,
+      240,
+      -100,
+      0,
+      7650,
+      1
+    ],
+    [
+      130,
+      130,
+      -1320,
+      2270,
+      1320,
+      -1440
+    ]
+  ],
+  "relief": [
+    [
+      270,
+      -184,
+      7317
+    ],
+    [
+      -120,
+      180,
+      3425
+    ],
+    [
+      -820,
+      1020,
+      3279
+    ],
+    [
+      -160,
+      -100,
+      9563
+    ],
+    [
+      130,
+      -1320,
+      3744
+    ]
+  ],
+  "readings": [
+    [
+      -1492,
+      338
+    ],
+    [
+      -120,
+      180
+    ],
+    [
+      -820,
+      1020
+    ],
+    [
+      -160,
+      -100
+    ],
+    [
+      130,
+      -1320
+    ]
+  ],
+  "closures": [
+    [
+      "Black Ridge Triple"
+    ],
+    [
+      "South Face Express Quad"
+    ]
+  ],
+  "weather": {
+    "summit": [
+      43.403958,
+      -72.751481,
+      1014
+    ],
+    "base": [
+      43.401779,
+      -72.717095,
+      398
+    ],
+    "forecast": "https://api.weather.gov/gridpoints/BTV/112,10/forecast/hourly",
+    "station": "https://api.weather.gov/stations/KRUT/observations?limit=240"
+  },
+  "credits": "© OpenStreetMap contributors · ODbL 1.0 · Meta/WRI canopy height v2 · CC BY 4.0 · Imagery © 2016 Vantor · Open-Meteo · CC BY 4.0 and NWS Burlington · USGS 3DEP and 3DHP"
+}

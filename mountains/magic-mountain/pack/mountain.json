@@ -1,0 +1,80 @@
+{
+  "id": "magic",
+  "name": "Magic Mountain",
+  "latitude": 43.192,
+  "longitude": -72.773,
+  "eastScale": 81200,
+  "southScale": 111100,
+  "radius": 6000,
+  "corridors": {},
+  "markers": [],
+  "accessLabels": {},
+  "featuredWays": [
+    "231027736",
+    "231026070",
+    "231037225",
+    "231026072",
+    "230916161"
+  ],
+  "vectors": {
+    "osm": "https://download.geofabrik.de/north-america/us/vermont/vermont-261226.osm.pbf",
+    "hydro": "https://hydro.nationalmap.gov/arcgis/rest/services/3DHP_all/MapServer/50/query",
+    "extent": [
+      -72.853,
+      43.132,
+      -72.693,
+      43.252
+    ],
+    "winterSports": 452295412,
+    "hiking": [],
+    "gladeAreas": [],
+    "gladeWays": [],
+    "excludedLifts": {
+      "233126116": "Tubing park"
+    },
+    "liftOverrides": {},
+    "roadNames": [
+      "Magic Mountain Access Road",
+      "Magic Circle",
+      "Vermont Route 11"
+    ],
+    "wayCorridors": [
+      {
+        "name": "Uphill · Low-snow alternative",
+        "hiking": false,
+        "ways": [
+          233003694,
+          [
+            230916339,
+            8,
+            9
+          ],
+          231012319,
+          [
+            233407383,
+            0,
+            18
+          ],
+          230916338
+        ],
+        "source": "https://www.uphillnewengland.org/partner-mountains/magic-mountain"
+      },
+      {
+        "name": "Magic to Timber Ridge connector",
+        "hiking": true,
+        "ways": [
+          233472442,
+          233472443
+        ]
+      },
+      {
+        "name": "Timber Ridge to Magic connector",
+        "hiking": true,
+        "ways": [
+          233528586,
+          233528587
+        ]
+      }
+    ]
+  }
+}

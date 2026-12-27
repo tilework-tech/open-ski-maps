@@ -1,0 +1,62 @@
+[
+  {
+    "id": "pico-1",
+    "targetType": "offmap",
+    "targetId": "760654022",
+    "title": "Pico to Killington",
+    "body": "The Interconnect links the 49er side of Pico to Ramshead. It does not run directly to K-1. Check both mountains’ uphill status, pass requirements and posted closures before travel.",
+    "category": "access",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T00:00:00Z"
+  },
+  {
+    "id": "pico-2",
+    "targetType": "lodge",
+    "targetId": "Pico Base Lodge",
+    "title": "Uphill access",
+    "body": "Check designated routes and carry your uphill pass. The Interconnect reaches Ramshead, not K-1. Bonanza’s replacement carpet alignments are unverified and omitted.",
+    "category": "access",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T00:00:00Z"
+  },
+  {
+    "id": "pico-3",
+    "targetType": "lift",
+    "targetId": "1582405405",
+    "title": "Temporary tow",
+    "body": "The Outpost Rope Tow replaces the old double for 2026–27. Check posted operating status.",
+    "category": "access",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T00:00:00Z"
+  },
+  {
+    "id": "pico-4",
+    "targetType": "offmap",
+    "targetId": "uphill-1",
+    "title": "Seasonal uphill corridor",
+    "body": "Illustrative alignment on mapped pistes, based on Uphill New England. Verify today’s route, uphill pass and closures at the base. Follow posted signs.",
+    "category": "access",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T00:00:00Z"
+  },
+  {
+    "id": "pico-5",
+    "targetType": "offmap",
+    "targetId": "uphill-2",
+    "title": "Seasonal uphill corridor",
+    "body": "Illustrative alignment on mapped pistes, based on Uphill New England. Verify today’s route, uphill pass and closures at the base. Follow posted signs.",
+    "category": "access",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T00:00:00Z"
+  },
+  {
+    "id": "pico-6",
+    "targetType": "offmap",
+    "targetId": "uphill-3",
+    "title": "Seasonal uphill corridor",
+    "body": "Illustrative alignment on mapped pistes, based on Uphill New England. Verify today’s route, uphill pass and closures at the base. Follow posted signs.",
+    "category": "access",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T00:00:00Z"
+  }
+]

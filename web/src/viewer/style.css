@@ -2348,3 +2348,29 @@ a[role="button"] {
     font-size: 10px;
   }
 }
+#nightBadge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 9px 0 0;
+  background: #553616;
+  border: 1px solid #ffd28b94;
+  border-radius: 8px;
+  color: #ffda99;
+  font-size: 12px;
+  font-weight: 800;
+  padding: 5px 2px;
+}
+@media (max-width: 700px) {
+  #nightBadge { margin-top: 4px; font-size: 10px; padding: 3px 0; }
+}
+
+#areas:has(button:nth-child(11)) {
+  scrollbar-width: thin;
+  scrollbar-color: #ffda9980 transparent;
+  overscroll-behavior-x: contain;
+}
+#areas:has(button:nth-child(11)) button {
+  padding-inline: 8px;
+  font-size: 11px;
+}

@@ -13,16 +13,36 @@ import { ribbons } from "./ribbons";
 import { closed, statusSource, wait, trailVisible } from "./status";
 const $ = (s) => document.querySelector(s);
 const feet = (m) => Math.round(m * 3.28084).toLocaleString("en-US") + " ft";
-const liftType = (f) =>
-  f.type === "gondola"
-    ? "Gondola"
-    : f.type === "platter"
-      ? "Poma"
-      : f.type === "magic_carpet"
-        ? "Carpet"
-        : f.bubble
-          ? "Blue bubble chair"
-          : "Chairlift";
+function liftDescription(f) {
+  if (f.mixed)
+    return f.seats + "-seat chairs · " + f.mixed.cabinSeats + "-rider cabins";
+  const labels = {
+    gondola: f.transfer ? "Transfer gondola" : "Gondola",
+    cable_car: "Aerial tramway",
+    tramway: "Aerial tramway",
+    surface: "Surface lift",
+    platter: "Poma",
+    magic_carpet: "Carpet",
+    rope_tow: "Rope tow",
+    "t-bar": "T-bar",
+    "j-bar": "J-bar",
+  };
+  const hood = { orange: "Orange", yellow: "Yellow", red: "Red", smoke: "Smoked", blue: "Blue" };
+  const style = f.bubble
+    ? (hood[f.bubble] ?? "Blue") + " bubble chair"
+    : f.detachable == null
+      ? "Chairlift"
+      : f.detachable
+        ? "Detachable chairlift"
+        : "Fixed-grip chairlift";
+  return (
+    (labels[f.type] ?? style) +
+    " · " +
+    f.seats +
+    " rider" +
+    (f.seats === 1 ? "" : "s")
+  );
+}
 const title = (f) =>
   f.name === "Unnamed former cut" ? "Unnamed cut" : f.name || "Unnamed trail";
 const kind = (f) =>
@@ -32,7 +52,7 @@ const kind = (f) =>
       ? routeStyles[routeGroup(f)].label
       : f.url
         ? f.peak
-          ? "Peak"
+          ? f.landing ? "Lift landing" : "Peak"
           : "Place"
         : f.seats
           ? "Lift"
@@ -333,7 +353,7 @@ export function inspection({
     }
     if (f.layer || f.pin) {
       if (lock && innerWidth < 700) engine().inset?.(true, 0.19);
-      const label = f.approximate
+      const label = f.boundary ? "Area boundary" : f.approximate
         ? "Closed year-round · Approximate"
         : f.pin
           ? f.coordinates.join(", ")
@@ -356,9 +376,11 @@ export function inspection({
       if (f.layer === "tour")
         row(
           "p",
-          f.hiking
-            ? "Mapped hiking corridor. Winter use and access are unverified."
-            : "Mapped touring corridor. Check current access and conditions.",
+          ["private", "no"].includes(f.access)
+            ? "Restricted access · Do not enter."
+            : f.boundary ? "Mapped perimeter only. This outline does not show a descent." : f.hiking
+              ? "Mapped hiking corridor. Winter use and access are unverified."
+              : "Mapped touring corridor. Check current access and conditions.",
         );
       if (lock) book.attach(card, f);
       else {
@@ -388,10 +410,7 @@ export function inspection({
       );
       row("h3", title(f));
       if (f.seats) {
-        row(
-          "strong",
-          liftType(f) + " · " + f.seats + " rider" + (f.seats === 1 ? "" : "s"),
-        );
+        row("strong", liftDescription(f));
         row(
           "p",
           feet(f.rise) +
@@ -404,19 +423,34 @@ export function inspection({
           row("p", "Illustrative wait · " + wait(f, state.previous) + " min");
       } else {
         const grade = gradeOf(f);
-        const badge = node("strong", grade.symbol + " " + grade.label);
+        const badge = node(
+          "strong",
+          grade.symbol + " " + (f.localGrade || grade.label),
+        );
         badge.className = "grade";
         badge.style.background = grade.ink;
         card.append(badge);
         row(
           "p",
-          (f.length / 1609.34).toFixed(2) +
-            " mi · " +
-            feet(f.drop) +
-            " drop · " +
-            f.max +
-            "° max",
+          f.area
+            ? "Mapped glade boundary · No surveyed centerline"
+            : (f.length / 1609.34).toFixed(2) +
+                " mi · " +
+                feet(f.drop) +
+                " drop · " +
+                f.max +
+                "° max",
         );
+        if (f.steep || f.cliff)
+          row(
+            "p",
+            [
+              f.steep === 2 ? "Over 38°" : f.steep ? "Over 32°" : "",
+              f.cliff ? "Lidar cliff candidate" : "",
+            ]
+              .filter(Boolean)
+              .join(" · ") + " · Terrain estimate",
+          );
         if (f.glade) {
           const tag = node("strong", "Glade");
           tag.className = "tag";
@@ -430,7 +464,7 @@ export function inspection({
       }
       const status = node(
         "em",
-        (shut ? "Closed" : "Open") + " · Illustrative status",
+        f.historical ? "Retired · Historical animation" : (shut ? "Closed" : "Open") + " · Illustrative status",
       );
       status.className = shut ? "shut" : "open";
       card.append(status);
@@ -448,7 +482,7 @@ export function inspection({
         }
         const actions = node("div", "");
         actions.className = "actions";
-        for (const action of ["Top", "Bottom", "Full"]) {
+        for (const action of f.area ? ["Full"] : ["Top", "Bottom", "Full"]) {
           const b = node("button", action);
           b.setAttribute("aria-label", action);
           b.setAttribute("aria-keyshortcuts", action[0]);
@@ -615,6 +649,7 @@ export function inspection({
   });
   const search = $("#search input"),
     results = $("#results");
+  const normalize = (s) => s.toLowerCase().replace(/[^a-z0-9]/g, "");
   function list() {
     const query = search.value.toLowerCase().trim();
     const items = [
@@ -625,10 +660,9 @@ export function inspection({
       ...book.pins(),
       ...osm.offmap.filter((f) => visible(f) || query),
     ].filter((f) =>
-      title(f)
-        .toLowerCase()
-        .replaceAll("–", "-")
-        .includes(query.replaceAll("–", "-")),
+      [title(f), ...(f.aliases || [])].some((name) =>
+        normalize(name).includes(normalize(query)),
+      ),
     );
     results.replaceChildren();
     for (const f of items) {

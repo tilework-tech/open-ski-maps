@@ -1,0 +1,19 @@
+{
+  "summit": [
+    43.0862628,
+    -72.9248879,
+    1201
+  ],
+  "base": [
+    43.1134327,
+    -72.90786,
+    648
+  ],
+  "grid": "ALY/96,87",
+  "station": "KDDH",
+  "points": [
+    "Stratton Mountain",
+    "Main Base Lodge"
+  ],
+  "source": "OSM peak node 356555295 and building way 1085119532. USGS EPQS 1 m bare-earth elevations. NWS summit grid and first listed station."
+}

@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url'
 const root = fileURLToPath(new URL('../mountains/', import.meta.url))
 const catalog = JSON.parse(readFileSync(join(root, 'index.json')))
 const inputs = process.argv.slice(2)
-if (!inputs.length) throw Error('Pass one or more Wave 2 pack directories')
+if (!inputs.length) throw Error('Pass one or more parent pack directories')
 
 for (const input of inputs) {
   const directory = realpathSync(input)
@@ -16,13 +16,13 @@ for (const input of inputs) {
   }
   const json = (name) => JSON.parse(read(name))
   const pack = json('pack.json')
-  const { slug } = pack
+  const slug = pack.slug === 'magic' ? 'magic-mountain' : pack.slug
   if (
     pack.format !== 'OpenSkiMountainPack' ||
     pack.version !== 1 ||
     !/^[a-z0-9-]+$/.test(slug) ||
     !catalog.some((m) => m.slug === slug) ||
-    json(pack.projection).id !== slug
+    json(pack.projection).id !== pack.slug
   )
     throw Error('Expected a registered v1 pack with matching projection')
   const out = join(root, slug, 'pack')
@@ -39,6 +39,8 @@ for (const input of inputs) {
       peak?.p || [0, 1].map((i) => Math.round(footprint.p.reduce((v, q) => v + q[i], 0) / footprint.p.length))
     return { ...place, name: place.name || place.key, url: website, x, z, peak: !!peak }
   })
+  const sources = json('terrain-sources.json')
+  const projects = [...new Set(Object.values(sources.terrain?.tiles ?? {}).map(t => t.Name).filter(Boolean))]
   const scene = {
     labels,
     cameras: views.map((v) => v.label),
@@ -54,7 +56,11 @@ for (const input of inputs) {
       station: 'https://api.weather.gov/stations/' + station + '/observations?limit=240',
     },
     credits:
-      'USGS 3DEP VT Statewide A23 · 3DHP · Mapzen · Canopy adapted from Meta and WRI (2026) CC BY 4.0 · imagery © 2016 Vantor · ESA WorldCover 2021 v200 CC BY 4.0 · Open-Meteo CC BY 4.0 · NWS Burlington',
+      'USGS 3DEP ' + (projects.join(', ') || 'VT Statewide A23') + ' · 3DHP · ' +
+      (sources.distant?.resolutionArcSec ? '3DEP' : 'Mapzen') +
+      ' · Canopy adapted from Meta and WRI (2026) CC BY 4.0 · imagery © 2016 Vantor' +
+      (sources.canopy?.gapFillPixels === 0 ? '' : ' · ESA WorldCover 2021 v200 CC BY 4.0') +
+      ' · Open-Meteo CC BY 4.0 · NWS ' + grid.split('/')[0] + ' / ' + station,
   }
   const files = {
     'mountain.json': read(pack.projection),

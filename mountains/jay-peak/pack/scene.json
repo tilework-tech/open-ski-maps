@@ -1,0 +1,271 @@
+{
+  "labels": [
+    {
+      "name": "Big Jay",
+      "x": -1941,
+      "z": 1545,
+      "peak": true,
+      "url": "https://jaypeakresort.com/",
+      "description": "Big Jay · Vermont, USA"
+    },
+    {
+      "name": "Jay Peak",
+      "x": -765,
+      "z": 530,
+      "peak": true,
+      "url": "https://jaypeakresort.com/",
+      "description": "Jay Peak · Vermont, USA"
+    },
+    {
+      "name": "Little Jay",
+      "x": -2009,
+      "z": 2478,
+      "peak": true,
+      "url": "https://jaypeakresort.com/",
+      "description": "Little Jay · Vermont, USA"
+    },
+    {
+      "base": true,
+      "id": "Tramside Base Lodge",
+      "osm": "way/200238255",
+      "name": "Tramside Base Lodge",
+      "x": 792,
+      "z": -1094,
+      "description": "At the lower terminal of the Aerial Tram.",
+      "food": "Tramside Cafeteria",
+      "services": "Base lodge and ski school",
+      "url": "https://jaypeakresort.com/",
+      "peak": false
+    },
+    {
+      "base": true,
+      "id": "Stateside Hotel & Base Lodge",
+      "osm": "way/199995744",
+      "name": "Stateside Hotel & Base Lodge",
+      "x": 900,
+      "z": -45,
+      "description": "At the end of Stateside Road.",
+      "food": "Stateside Cafeteria, Howie’s Diner and the Bullwheel Bar",
+      "services": "Hotel and day lodge",
+      "url": "https://jaypeakresort.com/",
+      "peak": false
+    },
+    {
+      "base": true,
+      "id": "Tram Haus Lodge",
+      "osm": "way/234132987",
+      "name": "Tram Haus Lodge",
+      "x": 740,
+      "z": -1127,
+      "description": "On West Bowl Road, beside the Tramside base.",
+      "food": "Alice’s Table and the Tower Bar",
+      "services": "Slopeside hotel",
+      "url": "https://jaypeakresort.com/",
+      "peak": false
+    },
+    {
+      "base": false,
+      "id": "Sky Haus Deli",
+      "osm": "node/11737416751",
+      "name": "Sky Haus Deli",
+      "x": -781,
+      "z": 517,
+      "description": "At the upper tram station, beside the summit.",
+      "food": "Summit deli",
+      "services": "Check tram status and deli hours before visiting.",
+      "url": "https://jaypeakresort.com/",
+      "peak": false
+    }
+  ],
+  "guide": {
+    "Tramside Base Lodge": [
+      "Tramside Base Lodge",
+      "Tramside Cafeteria",
+      "Check current offerings at the lodge.",
+      "Base lodge and ski school",
+      0.9
+    ],
+    "Stateside Hotel & Base Lodge": [
+      "Stateside Hotel & Base Lodge",
+      "Stateside Cafeteria, Howie’s Diner and the Bullwheel Bar",
+      "Check current offerings at the lodge.",
+      "Hotel and day lodge",
+      0.9
+    ],
+    "Tram Haus Lodge": [
+      "Tram Haus Lodge",
+      "Alice’s Table and the Tower Bar",
+      "Check current offerings at the lodge.",
+      "Slopeside hotel",
+      0.9
+    ],
+    "Sky Haus Deli": [
+      "Sky Haus Deli",
+      "Summit deli",
+      "Check current offerings at the lodge.",
+      "Check tram status and deli hours before visiting.",
+      0.9
+    ]
+  },
+  "areas": [
+    [
+      "Big Jay",
+      0
+    ],
+    [
+      "Jay Peak",
+      1
+    ],
+    [
+      "Little Jay",
+      2
+    ],
+    [
+      "Tramside",
+      3
+    ],
+    [
+      "Stateside",
+      4
+    ],
+    [
+      "Tram Haus",
+      5
+    ],
+    [
+      "Sky Haus",
+      6
+    ]
+  ],
+  "cameras": [
+    "Jay Peak",
+    "Tram face",
+    "Stateside",
+    "Top-down",
+    "Big Jay"
+  ],
+  "mobileViews": [
+    [
+      93,
+      317,
+      -184,
+      4050,
+      1740,
+      -3670
+    ]
+  ],
+  "views": [
+    [
+      110,
+      215,
+      -245,
+      3350,
+      1280,
+      -3080
+    ],
+    [
+      -490,
+      665,
+      375,
+      1170,
+      620,
+      -1090
+    ],
+    [
+      370,
+      285,
+      285,
+      2010,
+      830,
+      -370
+    ],
+    [
+      40,
+      230,
+      -185,
+      0,
+      5310,
+      1
+    ],
+    [
+      -1350,
+      660,
+      1000,
+      2200,
+      1340,
+      1890
+    ]
+  ],
+  "relief": [
+    [
+      110,
+      -245,
+      5909
+    ],
+    [
+      -490,
+      375,
+      2144
+    ],
+    [
+      370,
+      285,
+      2757
+    ],
+    [
+      40,
+      -185,
+      6638
+    ],
+    [
+      -1350,
+      1000,
+      3994
+    ]
+  ],
+  "readings": [
+    [
+      -765,
+      530
+    ],
+    [
+      -490,
+      375
+    ],
+    [
+      370,
+      285
+    ],
+    [
+      40,
+      -185
+    ],
+    [
+      -1350,
+      1000
+    ]
+  ],
+  "closures": [
+    [
+      "Village Double Chair"
+    ],
+    [
+      "Taxi Quad"
+    ]
+  ],
+  "weather": {
+    "summit": [
+      44.92423,
+      -72.525691,
+      1174
+    ],
+    "base": [
+      44.938847,
+      -72.505967,
+      565
+    ],
+    "forecast": "https://api.weather.gov/gridpoints/BTV/108,81/forecast/hourly",
+    "station": "https://api.weather.gov/stations/KEFK/observations?limit=100"
+  },
+  "credits": "© OpenStreetMap contributors · ODbL 1.0 · Meta/WRI canopy height v2 · CC BY 4.0 · Imagery © 2016 Vantor · Open-Meteo · CC BY 4.0 and NWS Burlington · USGS 3DEP and 3DHP · ESA WorldCover 2021 v200 · CC BY 4.0"
+}

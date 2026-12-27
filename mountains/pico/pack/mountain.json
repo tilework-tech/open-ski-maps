@@ -1,0 +1,282 @@
+{
+  "id": "pico",
+  "slug": "pico",
+  "latitude": 43.649,
+  "longitude": -72.835,
+  "eastScale": 80730,
+  "southScale": 111100,
+  "radius": 6000,
+  "name": "Pico Mountain",
+  "shortName": "Pico",
+  "corridors": {
+    "391736": "Appalachian Trail / Long Trail",
+    "392991": "Appalachian Trail / Long Trail",
+    "7137330": "Catamount Trail"
+  },
+  "schema": "OpenSkiMountainPack",
+  "version": 1,
+  "statusSource": "sample-until-resort-feed",
+  "region": "Vermont, USA",
+  "summit": 356555193,
+  "peaks": [
+    356555193,
+    11161784680
+  ],
+  "resortBounds": [
+    -72.87,
+    43.632,
+    -72.81,
+    43.67
+  ],
+  "excludedLifts": [
+    255729081,
+    255729082
+  ],
+  "extraPistes": [
+    556881011
+  ],
+  "gradeOverrides": {},
+  "gladeWays": [
+    273716420,
+    273716425,
+    273716438,
+    556882196,
+    907947828,
+    1107164672
+  ],
+  "roads": [
+    "Alpine Drive",
+    "Pico Pond Road",
+    "U.S. Route 4",
+    "US 4"
+  ],
+  "url": "https://www.picomountain.com/",
+  "nws": [
+    "https://api.weather.gov/gridpoints/BTV/107,20/forecast/hourly",
+    "https://api.weather.gov/gridpoints/BTV/107,21/forecast/hourly"
+  ],
+  "lodges": [
+    [
+      731952318,
+      "Pico Base Lodge",
+      "At the foot of Golden Express, just off Alpine Drive.",
+      "The Last Run Lounge occupies the third floor.",
+      "Main base · Check the uphill board before setting out."
+    ]
+  ],
+  "views": [
+    [
+      "Pico Mountain",
+      -400,
+      232,
+      -180,
+      -1320,
+      1410,
+      -4410
+    ],
+    [
+      "Summit Express",
+      -280,
+      555,
+      495,
+      -680,
+      940,
+      -1660
+    ],
+    [
+      "Outpost slopes",
+      -970,
+      240,
+      -335,
+      -1400,
+      1060,
+      -990
+    ],
+    [
+      "Top-down",
+      -380,
+      250,
+      -100,
+      0,
+      5550,
+      1
+    ],
+    [
+      "Little Pico",
+      -380,
+      120,
+      -890,
+      1300,
+      980,
+      -1600
+    ]
+  ],
+  "sampleClosed": [
+    159736792,
+    159736787
+  ],
+  "uphill": [
+    [
+      "Pike to 49er",
+      [
+        [
+          267910959
+        ],
+        [
+          273715155,
+          10
+        ],
+        [
+          273715150
+        ]
+      ]
+    ],
+    [
+      "Swinger to Fool’s Gold",
+      [
+        [
+          1100861933
+        ],
+        [
+          1100861934
+        ],
+        [
+          267910960
+        ],
+        [
+          1105838865,
+          4
+        ],
+        [
+          273716427,
+          0,
+          18
+        ]
+      ]
+    ],
+    [
+      "Summit Glade",
+      [
+        [
+          267910959,
+          3
+        ],
+        [
+          273715446
+        ],
+        [
+          273715445,
+          24
+        ],
+        [
+          556882196
+        ],
+        [
+          273716425,
+          7
+        ],
+        [
+          907947833,
+          0,
+          6
+        ],
+        [
+          273715167
+        ],
+        [
+          907947831
+        ],
+        [
+          907947829
+        ]
+      ]
+    ]
+  ],
+  "order": 0,
+  "format": "OpenSkiMountainPack v1",
+  "portrait": [
+    -426,
+    245,
+    -210,
+    -1060,
+    1380,
+    -4150
+  ],
+  "areaNames": [
+    "Base Lodge",
+    "Pico Peak",
+    "Little Pico"
+  ],
+  "baseLodges": [
+    731952318
+  ],
+  "bubbles": {},
+  "terminals": {
+    "159736788": 2,
+    "159736793": 2
+  },
+  "credits": {
+    "osm": "© OpenStreetMap contributors · ODbL 1.0",
+    "canopy": "Meta/WRI canopy height v2 · CC BY 4.0 · Imagery © 2016 Vantor",
+    "weather": "Open-Meteo · CC BY 4.0 and NWS Burlington",
+    "terrain": "USGS 3DEP and 3DHP"
+  },
+  "references": {
+    "uphill": "https://www.uphillnewengland.org/partner-mountains/pico-mountain",
+    "outpost": "https://www.openstreetmap.org/way/1582405405",
+    "bonanza": "https://unofficialnetworks.com/2026/11/25/pico-mountain-chair-replacement/",
+    "lodge": "https://www.openstreetmap.org/way/731952318",
+    "worldcover": "ESA WorldCover 2021 v200 · CC BY 4.0"
+  },
+  "weather": [
+    {
+      "latitude": 43.639423,
+      "longitude": -72.836412,
+      "elevation": 1204,
+      "url": "https://api.weather.gov/gridpoints/BTV/107,20/forecast/hourly"
+    },
+    {
+      "latitude": 43.661583,
+      "longitude": -72.843349,
+      "elevation": 611,
+      "url": "https://api.weather.gov/gridpoints/BTV/107,21/forecast/hourly"
+    }
+  ],
+  "sources": {
+    "lidar": {
+      "x67y484": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VT_Statewide_A23/TIFF/USGS_1M_18_x67y484_VT_Statewide_A23.tif",
+      "x66y484": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VT_Statewide_A23/TIFF/USGS_1M_18_x66y484_VT_Statewide_A23.tif",
+      "x66y485": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VT_Statewide_A23/TIFF/USGS_1M_18_x66y485_VT_Statewide_A23.tif",
+      "x67y485": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VT_Statewide_A23/TIFF/USGS_1M_18_x67y485_VT_Statewide_A23.tif",
+      "x66y483": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VT_Statewide_A23/TIFF/USGS_1M_18_x66y483_VT_Statewide_A23.tif",
+      "x68y484": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VT_Statewide_A23/TIFF/USGS_1M_18_x68y484_VT_Statewide_A23.tif",
+      "x68y483": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VT_Statewide_A23/TIFF/USGS_1M_18_x68y483_VT_Statewide_A23.tif",
+      "x67y483": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VT_Statewide_A23/TIFF/USGS_1M_18_x67y483_VT_Statewide_A23.tif",
+      "x68y485": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VT_Statewide_A23/TIFF/USGS_1M_18_x68y485_VT_Statewide_A23.tif"
+    },
+    "canopy": [
+      "0302330202",
+      "0302330203"
+    ],
+    "canopyFallback": {
+      "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N42W075_Map.tif",
+      "pixels": 105785,
+      "trees": 105783
+    },
+    "outer": [
+      "n44w073",
+      "n44w074"
+    ],
+    "hydro": "https://hydro.nationalmap.gov/arcgis/rest/services/3DHP_all/MapServer/50/query",
+    "osm": "2026-12-26T21:21:21Z"
+  },
+  "files": {
+    "terrain": "field.json",
+    "cliffs": "cliffs.json",
+    "canopy": "cover.png",
+    "lighting": "lighting.png",
+    "vectors": "osm.json",
+    "notes": "notes.json",
+    "weather": "snapshot.json"
+  }
+}

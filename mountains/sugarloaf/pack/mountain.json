@@ -1,0 +1,246 @@
+{
+  "id": "sugarloaf",
+  "name": "Sugarloaf",
+  "state": "Maine",
+  "abbr": "ME",
+  "latitude": 45.031,
+  "longitude": -70.313,
+  "eastScale": 78804,
+  "southScale": 111134,
+  "radius": 6000,
+  "project": "ME_WesternMtns_B24",
+  "epsg": 26919,
+  "corridors": {
+    "2007932": "Appalachian Trail"
+  },
+  "markers": [],
+  "accessLabels": {},
+  "featuredWays": [],
+  "vectors": {
+    "osm": "https://download.geofabrik.de/north-america/us/maine/maine-261226.osm.pbf",
+    "hydro": "https://hydro.nationalmap.gov/arcgis/rest/services/3DHP_all/MapServer/50/query",
+    "extent": [
+      -70.403,
+      44.961,
+      -70.223,
+      45.101
+    ],
+    "winterSports": 18484946,
+    "hiking": [
+      2007932
+    ],
+    "gladeAreas": [
+      372778061,
+      770748719,
+      770748721
+    ],
+    "gladeWays": [],
+    "excludedLifts": {},
+    "liftOverrides": {
+      "140628525": {
+        "name": "Double Runner West"
+      }
+    },
+    "roadNames": [
+      "Access Road",
+      "West Mountain Road",
+      "Bucksaw Road",
+      "Main Street",
+      "Burnt Mountain Road",
+      "Carriage Trail",
+      "Old Inn Road",
+      "Snubber Drive"
+    ],
+    "buildingLabels": {},
+    "areaOnlyTrails": [],
+    "wayCorridors": [
+      {
+        "name": "Burnt Mountain Sidecountry Area · boundary",
+        "ways": [
+          372778061
+        ],
+        "boundary": true
+      },
+      {
+        "name": "Brackett Basin Sidecountry Terrain · boundary",
+        "ways": [
+          770748719
+        ],
+        "boundary": true
+      },
+      {
+        "name": "Eastern Territory · boundary",
+        "ways": [
+          770748721
+        ],
+        "boundary": true
+      },
+      {
+        "name": "Burnt Mountain Trail",
+        "ways": [
+          1510195778,
+          1520153083
+        ],
+        "hiking": true
+      },
+      {
+        "name": "Sugarloaf Side Trail",
+        "ways": [
+          277703105
+        ],
+        "hiking": true
+      },
+      {
+        "name": "Golden Road",
+        "ways": [
+          1510195777
+        ],
+        "osmGrade": "advanced"
+      },
+      {
+        "name": "Burnt Mountain Snowfields",
+        "ways": [
+          1510195779
+        ],
+        "osmGrade": "expert",
+        "glade": true
+      },
+      {
+        "name": "Adroscoggin Glade",
+        "ways": [
+          1510195780
+        ],
+        "osmGrade": "expert",
+        "glade": true
+      },
+      {
+        "name": "Kennebec Glade",
+        "ways": [
+          1510195781
+        ],
+        "osmGrade": "expert",
+        "glade": true
+      },
+      {
+        "name": "Little Androscoggin Glade",
+        "ways": [
+          1510195782
+        ],
+        "osmGrade": "expert",
+        "glade": true
+      },
+      {
+        "name": "Can't Dog 1",
+        "ways": [
+          1510195783
+        ],
+        "osmGrade": "expert",
+        "glade": true
+      },
+      {
+        "name": "Can't Dog 2",
+        "ways": [
+          1510195784
+        ],
+        "osmGrade": "expert",
+        "glade": true
+      },
+      {
+        "name": "Rough Cut Glade",
+        "ways": [
+          1510195785
+        ],
+        "osmGrade": "advanced",
+        "glade": true
+      },
+      {
+        "name": "Wiffletree Egress",
+        "ways": [
+          1510195786
+        ],
+        "osmGrade": "advanced"
+      },
+      {
+        "name": "Logging Road",
+        "ways": [
+          1510195787
+        ],
+        "osmGrade": "expert"
+      },
+      {
+        "name": "Snubber Egress",
+        "ways": [
+          1510195788
+        ],
+        "osmGrade": "intermediate"
+      },
+      {
+        "name": "Birler Glade 1",
+        "ways": [
+          1510205575
+        ],
+        "osmGrade": "expert",
+        "glade": true
+      },
+      {
+        "name": "Birler Glade 2",
+        "ways": [
+          1510205576
+        ],
+        "osmGrade": "expert",
+        "glade": true
+      },
+      {
+        "name": "Sweeper 2",
+        "ways": [
+          1510205577
+        ],
+        "osmGrade": "expert",
+        "glade": true
+      },
+      {
+        "name": "Sweeper 1",
+        "ways": [
+          1510205578
+        ],
+        "osmGrade": "expert",
+        "glade": true
+      },
+      {
+        "name": "Edger 1",
+        "ways": [
+          1510205579
+        ],
+        "osmGrade": "expert",
+        "glade": true
+      },
+      {
+        "name": "Edger 2",
+        "ways": [
+          1510205580
+        ],
+        "osmGrade": "expert",
+        "glade": true
+      },
+      {
+        "name": "Awesome",
+        "ways": [
+          1510197452
+        ],
+        "osmGrade": "extreme",
+        "glade": true
+      }
+    ],
+    "outerWays": [
+      304116178,
+      1347469454,
+      1347469455
+    ],
+    "joinedLifts": [
+      [
+        137779428,
+        1549238938
+      ]
+    ]
+  }
+}

@@ -1,0 +1,22 @@
+[
+  {
+    "id": "mount-snow-143903019",
+    "targetType": "trail",
+    "targetId": "143903019",
+    "title": "North Face",
+    "body": "Ripcord is mapped as double black. Plummet, Jaws and Challenger have separate single-black grades. Check posted closures before entering.",
+    "category": "hazard",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T09:00:00Z"
+  },
+  {
+    "id": "mount-snow-143874599",
+    "targetType": "lift",
+    "targetId": "143874599",
+    "title": "Carinthia Parks",
+    "body": "The lines show mapped runs. They do not locate individual jumps, rails or landings.",
+    "category": "hazard",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T09:00:00Z"
+  }
+]

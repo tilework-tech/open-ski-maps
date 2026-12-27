@@ -1,0 +1,75 @@
+{
+  "id": "whiteface",
+  "name": "Whiteface Mountain",
+  "state": "New York",
+  "abbr": "NY",
+  "latitude": 44.366,
+  "longitude": -73.903,
+  "eastScale": 79712,
+  "southScale": 111121,
+  "radius": 6000,
+  "project": "2014_New_York_Clinton_Essex_Lake_Champlain_QL2_LiDAR",
+  "epsg": 26918,
+  "corridors": {
+    "7221550": "Esther Trail",
+    "7221551": "Marble Mountain Trail",
+    "7221552": "Wilmington Trail",
+    "7801923": "Connery Pond Trail",
+    "7801924": "Whiteface Landing Trail"
+  },
+  "markers": [],
+  "accessLabels": {},
+  "featuredWays": [],
+  "vectors": {
+    "osm": "https://download.geofabrik.de/north-america/us/new-york/new-york-261226.osm.pbf",
+    "hydro": "https://hydro.nationalmap.gov/arcgis/rest/services/3DHP_all/MapServer/50/query",
+    "extent": [
+      -73.993,
+      44.296,
+      -73.813,
+      44.436
+    ],
+    "winterSports": 428125408,
+    "hiking": [
+      7221550,
+      7221551,
+      7221552,
+      7801923,
+      7801924
+    ],
+    "gladeAreas": [],
+    "gladeWays": [
+      1595010539,
+      1595123031
+    ],
+    "excludedLifts": {},
+    "liftOverrides": {},
+    "roadNames": [
+      "Whiteface Mountain Veterans Memorial Highway"
+    ],
+    "buildingLabels": {},
+    "areaOnlyTrails": [],
+    "wayCorridors": [
+      {
+        "name": "The Slides · Slide 6",
+        "ways": [
+          205297074
+        ]
+      },
+      {
+        "name": "The Slides · Slide 7",
+        "ways": [
+          205297077
+        ]
+      }
+    ],
+    "roadWays": [
+      20077108,
+      20077117,
+      20078368,
+      155164962,
+      155164968,
+      423409223
+    ]
+  }
+}

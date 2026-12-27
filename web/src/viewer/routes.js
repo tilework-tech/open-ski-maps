@@ -117,6 +117,17 @@ export function drawRoutes(ctx, projections, current, state) {
       (f === current ? picked : shut ? faded : open).push([f, points, shut]);
     }
   }
+  // Paint light below every grade so adjacent and crossing lines stay legible.
+  // The terrain's 14 m strip alone can be narrower than the stroke at overview zoom.
+  if (state.style === 3)
+    for (const pass of [open, picked])
+      for (const [f, points, shut] of pass) {
+        if (!f.lit || shut || !path(ctx, points)) continue;
+        stroke(ctx, 19, "#ff942b", 0.1);
+        stroke(ctx, 14, "#ffa034", 0.24);
+        stroke(ctx, 10, "#ffb440", 0.5);
+        stroke(ctx, 7, "#ffdc82", 0.86);
+      }
   for (const pass of [faded, open, picked, tracks, backcountry, activeRoute])
     for (const [f, points, shut] of pass) {
       if (!path(ctx, points)) continue;

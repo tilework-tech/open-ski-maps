@@ -1,0 +1,210 @@
+{
+  "labels": [
+    {
+      "key": "Main Base Lodge",
+      "near": "Summit Gondola",
+      "description": "The gondola starts on the slope side of the main lodge. Village Square lies just east.",
+      "lodge": true,
+      "base": true,
+      "name": "Stratton Base Lodge",
+      "url": "https://www.stratton.com/",
+      "x": 660,
+      "z": -1159,
+      "peak": false
+    },
+    {
+      "key": "Sun Bowl Base Lodge",
+      "near": "Sunrise Express",
+      "description": "The eastern base has its own access road and the lower terminals of Sunrise Express and Solstice.",
+      "lodge": true,
+      "base": true,
+      "name": "Sun Bowl Base Lodge",
+      "url": "https://www.stratton.com/",
+      "x": 2107,
+      "z": 595,
+      "peak": false
+    },
+    {
+      "key": "Mid Mountain Lodge",
+      "near": "South American",
+      "description": "Look for this stop just above the South American chair, across the slope from American Express.",
+      "lodge": true,
+      "base": false,
+      "name": "Mid-Mountain Lodge",
+      "url": "https://www.stratton.com/",
+      "x": 416,
+      "z": -298,
+      "peak": false
+    },
+    {
+      "key": "Stratton Village",
+      "near": "Villager",
+      "description": "This marker shows the building at 1 Village Square, east of the main lodge.",
+      "lodge": true,
+      "base": true,
+      "name": "Stratton Village",
+      "url": "https://www.stratton.com/",
+      "x": 767,
+      "z": -1140,
+      "peak": false
+    },
+    {
+      "key": "Stratton Mountain",
+      "description": "The geographic summit on the Long Trail lies south of the upper gondola terminal.",
+      "name": "Stratton Mountain",
+      "url": "https://www.stratton.com/",
+      "x": -722,
+      "z": 1860,
+      "peak": true
+    }
+  ],
+  "cameras": [
+    "All terrain",
+    "Snow Bowl",
+    "Sun Bowl",
+    "Top-down",
+    "Village"
+  ],
+  "views": [
+    [
+      700,
+      285,
+      20,
+      2890,
+      1710,
+      -3400
+    ],
+    [
+      -245,
+      430,
+      90,
+      340,
+      1040,
+      -1870
+    ],
+    [
+      1270,
+      290,
+      522,
+      1890,
+      930,
+      -360
+    ],
+    [
+      700,
+      320,
+      0,
+      0,
+      5620,
+      1
+    ],
+    [
+      700,
+      48,
+      -1090,
+      460,
+      468,
+      -700
+    ]
+  ],
+  "mobileViews": [
+    [
+      730,
+      380,
+      0,
+      4480,
+      3100,
+      -5450
+    ],
+    null,
+    null,
+    null,
+    null
+  ],
+  "relief": [
+    [
+      700,
+      20,
+      4100
+    ],
+    [
+      -245,
+      90,
+      2120
+    ],
+    [
+      1270,
+      522,
+      2220
+    ],
+    [
+      700,
+      0,
+      4300
+    ],
+    [
+      700,
+      -1090,
+      1080
+    ]
+  ],
+  "readings": [
+    [
+      700,
+      20
+    ],
+    [
+      -245,
+      90
+    ],
+    [
+      1270,
+      522
+    ],
+    [
+      700,
+      0
+    ],
+    [
+      700,
+      -1090
+    ]
+  ],
+  "areas": [
+    [
+      "Stratton Base Lodge",
+      0
+    ],
+    [
+      "Sun Bowl Base Lodge",
+      1
+    ],
+    [
+      "Mid-Mountain Lodge",
+      2
+    ],
+    [
+      "Stratton Village",
+      3
+    ],
+    [
+      "Stratton Mountain",
+      4
+    ]
+  ],
+  "weather": {
+    "summit": [
+      43.0862628,
+      -72.9248879,
+      1201
+    ],
+    "base": [
+      43.1134327,
+      -72.90786,
+      648
+    ],
+    "forecast": "https://api.weather.gov/gridpoints/ALY/96,87/forecast/hourly",
+    "station": "https://api.weather.gov/stations/KDDH/observations?limit=240"
+  },
+  "credits": "USGS 3DEP VT Statewide A23 · 3DHP · Canopy adapted from Meta and WRI (2026) CC BY 4.0 · imagery © 2016 Vantor · Open-Meteo CC BY 4.0 · NWS Albany"
+}

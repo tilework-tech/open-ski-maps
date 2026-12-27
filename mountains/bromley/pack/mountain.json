@@ -1,0 +1,67 @@
+{
+  "id": "bromley",
+  "name": "Bromley Mountain",
+  "latitude": 43.22,
+  "longitude": -72.94,
+  "eastScale": 81200,
+  "southScale": 111100,
+  "radius": 6000,
+  "corridors": {
+    "391736": "Long Trail / Appalachian Trail",
+    "7137330": "Catamount Trail"
+  },
+  "markers": [],
+  "accessLabels": {},
+  "featuredWays": [
+    "235735222",
+    "1096323870",
+    "1096323922"
+  ],
+  "vectors": {
+    "osm": "https://download.geofabrik.de/north-america/us/vermont/vermont-261226.osm.pbf",
+    "hydro": "https://hydro.nationalmap.gov/arcgis/rest/services/3DHP_all/MapServer/50/query",
+    "extent": [
+      -73.02,
+      43.16,
+      -72.86,
+      43.28
+    ],
+    "winterSports": 1096045891,
+    "hiking": [
+      391736
+    ],
+    "gladeAreas": [
+      1096055256,
+      1096323870,
+      1096323922
+    ],
+    "gladeWays": [],
+    "excludedLifts": {},
+    "liftOverrides": {},
+    "roadNames": [
+      "Vermont Route 11",
+      "Vermont Route 11 30",
+      "Bromley Lodge Road"
+    ],
+    "areaOnlyTrails": [
+      1096055256,
+      1096323870,
+      1096323922
+    ],
+    "buildingLabels": {
+      "995018876": "Bromley Base Lodge"
+    },
+    "wayCorridors": [
+      {
+        "name": "Uphill · Twister sections",
+        "hiking": false,
+        "ways": [
+          235726130,
+          235735220,
+          1096055252
+        ],
+        "source": "https://www.uphillnewengland.org/partner-mountains/bromley"
+      }
+    ]
+  }
+}

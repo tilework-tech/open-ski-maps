@@ -18,7 +18,7 @@ export function showLodge(panel, f, state, feet, official, clear) {
     row("h4", "Nearby lift");
     row(
       "p",
-      lift.name + " · " + lift.seats + " seat" + (lift.seats === 1 ? "" : "s"),
+      lift.name + " · " + lift.seats + " rider" + (lift.seats === 1 ? "" : "s"),
     );
     const ends = [lift.p[0], lift.p.at(-1)];
     row(

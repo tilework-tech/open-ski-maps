@@ -57,7 +57,11 @@ export function structures(scene) {
     geo.rotateX(-Math.PI / 2);
     geo.translate(0, y - high - 12, 0);
     shells.push(geo);
-    if (!labels.some((l) => !l.peak && Math.hypot(l.x - x, l.z - z) < 115))
+    if (
+      !labels.some(
+        (l) => (l.base ?? !l.peak) && Math.hypot(l.x - x, l.z - z) < 115,
+      )
+    )
       continue;
     for (let i = 1; i < p.length; i++) {
       const [x, z] = p[i - 1],

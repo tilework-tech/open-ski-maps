@@ -1,0 +1,227 @@
+{
+  "id": "okemo",
+  "slug": "okemo",
+  "latitude": 43.407,
+  "longitude": -72.733,
+  "eastScale": 80730,
+  "southScale": 111100,
+  "radius": 6000,
+  "name": "Okemo Mountain Resort",
+  "shortName": "Okemo",
+  "corridors": {
+    "3404361": "Healdville Trail",
+    "7137330": "Catamount Trail"
+  },
+  "schema": "OpenSkiMountainPack",
+  "version": 1,
+  "statusSource": "sample-until-resort-feed",
+  "region": "Vermont, USA",
+  "summit": 356555123,
+  "peaks": [
+    356555123
+  ],
+  "resortBounds": [
+    -72.78,
+    43.38,
+    -72.69,
+    43.44
+  ],
+  "excludedLifts": [],
+  "extraPistes": [],
+  "gradeOverrides": {
+    "1577583789": "easy"
+  },
+  "gladeWays": [],
+  "roads": [
+    "Mountain Road",
+    "Jackson Gore Road",
+    "Okemo Ridge Road",
+    "Okemo Mountain Road",
+    "Okemo Way",
+    "Okemo Trailside Extension",
+    "North Village Road",
+    "Vermont Route 100 North",
+    "Vermont Route 100 South"
+  ],
+  "url": "https://www.okemo.com/",
+  "nws": [
+    "https://api.weather.gov/gridpoints/BTV/112,10/forecast/hourly",
+    "https://api.weather.gov/gridpoints/BTV/113,10/forecast/hourly"
+  ],
+  "lodges": [
+    [
+      251437974,
+      "Clock Tower Base Lodge",
+      "Main base above Ludlow, beside the South Ridge quads.",
+      "Base lodge dining and seasonal après-ski.",
+      "Access from Okemo Ridge Road · Confirm uphill routes before departure."
+    ],
+    [
+      2614069855,
+      "Jackson Gore Inn",
+      "Slopeside lodging at the north end of the resort.",
+      "Coleman Brook Tavern in the inn.",
+      "Jackson Gore Road · Coleman Brook Express and beginner carpets nearby."
+    ],
+    [
+      251714384,
+      "Summit Lodge",
+      "Ridgeline stop between the Sunburst and Evergreen terminals.",
+      "Summit dining with views of the Green Mountains.",
+      "On-mountain access · Check last lift times."
+    ],
+    [
+      257997670,
+      "Solitude Lodge",
+      "Mid-mountain stop near the foot of Solitude Express.",
+      "Seasonal dining in the Solitude area.",
+      "Solitude Express climbs back toward the ridge."
+    ],
+    [
+      2614072432,
+      "Sugar House Lodge",
+      "On the main face above the Clock Tower base.",
+      "Seasonal dining near the foot of Sunburst Six.",
+      "Sunburst Six and Black Ridge Triple nearby."
+    ]
+  ],
+  "views": [
+    [
+      "Okemo Mountain",
+      270,
+      125,
+      -184,
+      5590,
+      1640,
+      -570
+    ],
+    [
+      "Sunburst Six",
+      -120,
+      220,
+      180,
+      2380,
+      1250,
+      530
+    ],
+    [
+      "South Face",
+      -820,
+      280,
+      1020,
+      1520,
+      1270,
+      1720
+    ],
+    [
+      "Top-down",
+      -160,
+      240,
+      -100,
+      0,
+      7650,
+      1
+    ],
+    [
+      "Jackson Gore",
+      130,
+      130,
+      -1320,
+      2270,
+      1320,
+      -1440
+    ]
+  ],
+  "sampleClosed": [
+    255728268,
+    52460237
+  ],
+  "uphill": [],
+  "order": 1,
+  "format": "OpenSkiMountainPack v1",
+  "portrait": [
+    -140,
+    150,
+    -345,
+    4640,
+    4140,
+    6700
+  ],
+  "areaNames": [
+    "Clock Tower",
+    "Jackson Gore",
+    "Summit Lodge",
+    "Solitude",
+    "Sugar House",
+    "Ludlow Mtn"
+  ],
+  "baseLodges": [
+    251437974,
+    2614069855
+  ],
+  "bubbles": {
+    "44077724": "orange",
+    "255728267": "orange"
+  },
+  "terminals": {
+    "44077715": 2,
+    "44077716": 2,
+    "44077717": 2,
+    "44077718": 2,
+    "52460237": 2
+  },
+  "credits": {
+    "osm": "© OpenStreetMap contributors · ODbL 1.0",
+    "canopy": "Meta/WRI canopy height v2 · CC BY 4.0 · Imagery © 2016 Vantor",
+    "weather": "Open-Meteo · CC BY 4.0 and NWS Burlington",
+    "terrain": "USGS 3DEP and 3DHP"
+  },
+  "references": {
+    "buckhorn": "https://www.okemozone.com/trails/buckhorn",
+    "evergreen": "https://www.okemozone.com/lifts/evergreen-summit-express",
+    "quantum": "https://newenglandskiindustry.com/viewstory.php?storyid=938",
+    "lodges": "https://en.wikipedia.org/wiki/Okemo_Mountain#Lodges",
+    "uphill": "https://skivermont.com/uphill-travel"
+  },
+  "weather": [
+    {
+      "latitude": 43.403958,
+      "longitude": -72.751481,
+      "elevation": 1014,
+      "url": "https://api.weather.gov/gridpoints/BTV/112,10/forecast/hourly"
+    },
+    {
+      "latitude": 43.401779,
+      "longitude": -72.717095,
+      "elevation": 398,
+      "url": "https://api.weather.gov/gridpoints/BTV/113,10/forecast/hourly"
+    }
+  ],
+  "sources": {
+    "lidar": {
+      "x68y481": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VT_Statewide_A23/TIFF/USGS_1M_18_x68y481_VT_Statewide_A23.tif",
+      "x67y482": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VT_Statewide_A23/TIFF/USGS_1M_18_x67y482_VT_Statewide_A23.tif",
+      "x68y482": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VT_Statewide_A23/TIFF/USGS_1M_18_x68y482_VT_Statewide_A23.tif",
+      "x67y481": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VT_Statewide_A23/TIFF/USGS_1M_18_x67y481_VT_Statewide_A23.tif"
+    },
+    "canopy": [
+      "0302330220",
+      "0302330221"
+    ],
+    "canopyFallback": {},
+    "outer": [
+      "n44w073"
+    ],
+    "hydro": "https://hydro.nationalmap.gov/arcgis/rest/services/3DHP_all/MapServer/50/query",
+    "osm": "2026-12-26T21:21:21Z"
+  },
+  "files": {
+    "terrain": "field.json",
+    "cliffs": "cliffs.json",
+    "canopy": "cover.png",
+    "lighting": "lighting.png",
+    "vectors": "osm.json",
+    "notes": "notes.json",
+    "weather": "snapshot.json"
+  }
+}
