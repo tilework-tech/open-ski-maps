@@ -558,7 +558,7 @@ async function draw(pack, ui, options, cleanups) {
           '<div class="wxnote">' +
           (state.previous
             ? "Range · noon wind · daily snow"
-            : "Modeled · wind · 24h snow") +
+            : "Estimated · wind · 24h snow") +
           "</div>"
         : "") +
       (night ? '<div class="availability">' + night + "</div>" : "") +
@@ -751,7 +751,11 @@ async function draw(pack, ui, options, cleanups) {
   if (options.liveWeather && mountain.weather) {
     const refresh = async () => {
       try {
-        data = await weather.fetchWeather({ signal, fetch: options.fetch });
+        data = await weather.fetchWeather({
+          signal,
+          fetch: options.fetch,
+          feed: options.weatherFeed,
+        });
         live = true;
         $("#days").hidden = false;
       } catch {

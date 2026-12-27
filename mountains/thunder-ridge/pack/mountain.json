@@ -214,9 +214,9 @@
       "license": "CC-BY-4.0"
     },
     {
-      "text": "Weather by Open-Meteo · NWS Upton and KDXR",
-      "url": "https://open-meteo.com/",
-      "license": "CC-BY-4.0"
+      "text": "Weather estimated from National Weather Service data · NWS Upton and KDXR",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
     },
     {
       "text": "Microsoft Global ML Building Footprints",

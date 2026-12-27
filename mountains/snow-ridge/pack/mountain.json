@@ -224,9 +224,9 @@
       "license": "CC-BY-4.0"
     },
     {
-      "text": "Weather by Open-Meteo · NWS Buffalo and KART",
-      "url": "https://open-meteo.com/",
-      "license": "CC-BY-4.0"
+      "text": "Weather estimated from National Weather Service data · NWS Buffalo and KART",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
     }
   ],
   "license": {

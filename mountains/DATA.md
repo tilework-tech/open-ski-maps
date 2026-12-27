@@ -20,7 +20,7 @@ The MIT contribution layers in each mountain directory are separate from the fol
 - **Run pitch:** The steepest ground under the run on the 10 m grid. Single spots measured at 2 m can be steeper.
 - **Forest:** Meta and WRI Canopy Height Maps v2 (2026), CC BY 4.0, imagery © 2016 Vantor. ESA WorldCover 2021 v200, CC BY 4.0, fills gaps.
 - **Streams:** USGS 3DHP in the United States and OpenStreetMap in Canada, where some may be missing. At Bousquet, stream lines are simplified by up to 1 m.
-- **Weather:** Dated snapshots from [Open-Meteo](https://open-meteo.com/), CC BY 4.0. United States maps add the National Weather Service. Keep live refresh off for public use until the provider approves it.
+- **Weather:** Dated snapshots and live reports, both estimated from public data. United States: National Weather Service, public domain. Canada: Data Source: Environment and Climate Change Canada and NAV CANADA, under the [ECCC Data Services End-use Licence](https://eccc-msc.github.io/open-data/en/licence/). [Live weather](../docs/live-weather.md) explains the estimates.
 - **Night skiing:** Lit runs follow OpenStreetMap tags, except at Gore and Middlebury Snow Bowl, where the pack names the published source. Lighting does not establish opening hours. A lit run glows only on days it is open. At Thunder Ridge and Mount Pleasant of Edinboro the resort closes a run at night that OpenStreetMap tags as lit. A note on each map says so.
 - **Status, waits and lodge activity:** Samples. No resort is polled.
 - Cannon's Aerial Tramway II is retired. The map keeps it as history, from OpenStreetMap way 158306412 version 8. Sugar's Handle Tow is also retired.

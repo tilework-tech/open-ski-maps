@@ -39,6 +39,11 @@
       "description": "Defaults to US",
       "pattern": "^[A-Z]{2}$"
     },
+    "timezone": {
+      "type": "string",
+      "minLength": 1,
+      "description": "IANA name. Only needed outside the United States and Canada, where the weather service supplies it"
+    },
     "website": {
       "type": "string",
       "minLength": 1,

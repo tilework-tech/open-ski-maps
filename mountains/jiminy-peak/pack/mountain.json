@@ -235,9 +235,9 @@
       "license": "CC-BY-4.0"
     },
     {
-      "text": "Weather by Open-Meteo · KPSF",
-      "url": "https://open-meteo.com/",
-      "license": "CC-BY-4.0"
+      "text": "Weather estimated from National Weather Service data · KPSF",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
     },
     {
       "text": "U.S. Wind Turbine Database · USGS, LBNL and ACP",

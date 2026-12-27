@@ -18,7 +18,7 @@ mountains/<slug>/pack --> loadPack --> createPack --> index.js (state, controls)
 ```
 
 - Packs come from [pipeline/](../pipeline/docs.md). The renderer does not run the JSON Schema. Full validation happens there, and [pack.js](pack.js) repeats only the checks a browser needs.
-- [pack.js](pack.js) and [conditions.js](conditions.js) use no DOM or WebGL because the pipeline imports them, for the grid codec and the weather snapshot. A change to either affects builds as well as the map.
+- [pack.js](pack.js), [conditions.js](conditions.js) and [weather.js](weather.js) use no DOM or WebGL because the pipeline runs them too, for the grid codec, the weather snapshot and the ready reports. A change to any of them affects builds as well as the map.
 - [web/src/main.ts](../web/src/main.ts) is the host page. The engine never changes mountains or addresses itself. It reports the visitor's choice, and the [site](../web/docs.md) ends one map and mounts another.
 
 ### Core Implementation
@@ -33,21 +33,23 @@ mountains/<slug>/pack --> loadPack --> createPack --> index.js (state, controls)
   | `camera(view)` | Flies to a view by index or name. Returns whether it exists                            |
   | `set(change)`  | Changes `time`, `weather`, `previous`, `paused` or `layers`. Unknown names are ignored |
 
-  | Option             | Effect                                                                                                            |
-  | ------------------ | ----------------------------------------------------------------------------------------------------------------- |
-  | `mountains`        | List of `{ slug, name, state }`. Replaces the title with a mountain switcher                                      |
-  | `onMountain(slug)` | Called when the visitor picks another mountain                                                                    |
-  | `home`             | Address of the All Mountains link, which appears beside the switcher                                              |
-  | `onHome()`         | Handles a plain click on that link. Clicks with a modifier key still open a new tab or window                     |
-  | `liveWeather`      | Fetches weather on load and then regularly, if the pack names its weather points. A failure keeps the last report |
-  | `openLink(url)`    | Receives external links, for hosts that control how visitors leave the page                                       |
-  | `layers`           | Starting layer switches by name, merged over the defaults                                                         |
-  | `renderer`         | `"2d"` forces the relief map that browsers without WebGL 2 get                                                    |
-  | `signal`           | Aborting it has the same effect as `destroy()`                                                                    |
-  | `fetch`            | Replaces `fetch` for pack files and weather                                                                       |
+  | Option             | Effect                                                                                                                                       |
+  | ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------- |
+  | `mountains`        | List of `{ slug, name, state }`. Replaces the title with a mountain switcher                                                                 |
+  | `onMountain(slug)` | Called when the visitor picks another mountain                                                                                               |
+  | `home`             | Address of the All Mountains link, which appears beside the switcher                                                                         |
+  | `onHome()`         | Handles a plain click on that link. Clicks with a modifier key still open a new tab or window                                                |
+  | `liveWeather`      | Reads the weather on load and then regularly, if the pack names its weather points. A failure keeps the last report and labels it a snapshot |
+  | `weatherFeed`      | With `liveWeather`, the address of a folder of ready reports, ending in a slash. `<slug>.json` is tried before the weather service           |
+  | `openLink(url)`    | Receives external links, for hosts that control how visitors leave the page                                                                  |
+  | `layers`           | Starting layer switches by name, merged over the defaults                                                                                    |
+  | `renderer`         | `"2d"` forces the relief map that browsers without WebGL 2 get                                                                               |
+  | `signal`           | Aborting it has the same effect as `destroy()`                                                                                               |
+  | `fetch`            | Replaces `fetch` for pack files, ready reports and weather                                                                                   |
 
 - **Grid storage:** each `.bin` file is one zlib stream of square planes, row by row from the north-west corner. [pack.js](pack.js) predicts every cell from its west, north and north-west neighbors and stores the zigzag-coded difference. A plane starts with a byte that names its predictor, chosen by compressed size. In a `uint16` plane, all low bytes come before all high bytes. The coding is lossless. `mountain.json` gives each grid's size, type, spacing and scale, and a grid of another length is refused.
 - **Trust boundary:** `createPack` drops links that are not HTTP(S), refuses `dem` or `far` grids without a positive spacing and scale, refuses grids of the wrong length, and discards incomplete weather. Pack text is still untrusted after this, so it reaches the page through `textContent` or the `escape` helper in [hud.js](hud.js).
+- **Weather:** [weather.js](weather.js) reads the national service of the mountain's country, straight from the browser, and turns the answers into two hourly series, one for the summit and one for the base. `summarize` in [conditions.js](conditions.js) reduces them to the current report, the previous day and an hourly history. `fetchWeather` asks a busy or failing server once more before it gives up. [Live weather](../docs/live-weather.md) explains the services, their terms and how the numbers are estimated.
 - **Feature types:** `createPack` adds a runtime `type` to every feature: `trail`, `lift`, `offmap`, `lodge` or `place`. Pack files do not store it. [notes.js](notes.js) adds `pin` for dropped notes. Cards, search, status and notes all branch on `type`, while `kind` is the subtype from the pack.
 - **State:** `draw` in [index.js](index.js) owns one mutable `state` object (time, weather, layers, current view). Controls change it and call `update` or `conditions`, and the active renderer reads it. Both renderers offer almost the same methods, so the controls rarely need to know which one is running.
 - **Page isolation:** [ui.js](ui.js) creates a shadow root whose frame is a size container. [style.css](style.css) uses container queries, and `ui.local`, `ui.box`, `ui.width` and `ui.height` give positions relative to the map. Window sizes and raw `clientX` values are wrong for an embedded map.
@@ -80,6 +82,8 @@ mountains/<slug>/pack --> loadPack --> createPack --> index.js (state, controls)
 - **Keyboard ownership:** page-level shortcuts act only when `ui.listening()` is true. That means the map has focus, or nothing has focus and the pointer is over the map or the map fills the window. `ui.typing` reads the composed path because events from a shadow root report the host as their target.
 - **Missing status is not closed status.** Without an operations file, [operations.js](operations.js) reports `known: false`. Everything except retired lifts draws as open, cards say that status is not available, and the closed-trails switch is hidden. A feature that an existing file omits counts as open.
 - **Views borrow layers.** A camera can list layers to switch on. The next view switches off only those that were off before. If the visitor uses a layer's switch, that layer stops being borrowed.
-- **Live weather has its own link check.** [conditions.js](conditions.js) follows NWS links only to the official NWS API, so a pack cannot send a visitor's browser to another server.
+- **Weather links have their own check.** [weather.js](weather.js) follows a link only if it starts with `https://api.weather.gov/`, whether it comes from a pack or from a reply, so neither can send a visitor's browser to another server. Canadian addresses are built from coordinates and follow no links.
+- **A pack only suggests a US station.** `weather.nws.observations` picks the station to ask first. Without it, or when that station leaves gaps, the stations nearest the summit fill in. Forecast cells are looked up from the coordinates, so `weather.nws.forecast` is not read at run time, although the format still requires it.
+- **A ready report must be complete and recent.** It passes the same completeness check as a pack's snapshot, and is ignored when its report time is more than two hours old. The map then asks the weather service itself.
 
 Created and maintained by Nori.

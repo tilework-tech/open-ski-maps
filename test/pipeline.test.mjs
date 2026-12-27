@@ -9,6 +9,7 @@ import {
 import { pickRasters } from "../pipeline/lib/elevation.mjs";
 import { buildLayers } from "../pipeline/lib/layers.mjs";
 import { resolveConfig } from "../pipeline/lib/config.mjs";
+import { weatherStations } from "../pipeline/lib/weather.mjs";
 
 const config = (extra = {}) =>
   resolveConfig({
@@ -762,4 +763,60 @@ test("a freeride area waits for a review, like a freeride line", () => {
     trails: { 80: { difficulty: "expert" } },
   });
   assert.equal(reviewed.trails.features[0]?.area, true);
+});
+
+test("a new mountain learns its time zone from its own weather service", async (t) => {
+  const view = {
+    top: [0, 0],
+    bottom: [500, 500],
+    elevation: { summit_m: 900, base_m: 500 },
+  };
+  const hosts = new Set();
+  const replies = {
+    points: {
+      properties: {
+        timeZone: "America/New_York",
+        observationStations: "https://api.weather.gov/list",
+        forecastHourly: "https://api.weather.gov/hourly",
+        gridId: "XYZ",
+      },
+    },
+    list: {
+      features: [
+        {
+          id: "https://api.weather.gov/stations/KXYZ",
+          properties: { name: "Example Airport" },
+        },
+      ],
+    },
+    collections: {
+      features: [
+        ["AST", [-71, 44.4]],
+        ["EST", [-72, 44.1]],
+      ].map(([TIMEZONE, coordinates]) => ({
+        geometry: { coordinates },
+        properties: { TIMEZONE },
+      })),
+    },
+  };
+  t.mock.method(globalThis, "fetch", async (url) => {
+    const { host, pathname } = new URL(url);
+    hosts.add(host);
+    return Response.json(replies[pathname.split("/")[1]]);
+  });
+  const zone = async (country) => {
+    const c = config({ country });
+    return weatherStations(c, frame(c), view);
+  };
+  const us = await zone("US");
+  assert.equal(us.timezone, "America/New_York");
+  assert.equal(us.stations.nws.label, "NWS XYZ and Example Airport");
+  assert.equal((await zone("CA")).timezone, "America/Toronto");
+  assert.deepEqual([...hosts], ["api.weather.gov", "api.weather.gc.ca"]);
+  // Elsewhere a person names it, and no service is asked.
+  hosts.clear();
+  const c = config({ country: "NZ", timezone: "Pacific/Auckland" });
+  const far = await weatherStations(c, frame(c), view);
+  assert.equal(far.timezone, "Pacific/Auckland");
+  assert.deepEqual([...hosts], []);
 });

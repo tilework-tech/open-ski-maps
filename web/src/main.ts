@@ -163,7 +163,9 @@ async function render() {
       onMountain: (slug) => navigate('/m/' + slug, true),
       home: url('/explore'),
       onHome: back,
-      liveWeather: import.meta.env.VITE_LIVE_WEATHER === 'true' && !sandbox,
+      // The sandbox has no network, so its maps keep their dated snapshots.
+      liveWeather: !sandbox && import.meta.env.VITE_LIVE_WEATHER !== 'false',
+      weatherFeed: import.meta.env.VITE_WEATHER_FEED || undefined,
       openLink: sandbox && nori ? (link) => nori.open(link) : undefined,
     })
     await map.ready

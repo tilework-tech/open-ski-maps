@@ -3,6 +3,7 @@ __pycache__/
 .venv/
 .cache/
 dist/
+live/
 .env
 .env.*
 !.env.example

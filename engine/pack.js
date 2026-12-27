@@ -120,7 +120,8 @@ function positive(grid, name) {
     if (!(Number.isFinite(grid[key]) && grid[key] > 0))
       throw new Error("Terrain " + name + " has no usable " + key);
 }
-function usableWeather(weather) {
+/** The report if every number that the map shows is there, or null. */
+export function usableWeather(weather) {
   const reading = (r) =>
     ["temp", "wind", "snow", "low", "high"].every((k) =>
       Number.isFinite(r?.[k]),

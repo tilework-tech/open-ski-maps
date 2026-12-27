@@ -77,8 +77,10 @@ function about(mountain, exaggeration) {
         Ride times marked ≈ are estimates.
       </p>
       <p id="weatherHelp">
-        Weather is modeled for the summit and base. Previous Day uses local
-        noon and full-day totals. Snapshot dates stay fixed.
+        Weather is our estimate for the summit and base, from government
+        forecasts and nearby stations adjusted for height. Valley cold, summit
+        wind and new snow can differ. Previous Day uses local noon and full-day
+        totals. Snapshot dates stay fixed.
       </p>
       <p id="astro"></p>
       <p id="credits">${attribution
