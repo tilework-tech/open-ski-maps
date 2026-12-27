@@ -66,6 +66,12 @@ export function validatePack({ grids, ...raw }) {
           f.id + " is an area, which has no length, drop or pitch along a line",
         );
     }
+  for (const l of lifts.features)
+    if (l.openAir && l.archetype !== "gondola")
+      problems.push(l.id + " has open cabins, but it is not a gondola");
+  for (const t of trails.features)
+    if (t.width_m && (!t.glade || t.area))
+      problems.push(t.id + " has a glade width, but it is not a glade line");
   const noted = new Set();
   for (const n of notes) {
     if (noted.has(n.id)) problems.push("note " + n.id + " is used twice");

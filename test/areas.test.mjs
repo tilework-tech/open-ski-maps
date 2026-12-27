@@ -49,6 +49,20 @@ test("a glade area thins the trees inside it, and an open area clears them", () 
   assert.ok(glade > 30 && glade < 125, "spaced trees: " + glade);
   assert.equal(open, 0);
 });
+test("a narrow glade line leaves the woods beside it alone", () => {
+  // Both runs pass 25 m from the point that `ground` reads.
+  const beside = [
+    [-1000, -1375],
+    [-400, -1375],
+  ];
+  const line = (extra) =>
+    ground(paintCover, {
+      ...zone({ glade: true, path: beside, area: undefined }),
+      ...extra,
+    });
+  assert.ok(line({}) < 125, "the usual glade reaches 34 m to each side");
+  assert.ok(line({ width_m: 20 }) > 200, "a 20 m strip does not");
+});
 test("a lit area glows all the way across at night", () => {
   assert.equal(ground(paintLit, zone({ lit: true })), 255);
   assert.equal(ground(paintLit, zone()), 0);

@@ -810,6 +810,11 @@
                 "type": "boolean",
                 "description": "Trees are thinned around it"
               },
+              "width_m": {
+                "type": "number",
+                "description": "Width of the thinned strip along a glade. Defaults to 68",
+                "exclusiveMinimum": 0
+              },
               "lit": {
                 "type": "boolean",
                 "description": "Lit for night skiing"
@@ -951,9 +956,21 @@
                 "enum": [
                   "platter",
                   "t-bar",
+                  "j-bar",
                   "rope"
                 ],
                 "description": "Carrier of a surface lift. Defaults to platter"
+              },
+              "openAir": {
+                "type": "boolean",
+                "description": "Riders stand in open cabins, as on a cabriolet"
+              },
+              "aliases": {
+                "type": "array",
+                "description": "Other names people search for",
+                "items": {
+                  "type": "string"
+                }
               },
               "midUnload": {
                 "type": "integer",

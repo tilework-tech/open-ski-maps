@@ -282,3 +282,44 @@ test("a retired lift still runs as history, and the same lift closed for the day
   assert.ok(moves(old));
   assert.ok(!moves(shut));
 });
+
+/** Where the carriers of a lift have material, seen from far away or close up. */
+function carriers(archetype, seats, look, near) {
+  const lifts = create([lift(archetype, seats, look)]);
+  const eye = camera.clone();
+  if (near) eye.position.set(80, 20, 30);
+  lifts.tick(0, eye);
+  const shapes = [];
+  lifts.group.traverse((obj) => {
+    if (!obj.isInstancedMesh || !obj.count) return;
+    if (/tower|terminal|rope/i.test(obj.name)) return;
+    const { position } = obj.geometry.attributes;
+    shapes.push(
+      Array.from({ length: position.count }, (_, i) =>
+        new T.Vector3().fromBufferAttribute(position, i),
+      ),
+    );
+  });
+  assert.ok(shapes.length);
+  return shapes;
+}
+test("a J-bar hangs to one side, and a T-bar and a platter hang centered", () => {
+  const lean = (surface) => {
+    const z = carriers("surface", 1, { surface })[0].map((p) => p.z);
+    return Math.abs(Math.max(...z) + Math.min(...z));
+  };
+  assert.ok(lean("j-bar") > 0.5);
+  for (const other of ["t-bar", "platter"]) assert.ok(lean(other) < 0.01);
+});
+for (const near of [false, true])
+  test(`an open-air cabin has no windows or roof edge, ${near ? "near" : "far"}`, () => {
+    // Above the hand rail and below the hanger arm, out at the sides.
+    const walls = (openAir) =>
+      carriers("gondola", 8, { openAir }, near).map(
+        (shape) =>
+          shape.filter((p) => p.y > -2.3 && p.y < -1 && Math.abs(p.x) > 0.9)
+            .length,
+      );
+    assert.ok(walls(false).every((n) => n > 0));
+    assert.ok(walls(true).every((n) => n === 0));
+  });

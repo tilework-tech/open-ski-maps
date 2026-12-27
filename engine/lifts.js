@@ -139,7 +139,8 @@ function carrier(lift) {
   const { archetype } = lift;
   if (archetype === "chondola") return "chair-" + lift.seats;
   if (archetype === "surface")
-    return lift.surface === "t-bar" ? "tbar" : "platter";
+    return { "t-bar": "tbar", "j-bar": "jbar" }[lift.surface] ?? "platter";
+  if (archetype === "gondola" && lift.openAir) return "cabriolet";
   if (archetype in seats) return "chair-" + seats[archetype];
   return archetype;
 }
@@ -269,7 +270,7 @@ export function createLifts(scene, features, height, look = {}) {
       support.push({ p, yaw, asset: count(asset, own), sy, path });
     });
     const tram = kind === "tram",
-      cabin = tram || kind === "gondola";
+      cabin = tram || lift.archetype === "gondola";
     const speed = cabin ? 21 : detachable ? 17 : 11;
     const n = tram
       ? 2

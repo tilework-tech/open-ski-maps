@@ -34,8 +34,8 @@ export function paintCover(pack, canvas) {
   const draw = pen(ctx, pack.radius);
   // Glades thin the forest that is there. They never add trees.
   ctx.globalCompositeOperation = "multiply";
-  for (const { path, glade, area } of pack.trails)
-    if (glade) draw(path, "#560000", area ? 1 : 68, area);
+  for (const { path, glade, area, width_m = 68 } of pack.trails)
+    if (glade) draw(path, "#560000", area ? 1 : width_m, area);
   ctx.globalCompositeOperation = "source-over";
   for (const { path } of pack.roads) draw(path, "#000", 18);
   for (const { path } of pack.lifts) {

@@ -160,6 +160,14 @@ const broken = {
     },
     /nws/,
   ],
+  "open cabins on a chairlift": [
+    (p) => (p.lifts.features.find((l) => l.id === "old").openAir = true),
+    /old.*gondola/i,
+  ],
+  "a glade width on an open run": [
+    (p) => (p.trails.features[0].width_m = 20),
+    /t1.*glade/i,
+  ],
   "a run length without its drop": [
     (p) => delete p.trails.features[0].drop_m,
     /drop_m/,

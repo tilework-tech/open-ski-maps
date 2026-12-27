@@ -122,16 +122,18 @@ const archetypes = [
   [{ aerialway: "chair_lift", name: "Valley Triple" }, "triple", 3],
   [{ aerialway: "chair_lift", "aerialway:occupancy": "1" }, "single", 1],
   [{ aerialway: "platter" }, "surface", 1],
-  [{ aerialway: "t-bar" }, "surface", 2],
-  [{ aerialway: "rope_tow" }, "surface", 1],
+  [{ aerialway: "t-bar" }, "surface", 2, "t-bar"],
+  [{ aerialway: "j-bar" }, "surface", 1, "j-bar"],
+  [{ aerialway: "rope_tow" }, "surface", 1, "rope"],
   [{ aerialway: "magic_carpet" }, "carpet", 1],
 ];
-for (const [tags, archetype, seats] of archetypes)
+for (const [tags, archetype, seats, surface] of archetypes)
   test("OSM " + JSON.stringify(tags) + " becomes a " + archetype, () => {
     const [lift] = build([way({ name: "Lift", ...tags }, uphill)]).lifts
       .features;
     assert.equal(lift.archetype, archetype);
     assert.equal(lift.seats, seats);
+    assert.equal(lift.surface, surface);
     assert.equal(lift.rise_m, 360);
     assert.ok(lift.minutes > 0);
   });

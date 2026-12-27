@@ -330,7 +330,9 @@ export function buildLayers({
       archetype: archetypeOf(t, seats),
       seats,
       path,
-      surface: { "t-bar": "t-bar", rope_tow: "rope" }[t.aerialway],
+      surface: { "t-bar": "t-bar", "j-bar": "j-bar", rope_tow: "rope" }[
+        t.aerialway
+      ],
     });
     if (!feature) continue;
     // A corrected model implies its seat count, and a corrected count its model.

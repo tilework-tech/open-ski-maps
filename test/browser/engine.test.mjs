@@ -573,6 +573,10 @@ test("cards tell an area, a warned route and a retired lift apart from the rest"
     );
     // Open with a wait in the sample status file
     raw.lifts.features.find((l) => l.id === "tram").retired = true;
+    Object.assign(
+      raw.lifts.features.find((l) => l.id === "bar"),
+      { surface: "j-bar", seats: 1 },
+    );
     window.map = mountSkiMap(document.querySelector("#host"), raw);
     await map.ready;
   });
@@ -601,6 +605,16 @@ test("cards tell an area, a warned route and a retired lift apart from the rest"
   const old = await card("tram");
   assert.match(old.text, /Retired/);
   assert.doesNotMatch(old.text, /\bOpen\b|wait/i);
+  assert.match((await card("bar")).text, /J-bar · 1 rider/);
+  assert.match((await card("cabin")).text, /Open-air gondola/);
+  const closed = (await card("cabin2")).text;
+  assert.match(closed, /Gondola/);
+  assert.doesNotMatch(closed, /Open-air/);
+
+  // People still use a lift's former name.
+  await ui.page.getByRole("button", { name: "Find", exact: true }).click();
+  await ui.page.getByLabel("Search map").fill("grandpa");
+  assert.match(await ui.$("#results").innerText(), /Old Double/);
   assert.deepEqual(ui.errors, []);
 });
 

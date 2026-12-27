@@ -165,7 +165,7 @@ export function resort(change = {}) {
           "t5",
           "Woods",
           "expert",
-          { glade: true },
+          { glade: true, width_m: 40 },
           line([-20, 0], [-700, 0], [-1400, 100]),
         ],
         ["t6", "", null, {}, line([-500, -500], [-900, -900])],
@@ -198,6 +198,7 @@ export function resort(change = {}) {
           line([1300, 0], [700, 0], [30, 0]),
           {
             label: "Valley",
+            openAir: true,
             color: "#d9480f",
           },
         ),
@@ -225,6 +226,7 @@ export function resort(change = {}) {
           "double",
           2,
           line([-1200, 0], [-600, 0], [-40, 0]),
+          { aliases: ["Grandpa's Hook"] },
         ),
         lift(
           "bar",

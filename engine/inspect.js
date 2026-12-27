@@ -5,15 +5,20 @@ import { routeStyles, routeGroup, drawRoutes, gradeOf } from "./routes.js";
 import { ribbons } from "./ribbons.js";
 
 const feet = (m) => Math.round(m * 3.28084).toLocaleString("en-US") + " ft";
-const surfaces = { platter: "Platter", "t-bar": "T-bar", rope: "Rope tow" };
-const liftType = ({ archetype, surface }) =>
+const surfaces = {
+  platter: "Platter",
+  "t-bar": "T-bar",
+  "j-bar": "J-bar",
+  rope: "Rope tow",
+};
+const liftType = ({ archetype, surface, openAir }) =>
   archetype === "surface"
     ? surfaces[surface ?? "platter"]
     : archetype.startsWith("bubble")
       ? "Bubble chair"
       : ({
           tram: "Aerial tram",
-          gondola: "Gondola",
+          gondola: openAir ? "Open-air gondola" : "Gondola",
           chondola: "Chondola",
           carpet: "Carpet",
         }[archetype] ?? "Chairlift");
@@ -679,7 +684,9 @@ export function inspection({
     show(f, 0, 0, true);
   }
   function list() {
-    const query = search.value.toLowerCase().trim();
+    const query = search.value.toLowerCase().trim().replaceAll("–", "-");
+    const matches = (name) =>
+      name.toLowerCase().replaceAll("–", "-").includes(query);
     const items = [
       ...places.filter((p) => p.kind === "patrol"),
       ...labels.filter((l) => l.kind !== "patrol"),
@@ -687,12 +694,7 @@ export function inspection({
       ...trails.filter((t) => t.name),
       ...book.pins(),
       ...offmap.filter((f) => visible(f) || query),
-    ].filter((f) =>
-      title(f)
-        .toLowerCase()
-        .replaceAll("–", "-")
-        .includes(query.replaceAll("–", "-")),
-    );
+    ].filter((f) => [title(f), ...(f.aliases ?? [])].some(matches));
     results.replaceChildren();
     for (const f of items) {
       const b = node("button", title(f));

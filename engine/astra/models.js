@@ -24,7 +24,7 @@ function flatten(model) {
   return mergeGeometries(parts);
 }
 
-function proxy(kind, color) {
+function proxy(kind, color, close) {
   const g = new T.Group();
   const iron = 0x242539,
     silver = 0x7c8998,
@@ -71,9 +71,31 @@ function proxy(kind, color) {
   } else if (kind === "tbar") {
     part(iron, 0, -2, 0, 0.23, 4, 0.23);
     part(0xe8572b, 0, -4, 0, 0.23, 0.24, 2.3);
+  } else if (kind === "jbar") {
+    part(iron, 0, -2, 0, 0.23, 4, 0.23);
+    part(0xe8572b, 0, -4, 0.52, 0.23, 0.24, 1.22);
   } else if (kind === "platter") {
     part(iron, 0, -2, 0, 0.23, 4, 0.23);
     part(0xd22b34, 0, -4, 0, 1, 0.15, 1);
+  } else if (kind === "cabriolet") {
+    // A standing basket with a hand rail, held by a hanger on each side.
+    const side = color ?? 0xca3931;
+    part(iron, 0, -0.39, 0, 0.24, 0.8, 0.18);
+    part(silver, 0, -0.79, 0, 0.15, 0.15, 2.38);
+    part(iron, 0, -3.55, 0, 2.52, 0.19, 2.24);
+    for (const d of [-1, 1]) {
+      part(iron, 0, -2.1, d * 1.12, 0.13, 2.72, 0.13);
+      part(side, 0, -3.12, d * 1.08, 2.52, 0.81, 0.11);
+      part(side, d * 1.21, -3.12, 0, 0.11, 0.81, 2.12);
+      part(silver, 0, -2.42, d * 1.08, 2.52, 0.09, 0.09);
+      part(silver, d * 1.21, -2.42, 0, 0.09, 0.09, 2.12);
+      if (!close) continue;
+      part(snow, 0, -2.92, d * 1.145, 2.49, 0.092, 0.018);
+      for (const x of [-1.2, -0.6, 0.6, 1.2])
+        part(iron, x, -2.59, d * 1.08, 0.045, 0.34, 0.045);
+      for (const z of [-0.9, -0.45, 0, 0.45, 0.9])
+        part(iron, d * 1.21, -2.59, z, 0.045, 0.34, 0.045);
+    }
   } else if (kind === "gondola" || kind === "tram") {
     part(iron, 0, -0.65, 0, 0.29, 1.4, 0.29);
     part(iron, 0, -3.13, 0, 2.31, 1.12, 2.09);
@@ -115,8 +137,8 @@ function build(kind, close, look) {
   if (kind === "chair-1") return singleChair(close);
   return chair(+detail, false, look.color);
 }
-// These are light enough to use the same shape at any distance.
-const plain = (kind) => /^(platter|tbar)$/.test(kind);
+// These are light enough to need no detailed kit.
+const plain = (kind) => /^(platter|tbar|jbar|cabriolet)$/.test(kind);
 const vintage = (kind) => /^(lattice|vault|truss|unload|chair-1)$/.test(kind);
 
 /** Merged, vertex-colored geometry. `look` holds sign, color, brand and accent. */
@@ -132,7 +154,7 @@ export function geometry(kind, close, look = {}) {
       key,
       flatten(
         plain(kind) || (!close && !vintage(kind))
-          ? proxy(kind, look.color)
+          ? proxy(kind, look.color, close)
           : build(kind, close, look),
       ),
     );
