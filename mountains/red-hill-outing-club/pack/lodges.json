@@ -1,0 +1,13 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors · USA Structures · ORNL 50235981 · Approximate lodge",
+"lodges": [
+{"id":"lodge-ornl-50235981","name":"Base Lodge","point":[127,-60],"description":"Approximate lodge location at the foot of the tow. Sheridan Road, Moultonborough, NH","services":"Confirm membership and natural snow conditions with the club.","url":"https://www.facebook.com/p/Red-Hill-Ski-Club-100064893004127/"}
+],
+"places": [
+{"id":"station-1230192463","name":"Rope tow top","kind":"station","point":[-102,-61]}
+],
+"buildings": [
+{"name":"Base Lodge","path":[[132,-58],[126,-54],[121,-63],[128,-66],[132,-58]]}
+]
+}

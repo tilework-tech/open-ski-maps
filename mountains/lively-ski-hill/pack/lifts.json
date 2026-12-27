@@ -1,0 +1,7 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors · Lively replacement platter tow · Sudbury.com, 11 December 2026",
+"features": [
+{"id":"1021737326","name":"Platter Tow · replacement","path":[[56,0],[165,56]],"archetype":"surface","surface":"platter","seats":1,"detachable":false,"rise_m":45,"minutes":0.9,"estimated":true,"terminal":"plain"}
+]
+}

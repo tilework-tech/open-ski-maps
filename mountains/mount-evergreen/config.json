@@ -1,0 +1,199 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "mount-evergreen",
+  "name": "Mount Evergreen",
+  "slug": "mount-evergreen",
+  "region": "Ice Coast",
+  "state": "Ontario",
+  "country": "CA",
+  "website": "https://www.skikenora.ca/downhill/",
+  "center": [
+    49.79144,
+    -94.41194
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -94.41587,
+    49.78896,
+    -94.40854,
+    49.79405
+  ],
+  "elevation": {
+    "summit_m": 401,
+    "base_m": 351
+  },
+  "lifts": {
+    "1220636978": {
+      "name": "Colin Myles T-Bar Lift",
+      "archetype": "surface",
+      "surface": "t-bar",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "1220636979": {
+      "name": "Rotary Carpet Lift",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "1220636981": {
+      "name": "Skyline T-Bar Lift",
+      "archetype": "surface",
+      "surface": "t-bar",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "trails": {
+    "1220636980": {
+      "difficulty": "novice"
+    },
+    "1220636983": {
+      "difficulty": "intermediate"
+    },
+    "1220636990": {
+      "difficulty": null
+    }
+  },
+  "lodges": {
+    "Main Chalet": {
+      "name": "Main Chalet",
+      "description": "South of the rental area, on the Skyline side of the carpet. The outline is approximate.",
+      "dining": "Licensed chalet. Check the operator’s daily hours.",
+      "services": "Mount Evergreen Road · Kenora",
+      "url": "https://www.skikenora.ca/downhill/"
+    }
+  },
+  "places": {
+    "Summit": {
+      "kind": "station",
+      "coordinates": [
+        49.790523,
+        -94.410343
+      ]
+    }
+  },
+  "roads": [
+    "Highway 17",
+    "Highway 17 East",
+    "Highway 17A",
+    "Mount Evergreen Road",
+    "2nd Street South",
+    "Main Street South",
+    "Lakeview Drive"
+  ],
+  "areas": [
+    {
+      "name": "Base",
+      "coordinates": [
+        49.79278,
+        -94.414009
+      ]
+    },
+    {
+      "name": "Summit",
+      "coordinates": [
+        49.790523,
+        -94.410343
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        3,
+        12
+      ],
+      "elevation_m": 371.2903225806452,
+      "eye": [
+        -740,
+        490,
+        -225
+      ],
+      "icon": "peak",
+      "width_m": 1145,
+      "narrow": {
+        "target": [
+          0,
+          30
+        ],
+        "elevation_m": 370,
+        "eye": [
+          -1150,
+          776,
+          -369
+        ]
+      }
+    },
+    {
+      "name": "Base",
+      "target": [
+        -149,
+        -149
+      ],
+      "elevation_m": 349.35483870967744,
+      "eye": [
+        -133,
+        138,
+        -40
+      ],
+      "icon": "camera",
+      "width_m": 245
+    },
+    {
+      "name": "Pitch",
+      "target": [
+        3,
+        12
+      ],
+      "elevation_m": 371.2903225806452,
+      "eye": [
+        -222,
+        1020,
+        -68
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 1308
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        3,
+        12
+      ],
+      "elevation_m": 371.2903225806452,
+      "eye": [
+        0,
+        5600,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 7000
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        49.790523,
+        -94.410343
+      ],
+      "elevation_m": 401
+    },
+    "base": {
+      "coordinates": [
+        49.791692,
+        -94.413009
+      ],
+      "elevation_m": 352
+    },
+    "nws": null
+  }
+}

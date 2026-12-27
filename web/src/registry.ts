@@ -12,6 +12,7 @@ export const regions: Record<string, string> = {
   RI: 'Rhode Island',
   NJ: 'New Jersey',
   PA: 'Pennsylvania',
+  OH: 'Ohio',
   MD: 'Maryland',
   WV: 'West Virginia',
   VA: 'Virginia',

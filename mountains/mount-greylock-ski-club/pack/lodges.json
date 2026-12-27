@@ -1,0 +1,20 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"lodges": [
+{"id":"lodge-way-214112124","name":"Base Lodge","point":[-161,-219],"description":"North of West Pasture at the end of Roaring Brook Road.","dining":"Wood stove. Bring your own food and ski equipment.","services":"285 Roaring Brook Road, Williamstown, MA. Members and guests check in here.","url":"http://www.mtgreylockskiclub.com/"}
+],
+"places": [
+{"id":"station-255831930","name":"Rope Tow 1 top","kind":"station","point":[-127,196]}
+],
+"buildings": [
+{"path":[[134,-67],[142,-72],[144,-68],[136,-63],[134,-67]]},
+{"path":[[9,-157],[9,-164],[17,-163],[17,-157],[9,-157]]},
+{"path":[[-14,-210],[-9,-219],[6,-211],[2,-203],[-14,-210]]},
+{"path":[[-40,-243],[-39,-237],[-42,-236],[-41,-231],[-48,-230],[-50,-244],[-45,-245],[-44,-242],[-40,-243]]},
+{"path":[[-62,-186],[-61,-192],[-58,-192],[-57,-193],[-55,-193],[-56,-185],[-62,-186]]},
+{"name":"Base Lodge","path":[[-146,-217],[-148,-210],[-172,-215],[-171,-222],[-166,-221],[-165,-225],[-160,-224],[-161,-220],[-146,-217]]},
+{"path":[[-168,-229],[-168,-232],[-171,-232],[-171,-237],[-166,-237],[-165,-229],[-168,-229]]},
+{"path":[[-186,-158],[-185,-163],[-180,-162],[-180,-157],[-186,-158]]}
+]
+}

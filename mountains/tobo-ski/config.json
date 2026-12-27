@@ -1,0 +1,176 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "tobo-ski",
+  "name": "Tobo-Ski",
+  "slug": "tobo-ski",
+  "region": "Ice Coast",
+  "state": "Québec",
+  "country": "CA",
+  "website": "https://www.toboski.ca/",
+  "center": [
+    48.59142,
+    -72.50285
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -72.50599,
+    48.58883,
+    -72.49986,
+    48.59335
+  ],
+  "elevation": {
+    "summit_m": 276,
+    "base_m": 202
+  },
+  "lifts": {
+    "354933533": {
+      "name": "Télésiège double",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "354933534": {
+      "name": "Tapis école",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "692971574": null
+  },
+  "lodges": {
+    "692971576": {
+      "name": "Club Tobo Ski",
+      "description": "At the foot of the double chair.",
+      "dining": "Check with the club for lessons and equipment rental.",
+      "services": "500, Petit Rang · Saint-Félicien",
+      "url": "https://www.toboski.ca/"
+    }
+  },
+  "places": {
+    "Sommet": {
+      "kind": "station",
+      "coordinates": [
+        48.591645,
+        -72.504639
+      ]
+    }
+  },
+  "roads": [
+    "Route 169",
+    "Petit Rang",
+    "Chemin de la Montagne"
+  ],
+  "areas": [
+    {
+      "name": "Chalet",
+      "coordinates": [
+        48.591492,
+        -72.500491
+      ]
+    },
+    {
+      "name": "Summit",
+      "coordinates": [
+        48.591645,
+        -72.504639
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        14,
+        -6
+      ],
+      "elevation_m": 238.38709677419354,
+      "eye": [
+        627,
+        380,
+        124
+      ],
+      "icon": "peak",
+      "width_m": 929,
+      "narrow": {
+        "target": [
+          14,
+          -6
+        ],
+        "elevation_m": 238.38709677419354,
+        "eye": [
+          1055,
+          630,
+          208
+        ]
+      }
+    },
+    {
+      "name": "Chalet",
+      "target": [
+        175,
+        -9
+      ],
+      "elevation_m": 206.1290322580645,
+      "eye": [
+        150,
+        175,
+        115
+      ],
+      "icon": "camera",
+      "width_m": 322
+    },
+    {
+      "name": "Pitch",
+      "target": [
+        14,
+        -6
+      ],
+      "elevation_m": 238.38709677419354,
+      "eye": [
+        0,
+        1400,
+        380
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 1813
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        14,
+        -6
+      ],
+      "elevation_m": 238.38709677419354,
+      "eye": [
+        0,
+        4600,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 5750
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        48.591645,
+        -72.504639
+      ],
+      "elevation_m": 276
+    },
+    "base": {
+      "coordinates": [
+        48.59285,
+        -72.501128
+      ],
+      "elevation_m": 203
+    },
+    "nws": null
+  }
+}

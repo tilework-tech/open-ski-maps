@@ -1,0 +1,13 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"lodges": [
+{"id":"lodge-way-814419388","name":"Base Lodge","point":[-94,-125],"description":"Small boot-up hut near the lower terminal. Goodnow Flow Road, Newcomb, NY","services":"Free municipal skiing when the slope is open.","url":"https://newcombny.gov/newcomb-ski-slope"}
+],
+"places": [
+{"id":"station-881665902","name":"T-bar top","kind":"station","point":[46,89]}
+],
+"buildings": [
+{"name":"Base Lodge","path":[[-99,-125],[-92,-130],[-89,-124],[-96,-120],[-99,-125]]}
+]
+}

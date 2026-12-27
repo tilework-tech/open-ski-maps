@@ -1,0 +1,13 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"467989459","name":"Freeway","difficulty":"intermediate","path":[[-357,-274],[-357,-304],[-356,-316],[-358,-371],[-375,-418],[-389,-434],[-402,-447],[-409,-464],[-409,-486],[-392,-527],[-374,-548],[-357,-555],[-339,-559],[-306,-552],[-287,-541]],"lit":false,"glade":false,"length_m":398,"drop_m":56,"maxSlope_deg":23},
+{"id":"776604360","name":"Main Hill","difficulty":"easy","path":[[-316,-265],[-316,-260],[-312,-258],[-308,-258],[-305,-264],[-303,-275],[-298,-320],[-284,-392],[-272,-447],[-265,-493],[-263,-542],[-287,-541]],"lit":false,"glade":false,"length_m":333,"drop_m":61,"maxSlope_deg":22},
+{"id":"776604361","name":"Kiddie Hill","difficulty":"easy","path":[[-304,-493],[-299,-539]],"lit":false,"glade":false,"length_m":47,"drop_m":5,"maxSlope_deg":15},
+{"id":"776604362","name":"Headwall","difficulty":"advanced","path":[[-357,-274],[-387,-299],[-408,-328],[-432,-351],[-445,-364],[-459,-394],[-457,-420],[-434,-455],[-409,-486]],"lit":false,"glade":false,"length_m":272,"drop_m":45,"maxSlope_deg":23},
+{"id":"776604363","name":"Twister","difficulty":"advanced","path":[[-305,-264],[-299,-270],[-292,-276],[-285,-280],[-264,-284],[-248,-298],[-232,-321],[-225,-333],[-216,-348],[-206,-359],[-201,-365],[-198,-373],[-195,-388],[-192,-403],[-188,-426],[-184,-454],[-186,-479],[-214,-506],[-263,-542]],"lit":false,"glade":false,"length_m":373,"drop_m":61,"maxSlope_deg":22},
+{"id":"1360089441","name":"Peter's Pike","difficulty":"intermediate","path":[[-316,-265],[-321,-258],[-326,-254],[-337,-250],[-343,-250],[-348,-252],[-357,-274]],"lit":false,"glade":false,"length_m":62,"drop_m":6,"maxSlope_deg":12},
+{"id":"1360089442","name":"","difficulty":"advanced","path":[[-356,-316],[-373,-334],[-393,-341],[-410,-346],[-432,-351]],"lit":false,"glade":false,"length_m":87,"drop_m":7,"maxSlope_deg":12}
+]
+}

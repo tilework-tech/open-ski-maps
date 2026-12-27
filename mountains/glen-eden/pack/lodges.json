@@ -1,0 +1,24 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"lodges": [
+{"id":"lodge-way-257530673","name":"East Lodge","point":[31,-228],"description":"Near the Limestone chair at the eastern base.","dining":"Snowflake Café and nearby rentals.","services":"Kelso Conservation Area, Milton","url":"https://gleneden.on.ca/"},
+{"id":"lodge-way-257531365","name":"West Lodge","point":[-157,59],"description":"On the Updraft side of the hill.","dining":"Sunset Grill and access to the west slopes.","services":"Kelso Conservation Area, Milton","url":"https://gleneden.on.ca/"}
+],
+"places": [
+{"id":"station-207235826","name":"Ridge · Top","kind":"station","point":[170,111]}
+],
+"buildings": [
+{"name":"Halton Region Museum","path":[[-210,-139],[-186,-167],[-197,-177],[-221,-149],[-210,-139]]},
+{"path":[[-239,205],[-242,204],[-240,199],[-236,200],[-239,205]]},
+{"name":"Snowball Cafe","path":[[-68,-247],[-77,-253],[-73,-259],[-64,-253],[-68,-247]]},
+{"name":"East Lodge","path":[[43,-245],[43,-229],[35,-230],[33,-227],[35,-225],[26,-214],[23,-218],[20,-215],[12,-221],[33,-241],[33,-245],[43,-245]]},
+{"name":"Rental Shop","path":[[-2,-274],[-19,-250],[-8,-243],[9,-267],[-2,-274]]},
+{"name":"Visitor Centre","path":[[-173,-278],[-198,-236],[-188,-230],[-163,-272],[-173,-278]]},
+{"name":"West Lodge","path":[[-149,44],[-173,65],[-166,74],[-141,53],[-149,44]]},
+{"path":[[-75,-82],[-85,-68],[-76,-62],[-67,-76],[-75,-82]]},
+{"name":"Trailhead Sports","path":[[-190,-118],[-171,-103],[-175,-97],[-181,-88],[-183,-89],[-201,-103],[-190,-118]]},
+{"path":[[-314,65],[-308,57],[-302,47],[-311,40],[-315,38],[-329,57],[-314,65]]},
+{"path":[[-385,-48],[-408,-47],[-409,-58],[-407,-61],[-403,-62],[-400,-59],[-385,-60],[-385,-48]]}
+]
+}

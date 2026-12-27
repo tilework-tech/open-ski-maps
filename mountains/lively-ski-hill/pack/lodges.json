@@ -1,0 +1,13 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors · Contains information licensed under the Open Data Licence – City of Greater Sudbury.",
+"lodges": [
+{"id":"lodge-sudbury-74728","name":"Lively Chalet","point":[-1,-18],"description":"Near the foot of the tow, off First Avenue.","dining":"Ticket window and cubbies. Bring your own equipment.","services":"Lively, Greater Sudbury","url":"https://www.greatersudbury.ca/play/ski-hills/lively-ski-hill/"}
+],
+"places": [
+{"id":"station-1021737326","name":"Top","kind":"station","point":[165,56]}
+],
+"buildings": [
+{"name":"Lively Chalet","path":[[6,-22],[-3,-10],[-8,-13],[2,-26],[6,-22]]}
+]
+}

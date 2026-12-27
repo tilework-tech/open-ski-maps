@@ -1,0 +1,251 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "mont-chilly",
+  "slug": "mont-chilly",
+  "name": "Mont Chilly",
+  "region": "Ice Coast",
+  "state": "Québec",
+  "country": "CA",
+  "website": "https://www.montchilly.ca/",
+  "center": [
+    45.9147,
+    -76.74629
+  ],
+  "bounds": [
+    -76.82362727952817,
+    45.860718729233746,
+    -76.66895272047184,
+    45.96868127076626
+  ],
+  "timezone": "America/Toronto",
+  "projection": {
+    "origin": [
+      45.9147,
+      -76.74629
+    ],
+    "metersPerDegree": [
+      111149.662,
+      77582.248
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 309,
+    "base_m": 187
+  },
+  "stats": {
+    "lifts": 1,
+    "trails": 11,
+    "vertical_m": 122,
+    "trailLength_km": 3.3,
+    "easy": 1,
+    "intermediate": 2,
+    "advanced": 6,
+    "expert": 2,
+    "glades": 2,
+    "lit": 0,
+    "longestRun_m": 933
+  },
+  "nightSkiing": {
+    "available": null,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Base",
+      "point": [
+        98,
+        -224
+      ]
+    },
+    {
+      "name": "Summit",
+      "point": [
+        -227,
+        -42
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        0,
+        0
+      ],
+      "elevation_m": 231.29032258064518,
+      "eye": [
+        900,
+        550,
+        -440
+      ],
+      "icon": "peak",
+      "width_m": 1429,
+      "narrow": {
+        "target": [
+          0,
+          0
+        ],
+        "elevation_m": 231.29032258064518,
+        "eye": [
+          1143,
+          698,
+          -559
+        ]
+      }
+    },
+    {
+      "name": "Base",
+      "target": [
+        98,
+        -224
+      ],
+      "elevation_m": 186.1290322580645,
+      "eye": [
+        243,
+        189,
+        -119
+      ],
+      "icon": "camera",
+      "width_m": 413
+    },
+    {
+      "name": "Pitch",
+      "target": [
+        0,
+        0
+      ],
+      "elevation_m": 247.4193548387097,
+      "eye": [
+        0,
+        1600,
+        620
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2145
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        0,
+        0
+      ],
+      "elevation_m": 247.4193548387097,
+      "eye": [
+        0,
+        5600,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 7000
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        45.915078,
+        -76.749216
+      ],
+      "elevation_m": 308
+    },
+    "base": {
+      "coordinates": [
+        45.916715,
+        -76.745027
+      ],
+      "elevation_m": 187
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Forest gaps filled from ESA WorldCover 2021 v200",
+      "url": "https://esa-worldcover.org/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Lidar from NRCan HRDEM. Contains information licensed under the Open Government Licence – Canada",
+      "url": "https://open.canada.ca/data/dataset/957782bf-847c-4644-a757-e383c0057995",
+      "license": "OGL-Canada-2.0"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS",
+      "url": "https://registry.opendata.aws/terrain-tiles/"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T16:00:00.000Z",
+    "by": "Wave 79 · convert/export.mjs",
+    "osm": "2026-12-27T16:04:00Z",
+    "elevation": [
+      "https://canelevation-dem.s3.ca-central-1.amazonaws.com/hrdem-lidar/QC-600024_70_RiviereBlanche_Pontiac-1m-dtm.tif",
+      "https://canelevation-dem.s3.ca-central-1.amazonaws.com/hrdem-lidar/QC-600021_46_RiviereGatineauLievre_2022-1m-dtm.tif",
+      "https://canelevation-dem.s3.ca-central-1.amazonaws.com/hrdem-lidar/ON-SPL_ON_Renfrew_UTM18_2022-1m-dtm.tif",
+      "https://canelevation-dem.s3.ca-central-1.amazonaws.com/hrdem-lidar/SNCA-Eastern_Ontario_2022-1m-dtm.tif",
+      "https://canelevation-dem.s3.ca-central-1.amazonaws.com/hrdem-lidar/QC-600021_46_RiviereGatineauLievre_2021-1m-dtm.tif",
+      "https://canelevation-dem.s3.ca-central-1.amazonaws.com/hrdem-lidar/NRCAN-Riviere_Outaouais_2020-1m-dtm.tif",
+      "https://canelevation-dem.s3.ca-central-1.amazonaws.com/hrdem-lidar/NRCAN-Riviere_Outaouais_2019-1m-dtm.tif",
+      "https://canelevation-dem.s3.ca-central-1.amazonaws.com/hrdem-lidar/QC-2015_600014-45_MTM09-1m-dtm.tif",
+      "https://canelevation-dem.s3.ca-central-1.amazonaws.com/hrdem-lidar/QC-2015_600014-46_MTM09-1m-dtm.tif",
+      "https://canelevation-dem.s3.ca-central-1.amazonaws.com/hrdem-lidar/QC-2014_600014-35-PONTIAC_MTM09-1m-dtm.tif"
+    ],
+    "warnings": [
+      "Operations and waits are illustrative. Stream coverage may be incomplete. Check local closures and access."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

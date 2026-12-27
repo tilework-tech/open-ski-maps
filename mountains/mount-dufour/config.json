@@ -1,0 +1,180 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "mount-dufour",
+  "name": "Mount Dufour",
+  "slug": "mount-dufour",
+  "region": "Ice Coast",
+  "state": "Ontario",
+  "country": "CA",
+  "website": "https://www.mountdufour.com",
+  "center": [
+    46.38747,
+    -82.63489
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -82.63852,
+    46.38459,
+    -82.63093,
+    46.3899
+  ],
+  "elevation": {
+    "summit_m": 417,
+    "base_m": 316
+  },
+  "lifts": {
+    "257832933": {
+      "name": "Quad Chair",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "257832935": {
+      "name": "Beginner Poma",
+      "archetype": "surface",
+      "surface": "platter",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "trails": {
+    "365179964": {
+      "difficulty": "easy"
+    }
+  },
+  "lodges": {
+    "1379177987": {
+      "name": "Mount Dufour Chalet",
+      "description": "Between the quad and beginner platter.",
+      "dining": "Canteen, lounge, tickets and rentals.",
+      "services": "10 Ski Hill Road · Elliot Lake",
+      "url": "https://www.mountdufour.com"
+    }
+  },
+  "places": {
+    "Summit": {
+      "kind": "station",
+      "coordinates": [
+        46.388864,
+        -82.635254
+      ]
+    }
+  },
+  "roads": [
+    "Highway 108",
+    "Ski Hill Road"
+  ],
+  "areas": [
+    {
+      "name": "Chalet",
+      "coordinates": [
+        46.385284,
+        -82.63476
+      ]
+    },
+    {
+      "name": "Summit",
+      "coordinates": [
+        46.388864,
+        -82.635254
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        18,
+        45
+      ],
+      "elevation_m": 366.77419354838713,
+      "eye": [
+        -275,
+        595,
+        1000
+      ],
+      "icon": "peak",
+      "width_m": 1495,
+      "narrow": {
+        "target": [
+          41,
+          45
+        ],
+        "elevation_m": 366.77419354838713,
+        "eye": [
+          -400,
+          870,
+          1460
+        ]
+      }
+    },
+    {
+      "name": "Chalet",
+      "target": [
+        20,
+        245
+      ],
+      "elevation_m": 319.03225806451616,
+      "eye": [
+        -44,
+        175,
+        160
+      ],
+      "icon": "camera",
+      "width_m": 301
+    },
+    {
+      "name": "Pitch",
+      "target": [
+        18,
+        45
+      ],
+      "elevation_m": 366.77419354838713,
+      "eye": [
+        0,
+        1360,
+        410
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 1776
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        18,
+        45
+      ],
+      "elevation_m": 366.77419354838713,
+      "eye": [
+        0,
+        5600,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 7000
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        46.388864,
+        -82.635254
+      ],
+      "elevation_m": 417
+    },
+    "base": {
+      "coordinates": [
+        46.385527,
+        -82.63411
+      ],
+      "elevation_m": 316
+    },
+    "nws": null
+  }
+}

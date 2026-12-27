@@ -1,0 +1,244 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "the-hideout",
+  "slug": "the-hideout",
+  "name": "The Hideout",
+  "region": "Ice Coast",
+  "state": "Pennsylvania",
+  "country": "US",
+  "website": "https://hideoutassoc.com/Amenities/Recreation/Ski_Hill",
+  "center": [
+    41.43098,
+    -75.35792
+  ],
+  "bounds": [
+    -75.42980814205096,
+    41.3769794599946,
+    -75.28603185794903,
+    41.484980540005395
+  ],
+  "timezone": "America/New_York",
+  "projection": {
+    "origin": [
+      41.43098,
+      -75.35792
+    ],
+    "metersPerDegree": [
+      111110,
+      83463
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 468,
+    "base_m": 428
+  },
+  "stats": {
+    "lifts": 2,
+    "trails": 5,
+    "vertical_m": 40,
+    "trailLength_km": 0.9,
+    "easy": 2,
+    "intermediate": 1,
+    "advanced": 1,
+    "expert": 0,
+    "glades": 0,
+    "areas": 0,
+    "lit": 0,
+    "longestRun_m": 286
+  },
+  "nightSkiing": {
+    "available": null,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Lodge",
+      "point": [
+        91,
+        -84
+      ]
+    },
+    {
+      "name": "Summit",
+      "point": [
+        -91,
+        120
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Overview",
+      "target": [
+        0,
+        0
+      ],
+      "elevation_m": 442.9032258064516,
+      "eye": [
+        -72,
+        238,
+        -366
+      ],
+      "width_m": 553,
+      "narrow": {
+        "target": [
+          -15,
+          10
+        ],
+        "elevation_m": 448.7096774193549,
+        "eye": [
+          283,
+          274,
+          -357
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Base",
+      "target": [
+        53,
+        -71
+      ],
+      "elevation_m": 430,
+      "eye": [
+        130,
+        115,
+        -159
+      ],
+      "width_m": 294,
+      "icon": "camera"
+    },
+    {
+      "name": "Summit",
+      "target": [
+        -88,
+        109
+      ],
+      "elevation_m": 468.06451612903226,
+      "eye": [
+        140,
+        120,
+        -135
+      ],
+      "width_m": 286,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        -14,
+        10
+      ],
+      "elevation_m": 451.93548387096774,
+      "eye": [
+        0,
+        1000,
+        1
+      ],
+      "width_m": 1250,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        41.4299,
+        -75.35901
+      ],
+      "elevation_m": 468
+    },
+    "base": {
+      "coordinates": [
+        41.431628,
+        -75.357297
+      ],
+      "elevation_m": 429
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/BGM/89,29/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KAVP/observations?limit=500",
+      "label": "NWS Binghamton and KAVP"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Forest gaps filled from ESA WorldCover 2021 v200",
+      "url": "https://esa-worldcover.org/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo · NWS Binghamton and KAVP",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T17:18:28.838Z",
+    "by": "convert/convert.mjs",
+    "osm": "2026-12-27T17:11:06Z",
+    "elevation": [
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/PA_Northcentral_2019_B19/TIFF/USGS_1M_18_x46y459_PA_Northcentral_2019_B19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/PA_Northcentral_2019_B19/TIFF/USGS_1M_18_x46y460_PA_Northcentral_2019_B19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/PA_Northcentral_2019_B19/TIFF/USGS_1M_18_x47y459_PA_Northcentral_2019_B19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/PA_Northcentral_2019_B19/TIFF/USGS_1M_18_x47y460_PA_Northcentral_2019_B19.tif"
+    ],
+    "warnings": [
+      "Operations and waits are illustrative. Check posted access and closures. Terrain alerts lack field verification."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

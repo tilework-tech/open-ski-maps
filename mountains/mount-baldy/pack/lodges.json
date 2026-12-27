@@ -1,0 +1,13 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"lodges": [
+{"id":"lodge-way-561303379","name":"Mount Baldy Chalet","point":[26,1736],"description":"Beside the beginner slope and the main lifts.","dining":"Canteen, fireplace and lockers.","services":"375 Mount Baldy Road, Shuniah","url":"https://www.skimountbaldy.ca/"}
+],
+"places": [
+{"id":"station-1419299906","name":"Quad · Top","kind":"station","point":[608,1912]}
+],
+"buildings": [
+{"name":"Mount Baldy Chalet","path":[[4,1750],[14,1726],[42,1718],[46,1729],[31,1734],[30,1735],[26,1737],[17,1755],[4,1750]]}
+]
+}

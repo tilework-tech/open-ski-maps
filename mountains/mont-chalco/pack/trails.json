@@ -1,0 +1,19 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"296551297","name":"18 · La Tourelle","difficulty":"expert","path":[[120,2],[133,5],[150,23],[159,43],[218,56],[231,66],[239,91],[280,125],[287,141],[289,184],[320,224],[327,292]],"lit":false,"glade":false,"length_m":409,"drop_m":82,"maxSlope_deg":34},
+{"id":"296551298","name":"1 · La Familiale","difficulty":"easy","path":[[-139,-49],[-162,-42],[-216,-18],[-255,1],[-272,-1],[-280,-16],[-276,-41],[-263,-71],[-224,-110],[-202,-139],[-180,-195],[-157,-243],[-144,-269]],"lit":false,"glade":false,"length_m":458,"drop_m":66,"maxSlope_deg":18},
+{"id":"296551299","name":"10 / 7 · L’Entre-deux / La Serpentante","difficulty":"easy","path":[[44,61],[13,58],[2,51],[-6,33],[-4,10],[22,-39],[43,-91],[52,-120],[46,-145],[23,-168],[-20,-192],[-32,-199],[-75,-226],[-100,-243],[-144,-269]],"lit":false,"glade":false,"length_m":488,"drop_m":70,"maxSlope_deg":21},
+{"id":"296551300","name":"9 / 13 · La Traverse / La Familiale Sud","difficulty":"easy","path":[[-139,-49],[-118,-23],[-96,-9],[-50,18],[-34,43],[-20,82],[-20,127],[-18,139],[-10,205],[4,243],[40,265],[155,282],[212,297],[244,320],[274,314],[327,292]],"lit":false,"glade":false,"length_m":699,"drop_m":70,"maxSlope_deg":19},
+{"id":"296551302","name":"Liaison Sud","difficulty":"intermediate","path":[[126,214],[200,212]],"lit":false,"glade":false,"length_m":74,"drop_m":8,"maxSlope_deg":10},
+{"id":"296551304","name":"6 · La Deux Trembles","difficulty":"intermediate","path":[[-29,-74],[-22,-125],[-20,-192]],"lit":false,"glade":false,"length_m":123,"drop_m":31,"maxSlope_deg":22},
+{"id":"296551306","name":"4 · La Shaft","difficulty":"advanced","path":[[-92,-66],[-87,-105],[-94,-155],[-100,-243]],"lit":false,"glade":false,"length_m":186,"drop_m":48,"maxSlope_deg":30},
+{"id":"296551308","name":"15 · La Deux Bosses","difficulty":"intermediate","path":[[23,80],[58,141],[94,193],[126,214],[155,282]],"lit":false,"glade":false,"length_m":252,"drop_m":52,"maxSlope_deg":23},
+{"id":"296551309","name":"Liaison du sommet","difficulty":"easy","path":[[83,32],[66,44],[44,61],[23,80],[-18,139]],"lit":false,"glade":false,"length_m":150,"drop_m":21,"maxSlope_deg":13},
+{"id":"296551310","name":"3 · La Super Shaft","difficulty":"expert","path":[[-162,-42],[-157,-76],[-155,-108],[-154,-159],[-154,-201],[-157,-243]],"lit":false,"glade":false,"length_m":212,"drop_m":64,"maxSlope_deg":34},
+{"id":"296551311","name":"Liaison Nord","difficulty":"easy","path":[[-139,-49],[-127,-46],[-111,-56],[-92,-66],[-29,-74],[13,-82],[43,-91]],"lit":false,"glade":false,"length_m":191,"drop_m":19,"maxSlope_deg":14},
+{"id":"296551312","name":"12 · La Pic","difficulty":"advanced","path":[[93,29],[107,24],[116,14],[120,2],[111,-22],[94,-48],[69,-77],[52,-120]],"lit":false,"glade":false,"length_m":187,"drop_m":37,"maxSlope_deg":32},
+{"id":"296551313","name":"17 · La Bellevue","difficulty":"advanced","path":[[66,44],[78,67],[97,90],[138,140],[200,212],[279,277],[327,292]],"lit":false,"glade":false,"length_m":379,"drop_m":79,"maxSlope_deg":31}
+]
+}

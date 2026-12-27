@@ -1,0 +1,11 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"256599376","name":"The Comet","path":[[-139,-16],[-110,17],[-73,61],[4,150],[48,201],[85,245]],"archetype":"double","seats":2,"detachable":false,"rise_m":80,"minutes":2.6,"estimated":true,"terminal":"plain"},
+{"id":"256599377","name":"Ol' Pete","path":[[-130,-24],[-102,8],[-64,52],[13,140],[58,193],[134,280]],"archetype":"double","seats":2,"detachable":false,"rise_m":84,"minutes":3,"estimated":true,"terminal":"plain"},
+{"id":"256599380","name":"The Patriot","path":[[-50,-119],[-23,-84],[13,-37],[44,3],[84,56],[126,110],[155,147],[178,177]],"archetype":"quad","seats":4,"detachable":false,"rise_m":70,"minutes":2.8,"estimated":true,"terminal":"plain"},
+{"id":"910570202","name":"Snowbasin Carpet","path":[[-44,-172],[6,-208]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":5,"minutes":1.5,"estimated":true,"terminal":"plain"},
+{"id":"910570204","name":"Valley View Carpet","path":[[-30,-154],[64,-127]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":15,"minutes":2.4,"estimated":true,"terminal":"plain"}
+]
+}

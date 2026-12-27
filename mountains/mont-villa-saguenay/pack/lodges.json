@@ -1,0 +1,13 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"lodges": [
+{"id":"lodge-way-588521063","name":"Chalet Alfred Marchand","point":[-51,-68],"description":"At the top of the two T-bars.","dining":"Rental equipment is available at the ski centre. Check evening hours with the operator.","services":"Mont Villa Saguenay · Alma","url":"https://parcdunerivealautre.ca/activites/ski-alpin"}
+],
+"places": [
+{"id":"station-588520209","name":"Sommet","kind":"station","point":[-76,-68]}
+],
+"buildings": [
+{"name":"Chalet Alfred Marchand","path":[[-67,-80],[-71,-65],[-54,-60],[-30,-54],[-28,-65],[-50,-71],[-54,-72],[-53,-76],[-67,-80]]}
+]
+}

@@ -1,0 +1,9 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"1334566943","name":"T-Bar","path":[[11,57],[-497,172],[-517,176]],"archetype":"surface","surface":"t-bar","seats":2,"detachable":false,"rise_m":94,"minutes":4,"estimated":true,"terminal":"plain"},
+{"id":"1334566946","name":"Bunny 1","path":[[-29,-28],[-100,-8]],"archetype":"surface","surface":"rope","seats":1,"detachable":false,"rise_m":10,"minutes":0.5,"estimated":true,"terminal":"plain"},
+{"id":"1334566947","name":"Bunny 2","path":[[-48,-52],[-116,-35]],"archetype":"surface","surface":"rope","seats":1,"detachable":false,"rise_m":13,"minutes":0.5,"estimated":true,"terminal":"plain"}
+]
+}

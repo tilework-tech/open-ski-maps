@@ -1,0 +1,13 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"lodges": [
+{"id":"lodge-way-1514063816","name":"Lakeridge Chalet","point":[-264,174],"description":"Beside the beginner area and Clare’s carpet.","dining":"Check ticket and rental arrangements before skiing.","services":"Chalk Lake Road, Durham Region","url":"https://ski-lakeridge.com/"}
+],
+"places": [
+{"id":"station-257946981","name":"Rieky’s · Top","kind":"station","point":[-62,-154]}
+],
+"buildings": [
+{"name":"Lakeridge Chalet","path":[[-281,143],[-283,160],[-278,161],[-280,172],[-293,176],[-287,194],[-274,189],[-272,191],[-282,203],[-260,221],[-240,197],[-245,192],[-240,186],[-245,174],[-242,173],[-245,166],[-247,167],[-252,152],[-258,151],[-257,145],[-275,141],[-281,143]]}
+]
+}

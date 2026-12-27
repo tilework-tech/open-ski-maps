@@ -1,0 +1,13 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors · USGS National Map imagery · Approximate lodge footprint",
+"lodges": [
+{"id":"lodge-usgs-maple","name":"Base Lodge","point":[113,-122],"description":"Main lodge beside the beginner tows. Approximate footprint. 2725 Mariaville Road, Schenectady, NY","services":"Non-skiers are welcome. You can bring your own food.","url":"https://www.mapleskiridge.com/hours-info"}
+],
+"places": [
+{"id":"station-256597489","name":"Triple Chair top","kind":"station","point":[-210,62]}
+],
+"buildings": [
+{"name":"Base Lodge","path":[[100,-138],[120,-142],[126,-106],[106,-103],[100,-138]]}
+]
+}

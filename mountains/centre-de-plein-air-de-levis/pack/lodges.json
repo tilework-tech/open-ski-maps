@@ -1,0 +1,14 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"lodges": [
+{"id":"lodge-way-700666983","name":"Chalet de Lévis","point":[-91,-83],"description":"Beside the quad loading area.","dining":"The city lists rentals, a cafeteria and washrooms. Check daily hours.","services":"Rue Monseigneur-Bourget · Lévis","url":"https://www.centredepleinairdelevis.com/"}
+],
+"places": [
+{"id":"station-659933120","name":"Sommet","kind":"station","point":[82,13]}
+],
+"buildings": [
+{"path":[[-18,-96],[-2,-127],[-37,-145],[-54,-115],[-18,-96]]},
+{"name":"Chalet de Lévis","path":[[-107,-79],[-87,-68],[-76,-88],[-96,-99],[-107,-79]]}
+]
+}

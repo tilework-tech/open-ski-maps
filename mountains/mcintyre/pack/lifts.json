@@ -1,0 +1,10 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"242370234","name":"Apollo 14 · West Double","path":[[-35,-46],[-27,-35],[-10,-10],[25,41],[65,103],[100,156],[128,197],[132,204]],"archetype":"double","seats":2,"detachable":false,"rise_m":48,"minutes":1,"estimated":false,"terminal":"plain"},
+{"id":"242370236","name":"Mercury–Redstone · East Double","path":[[-27,-48],[-20,-39],[-4,-13],[31,38],[71,100],[106,151],[131,189],[135,196]],"archetype":"double","seats":2,"detachable":false,"rise_m":47,"minutes":1,"estimated":false,"terminal":"plain"},
+{"id":"361567290","name":"Moonwalk Magic","path":[[-65,-17],[-44,56]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":9,"minutes":1.8,"estimated":true,"terminal":"plain"},
+{"id":"361567291","name":"Freedom 7","path":[[-106,-33],[-113,18]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":5,"minutes":1.2,"estimated":true,"terminal":"plain"}
+]
+}

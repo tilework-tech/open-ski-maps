@@ -1,0 +1,225 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "spring-mountain",
+  "name": "Spring Mountain Ski Area",
+  "slug": "spring-mountain",
+  "region": "Ice Coast",
+  "state": "Pennsylvania",
+  "country": "US",
+  "website": "https://springmountainadventures.com/conditions/",
+  "center": [
+    40.27075,
+    -75.4536
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -75.4578,
+    40.26722,
+    -75.44964,
+    40.27367
+  ],
+  "elevation": {
+    "summit_m": 155,
+    "base_m": 50
+  },
+  "lifts": {
+    "51086769": {
+      "name": "Black Granite Double",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "51086770": {
+      "name": "Boulder Triple",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "51086771": {
+      "name": "Rocktop Double",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "51086772": {
+      "name": "Stonehill Double",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "392779996": null
+  },
+  "routes": {
+    "557493031": {
+      "name": "Ski tour",
+      "kind": "tour"
+    }
+  },
+  "backcountry": {
+    "557493031": {
+      "accessLabel": "Shared path · Check winter conditions, posted rules and permission"
+    }
+  },
+  "lodges": {
+    "392779944": {
+      "name": "Base Lodge",
+      "description": "Between the Boulder and Black Granite chairs. 757 Spring Mount Road, Schwenksville, PA",
+      "services": "Check the conditions page for ticket availability and opening hours.",
+      "url": "https://springmountainadventures.com/conditions/"
+    },
+    "392779998": {
+      "name": "Lenape Lodge",
+      "description": "East of the main lodge, near the end of the parking area. Spring Mount Road, Schwenksville, PA",
+      "services": "Confirm building access with the resort before visiting.",
+      "url": "https://springmountainadventures.com/conditions/"
+    }
+  },
+  "places": {
+    "Stonehill top": {
+      "kind": "station",
+      "coordinates": [
+        40.268607,
+        -75.456057
+      ]
+    }
+  },
+  "roads": [
+    "Sumneytown Pike",
+    "Plank Road",
+    "Gravel Pike",
+    "Bridge Road",
+    "Meyers Road",
+    "Ott Road",
+    "Skippack Pike",
+    "West Ridge Pike",
+    "Main Street",
+    "Harleysville Pike",
+    "Spring Mount Road",
+    "Big Road",
+    "North Township Line Road",
+    "Seitz Road"
+  ],
+  "areas": [
+    {
+      "name": "Base",
+      "coordinates": [
+        40.272524,
+        -75.450132
+      ]
+    },
+    {
+      "name": "Lenape",
+      "coordinates": [
+        40.272038,
+        -75.448885
+      ]
+    },
+    {
+      "name": "Summit",
+      "coordinates": [
+        40.268607,
+        -75.456057
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Overview",
+      "target": [
+        -68,
+        -26
+      ],
+      "elevation_m": 84.83870967741939,
+      "eye": [
+        605,
+        900,
+        -978
+      ],
+      "width_m": 1825,
+      "narrow": {
+        "target": [
+          -60,
+          7
+        ],
+        "elevation_m": 100.32258064516134,
+        "eye": [
+          501,
+          1196,
+          -1061
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Base",
+      "target": [
+        248,
+        -175
+      ],
+      "elevation_m": 54.51612903225805,
+      "eye": [
+        90,
+        160,
+        -265
+      ],
+      "width_m": 403,
+      "icon": "camera"
+    },
+    {
+      "name": "Summit",
+      "target": [
+        -209,
+        238
+      ],
+      "elevation_m": 153.22580645161293,
+      "eye": [
+        70,
+        175,
+        -280
+      ],
+      "width_m": 422,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        20,
+        0
+      ],
+      "elevation_m": 95.16129032258061,
+      "eye": [
+        0,
+        1300,
+        1
+      ],
+      "width_m": 1625,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        40.268607,
+        -75.456057
+      ],
+      "elevation_m": 155
+    },
+    "base": {
+      "coordinates": [
+        40.273037,
+        -75.455928
+      ],
+      "elevation_m": 50
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/PHI/38,91/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KABE/observations?limit=500",
+      "label": "NWS Mount Holly and KABE"
+    }
+  }
+}

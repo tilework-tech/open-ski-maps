@@ -1,0 +1,13 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors · ORNL USA Structures · BUILD_ID 7152161",
+"lodges": [
+{"id":"lodge-ornl-7152161","name":"Welcome Center","point":[-88,104],"description":"The yurt by the trailhead in Waterville. The marker uses the building containing the mapped Outdoor Center point. Quarry Road, Waterville, ME","services":"Check in here for tickets and current trail access.","url":"https://quarryroad.org/"}
+],
+"places": [
+{"id":"station-1362432605","name":"Alpine Rope Tow top","kind":"station","point":[128,151]}
+],
+"buildings": [
+{"name":"Welcome Center","path":[[-82,107],[-90,110],[-93,101],[-85,98],[-82,107]]}
+]
+}

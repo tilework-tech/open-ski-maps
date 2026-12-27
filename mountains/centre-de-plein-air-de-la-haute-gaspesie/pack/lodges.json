@@ -1,0 +1,15 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"lodges": [
+{"id":"lodge-way-1047860478","name":"Chalet d’accueil","point":[286,-298],"description":"Near the T-bar on the north side of the hill. Approximate chalet location.","dining":"Fireplace, restaurant, bar and equipment rentals.","services":"295 route Bellevue · Sainte-Anne-des-Monts","url":"https://sadm-loisirs-culture-sports.ca/activites/centre-de-plein-air-hg/"}
+],
+"places": [
+{"id":"station-1047860491","name":"T-bar · Summit","kind":"station","point":[-227,159]}
+],
+"buildings": [
+{"name":"Chalet d’accueil","path":[[268,-303],[292,-281],[303,-293],[279,-315],[268,-303]]},
+{"path":[[305,-237],[310,-228],[319,-234],[314,-242],[305,-237]]},
+{"path":[[281,-242],[286,-237],[295,-244],[290,-250],[281,-242]]}
+]
+}

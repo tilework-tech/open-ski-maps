@@ -1,0 +1,213 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "brantling-ski-slopes",
+  "name": "Brantling Ski Slopes",
+  "slug": "brantling-ski-slopes",
+  "region": "Ice Coast",
+  "state": "New York",
+  "country": "US",
+  "website": "https://www.brantling.com/trail-information",
+  "center": [
+    43.14911,
+    -77.067
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -77.06932,
+    43.14611,
+    -77.06522,
+    43.15154
+  ],
+  "elevation": {
+    "summit_m": 195,
+    "base_m": 135
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "lifts": {
+    "256333982": {
+      "name": "T-Bar",
+      "archetype": "surface",
+      "surface": "t-bar",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "256333983": {
+      "name": "Beginners Ball tow",
+      "archetype": "surface",
+      "surface": "rope",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "256333984": {
+      "name": "Tow beside Diann’s Run",
+      "archetype": "surface",
+      "surface": "rope",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "256333985": {
+      "name": "Tow beside Franz’s Run",
+      "archetype": "surface",
+      "surface": "rope",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "256333986": {
+      "name": "South tow by Olympic Way",
+      "archetype": "surface",
+      "surface": "rope",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "256333987": {
+      "name": "North tow by Olympic Way",
+      "archetype": "surface",
+      "surface": "rope",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "lodges": {
+    "828655939": {
+      "name": "Brantling Lodge",
+      "description": "Across Fish Farm Road from the parking area. 4015 Fish Farm Road, Sodus, NY",
+      "services": "Café downstairs and a bar upstairs.",
+      "url": "https://www.brantling.com/trail-information"
+    }
+  },
+  "places": {
+    "T-bar top": {
+      "kind": "station",
+      "coordinates": [
+        43.14893,
+        -77.06791
+      ]
+    }
+  },
+  "roads": [
+    "Brantling Hill Road",
+    "Fish Farm Road",
+    "State Highway 88"
+  ],
+  "areas": [
+    {
+      "name": "Lodge",
+      "coordinates": [
+        43.150118,
+        -77.065746
+      ]
+    },
+    {
+      "name": "Summit",
+      "coordinates": [
+        43.14893,
+        -77.06791
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Overview",
+      "target": [
+        -19,
+        29
+      ],
+      "elevation_m": 162.25806451612902,
+      "eye": [
+        485,
+        351,
+        27
+      ],
+      "width_m": 749,
+      "narrow": {
+        "target": [
+          -45,
+          -15
+        ],
+        "elevation_m": 151.29032258064518,
+        "eye": [
+          392,
+          754,
+          -534
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Base",
+      "target": [
+        104,
+        -3
+      ],
+      "elevation_m": 136.45161290322585,
+      "eye": [
+        275,
+        199,
+        15
+      ],
+      "width_m": 425,
+      "icon": "camera"
+    },
+    {
+      "name": "Summit",
+      "target": [
+        -74,
+        20
+      ],
+      "elevation_m": 188.70967741935488,
+      "eye": [
+        275,
+        199,
+        15
+      ],
+      "width_m": 425,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        -22,
+        32
+      ],
+      "elevation_m": 164.8387096774194,
+      "eye": [
+        0,
+        1350,
+        1
+      ],
+      "width_m": 1688,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        43.14893,
+        -77.06791
+      ],
+      "elevation_m": 189
+    },
+    "base": {
+      "coordinates": [
+        43.149137,
+        -77.065721
+      ],
+      "elevation_m": 137
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/BUF/95,67/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KSDC/observations?limit=500",
+      "label": "NWS Buffalo and KSDC"
+    }
+  }
+}

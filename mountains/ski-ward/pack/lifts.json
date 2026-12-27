@@ -1,0 +1,10 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"143792868","name":"T-Bar","path":[[-86,-185],[21,155]],"archetype":"surface","surface":"t-bar","seats":1,"detachable":false,"rise_m":54,"minutes":2.6,"estimated":true,"terminal":"plain"},
+{"id":"143792869","name":"Triple Chair","path":[[-143,-123],[-122,-83],[-88,-19],[-58,38],[-28,93],[-9,130],[5,156]],"archetype":"triple","seats":3,"detachable":false,"rise_m":54,"minutes":2.3,"estimated":true,"terminal":"plain"},
+{"id":"208645239","name":"Handle Pull","path":[[-20,-207],[1,-57]],"archetype":"surface","surface":"rope","seats":1,"detachable":false,"rise_m":23,"minutes":1.1,"estimated":true,"terminal":"plain"},
+{"id":"255820277","name":"Conveyor Lift","path":[[-22,-200],[-14,-142]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":7,"minutes":1.4,"estimated":true,"terminal":"plain"}
+]
+}

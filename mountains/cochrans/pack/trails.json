@@ -1,0 +1,14 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"882074478","name":"Mighty Mite","difficulty":"easy","path":[[-52,-77],[-49,-102],[-43,-129],[-32,-160],[-19,-190]],"lit":false,"glade":false,"length_m":120,"drop_m":17,"maxSlope_deg":12},
+{"id":"882074479","name":"I-89","difficulty":"intermediate","path":[[38,315],[32,289],[24,257],[19,209],[15,165],[15,76],[15,42],[17,-1],[19,-17],[20,-41],[17,-75],[12,-112],[16,-131],[22,-165]],"lit":false,"glade":false,"length_m":494,"drop_m":98,"maxSlope_deg":18},
+{"id":"882074480","name":"Race Trail","difficulty":"advanced","path":[[32,289],[47,284],[71,274],[82,258],[87,237],[94,189],[102,138],[108,99],[103,72],[91,46],[80,13],[78,-14],[81,-46],[84,-70],[86,-96],[84,-124],[77,-140],[64,-150]],"lit":false,"glade":false,"length_m":494,"drop_m":88,"maxSlope_deg":26},
+{"id":"882074481","name":"Route 2","difficulty":"intermediate","path":[[34,324],[13,320],[-6,316],[-29,310],[-44,298],[-54,274],[-54,253],[-44,217],[-36,202],[-24,191],[15,165]],"lit":false,"glade":false,"length_m":251,"drop_m":31,"maxSlope_deg":15},
+{"id":"882074482","name":"The Elbow","difficulty":"easy","path":[[-36,202],[-59,193],[-71,185],[-81,179],[-106,160],[-119,142],[-127,104],[-121,73],[-108,49],[-83,26],[-68,6],[-54,-15],[-48,-38],[-50,-56],[-52,-77]],"lit":false,"glade":false,"length_m":355,"drop_m":57,"maxSlope_deg":17},
+{"id":"882074483","name":"The Face","difficulty":"advanced","path":[[-71,185],[-76,152],[-79,120],[-78,93],[-69,67],[-55,37],[-54,10],[-54,-15]],"lit":false,"glade":false,"length_m":211,"drop_m":44,"maxSlope_deg":28},
+{"id":"882074484","name":"","difficulty":"advanced","path":[[-55,37],[-29,27],[-8,17],[17,-1]],"lit":false,"glade":false,"length_m":82,"drop_m":8,"maxSlope_deg":15},
+{"id":"882074485","name":"","difficulty":"intermediate","path":[[-48,-38],[-27,-58],[-6,-84],[12,-112]],"lit":false,"glade":false,"length_m":97,"drop_m":13,"maxSlope_deg":11}
+]
+}

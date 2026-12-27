@@ -1,0 +1,17 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"lodges": [
+{"id":"lodge-way-910570200","name":"Base Lodge","point":[-144,-118],"description":"Beside Sunrise Lodge in Warwick, New York. 51 Old Mount Peter Road, Warwick, NY","services":"The main café is here. Rentals are across the base area.","url":"https://mtpeter.com/"},
+{"id":"lodge-way-910570199","name":"Sunrise Lodge","point":[-106,-112],"description":"On the slope side of the access lane in Warwick. 51 Old Mount Peter Road, Warwick, NY","services":"Wraparound windows look out over the beginner area.","url":"https://mtpeter.com/"}
+],
+"places": [
+{"id":"station-256599377","name":"Ol’ Pete unloading","kind":"station","point":[134,280]}
+],
+"buildings": [
+{"name":"Sunrise Lodge","path":[[-93,-116],[-108,-99],[-118,-108],[-104,-124],[-93,-116]]},
+{"name":"Base Lodge","path":[[-143,-105],[-125,-123],[-128,-127],[-131,-125],[-135,-129],[-143,-139],[-147,-135],[-140,-128],[-150,-120],[-151,-122],[-167,-109],[-157,-97],[-149,-104],[-147,-102],[-144,-105],[-143,-105]]},
+{"name":"Rentals","path":[[-143,-172],[-135,-179],[-150,-199],[-158,-192],[-143,-172]]},
+{"name":"Ski Patrol Base Station","path":[[-166,-89],[-161,-93],[-169,-102],[-177,-95],[-175,-92],[-171,-95],[-166,-89]]}
+]
+}

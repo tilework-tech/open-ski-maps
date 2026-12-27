@@ -1,0 +1,54 @@
+[
+  {
+    "id": "baker-mountain-1",
+    "targetType": "pin",
+    "title": "A local T-bar hill",
+    "body": "Volunteers run Baker Mountain. One T-bar serves the main slope and four side trails.",
+    "category": "tip",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T16:05:55Z",
+    "coordinates": [
+      45.085337,
+      -69.905736
+    ]
+  },
+  {
+    "id": "baker-mountain-2",
+    "targetType": "pin",
+    "title": "Two ways back",
+    "body": "Main Trail and Wedge are green runs. Sluice is the only black diamond on the map.",
+    "category": "tip",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T16:05:55Z",
+    "coordinates": [
+      45.085337,
+      -69.905736
+    ]
+  },
+  {
+    "id": "baker-mountain-3",
+    "targetType": "pin",
+    "title": "Evening sessions",
+    "body": "The club has hosted night sessions. Check the schedule before heading out. No individual trail has a verified lighting tag.",
+    "category": "tip",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T16:05:55Z",
+    "coordinates": [
+      45.085337,
+      -69.905736
+    ]
+  },
+  {
+    "id": "baker-mountain-4",
+    "targetType": "pin",
+    "title": "Beyond the trails",
+    "body": "The tracks around the Kennebec Valley may cross private land. Check posted access and obtain permission before entering.",
+    "category": "access",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T16:05:55Z",
+    "coordinates": [
+      45.085337,
+      -69.905736
+    ]
+  }
+]

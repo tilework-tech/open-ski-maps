@@ -1,0 +1,13 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors · Microsoft US Building Footprints · ODbL 1.0",
+"lodges": [
+{"id":"lodge-ms-nh-yarrows-71826000-43431130","name":"Yarrows Lodge","point":[360,-31],"description":"Near the handle tow. Approximate location from a building footprint.","dining":"Snack bar and restrooms during scheduled events.","services":"Private school venue in Andover, NH. Confirm access with Proctor Academy.","url":"https://www.proctoracademy.org/athletics/proctor-on-snow/proctor-ski-area"}
+],
+"places": [
+{"id":"station-261410064","name":"T-Bar top","kind":"station","point":[53,385]}
+],
+"buildings": [
+{"name":"Yarrows Lodge","path":[[367,-22],[370,-30],[367,-31],[368,-35],[352,-40],[350,-34],[357,-32],[355,-26],[367,-22]]}
+]
+}

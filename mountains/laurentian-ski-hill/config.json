@@ -1,0 +1,212 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "laurentian-ski-hill",
+  "name": "Laurentian Ski Hill",
+  "slug": "laurentian-ski-hill",
+  "region": "Ice Coast",
+  "state": "Ontario",
+  "country": "CA",
+  "website": "https://www.laurentianskihill.com/",
+  "center": [
+    46.33501,
+    -79.43208
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -79.43493,
+    46.33228,
+    -79.429,
+    46.33822
+  ],
+  "elevation": {
+    "summit_m": 326,
+    "base_m": 229
+  },
+  "lifts": {
+    "257831392": {
+      "name": "Conveyor",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "257831394": {
+      "name": "Handle Tow",
+      "archetype": "surface",
+      "surface": "rope",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "257831395": {
+      "name": "Quad Chair",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "trails": {
+    "365174726": {
+      "difficulty": null
+    },
+    "365174729": {
+      "glade": true
+    }
+  },
+  "lodges": {
+    "328881832": {
+      "name": "Upper Lodge",
+      "description": "At the beginner slope above the chair.",
+      "dining": "Tickets, rentals and ski school.",
+      "services": "15 Janey Avenue · North Bay",
+      "url": "https://www.laurentianskihill.com/"
+    },
+    "328881946": {
+      "name": "Lower Lounge",
+      "description": "At the foot of the quad.",
+      "dining": "Food, lockers and ski patrol.",
+      "services": "900 Ski Club Road · North Bay",
+      "url": "https://www.laurentianskihill.com/"
+    }
+  },
+  "places": {
+    "Summit": {
+      "kind": "station",
+      "coordinates": [
+        46.337232,
+        -79.432028
+      ]
+    }
+  },
+  "roads": [
+    "Highway 11",
+    "Trout Lake Road",
+    "Ski Club Road",
+    "Janey Avenue",
+    "Highway 17",
+    "Highway 11 & 17",
+    "Algonquin Avenue",
+    "Airport Road",
+    "Cassells Street",
+    "McKeown Avenue"
+  ],
+  "areas": [
+    {
+      "name": "Upper",
+      "coordinates": [
+        46.337754,
+        -79.432236
+      ]
+    },
+    {
+      "name": "Lower",
+      "coordinates": [
+        46.332878,
+        -79.434392
+      ]
+    },
+    {
+      "name": "Top",
+      "coordinates": [
+        46.337232,
+        -79.432028
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        -14,
+        30
+      ],
+      "elevation_m": 270.6451612903226,
+      "eye": [
+        -395,
+        695,
+        1035
+      ],
+      "icon": "peak",
+      "width_m": 1635,
+      "narrow": {
+        "target": [
+          0,
+          -14
+        ],
+        "elevation_m": 277.741935483871,
+        "eye": [
+          -545,
+          925,
+          1394
+        ]
+      }
+    },
+    {
+      "name": "Chalet",
+      "target": [
+        0,
+        -300
+      ],
+      "elevation_m": 322.90322580645164,
+      "eye": [
+        -63,
+        175,
+        162
+      ],
+      "icon": "camera",
+      "width_m": 308
+    },
+    {
+      "name": "Pitch",
+      "target": [
+        0,
+        -14
+      ],
+      "elevation_m": 277.741935483871,
+      "eye": [
+        0,
+        1360,
+        410
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 1776
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        0,
+        -14
+      ],
+      "elevation_m": 277.741935483871,
+      "eye": [
+        0,
+        5600,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 7000
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        46.337232,
+        -79.432028
+      ],
+      "elevation_m": 326
+    },
+    "base": {
+      "coordinates": [
+        46.332779,
+        -79.432989
+      ],
+      "elevation_m": 229
+    },
+    "nws": null
+  }
+}

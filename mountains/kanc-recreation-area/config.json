@@ -1,0 +1,203 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "kanc-recreation-area",
+  "name": "Kanc Recreation Area",
+  "slug": "kanc-recreation-area",
+  "region": "Ice Coast",
+  "state": "New Hampshire",
+  "country": "US",
+  "website": "https://www.lincolnnh.gov/1532/Recreation",
+  "center": [
+    44.05381,
+    -71.66288
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -71.66447,
+    44.05208,
+    -71.66089,
+    44.05523
+  ],
+  "elevation": {
+    "summit_m": 340,
+    "base_m": 265
+  },
+  "lifts": {
+    "18840637": null,
+    "18840853": null,
+    "143797779": null,
+    "143797783": null,
+    "143797791": null,
+    "143797792": null,
+    "143797802": null,
+    "143797803": null,
+    "234169021": null,
+    "242368822": null,
+    "455840260": null,
+    "759661782": {
+      "name": "Kanc Rope Tow",
+      "archetype": "surface",
+      "surface": "rope",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "931207835": null,
+    "1106622829": null
+  },
+  "trails": {
+    "1158574609": {
+      "difficulty": null
+    },
+    "1249124927": {
+      "difficulty": null
+    },
+    "1249124928": {
+      "difficulty": null
+    },
+    "1249124929": {
+      "difficulty": null
+    },
+    "1249124930": {
+      "difficulty": null
+    }
+  },
+  "lodges": {
+    "759661156": {
+      "name": "Base Lodge",
+      "description": "Beside the courts at the foot of the slope. Approximate location.",
+      "dining": "Check town recreation hours before visiting.",
+      "services": "Lincoln, New Hampshire",
+      "url": "https://www.lincolnnh.gov/1532/Recreation"
+    }
+  },
+  "places": {
+    "Rope tow top": {
+      "kind": "station",
+      "coordinates": [
+        44.054332,
+        -71.661395
+      ]
+    }
+  },
+  "roads": [
+    "Boyle Street",
+    "Main Street",
+    "Forest Ridge Drive",
+    "Styles Bridges Highway",
+    "Daniel Webster Highway",
+    "Franconia Notch Parkway"
+  ],
+  "areas": [
+    {
+      "name": "Lodge",
+      "coordinates": [
+        44.052379,
+        -71.663516
+      ]
+    },
+    {
+      "name": "Summit",
+      "coordinates": [
+        44.054332,
+        -71.661395
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Overview",
+      "target": [
+        12,
+        35
+      ],
+      "elevation_m": 300.3225806451613,
+      "eye": [
+        -215,
+        315,
+        515
+      ],
+      "width_m": 801,
+      "narrow": {
+        "target": [
+          9,
+          36
+        ],
+        "elevation_m": 299.03225806451616,
+        "eye": [
+          -236,
+          307,
+          480
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Base",
+      "target": [
+        -32,
+        130
+      ],
+      "elevation_m": 267.4193548387097,
+      "eye": [
+        -95,
+        122,
+        136
+      ],
+      "width_m": 257,
+      "icon": "camera"
+    },
+    {
+      "name": "Summit",
+      "target": [
+        119,
+        -58
+      ],
+      "elevation_m": 336.4516129032258,
+      "eye": [
+        -70,
+        120,
+        156
+      ],
+      "width_m": 261,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        10,
+        24
+      ],
+      "elevation_m": 300.9677419354839,
+      "eye": [
+        0,
+        560,
+        1
+      ],
+      "width_m": 700,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        44.054332,
+        -71.661395
+      ],
+      "elevation_m": 340
+    },
+    "base": {
+      "coordinates": [
+        44.052577,
+        -71.663105
+      ],
+      "elevation_m": 265
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/GYX/23,68/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/K1P1/observations?limit=500",
+      "label": "NWS Gray and K1P1"
+    }
+  }
+}

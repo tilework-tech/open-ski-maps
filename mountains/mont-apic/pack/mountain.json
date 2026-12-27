@@ -1,0 +1,255 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "mont-apic",
+  "slug": "mont-apic",
+  "name": "Mont Apic",
+  "region": "Ice Coast",
+  "state": "Québec",
+  "country": "CA",
+  "website": "https://www.montapic.com/",
+  "center": [
+    46.22761,
+    -71.66761
+  ],
+  "bounds": [
+    -71.74538555685353,
+    46.17363169549993,
+    -71.58983444314646,
+    46.28158830450007
+  ],
+  "timezone": "America/Toronto",
+  "projection": {
+    "origin": [
+      46.22761,
+      -71.66761
+    ],
+    "metersPerDegree": [
+      111155.77,
+      77145.06
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 319,
+    "base_m": 232
+  },
+  "stats": {
+    "lifts": 3,
+    "trails": 9,
+    "vertical_m": 87,
+    "trailLength_km": 3.1,
+    "easy": 2,
+    "intermediate": 3,
+    "advanced": 3,
+    "expert": 1,
+    "glades": 0,
+    "lit": 0,
+    "longestRun_m": 497
+  },
+  "nightSkiing": {
+    "available": null,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Chalet",
+      "point": [
+        -112,
+        -125
+      ]
+    },
+    {
+      "name": "Summit",
+      "point": [
+        156,
+        100
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        0,
+        10
+      ],
+      "elevation_m": 269.35483870967744,
+      "eye": [
+        -740,
+        509,
+        -648
+      ],
+      "icon": "peak",
+      "width_m": 1384,
+      "narrow": {
+        "target": [
+          5,
+          15
+        ],
+        "elevation_m": 274.51612903225805,
+        "eye": [
+          -990,
+          670,
+          -860
+        ]
+      }
+    },
+    {
+      "name": "Chalet",
+      "target": [
+        -112,
+        -125
+      ],
+      "elevation_m": 234.51612903225805,
+      "eye": [
+        -198,
+        145,
+        -120
+      ],
+      "icon": "camera",
+      "width_m": 341
+    },
+    {
+      "name": "Pitch",
+      "target": [
+        0,
+        0
+      ],
+      "elevation_m": 274.51612903225805,
+      "eye": [
+        0,
+        1200,
+        520
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 1635
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        0,
+        0
+      ],
+      "elevation_m": 274.51612903225805,
+      "eye": [
+        0,
+        5600,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 7000
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        46.22671,
+        -71.665588
+      ],
+      "elevation_m": 319
+    },
+    "base": {
+      "coordinates": [
+        46.228735,
+        -71.669062
+      ],
+      "elevation_m": 235
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Forest gaps filled from ESA WorldCover 2021 v200",
+      "url": "https://esa-worldcover.org/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Lidar from NRCan HRDEM. Contains information licensed under the Open Government Licence – Canada",
+      "url": "https://open.canada.ca/data/dataset/957782bf-847c-4644-a757-e383c0057995",
+      "license": "OGL-Canada-2.0"
+    },
+    {
+      "text": "Lidar © Gouvernement du Québec, Ministère des Ressources naturelles et des Forêts",
+      "url": "https://www.donneesquebec.ca/recherche/dataset/produits-derives-de-base-du-lidar",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS",
+      "url": "https://registry.opendata.aws/terrain-tiles/"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Microsoft Global ML Building Footprints",
+      "url": "https://github.com/microsoft/GlobalMLBuildingFootprints",
+      "license": "CDLA-Permissive-2.0"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T16:30:00.000Z",
+    "by": "Wave 82 · convert/export.mjs",
+    "osm": "2026-12-27T16:24:00Z",
+    "elevation": [
+      "https://canelevation-dem.s3.ca-central-1.amazonaws.com/hrdem-lidar/QC-600022_44_Erable_MTM7_2022-1m-dtm.tif",
+      "https://canelevation-dem.s3.ca-central-1.amazonaws.com/hrdem-lidar/NRCAN-FHIMP_PICAI_QC_Nicolet_Becancour_2023-1m-dtm.tif",
+      "https://diffusion.mffp.gouv.qc.ca/Diffusion/DonneeGratuite/Foret/IMAGERIE/Produits_derives_LiDAR/21L/21L05SE/MNT_21L05SE.tif",
+      "https://diffusion.mffp.gouv.qc.ca/Diffusion/DonneeGratuite/Foret/IMAGERIE/Produits_derives_LiDAR/21L/21L04NE/MNT_21L04NE.tif"
+    ],
+    "warnings": [
+      "Operations and waits are illustrative. Stream coverage may be incomplete. Check local closures and access."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

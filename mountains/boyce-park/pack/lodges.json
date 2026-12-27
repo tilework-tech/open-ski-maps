@@ -1,0 +1,20 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"lodges": [
+{"id":"lodge-way-802727964","name":"Four Seasons Lodge","point":[151,-190],"description":"At the foot of the ski hill in Boyce Park, Plum. 901 Centerview Drive, Plum, PA","services":"Ski and snowboard rentals. Check county hours before arriving.","url":"https://www.alleghenycounty.us/Parks-and-Events/Activities/Skiing-and-Snowboarding"}
+],
+"places": [
+{"id":"station-218918256","name":"Chair summit","kind":"station","point":[-198,41]}
+],
+"buildings": [
+{"name":"Four Seasons Lodge","path":[[130,-189],[134,-202],[139,-200],[141,-205],[149,-201],[149,-200],[154,-198],[157,-206],[170,-201],[167,-192],[174,-190],[168,-174],[163,-176],[163,-178],[158,-180],[156,-174],[141,-180],[143,-185],[135,-188],[135,-187],[130,-189]]},
+{"path":[[-247,162],[-232,161],[-233,154],[-247,154],[-247,162]]},
+{"path":[[-219,165],[-207,165],[-207,153],[-225,153],[-225,162],[-219,162],[-219,165]]},
+{"path":[[-201,163],[-189,163],[-188,150],[-200,150],[-201,163]]},
+{"path":[[192,-155],[183,-141],[193,-135],[202,-149],[192,-155]]},
+{"path":[[-52,147],[-68,144],[-70,153],[-54,157],[-52,147]]},
+{"path":[[-47,170],[-43,154],[-53,152],[-57,167],[-47,170]]},
+{"path":[[63,-163],[67,-156],[74,-161],[70,-167],[63,-163]]}
+]
+}

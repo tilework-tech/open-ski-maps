@@ -1,0 +1,8 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"242286385","name":"Main Rope Tow","path":[[-287,-541],[-316,-265]],"archetype":"surface","surface":"rope","seats":1,"detachable":false,"rise_m":61,"minutes":2.1,"estimated":true,"terminal":"plain"},
+{"id":"1363902357","name":"Kiddie Tow","path":[[-325,-550],[-324,-512]],"archetype":"surface","surface":"rope","seats":1,"detachable":false,"rise_m":3,"minutes":0.3,"estimated":true,"terminal":"plain"}
+]
+}

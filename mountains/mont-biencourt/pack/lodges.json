@@ -1,0 +1,19 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"lodges": [
+{"id":"lodge-way-1352923316","name":"Chalet d’accueil","point":[295,192],"description":"Beside the parallel T-bars. Approximate chalet location.","dining":"Rentals, ski school and food service.","services":"Biencourt · Bas-Saint-Laurent","url":"https://montbiencourt.com/montagne/"}
+],
+"places": [
+{"id":"station-354190887","name":"T-bar · Summit","kind":"station","point":[-302,3]}
+],
+"buildings": [
+{"path":[[300,122],[298,133],[307,134],[308,123],[300,122]]},
+{"path":[[307,142],[306,149],[315,150],[316,142],[307,142]]},
+{"path":[[303,154],[303,158],[311,159],[311,154],[303,154]]},
+{"path":[[274,133],[272,143],[280,145],[282,135],[274,133]]},
+{"name":"Chalet d’accueil","path":[[288,177],[283,203],[302,207],[307,181],[288,177]]},
+{"path":[[273,248],[277,258],[287,254],[283,244],[273,248]]},
+{"path":[[270,239],[273,247],[281,244],[278,236],[270,239]]}
+]
+}

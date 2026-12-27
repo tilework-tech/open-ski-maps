@@ -1,0 +1,188 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "the-hideout",
+  "name": "The Hideout",
+  "slug": "the-hideout",
+  "region": "Ice Coast",
+  "state": "Pennsylvania",
+  "country": "US",
+  "website": "https://hideoutassoc.com/Amenities/Recreation/Ski_Hill",
+  "center": [
+    41.43098,
+    -75.35792
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -75.35968,
+    41.42928,
+    -75.35661,
+    41.43231
+  ],
+  "elevation": {
+    "summit_m": 468,
+    "base_m": 428
+  },
+  "lifts": {
+    "1220415767": {
+      "name": "Bunny Hill Carpet",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "1220415771": null,
+    "1220415772": {
+      "name": "Main Line Double",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "trails": {
+    "1220415755": {
+      "difficulty": null
+    },
+    "1220415756": {
+      "difficulty": null
+    }
+  },
+  "lodges": {
+    "1220415778": {
+      "name": "Ski Hill Lodge",
+      "description": "Approximate lodge location beside the lift on Westwood Drive. Westwood Drive, Lake Ariel, PA",
+      "services": "Private ski hill with rentals. Check the association schedule.",
+      "url": "https://hideoutassoc.com/Amenities/Recreation/Ski_Hill"
+    }
+  },
+  "places": {
+    "Chair summit": {
+      "kind": "station",
+      "coordinates": [
+        41.4299,
+        -75.35901
+      ]
+    }
+  },
+  "roads": [
+    "Forest Lane",
+    "Deerfield Road",
+    "Brookfield Road",
+    "Woodridge Drive",
+    "Brentwood Drive",
+    "Westwood Drive",
+    "Wildwood Terrace"
+  ],
+  "areas": [
+    {
+      "name": "Lodge",
+      "coordinates": [
+        41.431736,
+        -75.35683
+      ]
+    },
+    {
+      "name": "Summit",
+      "coordinates": [
+        41.4299,
+        -75.35901
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Overview",
+      "target": [
+        0,
+        0
+      ],
+      "elevation_m": 442.9032258064516,
+      "eye": [
+        -72,
+        238,
+        -366
+      ],
+      "width_m": 553,
+      "narrow": {
+        "target": [
+          -15,
+          10
+        ],
+        "elevation_m": 448.7096774193549,
+        "eye": [
+          283,
+          274,
+          -357
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Base",
+      "target": [
+        53,
+        -71
+      ],
+      "elevation_m": 430,
+      "eye": [
+        130,
+        115,
+        -159
+      ],
+      "width_m": 294,
+      "icon": "camera"
+    },
+    {
+      "name": "Summit",
+      "target": [
+        -88,
+        109
+      ],
+      "elevation_m": 468.06451612903226,
+      "eye": [
+        140,
+        120,
+        -135
+      ],
+      "width_m": 286,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        -14,
+        10
+      ],
+      "elevation_m": 451.93548387096774,
+      "eye": [
+        0,
+        1000,
+        1
+      ],
+      "width_m": 1250,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        41.4299,
+        -75.35901
+      ],
+      "elevation_m": 468
+    },
+    "base": {
+      "coordinates": [
+        41.431628,
+        -75.357297
+      ],
+      "elevation_m": 429
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/BGM/89,29/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KAVP/observations?limit=500",
+      "label": "NWS Binghamton and KAVP"
+    }
+  }
+}

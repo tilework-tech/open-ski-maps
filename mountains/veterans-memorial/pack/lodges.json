@@ -1,0 +1,13 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors · Approximate lodge footprint from USGS National Map imagery",
+"lodges": [
+{"id":"lodge-usgs-franklin","name":"Base Lodge","point":[-5,-212],"description":"At the foot of the rope tow, east of the T-bar. Approximate location.","dining":"The grill has opened for community ski weekends. Check today’s hours at the lodge.","services":"266 Flaghole Road, Franklin, NH · Bring your own equipment.","url":"https://www.skithevets.org/"}
+],
+"places": [
+{"id":"station-215321757","name":"T-Bar top","kind":"station","point":[-15,155]}
+],
+"buildings": [
+{"name":"Base Lodge","path":[[-14,-222],[4,-221],[4,-209],[-14,-210],[-14,-222]]}
+]
+}

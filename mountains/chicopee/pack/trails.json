@@ -1,0 +1,20 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"1220661159","name":"Adventure","difficulty":"novice","path":[[87,151],[137,58],[152,20],[167,-22],[182,-53]],"lit":true,"glade":false,"length_m":227,"drop_m":22,"maxSlope_deg":17},
+{"id":"1220661160","name":"Discover","difficulty":"novice","path":[[129,171],[165,116],[178,51],[193,6],[215,-34],[219,-55],[212,-60]],"lit":true,"glade":false,"length_m":256,"drop_m":22,"maxSlope_deg":15},
+{"id":"1220661161","name":"The Park","difficulty":null,"path":[[42,139],[59,110],[73,78],[88,37],[99,12]],"lit":true,"glade":false,"length_m":141,"drop_m":18,"maxSlope_deg":11},
+{"id":"1220661162","name":"Wishbone","difficulty":"intermediate","path":[[-72,125],[-46,113],[-21,91],[-9,68],[8,49],[18,38],[22,27],[46,1],[74,-30],[93,-62]],"lit":true,"glade":false,"length_m":258,"drop_m":39,"maxSlope_deg":26},
+{"id":"1220661163","name":"Easy Rider","difficulty":"advanced","path":[[-108,112],[-85,93],[-21,30],[12,1],[70,-53],[106,-79],[145,-105]],"lit":true,"glade":false,"length_m":340,"drop_m":55,"maxSlope_deg":27},
+{"id":"1220661165","name":"North","difficulty":"intermediate","path":[[-122,74],[-107,52],[-69,29],[-23,-5],[54,-84],[114,-126]],"lit":true,"glade":false,"length_m":316,"drop_m":50,"maxSlope_deg":20},
+{"id":"1220661166","name":"Chicane","difficulty":"advanced","path":[[-153,-42],[-129,-33],[-81,-47],[-43,-84],[5,-132],[26,-159],[35,-173],[40,-184]],"lit":true,"glade":false,"length_m":265,"drop_m":51,"maxSlope_deg":24},
+{"id":"1220661167","name":"Roughshod","difficulty":"advanced","path":[[-159,-57],[-130,-78],[-74,-114],[-10,-154],[21,-177],[27,-185],[29,-193]],"lit":true,"glade":false,"length_m":241,"drop_m":51,"maxSlope_deg":21},
+{"id":"1220661168","name":"Mic Mac","difficulty":"advanced","path":[[-81,-42],[-43,-35],[-2,-37]],"lit":true,"glade":false,"length_m":80,"drop_m":11,"maxSlope_deg":13},
+{"id":"1220661169","name":"Apple Bowl","difficulty":"intermediate","path":[[-177,-81],[-169,-99],[-138,-122],[-93,-148],[-41,-181],[10,-202]],"lit":true,"glade":false,"length_m":233,"drop_m":51,"maxSlope_deg":18},
+{"id":"1220661170","name":"Racer's Alley","difficulty":"intermediate","path":[[-188,-91],[-198,-107],[-206,-131],[-195,-151],[-156,-187],[-121,-213],[-77,-224],[-46,-217],[-9,-207]],"lit":true,"glade":false,"length_m":285,"drop_m":51,"maxSlope_deg":17},
+{"id":"1220661172","name":"Freedom","difficulty":"intermediate","path":[[25,182],[91,303]],"lit":true,"glade":false,"length_m":140,"drop_m":24,"maxSlope_deg":14},
+{"id":"1461333187","name":"Bridge","difficulty":"intermediate","path":[[113,199],[96,227],[87,273]],"lit":true,"glade":false,"length_m":81,"drop_m":15,"maxSlope_deg":21},
+{"id":"1461333188","name":"Mount St. Louis Moonstone Way","difficulty":"easy","path":[[-112,123],[-121,151],[-131,163],[-136,170],[-139,178],[-137,185],[-131,188],[-68,169],[-41,159],[-19,154],[19,154],[43,158],[86,170],[123,186]],"lit":true,"glade":false,"length_m":344,"drop_m":34,"maxSlope_deg":26}
+]
+}

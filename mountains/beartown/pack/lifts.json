@@ -1,0 +1,8 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"1333769743","name":"T-Bar","path":[[-40,62],[-296,123]],"archetype":"surface","surface":"t-bar","seats":2,"detachable":false,"rise_m":39,"minutes":1.9,"estimated":true,"terminal":"plain"},
+{"id":"1333769744","name":"Poma Platter","path":[[-59,-37],[-226,-53],[-246,-54],[-251,-55]],"archetype":"surface","seats":1,"detachable":false,"rise_m":32,"minutes":1.4,"estimated":true,"terminal":"plain","surface":"platter"}
+]
+}

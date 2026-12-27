@@ -1,0 +1,225 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "campgaw-mountain",
+  "name": "Campgaw Mountain Ski Area",
+  "slug": "campgaw-mountain",
+  "region": "Ice Coast",
+  "state": "New Jersey",
+  "country": "US",
+  "website": "https://www.skicampgaw.com/",
+  "center": [
+    41.05938,
+    -74.1971
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -74.2014,
+    41.05748,
+    -74.19506,
+    41.06107
+  ],
+  "elevation": {
+    "summit_m": 221,
+    "base_m": 146
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "lifts": {
+    "80572857": {
+      "name": "Chair Lift 2",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "80572858": {
+      "name": "Chair Lift 1",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "256627893": {
+      "name": "Big Magic Carpet",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "256627895": {
+      "name": "Mini Magic",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "693551542": null,
+    "693551543": null,
+    "693551544": {
+      "name": "Mega Magic Carpet",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "lodges": {
+    "262772580": {
+      "name": "Main Lodge",
+      "description": "Beside the Learning Center in Mahwah, New Jersey. 200 Campgaw Road, Mahwah, NJ",
+      "services": "Find tickets, rentals, food and first aid in the lodge.",
+      "url": "https://www.skicampgaw.com/"
+    }
+  },
+  "places": {
+    "Lift 2 unloading": {
+      "kind": "station",
+      "coordinates": [
+        41.059272,
+        -74.200824
+      ]
+    }
+  },
+  "roads": [
+    "East Main Street",
+    "West Oakland Avenue",
+    "North Franklin Turnpike",
+    "Franklin Avenue",
+    "Godwin Avenue",
+    "West Main Street",
+    "Ramapo Valley Road",
+    "Wyckoff Avenue",
+    "Fyke Road",
+    "Plaza Road",
+    "Skyline Drive",
+    "Summit Avenue",
+    "Post Road",
+    "Lake Street",
+    "Franklin Turnpike",
+    "Terhune Drive",
+    "Campgaw Road",
+    "Ewing Avenue",
+    "Lafayette Avenue",
+    "Route 17 South",
+    "Darlington Avenue",
+    "Orange Avenue",
+    "Route 17 North",
+    "Greenwood Lake Turnpike",
+    "State Route 59",
+    "Long Hill Road"
+  ],
+  "areas": [
+    {
+      "name": "Lodge",
+      "coordinates": [
+        41.058579,
+        -74.194959
+      ]
+    },
+    {
+      "name": "Summit",
+      "coordinates": [
+        41.059272,
+        -74.200824
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Campgaw",
+      "target": [
+        -62,
+        8
+      ],
+      "elevation_m": 177.0967741935484,
+      "eye": [
+        800,
+        552,
+        -135
+      ],
+      "width_m": 1227,
+      "narrow": {
+        "target": [
+          -64,
+          18
+        ],
+        "elevation_m": 177.0967741935484,
+        "eye": [
+          1280,
+          820,
+          -230
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Base",
+      "target": [
+        116,
+        53
+      ],
+      "elevation_m": 146.77419354838713,
+      "eye": [
+        320,
+        196,
+        -40
+      ],
+      "width_m": 472,
+      "icon": "camera"
+    },
+    {
+      "name": "Summit",
+      "target": [
+        -62,
+        8
+      ],
+      "elevation_m": 177.0967741935484,
+      "eye": [
+        -800,
+        552,
+        135
+      ],
+      "width_m": 1227,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        -62,
+        8
+      ],
+      "elevation_m": 177.0967741935484,
+      "eye": [
+        0,
+        1080,
+        -1
+      ],
+      "width_m": 1350,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        41.059272,
+        -74.200824
+      ],
+      "elevation_m": 216
+    },
+    "base": {
+      "coordinates": [
+        41.060019,
+        -74.195815
+      ],
+      "elevation_m": 146
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/OKX/24,57/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KCDW/observations?limit=500",
+      "label": "NWS Upton and KCDW"
+    }
+  }
+}

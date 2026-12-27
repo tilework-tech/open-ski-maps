@@ -1,0 +1,18 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"1220632619","name":"Practice","difficulty":"novice","path":[[128,227],[126,238],[105,254],[65,265],[22,268]],"lit":false,"glade":false,"length_m":123,"drop_m":15,"maxSlope_deg":11},
+{"id":"1220632620","name":"Angel","difficulty":"advanced","path":[[-126,-150],[-137,-102],[-147,-51],[-149,-40],[-182,7],[-194,36],[-201,54],[-179,96],[-163,114],[-130,134],[-125,154],[-103,164],[-77,175],[-43,195],[2,207],[28,205],[30,203]],"lit":false,"glade":false,"length_m":531,"drop_m":94,"maxSlope_deg":26},
+{"id":"1220632621","name":"Devil","difficulty":"advanced","path":[[-194,36],[-159,67],[-138,97],[-130,134]],"lit":false,"glade":false,"length_m":128,"drop_m":36,"maxSlope_deg":32},
+{"id":"1220632622","name":"Girl's","difficulty":"advanced","path":[[-147,-51],[-125,-31],[-116,-1],[-103,39],[-93,76],[-82,124],[-103,164]],"lit":false,"glade":false,"length_m":247,"drop_m":67,"maxSlope_deg":27},
+{"id":"1220632623","name":"Millennium","difficulty":"expert","path":[[-116,-1],[-129,16],[-135,33],[-135,48],[-138,59],[-127,78],[-111,105],[-98,118],[-91,121],[-82,124],[-72,127],[-50,128],[-20,121]],"lit":false,"glade":false,"length_m":227,"drop_m":54,"maxSlope_deg":33},
+{"id":"1220632624","name":"Main","difficulty":"intermediate","path":[[-116,-146],[-102,-111],[-56,27],[-20,121],[-7,154],[21,191]],"lit":false,"glade":false,"length_m":379,"drop_m":92,"maxSlope_deg":26},
+{"id":"1220632625","name":"Pine","difficulty":"intermediate","path":[[-107,-165],[-88,-152],[-71,-135],[-31,-81],[-11,-21],[5,38],[23,62],[35,80],[62,104]],"lit":false,"glade":false,"length_m":338,"drop_m":86,"maxSlope_deg":22},
+{"id":"1220632626","name":"Glade","difficulty":"intermediate","path":[[-88,-152],[-27,-137],[29,-103],[69,-72],[86,-57],[116,-5]],"lit":false,"glade":false,"length_m":270,"drop_m":64,"maxSlope_deg":23},
+{"id":"1220632627","name":"614","difficulty":"easy","path":[[-107,-165],[-93,-178],[-78,-188],[-56,-203],[-28,-226],[25,-262],[90,-268],[130,-252],[141,-218],[134,-165],[125,-108]],"lit":false,"glade":false,"length_m":424,"drop_m":56,"maxSlope_deg":21},
+{"id":"1220632628","name":"Bunny","difficulty":"easy","path":[[125,-108],[122,-97],[128,-72],[124,-29],[116,-5],[106,25],[98,56],[77,85],[62,104],[52,144],[51,163],[45,186],[40,195]],"lit":false,"glade":false,"length_m":326,"drop_m":35,"maxSlope_deg":20},
+{"id":"1220632629","name":"Centennial Central Run","difficulty":"easy","path":[[-78,-188],[-34,-186],[-7,-184],[25,-172],[57,-150],[91,-120],[105,-109],[122,-97]],"lit":false,"glade":false,"length_m":235,"drop_m":54,"maxSlope_deg":23},
+{"id":"1220632630","name":"Centennial Side Run","difficulty":null,"path":[[-34,-186],[-16,-191],[25,-205],[44,-216],[57,-213],[69,-212],[91,-192],[93,-164],[105,-109]],"lit":false,"glade":false,"length_m":229,"drop_m":45,"maxSlope_deg":24}
+]
+}

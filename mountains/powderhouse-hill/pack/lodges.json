@@ -1,0 +1,14 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"lodges": [
+{"id":"lodge-way-1230188308","name":"Base Lodge","point":[-12,-96],"description":"Beside the lower end of the rope tow. The larger of two mapped buildings is the likely lodge. 4 Agamenticus Road, South Berwick, Maine","services":"Warm up by the wood stove or stop at the snack bar during ski sessions.","url":"https://www.sobocentral.org/powderhouse.html"}
+],
+"places": [
+{"id":"station-242225738","name":"Tow landing","kind":"station","point":[-82,107]}
+],
+"buildings": [
+{"name":"Base Lodge","path":[[-16,-101],[-6,-98],[-7,-91],[-18,-93],[-16,-101]]},
+{"path":[[-1,-104],[5,-103],[4,-99],[0,-99],[-2,-100],[-1,-102],[-1,-104]]}
+]
+}

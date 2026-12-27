@@ -1,0 +1,14 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"lodges": [
+{"id":"lodge-way-692971576","name":"Club Tobo Ski","point":[174,-8],"description":"At the foot of the double chair.","dining":"Check with the club for lessons and equipment rental.","services":"500, Petit Rang · Saint-Félicien","url":"https://www.toboski.ca/"}
+],
+"places": [
+{"id":"station-354933533","name":"Sommet","kind":"station","point":[-132,-25]}
+],
+"buildings": [
+{"name":"Club Tobo Ski","path":[[169,-34],[186,-33],[185,-2],[175,19],[160,9],[169,-7],[169,-34]]},
+{"path":[[226,-7],[220,11],[236,16],[242,-2],[226,-7]]}
+]
+}

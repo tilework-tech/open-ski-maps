@@ -1,0 +1,192 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "station-de-ski-du-mont-bellevue",
+  "name": "Station de ski du Mont-Bellevue",
+  "slug": "station-de-ski-du-mont-bellevue",
+  "region": "Ice Coast",
+  "state": "Québec",
+  "country": "CA",
+  "website": "https://www.parcmontbellevue.com/",
+  "center": [
+    45.38272,
+    -71.91147
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -71.91436,
+    45.37967,
+    -71.90863,
+    45.38542
+  ],
+  "elevation": {
+    "summit_m": 327,
+    "base_m": 246
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "lifts": {
+    "40875834": {
+      "name": "Tapis magique",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "40875838": {
+      "name": "Télésiège quadruple",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "lodges": {
+    "144821183": {
+      "name": "Chalet Antonio-Pinard",
+      "description": "At the Brébeuf entrance, east of the chairlift.",
+      "dining": "Guest services, rentals and snack bar.",
+      "services": "1440 rue Brébeuf · Sherbrooke",
+      "url": "https://www.parcmontbellevue.com/"
+    }
+  },
+  "places": {
+    "Sommet": {
+      "kind": "station",
+      "coordinates": [
+        45.380561,
+        -71.912428
+      ]
+    }
+  },
+  "roads": [
+    "Rue King Est",
+    "Rue King Ouest",
+    "Boulevard Bourque",
+    "Rue des Grandes-Fourches Sud",
+    "Rue Aberdeen",
+    "Rue Queen",
+    "Pont Montcalm",
+    "Rue des Grandes-Fourches Nord",
+    "Rue Jogues",
+    "Boulevard Queen-Victoria",
+    "Route 143",
+    "Route Louis-S.-Saint-Laurent",
+    "Rue Brébeuf",
+    "Rue Wellington Sud",
+    "Pont Aylmer",
+    "Pont des Grandes Fourches"
+  ],
+  "areas": [
+    {
+      "name": "Chalet",
+      "coordinates": [
+        45.384412,
+        -71.908367
+      ]
+    },
+    {
+      "name": "Summit",
+      "coordinates": [
+        45.380561,
+        -71.912428
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        0,
+        10
+      ],
+      "elevation_m": 265.48387096774195,
+      "eye": [
+        190,
+        565,
+        -980
+      ],
+      "icon": "peak",
+      "width_m": 1434,
+      "narrow": {
+        "target": [
+          -20,
+          10
+        ],
+        "elevation_m": 287.4193548387097,
+        "eye": [
+          200,
+          675,
+          -1180
+        ]
+      }
+    },
+    {
+      "name": "Chalet",
+      "target": [
+        240,
+        -180
+      ],
+      "elevation_m": 246.77419354838713,
+      "eye": [
+        65,
+        145,
+        -240
+      ],
+      "icon": "camera",
+      "width_m": 360
+    },
+    {
+      "name": "Pitch",
+      "target": [
+        0,
+        0
+      ],
+      "elevation_m": 287.4193548387097,
+      "eye": [
+        0,
+        1200,
+        520
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 1635
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        0,
+        0
+      ],
+      "elevation_m": 287.4193548387097,
+      "eye": [
+        0,
+        5600,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 7000
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        45.380561,
+        -71.912428
+      ],
+      "elevation_m": 326
+    },
+    "base": {
+      "coordinates": [
+        45.384412,
+        -71.908367
+      ],
+      "elevation_m": 252
+    },
+    "nws": null
+  }
+}

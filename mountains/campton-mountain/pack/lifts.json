@@ -1,0 +1,8 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"263993664","name":"Double Chair","path":[[16,-192],[2,-135],[-9,-90],[-22,-40],[-36,13],[-60,109],[-71,154],[-77,178],[-91,230]],"archetype":"double","seats":2,"detachable":false,"rise_m":93,"minutes":3.2,"estimated":true,"terminal":"plain"},
+{"id":"1362711735","name":"Rope Tow","path":[[57,-194],[102,-71]],"archetype":"surface","surface":"rope","seats":1,"detachable":false,"rise_m":21,"minutes":1,"estimated":true,"terminal":"plain"}
+]
+}

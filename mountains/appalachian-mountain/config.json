@@ -1,0 +1,231 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "appalachian-mountain",
+  "name": "Appalachian Ski Mountain",
+  "slug": "appalachian-mountain",
+  "region": "Ice Coast",
+  "state": "North Carolina",
+  "country": "US",
+  "website": "https://appskimtn.com/",
+  "center": [
+    36.17416,
+    -81.66264
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -81.66729,
+    36.17018,
+    -81.66101,
+    36.17497
+  ],
+  "elevation": {
+    "summit_m": 1194,
+    "base_m": 1112
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "lifts": {
+    "230043461": null,
+    "230043462": null,
+    "230043502": null,
+    "256762813": {
+      "name": "#1 Quad",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "256762814": {
+      "name": "#2 Double",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "256762815": {
+      "name": "#3 Quad",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "256762816": {
+      "name": "Conveyor 1",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "256762817": {
+      "name": "Conveyor 2",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "256762818": {
+      "name": "Handle Pull",
+      "archetype": "surface",
+      "surface": "rope",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "backcountry": {
+    "1240584212": {
+      "accessLabel": "Restricted · Forestry access"
+    }
+  },
+  "lodges": {
+    "317573283": {
+      "name": "The Lodge",
+      "description": "At the foot of the slopes in Blowing Rock, North Carolina. 940 Ski Mountain Road, Blowing Rock, NC",
+      "services": "The observation deck faces the hill. Look downstairs for Alpine Ski Shop.",
+      "url": "https://appskimtn.com/"
+    }
+  },
+  "places": {
+    "Double Chair unloading": {
+      "kind": "station",
+      "coordinates": [
+        36.171132,
+        -81.664685
+      ]
+    }
+  },
+  "roads": [
+    "Valley Boulevard",
+    "James E Holshouser Jr Highway",
+    "NC Highway 105 Extension",
+    "Yonahlossee Road",
+    "Briarcliff Road",
+    "East King Street",
+    "Flat Top Road",
+    "Lenoir Turnpike",
+    "Ski Acres Drive",
+    "NC Highway 105 Bypass",
+    "Ski Mountain Road",
+    "Hardin Street",
+    "Blowing Rock Road",
+    "Alpine Road",
+    "James E. Holshouser Jr. Highway",
+    "Main Street",
+    "NC Highway 105 South",
+    "West King Street"
+  ],
+  "areas": [
+    {
+      "name": "Lodge",
+      "coordinates": [
+        36.174548,
+        -81.662607
+      ]
+    },
+    {
+      "name": "Summit",
+      "coordinates": [
+        36.171132,
+        -81.664685
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Appalachian",
+      "target": [
+        -119,
+        144
+      ],
+      "elevation_m": 1151.2903225806451,
+      "eye": [
+        325,
+        590,
+        -840
+      ],
+      "width_m": 1346,
+      "narrow": {
+        "target": [
+          -136,
+          167
+        ],
+        "elevation_m": 1157.0967741935483,
+        "eye": [
+          470,
+          903,
+          -1390
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Base",
+      "target": [
+        0,
+        16
+      ],
+      "elevation_m": 1117.0967741935483,
+      "eye": [
+        124,
+        217,
+        -300
+      ],
+      "width_m": 488,
+      "icon": "camera"
+    },
+    {
+      "name": "Summit",
+      "target": [
+        -119,
+        144
+      ],
+      "elevation_m": 1151.2903225806451,
+      "eye": [
+        -325,
+        590,
+        840
+      ],
+      "width_m": 1346,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        -119,
+        144
+      ],
+      "elevation_m": 1151.2903225806451,
+      "eye": [
+        0,
+        1080,
+        -1
+      ],
+      "width_m": 1350,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        36.171132,
+        -81.664685
+      ],
+      "elevation_m": 1192
+    },
+    "base": {
+      "coordinates": [
+        36.174106,
+        -81.662985
+      ],
+      "elevation_m": 1114
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/RNK/18,14/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KGEV/observations?limit=500",
+      "label": "NWS Blacksburg and KGEV"
+    }
+  }
+}

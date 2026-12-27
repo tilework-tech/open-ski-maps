@@ -1,0 +1,32 @@
+[
+  {
+    "id": "dry-hill-1",
+    "targetType": "lodge",
+    "targetId": "809297146",
+    "title": "Three ski lifts",
+    "body": "The double chair climbs to the top of the hill. The T-bar serves the western slopes. The beginner carpet sits east of the chair. The separate tubing tow serves tubers only.",
+    "category": "tip",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T15:50:34Z"
+  },
+  {
+    "id": "dry-hill-2",
+    "targetType": "lodge",
+    "targetId": "809297146",
+    "title": "Meet at the lodge",
+    "body": "Look between the chair and T-bar for the base lodge and Dry Hill Lounge. The smaller building beside the chair is ski patrol.",
+    "category": "tip",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T15:50:34Z"
+  },
+  {
+    "id": "dry-hill-3",
+    "targetType": "lodge",
+    "targetId": "809297146",
+    "title": "Before you drive",
+    "body": "Check Dry Hill’s conditions page for openings and evening hours. The map shows example operations. Individual runs lack lighting tags, so they stay moonlit here.",
+    "category": "access",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T15:50:34Z"
+  }
+]

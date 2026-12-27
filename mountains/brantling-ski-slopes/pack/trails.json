@@ -1,0 +1,15 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"910275232","name":"Highline","difficulty":"novice","path":[[-86,15],[-78,39],[-67,74],[-30,171],[-21,194],[6,253],[17,276],[20,278],[24,277],[27,273],[29,269],[31,260],[39,197],[65,105]],"lit":false,"glade":false,"length_m":469,"drop_m":41,"maxSlope_deg":20},
+{"id":"910275233","name":"Edelweiss","difficulty":"intermediate","path":[[-71,-19],[100,-41]],"lit":false,"glade":false,"length_m":178,"drop_m":45,"maxSlope_deg":22},
+{"id":"910275234","name":"Olympic Way","difficulty":"easy","path":[[-4,-189],[51,-197]],"lit":false,"glade":false,"length_m":56,"drop_m":7,"maxSlope_deg":13},
+{"id":"910275235","name":"Franz's Run","difficulty":"intermediate","path":[[-145,-136],[55,-146]],"lit":false,"glade":false,"length_m":207,"drop_m":54,"maxSlope_deg":21},
+{"id":"910275236","name":"Diann's Run","difficulty":"intermediate","path":[[-115,-95],[63,-98]],"lit":false,"glade":false,"length_m":184,"drop_m":46,"maxSlope_deg":18},
+{"id":"910275237","name":"Beginners Ball","difficulty":"easy","path":[[-7,-51],[90,-62]],"lit":false,"glade":false,"length_m":100,"drop_m":22,"maxSlope_deg":17},
+{"id":"910275238","name":"Twister","difficulty":"intermediate","path":[[-78,39],[-60,47],[-53,51],[-12,53],[94,40]],"lit":false,"glade":false,"length_m":183,"drop_m":51,"maxSlope_deg":22},
+{"id":"1358231779","name":"Bavarian Bash","difficulty":"easy","path":[[-60,47],[-6,139],[-3,142],[-1,145],[2,147],[5,148],[10,149],[16,149],[21,148],[28,146],[33,142],[41,133],[51,119],[56,109],[58,104]],"lit":true,"glade":false,"length_m":203,"drop_m":35,"maxSlope_deg":21},
+{"id":"1358231780","name":"Zig Zag","difficulty":"easy","path":[[-30,171],[-23,179],[-19,180],[-16,179],[-13,174],[-7,155],[-3,142],[5,129],[6,122],[14,91]],"lit":true,"glade":false,"length_m":114,"drop_m":17,"maxSlope_deg":20}
+]
+}

@@ -1,0 +1,8 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"1220415767","name":"Bunny Hill Carpet","path":[[54,-86],[1,-42]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":6,"minutes":1.6,"estimated":true,"terminal":"plain"},
+{"id":"1220415772","name":"Main Line Double","path":[[52,-72],[25,-35],[-9,11],[-42,55],[-77,101],[-91,120]],"archetype":"double","seats":2,"detachable":false,"rise_m":39,"minutes":1.8,"estimated":true,"terminal":"plain"}
+]
+}

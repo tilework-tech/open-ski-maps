@@ -1,0 +1,199 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "petit-chamonix",
+  "name": "Petit Chamonix",
+  "slug": "petit-chamonix",
+  "region": "Ice Coast",
+  "state": "Québec",
+  "country": "CA",
+  "website": "https://petitchamonix.com/2026/montagne/",
+  "center": [
+    47.97487,
+    -66.95601
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -66.96349,
+    47.96951,
+    -66.95517,
+    47.97546
+  ],
+  "elevation": {
+    "summit_m": 153,
+    "base_m": 48
+  },
+  "lifts": {
+    "517076990": {
+      "name": "T-bar · South",
+      "archetype": "surface",
+      "surface": "t-bar",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "517083465": {
+      "name": "T-bar · North",
+      "archetype": "surface",
+      "surface": "t-bar",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "trails": {
+    "517076980": {
+      "glade": true
+    }
+  },
+  "routes": {
+    "1311920016": {
+      "name": "Uphill · Petit Chamonix",
+      "kind": "tour"
+    }
+  },
+  "backcountry": {
+    "1311920016": {
+      "accessLabel": "Uphill only · Check in at the chalet for access"
+    }
+  },
+  "lodges": {
+    "1021544328": {
+      "name": "Chalet d’accueil",
+      "description": "Beside the T-bars at the end of rue de Chamonix. Approximate chalet location.",
+      "dining": "Snack bar, fireplace and rentals.",
+      "services": "Matapédia · Vallée de la Matapédia",
+      "url": "https://petitchamonix.com/2026/montagne/"
+    }
+  },
+  "places": {
+    "T-bar · Summit": {
+      "kind": "station",
+      "coordinates": [
+        47.972397,
+        -66.962158
+      ]
+    }
+  },
+  "roads": [
+    "Boulevard Perron Est",
+    "Côte Saint-Léonard",
+    "Rue de l'Église",
+    "Boulevard Perron Ouest",
+    "Rue de Chamonix",
+    "Boulevard Perron",
+    "Pont Matapédia",
+    "Route 11",
+    "Route 132 Ouest"
+  ],
+  "areas": [
+    {
+      "name": "Chalet",
+      "coordinates": [
+        47.972406,
+        -66.955782
+      ]
+    },
+    {
+      "name": "Summit",
+      "coordinates": [
+        47.972397,
+        -66.962158
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        -216,
+        245
+      ],
+      "elevation_m": 79.0322580645161,
+      "eye": [
+        945,
+        612,
+        -234
+      ],
+      "icon": "peak",
+      "width_m": 1437,
+      "narrow": {
+        "target": [
+          -216,
+          245
+        ],
+        "elevation_m": 88.70967741935488,
+        "eye": [
+          1191,
+          819,
+          -295
+        ]
+      }
+    },
+    {
+      "name": "Chalet",
+      "target": [
+        14,
+        272
+      ],
+      "elevation_m": 41.61290322580646,
+      "eye": [
+        225,
+        172,
+        130
+      ],
+      "icon": "camera",
+      "width_m": 390
+    },
+    {
+      "name": "Pitch",
+      "target": [
+        -216,
+        245
+      ],
+      "elevation_m": 111.29032258064512,
+      "eye": [
+        0,
+        1660,
+        540
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2182
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        -216,
+        245
+      ],
+      "elevation_m": 111.29032258064512,
+      "eye": [
+        0,
+        5600,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 7000
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        47.972397,
+        -66.962158
+      ],
+      "elevation_m": 152
+    },
+    "base": {
+      "coordinates": [
+        47.972406,
+        -66.955782
+      ],
+      "elevation_m": 49
+    },
+    "nws": null
+  }
+}

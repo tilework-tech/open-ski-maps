@@ -1,0 +1,25 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"120771562","name":"Lower Cloud Nine","difficulty":"easy","path":[[39,31],[213,-64]],"lit":false,"glade":false,"length_m":200,"drop_m":24,"maxSlope_deg":13},
+{"id":"120771563","name":"Coreshot","difficulty":"advanced","path":[[-173,-46],[-128,-72],[-93,-101],[-56,-117]],"lit":false,"glade":false,"length_m":142,"drop_m":34,"maxSlope_deg":24},
+{"id":"120771564","name":"Snake","difficulty":"expert","path":[[-166,209],[-160,214],[-144,227],[-124,228],[-81,210],[-3,188],[28,189],[75,168],[77,151]],"lit":false,"glade":false,"length_m":282,"drop_m":57,"maxSlope_deg":21},
+{"id":"120771565","name":"Upper Cloud Nine","difficulty":"advanced","path":[[-146,136],[39,31]],"lit":false,"glade":false,"length_m":219,"drop_m":51,"maxSlope_deg":21},
+{"id":"120771566","name":"Scenic","difficulty":"intermediate","path":[[-157,68],[-41,10],[46,-30],[164,-83]],"lit":false,"glade":false,"length_m":361,"drop_m":65,"maxSlope_deg":23},
+{"id":"120771567","name":"","difficulty":null,"path":[[-199,194],[-191,208],[-166,209]],"lit":false,"glade":false,"length_m":41,"drop_m":4,"maxSlope_deg":10},
+{"id":"120771568","name":"Longview","difficulty":"intermediate","path":[[-202,-58],[-199,-100],[-178,-128],[-141,-139],[-99,-136]],"lit":false,"glade":false,"length_m":160,"drop_m":29,"maxSlope_deg":16},
+{"id":"120771569","name":"","difficulty":null,"path":[[-217,-130],[-182,-142],[-138,-158],[-96,-159],[-53,-147],[-32,-132]],"lit":false,"glade":false,"length_m":198,"drop_m":24,"maxSlope_deg":12},
+{"id":"120771570","name":"Slowpoke","difficulty":"easy","path":[[-216,158],[-231,127],[-241,74],[-261,-1],[-272,-43],[-269,-82],[-256,-111],[-238,-122]],"lit":false,"glade":false,"length_m":304,"drop_m":36,"maxSlope_deg":14},
+{"id":"120771571","name":"Turkey Path","difficulty":"easy","path":[[11,-130],[60,-126],[141,-116],[212,-74]],"lit":false,"glade":false,"length_m":214,"drop_m":13,"maxSlope_deg":14},
+{"id":"120771572","name":"Jammer","difficulty":"advanced","path":[[-166,209],[-107,177],[-66,168],[-20,142],[3,138],[77,151]],"lit":false,"glade":false,"length_m":267,"drop_m":57,"maxSlope_deg":21},
+{"id":"120771573","name":"Lazy Lane","difficulty":"easy","path":[[-190,145],[-180,99],[-202,42],[-228,4],[-237,-53],[-232,-115]],"lit":false,"glade":false,"length_m":277,"drop_m":37,"maxSlope_deg":13},
+{"id":"120771574","name":"Cyclone","difficulty":"expert","path":[[-154,-3],[-95,-36],[10,-109],[29,-119]],"lit":false,"glade":false,"length_m":222,"drop_m":49,"maxSlope_deg":24},
+{"id":"120771575","name":"Deer Run","difficulty":"easy","path":[[77,151],[109,120],[154,95],[200,56],[242,9],[254,-29],[251,-57]],"lit":false,"glade":false,"length_m":289,"drop_m":24,"maxSlope_deg":9},
+{"id":"120771576","name":"","difficulty":null,"path":[[-183,-50],[-180,-87],[-160,-111],[-115,-121],[-74,-128],[-40,-125]],"lit":false,"glade":false,"length_m":194,"drop_m":38,"maxSlope_deg":21},
+{"id":"120771577","name":"Mini Heat","difficulty":"expert","path":[[-167,-26],[-126,-51],[-65,-99],[-7,-128]],"lit":false,"glade":false,"length_m":196,"drop_m":44,"maxSlope_deg":21},
+{"id":"120771578","name":"Lakeview","difficulty":"intermediate","path":[[-152,12],[-125,9],[-88,-1],[-28,-39],[74,-89],[101,-102]],"lit":false,"glade":false,"length_m":286,"drop_m":54,"maxSlope_deg":17},
+{"id":"582007810","name":"Boardwalk","difficulty":"intermediate","path":[[-180,99],[-161,2]],"lit":false,"glade":false,"length_m":99,"drop_m":9,"maxSlope_deg":11},
+{"id":"582007811","name":"Turtle Run","difficulty":"easy","path":[[-211,23],[-205,-42]],"lit":false,"glade":false,"length_m":66,"drop_m":8,"maxSlope_deg":11}
+]
+}
