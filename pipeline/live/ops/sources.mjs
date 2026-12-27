@@ -491,6 +491,13 @@ export const sources = [
   },
   // New York
   {
+    slug: "mount-peter",
+    name: "Mount Peter",
+    url: "https://mtpeter.com/snow-report",
+    updated: /Report for: (\w+ \d+, 20\d\d)/,
+    groups: [table("tr", "any", 1, 2)],
+  },
+  {
     slug: "bristol-mountain",
     name: "Bristol Mountain",
     url: "https://www.bristolmountain.com/conditions/",
@@ -589,6 +596,16 @@ export const sources = [
     ],
   },
   {
+    slug: "spring-mountain",
+    name: "Spring Mountain Adventures",
+    url: "https://springmountainadventures.com/conditions/",
+    // Such as "B. Fawn - Closed" and "3. Boulder - triple chairlift - Closed".
+    read: lines(
+      "td p",
+      /^(?:\w{1,2}(?:\.|\s-)\s+)?(\S.*?)(?:\s+-\s+\w+ chairlift)?\s+-\s+(open|closed)$/i,
+    ),
+  },
+  {
     slug: "tussey-mountain",
     name: "Tussey Mountain",
     url: "https://tusseymountain.com/mountain-stats",
@@ -627,6 +644,26 @@ export const sources = [
     url: "https://www.wintergreenresort.com/mountain-report-cams/",
     updated: /Updated (\w+ \d+, 20\d\d)/,
     ...pgri,
+  },
+  {
+    slug: "appalachian-mountain",
+    name: "Appalachian Ski Mountain",
+    url: "https://appskimtn.com/slope-report",
+    updated: /Last Updated:?\s*(.{0,60})/i,
+    groups: [
+      {
+        kind: "trail",
+        rows: "li:has(.slope-report__status-icon)",
+        name: ".slope-report__status-title",
+        status: ".slope-report__status-status",
+      },
+      {
+        kind: "lift",
+        rows: "li:not(:has(.slope-report__status-icon))",
+        name: ".slope-report__status-title",
+        status: ".slope-report__status-status",
+      },
+    ],
   },
   {
     slug: "beech",
@@ -728,6 +765,21 @@ export const sources = [
       status: ".status",
       clean: /\s*\(sous-bois\)$/i,
     })),
+  },
+  {
+    slug: "petit-chamonix",
+    name: "Petit Chamonix",
+    url: "https://petitchamonix.com/2026/conditions-des-pentes/",
+    updated: /MISE À JOUR LE : (\S+)/,
+    groups: [
+      {
+        kind: "trail",
+        rows: "tr",
+        name: ".nom",
+        open: ".jour.ok",
+        closed: ".jour.not-ok",
+      },
+    ],
   },
   {
     slug: "mont-adstock",
@@ -975,6 +1027,57 @@ export const sources = [
       ".e-fas-check-circle",
       ".e-fas-window-close",
     ),
+  },
+  {
+    slug: "glen-eden",
+    name: "Glen Eden",
+    url: "https://gleneden.on.ca/at-glen-eden/slope-conditions/",
+    groups: [
+      {
+        kind: "any",
+        rows: ".lift-run",
+        name: ".title",
+        status: ".lift-run__meta-status",
+      },
+    ],
+  },
+  {
+    slug: "loch-lomond",
+    name: "Loch Lomond",
+    url: "https://www.lochlomond.ca/conditions/",
+    groups: [table("tr", "trail", 1, 2, { clean: /^\P{L}+/u })],
+  },
+  {
+    slug: "mount-dufour",
+    name: "Mount Dufour",
+    url: "https://www.mountdufour.com/index.php/the-mountain/ski-conditions",
+    groups: [table("tr", "any", 1, 2)],
+    aliases: {
+      "Quad Lift": "Quad Chair",
+      "Beginner's Trail": "Beginner Trail",
+    },
+  },
+  {
+    slug: "mount-evergreen",
+    name: "Mount Evergreen",
+    url: "https://www.skikenora.ca/downhill/",
+    updated: /Updated: (\w+, \w+ \d+)/,
+    groups: [
+      // The table of runs has a column for the color, and that of lifts has not.
+      {
+        kind: "lift",
+        rows: "tr:not(:has(td:nth-child(3)))",
+        name: cell(1),
+        status: cell(2),
+      },
+      table("tr", "trail", 1, 3),
+    ],
+  },
+  {
+    slug: "ski-lakeridge",
+    name: "Ski Lakeridge",
+    url: "https://ski-lakeridge.com/skiing-snowboarding/trail-status/",
+    groups: [table("tr", "trail", 2, 3)],
   },
   {
     slug: "mansfield-ski-club",

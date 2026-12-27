@@ -1,4 +1,5 @@
 import { Window } from "happy-dom";
+import { CALENDAR } from "./dates.mjs";
 
 const word = (words) =>
   new RegExp(`(?<![\\p{L}])(?:${words})(?![\\p{L}])`, "iu");
@@ -7,8 +8,7 @@ const OPEN = word("open|opened|ouverte?s?|✅|✔️?");
 const HEDGED = word(
   "not|never|no|non|pas|yet|encore|soon|bient[ôo]t|will|plan\\p{L}*|until|" +
     "jusqu\\p{L}*|reopen\\p{L}*|opening|hold|pending|partial\\p{L}*|expected|" +
-    "(?:mon|tues|wednes|thurs|fri|satur|sun)day|" +
-    "lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche",
+    CALENDAR,
 );
 const CLOSED = word("closed?|ferm[ée]e?s?|❌");
 

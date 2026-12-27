@@ -191,6 +191,7 @@ test("a plan or a denial is not a status", () => {
     "Not yet open",
     "Open soon",
     "Open Friday",
+    "Open: December 30th",
     "Will be open Dec 30",
     "Reopening, closed today",
     "Pas ouverte",
@@ -589,6 +590,7 @@ test("report dates are understood in English and French", async () => {
     "26 décembre 2026",
     "12/26/2026",
     "2026-12-26",
+    "26-12-2026",
   ]) {
     serve({ "/report": report(rows, date) });
     const { results } = await run([source({ updated: /Updated (.{0,50})/ })]);

@@ -24,7 +24,7 @@ export function coverage({ checked, providers }) {
     const count = list.reduce((sum, p) => sum + p.mountains.length, 0);
     const rows = list.map(
       ({ name, mountains, basis, terms, contact }) =>
-        `| ${name} | ${mountains.join(", ") || "–"} | ${basis} | ${terms ? `[Terms](${terms})` : "None found"} | [Contact](${contact}) |`,
+        `| ${name} | ${mountains.join(", ") || "–"} | ${basis} | ${terms ? `[Terms](${terms})` : "None found"} | ${contact ? `[Contact](${contact})` : "–"} |`,
     );
     return [
       `### ${title}`,

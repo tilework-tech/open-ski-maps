@@ -29,14 +29,17 @@ const any = (names) =>
     .split("|")
     .sort((a, b) => b.length - a.length)
     .join("|");
+/** Every month and weekday name, as part of a pattern. */
+export const CALENDAR = any([...MONTHS, ...WEEKDAYS]);
 const among = (names, word) =>
   names.findIndex((name) => new RegExp(`^(?:${name})$`, "iu").test(word));
 const month = `(?<!\\p{L})(${any(MONTHS)})(?!\\p{L})\\.?`,
   year = "(?:,?\\s+(20\\d\\d))?";
 const patterns = [
   [/\b(20\d\d)-(\d\d)-(\d\d)/, ([, y, m, d]) => [y, m, d]],
+  [/\b(\d{1,2})-(\d{1,2})-(20\d\d)(?!\d)/, ([, d, m, y]) => [y, m, d]],
   [
-    /\b(\d{1,2})\/(\d{1,2})(?:\/(20\d\d|\d\d))?\b/,
+    /\b(\d{1,2})\/(\d{1,2})(?:\/(20\d\d|\d\d))?(?!\d)/,
     ([, m, d, y], dayFirst) => (dayFirst ? [y, d, m] : [y, m, d]),
   ],
   [
