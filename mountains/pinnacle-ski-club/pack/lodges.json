@@ -1,0 +1,16 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"lodges": [
+{"id":"lodge-way-881437794","name":"Clubhouse","point":[76,-1],"description":"Beside the lower end of the main tow in Pittsfield. 271 Waverly Street, Pittsfield, ME","services":"Check with the volunteer club for operating hours and snow conditions.","url":"https://www.pinnacleskiclub.com/"}
+],
+"places": [
+{"id":"station-1362605330","name":"Main Rope Tow top","kind":"station","point":[-85,-28]}
+],
+"buildings": [
+{"name":"Clubhouse","path":[[82,-4],[76,-4],[76,-10],[69,-10],[69,10],[82,10],[82,-4]]},
+{"path":[[57,126],[62,121],[55,115],[50,120],[57,126]]},
+{"path":[[53,130],[54,136],[60,135],[59,130],[53,130]]},
+{"path":[[111,94],[103,74],[79,83],[87,104],[111,94]]}
+]
+}

@@ -1,0 +1,13 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"lodges": [
+{"id":"lodge-way-936870668","name":"Chalet du Club ski Beauce","point":[162,-188],"description":"At the Poma base beside the ticket office.","dining":"Cafeteria, upstairs bar and basement shop.","services":"536, chemin de l’Écore Sud · Vallée-Jonction","url":"https://www.clubskibeauce.com/"}
+],
+"places": [
+{"id":"station-398076706","name":"Sommet","kind":"station","point":[-63,110]}
+],
+"buildings": [
+{"name":"Chalet du Club ski Beauce","path":[[161,-176],[174,-191],[162,-201],[149,-186],[161,-176]]}
+]
+}

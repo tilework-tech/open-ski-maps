@@ -1,0 +1,177 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "victor-constant",
+  "name": "Victor Constant Ski Area",
+  "slug": "victor-constant",
+  "region": "Ice Coast",
+  "state": "New York",
+  "country": "US",
+  "website": "https://westpoint.armymwr.com/programs/victor-constant-ski-area",
+  "center": [
+    41.39288,
+    -73.98207
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -73.98467,
+    41.38944,
+    -73.97922,
+    41.39646
+  ],
+  "elevation": {
+    "summit_m": 297,
+    "base_m": 142
+  },
+  "lifts": {
+    "201140679": {
+      "name": "Triple Chair",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "510323599": {
+      "name": "Cable Tow",
+      "archetype": "surface",
+      "surface": "rope",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "lodges": {
+    "1214590700": {
+      "name": "Base Lodge",
+      "description": "Class of ’48 Ski Lodge, at the foot of the triple chair. Victor Constant Road, West Point, NY",
+      "services": "Confirm ticket eligibility with West Point MWR before visiting.",
+      "url": "https://westpoint.armymwr.com/programs/victor-constant-ski-area"
+    }
+  },
+  "places": {
+    "Triple Chair top": {
+      "kind": "station",
+      "coordinates": [
+        41.390144,
+        -73.980453
+      ]
+    }
+  },
+  "roads": [
+    "Victor Constant Road",
+    "Storm King Highway",
+    "Albany Post Road",
+    "United States Route 9W"
+  ],
+  "areas": [
+    {
+      "name": "Lodge",
+      "coordinates": [
+        41.395922,
+        -73.983327
+      ]
+    },
+    {
+      "name": "Summit",
+      "coordinates": [
+        41.390144,
+        -73.980453
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Overview",
+      "target": [
+        3,
+        -56
+      ],
+      "elevation_m": 205.48387096774195,
+      "eye": [
+        -850,
+        494,
+        -100
+      ],
+      "width_m": 1235,
+      "narrow": {
+        "target": [
+          -26,
+          -2
+        ],
+        "elevation_m": 197.0967741935484,
+        "eye": [
+          -739,
+          647,
+          -842
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Base",
+      "target": [
+        -104,
+        -340
+      ],
+      "elevation_m": 154.5161290322581,
+      "eye": [
+        -249,
+        145,
+        -29
+      ],
+      "width_m": 362,
+      "icon": "camera"
+    },
+    {
+      "name": "Summit",
+      "target": [
+        135,
+        304
+      ],
+      "elevation_m": 295.80645161290323,
+      "eye": [
+        -249,
+        145,
+        -29
+      ],
+      "width_m": 362,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        6,
+        -5
+      ],
+      "elevation_m": 205.48387096774195,
+      "eye": [
+        0,
+        1773,
+        1
+      ],
+      "width_m": 2216,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        41.390144,
+        -73.980453
+      ],
+      "elevation_m": 296
+    },
+    "base": {
+      "coordinates": [
+        41.395787,
+        -73.983687
+      ],
+      "elevation_m": 143
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/OKX/29,73/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KSWF/observations?limit=500",
+      "label": "NWS Upton and KSWF"
+    }
+  }
+}

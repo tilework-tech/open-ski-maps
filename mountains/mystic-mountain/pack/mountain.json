@@ -1,0 +1,241 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "mystic-mountain",
+  "slug": "mystic-mountain",
+  "name": "Mystic Mountain Ski Area",
+  "region": "Ice Coast",
+  "state": "Pennsylvania",
+  "country": "US",
+  "website": "https://www.nemacolin.com/hours-of-operation/",
+  "center": [
+    39.81421,
+    -79.54905
+  ],
+  "bounds": [
+    -79.61912299270072,
+    39.760171037908336,
+    -79.47897700729926,
+    39.86824896209167
+  ],
+  "timezone": "America/New_York",
+  "projection": {
+    "origin": [
+      39.81421,
+      -79.54905
+    ],
+    "metersPerDegree": [
+      111031,
+      85625
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 618,
+    "base_m": 527
+  },
+  "stats": {
+    "lifts": 1,
+    "trails": 5,
+    "vertical_m": 91,
+    "trailLength_km": 2.2,
+    "easy": 1,
+    "intermediate": 2,
+    "advanced": 2,
+    "expert": 0,
+    "glades": 0,
+    "areas": 0,
+    "lit": 0,
+    "longestRun_m": 782
+  },
+  "nightSkiing": {
+    "available": null,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "The Peak",
+      "point": [
+        287,
+        126
+      ]
+    },
+    {
+      "name": "Summit",
+      "point": [
+        251,
+        36
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Overview",
+      "target": [
+        36,
+        -42
+      ],
+      "elevation_m": 564.8387096774194,
+      "eye": [
+        -559,
+        491,
+        444
+      ],
+      "width_m": 1083,
+      "narrow": {
+        "target": [
+          -30,
+          -61
+        ],
+        "elevation_m": 565.483870967742,
+        "eye": [
+          -757,
+          313,
+          -513
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Base",
+      "target": [
+        -311,
+        -188
+      ],
+      "elevation_m": 526.7741935483871,
+      "eye": [
+        -219,
+        193,
+        174
+      ],
+      "width_m": 425,
+      "icon": "camera"
+    },
+    {
+      "name": "Summit",
+      "target": [
+        251,
+        36
+      ],
+      "elevation_m": 617.741935483871,
+      "eye": [
+        -219,
+        193,
+        174
+      ],
+      "width_m": 425,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        -12,
+        -78
+      ],
+      "elevation_m": 575.1612903225806,
+      "eye": [
+        0,
+        1350,
+        1
+      ],
+      "width_m": 1688,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        39.813886,
+        -79.546119
+      ],
+      "elevation_m": 618
+    },
+    "base": {
+      "coordinates": [
+        39.815903,
+        -79.552682
+      ],
+      "elevation_m": 527
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/PBZ/96,40/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/K2G4/observations?limit=500",
+      "label": "NWS Pittsburgh and K2G4"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo · NWS Pittsburgh and K2G4",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T16:31:56.570Z",
+    "by": "convert/convert.mjs",
+    "osm": "2026-12-27T16:25:21Z",
+    "elevation": [
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/PA_WesternPA_2019_D20/TIFF/USGS_1M_17_x61y441_PA_WesternPA_2019_D20.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/PA_WesternPA_2019_D20/TIFF/USGS_1M_17_x61y442_PA_WesternPA_2019_D20.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/PA_WesternPA_2019_D20/TIFF/USGS_1M_17_x62y441_PA_WesternPA_2019_D20.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/PA_WesternPA_2019_D20/TIFF/USGS_1M_17_x62y442_PA_WesternPA_2019_D20.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/PA_WesternPA_2019_D20/TIFF/USGS_1M_17_x63y441_PA_WesternPA_2019_D20.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/PA_WesternPA_2019_D20/TIFF/USGS_1M_17_x63y442_PA_WesternPA_2019_D20.tif"
+    ],
+    "warnings": [
+      "Operations and waits are illustrative. Check posted access and closures. Terrain alerts lack field verification."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

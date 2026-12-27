@@ -1,0 +1,16 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"lodges": [
+{"id":"lodge-way-1064586344","name":"Base Lodge","point":[28,1],"description":"Club lodge beside the beginner tows. 2995 State Route 174, Marietta, NY","services":"Day passes available. Bring your own equipment.","url":"https://www.skiskan.com/membership"}
+],
+"places": [
+{"id":"station-1334566943","name":"T-Bar top","kind":"station","point":[-517,176]}
+],
+"buildings": [
+{"path":[[-50,-52],[-48,-52],[-45,-53],[-44,-49],[-49,-48],[-50,-52]]},
+{"path":[[-9,-19],[-9,-18],[-14,-26],[-12,-27],[-14,-30],[-13,-30],[-18,-39],[-11,-43],[-5,-32],[-4,-33],[-3,-32],[-2,-33],[2,-26],[3,-27],[5,-24],[-7,-17],[-9,-19]]},
+{"name":"Base Lodge","path":[[20,4],[26,-7],[35,-2],[29,9],[20,4]]},
+{"path":[[-508,179],[-519,182],[-520,175],[-509,173],[-508,179]]}
+]
+}

@@ -1,0 +1,244 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "mount-dufour",
+  "slug": "mount-dufour",
+  "name": "Mount Dufour",
+  "region": "Ice Coast",
+  "state": "Ontario",
+  "country": "CA",
+  "website": "https://www.mountdufour.com",
+  "center": [
+    46.38747,
+    -82.63489
+  ],
+  "bounds": [
+    -82.71289229872774,
+    46.333493215415054,
+    -82.55688770127226,
+    46.44144678458495
+  ],
+  "timezone": "America/Toronto",
+  "projection": {
+    "origin": [
+      46.38747,
+      -82.63489
+    ],
+    "metersPerDegree": [
+      111158.9,
+      76920.81
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 417,
+    "base_m": 316
+  },
+  "stats": {
+    "lifts": 2,
+    "trails": 7,
+    "vertical_m": 101,
+    "trailLength_km": 2.4,
+    "easy": 3,
+    "intermediate": 1,
+    "advanced": 3,
+    "expert": 0,
+    "glades": 0,
+    "lit": 0,
+    "longestRun_m": 618
+  },
+  "nightSkiing": {
+    "available": null,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Chalet",
+      "point": [
+        10,
+        243
+      ]
+    },
+    {
+      "name": "Summit",
+      "point": [
+        -28,
+        -155
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        18,
+        45
+      ],
+      "elevation_m": 366.77419354838713,
+      "eye": [
+        -275,
+        595,
+        1000
+      ],
+      "icon": "peak",
+      "width_m": 1495,
+      "narrow": {
+        "target": [
+          41,
+          45
+        ],
+        "elevation_m": 366.77419354838713,
+        "eye": [
+          -400,
+          870,
+          1460
+        ]
+      }
+    },
+    {
+      "name": "Chalet",
+      "target": [
+        20,
+        245
+      ],
+      "elevation_m": 319.03225806451616,
+      "eye": [
+        -44,
+        175,
+        160
+      ],
+      "icon": "camera",
+      "width_m": 301
+    },
+    {
+      "name": "Pitch",
+      "target": [
+        18,
+        45
+      ],
+      "elevation_m": 366.77419354838713,
+      "eye": [
+        0,
+        1360,
+        410
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 1776
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        18,
+        45
+      ],
+      "elevation_m": 366.77419354838713,
+      "eye": [
+        0,
+        5600,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 7000
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        46.388864,
+        -82.635254
+      ],
+      "elevation_m": 417
+    },
+    "base": {
+      "coordinates": [
+        46.385527,
+        -82.63411
+      ],
+      "elevation_m": 316
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Forest gaps filled from ESA WorldCover 2021 v200",
+      "url": "https://esa-worldcover.org/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Lidar from NRCan HRDEM. Contains information licensed under the Open Government Licence – Canada",
+      "url": "https://open.canada.ca/data/dataset/957782bf-847c-4644-a757-e383c0057995",
+      "license": "OGL-Canada-2.0"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS",
+      "url": "https://registry.opendata.aws/terrain-tiles/"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T16:58:43.867Z",
+    "by": "Wave 88 · convert/export.mjs",
+    "osm": "2026-12-27T16:48:51Z",
+    "elevation": [
+      "https://canelevation-dem.s3.ca-central-1.amazonaws.com/hrdem-lidar/ON-ON_Sault_Ste_Marie_UTM17_2023-1m-dtm.tif",
+      "https://canelevation-dem.s3.ca-central-1.amazonaws.com/hrdem-lidar/ON-SPL_ON_Blind_River_UTM17_2022-1m-dtm.tif",
+      "https://canelevation-dem.s3.ca-central-1.amazonaws.com/hrdem-lidar/ON-SPL_ON_Espanola_UTM17_2021-1m-dtm.tif"
+    ],
+    "warnings": [
+      "Operations and waits are illustrative. Stream coverage may be incomplete. Check local closures and access."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

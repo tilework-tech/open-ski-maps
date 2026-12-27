@@ -1,0 +1,12 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"582019959","name":"Piste 5","difficulty":"intermediate","path":[[116,-83],[124,-35],[95,-6],[72,26],[36,104],[24,117]],"lit":false,"glade":false,"length_m":237,"drop_m":39,"maxSlope_deg":26},
+{"id":"582019962","name":"Piste 6","difficulty":"advanced","path":[[143,7],[92,55],[57,92],[33,122]],"lit":false,"glade":false,"length_m":163,"drop_m":29,"maxSlope_deg":25},
+{"id":"582019965","name":"Piste 1","difficulty":"easy","path":[[93,-102],[43,-95],[4,-98],[-11,-102],[-47,-106],[-67,-100],[-81,-85],[-91,-65],[-87,-39],[-70,4],[-54,31],[-26,78],[-16,90]],"lit":false,"glade":false,"length_m":383,"drop_m":44,"maxSlope_deg":22},
+{"id":"582019966","name":"Piste 2","difficulty":"easy","path":[[22,-95],[-24,-72],[-37,-61],[-42,-46],[-41,-19],[-29,33],[-6,82]],"lit":false,"glade":false,"length_m":221,"drop_m":31,"maxSlope_deg":28},
+{"id":"582019968","name":"Piste 3","difficulty":"intermediate","path":[[92,-93],[40,-74],[26,-62],[11,-30],[0,3],[-3,46],[-1,75]],"lit":false,"glade":false,"length_m":221,"drop_m":42,"maxSlope_deg":30},
+{"id":"582019969","name":"Piste 4","difficulty":"intermediate","path":[[98,-92],[61,-44],[24,28],[8,75]],"lit":false,"glade":false,"length_m":196,"drop_m":42,"maxSlope_deg":19}
+]
+}

@@ -1,0 +1,12 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"257946978","name":"Clare's","path":[[-212,163],[-198,159],[-119,135]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":9,"minutes":2.3,"estimated":true,"terminal":"plain"},
+{"id":"257946979","name":"West Chair","path":[[-309,27],[-272,-4],[-211,-52],[-180,-77],[-146,-104],[-106,-136]],"archetype":"quad","seats":4,"detachable":false,"rise_m":51,"minutes":1.9,"estimated":true,"terminal":"plain"},
+{"id":"257946980","name":"Centre Chair","path":[[183,207],[162,182],[106,114],[72,73],[47,43],[-20,-37],[-58,-83]],"archetype":"quad","seats":4,"detachable":false,"rise_m":67,"minutes":2.8,"estimated":true,"terminal":"plain"},
+{"id":"257946981","name":"Rieky’s Express","path":[[242,192],[208,154],[142,78],[99,29],[52,-24],[-3,-87],[-37,-125],[-62,-154]],"archetype":"six","seats":6,"detachable":true,"rise_m":76,"minutes":1.7,"estimated":false,"terminal":"plain"},
+{"id":"1220662923","name":"Nicky's","path":[[-198,194],[-103,182]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":8,"minutes":2.3,"estimated":true,"terminal":"plain"},
+{"id":"1460589846","name":"Roger's","path":[[-67,280],[-125,234]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":6,"minutes":1.8,"estimated":true,"terminal":"plain"}
+]
+}

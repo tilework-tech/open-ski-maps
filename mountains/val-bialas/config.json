@@ -1,0 +1,206 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "val-bialas",
+  "name": "Val Bialas Ski Center",
+  "slug": "val-bialas",
+  "region": "Ice Coast",
+  "state": "New York",
+  "country": "US",
+  "website": "https://www.cityofutica.com/departments/parks-and-recreation/parks-open-spaces/",
+  "center": [
+    43.08451,
+    -75.24995
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -75.25153,
+    43.07953,
+    -75.24671,
+    43.08509
+  ],
+  "elevation": {
+    "summit_m": 248,
+    "base_m": 172
+  },
+  "lifts": {
+    "768275154": {
+      "name": "Val Bialas Chair Lift",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "1333662833": {
+      "name": "Big Tow",
+      "archetype": "surface",
+      "surface": "rope",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "1333662841": null
+  },
+  "trails": {
+    "1333662840": {
+      "glade": true
+    }
+  },
+  "lodges": {
+    "Base Lodge": {
+      "name": "Base Lodge",
+      "description": "Chalet at the Val Bialas recreation center. 220 Memorial Parkway, Utica, NY",
+      "services": "Tickets and refreshments during ski hours.",
+      "url": "https://www.cityofutica.com/departments/parks-and-recreation/parks-open-spaces/"
+    }
+  },
+  "places": {
+    "Chair top": {
+      "kind": "station",
+      "coordinates": [
+        43.080027,
+        -75.249803
+      ]
+    }
+  },
+  "roads": [
+    "State Highway 8",
+    "State Route 49",
+    "State Highway 5A",
+    "Horatio Street",
+    "Auert Avenue",
+    "North-South Arterial Highway",
+    "New York State Thruway",
+    "Clinton Road",
+    "New Paris Road",
+    "Oriskany Street West",
+    "Genesee Street",
+    "State Highway 12",
+    "Memorial Parkway",
+    "Pleasant Street",
+    "Judd Road Expressway",
+    "Capron Road",
+    "Oriskany Boulevard",
+    "Park Avenue",
+    "Oriskany Street East",
+    "Commercial Drive",
+    "East-West Arterial Highway",
+    "Leland Avenue",
+    "Herkimer Road",
+    "North Genesee Street",
+    "Oneida Street",
+    "Seneca Turnpike",
+    "Campion Road"
+  ],
+  "areas": [
+    {
+      "name": "Lodge",
+      "coordinates": [
+        43.084816,
+        -75.249483
+      ]
+    },
+    {
+      "name": "Summit",
+      "coordinates": [
+        43.080027,
+        -75.249803
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Overview",
+      "target": [
+        59,
+        214
+      ],
+      "elevation_m": 193.8709677419355,
+      "eye": [
+        -472,
+        524,
+        -664
+      ],
+      "width_m": 1211,
+      "narrow": {
+        "target": [
+          32,
+          201
+        ],
+        "elevation_m": 210,
+        "eye": [
+          -86,
+          556,
+          -744
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Base",
+      "target": [
+        16,
+        -15
+      ],
+      "elevation_m": 179.03225806451616,
+      "eye": [
+        -156,
+        173,
+        -219
+      ],
+      "width_m": 400,
+      "icon": "camera"
+    },
+    {
+      "name": "Summit",
+      "target": [
+        12,
+        498
+      ],
+      "elevation_m": 250,
+      "eye": [
+        -156,
+        173,
+        -219
+      ],
+      "width_m": 400,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        59,
+        229
+      ],
+      "elevation_m": 206.77419354838713,
+      "eye": [
+        0,
+        1480,
+        1
+      ],
+      "width_m": 1850,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        43.080027,
+        -75.249803
+      ],
+      "elevation_m": 248
+    },
+    "base": {
+      "coordinates": [
+        43.084339,
+        -75.250417
+      ],
+      "elevation_m": 172
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/BGM/82,105/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KRME/observations?limit=500",
+      "label": "NWS Binghamton and KRME"
+    }
+  }
+}

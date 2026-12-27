@@ -1,0 +1,11 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"730324372","name":"Main Trail","difficulty":"easy","path":[[-189,-125],[255,153]],"lit":false,"glade":false,"length_m":535,"drop_m":109,"maxSlope_deg":18},
+{"id":"730324373","name":"Wedge","difficulty":"easy","path":[[-148,-128],[-133,-175],[-89,-164],[-58,-126],[13,-90],[33,-62],[123,48]],"lit":false,"glade":false,"length_m":407,"drop_m":74,"maxSlope_deg":19},
+{"id":"730324374","name":"Buckshaw","difficulty":"intermediate","path":[[-133,-175],[-123,-190],[-121,-215],[-80,-194],[1,-182],[34,-144],[110,-84],[152,14],[200,101]],"lit":false,"glade":false,"length_m":533,"drop_m":88,"maxSlope_deg":22},
+{"id":"730324375","name":"Sluice","difficulty":"advanced","path":[[-255,-89],[-250,-49],[-221,48],[-142,70],[-82,107],[-45,113],[-14,93],[31,110],[51,130],[119,167],[151,174],[197,171],[236,162]],"lit":false,"glade":false,"length_m":653,"drop_m":115,"maxSlope_deg":21},
+{"id":"730324376","name":"Body Bag","difficulty":"intermediate","path":[[-234,-130],[-145,-31],[-5,50],[145,149],[222,154]],"lit":false,"glade":false,"length_m":564,"drop_m":116,"maxSlope_deg":26}
+]
+}

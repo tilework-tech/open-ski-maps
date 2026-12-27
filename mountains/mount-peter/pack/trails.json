@@ -1,0 +1,23 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"910582512","name":"River Bottom","difficulty":"intermediate","path":[[188,110],[196,84],[194,58],[179,32],[171,0],[143,-20],[102,-47],[65,-91],[47,-104],[31,-104],[-4,-102],[-49,-96]],"lit":false,"glade":false,"length_m":380,"drop_m":55,"maxSlope_deg":19},
+{"id":"910582513","name":"Outback","difficulty":"intermediate","path":[[206,74],[204,40],[184,-18],[170,-84],[156,-109],[118,-132],[90,-129],[63,-119],[28,-116]],"lit":false,"glade":false,"length_m":331,"drop_m":41,"maxSlope_deg":17},
+{"id":"910582514","name":"Lower River Bottom","difficulty":"intermediate","path":[[47,-104],[28,-116],[19,-123],[-24,-139],[-42,-140]],"lit":false,"glade":false,"length_m":99,"drop_m":17,"maxSlope_deg":16},
+{"id":"910582516","name":"Snow Fields","difficulty":"easy","path":[[164,138],[166,79],[128,19],[52,-46],[-37,-80],[-83,-93]],"lit":false,"glade":false,"length_m":378,"drop_m":62,"maxSlope_deg":14},
+{"id":"910582517","name":"The Basin","difficulty":"novice","path":[[10,-197],[-61,-152]],"lit":false,"glade":false,"length_m":84,"drop_m":5,"maxSlope_deg":6},
+{"id":"910582518","name":"Valley View","difficulty":"novice","path":[[67,-139],[-22,-163]],"lit":false,"glade":false,"length_m":93,"drop_m":15,"maxSlope_deg":13},
+{"id":"910582519","name":"Upper Rim Run","difficulty":"easy","path":[[140,249],[144,155],[146,77],[100,11]],"lit":false,"glade":false,"length_m":256,"drop_m":43,"maxSlope_deg":15},
+{"id":"910582520","name":"Lower Rim Run","difficulty":"easy","path":[[85,-1],[-11,-29],[-79,-72]],"lit":false,"glade":false,"length_m":183,"drop_m":30,"maxSlope_deg":14},
+{"id":"910582521","name":"Cedar Lane","difficulty":"intermediate","path":[[133,105],[93,53],[87,14]],"lit":false,"glade":false,"length_m":108,"drop_m":23,"maxSlope_deg":16},
+{"id":"910582522","name":"Deer Run","difficulty":"easy","path":[[15,41],[-34,10],[-86,-15],[-112,-48]],"lit":false,"glade":false,"length_m":160,"drop_m":24,"maxSlope_deg":13},
+{"id":"910582523","name":"","difficulty":null,"path":[[93,53],[67,47],[33,58]],"lit":false,"glade":false,"length_m":63,"drop_m":11,"maxSlope_deg":15},
+{"id":"910582524","name":"St. Pete's","difficulty":"intermediate","path":[[125,215],[98,156],[84,103],[49,63],[33,58]],"lit":false,"glade":false,"length_m":195,"drop_m":46,"maxSlope_deg":20},
+{"id":"910582525","name":"Lower St. Petes","difficulty":"intermediate","path":[[33,58],[-11,52],[-57,39],[-63,38],[-117,26],[-147,0],[-153,-29]],"lit":false,"glade":false,"length_m":226,"drop_m":31,"maxSlope_deg":16},
+{"id":"910582526","name":"Devils Tail","difficulty":"advanced","path":[[99,229],[49,152],[-21,72],[-63,38]],"lit":false,"glade":false,"length_m":261,"drop_m":64,"maxSlope_deg":25},
+{"id":"910582527","name":"Dynamite","difficulty":"advanced","path":[[96,251],[61,252],[8,199],[-9,177],[-72,99],[-141,15]],"lit":false,"glade":false,"length_m":357,"drop_m":79,"maxSlope_deg":27},
+{"id":"910582528","name":"Wild West","difficulty":"advanced","path":[[45,248],[-12,229],[-125,88],[-151,36],[-157,-1]],"lit":false,"glade":false,"length_m":346,"drop_m":79,"maxSlope_deg":26},
+{"id":"910582529","name":"Pitch Fork","difficulty":"advanced","path":[[-9,177],[-9,147],[-11,99],[-21,72]],"lit":false,"glade":false,"length_m":113,"drop_m":36,"maxSlope_deg":25}
+]
+}

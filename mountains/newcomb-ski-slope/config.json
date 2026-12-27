@@ -1,0 +1,188 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "newcomb-ski-slope",
+  "name": "Newcomb Ski Slope",
+  "slug": "newcomb-ski-slope",
+  "region": "Ice Coast",
+  "state": "New York",
+  "country": "US",
+  "website": "https://newcombny.gov/newcomb-ski-slope",
+  "center": [
+    43.96002,
+    -74.17569
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -74.17749,
+    43.95831,
+    -74.17426,
+    43.96183
+  ],
+  "elevation": {
+    "summit_m": 560,
+    "base_m": 510
+  },
+  "lifts": {
+    "881665902": {
+      "name": "T-bar Lift",
+      "archetype": "surface",
+      "surface": "t-bar",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain",
+      "minutes": 2
+    }
+  },
+  "routes": {
+    "20080411": {
+      "name": "Newcomb Lake Road",
+      "kind": "tour"
+    },
+    "1580512583": {
+      "name": "Newcomb Lake Road",
+      "kind": "tour"
+    }
+  },
+  "backcountry": {
+    "20080411": {
+      "accessLabel": "Mapped classic Nordic travel · Check winter access and permission"
+    },
+    "1580512583": {
+      "accessLabel": "Mapped classic Nordic travel · Check winter access and permission"
+    }
+  },
+  "lodges": {
+    "814419388": {
+      "name": "Base Lodge",
+      "description": "Small boot-up hut near the lower terminal. Goodnow Flow Road, Newcomb, NY",
+      "services": "Free municipal skiing when the slope is open.",
+      "url": "https://newcombny.gov/newcomb-ski-slope"
+    }
+  },
+  "places": {
+    "T-bar top": {
+      "kind": "station",
+      "coordinates": [
+        43.959219,
+        -74.175117
+      ]
+    }
+  },
+  "roads": [
+    "Goodnow Flow Road",
+    "Newcomb Lake Road",
+    "State Highway 28N"
+  ],
+  "areas": [
+    {
+      "name": "Lodge",
+      "coordinates": [
+        43.961145,
+        -74.176861
+      ]
+    },
+    {
+      "name": "Summit",
+      "coordinates": [
+        43.959219,
+        -74.175117
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Overview",
+      "target": [
+        -8,
+        -8
+      ],
+      "elevation_m": 529.3548387096774,
+      "eye": [
+        -26,
+        324,
+        -483
+      ],
+      "width_m": 728,
+      "narrow": {
+        "target": [
+          -10,
+          -4
+        ],
+        "elevation_m": 531.2903225806451,
+        "eye": [
+          -238,
+          278,
+          -457
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Base",
+      "target": [
+        -93,
+        -124
+      ],
+      "elevation_m": 513.2258064516129,
+      "eye": [
+        -15,
+        121,
+        -192
+      ],
+      "width_m": 284,
+      "icon": "camera"
+    },
+    {
+      "name": "Summit",
+      "target": [
+        46,
+        89
+      ],
+      "elevation_m": 556.4516129032259,
+      "eye": [
+        -16,
+        133,
+        -210
+      ],
+      "width_m": 311,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        -9,
+        -4
+      ],
+      "elevation_m": 537.741935483871,
+      "eye": [
+        0,
+        838,
+        1
+      ],
+      "width_m": 1048,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        43.959219,
+        -74.175117
+      ],
+      "elevation_m": 556
+    },
+    "base": {
+      "coordinates": [
+        43.961037,
+        -74.176762
+      ],
+      "elevation_m": 513
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/BTV/61,28/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KGFL/observations?limit=500",
+      "label": "NWS Burlington and KGFL"
+    }
+  }
+}

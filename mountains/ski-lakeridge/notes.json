@@ -1,0 +1,42 @@
+[
+  {
+    "id": "ski-lakeridge-1",
+    "targetType": "lodge",
+    "targetId": "1514063816",
+    "category": "access",
+    "title": "Lakeridge tickets",
+    "body": "A ticket or pass is required even on the beginner carpets. Dagmar to the south is a separate ski area. The former Skyloft terrain is closed.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T15:25:15Z"
+  },
+  {
+    "id": "ski-lakeridge-2",
+    "targetType": "lodge",
+    "targetId": "1514063816",
+    "category": "tip",
+    "title": "Getting uphill",
+    "body": "Clare’s, Nicky’s and Roger’s are carpets. West and Centre are quad chairs. Rieky’s Express is the detachable six-seat chair. The tubing hill is separate.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T15:25:15Z"
+  },
+  {
+    "id": "ski-lakeridge-3",
+    "targetType": "lodge",
+    "targetId": "1514063816",
+    "category": "tip",
+    "title": "Evening skiing",
+    "body": "Lakeridge offers evening skiing. No individual ski run here has a positive lighting tag in OpenStreetMap, so the night view leaves the runs moonlit. Check the resort report for hours and open terrain.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T15:25:15Z"
+  },
+  {
+    "id": "ski-lakeridge-4",
+    "targetType": "lodge",
+    "targetId": "1514063816",
+    "category": "hazard",
+    "title": "Beyond the ski area",
+    "body": "Nearby forest tracks can cross private land. No ski touring route was verified. Follow posted boundaries and closures.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T15:25:15Z"
+  }
+]

@@ -1,0 +1,16 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"581996926","name":"Suicide","difficulty":"intermediate","path":[[-187,91],[-175,44],[-105,-66],[-72,-94],[59,-135],[123,-145]],"lit":false,"glade":false,"length_m":430,"drop_m":66,"maxSlope_deg":19},
+{"id":"581996927","name":"Orchard","difficulty":"intermediate","path":[[-191,107],[-163,64],[-131,45],[-90,13],[-62,4],[-19,-12]],"lit":false,"glade":false,"length_m":219,"drop_m":36,"maxSlope_deg":19},
+{"id":"581996928","name":"Raspberry","difficulty":"intermediate","path":[[-62,4],[-33,-59],[14,-84]],"lit":false,"glade":false,"length_m":123,"drop_m":12,"maxSlope_deg":13},
+{"id":"581996929","name":"Cross Cut","difficulty":"intermediate","path":[[13,108],[23,70],[5,-48]],"lit":false,"glade":false,"length_m":159,"drop_m":7,"maxSlope_deg":13},
+{"id":"581996930","name":"Lower Ear","difficulty":"easy","path":[[22,-96],[71,-124],[146,-132]],"lit":false,"glade":false,"length_m":133,"drop_m":19,"maxSlope_deg":20},
+{"id":"581996931","name":"Upper Ear","difficulty":"intermediate","path":[[13,-53],[54,-74],[91,-103],[142,-112]],"lit":false,"glade":false,"length_m":149,"drop_m":29,"maxSlope_deg":24},
+{"id":"581996933","name":"Squirrel","difficulty":"intermediate","path":[[-192,117],[-165,88],[-131,85],[-91,64],[-40,35],[-2,6]],"lit":false,"glade":false,"length_m":229,"drop_m":38,"maxSlope_deg":20},
+{"id":"581996935","name":"Junior Trail","difficulty":"advanced","path":[[-181,135],[-83,104],[-25,99],[1,103]],"lit":false,"glade":false,"length_m":191,"drop_m":36,"maxSlope_deg":19},
+{"id":"581996938","name":"Barn","difficulty":"easy","path":[[28,100],[129,25],[137,15],[143,-83]],"lit":false,"glade":false,"length_m":239,"drop_m":33,"maxSlope_deg":13},
+{"id":"581996940","name":"Face","difficulty":"advanced","path":[[23,-31],[60,-46],[96,-67],[127,-98]],"lit":false,"glade":false,"length_m":129,"drop_m":29,"maxSlope_deg":25}
+]
+}

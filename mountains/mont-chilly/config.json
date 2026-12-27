@@ -1,0 +1,176 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "mont-chilly",
+  "name": "Mont Chilly",
+  "slug": "mont-chilly",
+  "region": "Ice Coast",
+  "state": "Québec",
+  "country": "CA",
+  "website": "https://www.montchilly.ca/",
+  "center": [
+    45.9147,
+    -76.74629
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -76.74977,
+    45.91263,
+    -76.74343,
+    45.91716
+  ],
+  "elevation": {
+    "summit_m": 309,
+    "base_m": 187
+  },
+  "lifts": {
+    "402728574": {
+      "name": "T-Bar · Mont Chilly",
+      "archetype": "surface",
+      "surface": "t-bar",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "trails": {
+    "402728581": {
+      "glade": true
+    },
+    "402728582": {
+      "glade": true
+    }
+  },
+  "lodges": {
+    "402728589": {
+      "name": "Bâtiment de base",
+      "description": "Unnamed building above the T-bar base. Its use as the chalet is unconfirmed.",
+      "dining": "A chalet snack bar is listed for the hill. Confirm its location and hours on arrival.",
+      "services": "220 chemin du Lac de la Truite · Mansfield-et-Pontefract",
+      "url": "https://www.montchilly.ca/"
+    }
+  },
+  "places": {
+    "Lift landing": {
+      "kind": "station",
+      "coordinates": [
+        45.915078,
+        -76.749216
+      ]
+    }
+  },
+  "roads": [
+    "Chemin du Lac-de-la-Truite",
+    "Rue Principale"
+  ],
+  "areas": [
+    {
+      "name": "Base",
+      "coordinates": [
+        45.916715,
+        -76.745027
+      ]
+    },
+    {
+      "name": "Summit",
+      "coordinates": [
+        45.915078,
+        -76.749216
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        0,
+        0
+      ],
+      "elevation_m": 231.29032258064518,
+      "eye": [
+        900,
+        550,
+        -440
+      ],
+      "icon": "peak",
+      "width_m": 1429,
+      "narrow": {
+        "target": [
+          0,
+          0
+        ],
+        "elevation_m": 231.29032258064518,
+        "eye": [
+          1143,
+          698,
+          -559
+        ]
+      }
+    },
+    {
+      "name": "Base",
+      "target": [
+        98,
+        -224
+      ],
+      "elevation_m": 186.1290322580645,
+      "eye": [
+        243,
+        189,
+        -119
+      ],
+      "icon": "camera",
+      "width_m": 413
+    },
+    {
+      "name": "Pitch",
+      "target": [
+        0,
+        0
+      ],
+      "elevation_m": 247.4193548387097,
+      "eye": [
+        0,
+        1600,
+        620
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2145
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        0,
+        0
+      ],
+      "elevation_m": 247.4193548387097,
+      "eye": [
+        0,
+        5600,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 7000
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        45.915078,
+        -76.749216
+      ],
+      "elevation_m": 308
+    },
+    "base": {
+      "coordinates": [
+        45.916715,
+        -76.745027
+      ],
+      "elevation_m": 187
+    },
+    "nws": null
+  }
+}

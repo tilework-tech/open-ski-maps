@@ -1,0 +1,28 @@
+[
+  {
+    "id": "mont-chalco-1",
+    "targetType": "pin",
+    "category": "tip",
+    "title": "North and south",
+    "body": "Pick up rental gear in the north pavilion. Check the south tow before crossing to the other side of the hill.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T16:25:00Z",
+    "coordinates": [
+      49.914916,
+      -74.304804
+    ]
+  },
+  {
+    "id": "mont-chalco-2",
+    "targetType": "pin",
+    "category": "access",
+    "title": "Tubing and trees",
+    "body": "The western rope tow serves the tubing lanes. Use the posted map for signed glades and evening openings. This map has no individually verified glades or lit runs here.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T16:25:00Z",
+    "coordinates": [
+      49.914916,
+      -74.304804
+    ]
+  }
+]

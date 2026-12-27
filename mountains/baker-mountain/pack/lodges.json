@@ -1,0 +1,13 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors · Maine E911 rooftop 1509155 · Approximate outline from USGS imagery",
+"lodges": [
+{"id":"lodge-maine-1509155","name":"Base Lodge","point":[294,177],"description":"Between the T-bar and Canada Road. The outline is approximate. 353 Canada Road, Moscow, ME","services":"The lodge has a snack bar. Check volunteer updates for hours.","url":"https://skimaine.com/bakermountain/"}
+],
+"places": [
+{"id":"station-1361202876","name":"T-bar top","kind":"station","point":[-256,-184]}
+],
+"buildings": [
+{"name":"Base Lodge","path":[[286,178],[291,168],[305,172],[301,189],[283,183],[286,178]]}
+]
+}

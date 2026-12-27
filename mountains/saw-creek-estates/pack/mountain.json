@@ -1,0 +1,244 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "saw-creek-estates",
+  "slug": "saw-creek-estates",
+  "name": "Saw Creek Estates Ski Area",
+  "region": "Ice Coast",
+  "state": "Pennsylvania",
+  "country": "US",
+  "website": "https://sawcreek.org/amenities/skiing/",
+  "center": [
+    41.12679,
+    -75.0503
+  ],
+  "bounds": [
+    -75.12185464389638,
+    41.0727894599946,
+    -74.9787453561036,
+    41.1807905400054
+  ],
+  "timezone": "America/New_York",
+  "projection": {
+    "origin": [
+      41.12679,
+      -75.0503
+    ],
+    "metersPerDegree": [
+      111110,
+      83852
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 319,
+    "base_m": 263
+  },
+  "stats": {
+    "lifts": 1,
+    "trails": 6,
+    "vertical_m": 56,
+    "trailLength_km": 1.2,
+    "easy": 3,
+    "intermediate": 1,
+    "advanced": 2,
+    "expert": 0,
+    "glades": 0,
+    "areas": 0,
+    "lit": 0,
+    "longestRun_m": 439
+  },
+  "nightSkiing": {
+    "available": null,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Lodge",
+      "point": [
+        145,
+        -12
+      ]
+    },
+    {
+      "name": "Summit",
+      "point": [
+        83,
+        36
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Overview",
+      "target": [
+        -96,
+        7
+      ],
+      "elevation_m": 286.77419354838713,
+      "eye": [
+        -324,
+        380,
+        529
+      ],
+      "width_m": 909,
+      "narrow": {
+        "target": [
+          -62,
+          6
+        ],
+        "elevation_m": 295.16129032258067,
+        "eye": [
+          -748,
+          432,
+          -136
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Base",
+      "target": [
+        -273,
+        46
+      ],
+      "elevation_m": 269.35483870967744,
+      "eye": [
+        -205,
+        146,
+        80
+      ],
+      "width_m": 330,
+      "icon": "camera"
+    },
+    {
+      "name": "Summit",
+      "target": [
+        99,
+        -18
+      ],
+      "elevation_m": 315.16129032258067,
+      "eye": [
+        -147,
+        164,
+        194
+      ],
+      "width_m": 367,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        -65,
+        1
+      ],
+      "elevation_m": 294.51612903225805,
+      "eye": [
+        0,
+        1000,
+        1
+      ],
+      "width_m": 1250,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        41.126466,
+        -75.04931
+      ],
+      "elevation_m": 319
+    },
+    "base": {
+      "coordinates": [
+        41.126295,
+        -75.053973
+      ],
+      "elevation_m": 263
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/BGM/102,17/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KMPO/observations?limit=500",
+      "label": "NWS Binghamton and KMPO"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo · NWS Binghamton and KMPO",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T17:19:26.849Z",
+    "by": "convert/convert.mjs",
+    "osm": "2026-12-27T17:11:06Z",
+    "elevation": [
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/PA_Northcentral_2019_B19/TIFF/USGS_1M_18_x48y455_PA_Northcentral_2019_B19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/PA_Northcentral_2019_B19/TIFF/USGS_1M_18_x48y456_PA_Northcentral_2019_B19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/PA_Northcentral_2019_B19/TIFF/USGS_1M_18_x49y455_PA_Northcentral_2019_B19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/PA_Northcentral_2019_B19/TIFF/USGS_1M_18_x49y456_PA_Northcentral_2019_B19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/PA_Northcentral_2019_B19/TIFF/USGS_1M_18_x50y455_PA_Northcentral_2019_B19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/PA_Northcentral_2019_B19/TIFF/USGS_1M_18_x50y456_PA_Northcentral_2019_B19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NJ_NW_New_Jersey_6_County_Lidar_2017_B17/TIFF/USGS_1M_18_x49y455_NJ_NW_New_Jersey_6_County_Lidar_2017_B17.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NJ_NW_New_Jersey_6_County_Lidar_2017_B17/TIFF/USGS_1M_18_x50y455_NJ_NW_New_Jersey_6_County_Lidar_2017_B17.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NJ_NW_New_Jersey_6_County_Lidar_2017_B17/TIFF/USGS_1M_18_x50y456_NJ_NW_New_Jersey_6_County_Lidar_2017_B17.tif"
+    ],
+    "warnings": [
+      "Operations and waits are illustrative. Check posted access and closures. Terrain alerts lack field verification."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

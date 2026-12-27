@@ -1,0 +1,22 @@
+[
+  {
+    "id": "centre-de-plein-air-de-la-haute-gaspesie-1",
+    "targetType": "lodge",
+    "targetId": "1047860478",
+    "category": "tip",
+    "title": "At the foot of the T-bar",
+    "body": "Volunteers run this hill. Warm up by the chalet fireplace or ask about rentals before heading out.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T16:00:00Z"
+  },
+  {
+    "id": "centre-de-plein-air-de-la-haute-gaspesie-2",
+    "targetType": "lodge",
+    "targetId": "1047860478",
+    "category": "access",
+    "title": "Find the marked trails",
+    "body": "The local tourism office lists more runs than the 14 mapped sections here. Check the chalet map for signed glades and the current uphill route. The nearby bike paths are a separate network.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T16:00:00Z"
+  }
+]

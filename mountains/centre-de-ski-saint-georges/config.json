@@ -1,0 +1,192 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "centre-de-ski-saint-georges",
+  "name": "Centre de ski Saint-Georges",
+  "slug": "centre-de-ski-saint-georges",
+  "region": "Ice Coast",
+  "state": "Québec",
+  "country": "CA",
+  "website": "https://ski.saint-georges.ca/",
+  "center": [
+    46.139,
+    -70.66383
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -70.66728,
+    46.13673,
+    -70.66126,
+    46.1416
+  ],
+  "elevation": {
+    "summit_m": 257,
+    "base_m": 171
+  },
+  "lifts": {
+    "386857722": {
+      "name": "Tapis magique",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "386857723": {
+      "name": "T-bar nord",
+      "archetype": "surface",
+      "surface": "t-bar",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "386857724": {
+      "name": "T-bar sud",
+      "archetype": "surface",
+      "surface": "t-bar",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "trails": {
+    "386857716": {
+      "glade": true
+    }
+  },
+  "lodges": {
+    "361454040": {
+      "name": "Chalet du centre de ski",
+      "description": "At the foot of the paired T-bars.",
+      "dining": "Rental shop, ski school and snack bar.",
+      "services": "2800 107e Rue · Saint-Georges",
+      "url": "https://ski.saint-georges.ca/"
+    }
+  },
+  "places": {
+    "Sommet": {
+      "kind": "station",
+      "coordinates": [
+        46.137812,
+        -70.662018
+      ]
+    }
+  },
+  "roads": [
+    "Boulevard Lacroix",
+    "25e Avenue",
+    "107e Rue",
+    "Route du Président-Kennedy",
+    "4e Avenue",
+    "Viaduc Josaphat-Poulin"
+  ],
+  "areas": [
+    {
+      "name": "Chalet",
+      "coordinates": [
+        46.140358,
+        -70.666483
+      ]
+    },
+    {
+      "name": "Summit",
+      "coordinates": [
+        46.137812,
+        -70.662018
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        0,
+        0
+      ],
+      "elevation_m": 200.32258064516128,
+      "eye": [
+        -737,
+        570,
+        -675
+      ],
+      "icon": "peak",
+      "width_m": 1438,
+      "narrow": {
+        "target": [
+          10,
+          10
+        ],
+        "elevation_m": 214.51612903225805,
+        "eye": [
+          -1065,
+          825,
+          -975
+        ]
+      }
+    },
+    {
+      "name": "Chalet",
+      "target": [
+        -205,
+        -155
+      ],
+      "elevation_m": 175.80645161290323,
+      "eye": [
+        -130,
+        150,
+        -197
+      ],
+      "icon": "camera",
+      "width_m": 350
+    },
+    {
+      "name": "Pitch",
+      "target": [
+        0,
+        0
+      ],
+      "elevation_m": 214.51612903225805,
+      "eye": [
+        0,
+        1200,
+        520
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 1635
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        0,
+        0
+      ],
+      "elevation_m": 214.51612903225805,
+      "eye": [
+        0,
+        5600,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 7000
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        46.137812,
+        -70.662018
+      ],
+      "elevation_m": 257
+    },
+    "base": {
+      "coordinates": [
+        46.140358,
+        -70.666483
+      ],
+      "elevation_m": 172
+    },
+    "nws": null
+  }
+}

@@ -1,0 +1,199 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "dry-hill",
+  "name": "Dry Hill Ski Area",
+  "slug": "dry-hill",
+  "region": "Ice Coast",
+  "state": "New York",
+  "country": "US",
+  "website": "https://www.skidryhill.com/",
+  "center": [
+    43.92974,
+    -75.90187
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -75.90507,
+    43.92653,
+    -75.89954,
+    43.93149
+  ],
+  "elevation": {
+    "summit_m": 301,
+    "base_m": 214
+  },
+  "lifts": {
+    "256497226": {
+      "name": "Double Chair",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "256497283": {
+      "name": "T-Bar",
+      "archetype": "surface",
+      "surface": "t-bar",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "1546782150": {
+      "name": "Magic Carpet",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "1546783317": null
+  },
+  "lodges": {
+    "809297146": {
+      "name": "Base Lodge",
+      "description": "Between the T-bar and double chair at the foot of the hill.",
+      "dining": "Dry Hill Lounge is inside the lodge. Check the operator’s current hours.",
+      "services": "18160 Alpine Ridge Road, Watertown, NY",
+      "url": "https://www.skidryhill.com/"
+    }
+  },
+  "places": {
+    "Double chair top": {
+      "kind": "station",
+      "coordinates": [
+        43.927112,
+        -75.901061
+      ]
+    }
+  },
+  "roads": [
+    "State Highway 232",
+    "North Massey Street",
+    "State Route 3",
+    "Mill Street",
+    "Gifford Street",
+    "West Main Street",
+    "Leray Street",
+    "State Highway 126",
+    "Public Square",
+    "State Street",
+    "Arsenal Street",
+    "Bradley Street",
+    "County Road 62",
+    "Eastern Boulevard",
+    "Washington Street",
+    "Court Street Bridge",
+    "Van Allen Road"
+  ],
+  "areas": [
+    {
+      "name": "Lodge",
+      "coordinates": [
+        43.931081,
+        -75.901671
+      ]
+    },
+    {
+      "name": "Summit",
+      "coordinates": [
+        43.927112,
+        -75.901061
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Overview",
+      "target": [
+        -19,
+        22
+      ],
+      "elevation_m": 251.29032258064518,
+      "eye": [
+        95,
+        444,
+        -805
+      ],
+      "width_m": 1155,
+      "narrow": {
+        "target": [
+          -28,
+          22
+        ],
+        "elevation_m": 251.29032258064518,
+        "eye": [
+          77,
+          468,
+          -864
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Base",
+      "target": [
+        40,
+        -126
+      ],
+      "elevation_m": 216.4516129032258,
+      "eye": [
+        0,
+        155,
+        -230
+      ],
+      "width_m": 347,
+      "icon": "focus"
+    },
+    {
+      "name": "Summit",
+      "target": [
+        65,
+        292
+      ],
+      "elevation_m": 300.9677419354839,
+      "eye": [
+        48,
+        160,
+        -208
+      ],
+      "width_m": 333,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        -14,
+        42
+      ],
+      "elevation_m": 254.51612903225805,
+      "eye": [
+        0,
+        936,
+        1
+      ],
+      "width_m": 1170,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        43.927112,
+        -75.901061
+      ],
+      "elevation_m": 301
+    },
+    "base": {
+      "coordinates": [
+        43.930991,
+        -75.900836
+      ],
+      "elevation_m": 216
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/BUF/129,108/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KART/observations?limit=500",
+      "label": "NWS Buffalo and KART"
+    }
+  }
+}

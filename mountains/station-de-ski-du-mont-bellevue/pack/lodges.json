@@ -1,0 +1,19 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"lodges": [
+{"id":"lodge-way-144821183","name":"Chalet Antonio-Pinard","point":[243,-188],"description":"At the Brébeuf entrance, east of the chairlift.","dining":"Guest services, rentals and snack bar.","services":"1440 rue Brébeuf · Sherbrooke","url":"https://www.parcmontbellevue.com/"}
+],
+"places": [
+{"id":"station-40875838","name":"Sommet","kind":"station","point":[-75,240]}
+],
+"buildings": [
+{"name":"Chalet Antonio-Pinard","path":[[253,-171],[234,-171],[233,-206],[252,-206],[253,-171]]},
+{"path":[[-144,-265],[-136,-264],[-136,-269],[-143,-270],[-144,-265]]},
+{"path":[[-146,-261],[-133,-261],[-133,-253],[-146,-253],[-146,-261]]},
+{"path":[[76,-247],[91,-248],[91,-240],[76,-239],[76,-247]]},
+{"path":[[90,-268],[79,-267],[78,-274],[84,-274],[84,-277],[89,-277],[90,-268]]},
+{"path":[[-88,-255],[-80,-255],[-80,-249],[-88,-250],[-88,-255]]},
+{"path":[[-111,-251],[-111,-241],[-98,-242],[-98,-251],[-111,-251]]}
+]
+}

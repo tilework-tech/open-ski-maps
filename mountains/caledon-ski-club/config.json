@@ -1,0 +1,251 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "caledon-ski-club",
+  "name": "Caledon Ski Club",
+  "slug": "caledon-ski-club",
+  "region": "Ice Coast",
+  "state": "Ontario",
+  "country": "CA",
+  "website": "https://www.caledonskiclub.com/",
+  "center": [
+    43.8039,
+    -80.0109
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -80.01478,
+    43.80124,
+    -80.00127,
+    43.80921
+  ],
+  "elevation": {
+    "summit_m": 410,
+    "base_m": 334
+  },
+  "lifts": {
+    "203682866": {
+      "name": "Quad · Moonbeam",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "203682867": {
+      "name": "Carpet · Eaton’s Annex",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "203682868": {
+      "name": "Carpet · Kids’ Buel",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "203682869": {
+      "name": "Triple · West Hill",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "203682870": {
+      "name": "Triple · Eaton’s Annex",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "203682871": {
+      "name": "Quad · Kendall’s Kandihar",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "203682872": {
+      "name": "Quad · Roadrunner",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "203682873": {
+      "name": "Quad · Larry’s Line",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "trails": {
+    "204873748": {
+      "difficulty": null
+    },
+    "204873756": {
+      "difficulty": "intermediate"
+    },
+    "204875475": {
+      "difficulty": "intermediate"
+    },
+    "204875480": {
+      "difficulty": null
+    },
+    "204875483": {
+      "difficulty": null
+    }
+  },
+  "lodges": {
+    "238809865": {
+      "name": "Main Lodge",
+      "description": "By the learning carpets and Eaton’s Annex.",
+      "dining": "Meet the ski school here. Guests need a member host.",
+      "services": "17431 Mississauga Road, Caledon",
+      "url": "https://www.caledonskiclub.com/"
+    },
+    "275004068": {
+      "name": "West Lodge",
+      "description": "At the foot of West Hill.",
+      "dining": "Member services, rentals and the pro shop.",
+      "services": "Caledon Ski Club, Belfountain",
+      "url": "https://www.caledonskiclub.com/"
+    }
+  },
+  "places": {
+    "Kendall’s · Top": {
+      "kind": "station",
+      "coordinates": [
+        43.80282,
+        -80.003382
+      ]
+    }
+  },
+  "roads": [
+    "Mississauga Road",
+    "Hurontario Street",
+    "Forks of the Credit Road",
+    "Lower Chalet Road",
+    "Highway 10",
+    "Main Lodge Road"
+  ],
+  "areas": [
+    {
+      "name": "Main",
+      "coordinates": [
+        43.805853,
+        -80.006215
+      ]
+    },
+    {
+      "name": "West",
+      "coordinates": [
+        43.802055,
+        -80.012304
+      ]
+    },
+    {
+      "name": "Top",
+      "coordinates": [
+        43.80282,
+        -80.003382
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        205,
+        -92
+      ],
+      "elevation_m": 372.5806451612903,
+      "eye": [
+        -520,
+        950,
+        -1200
+      ],
+      "icon": "peak",
+      "width_m": 2021,
+      "narrow": {
+        "target": [
+          136,
+          -62
+        ],
+        "elevation_m": 372.5806451612903,
+        "eye": [
+          -848,
+          1548,
+          -1956
+        ]
+      }
+    },
+    {
+      "name": "Chalet",
+      "target": [
+        345,
+        -210
+      ],
+      "elevation_m": 359.6774193548387,
+      "eye": [
+        140,
+        330,
+        -360
+      ],
+      "icon": "camera",
+      "width_m": 635
+    },
+    {
+      "name": "Pitch",
+      "target": [
+        205,
+        -92
+      ],
+      "elevation_m": 372.5806451612903,
+      "eye": [
+        -520,
+        1800,
+        -1200
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2781
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        205,
+        -92
+      ],
+      "elevation_m": 372.5806451612903,
+      "eye": [
+        0,
+        7000,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 8750
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        43.80282,
+        -80.003382
+      ],
+      "elevation_m": 410
+    },
+    "base": {
+      "coordinates": [
+        43.805745,
+        -80.004003
+      ],
+      "elevation_m": 334
+    },
+    "nws": null
+  }
+}

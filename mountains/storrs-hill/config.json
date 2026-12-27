@@ -1,0 +1,217 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "storrs-hill",
+  "name": "Storrs Hill Ski Area",
+  "slug": "storrs-hill",
+  "region": "Ice Coast",
+  "state": "New Hampshire",
+  "country": "US",
+  "website": "https://skistorrshill.com/",
+  "center": [
+    43.63357,
+    -72.25219
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -72.25398,
+    43.63061,
+    -72.25075,
+    43.6356
+  ],
+  "elevation": {
+    "summit_m": 260,
+    "base_m": 166
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "lifts": {
+    "169342919": {
+      "name": "Poma Platter",
+      "archetype": "surface",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain",
+      "surface": "platter"
+    }
+  },
+  "trails": {
+    "776603805": {
+      "difficulty": null
+    },
+    "776603806": {
+      "difficulty": null
+    },
+    "776603807": {
+      "difficulty": null
+    },
+    "924853908": {
+      "difficulty": null
+    },
+    "924853909": {
+      "difficulty": "expert"
+    },
+    "1090626624": {
+      "difficulty": null
+    },
+    "1090626627": {
+      "difficulty": "expert"
+    }
+  },
+  "lodges": {
+    "924569831": {
+      "name": "Base Lodge",
+      "description": "At the bottom of the Poma in Lebanon, New Hampshire. 60 Spring Street, Lebanon, NH",
+      "services": "The Lebanon Outing Club runs the hill. Check its opening notice and public hours before visiting.",
+      "url": "https://skistorrshill.com/"
+    }
+  },
+  "places": {
+    "Summit": {
+      "kind": "station",
+      "coordinates": [
+        43.631149,
+        -72.251905
+      ]
+    }
+  },
+  "roads": [
+    "East Park Street",
+    "Hanover Street",
+    "Seminary Hill Road",
+    "Miracle Mile",
+    "Mechanic Street",
+    "Mascoma Street",
+    "Spring Street",
+    "Dartmouth College Highway",
+    "Bank Street",
+    "Main Street",
+    "North Park Street",
+    "Calvin Street",
+    "Bridge Street",
+    "Water Street",
+    "West Park Street",
+    "South Park Street",
+    "Lebanon Street",
+    "South Street",
+    "Maple Street",
+    "Hartford Avenue",
+    "Christian Street",
+    "North Main Street",
+    "Taft Avenue",
+    "State Route 10"
+  ],
+  "areas": [
+    {
+      "name": "Base",
+      "coordinates": [
+        43.635199,
+        -72.252128
+      ]
+    },
+    {
+      "name": "Summit",
+      "coordinates": [
+        43.631149,
+        -72.251905
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Storrs Hill",
+      "target": [
+        33,
+        -3
+      ],
+      "elevation_m": 200.9677419354839,
+      "eye": [
+        -295,
+        470,
+        -713
+      ],
+      "width_m": 1129,
+      "narrow": {
+        "target": [
+          16,
+          40
+        ],
+        "elevation_m": 208.70967741935488,
+        "eye": [
+          -162,
+          617,
+          -931
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Base",
+      "target": [
+        33,
+        -120
+      ],
+      "elevation_m": 174.51612903225805,
+      "eye": [
+        -100,
+        210,
+        -330
+      ],
+      "width_m": 505,
+      "icon": "camera"
+    },
+    {
+      "name": "Summit",
+      "target": [
+        33,
+        40
+      ],
+      "elevation_m": 208.70967741935488,
+      "eye": [
+        250,
+        457,
+        670
+      ],
+      "width_m": 1061,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        33,
+        40
+      ],
+      "elevation_m": 208.70967741935488,
+      "eye": [
+        0,
+        985,
+        -1
+      ],
+      "width_m": 1231,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        43.631149,
+        -72.251905
+      ],
+      "elevation_m": 260
+    },
+    "base": {
+      "coordinates": [
+        43.634776,
+        -72.251496
+      ],
+      "elevation_m": 171
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/GYX/7,45/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KLEB/observations?limit=500",
+      "label": "NWS Gray and KLEB"
+    }
+  }
+}

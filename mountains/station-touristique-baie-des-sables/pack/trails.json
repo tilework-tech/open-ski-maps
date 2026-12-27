@@ -1,0 +1,15 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"786236046","name":"8 · Morne","difficulty":"advanced","path":[[-165,105],[-156,109],[-149,111],[-112,111],[-72,108],[-69,108],[-4,113],[47,126],[82,125],[91,96],[98,57],[112,29],[121,11],[116,-19]],"lit":false,"glade":true,"length_m":405,"drop_m":44,"maxSlope_deg":19},
+{"id":"786236049","name":"1B · Parc à neige","difficulty":"intermediate","path":[[-69,108],[-2,66],[116,-19]],"lit":false,"glade":false,"length_m":227,"drop_m":34,"maxSlope_deg":18},
+{"id":"786236050","name":"1 · Mégantic","difficulty":"easy","path":[[-156,109],[-138,94],[-118,89],[-100,77],[62,-26],[136,-75]],"lit":false,"glade":false,"length_m":350,"drop_m":50,"maxSlope_deg":16},
+{"id":"786236051","name":"2 · Gosford","difficulty":"intermediate","path":[[-164,89],[-155,79],[-162,68],[-140,44],[-105,13],[-81,8],[-58,-16],[-50,-37],[-28,-31],[0,-47],[29,-73],[63,-98],[95,-113]],"lit":false,"glade":false,"length_m":361,"drop_m":48,"maxSlope_deg":22},
+{"id":"786236061","name":"2A · Saint-Joseph","difficulty":"intermediate","path":[[-86,-30],[-68,-40],[-50,-37],[-47,-53],[-45,-101]],"lit":false,"glade":false,"length_m":105,"drop_m":16,"maxSlope_deg":21},
+{"id":"786236063","name":"3 · Saddle","difficulty":"intermediate","path":[[-162,68],[-162,59],[-155,39],[-124,3],[-107,-8],[-96,-26],[-86,-30],[-92,-46],[-94,-60],[-80,-81],[-45,-101],[-33,-112]],"lit":false,"glade":false,"length_m":246,"drop_m":34,"maxSlope_deg":17},
+{"id":"786236065","name":"4 · Sainte-Cécile · haut","difficulty":"intermediate","path":[[-162,68],[-180,30],[-153,-25],[-134,-61],[-110,-98],[-110,-114],[-95,-133],[-62,-136],[-41,-128]],"lit":false,"glade":false,"length_m":287,"drop_m":34,"maxSlope_deg":16},
+{"id":"786236068","name":"4 · Sainte-Cécile · bas","difficulty":"easy","path":[[-41,-128],[2,-149],[51,-134],[74,-123],[95,-113]],"lit":false,"glade":false,"length_m":149,"drop_m":12,"maxSlope_deg":15},
+{"id":"1311843632","name":"4A · D’Urban","difficulty":"intermediate","path":[[-41,-128],[-33,-112],[-5,-114],[35,-115],[95,-113]],"lit":false,"glade":false,"length_m":147,"drop_m":14,"maxSlope_deg":16}
+]
+}

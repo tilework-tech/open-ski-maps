@@ -1,0 +1,10 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"207368854","name":"Slalom Quad","path":[[-164,26],[-115,58],[-62,92],[4,134],[26,149],[65,174]],"archetype":"quad","seats":4,"detachable":false,"rise_m":65,"minutes":2,"estimated":true,"terminal":"plain"},
+{"id":"207368855","name":"Handle Tow","path":[[-64,-155],[-20,-52]],"archetype":"surface","surface":"rope","seats":1,"detachable":false,"rise_m":19,"minutes":0.8,"estimated":true,"terminal":"plain"},
+{"id":"207368856","name":"Magic Carpet","path":[[-109,-114],[-36,-23]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":21,"minutes":2.8,"estimated":true,"terminal":"plain"},
+{"id":"207368857","name":"Base Quad","path":[[-34,-186],[7,-79],[35,-9],[44,16],[70,81],[102,163]],"archetype":"quad","seats":4,"detachable":false,"rise_m":68,"minutes":2.8,"estimated":true,"terminal":"plain"}
+]
+}

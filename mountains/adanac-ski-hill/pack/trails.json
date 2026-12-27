@@ -1,0 +1,15 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"365178480","name":"Beginner Area","difficulty":"novice","path":[[-62,-142],[-51,-142],[-42,-147],[-36,-153],[-32,-162],[-30,-174],[-31,-183],[-36,-199]],"lit":false,"glade":false,"length_m":78,"drop_m":7,"maxSlope_deg":11},
+{"id":"1034012490","name":"Inco","difficulty":"intermediate","path":[[-74,138],[-102,133],[-125,133],[-154,133],[-174,132],[-181,128],[-187,123],[-189,119],[-190,109],[-185,96],[-170,72],[-157,52],[-143,38],[-121,17],[-94,-7],[-68,-24],[-45,-36],[-28,-46]],"lit":false,"glade":false,"length_m":365,"drop_m":46,"maxSlope_deg":26},
+{"id":"1034012491","name":"Friendly Giant","difficulty":"intermediate","path":[[-74,138],[-63,104],[-62,103],[-56,86],[-44,37],[-43,32],[-35,-5],[-32,-22],[-28,-46],[-19,-79],[-9,-107],[2,-131]],"lit":true,"glade":false,"length_m":289,"drop_m":65,"maxSlope_deg":20},
+{"id":"1034012492","name":"Easy Rider","difficulty":"easy","path":[[-63,104],[-36,88],[-31,87],[-11,83],[8,88],[25,96],[42,94],[64,84],[94,77],[136,72],[160,72],[178,69],[193,60],[200,49],[201,33],[197,13],[182,-13],[148,-38],[107,-64],[105,-66],[93,-80],[67,-107],[52,-123],[30,-128]],"lit":true,"glade":false,"length_m":548,"drop_m":61,"maxSlope_deg":21},
+{"id":"1034012493","name":"Ellis Hazen","difficulty":"intermediate","path":[[-11,83],[7,64],[43,43],[88,25],[103,15],[111,-6],[112,-38],[107,-64]],"lit":true,"glade":false,"length_m":222,"drop_m":51,"maxSlope_deg":17},
+{"id":"1034012494","name":"","difficulty":"intermediate","path":[[136,72],[133,58],[125,46],[113,32],[103,15]],"lit":false,"glade":false,"length_m":68,"drop_m":10,"maxSlope_deg":16},
+{"id":"1034012495","name":"Glades","difficulty":"advanced","path":[[-31,87],[-25,57],[-15,28],[0,16],[20,12],[41,6],[51,-6],[56,-17],[80,-30],[96,-50],[105,-66]],"lit":false,"glade":true,"length_m":229,"drop_m":53,"maxSlope_deg":25},
+{"id":"1049472636","name":"","difficulty":null,"path":[[-31,136],[-40,143],[-48,145],[-61,144],[-74,138]],"lit":true,"glade":false,"length_m":47,"drop_m":5,"maxSlope_deg":11},
+{"id":"1140674623","name":"Double Trouble","difficulty":"expert","path":[[-62,103],[-79,79],[-86,60],[-86,43],[-80,20],[-67,-1],[-57,-16],[-45,-36]],"lit":false,"glade":false,"length_m":163,"drop_m":36,"maxSlope_deg":30}
+]
+}

@@ -1,0 +1,16 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"lodges": [
+{"id":"lodge-way-871610061","name":"Base Lodge","point":[2400,-355],"description":"At the north end of the T-bar, off Lee Road. 2801 Lee Road, Lee, ME","services":"Check with the ski area for lift and lodge hours.","url":"https://www.facebook.com/profile.php?id=100063549221774"}
+],
+"places": [
+{"id":"station-242224544","name":"T-bar top","kind":"station","point":[2523,229]}
+],
+"buildings": [
+{"path":[[2207,-370],[2219,-368],[2221,-380],[2210,-383],[2207,-370]]},
+{"name":"Base Lodge","path":[[2413,-351],[2413,-361],[2387,-360],[2388,-350],[2413,-351]]},
+{"path":[[2878,-149],[2867,-151],[2866,-144],[2876,-142],[2878,-149]]},
+{"path":[[2861,-150],[2845,-155],[2841,-144],[2857,-138],[2861,-150]]}
+]
+}

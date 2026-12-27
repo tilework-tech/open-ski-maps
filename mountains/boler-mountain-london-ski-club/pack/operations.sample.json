@@ -1,0 +1,6 @@
+{
+"illustrative": true,
+"source": "Illustrative operations and waits",
+"today": {"lifts":{"257836837":{"open":true,"wait_min":0},"257836838":{"open":true,"wait_min":7},"1020326888":{"open":true,"wait_min":12},"1020326889":{"open":true,"wait_min":1}},"closedTrails":["275134558"]},
+"previous": {"lifts":{"257836837":{"open":false},"257836838":{"open":true,"wait_min":12},"1020326888":{"open":true,"wait_min":1},"1020326889":{"open":true,"wait_min":3}},"closedTrails":["1020326893"]}
+}

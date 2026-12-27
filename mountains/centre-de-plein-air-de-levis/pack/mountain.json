@@ -1,0 +1,244 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "centre-de-plein-air-de-levis",
+  "slug": "centre-de-plein-air-de-levis",
+  "name": "Centre de plein air de Lévis",
+  "region": "Ice Coast",
+  "state": "Québec",
+  "country": "CA",
+  "website": "https://www.centredepleinairdelevis.com/",
+  "center": [
+    46.82079,
+    -71.15858
+  ],
+  "bounds": [
+    -71.23720672656101,
+    46.76681731827286,
+    -71.07995327343899,
+    46.87476268172715
+  ],
+  "timezone": "America/Toronto",
+  "projection": {
+    "origin": [
+      46.82079,
+      -71.15858
+    ],
+    "metersPerDegree": [
+      111167.35,
+      76309.93
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 93,
+    "base_m": 54
+  },
+  "stats": {
+    "lifts": 2,
+    "trails": 9,
+    "vertical_m": 39,
+    "trailLength_km": 1.9,
+    "easy": 2,
+    "intermediate": 2,
+    "advanced": 2,
+    "expert": 0,
+    "glades": 2,
+    "lit": 0,
+    "longestRun_m": 457
+  },
+  "nightSkiing": {
+    "available": null,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Chalet",
+      "point": [
+        -91,
+        -83
+      ]
+    },
+    {
+      "name": "Summit",
+      "point": [
+        82,
+        13
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        -30,
+        33
+      ],
+      "elevation_m": 62.258064516129025,
+      "eye": [
+        -300,
+        201,
+        -196
+      ],
+      "icon": "peak",
+      "width_m": 514,
+      "narrow": {
+        "target": [
+          -34,
+          45
+        ],
+        "elevation_m": 62.90322580645159,
+        "eye": [
+          -416,
+          279,
+          -238
+        ]
+      }
+    },
+    {
+      "name": "Chalet",
+      "target": [
+        -105,
+        -88
+      ],
+      "elevation_m": 56.45161290322585,
+      "eye": [
+        64,
+        114,
+        138
+      ],
+      "icon": "camera",
+      "width_m": 238
+    },
+    {
+      "name": "Pitch",
+      "target": [
+        -5,
+        16
+      ],
+      "elevation_m": 75.16129032258061,
+      "eye": [
+        0,
+        620,
+        140
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 795
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        -5,
+        16
+      ],
+      "elevation_m": 75.16129032258061,
+      "eye": [
+        0,
+        4600,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 5750
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        46.820673,
+        -71.157505
+      ],
+      "elevation_m": 93
+    },
+    "base": {
+      "coordinates": [
+        46.821528,
+        -71.159392
+      ],
+      "elevation_m": 54
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Lidar from NRCan HRDEM. Contains information licensed under the Open Government Licence – Canada",
+      "url": "https://open.canada.ca/data/dataset/957782bf-847c-4644-a757-e383c0057995",
+      "license": "OGL-Canada-2.0"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS",
+      "url": "https://registry.opendata.aws/terrain-tiles/"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T17:15:00.000Z",
+    "by": "Wave 92 · convert/export.mjs",
+    "osm": "2026-12-27T17:14:07Z",
+    "elevation": [
+      "https://canelevation-dem.s3.ca-central-1.amazonaws.com/hrdem-lidar/QC-Quebec_Levis_2017-1m-dtm.tif",
+      "https://canelevation-dem.s3.ca-central-1.amazonaws.com/hrdem-lidar/NRCAN-FHIMP_PICAI_QC_SaguenayLacStJeanMontmorency_2023-1m-dtm.tif",
+      "https://canelevation-dem.s3.ca-central-1.amazonaws.com/hrdem-lidar/NRCAN-FHIMP_PICAI_JacquesCartier_duGouffre_2022-1m-dtm.tif",
+      "https://canelevation-dem.s3.ca-central-1.amazonaws.com/hrdem-lidar/QC-600019_55_ChAppalachesBasStLaurent_MTM7_2019_20-1m-dtm.tif",
+      "https://canelevation-dem.s3.ca-central-1.amazonaws.com/hrdem-lidar/QC-Chaudiere_Etchemin_2019-1m-dtm.tif",
+      "https://canelevation-dem.s3.ca-central-1.amazonaws.com/hrdem-lidar/QC-600015-34-1m-dtm.tif",
+      "https://canelevation-dem.s3.ca-central-1.amazonaws.com/hrdem-lidar/QC-600013-29_Quebec_CotedeBeaupre-1m-dtm.tif",
+      "https://canelevation-dem.s3.ca-central-1.amazonaws.com/hrdem-lidar/QC-600011-06_Chaudiere_Appalaches_2011-1m-dtm.tif"
+    ],
+    "warnings": [
+      "Operations and waits are illustrative. Stream coverage may be incomplete. Check local closures and access."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

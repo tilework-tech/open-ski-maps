@@ -1,0 +1,175 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "do-mi-ski",
+  "name": "Do-Mi-Ski Ski Area",
+  "slug": "do-mi-ski",
+  "region": "Ice Coast",
+  "state": "Québec",
+  "country": "CA",
+  "website": "https://www.domiski.com/",
+  "center": [
+    48.89278,
+    -72.23692
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -72.23866,
+    48.89118,
+    -72.23447,
+    48.89425
+  ],
+  "elevation": {
+    "summit_m": 165,
+    "base_m": 117
+  },
+  "lifts": {
+    "582019958": {
+      "name": "Télésiège triple",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "582021838": null
+  },
+  "lodges": {
+    "582021841": {
+      "name": "Pavillon d’accueil · site approximatif",
+      "description": "Approximate historical site near the tubing area.",
+      "dining": "The pavilion is being replaced. Check arrival instructions and services with Do-Mi-Ski.",
+      "services": "Rang Saint-Luc · Dolbeau-Mistassini",
+      "url": "https://www.domiski.com/"
+    }
+  },
+  "places": {
+    "Sommet": {
+      "kind": "station",
+      "coordinates": [
+        48.893751,
+        -72.235665
+      ]
+    }
+  },
+  "roads": [
+    "Boulevard Wallberg",
+    "Boulevard Panoramique",
+    "Boulevard Saint-Michel",
+    "Boulevard Vézina",
+    "Boulevard des Pères",
+    "Rang Saint-Luc",
+    "Route 169",
+    "Rue De Quen",
+    "8e Avenue"
+  ],
+  "areas": [
+    {
+      "name": "Chalet",
+      "coordinates": [
+        48.892151,
+        -72.23842
+      ]
+    },
+    {
+      "name": "Summit",
+      "coordinates": [
+        48.893751,
+        -72.235665
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        15,
+        -5
+      ],
+      "elevation_m": 130,
+      "eye": [
+        -166,
+        243,
+        425
+      ],
+      "icon": "peak",
+      "width_m": 646,
+      "narrow": {
+        "target": [
+          28,
+          0
+        ],
+        "elevation_m": 130,
+        "eye": [
+          -204,
+          304,
+          564
+        ]
+      }
+    },
+    {
+      "name": "Chalet",
+      "target": [
+        -110,
+        70
+      ],
+      "elevation_m": 120.32258064516134,
+      "eye": [
+        64,
+        114,
+        138
+      ],
+      "icon": "camera",
+      "width_m": 238
+    },
+    {
+      "name": "Pitch",
+      "target": [
+        62,
+        3
+      ],
+      "elevation_m": 140.9677419354839,
+      "eye": [
+        0,
+        620,
+        140
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 795
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        62,
+        3
+      ],
+      "elevation_m": 140.9677419354839,
+      "eye": [
+        0,
+        4600,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 5750
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        48.893751,
+        -72.235665
+      ],
+      "elevation_m": 165
+    },
+    "base": {
+      "coordinates": [
+        48.891836,
+        -72.237002
+      ],
+      "elevation_m": 118
+    },
+    "nws": null
+  }
+}

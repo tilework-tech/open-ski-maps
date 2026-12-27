@@ -1,0 +1,9 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"386857722","name":"Tapis magique","path":[[-218,-44],[-161,75]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":23,"minutes":3.2,"estimated":true,"terminal":"plain"},
+{"id":"386857723","name":"T-bar nord","path":[[-172,-132],[140,132]],"archetype":"surface","surface":"t-bar","seats":2,"detachable":false,"rise_m":84,"minutes":3,"estimated":true,"terminal":"plain"},
+{"id":"386857724","name":"T-bar sud","path":[[-175,-127],[138,136]],"archetype":"surface","surface":"t-bar","seats":2,"detachable":false,"rise_m":84,"minutes":3,"estimated":true,"terminal":"plain"}
+]
+}

@@ -1,0 +1,8 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"1220632617","name":"T-Bar Tow Lift","path":[[31,193],[-116,-160]],"archetype":"surface","surface":"t-bar","seats":2,"detachable":false,"rise_m":93,"minutes":2.8,"estimated":true,"terminal":"plain"},
+{"id":"1220632618","name":"Grip Tow Lift","path":[[14,261],[127,224]],"archetype":"surface","surface":"rope","seats":1,"detachable":false,"rise_m":16,"minutes":0.9,"estimated":true,"terminal":"plain"}
+]
+}

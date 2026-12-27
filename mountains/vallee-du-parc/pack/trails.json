@@ -1,0 +1,9 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"317053803","name":"Versant Expert · ouest","difficulty":"advanced","path":[[-508,-224],[-487,-191],[-455,-158],[-427,-130],[-406,-103],[-376,-71],[-347,-48],[-324,-37],[-291,-6],[-254,41],[-233,60],[-183,78],[-129,104],[-71,108],[-45,104]],"lit":false,"glade":false,"length_m":611,"drop_m":121,"maxSlope_deg":33},
+{"id":"317133666","name":"Versant Expert · est","difficulty":"intermediate","path":[[-502,-239],[-394,-216],[-288,-200],[-228,-187],[-190,-164],[-103,-59],[10,68]],"lit":false,"glade":false,"length_m":644,"drop_m":124,"maxSlope_deg":25},
+{"id":"317326302","name":"Cap Breton","difficulty":"novice","path":[[-359,-741],[-221,-712],[-147,-683],[-65,-639],[-28,-624],[39,-632],[74,-634],[126,-603],[167,-561],[196,-509],[222,-444],[233,-367],[232,-257],[229,-151]],"lit":false,"glade":false,"length_m":1009,"drop_m":142,"maxSlope_deg":22}
+]
+}

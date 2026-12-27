@@ -1,0 +1,8 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"261410063","name":"Handle Tow","path":[[327,28],[267,145]],"archetype":"surface","surface":"rope","seats":1,"detachable":false,"rise_m":29,"minutes":1,"estimated":true,"terminal":"plain"},
+{"id":"261410064","name":"T-Bar","path":[[153,-7],[53,385]],"archetype":"surface","surface":"t-bar","seats":2,"detachable":false,"rise_m":125,"minutes":3.1,"estimated":true,"terminal":"plain"}
+]
+}

@@ -1,0 +1,13 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"256778782","name":"Lift 1","path":[[436,74],[392,96],[352,116],[310,137],[267,159],[220,183],[176,205],[157,215]],"archetype":"quad","seats":4,"detachable":false,"rise_m":49,"minutes":2.3,"estimated":true,"terminal":"plain"},
+{"id":"256778783","name":"Lift 2","path":[[432,67],[388,89],[348,110],[307,131],[264,153],[218,176],[173,199],[153,209]],"archetype":"quad","seats":4,"detachable":false,"rise_m":49,"minutes":2.3,"estimated":true,"terminal":"plain"},
+{"id":"256778784","name":"Ram Quad","path":[[284,12],[254,47],[224,81],[202,108],[175,139],[148,168],[116,204]],"archetype":"quad","seats":4,"detachable":false,"rise_m":55,"minutes":1.9,"estimated":true,"terminal":"plain"},
+{"id":"256778785","name":"Lift 5","path":[[-73,-198],[-51,-155],[-31,-115],[-12,-75],[10,-32],[32,13],[56,62],[81,113],[106,165]],"archetype":"triple","seats":3,"detachable":false,"rise_m":56,"minutes":3,"estimated":true,"terminal":"plain"},
+{"id":"256778786","name":"Lift 4","path":[[-15,-184],[13,-128],[39,-72],[58,-33]],"archetype":"triple","seats":3,"detachable":false,"rise_m":18,"minutes":1.2,"estimated":true,"terminal":"plain"},
+{"id":"256778788","name":"Handle Tow","path":[[-97,-185],[-35,-39]],"archetype":"surface","surface":"rope","seats":1,"detachable":false,"rise_m":17,"minutes":1.2,"estimated":true,"terminal":"plain"},
+{"id":"256778790","name":"Carpet Lift","path":[[177,-64],[75,-102]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":11,"minutes":2.6,"estimated":true,"terminal":"plain"}
+]
+}

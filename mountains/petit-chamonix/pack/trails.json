@@ -1,0 +1,20 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"517076948","name":"Le Short-Cut","difficulty":"intermediate","path":[[-413,166],[-327,130],[-281,110]],"lit":false,"glade":false,"length_m":145,"drop_m":22,"maxSlope_deg":28},
+{"id":"517076950","name":"Les Bosses","difficulty":"advanced","path":[[-257,145],[-228,155],[-166,171],[-123,166],[-100,168]],"lit":false,"glade":false,"length_m":169,"drop_m":49,"maxSlope_deg":24},
+{"id":"517076953","name":"L'inter","difficulty":"intermediate","path":[[-327,130],[-300,127],[-279,132],[-257,145],[-248,169],[-239,179],[-177,189]],"lit":false,"glade":false,"length_m":179,"drop_m":28,"maxSlope_deg":23},
+{"id":"517076956","name":"L'inter","difficulty":"intermediate","path":[[-336,161],[-309,169],[-286,182],[-266,188],[-243,191]],"lit":false,"glade":false,"length_m":102,"drop_m":20,"maxSlope_deg":25},
+{"id":"517076959","name":"L'inter","difficulty":"intermediate","path":[[-403,223],[-356,195],[-326,202],[-284,200],[-243,191],[-177,189],[-83,181]],"lit":false,"glade":false,"length_m":340,"drop_m":78,"maxSlope_deg":23},
+{"id":"517076962","name":"La Pic","difficulty":"advanced","path":[[-281,110],[-252,124],[-242,132],[-221,124],[-210,120],[-175,123],[-159,137],[-143,149],[-100,168]],"lit":false,"glade":false,"length_m":210,"drop_m":49,"maxSlope_deg":33},
+{"id":"517076965","name":"Le Fer-à-Cheval","difficulty":"easy","path":[[-459,275],[-403,223],[-336,161],[-300,127],[-281,110],[-252,82],[-198,24],[-180,8],[-158,6],[-148,18],[-141,27]],"lit":false,"glade":false,"length_m":442,"drop_m":67,"maxSlope_deg":29},
+{"id":"517076968","name":"La Panoramique","difficulty":"intermediate","path":[[-459,275],[-413,166],[-329,96],[-226,10],[-164,-10],[-144,-4],[-141,27],[-138,118],[-126,148],[-100,168],[-83,181],[-20,210]],"lit":false,"glade":false,"length_m":735,"drop_m":101,"maxSlope_deg":41},
+{"id":"517076971","name":"Les Entreprises Armand-Lagacé et fils","difficulty":"intermediate","path":[[-459,275],[-384,248],[-166,220],[-20,210],[1,218],[25,239]],"lit":false,"glade":false,"length_m":513,"drop_m":105,"maxSlope_deg":21},
+{"id":"517076974","name":"Uniprix","difficulty":"intermediate","path":[[-461,298],[-41,269]],"lit":false,"glade":false,"length_m":433,"drop_m":100,"maxSlope_deg":27},
+{"id":"517076977","name":"Snow Parc","difficulty":"intermediate","path":[[-461,298],[-409,336],[-348,341],[-225,323],[-41,269]],"lit":false,"glade":false,"length_m":453,"drop_m":100,"maxSlope_deg":25},
+{"id":"517076980","name":"Le Sous-Bois","difficulty":"advanced","path":[[-463,313],[-455,381],[-428,414],[-371,420],[-330,404],[-268,371]],"lit":false,"glade":true,"length_m":289,"drop_m":56,"maxSlope_deg":31},
+{"id":"517076983","name":"Caserne 83","difficulty":"advanced","path":[[-463,313],[-404,352],[-350,373],[-284,365],[-216,343],[-247,355]],"lit":false,"glade":false,"length_m":308,"drop_m":71,"maxSlope_deg":36},
+{"id":"517076987","name":"Chemin de la Reserve-Faunique","difficulty":"easy","path":[[-459,275],[-461,298],[-463,313],[-472,415],[-493,472],[-521,526],[-520,540],[-507,538],[-460,515],[-416,496],[-357,464],[-301,397],[-268,371],[-256,363],[-247,355],[-157,321],[-41,269],[25,239]],"lit":false,"glade":false,"length_m":916,"drop_m":106,"maxSlope_deg":36}
+]
+}

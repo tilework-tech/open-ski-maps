@@ -1,0 +1,54 @@
+[
+  {
+    "id": "boogie-mountain-1",
+    "targetType": "pin",
+    "category": "access",
+    "title": "At the base",
+    "body": "The community chalet sits between the parking area and the T-bar. Its outline is approximate, traced from the federal lidar roof survey.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T17:17:00Z",
+    "coordinates": [
+      46.240391,
+      -81.774224
+    ]
+  },
+  {
+    "id": "boogie-mountain-2",
+    "targetType": "pin",
+    "category": "tip",
+    "title": "Learning to ski",
+    "body": "The hill offers lessons and equipment rentals. Ask at the base about the rope tow. Only the T-bar has a verified mapped alignment.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T17:17:00Z",
+    "coordinates": [
+      46.240391,
+      -81.774224
+    ]
+  },
+  {
+    "id": "boogie-mountain-3",
+    "targetType": "pin",
+    "category": "tip",
+    "title": "A local name",
+    "body": "The ski club named the hill for Armand “Mr. Boogie” Bourguignon, one of its founders.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T17:17:00Z",
+    "coordinates": [
+      46.240391,
+      -81.774224
+    ]
+  },
+  {
+    "id": "boogie-mountain-4",
+    "targetType": "pin",
+    "category": "tip",
+    "title": "Evening sessions",
+    "body": "The club lists night tickets. Individual runs lack lighting tags, so check the posted evening terrain at the hill.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T17:17:00Z",
+    "coordinates": [
+      46.240391,
+      -81.774224
+    ]
+  }
+]

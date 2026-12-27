@@ -1,0 +1,13 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors · Approximate base roof from NRCan surface and terrain heights · Open Government Licence – Canada",
+"lodges": [
+{"id":"lodge-way-1580819828","name":"Kiwissa warming area","point":[-3,288],"description":"Near the foot of the Grip Tow. The pin marks a surveyed roof near the chalet symbol.","dining":"The township lists a warming trailer and fire pit. Check the opening notice before visiting.","services":"Manitouwadge, Ontario","url":"https://www.manitouwadge.ca/recreation-and-culture/kiwissa-ski-hill/"}
+],
+"places": [
+{"id":"station-1220632617","name":"Summit","kind":"station","point":[-116,-160]}
+],
+"buildings": [
+{"name":"Kiwissa warming area","path":[[-4,298],[-11,282],[-2,278],[4,294],[-4,298]]}
+]
+}

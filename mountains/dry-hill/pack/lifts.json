@@ -1,0 +1,9 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"256497226","name":"Double Chair","path":[[83,-139],[83,-108],[81,-69],[78,-12],[77,53],[76,96],[65,292]],"archetype":"double","seats":2,"detachable":false,"rise_m":85,"minutes":3.2,"estimated":true,"terminal":"plain"},
+{"id":"256497283","name":"T-Bar","path":[[-18,-130],[-22,-121],[-43,-84],[-78,-18],[-114,47],[-146,103],[-183,160]],"archetype":"surface","surface":"t-bar","seats":2,"detachable":false,"rise_m":76,"minutes":2.5,"estimated":true,"terminal":"plain"},
+{"id":"1546782150","name":"Magic Carpet","path":[[147,-120],[147,-63]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":5,"minutes":1.4,"estimated":true,"terminal":"plain"}
+]
+}

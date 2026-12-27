@@ -1,0 +1,244 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "appalachian-mountain",
+  "slug": "appalachian-mountain",
+  "name": "Appalachian Ski Mountain",
+  "region": "Ice Coast",
+  "state": "North Carolina",
+  "country": "US",
+  "website": "https://appskimtn.com/",
+  "center": [
+    36.17416,
+    -81.66264
+  ],
+  "bounds": [
+    -81.72933260267881,
+    36.120087434617254,
+    -81.59594739732118,
+    36.22823256538275
+  ],
+  "timezone": "America/New_York",
+  "projection": {
+    "origin": [
+      36.17416,
+      -81.66264
+    ],
+    "metersPerDegree": [
+      110962,
+      89965
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 1194,
+    "base_m": 1112
+  },
+  "stats": {
+    "lifts": 6,
+    "trails": 12,
+    "vertical_m": 82,
+    "trailLength_km": 2,
+    "easy": 3,
+    "intermediate": 4,
+    "advanced": 6,
+    "expert": 0,
+    "glades": 0,
+    "areas": 1,
+    "lit": 13,
+    "longestRun_m": 511
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Lodge",
+      "point": [
+        3,
+        -43
+      ]
+    },
+    {
+      "name": "Summit",
+      "point": [
+        -184,
+        336
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Appalachian",
+      "target": [
+        -119,
+        144
+      ],
+      "elevation_m": 1151.2903225806451,
+      "eye": [
+        325,
+        590,
+        -840
+      ],
+      "width_m": 1346,
+      "narrow": {
+        "target": [
+          -136,
+          167
+        ],
+        "elevation_m": 1157.0967741935483,
+        "eye": [
+          470,
+          903,
+          -1390
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Base",
+      "target": [
+        0,
+        16
+      ],
+      "elevation_m": 1117.0967741935483,
+      "eye": [
+        124,
+        217,
+        -300
+      ],
+      "width_m": 488,
+      "icon": "camera"
+    },
+    {
+      "name": "Summit",
+      "target": [
+        -119,
+        144
+      ],
+      "elevation_m": 1151.2903225806451,
+      "eye": [
+        -325,
+        590,
+        840
+      ],
+      "width_m": 1346,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        -119,
+        144
+      ],
+      "elevation_m": 1151.2903225806451,
+      "eye": [
+        0,
+        1080,
+        -1
+      ],
+      "width_m": 1350,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        36.171132,
+        -81.664685
+      ],
+      "elevation_m": 1192
+    },
+    "base": {
+      "coordinates": [
+        36.174106,
+        -81.662985
+      ],
+      "elevation_m": 1114
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/RNK/18,14/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KGEV/observations?limit=500",
+      "label": "NWS Blacksburg and KGEV"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Forest gaps filled from ESA WorldCover 2021 v200",
+      "url": "https://esa-worldcover.org/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo · NWS Blacksburg and KGEV",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T15:24:25.366Z",
+    "by": "convert/convert.mjs",
+    "osm": "2026-12-27T15:16:21Z",
+    "elevation": [
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NC_Phase5_2018_A18/TIFF/USGS_1M_17_x43y400_NC_Phase5_2018_A18.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NC_Phase5_2018_A18/TIFF/USGS_1M_17_x44y400_NC_Phase5_2018_A18.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NC_Phase5_2018_A18/TIFF/USGS_1M_17_x43y401_NC_Phase5_2018_A18.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NC_Phase5_2018_A18/TIFF/USGS_1M_17_x44y401_NC_Phase5_2018_A18.tif"
+    ],
+    "warnings": [
+      "Operations and waits are illustrative. Check posted access and closures. Terrain alerts lack field verification."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

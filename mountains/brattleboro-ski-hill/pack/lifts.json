@@ -1,0 +1,7 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"759654786","name":"Living Memorial Park T-Bar","path":[[0,-199],[-1,-186],[-2,-177],[-23,151],[-24,160]],"archetype":"surface","surface":"t-bar","seats":2,"detachable":false,"rise_m":50,"minutes":2.6,"estimated":true,"terminal":"plain"}
+]
+}

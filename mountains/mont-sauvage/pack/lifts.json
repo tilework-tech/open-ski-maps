@@ -1,0 +1,7 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"786073022","name":"T-Bar · Mont Sauvage","path":[[-22,-372],[-15,-334],[-6,-284],[5,-224],[15,-166],[24,-116],[32,-75],[40,-30],[46,4],[58,71],[60,83],[65,109],[73,154]],"archetype":"surface","surface":"t-bar","seats":3,"detachable":false,"rise_m":125,"minutes":4,"estimated":true,"terminal":"plain"}
+]
+}

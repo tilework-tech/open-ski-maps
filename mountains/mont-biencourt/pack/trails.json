@@ -1,0 +1,16 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"354190888","name":"La Bienvenue","difficulty":"easy","path":[[-126,222],[-95,236],[-42,279],[-3,293],[44,292],[115,271],[172,262]],"lit":false,"glade":false,"length_m":332,"drop_m":76,"maxSlope_deg":17},
+{"id":"354190889","name":"La Bossue","difficulty":"advanced","path":[[-263,-9],[-237,7],[-99,26],[21,46],[146,73],[261,108]],"lit":false,"glade":false,"length_m":557,"drop_m":135,"maxSlope_deg":28},
+{"id":"354190890","name":"La Familiale","difficulty":"easy","path":[[-304,11],[-306,34],[-287,85],[-257,107],[-208,131],[-126,222],[-101,277],[-69,358],[-44,374],[-24,377],[36,367],[89,333],[172,262],[196,242],[220,210],[252,167],[271,140]],"lit":false,"glade":false,"length_m":891,"drop_m":135,"maxSlope_deg":16},
+{"id":"354190891","name":"La Nouvelle","difficulty":"advanced","path":[[-243,-28],[-167,-33],[-67,-59],[-2,-64],[54,-44],[124,-8],[197,24]],"lit":false,"glade":false,"length_m":479,"drop_m":123,"maxSlope_deg":22},
+{"id":"354190892","name":"La Panoramique","difficulty":"intermediate","path":[[-306,34],[-268,46],[-151,80],[-25,109],[100,135],[252,167]],"lit":false,"glade":false,"length_m":590,"drop_m":132,"maxSlope_deg":21},
+{"id":"354190893","name":"La Québécoise","difficulty":"intermediate","path":[[-208,131],[-182,130],[-111,165],[-22,192],[32,213],[78,218],[174,207],[220,210]],"lit":false,"glade":false,"length_m":458,"drop_m":105,"maxSlope_deg":18},
+{"id":"354190894","name":"La Sournoise","difficulty":"advanced","path":[[-121,-283],[-85,-303],[-44,-322],[-16,-320],[0,-311],[65,-237],[104,-211],[134,-209]],"lit":false,"glade":false,"length_m":319,"drop_m":78,"maxSlope_deg":33},
+{"id":"354190895","name":"La Traverse","difficulty":"intermediate","path":[[-302,3],[-263,-9],[-243,-28],[-196,-87],[-157,-114],[-102,-142],[-47,-138],[51,-117],[97,-93],[161,-13],[197,24],[214,42],[251,83]],"lit":false,"glade":false,"length_m":711,"drop_m":135,"maxSlope_deg":25},
+{"id":"354190896","name":"La Voisine","difficulty":"intermediate","path":[[-196,-87],[-157,-150],[-136,-189],[-126,-237],[-123,-250],[-121,-283],[-120,-316],[-107,-346],[-97,-358],[-50,-372],[-18,-371],[12,-358],[49,-330],[89,-254],[134,-209],[149,-194],[187,-139],[218,-53],[233,-3],[245,38],[251,83],[261,108],[273,134]],"lit":false,"glade":false,"length_m":992,"drop_m":127,"maxSlope_deg":27},
+{"id":"354190897","name":"Le Casse-cou","difficulty":"advanced","path":[[-126,-237],[-86,-238],[11,-209],[96,-173],[133,-112],[169,-53],[208,-17],[233,-3]],"lit":false,"glade":false,"length_m":472,"drop_m":105,"maxSlope_deg":35}
+]
+}

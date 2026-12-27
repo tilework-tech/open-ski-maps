@@ -1,0 +1,12 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"257834510","name":"Polar","path":[[149,-123],[104,-102],[22,-65],[-59,-27],[-138,9],[-244,58],[-325,95],[-366,115],[-386,124]],"archetype":"quad","seats":4,"detachable":false,"rise_m":79,"minutes":4.3,"estimated":true,"terminal":"plain"},
+{"id":"257834512","name":"Old Quad","path":[[187,-94],[170,-36],[154,17],[129,101],[106,178],[78,274],[52,360]],"archetype":"quad","seats":4,"detachable":false,"rise_m":79,"minutes":3.5,"estimated":true,"terminal":"plain"},
+{"id":"257834513","name":"Mika","path":[[229,-81],[211,-29],[198,8],[171,89],[150,148],[121,232],[94,311],[84,340],[79,355]],"archetype":"quad","seats":4,"detachable":false,"rise_m":79,"minutes":3.4,"estimated":true,"terminal":"plain"},
+{"id":"321388116","name":"Rope Tow","path":[[130,-174],[121,-187],[76,-248]],"archetype":"surface","surface":"rope","seats":1,"detachable":false,"rise_m":11,"minutes":0.7,"estimated":true,"terminal":"plain"},
+{"id":"780624907","name":"Carpet Lift","path":[[99,-117],[32,-86]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":7,"minutes":1.8,"estimated":true,"terminal":"plain"},
+{"id":"885174211","name":"Handle tow","path":[[166,-75],[55,-21]],"archetype":"surface","surface":"rope","seats":1,"detachable":false,"rise_m":12,"minutes":0.9,"estimated":true,"terminal":"plain"}
+]
+}

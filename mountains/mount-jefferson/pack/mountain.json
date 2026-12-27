@@ -1,0 +1,250 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "mount-jefferson",
+  "slug": "mount-jefferson",
+  "name": "Mount Jefferson Ski Area",
+  "region": "Ice Coast",
+  "state": "Maine",
+  "country": "US",
+  "website": "https://www.facebook.com/profile.php?id=100063549221774",
+  "center": [
+    45.35433,
+    -68.3143844
+  ],
+  "bounds": [
+    -68.39095505557242,
+    45.3003435505988,
+    -68.23781374442757,
+    45.4083164494012
+  ],
+  "timezone": "America/New_York",
+  "projection": {
+    "origin": [
+      45.35433,
+      -68.3143844
+    ],
+    "metersPerDegree": [
+      111139,
+      78359
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 229,
+    "base_m": 127
+  },
+  "stats": {
+    "lifts": 1,
+    "trails": 10,
+    "vertical_m": 102,
+    "trailLength_km": 4.4,
+    "easy": 3,
+    "intermediate": 4,
+    "advanced": 1,
+    "expert": 2,
+    "glades": 0,
+    "areas": 0,
+    "lit": 0,
+    "longestRun_m": 750
+  },
+  "nightSkiing": {
+    "available": null,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Lodge",
+      "point": [
+        2400,
+        -355
+      ]
+    },
+    {
+      "name": "Summit",
+      "point": [
+        2523,
+        229
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Overview",
+      "target": [
+        2382,
+        -21
+      ],
+      "elevation_m": 167.4193548387097,
+      "eye": [
+        -627,
+        627,
+        -756
+      ],
+      "width_m": 1457,
+      "narrow": {
+        "target": [
+          2401,
+          -58
+        ],
+        "elevation_m": 170,
+        "eye": [
+          -141,
+          781,
+          -1030
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Base",
+      "target": [
+        2422,
+        -320
+      ],
+      "elevation_m": 137.0967741935484,
+      "eye": [
+        -70,
+        160,
+        -305
+      ],
+      "width_m": 439,
+      "icon": "camera"
+    },
+    {
+      "name": "Summit",
+      "target": [
+        2525,
+        225
+      ],
+      "elevation_m": 227.4193548387097,
+      "eye": [
+        -60,
+        175,
+        -275
+      ],
+      "width_m": 414,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        2500,
+        -20
+      ],
+      "elevation_m": 179.03225806451616,
+      "eye": [
+        0,
+        1210,
+        1
+      ],
+      "width_m": 1513,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        45.35227,
+        -68.282186
+      ],
+      "elevation_m": 229
+    },
+    "base": {
+      "coordinates": [
+        45.357227,
+        -68.283514
+      ],
+      "elevation_m": 128
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/CAR/77,103/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KMLT/observations?limit=500",
+      "label": "NWS Caribou and KMLT"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo · NWS Caribou and KMLT",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T16:12:35.165Z",
+    "by": "convert/convert.mjs",
+    "osm": "2026-12-27T16:08:04Z",
+    "elevation": [
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/ME_EasternME_2017_A17/TIFF/USGS_1M_19_x55y502_ME_EasternME_2017_A17.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/ME_EasternME_2017_A17/TIFF/USGS_1M_19_x55y503_ME_EasternME_2017_A17.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/ME_EasternME_2017_A17/TIFF/USGS_1M_19_x54y503_ME_EasternME_2017_A17.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/ME_Eastern_B2_2017/TIFF/USGS_one_meter_x54y502_ME_Eastern_B2_2017.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/ME_Eastern_B2_2017/TIFF/USGS_one_meter_x55y502_ME_Eastern_B2_2017.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/ME_Eastern_B2_2017/TIFF/USGS_one_meter_x55y503_ME_Eastern_B2_2017.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/ME_Eastern_B2_2017/TIFF/USGS_one_meter_x54y503_ME_Eastern_B2_2017.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/ME_MidCentral_B23/TIFF/USGS_1M_19_x54y502_ME_MidCentral_B23.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/Maine_and_Massachusetts_QL1_and_QL2_LiDAR_BAA/TIFF/USGS_1M_19_x54y502_Maine_and_Massachusetts_QL1_and_QL2_LiDAR_BAA.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/ME_EasternME_2017_A17/ME_Eastern_B2_2017/TIFF/USGS_OPR_ME_EasternME_2017_A17_19TEL549020.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/ME_EasternME_2017_A17/ME_Eastern_B2_2017/TIFF/USGS_OPR_ME_EasternME_2017_A17_19TEL549022.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/ME_EasternME_2017_A17/ME_Eastern_B2_2017/TIFF/USGS_OPR_ME_EasternME_2017_A17_19TEL549023.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/ME_EasternME_2017_A17/ME_Eastern_B2_2017/TIFF/USGS_OPR_ME_EasternME_2017_A17_19TEL549025.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/ME_EasternME_2017_A17/ME_Eastern_B2_2017/TIFF/USGS_OPR_ME_EasternME_2017_A17_19TEL549026.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/ME_EasternME_2017_A17/ME_Eastern_B2_2017/TIFF/USGS_OPR_ME_EasternME_2017_A17_19TEL549028.tif"
+    ],
+    "warnings": [
+      "Operations and waits are illustrative. Check posted access and closures. Terrain alerts lack field verification."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

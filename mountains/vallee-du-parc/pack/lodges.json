@@ -1,0 +1,14 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"lodges": [
+{"id":"lodge-way-541617153","name":"Chalet principal","point":[232,-9],"description":"Beside the base of L’Envolée.","dining":"Cafeteria and Resto-Bar 360°.","services":"Shawinigan · Mauricie","url":"https://www.valleeduparc.com/"}
+],
+"places": [
+{"id":"station-317326303","name":"Sommet","kind":"station","point":[-372,-735]}
+],
+"buildings": [
+{"name":"Chalet principal","path":[[245,-40],[254,-30],[235,-13],[242,-6],[244,-7],[250,-1],[243,5],[241,2],[236,7],[232,3],[230,5],[223,-3],[210,9],[201,-1],[215,-14],[213,-17],[225,-28],[228,-25],[245,-40]]},
+{"path":[[273,-26],[290,-7],[278,4],[261,-16],[273,-26]]}
+]
+}

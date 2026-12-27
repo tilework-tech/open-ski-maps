@@ -1,0 +1,247 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "cochrans",
+  "name": "Cochran's Ski Area",
+  "slug": "cochrans",
+  "region": "Ice Coast",
+  "state": "Vermont",
+  "country": "US",
+  "website": "https://cochranskiarea.com/",
+  "center": [
+    44.39279,
+    -72.98173
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -72.98382,
+    44.38935,
+    -72.97987,
+    44.39503
+  ],
+  "elevation": {
+    "summit_m": 216,
+    "base_m": 117
+  },
+  "lifts": {
+    "242648881": {
+      "name": "Mighty Mite",
+      "archetype": "surface",
+      "surface": "rope",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "242648882": {
+      "name": "1100' Rope Tow",
+      "archetype": "surface",
+      "surface": "rope",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "759655562": {
+      "name": "Cochran's T-Bar",
+      "archetype": "surface",
+      "surface": "t-bar",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "corridors": {
+    "7137330": "Catamount Trail"
+  },
+  "routes": {
+    "30752748": {
+      "name": "Honey Hollow Trail",
+      "kind": "tour"
+    },
+    "30754393": {
+      "name": "Honey Hollow Trail",
+      "kind": "tour"
+    },
+    "485160924": {
+      "name": "Honey Hollow Trail",
+      "kind": "tour"
+    },
+    "485160925": {
+      "name": "Honey Hollow Trail",
+      "kind": "tour"
+    },
+    "1127352211": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "1242095528": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "1242095529": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "1242109503": {
+      "name": "Sarah's Surprise",
+      "kind": "tour"
+    },
+    "1242230518": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "1242230519": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "1242230520": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "1242230526": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "1242230527": {
+      "name": "Kasie's Climb",
+      "kind": "tour"
+    }
+  },
+  "lodges": {
+    "695812854": {
+      "name": "Base Lodge",
+      "description": "At the foot of the hill in Richmond, Vermont. 910 Cochran Road, Richmond, VT",
+      "services": "Bring your own gear. The ski area does not rent equipment. Check the daily schedule for lessons and public hours.",
+      "url": "https://cochranskiarea.com/"
+    }
+  },
+  "places": {
+    "Summit": {
+      "kind": "station",
+      "coordinates": [
+        44.389847,
+        -72.981052
+      ]
+    }
+  },
+  "roads": [
+    "West Main Street",
+    "East Main Street",
+    "Cochran Road",
+    "Bridge Street",
+    "Theodore Roosevelt Highway",
+    "Vermont Route 117",
+    "River Road",
+    "Williston Road"
+  ],
+  "areas": [
+    {
+      "name": "Base",
+      "coordinates": [
+        44.395256,
+        -72.982081
+      ]
+    },
+    {
+      "name": "Summit",
+      "coordinates": [
+        44.389847,
+        -72.981052
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Cochran’s",
+      "target": [
+        5,
+        -35
+      ],
+      "elevation_m": 154.5161290322581,
+      "eye": [
+        -322,
+        560,
+        -829
+      ],
+      "width_m": 1314,
+      "narrow": {
+        "target": [
+          -12,
+          20
+        ],
+        "elevation_m": 161.61290322580646,
+        "eye": [
+          -195,
+          716,
+          -1086
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Base",
+      "target": [
+        5,
+        -140
+      ],
+      "elevation_m": 127.41935483870964,
+      "eye": [
+        -100,
+        210,
+        -330
+      ],
+      "width_m": 505,
+      "icon": "camera"
+    },
+    {
+      "name": "Summit",
+      "target": [
+        5,
+        20
+      ],
+      "elevation_m": 161.61290322580646,
+      "eye": [
+        300,
+        530,
+        781
+      ],
+      "width_m": 1238,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        5,
+        20
+      ],
+      "elevation_m": 161.61290322580646,
+      "eye": [
+        0,
+        1148,
+        -1
+      ],
+      "width_m": 1435,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        44.389847,
+        -72.981052
+      ],
+      "elevation_m": 216
+    },
+    "base": {
+      "coordinates": [
+        44.393906,
+        -72.981203
+      ],
+      "elevation_m": 123
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/BTV/97,54/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KBTV/observations?limit=500",
+      "label": "NWS Burlington and KBTV"
+    }
+  }
+}
