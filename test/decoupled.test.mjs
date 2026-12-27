@@ -5,10 +5,12 @@ import { load, slugs } from "./packs.mjs";
 
 const root = new URL("..", import.meta.url).pathname;
 const files = globSync("engine/**/*.{js,css}", { cwd: root });
-// Generic words that many names share. They never identify one mountain.
+// Generic words that many names share, and numbers. They never identify one
+// mountain.
 const common = new Set(
   readFileSync(root + "test/common-words.txt", "utf8").split(/\s+/),
 );
+const generic = (word) => common.has(word) || /^\d+$/.test(word);
 // Split camelCase too, so isPicoLodge cannot slip through.
 const tokens = (text) =>
   text
@@ -47,9 +49,9 @@ function fingerprints(slug) {
   );
   return new Set([
     ...names
-      .filter((n) => n.length > 1 && !n.every((w) => common.has(w)))
+      .filter((n) => n.length > 1 && !n.every(generic))
       .map((n) => n.join(" ")),
-    ...words.filter((w) => w.length > 3 && !common.has(w) && !/^\d+$/.test(w)),
+    ...words.filter((w) => w.length > 3 && !generic(w)),
   ]);
 }
 test("no renderer file names a mountain, run, lift or place from any pack", () => {

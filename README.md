@@ -2,7 +2,7 @@
 
 Open-source 3D maps of ski trails, glades, lifts and backcountry terrain, built by the people who ski them.
 
-[openskimaps.com](https://openskimaps.com) · 149 mountains in 3D from Tennessee to Newfoundland
+[openskimaps.com](https://openskimaps.com) · 209 mountains in 3D from Tennessee to Newfoundland
 
 ![Sunset behind the Killington range](web/public/og.jpg)
 
@@ -50,6 +50,7 @@ npm run dev
 | `npm run check:mountains` | Validates every pack and contributed layer |
 | `npm run test:e2e` | The site in desktop and mobile Chromium. Set `CHROME` to a local Chrome, and `SITE_URL` to test a running build |
 | `npm run test:browser` | The engine in Chrome on every mountain and four screen types. `ONLY=stowe,burke` picks some |
+| `node bench/perf-bench.mjs --engines ../old,.` | Compares the speed and memory of two checkouts. See [bench](bench/README.md) |
 | `npm run test:raster` | Terrain analysis. Run it inside the Python environment |
 | `npm run build` | Builds the self-contained site in `dist/` |
 | `npm run mountain -- <slug>` | Builds a mountain from its `config.json`. Add `--weather` to refresh only the weather |
@@ -62,6 +63,7 @@ npm run dev
 | --- | --- |
 | [web](web) | The website: Vite, TypeScript and Three.js |
 | [engine](engine) | `mountSkiMap(container, pack, options)`, the shared 3D viewer |
+| [bench](bench) | Speed, memory and pixel comparisons between two versions of the engine |
 | [pipeline](pipeline) | Turns a small `config.json` into a map pack |
 | [pack.schema.json](pack.schema.json) | The OpenSkiMountainPack v1 format. Every field is described there |
 | [mountains](mountains) | Per mountain: `config.json` and `notes.json` from people, `pack/` from the builder |

@@ -1,0 +1,193 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "white-hills",
+  "name": "White Hills",
+  "slug": "white-hills",
+  "region": "Ice Coast",
+  "state": "Newfoundland and Labrador",
+  "country": "CA",
+  "website": "https://www.whitehillsresort.com/",
+  "center": [
+    48.16178,
+    -54.04647
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -54.05842,
+    48.15633,
+    -54.04624,
+    48.16582
+  ],
+  "elevation": {
+    "summit_m": 369,
+    "base_m": 209
+  },
+  "lifts": {
+    "257022774": {
+      "name": "Triple Chair",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "257022775": {
+      "name": "Magic Carpet",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "trails": {
+    "1576803618": {
+      "difficulty": null
+    }
+  },
+  "lodges": {
+    "White Hills Day Lodge": {
+      "name": "White Hills Day Lodge",
+      "description": "Beside the triple chair, south of the lift line.",
+      "dining": "Downstairs ticket office, Day Lodge Café and Tips Up Lounge.",
+      "services": "100 White Hills Road, Clarenville, NL",
+      "url": "https://www.whitehillsresort.com/"
+    }
+  },
+  "places": {
+    "Triple Chair · Top": {
+      "kind": "station",
+      "coordinates": [
+        48.161267,
+        -54.054925
+      ]
+    }
+  },
+  "roads": [
+    "Manitoba Drive",
+    "Memorial Drive",
+    "Trans Canada Highway",
+    "White Hills Road",
+    "Balbo Drive",
+    "Shoal Harbour Bridge",
+    "Dark Hole River Bridge",
+    "Harbour Drive",
+    "Shoal Harbour Causeway"
+  ],
+  "areas": [
+    {
+      "name": "Lodge",
+      "coordinates": [
+        48.162257,
+        -54.046457
+      ]
+    },
+    {
+      "name": "Summit",
+      "coordinates": [
+        48.161267,
+        -54.054925
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        -326,
+        62
+      ],
+      "elevation_m": 251.93548387096774,
+      "eye": [
+        1434,
+        1009,
+        -242
+      ],
+      "icon": "peak",
+      "width_m": 2213,
+      "narrow": {
+        "target": [
+          -354,
+          14
+        ],
+        "elevation_m": 270,
+        "eye": [
+          2075,
+          1460,
+          -350
+        ]
+      }
+    },
+    {
+      "name": "Lodge",
+      "target": [
+        0,
+        -53
+      ],
+      "elevation_m": 204.8387096774194,
+      "eye": [
+        290,
+        220,
+        -49
+      ],
+      "icon": "camera",
+      "width_m": 459
+    },
+    {
+      "name": "Pitch",
+      "target": [
+        -365,
+        45
+      ],
+      "elevation_m": 285.48387096774195,
+      "eye": [
+        942,
+        1350,
+        -159
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2067
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        -365,
+        45
+      ],
+      "elevation_m": 285.48387096774195,
+      "eye": [
+        0,
+        7800,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 9750
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        48.161267,
+        -54.054925
+      ],
+      "elevation_m": 368
+    },
+    "base": {
+      "coordinates": [
+        48.162481,
+        -54.047209
+      ],
+      "elevation_m": 211
+    },
+    "nws": null
+  },
+  "attribution": [
+    {
+      "text": "Ground outside lidar coverage from NRCan MRDEM, 30 m. Contains information licensed under the Open Government Licence – Canada",
+      "url": "https://open.canada.ca/data/dataset/18752265-bda3-498c-a4ba-9dfe68cb98da",
+      "license": "OGL-Canada-2.0"
+    }
+  ]
+}

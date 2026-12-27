@@ -129,28 +129,29 @@ export function inspection({
     });
   }
   rebuildMarkers();
-  function placeMarkers(project) {
+  function placeMarkers(project, sizeOf, width, tall) {
     const occupied = [];
     for (const { f, btn } of markers) {
       const [x, z] = midpoint(f);
       const [u, v, behind] = project({ x, y: height(x, z), z, offset: 2 });
-      btn.hidden = !!(
+      const hidden = !!(
         behind ||
         (f.type === "offmap" && !visible(f)) ||
         u < 0 ||
-        u > ui.width() ||
+        u > width ||
         v < 55 ||
-        v > ui.height() - 115
+        v > tall - 115
       );
-      if (btn.hidden) continue;
-      const w = btn.offsetWidth;
-      const left = Math.max(6, Math.min(ui.width() - w - 6, u - w / 2));
+      if (btn.hidden !== hidden) btn.hidden = hidden;
+      if (hidden) continue;
+      const [w, high] = sizeOf(btn);
+      const left = Math.max(6, Math.min(width - w - 6, u - w / 2));
       btn.style.setProperty("--hook", u - left + "px");
       btn.style.transform =
         "translate(" +
         Math.round(left) +
         "px," +
-        Math.round(v - btn.offsetHeight - 15) +
+        Math.round(v - high - 15) +
         "px)";
       occupied.push([u, v, w]);
     }
@@ -253,7 +254,18 @@ export function inspection({
     if (samples.has(f)) return samples.get(f);
     const points = [];
     const add = (x, z) =>
-      points.push({ x, y: height(x, z), z, offset: 2, terrainCheck: true });
+      points.push({
+        x,
+        y: height(x, z),
+        z,
+        offset: 2,
+        terrainCheck: true,
+        // The renderer keeps its last terrain test here.
+        hidden: false,
+        eye: -1,
+        from: 0,
+        due: 0,
+      });
     f.path.forEach(([x, z], i) => {
       if (i) {
         const [a, b] = f.path[i - 1],
@@ -266,11 +278,28 @@ export function inspection({
     samples.set(f, points);
     return points;
   }
-  function project(fn, paths, range = 5000) {
+  function sampleLift(line) {
+    if (!samples.has(line))
+      samples.set(
+        line,
+        line.points.map(({ x, y, z }) => ({ x, y, z, offset: -6 })),
+      );
+    return samples.get(line);
+  }
+  // Each feature keeps its projected points, so dragging allocates nothing.
+  const projected = new Map();
+  function projectAll(points, fn) {
+    let out = projected.get(points);
+    if (!out) projected.set(points, (out = points.map(() => [0, 0, false])));
+    for (let i = 0; i < points.length; i++) fn(points[i], out[i]);
+    return out;
+  }
+  /** `fn` writes [x, y, hidden] for a map point into its second argument. */
+  function project(fn, paths, range = 5000, w = ui.width(), h = ui.height()) {
     distance = range;
-    if (trace.width !== ui.width() || trace.height !== ui.height()) {
-      trace.width = ui.width();
-      trace.height = ui.height();
+    if (trace.width !== w || trace.height !== h) {
+      trace.width = w;
+      trace.height = h;
     }
     projections.clear();
     for (const f of [
@@ -283,10 +312,7 @@ export function inspection({
       ...offmap.filter(visible),
     ]) {
       const line = f.type === "lift" && paths?.find((l) => l.lift === f);
-      const points = line
-        ? line.points.map(({ x, y, z }) => fn({ x, y, z, offset: -6 }))
-        : sample(f).map(fn);
-      projections.set(f, points);
+      projections.set(f, projectAll(line ? sampleLift(line) : sample(f), fn));
     }
     draw();
   }

@@ -1,0 +1,231 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "holiday-mountain",
+  "name": "Holiday Mountain",
+  "slug": "holiday-mountain",
+  "region": "Ice Coast",
+  "state": "New York",
+  "country": "US",
+  "website": "https://skiholidaymtn.com/",
+  "center": [
+    41.62767,
+    -74.61073
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -74.61464,
+    41.62203,
+    -74.60286,
+    41.63103
+  ],
+  "elevation": {
+    "summit_m": 438,
+    "base_m": 324
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "lifts": {
+    "256586168": {
+      "name": "Neversink Triple",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "1227025568": {
+      "name": "Magic Carpet",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "1377606447": {
+      "name": "Turkey Trot Quad",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "1580972985": {
+      "name": "Quickway Triple",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "1592256512": {
+      "name": "Independence Rope Tow",
+      "archetype": "surface",
+      "surface": "rope",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "trails": {
+    "1227016414": {
+      "difficulty": "intermediate"
+    }
+  },
+  "routes": {
+    "219675808": {
+      "name": "Yellow Trail",
+      "kind": "hike"
+    },
+    "219675814": {
+      "name": "Blue Trail East",
+      "kind": "hike"
+    },
+    "235322898": {
+      "name": "Mullet Loop Trail (Red)",
+      "kind": "hike"
+    },
+    "289920091": {
+      "name": "Blue Trail East",
+      "kind": "hike"
+    },
+    "289920093": {
+      "name": "Blue Trail East",
+      "kind": "hike"
+    }
+  },
+  "lodges": {
+    "1227025569": {
+      "name": "South Lodge",
+      "description": "Between the learning area and the Neversink Triple.",
+      "dining": "Guest services, ski school, rentals, cafeteria and Lift Room bar.",
+      "services": "99 Holiday Mountain Road, Monticello, NY",
+      "url": "https://skiholidaymtn.com/"
+    }
+  },
+  "places": {
+    "Turkey Trot summit": {
+      "kind": "station",
+      "coordinates": [
+        41.624817,
+        -74.603543
+      ]
+    }
+  },
+  "roads": [
+    "Holiday Mountain Trail",
+    "Pleasant Street",
+    "Holiday Mountain Road",
+    "Broadway",
+    "State Highway 42"
+  ],
+  "areas": [
+    {
+      "name": "Base lodge",
+      "coordinates": [
+        41.6265,
+        -74.610862
+      ]
+    },
+    {
+      "name": "Summit",
+      "coordinates": [
+        41.624817,
+        -74.603543
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Holiday Mountain",
+      "target": [
+        112,
+        138
+      ],
+      "elevation_m": 359.6774193548387,
+      "eye": [
+        -1170,
+        770,
+        -1080
+      ],
+      "width_m": 2211,
+      "narrow": {
+        "target": [
+          95,
+          95
+        ],
+        "elevation_m": 359.6774193548387,
+        "eye": [
+          -1730,
+          950,
+          -1630
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Quickway",
+      "target": [
+        -76,
+        -130
+      ],
+      "elevation_m": 361.61290322580646,
+      "eye": [
+        -615,
+        351,
+        45
+      ],
+      "width_m": 887,
+      "icon": "camera"
+    },
+    {
+      "name": "Neversink",
+      "target": [
+        25,
+        371
+      ],
+      "elevation_m": 377.0967741935484,
+      "eye": [
+        -315,
+        350,
+        -555
+      ],
+      "width_m": 910,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        125,
+        140
+      ],
+      "elevation_m": 372.5806451612903,
+      "eye": [
+        0,
+        1910,
+        1
+      ],
+      "width_m": 2388,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        41.624817,
+        -74.603543
+      ],
+      "elevation_m": 437
+    },
+    "base": {
+      "coordinates": [
+        41.627598,
+        -74.612677
+      ],
+      "elevation_m": 325
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/BGM/114,42/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KMSV/observations?limit=500",
+      "label": "NWS Binghamton and KMSV"
+    }
+  }
+}

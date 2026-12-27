@@ -1,0 +1,13 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"51128458","name":"D · Triple","path":[[238,377],[229,347],[217,306],[201,250],[186,200],[170,146]],"archetype":"triple","seats":3,"detachable":false,"rise_m":55,"minutes":1.8,"estimated":true,"terminal":"plain"},
+{"id":"51128459","name":"B · Quad","path":[[-279,-305],[-254,-278],[-219,-241],[-178,-197],[-121,-137],[-87,-101],[-46,-57],[-20,-30],[36,29],[102,100],[122,121]],"archetype":"quad","seats":4,"detachable":false,"rise_m":111,"minutes":4.3,"estimated":true,"terminal":"plain"},
+{"id":"51128460","name":"A · Triple","path":[[-160,-326],[-135,-303],[-99,-269],[-46,-221],[-15,-192],[19,-160],[68,-116],[120,-68],[149,-41],[204,10],[216,22],[233,37]],"archetype":"triple","seats":3,"detachable":false,"rise_m":116,"minutes":4,"estimated":true,"terminal":"plain"},
+{"id":"51128461","name":"Tapis 1","path":[[-272,-210],[-170,-56]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":26,"minutes":4.5,"estimated":true,"terminal":"plain"},
+{"id":"51128566","name":"C · Quad","path":[[-444,-335],[-429,-317],[-404,-286],[-376,-250],[-346,-213],[-309,-166],[-270,-117],[-225,-61],[-184,-10],[-142,43],[-104,91],[-62,144],[-40,172]],"archetype":"quad","seats":4,"detachable":false,"rise_m":97,"minutes":4.8,"estimated":true,"terminal":"plain"},
+{"id":"258777839","name":"Tapis 2","path":[[-408,-350],[-321,-223]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":17,"minutes":3.7,"estimated":true,"terminal":"plain"},
+{"id":"258777840","name":"Fil Neige 1","path":[[-126,-260],[-74,-191]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":16,"minutes":2.1,"estimated":true,"terminal":"plain"}
+]
+}

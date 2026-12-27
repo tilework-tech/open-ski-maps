@@ -1,0 +1,246 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "searchmont-resort",
+  "slug": "searchmont-resort",
+  "name": "Searchmont Resort",
+  "region": "Ice Coast",
+  "state": "Ontario",
+  "country": "CA",
+  "website": "https://www.searchmont.com/",
+  "center": [
+    46.76677,
+    -84.0449
+  ],
+  "bounds": [
+    -84.12358749262305,
+    46.712810739241874,
+    -83.96621250737695,
+    46.82072926075813
+  ],
+  "timezone": "America/Toronto",
+  "projection": {
+    "origin": [
+      46.76677,
+      -84.0449
+    ],
+    "metersPerDegree": [
+      111195,
+      76251
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 425,
+    "base_m": 235
+  },
+  "stats": {
+    "lifts": 4,
+    "trails": 22,
+    "vertical_m": 190,
+    "trailLength_km": 10.3,
+    "easy": 7,
+    "intermediate": 5,
+    "advanced": 9,
+    "expert": 0,
+    "glades": 0,
+    "areas": 0,
+    "lit": 0,
+    "longestRun_m": 1208
+  },
+  "nightSkiing": {
+    "available": null,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Lodge",
+      "point": [
+        -103,
+        -239
+      ]
+    },
+    {
+      "name": "Summit",
+      "point": [
+        727,
+        77
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        178,
+        -77
+      ],
+      "elevation_m": 285.48387096774195,
+      "eye": [
+        -458,
+        1196,
+        -1886
+      ],
+      "icon": "peak",
+      "width_m": 2850,
+      "narrow": {
+        "target": [
+          64,
+          50
+        ],
+        "elevation_m": 333.2258064516129,
+        "eye": [
+          -2293,
+          2392,
+          -748
+        ]
+      }
+    },
+    {
+      "name": "Lodge",
+      "target": [
+        -104,
+        -244
+      ],
+      "elevation_m": 231.93548387096774,
+      "eye": [
+        180,
+        190,
+        245
+      ],
+      "icon": "camera",
+      "width_m": 448
+    },
+    {
+      "name": "Pitch",
+      "target": [
+        45,
+        -25
+      ],
+      "elevation_m": 306.1290322580645,
+      "eye": [
+        -320,
+        1450,
+        -1319
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2483
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        45,
+        -25
+      ],
+      "elevation_m": 306.1290322580645,
+      "eye": [
+        0,
+        4800,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 6000
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        46.766078,
+        -84.035366
+      ],
+      "elevation_m": 425
+    },
+    "base": {
+      "coordinates": [
+        46.768919,
+        -84.046251
+      ],
+      "elevation_m": 235
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Forest gaps filled from ESA WorldCover 2021 v200",
+      "url": "https://esa-worldcover.org/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Lidar from NRCan HRDEM. Contains information licensed under the Open Government Licence – Canada",
+      "url": "https://open.canada.ca/data/dataset/957782bf-847c-4644-a757-e383c0057995",
+      "license": "OGL-Canada-2.0"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS",
+      "url": "https://registry.opendata.aws/terrain-tiles/"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T13:30:00.000Z",
+    "by": "convert/convert.mjs",
+    "osm": "2026-12-27T13:20:00Z",
+    "elevation": [
+      "https://canelevation-dem.s3.ca-central-1.amazonaws.com/hrdem-lidar/ON-Sault_SteMarie_UTM17_2024-1m-dtm.tif",
+      "https://canelevation-dem.s3.ca-central-1.amazonaws.com/hrdem-lidar/ON-Sault_SteMarie_UTM16_2024-1m-dtm.tif",
+      "https://canelevation-dem.s3.ca-central-1.amazonaws.com/hrdem-lidar/ON-SPL_ON_St_Marys_River_UTM16_2023-1m-dtm.tif",
+      "https://canelevation-dem.s3.ca-central-1.amazonaws.com/hrdem-lidar/ON-SPL_ON_Blind_River_UTM16_2022-1m-dtm.tif"
+    ],
+    "warnings": [
+      "Lift and trail status are illustrative. Stream coverage may be incomplete. Check access and hazards locally."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

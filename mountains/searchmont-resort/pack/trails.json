@@ -1,0 +1,28 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"365181851","name":"Binder Twine","difficulty":"intermediate","path":[[542,199],[576,170],[578,150],[567,112],[551,87],[525,73],[387,17]],"lit":false,"glade":false,"length_m":318,"drop_m":55,"maxSlope_deg":18},
+{"id":"365181852","name":"Herb's Meadow","difficulty":"easy","path":[[180,68],[100,42],[55,30],[20,8],[-34,-22],[-90,-43],[-94,-46],[-107,-55],[-118,-71],[-130,-105]],"lit":false,"glade":false,"length_m":379,"drop_m":80,"maxSlope_deg":18},
+{"id":"365181853","name":"Learning Centre","difficulty":"easy","path":[[-292,119],[-296,89],[-294,72],[-293,60],[-288,41],[-272,3],[-262,-13],[-237,-42],[-230,-47],[-202,-60]],"lit":false,"glade":false,"length_m":218,"drop_m":25,"maxSlope_deg":14},
+{"id":"365181854","name":"Meadow Express","difficulty":"intermediate","path":[[542,199],[546,203],[537,200],[515,197],[474,171],[449,157],[328,158],[317,156],[274,140],[220,111],[199,90],[180,68],[160,34],[145,-17]],"lit":false,"glade":false,"length_m":519,"drop_m":112,"maxSlope_deg":24},
+{"id":"365181855","name":"Peggy's Promise","difficulty":"intermediate","path":[[474,171],[471,123],[455,86],[440,62],[387,17]],"lit":false,"glade":false,"length_m":190,"drop_m":39,"maxSlope_deg":19},
+{"id":"365181856","name":"The Main","difficulty":"easy","path":[[387,17],[338,20],[311,16],[281,8],[218,-7],[145,-17],[119,-26],[75,-41],[-1,-64],[-67,-76],[-102,-90],[-121,-94],[-130,-105],[-133,-118],[-119,-162]],"lit":false,"glade":false,"length_m":611,"drop_m":121,"maxSlope_deg":23},
+{"id":"1138175418","name":"Lumberjack","difficulty":"easy","path":[[-638,360],[-616,354],[-527,325],[-394,345],[-342,267],[-290,193],[-316,111],[-294,72],[-228,-41],[-220,-48],[-202,-60]],"lit":false,"glade":false,"length_m":733,"drop_m":70,"maxSlope_deg":17},
+{"id":"1138175419","name":"Buzzsaw","difficulty":"easy","path":[[-638,360],[-644,354],[-649,353],[-662,324],[-649,286],[-618,254],[-572,229],[-518,216],[-470,217],[-441,205],[-401,133],[-392,107],[-388,86],[-389,65],[-335,19],[-301,21],[-259,-35],[-229,-92]],"lit":false,"glade":false,"length_m":713,"drop_m":71,"maxSlope_deg":16},
+{"id":"1138177819","name":"Woolf's Head","difficulty":"advanced","path":[[765,80],[746,65],[690,20],[637,-22],[636,-24],[590,-105],[590,-161],[598,-282],[586,-321],[564,-369],[474,-480],[448,-499],[442,-499],[437,-497],[430,-493]],"lit":false,"glade":false,"length_m":746,"drop_m":168,"maxSlope_deg":30},
+{"id":"1138177820","name":"Cougar Trax","difficulty":"advanced","path":[[636,-24],[547,-26],[517,-81],[543,-217],[537,-263],[521,-310],[427,-475],[427,-481],[430,-493]],"lit":false,"glade":false,"length_m":613,"drop_m":140,"maxSlope_deg":28},
+{"id":"1138177821","name":"Melville's Mile","difficulty":"advanced","path":[[547,-26],[486,-94],[412,-249],[391,-329],[364,-435],[389,-481],[402,-487],[414,-490],[430,-493]],"lit":false,"glade":false,"length_m":570,"drop_m":134,"maxSlope_deg":25},
+{"id":"1138177822","name":"Brian's Brook","difficulty":"advanced","path":[[543,-217],[494,-239],[472,-249],[443,-285],[424,-318],[407,-328],[391,-329]],"lit":false,"glade":false,"length_m":203,"drop_m":42,"maxSlope_deg":23},
+{"id":"1138177823","name":"Goulais","difficulty":"intermediate","path":[[547,-26],[467,-43],[461,-44],[410,-48],[404,-86],[373,-138],[322,-207],[190,-348],[128,-357],[30,-297]],"lit":false,"glade":false,"length_m":715,"drop_m":153,"maxSlope_deg":22},
+{"id":"1138229854","name":"Agawa","difficulty":"advanced","path":[[628,29],[525,73]],"lit":false,"glade":false,"length_m":117,"drop_m":33,"maxSlope_deg":24},
+{"id":"1138229855","name":"Trav's Trail","difficulty":"easy","path":[[754,86],[727,77],[703,74],[653,39],[643,38],[636,34],[628,29],[576,-3],[547,-26]],"lit":false,"glade":false,"length_m":242,"drop_m":36,"maxSlope_deg":15},
+{"id":"1138229856","name":"3X4","difficulty":"easy","path":[[547,-26],[475,-35],[449,-35],[436,-24],[411,0],[387,17]],"lit":false,"glade":false,"length_m":183,"drop_m":33,"maxSlope_deg":19},
+{"id":"1138229857","name":"Slalom","difficulty":"advanced","path":[[410,-48],[375,-63],[344,-76],[302,-98],[168,-166],[93,-201],[36,-242],[7,-259],[-3,-273],[30,-297]],"lit":false,"glade":false,"length_m":534,"drop_m":130,"maxSlope_deg":29},
+{"id":"1138229858","name":"Bear Claw","difficulty":"advanced","path":[[765,80],[763,-8],[759,-50],[755,-71],[753,-97],[753,-121],[743,-148],[733,-180],[712,-234],[699,-278],[686,-324],[685,-362],[688,-387],[687,-403],[684,-415],[672,-431],[656,-448],[635,-461],[604,-479],[574,-493],[546,-505],[523,-517],[498,-521],[460,-518],[440,-505],[430,-493]],"lit":false,"glade":false,"length_m":827,"drop_m":166,"maxSlope_deg":31},
+{"id":"1138229859","name":"Jack's Dive","difficulty":"advanced","path":[[375,-63],[330,-60],[305,-50],[237,-58]],"lit":false,"glade":false,"length_m":145,"drop_m":34,"maxSlope_deg":29},
+{"id":"1138229860","name":"Champs","difficulty":"intermediate","path":[[237,-58],[163,-83],[25,-146],[16,-160],[10,-183],[-19,-218],[-25,-225],[-23,-236],[-3,-273]],"lit":false,"glade":false,"length_m":392,"drop_m":93,"maxSlope_deg":25},
+{"id":"1138229861","name":"","difficulty":null,"path":[[16,-160],[-4,-161],[-27,-170],[-48,-184],[-61,-189],[-78,-187],[-118,-176],[-119,-162]],"lit":false,"glade":false,"length_m":159,"drop_m":21,"maxSlope_deg":16},
+{"id":"1159494379","name":"Moose Difficult","difficulty":"advanced","path":[[754,86],[765,80],[801,58],[804,20],[857,-31],[906,-88],[891,-135],[918,-159],[966,-183],[1000,-240],[984,-284],[933,-331],[915,-365],[899,-371],[851,-414],[834,-430],[788,-431],[764,-446],[737,-485],[699,-513],[645,-550],[594,-570],[546,-570],[498,-555],[438,-510],[433,-505],[430,-493]],"lit":false,"glade":false,"length_m":1208,"drop_m":178,"maxSlope_deg":33}
+]
+}

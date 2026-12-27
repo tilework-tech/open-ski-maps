@@ -1,0 +1,12 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"257961134","name":"Double Chair","path":[[-93,-310],[-194,-289],[-258,-276],[-352,-257]],"archetype":"double","seats":2,"detachable":false,"rise_m":25,"minutes":1.9,"estimated":true,"terminal":"plain"},
+{"id":"257961135","name":"Copeland Express","path":[[-57,-231],[-83,-191],[-96,-171],[-116,-140],[-154,-80],[-205,-1],[-249,67],[-274,105],[-278,111]],"archetype":"six","seats":6,"detachable":true,"rise_m":92,"minutes":1.4,"estimated":true,"terminal":"plain"},
+{"id":"257961138","name":"High Rider Quad","path":[[123,-8],[88,30],[44,82],[7,129],[-40,184],[-95,250],[-130,293],[-147,315],[-164,336]],"archetype":"quad","seats":4,"detachable":false,"rise_m":69,"minutes":3.3,"estimated":true,"terminal":"plain"},
+{"id":"257961140","name":"Highland Express Quad","path":[[162,-32],[163,51],[164,112],[164,145],[163,258],[164,377],[164,402],[164,422]],"archetype":"quad","seats":4,"detachable":false,"rise_m":73,"minutes":3.3,"estimated":true,"terminal":"plain"},
+{"id":"1019743658","name":"Kimbles Carpet","path":[[-146,-360],[-358,-284]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":23,"minutes":5.4,"estimated":true,"terminal":"plain"},
+{"id":"1019743659","name":"Snow School Express","path":[[-110,-331],[-148,-310]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":4,"minutes":1,"estimated":true,"terminal":"plain"}
+]
+}

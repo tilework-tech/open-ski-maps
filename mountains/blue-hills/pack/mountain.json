@@ -1,0 +1,251 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "blue-hills",
+  "slug": "blue-hills",
+  "name": "Blue Hills Ski Area",
+  "region": "Ice Coast",
+  "state": "Massachusetts",
+  "country": "US",
+  "website": "https://www.bluehillsboston.com/",
+  "center": [
+    42.21528,
+    -71.11917
+  ],
+  "bounds": [
+    -71.1918347370142,
+    42.161263416908994,
+    -71.04650526298579,
+    42.269296583091005
+  ],
+  "timezone": "America/New_York",
+  "projection": {
+    "origin": [
+      42.21528,
+      -71.11917
+    ],
+    "metersPerDegree": [
+      111077,
+      82571
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 176,
+    "base_m": 81
+  },
+  "stats": {
+    "lifts": 4,
+    "trails": 15,
+    "vertical_m": 95,
+    "trailLength_km": 2.8,
+    "easy": 7,
+    "intermediate": 4,
+    "advanced": 4,
+    "expert": 0,
+    "glades": 0,
+    "areas": 0,
+    "lit": 5,
+    "longestRun_m": 590
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Base Lodge",
+      "point": [
+        -10,
+        -11
+      ]
+    },
+    {
+      "name": "Red Barn",
+      "point": [
+        16,
+        -54
+      ]
+    },
+    {
+      "name": "Summit",
+      "point": [
+        289,
+        271
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Blue Hills",
+      "target": [
+        148,
+        2
+      ],
+      "elevation_m": 120.32258064516134,
+      "eye": [
+        -685,
+        538,
+        -234
+      ],
+      "width_m": 1127,
+      "narrow": {
+        "target": [
+          136,
+          4
+        ],
+        "elevation_m": 118.38709677419354,
+        "eye": [
+          -1200,
+          770,
+          -514
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Base",
+      "target": [
+        15,
+        -38
+      ],
+      "elevation_m": 90,
+      "eye": [
+        -300,
+        230,
+        -110
+      ],
+      "width_m": 492,
+      "icon": "camera"
+    },
+    {
+      "name": "Headwall",
+      "target": [
+        224,
+        172
+      ],
+      "elevation_m": 143.5483870967742,
+      "eye": [
+        -343,
+        268,
+        -109
+      ],
+      "width_m": 561,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        154,
+        7
+      ],
+      "elevation_m": 116.45161290322585,
+      "eye": [
+        0,
+        1230,
+        -1
+      ],
+      "width_m": 1538,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        42.21284,
+        -71.11567
+      ],
+      "elevation_m": 176
+    },
+    "base": {
+      "coordinates": [
+        42.214722,
+        -71.119037
+      ],
+      "elevation_m": 81
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/BOX/71,94/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KOWD/observations?limit=500",
+      "label": "NWS Boston and KOWD"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo · NWS Boston and KOWD",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T15:01:39.054Z",
+    "by": "convert/convert.mjs",
+    "osm": "2026-12-27T14:51:58Z",
+    "elevation": [
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/MA_CentralEastern_2021_B21/TIFF/USGS_1M_19_x33y467_MA_CentralEastern_2021_B21.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/MA_CentralEastern_2021_B21/TIFF/USGS_1M_19_x32y467_MA_CentralEastern_2021_B21.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/MA_CentralEastern_2021_B21/TIFF/USGS_1M_19_x32y468_MA_CentralEastern_2021_B21.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/MA_CentralEastern_2021_B21/TIFF/USGS_1M_19_x33y468_MA_CentralEastern_2021_B21.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/MA_CentralEastern_2021_B21/TIFF/USGS_1M_19_x33y469_MA_CentralEastern_2021_B21.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/MA_CentralEastern_2021_B21/TIFF/USGS_1M_19_x31y467_MA_CentralEastern_2021_B21.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/MA_CentralEastern_2021_B21/TIFF/USGS_1M_19_x31y469_MA_CentralEastern_2021_B21.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/MA_CentralEastern_2021_B21/TIFF/USGS_1M_19_x31y468_MA_CentralEastern_2021_B21.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/MA_CentralEastern_2021_B21/TIFF/USGS_1M_19_x32y469_MA_CentralEastern_2021_B21.tif"
+    ],
+    "warnings": [
+      "Operations and waits are illustrative. Check posted access and closures. Terrain alerts lack field verification."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

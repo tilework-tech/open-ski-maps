@@ -1,0 +1,241 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "lyndon-outing-club",
+  "slug": "lyndon-outing-club",
+  "name": "Lyndon Outing Club",
+  "region": "Ice Coast",
+  "state": "Vermont",
+  "country": "US",
+  "website": "https://www.skilyndon.com/",
+  "center": [
+    44.53207,
+    -71.98355
+  ],
+  "bounds": [
+    -72.0591596024195,
+    44.47806119656504,
+    -71.90794039758049,
+    44.58607880343496
+  ],
+  "timezone": "America/New_York",
+  "projection": {
+    "origin": [
+      44.53207,
+      -71.98355
+    ],
+    "metersPerDegree": [
+      111093,
+      79355
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 381,
+    "base_m": 258
+  },
+  "stats": {
+    "lifts": 2,
+    "trails": 17,
+    "vertical_m": 123,
+    "trailLength_km": 4.4,
+    "easy": 1,
+    "intermediate": 4,
+    "advanced": 3,
+    "expert": 1,
+    "glades": 0,
+    "areas": 0,
+    "lit": 0,
+    "longestRun_m": 931
+  },
+  "nightSkiing": {
+    "available": null,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Base lodge",
+      "point": [
+        -295,
+        -141
+      ]
+    },
+    {
+      "name": "Summit",
+      "point": [
+        204,
+        9
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Lyndon Outing Club",
+      "target": [
+        -45,
+        0
+      ],
+      "elevation_m": 294.51612903225805,
+      "eye": [
+        -945,
+        540,
+        330
+      ],
+      "width_m": 1422,
+      "narrow": {
+        "target": [
+          -32,
+          -16
+        ],
+        "elevation_m": 311.2903225806452,
+        "eye": [
+          -1290,
+          595,
+          -70
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "T-Bar",
+      "target": [
+        115,
+        4
+      ],
+      "elevation_m": 359.6774193548387,
+      "eye": [
+        -440,
+        260,
+        -180
+      ],
+      "width_m": 677,
+      "icon": "camera"
+    },
+    {
+      "name": "Rope tow",
+      "target": [
+        -215,
+        -133
+      ],
+      "elevation_m": 274.51612903225805,
+      "eye": [
+        -288,
+        170,
+        91
+      ],
+      "width_m": 433,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        -30,
+        0
+      ],
+      "elevation_m": 308.06451612903226,
+      "eye": [
+        0,
+        1090,
+        1
+      ],
+      "width_m": 1363,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        44.531989,
+        -71.980979
+      ],
+      "elevation_m": 381
+    },
+    "base": {
+      "coordinates": [
+        44.532547,
+        -71.986625
+      ],
+      "elevation_m": 258
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/BTV/129,66/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KCDA/observations?limit=500",
+      "label": "NWS Burlington and KCDA"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo · NWS Burlington and KCDA",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T14:03:39.569Z",
+    "by": "convert/convert.mjs",
+    "osm": "2026-12-27T13:55:51Z",
+    "elevation": [
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VT_Statewide_A23/TIFF/USGS_1M_19_x26y493_VT_Statewide_A23.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VT_Statewide_A23/TIFF/USGS_1M_19_x25y494_VT_Statewide_A23.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VT_Statewide_A23/TIFF/USGS_1M_19_x25y493_VT_Statewide_A23.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VT_Statewide_A23/TIFF/USGS_1M_19_x25y495_VT_Statewide_A23.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VT_Statewide_A23/TIFF/USGS_1M_19_x26y495_VT_Statewide_A23.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VT_Statewide_A23/TIFF/USGS_1M_19_x26y494_VT_Statewide_A23.tif"
+    ],
+    "warnings": [
+      "Operations and waits are illustrative. Check posted access and closures. Terrain alerts lack field verification."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

@@ -1,0 +1,42 @@
+[
+  {
+    "id": "blue-hills-1",
+    "targetType": "lodge",
+    "targetId": "76859916",
+    "category": "tip",
+    "title": "Two stops at the base",
+    "body": "The lodge by the double has food and restrooms. Go to the Red Barn on the beginner side for rentals, the shop and lessons.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T14:58:19Z"
+  },
+  {
+    "id": "blue-hills-2",
+    "targetType": "lodge",
+    "targetId": "76859916",
+    "category": "access",
+    "title": "Getting here from Boston",
+    "body": "The mountain lists MBTA bus 716 and recommends starting with Lot 1 for parking. Check service and parking restrictions before leaving.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T14:58:19Z"
+  },
+  {
+    "id": "blue-hills-3",
+    "targetType": "lodge",
+    "targetId": "76859916",
+    "category": "tip",
+    "title": "Follow the mapped lines",
+    "body": "The operator advertises 16 trails. Two linked sections of Patriots Path form one line here. Six individual ways carry lighting tags, including two short unnamed connectors.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T14:58:19Z"
+  },
+  {
+    "id": "blue-hills-4",
+    "targetType": "lodge",
+    "targetId": "76859916",
+    "category": "access",
+    "title": "Check the lift board",
+    "body": "The map follows the double and three mapped carpet alignments. The operator has announced changes to the surface lifts. Check current signs for loading points, tubing access and night hours.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T14:58:19Z"
+  }
+]

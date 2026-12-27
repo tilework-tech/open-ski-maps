@@ -1,0 +1,32 @@
+[
+  {
+    "id": "mont-kanasuta-1",
+    "targetType": "lodge",
+    "targetId": "294896232",
+    "category": "tip",
+    "title": "Finding the ticket desk",
+    "body": "The resort map marks the chalet as building 3. Look for tickets, rentals and the ski school in building 4.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T14:30:00Z"
+  },
+  {
+    "id": "mont-kanasuta-2",
+    "targetType": "lodge",
+    "targetId": "294896232",
+    "category": "access",
+    "title": "Snowshoeing at La Yol",
+    "body": "La Yol starts by the parking lot. The resort describes a snowshoe route there. Check with staff before taking skis onto any nearby tracks.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T14:30:00Z"
+  },
+  {
+    "id": "mont-kanasuta-3",
+    "targetType": "lodge",
+    "targetId": "294896232",
+    "category": "tip",
+    "title": "Lift coverage",
+    "body": "The trail map shows a quad, T-bar and school carpet. The carpet has no mapped alignment here. Check T-bar service at the base before planning a return.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T14:30:00Z"
+  }
+]

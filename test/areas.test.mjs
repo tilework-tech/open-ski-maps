@@ -67,6 +67,20 @@ test("a lit area glows all the way across at night", () => {
   assert.equal(ground(paintLit, zone({ lit: true })), 255);
   assert.equal(ground(paintLit, zone()), 0);
 });
+test("a lit run lights the ground only on days it is open", () => {
+  const lights = (previous) => {
+    const raw = withRun(zone({ lit: true }));
+    raw.operations.previous.closedTrails.push("zone");
+    const canvas = createCanvas(1, 1);
+    paintLit(createPack(raw), canvas, previous);
+    const at = (v) => Math.floor(((v + 2000) / 4000) * canvas.width);
+    return canvas
+      .getContext("2d")
+      .getImageData(at(inside[0]), at(inside[1]), 1, 1).data[0];
+  };
+  assert.equal(lights(false), 255);
+  assert.equal(lights(true), 0);
+});
 test("an area is shaded in its grade color, and a closed one only when asked for", () => {
   const run = zone(),
     square = [

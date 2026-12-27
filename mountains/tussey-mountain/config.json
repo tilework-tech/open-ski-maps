@@ -1,0 +1,395 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "tussey-mountain",
+  "name": "Tussey Mountain",
+  "slug": "tussey-mountain",
+  "region": "Ice Coast",
+  "state": "Pennsylvania",
+  "country": "US",
+  "website": "https://tusseymountain.com/",
+  "center": [
+    40.76839,
+    -77.75262
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -77.75493,
+    40.76506,
+    -77.74646,
+    40.77128
+  ],
+  "elevation": {
+    "summit_m": 553,
+    "base_m": 402
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "lifts": {
+    "48779236": {
+      "name": "Little Bear Double",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "48779240": {
+      "name": "Utah Quad",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "48779249": {
+      "name": "Tussey T-Bar",
+      "archetype": "surface",
+      "surface": "t-bar",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "906936452": null,
+    "1125733143": null
+  },
+  "trails": {
+    "48779265": {
+      "glade": true
+    },
+    "452951408": {
+      "difficulty": null
+    },
+    "906936453": {
+      "glade": true
+    }
+  },
+  "corridors": {
+    "1022044": "Mid-State Trail",
+    "1024488": "Bear Meadows Loop",
+    "20510448": "Logging Railroad Grade",
+    "21272871": "Hubler Gap Trail",
+    "21272894": "Bald Knob Ridge Trail",
+    "21272898": "Shingletown Gap Trail"
+  },
+  "routes": {
+    "44766080": {
+      "name": "Shingletown Gap Trail",
+      "kind": "hike"
+    },
+    "48773144": {
+      "name": "Bald Knob Ridge Trail",
+      "kind": "hike"
+    },
+    "49216904": {
+      "name": "Bear Meadows Loop · Jean Aron Path",
+      "kind": "hike"
+    },
+    "53535257": {
+      "name": "Mid-State Trail",
+      "kind": "hike"
+    },
+    "53623758": {
+      "name": "Mid-State Trail",
+      "kind": "hike"
+    },
+    "53623759": {
+      "name": "Mid-State Trail · Detweiler Trail",
+      "kind": "hike"
+    },
+    "54202537": {
+      "name": "Mid-State Trail",
+      "kind": "hike"
+    },
+    "54202543": {
+      "name": "Mid-State Trail",
+      "kind": "hike"
+    },
+    "54202544": {
+      "name": "Mid-State Trail",
+      "kind": "hike"
+    },
+    "54208720": {
+      "name": "Mid-State Trail",
+      "kind": "hike"
+    },
+    "54208727": {
+      "name": "Mid-State Trail",
+      "kind": "hike"
+    },
+    "54209218": {
+      "name": "Black Gum Trail",
+      "kind": "hike"
+    },
+    "54209222": {
+      "name": "Black Gum Trail",
+      "kind": "hike"
+    },
+    "54209650": {
+      "name": "Galbraith Gap Trail",
+      "kind": "hike"
+    },
+    "54661479": {
+      "name": "Mid-State Trail",
+      "kind": "hike"
+    },
+    "54661481": {
+      "name": "Mid-State Trail",
+      "kind": "hike"
+    },
+    "54661482": {
+      "name": "Mid-State Trail",
+      "kind": "hike"
+    },
+    "59331860": {
+      "name": "Bald Knob Ridge Trail",
+      "kind": "hike"
+    },
+    "59416075": {
+      "name": "Bear Meadows Loop",
+      "kind": "hike"
+    },
+    "65766401": {
+      "name": "Mid-State Trail · Little Shingletown Trail",
+      "kind": "hike"
+    },
+    "65804645": {
+      "name": "Bear Meadows Loop · Bear Meadows Road",
+      "kind": "hike"
+    },
+    "65804646": {
+      "name": "Bear Meadows Loop · North Meadows Road",
+      "kind": "hike"
+    },
+    "285484900": {
+      "name": "Bear Meadows Loop · Bear Meadows Road",
+      "kind": "hike"
+    },
+    "370322656": {
+      "name": "Mid-State Trail",
+      "kind": "hike"
+    },
+    "383668179": {
+      "name": "Mid-State Trail",
+      "kind": "hike"
+    },
+    "383829212": {
+      "name": "Mid-State Trail · Shingle Path",
+      "kind": "hike"
+    },
+    "463703002": {
+      "name": "Galbraith Gap Trail",
+      "kind": "hike"
+    },
+    "494520591": {
+      "name": "Mid-State Trail",
+      "kind": "hike"
+    },
+    "498034006": {
+      "name": "Mid-State Trail",
+      "kind": "hike"
+    },
+    "549036632": {
+      "name": "Mid-State Trail",
+      "kind": "hike"
+    },
+    "862364251": {
+      "name": "Bald Knob Ridge Trail",
+      "kind": "hike"
+    },
+    "893055111": {
+      "name": "Bear Meadows Loop · Bear Meadows Road",
+      "kind": "hike"
+    },
+    "1001938626": {
+      "name": "Mid-State Trail",
+      "kind": "hike"
+    },
+    "1001938627": {
+      "name": "Mid-State Trail",
+      "kind": "hike"
+    },
+    "1001938628": {
+      "name": "Mid-State Trail",
+      "kind": "hike"
+    },
+    "1313019037": {
+      "name": "Mid-State Trail",
+      "kind": "hike"
+    },
+    "1313019038": {
+      "name": "Mid-State Trail",
+      "kind": "hike"
+    },
+    "1319177051": {
+      "name": "Galbraith Gap Trail",
+      "kind": "hike"
+    },
+    "1319177052": {
+      "name": "Galbraith Gap Trail",
+      "kind": "hike"
+    },
+    "1319179037": {
+      "name": "Black Gum Trail",
+      "kind": "hike"
+    },
+    "1319182393": {
+      "name": "Bald Knob Ridge Trail",
+      "kind": "hike"
+    },
+    "1319182398": {
+      "name": "Bald Knob Ridge Trail",
+      "kind": "hike"
+    },
+    "1319182399": {
+      "name": "Bald Knob Ridge Trail",
+      "kind": "hike"
+    },
+    "1431337521": {
+      "name": "Hubler Gap Trail",
+      "kind": "hike"
+    },
+    "1501404774": {
+      "name": "Logging Railroad Grade",
+      "kind": "hike"
+    }
+  },
+  "lodges": {
+    "48779264": {
+      "name": "The Lodge",
+      "description": "Between Utah Quad and the T-Bar. 301 Bear Meadows Road, Boalsburg, PA",
+      "services": "The Skimont Room is in the lodge.",
+      "url": "https://tusseymountain.com/"
+    }
+  },
+  "places": {
+    "Utah summit": {
+      "kind": "station",
+      "coordinates": [
+        40.766364,
+        -77.749777
+      ]
+    }
+  },
+  "roads": [
+    "Bear Meadows Road",
+    "Boal Avenue",
+    "Earlystown Road",
+    "Mount Nittany Expressway",
+    "South Atherton Street",
+    "General Potter Highway",
+    "Laurel Run Road",
+    "East College Avenue"
+  ],
+  "areas": [
+    {
+      "name": "Lodge",
+      "coordinates": [
+        40.7692,
+        -77.753816
+      ]
+    },
+    {
+      "name": "Summit",
+      "coordinates": [
+        40.766364,
+        -77.749777
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Tussey",
+      "target": [
+        65,
+        55
+      ],
+      "elevation_m": 457.741935483871,
+      "eye": [
+        -750,
+        920,
+        -1010
+      ],
+      "width_m": 1948,
+      "narrow": {
+        "target": [
+          70,
+          40
+        ],
+        "elevation_m": 460.32258064516134,
+        "eye": [
+          -1100,
+          1330,
+          -1450
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Little Bear",
+      "target": [
+        -75,
+        -186
+      ],
+      "elevation_m": 420.32258064516134,
+      "eye": [
+        -280,
+        250,
+        -310
+      ],
+      "width_m": 609,
+      "icon": "camera"
+    },
+    {
+      "name": "Grizzly",
+      "target": [
+        285,
+        55
+      ],
+      "elevation_m": 474.51612903225805,
+      "eye": [
+        -380,
+        385,
+        -540
+      ],
+      "width_m": 955,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        65,
+        55
+      ],
+      "elevation_m": 457.741935483871,
+      "eye": [
+        0,
+        1510,
+        -1
+      ],
+      "width_m": 1888,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        40.766364,
+        -77.749777
+      ],
+      "elevation_m": 553
+    },
+    "base": {
+      "coordinates": [
+        40.769525,
+        -77.752892
+      ],
+      "elevation_m": 417
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/CTP/73,56/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KUNV/observations?limit=500",
+      "label": "NWS State College and KUNV"
+    }
+  }
+}

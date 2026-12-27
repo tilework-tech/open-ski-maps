@@ -1,0 +1,11 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"256718285","name":"Paul Bunyan Double","path":[[143,-129],[138,-76],[132,0],[122,132],[120,153],[112,252],[106,327],[103,369]],"archetype":"double","seats":2,"detachable":false,"rise_m":105,"minutes":3.7,"estimated":true,"terminal":"plain"},
+{"id":"256719185","name":"Triple Chairlift","path":[[96,-79],[95,-26],[92,24],[88,85],[85,145],[84,191],[80,252],[77,288],[72,355],[70,395]],"archetype":"triple","seats":3,"detachable":false,"rise_m":107,"minutes":3.5,"estimated":true,"terminal":"plain"},
+{"id":"256719186","name":"Lumberjack","path":[[32,-125],[43,395]],"archetype":"surface","surface":"t-bar","seats":2,"detachable":false,"rise_m":109,"minutes":3.8,"estimated":true,"terminal":"plain"},
+{"id":"256719187","name":"White Birch","path":[[25,-127],[33,366],[33,395]],"archetype":"surface","surface":"t-bar","seats":2,"detachable":false,"rise_m":109,"minutes":3.9,"estimated":true,"terminal":"plain"},
+{"id":"1222877294","name":"Tall Tale tubing carpet","path":[[287,-130],[289,53]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":23,"minutes":4.4,"estimated":true,"terminal":"plain"}
+]
+}

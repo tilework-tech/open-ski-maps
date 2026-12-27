@@ -1,0 +1,21 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"1035598517","name":"Bunny Hop","difficulty":"easy","path":[[-238,90],[-259,95],[-285,117],[-307,159],[-334,183],[-365,196],[-353,128],[-324,23],[-284,-76],[-247,-153],[-213,-199],[-179,-221],[-143,-229],[-105,-229],[-63,-220],[79,-175]],"lit":false,"glade":false,"length_m":915,"drop_m":105,"maxSlope_deg":27},
+{"id":"1035598518","name":"Large Learning Center","difficulty":"easy","path":[[92,-185],[275,-139]],"lit":false,"glade":false,"length_m":191,"drop_m":28,"maxSlope_deg":14},
+{"id":"1035598519","name":"Meadow","difficulty":"easy","path":[[103,-159],[214,-43]],"lit":false,"glade":false,"length_m":163,"drop_m":26,"maxSlope_deg":15},
+{"id":"1035598520","name":"Billy O'Neil","difficulty":"intermediate","path":[[-226,17],[-219,-24],[-229,-60],[-248,-88],[-258,-106]],"lit":false,"glade":false,"length_m":139,"drop_m":39,"maxSlope_deg":23},
+{"id":"1035598521","name":"Old Joe's","difficulty":"intermediate","path":[[-229,-79],[-202,-98],[-171,-111]],"lit":false,"glade":false,"length_m":67,"drop_m":4,"maxSlope_deg":17},
+{"id":"1035598522","name":"Joe's Special","difficulty":"intermediate","path":[[-227,44],[-206,10],[-187,-45],[-173,-90],[-124,-138],[-45,-150],[72,-146],[129,-112]],"lit":false,"glade":false,"length_m":490,"drop_m":111,"maxSlope_deg":23},
+{"id":"1035598523","name":"Upper Colonel","difficulty":"advanced","path":[[-218,67],[-5,16]],"lit":false,"glade":false,"length_m":232,"drop_m":75,"maxSlope_deg":30},
+{"id":"1035598524","name":"Lower Colonel","difficulty":"intermediate","path":[[24,9],[175,-28]],"lit":false,"glade":false,"length_m":163,"drop_m":48,"maxSlope_deg":24},
+{"id":"1035598525","name":"Short Swing","difficulty":"intermediate","path":[[-128,-109],[-69,-83],[-25,-49],[10,-9]],"lit":false,"glade":false,"length_m":177,"drop_m":34,"maxSlope_deg":21},
+{"id":"1036008810","name":"Lookout","difficulty":"advanced","path":[[-193,92],[-177,109],[-145,113],[-119,110],[-72,131],[-36,165],[-23,183],[70,200],[118,203],[146,193],[158,179]],"lit":false,"glade":false,"length_m":407,"drop_m":92,"maxSlope_deg":22},
+{"id":"1036008811","name":"Wipeout","difficulty":"advanced","path":[[160,155],[184,136],[212,122],[237,108],[239,84],[224,53]],"lit":false,"glade":false,"length_m":155,"drop_m":31,"maxSlope_deg":24},
+{"id":"1036008812","name":"White River Run","difficulty":"advanced","path":[[-26,160],[3,159],[23,162],[48,154],[66,138],[91,114],[113,121],[129,119],[142,114],[152,98],[161,78],[170,55]],"lit":false,"glade":false,"length_m":271,"drop_m":91,"maxSlope_deg":32},
+{"id":"1036008813","name":"Cut Off","difficulty":"intermediate","path":[[74,145],[100,155],[127,160],[149,155],[172,136],[186,114],[182,96],[174,69]],"lit":false,"glade":false,"length_m":188,"drop_m":50,"maxSlope_deg":29},
+{"id":"1036008814","name":"Shady Lane","difficulty":"intermediate","path":[[7,42],[22,61],[86,61],[103,47],[128,50],[153,45],[181,27]],"lit":false,"glade":false,"length_m":203,"drop_m":55,"maxSlope_deg":27},
+{"id":"1036008815","name":"Ivan's Alley","difficulty":"intermediate","path":[[-172,-72],[-137,-44],[-86,10]],"lit":false,"glade":false,"length_m":120,"drop_m":12,"maxSlope_deg":22}
+]
+}

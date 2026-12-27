@@ -1,0 +1,42 @@
+[
+  {
+    "id": "nashoba-valley-1",
+    "targetType": "lodge",
+    "targetId": "214006472",
+    "title": "Westford for skis, Littleton for tubes",
+    "body": "The ski lodge is at 79 Powers Road in Westford. The two tubing carpets are across the hill at 179 Great Road in Littleton. They do not carry skiers.",
+    "category": "tip",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T15:05:18Z"
+  },
+  {
+    "id": "nashoba-valley-2",
+    "targetType": "lodge",
+    "targetId": "214006472",
+    "title": "Evening turns",
+    "body": "The resort lists all 17 trails as lit. Check the snow report for operating hours and the trails available tonight.",
+    "category": "tip",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T15:05:18Z"
+  },
+  {
+    "id": "nashoba-valley-3",
+    "targetType": "lodge",
+    "targetId": "214006472",
+    "title": "No uphill access",
+    "body": "Nashoba prohibits uphill travel. The mapped cross-country loop northeast of the ski area is separate. Check local access before visiting.",
+    "category": "access",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T15:05:18Z"
+  },
+  {
+    "id": "nashoba-valley-4",
+    "targetType": "lodge",
+    "targetId": "214007339",
+    "title": "Separate tickets",
+    "body": "Use the Great Road entrance for tubing. Check the tubing schedule and ticket availability before leaving home.",
+    "category": "tip",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T15:05:18Z"
+  }
+]

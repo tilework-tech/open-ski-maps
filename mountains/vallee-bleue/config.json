@@ -1,0 +1,738 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "vallee-bleue",
+  "name": "Vallée Bleue",
+  "slug": "vallee-bleue",
+  "region": "Ice Coast",
+  "state": "Québec",
+  "country": "CA",
+  "website": "https://www.valleebleue.com/",
+  "center": [
+    46.02383,
+    -74.21949
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -74.22346,
+    46.02096,
+    -74.21501,
+    46.02668
+  ],
+  "elevation": {
+    "summit_m": 415,
+    "base_m": 316
+  },
+  "lifts": {
+    "95596133": null,
+    "258790457": null,
+    "258790458": null,
+    "258790459": null,
+    "443109655": {
+      "name": "Télésiège quadruple",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "443109656": {
+      "name": "Télésiège triple",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "785464017": {
+      "name": "Tapis magique",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "785745363": null,
+    "786073022": null
+  },
+  "trails": {
+    "785464008": {
+      "glade": true
+    },
+    "785464009": {
+      "glade": true
+    },
+    "1432491550": {
+      "glade": true
+    },
+    "1432491554": {
+      "glade": true
+    },
+    "1432491555": {
+      "glade": true
+    },
+    "1432491558": {
+      "glade": true
+    },
+    "1432491559": {
+      "glade": true
+    },
+    "1432688600": {
+      "glade": true
+    },
+    "1432697004": {
+      "glade": true
+    },
+    "1432697005": {
+      "glade": true
+    },
+    "1432697006": {
+      "glade": true
+    },
+    "1432697007": {
+      "glade": true
+    }
+  },
+  "routes": {
+    "464739931": {
+      "name": "1-Maple Leaf (Segment Nordique)",
+      "kind": "tour"
+    },
+    "464767326": {
+      "name": "4-Gillespie",
+      "kind": "tour"
+    },
+    "464800059": {
+      "name": "Lien Gillespie",
+      "kind": "tour"
+    },
+    "464837922": {
+      "name": "Whizzard",
+      "kind": "tour"
+    },
+    "464837923": {
+      "name": "Whizzard",
+      "kind": "tour"
+    },
+    "464839157": {
+      "name": "Stevenson",
+      "kind": "tour"
+    },
+    "470062603": {
+      "name": "9-Pemberton",
+      "kind": "tour"
+    },
+    "470062606": {
+      "name": "13-Condor",
+      "kind": "tour"
+    },
+    "470078475": {
+      "name": "Lien Gillespie",
+      "kind": "tour"
+    },
+    "470236250": {
+      "name": "Gillespie",
+      "kind": "tour"
+    },
+    "470236252": {
+      "name": "Gillespie",
+      "kind": "tour"
+    },
+    "470236256": {
+      "name": "Gillespie",
+      "kind": "tour"
+    },
+    "470757239": {
+      "name": "10-Iceberg",
+      "kind": "tour"
+    },
+    "473116732": {
+      "name": "Dix Lacs",
+      "kind": "tour"
+    },
+    "473116734": {
+      "name": "1-Maple Leaf (Segment Nordique)",
+      "kind": "tour"
+    },
+    "473116737": {
+      "name": "1-Maple Leaf (Segment Nordique)",
+      "kind": "tour"
+    },
+    "473116759": {
+      "name": "Whizzard",
+      "kind": "tour"
+    },
+    "473116761": {
+      "name": "Thé des Bois",
+      "kind": "tour"
+    },
+    "473116788": {
+      "name": "12-Mustafa (Segment Nordique)",
+      "kind": "tour"
+    },
+    "482049783": {
+      "name": "Gillespie",
+      "kind": "tour"
+    },
+    "482049785": {
+      "name": "Gillespie",
+      "kind": "tour"
+    },
+    "482049786": {
+      "name": "Bruce Jacks",
+      "kind": "tour"
+    },
+    "482057814": {
+      "name": "Castor",
+      "kind": "tour"
+    },
+    "482057815": {
+      "name": "Bergerie",
+      "kind": "tour"
+    },
+    "482057816": {
+      "name": "Cap Beauséjour",
+      "kind": "tour"
+    },
+    "482057817": {
+      "name": "Catherine",
+      "kind": "tour"
+    },
+    "482057818": {
+      "name": "Catherine",
+      "kind": "tour"
+    },
+    "482057820": {
+      "name": "Castor",
+      "kind": "tour"
+    },
+    "482057821": {
+      "name": "Castor",
+      "kind": "tour"
+    },
+    "482057822": {
+      "name": "Cap Beauséjour",
+      "kind": "tour"
+    },
+    "482057823": {
+      "name": "Train du Nord",
+      "kind": "tour"
+    },
+    "551531438": {
+      "name": "Bélair",
+      "kind": "tour"
+    },
+    "551531439": {
+      "name": "Bélair",
+      "kind": "tour"
+    },
+    "551531440": {
+      "name": "Bélair",
+      "kind": "tour"
+    },
+    "551531442": {
+      "name": "Pont Gadou",
+      "kind": "tour"
+    },
+    "551531443": {
+      "name": "Stevenson",
+      "kind": "tour"
+    },
+    "551531445": {
+      "name": "Thé des Bois",
+      "kind": "tour"
+    },
+    "551531446": {
+      "name": "Pont Aben",
+      "kind": "tour"
+    },
+    "551705788": {
+      "name": "Gillespie",
+      "kind": "tour"
+    },
+    "551705789": {
+      "name": "Gillespie",
+      "kind": "tour"
+    },
+    "551705790": {
+      "name": "Bergerie",
+      "kind": "tour"
+    },
+    "551705793": {
+      "name": "Bergerie",
+      "kind": "tour"
+    },
+    "551705794": {
+      "name": "Gillespie",
+      "kind": "tour"
+    },
+    "551709485": {
+      "name": "1-Maple Leaf (Segment Nordique)",
+      "kind": "tour"
+    },
+    "551709486": {
+      "name": "1-Maple Leaf (Segment Nordique)",
+      "kind": "tour"
+    },
+    "554960289": {
+      "name": "Nantel",
+      "kind": "tour"
+    },
+    "558878555": {
+      "name": "Bergerie",
+      "kind": "tour"
+    },
+    "558878559": {
+      "name": "Gillespie",
+      "kind": "tour"
+    },
+    "558878560": {
+      "name": "Gillespie",
+      "kind": "tour"
+    },
+    "558878562": {
+      "name": "Sommet Catherine",
+      "kind": "tour"
+    },
+    "558878564": {
+      "name": "Point de Vue",
+      "kind": "tour"
+    },
+    "558878565": {
+      "name": "Train du Nord",
+      "kind": "tour"
+    },
+    "571044461": {
+      "name": "Canadienne",
+      "kind": "tour"
+    },
+    "571044468": {
+      "name": "Chemin du Belvédère",
+      "kind": "tour"
+    },
+    "571044487": {
+      "name": "L'Ours",
+      "kind": "tour"
+    },
+    "571044495": {
+      "name": "L'Ours",
+      "kind": "tour"
+    },
+    "571044499": {
+      "name": "L'Ours",
+      "kind": "tour"
+    },
+    "571044504": {
+      "name": "Les Sommets",
+      "kind": "tour"
+    },
+    "571044515": {
+      "name": "Western",
+      "kind": "tour"
+    },
+    "571044522": {
+      "name": "Fleur-de-Lys",
+      "kind": "tour"
+    },
+    "577580659": {
+      "name": "Gillespie",
+      "kind": "tour"
+    },
+    "580271025": {
+      "name": "Chemin du tracteur",
+      "kind": "tour"
+    },
+    "580271029": {
+      "name": "Ski tour · OSM 580271029",
+      "kind": "tour"
+    },
+    "673392674": {
+      "name": "Fleur-de-Lys;Western",
+      "kind": "tour"
+    },
+    "673392675": {
+      "name": "Fleur-de-Lys;Western",
+      "kind": "tour"
+    },
+    "673392678": {
+      "name": "Western",
+      "kind": "tour"
+    },
+    "673392679": {
+      "name": "Western",
+      "kind": "tour"
+    },
+    "673392680": {
+      "name": "Fleur-de-Lys",
+      "kind": "tour"
+    },
+    "673392685": {
+      "name": "Western",
+      "kind": "tour"
+    },
+    "676307916": {
+      "name": "Western",
+      "kind": "tour"
+    },
+    "676307920": {
+      "name": "Ski tour · OSM 676307920",
+      "kind": "tour"
+    },
+    "676307921": {
+      "name": "Western",
+      "kind": "tour"
+    },
+    "676307927": {
+      "name": "Ski tour · OSM 676307927",
+      "kind": "tour"
+    },
+    "676307932": {
+      "name": "Western",
+      "kind": "tour"
+    },
+    "749076095": {
+      "name": "Fleur-de-Lys",
+      "kind": "tour"
+    },
+    "749076096": {
+      "name": "Fleur de Lys",
+      "kind": "tour"
+    },
+    "841068896": {
+      "name": "Montée à Jules",
+      "kind": "tour"
+    },
+    "901381493": {
+      "name": "Ski tour · OSM 901381493",
+      "kind": "tour"
+    },
+    "1067768742": {
+      "name": "Castor",
+      "kind": "tour"
+    },
+    "1136326112": {
+      "name": "Ski tour · OSM 1136326112",
+      "kind": "tour"
+    },
+    "1136326113": {
+      "name": "Gillespie",
+      "kind": "tour"
+    },
+    "1156122685": {
+      "name": "Castor - 18",
+      "kind": "tour"
+    },
+    "1157997459": {
+      "name": "Perdiole - 01",
+      "kind": "tour"
+    },
+    "1158001916": {
+      "name": "Rivière Noire - 3",
+      "kind": "tour"
+    },
+    "1229079623": {
+      "name": "37-Défi",
+      "kind": "tour"
+    },
+    "1229214260": {
+      "name": "Gillespie",
+      "kind": "tour"
+    },
+    "1229214274": {
+      "name": "4-Gillespie",
+      "kind": "tour"
+    },
+    "1229215746": {
+      "name": "Ski tour · OSM 1229215746",
+      "kind": "tour"
+    },
+    "1229215747": {
+      "name": "Ski tour · OSM 1229215747",
+      "kind": "tour"
+    },
+    "1229215748": {
+      "name": "Ski tour · OSM 1229215748",
+      "kind": "tour"
+    },
+    "1229215749": {
+      "name": "Ski tour · OSM 1229215749",
+      "kind": "tour"
+    },
+    "1229215750": {
+      "name": "Stevenson",
+      "kind": "tour"
+    },
+    "1231262553": {
+      "name": "Montée à Jules",
+      "kind": "tour"
+    },
+    "1239581291": {
+      "name": "Ski tour · OSM 1239581291",
+      "kind": "tour"
+    },
+    "1239581292": {
+      "name": "Sentier tyroparc",
+      "kind": "tour"
+    },
+    "1239581293": {
+      "name": "Ski tour · OSM 1239581293",
+      "kind": "tour"
+    },
+    "1239581296": {
+      "name": "Ski tour · OSM 1239581296",
+      "kind": "tour"
+    },
+    "1239581297": {
+      "name": "Ski tour · OSM 1239581297",
+      "kind": "tour"
+    },
+    "1239581298": {
+      "name": "Ski tour · OSM 1239581298",
+      "kind": "tour"
+    },
+    "1252879785": {
+      "name": "6-Golf",
+      "kind": "tour"
+    },
+    "1252880299": {
+      "name": "6a-Golf",
+      "kind": "tour"
+    },
+    "1252887741": {
+      "name": "18-Castor",
+      "kind": "tour"
+    },
+    "1253945264": {
+      "name": "Lien",
+      "kind": "tour"
+    },
+    "1253945265": {
+      "name": "Catherine",
+      "kind": "tour"
+    },
+    "1253945266": {
+      "name": "Chèvre",
+      "kind": "tour"
+    },
+    "1253945267": {
+      "name": "Pingouin",
+      "kind": "tour"
+    },
+    "1253945268": {
+      "name": "Phoque",
+      "kind": "tour"
+    },
+    "1253953372": {
+      "name": "Gillespie",
+      "kind": "tour"
+    },
+    "1253953373": {
+      "name": "Gillespie",
+      "kind": "tour"
+    },
+    "1274245316": {
+      "name": "Ski tour · OSM 1274245316",
+      "kind": "tour"
+    },
+    "1274245317": {
+      "name": "Train du Nord",
+      "kind": "tour"
+    },
+    "1361725719": {
+      "name": "Canadienne (10)",
+      "kind": "tour"
+    },
+    "1365295104": {
+      "name": "Ski tour · OSM 1365295104",
+      "kind": "tour"
+    },
+    "1365295105": {
+      "name": "Ski tour · OSM 1365295105",
+      "kind": "tour"
+    },
+    "1465346262": {
+      "name": "Ski tour · OSM 1465346262",
+      "kind": "tour"
+    },
+    "1465346263": {
+      "name": "Ski tour · OSM 1465346263",
+      "kind": "tour"
+    },
+    "1465346264": {
+      "name": "Ski tour · OSM 1465346264",
+      "kind": "tour"
+    },
+    "1471024379": {
+      "name": "Sentier tyroparc",
+      "kind": "tour"
+    },
+    "1499886696": {
+      "name": "Gillespie",
+      "kind": "tour"
+    },
+    "1499886697": {
+      "name": "Gillespie",
+      "kind": "tour"
+    },
+    "1499891167": {
+      "name": "Catherine",
+      "kind": "tour"
+    },
+    "1597526130": {
+      "name": "Ski tour · OSM 1597526130",
+      "kind": "tour"
+    }
+  },
+  "backcountry": {
+    "464739931": {
+      "accessLabel": "Private land · Nordic exception only · Check permission"
+    },
+    "473116761": {
+      "accessLabel": "Private land · Nordic exception only · Check permission"
+    },
+    "473116788": {
+      "accessLabel": "Private land · Nordic exception only · Check permission"
+    },
+    "551531445": {
+      "accessLabel": "Private land · Nordic exception only · Check permission"
+    },
+    "551531446": {
+      "accessLabel": "Private land · Nordic exception only · Check permission"
+    }
+  },
+  "lodges": {
+    "443109653": {
+      "name": "Chalet principal",
+      "description": "Between the quad and triple base stations.",
+      "dining": "Le Muskeg bar and La Bonne Bouffe restaurant.",
+      "services": "Tickets, ski school and shop · Val-David",
+      "url": "https://www.valleebleue.com/"
+    }
+  },
+  "places": {
+    "Télésiège quadruple · Summit": {
+      "kind": "station",
+      "coordinates": [
+        46.021761,
+        -74.222138
+      ]
+    }
+  },
+  "roads": [
+    "Boulevard Labelle",
+    "Route 117",
+    "Rue Principale",
+    "Boulevard Norbert-Morin",
+    "Rue Principale Est",
+    "Chemin de la Vallée-Bleue",
+    "Chemin de la Rivière",
+    "Boulevard de Sainte-Adèle"
+  ],
+  "areas": [
+    {
+      "name": "Chalet",
+      "coordinates": [
+        46.026097,
+        -74.218431
+      ]
+    },
+    {
+      "name": "Summit",
+      "coordinates": [
+        46.021761,
+        -74.222138
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        0,
+        0
+      ],
+      "elevation_m": 363.5483870967742,
+      "eye": [
+        125,
+        635,
+        -1090
+      ],
+      "icon": "peak",
+      "width_m": 1585,
+      "narrow": {
+        "target": [
+          0,
+          0
+        ],
+        "elevation_m": 363.5483870967742,
+        "eye": [
+          185,
+          939,
+          -1613
+        ]
+      }
+    },
+    {
+      "name": "Chalet",
+      "target": [
+        84,
+        -230
+      ],
+      "elevation_m": 317.741935483871,
+      "eye": [
+        37,
+        190,
+        -327
+      ],
+      "icon": "camera",
+      "width_m": 475
+    },
+    {
+      "name": "Pitch",
+      "target": [
+        0,
+        0
+      ],
+      "elevation_m": 363.5483870967742,
+      "eye": [
+        0,
+        1700,
+        700
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2298
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        0,
+        0
+      ],
+      "elevation_m": 363.5483870967742,
+      "eye": [
+        0,
+        5600,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 7000
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        46.021761,
+        -74.222138
+      ],
+      "elevation_m": 414
+    },
+    "base": {
+      "coordinates": [
+        46.026097,
+        -74.218431
+      ],
+      "elevation_m": 319
+    },
+    "nws": null
+  }
+}

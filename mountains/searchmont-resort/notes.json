@@ -1,0 +1,32 @@
+[
+  {
+    "id": "searchmont-resort-1",
+    "targetType": "lodge",
+    "targetId": "266674805",
+    "title": "Searchmont on the map",
+    "body": "The registry lists Searchmont Resort under terrain-park (“Terrain Park”), the name of the mapped winter sports area. The pack uses searchmont-resort.",
+    "category": "tip",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T13:32:05Z"
+  },
+  {
+    "id": "searchmont-resort-2",
+    "targetType": "lodge",
+    "targetId": "266674805",
+    "title": "Quad side · 2026–27",
+    "body": "The resort says the Quad will not be replaced this season. Check the snow report for access. Wabos belt geometry and individual night lighting are missing from OSM.",
+    "category": "access",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T13:32:05Z"
+  },
+  {
+    "id": "searchmont-resort-3",
+    "targetType": "lodge",
+    "targetId": "266674805",
+    "title": "Map limits",
+    "body": "Openings and waits are examples. Streams may be missing and tracks can cross private land. Terrain warnings are estimates. Follow local signs and check conditions with the operator.",
+    "category": "hazard",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T13:32:05Z"
+  }
+]

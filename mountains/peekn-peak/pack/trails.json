@@ -1,0 +1,31 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"1024912202","name":"Willie Wynkin Woodlands","difficulty":"intermediate","path":[[83,541],[96,560],[125,568],[167,568],[207,578],[240,591],[273,593],[290,582],[310,551],[325,523],[348,503],[379,485],[395,463],[407,433],[415,417]],"lit":true,"glade":false,"length_m":445,"drop_m":77,"maxSlope_deg":19},
+{"id":"1024912203","name":"Finsbury Field","difficulty":"intermediate","path":[[77,517],[451,356]],"lit":true,"glade":false,"length_m":416,"drop_m":84,"maxSlope_deg":21},
+{"id":"1024912204","name":"Nottingham's Notch","difficulty":"intermediate","path":[[76,474],[103,415],[128,369],[160,340],[193,321],[233,310],[286,312],[344,319],[387,322],[424,314]],"lit":true,"glade":false,"length_m":441,"drop_m":82,"maxSlope_deg":16},
+{"id":"1024912205","name":"Long Bow","difficulty":"advanced","path":[[-140,259],[-69,222],[264,55],[316,32],[334,25]],"lit":false,"glade":false,"length_m":538,"drop_m":95,"maxSlope_deg":19},
+{"id":"1024912206","name":"Robin Hood's Retreat","difficulty":"intermediate","path":[[-160,280],[-92,311],[-66,319],[-28,332],[45,345],[120,348],[157,329],[210,294],[243,263],[276,215],[284,196],[295,170],[313,106],[337,46]],"lit":true,"glade":false,"length_m":688,"drop_m":98,"maxSlope_deg":18},
+{"id":"1024912207","name":"Cross Bow","difficulty":"advanced","path":[[-66,319],[-3,303],[44,281],[77,253],[101,250],[167,254],[201,237],[238,213],[264,202],[284,196]],"lit":false,"glade":false,"length_m":391,"drop_m":75,"maxSlope_deg":23},
+{"id":"1024912208","name":"Catapult","difficulty":"advanced","path":[[-69,222],[-27,238],[12,243],[46,242],[66,246],[77,253]],"lit":true,"glade":false,"length_m":155,"drop_m":32,"maxSlope_deg":17},
+{"id":"1024912209","name":"Quarterstaff","difficulty":"advanced","path":[[40,186],[73,199],[108,208],[141,212],[168,209],[197,195],[231,176],[267,150],[284,128],[296,112]],"lit":true,"glade":false,"length_m":302,"drop_m":56,"maxSlope_deg":24},
+{"id":"1024912210","name":"Ox Bow","difficulty":"advanced","path":[[131,152],[177,151],[213,146],[231,134],[264,100],[283,72],[295,47]],"lit":true,"glade":false,"length_m":218,"drop_m":45,"maxSlope_deg":19},
+{"id":"1024919048","name":"Friar Tuck's Trek","difficulty":"easy","path":[[-198,243],[-204,228],[-212,206],[-217,183],[-216,161],[-210,137],[-212,127],[-214,121],[-217,96],[-219,80],[-218,63],[-216,53],[-210,49],[-198,53],[-176,53],[-141,50],[-120,49],[-97,49],[-79,45],[-68,37],[-65,19],[-67,-8],[-71,-57],[-68,-77],[-61,-84],[-45,-85],[-30,-93],[-12,-93],[23,-86],[38,-87],[55,-91]],"lit":false,"glade":false,"length_m":597,"drop_m":63,"maxSlope_deg":17},
+{"id":"1024919049","name":"Will O' The Wisp","difficulty":"advanced","path":[[-181,234],[-159,188],[-128,152],[-101,137],[-71,138],[-22,138],[25,122],[70,96],[108,60],[181,6],[239,-33]],"lit":true,"glade":false,"length_m":532,"drop_m":92,"maxSlope_deg":19},
+{"id":"1024919050","name":"Race Arena","difficulty":"intermediate","path":[[-88,125],[-51,83],[4,48],[36,22],[73,7],[120,0]],"lit":false,"glade":false,"length_m":254,"drop_m":45,"maxSlope_deg":16},
+{"id":"1024919051","name":"Sherwood Meadow","difficulty":"intermediate","path":[[-210,137],[-179,110],[-128,78],[-71,50],[-1,-4],[53,-32],[117,-69]],"lit":false,"glade":false,"length_m":395,"drop_m":71,"maxSlope_deg":18},
+{"id":"1024919052","name":"Sherwood Glade","difficulty":"intermediate","path":[[-108,125],[-75,62]],"lit":false,"glade":false,"length_m":71,"drop_m":6,"maxSlope_deg":10},
+{"id":"1024919053","name":"Alan-A-Dale","difficulty":"easy","path":[[-329,80],[-184,-30],[-56,-139],[131,-326]],"lit":true,"glade":false,"length_m":622,"drop_m":98,"maxSlope_deg":15},
+{"id":"1024990057","name":"King Richard's Willy-Nilly","difficulty":"intermediate","path":[[-346,43],[-338,-25],[-315,-87],[-285,-132],[-261,-165],[-246,-186],[-229,-199],[-201,-211],[-176,-220],[-152,-237],[-132,-261],[-108,-270],[-48,-266],[-6,-262],[21,-259]],"lit":false,"glade":false,"length_m":556,"drop_m":83,"maxSlope_deg":14},
+{"id":"1024990058","name":"Kensington Cross","difficulty":"intermediate","path":[[-223,-43],[-227,-61],[-231,-80],[-235,-103],[-240,-128],[-238,-152],[-227,-172]],"lit":false,"glade":false,"length_m":134,"drop_m":12,"maxSlope_deg":14},
+{"id":"1024990059","name":"Doncaster Trail2","difficulty":"intermediate","path":[[-468,-157],[-435,-167],[-379,-181],[-325,-191],[-277,-198],[-269,-200],[-245,-207],[-192,-230],[-164,-251],[-132,-280],[-114,-318],[-82,-358],[-54,-403],[-14,-470]],"lit":true,"glade":false,"length_m":597,"drop_m":91,"maxSlope_deg":18},
+{"id":"1024990060","name":"Oxford Way2","difficulty":"intermediate","path":[[-467,-196],[-324,-298],[-223,-344],[-121,-415],[-35,-483]],"lit":true,"glade":false,"length_m":528,"drop_m":88,"maxSlope_deg":15},
+{"id":"1024990061","name":"Maid Marian's","difficulty":null,"path":[[-21,-139],[13,-134],[62,-112],[98,-90],[118,-81]],"lit":false,"glade":false,"length_m":154,"drop_m":24,"maxSlope_deg":21},
+{"id":"1024990062","name":"Little John's Jaunt","difficulty":"easy","path":[[84,-159],[247,-198]],"lit":false,"glade":false,"length_m":169,"drop_m":23,"maxSlope_deg":14},
+{"id":"1024990063","name":"Castle Lea","difficulty":"intermediate","path":[[-386,-187],[-340,-216],[-307,-241],[-295,-254],[-286,-267],[-268,-292]],"lit":true,"glade":false,"length_m":162,"drop_m":23,"maxSlope_deg":13},
+{"id":"1024990064","name":"Arden Wood","difficulty":"intermediate","path":[[-269,-200],[-258,-219],[-236,-268],[-224,-298],[-215,-331]],"lit":true,"glade":false,"length_m":144,"drop_m":19,"maxSlope_deg":13},
+{"id":"1024990065","name":"Greenwood Forest Trail","difficulty":"intermediate","path":[[-487,-197],[-484,-223],[-476,-246],[-463,-280],[-459,-304],[-440,-330],[-421,-354],[-399,-368],[-378,-389],[-358,-416],[-349,-436],[-331,-459],[-290,-496],[-257,-524],[-214,-545],[-170,-557],[-132,-558],[-100,-548]],"lit":true,"glade":false,"length_m":585,"drop_m":85,"maxSlope_deg":16},
+{"id":"1024990066","name":"Canterbury Trail","difficulty":"intermediate","path":[[-463,-280],[-431,-303],[-390,-327],[-346,-350],[-318,-378],[-291,-407],[-261,-440],[-202,-474],[-138,-511],[-91,-527],[-69,-531]],"lit":true,"glade":false,"length_m":482,"drop_m":79,"maxSlope_deg":16}
+]
+}

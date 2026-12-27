@@ -1,0 +1,20 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"392334243","name":"","difficulty":"easy","path":[[-2,-4],[13,36],[17,51],[45,79],[62,98],[92,111],[119,108],[132,98],[146,89],[157,78],[166,67],[168,57]],"lit":false,"glade":false,"length_m":258,"drop_m":26,"maxSlope_deg":13},
+{"id":"392334245","name":"Learning area","difficulty":"novice","path":[[58,10],[63,5],[78,-1],[121,-13],[147,-13],[170,-6],[185,12]],"lit":false,"glade":false,"length_m":144,"drop_m":22,"maxSlope_deg":28},
+{"id":"392334247","name":"Down Under","difficulty":"easy","path":[[45,79],[80,79],[112,82],[140,82],[157,78]],"lit":false,"glade":false,"length_m":113,"drop_m":13,"maxSlope_deg":9},
+{"id":"392334248","name":"Gnarnia","difficulty":"easy","path":[[-200,-19],[-146,-44],[-109,-56],[-53,-61],[-45,-61],[-30,-53],[-27,-49],[-2,-4]],"lit":false,"glade":false,"length_m":238,"drop_m":25,"maxSlope_deg":14},
+{"id":"392334250","name":"Hubs Folly","difficulty":"easy","path":[[-200,-19],[-195,-29],[-190,-48],[-165,-65],[-139,-79],[-119,-87],[-105,-90],[-24,-88],[-3,-95],[35,-116]],"lit":false,"glade":false,"length_m":275,"drop_m":26,"maxSlope_deg":9},
+{"id":"392334252","name":"Learning area","difficulty":"easy","path":[[138,-109],[153,-96],[171,-57],[175,-51],[190,-43],[211,-31]],"lit":false,"glade":false,"length_m":111,"drop_m":7,"maxSlope_deg":10},
+{"id":"392334254","name":"Jack Attack","difficulty":"advanced","path":[[35,-116],[70,-68],[106,-23]],"lit":false,"glade":false,"length_m":118,"drop_m":16,"maxSlope_deg":27},
+{"id":"392334256","name":"Lower Ledges","difficulty":"advanced","path":[[-2,-4],[22,-2],[49,-8],[78,-19],[106,-23],[113,-19],[121,-13]],"lit":false,"glade":false,"length_m":131,"drop_m":19,"maxSlope_deg":22},
+{"id":"392334259","name":"Outback","difficulty":"advanced","path":[[-245,47],[-249,41],[-244,34],[-238,30],[-205,41],[-171,57],[-115,70],[-94,72],[-29,78],[21,76],[45,79]],"lit":false,"glade":false,"length_m":317,"drop_m":39,"maxSlope_deg":20},
+{"id":"392334262","name":"TNT","difficulty":"advanced","path":[[-171,57],[-142,77],[-88,101],[-31,115],[13,121],[78,115],[92,111]],"lit":false,"glade":false,"length_m":280,"drop_m":35,"maxSlope_deg":21},
+{"id":"392334265","name":"Upper Ledges","difficulty":"easy","path":[[-200,-19],[-178,-3],[-145,-2],[-107,-5],[-54,-5],[-2,-4]],"lit":false,"glade":false,"length_m":205,"drop_m":25,"maxSlope_deg":13},
+{"id":"392334268","name":"Yellow Jacket","difficulty":"intermediate","path":[[-200,-19],[-194,1],[-181,15],[-152,32],[-130,38],[-83,39],[-67,37],[13,36],[50,39],[77,42],[120,44],[163,37],[177,31],[184,27]],"lit":false,"glade":false,"length_m":417,"drop_m":52,"maxSlope_deg":15},
+{"id":"1501181512","name":"Hubs Folly","difficulty":"intermediate","path":[[35,-116],[51,-120],[72,-121],[101,-121],[138,-109]],"lit":false,"glade":false,"length_m":107,"drop_m":19,"maxSlope_deg":15},
+{"id":"1501182646","name":"Terrain Park","difficulty":null,"path":[[113,-19],[128,-21],[158,-21],[181,-21],[211,-31]],"lit":false,"glade":false,"length_m":101,"drop_m":10,"maxSlope_deg":14}
+]
+}

@@ -1,0 +1,289 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "nashoba-valley",
+  "name": "Nashoba Valley Ski Area",
+  "slug": "nashoba-valley",
+  "region": "Ice Coast",
+  "state": "Massachusetts",
+  "country": "US",
+  "website": "https://skinashoba.com/",
+  "center": [
+    42.5426,
+    -71.44876
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -71.45638,
+    42.53919,
+    -71.44378,
+    42.54498
+  ],
+  "elevation": {
+    "summit_m": 130,
+    "base_m": 60
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "lifts": {
+    "215697993": {
+      "name": "Sundance Triple",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain",
+      "minutes": 4
+    },
+    "215697994": {
+      "name": "Chief Triple",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "215698001": {
+      "name": "Snowdance Double",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain",
+      "minutes": 3.5
+    },
+    "215698003": {
+      "name": "Wardance Triple",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "215698006": {
+      "name": "Papoose",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "215698009": {
+      "name": "Tubing Carpet West",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "215698013": {
+      "name": "Tubing Carpet East",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "255806957": {
+      "name": "Lil' Hawk",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "255806958": {
+      "name": "Peacepipe",
+      "archetype": "surface",
+      "surface": "rope",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "255806959": {
+      "name": "Pow",
+      "archetype": "surface",
+      "surface": "rope",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "255806961": {
+      "name": "Wow",
+      "archetype": "surface",
+      "surface": "rope",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "267927781": {
+      "name": "Totem",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "956405679": null
+  },
+  "routes": {
+    "1461671033": {
+      "name": "Nearby Nordic · Winter Cross Country trail",
+      "kind": "tour"
+    }
+  },
+  "backcountry": {
+    "1461671033": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    }
+  },
+  "lodges": {
+    "214006472": {
+      "name": "Main Lodge",
+      "description": "Beside the ski school and rental building.",
+      "dining": "The Outlook Restaurant overlooks the slopes.",
+      "services": "79 Powers Road, Westford, MA",
+      "url": "https://skinashoba.com/"
+    },
+    "214007339": {
+      "name": "Tubing Lodge",
+      "description": "At the separate Littleton entrance.",
+      "dining": "Check the tubing schedule before arriving.",
+      "services": "179 Great Road, Littleton, MA",
+      "url": "https://skinashoba.com/"
+    }
+  },
+  "places": {
+    "Chief top": {
+      "kind": "station",
+      "coordinates": [
+        42.540268,
+        -71.447786
+      ]
+    }
+  },
+  "roads": [
+    "George W Stanton Highway",
+    "Captain Isaac Davis Highway",
+    "Great Road",
+    "King Street",
+    "Powers Road",
+    "Acton Road",
+    "Nashoba Ski Area Road",
+    "Ayer Road",
+    "Boston Road",
+    "Main Street",
+    "Littleton Road"
+  ],
+  "areas": [
+    {
+      "name": "Lodge",
+      "coordinates": [
+        42.542348,
+        -71.444572
+      ]
+    },
+    {
+      "name": "Tubing",
+      "coordinates": [
+        42.542465,
+        -71.45229
+      ]
+    },
+    {
+      "name": "Summit",
+      "coordinates": [
+        42.540268,
+        -71.447786
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Overview",
+      "target": [
+        -55,
+        40
+      ],
+      "elevation_m": 95.16129032258061,
+      "eye": [
+        355,
+        980,
+        -920
+      ],
+      "width_m": 1738,
+      "narrow": {
+        "target": [
+          -95,
+          25
+        ],
+        "elevation_m": 93.87096774193549,
+        "eye": [
+          1600,
+          1280,
+          -285
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Base",
+      "target": [
+        280,
+        30
+      ],
+      "elevation_m": 67.41935483870975,
+      "eye": [
+        290,
+        230,
+        -98
+      ],
+      "width_m": 479,
+      "icon": "camera"
+    },
+    {
+      "name": "Summit",
+      "target": [
+        60,
+        200
+      ],
+      "elevation_m": 127.41935483870964,
+      "eye": [
+        70,
+        218,
+        225
+      ],
+      "width_m": 401,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        -88,
+        30
+      ],
+      "elevation_m": 95.16129032258061,
+      "eye": [
+        0,
+        1280,
+        1
+      ],
+      "width_m": 1600,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        42.540268,
+        -71.447786
+      ],
+      "elevation_m": 130
+    },
+    "base": {
+      "coordinates": [
+        42.541259,
+        -71.44439
+      ],
+      "elevation_m": 60
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/BOX/57,107/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KBED/observations?limit=500",
+      "label": "NWS Boston and KBED"
+    }
+  }
+}

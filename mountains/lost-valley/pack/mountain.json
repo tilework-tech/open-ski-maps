@@ -1,0 +1,245 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "lost-valley",
+  "slug": "lost-valley",
+  "name": "Lost Valley Ski Area",
+  "region": "Ice Coast",
+  "state": "Maine",
+  "country": "US",
+  "website": "https://www.lostvalleyski.com/",
+  "center": [
+    44.13996,
+    -70.28414
+  ],
+  "bounds": [
+    -70.359124065886,
+    44.085961889933856,
+    -70.209155934114,
+    44.19395811006615
+  ],
+  "timezone": "America/New_York",
+  "projection": {
+    "origin": [
+      44.13996,
+      -70.28414
+    ],
+    "metersPerDegree": [
+      111115,
+      80017
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 148,
+    "base_m": 77
+  },
+  "stats": {
+    "lifts": 3,
+    "trails": 26,
+    "vertical_m": 71,
+    "trailLength_km": 5.9,
+    "easy": 8,
+    "intermediate": 10,
+    "advanced": 6,
+    "expert": 0,
+    "glades": 0,
+    "areas": 0,
+    "lit": 7,
+    "longestRun_m": 680
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Lodge",
+      "point": [
+        272,
+        460
+      ]
+    },
+    {
+      "name": "Summit",
+      "point": [
+        61,
+        629
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Overview",
+      "target": [
+        110,
+        398
+      ],
+      "elevation_m": 114.51612903225805,
+      "eye": [
+        775,
+        681,
+        -310
+      ],
+      "width_m": 1347,
+      "narrow": {
+        "target": [
+          115,
+          430
+        ],
+        "elevation_m": 115.80645161290329,
+        "eye": [
+          680,
+          1060,
+          915
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Base",
+      "target": [
+        245,
+        470
+      ],
+      "elevation_m": 78.38709677419354,
+      "eye": [
+        228,
+        206,
+        -65
+      ],
+      "width_m": 393,
+      "icon": "camera"
+    },
+    {
+      "name": "Summit",
+      "target": [
+        53,
+        628
+      ],
+      "elevation_m": 147.4193548387097,
+      "eye": [
+        -174,
+        200,
+        25
+      ],
+      "width_m": 333,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        94,
+        405
+      ],
+      "elevation_m": 114.51612903225805,
+      "eye": [
+        0,
+        1050,
+        1
+      ],
+      "width_m": 1313,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        44.134299,
+        -70.283378
+      ],
+      "elevation_m": 148
+    },
+    "base": {
+      "coordinates": [
+        44.134596,
+        -70.280778
+      ],
+      "elevation_m": 77
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/GYX/67,79/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KLEW/observations?limit=500",
+      "label": "NWS Gray and KLEW"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Forest gaps filled from ESA WorldCover 2021 v200",
+      "url": "https://esa-worldcover.org/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo · NWS Gray and KLEW",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T15:09:21.587Z",
+    "by": "convert/convert.mjs",
+    "osm": "2026-12-27T15:00:05Z",
+    "elevation": [
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/ME_SouthCoastal_2020_A20/TIFF/USGS_1M_19_x39y489_ME_SouthCoastal_2020_A20.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/ME_SouthCoastal_2020_A20/TIFF/USGS_1M_19_x39y490_ME_SouthCoastal_2020_A20.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/ME_SouthCoastal_2020_A20/TIFF/USGS_1M_19_x40y489_ME_SouthCoastal_2020_A20.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/ME_SouthCoastal_2020_A20/TIFF/USGS_1M_19_x40y490_ME_SouthCoastal_2020_A20.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/ME_WesternMtns_B24/TIFF/USGS_1M_19_x39y490_ME_WesternMtns_B24.tif"
+    ],
+    "warnings": [
+      "Operations and waits are illustrative. Check posted access and closures. Terrain alerts lack field verification."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

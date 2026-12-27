@@ -1,0 +1,262 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "big-boulder-ski-resort-area",
+  "slug": "big-boulder-ski-resort-area",
+  "name": "Big Boulder Ski Resort Area",
+  "region": "Ice Coast",
+  "state": "Pennsylvania",
+  "country": "US",
+  "website": "https://www.jfbb.com/",
+  "center": [
+    41.04832,
+    -75.60144
+  ],
+  "bounds": [
+    -75.67280570164378,
+    40.994292716221686,
+    -75.53007429835621,
+    41.10234728377831
+  ],
+  "timezone": "America/New_York",
+  "projection": {
+    "origin": [
+      41.04832,
+      -75.60144
+    ],
+    "metersPerDegree": [
+      111055,
+      84074
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 664,
+    "base_m": 549
+  },
+  "stats": {
+    "lifts": 7,
+    "trails": 18,
+    "vertical_m": 115,
+    "trailLength_km": 6.5,
+    "easy": 6,
+    "intermediate": 5,
+    "advanced": 7,
+    "expert": 0,
+    "glades": 0,
+    "areas": 0,
+    "lit": 0,
+    "longestRun_m": 756
+  },
+  "nightSkiing": {
+    "available": null,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Main",
+      "point": [
+        12,
+        -203
+      ]
+    },
+    {
+      "name": "Park",
+      "point": [
+        191,
+        -96
+      ]
+    },
+    {
+      "name": "Tubing",
+      "point": [
+        -275,
+        -195
+      ]
+    },
+    {
+      "name": "Summit",
+      "point": [
+        -63,
+        404
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Big Boulder",
+      "target": [
+        -40,
+        75
+      ],
+      "elevation_m": 604.8387096774194,
+      "eye": [
+        90,
+        875,
+        -1190
+      ],
+      "width_m": 1850,
+      "narrow": {
+        "target": [
+          -35,
+          60
+        ],
+        "elevation_m": 603.5483870967741,
+        "eye": [
+          180,
+          1580,
+          -2050
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Blue Heron",
+      "target": [
+        -210,
+        5
+      ],
+      "elevation_m": 592.5806451612904,
+      "eye": [
+        30,
+        470,
+        -630
+      ],
+      "width_m": 983,
+      "icon": "camera"
+    },
+    {
+      "name": "Harmony",
+      "target": [
+        35,
+        100
+      ],
+      "elevation_m": 603.5483870967741,
+      "eye": [
+        290,
+        550,
+        -770
+      ],
+      "width_m": 1237,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        -40,
+        75
+      ],
+      "elevation_m": 604.8387096774194,
+      "eye": [
+        0,
+        1830,
+        -1
+      ],
+      "width_m": 2288,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        41.044682,
+        -75.602189
+      ],
+      "elevation_m": 663
+    },
+    "base": {
+      "coordinates": [
+        41.049932,
+        -75.600322
+      ],
+      "elevation_m": 549
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/PHI/28,126/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KMPO/observations?limit=500",
+      "label": "NWS Mount Holly and KMPO"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Forest gaps filled from ESA WorldCover 2021 v200",
+      "url": "https://esa-worldcover.org/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo · NWS Mount Holly and KMPO",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T14:13:52.798Z",
+    "by": "convert/convert.mjs",
+    "osm": "2026-12-27T14:07:01Z",
+    "elevation": [
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/PA_3_County_South_Central_2018_D18/TIFF/USGS_1M_18_x44y456_PA_3_County_South_Central_2018_D18.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/PA_Northcentral_2019_B19/TIFF/USGS_1M_18_x44y456_PA_Northcentral_2019_B19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/PA_Northcentral_2019_B19/TIFF/USGS_1M_18_x45y456_PA_Northcentral_2019_B19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/PA_Northcentral_2019_B19/TIFF/USGS_1M_18_x45y455_PA_Northcentral_2019_B19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/PA_Northcentral_2019_B19/TIFF/USGS_1M_18_x45y454_PA_Northcentral_2019_B19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/PA_Northcentral_2019_B19/TIFF/USGS_1M_18_x44y454_PA_Northcentral_2019_B19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/PA_Northcentral_2019_B19/TIFF/USGS_1M_18_x44y455_PA_Northcentral_2019_B19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/PA_17County_D24/TIFF/USGS_1M_18_x44y456_PA_17County_D24.tif"
+    ],
+    "warnings": [
+      "Operations and waits are illustrative. Check posted access and closures. Terrain alerts lack field verification."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

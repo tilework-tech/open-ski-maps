@@ -1,0 +1,32 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"393238634","name":"Logging Trail","difficulty":"intermediate","path":[[21,632],[38,684],[63,761],[67,770],[83,814],[103,844],[120,861],[125,862],[153,849],[160,841],[165,805],[173,787],[183,779],[192,775],[198,772],[204,766],[217,728],[235,672],[250,612],[257,577],[259,561],[260,556],[256,494]],"lit":false,"glade":false,"length_m":680,"drop_m":70,"maxSlope_deg":25},
+{"id":"393238635","name":"Lynx","difficulty":"advanced","path":[[38,684],[71,720],[103,728],[127,732],[157,741],[187,741],[217,728]],"lit":false,"glade":false,"length_m":211,"drop_m":62,"maxSlope_deg":30},
+{"id":"393238636","name":"Pine Grove","difficulty":"intermediate","path":[[28,608],[43,587],[60,552],[74,470],[101,420]],"lit":false,"glade":false,"length_m":208,"drop_m":35,"maxSlope_deg":19},
+{"id":"393238637","name":"Rabbit Run","difficulty":"easy","path":[[8,606],[-4,564],[-30,511],[-41,480],[-49,454],[-52,421],[-39,379],[-23,356]],"lit":false,"glade":false,"length_m":269,"drop_m":20,"maxSlope_deg":13},
+{"id":"393238638","name":"Big Buck","difficulty":"intermediate","path":[[15,452],[35,435],[55,425],[78,421],[101,420],[142,414],[187,408],[221,402],[251,397]],"lit":true,"glade":false,"length_m":253,"drop_m":51,"maxSlope_deg":22},
+{"id":"393238639","name":"Bull Moose","difficulty":"advanced","path":[[32,623],[44,606],[79,576],[110,548],[145,516],[176,500],[217,495],[230,484],[254,463]],"lit":true,"glade":false,"length_m":292,"drop_m":69,"maxSlope_deg":27},
+{"id":"393238640","name":"Bobcat","difficulty":"intermediate","path":[[16,399],[41,359],[82,353],[123,351],[182,355],[218,354],[242,350]],"lit":true,"glade":false,"length_m":254,"drop_m":47,"maxSlope_deg":17},
+{"id":"393238641","name":"Chipmunk","difficulty":"easy","path":[[-93,204],[-112,240],[-115,291],[-98,320],[-73,341],[-42,345],[-36,346],[-15,344]],"lit":false,"glade":false,"length_m":218,"drop_m":23,"maxSlope_deg":16},
+{"id":"393238642","name":"Foxhole","difficulty":"easy","path":[[-23,356],[-15,344],[6,323],[19,297],[28,272],[44,249]],"lit":false,"glade":false,"length_m":128,"drop_m":12,"maxSlope_deg":11},
+{"id":"393238643","name":"Fisher","difficulty":"advanced","path":[[-61,197],[-32,210],[7,224],[22,231],[44,249]],"lit":true,"glade":false,"length_m":123,"drop_m":33,"maxSlope_deg":28},
+{"id":"393238644","name":"Beaver","difficulty":"intermediate","path":[[-73,206],[-50,243],[-24,268],[5,275],[23,265],[44,249]],"lit":false,"glade":false,"length_m":161,"drop_m":33,"maxSlope_deg":19},
+{"id":"393238645","name":"Squirrel Run","difficulty":"easy","path":[[-67,191],[-72,139],[-74,91],[-17,50],[32,31],[45,25],[91,19],[121,39],[143,83],[159,126],[209,196],[227,228],[235,262],[235,281],[245,295],[245,296]],"lit":false,"glade":false,"length_m":614,"drop_m":66,"maxSlope_deg":16},
+{"id":"393238646","name":"Bear","difficulty":"intermediate","path":[[-61,197],[-56,176],[-43,163],[-18,147],[36,163],[89,199],[115,187],[137,196],[151,204],[173,232]],"lit":false,"glade":false,"length_m":299,"drop_m":51,"maxSlope_deg":21},
+{"id":"393238647","name":"Otter Slide","difficulty":"intermediate","path":[[-18,147],[37,120],[75,102],[101,96],[111,98],[118,110],[127,125],[151,204]],"lit":false,"glade":false,"length_m":257,"drop_m":37,"maxSlope_deg":19},
+{"id":"822070833","name":"Coyote","difficulty":"advanced","path":[[32,628],[49,628],[83,627],[131,617],[165,612],[172,611],[203,608],[228,602],[257,577]],"lit":false,"glade":false,"length_m":251,"drop_m":71,"maxSlope_deg":29},
+{"id":"822070834","name":"Deer Run","difficulty":"easy","path":[[43,587],[14,488],[15,452],[16,430],[16,399],[-15,344]],"lit":true,"glade":false,"length_m":256,"drop_m":21,"maxSlope_deg":17},
+{"id":"822070835","name":"Possum Park","difficulty":null,"path":[[-41,480],[-13,450],[-13,425],[-15,377],[-15,344]],"lit":false,"glade":false,"length_m":148,"drop_m":13,"maxSlope_deg":12},
+{"id":"822070836","name":"Skunk","difficulty":"intermediate","path":[[-93,204],[-98,231],[-88,278],[-71,300],[-68,300],[-48,301],[-17,283],[5,275]],"lit":false,"glade":false,"length_m":188,"drop_m":30,"maxSlope_deg":21},
+{"id":"822070837","name":"","difficulty":null,"path":[[44,249],[89,199]],"lit":false,"glade":false,"length_m":68,"drop_m":6,"maxSlope_deg":10},
+{"id":"822070838","name":"Lower Foxhole","difficulty":"easy","path":[[44,249],[110,232],[155,222],[173,232],[193,258],[218,277],[235,281]],"lit":false,"glade":false,"length_m":219,"drop_m":31,"maxSlope_deg":13},
+{"id":"822070839","name":"Porcupine","difficulty":"intermediate","path":[[44,249],[150,290],[190,292],[235,281]],"lit":true,"glade":false,"length_m":203,"drop_m":31,"maxSlope_deg":19},
+{"id":"822070841","name":"Cub Carpet","difficulty":"novice","path":[[231,570],[259,561]],"lit":true,"glade":false,"length_m":30,"drop_m":5,"maxSlope_deg":30},
+{"id":"1242830377","name":"Squirrel Run","difficulty":"easy","path":[[32,31],[40,6],[53,-8],[67,-13],[85,-10],[101,2],[113,23],[121,39],[123,77],[118,110]],"lit":false,"glade":false,"length_m":213,"drop_m":21,"maxSlope_deg":12},
+{"id":"1484154505","name":"Raccoon","difficulty":"advanced","path":[[67,770],[106,780],[132,789],[147,779],[165,775],[192,775]],"lit":false,"glade":false,"length_m":139,"drop_m":41,"maxSlope_deg":31},
+{"id":"1484154506","name":"Coyote Crosscut","difficulty":"advanced","path":[[165,612],[187,591],[193,574],[195,562],[203,550],[222,526],[228,513],[230,484]],"lit":false,"glade":false,"length_m":154,"drop_m":30,"maxSlope_deg":30},
+{"id":"1484154507","name":"Skunk","difficulty":"intermediate","path":[[-68,300],[-61,312],[-57,327],[-51,338],[-42,345]],"lit":false,"glade":false,"length_m":54,"drop_m":7,"maxSlope_deg":17}
+]
+}

@@ -1,0 +1,9 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"759658202","name":"T-Bar Lift","path":[[161,-167],[-41,1],[-187,105]],"archetype":"surface","surface":"t-bar","seats":2,"detachable":false,"rise_m":103,"minutes":3.3,"estimated":true,"terminal":"plain"},
+{"id":"759658443","name":"Big Rope Tow","path":[[164,-160],[38,-58],[-12,-12],[-53,21]],"archetype":"surface","surface":"rope","seats":1,"detachable":false,"rise_m":71,"minutes":2.1,"estimated":true,"terminal":"plain"},
+{"id":"759658819","name":"Small Rope Tow","path":[[229,-106],[190,-25]],"archetype":"surface","surface":"rope","seats":1,"detachable":false,"rise_m":16,"minutes":0.7,"estimated":true,"terminal":"plain"}
+]
+}

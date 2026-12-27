@@ -1,0 +1,251 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "brimacombe",
+  "slug": "brimacombe",
+  "name": "Brimacombe",
+  "region": "Ice Coast",
+  "state": "Ontario",
+  "country": "CA",
+  "website": "https://brimacombe.ca/",
+  "center": [
+    44.02443,
+    -78.5777
+  ],
+  "bounds": [
+    -78.65253816247365,
+    43.970430917984395,
+    -78.50286183752634,
+    44.07842908201561
+  ],
+  "timezone": "America/Toronto",
+  "projection": {
+    "origin": [
+      44.02443,
+      -78.5777
+    ],
+    "metersPerDegree": [
+      111113,
+      80173
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 314,
+    "base_m": 224
+  },
+  "stats": {
+    "lifts": 7,
+    "trails": 29,
+    "vertical_m": 90,
+    "trailLength_km": 11.2,
+    "easy": 9,
+    "intermediate": 9,
+    "advanced": 9,
+    "expert": 0,
+    "glades": 0,
+    "areas": 0,
+    "lit": 12,
+    "longestRun_m": 717
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "East",
+      "point": [
+        272,
+        -294
+      ]
+    },
+    {
+      "name": "West",
+      "point": [
+        -314,
+        -258
+      ]
+    },
+    {
+      "name": "Top",
+      "point": [
+        -79,
+        217
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        1,
+        -15
+      ],
+      "elevation_m": 251.93548387096774,
+      "eye": [
+        160,
+        775,
+        -1209
+      ],
+      "icon": "peak",
+      "width_m": 1806,
+      "narrow": {
+        "target": [
+          -71,
+          10
+        ],
+        "elevation_m": 286.77419354838713,
+        "eye": [
+          290,
+          1405,
+          -2190
+        ]
+      }
+    },
+    {
+      "name": "Lodge",
+      "target": [
+        270,
+        -296
+      ],
+      "elevation_m": 226.77419354838713,
+      "eye": [
+        200,
+        208,
+        -295
+      ],
+      "icon": "camera",
+      "width_m": 516
+    },
+    {
+      "name": "Pitch",
+      "target": [
+        1,
+        -15
+      ],
+      "elevation_m": 251.93548387096774,
+      "eye": [
+        155,
+        1500,
+        -1170
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2386
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        1,
+        -15
+      ],
+      "elevation_m": 251.93548387096774,
+      "eye": [
+        0,
+        5700,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 7125
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        44.022477,
+        -78.578685
+      ],
+      "elevation_m": 314
+    },
+    "base": {
+      "coordinates": [
+        44.02623,
+        -78.581217
+      ],
+      "elevation_m": 227
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Forest gaps filled from ESA WorldCover 2021 v200",
+      "url": "https://esa-worldcover.org/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Lidar from NRCan HRDEM. Contains information licensed under the Open Government Licence – Canada",
+      "url": "https://open.canada.ca/data/dataset/957782bf-847c-4644-a757-e383c0057995",
+      "license": "OGL-Canada-2.0"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS",
+      "url": "https://registry.opendata.aws/terrain-tiles/"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T15:15:00.000Z",
+    "by": "convert/convert.mjs",
+    "osm": "2026-12-27T15:10:00Z",
+    "elevation": [
+      "https://canelevation-dem.s3.ca-central-1.amazonaws.com/hrdem-lidar/ON-KawarthaLakes_spring_2023-1m-dtm.tif",
+      "https://canelevation-dem.s3.ca-central-1.amazonaws.com/hrdem-lidar/ON-Central_East_2025-1m-dtm.tif"
+    ],
+    "warnings": [
+      "Streams may be incomplete. Terrain analysis is unverified."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

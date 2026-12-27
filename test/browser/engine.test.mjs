@@ -680,3 +680,124 @@ test("the way home goes through the host page, and modified clicks stay links", 
   assert.equal(await prevented({ ctrlKey: true }), false);
   assert.equal(await ui.page.evaluate(() => left), 1);
 });
+
+/** Hide everything but the ground, so shots compare the renderer alone. */
+const groundOnly = (page) =>
+  page.evaluate(() => {
+    const style = document.createElement("style");
+    style.textContent =
+      "*, *::before { visibility: hidden !important } #map { visibility: visible !important }";
+    document.querySelector("#host").firstElementChild.shadowRoot.append(style);
+  });
+
+for (const renderer of ["3d", "2d"])
+  test(`at night a lit run glows only on days it is open, in ${renderer}`, async (t) => {
+    // "lit" is a run with lights, open today and closed the day before.
+    async function nights(lit) {
+      const ui = await openPage(t, { width: 900, height: 700 });
+      await ui.page.evaluate(
+        async ([lit, renderer]) => {
+          const raw = resort();
+          raw.trails.features.find((f) => f.id === "t2").lit = lit;
+          raw.operations.today.closedTrails = [];
+          raw.operations.previous.closedTrails = ["t2"];
+          window.map = mountSkiMap(document.querySelector("#host"), raw, {
+            renderer: renderer === "2d" ? "2d" : undefined,
+          });
+          await map.ready;
+          map.set({
+            time: "Night",
+            weather: "Clear",
+            paused: true,
+            layers: { lifts: false, closed: true },
+          });
+        },
+        [lit, renderer],
+      );
+      await groundOnly(ui.page);
+      const shots = [];
+      for (const previous of [false, true, false]) {
+        await ui.page.evaluate((previous) => map.set({ previous }), previous);
+        await ui.frames();
+        await ui.frames();
+        shots.push(await ui.shot(`night ${renderer} ${lit} ${shots.length}`));
+      }
+      assert.deepEqual(ui.errors, []);
+      return shots;
+    }
+    const [open, closed, again] = await nights(true);
+    const [dark, darkBefore] = await nights(false);
+    assert.ok(changed(open, dark) > 300, "open: " + changed(open, dark));
+    assert.equal(changed(closed, darkBefore), 0, "closed runs stay dark");
+    assert.equal(changed(open, again), 0, "the glow comes back");
+  });
+
+test("turning the map keeps its focus, even one above the ground", async (t) => {
+  // OrbitControls turns 2π × rotateSpeed (0.54) per viewport height, so a
+  // quarter turn is a whole number of pixels here.
+  const ui = await openPage(t, { width: 1050, height: 756 });
+  for (const target of [
+    [123, 217],
+    [-355, 77],
+    [711, -433],
+  ]) {
+    await ui.page.evaluate(async (target) => {
+      window.map?.destroy();
+      const raw = resort();
+      Object.assign(raw.mountain.cameras[0], {
+        target,
+        elevation_m: 900,
+        eye: [1500, 900, 1200],
+      });
+      window.map = mountSkiMap(document.querySelector("#host"), raw);
+      await map.ready;
+      map.set({ time: "Midday", weather: "Clear", paused: true });
+    }, target);
+    await groundOnly(ui.page);
+    await ui.frames();
+    const start = await ui.shot("focus start");
+    for (let i = 0; i < 4; i++) {
+      await ui.page.mouse.move(330, 358);
+      await ui.page.mouse.down();
+      for (let step = 1; step <= 5; step++) {
+        await ui.page.mouse.move(330 + 70 * step, 358);
+        await ui.frames();
+      }
+      await ui.page.mouse.up();
+      await ui.frames();
+      if (i === 1)
+        assert.ok(changed(start, await ui.shot("focus half")) > 50000);
+    }
+    const moved = changed(start, await ui.shot("focus end"));
+    assert.ok(moved < 1050 * 756 * 0.02, `${target}: ${moved} pixels moved`);
+  }
+  assert.deepEqual(ui.errors, []);
+});
+
+test("trees that come back on the way in bring their shadows", async (t) => {
+  const ui = await openPage(t, { width: 900, height: 700 });
+  await ui.page.evaluate(async () => {
+    const raw = resort();
+    // The first view is far enough away to thin the whole forest.
+    raw.mountain.cameras[0].eye = [6200, 4200, 5200];
+    window.map = mountSkiMap(document.querySelector("#host"), raw);
+    await map.ready;
+    map.set({ time: "Midday", weather: "Clear", paused: true });
+  });
+  await groundOnly(ui.page);
+  const settle = async () => {
+    for (let i = 0; i < 8; i++) await ui.frames();
+  };
+  await settle();
+  await ui.page.evaluate(() => map.camera(1));
+  await settle();
+  const arrived = await ui.shot("shadows arrived");
+  // Another time of day and back draws every shadow again.
+  for (const time of ["Golden Hour", "Midday"]) {
+    await ui.page.evaluate((time) => map.set({ time }), time);
+    await settle();
+  }
+  const fresh = await ui.shot("shadows fresh");
+  assert.equal(changed(arrived, fresh), 0);
+  assert.deepEqual(ui.errors, []);
+});

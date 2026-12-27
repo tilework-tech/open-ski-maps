@@ -11,6 +11,7 @@ const regions = [
   ['New York', 'NY'],
   ['Massachusetts', 'MA'],
   ['Connecticut', 'CT'],
+  ['Rhode Island', 'RI'],
   ['New Jersey', 'NJ'],
   ['Pennsylvania', 'PA'],
   ['Maryland', 'MD'],
@@ -22,6 +23,7 @@ const regions = [
   ['Ontario', 'ON'],
   ['New Brunswick', 'NB'],
   ['Nova Scotia', 'NS'],
+  ['Prince Edward Island', 'PE'],
   ['Newfoundland and Labrador', 'NL'],
 ] as const
 
@@ -95,7 +97,7 @@ test('homepage, animated region and cluster zoom, then pin to terrain and back',
   await page.goto('/')
   await expect(page.getByRole('heading', { name: 'Open Ski Maps' })).toBeVisible()
   await expect(page.locator('#stats')).toContainText(new RegExp(live.length + '\\s*live 3D maps'))
-  await expect(page.locator('#stats')).toContainText(/18\s*regions/)
+  await expect(page.locator('#stats')).toContainText(/20\s*regions/)
   await page.getByText('Explore the Ice Coast', { exact: true }).first().click()
   await expect(page).toHaveURL(/\/explore$/)
   const map = page.getByRole('region', { name: 'Regional map' })

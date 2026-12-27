@@ -1,0 +1,23 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"364988440","name":"Chute","difficulty":"advanced","path":[[26,167],[-19,134],[-35,121],[-49,107],[-64,91],[-73,79],[-79,68],[-90,43],[-112,-48],[-119,-98]],"lit":false,"glade":false,"length_m":323,"drop_m":57,"maxSlope_deg":19},
+{"id":"364988441","name":"Cruise Control","difficulty":"easy","path":[[104,174],[94,175],[77,176],[60,174],[26,167],[-14,169],[-49,189],[-73,205],[-83,215],[-99,228],[-118,239],[-133,241],[-144,239],[-153,236],[-163,226],[-172,214],[-186,189],[-193,170],[-196,126],[-195,96],[-164,4],[-135,-57],[-127,-76],[-119,-98],[-107,-129],[-95,-156],[-91,-165],[-81,-174]],"lit":false,"glade":false,"length_m":732,"drop_m":66,"maxSlope_deg":19},
+{"id":"364988443","name":"Double Trouble","difficulty":"easy","path":[[163,152],[181,100],[184,63],[189,42],[194,30],[203,1],[203,-14],[199,-27],[190,-38],[179,-48],[150,-69],[122,-90],[110,-97],[92,-103],[38,-136],[16,-153],[-4,-162],[-50,-173]],"lit":false,"glade":false,"length_m":483,"drop_m":61,"maxSlope_deg":16},
+{"id":"364988446","name":"Express Park 1","difficulty":"easy","path":[[163,152],[158,105],[149,33],[141,5],[133,-4],[123,-11],[91,-18]],"lit":false,"glade":false,"length_m":207,"drop_m":24,"maxSlope_deg":13},
+{"id":"364988448","name":"Flying Circus","difficulty":"advanced","path":[[60,174],[41,150],[23,128],[6,106],[-8,84],[-21,63],[-59,1],[-70,-19],[-78,-37],[-94,-84],[-107,-129]],"lit":false,"glade":false,"length_m":355,"drop_m":60,"maxSlope_deg":19},
+{"id":"364988451","name":"Front Lawn","difficulty":"advanced","path":[[142,162],[113,115],[63,31],[6,-64],[-41,-154],[-50,-173]],"lit":false,"glade":false,"length_m":392,"drop_m":65,"maxSlope_deg":22},
+{"id":"364988456","name":"Wild West","difficulty":"intermediate","path":[[-83,215],[-103,208],[-113,203],[-121,196],[-126,186],[-129,176],[-131,150],[-136,118],[-140,101],[-148,70],[-151,41],[-151,30],[-148,18],[-131,-39],[-127,-76]],"lit":false,"glade":false,"length_m":326,"drop_m":45,"maxSlope_deg":18},
+{"id":"1583490804","name":"","difficulty":"easy","path":[[13,-204],[6,-209],[-2,-212],[-13,-213],[-24,-213],[-39,-211]],"lit":false,"glade":false,"length_m":54,"drop_m":3,"maxSlope_deg":8},
+{"id":"1583490805","name":"Bunny","difficulty":"easy","path":[[123,-133],[125,-128],[124,-125],[122,-123],[118,-123],[112,-126],[39,-183],[13,-204],[12,-208],[12,-212],[13,-215],[16,-217],[20,-218],[24,-217],[28,-213]],"lit":false,"glade":false,"length_m":178,"drop_m":16,"maxSlope_deg":10},
+{"id":"1590812817","name":"Express","difficulty":"intermediate","path":[[91,-18],[81,-32],[69,-64],[63,-81],[59,-88],[54,-94],[48,-97],[42,-98],[33,-99],[25,-100],[15,-103],[6,-109],[-3,-117],[-12,-128],[-50,-173]],"lit":false,"glade":false,"length_m":226,"drop_m":38,"maxSlope_deg":19},
+{"id":"1590812818","name":"Express Park 2","difficulty":"easy","path":[[142,162],[140,142],[134,122],[115,56],[100,7],[91,-18]],"lit":false,"glade":false,"length_m":189,"drop_m":27,"maxSlope_deg":14},
+{"id":"1590812820","name":"Cross Course","difficulty":"advanced","path":[[163,152],[195,137],[208,128],[217,117],[222,103],[224,88],[225,63],[225,49],[228,36],[233,25],[242,16],[262,1],[271,-8],[276,-21],[277,-33],[273,-48],[265,-58],[253,-66],[236,-78],[188,-109],[163,-129],[127,-164],[49,-222],[35,-229],[19,-232],[3,-231],[-9,-227],[-22,-222],[-39,-211]],"lit":false,"glade":false,"length_m":636,"drop_m":64,"maxSlope_deg":19},
+{"id":"1590812822","name":"","difficulty":"easy","path":[[104,174],[117,171],[142,162],[163,152]],"lit":false,"glade":false,"length_m":64,"drop_m":6,"maxSlope_deg":10},
+{"id":"1590812823","name":"","difficulty":null,"path":[[-39,-211],[-81,-174]],"lit":false,"glade":false,"length_m":56,"drop_m":1,"maxSlope_deg":8},
+{"id":"1590812824","name":"","difficulty":"easy","path":[[-50,-173],[-65,-175],[-81,-174]],"lit":false,"glade":false,"length_m":31,"drop_m":0,"maxSlope_deg":2},
+{"id":"1590812825","name":"Shot Gun","difficulty":"advanced","path":[[-14,169],[-27,166],[-36,164],[-46,163],[-57,163],[-66,161],[-75,157],[-86,149],[-99,137],[-108,130],[-117,123],[-125,116],[-140,101]],"lit":false,"glade":false,"length_m":154,"drop_m":30,"maxSlope_deg":26},
+{"id":"1590812828","name":"T-Bar Lane","difficulty":"easy","path":[[94,175],[56,108],[-91,-165]],"lit":false,"glade":false,"length_m":393,"drop_m":66,"maxSlope_deg":19}
+]
+}

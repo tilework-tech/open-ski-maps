@@ -1,0 +1,22 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"1263118328","name":"La Panoramique","difficulty":"advanced","path":[[-207,-68],[-172,-40],[-25,-72],[169,-87],[183,-117]],"lit":true,"glade":false,"length_m":437,"drop_m":102,"maxSlope_deg":32},
+{"id":"1471448567","name":"L'Indixpensable","difficulty":"intermediate","path":[[-200,304],[-198,310],[-194,315],[-188,316],[-176,312],[-120,279],[110,132]],"lit":true,"glade":false,"length_m":379,"drop_m":85,"maxSlope_deg":22},
+{"id":"1471448568","name":"L'Indixpensable","difficulty":"easy","path":[[110,132],[162,97],[208,65],[242,41],[254,23],[257,13],[259,-9]],"lit":true,"glade":false,"length_m":217,"drop_m":33,"maxSlope_deg":11},
+{"id":"1471448570","name":"La Familiale","difficulty":"easy","path":[[-200,304],[-222,307],[-242,302],[-281,287],[-321,272],[-343,261],[-361,245],[-373,228],[-376,206],[-370,177],[-353,97],[-348,83],[-341,60],[-329,45],[-316,35],[-293,34],[-273,39],[-257,38],[-218,34],[-161,31],[-62,26],[-2,19],[25,16],[99,13],[166,4],[220,-7],[246,-8],[259,-9]],"lit":true,"glade":false,"length_m":991,"drop_m":117,"maxSlope_deg":19},
+{"id":"1471448571","name":"La Quatorze","difficulty":"easy","path":[[-200,304],[-217,290],[-224,283],[-247,262],[-264,247],[-277,229],[-293,198],[-312,151],[-326,116],[-348,83]],"lit":true,"glade":false,"length_m":274,"drop_m":39,"maxSlope_deg":16},
+{"id":"1471448572","name":"La Thérèse","difficulty":"intermediate","path":[[-247,262],[-241,228],[-232,178],[-222,140],[-203,94],[-179,53],[-161,31]],"lit":true,"glade":false,"length_m":259,"drop_m":67,"maxSlope_deg":23},
+{"id":"1471448573","name":"La Onze","difficulty":"intermediate","path":[[-217,290],[-177,255],[-128,216],[-121,210],[-88,182],[-62,163],[-29,147],[5,133],[56,107],[119,67],[182,30],[246,-8]],"lit":true,"glade":false,"length_m":568,"drop_m":116,"maxSlope_deg":22},
+{"id":"1471448574","name":"La Raccourci","difficulty":"intermediate","path":[[-121,210],[-121,178],[-117,150],[-107,131],[-84,101],[-46,56],[-2,19]],"lit":false,"glade":false,"length_m":242,"drop_m":50,"maxSlope_deg":24},
+{"id":"1471448575","name":"Le Parc à Neige","difficulty":"easy","path":[[155,154],[167,162],[187,162],[218,144],[270,106],[300,80],[314,59],[314,49],[310,36]],"lit":false,"glade":false,"length_m":226,"drop_m":32,"maxSlope_deg":14},
+{"id":"1471448579","name":"La Sinueuse","difficulty":"easy","path":[[-207,-68],[-185,-117],[-153,-171],[-150,-210],[-147,-231],[-145,-244],[-136,-261],[-116,-289],[-119,-331],[-121,-354],[-119,-369],[-112,-378],[-105,-378],[-98,-374],[-80,-351],[-59,-335],[-30,-313],[9,-287],[35,-273],[74,-264],[104,-250],[136,-234],[185,-213],[229,-199],[244,-184],[240,-171],[216,-142],[183,-117]],"lit":false,"glade":false,"length_m":849,"drop_m":103,"maxSlope_deg":22},
+{"id":"1471448580","name":"La Sinueuse","difficulty":"intermediate","path":[[-116,-289],[-98,-302],[-82,-313],[-69,-326],[-59,-335]],"lit":false,"glade":false,"length_m":79,"drop_m":27,"maxSlope_deg":27},
+{"id":"1471448582","name":"Le Mur","difficulty":"advanced","path":[[-153,-171],[-132,-175],[-108,-176],[-88,-178],[-68,-188],[-42,-197],[-19,-200],[14,-196],[64,-187],[146,-157],[161,-142],[171,-134],[183,-117]],"lit":true,"glade":false,"length_m":378,"drop_m":90,"maxSlope_deg":29},
+{"id":"1471448583","name":"La Ti-Basse St-Onge","difficulty":"advanced","path":[[-185,-117],[-137,-121],[-63,-130],[-25,-137],[19,-139],[97,-141],[161,-142]],"lit":true,"glade":false,"length_m":361,"drop_m":90,"maxSlope_deg":25},
+{"id":"1471448584","name":"La Sinueuse","difficulty":"advanced","path":[[35,-273],[49,-231],[64,-187]],"lit":false,"glade":false,"length_m":91,"drop_m":1,"maxSlope_deg":6},
+{"id":"1471448585","name":"Banked Slalom","difficulty":"intermediate","path":[[188,-134],[205,-184],[122,-213],[78,-222],[60,-224],[68,-193],[147,-161],[166,-144],[188,-134]],"lit":false,"glade":false,"area":true},
+{"id":"1471448581","name":"Sous-bois","difficulty":"advanced","path":[[-147,-231],[-108,-242],[-53,-260],[9,-287],[35,-273],[14,-253],[-37,-237],[-96,-223],[-150,-210],[-147,-231]],"lit":false,"glade":true,"area":true}
+]
+}

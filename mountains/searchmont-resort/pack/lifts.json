@@ -1,0 +1,10 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"365181847","name":"Lumberjack","path":[[-202,-60],[-292,119]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":25,"minutes":4.8,"estimated":true,"terminal":"plain"},
+{"id":"365181849","name":"Main Lift","path":[[-119,-162],[-81,-142],[-42,-121],[6,-95],[96,-46],[181,-1],[247,34],[337,84],[397,117],[467,154],[510,180],[542,199]],"archetype":"triple","seats":3,"detachable":false,"rise_m":176,"minutes":5.6,"estimated":true,"terminal":"plain"},
+{"id":"365181850","name":"Goulais Lift","path":[[30,-297],[87,-266],[189,-212],[256,-178],[325,-139],[419,-89],[478,-60],[516,-41],[616,15],[687,55],[727,77]],"archetype":"triple","seats":3,"detachable":false,"rise_m":189,"minutes":5.9,"estimated":true,"terminal":"plain"},
+{"id":"1138175417","name":"Buzzsaw Lift","path":[[-229,-92],[-252,-66],[-288,-26],[-326,18],[-376,74],[-427,131],[-489,198],[-541,255],[-599,318],[-638,360]],"archetype":"triple","seats":3,"detachable":false,"rise_m":71,"minutes":4.4,"estimated":true,"terminal":"plain"}
+]
+}

@@ -1,0 +1,670 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "mount-southington",
+  "name": "Mount Southington Ski Area",
+  "slug": "mount-southington",
+  "region": "Ice Coast",
+  "state": "Connecticut",
+  "country": "US",
+  "website": "https://mountsouthington.com/",
+  "center": [
+    41.58137,
+    -72.92914
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -72.93372,
+    41.5789,
+    -72.9248,
+    41.58398
+  ],
+  "elevation": {
+    "summit_m": 172,
+    "base_m": 61
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "lifts": {
+    "143791582": {
+      "name": "Thunderbolt Triple",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "143791584": {
+      "name": "Glacier Conveyor",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "143791586": {
+      "name": "Stardust Triple",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "143791587": {
+      "name": "Avalanche Double",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "143791590": {
+      "name": "Northstar Triple",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "255839086": {
+      "name": "Whoopee Handle Tow",
+      "archetype": "surface",
+      "surface": "rope",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "corridors": {
+    "11161109": "Mattatuck Trail",
+    "11216234": "Tunxis Trail",
+    "12110288": "Steep Climb Trail",
+    "12110289": "Woodtick Trail",
+    "17827219": "Steep Climb Connector Trail",
+    "18858657": "Ives Red Trail",
+    "18858658": "Ives Yellow Trail",
+    "18858659": "Ives Green Trail",
+    "18858660": "Ives Blue Trail",
+    "19010044": "Riverbound Blue Trail",
+    "19010471": "Riverbound Orange Trail",
+    "19010472": "Riverbound Red Trail",
+    "19675163": "Black Trail",
+    "19675164": "White Trail",
+    "19675165": "Orange Trail",
+    "19675166": "Yellow Trail",
+    "19675167": "Red Trail",
+    "19685488": "Dark Green Trail",
+    "19685489": "Blue Trail",
+    "20777486": "Blue-Yellow Trail"
+  },
+  "routes": {
+    "17208503": {
+      "name": "Ives Blue Trail",
+      "kind": "hike"
+    },
+    "306628330": {
+      "name": "Mattatuck Trail",
+      "kind": "hike"
+    },
+    "357017219": {
+      "name": "Tunxis Trail",
+      "kind": "hike"
+    },
+    "357017220": {
+      "name": "Steep Climb Trail",
+      "kind": "hike"
+    },
+    "357017226": {
+      "name": "Steep Climb Connector Trail",
+      "kind": "hike"
+    },
+    "388938104": {
+      "name": "Tunxis Trail",
+      "kind": "hike"
+    },
+    "388938105": {
+      "name": "Tunxis Trail",
+      "kind": "hike"
+    },
+    "389215600": {
+      "name": "Tunxis Trail",
+      "kind": "hike"
+    },
+    "389215601": {
+      "name": "Tunxis Trail",
+      "kind": "hike"
+    },
+    "389215602": {
+      "name": "Woodtick Trail",
+      "kind": "hike"
+    },
+    "665208080": {
+      "name": "Woodtick Trail",
+      "kind": "hike"
+    },
+    "665208081": {
+      "name": "Woodtick Trail · Beecher Road",
+      "kind": "hike"
+    },
+    "846586029": {
+      "name": "Mattatuck Trail",
+      "kind": "hike"
+    },
+    "846586030": {
+      "name": "Mattatuck Trail",
+      "kind": "hike"
+    },
+    "846586035": {
+      "name": "Mattatuck Trail",
+      "kind": "hike"
+    },
+    "846586036": {
+      "name": "Mattatuck Trail",
+      "kind": "hike"
+    },
+    "846586037": {
+      "name": "Mattatuck Trail",
+      "kind": "hike"
+    },
+    "846586038": {
+      "name": "Mattatuck Trail",
+      "kind": "hike"
+    },
+    "894430045": {
+      "name": "Yellow Trail",
+      "kind": "hike"
+    },
+    "894430051": {
+      "name": "White Trail",
+      "kind": "hike"
+    },
+    "894430052": {
+      "name": "Orange Trail",
+      "kind": "hike"
+    },
+    "894430053": {
+      "name": "Yellow Trail",
+      "kind": "hike"
+    },
+    "894430054": {
+      "name": "Red Trail",
+      "kind": "hike"
+    },
+    "894430055": {
+      "name": "Dark Green Trail",
+      "kind": "hike"
+    },
+    "894430056": {
+      "name": "Red Trail",
+      "kind": "hike"
+    },
+    "894430057": {
+      "name": "Dark Green Trail",
+      "kind": "hike"
+    },
+    "894430060": {
+      "name": "Black Trail",
+      "kind": "hike"
+    },
+    "894430061": {
+      "name": "Black Trail",
+      "kind": "hike"
+    },
+    "894430062": {
+      "name": "Black Trail",
+      "kind": "hike"
+    },
+    "894430064": {
+      "name": "Black Trail",
+      "kind": "hike"
+    },
+    "894430065": {
+      "name": "Red Trail",
+      "kind": "hike"
+    },
+    "894430068": {
+      "name": "Orange Trail",
+      "kind": "hike"
+    },
+    "895216515": {
+      "name": "Red Trail",
+      "kind": "hike"
+    },
+    "917407758": {
+      "name": "Red Trail",
+      "kind": "hike"
+    },
+    "917407759": {
+      "name": "Blue Trail",
+      "kind": "hike"
+    },
+    "919158502": {
+      "name": "Orange Trail",
+      "kind": "hike"
+    },
+    "919158507": {
+      "name": "Red Trail",
+      "kind": "hike"
+    },
+    "919591972": {
+      "name": "White Trail",
+      "kind": "hike"
+    },
+    "1283061507": {
+      "name": "Tunxis Trail",
+      "kind": "hike"
+    },
+    "1283061518": {
+      "name": "Steep Climb Trail",
+      "kind": "hike"
+    },
+    "1283061519": {
+      "name": "Steep Climb Trail",
+      "kind": "hike"
+    },
+    "1300777256": {
+      "name": "Tunxis Trail",
+      "kind": "hike"
+    },
+    "1300777258": {
+      "name": "Tunxis Trail",
+      "kind": "hike"
+    },
+    "1300777261": {
+      "name": "Steep Climb Trail",
+      "kind": "hike"
+    },
+    "1368875034": {
+      "name": "Ives Blue Trail",
+      "kind": "hike"
+    },
+    "1368875035": {
+      "name": "Ives Blue Trail",
+      "kind": "hike"
+    },
+    "1368875040": {
+      "name": "Ives Red Trail",
+      "kind": "hike"
+    },
+    "1368875041": {
+      "name": "Ives Yellow Trail",
+      "kind": "hike"
+    },
+    "1368875045": {
+      "name": "Ives Yellow Trail",
+      "kind": "hike"
+    },
+    "1368875051": {
+      "name": "Ives Green Trail",
+      "kind": "hike"
+    },
+    "1368875052": {
+      "name": "Ives Blue Trail",
+      "kind": "hike"
+    },
+    "1368875053": {
+      "name": "Ives Blue Trail",
+      "kind": "hike"
+    },
+    "1378745535": {
+      "name": "Riverbound Blue Trail",
+      "kind": "hike"
+    },
+    "1378767409": {
+      "name": "Riverbound Orange Trail",
+      "kind": "hike"
+    },
+    "1378767410": {
+      "name": "Riverbound Orange Trail",
+      "kind": "hike"
+    },
+    "1378767418": {
+      "name": "Riverbound Blue Trail",
+      "kind": "hike"
+    },
+    "1378767419": {
+      "name": "Riverbound Orange Trail",
+      "kind": "hike"
+    },
+    "1378767420": {
+      "name": "Riverbound Orange Trail",
+      "kind": "hike"
+    },
+    "1378767427": {
+      "name": "Riverbound Blue Trail",
+      "kind": "hike"
+    },
+    "1378767428": {
+      "name": "Riverbound Blue Trail",
+      "kind": "hike"
+    },
+    "1378767429": {
+      "name": "Riverbound Red Trail",
+      "kind": "hike"
+    },
+    "1378767430": {
+      "name": "Riverbound Red Trail",
+      "kind": "hike"
+    },
+    "1378767431": {
+      "name": "Riverbound Red Trail",
+      "kind": "hike"
+    },
+    "1382334965": {
+      "name": "Riverbound Blue Trail",
+      "kind": "hike"
+    },
+    "1382334966": {
+      "name": "Riverbound Blue Trail",
+      "kind": "hike"
+    },
+    "1382334967": {
+      "name": "Riverbound Blue Trail",
+      "kind": "hike"
+    },
+    "1382334968": {
+      "name": "Riverbound Blue Trail",
+      "kind": "hike"
+    },
+    "1382334969": {
+      "name": "Riverbound Blue Trail",
+      "kind": "hike"
+    },
+    "1382334970": {
+      "name": "Riverbound Blue Trail",
+      "kind": "hike"
+    },
+    "1382334971": {
+      "name": "Riverbound Blue Trail",
+      "kind": "hike"
+    },
+    "1382334972": {
+      "name": "Riverbound Blue Trail",
+      "kind": "hike"
+    },
+    "1382334973": {
+      "name": "Riverbound Orange Trail",
+      "kind": "hike"
+    },
+    "1382334974": {
+      "name": "Riverbound Orange Trail",
+      "kind": "hike"
+    },
+    "1382334975": {
+      "name": "Riverbound Orange Trail",
+      "kind": "hike"
+    },
+    "1382334976": {
+      "name": "Riverbound Orange Trail",
+      "kind": "hike"
+    },
+    "1382334977": {
+      "name": "Riverbound Orange Trail",
+      "kind": "hike"
+    },
+    "1382334978": {
+      "name": "Riverbound Orange Trail",
+      "kind": "hike"
+    },
+    "1382334979": {
+      "name": "Riverbound Orange Trail",
+      "kind": "hike"
+    },
+    "1382334980": {
+      "name": "Riverbound Orange Trail",
+      "kind": "hike"
+    },
+    "1435183338": {
+      "name": "Red Trail",
+      "kind": "hike"
+    },
+    "1435183340": {
+      "name": "Red Trail",
+      "kind": "hike"
+    },
+    "1435183341": {
+      "name": "White Trail",
+      "kind": "hike"
+    },
+    "1435183342": {
+      "name": "Red Trail",
+      "kind": "hike"
+    },
+    "1435183344": {
+      "name": "Yellow Trail",
+      "kind": "hike"
+    },
+    "1435183346": {
+      "name": "Red Trail",
+      "kind": "hike"
+    },
+    "1436019986": {
+      "name": "Black Trail",
+      "kind": "hike"
+    },
+    "1436019989": {
+      "name": "Black Trail",
+      "kind": "hike"
+    },
+    "1436019992": {
+      "name": "Orange Trail",
+      "kind": "hike"
+    },
+    "1436019994": {
+      "name": "Red Trail",
+      "kind": "hike"
+    },
+    "1524214480": {
+      "name": "Mattatuck Trail",
+      "kind": "hike"
+    },
+    "1524214481": {
+      "name": "Mattatuck Trail",
+      "kind": "hike"
+    },
+    "1524214485": {
+      "name": "Mattatuck Trail",
+      "kind": "hike"
+    },
+    "1524214486": {
+      "name": "Mattatuck Trail",
+      "kind": "hike"
+    },
+    "1524214487": {
+      "name": "Blue-Yellow Trail",
+      "kind": "hike"
+    },
+    "1524214490": {
+      "name": "Mattatuck Trail",
+      "kind": "hike"
+    },
+    "1524214492": {
+      "name": "Mattatuck Trail",
+      "kind": "hike"
+    },
+    "1524214493": {
+      "name": "Mattatuck Trail",
+      "kind": "hike"
+    },
+    "1524214501": {
+      "name": "Mattatuck Trail",
+      "kind": "hike"
+    },
+    "1524214502": {
+      "name": "Mattatuck Trail",
+      "kind": "hike"
+    },
+    "1524214503": {
+      "name": "Mattatuck Trail",
+      "kind": "hike"
+    },
+    "1524214504": {
+      "name": "Mattatuck Trail",
+      "kind": "hike"
+    },
+    "1524214517": {
+      "name": "Mattatuck Trail",
+      "kind": "hike"
+    },
+    "1524214518": {
+      "name": "Mattatuck Trail",
+      "kind": "hike"
+    },
+    "1547518432": {
+      "name": "Ives Blue Trail",
+      "kind": "hike"
+    },
+    "1547518433": {
+      "name": "Ives Blue Trail",
+      "kind": "hike"
+    },
+    "1547518434": {
+      "name": "Ives Green Trail",
+      "kind": "hike"
+    },
+    "1547518435": {
+      "name": "Ives Green Trail",
+      "kind": "hike"
+    }
+  },
+  "lodges": {
+    "238809891": {
+      "name": "Red Barn",
+      "description": "By the Avalanche and Stardust lifts.",
+      "dining": "Warm up inside or use the free bag check.",
+      "services": "Plantsville, Connecticut",
+      "url": "https://mountsouthington.com/"
+    }
+  },
+  "places": {
+    "Stardust top": {
+      "kind": "station",
+      "coordinates": [
+        41.580965,
+        -72.932977
+      ]
+    }
+  },
+  "roads": [
+    "Cheshire Road",
+    "South Main Street",
+    "Queen Street",
+    "North Main Street",
+    "Frost Street",
+    "Norton Street",
+    "Main Street",
+    "Mount Vernon Road",
+    "Wolcott Road",
+    "Highland Avenue",
+    "Waterbury Road",
+    "West Street"
+  ],
+  "areas": [
+    {
+      "name": "Red Barn",
+      "coordinates": [
+        41.58209,
+        -72.924895
+      ]
+    },
+    {
+      "name": "Stardust top",
+      "coordinates": [
+        41.580965,
+        -72.932977
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Overview",
+      "target": [
+        57,
+        -20
+      ],
+      "elevation_m": 99.0322580645161,
+      "eye": [
+        830,
+        538,
+        613
+      ],
+      "width_m": 1455,
+      "narrow": {
+        "target": [
+          48,
+          -26
+        ],
+        "elevation_m": 104.83870967741939,
+        "eye": [
+          1080,
+          714,
+          -42
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Base",
+      "target": [
+        260,
+        -64
+      ],
+      "elevation_m": 82.25806451612902,
+      "eye": [
+        480,
+        320,
+        80
+      ],
+      "width_m": 728,
+      "icon": "camera"
+    },
+    {
+      "name": "Summit",
+      "target": [
+        -205,
+        -42
+      ],
+      "elevation_m": 148.06451612903226,
+      "eye": [
+        430,
+        270,
+        35
+      ],
+      "width_m": 636,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        0,
+        -20
+      ],
+      "elevation_m": 111.9354838709678,
+      "eye": [
+        0,
+        1180,
+        1
+      ],
+      "width_m": 1475,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        41.580965,
+        -72.932977
+      ],
+      "elevation_m": 167
+    },
+    "base": {
+      "coordinates": [
+        41.582622,
+        -72.925507
+      ],
+      "elevation_m": 62
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/BOX/14,55/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KMMK/observations?limit=500",
+      "label": "NWS Boston and KMMK"
+    }
+  }
+}

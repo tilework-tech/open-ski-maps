@@ -1,0 +1,246 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "titcomb-mountain",
+  "slug": "titcomb-mountain",
+  "name": "Titcomb Mountain",
+  "region": "Ice Coast",
+  "state": "Maine",
+  "country": "US",
+  "website": "https://www.titcombmountain.com/",
+  "center": [
+    44.64825,
+    -70.17141
+  ],
+  "bounds": [
+    -70.24704533682936,
+    44.59425674915635,
+    -70.09577466317063,
+    44.702243250843644
+  ],
+  "timezone": "America/New_York",
+  "projection": {
+    "origin": [
+      44.64825,
+      -70.17141
+    ],
+    "metersPerDegree": [
+      111125,
+      79328
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 212,
+    "base_m": 119
+  },
+  "stats": {
+    "lifts": 3,
+    "trails": 17,
+    "vertical_m": 93,
+    "trailLength_km": 5,
+    "easy": 4,
+    "intermediate": 4,
+    "advanced": 9,
+    "expert": 0,
+    "glades": 0,
+    "areas": 0,
+    "lit": 0,
+    "longestRun_m": 566
+  },
+  "nightSkiing": {
+    "available": null,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Base Lodge",
+      "point": [
+        80,
+        -166
+      ]
+    },
+    {
+      "name": "Summit",
+      "point": [
+        -26,
+        312
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Titcomb",
+      "target": [
+        -18,
+        15
+      ],
+      "elevation_m": 162.25806451612902,
+      "eye": [
+        148,
+        545,
+        -743
+      ],
+      "width_m": 1167,
+      "narrow": {
+        "target": [
+          -52,
+          16
+        ],
+        "elevation_m": 159.67741935483872,
+        "eye": [
+          181,
+          700,
+          -1090
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Base",
+      "target": [
+        78,
+        -162
+      ],
+      "elevation_m": 119.67741935483878,
+      "eye": [
+        85,
+        205,
+        -270
+      ],
+      "width_m": 437,
+      "icon": "camera"
+    },
+    {
+      "name": "T-bars",
+      "target": [
+        -36,
+        45
+      ],
+      "elevation_m": 171.93548387096774,
+      "eye": [
+        427,
+        384,
+        -180
+      ],
+      "width_m": 752,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        -21,
+        25
+      ],
+      "elevation_m": 164.8387096774194,
+      "eye": [
+        0,
+        1250,
+        -1
+      ],
+      "width_m": 1563,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        44.645442,
+        -70.171738
+      ],
+      "elevation_m": 212
+    },
+    "base": {
+      "coordinates": [
+        44.649366,
+        -70.169923
+      ],
+      "elevation_m": 120
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/GYX/67,103/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KWVL/observations?limit=500",
+      "label": "NWS Gray and KWVL"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Forest gaps filled from ESA WorldCover 2021 v200",
+      "url": "https://esa-worldcover.org/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo · NWS Gray and KWVL",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T15:01:28.547Z",
+    "by": "convert/convert.mjs",
+    "osm": "2026-12-27T14:51:58Z",
+    "elevation": [
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/ME_WesternMtns_B24/TIFF/USGS_1M_19_x40y495_ME_WesternMtns_B24.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/ME_WesternMtns_B24/TIFF/USGS_1M_19_x40y494_ME_WesternMtns_B24.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/ME_WesternMtns_B24/TIFF/USGS_1M_19_x41y495_ME_WesternMtns_B24.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/ME_WesternMtns_B24/TIFF/USGS_1M_19_x40y496_ME_WesternMtns_B24.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/ME_WesternMtns_B24/TIFF/USGS_1M_19_x41y494_ME_WesternMtns_B24.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/ME_WesternMtns_B24/TIFF/USGS_1M_19_x41y496_ME_WesternMtns_B24.tif"
+    ],
+    "warnings": [
+      "Operations and waits are illustrative. Check posted access and closures. Terrain alerts lack field verification."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

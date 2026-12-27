@@ -1,0 +1,243 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "horseshoe-valley",
+  "name": "Horseshoe Valley Resort",
+  "slug": "horseshoe-valley",
+  "region": "Ice Coast",
+  "state": "Ontario",
+  "country": "CA",
+  "website": "https://www.horseshoeresort.com/",
+  "center": [
+    44.54681,
+    -79.67333
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -79.67837,
+    44.54243,
+    -79.6688,
+    44.55055
+  ],
+  "elevation": {
+    "summit_m": 403,
+    "base_m": 311
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "lifts": {
+    "257961134": {
+      "name": "Double Chair",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "257961135": {
+      "name": "Copeland Express",
+      "archetype": "six",
+      "seats": 6,
+      "detachable": true,
+      "terminal": "plain"
+    },
+    "257961138": {
+      "name": "High Rider Quad",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "257961140": {
+      "name": "Highland Express Quad",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "644494374": null,
+    "644494375": null,
+    "644494376": null,
+    "644494377": null,
+    "644494378": null,
+    "1019743658": {
+      "name": "Kimbles Carpet",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "1019743659": {
+      "name": "Snow School Express",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "1132614105": null,
+    "1594333104": null
+  },
+  "trails": {
+    "275134146": {
+      "difficulty": "intermediate"
+    },
+    "275134154": {
+      "difficulty": "intermediate"
+    },
+    "1154337104": {
+      "difficulty": null
+    },
+    "1154337105": {
+      "difficulty": null
+    }
+  },
+  "lodges": {
+    "430107915": {
+      "name": "Valley Suites",
+      "description": "Slopeside lodging in the resort village.",
+      "dining": "Check in through the resort.",
+      "services": "Horseshoe Boulevard, Oro-Medonte",
+      "url": "https://www.horseshoeresort.com/"
+    },
+    "430107946": {
+      "name": "Horseshoe Chalet",
+      "description": "Beside Copeland Express in the main ski village.",
+      "dining": "Guest services, rentals and the Alpine Cafeteria.",
+      "services": "Horseshoe Valley Road West, Oro-Medonte",
+      "url": "https://www.horseshoeresort.com/"
+    }
+  },
+  "places": {
+    "Copeland · Top": {
+      "kind": "station",
+      "coordinates": [
+        44.545811,
+        -79.676828
+      ]
+    }
+  },
+  "roads": [
+    "Sarah Burke Memorial Highway",
+    "Horseshoe Boulevard",
+    "Birch Grove Drive",
+    "Horseshoe Valley Road West"
+  ],
+  "areas": [
+    {
+      "name": "Chalet",
+      "coordinates": [
+        44.549186,
+        -79.673053
+      ]
+    },
+    {
+      "name": "Suites",
+      "coordinates": [
+        44.548583,
+        -79.672562
+      ]
+    },
+    {
+      "name": "Top",
+      "coordinates": [
+        44.545811,
+        -79.676828
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        -20,
+        30
+      ],
+      "elevation_m": 341.61290322580646,
+      "eye": [
+        510,
+        800,
+        -1120
+      ],
+      "icon": "peak",
+      "width_m": 1835,
+      "narrow": {
+        "target": [
+          -84,
+          1
+        ],
+        "elevation_m": 341.61290322580646,
+        "eye": [
+          815,
+          1296,
+          -1814
+        ]
+      }
+    },
+    {
+      "name": "Chalet",
+      "target": [
+        15,
+        -260
+      ],
+      "elevation_m": 300.3225806451613,
+      "eye": [
+        260,
+        320,
+        290
+      ],
+      "icon": "camera",
+      "width_m": 630
+    },
+    {
+      "name": "Pitch",
+      "target": [
+        -20,
+        30
+      ],
+      "elevation_m": 341.61290322580646,
+      "eye": [
+        510,
+        1900,
+        -1120
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2830
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        -20,
+        30
+      ],
+      "elevation_m": 341.61290322580646,
+      "eye": [
+        0,
+        5700,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 7125
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        44.545811,
+        -79.676828
+      ],
+      "elevation_m": 403
+    },
+    "base": {
+      "coordinates": [
+        44.548889,
+        -79.674047
+      ],
+      "elevation_m": 313
+    },
+    "nws": null
+  }
+}

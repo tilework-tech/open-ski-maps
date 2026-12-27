@@ -1,0 +1,10 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"1055465094","name":"Téléski double","path":[[183,-117],[147,-113],[77,-104],[-24,-91],[-73,-85],[-137,-77],[-169,-72],[-193,-69],[-207,-68]],"archetype":"surface","surface":"t-bar","seats":2,"detachable":false,"rise_m":100,"minutes":2.9,"estimated":true,"terminal":"plain"},
+{"id":"1055465095","name":"Télésiège quadruple","path":[[259,-9],[220,17],[173,49],[128,80],[75,117],[17,156],[-54,205],[-91,230],[-155,274],[-180,291],[-200,304]],"archetype":"quad","seats":4,"detachable":false,"rise_m":117,"minutes":4.1,"estimated":true,"terminal":"plain"},
+{"id":"1471448569","name":"Téléski simple","path":[[310,36],[155,154]],"archetype":"surface","surface":"platter","seats":1,"detachable":false,"rise_m":32,"minutes":1.4,"estimated":true,"terminal":"plain"},
+{"id":"1471448576","name":"Tubing tow","path":[[320,66],[342,191]],"archetype":"surface","surface":"rope","seats":1,"detachable":false,"rise_m":16,"minutes":0.9,"estimated":true,"terminal":"plain"}
+]
+}

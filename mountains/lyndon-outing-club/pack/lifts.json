@@ -1,0 +1,8 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"759623467","name":"T-Bar","path":[[-244,-53],[-224,-50],[-220,-49],[-201,-46],[-161,-40],[-121,-34],[-75,-28],[-46,-24],[9,-17],[57,-10],[157,3],[169,5],[204,9]],"archetype":"surface","surface":"t-bar","seats":2,"detachable":false,"rise_m":123,"minutes":3.4,"estimated":true,"terminal":"plain"},
+{"id":"759623975","name":"Rope Tow","path":[[-267,-142],[-259,-144],[-234,-149],[-207,-156],[-194,-159],[-184,-161]],"archetype":"surface","surface":"rope","seats":1,"detachable":false,"rise_m":15,"minutes":0.6,"estimated":true,"terminal":"plain"}
+]
+}

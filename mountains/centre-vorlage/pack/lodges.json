@@ -1,0 +1,14 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"lodges": [
+{"id":"lodge-way-467760656","name":"Centre Vorlage Lodge","point":[279,-133],"description":"At the Burnside entrance in Wakefield.","dining":"Ask at the ticket office about a touring pass. Le Hub Bistro is on site.","services":"65 chemin Burnside, Wakefield","url":"https://centrevorlage.ca/"}
+],
+"places": [
+{"id":"station-30756744","name":"North summit","kind":"station","point":[-341,225]}
+],
+"buildings": [
+{"name":"Centre Vorlage Lodge","path":[[252,-135],[266,-106],[293,-118],[285,-135],[294,-139],[290,-148],[276,-141],[274,-146],[252,-135]]},
+{"path":[[305,-130],[305,-115],[320,-115],[320,-130],[305,-130]]}
+]
+}

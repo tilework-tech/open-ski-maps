@@ -1,0 +1,21 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"205404745","name":"Tester","difficulty":"advanced","path":[[-279,53],[-261,57],[-238,72],[-203,83],[-179,90],[-149,97],[-123,102],[-104,104],[-83,109]],"lit":true,"glade":false,"length_m":211,"drop_m":41,"maxSlope_deg":20},
+{"id":"205404746","name":"Dom's Way","difficulty":"easy","path":[[-340,58],[-325,104],[-310,161],[-291,193],[-260,210],[-213,218],[-164,219],[-124,218],[-88,209],[-53,211],[14,213],[32,197],[52,164],[70,145],[90,116],[110,93],[126,67],[141,43],[163,-5]],"lit":true,"glade":false,"length_m":728,"drop_m":83,"maxSlope_deg":28},
+{"id":"205404747","name":"Laurel","difficulty":"intermediate","path":[[-328,60],[-317,67],[-296,61],[-282,69],[-266,94],[-250,127],[-216,150],[-173,154],[-132,140],[-83,109],[-33,102],[1,88],[52,61],[88,39],[113,12]],"lit":true,"glade":false,"length_m":534,"drop_m":75,"maxSlope_deg":22},
+{"id":"205404748","name":"Steeplechase","difficulty":"intermediate","path":[[-314,-2],[-303,-44],[-296,-47],[-247,-69],[-223,-81],[-199,-94],[-172,-74]],"lit":true,"glade":false,"length_m":196,"drop_m":32,"maxSlope_deg":17},
+{"id":"205404750","name":"Stardust","difficulty":"easy","path":[[113,12],[136,5],[163,-5],[167,-6],[205,-15],[247,-20],[280,-23],[313,-23],[316,-26]],"lit":true,"glade":false,"length_m":212,"drop_m":30,"maxSlope_deg":14},
+{"id":"205404751","name":"Turkey Turn","difficulty":"intermediate","path":[[-77,-88],[-47,-60],[-42,-53],[-27,-32],[-7,-25],[10,-30],[34,-48]],"lit":true,"glade":false,"length_m":146,"drop_m":22,"maxSlope_deg":17},
+{"id":"205404752","name":"Boomerang","difficulty":"intermediate","path":[[-313,13],[-299,25],[-267,15],[-238,-5],[-216,-31],[-191,-61],[-172,-74],[-122,-86],[-90,-87],[-77,-88]],"lit":true,"glade":false,"length_m":283,"drop_m":40,"maxSlope_deg":24},
+{"id":"205404754","name":"Liftline","difficulty":"intermediate","path":[[-296,61],[-279,53],[-266,47],[-234,38],[-193,39],[-153,45],[-112,40],[-76,20],[-35,-1],[0,-2],[32,2],[69,-2],[113,12]],"lit":true,"glade":false,"length_m":434,"drop_m":72,"maxSlope_deg":24},
+{"id":"205404755","name":"Snowflake","difficulty":"novice","path":[[126,127],[170,74],[222,39],[278,19]],"lit":true,"glade":false,"length_m":192,"drop_m":20,"maxSlope_deg":11},
+{"id":"418618561","name":"Whoopee","difficulty":"novice","path":[[192,-222],[201,-228],[214,-232],[235,-234],[247,-232],[262,-226]],"lit":true,"glade":false,"length_m":76,"drop_m":15,"maxSlope_deg":18},
+{"id":"418618568","name":"","difficulty":"intermediate","path":[[-308,-82],[-308,-68],[-305,-58],[-296,-47]],"lit":true,"glade":false,"length_m":39,"drop_m":2,"maxSlope_deg":9},
+{"id":"1228350073","name":"Glacier","area":true,"difficulty":"novice","path":[[312,-234],[278,-232],[279,-202],[320,-205],[312,-234]],"lit":false,"glade":false},
+{"id":"1228350074","name":"Thunderbolt","difficulty":"advanced","path":[[-199,-94],[-145,-127],[-48,-171],[304,-148]],"lit":true,"glade":false,"length_m":529,"drop_m":79,"maxSlope_deg":20},
+{"id":"1597714868","name":"Northstar","difficulty":"easy","path":[[99,165],[126,127],[307,63]],"lit":true,"glade":false,"length_m":240,"drop_m":26,"maxSlope_deg":9},
+{"id":"1597717644","name":"Avalanche","difficulty":"intermediate","path":[[-77,-88],[305,-93]],"lit":true,"glade":false,"length_m":388,"drop_m":69,"maxSlope_deg":20}
+]
+}

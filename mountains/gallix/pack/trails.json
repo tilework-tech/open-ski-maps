@@ -1,0 +1,28 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"618338686","name":"La Pente-École","difficulty":"novice","path":[[5,-257],[6,-137]],"lit":false,"glade":false,"length_m":120,"drop_m":9,"maxSlope_deg":8},
+{"id":"1232812130","name":"La Cascade","difficulty":"easy","path":[[-746,142],[-756,167],[-761,194],[-758,232],[-706,319],[-673,381],[-622,403],[-561,420],[-508,436],[-468,432],[-447,425],[-424,408],[-403,376],[-380,337],[-374,312]],"lit":false,"glade":false,"length_m":643,"drop_m":70,"maxSlope_deg":16},
+{"id":"1232812131","name":"L'Escapade","difficulty":"advanced","path":[[-623,398],[-603,395],[-561,383],[-525,374],[-503,349],[-483,319],[-476,304]],"lit":false,"glade":false,"length_m":193,"drop_m":43,"maxSlope_deg":32},
+{"id":"1232812132","name":"Le Savageau","difficulty":"intermediate","path":[[-693,328],[-673,329],[-635,329],[-617,318],[-592,303],[-584,292]],"lit":false,"glade":false,"length_m":127,"drop_m":34,"maxSlope_deg":28},
+{"id":"1232812133","name":"Le Sous-Bois Cascade","difficulty":"intermediate","path":[[-738,262],[-726,256],[-708,250],[-682,242],[-663,236],[-643,230],[-638,227],[-633,227],[-629,227],[-624,226]],"lit":false,"glade":false,"length_m":127,"drop_m":36,"maxSlope_deg":27},
+{"id":"1232812134","name":"La Compétition","difficulty":"intermediate","path":[[-707,118],[-704,124],[-685,127],[-658,133],[-631,143],[-609,160],[-584,181],[-560,197],[-539,200],[-512,197],[-483,190],[-465,182],[-453,171],[-441,155]],"lit":false,"glade":false,"length_m":317,"drop_m":75,"maxSlope_deg":29},
+{"id":"1232812135","name":"Le Boulevard","difficulty":"easy","path":[[-722,126],[-702,134],[-688,137],[-680,142],[-675,149],[-657,164],[-643,189],[-625,218],[-614,239],[-586,276],[-575,281],[-531,289],[-506,293],[-483,294],[-463,301],[-421,311],[-401,319],[-387,320],[-375,305],[-380,268],[-395,226],[-408,192],[-417,158],[-412,131],[-399,108],[-339,71],[-319,60],[-311,50],[-306,-10],[-294,-28]],"lit":false,"glade":false,"length_m":844,"drop_m":116,"maxSlope_deg":24},
+{"id":"1232812136","name":"La Michel","difficulty":"advanced","path":[[-728,152],[-715,167],[-704,193],[-693,226],[-682,242],[-678,249],[-644,263],[-596,275]],"lit":false,"glade":false,"length_m":204,"drop_m":47,"maxSlope_deg":29},
+{"id":"1232812137","name":"L'Escalier","difficulty":"intermediate","path":[[-686,114],[-656,94],[-619,90],[-548,106],[-516,116],[-455,128],[-429,133],[-420,140]],"lit":false,"glade":false,"length_m":290,"drop_m":73,"maxSlope_deg":31},
+{"id":"1232812138","name":"Parc du Terrain","difficulty":null,"path":[[-701,33],[-675,40],[-645,55],[-608,77],[-570,92],[-545,105]],"lit":false,"glade":false,"length_m":178,"drop_m":38,"maxSlope_deg":25},
+{"id":"1232812139","name":"La Relance","difficulty":"intermediate","path":[[-696,-6],[-648,4],[-575,22],[-495,42],[-406,66],[-357,79]],"lit":false,"glade":false,"length_m":360,"drop_m":86,"maxSlope_deg":27},
+{"id":"1232812140","name":"La Jean Guy Normand","difficulty":"intermediate","path":[[-686,-19],[-666,-36],[-623,-50],[-564,-37],[-502,-24],[-460,-13],[-423,3],[-409,18],[-389,24],[-379,33],[-363,44],[-345,50],[-324,51],[-317,49]],"lit":false,"glade":false,"length_m":413,"drop_m":90,"maxSlope_deg":30},
+{"id":"1232812141","name":"Le Bol","difficulty":"intermediate","path":[[-429,-5],[-411,-14],[-367,-16],[-339,-16],[-314,-10]],"lit":false,"glade":false,"length_m":125,"drop_m":36,"maxSlope_deg":26},
+{"id":"1232812142","name":"La Monahan","difficulty":"advanced","path":[[-653,-54],[-638,-87],[-624,-101],[-597,-111],[-559,-113],[-513,-103],[-474,-86],[-461,-87],[-456,-89],[-428,-82],[-389,-70],[-346,-60],[-317,-45],[-296,-33]],"lit":false,"glade":false,"length_m":417,"drop_m":105,"maxSlope_deg":28},
+{"id":"1232812143","name":"Le Sous-Bois Monahan","difficulty":"advanced","path":[[-648,-108],[-644,-134],[-639,-157],[-628,-168],[-610,-166],[-580,-159],[-547,-155],[-506,-146],[-474,-138],[-449,-132],[-429,-116],[-423,-85]],"lit":false,"glade":false,"length_m":314,"drop_m":63,"maxSlope_deg":29},
+{"id":"1232812144","name":"L'intermédiare","difficulty":null,"path":[[-293,-31],[-280,-30],[-248,-16],[-223,-1],[-176,28],[-131,44],[-104,54],[-80,54],[-59,52],[-45,57]],"lit":false,"glade":false,"length_m":274,"drop_m":47,"maxSlope_deg":19},
+{"id":"1232812146","name":"La Suicide","difficulty":"expert","path":[[-361,316],[-343,287],[-323,266],[-300,247],[-274,242],[-253,248],[-219,255],[-196,257],[-170,238],[-132,168],[-100,150],[-77,140],[-50,107],[-34,88],[-32,79]],"lit":false,"glade":false,"length_m":469,"drop_m":102,"maxSlope_deg":39},
+{"id":"1232812147","name":"La Panique","difficulty":"expert","path":[[-178,277],[-148,279],[-122,268],[-90,239],[-77,215],[-69,175],[-64,159],[-64,135]],"lit":false,"glade":false,"length_m":231,"drop_m":87,"maxSlope_deg":39},
+{"id":"1232812148","name":"La Patrouille","difficulty":"advanced","path":[[-236,249],[-225,242],[-218,229],[-210,205],[-195,166],[-175,123],[-155,93],[-147,84],[-132,81],[-113,77],[-86,77],[-67,81],[-47,82]],"lit":false,"glade":false,"length_m":308,"drop_m":88,"maxSlope_deg":37},
+{"id":"1232812149","name":"La Fourchette","difficulty":"expert","path":[[-293,241],[-279,220],[-266,204],[-248,190],[-227,179],[-214,172],[-199,164]],"lit":false,"glade":false,"length_m":133,"drop_m":37,"maxSlope_deg":37},
+{"id":"1232812150","name":"La Cullière","difficulty":"advanced","path":[[-356,290],[-344,257],[-336,231],[-317,178],[-307,154],[-294,139],[-270,125],[-242,118],[-200,115],[-176,116]],"lit":false,"glade":false,"length_m":297,"drop_m":49,"maxSlope_deg":32},
+{"id":"1232812151","name":"La Mitsou","difficulty":"expert","path":[[-306,135],[-294,107],[-279,87],[-249,77],[-198,75],[-155,81]],"lit":false,"glade":false,"length_m":193,"drop_m":59,"maxSlope_deg":35}
+]
+}

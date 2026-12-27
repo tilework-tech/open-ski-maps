@@ -1,0 +1,14 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"lodges": [
+{"id":"lodge-way-80867011","name":"Chalet du Mont Ti-Basse","point":[265,-69],"description":"Between the quad and T-bar loading areas.","dining":"Restaurant and bar with weekend breakfast.","services":"20 chemin du Mont-Tibasse, Baie-Comeau","url":"https://www.monttibasse.com/"}
+],
+"places": [
+{"id":"station-1055465095","name":"Télésiège quadruple · Summit","kind":"station","point":[-200,304]}
+],
+"buildings": [
+{"name":"Chalet du Mont Ti-Basse","path":[[237,-66],[284,-48],[292,-72],[245,-90],[237,-66]]},
+{"path":[[337,-112],[337,-76],[353,-76],[353,-112],[337,-112]]}
+]
+}

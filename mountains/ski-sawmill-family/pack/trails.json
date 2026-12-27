@@ -1,0 +1,22 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"392534762","name":"Ripsaw","difficulty":"advanced","path":[[9,373],[-25,312],[-34,-103]],"lit":false,"glade":false,"length_m":496,"drop_m":103,"maxSlope_deg":25},
+{"id":"392534764","name":"Double Bucker","difficulty":"advanced","path":[[19,378],[-7,325],[7,305],[9,230],[4,151],[7,44],[4,-1]],"lit":false,"glade":false,"length_m":401,"drop_m":90,"maxSlope_deg":24},
+{"id":"392534766","name":"Upper Buzzsaw","difficulty":"intermediate","path":[[37,385],[31,327],[27,201],[21,-3]],"lit":false,"glade":false,"length_m":400,"drop_m":92,"maxSlope_deg":23},
+{"id":"392534769","name":"Nancy's Run","difficulty":"intermediate","path":[[71,386],[71,273],[63,-114]],"lit":false,"glade":false,"length_m":512,"drop_m":110,"maxSlope_deg":24},
+{"id":"392534771","name":"Chainsaw","difficulty":"advanced","path":[[114,374],[133,177]],"lit":false,"glade":false,"length_m":206,"drop_m":59,"maxSlope_deg":27},
+{"id":"392534773","name":"JigSaw","difficulty":"easy","path":[[279,333],[192,283],[187,266],[249,243],[247,215],[139,155],[144,102],[158,-69]],"lit":false,"glade":false,"length_m":567,"drop_m":81,"maxSlope_deg":20},
+{"id":"392534776","name":"Sawmill Run","difficulty":"intermediate","path":[[286,356],[268,122],[221,-100]],"lit":false,"glade":false,"length_m":470,"drop_m":85,"maxSlope_deg":25},
+{"id":"392534777","name":"Sawdust Trail","difficulty":"intermediate","path":[[259,237],[227,109],[217,-89]],"lit":false,"glade":false,"length_m":335,"drop_m":57,"maxSlope_deg":24},
+{"id":"392534880","name":"Bark Peeler's Trail","difficulty":"easy","path":[[100,375],[8,379]],"lit":false,"glade":false,"length_m":92,"drop_m":3,"maxSlope_deg":12},
+{"id":"392534881","name":"Forester Trail","difficulty":"easy","path":[[128,376],[205,370],[279,358]],"lit":false,"glade":false,"length_m":153,"drop_m":13,"maxSlope_deg":12},
+{"id":"392534882","name":"Lower Buzzsaw","area":true,"difficulty":"novice","path":[[57,-100],[-9,-102],[-7,-6],[0,-5],[6,-5],[23,-4],[37,-5],[61,-5],[58,-83],[57,-100]],"lit":false,"glade":false},
+{"id":"1222877295","name":"","area":true,"difficulty":"easy","path":[[236,-104],[235,-137],[177,-136],[158,-151],[111,-139],[103,-112],[89,-108],[76,-113],[63,-132],[43,-129],[39,-129],[39,-140],[25,-141],[11,-136],[-61,-135],[-9,-102],[57,-100],[58,-83],[85,-84],[96,-79],[111,-77],[132,-95],[134,-122],[140,-134],[147,-133],[153,-132],[145,-94],[185,-27],[236,-104]],"lit":false,"glade":false},
+{"id":"1222877305","name":"Lower Pete's Run","difficulty":"advanced","path":[[250,314],[232,263]],"lit":false,"glade":true,"length_m":56,"drop_m":13,"maxSlope_deg":20},
+{"id":"1222877306","name":"Upper Pete's Run","difficulty":"advanced","path":[[206,364],[220,309]],"lit":false,"glade":true,"length_m":58,"drop_m":12,"maxSlope_deg":21},
+{"id":"392534183","name":"Lower Pete's Run","area":true,"difficulty":"advanced","path":[[258,258],[232,263],[211,268],[200,283],[226,301],[250,314],[262,320],[266,317],[262,296],[259,285],[257,277],[264,272],[258,258]],"lit":false,"glade":true},
+{"id":"392534184","name":"Upper Pete's Run","area":true,"difficulty":"advanced","path":[[173,277],[163,282],[152,279],[146,292],[151,306],[139,339],[136,369],[187,367],[183,361],[206,364],[228,364],[243,359],[258,344],[261,336],[257,326],[239,319],[220,309],[201,298],[173,277]],"lit":false,"glade":true}
+]
+}

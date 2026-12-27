@@ -1,0 +1,251 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "nashoba-valley",
+  "slug": "nashoba-valley",
+  "name": "Nashoba Valley Ski Area",
+  "region": "Ice Coast",
+  "state": "Massachusetts",
+  "country": "US",
+  "website": "https://skinashoba.com/",
+  "center": [
+    42.5426,
+    -71.44876
+  ],
+  "bounds": [
+    -71.52180335122895,
+    42.48858682078427,
+    -71.37571664877103,
+    42.59661317921573
+  ],
+  "timezone": "America/New_York",
+  "projection": {
+    "origin": [
+      42.5426,
+      -71.44876
+    ],
+    "metersPerDegree": [
+      111084,
+      82143
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 130,
+    "base_m": 60
+  },
+  "stats": {
+    "lifts": 12,
+    "trails": 17,
+    "vertical_m": 70,
+    "trailLength_km": 4.4,
+    "easy": 4,
+    "intermediate": 8,
+    "advanced": 5,
+    "expert": 0,
+    "glades": 0,
+    "areas": 0,
+    "lit": 17,
+    "longestRun_m": 444
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Lodge",
+      "point": [
+        344,
+        28
+      ]
+    },
+    {
+      "name": "Tubing",
+      "point": [
+        -290,
+        15
+      ]
+    },
+    {
+      "name": "Summit",
+      "point": [
+        80,
+        259
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Overview",
+      "target": [
+        -55,
+        40
+      ],
+      "elevation_m": 95.16129032258061,
+      "eye": [
+        355,
+        980,
+        -920
+      ],
+      "width_m": 1738,
+      "narrow": {
+        "target": [
+          -95,
+          25
+        ],
+        "elevation_m": 93.87096774193549,
+        "eye": [
+          1600,
+          1280,
+          -285
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Base",
+      "target": [
+        280,
+        30
+      ],
+      "elevation_m": 67.41935483870975,
+      "eye": [
+        290,
+        230,
+        -98
+      ],
+      "width_m": 479,
+      "icon": "camera"
+    },
+    {
+      "name": "Summit",
+      "target": [
+        60,
+        200
+      ],
+      "elevation_m": 127.41935483870964,
+      "eye": [
+        70,
+        218,
+        225
+      ],
+      "width_m": 401,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        -88,
+        30
+      ],
+      "elevation_m": 95.16129032258061,
+      "eye": [
+        0,
+        1280,
+        1
+      ],
+      "width_m": 1600,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        42.540268,
+        -71.447786
+      ],
+      "elevation_m": 130
+    },
+    "base": {
+      "coordinates": [
+        42.541259,
+        -71.44439
+      ],
+      "elevation_m": 60
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/BOX/57,107/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KBED/observations?limit=500",
+      "label": "NWS Boston and KBED"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Forest gaps filled from ESA WorldCover 2021 v200",
+      "url": "https://esa-worldcover.org/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo · NWS Boston and KBED",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T15:09:14.238Z",
+    "by": "convert/convert.mjs",
+    "osm": "2026-12-27T15:01:06Z",
+    "elevation": [
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/MA_CentralEastern_2021_B21/TIFF/USGS_1M_19_x30y471_MA_CentralEastern_2021_B21.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/MA_CentralEastern_2021_B21/TIFF/USGS_1M_19_x30y472_MA_CentralEastern_2021_B21.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/MA_CentralEastern_2021_B21/TIFF/USGS_1M_19_x29y471_MA_CentralEastern_2021_B21.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/MA_CentralEastern_2021_B21/TIFF/USGS_1M_19_x29y472_MA_CentralEastern_2021_B21.tif"
+    ],
+    "warnings": [
+      "Operations and waits are illustrative. Check posted access and closures. Terrain alerts lack field verification."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

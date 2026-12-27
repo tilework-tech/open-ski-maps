@@ -1,19 +1,17 @@
 import { corral } from "./corral.js";
 import * as T from "three";
-import { geometry } from "./astra/models.js";
+import { constant, details, geometry } from "./astra/models.js";
+import { show } from "./instances.js";
 import { distance } from "./navigation.js";
+import { ropes } from "./ropes.js";
 
 // The map exaggerates lift dimensions and speed to read at resort scale.
 // Astra models face +X. The 3 m lane offset is measured from the tower center.
 const scale = 3.6;
 const lane = 3 * scale;
 const blue = 0x102449;
-const axis = new T.Vector3(1, 0, 0);
-const matrix = new T.Matrix4(),
-  dir = new T.Vector3(),
-  pos = new T.Vector3();
-const quaternion = new T.Quaternion(),
-  span = new T.Vector3();
+const white = new T.Color(0xffffff);
+const pos = new T.Vector3();
 
 function heading(a, b) {
   return -Math.atan2(b.z - a.z, b.x - a.x);
@@ -129,7 +127,8 @@ function loop(points, detachable) {
     const distance = a.distanceTo(b) * (detachable && (arc || next) ? 2 : 1);
     const start = length;
     length += distance;
-    return { a, b, start, distance, yaw: heading(a, b) };
+    const yaw = heading(a, b);
+    return { a, b, start, distance, cos: Math.cos(yaw), sin: Math.sin(yaw) };
   });
   return { segments, length };
 }
@@ -213,7 +212,8 @@ export function createLifts(scene, features, height, look = {}) {
     reverse.points = [...path.points].reverse();
     return [path, reverse];
   });
-  const queue = corral(group, boarding, height);
+  const fresh = new Set(),
+    queue = corral(group, boarding, height, fresh);
   const support = [],
     cables = [],
     looks = new Map(),
@@ -230,6 +230,7 @@ export function createLifts(scene, features, height, look = {}) {
   for (const path of paths) {
     const { points, stations, lift, carpet } = path;
     path.tint = new T.Color();
+    path.cable = new T.Color();
     if (carpet) {
       for (let i = 1; i < points.length; i++)
         cables.push({ a: points[i - 1], b: points[i], path });
@@ -267,7 +268,14 @@ export function createLifts(scene, features, height, look = {}) {
         asset.startsWith("terminal") || asset === "truss" || asset === "vault"
           ? { color, sign }
           : {};
-      support.push({ p, yaw, asset: count(asset, own), sy, path });
+      support.push({
+        p,
+        cos: Math.cos(yaw),
+        sin: Math.sin(yaw),
+        asset: count(asset, own),
+        sy,
+        path,
+      });
     });
     const tram = kind === "tram",
       cabin = tram || lift.archetype === "gondola";
@@ -288,62 +296,91 @@ export function createLifts(scene, features, height, look = {}) {
       size: tram ? 1.8 : 1,
       n,
       segments,
-      length,
       speed,
+      // A tram eases in and out, so midway it runs faster than its average.
+      rush: tram ? 1.5 : 1,
       path,
       offset: 0,
       at: tram ? shuttle(segments, points.length) : circulate(length, n),
     });
   }
-  // Keep the rope readable in overview and narrow it to grip scale on approach.
-  const steel = new T.MeshBasicMaterial();
-  steel.onBeforeCompile = (shader) => {
-    shader.vertexShader = shader.vertexShader.replace(
-      "#include <begin_vertex>",
-      `
-      #include <begin_vertex>
-      float eyeDistance=length((modelViewMatrix*instanceMatrix[3]).xyz);
-      transformed.yz*=mix(0.15,1.,smoothstep(95.,1600.,eyeDistance));
-    `,
-    );
-  };
-  const ropes = instanced(
-    group,
-    new T.BoxGeometry(),
-    steel,
-    cables.length,
-    "Haul ropes",
-  );
+  const { mesh: lines, style } = ropes(cables);
+  if (cables.length) group.add(lines);
   const material = new T.MeshLambertMaterial({
     vertexColors: true,
     side: T.DoubleSide,
   });
-  const pools = new Map();
-  const meshes = [],
-    distant = new Map();
-  for (const [key, n] of counts) {
+  // Towers and stations only change with the camera or a status. Carriers move.
+  const fixed = [],
+    carriers = [],
+    parts = [],
+    pools = new Map(),
+    shared = new Map();
+  function pool(key, meshes) {
+    if (pools.has(key)) return pools.get(key);
     const { kind, color } = looks.get(key),
-      shared = kind + "|" + color;
-    distant.set(shared, (distant.get(shared) ?? 0) + n);
-    pools.set(key, { ...looks.get(key), n, shared });
+      made = { near: [] };
+    pools.set(key, made);
+    const share = (name, n, make) => {
+      const all = shared.get(name) ?? Object.assign(make(), { n: 0 });
+      all.n += n;
+      shared.set(name, all);
+      return all;
+    };
+    const n = counts.get(key);
+    made.distant = share(kind + "|" + color, n, () => ({
+      kind,
+      color,
+      meshes,
+    }));
+    if (!constant(kind))
+      made.near = details(kind, looks.get(key)).map(({ kind, look }) =>
+        share("near|" + kind + "|" + JSON.stringify(look), n, () => {
+          const part = { kind, look, meshes, mesh: undefined };
+          parts.push(part);
+          return part;
+        }),
+      );
+    return made;
   }
-  for (const pool of pools.values()) {
-    const { kind, shared } = pool;
-    if (typeof distant.get(shared) === "number") {
-      const mesh = instanced(
+  for (const item of support) item.pool = pool(item.asset, fixed);
+  for (const line of moving)
+    line.models = Array.from({ length: line.n }, (_, i) =>
+      pool(line.model(i), carriers),
+    );
+  // Every count is known now, so the buffers get their final size.
+  for (const made of pools.values()) {
+    const { distant } = made;
+    if (!distant.mesh) {
+      distant.mesh = instanced(
         group,
-        geometry(kind, false, pool),
+        geometry(distant.kind, false, distant),
         material,
-        distant.get(shared),
-        kind,
+        distant.n,
+        distant.kind,
         true,
       );
-      distant.set(shared, mesh);
-      meshes.push(mesh);
+      distant.meshes.push(distant.mesh);
     }
-    pool.far = distant.get(shared);
+    made.far = distant.mesh;
   }
+  /** Build a close-up model. It is null when there is nothing to draw. */
+  function detail(part) {
+    const shape = geometry(part.kind, true, part.look);
+    part.mesh =
+      shape &&
+      instanced(group, shape, material, part.n, part.kind + " detail", true);
+    if (shape) {
+      // Add the color buffer now. Adding it later compiles the shader again.
+      part.mesh.setColorAt(0, white);
+      part.meshes.push(part.mesh);
+      fresh.add(part.mesh);
+    }
+    return part.mesh;
+  }
+  const fastest = Math.max(0, ...moving.map((line) => line.speed * line.rush));
   let paused = false,
+    nearest = 0,
     last,
     dirty = true;
   const viewer = new T.Vector3(Infinity, Infinity, Infinity);
@@ -373,7 +410,7 @@ export function createLifts(scene, features, height, look = {}) {
               ? 0x96b1de
               : 0xffffff,
       );
-      path.cable = new T.Color(
+      path.cable.setHex(
         path.selected
           ? 0xffb631
           : path.closed
@@ -383,91 +420,111 @@ export function createLifts(scene, features, height, look = {}) {
               : 0x241c36,
       );
     }
-    ropes.count = cables.length;
-    cables.forEach(({ a, b, path }, i) => {
-      const width = path.selected ? 5.5 : path.closed ? 1.1 : 1.55;
-      const length = dir.subVectors(b, a).length();
-      matrix.compose(
-        pos.lerpVectors(a, b, 0.5),
-        quaternion.setFromUnitVectors(axis, dir.normalize()),
-        span.set(
-          length + 0.12,
-          path.carpet ? (path.lift.surface === "rope" ? 0.7 : 2) : width,
-          path.carpet ? (path.lift.surface === "rope" ? 0.7 : 6) : width,
-        ),
-      );
-      ropes.setMatrixAt(i, matrix);
-      ropes.setColorAt(i, path.cable);
-    });
-    ropes.instanceMatrix.needsUpdate = true;
-    if (ropes.instanceColor) ropes.instanceColor.needsUpdate = true;
+    for (const path of paths)
+      style(path, path.cable, path.selected ? 5.5 : path.closed ? 1.1 : 1.55);
   }
 
-  function place(key, p, yaw, sy, path, size = 1) {
-    const pool = pools.get(key);
-    let mesh = pool.far;
-    if (p.distanceToSquared(viewer) < 235 ** 2) {
-      if (!pool.near) {
-        pool.near = instanced(
-          group,
-          geometry(pool.kind, true, pool),
-          material,
-          pool.n,
-          pool.kind + " detail",
-          true,
-        );
-        meshes.push(pool.near);
+  // Write a heading, a scale and a position straight into the instance matrix.
+  function put(mesh, p, cos, sin, wide, tall, tint) {
+    const m = mesh.instanceMatrix.array,
+      at = mesh.count * 16;
+    m[at] = m[at + 10] = cos * wide;
+    m[at + 2] = -sin * wide;
+    m[at + 8] = sin * wide;
+    m[at + 1] = m[at + 3] = m[at + 4] = m[at + 6] = 0;
+    m[at + 7] = m[at + 9] = m[at + 11] = 0;
+    m[at + 5] = tall;
+    m[at + 12] = p.x;
+    m[at + 13] = p.y;
+    m[at + 14] = p.z;
+    m[at + 15] = 1;
+    mesh.setColorAt(mesh.count++, tint);
+  }
+  /** Draw one model and return its squared distance from the viewer. */
+  function place({ far, near }, p, cos, sin, sy, path, size = 1) {
+    const range = p.distanceToSquared(viewer),
+      wide = scale * size,
+      tall = sy * size;
+    if (near.length && range < 235 ** 2)
+      for (const part of near) {
+        const mesh = part.mesh === undefined ? detail(part) : part.mesh;
+        if (mesh) put(mesh, p, cos, sin, wide, tall, path.tint);
       }
-      mesh = pool.near;
-    }
-    matrix
-      .makeRotationY(yaw)
-      .scale(span.set(scale * size, sy * size, scale * size))
-      .setPosition(p);
-    mesh.setMatrixAt(mesh.count, matrix);
-    mesh.setColorAt(mesh.count++, path.tint);
+    else put(far, p, cos, sin, wide, tall, path.tint);
+    return range;
+  }
+  function begin(meshes) {
+    for (const mesh of meshes) mesh.count = 0;
+  }
+  function finish(meshes) {
+    for (const mesh of meshes) show(mesh, fresh);
   }
 
-  function tick(t, camera) {
+  // Pass the focal length in pixels to skip frames in a still view until the
+  // closest carrier could have moved a quarter of a pixel.
+  function tick(t, camera, focal) {
     const dt = last === undefined ? 0 : Math.max(0, (t - last) * 0.001);
-    last = t;
-    if (!group.visible) return false;
-    if (
-      !dirty &&
-      viewer.equals(camera.position) &&
-      (paused || !dt || moving.every((line) => line.path.stopped))
-    )
+    if (!group.visible) {
+      last = t;
       return false;
+    }
+    const still = !dirty && viewer.equals(camera.position);
+    if (still) {
+      if (paused || !dt || moving.every((line) => line.path.stopped)) {
+        last = t;
+        return false;
+      }
+      const travel = fastest * dt;
+      if (focal && travel * focal < 0.25 * Math.max(0, nearest - travel))
+        return false;
+    }
+    last = t;
     dirty = false;
     viewer.copy(camera.position);
-    queue(viewer, paused ? 0 : dt);
-    for (const mesh of meshes) mesh.count = 0;
-    for (const { asset, p, yaw, sy, path } of support)
-      place(asset, p, yaw, sy, path);
+    let closest = queue.update(viewer, paused ? 0 : dt);
+    if (!still) {
+      begin(fixed);
+      for (const { pool, p, cos, sin, sy, path } of support)
+        place(pool, p, cos, sin, sy, path);
+      finish(fixed);
+    }
+    begin(carriers);
     for (const line of moving) {
-      const { path, model, size, n, speed, segments, at } = line;
+      const { path, models, size, speed, segments, at } = line;
       if (!paused && !path.stopped)
         line.offset = (line.offset + speed * dt) % line.at.cycle;
       let k = 0;
-      for (let i = 0; i < n; i++) {
+      for (let i = 0; i < models.length; i++) {
         const s = at(line.offset, i);
         if (s < segments[k].start) k = 0;
         while (k < segments.length - 1 && segments[k + 1].start <= s) k++;
-        const { a, b, yaw, start, distance } = segments[k];
+        const { a, b, cos, sin, start, distance } = segments[k];
         pos.lerpVectors(a, b, (s - start) / distance);
-        place(model(i), pos, yaw, scale, path, size);
+        const range = place(models[i], pos, cos, sin, scale, path, size);
+        if (range < closest && !path.stopped) closest = range;
       }
     }
-    for (const mesh of meshes) {
-      mesh.visible = mesh.count > 0;
-      if (!mesh.visible) continue;
-      mesh.instanceMatrix.needsUpdate = true;
-      mesh.instanceColor.needsUpdate = true;
-    }
+    finish(carriers);
+    nearest = Math.sqrt(closest);
     return true;
+  }
+  /**
+   * Build one close-up model ahead of the first close view. Returns false once
+   * every model is ready.
+   */
+  const waiting = [...queue.meshes];
+  function prepare() {
+    // The skiers are built already and only have to reach the GPU.
+    for (const mesh of waiting.splice(0)) fresh.add(mesh);
+    const part = parts.find((p) => p.mesh === undefined);
+    if (part) {
+      detail(part);
+      dirty = true;
+    }
+    return !!part;
   }
   update();
   tick(0, { position: viewer });
   last = undefined;
-  return { group, paths, update, tick };
+  return { group, paths, update, tick, prepare };
 }

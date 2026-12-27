@@ -1,0 +1,9 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"354944019","name":"Tapis magique C","path":[[144,-209],[-14,-219]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":13,"minutes":3.8,"estimated":true,"terminal":"plain"},
+{"id":"354944020","name":"Téléski A","path":[[212,-176],[-112,182]],"archetype":"surface","surface":"t-bar","seats":2,"detachable":false,"rise_m":97,"minutes":3.6,"estimated":true,"terminal":"plain"},
+{"id":"354944021","name":"Télésiège quadruple B","path":[[183,-190],[130,-133],[81,-80],[37,-34],[-3,9],[-17,24],[-53,63],[-88,100],[-135,150]],"archetype":"quad","seats":4,"detachable":false,"rise_m":98,"minutes":3.4,"estimated":true,"terminal":"plain"}
+]
+}

@@ -1,0 +1,244 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "ski-montcalm",
+  "name": "Ski Montcalm",
+  "slug": "ski-montcalm",
+  "region": "Ice Coast",
+  "state": "Québec",
+  "country": "CA",
+  "website": "https://skimontcalm.com/conditions-en-montagne/",
+  "center": [
+    46.04167,
+    -73.81957
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -73.83727,
+    46.03538,
+    -73.82216,
+    46.04404
+  ],
+  "elevation": {
+    "summit_m": 325,
+    "base_m": 212
+  },
+  "lifts": {
+    "450664250": {
+      "name": "F. Triple Nord",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "785744420": {
+      "name": "A. Quad",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "785744421": {
+      "name": "B. Double Nord",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "785744422": null,
+    "785744423": null,
+    "785744424": {
+      "name": "E. Bébé Double",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "785744425": {
+      "name": "G. Triple Sud",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "785744426": {
+      "name": "H. Tapis magique couvert",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "955864796": null
+  },
+  "trails": {
+    "785744437": {
+      "difficulty": "easy"
+    },
+    "785744439": {
+      "difficulty": "intermediate"
+    }
+  },
+  "routes": {
+    "492429249": {
+      "name": "L'attache ta tuque",
+      "kind": "tour"
+    },
+    "492429255": {
+      "name": "La Cordiale",
+      "kind": "tour"
+    },
+    "492429260": {
+      "name": "La Richard Grant",
+      "kind": "tour"
+    },
+    "773829825": {
+      "name": "L'attache ta tuque",
+      "kind": "tour"
+    },
+    "1358643811": {
+      "name": "L'attache ta tuque",
+      "kind": "tour"
+    },
+    "1358643812": {
+      "name": "L'attache ta tuque",
+      "kind": "tour"
+    },
+    "1358643813": {
+      "name": "L'attache ta tuque",
+      "kind": "tour"
+    }
+  },
+  "lodges": {
+    "450664247": {
+      "name": "Chalet Ski Montcalm",
+      "description": "Beside the quad and covered carpet on the main face.",
+      "dining": "Check the lift report before crossing to the north or south side.",
+      "services": "Rawdon, Lanaudière",
+      "url": "https://skimontcalm.com/conditions-en-montagne/"
+    }
+  },
+  "places": {
+    "Sud summit": {
+      "kind": "station",
+      "coordinates": [
+        46.037289,
+        -73.829892
+      ]
+    }
+  },
+  "roads": [
+    "Rue du Tennis",
+    "Route 125",
+    "Rue des Skieurs"
+  ],
+  "areas": [
+    {
+      "name": "Chalet",
+      "coordinates": [
+        46.043217,
+        -73.827916
+      ]
+    },
+    {
+      "name": "Summit",
+      "coordinates": [
+        46.037289,
+        -73.829892
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        -893,
+        153
+      ],
+      "elevation_m": 241.61290322580646,
+      "eye": [
+        -214,
+        924,
+        -1354
+      ],
+      "icon": "peak",
+      "width_m": 2066,
+      "narrow": {
+        "target": [
+          -952,
+          168
+        ],
+        "elevation_m": 233.22580645161293,
+        "eye": [
+          -718,
+          1436,
+          -1692
+        ]
+      }
+    },
+    {
+      "name": "Chalet",
+      "target": [
+        -650,
+        -173
+      ],
+      "elevation_m": 208.70967741935488,
+      "eye": [
+        -155,
+        240,
+        -340
+      ],
+      "icon": "camera",
+      "width_m": 555
+    },
+    {
+      "name": "Pitch",
+      "target": [
+        -817,
+        186
+      ],
+      "elevation_m": 251.93548387096774,
+      "eye": [
+        -246,
+        1500,
+        -994
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2270
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        -817,
+        186
+      ],
+      "elevation_m": 251.93548387096774,
+      "eye": [
+        0,
+        5700,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 7125
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        46.037289,
+        -73.829892
+      ],
+      "elevation_m": 325
+    },
+    "base": {
+      "coordinates": [
+        46.043217,
+        -73.827916
+      ],
+      "elevation_m": 213
+    },
+    "nws": null
+  }
+}

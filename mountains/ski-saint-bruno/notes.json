@@ -1,0 +1,32 @@
+[
+  {
+    "id": "ski-saint-bruno-1",
+    "targetType": "lodge",
+    "targetId": "910261273",
+    "category": "tip",
+    "title": "Evening skiing",
+    "body": "Saint-Bruno offers evening skiing. None of the mapped runs carries an individual lighting tag, so the night view leaves them moonlit. Check the evening report before you go.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T13:58:00Z"
+  },
+  {
+    "id": "ski-saint-bruno-2",
+    "targetType": "lodge",
+    "targetId": "910261273",
+    "category": "access",
+    "title": "Accompanying a beginner",
+    "body": "Pedestrian companions need a valid lower-mountain ticket or pass. Stay in SKIGO and SNOGO by Carpet 1 and follow the ski school signs.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T13:58:00Z"
+  },
+  {
+    "id": "ski-saint-bruno-3",
+    "targetType": "lodge",
+    "targetId": "910261273",
+    "category": "hazard",
+    "title": "Park trails",
+    "body": "The nearby Nordic tracks belong to a separate trail network. Check park access and posted winter restrictions before leaving the ski area.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T13:58:00Z"
+  }
+]

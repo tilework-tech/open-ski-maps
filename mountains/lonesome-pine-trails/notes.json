@@ -1,0 +1,42 @@
+[
+  {
+    "id": "lonesome-pine-trails-1",
+    "targetType": "lodge",
+    "targetId": "255081760",
+    "title": "Meet at the lodge",
+    "body": "At this Fort Kent community hill, the lodge sits between the main T-Bar and the Bunny Slope handle tow. The resort counts 12 trails. The map splits some into sections by grade or alignment.",
+    "category": "tip",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T14:21:06Z"
+  },
+  {
+    "id": "lonesome-pine-trails-2",
+    "targetType": "lodge",
+    "targetId": "255081760",
+    "title": "Seven lit segments",
+    "body": "The hill advertises three lighted trails. OpenStreetMap marks seven segments, including pieces of Founders and Reservoir, The Maine, Bunny Slope and an unnamed link. Check tonight’s open terrain at the lodge.",
+    "category": "tip",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T14:21:06Z"
+  },
+  {
+    "id": "lonesome-pine-trails-3",
+    "targetType": "lodge",
+    "targetId": "255081760",
+    "title": "Nordic trails nearby",
+    "body": "Green Bean and the other Fort Kent Outdoor Center trails are separate from the downhill runs. Check trail passes and grooming with the center. A line on this map does not establish winter access.",
+    "category": "access",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T14:21:06Z"
+  },
+  {
+    "id": "lonesome-pine-trails-4",
+    "targetType": "lodge",
+    "targetId": "255081760",
+    "title": "Watch for the grade change",
+    "body": "The upper sections of Reservoir and Duval Run carry black diamonds. The lower sections are blue. Check the signs before choosing a line from the top.",
+    "category": "tip",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T14:21:06Z"
+  }
+]

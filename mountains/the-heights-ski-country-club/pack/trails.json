@@ -1,0 +1,32 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"644494379","name":"Chalet Schuss","difficulty":"advanced","path":[[53,353],[120,284],[241,159]],"lit":false,"glade":false,"length_m":277,"drop_m":61,"maxSlope_deg":24},
+{"id":"644494380","name":"Roadside Run","difficulty":"intermediate","path":[[120,284],[145,297],[174,308],[210,302],[225,294],[252,259],[260,217],[269,185],[270,168]],"lit":false,"glade":false,"length_m":254,"drop_m":39,"maxSlope_deg":33},
+{"id":"644494381","name":"Hot Shot","difficulty":"easy","path":[[60,331],[64,325],[86,297],[102,275],[105,255],[111,206],[112,177],[127,156],[158,155],[197,159],[226,160]],"lit":false,"glade":false,"length_m":301,"drop_m":60,"maxSlope_deg":22},
+{"id":"644494382","name":"Road Runner","difficulty":"intermediate","path":[[127,156],[141,127],[148,108],[157,82],[162,50],[153,14]],"lit":false,"glade":false,"length_m":151,"drop_m":18,"maxSlope_deg":13},
+{"id":"644494384","name":"Terrain Park","difficulty":"advanced","path":[[153,14],[95,-23],[74,-51],[31,-92],[12,-113]],"lit":false,"glade":false,"length_m":193,"drop_m":22,"maxSlope_deg":12},
+{"id":"644494386","name":"Hurricane Alley","difficulty":"advanced","path":[[64,325],[61,254],[55,140],[52,100],[44,-18],[41,-48],[32,-78]],"lit":false,"glade":false,"length_m":415,"drop_m":83,"maxSlope_deg":22},
+{"id":"644494387","name":"Huronia","difficulty":"intermediate","path":[[119,124],[83,64],[57,17],[46,-65]],"lit":false,"glade":false,"length_m":210,"drop_m":36,"maxSlope_deg":23},
+{"id":"644494388","name":"Exhibition","difficulty":"intermediate","path":[[40,330],[41,278],[22,246],[17,210],[11,176],[7,135],[3,102],[-2,51],[-4,15],[-3,-5],[2,-46],[13,-90]],"lit":false,"glade":false,"length_m":438,"drop_m":81,"maxSlope_deg":25},
+{"id":"644494389","name":"Rattlesnake","difficulty":"easy","path":[[-26,-150],[-83,-254],[-149,-323],[-196,-349],[-236,-370],[-347,-336]],"lit":false,"glade":false,"length_m":430,"drop_m":23,"maxSlope_deg":12},
+{"id":"644494390","name":"Mardis Gras","difficulty":"intermediate","path":[[25,349],[0,310],[-51,233],[-74,198],[-79,190]],"lit":false,"glade":false,"length_m":196,"drop_m":48,"maxSlope_deg":21},
+{"id":"644494391","name":"Little Bear","difficulty":"easy","path":[[41,366],[-45,339],[-81,329],[-103,323],[-122,298],[-105,266],[-99,248],[-90,218],[-85,200],[-79,190],[-55,150],[-19,94],[-13,33],[-10,-29],[4,-88]],"lit":false,"glade":false,"length_m":602,"drop_m":81,"maxSlope_deg":15},
+{"id":"644494392","name":"Hare Raiser","difficulty":"easy","path":[[-206,124],[-173,210],[-137,243],[-117,250],[-111,250],[-99,248]],"lit":false,"glade":false,"length_m":182,"drop_m":18,"maxSlope_deg":19},
+{"id":"644494393","name":"Bunny Hop","difficulty":"easy","path":[[-81,329],[-90,218]],"lit":false,"glade":false,"length_m":114,"drop_m":24,"maxSlope_deg":20},
+{"id":"644494394","name":"Sidewinder","difficulty":"intermediate","path":[[-196,112],[-154,111],[-118,101],[-69,76],[-61,65],[-55,54],[-33,-1],[-7,-89]],"lit":false,"glade":false,"length_m":318,"drop_m":62,"maxSlope_deg":19},
+{"id":"644494395","name":"Jack Rabbit","difficulty":"intermediate","path":[[-121,-48],[-93,-36],[-83,-35],[-65,-36],[-48,-46],[-26,-68],[-16,-95]],"lit":false,"glade":false,"length_m":141,"drop_m":28,"maxSlope_deg":20},
+{"id":"644494396","name":"Whistler","difficulty":"advanced","path":[[-205,96],[-187,-28],[-161,-45],[-111,-67],[-57,-111],[-26,-150]],"lit":false,"glade":false,"length_m":339,"drop_m":64,"maxSlope_deg":25},
+{"id":"644494397","name":"Chief","difficulty":"advanced","path":[[-187,-28],[-209,-90],[-236,-169],[-244,-194],[-292,-266],[-307,-281],[-337,-313]],"lit":false,"glade":false,"length_m":339,"drop_m":74,"maxSlope_deg":31},
+{"id":"644494398","name":"Challenger","difficulty":"advanced","path":[[-205,96],[-241,-26],[-259,-80],[-271,-128],[-274,-176],[-282,-211],[-292,-266]],"lit":false,"glade":false,"length_m":384,"drop_m":80,"maxSlope_deg":22},
+{"id":"644494399","name":"Bugsy's Run","difficulty":"advanced","path":[[-323,-89],[-319,-155],[-339,-192],[-363,-239],[-367,-265],[-361,-304],[-356,-314]],"lit":false,"glade":false,"length_m":243,"drop_m":42,"maxSlope_deg":27},
+{"id":"644494400","name":"Manitou","difficulty":"intermediate","path":[[-241,-26],[-291,-41],[-323,-89],[-343,-109],[-361,-140],[-383,-176],[-384,-231],[-376,-295],[-365,-328]],"lit":false,"glade":false,"length_m":379,"drop_m":66,"maxSlope_deg":20},
+{"id":"644494402","name":"Bills Run","difficulty":"expert","path":[[-285,48],[-350,2],[-379,-90],[-381,-173]],"lit":false,"glade":true,"length_m":266,"drop_m":55,"maxSlope_deg":32},
+{"id":"644494403","name":"Courier De Bois","difficulty":"easy","path":[[-26,-150],[-50,-148],[-86,-154],[-92,-154],[-147,-176],[-182,-177],[-208,-177],[-231,-170],[-236,-169]],"lit":false,"glade":false,"length_m":216,"drop_m":5,"maxSlope_deg":17},
+{"id":"644494756","name":"Cotton Tail","difficulty":"easy","path":[[75,-165],[-23,-254],[-89,-307]],"lit":false,"glade":false,"length_m":219,"drop_m":27,"maxSlope_deg":8},
+{"id":"1593854973","name":"Chaos Alley","difficulty":"expert","path":[[-187,-28],[-182,-177]],"lit":false,"glade":true,"length_m":159,"drop_m":56,"maxSlope_deg":30},
+{"id":"1594060329","name":"The Glades","difficulty":"intermediate","path":[[-202,145],[-245,126],[-285,48],[-291,-41]],"lit":false,"glade":false,"length_m":226,"drop_m":30,"maxSlope_deg":19},
+{"id":"1594060330","name":"Choo-Choo Train Terrain","difficulty":"expert","path":[[148,108],[230,116]],"lit":false,"glade":false,"length_m":83,"drop_m":14,"maxSlope_deg":14}
+]
+}

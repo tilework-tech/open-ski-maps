@@ -1,0 +1,382 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "lost-valley",
+  "name": "Lost Valley Ski Area",
+  "slug": "lost-valley",
+  "region": "Ice Coast",
+  "state": "Maine",
+  "country": "US",
+  "website": "https://www.lostvalleyski.com/",
+  "center": [
+    44.13996,
+    -70.28414
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -70.28608,
+    44.1317,
+    -70.28023,
+    44.14058
+  ],
+  "elevation": {
+    "summit_m": 148,
+    "base_m": 77
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "lifts": {
+    "242111773": {
+      "name": "Chair #2",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "242111774": {
+      "name": "Chair #1",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "1357952403": {
+      "name": "Chair 3",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "trails": {
+    "822070835": {
+      "difficulty": null
+    },
+    "822070837": {
+      "difficulty": null
+    }
+  },
+  "routes": {
+    "613427704": {
+      "name": "Lost Valley Nordic · Faith and Mary's Trail",
+      "kind": "tour"
+    },
+    "613427705": {
+      "name": "Lost Valley Nordic · Jim's Split",
+      "kind": "tour"
+    },
+    "613427707": {
+      "name": "Lost Valley Nordic · Perkins Ridge Trail",
+      "kind": "tour"
+    },
+    "613427711": {
+      "name": "Lost Valley Nordic · Broadway",
+      "kind": "tour"
+    },
+    "613427721": {
+      "name": "Lost Valley Nordic · Jim's Split",
+      "kind": "tour"
+    },
+    "613427729": {
+      "name": "Lost Valley Nordic · Water's Edge",
+      "kind": "tour"
+    },
+    "613427731": {
+      "name": "Lost Valley Nordic",
+      "kind": "tour"
+    },
+    "613427737": {
+      "name": "Lost Valley Nordic · Ricker's Field Loop",
+      "kind": "tour"
+    },
+    "654638560": {
+      "name": "Lost Valley Nordic · Ricker's Field Center",
+      "kind": "tour"
+    },
+    "654638561": {
+      "name": "Lost Valley Nordic",
+      "kind": "tour"
+    },
+    "1242485515": {
+      "name": "Lost Valley Nordic · Ken’s Drop",
+      "kind": "tour"
+    },
+    "1242485516": {
+      "name": "Lost Valley Nordic",
+      "kind": "tour"
+    },
+    "1242485517": {
+      "name": "Lost Valley Nordic · Pond Loop Lollypop",
+      "kind": "tour"
+    },
+    "1242830373": {
+      "name": "Lost Valley Nordic",
+      "kind": "tour"
+    },
+    "1242830375": {
+      "name": "Lost Valley Nordic",
+      "kind": "tour"
+    },
+    "1242830376": {
+      "name": "Lost Valley Nordic",
+      "kind": "tour"
+    },
+    "1242830380": {
+      "name": "Lost Valley Nordic",
+      "kind": "tour"
+    },
+    "1242830381": {
+      "name": "Lost Valley Nordic",
+      "kind": "tour"
+    },
+    "1242830382": {
+      "name": "Lost Valley Nordic · Perkins Ridge Trail",
+      "kind": "tour"
+    },
+    "1242832664": {
+      "name": "Lost Valley Nordic",
+      "kind": "tour"
+    },
+    "1242842917": {
+      "name": "Lost Valley Nordic · Bob's Cutoff",
+      "kind": "tour"
+    },
+    "1242849473": {
+      "name": "Lost Valley Nordic",
+      "kind": "tour"
+    },
+    "1242977279": {
+      "name": "Lost Valley Nordic · Entrance Trail",
+      "kind": "tour"
+    }
+  },
+  "backcountry": {
+    "613427704": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "613427705": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "613427707": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "613427711": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "613427721": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "613427729": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "613427731": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "613427737": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "654638560": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "654638561": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1242485515": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1242485516": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1242485517": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1242830373": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1242830375": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1242830376": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1242830380": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1242830381": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1242830382": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1242832664": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1242842917": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1242849473": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1242977279": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    }
+  },
+  "lodges": {
+    "822070840": {
+      "name": "Base Lodge",
+      "description": "Near the bottom of Chair 1.",
+      "dining": "Lost Valley Brewing Co. and the Brewpub are in the lodge.",
+      "services": "200 Lost Valley Road, Auburn, ME",
+      "url": "https://www.lostvalleyski.com/"
+    }
+  },
+  "places": {
+    "Chair 3 top": {
+      "kind": "station",
+      "coordinates": [
+        44.134299,
+        -70.283378
+      ]
+    }
+  },
+  "roads": [
+    "Minot Avenue",
+    "Russell Street",
+    "Turner Road",
+    "Perkins Ridge Road",
+    "Lost Valley Road",
+    "Academy Street",
+    "Lincoln Street",
+    "Court Street",
+    "Mount Auburn Avenue",
+    "Auburn Road",
+    "South Main Street",
+    "Main Street",
+    "Youngs Corner Road",
+    "Sabattus Street",
+    "Lisbon Street",
+    "Cedar Street",
+    "Mechanic Falls Road",
+    "Union Street Bypass",
+    "Washington Street",
+    "Center Street",
+    "Turner Street",
+    "High Street",
+    "Mill Street",
+    "Canal Street",
+    "Broad Street"
+  ],
+  "areas": [
+    {
+      "name": "Lodge",
+      "coordinates": [
+        44.13582,
+        -70.280741
+      ]
+    },
+    {
+      "name": "Summit",
+      "coordinates": [
+        44.134299,
+        -70.283378
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Overview",
+      "target": [
+        110,
+        398
+      ],
+      "elevation_m": 114.51612903225805,
+      "eye": [
+        775,
+        681,
+        -310
+      ],
+      "width_m": 1347,
+      "narrow": {
+        "target": [
+          115,
+          430
+        ],
+        "elevation_m": 115.80645161290329,
+        "eye": [
+          680,
+          1060,
+          915
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Base",
+      "target": [
+        245,
+        470
+      ],
+      "elevation_m": 78.38709677419354,
+      "eye": [
+        228,
+        206,
+        -65
+      ],
+      "width_m": 393,
+      "icon": "camera"
+    },
+    {
+      "name": "Summit",
+      "target": [
+        53,
+        628
+      ],
+      "elevation_m": 147.4193548387097,
+      "eye": [
+        -174,
+        200,
+        25
+      ],
+      "width_m": 333,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        94,
+        405
+      ],
+      "elevation_m": 114.51612903225805,
+      "eye": [
+        0,
+        1050,
+        1
+      ],
+      "width_m": 1313,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        44.134299,
+        -70.283378
+      ],
+      "elevation_m": 148
+    },
+    "base": {
+      "coordinates": [
+        44.134596,
+        -70.280778
+      ],
+      "elevation_m": 77
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/GYX/67,79/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KLEW/observations?limit=500",
+      "label": "NWS Gray and KLEW"
+    }
+  }
+}

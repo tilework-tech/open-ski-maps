@@ -1,0 +1,21 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"354937483","name":"","difficulty":null,"path":[[112,175],[86,247],[65,296],[32,326]],"lit":false,"glade":false,"length_m":178,"drop_m":36,"maxSlope_deg":20},
+{"id":"354937485","name":"Boomerang","difficulty":"advanced","path":[[-60,-247],[-52,-148],[-47,-77],[-31,87],[-17,183],[-49,235],[-47,279]],"lit":true,"glade":false,"length_m":555,"drop_m":131,"maxSlope_deg":30},
+{"id":"354937486","name":"Cotnoir","difficulty":"intermediate","path":[[131,84],[169,113],[181,149],[192,207],[181,214],[154,229],[133,268],[120,293],[54,371]],"lit":false,"glade":false,"length_m":369,"drop_m":57,"maxSlope_deg":22},
+{"id":"354937487","name":"Diane Pratte","difficulty":"advanced","path":[[-52,-329],[-51,-319],[-47,-310],[-48,-306],[-49,-303],[-53,-296],[-59,-289],[-61,-281],[-60,-247],[-89,-202],[-99,-181],[-118,-71],[-131,-17],[-152,35],[-136,88],[-115,126],[-98,169],[-81,199],[-49,235]],"lit":false,"glade":false,"length_m":634,"drop_m":133,"maxSlope_deg":34},
+{"id":"354937488","name":"Grand Prix","difficulty":"advanced","path":[[-81,-336],[-100,-305],[-125,-257],[-132,-195],[-142,-130],[-160,-73],[-168,-25],[-161,14],[-152,35]],"lit":false,"glade":false,"length_m":405,"drop_m":97,"maxSlope_deg":28},
+{"id":"354937489","name":"Kanasuta","difficulty":"intermediate","path":[[-81,-336],[-52,-329],[-45,-328],[-31,-312],[-4,-261],[4,-185],[6,-121],[17,-12],[16,98],[18,128],[24,197],[34,245],[40,310],[32,326],[3,334]],"lit":true,"glade":false,"length_m":753,"drop_m":144,"maxSlope_deg":29},
+{"id":"354937490","name":"La Crête","difficulty":"expert","path":[[-81,-336],[-85,-338],[-112,-341],[-131,-336],[-146,-328],[-163,-307],[-174,-283],[-177,-249],[-177,-226],[-180,-204],[-194,-188],[-233,-159],[-242,-147],[-249,-135],[-249,-99],[-249,-62],[-248,-46],[-243,-31],[-210,48],[-202,58],[-196,61]],"lit":false,"glade":false,"length_m":530,"drop_m":107,"maxSlope_deg":38},
+{"id":"354937491","name":"La Racine","difficulty":"easy","path":[[125,-62],[107,-37],[92,28],[62,76],[18,128]],"lit":true,"glade":false,"length_m":225,"drop_m":33,"maxSlope_deg":12},
+{"id":"354937492","name":"Le Glacier","difficulty":"intermediate","path":[[-168,-25],[-196,61],[-187,114],[-180,157],[-165,187],[-133,213],[-85,249],[-47,279],[-35,325],[-14,342]],"lit":false,"glade":false,"length_m":449,"drop_m":53,"maxSlope_deg":24},
+{"id":"354937493","name":"Moe's","difficulty":"intermediate","path":[[-4,-261],[59,-146],[75,-101],[88,-31],[92,28],[87,70],[83,138],[82,188],[76,231],[40,310]],"lit":true,"glade":false,"length_m":614,"drop_m":125,"maxSlope_deg":21},
+{"id":"354937494","name":"Pente Douce","difficulty":"easy","path":[[134,-95],[197,-58],[213,-42],[220,-30],[234,7],[255,43],[280,69],[302,89],[330,127],[335,138],[335,150],[331,179],[319,210],[305,241],[293,265],[270,286],[227,313],[196,330],[160,349],[145,351],[132,347],[93,361],[82,363],[54,371],[3,334]],"lit":false,"glade":false,"length_m":788,"drop_m":74,"maxSlope_deg":24},
+{"id":"354937495","name":"Petit Poucet","difficulty":"easy","path":[[134,-23],[245,51],[280,69]],"lit":false,"glade":false,"length_m":174,"drop_m":17,"maxSlope_deg":14},
+{"id":"354937497","name":"Raglan","difficulty":"intermediate","path":[[-31,-312],[-11,-311],[4,-303],[40,-279],[83,-233],[92,-197],[104,-137],[134,-95],[125,-62],[130,-43],[134,-23],[135,29],[131,84],[128,111],[112,175],[82,188]],"lit":false,"glade":false,"length_m":611,"drop_m":106,"maxSlope_deg":31},
+{"id":"354937499","name":"Soleil","difficulty":"intermediate","path":[[192,207],[217,241],[223,276],[227,313]],"lit":false,"glade":true,"length_m":118,"drop_m":25,"maxSlope_deg":27},
+{"id":"354937501","name":"Sous-bois Extrême","difficulty":"expert","path":[[-112,-341],[-128,-343],[-142,-342],[-161,-342],[-209,-332],[-262,-315],[-296,-254],[-306,-197],[-301,-106],[-243,-31]],"lit":false,"glade":true,"length_m":486,"drop_m":102,"maxSlope_deg":44}
+]
+}

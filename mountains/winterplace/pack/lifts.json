@@ -1,0 +1,16 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"256757263","name":"Lift 1","path":[[-390,-661],[-391,-616],[-392,-538],[-393,-467],[-394,-418],[-395,-331],[-395,-305]],"archetype":"double","seats":2,"detachable":false,"rise_m":48,"minutes":2.6,"estimated":true,"terminal":"plain"},
+{"id":"256757264","name":"Lift 2","path":[[-230,-391],[-215,-357],[-200,-322],[-159,-224],[-116,-125],[-98,-82],[-81,-41],[-47,37],[-23,94],[5,159],[28,212],[45,254]],"archetype":"triple","seats":3,"detachable":false,"rise_m":111,"minutes":5.2,"estimated":true,"terminal":"plain"},
+{"id":"256757265","name":"Lift 3","path":[[199,7],[209,41],[222,89],[233,126],[255,205],[269,255],[280,294],[296,349],[306,386],[331,473],[336,489]],"archetype":"triple","seats":3,"detachable":false,"rise_m":126,"minutes":3.8,"estimated":true,"terminal":"plain"},
+{"id":"256757266","name":"Lift 4","path":[[-198,-435],[-163,-354],[-125,-268],[-84,-176],[-66,-137]],"archetype":"triple","seats":3,"detachable":false,"rise_m":48,"minutes":2.4,"estimated":true,"terminal":"plain"},
+{"id":"256757268","name":"Lift 6","path":[[-278,-293],[-342,-383]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":6,"minutes":2.6,"estimated":true,"terminal":"plain"},
+{"id":"256757269","name":"Lift 8","path":[[-236,-383],[-221,-347],[-214,-330],[-204,-308],[-148,-165],[-124,-119],[-108,-83],[-94,-50],[-47,60],[-4,162],[19,216],[31,244],[38,259]],"archetype":"quad","seats":4,"detachable":false,"rise_m":111,"minutes":5.1,"estimated":true,"terminal":"plain"},
+{"id":"256757270","name":"Lift 9","path":[[214,16],[223,48],[232,81],[244,122],[266,202],[280,254],[289,287],[305,343],[320,399],[340,470],[345,489]],"archetype":"quad","seats":4,"detachable":false,"rise_m":124,"minutes":3.7,"estimated":true,"terminal":"plain"},
+{"id":"256757271","name":"Lift 10 · Tubing","path":[[51,-94],[-37,-107]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":18,"minutes":2.2,"estimated":true,"terminal":"plain"},
+{"id":"256757273","name":"Lift 11 · Tubing","path":[[50,-91],[-44,-106]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":18,"minutes":2.3,"estimated":true,"terminal":"plain"},
+{"id":"1493293364","name":"Lift 5","path":[[-222,-455],[-251,-495],[-268,-517],[-277,-529],[-298,-554]],"archetype":"double","seats":2,"detachable":false,"rise_m":18,"minutes":0.9,"estimated":true,"terminal":"plain"}
+]
+}

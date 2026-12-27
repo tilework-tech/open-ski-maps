@@ -1,0 +1,23 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"344521205","name":"Pony","difficulty":"novice","path":[[-65,-214],[-36,-202],[-8,-196],[19,-197]],"lit":false,"glade":false,"length_m":87,"drop_m":8,"maxSlope_deg":10},
+{"id":"344521702","name":"Bunny","difficulty":"easy","path":[[-144,208],[-144,136],[-145,111],[-149,9],[-149,-4],[-160,-61],[-151,-143],[-128,-191],[-65,-214],[-36,-202],[-8,-196],[19,-197]],"lit":false,"glade":false,"length_m":566,"drop_m":83,"maxSlope_deg":18},
+{"id":"344522084","name":"Beagle","difficulty":"easy","path":[[-144,208],[-177,195],[-205,161],[-229,46],[-210,-55],[-151,-143]],"lit":false,"glade":false,"length_m":410,"drop_m":59,"maxSlope_deg":16},
+{"id":"344522501","name":"Lower Fox","difficulty":"intermediate","path":[[-149,9],[-108,-20],[-79,-69],[-36,-202]],"lit":false,"glade":false,"length_m":252,"drop_m":48,"maxSlope_deg":18},
+{"id":"344522614","name":"Youngs Way","difficulty":"novice","path":[[-210,-55],[-211,-107],[-181,-180],[-160,-239],[-130,-243],[-65,-214]],"lit":false,"glade":false,"length_m":297,"drop_m":33,"maxSlope_deg":11},
+{"id":"344522810","name":"Upper Fox","difficulty":"intermediate","path":[[-144,208],[-108,169],[-78,83],[-26,47]],"lit":false,"glade":false,"length_m":210,"drop_m":32,"maxSlope_deg":15},
+{"id":"344522908","name":"Cougar","difficulty":"intermediate","path":[[-47,204],[-25,156],[-26,47]],"lit":false,"glade":false,"length_m":164,"drop_m":24,"maxSlope_deg":14},
+{"id":"344522909","name":"The Main","difficulty":"intermediate","path":[[-26,47],[46,-138],[39,-169],[19,-197]],"lit":false,"glade":false,"length_m":271,"drop_m":52,"maxSlope_deg":19},
+{"id":"559475591","name":"Otter Slide","difficulty":"advanced","path":[[-35,281],[-22,240],[85,-107]],"lit":false,"glade":false,"length_m":416,"drop_m":88,"maxSlope_deg":25},
+{"id":"559475592","name":"Dare Devil's Plunge","difficulty":"advanced","path":[[-22,240],[36,171],[48,155],[105,82],[157,18]],"lit":false,"glade":false,"length_m":298,"drop_m":83,"maxSlope_deg":24},
+{"id":"559475593","name":"Greyhound","difficulty":"advanced","path":[[-27,323],[1,302],[43,277],[54,265],[57,249],[63,228],[61,218],[61,204],[63,194],[61,186],[73,169],[78,155],[102,138],[113,120],[123,103],[128,85],[157,18]],"lit":false,"glade":false,"length_m":390,"drop_m":88,"maxSlope_deg":25},
+{"id":"559475594","name":"Deception","difficulty":"advanced","path":[[-27,323],[11,325],[50,303],[89,282],[134,277],[157,254],[165,234],[186,197],[200,157],[207,126],[207,95],[196,75],[187,59],[157,18]],"lit":false,"glade":false,"length_m":478,"drop_m":88,"maxSlope_deg":23},
+{"id":"559475595","name":"Chester's Challenge","difficulty":"advanced","path":[[165,234],[168,193],[166,119],[165,77],[161,45],[157,18],[146,-8],[139,-39],[139,-69],[146,-98],[135,-121]],"lit":false,"glade":false,"length_m":366,"drop_m":42,"maxSlope_deg":23},
+{"id":"559475596","name":"Old Jumper","difficulty":"advanced","path":[[48,155],[47,133],[56,106],[70,69],[75,56],[93,26]],"lit":false,"glade":false,"length_m":145,"drop_m":40,"maxSlope_deg":23},
+{"id":"559475597","name":"Final Fall","difficulty":"advanced","path":[[93,26],[123,-11],[139,-39]],"lit":false,"glade":false,"length_m":85,"drop_m":26,"maxSlope_deg":34},
+{"id":"559475598","name":"Dire Straights","difficulty":"advanced","path":[[75,56],[85,21],[93,-2],[104,-22],[105,-44],[117,-103]],"lit":false,"glade":false,"length_m":172,"drop_m":37,"maxSlope_deg":27},
+{"id":"559475599","name":"Little Jumper","difficulty":"advanced","path":[[-145,111],[-108,88],[-88,34],[-90,-2],[-79,-37],[-55,-81],[-43,-115],[-19,-173],[-8,-196]],"lit":false,"glade":false,"length_m":355,"drop_m":66,"maxSlope_deg":22}
+]
+}

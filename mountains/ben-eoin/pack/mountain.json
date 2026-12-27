@@ -1,0 +1,259 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "ben-eoin",
+  "slug": "ben-eoin",
+  "name": "Ski Ben Eoin",
+  "region": "Ice Coast",
+  "state": "Nova Scotia",
+  "country": "CA",
+  "website": "https://www.skibeneoin.com/",
+  "center": [
+    45.97007,
+    -60.4282
+  ],
+  "bounds": [
+    -60.50561436036384,
+    45.91608937904292,
+    -60.35078563963615,
+    46.02405062095708
+  ],
+  "timezone": "America/Halifax",
+  "projection": {
+    "origin": [
+      45.97007,
+      -60.4282
+    ],
+    "metersPerDegree": [
+      111151,
+      77505
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 156,
+    "base_m": 9
+  },
+  "stats": {
+    "lifts": 2,
+    "trails": 17,
+    "vertical_m": 147,
+    "trailLength_km": 6.2,
+    "easy": 2,
+    "intermediate": 5,
+    "advanced": 3,
+    "expert": 0,
+    "glades": 0,
+    "areas": 0,
+    "lit": 11,
+    "longestRun_m": 1145
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Lodge",
+      "point": [
+        -610,
+        -500
+      ]
+    },
+    {
+      "name": "Summit",
+      "point": [
+        -254,
+        92
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        -480,
+        -171
+      ],
+      "elevation_m": 51.290322580645125,
+      "eye": [
+        -753,
+        946,
+        -1160
+      ],
+      "icon": "peak",
+      "width_m": 2094,
+      "narrow": {
+        "target": [
+          -456,
+          -128
+        ],
+        "elevation_m": 72.58064516129036,
+        "eye": [
+          -752,
+          1006,
+          -1303
+        ]
+      }
+    },
+    {
+      "name": "Lodge",
+      "target": [
+        -608,
+        -504
+      ],
+      "elevation_m": 10,
+      "eye": [
+        -259,
+        326,
+        -399
+      ],
+      "icon": "camera",
+      "width_m": 721
+    },
+    {
+      "name": "Pitch",
+      "target": [
+        -480,
+        -171
+      ],
+      "elevation_m": 51.290322580645125,
+      "eye": [
+        -520,
+        653,
+        -800
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 1445
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        -346,
+        -222
+      ],
+      "elevation_m": 79.0322580645161,
+      "eye": [
+        0,
+        5100,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 6375
+    },
+    {
+      "name": "Bras d’Or Lake",
+      "target": [
+        -430,
+        -465
+      ],
+      "elevation_m": 40.9677419354839,
+      "eye": [
+        490,
+        730,
+        1530
+      ],
+      "icon": "camera",
+      "width_m": 2206
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        45.969242,
+        -60.431477
+      ],
+      "elevation_m": 156
+    },
+    "base": {
+      "coordinates": [
+        45.974568,
+        -60.43607
+      ],
+      "elevation_m": 9
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Forest gaps filled from ESA WorldCover 2021 v200",
+      "url": "https://esa-worldcover.org/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Lidar from NRCan HRDEM. Contains information licensed under the Open Government Licence – Canada",
+      "url": "https://open.canada.ca/data/dataset/957782bf-847c-4644-a757-e383c0057995",
+      "license": "OGL-Canada-2.0"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS",
+      "url": "https://registry.opendata.aws/terrain-tiles/"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T14:30:00.000Z",
+    "by": "convert/convert.mjs",
+    "osm": "2026-12-27T14:32:26Z",
+    "elevation": [
+      "https://canelevation-dem.s3.ca-central-1.amazonaws.com/hrdem-lidar/NS-NSDNR_2018-1m-dtm.tif",
+      "https://canelevation-dem.s3.ca-central-1.amazonaws.com/hrdem-lidar/NS-NSDNR_2020-1m-dtm.tif"
+    ],
+    "warnings": [
+      "Streams may be incomplete. Terrain analysis is unverified."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

@@ -1,0 +1,13 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"lodges": [
+{"id":"lodge-way-472249239","name":"Chalet d’accueil","point":[158,298],"description":"At the foot of the T-bar beside the rink.","dining":"Tickets, rentals, ski school, canteen and bar.","services":"74 rue des Érables · Cap-Chat","url":"https://www.centrepleinaircap-chat.com/activit%C3%A9s"}
+],
+"places": [
+{"id":"station-472249219","name":"T-bar double · Summit","kind":"station","point":[-244,-207]}
+],
+"buildings": [
+{"name":"Chalet d’accueil","path":[[138,298],[146,313],[178,297],[170,282],[138,298]]}
+]
+}

@@ -1,0 +1,10 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"30756379","name":"Birch","path":[[321,127],[276,189],[235,246],[210,280],[175,327],[162,345],[122,400],[94,438],[78,460],[37,516]],"archetype":"double","seats":2,"detachable":false,"rise_m":103,"minutes":3.6,"estimated":true,"terminal":"plain"},
+{"id":"30756744","name":"North","path":[[127,-107],[111,-96],[70,-66],[29,-36],[-13,-6],[-60,28],[-102,57],[-219,139],[-319,209],[-341,225]],"archetype":"double","seats":2,"detachable":false,"rise_m":124,"minutes":4.3,"estimated":true,"terminal":"plain"},
+{"id":"101378292","name":"Pente Douce","path":[[181,-236],[178,-261],[172,-317],[166,-364],[157,-445],[151,-492],[144,-553],[140,-587]],"archetype":"double","seats":2,"detachable":false,"rise_m":61,"minutes":2.6,"estimated":true,"terminal":"plain"},
+{"id":"1362354450","name":"Magic Carpet","path":[[213,-276],[238,-369]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":9,"minutes":2.3,"estimated":true,"terminal":"plain"}
+]
+}

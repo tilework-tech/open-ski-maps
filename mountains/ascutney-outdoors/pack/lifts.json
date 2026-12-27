@@ -1,0 +1,9 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"771158862","name":"T-Bar","path":[[-164,-118],[-141,-100],[-94,-59],[-31,-6],[24,40],[69,78],[98,103],[124,123],[163,157],[193,182],[202,190],[205,193],[226,209],[238,219]],"archetype":"surface","surface":"t-bar","seats":2,"detachable":false,"rise_m":128,"minutes":3.9,"estimated":true,"terminal":"plain"},
+{"id":"771158863","name":"Rope Tow","path":[[-215,-53],[-211,-48],[-193,-29],[-170,-3],[-118,55],[-69,109],[-54,126]],"archetype":"surface","surface":"rope","seats":1,"detachable":false,"rise_m":51,"minutes":1.8,"estimated":true,"terminal":"plain"},
+{"id":"1090779565","name":"Tubing Lift","path":[[-378,-277],[-279,-182]],"archetype":"surface","surface":"rope","seats":1,"detachable":false,"rise_m":13,"minutes":1,"estimated":true,"terminal":"plain"}
+]
+}

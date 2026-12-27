@@ -1,0 +1,26 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"354944022","name":"Parc à neige","difficulty":null,"path":[[8,40],[26,3],[59,-37],[104,-80],[130,-108],[145,-128],[142,-173]],"lit":false,"glade":false,"length_m":272,"drop_m":62,"maxSlope_deg":24},
+{"id":"354944023","name":"Amos","difficulty":"advanced","path":[[-154,150],[-148,125],[-131,83],[-113,46],[-104,10],[-99,-23],[-72,-65],[-48,-103],[-32,-132]],"lit":true,"glade":false,"length_m":319,"drop_m":65,"maxSlope_deg":26},
+{"id":"354944024","name":"Barraute","difficulty":"easy","path":[[-135,150],[-154,150],[-185,151],[-216,144],[-244,134],[-268,115],[-301,70],[-304,64],[-311,50],[-311,33],[-302,14],[-290,-2],[-270,-13],[-252,-24],[-218,-42],[-205,-48],[-163,-80],[-113,-117],[-48,-140],[-36,-147],[-10,-165],[16,-178],[89,-187],[116,-190],[164,-195],[183,-190],[212,-176]],"lit":true,"glade":false,"length_m":841,"drop_m":98,"maxSlope_deg":19},
+{"id":"354944025","name":"Castonguay","difficulty":"intermediate","path":[[-112,182],[-87,182],[-64,182],[-29,186],[-6,185],[30,172],[42,157],[57,136],[72,118],[96,110],[137,114],[148,112],[166,105],[186,96],[205,78],[221,52],[220,35],[218,15],[212,-14],[206,-34],[207,-63],[208,-90],[216,-128],[213,-155],[212,-176]],"lit":false,"glade":false,"length_m":629,"drop_m":97,"maxSlope_deg":23},
+{"id":"354944026","name":"Coulombe","difficulty":"expert","path":[[-112,182],[-93,196],[-34,212],[53,222],[106,226],[125,217]],"lit":false,"glade":true,"length_m":248,"drop_m":28,"maxSlope_deg":23},
+{"id":"354944027","name":"Forage G4","difficulty":"expert","path":[[42,157],[91,162],[115,160],[140,148],[177,121],[199,104]],"lit":false,"glade":false,"length_m":180,"drop_m":39,"maxSlope_deg":26},
+{"id":"354944028","name":"Forêt Enchantée","difficulty":"intermediate","path":[[-14,-219],[-3,-206],[32,-202],[94,-202],[144,-209]],"lit":false,"glade":true,"length_m":166,"drop_m":16,"maxSlope_deg":17},
+{"id":"354944029","name":"Fournier","difficulty":"intermediate","path":[[30,172],[61,185],[97,211],[125,217],[146,209],[169,181],[195,120],[199,104],[205,78]],"lit":false,"glade":false,"length_m":280,"drop_m":49,"maxSlope_deg":23},
+{"id":"354944030","name":"Hugo Bonin","difficulty":"expert","path":[[-244,134],[-226,78],[-217,12],[-218,-42]],"lit":false,"glade":true,"length_m":183,"drop_m":33,"maxSlope_deg":28},
+{"id":"354944031","name":"Jude Barrette","difficulty":"expert","path":[[15,112],[53,106],[69,93],[104,77],[121,69],[170,37],[186,13],[206,-34]],"lit":false,"glade":true,"length_m":264,"drop_m":60,"maxSlope_deg":24},
+{"id":"354944032","name":"La Corne","difficulty":"intermediate","path":[[-4,-33],[-19,-87],[-32,-132],[-36,-147]],"lit":false,"glade":false,"length_m":120,"drop_m":21,"maxSlope_deg":20},
+{"id":"354944033","name":"La Motte","difficulty":"intermediate","path":[[-268,115],[-272,45],[-270,-13]],"lit":true,"glade":false,"length_m":131,"drop_m":25,"maxSlope_deg":20},
+{"id":"354944034","name":"Lithium","difficulty":"easy","path":[[-270,-13],[-271,-29],[-267,-43],[-262,-49],[-248,-64],[-192,-102],[-135,-139],[-73,-168],[-49,-171],[-10,-165]],"lit":false,"glade":false,"length_m":329,"drop_m":34,"maxSlope_deg":17},
+{"id":"354944035","name":"Malartic","difficulty":"advanced","path":[[-87,182],[-60,157],[-40,144],[-7,126],[15,112],[63,55],[103,19],[154,-38],[175,-70],[216,-128]],"lit":false,"glade":false,"length_m":450,"drop_m":91,"maxSlope_deg":25},
+{"id":"354944036","name":"Pente École NRJ","difficulty":"novice","path":[[-14,-219],[-4,-225],[49,-228],[103,-226],[132,-219],[144,-209]],"lit":false,"glade":false,"length_m":165,"drop_m":13,"maxSlope_deg":11},
+{"id":"354944037","name":"Saint-Marc","difficulty":"expert","path":[[-69,71],[-74,52],[-73,33],[-68,7],[-55,-22],[-39,-57],[-19,-87]],"lit":false,"glade":true,"length_m":178,"drop_m":45,"maxSlope_deg":24},
+{"id":"354944038","name":"Senneterre","difficulty":"advanced","path":[[-112,182],[-112,173],[-101,157],[-53,108],[-12,63],[8,40],[46,-8],[73,-35],[131,-97],[156,-123],[166,-131],[192,-142],[213,-155]],"lit":true,"glade":false,"length_m":485,"drop_m":96,"maxSlope_deg":24},
+{"id":"354944039","name":"Val-d'Or","difficulty":"intermediate","path":[[-135,150],[-134,162],[-123,162],[-112,155],[-101,135],[-69,71],[-47,36],[-15,-14],[-4,-33],[6,-51],[13,-63],[51,-96],[80,-110],[114,-141],[135,-165],[142,-173],[154,-186],[164,-195]],"lit":true,"glade":false,"length_m":500,"drop_m":95,"maxSlope_deg":19},
+{"id":"354944040","name":"Victorien Naud","difficulty":"expert","path":[[-131,83],[-158,36],[-168,2],[-163,-80]],"lit":false,"glade":true,"length_m":178,"drop_m":40,"maxSlope_deg":31},
+{"id":"354944041","name":"Vidéo","difficulty":"advanced","path":[[-19,-87],[2,-109],[21,-124],[61,-141],[95,-168],[116,-190]],"lit":false,"glade":true,"length_m":174,"drop_m":29,"maxSlope_deg":17}
+]
+}

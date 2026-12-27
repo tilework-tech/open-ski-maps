@@ -1,0 +1,202 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "gallix",
+  "name": "Gallix",
+  "slug": "gallix",
+  "region": "Ice Coast",
+  "state": "Québec",
+  "country": "CA",
+  "website": "https://www.skigallix.com/",
+  "center": [
+    50.1753,
+    -66.71004
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -66.72121,
+    50.17088,
+    -66.70762,
+    50.17811
+  ],
+  "elevation": {
+    "summit_m": 233,
+    "base_m": 64
+  },
+  "lifts": {
+    "258769298": {
+      "name": "Télésiège",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "618338684": {
+      "name": "Remonte-pente à assiette",
+      "archetype": "surface",
+      "surface": "platter",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "618338685": {
+      "name": "Fil-Neige",
+      "archetype": "surface",
+      "surface": "rope",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "trails": {
+    "1232812138": {
+      "difficulty": null
+    },
+    "1232812144": {
+      "difficulty": null
+    }
+  },
+  "routes": {
+    "1232812145": {
+      "name": "Hors-Piste · Sector boundary",
+      "kind": "tour"
+    }
+  },
+  "backcountry": {
+    "1232812145": {
+      "accessLabel": "Sector boundary · Access pass required · Unpatrolled"
+    }
+  },
+  "lodges": {
+    "618332263": {
+      "name": "Chalet principal",
+      "description": "Beside the chair on the east side of Mont-Trouble.",
+      "dining": "Arrange north sector access here.",
+      "services": "Gallix · Côte-Nord",
+      "url": "https://www.skigallix.com/"
+    }
+  },
+  "places": {
+    "Mont-Trouble": {
+      "kind": "station",
+      "coordinates": [
+        50.174338,
+        -66.720069
+      ]
+    }
+  },
+  "roads": [
+    "Route du Club-de-Ski-de-Gallix",
+    "Route 138"
+  ],
+  "areas": [
+    {
+      "name": "Lodge",
+      "coordinates": [
+        50.1753,
+        -66.709773
+      ]
+    },
+    {
+      "name": "Summit",
+      "coordinates": [
+        50.174338,
+        -66.720069
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        -301,
+        56
+      ],
+      "elevation_m": 116.45161290322585,
+      "eye": [
+        1584,
+        1120,
+        310
+      ],
+      "icon": "peak",
+      "width_m": 2456,
+      "narrow": {
+        "target": [
+          -304,
+          20
+        ],
+        "elevation_m": 125.48387096774195,
+        "eye": [
+          1725,
+          1219,
+          338
+        ]
+      }
+    },
+    {
+      "name": "Lodge",
+      "target": [
+        19,
+        0
+      ],
+      "elevation_m": 60.32258064516134,
+      "eye": [
+        180,
+        190,
+        245
+      ],
+      "icon": "camera",
+      "width_m": 448
+    },
+    {
+      "name": "Pitch",
+      "target": [
+        -310,
+        60
+      ],
+      "elevation_m": 124.19354838709683,
+      "eye": [
+        904,
+        1450,
+        177
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2147
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        -310,
+        60
+      ],
+      "elevation_m": 124.19354838709683,
+      "eye": [
+        0,
+        4800,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 6000
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        50.174338,
+        -66.720069
+      ],
+      "elevation_m": 230
+    },
+    "base": {
+      "coordinates": [
+        50.1753,
+        -66.709773
+      ],
+      "elevation_m": 74
+    },
+    "nws": null
+  }
+}

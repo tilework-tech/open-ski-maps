@@ -1,0 +1,16 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"136097905","name":"Chairlift 1","path":[[-24,-509],[-69,-476],[-115,-442],[-211,-371],[-270,-329],[-341,-276],[-403,-231],[-452,-195],[-478,-176]],"archetype":"triple","seats":3,"detachable":false,"rise_m":94,"minutes":4.1,"estimated":true,"terminal":"plain"},
+{"id":"136098718","name":"Chairlift 6","path":[[319,6],[270,31],[201,67],[106,116],[39,150],[-32,187],[-106,225],[-149,247],[-179,263]],"archetype":"triple","seats":3,"detachable":false,"rise_m":101,"minutes":4.1,"estimated":true,"terminal":"plain"},
+{"id":"136098719","name":"Chairlift 4","path":[[260,-188],[213,-177],[150,-162],[87,-147]],"archetype":"double","seats":2,"detachable":false,"rise_m":23,"minutes":1.3,"estimated":true,"terminal":"plain"},
+{"id":"139931074","name":"Chairlift 8","path":[[459,325],[415,345],[343,379],[288,404],[207,443],[134,478],[88,499],[59,513]],"archetype":"triple","seats":3,"detachable":false,"rise_m":88,"minutes":3.3,"estimated":true,"terminal":"plain"},
+{"id":"139931075","name":"Chairlift 3","path":[[121,-335],[96,-312],[56,-277],[-85,-149],[-203,-43],[-302,46],[-337,78]],"archetype":"triple","seats":3,"detachable":false,"rise_m":100,"minutes":4.5,"estimated":true,"terminal":"plain"},
+{"id":"256601335","name":"Chairlift 2","path":[[-18,-504],[-65,-470],[-112,-436],[-207,-366],[-266,-323],[-336,-271],[-399,-225],[-447,-190],[-473,-171]],"archetype":"triple","seats":3,"detachable":false,"rise_m":94,"minutes":4.1,"estimated":true,"terminal":"plain"},
+{"id":"256601646","name":"Park Carpet","path":[[215,-276],[125,-227]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":11,"minutes":2.5,"estimated":true,"terminal":"plain"},
+{"id":"256601647","name":"Chairlift 5","path":[[262,-180],[216,-170],[153,-155],[123,-149]],"archetype":"double","seats":2,"detachable":false,"rise_m":18,"minutes":1,"estimated":true,"terminal":"plain"},
+{"id":"256602110","name":"School Carpet","path":[[279,-141],[261,-134]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":2,"minutes":0.5,"estimated":true,"terminal":"plain"},
+{"id":"256602111","name":"Chairlift 7","path":[[321,13],[273,38],[204,73],[109,122],[43,156],[-28,193],[-103,232],[-145,253],[-176,269]],"archetype":"triple","seats":3,"detachable":false,"rise_m":101,"minutes":4.1,"estimated":true,"terminal":"plain"}
+]
+}

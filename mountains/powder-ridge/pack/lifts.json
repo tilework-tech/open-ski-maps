@@ -1,0 +1,14 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"620200681","name":"Festival Lift","path":[[133,-69],[78,-58],[30,-49],[-44,-35],[-117,-20],[-189,-6],[-261,8],[-333,22],[-418,38],[-479,50],[-525,59],[-595,73]],"archetype":"double","seats":2,"detachable":false,"rise_m":126,"minutes":10,"estimated":false,"terminal":"plain"},
+{"id":"661408141","name":"Middlefield Lift","path":[[135,50],[97,56],[61,62],[-8,73],[-47,79],[-91,88],[-169,103],[-211,110],[-288,122],[-331,129],[-367,135],[-450,149],[-511,159],[-571,169],[-615,177]],"archetype":"triple","seats":3,"detachable":false,"rise_m":128,"minutes":5.6,"estimated":true,"terminal":"plain"},
+{"id":"661408142","name":"747 Lift","path":[[156,133],[122,136],[80,141],[33,147],[-12,152],[-63,158],[-119,164],[-173,170],[-220,176],[-284,183],[-339,190],[-392,196],[-446,202],[-505,209],[-552,215],[-605,223]],"archetype":"triple","seats":3,"detachable":false,"rise_m":128,"minutes":5.6,"estimated":true,"terminal":"plain"},
+{"id":"661408179","name":"Mini Field Lift","path":[[163,80],[125,82],[79,85],[24,88],[-53,93]],"archetype":"double","seats":2,"detachable":false,"rise_m":27,"minutes":1.6,"estimated":true,"terminal":"plain"},
+{"id":"661408181","name":"Tubing Lift","path":[[55,218],[-70,248]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":22,"minutes":3.1,"estimated":true,"terminal":"plain"},
+{"id":"1322562337","name":"Tubing lift 2","path":[[62,148],[-45,171]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":16,"minutes":2.6,"estimated":true,"terminal":"plain"},
+{"id":"1340045408","name":"Riglet Carpet","path":[[177,124],[154,125]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":2,"minutes":0.5,"estimated":true,"terminal":"plain"},
+{"id":"1340045409","name":"Wonder Carpet","path":[[160,87],[93,98]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":5,"minutes":1.6,"estimated":true,"terminal":"plain"}
+]
+}

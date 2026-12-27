@@ -1,0 +1,12 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"257964614","name":"Javelin Triple Chair","path":[[244,168],[198,181],[146,195],[99,209],[47,224],[-5,240],[-32,248],[-61,256]],"archetype":"triple","seats":3,"detachable":false,"rise_m":67,"minutes":2.4,"estimated":true,"terminal":"plain"},
+{"id":"257964615","name":"Magic Carpet","path":[[297,-72],[218,146]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":39,"minutes":5.6,"estimated":true,"terminal":"plain"},
+{"id":"257964616","name":"Low's Quad Chair","path":[[301,-116],[264,-94],[211,-62],[132,-14],[53,34],[-23,80],[-93,123],[-128,144],[-173,171]],"archetype":"quad","seats":4,"detachable":false,"rise_m":112,"minutes":4.1,"estimated":true,"terminal":"plain"},
+{"id":"257964617","name":"Big Tree T-Bar","path":[[190,-169],[-170,106]],"archetype":"surface","surface":"t-bar","seats":2,"detachable":false,"rise_m":107,"minutes":3.4,"estimated":true,"terminal":"plain"},
+{"id":"257964618","name":"Devil's Staircase T-Bar","path":[[191,-177],[-144,79]],"archetype":"surface","surface":"t-bar","seats":2,"detachable":false,"rise_m":105,"minutes":3.1,"estimated":true,"terminal":"plain"},
+{"id":"257964619","name":"Summit Quad Chair","path":[[-47,-303],[-62,-270],[-92,-201],[-124,-128],[-150,-69],[-175,-14],[-196,36],[-216,80],[-229,110]],"archetype":"quad","seats":4,"detachable":false,"rise_m":114,"minutes":3.4,"estimated":true,"terminal":"plain"}
+]
+}

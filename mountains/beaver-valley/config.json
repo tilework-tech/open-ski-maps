@@ -1,0 +1,224 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "beaver-valley",
+  "name": "Beaver Valley Ski Club",
+  "slug": "beaver-valley",
+  "region": "Ice Coast",
+  "state": "Ontario",
+  "country": "CA",
+  "website": "https://www.beavervalley.ca/",
+  "center": [
+    44.35636,
+    -80.55124
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -80.55599,
+    44.34781,
+    -80.54518,
+    44.36282
+  ],
+  "elevation": {
+    "summit_m": 413,
+    "base_m": 265
+  },
+  "lifts": {
+    "257966212": {
+      "name": "Magic Carpet",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "257966213": {
+      "name": "Founders",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "257966214": {
+      "name": "North",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "257966215": {
+      "name": "Avalanche",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "257966216": {
+      "name": "Au Chute",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "257966217": {
+      "name": "South",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "trails": {
+    "365152301": {
+      "difficulty": null
+    },
+    "365152317": {
+      "difficulty": "easy"
+    },
+    "365152322": {
+      "glade": true
+    },
+    "365152329": {
+      "difficulty": "intermediate"
+    },
+    "365152335": {
+      "difficulty": null
+    }
+  },
+  "lodges": {
+    "738187639": {
+      "name": "Main Clubhouse",
+      "description": "At the valley base by Founders Quad.",
+      "dining": "The Keg is a separate clubhouse at the top, between Founders and North.",
+      "services": "100 Pioneer Drive, Markdale, Ontario",
+      "url": "https://www.beavervalley.ca/"
+    }
+  },
+  "places": {
+    "Founders · Top": {
+      "kind": "station",
+      "coordinates": [
+        44.356837,
+        -80.555254
+      ]
+    }
+  },
+  "roads": [
+    "Bowles Bluff Road",
+    "Grey 30 Road",
+    "Pioneer Drive",
+    "Windy Lane Drive",
+    "Beaver Trail",
+    "Meadow Lane",
+    "Highway 10"
+  ],
+  "areas": [
+    {
+      "name": "Lodge",
+      "coordinates": [
+        44.358385,
+        -80.54547
+      ]
+    },
+    {
+      "name": "Summit",
+      "coordinates": [
+        44.356837,
+        -80.555254
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        93,
+        34
+      ],
+      "elevation_m": 297.741935483871,
+      "eye": [
+        1612,
+        1323,
+        -195
+      ],
+      "icon": "peak",
+      "width_m": 2618,
+      "narrow": {
+        "target": [
+          71,
+          98
+        ],
+        "elevation_m": 310,
+        "eye": [
+          469,
+          1741,
+          1902
+        ]
+      }
+    },
+    {
+      "name": "Lodge",
+      "target": [
+        458,
+        -225
+      ],
+      "elevation_m": 264.8387096774194,
+      "eye": [
+        507,
+        416,
+        -61
+      ],
+      "icon": "camera",
+      "width_m": 823
+    },
+    {
+      "name": "Pitch",
+      "target": [
+        93,
+        34
+      ],
+      "elevation_m": 297.741935483871,
+      "eye": [
+        1112,
+        913,
+        -135
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 1806
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        50,
+        90
+      ],
+      "elevation_m": 337.0967741935484,
+      "eye": [
+        0,
+        5100,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 6375
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        44.356837,
+        -80.555254
+      ],
+      "elevation_m": 411
+    },
+    "base": {
+      "coordinates": [
+        44.358385,
+        -80.54547
+      ],
+      "elevation_m": 265
+    },
+    "nws": null
+  }
+}

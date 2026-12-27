@@ -1,0 +1,14 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors · Microsoft Global ML Building Footprints · ODbL 1.0",
+"lodges": [
+{"id":"lodge-ms-030232121-chalet","name":"Base Chalet","point":[-156,-261],"description":"Beside the rope tows on McCauley Road. Old Forge, New York","services":"Free Wi-Fi inside the chalet.","url":"https://mccauleyny.com/"}
+],
+"places": [
+{"id":"station-256598287","name":"Big Chair summit","kind":"station","point":[78,214]}
+],
+"buildings": [
+{"path":[[51,219],[47,226],[50,227],[54,221],[51,219]]},
+{"name":"Base Chalet","path":[[-171,-261],[-165,-247],[-141,-258],[-148,-274],[-159,-269],[-160,-271],[-164,-269],[-163,-265],[-171,-261]]}
+]
+}

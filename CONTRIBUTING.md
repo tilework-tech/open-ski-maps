@@ -68,13 +68,13 @@ Never edit files in `mountains/<slug>/pack/`. The next build replaces them. Put 
 - `notes.json` holds community notes. Paste what **Copy JSON for PR** gives you.
 - To show a reviewed path or road as a route, list its way ID in `routes` with a name and a kind.
 - A rebuild reads today's OpenStreetMap, which may differ from the published pack. Read the review list, compare the maps, and update the row in [test/reviewed.test.mjs](test/reviewed.test.mjs) if the change is intended.
-- The first 148 maps after Killington came from earlier exporters. Their configs rebuild, but some lodges mapped as points, a few runs and Cannon's retired tramway can differ. Val Neigette is closed for good, but a rebuild draws new sample openings for it. The builder also lacks the Ontario, Nova Scotia and 30 m national surveys that fill lidar gaps on the maps that credit them. Until someone reviews the rebuilt map, keep the pack and use `--weather`.
+- The first 208 maps after Killington came from earlier exporters. Their configs rebuild, but some lodges that OpenStreetMap lacks or maps as points, a few runs and Cannon's retired tramway can differ. Val Neigette is closed for good, but a rebuild draws new sample openings for it. The builder also lacks the Ontario, Nova Scotia and 30 m national surveys that fill lidar gaps on the maps that credit them. Until someone reviews the rebuilt map, keep the pack and use `--weather`.
 
 ## Add a mountain
 
 Follow [Add a mountain](README.md#add-a-mountain). The builder adds the mountain to [mountains/index.json](mountains/index.json) and marks it live. Then:
 
-1. Check the entry. `slug` is the web address, and `aliases` keeps older addresses working. `region` is the postal code of the state or province. A resort on a state line belongs to the first state that its pack names. Rhode Island shows under **All regions** only. For a state or province that the explorer does not know, follow [Add a region](web/docs.md#add-a-region) first.
+1. Check the entry. `slug` is the web address, and `aliases` keeps older addresses working. `region` is the postal code of the state or province. A resort on a state line belongs to the first state that its pack names. For a state or province that the explorer does not know, follow [Add a region](web/docs.md#add-a-region) first.
 2. Add the slug to the region list in [web/test/explorer.test.ts](web/test/explorer.test.ts) and a row to [test/reviewed.test.mjs](test/reviewed.test.mjs). Raise the totals in both files, and for a Canadian mountain also in [test/credits.test.mjs](test/credits.test.mjs).
 3. If the scan in [test/decoupled.test.mjs](test/decoupled.test.mjs) reports a run whose name is ordinary words, such as "Time Zone", add the words to [test/common-words.txt](test/common-words.txt). Never add a word that identifies a place.
 4. Run `npm run check:mountains`, `npm test` and `npm run build`.

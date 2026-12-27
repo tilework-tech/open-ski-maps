@@ -1,0 +1,258 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "peekn-peak",
+  "slug": "peekn-peak",
+  "name": "Peek'n Peak Ski Area",
+  "region": "Ice Coast",
+  "state": "New York",
+  "country": "US",
+  "website": "https://pknpk.com/",
+  "center": [
+    42.06384,
+    -79.74043
+  ],
+  "bounds": [
+    -79.81292178426445,
+    42.00982195797396,
+    -79.66793821573556,
+    42.117858042026036
+  ],
+  "timezone": "America/New_York",
+  "projection": {
+    "origin": [
+      42.06384,
+      -79.74043
+    ],
+    "metersPerDegree": [
+      111074,
+      82768
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 538,
+    "base_m": 431
+  },
+  "stats": {
+    "lifts": 10,
+    "trails": 25,
+    "vertical_m": 107,
+    "trailLength_km": 9.6,
+    "easy": 3,
+    "intermediate": 15,
+    "advanced": 6,
+    "expert": 0,
+    "glades": 0,
+    "areas": 0,
+    "lit": 15,
+    "longestRun_m": 688
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Main",
+      "point": [
+        300,
+        -100
+      ]
+    },
+    {
+      "name": "Retreat",
+      "point": [
+        24,
+        -435
+      ]
+    },
+    {
+      "name": "Sugar Shack",
+      "point": [
+        479,
+        373
+      ]
+    },
+    {
+      "name": "Summit",
+      "point": [
+        -337,
+        78
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Overview",
+      "target": [
+        33,
+        2
+      ],
+      "elevation_m": 479.6774193548387,
+      "eye": [
+        1188,
+        751,
+        -677
+      ],
+      "width_m": 1950,
+      "narrow": {
+        "target": [
+          167,
+          -52
+        ],
+        "elevation_m": 438.38709677419354,
+        "eye": [
+          866,
+          1663,
+          1282
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Base",
+      "target": [
+        301,
+        -101
+      ],
+      "elevation_m": 437.0967741935484,
+      "eye": [
+        260,
+        245,
+        -99
+      ],
+      "width_m": 463,
+      "icon": "camera"
+    },
+    {
+      "name": "Summit",
+      "target": [
+        -337,
+        78
+      ],
+      "elevation_m": 530.6451612903226,
+      "eye": [
+        -300,
+        218,
+        130
+      ],
+      "width_m": 491,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        24,
+        -5
+      ],
+      "elevation_m": 484.8387096774194,
+      "eye": [
+        0,
+        2250,
+        1
+      ],
+      "width_m": 2813,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        42.063138,
+        -79.744502
+      ],
+      "elevation_m": 538
+    },
+    "base": {
+      "coordinates": [
+        42.066856,
+        -79.738968
+      ],
+      "elevation_m": 438
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/BUF/11,6/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KJHW/observations?limit=500",
+      "label": "NWS Buffalo and KJHW"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo · NWS Buffalo and KJHW",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T14:47:09.411Z",
+    "by": "convert/convert.mjs",
+    "osm": "2026-12-27T14:35:33Z",
+    "elevation": [
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_Southwest_East_2017/TIFF/USGS_one_meter_x61y467_NY_Southwest_East_2017.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_Southwest_East_2017/TIFF/USGS_one_meter_x60y467_NY_Southwest_East_2017.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_Southwest_East_2017/TIFF/USGS_one_meter_x61y466_NY_Southwest_East_2017.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_Southwest_East_2017/TIFF/USGS_one_meter_x60y466_NY_Southwest_East_2017.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/PA_WesternPA_2019_D20/TIFF/USGS_1M_17_x59y466_PA_WesternPA_2019_D20.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/PA_WesternPA_2019_D20/TIFF/USGS_1M_17_x59y467_PA_WesternPA_2019_D20.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/PA_WesternPA_2019_D20/TIFF/USGS_1M_17_x60y466_PA_WesternPA_2019_D20.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/PA_WesternPA_2019_D20/TIFF/USGS_1M_17_x60y467_PA_WesternPA_2019_D20.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/PA_WesternPA_2019_D20/TIFF/USGS_1M_17_x61y466_PA_WesternPA_2019_D20.tif"
+    ],
+    "warnings": [
+      "Operations and waits are illustrative. Check posted access and closures. Terrain alerts lack field verification."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

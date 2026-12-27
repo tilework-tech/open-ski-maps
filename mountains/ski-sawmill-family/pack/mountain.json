@@ -1,0 +1,260 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "ski-sawmill-family",
+  "slug": "ski-sawmill-family",
+  "name": "Ski Sawmill Family Resort",
+  "region": "Ice Coast",
+  "state": "Pennsylvania",
+  "country": "US",
+  "website": "https://skisawmill.com/",
+  "center": [
+    41.51745,
+    -77.29161
+  ],
+  "bounds": [
+    -77.36348866880707,
+    41.46342709428797,
+    -77.21973133119295,
+    41.57147290571202
+  ],
+  "timezone": "America/New_York",
+  "projection": {
+    "origin": [
+      41.51745,
+      -77.29161
+    ],
+    "metersPerDegree": [
+      111064,
+      83474
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 623,
+    "base_m": 512
+  },
+  "stats": {
+    "lifts": 5,
+    "trails": 12,
+    "vertical_m": 111,
+    "trailLength_km": 3.7,
+    "easy": 5,
+    "intermediate": 4,
+    "advanced": 7,
+    "expert": 0,
+    "glades": 4,
+    "areas": 4,
+    "lit": 0,
+    "longestRun_m": 567
+  },
+  "nightSkiing": {
+    "available": null,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Main Lodge",
+      "point": [
+        86,
+        -139
+      ]
+    },
+    {
+      "name": "Inn",
+      "point": [
+        184,
+        -218
+      ]
+    },
+    {
+      "name": "Group Lodge",
+      "point": [
+        263,
+        -270
+      ]
+    },
+    {
+      "name": "Summit",
+      "point": [
+        70,
+        395
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Overview",
+      "target": [
+        45,
+        -75
+      ],
+      "elevation_m": 568.7096774193549,
+      "eye": [
+        -471,
+        300,
+        -480
+      ],
+      "width_m": 920,
+      "narrow": {
+        "target": [
+          119,
+          -21
+        ],
+        "elevation_m": 568.7096774193549,
+        "eye": [
+          223,
+          744,
+          -928
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Base",
+      "target": [
+        102,
+        -120
+      ],
+      "elevation_m": 511.93548387096774,
+      "eye": [
+        -130,
+        295,
+        -420
+      ],
+      "width_m": 662,
+      "icon": "camera"
+    },
+    {
+      "name": "Summit",
+      "target": [
+        77,
+        390
+      ],
+      "elevation_m": 620.9677419354839,
+      "eye": [
+        105,
+        220,
+        295
+      ],
+      "width_m": 478,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        0,
+        80
+      ],
+      "elevation_m": 568.7096774193549,
+      "eye": [
+        0,
+        1340,
+        1
+      ],
+      "width_m": 1675,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        41.513893,
+        -77.290771
+      ],
+      "elevation_m": 623
+    },
+    "base": {
+      "coordinates": [
+        41.518611,
+        -77.289897
+      ],
+      "elevation_m": 514
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/CTP/84,92/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KIPT/observations?limit=500",
+      "label": "NWS State College and KIPT"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Forest gaps filled from ESA WorldCover 2021 v200",
+      "url": "https://esa-worldcover.org/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo · NWS State College and KIPT",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T14:24:46.010Z",
+    "by": "convert/convert.mjs",
+    "osm": "2026-12-27T14:14:04Z",
+    "elevation": [
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/PA_Northcentral_2019_B19/TIFF/USGS_1M_18_x30y461_PA_Northcentral_2019_B19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/PA_Northcentral_2019_B19/TIFF/USGS_1M_18_x31y461_PA_Northcentral_2019_B19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/PA_17County_D24/TIFF/USGS_1M_18_x31y461_PA_17County_D24.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/PA_17County_D24/TIFF/USGS_1M_18_x31y460_PA_17County_D24.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/PA_17County_D24/TIFF/USGS_1M_18_x30y460_PA_17County_D24.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/PA_17County_D24/TIFF/USGS_1M_18_x30y461_PA_17County_D24.tif"
+    ],
+    "warnings": [
+      "Operations and waits are illustrative. Check posted access and closures. Terrain alerts lack field verification."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

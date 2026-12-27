@@ -1,0 +1,229 @@
+// Runs in the page before any engine code. It counts work at the WebGL and
+// requestAnimationFrame boundary, so every build is measured the same way
+// without exposing renderer internals.
+export function installProbe() {
+  const p = {
+    draws: 0,
+    triangles: 0,
+    uploaded: 0,
+    programs: 0,
+    textures: new Map(),
+    buffers: new Map(),
+    renderbuffers: new Map(),
+    frames: [],
+    recording: false,
+    canvases: [],
+  };
+  window.__probe = p;
+  // Hold numbers, never GPU objects or contexts. A strong reference here would
+  // keep every closed map alive and look like a leak in the engine.
+  const ids = new WeakMap();
+  let next = 0,
+    context = new WeakRef({});
+  const id = (o) => {
+    if (o && !ids.has(o)) ids.set(o, ++next);
+    return o && ids.get(o);
+  };
+  Object.defineProperty(p, "gl", {
+    get: () => context.deref(),
+    set(gl) {
+      if (context.deref() !== gl) context = new WeakRef(gl);
+    },
+  });
+
+  const proto = WebGL2RenderingContext.prototype;
+  const wrap = (name, before) => {
+    const original = proto[name];
+    proto[name] = function (...args) {
+      before.call(this, args);
+      return original.apply(this, args);
+    };
+  };
+  const primitives = (mode, count) =>
+    mode === 4 ? count / 3 : mode === 5 || mode === 6 ? count - 2 : 0;
+  const drew = (gl, mode, count, instances = 1) => {
+    p.gl = gl;
+    p.draws++;
+    p.triangles += primitives(mode, count) * instances;
+  };
+  wrap("drawArrays", function ([mode, , count]) {
+    drew(this, mode, count);
+  });
+  wrap("drawElements", function ([mode, count]) {
+    drew(this, mode, count);
+  });
+  wrap("drawRangeElements", function ([mode, , , count]) {
+    drew(this, mode, count);
+  });
+  wrap("drawArraysInstanced", function ([mode, , count, n]) {
+    drew(this, mode, count, n);
+  });
+  wrap("drawElementsInstanced", function ([mode, count, , , n]) {
+    drew(this, mode, count, n);
+  });
+
+  // Buffer sizes and the bytes sent to the GPU.
+  const bindings = { 34962: 34964, 34963: 34965, 35345: 35368 };
+  wrap("bufferData", function ([target, data]) {
+    const size = typeof data === "number" ? data : (data?.byteLength ?? 0);
+    const buffer = this.getParameter(bindings[target] ?? 34964);
+    if (buffer) p.buffers.set(id(buffer), size);
+    if (typeof data !== "number") p.uploaded += size;
+  });
+  wrap("bufferSubData", ([, , data, start = 0, length = 0]) => {
+    p.uploaded += length
+      ? length * data.BYTES_PER_ELEMENT
+      : data.byteLength - start * (data.BYTES_PER_ELEMENT ?? 1);
+  });
+  wrap("deleteBuffer", ([b]) => p.buffers.delete(id(b)));
+
+  const bytes = {
+    0x8229: 1, 0x822b: 2, 0x8051: 3, 0x8058: 4, 0x8c43: 4, 0x8c41: 3,
+    0x881a: 8, 0x8814: 16, 0x822d: 2, 0x822f: 4, 0x822e: 4, 0x8230: 8,
+    0x8c3a: 4, 0x81a5: 2, 0x81a6: 4, 0x8cac: 4, 0x88f0: 4, 0x1908: 4,
+    0x1907: 3, 0x8059: 4, 0x8057: 2, 0x8056: 2, 0x8d62: 2,
+  }; // prettier-ignore
+  const chain = (w, h, levels) => {
+    let total = 0;
+    for (let i = 0; i < levels; i++)
+      total += Math.max(1, w >> i) * Math.max(1, h >> i);
+    return total;
+  };
+  const texture = (gl, target) =>
+    gl.getParameter(target === 3553 ? 32873 : 34068);
+  wrap("texStorage2D", function ([target, levels, format, w, h]) {
+    const t = texture(this, target);
+    if (t) p.textures.set(id(t), chain(w, h, levels) * (bytes[format] ?? 4));
+  });
+  wrap("texImage2D", function (a) {
+    const t = texture(this, a[0]);
+    if (!t || a[1] !== 0) return;
+    const source = a.length < 9 ? a[5] : null;
+    const w = source ? source.width : a[3],
+      h = source ? source.height : a[4];
+    p.textures.set(id(t), w * h * (bytes[a[2]] ?? 4));
+  });
+  wrap("deleteTexture", ([t]) => p.textures.delete(id(t)));
+  wrap("renderbufferStorage", function ([, format, w, h]) {
+    p.renderbuffers.set(
+      id(this.getParameter(36007)),
+      w * h * (bytes[format] ?? 4),
+    );
+  });
+  wrap("deleteRenderbuffer", ([b]) => p.renderbuffers.delete(id(b)));
+  wrap("linkProgram", () => p.programs++);
+
+  // Batch every callback of one displayed frame into a single record.
+  const native = window.requestAnimationFrame.bind(window);
+  let current = null;
+  window.requestAnimationFrame = (callback) =>
+    native((t) => {
+      if (!current || current.t !== t) {
+        const last = current;
+        current = { t, js: 0, draws: 0, triangles: 0, uploaded: 0 };
+        if (p.recording) {
+          if (last) current.interval = t - last.t;
+          p.frames.push(current);
+        }
+      }
+      const frame = current,
+        draws = p.draws,
+        triangles = p.triangles,
+        uploaded = p.uploaded,
+        start = performance.now();
+      try {
+        callback(t);
+      } finally {
+        frame.js += performance.now() - start;
+        frame.draws += p.draws - draws;
+        frame.triangles += p.triangles - triangles;
+        frame.uploaded += p.uploaded - uploaded;
+      }
+    });
+  p.native = native;
+  // Canvases made by script hold their pixels in main memory.
+  const create = document.createElement.bind(document);
+  document.createElement = (name, ...rest) => {
+    const el = create(name, ...rest);
+    if (name === "canvas") p.canvases.push(new WeakRef(el));
+    return el;
+  };
+  p.memory = () => {
+    const sum = (m) => [...m.values()].reduce((a, b) => a + b, 0);
+    return {
+      canvasBytes: p.canvases.reduce((total, ref) => {
+        const c = ref.deref();
+        return total + (c ? c.width * c.height * 4 : 0);
+      }, 0),
+      textures: p.textures.size,
+      textureBytes: sum(p.textures) + sum(p.renderbuffers),
+      buffers: p.buffers.size,
+      bufferBytes: sum(p.buffers),
+      programs: p.programs,
+    };
+  };
+
+  // Synthetic drags below have no active pointer for the browser to capture.
+  Element.prototype.setPointerCapture = () => {};
+  Element.prototype.releasePointerCapture = () => {};
+
+  // Move the pointer once per displayed frame, so each build does equal work.
+  p.drag = async (frames, dx, dy = 0) => {
+    const el = window.bench.root().querySelector("#map"),
+      x0 = innerWidth / 2,
+      y0 = innerHeight / 2;
+    let x = x0,
+      y = y0;
+    const fire = (type, buttons) =>
+      el.dispatchEvent(
+        new PointerEvent(type, {
+          pointerId: 7,
+          pointerType: "mouse",
+          isPrimary: true,
+          bubbles: true,
+          composed: true,
+          button: type === "pointermove" ? -1 : 0,
+          buttons,
+          clientX: x,
+          clientY: y,
+        }),
+      );
+    fire("pointerdown", 1);
+    p.frames = [];
+    p.recording = true;
+    let left = frames;
+    await new Promise((done) => {
+      const step = () => {
+        if (!left--) return done();
+        x += dx;
+        y = y0 + dy * Math.sin((1 - left / frames) * Math.PI * 2);
+        fire("pointermove", 1);
+        native(step);
+      };
+      native(step);
+    });
+    p.recording = false;
+    fire("pointerup", 0);
+    return p.frames;
+  };
+  p.watch = async (ms) => {
+    p.frames = [];
+    p.recording = true;
+    await new Promise((r) => setTimeout(r, ms));
+    p.recording = false;
+    return p.frames;
+  };
+}
+
+// Pin the calendar only. performance.now() must keep running for timings.
+export function pinDate(now) {
+  const Native = Date;
+  window.Date = class extends Native {
+    constructor(...args) {
+      super(...(args.length ? args : [now]));
+    }
+    static now() {
+      return now;
+    }
+  };
+}

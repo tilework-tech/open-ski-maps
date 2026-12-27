@@ -1,0 +1,25 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"48779237","name":"Little Bear","difficulty":"novice","path":[[-49,-149],[-127,-257]],"lit":true,"glade":false,"length_m":134,"drop_m":14,"maxSlope_deg":10},
+{"id":"48779241","name":"Tower 3 Chute","difficulty":"intermediate","path":[[227,-21],[208,-10],[187,-5],[169,-2],[140,0],[110,-5],[81,-11],[46,-16],[23,-28]],"lit":true,"glade":false,"length_m":216,"drop_m":35,"maxSlope_deg":24},
+{"id":"48779242","name":"Grizzly","difficulty":"intermediate","path":[[271,126],[242,93],[220,51],[202,25],[169,-2],[134,-38]],"lit":true,"glade":false,"length_m":230,"drop_m":78,"maxSlope_deg":24},
+{"id":"48779243","name":"Deer Run","difficulty":"easy","path":[[183,266],[183,258],[209,222],[230,189],[247,159],[271,126],[296,97],[328,68],[332,64],[355,42],[375,22],[379,14],[370,10],[347,10],[320,9],[297,0],[274,-9],[227,-21],[218,-24],[176,-31],[134,-38],[78,-44],[51,-47],[13,-51],[-15,-61]],"lit":true,"glade":false,"length_m":738,"drop_m":125,"maxSlope_deg":30},
+{"id":"48779244","name":"Utah","difficulty":"intermediate","path":[[209,222],[197,196],[158,149],[144,132],[23,-28],[-15,-61]],"lit":true,"glade":false,"length_m":382,"drop_m":114,"maxSlope_deg":24},
+{"id":"48779250","name":"Lower Tuscarora","difficulty":"intermediate","path":[[91,185],[59,148],[33,113],[-70,-18]],"lit":true,"glade":false,"length_m":271,"drop_m":78,"maxSlope_deg":22},
+{"id":"48779251","name":"Lower Shamokin","difficulty":"intermediate","path":[[19,241],[1,216],[-53,138],[-130,47],[-153,14]],"lit":false,"glade":false,"length_m":298,"drop_m":83,"maxSlope_deg":21},
+{"id":"48779254","name":"Upper Tuscarora","difficulty":"advanced","path":[[164,275],[91,185]],"lit":true,"glade":false,"length_m":126,"drop_m":48,"maxSlope_deg":27},
+{"id":"48779255","name":"Upper Shamokin","difficulty":"advanced","path":[[96,314],[70,295],[19,241]],"lit":false,"glade":false,"length_m":117,"drop_m":49,"maxSlope_deg":27},
+{"id":"449977277","name":"Lion's Way","difficulty":"easy","path":[[244,233],[248,220],[256,216],[264,207],[285,189],[306,170],[310,166],[329,151],[357,135],[381,119],[395,105],[413,86],[422,74],[434,54],[448,37],[463,20],[474,9],[478,1],[474,-3],[463,-5],[452,-2],[407,1],[391,4],[370,10]],"lit":false,"glade":false,"length_m":452,"drop_m":61,"maxSlope_deg":29},
+{"id":"452951408","name":"","difficulty":null,"path":[[-15,-61],[-43,-101]],"lit":true,"glade":false,"length_m":49,"drop_m":6,"maxSlope_deg":8},
+{"id":"539327786","name":"Winter's Way","difficulty":"intermediate","path":[[144,132],[110,128],[-13,-28],[-15,-61]],"lit":true,"glade":false,"length_m":276,"drop_m":70,"maxSlope_deg":20},
+{"id":"858967591","name":"Chicken Ridge","difficulty":"intermediate","path":[[247,159],[237,152],[158,149]],"lit":false,"glade":false,"length_m":94,"drop_m":23,"maxSlope_deg":24},
+{"id":"884969882","name":"Doc White","difficulty":"intermediate","path":[[91,185],[58,184],[-25,89],[-99,-5]],"lit":false,"glade":false,"length_m":290,"drop_m":79,"maxSlope_deg":23},
+{"id":"884971025","name":"Terrain Park","area":true,"difficulty":"intermediate","path":[[-19,-10],[5,17],[14,10],[-10,-17],[-19,-10]],"lit":false,"glade":false},
+{"id":"884971026","name":"Terrain Park","area":true,"difficulty":"intermediate","path":[[-46,-14],[-57,-5],[-12,52],[-1,44],[-46,-14]],"lit":false,"glade":false},
+{"id":"906936453","name":"Grizzly Glades","difficulty":"advanced","path":[[328,68],[270,31],[227,-21]],"lit":false,"glade":true,"length_m":142,"drop_m":41,"maxSlope_deg":29},
+{"id":"1491340401","name":"Be That Guy","difficulty":"advanced","path":[[120,303],[51,205],[58,184]],"lit":false,"glade":false,"length_m":152,"drop_m":54,"maxSlope_deg":28},
+{"id":"48779265","name":"Grizzly Glades","area":true,"difficulty":"advanced","path":[[282,98],[313,73],[335,52],[353,31],[357,20],[337,19],[311,18],[281,7],[257,-5],[243,-8],[217,-2],[203,8],[222,27],[243,44],[248,67],[261,87],[267,100],[282,98]],"lit":false,"glade":true}
+]
+}

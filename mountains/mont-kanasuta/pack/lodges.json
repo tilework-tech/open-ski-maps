@@ -1,0 +1,17 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"lodges": [
+{"id":"lodge-way-294896232","name":"Chalet du Mont Kanasuta","point":[37,390],"description":"On the east side of the lift base.","dining":"Cafeteria and fireside bar.","services":"Chemin du Mont-Kanasuta, Rouyn-Noranda","url":"https://www.kanasuta.com/"}
+],
+"places": [
+{"id":"station-354937484","name":"Télésiège quadruple · Summit","kind":"station","point":[-81,-336]}
+],
+"buildings": [
+{"name":"Chalet du Mont Kanasuta","path":[[49,377],[55,392],[31,401],[29,397],[25,386],[31,384],[49,377]]},
+{"path":[[61,383],[68,379],[73,389],[66,393],[61,383]]},
+{"path":[[-16,380],[3,381],[2,393],[-16,392],[-16,380]]},
+{"path":[[-82,361],[-64,368],[-70,383],[-88,376],[-82,361]]},
+{"path":[[31,384],[15,384],[15,397],[29,397],[25,386],[31,384]]}
+]
+}

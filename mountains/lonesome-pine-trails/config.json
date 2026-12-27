@@ -1,0 +1,532 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "lonesome-pine-trails",
+  "name": "Lonesome Pine Trails",
+  "slug": "lonesome-pine-trails",
+  "region": "Ice Coast",
+  "state": "Maine",
+  "country": "US",
+  "website": "https://www.lonesomepines.org/",
+  "center": [
+    47.24245,
+    -68.59487
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -68.5982,
+    47.2386,
+    -68.59143,
+    47.24647
+  ],
+  "elevation": {
+    "summit_m": 303,
+    "base_m": 170
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "lifts": {
+    "242223534": {
+      "name": "T-Bar",
+      "archetype": "surface",
+      "surface": "t-bar",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "255081759": {
+      "name": "Handle Tow",
+      "archetype": "surface",
+      "surface": "rope",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "routes": {
+    "309782067": {
+      "name": "Green Bean · Green Bean Trail",
+      "kind": "tour"
+    },
+    "309782068": {
+      "name": "Green Bean · Green Bean Trail",
+      "kind": "tour"
+    },
+    "309782069": {
+      "name": "Green Bean · Green Bean Trail",
+      "kind": "tour"
+    },
+    "309842749": {
+      "name": "Green Bean · Green Bean Trail",
+      "kind": "tour"
+    },
+    "309842750": {
+      "name": "Green Bean · Green Bean Trail",
+      "kind": "tour"
+    },
+    "309842751": {
+      "name": "Green Bean · Green Bean Trail",
+      "kind": "tour"
+    },
+    "310735768": {
+      "name": "Green Bean · Ben's Incline",
+      "kind": "tour"
+    },
+    "310735769": {
+      "name": "Fort Kent · Can-Am Trail",
+      "kind": "tour"
+    },
+    "310735771": {
+      "name": "Green Bean · Green Bean Trail",
+      "kind": "tour"
+    },
+    "310735773": {
+      "name": "Fort Kent · Piste du Voyageur",
+      "kind": "tour"
+    },
+    "310735775": {
+      "name": "Fort Kent · Piste du Voyageur",
+      "kind": "tour"
+    },
+    "310735777": {
+      "name": "Fort Kent · Piste du Voyageur",
+      "kind": "tour"
+    },
+    "310746383": {
+      "name": "Fort Kent · Piste du Voyageur",
+      "kind": "tour"
+    },
+    "310746384": {
+      "name": "Fort Kent · Connect 5",
+      "kind": "tour"
+    },
+    "310746385": {
+      "name": "Fort Kent · Piste du Voyageur",
+      "kind": "tour"
+    },
+    "310746391": {
+      "name": "Fort Kent · Piste du Voyageur",
+      "kind": "tour"
+    },
+    "310746392": {
+      "name": "Fort Kent · Piste du Voyageur",
+      "kind": "tour"
+    },
+    "310746393": {
+      "name": "Fort Kent · Can-Am Trail",
+      "kind": "tour"
+    },
+    "310746395": {
+      "name": "Fort Kent · Can-Am Trail",
+      "kind": "tour"
+    },
+    "310746396": {
+      "name": "Fort Kent · Piste du Voyageur",
+      "kind": "tour"
+    },
+    "310746397": {
+      "name": "Fort Kent · Connect 1",
+      "kind": "tour"
+    },
+    "310850668": {
+      "name": "Fort Kent Nordic · Alden's Attack",
+      "kind": "tour"
+    },
+    "310850670": {
+      "name": "Fort Kent · Camel Humps",
+      "kind": "tour"
+    },
+    "310850672": {
+      "name": "Fort Kent · Waska Loop",
+      "kind": "tour"
+    },
+    "310850688": {
+      "name": "Fort Kent · Piste du Voyageur",
+      "kind": "tour"
+    },
+    "310850691": {
+      "name": "Fort Kent · Piste du Voyageur",
+      "kind": "tour"
+    },
+    "310850695": {
+      "name": "Fort Kent · Piste du Voyageur",
+      "kind": "tour"
+    },
+    "310871491": {
+      "name": "Fort Kent · Volunteer Way",
+      "kind": "tour"
+    },
+    "310871492": {
+      "name": "Fort Kent · Volunteer Way",
+      "kind": "tour"
+    },
+    "310871493": {
+      "name": "Fort Kent · Volunteer Way",
+      "kind": "tour"
+    },
+    "310895225": {
+      "name": "Red Barn · Mickey's Way",
+      "kind": "tour"
+    },
+    "310895226": {
+      "name": "Red Barn · Fort Kent Town Loop",
+      "kind": "tour"
+    },
+    "310897033": {
+      "name": "Fort Kent · Stadium",
+      "kind": "tour"
+    },
+    "1225777166": {
+      "name": "Fort Kent · Grand Outlook",
+      "kind": "tour"
+    },
+    "1225777174": {
+      "name": "Fort Kent · Voyageur Loop",
+      "kind": "tour"
+    },
+    "1225777177": {
+      "name": "Red Barn · Piste Acadienne",
+      "kind": "tour"
+    },
+    "1225777178": {
+      "name": "Red Barn · Piste Acadienne",
+      "kind": "tour"
+    },
+    "1225777183": {
+      "name": "Green Bean · Green Bean Trail",
+      "kind": "tour"
+    },
+    "1225777193": {
+      "name": "Fort Kent · Piste du Voyageur",
+      "kind": "tour"
+    },
+    "1225777194": {
+      "name": "Fort Kent · Piste du Voyageur",
+      "kind": "tour"
+    },
+    "1225777195": {
+      "name": "Fort Kent · Connect 2",
+      "kind": "tour"
+    },
+    "1225777198": {
+      "name": "Fort Kent",
+      "kind": "tour"
+    },
+    "1225777199": {
+      "name": "Fort Kent",
+      "kind": "tour"
+    },
+    "1225777207": {
+      "name": "Fort Kent · Volunteer Way",
+      "kind": "tour"
+    },
+    "1225777208": {
+      "name": "Red Barn · Birch Loop",
+      "kind": "tour"
+    },
+    "1225777225": {
+      "name": "Red Barn · Red Barn Trail Head",
+      "kind": "tour"
+    },
+    "1228507295": {
+      "name": "Fort Kent · Can-Am Trail",
+      "kind": "tour"
+    },
+    "1228507296": {
+      "name": "Fort Kent · Penalty Loop",
+      "kind": "tour"
+    },
+    "1228914188": {
+      "name": "Fort Kent · Can-Am Trail",
+      "kind": "tour"
+    },
+    "1228914191": {
+      "name": "Fort Kent · Piste du Voyageur",
+      "kind": "tour"
+    },
+    "1232507394": {
+      "name": "Fort Kent · Volunteer Way",
+      "kind": "tour"
+    },
+    "1414687647": {
+      "name": "Fort Kent · Grand Outlook",
+      "kind": "tour"
+    },
+    "1414687650": {
+      "name": "Fort Kent · Piste du Voyageur",
+      "kind": "tour"
+    },
+    "1414687651": {
+      "name": "Fort Kent · Connect 3",
+      "kind": "tour"
+    },
+    "1414687652": {
+      "name": "Fort Kent · Connect 4",
+      "kind": "tour"
+    },
+    "1415246243": {
+      "name": "Red Barn · Fort Kent Town Loop",
+      "kind": "tour"
+    },
+    "1470259667": {
+      "name": "Lodge Trail",
+      "kind": "hike"
+    },
+    "1484776485": {
+      "name": "Lonesome Pine Trail East",
+      "kind": "hike"
+    },
+    "1484776487": {
+      "name": "Lonesome Pine Trail West",
+      "kind": "hike"
+    }
+  },
+  "backcountry": {
+    "309782067": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "310735768": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "310735769": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "310735773": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "310735775": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "310746384": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "310746385": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "310746395": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "310746397": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "310850668": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "310850670": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "310850672": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "310850691": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "310850695": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "310871491": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "310871493": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "310895225": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "310895226": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "310897033": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1225777166": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1225777174": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1225777177": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1225777178": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1225777183": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1225777195": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1225777198": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1225777207": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1225777208": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1225777225": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1228507295": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1228507296": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1414687651": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1414687652": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    }
+  },
+  "lodges": {
+    "255081760": {
+      "name": "The Lodge",
+      "description": "Between the T-Bar and the beginner tow.",
+      "dining": "Check the hill’s schedule before travelling.",
+      "services": "Fort Kent, Maine",
+      "url": "https://www.lonesomepines.org/"
+    }
+  },
+  "places": {
+    "T-Bar top": {
+      "kind": "station",
+      "coordinates": [
+        47.239653,
+        -68.593932
+      ]
+    }
+  },
+  "roads": [
+    "Clair-Fort Kent Bridge",
+    "Hall Street",
+    "Frenchville Road",
+    "East Main Street",
+    "Caribou Road",
+    "Aroostook Road",
+    "Forest Street",
+    "West Main Street",
+    "Rue Principale",
+    "Route 120",
+    "Route 161",
+    "Savage Street",
+    "Pleasant Street",
+    "Market Street"
+  ],
+  "areas": [
+    {
+      "name": "The Lodge",
+      "coordinates": [
+        47.246075,
+        -68.594527
+      ]
+    },
+    {
+      "name": "Summit",
+      "coordinates": [
+        47.239653,
+        -68.593932
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Overview",
+      "target": [
+        -80,
+        -136
+      ],
+      "elevation_m": 232.58064516129036,
+      "eye": [
+        -555,
+        300,
+        -527
+      ],
+      "width_m": 1028,
+      "narrow": {
+        "target": [
+          -17,
+          -112
+        ],
+        "elevation_m": 232.58064516129036,
+        "eye": [
+          -100,
+          605,
+          -1006
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Base",
+      "target": [
+        30,
+        -349
+      ],
+      "elevation_m": 171.29032258064518,
+      "eye": [
+        -125,
+        275,
+        -380
+      ],
+      "width_m": 607,
+      "icon": "camera"
+    },
+    {
+      "name": "Summit",
+      "target": [
+        71,
+        311
+      ],
+      "elevation_m": 299.6774193548387,
+      "eye": [
+        115,
+        251,
+        345
+      ],
+      "width_m": 552,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        0,
+        -30
+      ],
+      "elevation_m": 232.58064516129036,
+      "eye": [
+        0,
+        1480,
+        1
+      ],
+      "width_m": 1850,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        47.239653,
+        -68.593932
+      ],
+      "elevation_m": 298
+    },
+    "base": {
+      "coordinates": [
+        47.245589,
+        -68.595015
+      ],
+      "elevation_m": 172
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/CAR/50,188/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KFVE/observations?limit=500",
+      "label": "NWS Caribou and KFVE"
+    }
+  }
+}

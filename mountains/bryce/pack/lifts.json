@@ -1,0 +1,12 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"256731207","name":"Tubing Conveyor","path":[[155,-401],[141,-291]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":13,"minutes":2.7,"estimated":true,"terminal":"plain"},
+{"id":"256731208","name":"Bunny Slope Carpet","path":[[107,-367],[95,-269]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":12,"minutes":2.4,"estimated":true,"terminal":"plain"},
+{"id":"256731209","name":"Little Nip Carpet","path":[[-2,-373],[-13,-336]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":2,"minutes":0.9,"estimated":true,"terminal":"plain"},
+{"id":"256731210","name":"Chairlift #2","path":[[119,-392],[110,-366],[92,-309],[73,-246],[49,-166],[26,-89],[1,-10],[-31,97],[-61,196],[-80,259],[-101,325],[-113,365],[-114,369]],"archetype":"quad","seats":4,"detachable":false,"rise_m":130,"minutes":5,"estimated":false,"terminal":"plain"},
+{"id":"256731211","name":"Chairlift #1","path":[[22,-361],[13,-318],[-2,-246],[-18,-167],[-35,-83],[-53,1],[-68,78],[-86,163],[-106,257],[-118,320],[-128,366]],"archetype":"quad","seats":4,"detachable":false,"rise_m":132,"minutes":5,"estimated":false,"terminal":"plain"},
+{"id":"1381818000","name":"Chairlift #3","path":[[296,317],[-28,323]],"archetype":"quad","seats":4,"detachable":false,"rise_m":71,"minutes":2.4,"estimated":true,"terminal":"plain"}
+]
+}

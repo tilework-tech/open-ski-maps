@@ -1,0 +1,28 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"785744427","name":"13. Olympic","difficulty":"intermediate","path":[[-816,497],[-793,537],[-267,643],[-239,608]],"lit":false,"glade":false,"length_m":636,"drop_m":103,"maxSlope_deg":23},
+{"id":"785744428","name":"14. Perfection","difficulty":"easy","path":[[-805,474],[-742,480],[-638,499],[-477,528],[-255,578],[-248,600]],"lit":false,"glade":false,"length_m":593,"drop_m":101,"maxSlope_deg":16},
+{"id":"785744429","name":"1. Début","difficulty":"novice","path":[[-578,234],[-626,56],[-641,-104],[-657,-123],[-649,-138],[-629,-128]],"lit":false,"glade":false,"length_m":412,"drop_m":46,"maxSlope_deg":26},
+{"id":"785744430","name":"25. Bonbon bas","difficulty":"easy","path":[[-831,-51],[-843,-100],[-783,-179],[-758,-198],[-726,-208],[-711,-207]],"lit":false,"glade":false,"length_m":233,"drop_m":33,"maxSlope_deg":30},
+{"id":"785744431","name":"5. L'école","difficulty":"intermediate","path":[[-839,-40],[-831,-51],[-808,-82],[-733,-187]],"lit":false,"glade":false,"length_m":184,"drop_m":35,"maxSlope_deg":17},
+{"id":"785744432","name":"4. Pitch","difficulty":"advanced","path":[[-816,202],[-811,151],[-803,86],[-782,59],[-733,13],[-720,-40],[-693,-172]],"lit":false,"glade":false,"length_m":423,"drop_m":102,"maxSlope_deg":30},
+{"id":"785744433","name":"16. Mur","difficulty":"advanced","path":[[-816,202],[-819,122],[-836,71],[-847,13],[-839,-40]],"lit":false,"glade":false,"length_m":256,"drop_m":66,"maxSlope_deg":28},
+{"id":"785744434","name":"2. Grande-Allée","difficulty":"intermediate","path":[[-806,216],[-799,238],[-756,248],[-721,225],[-721,213],[-722,165],[-722,104],[-741,51],[-774,-4],[-797,-53],[-808,-82]],"lit":false,"glade":false,"length_m":443,"drop_m":78,"maxSlope_deg":24},
+{"id":"785744435","name":"18. Bonbon Haut","difficulty":"easy","path":[[-806,216],[-784,266],[-762,293],[-755,302],[-727,303],[-714,286],[-712,260],[-721,225]],"lit":false,"glade":false,"length_m":214,"drop_m":21,"maxSlope_deg":16},
+{"id":"785744436","name":"17. La traverse","difficulty":"easy","path":[[-762,293],[-749,323],[-704,365],[-664,421],[-642,454],[-638,499]],"lit":false,"glade":false,"length_m":249,"drop_m":19,"maxSlope_deg":16},
+{"id":"785744437","name":"6. Le passage","difficulty":"easy","path":[[-859,353],[-848,377],[-829,396],[-789,397],[-753,367],[-739,350],[-723,323],[-714,286]],"lit":false,"glade":false,"length_m":233,"drop_m":21,"maxSlope_deg":18},
+{"id":"785744438","name":"7. Compétition","difficulty":"advanced","path":[[-857,312],[-867,265],[-859,232],[-857,200],[-853,157],[-901,45],[-914,27],[-975,-57],[-1029,-118],[-1064,-133],[-1091,-124]],"lit":false,"glade":false,"length_m":566,"drop_m":100,"maxSlope_deg":24},
+{"id":"785744439","name":"3. Tout Croche","difficulty":"intermediate","path":[[-721,213],[-697,159],[-695,104],[-696,50],[-710,11],[-720,-40]],"lit":false,"glade":false,"length_m":269,"drop_m":60,"maxSlope_deg":30},
+{"id":"785744440","name":"8. Cat","difficulty":"intermediate","path":[[-857,312],[-867,265],[-882,238],[-919,150],[-981,54],[-1050,-49],[-1100,-95],[-1129,-94]],"lit":false,"glade":false,"length_m":521,"drop_m":99,"maxSlope_deg":21},
+{"id":"785744441","name":"9. Sous-Bois XL","difficulty":"intermediate","path":[[-866,325],[-893,319],[-921,278],[-957,211],[-1067,38],[-1109,-24],[-1139,-70],[-1129,-94]],"lit":false,"glade":false,"length_m":524,"drop_m":100,"maxSlope_deg":21},
+{"id":"785744442","name":"10. Promenade","difficulty":"easy","path":[[-807,468],[-841,426],[-884,379],[-907,342],[-918,308],[-961,275],[-1007,229],[-1066,155],[-1110,96],[-1124,65],[-1112,41],[-1107,0],[-1109,-24]],"lit":false,"glade":false,"length_m":620,"drop_m":93,"maxSlope_deg":19},
+{"id":"785744443","name":"11. Short Cut","difficulty":"advanced","path":[[-1110,96],[-1148,53],[-1224,-45],[-1247,-69],[-1260,-66]],"lit":false,"glade":false,"length_m":233,"drop_m":44,"maxSlope_deg":25},
+{"id":"785744445","name":"20. Snowpark Zone Nord","difficulty":"advanced","path":[[-1094,161],[-1241,22]],"lit":false,"glade":false,"length_m":208,"drop_m":48,"maxSlope_deg":18},
+{"id":"785744446","name":"15. Nance Greene","difficulty":"intermediate","path":[[-890,404],[-976,398],[-1032,386],[-1053,363],[-1091,343],[-1128,326]],"lit":false,"glade":false,"length_m":265,"drop_m":58,"maxSlope_deg":22},
+{"id":"785744447","name":"12. Détour","difficulty":"intermediate","path":[[-890,404],[-960,451],[-994,460],[-1051,441],[-1102,410],[-1114,381],[-1128,326],[-1154,272],[-1201,184],[-1213,138],[-1228,101],[-1238,50],[-1241,22],[-1255,-36],[-1260,-66]],"lit":false,"glade":false,"length_m":753,"drop_m":104,"maxSlope_deg":20},
+{"id":"785744448","name":"19. Cantel","difficulty":"easy","path":[[-868,425],[-931,464],[-989,515],[-1020,576],[-1040,576],[-1062,520],[-1126,433],[-1188,364],[-1263,278],[-1290,231],[-1331,134],[-1326,31],[-1271,-51],[-1260,-66]],"lit":false,"glade":false,"length_m":1001,"drop_m":104,"maxSlope_deg":18},
+{"id":"785744449","name":"22","difficulty":"easy","path":[[-680,-73],[-654,-74],[-665,-114]],"lit":false,"glade":false,"length_m":68,"drop_m":4,"maxSlope_deg":14}
+]
+}

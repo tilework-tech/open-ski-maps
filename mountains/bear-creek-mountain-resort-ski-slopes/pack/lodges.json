@@ -1,0 +1,14 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"lodges": [
+{"id":"lodge-way-281592888","name":"Bear Creek Lodge","point":[348,-158],"description":"Base complex beside the plaza and Discovery teaching area. Macungie, PA","services":"The Bear’s Den is on the upper level of the lodge.","url":"https://www.bcmountainresort.com/"}
+],
+"places": [
+{"id":"station-140402466","name":"B Lift summit","kind":"station","point":[-289,483]}
+],
+"buildings": [
+{"name":"Bear Creek Lodge","path":[[324,-125],[327,-155],[328,-154],[332,-197],[333,-197],[370,-194],[382,-193],[378,-181],[370,-182],[365,-126],[353,-122],[351,-127],[331,-129],[330,-125],[324,-125]]},
+{"path":[[313,-294],[305,-278],[313,-274],[322,-293],[318,-295],[317,-292],[313,-294]]}
+]
+}

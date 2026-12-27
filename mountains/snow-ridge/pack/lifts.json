@@ -1,0 +1,11 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"20100488","name":"Snow Pocket","path":[[-5,353],[-625,512]],"archetype":"surface","surface":"t-bar","seats":2,"detachable":false,"rise_m":138,"minutes":4.7,"estimated":true,"terminal":"plain"},
+{"id":"20100496","name":"North Chair","path":[[-123,-244],[-156,-239],[-186,-233],[-214,-228],[-277,-216],[-386,-196],[-448,-184],[-472,-180],[-494,-176],[-544,-166],[-567,-162],[-591,-157],[-623,-151]],"archetype":"double","seats":2,"detachable":false,"rise_m":126,"minutes":3.8,"estimated":true,"terminal":"plain"},
+{"id":"256605899","name":"Little Mountain Chair","path":[[-45,-426],[-97,-448],[-178,-482],[-255,-515],[-318,-542],[-363,-561],[-423,-587]],"archetype":"double","seats":2,"detachable":false,"rise_m":67,"minutes":3,"estimated":true,"terminal":"plain"},
+{"id":"697713324","name":"Ridge Runner","path":[[-67,-100],[-85,-100],[-103,-100],[-155,-100],[-240,-100],[-326,-100],[-409,-100],[-486,-100],[-547,-100],[-610,-100],[-656,-100]],"archetype":"double","seats":2,"detachable":false,"rise_m":136,"minutes":4.4,"estimated":true,"terminal":"plain"},
+{"id":"1333776758","name":"Bunny Bowl","path":[[-37,75],[-108,101]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":7,"minutes":1.8,"estimated":true,"terminal":"plain"}
+]
+}

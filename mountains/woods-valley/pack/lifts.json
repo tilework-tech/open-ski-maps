@@ -1,0 +1,8 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"256618991","name":"Big Chair I","path":[[-310,-283],[-285,-255],[-229,-191],[-169,-124],[-114,-61],[-47,14],[-2,66],[39,113],[83,162],[133,219],[187,280],[245,345],[307,417],[319,429],[326,438]],"archetype":"double","seats":2,"detachable":false,"rise_m":150,"minutes":7.1,"estimated":true,"terminal":"plain"},
+{"id":"256618992","name":"Little Chair II","path":[[-188,-379],[-181,-372],[-150,-340],[-100,-288],[-41,-228],[10,-175],[28,-157],[36,-148]],"archetype":"double","seats":2,"detachable":false,"rise_m":43,"minutes":2.4,"estimated":true,"terminal":"plain"}
+]
+}

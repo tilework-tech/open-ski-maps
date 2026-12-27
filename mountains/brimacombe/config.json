@@ -1,0 +1,241 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "brimacombe",
+  "name": "Brimacombe",
+  "slug": "brimacombe",
+  "region": "Ice Coast",
+  "state": "Ontario",
+  "country": "CA",
+  "website": "https://brimacombe.ca/",
+  "center": [
+    44.02443,
+    -78.5777
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -78.58439,
+    44.02078,
+    -78.57181,
+    44.02768
+  ],
+  "elevation": {
+    "summit_m": 314,
+    "base_m": 224
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "lifts": {
+    "206984084": {
+      "name": "Main Street Quad Chair",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "206985850": {
+      "name": "Boulevard Quad Chair",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "257949360": {
+      "name": "Magic Carpet",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "257949875": {
+      "name": "Bowl Quad Chair",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "257949878": {
+      "name": "T-Bar #5",
+      "archetype": "surface",
+      "surface": "t-bar",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "257949879": {
+      "name": "West Quad Chair",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "257949881": {
+      "name": "T-Bar #8",
+      "archetype": "surface",
+      "surface": "t-bar",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "trails": {
+    "365110885": {
+      "difficulty": null
+    },
+    "365110899": {
+      "difficulty": null
+    }
+  },
+  "lodges": {
+    "658346859": {
+      "name": "West Chalet",
+      "description": "Gate 1, beside West Quad Chair.",
+      "dining": "Limited weekend services. Check gate hours before travelling.",
+      "services": "Brimacombe, Orono",
+      "url": "https://brimacombe.ca/"
+    },
+    "658346877": {
+      "name": "East Chalet",
+      "description": "Gate 4, near the beginner area.",
+      "dining": "Rentals and snow school.",
+      "services": "Brimacombe, Orono",
+      "url": "https://brimacombe.ca/"
+    }
+  },
+  "places": {
+    "West Quad · Top": {
+      "kind": "station",
+      "coordinates": [
+        44.022477,
+        -78.578685
+      ]
+    }
+  },
+  "roads": [
+    "Highway 35/115",
+    "Ganaraska Road",
+    "Regional Road 20",
+    "Highway 35",
+    "John M. Turner Memorial Highway",
+    "Highway 115"
+  ],
+  "areas": [
+    {
+      "name": "East",
+      "coordinates": [
+        44.027076,
+        -78.574307
+      ]
+    },
+    {
+      "name": "West",
+      "coordinates": [
+        44.026752,
+        -78.581617
+      ]
+    },
+    {
+      "name": "Top",
+      "coordinates": [
+        44.022477,
+        -78.578685
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        1,
+        -15
+      ],
+      "elevation_m": 251.93548387096774,
+      "eye": [
+        160,
+        775,
+        -1209
+      ],
+      "icon": "peak",
+      "width_m": 1806,
+      "narrow": {
+        "target": [
+          -71,
+          10
+        ],
+        "elevation_m": 286.77419354838713,
+        "eye": [
+          290,
+          1405,
+          -2190
+        ]
+      }
+    },
+    {
+      "name": "Lodge",
+      "target": [
+        270,
+        -296
+      ],
+      "elevation_m": 226.77419354838713,
+      "eye": [
+        200,
+        208,
+        -295
+      ],
+      "icon": "camera",
+      "width_m": 516
+    },
+    {
+      "name": "Pitch",
+      "target": [
+        1,
+        -15
+      ],
+      "elevation_m": 251.93548387096774,
+      "eye": [
+        155,
+        1500,
+        -1170
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2386
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        1,
+        -15
+      ],
+      "elevation_m": 251.93548387096774,
+      "eye": [
+        0,
+        5700,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 7125
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        44.022477,
+        -78.578685
+      ],
+      "elevation_m": 314
+    },
+    "base": {
+      "coordinates": [
+        44.02623,
+        -78.581217
+      ],
+      "elevation_m": 227
+    },
+    "nws": null
+  }
+}

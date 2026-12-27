@@ -1,0 +1,16 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"205687384","name":"Sundance Quad","path":[[-142,44],[-192,48],[-353,60],[-438,67],[-493,71],[-589,78],[-645,82],[-666,84]],"archetype":"quad","seats":4,"detachable":false,"rise_m":82,"minutes":3.9,"estimated":false,"terminal":"plain"},
+{"id":"205687385","name":"Magic Carpet","path":[[-86,79],[-112,131]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":5,"minutes":1.4,"estimated":true,"terminal":"plain"},
+{"id":"205687386","name":"Gentle Ben Triple","path":[[-176,107],[-270,131],[-392,158],[-464,174],[-491,181]],"archetype":"triple","seats":3,"detachable":false,"rise_m":49,"minutes":3.4,"estimated":false,"terminal":"plain"},
+{"id":"205687388","name":"Promenade6 Express","path":[[226,-663],[218,-666],[183,-677],[114,-698],[40,-721],[-54,-750],[-143,-778],[-224,-803],[-328,-835],[-363,-846],[-376,-850]],"archetype":"six","seats":6,"detachable":true,"rise_m":136,"minutes":2.4,"estimated":false,"terminal":"plain"},
+{"id":"205687389","name":"Adventure8 Express","path":[[102,-553],[47,-567],[2,-579],[-53,-594],[-126,-613],[-186,-629],[-237,-642],[-294,-657],[-369,-676],[-424,-690]],"archetype":"bubble-8","seats":8,"detachable":true,"rise_m":131,"minutes":2.1,"estimated":false,"terminal":"plain","color":"#617380"},
+{"id":"205687391","name":"Kinder Carpet","path":[[-174,184],[-258,200]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":11,"minutes":2,"estimated":true,"terminal":"plain"},
+{"id":"205687396","name":"Josl Huter6 Express","path":[[-13,-140],[-64,-153],[-158,-178],[-268,-207],[-355,-230],[-419,-247],[-525,-275],[-632,-304],[-641,-306],[-648,-308]],"archetype":"six","seats":6,"detachable":true,"rise_m":142,"minutes":2.2,"estimated":false,"terminal":"plain"},
+{"id":"205687397","name":"Summit6 Express","path":[[-115,-63],[-122,-65],[-131,-68],[-164,-80],[-226,-102],[-318,-135],[-394,-162],[-462,-186],[-549,-217],[-651,-253],[-658,-256],[-663,-258]],"archetype":"six","seats":6,"detachable":true,"rise_m":138,"minutes":2.1,"estimated":false,"terminal":"plain"},
+{"id":"1220348826","name":"Novice Carpet Lift","path":[[347,-740],[249,-817]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":17,"minutes":3,"estimated":true,"terminal":"plain"},
+{"id":"1385977464","name":"Elfriede Huter Xpress","path":[[329,-722],[-212,-951]],"archetype":"six","seats":6,"detachable":true,"rise_m":91,"minutes":2,"estimated":true,"terminal":"plain"}
+]
+}

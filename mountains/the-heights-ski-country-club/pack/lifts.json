@@ -1,0 +1,11 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"644494374","name":"Chalet Express (A Lift)","path":[[260,167],[234,193],[195,233],[158,269],[115,312],[74,354],[60,368]],"archetype":"triple","seats":3,"detachable":false,"rise_m":60,"minutes":2.1,"estimated":true,"terminal":"plain"},
+{"id":"644494375","name":"Exhibition Chair (B Lift)","path":[[25,-90],[28,-46],[31,-1],[34,42],[38,103],[46,217],[51,282],[52,304],[55,336]],"archetype":"quad","seats":4,"detachable":false,"rise_m":83,"minutes":3.2,"estimated":true,"terminal":"plain"},
+{"id":"644494377","name":"Trailblazer Chair (C Lift)","path":[[-343,-314],[-333,-280],[-314,-220],[-281,-115],[-261,-54],[-246,-4],[-222,67],[-210,107]],"archetype":"quad","seats":4,"detachable":false,"rise_m":86,"minutes":3.3,"estimated":true,"terminal":"plain"},
+{"id":"644494378","name":"Magic Carpet (E Lift)","path":[[260,183],[233,207]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":4,"minutes":0.9,"estimated":true,"terminal":"plain"},
+{"id":"1594333104","name":"F Lift","path":[[231,128],[154,122]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":14,"minutes":1.9,"estimated":true,"terminal":"plain"}
+]
+}

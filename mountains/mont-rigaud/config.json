@@ -1,0 +1,192 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "mont-rigaud",
+  "name": "Mont Rigaud",
+  "slug": "mont-rigaud",
+  "region": "Ice Coast",
+  "state": "Québec",
+  "country": "CA",
+  "website": "https://montrigaud.com/conditions/",
+  "center": [
+    45.4659,
+    -74.33499
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -74.33975,
+    45.46247,
+    -74.3307,
+    45.46887
+  ],
+  "elevation": {
+    "summit_m": 168,
+    "base_m": 57
+  },
+  "lifts": {
+    "258778527": {
+      "name": "B · Doppelmayr",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "258778528": {
+      "name": "Tapis roulant",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "1328445584": {
+      "name": "A · Poma Express",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "trails": {
+    "360405923": {
+      "glade": true
+    },
+    "1028038264": {
+      "difficulty": null
+    },
+    "1028038265": {
+      "difficulty": null
+    }
+  },
+  "lodges": {
+    "1027569517": {
+      "name": "Chalet Mont Rigaud",
+      "description": "At the base of the two quad chairs.",
+      "dining": "The snack counter and ski shop share the base building.",
+      "services": "321 chemin des Érables, Rigaud",
+      "url": "https://montrigaud.com/conditions/"
+    }
+  },
+  "places": {
+    "Poma summit": {
+      "kind": "station",
+      "coordinates": [
+        45.464901,
+        -74.331205
+      ]
+    }
+  },
+  "roads": [
+    "Chemin des Érables",
+    "Chemin de la Montagne"
+  ],
+  "areas": [
+    {
+      "name": "Chalet",
+      "coordinates": [
+        45.46805,
+        -74.339069
+      ]
+    },
+    {
+      "name": "Summit",
+      "coordinates": [
+        45.464901,
+        -74.331205
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        -34,
+        1
+      ],
+      "elevation_m": 85.48387096774195,
+      "eye": [
+        -1256,
+        848,
+        -44
+      ],
+      "icon": "peak",
+      "width_m": 1895,
+      "narrow": {
+        "target": [
+          -45,
+          12
+        ],
+        "elevation_m": 96.45161290322585,
+        "eye": [
+          -924,
+          916,
+          -722
+        ]
+      }
+    },
+    {
+      "name": "Chalet",
+      "target": [
+        -315,
+        -236
+      ],
+      "elevation_m": 55.80645161290329,
+      "eye": [
+        -155,
+        240,
+        -340
+      ],
+      "icon": "camera",
+      "width_m": 555
+    },
+    {
+      "name": "Pitch",
+      "target": [
+        5,
+        -31
+      ],
+      "elevation_m": 108.70967741935488,
+      "eye": [
+        -515,
+        1500,
+        -465
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2066
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        5,
+        -31
+      ],
+      "elevation_m": 108.70967741935488,
+      "eye": [
+        0,
+        5700,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 7125
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        45.464901,
+        -74.331205
+      ],
+      "elevation_m": 167
+    },
+    "base": {
+      "coordinates": [
+        45.46805,
+        -74.339069
+      ],
+      "elevation_m": 59
+    },
+    "nws": null
+  }
+}

@@ -47,13 +47,20 @@ export function software(canvas, state, place, pack, ui) {
     if (state.style === 3) {
       lines(pack.roads, "#ffb462", 2);
       // The trail colors are drawn over this glow.
-      if (state.layers.trails) lines(lit, "#ffdd8d", 7);
+      if (state.layers.trails)
+        lines(
+          lit.filter((t) => !pack.ops.closed(t, state.previous)),
+          "#ffdd8d",
+          7,
+        );
     }
     ctx.restore();
-    place(
-      (l) => [w / 2 + (l.x - cx) * scale, hh / 2 + (l.z - cz) * scale, false],
-      0,
-    );
+    place((l, out = []) => {
+      out[0] = w / 2 + (l.x - cx) * scale;
+      out[1] = hh / 2 + (l.z - cz) * scale;
+      out[2] = false;
+      return out;
+    }, 0);
   }
   function update() {
     b.drawImage(cover, 0, 0, n, n);

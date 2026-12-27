@@ -1,0 +1,29 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"736254643","name":"Chestnut","difficulty":"advanced","path":[[-380,-111],[-370,-116],[-330,-113],[-291,-112],[-244,-112],[-144,-111],[-22,-110],[81,-106],[153,-102],[210,-101],[234,-97],[250,-90]],"lit":true,"glade":false,"length_m":641,"drop_m":93,"maxSlope_deg":16},
+{"id":"736254644","name":"Upper Quaker Run","difficulty":"easy","path":[[-330,-113],[-327,-96],[-317,-82],[-287,-63],[-249,-49],[-241,-46],[-212,-43],[-208,-42],[-196,-41],[-128,-38],[-91,-33],[-66,-21],[-57,-12],[-52,-7],[-40,11],[-25,27],[6,39],[53,45],[59,45],[85,45],[110,42],[118,35],[122,28],[131,8],[133,3],[141,-19],[147,-35],[149,-41],[153,-50]],"lit":true,"glade":false,"length_m":606,"drop_m":71,"maxSlope_deg":17},
+{"id":"736254645","name":"Spirit of '76","difficulty":"intermediate","path":[[-91,-33],[-76,-39],[-66,-42],[-31,-45],[54,-50],[107,-48],[132,-49],[153,-50],[169,-51],[190,-51],[247,-60]],"lit":true,"glade":false,"length_m":347,"drop_m":63,"maxSlope_deg":16},
+{"id":"1024906833","name":"Morris pass","difficulty":"easy","path":[[-244,-112],[-232,-87],[-227,-76],[-217,-59],[-207,-47],[-196,-41]],"lit":true,"glade":false,"length_m":88,"drop_m":6,"maxSlope_deg":7},
+{"id":"1024906834","name":"Lower Quaker Run","difficulty":"easy","path":[[110,42],[124,42],[146,42],[168,47],[201,59],[233,71],[255,80],[285,92],[289,93],[296,94],[307,91],[311,83],[311,71],[316,62],[321,56]],"lit":true,"glade":false,"length_m":250,"drop_m":35,"maxSlope_deg":27},
+{"id":"1024906835","name":"Meadow","difficulty":"novice","path":[[156,-30],[177,-29],[199,-38],[221,-48],[241,-50],[257,-33],[266,-12],[323,42]],"lit":true,"glade":false,"length_m":216,"drop_m":23,"maxSlope_deg":24},
+{"id":"1125907287","name":"Laura's Lane","difficulty":"easy","path":[[-391,-86],[-382,-69],[-375,-57],[-360,-28],[-341,-6],[-297,15],[-222,22]],"lit":false,"glade":false,"length_m":220,"drop_m":18,"maxSlope_deg":11},
+{"id":"1125907288","name":"Morris pass","difficulty":"easy","path":[[-249,-49],[-223,-6],[-211,14]],"lit":false,"glade":false,"length_m":74,"drop_m":6,"maxSlope_deg":8},
+{"id":"1125907289","name":"T-Bar line","difficulty":"advanced","path":[[-222,22],[-185,19],[-126,33],[51,65],[247,107],[259,109],[266,110],[289,93]],"lit":false,"glade":false,"length_m":532,"drop_m":78,"maxSlope_deg":18},
+{"id":"1125907290","name":"Merrick's Patrol","difficulty":"intermediate","path":[[-222,22],[-218,39],[-182,55],[-153,60],[2,90],[57,100],[122,113],[150,124],[155,133]],"lit":false,"glade":false,"length_m":411,"drop_m":57,"maxSlope_deg":13},
+{"id":"1125907291","name":"Liberty","difficulty":"intermediate","path":[[-182,55],[-141,94],[-61,131],[1,162],[29,165],[67,161],[155,133],[215,117],[247,107]],"lit":false,"glade":false,"length_m":474,"drop_m":68,"maxSlope_deg":15},
+{"id":"1125907292","name":"","difficulty":"easy","path":[[2,90],[23,84],[38,78],[51,65],[59,45]],"lit":false,"glade":false,"length_m":78,"drop_m":4,"maxSlope_deg":10},
+{"id":"1125907293","name":"Glade","difficulty":"intermediate","path":[[-317,-82],[-232,-87]],"lit":false,"glade":true,"length_m":85,"drop_m":5,"maxSlope_deg":10},
+{"id":"1125907294","name":"Glade","difficulty":"advanced","path":[[-227,-76],[126,-66],[169,-51]],"lit":false,"glade":true,"length_m":404,"drop_m":67,"maxSlope_deg":16},
+{"id":"1125907295","name":"Lexington glade","difficulty":"advanced","path":[[-57,-12],[-31,-15],[-16,-22],[2,-29],[21,-31],[46,-25],[69,-25],[91,-29],[105,-30],[120,-33],[149,-41]],"lit":false,"glade":true,"length_m":216,"drop_m":40,"maxSlope_deg":16},
+{"id":"1125907296","name":"Revere's Ride","difficulty":"advanced","path":[[-31,-15],[-7,-10],[0,-4],[4,1],[15,11],[27,15],[48,17],[61,9],[81,-1],[97,-4],[113,-3],[118,-2],[133,3]],"lit":false,"glade":false,"length_m":183,"drop_m":30,"maxSlope_deg":19},
+{"id":"1125907297","name":"Concord Glade","difficulty":"advanced","path":[[0,-4],[20,26],[57,28],[80,25],[93,17],[118,-2]],"lit":false,"glade":true,"length_m":145,"drop_m":22,"maxSlope_deg":19},
+{"id":"1220406594","name":"T-Bar line","area":true,"difficulty":"advanced","path":[[137,53],[68,58],[40,87],[86,99],[154,117],[189,111],[205,105],[220,75],[174,61],[137,53]],"lit":false,"glade":true},
+{"id":"1232974450","name":"T-Bar line","area":true,"difficulty":"advanced","path":[[-198,-35],[-157,-32],[-107,-27],[-83,-13],[-68,-10],[-54,-2],[-56,13],[-24,38],[22,49],[43,57],[38,70],[20,77],[1,81],[-144,49],[-222,22],[-198,14],[-198,-35]],"lit":false,"glade":true},
+{"id":"1220406566","name":"Concord Glade","area":true,"difficulty":"advanced","path":[[-16,22],[2,6],[24,18],[63,21],[95,4],[108,0],[121,7],[119,13],[109,25],[91,38],[6,32],[-16,22]],"lit":false,"glade":true},
+{"id":"1220406568","name":"Lexington glade","area":true,"difficulty":"advanced","path":[[-38,-2],[-6,-17],[103,-13],[129,-13],[136,-31],[35,-37],[-33,-37],[-67,-34],[-38,-2]],"lit":false,"glade":true},
+{"id":"1220406572","name":"Glade","area":true,"difficulty":"advanced","path":[[-226,-94],[-32,-83],[171,-72],[168,-59],[-29,-56],[-90,-47],[-98,-42],[-173,-46],[-196,-50],[-207,-61],[-226,-94]],"lit":false,"glade":true},
+{"id":"1220406574","name":"Glade","area":true,"difficulty":"intermediate","path":[[-302,-95],[-306,-89],[-258,-57],[-226,-51],[-231,-63],[-232,-87],[-250,-93],[-302,-95]],"lit":false,"glade":true}
+]
+}

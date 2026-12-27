@@ -1,0 +1,204 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "yawgoo-valley",
+  "name": "Yawgoo Valley Ski Area",
+  "slug": "yawgoo-valley",
+  "region": "Ice Coast",
+  "state": "Rhode Island",
+  "country": "US",
+  "website": "https://yawgoo.com/",
+  "center": [
+    41.51703,
+    -71.52976
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -71.53324,
+    41.51544,
+    -71.52673,
+    41.51877
+  ],
+  "elevation": {
+    "summit_m": 90,
+    "base_m": 35
+  },
+  "lifts": {
+    "255801266": {
+      "name": "Conan Lift",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "255801267": {
+      "name": "Proud Mary",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "255801268": {
+      "name": "Rope Tow",
+      "archetype": "surface",
+      "surface": "rope",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "1500993638": {
+      "name": "Tubing Rope Tow",
+      "archetype": "surface",
+      "surface": "rope",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "trails": {
+    "1501182646": {
+      "difficulty": null
+    }
+  },
+  "lodges": {
+    "772513095": {
+      "name": "Base Lodge",
+      "description": "At the ski entrance, between the parking lot and the Mary chair.",
+      "dining": "Cafeteria downstairs and The Max upstairs.",
+      "services": "160 Yawgoo Valley Road, Exeter, RI",
+      "url": "https://yawgoo.com/"
+    }
+  },
+  "places": {
+    "Conan top": {
+      "kind": "station",
+      "coordinates": [
+        41.516607,
+        -71.532695
+      ]
+    }
+  },
+  "roads": [
+    "Kingstown Road",
+    "Usquepaugh Road",
+    "Yawgoo Valley Road",
+    "Phillips Street",
+    "Tower Hill Road",
+    "Mooresfield Road",
+    "Mill Pond Road",
+    "Col Rodman Highway",
+    "Ten Rod Road",
+    "South County Trail"
+  ],
+  "areas": [
+    {
+      "name": "Lodge",
+      "coordinates": [
+        41.5173,
+        -71.527077
+      ]
+    },
+    {
+      "name": "Summit",
+      "coordinates": [
+        41.516607,
+        -71.532695
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Overview",
+      "target": [
+        12,
+        -2
+      ],
+      "elevation_m": 60.32258064516134,
+      "eye": [
+        705,
+        567,
+        -285
+      ],
+      "width_m": 1186,
+      "narrow": {
+        "target": [
+          5,
+          0
+        ],
+        "elevation_m": 66.12903225806451,
+        "eye": [
+          705,
+          550,
+          -72
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Base",
+      "target": [
+        186,
+        0
+      ],
+      "elevation_m": 37.741935483870975,
+      "eye": [
+        174,
+        175,
+        -80
+      ],
+      "width_m": 324,
+      "icon": "camera"
+    },
+    {
+      "name": "Summit",
+      "target": [
+        -210,
+        20
+      ],
+      "elevation_m": 88.06451612903231,
+      "eye": [
+        -120,
+        181,
+        143
+      ],
+      "width_m": 325,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        0,
+        0
+      ],
+      "elevation_m": 62.90322580645159,
+      "eye": [
+        0,
+        820,
+        1
+      ],
+      "width_m": 1025,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        41.516607,
+        -71.532695
+      ],
+      "elevation_m": 90
+    },
+    "base": {
+      "coordinates": [
+        41.517309,
+        -71.527232
+      ],
+      "elevation_m": 35
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/BOX/62,60/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KWST/observations?limit=500",
+      "label": "NWS Boston and KWST"
+    }
+  }
+}

@@ -31,6 +31,8 @@ const states: Place[] = [
   ['Massachusetts', -71.55, 42.22],
   ['New Jersey', -74.5, 39.95],
   ['Connecticut', -72.7, 41.55],
+  ['Rhode Island', -71.55, 41.72],
+  ['Prince Edward Island', -63.4, 46.42],
 ]
 const cities: Place[] = [
   ['Montréal', -73.57, 45.5],

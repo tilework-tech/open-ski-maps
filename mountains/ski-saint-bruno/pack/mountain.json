@@ -1,0 +1,246 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "ski-saint-bruno",
+  "slug": "ski-saint-bruno",
+  "name": "Ski Saint-Bruno",
+  "region": "Ice Coast",
+  "state": "Québec",
+  "country": "CA",
+  "website": "https://skisaintbruno.ca/conditions-de-glisse/",
+  "center": [
+    45.55578,
+    -73.33169
+  ],
+  "bounds": [
+    -73.40853337654919,
+    45.50179529926419,
+    -73.2548466234508,
+    45.60976470073581
+  ],
+  "timezone": "America/Toronto",
+  "projection": {
+    "origin": [
+      45.55578,
+      -73.33169
+    ],
+    "metersPerDegree": [
+      111142.6,
+      78080.9
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 181,
+    "base_m": 46
+  },
+  "stats": {
+    "lifts": 7,
+    "trails": 22,
+    "vertical_m": 135,
+    "trailLength_km": 6.3,
+    "easy": 10,
+    "intermediate": 4,
+    "advanced": 6,
+    "expert": 2,
+    "glades": 2,
+    "lit": 0,
+    "longestRun_m": 715
+  },
+  "nightSkiing": {
+    "available": null,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Chalet",
+      "point": [
+        -229,
+        -314
+      ]
+    },
+    {
+      "name": "Summit",
+      "point": [
+        233,
+        37
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        -97,
+        -46
+      ],
+      "elevation_m": 64.19354838709683,
+      "eye": [
+        -65,
+        712,
+        -1231
+      ],
+      "icon": "peak",
+      "width_m": 1779,
+      "narrow": {
+        "target": [
+          -79,
+          -18
+        ],
+        "elevation_m": 64.83870967741939,
+        "eye": [
+          -982,
+          1105,
+          -1090
+        ]
+      }
+    },
+    {
+      "name": "Chalet",
+      "target": [
+        -232,
+        -316
+      ],
+      "elevation_m": 43.54838709677426,
+      "eye": [
+        -155,
+        240,
+        -340
+      ],
+      "icon": "camera",
+      "width_m": 555
+    },
+    {
+      "name": "Pitch",
+      "target": [
+        -82,
+        6
+      ],
+      "elevation_m": 117.74193548387098,
+      "eye": [
+        -514,
+        1500,
+        -650
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2142
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        -82,
+        6
+      ],
+      "elevation_m": 117.74193548387098,
+      "eye": [
+        0,
+        5700,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 7125
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        45.555447,
+        -73.328706
+      ],
+      "elevation_m": 181
+    },
+    "base": {
+      "coordinates": [
+        45.558605,
+        -73.334623
+      ],
+      "elevation_m": 65
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Forest gaps filled from ESA WorldCover 2021 v200",
+      "url": "https://esa-worldcover.org/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Lidar from NRCan HRDEM. Contains information licensed under the Open Government Licence – Canada",
+      "url": "https://open.canada.ca/data/dataset/957782bf-847c-4644-a757-e383c0057995",
+      "license": "OGL-Canada-2.0"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS",
+      "url": "https://registry.opendata.aws/terrain-tiles/"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T14:00:00.000Z",
+    "by": "Wave 56 · convert/export.mjs",
+    "osm": "2026-12-27T13:50:00Z",
+    "elevation": [
+      "https://canelevation-dem.s3.ca-central-1.amazonaws.com/hrdem-lidar/QC-600023_52_CMM_2024-1m-dtm.tif",
+      "https://canelevation-dem.s3.ca-central-1.amazonaws.com/hrdem-lidar/QC-600023_52_CMM_2023-1m-dtm.tif",
+      "https://canelevation-dem.s3.ca-central-1.amazonaws.com/hrdem-lidar/NRCAN-Monteregie_2020-1m-dtm.tif",
+      "https://canelevation-dem.s3.ca-central-1.amazonaws.com/hrdem-lidar/QC-Prevention_risques_sinistres_2019-1m-dtm.tif",
+      "https://canelevation-dem.s3.ca-central-1.amazonaws.com/hrdem-lidar/QC-600017-31_Partie_NO-1m-dtm.tif"
+    ],
+    "warnings": [
+      "Operations and waits are illustrative. Stream coverage may be incomplete. Check local closures and access."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

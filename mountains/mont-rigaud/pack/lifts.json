@@ -1,0 +1,9 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"258778527","name":"B · Doppelmayr","path":[[-265,-248],[-237,-232],[-195,-201],[-140,-161],[-84,-122],[-35,-86],[8,-55],[68,-12],[120,25],[181,68],[229,103],[270,132]],"archetype":"quad","seats":4,"detachable":false,"rise_m":108,"minutes":4.8,"estimated":true,"terminal":"plain"},
+{"id":"258778528","name":"Tapis roulant","path":[[-283,-205],[-251,-174]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":6,"minutes":1.1,"estimated":true,"terminal":"plain"},
+{"id":"1328445584","name":"A · Poma Express","path":[[-208,-275],[-171,-247],[-128,-214],[-88,-183],[-49,-153],[-8,-122],[48,-79],[104,-36],[161,8],[214,49],[272,93],[296,111]],"archetype":"quad","seats":4,"detachable":false,"rise_m":108,"minutes":4.7,"estimated":true,"terminal":"plain"}
+]
+}

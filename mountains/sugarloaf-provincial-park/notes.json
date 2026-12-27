@@ -1,0 +1,22 @@
+[
+  {
+    "id": "sugarloaf-provincial-park-1",
+    "targetType": "lodge",
+    "targetId": "350428857",
+    "category": "tip",
+    "title": "After dark",
+    "body": "The park reports daytime and evening openings separately. Only Sunshine, Neilson A and the lower part of Neilson have lighting tags here. Check the park report before heading out.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T13:37:31Z"
+  },
+  {
+    "id": "sugarloaf-provincial-park-2",
+    "targetType": "lodge",
+    "targetId": "350428857",
+    "category": "access",
+    "title": "Two chalets",
+    "body": "Rent downhill gear at the base lodge. The separate Montagnard’s Chalet serves Nordic skiers and has its own access rules. The track layer does not establish winter access.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T13:37:31Z"
+  }
+]

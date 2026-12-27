@@ -1,0 +1,14 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"lodges": [
+{"id":"lodge-way-502205475","name":"Chalet Ski La Tuque","point":[-279,-235],"description":"Beside the T-bar and the school slope.","dining":"Terrace and Bar l’Avalanche.","services":"700 rue Desbiens, La Tuque","url":"https://www.ville.latuque.qc.ca/fr/loisirs-et-culture/ski-la-tuque/informations-generales"}
+],
+"places": [
+{"id":"station-354951130","name":"Télésiège double · Summit","kind":"station","point":[187,359]}
+],
+"buildings": [
+{"path":[[185,352],[192,365],[195,363],[192,357],[195,355],[192,348],[185,352]]},
+{"name":"Chalet Ski La Tuque","path":[[-301,-236],[-298,-230],[-291,-217],[-248,-235],[-257,-255],[-301,-236]]}
+]
+}

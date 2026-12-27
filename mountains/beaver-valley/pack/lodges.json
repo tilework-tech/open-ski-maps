@@ -1,0 +1,13 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"lodges": [
+{"id":"lodge-way-738187639","name":"Main Clubhouse","point":[460,-225],"description":"At the valley base by Founders Quad.","dining":"The Keg is a separate clubhouse at the top, between Founders and North.","services":"100 Pioneer Drive, Markdale, Ontario","url":"https://www.beavervalley.ca/"}
+],
+"places": [
+{"id":"station-257966213","name":"Founders · Top","kind":"station","point":[-320,-53]}
+],
+"buildings": [
+{"name":"Main Clubhouse","path":[[470,-252],[459,-255],[453,-236],[442,-238],[438,-227],[456,-222],[456,-219],[453,-219],[454,-216],[443,-213],[447,-197],[459,-200],[458,-208],[476,-213],[474,-219],[477,-219],[474,-230],[464,-228],[465,-231],[469,-230],[471,-239],[467,-240],[470,-252]]}
+]
+}

@@ -1,0 +1,246 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "mount-st-louis-moonstone",
+  "slug": "mount-st-louis-moonstone",
+  "name": "Mount St. Louis Moonstone",
+  "region": "Ice Coast",
+  "state": "Ontario",
+  "country": "CA",
+  "website": "https://mountstlouis.com/",
+  "center": [
+    44.62296,
+    -79.66641
+  ],
+  "bounds": [
+    -79.74201293339381,
+    44.56896626327346,
+    -79.59080706660619,
+    44.67695373672654
+  ],
+  "timezone": "America/Toronto",
+  "projection": {
+    "origin": [
+      44.62296,
+      -79.66641
+    ],
+    "metersPerDegree": [
+      111124,
+      79362
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 372,
+    "base_m": 215
+  },
+  "stats": {
+    "lifts": 10,
+    "trails": 41,
+    "vertical_m": 157,
+    "trailLength_km": 15.9,
+    "easy": 13,
+    "intermediate": 14,
+    "advanced": 10,
+    "expert": 0,
+    "glades": 0,
+    "areas": 0,
+    "lit": 1,
+    "longestRun_m": 932
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Louis Lodge",
+      "point": [
+        -31,
+        -28
+      ]
+    },
+    {
+      "name": "Moonstone",
+      "point": [
+        274,
+        -613
+      ]
+    },
+    {
+      "name": "Summit",
+      "point": [
+        -663,
+        -258
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        -181,
+        -363
+      ],
+      "elevation_m": 285.48387096774195,
+      "eye": [
+        1780,
+        1260,
+        548
+      ],
+      "icon": "peak",
+      "width_m": 2811,
+      "narrow": {
+        "target": [
+          -294,
+          -506
+        ],
+        "elevation_m": 289.35483870967744,
+        "eye": [
+          2110,
+          1620,
+          -1560
+        ]
+      }
+    },
+    {
+      "name": "Lodge",
+      "target": [
+        -38,
+        -27
+      ],
+      "elevation_m": 220.32258064516128,
+      "eye": [
+        360,
+        400,
+        -325
+      ],
+      "icon": "camera",
+      "width_m": 786
+    },
+    {
+      "name": "Pitch",
+      "target": [
+        -185,
+        -363
+      ],
+      "elevation_m": 289.35483870967744,
+      "eye": [
+        1730,
+        2520,
+        540
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 3880
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        -185,
+        -363
+      ],
+      "elevation_m": 289.35483870967744,
+      "eye": [
+        0,
+        5600,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 7000
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        44.625282,
+        -79.674764
+      ],
+      "elevation_m": 370
+    },
+    "base": {
+      "coordinates": [
+        44.623212,
+        -79.666801
+      ],
+      "elevation_m": 234
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Lidar from NRCan HRDEM. Contains information licensed under the Open Government Licence – Canada",
+      "url": "https://open.canada.ca/data/dataset/957782bf-847c-4644-a757-e383c0057995",
+      "license": "OGL-Canada-2.0"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS",
+      "url": "https://registry.opendata.aws/terrain-tiles/"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T14:15:00.000Z",
+    "by": "convert/convert.mjs",
+    "osm": "2026-12-27T14:05:00Z",
+    "elevation": [
+      "https://canelevation-dem.s3.ca-central-1.amazonaws.com/hrdem-lidar/ON-Georgian_Bay_2022-1m-dtm.tif",
+      "https://canelevation-dem.s3.ca-central-1.amazonaws.com/hrdem-lidar/ON-Lake_Simcoe_OMAFRA_2022-1m-dtm.tif"
+    ],
+    "warnings": [
+      "Streams may be incomplete. Terrain analysis is unverified."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

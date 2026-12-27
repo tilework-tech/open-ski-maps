@@ -1,0 +1,26 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"lodges": [
+{"id":"lodge-way-196492824","name":"Main Lodge","point":[-67,-104],"description":"Between the triple and the six-seat chair.","dining":"Check the resort report for services and hours.","services":"2632 Vespra Valley Road, Minesing","url":"https://www.skisnowvalley.com/"},
+{"id":"lodge-way-1017020345","name":"Day Lodge","point":[-52,-181],"description":"Overlooks the Adventure Learning Centre.","dining":"Near the beginner carpets.","services":"Vespra Valley Road, Minesing","url":"https://www.skisnowvalley.com/"}
+],
+"places": [
+{"id":"station-197746675","name":"Quad · Top","kind":"station","point":[408,46]}
+],
+"buildings": [
+{"name":"Main Lodge","path":[[-102,-102],[-88,-79],[-64,-93],[-65,-96],[-51,-105],[-55,-112],[-51,-114],[-59,-128],[-102,-102]]},
+{"path":[[-286,81],[-282,77],[-284,75],[-266,56],[-262,59],[-256,54],[-248,61],[-254,68],[-256,74],[-275,92],[-286,81]]},
+{"name":"Wideload Lift","path":[[-8,-172],[4,-157],[15,-165],[4,-181],[-2,-176],[-8,-172]]},
+{"name":"Triple Chair","path":[[-207,-58],[-214,-55],[-217,-61],[-214,-63],[-210,-65],[-207,-58]]},
+{"name":"Triple Chair","path":[[-40,313],[-33,309],[-27,321],[-31,323],[-34,324],[-40,313]]},
+{"name":"Quad Chair","path":[[156,-262],[164,-252],[174,-260],[168,-267],[164,-265],[162,-267],[159,-265],[156,-262]]},
+{"name":"Wideload Lift","path":[[194,86],[200,94],[204,91],[207,89],[201,81],[194,86]]},
+{"name":"Day Lodge","path":[[-39,-199],[-30,-184],[-64,-163],[-74,-178],[-39,-199]]},
+{"name":"Victor Ashley","path":[[-82,-224],[-76,-213],[-65,-219],[-71,-230],[-82,-224]]},
+{"name":"Kids Village","path":[[-99,-74],[-93,-63],[-109,-54],[-115,-65],[-99,-74]]},
+{"name":"Quad Chair","path":[[399,41],[406,48],[408,46],[411,44],[404,36],[399,41]]},
+{"name":"Ski Patrol","path":[[58,-297],[61,-290],[70,-295],[66,-302],[58,-297]]},
+{"name":"Ski Patrol","path":[[71,-306],[77,-297],[87,-304],[82,-312],[71,-306]]}
+]
+}

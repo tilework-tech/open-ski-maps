@@ -1,0 +1,21 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"lodges": [
+{"id":"lodge-way-1330188583","name":"The Heights Clubhouse","point":[266,121],"description":"At the foot of Chalet Express.","dining":"Private club. Arrange guest access with a member.","services":"1106 Horseshoe Valley Road West, Oro-Medonte","url":"https://www.theheights.ski/"}
+],
+"places": [
+{"id":"station-644494375","name":"Exhibition · Top","kind":"station","point":[55,336]}
+],
+"buildings": [
+{"path":[[145,-172],[134,-160],[157,-138],[168,-149],[145,-172]]},
+{"path":[[82,-135],[69,-125],[89,-100],[101,-109],[82,-135]]},
+{"path":[[117,-165],[94,-143],[105,-132],[128,-154],[117,-165]]},
+{"path":[[169,-146],[158,-135],[182,-113],[193,-124],[169,-146]]},
+{"path":[[158,-116],[129,-103],[136,-87],[165,-100],[158,-116]]},
+{"path":[[103,-108],[95,-95],[121,-79],[129,-92],[103,-108]]},
+{"name":"The Heights Clubhouse","path":[[230,90],[245,115],[247,114],[259,135],[258,136],[265,149],[280,141],[283,147],[289,143],[286,137],[290,135],[272,105],[276,102],[274,98],[257,108],[243,83],[230,90]]},
+{"path":[[81,-405],[85,-399],[92,-403],[87,-409],[81,-405]]},
+{"name":"Canadian Ski Patrol Hut","path":[[231,57],[236,52],[223,42],[219,47],[231,57]]}
+]
+}

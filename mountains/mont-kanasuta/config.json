@@ -1,0 +1,190 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "mont-kanasuta",
+  "name": "Mont Kanasuta",
+  "slug": "mont-kanasuta",
+  "region": "Ice Coast",
+  "state": "Québec",
+  "country": "CA",
+  "website": "https://www.kanasuta.com/",
+  "center": [
+    48.17901,
+    -79.40309
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -79.40771,
+    48.17517,
+    -79.39808,
+    48.18259
+  ],
+  "elevation": {
+    "summit_m": 474,
+    "base_m": 327
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "lifts": {
+    "354937481": {
+      "name": "T-bar",
+      "archetype": "surface",
+      "surface": "t-bar",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "354937484": {
+      "name": "Télésiège quadruple",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "trails": {
+    "354937483": {
+      "difficulty": null
+    },
+    "354937499": {
+      "glade": true
+    },
+    "354937501": {
+      "glade": true
+    }
+  },
+  "lodges": {
+    "294896232": {
+      "name": "Chalet du Mont Kanasuta",
+      "description": "On the east side of the lift base.",
+      "dining": "Cafeteria and fireside bar.",
+      "services": "Chemin du Mont-Kanasuta, Rouyn-Noranda",
+      "url": "https://www.kanasuta.com/"
+    }
+  },
+  "places": {
+    "Télésiège quadruple · Summit": {
+      "kind": "station",
+      "coordinates": [
+        48.182032,
+        -79.404179
+      ]
+    }
+  },
+  "roads": [
+    "Chemin du Mont-Kanasuta",
+    "Route du Mont-Chaudron"
+  ],
+  "areas": [
+    {
+      "name": "Chalet",
+      "coordinates": [
+        48.175503,
+        -79.402592
+      ]
+    },
+    {
+      "name": "Summit",
+      "coordinates": [
+        48.182032,
+        -79.404179
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        30,
+        45
+      ],
+      "elevation_m": 372.5806451612903,
+      "eye": [
+        204,
+        801,
+        1435
+      ],
+      "icon": "peak",
+      "width_m": 2070,
+      "narrow": {
+        "target": [
+          47,
+          35
+        ],
+        "elevation_m": 386.77419354838713,
+        "eye": [
+          210,
+          1130,
+          1510
+        ]
+      }
+    },
+    {
+      "name": "Chalet",
+      "target": [
+        40,
+        380
+      ],
+      "elevation_m": 342.90322580645164,
+      "eye": [
+        42,
+        190,
+        297
+      ],
+      "icon": "camera",
+      "width_m": 444
+    },
+    {
+      "name": "Pitch",
+      "target": [
+        0,
+        0
+      ],
+      "elevation_m": 400.32258064516134,
+      "eye": [
+        119,
+        1700,
+        842
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2376
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        0,
+        0
+      ],
+      "elevation_m": 400.32258064516134,
+      "eye": [
+        0,
+        5700,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 7125
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        48.182032,
+        -79.404179
+      ],
+      "elevation_m": 472
+    },
+    "base": {
+      "coordinates": [
+        48.175503,
+        -79.402592
+      ],
+      "elevation_m": 329
+    },
+    "nws": null
+  }
+}

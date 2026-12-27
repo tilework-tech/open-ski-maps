@@ -1,0 +1,421 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "powder-ridge",
+  "name": "Powder Ridge Mountain Park & Resort",
+  "slug": "powder-ridge",
+  "region": "Ice Coast",
+  "state": "Connecticut",
+  "country": "US",
+  "website": "https://powderridgepark.com/",
+  "center": [
+    41.50224,
+    -72.73887
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -72.74674,
+    41.49831,
+    -72.73625,
+    41.50377
+  ],
+  "elevation": {
+    "summit_m": 245,
+    "base_m": 116
+  },
+  "lifts": {
+    "620200681": {
+      "name": "Festival Lift",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain",
+      "minutes": 10
+    },
+    "661408141": {
+      "name": "Middlefield Lift",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "661408142": {
+      "name": "747 Lift",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "661408179": {
+      "name": "Mini Field Lift",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "661408181": {
+      "name": "Tubing Lift",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "1322562337": {
+      "name": "Tubing lift 2",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "1340045408": {
+      "name": "Riglet Carpet",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "1340045409": {
+      "name": "Wonder Carpet",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "corridors": {
+    "2971739": "Mattabesett Trail",
+    "3672563": "New England National Scenic Trail",
+    "11088586": "White Trail",
+    "11275311": "Discovery Trail",
+    "11625452": "Little Falls Trail",
+    "11625454": "Laurel Grove Brook Trail",
+    "11625455": "Cedar Loop Trail",
+    "11625456": "White Birch Trail",
+    "11625457": "Bridge Trail",
+    "11625458": "Main Trail",
+    "11632388": "Old Mattabesset Trail",
+    "13537608": "Blue-Red Trail",
+    "13542118": "Blue-Red Trail",
+    "15017209": "Cliffside Trail",
+    "21024954": "Yellow Trail"
+  },
+  "routes": {
+    "220942097": {
+      "name": "Mattabesett Trail",
+      "kind": "hike"
+    },
+    "283122651": {
+      "name": "Mattabesett Trail · Wallingford Road",
+      "kind": "hike"
+    },
+    "285598393": {
+      "name": "Mattabesett Trail",
+      "kind": "hike"
+    },
+    "285828723": {
+      "name": "Blue-Red Trail · Blue/Red Trail",
+      "kind": "hike"
+    },
+    "285828724": {
+      "name": "Blue-Red Trail",
+      "kind": "hike"
+    },
+    "384585192": {
+      "name": "Discovery Trail · Discovery Loop",
+      "kind": "hike"
+    },
+    "631154744": {
+      "name": "Old Mattabesset Trail · Pisgah Road Connector",
+      "kind": "hike"
+    },
+    "662051490": {
+      "name": "Main Trail",
+      "kind": "hike"
+    },
+    "674017220": {
+      "name": "Main Trail",
+      "kind": "hike"
+    },
+    "674017221": {
+      "name": "Main Trail",
+      "kind": "hike"
+    },
+    "836485869": {
+      "name": "Yellow Trail",
+      "kind": "hike"
+    },
+    "836485870": {
+      "name": "Yellow Trail",
+      "kind": "hike"
+    },
+    "836485871": {
+      "name": "Yellow Trail",
+      "kind": "hike"
+    },
+    "843589904": {
+      "name": "Bridge Trail",
+      "kind": "hike"
+    },
+    "843589905": {
+      "name": "Bridge Trail",
+      "kind": "hike"
+    },
+    "843589906": {
+      "name": "Bridge Trail",
+      "kind": "hike"
+    },
+    "843593099": {
+      "name": "White Birch Trail",
+      "kind": "hike"
+    },
+    "843593102": {
+      "name": "Main Trail",
+      "kind": "hike"
+    },
+    "847213146": {
+      "name": "Main Trail",
+      "kind": "hike"
+    },
+    "847213148": {
+      "name": "Little Falls Trail",
+      "kind": "hike"
+    },
+    "847213149": {
+      "name": "Cedar Loop Trail",
+      "kind": "hike"
+    },
+    "847213150": {
+      "name": "Cedar Loop Trail",
+      "kind": "hike"
+    },
+    "847213151": {
+      "name": "Little Falls Trail",
+      "kind": "hike"
+    },
+    "847213153": {
+      "name": "Laurel Grove Brook Trail",
+      "kind": "hike"
+    },
+    "847213167": {
+      "name": "Bridge Trail",
+      "kind": "hike"
+    },
+    "847213168": {
+      "name": "Main Trail",
+      "kind": "hike"
+    },
+    "847213169": {
+      "name": "Main Trail",
+      "kind": "hike"
+    },
+    "847345040": {
+      "name": "White Birch Trail",
+      "kind": "hike"
+    },
+    "847345060": {
+      "name": "Laurel Grove Brook Trail",
+      "kind": "hike"
+    },
+    "884692295": {
+      "name": "Main Trail",
+      "kind": "hike"
+    },
+    "884692296": {
+      "name": "Main Trail",
+      "kind": "hike"
+    },
+    "1053490182": {
+      "name": "Mattabesett Trail",
+      "kind": "hike"
+    },
+    "1122962809": {
+      "name": "Cliffside Trail",
+      "kind": "hike"
+    },
+    "1385912009": {
+      "name": "Mattabesett Trail",
+      "kind": "hike"
+    },
+    "1385912010": {
+      "name": "Mattabesett Trail",
+      "kind": "hike"
+    },
+    "1385912019": {
+      "name": "Blue-Red Trail",
+      "kind": "hike"
+    },
+    "1385912020": {
+      "name": "Blue-Red Trail",
+      "kind": "hike"
+    },
+    "1531917754": {
+      "name": "Mattabesett Trail",
+      "kind": "hike"
+    },
+    "1531917755": {
+      "name": "Mattabesett Trail",
+      "kind": "hike"
+    },
+    "1531917768": {
+      "name": "Yellow Trail",
+      "kind": "hike"
+    },
+    "1573694408": {
+      "name": "Mattabesett Trail",
+      "kind": "hike"
+    },
+    "1573694409": {
+      "name": "Mattabesett Trail",
+      "kind": "hike"
+    }
+  },
+  "lodges": {
+    "475394942": {
+      "name": "Fire at the Ridge",
+      "description": "Building B near the base of Mini Field.",
+      "dining": "Restaurant, retail and ski patrol.",
+      "services": "99 Powder Hill Road, Middlefield, CT",
+      "url": "https://powderridgepark.com/"
+    }
+  },
+  "places": {
+    "Middlefield top": {
+      "kind": "station",
+      "coordinates": [
+        41.500646,
+        -72.746236
+      ]
+    }
+  },
+  "roads": [
+    "East Main Street",
+    "South Street",
+    "Powder Hill Road",
+    "Meriden Road",
+    "South Main Street",
+    "Main Street",
+    "North Broad Street",
+    "West Main Street",
+    "Perkins Street",
+    "Broad Street",
+    "South Broad Street",
+    "Wilbur Cross Parkway",
+    "North Colony Road",
+    "Crown Street",
+    "Church Street",
+    "Barnes Road",
+    "Washington Street",
+    "New Haven Road"
+  ],
+  "areas": [
+    {
+      "name": "Fire at the Ridge",
+      "coordinates": [
+        41.501646,
+        -72.736427
+      ]
+    },
+    {
+      "name": "Middlefield top",
+      "coordinates": [
+        41.500646,
+        -72.746236
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Overview",
+      "target": [
+        -130,
+        87
+      ],
+      "elevation_m": 160.32258064516128,
+      "eye": [
+        951,
+        612,
+        595
+      ],
+      "width_m": 1597,
+      "narrow": {
+        "target": [
+          -160,
+          80
+        ],
+        "elevation_m": 168.06451612903226,
+        "eye": [
+          1190,
+          808,
+          -145
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Base",
+      "target": [
+        75,
+        64
+      ],
+      "elevation_m": 126.12903225806451,
+      "eye": [
+        470,
+        325,
+        10
+      ],
+      "width_m": 714,
+      "icon": "camera"
+    },
+    {
+      "name": "Summit",
+      "target": [
+        -465,
+        130
+      ],
+      "elevation_m": 220.32258064516128,
+      "eye": [
+        515,
+        330,
+        30
+      ],
+      "width_m": 765,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        -220,
+        90
+      ],
+      "elevation_m": 169.35483870967744,
+      "eye": [
+        0,
+        1410,
+        1
+      ],
+      "width_m": 1763,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        41.500646,
+        -72.746236
+      ],
+      "elevation_m": 244
+    },
+    "base": {
+      "coordinates": [
+        41.502861,
+        -72.737277
+      ],
+      "elevation_m": 116
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/OKX/70,84/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KMMK/observations?limit=500",
+      "label": "NWS Upton and KMMK"
+    }
+  }
+}

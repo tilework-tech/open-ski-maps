@@ -1,0 +1,218 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "mount-pleasant-of-edinboro",
+  "name": "Mount Pleasant of Edinboro",
+  "slug": "mount-pleasant-of-edinboro",
+  "region": "Ice Coast",
+  "state": "Pennsylvania",
+  "country": "US",
+  "website": "https://www.skimountpleasant.com/",
+  "center": [
+    41.85126,
+    -80.07449
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -80.0797,
+    41.84927,
+    -80.0701,
+    41.8528
+  ],
+  "elevation": {
+    "summit_m": 458,
+    "base_m": 357
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "lifts": {
+    "1024906836": {
+      "name": "Highlander Triple",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "1125907284": {
+      "name": "Beginner Carpet",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "1125907285": {
+      "name": "Tube Tow",
+      "archetype": "surface",
+      "surface": "rope",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "1125907286": {
+      "name": "Poma J-Bar",
+      "archetype": "surface",
+      "surface": "j-bar",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "lodges": {
+    "1024906837": {
+      "name": "Hurst House",
+      "description": "On the upper part of the hill.",
+      "dining": "Check access with the resort before visiting.",
+      "services": "Mount Pleasant, PA",
+      "url": "https://www.skimountpleasant.com/"
+    },
+    "1125907283": {
+      "name": "Main Lodge",
+      "description": "Across the road from the parking area.",
+      "dining": "Follow the boardwalk behind the yellow house to the lodge and Slopeside Grille.",
+      "services": "Cambridge Springs, PA",
+      "url": "https://www.skimountpleasant.com/"
+    }
+  },
+  "places": {
+    "Highlander top": {
+      "kind": "station",
+      "coordinates": [
+        41.852223,
+        -80.07897
+      ]
+    }
+  },
+  "roads": [
+    "Grand Army of the Republic Highway",
+    "Mount Pleasant Road",
+    "North Main Street",
+    "Venango Avenue",
+    "West Plum Street",
+    "East Plum Street",
+    "Route 6/Route 19",
+    "Route 6N",
+    "South Main Street",
+    "Waterford Street",
+    "Church Street"
+  ],
+  "areas": [
+    {
+      "name": "Lodge",
+      "coordinates": [
+        41.851935,
+        -80.071022
+      ]
+    },
+    {
+      "name": "Hurst House",
+      "coordinates": [
+        41.851953,
+        -80.077404
+      ]
+    },
+    {
+      "name": "Summit",
+      "coordinates": [
+        41.852223,
+        -80.07897
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Overview",
+      "target": [
+        -23,
+        -13
+      ],
+      "elevation_m": 388.7096774193548,
+      "eye": [
+        357,
+        469,
+        -707
+      ],
+      "width_m": 1151,
+      "narrow": {
+        "target": [
+          17,
+          16
+        ],
+        "elevation_m": 396.45161290322585,
+        "eye": [
+          977,
+          724,
+          -125
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Base",
+      "target": [
+        288,
+        -76
+      ],
+      "elevation_m": 359.03225806451616,
+      "eye": [
+        260,
+        245,
+        -99
+      ],
+      "width_m": 463,
+      "icon": "camera"
+    },
+    {
+      "name": "Summit",
+      "target": [
+        -372,
+        -106
+      ],
+      "elevation_m": 457.741935483871,
+      "eye": [
+        -300,
+        218,
+        130
+      ],
+      "width_m": 491,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        -15,
+        -20
+      ],
+      "elevation_m": 404.8387096774194,
+      "eye": [
+        0,
+        1250,
+        1
+      ],
+      "width_m": 1563,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        41.852223,
+        -80.07897
+      ],
+      "elevation_m": 458
+    },
+    "base": {
+      "coordinates": [
+        41.851998,
+        -80.071564
+      ],
+      "elevation_m": 366
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/CLE/137,87/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KERI/observations?limit=500",
+      "label": "NWS Cleveland and KERI"
+    }
+  }
+}

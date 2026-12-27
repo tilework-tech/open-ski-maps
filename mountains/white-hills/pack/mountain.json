@@ -1,0 +1,257 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "white-hills",
+  "slug": "white-hills",
+  "name": "White Hills",
+  "region": "Ice Coast",
+  "state": "Newfoundland and Labrador",
+  "country": "CA",
+  "website": "https://www.whitehillsresort.com/",
+  "center": [
+    48.16178,
+    -54.04647
+  ],
+  "bounds": [
+    -54.12712415899892,
+    48.1078200113316,
+    -53.96581584100108,
+    48.2157399886684
+  ],
+  "timezone": "America/St_Johns",
+  "projection": {
+    "origin": [
+      48.16178,
+      -54.04647
+    ],
+    "metersPerDegree": [
+      111193.5,
+      74391.7
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 369,
+    "base_m": 209
+  },
+  "stats": {
+    "lifts": 2,
+    "trails": 22,
+    "vertical_m": 160,
+    "trailLength_km": 11.5,
+    "easy": 4,
+    "intermediate": 7,
+    "advanced": 8,
+    "expert": 2,
+    "glades": 0,
+    "areas": 0,
+    "lit": 0,
+    "longestRun_m": 1354
+  },
+  "nightSkiing": {
+    "available": null,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 0.88424
+    }
+  },
+  "areas": [
+    {
+      "name": "Lodge",
+      "point": [
+        1,
+        -53
+      ]
+    },
+    {
+      "name": "Summit",
+      "point": [
+        -629,
+        57
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        -326,
+        62
+      ],
+      "elevation_m": 251.93548387096774,
+      "eye": [
+        1434,
+        1009,
+        -242
+      ],
+      "icon": "peak",
+      "width_m": 2213,
+      "narrow": {
+        "target": [
+          -354,
+          14
+        ],
+        "elevation_m": 270,
+        "eye": [
+          2075,
+          1460,
+          -350
+        ]
+      }
+    },
+    {
+      "name": "Lodge",
+      "target": [
+        0,
+        -53
+      ],
+      "elevation_m": 204.8387096774194,
+      "eye": [
+        290,
+        220,
+        -49
+      ],
+      "icon": "camera",
+      "width_m": 459
+    },
+    {
+      "name": "Pitch",
+      "target": [
+        -365,
+        45
+      ],
+      "elevation_m": 285.48387096774195,
+      "eye": [
+        942,
+        1350,
+        -159
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2067
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        -365,
+        45
+      ],
+      "elevation_m": 285.48387096774195,
+      "eye": [
+        0,
+        7800,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 9750
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        48.161267,
+        -54.054925
+      ],
+      "elevation_m": 368
+    },
+    "base": {
+      "coordinates": [
+        48.162481,
+        -54.047209
+      ],
+      "elevation_m": 211
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Forest gaps filled from ESA WorldCover 2021 v200",
+      "url": "https://esa-worldcover.org/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Lidar from NRCan HRDEM. Contains information licensed under the Open Government Licence – Canada",
+      "url": "https://open.canada.ca/data/dataset/957782bf-847c-4644-a757-e383c0057995",
+      "license": "OGL-Canada-2.0"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS",
+      "url": "https://registry.opendata.aws/terrain-tiles/"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Microsoft Canadian Building Footprints",
+      "url": "https://github.com/microsoft/CanadianBuildingFootprints",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Ground outside lidar coverage from NRCan MRDEM, 30 m. Contains information licensed under the Open Government Licence – Canada",
+      "url": "https://open.canada.ca/data/dataset/18752265-bda3-498c-a4ba-9dfe68cb98da",
+      "license": "OGL-Canada-2.0"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T13:46:46Z",
+    "by": "convert/convert.mjs",
+    "osm": "2026-12-27T13:32:36Z",
+    "elevation": [
+      "https://canelevation-dem.s3.ca-central-1.amazonaws.com/hrdem-lidar/NRCAN-FHIMP_PICAI_NL_Newfoundland_UTM22_2024-1m-dtm.tif",
+      "https://canelevation-dem.s3.ca-central-1.amazonaws.com/hrdem-lidar/NRCAN-FHIMP_PICAI_NL_Newfoundland_UTM21_2024-1m-dtm.tif",
+      "https://canelevation-dem.s3.ca-central-1.amazonaws.com/mrdem-30/mrdem-30-dtm.tif"
+    ],
+    "warnings": [
+      "Sample operations only. Stream coverage may be incomplete. Cliff flags have no field verification.",
+      "MRDEM fills lidar gaps. Cliff estimates exclude 30 m areas and seams."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

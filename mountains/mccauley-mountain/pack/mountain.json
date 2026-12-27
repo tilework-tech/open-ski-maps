@@ -1,0 +1,246 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "mccauley-mountain",
+  "slug": "mccauley-mountain",
+  "name": "McCauley Mountain Ski Area",
+  "region": "Ice Coast",
+  "state": "New York",
+  "country": "US",
+  "website": "https://mccauleyny.com/",
+  "center": [
+    43.69567,
+    -74.96178
+  ],
+  "bounds": [
+    -75.03620783601068,
+    43.64166751588573,
+    -74.88735216398933,
+    43.74967248411427
+  ],
+  "timezone": "America/New_York",
+  "projection": {
+    "origin": [
+      43.69567,
+      -74.96178
+    ],
+    "metersPerDegree": [
+      111106,
+      80615
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 707,
+    "base_m": 550
+  },
+  "stats": {
+    "lifts": 5,
+    "trails": 21,
+    "vertical_m": 157,
+    "trailLength_km": 7.5,
+    "easy": 6,
+    "intermediate": 11,
+    "advanced": 4,
+    "expert": 0,
+    "glades": 0,
+    "areas": 0,
+    "lit": 0,
+    "longestRun_m": 1017
+  },
+  "nightSkiing": {
+    "available": null,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Lodge",
+      "point": [
+        -156,
+        -261
+      ]
+    },
+    {
+      "name": "Summit",
+      "point": [
+        78,
+        214
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "McCauley",
+      "target": [
+        -28,
+        -38
+      ],
+      "elevation_m": 627.4193548387096,
+      "eye": [
+        100,
+        900,
+        -1270
+      ],
+      "width_m": 1950,
+      "narrow": {
+        "target": [
+          -55,
+          -45
+        ],
+        "elevation_m": 624.1935483870968,
+        "eye": [
+          30,
+          1380,
+          -1950
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Chalet",
+      "target": [
+        -155,
+        -250
+      ],
+      "elevation_m": 562.9032258064516,
+      "eye": [
+        -260,
+        390,
+        -440
+      ],
+      "width_m": 804,
+      "icon": "camera"
+    },
+    {
+      "name": "Big Chair",
+      "target": [
+        45,
+        142
+      ],
+      "elevation_m": 666.1290322580645,
+      "eye": [
+        500,
+        580,
+        -570
+      ],
+      "width_m": 1193,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        0,
+        0
+      ],
+      "elevation_m": 630.6451612903226,
+      "eye": [
+        0,
+        1800,
+        1
+      ],
+      "width_m": 2250,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        43.693744,
+        -74.960812
+      ],
+      "elevation_m": 707
+    },
+    "base": {
+      "coordinates": [
+        43.698982,
+        -74.96204
+      ],
+      "elevation_m": 550
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/ALY/24,104/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KRME/observations?limit=500",
+      "label": "NWS Albany and KRME"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo · NWS Albany and KRME",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Microsoft Global ML Building Footprints",
+      "url": "https://github.com/microsoft/GlobalMLBuildingFootprints",
+      "license": "ODbL-1.0"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T13:50:09.655Z",
+    "by": "convert/convert.mjs",
+    "osm": "2026-12-27T13:41:43Z",
+    "elevation": [
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_FEMA_R2_Northeast_2017/TIFF/USGS_one_meter_x49y484_NY_FEMA_R2_Northeast_2017.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_FEMA_R2_Northeast_2017/TIFF/USGS_one_meter_x50y485_NY_FEMA_R2_Northeast_2017.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_FEMA_R2_Northeast_2017/TIFF/USGS_one_meter_x49y485_NY_FEMA_R2_Northeast_2017.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_FEMA_R2_Northeast_2017/TIFF/USGS_one_meter_x50y484_NY_FEMA_R2_Northeast_2017.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_FEMAR2_Central_2018_D19/TIFF/USGS_1M_18_x49y485_NY_FEMAR2_Central_2018_D19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_FEMAR2_Central_2018_D19/TIFF/USGS_1M_18_x49y484_NY_FEMAR2_Central_2018_D19.tif"
+    ],
+    "warnings": [
+      "Operations and waits are illustrative. Check posted access and closures. Terrain alerts lack field verification."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

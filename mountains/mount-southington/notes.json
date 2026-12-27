@@ -1,0 +1,32 @@
+[
+  {
+    "id": "mount-southington-1",
+    "targetType": "lodge",
+    "targetId": "238809891",
+    "title": "After school",
+    "body": "Red Barn has a free bag check. The Glacier learning area closes at 4 pm even on night-skiing days. Check the evening report before heading over.",
+    "category": "tip",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T13:54:30Z"
+  },
+  {
+    "id": "mount-southington-2",
+    "targetType": "lodge",
+    "targetId": "238809891",
+    "title": "No uphill travel",
+    "body": "Mount Southington prohibits uphill travel, including skinning. Nearby hiking paths and tracks do not give access to the slopes.",
+    "category": "access",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T13:54:30Z"
+  },
+  {
+    "id": "mount-southington-3",
+    "targetType": "lodge",
+    "targetId": "238809891",
+    "title": "Learning lifts",
+    "body": "The resort also lists Snowball Conveyor and Snowflake Carpet. Their alignments are missing from the map. Ask Guest Services where to meet your group.",
+    "category": "tip",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T13:54:30Z"
+  }
+]

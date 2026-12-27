@@ -1,0 +1,9 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"242231301","name":"Lift 1","path":[[118,-124],[-26,312]],"archetype":"surface","surface":"t-bar","seats":2,"detachable":false,"rise_m":92,"minutes":3.4,"estimated":true,"terminal":"plain"},
+{"id":"242231302","name":"Forster’s Flyer","path":[[19,-197],[-144,208]],"archetype":"surface","surface":"t-bar","seats":2,"detachable":false,"rise_m":83,"minutes":3.2,"estimated":true,"terminal":"plain"},
+{"id":"255158207","name":"Pony Tow","path":[[6,-200],[-148,-263]],"archetype":"surface","surface":"rope","seats":1,"detachable":false,"rise_m":21,"minutes":1.2,"estimated":true,"terminal":"plain"}
+]
+}

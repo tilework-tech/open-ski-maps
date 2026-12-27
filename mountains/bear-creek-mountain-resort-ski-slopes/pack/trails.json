@@ -1,0 +1,29 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"393248904","name":"Cascade Park","difficulty":"intermediate","path":[[-280,502],[-152,445],[-79,382],[18,262],[80,218],[281,-34]],"lit":false,"glade":false,"length_m":800,"drop_m":130,"maxSlope_deg":19},
+{"id":"393248905","name":"Black Bear Park","difficulty":"intermediate","path":[[-288,502],[279,-92]],"lit":false,"glade":false,"length_m":832,"drop_m":134,"maxSlope_deg":18},
+{"id":"393248906","name":"Kodiak","difficulty":"intermediate","path":[[-97,261],[-96,256],[-96,249],[260,-153]],"lit":false,"glade":false,"length_m":558,"drop_m":97,"maxSlope_deg":19},
+{"id":"393248907","name":"Broadway","difficulty":"easy","path":[[-295,504],[-317,484],[-314,473],[-297,448],[-252,376],[-235,345],[-260,279],[-261,243],[-250,205],[-207,87],[-221,37],[-220,-13],[-169,-57],[-104,-134],[-20,-219],[46,-277],[98,-345],[119,-411],[147,-445],[156,-471]],"lit":false,"glade":false,"length_m":1178,"drop_m":143,"maxSlope_deg":15},
+{"id":"393248910","name":"Bear Pass","difficulty":"easy","path":[[-222,391],[-234,357]],"lit":false,"glade":false,"length_m":36,"drop_m":4,"maxSlope_deg":9},
+{"id":"393248913","name":"Timberline","difficulty":"intermediate","path":[[-215,-27],[-216,-84],[-221,-153],[-129,-216],[2,-313],[53,-376],[75,-427],[86,-451],[142,-471]],"lit":false,"glade":false,"length_m":632,"drop_m":94,"maxSlope_deg":18},
+{"id":"393248914","name":"Bear Claw","difficulty":"intermediate","path":[[-206,-125],[-162,-123],[-131,-114]],"lit":false,"glade":false,"length_m":78,"drop_m":16,"maxSlope_deg":16},
+{"id":"393248915","name":"Polar Bear","difficulty":"intermediate","path":[[-205,-131],[-143,-173],[-67,-189]],"lit":false,"glade":false,"length_m":156,"drop_m":35,"maxSlope_deg":19},
+{"id":"393248916","name":"Sun Bear","difficulty":"easy","path":[[167,-300],[159,-467]],"lit":false,"glade":false,"length_m":168,"drop_m":12,"maxSlope_deg":12},
+{"id":"393248917","name":"Homerun","difficulty":"easy","path":[[94,-306],[128,-311],[312,-258]],"lit":false,"glade":false,"length_m":227,"drop_m":18,"maxSlope_deg":11},
+{"id":"393248918","name":"Family Park","difficulty":"easy","path":[[-219,365],[-187,200],[-149,102],[-170,78],[-204,71]],"lit":false,"glade":false,"length_m":341,"drop_m":22,"maxSlope_deg":12},
+{"id":"393248919","name":"Bear Trap","difficulty":"advanced","path":[[-184,243],[-67,199]],"lit":false,"glade":false,"length_m":129,"drop_m":30,"maxSlope_deg":22},
+{"id":"393248920","name":"Sasquatch","difficulty":"advanced","path":[[-124,73],[-28,64],[75,40]],"lit":false,"glade":false,"length_m":214,"drop_m":70,"maxSlope_deg":28},
+{"id":"393248921","name":"Growler","difficulty":"intermediate","path":[[-108,78],[-124,148],[-121,205]],"lit":false,"glade":false,"length_m":129,"drop_m":7,"maxSlope_deg":18},
+{"id":"393248925","name":"Extreme","difficulty":"advanced","path":[[-106,54],[-38,-103]],"lit":false,"glade":false,"length_m":180,"drop_m":57,"maxSlope_deg":25},
+{"id":"393248926","name":"Grizzly","difficulty":"advanced","path":[[-124,32],[-108,-65],[-80,-94],[-45,-104]],"lit":false,"glade":false,"length_m":183,"drop_m":53,"maxSlope_deg":23},
+{"id":"393248927","name":"Easy Street","difficulty":"easy","path":[[-18,-61],[-23,-113],[86,-301]],"lit":false,"glade":false,"length_m":273,"drop_m":42,"maxSlope_deg":13},
+{"id":"393248928","name":"Coaster","difficulty":"easy","path":[[35,-192],[168,-290]],"lit":false,"glade":false,"length_m":167,"drop_m":26,"maxSlope_deg":12},
+{"id":"393248929","name":"Drifter","difficulty":"easy","path":[[-11,-104],[203,-273]],"lit":false,"glade":false,"length_m":276,"drop_m":45,"maxSlope_deg":14},
+{"id":"393248930","name":"Teddy Bear","difficulty":"easy","path":[[83,-114],[235,-244]],"lit":false,"glade":false,"length_m":202,"drop_m":27,"maxSlope_deg":12},
+{"id":"393248931","name":"Cub Run","difficulty":"easy","path":[[104,-86],[260,-217]],"lit":false,"glade":false,"length_m":206,"drop_m":27,"maxSlope_deg":11},
+{"id":"393248932","name":"Discovery","area":true,"difficulty":"novice","path":[[303,-195],[273,-189],[274,-147],[296,-149],[303,-195]],"lit":false,"glade":false},
+{"id":"1466036174","name":"Brown Bear","difficulty":"intermediate","path":[[-4,-28],[12,-10],[39,-7],[71,-15],[88,-20],[109,-18]],"lit":false,"glade":false,"length_m":127,"drop_m":28,"maxSlope_deg":20}
+]
+}

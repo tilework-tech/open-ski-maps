@@ -1,0 +1,200 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "searchmont-resort",
+  "name": "Searchmont Resort",
+  "slug": "searchmont-resort",
+  "region": "Ice Coast",
+  "state": "Ontario",
+  "country": "CA",
+  "website": "https://www.searchmont.com/",
+  "center": [
+    46.76677,
+    -84.0449
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -84.05408,
+    46.76303,
+    -84.03128,
+    46.7724
+  ],
+  "elevation": {
+    "summit_m": 425,
+    "base_m": 235
+  },
+  "lifts": {
+    "365181847": {
+      "name": "Lumberjack",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "365181848": null,
+    "365181849": {
+      "name": "Main Lift",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "365181850": {
+      "name": "Goulais Lift",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "1138175417": {
+      "name": "Buzzsaw Lift",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "trails": {
+    "365181852": {
+      "difficulty": "easy"
+    },
+    "1138229861": {
+      "difficulty": null
+    },
+    "1159494379": {
+      "difficulty": "advanced"
+    }
+  },
+  "lodges": {
+    "266674805": {
+      "name": "Searchmont Lodge",
+      "description": "At the foot of Main Lift.",
+      "dining": "Check lift and trail openings before heading up.",
+      "services": "103 Searchmont Resort Road · Ontario",
+      "url": "https://www.searchmont.com/"
+    }
+  },
+  "places": {
+    "Goulais · Top": {
+      "kind": "station",
+      "coordinates": [
+        46.766078,
+        -84.035366
+      ]
+    }
+  },
+  "roads": [
+    "Highway 532",
+    "Hult Road"
+  ],
+  "areas": [
+    {
+      "name": "Lodge",
+      "coordinates": [
+        46.768919,
+        -84.046251
+      ]
+    },
+    {
+      "name": "Summit",
+      "coordinates": [
+        46.766078,
+        -84.035366
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        178,
+        -77
+      ],
+      "elevation_m": 285.48387096774195,
+      "eye": [
+        -458,
+        1196,
+        -1886
+      ],
+      "icon": "peak",
+      "width_m": 2850,
+      "narrow": {
+        "target": [
+          64,
+          50
+        ],
+        "elevation_m": 333.2258064516129,
+        "eye": [
+          -2293,
+          2392,
+          -748
+        ]
+      }
+    },
+    {
+      "name": "Lodge",
+      "target": [
+        -104,
+        -244
+      ],
+      "elevation_m": 231.93548387096774,
+      "eye": [
+        180,
+        190,
+        245
+      ],
+      "icon": "camera",
+      "width_m": 448
+    },
+    {
+      "name": "Pitch",
+      "target": [
+        45,
+        -25
+      ],
+      "elevation_m": 306.1290322580645,
+      "eye": [
+        -320,
+        1450,
+        -1319
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2483
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        45,
+        -25
+      ],
+      "elevation_m": 306.1290322580645,
+      "eye": [
+        0,
+        4800,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 6000
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        46.766078,
+        -84.035366
+      ],
+      "elevation_m": 425
+    },
+    "base": {
+      "coordinates": [
+        46.768919,
+        -84.046251
+      ],
+      "elevation_m": 235
+    },
+    "nws": null
+  }
+}

@@ -1,0 +1,16 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors · Microsoft Canadian Building Footprints v2 · ODbL 1.0",
+"lodges": [
+{"id":"lodge-ms-nl-195820","name":"White Hills Day Lodge","point":[1,-53],"description":"Beside the triple chair, south of the lift line.","dining":"Downstairs ticket office, Day Lodge Café and Tips Up Lounge.","services":"100 White Hills Road, Clarenville, NL","url":"https://www.whitehillsresort.com/"}
+],
+"places": [
+{"id":"station-257022774","name":"Triple Chair · Top","kind":"station","point":[-629,57]}
+],
+"buildings": [
+{"path":[[9,-101],[20,-108],[14,-117],[20,-120],[15,-129],[7,-124],[11,-117],[2,-112],[9,-101]]},
+{"path":[[-1,-164],[-2,-154],[15,-152],[17,-172],[-5,-175],[-7,-165],[-1,-164]]},
+{"path":[[-66,-318],[-66,-298],[-51,-297],[-51,-318],[-66,-318]]},
+{"name":"White Hills Day Lodge","path":[[-4,-64],[-2,-60],[-12,-55],[-2,-35],[11,-42],[5,-53],[14,-57],[7,-70],[-4,-64]]}
+]
+}

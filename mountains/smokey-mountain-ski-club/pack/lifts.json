@@ -1,0 +1,10 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"296524626","name":"Poma Lift C","path":[[-83,96],[-140,93],[-265,87],[-362,81],[-457,76],[-527,73]],"archetype":"surface","surface":"platter","seats":1,"detachable":false,"rise_m":108,"minutes":3.3,"estimated":true,"terminal":"plain"},
+{"id":"938136047","name":"Poma Lift D","path":[[-454,470],[-477,456],[-611,369],[-673,329],[-729,293],[-799,248],[-865,206],[-878,197]],"archetype":"surface","surface":"platter","seats":1,"detachable":false,"rise_m":141,"minutes":3.8,"estimated":true,"terminal":"plain"},
+{"id":"938153972","name":"Skytrac Quad","path":[[-68,86],[-107,81],[-193,70],[-279,59],[-387,45],[-487,32],[-571,21],[-634,13],[-718,2],[-826,-12]],"archetype":"quad","seats":4,"detachable":false,"rise_m":208,"minutes":5.8,"estimated":true,"terminal":"plain"},
+{"id":"938156501","name":"Magic Carpet","path":[[-11,-154],[-110,-115]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":22,"minutes":2.6,"estimated":true,"terminal":"plain"}
+]
+}

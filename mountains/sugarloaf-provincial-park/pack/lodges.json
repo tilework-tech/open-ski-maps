@@ -1,0 +1,18 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"lodges": [
+{"id":"lodge-way-350428857","name":"Sugarloaf Base Lodge","point":[-126,-429],"description":"Beside the quad and beginner carpet in Atholville.","dining":"Ski and snowboard rentals, cafeteria and restaurant.","services":"596 Val-d’Amour Road, NB","url":"https://parcsugarloafpark.ca/"}
+],
+"places": [
+{"id":"station-365004549","name":"Quad Chair · Top","kind":"station","point":[349,228]}
+],
+"buildings": [
+{"path":[[-138,-456],[-126,-473],[-110,-462],[-121,-445],[-138,-456]]},
+{"path":[[-102,-429],[-91,-446],[-73,-434],[-85,-417],[-102,-429]]},
+{"name":"Sugarloaf Base Lodge","path":[[-146,-427],[-129,-449],[-106,-430],[-123,-409],[-146,-427]]},
+{"path":[[326,229],[330,224],[338,229],[334,234],[326,229]]},
+{"path":[[319,230],[312,222],[317,218],[324,225],[319,230]]},
+{"path":[[-166,-401],[-158,-409],[-165,-415],[-172,-406],[-166,-401]]}
+]
+}

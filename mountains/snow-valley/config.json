@@ -1,0 +1,282 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "snow-valley",
+  "name": "Snow Valley Ski Resort",
+  "slug": "snow-valley",
+  "region": "Ice Coast",
+  "state": "Ontario",
+  "country": "CA",
+  "website": "https://www.skisnowvalley.com/",
+  "center": [
+    44.41032,
+    -79.79092
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -79.79427,
+    44.40635,
+    -79.78373,
+    44.41355
+  ],
+  "elevation": {
+    "summit_m": 323,
+    "base_m": 236
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "lifts": {
+    "196661976": {
+      "name": "Wide Load",
+      "archetype": "six",
+      "seats": 6,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "197746672": {
+      "name": "Triple Chair",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "197746675": {
+      "name": "Quad Chair",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "257963385": {
+      "name": "Wonderland Express",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "257963387": {
+      "name": "Polar Express",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "257963388": {
+      "name": "Snowflake Express",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "257963389": {
+      "name": "Magic Carpet",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "257963390": {
+      "name": "Kidz Village Express",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "257963391": null,
+    "257963392": null,
+    "1492038442": null
+  },
+  "trails": {
+    "196054392": {
+      "difficulty": null
+    },
+    "196054394": {
+      "difficulty": null
+    },
+    "1017020349": {
+      "difficulty": null
+    },
+    "1017020351": {
+      "difficulty": null
+    },
+    "1358003342": {
+      "difficulty": null
+    },
+    "1358003344": {
+      "difficulty": null
+    },
+    "1358003345": {
+      "difficulty": null
+    },
+    "1358003350": {
+      "difficulty": null
+    },
+    "1358003359": {
+      "difficulty": null
+    },
+    "1358003360": {
+      "difficulty": null
+    },
+    "1492040681": {
+      "difficulty": null
+    }
+  },
+  "lodges": {
+    "196492824": {
+      "name": "Main Lodge",
+      "description": "Between the triple and the six-seat chair.",
+      "dining": "Check the resort report for services and hours.",
+      "services": "2632 Vespra Valley Road, Minesing",
+      "url": "https://www.skisnowvalley.com/"
+    },
+    "1017020345": {
+      "name": "Day Lodge",
+      "description": "Overlooks the Adventure Learning Centre.",
+      "dining": "Near the beginner carpets.",
+      "services": "Vespra Valley Road, Minesing",
+      "url": "https://www.skisnowvalley.com/"
+    }
+  },
+  "places": {
+    "Quad · Top": {
+      "kind": "station",
+      "coordinates": [
+        44.409906,
+        -79.785798
+      ]
+    }
+  },
+  "roads": [
+    "County 6 Road South",
+    "Bayfield Street",
+    "Vespra Valley Road",
+    "Snow Valley Road",
+    "Highway 26"
+  ],
+  "areas": [
+    {
+      "name": "Main",
+      "coordinates": [
+        44.411256,
+        -79.791761
+      ]
+    },
+    {
+      "name": "Day",
+      "coordinates": [
+        44.411949,
+        -79.791573
+      ]
+    },
+    {
+      "name": "Top",
+      "coordinates": [
+        44.409906,
+        -79.785798
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        157,
+        -12
+      ],
+      "elevation_m": 266.77419354838713,
+      "eye": [
+        109,
+        777,
+        -1166
+      ],
+      "icon": "peak",
+      "width_m": 1757,
+      "narrow": {
+        "target": [
+          111,
+          15
+        ],
+        "elevation_m": 297.0967741935484,
+        "eye": [
+          173,
+          1238,
+          -1856
+        ]
+      }
+    },
+    {
+      "name": "Lodge",
+      "target": [
+        -75,
+        -104
+      ],
+      "elevation_m": 236.4516129032258,
+      "eye": [
+        200,
+        208,
+        -295
+      ],
+      "icon": "camera",
+      "width_m": 516
+    },
+    {
+      "name": "Pitch",
+      "target": [
+        157,
+        -12
+      ],
+      "elevation_m": 266.77419354838713,
+      "eye": [
+        95,
+        1360,
+        -1020
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2128
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        157,
+        -12
+      ],
+      "elevation_m": 266.77419354838713,
+      "eye": [
+        0,
+        5700,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 7125
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        44.409906,
+        -79.785798
+      ],
+      "elevation_m": 323
+    },
+    "base": {
+      "coordinates": [
+        44.412705,
+        -79.788924
+      ],
+      "elevation_m": 240
+    },
+    "nws": null
+  },
+  "attribution": [
+    {
+      "text": "Lidar gaps filled from the Ontario DTM. Contains information licensed under the Open Government Licence – Ontario",
+      "url": "https://data.ontario.ca/dataset/ontario-digital-terrain-model-lidar-derived",
+      "license": "Open Government Licence – Ontario"
+    }
+  ]
+}

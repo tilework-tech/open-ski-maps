@@ -1,0 +1,216 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "centre-vorlage",
+  "name": "Centre Vorlage",
+  "slug": "centre-vorlage",
+  "region": "Ice Coast",
+  "state": "Québec",
+  "country": "CA",
+  "website": "https://centrevorlage.ca/",
+  "center": [
+    45.64482,
+    -75.9381
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -75.94395,
+    45.63954,
+    -75.93321,
+    45.65138
+  ],
+  "elevation": {
+    "summit_m": 244,
+    "base_m": 112
+  },
+  "lifts": {
+    "30756379": {
+      "name": "Birch",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "30756744": {
+      "name": "North",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "101378292": {
+      "name": "Pente Douce",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "1362354450": {
+      "name": "Magic Carpet",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "1419666522": null
+  },
+  "trails": {
+    "1155927957": {
+      "glade": true
+    },
+    "1362355665": {
+      "difficulty": null
+    },
+    "1362355666": {
+      "difficulty": null
+    },
+    "1362355667": {
+      "difficulty": null
+    }
+  },
+  "routes": {
+    "1362354449": {
+      "name": "Fox Run",
+      "kind": "tour"
+    }
+  },
+  "backcountry": {
+    "101411443": {
+      "accessLabel": "Destination access only · Dec–Feb"
+    }
+  },
+  "lodges": {
+    "467760656": {
+      "name": "Centre Vorlage Lodge",
+      "description": "At the Burnside entrance in Wakefield.",
+      "dining": "Ask at the ticket office about a touring pass. Le Hub Bistro is on site.",
+      "services": "65 chemin Burnside, Wakefield",
+      "url": "https://centrevorlage.ca/"
+    }
+  },
+  "places": {
+    "North summit": {
+      "kind": "station",
+      "coordinates": [
+        45.642796,
+        -75.942474
+      ]
+    }
+  },
+  "roads": [
+    "Chemin Burnside",
+    "Chemin Riverside",
+    "Route 105",
+    "Chemin MacLaren"
+  ],
+  "areas": [
+    {
+      "name": "Chalet",
+      "coordinates": [
+        45.646017,
+        -75.934521
+      ]
+    },
+    {
+      "name": "Summit",
+      "coordinates": [
+        45.642796,
+        -75.942474
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        -22,
+        -103
+      ],
+      "elevation_m": 144.19354838709677,
+      "eye": [
+        1304,
+        748,
+        -332
+      ],
+      "icon": "peak",
+      "width_m": 1924,
+      "narrow": {
+        "target": [
+          3,
+          -121
+        ],
+        "elevation_m": 147.4193548387097,
+        "eye": [
+          471,
+          1248,
+          -1469
+        ]
+      }
+    },
+    {
+      "name": "Chalet",
+      "target": [
+        268,
+        -127
+      ],
+      "elevation_m": 117.74193548387098,
+      "eye": [
+        330,
+        213,
+        -66
+      ],
+      "icon": "camera",
+      "width_m": 498
+    },
+    {
+      "name": "Pitch",
+      "target": [
+        -6,
+        -38
+      ],
+      "elevation_m": 173.22580645161293,
+      "eye": [
+        1326,
+        1700,
+        -338
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2728
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        -6,
+        -38
+      ],
+      "elevation_m": 173.22580645161293,
+      "eye": [
+        0,
+        5700,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 7125
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        45.642796,
+        -75.942474
+      ],
+      "elevation_m": 244
+    },
+    "base": {
+      "coordinates": [
+        45.646017,
+        -75.934521
+      ],
+      "elevation_m": 118
+    },
+    "nws": null
+  }
+}

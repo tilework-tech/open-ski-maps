@@ -1,0 +1,258 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "snow-valley",
+  "slug": "snow-valley",
+  "name": "Snow Valley Ski Resort",
+  "region": "Ice Coast",
+  "state": "Ontario",
+  "country": "CA",
+  "website": "https://www.skisnowvalley.com/",
+  "center": [
+    44.41032,
+    -79.79092
+  ],
+  "bounds": [
+    -79.86624862110959,
+    44.356324319654426,
+    -79.71559137889041,
+    44.46431568034557
+  ],
+  "timezone": "America/Toronto",
+  "projection": {
+    "origin": [
+      44.41032,
+      -79.79092
+    ],
+    "metersPerDegree": [
+      111120,
+      79651
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 323,
+    "base_m": 236
+  },
+  "stats": {
+    "lifts": 8,
+    "trails": 47,
+    "vertical_m": 87,
+    "trailLength_km": 8.6,
+    "easy": 24,
+    "intermediate": 5,
+    "advanced": 6,
+    "expert": 1,
+    "glades": 0,
+    "areas": 0,
+    "lit": 14,
+    "longestRun_m": 614
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Main",
+      "point": [
+        -67,
+        -104
+      ]
+    },
+    {
+      "name": "Day",
+      "point": [
+        -52,
+        -181
+      ]
+    },
+    {
+      "name": "Top",
+      "point": [
+        408,
+        46
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        157,
+        -12
+      ],
+      "elevation_m": 266.77419354838713,
+      "eye": [
+        109,
+        777,
+        -1166
+      ],
+      "icon": "peak",
+      "width_m": 1757,
+      "narrow": {
+        "target": [
+          111,
+          15
+        ],
+        "elevation_m": 297.0967741935484,
+        "eye": [
+          173,
+          1238,
+          -1856
+        ]
+      }
+    },
+    {
+      "name": "Lodge",
+      "target": [
+        -75,
+        -104
+      ],
+      "elevation_m": 236.4516129032258,
+      "eye": [
+        200,
+        208,
+        -295
+      ],
+      "icon": "camera",
+      "width_m": 516
+    },
+    {
+      "name": "Pitch",
+      "target": [
+        157,
+        -12
+      ],
+      "elevation_m": 266.77419354838713,
+      "eye": [
+        95,
+        1360,
+        -1020
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2128
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        157,
+        -12
+      ],
+      "elevation_m": 266.77419354838713,
+      "eye": [
+        0,
+        5700,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 7125
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        44.409906,
+        -79.785798
+      ],
+      "elevation_m": 323
+    },
+    "base": {
+      "coordinates": [
+        44.412705,
+        -79.788924
+      ],
+      "elevation_m": 240
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Forest gaps filled from ESA WorldCover 2021 v200",
+      "url": "https://esa-worldcover.org/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Lidar from NRCan HRDEM. Contains information licensed under the Open Government Licence – Canada",
+      "url": "https://open.canada.ca/data/dataset/957782bf-847c-4644-a757-e383c0057995",
+      "license": "OGL-Canada-2.0"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS",
+      "url": "https://registry.opendata.aws/terrain-tiles/"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Lidar gaps filled from the Ontario DTM. Contains information licensed under the Open Government Licence – Ontario",
+      "url": "https://data.ontario.ca/dataset/ontario-digital-terrain-model-lidar-derived",
+      "license": "Open Government Licence – Ontario"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T15:15:00.000Z",
+    "by": "convert/convert.mjs",
+    "osm": "2026-12-27T15:10:00Z",
+    "elevation": [
+      "https://canelevation-dem.s3.ca-central-1.amazonaws.com/hrdem-lidar/ON-Lake_Simcoe_OMAFRA_2022-1m-dtm.tif",
+      "https://canelevation-dem.s3.ca-central-1.amazonaws.com/hrdem-lidar/ON-Huron_GeorgianBay_spring_2023-1m-dtm.tif",
+      "https://canelevation-dem.s3.ca-central-1.amazonaws.com/hrdem-lidar/ON-Georgian_Bay_2022-1m-dtm.tif",
+      "https://ws.geoservices.lrc.gov.on.ca/arcgis5/rest/services/Elevation/Ontario_DTM_LidarDerived/ImageServer/exportImage?bbox=598540%2C4917998%2C598842%2C4918002&bboxSR=26917&imageSR=26917&size=302%2C4&format=tiff&pixelType=F32&interpolation=RSP_BilinearInterpolation&f=image"
+    ],
+    "warnings": [
+      "Streams may be incomplete. Terrain analysis is unverified."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

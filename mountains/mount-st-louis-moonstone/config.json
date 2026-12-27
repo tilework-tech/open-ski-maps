@@ -1,0 +1,272 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "mount-st-louis-moonstone",
+  "name": "Mount St. Louis Moonstone",
+  "slug": "mount-st-louis-moonstone",
+  "region": "Ice Coast",
+  "state": "Ontario",
+  "country": "CA",
+  "website": "https://mountstlouis.com/",
+  "center": [
+    44.62296,
+    -79.66641
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -79.67563,
+    44.6204,
+    -79.66154,
+    44.6342
+  ],
+  "elevation": {
+    "summit_m": 372,
+    "base_m": 215
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "lifts": {
+    "205687384": {
+      "name": "Sundance Quad",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain",
+      "minutes": 3.9
+    },
+    "205687385": {
+      "name": "Magic Carpet",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "205687386": {
+      "name": "Gentle Ben Triple",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain",
+      "minutes": 3.4
+    },
+    "205687388": {
+      "name": "Promenade6 Express",
+      "archetype": "six",
+      "seats": 6,
+      "detachable": true,
+      "terminal": "plain",
+      "minutes": 2.4
+    },
+    "205687389": {
+      "name": "Adventure8 Express",
+      "archetype": "bubble-8",
+      "seats": 8,
+      "detachable": true,
+      "terminal": "plain",
+      "color": "#617380",
+      "minutes": 2.1
+    },
+    "205687391": {
+      "name": "Kinder Carpet",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "205687396": {
+      "name": "Josl Huter6 Express",
+      "archetype": "six",
+      "seats": 6,
+      "detachable": true,
+      "terminal": "plain",
+      "minutes": 2.2
+    },
+    "205687397": {
+      "name": "Summit6 Express",
+      "archetype": "six",
+      "seats": 6,
+      "detachable": true,
+      "terminal": "plain",
+      "minutes": 2.1
+    },
+    "1220348826": {
+      "name": "Novice Carpet Lift",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "1385977464": {
+      "name": "Elfriede Huter Xpress",
+      "archetype": "six",
+      "seats": 6,
+      "detachable": true,
+      "terminal": "plain"
+    }
+  },
+  "trails": {
+    "205691398": {
+      "difficulty": null
+    },
+    "205691399": {
+      "difficulty": null
+    },
+    "205691401": {
+      "difficulty": null
+    },
+    "1137654229": {
+      "difficulty": null
+    }
+  },
+  "lodges": {
+    "1151977057": {
+      "name": "Mount St. Louis Chalet",
+      "description": "Louis base near Summit6 Express.",
+      "dining": "Bring a card. The resort is cashless.",
+      "services": "24 Mount St. Louis Road West, Coldwater",
+      "url": "https://mountstlouis.com/"
+    },
+    "1330235658": {
+      "name": "Moonstone Chalet",
+      "description": "Approximate location at the Moonstone base near Promenade6.",
+      "dining": "Check crossover status before changing sides.",
+      "services": "Moonstone base, Oro-Medonte",
+      "url": "https://mountstlouis.com/"
+    }
+  },
+  "places": {
+    "Summit6 · Top": {
+      "kind": "station",
+      "coordinates": [
+        44.625282,
+        -79.674764
+      ]
+    }
+  },
+  "roads": [
+    "Highway 400",
+    "Oro-Medonte Line 7 North",
+    "Mount Saint Louis Road West",
+    "Mount Saint Louis Road East",
+    "Highway 12"
+  ],
+  "areas": [
+    {
+      "name": "Louis Lodge",
+      "coordinates": [
+        44.623212,
+        -79.666801
+      ]
+    },
+    {
+      "name": "Moonstone",
+      "coordinates": [
+        44.628476,
+        -79.662957
+      ]
+    },
+    {
+      "name": "Summit",
+      "coordinates": [
+        44.625282,
+        -79.674764
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        -181,
+        -363
+      ],
+      "elevation_m": 285.48387096774195,
+      "eye": [
+        1780,
+        1260,
+        548
+      ],
+      "icon": "peak",
+      "width_m": 2811,
+      "narrow": {
+        "target": [
+          -294,
+          -506
+        ],
+        "elevation_m": 289.35483870967744,
+        "eye": [
+          2110,
+          1620,
+          -1560
+        ]
+      }
+    },
+    {
+      "name": "Lodge",
+      "target": [
+        -38,
+        -27
+      ],
+      "elevation_m": 220.32258064516128,
+      "eye": [
+        360,
+        400,
+        -325
+      ],
+      "icon": "camera",
+      "width_m": 786
+    },
+    {
+      "name": "Pitch",
+      "target": [
+        -185,
+        -363
+      ],
+      "elevation_m": 289.35483870967744,
+      "eye": [
+        1730,
+        2520,
+        540
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 3880
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        -185,
+        -363
+      ],
+      "elevation_m": 289.35483870967744,
+      "eye": [
+        0,
+        5600,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 7000
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        44.625282,
+        -79.674764
+      ],
+      "elevation_m": 370
+    },
+    "base": {
+      "coordinates": [
+        44.623212,
+        -79.666801
+      ],
+      "elevation_m": 234
+    },
+    "nws": null
+  }
+}

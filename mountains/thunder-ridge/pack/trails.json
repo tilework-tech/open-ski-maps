@@ -1,0 +1,25 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"547309095","name":"Lovers Lane","difficulty":"easy","path":[[56,76],[85,64],[120,82],[147,113],[165,118],[178,100],[170,-2],[166,-12],[159,-38],[155,-52],[125,-83],[30,-113],[-77,-136],[-102,-122],[-134,-75],[-172,-31],[-200,-7]],"lit":false,"glade":false,"length_m":744,"drop_m":73,"maxSlope_deg":31},
+{"id":"547309096","name":"Wildcat","difficulty":"advanced","path":[[417,-48],[420,-109],[435,-202],[431,-264],[371,-229],[319,-205],[183,-139]],"lit":true,"glade":false,"length_m":501,"drop_m":63,"maxSlope_deg":29},
+{"id":"547309097","name":"Eagle's Lair","difficulty":"advanced","path":[[415,-110],[236,-81]],"lit":false,"glade":false,"length_m":188,"drop_m":49,"maxSlope_deg":26},
+{"id":"547309098","name":"Bull's Run","difficulty":"easy","path":[[444,-29],[454,-17],[451,6],[433,54],[411,99],[373,140],[344,169],[330,155],[316,122],[280,113]],"lit":true,"glade":false,"length_m":332,"drop_m":32,"maxSlope_deg":22},
+{"id":"547309100","name":"Timber Wolf","difficulty":"advanced","path":[[415,-110],[386,-123],[380,-154],[377,-179],[319,-205]],"lit":false,"glade":false,"length_m":161,"drop_m":53,"maxSlope_deg":28},
+{"id":"547309101","name":"Competition","difficulty":"advanced","path":[[37,95],[-13,113],[-52,170],[-62,207],[-60,237],[-87,210],[-116,167],[-148,118],[-178,104]],"lit":false,"glade":false,"length_m":380,"drop_m":68,"maxSlope_deg":35},
+{"id":"547309103","name":"The Face","difficulty":"advanced","path":[[-39,17],[-171,25]],"lit":false,"glade":false,"length_m":140,"drop_m":46,"maxSlope_deg":25},
+{"id":"547309104","name":"Sunset Run","difficulty":"intermediate","path":[[-61,238],[-63,282],[-56,348],[-48,365],[-57,368],[-85,327],[-113,261],[-140,204],[-175,130],[-178,104]],"lit":false,"glade":false,"length_m":434,"drop_m":49,"maxSlope_deg":39},
+{"id":"547309106","name":"Evergreen","difficulty":"intermediate","path":[[72,59],[78,48],[91,47],[114,48],[118,42],[126,-35],[159,-38]],"lit":false,"glade":false,"length_m":168,"drop_m":21,"maxSlope_deg":15},
+{"id":"547309107","name":"Blackberry Pass","difficulty":"advanced","path":[[-44,-35],[-68,-35],[-99,-29],[-171,25]],"lit":false,"glade":false,"length_m":150,"drop_m":35,"maxSlope_deg":24},
+{"id":"547309108","name":"Santa Fe","difficulty":"intermediate","path":[[-40,-56],[-36,-71],[-55,-92],[-97,-82],[-118,-62],[-133,-38],[-156,-16],[-187,4]],"lit":false,"glade":false,"length_m":216,"drop_m":37,"maxSlope_deg":24},
+{"id":"547309109","name":"Fawn Meadow","difficulty":"intermediate","path":[[37,63],[-31,-41],[-40,-56]],"lit":false,"glade":false,"length_m":145,"drop_m":30,"maxSlope_deg":15},
+{"id":"547309110","name":"Terrain Park","difficulty":null,"path":[[49,50],[15,-20],[-11,-62],[-38,-87]],"lit":true,"glade":false,"length_m":167,"drop_m":32,"maxSlope_deg":16},
+{"id":"547309112","name":"Little Thunder","difficulty":"easy","path":[[-186,137],[-318,145]],"lit":false,"glade":false,"length_m":134,"drop_m":19,"maxSlope_deg":10},
+{"id":"547309113","name":"Fools Delight","difficulty":"advanced","path":[[-18,96],[-160,91],[-178,104]],"lit":false,"glade":false,"length_m":175,"drop_m":61,"maxSlope_deg":35},
+{"id":"547309114","name":"Deer Pasture","difficulty":"easy","path":[[280,113],[271,16],[259,-28],[248,-65],[236,-81],[204,-128]],"lit":false,"glade":false,"length_m":260,"drop_m":27,"maxSlope_deg":11},
+{"id":"547309115","name":"Don's Drop","difficulty":"easy","path":[[259,-28],[203,-27],[166,-12]],"lit":false,"glade":false,"length_m":96,"drop_m":5,"maxSlope_deg":16},
+{"id":"547309116","name":"The Road","difficulty":"easy","path":[[204,-128],[183,-139],[171,-146],[63,-146],[-28,-165],[-82,-160],[-109,-141],[-139,-96],[-179,-42],[-211,-13]],"lit":false,"glade":false,"length_m":493,"drop_m":47,"maxSlope_deg":32},
+{"id":"547309117","name":"Sissy Schuss","difficulty":"easy","path":[[155,-52],[164,-73],[132,-103],[94,-123],[41,-128],[5,-145],[-47,-153],[-109,-141]],"lit":false,"glade":false,"length_m":321,"drop_m":37,"maxSlope_deg":30}
+]
+}

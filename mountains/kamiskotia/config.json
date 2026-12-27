@@ -1,0 +1,188 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "kamiskotia",
+  "name": "Mount Jamieson Resort",
+  "slug": "kamiskotia",
+  "region": "Ice Coast",
+  "state": "Ontario",
+  "country": "CA",
+  "website": "https://mountjamieson.ca/",
+  "center": [
+    48.5368,
+    -81.54124
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -81.54867,
+    48.53375,
+    -81.5349,
+    48.54054
+  ],
+  "elevation": {
+    "summit_m": 415,
+    "base_m": 309
+  },
+  "lifts": {
+    "257829146": null,
+    "257829147": {
+      "name": "Downhill Quad",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "257829148": {
+      "name": "Skyway Quad",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "trails": {
+    "365401178": {
+      "difficulty": null
+    },
+    "365401189": {
+      "glade": true
+    },
+    "365401194": {
+      "glade": true
+    },
+    "365401196": {
+      "glade": true
+    }
+  },
+  "lodges": {
+    "299524538": {
+      "name": "Main Chalet",
+      "description": "Beside the parking area on Kamiskotia Road.",
+      "dining": "Food and washrooms. Check lift service here before heading out.",
+      "services": "5050 Kamiskotia Road, Timmins",
+      "url": "https://mountjamieson.ca/"
+    }
+  },
+  "places": {
+    "Downhill · Top": {
+      "kind": "station",
+      "coordinates": [
+        48.53689,
+        -81.541457
+      ]
+    }
+  },
+  "roads": [
+    "Kamiskotia Road"
+  ],
+  "areas": [
+    {
+      "name": "Chalet",
+      "coordinates": [
+        48.534282,
+        -81.541186
+      ]
+    },
+    {
+      "name": "Top",
+      "coordinates": [
+        48.53689,
+        -81.541457
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        0,
+        0
+      ],
+      "elevation_m": 348.7096774193549,
+      "eye": [
+        200,
+        1010,
+        1210
+      ],
+      "icon": "peak",
+      "width_m": 1986,
+      "narrow": {
+        "target": [
+          7,
+          -1
+        ],
+        "elevation_m": 348.7096774193549,
+        "eye": [
+          314,
+          1606,
+          1924
+        ]
+      }
+    },
+    {
+      "name": "Chalet",
+      "target": [
+        0,
+        285
+      ],
+      "elevation_m": 369.35483870967744,
+      "eye": [
+        260,
+        320,
+        290
+      ],
+      "icon": "camera",
+      "width_m": 630
+    },
+    {
+      "name": "Pitch",
+      "target": [
+        0,
+        0
+      ],
+      "elevation_m": 348.7096774193549,
+      "eye": [
+        200,
+        1900,
+        1210
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2827
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        0,
+        0
+      ],
+      "elevation_m": 348.7096774193549,
+      "eye": [
+        0,
+        5700,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 7125
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        48.53689,
+        -81.541457
+      ],
+      "elevation_m": 415
+    },
+    "base": {
+      "coordinates": [
+        48.537088,
+        -81.535634
+      ],
+      "elevation_m": 314
+    },
+    "nws": null
+  }
+}

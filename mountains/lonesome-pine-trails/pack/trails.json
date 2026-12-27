@@ -1,0 +1,24 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"1122076287","name":"The Far Side","difficulty":"advanced","path":[[41,331],[36,320],[1,286],[-12,265],[-14,245],[-31,173],[-45,118],[-54,99],[-66,74],[-96,11],[-111,-28],[-130,-80],[-133,-88],[-165,-183],[-174,-247]],"lit":false,"glade":false,"length_m":637,"drop_m":115,"maxSlope_deg":21},
+{"id":"1122076288","name":"Duval Run","difficulty":"advanced","path":[[66,316],[61,323],[51,328],[41,331],[4,344],[-34,361],[-50,366],[-70,372],[-107,362],[-128,348],[-143,300],[-145,260],[-148,248],[-151,228],[-153,211],[-158,155],[-167,79],[-189,20],[-205,-44],[-210,-75]],"lit":false,"glade":false,"length_m":655,"drop_m":90,"maxSlope_deg":23},
+{"id":"1122076289","name":"Reservoir","difficulty":"intermediate","path":[[-13,-29],[-16,-68],[-17,-103],[-18,-148],[-39,-293],[-37,-323],[-27,-350],[-21,-358]],"lit":true,"glade":false,"length_m":342,"drop_m":67,"maxSlope_deg":22},
+{"id":"1122076290","name":"Pine Needle Pass","difficulty":"intermediate","path":[[71,311],[66,316],[62,314],[55,303],[51,287],[40,272],[31,270],[14,265],[-12,265],[-72,264],[-107,268],[-123,269],[-139,255],[-151,228],[-146,213],[-125,185],[-102,155],[-85,120],[-66,74],[-53,54],[-46,42],[-30,-14],[-40,-30],[-53,-36],[-64,-38],[-75,-39],[-103,-29],[-111,-28],[-134,-25],[-161,-33],[-190,-53],[-210,-75]],"lit":false,"glade":false,"length_m":764,"drop_m":85,"maxSlope_deg":17},
+{"id":"1122076293","name":"Valley","difficulty":"intermediate","path":[[98,291],[107,281],[127,261],[153,239],[161,230],[183,206],[205,165],[208,158],[223,106],[199,36],[188,-24],[188,-69],[168,-120],[159,-151],[158,-172],[155,-228],[154,-286],[154,-298],[129,-377],[107,-390],[91,-391]],"lit":false,"glade":false,"length_m":779,"drop_m":122,"maxSlope_deg":18},
+{"id":"1122076294","name":"The Maine","difficulty":"intermediate","path":[[98,291],[97,272],[96,270],[91,248],[82,217],[78,192],[80,167],[76,126],[64,76],[68,42],[64,16],[54,-20],[39,-78],[13,-282],[13,-303],[18,-333],[17,-339],[2,-345]],"lit":true,"glade":false,"length_m":668,"drop_m":119,"maxSlope_deg":20},
+{"id":"1122076295","name":"Founders","difficulty":"intermediate","path":[[71,311],[81,312],[87,305],[92,298],[98,291],[101,276],[124,183],[125,166],[128,126],[132,75],[129,41],[126,11],[99,-159]],"lit":true,"glade":false,"length_m":501,"drop_m":88,"maxSlope_deg":17},
+{"id":"1233536757","name":"Garbonstingle","difficulty":"advanced","path":[[112,95],[95,28],[88,-36],[76,-101],[63,-154],[45,-258],[35,-305],[30,-333],[23,-341],[14,-348]],"lit":false,"glade":false,"length_m":468,"drop_m":95,"maxSlope_deg":17},
+{"id":"1233536758","name":"","difficulty":"intermediate","path":[[168,-120],[152,-135],[147,-137],[132,-142],[124,-147],[99,-159]],"lit":false,"glade":false,"length_m":81,"drop_m":11,"maxSlope_deg":16},
+{"id":"1233536759","name":"Founders","difficulty":"intermediate","path":[[125,166],[144,145],[158,108],[160,92],[151,66],[129,41]],"lit":true,"glade":false,"length_m":146,"drop_m":21,"maxSlope_deg":12},
+{"id":"1362057627","name":"Bunny slope","difficulty":"easy","path":[[99,-159],[75,-316],[70,-360]],"lit":true,"glade":false,"length_m":207,"drop_m":38,"maxSlope_deg":17},
+{"id":"1362057628","name":"Duval Run","difficulty":"intermediate","path":[[-210,-75],[-214,-138],[-195,-214],[-174,-247],[-155,-279],[-121,-311],[-83,-336],[-44,-349],[-28,-355],[-21,-358],[-7,-360],[2,-345]],"lit":false,"glade":false,"length_m":410,"drop_m":43,"maxSlope_deg":14},
+{"id":"1362057629","name":"","difficulty":"intermediate","path":[[-30,-14],[-13,-29]],"lit":false,"glade":false,"length_m":23,"drop_m":3,"maxSlope_deg":14},
+{"id":"1362057630","name":"Reservoir","difficulty":"advanced","path":[[40,272],[37,267],[27,250],[25,223],[19,193],[12,156],[14,134],[8,114],[11,83],[19,59],[15,45],[7,17],[-13,-29]],"lit":true,"glade":false,"length_m":320,"drop_m":56,"maxSlope_deg":16},
+{"id":"1362057631","name":"Spin Off","difficulty":"intermediate","path":[[-17,-103],[-45,-130],[-66,-150],[-85,-176],[-91,-188],[-96,-193],[-102,-199],[-116,-205],[-127,-210],[-136,-218],[-142,-226],[-146,-230],[-152,-245],[-154,-257],[-155,-261],[-155,-279]],"lit":false,"glade":false,"length_m":238,"drop_m":36,"maxSlope_deg":17},
+{"id":"1362057632","name":"","difficulty":"intermediate","path":[[128,126],[112,95],[102,90],[88,75],[78,61],[68,42]],"lit":true,"glade":false,"length_m":107,"drop_m":17,"maxSlope_deg":13},
+{"id":"1362057633","name":"Spin Off","difficulty":"intermediate","path":[[-130,-80],[-129,-120],[-123,-132],[-118,-143],[-104,-168],[-96,-193]],"lit":false,"glade":false,"length_m":121,"drop_m":12,"maxSlope_deg":11},
+{"id":"1362057634","name":"","difficulty":"intermediate","path":[[-174,-247],[-154,-257],[-113,-279],[-104,-284],[-62,-316],[-41,-337],[-28,-355]],"lit":false,"glade":false,"length_m":185,"drop_m":14,"maxSlope_deg":14}
+]
+}

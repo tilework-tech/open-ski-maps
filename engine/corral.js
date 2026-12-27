@@ -1,5 +1,6 @@
 import * as T from "three";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
+import { show } from "./instances.js";
 
 // One skier in local +X travel coordinates. The jacket is tinted per instance.
 function shape(jacket) {
@@ -42,7 +43,11 @@ function shape(jacket) {
   }
   return mergeGeometries(parts);
 }
-export function corral(group, paths, height) {
+const jacketColors = [
+  0xff533c, 0xffb51b, 0x18cebc, 0x337aff, 0xf34179, 0x9de53c, 0xff7929,
+].map((hex) => new T.Color(hex));
+/** Returns an update that gives the squared distance to the closest skier. */
+export function corral(group, paths, height, fresh) {
   const material = new T.MeshLambertMaterial({ vertexColors: true });
   const create = (g) => {
     const m = new T.InstancedMesh(g, material, paths.length * 36);
@@ -53,8 +58,9 @@ export function corral(group, paths, height) {
   };
   const jackets = create(shape(true)),
     equipment = create(shape(false));
-  const color = new T.Color(),
-    dummy = new T.Object3D();
+  // Add the color buffer now. Adding it later compiles the shader again.
+  jackets.setColorAt(0, jacketColors[0]);
+  const dummy = new T.Object3D();
   // Match the two triangles of each rendered 20 m ground cell.
   function snow(x, z) {
     const i = 20 * Math.floor(x / 20),
@@ -68,9 +74,11 @@ export function corral(group, paths, height) {
       : height(i + 20, j + 20) * (a + b - 1) + (1 - b) * y0 + (1 - a) * y1;
   }
   let time = 0;
-  return (camera, dt) => {
+  /** Skiers for a viewer at `camera`, `dt` seconds later. */
+  function update(camera, dt) {
     time += dt;
-    let count = 0;
+    let count = 0,
+      closest = Infinity;
     for (const { lift, points, closed, minutes } of paths) {
       if (
         closed ||
@@ -105,22 +113,16 @@ export function corral(group, paths, height) {
         dummy.updateMatrix();
         equipment.setMatrixAt(count, dummy.matrix);
         jackets.setMatrixAt(count, dummy.matrix);
-        jackets.setColorAt(
-          count,
-          color.setHex(
-            [
-              0xff533c, 0xffb51b, 0x18cebc, 0x337aff, 0xf34179, 0x9de53c,
-              0xff7929,
-            ][(i * 5 + lane) % 7],
-          ),
-        );
+        jackets.setColorAt(count, jacketColors[(i * 5 + lane) % 7]);
+        closest = Math.min(closest, camera.distanceToSquared(dummy.position));
         count++;
       }
     }
     for (const m of [jackets, equipment]) {
       m.count = count;
-      m.instanceMatrix.needsUpdate = true;
-      if (m.instanceColor) m.instanceColor.needsUpdate = true;
+      show(m, fresh);
     }
-  };
+    return closest;
+  }
+  return { update, meshes: [jackets, equipment] };
 }

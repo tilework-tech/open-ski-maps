@@ -1,0 +1,9 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"258769298","name":"Télésiège","path":[[-30,68],[-102,73],[-183,78],[-254,82],[-292,84],[-379,89],[-403,90],[-474,94],[-575,99],[-625,102],[-692,106],[-715,107]],"archetype":"quad","seats":4,"detachable":false,"rise_m":164,"minutes":5.2,"estimated":true,"terminal":"plain"},
+{"id":"618338684","name":"Remonte-pente à assiette","path":[[59,-90],[137,-95]],"archetype":"surface","surface":"platter","seats":1,"detachable":false,"rise_m":11,"minutes":0.6,"estimated":true,"terminal":"plain"},
+{"id":"618338685","name":"Fil-Neige","path":[[20,-138],[19,-256]],"archetype":"surface","surface":"rope","seats":1,"detachable":false,"rise_m":10,"minutes":0.9,"estimated":true,"terminal":"plain"}
+]
+}

@@ -1,0 +1,32 @@
+[
+  {
+    "id": "yawgoo-valley-1",
+    "targetType": "lodge",
+    "targetId": "772513095",
+    "title": "Two entrances on Yawgoo Valley Road",
+    "body": "Use number 160 for skiing and number 220 for tubing. The rope tow across the road serves tubing only.",
+    "category": "tip",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T15:05:18Z"
+  },
+  {
+    "id": "yawgoo-valley-2",
+    "targetType": "lodge",
+    "targetId": "772513095",
+    "title": "A break between runs",
+    "body": "The downstairs cafeteria is in the lodge. Head upstairs for The Max. The two double chairs are Conan and Proud Mary.",
+    "category": "tip",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T15:05:18Z"
+  },
+  {
+    "id": "yawgoo-valley-3",
+    "targetType": "lodge",
+    "targetId": "772513095",
+    "title": "No uphill travel",
+    "body": "Yawgoo prohibits skinning and uphill travel. Nearby tracks can cross private land. Check the operations report for evening hours.",
+    "category": "access",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T15:05:18Z"
+  }
+]

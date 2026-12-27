@@ -1,0 +1,278 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "big-boulder-ski-resort-area",
+  "name": "Big Boulder Ski Resort Area",
+  "slug": "big-boulder-ski-resort-area",
+  "region": "Ice Coast",
+  "state": "Pennsylvania",
+  "country": "US",
+  "website": "https://www.jfbb.com/",
+  "center": [
+    41.04832,
+    -75.60144
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -75.60632,
+    41.04402,
+    -75.59682,
+    41.05085
+  ],
+  "elevation": {
+    "summit_m": 664,
+    "base_m": 549
+  },
+  "lifts": {
+    "96610192": {
+      "name": "Big Boulder Chair",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "96610194": {
+      "name": "Carpet Lift",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "96610195": {
+      "name": "Harmony",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "96610200": {
+      "name": "Tannenbaum",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "1128429576": {
+      "name": "Blue Heron",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "1128429577": {
+      "name": "Tubing Only Carpet · East",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "1128429578": {
+      "name": "Tubing Only Carpet · West",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "corridors": {
+    "14338214": "Stage Trail",
+    "14338233": "Boulder Field Trail",
+    "14338234": "Stone Trail"
+  },
+  "routes": {
+    "56298303": {
+      "name": "Stage Trail · Return Road",
+      "kind": "hike"
+    },
+    "56298305": {
+      "name": "Stage Trail",
+      "kind": "hike"
+    },
+    "56298306": {
+      "name": "Boulder Field Trail",
+      "kind": "hike"
+    },
+    "171623662": {
+      "name": "Stage Trail · Return Road",
+      "kind": "hike"
+    },
+    "171623665": {
+      "name": "Stage Trail · Return Road",
+      "kind": "hike"
+    },
+    "344879406": {
+      "name": "Boulder Field Trail",
+      "kind": "hike"
+    },
+    "344879407": {
+      "name": "Stage Trail",
+      "kind": "hike"
+    },
+    "859732779": {
+      "name": "Stone Trail",
+      "kind": "hike"
+    }
+  },
+  "lodges": {
+    "390165882": {
+      "name": "Big Boulder Lodge",
+      "description": "Main lodge between Blue Heron and Harmony. Lake Harmony, PA",
+      "services": "Ski school and learning terrain nearby.",
+      "url": "https://www.jfbb.com/"
+    },
+    "390165886": {
+      "name": "Boulder Park Lodge",
+      "description": "By the Big Boulder chair, east of Harmony. Lake Harmony, PA",
+      "services": "Check posted hours before heading over.",
+      "url": "https://www.jfbb.com/"
+    },
+    "1219902584": {
+      "name": "Snowtubing Lodge",
+      "description": "At the base of the tubing lanes. Lake Harmony, PA",
+      "services": "Tubing carpets serve the lanes only.",
+      "url": "https://www.jfbb.com/"
+    }
+  },
+  "places": {
+    "Harmony summit": {
+      "kind": "station",
+      "coordinates": [
+        41.044682,
+        -75.602189
+      ]
+    }
+  },
+  "roads": [
+    "Z. H. Confair Memorial Highway",
+    "South Lake Drive",
+    "Lake Harmony Road",
+    "Lake Drive",
+    "Pennsylvania Turnpike Northeast Extension",
+    "Big Boulder Drive"
+  ],
+  "areas": [
+    {
+      "name": "Main",
+      "coordinates": [
+        41.050148,
+        -75.601297
+      ]
+    },
+    {
+      "name": "Park",
+      "coordinates": [
+        41.049184,
+        -75.599168
+      ]
+    },
+    {
+      "name": "Tubing",
+      "coordinates": [
+        41.050076,
+        -75.604711
+      ]
+    },
+    {
+      "name": "Summit",
+      "coordinates": [
+        41.044682,
+        -75.602189
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Big Boulder",
+      "target": [
+        -40,
+        75
+      ],
+      "elevation_m": 604.8387096774194,
+      "eye": [
+        90,
+        875,
+        -1190
+      ],
+      "width_m": 1850,
+      "narrow": {
+        "target": [
+          -35,
+          60
+        ],
+        "elevation_m": 603.5483870967741,
+        "eye": [
+          180,
+          1580,
+          -2050
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Blue Heron",
+      "target": [
+        -210,
+        5
+      ],
+      "elevation_m": 592.5806451612904,
+      "eye": [
+        30,
+        470,
+        -630
+      ],
+      "width_m": 983,
+      "icon": "camera"
+    },
+    {
+      "name": "Harmony",
+      "target": [
+        35,
+        100
+      ],
+      "elevation_m": 603.5483870967741,
+      "eye": [
+        290,
+        550,
+        -770
+      ],
+      "width_m": 1237,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        -40,
+        75
+      ],
+      "elevation_m": 604.8387096774194,
+      "eye": [
+        0,
+        1830,
+        -1
+      ],
+      "width_m": 2288,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        41.044682,
+        -75.602189
+      ],
+      "elevation_m": 663
+    },
+    "base": {
+      "coordinates": [
+        41.049932,
+        -75.600322
+      ],
+      "elevation_m": 549
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/PHI/28,126/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KMPO/observations?limit=500",
+      "label": "NWS Mount Holly and KMPO"
+    }
+  }
+}

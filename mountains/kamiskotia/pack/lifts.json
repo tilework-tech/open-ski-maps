@@ -1,0 +1,8 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"257829147","name":"Downhill Quad","path":[[414,-32],[368,-30],[287,-26],[202,-21],[150,-18],[31,-12],[-16,-10]],"archetype":"quad","seats":4,"detachable":false,"rise_m":101,"minutes":3.2,"estimated":true,"terminal":"plain"},
+{"id":"257829148","name":"Skyway Quad","path":[[-454,228],[-418,205],[-364,171],[-285,121],[-230,87],[-182,57],[-120,18],[-62,-18]],"archetype":"quad","seats":4,"detachable":false,"rise_m":92,"minutes":3.4,"estimated":true,"terminal":"plain"}
+]
+}

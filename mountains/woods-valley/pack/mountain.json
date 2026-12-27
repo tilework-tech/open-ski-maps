@@ -1,0 +1,243 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "woods-valley",
+  "slug": "woods-valley",
+  "name": "Woods Valley",
+  "region": "Ice Coast",
+  "state": "New York",
+  "country": "US",
+  "website": "https://www.woodsvalleyskiarea.com/",
+  "center": [
+    43.2992,
+    -75.37969
+  ],
+  "bounds": [
+    -75.45363262052646,
+    43.24519411335835,
+    -75.30574737947353,
+    43.353205886641646
+  ],
+  "timezone": "America/New_York",
+  "projection": {
+    "origin": [
+      43.2992,
+      -75.37969
+    ],
+    "metersPerDegree": [
+      111099,
+      81144
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 324,
+    "base_m": 174
+  },
+  "stats": {
+    "lifts": 2,
+    "trails": 19,
+    "vertical_m": 150,
+    "trailLength_km": 6.9,
+    "easy": 5,
+    "intermediate": 3,
+    "advanced": 7,
+    "expert": 4,
+    "glades": 7,
+    "areas": 0,
+    "lit": 0,
+    "longestRun_m": 959
+  },
+  "nightSkiing": {
+    "available": null,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Lodge",
+      "point": [
+        -217,
+        -269
+      ]
+    },
+    {
+      "name": "Summit",
+      "point": [
+        326,
+        438
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Woods Valley",
+      "target": [
+        -25,
+        14
+      ],
+      "elevation_m": 233.8709677419355,
+      "eye": [
+        465,
+        890,
+        -1290
+      ],
+      "width_m": 2043,
+      "narrow": {
+        "target": [
+          -25,
+          14
+        ],
+        "elevation_m": 233.8709677419355,
+        "eye": [
+          -510,
+          1010,
+          -1390
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Learning Zone",
+      "target": [
+        -170,
+        -300
+      ],
+      "elevation_m": 190.64516129032262,
+      "eye": [
+        -490,
+        470,
+        -330
+      ],
+      "width_m": 944,
+      "icon": "camera"
+    },
+    {
+      "name": "Big Chair",
+      "target": [
+        90,
+        110
+      ],
+      "elevation_m": 277.0967741935484,
+      "eye": [
+        -800,
+        820,
+        -630
+      ],
+      "width_m": 1634,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        0,
+        0
+      ],
+      "elevation_m": 250,
+      "eye": [
+        0,
+        2050,
+        1
+      ],
+      "width_m": 2563,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        43.295258,
+        -75.375672
+      ],
+      "elevation_m": 324
+    },
+    "base": {
+      "coordinates": [
+        43.301747,
+        -75.38351
+      ],
+      "elevation_m": 174
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/BGM/76,114/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KRME/observations?limit=500",
+      "label": "NWS Binghamton and KRME"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo · NWS Binghamton and KRME",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T13:52:05.443Z",
+    "by": "convert/convert.mjs",
+    "osm": "2026-12-27T13:41:43Z",
+    "elevation": [
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_FEMA_R2_B1_2016/TIFF/USGS_one_meter_x46y480_NY_FEMA_R2_B1_2016.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_FEMA_R2_B1_2016/TIFF/USGS_one_meter_x46y481_NY_FEMA_R2_B1_2016.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_FEMAR2_Central_2018_D19/TIFF/USGS_1M_18_x46y479_NY_FEMAR2_Central_2018_D19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_FEMAR2_Central_2018_D19/TIFF/USGS_1M_18_x46y481_NY_FEMAR2_Central_2018_D19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_FEMAR2_Central_2018_D19/TIFF/USGS_1M_18_x46y480_NY_FEMAR2_Central_2018_D19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_FEMAR2_Central_2018_D19/TIFF/USGS_1M_18_x47y481_NY_FEMAR2_Central_2018_D19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_FEMAR2_Central_2018_D19/TIFF/USGS_1M_18_x47y480_NY_FEMAR2_Central_2018_D19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_FEMAR2_Central_2018_D19/TIFF/USGS_1M_18_x47y479_NY_FEMAR2_Central_2018_D19.tif"
+    ],
+    "warnings": [
+      "Operations and waits are illustrative. Check posted access and closures. Terrain alerts lack field verification."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

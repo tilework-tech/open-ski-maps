@@ -1,0 +1,23 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"759663843","name":"Face","difficulty":"intermediate","path":[[117,-88],[41,-89],[-189,-94],[-273,-95]],"lit":false,"glade":false,"length_m":403,"drop_m":97,"maxSlope_deg":23},
+{"id":"1091104871","name":"","difficulty":null,"path":[[-276,-144],[-273,-95],[-257,-20]],"lit":false,"glade":false,"length_m":126,"drop_m":1,"maxSlope_deg":5},
+{"id":"1091104872","name":"Bunny Hop","difficulty":"intermediate","path":[[173,17],[166,21],[127,23],[79,26],[33,23],[11,18],[13,61],[14,90],[20,112],[28,132],[31,151],[16,189]],"lit":false,"glade":false,"length_m":347,"drop_m":66,"maxSlope_deg":18},
+{"id":"1091104873","name":"Crossover","difficulty":"easy","path":[[44,-179],[41,-89],[33,23]],"lit":false,"glade":false,"length_m":204,"drop_m":23,"maxSlope_deg":22},
+{"id":"1091104874","name":"Lion’s Den","difficulty":"advanced","path":[[127,23],[125,59],[126,71],[127,106],[127,144],[127,161],[125,180],[118,217]],"lit":false,"glade":false,"length_m":201,"drop_m":46,"maxSlope_deg":26},
+{"id":"1091104875","name":"Wheeler’s Way","difficulty":"advanced","path":[[210,65],[212,110],[204,132],[189,170],[174,188],[150,207],[123,225]],"lit":false,"glade":false,"length_m":203,"drop_m":53,"maxSlope_deg":22},
+{"id":"1091104876","name":"","difficulty":"intermediate","path":[[173,17],[190,25],[198,30],[210,65],[232,90],[246,103],[250,118],[255,136],[255,145],[252,157],[250,166],[250,177],[256,198],[263,216],[263,234],[259,261],[256,269],[248,274],[238,276],[216,271],[205,270],[193,271],[180,266],[172,260],[169,251],[162,243],[141,235],[123,225],[118,217],[101,217],[77,215],[57,211],[41,201],[16,189],[-4,181],[-28,176],[-52,176],[-66,174],[-81,168],[-100,160],[-116,144],[-160,103],[-192,75],[-221,38],[-239,12],[-257,-20]],"lit":false,"glade":false,"length_m":931,"drop_m":121,"maxSlope_deg":23},
+{"id":"1091104877","name":"","difficulty":null,"path":[[79,26],[81,44],[89,52],[126,71]],"lit":false,"glade":false,"length_m":72,"drop_m":7,"maxSlope_deg":22},
+{"id":"1091104879","name":"Zitz Mark","difficulty":"advanced","path":[[11,18],[-58,-11],[-122,-21],[-218,-36]],"lit":false,"glade":false,"length_m":251,"drop_m":83,"maxSlope_deg":28},
+{"id":"1091104880","name":"Mixer","difficulty":"expert","path":[[11,18],[-2,32],[-20,40],[-35,38],[-46,40],[-64,49],[-82,52],[-92,45],[-109,30],[-127,23],[-147,18],[-206,-2],[-224,-19]],"lit":false,"glade":false,"length_m":281,"drop_m":83,"maxSlope_deg":30},
+{"id":"1091104881","name":"","difficulty":null,"path":[[176,-5],[151,-49],[117,-88]],"lit":false,"glade":false,"length_m":106,"drop_m":25,"maxSlope_deg":24},
+{"id":"1091104882","name":"Apple Orchard","difficulty":"intermediate","path":[[151,-49],[152,-111],[149,-136],[122,-156],[69,-186],[33,-205],[-30,-245],[-66,-273],[-81,-290],[-103,-299],[-128,-293],[-151,-257],[-167,-229],[-193,-183],[-212,-163],[-276,-144]],"lit":false,"glade":false,"length_m":649,"drop_m":113,"maxSlope_deg":25},
+{"id":"1091104883","name":"","difficulty":null,"path":[[69,-186],[44,-179],[37,-177],[-39,-194],[-96,-207],[-167,-229]],"lit":false,"glade":false,"length_m":251,"drop_m":59,"maxSlope_deg":24},
+{"id":"1091104884","name":"","difficulty":null,"path":[[-39,-194],[-96,-131],[-189,-94]],"lit":false,"glade":false,"length_m":188,"drop_m":36,"maxSlope_deg":21},
+{"id":"1091104885","name":"","difficulty":null,"path":[[176,-5],[173,17]],"lit":false,"glade":false,"length_m":22,"drop_m":2,"maxSlope_deg":6},
+{"id":"1091104886","name":"","difficulty":null,"path":[[176,-5],[190,-45],[197,-78],[187,-97],[152,-111]],"lit":false,"glade":false,"length_m":138,"drop_m":19,"maxSlope_deg":22},
+{"id":"1091104887","name":"","difficulty":null,"path":[[-218,-36],[-224,-19],[-239,12]],"lit":false,"glade":false,"length_m":52,"drop_m":1,"maxSlope_deg":8}
+]
+}

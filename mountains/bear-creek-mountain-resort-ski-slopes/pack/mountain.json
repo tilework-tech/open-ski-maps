@@ -1,0 +1,254 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "bear-creek-mountain-resort-ski-slopes",
+  "slug": "bear-creek-mountain-resort-ski-slopes",
+  "name": "Bear Creek Mountain Resort",
+  "region": "Ice Coast",
+  "state": "Pennsylvania",
+  "country": "US",
+  "website": "https://www.bcmountainresort.com/",
+  "center": [
+    40.47495,
+    -75.62977
+  ],
+  "bounds": [
+    -75.70052555136263,
+    40.42091736428803,
+    -75.55901444863736,
+    40.52898263571197
+  ],
+  "timezone": "America/New_York",
+  "projection": {
+    "origin": [
+      40.47495,
+      -75.62977
+    ],
+    "metersPerDegree": [
+      111044,
+      84799
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 351,
+    "base_m": 205
+  },
+  "stats": {
+    "lifts": 6,
+    "trails": 22,
+    "vertical_m": 146,
+    "trailLength_km": 7.1,
+    "easy": 11,
+    "intermediate": 8,
+    "advanced": 4,
+    "expert": 0,
+    "glades": 0,
+    "areas": 1,
+    "lit": 0,
+    "longestRun_m": 1178
+  },
+  "nightSkiing": {
+    "available": null,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Lodge",
+      "point": [
+        348,
+        -158
+      ]
+    },
+    {
+      "name": "Summit",
+      "point": [
+        -289,
+        483
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Bear Creek",
+      "target": [
+        -25,
+        35
+      ],
+      "elevation_m": 274.51612903225805,
+      "eye": [
+        1550,
+        1050,
+        -510
+      ],
+      "width_m": 2425,
+      "narrow": {
+        "target": [
+          -20,
+          15
+        ],
+        "elevation_m": 275.80645161290323,
+        "eye": [
+          2970,
+          1970,
+          -900
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Discovery",
+      "target": [
+        195,
+        -170
+      ],
+      "elevation_m": 224.19354838709677,
+      "eye": [
+        480,
+        340,
+        -125
+      ],
+      "width_m": 752,
+      "icon": "camera"
+    },
+    {
+      "name": "F Lift",
+      "target": [
+        70,
+        -230
+      ],
+      "elevation_m": 264.19354838709677,
+      "eye": [
+        690,
+        520,
+        -280
+      ],
+      "width_m": 1135,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        -25,
+        40
+      ],
+      "elevation_m": 275.80645161290323,
+      "eye": [
+        0,
+        1930,
+        -1
+      ],
+      "width_m": 2413,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        40.4706,
+        -75.633178
+      ],
+      "elevation_m": 351
+    },
+    "base": {
+      "coordinates": [
+        40.476148,
+        -75.626515
+      ],
+      "elevation_m": 214
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/PHI/30,100/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KRDG/observations?limit=500",
+      "label": "NWS Mount Holly and KRDG"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Forest gaps filled from ESA WorldCover 2021 v200",
+      "url": "https://esa-worldcover.org/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo · NWS Mount Holly and KRDG",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T14:13:39.299Z",
+    "by": "convert/convert.mjs",
+    "osm": "2026-12-27T14:07:01Z",
+    "elevation": [
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/DE_DelawareValley_HD_2015/TIFF/USGS_one_meter_x45y448_DE_DelawareValley_HD_2015.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/PA_Allentown_2016/TIFF/USGS_one_meter_x45y449_PA_Allentown_2016.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/PA_3_County_South_Central_2018_D18/TIFF/USGS_1M_18_x44y448_PA_3_County_South_Central_2018_D18.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/PA_3_County_South_Central_2018_D18/TIFF/USGS_1M_18_x45y449_PA_3_County_South_Central_2018_D18.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/PA_3_County_South_Central_2018_D18/TIFF/USGS_1M_18_x45y448_PA_3_County_South_Central_2018_D18.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/PA_3_County_South_Central_2018_D18/TIFF/USGS_1M_18_x44y449_PA_3_County_South_Central_2018_D18.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/PA_Northcentral_2019_B19/TIFF/USGS_1M_18_x44y449_PA_Northcentral_2019_B19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/PA_Northcentral_2019_B19/TIFF/USGS_1M_18_x45y448_PA_Northcentral_2019_B19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/PA_Northcentral_2019_B19/TIFF/USGS_1M_18_x45y449_PA_Northcentral_2019_B19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/PA_17County_D24/TIFF/USGS_1M_18_x45y448_PA_17County_D24.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/PA_17County_D24/TIFF/USGS_1M_18_x44y448_PA_17County_D24.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/PA_17County_D24/TIFF/USGS_1M_18_x45y449_PA_17County_D24.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/PA_17County_D24/TIFF/USGS_1M_18_x44y449_PA_17County_D24.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/PA_AllentownOrthoLidar_D24/TIFF/USGS_1M_18_x45y449_PA_AllentownOrthoLidar_D24.tif"
+    ],
+    "warnings": [
+      "Operations and waits are illustrative. Check posted access and closures. Terrain alerts lack field verification."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

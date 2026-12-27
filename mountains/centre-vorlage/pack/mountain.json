@@ -1,0 +1,242 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "centre-vorlage",
+  "slug": "centre-vorlage",
+  "name": "Centre Vorlage",
+  "region": "Ice Coast",
+  "state": "Québec",
+  "country": "CA",
+  "website": "https://centrevorlage.ca/",
+  "center": [
+    45.64482,
+    -75.9381
+  ],
+  "bounds": [
+    -76.01506511171486,
+    45.59083617355441,
+    -75.86113488828515,
+    45.6988038264456
+  ],
+  "timezone": "America/Toronto",
+  "projection": {
+    "origin": [
+      45.64482,
+      -75.9381
+    ],
+    "metersPerDegree": [
+      111144.4,
+      77957.4
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 244,
+    "base_m": 112
+  },
+  "stats": {
+    "lifts": 4,
+    "trails": 22,
+    "vertical_m": 132,
+    "trailLength_km": 7.1,
+    "easy": 3,
+    "intermediate": 11,
+    "advanced": 5,
+    "expert": 1,
+    "glades": 1,
+    "lit": 0,
+    "longestRun_m": 737,
+    "areas": 1
+  },
+  "nightSkiing": {
+    "available": null,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Chalet",
+      "point": [
+        279,
+        -133
+      ]
+    },
+    {
+      "name": "Summit",
+      "point": [
+        -341,
+        225
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        -22,
+        -103
+      ],
+      "elevation_m": 144.19354838709677,
+      "eye": [
+        1304,
+        748,
+        -332
+      ],
+      "icon": "peak",
+      "width_m": 1924,
+      "narrow": {
+        "target": [
+          3,
+          -121
+        ],
+        "elevation_m": 147.4193548387097,
+        "eye": [
+          471,
+          1248,
+          -1469
+        ]
+      }
+    },
+    {
+      "name": "Chalet",
+      "target": [
+        268,
+        -127
+      ],
+      "elevation_m": 117.74193548387098,
+      "eye": [
+        330,
+        213,
+        -66
+      ],
+      "icon": "camera",
+      "width_m": 498
+    },
+    {
+      "name": "Pitch",
+      "target": [
+        -6,
+        -38
+      ],
+      "elevation_m": 173.22580645161293,
+      "eye": [
+        1326,
+        1700,
+        -338
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2728
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        -6,
+        -38
+      ],
+      "elevation_m": 173.22580645161293,
+      "eye": [
+        0,
+        5700,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 7125
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        45.642796,
+        -75.942474
+      ],
+      "elevation_m": 244
+    },
+    "base": {
+      "coordinates": [
+        45.646017,
+        -75.934521
+      ],
+      "elevation_m": 118
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Lidar from NRCan HRDEM. Contains information licensed under the Open Government Licence – Canada",
+      "url": "https://open.canada.ca/data/dataset/957782bf-847c-4644-a757-e383c0057995",
+      "license": "OGL-Canada-2.0"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS",
+      "url": "https://registry.opendata.aws/terrain-tiles/"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T14:15:00.000Z",
+    "by": "Wave 59 · convert/export.mjs",
+    "osm": "2026-12-27T14:00:00Z",
+    "elevation": [
+      "https://canelevation-dem.s3.ca-central-1.amazonaws.com/hrdem-lidar/QC-600020_35_Outaouais_Gatineau_MTM9_2020-1m-dtm.tif",
+      "https://canelevation-dem.s3.ca-central-1.amazonaws.com/hrdem-lidar/NRCAN-Riviere_Outaouais_2020-1m-dtm.tif",
+      "https://canelevation-dem.s3.ca-central-1.amazonaws.com/hrdem-lidar/VILLE_OTTAWA-Ottawa_Gatineau_2020-1m-dtm.tif",
+      "https://canelevation-dem.s3.ca-central-1.amazonaws.com/hrdem-lidar/NRCAN-Riviere_Outaouais_2019-1m-dtm.tif",
+      "https://canelevation-dem.s3.ca-central-1.amazonaws.com/hrdem-lidar/QC-2015_600014-47_MTM09-1m-dtm.tif"
+    ],
+    "warnings": [
+      "Operations and waits are illustrative. Stream coverage may be incomplete. Check local closures and access."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

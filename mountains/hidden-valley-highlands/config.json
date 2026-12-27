@@ -1,0 +1,196 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "hidden-valley-highlands",
+  "name": "Hidden Valley Highlands Ski Area",
+  "slug": "hidden-valley-highlands",
+  "region": "Ice Coast",
+  "state": "Ontario",
+  "country": "CA",
+  "website": "https://skihiddenvalley.ca/",
+  "center": [
+    45.35457,
+    -79.13223
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -79.13697,
+    45.35078,
+    -79.12804,
+    45.35852
+  ],
+  "elevation": {
+    "summit_m": 386,
+    "base_m": 286
+  },
+  "lifts": {
+    "88981352": {
+      "name": "Iroquois Quad Chair",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "88981354": {
+      "name": "Bigwin Quad Chair",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "257957174": {
+      "name": "Algonquin Quad Chair",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "257957175": {
+      "name": "Handle Tow",
+      "archetype": "surface",
+      "surface": "rope",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "trails": {
+    "1419295125": {
+      "glade": true
+    }
+  },
+  "lodges": {
+    "88981353": {
+      "name": "Hidden Valley Chalet",
+      "description": "Partway up the Bigwin side beside the parking area.",
+      "dining": "Tickets upstairs, cafeteria below and rentals at snow level.",
+      "services": "1655 Hidden Valley Road, Huntsville",
+      "url": "https://skihiddenvalley.ca/"
+    }
+  },
+  "places": {
+    "Iroquois · Top": {
+      "kind": "station",
+      "coordinates": [
+        45.356406,
+        -79.134017
+      ]
+    }
+  },
+  "roads": [
+    "Valley Road",
+    "Ski Club Road",
+    "Highway 60",
+    "Hidden Valley Road"
+  ],
+  "areas": [
+    {
+      "name": "Chalet",
+      "coordinates": [
+        45.356073,
+        -79.129703
+      ]
+    },
+    {
+      "name": "Top",
+      "coordinates": [
+        45.356406,
+        -79.134017
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        20,
+        0
+      ],
+      "elevation_m": 333.8709677419355,
+      "eye": [
+        1250,
+        900,
+        170
+      ],
+      "icon": "peak",
+      "width_m": 1937,
+      "narrow": {
+        "target": [
+          28,
+          -55
+        ],
+        "elevation_m": 333.8709677419355,
+        "eye": [
+          1868,
+          1364,
+          258
+        ]
+      }
+    },
+    {
+      "name": "Chalet",
+      "target": [
+        190,
+        -165
+      ],
+      "elevation_m": 313.2258064516129,
+      "eye": [
+        260,
+        320,
+        290
+      ],
+      "icon": "camera",
+      "width_m": 630
+    },
+    {
+      "name": "Pitch",
+      "target": [
+        20,
+        0
+      ],
+      "elevation_m": 333.8709677419355,
+      "eye": [
+        1250,
+        1900,
+        170
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2851
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        20,
+        0
+      ],
+      "elevation_m": 333.8709677419355,
+      "eye": [
+        0,
+        5700,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 7125
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        45.356406,
+        -79.134017
+      ],
+      "elevation_m": 386
+    },
+    "base": {
+      "coordinates": [
+        45.354498,
+        -79.129754
+      ],
+      "elevation_m": 288
+    },
+    "nws": null
+  }
+}

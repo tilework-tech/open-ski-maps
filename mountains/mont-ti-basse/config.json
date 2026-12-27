@@ -1,0 +1,204 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "mont-ti-basse",
+  "name": "Mont Ti-Basse",
+  "slug": "mont-ti-basse",
+  "region": "Ice Coast",
+  "state": "Québec",
+  "country": "CA",
+  "website": "https://www.monttibasse.com/",
+  "center": [
+    49.28902,
+    -68.17151
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -68.17718,
+    49.28568,
+    -68.16631,
+    49.29292
+  ],
+  "elevation": {
+    "summit_m": 180,
+    "base_m": 63
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "lifts": {
+    "1055465094": {
+      "name": "Téléski double",
+      "archetype": "surface",
+      "surface": "t-bar",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "1055465095": {
+      "name": "Télésiège quadruple",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "1471448566": null,
+    "1471448569": {
+      "name": "Téléski simple",
+      "archetype": "surface",
+      "surface": "platter",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "1471448576": {
+      "name": "Tubing tow",
+      "archetype": "surface",
+      "surface": "rope",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "trails": {
+    "1471448581": {
+      "glade": true
+    }
+  },
+  "lodges": {
+    "80867011": {
+      "name": "Chalet du Mont Ti-Basse",
+      "description": "Between the quad and T-bar loading areas.",
+      "dining": "Restaurant and bar with weekend breakfast.",
+      "services": "20 chemin du Mont-Tibasse, Baie-Comeau",
+      "url": "https://www.monttibasse.com/"
+    }
+  },
+  "places": {
+    "Télésiège quadruple · Summit": {
+      "kind": "station",
+      "coordinates": [
+        49.286287,
+        -68.174259
+      ]
+    }
+  },
+  "roads": [
+    "Route 138",
+    "Chemin Roland Munger",
+    "Boulevard Comeau",
+    "Route Trans-Québec–Labrador",
+    "Avenue du Labrador"
+  ],
+  "areas": [
+    {
+      "name": "Chalet",
+      "coordinates": [
+        49.28964,
+        -68.167867
+      ]
+    },
+    {
+      "name": "Summit",
+      "coordinates": [
+        49.286287,
+        -68.174259
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        -26,
+        5
+      ],
+      "elevation_m": 98.38709677419354,
+      "eye": [
+        1160,
+        800,
+        -656
+      ],
+      "icon": "peak",
+      "width_m": 1943,
+      "narrow": {
+        "target": [
+          -55,
+          -48
+        ],
+        "elevation_m": 137.0967741935484,
+        "eye": [
+          1480,
+          1190,
+          -838
+        ]
+      }
+    },
+    {
+      "name": "Chalet",
+      "target": [
+        263,
+        -70
+      ],
+      "elevation_m": 79.0322580645161,
+      "eye": [
+        261,
+        190,
+        -148
+      ],
+      "icon": "camera",
+      "width_m": 444
+    },
+    {
+      "name": "Pitch",
+      "target": [
+        0,
+        65
+      ],
+      "elevation_m": 121.61290322580646,
+      "eye": [
+        740,
+        1700,
+        -419
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2376
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        0,
+        65
+      ],
+      "elevation_m": 121.61290322580646,
+      "eye": [
+        0,
+        5700,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 7125
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        49.286287,
+        -68.174259
+      ],
+      "elevation_m": 180
+    },
+    "base": {
+      "coordinates": [
+        49.28964,
+        -68.167867
+      ],
+      "elevation_m": 64
+    },
+    "nws": null
+  }
+}

@@ -1,0 +1,26 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"lodges": [
+{"id":"lodge-way-848006228","name":"Chalet Belle Neige","point":[399,67],"description":"At the foot of Quad 1 and La Fenster in Val-Morin.","dining":"Collect online tickets at the outdoor kiosks.","services":"6820 route 117, Val-Morin","url":"https://www.belleneige.com/"},
+{"id":"lodge-way-848667392","name":"Le Refuge","point":[-229,-103],"description":"Near the top of La Fenster.","dining":"Check availability at the main chalet.","services":"Upper mountain, Val-Morin","url":"https://www.belleneige.com/"}
+],
+"places": [
+{"id":"station-258790457","name":"La Fenster summit","kind":"station","point":[-241,-61]}
+],
+"buildings": [
+{"name":"Chalet Belle Neige","path":[[379,63],[388,77],[379,83],[383,90],[394,83],[398,88],[406,83],[409,88],[424,79],[419,70],[423,68],[410,47],[405,50],[398,38],[392,42],[395,48],[387,53],[389,57],[379,63]]},
+{"path":[[355,89],[362,100],[378,90],[372,80],[368,82],[366,78],[359,82],[362,86],[355,89]]},
+{"path":[[334,-87],[344,-78],[352,-87],[342,-96],[334,-87]]},
+{"name":"Le Refuge","path":[[-235,-105],[-234,-99],[-224,-101],[-225,-106],[-235,-105]]},
+{"path":[[318,-141],[324,-131],[334,-137],[328,-147],[318,-141]]},
+{"path":[[124,-282],[122,-280],[124,-277],[126,-279],[124,-282]]},
+{"path":[[341,-74],[340,-71],[343,-70],[344,-74],[341,-74]]},
+{"path":[[260,-92],[259,-91],[261,-89],[262,-91],[260,-92]]},
+{"path":[[331,-48],[330,-47],[331,-46],[332,-47],[331,-48]]},
+{"path":[[308,-5],[307,-2],[314,-1],[314,-4],[308,-5]]},
+{"path":[[309,-14],[309,-7],[312,-6],[313,-13],[309,-14]]},
+{"path":[[276,65],[274,72],[280,73],[281,66],[276,65]]},
+{"path":[[-242,-66],[-242,-64],[-239,-64],[-239,-66],[-242,-66]]}
+]
+}
