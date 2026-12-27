@@ -56,6 +56,22 @@ test("maps with gap fill or footprints credit those sources too", () => {
   assert.match(credit("marble-mountain"), /NRCan MRDEM, 30 m.*OGL-Canada/);
   assert.doesNotMatch(credit("mont-ste-marie"), /Open Government Licence/);
 });
+test("maps add no source without an open license beyond the known ones", () => {
+  // Public agencies, and one dining guide that is cited for facts.
+  const known = [
+    "https://registry.opendata.aws/terrain-tiles/",
+    "https://gis-fema.hub.arcgis.com/pages/usa-structures",
+    "https://maps.vcgi.vermont.gov/",
+    "https://services1.arcgis.com/BkFxaEFNwHqX3tAw/",
+    "https://killingtonpico.org/dining-menus/",
+  ];
+  const unlicensed = mountains.flatMap((m) =>
+    m.attribution
+      .filter((a) => !a.license && !known.some((k) => a.url.startsWith(k)))
+      .map((a) => `${m.slug}: ${a.text} (${a.url})`),
+  );
+  assert.deepEqual(unlicensed, []);
+});
 const hour = 3600;
 function model() {
   const now = Math.floor(Date.now() / 1000 / hour) * hour,

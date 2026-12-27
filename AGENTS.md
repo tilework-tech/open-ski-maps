@@ -5,7 +5,7 @@ Public, MIT-licensed 3D ski maps. [README.md](README.md) lists folders and comma
 ## Rules
 
 - This repository is public. Never commit keys, account IDs, internal links or personal contact details. Deployment values are GitHub Actions variables.
-- Never invent map data. Every feature needs a real `source`. Do not copy resort data. Keep OpenStreetMap-derived data in separate files marked ODbL, never in the MIT layers.
+- Never invent map data. Every feature needs a real `source`. Do not copy resort data. Do not copy coordinates or ratings from commercial trail apps. Credit every source with its license. `test/credits.test.mjs` fails when a new credit has no license, but it cannot find a source that nobody credited. Keep OpenStreetMap-derived data in separate files marked ODbL, never in the MIT layers.
 - Run `npm test`, `npm run check:mountains`, `npm run lint` and `npm run build` before you finish.
 - Commit with `NORI_CHAT_RESOLVER=none git commit`, so that no internal link reaches this public repository.
 - Deploy only with the `deploy` workflow, run manually from `main`. Never sync files to the bucket from a computer.
