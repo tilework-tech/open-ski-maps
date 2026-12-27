@@ -1,0 +1,18 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"lodges": [
+{"id":"lodge-way-772232753","name":"Chalet principal","point":[-281,-902],"description":"Near the foot of the quad, at the resort entrance.","dining":"Bar le Sous-Bois is upstairs. Ticket kiosks are outside.","services":"1989, route du Massif-du-Sud, Saint-Philémon","url":"https://massifdusud.net/fr"}
+],
+"places": [
+{"id":"station-200643595","name":"Sommet principal","kind":"station","point":[-229,789]}
+],
+"buildings": [
+{"path":[[-582,-802],[-578,-783],[-553,-789],[-558,-808],[-582,-802]]},
+{"name":"Chalet principal","path":[[-297,-906],[-298,-886],[-262,-885],[-261,-916],[-283,-917],[-283,-905],[-297,-906]]},
+{"path":[[-722,-904],[-712,-907],[-709,-897],[-719,-894],[-722,-904]]},
+{"path":[[-694,-911],[-692,-902],[-680,-905],[-682,-913],[-688,-911],[-688,-913],[-694,-911]]},
+{"path":[[-651,-920],[-648,-910],[-636,-913],[-638,-920],[-643,-919],[-644,-922],[-651,-920]]},
+{"path":[[-203,818],[-202,826],[-191,824],[-192,816],[-203,818]]}
+]
+}

@@ -1,0 +1,32 @@
+[
+  {
+    "id": "mont-orignal-1",
+    "targetType": "lodge",
+    "targetId": "846920983",
+    "title": "At the base",
+    "body": "Look for the main chalet at the foot of the detachable six-seat chair. Lockers, food and restrooms are available on operating days.",
+    "category": "tip",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T12:57:00Z"
+  },
+  {
+    "id": "mont-orignal-2",
+    "targetType": "lodge",
+    "targetId": "846920983",
+    "title": "Touring ticket",
+    "body": "A touring ticket covers the designated climb and excludes the chairlift. Check posted descent routes. Off-piste skiing on private land is prohibited.",
+    "category": "access",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T12:57:00Z"
+  },
+  {
+    "id": "mont-orignal-3",
+    "targetType": "lodge",
+    "targetId": "846920983",
+    "title": "Map limits",
+    "body": "Stream coverage may be incomplete. Tracks may cross private land. Slope and cliff estimates are unverified. Check current conditions and closures with the resort.",
+    "category": "hazard",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T12:57:00Z"
+  }
+]

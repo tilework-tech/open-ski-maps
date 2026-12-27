@@ -1,0 +1,254 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "blue-mountain",
+  "slug": "blue-mountain",
+  "name": "Blue Mountain Ski Resort",
+  "region": "Ice Coast",
+  "state": "Ontario",
+  "country": "CA",
+  "website": "https://www.bluemountain.ca",
+  "center": [
+    44.49902,
+    -80.31711
+  ],
+  "bounds": [
+    -80.39255228036866,
+    44.445025291481436,
+    -80.24166771963134,
+    44.55301470851857
+  ],
+  "timezone": "America/Toronto",
+  "projection": {
+    "origin": [
+      44.49902,
+      -80.31711
+    ],
+    "metersPerDegree": [
+      111122,
+      79531
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 453,
+    "base_m": 230
+  },
+  "stats": {
+    "lifts": 13,
+    "trails": 66,
+    "vertical_m": 223,
+    "trailLength_km": 34.3,
+    "easy": 18,
+    "intermediate": 28,
+    "advanced": 11,
+    "expert": 10,
+    "glades": 3,
+    "lit": 49,
+    "longestRun_m": 1594,
+    "areas": 3
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Lodge",
+      "point": [
+        793,
+        147
+      ]
+    },
+    {
+      "name": "Summit",
+      "point": [
+        -323,
+        206
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        18,
+        -32
+      ],
+      "elevation_m": 279.03225806451616,
+      "eye": [
+        2221,
+        1953,
+        -1835
+      ],
+      "icon": "peak",
+      "width_m": 4351,
+      "narrow": {
+        "target": [
+          61,
+          291
+        ],
+        "elevation_m": 216.4516129032258,
+        "eye": [
+          2477,
+          3165,
+          1624
+        ]
+      }
+    },
+    {
+      "name": "Lodge",
+      "target": [
+        794,
+        148
+      ],
+      "elevation_m": 262.90322580645164,
+      "eye": [
+        350,
+        540,
+        -752
+      ],
+      "icon": "camera",
+      "width_m": 1237
+    },
+    {
+      "name": "Pitch",
+      "target": [
+        -10,
+        40
+      ],
+      "elevation_m": 343.5483870967742,
+      "eye": [
+        0,
+        2650,
+        -1030
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 3554
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        -10,
+        40
+      ],
+      "elevation_m": 343.5483870967742,
+      "eye": [
+        0,
+        5100,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 6375
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        44.497166,
+        -80.321171
+      ],
+      "elevation_m": 447
+    },
+    "base": {
+      "coordinates": [
+        44.497697,
+        -80.307139
+      ],
+      "elevation_m": 234
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Forest gaps filled from ESA WorldCover 2021 v200",
+      "url": "https://esa-worldcover.org/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Lidar from NRCan HRDEM. Contains information licensed under the Open Government Licence – Canada",
+      "url": "https://open.canada.ca/data/dataset/957782bf-847c-4644-a757-e383c0057995",
+      "license": "OGL-Canada-2.0"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS",
+      "url": "https://registry.opendata.aws/terrain-tiles/"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Lidar gaps filled from the Ontario DTM. Contains information licensed under the Open Government Licence – Ontario",
+      "url": "https://data.ontario.ca/dataset/ontario-digital-terrain-model-lidar-derived",
+      "license": "Open Government Licence – Ontario"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T12:00:00.000Z",
+    "by": "convert/convert.mjs",
+    "osm": "2026-12-27T11:53:00Z",
+    "elevation": [
+      "https://canelevation-dem.s3.ca-central-1.amazonaws.com/hrdem-lidar/ON-Lake_Huron_2022-1m-dtm.tif",
+      "https://canelevation-dem.s3.ca-central-1.amazonaws.com/hrdem-lidar/ON-Georgian_Bay_2022-1m-dtm.tif",
+      "https://canelevation-dem.s3.ca-central-1.amazonaws.com/hrdem-lidar/ON-Huron_GeorgianBay_spring_2023-1m-dtm.tif",
+      "https://canelevation-dem.s3.ca-central-1.amazonaws.com/hrdem-lidar/NRCAN-Collingwood-1m-dtm.tif",
+      "https://ws.geoservices.lrc.gov.on.ca/arcgis5/rest/services/Elevation/Ontario_DTM_LidarDerived/ImageServer/exportImage?bbox=548528%2C4931774%2C548668%2C4932014&bboxSR=26917&imageSR=26917&size=140%2C240&format=tiff&pixelType=F32&interpolation=RSP_BilinearInterpolation&f=image",
+      "https://ws.geoservices.lrc.gov.on.ca/arcgis5/rest/services/Elevation/Ontario_DTM_LidarDerived/ImageServer/exportImage?bbox=555484%2C4931302%2C556164%2C4932024&bboxSR=26917&imageSR=26917&size=680%2C722&format=tiff&pixelType=F32&interpolation=RSP_BilinearInterpolation&f=image",
+      "https://ws.geoservices.lrc.gov.on.ca/arcgis5/rest/services/Elevation/Ontario_DTM_LidarDerived/ImageServer/exportImage?bbox=558744%2C4931630%2C559140%2C4932064&bboxSR=26917&imageSR=26917&size=396%2C434&format=tiff&pixelType=F32&interpolation=RSP_BilinearInterpolation&f=image"
+    ],
+    "warnings": [
+      "Status and waits are illustrative. Terrain flags and winter route access are unverified."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

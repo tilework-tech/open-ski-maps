@@ -1,0 +1,25 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"392650004","name":"Alley Cat","difficulty":"advanced","path":[[112,235],[104,182],[87,130],[83,94],[71,50],[61,27]],"lit":false,"glade":false,"length_m":224,"drop_m":62,"maxSlope_deg":27},
+{"id":"392650005","name":"Beginner's Luck","difficulty":"novice","path":[[-151,-355],[-159,-364],[-161,-368],[-161,-372],[-160,-376],[-154,-381],[-150,-382],[-142,-383],[-129,-383]],"lit":false,"glade":false,"length_m":58,"drop_m":5,"maxSlope_deg":17},
+{"id":"392650006","name":"Easy Way","difficulty":"easy","path":[[-179,-81],[-165,-96],[-160,-104],[-157,-109],[-153,-113],[-150,-118],[-141,-173],[-138,-183],[-138,-201],[-135,-212],[-131,-228],[-127,-239],[-121,-250]],"lit":false,"glade":false,"length_m":185,"drop_m":17,"maxSlope_deg":11},
+{"id":"392650007","name":"Lower Omigosh","difficulty":"intermediate","path":[[64,7],[54,-6],[32,-30],[16,-70],[-2,-99],[-8,-114],[-17,-146],[-35,-185],[-59,-206],[-121,-250]],"lit":false,"glade":false,"length_m":331,"drop_m":53,"maxSlope_deg":13},
+{"id":"392650008","name":"Lower Snowbird","difficulty":"intermediate","path":[[125,234],[112,235],[96,239],[52,254],[13,265],[7,266],[3,263],[6,246],[10,236],[15,226],[37,199],[56,157],[57,124],[66,73],[61,27],[64,7]],"lit":false,"glade":false,"length_m":406,"drop_m":66,"maxSlope_deg":26},
+{"id":"392650009","name":"Over Easy","difficulty":"easy","path":[[-157,-109],[-171,-133],[-202,-182],[-203,-188],[-202,-194],[-201,-199],[-195,-209],[-175,-223],[-166,-229],[-159,-248],[-157,-287],[-156,-295],[-152,-307],[-144,-320],[-133,-332],[-88,-362]],"lit":false,"glade":false,"length_m":320,"drop_m":36,"maxSlope_deg":21},
+{"id":"392650010","name":"Rabbit Hill","difficulty":"easy","path":[[-121,-250],[-104,-287],[-92,-334],[-88,-362],[-82,-403]],"lit":false,"glade":false,"length_m":161,"drop_m":23,"maxSlope_deg":12},
+{"id":"392650011","name":"Rock Island Run","difficulty":"intermediate","path":[[132,218],[139,217],[144,215],[147,210],[153,195],[156,169],[159,164],[161,152],[160,124],[155,97],[129,57],[117,44],[105,32],[95,24],[64,7]],"lit":false,"glade":false,"length_m":273,"drop_m":66,"maxSlope_deg":18},
+{"id":"392650012","name":"Short N Sweet","difficulty":"intermediate","path":[[57,124],[27,125],[21,124],[16,120],[2,103],[-14,65],[-37,36],[-45,21]],"lit":false,"glade":false,"length_m":164,"drop_m":31,"maxSlope_deg":18},
+{"id":"392650013","name":"Turkey Trot","difficulty":"easy","path":[[-100,13],[-115,0],[-127,-9],[-139,-21],[-153,-46],[-159,-69],[-158,-84],[-156,-97],[-157,-109]],"lit":false,"glade":false,"length_m":146,"drop_m":16,"maxSlope_deg":20},
+{"id":"392650014","name":"Upper Omigosh","difficulty":"advanced","path":[[185,388],[185,380],[184,372],[175,340],[173,324],[173,299],[175,267],[175,244],[159,164]],"lit":false,"glade":false,"length_m":243,"drop_m":84,"maxSlope_deg":25},
+{"id":"392650015","name":"Upper Snowbird","difficulty":"intermediate","path":[[174,417],[182,416],[188,411],[190,403],[189,395],[185,388],[178,383],[170,381],[162,381],[146,382],[115,391],[80,412],[57,422],[41,424],[34,420],[30,413],[28,405],[29,397],[34,382],[68,329],[93,278],[113,247],[125,234],[131,225],[132,221],[132,218]],"lit":false,"glade":false,"length_m":444,"drop_m":75,"maxSlope_deg":25},
+{"id":"392650016","name":"Upper Turkey Trot","difficulty":"easy","path":[[64,7],[58,8],[35,4],[19,-2],[8,-4],[-3,-1],[-19,8],[-29,15],[-45,21],[-77,21],[-100,13]],"lit":false,"glade":false,"length_m":175,"drop_m":21,"maxSlope_deg":16},
+{"id":"392650017","name":"Wild Cat Glade","difficulty":"intermediate","path":[[57,124],[54,115],[43,100],[36,85],[28,52],[19,28],[5,7],[-3,-1]],"lit":false,"glade":true,"length_m":144,"drop_m":26,"maxSlope_deg":19},
+{"id":"392650018","name":"Wolf Creek Hollow","difficulty":"novice","path":[[-59,-309],[-49,-305],[-44,-305],[-34,-312],[-26,-326],[-25,-337],[-27,-343],[-36,-349],[-43,-350]],"lit":false,"glade":false,"length_m":80,"drop_m":6,"maxSlope_deg":19},
+{"id":"1246997453","name":"Cat Cage Terrain Park","difficulty":"intermediate","path":[[-19,8],[-70,-46],[-115,0]],"lit":false,"glade":false,"length_m":140,"drop_m":13,"maxSlope_deg":18},
+{"id":"1246997454","name":"Richard's Run","difficulty":"intermediate","path":[[21,124],[12,137],[-20,149],[-60,77],[-77,21]],"lit":false,"glade":false,"length_m":194,"drop_m":32,"maxSlope_deg":18},
+{"id":"1525544752","name":"The Meadows","difficulty":"intermediate","path":[[174,417],[103,452],[59,467],[14,476],[-18,474],[-63,458],[-115,428],[-139,401],[-158,358],[-168,297],[-171,241],[-169,195],[-158,153],[-142,122],[-112,80],[-96,56],[-84,36],[-77,21]],"lit":false,"glade":false,"length_m":777,"drop_m":158,"maxSlope_deg":21},
+{"id":"1246997490","name":"Wild Cat Glade","difficulty":"intermediate","path":[[30,17],[-8,28],[-16,35],[28,114],[41,117],[56,111],[62,79],[58,41],[48,19],[30,17]],"area":true,"glade":true}
+]
+}

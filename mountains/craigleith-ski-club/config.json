@@ -1,0 +1,224 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "craigleith-ski-club",
+  "name": "Craigleith Ski Club",
+  "slug": "craigleith-ski-club",
+  "region": "Ice Coast",
+  "state": "Ontario",
+  "country": "CA",
+  "website": "https://craigleith.com/",
+  "center": [
+    44.51405,
+    -80.33974
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -80.34959,
+    44.50873,
+    -80.32898,
+    44.51987
+  ],
+  "elevation": {
+    "summit_m": 443,
+    "base_m": 233
+  },
+  "lifts": {
+    "204875623": null,
+    "204875625": null,
+    "205846234": {
+      "name": "Funnel Express",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": true,
+      "terminal": "plain"
+    },
+    "205846236": {
+      "name": "V-Hill",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "205846239": {
+      "name": "Comet",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": true,
+      "terminal": "plain"
+    },
+    "205846241": {
+      "name": "National",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": true,
+      "terminal": "plain"
+    },
+    "205846244": {
+      "name": "Little John",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "205846246": {
+      "name": "Zipper Carpet",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "trails": {
+    "205849828": {
+      "glade": true
+    }
+  },
+  "routes": {
+    "205854648": {
+      "name": "The Switchback",
+      "kind": "hike"
+    }
+  },
+  "lodges": {
+    "178914232": {
+      "name": "Base Lodge",
+      "description": "Approximate base location near Little John and the Zipper carpet.",
+      "dining": "Pick up your reserved guest ticket in the lobby.",
+      "services": "Craigleith Road, The Blue Mountains",
+      "url": "https://craigleith.com/"
+    }
+  },
+  "places": {
+    "National · Top": {
+      "kind": "station",
+      "coordinates": [
+        44.51108,
+        -80.343878
+      ]
+    }
+  },
+  "roads": [
+    "Sleepy Hollow Road",
+    "National Drive",
+    "Craigleith Road",
+    "Highway 26"
+  ],
+  "areas": [
+    {
+      "name": "Lodge",
+      "coordinates": [
+        44.51567,
+        -80.332232
+      ]
+    },
+    {
+      "name": "Summit",
+      "coordinates": [
+        44.51108,
+        -80.343878
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        66,
+        -49
+      ],
+      "elevation_m": 276.4516129032258,
+      "eye": [
+        1066,
+        1371,
+        -1642
+      ],
+      "icon": "peak",
+      "width_m": 2988,
+      "narrow": {
+        "target": [
+          178,
+          -220
+        ],
+        "elevation_m": 237.0967741935484,
+        "eye": [
+          2138,
+          2477,
+          -1731
+        ]
+      }
+    },
+    {
+      "name": "Lodge",
+      "target": [
+        595,
+        -187
+      ],
+      "elevation_m": 233.22580645161293,
+      "eye": [
+        360,
+        540,
+        -740
+      ],
+      "icon": "camera",
+      "width_m": 1230
+    },
+    {
+      "name": "Pitch",
+      "target": [
+        0,
+        0
+      ],
+      "elevation_m": 276.4516129032258,
+      "eye": [
+        0,
+        1460,
+        -1030
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2233
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        0,
+        0
+      ],
+      "elevation_m": 276.4516129032258,
+      "eye": [
+        0,
+        4100,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 5125
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        44.51108,
+        -80.343878
+      ],
+      "elevation_m": 442
+    },
+    "base": {
+      "coordinates": [
+        44.51567,
+        -80.332232
+      ],
+      "elevation_m": 236
+    },
+    "nws": null
+  },
+  "attribution": [
+    {
+      "text": "Lidar gaps filled from the Ontario DTM. Contains information licensed under the Open Government Licence – Ontario",
+      "url": "https://data.ontario.ca/dataset/ontario-digital-terrain-model-lidar-derived",
+      "license": "Open Government Licence – Ontario"
+    }
+  ]
+}

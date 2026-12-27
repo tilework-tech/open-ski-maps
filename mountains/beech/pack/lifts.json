@@ -1,0 +1,14 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"256770662","name":"Lift 6","path":[[44,-454],[39,-427],[32,-378],[23,-321],[21,-309],[8,-224],[0,-175],[-5,-139],[-14,-83],[-26,-9],[-35,52],[-43,103],[-53,163],[-60,214],[-69,269],[-78,325],[-86,375]],"archetype":"quad","seats":4,"detachable":false,"rise_m":203,"minutes":6.3,"estimated":true,"terminal":"plain"},
+{"id":"256770663","name":"Lift 7","path":[[-819,207],[-779,218],[-731,231],[-648,255],[-579,274],[-517,291],[-453,308],[-388,326],[-328,343],[-261,361],[-194,380],[-145,393],[-119,400],[-104,404]],"archetype":"quad","seats":4,"detachable":false,"rise_m":133,"minutes":5.5,"estimated":true,"terminal":"plain"},
+{"id":"256770664","name":"Lift 8","path":[[74,-479],[29,-489]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":5,"minutes":1.1,"estimated":true,"terminal":"plain"},
+{"id":"256770665","name":"Lift 5","path":[[179,-538],[174,-518],[169,-500],[159,-457],[143,-393],[126,-328],[110,-261],[92,-192],[73,-115],[49,-19],[34,43],[17,109],[-9,213],[-23,270],[-37,324],[-44,352],[-53,391]],"archetype":"quad","seats":4,"detachable":false,"rise_m":229,"minutes":7.2,"estimated":true,"terminal":"plain"},
+{"id":"256770666","name":"Lift 4","path":[[171,-437],[163,-391],[148,-309],[133,-226],[131,-215]],"archetype":"double","seats":2,"detachable":false,"rise_m":49,"minutes":1.7,"estimated":true,"terminal":"plain"},
+{"id":"256770667","name":"Lift 3","path":[[179,-435],[170,-390],[155,-307],[140,-225],[138,-215]],"archetype":"double","seats":2,"detachable":false,"rise_m":48,"minutes":1.7,"estimated":true,"terminal":"plain"},
+{"id":"256770668","name":"Lift 1","path":[[227,-462],[228,-419],[228,-361],[229,-295],[230,-238],[231,-169],[231,-114],[232,-61],[232,-11],[233,52],[234,103],[234,160],[235,219],[236,268],[236,323]],"archetype":"quad","seats":4,"detachable":false,"rise_m":136,"minutes":5.8,"estimated":true,"terminal":"plain"},
+{"id":"1249783571","name":"Tubing carpet","path":[[82,-833],[134,-677]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":17,"minutes":3.9,"estimated":true,"terminal":"plain"}
+]
+}

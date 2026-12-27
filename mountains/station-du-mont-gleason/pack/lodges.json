@@ -1,0 +1,20 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"lodges": [
+{"id":"lodge-way-397546864","name":"Chalet principal","point":[-429,-227],"description":"By the footbridge at the base. The building position is approximate.","dining":"Look for tickets beyond the bridge and rentals on the right.","services":"Tingwick · Centre-du-Québec","url":"https://www.montgleason.ca/"},
+{"id":"lodge-way-998417950","name":"Chalet du Sommet","point":[230,210],"description":"Near La Côte à Georges. Approximate location.","dining":"Winter access by ski or snowshoe. Check hours before setting out.","services":"Upper mountain","url":"https://www.montgleason.ca/"}
+],
+"places": [
+{"id":"station-258775870","name":"Sommet · Gleason","kind":"station","point":[395,147]}
+],
+"buildings": [
+{"name":"Chalet principal","path":[[-429,-241],[-425,-250],[-415,-245],[-424,-222],[-415,-218],[-421,-205],[-434,-212],[-436,-209],[-451,-218],[-438,-247],[-429,-241]]},
+{"path":[[-461,-303],[-449,-296],[-446,-302],[-458,-309],[-461,-303]]},
+{"path":[[-447,-284],[-435,-277],[-439,-265],[-451,-272],[-447,-284]]},
+{"path":[[-457,-377],[-424,-373],[-425,-342],[-434,-343],[-434,-359],[-459,-362],[-457,-377]]},
+{"name":"Chalet du Sommet","path":[[223,211],[224,218],[232,220],[239,216],[238,205],[229,201],[226,204],[228,207],[223,211]]},
+{"path":[[-423,286],[-431,320],[-428,320],[-430,326],[-423,328],[-413,288],[-423,286]]},
+{"path":[[-438,352],[-438,365],[-426,365],[-427,352],[-438,352]]}
+]
+}

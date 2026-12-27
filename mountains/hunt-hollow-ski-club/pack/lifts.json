@@ -1,0 +1,9 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"256591294","name":"Summit Express","path":[[355,-328],[327,-302],[284,-261],[254,-234],[177,-162],[118,-107],[60,-54],[40,-35],[24,-20],[-15,16],[-78,75],[-152,144],[-193,182],[-231,218],[-265,249],[-272,256],[-274,257],[-295,277]],"archetype":"triple","seats":3,"detachable":false,"rise_m":228,"minutes":6.7,"estimated":true,"terminal":"plain"},
+{"id":"256591295","name":"T-Bar","path":[[304,-421],[288,-412],[248,-390],[196,-362],[144,-335],[118,-320],[114,-318],[98,-309]],"archetype":"surface","surface":"t-bar","seats":2,"detachable":false,"rise_m":39,"minutes":1.7,"estimated":true,"terminal":"plain"},
+{"id":"1026519030","name":"Double Chair","path":[[371,-311],[338,-280],[292,-235],[237,-183],[180,-129],[126,-77],[80,-33],[30,15],[17,27],[-28,70],[-64,104],[-112,150],[-181,216],[-233,265],[-299,329],[-345,372],[-356,382]],"archetype":"double","seats":2,"detachable":false,"rise_m":245,"minutes":7.5,"estimated":true,"terminal":"plain"}
+]
+}

@@ -1,0 +1,23 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"360399120","name":"Parc à neige · OSM 360399120","difficulty":null,"path":[[146,-298],[194,-312],[246,-311],[284,-302],[332,-276],[392,-233],[416,-173]],"lit":false,"glade":false,"length_m":340,"drop_m":63,"maxSlope_deg":19},
+{"id":"360399121","name":"Abénaquis","difficulty":"advanced","path":[[-86,-7],[-56,-8],[-4,-4],[74,9],[163,10],[253,28],[369,44]],"lit":true,"glade":false,"length_m":470,"drop_m":95,"maxSlope_deg":27},
+{"id":"360399122","name":"Beauce","difficulty":"advanced","path":[[-273,9],[-237,56],[-213,99],[-201,141],[-159,159],[-43,171],[14,184],[99,222]],"lit":false,"glade":false,"length_m":488,"drop_m":141,"maxSlope_deg":41},
+{"id":"360399123","name":"Bellechasse","difficulty":"advanced","path":[[-374,-189],[-361,-209],[-317,-238],[-282,-247],[-165,-258],[-118,-277],[-46,-320],[-17,-336],[12,-337],[40,-322],[94,-306],[146,-298],[169,-283],[241,-195]],"lit":true,"glade":false,"length_m":717,"drop_m":98,"maxSlope_deg":22},
+{"id":"360399124","name":"Chaudière","difficulty":"easy","path":[[-414,14],[-446,-7],[-467,-13],[-486,-19],[-518,-31],[-532,-49],[-532,-73],[-506,-112],[-477,-136],[-407,-175],[-374,-189],[-314,-193],[-222,-186],[-156,-181],[-53,-154],[-4,-161],[34,-156],[85,-125],[120,-127],[175,-158],[216,-186],[241,-195]],"lit":true,"glade":false,"length_m":1020,"drop_m":146,"maxSlope_deg":15},
+{"id":"360399126","name":"Etchemin","difficulty":"easy","path":[[241,-195],[282,-182],[356,-127],[392,-95],[472,-21],[579,83],[570,120]],"lit":true,"glade":false,"length_m":488,"drop_m":87,"maxSlope_deg":15},
+{"id":"360399127","name":"Gilles Audet","difficulty":"advanced","path":[[-213,99],[-143,114],[-1,122],[97,114],[168,128],[204,116],[264,136],[336,145]],"lit":false,"glade":false,"length_m":576,"drop_m":135,"maxSlope_deg":30},
+{"id":"360399128","name":"La Québécoise","difficulty":"intermediate","path":[[-315,-50],[-306,-89],[-273,-122],[-224,-136],[-199,-142]],"lit":false,"glade":false,"length_m":171,"drop_m":46,"maxSlope_deg":23},
+{"id":"360399129","name":"Les Pionniers","difficulty":"easy","path":[[-222,-186],[-210,-153],[-199,-142],[-180,-121],[-114,-97],[-59,-75],[11,-71],[97,-67],[212,-53],[241,-61],[264,-83],[290,-114],[325,-111],[392,-95]],"lit":true,"glade":false,"length_m":699,"drop_m":122,"maxSlope_deg":18},
+{"id":"360399130","name":"Marie-Michèle Gagnon","difficulty":"advanced","path":[[-414,14],[-396,2],[-341,-1],[-273,9],[-95,33],[-33,39],[138,58],[287,76],[401,91],[477,102]],"lit":true,"glade":false,"length_m":932,"drop_m":223,"maxSlope_deg":31},
+{"id":"360399131","name":"Passe Partout","difficulty":"easy","path":[[316,-245],[343,-236],[401,-188],[416,-173],[477,-113],[562,-19],[620,42],[621,73]],"lit":false,"glade":false,"length_m":460,"drop_m":78,"maxSlope_deg":15},
+{"id":"360399132","name":"Saint-Léon","difficulty":"expert","path":[[-358,74],[-324,111],[-213,195],[-85,292]],"lit":false,"glade":false,"length_m":389,"drop_m":166,"maxSlope_deg":40},
+{"id":"360399133","name":"Saint-Odilon","difficulty":"intermediate","path":[[-414,14],[-451,31],[-474,51],[-486,71],[-505,147],[-506,203],[-508,232],[-500,262],[-436,298],[-400,301],[-369,295],[-272,271],[-239,274],[-185,311],[-152,324],[-113,312],[-85,292],[-65,279],[-18,262],[20,230],[55,222],[99,222],[110,223],[154,246],[183,233],[242,205],[307,156],[336,145],[386,127],[388,126],[477,102],[523,97],[570,120]],"lit":false,"glade":false,"length_m":1486,"drop_m":234,"maxSlope_deg":31},
+{"id":"360399134","name":"Sainte-Germaine","difficulty":"expert","path":[[-368,82],[-374,97],[-371,124],[-352,158],[-239,274]],"lit":false,"glade":false,"length_m":271,"drop_m":116,"maxSlope_deg":40},
+{"id":"360399135","name":"Érablière","difficulty":"intermediate","path":[[212,-53],[280,-27],[322,-8],[352,21],[369,44],[384,64],[415,77],[477,102]],"lit":true,"glade":false,"length_m":325,"drop_m":78,"maxSlope_deg":24},
+{"id":"360399136","name":"Érablière","difficulty":"intermediate","path":[[-467,-13],[-429,-37],[-376,-48],[-315,-50],[-266,-41],[-241,-71],[-204,-108],[-180,-121]],"lit":true,"glade":false,"length_m":337,"drop_m":63,"maxSlope_deg":21},
+{"id":"360399137","name":"Étienne Lecours","difficulty":"advanced","path":[[-266,-41],[-212,-41],[-86,-7],[-33,39]],"lit":true,"glade":false,"length_m":271,"drop_m":91,"maxSlope_deg":28}
+]
+}

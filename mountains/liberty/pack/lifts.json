@@ -1,0 +1,14 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"256655964","name":"Alpine Quad","path":[[-549,-358],[-517,-326],[-484,-294],[-444,-254],[-389,-200],[-333,-145],[-280,-92],[-227,-41],[-203,-17],[-171,15],[-120,66],[-75,110],[-45,139],[-34,150]],"archetype":"quad","seats":4,"detachable":false,"rise_m":171,"minutes":5.4,"estimated":true,"terminal":"plain"},
+{"id":"256655965","name":"Dipsy Quad","path":[[-488,-446],[-458,-431],[-405,-408],[-346,-380],[-284,-352],[-220,-322],[-156,-292],[-87,-260],[-28,-233],[31,-206]],"archetype":"quad","seats":4,"detachable":false,"rise_m":71,"minutes":4.2,"estimated":true,"terminal":"plain"},
+{"id":"256655966","name":"First Class Carpet","path":[[-470,-464],[-417,-440]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":6,"minutes":1.4,"estimated":true,"terminal":"plain"},
+{"id":"256655967","name":"First Class Quad","path":[[-448,-521],[-414,-510],[-361,-492],[-282,-467],[-208,-442],[-140,-420],[-107,-409]],"archetype":"quad","seats":4,"detachable":false,"rise_m":33,"minutes":2.6,"estimated":true,"terminal":"plain"},
+{"id":"256655968","name":"Snow Cat Alley","path":[[-433,-569],[-406,-561]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":2,"minutes":0.7,"estimated":true,"terminal":"plain"},
+{"id":"256656002","name":"Eastwind Quad","path":[[500,292],[467,291],[407,291],[344,291],[275,290],[195,290],[116,290],[56,289],[-29,289]],"archetype":"quad","seats":4,"detachable":false,"rise_m":158,"minutes":4,"estimated":true,"terminal":"plain"},
+{"id":"256656003","name":"Strata Quad","path":[[501,304],[452,307],[371,312],[291,317],[209,323],[116,329],[17,335],[-46,339],[-56,339]],"archetype":"quad","seats":4,"detachable":false,"rise_m":158,"minutes":4.2,"estimated":true,"terminal":"plain"},
+{"id":"670049360","name":"Terrain Park J-Bar","path":[[-374,-178],[-230,-36]],"archetype":"surface","seats":1,"detachable":false,"rise_m":36,"minutes":1.5,"estimated":true,"terminal":"plain","surface":"j-bar"}
+]
+}

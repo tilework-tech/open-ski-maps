@@ -1,0 +1,18 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"185225857","name":"Chair 7","path":[[-1348,254],[-1308,267],[-1251,286],[-1189,306],[-1122,328],[-1050,351],[-976,375],[-892,403],[-845,418],[-758,446],[-713,461]],"archetype":"quad","seats":4,"detachable":false,"rise_m":162,"minutes":5,"estimated":true,"terminal":"plain"},
+{"id":"185225858","name":"Chair 6","path":[[-467,82],[-439,84],[-388,87],[-326,90],[-261,94],[-195,98],[-129,102],[-54,107],[11,110],[87,115],[140,118]],"archetype":"quad","seats":4,"detachable":false,"rise_m":102,"minutes":4.5,"estimated":true,"terminal":"plain"},
+{"id":"185225860","name":"Chair 1","path":[[905,-591],[875,-559],[856,-539],[816,-494],[774,-449],[755,-427],[729,-398],[673,-338],[657,-320],[640,-301],[616,-275],[585,-241],[513,-162],[472,-117],[390,-27],[353,14],[299,73],[277,97]],"archetype":"triple","seats":3,"detachable":false,"rise_m":175,"minutes":6.9,"estimated":true,"terminal":"plain"},
+{"id":"185225864","name":"Chair 4","path":[[469,387],[438,351],[386,292],[335,235],[288,181],[258,147],[249,137]],"archetype":"triple","seats":3,"detachable":false,"rise_m":14,"minutes":2.4,"estimated":true,"terminal":"plain"},
+{"id":"185225865","name":"Chair 5","path":[[1049,319],[930,342],[849,359],[773,375],[693,392],[648,404],[552,425],[509,434],[491,438]],"archetype":"triple","seats":3,"detachable":false,"rise_m":161,"minutes":4.3,"estimated":true,"terminal":"plain"},
+{"id":"256728185","name":"Tubing Tow","path":[[920,-448],[804,-368]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":29,"minutes":3.4,"estimated":true,"terminal":"plain"},
+{"id":"256728187","name":"Unnamed rope tow","path":[[771,-675],[728,-596]],"archetype":"surface","surface":"rope","seats":1,"detachable":false,"rise_m":12,"minutes":0.7,"estimated":true,"terminal":"plain"},
+{"id":"256728188","name":"Chair 2","path":[[659,-776],[640,-743],[616,-700],[587,-648],[501,-497],[462,-428],[451,-408],[415,-344],[373,-269],[337,-205],[318,-171],[312,-162],[291,-124],[257,-64],[231,-18],[206,27],[203,32]],"archetype":"triple","seats":3,"detachable":false,"rise_m":172,"minutes":6.9,"estimated":true,"terminal":"plain"},
+{"id":"256728189","name":"Chair 3","path":[[666,-771],[649,-741],[623,-696],[593,-641],[468,-420],[423,-341],[380,-263],[344,-201],[320,-158],[299,-120],[265,-59],[236,-8],[210,37]],"archetype":"triple","seats":3,"detachable":false,"rise_m":173,"minutes":6.9,"estimated":true,"terminal":"plain"},
+{"id":"778117488","name":"Unnamed carpet · Lower","path":[[554,-864],[484,-819]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":7,"minutes":2,"estimated":true,"terminal":"plain"},
+{"id":"778117489","name":"Unnamed carpet · Middle","path":[[483,-833],[410,-781]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":9,"minutes":2.1,"estimated":true,"terminal":"plain"},
+{"id":"778117490","name":"Unnamed carpet · Upper","path":[[402,-803],[337,-737]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":7,"minutes":2.2,"estimated":true,"terminal":"plain"}
+]
+}

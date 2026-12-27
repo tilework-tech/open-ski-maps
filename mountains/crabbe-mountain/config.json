@@ -1,0 +1,220 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "crabbe-mountain",
+  "name": "Crabbe Mountain",
+  "slug": "crabbe-mountain",
+  "region": "Ice Coast",
+  "state": "New Brunswick",
+  "country": "CA",
+  "website": "https://www.crabbemountain.com/",
+  "center": [
+    46.1231,
+    -67.10681
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -67.11657,
+    46.11819,
+    -67.09871,
+    46.1291
+  ],
+  "elevation": {
+    "summit_m": 391,
+    "base_m": 150
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "lifts": {
+    "257026747": {
+      "name": "Handle Tow",
+      "archetype": "surface",
+      "surface": "rope",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "257026748": {
+      "name": "Chair Lift",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "257026749": {
+      "name": "T-Bar",
+      "archetype": "surface",
+      "surface": "t-bar",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "trails": {
+    "305573286": {
+      "difficulty": null
+    },
+    "1147670978": {
+      "difficulty": null
+    },
+    "1152576146": {
+      "difficulty": null
+    },
+    "1152576147": {
+      "difficulty": null
+    },
+    "1153394656": {
+      "difficulty": null
+    }
+  },
+  "routes": {
+    "976268041": {
+      "name": "Big Red",
+      "kind": "tour"
+    },
+    "976273648": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "1473986518": {
+      "name": "Big Red",
+      "kind": "tour"
+    }
+  },
+  "lodges": {
+    "1153394650": {
+      "name": "Crabbe Mountain Lodge",
+      "description": "Near Beginner’s Hill, above the main chair’s loading area.",
+      "dining": "Ask at the ticket counter about uphill access and posted hours.",
+      "services": "Central Hainesville, NB",
+      "url": "https://www.crabbemountain.com/"
+    }
+  },
+  "places": {
+    "Chair Lift · Top": {
+      "kind": "station",
+      "coordinates": [
+        46.120644,
+        -67.108156
+      ]
+    }
+  },
+  "roads": [
+    "Main Street",
+    "Crabbe Mountain Road",
+    "Route 104",
+    "Central Hainesville Road"
+  ],
+  "areas": [
+    {
+      "name": "Lodge",
+      "coordinates": [
+        46.119411,
+        -67.101091
+      ]
+    },
+    {
+      "name": "Summit",
+      "coordinates": [
+        46.120644,
+        -67.108156
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        -20,
+        -105
+      ],
+      "elevation_m": 192.58064516129036,
+      "eye": [
+        557,
+        1212,
+        -1932
+      ],
+      "icon": "peak",
+      "width_m": 2935,
+      "narrow": {
+        "target": [
+          -131,
+          -123
+        ],
+        "elevation_m": 235.80645161290323,
+        "eye": [
+          668,
+          2338,
+          -2431
+        ]
+      }
+    },
+    {
+      "name": "Lodge",
+      "target": [
+        440,
+        410
+      ],
+      "elevation_m": 359.6774193548387,
+      "eye": [
+        230,
+        424,
+        -590
+      ],
+      "icon": "camera",
+      "width_m": 953
+    },
+    {
+      "name": "Pitch",
+      "target": [
+        0,
+        0
+      ],
+      "elevation_m": 295.16129032258067,
+      "eye": [
+        0,
+        2080,
+        -1230
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 3021
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        0,
+        0
+      ],
+      "elevation_m": 295.16129032258067,
+      "eye": [
+        0,
+        6450,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 8063
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        46.120644,
+        -67.108156
+      ],
+      "elevation_m": 389
+    },
+    "base": {
+      "coordinates": [
+        46.12848,
+        -67.104792
+      ],
+      "elevation_m": 151
+    },
+    "nws": null
+  }
+}

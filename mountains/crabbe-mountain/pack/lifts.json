@@ -1,0 +1,9 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"257026747","name":"Handle Tow","path":[[416,472],[197,490]],"archetype":"surface","surface":"rope","seats":1,"detachable":false,"rise_m":29,"minutes":1.6,"estimated":true,"terminal":"plain"},
+{"id":"257026748","name":"Chair Lift","path":[[156,-598],[146,-564],[133,-521],[119,-472],[103,-418],[84,-355],[71,-313],[55,-261],[21,-145],[-2,-67],[-25,10],[-39,54],[-64,140],[-82,199],[-95,241],[-104,273]],"archetype":"quad","seats":4,"detachable":false,"rise_m":238,"minutes":6.8,"estimated":true,"terminal":"plain"},
+{"id":"257026749","name":"T-Bar","path":[[135,-601],[-133,280]],"archetype":"surface","surface":"t-bar","seats":2,"detachable":false,"rise_m":237,"minutes":6.9,"estimated":true,"terminal":"plain"}
+]
+}

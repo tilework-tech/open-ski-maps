@@ -1,0 +1,214 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "marble-mountain",
+  "name": "Marble Mountain",
+  "slug": "marble-mountain",
+  "region": "Ice Coast",
+  "state": "Newfoundland and Labrador",
+  "country": "CA",
+  "website": "https://skimarble.com/",
+  "center": [
+    48.94143,
+    -57.82736
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -57.83989,
+    48.93224,
+    -57.80704,
+    48.94913
+  ],
+  "elevation": {
+    "summit_m": 470,
+    "base_m": 16
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "lifts": {
+    "157113804": null,
+    "157113814": {
+      "name": "Lightning Express",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": true,
+      "terminal": "plain",
+      "minutes": 4.9
+    },
+    "157150710": null,
+    "257022408": {
+      "name": "Lower Carpet",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "1370783976": {
+      "name": "Upper Carpet",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "trails": {
+    "1370751500": {
+      "difficulty": null
+    },
+    "1370783978": {
+      "difficulty": null
+    },
+    "1370783980": {
+      "difficulty": null
+    },
+    "1370783985": {
+      "difficulty": null
+    }
+  },
+  "lodges": {
+    "494697453": {
+      "name": "Marble Mountain Base Lodge",
+      "description": "Between the lift plaza and Marble Villa, above the Humber River.",
+      "dining": "The Knotty Pine Lounge is in the base lodge. Check opening times with the resort.",
+      "services": "Steady Brook, NL",
+      "url": "https://skimarble.com/"
+    }
+  },
+  "places": {
+    "Lightning Express · Top": {
+      "kind": "station",
+      "coordinates": [
+        48.933688,
+        -57.832834
+      ]
+    }
+  },
+  "roads": [
+    "Lewin Parkway",
+    "Riverside Drive",
+    "Trans Canada Highway",
+    "Thistle Drive",
+    "Marble Drive",
+    "Admiral Palliser's Trail",
+    "North Shore Highway"
+  ],
+  "areas": [
+    {
+      "name": "Lodge",
+      "coordinates": [
+        48.948138,
+        -57.831087
+      ]
+    },
+    {
+      "name": "Summit",
+      "coordinates": [
+        48.933688,
+        -57.832834
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        331,
+        -70
+      ],
+      "elevation_m": 174.51612903225805,
+      "eye": [
+        0,
+        2110,
+        -3361
+      ],
+      "icon": "peak",
+      "width_m": 4961,
+      "narrow": {
+        "target": [
+          140,
+          -18
+        ],
+        "elevation_m": 232.58064516129036,
+        "eye": [
+          0,
+          4195,
+          -4873
+        ]
+      }
+    },
+    {
+      "name": "Lodge",
+      "target": [
+        -245,
+        -730
+      ],
+      "elevation_m": 53.225806451612925,
+      "eye": [
+        320,
+        395,
+        -580
+      ],
+      "icon": "camera",
+      "width_m": 964
+    },
+    {
+      "name": "Pitch",
+      "target": [
+        0,
+        0
+      ],
+      "elevation_m": 246.77419354838713,
+      "eye": [
+        0,
+        2080,
+        -1230
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 3021
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        0,
+        0
+      ],
+      "elevation_m": 246.77419354838713,
+      "eye": [
+        0,
+        6450,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 8063
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        48.933688,
+        -57.832834
+      ],
+      "elevation_m": 469
+    },
+    "base": {
+      "coordinates": [
+        48.947482,
+        -57.832438
+      ],
+      "elevation_m": 20
+    },
+    "nws": null
+  },
+  "attribution": [
+    {
+      "text": "Ground outside lidar coverage from NRCan MRDEM, 30 m. Contains information licensed under the Open Government Licence – Canada",
+      "url": "https://open.canada.ca/data/dataset/18752265-bda3-498c-a4ba-9dfe68cb98da",
+      "license": "OGL-Canada-2.0"
+    }
+  ]
+}

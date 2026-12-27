@@ -1,0 +1,234 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "laurel-mountain",
+  "name": "Laurel Mountain Ski Resort",
+  "slug": "laurel-mountain",
+  "region": "Ice Coast",
+  "state": "Pennsylvania",
+  "country": "US",
+  "website": "https://www.laurelmountainski.com/",
+  "center": [
+    40.16712,
+    -79.1692
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -79.1758,
+    40.16348,
+    -79.16281,
+    40.17035
+  ],
+  "elevation": {
+    "summit_m": 843,
+    "base_m": 611
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "lifts": {
+    "256655438": {
+      "name": "Laurel Lift",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "256655440": {
+      "name": "Laurel Tow",
+      "archetype": "surface",
+      "surface": "rope",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "trails": {
+    "1026225769": {
+      "glade": true
+    },
+    "1090524519": {
+      "glade": true
+    }
+  },
+  "formerWays": [
+    1482744674
+  ],
+  "routes": {
+    "12015729": {
+      "name": "Grove Run Trail",
+      "kind": "hike"
+    },
+    "440358597": {
+      "name": "Loop Trail",
+      "kind": "hike"
+    },
+    "494267353": {
+      "name": "Laurel Highlands Hiking Trail",
+      "kind": "hike"
+    },
+    "544367432": {
+      "name": "Laurel Highlands Hiking Trail",
+      "kind": "hike"
+    },
+    "544367433": {
+      "name": "Bill Alberts Trail",
+      "kind": "hike"
+    },
+    "544367435": {
+      "name": "Locust Trail",
+      "kind": "hike"
+    },
+    "570793084": {
+      "name": "Laurel Highlands Hiking Trail",
+      "kind": "hike"
+    },
+    "818283449": {
+      "name": "Grove Run Trail",
+      "kind": "hike"
+    },
+    "865716903": {
+      "name": "Beam Rocks Trail",
+      "kind": "hike"
+    },
+    "865716904": {
+      "name": "Beam Rocks Trail",
+      "kind": "hike"
+    }
+  },
+  "lodges": {
+    "440387445": {
+      "name": "Laurel Lodge",
+      "description": "Arrive at the summit above the chairlift. The valley terminal is downhill.",
+      "dining": "Check current dining hours for the Wildcat Lounge.",
+      "services": "347 Summit Ski Road, Boswell, Pennsylvania",
+      "url": "https://www.laurelmountainski.com/"
+    }
+  },
+  "places": {
+    "Laurel summit": {
+      "kind": "station",
+      "coordinates": [
+        40.164256,
+        -79.165021
+      ]
+    }
+  },
+  "roads": [
+    "Summit Ski Road",
+    "Lincoln Highway",
+    "Laurel Summit Road"
+  ],
+  "areas": [
+    {
+      "name": "Laurel Lodge",
+      "coordinates": [
+        40.164085,
+        -79.166077
+      ]
+    },
+    {
+      "name": "Summit",
+      "coordinates": [
+        40.164256,
+        -79.165021
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Laurel Mountain",
+      "target": [
+        -18,
+        20
+      ],
+      "elevation_m": 697.0967741935484,
+      "eye": [
+        204,
+        727,
+        -1340
+      ],
+      "icon": "peak",
+      "width_m": 1923,
+      "narrow": {
+        "target": [
+          -23,
+          43
+        ],
+        "elevation_m": 724.8387096774194,
+        "eye": [
+          242,
+          966,
+          -2277
+        ]
+      }
+    },
+    {
+      "name": "Lower Wildcat",
+      "target": [
+        142,
+        -139
+      ],
+      "elevation_m": 661.6129032258065,
+      "eye": [
+        160,
+        355,
+        -516
+      ],
+      "icon": "camera",
+      "width_m": 808
+    },
+    {
+      "name": "Summit lodge",
+      "target": [
+        252,
+        315
+      ],
+      "elevation_m": 833.8709677419355,
+      "eye": [
+        90,
+        285,
+        -465
+      ],
+      "icon": "camera",
+      "width_m": 691
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        0,
+        30
+      ],
+      "elevation_m": 715.8064516129032,
+      "eye": [
+        0,
+        1670,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 2088
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        40.164256,
+        -79.165021
+      ],
+      "elevation_m": 843
+    },
+    "base": {
+      "coordinates": [
+        40.169849,
+        -79.167897
+      ],
+      "elevation_m": 611
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/PBZ/108,57/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KLBE/observations?limit=500",
+      "label": "NWS Pittsburgh and KLBE"
+    }
+  }
+}

@@ -1,0 +1,32 @@
+[
+  {
+    "id": "ski-wentworth-1",
+    "targetType": "lodge",
+    "targetId": "320110023",
+    "category": "tip",
+    "title": "Meet at the blue roof",
+    "body": "The main lodge has tickets and Ducky’s Social. Look for the Snow Dome nearby for bag storage. The operator also lists a carpet that has no lift line in this map.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T12:55:29Z"
+  },
+  {
+    "id": "ski-wentworth-2",
+    "targetType": "lodge",
+    "targetId": "320110023",
+    "category": "access",
+    "title": "Tree skiing",
+    "body": "Enter and exit on open runs. Wentworth prohibits skiing in the woods at night. No downhill ways have explicit glade tags here. Follow signs and closures on the hill.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T12:55:29Z"
+  },
+  {
+    "id": "ski-wentworth-3",
+    "targetType": "lodge",
+    "targetId": "320110023",
+    "category": "hazard",
+    "title": "Reading the map",
+    "body": "Stream mapping may have gaps and cliff estimates are unverified. Tracks can cross private land. Mapped lines and sample closures do not establish access or current conditions.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T12:55:29Z"
+  }
+]

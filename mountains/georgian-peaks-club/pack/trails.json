@@ -1,0 +1,27 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"206196232","name":"Roger's Run","difficulty":"advanced","path":[[105,143],[83,93],[60,45],[31,-10],[4,-59],[-27,-115],[-44,-157],[-54,-200]],"lit":false,"glade":false,"length_m":406,"drop_m":141,"maxSlope_deg":32},
+{"id":"206196233","name":"Thunder","difficulty":"intermediate","path":[[-133,418],[-135,381],[-137,349],[-137,327],[-130,304],[-111,279],[-95,253],[-83,226],[-76,194],[-75,166],[-85,123],[-106,56],[-120,-5],[-119,-38],[-112,-76],[-96,-112],[-84,-144]],"lit":false,"glade":false,"length_m":611,"drop_m":140,"maxSlope_deg":33},
+{"id":"206196234","name":"Slalom","difficulty":"intermediate","path":[[53,-102],[43,-160],[35,-215],[19,-275],[-4,-331],[-23,-383],[-38,-436]],"lit":false,"glade":false,"length_m":361,"drop_m":92,"maxSlope_deg":24},
+{"id":"206196235","name":"Gammell's Run","difficulty":"intermediate","path":[[-227,610],[-227,565],[-223,532],[-211,474],[-197,425],[-188,402]],"lit":false,"glade":false,"length_m":219,"drop_m":44,"maxSlope_deg":25},
+{"id":"206196236","name":"Thunderhead","difficulty":"advanced","path":[[113,176],[79,160],[51,143],[25,133],[-8,126],[-32,119],[-48,109],[-62,95],[-84,65]],"lit":false,"glade":false,"length_m":245,"drop_m":64,"maxSlope_deg":31},
+{"id":"206196237","name":"Bay Street","difficulty":"novice","path":[[-95,-308],[-96,-323],[-99,-349],[-108,-389],[-116,-419],[-125,-442]],"lit":false,"glade":false,"length_m":140,"drop_m":26,"maxSlope_deg":14},
+{"id":"206196238","name":"Outer Rim","difficulty":"intermediate","path":[[-146,610],[-116,606],[-88,604],[-67,599],[-50,586],[-37,567],[-26,539],[-16,511]],"lit":false,"glade":false,"length_m":188,"drop_m":31,"maxSlope_deg":28},
+{"id":"206196239","name":"Lightning","difficulty":"expert","path":[[30,126],[25,105],[21,82],[16,56],[11,30],[11,1]],"lit":false,"glade":false,"length_m":145,"drop_m":67,"maxSlope_deg":36},
+{"id":"206196240","name":"Roger's Run","difficulty":"intermediate","path":[[166,290],[161,259],[145,219],[129,161],[112,103],[92,38],[68,-19],[33,-104],[-5,-160],[-27,-197],[-47,-256],[-57,-314],[-67,-371],[-79,-417],[-77,-441],[-67,-457],[-49,-468],[-27,-472]],"lit":false,"glade":false,"length_m":877,"drop_m":229,"maxSlope_deg":30},
+{"id":"206196241","name":"Champlain Halfpipe","difficulty":"intermediate","path":[[-181,-211],[-186,-246],[-193,-287],[-201,-338],[-207,-370]],"lit":false,"glade":false,"length_m":166,"drop_m":39,"maxSlope_deg":17},
+{"id":"206196242","name":"Tomahawk Glade","difficulty":"intermediate","path":[[162,297],[145,292],[137,284],[125,268],[109,258],[82,247],[48,232],[21,217],[1,199],[-19,184],[-35,177],[-57,170]],"lit":false,"glade":false,"length_m":264,"drop_m":51,"maxSlope_deg":30},
+{"id":"206196243","name":"Snowbowl","difficulty":"intermediate","path":[[169,310],[152,322],[137,335],[124,350],[108,355],[86,342],[66,328],[48,314],[33,299],[26,287],[23,273],[20,262],[17,250],[14,234],[12,221]],"lit":false,"glade":false,"length_m":256,"drop_m":31,"maxSlope_deg":21},
+{"id":"206196244","name":"Champlain","difficulty":"easy","path":[[-203,626],[-183,621],[-168,613],[-158,597],[-147,566],[-137,519],[-135,482],[-139,449],[-150,422],[-174,394],[-202,360],[-234,308],[-256,257],[-265,210],[-263,172],[-255,129],[-243,78],[-221,9],[-201,-56],[-181,-114],[-172,-155],[-169,-200],[-166,-249],[-170,-307],[-181,-368],[-198,-417],[-214,-457]],"lit":false,"glade":false,"length_m":1198,"drop_m":247,"maxSlope_deg":19},
+{"id":"206196245","name":"Free Loader","difficulty":"intermediate","path":[[-250,24],[-257,-17],[-269,-68],[-273,-101],[-274,-140],[-276,-160],[-286,-185],[-312,-211],[-347,-237],[-358,-249],[-358,-259],[-354,-270],[-343,-284],[-315,-309],[-285,-340],[-252,-368],[-210,-394]],"lit":false,"glade":false,"length_m":535,"drop_m":104,"maxSlope_deg":23},
+{"id":"971804129","name":"Wilson's Wiggle","difficulty":"expert","path":[[176,78],[212,13],[234,-76],[228,-170]],"lit":false,"glade":false,"length_m":294,"drop_m":136,"maxSlope_deg":36},
+{"id":"971804130","name":"Riot","difficulty":"intermediate","path":[[134,-237],[107,-442]],"lit":false,"glade":false,"length_m":216,"drop_m":61,"maxSlope_deg":24},
+{"id":"971804131","name":"Monster","difficulty":"advanced","path":[[214,125],[243,93],[255,67]],"lit":false,"glade":false,"length_m":82,"drop_m":40,"maxSlope_deg":32},
+{"id":"974374515","name":"Race Grade","difficulty":"intermediate","path":[[310,-5],[319,-18],[325,-31],[323,-100],[327,-162],[325,-188],[320,-214]],"lit":false,"glade":false,"length_m":230,"drop_m":79,"maxSlope_deg":28},
+{"id":"974374516","name":"Orchard","difficulty":"intermediate","path":[[315,-237],[315,-304],[315,-336],[312,-369],[301,-400],[287,-431],[272,-456],[251,-479]],"lit":false,"glade":false,"length_m":266,"drop_m":57,"maxSlope_deg":20},
+{"id":"974374517","name":"Minute Mile","difficulty":"intermediate","path":[[260,314],[298,284],[325,248],[329,198],[328,150],[309,103],[289,55],[280,23],[272,-25],[265,-98],[253,-194],[235,-278],[219,-358],[205,-414],[194,-440],[183,-468]],"lit":false,"glade":false,"length_m":861,"drop_m":216,"maxSlope_deg":25},
+{"id":"974374518","name":"Sun Up","difficulty":"intermediate","path":[[244,202],[273,192],[307,176],[322,165]],"lit":false,"glade":false,"length_m":92,"drop_m":30,"maxSlope_deg":25}
+]
+}

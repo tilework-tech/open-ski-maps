@@ -1,0 +1,32 @@
+[
+  {
+    "id": "val-neigette-1",
+    "targetType": "lodge",
+    "targetId": "94848988",
+    "title": "Mont Blanc to Val Neigette",
+    "body": "The hill opened as Mont Blanc in 1961. The chalet followed in 1967, a year before the Val Neigette name.",
+    "category": "tip",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T13:20:00Z"
+  },
+  {
+    "id": "val-neigette-2",
+    "targetType": "lodge",
+    "targetId": "94848988",
+    "title": "Closed ski area",
+    "body": "The ski area closed in April 2018. This is private property. The former pistes and lifts are shown for historical reference only. No public ski access is confirmed.",
+    "category": "access",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T13:20:00Z"
+  },
+  {
+    "id": "val-neigette-3",
+    "targetType": "lodge",
+    "targetId": "94848988",
+    "title": "Map limits",
+    "body": "Forest tracks may cross private land. Stream mapping may have gaps. Slope and cliff estimates have no field verification.",
+    "category": "hazard",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T13:20:00Z"
+  }
+]

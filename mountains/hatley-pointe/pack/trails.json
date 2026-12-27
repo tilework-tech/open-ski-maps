@@ -1,0 +1,29 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"48452711","name":"Lower Streak","difficulty":"intermediate","path":[[0,28],[-13,-16],[23,-45],[38,-57],[73,-85],[118,-170],[141,-205]],"lit":false,"glade":false,"length_m":303,"drop_m":69,"maxSlope_deg":19},
+{"id":"48452713","name":"Broadway","difficulty":"easy","path":[[262,37],[250,-7],[241,-47],[199,-118],[141,-205],[105,-255],[56,-326],[26,-352],[-6,-402]],"lit":false,"glade":false,"length_m":525,"drop_m":68,"maxSlope_deg":15},
+{"id":"48452717","name":"Lower Viewfinder","difficulty":"easy","path":[[23,273],[42,261],[49,256],[37,226],[23,204],[-39,140],[-48,131],[-59,105],[-64,93],[-93,24]],"lit":false,"glade":false,"length_m":316,"drop_m":73,"maxSlope_deg":24},
+{"id":"48452719","name":"Midway","difficulty":"easy","path":[[-93,24],[-61,17],[-54,18],[0,28],[8,30]],"lit":false,"glade":false,"length_m":106,"drop_m":22,"maxSlope_deg":21},
+{"id":"48452720","name":"Upper Streak","difficulty":"advanced","path":[[-93,24],[-59,6],[-13,-16]],"lit":false,"glade":false,"length_m":95,"drop_m":31,"maxSlope_deg":28},
+{"id":"48525701","name":"Side Slip","difficulty":"intermediate","path":[[23,-45],[86,-35],[134,-28],[154,-23],[170,-17]],"lit":false,"glade":false,"length_m":151,"drop_m":16,"maxSlope_deg":19},
+{"id":"48525702","name":"The Howling","difficulty":"intermediate","path":[[23,273],[41,276],[68,275],[103,278],[182,300],[225,302],[268,297],[287,286]],"lit":false,"glade":false,"length_m":275,"drop_m":46,"maxSlope_deg":21},
+{"id":"48525704","name":"The Bowl","difficulty":"advanced","path":[[49,256],[67,253],[90,247],[111,190],[158,123],[230,43]],"lit":false,"glade":false,"length_m":314,"drop_m":113,"maxSlope_deg":33},
+{"id":"48525706","name":"Redemption Run","difficulty":"intermediate","path":[[287,286],[281,234],[280,179],[284,111],[284,88],[262,37]],"lit":false,"glade":false,"length_m":266,"drop_m":77,"maxSlope_deg":22},
+{"id":"48554925","name":"Way Out/Park","difficulty":"intermediate","path":[[287,286],[313,253],[335,232],[356,208],[362,177],[312,53],[277,-31],[241,-47]],"lit":false,"glade":false,"length_m":411,"drop_m":92,"maxSlope_deg":30},
+{"id":"50013442","name":"Powder Hill","difficulty":"advanced","path":[[-93,24],[-115,5],[-124,-28],[-114,-61],[-63,-187],[-41,-201]],"lit":false,"glade":false,"length_m":268,"drop_m":58,"maxSlope_deg":23},
+{"id":"50013445","name":"Snow Chute","difficulty":"advanced","path":[[-41,-201],[26,-210],[105,-255]],"lit":false,"glade":false,"length_m":164,"drop_m":43,"maxSlope_deg":20},
+{"id":"50013450","name":"Broadway","difficulty":"easy","path":[[56,-326],[41,-357],[22,-401]],"lit":false,"glade":false,"length_m":83,"drop_m":7,"maxSlope_deg":11},
+{"id":"93135076","name":"Eagle","difficulty":"easy","path":[[8,30],[34,37],[64,45],[106,57],[173,45],[218,45],[226,44],[230,43],[236,42],[246,40],[262,37]],"lit":false,"glade":false,"length_m":262,"drop_m":30,"maxSlope_deg":27},
+{"id":"1247481303","name":"Beginners area","area":true,"difficulty":"novice","path":[[-65,-377],[-28,-347],[-10,-349],[-3,-349],[-1,-374],[-13,-385],[-34,-397],[-49,-393],[-65,-377]],"lit":false,"glade":false},
+{"id":"1318956384","name":"Simply Savage","difficulty":"intermediate","path":[[134,-28],[134,-86],[120,-128],[118,-170]],"lit":false,"glade":false,"length_m":148,"drop_m":34,"maxSlope_deg":21},
+{"id":"1318956385","name":"Hatley Highway","difficulty":"intermediate","path":[[42,261],[78,258],[87,259],[136,267],[213,277],[287,286]],"lit":false,"glade":false,"length_m":251,"drop_m":41,"maxSlope_deg":24},
+{"id":"1318956386","name":"Southern Express","difficulty":"expert","path":[[213,277],[228,201],[227,187],[225,158],[246,40]],"lit":false,"glade":false,"length_m":256,"drop_m":87,"maxSlope_deg":24},
+{"id":"1318956387","name":"Flame Out","difficulty":"advanced","path":[[136,267],[181,190],[201,122],[209,106],[222,76],[236,42]],"lit":false,"glade":false,"length_m":265,"drop_m":94,"maxSlope_deg":27},
+{"id":"1319207187","name":"Tennessee Walkout","difficulty":"novice","path":[[-17,-357],[-40,-391]],"lit":false,"glade":false,"length_m":41,"drop_m":4,"maxSlope_deg":7},
+{"id":"1321479297","name":"Upper Viewfinder","difficulty":"intermediate","path":[[1,252],[-14,200],[-31,174],[-47,159],[-48,131]],"lit":false,"glade":false,"length_m":141,"drop_m":42,"maxSlope_deg":21},
+{"id":"1452671873","name":"Pat's Way","difficulty":"easy","path":[[173,45],[173,27],[164,-2],[163,-10],[166,-15],[170,-17],[219,0],[250,-7]],"lit":false,"glade":false,"length_m":154,"drop_m":25,"maxSlope_deg":21},
+{"id":"1247476250","name":"The Glades","area":true,"difficulty":"intermediate","path":[[-5,-2],[19,25],[78,41],[101,46],[138,39],[166,38],[151,-5],[117,-7],[105,-25],[52,-29],[17,-23],[-5,-2]],"lit":false,"glade":true}
+]
+}

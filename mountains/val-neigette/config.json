@@ -1,0 +1,184 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "val-neigette",
+  "name": "Val Neigette",
+  "slug": "val-neigette",
+  "region": "Ice Coast",
+  "state": "Québec",
+  "country": "CA",
+  "website": "https://monbasdufleuve.com/2026/11/17/val-neigette-golf-demeure-entre-les-mains-de-la-famille-roy/",
+  "center": [
+    48.36248,
+    -68.4783
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -68.48405,
+    48.35907,
+    -68.47201,
+    48.36631
+  ],
+  "elevation": {
+    "summit_m": 281,
+    "base_m": 105
+  },
+  "lifts": {
+    "354183451": {
+      "name": "Fil neige",
+      "archetype": "surface",
+      "surface": "rope",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "354183452": {
+      "name": "Télésiège quadruple",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "354183458": {
+      "name": "Téléski double",
+      "archetype": "surface",
+      "surface": "t-bar",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "lodges": {
+    "94848988": {
+      "name": "Ancien chalet",
+      "description": "Former lodge at the base of the quad.",
+      "dining": "Ski area closed since 2018. Private property.",
+      "services": "Rue du Givre · Rimouski",
+      "url": "https://monbasdufleuve.com/2026/11/17/val-neigette-golf-demeure-entre-les-mains-de-la-famille-roy/"
+    }
+  },
+  "places": {
+    "Sommet · Val Neigette": {
+      "kind": "station",
+      "coordinates": [
+        48.359719,
+        -68.479246
+      ]
+    }
+  },
+  "roads": [
+    "Route des Pionniers",
+    "Chemin de Val-Neigette",
+    "Rue du Givre"
+  ],
+  "areas": [
+    {
+      "name": "Chalet",
+      "coordinates": [
+        48.365601,
+        -68.481585
+      ]
+    },
+    {
+      "name": "Sommet",
+      "coordinates": [
+        48.359719,
+        -68.479246
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        -57,
+        -28
+      ],
+      "elevation_m": 140.32258064516128,
+      "eye": [
+        -790,
+        804,
+        -1216
+      ],
+      "icon": "peak",
+      "width_m": 2073,
+      "narrow": {
+        "target": [
+          -47,
+          -31
+        ],
+        "elevation_m": 164.8387096774194,
+        "eye": [
+          -369,
+          1254,
+          -1896
+        ]
+      }
+    },
+    {
+      "name": "Chalet",
+      "target": [
+        -243,
+        -348
+      ],
+      "elevation_m": 104.83870967741939,
+      "eye": [
+        165,
+        222,
+        -255
+      ],
+      "icon": "camera",
+      "width_m": 470
+    },
+    {
+      "name": "Pitch",
+      "target": [
+        0,
+        0
+      ],
+      "elevation_m": 191.93548387096774,
+      "eye": [
+        -300,
+        1400,
+        -1080
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2242
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        0,
+        0
+      ],
+      "elevation_m": 191.93548387096774,
+      "eye": [
+        0,
+        8900,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 11125
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        48.359719,
+        -68.479246
+      ],
+      "elevation_m": 281
+    },
+    "base": {
+      "coordinates": [
+        48.365601,
+        -68.481585
+      ],
+      "elevation_m": 105
+    },
+    "nws": null
+  }
+}

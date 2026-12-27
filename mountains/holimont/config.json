@@ -1,0 +1,287 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "holimont",
+  "name": "HoliMont",
+  "slug": "holimont",
+  "region": "Ice Coast",
+  "state": "New York",
+  "country": "US",
+  "website": "https://holimont.com/",
+  "center": [
+    42.2697,
+    -78.68683
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -78.69806,
+    42.26515,
+    -78.67437,
+    42.2743
+  ],
+  "elevation": {
+    "summit_m": 689,
+    "base_m": 484
+  },
+  "lifts": {
+    "20034828": null,
+    "20035122": null,
+    "20036154": null,
+    "20036160": null,
+    "20038338": null,
+    "20038495": {
+      "name": "Exhibition Express Quad",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": true,
+      "terminal": "plain"
+    },
+    "136858705": null,
+    "136858706": {
+      "name": "Meadow Double",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "136858707": null,
+    "136858709": {
+      "name": "Chipmunk Triple",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "136858710": null,
+    "136858711": null,
+    "136858712": {
+      "name": "Sunset",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "136858713": {
+      "name": "Cascade",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "136858714": {
+      "name": "Greer",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "136858715": null,
+    "136858716": null,
+    "136858717": null,
+    "136858718": null,
+    "256587367": null,
+    "256639517": null,
+    "256639549": null,
+    "256639550": null
+  },
+  "trails": {
+    "1030813761": {
+      "difficulty": null
+    }
+  },
+  "routes": {
+    "369439315": {
+      "name": "Finger Lakes / North Country Trail",
+      "kind": "hike"
+    },
+    "369439318": {
+      "name": "Finger Lakes / North Country Trail",
+      "kind": "hike"
+    },
+    "525098331": {
+      "name": "Finger Lakes / North Country Trail",
+      "kind": "hike"
+    },
+    "525098332": {
+      "name": "Finger Lakes / North Country Trail",
+      "kind": "hike"
+    },
+    "525098335": {
+      "name": "Finger Lakes / North Country Trail",
+      "kind": "hike"
+    },
+    "861036176": {
+      "name": "Ellicottville Great Valley Trail",
+      "kind": "hike"
+    },
+    "1014466421": {
+      "name": "Finger Lakes / North Country Trail",
+      "kind": "hike"
+    },
+    "1014466422": {
+      "name": "Finger Lakes / North Country Trail",
+      "kind": "hike"
+    },
+    "1014466424": {
+      "name": "Finger Lakes / North Country Trail",
+      "kind": "hike"
+    },
+    "1014466425": {
+      "name": "Finger Lakes / North Country Trail",
+      "kind": "hike"
+    },
+    "1014466429": {
+      "name": "Finger Lakes / North Country Trail",
+      "kind": "hike"
+    },
+    "1014466430": {
+      "name": "Finger Lakes / North Country Trail",
+      "kind": "hike"
+    },
+    "1275113873": {
+      "name": "Finger Lakes / North Country Trail",
+      "kind": "hike"
+    }
+  },
+  "lodges": {
+    "820812800": {
+      "name": "Main Chalet",
+      "description": "At the foot of Exhibition Express.",
+      "dining": "Public tickets are sold on eligible weekdays.",
+      "services": "Ellicottville, New York",
+      "url": "https://holimont.com/"
+    }
+  },
+  "places": {
+    "Exhibition summit": {
+      "kind": "station",
+      "coordinates": [
+        42.266666,
+        -78.69066
+      ]
+    }
+  },
+  "roads": [
+    "West Washington Street",
+    "Route 353",
+    "State Highway 242",
+    "East Washington Street",
+    "Holimount Avenue",
+    "Route 242",
+    "Holimont Avenue",
+    "Jefferson Street",
+    "Holimont Ave Exit",
+    "Washington Street"
+  ],
+  "areas": [
+    {
+      "name": "Main Chalet",
+      "coordinates": [
+        42.273238,
+        -78.689024
+      ]
+    },
+    {
+      "name": "Summit",
+      "coordinates": [
+        42.266666,
+        -78.69066
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "HoliMont",
+      "target": [
+        33,
+        -29
+      ],
+      "elevation_m": 575.1612903225806,
+      "eye": [
+        97,
+        939,
+        -2080
+      ],
+      "icon": "peak",
+      "width_m": 2855,
+      "narrow": {
+        "target": [
+          -105,
+          110
+        ],
+        "elevation_m": 559.6774193548388,
+        "eye": [
+          -2654,
+          1633,
+          -2008
+        ]
+      }
+    },
+    {
+      "name": "Exhibition",
+      "target": [
+        -226,
+        2
+      ],
+      "elevation_m": 571.2903225806451,
+      "eye": [
+        26,
+        495,
+        -853
+      ],
+      "icon": "camera",
+      "width_m": 1233
+    },
+    {
+      "name": "Cascade",
+      "target": [
+        630,
+        -120
+      ],
+      "elevation_m": 551.9354838709678,
+      "eye": [
+        225,
+        530,
+        -796
+      ],
+      "icon": "camera",
+      "width_m": 1228
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        46,
+        -30
+      ],
+      "elevation_m": 577.741935483871,
+      "eye": [
+        0,
+        2075,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 2594
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        42.266666,
+        -78.69066
+      ],
+      "elevation_m": 687
+    },
+    "base": {
+      "coordinates": [
+        42.272923,
+        -78.688345
+      ],
+      "elevation_m": 525
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/BUF/45,19/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KOLE/observations?limit=500",
+      "label": "NWS Buffalo and KOLE"
+    }
+  }
+}

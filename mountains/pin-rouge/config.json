@@ -1,0 +1,198 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "pin-rouge",
+  "name": "Pin Rouge",
+  "slug": "pin-rouge",
+  "region": "Ice Coast",
+  "state": "Québec",
+  "country": "CA",
+  "website": "https://www.pinrouge.com",
+  "center": [
+    48.31891,
+    -65.71964
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -65.73102,
+    48.31014,
+    -65.70804,
+    48.32491
+  ],
+  "elevation": {
+    "summit_m": 499,
+    "base_m": 51
+  },
+  "lifts": {
+    "305582400": {
+      "name": "Quad principal",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "305582401": {
+      "name": "T-bar",
+      "archetype": "surface",
+      "surface": "t-bar",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "trails": {
+    "526522236": {
+      "difficulty": null
+    },
+    "1311919655": {
+      "difficulty": null
+    }
+  },
+  "routes": {
+    "1311770911": {
+      "name": "Ski tour · OSM 1311770911",
+      "kind": "tour"
+    },
+    "1311771998": {
+      "name": "Ski tour · OSM 1311771998",
+      "kind": "tour"
+    },
+    "1415867747": {
+      "name": "Ski tour · OSM 1415867747",
+      "kind": "tour"
+    }
+  },
+  "lodges": {
+    "429103084": {
+      "name": "Chalet principal",
+      "description": "Approximate base chalet location near the quad.",
+      "dining": "The cafeteria faces the ski slopes. Check opening hours at the station.",
+      "services": "1250, chemin de Saint-Edgar, New Richmond",
+      "url": "https://www.pinrouge.com"
+    }
+  },
+  "places": {
+    "Sommet principal": {
+      "kind": "station",
+      "coordinates": [
+        48.323757,
+        -65.709055
+      ]
+    }
+  },
+  "roads": [
+    "Chemin de Saint-Edgar",
+    "Rue Pin-Rouge",
+    "Chemin Pin Rouge"
+  ],
+  "areas": [
+    {
+      "name": "Chalet",
+      "coordinates": [
+        48.313496,
+        -65.72982
+      ]
+    },
+    {
+      "name": "Sommet",
+      "coordinates": [
+        48.323757,
+        -65.709055
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        -10,
+        60
+      ],
+      "elevation_m": 169.35483870967744,
+      "eye": [
+        -3200,
+        1700,
+        2040
+      ],
+      "icon": "peak",
+      "width_m": 5198,
+      "narrow": {
+        "target": [
+          -41,
+          142
+        ],
+        "elevation_m": 217.74193548387098,
+        "eye": [
+          -3530,
+          2010,
+          2250
+        ]
+      }
+    },
+    {
+      "name": "Chalet",
+      "target": [
+        -800,
+        535
+      ],
+      "elevation_m": 69.35483870967744,
+      "eye": [
+        -640,
+        480,
+        430
+      ],
+      "icon": "camera",
+      "width_m": 1135
+    },
+    {
+      "name": "Pitch",
+      "target": [
+        -30,
+        30
+      ],
+      "elevation_m": 282.258064516129,
+      "eye": [
+        -2220,
+        1690,
+        1150
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 3772
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        0,
+        40
+      ],
+      "elevation_m": 282.258064516129,
+      "eye": [
+        0,
+        5800,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 7250
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        48.323757,
+        -65.709055
+      ],
+      "elevation_m": 499
+    },
+    "base": {
+      "coordinates": [
+        48.313496,
+        -65.72982
+      ],
+      "elevation_m": 52
+    },
+    "nws": null
+  }
+}

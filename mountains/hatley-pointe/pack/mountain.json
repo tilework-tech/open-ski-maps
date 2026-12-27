@@ -1,0 +1,246 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "hatley-pointe",
+  "slug": "hatley-pointe",
+  "name": "Hatley Pointe",
+  "region": "Ice Coast",
+  "state": "North Carolina",
+  "country": "US",
+  "website": "https://hatleypointe.com/",
+  "center": [
+    35.95062,
+    -82.50864
+  ],
+  "bounds": [
+    -82.57514410108624,
+    35.89654548531877,
+    -82.44213589891376,
+    36.00469451468123
+  ],
+  "timezone": "America/New_York",
+  "projection": {
+    "origin": [
+      35.95062,
+      -82.50864
+    ],
+    "metersPerDegree": [
+      110958,
+      90220
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 1399,
+    "base_m": 1201
+  },
+  "stats": {
+    "lifts": 4,
+    "trails": 21,
+    "vertical_m": 198,
+    "trailLength_km": 4.8,
+    "easy": 8,
+    "intermediate": 9,
+    "advanced": 5,
+    "expert": 1,
+    "glades": 1,
+    "areas": 2,
+    "lit": 0,
+    "longestRun_m": 525
+  },
+  "nightSkiing": {
+    "available": null,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Base lodge",
+      "point": [
+        -17,
+        -451
+      ]
+    },
+    {
+      "name": "Quad top",
+      "point": [
+        17,
+        266
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Hatley Pointe",
+      "target": [
+        90,
+        -38
+      ],
+      "elevation_m": 1287.4193548387098,
+      "eye": [
+        748,
+        638,
+        -1050
+      ],
+      "width_m": 1798,
+      "narrow": {
+        "target": [
+          38,
+          -68
+        ],
+        "elevation_m": 1277.741935483871,
+        "eye": [
+          175,
+          852,
+          -1420
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Quad Lift",
+      "target": [
+        5,
+        -64
+      ],
+      "elevation_m": 1308.0645161290322,
+      "eye": [
+        360,
+        534,
+        -1072
+      ],
+      "width_m": 1563,
+      "icon": "camera"
+    },
+    {
+      "name": "Way Out",
+      "target": [
+        241,
+        32
+      ],
+      "elevation_m": 1320.967741935484,
+      "eye": [
+        244,
+        410,
+        -592
+      ],
+      "width_m": 950,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        -28,
+        -30
+      ],
+      "elevation_m": 1306.774193548387,
+      "eye": [
+        0,
+        2290,
+        1
+      ],
+      "width_m": 2863,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        35.948223,
+        -82.508452
+      ],
+      "elevation_m": 1399
+    },
+    "base": {
+      "coordinates": [
+        35.954243,
+        -82.508707
+      ],
+      "elevation_m": 1208
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/GSP/56,91/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KAVL/observations?limit=500",
+      "label": "NWS Greenville and KAVL"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo · NWS Greenville and KAVL",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T12:48:24.909Z",
+    "by": "convert/convert.mjs",
+    "osm": "2026-12-27T12:34:21Z",
+    "elevation": [
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/TN_Eastern_2_16_B16_Del4_2016/TIFF/USGS_one_meter_x35y399_TN_Eastern_2_16_B16_Del4_2016.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/TN_Eastern_2_16_B16_Del4_2016/TIFF/USGS_one_meter_x37y399_TN_Eastern_2_16_B16_Del4_2016.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/TN_Eastern_2_16_B16_Del4_2016/TIFF/USGS_one_meter_x36y399_TN_Eastern_2_16_B16_Del4_2016.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/TN_Eastern_2_16_B16_Del4_2016/TIFF/USGS_one_meter_x36y398_TN_Eastern_2_16_B16_Del4_2016.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/TN_Eastern_2_16_B16_Del4_2016/TIFF/USGS_one_meter_x35y398_TN_Eastern_2_16_B16_Del4_2016.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NC_Phase5_2018_A18/TIFF/USGS_1M_17_x35y398_NC_Phase5_2018_A18.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NC_Phase5_2018_A18/TIFF/USGS_1M_17_x37y399_NC_Phase5_2018_A18.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NC_Phase5_2018_A18/TIFF/USGS_1M_17_x35y399_NC_Phase5_2018_A18.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NC_Phase5_2018_A18/TIFF/USGS_1M_17_x37y398_NC_Phase5_2018_A18.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NC_Phase5_2018_A18/TIFF/USGS_1M_17_x36y398_NC_Phase5_2018_A18.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NC_Phase5_2018_A18/TIFF/USGS_1M_17_x36y399_NC_Phase5_2018_A18.tif"
+    ],
+    "warnings": [
+      "Operations and waits are illustrative. Check posted access and closures. Terrain alerts lack field verification."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

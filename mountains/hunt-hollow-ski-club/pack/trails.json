@@ -1,0 +1,32 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"847823284","name":"Ragged Edge","difficulty":"advanced","path":[[122,306],[182,251],[227,191],[303,76],[316,47],[326,9],[328,-30],[325,-66],[321,-140]],"lit":false,"glade":false,"length_m":545,"drop_m":171,"maxSlope_deg":29},
+{"id":"847823285","name":"Cascade","difficulty":"advanced","path":[[37,286],[188,53],[269,-65],[288,-93],[321,-140]],"lit":false,"glade":false,"length_m":543,"drop_m":181,"maxSlope_deg":29},
+{"id":"1026519028","name":"Route 66","difficulty":"advanced","path":[[-274,275],[-203,275],[-128,280],[-85,278],[-49,278],[-15,279],[37,286],[70,297],[82,305],[95,309],[107,309],[122,306]],"lit":false,"glade":false,"length_m":404,"drop_m":33,"maxSlope_deg":16},
+{"id":"1026519029","name":"Friar Tuck","difficulty":"advanced","path":[[321,-140],[316,-215],[318,-245],[325,-274],[334,-293],[367,-326]],"lit":false,"glade":false,"length_m":204,"drop_m":24,"maxSlope_deg":18},
+{"id":"1026519031","name":"","difficulty":"intermediate","path":[[-358,370],[-329,348],[-305,325],[-286,303],[-274,275]],"lit":true,"glade":false,"length_m":130,"drop_m":18,"maxSlope_deg":11},
+{"id":"1026519032","name":"Glade","difficulty":"advanced","path":[[-49,278],[-41,231],[-16,181],[22,118],[75,55],[122,-5],[145,-33]],"lit":false,"glade":false,"length_m":395,"drop_m":130,"maxSlope_deg":27},
+{"id":"1026519033","name":"Meadows","difficulty":"advanced","path":[[145,-33],[316,-215]],"lit":false,"glade":false,"length_m":258,"drop_m":65,"maxSlope_deg":20},
+{"id":"1026519034","name":"Upper Main Street","difficulty":"intermediate","path":[[-274,275],[-2,19],[12,-19],[25,-36]],"lit":false,"glade":false,"length_m":454,"drop_m":130,"maxSlope_deg":21},
+{"id":"1026519035","name":"Lower Main Street","difficulty":"easy","path":[[25,-36],[318,-315],[351,-345]],"lit":false,"glade":false,"length_m":460,"drop_m":98,"maxSlope_deg":18},
+{"id":"1026519036","name":"Route 66A","difficulty":"advanced","path":[[-203,275],[-165,256],[-129,244],[-81,234],[-41,231]],"lit":false,"glade":false,"length_m":171,"drop_m":21,"maxSlope_deg":17},
+{"id":"1026519037","name":"The Gauntlet","difficulty":"expert","path":[[70,297],[101,268],[109,258],[191,161],[219,114],[243,74],[264,35],[271,9],[273,-19],[269,-65]],"lit":false,"glade":true,"length_m":458,"drop_m":153,"maxSlope_deg":30},
+{"id":"1026519038","name":"Lovejoy","difficulty":"novice","path":[[115,-314],[133,-302],[269,-380],[291,-396],[295,-410]],"lit":false,"glade":false,"length_m":224,"drop_m":37,"maxSlope_deg":14},
+{"id":"1026519039","name":"Fox Run","difficulty":"intermediate","path":[[-312,224],[-322,194],[-321,182],[-315,173],[-289,151]],"lit":false,"glade":false,"length_m":91,"drop_m":20,"maxSlope_deg":17},
+{"id":"1026519040","name":"Big Dipper","difficulty":"intermediate","path":[[-289,151],[-267,129],[-242,108],[-219,83],[-207,64],[-190,39],[-171,19],[-151,-1],[-132,-25]],"lit":false,"glade":false,"length_m":252,"drop_m":86,"maxSlope_deg":25},
+{"id":"1026519041","name":"Sky Coaster","difficulty":"easy","path":[[-293,253],[-312,224],[-380,149],[-424,101],[-445,87],[-464,80],[-498,72],[-527,68],[-559,63],[-568,60],[-580,55],[-586,48],[-586,38],[-585,31],[-582,26],[-578,22],[-572,16],[-563,10],[-525,-14],[-487,-29],[-449,-37],[-405,-45],[-351,-54],[-324,-57],[-300,-58],[-267,-54],[-230,-46],[-195,-37],[-164,-31],[-132,-25]],"lit":false,"glade":false,"length_m":879,"drop_m":108,"maxSlope_deg":30},
+{"id":"1026519042","name":"Chute","difficulty":"easy","path":[[-132,-25],[-98,-15],[-50,-18],[-3,-26],[25,-36]],"lit":false,"glade":false,"length_m":163,"drop_m":22,"maxSlope_deg":18},
+{"id":"1026519043","name":"Wayne's Way","difficulty":"advanced","path":[[-464,80],[-463,48],[-457,22],[-445,7],[-431,0],[-406,-3],[-376,3],[-349,3],[-324,-5],[-307,-18],[-292,-25],[-274,-26],[-257,-27],[-218,-24],[-164,-31]],"lit":false,"glade":false,"length_m":382,"drop_m":88,"maxSlope_deg":28},
+{"id":"1026519044","name":"Riesenberger's Rally","difficulty":"advanced","path":[[-380,149],[-341,84],[-302,19],[-274,-26]],"lit":false,"glade":false,"length_m":219,"drop_m":79,"maxSlope_deg":26},
+{"id":"1026519045","name":"Joyride","difficulty":"easy","path":[[-293,253],[-274,236],[-262,213],[-262,188],[-289,151],[-298,138],[-314,121],[-336,98],[-341,84],[-375,49],[-404,28],[-422,13],[-431,0]],"lit":false,"glade":false,"length_m":338,"drop_m":55,"maxSlope_deg":25},
+{"id":"1026519046","name":"Little Dipper","difficulty":"easy","path":[[-132,-25],[-121,-38],[-99,-61],[-53,-95],[-34,-111],[-13,-129],[-7,-147],[2,-172],[20,-207],[47,-229],[78,-242],[110,-257],[131,-268],[135,-284],[133,-302]],"lit":false,"glade":false,"length_m":415,"drop_m":84,"maxSlope_deg":17},
+{"id":"1026519047","name":"Terrain Park","difficulty":null,"path":[[0,-117],[14,-125],[76,-185],[141,-229],[175,-266],[283,-348],[324,-358]],"lit":true,"glade":false,"length_m":419,"drop_m":87,"maxSlope_deg":18},
+{"id":"1026519048","name":"","difficulty":"easy","path":[[25,-36],[20,-62],[6,-100],[0,-117]],"lit":true,"glade":false,"length_m":86,"drop_m":12,"maxSlope_deg":15},
+{"id":"1563315690","name":"","difficulty":"easy","path":[[318,-245],[318,-315]],"lit":true,"glade":false,"length_m":70,"drop_m":8,"maxSlope_deg":12},
+{"id":"1563315691","name":"Iaco's Way","difficulty":"intermediate","path":[[-347,385],[-321,393],[-267,381],[-194,354],[-146,332],[-126,317],[-101,294],[-85,278]],"lit":true,"glade":false,"length_m":297,"drop_m":33,"maxSlope_deg":13},
+{"id":"1563315692","name":"","difficulty":null,"path":[[-274,275],[-293,253]],"lit":true,"glade":false,"length_m":29,"drop_m":1,"maxSlope_deg":6},
+{"id":"1563315695","name":"","difficulty":"easy","path":[[0,-117],[-13,-129]],"lit":true,"glade":false,"length_m":18,"drop_m":2,"maxSlope_deg":11}
+]
+}

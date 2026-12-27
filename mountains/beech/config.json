@@ -1,0 +1,312 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "beech",
+  "name": "Beech Mountain Resort",
+  "slug": "beech",
+  "region": "Ice Coast",
+  "state": "North Carolina",
+  "country": "US",
+  "website": "https://www.beechmountainresort.com/",
+  "center": [
+    36.18888,
+    -81.87949
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -81.8892,
+    36.18474,
+    -81.87492,
+    36.19689
+  ],
+  "elevation": {
+    "summit_m": 1660,
+    "base_m": 1415
+  },
+  "lifts": {
+    "256770662": {
+      "name": "Lift 6",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "256770663": {
+      "name": "Lift 7",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "256770664": {
+      "name": "Lift 8",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "256770665": {
+      "name": "Lift 5",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "256770666": {
+      "name": "Lift 4",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "256770667": {
+      "name": "Lift 3",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "256770668": {
+      "name": "Lift 1",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "1249783571": {
+      "name": "Tubing carpet",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "routes": {
+    "1155421169": {
+      "name": "Upper Pond Creek Trail",
+      "kind": "hike"
+    },
+    "1271484361": {
+      "name": "Grassy Gap Trail",
+      "kind": "hike"
+    },
+    "1271484362": {
+      "name": "Grassy Gap Trail",
+      "kind": "hike"
+    },
+    "1271484363": {
+      "name": "Grassy Gap Trail",
+      "kind": "hike"
+    },
+    "1271484364": {
+      "name": "Grassy Gap Trail",
+      "kind": "hike"
+    },
+    "1271484365": {
+      "name": "Grassy Gap Trail",
+      "kind": "hike"
+    },
+    "1271484366": {
+      "name": "Grassy Gap Trail",
+      "kind": "hike"
+    },
+    "1271484367": {
+      "name": "Grassy Gap Trail",
+      "kind": "hike"
+    },
+    "1334255408": {
+      "name": "Upper Pond Creek Trail",
+      "kind": "hike"
+    },
+    "1334255409": {
+      "name": "Upper Pond Creek Trail",
+      "kind": "hike"
+    },
+    "1334255412": {
+      "name": "Upper Pond Creek Trail",
+      "kind": "hike"
+    },
+    "1334255413": {
+      "name": "Upper Pond Creek Trail",
+      "kind": "hike"
+    },
+    "1334255418": {
+      "name": "Upper Pond Creek Trail",
+      "kind": "hike"
+    },
+    "1334255419": {
+      "name": "Upper Pond Creek Trail",
+      "kind": "hike"
+    },
+    "1334255420": {
+      "name": "Upper Pond Creek Trail",
+      "kind": "hike"
+    },
+    "1334255421": {
+      "name": "Upper Pond Creek Trail",
+      "kind": "hike"
+    },
+    "1334255429": {
+      "name": "Upper Pond Creek Trail",
+      "kind": "hike"
+    },
+    "1334255430": {
+      "name": "Upper Pond Creek Trail",
+      "kind": "hike"
+    }
+  },
+  "lodges": {
+    "257250209": {
+      "name": "View Haus",
+      "description": "In the base village near the lower lift terminals.",
+      "dining": "Check the daily conditions report for evening lift service.",
+      "services": "Beech Mountain, NC",
+      "url": "https://www.beechmountainresort.com/"
+    },
+    "554956642": {
+      "name": "5,506′ Skybar",
+      "description": "At the top of Beech Mountain near Lift 5.",
+      "dining": "Winter access requires skiing or riding back down.",
+      "services": "499 Oz Road · Beech Mountain, NC",
+      "url": "https://www.beechmountainresort.com/"
+    }
+  },
+  "places": {
+    "Lift 5 landing": {
+      "kind": "station",
+      "coordinates": [
+        36.185356,
+        -81.880079
+      ]
+    }
+  },
+  "roads": [
+    "Skiway Road",
+    "South Beech Mountain Parkway",
+    "Beech Mountain Parkway",
+    "Village Road",
+    "Beachtree Village Road",
+    "Slopes Road",
+    "Elk Park Highway",
+    "Beechtree Village Road",
+    "NC Highway 105 South"
+  ],
+  "areas": [
+    {
+      "name": "View Haus",
+      "coordinates": [
+        36.194008,
+        -81.879068
+      ]
+    },
+    {
+      "name": "Skybar",
+      "coordinates": [
+        36.184978,
+        -81.879979
+      ]
+    },
+    {
+      "name": "Summit",
+      "coordinates": [
+        36.185356,
+        -81.880079
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Beech",
+      "target": [
+        -175,
+        -110
+      ],
+      "elevation_m": 1501.6129032258063,
+      "eye": [
+        -480,
+        1045,
+        -1990
+      ],
+      "width_m": 2873,
+      "narrow": {
+        "target": [
+          -299,
+          -55
+        ],
+        "elevation_m": 1508.0645161290322,
+        "eye": [
+          -690,
+          1760,
+          -2850
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "West Bowl",
+      "target": [
+        -469,
+        263
+      ],
+      "elevation_m": 1591.9354838709678,
+      "eye": [
+        -820,
+        660,
+        -250
+      ],
+      "width_m": 1352,
+      "icon": "camera"
+    },
+    {
+      "name": "Village",
+      "target": [
+        95,
+        -500
+      ],
+      "elevation_m": 1424.1935483870966,
+      "eye": [
+        -370,
+        380,
+        -680
+      ],
+      "width_m": 1078,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        -170,
+        -76
+      ],
+      "elevation_m": 1527.4193548387098,
+      "eye": [
+        0,
+        2380,
+        1
+      ],
+      "width_m": 2975,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        36.185356,
+        -81.880079
+      ],
+      "elevation_m": 1660
+    },
+    "base": {
+      "coordinates": [
+        36.193729,
+        -81.8775
+      ],
+      "elevation_m": 1431
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/GSP/77,104/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KGEV/observations?limit=500",
+      "label": "NWS Greenville and KGEV"
+    }
+  }
+}

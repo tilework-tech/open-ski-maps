@@ -1,0 +1,32 @@
+[
+  {
+    "id": "hunt-hollow-ski-club-1",
+    "targetType": "lodge",
+    "targetId": "825541375",
+    "title": "Before you visit",
+    "body": "Hunt Hollow is a private club. For 2026–27, public tickets are normally available Wednesday through Friday and on selected school-break Mondays and Tuesdays. Check the club calendar for exceptions.",
+    "author": "Open Ski Maps",
+    "category": "tip",
+    "createdAt": "2026-12-27T12:16:00Z"
+  },
+  {
+    "id": "hunt-hollow-ski-club-2",
+    "targetType": "lodge",
+    "targetId": "825541375",
+    "title": "Weekend access",
+    "body": "Weekend access is restricted. Arrange member guest access in advance or confirm your pass eligibility with the club. The beginner carpet has no verified line on this map.",
+    "author": "Open Ski Maps",
+    "category": "access",
+    "createdAt": "2026-12-27T12:16:00Z"
+  },
+  {
+    "id": "hunt-hollow-ski-club-3",
+    "targetType": "lodge",
+    "targetId": "825541375",
+    "title": "After dark",
+    "body": "Only seven mapped ways have positive lighting tags. Check evening hours and the trail report. Whoop-De-Doo Alley is mapped as unlit backcountry terrain. Nearby Nordic trails have separate access rules.",
+    "author": "Open Ski Maps",
+    "category": "tip",
+    "createdAt": "2026-12-27T12:16:00Z"
+  }
+]

@@ -1,0 +1,8 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"354195587","name":"Triple ouest","path":[[44,-535],[47,-453],[50,-381],[53,-316],[55,-252],[59,-168],[65,-32],[68,48],[70,90],[75,212],[77,260],[80,326]],"archetype":"triple","seats":3,"detachable":false,"rise_m":223,"minutes":6.5,"estimated":true,"terminal":"plain"},
+{"id":"354195588","name":"Triple est","path":[[105,-531],[106,-494],[108,-438],[110,-346],[112,-276],[113,-246],[117,-143],[118,-102],[121,-5],[123,68],[125,134],[127,197],[128,246],[130,302],[131,334]],"archetype":"triple","seats":3,"detachable":false,"rise_m":225,"minutes":6.5,"estimated":true,"terminal":"plain"}
+]
+}

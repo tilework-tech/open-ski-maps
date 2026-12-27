@@ -1,0 +1,228 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "ski-wentworth",
+  "name": "Ski Wentworth",
+  "slug": "ski-wentworth",
+  "region": "Ice Coast",
+  "state": "Nova Scotia",
+  "country": "CA",
+  "website": "https://www.skiwentworth.ca/",
+  "center": [
+    45.60812,
+    -63.55245
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -63.56196,
+    45.60218,
+    -63.54031,
+    45.61295
+  ],
+  "elevation": {
+    "summit_m": 283,
+    "base_m": 54
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "lifts": {
+    "257025775": {
+      "name": "Blue Quad",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain",
+      "minutes": 8
+    },
+    "257025776": {
+      "name": "T-bar",
+      "archetype": "surface",
+      "surface": "t-bar",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "1321722283": {
+      "name": "Cobequid Chair",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "trails": {
+    "320110022": {
+      "difficulty": null
+    },
+    "1362329218": {
+      "difficulty": null
+    }
+  },
+  "routes": {
+    "337268756": {
+      "name": "Nordic · Katimavik",
+      "kind": "tour"
+    },
+    "337268760": {
+      "name": "Nordic · Dipsy Doodle",
+      "kind": "tour"
+    },
+    "337268766": {
+      "name": "Nordic · Scott",
+      "kind": "tour"
+    }
+  },
+  "backcountry": {
+    "337268756": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "337268760": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "337268766": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    }
+  },
+  "lodges": {
+    "320110023": {
+      "name": "Wentworth Main Lodge",
+      "description": "At the base beside the Blue Quad and T-bar.",
+      "dining": "Ticket counter and Ducky’s Social. Store bags in the Snow Dome.",
+      "services": "Wentworth, Nova Scotia",
+      "url": "https://www.skiwentworth.ca/"
+    }
+  },
+  "places": {
+    "Blue Quad · Top": {
+      "kind": "station",
+      "coordinates": [
+        45.605889,
+        -63.547386
+      ]
+    }
+  },
+  "roads": [
+    "Barclay Road",
+    "Wentworth Station Road",
+    "Highway 4"
+  ],
+  "areas": [
+    {
+      "name": "Lodge",
+      "coordinates": [
+        45.609362,
+        -63.561936
+      ]
+    },
+    {
+      "name": "Summit",
+      "coordinates": [
+        45.605889,
+        -63.547386
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        -144,
+        62
+      ],
+      "elevation_m": 177.0967741935484,
+      "eye": [
+        -1926,
+        1479,
+        907
+      ],
+      "icon": "peak",
+      "width_m": 3240,
+      "narrow": {
+        "target": [
+          -264,
+          18
+        ],
+        "elevation_m": 188.06451612903226,
+        "eye": [
+          -2230,
+          1562,
+          -822
+        ]
+      }
+    },
+    {
+      "name": "Lodge",
+      "target": [
+        -739,
+        -135
+      ],
+      "elevation_m": 65.48387096774195,
+      "eye": [
+        -325,
+        303,
+        -180
+      ],
+      "icon": "camera",
+      "width_m": 599
+    },
+    {
+      "name": "Pitch",
+      "target": [
+        -80,
+        30
+      ],
+      "elevation_m": 177.0967741935484,
+      "eye": [
+        0,
+        2180,
+        -1050
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 3025
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        0,
+        0
+      ],
+      "elevation_m": 177.0967741935484,
+      "eye": [
+        0,
+        6500,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 8125
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        45.605889,
+        -63.547386
+      ],
+      "elevation_m": 283
+    },
+    "base": {
+      "coordinates": [
+        45.609785,
+        -63.561385
+      ],
+      "elevation_m": 55
+    },
+    "nws": null
+  },
+  "attribution": [
+    {
+      "text": "Lidar gaps filled from the GeoNOVA DEM. Contains information licensed under the Open Government Licence – Nova Scotia",
+      "url": "https://nsgi.novascotia.ca/datalocator/elevation/",
+      "license": "Open Government Licence – Nova Scotia"
+    }
+  ]
+}

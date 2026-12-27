@@ -1,0 +1,9 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"241643133","name":"Apollo Triple","path":[[2986,267],[3029,272],[3107,280],[3167,287],[3257,296],[3336,305],[3370,309]],"archetype":"triple","seats":3,"detachable":false,"rise_m":72,"minutes":2.9,"estimated":true,"terminal":"plain"},
+{"id":"242156643","name":"Space Shuttle Carpet","path":[[2967,244],[2959,198]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":2,"minutes":1.1,"estimated":true,"terminal":"plain"},
+{"id":"1326404533","name":"Sunrise Quad","path":[[2974,164],[3021,146],[3087,120],[3163,90],[3243,59],[3328,26],[3396,-1],[3470,-30],[3552,-62],[3628,-92],[3746,-137],[3864,-184],[3920,-205],[3955,-219]],"archetype":"quad","seats":4,"detachable":false,"rise_m":283,"minutes":7.9,"estimated":true,"terminal":"plain"}
+]
+}

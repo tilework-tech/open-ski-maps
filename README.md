@@ -2,7 +2,7 @@
 
 Open-source 3D maps of ski trails, glades, lifts and backcountry terrain, built by the people who ski them.
 
-[openskimaps.com](https://openskimaps.com) · 101 mountains in 3D from North Carolina to Québec
+[openskimaps.com](https://openskimaps.com) · 149 mountains in 3D from Tennessee to Newfoundland
 
 ![Sunset behind the Killington range](web/public/og.jpg)
 
@@ -77,4 +77,4 @@ openskimaps.com counts visits with PostHog. It keeps a random ID in the browser 
 
 These maps are not for navigation. Terrain, closures and snow change.
 
-Code, lift models and original contribution layers use the [MIT license](LICENSE). The explorer index and OpenStreetMap-derived features use ODbL. Read [data sources, transformations and attribution](mountains/DATA.md) and [library and font licenses](web/public/THIRD-PARTY.txt). Elevation comes from the U.S. Geological Survey, Natural Resources Canada and the Gouvernement du Québec. Each map's info panel lists its own credits. The National Park typeface uses the [Open Font License](web/public/fonts-license.txt). Open Ski Maps is independent and not affiliated with any resort. Resort and lift names belong to their owners.
+Code, lift models and original contribution layers use the [MIT license](LICENSE). The explorer index and OpenStreetMap-derived features use ODbL. Read [data sources, transformations and attribution](mountains/DATA.md) and [library and font licenses](web/public/THIRD-PARTY.txt). Elevation comes from the U.S. Geological Survey, Natural Resources Canada, and the governments of Québec, Ontario and Nova Scotia. Each map's info panel lists its own credits. The National Park typeface uses the [Open Font License](web/public/fonts-license.txt). Open Ski Maps is independent and not affiliated with any resort. Resort and lift names belong to their owners.

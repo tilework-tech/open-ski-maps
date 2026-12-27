@@ -1,0 +1,452 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "mont-orignal",
+  "name": "Mont Orignal",
+  "slug": "mont-orignal",
+  "region": "Ice Coast",
+  "state": "Québec",
+  "country": "CA",
+  "website": "https://www.montorignal.com",
+  "center": [
+    46.412,
+    -70.58911
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -70.59654,
+    46.40859,
+    -70.58052,
+    46.41553
+  ],
+  "elevation": {
+    "summit_m": 606,
+    "base_m": 361
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "lifts": {
+    "258771796": {
+      "name": "Sextuple débrayable",
+      "archetype": "six",
+      "seats": 6,
+      "detachable": true,
+      "terminal": "plain"
+    },
+    "258772695": {
+      "name": "Poma",
+      "archetype": "surface",
+      "surface": "platter",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "258772696": {
+      "name": "Remonte-pente à câble",
+      "archetype": "surface",
+      "surface": "rope",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "trails": {
+    "360399120": {
+      "difficulty": null
+    }
+  },
+  "corridors": {
+    "9298036": "Retour Express",
+    "9298038": "Sentier du Bout du Monde",
+    "9298039": "Boucle des Cédrières",
+    "9298040": "Sentier de la Rivière",
+    "9298041": "Boucle des Urubus",
+    "9298042": "Sentier du Pèlerin",
+    "9298043": "Sentier des Érablières",
+    "9298044": "Parcours de l'Orignal",
+    "9298045": "Sentier des Caps",
+    "9298046": "Boucle à Comeau",
+    "9298047": "Parcours du Cerf",
+    "9298048": "Sentier du Mont Turmel",
+    "9298049": "Sentier du Mont Orignal"
+  },
+  "routes": {
+    "40173249": {
+      "name": "Retour Express · Route du Rang-Sainte-Marie",
+      "kind": "hike"
+    },
+    "40173954": {
+      "name": "Boucle des Urubus · Chemin du Morne",
+      "kind": "hike"
+    },
+    "396462378": {
+      "name": "Retour Express · Rang du Mont-Orignal",
+      "kind": "hike"
+    },
+    "668323441": {
+      "name": "Retour Express · Rang du Mont-Orignal",
+      "kind": "hike"
+    },
+    "668323444": {
+      "name": "Boucle des Urubus · Chemin du Morne",
+      "kind": "hike"
+    },
+    "668323446": {
+      "name": "Parcours du Cerf · 3B",
+      "kind": "hike"
+    },
+    "668323448": {
+      "name": "Sentier des Érablières · 7",
+      "kind": "hike"
+    },
+    "668323454": {
+      "name": "Parcours de l'Orignal · 6A",
+      "kind": "hike"
+    },
+    "668323455": {
+      "name": "Parcours de l'Orignal · 6",
+      "kind": "hike"
+    },
+    "668323456": {
+      "name": "Boucle des Urubus · 9",
+      "kind": "hike"
+    },
+    "668323458": {
+      "name": "Boucle des Urubus",
+      "kind": "hike"
+    },
+    "668323459": {
+      "name": "Boucle des Urubus · 9",
+      "kind": "hike"
+    },
+    "668323460": {
+      "name": "Boucle des Urubus · 9A",
+      "kind": "hike"
+    },
+    "668323461": {
+      "name": "Sentier du Mont Turmel · 2A",
+      "kind": "hike"
+    },
+    "668323462": {
+      "name": "Sentier du Mont Turmel · 2",
+      "kind": "hike"
+    },
+    "668323464": {
+      "name": "Sentier du Mont Orignal · 1A",
+      "kind": "hike"
+    },
+    "668323465": {
+      "name": "Parcours du Cerf · 3A",
+      "kind": "hike"
+    },
+    "668323466": {
+      "name": "Sentier des Caps · 5",
+      "kind": "hike"
+    },
+    "668323467": {
+      "name": "Boucle à Comeau · 4",
+      "kind": "hike"
+    },
+    "668323473": {
+      "name": "Boucle des Urubus · 9",
+      "kind": "hike"
+    },
+    "668323474": {
+      "name": "Sentier des Érablières · 7A",
+      "kind": "hike"
+    },
+    "668323480": {
+      "name": "Parcours du Cerf · 3",
+      "kind": "hike"
+    },
+    "668323496": {
+      "name": "Sentier du Bout du Monde · 12",
+      "kind": "hike"
+    },
+    "668323498": {
+      "name": "Sentier de la Rivière · 10",
+      "kind": "hike"
+    },
+    "668323499": {
+      "name": "Sentier du Bout du Monde · 12A",
+      "kind": "hike"
+    },
+    "668323500": {
+      "name": "Sentier du Bout du Monde · 12",
+      "kind": "hike"
+    },
+    "668323501": {
+      "name": "Sentier de la Rivière · 10",
+      "kind": "hike"
+    },
+    "668323504": {
+      "name": "Boucle des Cédrières · 11",
+      "kind": "hike"
+    },
+    "668323505": {
+      "name": "Sentier de la Rivière · 10",
+      "kind": "hike"
+    },
+    "668323506": {
+      "name": "Sentier de la Rivière · 10A",
+      "kind": "hike"
+    },
+    "668323508": {
+      "name": "Sentier de la Rivière · 10",
+      "kind": "hike"
+    },
+    "668323509": {
+      "name": "Sentier de la Rivière",
+      "kind": "hike"
+    },
+    "668323512": {
+      "name": "Sentier du Mont Orignal · 1",
+      "kind": "hike"
+    },
+    "668323513": {
+      "name": "Sentier des Érablières · 7",
+      "kind": "hike"
+    },
+    "668323514": {
+      "name": "Sentier du Pèlerin · 8",
+      "kind": "hike"
+    },
+    "1327954718": {
+      "name": "Sentier du Mont Orignal · 1",
+      "kind": "hike"
+    }
+  },
+  "backcountry": {
+    "40173249": {
+      "accessLabel": "Hiking path · Ski access unverified"
+    },
+    "40173954": {
+      "accessLabel": "Hiking path · Ski access unverified"
+    },
+    "396462378": {
+      "accessLabel": "Hiking path · Ski access unverified"
+    },
+    "668323444": {
+      "accessLabel": "Hiking path · Ski access unverified"
+    },
+    "668323446": {
+      "accessLabel": "Hiking path · Ski access unverified"
+    },
+    "668323448": {
+      "accessLabel": "Hiking path · Ski access unverified"
+    },
+    "668323454": {
+      "accessLabel": "Hiking path · Ski access unverified"
+    },
+    "668323455": {
+      "accessLabel": "Hiking path · Ski access unverified"
+    },
+    "668323456": {
+      "accessLabel": "Hiking path · Ski access unverified"
+    },
+    "668323458": {
+      "accessLabel": "Hiking path · Ski access unverified"
+    },
+    "668323459": {
+      "accessLabel": "Hiking path · Ski access unverified"
+    },
+    "668323460": {
+      "accessLabel": "Hiking path · Ski access unverified"
+    },
+    "668323461": {
+      "accessLabel": "Hiking path · Ski access unverified"
+    },
+    "668323462": {
+      "accessLabel": "Hiking path · Ski access unverified"
+    },
+    "668323464": {
+      "accessLabel": "Hiking path · Ski access unverified"
+    },
+    "668323465": {
+      "accessLabel": "Hiking path · Ski access unverified"
+    },
+    "668323466": {
+      "accessLabel": "Hiking path · Ski access unverified"
+    },
+    "668323467": {
+      "accessLabel": "Hiking path · Ski access unverified"
+    },
+    "668323473": {
+      "accessLabel": "Hiking path · Ski access unverified"
+    },
+    "668323474": {
+      "accessLabel": "Hiking path · Ski access unverified"
+    },
+    "668323480": {
+      "accessLabel": "Hiking path · Ski access unverified"
+    },
+    "668323496": {
+      "accessLabel": "Hiking path · Ski access unverified"
+    },
+    "668323498": {
+      "accessLabel": "Hiking path · Ski access unverified"
+    },
+    "668323499": {
+      "accessLabel": "Hiking path · Ski access unverified"
+    },
+    "668323501": {
+      "accessLabel": "Hiking path · Ski access unverified"
+    },
+    "668323504": {
+      "accessLabel": "Hiking path · Ski access unverified"
+    },
+    "668323506": {
+      "accessLabel": "Hiking path · Ski access unverified"
+    },
+    "668323508": {
+      "accessLabel": "Hiking path · Ski access unverified"
+    },
+    "668323509": {
+      "accessLabel": "Hiking path · Ski access unverified"
+    },
+    "668323512": {
+      "accessLabel": "Hiking path · Ski access unverified"
+    },
+    "668323514": {
+      "accessLabel": "Hiking path · Ski access unverified"
+    },
+    "1327954718": {
+      "accessLabel": "Hiking path · Ski access unverified"
+    }
+  },
+  "lodges": {
+    "846920983": {
+      "name": "Chalet d’accueil",
+      "description": "At the foot of the six-seat chair.",
+      "dining": "Lockers, food and restrooms on operating days.",
+      "services": "158 rang du Mont-Orignal · Lac-Etchemin",
+      "url": "https://www.montorignal.com"
+    }
+  },
+  "places": {
+    "Sommet · Orignal": {
+      "kind": "station",
+      "coordinates": [
+        46.411874,
+        -70.594504
+      ]
+    }
+  },
+  "roads": [
+    "Route 276",
+    "Chemin des Avalanches",
+    "Rang du Mont-Orignal"
+  ],
+  "areas": [
+    {
+      "name": "Chalet",
+      "coordinates": [
+        46.411047,
+        -70.580837
+      ]
+    },
+    {
+      "name": "Sommet",
+      "coordinates": [
+        46.411874,
+        -70.594504
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        82,
+        -51
+      ],
+      "elevation_m": 398.38709677419354,
+      "eye": [
+        2012,
+        1157,
+        523
+      ],
+      "icon": "peak",
+      "width_m": 2974,
+      "narrow": {
+        "target": [
+          82,
+          -52
+        ],
+        "elevation_m": 485.48387096774195,
+        "eye": [
+          2112,
+          1130,
+          371
+        ]
+      }
+    },
+    {
+      "name": "Chalet",
+      "target": [
+        648,
+        92
+      ],
+      "elevation_m": 366.1290322580645,
+      "eye": [
+        338,
+        228,
+        85
+      ],
+      "icon": "camera",
+      "width_m": 521
+    },
+    {
+      "name": "Pitch",
+      "target": [
+        82,
+        -51
+      ],
+      "elevation_m": 483.5483870967742,
+      "eye": [
+        1359,
+        1490,
+        353
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2559
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        82,
+        -51
+      ],
+      "elevation_m": 483.5483870967742,
+      "eye": [
+        0,
+        6400,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 8000
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        46.411874,
+        -70.594504
+      ],
+      "elevation_m": 595
+    },
+    "base": {
+      "coordinates": [
+        46.411047,
+        -70.580837
+      ],
+      "elevation_m": 359
+    },
+    "nws": null
+  }
+}

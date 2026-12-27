@@ -1,0 +1,228 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "val-direne",
+  "name": "Val-d'Irène",
+  "slug": "val-direne",
+  "region": "Ice Coast",
+  "state": "Québec",
+  "country": "CA",
+  "website": "https://valdi.ski/",
+  "center": [
+    48.47721,
+    -67.57911
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -67.58818,
+    48.47213,
+    -67.57091,
+    48.48322
+  ],
+  "elevation": {
+    "summit_m": 689,
+    "base_m": 442
+  },
+  "lifts": {
+    "305616004": {
+      "name": "Quadruple",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "354178147": {
+      "name": "T-bar",
+      "archetype": "surface",
+      "surface": "t-bar",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "trails": {
+    "354178148": {
+      "difficulty": null
+    },
+    "354178153": {
+      "glade": true
+    },
+    "354178154": {
+      "glade": true
+    },
+    "354178157": {
+      "glade": true
+    },
+    "354178163": {
+      "glade": true
+    },
+    "354178168": {
+      "glade": true
+    },
+    "354178171": {
+      "glade": true
+    }
+  },
+  "routes": {
+    "1016187607": {
+      "name": "Backcountry · Zone Blanche",
+      "kind": "tour"
+    },
+    "1016187608": {
+      "name": "Backcountry · Zone Blanche",
+      "kind": "tour"
+    },
+    "1016187609": {
+      "name": "Backcountry · Zone Blanche",
+      "kind": "tour"
+    },
+    "1016187610": {
+      "name": "Backcountry",
+      "kind": "tour"
+    },
+    "1378721946": {
+      "name": "Backcountry",
+      "kind": "tour"
+    }
+  },
+  "backcountry": {
+    "1016187607": {
+      "accessLabel": "Expert terrain · Confirm access and registration at reception"
+    },
+    "1016187608": {
+      "accessLabel": "Expert terrain · Confirm access and registration at reception"
+    },
+    "1016187609": {
+      "accessLabel": "Expert terrain · Confirm access and registration at reception"
+    },
+    "1016187610": {
+      "accessLabel": "Expert terrain · Confirm access and registration at reception"
+    }
+  },
+  "lodges": {
+    "1015950549": {
+      "name": "Chalet de Val-d’Irène",
+      "description": "At the foot of the quad. Approximate building from OSM.",
+      "dining": "Ask at reception for Versant Nord shuttle passes.",
+      "services": "115 route de Val-d’Irène · Sainte-Irène",
+      "url": "https://valdi.ski/"
+    }
+  },
+  "roads": [
+    "Rue de la Poudreuse",
+    "Route 132 Est",
+    "Route de la Montagne",
+    "De la Poudreuse",
+    "Route 132 Ouest"
+  ],
+  "areas": [
+    {
+      "name": "Chalet",
+      "coordinates": [
+        48.471904,
+        -67.572888
+      ]
+    },
+    {
+      "name": "Sommet",
+      "coordinates": [
+        48.478262,
+        -67.583235
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        127,
+        6
+      ],
+      "elevation_m": 468.7096774193549,
+      "eye": [
+        1521,
+        1261,
+        1454
+      ],
+      "icon": "peak",
+      "width_m": 3066,
+      "narrow": {
+        "target": [
+          184,
+          -47
+        ],
+        "elevation_m": 435.1612903225806,
+        "eye": [
+          2225,
+          1510,
+          2031
+        ]
+      }
+    },
+    {
+      "name": "Chalet",
+      "target": [
+        460,
+        544
+      ],
+      "elevation_m": 450,
+      "eye": [
+        195,
+        202,
+        276
+      ],
+      "icon": "camera",
+      "width_m": 492
+    },
+    {
+      "name": "Pitch",
+      "target": [
+        0,
+        0
+      ],
+      "elevation_m": 572.5806451612904,
+      "eye": [
+        1106,
+        1965,
+        1057
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 3113
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        0,
+        0
+      ],
+      "elevation_m": 572.5806451612904,
+      "eye": [
+        0,
+        7700,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 9625
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        48.478262,
+        -67.583235
+      ],
+      "elevation_m": 688
+    },
+    "base": {
+      "coordinates": [
+        48.471904,
+        -67.572888
+      ],
+      "elevation_m": 446
+    },
+    "nws": null
+  }
+}

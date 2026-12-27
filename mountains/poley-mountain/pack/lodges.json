@@ -1,0 +1,15 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"lodges": [
+{"id":"lodge-way-935880365","name":"Poley Mountain Lodge","point":[-194,-293],"description":"Beside the main car park in Waterford.","dining":"Slope Side Bar & Restaurant inside. Ticket pickup kiosk outside.","services":"69 Poley Mountain Road, Waterford, NB","url":"https://www.poleymountain.com/"}
+],
+"places": [
+{"id":"station-257027285","name":"Quad Chair · Top","kind":"station","point":[179,148]}
+],
+"buildings": [
+{"name":"Poley Mountain Lodge","path":[[-179,-316],[-184,-314],[-186,-318],[-209,-308],[-209,-310],[-224,-304],[-220,-294],[-217,-295],[-208,-274],[-198,-278],[-194,-268],[-177,-275],[-179,-279],[-175,-281],[-177,-287],[-168,-291],[-179,-316]]},
+{"path":[[-130,-321],[-123,-324],[-119,-312],[-126,-310],[-130,-321]]},
+{"path":[[259,213],[263,214],[260,221],[256,219],[259,213]]}
+]
+}

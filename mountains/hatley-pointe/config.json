@@ -1,0 +1,254 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "hatley-pointe",
+  "name": "Hatley Pointe",
+  "slug": "hatley-pointe",
+  "region": "Ice Coast",
+  "state": "North Carolina",
+  "country": "US",
+  "website": "https://hatleypointe.com/",
+  "center": [
+    35.95062,
+    -82.50864
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -82.51051,
+    35.9474,
+    -82.50413,
+    35.95474
+  ],
+  "elevation": {
+    "summit_m": 1399,
+    "base_m": 1201
+  },
+  "lifts": {
+    "48452716": {
+      "name": "Quad Lift",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "1247481301": {
+      "name": "Magic Carpet",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "1318956391": {
+      "name": "Way Out Tow",
+      "archetype": "surface",
+      "surface": "rope",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "1452671871": {
+      "name": "Cloudbelt",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "routes": {
+    "16654401": {
+      "name": "Wolf Laurel Nature Trail",
+      "kind": "hike"
+    },
+    "30673752": {
+      "name": "Appalachian Trail",
+      "kind": "hike"
+    },
+    "30673787": {
+      "name": "Appalachian Trail",
+      "kind": "hike"
+    },
+    "30673788": {
+      "name": "Appalachian Trail",
+      "kind": "hike"
+    },
+    "30673790": {
+      "name": "Appalachian Trail",
+      "kind": "hike"
+    },
+    "30673791": {
+      "name": "Appalachian Trail",
+      "kind": "hike"
+    },
+    "30673792": {
+      "name": "Appalachian Trail",
+      "kind": "hike"
+    },
+    "30673794": {
+      "name": "Appalachian Trail",
+      "kind": "hike"
+    },
+    "30673795": {
+      "name": "Appalachian Trail",
+      "kind": "hike"
+    },
+    "30673818": {
+      "name": "Appalachian Trail",
+      "kind": "hike"
+    },
+    "30673820": {
+      "name": "Appalachian Trail",
+      "kind": "hike"
+    },
+    "30673823": {
+      "name": "Appalachian Trail",
+      "kind": "hike"
+    },
+    "463545304": {
+      "name": "Appalachian Trail",
+      "kind": "hike"
+    },
+    "654615667": {
+      "name": "Big Bald Bypass Trail",
+      "kind": "hike"
+    }
+  },
+  "lodges": {
+    "48525697": {
+      "name": "Hatley Pointe Lodge",
+      "description": "Below the Quad Lift at the former Wolf Ridge ski area.",
+      "dining": "The renovated lodge retains original timber overhead.",
+      "services": "578 Valley View Circle, Mars Hill, North Carolina",
+      "url": "https://hatleypointe.com/"
+    }
+  },
+  "places": {
+    "Quad Lift top": {
+      "kind": "station",
+      "coordinates": [
+        35.948223,
+        -82.508452
+      ]
+    }
+  },
+  "roads": [
+    "Valley View Circle",
+    "El Miner Drive",
+    "Wolf Ridge Road",
+    "James H. Quillen Parkway",
+    "Liston B Ramsey Freeway",
+    "Scenic Wolf Drive",
+    "Slope Terrace",
+    "Ski Valley Road"
+  ],
+  "areas": [
+    {
+      "name": "Base lodge",
+      "coordinates": [
+        35.954685,
+        -82.508828
+      ]
+    },
+    {
+      "name": "Quad top",
+      "coordinates": [
+        35.948223,
+        -82.508452
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Hatley Pointe",
+      "target": [
+        90,
+        -38
+      ],
+      "elevation_m": 1287.4193548387098,
+      "eye": [
+        748,
+        638,
+        -1050
+      ],
+      "width_m": 1798,
+      "narrow": {
+        "target": [
+          38,
+          -68
+        ],
+        "elevation_m": 1277.741935483871,
+        "eye": [
+          175,
+          852,
+          -1420
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Quad Lift",
+      "target": [
+        5,
+        -64
+      ],
+      "elevation_m": 1308.0645161290322,
+      "eye": [
+        360,
+        534,
+        -1072
+      ],
+      "width_m": 1563,
+      "icon": "camera"
+    },
+    {
+      "name": "Way Out",
+      "target": [
+        241,
+        32
+      ],
+      "elevation_m": 1320.967741935484,
+      "eye": [
+        244,
+        410,
+        -592
+      ],
+      "width_m": 950,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        -28,
+        -30
+      ],
+      "elevation_m": 1306.774193548387,
+      "eye": [
+        0,
+        2290,
+        1
+      ],
+      "width_m": 2863,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        35.948223,
+        -82.508452
+      ],
+      "elevation_m": 1399
+    },
+    "base": {
+      "coordinates": [
+        35.954243,
+        -82.508707
+      ],
+      "elevation_m": 1208
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/GSP/56,91/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KAVL/observations?limit=500",
+      "label": "NWS Greenville and KAVL"
+    }
+  }
+}

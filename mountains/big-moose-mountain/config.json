@@ -1,0 +1,267 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "big-moose-mountain",
+  "name": "Big Moose Mountain Ski Area",
+  "slug": "big-moose-mountain",
+  "region": "Ice Coast",
+  "state": "Maine",
+  "country": "US",
+  "website": "https://skibigmoose.com/",
+  "center": [
+    45.49915,
+    -69.70622
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -69.70902,
+    45.49736,
+    -69.69684,
+    45.507
+  ],
+  "elevation": {
+    "summit_m": 580,
+    "base_m": 403
+  },
+  "lifts": {
+    "242221846": {
+      "name": "Donaher Triple",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "255070700": null
+  },
+  "trails": {
+    "358743425": {
+      "difficulty": null
+    },
+    "730318480": {
+      "difficulty": null
+    }
+  },
+  "routes": {
+    "81049825": {
+      "name": "Little Moose Mountain Trail",
+      "kind": "hike"
+    },
+    "358743397": {
+      "name": "Moose River",
+      "kind": "tour"
+    },
+    "358743399": {
+      "name": "Piscataquis",
+      "kind": "tour"
+    },
+    "358743401": {
+      "name": "Penobscot",
+      "kind": "tour"
+    },
+    "358743403": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "358743404": {
+      "name": "Seboomook",
+      "kind": "tour"
+    },
+    "358743405": {
+      "name": "East Branch",
+      "kind": "tour"
+    },
+    "358743408": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "358743422": {
+      "name": "Piscataquis",
+      "kind": "tour"
+    },
+    "358743426": {
+      "name": "St Croix",
+      "kind": "tour"
+    },
+    "624540599": {
+      "name": "Eagle Rock Trail",
+      "kind": "hike"
+    },
+    "632329663": {
+      "name": "Big Moose Mountain Trail",
+      "kind": "hike"
+    },
+    "1183404237": {
+      "name": "Mountain Link Trail",
+      "kind": "hike"
+    },
+    "1479907728": {
+      "name": "Moose River",
+      "kind": "tour"
+    },
+    "1479929513": {
+      "name": "Ski tour",
+      "kind": "tour"
+    }
+  },
+  "backcountry": {
+    "358743397": {
+      "accessLabel": "Upper mountain · Check uphill board and closures"
+    },
+    "358743399": {
+      "accessLabel": "Upper mountain · Check uphill board and closures"
+    },
+    "358743401": {
+      "accessLabel": "Upper mountain · Check uphill board and closures"
+    },
+    "358743403": {
+      "accessLabel": "Upper mountain · Check uphill board and closures"
+    },
+    "358743404": {
+      "accessLabel": "Upper mountain · Check uphill board and closures"
+    },
+    "358743405": {
+      "accessLabel": "Upper mountain · Check uphill board and closures"
+    },
+    "358743408": {
+      "accessLabel": "Upper mountain · Check uphill board and closures"
+    },
+    "358743426": {
+      "accessLabel": "Upper mountain · Check uphill board and closures"
+    },
+    "1479929513": {
+      "accessLabel": "Upper mountain · Check uphill board and closures"
+    }
+  },
+  "lodges": {
+    "380855083": {
+      "name": "Base Lodge",
+      "description": "At the lower mountain on Ski Resort Road. The Donaher Triple serves the slopes below its upper terminal.",
+      "dining": "Big Moose Kitchen, tickets and rentals. Confirm hours at the lodge.",
+      "services": "Greenville Junction, Maine",
+      "url": "https://skibigmoose.com/"
+    }
+  },
+  "places": {
+    "Triple landing": {
+      "kind": "station",
+      "coordinates": [
+        45.499213,
+        -69.70265
+      ]
+    }
+  },
+  "roads": [
+    "Ski Resort Road"
+  ],
+  "areas": [
+    {
+      "name": "Base lodge",
+      "coordinates": [
+        45.506726,
+        -69.702036
+      ]
+    },
+    {
+      "name": "Triple top",
+      "coordinates": [
+        45.499213,
+        -69.70265
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Big Moose",
+      "target": [
+        254,
+        -323
+      ],
+      "elevation_m": 424.8387096774194,
+      "eye": [
+        387,
+        993,
+        -1552
+      ],
+      "width_m": 2353,
+      "narrow": {
+        "target": [
+          257,
+          -320
+        ],
+        "elevation_m": 438.38709677419354,
+        "eye": [
+          403,
+          989,
+          -1951
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Upper mountain",
+      "target": [
+        -174,
+        543
+      ],
+      "elevation_m": 666.7741935483871,
+      "eye": [
+        300,
+        950,
+        -1820
+      ],
+      "width_m": 2594,
+      "icon": "camera"
+    },
+    {
+      "name": "Donaher",
+      "target": [
+        365,
+        -494
+      ],
+      "elevation_m": 457.741935483871,
+      "eye": [
+        76,
+        470,
+        -570
+      ],
+      "width_m": 928,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        80,
+        125
+      ],
+      "elevation_m": 595.1612903225806,
+      "eye": [
+        0,
+        2550,
+        1
+      ],
+      "width_m": 3188,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        45.499213,
+        -69.70265
+      ],
+      "elevation_m": 580
+    },
+    "base": {
+      "coordinates": [
+        45.506474,
+        -69.700898
+      ],
+      "elevation_m": 403
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/CAR/30,101/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KMLT/observations?limit=500",
+      "label": "NWS Caribou and KMLT"
+    }
+  }
+}

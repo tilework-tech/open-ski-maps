@@ -1,0 +1,8 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"256655438","name":"Laurel Lift","path":[[111,-303],[127,-261],[156,-186],[180,-126],[206,-61],[227,-6],[252,56],[288,146],[318,221],[338,272],[356,318]],"archetype":"quad","seats":4,"detachable":false,"rise_m":232,"minutes":5.1,"estimated":true,"terminal":"plain"},
+{"id":"256655440","name":"Laurel Tow","path":[[131,295],[220,349]],"archetype":"surface","surface":"rope","seats":1,"detachable":false,"rise_m":11,"minutes":0.8,"estimated":true,"terminal":"plain"}
+]
+}

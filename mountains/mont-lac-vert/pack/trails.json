@@ -1,0 +1,17 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"354195589","name":"A Toute Allure","difficulty":"advanced","path":[[10,169],[-14,149],[-44,106],[-72,86],[-87,75],[-150,48],[-184,28],[-208,-10],[-213,-80],[-196,-139],[-162,-189],[-131,-244]],"lit":false,"glade":false,"length_m":564,"drop_m":133,"maxSlope_deg":29},
+{"id":"354195590","name":"L'Intrépide","difficulty":"expert","path":[[-72,86],[-69,43],[-69,-15],[-78,-82],[-93,-125],[-101,-153],[-86,-247]],"lit":false,"glade":false,"length_m":362,"drop_m":123,"maxSlope_deg":35},
+{"id":"354195591","name":"L'à Pic","difficulty":"advanced","path":[[131,334],[157,337],[216,322],[275,298],[335,237],[355,176],[376,61],[374,5],[327,-49],[291,-109],[209,-155]],"lit":false,"glade":false,"length_m":730,"drop_m":155,"maxSlope_deg":27},
+{"id":"354195592","name":"La Belle Aventure","difficulty":"easy","path":[[39,365],[10,388],[-23,396],[-113,393],[-176,383],[-227,368],[-250,353],[-268,319],[-271,263],[-273,192]],"lit":false,"glade":false,"length_m":479,"drop_m":77,"maxSlope_deg":19},
+{"id":"354195593","name":"La Bellevue","difficulty":"advanced","path":[[103,327],[95,302],[89,208],[79,33],[71,-186],[72,-236],[72,-297],[84,-367],[78,-429]],"lit":false,"glade":false,"length_m":788,"drop_m":203,"maxSlope_deg":29},
+{"id":"354195594","name":"La Gaillarde","difficulty":"advanced","path":[[54,312],[42,285],[19,222],[10,169],[1,118],[-6,5],[2,-71],[5,-159],[7,-272],[26,-368],[78,-429],[88,-457],[79,-504]],"lit":false,"glade":false,"length_m":880,"drop_m":213,"maxSlope_deg":28},
+{"id":"354195595","name":"La Gaillarde","difficulty":"advanced","path":[[5,-159],[-31,-186],[-75,-233],[-86,-247],[-105,-272]],"lit":false,"glade":false,"length_m":163,"drop_m":37,"maxSlope_deg":22},
+{"id":"354195596","name":"La Jeannoise","difficulty":"intermediate","path":[[80,326],[54,312],[16,300],[-20,264],[-63,195],[-120,136],[-168,100],[-220,65],[-256,28],[-292,-31],[-303,-58],[-307,-90],[-297,-120],[-235,-191]],"lit":false,"glade":false,"length_m":735,"drop_m":159,"maxSlope_deg":24},
+{"id":"354195597","name":"La Panoramique","difficulty":"easy","path":[[80,326],[65,349],[39,365],[6,360],[-45,316],[-97,253],[-120,231],[-201,225],[-243,217],[-273,192],[-340,139],[-355,111],[-372,79],[-381,-9],[-382,-68],[-376,-106],[-364,-132],[-340,-158],[-294,-177],[-235,-191],[-167,-224],[-131,-244],[-105,-272],[-64,-330],[-46,-389],[-16,-439],[23,-473],[79,-504],[77,-535]],"lit":false,"glade":false,"length_m":1463,"drop_m":223,"maxSlope_deg":24},
+{"id":"354195598","name":"La Sportive","difficulty":"advanced","path":[[235,200],[208,160],[180,92],[139,-25],[130,-85],[94,-187],[72,-236]],"lit":false,"glade":false,"length_m":487,"drop_m":120,"maxSlope_deg":32},
+{"id":"354195599","name":"Le Harfang des Neiges","difficulty":"intermediate","path":[[131,334],[165,295],[208,236],[235,200],[261,164],[283,127],[297,89],[289,50],[251,-31],[220,-117],[209,-155],[185,-235],[159,-324],[151,-406],[157,-483],[142,-506],[105,-531]],"lit":false,"glade":false,"length_m":996,"drop_m":225,"maxSlope_deg":31}
+]
+}

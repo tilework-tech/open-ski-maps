@@ -1,0 +1,239 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "cataloochee",
+  "slug": "cataloochee",
+  "name": "Cataloochee Ski Area",
+  "region": "Ice Coast",
+  "state": "North Carolina",
+  "country": "US",
+  "website": "https://cataloochee.com/",
+  "center": [
+    35.55874,
+    -83.08957
+  ],
+  "bounds": [
+    -83.1557491469508,
+    35.50466207370821,
+    -83.0233908530492,
+    35.61281792629179
+  ],
+  "timezone": "America/New_York",
+  "projection": {
+    "origin": [
+      35.55874,
+      -83.08957
+    ],
+    "metersPerDegree": [
+      110951,
+      90663
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 1583,
+    "base_m": 1358
+  },
+  "stats": {
+    "lifts": 5,
+    "trails": 18,
+    "vertical_m": 225,
+    "trailLength_km": 4.5,
+    "easy": 7,
+    "intermediate": 9,
+    "advanced": 2,
+    "expert": 0,
+    "glades": 1,
+    "lit": 0,
+    "longestRun_m": 777,
+    "areas": 1
+  },
+  "nightSkiing": {
+    "available": null,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Lodge",
+      "point": [
+        -27,
+        -414
+      ]
+    },
+    {
+      "name": "Summit",
+      "point": [
+        174,
+        417
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Cataloochee",
+      "target": [
+        -30,
+        -12
+      ],
+      "elevation_m": 1456.4516129032259,
+      "eye": [
+        415,
+        755,
+        -1390
+      ],
+      "width_m": 2044,
+      "narrow": {
+        "target": [
+          -53,
+          -10
+        ],
+        "elevation_m": 1462.9032258064517,
+        "eye": [
+          345,
+          1060,
+          -1630
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Snowbird",
+      "target": [
+        75,
+        212
+      ],
+      "elevation_m": 1533.8709677419356,
+      "eye": [
+        315,
+        485,
+        -802
+      ],
+      "width_m": 1236,
+      "icon": "camera"
+    },
+    {
+      "name": "Base",
+      "target": [
+        -120,
+        -310
+      ],
+      "elevation_m": 1375.8064516129032,
+      "eye": [
+        286,
+        372,
+        -593
+      ],
+      "width_m": 945,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        -40,
+        0
+      ],
+      "elevation_m": 1488.7096774193546,
+      "eye": [
+        0,
+        1990,
+        1
+      ],
+      "width_m": 2488,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        35.554982,
+        -83.087651
+      ],
+      "elevation_m": 1582
+    },
+    "base": {
+      "coordinates": [
+        35.562201,
+        -83.089923
+      ],
+      "elevation_m": 1364
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/GSP/36,72/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KAVL/observations?limit=500",
+      "label": "NWS Greenville and KAVL"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo · NWS Greenville and KAVL",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T12:00:00.000Z",
+    "by": "convert/convert.mjs",
+    "osm": "2026-12-27T11:56:48Z",
+    "elevation": [
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NC_Phase5_2018_A18/TIFF/USGS_1M_17_x31y394_NC_Phase5_2018_A18.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NC_Phase5_2018_A18/TIFF/USGS_1M_17_x30y394_NC_Phase5_2018_A18.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NC_Phase5_2018_A18/TIFF/USGS_1M_17_x30y395_NC_Phase5_2018_A18.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NC_Phase5_2018_A18/TIFF/USGS_1M_17_x31y395_NC_Phase5_2018_A18.tif"
+    ],
+    "warnings": [
+      "Status and waits are illustrative. Terrain flags and winter route access are unverified."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

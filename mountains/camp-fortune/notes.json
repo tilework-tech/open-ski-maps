@@ -1,0 +1,32 @@
+[
+  {
+    "id": "camp-fortune-1",
+    "targetType": "lodge",
+    "targetId": "273594641",
+    "category": "tip",
+    "title": "Valley, Meech and Skyline",
+    "body": "The resort lists 15 lit runs. Separate OSM segments can make up one run, so the map count differs. Check the evening schedule before switching sectors.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T12:34:00Z"
+  },
+  {
+    "id": "camp-fortune-2",
+    "targetType": "lodge",
+    "targetId": "273594641",
+    "category": "access",
+    "title": "Natural snow and closures",
+    "body": "Camp Fortune opens its glades according to natural snow coverage. A ribbon across a run means it is closed. Stay on open marked trails. A mapped track does not establish uphill access.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T12:34:00Z"
+  },
+  {
+    "id": "camp-fortune-3",
+    "targetType": "lodge",
+    "targetId": "273594641",
+    "category": "hazard",
+    "title": "Beyond the marked runs",
+    "body": "Streams can be missing. Slopes and cliffs are estimates. Forest tracks may cross private or restricted land. Follow local signs and current closures.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T12:34:00Z"
+  }
+]

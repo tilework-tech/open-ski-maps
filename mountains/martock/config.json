@@ -1,0 +1,249 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "martock",
+  "name": "Martock",
+  "slug": "martock",
+  "region": "Ice Coast",
+  "state": "Nova Scotia",
+  "country": "CA",
+  "website": "https://www.martock.com/",
+  "center": [
+    44.93685,
+    -64.17182
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -64.17217,
+    44.92926,
+    -64.16198,
+    44.93661
+  ],
+  "elevation": {
+    "summit_m": 189,
+    "base_m": 25
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "lifts": {
+    "257026145": {
+      "name": "Quad Chair",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "257026146": {
+      "name": "T-Bar",
+      "archetype": "surface",
+      "surface": "t-bar",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "660967574": {
+      "name": "Magic Carpet",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "routes": {
+    "342074898": {
+      "name": "Nordic · Easy Rider",
+      "kind": "tour"
+    },
+    "342074899": {
+      "name": "Nordic · Penalty Loop",
+      "kind": "tour"
+    },
+    "342074900": {
+      "name": "Nordic · Snow Line",
+      "kind": "tour"
+    },
+    "342074901": {
+      "name": "Nordic · Jack Rabbit",
+      "kind": "tour"
+    },
+    "342074902": {
+      "name": "Nordic · Whispering Pines",
+      "kind": "tour"
+    },
+    "342074904": {
+      "name": "Nordic · Brigadoon",
+      "kind": "tour"
+    },
+    "394711568": {
+      "name": "Nordic · Sprint Loop",
+      "kind": "tour"
+    }
+  },
+  "backcountry": {
+    "342074898": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "342074899": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "342074900": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "342074901": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "342074902": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "342074904": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "394711568": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    }
+  },
+  "lodges": {
+    "233870379": {
+      "name": "Martock Lodge",
+      "description": "At the base near the T-bar and quad.",
+      "dining": "First aid, rentals and Snow School are at the base.",
+      "services": "Ski Martock Road, Windsor, Nova Scotia",
+      "url": "https://www.martock.com/"
+    }
+  },
+  "places": {
+    "Quad Chair · Top": {
+      "kind": "station",
+      "coordinates": [
+        44.93011,
+        -64.162888
+      ]
+    }
+  },
+  "roads": [
+    "Highway 14",
+    "Ski Martock Road",
+    "Highway 1",
+    "King Street",
+    "O'Brien Street"
+  ],
+  "areas": [
+    {
+      "name": "Lodge",
+      "coordinates": [
+        44.935356,
+        -64.171807
+      ]
+    },
+    {
+      "name": "Summit",
+      "coordinates": [
+        44.93011,
+        -64.162888
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        237,
+        421
+      ],
+      "elevation_m": 113.22580645161293,
+      "eye": [
+        -1058,
+        650,
+        242
+      ],
+      "icon": "peak",
+      "width_m": 1581,
+      "narrow": {
+        "target": [
+          210,
+          341
+        ],
+        "elevation_m": 127.41935483870964,
+        "eye": [
+          -762,
+          831,
+          -1006
+        ]
+      }
+    },
+    {
+      "name": "Lodge",
+      "target": [
+        1,
+        164
+      ],
+      "elevation_m": 37.09677419354841,
+      "eye": [
+        -270,
+        250,
+        -200
+      ],
+      "icon": "camera",
+      "width_m": 524
+    },
+    {
+      "name": "Pitch",
+      "target": [
+        380,
+        445
+      ],
+      "elevation_m": 113.22580645161293,
+      "eye": [
+        0,
+        2180,
+        -1050
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 3025
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        0,
+        0
+      ],
+      "elevation_m": 113.22580645161293,
+      "eye": [
+        0,
+        6500,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 8125
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        44.93011,
+        -64.162888
+      ],
+      "elevation_m": 188
+    },
+    "base": {
+      "coordinates": [
+        44.935761,
+        -64.170388
+      ],
+      "elevation_m": 25
+    },
+    "nws": null
+  },
+  "attribution": [
+    {
+      "text": "Lidar gaps filled from the GeoNOVA DEM. Contains information licensed under the Open Government Licence – Nova Scotia",
+      "url": "https://nsgi.novascotia.ca/datalocator/elevation/",
+      "license": "Open Government Licence – Nova Scotia"
+    }
+  ]
+}

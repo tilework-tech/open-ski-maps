@@ -1,0 +1,395 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "roundtop",
+  "name": "Roundtop Mountain Resort",
+  "slug": "roundtop",
+  "region": "Ice Coast",
+  "state": "Pennsylvania",
+  "country": "US",
+  "website": "https://www.skiroundtop.com/",
+  "center": [
+    40.10824,
+    -76.92883
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -76.93168,
+    40.1026,
+    -76.92024,
+    40.11013
+  ],
+  "elevation": {
+    "summit_m": 411,
+    "base_m": 234
+  },
+  "lifts": {
+    "153641293": {
+      "name": "Drummer Boy Quad",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "153641294": {
+      "name": "Exhibition Quad",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "153641297": {
+      "name": "Ramrod Triple",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "153641300": {
+      "name": "Minuteman Quad",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "153641302": {
+      "name": "Fife & Drum",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "256717306": {
+      "name": "Snow Tubing Lift",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "256717307": {
+      "name": "J-Bar",
+      "archetype": "surface",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain",
+      "surface": "j-bar"
+    },
+    "256717308": {
+      "name": "Magic Mountain",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "256717309": {
+      "name": "Revere's Ride",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "632806742": null
+  },
+  "trails": {
+    "153647419": {
+      "difficulty": null
+    },
+    "153647420": {
+      "difficulty": null
+    },
+    "153647421": {
+      "difficulty": null
+    },
+    "153647426": {
+      "difficulty": null
+    },
+    "153647432": {
+      "difficulty": null
+    },
+    "390539074": {
+      "glade": true
+    },
+    "1222869829": {
+      "glade": true
+    }
+  },
+  "routes": {
+    "13870860": {
+      "name": "Beaver Creek Trail",
+      "kind": "hike"
+    },
+    "13973377": {
+      "name": "Beaver Creek Trail",
+      "kind": "hike"
+    },
+    "13973379": {
+      "name": "Beaver Creek Trail",
+      "kind": "hike"
+    },
+    "363919942": {
+      "name": "Lakeside Trail",
+      "kind": "hike"
+    },
+    "364379432": {
+      "name": "Lakeside Trail",
+      "kind": "hike"
+    },
+    "364379433": {
+      "name": "Lakeside Trail",
+      "kind": "hike"
+    },
+    "833346094": {
+      "name": "Pinchot Trail",
+      "kind": "hike"
+    },
+    "833346095": {
+      "name": "Pinchot Trail",
+      "kind": "hike"
+    },
+    "833346102": {
+      "name": "Lakeside Trail",
+      "kind": "hike"
+    },
+    "833346103": {
+      "name": "Pinchot Trail",
+      "kind": "hike"
+    },
+    "833346106": {
+      "name": "Lakeside Trail",
+      "kind": "hike"
+    },
+    "833346111": {
+      "name": "Lakeside Trail",
+      "kind": "hike"
+    },
+    "834338734": {
+      "name": "Pinchot Trail",
+      "kind": "hike"
+    },
+    "834338735": {
+      "name": "Mason-Dixon Trail",
+      "kind": "hike"
+    },
+    "834338736": {
+      "name": "Mason-Dixon Trail",
+      "kind": "hike"
+    },
+    "834338737": {
+      "name": "Mason-Dixon Trail",
+      "kind": "hike"
+    },
+    "1091963746": {
+      "name": "Lakeside Trail",
+      "kind": "hike"
+    },
+    "1167575630": {
+      "name": "Lakeside Trail",
+      "kind": "hike"
+    },
+    "1167575631": {
+      "name": "Lakeside Trail",
+      "kind": "hike"
+    },
+    "1366697074": {
+      "name": "Lakeside Trail",
+      "kind": "hike"
+    },
+    "1366697075": {
+      "name": "Lakeside Trail",
+      "kind": "hike"
+    },
+    "1415174941": {
+      "name": "Lakeside Trail",
+      "kind": "hike"
+    },
+    "1415174945": {
+      "name": "Lakeside Trail",
+      "kind": "hike"
+    },
+    "1415174946": {
+      "name": "Lakeside Trail",
+      "kind": "hike"
+    },
+    "1415174962": {
+      "name": "Lakeside Trail",
+      "kind": "hike"
+    },
+    "1415174966": {
+      "name": "Lakeside Trail",
+      "kind": "hike"
+    },
+    "1415783238": {
+      "name": "Lakeside Trail",
+      "kind": "hike"
+    },
+    "1425056028": {
+      "name": "Mason-Dixon Trail",
+      "kind": "hike"
+    },
+    "1425056034": {
+      "name": "Beaver Creek Trail",
+      "kind": "hike"
+    },
+    "1425056035": {
+      "name": "Beaver Creek Trail",
+      "kind": "hike"
+    },
+    "1425056052": {
+      "name": "Lakeside Trail",
+      "kind": "hike"
+    },
+    "1425056053": {
+      "name": "Lakeside Trail",
+      "kind": "hike"
+    }
+  },
+  "lodges": {
+    "153728839": {
+      "name": "Mountain View Lodge",
+      "description": "East of the Main Lodge near the tubing lanes.",
+      "dining": "Check event and building access with the resort.",
+      "services": "Lewisberry, Pennsylvania",
+      "url": "https://www.skiroundtop.com/"
+    },
+    "153728866": {
+      "name": "Main Lodge",
+      "description": "Lower base beside the ski parking area. The tubing entrance is separate.",
+      "dining": "Check the resort schedule for dining and rentals.",
+      "services": "Lewisberry, Pennsylvania",
+      "url": "https://www.skiroundtop.com/"
+    }
+  },
+  "places": {
+    "Ramrod summit": {
+      "kind": "station",
+      "coordinates": [
+        40.10326,
+        -76.925476
+      ]
+    }
+  },
+  "roads": [
+    "Carlisle Road",
+    "Roundtop Road",
+    "Old York Road",
+    "Pinetown Road"
+  ],
+  "areas": [
+    {
+      "name": "Main lodge",
+      "coordinates": [
+        40.109483,
+        -76.927634
+      ]
+    },
+    {
+      "name": "Mt View",
+      "coordinates": [
+        40.109168,
+        -76.921535
+      ]
+    },
+    {
+      "name": "Summit",
+      "coordinates": [
+        40.10326,
+        -76.925476
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Roundtop",
+      "target": [
+        255,
+        175
+      ],
+      "elevation_m": 316.4516129032258,
+      "eye": [
+        305,
+        799,
+        -1141
+      ],
+      "width_m": 1782,
+      "narrow": {
+        "target": [
+          245,
+          155
+        ],
+        "elevation_m": 316.4516129032258,
+        "eye": [
+          299,
+          976,
+          -1696
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Ramrod",
+      "target": [
+        475,
+        325
+      ],
+      "elevation_m": 301.61290322580646,
+      "eye": [
+        525,
+        472,
+        -580
+      ],
+      "width_m": 1142,
+      "icon": "camera"
+    },
+    {
+      "name": "Learning area",
+      "target": [
+        42,
+        8
+      ],
+      "elevation_m": 260.9677419354839,
+      "eye": [
+        -240,
+        345,
+        -455
+      ],
+      "width_m": 774,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        230,
+        162
+      ],
+      "elevation_m": 323.5483870967742,
+      "eye": [
+        0,
+        1360,
+        1
+      ],
+      "width_m": 1700,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        40.10326,
+        -76.925476
+      ],
+      "elevation_m": 411
+    },
+    "base": {
+      "coordinates": [
+        40.107096,
+        -76.920901
+      ],
+      "elevation_m": 235
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/CTP/105,30/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KCXY/observations?limit=500",
+      "label": "NWS State College and KCXY"
+    }
+  }
+}

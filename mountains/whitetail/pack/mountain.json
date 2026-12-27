@@ -1,0 +1,245 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "whitetail",
+  "slug": "whitetail",
+  "name": "Whitetail Resort",
+  "region": "Ice Coast",
+  "state": "Pennsylvania",
+  "country": "US",
+  "website": "https://www.skiwhitetail.com/",
+  "center": [
+    39.74369,
+    -77.93768
+  ],
+  "bounds": [
+    -78.00768186671645,
+    39.68965055120238,
+    -77.86767813328355,
+    39.797729448797625
+  ],
+  "timezone": "America/New_York",
+  "projection": {
+    "origin": [
+      39.74369,
+      -77.93768
+    ],
+    "metersPerDegree": [
+      111030,
+      85712
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 544,
+    "base_m": 249
+  },
+  "stats": {
+    "lifts": 8,
+    "trails": 22,
+    "vertical_m": 295,
+    "trailLength_km": 11.4,
+    "easy": 5,
+    "intermediate": 11,
+    "advanced": 3,
+    "expert": 3,
+    "glades": 0,
+    "lit": 0,
+    "longestRun_m": 1063
+  },
+  "nightSkiing": {
+    "available": null,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Base lodge",
+      "point": [
+        391,
+        239
+      ]
+    },
+    {
+      "name": "Summit",
+      "point": [
+        -445,
+        -391
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Whitetail",
+      "target": [
+        -25,
+        -15
+      ],
+      "elevation_m": 348.7096774193549,
+      "eye": [
+        2027,
+        1199,
+        534
+      ],
+      "width_m": 3019,
+      "narrow": {
+        "target": [
+          -15,
+          -15
+        ],
+        "elevation_m": 331.2903225806452,
+        "eye": [
+          2747,
+          1657,
+          425
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Expert’s Choice",
+      "target": [
+        -30,
+        -475
+      ],
+      "elevation_m": 406.7741935483871,
+      "eye": [
+        980,
+        740,
+        235
+      ],
+      "width_m": 1563,
+      "icon": "camera"
+    },
+    {
+      "name": "Learning area",
+      "target": [
+        137,
+        450
+      ],
+      "elevation_m": 327.4193548387097,
+      "eye": [
+        820,
+        510,
+        -190
+      ],
+      "width_m": 1230,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        10,
+        -25
+      ],
+      "elevation_m": 372.5806451612903,
+      "eye": [
+        1,
+        2500,
+        0
+      ],
+      "width_m": 3125,
+      "icon": "camera"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        39.747212,
+        -77.942872
+      ],
+      "elevation_m": 537
+    },
+    "base": {
+      "coordinates": [
+        39.74151,
+        -77.934378
+      ],
+      "elevation_m": 264
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/CTP/72,9/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KHGR/observations?limit=500",
+      "label": "NWS State College and KHGR"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Forest gaps filled from ESA WorldCover 2021 v200",
+      "url": "https://esa-worldcover.org/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo · NWS State College and KHGR",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T12:00:00.000Z",
+    "by": "convert/convert.mjs",
+    "osm": "2026-12-27T11:56:48Z",
+    "elevation": [
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/MD_Western_2021_D21/TIFF/USGS_1M_18_x24y440_MD_Western_2021_D21.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/MD_Western_2021_D21/TIFF/USGS_1M_18_x25y441_MD_Western_2021_D21.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/MD_Western_2021_D21/TIFF/USGS_1M_18_x25y440_MD_Western_2021_D21.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/MD_Western_2021_D21/TIFF/USGS_1M_18_x24y441_MD_Western_2021_D21.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/PA_17County_D24/TIFF/USGS_1M_18_x24y441_PA_17County_D24.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/PA_17County_D24/TIFF/USGS_1M_18_x25y441_PA_17County_D24.tif"
+    ],
+    "warnings": [
+      "Status and waits are illustrative. Terrain flags and winter route access are unverified."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

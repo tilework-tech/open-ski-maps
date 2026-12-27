@@ -1,0 +1,519 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "station-de-ski-mont-miller",
+  "name": "Station de ski Mont Miller",
+  "slug": "station-de-ski-mont-miller",
+  "region": "Ice Coast",
+  "state": "Québec",
+  "country": "CA",
+  "website": "https://chic-chac.com/ski-et-snowboard/station-de-ski-mont-miller/",
+  "center": [
+    48.96266,
+    -65.48432
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -65.49164,
+    48.95654,
+    -65.47752,
+    48.9705
+  ],
+  "elevation": {
+    "summit_m": 840,
+    "base_m": 549
+  },
+  "lifts": {
+    "666571497": {
+      "name": "T-bar",
+      "archetype": "surface",
+      "surface": "t-bar",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "1471431418": null
+  },
+  "trails": {
+    "666571456": {
+      "glade": true
+    },
+    "666571457": {
+      "glade": true
+    },
+    "666571458": {
+      "glade": true
+    },
+    "666571459": {
+      "glade": true
+    },
+    "666571462": {
+      "glade": true
+    },
+    "666571463": {
+      "glade": true
+    },
+    "666571464": {
+      "difficulty": null
+    },
+    "666571482": {
+      "glade": true
+    },
+    "666571484": {
+      "glade": true
+    },
+    "666571486": {
+      "glade": true
+    }
+  },
+  "routes": {
+    "323367073": {
+      "name": "Ascension",
+      "kind": "tour"
+    },
+    "323367074": {
+      "name": "Ascensiom",
+      "kind": "tour"
+    },
+    "323367089": {
+      "name": "Passage",
+      "kind": "tour"
+    },
+    "666571487": {
+      "name": "Mont Miller · Traverse",
+      "kind": "tour"
+    },
+    "1011131895": {
+      "name": "La côte à Tabarnak",
+      "kind": "tour"
+    },
+    "1011131896": {
+      "name": "La côte à Wheelie",
+      "kind": "tour"
+    },
+    "1011217591": {
+      "name": "Mont York · Imrix",
+      "kind": "tour"
+    },
+    "1011217592": {
+      "name": "Mont York · Astérix",
+      "kind": "tour"
+    },
+    "1011217593": {
+      "name": "Mont York · Obélix",
+      "kind": "tour"
+    },
+    "1011217594": {
+      "name": "Mont York · Chemin de la Reserve-Faunique",
+      "kind": "tour"
+    },
+    "1011217595": {
+      "name": "Mont York · Idéfix",
+      "kind": "tour"
+    },
+    "1011217596": {
+      "name": "Mont York · Panoramix",
+      "kind": "tour"
+    },
+    "1011217597": {
+      "name": "Mont York · Falbala",
+      "kind": "tour"
+    },
+    "1011217598": {
+      "name": "La côte à Tabarnak",
+      "kind": "tour"
+    },
+    "1011217604": {
+      "name": "Mont York · Niévix",
+      "kind": "tour"
+    },
+    "1011217605": {
+      "name": "Mont York · Bélivix",
+      "kind": "tour"
+    },
+    "1011217606": {
+      "name": "Mont York · Vincengétorix",
+      "kind": "tour"
+    },
+    "1011217607": {
+      "name": "Mont York · Critorix",
+      "kind": "tour"
+    },
+    "1011217608": {
+      "name": "Mont York · Malorix",
+      "kind": "tour"
+    },
+    "1011217609": {
+      "name": "Mont York · Carrix",
+      "kind": "tour"
+    },
+    "1011217610": {
+      "name": "Mont York · Adelix",
+      "kind": "tour"
+    },
+    "1011217611": {
+      "name": "Mont York · Sibérix",
+      "kind": "tour"
+    },
+    "1011217612": {
+      "name": "Mont York · Abraracourcix",
+      "kind": "tour"
+    },
+    "1011217613": {
+      "name": "Mont York · Gullix",
+      "kind": "tour"
+    },
+    "1011217614": {
+      "name": "Mont York · Assurancetourix",
+      "kind": "tour"
+    },
+    "1011217615": {
+      "name": "Mont York · Helix",
+      "kind": "tour"
+    },
+    "1011217616": {
+      "name": "Mont York · Fayérix",
+      "kind": "tour"
+    },
+    "1013317782": {
+      "name": "Mont Porphyre · Molo",
+      "kind": "tour"
+    },
+    "1013317783": {
+      "name": "Mont Porphyre · Benji",
+      "kind": "tour"
+    },
+    "1013317784": {
+      "name": "Mont Porphyre · Imric",
+      "kind": "tour"
+    },
+    "1013317785": {
+      "name": "Mont Porphyre · Rafi",
+      "kind": "tour"
+    },
+    "1013317786": {
+      "name": "Mont Porphyre · Jo et Rantanplan",
+      "kind": "tour"
+    },
+    "1013317787": {
+      "name": "Mont Porphyre · Jack",
+      "kind": "tour"
+    },
+    "1013317788": {
+      "name": "Mont Porphyre · William",
+      "kind": "tour"
+    },
+    "1013317789": {
+      "name": "Mont Porphyre · Ma",
+      "kind": "tour"
+    },
+    "1013317790": {
+      "name": "Mont Porphyre · Ma",
+      "kind": "tour"
+    },
+    "1013317791": {
+      "name": "Ascension",
+      "kind": "tour"
+    },
+    "1013317793": {
+      "name": "Ascension",
+      "kind": "tour"
+    },
+    "1013317794": {
+      "name": "Mont Porphyre · La 00Sex",
+      "kind": "tour"
+    },
+    "1013317795": {
+      "name": "Passage",
+      "kind": "tour"
+    },
+    "1013317796": {
+      "name": "Accès",
+      "kind": "tour"
+    },
+    "1013317797": {
+      "name": "Mont Porphyre · Chemin de la Reserve-Faunique",
+      "kind": "tour"
+    },
+    "1013317798": {
+      "name": "Ascension",
+      "kind": "tour"
+    },
+    "1013317799": {
+      "name": "Ascension",
+      "kind": "tour"
+    },
+    "1013317801": {
+      "name": "Accès",
+      "kind": "tour"
+    },
+    "1013317803": {
+      "name": "Ascensiom",
+      "kind": "tour"
+    },
+    "1050350248": {
+      "name": "Mont Miller · Ascension",
+      "kind": "tour"
+    },
+    "1365310977": {
+      "name": "Ascension",
+      "kind": "tour"
+    },
+    "1416767517": {
+      "name": "Le Mur",
+      "kind": "tour"
+    },
+    "1465642235": {
+      "name": "Ascension",
+      "kind": "tour"
+    },
+    "1465642236": {
+      "name": "Ascension",
+      "kind": "tour"
+    },
+    "1465642237": {
+      "name": "Ascension",
+      "kind": "tour"
+    },
+    "1465642238": {
+      "name": "Ascension",
+      "kind": "tour"
+    },
+    "1465642239": {
+      "name": "Ascension",
+      "kind": "tour"
+    },
+    "1465642240": {
+      "name": "Ascension",
+      "kind": "tour"
+    },
+    "1465642241": {
+      "name": "Accès",
+      "kind": "tour"
+    }
+  },
+  "backcountry": {
+    "666571487": {
+      "accessLabel": "Check access with patrol before touring"
+    },
+    "1011217591": {
+      "accessLabel": "Separate backcountry sector · Verify local access and guide requirements"
+    },
+    "1011217592": {
+      "accessLabel": "Separate backcountry sector · Verify local access and guide requirements"
+    },
+    "1011217593": {
+      "accessLabel": "Separate backcountry sector · Verify local access and guide requirements"
+    },
+    "1011217594": {
+      "accessLabel": "Separate backcountry sector · Verify local access and guide requirements"
+    },
+    "1011217595": {
+      "accessLabel": "Separate backcountry sector · Verify local access and guide requirements"
+    },
+    "1011217596": {
+      "accessLabel": "Separate backcountry sector · Verify local access and guide requirements"
+    },
+    "1011217597": {
+      "accessLabel": "Separate backcountry sector · Verify local access and guide requirements"
+    },
+    "1011217604": {
+      "accessLabel": "Separate backcountry sector · Verify local access and guide requirements"
+    },
+    "1011217605": {
+      "accessLabel": "Separate backcountry sector · Verify local access and guide requirements"
+    },
+    "1011217606": {
+      "accessLabel": "Separate backcountry sector · Verify local access and guide requirements"
+    },
+    "1011217607": {
+      "accessLabel": "Separate backcountry sector · Verify local access and guide requirements"
+    },
+    "1011217608": {
+      "accessLabel": "Separate backcountry sector · Verify local access and guide requirements"
+    },
+    "1011217609": {
+      "accessLabel": "Separate backcountry sector · Verify local access and guide requirements"
+    },
+    "1011217610": {
+      "accessLabel": "Separate backcountry sector · Verify local access and guide requirements"
+    },
+    "1011217611": {
+      "accessLabel": "Separate backcountry sector · Verify local access and guide requirements"
+    },
+    "1011217612": {
+      "accessLabel": "Separate backcountry sector · Verify local access and guide requirements"
+    },
+    "1011217613": {
+      "accessLabel": "Separate backcountry sector · Verify local access and guide requirements"
+    },
+    "1011217614": {
+      "accessLabel": "Separate backcountry sector · Verify local access and guide requirements"
+    },
+    "1011217615": {
+      "accessLabel": "Separate backcountry sector · Verify local access and guide requirements"
+    },
+    "1011217616": {
+      "accessLabel": "Separate backcountry sector · Verify local access and guide requirements"
+    },
+    "1013317782": {
+      "accessLabel": "Separate backcountry sector · Verify local access and guide requirements"
+    },
+    "1013317783": {
+      "accessLabel": "Separate backcountry sector · Verify local access and guide requirements"
+    },
+    "1013317784": {
+      "accessLabel": "Separate backcountry sector · Verify local access and guide requirements"
+    },
+    "1013317785": {
+      "accessLabel": "Separate backcountry sector · Verify local access and guide requirements"
+    },
+    "1013317786": {
+      "accessLabel": "Separate backcountry sector · Verify local access and guide requirements"
+    },
+    "1013317787": {
+      "accessLabel": "Separate backcountry sector · Verify local access and guide requirements"
+    },
+    "1013317788": {
+      "accessLabel": "Separate backcountry sector · Verify local access and guide requirements"
+    },
+    "1013317789": {
+      "accessLabel": "Separate backcountry sector · Verify local access and guide requirements"
+    },
+    "1013317794": {
+      "accessLabel": "Separate backcountry sector · Verify local access and guide requirements"
+    },
+    "1013317797": {
+      "accessLabel": "Separate backcountry sector · Verify local access and guide requirements"
+    },
+    "1050350248": {
+      "accessLabel": "Touring pass · Check posted route and hours"
+    },
+    "1416767517": {
+      "accessLabel": "Touring area boundary · No mapped descent"
+    }
+  },
+  "lodges": {
+    "665342246": {
+      "name": "Chalet du Mont Miller",
+      "description": "By Route 198 at the T-bar base. Approximate building from OSM.",
+      "dining": "The ticket desk is upstairs.",
+      "services": "606 route 198 · Murdochville",
+      "url": "https://chic-chac.com/ski-et-snowboard/station-de-ski-mont-miller/"
+    }
+  },
+  "roads": [
+    "Route 198",
+    "5e Rue"
+  ],
+  "areas": [
+    {
+      "name": "Chalet",
+      "coordinates": [
+        48.961473,
+        -65.491585
+      ]
+    },
+    {
+      "name": "Sommet",
+      "coordinates": [
+        48.960385,
+        -65.474665
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        -59,
+        88
+      ],
+      "elevation_m": 638.3870967741935,
+      "eye": [
+        -1602,
+        1172,
+        966
+      ],
+      "icon": "peak",
+      "width_m": 2759,
+      "narrow": {
+        "target": [
+          -56,
+          121
+        ],
+        "elevation_m": 597.741935483871,
+        "eye": [
+          -2516,
+          1477,
+          1323
+        ]
+      }
+    },
+    {
+      "name": "Chalet",
+      "target": [
+        -514,
+        142
+      ],
+      "elevation_m": 560.9677419354839,
+      "eye": [
+        -290,
+        220,
+        -14
+      ],
+      "icon": "camera",
+      "width_m": 455
+    },
+    {
+      "name": "Pitch",
+      "target": [
+        -90,
+        -45
+      ],
+      "elevation_m": 682.258064516129,
+      "eye": [
+        -1358,
+        2130,
+        819
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 3319
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        -90,
+        -45
+      ],
+      "elevation_m": 682.258064516129,
+      "eye": [
+        0,
+        7700,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 9625
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        48.960385,
+        -65.474665
+      ],
+      "elevation_m": 853
+    },
+    "base": {
+      "coordinates": [
+        48.961473,
+        -65.491585
+      ],
+      "elevation_m": 551
+    },
+    "nws": null
+  }
+}

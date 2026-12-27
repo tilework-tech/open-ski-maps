@@ -1,0 +1,18 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"lodges": [
+{"id":"lodge-way-342537902","name":"Cape Smokey Lodge","point":[411,-424],"description":"Near the Atlantic Gondola base on the Cabot Trail.","dining":"The Cape serves food in the main lodge. Check opening times with the resort.","services":"Ingonish Beach, NS","url":"https://www.capesmokey.ca/"}
+],
+"places": [
+{"id":"station-342537876","name":"Atlantic Gondola · Top","kind":"station","point":[-329,344]}
+],
+"buildings": [
+{"name":"Cape Smokey Lodge","path":[[397,-434],[402,-426],[400,-424],[405,-413],[408,-415],[412,-407],[422,-412],[417,-421],[425,-425],[420,-435],[416,-432],[411,-441],[397,-434]]},
+{"path":[[488,-375],[494,-363],[475,-354],[469,-366],[488,-375]]},
+{"path":[[-329,323],[-338,331],[-329,339],[-321,331],[-329,323]]},
+{"path":[[472,-405],[469,-402],[473,-397],[476,-400],[472,-405]]},
+{"path":[[469,-382],[463,-379],[468,-368],[474,-371],[469,-382]]},
+{"path":[[396,-459],[393,-455],[390,-458],[393,-462],[396,-459]]}
+]
+}

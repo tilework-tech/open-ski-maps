@@ -1,0 +1,198 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "big-rock-mountain",
+  "name": "Big Rock Mountain",
+  "slug": "big-rock-mountain",
+  "region": "Ice Coast",
+  "state": "Maine",
+  "country": "US",
+  "website": "https://bigrockmaine.com/",
+  "center": [
+    46.52387,
+    -67.867
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -67.82904,
+    46.51984,
+    -67.8148,
+    46.52787
+  ],
+  "elevation": {
+    "summit_m": 487,
+    "base_m": 201
+  },
+  "lifts": {
+    "241643133": {
+      "name": "Apollo Triple",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "241643134": null,
+    "242156643": {
+      "name": "Space Shuttle Carpet",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "1326404533": {
+      "name": "Sunrise Quad",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "routes": {
+    "171492799": {
+      "name": "Southern Bangor & Aroostook Trail",
+      "kind": "hike"
+    }
+  },
+  "lodges": {
+    "242102519": {
+      "name": "Big Rock Lodge",
+      "description": "On Big Rock Boulevard at the foot of the Sunrise Quad.",
+      "dining": "Check the daily mountain report for lift and rental hours.",
+      "services": "Mars Hill, Maine",
+      "url": "https://bigrockmaine.com/"
+    }
+  },
+  "places": {
+    "Sunrise summit": {
+      "kind": "station",
+      "coordinates": [
+        46.52584,
+        -67.815455
+      ]
+    }
+  },
+  "roads": [
+    "Big Rock Boulevard",
+    "Graves Road",
+    "Fort Street",
+    "Fort Road",
+    "Benjamin Street",
+    "Main Street",
+    "Houlton Road",
+    "Presque Isle Road",
+    "Bridge Street",
+    "Route 1",
+    "Military Road"
+  ],
+  "areas": [
+    {
+      "name": "Base lodge",
+      "coordinates": [
+        46.522395,
+        -67.828879
+      ]
+    },
+    {
+      "name": "Sunrise",
+      "coordinates": [
+        46.52584,
+        -67.815455
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Big Rock",
+      "target": [
+        3419,
+        17
+      ],
+      "elevation_m": 302.90322580645164,
+      "eye": [
+        -1924,
+        1205,
+        227
+      ],
+      "width_m": 2852,
+      "narrow": {
+        "target": [
+          3417,
+          19
+        ],
+        "elevation_m": 295.16129032258067,
+        "eye": [
+          -1702,
+          900,
+          155
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Sunrise",
+      "target": [
+        3620,
+        -160
+      ],
+      "elevation_m": 375.16129032258067,
+      "eye": [
+        -1020,
+        700,
+        255
+      ],
+      "width_m": 1579,
+      "icon": "camera"
+    },
+    {
+      "name": "Learning area",
+      "target": [
+        3070,
+        225
+      ],
+      "elevation_m": 226.77419354838713,
+      "eye": [
+        -636,
+        359,
+        -30
+      ],
+      "width_m": 914,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        3435,
+        15
+      ],
+      "elevation_m": 320.9677419354839,
+      "eye": [
+        0,
+        1770,
+        1
+      ],
+      "width_m": 2213,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        46.52584,
+        -67.815455
+      ],
+      "elevation_m": 487
+    },
+    "base": {
+      "coordinates": [
+        46.522395,
+        -67.82824
+      ],
+      "elevation_m": 204
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/CAR/81,160/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KPQI/observations?limit=500",
+      "label": "NWS Caribou and KPQI"
+    }
+  }
+}

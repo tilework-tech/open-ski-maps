@@ -1,0 +1,15 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"153641293","name":"Drummer Boy Quad","path":[[-79,-131],[-83,-82],[-90,-6],[-96,71],[-103,153],[-109,218],[-110,234]],"archetype":"quad","seats":4,"detachable":false,"rise_m":59,"minutes":2.7,"estimated":true,"terminal":"plain"},
+{"id":"153641294","name":"Exhibition Quad","path":[[564,68],[548,84],[517,119],[488,151],[452,191],[406,242],[359,295],[301,359],[277,386]],"archetype":"quad","seats":4,"detachable":false,"rise_m":132,"minutes":3.3,"estimated":true,"terminal":"plain"},
+{"id":"153641297","name":"Ramrod Triple","path":[[676,127],[649,156],[611,198],[568,244],[518,300],[468,354],[419,408],[374,457],[311,526],[286,553]],"archetype":"triple","seats":3,"detachable":false,"rise_m":176,"minutes":4.4,"estimated":true,"terminal":"plain"},
+{"id":"153641300","name":"Minuteman Quad","path":[[191,-148],[190,-90],[188,-15],[186,63],[184,144],[183,209],[181,299],[179,394],[178,435],[177,456]],"archetype":"quad","seats":4,"detachable":false,"rise_m":136,"minutes":4.5,"estimated":true,"terminal":"plain"},
+{"id":"153641302","name":"Fife & Drum","path":[[60,-69],[52,-25],[39,48],[20,155],[5,242],[2,260]],"archetype":"triple","seats":3,"detachable":false,"rise_m":66,"minutes":2.5,"estimated":true,"terminal":"plain"},
+{"id":"256717306","name":"Snow Tubing Lift","path":[[583,-33],[397,-24]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":20,"minutes":4.5,"estimated":true,"terminal":"plain"},
+{"id":"256717307","name":"J-Bar","path":[[161,-74],[142,38]],"archetype":"surface","seats":1,"detachable":false,"rise_m":18,"minutes":0.8,"estimated":true,"terminal":"plain","surface":"j-bar"},
+{"id":"256717308","name":"Magic Mountain","path":[[51,-72],[47,-28]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":6,"minutes":1.1,"estimated":true,"terminal":"plain"},
+{"id":"256717309","name":"Revere's Ride","path":[[-46,-138],[-37,-82]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":5,"minutes":1.4,"estimated":true,"terminal":"plain"}
+]
+}

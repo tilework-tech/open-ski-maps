@@ -1,0 +1,208 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "alpine-ski-club",
+  "name": "Alpine Ski Club",
+  "slug": "alpine-ski-club",
+  "region": "Ice Coast",
+  "state": "Ontario",
+  "country": "CA",
+  "website": "https://alpineskiclub.com/",
+  "center": [
+    44.52138,
+    -80.35275
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -80.36076,
+    44.51436,
+    -80.3458,
+    44.5282
+  ],
+  "elevation": {
+    "summit_m": 440,
+    "base_m": 228
+  },
+  "lifts": {
+    "204875622": {
+      "name": "Steeps Chair",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain",
+      "minutes": 3.4
+    },
+    "204875623": {
+      "name": "Arrowhead Chair",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain",
+      "minutes": 5.4
+    },
+    "204875624": {
+      "name": "Millennium Chair",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain",
+      "minutes": 6.1
+    },
+    "204875625": {
+      "name": "Summit Express",
+      "archetype": "six",
+      "seats": 6,
+      "detachable": true,
+      "terminal": "plain",
+      "minutes": 4.3
+    },
+    "205846239": null,
+    "995725781": {
+      "name": "Square One",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "lodges": {
+    "234949760": {
+      "name": "Main Lodge",
+      "description": "At the foot of the slopes near Summit Express.",
+      "dining": "The guest ticket booth is downstairs in the clubhouse.",
+      "services": "Arrowhead Road, The Blue Mountains",
+      "url": "https://alpineskiclub.com/"
+    }
+  },
+  "places": {
+    "Summit Express · Top": {
+      "kind": "station",
+      "coordinates": [
+        44.515072,
+        -80.355027
+      ]
+    }
+  },
+  "roads": [
+    "Arrowhead Road",
+    "Alta Road",
+    "Highway 26"
+  ],
+  "areas": [
+    {
+      "name": "Lodge",
+      "coordinates": [
+        44.523207,
+        -80.347769
+      ]
+    },
+    {
+      "name": "Summit",
+      "coordinates": [
+        44.515072,
+        -80.355027
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        -124,
+        -110
+      ],
+      "elevation_m": 281.61290322580646,
+      "eye": [
+        1469,
+        1537,
+        -1632
+      ],
+      "icon": "peak",
+      "width_m": 3350,
+      "narrow": {
+        "target": [
+          -94,
+          -237
+        ],
+        "elevation_m": 254.51612903225805,
+        "eye": [
+          1705,
+          2172,
+          -1705
+        ]
+      }
+    },
+    {
+      "name": "Lodge",
+      "target": [
+        397,
+        -206
+      ],
+      "elevation_m": 227.4193548387097,
+      "eye": [
+        360,
+        540,
+        -740
+      ],
+      "icon": "camera",
+      "width_m": 1230
+    },
+    {
+      "name": "Pitch",
+      "target": [
+        0,
+        0
+      ],
+      "elevation_m": 281.61290322580646,
+      "eye": [
+        0,
+        1460,
+        -1030
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2233
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        0,
+        0
+      ],
+      "elevation_m": 281.61290322580646,
+      "eye": [
+        0,
+        4100,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 5125
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        44.515072,
+        -80.355027
+      ],
+      "elevation_m": 438
+    },
+    "base": {
+      "coordinates": [
+        44.523207,
+        -80.347769
+      ],
+      "elevation_m": 245
+    },
+    "nws": null
+  },
+  "attribution": [
+    {
+      "text": "Lidar gaps filled from the Ontario DTM. Contains information licensed under the Open Government Licence – Ontario",
+      "url": "https://data.ontario.ca/dataset/ontario-digital-terrain-model-lidar-derived",
+      "license": "Open Government Licence – Ontario"
+    }
+  ]
+}

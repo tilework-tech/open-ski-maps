@@ -1,0 +1,42 @@
+[
+  {
+    "id": "kissing-bridge-1",
+    "targetType": "lodge",
+    "targetId": "832802870",
+    "title": "Three parts of the hill",
+    "body": "Start in Central for rentals and ski school. North has broad runs with changing fall lines. South depends on natural snow and includes Woods Trail, the longest run.",
+    "category": "tip",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T12:39:00Z"
+  },
+  {
+    "id": "kissing-bridge-2",
+    "targetType": "lodge",
+    "targetId": "832802870",
+    "title": "Evening sessions",
+    "body": "Kissing Bridge offers night skiing. The mapped runs lack individual lighting tags, so this view leaves them moonlit. Check the evening trail report before heading out.",
+    "category": "tip",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T12:39:00Z"
+  },
+  {
+    "id": "kissing-bridge-3",
+    "targetType": "lodge",
+    "targetId": "832802870",
+    "title": "Uphill access",
+    "body": "Ask the ticket center which of the four designated uphill routes are open. The rail trail and forest tracks shown here do not establish uphill permission.",
+    "category": "access",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T12:39:00Z"
+  },
+  {
+    "id": "kissing-bridge-4",
+    "targetType": "lodge",
+    "targetId": "832800204",
+    "title": "Getting to North",
+    "body": "Look for Slalom Quad and the tow near North Lodge. Check the resort’s directions in winter and avoid seasonal Murray Hill Road.",
+    "category": "access",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T12:39:00Z"
+  }
+]

@@ -1,0 +1,192 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "parc-du-mont-saint-mathieu",
+  "name": "Parc du Mont-Saint-Mathieu",
+  "slug": "parc-du-mont-saint-mathieu",
+  "region": "Ice Coast",
+  "state": "Québec",
+  "country": "CA",
+  "website": "https://montstmathieu.com/",
+  "center": [
+    48.15243,
+    -69.00495
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -69.01249,
+    48.14722,
+    -68.99424,
+    48.15608
+  ],
+  "elevation": {
+    "summit_m": 339,
+    "base_m": 124
+  },
+  "lifts": {
+    "472683495": {
+      "name": "Télésiège April Superflo",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "1383658019": {
+      "name": "Téléski Desjardins",
+      "archetype": "surface",
+      "surface": "platter",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain",
+      "minutes": 5.3
+    }
+  },
+  "trails": {
+    "1583419716": {
+      "difficulty": null
+    },
+    "1583419717": {
+      "difficulty": null
+    },
+    "1583419718": {
+      "difficulty": null
+    },
+    "1583419719": {
+      "difficulty": null
+    }
+  },
+  "lodges": {
+    "1024911472": {
+      "name": "Chalet principal",
+      "description": "At the foot of the quad near Lac Saint-Mathieu.",
+      "dining": "Cafeteria, rentals and ski school on operating days.",
+      "services": "121 chemin du Lac Sud · Saint-Mathieu-de-Rioux",
+      "url": "https://montstmathieu.com/"
+    }
+  },
+  "places": {
+    "Sommet · St-Mathieu": {
+      "kind": "station",
+      "coordinates": [
+        48.151468,
+        -68.994744
+      ]
+    }
+  },
+  "roads": [
+    "Chemin du Lac Sud",
+    "Route 132",
+    "Rue Contour",
+    "Rue Parking"
+  ],
+  "areas": [
+    {
+      "name": "Chalet",
+      "coordinates": [
+        48.154346,
+        -69.010215
+      ]
+    },
+    {
+      "name": "Sommet",
+      "coordinates": [
+        48.151468,
+        -68.994744
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        91,
+        102
+      ],
+      "elevation_m": 141.61290322580646,
+      "eye": [
+        -410,
+        939,
+        -1643
+      ],
+      "icon": "peak",
+      "width_m": 2420,
+      "narrow": {
+        "target": [
+          -112,
+          186
+        ],
+        "elevation_m": 234.51612903225805,
+        "eye": [
+          -1881,
+          1644,
+          -1694
+        ]
+      }
+    },
+    {
+      "name": "Chalet",
+      "target": [
+        -391,
+        -213
+      ],
+      "elevation_m": 123.54838709677426,
+      "eye": [
+        165,
+        222,
+        -255
+      ],
+      "icon": "camera",
+      "width_m": 470
+    },
+    {
+      "name": "Pitch",
+      "target": [
+        60,
+        0
+      ],
+      "elevation_m": 224.19354838709677,
+      "eye": [
+        -1040,
+        1400,
+        -1056
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2549
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        60,
+        0
+      ],
+      "elevation_m": 224.19354838709677,
+      "eye": [
+        0,
+        8900,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 11125
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        48.151468,
+        -68.994744
+      ],
+      "elevation_m": 339
+    },
+    "base": {
+      "coordinates": [
+        48.154346,
+        -69.010215
+      ],
+      "elevation_m": 123
+    },
+    "nws": null
+  }
+}

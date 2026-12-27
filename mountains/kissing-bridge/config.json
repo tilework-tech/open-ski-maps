@@ -1,0 +1,342 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "kissing-bridge",
+  "name": "Kissing Bridge",
+  "slug": "kissing-bridge",
+  "region": "Ice Coast",
+  "state": "New York",
+  "country": "US",
+  "website": "https://www.kissingbridge.com/",
+  "center": [
+    42.59971,
+    -78.65788
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -78.66653,
+    42.59008,
+    -78.65046,
+    42.60946
+  ],
+  "elevation": {
+    "summit_m": 539,
+    "base_m": 374
+  },
+  "lifts": {
+    "256594535": {
+      "name": "Rope Tow 1",
+      "archetype": "surface",
+      "surface": "rope",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "256596318": {
+      "name": "Slalom Quad",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "256596319": {
+      "name": "World Chair",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "256596321": {
+      "name": "Holly Quad",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "256596322": {
+      "name": "Holly Triple",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "256596323": {
+      "name": "Magic Carpet",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "256596324": {
+      "name": "South Chair",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "1026090906": {
+      "name": "Tanglwood Chair",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "trails": {
+    "1246301902": {
+      "difficulty": null
+    }
+  },
+  "corridors": {
+    "3202789": "Erie Cattaraugus Rail Trail"
+  },
+  "routes": {
+    "178903480": {
+      "name": "Erie Cattaraugus Rail Trail",
+      "kind": "hike"
+    },
+    "178903481": {
+      "name": "Erie Cattaraugus Rail Trail",
+      "kind": "hike"
+    },
+    "178903484": {
+      "name": "Erie Cattaraugus Rail Trail",
+      "kind": "hike"
+    },
+    "178903492": {
+      "name": "Erie Cattaraugus Rail Trail",
+      "kind": "hike"
+    },
+    "178903494": {
+      "name": "Erie Cattaraugus Rail Trail",
+      "kind": "hike"
+    },
+    "178903497": {
+      "name": "Erie Cattaraugus Rail Trail",
+      "kind": "hike"
+    },
+    "178903499": {
+      "name": "Erie Cattaraugus Rail Trail",
+      "kind": "hike"
+    },
+    "178903500": {
+      "name": "Erie Cattaraugus Rail Trail",
+      "kind": "hike"
+    },
+    "178903502": {
+      "name": "Erie Cattaraugus Rail Trail",
+      "kind": "hike"
+    },
+    "178903505": {
+      "name": "Erie Cattaraugus Rail Trail",
+      "kind": "hike"
+    },
+    "178903507": {
+      "name": "Erie Cattaraugus Rail Trail",
+      "kind": "hike"
+    },
+    "178903510": {
+      "name": "Erie Cattaraugus Rail Trail",
+      "kind": "hike"
+    },
+    "178903513": {
+      "name": "Erie Cattaraugus Rail Trail",
+      "kind": "hike"
+    },
+    "178903520": {
+      "name": "Erie Cattaraugus Rail Trail",
+      "kind": "hike"
+    },
+    "178903521": {
+      "name": "Erie Cattaraugus Rail Trail",
+      "kind": "hike"
+    },
+    "178903537": {
+      "name": "Erie Cattaraugus Rail Trail",
+      "kind": "hike"
+    },
+    "178903542": {
+      "name": "Erie Cattaraugus Rail Trail",
+      "kind": "hike"
+    },
+    "178903543": {
+      "name": "Erie Cattaraugus Rail Trail",
+      "kind": "hike"
+    },
+    "178903546": {
+      "name": "Erie Cattaraugus Rail Trail",
+      "kind": "hike"
+    },
+    "412589723": {
+      "name": "Erie Cattaraugus Rail Trail",
+      "kind": "hike"
+    },
+    "412589725": {
+      "name": "Erie Cattaraugus Rail Trail",
+      "kind": "hike"
+    }
+  },
+  "lodges": {
+    "832800204": {
+      "name": "North Lodge",
+      "description": "At the northern end of the ski area.",
+      "dining": "Check North operations before leaving Central.",
+      "services": "Glenwood, New York",
+      "url": "https://www.kissingbridge.com/"
+    },
+    "832802870": {
+      "name": "Central Lodge",
+      "description": "At the foot of the Holly lifts.",
+      "dining": "Rentals and ski school meet in Central.",
+      "services": "Glenwood, New York",
+      "url": "https://www.kissingbridge.com/"
+    }
+  },
+  "places": {
+    "South Chair top": {
+      "kind": "station",
+      "coordinates": [
+        42.592436,
+        -78.66318
+      ]
+    }
+  },
+  "roads": [
+    "State Road",
+    "Glenwood East Concord Road",
+    "Kissing Bridge Lane"
+  ],
+  "areas": [
+    {
+      "name": "Central",
+      "coordinates": [
+        42.599485,
+        -78.652385
+      ]
+    },
+    {
+      "name": "North",
+      "coordinates": [
+        42.607272,
+        -78.654858
+      ]
+    },
+    {
+      "name": "South top",
+      "coordinates": [
+        42.592436,
+        -78.66318
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Kissing Bridge",
+      "target": [
+        10,
+        -10
+      ],
+      "elevation_m": 444.8387096774194,
+      "eye": [
+        2060,
+        1240,
+        -200
+      ],
+      "width_m": 3016,
+      "narrow": {
+        "target": [
+          -110,
+          -80
+        ],
+        "elevation_m": 446.7741935483871,
+        "eye": [
+          -64,
+          2290,
+          -2480
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Central",
+      "target": [
+        0,
+        95
+      ],
+      "elevation_m": 453.2258064516129,
+      "eye": [
+        980,
+        504,
+        -129
+      ],
+      "width_m": 1387,
+      "icon": "camera"
+    },
+    {
+      "name": "North",
+      "target": [
+        -140,
+        -684
+      ],
+      "elevation_m": 455.1612903225806,
+      "eye": [
+        1040,
+        585,
+        -110
+      ],
+      "width_m": 1498,
+      "icon": "camera"
+    },
+    {
+      "name": "South",
+      "target": [
+        20,
+        695
+      ],
+      "elevation_m": 451.93548387096774,
+      "eye": [
+        1160,
+        660,
+        192
+      ],
+      "width_m": 1685,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        0,
+        0
+      ],
+      "elevation_m": 456.45161290322585,
+      "eye": [
+        0,
+        3580,
+        1
+      ],
+      "width_m": 4475,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        42.592436,
+        -78.66318
+      ],
+      "elevation_m": 539
+    },
+    "base": {
+      "coordinates": [
+        42.606867,
+        -78.655553
+      ],
+      "elevation_m": 376
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/BUF/45,34/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KBUF/observations?limit=500",
+      "label": "NWS Buffalo and KBUF"
+    }
+  }
+}

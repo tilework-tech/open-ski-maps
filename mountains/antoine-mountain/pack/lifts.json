@@ -1,0 +1,8 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"474510606","name":"Skydigger","path":[[176,-330],[154,-300],[123,-255],[88,-207],[46,-147],[2,-84],[-42,-23],[-89,45],[-136,110],[-187,182],[-217,225],[-246,265],[-274,307]],"archetype":"quad","seats":4,"detachable":false,"rise_m":188,"minutes":5.8,"estimated":true,"terminal":"plain"},
+{"id":"1019619303","name":"Beginner Handle Tow","path":[[149,-356],[1,-302]],"archetype":"surface","surface":"rope","seats":1,"detachable":false,"rise_m":19,"minutes":1.2,"estimated":true,"terminal":"plain"}
+]
+}

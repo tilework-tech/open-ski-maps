@@ -1,0 +1,262 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "mont-adstock",
+  "name": "Mont Adstock",
+  "slug": "mont-adstock",
+  "region": "Ice Coast",
+  "state": "Québec",
+  "country": "CA",
+  "website": "https://montadstock.ca/",
+  "center": [
+    46.03109,
+    -71.19243
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -71.19838,
+    46.02773,
+    -71.18688,
+    46.03442
+  ],
+  "elevation": {
+    "summit_m": 649,
+    "base_m": 419
+  },
+  "lifts": {
+    "360382145": {
+      "name": "Télésiège quadruple",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "routes": {
+    "903392114": {
+      "name": "Route du Nord",
+      "kind": "tour"
+    },
+    "903392115": {
+      "name": "Expédition",
+      "kind": "tour"
+    },
+    "903392117": {
+      "name": "Après-Ski",
+      "kind": "tour"
+    },
+    "903392118": {
+      "name": "Backcountry descent · Yeti",
+      "kind": "tour"
+    },
+    "903392119": {
+      "name": "Backcountry descent · Belzébuth",
+      "kind": "tour"
+    },
+    "992007531": {
+      "name": "Nordic · Ski de fond",
+      "kind": "tour"
+    },
+    "992007532": {
+      "name": "Nordic · ski de fond",
+      "kind": "tour"
+    },
+    "992007533": {
+      "name": "Nordic · ski de fond",
+      "kind": "tour"
+    },
+    "992007534": {
+      "name": "Nordic · ski de fond",
+      "kind": "tour"
+    },
+    "992007535": {
+      "name": "Nordic · ski de fond",
+      "kind": "tour"
+    },
+    "992007536": {
+      "name": "Nordic · ski de fond",
+      "kind": "tour"
+    },
+    "1184207301": {
+      "name": "Ascension",
+      "kind": "tour"
+    },
+    "1228941261": {
+      "name": "Backcountry descent · Rougarou",
+      "kind": "tour"
+    },
+    "1228941262": {
+      "name": "Backcountry descent · Sasquatch",
+      "kind": "tour"
+    },
+    "1228959884": {
+      "name": "Expédition",
+      "kind": "tour"
+    }
+  },
+  "backcountry": {
+    "903392118": {
+      "accessLabel": "Mapped as backcountry · Check access with patrol"
+    },
+    "903392119": {
+      "accessLabel": "Mapped as backcountry · Check access with patrol"
+    },
+    "992007531": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "992007532": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "992007533": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "992007534": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "992007535": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "992007536": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1228941261": {
+      "accessLabel": "Mapped as backcountry · Check access with patrol"
+    },
+    "1228941262": {
+      "accessLabel": "Mapped as backcountry · Check access with patrol"
+    }
+  },
+  "lodges": {
+    "99821114": {
+      "name": "Accueil Mont Adstock",
+      "description": "Base chalet near the quad in Adstock. The mapped building predates the chalet rebuild.",
+      "dining": "Check in here for touring access and the day’s open routes.",
+      "services": "120 route du Mont-Adstock, Adstock, QC",
+      "url": "https://montadstock.ca/"
+    }
+  },
+  "places": {
+    "Quad · Top": {
+      "kind": "station",
+      "coordinates": [
+        46.031,
+        -71.1977
+      ]
+    }
+  },
+  "roads": [
+    "Chemin J.-E.-Fortin",
+    "Route du Mont-Adstock",
+    "Chemin du Versant"
+  ],
+  "areas": [
+    {
+      "name": "Chalet",
+      "coordinates": [
+        46.028832,
+        -71.1888
+      ]
+    },
+    {
+      "name": "Lift summit",
+      "coordinates": [
+        46.031,
+        -71.1977
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        54,
+        7
+      ],
+      "elevation_m": 513.8709677419355,
+      "eye": [
+        1490,
+        1190,
+        440
+      ],
+      "icon": "peak",
+      "width_m": 2446,
+      "narrow": {
+        "target": [
+          0,
+          -28
+        ],
+        "elevation_m": 530,
+        "eye": [
+          1740,
+          1190,
+          240
+        ]
+      }
+    },
+    {
+      "name": "Chalet",
+      "target": [
+        283,
+        259
+      ],
+      "elevation_m": 424.19354838709677,
+      "eye": [
+        350,
+        210,
+        65
+      ],
+      "icon": "camera",
+      "width_m": 517
+    },
+    {
+      "name": "Pitch",
+      "target": [
+        0,
+        0
+      ],
+      "elevation_m": 530,
+      "eye": [
+        300,
+        1900,
+        165
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2413
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        0,
+        0
+      ],
+      "elevation_m": 530,
+      "eye": [
+        0,
+        5900,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 7375
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        46.031,
+        -71.1977
+      ],
+      "elevation_m": 649
+    },
+    "base": {
+      "coordinates": [
+        46.029399,
+        -71.18862
+      ],
+      "elevation_m": 420
+    },
+    "nws": null
+  }
+}

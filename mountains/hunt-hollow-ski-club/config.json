@@ -1,0 +1,489 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "hunt-hollow-ski-club",
+  "name": "Hunt Hollow Ski Club",
+  "slug": "hunt-hollow-ski-club",
+  "region": "Ice Coast",
+  "state": "New York",
+  "country": "US",
+  "website": "https://www.hunthollow.com/",
+  "center": [
+    42.6425,
+    -77.48254
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -77.49018,
+    42.63846,
+    -77.47752,
+    42.64679
+  ],
+  "elevation": {
+    "summit_m": 592,
+    "base_m": 344
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "lifts": {
+    "256591294": {
+      "name": "Summit Express",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "256591295": {
+      "name": "T-Bar",
+      "archetype": "surface",
+      "surface": "t-bar",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "1026519030": {
+      "name": "Double Chair",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "trails": {
+    "1026519047": {
+      "difficulty": null
+    },
+    "1563315692": {
+      "difficulty": null
+    }
+  },
+  "routes": {
+    "20123514": {
+      "name": "Harriet Hollister Spencer · Chalet Trail",
+      "kind": "tour"
+    },
+    "443679912": {
+      "name": "Harriet Hollister Spencer · Pines",
+      "kind": "tour"
+    },
+    "454769114": {
+      "name": "Bristol Hills Trail",
+      "kind": "hike"
+    },
+    "454769118": {
+      "name": "Bristol Hills Trail",
+      "kind": "hike"
+    },
+    "549373759": {
+      "name": "Black Trail",
+      "kind": "hike"
+    },
+    "549374262": {
+      "name": "Park Trail",
+      "kind": "hike"
+    },
+    "549404922": {
+      "name": "Yellow Loop",
+      "kind": "hike"
+    },
+    "549406683": {
+      "name": "Bristol Hills Trail",
+      "kind": "hike"
+    },
+    "549428624": {
+      "name": "Bristol Hills Trail",
+      "kind": "hike"
+    },
+    "549428625": {
+      "name": "Bristol Hills Trail",
+      "kind": "hike"
+    },
+    "549428627": {
+      "name": "Bristol Hills Trail",
+      "kind": "hike"
+    },
+    "549428628": {
+      "name": "Bristol Hills Trail",
+      "kind": "hike"
+    },
+    "563486608": {
+      "name": "Single Track 26",
+      "kind": "hike"
+    },
+    "563486609": {
+      "name": "Doremus Trail",
+      "kind": "hike"
+    },
+    "563486617": {
+      "name": "Harriet Hollister Spencer · Lower Sidewinder",
+      "kind": "tour"
+    },
+    "563486618": {
+      "name": "Harriet Hollister Spencer · Lower Sidewinder",
+      "kind": "tour"
+    },
+    "563486619": {
+      "name": "Harriet Hollister Spencer · Lower Sidewinder",
+      "kind": "tour"
+    },
+    "563486620": {
+      "name": "Harriet Hollister Spencer · Lower Sidewinder",
+      "kind": "tour"
+    },
+    "563486623": {
+      "name": "Harriet Hollister Spencer · Lower Sidewinder",
+      "kind": "tour"
+    },
+    "563486627": {
+      "name": "Harriet Hollister Spencer · Racoon Run",
+      "kind": "tour"
+    },
+    "563486628": {
+      "name": "Harriet Hollister Spencer",
+      "kind": "tour"
+    },
+    "563486631": {
+      "name": "Harriet Hollister Spencer · Fox Run",
+      "kind": "tour"
+    },
+    "563491136": {
+      "name": "Harriet Hollister Spencer · Blue Spruce Run",
+      "kind": "tour"
+    },
+    "563491138": {
+      "name": "Harriet Hollister Spencer · Racoon Run Connector",
+      "kind": "tour"
+    },
+    "563491139": {
+      "name": "Harriet Hollister Spencer · Racoon Run",
+      "kind": "tour"
+    },
+    "563491140": {
+      "name": "Harriet Hollister Spencer · Racoon Run",
+      "kind": "tour"
+    },
+    "563491141": {
+      "name": "Harriet Hollister Spencer · Upper Sidewinder",
+      "kind": "tour"
+    },
+    "563491142": {
+      "name": "Harriet Hollister Spencer · Racoon Run",
+      "kind": "tour"
+    },
+    "563491143": {
+      "name": "Harriet Hollister Spencer · Racoon Run",
+      "kind": "tour"
+    },
+    "563491149": {
+      "name": "Harriet Hollister Spencer · Pines",
+      "kind": "tour"
+    },
+    "563491153": {
+      "name": "Harriet Hollister Spencer · Chalet Trail",
+      "kind": "tour"
+    },
+    "563491155": {
+      "name": "Harriet Hollister Spencer · Racoon Run",
+      "kind": "tour"
+    },
+    "563491157": {
+      "name": "Harriet Hollister Spencer · Bypass",
+      "kind": "tour"
+    },
+    "563491158": {
+      "name": "Harriet Hollister Spencer · Ruthie's Run",
+      "kind": "tour"
+    },
+    "563491644": {
+      "name": "Harriet Hollister Spencer · Run",
+      "kind": "tour"
+    },
+    "563491647": {
+      "name": "Big Oak Trail",
+      "kind": "hike"
+    },
+    "563491648": {
+      "name": "Harriet Hollister Spencer · Bear",
+      "kind": "tour"
+    },
+    "563492542": {
+      "name": "Cannonball",
+      "kind": "hike"
+    },
+    "563492751": {
+      "name": "Harriet Hollister Spencer · Overlook Road",
+      "kind": "tour"
+    },
+    "907813301": {
+      "name": "Harriet Hollister Spencer · Big Oak Trail",
+      "kind": "tour"
+    },
+    "907813303": {
+      "name": "Harriet Hollister Spencer · Overlook Road",
+      "kind": "tour"
+    },
+    "907813305": {
+      "name": "Harriet Hollister Spencer",
+      "kind": "tour"
+    },
+    "907813306": {
+      "name": "Harriet Hollister Spencer · Whiteface",
+      "kind": "tour"
+    },
+    "907813307": {
+      "name": "Harriet Hollister Spencer · Cub",
+      "kind": "tour"
+    },
+    "907813310": {
+      "name": "Harriet Hollister Spencer · Upper Sidewinder",
+      "kind": "tour"
+    },
+    "907813316": {
+      "name": "Harriet Hollister Spencer · Blue Spruce Run",
+      "kind": "tour"
+    },
+    "907813318": {
+      "name": "Harriet Hollister Spencer · Blue Spruce Run",
+      "kind": "tour"
+    },
+    "907813319": {
+      "name": "Harriet Hollister Spencer · Lower Sidewinder",
+      "kind": "tour"
+    },
+    "907849414": {
+      "name": "Harriet Hollister Spencer",
+      "kind": "tour"
+    },
+    "1102427491": {
+      "name": "Harriet Hollister Spencer · Pines",
+      "kind": "tour"
+    },
+    "1430017945": {
+      "name": "Big Oak Trail",
+      "kind": "hike"
+    },
+    "1430017946": {
+      "name": "Big Oak Trail",
+      "kind": "hike"
+    },
+    "1563315693": {
+      "name": "Whoop-De-Doo Alley",
+      "kind": "tour"
+    },
+    "1563315694": {
+      "name": "Whoop-De-Doo Alley",
+      "kind": "tour"
+    }
+  },
+  "backcountry": {
+    "20123514": {
+      "accessLabel": "Nearby Nordic network · Check winter access"
+    },
+    "443679912": {
+      "accessLabel": "Nearby Nordic network · Check winter access"
+    },
+    "563486617": {
+      "accessLabel": "Nearby Nordic network · Check winter access"
+    },
+    "563486627": {
+      "accessLabel": "Nearby Nordic network · Check winter access"
+    },
+    "563486628": {
+      "accessLabel": "Nearby Nordic network · Check winter access"
+    },
+    "563486631": {
+      "accessLabel": "Nearby Nordic network · Check winter access"
+    },
+    "563491136": {
+      "accessLabel": "Nearby Nordic network · Check winter access"
+    },
+    "563491138": {
+      "accessLabel": "Nearby Nordic network · Check winter access"
+    },
+    "563491139": {
+      "accessLabel": "Nearby Nordic network · Check winter access"
+    },
+    "563491141": {
+      "accessLabel": "Nearby Nordic network · Check winter access"
+    },
+    "563491143": {
+      "accessLabel": "Nearby Nordic network · Check winter access"
+    },
+    "563491157": {
+      "accessLabel": "Nearby Nordic network · Check winter access"
+    },
+    "563491158": {
+      "accessLabel": "Nearby Nordic network · Check winter access"
+    },
+    "563491644": {
+      "accessLabel": "Nearby Nordic network · Check winter access"
+    },
+    "563491648": {
+      "accessLabel": "Nearby Nordic network · Check winter access"
+    },
+    "563492751": {
+      "accessLabel": "Nearby Nordic network · Check winter access"
+    },
+    "907813301": {
+      "accessLabel": "Nearby Nordic network · Check winter access"
+    },
+    "907813305": {
+      "accessLabel": "Nearby Nordic network · Check winter access"
+    },
+    "907813306": {
+      "accessLabel": "Nearby Nordic network · Check winter access"
+    },
+    "907813307": {
+      "accessLabel": "Nearby Nordic network · Check winter access"
+    },
+    "907813316": {
+      "accessLabel": "Nearby Nordic network · Check winter access"
+    },
+    "907849414": {
+      "accessLabel": "Nearby Nordic network · Check winter access"
+    },
+    "1563315693": {
+      "accessLabel": "Club terrain · Verify access and conditions"
+    },
+    "1563315694": {
+      "accessLabel": "Club terrain · Verify access and conditions"
+    }
+  },
+  "lodges": {
+    "825541375": {
+      "name": "Hunt Hollow Lodge",
+      "description": "Beside the lower lifts at the private club in the Finger Lakes.",
+      "dining": "Dining, ski shop and rentals. Check access before traveling.",
+      "services": "Naples, New York",
+      "url": "https://www.hunthollow.com/"
+    }
+  },
+  "places": {
+    "Double Chair top": {
+      "kind": "station",
+      "coordinates": [
+        42.639061,
+        -77.486881
+      ]
+    }
+  },
+  "roads": [
+    "Hunts Hollow Village",
+    "Cohocton Street",
+    "State Highway 21",
+    "State Highway 53"
+  ],
+  "areas": [
+    {
+      "name": "Base lodge",
+      "coordinates": [
+        42.646047,
+        -77.478138
+      ]
+    },
+    {
+      "name": "Summit",
+      "coordinates": [
+        42.639061,
+        -77.486881
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Hunt Hollow",
+      "target": [
+        35,
+        -50
+      ],
+      "elevation_m": 431.93548387096774,
+      "eye": [
+        1308,
+        1052,
+        -1231
+      ],
+      "width_m": 2602,
+      "narrow": {
+        "target": [
+          45,
+          -44
+        ],
+        "elevation_m": 415.80645161290323,
+        "eye": [
+          1022,
+          698,
+          -941
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Summit Express",
+      "target": [
+        -125,
+        64
+      ],
+      "elevation_m": 481.61290322580646,
+      "eye": [
+        904,
+        644,
+        -459
+      ],
+      "width_m": 1501,
+      "icon": "camera"
+    },
+    {
+      "name": "Learning area",
+      "target": [
+        231,
+        -338
+      ],
+      "elevation_m": 366.77419354838713,
+      "eye": [
+        495,
+        304,
+        -216
+      ],
+      "width_m": 775,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        0,
+        -15
+      ],
+      "elevation_m": 472.58064516129036,
+      "eye": [
+        0,
+        1850,
+        1
+      ],
+      "width_m": 2313,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        42.639061,
+        -77.486881
+      ],
+      "elevation_m": 592
+    },
+    "base": {
+      "coordinates": [
+        42.645453,
+        -77.478211
+      ],
+      "elevation_m": 345
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/BUF/84,41/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KDSV/observations?limit=500",
+      "label": "NWS Buffalo and KDSV"
+    }
+  }
+}

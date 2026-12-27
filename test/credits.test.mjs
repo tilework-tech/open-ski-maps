@@ -26,7 +26,7 @@ test("every map credits its street map, forest and weather sources with a link",
   }
 });
 test("US maps credit USGS, and Canadian maps credit Canada or Québec instead", () => {
-  assert.equal(canadian.length, 19);
+  assert.equal(canadian.length, 52);
   for (const m of mountains)
     if (m.country === "US") assert.match(text(m), /USGS/, m.slug);
     else {
@@ -51,6 +51,9 @@ test("maps with gap fill or footprints credit those sources too", () => {
   assert.match(credit("tenney"), /FEMA USA Structures/);
   assert.match(credit("elk-mountain"), /Microsoft.*Footprints.*ODbL-1\.0/);
   assert.match(credit("camden-snow-bowl"), /Microsoft.*Footprints.*ODbL-1\.0/);
+  assert.match(credit("blue-mountain"), /Ontario DTM.*Licence – Ontario/);
+  assert.match(credit("cape-smokey"), /GeoNOVA.*Licence – Nova Scotia/);
+  assert.match(credit("marble-mountain"), /NRCan MRDEM, 30 m.*OGL-Canada/);
   assert.doesNotMatch(credit("mont-ste-marie"), /Open Government Licence/);
 });
 const hour = 3600;
@@ -80,7 +83,7 @@ function model() {
   };
 }
 test("live weather in Canada asks Open-Meteo only", async () => {
-  assert.equal(canadian.length, 19);
+  assert.equal(canadian.length, 52);
   for (const m of canadian) {
     const hosts = new Set();
     const { today } = await conditions(m).fetchWeather({

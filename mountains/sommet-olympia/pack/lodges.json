@@ -1,0 +1,20 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"lodges": [
+{"id":"lodge-way-443681360","name":"Pavillon du Kozak","point":[-546,70],"description":"Main lodge at the foot of Centrale in Piedmont.","dining":"Resto-bar Kozak serves the base area. There is also a cafeteria near Apollo.","services":"330 chemin de la Montagne, Piedmont","url":"https://www.sommets.com/fr/decouvrir-les-sommets/sommet-olympia/"}
+],
+"places": [
+{"id":"station-208507361","name":"Apollo summit","kind":"station","point":[490,-48]}
+],
+"buildings": [
+{"path":[[-438,-129],[-451,-108],[-424,-89],[-409,-112],[-438,-129]]},
+{"name":"Pavillon du Kozak","path":[[-567,85],[-567,89],[-561,94],[-556,96],[-540,79],[-537,80],[-527,70],[-527,64],[-523,60],[-537,48],[-542,54],[-544,53],[-548,57],[-547,59],[-550,62],[-549,66],[-552,67],[-567,85]]},
+{"path":[[-493,34],[-487,35],[-488,42],[-494,41],[-493,34]]},
+{"path":[[-443,-50],[-443,-44],[-435,-43],[-435,-50],[-443,-50]]},
+{"path":[[-321,-63],[-317,-67],[-313,-62],[-318,-59],[-321,-63]]},
+{"path":[[445,-120],[442,-117],[450,-110],[453,-113],[445,-120]]},
+{"path":[[-160,-3],[-161,3],[-155,3],[-155,-3],[-160,-3]]},
+{"path":[[-441,-41],[-441,-35],[-434,-35],[-434,-41],[-441,-41]]}
+]
+}

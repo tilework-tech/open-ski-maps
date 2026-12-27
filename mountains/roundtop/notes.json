@@ -1,0 +1,32 @@
+[
+  {
+    "id": "roundtop-1",
+    "targetType": "lodge",
+    "targetId": "153728866",
+    "title": "Start at the lower base",
+    "body": "Ski parking faces Main Lodge. Follow the separate tubing signs for the tubing hill. Ski Patrol is at the foot of Minuteman in the Bobst building.",
+    "author": "Open Ski Maps",
+    "category": "tip",
+    "createdAt": "2026-12-27T12:00:00Z"
+  },
+  {
+    "id": "roundtop-2",
+    "targetType": "lodge",
+    "targetId": "153728866",
+    "title": "Stay on designated terrain",
+    "body": "Uphill travel is restricted. Check the posted policy and stay out of the woods between designated trails. Nearby hiking paths do not establish winter access.",
+    "author": "Open Ski Maps",
+    "category": "access",
+    "createdAt": "2026-12-27T12:00:00Z"
+  },
+  {
+    "id": "roundtop-3",
+    "targetType": "lodge",
+    "targetId": "153728866",
+    "title": "Evening sessions",
+    "body": "Check today’s hours before driving over. The map shows no floodlights because the ski ways lack positive lighting tags.",
+    "author": "Open Ski Maps",
+    "category": "tip",
+    "createdAt": "2026-12-27T12:00:00Z"
+  }
+]

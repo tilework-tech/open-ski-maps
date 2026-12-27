@@ -1,0 +1,9 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"157113814","name":"Lightning Express","path":[[-372,-673],[-372,-657],[-373,-610],[-376,-548],[-376,-443],[-379,-355],[-381,-264],[-382,-169],[-383,-106],[-386,12],[-386,133],[-389,231],[-388,304],[-391,395],[-393,483],[-396,609],[-397,729],[-400,818],[-401,861]],"archetype":"quad","seats":4,"detachable":true,"rise_m":450,"minutes":4.9,"estimated":false,"terminal":"plain"},
+{"id":"257022408","name":"Lower Carpet","path":[[-376,-714],[-415,-636]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":7,"minutes":2.1,"estimated":true,"terminal":"plain"},
+{"id":"1370783976","name":"Upper Carpet","path":[[-420,-626],[-502,-502]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":20,"minutes":3.6,"estimated":true,"terminal":"plain"}
+]
+}

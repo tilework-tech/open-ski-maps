@@ -11,11 +11,16 @@ export const regions: Record<string, string> = {
   CT: 'Connecticut',
   NJ: 'New Jersey',
   PA: 'Pennsylvania',
+  MD: 'Maryland',
   WV: 'West Virginia',
   VA: 'Virginia',
   NC: 'North Carolina',
+  TN: 'Tennessee',
   QC: 'Québec',
   ON: 'Ontario',
+  NB: 'New Brunswick',
+  NS: 'Nova Scotia',
+  NL: 'Newfoundland and Labrador',
 }
 // Listed under All regions only.
 const others: Record<string, string> = { RI: 'Rhode Island' }

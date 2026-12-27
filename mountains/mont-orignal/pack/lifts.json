@@ -1,0 +1,9 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"258771796","name":"Sextuple débrayable","path":[[570,120],[501,112],[426,104],[392,101],[327,94],[235,84],[144,74],[74,66],[-50,53],[-70,51],[-183,39],[-250,31],[-305,25],[-384,17],[-414,14]],"archetype":"six","seats":6,"detachable":true,"rise_m":234,"minutes":3.4,"estimated":true,"terminal":"plain"},
+{"id":"258772695","name":"Poma","path":[[621,73],[316,-245]],"archetype":"surface","surface":"platter","seats":1,"detachable":false,"rise_m":78,"minutes":3.2,"estimated":true,"terminal":"plain"},
+{"id":"258772696","name":"Remonte-pente à câble","path":[[619,9],[463,-160]],"archetype":"surface","surface":"rope","seats":1,"detachable":false,"rise_m":35,"minutes":1.7,"estimated":true,"terminal":"plain"}
+]
+}

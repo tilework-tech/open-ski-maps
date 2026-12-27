@@ -1,0 +1,7 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"242221846","name":"Donaher Triple","path":[[416,-814],[408,-773],[395,-694],[378,-602],[364,-505],[345,-390],[329,-293],[313,-203],[296,-102],[284,-32],[279,-7]],"archetype":"triple","seats":3,"detachable":false,"rise_m":177,"minutes":6.1,"estimated":true,"terminal":"plain"}
+]
+}

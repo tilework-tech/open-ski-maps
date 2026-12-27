@@ -1,0 +1,241 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "holimont",
+  "slug": "holimont",
+  "name": "HoliMont",
+  "region": "Ice Coast",
+  "state": "New York",
+  "country": "US",
+  "website": "https://holimont.com/",
+  "center": [
+    42.2697,
+    -78.68683
+  ],
+  "bounds": [
+    -78.75955727272728,
+    42.215684389488565,
+    -78.61410272727272,
+    42.323715610511435
+  ],
+  "timezone": "America/New_York",
+  "projection": {
+    "origin": [
+      42.2697,
+      -78.68683
+    ],
+    "metersPerDegree": [
+      111079,
+      82500
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 689,
+    "base_m": 484
+  },
+  "stats": {
+    "lifts": 6,
+    "trails": 42,
+    "vertical_m": 205,
+    "trailLength_km": 16.7,
+    "easy": 13,
+    "intermediate": 11,
+    "advanced": 17,
+    "expert": 0,
+    "glades": 0,
+    "areas": 0,
+    "lit": 0,
+    "longestRun_m": 800
+  },
+  "nightSkiing": {
+    "available": null,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Main Chalet",
+      "point": [
+        -181,
+        -393
+      ]
+    },
+    {
+      "name": "Summit",
+      "point": [
+        -316,
+        337
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "HoliMont",
+      "target": [
+        33,
+        -29
+      ],
+      "elevation_m": 575.1612903225806,
+      "eye": [
+        97,
+        939,
+        -2080
+      ],
+      "icon": "peak",
+      "width_m": 2855,
+      "narrow": {
+        "target": [
+          -105,
+          110
+        ],
+        "elevation_m": 559.6774193548388,
+        "eye": [
+          -2654,
+          1633,
+          -2008
+        ]
+      }
+    },
+    {
+      "name": "Exhibition",
+      "target": [
+        -226,
+        2
+      ],
+      "elevation_m": 571.2903225806451,
+      "eye": [
+        26,
+        495,
+        -853
+      ],
+      "icon": "camera",
+      "width_m": 1233
+    },
+    {
+      "name": "Cascade",
+      "target": [
+        630,
+        -120
+      ],
+      "elevation_m": 551.9354838709678,
+      "eye": [
+        225,
+        530,
+        -796
+      ],
+      "icon": "camera",
+      "width_m": 1228
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        46,
+        -30
+      ],
+      "elevation_m": 577.741935483871,
+      "eye": [
+        0,
+        2075,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 2594
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        42.266666,
+        -78.69066
+      ],
+      "elevation_m": 687
+    },
+    "base": {
+      "coordinates": [
+        42.272923,
+        -78.688345
+      ],
+      "elevation_m": 525
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/BUF/45,19/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KOLE/observations?limit=500",
+      "label": "NWS Buffalo and KOLE"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo · NWS Buffalo and KOLE",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T12:30:00.000Z",
+    "by": "convert/convert.mjs",
+    "osm": "2026-12-27T12:30:20Z",
+    "elevation": [
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_Southwest_East_2017/TIFF/USGS_one_meter_x68y469_NY_Southwest_East_2017.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_Southwest_East_2017/TIFF/USGS_one_meter_x68y468_NY_Southwest_East_2017.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_Southwest_B2_2017/TIFF/USGS_one_meter_x69y469_NY_Southwest_B2_2017.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_Southwest_B2_2017/TIFF/USGS_one_meter_x68y468_NY_Southwest_B2_2017.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_Southwest_B2_2017/TIFF/USGS_one_meter_x68y469_NY_Southwest_B2_2017.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_Southwest_B2_2017/TIFF/USGS_one_meter_x69y468_NY_Southwest_B2_2017.tif"
+    ],
+    "warnings": [
+      "Operations and waits are illustrative. Terrain hazards and winter access are unverified."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

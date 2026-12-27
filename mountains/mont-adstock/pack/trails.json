@@ -1,0 +1,33 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"360382148","name":"L'Escapade","difficulty":"intermediate","path":[[73,-169],[130,-130],[149,-112],[160,-104],[179,-99],[187,-93],[193,-84],[213,9],[218,29],[221,38],[226,47],[301,101],[326,154],[329,162],[332,177]],"lit":false,"glade":false,"length_m":474,"drop_m":108,"maxSlope_deg":24},
+{"id":"360382149","name":"L'Express","difficulty":"advanced","path":[[-25,-121],[62,-59],[100,-32],[132,-2],[158,29],[202,112],[229,163]],"lit":false,"glade":false,"length_m":411,"drop_m":127,"maxSlope_deg":30},
+{"id":"360382150","name":"La Bossue","difficulty":"advanced","path":[[-78,-93],[1,-38],[81,37],[114,71],[169,117],[229,163],[295,188]],"lit":false,"glade":false,"length_m":499,"drop_m":156,"maxSlope_deg":33},
+{"id":"360382151","name":"La Bourgault","difficulty":"intermediate","path":[[-162,-106],[-107,-94],[-78,-93],[-63,-101],[-25,-121],[16,-142],[73,-169],[109,-187],[139,-197],[189,-192],[216,-177],[225,-165],[234,-125],[256,-71],[261,-47],[260,1],[266,20],[274,28],[328,59],[338,70],[349,89]],"lit":false,"glade":false,"length_m":746,"drop_m":167,"maxSlope_deg":24},
+{"id":"360382152","name":"La Coulée","difficulty":"easy","path":[[-162,-106],[-136,-123],[-77,-171],[-39,-191],[30,-214],[128,-240],[195,-241],[237,-227],[263,-207],[276,-190],[300,-135],[325,-69],[341,-3],[349,45],[349,89],[347,129],[344,146],[332,177],[323,184],[311,187],[295,188]],"lit":false,"glade":false,"length_m":930,"drop_m":174,"maxSlope_deg":20},
+{"id":"398079568","name":"La Contour","difficulty":"easy","path":[[-368,-55],[-370,-82],[-363,-101],[-344,-126],[-319,-141],[-269,-171],[-186,-201],[-131,-214],[-122,-222],[-119,-255],[-112,-270],[-88,-284],[-70,-284],[-51,-274],[23,-291],[68,-295],[139,-308],[148,-307],[164,-305],[208,-293],[231,-283],[248,-276],[258,-253],[263,-225],[263,-207]],"lit":false,"glade":false,"length_m":840,"drop_m":150,"maxSlope_deg":37},
+{"id":"398079576","name":"Accès","difficulty":"advanced","path":[[62,-59],[90,-67],[140,-96],[160,-104]],"lit":false,"glade":false,"length_m":112,"drop_m":26,"maxSlope_deg":30},
+{"id":"398079579","name":"La Spéciale","difficulty":"advanced","path":[[-107,-94],[-87,-66],[-87,-52],[-87,-34],[-93,-13],[-99,8],[-99,23],[-99,39],[-87,62],[-62,78],[-39,87],[41,112],[77,120],[86,128],[98,144],[146,212],[157,220],[177,227],[217,223],[295,188]],"lit":false,"glade":false,"length_m":646,"drop_m":165,"maxSlope_deg":33},
+{"id":"398079582","name":"La Patrouille","difficulty":"expert","path":[[-194,-33],[-185,-33],[-103,-16],[-93,-13],[-85,-12],[28,19],[81,37]],"lit":false,"glade":false,"length_m":304,"drop_m":104,"maxSlope_deg":33},
+{"id":"398079584","name":"La Caisse des Hauts-Reliefs","difficulty":"expert","path":[[-295,-23],[-276,-13],[-206,3],[-190,7],[-120,30],[-99,39],[-84,42],[135,110],[169,117]],"lit":false,"glade":false,"length_m":518,"drop_m":175,"maxSlope_deg":43},
+{"id":"398079586","name":"L'Éclipse","difficulty":"advanced","path":[[86,128],[229,163]],"lit":false,"glade":false,"length_m":153,"drop_m":41,"maxSlope_deg":22},
+{"id":"398079589","name":"Le Géant","difficulty":"advanced","path":[[-319,-141],[-267,-95],[-236,-78],[-218,-71],[-201,-59],[-196,-46],[-194,-33],[-201,-16],[-206,3],[-208,21],[-205,36],[-193,49],[-140,91],[-40,176],[-15,191],[40,213],[62,221],[88,228],[120,232],[172,238],[217,223]],"lit":false,"glade":false,"length_m":767,"drop_m":187,"maxSlope_deg":32},
+{"id":"398079591","name":"Le Mur","difficulty":"expert","path":[[-408,10],[-279,37],[-255,42],[-239,39],[-220,32],[-205,36]],"lit":false,"glade":false,"length_m":230,"drop_m":87,"maxSlope_deg":47},
+{"id":"398079965","name":"Le Défi Adstock","difficulty":"expert","path":[[-408,10],[-419,22],[-422,30],[-422,41],[-412,114],[-404,132],[-380,143],[-350,160],[-330,177],[-302,219],[-246,296],[-229,310],[-212,314],[-171,318],[-145,315],[-98,291],[-69,279],[-52,274],[14,266],[53,264],[122,262],[140,256],[172,238]],"lit":false,"glade":false,"length_m":845,"drop_m":224,"maxSlope_deg":42},
+{"id":"398079966","name":"La Descente","difficulty":"expert","path":[[-255,42],[-280,71],[-291,89],[-293,102],[-293,127],[-286,161],[-273,198],[-245,246],[-227,267],[-211,274],[-190,277],[-174,271],[-145,243],[-111,222],[-61,206],[-15,191]],"lit":false,"glade":false,"length_m":511,"drop_m":118,"maxSlope_deg":47},
+{"id":"398079967","name":"La F.I.S.","difficulty":"expert","path":[[-255,42],[-252,66],[-237,92],[-178,156],[-15,191]],"lit":false,"glade":false,"length_m":330,"drop_m":114,"maxSlope_deg":34},
+{"id":"398079968","name":"La Bénévole","difficulty":"expert","path":[[-255,42],[-238,59],[-210,86],[-176,111],[-135,133],[-74,164],[-40,176]],"lit":false,"glade":false,"length_m":278,"drop_m":107,"maxSlope_deg":35},
+{"id":"398079969","name":"La Chute","difficulty":"advanced","path":[[41,112],[54,136],[73,195],[88,228]],"lit":false,"glade":false,"length_m":133,"drop_m":43,"maxSlope_deg":31},
+{"id":"398079970","name":"L'entre 2","difficulty":"expert","path":[[-39,87],[-23,109],[22,190],[40,213]],"lit":false,"glade":false,"length_m":156,"drop_m":46,"maxSlope_deg":34},
+{"id":"398079971","name":"Moniteur","difficulty":"expert","path":[[90,-67],[116,-50],[201,5],[213,9],[228,12],[246,16],[266,20]],"lit":false,"glade":false,"length_m":207,"drop_m":55,"maxSlope_deg":28},
+{"id":"409282619","name":"La Novice","difficulty":"easy","path":[[-371,-35],[-368,-55]],"lit":false,"glade":false,"length_m":20,"drop_m":2,"maxSlope_deg":14},
+{"id":"409282620","name":"La Contour","difficulty":"easy","path":[[-122,-222],[-107,-227],[-85,-237],[-67,-252],[-51,-274]],"lit":false,"glade":false,"length_m":94,"drop_m":26,"maxSlope_deg":24},
+{"id":"409282621","name":"La Détente","difficulty":"easy","path":[[148,-307],[231,-313],[274,-314],[283,-309],[316,-225],[346,-156],[391,-9],[386,12],[376,22],[364,32],[349,45]],"lit":false,"glade":false,"length_m":534,"drop_m":74,"maxSlope_deg":21},
+{"id":"409305887","name":"La Cascade","difficulty":"easy","path":[[-408,10],[-392,-11],[-382,-22],[-371,-35],[-356,-47],[-332,-57],[-236,-78],[-162,-106]],"lit":false,"glade":false,"length_m":287,"drop_m":57,"maxSlope_deg":24},
+{"id":"409305894","name":"La Contour","difficulty":"easy","path":[[248,-276],[286,-251],[316,-225]],"lit":false,"glade":false,"length_m":88,"drop_m":20,"maxSlope_deg":16},
+{"id":"409305906","name":"La Descente","difficulty":"expert","path":[[-174,271],[-150,273],[-126,280],[-98,291]],"lit":false,"glade":false,"length_m":81,"drop_m":15,"maxSlope_deg":18},
+{"id":"409305909","name":"La Donat-Grenier","difficulty":"advanced","path":[[-371,-35],[-339,-34],[-326,-27],[-312,-21],[-295,-23],[-201,-59],[-160,-67],[-126,-67],[-87,-52]],"lit":false,"glade":false,"length_m":305,"drop_m":65,"maxSlope_deg":30}
+]
+}

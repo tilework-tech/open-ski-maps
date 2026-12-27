@@ -1,0 +1,251 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "osler-bluff-ski-club",
+  "slug": "osler-bluff-ski-club",
+  "name": "Osler Bluff Ski Club",
+  "region": "Ice Coast",
+  "state": "Ontario",
+  "country": "CA",
+  "website": "https://www.oslerbluff.com",
+  "center": [
+    44.45782,
+    -80.28424
+  ],
+  "bounds": [
+    -80.35962919672811,
+    44.4038248055723,
+    -80.20885080327189,
+    44.5118151944277
+  ],
+  "timezone": "America/Toronto",
+  "projection": {
+    "origin": [
+      44.45782,
+      -80.28424
+    ],
+    "metersPerDegree": [
+      111121,
+      79587
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 507,
+    "base_m": 279
+  },
+  "stats": {
+    "lifts": 4,
+    "trails": 33,
+    "vertical_m": 228,
+    "trailLength_km": 18.3,
+    "easy": 6,
+    "intermediate": 12,
+    "advanced": 10,
+    "expert": 1,
+    "glades": 1,
+    "lit": 0,
+    "longestRun_m": 1230
+  },
+  "nightSkiing": {
+    "available": null,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Lodge",
+      "point": [
+        268,
+        -459
+      ]
+    },
+    {
+      "name": "Summit",
+      "point": [
+        -193,
+        404
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        47,
+        -26
+      ],
+      "elevation_m": 352.5806451612903,
+      "eye": [
+        1046,
+        1526,
+        -1729
+      ],
+      "icon": "peak",
+      "width_m": 3165,
+      "narrow": {
+        "target": [
+          66,
+          -34
+        ],
+        "elevation_m": 346.1290322580645,
+        "eye": [
+          1446,
+          2169,
+          -2065
+        ]
+      }
+    },
+    {
+      "name": "Lodge",
+      "target": [
+        265,
+        -459
+      ],
+      "elevation_m": 282.258064516129,
+      "eye": [
+        350,
+        540,
+        -752
+      ],
+      "icon": "camera",
+      "width_m": 1237
+    },
+    {
+      "name": "Pitch",
+      "target": [
+        0,
+        0
+      ],
+      "elevation_m": 391.93548387096774,
+      "eye": [
+        0,
+        1460,
+        -1030
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2233
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        0,
+        0
+      ],
+      "elevation_m": 391.93548387096774,
+      "eye": [
+        0,
+        4100,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 5125
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        44.454184,
+        -80.286665
+      ],
+      "elevation_m": 505
+    },
+    "base": {
+      "coordinates": [
+        44.461951,
+        -80.280873
+      ],
+      "elevation_m": 278
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Forest gaps filled from ESA WorldCover 2021 v200",
+      "url": "https://esa-worldcover.org/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Lidar from NRCan HRDEM. Contains information licensed under the Open Government Licence – Canada",
+      "url": "https://open.canada.ca/data/dataset/957782bf-847c-4644-a757-e383c0057995",
+      "license": "OGL-Canada-2.0"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS",
+      "url": "https://registry.opendata.aws/terrain-tiles/"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Lidar gaps filled from the Ontario DTM. Contains information licensed under the Open Government Licence – Ontario",
+      "url": "https://data.ontario.ca/dataset/ontario-digital-terrain-model-lidar-derived",
+      "license": "Open Government Licence – Ontario"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T12:00:00.000Z",
+    "by": "convert/convert.mjs",
+    "osm": "2026-12-27T11:53:00Z",
+    "elevation": [
+      "https://canelevation-dem.s3.ca-central-1.amazonaws.com/hrdem-lidar/ON-Lake_Huron_2022-1m-dtm.tif",
+      "https://canelevation-dem.s3.ca-central-1.amazonaws.com/hrdem-lidar/ON-Georgian_Bay_2022-1m-dtm.tif",
+      "https://canelevation-dem.s3.ca-central-1.amazonaws.com/hrdem-lidar/NRCAN-Collingwood-1m-dtm.tif",
+      "https://ws.geoservices.lrc.gov.on.ca/arcgis5/rest/services/Elevation/Ontario_DTM_LidarDerived/ImageServer/exportImage?bbox=561896%2C4928734%2C562050%2C4928918&bboxSR=26917&imageSR=26917&size=154%2C184&format=tiff&pixelType=F32&interpolation=RSP_BilinearInterpolation&f=image",
+      "https://ws.geoservices.lrc.gov.on.ca/arcgis5/rest/services/Elevation/Ontario_DTM_LidarDerived/ImageServer/exportImage?bbox=562050%2C4928300%2C563010%2C4928786&bboxSR=26917&imageSR=26917&size=960%2C486&format=tiff&pixelType=F32&interpolation=RSP_BilinearInterpolation&f=image"
+    ],
+    "warnings": [
+      "Status and waits are illustrative. Terrain flags and winter route access are unverified."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

@@ -1,0 +1,16 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"199913849","name":"Ober Chute","difficulty":"intermediate","path":[[125,434],[115,417],[108,400],[107,386],[107,371],[111,363],[117,355],[138,332],[161,312],[164,301],[162,290],[136,254],[106,250]],"lit":true,"glade":false,"length_m":253,"drop_m":59,"maxSlope_deg":20},
+{"id":"199913850","name":"Upper Bear","difficulty":"intermediate","path":[[106,250],[57,247],[40,241],[25,225],[12,188],[-7,127],[-30,94]],"lit":true,"glade":false,"length_m":240,"drop_m":61,"maxSlope_deg":19},
+{"id":"199913851","name":"Cub Way","difficulty":"easy","path":[[-30,94],[-10,82],[7,56],[8,3],[10,-27],[22,-43],[37,-48],[48,-43],[53,-33],[54,-25],[58,-16],[71,-6],[99,-3],[128,-3]],"lit":false,"glade":false,"length_m":290,"drop_m":28,"maxSlope_deg":20},
+{"id":"199913852","name":"Lower Bear","difficulty":"intermediate","path":[[-30,94],[-76,-14],[-84,-37],[-84,-64],[-78,-81],[-61,-100],[67,-186]],"lit":true,"glade":false,"length_m":370,"drop_m":50,"maxSlope_deg":25},
+{"id":"199913853","name":"Mogul Ridge","difficulty":"advanced","path":[[136,254],[105,203],[84,148],[62,80]],"lit":true,"glade":false,"length_m":202,"drop_m":60,"maxSlope_deg":30},
+{"id":"199913854","name":"Castle Run","difficulty":"intermediate","path":[[62,80],[123,3],[128,-3]],"lit":true,"glade":false,"length_m":111,"drop_m":31,"maxSlope_deg":19},
+{"id":"199913855","name":"Grizzly","difficulty":"advanced","path":[[164,301],[222,275],[233,270],[237,264],[237,258],[227,237],[202,204],[194,192],[191,177],[191,156],[197,136],[212,118],[217,107],[216,97],[209,82],[201,71],[175,37],[151,19],[123,3]],"lit":true,"glade":false,"length_m":420,"drop_m":102,"maxSlope_deg":28},
+{"id":"1246754065","name":"Alpine Way","difficulty":"intermediate","path":[[-375,6],[-299,33],[-273,36],[-252,33],[-236,26],[-192,-12],[-164,-34],[-128,-52],[-84,-64]],"lit":false,"glade":false,"length_m":332,"drop_m":62,"maxSlope_deg":28},
+{"id":"1246754070","name":"Castle Run","difficulty":"easy","path":[[128,-3],[167,-135]],"lit":true,"glade":false,"length_m":139,"drop_m":18,"maxSlope_deg":15},
+{"id":"1246754075","name":"Yeti's Run","difficulty":"intermediate","path":[[125,434],[159,409],[212,371],[222,362],[225,355],[225,349],[221,340],[213,336],[175,327],[171,324],[161,312]],"lit":false,"glade":false,"length_m":218,"drop_m":38,"maxSlope_deg":22}
+]
+}

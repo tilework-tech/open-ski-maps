@@ -1,0 +1,32 @@
+[
+  {
+    "id": "sommet-olympia-1",
+    "targetType": "lodge",
+    "targetId": "443681360",
+    "category": "tip",
+    "title": "Evenings on Aiguille",
+    "body": "Les Sommets announced the return of evening skiing in the Aiguille sector for winter 2026–27. The map shows lighting tags, not the nightly schedule.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T12:34:00Z"
+  },
+  {
+    "id": "sommet-olympia-2",
+    "targetType": "lodge",
+    "targetId": "443681360",
+    "category": "access",
+    "title": "Climbing at Olympia",
+    "body": "Look for Sochi, Turin and Grenoble on the resort touring map. A touring pass is required. Follow open uphill routes and check the uphill cutoff separately from evening lift hours.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T12:34:00Z"
+  },
+  {
+    "id": "sommet-olympia-3",
+    "targetType": "lodge",
+    "targetId": "443681360",
+    "category": "hazard",
+    "title": "Beyond the marked runs",
+    "body": "Streams can be missing. Slopes and cliffs are estimates. Forest tracks may cross private or restricted land. Follow local signs and current closures.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T12:34:00Z"
+  }
+]

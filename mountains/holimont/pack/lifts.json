@@ -1,0 +1,12 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"20038495","name":"Exhibition Express Quad","path":[[-125,-358],[-130,-341],[-140,-310],[-164,-224],[-188,-132],[-213,-44],[-235,41],[-260,127],[-286,224],[-308,304],[-316,337]],"archetype":"quad","seats":4,"detachable":true,"rise_m":163,"minutes":2.5,"estimated":true,"terminal":"plain"},
+{"id":"136858706","name":"Meadow Double","path":[[152,-455],[146,-416],[137,-362],[128,-299],[117,-232],[105,-156],[90,-59],[81,-2],[63,96],[54,149],[47,190],[43,234]],"archetype":"double","seats":2,"detachable":false,"rise_m":165,"minutes":5.2,"estimated":true,"terminal":"plain"},
+{"id":"136858709","name":"Chipmunk Triple","path":[[-261,-314],[-262,-307],[-266,-289],[-275,-244],[-285,-195]],"archetype":"triple","seats":3,"detachable":false,"rise_m":21,"minutes":0.9,"estimated":true,"terminal":"plain"},
+{"id":"136858712","name":"Sunset","path":[[-883,-278],[-878,-233],[-869,-157],[-860,-85],[-855,-42],[-854,-29],[-851,-7],[-849,15],[-841,79],[-830,173],[-820,259],[-808,355],[-801,420],[-798,441]],"archetype":"triple","seats":3,"detachable":false,"rise_m":151,"minutes":5.4,"estimated":true,"terminal":"plain"},
+{"id":"136858713","name":"Cascade","path":[[553,-449],[554,-435],[555,-392],[558,-330],[561,-238],[564,-154],[567,-54],[570,24],[572,92],[574,130]],"archetype":"quad","seats":4,"detachable":false,"rise_m":168,"minutes":4.4,"estimated":true,"terminal":"plain"},
+{"id":"136858714","name":"Greer","path":[[987,-157],[958,-131],[898,-77],[849,-33],[781,28],[685,114],[676,122],[650,145]],"archetype":"double","seats":2,"detachable":false,"rise_m":140,"minutes":3.4,"estimated":true,"terminal":"plain"}
+]
+}

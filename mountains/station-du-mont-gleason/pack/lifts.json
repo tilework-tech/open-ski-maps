@@ -1,0 +1,11 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"258775866","name":"Laurent-Lemaire","path":[[-511,-162],[-471,-146],[-404,-124],[-324,-94],[-272,-73],[-187,-42],[-125,-16],[-53,11],[-19,23],[37,45],[119,76],[206,110],[252,128],[302,147],[371,174],[387,180]],"archetype":"quad","seats":4,"detachable":false,"rise_m":190,"minutes":7.1,"estimated":true,"terminal":"plain"},
+{"id":"258775868","name":"Double","path":[[-440,-299],[-403,-281],[-356,-257],[-311,-234],[-224,-190],[-154,-154],[-113,-133],[-77,-115],[7,-72],[59,-46],[111,-20],[176,14],[209,30],[297,75],[326,89],[421,138]],"archetype":"double","seats":2,"detachable":false,"rise_m":183,"minutes":7.1,"estimated":true,"terminal":"plain"},
+{"id":"258775870","name":"Quadruple n° 1","path":[[-522,-214],[-485,-200],[-437,-180],[-383,-159],[-326,-137],[-263,-112],[-193,-84],[-119,-56],[-36,-23],[46,9],[131,43],[211,74],[292,106],[344,126],[395,147]],"archetype":"quad","seats":4,"detachable":false,"rise_m":189,"minutes":7.3,"estimated":true,"terminal":"plain"},
+{"id":"258775873","name":"Tapis-magique","path":[[-396,-352],[-356,-412]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":7,"minutes":1.7,"estimated":true,"terminal":"plain"},
+{"id":"397636237","name":"Le Tube · Tapis","path":[[-527,8],[-330,153]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":36,"minutes":5.9,"estimated":true,"terminal":"plain"}
+]
+}

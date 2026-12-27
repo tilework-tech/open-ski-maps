@@ -1,0 +1,11 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"204875622","name":"Steeps Chair","path":[[-203,-695],[-230,-679],[-266,-657],[-317,-626],[-376,-590],[-411,-568],[-480,-526],[-558,-478],[-567,-473],[-581,-464]],"archetype":"quad","seats":4,"detachable":false,"rise_m":162,"minutes":3.4,"estimated":false,"terminal":"plain"},
+{"id":"204875623","name":"Arrowhead Chair","path":[[398,-139],[381,-110],[357,-70],[328,-14],[296,45],[274,87],[243,141],[209,203],[167,284],[140,335],[113,383],[71,460],[56,483]],"archetype":"quad","seats":4,"detachable":false,"rise_m":157,"minutes":5.4,"estimated":false,"terminal":"plain"},
+{"id":"204875624","name":"Millennium Chair","path":[[97,-492],[62,-483],[1,-468],[-67,-452],[-140,-433],[-214,-415],[-270,-401],[-318,-389],[-330,-386],[-378,-375],[-387,-372],[-487,-348],[-513,-341]],"archetype":"quad","seats":4,"detachable":false,"rise_m":163,"minutes":6.1,"estimated":false,"terminal":"plain"},
+{"id":"204875625","name":"Summit Express","path":[[311,-116],[308,-111],[284,-72],[250,-14],[209,50],[163,126],[122,197],[83,260],[29,353],[-22,441],[-77,528],[-113,588],[-158,662],[-181,701]],"archetype":"six","seats":6,"detachable":true,"rise_m":193,"minutes":4.3,"estimated":false,"terminal":"plain"},
+{"id":"995725781","name":"Square One","path":[[513,-171],[443,-160]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":7,"minutes":1.7,"estimated":true,"terminal":"plain"}
+]
+}

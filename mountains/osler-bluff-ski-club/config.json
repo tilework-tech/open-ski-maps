@@ -1,0 +1,217 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "osler-bluff-ski-club",
+  "name": "Osler Bluff Ski Club",
+  "slug": "osler-bluff-ski-club",
+  "region": "Ice Coast",
+  "state": "Ontario",
+  "country": "CA",
+  "website": "https://www.oslerbluff.com",
+  "center": [
+    44.45782,
+    -80.28424
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -80.29224,
+    44.4529,
+    -80.27572,
+    44.4633
+  ],
+  "elevation": {
+    "summit_m": 507,
+    "base_m": 279
+  },
+  "lifts": {
+    "207372933": {
+      "name": "Beehive J-Bar",
+      "archetype": "surface",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain",
+      "surface": "j-bar"
+    },
+    "207372934": {
+      "name": "Clubhouse Chair",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "207372935": {
+      "name": "Poplar Chair",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "207372936": {
+      "name": "Exhibition Chair",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "trails": {
+    "1528262689": {
+      "difficulty": null
+    },
+    "1528262690": {
+      "difficulty": null
+    },
+    "1528262691": {
+      "difficulty": null
+    },
+    "1528262692": {
+      "difficulty": null
+    }
+  },
+  "lodges": {
+    "60217026": {
+      "name": "Main Clubhouse",
+      "description": "Near the base of Clubhouse Chair.",
+      "dining": "Confirmed guests can buy their tickets downstairs. Arrange your visit with a member before arrival.",
+      "services": "Osler Bluff Ski Club, Clearview",
+      "url": "https://www.oslerbluff.com"
+    }
+  },
+  "places": {
+    "Clubhouse Chair · Top": {
+      "kind": "station",
+      "coordinates": [
+        44.454184,
+        -80.286665
+      ]
+    }
+  },
+  "roads": [
+    "Orchard Lane",
+    "The Blue Mountains-Clearview Townline",
+    "Poplar Sideroad",
+    "Oslerview Drive",
+    "Balsam Street",
+    "Highway 26",
+    "Huron Street",
+    "First Street",
+    "Shaws Road"
+  ],
+  "areas": [
+    {
+      "name": "Lodge",
+      "coordinates": [
+        44.461951,
+        -80.280873
+      ]
+    },
+    {
+      "name": "Summit",
+      "coordinates": [
+        44.454184,
+        -80.286665
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        47,
+        -26
+      ],
+      "elevation_m": 352.5806451612903,
+      "eye": [
+        1046,
+        1526,
+        -1729
+      ],
+      "icon": "peak",
+      "width_m": 3165,
+      "narrow": {
+        "target": [
+          66,
+          -34
+        ],
+        "elevation_m": 346.1290322580645,
+        "eye": [
+          1446,
+          2169,
+          -2065
+        ]
+      }
+    },
+    {
+      "name": "Lodge",
+      "target": [
+        265,
+        -459
+      ],
+      "elevation_m": 282.258064516129,
+      "eye": [
+        350,
+        540,
+        -752
+      ],
+      "icon": "camera",
+      "width_m": 1237
+    },
+    {
+      "name": "Pitch",
+      "target": [
+        0,
+        0
+      ],
+      "elevation_m": 391.93548387096774,
+      "eye": [
+        0,
+        1460,
+        -1030
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2233
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        0,
+        0
+      ],
+      "elevation_m": 391.93548387096774,
+      "eye": [
+        0,
+        4100,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 5125
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        44.454184,
+        -80.286665
+      ],
+      "elevation_m": 505
+    },
+    "base": {
+      "coordinates": [
+        44.461951,
+        -80.280873
+      ],
+      "elevation_m": 278
+    },
+    "nws": null
+  },
+  "attribution": [
+    {
+      "text": "Lidar gaps filled from the Ontario DTM. Contains information licensed under the Open Government Licence – Ontario",
+      "url": "https://data.ontario.ca/dataset/ontario-digital-terrain-model-lidar-derived",
+      "license": "Open Government Licence – Ontario"
+    }
+  ]
+}

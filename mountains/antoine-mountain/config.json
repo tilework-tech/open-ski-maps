@@ -1,0 +1,194 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "antoine-mountain",
+  "name": "Antoine Mountain",
+  "slug": "antoine-mountain",
+  "region": "Ice Coast",
+  "state": "Ontario",
+  "country": "CA",
+  "website": "https://antoinemountain.ca/",
+  "center": [
+    46.36453,
+    -78.73848
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -78.74316,
+    46.35976,
+    -78.73515,
+    46.36848
+  ],
+  "elevation": {
+    "summit_m": 363,
+    "base_m": 175
+  },
+  "lifts": {
+    "474510606": {
+      "name": "Skydigger",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "1019619303": {
+      "name": "Beginner Handle Tow",
+      "archetype": "surface",
+      "surface": "rope",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "trails": {
+    "1032366103": {
+      "difficulty": null
+    },
+    "1032366104": {
+      "difficulty": null
+    },
+    "1032366105": {
+      "difficulty": null
+    },
+    "1032366106": {
+      "difficulty": null
+    }
+  },
+  "lodges": {
+    "1028825748": {
+      "name": "Chalet",
+      "description": "Near the foot of Skydigger, west of Rentals.",
+      "dining": "The chalet has a café and eatery. Rentals and snow school are in a separate building.",
+      "services": "Mount Antoine Road, north of Mattawa",
+      "url": "https://antoinemountain.ca/"
+    }
+  },
+  "places": {
+    "Skydigger · Top": {
+      "kind": "station",
+      "coordinates": [
+        46.361768,
+        -78.742041
+      ]
+    }
+  },
+  "roads": [
+    "Highway 656",
+    "Highway 533",
+    "McConnell Street",
+    "Valois Drive",
+    "Highway 17",
+    "Mount Antoine Road",
+    "John Street"
+  ],
+  "areas": [
+    {
+      "name": "Lodge",
+      "coordinates": [
+        46.368227,
+        -78.734802
+      ]
+    },
+    {
+      "name": "Summit",
+      "coordinates": [
+        46.361768,
+        -78.742041
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        0,
+        41
+      ],
+      "elevation_m": 213.22580645161293,
+      "eye": [
+        1387,
+        1201,
+        -1008
+      ],
+      "icon": "peak",
+      "width_m": 2617,
+      "narrow": {
+        "target": [
+          -85,
+          73
+        ],
+        "elevation_m": 191.93548387096774,
+        "eye": [
+          854,
+          1411,
+          -1314
+        ]
+      }
+    },
+    {
+      "name": "Lodge",
+      "target": [
+        283,
+        -410
+      ],
+      "elevation_m": 174.51612903225805,
+      "eye": [
+        360,
+        540,
+        -740
+      ],
+      "icon": "camera",
+      "width_m": 1230
+    },
+    {
+      "name": "Pitch",
+      "target": [
+        0,
+        0
+      ],
+      "elevation_m": 213.22580645161293,
+      "eye": [
+        0,
+        1460,
+        -1030
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2233
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        0,
+        0
+      ],
+      "elevation_m": 213.22580645161293,
+      "eye": [
+        0,
+        4100,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 5125
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        46.361768,
+        -78.742041
+      ],
+      "elevation_m": 363
+    },
+    "base": {
+      "coordinates": [
+        46.368227,
+        -78.734802
+      ],
+      "elevation_m": 183
+    },
+    "nws": null
+  }
+}

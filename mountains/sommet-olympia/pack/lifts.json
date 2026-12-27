@@ -1,0 +1,12 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"208507359","name":"A - Aiguille","path":[[-317,-63],[-283,-91],[-244,-124],[-197,-162],[-157,-196],[-112,-233],[-68,-270],[-37,-296],[21,-343],[57,-375],[88,-400],[120,-426]],"archetype":"quad","seats":4,"detachable":false,"rise_m":145,"minutes":4.6,"estimated":false,"terminal":"plain"},
+{"id":"208507360","name":"C - Centrale","path":[[-490,38],[-449,47],[-403,56],[-326,73],[-261,86],[-218,95],[-200,99],[-149,110],[-93,122],[-27,136],[23,146],[81,159],[128,169],[203,184],[231,190],[257,196]],"archetype":"quad","seats":4,"detachable":false,"rise_m":178,"minutes":6.9,"estimated":false,"terminal":"plain"},
+{"id":"208507361","name":"B - Apollo","path":[[-439,-47],[-430,-47],[-393,-47],[-335,-47],[-267,-47],[-203,-47],[-138,-47],[-84,-47],[-19,-47],[45,-48],[131,-48],[204,-48],[274,-48],[344,-48],[422,-48],[490,-48]],"archetype":"quad","seats":4,"detachable":false,"rise_m":189,"minutes":6.3,"estimated":false,"terminal":"plain"},
+{"id":"258792772","name":"D - Tapis Magique","path":[[-491,48],[-393,76]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":16,"minutes":2.5,"estimated":true,"terminal":"plain"},
+{"id":"258792775","name":"E - T-Bar","path":[[-549,117],[-462,207],[-389,282],[-351,322],[-310,365]],"archetype":"surface","surface":"t-bar","seats":2,"detachable":false,"rise_m":63,"minutes":2.5,"estimated":true,"terminal":"plain"},
+{"id":"258792777","name":"F - T-Bar Piedmont","path":[[-551,119],[-497,181],[-438,249],[-397,297],[-310,396],[-248,468],[-222,498]],"archetype":"surface","surface":"t-bar","seats":2,"detachable":false,"rise_m":100,"minutes":3.7,"estimated":true,"terminal":"plain"}
+]
+}

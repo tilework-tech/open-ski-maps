@@ -1,0 +1,186 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "centre-de-ski-mont-belu",
+  "name": "Centre de ski Mont-Bélu",
+  "slug": "centre-de-ski-mont-belu",
+  "region": "Ice Coast",
+  "state": "Québec",
+  "country": "CA",
+  "website": "https://www.montbelu.com/",
+  "center": [
+    48.32135,
+    -70.8335
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -70.84007,
+    48.31771,
+    -70.82706,
+    48.32468
+  ],
+  "elevation": {
+    "summit_m": 196,
+    "base_m": 23
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "lifts": {
+    "762380154": {
+      "name": "Télésiège double",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "762380155": {
+      "name": "Téléski double",
+      "archetype": "surface",
+      "surface": "t-bar",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "trails": {
+    "762380164": {
+      "difficulty": null
+    }
+  },
+  "lodges": {
+    "163122588": {
+      "name": "Chalet du Mont-Bélu",
+      "description": "Beside the double chair, facing the bay.",
+      "dining": "Check the evening schedule before arrival.",
+      "services": "4855 boulevard de la Grande-Baie Sud · La Baie",
+      "url": "https://www.montbelu.com/"
+    }
+  },
+  "places": {
+    "Sommet · Mont-Bélu": {
+      "kind": "station",
+      "coordinates": [
+        48.320019,
+        -70.827556
+      ]
+    }
+  },
+  "roads": [
+    "Rue Alfred",
+    "Boulevard de la Grande-Baie Sud",
+    "Boulevard de la Grande-Baie Nord",
+    "Rue Bagot"
+  ],
+  "areas": [
+    {
+      "name": "Chalet",
+      "coordinates": [
+        48.323868,
+        -70.83862
+      ]
+    },
+    {
+      "name": "Sommet",
+      "coordinates": [
+        48.320019,
+        -70.827556
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        -22,
+        5
+      ],
+      "elevation_m": 62.258064516129025,
+      "eye": [
+        -1702,
+        943,
+        -30
+      ],
+      "icon": "peak",
+      "width_m": 2433,
+      "narrow": {
+        "target": [
+          -55,
+          29
+        ],
+        "elevation_m": 66.12903225806451,
+        "eye": [
+          -1288,
+          909,
+          -547
+        ]
+      }
+    },
+    {
+      "name": "Chalet",
+      "target": [
+        -377,
+        -280
+      ],
+      "elevation_m": 24.193548387096826,
+      "eye": [
+        165,
+        222,
+        -255
+      ],
+      "icon": "camera",
+      "width_m": 470
+    },
+    {
+      "name": "Pitch",
+      "target": [
+        0,
+        0
+      ],
+      "elevation_m": 113.22580645161293,
+      "eye": [
+        -1008,
+        1400,
+        -528
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2255
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        0,
+        0
+      ],
+      "elevation_m": 113.22580645161293,
+      "eye": [
+        0,
+        8900,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 11125
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        48.320019,
+        -70.827556
+      ],
+      "elevation_m": 196
+    },
+    "base": {
+      "coordinates": [
+        48.323868,
+        -70.83862
+      ],
+      "elevation_m": 22
+    },
+    "nws": null
+  }
+}

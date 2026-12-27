@@ -1,0 +1,8 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"200643595","name":"Chaise Quadruple","path":[[-396,-817],[-390,-748],[-383,-679],[-373,-587],[-363,-505],[-356,-429],[-346,-342],[-339,-263],[-328,-153],[-321,-87],[-313,-9],[-302,90],[-295,166],[-284,263],[-275,360],[-267,436],[-254,554],[-241,673],[-229,789]],"archetype":"quad","seats":4,"detachable":false,"rise_m":378,"minutes":12.1,"estimated":true,"terminal":"plain"},
+{"id":"200643596","name":"T-bar","path":[[-346,-816],[-248,-413]],"archetype":"surface","surface":"t-bar","seats":2,"detachable":false,"rise_m":92,"minutes":3.1,"estimated":true,"terminal":"plain"}
+]
+}

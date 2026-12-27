@@ -1,0 +1,32 @@
+[
+  {
+    "id": "alpine-ski-club-1",
+    "targetType": "lodge",
+    "targetId": "234949760",
+    "category": "access",
+    "title": "Guest access",
+    "body": "Alpine is a private club. A member must register you online in advance. Daily limits apply and walk-ins are unavailable. Pick up tickets downstairs in the clubhouse.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T12:57:00Z"
+  },
+  {
+    "id": "alpine-ski-club-2",
+    "targetType": "lodge",
+    "targetId": "234949760",
+    "category": "tip",
+    "title": "Between clubs",
+    "body": "The Ski Across connection off Arrowhead is for eligible members on designated Sundays when snow allows. Confirm access with the club before crossing.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T12:57:00Z"
+  },
+  {
+    "id": "alpine-ski-club-3",
+    "targetType": "lodge",
+    "targetId": "234949760",
+    "category": "hazard",
+    "title": "Beyond the marked runs",
+    "body": "Forest tracks can cross private land. Streams may be missing. Terrain estimates are unverified. Follow signs and closures. Lift waits and trail status are examples.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T12:57:00Z"
+  }
+]

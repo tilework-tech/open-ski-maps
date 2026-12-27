@@ -1,0 +1,12 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"205846234","name":"Funnel Express","path":[[155,-391],[127,-357],[102,-327],[72,-290],[38,-252],[-3,-206],[-52,-151],[-96,-101],[-121,-73],[-178,-9],[-213,31],[-254,77],[-297,126],[-326,157],[-376,214],[-411,253],[-417,260],[-424,268]],"archetype":"quad","seats":4,"detachable":true,"rise_m":192,"minutes":3,"estimated":true,"terminal":"plain"},
+{"id":"205846236","name":"V-Hill","path":[[814,41],[769,70],[707,111],[631,155],[559,202],[487,252],[411,299],[350,332],[289,375],[224,415],[123,477],[27,536]],"archetype":"quad","seats":4,"detachable":false,"rise_m":208,"minutes":7,"estimated":true,"terminal":"plain"},
+{"id":"205846239","name":"Comet","path":[[-26,-572],[-64,-523],[-106,-468],[-157,-405],[-220,-320],[-237,-297],[-252,-279],[-288,-237],[-332,-177],[-353,-150],[-387,-109],[-404,-89]],"archetype":"quad","seats":4,"detachable":true,"rise_m":159,"minutes":2.1,"estimated":true,"terminal":"plain"},
+{"id":"205846241","name":"National","path":[[488,-258],[437,-222],[364,-169],[277,-107],[191,-45],[107,16],[25,75],[0,93],[-49,128],[-86,155],[-137,192],[-235,262],[-259,280],[-298,307],[-329,330]],"archetype":"quad","seats":4,"detachable":true,"rise_m":209,"minutes":3.4,"estimated":true,"terminal":"plain"},
+{"id":"205846244","name":"Little John","path":[[609,-123],[583,-100],[545,-69],[506,-37],[467,-5],[419,35],[376,71],[329,111],[310,126]],"archetype":"triple","seats":3,"detachable":false,"rise_m":93,"minutes":2.9,"estimated":true,"terminal":"plain"},
+{"id":"205846246","name":"Zipper Carpet","path":[[656,-107],[587,6]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":19,"minutes":3.2,"estimated":true,"terminal":"plain"}
+]
+}

@@ -1,0 +1,29 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"1026225747","name":"Deer Path","difficulty":"easy","path":[[-519,-163],[-510,-180],[-495,-193],[-464,-207],[-362,-254],[-331,-266],[-298,-275],[-261,-277],[-166,-273],[-72,-274],[21,-278],[67,-286],[111,-303]],"lit":true,"glade":false,"length_m":670,"drop_m":70,"maxSlope_deg":28},
+{"id":"1026225750","name":"The Slot","difficulty":"intermediate","path":[[121,44],[179,29],[232,16],[320,-4]],"lit":false,"glade":false,"length_m":208,"drop_m":33,"maxSlope_deg":27},
+{"id":"1026225752","name":"Laurel Run","difficulty":"advanced","path":[[181,232],[197,135],[183,54],[179,29]],"lit":false,"glade":false,"length_m":214,"drop_m":60,"maxSlope_deg":22},
+{"id":"1026225753","name":"Ski Top","difficulty":"easy","path":[[356,318],[347,314],[290,287],[224,254],[194,238],[181,232],[148,215]],"lit":true,"glade":false,"length_m":234,"drop_m":29,"maxSlope_deg":18},
+{"id":"1026225754","name":"Dream Highway","difficulty":"intermediate","path":[[224,254],[250,236],[329,204],[367,185],[399,160],[408,140],[421,119],[442,96],[453,84],[458,77],[458,70],[455,64],[448,59],[425,49],[327,9],[321,2],[320,-4],[327,-9],[489,-58],[499,-62],[502,-67],[498,-74],[487,-81],[420,-111],[381,-131],[339,-165],[230,-240],[148,-297],[111,-303]],"lit":false,"glade":false,"length_m":1152,"drop_m":213,"maxSlope_deg":28},
+{"id":"1026225755","name":"Upper Wildcat","difficulty":"advanced","path":[[133,211],[123,71],[122,58],[121,44],[118,8]],"lit":true,"glade":false,"length_m":211,"drop_m":56,"maxSlope_deg":23},
+{"id":"1026225756","name":"Lower Wildcat","difficulty":"expert","path":[[118,8],[113,-204],[111,-303]],"lit":true,"glade":false,"length_m":343,"drop_m":144,"maxSlope_deg":29},
+{"id":"1026225757","name":"Hegan's Cut","difficulty":"intermediate","path":[[-350,-55],[-354,-95],[-376,-139],[-394,-162],[-464,-207]],"lit":false,"glade":false,"length_m":207,"drop_m":42,"maxSlope_deg":25},
+{"id":"1026225758","name":"Lincoln Highway","difficulty":"intermediate","path":[[69,292],[-66,213],[-118,182],[-312,68]],"lit":false,"glade":false,"length_m":450,"drop_m":86,"maxSlope_deg":22},
+{"id":"1026225760","name":"Old Innsbruck","difficulty":"easy","path":[[-77,252],[-71,213],[-71,186],[-73,179],[-82,170],[-95,168],[-102,171],[-114,181],[-134,201],[-150,224]],"lit":false,"glade":false,"length_m":180,"drop_m":19,"maxSlope_deg":12},
+{"id":"1026225761","name":"18 Old Innsbruck","difficulty":"easy","path":[[-237,184],[-235,177],[-228,168],[-226,158],[-232,143],[-244,132],[-255,127],[-299,123]],"lit":false,"glade":false,"length_m":119,"drop_m":14,"maxSlope_deg":17},
+{"id":"1026225762","name":"Tame Cat","difficulty":"easy","path":[[231,320],[201,299],[162,280],[139,274],[118,272],[99,277],[89,280],[72,290]],"lit":true,"glade":false,"length_m":175,"drop_m":14,"maxSlope_deg":9},
+{"id":"1026225764","name":"Woodland Trail","difficulty":"easy","path":[[148,215],[133,211],[94,202],[69,188],[51,182],[34,181],[1,177]],"lit":true,"glade":false,"length_m":156,"drop_m":24,"maxSlope_deg":18},
+{"id":"1026225767","name":"Upper Broadway","difficulty":"intermediate","path":[[99,277],[23,200],[1,177],[-20,155],[-38,126],[-43,118],[-88,42]],"lit":true,"glade":false,"length_m":308,"drop_m":59,"maxSlope_deg":20},
+{"id":"1026225768","name":"Lower Broadway","difficulty":"easy","path":[[-88,42],[-350,-55],[-361,-58],[-458,-97],[-492,-115],[-515,-132],[-520,-146],[-519,-163]],"lit":true,"glade":false,"length_m":501,"drop_m":79,"maxSlope_deg":24},
+{"id":"1026225769","name":"DOC's Forest Glades","difficulty":"expert","path":[[23,200],[-347,-36]],"lit":false,"glade":true,"length_m":446,"drop_m":78,"maxSlope_deg":22},
+{"id":"1482744664","name":"Innsbruck","difficulty":"easy","path":[[72,290],[69,292],[50,305],[21,317],[-7,322],[-28,321],[-46,301],[-62,269],[-77,252],[-107,237],[-150,224],[-168,219],[-202,203],[-237,184],[-264,175],[-289,155],[-299,123],[-305,102],[-312,68],[-320,27],[-347,-36],[-361,-58]],"lit":true,"glade":false,"length_m":664,"drop_m":104,"maxSlope_deg":18},
+{"id":"1482744669","name":"","difficulty":"easy","path":[[194,238],[162,238],[140,251],[118,272]],"lit":true,"glade":false,"length_m":88,"drop_m":3,"maxSlope_deg":9},
+{"id":"1482744670","name":"","difficulty":"easy","path":[[290,287],[274,296],[231,320]],"lit":true,"glade":false,"length_m":68,"drop_m":4,"maxSlope_deg":10},
+{"id":"1482744671","name":"Lynx Trail","difficulty":"easy","path":[[-43,118],[39,87],[71,77],[123,71]],"lit":false,"glade":false,"length_m":174,"drop_m":14,"maxSlope_deg":20},
+{"id":"1482744672","name":"Last Chance Trail","difficulty":"easy","path":[[123,71],[63,60],[-24,42],[-88,42]],"lit":true,"glade":false,"length_m":214,"drop_m":12,"maxSlope_deg":25},
+{"id":"1482744673","name":"Easy Way","difficulty":"intermediate","path":[[408,140],[355,118],[270,86],[203,61],[183,54]],"lit":false,"glade":false,"length_m":242,"drop_m":26,"maxSlope_deg":24},
+{"id":"1090524519","name":"DOC's Forest Glades","area":true,"difficulty":"expert","path":[[-87,120],[-83,114],[-81,106],[-81,98],[-83,90],[-89,83],[-131,39],[-137,34],[-152,25],[-160,21],[-174,28],[-183,29],[-198,20],[-205,15],[-214,13],[-231,12],[-239,9],[-257,1],[-263,-6],[-276,-16],[-300,-25],[-331,-38],[-341,-51],[-323,-8],[-305,23],[-298,37],[-298,45],[-291,49],[-292,60],[-293,64],[-294,67],[-294,71],[-291,75],[-283,79],[-261,87],[-254,91],[-247,96],[-211,119],[-200,129],[-186,135],[-180,140],[-168,150],[-160,151],[-152,151],[-145,153],[-138,157],[-112,171],[-101,166],[-81,167],[-54,186],[-51,211],[-7,239],[-1,243],[13,252],[28,259],[42,268],[49,271],[56,272],[63,269],[63,261],[58,254],[51,249],[35,241],[29,237],[22,231],[16,224],[2,203],[-3,197],[-23,180],[-41,159],[-61,141],[-70,139],[-78,133],[-81,125],[-87,120]],"lit":false,"glade":true}
+]
+}

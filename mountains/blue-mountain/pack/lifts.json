@@ -1,0 +1,19 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"196817583","name":"Valley Express","path":[[-42,-756],[-47,-752],[-53,-748],[-110,-704],[-173,-658],[-232,-613],[-279,-578],[-362,-515],[-413,-476],[-483,-424],[-508,-405],[-563,-364],[-618,-322],[-631,-312]],"archetype":"six","seats":6,"detachable":true,"rise_m":189,"minutes":2.5,"estimated":true,"terminal":"plain"},
+{"id":"196948297","name":"Southern Comfort Express","path":[[703,72],[699,76],[674,101],[621,153],[555,217],[494,278],[402,367],[334,432],[310,456],[281,485],[233,532],[228,537],[137,627],[50,713],[5,756],[5,756],[-3,763],[-13,773]],"archetype":"six","seats":6,"detachable":true,"rise_m":219,"minutes":3.4,"estimated":true,"terminal":"plain"},
+{"id":"196948487","name":"Silver Bullet Express","path":[[312,-352],[304,-345],[276,-321],[216,-268],[157,-217],[88,-156],[7,-84],[-76,-11],[-113,22],[-205,104],[-306,191],[-310,195],[-323,206]],"archetype":"six","seats":6,"detachable":true,"rise_m":217,"minutes":2.9,"estimated":true,"terminal":"plain"},
+{"id":"203677464","name":"Explorer","path":[[912,215],[813,244]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":10,"minutes":2.5,"estimated":true,"terminal":"plain"},
+{"id":"203677465","name":"Little Ripper","path":[[830,187],[777,211]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":6,"minutes":1.4,"estimated":true,"terminal":"plain"},
+{"id":"203677466","name":"Voyageur Quad","path":[[952,251],[868,332],[835,364],[785,412],[726,470],[687,507],[671,523]],"archetype":"quad","seats":4,"detachable":false,"rise_m":74,"minutes":2.9,"estimated":true,"terminal":"plain"},
+{"id":"203678534","name":"Enchanted Forest","path":[[895,432],[811,470]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":10,"minutes":2.2,"estimated":true,"terminal":"plain"},
+{"id":"203679001","name":"Easy Rider","path":[[251,-509],[122,-483]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":12,"minutes":3.1,"estimated":true,"terminal":"plain"},
+{"id":"203679003","name":"Undergrad","path":[[102,-577],[43,-502]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":14,"minutes":2.3,"estimated":true,"terminal":"plain"},
+{"id":"203679005","name":"Graduate Triple","path":[[132,-604],[104,-580],[35,-521],[-25,-471],[-59,-443]],"archetype":"triple","seats":3,"detachable":false,"rise_m":49,"minutes":1.8,"estimated":true,"terminal":"plain"},
+{"id":"203682385","name":"North Rope","path":[[-688,-1317],[-737,-1283]],"archetype":"surface","surface":"rope","seats":1,"detachable":false,"rise_m":9,"minutes":0.4,"estimated":true,"terminal":"plain"},
+{"id":"203682388","name":"Weider Express","path":[[-543,-1197],[-546,-1194],[-549,-1190],[-632,-1094],[-686,-1029],[-727,-983],[-783,-917],[-859,-829],[-877,-808],[-915,-762],[-934,-739],[-953,-718],[-987,-678],[-999,-666],[-1004,-660]],"archetype":"six","seats":6,"detachable":true,"rise_m":193,"minutes":2.5,"estimated":true,"terminal":"plain"},
+{"id":"247107412","name":"Orchard Express","path":[[1137,455],[1132,459],[1094,490],[1039,534],[938,617],[842,694],[733,782],[627,868],[578,908],[468,996],[401,1050],[277,1150],[245,1177]],"archetype":"six","seats":6,"detachable":true,"rise_m":218,"minutes":3.9,"estimated":true,"terminal":"plain"}
+]
+}

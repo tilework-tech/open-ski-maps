@@ -1,0 +1,13 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"lodges": [
+{"id":"lodge-way-242102519","name":"Big Rock Lodge","point":[2925,164],"description":"On Big Rock Boulevard at the foot of the Sunrise Quad.","dining":"Check the daily mountain report for lift and rental hours.","services":"Mars Hill, Maine","url":"https://bigrockmaine.com/"}
+],
+"places": [
+{"id":"station-1326404533","name":"Sunrise summit","kind":"station","point":[3955,-219]}
+],
+"buildings": [
+{"name":"Big Rock Lodge","path":[[2917,149],[2920,181],[2933,180],[2929,147],[2917,149]]}
+]
+}

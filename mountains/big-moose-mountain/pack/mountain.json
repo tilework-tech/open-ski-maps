@@ -1,0 +1,241 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "big-moose-mountain",
+  "slug": "big-moose-mountain",
+  "name": "Big Moose Mountain Ski Area",
+  "region": "Ice Coast",
+  "state": "Maine",
+  "country": "US",
+  "website": "https://skibigmoose.com/",
+  "center": [
+    45.49915,
+    -69.70622
+  ],
+  "bounds": [
+    -69.78298659117952,
+    45.445164522093556,
+    -69.62945340882048,
+    45.553135477906444
+  ],
+  "timezone": "America/New_York",
+  "projection": {
+    "origin": [
+      45.49915,
+      -69.70622
+    ],
+    "metersPerDegree": [
+      111141,
+      78159
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 580,
+    "base_m": 403
+  },
+  "stats": {
+    "lifts": 1,
+    "trails": 19,
+    "vertical_m": 177,
+    "trailLength_km": 7.8,
+    "easy": 1,
+    "intermediate": 14,
+    "advanced": 2,
+    "expert": 0,
+    "glades": 0,
+    "areas": 0,
+    "lit": 0,
+    "longestRun_m": 1319
+  },
+  "nightSkiing": {
+    "available": null,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Base lodge",
+      "point": [
+        327,
+        -842
+      ]
+    },
+    {
+      "name": "Triple top",
+      "point": [
+        279,
+        -7
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Big Moose",
+      "target": [
+        254,
+        -323
+      ],
+      "elevation_m": 424.8387096774194,
+      "eye": [
+        387,
+        993,
+        -1552
+      ],
+      "width_m": 2353,
+      "narrow": {
+        "target": [
+          257,
+          -320
+        ],
+        "elevation_m": 438.38709677419354,
+        "eye": [
+          403,
+          989,
+          -1951
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Upper mountain",
+      "target": [
+        -174,
+        543
+      ],
+      "elevation_m": 666.7741935483871,
+      "eye": [
+        300,
+        950,
+        -1820
+      ],
+      "width_m": 2594,
+      "icon": "camera"
+    },
+    {
+      "name": "Donaher",
+      "target": [
+        365,
+        -494
+      ],
+      "elevation_m": 457.741935483871,
+      "eye": [
+        76,
+        470,
+        -570
+      ],
+      "width_m": 928,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        80,
+        125
+      ],
+      "elevation_m": 595.1612903225806,
+      "eye": [
+        0,
+        2550,
+        1
+      ],
+      "width_m": 3188,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        45.499213,
+        -69.70265
+      ],
+      "elevation_m": 580
+    },
+    "base": {
+      "coordinates": [
+        45.506474,
+        -69.700898
+      ],
+      "elevation_m": 403
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/CAR/30,101/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KMLT/observations?limit=500",
+      "label": "NWS Caribou and KMLT"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo · NWS Caribou and KMLT",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T12:29:31.535Z",
+    "by": "convert/convert.mjs",
+    "osm": "2026-12-27T12:16:00Z",
+    "elevation": [
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/ME_WesternMtns_B24/TIFF/USGS_1M_19_x44y505_ME_WesternMtns_B24.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/ME_WesternMtns_B24/TIFF/USGS_1M_19_x45y505_ME_WesternMtns_B24.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/ME_WesternMtns_B24/TIFF/USGS_1M_19_x45y504_ME_WesternMtns_B24.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/ME_WesternMtns_B24/TIFF/USGS_1M_19_x44y504_ME_WesternMtns_B24.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/ME_WesternMtns_B24/TIFF/USGS_1M_19_x43y505_ME_WesternMtns_B24.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/ME_WesternMtns_B24/TIFF/USGS_1M_19_x43y504_ME_WesternMtns_B24.tif"
+    ],
+    "warnings": [
+      "Operations and waits are illustrative. Check posted access and closures. Terrain alerts lack field verification."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

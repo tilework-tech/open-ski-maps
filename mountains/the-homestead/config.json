@@ -1,0 +1,212 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "the-homestead",
+  "name": "The Homestead Ski Area",
+  "slug": "the-homestead",
+  "region": "Ice Coast",
+  "state": "Virginia",
+  "country": "US",
+  "website": "https://www.omnihotels.com/hotels/homestead-virginia/things-to-do/ski",
+  "center": [
+    37.99495,
+    -79.81926
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -79.82488,
+    37.99095,
+    -79.81456,
+    37.99775
+  ],
+  "elevation": {
+    "summit_m": 928,
+    "base_m": 756
+  },
+  "lifts": {
+    "256744527": {
+      "name": "Double Chair",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "1242402505": {
+      "name": "Magic Carpet",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "routes": {
+    "161827129": {
+      "name": "Mountain Momma Expert Cross Country",
+      "kind": "hike"
+    },
+    "161827140": {
+      "name": "Middle Mountain South Trail",
+      "kind": "hike"
+    },
+    "389903578": {
+      "name": "Brown Hollow Spur Trail",
+      "kind": "hike"
+    },
+    "399472952": {
+      "name": "Gilliam Run",
+      "kind": "hike"
+    },
+    "399501034": {
+      "name": "Little Mare Tr (Nightmare)",
+      "kind": "hike"
+    },
+    "399501038": {
+      "name": "Brushy Ridge Trail",
+      "kind": "hike"
+    },
+    "740104309": {
+      "name": "Beards Mountain Spur",
+      "kind": "hike"
+    },
+    "1416442649": {
+      "name": "Mountain Momma XXC",
+      "kind": "hike"
+    }
+  },
+  "lodges": {
+    "554559998": {
+      "name": "Mountain Lodge",
+      "description": "The base of The Omni Homestead ski area in the Allegheny Highlands.",
+      "dining": "Kober’s Biergarten is inside the lodge. Check seasonal hours.",
+      "services": "Ski Lodge Road, Hot Springs, Virginia",
+      "url": "https://www.omnihotels.com/hotels/homestead-virginia/things-to-do/ski"
+    }
+  },
+  "places": {
+    "Double Chair top": {
+      "kind": "station",
+      "coordinates": [
+        37.99149,
+        -79.81523
+      ]
+    }
+  },
+  "roads": [
+    "Sam Snead Highway",
+    "Delafield Road",
+    "Ski Lodge Road",
+    "Sheep Meadow Road",
+    "Mountain Valley Road"
+  ],
+  "areas": [
+    {
+      "name": "Mountain Lodge",
+      "coordinates": [
+        37.997004,
+        -79.824725
+      ]
+    },
+    {
+      "name": "Chair top",
+      "coordinates": [
+        37.99149,
+        -79.81523
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "The Homestead",
+      "target": [
+        -53,
+        30
+      ],
+      "elevation_m": 797.0967741935484,
+      "eye": [
+        -1420,
+        783,
+        174
+      ],
+      "width_m": 2039,
+      "narrow": {
+        "target": [
+          -48,
+          -34
+        ],
+        "elevation_m": 787.4193548387096,
+        "eye": [
+          -1300,
+          870,
+          -472
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Learning area",
+      "target": [
+        -342,
+        -155
+      ],
+      "elevation_m": 777.0967741935484,
+      "eye": [
+        -245,
+        309,
+        -379
+      ],
+      "width_m": 684,
+      "icon": "camera"
+    },
+    {
+      "name": "Upper Main",
+      "target": [
+        180,
+        234
+      ],
+      "elevation_m": 890,
+      "eye": [
+        -735,
+        482,
+        -560
+      ],
+      "width_m": 1303,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        -20,
+        50
+      ],
+      "elevation_m": 844.8387096774194,
+      "eye": [
+        0,
+        2280,
+        1
+      ],
+      "width_m": 2850,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        37.99149,
+        -79.81523
+      ],
+      "elevation_m": 928
+    },
+    "base": {
+      "coordinates": [
+        37.996662,
+        -79.824383
+      ],
+      "elevation_m": 756
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/RNK/75,102/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KHSP/observations?limit=500",
+      "label": "NWS Blacksburg and KHSP"
+    }
+  }
+}

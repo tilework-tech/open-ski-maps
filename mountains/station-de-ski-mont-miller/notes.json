@@ -1,0 +1,32 @@
+[
+  {
+    "id": "station-de-ski-mont-miller-1",
+    "targetType": "lodge",
+    "targetId": "665342246",
+    "title": "After a storm",
+    "body": "Chic-Chac selectively grooms after snowfall. Check which glades and runs are open with the ticket desk upstairs.",
+    "category": "tip",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T13:25:00Z"
+  },
+  {
+    "id": "station-de-ski-mont-miller-2",
+    "targetType": "lodge",
+    "targetId": "665342246",
+    "title": "Touring pass",
+    "body": "Confirm the weekday touring window and buy a pass. Use only the signed ascent when the lift is closed and grooming has stopped. Descend only on authorized first-summit runs left of the T-bar.",
+    "category": "access",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T13:25:00Z"
+  },
+  {
+    "id": "station-de-ski-mont-miller-3",
+    "targetType": "lodge",
+    "targetId": "665342246",
+    "title": "Separate ski areas",
+    "body": "Mont York and Mont Porphyre have separate access rules. Check permit and guide requirements before leaving Miller. Le Mur marks an area boundary, not a descent.",
+    "category": "hazard",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T13:25:00Z"
+  }
+]

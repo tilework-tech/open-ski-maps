@@ -1,0 +1,197 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "mont-castor",
+  "name": "Mont Castor",
+  "slug": "mont-castor",
+  "region": "Ice Coast",
+  "state": "Québec",
+  "country": "CA",
+  "website": "https://www.montcastor.ca/",
+  "center": [
+    48.76671,
+    -67.54575
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -67.55553,
+    48.76228,
+    -67.54486,
+    48.77096
+  ],
+  "elevation": {
+    "summit_m": 189,
+    "base_m": 20
+  },
+  "lifts": {
+    "224232833": {
+      "name": "Poma Débrayable A",
+      "archetype": "surface",
+      "surface": "platter",
+      "seats": 1,
+      "detachable": true,
+      "terminal": "plain"
+    },
+    "224232835": {
+      "name": "Poma Automatique B",
+      "archetype": "surface",
+      "surface": "platter",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "224232836": {
+      "name": "Fil Neige",
+      "archetype": "surface",
+      "surface": "rope",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "routes": {
+    "224258341": {
+      "name": "Piste de Raquettes",
+      "kind": "tour"
+    }
+  },
+  "backcountry": {
+    "224258341": {
+      "accessLabel": "Shared snowshoe path · Partial ascent · Touring pass required"
+    }
+  },
+  "lodges": {
+    "138550364": {
+      "name": "Chalet Mont-Castor",
+      "description": "Three-storey chalet east of the Poma lifts.",
+      "dining": "Check touring access and evening schedules here.",
+      "services": "238 route du Centre-de-Ski · Matane",
+      "url": "https://www.montcastor.ca/"
+    }
+  },
+  "places": {
+    "Sommet · Poma B": {
+      "kind": "station",
+      "coordinates": [
+        48.769129,
+        -67.555014
+      ]
+    }
+  },
+  "roads": [
+    "Route 195",
+    "Route 132",
+    "Route du Centre-de-Ski",
+    "Avenue du Phare Ouest"
+  ],
+  "areas": [
+    {
+      "name": "Chalet",
+      "coordinates": [
+        48.766899,
+        -67.544362
+      ]
+    },
+    {
+      "name": "Sommet",
+      "coordinates": [
+        48.769129,
+        -67.555014
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        -310,
+        43
+      ],
+      "elevation_m": 68.70967741935488,
+      "eye": [
+        1384,
+        812,
+        301
+      ],
+      "icon": "peak",
+      "width_m": 2041,
+      "narrow": {
+        "target": [
+          -285,
+          -13
+        ],
+        "elevation_m": 43.54838709677426,
+        "eye": [
+          1967,
+          1033,
+          303
+        ]
+      }
+    },
+    {
+      "name": "Chalet",
+      "target": [
+        54,
+        -94
+      ],
+      "elevation_m": 25.48387096774195,
+      "eye": [
+        295,
+        202,
+        -172
+      ],
+      "icon": "camera",
+      "width_m": 496
+    },
+    {
+      "name": "Pitch",
+      "target": [
+        -316,
+        -80
+      ],
+      "elevation_m": 104.19354838709683,
+      "eye": [
+        1029,
+        1293,
+        224
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2084
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        -316,
+        -80
+      ],
+      "elevation_m": 104.19354838709683,
+      "eye": [
+        0,
+        7700,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 9625
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        48.769129,
+        -67.555014
+      ],
+      "elevation_m": 189
+    },
+    "base": {
+      "coordinates": [
+        48.766899,
+        -67.544362
+      ],
+      "elevation_m": 21
+    },
+    "nws": null
+  }
+}

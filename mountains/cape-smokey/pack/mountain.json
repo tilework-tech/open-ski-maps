@@ -1,0 +1,251 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "cape-smokey",
+  "slug": "cape-smokey",
+  "name": "Cape Smokey",
+  "region": "Ice Coast",
+  "state": "Nova Scotia",
+  "country": "CA",
+  "website": "https://www.capesmokey.ca/",
+  "center": [
+    46.62386,
+    -60.42736
+  ],
+  "bounds": [
+    -60.50570125450462,
+    46.569885691770715,
+    -60.34901874549538,
+    46.677834308229286
+  ],
+  "timezone": "America/Halifax",
+  "projection": {
+    "origin": [
+      46.62386,
+      -60.42736
+    ],
+    "metersPerDegree": [
+      111164,
+      76588
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 287,
+    "base_m": 16
+  },
+  "stats": {
+    "lifts": 2,
+    "trails": 28,
+    "vertical_m": 271,
+    "trailLength_km": 8.1,
+    "easy": 6,
+    "intermediate": 10,
+    "advanced": 4,
+    "expert": 3,
+    "glades": 1,
+    "areas": 0,
+    "lit": 0,
+    "longestRun_m": 1220
+  },
+  "nightSkiing": {
+    "available": null,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Lodge",
+      "point": [
+        411,
+        -424
+      ]
+    },
+    {
+      "name": "Summit",
+      "point": [
+        -329,
+        344
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        89,
+        -19
+      ],
+      "elevation_m": 94.51612903225805,
+      "eye": [
+        1621,
+        1119,
+        -1556
+      ],
+      "icon": "peak",
+      "width_m": 3138,
+      "narrow": {
+        "target": [
+          61,
+          -36
+        ],
+        "elevation_m": 124.19354838709683,
+        "eye": [
+          1612,
+          1442,
+          -1243
+        ]
+      }
+    },
+    {
+      "name": "Lodge",
+      "target": [
+        425,
+        -380
+      ],
+      "elevation_m": 50,
+      "eye": [
+        540,
+        340,
+        -440
+      ],
+      "icon": "camera",
+      "width_m": 969
+    },
+    {
+      "name": "Pitch",
+      "target": [
+        30,
+        0
+      ],
+      "elevation_m": 166.1290322580645,
+      "eye": [
+        0,
+        2080,
+        -1230
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 3021
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        30,
+        0
+      ],
+      "elevation_m": 166.1290322580645,
+      "eye": [
+        0,
+        6450,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 8063
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        46.620765,
+        -60.431656
+      ],
+      "elevation_m": 285
+    },
+    "base": {
+      "coordinates": [
+        46.627494,
+        -60.421341
+      ],
+      "elevation_m": 16
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Lidar from NRCan HRDEM. Contains information licensed under the Open Government Licence – Canada",
+      "url": "https://open.canada.ca/data/dataset/957782bf-847c-4644-a757-e383c0057995",
+      "license": "OGL-Canada-2.0"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS",
+      "url": "https://registry.opendata.aws/terrain-tiles/"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Lidar gaps filled from the GeoNOVA DEM. Contains information licensed under the Open Government Licence – Nova Scotia",
+      "url": "https://nsgi.novascotia.ca/datalocator/elevation/",
+      "license": "Open Government Licence – Nova Scotia"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T12:30:00.000Z",
+    "by": "convert/convert.mjs",
+    "osm": "2026-12-27T12:25:10Z",
+    "elevation": [
+      "https://canelevation-dem.s3.ca-central-1.amazonaws.com/hrdem-lidar/NS-NSDNR_2017_2-1m-dtm.tif",
+      "https://canelevation-dem.s3.ca-central-1.amazonaws.com/hrdem-lidar/NS-NSDNR_2018-1m-dtm.tif",
+      "https://canelevation-dem.s3.ca-central-1.amazonaws.com/hrdem-lidar/NS-NSDNR_2020-1m-dtm.tif",
+      "https://nsgi.novascotia.ca/datalocator/elevation/",
+      "https://nsgi.novascotia.ca/datalocator/elevation/",
+      "https://nsgi.novascotia.ca/datalocator/elevation/",
+      "https://nsgi.novascotia.ca/datalocator/elevation/",
+      "https://nsgi.novascotia.ca/datalocator/elevation/",
+      "https://nsgi.novascotia.ca/datalocator/elevation/"
+    ],
+    "warnings": [
+      "Sample operations only. Stream coverage may be incomplete. Cliff flags have no field verification."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

@@ -1,0 +1,32 @@
+[
+  {
+    "id": "craigleith-ski-club-1",
+    "targetType": "lodge",
+    "targetId": "178914232",
+    "category": "access",
+    "title": "Guest access",
+    "body": "Craigleith is a private club. Ask your host member to reserve your visit in advance. Collect your guest ticket in the Base Lodge lobby.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T12:57:00Z"
+  },
+  {
+    "id": "craigleith-ski-club-2",
+    "targetType": "lodge",
+    "targetId": "178914232",
+    "category": "tip",
+    "title": "Between clubs",
+    "body": "The Switchback is mapped as a hike. Check with the club before using it. The Ski Across connection to Alpine has separate member and snow restrictions.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T12:57:00Z"
+  },
+  {
+    "id": "craigleith-ski-club-3",
+    "targetType": "lodge",
+    "targetId": "178914232",
+    "category": "hazard",
+    "title": "Beyond the marked runs",
+    "body": "Forest tracks can cross private land. Streams may be missing. Terrain estimates are unverified. Follow signs and closures. Lift waits and trail status are examples.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T12:57:00Z"
+  }
+]

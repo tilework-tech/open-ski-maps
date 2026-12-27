@@ -13,11 +13,16 @@ const regions = [
   ['Connecticut', 'CT'],
   ['New Jersey', 'NJ'],
   ['Pennsylvania', 'PA'],
+  ['Maryland', 'MD'],
   ['West Virginia', 'WV'],
   ['Virginia', 'VA'],
   ['North Carolina', 'NC'],
+  ['Tennessee', 'TN'],
   ['Québec', 'QC'],
   ['Ontario', 'ON'],
+  ['New Brunswick', 'NB'],
+  ['Nova Scotia', 'NS'],
+  ['Newfoundland and Labrador', 'NL'],
 ] as const
 
 // The Nori preview routes with a hash inside a frame. Everything else is the same.
@@ -90,7 +95,7 @@ test('homepage, animated region and cluster zoom, then pin to terrain and back',
   await page.goto('/')
   await expect(page.getByRole('heading', { name: 'Open Ski Maps' })).toBeVisible()
   await expect(page.locator('#stats')).toContainText(new RegExp(live.length + '\\s*live 3D maps'))
-  await expect(page.locator('#stats')).toContainText(/13\s*regions/)
+  await expect(page.locator('#stats')).toContainText(/18\s*regions/)
   await page.getByText('Explore the Ice Coast', { exact: true }).first().click()
   await expect(page).toHaveURL(/\/explore$/)
   const map = page.getByRole('region', { name: 'Regional map' })
@@ -313,6 +318,11 @@ for (const [slug, search, text] of [
   ['camden-snow-bowl', 'Mizzensail Glade', /Glade area/i],
   ['montage-mountain', 'Montage Nordic', /prohibits uphill travel/],
   ['sugar', 'Handle Tow', /Retired/],
+  ['ober-mountain', 'Tramway', /Aerial tram · 120 riders/],
+  ['osler-bluff-ski-club', 'Beehive', /J-bar/],
+  ['cape-smokey', 'Atlantic Gondola', /Gondola/],
+  ['marble-mountain', 'Ugly Stick', /Glade area/i],
+  ['val-neigette', 'Télésiège', /Closed/],
 ] as const)
   test(`${slug} finds ${search}`, async ({ page }) => {
     await page.goto('/m/' + slug)

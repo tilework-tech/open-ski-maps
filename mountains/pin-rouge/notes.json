@@ -1,0 +1,32 @@
+[
+  {
+    "id": "pin-rouge-1",
+    "targetType": "lodge",
+    "targetId": "429103084",
+    "title": "Above Baie-des-Chaleurs",
+    "body": "From the summit, look for the Chic-Chocs and Baie-des-Chaleurs. This Gaspésie ski area sits inland from New Richmond.",
+    "category": "tip",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T12:04:00Z"
+  },
+  {
+    "id": "pin-rouge-2",
+    "targetType": "lodge",
+    "targetId": "429103084",
+    "title": "Uphill only",
+    "body": "Use La Ouate and La Wé-en-o for climbing during operating hours. The skin tracks are unpatrolled. Follow signs and descend open marked runs only.",
+    "category": "access",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T12:04:00Z"
+  },
+  {
+    "id": "pin-rouge-3",
+    "targetType": "lodge",
+    "targetId": "429103084",
+    "title": "Terrain limits",
+    "body": "Streams may be missing. Forest tracks can cross private land. Slope and cliff estimates are unverified. Check local signs, conditions and closures.",
+    "category": "hazard",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T12:04:00Z"
+  }
+]

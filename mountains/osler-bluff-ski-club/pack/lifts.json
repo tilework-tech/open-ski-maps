@@ -1,0 +1,10 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"207372933","name":"Beehive J-Bar","path":[[424,-326],[316,-131]],"archetype":"surface","seats":1,"detachable":false,"rise_m":45,"minutes":1.6,"estimated":true,"terminal":"plain","surface":"j-bar"},
+{"id":"207372934","name":"Clubhouse Chair","path":[[231,-434],[164,-301],[121,-217],[91,-158],[59,-94],[-2,27],[-41,103],[-76,172],[-136,291],[-172,363],[-177,372],[-193,404]],"archetype":"quad","seats":4,"detachable":false,"rise_m":224,"minutes":7,"estimated":true,"terminal":"plain"},
+{"id":"207372935","name":"Poplar Chair","path":[[-166,-549],[-179,-513],[-201,-449],[-220,-396],[-243,-332],[-264,-273],[-290,-201],[-315,-129],[-350,-33],[-381,53],[-414,147],[-447,240],[-457,268],[-483,342]],"archetype":"quad","seats":4,"detachable":false,"rise_m":214,"minutes":7,"estimated":true,"terminal":"plain"},
+{"id":"207372936","name":"Exhibition Chair","path":[[556,-199],[510,-157],[460,-111],[407,-62],[283,53],[200,130],[113,210],[54,265],[16,297],[-34,345],[-111,417],[-153,456],[-191,491]],"archetype":"quad","seats":4,"detachable":false,"rise_m":223,"minutes":7.6,"estimated":true,"terminal":"plain"}
+]
+}

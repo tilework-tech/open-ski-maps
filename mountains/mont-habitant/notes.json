@@ -1,0 +1,32 @@
+[
+  {
+    "id": "mont-habitant-1",
+    "targetType": "lodge",
+    "targetId": "208136167",
+    "category": "tip",
+    "title": "Evening laps",
+    "body": "Night highlights follow 14 individually tagged OSM segments. Mont Habitant varies evening hours by date. Check the calendar and posted runs before buying a night ticket.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T13:03:00Z"
+  },
+  {
+    "id": "mont-habitant-2",
+    "targetType": "lodge",
+    "targetId": "208136167",
+    "category": "access",
+    "title": "Climbing La Cabane",
+    "body": "Uphill access requires a valid ticket even for season passholders. Use the signed La Cabane ascent during operating hours. Descend only on open downhill runs.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T13:03:00Z"
+  },
+  {
+    "id": "mont-habitant-3",
+    "targetType": "lodge",
+    "targetId": "208136167",
+    "category": "hazard",
+    "title": "Forest tracks beyond the ski area",
+    "body": "Nearby tracks can cross private land. Check access and posted closures. The stream layer may omit small channels.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T13:03:00Z"
+  }
+]

@@ -1,0 +1,1070 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "ski-morin-heights",
+  "name": "Ski Morin Heights",
+  "slug": "ski-morin-heights",
+  "region": "Ice Coast",
+  "state": "Québec",
+  "country": "CA",
+  "website": "https://www.sommets.com/fr/decouvrir-les-sommets/sommet-morin-heights-hiver/",
+  "center": [
+    45.89836,
+    -74.27247
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -74.2805,
+    45.89395,
+    -74.26638,
+    45.90508
+  ],
+  "elevation": {
+    "summit_m": 454,
+    "base_m": 268
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "lifts": {
+    "99366040": {
+      "name": "Kicking Horse",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "99366042": {
+      "name": "Élévation",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "208507859": {
+      "name": "Soleil",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "208507860": {
+      "name": "Rivière Simon",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "258794615": {
+      "name": "Skiwi",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "trails": {
+    "360601985": {
+      "glade": true
+    },
+    "1366167811": {
+      "glade": true
+    },
+    "1366278934": {
+      "glade": true
+    },
+    "1366378273": {
+      "glade": true
+    },
+    "1366378274": {
+      "glade": true
+    },
+    "1447898095": {
+      "glade": true
+    },
+    "1448135062": {
+      "glade": true
+    },
+    "1448135063": {
+      "glade": true
+    },
+    "1448368408": {
+      "glade": true
+    },
+    "1448368409": {
+      "glade": true
+    }
+  },
+  "corridors": {
+    "12268476": "Edzit",
+    "12268477": "Josée",
+    "12268478": "Katia"
+  },
+  "routes": {
+    "176777907": {
+      "name": "CCC",
+      "kind": "tour"
+    },
+    "204936858": {
+      "name": "14 Western",
+      "kind": "tour"
+    },
+    "205941985": {
+      "name": "Ski Loken +",
+      "kind": "tour"
+    },
+    "254049429": {
+      "name": "14 Western",
+      "kind": "tour"
+    },
+    "255309845": {
+      "name": "14 Western",
+      "kind": "tour"
+    },
+    "258828934": {
+      "name": "Loup Garou",
+      "kind": "tour"
+    },
+    "390215463": {
+      "name": "Edzit · 10",
+      "kind": "tour"
+    },
+    "390215464": {
+      "name": "Edzit · 2",
+      "kind": "tour"
+    },
+    "390215467": {
+      "name": "Edzit · 4",
+      "kind": "tour"
+    },
+    "447778718": {
+      "name": "8 Portageur",
+      "kind": "tour"
+    },
+    "447778719": {
+      "name": "8 Portageur",
+      "kind": "tour"
+    },
+    "449008574": {
+      "name": "8 Portageur",
+      "kind": "tour"
+    },
+    "454348426": {
+      "name": "Edzit",
+      "kind": "tour"
+    },
+    "455578877": {
+      "name": "14 Western",
+      "kind": "tour"
+    },
+    "462383878": {
+      "name": "CCC",
+      "kind": "tour"
+    },
+    "462383880": {
+      "name": "CCC",
+      "kind": "tour"
+    },
+    "467984471": {
+      "name": "14 Western",
+      "kind": "tour"
+    },
+    "467984474": {
+      "name": "Rapide Blanc",
+      "kind": "tour"
+    },
+    "468162493": {
+      "name": "CCC",
+      "kind": "tour"
+    },
+    "468561707": {
+      "name": "14 Western",
+      "kind": "tour"
+    },
+    "471206770": {
+      "name": "29 Birkebeiner",
+      "kind": "tour"
+    },
+    "471618779": {
+      "name": "Viking Orange link",
+      "kind": "tour"
+    },
+    "475719905": {
+      "name": "14 Western",
+      "kind": "tour"
+    },
+    "475719907": {
+      "name": "14 Western",
+      "kind": "tour"
+    },
+    "475719910": {
+      "name": "14 Western",
+      "kind": "tour"
+    },
+    "475719911": {
+      "name": "14 Western",
+      "kind": "tour"
+    },
+    "475719912": {
+      "name": "Portageur",
+      "kind": "tour"
+    },
+    "475719913": {
+      "name": "Ski tour · OSM 475719913",
+      "kind": "tour"
+    },
+    "475719914": {
+      "name": "Loup Garou",
+      "kind": "tour"
+    },
+    "547727873": {
+      "name": "14 Western",
+      "kind": "tour"
+    },
+    "560795033": {
+      "name": "14 Western",
+      "kind": "tour"
+    },
+    "560795034": {
+      "name": "21 Rapide Blanc",
+      "kind": "tour"
+    },
+    "560795035": {
+      "name": "20 Lac-Green",
+      "kind": "tour"
+    },
+    "560795036": {
+      "name": "20 Lac-Green",
+      "kind": "tour"
+    },
+    "560795037": {
+      "name": "19 Swiss",
+      "kind": "tour"
+    },
+    "560795038": {
+      "name": "19 Swiss",
+      "kind": "tour"
+    },
+    "560795039": {
+      "name": "20 Lac-Green",
+      "kind": "tour"
+    },
+    "560795040": {
+      "name": "19 Swiss",
+      "kind": "tour"
+    },
+    "560795041": {
+      "name": "19 Swiss",
+      "kind": "tour"
+    },
+    "560795042": {
+      "name": "19 Swiss",
+      "kind": "tour"
+    },
+    "560795043": {
+      "name": "19 Swiss",
+      "kind": "tour"
+    },
+    "560795044": {
+      "name": "15 Viking West",
+      "kind": "tour"
+    },
+    "560795045": {
+      "name": "15 Viking West",
+      "kind": "tour"
+    },
+    "560795046": {
+      "name": "20 Lac-Green",
+      "kind": "tour"
+    },
+    "560795047": {
+      "name": "16 Lovers Leap",
+      "kind": "tour"
+    },
+    "560795735": {
+      "name": "20 Lac-Green",
+      "kind": "tour"
+    },
+    "560804216": {
+      "name": "Ski tour · OSM 560804216",
+      "kind": "tour"
+    },
+    "560804217": {
+      "name": "Ski tour · OSM 560804217",
+      "kind": "tour"
+    },
+    "560804218": {
+      "name": "Nord (23)",
+      "kind": "tour"
+    },
+    "560804219": {
+      "name": "Corbeau (17)",
+      "kind": "tour"
+    },
+    "560804220": {
+      "name": "Corbeau (17)",
+      "kind": "tour"
+    },
+    "560804221": {
+      "name": "Corbeau (17)",
+      "kind": "tour"
+    },
+    "560804222": {
+      "name": "Corbeau (17)",
+      "kind": "tour"
+    },
+    "560804224": {
+      "name": "17 Corbeau",
+      "kind": "tour"
+    },
+    "560804225": {
+      "name": "17 Corbeau",
+      "kind": "tour"
+    },
+    "560804227": {
+      "name": "Corbeau (17)",
+      "kind": "tour"
+    },
+    "560804231": {
+      "name": "17 Corbeau",
+      "kind": "tour"
+    },
+    "560804232": {
+      "name": "17 Corbeau",
+      "kind": "tour"
+    },
+    "560811423": {
+      "name": "38 Chasse-Galerie",
+      "kind": "tour"
+    },
+    "560811427": {
+      "name": "16 Lovers Leap",
+      "kind": "tour"
+    },
+    "560813147": {
+      "name": "Ski tour · OSM 560813147",
+      "kind": "tour"
+    },
+    "578256862": {
+      "name": "16 Lovers Leap",
+      "kind": "tour"
+    },
+    "578256863": {
+      "name": "16 Lovers Leap",
+      "kind": "tour"
+    },
+    "578256864": {
+      "name": "20 Lac-Green",
+      "kind": "tour"
+    },
+    "578256865": {
+      "name": "21 Rapide Blanc",
+      "kind": "tour"
+    },
+    "578256877": {
+      "name": "Nord (23)",
+      "kind": "tour"
+    },
+    "578256879": {
+      "name": "Corbeau (17)",
+      "kind": "tour"
+    },
+    "578256882": {
+      "name": "Nord (23)",
+      "kind": "tour"
+    },
+    "578256886": {
+      "name": "Ski tour · OSM 578256886",
+      "kind": "tour"
+    },
+    "578256890": {
+      "name": "Picard",
+      "kind": "tour"
+    },
+    "578256896": {
+      "name": "Ski tour · OSM 578256896",
+      "kind": "tour"
+    },
+    "578256898": {
+      "name": "Ski tour · OSM 578256898",
+      "kind": "tour"
+    },
+    "578256901": {
+      "name": "Ski tour · OSM 578256901",
+      "kind": "tour"
+    },
+    "578256904": {
+      "name": "Laurentienne",
+      "kind": "tour"
+    },
+    "578256906": {
+      "name": "27 Dutch Dash",
+      "kind": "tour"
+    },
+    "578256911": {
+      "name": "27 Dutch Dash",
+      "kind": "tour"
+    },
+    "578256914": {
+      "name": "27 Dutch Dash",
+      "kind": "tour"
+    },
+    "578256917": {
+      "name": "27 Dutch Dash",
+      "kind": "tour"
+    },
+    "578256922": {
+      "name": "Ski tour · OSM 578256922",
+      "kind": "tour"
+    },
+    "578256927": {
+      "name": "Laurentienne",
+      "kind": "tour"
+    },
+    "578256931": {
+      "name": "19 Swiss",
+      "kind": "tour"
+    },
+    "578256934": {
+      "name": "19 Swiss",
+      "kind": "tour"
+    },
+    "578256937": {
+      "name": "19 Swiss",
+      "kind": "tour"
+    },
+    "661056894": {
+      "name": "Ski tour · OSM 661056894",
+      "kind": "tour"
+    },
+    "661056895": {
+      "name": "Ski tour · OSM 661056895",
+      "kind": "tour"
+    },
+    "661056896": {
+      "name": "Ski tour · OSM 661056896",
+      "kind": "tour"
+    },
+    "661056897": {
+      "name": "Ski tour · OSM 661056897",
+      "kind": "tour"
+    },
+    "661056898": {
+      "name": "Ski tour · OSM 661056898",
+      "kind": "tour"
+    },
+    "661056899": {
+      "name": "Ski tour · OSM 661056899",
+      "kind": "tour"
+    },
+    "661056903": {
+      "name": "Ski tour · OSM 661056903",
+      "kind": "tour"
+    },
+    "663016464": {
+      "name": "14 Western",
+      "kind": "tour"
+    },
+    "675214754": {
+      "name": "14 Western",
+      "kind": "tour"
+    },
+    "675214755": {
+      "name": "14 Western",
+      "kind": "tour"
+    },
+    "683382172": {
+      "name": "Portageur",
+      "kind": "tour"
+    },
+    "739081821": {
+      "name": "64 Le Tour",
+      "kind": "tour"
+    },
+    "775810523": {
+      "name": "Chap (Ski)",
+      "kind": "tour"
+    },
+    "775812773": {
+      "name": "Ski tour · OSM 775812773",
+      "kind": "tour"
+    },
+    "775815843": {
+      "name": "14 Western",
+      "kind": "tour"
+    },
+    "900182086": {
+      "name": "Ski tour · OSM 900182086",
+      "kind": "tour"
+    },
+    "900182088": {
+      "name": "19 Swiss",
+      "kind": "tour"
+    },
+    "900182089": {
+      "name": "19 Swiss",
+      "kind": "tour"
+    },
+    "900182090": {
+      "name": "15 Viking West",
+      "kind": "tour"
+    },
+    "900182091": {
+      "name": "22 Équinoxe",
+      "kind": "tour"
+    },
+    "900410851": {
+      "name": "22 Équinoxe",
+      "kind": "tour"
+    },
+    "900410852": {
+      "name": "22 Équinoxe",
+      "kind": "tour"
+    },
+    "900410853": {
+      "name": "22 Équinoxe",
+      "kind": "tour"
+    },
+    "900415767": {
+      "name": "15 Viking West",
+      "kind": "tour"
+    },
+    "900415768": {
+      "name": "15 Viking West",
+      "kind": "tour"
+    },
+    "900415863": {
+      "name": "15 Viking West",
+      "kind": "tour"
+    },
+    "900415864": {
+      "name": "17 Corbeau",
+      "kind": "tour"
+    },
+    "900533347": {
+      "name": "8 Portageur",
+      "kind": "tour"
+    },
+    "900533348": {
+      "name": "Ski tour · OSM 900533348",
+      "kind": "tour"
+    },
+    "900533349": {
+      "name": "8 Portageur",
+      "kind": "tour"
+    },
+    "900533350": {
+      "name": "Viking O'Camp #41 and Portageur #8",
+      "kind": "tour"
+    },
+    "900533352": {
+      "name": "Viking Orange #48",
+      "kind": "tour"
+    },
+    "900814871": {
+      "name": "8 Portageur",
+      "kind": "tour"
+    },
+    "901642631": {
+      "name": "21 Rapide Blanc",
+      "kind": "tour"
+    },
+    "901642632": {
+      "name": "21 Rapide Blanc",
+      "kind": "tour"
+    },
+    "901642633": {
+      "name": "21 Rapide Blanc",
+      "kind": "tour"
+    },
+    "901642634": {
+      "name": "21 Rapide Blanc",
+      "kind": "tour"
+    },
+    "903098365": {
+      "name": "21 Rapide Blanc",
+      "kind": "tour"
+    },
+    "903098367": {
+      "name": "38 Chasse-Galerie",
+      "kind": "tour"
+    },
+    "903098368": {
+      "name": "16 Lovers Leap",
+      "kind": "tour"
+    },
+    "903098749": {
+      "name": "19 Swiss",
+      "kind": "tour"
+    },
+    "903187918": {
+      "name": "Edzit · 1",
+      "kind": "tour"
+    },
+    "903187919": {
+      "name": "Josée · 2",
+      "kind": "tour"
+    },
+    "903187922": {
+      "name": "Edzit",
+      "kind": "tour"
+    },
+    "903187923": {
+      "name": "Katia",
+      "kind": "tour"
+    },
+    "903598076": {
+      "name": "30 Baldy",
+      "kind": "tour"
+    },
+    "905031655": {
+      "name": "Ski tour · OSM 905031655",
+      "kind": "tour"
+    },
+    "905085262": {
+      "name": "14 Western",
+      "kind": "tour"
+    },
+    "905085264": {
+      "name": "14 Western",
+      "kind": "tour"
+    },
+    "907389189": {
+      "name": "Ski tour · OSM 907389189",
+      "kind": "tour"
+    },
+    "907725358": {
+      "name": "Alpine",
+      "kind": "tour"
+    },
+    "907725657": {
+      "name": "17 Corbeau",
+      "kind": "tour"
+    },
+    "970917467": {
+      "name": "31 Horizon",
+      "kind": "tour"
+    },
+    "970919911": {
+      "name": "30 Baldy",
+      "kind": "tour"
+    },
+    "971341999": {
+      "name": "57 Voyageur",
+      "kind": "tour"
+    },
+    "972007677": {
+      "name": "13 Alpino",
+      "kind": "tour"
+    },
+    "972017168": {
+      "name": "29 Birkebeiner",
+      "kind": "tour"
+    },
+    "1011352427": {
+      "name": "Viking Lac Sylvain #62",
+      "kind": "tour"
+    },
+    "1011450883": {
+      "name": "Viking Lac Hills and Dey bypass #63",
+      "kind": "tour"
+    },
+    "1011473446": {
+      "name": "Viking Blue Ridge #47",
+      "kind": "tour"
+    },
+    "1011477119": {
+      "name": "Viking O'Camp #41 and Portageur #8",
+      "kind": "tour"
+    },
+    "1011478394": {
+      "name": "Viking O'Camp #41",
+      "kind": "tour"
+    },
+    "1011478431": {
+      "name": "8 Portageur",
+      "kind": "tour"
+    },
+    "1011479031": {
+      "name": "Viking Verte/Green #41",
+      "kind": "tour"
+    },
+    "1011504724": {
+      "name": "Viking Orange #48",
+      "kind": "tour"
+    },
+    "1011521740": {
+      "name": "Viking Lac Sylvain",
+      "kind": "tour"
+    },
+    "1013508676": {
+      "name": "Viking - Lac Gustave link",
+      "kind": "tour"
+    },
+    "1013509585": {
+      "name": "Viking / Lac Gustave link",
+      "kind": "tour"
+    },
+    "1020416208": {
+      "name": "13 Alpino",
+      "kind": "tour"
+    },
+    "1134350274": {
+      "name": "CCC",
+      "kind": "tour"
+    },
+    "1187807920": {
+      "name": "8 Portageur",
+      "kind": "tour"
+    },
+    "1187807921": {
+      "name": "8 Portageur",
+      "kind": "tour"
+    },
+    "1187807922": {
+      "name": "8 Portageur",
+      "kind": "tour"
+    },
+    "1187816628": {
+      "name": "8 Portageur",
+      "kind": "tour"
+    },
+    "1196875093": {
+      "name": "10 Echo",
+      "kind": "tour"
+    },
+    "1196875094": {
+      "name": "10 Echo",
+      "kind": "tour"
+    },
+    "1196875095": {
+      "name": "10 Echo",
+      "kind": "tour"
+    },
+    "1196875096": {
+      "name": "10 Echo",
+      "kind": "tour"
+    },
+    "1196875104": {
+      "name": "30 Baldy",
+      "kind": "tour"
+    },
+    "1196875105": {
+      "name": "Edzit · 4",
+      "kind": "tour"
+    },
+    "1196875106": {
+      "name": "30 Baldy",
+      "kind": "tour"
+    },
+    "1196875107": {
+      "name": "8 Portageur",
+      "kind": "tour"
+    },
+    "1196875109": {
+      "name": "8 Portageur",
+      "kind": "tour"
+    },
+    "1196875110": {
+      "name": "8 Portageur",
+      "kind": "tour"
+    },
+    "1196875112": {
+      "name": "57 Voyageur",
+      "kind": "tour"
+    },
+    "1196875146": {
+      "name": "8 Portageur",
+      "kind": "tour"
+    },
+    "1199317427": {
+      "name": "Corbeau (17)",
+      "kind": "tour"
+    },
+    "1199317428": {
+      "name": "16 Lovers Leap",
+      "kind": "tour"
+    },
+    "1199619258": {
+      "name": "15 Viking West",
+      "kind": "tour"
+    },
+    "1199619259": {
+      "name": "15 Viking West",
+      "kind": "tour"
+    },
+    "1199619260": {
+      "name": "20 Lac-Green",
+      "kind": "tour"
+    },
+    "1199619261": {
+      "name": "20 Lac-Green",
+      "kind": "tour"
+    },
+    "1199619262": {
+      "name": "20 Lac-Green",
+      "kind": "tour"
+    },
+    "1199619263": {
+      "name": "14 Western",
+      "kind": "tour"
+    },
+    "1199619265": {
+      "name": "38 Chasse-Galerie",
+      "kind": "tour"
+    },
+    "1199619266": {
+      "name": "38 Chasse-Galerie",
+      "kind": "tour"
+    },
+    "1199619267": {
+      "name": "38 Chasse-Galerie",
+      "kind": "tour"
+    },
+    "1199619268": {
+      "name": "38 Chasse-Galerie",
+      "kind": "tour"
+    },
+    "1199619269": {
+      "name": "38 Chasse-Galerie",
+      "kind": "tour"
+    },
+    "1199619270": {
+      "name": "16 Lovers Leap",
+      "kind": "tour"
+    },
+    "1199619271": {
+      "name": "16 Lovers Leap",
+      "kind": "tour"
+    },
+    "1199619272": {
+      "name": "16 Lovers Leap",
+      "kind": "tour"
+    },
+    "1199619273": {
+      "name": "21 Rapide Blanc",
+      "kind": "tour"
+    },
+    "1199619274": {
+      "name": "21 Rapide Blanc",
+      "kind": "tour"
+    },
+    "1199619275": {
+      "name": "16 Lovers Leap",
+      "kind": "tour"
+    },
+    "1199619276": {
+      "name": "22 Équinoxe",
+      "kind": "tour"
+    },
+    "1199619277": {
+      "name": "15 Viking West",
+      "kind": "tour"
+    },
+    "1199619278": {
+      "name": "15 Viking West",
+      "kind": "tour"
+    },
+    "1199619279": {
+      "name": "15 Viking West",
+      "kind": "tour"
+    },
+    "1199619280": {
+      "name": "19 Swiss",
+      "kind": "tour"
+    },
+    "1199619281": {
+      "name": "19 Swiss",
+      "kind": "tour"
+    },
+    "1199619282": {
+      "name": "19 Swiss",
+      "kind": "tour"
+    },
+    "1199619283": {
+      "name": "19 Swiss",
+      "kind": "tour"
+    },
+    "1199619284": {
+      "name": "16 Lovers Leap",
+      "kind": "tour"
+    },
+    "1199619285": {
+      "name": "16 Lovers Leap",
+      "kind": "tour"
+    },
+    "1199619286": {
+      "name": "16 Lovers Leap",
+      "kind": "tour"
+    },
+    "1199619287": {
+      "name": "16 Lovers Leap",
+      "kind": "tour"
+    },
+    "1199619288": {
+      "name": "17 Corbeau",
+      "kind": "tour"
+    },
+    "1199619289": {
+      "name": "17 Corbeau",
+      "kind": "tour"
+    },
+    "1199619290": {
+      "name": "19 Swiss",
+      "kind": "tour"
+    },
+    "1362313786": {
+      "name": "Corbeau (17)",
+      "kind": "tour"
+    },
+    "1362313787": {
+      "name": "Corbeau (17)",
+      "kind": "tour"
+    },
+    "1449312779": {
+      "name": "Katia",
+      "kind": "tour"
+    },
+    "1449312780": {
+      "name": "Katia",
+      "kind": "tour"
+    },
+    "1449312782": {
+      "name": "Katia",
+      "kind": "tour"
+    }
+  },
+  "lodges": {
+    "280592539": {
+      "name": "Pavillon du Sommet",
+      "description": "Main lodge near Élévation in Morin-Heights.",
+      "dining": "The cafeteria is in the pavilion. Bistro Kicking Horse overlooks the ski runs.",
+      "services": "231 rue Bennett, Morin-Heights",
+      "url": "https://www.sommets.com/fr/decouvrir-les-sommets/sommet-morin-heights-hiver/"
+    }
+  },
+  "places": {
+    "Élévation summit": {
+      "kind": "station",
+      "coordinates": [
+        45.895481,
+        -74.275485
+      ]
+    }
+  },
+  "roads": [
+    "Rue Bennett",
+    "Chemin des Pentes"
+  ],
+  "areas": [
+    {
+      "name": "Pavillon",
+      "coordinates": [
+        45.899808,
+        -74.269261
+      ]
+    },
+    {
+      "name": "Élévation",
+      "coordinates": [
+        45.895481,
+        -74.275485
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        70,
+        -95
+      ],
+      "elevation_m": 301.61290322580646,
+      "eye": [
+        1660,
+        1560,
+        -1080
+      ],
+      "icon": "peak",
+      "width_m": 3151,
+      "narrow": {
+        "target": [
+          0,
+          -125
+        ],
+        "elevation_m": 353.2258064516129,
+        "eye": [
+          2730,
+          1920,
+          -400
+        ]
+      }
+    },
+    {
+      "name": "Chalet",
+      "target": [
+        255,
+        -160
+      ],
+      "elevation_m": 275.16129032258067,
+      "eye": [
+        372,
+        340,
+        -241
+      ],
+      "icon": "camera",
+      "width_m": 698
+    },
+    {
+      "name": "Pitch",
+      "target": [
+        0,
+        -60
+      ],
+      "elevation_m": 346.77419354838713,
+      "eye": [
+        1104,
+        1750,
+        -714
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2736
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        0,
+        -60
+      ],
+      "elevation_m": 346.77419354838713,
+      "eye": [
+        0,
+        4600,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 5750
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        45.895481,
+        -74.275485
+      ],
+      "elevation_m": 453
+    },
+    "base": {
+      "coordinates": [
+        45.899808,
+        -74.269261
+      ],
+      "elevation_m": 300
+    },
+    "nws": null
+  }
+}

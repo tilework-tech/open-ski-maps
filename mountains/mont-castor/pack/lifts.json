@@ -1,0 +1,9 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"224232833","name":"Poma Débrayable A","path":[[1,37],[-592,-23]],"archetype":"surface","surface":"platter","seats":1,"detachable":true,"rise_m":159,"minutes":2.1,"estimated":true,"terminal":"plain"},
+{"id":"224232835","name":"Poma Automatique B","path":[[-10,-191],[-377,-316],[-681,-269]],"archetype":"surface","surface":"platter","seats":1,"detachable":false,"rise_m":168,"minutes":5.2,"estimated":true,"terminal":"plain"},
+{"id":"224232836","name":"Fil Neige","path":[[29,113],[-65,156]],"archetype":"surface","surface":"rope","seats":1,"detachable":false,"rise_m":16,"minutes":0.8,"estimated":true,"terminal":"plain"}
+]
+}

@@ -1,0 +1,243 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "hunt-hollow-ski-club",
+  "slug": "hunt-hollow-ski-club",
+  "name": "Hunt Hollow Ski Club",
+  "region": "Ice Coast",
+  "state": "New York",
+  "country": "US",
+  "website": "https://www.hunthollow.com/",
+  "center": [
+    42.6425,
+    -77.48254
+  ],
+  "bounds": [
+    -77.55570002536214,
+    42.58848779324127,
+    -77.40937997463786,
+    42.696512206758726
+  ],
+  "timezone": "America/New_York",
+  "projection": {
+    "origin": [
+      42.6425,
+      -77.48254
+    ],
+    "metersPerDegree": [
+      111086,
+      82012
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 592,
+    "base_m": 344
+  },
+  "stats": {
+    "lifts": 3,
+    "trails": 26,
+    "vertical_m": 248,
+    "trailLength_km": 7.9,
+    "easy": 9,
+    "intermediate": 5,
+    "advanced": 9,
+    "expert": 1,
+    "glades": 1,
+    "areas": 0,
+    "lit": 7,
+    "longestRun_m": 879
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Base lodge",
+      "point": [
+        361,
+        -394
+      ]
+    },
+    {
+      "name": "Summit",
+      "point": [
+        -356,
+        382
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Hunt Hollow",
+      "target": [
+        35,
+        -50
+      ],
+      "elevation_m": 431.93548387096774,
+      "eye": [
+        1308,
+        1052,
+        -1231
+      ],
+      "width_m": 2602,
+      "narrow": {
+        "target": [
+          45,
+          -44
+        ],
+        "elevation_m": 415.80645161290323,
+        "eye": [
+          1022,
+          698,
+          -941
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Summit Express",
+      "target": [
+        -125,
+        64
+      ],
+      "elevation_m": 481.61290322580646,
+      "eye": [
+        904,
+        644,
+        -459
+      ],
+      "width_m": 1501,
+      "icon": "camera"
+    },
+    {
+      "name": "Learning area",
+      "target": [
+        231,
+        -338
+      ],
+      "elevation_m": 366.77419354838713,
+      "eye": [
+        495,
+        304,
+        -216
+      ],
+      "width_m": 775,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        0,
+        -15
+      ],
+      "elevation_m": 472.58064516129036,
+      "eye": [
+        0,
+        1850,
+        1
+      ],
+      "width_m": 2313,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        42.639061,
+        -77.486881
+      ],
+      "elevation_m": 592
+    },
+    "base": {
+      "coordinates": [
+        42.645453,
+        -77.478211
+      ],
+      "elevation_m": 345
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/BUF/84,41/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KDSV/observations?limit=500",
+      "label": "NWS Buffalo and KDSV"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo · NWS Buffalo and KDSV",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T12:29:31.540Z",
+    "by": "convert/convert.mjs",
+    "osm": "2026-12-27T12:16:00Z",
+    "elevation": [
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_FEMAR2_Central_2018_D19/TIFF/USGS_1M_18_x30y474_NY_FEMAR2_Central_2018_D19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_FEMAR2_Central_2018_D19/TIFF/USGS_1M_18_x29y474_NY_FEMAR2_Central_2018_D19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_FEMAR2_Central_2018_D19/TIFF/USGS_1M_18_x29y472_NY_FEMAR2_Central_2018_D19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_FEMAR2_Central_2018_D19/TIFF/USGS_1M_18_x30y472_NY_FEMAR2_Central_2018_D19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_FEMAR2_Central_2018_D19/TIFF/USGS_1M_18_x30y473_NY_FEMAR2_Central_2018_D19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_FEMAR2_Central_2018_D19/TIFF/USGS_1M_18_x29y473_NY_FEMAR2_Central_2018_D19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_3County_2019_A19/TIFF/USGS_1M_18_x29y472_NY_3County_2019_A19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_3County_2019_A19/TIFF/USGS_1M_18_x29y473_NY_3County_2019_A19.tif"
+    ],
+    "warnings": [
+      "Operations and waits are illustrative. Check posted access and closures. Terrain alerts lack field verification."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

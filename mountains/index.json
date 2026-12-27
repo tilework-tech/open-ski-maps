@@ -1767,5 +1767,821 @@
     "glades": true,
     "night": false,
     "source": "https://openskimap.org/?obj=e51c914940658334ecf006a31a8c1a65386f0b0d"
+  },
+  {
+    "slug": "roundtop",
+    "name": "Roundtop Mountain Resort",
+    "state": "PA",
+    "region": "PA",
+    "center": [
+      -76.92883,
+      40.10824
+    ],
+    "status": "live",
+    "vertical": 581,
+    "trails": 30,
+    "lifts": 9,
+    "glades": true,
+    "night": false,
+    "source": "https://openskimap.org/?obj=67139981d789d29cdb4da8f3c4818ab3b10e579e"
+  },
+  {
+    "slug": "whitetail",
+    "name": "Whitetail Resort",
+    "state": "PA",
+    "region": "PA",
+    "center": [
+      -77.93768,
+      39.74369
+    ],
+    "status": "live",
+    "vertical": 968,
+    "trails": 22,
+    "lifts": 8,
+    "glades": false,
+    "night": false,
+    "source": "https://openskimap.org/?obj=97655053adc3665312bf8601a0a73ac25fc9bb38"
+  },
+  {
+    "slug": "wisp",
+    "name": "Wisp Resort",
+    "state": "MD",
+    "region": "MD",
+    "center": [
+      -79.372,
+      39.54986
+    ],
+    "status": "live",
+    "vertical": 643,
+    "trails": 34,
+    "lifts": 12,
+    "glades": true,
+    "night": false,
+    "source": "https://openskimap.org/?obj=474eb18d133632b436ad8ef5adb04b1087dd8d0b"
+  },
+  {
+    "slug": "beech",
+    "name": "Beech Mountain Resort",
+    "state": "NC",
+    "region": "NC",
+    "center": [
+      -81.87949,
+      36.18888
+    ],
+    "status": "live",
+    "vertical": 804,
+    "trails": 13,
+    "lifts": 8,
+    "glades": false,
+    "night": false,
+    "source": "https://openskimap.org/?obj=8e7cf171ad25ff857bfb2d7f3c8a50b2faf3a47b"
+  },
+  {
+    "slug": "cataloochee",
+    "name": "Cataloochee Ski Area",
+    "state": "NC",
+    "region": "NC",
+    "center": [
+      -83.08957,
+      35.55874
+    ],
+    "status": "live",
+    "vertical": 738,
+    "trails": 18,
+    "lifts": 5,
+    "glades": true,
+    "night": false,
+    "source": "https://openskimap.org/?obj=652698804287694a17b8250681e7a5080e4f4f4d"
+  },
+  {
+    "slug": "ober-mountain",
+    "name": "Ober Mountain",
+    "state": "TN",
+    "region": "TN",
+    "center": [
+      -83.56026,
+      35.70167
+    ],
+    "status": "live",
+    "vertical": 2123,
+    "trails": 10,
+    "lifts": 6,
+    "glades": false,
+    "night": true,
+    "source": "https://openskimap.org/?obj=0c5660d4eef0f04e94747339f8514016002ef02f"
+  },
+  {
+    "slug": "pin-rouge",
+    "name": "Pin Rouge",
+    "state": "QC",
+    "region": "QC",
+    "center": [
+      -65.71964,
+      48.31891
+    ],
+    "status": "live",
+    "vertical": 1470,
+    "trails": 31,
+    "lifts": 2,
+    "glades": true,
+    "night": false,
+    "source": "https://openskimap.org/?obj=ea606308332a4b01a65298c7ada0574a6b33203e"
+  },
+  {
+    "slug": "station-de-ski-mont-edouard",
+    "name": "Station de ski Mont-Édouard",
+    "state": "QC",
+    "region": "QC",
+    "center": [
+      -70.28664,
+      48.1552
+    ],
+    "status": "live",
+    "vertical": 1486,
+    "trails": 35,
+    "lifts": 2,
+    "glades": true,
+    "night": false,
+    "source": "https://openskimap.org/?obj=376ba1fb724275ccb68f0e6871c6fd0c9cfe97c0"
+  },
+  {
+    "slug": "station-touristique-du-massif-du-sud",
+    "name": "Station touristique du Massif du Sud",
+    "state": "QC",
+    "region": "QC",
+    "center": [
+      -70.48604,
+      46.61337
+    ],
+    "status": "live",
+    "vertical": 1243,
+    "trails": 34,
+    "lifts": 2,
+    "glades": true,
+    "night": false,
+    "source": "https://openskimap.org/?obj=955991488460cf202d88f0ab82b53e8042291b25"
+  },
+  {
+    "slug": "blue-mountain",
+    "name": "Blue Mountain Ski Resort",
+    "state": "ON",
+    "region": "ON",
+    "center": [
+      -80.31711,
+      44.49902
+    ],
+    "status": "live",
+    "vertical": 732,
+    "trails": 66,
+    "lifts": 13,
+    "glades": true,
+    "night": true,
+    "source": "https://openskimap.org/?obj=c5f70b639b76f6496d08a74e0691d5d71836cb4d"
+  },
+  {
+    "slug": "georgian-peaks-club",
+    "name": "Georgian Peaks Club",
+    "state": "ON",
+    "region": "ON",
+    "center": [
+      -80.37678,
+      44.53061
+    ],
+    "status": "live",
+    "vertical": 820,
+    "trails": 21,
+    "lifts": 5,
+    "glades": false,
+    "night": false,
+    "source": "https://openskimap.org/?obj=07bf513724cfdf9c04741da36ad1f537c8b32f60"
+  },
+  {
+    "slug": "osler-bluff-ski-club",
+    "name": "Osler Bluff Ski Club",
+    "state": "ON",
+    "region": "ON",
+    "center": [
+      -80.28424,
+      44.45782
+    ],
+    "status": "live",
+    "vertical": 748,
+    "trails": 33,
+    "lifts": 4,
+    "glades": true,
+    "night": false,
+    "source": "https://openskimap.org/?obj=7f911a40aab23eff6cf712233bd1b9b7f272aa48"
+  },
+  {
+    "slug": "big-moose-mountain",
+    "name": "Big Moose Mountain Ski Area",
+    "state": "ME",
+    "region": "ME",
+    "center": [
+      -69.70622,
+      45.49915
+    ],
+    "status": "live",
+    "vertical": 581,
+    "trails": 19,
+    "lifts": 1,
+    "glades": true,
+    "night": false,
+    "source": "https://openskimap.org/?obj=01a2c20b6b73ef0dfd7aab4197302672ba34ef0c"
+  },
+  {
+    "slug": "big-rock-mountain",
+    "name": "Big Rock Mountain",
+    "state": "ME",
+    "region": "ME",
+    "center": [
+      -67.867,
+      46.52387
+    ],
+    "status": "live",
+    "vertical": 938,
+    "trails": 33,
+    "lifts": 3,
+    "glades": false,
+    "night": false,
+    "source": "https://openskimap.org/?obj=ebca2bf5e94a323dbf7032c08f0cc1a6bde2fb60"
+  },
+  {
+    "slug": "hunt-hollow-ski-club",
+    "name": "Hunt Hollow Ski Club",
+    "state": "NY",
+    "region": "NY",
+    "center": [
+      -77.48254,
+      42.6425
+    ],
+    "status": "live",
+    "vertical": 814,
+    "trails": 26,
+    "lifts": 3,
+    "glades": true,
+    "night": true,
+    "source": "https://openskimap.org/?obj=7aea477834febc46e7505d1bc249d8824b9b2b13"
+  },
+  {
+    "slug": "cape-smokey",
+    "name": "Cape Smokey",
+    "state": "NS",
+    "region": "NS",
+    "center": [
+      -60.42736,
+      46.62386
+    ],
+    "status": "live",
+    "vertical": 889,
+    "trails": 28,
+    "lifts": 2,
+    "glades": true,
+    "night": false,
+    "source": "https://openskimap.org/?obj=092ffda88d607e8757fbf4493f1a37189bbe3f34"
+  },
+  {
+    "slug": "crabbe-mountain",
+    "name": "Crabbe Mountain",
+    "state": "NB",
+    "region": "NB",
+    "center": [
+      -67.10681,
+      46.1231
+    ],
+    "status": "live",
+    "vertical": 791,
+    "trails": 53,
+    "lifts": 3,
+    "glades": true,
+    "night": true,
+    "source": "https://openskimap.org/?obj=6d3108c0551f212c6c408aecae7d834707297d6b"
+  },
+  {
+    "slug": "marble-mountain",
+    "name": "Marble Mountain",
+    "state": "NL",
+    "region": "NL",
+    "center": [
+      -57.82736,
+      48.94143
+    ],
+    "status": "live",
+    "vertical": 1490,
+    "trails": 44,
+    "lifts": 3,
+    "glades": true,
+    "night": true,
+    "source": "https://openskimap.org/?obj=3cd3dae98351a0c8d84257d5263926e5d557b028"
+  },
+  {
+    "slug": "holimont",
+    "name": "HoliMont",
+    "state": "NY",
+    "region": "NY",
+    "center": [
+      -78.68683,
+      42.2697
+    ],
+    "status": "live",
+    "vertical": 673,
+    "trails": 42,
+    "lifts": 6,
+    "glades": false,
+    "night": false,
+    "source": "https://openskimap.org/?obj=ced13a30faaf3ced276f803dd2e18f6d44169de9"
+  },
+  {
+    "slug": "laurel-mountain",
+    "name": "Laurel Mountain Ski Resort",
+    "state": "PA",
+    "region": "PA",
+    "center": [
+      -79.1692,
+      40.16712
+    ],
+    "status": "live",
+    "vertical": 761,
+    "trails": 22,
+    "lifts": 2,
+    "glades": true,
+    "night": true,
+    "source": "https://openskimap.org/?obj=c4e2d22a88c1e1bf40138fece3f03c1b6fcda84b"
+  },
+  {
+    "slug": "liberty",
+    "name": "Liberty Mountain Resort",
+    "state": "PA",
+    "region": "PA",
+    "center": [
+      -77.36847,
+      39.75909
+    ],
+    "status": "live",
+    "vertical": 581,
+    "trails": 25,
+    "lifts": 8,
+    "glades": false,
+    "night": false,
+    "source": "https://openskimap.org/?obj=6fab99ca0f48e48b41acc39f35e85a4cc88c672a"
+  },
+  {
+    "slug": "camp-fortune",
+    "name": "Camp Fortune",
+    "state": "QC",
+    "region": "QC",
+    "center": [
+      -75.84808,
+      45.50998
+    ],
+    "status": "live",
+    "vertical": 614,
+    "trails": 30,
+    "lifts": 7,
+    "glades": true,
+    "night": true,
+    "source": "https://openskimap.org/?obj=99d183d639efdd0bbec46e0d9acf125ad46d6bdb"
+  },
+  {
+    "slug": "ski-morin-heights",
+    "name": "Ski Morin Heights",
+    "state": "QC",
+    "region": "QC",
+    "center": [
+      -74.27247,
+      45.89836
+    ],
+    "status": "live",
+    "vertical": 610,
+    "trails": 45,
+    "lifts": 5,
+    "glades": true,
+    "night": true,
+    "source": "https://openskimap.org/?obj=443dd2dabb95a0b9fa2ee43fd1d407d1fe9a4c4c"
+  },
+  {
+    "slug": "sommet-olympia",
+    "name": "Sommet Olympia",
+    "state": "QC",
+    "region": "QC",
+    "center": [
+      -74.11697,
+      45.91499
+    ],
+    "status": "live",
+    "vertical": 659,
+    "trails": 45,
+    "lifts": 6,
+    "glades": true,
+    "night": true,
+    "source": "https://openskimap.org/?obj=8707cfba777ce41e7e7d47fa8013786a604c62e4"
+  },
+  {
+    "slug": "hatley-pointe",
+    "name": "Hatley Pointe",
+    "state": "NC",
+    "region": "NC",
+    "center": [
+      -82.50864,
+      35.95062
+    ],
+    "status": "live",
+    "vertical": 650,
+    "trails": 21,
+    "lifts": 4,
+    "glades": true,
+    "night": false,
+    "source": "https://openskimap.org/?obj=a067d2fb98def060789478950c0589f624cbfc5d"
+  },
+  {
+    "slug": "kissing-bridge",
+    "name": "Kissing Bridge",
+    "state": "NY",
+    "region": "NY",
+    "center": [
+      -78.65788,
+      42.59971
+    ],
+    "status": "live",
+    "vertical": 541,
+    "trails": 35,
+    "lifts": 8,
+    "glades": false,
+    "night": false,
+    "source": "https://openskimap.org/?obj=e73bf437e9de8843a1f6ffa585ccd3a2157c98d5"
+  },
+  {
+    "slug": "the-homestead",
+    "name": "The Homestead Ski Area",
+    "state": "VA",
+    "region": "VA",
+    "center": [
+      -79.81926,
+      37.99495
+    ],
+    "status": "live",
+    "vertical": 564,
+    "trails": 9,
+    "lifts": 2,
+    "glades": true,
+    "night": false,
+    "source": "https://openskimap.org/?obj=254bfb8ce6a791198d840b5c37bd5299e3a79b55"
+  },
+  {
+    "slug": "martock",
+    "name": "Martock",
+    "state": "NS",
+    "region": "NS",
+    "center": [
+      -64.17182,
+      44.93685
+    ],
+    "status": "live",
+    "vertical": 538,
+    "trails": 12,
+    "lifts": 3,
+    "glades": true,
+    "night": true,
+    "source": "https://openskimap.org/?obj=8e4a49e399da52b6d67b97fab26de72b202dc5c7"
+  },
+  {
+    "slug": "poley-mountain",
+    "name": "Poley Mountain Ski Area",
+    "state": "NB",
+    "region": "NB",
+    "center": [
+      -65.37882,
+      45.67726
+    ],
+    "status": "live",
+    "vertical": 646,
+    "trails": 41,
+    "lifts": 5,
+    "glades": true,
+    "night": true,
+    "source": "https://openskimap.org/?obj=7fcb596d42ff21ef763be356e17d8ce76f2a72f5"
+  },
+  {
+    "slug": "ski-wentworth",
+    "name": "Ski Wentworth",
+    "state": "NS",
+    "region": "NS",
+    "center": [
+      -63.55245,
+      45.60812
+    ],
+    "status": "live",
+    "vertical": 751,
+    "trails": 34,
+    "lifts": 3,
+    "glades": true,
+    "night": true,
+    "source": "https://openskimap.org/?obj=4e42bb97e6ea3dc6b8d06b3017748884e2e9e7e1"
+  },
+  {
+    "slug": "mont-orignal",
+    "name": "Mont Orignal",
+    "state": "QC",
+    "region": "QC",
+    "center": [
+      -70.58911,
+      46.412
+    ],
+    "status": "live",
+    "vertical": 804,
+    "trails": 17,
+    "lifts": 3,
+    "glades": false,
+    "night": true,
+    "source": "https://openskimap.org/?obj=6dde52204783a077fa2f29b345bfe67c104ee3d1"
+  },
+  {
+    "slug": "sommet-edelweiss",
+    "name": "Sommet Edelweiss",
+    "state": "QC",
+    "region": "QC",
+    "center": [
+      -75.85039,
+      45.64245
+    ],
+    "status": "live",
+    "vertical": 640,
+    "trails": 25,
+    "lifts": 6,
+    "glades": false,
+    "night": true,
+    "source": "https://openskimap.org/?obj=312924ceb645651355c1878cf67501d12fa91a1f"
+  },
+  {
+    "slug": "station-du-mont-gleason",
+    "name": "Station du Mont Gleason",
+    "state": "QC",
+    "region": "QC",
+    "center": [
+      -71.95614,
+      45.9284
+    ],
+    "status": "live",
+    "vertical": 643,
+    "trails": 24,
+    "lifts": 5,
+    "glades": false,
+    "night": true,
+    "source": "https://openskimap.org/?obj=a38e8e299e5b9e127d677e5bd28cfa8b08fa95fd"
+  },
+  {
+    "slug": "alpine-ski-club",
+    "name": "Alpine Ski Club",
+    "state": "ON",
+    "region": "ON",
+    "center": [
+      -80.35275,
+      44.52138
+    ],
+    "status": "live",
+    "vertical": 696,
+    "trails": 35,
+    "lifts": 5,
+    "glades": false,
+    "night": false,
+    "source": "https://openskimap.org/?obj=95cc5e1f6b9f78d45ffeb4c7826419a7415048f2"
+  },
+  {
+    "slug": "antoine-mountain",
+    "name": "Antoine Mountain",
+    "state": "ON",
+    "region": "ON",
+    "center": [
+      -78.73848,
+      46.36453
+    ],
+    "status": "live",
+    "vertical": 617,
+    "trails": 17,
+    "lifts": 2,
+    "glades": false,
+    "night": false,
+    "source": "https://openskimap.org/?obj=20fb73569121820581158d68ceac2a576efe37d9"
+  },
+  {
+    "slug": "craigleith-ski-club",
+    "name": "Craigleith Ski Club",
+    "state": "ON",
+    "region": "ON",
+    "center": [
+      -80.33974,
+      44.51405
+    ],
+    "status": "live",
+    "vertical": 689,
+    "trails": 37,
+    "lifts": 6,
+    "glades": true,
+    "night": false,
+    "source": "https://openskimap.org/?obj=3a4789dae9a8fb1f8b4d92d5b5bd49bdef9390cd"
+  },
+  {
+    "slug": "mont-habitant",
+    "name": "Mont Habitant",
+    "state": "QC",
+    "region": "QC",
+    "center": [
+      -74.17281,
+      45.87711
+    ],
+    "status": "live",
+    "vertical": 545,
+    "trails": 22,
+    "lifts": 3,
+    "glades": true,
+    "night": true,
+    "source": "https://openskimap.org/?obj=3a2b2195eb8c807db46ac3726b21c09efce6c2e7"
+  },
+  {
+    "slug": "ski-chantecler",
+    "name": "Ski Chantecler",
+    "state": "QC",
+    "region": "QC",
+    "center": [
+      -74.17194,
+      45.95717
+    ],
+    "status": "live",
+    "vertical": 607,
+    "trails": 26,
+    "lifts": 3,
+    "glades": true,
+    "night": false,
+    "source": "https://openskimap.org/?obj=a32b10cbc755d832546615d19b1875d1f3b15639"
+  },
+  {
+    "slug": "ski-mont-gabriel",
+    "name": "Sommet Gabriel",
+    "state": "QC",
+    "region": "QC",
+    "center": [
+      -74.15535,
+      45.91967
+    ],
+    "status": "live",
+    "vertical": 525,
+    "trails": 29,
+    "lifts": 5,
+    "glades": true,
+    "night": false,
+    "source": "https://openskimap.org/?obj=c4d3dbb8aa677d8c162bf57c68049fbf17b4051e"
+  },
+  {
+    "slug": "mont-adstock",
+    "name": "Mont Adstock",
+    "state": "QC",
+    "region": "QC",
+    "center": [
+      -71.19243,
+      46.03109
+    ],
+    "status": "live",
+    "vertical": 755,
+    "trails": 27,
+    "lifts": 1,
+    "glades": true,
+    "night": false,
+    "source": "https://openskimap.org/?obj=0045ee251b8cd2d28a01701a52911f58cbfee3ea"
+  },
+  {
+    "slug": "mont-farlagne",
+    "name": "Mont Farlagne",
+    "state": "NB",
+    "region": "NB",
+    "center": [
+      -68.38475,
+      47.4109
+    ],
+    "status": "live",
+    "vertical": 587,
+    "trails": 25,
+    "lifts": 3,
+    "glades": false,
+    "night": false,
+    "source": "https://openskimap.org/?obj=b03ad962c13a115d0bb263dc274af88448521f37"
+  },
+  {
+    "slug": "mont-lac-vert",
+    "name": "Mont Lac-Vert",
+    "state": "QC",
+    "region": "QC",
+    "center": [
+      -71.60813,
+      48.35077
+    ],
+    "status": "live",
+    "vertical": 738,
+    "trails": 11,
+    "lifts": 2,
+    "glades": true,
+    "night": false,
+    "source": "https://openskimap.org/?obj=42ad645f11ed44c9338166ea34f8ef92aa20a3b3"
+  },
+  {
+    "slug": "centre-de-ski-mont-belu",
+    "name": "Centre de ski Mont-Bélu",
+    "state": "QC",
+    "region": "QC",
+    "center": [
+      -70.8335,
+      48.32135
+    ],
+    "status": "live",
+    "vertical": 568,
+    "trails": 15,
+    "lifts": 2,
+    "glades": false,
+    "night": true,
+    "source": "https://openskimap.org/?obj=3d91f3360ae2ac9d4285f71a864b2bc5b08d6aec"
+  },
+  {
+    "slug": "parc-du-mont-saint-mathieu",
+    "name": "Parc du Mont-Saint-Mathieu",
+    "state": "QC",
+    "region": "QC",
+    "center": [
+      -69.00495,
+      48.15243
+    ],
+    "status": "live",
+    "vertical": 705,
+    "trails": 8,
+    "lifts": 2,
+    "glades": false,
+    "night": false,
+    "source": "https://openskimap.org/?obj=9682b2bf306da260eb285916335d88040d3493b3"
+  },
+  {
+    "slug": "val-neigette",
+    "name": "Val Neigette",
+    "state": "QC",
+    "region": "QC",
+    "center": [
+      -68.4783,
+      48.36248
+    ],
+    "status": "live",
+    "vertical": 577,
+    "trails": 21,
+    "lifts": 3,
+    "glades": true,
+    "night": false,
+    "source": "https://openskimap.org/?obj=78afebf16c7ead347579076b7b116e60908c5c66"
+  },
+  {
+    "slug": "mont-castor",
+    "name": "Mont Castor",
+    "state": "QC",
+    "region": "QC",
+    "center": [
+      -67.54575,
+      48.76671
+    ],
+    "status": "live",
+    "vertical": 554,
+    "trails": 31,
+    "lifts": 3,
+    "glades": true,
+    "night": false,
+    "source": "https://openskimap.org/?obj=2825ade21c262b345790c509ee6dea69e880611f"
+  },
+  {
+    "slug": "station-de-ski-mont-miller",
+    "name": "Station de ski Mont Miller",
+    "state": "QC",
+    "region": "QC",
+    "center": [
+      -65.48432,
+      48.96266
+    ],
+    "status": "live",
+    "vertical": 955,
+    "trails": 38,
+    "lifts": 1,
+    "glades": true,
+    "night": false,
+    "source": "https://openskimap.org/?obj=96b8deda5318bdf65091f81eab1ed3347dc62469"
+  },
+  {
+    "slug": "val-direne",
+    "name": "Val-d'Irène",
+    "state": "QC",
+    "region": "QC",
+    "center": [
+      -67.57911,
+      48.47721
+    ],
+    "status": "live",
+    "vertical": 810,
+    "trails": 25,
+    "lifts": 2,
+    "glades": true,
+    "night": false,
+    "source": "https://openskimap.org/?obj=f925374f52ee352c407a54b9a5f14f8f3f35696a"
   }
 ]

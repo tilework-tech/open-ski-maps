@@ -1,0 +1,901 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "ski-chantecler",
+  "name": "Ski Chantecler",
+  "slug": "ski-chantecler",
+  "region": "Ice Coast",
+  "state": "Québec",
+  "country": "CA",
+  "website": "https://www.skichantecler.com/plan-des-pistes/",
+  "center": [
+    45.95717,
+    -74.17194
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -74.17689,
+    45.95249,
+    -74.16651,
+    45.96183
+  ],
+  "elevation": {
+    "summit_m": 459,
+    "base_m": 274
+  },
+  "lifts": {
+    "258791050": {
+      "name": "Quad A",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain",
+      "minutes": 5.8
+    },
+    "258791051": {
+      "name": "Quad B",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain",
+      "minutes": 5.5
+    },
+    "258791052": {
+      "name": "Tapis magique C",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "563727203": null
+  },
+  "trails": {
+    "360608219": {
+      "glade": true
+    },
+    "360608222": {
+      "glade": true
+    },
+    "360608225": {
+      "glade": true
+    },
+    "1433518296": {
+      "glade": true
+    },
+    "1433967202": {
+      "glade": true
+    },
+    "1433967203": {
+      "glade": true
+    },
+    "1433967204": {
+      "glade": true
+    },
+    "1433967205": {
+      "glade": true
+    },
+    "1444830978": {
+      "glade": true
+    },
+    "1444830979": {
+      "glade": true
+    },
+    "1444830980": {
+      "glade": true
+    },
+    "1444830981": {
+      "glade": true
+    },
+    "1444830982": {
+      "glade": true
+    },
+    "1444830983": {
+      "glade": true
+    },
+    "1444830984": {
+      "glade": true
+    }
+  },
+  "routes": {
+    "38278760": {
+      "name": "Chemin du Golf",
+      "kind": "tour"
+    },
+    "176777907": {
+      "name": "CCC",
+      "kind": "tour"
+    },
+    "204936858": {
+      "name": "14 Western",
+      "kind": "tour"
+    },
+    "254049429": {
+      "name": "14 Western",
+      "kind": "tour"
+    },
+    "255309845": {
+      "name": "14 Western",
+      "kind": "tour"
+    },
+    "258828934": {
+      "name": "Loup Garou",
+      "kind": "tour"
+    },
+    "285294027": {
+      "name": "Ski tour · OSM 285294027",
+      "kind": "tour"
+    },
+    "285295274": {
+      "name": "Whizzard Sud",
+      "kind": "tour"
+    },
+    "370450616": {
+      "name": "Wizzard",
+      "kind": "tour"
+    },
+    "454116916": {
+      "name": "Whizzard",
+      "kind": "tour"
+    },
+    "455578877": {
+      "name": "14 Western",
+      "kind": "tour"
+    },
+    "460121273": {
+      "name": "Whizzard-Nord",
+      "kind": "tour"
+    },
+    "460121275": {
+      "name": "Whizzard-Nord",
+      "kind": "tour"
+    },
+    "462383878": {
+      "name": "CCC",
+      "kind": "tour"
+    },
+    "462383879": {
+      "name": "CCC",
+      "kind": "tour"
+    },
+    "462383880": {
+      "name": "CCC",
+      "kind": "tour"
+    },
+    "463749070": {
+      "name": "Ski tour · OSM 463749070",
+      "kind": "tour"
+    },
+    "463749071": {
+      "name": "Ski tour · OSM 463749071",
+      "kind": "tour"
+    },
+    "463749086": {
+      "name": "Ski tour · OSM 463749086",
+      "kind": "tour"
+    },
+    "464837923": {
+      "name": "Whizzard",
+      "kind": "tour"
+    },
+    "467984471": {
+      "name": "14 Western",
+      "kind": "tour"
+    },
+    "467984474": {
+      "name": "Rapide Blanc",
+      "kind": "tour"
+    },
+    "467984477": {
+      "name": "Fleur-de-Lys",
+      "kind": "tour"
+    },
+    "467984486": {
+      "name": "CCC/Fleur-de-Lys",
+      "kind": "tour"
+    },
+    "467984490": {
+      "name": "Fleur-de-Lys (Ski)",
+      "kind": "tour"
+    },
+    "468162492": {
+      "name": "CCC",
+      "kind": "tour"
+    },
+    "468162493": {
+      "name": "CCC",
+      "kind": "tour"
+    },
+    "468555551": {
+      "name": "Maple Leaf",
+      "kind": "tour"
+    },
+    "468555552": {
+      "name": "Oxford-Cambridge",
+      "kind": "tour"
+    },
+    "468555553": {
+      "name": "Oxford-Cambridge/PTDN",
+      "kind": "tour"
+    },
+    "468555564": {
+      "name": "Oxford-Cambridge",
+      "kind": "tour"
+    },
+    "468555565": {
+      "name": "Oxford-Cambridge",
+      "kind": "tour"
+    },
+    "468561707": {
+      "name": "14 Western",
+      "kind": "tour"
+    },
+    "470333726": {
+      "name": "Oxford-Cambridge",
+      "kind": "tour"
+    },
+    "470333730": {
+      "name": "Oxford-Cambridge",
+      "kind": "tour"
+    },
+    "470333763": {
+      "name": "Oxford-Cambridge",
+      "kind": "tour"
+    },
+    "470333765": {
+      "name": "Oxford-Cambridge",
+      "kind": "tour"
+    },
+    "473116699": {
+      "name": "Grignon",
+      "kind": "tour"
+    },
+    "473116702": {
+      "name": "Sheppard",
+      "kind": "tour"
+    },
+    "473116764": {
+      "name": "Grignon",
+      "kind": "tour"
+    },
+    "473116766": {
+      "name": "Ski tour · OSM 473116766",
+      "kind": "tour"
+    },
+    "473116773": {
+      "name": "Grignon",
+      "kind": "tour"
+    },
+    "475719902": {
+      "name": "Fleur-de-Lys",
+      "kind": "tour"
+    },
+    "475719905": {
+      "name": "14 Western",
+      "kind": "tour"
+    },
+    "475719907": {
+      "name": "14 Western",
+      "kind": "tour"
+    },
+    "475719910": {
+      "name": "14 Western",
+      "kind": "tour"
+    },
+    "475719911": {
+      "name": "14 Western",
+      "kind": "tour"
+    },
+    "475719912": {
+      "name": "Portageur",
+      "kind": "tour"
+    },
+    "475719913": {
+      "name": "Ski tour · OSM 475719913",
+      "kind": "tour"
+    },
+    "475719914": {
+      "name": "Loup Garou",
+      "kind": "tour"
+    },
+    "481847154": {
+      "name": "Ski tour · OSM 481847154",
+      "kind": "tour"
+    },
+    "481847165": {
+      "name": "Adéloise-Est",
+      "kind": "tour"
+    },
+    "481847168": {
+      "name": "Adéloise-Est",
+      "kind": "tour"
+    },
+    "481847174": {
+      "name": "Ski tour · OSM 481847174",
+      "kind": "tour"
+    },
+    "481847178": {
+      "name": "Ski tour · OSM 481847178",
+      "kind": "tour"
+    },
+    "542346766": {
+      "name": "Ski tour · OSM 542346766",
+      "kind": "tour"
+    },
+    "542346767": {
+      "name": "Ski tour · OSM 542346767",
+      "kind": "tour"
+    },
+    "552435690": {
+      "name": "Oxford-Cambridge",
+      "kind": "tour"
+    },
+    "559427745": {
+      "name": "Létourneau",
+      "kind": "tour"
+    },
+    "560205345": {
+      "name": "hiver seulement ?",
+      "kind": "tour"
+    },
+    "560422316": {
+      "name": "Oxford-Cambridge",
+      "kind": "tour"
+    },
+    "560422321": {
+      "name": "La Couleuve",
+      "kind": "tour"
+    },
+    "560589635": {
+      "name": "Ski tour · OSM 560589635",
+      "kind": "tour"
+    },
+    "560589636": {
+      "name": "Ski tour · OSM 560589636",
+      "kind": "tour"
+    },
+    "560589639": {
+      "name": "Ski tour · OSM 560589639",
+      "kind": "tour"
+    },
+    "561082153": {
+      "name": "Ski tour · OSM 561082153",
+      "kind": "tour"
+    },
+    "561581283": {
+      "name": "Ski tour · OSM 561581283",
+      "kind": "tour"
+    },
+    "561581284": {
+      "name": "Sigouin",
+      "kind": "tour"
+    },
+    "561581285": {
+      "name": "Colline",
+      "kind": "tour"
+    },
+    "561581287": {
+      "name": "Ski tour · OSM 561581287",
+      "kind": "tour"
+    },
+    "561581288": {
+      "name": "Ski tour · OSM 561581288",
+      "kind": "tour"
+    },
+    "561581292": {
+      "name": "Sigouin",
+      "kind": "tour"
+    },
+    "561581293": {
+      "name": "Ski tour · OSM 561581293",
+      "kind": "tour"
+    },
+    "561581297": {
+      "name": "Colline",
+      "kind": "tour"
+    },
+    "561581298": {
+      "name": "Ski tour · OSM 561581298",
+      "kind": "tour"
+    },
+    "561581300": {
+      "name": "Ski tour · OSM 561581300",
+      "kind": "tour"
+    },
+    "561581302": {
+      "name": "Ski tour · OSM 561581302",
+      "kind": "tour"
+    },
+    "569042096": {
+      "name": "Parallèle",
+      "kind": "tour"
+    },
+    "569042097": {
+      "name": "Crazy Spénard",
+      "kind": "tour"
+    },
+    "569042099": {
+      "name": "Ski tour · OSM 569042099",
+      "kind": "tour"
+    },
+    "571044515": {
+      "name": "Western",
+      "kind": "tour"
+    },
+    "663016464": {
+      "name": "14 Western",
+      "kind": "tour"
+    },
+    "671578977": {
+      "name": "MOC",
+      "kind": "tour"
+    },
+    "673392678": {
+      "name": "Western",
+      "kind": "tour"
+    },
+    "673392679": {
+      "name": "Western",
+      "kind": "tour"
+    },
+    "673392680": {
+      "name": "Fleur-de-Lys",
+      "kind": "tour"
+    },
+    "673419575": {
+      "name": "Whizzard Sud",
+      "kind": "tour"
+    },
+    "673419578": {
+      "name": "Ski tour · OSM 673419578",
+      "kind": "tour"
+    },
+    "673419581": {
+      "name": "Colline",
+      "kind": "tour"
+    },
+    "675214754": {
+      "name": "14 Western",
+      "kind": "tour"
+    },
+    "675214755": {
+      "name": "14 Western",
+      "kind": "tour"
+    },
+    "676307916": {
+      "name": "Western",
+      "kind": "tour"
+    },
+    "676307920": {
+      "name": "Ski tour · OSM 676307920",
+      "kind": "tour"
+    },
+    "676307921": {
+      "name": "Western",
+      "kind": "tour"
+    },
+    "676307927": {
+      "name": "Ski tour · OSM 676307927",
+      "kind": "tour"
+    },
+    "676307932": {
+      "name": "Western",
+      "kind": "tour"
+    },
+    "683382172": {
+      "name": "Portageur",
+      "kind": "tour"
+    },
+    "749076095": {
+      "name": "Fleur-de-Lys",
+      "kind": "tour"
+    },
+    "756365233": {
+      "name": "Adéloise-Est",
+      "kind": "tour"
+    },
+    "765682243": {
+      "name": "Létourneau (Ski)",
+      "kind": "tour"
+    },
+    "767202774": {
+      "name": "Ski tour · OSM 767202774",
+      "kind": "tour"
+    },
+    "772995512": {
+      "name": "Adéloise-Est",
+      "kind": "tour"
+    },
+    "775810523": {
+      "name": "Chap (Ski)",
+      "kind": "tour"
+    },
+    "775812773": {
+      "name": "Ski tour · OSM 775812773",
+      "kind": "tour"
+    },
+    "775815843": {
+      "name": "14 Western",
+      "kind": "tour"
+    },
+    "782236481": {
+      "name": "Ski tour · OSM 782236481",
+      "kind": "tour"
+    },
+    "782841984": {
+      "name": "Chemin du Golf",
+      "kind": "tour"
+    },
+    "807875850": {
+      "name": "CCC",
+      "kind": "tour"
+    },
+    "807875851": {
+      "name": "CCC",
+      "kind": "tour"
+    },
+    "812997571": {
+      "name": "Ski tour · OSM 812997571",
+      "kind": "tour"
+    },
+    "874807005": {
+      "name": "Ski tour · OSM 874807005",
+      "kind": "tour"
+    },
+    "876585065": {
+      "name": "Ski tour · OSM 876585065",
+      "kind": "tour"
+    },
+    "876585066": {
+      "name": "Ski tour · OSM 876585066",
+      "kind": "tour"
+    },
+    "892868222": {
+      "name": "Ski tour · OSM 892868222",
+      "kind": "tour"
+    },
+    "895236574": {
+      "name": "Ski tour · OSM 895236574",
+      "kind": "tour"
+    },
+    "895236575": {
+      "name": "Ski tour · OSM 895236575",
+      "kind": "tour"
+    },
+    "895236576": {
+      "name": "Ski tour · OSM 895236576",
+      "kind": "tour"
+    },
+    "895236577": {
+      "name": "Ski tour · OSM 895236577",
+      "kind": "tour"
+    },
+    "897347247": {
+      "name": "Oxford/Cambridge-PTDN",
+      "kind": "tour"
+    },
+    "897601519": {
+      "name": "Ski tour · OSM 897601519",
+      "kind": "tour"
+    },
+    "897601521": {
+      "name": "Ski tour · OSM 897601521",
+      "kind": "tour"
+    },
+    "897601522": {
+      "name": "Ski tour · OSM 897601522",
+      "kind": "tour"
+    },
+    "897601523": {
+      "name": "Ski tour · OSM 897601523",
+      "kind": "tour"
+    },
+    "897606439": {
+      "name": "Ski tour · OSM 897606439",
+      "kind": "tour"
+    },
+    "903190578": {
+      "name": "Sochi",
+      "kind": "tour"
+    },
+    "903207320": {
+      "name": "Turin",
+      "kind": "tour"
+    },
+    "903207321": {
+      "name": "Grenoble",
+      "kind": "tour"
+    },
+    "903207322": {
+      "name": "Vieille Po",
+      "kind": "tour"
+    },
+    "903207324": {
+      "name": "Tokyo",
+      "kind": "tour"
+    },
+    "903207325": {
+      "name": "Tokyo",
+      "kind": "tour"
+    },
+    "905031655": {
+      "name": "Ski tour · OSM 905031655",
+      "kind": "tour"
+    },
+    "905085262": {
+      "name": "14 Western",
+      "kind": "tour"
+    },
+    "905085264": {
+      "name": "14 Western",
+      "kind": "tour"
+    },
+    "1001914315": {
+      "name": "Ski tour · OSM 1001914315",
+      "kind": "tour"
+    },
+    "1125088320": {
+      "name": "Fleur-de-Lys",
+      "kind": "tour"
+    },
+    "1125088322": {
+      "name": "Fleur-de-Lys",
+      "kind": "tour"
+    },
+    "1130751867": {
+      "name": "Bidou",
+      "kind": "tour"
+    },
+    "1130751868": {
+      "name": "Scoubidou",
+      "kind": "tour"
+    },
+    "1132942675": {
+      "name": "Scoubidou 2",
+      "kind": "tour"
+    },
+    "1133921126": {
+      "name": "Ski tour · OSM 1133921126",
+      "kind": "tour"
+    },
+    "1133921127": {
+      "name": "Ski tour · OSM 1133921127",
+      "kind": "tour"
+    },
+    "1133921128": {
+      "name": "Ski tour · OSM 1133921128",
+      "kind": "tour"
+    },
+    "1133921129": {
+      "name": "Ski tour · OSM 1133921129",
+      "kind": "tour"
+    },
+    "1134350273": {
+      "name": "Bidou",
+      "kind": "tour"
+    },
+    "1134350274": {
+      "name": "CCC",
+      "kind": "tour"
+    },
+    "1138956667": {
+      "name": "Scoubidou to you and you and you",
+      "kind": "tour"
+    },
+    "1195656867": {
+      "name": "Maple Leaf",
+      "kind": "tour"
+    },
+    "1223997985": {
+      "name": "Adéloise-Est",
+      "kind": "tour"
+    },
+    "1224774044": {
+      "name": "Adéloise-Est",
+      "kind": "tour"
+    },
+    "1229215750": {
+      "name": "Stevenson",
+      "kind": "tour"
+    },
+    "1245033176": {
+      "name": "Terzi",
+      "kind": "tour"
+    },
+    "1245267286": {
+      "name": "Terzi Sud",
+      "kind": "tour"
+    },
+    "1245267287": {
+      "name": "Terzi Nord",
+      "kind": "tour"
+    },
+    "1245267288": {
+      "name": "Mirador",
+      "kind": "tour"
+    },
+    "1245267297": {
+      "name": "Colline",
+      "kind": "tour"
+    },
+    "1290805290": {
+      "name": "Colline",
+      "kind": "tour"
+    },
+    "1290805292": {
+      "name": "Solid Gold",
+      "kind": "tour"
+    },
+    "1360417562": {
+      "name": "Sigouin",
+      "kind": "tour"
+    },
+    "1360417563": {
+      "name": "Fortier",
+      "kind": "tour"
+    },
+    "1360417845": {
+      "name": "Golf",
+      "kind": "tour"
+    },
+    "1435797151": {
+      "name": "Wizzard",
+      "kind": "tour"
+    },
+    "1465346262": {
+      "name": "Ski tour · OSM 1465346262",
+      "kind": "tour"
+    },
+    "1465346263": {
+      "name": "Ski tour · OSM 1465346263",
+      "kind": "tour"
+    },
+    "1465346264": {
+      "name": "Ski tour · OSM 1465346264",
+      "kind": "tour"
+    },
+    "1568601592": {
+      "name": "Adéloise-Est",
+      "kind": "tour"
+    },
+    "1568601593": {
+      "name": "Adéloise-Est",
+      "kind": "tour"
+    }
+  },
+  "lodges": {
+    "441519376": {
+      "name": "Chalet Ski Chantecler",
+      "description": "Between the learning slope and chair A at the base.",
+      "dining": "The ski shop is near customer service. Bring change for the indoor lockers.",
+      "services": "432 chemin du Mont-Loup-Garou, Sainte-Adèle",
+      "url": "https://www.skichantecler.com/plan-des-pistes/"
+    }
+  },
+  "places": {
+    "B summit": {
+      "kind": "station",
+      "coordinates": [
+        45.954327,
+        -74.174146
+      ]
+    }
+  },
+  "roads": [
+    "Boulevard Labelle",
+    "Route 117",
+    "Place du Loup-Garou",
+    "Chemin du Mont-Loup-Garou",
+    "Boulevard de Sainte-Adèle",
+    "Boulevard des Laurentides"
+  ],
+  "areas": [
+    {
+      "name": "Chalet",
+      "coordinates": [
+        45.96112,
+        -74.173036
+      ]
+    },
+    {
+      "name": "Summit",
+      "coordinates": [
+        45.954327,
+        -74.174146
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        -15,
+        -20
+      ],
+      "elevation_m": 317.0967741935484,
+      "eye": [
+        470,
+        1060,
+        -1670
+      ],
+      "icon": "peak",
+      "width_m": 2541,
+      "narrow": {
+        "target": [
+          -45,
+          -20
+        ],
+        "elevation_m": 359.6774193548387,
+        "eye": [
+          125,
+          1190,
+          -1990
+        ]
+      }
+    },
+    {
+      "name": "Chalet",
+      "target": [
+        -75,
+        -444
+      ],
+      "elevation_m": 275.80645161290323,
+      "eye": [
+        -120,
+        246,
+        -355
+      ],
+      "icon": "camera",
+      "width_m": 560
+    },
+    {
+      "name": "Pitch",
+      "target": [
+        -15,
+        -20
+      ],
+      "elevation_m": 317.0967741935484,
+      "eye": [
+        305.5,
+        1580,
+        -1085.5
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2426
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        -15,
+        -20
+      ],
+      "elevation_m": 317.0967741935484,
+      "eye": [
+        0,
+        5700,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 7125
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        45.954327,
+        -74.174146
+      ],
+      "elevation_m": 459
+    },
+    "base": {
+      "coordinates": [
+        45.96112,
+        -74.173036
+      ],
+      "elevation_m": 284
+    },
+    "nws": null
+  }
+}

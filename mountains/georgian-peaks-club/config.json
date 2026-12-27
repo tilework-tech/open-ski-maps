@@ -1,0 +1,207 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "georgian-peaks-club",
+  "name": "Georgian Peaks Club",
+  "slug": "georgian-peaks-club",
+  "region": "Ice Coast",
+  "state": "Ontario",
+  "country": "CA",
+  "website": "https://www.georgianpeaks.com/",
+  "center": [
+    44.53061,
+    -80.37678
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -80.38178,
+    44.52448,
+    -80.37214,
+    44.53542
+  ],
+  "elevation": {
+    "summit_m": 434,
+    "base_m": 184
+  },
+  "lifts": {
+    "206190482": {
+      "name": "Riot Platter",
+      "archetype": "surface",
+      "surface": "platter",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "206190484": {
+      "name": "Minute Mile Chair",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "206190485": {
+      "name": "Champlain Express",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": true,
+      "terminal": "plain"
+    },
+    "206190486": {
+      "name": "Bay Street Chair",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "206190487": {
+      "name": "Roger's Chair",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "lodges": {
+    "1470128190": {
+      "name": "Main Lodge",
+      "description": "Approximate position near the central base on Wensley Drive.",
+      "dining": "Arrange your visit with a member before heading to the club. Check the club’s guest limits for your date.",
+      "services": "Georgian Peaks Club, The Blue Mountains",
+      "url": "https://www.georgianpeaks.com/"
+    }
+  },
+  "places": {
+    "Champlain · Top": {
+      "kind": "station",
+      "coordinates": [
+        44.525058,
+        -80.37946
+      ]
+    }
+  },
+  "roads": [
+    "Wensley Drive",
+    "Wensley Street",
+    "Highway 26",
+    "King Street East",
+    "Bridge Street",
+    "Peaks Road"
+  ],
+  "areas": [
+    {
+      "name": "Lodge",
+      "coordinates": [
+        44.535245,
+        -80.378013
+      ]
+    },
+    {
+      "name": "Summit",
+      "coordinates": [
+        44.525058,
+        -80.37946
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        -27,
+        -29
+      ],
+      "elevation_m": 278.38709677419354,
+      "eye": [
+        161,
+        1623,
+        -2168
+      ],
+      "icon": "peak",
+      "width_m": 3391,
+      "narrow": {
+        "target": [
+          10,
+          -62
+        ],
+        "elevation_m": 266.1290322580645,
+        "eye": [
+          1267,
+          1536,
+          -1181
+        ]
+      }
+    },
+    {
+      "name": "Lodge",
+      "target": [
+        -92,
+        -510
+      ],
+      "elevation_m": 191.93548387096774,
+      "eye": [
+        350,
+        540,
+        -752
+      ],
+      "icon": "camera",
+      "width_m": 1237
+    },
+    {
+      "name": "Pitch",
+      "target": [
+        0,
+        0
+      ],
+      "elevation_m": 301.61290322580646,
+      "eye": [
+        0,
+        1460,
+        -1030
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2233
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        0,
+        0
+      ],
+      "elevation_m": 301.61290322580646,
+      "eye": [
+        0,
+        4100,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 5125
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        44.525058,
+        -80.37946
+      ],
+      "elevation_m": 434
+    },
+    "base": {
+      "coordinates": [
+        44.535245,
+        -80.378013
+      ],
+      "elevation_m": 187
+    },
+    "nws": null
+  },
+  "attribution": [
+    {
+      "text": "Lidar gaps filled from the Ontario DTM. Contains information licensed under the Open Government Licence – Ontario",
+      "url": "https://data.ontario.ca/dataset/ontario-digital-terrain-model-lidar-derived",
+      "license": "Open Government Licence – Ontario"
+    }
+  ]
+}

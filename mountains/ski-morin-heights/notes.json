@@ -1,0 +1,32 @@
+[
+  {
+    "id": "ski-morin-heights-1",
+    "targetType": "lodge",
+    "targetId": "280592539",
+    "category": "tip",
+    "title": "Two sides of the hill",
+    "body": "The Soleil chair serves the northern slopes. The main pavilion sits near the lower end of Élévation, whose terminal locations are approximate.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T12:34:00Z"
+  },
+  {
+    "id": "ski-morin-heights-2",
+    "targetType": "lodge",
+    "targetId": "280592539",
+    "category": "access",
+    "title": "Touring from Morin Heights",
+    "body": "Katia, Josée and Edzit are designated climbs. A touring pass is required. Check which routes are open and the uphill cutoff before heading out. Night lift hours do not extend uphill access.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T12:34:00Z"
+  },
+  {
+    "id": "ski-morin-heights-3",
+    "targetType": "lodge",
+    "targetId": "280592539",
+    "category": "hazard",
+    "title": "Beyond the marked runs",
+    "body": "Streams can be missing. Slopes and cliffs are estimates. Forest tracks may cross private or restricted land. Follow local signs and current closures.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T12:34:00Z"
+  }
+]

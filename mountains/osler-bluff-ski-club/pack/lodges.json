@@ -1,0 +1,15 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"lodges": [
+{"id":"lodge-way-60217026","name":"Main Clubhouse","point":[268,-459],"description":"Near the base of Clubhouse Chair.","dining":"Confirmed guests can buy their tickets downstairs. Arrange your visit with a member before arrival.","services":"Osler Bluff Ski Club, Clearview","url":"https://www.oslerbluff.com"}
+],
+"places": [
+{"id":"station-207372934","name":"Clubhouse Chair · Top","kind":"station","point":[-193,404]}
+],
+"buildings": [
+{"name":"Main Clubhouse","path":[[292,-437],[244,-462],[240,-454],[230,-459],[240,-480],[275,-462],[280,-471],[291,-464],[286,-454],[298,-448],[292,-437]]},
+{"path":[[573,-210],[583,-184],[597,-189],[587,-215],[573,-210]]},
+{"name":"Squire John's At Osler Bluff Ski Club","path":[[195,-450],[203,-476],[215,-474],[220,-495],[216,-495],[218,-507],[207,-510],[208,-520],[187,-522],[182,-489],[191,-487],[188,-470],[180,-455],[193,-449],[195,-450]]}
+]
+}

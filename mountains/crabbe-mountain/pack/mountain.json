@@ -1,0 +1,240 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "crabbe-mountain",
+  "slug": "crabbe-mountain",
+  "name": "Crabbe Mountain",
+  "region": "Ice Coast",
+  "state": "New Brunswick",
+  "country": "CA",
+  "website": "https://www.crabbemountain.com/",
+  "center": [
+    46.1231,
+    -67.10681
+  ],
+  "bounds": [
+    -67.18443870191872,
+    46.06912083595732,
+    -67.02918129808127,
+    46.17707916404268
+  ],
+  "timezone": "America/Moncton",
+  "projection": {
+    "origin": [
+      46.1231,
+      -67.10681
+    ],
+    "metersPerDegree": [
+      111154,
+      77291
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 391,
+    "base_m": 150
+  },
+  "stats": {
+    "lifts": 3,
+    "trails": 53,
+    "vertical_m": 241,
+    "trailLength_km": 18.6,
+    "easy": 7,
+    "intermediate": 22,
+    "advanced": 18,
+    "expert": 1,
+    "glades": 10,
+    "areas": 0,
+    "lit": 10,
+    "longestRun_m": 2119
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Lodge",
+      "point": [
+        442,
+        410
+      ]
+    },
+    {
+      "name": "Summit",
+      "point": [
+        -104,
+        273
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        -20,
+        -105
+      ],
+      "elevation_m": 192.58064516129036,
+      "eye": [
+        557,
+        1212,
+        -1932
+      ],
+      "icon": "peak",
+      "width_m": 2935,
+      "narrow": {
+        "target": [
+          -131,
+          -123
+        ],
+        "elevation_m": 235.80645161290323,
+        "eye": [
+          668,
+          2338,
+          -2431
+        ]
+      }
+    },
+    {
+      "name": "Lodge",
+      "target": [
+        440,
+        410
+      ],
+      "elevation_m": 359.6774193548387,
+      "eye": [
+        230,
+        424,
+        -590
+      ],
+      "icon": "camera",
+      "width_m": 953
+    },
+    {
+      "name": "Pitch",
+      "target": [
+        0,
+        0
+      ],
+      "elevation_m": 295.16129032258067,
+      "eye": [
+        0,
+        2080,
+        -1230
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 3021
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        0,
+        0
+      ],
+      "elevation_m": 295.16129032258067,
+      "eye": [
+        0,
+        6450,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 8063
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        46.120644,
+        -67.108156
+      ],
+      "elevation_m": 389
+    },
+    "base": {
+      "coordinates": [
+        46.12848,
+        -67.104792
+      ],
+      "elevation_m": 151
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Lidar from NRCan HRDEM. Contains information licensed under the Open Government Licence – Canada",
+      "url": "https://open.canada.ca/data/dataset/957782bf-847c-4644-a757-e383c0057995",
+      "license": "OGL-Canada-2.0"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS",
+      "url": "https://registry.opendata.aws/terrain-tiles/"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T12:30:00.000Z",
+    "by": "convert/convert.mjs",
+    "osm": "2026-12-27T12:26:13Z",
+    "elevation": [
+      "https://canelevation-dem.s3.ca-central-1.amazonaws.com/hrdem-lidar/NB-NBDNR-2015-1m-dtm.tif",
+      "https://canelevation-dem.s3.ca-central-1.amazonaws.com/hrdem-lidar/NB-ERD_2018_aoi1-1m-dtm.tif",
+      "https://canelevation-dem.s3.ca-central-1.amazonaws.com/hrdem-lidar/NB-Fredericton_2024-1m-dtm.tif"
+    ],
+    "warnings": [
+      "Sample operations only. Stream coverage may be incomplete. Cliff flags have no field verification."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

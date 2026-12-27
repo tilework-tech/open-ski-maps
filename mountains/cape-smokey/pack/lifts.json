@@ -1,0 +1,8 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"342537876","name":"Atlantic Gondola","path":[[461,-404],[417,-369],[384,-336],[327,-281],[273,-227],[185,-145],[118,-80],[58,-23],[20,14],[-35,63],[-82,113],[-195,223],[-273,296],[-317,333],[-329,344]],"archetype":"gondola","seats":6,"detachable":true,"rise_m":269,"minutes":3.7,"estimated":true,"terminal":"plain"},
+{"id":"342537881","name":"J-Bar","path":[[375,-442],[-1,-228]],"archetype":"surface","seats":1,"detachable":false,"rise_m":108,"minutes":3.2,"estimated":true,"terminal":"plain","surface":"j-bar"}
+]
+}

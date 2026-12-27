@@ -1,0 +1,335 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "wisp",
+  "name": "Wisp Resort",
+  "slug": "wisp",
+  "region": "Ice Coast",
+  "state": "Maryland",
+  "country": "US",
+  "website": "https://www.wispresort.com/",
+  "center": [
+    39.54986,
+    -79.372
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -79.3884,
+    39.54501,
+    -79.35912,
+    39.55814
+  ],
+  "elevation": {
+    "summit_m": 946,
+    "base_m": 750
+  },
+  "lifts": {
+    "185225857": {
+      "name": "Chair 7",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "185225858": {
+      "name": "Chair 6",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "185225860": {
+      "name": "Chair 1",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "185225864": {
+      "name": "Chair 4",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "185225865": {
+      "name": "Chair 5",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "256728185": {
+      "name": "Tubing Tow",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "256728187": {
+      "name": "Unnamed rope tow",
+      "archetype": "surface",
+      "surface": "rope",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "256728188": {
+      "name": "Chair 2",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "256728189": {
+      "name": "Chair 3",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "778117488": {
+      "name": "Unnamed carpet · Lower",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "778117489": {
+      "name": "Unnamed carpet · Middle",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "778117490": {
+      "name": "Unnamed carpet · Upper",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "routes": {
+    "224504504": {
+      "name": "Meadow Mountain Trail",
+      "kind": "hike"
+    },
+    "224652039": {
+      "name": "Overlook Trail",
+      "kind": "hike"
+    },
+    "363985113": {
+      "name": "Meadow Mountain Trail",
+      "kind": "hike"
+    },
+    "450709876": {
+      "name": "5.5 Mile Trail",
+      "kind": "tour"
+    },
+    "545241395": {
+      "name": "Beckmans Trail",
+      "kind": "hike"
+    },
+    "545241396": {
+      "name": "Meadow Mountain Trail",
+      "kind": "hike"
+    },
+    "545241398": {
+      "name": "Indian Turnip Trail",
+      "kind": "hike"
+    },
+    "545241399": {
+      "name": "Beckmans Trail",
+      "kind": "hike"
+    },
+    "974854252": {
+      "name": "Meadow Mountain Trail",
+      "kind": "hike"
+    },
+    "974854253": {
+      "name": "Indian Turnip Trail",
+      "kind": "hike"
+    },
+    "1555005136": {
+      "name": "Acorn Loop",
+      "kind": "hike"
+    },
+    "1555007233": {
+      "name": "Acorn Loop",
+      "kind": "hike"
+    }
+  },
+  "backcountry": {
+    "450709876": {
+      "accessLabel": "Multi-use · Skiing mapped"
+    }
+  },
+  "lodges": {
+    "160646949": {
+      "name": "The Lodge at Wisp",
+      "description": "The slopeside hotel connects to McHenry Lodge at the lower base.",
+      "dining": "Contact the hotel for check-in and guest services.",
+      "services": "McHenry, Maryland",
+      "url": "https://www.wispresort.com/"
+    },
+    "160677442": {
+      "name": "McHenry Lodge",
+      "description": "Front Side base below Chairs 2 and 3, near Deep Creek Lake.",
+      "dining": "Check the mountain report for today’s lift schedule.",
+      "services": "McHenry, Maryland",
+      "url": "https://www.wispresort.com/"
+    }
+  },
+  "places": {
+    "Marsh Mountain · Chair 2": {
+      "kind": "station",
+      "coordinates": [
+        39.549572,
+        -79.369638
+      ]
+    }
+  },
+  "roads": [
+    "Deep Creek Drive",
+    "Slopeside Terrace",
+    "Marsh Hill Road",
+    "Winding Way",
+    "Garrett Highway",
+    "Adventure Sports Way",
+    "Lower Camp Road"
+  ],
+  "areas": [
+    {
+      "name": "McHenry",
+      "coordinates": [
+        39.556723,
+        -79.362983
+      ]
+    },
+    {
+      "name": "Hotel",
+      "coordinates": [
+        39.557489,
+        -79.363577
+      ]
+    },
+    {
+      "name": "Summit",
+      "coordinates": [
+        39.549572,
+        -79.369638
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Wisp",
+      "target": [
+        203,
+        220
+      ],
+      "elevation_m": 715.1612903225806,
+      "eye": [
+        1893,
+        1629,
+        -2102
+      ],
+      "width_m": 4080,
+      "narrow": {
+        "target": [
+          140,
+          190
+        ],
+        "elevation_m": 810,
+        "eye": [
+          2940,
+          2290,
+          -3160
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Front Side",
+      "target": [
+        556,
+        -342
+      ],
+      "elevation_m": 826.1290322580645,
+      "eye": [
+        955,
+        876,
+        -1190
+      ],
+      "width_m": 2199,
+      "icon": "camera"
+    },
+    {
+      "name": "North Camp",
+      "target": [
+        -614,
+        232
+      ],
+      "elevation_m": 853.2258064516129,
+      "eye": [
+        -1450,
+        922,
+        -615
+      ],
+      "width_m": 2281,
+      "icon": "camera"
+    },
+    {
+      "name": "Deep Creek Lake",
+      "target": [
+        467,
+        90
+      ],
+      "elevation_m": 805.483870967742,
+      "eye": [
+        -1730,
+        1130,
+        670
+      ],
+      "width_m": 2715,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        -125,
+        -62
+      ],
+      "elevation_m": 838.3870967741935,
+      "eye": [
+        0,
+        3350,
+        1
+      ],
+      "width_m": 4188,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        39.549572,
+        -79.369638
+      ],
+      "elevation_m": 945
+    },
+    "base": {
+      "coordinates": [
+        39.556849,
+        -79.364333
+      ],
+      "elevation_m": 773
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/LWX/12,91/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/K2G4/observations?limit=500",
+      "label": "NWS Sterling and K2G4"
+    }
+  }
+}

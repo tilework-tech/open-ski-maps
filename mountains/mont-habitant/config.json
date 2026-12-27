@@ -1,0 +1,444 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "mont-habitant",
+  "name": "Mont Habitant",
+  "slug": "mont-habitant",
+  "region": "Ice Coast",
+  "state": "Québec",
+  "country": "CA",
+  "website": "https://www.monthabitant.com/station-de-ski/la-montagne",
+  "center": [
+    45.87711,
+    -74.17281
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -74.17755,
+    45.87393,
+    -74.16834,
+    45.88138
+  ],
+  "elevation": {
+    "summit_m": 371,
+    "base_m": 205
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "lifts": {
+    "208140475": {
+      "name": "Quad B",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "208140480": {
+      "name": "Quad A",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "258794897": {
+      "name": "Tapis magique",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "trails": {
+    "1444087219": {
+      "glade": true
+    },
+    "1444087220": {
+      "glade": true
+    },
+    "1444799992": {
+      "glade": true
+    },
+    "1444799993": {
+      "glade": true
+    }
+  },
+  "routes": {
+    "204936858": {
+      "name": "14 Western",
+      "kind": "tour"
+    },
+    "205940984": {
+      "name": "Loken",
+      "kind": "tour"
+    },
+    "205941985": {
+      "name": "Ski Loken +",
+      "kind": "tour"
+    },
+    "254049429": {
+      "name": "14 Western",
+      "kind": "tour"
+    },
+    "255309845": {
+      "name": "14 Western",
+      "kind": "tour"
+    },
+    "258828934": {
+      "name": "Loup Garou",
+      "kind": "tour"
+    },
+    "285294027": {
+      "name": "Ski tour · OSM 285294027",
+      "kind": "tour"
+    },
+    "285295274": {
+      "name": "Whizzard Sud",
+      "kind": "tour"
+    },
+    "370420378": {
+      "name": "Rang 7",
+      "kind": "tour"
+    },
+    "370450616": {
+      "name": "Wizzard",
+      "kind": "tour"
+    },
+    "454116916": {
+      "name": "Whizzard",
+      "kind": "tour"
+    },
+    "455578877": {
+      "name": "14 Western",
+      "kind": "tour"
+    },
+    "462383878": {
+      "name": "CCC",
+      "kind": "tour"
+    },
+    "462383879": {
+      "name": "CCC",
+      "kind": "tour"
+    },
+    "465674090": {
+      "name": "TAM",
+      "kind": "tour"
+    },
+    "475719912": {
+      "name": "Portageur",
+      "kind": "tour"
+    },
+    "475719913": {
+      "name": "Ski tour · OSM 475719913",
+      "kind": "tour"
+    },
+    "475719914": {
+      "name": "Loup Garou",
+      "kind": "tour"
+    },
+    "561581283": {
+      "name": "Ski tour · OSM 561581283",
+      "kind": "tour"
+    },
+    "561581284": {
+      "name": "Sigouin",
+      "kind": "tour"
+    },
+    "561581285": {
+      "name": "Colline",
+      "kind": "tour"
+    },
+    "561581287": {
+      "name": "Ski tour · OSM 561581287",
+      "kind": "tour"
+    },
+    "561581288": {
+      "name": "Ski tour · OSM 561581288",
+      "kind": "tour"
+    },
+    "561581292": {
+      "name": "Sigouin",
+      "kind": "tour"
+    },
+    "561581293": {
+      "name": "Ski tour · OSM 561581293",
+      "kind": "tour"
+    },
+    "571054361": {
+      "name": "Ski tour · OSM 571054361",
+      "kind": "tour"
+    },
+    "571054363": {
+      "name": "Ski tour · OSM 571054363",
+      "kind": "tour"
+    },
+    "663016464": {
+      "name": "14 Western",
+      "kind": "tour"
+    },
+    "671578977": {
+      "name": "MOC",
+      "kind": "tour"
+    },
+    "673419581": {
+      "name": "Colline",
+      "kind": "tour"
+    },
+    "675214754": {
+      "name": "14 Western",
+      "kind": "tour"
+    },
+    "675214755": {
+      "name": "14 Western",
+      "kind": "tour"
+    },
+    "683382172": {
+      "name": "Portageur",
+      "kind": "tour"
+    },
+    "775812773": {
+      "name": "Ski tour · OSM 775812773",
+      "kind": "tour"
+    },
+    "775815843": {
+      "name": "14 Western",
+      "kind": "tour"
+    },
+    "807875850": {
+      "name": "CCC",
+      "kind": "tour"
+    },
+    "807875851": {
+      "name": "CCC",
+      "kind": "tour"
+    },
+    "903190578": {
+      "name": "Sochi",
+      "kind": "tour"
+    },
+    "903207320": {
+      "name": "Turin",
+      "kind": "tour"
+    },
+    "903207321": {
+      "name": "Grenoble",
+      "kind": "tour"
+    },
+    "903207322": {
+      "name": "Vieille Po",
+      "kind": "tour"
+    },
+    "903207324": {
+      "name": "Tokyo",
+      "kind": "tour"
+    },
+    "903207325": {
+      "name": "Tokyo",
+      "kind": "tour"
+    },
+    "905031655": {
+      "name": "Ski tour · OSM 905031655",
+      "kind": "tour"
+    },
+    "905085262": {
+      "name": "14 Western",
+      "kind": "tour"
+    },
+    "905085264": {
+      "name": "14 Western",
+      "kind": "tour"
+    },
+    "1113352776": {
+      "name": "Loken",
+      "kind": "tour"
+    },
+    "1196875093": {
+      "name": "10 Echo",
+      "kind": "tour"
+    },
+    "1196875094": {
+      "name": "10 Echo",
+      "kind": "tour"
+    },
+    "1196875095": {
+      "name": "10 Echo",
+      "kind": "tour"
+    },
+    "1245033176": {
+      "name": "Terzi",
+      "kind": "tour"
+    },
+    "1245267286": {
+      "name": "Terzi Sud",
+      "kind": "tour"
+    },
+    "1245267287": {
+      "name": "Terzi Nord",
+      "kind": "tour"
+    },
+    "1245267288": {
+      "name": "Mirador",
+      "kind": "tour"
+    },
+    "1360417562": {
+      "name": "Sigouin",
+      "kind": "tour"
+    },
+    "1360417845": {
+      "name": "Golf",
+      "kind": "tour"
+    },
+    "1435797151": {
+      "name": "Wizzard",
+      "kind": "tour"
+    },
+    "1450666281": {
+      "name": "Loken",
+      "kind": "tour"
+    },
+    "1450666282": {
+      "name": "Loken",
+      "kind": "tour"
+    },
+    "1529422382": {
+      "name": "TAM",
+      "kind": "tour"
+    }
+  },
+  "lodges": {
+    "208136167": {
+      "name": "Chalet Mont Habitant",
+      "description": "At the foot of the beginner slope in Saint-Sauveur.",
+      "dining": "Le Trappeur overlooks the learning area. Check evening hours before heading out.",
+      "services": "12 chemin des Skieurs, Saint-Sauveur",
+      "url": "https://www.monthabitant.com/station-de-ski/la-montagne"
+    }
+  },
+  "places": {
+    "A summit": {
+      "kind": "station",
+      "coordinates": [
+        45.874915,
+        -74.169062
+      ]
+    }
+  },
+  "roads": [
+    "Boulevard du Curé-Labelle",
+    "Chemin des Feux-Follets",
+    "Boulevard des Laurentides",
+    "Chemin des Skieurs",
+    "Boulevard de Sainte-Adèle"
+  ],
+  "areas": [
+    {
+      "name": "Chalet",
+      "coordinates": [
+        45.881087,
+        -74.177074
+      ]
+    },
+    {
+      "name": "Summit",
+      "coordinates": [
+        45.874915,
+        -74.169062
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        -52,
+        -60
+      ],
+      "elevation_m": 258.38709677419354,
+      "eye": [
+        -1500,
+        900,
+        -300
+      ],
+      "icon": "peak",
+      "width_m": 2219,
+      "narrow": {
+        "target": [
+          -65,
+          -60
+        ],
+        "elevation_m": 290,
+        "eye": [
+          -910,
+          1010,
+          -1400
+        ]
+      }
+    },
+    {
+      "name": "Chalet",
+      "target": [
+        -330,
+        -441
+      ],
+      "elevation_m": 208.06451612903226,
+      "eye": [
+        -120,
+        246,
+        -355
+      ],
+      "icon": "camera",
+      "width_m": 560
+    },
+    {
+      "name": "Pitch",
+      "target": [
+        -52,
+        -60
+      ],
+      "elevation_m": 258.38709677419354,
+      "eye": [
+        -975,
+        1580,
+        -195
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2334
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        -52,
+        -60
+      ],
+      "elevation_m": 258.38709677419354,
+      "eye": [
+        0,
+        5700,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 7125
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        45.874915,
+        -74.169062
+      ],
+      "elevation_m": 371
+    },
+    "base": {
+      "coordinates": [
+        45.881087,
+        -74.177074
+      ],
+      "elevation_m": 211
+    },
+    "nws": null
+  }
+}

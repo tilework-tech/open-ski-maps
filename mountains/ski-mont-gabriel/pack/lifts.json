@@ -1,0 +1,11 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"258791526","name":"Denis Forget","path":[[298,-379],[259,-348],[221,-316],[188,-289],[150,-259],[104,-221],[45,-172],[-3,-133],[-43,-100],[-82,-68]],"archetype":"quad","seats":4,"detachable":false,"rise_m":146,"minutes":4.3,"estimated":false,"terminal":"plain"},
+{"id":"258791528","name":"Jacques Lavoie","path":[[313,-350],[283,-327],[252,-304],[231,-289],[185,-254],[141,-221],[88,-182],[45,-149],[5,-119],[-23,-98]],"archetype":"quad","seats":4,"detachable":false,"rise_m":146,"minutes":3.9,"estimated":false,"terminal":"plain"},
+{"id":"258791529","name":"Tapis magique","path":[[19,-462],[-77,-393]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":19,"minutes":2.9,"estimated":true,"terminal":"plain"},
+{"id":"258791985","name":"Le Rocket · T-bar","path":[[101,570],[63,379],[43,284],[11,125],[-8,29],[-11,14],[-29,-73]],"archetype":"surface","surface":"t-bar","seats":2,"detachable":false,"rise_m":159,"minutes":4.9,"estimated":true,"terminal":"plain"},
+{"id":"258791986","name":"La Laurentienne","path":[[81,550],[73,510],[62,459],[50,398],[37,334],[22,264],[7,191],[-4,134],[-21,56],[-29,17],[-40,-36]],"archetype":"quad","seats":4,"detachable":false,"rise_m":159,"minutes":4.5,"estimated":false,"terminal":"plain"}
+]
+}

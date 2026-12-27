@@ -1,0 +1,10 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"48452716","name":"Quad Lift","path":[[-6,-402],[-5,-366],[-3,-309],[-1,-240],[1,-193],[2,-173],[4,-116],[5,-72],[8,22],[8,30],[11,96],[13,153],[15,209],[17,266]],"archetype":"quad","seats":4,"detachable":false,"rise_m":192,"minutes":5.1,"estimated":true,"terminal":"plain"},
+{"id":"1247481301","name":"Magic Carpet","path":[[-49,-388],[-23,-354]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":6,"minutes":1,"estimated":true,"terminal":"plain"},
+{"id":"1318956391","name":"Way Out Tow","path":[[294,-17],[351,129]],"archetype":"surface","surface":"rope","seats":1,"detachable":false,"rise_m":41,"minutes":1.2,"estimated":true,"terminal":"plain"},
+{"id":"1452671871","name":"Cloudbelt","path":[[25,-401],[62,-332]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":6,"minutes":1.9,"estimated":true,"terminal":"plain"}
+]
+}

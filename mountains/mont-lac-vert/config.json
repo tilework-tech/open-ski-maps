@@ -1,0 +1,194 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "mont-lac-vert",
+  "name": "Mont Lac-Vert",
+  "slug": "mont-lac-vert",
+  "region": "Ice Coast",
+  "state": "Québec",
+  "country": "CA",
+  "website": "https://www.montlacvert.com/",
+  "center": [
+    48.35077,
+    -71.60813
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -71.61378,
+    48.34671,
+    -71.60256,
+    48.35608
+  ],
+  "elevation": {
+    "summit_m": 398,
+    "base_m": 173
+  },
+  "lifts": {
+    "354195587": {
+      "name": "Triple ouest",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "354195588": {
+      "name": "Triple est",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "routes": {
+    "1451395053": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "1451584160": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "1451584161": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "1451584162": {
+      "name": "Ski tour",
+      "kind": "tour"
+    }
+  },
+  "lodges": {
+    "1170969086": {
+      "name": "Chalet du Mont Lac-Vert",
+      "description": "At the foot of the two parallel chairlifts in Hébertville.",
+      "dining": "Ticket counter, ski school and cafeteria at the base.",
+      "services": "173 chemin du Vallon, Hébertville, QC",
+      "url": "https://www.montlacvert.com/"
+    }
+  },
+  "places": {
+    "Triple ouest · Top": {
+      "kind": "station",
+      "coordinates": [
+        48.347838,
+        -71.607051
+      ]
+    }
+  },
+  "roads": [
+    "Rang du Lac-Vert",
+    "Chemin du Vallon",
+    "Rue de la Montagne",
+    "Route d'Hébertville"
+  ],
+  "areas": [
+    {
+      "name": "Chalet",
+      "coordinates": [
+        48.355932,
+        -71.606228
+      ]
+    },
+    {
+      "name": "Lift summit",
+      "coordinates": [
+        48.347838,
+        -71.607051
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        48,
+        -131
+      ],
+      "elevation_m": 267.4193548387097,
+      "eye": [
+        300,
+        1240,
+        -1820
+      ],
+      "icon": "peak",
+      "width_m": 2778,
+      "narrow": {
+        "target": [
+          -5,
+          -90
+        ],
+        "elevation_m": 277.0967741935484,
+        "eye": [
+          140,
+          1420,
+          -1890
+        ]
+      }
+    },
+    {
+      "name": "Chalet",
+      "target": [
+        138,
+        -575
+      ],
+      "elevation_m": 179.03225806451616,
+      "eye": [
+        75,
+        198,
+        -360
+      ],
+      "icon": "camera",
+      "width_m": 522
+    },
+    {
+      "name": "Pitch",
+      "target": [
+        0,
+        0
+      ],
+      "elevation_m": 285.48387096774195,
+      "eye": [
+        300,
+        1900,
+        -820
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2614
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        0,
+        0
+      ],
+      "elevation_m": 285.48387096774195,
+      "eye": [
+        0,
+        5900,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 7375
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        48.347838,
+        -71.607051
+      ],
+      "elevation_m": 397
+    },
+    "base": {
+      "coordinates": [
+        48.355581,
+        -71.607536
+      ],
+      "elevation_m": 174
+    },
+    "nws": null
+  }
+}

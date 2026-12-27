@@ -1,0 +1,30 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"360380360","name":"1","difficulty":"advanced","path":[[228,249],[159,216]],"lit":false,"glade":false,"length_m":80,"drop_m":23,"maxSlope_deg":24},
+{"id":"360380362","name":"8","difficulty":"intermediate","path":[[-70,-377],[-77,-376],[-166,-337],[-180,-338],[-196,-344],[-211,-356],[-222,-365]],"lit":false,"glade":false,"length_m":171,"drop_m":22,"maxSlope_deg":17},
+{"id":"360380363","name":"8","difficulty":"intermediate","path":[[-184,-383],[-203,-376],[-211,-371],[-222,-365],[-253,-348],[-268,-343],[-280,-342],[-292,-342],[-343,-349]],"lit":false,"glade":false,"length_m":172,"drop_m":29,"maxSlope_deg":22},
+{"id":"360380364","name":"Cascades","difficulty":"intermediate","path":[[67,46],[32,32],[-41,-1],[-85,-26],[-105,-37],[-221,-95],[-308,-153],[-404,-202]],"lit":false,"glade":false,"length_m":544,"drop_m":106,"maxSlope_deg":20},
+{"id":"360380365","name":"Cascades","difficulty":"advanced","path":[[406,169],[347,142],[324,133],[242,106],[144,72],[67,46]],"lit":false,"glade":false,"length_m":369,"drop_m":73,"maxSlope_deg":21},
+{"id":"360380366","name":"Gaudreau","difficulty":"easy","path":[[385,94],[467,58],[481,41],[485,25],[483,12],[466,-49],[458,-77],[445,-102],[389,-175],[311,-253],[272,-281],[223,-317],[176,-349],[147,-359],[103,-358],[27,-338],[-8,-350],[-53,-373],[-70,-377],[-96,-394],[-109,-396],[-166,-385],[-184,-383],[-276,-392],[-291,-392],[-301,-388],[-311,-382],[-343,-349],[-371,-313],[-392,-293],[-403,-291]],"lit":false,"glade":false,"length_m":1283,"drop_m":171,"maxSlope_deg":17},
+{"id":"360380367","name":"1a","difficulty":"intermediate","path":[[228,249],[217,293],[210,298],[205,298],[176,268],[161,227],[159,216]],"lit":false,"glade":false,"length_m":158,"drop_m":23,"maxSlope_deg":22},
+{"id":"360380368","name":"Pierre Ling","difficulty":"easy","path":[[401,185],[392,213],[354,284],[322,316],[266,411],[262,432],[255,500],[248,514],[204,538],[187,541],[162,537],[49,490],[28,474],[16,453],[-12,375],[-28,345],[-67,305],[-100,275],[-176,222],[-275,121],[-368,44],[-379,31],[-415,-39],[-478,-123],[-490,-136]],"lit":false,"glade":false,"length_m":1440,"drop_m":187,"maxSlope_deg":20},
+{"id":"360380369","name":"1","difficulty":"intermediate","path":[[159,216],[98,175],[26,102],[14,84],[5,70],[-17,57],[-48,47],[-72,11],[-85,-26]],"lit":false,"glade":false,"length_m":360,"drop_m":55,"maxSlope_deg":21},
+{"id":"361614144","name":"Ling","difficulty":"advanced","path":[[414,141],[354,90],[326,67],[299,51],[241,19],[195,1],[149,-18],[124,-29],[89,-44],[42,-63],[-19,-91],[-62,-116],[-91,-132]],"lit":true,"glade":false,"length_m":591,"drop_m":116,"maxSlope_deg":21},
+{"id":"361614896","name":"MRC d'Arthabaska","difficulty":"advanced","path":[[378,92],[371,5],[365,-11],[357,-22],[272,-78],[236,-105],[209,-123],[146,-151],[82,-179]],"lit":true,"glade":false,"length_m":445,"drop_m":86,"maxSlope_deg":19},
+{"id":"361615114","name":"Pente-école Deshardins","difficulty":"novice","path":[[-348,-404],[-392,-338]],"lit":false,"glade":false,"length_m":80,"drop_m":7,"maxSlope_deg":7},
+{"id":"397546851","name":"1b","difficulty":"intermediate","path":[[159,216],[147,148],[140,124],[127,107],[88,91],[75,74],[67,46]],"lit":false,"glade":false,"length_m":209,"drop_m":22,"maxSlope_deg":18},
+{"id":"397546852","name":"2a","difficulty":"intermediate","path":[[67,46],[45,63],[14,84]],"lit":false,"glade":false,"length_m":66,"drop_m":10,"maxSlope_deg":12},
+{"id":"397546853","name":"2b","difficulty":"intermediate","path":[[-85,-26],[-110,-27],[-140,3],[-167,0],[-207,-38]],"lit":false,"glade":false,"length_m":153,"drop_m":33,"maxSlope_deg":19},
+{"id":"397546854","name":"4a","difficulty":"intermediate","path":[[124,-29],[82,-179]],"lit":false,"glade":false,"length_m":158,"drop_m":26,"maxSlope_deg":13},
+{"id":"397546855","name":"4","difficulty":"advanced","path":[[89,-44],[56,-89],[-99,-211]],"lit":false,"glade":false,"length_m":259,"drop_m":52,"maxSlope_deg":22},
+{"id":"397546856","name":"5a","difficulty":"intermediate","path":[[236,-105],[217,-148],[194,-198],[122,-300],[97,-315],[56,-333],[27,-338]],"lit":false,"glade":false,"length_m":334,"drop_m":45,"maxSlope_deg":19},
+{"id":"397546857","name":"6a","difficulty":"easy","path":[[466,-49],[441,-61],[364,-91],[350,-95]],"lit":false,"glade":false,"length_m":126,"drop_m":13,"maxSlope_deg":16},
+{"id":"397546858","name":"7","difficulty":"intermediate","path":[[365,-11],[368,-34],[364,-54],[350,-95],[342,-119],[338,-151],[325,-193],[313,-217],[294,-240],[272,-281]],"lit":false,"glade":false,"length_m":297,"drop_m":54,"maxSlope_deg":19},
+{"id":"397546859","name":"La Côte à Georges","difficulty":"intermediate","path":[[347,142],[328,162],[307,176],[287,178],[272,190],[245,239],[228,249]],"lit":false,"glade":false,"length_m":169,"drop_m":21,"maxSlope_deg":14},
+{"id":"397546860","name":"Ling","difficulty":"intermediate","path":[[-91,-132],[-140,-157],[-193,-184],[-263,-215],[-388,-260],[-417,-274]],"lit":true,"glade":false,"length_m":362,"drop_m":64,"maxSlope_deg":17},
+{"id":"397546861","name":"MRC d'Arthabaska","difficulty":"intermediate","path":[[82,-179],[50,-205],[9,-228],[-24,-230],[-72,-223],[-99,-211],[-113,-205],[-193,-184]],"lit":true,"glade":false,"length_m":301,"drop_m":44,"maxSlope_deg":19},
+{"id":"397546863","name":"Victoriaville","difficulty":"intermediate","path":[[-207,-38],[-267,-62],[-374,-98],[-478,-123]],"lit":false,"glade":false,"length_m":288,"drop_m":46,"maxSlope_deg":17}
+]
+}

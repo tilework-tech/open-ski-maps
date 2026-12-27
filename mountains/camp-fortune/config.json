@@ -1,0 +1,520 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "camp-fortune",
+  "name": "Camp Fortune",
+  "slug": "camp-fortune",
+  "region": "Ice Coast",
+  "state": "Québec",
+  "country": "CA",
+  "website": "https://campfortune.com/en/trail-map/",
+  "center": [
+    45.50998,
+    -75.84808
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -75.85714,
+    45.50349,
+    -75.83507,
+    45.51853
+  ],
+  "elevation": {
+    "summit_m": 356,
+    "base_m": 169
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "lifts": {
+    "51127076": null,
+    "51127077": {
+      "name": "Meech",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "51127078": {
+      "name": "Skyline",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "51143229": {
+      "name": "Clifford",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "51148534": {
+      "name": "Pineault Quad",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "51148539": {
+      "name": "Pineault Triple",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "51207741": {
+      "name": "Tapis Magique",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "1366065713": {
+      "name": "Weekend carpet",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "trails": {
+    "52108321": {
+      "glade": true
+    },
+    "52108325": {
+      "glade": true
+    },
+    "455548019": {
+      "glade": true
+    },
+    "1155640576": {
+      "glade": true
+    },
+    "1155641349": {
+      "glade": true
+    },
+    "1473701129": {
+      "glade": true
+    }
+  },
+  "routes": {
+    "101403457": {
+      "name": "8",
+      "kind": "tour"
+    },
+    "135273504": {
+      "name": "15",
+      "kind": "tour"
+    },
+    "190367377": {
+      "name": "Sentier/Trail #1",
+      "kind": "tour"
+    },
+    "195419694": {
+      "name": "38",
+      "kind": "tour"
+    },
+    "256793948": {
+      "name": "8",
+      "kind": "tour"
+    },
+    "278785838": {
+      "name": "28",
+      "kind": "tour"
+    },
+    "278785839": {
+      "name": "18",
+      "kind": "tour"
+    },
+    "278992290": {
+      "name": "9",
+      "kind": "tour"
+    },
+    "278992292": {
+      "name": "12",
+      "kind": "tour"
+    },
+    "278994266": {
+      "name": "21",
+      "kind": "tour"
+    },
+    "278995439": {
+      "name": "28",
+      "kind": "tour"
+    },
+    "278995440": {
+      "name": "9",
+      "kind": "tour"
+    },
+    "294415463": {
+      "name": "22",
+      "kind": "tour"
+    },
+    "328446607": {
+      "name": "8",
+      "kind": "tour"
+    },
+    "328599689": {
+      "name": "17",
+      "kind": "tour"
+    },
+    "380169614": {
+      "name": "34",
+      "kind": "tour"
+    },
+    "386036524": {
+      "name": "Trail 47",
+      "kind": "tour"
+    },
+    "475099124": {
+      "name": "11",
+      "kind": "tour"
+    },
+    "503083104": {
+      "name": "32",
+      "kind": "tour"
+    },
+    "520896505": {
+      "name": "Carbide-Wilson",
+      "kind": "tour"
+    },
+    "543198528": {
+      "name": "19",
+      "kind": "tour"
+    },
+    "543198529": {
+      "name": "Ski tour · OSM 543198529",
+      "kind": "tour"
+    },
+    "543198530": {
+      "name": "34",
+      "kind": "tour"
+    },
+    "543198531": {
+      "name": "34",
+      "kind": "tour"
+    },
+    "543406584": {
+      "name": "21",
+      "kind": "tour"
+    },
+    "543406585": {
+      "name": "21",
+      "kind": "tour"
+    },
+    "543406586": {
+      "name": "20",
+      "kind": "tour"
+    },
+    "543406587": {
+      "name": "9",
+      "kind": "tour"
+    },
+    "543406588": {
+      "name": "9",
+      "kind": "tour"
+    },
+    "622495534": {
+      "name": "8",
+      "kind": "tour"
+    },
+    "625480924": {
+      "name": "32",
+      "kind": "tour"
+    },
+    "626048218": {
+      "name": "Trail 17 (winter only)",
+      "kind": "tour"
+    },
+    "631671700": {
+      "name": "20",
+      "kind": "tour"
+    },
+    "636440833": {
+      "name": "32",
+      "kind": "tour"
+    },
+    "636440834": {
+      "name": "32",
+      "kind": "tour"
+    },
+    "640411787": {
+      "name": "32",
+      "kind": "tour"
+    },
+    "640411788": {
+      "name": "32",
+      "kind": "tour"
+    },
+    "642352494": {
+      "name": "9",
+      "kind": "tour"
+    },
+    "653449265": {
+      "name": "23",
+      "kind": "tour"
+    },
+    "678543823": {
+      "name": "17",
+      "kind": "tour"
+    },
+    "781816734": {
+      "name": "17",
+      "kind": "tour"
+    },
+    "781906768": {
+      "name": "8",
+      "kind": "tour"
+    },
+    "795287039": {
+      "name": "Ski tour · OSM 795287039",
+      "kind": "tour"
+    },
+    "795287040": {
+      "name": "Ski tour · OSM 795287040",
+      "kind": "tour"
+    },
+    "810840496": {
+      "name": "Off-piste",
+      "kind": "tour"
+    },
+    "1130989840": {
+      "name": "9",
+      "kind": "tour"
+    },
+    "1130989843": {
+      "name": "9",
+      "kind": "tour"
+    },
+    "1130989844": {
+      "name": "9",
+      "kind": "tour"
+    },
+    "1130989846": {
+      "name": "11",
+      "kind": "tour"
+    },
+    "1130989847": {
+      "name": "11",
+      "kind": "tour"
+    },
+    "1130989848": {
+      "name": "17",
+      "kind": "tour"
+    },
+    "1130989849": {
+      "name": "8",
+      "kind": "tour"
+    },
+    "1130989850": {
+      "name": "17",
+      "kind": "tour"
+    },
+    "1130989851": {
+      "name": "23",
+      "kind": "tour"
+    },
+    "1130989852": {
+      "name": "17",
+      "kind": "tour"
+    },
+    "1130989853": {
+      "name": "17",
+      "kind": "tour"
+    },
+    "1171435927": {
+      "name": "Trail 47",
+      "kind": "tour"
+    },
+    "1171435928": {
+      "name": "Trail 47",
+      "kind": "tour"
+    },
+    "1171435930": {
+      "name": "Trail 47",
+      "kind": "tour"
+    },
+    "1171435931": {
+      "name": "Trail 47",
+      "kind": "tour"
+    },
+    "1317476258": {
+      "name": "17",
+      "kind": "tour"
+    },
+    "1317476259": {
+      "name": "17",
+      "kind": "tour"
+    },
+    "1530676273": {
+      "name": "Sentier/Trail #1",
+      "kind": "tour"
+    },
+    "1530676274": {
+      "name": "Sentier/Trail #1",
+      "kind": "tour"
+    },
+    "1561972931": {
+      "name": "11",
+      "kind": "tour"
+    }
+  },
+  "backcountry": {
+    "781906768": {
+      "accessLabel": "Hiking only · Marked no skiing"
+    },
+    "810840496": {
+      "accessLabel": "Access unverified · Observe closures"
+    }
+  },
+  "lodges": {
+    "273594641": {
+      "name": "Main Lodge",
+      "description": "Valley base in Gatineau Park.",
+      "dining": "Pub 1920 and the cafeteria are upstairs. Rentals and tickets are downstairs.",
+      "services": "300 chemin Dunlop, Chelsea",
+      "url": "https://campfortune.com/en/trail-map/"
+    },
+    "273595189": {
+      "name": "Skyline Lodge",
+      "description": "At the foot of Skyline.",
+      "dining": "Snacks, tickets, ski patrol and washrooms are available here.",
+      "services": "Skyline sector, Chelsea",
+      "url": "https://campfortune.com/en/trail-map/"
+    }
+  },
+  "places": {
+    "Skyline summit": {
+      "kind": "station",
+      "coordinates": [
+        45.507344,
+        -75.839762
+      ]
+    }
+  },
+  "roads": [
+    "Route 105",
+    "Chemin du Lac-Meech",
+    "Humdinger Road",
+    "Chemin Dunlop"
+  ],
+  "areas": [
+    {
+      "name": "Valley",
+      "coordinates": [
+        45.509062,
+        -75.851138
+      ]
+    },
+    {
+      "name": "Skyline",
+      "coordinates": [
+        45.512013,
+        -75.836627
+      ]
+    },
+    {
+      "name": "Summit",
+      "coordinates": [
+        45.507344,
+        -75.839762
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        -30,
+        -200
+      ],
+      "elevation_m": 233.8709677419355,
+      "eye": [
+        -1120,
+        2350,
+        -2430
+      ],
+      "icon": "peak",
+      "width_m": 4451,
+      "narrow": {
+        "target": [
+          60,
+          -120
+        ],
+        "elevation_m": 269.35483870967744,
+        "eye": [
+          -3850,
+          3150,
+          -2190
+        ]
+      }
+    },
+    {
+      "name": "Chalet",
+      "target": [
+        -244,
+        99
+      ],
+      "elevation_m": 233.8709677419355,
+      "eye": [
+        -258,
+        340,
+        -546
+      ],
+      "icon": "camera",
+      "width_m": 866
+    },
+    {
+      "name": "Pitch",
+      "target": [
+        0,
+        -80
+      ],
+      "elevation_m": 256.4516129032258,
+      "eye": [
+        -764,
+        2470,
+        -1618
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 3813
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        0,
+        -80
+      ],
+      "elevation_m": 256.4516129032258,
+      "eye": [
+        0,
+        4600,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 5750
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        45.507344,
+        -75.839762
+      ],
+      "elevation_m": 350
+    },
+    "base": {
+      "coordinates": [
+        45.509062,
+        -75.851138
+      ],
+      "elevation_m": 259
+    },
+    "nws": null
+  }
+}

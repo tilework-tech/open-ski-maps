@@ -1,0 +1,7 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"360382145","name":"Télésiège quadruple","path":[[295,188],[246,176],[163,156],[103,140],[50,127],[9,117],[-23,109],[-87,93],[-122,84],[-193,65],[-228,56],[-325,32],[-369,20],[-391,15],[-408,10]],"archetype":"quad","seats":4,"detachable":false,"rise_m":229,"minutes":5.6,"estimated":true,"terminal":"plain"}
+]
+}

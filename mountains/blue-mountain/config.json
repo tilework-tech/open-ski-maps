@@ -1,0 +1,286 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "blue-mountain",
+  "name": "Blue Mountain Ski Resort",
+  "slug": "blue-mountain",
+  "region": "Ice Coast",
+  "state": "Ontario",
+  "country": "CA",
+  "website": "https://www.bluemountain.ca",
+  "center": [
+    44.49902,
+    -80.31711
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -80.33393,
+    44.48774,
+    -80.3016,
+    44.51145
+  ],
+  "elevation": {
+    "summit_m": 453,
+    "base_m": 230
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "lifts": {
+    "196817583": {
+      "name": "Valley Express",
+      "archetype": "six",
+      "seats": 6,
+      "detachable": true,
+      "terminal": "plain"
+    },
+    "196948297": {
+      "name": "Southern Comfort Express",
+      "archetype": "six",
+      "seats": 6,
+      "detachable": true,
+      "terminal": "plain"
+    },
+    "196948487": {
+      "name": "Silver Bullet Express",
+      "archetype": "six",
+      "seats": 6,
+      "detachable": true,
+      "terminal": "plain"
+    },
+    "203677464": {
+      "name": "Explorer",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "203677465": {
+      "name": "Little Ripper",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "203677466": {
+      "name": "Voyageur Quad",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "203678534": {
+      "name": "Enchanted Forest",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "203679001": {
+      "name": "Easy Rider",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "203679003": {
+      "name": "Undergrad",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "203679005": {
+      "name": "Graduate Triple",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "203682385": {
+      "name": "North Rope",
+      "archetype": "surface",
+      "surface": "rope",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "203682388": {
+      "name": "Weider Express",
+      "archetype": "six",
+      "seats": 6,
+      "detachable": true,
+      "terminal": "plain"
+    },
+    "247107412": {
+      "name": "Orchard Express",
+      "archetype": "six",
+      "seats": 6,
+      "detachable": true,
+      "terminal": "plain"
+    }
+  },
+  "trails": {
+    "196816222": {
+      "difficulty": null
+    },
+    "1040653931": {
+      "difficulty": null
+    }
+  },
+  "routes": {
+    "976791091": {
+      "name": "Uphill · The Grind",
+      "kind": "tour"
+    }
+  },
+  "backcountry": {
+    "976791091": {
+      "accessLabel": "Ticket or season pass required · Check opening"
+    }
+  },
+  "lodges": {
+    "234950785": {
+      "name": "South Base Lodge",
+      "description": "South end, across from parking lot P1.",
+      "dining": "Use the south base to reach the Orchard area. Check resort conditions before choosing a return route.",
+      "services": "Blue Mountain Resort, The Blue Mountains",
+      "url": "https://www.bluemountain.ca"
+    }
+  },
+  "places": {
+    "Silver Bullet · Top": {
+      "kind": "station",
+      "coordinates": [
+        44.497166,
+        -80.321171
+      ]
+    }
+  },
+  "roads": [
+    "Grey Road 19",
+    "Scenic Caves Road",
+    "Blue Mountain Road",
+    "Gord Canning Drive",
+    "Highway 26",
+    "Jozo Weider Boulevard"
+  ],
+  "areas": [
+    {
+      "name": "Lodge",
+      "coordinates": [
+        44.497697,
+        -80.307139
+      ]
+    },
+    {
+      "name": "Summit",
+      "coordinates": [
+        44.497166,
+        -80.321171
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        18,
+        -32
+      ],
+      "elevation_m": 279.03225806451616,
+      "eye": [
+        2221,
+        1953,
+        -1835
+      ],
+      "icon": "peak",
+      "width_m": 4351,
+      "narrow": {
+        "target": [
+          61,
+          291
+        ],
+        "elevation_m": 216.4516129032258,
+        "eye": [
+          2477,
+          3165,
+          1624
+        ]
+      }
+    },
+    {
+      "name": "Lodge",
+      "target": [
+        794,
+        148
+      ],
+      "elevation_m": 262.90322580645164,
+      "eye": [
+        350,
+        540,
+        -752
+      ],
+      "icon": "camera",
+      "width_m": 1237
+    },
+    {
+      "name": "Pitch",
+      "target": [
+        -10,
+        40
+      ],
+      "elevation_m": 343.5483870967742,
+      "eye": [
+        0,
+        2650,
+        -1030
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 3554
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        -10,
+        40
+      ],
+      "elevation_m": 343.5483870967742,
+      "eye": [
+        0,
+        5100,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 6375
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        44.497166,
+        -80.321171
+      ],
+      "elevation_m": 447
+    },
+    "base": {
+      "coordinates": [
+        44.497697,
+        -80.307139
+      ],
+      "elevation_m": 234
+    },
+    "nws": null
+  },
+  "attribution": [
+    {
+      "text": "Lidar gaps filled from the Ontario DTM. Contains information licensed under the Open Government Licence – Ontario",
+      "url": "https://data.ontario.ca/dataset/ontario-digital-terrain-model-lidar-derived",
+      "license": "Open Government Licence – Ontario"
+    }
+  ]
+}

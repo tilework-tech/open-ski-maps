@@ -1,0 +1,199 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "cape-smokey",
+  "name": "Cape Smokey",
+  "slug": "cape-smokey",
+  "region": "Ice Coast",
+  "state": "Nova Scotia",
+  "country": "CA",
+  "website": "https://www.capesmokey.ca/",
+  "center": [
+    46.62386,
+    -60.42736
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -60.43272,
+    46.61738,
+    -60.4208,
+    46.62834
+  ],
+  "elevation": {
+    "summit_m": 287,
+    "base_m": 16
+  },
+  "lifts": {
+    "342537876": {
+      "name": "Atlantic Gondola",
+      "archetype": "gondola",
+      "seats": 6,
+      "detachable": true,
+      "terminal": "plain"
+    },
+    "342537881": {
+      "name": "J-Bar",
+      "archetype": "surface",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain",
+      "surface": "j-bar"
+    }
+  },
+  "trails": {
+    "391199706": {
+      "difficulty": null
+    },
+    "1469927113": {
+      "difficulty": null
+    },
+    "1469929003": {
+      "difficulty": null
+    },
+    "1469940614": {
+      "difficulty": null
+    },
+    "1469940615": {
+      "difficulty": null
+    }
+  },
+  "lodges": {
+    "342537902": {
+      "name": "Cape Smokey Lodge",
+      "description": "Near the Atlantic Gondola base on the Cabot Trail.",
+      "dining": "The Cape serves food in the main lodge. Check opening times with the resort.",
+      "services": "Ingonish Beach, NS",
+      "url": "https://www.capesmokey.ca/"
+    }
+  },
+  "places": {
+    "Atlantic Gondola · Top": {
+      "kind": "station",
+      "coordinates": [
+        46.620765,
+        -60.431656
+      ]
+    }
+  },
+  "roads": [
+    "Cabot Trail",
+    "Beach Road"
+  ],
+  "areas": [
+    {
+      "name": "Lodge",
+      "coordinates": [
+        46.627674,
+        -60.421994
+      ]
+    },
+    {
+      "name": "Summit",
+      "coordinates": [
+        46.620765,
+        -60.431656
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        89,
+        -19
+      ],
+      "elevation_m": 94.51612903225805,
+      "eye": [
+        1621,
+        1119,
+        -1556
+      ],
+      "icon": "peak",
+      "width_m": 3138,
+      "narrow": {
+        "target": [
+          61,
+          -36
+        ],
+        "elevation_m": 124.19354838709683,
+        "eye": [
+          1612,
+          1442,
+          -1243
+        ]
+      }
+    },
+    {
+      "name": "Lodge",
+      "target": [
+        425,
+        -380
+      ],
+      "elevation_m": 50,
+      "eye": [
+        540,
+        340,
+        -440
+      ],
+      "icon": "camera",
+      "width_m": 969
+    },
+    {
+      "name": "Pitch",
+      "target": [
+        30,
+        0
+      ],
+      "elevation_m": 166.1290322580645,
+      "eye": [
+        0,
+        2080,
+        -1230
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 3021
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        30,
+        0
+      ],
+      "elevation_m": 166.1290322580645,
+      "eye": [
+        0,
+        6450,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 8063
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        46.620765,
+        -60.431656
+      ],
+      "elevation_m": 285
+    },
+    "base": {
+      "coordinates": [
+        46.627494,
+        -60.421341
+      ],
+      "elevation_m": 16
+    },
+    "nws": null
+  },
+  "attribution": [
+    {
+      "text": "Lidar gaps filled from the GeoNOVA DEM. Contains information licensed under the Open Government Licence – Nova Scotia",
+      "url": "https://nsgi.novascotia.ca/datalocator/elevation/",
+      "license": "Open Government Licence – Nova Scotia"
+    }
+  ]
+}

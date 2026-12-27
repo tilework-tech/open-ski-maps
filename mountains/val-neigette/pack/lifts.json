@@ -1,0 +1,9 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"354183451","name":"Fil neige","path":[[-60,-369],[134,-351]],"archetype":"surface","surface":"rope","seats":1,"detachable":false,"rise_m":31,"minutes":1.4,"estimated":true,"terminal":"plain"},
+{"id":"354183452","name":"Télésiège quadruple","path":[[-203,-350],[-194,-308],[-184,-258],[-176,-216],[-168,-176],[-159,-134],[-147,-72],[-141,-43],[-130,13],[-114,92],[-106,131],[-94,191],[-70,307]],"archetype":"quad","seats":4,"detachable":false,"rise_m":176,"minutes":5.1,"estimated":true,"terminal":"plain"},
+{"id":"354183458","name":"Téléski double","path":[[-189,-367],[-84,-154],[61,139]],"archetype":"surface","surface":"t-bar","seats":2,"detachable":false,"rise_m":165,"minutes":4.3,"estimated":true,"terminal":"plain"}
+]
+}

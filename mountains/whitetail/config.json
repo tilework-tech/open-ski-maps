@@ -1,0 +1,228 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "whitetail",
+  "name": "Whitetail Resort",
+  "slug": "whitetail",
+  "region": "Ice Coast",
+  "state": "Pennsylvania",
+  "country": "US",
+  "website": "https://www.skiwhitetail.com/",
+  "center": [
+    39.74369,
+    -77.93768
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -77.94447,
+    39.73707,
+    -77.92934,
+    39.75125
+  ],
+  "elevation": {
+    "summit_m": 544,
+    "base_m": 249
+  },
+  "lifts": {
+    "91936350": {
+      "name": "Expert's Choice Quad",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "91936351": {
+      "name": "Whitetail Express Quad",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": true,
+      "terminal": "plain"
+    },
+    "91936352": {
+      "name": "EZ Rider Quad",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "91936951": {
+      "name": "U-Me Double",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "91936954": {
+      "name": "Lift Off Quad",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "94544751": {
+      "name": "First Class Magic Carpet",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "95024392": {
+      "name": "The Launching Pad",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "1222392101": {
+      "name": "Unnamed carpet",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "routes": {
+    "1373685699": {
+      "name": "Field Loop",
+      "kind": "hike"
+    },
+    "1373685706": {
+      "name": "North Spur",
+      "kind": "hike"
+    }
+  },
+  "lodges": {
+    "94749828": {
+      "name": "Base Lodge",
+      "description": "Lower base beside the ski parking area, below the Express.",
+      "dining": "Check resort hours for rental and dining service.",
+      "services": "Mercersburg, Pennsylvania",
+      "url": "https://www.skiwhitetail.com/"
+    }
+  },
+  "places": {
+    "Whitetail Express summit": {
+      "kind": "station",
+      "coordinates": [
+        39.747212,
+        -77.942872
+      ]
+    }
+  },
+  "roads": [
+    "Blairs Valley Road",
+    "Mountainside Drive",
+    "Blairs Ridge Drive"
+  ],
+  "areas": [
+    {
+      "name": "Base lodge",
+      "coordinates": [
+        39.741537,
+        -77.933118
+      ]
+    },
+    {
+      "name": "Summit",
+      "coordinates": [
+        39.747212,
+        -77.942872
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Whitetail",
+      "target": [
+        -25,
+        -15
+      ],
+      "elevation_m": 348.7096774193549,
+      "eye": [
+        2027,
+        1199,
+        534
+      ],
+      "width_m": 3019,
+      "narrow": {
+        "target": [
+          -15,
+          -15
+        ],
+        "elevation_m": 331.2903225806452,
+        "eye": [
+          2747,
+          1657,
+          425
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Expert’s Choice",
+      "target": [
+        -30,
+        -475
+      ],
+      "elevation_m": 406.7741935483871,
+      "eye": [
+        980,
+        740,
+        235
+      ],
+      "width_m": 1563,
+      "icon": "camera"
+    },
+    {
+      "name": "Learning area",
+      "target": [
+        137,
+        450
+      ],
+      "elevation_m": 327.4193548387097,
+      "eye": [
+        820,
+        510,
+        -190
+      ],
+      "width_m": 1230,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        10,
+        -25
+      ],
+      "elevation_m": 372.5806451612903,
+      "eye": [
+        1,
+        2500,
+        0
+      ],
+      "width_m": 3125,
+      "icon": "camera"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        39.747212,
+        -77.942872
+      ],
+      "elevation_m": 537
+    },
+    "base": {
+      "coordinates": [
+        39.74151,
+        -77.934378
+      ],
+      "elevation_m": 264
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/CTP/72,9/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KHGR/observations?limit=500",
+      "label": "NWS State College and KHGR"
+    }
+  }
+}

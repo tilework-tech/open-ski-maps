@@ -1,0 +1,32 @@
+[
+  {
+    "id": "parc-du-mont-saint-mathieu-1",
+    "targetType": "lodge",
+    "targetId": "1024911472",
+    "title": "Lakeside base",
+    "body": "The quad starts above Lac Saint-Mathieu. The resort lists 29 pistes and three lifts, including a beginner carpet. This map covers eight downhill ways and two lifts with recorded geometry.",
+    "category": "tip",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T13:20:00Z"
+  },
+  {
+    "id": "parc-du-mont-saint-mathieu-2",
+    "targetType": "lodge",
+    "targetId": "1024911472",
+    "title": "Climbing hours",
+    "body": "Use the designated snowshoe route or the signed climb under the chair during operating hours. Stay off the main runs while climbing.",
+    "category": "access",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T13:20:00Z"
+  },
+  {
+    "id": "parc-du-mont-saint-mathieu-3",
+    "targetType": "lodge",
+    "targetId": "1024911472",
+    "title": "Map limits",
+    "body": "Forest tracks may cross private land. Stream mapping may have gaps. Slope and cliff estimates have no field verification.",
+    "category": "hazard",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T13:20:00Z"
+  }
+]

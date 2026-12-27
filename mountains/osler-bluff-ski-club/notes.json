@@ -1,0 +1,32 @@
+[
+  {
+    "id": "osler-bluff-ski-club-1",
+    "targetType": "lodge",
+    "targetId": "60217026",
+    "category": "access",
+    "title": "Visiting Osler Bluff",
+    "body": "This private club requires a sponsoring member to reserve your visit in advance. Once confirmed, collect or purchase your ticket downstairs at the Main Clubhouse.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T12:04:00Z"
+  },
+  {
+    "id": "osler-bluff-ski-club-2",
+    "targetType": "lodge",
+    "targetId": "60217026",
+    "category": "tip",
+    "title": "Uphill lanes",
+    "body": "Use designated open lanes during operating hours only. Carry your member badge or guest ticket. The lanes lack verified geometry on this map.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T12:04:00Z"
+  },
+  {
+    "id": "osler-bluff-ski-club-3",
+    "targetType": "lodge",
+    "targetId": "60217026",
+    "category": "hazard",
+    "title": "Beyond the ski area",
+    "body": "Forest tracks may cross private land. Streams may be missing. Slope and cliff estimates have no field verification. Respect signs and closures.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T12:04:00Z"
+  }
+]

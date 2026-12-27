@@ -1,0 +1,284 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "station-du-mont-gleason",
+  "name": "Station du Mont Gleason",
+  "slug": "station-du-mont-gleason",
+  "region": "Ice Coast",
+  "state": "Québec",
+  "country": "CA",
+  "website": "https://www.montgleason.ca/",
+  "center": [
+    45.9284,
+    -71.95614
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -71.96345,
+    45.92303,
+    -71.94938,
+    45.93261
+  ],
+  "elevation": {
+    "summit_m": 348,
+    "base_m": 152
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "lifts": {
+    "258775866": {
+      "name": "Laurent-Lemaire",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "258775868": {
+      "name": "Double",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "258775870": {
+      "name": "Quadruple n° 1",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "258775871": null,
+    "258775873": {
+      "name": "Tapis-magique",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "397636237": {
+      "name": "Le Tube · Tapis",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "routes": {
+    "998425100": {
+      "name": "Sentier du Sommet",
+      "kind": "hike"
+    },
+    "998425101": {
+      "name": "Sentier de l'Ours",
+      "kind": "hike"
+    },
+    "998425102": {
+      "name": "Sentier des Chevreuils",
+      "kind": "hike"
+    },
+    "998425103": {
+      "name": "Sentier du Bûcheron",
+      "kind": "hike"
+    },
+    "998425104": {
+      "name": "Sentier de l'Érablière",
+      "kind": "hike"
+    },
+    "998425106": {
+      "name": "Sentier du Hameau",
+      "kind": "hike"
+    },
+    "998425107": {
+      "name": "Sentier du Paresseux",
+      "kind": "hike"
+    },
+    "998425108": {
+      "name": "Sentier du Bord-du-Lac",
+      "kind": "hike"
+    },
+    "998425109": {
+      "name": "Sentier du Chalet-du-Sommet",
+      "kind": "hike"
+    }
+  },
+  "backcountry": {
+    "998425100": {
+      "accessLabel": "Hiking path · Ski access unverified"
+    },
+    "998425101": {
+      "accessLabel": "Hiking path · Ski access unverified"
+    },
+    "998425102": {
+      "accessLabel": "Hiking path · Ski access unverified"
+    },
+    "998425103": {
+      "accessLabel": "Hiking path · Ski access unverified"
+    },
+    "998425104": {
+      "accessLabel": "Hiking path · Ski access unverified"
+    },
+    "998425106": {
+      "accessLabel": "Hiking path · Ski access unverified"
+    },
+    "998425107": {
+      "accessLabel": "Hiking path · Ski access unverified"
+    },
+    "998425108": {
+      "accessLabel": "Hiking path · Ski access unverified"
+    },
+    "998425109": {
+      "accessLabel": "Hiking path · Ski access unverified"
+    }
+  },
+  "lodges": {
+    "397546864": {
+      "name": "Chalet principal",
+      "description": "By the footbridge at the base. The building position is approximate.",
+      "dining": "Look for tickets beyond the bridge and rentals on the right.",
+      "services": "Tingwick · Centre-du-Québec",
+      "url": "https://www.montgleason.ca/"
+    },
+    "998417950": {
+      "name": "Chalet du Sommet",
+      "description": "Near La Côte à Georges. Approximate location.",
+      "dining": "Winter access by ski or snowshoe. Check hours before setting out.",
+      "services": "Upper mountain",
+      "url": "https://www.montgleason.ca/"
+    }
+  },
+  "places": {
+    "Sommet · Gleason": {
+      "kind": "station",
+      "coordinates": [
+        45.927078,
+        -71.951039
+      ]
+    }
+  },
+  "roads": [
+    "Route 116 Ouest",
+    "Route 116 Est",
+    "Chemin du Mont-Gleason",
+    "Chemin du Hameau",
+    "Chemin de Warwick"
+  ],
+  "areas": [
+    {
+      "name": "Chalet",
+      "coordinates": [
+        45.930441,
+        -71.961681
+      ]
+    },
+    {
+      "name": "Refuge",
+      "coordinates": [
+        45.926511,
+        -71.95317
+      ]
+    },
+    {
+      "name": "Sommet",
+      "coordinates": [
+        45.927078,
+        -71.951039
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        -52,
+        -45
+      ],
+      "elevation_m": 187.4193548387097,
+      "eye": [
+        -1605,
+        888,
+        -826
+      ],
+      "icon": "peak",
+      "width_m": 2515,
+      "narrow": {
+        "target": [
+          -61,
+          -40
+        ],
+        "elevation_m": 239.03225806451616,
+        "eye": [
+          -2110,
+          1170,
+          -940
+        ]
+      }
+    },
+    {
+      "name": "Chalet",
+      "target": [
+        -438,
+        -250
+      ],
+      "elevation_m": 153.22580645161293,
+      "eye": [
+        -389,
+        249,
+        -206
+      ],
+      "icon": "camera",
+      "width_m": 632
+    },
+    {
+      "name": "Pitch",
+      "target": [
+        -52,
+        -45
+      ],
+      "elevation_m": 240.32258064516128,
+      "eye": [
+        -1335,
+        1490,
+        -687
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2644
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        -52,
+        -45
+      ],
+      "elevation_m": 240.32258064516128,
+      "eye": [
+        0,
+        6400,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 8000
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        45.927078,
+        -71.951039
+      ],
+      "elevation_m": 347
+    },
+    "base": {
+      "coordinates": [
+        45.930441,
+        -71.961681
+      ],
+      "elevation_m": 166
+    },
+    "nws": null
+  }
+}

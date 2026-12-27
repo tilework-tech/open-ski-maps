@@ -1,0 +1,248 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "the-homestead",
+  "slug": "the-homestead",
+  "name": "The Homestead Ski Area",
+  "region": "Ice Coast",
+  "state": "Virginia",
+  "country": "US",
+  "website": "https://www.omnihotels.com/hotels/homestead-virginia/things-to-do/ski",
+  "center": [
+    37.99495,
+    -79.81926
+  ],
+  "bounds": [
+    -79.88756756620141,
+    37.94089399798191,
+    -79.75095243379859,
+    38.049006002018096
+  ],
+  "timezone": "America/New_York",
+  "projection": {
+    "origin": [
+      37.99495,
+      -79.81926
+    ],
+    "metersPerDegree": [
+      110996,
+      87838
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 928,
+    "base_m": 756
+  },
+  "stats": {
+    "lifts": 2,
+    "trails": 9,
+    "vertical_m": 172,
+    "trailLength_km": 2.9,
+    "easy": 4,
+    "intermediate": 7,
+    "advanced": 0,
+    "expert": 1,
+    "glades": 4,
+    "areas": 3,
+    "lit": 0,
+    "longestRun_m": 644
+  },
+  "nightSkiing": {
+    "available": null,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Mountain Lodge",
+      "point": [
+        -480,
+        -228
+      ]
+    },
+    {
+      "name": "Chair top",
+      "point": [
+        354,
+        384
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "The Homestead",
+      "target": [
+        -53,
+        30
+      ],
+      "elevation_m": 797.0967741935484,
+      "eye": [
+        -1420,
+        783,
+        174
+      ],
+      "width_m": 2039,
+      "narrow": {
+        "target": [
+          -48,
+          -34
+        ],
+        "elevation_m": 787.4193548387096,
+        "eye": [
+          -1300,
+          870,
+          -472
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Learning area",
+      "target": [
+        -342,
+        -155
+      ],
+      "elevation_m": 777.0967741935484,
+      "eye": [
+        -245,
+        309,
+        -379
+      ],
+      "width_m": 684,
+      "icon": "camera"
+    },
+    {
+      "name": "Upper Main",
+      "target": [
+        180,
+        234
+      ],
+      "elevation_m": 890,
+      "eye": [
+        -735,
+        482,
+        -560
+      ],
+      "width_m": 1303,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        -20,
+        50
+      ],
+      "elevation_m": 844.8387096774194,
+      "eye": [
+        0,
+        2280,
+        1
+      ],
+      "width_m": 2850,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        37.99149,
+        -79.81523
+      ],
+      "elevation_m": 928
+    },
+    "base": {
+      "coordinates": [
+        37.996662,
+        -79.824383
+      ],
+      "elevation_m": 756
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/RNK/75,102/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KHSP/observations?limit=500",
+      "label": "NWS Blacksburg and KHSP"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Forest gaps filled from ESA WorldCover 2021 v200",
+      "url": "https://esa-worldcover.org/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo · NWS Blacksburg and KHSP",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T12:48:18.291Z",
+    "by": "convert/convert.mjs",
+    "osm": "2026-12-27T12:35:21Z",
+    "elevation": [
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/WV_FEMA_R3_East_2016/TIFF/USGS_one_meter_x59y422_WV_FEMA_R3_East_2016.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/WV_FEMA_R3_East_2016/TIFF/USGS_one_meter_x59y421_WV_FEMA_R3_East_2016.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VA_West_Chesapeake_Bay_Watershed_Lidar_2017_B17/TIFF/USGS_1M_17_x59y421_VA_West_Chesapeake_Bay_Watershed_Lidar_2017_B17.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VA_West_Chesapeake_Bay_Watershed_Lidar_2017_B17/TIFF/USGS_1M_17_x60y421_VA_West_Chesapeake_Bay_Watershed_Lidar_2017_B17.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VA_West_Chesapeake_Bay_Watershed_Lidar_2017_B17/TIFF/USGS_1M_17_x59y420_VA_West_Chesapeake_Bay_Watershed_Lidar_2017_B17.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VA_West_Chesapeake_Bay_Watershed_Lidar_2017_B17/TIFF/USGS_1M_17_x59y422_VA_West_Chesapeake_Bay_Watershed_Lidar_2017_B17.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VA_West_Chesapeake_Bay_Watershed_Lidar_2017_B17/TIFF/USGS_1M_17_x60y420_VA_West_Chesapeake_Bay_Watershed_Lidar_2017_B17.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VA_West_Chesapeake_Bay_Watershed_Lidar_2017_B17/TIFF/USGS_1M_17_x60y422_VA_West_Chesapeake_Bay_Watershed_Lidar_2017_B17.tif"
+    ],
+    "warnings": [
+      "Operations and waits are illustrative. Check posted access and closures. Terrain alerts lack field verification."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

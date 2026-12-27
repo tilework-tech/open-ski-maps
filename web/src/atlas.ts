@@ -15,12 +15,17 @@ type Place = [string, number, number]
 const states: Place[] = [
   ['Québec', -73.03, 46.5],
   ['Ontario', -78.6, 45.35],
-  ['Maine', -68.7, 45.66],
+  ['Maine', -69.1, 45.3],
+  ['New Brunswick', -66.3, 46.6],
+  ['Nova Scotia', -63.3, 45.15],
+  ['Newfoundland and Labrador', -56, 48.6],
   ['New York', -75.65, 43.03],
   ['Pennsylvania', -77.6, 40.95],
+  ['Maryland', -76.75, 39.45],
   ['Virginia', -78.1, 37.3],
   ['West Virginia', -81, 38.75],
   ['North Carolina', -79.2, 35.55],
+  ['Tennessee', -86.4, 35.85],
   ['Vermont', -72.64, 44.8],
   ['New Hampshire', -71.44, 43.55],
   ['Massachusetts', -71.55, 42.22],
@@ -51,6 +56,16 @@ const cities: Place[] = [
   ['Harrisburg', -76.88, 40.27],
   ['Burlington', -73.21, 44.48],
   ['Bangor', -68.77, 44.8],
+  ['Fredericton', -66.64, 45.96],
+  ['Halifax', -63.58, 44.65],
+  ['Moncton', -64.78, 46.09],
+  ['Corner Brook', -57.95, 48.95],
+  ['Sydney', -60.19, 46.14],
+  ['Gaspé', -64.48, 48.83],
+  ['Knoxville', -83.92, 35.96],
+  ['Baltimore', -76.61, 39.29],
+  ['Barrie', -79.69, 44.39],
+  ['North Bay', -79.46, 46.31],
   ['Saguenay', -71.07, 48.43],
   ['Rimouski', -68.52, 48.45],
   ['Sherbrooke', -71.89, 45.4],
@@ -89,8 +104,13 @@ export function atlas(root: HTMLElement, choose: (m: Mountain) => void, regionCh
     min = 1,
     frame = 0,
     active = ''
-  const screen = (p: Point) => ({ x: (p.x - cam.x) * cam.z + w / 2, y: (p.y - cam.y) * cam.z + h / 2 })
-  const fit = (ps: Point[]) => {
+  const screen = (p: Point, { x, y, z } = cam) => ({ x: (p.x - x) * z + w / 2, y: (p.y - y) * z + h / 2 })
+  const pinsIn = (view: Camera) =>
+    cluster(
+      points.map((p) => ({ ...screen(p, view), p })),
+      w < 520 ? 44 : 51,
+    )
+  const fit = (ps: typeof points) => {
     const xs = ps.map((p) => p.x),
       ys = ps.map((p) => p.y)
     const l = Math.min(...xs),
@@ -98,17 +118,20 @@ export function atlas(root: HTMLElement, choose: (m: Mountain) => void, regionCh
       t = Math.min(...ys),
       b = Math.max(...ys)
     let view: Camera
-    // Keep pins out from under the zoom buttons. Move the map down if there is room, or left.
+    // Keep pins whole and out from under the zoom buttons. Move the map down if there is
+    // room, or left. A pin can also merge with neighbors past the edge, so try right too.
     for (const [right, top] of [
       [0, 0],
       [0, 110],
       [52, 0],
+      [-52, 0],
+      [-52, 110],
     ]) {
       // At least 50 miles across, so that a region with one mountain still shows where it is.
-      const z = Math.min((w - 95 - right) / Math.max(90, r - l), (h - 144 - top) / Math.max(60, b - t))
+      const z = Math.min((w - 95 - Math.abs(right)) / Math.max(90, r - l), (h - 144 - top) / Math.max(60, b - t))
       view = bound({ x: (l + r + right / z) / 2, y: (t + b - top / z) / 2, z }, 0)
-      const { x, y } = view
-      if (!ps.some((p) => (p.x - x) * z + w / 2 > w - 76 && (p.y - y) * z + h / 2 < 164)) break
+      const shown = pinsIn(view).filter(({ members }) => members.some(({ p }) => ps.includes(p)))
+      if (shown.every(({ x, y }) => x > 22 && x < w - 22 && y > 22 && y < h - 22 && (x < w - 76 || y > 164))) break
     }
     return view!
   }
@@ -119,11 +142,7 @@ export function atlas(root: HTMLElement, choose: (m: Mountain) => void, regionCh
     const miles =
       (80 * 69.09) / Math.cosh(Math.PI * (1 - (2 * (cam.y / 256 + image.north)) / 128)) / ((cam.z * 32768) / 360)
     scale.textContent = (miles >= 10 ? Math.round(miles) : miles.toFixed(1)) + ' mi'
-    const groups = cluster(
-      points.map((p) => ({ ...screen(p), m: p.m })),
-      w < 520 ? 44 : 51,
-    )
-    const visible = groups.filter((p) => p.x >= -15 && p.x < w + 15 && p.y >= -15 && p.y < h + 15)
+    const visible = pinsIn(cam).filter((p) => p.x >= -15 && p.x < w + 15 && p.y >= -15 && p.y < h + 15)
     const occupied = visible.map((p) => ({ x: p.x, y: p.y, width: 48 }))
     function space(x: number, y: number, width: number) {
       if (
@@ -141,24 +160,24 @@ export function atlas(root: HTMLElement, choose: (m: Mountain) => void, regionCh
       ...visible.map(({ x, y, members }) => {
         const b = document.createElement('button'),
           group = members.length > 1
-        const m = members[0].m,
-          live = members.some((p) => p.m.status === 'live')
+        const m = members[0].p.m,
+          live = members.some(({ p }) => p.m.status === 'live')
         b.className =
           (group ? 'cluster' : 'pin') +
           ' ' +
-          (live ? 'live' : members.some((p) => p.m.status === 'queued') ? 'queued' : 'planned')
+          (live ? 'live' : members.some(({ p }) => p.m.status === 'queued') ? 'queued' : 'planned')
         b.style.left = x + 'px'
         b.style.top = y + 'px'
         b.setAttribute(
           'aria-label',
           group
-            ? members.length + ' mountains · ' + members.map((p) => p.m.name).join(', ')
+            ? members.length + ' mountains · ' + members.map(({ p }) => p.m.name).join(', ')
             : m.name + ' · ' + (live ? '3D Live' : 'Contribute'),
         )
         b.innerHTML = group ? String(members.length) : icon('mountain')
         if (live || (!group && cam.z > min * 4)) {
           const labelName = group
-            ? members.find((p) => p.m.status === 'live')!.m.name + ' +' + (members.length - 1)
+            ? members.find(({ p }) => p.m.status === 'live')!.p.m.name + ' +' + (members.length - 1)
             : m.name
           const width = 16 + labelName.length * 7
           if (space(x, y + 38, width) || space(x, y - 38, width)) {
@@ -174,7 +193,7 @@ export function atlas(root: HTMLElement, choose: (m: Mountain) => void, regionCh
               ' mountains · Zoom in\n' +
               members
                 .slice(0, 3)
-                .map((p) => p.m.name)
+                .map(({ p }) => p.m.name)
                 .join(', ') +
               (members.length > 3 ? '…' : '')
             : m.name +

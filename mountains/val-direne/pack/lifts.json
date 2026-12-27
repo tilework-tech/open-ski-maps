@@ -1,0 +1,8 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"305616004","name":"Quadruple","path":[[446,506],[374,430],[337,392],[292,345],[249,300],[201,250],[149,195],[94,138],[33,75],[-32,7],[-89,-52],[-165,-132]],"archetype":"quad","seats":4,"detachable":false,"rise_m":244,"minutes":6.7,"estimated":true,"terminal":"plain"},
+{"id":"354178147","name":"T-bar","path":[[451,487],[-141,-155]],"archetype":"surface","surface":"t-bar","seats":2,"detachable":false,"rise_m":243,"minutes":6.6,"estimated":true,"terminal":"plain"}
+]
+}

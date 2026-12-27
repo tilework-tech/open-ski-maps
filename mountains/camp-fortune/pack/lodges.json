@@ -1,0 +1,28 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"lodges": [
+{"id":"lodge-way-273594641","name":"Main Lodge","point":[-239,102],"description":"Valley base in Gatineau Park.","dining":"Pub 1920 and the cafeteria are upstairs. Rentals and tickets are downstairs.","services":"300 chemin Dunlop, Chelsea","url":"https://campfortune.com/en/trail-map/"},
+{"id":"lodge-way-273595189","name":"Skyline Lodge","point":[895,-226],"description":"At the foot of Skyline.","dining":"Snacks, tickets, ski patrol and washrooms are available here.","services":"Skyline sector, Chelsea","url":"https://campfortune.com/en/trail-map/"}
+],
+"places": [
+{"id":"station-51127078","name":"Skyline summit","kind":"station","point":[650,293]}
+],
+"buildings": [
+{"name":"Main Lodge","path":[[-272,88],[-223,76],[-217,101],[-232,104],[-229,117],[-263,125],[-272,88]]},
+{"name":"Skyline Lodge","path":[[892,-236],[904,-230],[898,-217],[886,-223],[892,-236]]},
+{"name":"Ski Patrol First Aid","path":[[-427,95],[-420,103],[-449,132],[-457,124],[-427,95]]},
+{"path":[[-472,159],[-467,166],[-473,169],[-478,163],[-472,159]]},
+{"path":[[-395,175],[-391,183],[-400,188],[-404,179],[-395,175]]},
+{"name":"Chelsea Nordiq","path":[[-895,315],[-895,324],[-906,324],[-907,316],[-895,315]]},
+{"path":[[-174,-313],[-172,-300],[-143,-305],[-145,-318],[-174,-313]]},
+{"path":[[-904,424],[-892,433],[-881,416],[-893,408],[-904,424]]},
+{"path":[[-203,313],[-195,312],[-194,323],[-202,324],[-203,313]]},
+{"path":[[950,-197],[955,-194],[957,-197],[952,-201],[950,-197]]},
+{"path":[[664,315],[671,319],[678,306],[671,302],[664,315]]},
+{"path":[[-363,78],[-360,80],[-367,86],[-369,84],[-363,78]]},
+{"path":[[-368,86],[-375,93],[-373,95],[-376,99],[-374,100],[-362,89],[-364,86],[-366,88],[-368,86]]},
+{"path":[[-229,19],[-218,22],[-225,42],[-236,38],[-229,19]]},
+{"path":[[-465,156],[-470,159],[-467,164],[-462,161],[-465,156]]}
+]
+}

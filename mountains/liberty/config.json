@@ -1,0 +1,249 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "liberty",
+  "name": "Liberty Mountain Resort",
+  "slug": "liberty",
+  "region": "Ice Coast",
+  "state": "Pennsylvania",
+  "country": "US",
+  "website": "https://www.libertymountainresort.com/",
+  "center": [
+    39.75909,
+    -77.36847
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -77.37538,
+    39.75461,
+    -77.36197,
+    39.76472
+  ],
+  "elevation": {
+    "summit_m": 355,
+    "base_m": 178
+  },
+  "lifts": {
+    "256655964": {
+      "name": "Alpine Quad",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "256655965": {
+      "name": "Dipsy Quad",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "256655966": {
+      "name": "First Class Carpet",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "256655967": {
+      "name": "First Class Quad",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "256655968": {
+      "name": "Snow Cat Alley",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "256656001": null,
+    "256656002": {
+      "name": "Eastwind Quad",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "256656003": {
+      "name": "Strata Quad",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "670049360": {
+      "name": "Terrain Park J-Bar",
+      "archetype": "surface",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain",
+      "surface": "j-bar"
+    }
+  },
+  "routes": {
+    "11799018": {
+      "name": "Strawberry Hill Trail",
+      "kind": "hike"
+    },
+    "768278852": {
+      "name": "Middle Creek Trail",
+      "kind": "hike"
+    },
+    "771371287": {
+      "name": "Foothills Trail",
+      "kind": "hike"
+    },
+    "771371290": {
+      "name": "Copper Run Trail",
+      "kind": "hike"
+    },
+    "1432622726": {
+      "name": "Strawberry Hill Trail",
+      "kind": "hike"
+    },
+    "1432622727": {
+      "name": "Strawberry Hill Trail",
+      "kind": "hike"
+    }
+  },
+  "lodges": {
+    "390254965": {
+      "name": "Alpine Lodge",
+      "description": "At the foot of the front slopes beside the courtyard.",
+      "dining": "Check the resort schedule for tickets and rentals.",
+      "services": "Carroll Valley, Pennsylvania",
+      "url": "https://www.libertymountainresort.com/"
+    }
+  },
+  "places": {
+    "Strata summit": {
+      "kind": "station",
+      "coordinates": [
+        39.756037,
+        -77.369123
+      ]
+    }
+  },
+  "roads": [
+    "West Main Street",
+    "Waynesboro Pike",
+    "Catoctin Mountain Highway",
+    "Fairfield Road",
+    "Sanders Road",
+    "Country Club Trail"
+  ],
+  "areas": [
+    {
+      "name": "Alpine Lodge",
+      "coordinates": [
+        39.76353,
+        -77.37539
+      ]
+    },
+    {
+      "name": "Summit",
+      "coordinates": [
+        39.756037,
+        -77.369123
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Liberty",
+      "target": [
+        -58,
+        -74
+      ],
+      "elevation_m": 271.93548387096774,
+      "eye": [
+        316,
+        1299,
+        -1421
+      ],
+      "icon": "peak",
+      "width_m": 2439,
+      "narrow": {
+        "target": [
+          -101,
+          -110
+        ],
+        "elevation_m": 202.90322580645164,
+        "eye": [
+          -706,
+          712,
+          -1200
+        ]
+      }
+    },
+    {
+      "name": "Front side",
+      "target": [
+        -280,
+        -255
+      ],
+      "elevation_m": 251.29032258064518,
+      "eye": [
+        -455,
+        510,
+        -590
+      ],
+      "icon": "camera",
+      "width_m": 1129
+    },
+    {
+      "name": "Eastwind",
+      "target": [
+        236,
+        230
+      ],
+      "elevation_m": 291.93548387096774,
+      "eye": [
+        690,
+        510,
+        30
+      ],
+      "icon": "camera",
+      "width_m": 1073
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        -24,
+        -98
+      ],
+      "elevation_m": 262.90322580645164,
+      "eye": [
+        0,
+        1660,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 2075
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        39.756037,
+        -77.369123
+      ],
+      "elevation_m": 355
+    },
+    "base": {
+      "coordinates": [
+        39.762314,
+        -77.374877
+      ],
+      "elevation_m": 178
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/CTP/92,12/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KHGR/observations?limit=500",
+      "label": "NWS State College and KHGR"
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"lodges": [
+{"id":"lodge-way-441519376","name":"Chalet Ski Chantecler","point":[-85,-439],"description":"Between the learning slope and chair A at the base.","dining":"The ski shop is near customer service. Bring change for the indoor lockers.","services":"432 chemin du Mont-Loup-Garou, Sainte-Adèle","url":"https://www.skichantecler.com/plan-des-pistes/"}
+],
+"places": [
+{"id":"station-258791051","name":"B summit","kind":"station","point":[-171,316]}
+],
+"buildings": [
+{"name":"Chalet Ski Chantecler","path":[[-105,-427],[-97,-435],[-100,-438],[-90,-449],[-87,-446],[-59,-476],[-43,-461],[-85,-417],[-89,-421],[-93,-416],[-105,-427]]},
+{"path":[[-86,218],[-86,222],[-83,222],[-83,221],[-83,218],[-86,218]]},
+{"path":[[-83,218],[-83,221],[-81,221],[-81,217],[-83,217],[-83,218]]},
+{"path":[[-16,-314],[-15,-306],[-10,-307],[-11,-314],[-16,-314]]},
+{"path":[[-61,-402],[-62,-395],[-56,-394],[-55,-401],[-61,-402]]},
+{"path":[[-67,-398],[-68,-393],[-64,-392],[-63,-397],[-67,-398]]},
+{"path":[[-52,-402],[-53,-398],[-50,-397],[-49,-401],[-52,-402]]},
+{"path":[[21,-464],[20,-461],[27,-459],[28,-463],[27,-463],[24,-464],[21,-464]]},
+{"path":[[30,-461],[29,-457],[31,-457],[33,-456],[34,-460],[32,-461],[30,-461]]}
+]
+}

@@ -1,0 +1,8 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"305582400","name":"Quad principal","path":[[-798,503],[-706,442],[-667,416],[-620,385],[-525,322],[-476,290],[-367,232],[-329,205],[-315,194],[-218,121],[-87,34],[3,-25],[90,-82],[166,-132],[272,-201],[297,-217],[375,-269],[468,-330],[536,-374],[597,-415],[688,-475],[741,-509],[785,-539]],"archetype":"quad","seats":4,"detachable":false,"rise_m":447,"minutes":14.2,"estimated":true,"terminal":"plain"},
+{"id":"305582401","name":"T-bar","path":[[-589,711],[-418,920]],"archetype":"surface","surface":"t-bar","seats":2,"detachable":false,"rise_m":39,"minutes":2,"estimated":true,"terminal":"plain"}
+]
+}

@@ -1,0 +1,225 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "poley-mountain",
+  "name": "Poley Mountain Ski Area",
+  "slug": "poley-mountain",
+  "region": "Ice Coast",
+  "state": "New Brunswick",
+  "country": "CA",
+  "website": "https://www.poleymountain.com/",
+  "center": [
+    45.67726,
+    -65.37882
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -65.38487,
+    45.67255,
+    -65.37158,
+    45.68244
+  ],
+  "elevation": {
+    "summit_m": 283,
+    "base_m": 86
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "lifts": {
+    "257027285": {
+      "name": "Quad Chair",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "257027286": {
+      "name": "Alpine Triple",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "257027287": {
+      "name": "Wonder Carpet",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "321221891": {
+      "name": "East platter · Unconfirmed",
+      "archetype": "surface",
+      "surface": "platter",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "321222349": {
+      "name": "Platter tow",
+      "archetype": "surface",
+      "surface": "platter",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "trails": {
+    "320037767": {
+      "difficulty": null
+    }
+  },
+  "routes": {
+    "305565243": {
+      "name": "Uphill · Orion’s Way to Huff & Puff",
+      "kind": "tour"
+    },
+    "321221893": {
+      "name": "Backcountry descent",
+      "kind": "tour"
+    },
+    "1451619978": {
+      "name": "Uphill · Orion’s Way to Huff & Puff",
+      "kind": "tour"
+    }
+  },
+  "backcountry": {
+    "321221893": {
+      "accessLabel": "Mapped as backcountry · Check access with patrol"
+    }
+  },
+  "lodges": {
+    "935880365": {
+      "name": "Poley Mountain Lodge",
+      "description": "Beside the main car park in Waterford.",
+      "dining": "Slope Side Bar & Restaurant inside. Ticket pickup kiosk outside.",
+      "services": "69 Poley Mountain Road, Waterford, NB",
+      "url": "https://www.poleymountain.com/"
+    }
+  },
+  "places": {
+    "Quad Chair · Top": {
+      "kind": "station",
+      "coordinates": [
+        45.675928,
+        -65.376523
+      ]
+    }
+  },
+  "roads": [
+    "Poley Mountain Road",
+    "Waterford Road"
+  ],
+  "areas": [
+    {
+      "name": "Lodge",
+      "coordinates": [
+        45.679896,
+        -65.38131
+      ]
+    },
+    {
+      "name": "Summit",
+      "coordinates": [
+        45.675928,
+        -65.376523
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        -71,
+        -52
+      ],
+      "elevation_m": 183.5483870967742,
+      "eye": [
+        -1421,
+        1127,
+        -529
+      ],
+      "icon": "peak",
+      "width_m": 2362,
+      "narrow": {
+        "target": [
+          -99,
+          -121
+        ],
+        "elevation_m": 191.93548387096774,
+        "eye": [
+          -1020,
+          1240,
+          -1534
+        ]
+      }
+    },
+    {
+      "name": "Lodge",
+      "target": [
+        -195,
+        -294
+      ],
+      "elevation_m": 119.0322580645161,
+      "eye": [
+        -350,
+        310,
+        -220
+      ],
+      "icon": "camera",
+      "width_m": 646
+    },
+    {
+      "name": "Pitch",
+      "target": [
+        40,
+        -10
+      ],
+      "elevation_m": 183.5483870967742,
+      "eye": [
+        0,
+        2180,
+        -1050
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 3025
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        0,
+        0
+      ],
+      "elevation_m": 183.5483870967742,
+      "eye": [
+        0,
+        6500,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 8125
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        45.675928,
+        -65.376523
+      ],
+      "elevation_m": 283
+    },
+    "base": {
+      "coordinates": [
+        45.681912,
+        -65.381207
+      ],
+      "elevation_m": 86
+    },
+    "nws": null
+  }
+}

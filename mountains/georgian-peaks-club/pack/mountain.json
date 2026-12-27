@@ -1,0 +1,252 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "georgian-peaks-club",
+  "slug": "georgian-peaks-club",
+  "name": "Georgian Peaks Club",
+  "region": "Ice Coast",
+  "state": "Ontario",
+  "country": "CA",
+  "website": "https://www.georgianpeaks.com/",
+  "center": [
+    44.53061,
+    -80.37678
+  ],
+  "bounds": [
+    -80.45226309178743,
+    44.476615777381824,
+    -80.30129690821256,
+    44.58460422261818
+  ],
+  "timezone": "America/Toronto",
+  "projection": {
+    "origin": [
+      44.53061,
+      -80.37678
+    ],
+    "metersPerDegree": [
+      111123,
+      79488
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 434,
+    "base_m": 184
+  },
+  "stats": {
+    "lifts": 5,
+    "trails": 21,
+    "vertical_m": 250,
+    "trailLength_km": 7.7,
+    "easy": 2,
+    "intermediate": 14,
+    "advanced": 3,
+    "expert": 2,
+    "glades": 0,
+    "lit": 0,
+    "longestRun_m": 1198
+  },
+  "nightSkiing": {
+    "available": null,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Lodge",
+      "point": [
+        -98,
+        -515
+      ]
+    },
+    {
+      "name": "Summit",
+      "point": [
+        -213,
+        617
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        -27,
+        -29
+      ],
+      "elevation_m": 278.38709677419354,
+      "eye": [
+        161,
+        1623,
+        -2168
+      ],
+      "icon": "peak",
+      "width_m": 3391,
+      "narrow": {
+        "target": [
+          10,
+          -62
+        ],
+        "elevation_m": 266.1290322580645,
+        "eye": [
+          1267,
+          1536,
+          -1181
+        ]
+      }
+    },
+    {
+      "name": "Lodge",
+      "target": [
+        -92,
+        -510
+      ],
+      "elevation_m": 191.93548387096774,
+      "eye": [
+        350,
+        540,
+        -752
+      ],
+      "icon": "camera",
+      "width_m": 1237
+    },
+    {
+      "name": "Pitch",
+      "target": [
+        0,
+        0
+      ],
+      "elevation_m": 301.61290322580646,
+      "eye": [
+        0,
+        1460,
+        -1030
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2233
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        0,
+        0
+      ],
+      "elevation_m": 301.61290322580646,
+      "eye": [
+        0,
+        4100,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 5125
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        44.525058,
+        -80.37946
+      ],
+      "elevation_m": 434
+    },
+    "base": {
+      "coordinates": [
+        44.535245,
+        -80.378013
+      ],
+      "elevation_m": 187
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Forest gaps filled from ESA WorldCover 2021 v200",
+      "url": "https://esa-worldcover.org/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Lidar from NRCan HRDEM. Contains information licensed under the Open Government Licence – Canada",
+      "url": "https://open.canada.ca/data/dataset/957782bf-847c-4644-a757-e383c0057995",
+      "license": "OGL-Canada-2.0"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS",
+      "url": "https://registry.opendata.aws/terrain-tiles/"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Lidar gaps filled from the Ontario DTM. Contains information licensed under the Open Government Licence – Ontario",
+      "url": "https://data.ontario.ca/dataset/ontario-digital-terrain-model-lidar-derived",
+      "license": "Open Government Licence – Ontario"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T12:00:00.000Z",
+    "by": "convert/convert.mjs",
+    "osm": "2026-12-27T11:53:00Z",
+    "elevation": [
+      "https://canelevation-dem.s3.ca-central-1.amazonaws.com/hrdem-lidar/ON-Lake_Huron_2022-1m-dtm.tif",
+      "https://canelevation-dem.s3.ca-central-1.amazonaws.com/hrdem-lidar/ON-Georgian_Bay_2022-1m-dtm.tif",
+      "https://canelevation-dem.s3.ca-central-1.amazonaws.com/hrdem-lidar/ON-Huron_GeorgianBay_spring_2023-1m-dtm.tif",
+      "https://canelevation-dem.s3.ca-central-1.amazonaws.com/hrdem-lidar/NRCAN-Collingwood-1m-dtm.tif",
+      "https://ws.geoservices.lrc.gov.on.ca/arcgis5/rest/services/Elevation/Ontario_DTM_LidarDerived/ImageServer/exportImage?bbox=546396%2C4931956%2C547630%2C4932756&bboxSR=26917&imageSR=26917&size=1234%2C800&format=tiff&pixelType=F32&interpolation=RSP_BilinearInterpolation&f=image",
+      "https://ws.geoservices.lrc.gov.on.ca/arcgis5/rest/services/Elevation/Ontario_DTM_LidarDerived/ImageServer/exportImage?bbox=547640%2C4931774%2C548668%2C4932034&bboxSR=26917&imageSR=26917&size=1028%2C260&format=tiff&pixelType=F32&interpolation=RSP_BilinearInterpolation&f=image"
+    ],
+    "warnings": [
+      "Status and waits are illustrative. Terrain flags and winter route access are unverified."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

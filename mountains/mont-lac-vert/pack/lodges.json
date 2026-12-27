@@ -1,0 +1,13 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"lodges": [
+{"id":"lodge-way-1170969086","name":"Chalet du Mont Lac-Vert","point":[141,-574],"description":"At the foot of the two parallel chairlifts in Hébertville.","dining":"Ticket counter, ski school and cafeteria at the base.","services":"173 chemin du Vallon, Hébertville, QC","url":"https://www.montlacvert.com/"}
+],
+"places": [
+{"id":"station-354195587","name":"Triple ouest · Top","kind":"station","point":[80,326]}
+],
+"buildings": [
+{"name":"Chalet du Mont Lac-Vert","path":[[127,-591],[120,-567],[155,-556],[162,-581],[127,-591]]}
+]
+}

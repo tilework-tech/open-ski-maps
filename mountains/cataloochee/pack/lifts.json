@@ -1,0 +1,11 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"256764253","name":"Beginner's Luck","path":[[-129,-383],[-151,-355]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":5,"minutes":0.9,"estimated":true,"terminal":"plain"},
+{"id":"256764254","name":"Easy Way","path":[[-121,-393],[-130,-345],[-141,-286],[-154,-215],[-166,-148],[-179,-81]],"archetype":"triple","seats":3,"detachable":false,"rise_m":38,"minutes":2.3,"estimated":true,"terminal":"plain"},
+{"id":"256764255","name":"Wolf Creek Hollow","path":[[-43,-350],[-59,-309]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":5,"minutes":1,"estimated":true,"terminal":"plain"},
+{"id":"256764256","name":"Omigosh","path":[[-32,-384],[-27,-366],[-4,-277],[10,-220],[19,-188],[48,-74],[74,28],[92,96],[124,222],[148,313],[161,365],[174,417]],"archetype":"quad","seats":4,"detachable":false,"rise_m":220,"minutes":6.2,"estimated":true,"terminal":"plain"},
+{"id":"256764257","name":"Rock Island Line","path":[[-9,-383],[9,-307],[25,-237],[40,-174],[67,-61],[90,41],[114,143],[132,218]],"archetype":"quad","seats":4,"detachable":false,"rise_m":151,"minutes":4.6,"estimated":true,"terminal":"plain"}
+]
+}

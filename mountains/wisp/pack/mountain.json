@@ -1,0 +1,265 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "wisp",
+  "slug": "wisp",
+  "name": "Wisp Resort",
+  "region": "Ice Coast",
+  "state": "Maryland",
+  "country": "US",
+  "website": "https://www.wispresort.com/",
+  "center": [
+    39.54986,
+    -79.372
+  ],
+  "bounds": [
+    -79.44180640357409,
+    39.49581860429089,
+    -79.30219359642591,
+    39.603901395709116
+  ],
+  "timezone": "America/New_York",
+  "projection": {
+    "origin": [
+      39.54986,
+      -79.372
+    ],
+    "metersPerDegree": [
+      111026,
+      85952
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 946,
+    "base_m": 750
+  },
+  "stats": {
+    "lifts": 12,
+    "trails": 34,
+    "vertical_m": 196,
+    "trailLength_km": 16.3,
+    "easy": 10,
+    "intermediate": 14,
+    "advanced": 10,
+    "expert": 0,
+    "glades": 0,
+    "lit": 0,
+    "longestRun_m": 1253
+  },
+  "nightSkiing": {
+    "available": null,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "McHenry",
+      "point": [
+        775,
+        -762
+      ]
+    },
+    {
+      "name": "Hotel",
+      "point": [
+        724,
+        -847
+      ]
+    },
+    {
+      "name": "Summit",
+      "point": [
+        203,
+        32
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Wisp",
+      "target": [
+        203,
+        220
+      ],
+      "elevation_m": 715.1612903225806,
+      "eye": [
+        1893,
+        1629,
+        -2102
+      ],
+      "width_m": 4080,
+      "narrow": {
+        "target": [
+          140,
+          190
+        ],
+        "elevation_m": 810,
+        "eye": [
+          2940,
+          2290,
+          -3160
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Front Side",
+      "target": [
+        556,
+        -342
+      ],
+      "elevation_m": 826.1290322580645,
+      "eye": [
+        955,
+        876,
+        -1190
+      ],
+      "width_m": 2199,
+      "icon": "camera"
+    },
+    {
+      "name": "North Camp",
+      "target": [
+        -614,
+        232
+      ],
+      "elevation_m": 853.2258064516129,
+      "eye": [
+        -1450,
+        922,
+        -615
+      ],
+      "width_m": 2281,
+      "icon": "camera"
+    },
+    {
+      "name": "Deep Creek Lake",
+      "target": [
+        467,
+        90
+      ],
+      "elevation_m": 805.483870967742,
+      "eye": [
+        -1730,
+        1130,
+        670
+      ],
+      "width_m": 2715,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        -125,
+        -62
+      ],
+      "elevation_m": 838.3870967741935,
+      "eye": [
+        0,
+        3350,
+        1
+      ],
+      "width_m": 4188,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        39.549572,
+        -79.369638
+      ],
+      "elevation_m": 945
+    },
+    "base": {
+      "coordinates": [
+        39.556849,
+        -79.364333
+      ],
+      "elevation_m": 773
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/LWX/12,91/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/K2G4/observations?limit=500",
+      "label": "NWS Sterling and K2G4"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Forest gaps filled from ESA WorldCover 2021 v200",
+      "url": "https://esa-worldcover.org/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo · NWS Sterling and K2G4",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T12:00:00.000Z",
+    "by": "convert/convert.mjs",
+    "osm": "2026-12-27T11:55:46Z",
+    "elevation": [
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/MD_4County_D24/TIFF/USGS_1M_17_x64y438_MD_4County_D24.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/MD_4County_D24/TIFF/USGS_1M_17_x63y438_MD_4County_D24.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/MD_4County_D24/TIFF/USGS_1M_17_x63y439_MD_4County_D24.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/MD_4County_D24/TIFF/USGS_1M_17_x64y439_MD_4County_D24.tif"
+    ],
+    "warnings": [
+      "Status and waits are illustrative. Terrain flags and winter route access are unverified."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

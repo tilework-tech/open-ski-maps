@@ -1,0 +1,13 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"51127077","name":"Meech","path":[[130,-857],[137,-797],[145,-733],[153,-661],[163,-577],[175,-474],[187,-376],[198,-281],[210,-183],[222,-80],[229,-16],[232,11]],"archetype":"quad","seats":4,"detachable":false,"rise_m":160,"minutes":6.4,"estimated":true,"terminal":"plain"},
+{"id":"51127078","name":"Skyline","path":[[963,-198],[935,-152],[903,-101],[871,-53],[818,27],[779,90],[752,131],[723,178],[693,226],[661,274],[650,293]],"archetype":"quad","seats":4,"detachable":false,"rise_m":171,"minutes":4.4,"estimated":true,"terminal":"plain"},
+{"id":"51143229","name":"Clifford","path":[[-383,176],[-369,210],[-346,265],[-320,328],[-305,363],[-274,438],[-255,485],[-238,524],[-205,603],[-189,643]],"archetype":"quad","seats":4,"detachable":false,"rise_m":98,"minutes":3.8,"estimated":true,"terminal":"plain"},
+{"id":"51148534","name":"Pineault Quad","path":[[-201,146],[-112,126],[-42,110],[31,93],[97,78],[168,62],[205,53]],"archetype":"quad","seats":4,"detachable":false,"rise_m":72,"minutes":3.1,"estimated":true,"terminal":"plain"},
+{"id":"51148539","name":"Pineault Triple","path":[[-216,135],[-116,112],[-48,97],[23,81],[92,65],[162,50],[203,40]],"archetype":"triple","seats":3,"detachable":false,"rise_m":72,"minutes":3.2,"estimated":true,"terminal":"plain"},
+{"id":"51207741","name":"Tapis Magique","path":[[-286,184],[-278,251]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":7,"minutes":1.6,"estimated":true,"terminal":"plain"},
+{"id":"1366065713","name":"Weekend carpet","path":[[-327,177],[-311,231],[-297,286]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":16,"minutes":2.7,"estimated":true,"terminal":"plain"}
+]
+}

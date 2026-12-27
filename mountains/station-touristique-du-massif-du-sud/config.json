@@ -1,0 +1,246 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "station-touristique-du-massif-du-sud",
+  "name": "Station touristique du Massif du Sud",
+  "slug": "station-touristique-du-massif-du-sud",
+  "region": "Ice Coast",
+  "state": "Québec",
+  "country": "CA",
+  "website": "https://massifdusud.net/fr",
+  "center": [
+    46.61337,
+    -70.48604
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -70.49723,
+    46.60565,
+    -70.47448,
+    46.62122
+  ],
+  "elevation": {
+    "summit_m": 900,
+    "base_m": 521
+  },
+  "lifts": {
+    "200643595": {
+      "name": "Chaise Quadruple",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "200643596": {
+      "name": "T-bar",
+      "archetype": "surface",
+      "surface": "t-bar",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "corridors": {
+    "13380196": "Ski de Montagne - lien entre les 2 zones",
+    "13380197": "Ski de Montagne - Sentier d'accès forêt Ancienne"
+  },
+  "routes": {
+    "667070533": {
+      "name": "Ski de Montagne - Sentier d'accès forêt Ancienne · Parcours de la Vieille Forêt",
+      "kind": "tour"
+    },
+    "770091191": {
+      "name": "Ski de montagne",
+      "kind": "tour"
+    },
+    "770091194": {
+      "name": "Ski de montagne",
+      "kind": "tour"
+    },
+    "771483767": {
+      "name": "Ski de montagne",
+      "kind": "tour"
+    },
+    "772990455": {
+      "name": "Sentier B",
+      "kind": "tour"
+    },
+    "995657512": {
+      "name": "Sentier A",
+      "kind": "tour"
+    },
+    "995661020": {
+      "name": "Sentier C",
+      "kind": "tour"
+    },
+    "997186353": {
+      "name": "Parc du Massif du Sud · L'Enclave - ligne principale",
+      "kind": "tour"
+    },
+    "997186354": {
+      "name": "Ski de Montagne - lien entre les 2 zones · Parcours des Ravages",
+      "kind": "tour"
+    },
+    "997186357": {
+      "name": "Ski de Montagne",
+      "kind": "tour"
+    },
+    "1365336574": {
+      "name": "Parc du Massif du Sud · Zone de l'Érablière",
+      "kind": "tour"
+    },
+    "1365336575": {
+      "name": "Ascension",
+      "kind": "tour"
+    },
+    "1450452141": {
+      "name": "Ski de Montagne - Sentier d'accès forêt Ancienne · Parcours de la Vieille Forêt",
+      "kind": "tour"
+    },
+    "1466858833": {
+      "name": "Ski de Montagne - Sentier d'accès forêt Ancienne · Parcours de la Crête des Grives",
+      "kind": "tour"
+    }
+  },
+  "backcountry": {
+    "997186353": {
+      "accessLabel": "Separate park access. Check park openings and passes."
+    },
+    "1365336574": {
+      "accessLabel": "Separate park access. Check park openings and passes."
+    }
+  },
+  "lodges": {
+    "772232753": {
+      "name": "Chalet principal",
+      "description": "Near the foot of the quad, at the resort entrance.",
+      "dining": "Bar le Sous-Bois is upstairs. Ticket kiosks are outside.",
+      "services": "1989, route du Massif-du-Sud, Saint-Philémon",
+      "url": "https://massifdusud.net/fr"
+    }
+  },
+  "places": {
+    "Sommet principal": {
+      "kind": "station",
+      "coordinates": [
+        46.606272,
+        -70.489029
+      ]
+    }
+  },
+  "roads": [
+    "Route du Massif-du-Sud",
+    "Rue du Promontoire",
+    "Rue de la Vallée"
+  ],
+  "areas": [
+    {
+      "name": "Chalet",
+      "coordinates": [
+        46.621484,
+        -70.489708
+      ]
+    },
+    {
+      "name": "Sommet",
+      "coordinates": [
+        46.606272,
+        -70.489029
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        0,
+        0
+      ],
+      "elevation_m": 575.8064516129032,
+      "eye": [
+        -390,
+        1410,
+        -3260
+      ],
+      "icon": "peak",
+      "width_m": 4467,
+      "narrow": {
+        "target": [
+          -70,
+          5
+        ],
+        "elevation_m": 598.3870967741935,
+        "eye": [
+          -355,
+          2180,
+          -4010
+        ]
+      }
+    },
+    {
+      "name": "Chalet",
+      "target": [
+        -400,
+        -820
+      ],
+      "elevation_m": 533.8709677419355,
+      "eye": [
+        -40,
+        420,
+        -710
+      ],
+      "icon": "camera",
+      "width_m": 1032
+    },
+    {
+      "name": "Pitch",
+      "target": [
+        0,
+        0
+      ],
+      "elevation_m": 695.1612903225806,
+      "eye": [
+        -310,
+        1420,
+        -1860
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2951
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        0,
+        0
+      ],
+      "elevation_m": 688.7096774193549,
+      "eye": [
+        0,
+        5800,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 7250
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        46.606272,
+        -70.489029
+      ],
+      "elevation_m": 900
+    },
+    "base": {
+      "coordinates": [
+        46.621484,
+        -70.489708
+      ],
+      "elevation_m": 515
+    },
+    "nws": null
+  }
+}

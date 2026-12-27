@@ -105,6 +105,11 @@ for (const [device, [width, height]] of Object.entries(sizes)) {
     },
   )
 }
+test('the map names every region', async () => {
+  const { root } = await open(...sizes.desktop)
+  const names = [...root.querySelectorAll('#names .state')].map((node) => node.textContent)
+  expect(names.sort()).toEqual(Object.values(regions).sort())
+})
 test('zooming in on any mountain ends at its own pin, which opens it', async () => {
   const map = await open(...sizes.phone)
   for (const m of live) {

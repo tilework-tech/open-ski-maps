@@ -1,0 +1,223 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "mont-farlagne",
+  "name": "Mont Farlagne",
+  "slug": "mont-farlagne",
+  "region": "Ice Coast",
+  "state": "New Brunswick",
+  "country": "CA",
+  "website": "https://republiknature.com/",
+  "center": [
+    47.4109,
+    -68.38475
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -68.3915,
+    47.40621,
+    -68.37873,
+    47.41515
+  ],
+  "elevation": {
+    "summit_m": 329,
+    "base_m": 150
+  },
+  "lifts": {
+    "257028208": {
+      "name": "Le Quad",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "349912889": {
+      "name": "Snowpy · Rope tow",
+      "archetype": "surface",
+      "surface": "rope",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "349913346": {
+      "name": "Tube Park · Rope tow",
+      "archetype": "surface",
+      "surface": "rope",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "trails": {
+    "364996974": {
+      "difficulty": null
+    },
+    "364996979": {
+      "difficulty": null
+    },
+    "403017201": {
+      "difficulty": null
+    },
+    "403017315": {
+      "difficulty": null
+    },
+    "403017453": {
+      "difficulty": null
+    },
+    "403017898": {
+      "difficulty": null
+    },
+    "403017926": {
+      "difficulty": null
+    },
+    "403017947": {
+      "difficulty": null
+    }
+  },
+  "lodges": {
+    "330594208": {
+      "name": "Chalet Mont Farlagne",
+      "description": "Main chalet near the quad in Edmundston.",
+      "dining": "Cafeteria and L’Avalanche bar. Check evening hours with the resort.",
+      "services": "360 chemin Mont-Farlagne, Edmundston, NB",
+      "url": "https://republiknature.com/"
+    }
+  },
+  "places": {
+    "Quad · Top": {
+      "kind": "station",
+      "coordinates": [
+        47.407374,
+        -68.385837
+      ]
+    }
+  },
+  "roads": [
+    "Chemin Canada",
+    "Rue Saint-François",
+    "Rue De L' Église",
+    "Laporte Avenue",
+    "Route 2",
+    "Rue Queen",
+    "Boulevard Hébert",
+    "Promenade des Veterans",
+    "Chemin Mont-Farlagne",
+    "Roy Avenue",
+    "Boulevard Acadie",
+    "Boulevard Isidore-Boucher",
+    "Rue Principale",
+    "Rue Bridge",
+    "Vital Drive",
+    "Bridge Street"
+  ],
+  "areas": [
+    {
+      "name": "Chalet",
+      "coordinates": [
+        47.413832,
+        -68.382537
+      ]
+    },
+    {
+      "name": "Lift summit",
+      "coordinates": [
+        47.407374,
+        -68.385837
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        15,
+        -55
+      ],
+      "elevation_m": 226.1290322580645,
+      "eye": [
+        560,
+        1110,
+        -1610
+      ],
+      "icon": "peak",
+      "width_m": 2543,
+      "narrow": {
+        "target": [
+          -25,
+          0
+        ],
+        "elevation_m": 239.03225806451616,
+        "eye": [
+          470,
+          1450,
+          -2200
+        ]
+      }
+    },
+    {
+      "name": "Chalet",
+      "target": [
+        164,
+        -325
+      ],
+      "elevation_m": 169.35483870967744,
+      "eye": [
+        115,
+        202,
+        -390
+      ],
+      "icon": "camera",
+      "width_m": 568
+    },
+    {
+      "name": "Pitch",
+      "target": [
+        0,
+        0
+      ],
+      "elevation_m": 239.03225806451616,
+      "eye": [
+        300,
+        1900,
+        -820
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2614
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        0,
+        0
+      ],
+      "elevation_m": 239.03225806451616,
+      "eye": [
+        0,
+        5900,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 7375
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        47.407374,
+        -68.385837
+      ],
+      "elevation_m": 329
+    },
+    "base": {
+      "coordinates": [
+        47.413499,
+        -68.381371
+      ],
+      "elevation_m": 151
+    },
+    "nws": null
+  }
+}

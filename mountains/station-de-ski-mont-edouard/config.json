@@ -1,0 +1,267 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "station-de-ski-mont-edouard",
+  "name": "Station de ski Mont-Édouard",
+  "slug": "station-de-ski-mont-edouard",
+  "region": "Ice Coast",
+  "state": "Québec",
+  "country": "CA",
+  "website": "https://www.montedouard.com/fr",
+  "center": [
+    48.1552,
+    -70.28664
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -70.29601,
+    48.15169,
+    -70.28094,
+    48.16781
+  ],
+  "elevation": {
+    "summit_m": 634,
+    "base_m": 181
+  },
+  "lifts": {
+    "678848728": {
+      "name": "Quad du sommet",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "678848730": {
+      "name": "Quad inférieur",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "trails": {
+    "1091117694": {
+      "difficulty": null
+    },
+    "1091117703": {
+      "difficulty": null
+    }
+  },
+  "routes": {
+    "769518017": {
+      "name": "Ski tour · OSM 769518017",
+      "kind": "tour"
+    },
+    "769784573": {
+      "name": "Ski tour · OSM 769784573",
+      "kind": "tour"
+    },
+    "769784576": {
+      "name": "Ski tour · OSM 769784576",
+      "kind": "tour"
+    },
+    "769784579": {
+      "name": "Ski tour · OSM 769784579",
+      "kind": "tour"
+    },
+    "769784580": {
+      "name": "Ski tour · OSM 769784580",
+      "kind": "tour"
+    },
+    "769784581": {
+      "name": "Ski tour · OSM 769784581",
+      "kind": "tour"
+    },
+    "769784582": {
+      "name": "Ski tour · OSM 769784582",
+      "kind": "tour"
+    },
+    "769787409": {
+      "name": "Ski tour · OSM 769787409",
+      "kind": "tour"
+    },
+    "769787410": {
+      "name": "Ski tour · OSM 769787410",
+      "kind": "tour"
+    },
+    "779665456": {
+      "name": "Ski tour · OSM 779665456",
+      "kind": "tour"
+    },
+    "779665457": {
+      "name": "Ski tour · OSM 779665457",
+      "kind": "tour"
+    },
+    "779665458": {
+      "name": "Ski tour · OSM 779665458",
+      "kind": "tour"
+    },
+    "779665459": {
+      "name": "Ski tour · OSM 779665459",
+      "kind": "tour"
+    },
+    "780961441": {
+      "name": "Ski tour · OSM 780961441",
+      "kind": "tour"
+    },
+    "997210320": {
+      "name": "Ascension",
+      "kind": "tour"
+    },
+    "997210329": {
+      "name": "Ascension S21",
+      "kind": "tour"
+    },
+    "997221447": {
+      "name": "Ascension S21",
+      "kind": "tour"
+    },
+    "1246407377": {
+      "name": "Ski tour · OSM 1246407377",
+      "kind": "tour"
+    },
+    "1246407378": {
+      "name": "Ski tour · OSM 1246407378",
+      "kind": "tour"
+    },
+    "1246407379": {
+      "name": "Ski tour · OSM 1246407379",
+      "kind": "tour"
+    }
+  },
+  "lodges": {
+    "678848735": {
+      "name": "Chalet principal",
+      "description": "Approximate chalet location beside the two chairlifts.",
+      "dining": "Check in with the station for current sector openings and passes.",
+      "services": "L’Anse-Saint-Jean, Saguenay",
+      "url": "https://www.montedouard.com/fr"
+    }
+  },
+  "places": {
+    "Sommet principal": {
+      "kind": "station",
+      "coordinates": [
+        48.152394,
+        -70.284248
+      ]
+    }
+  },
+  "roads": [
+    "Route 170",
+    "Chemin du Refuge",
+    "Rue Dallaire",
+    "Rue de Génolhac",
+    "Chemin de Vébron"
+  ],
+  "areas": [
+    {
+      "name": "Chalet",
+      "coordinates": [
+        48.167809,
+        -70.287594
+      ]
+    },
+    {
+      "name": "Sommet",
+      "coordinates": [
+        48.152394,
+        -70.284248
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        -125,
+        -425
+      ],
+      "elevation_m": 301.61290322580646,
+      "eye": [
+        -850,
+        1240,
+        -3340
+      ],
+      "icon": "peak",
+      "width_m": 4578,
+      "narrow": {
+        "target": [
+          -130,
+          -360
+        ],
+        "elevation_m": 282.258064516129,
+        "eye": [
+          -620,
+          1560,
+          -2930
+        ]
+      }
+    },
+    {
+      "name": "Chalet",
+      "target": [
+        -100,
+        -1320
+      ],
+      "elevation_m": 204.8387096774194,
+      "eye": [
+        -80,
+        460,
+        -735
+      ],
+      "icon": "camera",
+      "width_m": 1088
+    },
+    {
+      "name": "Pitch",
+      "target": [
+        0,
+        -440
+      ],
+      "elevation_m": 401.61290322580646,
+      "eye": [
+        -230,
+        1540,
+        -1950
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 3119
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        0,
+        -170
+      ],
+      "elevation_m": 398.38709677419354,
+      "eye": [
+        0,
+        6200,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 7750
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        48.152394,
+        -70.284248
+      ],
+      "elevation_m": 628
+    },
+    "base": {
+      "coordinates": [
+        48.167809,
+        -70.287594
+      ],
+      "elevation_m": 182
+    },
+    "nws": null
+  }
+}

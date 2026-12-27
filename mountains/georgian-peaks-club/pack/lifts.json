@@ -1,0 +1,11 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"206190482","name":"Riot Platter","path":[[133,-449],[156,-216]],"archetype":"surface","surface":"platter","seats":1,"detachable":false,"rise_m":64,"minutes":1.8,"estimated":true,"terminal":"plain"},
+{"id":"206190484","name":"Minute Mile Chair","path":[[211,-472],[213,-402],[217,-309],[219,-243],[220,-208],[224,-99],[227,-19],[230,64],[232,136],[234,177],[237,266],[237,288]],"archetype":"quad","seats":4,"detachable":false,"rise_m":227,"minutes":5.8,"estimated":true,"terminal":"plain"},
+{"id":"206190485","name":"Champlain Express","path":[[-250,-468],[-249,-448],[-248,-416],[-246,-345],[-243,-248],[-239,-147],[-236,-43],[-232,56],[-228,175],[-227,207],[-224,294],[-220,416],[-215,574],[-213,617]],"archetype":"quad","seats":4,"detachable":true,"rise_m":249,"minutes":3.7,"estimated":true,"terminal":"plain"},
+{"id":"206190486","name":"Bay Street Chair","path":[[-143,-442],[-136,-418],[-127,-382],[-117,-344],[-104,-297]],"archetype":"double","seats":2,"detachable":false,"rise_m":30,"minutes":1.1,"estimated":true,"terminal":"plain"},
+{"id":"206190487","name":"Roger's Chair","path":[[3,-467],[12,-427],[27,-366],[44,-297],[60,-227],[77,-160],[100,-62],[116,3],[130,63],[141,108],[162,195],[178,263],[181,272],[185,292]],"archetype":"quad","seats":4,"detachable":false,"rise_m":230,"minutes":6,"estimated":true,"terminal":"plain"}
+]
+}

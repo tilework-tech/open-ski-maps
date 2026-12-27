@@ -1,0 +1,5 @@
+[
+{"id":"station-touristique-du-massif-du-sud-1","targetType":"lodge","targetId":"lodge-way-772232753","title":"Natural glades","body":"The resort describes La 5e Dimension as natural glades. Only trails explicitly tagged as wooded in OpenStreetMap get a glade symbol.","category":"tip","author":"Open Ski Maps","createdAt":"2026-12-27T12:04:00Z"},
+{"id":"station-touristique-du-massif-du-sud-2","targetType":"lodge","targetId":"lodge-way-772232753","title":"Two different access areas","body":"The ski station marks four uphill routes. L’Enclave and L’Érablière belong to the nearby regional park. Check the appropriate pass, opening hours and signs before setting out.","category":"access","author":"Open Ski Maps","createdAt":"2026-12-27T12:04:00Z"},
+{"id":"station-touristique-du-massif-du-sud-3","targetType":"lodge","targetId":"lodge-way-772232753","title":"Terrain limits","body":"Streams may be missing. Forest tracks can cross private land. Slope and cliff estimates are unverified. Check local signs, conditions and closures.","category":"hazard","author":"Open Ski Maps","createdAt":"2026-12-27T12:04:00Z"}
+]

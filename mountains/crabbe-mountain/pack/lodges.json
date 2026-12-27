@@ -1,0 +1,21 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"lodges": [
+{"id":"lodge-way-1153394650","name":"Crabbe Mountain Lodge","point":[442,410],"description":"Near Beginner’s Hill, above the main chair’s loading area.","dining":"Ask at the ticket counter about uphill access and posted hours.","services":"Central Hainesville, NB","url":"https://www.crabbemountain.com/"}
+],
+"places": [
+{"id":"station-257026748","name":"Chair Lift · Top","kind":"station","point":[-104,273]}
+],
+"buildings": [
+{"path":[[450,436],[466,431],[459,409],[442,415],[450,436]]},
+{"path":[[462,447],[478,446],[478,436],[474,436],[473,434],[461,435],[462,447]]},
+{"path":[[460,460],[460,448],[475,448],[476,467],[458,467],[458,460],[460,460]]},
+{"path":[[474,379],[484,370],[490,377],[492,375],[499,383],[486,395],[479,387],[480,386],[474,379]]},
+{"path":[[561,363],[564,371],[555,375],[551,368],[561,363]]},
+{"path":[[425,467],[427,487],[423,487],[421,467],[425,467]]},
+{"name":"Crabbe Mountain Lodge","path":[[459,409],[455,398],[426,407],[430,419],[442,415],[459,409]]},
+{"path":[[-138,319],[-114,327],[-116,331],[-140,323],[-138,319]]},
+{"path":[[-67,350],[-70,356],[-58,362],[-55,356],[-67,350]]}
+]
+}

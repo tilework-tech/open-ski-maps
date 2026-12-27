@@ -1,0 +1,8 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"472683495","name":"Télésiège April Superflo","path":[[-329,-200],[-283,-164],[-222,-117],[-152,-63],[-87,-13],[-29,32],[20,69],[110,139],[165,181],[220,220]],"archetype":"quad","seats":4,"detachable":false,"rise_m":180,"minutes":5.2,"estimated":true,"terminal":"plain"},
+{"id":"1383658019","name":"Téléski Desjardins","path":[[-66,-350],[758,107]],"archetype":"surface","surface":"platter","seats":1,"detachable":false,"rise_m":213,"minutes":5.3,"estimated":false,"terminal":"plain"}
+]
+}

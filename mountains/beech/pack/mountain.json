@@ -1,0 +1,256 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "beech",
+  "slug": "beech",
+  "name": "Beech Mountain Resort",
+  "region": "Ice Coast",
+  "state": "North Carolina",
+  "country": "US",
+  "website": "https://www.beechmountainresort.com/",
+  "center": [
+    36.18888,
+    -81.87949
+  ],
+  "bounds": [
+    -81.9461952074532,
+    36.13480743461725,
+    -81.81278479254681,
+    36.242952565382744
+  ],
+  "timezone": "America/New_York",
+  "projection": {
+    "origin": [
+      36.18888,
+      -81.87949
+    ],
+    "metersPerDegree": [
+      110962,
+      89948
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 1660,
+    "base_m": 1415
+  },
+  "stats": {
+    "lifts": 8,
+    "trails": 13,
+    "vertical_m": 245,
+    "trailLength_km": 6.2,
+    "easy": 4,
+    "intermediate": 5,
+    "advanced": 4,
+    "expert": 0,
+    "glades": 0,
+    "lit": 0,
+    "longestRun_m": 981
+  },
+  "nightSkiing": {
+    "available": null,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "View Haus",
+      "point": [
+        38,
+        -569
+      ]
+    },
+    {
+      "name": "Skybar",
+      "point": [
+        -44,
+        433
+      ]
+    },
+    {
+      "name": "Summit",
+      "point": [
+        -53,
+        391
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Beech",
+      "target": [
+        -175,
+        -110
+      ],
+      "elevation_m": 1501.6129032258063,
+      "eye": [
+        -480,
+        1045,
+        -1990
+      ],
+      "width_m": 2873,
+      "narrow": {
+        "target": [
+          -299,
+          -55
+        ],
+        "elevation_m": 1508.0645161290322,
+        "eye": [
+          -690,
+          1760,
+          -2850
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "West Bowl",
+      "target": [
+        -469,
+        263
+      ],
+      "elevation_m": 1591.9354838709678,
+      "eye": [
+        -820,
+        660,
+        -250
+      ],
+      "width_m": 1352,
+      "icon": "camera"
+    },
+    {
+      "name": "Village",
+      "target": [
+        95,
+        -500
+      ],
+      "elevation_m": 1424.1935483870966,
+      "eye": [
+        -370,
+        380,
+        -680
+      ],
+      "width_m": 1078,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        -170,
+        -76
+      ],
+      "elevation_m": 1527.4193548387098,
+      "eye": [
+        0,
+        2380,
+        1
+      ],
+      "width_m": 2975,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        36.185356,
+        -81.880079
+      ],
+      "elevation_m": 1660
+    },
+    "base": {
+      "coordinates": [
+        36.193729,
+        -81.8775
+      ],
+      "elevation_m": 1431
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/GSP/77,104/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KGEV/observations?limit=500",
+      "label": "NWS Greenville and KGEV"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Forest gaps filled from ESA WorldCover 2021 v200",
+      "url": "https://esa-worldcover.org/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo · NWS Greenville and KGEV",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T12:00:00.000Z",
+    "by": "convert/convert.mjs",
+    "osm": "2026-12-27T11:56:48Z",
+    "elevation": [
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/TN_Eastern_2_16_B16_Del4_2016/TIFF/USGS_one_meter_x42y402_TN_Eastern_2_16_B16_Del4_2016.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/TN_Eastern_2_16_B16_Del4_2016/TIFF/USGS_one_meter_x41y401_TN_Eastern_2_16_B16_Del4_2016.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/TN_Eastern_2_16_B16_Del4_2016/TIFF/USGS_one_meter_x41y402_TN_Eastern_2_16_B16_Del4_2016.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/TN_Eastern_2_16_B16_Del4_2016/TIFF/USGS_one_meter_x41y400_TN_Eastern_2_16_B16_Del4_2016.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NC_Phase5_2018_A18/TIFF/USGS_1M_17_x41y400_NC_Phase5_2018_A18.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NC_Phase5_2018_A18/TIFF/USGS_1M_17_x42y400_NC_Phase5_2018_A18.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NC_Phase5_2018_A18/TIFF/USGS_1M_17_x42y401_NC_Phase5_2018_A18.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NC_Phase5_2018_A18/TIFF/USGS_1M_17_x42y402_NC_Phase5_2018_A18.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NC_Phase5_2018_A18/TIFF/USGS_1M_17_x41y401_NC_Phase5_2018_A18.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NC_Phase5_2018_A18/TIFF/USGS_1M_17_x41y402_NC_Phase5_2018_A18.tif"
+    ],
+    "warnings": [
+      "Status and waits are illustrative. Terrain flags and winter route access are unverified."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

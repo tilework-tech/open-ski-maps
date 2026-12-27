@@ -1,0 +1,16 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"lodges": [
+{"id":"lodge-way-1028825748","name":"Chalet","point":[283,-411],"description":"Near the foot of Skydigger, west of Rentals.","dining":"The chalet has a café and eatery. Rentals and snow school are in a separate building.","services":"Mount Antoine Road, north of Mattawa","url":"https://antoinemountain.ca/"}
+],
+"places": [
+{"id":"station-474510606","name":"Skydigger · Top","kind":"station","point":[-274,307]}
+],
+"buildings": [
+{"name":"Rentals","path":[[378,-406],[350,-379],[351,-378],[345,-372],[330,-387],[337,-393],[338,-391],[366,-418],[378,-406]]},
+{"name":"Canadian Ski Patrol","path":[[199,-392],[205,-387],[200,-379],[193,-384],[199,-392]]},
+{"path":[[184,-393],[192,-386],[187,-380],[180,-386],[184,-393]]},
+{"name":"Chalet","path":[[273,-432],[285,-419],[282,-416],[285,-412],[288,-415],[304,-398],[299,-393],[295,-397],[289,-391],[275,-406],[278,-409],[268,-419],[273,-423],[268,-428],[273,-432]]}
+]
+}

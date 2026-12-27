@@ -1,0 +1,32 @@
+[
+  {
+    "id": "crabbe-mountain-1",
+    "targetType": "lodge",
+    "targetId": "1153394650",
+    "category": "tip",
+    "title": "From the lodge",
+    "body": "The lodge sits above the main lift bases. Ski down to reach the chair or T-bar. Sun Valley Glades and Tony’s Trees are among Crabbe’s wooded runs.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T12:30:00Z"
+  },
+  {
+    "id": "crabbe-mountain-2",
+    "targetType": "lodge",
+    "targetId": "1153394650",
+    "category": "access",
+    "title": "Uphill access",
+    "body": "Check in at the ticket counter for the waiver and pass requirements. Use The Glades for ascent only when the resort marks it open. Follow posted hours.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T12:30:00Z"
+  },
+  {
+    "id": "crabbe-mountain-3",
+    "targetType": "lodge",
+    "targetId": "1153394650",
+    "category": "hazard",
+    "title": "Beyond the trails",
+    "body": "Tracks may cross private land. Streams may be missing. Terrain estimates lack field verification. Respect posted closures.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T12:30:00Z"
+  }
+]

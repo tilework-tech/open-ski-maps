@@ -1,0 +1,16 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"lodges": [
+{"id":"lodge-way-99821114","name":"Accueil Mont Adstock","point":[281,251],"description":"Base chalet near the quad in Adstock. The mapped building predates the chalet rebuild.","dining":"Check in here for touring access and the day’s open routes.","services":"120 route du Mont-Adstock, Adstock, QC","url":"https://montadstock.ca/"}
+],
+"places": [
+{"id":"station-360382145","name":"Quad · Top","kind":"station","point":[-408,10]}
+],
+"buildings": [
+{"name":"Accueil Mont Adstock","path":[[276,260],[285,268],[299,251],[291,243],[294,239],[279,225],[254,256],[269,269],[276,260]]},
+{"path":[[230,237],[239,245],[245,238],[236,230],[230,237]]},
+{"path":[[301,156],[297,172],[320,179],[325,164],[301,156]]},
+{"path":[[146,274],[152,267],[161,274],[155,281],[146,274]]}
+]
+}

@@ -1,0 +1,32 @@
+[
+  {
+    "id": "cape-smokey-1",
+    "targetType": "lodge",
+    "targetId": "342537902",
+    "category": "tip",
+    "title": "From the Atlantic Gondola",
+    "body": "Look out over Ingonish Beach and the Atlantic as the gondola climbs into the Cape Breton Highlands.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T12:30:00Z"
+  },
+  {
+    "id": "cape-smokey-2",
+    "targetType": "lodge",
+    "targetId": "342537902",
+    "category": "access",
+    "title": "Coastal winds",
+    "body": "Northwest winds can strengthen near the headland. Check the mountain’s current wind report and gondola status before you travel.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T12:30:00Z"
+  },
+  {
+    "id": "cape-smokey-3",
+    "targetType": "lodge",
+    "targetId": "342537902",
+    "category": "hazard",
+    "title": "Beyond the trails",
+    "body": "Tracks may cross private land. Streams may be missing. Terrain estimates lack field verification. Respect posted closures.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T12:30:00Z"
+  }
+]

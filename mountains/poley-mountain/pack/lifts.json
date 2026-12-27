@@ -1,0 +1,11 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"257027285","name":"Quad Chair","path":[[-186,-517],[-170,-486],[-146,-444],[-121,-398],[-94,-348],[-56,-279],[-22,-217],[4,-171],[36,-111],[80,-32],[105,13],[131,60],[159,111],[179,148]],"archetype":"quad","seats":4,"detachable":false,"rise_m":197,"minutes":5.7,"estimated":true,"terminal":"plain"},
+{"id":"257027286","name":"Alpine Triple","path":[[-368,-112],[-341,-84],[-315,-58],[-289,-32],[-224,34],[-162,98],[-131,130],[-17,246],[18,282],[83,348],[140,407],[173,441]],"archetype":"triple","seats":3,"detachable":false,"rise_m":147,"minutes":5.7,"estimated":true,"terminal":"plain"},
+{"id":"257027287","name":"Wonder Carpet","path":[[-373,-137],[-179,-247]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":14,"minutes":5.3,"estimated":true,"terminal":"plain"},
+{"id":"321221891","name":"East platter · Unconfirmed","path":[[88,-321],[94,-309],[141,-214]],"archetype":"surface","surface":"platter","seats":1,"detachable":false,"rise_m":31,"minutes":0.9,"estimated":true,"terminal":"plain"},
+{"id":"321222349","name":"Platter tow","path":[[-159,-253],[-198,-149]],"archetype":"surface","surface":"platter","seats":1,"detachable":false,"rise_m":8,"minutes":0.8,"estimated":true,"terminal":"plain"}
+]
+}

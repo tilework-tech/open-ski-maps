@@ -1,0 +1,14 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"91936350","name":"Expert's Choice Quad","path":[[242,-301],[230,-312],[205,-335],[173,-363],[115,-415],[63,-463],[0,-520],[-64,-577],[-115,-624],[-181,-684],[-227,-725],[-244,-741]],"archetype":"quad","seats":4,"detachable":false,"rise_m":230,"minutes":5.1,"estimated":true,"terminal":"plain"},
+{"id":"91936351","name":"Whitetail Express Quad","path":[[283,242],[264,225],[260,222],[229,195],[180,152],[106,89],[25,19],[-59,-54],[-130,-116],[-203,-179],[-299,-263],[-400,-351],[-412,-361],[-445,-391]],"archetype":"quad","seats":4,"detachable":true,"rise_m":275,"minutes":3.4,"estimated":true,"terminal":"plain"},
+{"id":"91936352","name":"EZ Rider Quad","path":[[278,294],[239,315],[183,346],[121,380],[49,420],[-4,449],[-64,481],[-139,522],[-198,555],[-273,596],[-340,632],[-387,660]],"archetype":"quad","seats":4,"detachable":false,"rise_m":155,"minutes":5.6,"estimated":true,"terminal":"plain"},
+{"id":"91936951","name":"U-Me Double","path":[[290,317],[268,356],[235,416],[201,479],[175,528],[166,546]],"archetype":"double","seats":2,"detachable":false,"rise_m":28,"minutes":1.9,"estimated":true,"terminal":"plain"},
+{"id":"91936954","name":"Lift Off Quad","path":[[465,418],[431,439],[383,469],[333,500],[287,528],[246,554],[216,572]],"archetype":"quad","seats":4,"detachable":false,"rise_m":29,"minutes":2.1,"estimated":true,"terminal":"plain"},
+{"id":"94544751","name":"First Class Magic Carpet","path":[[422,381],[333,459]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":14,"minutes":2.8,"estimated":true,"terminal":"plain"},
+{"id":"95024392","name":"The Launching Pad","path":[[401,372],[359,416]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":6,"minutes":1.5,"estimated":true,"terminal":"plain"},
+{"id":"1222392101","name":"Unnamed carpet","path":[[672,-195],[539,-239]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":24,"minutes":3.4,"estimated":true,"terminal":"plain"}
+]
+}

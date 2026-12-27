@@ -1,0 +1,277 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "ober-mountain",
+  "name": "Ober Mountain",
+  "slug": "ober-mountain",
+  "region": "Ice Coast",
+  "state": "Tennessee",
+  "country": "US",
+  "website": "https://obermountain.com/",
+  "center": [
+    35.70167,
+    -83.56026
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -83.56818,
+    35.69726,
+    -83.52117,
+    35.70961
+  ],
+  "elevation": {
+    "summit_m": 1053,
+    "base_m": 406
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "lifts": {
+    "19606014": {
+      "name": "Ober Mountain Aerial Tramway",
+      "archetype": "tram",
+      "seats": 120,
+      "transfer": true,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "199880970": {
+      "name": "Red Lift",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "199901606": {
+      "name": "Ober Challenge Lift",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "199902541": {
+      "name": "Sky Village Lift",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "256760979": {
+      "name": "Magic Carpet",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "654582727": {
+      "name": "Handle Tow",
+      "archetype": "surface",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain",
+      "surface": "j-bar"
+    }
+  },
+  "corridors": {
+    "7497482": "Laurel Falls Trail",
+    "7497496": "Cove Mountain Trail",
+    "7497497": "Fighting Creek Nature Trail",
+    "7552903": "Huskey Gap Trail"
+  },
+  "routes": {
+    "167431878": {
+      "name": "Cove Mountain Trail",
+      "kind": "hike"
+    },
+    "167432072": {
+      "name": "Fighting Creek Nature Trail",
+      "kind": "hike"
+    },
+    "167432336": {
+      "name": "Huskey Gap Trail",
+      "kind": "hike"
+    },
+    "167432337": {
+      "name": "Huskey Gap Trail",
+      "kind": "hike"
+    },
+    "517678574": {
+      "name": "Laurel Falls Trail",
+      "kind": "hike"
+    },
+    "520363754": {
+      "name": "Fighting Creek Nature Trail",
+      "kind": "hike"
+    },
+    "970240654": {
+      "name": "Fighting Creek Nature Trail",
+      "kind": "hike"
+    },
+    "970240655": {
+      "name": "Fighting Creek Nature Trail",
+      "kind": "hike"
+    },
+    "970240656": {
+      "name": "Fighting Creek Nature Trail",
+      "kind": "hike"
+    },
+    "970240657": {
+      "name": "Fighting Creek Nature Trail",
+      "kind": "hike"
+    },
+    "1069342322": {
+      "name": "Laurel Falls Trail",
+      "kind": "hike"
+    },
+    "1297868154": {
+      "name": "Laurel Falls Trail",
+      "kind": "hike"
+    }
+  },
+  "lodges": {
+    "160565590": {
+      "name": "Ober Mountain Lodge",
+      "description": "Beside the upper tram station at the ski area.",
+      "dining": "Buzzin’ Bear is near the carousel. Check posted dining hours.",
+      "services": "Ski Mountain Road · Gatlinburg, TN",
+      "url": "https://obermountain.com/"
+    }
+  },
+  "places": {
+    "Challenge landing": {
+      "kind": "station",
+      "coordinates": [
+        35.697758,
+        -83.558879
+      ]
+    }
+  },
+  "roads": [
+    "Newfound Gap Road North",
+    "River Road",
+    "Upper Alpine Way",
+    "Ski View Drive",
+    "North Baden Drive",
+    "Ski Mountain Road",
+    "Gatlinburg Bypass Road",
+    "Gatlinburg Spur Road",
+    "Little River Road",
+    "East Parkway",
+    "Parkway",
+    "Gatlinburg Spur Road (south)",
+    "Gatlinburg Spur Road (north)",
+    "Wears Valley Road"
+  ],
+  "areas": [
+    {
+      "name": "Lodge",
+      "coordinates": [
+        35.703319,
+        -83.557807
+      ]
+    },
+    {
+      "name": "Summit",
+      "coordinates": [
+        35.697758,
+        -83.558879
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Ober",
+      "target": [
+        -172,
+        84
+      ],
+      "elevation_m": 918.3870967741935,
+      "eye": [
+        -265,
+        725,
+        -1450
+      ],
+      "width_m": 2053,
+      "narrow": {
+        "target": [
+          -311,
+          65
+        ],
+        "elevation_m": 920.9677419354839,
+        "eye": [
+          -405,
+          1185,
+          -2050
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Tramway",
+      "target": [
+        1620,
+        -392
+      ],
+      "elevation_m": 705.483870967742,
+      "eye": [
+        -520,
+        1740,
+        -3670
+      ],
+      "width_m": 5118,
+      "icon": "camera"
+    },
+    {
+      "name": "Challenge",
+      "target": [
+        146,
+        179
+      ],
+      "elevation_m": 950,
+      "eye": [
+        -285,
+        415,
+        -831
+      ],
+      "width_m": 1215,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        -94,
+        66
+      ],
+      "elevation_m": 920.9677419354839,
+      "eye": [
+        0,
+        1980,
+        1
+      ],
+      "width_m": 2475,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        35.697758,
+        -83.558879
+      ],
+      "elevation_m": 976
+    },
+    "base": {
+      "coordinates": [
+        35.7034,
+        -83.55931
+      ],
+      "elevation_m": 808
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/MRX/85,41/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KGKT/observations?limit=500",
+      "label": "NWS Morristown and KGKT"
+    }
+  }
+}

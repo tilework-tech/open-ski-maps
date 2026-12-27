@@ -1,0 +1,12 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"19606014","name":"Ober Mountain Aerial Tramway","path":[[3492,-826],[3461,-820],[2793,-685],[2304,-587],[1443,-419],[755,-280],[465,-223],[276,-185]],"archetype":"tram","seats":120,"transfer":true,"detachable":false,"rise_m":428,"minutes":10,"estimated":true,"terminal":"plain"},
+{"id":"199880970","name":"Red Lift","path":[[147,-124],[118,-73],[95,-32],[68,16],[43,61],[32,80]],"archetype":"quad","seats":4,"detachable":false,"rise_m":50,"minutes":1.7,"estimated":true,"terminal":"plain"},
+{"id":"199901606","name":"Ober Challenge Lift","path":[[86,-192],[92,-95],[97,-21],[99,20],[103,74],[107,150],[110,186],[113,237],[118,319],[122,379],[124,415],[125,434]],"archetype":"quad","seats":4,"detachable":false,"rise_m":169,"minutes":4.8,"estimated":true,"terminal":"plain"},
+{"id":"199902541","name":"Sky Village Lift","path":[[127,-220],[96,-205],[71,-194],[21,-171],[-59,-134],[-163,-86],[-356,4],[-488,64],[-637,133],[-672,149]],"archetype":"quad","seats":4,"detachable":false,"rise_m":246,"minutes":6.7,"estimated":true,"terminal":"plain"},
+{"id":"256760979","name":"Magic Carpet","path":[[177,-106],[163,1]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":14,"minutes":2.6,"estimated":true,"terminal":"plain"},
+{"id":"654582727","name":"Handle Tow","path":[[99,-187],[114,-148]],"archetype":"surface","seats":1,"detachable":false,"rise_m":5,"minutes":0.3,"estimated":true,"terminal":"plain","surface":"j-bar"}
+]
+}

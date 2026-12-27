@@ -1,0 +1,11 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"99366040","name":"Kicking Horse","path":[[310,48],[306,57],[293,81],[278,111],[262,141],[239,187],[218,229],[198,267],[172,319],[156,349],[143,374],[139,383]],"archetype":"triple","seats":3,"detachable":false,"rise_m":108,"minutes":2.8,"estimated":true,"terminal":"plain"},
+{"id":"99366042","name":"Élévation","path":[[182,-103],[155,-76],[115,-35],[77,4],[30,51],[-11,93],[-56,139],[-76,159],[-113,197],[-154,238],[-212,298],[-234,320]],"archetype":"quad","seats":4,"detachable":false,"rise_m":154,"minutes":4.5,"estimated":true,"terminal":"plain"},
+{"id":"208507859","name":"Soleil","path":[[136,-197],[135,-203],[130,-232],[122,-272],[116,-301],[108,-342],[98,-393],[90,-439],[81,-486],[71,-533],[66,-562],[64,-570]],"archetype":"triple","seats":3,"detachable":false,"rise_m":90,"minutes":2.8,"estimated":true,"terminal":"plain"},
+{"id":"208507860","name":"Rivière Simon","path":[[74,-169],[66,-166],[42,-156],[3,-139],[-29,-125],[-70,-108],[-110,-90],[-149,-73],[-195,-54],[-252,-29],[-299,-9],[-348,12],[-395,33],[-436,50],[-450,57],[-493,75],[-517,85],[-537,94],[-557,102],[-565,106]],"archetype":"triple","seats":3,"detachable":false,"rise_m":135,"minutes":5.2,"estimated":true,"terminal":"plain"},
+{"id":"258794615","name":"Skiwi","path":[[35,-220],[-77,-246]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":14,"minutes":2.8,"estimated":true,"terminal":"plain"}
+]
+}

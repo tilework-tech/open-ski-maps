@@ -1,0 +1,247 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "station-de-ski-mont-miller",
+  "slug": "station-de-ski-mont-miller",
+  "name": "Station de ski Mont Miller",
+  "region": "Ice Coast",
+  "state": "Québec",
+  "country": "CA",
+  "website": "https://chic-chac.com/ski-et-snowboard/station-de-ski-mont-miller/",
+  "center": [
+    48.96266,
+    -65.48432
+  ],
+  "bounds": [
+    -65.56625810941469,
+    48.9087075321242,
+    -65.4023818905853,
+    49.0166124678758
+  ],
+  "timezone": "America/Toronto",
+  "projection": {
+    "origin": [
+      48.96266,
+      -65.48432
+    ],
+    "metersPerDegree": [
+      111209,
+      73226
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 840,
+    "base_m": 549
+  },
+  "stats": {
+    "lifts": 1,
+    "trails": 38,
+    "vertical_m": 291,
+    "trailLength_km": 20.1,
+    "easy": 2,
+    "intermediate": 8,
+    "advanced": 7,
+    "expert": 20,
+    "glades": 9,
+    "areas": 0,
+    "lit": 0,
+    "longestRun_m": 1789
+  },
+  "nightSkiing": {
+    "available": null,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Chalet",
+      "point": [
+        -532,
+        132
+      ]
+    },
+    {
+      "name": "Sommet",
+      "point": [
+        707,
+        253
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        -59,
+        88
+      ],
+      "elevation_m": 638.3870967741935,
+      "eye": [
+        -1602,
+        1172,
+        966
+      ],
+      "icon": "peak",
+      "width_m": 2759,
+      "narrow": {
+        "target": [
+          -56,
+          121
+        ],
+        "elevation_m": 597.741935483871,
+        "eye": [
+          -2516,
+          1477,
+          1323
+        ]
+      }
+    },
+    {
+      "name": "Chalet",
+      "target": [
+        -514,
+        142
+      ],
+      "elevation_m": 560.9677419354839,
+      "eye": [
+        -290,
+        220,
+        -14
+      ],
+      "icon": "camera",
+      "width_m": 455
+    },
+    {
+      "name": "Pitch",
+      "target": [
+        -90,
+        -45
+      ],
+      "elevation_m": 682.258064516129,
+      "eye": [
+        -1358,
+        2130,
+        819
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 3319
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        -90,
+        -45
+      ],
+      "elevation_m": 682.258064516129,
+      "eye": [
+        0,
+        7700,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 9625
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        48.960385,
+        -65.474665
+      ],
+      "elevation_m": 853
+    },
+    "base": {
+      "coordinates": [
+        48.961473,
+        -65.491585
+      ],
+      "elevation_m": 551
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Lidar from NRCan HRDEM. Contains information licensed under the Open Government Licence – Canada",
+      "url": "https://open.canada.ca/data/dataset/957782bf-847c-4644-a757-e383c0057995",
+      "license": "OGL-Canada-2.0"
+    },
+    {
+      "text": "Lidar © Gouvernement du Québec, Ministère des Ressources naturelles et des Forêts",
+      "url": "https://www.donneesquebec.ca/recherche/dataset/produits-derives-de-base-du-lidar",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS",
+      "url": "https://registry.opendata.aws/terrain-tiles/"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T13:15:00.000Z",
+    "by": "convert/convert.mjs",
+    "osm": "2026-12-27T13:15:00Z",
+    "elevation": [
+      "https://canelevation-dem.s3.ca-central-1.amazonaws.com/hrdem-lidar/QC-600020_09_Gaspesie_MTM5_2020_21_A-1m-dtm.tif",
+      "https://canelevation-dem.s3.ca-central-1.amazonaws.com/hrdem-lidar/QC-600018_28_Gaspesie_MTM5_2018_20-1m-dtm.tif",
+      "https://canelevation-dem.s3.ca-central-1.amazonaws.com/hrdem-lidar/QC-600018_27_RisquesNaturels_Gaspesie_B_MTM5_2018-1m-dtm.tif",
+      "https://diffusion.mffp.gouv.qc.ca/Diffusion/DonneeGratuite/Foret/IMAGERIE/Produits_derives_LiDAR/22H/22H03SO/MNT_22H03SO.tif",
+      "https://diffusion.mffp.gouv.qc.ca/Diffusion/DonneeGratuite/Foret/IMAGERIE/Produits_derives_LiDAR/22A/22A13NE/MNT_22A13NE.tif"
+    ],
+    "warnings": [
+      "Lift and trail status are illustrative. Stream coverage may be incomplete. Check access and hazards locally."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

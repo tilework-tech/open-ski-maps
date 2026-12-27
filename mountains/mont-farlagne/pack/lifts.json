@@ -1,0 +1,9 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"257028208","name":"Le Quad","path":[[255,-289],[217,-212],[190,-159],[169,-116],[143,-63],[118,-12],[78,68],[43,140],[10,207],[-15,257],[-82,392]],"archetype":"quad","seats":4,"detachable":false,"rise_m":179,"minutes":5.7,"estimated":true,"terminal":"plain"},
+{"id":"349912889","name":"Snowpy · Rope tow","path":[[78,-372],[52,-363],[-47,-326]],"archetype":"surface","surface":"rope","seats":1,"detachable":false,"rise_m":17,"minutes":1,"estimated":true,"terminal":"plain"},
+{"id":"349913346","name":"Tube Park · Rope tow","path":[[78,-417],[-49,-378]],"archetype":"surface","surface":"rope","seats":1,"detachable":false,"rise_m":16,"minutes":1,"estimated":true,"terminal":"plain"}
+]
+}

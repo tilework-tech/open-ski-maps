@@ -1,0 +1,31 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"390261303","name":"First Class Area","difficulty":"novice","path":[[-88,-404],[-84,-417],[-293,-496],[-326,-506],[-355,-509],[-413,-491],[-479,-511]],"lit":false,"glade":false,"length_m":432,"drop_m":33,"maxSlope_deg":9},
+{"id":"390274092","name":"Sneaky Pete","difficulty":"easy","path":[[46,-199],[48,-211],[40,-228],[15,-254],[-13,-280],[-40,-308],[-61,-340]],"lit":false,"glade":false,"length_m":185,"drop_m":28,"maxSlope_deg":15},
+{"id":"390274093","name":"Lower Blue Streak","difficulty":"easy","path":[[46,-199],[22,-191],[-4,-199],[-32,-208],[-109,-241],[-236,-308],[-296,-327],[-379,-347],[-450,-370],[-541,-407]],"lit":false,"glade":false,"length_m":635,"drop_m":72,"maxSlope_deg":14},
+{"id":"390274094","name":"Nova","difficulty":"easy","path":[[-61,-340],[-253,-345],[-305,-355],[-407,-390],[-526,-432]],"lit":false,"glade":false,"length_m":481,"drop_m":44,"maxSlope_deg":9},
+{"id":"390274095","name":"East Side Park","difficulty":"intermediate","path":[[-248,-115],[-252,-148],[-432,-308],[-456,-326]],"lit":false,"glade":false,"length_m":307,"drop_m":44,"maxSlope_deg":13},
+{"id":"390274096","name":"Adventure Alley","difficulty":"easy","path":[[-182,-23],[-171,-47],[-168,-70],[-170,-88],[-171,-98],[-185,-108],[-207,-111],[-248,-115]],"lit":false,"glade":false,"length_m":161,"drop_m":26,"maxSlope_deg":21},
+{"id":"390274097","name":"Vertigo","difficulty":"easy","path":[[-180,15],[-182,-23],[-394,-242],[-406,-254],[-473,-322],[-491,-349]],"lit":false,"glade":false,"length_m":494,"drop_m":79,"maxSlope_deg":19},
+{"id":"390274098","name":"West Side Park","difficulty":"advanced","path":[[-180,15],[-240,7],[-270,5],[-301,-7],[-328,-34],[-345,-68],[-367,-129],[-378,-161],[-384,-182],[-388,-224],[-406,-254]],"lit":false,"glade":false,"length_m":404,"drop_m":63,"maxSlope_deg":19},
+{"id":"390274099","name":"Sidewinder","difficulty":"intermediate","path":[[-79,355],[-94,420],[-96,430],[-93,440],[-87,442],[-77,440],[-63,424],[-45,411],[-10,389],[30,373],[53,351],[63,339],[81,321],[101,311],[122,303],[172,278],[195,262],[211,230]],"lit":false,"glade":false,"length_m":477,"drop_m":78,"maxSlope_deg":21},
+{"id":"390274100","name":"Upper Strata","difficulty":"expert","path":[[-79,355],[-34,362],[-1,368],[30,373]],"lit":false,"glade":false,"length_m":118,"drop_m":41,"maxSlope_deg":29},
+{"id":"390274101","name":"Lower Strata","difficulty":"intermediate","path":[[30,373],[91,375],[121,373],[169,367],[232,349],[289,333],[337,324],[387,320],[434,320],[470,325],[494,323],[514,314]],"lit":false,"glade":false,"length_m":508,"drop_m":117,"maxSlope_deg":23},
+{"id":"390274102","name":"Upper Ultra","difficulty":"expert","path":[[-33,248],[13,255],[57,254],[100,245],[141,227],[165,221],[211,230]],"lit":false,"glade":false,"length_m":264,"drop_m":76,"maxSlope_deg":32},
+{"id":"390274103","name":"Upper Eastwind","difficulty":"expert","path":[[-64,308],[-33,318],[-9,322],[28,322],[81,321]],"lit":false,"glade":false,"length_m":156,"drop_m":50,"maxSlope_deg":28},
+{"id":"390274104","name":"Lower Eastwind","difficulty":"intermediate","path":[[195,262],[252,271],[338,275],[388,276],[426,275],[509,282]],"lit":false,"glade":false,"length_m":326,"drop_m":81,"maxSlope_deg":22},
+{"id":"390274105","name":"Lower Ultra","difficulty":"intermediate","path":[[211,230],[233,230],[280,222],[319,213],[352,212],[379,214],[419,227],[509,282]],"lit":false,"glade":false,"length_m":328,"drop_m":81,"maxSlope_deg":21},
+{"id":"390274106","name":"Lower Heavenly","difficulty":"intermediate","path":[[141,143],[175,136],[195,130],[224,126],[262,129],[309,138],[358,153],[391,165],[414,173],[430,186],[452,210],[509,282]],"lit":false,"glade":false,"length_m":439,"drop_m":99,"maxSlope_deg":21},
+{"id":"390274107","name":"Upper Heavenly","difficulty":"intermediate","path":[[-14,203],[9,200],[26,182],[46,149],[57,136],[71,124],[84,117],[100,116],[109,119],[128,136],[141,143]],"lit":false,"glade":false,"length_m":209,"drop_m":52,"maxSlope_deg":21},
+{"id":"390274108","name":"Dipsy Doodle","difficulty":"easy","path":[[-13,132],[5,120],[29,90],[47,63],[57,46],[81,22],[95,7],[106,-4],[113,-8],[116,-3],[112,13],[105,33],[95,52],[95,63],[95,72],[99,79],[112,83],[131,76],[155,60],[191,25],[218,-4],[233,-28],[246,-64],[260,-122],[265,-155],[265,-174],[261,-190],[254,-197],[247,-202],[161,-234],[134,-248],[-7,-332],[-30,-339],[-61,-340]],"lit":false,"glade":false,"length_m":1000,"drop_m":123,"maxSlope_deg":18},
+{"id":"390274109","name":"White Lightning","difficulty":"advanced","path":[[-13,132],[-6,107],[15,61],[33,21],[38,-11],[47,-39],[46,-48],[36,-64],[15,-81],[-121,-129],[-147,-139],[-169,-153],[-199,-200],[-230,-233],[-249,-250],[-273,-263],[-316,-286],[-394,-308],[-433,-320],[-456,-326],[-472,-334],[-491,-349],[-547,-396]],"lit":false,"glade":false,"length_m":917,"drop_m":167,"maxSlope_deg":25},
+{"id":"390274110","name":"Upper Blue Streak","difficulty":"advanced","path":[[113,-8],[109,-33],[99,-55],[76,-90],[-32,-173],[-81,-210],[-109,-241]],"lit":false,"glade":false,"length_m":343,"drop_m":85,"maxSlope_deg":23},
+{"id":"670049358","name":"Whitney's Way","difficulty":"intermediate","path":[[109,119],[134,109],[139,107],[203,76],[268,51],[306,45],[338,45],[369,50],[403,66],[451,96],[470,110],[477,128],[486,166],[509,282]],"lit":false,"glade":false,"length_m":581,"drop_m":110,"maxSlope_deg":18},
+{"id":"670049359","name":"First Class Area","difficulty":"novice","path":[[-88,-404],[-92,-394],[-148,-400],[-213,-413],[-286,-431],[-364,-458],[-487,-498]],"lit":false,"glade":false,"length_m":422,"drop_m":33,"maxSlope_deg":9},
+{"id":"670049361","name":"Cut Through","difficulty":"intermediate","path":[[131,76],[140,96],[139,107]],"lit":false,"glade":false,"length_m":33,"drop_m":3,"maxSlope_deg":14},
+{"id":"1133041532","name":"","difficulty":"intermediate","path":[[-13,132],[57,136]],"lit":false,"glade":false,"length_m":74,"drop_m":22,"maxSlope_deg":29},
+{"id":"1133041533","name":"","difficulty":"intermediate","path":[[128,136],[138,162],[146,189],[154,206],[165,221]],"lit":false,"glade":false,"length_m":94,"drop_m":11,"maxSlope_deg":19}
+]
+}

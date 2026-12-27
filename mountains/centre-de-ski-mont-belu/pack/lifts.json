@@ -1,0 +1,8 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"762380154","name":"Télésiège double","path":[[-425,-194],[-358,-167],[-312,-149],[-240,-121],[-150,-85],[-84,-59],[10,-22],[63,-1],[178,44],[223,62],[301,93],[385,126],[440,148]],"archetype":"double","seats":2,"detachable":false,"rise_m":173,"minutes":6.9,"estimated":true,"terminal":"plain"},
+{"id":"762380155","name":"Téléski double","path":[[-447,-188],[213,177]],"archetype":"surface","surface":"t-bar","seats":2,"detachable":false,"rise_m":160,"minutes":5.6,"estimated":true,"terminal":"plain"}
+]
+}

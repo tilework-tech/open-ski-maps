@@ -1,0 +1,25 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"358743400","name":"Upper Fitzgerald","difficulty":"easy","path":[[265,60],[212,96],[141,108],[111,95],[87,65],[73,-21],[38,-48],[-4,-100],[12,-169],[-12,-223],[-32,-248],[-30,-325],[-36,-364],[-40,-386],[-47,-462],[-32,-494]],"lit":false,"glade":false,"length_m":827,"drop_m":113,"maxSlope_deg":21},
+{"id":"358743402","name":"St. John","difficulty":"intermediate","path":[[285,39],[355,87],[466,-41],[453,-93],[449,-141],[478,-196],[474,-239],[501,-295],[531,-310],[583,-341],[642,-446],[694,-502],[682,-575],[673,-594],[672,-596],[647,-653],[575,-712],[517,-742],[443,-773],[408,-773],[377,-817]],"lit":false,"glade":false,"length_m":1319,"drop_m":173,"maxSlope_deg":25},
+{"id":"358743415","name":"St. Francis","difficulty":"intermediate","path":[[387,-242],[356,-337]],"lit":false,"glade":false,"length_m":103,"drop_m":25,"maxSlope_deg":19},
+{"id":"358743417","name":"Lower Kennebec","difficulty":"intermediate","path":[[197,-216],[245,-298],[274,-563],[365,-807]],"lit":false,"glade":false,"length_m":632,"drop_m":110,"maxSlope_deg":16},
+{"id":"358743418","name":"Lower Penobscot","difficulty":"intermediate","path":[[15,143],[-35,115],[-59,96],[-71,75],[-81,46],[-78,-27],[-147,-143],[-166,-234],[-180,-248],[-174,-339],[-136,-465],[-129,-488],[-126,-506],[-122,-524],[-118,-537],[-110,-550]],"lit":false,"glade":false,"length_m":785,"drop_m":111,"maxSlope_deg":23},
+{"id":"358743420","name":"Upper Squaw Brook","difficulty":"intermediate","path":[[-36,-364],[-9,-367],[12,-370],[74,-406],[89,-432],[133,-513],[217,-580]],"lit":false,"glade":false,"length_m":353,"drop_m":47,"maxSlope_deg":21},
+{"id":"358743425","name":"","difficulty":null,"path":[[285,39],[242,53],[208,37],[152,-7],[155,-63]],"lit":false,"glade":false,"length_m":212,"drop_m":30,"maxSlope_deg":16},
+{"id":"582012362","name":"Upper Allagash","difficulty":"intermediate","path":[[285,39],[299,-4],[359,-14],[397,-30],[402,-79],[392,-151],[385,-172],[371,-216],[387,-242]],"lit":false,"glade":false,"length_m":375,"drop_m":63,"maxSlope_deg":20},
+{"id":"582012363","name":"Lower Allagash","difficulty":"intermediate","path":[[387,-242],[399,-262],[447,-330],[472,-399],[482,-481],[511,-547],[498,-657],[471,-693],[443,-773]],"lit":false,"glade":false,"length_m":587,"drop_m":110,"maxSlope_deg":21},
+{"id":"582012365","name":"Exterminator","difficulty":"advanced","path":[[290,-12],[316,-185]],"lit":false,"glade":false,"length_m":181,"drop_m":47,"maxSlope_deg":26},
+{"id":"582012366","name":"Chase Rapids","difficulty":"intermediate","path":[[316,-185],[385,-172]],"lit":false,"glade":false,"length_m":70,"drop_m":5,"maxSlope_deg":16},
+{"id":"582012367","name":"Rip Gorge","difficulty":"intermediate","path":[[408,-773],[356,-337],[342,-331],[316,-185]],"lit":false,"glade":false,"length_m":616,"drop_m":125,"maxSlope_deg":19},
+{"id":"730318478","name":"Carry Brook","difficulty":"intermediate","path":[[87,65],[48,96],[15,143]],"lit":false,"glade":false,"length_m":107,"drop_m":4,"maxSlope_deg":11},
+{"id":"730318479","name":"Alley Way","difficulty":"advanced","path":[[155,-63],[132,-88],[134,-153],[140,-197],[200,-263]],"lit":false,"glade":false,"length_m":236,"drop_m":38,"maxSlope_deg":19},
+{"id":"730318480","name":"","difficulty":null,"path":[[155,-63],[197,-216]],"lit":false,"glade":false,"length_m":162,"drop_m":32,"maxSlope_deg":15},
+{"id":"730318481","name":"Lower Roach","difficulty":"intermediate","path":[[197,-216],[200,-263],[217,-580]],"lit":false,"glade":false,"length_m":372,"drop_m":74,"maxSlope_deg":18},
+{"id":"730318482","name":"Lower Squaw Brook","difficulty":"intermediate","path":[[217,-580],[313,-812]],"lit":false,"glade":false,"length_m":253,"drop_m":33,"maxSlope_deg":12},
+{"id":"730318781","name":"Bog Brook","difficulty":"intermediate","path":[[-9,-367],[23,-414],[297,-815]],"lit":false,"glade":false,"length_m":548,"drop_m":79,"maxSlope_deg":16},
+{"id":"730318782","name":"Eagle Stream","difficulty":"intermediate","path":[[23,-414],[89,-432]],"lit":false,"glade":false,"length_m":69,"drop_m":7,"maxSlope_deg":11}
+]
+}

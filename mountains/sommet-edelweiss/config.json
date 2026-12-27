@@ -1,0 +1,221 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "sommet-edelweiss",
+  "name": "Sommet Edelweiss",
+  "slug": "sommet-edelweiss",
+  "region": "Ice Coast",
+  "state": "Québec",
+  "country": "CA",
+  "website": "https://www.sommets.com/en/ski-mountains/sommet-edelweiss/",
+  "center": [
+    45.64245,
+    -75.85039
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -75.85514,
+    45.63497,
+    -75.84512,
+    45.64677
+  ],
+  "elevation": {
+    "summit_m": 346,
+    "base_m": 151
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "lifts": {
+    "330225512": {
+      "name": "Tapis ouest",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "330225513": {
+      "name": "Edelbahn Express",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": true,
+      "terminal": "plain"
+    },
+    "330225514": {
+      "name": "Meister 4000",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "330225515": {
+      "name": "Streif",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "330225516": {
+      "name": "Tapis Magique",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "1344543525": {
+      "name": "Igloo",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "lodges": {
+    "330246939": {
+      "name": "École et location",
+      "description": "Beside the main chalet at the foot of Edelbahn Express.",
+      "dining": "Check in for lessons before picking up rental equipment.",
+      "services": "Passes, rental and snow school",
+      "url": "https://www.sommets.com/en/ski-mountains/sommet-edelweiss/"
+    },
+    "1038376665": {
+      "name": "Chalet principal",
+      "description": "Two-storey lodge near the chairlift bases.",
+      "dining": "Boutique on the ground floor and cafeteria upstairs.",
+      "services": "538 chemin Edelweiss · Wakefield",
+      "url": "https://www.sommets.com/en/ski-mountains/sommet-edelweiss/"
+    }
+  },
+  "places": {
+    "Sommet · Edelweiss": {
+      "kind": "station",
+      "coordinates": [
+        45.635687,
+        -75.845957
+      ]
+    }
+  },
+  "roads": [
+    "Chemin Edelweiss",
+    "Route 105",
+    "Chemin MacLaren"
+  ],
+  "areas": [
+    {
+      "name": "Chalet",
+      "coordinates": [
+        45.646497,
+        -75.85021
+      ]
+    },
+    {
+      "name": "Location",
+      "coordinates": [
+        45.646596,
+        -75.851187
+      ]
+    },
+    {
+      "name": "Sommet",
+      "coordinates": [
+        45.635687,
+        -75.845957
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        56,
+        142
+      ],
+      "elevation_m": 162.25806451612902,
+      "eye": [
+        -1400,
+        1142,
+        -1646
+      ],
+      "icon": "peak",
+      "width_m": 3055,
+      "narrow": {
+        "target": [
+          69,
+          132
+        ],
+        "elevation_m": 241.61290322580646,
+        "eye": [
+          -330,
+          1220,
+          -2030
+        ]
+      }
+    },
+    {
+      "name": "Chalet",
+      "target": [
+        -12,
+        -439
+      ],
+      "elevation_m": 151.93548387096774,
+      "eye": [
+        -110,
+        210,
+        -385
+      ],
+      "icon": "camera",
+      "width_m": 565
+    },
+    {
+      "name": "Pitch",
+      "target": [
+        56,
+        142
+      ],
+      "elevation_m": 237.0967741935484,
+      "eye": [
+        -356,
+        1490,
+        -1390
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2586
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        56,
+        142
+      ],
+      "elevation_m": 237.0967741935484,
+      "eye": [
+        0,
+        6400,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 8000
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        45.635687,
+        -75.845957
+      ],
+      "elevation_m": 343
+    },
+    "base": {
+      "coordinates": [
+        45.646497,
+        -75.85021
+      ],
+      "elevation_m": 153
+    },
+    "nws": null
+  }
+}

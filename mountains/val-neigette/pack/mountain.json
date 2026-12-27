@@ -1,0 +1,244 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "val-neigette",
+  "slug": "val-neigette",
+  "name": "Val Neigette",
+  "region": "Ice Coast",
+  "state": "Québec",
+  "country": "CA",
+  "website": "https://monbasdufleuve.com/2026/11/17/val-neigette-golf-demeure-entre-les-mains-de-la-famille-roy/",
+  "center": [
+    48.36248,
+    -68.4783
+  ],
+  "bounds": [
+    -68.55942164190203,
+    48.30851831279791,
+    -68.39717835809797,
+    48.41644168720209
+  ],
+  "timezone": "America/Toronto",
+  "projection": {
+    "origin": [
+      48.36248,
+      -68.4783
+    ],
+    "metersPerDegree": [
+      111190,
+      73963
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 281,
+    "base_m": 105
+  },
+  "stats": {
+    "lifts": 3,
+    "trails": 21,
+    "vertical_m": 176,
+    "trailLength_km": 11.4,
+    "easy": 3,
+    "intermediate": 3,
+    "advanced": 6,
+    "expert": 9,
+    "glades": 5,
+    "areas": 0,
+    "lit": 0,
+    "longestRun_m": 1279
+  },
+  "nightSkiing": {
+    "available": null,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Chalet",
+      "point": [
+        -243,
+        -347
+      ]
+    },
+    {
+      "name": "Sommet",
+      "point": [
+        -70,
+        307
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        -57,
+        -28
+      ],
+      "elevation_m": 140.32258064516128,
+      "eye": [
+        -790,
+        804,
+        -1216
+      ],
+      "icon": "peak",
+      "width_m": 2073,
+      "narrow": {
+        "target": [
+          -47,
+          -31
+        ],
+        "elevation_m": 164.8387096774194,
+        "eye": [
+          -369,
+          1254,
+          -1896
+        ]
+      }
+    },
+    {
+      "name": "Chalet",
+      "target": [
+        -243,
+        -348
+      ],
+      "elevation_m": 104.83870967741939,
+      "eye": [
+        165,
+        222,
+        -255
+      ],
+      "icon": "camera",
+      "width_m": 470
+    },
+    {
+      "name": "Pitch",
+      "target": [
+        0,
+        0
+      ],
+      "elevation_m": 191.93548387096774,
+      "eye": [
+        -300,
+        1400,
+        -1080
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2242
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        0,
+        0
+      ],
+      "elevation_m": 191.93548387096774,
+      "eye": [
+        0,
+        8900,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 11125
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        48.359719,
+        -68.479246
+      ],
+      "elevation_m": 281
+    },
+    "base": {
+      "coordinates": [
+        48.365601,
+        -68.481585
+      ],
+      "elevation_m": 105
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Forest gaps filled from ESA WorldCover 2021 v200",
+      "url": "https://esa-worldcover.org/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Lidar from NRCan HRDEM. Contains information licensed under the Open Government Licence – Canada",
+      "url": "https://open.canada.ca/data/dataset/957782bf-847c-4644-a757-e383c0057995",
+      "license": "OGL-Canada-2.0"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS",
+      "url": "https://registry.opendata.aws/terrain-tiles/"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T13:15:00.000Z",
+    "by": "convert/convert.mjs",
+    "osm": "2026-12-27T13:12:00Z",
+    "elevation": [
+      "https://canelevation-dem.s3.ca-central-1.amazonaws.com/hrdem-lidar/QC-600020_07_BasStLaurent-Appalaches_MTM6_2020-1m-dtm.tif",
+      "https://canelevation-dem.s3.ca-central-1.amazonaws.com/hrdem-lidar/QC-600013-31_BasStLaurent_Charlevoix_MTM6_2013-1m-dtm.tif"
+    ],
+    "warnings": [
+      "Historical map. Ski area closed since April 2018. Private property. Stream coverage may be incomplete."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

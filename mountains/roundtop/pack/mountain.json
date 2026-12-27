@@ -1,0 +1,253 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "roundtop",
+  "slug": "roundtop",
+  "name": "Roundtop Mountain Resort",
+  "region": "Ice Coast",
+  "state": "Pennsylvania",
+  "country": "US",
+  "website": "https://www.skiroundtop.com/",
+  "center": [
+    40.10824,
+    -76.92883
+  ],
+  "bounds": [
+    -76.99920380217925,
+    40.05420395795996,
+    -76.85845619782076,
+    40.16227604204004
+  ],
+  "timezone": "America/New_York",
+  "projection": {
+    "origin": [
+      40.10824,
+      -76.92883
+    ],
+    "metersPerDegree": [
+      111037,
+      85259
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 411,
+    "base_m": 234
+  },
+  "stats": {
+    "lifts": 9,
+    "trails": 30,
+    "vertical_m": 177,
+    "trailLength_km": 7.7,
+    "easy": 8,
+    "intermediate": 7,
+    "advanced": 7,
+    "expert": 3,
+    "glades": 1,
+    "lit": 0,
+    "longestRun_m": 685,
+    "areas": 1
+  },
+  "nightSkiing": {
+    "available": null,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Main lodge",
+      "point": [
+        102,
+        -138
+      ]
+    },
+    {
+      "name": "Mt View",
+      "point": [
+        622,
+        -103
+      ]
+    },
+    {
+      "name": "Summit",
+      "point": [
+        286,
+        553
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Roundtop",
+      "target": [
+        255,
+        175
+      ],
+      "elevation_m": 316.4516129032258,
+      "eye": [
+        305,
+        799,
+        -1141
+      ],
+      "width_m": 1782,
+      "narrow": {
+        "target": [
+          245,
+          155
+        ],
+        "elevation_m": 316.4516129032258,
+        "eye": [
+          299,
+          976,
+          -1696
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Ramrod",
+      "target": [
+        475,
+        325
+      ],
+      "elevation_m": 301.61290322580646,
+      "eye": [
+        525,
+        472,
+        -580
+      ],
+      "width_m": 1142,
+      "icon": "camera"
+    },
+    {
+      "name": "Learning area",
+      "target": [
+        42,
+        8
+      ],
+      "elevation_m": 260.9677419354839,
+      "eye": [
+        -240,
+        345,
+        -455
+      ],
+      "width_m": 774,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        230,
+        162
+      ],
+      "elevation_m": 323.5483870967742,
+      "eye": [
+        0,
+        1360,
+        1
+      ],
+      "width_m": 1700,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        40.10326,
+        -76.925476
+      ],
+      "elevation_m": 411
+    },
+    "base": {
+      "coordinates": [
+        40.107096,
+        -76.920901
+      ],
+      "elevation_m": 235
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/CTP/105,30/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KCXY/observations?limit=500",
+      "label": "NWS State College and KCXY"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Forest gaps filled from ESA WorldCover 2021 v200",
+      "url": "https://esa-worldcover.org/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo · NWS State College and KCXY",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T12:00:00.000Z",
+    "by": "convert/convert.mjs",
+    "osm": "2026-12-27T11:55:46Z",
+    "elevation": [
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/PA_17County_D24/TIFF/USGS_1M_18_x33y445_PA_17County_D24.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/PA_17County_D24/TIFF/USGS_1M_18_x32y445_PA_17County_D24.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/PA_17County_D24/TIFF/USGS_1M_18_x34y444_PA_17County_D24.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/PA_17County_D24/TIFF/USGS_1M_18_x32y444_PA_17County_D24.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/PA_17County_D24/TIFF/USGS_1M_18_x34y445_PA_17County_D24.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/PA_17County_D24/TIFF/USGS_1M_18_x33y444_PA_17County_D24.tif"
+    ],
+    "warnings": [
+      "Status and waits are illustrative. Terrain flags and winter route access are unverified."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

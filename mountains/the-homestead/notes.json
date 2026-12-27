@@ -1,0 +1,32 @@
+[
+  {
+    "id": "the-homestead-1",
+    "targetType": "lodge",
+    "targetId": "554559998",
+    "title": "A golf course in winter",
+    "body": "Sepp Kober helped turn a small golf course in Hot Springs, Virginia, into ski slopes. Skiing began here in December 1959. His name lives on at the ski school and the lodge’s biergarten.",
+    "category": "tip",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T12:39:00Z"
+  },
+  {
+    "id": "the-homestead-2",
+    "targetType": "lodge",
+    "targetId": "554559998",
+    "title": "From the teaching hill",
+    "body": "The teaching area sits near the lodge. The resort lists Escape, Upper Main and The Glades as intermediate options. Follow posted ratings and closures, especially on The Chute.",
+    "category": "tip",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T12:39:00Z"
+  },
+  {
+    "id": "the-homestead-3",
+    "targetType": "lodge",
+    "targetId": "554559998",
+    "title": "Beyond the ski area",
+    "body": "A lift ticket is required for the slopes. Nearby hiking paths and forest tracks may cross private land or have separate access rules. Confirm permission before traveling.",
+    "category": "access",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T12:39:00Z"
+  }
+]

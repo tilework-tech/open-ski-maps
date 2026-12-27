@@ -8,9 +8,10 @@ import { createCanvas, loadImage } from '@napi-rs/canvas'
 
 // Web Mercator tiles at zoom 7. The land around every mountain must also fill a
 // tall phone and a wide screen. To move the edges, change only this line.
-const frame = { west: 29, north: 41, columns: 17, rows: 12 }
+const frame = { west: 29, north: 36, columns: 19, rows: 22 }
 // Stored smaller than it is drawn, because the camera mostly looks from afar.
-const SCALE = 0.75
+// Both sides stay under 4096 pixels, the texture limit of older phones.
+const SCALE = 0.72
 const NATURAL_EARTH =
   'https://raw.githubusercontent.com/nvkelso/natural-earth-vector/ca96624a56bd078437bca8184e78163e5039ad19/geojson/'
 const cache = process.argv[2] ?? '.cache/atlas'

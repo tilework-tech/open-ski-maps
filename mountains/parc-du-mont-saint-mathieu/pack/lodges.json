@@ -1,0 +1,15 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"lodges": [
+{"id":"lodge-way-1024911472","name":"Chalet principal","point":[-391,-213],"description":"At the foot of the quad near Lac Saint-Mathieu.","dining":"Cafeteria, rentals and ski school on operating days.","services":"121 chemin du Lac Sud · Saint-Mathieu-de-Rioux","url":"https://montstmathieu.com/"}
+],
+"places": [
+{"id":"station-1383658019","name":"Sommet · St-Mathieu","kind":"station","point":[758,107]}
+],
+"buildings": [
+{"name":"Chalet principal","path":[[-394,-239],[-416,-207],[-387,-187],[-366,-219],[-394,-239]]},
+{"path":[[-248,-310],[-222,-284],[-211,-296],[-237,-322],[-248,-310]]},
+{"path":[[-353,-264],[-340,-249],[-319,-269],[-332,-283],[-353,-264]]}
+]
+}

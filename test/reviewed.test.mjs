@@ -14,14 +14,20 @@ const live = catalog.filter((m) => m.status === "live");
 // data, review the difference and update the row.
 // slug, mapped runs, lifts, lit runs, off-map features, notes
 const counts = [
+  ["alpine-ski-club", 35, 5, 0, 24, 3],
+  ["antoine-mountain", 17, 2, 0, 60, 3],
   ["attitash", 87, 8, 1, 102, 3],
+  ["beech", 13, 8, 0, 264, 3],
   ["belleayre", 67, 8, 0, 74, 4],
   ["berkshire-east", 41, 6, 15, 70, 6],
   ["big-bear", 17, 6, 0, 53, 4],
+  ["big-moose-mountain", 19, 1, 0, 85, 3],
+  ["big-rock-mountain", 33, 3, 0, 40, 3],
   ["black-mountain", 66, 5, 0, 255, 1],
   ["black-mountain-of-maine", 34, 3, 0, 44, 3],
   ["blue", 39, 13, 34, 31, 1],
   ["blue-knob", 31, 5, 13, 354, 3],
+  ["blue-mountain", 66, 13, 47, 26, 3],
   ["bolton-valley", 84, 6, 5, 136, 4],
   ["bousquet-mountain", 18, 3, 12, 66, 2],
   ["bretton-woods", 115, 9, 2, 101, 5],
@@ -32,35 +38,56 @@ const counts = [
   ["calabogie-peaks", 27, 3, 0, 173, 3],
   ["camden-snow-bowl", 31, 4, 0, 42, 4],
   ["camelback", 37, 11, 24, 29, 1],
+  ["camp-fortune", 30, 7, 21, 129, 3],
   ["canaan-valley", 39, 6, 0, 114, 4],
   ["cannon", 114, 10, 0, 66, 5],
+  ["cape-smokey", 28, 2, 0, 101, 3],
+  ["cataloochee", 18, 5, 0, 57, 3],
   ["catamount", 45, 7, 0, 53, 11],
   ["centre-de-ski-le-relais", 33, 7, 18, 113, 3],
+  ["centre-de-ski-mont-belu", 15, 2, 1, 55, 3],
+  ["crabbe-mountain", 53, 3, 10, 47, 3],
+  ["craigleith-ski-club", 37, 6, 0, 26, 3],
   ["cranmore", 60, 7, 7, 132, 4],
   ["crotched-mountain", 28, 5, 25, 253, 3],
   ["dartmouth-skiway", 53, 4, 0, 114, 2],
   ["elk-mountain", 30, 7, 10, 125, 1],
+  ["georgian-peaks-club", 21, 5, 0, 23, 3],
   ["gore", 114, 14, 1, 54, 12],
   ["greek-peak", 60, 9, 30, 40, 4],
   ["gunstock", 74, 6, 35, 222, 3],
+  ["hatley-pointe", 21, 4, 0, 107, 3],
   ["holiday-valley", 72, 13, 31, 32, 3],
+  ["holimont", 42, 6, 0, 23, 3],
+  ["hunt-hollow-ski-club", 26, 3, 7, 81, 3],
   ["hunter-mountain", 68, 10, 0, 114, 4],
   ["jack-frost", 21, 7, 0, 36, 4],
   ["jay-peak", 100, 9, 0, 50, 6],
   ["jiminy-peak", 44, 8, 19, 86, 6],
   ["king-pine", 17, 5, 0, 262, 3],
+  ["kissing-bridge", 35, 8, 0, 32, 4],
   ["labrador-mountain", 23, 5, 0, 95, 3],
+  ["laurel-mountain", 22, 2, 12, 116, 3],
   ["le-massif", 86, 9, 0, 134, 1],
   ["le-valinouet", 38, 5, 0, 18, 3],
+  ["liberty", 25, 8, 0, 54, 3],
   ["loon", 91, 11, 0, 71, 7],
   ["mad-river-glen", 76, 5, 0, 75, 3],
   ["magic-mountain", 68, 5, 0, 102, 2],
+  ["marble-mountain", 44, 3, 11, 44, 3],
+  ["martock", 12, 3, 5, 129, 3],
   ["massanutten", 22, 9, 2, 200, 4],
   ["middlebury-snow-bowl", 27, 4, 4, 135, 2],
   ["mohawk-mountain", 25, 7, 0, 115, 10],
+  ["mont-adstock", 27, 1, 0, 65, 3],
   ["mont-blanc", 57, 7, 12, 275, 3],
+  ["mont-castor", 31, 3, 0, 150, 3],
+  ["mont-farlagne", 25, 3, 0, 308, 3],
   ["mont-grand-fonds", 16, 3, 0, 41, 3],
+  ["mont-habitant", 22, 3, 14, 378, 3],
+  ["mont-lac-vert", 11, 2, 0, 36, 3],
   ["mont-orford", 66, 8, 0, 374, 2],
+  ["mont-orignal", 17, 3, 9, 108, 3],
   ["mont-sainte-anne", 78, 9, 19, 117, 1],
   ["mont-ste-marie", 30, 3, 0, 194, 5],
   ["mont-sutton", 88, 6, 0, 149, 1],
@@ -71,28 +98,44 @@ const counts = [
   ["mount-sunapee", 87, 8, 0, 157, 3],
   ["mountain-creek", 44, 11, 1, 111, 5],
   ["oak-mountain", 21, 3, 0, 70, 3],
+  ["ober-mountain", 10, 6, 7, 51, 3],
   ["okemo", 132, 21, 0, 67, 3],
+  ["osler-bluff-ski-club", 33, 4, 0, 21, 3],
   ["owls-head", 36, 6, 0, 175, 2],
   ["parc-du-mont-comi", 20, 4, 0, 191, 3],
+  ["parc-du-mont-saint-mathieu", 8, 2, 0, 281, 3],
   ["pats-peak", 38, 11, 29, 223, 3],
   ["pico", 77, 5, 0, 132, 6],
+  ["pin-rouge", 31, 2, 0, 55, 3],
   ["plattekill", 34, 2, 0, 23, 3],
   ["pleasant-mountain", 45, 5, 20, 81, 1],
+  ["poley-mountain", 41, 5, 1, 75, 3],
   ["ragged-mountain", 48, 5, 0, 219, 3],
+  ["roundtop", 30, 9, 0, 163, 3],
   ["royal-mountain", 22, 4, 0, 61, 4],
   ["saddleback", 76, 5, 0, 92, 2],
   ["saskadena-six", 40, 2, 0, 101, 3],
   ["seven-springs", 64, 16, 0, 168, 3],
   ["shawnee-mountain", 28, 9, 0, 94, 3],
   ["ski-butternut", 20, 10, 0, 43, 10],
+  ["ski-chantecler", 26, 3, 0, 550, 3],
   ["ski-garceau", 38, 3, 0, 241, 4],
   ["ski-la-reserve", 31, 3, 0, 259, 3],
+  ["ski-mont-gabriel", 29, 5, 0, 597, 3],
+  ["ski-morin-heights", 45, 5, 20, 219, 3],
   ["ski-quechee", 21, 3, 0, 109, 3],
   ["ski-sundown", 16, 5, 0, 219, 2],
+  ["ski-wentworth", 34, 3, 5, 86, 3],
   ["smugglers-notch", 110, 9, 0, 132, 4],
   ["snowshoe-mountain", 67, 13, 14, 130, 4],
+  ["sommet-edelweiss", 25, 6, 19, 83, 3],
+  ["sommet-olympia", 45, 6, 25, 615, 3],
   ["sommet-saint-sauveur", 60, 9, 41, 485, 4],
   ["song", 25, 4, 10, 27, 3],
+  ["station-de-ski-mont-edouard", 35, 2, 0, 72, 3],
+  ["station-de-ski-mont-miller", 38, 1, 0, 184, 3],
+  ["station-du-mont-gleason", 24, 5, 4, 60, 3],
+  ["station-touristique-du-massif-du-sud", 34, 2, 0, 125, 3],
   ["station-touristique-stoneham", 63, 6, 34, 68, 4],
   ["station-touristique-val-saint-come", 46, 3, 0, 101, 5],
   ["stowe", 147, 12, 0, 245, 5],
@@ -104,16 +147,21 @@ const counts = [
   ["swain-ski-snowboard", 32, 5, 0, 12, 4],
   ["tenney", 64, 4, 0, 263, 1],
   ["the-hermitage-club-at-haystack-mountain", 60, 5, 0, 129, 4],
+  ["the-homestead", 9, 2, 0, 95, 3],
   ["timberline-mountain", 26, 4, 10, 102, 4],
   ["titus-mountain", 37, 8, 15, 50, 2],
+  ["val-direne", 25, 2, 0, 83, 3],
+  ["val-neigette", 21, 3, 0, 139, 3],
   ["wachusett-mountain", 38, 8, 21, 133, 33],
   ["waterville-valley", 81, 10, 0, 74, 4],
   ["west-mountain", 25, 6, 0, 105, 2],
   ["whaleback-mountain", 40, 5, 23, 150, 1],
   ["whiteface", 100, 11, 0, 35, 2],
+  ["whitetail", 22, 8, 0, 126, 3],
   ["wildcat", 50, 4, 0, 134, 30],
   ["windham-mountain", 54, 10, 0, 55, 2],
   ["wintergreen", 23, 9, 9, 93, 5],
+  ["wisp", 34, 12, 0, 281, 3],
 ];
 // Lifts whose model says something about the place.
 const lifts = {
@@ -217,6 +265,45 @@ const lifts = {
   ],
   "timberline-mountain": [["6-Person Chair", { detachable: true }]],
   "whaleback-mountain": [["West Side T-Bar", { surface: "t-bar" }]],
+  "ober-mountain": [
+    [
+      "Ober Mountain Aerial Tramway",
+      { archetype: "tram", seats: 120, transfer: true },
+    ],
+    ["Handle Tow", { surface: "j-bar" }],
+  ],
+  roundtop: [["J-Bar", { surface: "j-bar" }]],
+  liberty: [["Terrain Park J-Bar", { surface: "j-bar" }]],
+  "osler-bluff-ski-club": [
+    ["Beehive J-Bar", { archetype: "surface", surface: "j-bar" }],
+  ],
+  "cape-smokey": [
+    ["Atlantic Gondola", { archetype: "gondola", seats: 6 }],
+    ["J-Bar", { surface: "j-bar" }],
+  ],
+  "blue-mountain": [
+    ["Silver Bullet Express", { archetype: "six", detachable: true }],
+  ],
+  "alpine-ski-club": [
+    ["Summit Express", { archetype: "six", detachable: true }],
+  ],
+  "craigleith-ski-club": [
+    ["Comet", { archetype: "quad", detachable: true }],
+    ["Funnel Express", { archetype: "quad" }],
+  ],
+  "mont-orignal": [
+    ["Sextuple débrayable", { archetype: "six", detachable: true }],
+    ["Poma", { surface: "platter" }],
+  ],
+  "crabbe-mountain": [
+    ["T-Bar", { surface: "t-bar" }],
+    ["Handle Tow", { surface: "rope" }],
+  ],
+  "marble-mountain": [
+    ["Lightning Express", { archetype: "quad", detachable: true }],
+  ],
+  "mont-castor": [["Poma Débrayable A", { surface: "platter" }]],
+  "station-de-ski-mont-miller": [["T-bar", { surface: "t-bar" }]],
 };
 // Every outline and warned route, by count.
 const outlines = {
@@ -252,6 +339,18 @@ const outlines = {
   "titus-mountain": 13,
   "whaleback-mountain": 6,
   wintergreen: 1,
+  roundtop: 1,
+  cataloochee: 1,
+  "blue-mountain": 3,
+  "marble-mountain": 1,
+  "laurel-mountain": 1,
+  "camp-fortune": 4,
+  "ski-morin-heights": 4,
+  "hatley-pointe": 2,
+  "the-homestead": 3,
+  "mont-habitant": 2,
+  "ski-chantecler": 7,
+  "ski-mont-gabriel": 7,
 };
 const steep = {
   bromont: 13,
@@ -265,6 +364,42 @@ const steep = {
   "mount-sunapee": 7,
   sugarloaf: 18,
   whiteface: 2,
+  "big-moose-mountain": 85,
+  "big-rock-mountain": 40,
+  "hunt-hollow-ski-club": 81,
+  "cape-smokey": 101,
+  "crabbe-mountain": 47,
+  "marble-mountain": 44,
+  holimont: 23,
+  "laurel-mountain": 116,
+  liberty: 54,
+  "camp-fortune": 129,
+  "ski-morin-heights": 219,
+  "sommet-olympia": 615,
+  "hatley-pointe": 107,
+  "kissing-bridge": 32,
+  "the-homestead": 95,
+  martock: 129,
+  "poley-mountain": 75,
+  "ski-wentworth": 86,
+  "mont-orignal": 108,
+  "sommet-edelweiss": 83,
+  "station-du-mont-gleason": 60,
+  "alpine-ski-club": 24,
+  "antoine-mountain": 60,
+  "craigleith-ski-club": 26,
+  "mont-habitant": 378,
+  "ski-chantecler": 550,
+  "ski-mont-gabriel": 597,
+  "mont-adstock": 65,
+  "mont-farlagne": 308,
+  "mont-lac-vert": 36,
+  "centre-de-ski-mont-belu": 55,
+  "parc-du-mont-saint-mathieu": 281,
+  "val-neigette": 139,
+  "mont-castor": 150,
+  "station-de-ski-mont-miller": 183,
+  "val-direne": 83,
 };
 const areas = {
   belleayre: ["Belleayre Glades", "Papoose Landing Learning Area"],
@@ -288,6 +423,18 @@ const areas = {
   "titus-mountain": ["Outer Limits"],
   "whaleback-mountain": ["Kraken"],
   wintergreen: ["Sunrise Glades"],
+  roundtop: ["Palisade"],
+  cataloochee: ["Wild Cat Glade"],
+  "blue-mountain": ["Happy Valley", "Big Baby"],
+  "marble-mountain": ["Ugly Stick"],
+  "laurel-mountain": ["DOC's Forest Glades"],
+  "camp-fortune": ["Off-Piste", "Au-naturel"],
+  "ski-morin-heights": ["Sous-bois Sept-Îles", "329"],
+  "hatley-pointe": ["Beginners area", "The Glades"],
+  "the-homestead": ["Yonder Weigh", "Upper Glades"],
+  "mont-habitant": ["Le petit sous bois", "Sous-bois"],
+  "ski-chantecler": ["L'À-Pic-Bois", "La Poule Mouillée"],
+  "ski-mont-gabriel": ["Sous-bois L'Érablière", "La Merveilleuse"],
 };
 const warnings = {
   attitash: /Managed Nordic trail/,
@@ -315,10 +462,27 @@ const warnings = {
   "ski-quechee": /Hiking only · Marked no skiing/,
   "station-touristique-stoneham": /Outside ski area/,
   wintergreen: /Uphill travel prohibited/,
+  wisp: /Multi\-use · Skiing mapped/,
+  "station-touristique-du-massif-du-sud":
+    /Separate park access\. Check park openings and passes\./,
+  "blue-mountain": /Ticket or season pass required · Check opening/,
+  "big-moose-mountain": /Upper mountain · Check uphill board and closures/,
+  "hunt-hollow-ski-club": /Nearby Nordic network · Check winter access/,
+  "camp-fortune": /Hiking only · Marked no skiing/,
+  martock: /Managed Nordic trail · Check pass requirements/,
+  "poley-mountain": /Mapped as backcountry · Check access with patrol/,
+  "ski-wentworth": /Managed Nordic trail · Check pass requirements/,
+  "mont-orignal": /Hiking path · Ski access unverified/,
+  "station-du-mont-gleason": /Hiking path · Ski access unverified/,
+  "mont-adstock": /Mapped as backcountry · Check access with patrol/,
+  "mont-castor":
+    /Shared snowshoe path · Partial ascent · Touring pass required/,
+  "station-de-ski-mont-miller": /Check access with patrol before touring/,
+  "val-direne": /Expert terrain · Confirm access and registration at reception/,
 };
 
-test("101 mountains are live, and each has its own pack folder", () => {
-  assert.equal(live.length, 101);
+test("149 mountains are live, and each has its own pack folder", () => {
+  assert.equal(live.length, 149);
   assert.deepEqual(live.map((m) => m.slug).sort(), [...slugs].sort());
   assert.deepEqual(
     [...counts.map(([slug]) => slug), "killington"].sort(),
@@ -403,6 +567,7 @@ test("lit and dark pieces of one run stay apart", () => {
     ["bromont", "1343237652", "1343237651"],
     ["song", "1472547417", "1333662154"],
     ["whaleback-mountain", "252759634", "1360697514"],
+    ["centre-de-ski-mont-belu", "762380157", "762381142"],
   ]) {
     const pack = load(slug);
     assert.ok(pack.find(lit).lit, slug + " " + lit);
@@ -438,4 +603,37 @@ test("catalog centers fall inside each mountain's terrain", () => {
     const [lon, lat] = center;
     assert.ok(lon > west && lon < east && lat > south && lat < north, slug);
   }
+});
+test("a hill that closed for good never shows as open", () => {
+  const pack = load("val-neigette"),
+    { ops } = pack;
+  for (const previous of [false, true])
+    for (const f of [...pack.lifts, ...pack.trails]) {
+      assert.ok(ops.closed(f, previous), f.name);
+      assert.equal(ops.wait(f, previous), null, f.name);
+    }
+  assert.match(ops.source, /closed since 2018/);
+  assert.ok(pack.notes.some((n) => /private property/.test(n.body)));
+});
+test("private clubs say who may visit", () => {
+  for (const slug of [
+    "alpine-ski-club",
+    "craigleith-ski-club",
+    "georgian-peaks-club",
+    "hunt-hollow-ski-club",
+    "osler-bluff-ski-club",
+  ])
+    assert.ok(
+      load(slug).notes.some(
+        (n) => /private/i.test(n.body) && /member|public/i.test(n.body),
+      ),
+      slug,
+    );
+  assert.ok(load("holimont").notes.some((n) => /for members and/.test(n.body)));
+});
+test("a map with coarse ground says where its cliffs are unknown", () => {
+  const { mountain, notes } = load("marble-mountain");
+  assert.ok(mountain.terrain.hazards.lidarShare < 0.55);
+  assert.match(mountain.generated.warnings.join(" "), /30 m MRDEM/);
+  assert.ok(notes.some((n) => /30 m terrain/.test(n.body)));
 });

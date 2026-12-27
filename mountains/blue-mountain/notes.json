@@ -1,0 +1,32 @@
+[
+  {
+    "id": "blue-mountain-1",
+    "targetType": "lodge",
+    "targetId": "234950785",
+    "category": "access",
+    "title": "Touring on The Grind",
+    "body": "Carry a valid lift ticket or season pass. Use The Grind only when open and descend on open Orchard runs. Follow signs where the winter ascent differs from the mapped path.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T12:04:00Z"
+  },
+  {
+    "id": "blue-mountain-2",
+    "targetType": "lodge",
+    "targetId": "234950785",
+    "category": "tip",
+    "title": "After dark",
+    "body": "The resort lists 30 lit runs. This map lights 49 tagged segments. Enchanted Forest has conflicting tags, so confirm lighting and closures with patrol.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T12:04:00Z"
+  },
+  {
+    "id": "blue-mountain-3",
+    "targetType": "lodge",
+    "targetId": "234950785",
+    "category": "hazard",
+    "title": "Beyond the ski area",
+    "body": "Forest tracks may cross private land. Streams may be missing. Slope and cliff estimates have no field verification. Respect signs and closures.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T12:04:00Z"
+  }
+]

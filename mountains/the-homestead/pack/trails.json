@@ -1,0 +1,18 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"1242402483","name":"Lower Glades","difficulty":"intermediate","path":[[-47,39],[-101,-88],[-209,-149]],"lit":false,"glade":true,"length_m":263,"drop_m":25,"maxSlope_deg":19},
+{"id":"1242402484","name":"Upper Glades","difficulty":"intermediate","path":[[201,236],[162,139],[104,93],[95,89]],"lit":false,"glade":true,"length_m":193,"drop_m":41,"maxSlope_deg":23},
+{"id":"1242402485","name":"Nose Dive","difficulty":"expert","path":[[164,224],[119,136],[95,89],[-17,37],[-47,39],[-90,41]],"lit":false,"glade":false,"length_m":354,"drop_m":59,"maxSlope_deg":27},
+{"id":"1242402486","name":"Cut Through","difficulty":"easy","path":[[-168,-17],[-209,-149],[-284,-132]],"lit":false,"glade":false,"length_m":216,"drop_m":19,"maxSlope_deg":22},
+{"id":"1242402487","name":"Briar Patch","difficulty":"easy","path":[[-234,-65],[-243,-101],[-284,-132],[-429,-242],[-445,-221]],"lit":false,"glade":false,"length_m":299,"drop_m":28,"maxSlope_deg":19},
+{"id":"1242402488","name":"Lower Main","difficulty":"easy","path":[[43,139],[-90,41],[-168,-17],[-234,-65],[-445,-221],[-450,-190]],"lit":false,"glade":false,"length_m":644,"drop_m":87,"maxSlope_deg":17},
+{"id":"1242402489","name":"Escape","difficulty":"intermediate","path":[[354,384],[350,388],[317,364],[164,224]],"lit":false,"glade":false,"length_m":261,"drop_m":60,"maxSlope_deg":27},
+{"id":"1242402490","name":"Upper Main","difficulty":"intermediate","path":[[354,384],[361,348],[345,283],[269,258],[201,236],[164,224],[43,139]],"lit":false,"glade":false,"length_m":452,"drop_m":86,"maxSlope_deg":22},
+{"id":"1242402499","name":"Yonder Weigh","area":true,"difficulty":"easy","path":[[-178,11],[-135,41],[-207,28],[-278,-21],[-302,-76],[-277,-58],[-272,-31],[-206,12],[-178,11]],"lit":false,"glade":false},
+{"id":"1596655874","name":"The Chute","difficulty":"intermediate","path":[[345,283],[367,234],[369,217],[354,213],[327,213],[294,220],[269,258]],"lit":false,"glade":false,"length_m":195,"drop_m":26,"maxSlope_deg":23},
+{"id":"1090272451","name":"Upper Glades","area":true,"difficulty":"intermediate","path":[[130,104],[154,112],[166,125],[180,149],[186,161],[181,185],[169,174],[156,159],[136,139],[125,127],[121,114],[130,104]],"lit":false,"glade":true},
+{"id":"1090272456","name":"Lower Glades","area":true,"difficulty":"intermediate","path":[[71,64],[72,24],[61,-16],[46,-81],[36,-98],[23,-113],[10,-109],[-7,-109],[-33,-126],[-59,-132],[-85,-148],[-113,-158],[-140,-158],[-158,-152],[-173,-142],[-198,-132],[-151,-29],[-128,-10],[-107,10],[-65,21],[-37,18],[19,46],[71,64]],"lit":false,"glade":true}
+]
+}

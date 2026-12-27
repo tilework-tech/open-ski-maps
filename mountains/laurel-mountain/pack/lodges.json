@@ -1,0 +1,17 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"lodges": [
+{"id":"lodge-way-440387445","name":"Laurel Lodge","point":[266,337],"description":"Arrive at the summit above the chairlift. The valley terminal is downhill.","dining":"Check current dining hours for the Wildcat Lounge.","services":"347 Summit Ski Road, Boswell, Pennsylvania","url":"https://www.laurelmountainski.com/"}
+],
+"places": [
+{"id":"station-256655438","name":"Laurel summit","kind":"station","point":[356,318]}
+],
+"buildings": [
+{"path":[[174,418],[176,435],[130,441],[128,425],[174,418]]},
+{"name":"Laurel Lodge","path":[[260,313],[237,353],[261,366],[268,354],[256,347],[265,331],[278,334],[282,327],[279,325],[275,322],[260,313]]},
+{"path":[[357,315],[360,320],[355,322],[353,315],[357,315]]},
+{"path":[[109,-305],[107,-299],[115,-297],[112,-304],[109,-305]]},
+{"name":"Midway Cabin","path":[[-369,-19],[-370,5],[-360,6],[-359,-13],[-363,-14],[-363,-19],[-369,-19]]}
+]
+}

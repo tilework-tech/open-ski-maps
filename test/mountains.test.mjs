@@ -28,7 +28,11 @@ for (const slug of slugs) {
       assert.ok(low > base_m - 40 && high < summit_m + 40, lift.name);
       // Two-way links and learner tows can be nearly flat.
       if (lift.transfer) continue;
-      const flat = lift.archetype === "carpet" || lift.surface === "rope";
+      const [[x, z], [u, v]] = [lift.path[0], lift.path.at(-1)];
+      const flat =
+        lift.archetype === "carpet" ||
+        lift.surface === "rope" ||
+        (lift.archetype === "surface" && Math.hypot(u - x, v - z) < 100);
       assert.ok(high - low > (flat ? -2 : 5), lift.name);
     }
   });

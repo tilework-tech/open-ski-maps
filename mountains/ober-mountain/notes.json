@@ -1,0 +1,32 @@
+[
+  {
+    "id": "ober-mountain-1",
+    "targetType": "lodge",
+    "targetId": "160565590",
+    "title": "From Gatlinburg",
+    "body": "Board the aerial tram at 1001 Parkway for the 2.1-mile trip to the mountain. The ski lifts start near the upper station. There is no ski run back to downtown.",
+    "category": "access",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T12:02:00Z"
+  },
+  {
+    "id": "ober-mountain-2",
+    "targetType": "lodge",
+    "targetId": "160565590",
+    "title": "Two different climbs",
+    "body": "Ober lists 500 feet of vertical for skiing. The larger mapped elevation range includes the tram from Gatlinburg. Base weather here is for the ski area.",
+    "category": "tip",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T12:02:00Z"
+  },
+  {
+    "id": "ober-mountain-3",
+    "targetType": "lodge",
+    "targetId": "160565590",
+    "title": "Evening tickets",
+    "body": "Ober offers night skiing on select dates. Check the resort schedule and posted trail openings. Only individually tagged runs glow here.",
+    "category": "tip",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T12:02:00Z"
+  }
+]

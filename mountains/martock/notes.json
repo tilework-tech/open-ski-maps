@@ -1,0 +1,32 @@
+[
+  {
+    "id": "martock-1",
+    "targetType": "lodge",
+    "targetId": "233870379",
+    "category": "tip",
+    "title": "Learning terrain",
+    "body": "The carpet serves the learning area. The T-bar also has a halfway unload. Check posted signs at the lift. The trail named Glades has no explicit OSM glade tag.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T12:55:29Z"
+  },
+  {
+    "id": "martock-2",
+    "targetType": "lodge",
+    "targetId": "233870379",
+    "category": "access",
+    "title": "Alpine and Nordic access",
+    "body": "Stay on open, marked runs and wear a helmet. Skin only where and when posted. The Nordic loops shown under Backcountry are managed trails. Check access before setting out.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T12:55:29Z"
+  },
+  {
+    "id": "martock-3",
+    "targetType": "lodge",
+    "targetId": "233870379",
+    "category": "hazard",
+    "title": "Reading the map",
+    "body": "Stream mapping may have gaps and cliff estimates are unverified. Tracks can cross private land. Mapped lines and sample closures do not establish access or current conditions.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T12:55:29Z"
+  }
+]
