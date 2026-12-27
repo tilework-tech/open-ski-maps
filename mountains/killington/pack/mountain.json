@@ -1,0 +1,33 @@
+{
+  "id": "killington-vt",
+  "latitude": 43.61,
+  "longitude": -72.81,
+  "eastScale": 80730,
+  "southScale": 111100,
+  "radius": 6000,
+  "accessLabels": {
+    "1509390700": "Private land below",
+    "upper-juggernaut": "Closed year-round"
+  },
+  "featuredWays": ["1509390700"],
+  "formerWays": [
+    1509284160, 1509284161, 1509284162, 1509284163, 1509284164, 1509284165,
+    1509390700, 1509390701, 1509390702, 1509390703, 1509390704, 1509390705,
+    1509390706, 1509390707, 1509391101
+  ],
+  "corridors": {
+    "391736": "Appalachian Trail / Long Trail",
+    "392991": "Appalachian Trail / Long Trail",
+    "5337690": "Bucklin Trail",
+    "7137330": "Catamount Trail"
+  },
+  "markers": [
+    {
+      "id": "upper-juggernaut",
+      "name": "Upper Juggernaut",
+      "layer": "former",
+      "coordinates": [43.603834, -72.818894],
+      "approximate": true
+    }
+  ]
+}

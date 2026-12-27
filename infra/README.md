@@ -1,6 +1,6 @@
 # Hosting
 
-[site.cfn.yaml](site.cfn.yaml) creates a private S3 bucket, a CloudFront distribution, a TLS certificate, DNS records, and a role that lets the `deploy` workflow publish from `main`. `www` redirects to the apex domain. Unknown paths return the home page with status 404.
+[site.cfn.yaml](site.cfn.yaml) creates a private S3 bucket, a CloudFront distribution, a TLS certificate, DNS records, and a role that lets the `deploy` workflow publish from `main`. `www` redirects to the apex domain. The viewer-request function routes `/explore` and `/m/<slug>` to `/index.html` with the original query. Update the stack before serving deep links from an older distribution. Missing assets and unrelated paths retain status 404.
 
 ## Set up
 

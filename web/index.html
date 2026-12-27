@@ -4,111 +4,139 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Open Ski Maps: open-source 3D ski and backcountry maps</title>
-    <meta name="description" content="Open-source 3D maps of ski trails, glades, lifts and backcountry terrain, built by the people who ski them. Starting with Killington, Vermont." />
-    <meta name="theme-color" content="#27204a" />
+    <meta
+      name="description"
+      content="Open-source 3D maps of ski trails, glades, lifts and backcountry terrain, built by the people who ski them. Starting with Killington, Vermont."
+    />
+    <meta name="theme-color" content="#161628" />
     <link rel="canonical" href="https://openskimaps.com/" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://openskimaps.com/" />
     <meta property="og:title" content="Open Ski Maps" />
-    <meta property="og:description" content="Open-source 3D ski and backcountry maps. Killington, Vermont is first." />
+    <meta
+      property="og:description"
+      content="Open-source 3D ski and backcountry maps. Killington, Vermont is first."
+    />
     <meta property="og:image" content="https://openskimaps.com/og.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="stylesheet" href="/src/style.css" />
     <script type="module" src="/src/main.ts"></script>
   </head>
   <body>
-    <a class="skip" href="#killington">Skip to content</a>
-
-    <header class="hero">
-      <img class="skyline" src="/src/skyline.svg" width="1600" height="900" alt="Sunset behind the Killington range, seen from the east." fetchpriority="high" />
-      <!-- Positions are printed by tools/draw-skyline.mjs. -->
-      <svg class="peaks" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-        <g transform="translate(454 531)"><path d="M0-6v-44" /><text y="-60">Shrewsbury Peak</text></g>
-        <g transform="translate(654 509)"><path d="M0-6v-26" /><text y="-42">Little Killington</text></g>
-        <g transform="translate(800 495)" class="main"><path d="M0-6v-46" /><text y="-80">Killington Peak</text><text y="-60" class="height">4,229 ft</text></g>
-        <g transform="translate(1180 505)"><path d="M0-6v-34" /><text y="-50">Pico Peak</text></g>
-      </svg>
-
-      <nav aria-label="Main">
-        <a class="wordmark" href="/">Open Ski Maps</a>
-        <a href="https://github.com/tilework-tech/open-ski-maps" data-cta="nav">GitHub</a>
-      </nav>
-
-      <h1>Open 3D maps of the mountains we ski</h1>
-
-      <div class="intro">
-        <p>Trails, glades, lifts and backcountry lines on real elevation data, added by the people who ski them. Killington, Vermont is first.</p>
-        <div class="actions">
-          <a class="button" href="https://github.com/tilework-tech/open-ski-maps" data-cta="hero">Contribute on GitHub</a>
-          <a class="quiet" href="#killington">See the lift models</a>
-        </div>
-      </div>
-    </header>
-
-    <main>
-      <section id="killington" class="mountain">
-        <div class="heading">
-          <h2>Killington, Vermont</h2>
-          <p>The 3D trail map is being built. Its lifts are ready: three real Killington lifts, modeled from photos and free to reuse.</p>
-        </div>
-        <!-- The 3D mountain map mounts here once it is ready. See AGENTS.md. -->
-        <div id="stage" class="stage" role="img" aria-label="3D model of the K-1 Express Gondola running"></div>
-        <div class="controls">
-          <div class="picker" role="group" aria-label="Lift">
-            <button type="button" data-lift="0" aria-pressed="true" disabled>K-1 Express Gondola</button>
-            <button type="button" data-lift="1" aria-pressed="false" disabled>Snowdon Six Express</button>
-            <button type="button" data-lift="2" aria-pressed="false" disabled>Skye Peak Express</button>
+    <div id="site">
+      <header class="banner">
+        <nav class="wrap">
+          <a class="logo" href="/" data-route="/">
+            <svg viewBox="0 0 64 48" width="48" aria-hidden="true">
+              <circle fill="#ff945b" cx="35" cy="21" r="19" />
+              <path fill="#181629" d="M5 40 25 9l13 16 7-10 18 26Z" />
+              <path fill="#fff3d8" d="M0 43 25 13l14 19 7-11 18 22-18-13-6 9-15-15-5 9 5-2 4 6-10-1z" />
+            </svg>
+            Open Ski Maps
+          </a>
+          <a data-route="/explore" href="/explore"><i data-symbol="map"></i>Explore</a>
+          <a
+            class="github"
+            data-cta="nav"
+            href="https://github.com/tilework-tech/open-ski-maps"
+            aria-label="GitHub"
+            ><i data-symbol="github"></i><span>GitHub</span><i data-symbol="external"></i
+          ></a>
+        </nav>
+        <div class="wrap intro">
+          <h1>Open Ski Maps</h1>
+          <p>
+            AllTrails for skiing — open-source 3D terrain,<br class="wide" />
+            backcountry routes, and live mountain conditions.
+          </p>
+          <div class="actions">
+            <a class="primary" data-route="/explore" data-cta="explore" href="/explore"
+              >Explore the Ice Coast<i data-symbol="arrow"></i
+            ></a>
+            <a class="outline" data-route="/m/killington" data-cta="killington" href="/m/killington"
+              ><i data-symbol="cube"></i>Killington 3D</a
+            >
           </div>
-          <button type="button" class="pause" disabled>Pause</button>
+          <div id="stats"></div>
         </div>
-      </section>
-
-      <section class="layers">
+      </header>
+      <main class="wrap">
         <div class="heading">
-          <h2>What the map needs</h2>
-          <p>Each layer is one GeoJSON file. If you know Killington, you can fill these in.</p>
+          <h2>Ice Coast Explorer</h2>
+          <div class="tabs" role="group" aria-label="View">
+            <button id="show-map" aria-pressed="true"><i data-symbol="map"></i>Map</button>
+            <button id="show-table" aria-pressed="false"><i data-symbol="table"></i>Table</button>
+          </div>
         </div>
-        <ul>
-          <li><h3>Trails</h3><p>Name, difficulty and the line it follows.</p><span data-count="trails"></span></li>
-          <li><h3>Glades</h3><p>Marked and unmarked tree skiing inside the boundary.</p><span data-count="glades"></span></li>
-          <li><h3>Backcountry</h3><p>Lines and zones, their hazards, and how to get back out.</p><span data-count="backcountry"></span></li>
-          <li><h3>Places</h3><p>Lodges, food, ski patrol, parking and viewpoints.</p><span data-count="pois"></span></li>
-        </ul>
-      </section>
-
-      <section class="contribute">
-        <div class="heading">
-          <h2>Add what you know</h2>
-          <ol>
-            <li>Open a layer in <code>mountains/killington</code> on GitHub.</li>
-            <li>Add a feature, and say how you know it.</li>
-            <li>Open a pull request. Checks catch mistakes such as swapped coordinates.</li>
-          </ol>
-          <a class="button" href="https://github.com/tilework-tech/open-ski-maps/blob/main/CONTRIBUTING.md" data-cta="contribute">Read the contributing guide</a>
+        <div id="regions" role="group" aria-label="Regions"></div>
+        <div id="atlas" role="region" aria-label="Regional map" tabindex="0">
+          <div id="land"><svg viewBox="0 0 2048 1536" aria-hidden="true"></svg></div>
+          <div id="names"></div>
+          <div id="pins"></div>
+          <div class="legend">
+            <span class="dot live"></span>3D Live<span class="dot queued"></span>Queued<span
+              class="dot planned"
+            ></span
+            >Planned
+          </div>
+          <div class="zoom">
+            <button aria-label="Zoom in" data-symbol="plus"></button>
+            <button aria-label="Zoom out" data-symbol="minus"></button>
+            <button aria-label="Fit all mountains" data-symbol="fit"></button>
+          </div>
+          <div class="scale" aria-label="Map scale"></div>
+          <div role="tooltip" hidden></div>
         </div>
-        <figure>
-          <pre><code>{
-  "type": "Feature",
-  "properties": {
-    "name": "Your glade",
-    "difficulty": "black",
-    "source": "My GPS track, Feb 2026"
-  },
-  "geometry": {
-    "type": "LineString",
-    "coordinates": [[-72.81, 43.61], …]
-  }
-}</code></pre>
-          <figcaption>An entry in glades.geojson</figcaption>
-        </figure>
-      </section>
-    </main>
-
-    <footer>
-      <p><strong>Not for navigation.</strong> Terrain, closures and snow change. Check with ski patrol and local avalanche information before you leave a marked trail.</p>
-      <p>Skyline drawn from USGS elevation data, with heights exaggerated 1.75 times. Open Ski Maps is an independent project, not affiliated with Killington Resort. Released under the MIT license.</p>
-      <p>Visits are counted with PostHog, using a random ID kept in your browser. No cookies, names or IP addresses.</p>
-    </footer>
+        <div id="directory" hidden>
+          <div class="filters">
+            <label class="search"
+              ><i data-symbol="search"></i
+              ><input type="search" aria-label="Search mountains" placeholder="Search mountains"
+            /></label>
+            <select aria-label="Filter by status">
+              <option value="">All statuses</option>
+            </select>
+            <label><input type="checkbox" id="glades" />Glades / Backcountry</label>
+            <label><input type="checkbox" id="night" />Night skiing</label>
+            <span id="result" aria-live="polite"></span>
+          </div>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr></tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <p id="empty" hidden>No matches. <button>Clear filters</button></p>
+          <p>
+            Vertical drop uses mapped elevation range. Trails and lifts count mapped segments. A dash means no
+            matching data. Distances are straight-line miles from Killington.
+          </p>
+        </div>
+        <div class="credit">
+          Data from <a href="https://openskidata.org/">OpenSkiData / OpenSkiMap.org</a>,
+          <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors (ODbL)</a>,
+          Skimap.org, Who’s On First, © Mapterhorn · Natural Earth ·
+          <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">Mapzen Terrain</a>
+        </div>
+      </main>
+      <footer class="wrap">
+        <div>
+          <strong>Open Ski Maps</strong> · MIT / ODbL<br />For exploration only. Conditions are snapshots.
+          Lift and trail status is illustrative.<br />Anonymous analytics on openskimaps.com only. No session
+          recording.
+        </div>
+        <a data-cta="contribute" href="https://github.com/tilework-tech/open-ski-maps"
+          ><i data-symbol="github"></i>Contribute on GitHub<i data-symbol="external"></i
+        ></a>
+      </footer>
+      <dialog aria-labelledby="detail-title">
+        <button class="dismiss" aria-label="Close">×</button>
+        <div id="details"></div>
+      </dialog>
+    </div>
+    <div id="stage" hidden></div>
   </body>
 </html>

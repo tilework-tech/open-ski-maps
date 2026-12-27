@@ -58,6 +58,14 @@ function inside([west, south, east, north], [lon, lat]) {
 /** Returns a list of problems in one mountain folder. An empty list means it is valid. */
 export function checkMountain(dir) {
   const errors = []
+  const pack = join(dir, 'pack')
+  if (existsSync(pack)) {
+    const required = JSON.parse(readFileSync(join(mountainsDir, 'schema/pack-files.json'), 'utf8'))
+    for (const file of required) {
+      if (!existsSync(join(pack, file))) errors.push(`${basename(dir)}/pack/${file}: file not found`)
+    }
+    if (!existsSync(join(dir, 'mountain.json')) && !readdirSync(dir).some(name => name.endsWith('.geojson'))) return errors
+  }
   const mountain = read(dir, 'mountain.json', errors)
   if (!mountain) return errors
 

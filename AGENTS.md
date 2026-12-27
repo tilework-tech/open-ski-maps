@@ -12,9 +12,9 @@ Public, MIT-licensed 3D ski maps. [README.md](README.md) lists folders and comma
 ## Web app
 
 - `web/index.html` holds the page content. `web/src/main.ts` connects it.
-- The 3D Killington map replaces the lift scene in `#stage`. Follow `mountLiftScene` in `web/src/lift-scene.ts`: take a container, return `null` without WebGL 2, stop drawing off screen, and start paused when the visitor prefers reduced motion.
-- Load Three.js with a dynamic import so it stays out of the first load.
-- `web/src/skyline.svg` is generated. Edit `tools/draw-skyline.mjs`, run it, and copy the printed peak positions into `web/index.html`. It downloads USGS elevation data.
+- [web/docs.md](web/docs.md) explains the explorer, registry and mount lifecycle. Keep Three.js and pack assets lazy. Check both WebGL and the relief fallback.
+- [CONTRIBUTING.md](CONTRIBUTING.md) defines the render pack contract. Keep the derived data separate from the MIT contribution layers and preserve [source credits](mountains/DATA.md).
+- The original USGS skyline source is archived in `tools/draw-skyline.mjs`. The homepage uses a decorative winter illustration.
 - Three.js stays at 0.180. The lift models import a font that is missing from 0.188.
 
 ## Analytics

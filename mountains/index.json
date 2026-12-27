@@ -1,0 +1,988 @@
+[
+  {
+    "slug": "killington",
+    "name": "Killington",
+    "state": "VT",
+    "region": "VT",
+    "center": [
+      -72.78887,
+      43.61129
+    ],
+    "status": "queued",
+    "vertical": 2976,
+    "trails": 196,
+    "lifts": 22,
+    "glades": true,
+    "night": false,
+    "source": "https://openskimap.org/?obj=ac774efde21231d04a2cd3a7b6cfd380dfcb4bef"
+  },
+  {
+    "slug": "pico",
+    "name": "Pico",
+    "state": "VT",
+    "region": "VT",
+    "center": [
+      -72.84107,
+      43.65068
+    ],
+    "status": "queued",
+    "vertical": 1932,
+    "trails": 77,
+    "lifts": 7,
+    "glades": true,
+    "night": false,
+    "source": "https://openskimap.org/?obj=5263141e47dd13bf5e7529ecdeb1d1f61aecb0ae"
+  },
+  {
+    "slug": "okemo",
+    "name": "Okemo",
+    "state": "VT",
+    "region": "VT",
+    "center": [
+      -72.73328,
+      43.40727
+    ],
+    "status": "queued",
+    "vertical": 2164,
+    "trails": 139,
+    "lifts": 21,
+    "glades": true,
+    "night": false,
+    "source": "https://openskimap.org/?obj=d4448911efd5d54eb529fc721be379ebee786c8f"
+  },
+  {
+    "slug": "saskadena-six",
+    "name": "Saskadena Six",
+    "state": "VT",
+    "region": "VT",
+    "center": [
+      -72.54764,
+      43.66267
+    ],
+    "status": "queued",
+    "vertical": 618,
+    "trails": 39,
+    "lifts": 3,
+    "glades": true,
+    "night": false,
+    "source": "https://openskimap.org/?obj=8966d0ea45002cbef23efd6b912df21d0e428822"
+  },
+  {
+    "slug": "middlebury-snow-bowl",
+    "name": "Middlebury Snow Bowl",
+    "state": "VT",
+    "region": "VT",
+    "center": [
+      -72.95506,
+      43.93264
+    ],
+    "status": "queued",
+    "vertical": 952,
+    "trails": 27,
+    "lifts": 4,
+    "glades": true,
+    "night": false,
+    "source": "https://openskimap.org/?obj=0589077799a0fce5af4bc382569b143114eafd5f"
+  },
+  {
+    "slug": "bromley",
+    "name": "Bromley",
+    "state": "VT",
+    "region": "VT",
+    "center": [
+      -72.93824,
+      43.22107
+    ],
+    "status": "queued",
+    "vertical": 1290,
+    "trails": 67,
+    "lifts": 8,
+    "glades": true,
+    "night": false,
+    "source": "https://openskimap.org/?obj=fa16a61731235c3921ea61bc374d44f3f8fd8f78"
+  },
+  {
+    "slug": "magic-mountain",
+    "name": "Magic Mountain",
+    "state": "VT",
+    "region": "VT",
+    "center": [
+      -72.76431,
+      43.19555
+    ],
+    "status": "queued",
+    "vertical": 1475,
+    "trails": 69,
+    "lifts": 6,
+    "glades": true,
+    "night": false,
+    "source": "https://openskimap.org/?obj=b46091ab4d973392d23af15f0bd86f684c91bae2"
+  },
+  {
+    "slug": "sugarbush",
+    "name": "Sugarbush",
+    "state": "VT",
+    "region": "VT",
+    "center": [
+      -72.91127,
+      44.15237
+    ],
+    "status": "queued",
+    "vertical": 2552,
+    "trails": 142,
+    "lifts": 18,
+    "glades": true,
+    "night": false,
+    "source": "https://openskimap.org/?obj=51088afbd7eaf31cf6e677c0b2b6e3ca621754ba"
+  },
+  {
+    "slug": "stratton",
+    "name": "Stratton",
+    "state": "VT",
+    "region": "VT",
+    "center": [
+      -72.9073,
+      43.10123
+    ],
+    "status": "queued",
+    "vertical": 1892,
+    "trails": 159,
+    "lifts": 17,
+    "glades": false,
+    "night": false,
+    "source": "https://openskimap.org/?obj=29d4f3257670a7a1101c27d7df60cb103d5dcd6c"
+  },
+  {
+    "slug": "mad-river-glen",
+    "name": "Mad River Glen",
+    "state": "VT",
+    "region": "VT",
+    "center": [
+      -72.92452,
+      44.19752
+    ],
+    "status": "queued",
+    "vertical": 1982,
+    "trails": 79,
+    "lifts": 5,
+    "glades": true,
+    "night": false,
+    "source": "https://openskimap.org/?obj=556e089aeadb5ea6194bd0456cb5548a0fa22bd6"
+  },
+  {
+    "slug": "mount-snow",
+    "name": "Mount Snow",
+    "state": "VT",
+    "region": "VT",
+    "center": [
+      -72.90706,
+      42.96006
+    ],
+    "status": "queued",
+    "vertical": 1648,
+    "trails": 121,
+    "lifts": 19,
+    "glades": true,
+    "night": false,
+    "source": "https://openskimap.org/?obj=74dd4473e21693f4e2d2fdfb66ed5eee9493d4cc"
+  },
+  {
+    "slug": "bolton-valley",
+    "name": "Bolton Valley",
+    "state": "VT",
+    "region": "VT",
+    "center": [
+      -72.85353,
+      44.39585
+    ],
+    "status": "planned",
+    "vertical": 1556,
+    "trails": 85,
+    "lifts": 6,
+    "glades": true,
+    "night": true,
+    "source": "https://openskimap.org/?obj=58a8eaf51064587c7b2426a3dcebae8e185bb78b"
+  },
+  {
+    "slug": "stowe",
+    "name": "Stowe",
+    "state": "VT",
+    "region": "VT",
+    "center": [
+      -72.7899,
+      44.52828
+    ],
+    "status": "planned",
+    "vertical": 2335,
+    "trails": 155,
+    "lifts": 12,
+    "glades": true,
+    "night": false,
+    "source": "https://openskimap.org/?obj=250dde2234669632d4f5d31783530c50b53ec9b4"
+  },
+  {
+    "slug": "smugglers-notch",
+    "name": "Smugglers' Notch",
+    "state": "VT",
+    "region": "VT",
+    "center": [
+      -72.77006,
+      44.57326
+    ],
+    "status": "planned",
+    "vertical": 2532,
+    "trails": 111,
+    "lifts": 9,
+    "glades": true,
+    "night": false,
+    "source": "https://openskimap.org/?obj=4e33ba5d0c4bb24ebff1c1270b9d8ec5f86f3f92"
+  },
+  {
+    "slug": "loon",
+    "name": "Loon",
+    "state": "NH",
+    "region": "NH",
+    "center": [
+      -71.63949,
+      44.04571
+    ],
+    "status": "planned",
+    "vertical": 2186,
+    "trails": 89,
+    "lifts": 12,
+    "glades": true,
+    "night": false,
+    "source": "https://openskimap.org/?obj=84db66751dfc13969441d94cb66617193fe7407d"
+  },
+  {
+    "slug": "cannon",
+    "name": "Cannon",
+    "state": "NH",
+    "region": "NH",
+    "center": [
+      -71.70202,
+      44.16851
+    ],
+    "status": "planned",
+    "vertical": 2155,
+    "trails": 114,
+    "lifts": 9,
+    "glades": true,
+    "night": false,
+    "source": "https://openskimap.org/?obj=fc60aa0866f0d633caaf1891d089663d53d43ab4"
+  },
+  {
+    "slug": "waterville-valley",
+    "name": "Waterville Valley",
+    "state": "NH",
+    "region": "NH",
+    "center": [
+      -71.5407,
+      43.96045
+    ],
+    "status": "planned",
+    "vertical": 1990,
+    "trails": 84,
+    "lifts": 10,
+    "glades": true,
+    "night": false,
+    "source": "https://openskimap.org/?obj=48eb377ddfe9e682fba0d64818a5d9a082a33117"
+  },
+  {
+    "slug": "bretton-woods",
+    "name": "Bretton Woods",
+    "state": "NH",
+    "region": "NH",
+    "center": [
+      -71.46864,
+      44.25093
+    ],
+    "status": "planned",
+    "vertical": 1394,
+    "trails": 113,
+    "lifts": 9,
+    "glades": true,
+    "night": true,
+    "source": "https://openskimap.org/?obj=92fcb6dd76ddb1d1b1374e2d308a6f4939d46817"
+  },
+  {
+    "slug": "whiteface",
+    "name": "Whiteface",
+    "state": "NY",
+    "region": "NY",
+    "center": [
+      -73.88272,
+      44.3621
+    ],
+    "status": "planned",
+    "vertical": 3154,
+    "trails": 101,
+    "lifts": 11,
+    "glades": true,
+    "night": false,
+    "source": "https://openskimap.org/?obj=d8b3d7d48706c9ce19bd6ba147c156ae89574ad8"
+  },
+  {
+    "slug": "jay-peak",
+    "name": "Jay Peak",
+    "state": "VT",
+    "region": "VT",
+    "center": [
+      -72.51268,
+      44.93527
+    ],
+    "status": "planned",
+    "vertical": 1986,
+    "trails": 101,
+    "lifts": 9,
+    "glades": true,
+    "night": false,
+    "source": "https://openskimap.org/?obj=e1a32fce69402dd1c018c22b0216990d077531fa"
+  },
+  {
+    "slug": "sugarloaf",
+    "name": "Sugarloaf",
+    "state": "ME",
+    "region": "ME",
+    "center": [
+      -70.31583,
+      45.04904
+    ],
+    "status": "planned",
+    "vertical": 2767,
+    "trails": 145,
+    "lifts": 15,
+    "glades": true,
+    "night": false,
+    "source": "https://openskimap.org/?obj=ba6f009c039cdf1008684fbf790a3fef14ec068a"
+  },
+  {
+    "slug": "burke-mountain",
+    "name": "Burke Mountain",
+    "state": "VT",
+    "region": "VT",
+    "center": [
+      -71.90029,
+      44.58039
+    ],
+    "status": "planned",
+    "vertical": 1990,
+    "trails": 76,
+    "lifts": 5,
+    "glades": true,
+    "night": false,
+    "source": "https://openskimap.org/?obj=78dff31bfb6ad8ca4aff38c381f44a301e7e765b"
+  },
+  {
+    "slug": "cochrans",
+    "name": "Cochran's",
+    "state": "VT",
+    "region": "VT",
+    "center": [
+      -72.98185,
+      44.39219
+    ],
+    "status": "planned",
+    "vertical": 321,
+    "trails": 8,
+    "lifts": 3,
+    "glades": false,
+    "night": false,
+    "source": "https://openskimap.org/?obj=a831062068f3e8869567b4e0bd0393ac431c8c46"
+  },
+  {
+    "slug": "mount-sunapee",
+    "name": "Mount Sunapee",
+    "state": "NH",
+    "region": "NH",
+    "center": [
+      -72.07572,
+      43.32393
+    ],
+    "status": "planned",
+    "vertical": 1452,
+    "trails": 94,
+    "lifts": 10,
+    "glades": true,
+    "night": false,
+    "source": "https://openskimap.org/?obj=8107ea0d4b45b275d05b6566e2cf37be111e1ff7"
+  },
+  {
+    "slug": "cranmore",
+    "name": "Cranmore",
+    "state": "NH",
+    "region": "NH",
+    "center": [
+      -71.09912,
+      44.05702
+    ],
+    "status": "planned",
+    "vertical": 1126,
+    "trails": 60,
+    "lifts": 8,
+    "glades": true,
+    "night": true,
+    "source": "https://openskimap.org/?obj=0ca8f9b88fbe461e372112f839f21ba8d01e27af"
+  },
+  {
+    "slug": "wildcat",
+    "name": "Wildcat",
+    "state": "NH",
+    "region": "NH",
+    "center": [
+      -71.23223,
+      44.25725
+    ],
+    "status": "planned",
+    "vertical": 2026,
+    "trails": 50,
+    "lifts": 4,
+    "glades": true,
+    "night": false,
+    "source": "https://openskimap.org/?obj=0df6f2636ac79f4cfabf19a4d6954d6b8e00d01a"
+  },
+  {
+    "slug": "attitash",
+    "name": "Attitash",
+    "state": "NH",
+    "region": "NH",
+    "center": [
+      -71.23547,
+      44.07382
+    ],
+    "status": "planned",
+    "vertical": 1657,
+    "trails": 87,
+    "lifts": 8,
+    "glades": true,
+    "night": true,
+    "source": "https://openskimap.org/?obj=513237f93d127ca8e5cdbcd527ac3c99cef7c6ed"
+  },
+  {
+    "slug": "gunstock",
+    "name": "Gunstock",
+    "state": "NH",
+    "region": "NH",
+    "center": [
+      -71.36536,
+      43.53788
+    ],
+    "status": "planned",
+    "vertical": 1303,
+    "trails": 74,
+    "lifts": 6,
+    "glades": true,
+    "night": true,
+    "source": "https://openskimap.org/?obj=cefd1da1b8fdb384a00984e693f0726d403ddbf1"
+  },
+  {
+    "slug": "ragged-mountain",
+    "name": "Ragged Mountain",
+    "state": "NH",
+    "region": "NH",
+    "center": [
+      -71.84487,
+      43.47779
+    ],
+    "status": "planned",
+    "vertical": 1102,
+    "trails": 51,
+    "lifts": 5,
+    "glades": true,
+    "night": false,
+    "source": "https://openskimap.org/?obj=79a1940e13ccae5bf38fb38169f1a70236b06eec"
+  },
+  {
+    "slug": "pats-peak",
+    "name": "Pats Peak",
+    "state": "NH",
+    "region": "NH",
+    "center": [
+      -71.79464,
+      43.1564
+    ],
+    "status": "planned",
+    "vertical": 751,
+    "trails": 40,
+    "lifts": 11,
+    "glades": true,
+    "night": true,
+    "source": "https://openskimap.org/?obj=e43e8b6f95fd0fa7b449d11bdd0aa0df2a18915a"
+  },
+  {
+    "slug": "crotched-mountain",
+    "name": "Crotched Mountain",
+    "state": "NH",
+    "region": "NH",
+    "center": [
+      -71.87895,
+      43.00766
+    ],
+    "status": "planned",
+    "vertical": 881,
+    "trails": 25,
+    "lifts": 5,
+    "glades": true,
+    "night": true,
+    "source": "https://openskimap.org/?obj=414efa2c476272bdab8a3fa83688a01a1b3b3600"
+  },
+  {
+    "slug": "dartmouth-skiway",
+    "name": "Dartmouth Skiway",
+    "state": "NH",
+    "region": "NH",
+    "center": [
+      -72.09655,
+      43.78402
+    ],
+    "status": "planned",
+    "vertical": 985,
+    "trails": 55,
+    "lifts": 4,
+    "glades": true,
+    "night": false,
+    "source": "https://openskimap.org/?obj=85d62e305294135550ef07bdfbb7094ec1d9862c"
+  },
+  {
+    "slug": "sunday-river",
+    "name": "Sunday River",
+    "state": "ME",
+    "region": "ME",
+    "center": [
+      -70.87787,
+      44.47472
+    ],
+    "status": "planned",
+    "vertical": 2317,
+    "trails": 146,
+    "lifts": 20,
+    "glades": true,
+    "night": true,
+    "source": "https://openskimap.org/?obj=54bceeb62ccd2209e50b8dc7e06b8daa1727ce34"
+  },
+  {
+    "slug": "saddleback-mountain",
+    "name": "Saddleback Mountain",
+    "state": "ME",
+    "region": "ME",
+    "center": [
+      -70.52157,
+      44.94234
+    ],
+    "status": "planned",
+    "vertical": 1847,
+    "trails": 76,
+    "lifts": 5,
+    "glades": true,
+    "night": false,
+    "source": "https://openskimap.org/?obj=02977acc39c35bef4a956c76fe455121d13c25eb"
+  },
+  {
+    "slug": "pleasant-mountain",
+    "name": "Pleasant Mountain",
+    "state": "ME",
+    "region": "ME",
+    "center": [
+      -70.81552,
+      44.05255
+    ],
+    "status": "planned",
+    "vertical": 1240,
+    "trails": 45,
+    "lifts": 5,
+    "glades": true,
+    "night": true,
+    "source": "https://openskimap.org/?obj=b79de3aab3b6117aa25e77138ed762ac3a38aa08"
+  },
+  {
+    "slug": "mount-abram",
+    "name": "Mount Abram",
+    "state": "ME",
+    "region": "ME",
+    "center": [
+      -70.71199,
+      44.37581
+    ],
+    "status": "planned",
+    "vertical": 1037,
+    "trails": 47,
+    "lifts": 5,
+    "glades": true,
+    "night": false,
+    "source": "https://openskimap.org/?obj=5e39ee03c92ff9381445a5956d47332e8182cddc"
+  },
+  {
+    "slug": "gore-mountain",
+    "name": "Gore Mountain",
+    "state": "NY",
+    "region": "NY",
+    "center": [
+      -74.0192,
+      43.6821
+    ],
+    "status": "planned",
+    "vertical": 2531,
+    "trails": 114,
+    "lifts": 14,
+    "glades": true,
+    "night": false,
+    "source": "https://openskimap.org/?obj=e1f84d1db6400792fab6a62ebce29f661bc4a128"
+  },
+  {
+    "slug": "hunter-mountain",
+    "name": "Hunter Mountain",
+    "state": "NY",
+    "region": "NY",
+    "center": [
+      -74.225,
+      42.20313
+    ],
+    "status": "planned",
+    "vertical": 1532,
+    "trails": 69,
+    "lifts": 10,
+    "glades": true,
+    "night": false,
+    "source": "https://openskimap.org/?obj=0220b9172bf819d9b5fbd07c2f2218a8cfabb864"
+  },
+  {
+    "slug": "belleayre",
+    "name": "Belleayre",
+    "state": "NY",
+    "region": "NY",
+    "center": [
+      -74.51154,
+      42.13086
+    ],
+    "status": "planned",
+    "vertical": 1374,
+    "trails": 69,
+    "lifts": 8,
+    "glades": true,
+    "night": false,
+    "source": "https://openskimap.org/?obj=f16be64558f5124a26f4797260671c96ad2fde8b"
+  },
+  {
+    "slug": "windham-mountain",
+    "name": "Windham Mountain",
+    "state": "NY",
+    "region": "NY",
+    "center": [
+      -74.2566,
+      42.29301
+    ],
+    "status": "planned",
+    "vertical": 1417,
+    "trails": 54,
+    "lifts": 10,
+    "glades": true,
+    "night": false,
+    "source": "https://openskimap.org/?obj=9f11458d1b9a3f6758ba74fd6c9d8ac938c37d60"
+  },
+  {
+    "slug": "plattekill",
+    "name": "Plattekill",
+    "state": "NY",
+    "region": "NY",
+    "center": [
+      -74.6563,
+      42.28792
+    ],
+    "status": "planned",
+    "vertical": 972,
+    "trails": 36,
+    "lifts": 2,
+    "glades": true,
+    "night": false,
+    "source": "https://openskimap.org/?obj=82a945a89a3b8d7e65aebd5c29fdc3f009c3dbff"
+  },
+  {
+    "slug": "jiminy-peak",
+    "name": "Jiminy Peak",
+    "state": "MA",
+    "region": "SNE",
+    "center": [
+      -73.28473,
+      42.54933
+    ],
+    "status": "planned",
+    "vertical": 1118,
+    "trails": 44,
+    "lifts": 8,
+    "glades": true,
+    "night": true,
+    "source": "https://openskimap.org/?obj=c72edda705173b26fcdc210933239a43de5fc7b9"
+  },
+  {
+    "slug": "berkshire-east",
+    "name": "Berkshire East",
+    "state": "MA",
+    "region": "SNE",
+    "center": [
+      -72.8733,
+      42.61746
+    ],
+    "status": "planned",
+    "vertical": 939,
+    "trails": 41,
+    "lifts": 6,
+    "glades": true,
+    "night": true,
+    "source": "https://openskimap.org/?obj=67e7df96a02813bdeb573bf9e852ab856505192e"
+  },
+  {
+    "slug": "wachusett-mountain",
+    "name": "Wachusett Mountain",
+    "state": "MA",
+    "region": "SNE",
+    "center": [
+      -71.88855,
+      42.49624
+    ],
+    "status": "planned",
+    "vertical": 937,
+    "trails": 38,
+    "lifts": 8,
+    "glades": false,
+    "night": true,
+    "source": "https://openskimap.org/?obj=4e00c4f2d352eea64e0aacf21a79040af75d7e73"
+  },
+  {
+    "slug": "ski-butternut",
+    "name": "Ski Butternut",
+    "state": "MA",
+    "region": "SNE",
+    "center": [
+      -73.31917,
+      42.17852
+    ],
+    "status": "planned",
+    "vertical": 934,
+    "trails": 21,
+    "lifts": 10,
+    "glades": false,
+    "night": false,
+    "source": "https://openskimap.org/?obj=693e9c8d76f05e298edc758bb6c41d7879498a1f"
+  },
+  {
+    "slug": "bousquet-mountain",
+    "name": "Bousquet Mountain",
+    "state": "MA",
+    "region": "SNE",
+    "center": [
+      -73.27989,
+      42.41531
+    ],
+    "status": "planned",
+    "vertical": 691,
+    "trails": 19,
+    "lifts": 4,
+    "glades": true,
+    "night": true,
+    "source": "https://openskimap.org/?obj=031a23bc9ebb837beed75b7c4237a2d966bb1684"
+  },
+  {
+    "slug": "mohawk-mountain",
+    "name": "Mohawk Mountain",
+    "state": "CT",
+    "region": "SNE",
+    "center": [
+      -73.31025,
+      41.8351
+    ],
+    "status": "planned",
+    "vertical": 581,
+    "trails": 25,
+    "lifts": 7,
+    "glades": false,
+    "night": false,
+    "source": "https://openskimap.org/?obj=6092f3086c206feb2645543b0e5283b23754e8b8"
+  },
+  {
+    "slug": "yawgoo-valley",
+    "name": "Yawgoo Valley",
+    "state": "RI",
+    "region": "SNE",
+    "center": [
+      -71.52999,
+      41.51731
+    ],
+    "status": "planned",
+    "vertical": 185,
+    "trails": 14,
+    "lifts": 4,
+    "glades": false,
+    "night": false,
+    "source": "https://openskimap.org/?obj=1cc41cdd374a6e09a02fda34cfa2dd62dec704ff"
+  },
+  {
+    "slug": "ski-sundown",
+    "name": "Ski Sundown",
+    "state": "CT",
+    "region": "SNE",
+    "center": [
+      -72.94164,
+      41.88318
+    ],
+    "status": "planned",
+    "vertical": 559,
+    "trails": 16,
+    "lifts": 5,
+    "glades": false,
+    "night": false,
+    "source": "https://openskimap.org/?obj=8e22fd1aad88b5e263f01a4e6a96a5c1382299e8"
+  },
+  {
+    "slug": "mont-tremblant",
+    "name": "Mont Tremblant",
+    "state": "QC",
+    "region": "QC",
+    "center": [
+      -74.55611,
+      46.21647
+    ],
+    "status": "planned",
+    "vertical": 2023,
+    "trails": 179,
+    "lifts": 15,
+    "glades": true,
+    "night": true,
+    "source": "https://openskimap.org/?obj=b7cad93e857de92335debf15f4d0bfe9a04f4d1b"
+  },
+  {
+    "slug": "mont-orford",
+    "name": "Mont Orford",
+    "state": "QC",
+    "region": "QC",
+    "center": [
+      -72.22668,
+      45.31523
+    ],
+    "status": "planned",
+    "vertical": 1711,
+    "trails": 66,
+    "lifts": 8,
+    "glades": true,
+    "night": false,
+    "source": "https://openskimap.org/?obj=443f083a450bb1a2f3beb7248d51c7c195c55a97"
+  },
+  {
+    "slug": "mont-sutton",
+    "name": "Mont Sutton",
+    "state": "QC",
+    "region": "QC",
+    "center": [
+      -72.5586,
+      45.09489
+    ],
+    "status": "planned",
+    "vertical": 1490,
+    "trails": 87,
+    "lifts": 9,
+    "glades": true,
+    "night": false,
+    "source": "https://openskimap.org/?obj=67b5c6852f920dd04961d91ab13aa83a9b47c255"
+  },
+  {
+    "slug": "bromont",
+    "name": "Bromont",
+    "state": "QC",
+    "region": "QC",
+    "center": [
+      -72.63699,
+      45.29085
+    ],
+    "status": "planned",
+    "vertical": 1195,
+    "trails": 99,
+    "lifts": 11,
+    "glades": true,
+    "night": true,
+    "source": "https://openskimap.org/?obj=a87ccf8c2949bc2ea5db0cf94c7c95fa6da0c874"
+  },
+  {
+    "slug": "owls-head",
+    "name": "Owl's Head",
+    "state": "QC",
+    "region": "QC",
+    "center": [
+      -72.29543,
+      45.07167
+    ],
+    "status": "planned",
+    "vertical": 1558,
+    "trails": 36,
+    "lifts": 6,
+    "glades": true,
+    "night": false,
+    "source": "https://openskimap.org/?obj=bf2acdeaa2a1f3d3bd04ac406819c73b6165a33c"
+  },
+  {
+    "slug": "mont-sainte-anne",
+    "name": "Mont-Sainte-Anne",
+    "state": "QC",
+    "region": "QC",
+    "center": [
+      -70.92602,
+      47.0874
+    ],
+    "status": "planned",
+    "vertical": 2051,
+    "trails": 84,
+    "lifts": 9,
+    "glades": true,
+    "night": true,
+    "source": "https://openskimap.org/?obj=c3223bf0f420e74e051ce4b09ea498c8dd80c847"
+  },
+  {
+    "slug": "le-massif",
+    "name": "Le Massif",
+    "state": "QC",
+    "region": "QC",
+    "center": [
+      -70.59321,
+      47.27986
+    ],
+    "status": "planned",
+    "vertical": 2474,
+    "trails": 85,
+    "lifts": 9,
+    "glades": true,
+    "night": false,
+    "source": "https://openskimap.org/?obj=ef6c8dc160b9330d799cf95bf76ae29b58d33c5c"
+  },
+  {
+    "slug": "sommet-saint-sauveur",
+    "name": "Sommet Saint-Sauveur",
+    "state": "QC",
+    "region": "QC",
+    "center": [
+      -74.13887,
+      45.88206
+    ],
+    "status": "planned",
+    "vertical": 691,
+    "trails": 63,
+    "lifts": 17,
+    "glades": true,
+    "night": true,
+    "source": "https://openskimap.org/?obj=78ac27731bb078db310933e9828665ca59858de2"
+  },
+  {
+    "slug": "mont-blanc",
+    "name": "Mont Blanc",
+    "state": "QC",
+    "region": "QC",
+    "center": [
+      -74.49039,
+      46.10274
+    ],
+    "status": "planned",
+    "vertical": 655,
+    "trails": 57,
+    "lifts": 7,
+    "glades": true,
+    "night": true,
+    "source": "https://openskimap.org/?obj=9ba1da0fcaef1c5a5d1ced87bfe780e1a4c6cc78"
+  }
+]

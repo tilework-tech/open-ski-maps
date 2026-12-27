@@ -34,3 +34,10 @@ test('the apex domain is served without a redirect', () => {
   expect(result.querystring).toEqual(querystring)
   expect(result.statusCode).toBeUndefined()
 })
+
+test('the app owns region and mountain deep links, but not missing assets', () => {
+  for (const path of ['/explore','/explore/', '/m/mad-river-glen','/m/killington/']) {
+    expect(request('openskimaps.com',path).uri).toBe('/index.html')
+  }
+  expect(request('openskimaps.com','/m/not-a-file.js').uri).toBe('/m/not-a-file.js')
+})

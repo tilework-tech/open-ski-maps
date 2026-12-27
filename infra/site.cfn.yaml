@@ -103,7 +103,7 @@ Resources:
       Name: open-ski-maps-viewer-request
       AutoPublish: true
       FunctionConfig:
-        Comment: Redirects www to the apex domain.
+        Comment: Redirects www and routes explorer and mountain deep links.
         Runtime: cloudfront-js-2.0
       FunctionCode: |
         function query(parameters) {
@@ -119,7 +119,10 @@ Resources:
         function handler(event) {
           var request = event.request;
           var host = request.headers.host ? request.headers.host.value : '';
-          if (host.indexOf('www.') !== 0) return request;
+          if (host.indexOf('www.') !== 0) {
+            if (/^[/](explore|m[/][a-z0-9-]+)[/]?$/.test(request.uri)) request.uri = '/index.html';
+            return request;
+          }
           return {
             statusCode: 301,
             statusDescription: 'Moved Permanently',

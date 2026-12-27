@@ -53,7 +53,17 @@ Do not add OpenStreetMap data to these files either. They are MIT licensed, and 
 
 ## Add a mountain
 
-Copy `mountains/killington`, rename the folder, and edit `mountain.json`. Its `id` must match the folder name, and every feature must fall inside `bounds`. Empty the four layers, then run `npm run check:mountains`.
+1. Add one object to [mountains/index.json](mountains/index.json). Set a unique lowercase, hyphenated `slug`, `name`, two-letter `state`, `region` (VT, NH, ME, NY, SNE or QC), `center` as [longitude, latitude], `status` (queued or planned), `vertical` in feet, numeric `trails` and `lifts`, booleans `glades` and `night`, and a `source` URL. See [data provenance](mountains/DATA.md). The site computes straight-line miles and 3D availability.
+2. To add MIT contribution layers, copy only the root `mountain.json` and four GeoJSON files from Killington. Set the new ID to the folder name and replace the metadata and contents with the new mountain’s data. All features must fall within its bounds. **Never copy another mountain’s pack.**
+3. To activate the 3D view, place the new mountain’s baked v6 files under `mountains/<slug>/pack/`. This works without the contribution layers. [Required filenames](mountains/schema/pack-files.json) are shared between the registry and the file check. No edits to the UI or status are necessary. Rebuild after adding or replacing pack files.
+4. Run `npm run check:mountains`, then verify the pin, row, deep link and switcher. The file check verifies presence. Inspect the data and rendering separately.
+
+### Render pack inputs
+
+- `mountain.json` holds a unique `id`, `latitude`, `longitude`, `eastScale` and `southScale` in meters per degree. Local X increases east and Z south. Include reviewed access metadata when available.
+- `field.json` stores base64 zlib grids. The inner 1201 × 1201 grid has 10 m cells. Heights (`h`) and the distant 321 × 321 grid (`far`, 125 m cells) are little-endian uint16 quarter meters. Inner `slope` (thirds of degrees) and `flags` are uint8.
+- `osm.json` contains projected `trails`, `lifts`, `offmap`, `roads`, `buildings` and `water` arrays. Keep data under the appropriate license. Provide matching 3072 × 3072 `cover.png` and `lighting.png` masks and a `snapshot.json` with today and previous weather reports. Use Killington as the field reference.
+- Optional `notes.json` supplies curated notes. Optional `scene.json` supplies camera presets, area jumps, labels with official URLs, lodge descriptions, model overrides, reviewed sample closures, weather locations and credits. Without a scene the engine starts in Overview. See [web architecture](web/docs.md).
 
 ## Change code
 

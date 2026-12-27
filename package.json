@@ -16,14 +16,21 @@
     "preview": "vite preview",
     "test": "vitest run",
     "check:mountains": "node tools/check-mountains.mjs",
-    "lifts:export": "node assets/lifts/export.mjs"
+    "lifts:export": "node assets/lifts/export.mjs",
+    "test:e2e": "playwright test"
   },
   "dependencies": {
+    "@fontsource-variable/manrope": "^6.0.0",
     "@fontsource-variable/national-park": "^6.0.0",
+    "@fontsource/barlow-condensed": "^6.0.1",
+    "@fontsource/ibm-plex-mono": "^6.0.1",
+    "fflate": "^0.8.4",
     "posthog-js-lite": "^4.14.9",
+    "suncalc": "^1.9.0",
     "three": "^0.180.0"
   },
   "devDependencies": {
+    "@playwright/test": "^1.66.1",
     "@types/node": "^24.19.5",
     "@types/three": "^0.180.0",
     "ajv": "^8.21.0",

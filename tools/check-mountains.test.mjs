@@ -154,3 +154,14 @@ test('the command fails and prints the problem when a mountain is invalid', () =
   rmSync(dir, { recursive: true })
   expect(run).toThrow(/No mountains/)
 })
+
+test('a standalone render pack needs no empty contribution layers', () => {
+  const packDir = join(root, 'other', 'pack')
+  mkdirSync(packDir, {recursive:true})
+  for (const file of ['field.json','osm.json','snapshot.json','mountain.json','cover.png','lighting.png']) {
+    writeFileSync(join(packDir, file),'{}')
+  }
+  expect(checkMountain(join(root,'other'))).toEqual([])
+  rmSync(join(packDir,'cover.png'))
+  expect(checkMountain(join(root,'other')).join(' ')).toMatch(/cover.png/)
+})
