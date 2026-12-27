@@ -2,14 +2,35 @@
 // memory and pixels.
 import test, { after, before } from "node:test";
 import assert from "node:assert/strict";
+import { mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { chromium } from "playwright";
 import { PNG } from "pngjs";
 import { installProbe, pinDate } from "../../bench/probe.js";
 import { bundle, launchOptions, serve } from "../../bench/serve.mjs";
-import { slugs } from "../packs.mjs";
+import { load, slugs } from "../packs.mjs";
+import { writePack } from "../../pipeline/lib/files.mjs";
+import { resort } from "../fixtures/resort.mjs";
+
+// ONLY=stowe,burke limits these tests to some mountains, as in engine.test.mjs.
+const chosen = process.env.ONLY?.split(",") ?? slugs;
+/**
+ * The mountain a test was written on, or a chosen one that also `suits` it.
+ * The invented resort has everything a test can need, and is always there.
+ */
+const pick = (favorite, suits = () => true) =>
+  chosen.includes(favorite)
+    ? favorite
+    : (chosen.find((slug) => suits(load(slug))) ?? "testberg");
+const hasLights = (pack) =>
+  pack.trails.some((t) => t.lit && !pack.ops.closed(t, false));
+const closuresChange = ({ trails, ops }) =>
+  trails.some((t) => ops.closed(t, false) !== ops.closed(t, true));
 
 let browser, site;
+const invented = mkdtempSync(tmpdir() + "/testberg-") + "/";
 before(async () => {
+  writePack(invented, resort());
   site = await serve([
     await bundle(
       process.env.ENGINE ?? new URL("../..", import.meta.url).pathname,
@@ -20,6 +41,7 @@ before(async () => {
 after(async () => {
   await browser?.close();
   site?.close();
+  rmSync(invented, { recursive: true });
 });
 
 async function openPage(t, size = { width: 1050, height: 720 }) {
@@ -34,6 +56,21 @@ async function openPage(t, size = { width: 1050, height: 720 }) {
   page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
   await page.addInitScript(pinDate, Date.UTC(2026, 11, 27, 17));
   await page.addInitScript(installProbe);
+  await page.addInitScript(() => {
+    // three.js announces each renderer here. Hold it weakly, or the test
+    // itself would keep closed maps alive.
+    window.renderers = [];
+    window.__THREE_DEVTOOLS__ = new EventTarget();
+    window.__THREE_DEVTOOLS__.addEventListener("observe", (e) => {
+      if (e.detail.isWebGLRenderer) renderers.push(new WeakRef(e.detail));
+    });
+  });
+  await page.route("**/mountains/testberg/pack/*", (route) =>
+    route.fulfill({
+      path:
+        invented + new URL(route.request().url()).pathname.split("/").at(-1),
+    }),
+  );
   t.after(() => page.close());
   await page.goto(site.base + "0/");
   await page.waitForFunction(() => window.bench);
@@ -78,18 +115,35 @@ async function openPage(t, size = { width: 1050, height: 720 }) {
 test("five mountains in a row leave nothing behind", async (t) => {
   const ui = await openPage(t);
   let first;
-  const others = ["bolton-valley", "whiteface", "stowe"].map((s) =>
-    slugs.includes(s) ? s : "bolton-valley",
+  const route = ["killington", "bolton-valley", "whiteface", "stowe"].map((s) =>
+    pick(s),
   );
-  for (const slug of ["killington", ...others, "killington"]) {
+  // What three.js itself still counts as uploaded.
+  const counted = () =>
+    ui.page.evaluate(() => {
+      const { textures, geometries } = renderers.at(-1).deref().info.memory;
+      return { textures, geometries };
+    });
+  for (const slug of [...route, route[0]]) {
     await ui.open(slug);
     await ui.quiet();
-    await ui.close();
+    const open = await counted();
+    assert.ok(open.textures > 5 && open.geometries > 5, "the count is live");
+    const closed = await ui.page.evaluate(() => {
+      const renderer = renderers.at(-1).deref();
+      window.bench.close();
+      const { textures, geometries } = renderer.info.memory;
+      return { textures, geometries };
+    });
+    assert.deepEqual(closed, { textures: 0, geometries: 0 }, slug);
     await ui.page.waitForTimeout(500);
     const now = await ui.held(),
       gpu = await ui.memory();
     first ??= now;
     assert.equal(gpu.buffers, 0, slug + " buffers");
+    // three.js never deletes a few placeholders of one texel. They go with
+    // the context.
+    assert.ok(gpu.textureBytes < 1000, `${slug} ${gpu.textureBytes} B`);
     assert.equal(gpu.canvasBytes, 0, slug + " canvases");
     assert.ok(now.nodes <= first.nodes, slug + " DOM nodes");
     assert.ok(now.jsEventListeners <= first.jsEventListeners, slug);
@@ -106,7 +160,7 @@ test("leaving while the map still prepares things in idle time stops the work", 
       const { draws, uploaded, programs } = window.__probe;
       return { draws, uploaded, programs };
     });
-  await ui.open("killington");
+  await ui.open(pick("killington"));
   await ui.close();
   const left = await count();
   assert.ok(left.uploaded > 0);
@@ -120,8 +174,7 @@ test("leaving while the map still prepares things in idle time stops the work", 
 
 test("time, weather and layers change without compiling another shader", async (t) => {
   const ui = await openPage(t);
-  // This mountain has runs that light up at night.
-  await ui.open("bolton-valley");
+  await ui.open(pick("bolton-valley", hasLights));
   await ui.quiet();
   const { programs } = await ui.memory();
   for (const time of ["Midday", "Night", "Morning"])
@@ -141,7 +194,7 @@ test("time, weather and layers change without compiling another shader", async (
 
 test("flying to any lift terminal builds no new geometry", async (t) => {
   const ui = await openPage(t);
-  await ui.open("bolton-valley");
+  await ui.open(pick("bolton-valley", ({ lifts }) => lifts.length > 2));
   const tour = () =>
     ui.page.evaluate(async () => {
       const { map, bench, __probe: p } = window,
@@ -175,7 +228,7 @@ test("flying to any lift terminal builds no new geometry", async (t) => {
 
 test("a full-size map keeps its GPU textures under 100 MB", async (t) => {
   const ui = await openPage(t, { width: 1440, height: 900 });
-  await ui.open("bolton-valley");
+  await ui.open(pick("bolton-valley"));
   await ui.set({ time: "Night", layers: { steepness: true } });
   await ui.frames(6);
   const { textureBytes } = await ui.memory();
@@ -208,8 +261,8 @@ test("the forest keeps its density through a full turn", async (t) => {
   // OrbitControls turns 2π × rotateSpeed (0.54) per viewport height, so a
   // quarter turn is a whole number of pixels here.
   const ui = await openPage(t, { width: 1050, height: 756 });
-  await ui.open("killington");
-  await ui.set({ time: "Midday", weather: "Clear", paused: true });
+  await ui.open(pick("killington"));
+  await ui.set({ time: "Midday", weather: "Clear" });
   await ui.page.evaluate((css) => {
     const style = document.createElement("style");
     style.textContent = css;
@@ -246,10 +299,10 @@ test("the forest keeps its density through a full turn", async (t) => {
 });
 
 test("a turn that skims a hillside keeps every tree", async (t) => {
-  // On this map the ground lifts the camera on its way around.
+  // On Ascutney the ground lifts the camera on its way around.
   const ui = await openPage(t, { width: 1440, height: 900 });
-  await ui.open("ascutney-outdoors");
-  await ui.set({ time: "Midday", weather: "Clear", paused: true });
+  await ui.open(pick("ascutney-outdoors"));
+  await ui.set({ time: "Midday", weather: "Clear" });
   await ui.frames(12);
   await ui.page.evaluate(() => {
     const { prototype } = WebGL2RenderingContext,
@@ -281,7 +334,8 @@ test("a turn that skims a hillside keeps every tree", async (t) => {
   const seen = await ui.page.evaluate(() =>
     [...window.blocks.values()].map((counts) => [...counts]),
   );
-  assert.ok(seen.length > 100, "most of the forest came into view");
+  // Small or bare hills have fewer blocks of forest than Ascutney.
+  assert.ok(seen.length > 20, seen.length + " blocks of forest came into view");
   assert.deepEqual(
     seen.filter((counts) => counts.length > 1),
     [],
@@ -291,8 +345,8 @@ test("a turn that skims a hillside keeps every tree", async (t) => {
 
 test("trail lines are exact once a drag ends and after every change", async (t) => {
   const ui = await openPage(t);
-  await ui.open("killington");
-  await ui.set({ time: "Midday", weather: "Clear", paused: true });
+  await ui.open(pick("killington", closuresChange));
+  await ui.set({ time: "Midday", weather: "Clear" });
   await ui.frames(6);
   // Another size and the layer switch both draw every line again.
   const redrawn = async () => {
@@ -338,8 +392,8 @@ test("trail lines are exact once a drag ends and after every change", async (t) 
 
 test("the map comes back after the browser drops its graphics context", async (t) => {
   const ui = await openPage(t);
-  await ui.open("bolton-valley");
-  await ui.set({ time: "Night", weather: "Clear", paused: true });
+  await ui.open(pick("bolton-valley", hasLights));
+  await ui.set({ time: "Night", weather: "Clear" });
   await ui.quiet();
   const before = PNG.sync.read(await ui.page.screenshot()).data;
   const draws = await ui.page.evaluate(async () => {
@@ -370,10 +424,10 @@ test("the map comes back after the browser drops its graphics context", async (t
 
 test("a map opened in daylight has a daylight sky", async (t) => {
   const ui = await openPage(t);
-  // The page's clock says midday, so Live and Midday share one sky.
+  // Not every opening view shows the sky, but these two do. The page's clock
+  // says midday, so Live and Midday share one sky.
   // Changing the weather here would repaint it and hide a wrong first sky.
-  await ui.open("killington");
-  await ui.set({ paused: true });
+  await ui.open(pick("killington", () => false));
   const sky = async () => {
     await ui.frames(6);
     const shot = PNG.sync.read(
@@ -399,17 +453,17 @@ test("a map opened in daylight has a daylight sky", async (t) => {
 
 test("a first frame that fails is reported, and nothing keeps loading", async (t) => {
   const ui = await openPage(t);
-  const { message, left } = await ui.page.evaluate(async () => {
+  const { message, left } = await ui.page.evaluate(async (slug) => {
     WebGL2RenderingContext.prototype.drawElements = () => {
       throw new Error("driver trouble");
     };
-    const message = await window.bench.open("bolton-valley").then(
+    const message = await window.bench.open(slug).then(
       () => "opened",
       (e) => e.message,
     );
     const alert = window.bench.root().querySelector("[role=alert]");
     return { message, left: alert?.textContent };
-  });
+  }, pick("bolton-valley"));
   assert.equal(message, "driver trouble");
   assert.match(left, /could not load.*driver trouble/);
 });
@@ -421,11 +475,13 @@ test("a map opened in a background tab is ready before anyone looks", async (t) 
     // Browsers hold these back until the tab is seen.
     window.requestAnimationFrame = () => 0;
   });
-  const opened = await ui.page.evaluate(() =>
-    Promise.race([
-      window.bench.open("bolton-valley").then(() => "ready"),
-      new Promise((r) => setTimeout(r, 40000, "still waiting")),
-    ]),
+  const opened = await ui.page.evaluate(
+    (slug) =>
+      Promise.race([
+        window.bench.open(slug).then(() => "ready"),
+        new Promise((r) => setTimeout(r, 40000, "still waiting")),
+      ]),
+    pick("bolton-valley"),
   );
   assert.equal(opened, "ready");
   assert.deepEqual(ui.errors, []);
@@ -433,10 +489,22 @@ test("a map opened in a background tab is ready before anyone looks", async (t) 
 
 test("a map can leave before its first frame", async (t) => {
   const ui = await openPage(t);
-  const outcome = await ui.page.evaluate(async () => {
-    // Frames that never come keep the map in its last wait before it shows.
-    window.requestAnimationFrame = () => 0;
-    const opening = window.bench.open("bolton-valley").then(
+  const outcome = await ui.page.evaluate(async (slug) => {
+    // Shaders that never finish keep the map in its last wait before it shows.
+    const { prototype } = WebGL2RenderingContext,
+      { getExtension, getProgramParameter } = prototype,
+      COMPLETION_STATUS_KHR = 0x91b1;
+    prototype.getExtension = function (name) {
+      return name === "KHR_parallel_shader_compile"
+        ? { COMPLETION_STATUS_KHR }
+        : getExtension.call(this, name);
+    };
+    prototype.getProgramParameter = function (program, name) {
+      return name === COMPLETION_STATUS_KHR
+        ? false
+        : getProgramParameter.call(this, program, name);
+    };
+    const opening = window.bench.open(slug).then(
       () => "opened",
       (e) => e.name,
     );
@@ -444,7 +512,7 @@ test("a map can leave before its first frame", async (t) => {
     await new Promise((r) => setTimeout(r, 500));
     window.map.destroy();
     return opening;
-  });
+  }, pick("bolton-valley"));
   assert.equal(outcome, "AbortError");
   await ui.page.waitForTimeout(1500);
   assert.equal((await ui.memory()).buffers, 0);

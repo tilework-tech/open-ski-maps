@@ -2,8 +2,6 @@
 const icons = {
   drop: "M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0zM12 6v8m-4-4h8",
   find: "M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0 M15 15l6 6",
-  play: "M6 4l13 8-13 8z",
-  pause: "M8 5v14M16 5v14",
   camera: "M3 7h4l2-3h6l2 3h4v13H3z M16 13a4 4 0 1 1-8 0 4 4 0 1 1 8 0",
   down: "m5 9 7 7 7-7",
   route:

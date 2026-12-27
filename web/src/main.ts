@@ -35,14 +35,14 @@ document.addEventListener('click', (e) => {
   }
 })
 const live = mountains.filter((m) => m.status === 'live')
-const here = live.filter((m) => !m.opens)
+const here = live.filter((m) => !m.opens).sort((a, b) => a.name.localeCompare(b.name))
 get('#stats').innerHTML =
   `<span>${icon('mountain')}<b>${mountains.length}</b> mountains</span><span>${icon('map')}<b>${Object.keys(regions).length}</b> regions</span><span>${icon('cube')}<b>${live.length}</b> live 3D ${live.length === 1 ? 'map' : 'maps'}</span>`
 
 function info(m?: Mountain) {
   const box = get('#details')
   box.innerHTML = m
-    ? `${badge(m)}<h2 id="detail-title"></h2><p>${m.area} · ${Math.round(m.miles)} mi from Killington</p>
+    ? `${badge(m)}<h2 id="detail-title"></h2><p>${m.area}</p>
  <div class="facts"><span><b>${feet(m)}</b>Vertical</span><span><b>${m.trails}</b>Trails</span><span><b>${m.lifts}</b>Lifts</span></div>
  ${
    m.opens
@@ -147,7 +147,7 @@ async function render() {
   const back = () => navigate('/explore', true)
   const loading = document.createElement('div')
   loading.className = 'loading'
-  loading.innerHTML = '<button>← All Mountains</button><p></p>'
+  loading.innerHTML = '<button>← All Mountains</button><p role="status"></p>'
   loading.querySelector('button')!.onclick = back
   loading.querySelector('p')!.textContent = 'Drawing ' + mountain.name + '…'
   const canvas = document.createElement('div')
@@ -171,7 +171,16 @@ async function render() {
   } catch (error) {
     if (signal.aborted) return
     current.abort()
-    loading.querySelector('p')!.textContent = 'Terrain could not load. Reload to retry.'
+    const message = loading.querySelector('p')!,
+      retry = document.createElement('button')
+    message.role = 'alert'
+    message.textContent = mountain.name + ' could not load.'
+    retry.textContent = 'Try again'
+    retry.onclick = () => {
+      void render()
+      stage.querySelector('button')?.focus()
+    }
+    loading.append(retry)
     console.error(error)
   }
 }
