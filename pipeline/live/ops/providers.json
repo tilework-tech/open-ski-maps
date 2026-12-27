@@ -1,0 +1,2029 @@
+{
+  "checked": "2026-12-27",
+  "providers": {
+    "smugglers-notch": {
+      "name": "Smugglers’ Notch Resort",
+      "status": "wired",
+      "mountains": ["smugglers-notch"],
+      "basis": "robots.txt allows the page. The published terms do not limit automated reading or reuse of the report.",
+      "terms": "https://www.smuggs.com/resort-policies/",
+      "contact": "https://www.smuggs.com/contact-us/"
+    },
+    "bolton-valley": {
+      "name": "Bolton Valley Resort",
+      "status": "wired",
+      "mountains": ["bolton-valley"],
+      "basis": "robots.txt allows the page. The site publishes no website terms.",
+      "contact": "https://www.boltonvalley.com/the-resort/contact-us/"
+    },
+    "burke": {
+      "name": "Burke Mountain",
+      "status": "wired",
+      "mountains": ["burke"],
+      "basis": "robots.txt allows the page. The published terms do not limit automated reading or reuse of the report.",
+      "terms": "https://www.skiburke.com/privacy-policies",
+      "contact": "https://www.skiburke.com/plan-your-trip/contact-us"
+    },
+    "jay-peak": {
+      "name": "Jay Peak Resort",
+      "status": "wired",
+      "mountains": ["jay-peak"],
+      "basis": "robots.txt allows the page. The published terms do not limit automated reading or reuse of the report.",
+      "terms": "https://jaypeakresort.com/resort/policies",
+      "contact": "https://jaypeakresort.com/resort/contact"
+    },
+    "saskadena-six": {
+      "name": "Saskadena Six",
+      "status": "wired",
+      "mountains": ["saskadena-six"],
+      "basis": "robots.txt allows the page. The site publishes no website terms.",
+      "contact": "https://www.saskadenasix.com/contact-us"
+    },
+    "cannon": {
+      "name": "Cannon Mountain",
+      "status": "wired",
+      "mountains": ["cannon"],
+      "basis": "robots.txt allows the page. The published terms do not limit automated reading or reuse of the report.",
+      "terms": "https://www.cannonmt.com/policies",
+      "contact": "https://www.cannonmt.com/contact-us"
+    },
+    "gunstock": {
+      "name": "Gunstock Mountain Resort",
+      "status": "wired",
+      "mountains": ["gunstock"],
+      "basis": "robots.txt allows the page. The published terms do not limit automated reading or reuse of the report.",
+      "terms": "https://www.gunstock.com/policies/policies/terms-conditions",
+      "contact": "https://www.gunstock.com/contact"
+    },
+    "king-pine": {
+      "name": "King Pine Ski Area",
+      "status": "wired",
+      "mountains": ["king-pine"],
+      "basis": "robots.txt allows the page. The site publishes no website terms.",
+      "contact": "https://www.kingpine.com/"
+    },
+    "ragged-mountain": {
+      "name": "Ragged Mountain Resort",
+      "status": "wired",
+      "mountains": ["ragged-mountain"],
+      "basis": "robots.txt allows the page. The site publishes no website terms.",
+      "contact": "https://www.raggedmountainresort.com/about/"
+    },
+    "tenney": {
+      "name": "Tenney Mountain Resort",
+      "status": "wired",
+      "mountains": ["tenney"],
+      "basis": "robots.txt allows the page. The site publishes no website terms.",
+      "contact": "https://skitenney.com/contact"
+    },
+    "waterville-valley": {
+      "name": "Waterville Valley Resort",
+      "status": "wired",
+      "mountains": ["waterville-valley"],
+      "basis": "robots.txt allows the page. The site publishes no website terms.",
+      "contact": "https://www.waterville.com/contact-ski-patrol"
+    },
+    "granite-gorge": {
+      "name": "Granite Gorge Mountain Park",
+      "status": "wired",
+      "mountains": ["granite-gorge"],
+      "basis": "robots.txt allows the page. The site publishes no website terms.",
+      "contact": "https://granitegorge.com/contact/"
+    },
+    "saddleback": {
+      "name": "Saddleback Mountain",
+      "status": "wired",
+      "mountains": ["saddleback"],
+      "basis": "robots.txt allows the page. The published terms do not limit automated reading or reuse of the report.",
+      "terms": "https://www.saddlebackmaine.com/terms-of-use/",
+      "contact": "https://www.saddlebackmaine.com/contact/"
+    },
+    "titcomb-mountain": {
+      "name": "Titcomb Mountain",
+      "status": "wired",
+      "mountains": ["titcomb-mountain"],
+      "basis": "robots.txt allows the page. The site publishes no website terms.",
+      "contact": "https://www.titcombmountain.com/"
+    },
+    "big-rock-mountain": {
+      "name": "Big Rock Mountain",
+      "status": "wired",
+      "mountains": ["big-rock-mountain"],
+      "basis": "robots.txt allows the page. The site publishes no website terms.",
+      "contact": "https://bigrockmaine.com/about-big-rock/contact-us/"
+    },
+    "big-moose-mountain": {
+      "name": "Big Moose Mountain",
+      "status": "wired",
+      "mountains": ["big-moose-mountain"],
+      "basis": "robots.txt allows the page. The site publishes no website terms.",
+      "contact": "https://skibigmoose.com/contact-us"
+    },
+    "otis-ridge": {
+      "name": "Otis Ridge",
+      "status": "wired",
+      "mountains": ["otis-ridge"],
+      "basis": "robots.txt allows the page. The site publishes no website terms.",
+      "contact": "https://otisridge.com/contact-us/"
+    },
+    "wachusett-mountain": {
+      "name": "Wachusett Mountain",
+      "status": "wired",
+      "mountains": ["wachusett-mountain"],
+      "basis": "robots.txt allows the page. The published terms do not limit automated reading or reuse of the report.",
+      "terms": "https://www.wachusett.com/termsandconditions/",
+      "contact": "https://www.wachusett.com/contact-us/"
+    },
+    "mohawk-mountain": {
+      "name": "Mohawk Mountain",
+      "status": "wired",
+      "mountains": ["mohawk-mountain"],
+      "basis": "robots.txt allows the page. The site publishes no website terms.",
+      "contact": "https://www.mohawkmtn.com/contact/"
+    },
+    "powder-ridge": {
+      "name": "Powder Ridge Mountain Park & Resort",
+      "status": "wired",
+      "mountains": ["powder-ridge"],
+      "basis": "robots.txt allows the page. The published terms do not limit automated reading or reuse of the report.",
+      "terms": "https://powderridgepark.com/terms-conditions/",
+      "contact": "https://powderridgepark.com/about-us/contact-us/"
+    },
+    "mount-peter": {
+      "name": "Mount Peter",
+      "status": "wired",
+      "mountains": ["mount-peter"],
+      "basis": "robots.txt allows the page. The published terms do not limit automated reading or reuse of the report.",
+      "terms": "https://mtpeter.com/policies",
+      "contact": "https://mtpeter.com/contact/"
+    },
+    "bristol-mountain": {
+      "name": "Bristol Mountain",
+      "status": "wired",
+      "mountains": ["bristol-mountain"],
+      "basis": "robots.txt allows the page. The site publishes no website terms.",
+      "contact": "https://www.bristolmountain.com/"
+    },
+    "buffalo-ski-club": {
+      "name": "Buffalo Ski Center",
+      "status": "wired",
+      "mountains": ["buffalo-ski-club"],
+      "basis": "robots.txt allows the page. The site publishes no website terms.",
+      "contact": "https://www.buffaloskicenter.com/contact-us/"
+    },
+    "holiday-valley": {
+      "name": "Holiday Valley",
+      "status": "wired",
+      "mountains": ["holiday-valley"],
+      "basis": "robots.txt allows the page. The published terms do not limit automated reading or reuse of the report.",
+      "terms": "https://www.holidayvalley.com/policies/",
+      "contact": "https://www.holidayvalley.com/contact-us/"
+    },
+    "skicny": {
+      "name": "Labrador and Song Mountains",
+      "status": "wired",
+      "mountains": ["labrador-mountain", "song"],
+      "basis": "robots.txt allows the page. The site publishes no website terms.",
+      "contact": "https://www.skicny.com/contact-us/"
+    },
+    "royal-mountain": {
+      "name": "Royal Mountain Ski Area",
+      "status": "wired",
+      "mountains": ["royal-mountain"],
+      "basis": "robots.txt allows the page. The site publishes no website terms.",
+      "contact": "https://www.royalmountain.com/contact-1"
+    },
+    "swain-ski-snowboard": {
+      "name": "Swain Resort",
+      "status": "wired",
+      "mountains": ["swain-ski-snowboard"],
+      "basis": "robots.txt allows the page. The site publishes no website terms.",
+      "contact": "https://swain.com/contact/"
+    },
+    "west-mountain": {
+      "name": "West Mountain",
+      "status": "wired",
+      "mountains": ["west-mountain"],
+      "basis": "robots.txt allows the page. The site publishes no website terms.",
+      "contact": "https://westmountain.com/contact-us/"
+    },
+    "camelback": {
+      "name": "Camelback Mountain",
+      "status": "wired",
+      "mountains": ["camelback"],
+      "basis": "robots.txt allows the page. The site publishes no website terms.",
+      "contact": "https://www.camelbackresort.com/contact"
+    },
+    "montage-mountain": {
+      "name": "Montage Mountain Resorts",
+      "status": "wired",
+      "mountains": ["montage-mountain"],
+      "basis": "robots.txt allows the page. The site publishes no website terms.",
+      "contact": "https://www.montagemountainresorts.com/contact/"
+    },
+    "ski-sawmill-family": {
+      "name": "Ski Sawmill",
+      "status": "wired",
+      "mountains": ["ski-sawmill-family"],
+      "basis": "robots.txt allows the page. The site publishes no website terms.",
+      "contact": "https://skisawmill.com/"
+    },
+    "spring-mountain": {
+      "name": "Spring Mountain Adventures",
+      "status": "wired",
+      "mountains": ["spring-mountain"],
+      "basis": "robots.txt allows the page. The site publishes no website terms.",
+      "contact": "https://springmountainadventures.com/contact/"
+    },
+    "tussey-mountain": {
+      "name": "Tussey Mountain",
+      "status": "wired",
+      "mountains": ["tussey-mountain"],
+      "basis": "robots.txt allows the page. The site publishes no website terms.",
+      "contact": "https://tusseymountain.com/contact"
+    },
+    "wisp": {
+      "name": "Wisp Resort",
+      "status": "wired",
+      "mountains": ["wisp"],
+      "basis": "robots.txt allows the page. The site publishes no website terms.",
+      "contact": "https://www.wispresort.com/about-wisp/"
+    },
+    "canaan-valley": {
+      "name": "Canaan Valley Resort",
+      "status": "wired",
+      "mountains": ["canaan-valley"],
+      "basis": "robots.txt allows the page. The site publishes no website terms.",
+      "contact": "https://www.canaanresort.com/contact-directions"
+    },
+    "timberline-mountain": {
+      "name": "Timberline Mountain",
+      "status": "wired",
+      "mountains": ["timberline-mountain"],
+      "basis": "robots.txt allows the page. The published terms do not limit automated reading or reuse of the report.",
+      "terms": "https://timberlinemountain.com/terms-conditions/",
+      "contact": "https://timberlinemountain.com/contact/"
+    },
+    "wintergreen": {
+      "name": "Wintergreen Resort",
+      "status": "wired",
+      "mountains": ["wintergreen"],
+      "basis": "robots.txt allows the page. The site publishes no website terms.",
+      "contact": "https://www.wintergreenresort.com/"
+    },
+    "appalachian-mountain": {
+      "name": "Appalachian Ski Mountain",
+      "status": "wired",
+      "mountains": ["appalachian-mountain"],
+      "basis": "robots.txt allows the page. The site publishes no website terms.",
+      "contact": "https://appskimtn.com/contact-us"
+    },
+    "beech": {
+      "name": "Beech Mountain Resort",
+      "status": "wired",
+      "mountains": ["beech"],
+      "basis": "robots.txt allows the page. The site publishes no website terms.",
+      "contact": "https://www.beechmountainresort.com/contact/"
+    },
+    "cataloochee": {
+      "name": "Cataloochee Ski Area",
+      "status": "wired",
+      "mountains": ["cataloochee"],
+      "basis": "robots.txt allows the page. The site publishes no website terms.",
+      "contact": "https://cataloochee.com/"
+    },
+    "hatley-pointe": {
+      "name": "Hatley Pointe",
+      "status": "wired",
+      "mountains": ["hatley-pointe"],
+      "basis": "robots.txt allows the page. The site publishes no website terms.",
+      "contact": "https://hatleypointe.com/contact/"
+    },
+    "belle-neige": {
+      "name": "Belle Neige",
+      "status": "wired",
+      "mountains": ["belle-neige"],
+      "basis": "robots.txt allows the page. The site publishes no website terms.",
+      "contact": "https://belleneige.com/nous-joindre/"
+    },
+    "camp-fortune": {
+      "name": "Camp Fortune",
+      "status": "wired",
+      "mountains": ["camp-fortune"],
+      "basis": "robots.txt allows the page. The site publishes no website terms.",
+      "contact": "https://campfortune.com/fr/contact/"
+    },
+    "centre-de-ski-le-relais": {
+      "name": "Le Relais",
+      "status": "wired",
+      "mountains": ["centre-de-ski-le-relais"],
+      "basis": "robots.txt allows the page. The site publishes no website terms.",
+      "contact": "https://www.skirelais.com/nous-joindre/"
+    },
+    "le-massif": {
+      "name": "Le Massif de Charlevoix",
+      "status": "wired",
+      "mountains": ["le-massif"],
+      "basis": "robots.txt allows the page. The published terms do not limit automated reading or reuse of the report.",
+      "terms": "https://www.lemassif.com/fr/conditions_generales",
+      "contact": "https://www.lemassif.com/fr/contactez-nous"
+    },
+    "petit-chamonix": {
+      "name": "Petit Chamonix",
+      "status": "wired",
+      "mountains": ["petit-chamonix"],
+      "basis": "robots.txt allows the page. The site publishes no website terms.",
+      "contact": "https://petitchamonix.com/2026/contact/"
+    },
+    "mont-adstock": {
+      "name": "Mont Adstock",
+      "status": "wired",
+      "mountains": ["mont-adstock"],
+      "basis": "robots.txt allows the page. The published terms do not limit automated reading or reuse of the report.",
+      "terms": "https://montadstock.ca/termes-politiques-conditions/",
+      "contact": "https://montadstock.ca/"
+    },
+    "mont-cascades-ski": {
+      "name": "Mont Cascades",
+      "status": "wired",
+      "mountains": ["mont-cascades-ski"],
+      "basis": "robots.txt allows the page. The site publishes no website terms.",
+      "contact": "https://montcascades.ca/ski/contact-us/"
+    },
+    "mont-grand-fonds": {
+      "name": "Mont Grand-Fonds",
+      "status": "wired",
+      "mountains": ["mont-grand-fonds"],
+      "basis": "robots.txt allows the page. The site publishes no website terms.",
+      "contact": "https://montgrandfonds.com/"
+    },
+    "mont-lac-vert": {
+      "name": "Mont Lac-Vert",
+      "status": "wired",
+      "mountains": ["mont-lac-vert"],
+      "basis": "robots.txt allows the page. The site publishes no website terms.",
+      "contact": "https://www.montlacvert.com/"
+    },
+    "mont-orford": {
+      "name": "Mont-Orford",
+      "status": "wired",
+      "mountains": ["mont-orford"],
+      "basis": "robots.txt allows the page. The published terms do not limit automated reading or reuse of the report.",
+      "terms": "https://montorford.com/fr-ca/politique-de-confidentialit%C3%A9",
+      "contact": "https://montorford.com/fr-ca/nous-joindre-golf/"
+    },
+    "mont-rigaud": {
+      "name": "Mont Rigaud",
+      "status": "wired",
+      "mountains": ["mont-rigaud"],
+      "basis": "robots.txt allows the page. The published terms do not limit automated reading or reuse of the report.",
+      "terms": "https://montrigaud.com/politiques-termes-et-conditions/",
+      "contact": "https://montrigaud.com/contact/"
+    },
+    "mont-ste-marie": {
+      "name": "Mont Ste-Marie",
+      "status": "wired",
+      "mountains": ["mont-ste-marie"],
+      "basis": "robots.txt allows the page. The published terms do not limit automated reading or reuse of the report.",
+      "terms": "https://montstemarie.com/policies/terms-of-service",
+      "contact": "https://montstemarie.com/pages/contact"
+    },
+    "parc-du-mont-saint-mathieu": {
+      "name": "Parc du Mont-Saint-Mathieu",
+      "status": "wired",
+      "mountains": ["parc-du-mont-saint-mathieu"],
+      "basis": "robots.txt allows the page. The published terms do not limit automated reading or reuse of the report.",
+      "terms": "https://montstmathieu.com/termes-et-conditions/",
+      "contact": "https://montstmathieu.com/nous-joindre/"
+    },
+    "ski-montcalm": {
+      "name": "Ski Montcalm",
+      "status": "wired",
+      "mountains": ["ski-montcalm"],
+      "basis": "robots.txt allows the page. The site publishes no website terms.",
+      "contact": "https://skimontcalm.com/contact/"
+    },
+    "les-sommets": {
+      "name": "Les Sommets",
+      "status": "wired",
+      "mountains": [
+        "sommet-saint-sauveur",
+        "ski-mont-gabriel",
+        "ski-morin-heights",
+        "sommet-olympia",
+        "sommet-edelweiss"
+      ],
+      "basis": "robots.txt allows the page. The published terms do not limit automated reading or reuse of the report.",
+      "terms": "https://www.sommets.com/fr/planifier-sa-visite/politiques-et-conditions/",
+      "contact": "https://www.sommets.com/fr/nous-joindre/"
+    },
+    "ski-saint-bruno": {
+      "name": "Ski Saint-Bruno",
+      "status": "wired",
+      "mountains": ["ski-saint-bruno"],
+      "basis": "robots.txt allows the page. The published terms do not limit automated reading or reuse of the report.",
+      "terms": "https://skisaintbruno.ca/termes-conditions/",
+      "contact": "https://skisaintbruno.ca/nous-joindre/"
+    },
+    "station-touristique-val-saint-come": {
+      "name": "Val Saint-Côme",
+      "status": "wired",
+      "mountains": ["station-touristique-val-saint-come"],
+      "basis": "robots.txt allows the page. The site publishes no website terms.",
+      "contact": "https://www.valsaintcome.com/nous-joindre"
+    },
+    "pin-rouge": {
+      "name": "Pin Rouge",
+      "status": "wired",
+      "mountains": ["pin-rouge"],
+      "basis": "robots.txt allows the page. The site publishes no website terms.",
+      "contact": "https://www.pinrouge.com/nousjoindre"
+    },
+    "brimacombe": {
+      "name": "Brimacombe",
+      "status": "wired",
+      "mountains": ["brimacombe"],
+      "basis": "robots.txt allows the page. The published terms do not limit automated reading or reuse of the report.",
+      "terms": "https://brimacombe.ca/terms-conditions/",
+      "contact": "https://brimacombe.ca/contact-us/"
+    },
+    "calabogie-peaks": {
+      "name": "Calabogie Peaks",
+      "status": "wired",
+      "mountains": ["calabogie-peaks"],
+      "basis": "robots.txt allows the page. The published terms do not limit automated reading or reuse of the report.",
+      "terms": "https://calabogie.com/lift-ticket-terms-conditions/",
+      "contact": "https://calabogie.com/contact/"
+    },
+    "craigleith-ski-club": {
+      "name": "Craigleith Ski Club",
+      "status": "wired",
+      "mountains": ["craigleith-ski-club"],
+      "basis": "robots.txt allows the page. The site publishes no website terms.",
+      "contact": "https://craigleith.com/"
+    },
+    "glen-eden": {
+      "name": "Glen Eden",
+      "status": "wired",
+      "mountains": ["glen-eden"],
+      "basis": "robots.txt allows the page. The published terms do not limit automated reading or reuse of the report.",
+      "terms": "https://gleneden.on.ca/terms-conditions/",
+      "contact": "https://gleneden.on.ca/"
+    },
+    "loch-lomond": {
+      "name": "Loch Lomond",
+      "status": "wired",
+      "mountains": ["loch-lomond"],
+      "basis": "robots.txt allows the page. The published terms do not limit automated reading or reuse of the report.",
+      "terms": "https://www.lochlomond.ca/privacy-policy/",
+      "contact": "https://www.lochlomond.ca/contact/"
+    },
+    "mount-dufour": {
+      "name": "Mount Dufour",
+      "status": "wired",
+      "mountains": ["mount-dufour"],
+      "basis": "robots.txt allows the page. The site publishes no website terms.",
+      "contact": "https://www.mountdufour.com/index.php/contact-us"
+    },
+    "mount-evergreen": {
+      "name": "Mount Evergreen",
+      "status": "wired",
+      "mountains": ["mount-evergreen"],
+      "basis": "robots.txt allows the page. The site publishes no website terms.",
+      "contact": "https://www.skikenora.ca/contact-us/"
+    },
+    "ski-lakeridge": {
+      "name": "Ski Lakeridge",
+      "status": "wired",
+      "mountains": ["ski-lakeridge"],
+      "basis": "robots.txt allows the page. The site publishes no website terms.",
+      "contact": "https://ski-lakeridge.com/contact/"
+    },
+    "mansfield-ski-club": {
+      "name": "Mansfield Ski Club",
+      "status": "wired",
+      "mountains": ["mansfield-ski-club"],
+      "basis": "robots.txt allows the page. The site publishes no website terms.",
+      "contact": "https://www.mansfieldskiclub.com/contact/"
+    },
+    "searchmont-resort": {
+      "name": "Searchmont Resort",
+      "status": "wired",
+      "mountains": ["searchmont-resort"],
+      "basis": "robots.txt allows the page. The site publishes no website terms.",
+      "contact": "https://searchmont.com/contact/"
+    },
+    "the-heights-ski-country-club": {
+      "name": "The Heights Ski & Country Club",
+      "status": "wired",
+      "mountains": ["the-heights-ski-country-club"],
+      "basis": "robots.txt allows the page. The published terms do not limit automated reading or reuse of the report.",
+      "terms": "https://theheights.ski/terms-of-use/",
+      "contact": "https://theheights.ski/contact-us/"
+    },
+    "crabbe-mountain": {
+      "name": "Crabbe Mountain",
+      "status": "wired",
+      "mountains": ["crabbe-mountain"],
+      "basis": "robots.txt allows the page. The site publishes no website terms.",
+      "contact": "https://www.crabbemountain.com/contact-us/"
+    },
+    "marble-mountain": {
+      "name": "Marble Mountain",
+      "status": "wired",
+      "mountains": ["marble-mountain"],
+      "basis": "robots.txt allows the page. The site publishes no website terms.",
+      "contact": "https://skimarble.com/contact/"
+    },
+    "white-hills": {
+      "name": "White Hills Resort",
+      "status": "wired",
+      "mountains": ["white-hills"],
+      "basis": "robots.txt allows the page. The site publishes no website terms.",
+      "contact": "https://www.whitehillsresort.com/contact"
+    },
+    "mont-farlagne": {
+      "name": "Mont Farlagne",
+      "status": "wired",
+      "mountains": ["mont-farlagne"],
+      "basis": "robots.txt allows the page. The site publishes no website terms.",
+      "contact": "https://republiknature.com/nous-joindre/"
+    },
+    "poley-mountain": {
+      "name": "Poley Mountain",
+      "status": "wired",
+      "mountains": ["poley-mountain"],
+      "basis": "robots.txt allows the page. The site publishes no website terms.",
+      "contact": "https://www.poleymountain.com/contact-us/"
+    },
+    "ski-wentworth": {
+      "name": "Ski Wentworth",
+      "status": "wired",
+      "mountains": ["ski-wentworth"],
+      "basis": "robots.txt allows the page. The site publishes no website terms.",
+      "contact": "https://www.skiwentworth.ca/contact-us-group"
+    },
+    "sugarloaf-provincial-park": {
+      "name": "Sugarloaf Provincial Park",
+      "status": "wired",
+      "mountains": ["sugarloaf-provincial-park"],
+      "basis": "robots.txt allows the page. The site publishes no website terms.",
+      "contact": "https://parcsugarloafpark.ca/contact/"
+    },
+    "vail-resorts": {
+      "name": "Vail Resorts (Epic)",
+      "status": "blocked",
+      "mountains": [
+        "attitash",
+        "big-boulder-ski-resort-area",
+        "boston-mills",
+        "brandywine",
+        "crotched-mountain",
+        "hidden-valley",
+        "hunter-mountain",
+        "jack-frost",
+        "laurel-mountain",
+        "liberty",
+        "mount-snow",
+        "mount-sunapee",
+        "okemo",
+        "roundtop",
+        "seven-springs",
+        "stowe",
+        "whitetail",
+        "wildcat"
+      ],
+      "basis": "Terms allow one copy for personal, noncommercial use only.",
+      "terms": "https://www.epicpass.com/policies",
+      "contact": "https://www.vailresorts.com/"
+    },
+    "alterra": {
+      "name": "Alterra Mountain Company (Ikon)",
+      "status": "blocked",
+      "mountains": [
+        "blue-mountain",
+        "mont-tremblant",
+        "snowshoe-mountain",
+        "stratton",
+        "sugarbush"
+      ],
+      "basis": "Terms prohibit bots, spiders, scraping and aggregation. The status feed behind the sites needs a key.",
+      "terms": "https://www.alterramtnco.com/terms-of-use/",
+      "contact": "https://www.alterramtnco.com/"
+    },
+    "boyne-resorts": {
+      "name": "Boyne Resorts",
+      "status": "blocked",
+      "mountains": ["loon", "pleasant-mountain", "sugarloaf", "sunday-river"],
+      "basis": "Terms prohibit scraping, crawling and automated data extraction.",
+      "terms": "https://www.boyneresorts.com/terms-and-conditions",
+      "contact": "https://www.boyneresorts.com/"
+    },
+    "killington": {
+      "name": "Killington and Pico",
+      "status": "blocked",
+      "mountains": ["killington", "pico"],
+      "basis": "Terms prohibit automated access. This survey did not contact Killington.",
+      "terms": "https://picomountain.com/terms-of-use",
+      "contact": "https://picomountain.com/media-contact"
+    },
+    "orda": {
+      "name": "Olympic Regional Development Authority",
+      "status": "blocked",
+      "mountains": ["belleayre", "gore", "whiteface"],
+      "basis": "The firewall refuses an identified program, even for robots.txt.",
+      "contact": "https://orda.org/"
+    },
+    "resorts-of-the-canadian-rockies": {
+      "name": "Resorts of the Canadian Rockies",
+      "status": "blocked",
+      "mountains": ["mont-sainte-anne", "station-touristique-stoneham"],
+      "basis": "Terms prohibit reproduction and redistribution without written permission.",
+      "terms": "https://skircr.com/legal/privacy-policy/",
+      "contact": "https://mont-sainte-anne.com/nous-joindre/"
+    },
+    "elk-mountain": {
+      "name": "Elk Mountain Ski Resort",
+      "status": "blocked",
+      "mountains": ["elk-mountain"],
+      "basis": "Terms prohibit automated access or scraping.",
+      "terms": "https://www.elkskier.com/terms-and-conditions/",
+      "contact": "https://www.elkskier.com/contact-us/"
+    },
+    "mountain-creek": {
+      "name": "Mountain Creek",
+      "status": "blocked",
+      "mountains": ["mountain-creek"],
+      "basis": "Terms prohibit automated access or scraping.",
+      "terms": "https://mountaincreek.com/terms",
+      "contact": "https://mountaincreek.com/contact/"
+    },
+    "ski-sundown": {
+      "name": "Ski Sundown",
+      "status": "blocked",
+      "mountains": ["ski-sundown"],
+      "basis": "Terms prohibit automated access or scraping.",
+      "terms": "https://skisundown.com/terms-conditions/",
+      "contact": "https://skisundown.com/contact-us/"
+    },
+    "thunder-ridge": {
+      "name": "Thunder Ridge Ski Area",
+      "status": "blocked",
+      "mountains": ["thunder-ridge"],
+      "basis": "Terms prohibit automated access or scraping.",
+      "terms": "https://thunderridgeski.com/terms-conditions/",
+      "contact": "https://thunderridgeski.com/the-mountain/contact/"
+    },
+    "winterplace": {
+      "name": "Winterplace Ski Resort",
+      "status": "blocked",
+      "mountains": ["winterplace"],
+      "basis": "Terms prohibit automated access or scraping.",
+      "terms": "https://winterplace.com/terms-conditions",
+      "contact": "https://winterplace.com/contact-us"
+    },
+    "ski-bradford": {
+      "name": "Ski Bradford",
+      "status": "blocked",
+      "mountains": ["ski-bradford"],
+      "basis": "Terms prohibit automated access or scraping.",
+      "terms": "https://skibradford.com/terms-and-conditions/",
+      "contact": "https://skibradford.com/contact-us/"
+    },
+    "snow-trails": {
+      "name": "Snow Trails",
+      "status": "blocked",
+      "mountains": ["snow-trails"],
+      "basis": "Terms prohibit automated access or scraping.",
+      "terms": "https://www.snowtrails.com/footer/terms-of-use",
+      "contact": "https://www.snowtrails.com/contact-us"
+    },
+    "bryce": {
+      "name": "Bryce Resort",
+      "status": "blocked",
+      "mountains": ["bryce"],
+      "basis": "Terms prohibit automated access or scraping.",
+      "terms": "https://bryceresort.com/terms-and-conditions",
+      "contact": "https://bryceresort.com/contact"
+    },
+    "cape-smokey": {
+      "name": "Cape Smokey",
+      "status": "blocked",
+      "mountains": ["cape-smokey"],
+      "basis": "Terms prohibit automated access or scraping.",
+      "terms": "https://www.capesmokey.ca/terms-conditions/",
+      "contact": "https://www.capesmokey.ca/contacts/"
+    },
+    "cranmore": {
+      "name": "Cranmore Mountain Resort",
+      "status": "blocked",
+      "mountains": ["cranmore"],
+      "basis": "Terms prohibit automated access or scraping.",
+      "terms": "https://cranmore.com/terms-and-conditions",
+      "contact": "https://www.cranmore.com/"
+    },
+    "greek-peak": {
+      "name": "Greek Peak",
+      "status": "blocked",
+      "mountains": ["greek-peak"],
+      "basis": "Terms prohibit automated access or scraping.",
+      "terms": "https://www.greekpeak.net/about-greek-peak/terms-conditions/",
+      "contact": "https://www.greekpeak.net/about-greek-peak/contact-us/"
+    },
+    "massanutten": {
+      "name": "Massanutten Resort",
+      "status": "blocked",
+      "mountains": ["massanutten"],
+      "basis": "Terms prohibit automated access or scraping.",
+      "terms": "https://www.massresort.com/about/terms-of-use/",
+      "contact": "https://www.massresort.com/contact/"
+    },
+    "mount-abram": {
+      "name": "Mount Abram",
+      "status": "blocked",
+      "mountains": ["mount-abram"],
+      "basis": "Terms prohibit automated access or scraping.",
+      "terms": "https://www.mtabram.com/terms-conditions/",
+      "contact": "https://www.mtabram.com/about/contact-us/"
+    },
+    "ober-mountain": {
+      "name": "Ober Mountain",
+      "status": "blocked",
+      "mountains": ["ober-mountain"],
+      "basis": "Terms prohibit automated access or scraping.",
+      "terms": "https://www.obergatlinburg.com/terms-of-use",
+      "contact": "https://www.obergatlinburg.com/contact-us"
+    },
+    "plattekill": {
+      "name": "Plattekill Mountain",
+      "status": "blocked",
+      "mountains": ["plattekill"],
+      "basis": "Terms prohibit automated access or scraping.",
+      "terms": "https://plattekill.com/terms-and-conditions/",
+      "contact": "https://plattekill.com/contact/"
+    },
+    "ski-la-reserve": {
+      "name": "Ski La Réserve",
+      "status": "blocked",
+      "mountains": ["ski-la-reserve"],
+      "basis": "Terms prohibit automated access or scraping.",
+      "terms": "https://skilareserve.com/conditions/",
+      "contact": "https://skilareserve.com/nous-joindre"
+    },
+    "windham-mountain": {
+      "name": "Windham Mountain",
+      "status": "blocked",
+      "mountains": ["windham-mountain"],
+      "basis": "Terms prohibit automated access or scraping.",
+      "terms": "https://www.windhammountainclub.com/privacy-policy/",
+      "contact": "https://www.windhammountainclub.com/membership-contact-us/"
+    },
+    "antoine-mountain": {
+      "name": "Antoine Mountain",
+      "status": "blocked",
+      "mountains": ["antoine-mountain"],
+      "basis": "Terms limit the content to personal use or prohibit reuse without written permission.",
+      "terms": "https://antoinemountain.ca/pages/terms-conditions",
+      "contact": "https://antoinemountain.ca/pages/contact-us"
+    },
+    "bear-creek-mountain-resort-ski-slopes": {
+      "name": "Bear Creek Mountain Resort",
+      "status": "blocked",
+      "mountains": ["bear-creek-mountain-resort-ski-slopes"],
+      "basis": "Terms limit the content to personal use or prohibit reuse without written permission.",
+      "terms": "https://www.bcmountainresort.com/policies/",
+      "contact": "https://www.bcmountainresort.com/contact-us/"
+    },
+    "berkshire-east": {
+      "name": "Berkshire East",
+      "status": "blocked",
+      "mountains": ["berkshire-east"],
+      "basis": "Terms limit the content to personal use or prohibit reuse without written permission.",
+      "terms": "https://berkshireeast.com/?view=article&id=54:privacy-policy/",
+      "contact": "https://berkshireeast.com/the-resort/contact-us"
+    },
+    "bousquet-mountain": {
+      "name": "Bousquet Mountain",
+      "status": "blocked",
+      "mountains": ["bousquet-mountain"],
+      "basis": "Terms limit the content to personal use or prohibit reuse without written permission.",
+      "terms": "https://bousquetmountain.com/terms-and-conditions/",
+      "contact": "https://bousquetmountain.com/contact/"
+    },
+    "bretton-woods": {
+      "name": "Bretton Woods",
+      "status": "blocked",
+      "mountains": ["bretton-woods"],
+      "basis": "Terms limit the content to personal use or prohibit reuse without written permission.",
+      "terms": "https://www.brettonwoods.com/copyright/",
+      "contact": "https://www.brettonwoods.com/contact-us/"
+    },
+    "bromley": {
+      "name": "Bromley Mountain",
+      "status": "blocked",
+      "mountains": ["bromley"],
+      "basis": "Terms limit the content to personal use or prohibit reuse without written permission.",
+      "terms": "https://bromley.com/terms--conditions",
+      "contact": "https://bromley.com/contact-us"
+    },
+    "bromont": {
+      "name": "Bromont",
+      "status": "blocked",
+      "mountains": ["bromont"],
+      "basis": "Terms limit the content to personal use or prohibit reuse without written permission.",
+      "terms": "https://www.bromontmontagne.com/conditions-dutilisations/",
+      "contact": "https://www.bromontmontagne.com/nous-joindre/"
+    },
+    "catamount": {
+      "name": "Catamount Mountain",
+      "status": "blocked",
+      "mountains": ["catamount"],
+      "basis": "Terms limit the content to personal use or prohibit reuse without written permission.",
+      "terms": "https://catamountski.com/?view=article&id=86:privacy-policy",
+      "contact": "https://catamountski.com/contact-us"
+    },
+    "horseshoe-valley": {
+      "name": "Horseshoe Valley Resort",
+      "status": "blocked",
+      "mountains": ["horseshoe-valley"],
+      "basis": "Terms limit the content to personal use or prohibit reuse without written permission.",
+      "terms": "https://freed.com/disclaimer/",
+      "contact": "https://horseshoeresort.com/contact-us/"
+    },
+    "mont-sutton": {
+      "name": "Mont Sutton",
+      "status": "blocked",
+      "mountains": ["mont-sutton"],
+      "basis": "Terms limit the content to personal use or prohibit reuse without written permission.",
+      "terms": "https://montsutton.com/politique-de-confidentialite/",
+      "contact": "https://montsutton.com/nous-joindre/"
+    },
+    "nashoba-valley": {
+      "name": "Nashoba Valley Ski Area",
+      "status": "blocked",
+      "mountains": ["nashoba-valley"],
+      "basis": "Terms limit the content to personal use or prohibit reuse without written permission.",
+      "terms": "https://skinashoba.com/terms/",
+      "contact": "https://skinashoba.com/"
+    },
+    "owls-head": {
+      "name": "Owl's Head",
+      "status": "blocked",
+      "mountains": ["owls-head"],
+      "basis": "Terms limit the content to personal use or prohibit reuse without written permission.",
+      "terms": "https://owlshead.com/conditions-dutilisation/",
+      "contact": "https://owlshead.com/coordonnees/"
+    },
+    "ski-butternut": {
+      "name": "Ski Butternut",
+      "status": "blocked",
+      "mountains": ["ski-butternut"],
+      "basis": "Terms limit the content to personal use or prohibit reuse without written permission.",
+      "terms": "https://skibutternut.com/legal-safety/terms-conditions",
+      "contact": "https://skibutternut.com/contact"
+    },
+    "ski-garceau": {
+      "name": "Ski Garceau",
+      "status": "blocked",
+      "mountains": ["ski-garceau"],
+      "basis": "Terms limit the content to personal use or prohibit reuse without written permission.",
+      "terms": "https://skigarceau.com/mentions-legales/",
+      "contact": "https://skigarceau.com/contact/"
+    },
+    "snow-valley": {
+      "name": "Snow Valley Ski Resort",
+      "status": "blocked",
+      "mountains": ["snow-valley"],
+      "basis": "Terms limit the content to personal use or prohibit reuse without written permission.",
+      "terms": "https://www.skisnowvalley.com/website/terms/",
+      "contact": "https://www.skisnowvalley.com/about/contact/"
+    },
+    "station-du-mont-gleason": {
+      "name": "Station du Mont Gleason",
+      "status": "blocked",
+      "mountains": ["station-du-mont-gleason"],
+      "basis": "Terms limit the content to personal use or prohibit reuse without written permission.",
+      "terms": "https://www.montgleason.ca/confidentialite/conditions-utilisation/",
+      "contact": "https://www.montgleason.ca/contact/"
+    },
+    "station-touristique-du-massif-du-sud": {
+      "name": "Station touristique du Massif du Sud",
+      "status": "blocked",
+      "mountains": ["station-touristique-du-massif-du-sud"],
+      "basis": "Terms limit the content to personal use or prohibit reuse without written permission.",
+      "terms": "https://massifdusud.net/fr/page/mentions-legales",
+      "contact": "https://massifdusud.net/fr/contact"
+    },
+    "boyce-park": {
+      "name": "Boyce Park Ski Area",
+      "status": "blocked",
+      "mountains": ["boyce-park"],
+      "basis": "Terms limit the content to personal use or prohibit reuse without written permission.",
+      "terms": "https://www.alleghenycounty.us/Site-Footer/Disclaimers-and-Privacy-Policy",
+      "contact": "https://www.alleghenycounty.us/Services/Human-Services-DHS/Contact-DHS"
+    },
+    "hockley-valley": {
+      "name": "Hockley Valley Resort",
+      "status": "blocked",
+      "mountains": ["hockley-valley"],
+      "basis": "Terms limit the content to personal use or prohibit reuse without written permission.",
+      "terms": "https://hockley.com/privacy-policy/",
+      "contact": "https://hockley.com/contact/"
+    },
+    "mont-fortin": {
+      "name": "Mont Fortin",
+      "status": "blocked",
+      "mountains": ["mont-fortin"],
+      "basis": "Terms limit the content to personal use or prohibit reuse without written permission.",
+      "terms": "https://montfortin.saguenay.ca/avis-juridiques",
+      "contact": "https://montfortin.saguenay.ca/nous-joindre"
+    },
+    "saw-creek-estates": {
+      "name": "Saw Creek Estates Ski Area",
+      "status": "blocked",
+      "mountains": ["saw-creek-estates"],
+      "basis": "Terms limit the content to personal use or prohibit reuse without written permission.",
+      "terms": "https://sawcreek.org/terms-of-service/",
+      "contact": "https://sawcreek.org/community-contacts/"
+    },
+    "titus-mountain": {
+      "name": "Titus Mountain",
+      "status": "blocked",
+      "mountains": ["titus-mountain"],
+      "basis": "Terms limit the content to personal use or prohibit reuse without written permission.",
+      "terms": "https://www.titusmountain.com/termsandconditions",
+      "contact": "https://www.titusmountain.com/contact"
+    },
+    "woods-valley": {
+      "name": "Woods Valley",
+      "status": "blocked",
+      "mountains": ["woods-valley"],
+      "basis": "Terms limit the content to personal use or prohibit reuse without written permission.",
+      "terms": "https://woodsvalleyskiarea.com/policies-and-faqs/",
+      "contact": "https://woodsvalleyskiarea.com/contact-us/"
+    },
+    "proctor": {
+      "name": "Proctor Ski Area",
+      "status": "blocked",
+      "mountains": ["proctor"],
+      "basis": "The website refuses an identified program. (403)",
+      "contact": "https://www.proctoracademy.org/"
+    },
+    "ascutney-outdoors": {
+      "name": "Ascutney Outdoors",
+      "status": "blocked",
+      "mountains": ["ascutney-outdoors"],
+      "basis": "The website refuses an identified program. (403)",
+      "contact": "https://www.ascutneyoutdoors.org/"
+    },
+    "blue-knob": {
+      "name": "Blue Knob All Seasons Resort",
+      "status": "blocked",
+      "mountains": ["blue-knob"],
+      "basis": "The website refuses an identified program. (403)",
+      "contact": "https://blueknob.com/"
+    },
+    "jiminy-peak": {
+      "name": "Jiminy Peak",
+      "status": "blocked",
+      "mountains": ["jiminy-peak"],
+      "basis": "The website refuses an identified program. (403)",
+      "contact": "https://www.jiminypeak.com/"
+    },
+    "mad-river-glen": {
+      "name": "Mad River Glen",
+      "status": "blocked",
+      "mountains": ["mad-river-glen"],
+      "basis": "The website refuses an identified program. (403)",
+      "contact": "https://www.madriverglen.com/"
+    },
+    "mount-pleasant-of-edinboro": {
+      "name": "Mount Pleasant of Edinboro",
+      "status": "blocked",
+      "mountains": ["mount-pleasant-of-edinboro"],
+      "basis": "The website refuses an identified program. (403)",
+      "contact": "https://www.skimountpleasant.com/"
+    },
+    "oak-mountain": {
+      "name": "Oak Mountain Ski Center",
+      "status": "blocked",
+      "mountains": ["oak-mountain"],
+      "basis": "The website refuses an identified program. (403)",
+      "contact": "https://oakmountainski.com/"
+    },
+    "pats-peak": {
+      "name": "Pats Peak",
+      "status": "blocked",
+      "mountains": ["pats-peak"],
+      "basis": "The website refuses an identified program. (403)",
+      "contact": "https://www.patspeak.com/"
+    },
+    "peekn-peak": {
+      "name": "Peek'n Peak Ski Area",
+      "status": "blocked",
+      "mountains": ["peekn-peak"],
+      "basis": "The website refuses an identified program. (403)",
+      "contact": "https://pknpk.com/"
+    },
+    "shawnee-mountain": {
+      "name": "Shawnee Mountain",
+      "status": "blocked",
+      "mountains": ["shawnee-mountain"],
+      "basis": "The website refuses an identified program. (403)",
+      "contact": "https://shawneemt.com/"
+    },
+    "sugar": {
+      "name": "Sugar Mountain Resort",
+      "status": "blocked",
+      "mountains": ["sugar"],
+      "basis": "The website refuses an identified program. (403)",
+      "contact": "https://skisugar.com/"
+    },
+    "the-homestead": {
+      "name": "The Homestead Ski Area",
+      "status": "blocked",
+      "mountains": ["the-homestead"],
+      "basis": "The website refuses an identified program. (403)",
+      "contact": "https://www.omnihotels.com/"
+    },
+    "the-hideout": {
+      "name": "The Hideout",
+      "status": "blocked",
+      "mountains": ["the-hideout"],
+      "basis": "The website refuses an identified program. (403 for robots.txt)",
+      "contact": "https://hideoutassoc.com/"
+    },
+    "devils-glen-country-club": {
+      "name": "Devil's Glen Country Club",
+      "status": "blocked",
+      "mountains": ["devils-glen-country-club"],
+      "basis": "The website refuses an identified program. (403 for robots.txt)",
+      "contact": "https://www.devilsglen.com/"
+    },
+    "georgian-peaks-club": {
+      "name": "Georgian Peaks Club",
+      "status": "blocked",
+      "mountains": ["georgian-peaks-club"],
+      "basis": "The website refuses an identified program. (403 for robots.txt)",
+      "contact": "https://www.georgianpeaks.com/"
+    },
+    "osler-bluff-ski-club": {
+      "name": "Osler Bluff Ski Club",
+      "status": "blocked",
+      "mountains": ["osler-bluff-ski-club"],
+      "basis": "The website refuses an identified program. (403 for robots.txt)",
+      "contact": "https://www.oslerbluff.com/"
+    },
+    "mount-southington": {
+      "name": "Mount Southington Ski Area",
+      "status": "blocked",
+      "mountains": ["mount-southington"],
+      "basis": "robots.txt answers with an error, so its rules are unknown.",
+      "contact": "https://mountsouthington.com/"
+    },
+    "station-touristique-baie-des-sables": {
+      "name": "Station touristique Baie-des-Sables",
+      "status": "blocked",
+      "mountains": ["station-touristique-baie-des-sables"],
+      "basis": "The website certificate has expired, so robots.txt cannot be read.",
+      "contact": "https://www.baiedessables.com/"
+    },
+    "mount-jefferson": {
+      "name": "Mount Jefferson Ski Area",
+      "status": "blocked",
+      "mountains": ["mount-jefferson"],
+      "basis": "Only a Facebook page, and its robots.txt disallows programs.",
+      "contact": "https://www.facebook.com/profile.php?id=100063549221774"
+    },
+    "red-hill-outing-club": {
+      "name": "Red Hill Outing Club",
+      "status": "blocked",
+      "mountains": ["red-hill-outing-club"],
+      "basis": "Only a Facebook page, and its robots.txt disallows programs.",
+      "contact": "https://www.facebook.com/p/Red-Hill-Ski-Club-100064893004127/"
+    },
+    "smokey-mountain-ski-club": {
+      "name": "Smokey Mountain Ski Club",
+      "status": "blocked",
+      "mountains": ["smokey-mountain-ski-club"],
+      "basis": "The website has an invalid certificate, so robots.txt cannot be read.",
+      "contact": "https://skismokey.ca/"
+    },
+    "holiday-mountain": {
+      "name": "Holiday Mountain",
+      "status": "blocked",
+      "mountains": ["holiday-mountain"],
+      "basis": "The link to the website terms is broken, so they cannot be checked.",
+      "contact": "https://skiholidaymtn.com/contact/"
+    },
+    "kissing-bridge": {
+      "name": "Kissing Bridge",
+      "status": "blocked",
+      "mountains": ["kissing-bridge"],
+      "basis": "The link to the website terms is broken, so they cannot be checked.",
+      "contact": "https://www.kissingbridge.com/contact"
+    },
+    "abenaki": {
+      "name": "Abenaki Ski Area",
+      "status": "none",
+      "mountains": ["abenaki"],
+      "basis": "No status for each lift or run that a program can read.",
+      "contact": "https://www.wolfeboronh.us/FormCenter/General-Forms-4/Contact-Us-79"
+    },
+    "adanac-ski-hill": {
+      "name": "Adanac Ski Hill",
+      "status": "none",
+      "mountains": ["adanac-ski-hill"],
+      "basis": "No status for each lift or run that a program can read.",
+      "contact": "https://www.greatersudbury.ca/city-hall/contact-the-city/"
+    },
+    "alpine-ski-club": {
+      "name": "Alpine Ski Club",
+      "status": "none",
+      "mountains": ["alpine-ski-club"],
+      "basis": "No status for each lift or run that a program can read.",
+      "contact": "https://alpineskiclub.com/contact/"
+    },
+    "arrowhead-recreation-area": {
+      "name": "Arrowhead Recreation Area",
+      "status": "none",
+      "mountains": ["arrowhead-recreation-area"],
+      "basis": "No status for each lift or run that a program can read.",
+      "contact": "https://arrowheadnh.com/contact/"
+    },
+    "baker-mountain": {
+      "name": "Baker Mountain Ski Area",
+      "status": "none",
+      "mountains": ["baker-mountain"],
+      "basis": "No status for each lift or run that a program can read.",
+      "contact": "https://skimaine.com/"
+    },
+    "beartown": {
+      "name": "Beartown Ski Area",
+      "status": "none",
+      "mountains": ["beartown"],
+      "basis": "No status for each lift or run that a program can read.",
+      "contact": "https://www.beartownskiarea.com/"
+    },
+    "beaver-valley": {
+      "name": "Beaver Valley Ski Club",
+      "status": "none",
+      "mountains": ["beaver-valley"],
+      "basis": "No status for each lift or run that a program can read.",
+      "contact": "https://beavervalley.ca/get-in-touch/"
+    },
+    "ben-eoin": {
+      "name": "Ski Ben Eoin",
+      "status": "none",
+      "mountains": ["ben-eoin"],
+      "basis": "No status for each lift or run that a program can read.",
+      "contact": "https://skibeneoin.com/volunteering/"
+    },
+    "big-bear": {
+      "name": "Big Bear Ski Resort",
+      "status": "none",
+      "mountains": ["big-bear"],
+      "basis": "No status for each lift or run that a program can read.",
+      "contact": "https://www.ski-bigbear.com/contact"
+    },
+    "black-mountain": {
+      "name": "Black Mountain",
+      "status": "none",
+      "mountains": ["black-mountain"],
+      "basis": "Names and statuses stand in separate columns that a program cannot pair reliably.",
+      "contact": "https://www.blackmt.com/"
+    },
+    "black-mountain-of-maine": {
+      "name": "Black Mountain of Maine",
+      "status": "none",
+      "mountains": ["black-mountain-of-maine"],
+      "basis": "The table is blank.",
+      "contact": "https://www.skiblackmountain.org/"
+    },
+    "blue": {
+      "name": "Blue Mountain Resort",
+      "status": "none",
+      "mountains": ["blue"],
+      "basis": "No status for each lift or run that a program can read.",
+      "contact": "https://www.skibluemt.com/"
+    },
+    "blue-hills": {
+      "name": "Blue Hills Ski Area",
+      "status": "none",
+      "mountains": ["blue-hills"],
+      "basis": "The report is from the end of last season.",
+      "contact": "https://bluehillsboston.com/contact/"
+    },
+    "boler-mountain-london-ski-club": {
+      "name": "Boler Mountain (London Ski Club)",
+      "status": "none",
+      "mountains": ["boler-mountain-london-ski-club"],
+      "basis": "No status for each lift or run that a program can read.",
+      "contact": "https://www.bolermountain.com/index.php/contact/"
+    },
+    "boogie-mountain": {
+      "name": "Boogie Mountain",
+      "status": "none",
+      "mountains": ["boogie-mountain"],
+      "basis": "No status for each lift or run that a program can read.",
+      "contact": "https://boogiemountain.com/contact"
+    },
+    "brantling-ski-slopes": {
+      "name": "Brantling Ski Slopes",
+      "status": "none",
+      "mountains": ["brantling-ski-slopes"],
+      "basis": "No status for each lift or run that a program can read.",
+      "contact": "https://www.brantling.com/"
+    },
+    "brattleboro-ski-hill": {
+      "name": "Brattleboro Ski Hill",
+      "status": "none",
+      "mountains": ["brattleboro-ski-hill"],
+      "basis": "No status for each lift or run that a program can read.",
+      "contact": "https://www.brattski.org/contact"
+    },
+    "caledon-ski-club": {
+      "name": "Caledon Ski Club",
+      "status": "none",
+      "mountains": ["caledon-ski-club"],
+      "basis": "No status for each lift or run that a program can read.",
+      "contact": "https://www.caledonskiclub.com/contact-us"
+    },
+    "camden-snow-bowl": {
+      "name": "Camden Snow Bowl",
+      "status": "none",
+      "mountains": ["camden-snow-bowl"],
+      "basis": "No status for each lift or run that a program can read.",
+      "contact": "https://camdensnowbowl.com/contact/"
+    },
+    "campgaw-mountain": {
+      "name": "Campgaw Mountain Ski Area",
+      "status": "none",
+      "mountains": ["campgaw-mountain"],
+      "basis": "No status for each lift or run that a program can read.",
+      "contact": "https://www.skicampgaw.com/contact"
+    },
+    "campton-mountain": {
+      "name": "Campton Mountain",
+      "status": "none",
+      "mountains": ["campton-mountain"],
+      "basis": "No status for each lift or run that a program can read.",
+      "contact": "https://camptonmountain.com/"
+    },
+    "cazenovia-ski-club": {
+      "name": "Cazenovia Ski Club",
+      "status": "none",
+      "mountains": ["cazenovia-ski-club"],
+      "basis": "No status for each lift or run that a program can read.",
+      "contact": "https://skicaz.com/contact-us/"
+    },
+    "centre-de-plein-air-de-la-haute-gaspesie": {
+      "name": "Centre de plein air de la Haute-Gaspésie",
+      "status": "none",
+      "mountains": ["centre-de-plein-air-de-la-haute-gaspesie"],
+      "basis": "No status for each lift or run that a program can read.",
+      "contact": "https://sadm-loisirs-culture-sports.ca/"
+    },
+    "centre-de-plein-air-de-levis": {
+      "name": "Centre de plein air de Lévis",
+      "status": "none",
+      "mountains": ["centre-de-plein-air-de-levis"],
+      "basis": "No status for each lift or run that a program can read.",
+      "contact": "https://www.centredepleinairdelevis.com/"
+    },
+    "centre-de-ski-mont-bechervaise": {
+      "name": "Centre de ski Mont Béchervaise",
+      "status": "none",
+      "mountains": ["centre-de-ski-mont-bechervaise"],
+      "basis": "No status for each lift or run that a program can read.",
+      "contact": "https://montbechervaise.ca/contact/"
+    },
+    "centre-de-ski-mont-belu": {
+      "name": "Centre de ski Mont-Bélu",
+      "status": "none",
+      "mountains": ["centre-de-ski-mont-belu"],
+      "basis": "No status for each lift or run that a program can read.",
+      "contact": "https://www.montbelu.com/contact"
+    },
+    "centre-de-ski-saint-georges": {
+      "name": "Centre de ski Saint-Georges",
+      "status": "none",
+      "mountains": ["centre-de-ski-saint-georges"],
+      "basis": "No status for each lift or run that a program can read.",
+      "contact": "https://ski.saint-georges.ca/nous-joindre/"
+    },
+    "centre-vorlage": {
+      "name": "Centre Vorlage",
+      "status": "none",
+      "mountains": ["centre-vorlage"],
+      "basis": "No status for each lift or run that a program can read.",
+      "contact": "https://centrevorlage.ca/winter/contact/"
+    },
+    "chicopee": {
+      "name": "Chicopee",
+      "status": "none",
+      "mountains": ["chicopee"],
+      "basis": "No status for each lift or run that a program can read.",
+      "contact": "https://www.discoverchicopee.com/contact"
+    },
+    "club-ski-beauce": {
+      "name": "Club ski Beauce",
+      "status": "none",
+      "mountains": ["club-ski-beauce"],
+      "basis": "No status for each lift or run that a program can read.",
+      "contact": "https://www.clubskibeauce.com/contactez-nous/"
+    },
+    "cochrans": {
+      "name": "Cochran's Ski Area",
+      "status": "none",
+      "mountains": ["cochrans"],
+      "basis": "No status for each lift or run that a program can read.",
+      "contact": "https://cochranskiarea.com/"
+    },
+    "dartmouth-skiway": {
+      "name": "Dartmouth Skiway",
+      "status": "none",
+      "mountains": ["dartmouth-skiway"],
+      "basis": "No status for each lift or run that a program can read.",
+      "contact": "https://skiway.dartmouth.edu/"
+    },
+    "do-mi-ski": {
+      "name": "Do-Mi-Ski Ski Area",
+      "status": "none",
+      "mountains": ["do-mi-ski"],
+      "basis": "No status for each lift or run that a program can read.",
+      "contact": "https://www.domiski.com/nous-joindre/"
+    },
+    "dry-hill": {
+      "name": "Dry Hill Ski Area",
+      "status": "none",
+      "mountains": ["dry-hill"],
+      "basis": "No status for each lift or run that a program can read.",
+      "contact": "https://www.skidryhill.com/contact"
+    },
+    "earl-bales-park-ski-and-snowboard-centre": {
+      "name": "Earl Bales Park Ski and Snowboard Centre",
+      "status": "none",
+      "mountains": ["earl-bales-park-ski-and-snowboard-centre"],
+      "basis": "No status for each lift or run that a program can read.",
+      "contact": "https://www.toronto.ca/"
+    },
+    "gallix": {
+      "name": "Gallix",
+      "status": "none",
+      "mountains": ["gallix"],
+      "basis": "No status for each lift or run that a program can read.",
+      "contact": "https://www.skigallix.com/nous-joindre"
+    },
+    "hermon-mountain": {
+      "name": "Hermon Mountain",
+      "status": "none",
+      "mountains": ["hermon-mountain"],
+      "basis": "No status for each lift or run that a program can read.",
+      "contact": "https://skihermonmountain.com/contact/"
+    },
+    "hidden-valley-highlands": {
+      "name": "Hidden Valley Highlands Ski Area",
+      "status": "none",
+      "mountains": ["hidden-valley-highlands"],
+      "basis": "No status for each lift or run that a program can read.",
+      "contact": "https://skihiddenvalley.ca/explore/contact/"
+    },
+    "holimont": {
+      "name": "HoliMont",
+      "status": "none",
+      "mountains": ["holimont"],
+      "basis": "Names and statuses stand in separate columns that a program cannot pair reliably.",
+      "contact": "https://holimont.com/contact/"
+    },
+    "hunt-hollow-ski-club": {
+      "name": "Hunt Hollow Ski Club",
+      "status": "none",
+      "mountains": ["hunt-hollow-ski-club"],
+      "basis": "No status for each lift or run that a program can read.",
+      "contact": "https://www.hunthollow.com/contact"
+    },
+    "kamiskotia": {
+      "name": "Mount Jamieson Resort",
+      "status": "none",
+      "mountains": ["kamiskotia"],
+      "basis": "No status for each lift or run that a program can read.",
+      "contact": "https://www.mountjamieson.ca/contact-us"
+    },
+    "kanc-recreation-area": {
+      "name": "Kanc Recreation Area",
+      "status": "none",
+      "mountains": ["kanc-recreation-area"],
+      "basis": "No status for each lift or run that a program can read.",
+      "contact": "https://www.lincolnnh.gov/Directory.aspx"
+    },
+    "kiwissa-ski-hill": {
+      "name": "Kiwissa Ski Hill",
+      "status": "none",
+      "mountains": ["kiwissa-ski-hill"],
+      "basis": "No status for each lift or run that a program can read.",
+      "contact": "https://www.manitouwadge.ca/town-hall/contact-us/staff-directory/"
+    },
+    "laurentian-ski-hill": {
+      "name": "Laurentian Ski Hill",
+      "status": "none",
+      "mountains": ["laurentian-ski-hill"],
+      "basis": "No status for each lift or run that a program can read.",
+      "contact": "https://laurentianskihill.com/about/contact/"
+    },
+    "le-valinouet": {
+      "name": "Le Valinouët",
+      "status": "none",
+      "mountains": ["le-valinouet"],
+      "basis": "No status for each lift or run that a program can read.",
+      "contact": "https://valinouet.qc.ca/contact/"
+    },
+    "lively-ski-hill": {
+      "name": "Lively Ski Hill",
+      "status": "none",
+      "mountains": ["lively-ski-hill"],
+      "basis": "No status for each lift or run that a program can read.",
+      "contact": "https://www.greatersudbury.ca/city-hall/contact-the-city/"
+    },
+    "lonesome-pine-trails": {
+      "name": "Lonesome Pine Trails",
+      "status": "none",
+      "mountains": ["lonesome-pine-trails"],
+      "basis": "No status for each lift or run that a program can read.",
+      "contact": "https://www.lonesomepines.org/contact-us"
+    },
+    "lost-valley": {
+      "name": "Lost Valley Ski Area",
+      "status": "none",
+      "mountains": ["lost-valley"],
+      "basis": "No status for each lift or run that a program can read.",
+      "contact": "https://www.lostvalleyski.com/contact-us/"
+    },
+    "lyndon-outing-club": {
+      "name": "Lyndon Outing Club",
+      "status": "none",
+      "mountains": ["lyndon-outing-club"],
+      "basis": "The page gives usual hours, not the status of the day.",
+      "contact": "https://www.skilyndon.com/"
+    },
+    "magic-mountain": {
+      "name": "Magic Mountain",
+      "status": "none",
+      "mountains": ["magic-mountain"],
+      "basis": "The table marks some open runs and leaves the rest blank.",
+      "contact": "https://magicmtn.com/"
+    },
+    "maple-ski-ridge": {
+      "name": "Maple Ski Ridge",
+      "status": "none",
+      "mountains": ["maple-ski-ridge"],
+      "basis": "No status for each lift or run that a program can read.",
+      "contact": "https://www.mapleskiridge.com/"
+    },
+    "mark-arendz-provincial-ski-park-at-brookvale": {
+      "name": "Mark Arendz Provincial Ski Park at Brookvale",
+      "status": "none",
+      "mountains": ["mark-arendz-provincial-ski-park-at-brookvale"],
+      "basis": "No status for each lift or run that a program can read.",
+      "contact": "https://www.tourismpei.com/contact-us"
+    },
+    "martock": {
+      "name": "Martock",
+      "status": "none",
+      "mountains": ["martock"],
+      "basis": "The page lists runs as open before the season began.",
+      "contact": "https://www.martock.com/contact/"
+    },
+    "mccauley-mountain": {
+      "name": "McCauley Mountain Ski Area",
+      "status": "none",
+      "mountains": ["mccauley-mountain"],
+      "basis": "No status for each lift or run that a program can read.",
+      "contact": "https://mccauleyny.com/contactus.php"
+    },
+    "mcintyre": {
+      "name": "McIntyre Ski Area",
+      "status": "none",
+      "mountains": ["mcintyre"],
+      "basis": "No status for each lift or run that a program can read.",
+      "contact": "https://www.mcintyreskiarea.com/contact/"
+    },
+    "middlebury-snow-bowl": {
+      "name": "Middlebury Snow Bowl",
+      "status": "none",
+      "mountains": ["middlebury-snow-bowl"],
+      "basis": "An Alpine Media widget shows the status and needs that company’s agreement.",
+      "contact": "https://middleburysnowbowl.com/"
+    },
+    "mont-apic": {
+      "name": "Mont Apic",
+      "status": "none",
+      "mountains": ["mont-apic"],
+      "basis": "No status for each lift or run that a program can read.",
+      "contact": "https://www.montapic.com/"
+    },
+    "mont-biencourt": {
+      "name": "Mont Biencourt",
+      "status": "none",
+      "mountains": ["mont-biencourt"],
+      "basis": "No status for each lift or run that a program can read.",
+      "contact": "https://montbiencourt.com/nous-joindre/"
+    },
+    "mont-blanc": {
+      "name": "Ski Mont Blanc",
+      "status": "none",
+      "mountains": ["mont-blanc"],
+      "basis": "No status for each lift or run that a program can read.",
+      "contact": "https://skimontblanc.com/nous-joindre/"
+    },
+    "mont-castor": {
+      "name": "Mont Castor",
+      "status": "none",
+      "mountains": ["mont-castor"],
+      "basis": "No status for each lift or run that a program can read.",
+      "contact": "https://www.montcastor.ca/"
+    },
+    "mont-chalco": {
+      "name": "Mont Chalco",
+      "status": "none",
+      "mountains": ["mont-chalco"],
+      "basis": "No status for each lift or run that a program can read.",
+      "contact": "https://montchalco.ca/contact/"
+    },
+    "mont-chilly": {
+      "name": "Mont Chilly",
+      "status": "none",
+      "mountains": ["mont-chilly"],
+      "basis": "The address on record now holds gambling articles, not the ski hill."
+    },
+    "mont-habitant": {
+      "name": "Mont Habitant",
+      "status": "none",
+      "mountains": ["mont-habitant"],
+      "basis": "No status for each lift or run that a program can read.",
+      "contact": "https://www.monthabitant.com/nous-joindre"
+    },
+    "mont-kanasuta": {
+      "name": "Mont Kanasuta",
+      "status": "none",
+      "mountains": ["mont-kanasuta"],
+      "basis": "No status for each lift or run that a program can read.",
+      "contact": "https://kanasuta.com/nous-joindre/"
+    },
+    "mont-orignal": {
+      "name": "Mont Orignal",
+      "status": "none",
+      "mountains": ["mont-orignal"],
+      "basis": "No status for each lift or run that a program can read.",
+      "contact": "https://www.montorignal.com/nous-joindre/"
+    },
+    "mont-sauvage": {
+      "name": "Mont Sauvage",
+      "status": "none",
+      "mountains": ["mont-sauvage"],
+      "basis": "No status for each lift or run that a program can read.",
+      "contact": "https://www.journalacces.ca/nous-joindre/"
+    },
+    "mont-ti-basse": {
+      "name": "Mont Ti-Basse",
+      "status": "none",
+      "mountains": ["mont-ti-basse"],
+      "basis": "No status for each lift or run that a program can read.",
+      "contact": "https://www.monttibasse.com/nous-joindre"
+    },
+    "mont-video": {
+      "name": "Mont Vidéo",
+      "status": "none",
+      "mountains": ["mont-video"],
+      "basis": "No status for each lift or run that a program can read.",
+      "contact": "https://montvideo.ca/contact/"
+    },
+    "mont-villa-saguenay": {
+      "name": "Mont Villa Saguenay",
+      "status": "none",
+      "mountains": ["mont-villa-saguenay"],
+      "basis": "No status for each lift or run that a program can read.",
+      "contact": "https://parcdunerivealautre.ca/"
+    },
+    "mount-baldy": {
+      "name": "Mount Baldy",
+      "status": "none",
+      "mountains": ["mount-baldy"],
+      "basis": "No status for each lift or run that a program can read.",
+      "contact": "https://www.skimountbaldy.ca/%22/contact/%22"
+    },
+    "mount-greylock-ski-club": {
+      "name": "Mount Greylock Ski Club",
+      "status": "none",
+      "mountains": ["mount-greylock-ski-club"],
+      "basis": "No status for each lift or run that a program can read.",
+      "contact": "http://www.mtgreylockskiclub.com/"
+    },
+    "mount-pakenham-ski-hill": {
+      "name": "Mount Pakenham Ski Hill",
+      "status": "none",
+      "mountains": ["mount-pakenham-ski-hill"],
+      "basis": "No status for each lift or run that a program can read.",
+      "contact": "https://shop.mountpakenham.com/pages/contact-us"
+    },
+    "mount-pisgah": {
+      "name": "Mount Pisgah Ski Center",
+      "status": "none",
+      "mountains": ["mount-pisgah"],
+      "basis": "No status for each lift or run that a program can read.",
+      "contact": "https://www.saranaclakeny.gov/"
+    },
+    "mount-st-louis-moonstone": {
+      "name": "Mount St. Louis Moonstone",
+      "status": "none",
+      "mountains": ["mount-st-louis-moonstone"],
+      "basis": "No status for each lift or run that a program can read.",
+      "contact": "https://mountstlouis.com/"
+    },
+    "mystic-mountain": {
+      "name": "Mystic Mountain Ski Area",
+      "status": "none",
+      "mountains": ["mystic-mountain"],
+      "basis": "No status for each lift or run that a program can read.",
+      "contact": "https://www.nemacolin.com/"
+    },
+    "newcomb-ski-slope": {
+      "name": "Newcomb Ski Slope",
+      "status": "none",
+      "mountains": ["newcomb-ski-slope"],
+      "basis": "No status for each lift or run that a program can read.",
+      "contact": "https://newcombny.gov/"
+    },
+    "northeast-slopes": {
+      "name": "Northeast Slopes",
+      "status": "none",
+      "mountains": ["northeast-slopes"],
+      "basis": "No status for each lift or run that a program can read.",
+      "contact": "https://northeastslopes.org/contact/"
+    },
+    "northern-lights-ski-club": {
+      "name": "Northern Lights Ski Club",
+      "status": "none",
+      "mountains": ["northern-lights-ski-club"],
+      "basis": "No status for each lift or run that a program can read.",
+      "contact": "https://churchillfalls.ca/about/contact/"
+    },
+    "parc-du-mont-comi": {
+      "name": "Parc du Mont-Comi",
+      "status": "none",
+      "mountains": ["parc-du-mont-comi"],
+      "basis": "An Intermaps widget shows the status, and its robots.txt disallows the data.",
+      "contact": "https://mont-comi.ca/nous-joindre/"
+    },
+    "pinnacle-ski-club": {
+      "name": "Pinnacle Ski Club",
+      "status": "none",
+      "mountains": ["pinnacle-ski-club"],
+      "basis": "No status for each lift or run that a program can read.",
+      "contact": "https://www.pinnacleskiclub.com/"
+    },
+    "powderhouse-hill": {
+      "name": "Powderhouse Hill Ski Area",
+      "status": "none",
+      "mountains": ["powderhouse-hill"],
+      "basis": "No status for each lift or run that a program can read.",
+      "contact": "https://www.sobocentral.org/contact.html"
+    },
+    "quarry-road-trails": {
+      "name": "Quarry Road Trails",
+      "status": "none",
+      "mountains": ["quarry-road-trails"],
+      "basis": "No status for each lift or run that a program can read.",
+      "contact": "https://quarryroad.org/contact"
+    },
+    "sir-sams": {
+      "name": "Sir Sam's",
+      "status": "none",
+      "mountains": ["sir-sams"],
+      "basis": "No status for each lift or run that a program can read.",
+      "contact": "https://www.sirsams.ca/contact"
+    },
+    "skaneateles-ski-club": {
+      "name": "Skaneateles Ski Club",
+      "status": "none",
+      "mountains": ["skaneateles-ski-club"],
+      "basis": "No status for each lift or run that a program can read.",
+      "contact": "https://www.skiskan.com/contact"
+    },
+    "ski-chantecler": {
+      "name": "Ski Chantecler",
+      "status": "none",
+      "mountains": ["ski-chantecler"],
+      "basis": "No status for each lift or run that a program can read.",
+      "contact": "https://www.skichantecler.com/"
+    },
+    "ski-la-tuque": {
+      "name": "Ski La Tuque",
+      "status": "none",
+      "mountains": ["ski-la-tuque"],
+      "basis": "No status for each lift or run that a program can read.",
+      "contact": "https://www.ville.latuque.qc.ca/fr/nous-joindre"
+    },
+    "ski-mont-avalanche": {
+      "name": "Ski Mont Avalanche",
+      "status": "none",
+      "mountains": ["ski-mont-avalanche"],
+      "basis": "No status for each lift or run that a program can read.",
+      "contact": "https://www.avalancheculturepleinair.com/contact-5"
+    },
+    "ski-quechee": {
+      "name": "Ski Quechee",
+      "status": "none",
+      "mountains": ["ski-quechee"],
+      "basis": "No status for each lift or run that a program can read.",
+      "contact": "https://quecheeskiandsportsschool.com/contact/"
+    },
+    "ski-ward": {
+      "name": "Ski Ward",
+      "status": "none",
+      "mountains": ["ski-ward"],
+      "basis": "No status for each lift or run that a program can read.",
+      "contact": "https://skiward.com/mountain-info/contact-us/"
+    },
+    "snow-ridge": {
+      "name": "Snow Ridge",
+      "status": "none",
+      "mountains": ["snow-ridge"],
+      "basis": "The table is blank.",
+      "contact": "https://snowridge.com/contact/"
+    },
+    "spruce-mountain-ski-slope": {
+      "name": "Spruce Mountain Ski Slope",
+      "status": "none",
+      "mountains": ["spruce-mountain-ski-slope"],
+      "basis": "No status for each lift or run that a program can read.",
+      "contact": "https://sprucemountainmaine.wordpress.com/contact-us/"
+    },
+    "station-de-ski-du-mont-bellevue": {
+      "name": "Station de ski du Mont-Bellevue",
+      "status": "none",
+      "mountains": ["station-de-ski-du-mont-bellevue"],
+      "basis": "No status for each lift or run that a program can read.",
+      "contact": "https://www.parcmontbellevue.com/contact/"
+    },
+    "station-de-ski-mont-edouard": {
+      "name": "Station de ski Mont-Édouard",
+      "status": "none",
+      "mountains": ["station-de-ski-mont-edouard"],
+      "basis": "No status for each lift or run that a program can read.",
+      "contact": "https://www.montedouard.com/contact-urgence"
+    },
+    "station-de-ski-mont-miller": {
+      "name": "Station de ski Mont Miller",
+      "status": "none",
+      "mountains": ["station-de-ski-mont-miller"],
+      "basis": "No status for each lift or run that a program can read.",
+      "contact": "https://chic-chac.com/nous-joindre/"
+    },
+    "station-petit-chic-chocs": {
+      "name": "Station Petit Chic-Chocs",
+      "status": "none",
+      "mountains": ["station-petit-chic-chocs"],
+      "basis": "No status for each lift or run that a program can read.",
+      "contact": "https://www.centrepleinaircap-chat.com/"
+    },
+    "storrs-hill": {
+      "name": "Storrs Hill Ski Area",
+      "status": "none",
+      "mountains": ["storrs-hill"],
+      "basis": "No status for each lift or run that a program can read.",
+      "contact": "https://skistorrshill.com/"
+    },
+    "the-hermitage-club-at-haystack-mountain": {
+      "name": "The Hermitage Club at Haystack Mountain",
+      "status": "none",
+      "mountains": ["the-hermitage-club-at-haystack-mountain"],
+      "basis": "No status for each lift or run that a program can read.",
+      "contact": "https://www.hermitageclub.com/contact-us"
+    },
+    "tobo-ski": {
+      "name": "Tobo-Ski",
+      "status": "none",
+      "mountains": ["tobo-ski"],
+      "basis": "No status for each lift or run that a program can read.",
+      "contact": "https://www.toboski.ca/"
+    },
+    "tri-town-ski-and-snowboard-village": {
+      "name": "Tri Town Ski and Snowboard Village",
+      "status": "none",
+      "mountains": ["tri-town-ski-and-snowboard-village"],
+      "basis": "No status for each lift or run that a program can read.",
+      "contact": "https://tritownskivillage.ca/"
+    },
+    "uplands-ski-centre": {
+      "name": "Uplands Ski Centre",
+      "status": "none",
+      "mountains": ["uplands-ski-centre"],
+      "basis": "No status for each lift or run that a program can read.",
+      "contact": "https://golfnorth.ca/"
+    },
+    "val-bialas": {
+      "name": "Val Bialas Ski Center",
+      "status": "none",
+      "mountains": ["val-bialas"],
+      "basis": "No status for each lift or run that a program can read.",
+      "contact": "https://www.cityofutica.com/how-do-i/animal-control/contact/index"
+    },
+    "val-direne": {
+      "name": "Val-d'Irène",
+      "status": "none",
+      "mountains": ["val-direne"],
+      "basis": "No status for each lift or run that a program can read.",
+      "contact": "https://valdi.ski/"
+    },
+    "val-neigette": {
+      "name": "Val Neigette",
+      "status": "none",
+      "mountains": ["val-neigette"],
+      "basis": "No status for each lift or run that a program can read.",
+      "contact": "https://monbasdufleuve.com/nous-joindre/"
+    },
+    "vallee-bleue": {
+      "name": "Vallée Bleue",
+      "status": "none",
+      "mountains": ["vallee-bleue"],
+      "basis": "No status for each lift or run that a program can read.",
+      "contact": "https://www.valleebleue.com/contactez-nous/"
+    },
+    "vallee-du-parc": {
+      "name": "Vallée du Parc",
+      "status": "none",
+      "mountains": ["vallee-du-parc"],
+      "basis": "No status for each lift or run that a program can read.",
+      "contact": "https://www.valleeduparc.com/contact"
+    },
+    "veterans-memorial": {
+      "name": "Veterans Memorial Ski Area",
+      "status": "none",
+      "mountains": ["veterans-memorial"],
+      "basis": "No status for each lift or run that a program can read.",
+      "contact": "https://www.skithevets.org/contact"
+    },
+    "victor-constant": {
+      "name": "Victor Constant Ski Area",
+      "status": "none",
+      "mountains": ["victor-constant"],
+      "basis": "No status for each lift or run that a program can read.",
+      "contact": "https://westpoint.armymwr.com/contact-us"
+    },
+    "villa-roma": {
+      "name": "Villa Roma Ski Area",
+      "status": "none",
+      "mountains": ["villa-roma"],
+      "basis": "No status for each lift or run that a program can read.",
+      "contact": "https://villaroma.com/contact-us"
+    },
+    "whaleback-mountain": {
+      "name": "Whaleback Mountain",
+      "status": "none",
+      "mountains": ["whaleback-mountain"],
+      "basis": "An embedded spreadsheet holds the report without clear status words.",
+      "contact": "https://www.whaleback.com/contact-us"
+    },
+    "willard-mountain": {
+      "name": "Willard Mountain",
+      "status": "none",
+      "mountains": ["willard-mountain"],
+      "basis": "No status for each lift or run that a program can read.",
+      "contact": "https://www.willardmountain.com/contact"
+    },
+    "yawgoo-valley": {
+      "name": "Yawgoo Valley Ski Area",
+      "status": "none",
+      "mountains": ["yawgoo-valley"],
+      "basis": "No status for each lift or run that a program can read.",
+      "contact": "https://yawgoo.com/winter/about/contact/"
+    },
+    "snocountry": {
+      "name": "SnoCountry",
+      "status": "partner",
+      "mountains": [],
+      "basis": "The feed needs a key and an agreement. Ski Maine and others take their reports from it.",
+      "terms": "https://snocountry.com/privacy-policy-terms",
+      "contact": "https://snocountry.com/"
+    },
+    "ski-vermont": {
+      "name": "Ski Vermont",
+      "status": "none",
+      "mountains": [],
+      "basis": "Counts of open lifts and trails for each member, but no names.",
+      "contact": "https://skivermont.com/contact"
+    },
+    "ski-nh": {
+      "name": "Ski New Hampshire",
+      "status": "none",
+      "mountains": [],
+      "basis": "Counts of open lifts and trails for each member, but no names.",
+      "contact": "https://www.skinh.com/"
+    },
+    "ski-maine": {
+      "name": "Ski Maine",
+      "status": "none",
+      "mountains": [],
+      "basis": "Shows SnoCountry reports.",
+      "contact": "https://skimaine.com/"
+    },
+    "ski-ny": {
+      "name": "I Ski NY",
+      "status": "blocked",
+      "mountains": [],
+      "basis": "Terms prohibit automated access or scraping.",
+      "terms": "https://www.iskiny.com/terms-and-conditions/",
+      "contact": "https://www.iskiny.com/"
+    },
+    "ski-pa": {
+      "name": "Pennsylvania Ski Areas Association",
+      "status": "blocked",
+      "mountains": [],
+      "basis": "The website refuses an identified program. (403)",
+      "contact": "https://www.skipa.com/"
+    },
+    "ski-wv": {
+      "name": "West Virginia Ski Areas Association",
+      "status": "none",
+      "mountains": [],
+      "basis": "No status for each lift or run.",
+      "contact": "https://www.skiwv.com/"
+    },
+    "assq": {
+      "name": "Association des stations de ski du Québec (Maneige)",
+      "status": "blocked",
+      "mountains": [],
+      "basis": "The website refuses an identified program. (403)",
+      "contact": "https://maneige.ski/"
+    },
+    "ontario-snow-resorts": {
+      "name": "Ontario Snow Resorts Association",
+      "status": "none",
+      "mountains": [],
+      "basis": "Base depth and whether each resort is open, but no lifts or runs.",
+      "contact": "https://skiontario.ca/"
+    },
+    "ski-nova-scotia": {
+      "name": "Atlantic Canada associations",
+      "status": "none",
+      "mountains": [],
+      "basis": "No working website with reports was found.",
+      "contact": "https://www.skicanada.org/"
+    },
+    "indy-pass": {
+      "name": "Indy Pass",
+      "status": "blocked",
+      "mountains": [],
+      "basis": "Terms prohibit automated access, scraping and data extraction.",
+      "terms": "https://www.indyskipass.com/website-terms-of-use",
+      "contact": "https://www.indyskipass.com/"
+    },
+    "snow-operating": {
+      "name": "Snow Operating",
+      "status": "none",
+      "mountains": [],
+      "basis": "Mountain Creek, its Ice Coast resort, is listed above.",
+      "contact": "https://www.snowoperating.com/"
+    },
+    "liftie": {
+      "name": "Liftie",
+      "status": "blocked",
+      "mountains": [],
+      "basis": "The website refuses an identified program. Its data comes from the resorts’ own pages, so their terms apply to it.",
+      "contact": "https://github.com/pirxpilot/liftie"
+    },
+    "onthesnow": {
+      "name": "OnTheSnow",
+      "status": "blocked",
+      "mountains": [],
+      "basis": "Terms prohibit any automated access and any use that is not personal.",
+      "terms": "https://www.onthesnow.com/news/onthesnow-terms-conditions/",
+      "contact": "https://www.onthesnow.com/"
+    },
+    "opensnow": {
+      "name": "OpenSnow",
+      "status": "partner",
+      "mountains": [],
+      "basis": "Terms prohibit automated access. A data licence is available.",
+      "terms": "https://support.opensnow.com/legal/terms",
+      "contact": "https://support.opensnow.com/legal/partnerships"
+    },
+    "snow-forecast": {
+      "name": "Snow-Forecast.com",
+      "status": "blocked",
+      "mountains": [],
+      "basis": "Terms allow personal use only. Commercial use needs a licence.",
+      "terms": "https://www.snow-forecast.com/pages/terms",
+      "contact": "https://www.snow-forecast.com/"
+    },
+    "lumiplan": {
+      "name": "Lumiplan (Skiplan)",
+      "status": "partner",
+      "mountains": [],
+      "basis": "Runs the status systems of many resorts. Its terms allow personal use only.",
+      "terms": "https://www.lumiplan.com/mentions-legales",
+      "contact": "https://www.lumiplan.com/"
+    }
+  }
+}

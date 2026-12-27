@@ -165,6 +165,33 @@ test('direct links, older addresses and invalid paths recover', async ({ page })
   expect(listed).toHaveLength(live.length)
   expect(listed).toEqual([...listed].sort((a, b) => a.localeCompare(b)))
 })
+test('direct links show live lift status with its source, and the sample without it', async ({ page }) => {
+  const panel = page.locator('#conditions')
+  await page.route('**/live/ops/index.json', (r) => r.fulfill({ json: { mountains: {} } }))
+  const answered = page.waitForResponse('**/live/ops/index.json')
+  await page.goto('/m/saskadena-six')
+  await drawn(page, 'saskadena-six')
+  await answered
+  await expect(panel).toContainText('Sample lifts')
+  const lifts: { features: { id: string }[] } = JSON.parse(readFileSync('mountains/saskadena-six/pack/lifts.json', 'utf8'))
+  await page.route('**/live/ops/index.json', (r) => r.fulfill({ json: { mountains: { 'saskadena-six': '' } } }))
+  await page.route('**/live/ops/saskadena-six.json', (r) =>
+    r.fulfill({
+      json: {
+        illustrative: false,
+        fetchedAt: new Date().toISOString(),
+        source: 'Saskadena Six',
+        sourceUrl: 'https://www.saskadenasix.com/winter/conditions',
+        today: { lifts: { [lifts.features[0].id]: { open: false } }, closedTrails: [], unreportedTrails: [] },
+      },
+    }),
+  )
+  await page.reload()
+  await drawn(page, 'saskadena-six')
+  await expect(panel.getByRole('link', { name: 'Saskadena Six' })).toBeVisible()
+  await expect(panel).toContainText(/checked/)
+  await expect(panel).not.toContainText('Sample lifts')
+})
 test('leaving while a mountain is still loading leaves nothing behind', async ({ page }) => {
   let release = () => {}
   const held = new Promise<void>((resolve) => (release = resolve))

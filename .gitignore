@@ -12,3 +12,6 @@ dist/
 test-results/
 playwright-report/
 .bench/
+# Live status is published separately and never committed. The index says that there is none.
+web/public/live/ops/*
+!web/public/live/ops/index.json

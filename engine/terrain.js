@@ -42,7 +42,8 @@ export function landscape(scene, pack, gl, sunDepth) {
   // context asks for them again. `sizes` lists the mip levels to paint, for a
   // mask that the GPU should not scale down by itself.
   const masks = [];
-  let previous = false;
+  let previous = false,
+    status = pack.ops.fetchedAt;
   function mask(paintOn, options, sizes = [undefined]) {
     const canvases = sizes.map(() => document.createElement("canvas")),
       [canvas] = canvases,
@@ -342,8 +343,9 @@ ${nightRuns ? " if(night)tone=mix(tone,vec3(1.6,1.35,.81),texture2D(lights,uv0).
     detail: (cam, focus, pushed) => stand.thin(cam.position, focus, pushed),
     update(state) {
       const { trails, trees: wood, steepness: warning, water } = state.layers;
-      if (previous !== state.previous) {
+      if (previous !== state.previous || status !== state.ops.fetchedAt) {
         previous = state.previous;
+        status = state.ops.fetchedAt;
         lights?.paint();
       }
       trees.visible = wood;
