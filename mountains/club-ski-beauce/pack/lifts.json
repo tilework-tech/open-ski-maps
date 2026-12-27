@@ -1,0 +1,7 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"398076706","name":"Poma","path":[[160,-154],[-63,110]],"archetype":"surface","surface":"platter","seats":1,"detachable":false,"rise_m":69,"minutes":2.6,"estimated":true,"terminal":"plain"}
+]
+}

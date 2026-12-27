@@ -1,0 +1,304 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "quarry-road-trails",
+  "name": "Quarry Road Trails",
+  "slug": "quarry-road-trails",
+  "region": "Ice Coast",
+  "state": "Maine",
+  "country": "US",
+  "website": "https://quarryroad.org/",
+  "center": [
+    44.5836,
+    -69.65694
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -69.65726,
+    44.5812,
+    -69.65483,
+    44.58274
+  ],
+  "elevation": {
+    "summit_m": 60,
+    "base_m": 36
+  },
+  "lifts": {
+    "1362432605": {
+      "name": "Alpine Rope Tow",
+      "archetype": "surface",
+      "surface": "rope",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "routes": {
+    "695007785": {
+      "name": "Quarry Road Nordic · North Koons",
+      "kind": "tour"
+    },
+    "695007786": {
+      "name": "Quarry Road Nordic · Wally's Way",
+      "kind": "tour"
+    },
+    "695951462": {
+      "name": "Quarry Road Nordic · Far Meadow Loop",
+      "kind": "tour"
+    },
+    "695951463": {
+      "name": "Quarry Road Nordic · Davis Trail",
+      "kind": "tour"
+    },
+    "695951464": {
+      "name": "Quarry Road Nordic · Short Circuit",
+      "kind": "tour"
+    },
+    "695951465": {
+      "name": "Quarry Road Nordic · River Trail",
+      "kind": "tour"
+    },
+    "1221221662": {
+      "name": "Quarry Road Nordic · Power Line Cut-Off",
+      "kind": "tour"
+    },
+    "1221224317": {
+      "name": "Quarry Road Nordic",
+      "kind": "tour"
+    },
+    "1221224318": {
+      "name": "Quarry Road Nordic",
+      "kind": "tour"
+    },
+    "1221224319": {
+      "name": "Quarry Road Nordic",
+      "kind": "tour"
+    },
+    "1221224320": {
+      "name": "Quarry Road Nordic",
+      "kind": "tour"
+    },
+    "1221224322": {
+      "name": "Quarry Road Nordic · Middle Trail",
+      "kind": "tour"
+    },
+    "1221224323": {
+      "name": "Glade skiing path",
+      "kind": "tour"
+    },
+    "1221224330": {
+      "name": "Uphill Route",
+      "kind": "tour"
+    },
+    "1221224331": {
+      "name": "Half Hitch",
+      "kind": "tour"
+    },
+    "1362707725": {
+      "name": "Half Hitch",
+      "kind": "tour"
+    }
+  },
+  "backcountry": {
+    "695007785": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "695007786": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "695951462": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "695951463": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "695951464": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "695951465": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1221221662": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1221224317": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1221224318": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1221224319": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1221224320": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1221224322": {
+      "accessLabel": "Managed Nordic trail · Check pass requirements"
+    },
+    "1221224323": {
+      "accessLabel": "Hike-to terrain · Check posted closures and permission"
+    },
+    "1221224330": {
+      "accessLabel": "Touring route · Check posted uphill rules and closures"
+    },
+    "1221224331": {
+      "accessLabel": "Touring route · Check posted uphill rules and closures"
+    }
+  },
+  "lodges": {
+    "Welcome Center": {
+      "name": "Welcome Center",
+      "description": "The yurt by the trailhead in Waterville. The marker uses the building containing the mapped Outdoor Center point. Quarry Road, Waterville, ME",
+      "services": "Check in here for tickets and current trail access.",
+      "url": "https://quarryroad.org/"
+    }
+  },
+  "places": {
+    "Alpine Rope Tow top": {
+      "kind": "station",
+      "coordinates": [
+        44.582241,
+        -69.655328
+      ]
+    }
+  },
+  "roads": [
+    "Quarry Road",
+    "Bay Street",
+    "Kennedy Memorial Drive",
+    "Church Street",
+    "Bridge Street",
+    "Belgrade Road",
+    "Lakeview Drive",
+    "Main Street",
+    "Silver Street",
+    "Carter Memorial Drive",
+    "Elm Street",
+    "Spring Street",
+    "Norridgewock Road",
+    "Center Road",
+    "Middle Road",
+    "Skowhegan Road",
+    "Western Avenue",
+    "College Avenue",
+    "Front Street",
+    "Augusta Road",
+    "Fairfield Street",
+    "China Road",
+    "Pung Hill Road",
+    "Bay street",
+    "Chaplin Street"
+  ],
+  "areas": [
+    {
+      "name": "Yurt",
+      "coordinates": [
+        44.582664,
+        -69.658048
+      ]
+    },
+    {
+      "name": "Tow top",
+      "coordinates": [
+        44.582241,
+        -69.655328
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Overview",
+      "target": [
+        24,
+        154
+      ],
+      "elevation_m": 46.12903225806451,
+      "eye": [
+        -352,
+        213,
+        -206
+      ],
+      "width_m": 575,
+      "narrow": {
+        "target": [
+          23,
+          164
+        ],
+        "elevation_m": 46.774193548387075,
+        "eye": [
+          -409,
+          268,
+          -165
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Base",
+      "target": [
+        -73,
+        112
+      ],
+      "elevation_m": 35.16129032258061,
+      "eye": [
+        -143,
+        116,
+        -82
+      ],
+      "width_m": 252,
+      "icon": "camera"
+    },
+    {
+      "name": "Tow top",
+      "target": [
+        127,
+        153
+      ],
+      "elevation_m": 54.51612903225805,
+      "eye": [
+        -129,
+        108,
+        -72
+      ],
+      "width_m": 229,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        85,
+        175
+      ],
+      "elevation_m": 51.9354838709678,
+      "eye": [
+        0,
+        592,
+        1
+      ],
+      "width_m": 740,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        44.582241,
+        -69.655328
+      ],
+      "elevation_m": 60
+    },
+    "base": {
+      "coordinates": [
+        44.5818,
+        -69.656764
+      ],
+      "elevation_m": 36
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/GYX/84,104/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KAUG/observations?limit=500",
+      "label": "NWS Gray and KAUG"
+    }
+  }
+}

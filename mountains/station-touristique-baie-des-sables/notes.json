@@ -1,0 +1,22 @@
+[
+  {
+    "id": "station-touristique-baie-des-sables-1",
+    "targetType": "lodge",
+    "targetId": "969179847",
+    "category": "tip",
+    "title": "From the lake to the lift",
+    "body": "Tickets and rentals are on the lake side of the road. The T-bar serves the summit. The shorter tow beside the tubing lanes is for tubes.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T16:45:00Z"
+  },
+  {
+    "id": "station-touristique-baie-des-sables-2",
+    "targetType": "lodge",
+    "targetId": "969179847",
+    "category": "access",
+    "title": "Night skiing and glades",
+    "body": "The operator lists three lit trails and a snow park. Individual ways lack lighting tags here. Of the four advertised glades, only Morne has a matching numbered downhill line. Check the posted openings before entering.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T16:45:00Z"
+  }
+]

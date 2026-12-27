@@ -1,0 +1,204 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "skaneateles-ski-club",
+  "name": "Skaneateles Ski Club",
+  "slug": "skaneateles-ski-club",
+  "region": "Ice Coast",
+  "state": "New York",
+  "country": "US",
+  "website": "https://www.skiskan.com/membership",
+  "center": [
+    42.91564,
+    -76.33189
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -76.33872,
+    42.91338,
+    -76.33125,
+    42.91661
+  ],
+  "elevation": {
+    "summit_m": 339,
+    "base_m": 243
+  },
+  "lifts": {
+    "1334566943": {
+      "name": "T-Bar",
+      "archetype": "surface",
+      "surface": "t-bar",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "1334566946": {
+      "name": "Bunny 1",
+      "archetype": "surface",
+      "surface": "rope",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "1334566947": {
+      "name": "Bunny 2",
+      "archetype": "surface",
+      "surface": "rope",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "lodges": {
+    "1064586344": {
+      "name": "Base Lodge",
+      "description": "Club lodge beside the beginner tows. 2995 State Route 174, Marietta, NY",
+      "services": "Day passes available. Bring your own equipment.",
+      "url": "https://www.skiskan.com/membership"
+    }
+  },
+  "places": {
+    "T-Bar top": {
+      "kind": "station",
+      "coordinates": [
+        42.914056,
+        -76.338222
+      ]
+    }
+  },
+  "roads": [
+    "South Street Road",
+    "East Lake Road",
+    "West Lake Road",
+    "Rod & Gun Club Road",
+    "Rose Hill Road",
+    "Marietta Road",
+    "State Route 174",
+    "Cherry Valley Turnpike",
+    "Lee Mulroy Road",
+    "Lee-Mulroy Road"
+  ],
+  "areas": [
+    {
+      "name": "Lodge",
+      "coordinates": [
+        42.915631,
+        -76.331547
+      ]
+    },
+    {
+      "name": "Summit",
+      "coordinates": [
+        42.914056,
+        -76.338222
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Overview",
+      "target": [
+        -224,
+        85
+      ],
+      "elevation_m": 279.03225806451616,
+      "eye": [
+        785,
+        601,
+        -627
+      ],
+      "width_m": 1463,
+      "narrow": {
+        "target": [
+          -219,
+          42
+        ],
+        "elevation_m": 286.77419354838713,
+        "eye": [
+          797,
+          481,
+          -181
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Base",
+      "target": [
+        25,
+        0
+      ],
+      "elevation_m": 245.48387096774195,
+      "eye": [
+        226,
+        173,
+        -180
+      ],
+      "width_m": 421,
+      "icon": "camera"
+    },
+    {
+      "name": "Summit",
+      "target": [
+        -517,
+        176
+      ],
+      "elevation_m": 333.8709677419355,
+      "eye": [
+        226,
+        173,
+        -180
+      ],
+      "width_m": 421,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        -239,
+        81
+      ],
+      "elevation_m": 289.35483870967744,
+      "eye": [
+        0,
+        1480,
+        1
+      ],
+      "width_m": 1850,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        42.914056,
+        -76.338222
+      ],
+      "elevation_m": 339
+    },
+    "base": {
+      "coordinates": [
+        42.915127,
+        -76.331755
+      ],
+      "elevation_m": 245
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/BGM/47,92/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KSYR/observations?limit=500",
+      "label": "NWS Binghamton and KSYR"
+    }
+  },
+  "operations": {
+    "today": {
+      "closedLifts": [
+        "1334566947"
+      ]
+    },
+    "previous": {
+      "closedLifts": [
+        "1334566947"
+      ]
+    }
+  }
+}

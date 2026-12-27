@@ -1,0 +1,188 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "powderhouse-hill",
+  "name": "Powderhouse Hill Ski Area",
+  "slug": "powderhouse-hill",
+  "region": "Ice Coast",
+  "state": "Maine",
+  "country": "US",
+  "website": "https://www.sobocentral.org/powderhouse.html",
+  "center": [
+    43.23614,
+    -70.80219
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -70.80376,
+    43.23468,
+    -70.80166,
+    43.23744
+  ],
+  "elevation": {
+    "summit_m": 76,
+    "base_m": 35
+  },
+  "lifts": {
+    "242225738": {
+      "name": "Rope Tow",
+      "archetype": "surface",
+      "surface": "rope",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "backcountry": {
+    "738407754": {
+      "accessLabel": "Restricted · Forestry access"
+    }
+  },
+  "lodges": {
+    "1230188308": {
+      "name": "Base Lodge",
+      "description": "Beside the lower end of the rope tow. The larger of two mapped buildings is the likely lodge. 4 Agamenticus Road, South Berwick, Maine",
+      "services": "Warm up by the wood stove or stop at the snack bar during ski sessions.",
+      "url": "https://www.sobocentral.org/powderhouse.html"
+    }
+  },
+  "places": {
+    "Tow landing": {
+      "kind": "station",
+      "coordinates": [
+        43.235177,
+        -70.803201
+      ]
+    }
+  },
+  "roads": [
+    "Portland Street",
+    "Saw Mill Hill",
+    "Main Street",
+    "Agamenticus Road",
+    "Elm Street",
+    "Somersworth Road",
+    "Stark Avenue",
+    "Sullivan Street",
+    "Market Street",
+    "High Street",
+    "Washington Street",
+    "Central Avenue",
+    "Chapel Street",
+    "Portland Avenue",
+    "Dow Highway",
+    "School Street",
+    "Harold L Dow Highway"
+  ],
+  "areas": [
+    {
+      "name": "Lodge",
+      "coordinates": [
+        43.237004,
+        -70.802338
+      ]
+    },
+    {
+      "name": "Summit",
+      "coordinates": [
+        43.235177,
+        -70.803201
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Overview",
+      "target": [
+        -40,
+        8
+      ],
+      "elevation_m": 55.16129032258061,
+      "eye": [
+        102,
+        236,
+        -375
+      ],
+      "width_m": 568,
+      "narrow": {
+        "target": [
+          -40,
+          8
+        ],
+        "elevation_m": 55.16129032258061,
+        "eye": [
+          105,
+          236,
+          -375
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Base",
+      "target": [
+        -11,
+        -93
+      ],
+      "elevation_m": 35.80645161290329,
+      "eye": [
+        144,
+        110,
+        -127
+      ],
+      "width_m": 277,
+      "icon": "camera"
+    },
+    {
+      "name": "Summit",
+      "target": [
+        -82,
+        107
+      ],
+      "elevation_m": 74.51612903225805,
+      "eye": [
+        140,
+        120,
+        -105
+      ],
+      "width_m": 265,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        -40,
+        8
+      ],
+      "elevation_m": 55.16129032258061,
+      "eye": [
+        0,
+        750,
+        1
+      ],
+      "width_m": 938,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        43.235177,
+        -70.803201
+      ],
+      "elevation_m": 76
+    },
+    "base": {
+      "coordinates": [
+        43.236941,
+        -70.802301
+      ],
+      "elevation_m": 35
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/GYX/58,35/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KSFM/observations?limit=500",
+      "label": "NWS Gray and KSFM"
+    }
+  }
+}

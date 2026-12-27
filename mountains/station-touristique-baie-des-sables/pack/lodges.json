@@ -1,0 +1,13 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"lodges": [
+{"id":"lodge-way-969179847","name":"Pavillon Claude-Grondin","point":[346,-40],"description":"Lakeside, across the road from the ski hill. Approximate location.","dining":"The warming room is upstairs from the ticket office.","services":"Lac-Mégantic · Estrie","url":"https://www.baiedessables.com/"}
+],
+"places": [
+{"id":"station-330915510","name":"Sommet","kind":"station","point":[-165,96]}
+],
+"buildings": [
+{"name":"Pavillon Claude-Grondin","path":[[332,-42],[342,-24],[360,-34],[353,-48],[346,-44],[344,-49],[332,-42]]}
+]
+}

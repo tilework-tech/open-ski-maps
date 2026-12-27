@@ -1,0 +1,16 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"899649410","name":"Juniper Way","difficulty":"advanced","path":[[2530,235],[2426,-334]],"lit":false,"glade":false,"length_m":587,"drop_m":102,"maxSlope_deg":24},
+{"id":"899649411","name":"Birch Run","difficulty":"intermediate","path":[[2503,224],[2481,216],[2477,194],[2440,89],[2403,9],[2386,-95],[2369,-218],[2371,-274],[2384,-324]],"lit":false,"glade":false,"length_m":592,"drop_m":100,"maxSlope_deg":22},
+{"id":"899649412","name":"Spruce Alley","difficulty":"expert","path":[[2481,216],[2449,206],[2431,193],[2425,173],[2386,122],[2373,94],[2347,31],[2338,-13],[2340,-48],[2346,-80],[2344,-127],[2344,-140]],"lit":false,"glade":false,"length_m":420,"drop_m":76,"maxSlope_deg":16},
+{"id":"899649413","name":"Cedar Lane","difficulty":"easy","path":[[2518,248],[2498,236],[2426,196],[2347,150],[2331,140],[2316,119],[2310,101],[2303,55],[2296,37],[2286,16],[2278,-17],[2283,-46],[2305,-94],[2344,-140],[2354,-172],[2369,-218]],"lit":false,"glade":false,"length_m":615,"drop_m":86,"maxSlope_deg":15},
+{"id":"899649414","name":"Willow Way","difficulty":"easy","path":[[2347,150],[2313,152],[2256,145],[2237,138],[2219,122],[2206,100],[2196,55],[2187,-25],[2212,-60],[2229,-82],[2283,-128],[2354,-172]],"lit":false,"glade":false,"length_m":518,"drop_m":59,"maxSlope_deg":14},
+{"id":"899649415","name":"Maple Trail","difficulty":"easy","path":[[2528,243],[2660,207],[2683,167],[2686,126],[2686,29],[2664,-13],[2650,-53],[2634,-99],[2586,-180],[2562,-205],[2528,-228],[2440,-297]],"lit":false,"glade":false,"length_m":750,"drop_m":98,"maxSlope_deg":22},
+{"id":"899649416","name":"Hemlock Heat","difficulty":"intermediate","path":[[2616,119],[2627,106],[2625,89],[2616,75],[2606,49],[2601,-12],[2596,-57],[2528,-228]],"lit":false,"glade":false,"length_m":374,"drop_m":60,"maxSlope_deg":18},
+{"id":"899649417","name":"Pine Sluice Cut Off","difficulty":"expert","path":[[2532,213],[2537,205],[2555,188],[2565,169],[2569,155],[2569,146],[2554,104],[2540,69],[2533,51]],"lit":false,"glade":false,"length_m":186,"drop_m":41,"maxSlope_deg":26},
+{"id":"899649418","name":"Pine Sluice","difficulty":"intermediate","path":[[2533,51],[2534,34],[2551,19],[2601,-12],[2612,-28],[2631,-43],[2650,-53]],"lit":false,"glade":false,"length_m":166,"drop_m":29,"maxSlope_deg":18},
+{"id":"899649419","name":"Tamarack","difficulty":"intermediate","path":[[2683,167],[2616,119],[2540,69]],"lit":false,"glade":false,"length_m":174,"drop_m":14,"maxSlope_deg":19}
+]
+}

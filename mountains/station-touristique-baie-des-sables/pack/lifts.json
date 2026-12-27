@@ -1,0 +1,7 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"330915510","name":"Arbalète","path":[[106,-114],[70,-86],[13,-42],[-44,3],[-101,46],[-144,80],[-165,96]],"archetype":"surface","surface":"t-bar","seats":2,"detachable":false,"rise_m":48,"minutes":2.5,"estimated":true,"terminal":"plain"}
+]
+}

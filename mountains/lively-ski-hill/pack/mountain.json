@@ -1,0 +1,243 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "lively-ski-hill",
+  "slug": "lively-ski-hill",
+  "name": "Lively Ski Hill",
+  "region": "Ice Coast",
+  "state": "Ontario",
+  "country": "CA",
+  "website": "https://www.greatersudbury.ca/play/ski-hills/lively-ski-hill/",
+  "center": [
+    46.43168,
+    -81.14296
+  ],
+  "bounds": [
+    -81.22102502816847,
+    46.3777037495502,
+    -81.06489497183154,
+    46.4856562504498
+  ],
+  "timezone": "America/Toronto",
+  "projection": {
+    "origin": [
+      46.43168,
+      -81.14296
+    ],
+    "metersPerDegree": [
+      111160,
+      76859
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 307,
+    "base_m": 262
+  },
+  "stats": {
+    "lifts": 1,
+    "trails": 4,
+    "vertical_m": 45,
+    "trailLength_km": 0.7,
+    "easy": 1,
+    "intermediate": 2,
+    "advanced": 1,
+    "expert": 0,
+    "glades": 0,
+    "areas": 0,
+    "lit": 0,
+    "longestRun_m": 383
+  },
+  "nightSkiing": {
+    "available": null,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Chalet",
+      "point": [
+        -1,
+        -18
+      ]
+    },
+    {
+      "name": "Top",
+      "point": [
+        165,
+        56
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        90,
+        76
+      ],
+      "elevation_m": 284.19354838709677,
+      "eye": [
+        0,
+        290,
+        -382
+      ],
+      "icon": "peak",
+      "width_m": 600,
+      "narrow": {
+        "target": [
+          90,
+          76
+        ],
+        "elevation_m": 284.19354838709677,
+        "eye": [
+          -358,
+          394,
+          -439
+        ]
+      }
+    },
+    {
+      "name": "Chalet",
+      "target": [
+        -1,
+        -18
+      ],
+      "elevation_m": 262.258064516129,
+      "eye": [
+        108,
+        180,
+        -161
+      ],
+      "icon": "camera",
+      "width_m": 331
+    },
+    {
+      "name": "Pitch",
+      "target": [
+        90,
+        74
+      ],
+      "elevation_m": 284.19354838709677,
+      "eye": [
+        50,
+        780,
+        -220
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 1015
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        90,
+        74
+      ],
+      "elevation_m": 284.19354838709677,
+      "eye": [
+        0,
+        12000,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 15000
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        46.431176,
+        -81.140813
+      ],
+      "elevation_m": 307
+    },
+    "base": {
+      "coordinates": [
+        46.43168,
+        -81.142231
+      ],
+      "elevation_m": 262
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Lidar from NRCan HRDEM. Contains information licensed under the Open Government Licence – Canada",
+      "url": "https://open.canada.ca/data/dataset/957782bf-847c-4644-a757-e383c0057995",
+      "license": "OGL-Canada-2.0"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS",
+      "url": "https://registry.opendata.aws/terrain-tiles/"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Lodge outline: Contains information licensed under the Open Data Licence – City of Greater Sudbury",
+      "url": "https://www.greatersudbury.ca/city-hall/open-government/open-data/licence/",
+      "license": "Open Data Licence – City of Greater Sudbury"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T17:30:00.000Z",
+    "by": "convert/convert.mjs",
+    "osm": "2026-12-27T17:20:00Z",
+    "elevation": [
+      "https://canelevation-dem.s3.ca-central-1.amazonaws.com/hrdem-lidar/ON-ON_Sudbury_UTM17_2023-1m-dtm.tif"
+    ],
+    "warnings": [
+      "Streams may be incomplete. Terrain analysis is unverified."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

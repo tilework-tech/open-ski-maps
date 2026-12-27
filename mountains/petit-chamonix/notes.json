@@ -1,0 +1,22 @@
+[
+  {
+    "id": "petit-chamonix-1",
+    "targetType": "lodge",
+    "targetId": "1021544328",
+    "category": "access",
+    "title": "Uphill access",
+    "body": "Use the designated ascent and check in at the chalet for a ticket or eligible FQME membership. The mapped ski tour is one way uphill.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T16:00:00Z"
+  },
+  {
+    "id": "petit-chamonix-2",
+    "targetType": "lodge",
+    "targetId": "1021544328",
+    "category": "tip",
+    "title": "Trail numbers",
+    "body": "The station lists 13 ski runs. Number 2, Le Sous-Bois, is a natural run through the trees. Number 14 is for tubing. Several branches of L’inter share number 7.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T16:00:00Z"
+  }
+]

@@ -1,0 +1,7 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"242224544","name":"T-bar","path":[[2419,-322],[2523,229]],"archetype":"surface","surface":"t-bar","seats":2,"detachable":false,"rise_m":101,"minutes":4.1,"estimated":true,"terminal":"plain"}
+]
+}

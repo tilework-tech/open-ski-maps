@@ -1,0 +1,7 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors · SkiTalk · handle tow identification",
+"features": [
+{"id":"255545108","name":"Pony Lift","path":[[-78,-318],[46,-134]],"archetype":"surface","surface":"rope","seats":1,"detachable":false,"rise_m":42,"minutes":1.6,"estimated":true,"terminal":"plain"}
+]
+}

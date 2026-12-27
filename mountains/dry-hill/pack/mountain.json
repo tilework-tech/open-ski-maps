@@ -1,0 +1,250 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "dry-hill",
+  "slug": "dry-hill",
+  "name": "Dry Hill Ski Area",
+  "region": "Ice Coast",
+  "state": "New York",
+  "country": "US",
+  "website": "https://www.skidryhill.com/",
+  "center": [
+    43.92974,
+    -75.90187
+  ],
+  "bounds": [
+    -75.97658887025068,
+    43.87574043199655,
+    -75.82715112974932,
+    43.98373956800346
+  ],
+  "timezone": "America/New_York",
+  "projection": {
+    "origin": [
+      43.92974,
+      -75.90187
+    ],
+    "metersPerDegree": [
+      111112,
+      80301
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 301,
+    "base_m": 214
+  },
+  "stats": {
+    "lifts": 3,
+    "trails": 10,
+    "vertical_m": 87,
+    "trailLength_km": 2.6,
+    "easy": 3,
+    "intermediate": 3,
+    "advanced": 4,
+    "expert": 0,
+    "glades": 0,
+    "areas": 0,
+    "lit": 0,
+    "longestRun_m": 448
+  },
+  "nightSkiing": {
+    "available": null,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Lodge",
+      "point": [
+        16,
+        -149
+      ]
+    },
+    {
+      "name": "Summit",
+      "point": [
+        65,
+        292
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Overview",
+      "target": [
+        -19,
+        22
+      ],
+      "elevation_m": 251.29032258064518,
+      "eye": [
+        95,
+        444,
+        -805
+      ],
+      "width_m": 1155,
+      "narrow": {
+        "target": [
+          -28,
+          22
+        ],
+        "elevation_m": 251.29032258064518,
+        "eye": [
+          77,
+          468,
+          -864
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Base",
+      "target": [
+        40,
+        -126
+      ],
+      "elevation_m": 216.4516129032258,
+      "eye": [
+        0,
+        155,
+        -230
+      ],
+      "width_m": 347,
+      "icon": "focus"
+    },
+    {
+      "name": "Summit",
+      "target": [
+        65,
+        292
+      ],
+      "elevation_m": 300.9677419354839,
+      "eye": [
+        48,
+        160,
+        -208
+      ],
+      "width_m": 333,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        -14,
+        42
+      ],
+      "elevation_m": 254.51612903225805,
+      "eye": [
+        0,
+        936,
+        1
+      ],
+      "width_m": 1170,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        43.927112,
+        -75.901061
+      ],
+      "elevation_m": 301
+    },
+    "base": {
+      "coordinates": [
+        43.930991,
+        -75.900836
+      ],
+      "elevation_m": 216
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/BUF/129,108/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KART/observations?limit=500",
+      "label": "NWS Buffalo and KART"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Forest gaps filled from ESA WorldCover 2021 v200",
+      "url": "https://esa-worldcover.org/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo · NWS Buffalo and KART",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T15:53:02.123Z",
+    "by": "convert/convert.mjs",
+    "osm": "2026-12-27T15:44:51Z",
+    "elevation": [
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_Hudson_D22/TIFF/USGS_1M_18_x42y487_NY_Hudson_D22.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_Hudson_D22/TIFF/USGS_1M_18_x42y488_NY_Hudson_D22.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_Hudson_D22/TIFF/USGS_1M_18_x43y487_NY_Hudson_D22.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_Hudson_D22/TIFF/USGS_1M_18_x43y488_NY_Hudson_D22.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_LakeOntarioShoreline_A23/TIFF/USGS_1M_18_x42y486_NY_LakeOntarioShoreline_A23.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_LakeOntarioShoreline_A23/TIFF/USGS_1M_18_x42y487_NY_LakeOntarioShoreline_A23.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_LakeOntarioShoreline_A23/TIFF/USGS_1M_18_x42y488_NY_LakeOntarioShoreline_A23.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_LakeOntarioShoreline_A23/TIFF/USGS_1M_18_x43y486_NY_LakeOntarioShoreline_A23.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_LakeOntarioShoreline_A23/TIFF/USGS_1M_18_x43y487_NY_LakeOntarioShoreline_A23.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_LakeOntarioShoreline_A23/TIFF/USGS_1M_18_x43y488_NY_LakeOntarioShoreline_A23.tif"
+    ],
+    "warnings": [
+      "Operations and waits are illustrative. Check posted access and closures. Terrain alerts lack field verification."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

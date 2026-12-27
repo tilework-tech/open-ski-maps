@@ -1,0 +1,172 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "boogie-mountain",
+  "name": "Boogie Mountain",
+  "slug": "boogie-mountain",
+  "region": "Ice Coast",
+  "state": "Ontario",
+  "country": "CA",
+  "website": "https://boogiemountain.com/",
+  "center": [
+    46.23915,
+    -81.77438
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -81.77689,
+    46.237,
+    -81.77188,
+    46.24084
+  ],
+  "elevation": {
+    "summit_m": 258,
+    "base_m": 201
+  },
+  "lifts": {
+    "1148053579": {
+      "name": "Big Hill T-bar",
+      "archetype": "surface",
+      "surface": "t-bar",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "lodges": {
+    "Boogie Chalet": {
+      "name": "Boogie Chalet",
+      "description": "Just uphill from the car park, near the T-bar.",
+      "dining": "Ski and snowboard rentals and lessons.",
+      "services": "Espanola, Ontario",
+      "url": "https://boogiemountain.com/"
+    }
+  },
+  "places": {
+    "T-bar · Top": {
+      "kind": "station",
+      "coordinates": [
+        46.237504,
+        -81.774912
+      ]
+    }
+  },
+  "roads": [
+    "Highway 6",
+    "Mead Boulevard",
+    "Vanier Road",
+    "McKinnon Drive",
+    "Centre Street",
+    "Highway 17"
+  ],
+  "areas": [
+    {
+      "name": "Chalet",
+      "coordinates": [
+        46.240391,
+        -81.774224
+      ]
+    },
+    {
+      "name": "Top",
+      "coordinates": [
+        46.237504,
+        -81.774912
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        8,
+        18
+      ],
+      "elevation_m": 220.9677419354839,
+      "eye": [
+        113,
+        486,
+        -575
+      ],
+      "icon": "peak",
+      "width_m": 952,
+      "narrow": {
+        "target": [
+          -10,
+          33
+        ],
+        "elevation_m": 235.16129032258067,
+        "eye": [
+          112,
+          554,
+          -661
+        ]
+      }
+    },
+    {
+      "name": "Chalet",
+      "target": [
+        13,
+        -131
+      ],
+      "elevation_m": 204.8387096774194,
+      "eye": [
+        108,
+        180,
+        -161
+      ],
+      "icon": "camera",
+      "width_m": 331
+    },
+    {
+      "name": "Pitch",
+      "target": [
+        0,
+        29
+      ],
+      "elevation_m": 230.64516129032262,
+      "eye": [
+        0,
+        642,
+        -50
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 805
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        0,
+        29
+      ],
+      "elevation_m": 230.64516129032262,
+      "eye": [
+        0,
+        7200,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 9000
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        46.237504,
+        -81.774912
+      ],
+      "elevation_m": 258
+    },
+    "base": {
+      "coordinates": [
+        46.240014,
+        -81.774017
+      ],
+      "elevation_m": 201
+    },
+    "nws": null
+  }
+}

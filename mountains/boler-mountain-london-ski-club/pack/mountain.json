@@ -1,0 +1,238 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "boler-mountain-london-ski-club",
+  "slug": "boler-mountain-london-ski-club",
+  "name": "Boler Mountain (London Ski Club)",
+  "region": "Ice Coast",
+  "state": "Ontario",
+  "country": "CA",
+  "website": "https://www.bolermountain.com/",
+  "center": [
+    42.94474,
+    -81.33767
+  ],
+  "bounds": [
+    -81.41118679858847,
+    42.890730710402195,
+    -81.26415320141153,
+    42.99874928959781
+  ],
+  "timezone": "America/Toronto",
+  "projection": {
+    "origin": [
+      42.94474,
+      -81.33767
+    ],
+    "metersPerDegree": [
+      111092,
+      81614
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 326,
+    "base_m": 262
+  },
+  "stats": {
+    "lifts": 4,
+    "trails": 15,
+    "vertical_m": 64,
+    "trailLength_km": 3.4,
+    "easy": 4,
+    "intermediate": 5,
+    "advanced": 5,
+    "expert": 1,
+    "glades": 0,
+    "areas": 0,
+    "lit": 0,
+    "longestRun_m": 361
+  },
+  "nightSkiing": {
+    "available": null,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Chalet",
+      "point": [
+        -221,
+        2
+      ]
+    },
+    {
+      "name": "Top",
+      "point": [
+        -345,
+        345
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        -205,
+        180
+      ],
+      "elevation_m": 295.16129032258067,
+      "eye": [
+        -147,
+        588,
+        -693
+      ],
+      "icon": "peak",
+      "width_m": 1151,
+      "narrow": {
+        "target": [
+          -205,
+          180
+        ],
+        "elevation_m": 295.16129032258067,
+        "eye": [
+          -252,
+          1008,
+          -1188
+        ]
+      }
+    },
+    {
+      "name": "Chalet",
+      "target": [
+        -219,
+        4
+      ],
+      "elevation_m": 262.90322580645164,
+      "eye": [
+        -120,
+        210,
+        -240
+      ],
+      "icon": "camera",
+      "width_m": 426
+    },
+    {
+      "name": "Pitch",
+      "target": [
+        -205,
+        180
+      ],
+      "elevation_m": 295.16129032258067,
+      "eye": [
+        -140,
+        1390,
+        -660
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 1931
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        -156,
+        180
+      ],
+      "elevation_m": 295.16129032258067,
+      "eye": [
+        0,
+        6700,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 8375
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        42.941634,
+        -81.341897
+      ],
+      "elevation_m": 326
+    },
+    "base": {
+      "coordinates": [
+        42.94411,
+        -81.341958
+      ],
+      "elevation_m": 267
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Lidar from NRCan HRDEM. Contains information licensed under the Open Government Licence – Canada",
+      "url": "https://open.canada.ca/data/dataset/957782bf-847c-4644-a757-e383c0057995",
+      "license": "OGL-Canada-2.0"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS",
+      "url": "https://registry.opendata.aws/terrain-tiles/"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T16:45:00.000Z",
+    "by": "convert/convert.mjs",
+    "osm": "2026-12-27T16:52:51Z",
+    "elevation": [
+      "https://canelevation-dem.s3.ca-central-1.amazonaws.com/hrdem-lidar/ON-2017-LakeErie-1m-dtm.tif"
+    ],
+    "warnings": [
+      "Streams may be incomplete. Terrain analysis is unverified."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

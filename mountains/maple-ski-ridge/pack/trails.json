@@ -1,0 +1,18 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"1333781489","name":"Bunny Hill","difficulty":"novice","path":[[-118,-183],[-115,-176],[-104,-172],[-65,-176],[37,-174],[68,-175],[80,-179],[87,-189]],"lit":false,"glade":false,"length_m":218,"drop_m":22,"maxSlope_deg":10},
+{"id":"1333781490","name":"Turtle Slope","difficulty":"novice","path":[[-117,-192],[-113,-204],[-106,-210],[-95,-210],[-83,-209],[-33,-209],[28,-212],[71,-212],[81,-207],[89,-196]],"lit":false,"glade":false,"length_m":225,"drop_m":22,"maxSlope_deg":12},
+{"id":"1333781491","name":"Upper Spruce Run","difficulty":"intermediate","path":[[-210,62],[-221,45],[-228,36],[-234,15],[-232,-13],[-220,-36],[-206,-57],[-205,-59],[-190,-80],[-172,-94],[-149,-102],[-127,-110],[-76,-115]],"lit":true,"glade":false,"length_m":287,"drop_m":38,"maxSlope_deg":20},
+{"id":"1333781492","name":"Lower Hickory Way","difficulty":"advanced","path":[[-73,-62],[-62,-64],[-61,-64],[-53,-66],[-45,-68],[-40,-70],[-4,-74],[41,-81],[71,-96],[81,-112]],"lit":true,"glade":false,"length_m":170,"drop_m":18,"maxSlope_deg":16},
+{"id":"1333781493","name":"Turkey Run","difficulty":"intermediate","path":[[-210,62],[-189,90],[-169,103],[-156,108],[-145,115],[-137,129],[-127,156],[-117,196],[-105,223],[-87,253],[-74,266],[-61,268],[-43,269],[-17,267],[5,261],[31,242],[47,224],[57,200],[85,152],[109,120],[131,81],[124,64],[120,33],[117,-17]],"lit":false,"glade":false,"length_m":661,"drop_m":57,"maxSlope_deg":21},
+{"id":"1333781494","name":"Ash Dash","difficulty":"advanced","path":[[-221,45],[-202,35],[-189,25],[-168,17],[-73,-62]],"lit":true,"glade":false,"length_m":188,"drop_m":35,"maxSlope_deg":25},
+{"id":"1333781495","name":"The Chute","difficulty":"advanced","path":[[-232,-13],[-223,-3],[-210,1],[-191,-7],[-113,-40],[-97,-59]],"lit":true,"glade":false,"length_m":159,"drop_m":21,"maxSlope_deg":32},
+{"id":"1333781496","name":"Spruce Run","difficulty":"intermediate","path":[[-204,-32],[-208,-38],[-208,-49],[-205,-59]],"lit":false,"glade":false,"length_m":29,"drop_m":3,"maxSlope_deg":10},
+{"id":"1333781497","name":"Upper Ridge Run","difficulty":"intermediate","path":[[-210,62],[-201,52],[-191,46],[-179,42],[-143,37],[-54,31],[-18,25],[19,14],[117,-17]],"lit":true,"glade":false,"length_m":347,"drop_m":57,"maxSlope_deg":18},
+{"id":"1454264639","name":"Lower Ridge Run","difficulty":"intermediate","path":[[117,-17],[247,-44],[356,-71]],"lit":true,"glade":false,"length_m":247,"drop_m":27,"maxSlope_deg":14},
+{"id":"1454264640","name":"Upper Hickory Way","difficulty":"advanced","path":[[-204,-32],[-207,-20],[-182,-31],[-154,-40],[-139,-45],[-97,-59],[-73,-62]],"lit":true,"glade":false,"length_m":158,"drop_m":32,"maxSlope_deg":22},
+{"id":"1454264641","name":"Lower Spruce Run","difficulty":"intermediate","path":[[-76,-115],[-12,-111],[39,-113],[81,-112]],"lit":true,"glade":false,"length_m":158,"drop_m":17,"maxSlope_deg":10}
+]
+}

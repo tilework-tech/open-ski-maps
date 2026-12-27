@@ -1,0 +1,9 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"257831392","name":"Conveyor","path":[[182,-207],[62,-301]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":17,"minutes":3.6,"estimated":true,"terminal":"plain"},
+{"id":"257831394","name":"Handle Tow","path":[[143,11],[32,-251]],"archetype":"surface","surface":"rope","seats":1,"detachable":false,"rise_m":34,"minutes":2.1,"estimated":true,"terminal":"plain"},
+{"id":"257831395","name":"Quad Chair","path":[[-70,248],[-64,210],[-55,148],[-40,51],[-34,14],[-25,-53],[-12,-131],[-3,-192],[3,-240],[4,-247]],"archetype":"quad","seats":4,"detachable":false,"rise_m":97,"minutes":3.7,"estimated":true,"terminal":"plain"}
+]
+}

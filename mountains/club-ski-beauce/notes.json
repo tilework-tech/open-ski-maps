@@ -1,0 +1,22 @@
+[
+  {
+    "id": "club-ski-beauce-1",
+    "targetType": "lodge",
+    "targetId": "936870668",
+    "category": "tip",
+    "title": "Finding the lifts",
+    "body": "The operator diagram shows a Poma and a parallel T-bar. Only the Poma has a mapped line. The tubing tow serves separate lanes.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T16:45:00Z"
+  },
+  {
+    "id": "club-ski-beauce-2",
+    "targetType": "lodge",
+    "targetId": "936870668",
+    "category": "access",
+    "title": "Friday evenings",
+    "body": "The club lists Friday evening skiing. Six numbered trails carry individual lighting tags. Check the hill’s current hours and open runs before travelling.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T16:45:00Z"
+  }
+]

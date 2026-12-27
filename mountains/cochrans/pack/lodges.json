@@ -1,0 +1,18 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"lodges": [
+{"id":"lodge-way-695812854","name":"Base Lodge","point":[-28,-274],"description":"At the foot of the hill in Richmond, Vermont. 910 Cochran Road, Richmond, VT","services":"Bring your own gear. The ski area does not rent equipment. Check the daily schedule for lessons and public hours.","url":"https://cochranskiarea.com/"}
+],
+"places": [
+{"id":"station-759655562","name":"Summit","kind":"station","point":[54,327]}
+],
+"buildings": [
+{"name":"Base Lodge","path":[[-45,-275],[-41,-261],[-13,-270],[-16,-280],[-25,-277],[-26,-281],[-45,-275]]},
+{"path":[[-27,-391],[-30,-377],[-16,-374],[-13,-388],[-27,-391]]},
+{"path":[[-56,-435],[-60,-425],[-48,-420],[-45,-427],[-50,-428],[-48,-432],[-56,-435]]},
+{"path":[[99,-283],[108,-281],[111,-292],[103,-295],[99,-283]]},
+{"path":[[107,-249],[117,-239],[122,-244],[112,-254],[107,-249]]},
+{"path":[[35,-206],[45,-207],[47,-193],[36,-192],[35,-206]]}
+]
+}

@@ -1,0 +1,11 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"1333769745","name":"North Slope Trails","difficulty":"intermediate","path":[[-226,-53],[-218,-62],[-211,-70],[-200,-73],[-186,-75],[-157,-75],[-131,-73],[-106,-68],[-86,-59],[-68,-46],[-59,-37]],"lit":false,"glade":false,"length_m":189,"drop_m":31,"maxSlope_deg":18},
+{"id":"1333769746","name":"North Slopes","difficulty":"intermediate","path":[[-246,-54],[-242,-48],[-236,-43],[-222,-37],[-198,-31],[-164,-27],[-99,-22],[-72,-23],[-60,-26],[-57,-29],[-56,-34],[-59,-37]],"lit":false,"glade":false,"length_m":211,"drop_m":33,"maxSlope_deg":14},
+{"id":"1333769747","name":"Main Slope","difficulty":"intermediate","path":[[-296,123],[-289,111],[-271,101],[-228,81],[-187,69],[-119,57],[-74,53],[-51,55],[-40,62]],"lit":false,"glade":false,"length_m":278,"drop_m":39,"maxSlope_deg":15},
+{"id":"1333769748","name":"1/2 Pipe","difficulty":"easy","path":[[-296,123],[-286,131],[-272,135],[-238,136],[-200,135],[-162,128],[-117,119],[-87,108],[-51,90],[-46,82],[-42,77],[-40,65],[-40,62]],"lit":false,"glade":false,"length_m":291,"drop_m":40,"maxSlope_deg":20},
+{"id":"1333769749","name":"Orchard","difficulty":"easy","path":[[-296,123],[-289,137],[-280,152],[-268,162],[-254,168],[-234,173],[-210,177],[-180,177],[-136,175],[-106,166],[-88,151],[-65,124],[-46,82]],"lit":false,"glade":false,"length_m":322,"drop_m":40,"maxSlope_deg":13}
+]
+}

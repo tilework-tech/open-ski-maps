@@ -1,0 +1,54 @@
+[
+  {
+    "id": "quarry-road-trails-1",
+    "targetType": "pin",
+    "title": "Check alpine conditions",
+    "body": "At 8 am on December 27, 2026, the trail report listed both sections of Main Slope and the terrain park closed. An open Nordic stadium does not mean the rope tow is running. Map operations are examples.",
+    "category": "access",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T17:12:06Z",
+    "coordinates": [
+      44.582664,
+      -69.658048
+    ]
+  },
+  {
+    "id": "quarry-road-trails-2",
+    "targetType": "pin",
+    "title": "One alpine tow",
+    "body": "The rope tow serves the lower part of the former Colby hill. The operator reports a 2025 extension and LED lighting. The map follows the published OSM line. The newer endpoint and individual lit sections are unverified.",
+    "category": "tip",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T17:12:06Z",
+    "coordinates": [
+      44.582664,
+      -69.658048
+    ]
+  },
+  {
+    "id": "quarry-road-trails-3",
+    "targetType": "pin",
+    "title": "Uphill access",
+    "body": "Use the designated uphill route and follow posted closures. The mapped Glade skiing path extends above the tow. Find it under Backcountry. Check access and snow cover before setting out.",
+    "category": "access",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T17:12:06Z",
+    "coordinates": [
+      44.582664,
+      -69.658048
+    ]
+  },
+  {
+    "id": "quarry-road-trails-4",
+    "targetType": "pin",
+    "title": "Two mapped segments",
+    "body": "Upper Main Slope is intermediate and Lower Main Slope is easy. The terrain park has no separate mapped line. Nordic trails require a pass and appear separately under Backcountry.",
+    "category": "tip",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T17:12:06Z",
+    "coordinates": [
+      44.582664,
+      -69.658048
+    ]
+  }
+]

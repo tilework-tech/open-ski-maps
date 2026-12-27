@@ -1,0 +1,15 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"585945725","name":"La Morissette","difficulty":"easy","path":[[148,59],[156,12],[159,-37],[162,-105],[159,-135],[139,-154],[95,-154],[33,-158],[-36,-178],[-80,-186]],"lit":false,"glade":false,"length_m":454,"drop_m":84,"maxSlope_deg":22},
+{"id":"585945728","name":"La Lemieux","difficulty":"easy","path":[[156,70],[169,51],[177,11],[189,-9],[192,-33],[194,-95],[197,-152],[188,-183],[165,-189],[107,-185],[37,-170],[-36,-178]],"lit":false,"glade":false,"length_m":497,"drop_m":81,"maxSlope_deg":28},
+{"id":"585945730","name":"La Bellavance","difficulty":"intermediate","path":[[156,70],[148,59],[92,5],[66,-20],[-21,-127],[-80,-186]],"lit":false,"glade":false,"length_m":360,"drop_m":85,"maxSlope_deg":24},
+{"id":"585945733","name":"La Salvail","difficulty":"intermediate","path":[[92,5],[106,-25],[112,-65],[108,-100],[87,-133],[33,-158]],"lit":false,"glade":false,"length_m":214,"drop_m":50,"maxSlope_deg":24},
+{"id":"585945735","name":"La Brisson","difficulty":"advanced","path":[[132,95],[115,86],[69,41],[-9,-35],[-68,-105],[-90,-135]],"lit":false,"glade":false,"length_m":332,"drop_m":82,"maxSlope_deg":25},
+{"id":"585945737","name":"La Huot","difficulty":"intermediate","path":[[54,83],[-33,17],[-147,-86]],"lit":false,"glade":false,"length_m":274,"drop_m":79,"maxSlope_deg":31},
+{"id":"585945739","name":"La Lafond","difficulty":"advanced","path":[[13,140],[-104,64],[-200,-25]],"lit":false,"glade":false,"length_m":283,"drop_m":84,"maxSlope_deg":28},
+{"id":"585945740","name":"La Goulet","difficulty":"advanced","path":[[13,140],[-14,156],[-38,156],[-84,139],[-123,120],[-151,93],[-164,62],[-200,-25]],"lit":false,"glade":false,"length_m":327,"drop_m":84,"maxSlope_deg":26},
+{"id":"585945742","name":"Parc à neige","difficulty":"expert","path":[[13,140],[-25,184],[-71,238],[-95,255],[-122,247],[-132,220],[-130,190],[-128,152],[-140,118],[-151,93]],"lit":false,"glade":false,"length_m":352,"drop_m":55,"maxSlope_deg":29}
+]
+}

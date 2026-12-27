@@ -1,0 +1,178 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "mont-chalco",
+  "name": "Mont Chalco",
+  "slug": "mont-chalco",
+  "region": "Ice Coast",
+  "state": "Québec",
+  "country": "CA",
+  "website": "https://montchalco.ca/",
+  "center": [
+    49.91194,
+    -74.3033
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -74.3077,
+    49.90856,
+    -74.29825,
+    49.91486
+  ],
+  "elevation": {
+    "summit_m": 491,
+    "base_m": 410
+  },
+  "lifts": {
+    "296551301": null,
+    "296551303": {
+      "name": "Remonte-pente Sud",
+      "archetype": "surface",
+      "surface": "rope",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "296551307": {
+      "name": "Télésiège triple",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "lodges": {
+    "Pavillon Obalski-Inmet": {
+      "name": "Pavillon Obalski-Inmet",
+      "description": "North base by the triple chair. Approximate position from the lidar roof.",
+      "dining": "Equipment rentals are in the pavilion.",
+      "services": "Chibougamau · Nord-du-Québec",
+      "url": "https://montchalco.ca/"
+    }
+  },
+  "places": {
+    "Sommet": {
+      "kind": "station",
+      "coordinates": [
+        49.911661,
+        -74.302075
+      ]
+    }
+  },
+  "roads": [
+    "Chemin Campbell",
+    "Chemin des Mines",
+    "Route 167 Nord",
+    "3e Rue"
+  ],
+  "areas": [
+    {
+      "name": "Chalet",
+      "coordinates": [
+        49.914916,
+        -74.304804
+      ]
+    },
+    {
+      "name": "Summit",
+      "coordinates": [
+        49.911661,
+        -74.302075
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        39,
+        0
+      ],
+      "elevation_m": 452.58064516129036,
+      "eye": [
+        810,
+        650,
+        -847
+      ],
+      "icon": "peak",
+      "width_m": 1675,
+      "narrow": {
+        "target": [
+          39,
+          0
+        ],
+        "elevation_m": 452.58064516129036,
+        "eye": [
+          1200,
+          1050,
+          -1280
+        ]
+      }
+    },
+    {
+      "name": "Chalet",
+      "target": [
+        -108,
+        -331
+      ],
+      "elevation_m": 411.2903225806452,
+      "eye": [
+        150,
+        175,
+        115
+      ],
+      "icon": "camera",
+      "width_m": 322
+    },
+    {
+      "name": "Pitch",
+      "target": [
+        39,
+        0
+      ],
+      "elevation_m": 452.58064516129036,
+      "eye": [
+        0,
+        1400,
+        380
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 1813
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        39,
+        0
+      ],
+      "elevation_m": 452.58064516129036,
+      "eye": [
+        0,
+        4600,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 5750
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        49.911661,
+        -74.302075
+      ],
+      "elevation_m": 490
+    },
+    "base": {
+      "coordinates": [
+        49.909315,
+        -74.298747
+      ],
+      "elevation_m": 410
+    },
+    "nws": null
+  }
+}

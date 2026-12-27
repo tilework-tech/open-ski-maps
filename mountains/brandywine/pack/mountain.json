@@ -1,0 +1,244 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "brandywine",
+  "slug": "brandywine",
+  "name": "Brandywine Ski Resort",
+  "region": "Ice Coast",
+  "state": "Ohio",
+  "country": "US",
+  "website": "https://www.bmbw.com/",
+  "center": [
+    41.28385,
+    -81.55531
+  ],
+  "bounds": [
+    -81.626932121686,
+    41.229849459994604,
+    -81.48368787831402,
+    41.3378505400054
+  ],
+  "timezone": "America/New_York",
+  "projection": {
+    "origin": [
+      41.28385,
+      -81.55531
+    ],
+    "metersPerDegree": [
+      111110,
+      83773
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 258,
+    "base_m": 199
+  },
+  "stats": {
+    "lifts": 7,
+    "trails": 9,
+    "vertical_m": 59,
+    "trailLength_km": 2,
+    "easy": 3,
+    "intermediate": 3,
+    "advanced": 3,
+    "expert": 0,
+    "glades": 0,
+    "areas": 0,
+    "lit": 0,
+    "longestRun_m": 404
+  },
+  "nightSkiing": {
+    "available": null,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Lodge",
+      "point": [
+        297,
+        -121
+      ]
+    },
+    {
+      "name": "Summit",
+      "point": [
+        106,
+        165
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Overview",
+      "target": [
+        131,
+        15
+      ],
+      "elevation_m": 213.8709677419355,
+      "eye": [
+        118,
+        495,
+        -557
+      ],
+      "width_m": 943,
+      "narrow": {
+        "target": [
+          126,
+          -42
+        ],
+        "elevation_m": 194.51612903225805,
+        "eye": [
+          867,
+          1001,
+          -500
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Base",
+      "target": [
+        297,
+        -120
+      ],
+      "elevation_m": 206.77419354838713,
+      "eye": [
+        170,
+        154,
+        -208
+      ],
+      "width_m": 387,
+      "icon": "camera"
+    },
+    {
+      "name": "Summit",
+      "target": [
+        106,
+        165
+      ],
+      "elevation_m": 264.19354838709677,
+      "eye": [
+        135,
+        170,
+        -185
+      ],
+      "width_m": 357,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        166,
+        8
+      ],
+      "elevation_m": 227.4193548387097,
+      "eye": [
+        0,
+        1100,
+        1
+      ],
+      "width_m": 1375,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        41.282365,
+        -81.554045
+      ],
+      "elevation_m": 255
+    },
+    "base": {
+      "coordinates": [
+        41.285632,
+        -81.556181
+      ],
+      "elevation_m": 199
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/CLE/89,56/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KCLE/observations?limit=500",
+      "label": "NWS Cleveland and KCLE"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo · NWS Cleveland and KCLE",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Lodge outline from USA Structures, Oak Ridge National Laboratory and FEMA",
+      "url": "https://www.arcgis.com/home/item.html?id=0ec8512ad21e4bb987d7e848d14e7e24",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T17:41:40.501Z",
+    "by": "convert/convert.mjs",
+    "osm": "2026-12-27T17:34:36Z",
+    "elevation": [
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/OH_Statewide_Phase1_2019_B19/TIFF/USGS_1M_17_x44y457_OH_Statewide_Phase1_2019_B19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/OH_Statewide_Phase1_2019_B19/TIFF/USGS_1M_17_x44y458_OH_Statewide_Phase1_2019_B19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/OH_Statewide_Phase1_2019_B19/TIFF/USGS_1M_17_x45y457_OH_Statewide_Phase1_2019_B19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/OH_Statewide_Phase1_2019_B19/TIFF/USGS_1M_17_x45y458_OH_Statewide_Phase1_2019_B19.tif"
+    ],
+    "warnings": [
+      "Operations and waits are illustrative. Check posted access and closures. Terrain alerts lack field verification."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

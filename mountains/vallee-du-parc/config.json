@@ -1,0 +1,184 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "vallee-du-parc",
+  "name": "Vallée du Parc",
+  "slug": "vallee-du-parc",
+  "region": "Ice Coast",
+  "state": "Québec",
+  "country": "CA",
+  "website": "https://www.valleeduparc.com/",
+  "center": [
+    46.61495,
+    -72.80041
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -72.80933,
+    46.61348,
+    -72.79652,
+    46.62212
+  ],
+  "elevation": {
+    "summit_m": 296,
+    "base_m": 147
+  },
+  "lifts": {
+    "317053804": {
+      "name": "L’Expert",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "317326303": {
+      "name": "L’Envolée",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "360400386": {
+      "name": "Familiale",
+      "archetype": "surface",
+      "surface": "t-bar",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "lodges": {
+    "541617153": {
+      "name": "Chalet principal",
+      "description": "Beside the base of L’Envolée.",
+      "dining": "Cafeteria and Resto-Bar 360°.",
+      "services": "Shawinigan · Mauricie",
+      "url": "https://www.valleeduparc.com/"
+    }
+  },
+  "places": {
+    "Sommet": {
+      "kind": "station",
+      "coordinates": [
+        46.621562,
+        -72.805266
+      ]
+    }
+  },
+  "roads": [
+    "Chemin de la Vallée-du-Parc",
+    "Boulevard de la Vallée-du-Parc",
+    "Boulevard des Hêtres",
+    "Boulevard Saint-Sacrement"
+  ],
+  "areas": [
+    {
+      "name": "Chalet",
+      "coordinates": [
+        46.615031,
+        -72.797381
+      ]
+    },
+    {
+      "name": "Summit",
+      "coordinates": [
+        46.621562,
+        -72.805266
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        -69,
+        -282
+      ],
+      "elevation_m": 182.90322580645164,
+      "eye": [
+        1400,
+        986,
+        808
+      ],
+      "icon": "peak",
+      "width_m": 2367,
+      "narrow": {
+        "target": [
+          -43,
+          -309
+        ],
+        "elevation_m": 173.8709677419355,
+        "eye": [
+          1578,
+          1184,
+          911
+        ]
+      }
+    },
+    {
+      "name": "Chalet",
+      "target": [
+        230,
+        -13
+      ],
+      "elevation_m": 146.77419354838713,
+      "eye": [
+        163,
+        150,
+        119
+      ],
+      "icon": "camera",
+      "width_m": 314
+    },
+    {
+      "name": "Pitch",
+      "target": [
+        -105,
+        -291
+      ],
+      "elevation_m": 220.32258064516128,
+      "eye": [
+        0,
+        1050,
+        195
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 1335
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        -105,
+        -291
+      ],
+      "elevation_m": 220.32258064516128,
+      "eye": [
+        0,
+        4600,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 5750
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        46.621562,
+        -72.805266
+      ],
+      "elevation_m": 296
+    },
+    "base": {
+      "coordinates": [
+        46.615967,
+        -72.797016
+      ],
+      "elevation_m": 147
+    },
+    "nws": null
+  }
+}

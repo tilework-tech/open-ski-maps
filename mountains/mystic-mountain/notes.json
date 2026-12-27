@@ -1,0 +1,42 @@
+[
+  {
+    "id": "mystic-mountain-1",
+    "targetType": "lodge",
+    "targetId": "391310006",
+    "category": "access",
+    "title": "Check access before you travel",
+    "body": "Nemacolin is private. Overnight guests and members have access. Limited 2027 Peak season passes have blackout dates and exclude the resort shuttle. The pass terms rule out public day passes and guest passes.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T16:25:21Z"
+  },
+  {
+    "id": "mystic-mountain-2",
+    "targetType": "lodge",
+    "targetId": "391310006",
+    "category": "access",
+    "title": "Check the ski desk first",
+    "body": "The resort hours page listed skiing and tubing as closed when checked on December 27. Weather can change the schedule. The openings and waits on this map are examples.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T16:25:21Z"
+  },
+  {
+    "id": "mystic-mountain-3",
+    "targetType": "lodge",
+    "targetId": "391310006",
+    "category": "tip",
+    "title": "Start at the top",
+    "body": "The Peak sits above the ski runs. The quad brings skiers back up. The short conveyor beside the building serves tubing.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T16:25:21Z"
+  },
+  {
+    "id": "mystic-mountain-4",
+    "targetType": "lodge",
+    "targetId": "391310006",
+    "category": "access",
+    "title": "Five mapped runs",
+    "body": "The resort advertises six slopes. Five have mapped downhill lines, and none has a verified lighting tag. Stay on signed ski terrain. Nearby tracks may be private.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T16:25:21Z"
+  }
+]

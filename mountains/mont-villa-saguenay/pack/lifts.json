@@ -1,0 +1,8 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"588520209","name":"T-bar · Est","path":[[-93,141],[-76,-68]],"archetype":"surface","surface":"t-bar","seats":2,"detachable":false,"rise_m":53,"minutes":1.6,"estimated":true,"terminal":"plain"},
+{"id":"588520210","name":"T-bar · Ouest","path":[[-104,140],[-88,-69]],"archetype":"surface","surface":"t-bar","seats":2,"detachable":false,"rise_m":53,"minutes":1.6,"estimated":true,"terminal":"plain"}
+]
+}

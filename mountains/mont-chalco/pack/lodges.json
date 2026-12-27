@@ -1,0 +1,14 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors · Approximate roof · Natural Resources Canada HRDEM 2019 · Open Government Licence – Canada",
+"lodges": [
+{"id":"lodge-node-2007466062","name":"Pavillon Obalski-Inmet","point":[-108,-331],"description":"North base by the triple chair. Approximate position from the lidar roof.","dining":"Equipment rentals are in the pavilion.","services":"Chibougamau · Nord-du-Québec","url":"https://montchalco.ca/"}
+],
+"places": [
+{"id":"station-296551303","name":"Sommet","kind":"station","point":[88,31]}
+],
+"buildings": [
+{"path":[[313,315],[323,314],[324,329],[315,331],[313,315]]},
+{"name":"Pavillon Obalski-Inmet","path":[[-133,-336],[-125,-310],[-80,-325],[-88,-350],[-133,-336]]}
+]
+}

@@ -1,0 +1,9 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"1230188310","name":"Left Trail","difficulty":"easy","path":[[-82,107],[-74,101],[-51,68],[-27,24],[-16,-5],[-15,-8],[-5,-35],[1,-56],[2,-77],[2,-82],[-9,-89]],"lit":false,"glade":false,"length_m":229,"drop_m":41,"maxSlope_deg":16},
+{"id":"1230188311","name":"Right Trail","difficulty":"easy","path":[[-82,107],[-85,98],[-87,88],[-83,68],[-73,33],[-61,-5],[-50,-31],[-35,-63],[-24,-84],[-22,-88],[-17,-88],[-13,-89],[-9,-89]],"lit":false,"glade":false,"length_m":225,"drop_m":41,"maxSlope_deg":16},
+{"id":"1230188312","name":"Paul's Path","difficulty":"intermediate","path":[[-82,107],[-61,104],[-42,103],[-30,96],[-20,88],[-8,68],[-2,51],[-1,35],[-1,18],[-7,4],[-15,-8]],"lit":false,"glade":false,"length_m":174,"drop_m":30,"maxSlope_deg":17}
+]
+}

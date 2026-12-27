@@ -1,0 +1,13 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors · ORNL USA Structures · BUILD_ID 50098186",
+"lodges": [
+{"id":"lodge-ornl-50098186","name":"Arrowhead Lodge","point":[-127,-359],"description":"At the foot of Main Slope. The lodge location is inferred from the large municipal building beside the tow. Claremont, New Hampshire","services":"The Wheel House shares the lodge. Check volunteer hours before visiting.","url":"https://arrowheadnh.com/"}
+],
+"places": [
+{"id":"station-255545108","name":"Pony landing","kind":"station","point":[46,-134]}
+],
+"buildings": [
+{"name":"Arrowhead Lodge","path":[[-125,-375],[-116,-349],[-132,-344],[-133,-347],[-130,-348],[-138,-370],[-125,-375]]}
+]
+}

@@ -1,0 +1,14 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"lodges": [
+{"id":"lodge-way-591286504","name":"Base Lodge","point":[30,-206],"description":"Beside the double chair at Waterville Estates. 24 Parker Road, Campton, NH","services":"Lodge dining has separate hours. No equipment rentals.","url":"https://camptonmountain.com/"}
+],
+"places": [
+{"id":"station-263993664","name":"Double chair top","kind":"station","point":[-91,230]}
+],
+"buildings": [
+{"name":"Base Lodge","path":[[16,-209],[33,-192],[44,-203],[27,-220],[16,-209]]},
+{"path":[[-91,230],[-94,230],[-96,235],[-90,236],[-89,231],[-91,230]]}
+]
+}

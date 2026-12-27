@@ -1,0 +1,52 @@
+[
+  {
+    "id": "mount-peter-1",
+    "targetType": "lodge",
+    "targetId": "910570200",
+    "category": "tip",
+    "title": "A Warwick landmark",
+    "body": "Mount Peter has welcomed skiers since 1936. Meet at the main café or look across the access lane for Sunrise Lodge.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T15:21:00Z"
+  },
+  {
+    "id": "mount-peter-2",
+    "targetType": "lodge",
+    "targetId": "910570200",
+    "category": "access",
+    "title": "Finding the carpets",
+    "body": "The resort lists six ski lifts. Five have mapped ski alignments here. Ask staff for High Point. The tubing carpet serves a separate activity.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T15:21:00Z"
+  },
+  {
+    "id": "mount-peter-3",
+    "targetType": "lodge",
+    "targetId": "910570200",
+    "category": "tip",
+    "title": "Evening sessions",
+    "body": "Check the snow report for night hours. No mapped run carries an explicit lighting tag, so this view stays moonlit.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T15:21:00Z"
+  },
+  {
+    "id": "mount-peter-4",
+    "targetType": "lodge",
+    "targetId": "910570200",
+    "category": "access",
+    "title": "Race days",
+    "body": "The Wild West may be reserved for racing. Follow signs at the top and check the course schedule before heading over.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T15:21:00Z"
+  },
+  {
+    "id": "mount-peter-5",
+    "targetType": "lodge",
+    "targetId": "910570199",
+    "category": "tip",
+    "title": "Watch the beginner area",
+    "body": "The wraparound windows make this a useful spot to watch first runs. Head to the main lodge across the lane for the café.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T15:21:00Z"
+  }
+]

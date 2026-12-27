@@ -1,0 +1,171 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "lively-ski-hill",
+  "name": "Lively Ski Hill",
+  "slug": "lively-ski-hill",
+  "region": "Ice Coast",
+  "state": "Ontario",
+  "country": "CA",
+  "website": "https://www.greatersudbury.ca/play/ski-hills/lively-ski-hill/",
+  "center": [
+    46.43168,
+    -81.14296
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -81.14354,
+    46.42981,
+    -81.14004,
+    46.43218
+  ],
+  "elevation": {
+    "summit_m": 307,
+    "base_m": 262
+  },
+  "lifts": {
+    "1021737326": {
+      "name": "Platter Tow · replacement",
+      "archetype": "surface",
+      "surface": "platter",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "lodges": {
+    "Lively Chalet": {
+      "name": "Lively Chalet",
+      "description": "Near the foot of the tow, off First Avenue.",
+      "dining": "Ticket window and cubbies. Bring your own equipment.",
+      "services": "Lively, Greater Sudbury",
+      "url": "https://www.greatersudbury.ca/play/ski-hills/lively-ski-hill/"
+    }
+  },
+  "places": {
+    "Top": {
+      "kind": "station",
+      "coordinates": [
+        46.431176,
+        -81.140813
+      ]
+    }
+  },
+  "roads": [
+    "Old Highway 17",
+    "Main Street",
+    "First Avenue",
+    "Southwest By-Pass",
+    "Highway 144"
+  ],
+  "areas": [
+    {
+      "name": "Chalet",
+      "coordinates": [
+        46.431842,
+        -81.142973
+      ]
+    },
+    {
+      "name": "Top",
+      "coordinates": [
+        46.431176,
+        -81.140813
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        90,
+        76
+      ],
+      "elevation_m": 284.19354838709677,
+      "eye": [
+        0,
+        290,
+        -382
+      ],
+      "icon": "peak",
+      "width_m": 600,
+      "narrow": {
+        "target": [
+          90,
+          76
+        ],
+        "elevation_m": 284.19354838709677,
+        "eye": [
+          -358,
+          394,
+          -439
+        ]
+      }
+    },
+    {
+      "name": "Chalet",
+      "target": [
+        -1,
+        -18
+      ],
+      "elevation_m": 262.258064516129,
+      "eye": [
+        108,
+        180,
+        -161
+      ],
+      "icon": "camera",
+      "width_m": 331
+    },
+    {
+      "name": "Pitch",
+      "target": [
+        90,
+        74
+      ],
+      "elevation_m": 284.19354838709677,
+      "eye": [
+        50,
+        780,
+        -220
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 1015
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        90,
+        74
+      ],
+      "elevation_m": 284.19354838709677,
+      "eye": [
+        0,
+        12000,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 15000
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        46.431176,
+        -81.140813
+      ],
+      "elevation_m": 307
+    },
+    "base": {
+      "coordinates": [
+        46.43168,
+        -81.142231
+      ],
+      "elevation_m": 262
+    },
+    "nws": null
+  }
+}

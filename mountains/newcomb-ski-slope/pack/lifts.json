@@ -1,0 +1,7 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"881665902","name":"T-bar Lift","path":[[-86,-113],[46,89]],"archetype":"surface","surface":"t-bar","seats":2,"detachable":false,"rise_m":43,"minutes":2,"estimated":false,"terminal":"plain"}
+]
+}

@@ -1,0 +1,18 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"lodges": [
+{"id":"lodge-way-1214590700","name":"Base Lodge","point":[-105,-338],"description":"Class of ’48 Ski Lodge, at the foot of the triple chair. Victor Constant Road, West Point, NY","services":"Confirm ticket eligibility with West Point MWR before visiting.","url":"https://westpoint.armymwr.com/programs/victor-constant-ski-area"}
+],
+"places": [
+{"id":"station-201140679","name":"Triple Chair top","kind":"station","point":[135,304]}
+],
+"buildings": [
+{"name":"Base Lodge","path":[[-99,-355],[-121,-347],[-116,-334],[-106,-337],[-101,-324],[-89,-329],[-99,-355]]},
+{"name":"West Point Mint","path":[[-36,-331],[-51,-389],[31,-410],[44,-362],[35,-359],[37,-350],[-36,-331]]},
+{"path":[[-135,-334],[-144,-330],[-137,-315],[-128,-319],[-135,-334]]},
+{"path":[[130,301],[134,310],[140,307],[137,298],[130,301]]},
+{"path":[[129,-260],[134,-254],[124,-245],[119,-251],[129,-260]]},
+{"path":[[149,-243],[153,-233],[141,-227],[136,-237],[149,-243]]}
+]
+}

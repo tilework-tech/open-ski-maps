@@ -1,0 +1,23 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"207368853","name":"Skyway","difficulty":"advanced","path":[[115,48],[104,24],[-5,-204]],"lit":false,"glade":false,"length_m":285,"drop_m":57,"maxSlope_deg":25},
+{"id":"207370903","name":"Face","difficulty":"advanced","path":[[128,17],[110,-30],[100,-57],[86,-89],[84,-93],[75,-118],[66,-141],[51,-190]],"lit":false,"glade":false,"length_m":228,"drop_m":51,"maxSlope_deg":27},
+{"id":"207370904","name":"Slalom","difficulty":"intermediate","path":[[44,179],[26,171],[6,161],[-21,145],[-58,119],[-88,100],[-124,74],[-149,58],[-162,51],[-181,40]],"lit":false,"glade":false,"length_m":274,"drop_m":64,"maxSlope_deg":24},
+{"id":"207370905","name":"Far Side","difficulty":"advanced","path":[[-17,199],[-22,209],[-27,213],[-35,216],[-43,215],[-56,212],[-73,205],[-97,194],[-119,182],[-135,170],[-148,146]],"lit":false,"glade":false,"length_m":173,"drop_m":43,"maxSlope_deg":31},
+{"id":"207370906","name":"","difficulty":"intermediate","path":[[-95,-33],[-100,-34],[-103,-36],[-105,-40],[-106,-45],[-106,-52],[-107,-60],[-110,-76],[-115,-92]],"lit":false,"glade":false,"length_m":69,"drop_m":12,"maxSlope_deg":23},
+{"id":"207370907","name":"Nosedive","difficulty":"expert","path":[[47,54],[29,61],[18,66],[7,68],[-2,69],[-12,68],[-23,64],[-34,59],[-54,49],[-66,41],[-83,29]],"lit":false,"glade":false,"length_m":153,"drop_m":36,"maxSlope_deg":36},
+{"id":"207370908","name":"Sling Shot","difficulty":"intermediate","path":[[81,143],[73,132],[64,123],[51,114],[39,107],[31,104],[23,104],[14,106],[-1,110]],"lit":false,"glade":false,"length_m":99,"drop_m":15,"maxSlope_deg":15},
+{"id":"207370909","name":"Roller Coaster","difficulty":"advanced","path":[[38,187],[31,189],[24,192],[18,194],[12,194],[6,194],[0,197],[-8,200],[-17,199],[-26,195],[-46,184],[-65,172],[-79,165],[-103,157],[-123,152],[-148,146],[-163,140],[-177,131],[-191,119],[-198,109],[-204,100],[-206,87],[-202,75],[-194,63],[-188,52],[-181,40],[-176,28]],"lit":false,"glade":false,"length_m":363,"drop_m":64,"maxSlope_deg":28},
+{"id":"207370910","name":"Magic Carpet Little Bear","difficulty":"novice","path":[[-91,-74],[-102,-88],[-108,-97],[-113,-106]],"lit":false,"glade":false,"length_m":40,"drop_m":7,"maxSlope_deg":12},
+{"id":"207370911","name":"Easy Rider","difficulty":"easy","path":[[111,165],[110,153],[108,134],[106,113],[106,87],[108,72],[109,67],[115,48],[128,17],[132,6],[149,-30],[169,-60],[185,-77],[195,-89],[216,-111],[227,-123],[230,-133],[231,-145],[228,-153],[220,-163],[208,-171],[184,-179],[154,-182],[115,-182],[86,-185],[63,-188],[51,-190],[42,-191],[-1,-207]],"lit":false,"glade":false,"length_m":603,"drop_m":67,"maxSlope_deg":18},
+{"id":"207370912","name":"Tunnel","difficulty":"intermediate","path":[[170,-97],[148,-95],[126,-95],[84,-93]],"lit":false,"glade":false,"length_m":89,"drop_m":20,"maxSlope_deg":25},
+{"id":"207370913","name":"J.P.","difficulty":"advanced","path":[[66,67],[60,21],[53,2],[41,-20],[26,-39],[11,-56],[1,-69],[-19,-99],[-35,-133],[-46,-159]],"lit":false,"glade":false,"length_m":264,"drop_m":54,"maxSlope_deg":28},
+{"id":"207370914","name":"Boomerang","difficulty":"intermediate","path":[[106,113],[81,82],[66,67],[47,54],[25,42],[2,29],[-16,20],[-29,17],[-35,16],[-41,15],[-56,17],[-74,26],[-83,29],[-87,31],[-98,32],[-111,31],[-129,26],[-153,17]],"lit":false,"glade":false,"length_m":306,"drop_m":59,"maxSlope_deg":19},
+{"id":"207370915","name":"Terrain Park","difficulty":"intermediate","path":[[185,-77],[173,-93],[170,-97],[166,-103],[149,-121],[126,-139],[100,-158],[63,-188]],"lit":false,"glade":false,"length_m":172,"drop_m":40,"maxSlope_deg":23},
+{"id":"207370916","name":"Teddy Bear","difficulty":"novice","path":[[-35,-43],[-47,-62],[-59,-84],[-71,-106],[-83,-130]],"lit":false,"glade":false,"length_m":101,"drop_m":19,"maxSlope_deg":12},
+{"id":"207370917","name":"B.D.'s Choice","difficulty":"intermediate","path":[[74,165],[55,152],[38,141],[19,129],[-3,115],[-27,104],[-50,92],[-75,79],[-89,70],[-114,51],[-140,31]],"lit":false,"glade":false,"length_m":262,"drop_m":62,"maxSlope_deg":29},
+{"id":"207370918","name":"The Divide","difficulty":"intermediate","path":[[-35,16],[-43,-3],[-51,-12],[-65,-21],[-78,-28],[-91,-33],[-95,-33],[-97,-33],[-103,-30],[-108,-25],[-112,-15],[-114,-7],[-117,-1],[-124,5],[-135,8],[-149,10]],"lit":false,"glade":false,"length_m":165,"drop_m":31,"maxSlope_deg":23}
+]
+}

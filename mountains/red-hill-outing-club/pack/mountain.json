@@ -1,0 +1,259 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "red-hill-outing-club",
+  "slug": "red-hill-outing-club",
+  "name": "Red Hill Outing Club",
+  "region": "Ice Coast",
+  "state": "New Hampshire",
+  "country": "US",
+  "website": "https://www.facebook.com/p/Red-Hill-Ski-Club-100064893004127/",
+  "center": [
+    43.74875,
+    -71.41771
+  ],
+  "bounds": [
+    -71.49220344457687,
+    43.69474800192607,
+    -71.34321655542313,
+    43.80275199807393
+  ],
+  "timezone": "America/New_York",
+  "projection": {
+    "origin": [
+      43.74875,
+      -71.41771
+    ],
+    "metersPerDegree": [
+      111107,
+      80544
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 255,
+    "base_m": 190
+  },
+  "stats": {
+    "lifts": 1,
+    "trails": 4,
+    "vertical_m": 65,
+    "trailLength_km": 0.9,
+    "easy": 0,
+    "intermediate": 0,
+    "advanced": 0,
+    "expert": 0,
+    "glades": 0,
+    "areas": 0,
+    "lit": 0,
+    "longestRun_m": 304
+  },
+  "nightSkiing": {
+    "available": null,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Lodge",
+      "point": [
+        127,
+        -60
+      ]
+    },
+    {
+      "name": "Summit",
+      "point": [
+        -102,
+        -61
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Overview",
+      "target": [
+        14,
+        -7
+      ],
+      "elevation_m": 206.77419354838713,
+      "eye": [
+        337,
+        331,
+        -275
+      ],
+      "width_m": 683,
+      "narrow": {
+        "target": [
+          8,
+          -10
+        ],
+        "elevation_m": 211.93548387096774,
+        "eye": [
+          453,
+          305,
+          -139
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Base",
+      "target": [
+        127,
+        -60
+      ],
+      "elevation_m": 192.58064516129036,
+      "eye": [
+        157,
+        127,
+        80
+      ],
+      "width_m": 272,
+      "icon": "camera"
+    },
+    {
+      "name": "Summit",
+      "target": [
+        -102,
+        -61
+      ],
+      "elevation_m": 253.8709677419355,
+      "eye": [
+        172,
+        139,
+        87
+      ],
+      "width_m": 297,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        7,
+        -6
+      ],
+      "elevation_m": 219.03225806451616,
+      "eye": [
+        0,
+        876,
+        1
+      ],
+      "width_m": 1095,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        43.749299,
+        -71.418976
+      ],
+      "elevation_m": 255
+    },
+    "base": {
+      "coordinates": [
+        43.749326,
+        -71.416406
+      ],
+      "elevation_m": 190
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/GYX/33,55/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KLCI/observations?limit=500",
+      "label": "NWS Gray and KLCI"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Forest gaps filled from ESA WorldCover 2021 v200",
+      "url": "https://esa-worldcover.org/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo · NWS Gray and KLCI",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Lodge outline from USA Structures, Oak Ridge National Laboratory and FEMA",
+      "url": "https://www.arcgis.com/home/item.html?id=0ec8512ad21e4bb987d7e848d14e7e24",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T16:44:41.592Z",
+    "by": "convert/convert.mjs",
+    "osm": "2026-12-27T16:32:34Z",
+    "elevation": [
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_CT_RiverNorthL6_2015/TIFF/USGS_one_meter_x29y485_NH_CT_RiverNorthL6_2015.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_CT_RiverNorthL6_2015/TIFF/USGS_one_meter_x29y486_NH_CT_RiverNorthL6_2015.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_CT_RiverNorthL6_2015/TIFF/USGS_one_meter_x30y485_NH_CT_RiverNorthL6_2015.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_CT_RiverNorthL6_2015/TIFF/USGS_one_meter_x30y486_NH_CT_RiverNorthL6_2015.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_CT_RiverNorthL6_2015/TIFF/USGS_one_meter_x31y485_NH_CT_RiverNorthL6_2015.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_CT_RiverNorthL6_2015/TIFF/USGS_one_meter_x31y486_NH_CT_RiverNorthL6_2015.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_CT_RiverNorthL6_P2_2015/TIFF/USGS_one_meter_x29y485_NH_CT_RiverNorthL6_P2_2015.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_CT_RiverNorthL6_P2_2015/TIFF/USGS_one_meter_x29y486_NH_CT_RiverNorthL6_P2_2015.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_CT_RiverNorthL6_P2_2015/TIFF/USGS_one_meter_x30y485_NH_CT_RiverNorthL6_P2_2015.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_CT_RiverNorthL6_P2_2015/TIFF/USGS_one_meter_x30y486_NH_CT_RiverNorthL6_P2_2015.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_CT_RiverNorthL6_P2_2015/TIFF/USGS_one_meter_x31y485_NH_CT_RiverNorthL6_P2_2015.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_CT_RiverNorthL6_P2_2015/TIFF/USGS_one_meter_x31y486_NH_CT_RiverNorthL6_P2_2015.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_NH_Gaps_D24/TIFF/USGS_1M_19_x29y486_NY_NH_Gaps_D24.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_NH_Gaps_D24/TIFF/USGS_1M_19_x30y486_NY_NH_Gaps_D24.tif"
+    ],
+    "warnings": [
+      "Operations and waits are illustrative. Check posted access and closures. Terrain alerts lack field verification."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

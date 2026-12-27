@@ -1,0 +1,54 @@
+[
+  {
+    "id": "arrowhead-recreation-area-1",
+    "targetType": "pin",
+    "category": "access",
+    "title": "Which tow serves skiers?",
+    "body": "Take the Pony Lift for skiing and riding. Pine Grove serves tubing only. Volunteers staff both lifts, so check the club’s latest update before leaving.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T17:35:00Z",
+    "coordinates": [
+      43.363191,
+      -72.332999
+    ]
+  },
+  {
+    "id": "arrowhead-recreation-area-2",
+    "targetType": "pin",
+    "category": "tip",
+    "title": "Riding the Pony",
+    "body": "The lower ski tow uses handles. The map shows it as a surface tow even though OpenStreetMap labels the line as a platter.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T17:35:00Z",
+    "coordinates": [
+      43.363191,
+      -72.332999
+    ]
+  },
+  {
+    "id": "arrowhead-recreation-area-3",
+    "targetType": "pin",
+    "category": "backcountry",
+    "title": "Above the tow",
+    "body": "The upper mountain has eight mapped ski touring lines. They have no regular lift service. Check permission, snow cover and closures before setting out. Do not count on patrol or lighting.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T17:35:00Z",
+    "coordinates": [
+      43.363191,
+      -72.332999
+    ]
+  },
+  {
+    "id": "arrowhead-recreation-area-4",
+    "targetType": "pin",
+    "category": "tip",
+    "title": "Two lit lines",
+    "body": "Main Slope and Ant Hill Terrain Park each carry a lighting tag. Switch to the previous day to see the park closed in the example schedule.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T17:35:00Z",
+    "coordinates": [
+      43.363191,
+      -72.332999
+    ]
+  }
+]

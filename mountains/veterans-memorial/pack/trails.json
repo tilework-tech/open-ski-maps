@@ -1,0 +1,25 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"215321746","name":"Access Road","difficulty":"intermediate","path":[[1,122],[-23,112],[-47,113],[-55,114],[-68,116],[-85,117],[-99,104],[-107,85],[-110,72],[-87,65],[-55,64]],"lit":false,"glade":false,"length_m":199,"drop_m":18,"maxSlope_deg":21},
+{"id":"215321747","name":"Lower Race","difficulty":"intermediate","path":[[-43,62],[-55,64],[-57,61],[-64,44],[-72,9],[-96,-12],[-119,-46],[-129,-65],[-138,-88],[-146,-143],[-143,-182],[-135,-203],[-123,-215]],"lit":false,"glade":false,"length_m":328,"drop_m":48,"maxSlope_deg":22},
+{"id":"215321748","name":"Chute","difficulty":"advanced","path":[[-5,101],[-5,67],[-13,46]],"lit":true,"glade":false,"length_m":60,"drop_m":20,"maxSlope_deg":25},
+{"id":"215321749","name":"Lower Colby's","difficulty":"advanced","path":[[-110,72],[-144,57],[-187,24],[-200,3],[-193,-14],[-162,-42],[-142,-54],[-129,-65]],"lit":false,"glade":false,"length_m":220,"drop_m":33,"maxSlope_deg":24},
+{"id":"215321750","name":"Vets Trail","difficulty":"easy","path":[[-38,61],[-28,57],[-13,46],[-14,24],[-29,-14],[-42,-80],[-55,-143],[-40,-197],[-24,-198],[-5,-201]],"lit":true,"glade":false,"length_m":319,"drop_m":45,"maxSlope_deg":20},
+{"id":"215321751","name":"J Trail","difficulty":"intermediate","path":[[66,192],[86,151],[104,143],[129,129]],"lit":false,"glade":false,"length_m":96,"drop_m":17,"maxSlope_deg":21},
+{"id":"215321752","name":"Wilderness Extension","difficulty":"easy","path":[[91,-12],[81,-64],[72,-101],[57,-127],[45,-137],[25,-152]],"lit":false,"glade":false,"length_m":163,"drop_m":19,"maxSlope_deg":14},
+{"id":"215321753","name":"RIP Trail","difficulty":"easy","path":[[-14,24],[6,2],[5,-22],[8,-52],[14,-90],[27,-126],[25,-152],[24,-158],[14,-186],[1,-197]],"lit":true,"glade":false,"length_m":243,"drop_m":34,"maxSlope_deg":19},
+{"id":"215321755","name":"Upper Wilderness","difficulty":"easy","path":[[-10,154],[1,175],[10,185],[17,193],[39,195],[66,192],[81,191],[96,190],[111,187],[127,153],[129,129],[129,122],[119,100],[106,76]],"lit":false,"glade":false,"length_m":266,"drop_m":38,"maxSlope_deg":20},
+{"id":"215321756","name":"Upper Race","difficulty":"intermediate","path":[[-20,157],[-40,160],[-45,159],[-47,153],[-46,124],[-49,88],[-55,64]],"lit":false,"glade":false,"length_m":124,"drop_m":23,"maxSlope_deg":19},
+{"id":"215321759","name":"Ian's Folly","difficulty":"advanced","path":[[10,185],[42,172],[49,158],[65,141],[80,129]],"lit":false,"glade":false,"length_m":95,"drop_m":18,"maxSlope_deg":23},
+{"id":"1563601931","name":"Drake's Drop","difficulty":"advanced","path":[[80,129],[89,122],[101,92],[106,76]],"lit":false,"glade":false,"length_m":63,"drop_m":17,"maxSlope_deg":26},
+{"id":"1563601932","name":"Lower Wilderness","difficulty":"easy","path":[[106,76],[101,35],[95,3],[91,-12]],"lit":false,"glade":false,"length_m":90,"drop_m":8,"maxSlope_deg":10},
+{"id":"1563601933","name":"Hidden Rock","difficulty":"intermediate","path":[[-55,-143],[-69,-168],[-80,-188],[-101,-210]],"lit":true,"glade":false,"length_m":83,"drop_m":12,"maxSlope_deg":15},
+{"id":"1563601934","name":"Old Flaghole","difficulty":"easy","path":[[-40,-197],[-51,-216],[-75,-220],[-97,-217]],"lit":true,"glade":false,"length_m":69,"drop_m":5,"maxSlope_deg":10},
+{"id":"1563601936","name":"Woodpecker Alley","difficulty":"easy","path":[[91,-12],[64,-30],[51,-85],[27,-126]],"lit":false,"glade":false,"length_m":138,"drop_m":16,"maxSlope_deg":14},
+{"id":"1563606515","name":"Cliff Hanger","difficulty":"advanced","path":[[1,122],[17,114],[19,97],[8,77],[-5,67]],"lit":false,"glade":false,"length_m":76,"drop_m":15,"maxSlope_deg":26},
+{"id":"1563606516","name":"Porcupine","difficulty":"intermediate","path":[[-10,154],[-2,139],[1,122],[0,106],[-5,101],[-17,100],[-28,85],[-26,72],[-28,57]],"lit":true,"glade":false,"length_m":120,"drop_m":23,"maxSlope_deg":25},
+{"id":"1563606517","name":"Upper Colby's","difficulty":"advanced","path":[[-45,159],[-65,154],[-84,132],[-85,117]],"lit":false,"glade":false,"length_m":66,"drop_m":11,"maxSlope_deg":19}
+]
+}

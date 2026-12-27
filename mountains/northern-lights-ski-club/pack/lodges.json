@@ -1,0 +1,14 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"lodges": [
+{"id":"lodge-way-938481818","name":"Family lodge","point":[67,-207],"description":"Likely lodge building near the upper T-bar station at the end of the access road. Confirm on arrival.","dining":"The town lists a family lodge. Check with the club for opening hours.","services":"Churchill Falls · Labrador","url":"https://churchillfalls.ca/around-town/facilities/"}
+],
+"places": [
+{"id":"station-938481102","name":"Summit","kind":"station","point":[51,-240]}
+],
+"buildings": [
+{"name":"Family lodge","path":[[57,-205],[62,-216],[76,-210],[71,-198],[57,-205]]},
+{"path":[[48,-242],[50,-248],[59,-244],[57,-238],[48,-242]]}
+]
+}

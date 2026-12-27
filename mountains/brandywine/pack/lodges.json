@@ -1,0 +1,13 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors · ORNL USA Structures · BUILD_ID 11518480",
+"lodges": [
+{"id":"lodge-ornl-11518480","name":"Brandywine Lodge","point":[297,-121],"description":"Main lodge near Frosty. The location is approximate. 1146 West Highland Road, Sagamore Hills, OH","services":"Café upstairs next to Drifters Bar.","url":"https://www.bmbw.com/"}
+],
+"places": [
+{"id":"station-256778785","name":"Lift 5 summit","kind":"station","point":[106,165]}
+],
+"buildings": [
+{"name":"Brandywine Lodge","path":[[263,-117],[271,-128],[258,-137],[276,-161],[328,-124],[329,-125],[339,-118],[314,-82],[309,-85],[310,-87],[307,-89],[305,-87],[263,-117]]}
+]
+}

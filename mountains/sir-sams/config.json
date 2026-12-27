@@ -1,0 +1,201 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "sir-sams",
+  "name": "Sir Sam's",
+  "slug": "sir-sams",
+  "region": "Ice Coast",
+  "state": "Ontario",
+  "country": "CA",
+  "website": "https://www.sirsams.ca/",
+  "center": [
+    45.12771,
+    -78.48498
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -78.49078,
+    45.12538,
+    -78.47875,
+    45.13039
+  ],
+  "elevation": {
+    "summit_m": 441,
+    "base_m": 360
+  },
+  "lifts": {
+    "365128221": {
+      "name": "4x4",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "365128233": null,
+    "365128239": {
+      "name": "Main Street",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "365128243": null,
+    "365128244": {
+      "name": "Time Tunnel",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "trails": {
+    "365128218": {
+      "difficulty": null
+    },
+    "365128222": {
+      "difficulty": "advanced"
+    },
+    "365128228": {
+      "difficulty": "intermediate"
+    },
+    "365128237": {
+      "difficulty": "intermediate"
+    }
+  },
+  "lodges": {
+    "1375053924": {
+      "name": "Sir Sam’s Chalet",
+      "description": "Above the loading area, facing Eagle Lake.",
+      "dining": "Chalet Cafeteria and Eagle View Restaurant.",
+      "services": "Sir Sam’s Road, Eagle Lake",
+      "url": "https://www.sirsams.ca/"
+    }
+  },
+  "places": {
+    "Summit": {
+      "kind": "station",
+      "coordinates": [
+        45.126549,
+        -78.483035
+      ]
+    }
+  },
+  "roads": [
+    "Sir Sam's Road",
+    "North Drive",
+    "Liswood Road",
+    "Angel Road",
+    "Highway 118",
+    "Basshaunt Lake Road"
+  ],
+  "areas": [
+    {
+      "name": "Lodge",
+      "coordinates": [
+        45.130059,
+        -78.48212
+      ]
+    },
+    {
+      "name": "Top",
+      "coordinates": [
+        45.126549,
+        -78.483035
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        41,
+        -39
+      ],
+      "elevation_m": 376.4516129032258,
+      "eye": [
+        163,
+        635,
+        -893
+      ],
+      "icon": "peak",
+      "width_m": 1385,
+      "narrow": {
+        "target": [
+          -13,
+          -60
+        ],
+        "elevation_m": 368.7096774193548,
+        "eye": [
+          317,
+          1369,
+          -1778
+        ]
+      }
+    },
+    {
+      "name": "Chalet",
+      "target": [
+        225,
+        -270
+      ],
+      "elevation_m": 362.90322580645164,
+      "eye": [
+        110,
+        290,
+        -240
+      ],
+      "icon": "camera",
+      "width_m": 490
+    },
+    {
+      "name": "Pitch",
+      "target": [
+        10,
+        -15
+      ],
+      "elevation_m": 403.5483870967742,
+      "eye": [
+        190,
+        1500,
+        -1040
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2294
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        10,
+        -15
+      ],
+      "elevation_m": 403.5483870967742,
+      "eye": [
+        0,
+        7000,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 8750
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        45.126549,
+        -78.483035
+      ],
+      "elevation_m": 438
+    },
+    "base": {
+      "coordinates": [
+        45.129888,
+        -78.483137
+      ],
+      "elevation_m": 362
+    },
+    "nws": null
+  }
+}

@@ -1,0 +1,196 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "uplands-ski-centre",
+  "name": "Uplands Ski Centre",
+  "slug": "uplands-ski-centre",
+  "region": "Ice Coast",
+  "state": "Ontario",
+  "country": "CA",
+  "website": "https://golfnorth.ca/ski/",
+  "center": [
+    43.8255,
+    -79.43931
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -79.44146,
+    43.82261,
+    -79.43867,
+    43.82605
+  ],
+  "elevation": {
+    "summit_m": 195,
+    "base_m": 166
+  },
+  "lifts": {
+    "257943538": {
+      "name": "The Uplifting Chair",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain",
+      "minutes": 2
+    },
+    "1337775996": {
+      "name": "Magic Carpet",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain",
+      "minutes": 3
+    }
+  },
+  "lodges": {
+    "661928976": {
+      "name": "Uplands Office & Chalet",
+      "description": "Beside the parking area at the end of Uplands Avenue.",
+      "dining": "Start here for lift tickets and rental arrangements.",
+      "services": "Thornhill, Vaughan",
+      "url": "https://golfnorth.ca/ski/"
+    },
+    "661928977": {
+      "name": "Rental Shop",
+      "description": "Across the bridges from the chalet, beside the learning area.",
+      "dining": "Equipment pickup near the slopes.",
+      "services": "Follow the signed path to the base.",
+      "url": "https://golfnorth.ca/ski/"
+    }
+  },
+  "places": {
+    "Top": {
+      "kind": "station",
+      "coordinates": [
+        43.823412,
+        -79.440379
+      ]
+    }
+  },
+  "roads": [
+    "Yonge Street",
+    "Highway 7 - Yonge Connecting Road",
+    "Highway 7",
+    "Centre Street",
+    "Uplands Avenue",
+    "Major Mackenzie Drive East",
+    "Major Mackenzie Drive West",
+    "Major MacKenzie Drive West"
+  ],
+  "areas": [
+    {
+      "name": "Chalet",
+      "coordinates": [
+        43.82604,
+        -79.436786
+      ]
+    },
+    {
+      "name": "Rentals",
+      "coordinates": [
+        43.825734,
+        -79.439111
+      ]
+    },
+    {
+      "name": "Top",
+      "coordinates": [
+        43.823412,
+        -79.440379
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        -61,
+        130
+      ],
+      "elevation_m": 180.32258064516128,
+      "eye": [
+        373,
+        307,
+        -82
+      ],
+      "icon": "peak",
+      "width_m": 613,
+      "narrow": {
+        "target": [
+          -61,
+          130
+        ],
+        "elevation_m": 180.32258064516128,
+        "eye": [
+          216,
+          406,
+          -460
+        ]
+      }
+    },
+    {
+      "name": "Chalet",
+      "target": [
+        203,
+        -60
+      ],
+      "elevation_m": 172.58064516129036,
+      "eye": [
+        108,
+        180,
+        -161
+      ],
+      "icon": "camera",
+      "width_m": 331
+    },
+    {
+      "name": "Pitch",
+      "target": [
+        -41,
+        110
+      ],
+      "elevation_m": 180.32258064516128,
+      "eye": [
+        50,
+        780,
+        -220
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 1015
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        -41,
+        110
+      ],
+      "elevation_m": 180.32258064516128,
+      "eye": [
+        0,
+        12000,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 15000
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        43.823412,
+        -79.440379
+      ],
+      "elevation_m": 195
+    },
+    "base": {
+      "coordinates": [
+        43.824897,
+        -79.439273
+      ],
+      "elevation_m": 166
+    },
+    "nws": null
+  }
+}

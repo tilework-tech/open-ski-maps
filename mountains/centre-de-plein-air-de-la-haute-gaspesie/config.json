@@ -1,0 +1,170 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "centre-de-plein-air-de-la-haute-gaspesie",
+  "name": "Centre de plein air de la Haute-Gaspésie",
+  "slug": "centre-de-plein-air-de-la-haute-gaspesie",
+  "region": "Ice Coast",
+  "state": "Québec",
+  "country": "CA",
+  "website": "https://sadm-loisirs-culture-sports.ca/activites/centre-de-plein-air-hg/",
+  "center": [
+    49.09492,
+    -66.52293
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -66.52721,
+    49.09169,
+    -66.51831,
+    49.09782
+  ],
+  "elevation": {
+    "summit_m": 202,
+    "base_m": 62
+  },
+  "lifts": {
+    "1047860491": {
+      "name": "T-bar",
+      "archetype": "surface",
+      "surface": "t-bar",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "lodges": {
+    "1047860478": {
+      "name": "Chalet d’accueil",
+      "description": "Near the T-bar on the north side of the hill. Approximate chalet location.",
+      "dining": "Fireplace, restaurant, bar and equipment rentals.",
+      "services": "295 route Bellevue · Sainte-Anne-des-Monts",
+      "url": "https://sadm-loisirs-culture-sports.ca/activites/centre-de-plein-air-hg/"
+    }
+  },
+  "places": {
+    "T-bar · Summit": {
+      "kind": "station",
+      "coordinates": [
+        49.09349,
+        -66.526038
+      ]
+    }
+  },
+  "roads": [
+    "Boulevard Sainte-Anne Est",
+    "Route Amable-Pelletier",
+    "Route Bellevue",
+    "Boulevard Sainte-Anne Ouest"
+  ],
+  "areas": [
+    {
+      "name": "Chalet",
+      "coordinates": [
+        49.0976,
+        -66.519014
+      ]
+    },
+    {
+      "name": "Summit",
+      "coordinates": [
+        49.09349,
+        -66.526038
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        35,
+        -5
+      ],
+      "elevation_m": 84.19354838709683,
+      "eye": [
+        1005,
+        697,
+        -789
+      ],
+      "icon": "peak",
+      "width_m": 1819,
+      "narrow": {
+        "target": [
+          35,
+          -5
+        ],
+        "elevation_m": 74.51612903225805,
+        "eye": [
+          1019,
+          751,
+          -800
+        ]
+      }
+    },
+    {
+      "name": "Chalet",
+      "target": [
+        286,
+        -298
+      ],
+      "elevation_m": 59.677419354838776,
+      "eye": [
+        225,
+        172,
+        130
+      ],
+      "icon": "camera",
+      "width_m": 390
+    },
+    {
+      "name": "Pitch",
+      "target": [
+        35,
+        -5
+      ],
+      "elevation_m": 132.58064516129036,
+      "eye": [
+        0,
+        1660,
+        540
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2182
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        35,
+        -5
+      ],
+      "elevation_m": 132.58064516129036,
+      "eye": [
+        0,
+        5600,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 7000
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        49.09349,
+        -66.526038
+      ],
+      "elevation_m": 202
+    },
+    "base": {
+      "coordinates": [
+        49.0976,
+        -66.519014
+      ],
+      "elevation_m": 60
+    },
+    "nws": null
+  }
+}

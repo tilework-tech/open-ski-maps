@@ -1,0 +1,244 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "northern-lights-ski-club",
+  "slug": "northern-lights-ski-club",
+  "name": "Northern Lights Ski Club",
+  "region": "Ice Coast",
+  "state": "Newfoundland and Labrador",
+  "country": "CA",
+  "website": "https://churchillfalls.ca/around-town/facilities/",
+  "center": [
+    53.5229,
+    -64.0195
+  ],
+  "bounds": [
+    -64.10996595848908,
+    53.46898975032276,
+    -63.9290340415109,
+    53.57681024967724
+  ],
+  "timezone": "America/Goose_Bay",
+  "projection": {
+    "origin": [
+      53.5229,
+      -64.0195
+    ],
+    "metersPerDegree": [
+      111296.09,
+      66323.29
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 351,
+    "base_m": 254
+  },
+  "stats": {
+    "lifts": 1,
+    "trails": 5,
+    "vertical_m": 97,
+    "trailLength_km": 2.4,
+    "easy": 0,
+    "intermediate": 3,
+    "advanced": 2,
+    "expert": 0,
+    "glades": 0,
+    "lit": 0,
+    "longestRun_m": 640
+  },
+  "nightSkiing": {
+    "available": null,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 30,
+      "cliffs": false,
+      "lidarShare": 0
+    }
+  },
+  "areas": [
+    {
+      "name": "Lodge",
+      "point": [
+        67,
+        -207
+      ]
+    },
+    {
+      "name": "Summit",
+      "point": [
+        51,
+        -240
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        -10,
+        26
+      ],
+      "elevation_m": 291.93548387096774,
+      "eye": [
+        -185,
+        658,
+        983
+      ],
+      "icon": "peak",
+      "width_m": 1497,
+      "narrow": {
+        "target": [
+          -12,
+          18
+        ],
+        "elevation_m": 294.51612903225805,
+        "eye": [
+          -155,
+          585,
+          977
+        ]
+      }
+    },
+    {
+      "name": "Lodge",
+      "target": [
+        67,
+        -207
+      ],
+      "elevation_m": 347.4193548387097,
+      "eye": [
+        -41,
+        131,
+        161
+      ],
+      "icon": "camera",
+      "width_m": 264
+    },
+    {
+      "name": "Pitch",
+      "target": [
+        -10,
+        8
+      ],
+      "elevation_m": 306.77419354838713,
+      "eye": [
+        -52,
+        1050,
+        296
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 1365
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        2,
+        0
+      ],
+      "elevation_m": 309.35483870967744,
+      "eye": [
+        0,
+        5600,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 7000
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        53.525056,
+        -64.018731
+      ],
+      "elevation_m": 351
+    },
+    "base": {
+      "coordinates": [
+        53.520708,
+        -64.020601
+      ],
+      "elevation_m": 255
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Forest gaps filled from ESA WorldCover 2021 v200",
+      "url": "https://esa-worldcover.org/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS",
+      "url": "https://registry.opendata.aws/terrain-tiles/"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Ground from NRCan MRDEM, 30 m. Contains information licensed under the Open Government Licence – Canada",
+      "url": "https://open.canada.ca/data/dataset/18752265-bda3-498c-a4ba-9dfe68cb98da",
+      "license": "OGL-Canada-2.0"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T17:41:46.916Z",
+    "by": "Wave 96 · convert/export.mjs",
+    "osm": "2026-12-27T17:32:36Z",
+    "elevation": [
+      "https://canelevation-dem.s3.ca-central-1.amazonaws.com/mrdem-30/mrdem-30-dtm.tif"
+    ],
+    "warnings": [
+      "Operations and waits are illustrative. Stream coverage may be incomplete. Check local closures and access.",
+      "30 m MRDEM only. No cliff estimates."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

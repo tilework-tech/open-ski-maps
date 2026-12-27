@@ -1,0 +1,10 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"1219918916","name":"Learning Area Run","difficulty":"novice","path":[[-84,-30],[-96,-30],[-147,-3],[-153,6]],"lit":false,"glade":false,"length_m":81,"drop_m":4,"maxSlope_deg":9},
+{"id":"1219918917","name":"Moderate Run","difficulty":"intermediate","path":[[-88,12],[-67,2],[-44,-12],[-7,-31],[20,-50],[33,-70],[45,-83],[60,-95],[85,-108],[98,-118],[107,-124],[114,-125],[116,-125],[118,-124]],"lit":false,"glade":false,"length_m":257,"drop_m":39,"maxSlope_deg":23},
+{"id":"1219918918","name":"Downsview Run","difficulty":"easy","path":[[-52,64],[-52,52],[-48,43],[-17,13],[19,-15],[51,-46],[71,-60],[87,-73],[94,-80],[104,-93],[118,-104],[128,-109]],"lit":false,"glade":false,"length_m":260,"drop_m":38,"maxSlope_deg":23},
+{"id":"1219918919","name":"Ottawa Run","difficulty":"easy","path":[[-28,87],[-19,92],[-4,89],[23,67],[53,43],[78,7],[101,-18],[123,-35],[135,-50],[145,-69],[149,-77],[150,-83]],"lit":false,"glade":false,"length_m":264,"drop_m":39,"maxSlope_deg":17}
+]
+}

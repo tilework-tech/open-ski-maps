@@ -1,0 +1,32 @@
+[
+  {
+    "id": "mount-pakenham-ski-hill-1",
+    "targetType": "lodge",
+    "targetId": "321388110",
+    "category": "tip",
+    "title": "Meeting at the base",
+    "body": "The runs return to the main lodge. Look for the cafeteria and lounge inside Clifford Lodge. The ski area lists three quads, a handle tow, a rope tow and a carpet.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T16:50:00Z"
+  },
+  {
+    "id": "mount-pakenham-ski-hill-2",
+    "targetType": "lodge",
+    "targetId": "321388110",
+    "category": "hazard",
+    "title": "Glades close at dusk",
+    "body": "Only designated glades are ski terrain. They are unlit and unpatrolled. Stay outside ribboned and fenced areas and check the posted openings before entering the trees.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T16:50:00Z"
+  },
+  {
+    "id": "mount-pakenham-ski-hill-3",
+    "targetType": "lodge",
+    "targetId": "321388110",
+    "category": "access",
+    "title": "Evening skiing",
+    "body": "Check Mount Pakenham’s daily conditions for evening hours. Only individually tagged sections light up on this map. The sample closures do not reflect today’s operations.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T16:50:00Z"
+  }
+]

@@ -1,0 +1,15 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"208645225","name":"Dream Maker","difficulty":"easy","path":[[-18,-42],[-52,-197]],"lit":false,"glade":false,"length_m":161,"drop_m":25,"maxSlope_deg":12},
+{"id":"208645226","name":"First Tracks Teaching Area","difficulty":"easy","path":[[27,-67],[4,-216]],"lit":false,"glade":false,"length_m":152,"drop_m":20,"maxSlope_deg":12},
+{"id":"208645230","name":"White Out","difficulty":"intermediate","path":[[-37,132],[-173,-140]],"lit":false,"glade":false,"length_m":308,"drop_m":46,"maxSlope_deg":14},
+{"id":"208645231","name":"Winter's Magic","difficulty":"intermediate","path":[[-12,98],[-114,-167]],"lit":true,"glade":false,"length_m":288,"drop_m":48,"maxSlope_deg":14},
+{"id":"455591643","name":"Skate Home","difficulty":"easy","path":[[73,-83],[26,-239]],"lit":false,"glade":false,"length_m":164,"drop_m":17,"maxSlope_deg":10},
+{"id":"455591857","name":"Richie's Ravine","difficulty":"advanced","path":[[46,164],[24,49],[18,-7],[15,-31],[17,-40],[20,-48]],"lit":false,"glade":false,"length_m":218,"drop_m":30,"maxSlope_deg":17},
+{"id":"455591858","name":"Nor' Easta","difficulty":"advanced","path":[[31,54],[50,36],[69,-2],[77,-42]],"lit":false,"glade":false,"length_m":112,"drop_m":23,"maxSlope_deg":19},
+{"id":"455591859","name":"East Bowl","difficulty":"advanced","path":[[40,112],[62,89],[84,65],[115,24]],"lit":false,"glade":false,"length_m":119,"drop_m":26,"maxSlope_deg":21},
+{"id":"455591860","name":"Snow Day","difficulty":"intermediate","path":[[44,179],[79,165],[124,144],[136,117],[137,80],[120,24],[77,-42],[61,-66]],"lit":false,"glade":false,"length_m":323,"drop_m":37,"maxSlope_deg":16}
+]
+}

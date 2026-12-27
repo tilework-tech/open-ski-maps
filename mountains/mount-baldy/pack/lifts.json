@@ -1,0 +1,9 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"561303368","name":"T-bar","path":[[151,1777],[597,1874]],"archetype":"surface","surface":"t-bar","seats":2,"detachable":false,"rise_m":128,"minutes":3.4,"estimated":true,"terminal":"plain"},
+{"id":"561303369","name":"Magic Carpet","path":[[85,1750],[204,1704]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":18,"minutes":3.1,"estimated":true,"terminal":"plain"},
+{"id":"1419299906","name":"Stanislav Express","path":[[77,1830],[127,1837],[193,1848],[359,1874],[431,1885],[485,1893],[549,1903],[608,1912]],"archetype":"quad","seats":4,"detachable":false,"rise_m":140,"minutes":4,"estimated":true,"terminal":"plain"}
+]
+}

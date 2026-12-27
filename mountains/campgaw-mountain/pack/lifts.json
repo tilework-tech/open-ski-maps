@@ -1,0 +1,11 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"80572857","name":"Chair Lift 2","path":[[108,-71],[89,-67],[11,-52],[-57,-38],[-122,-25],[-152,-19],[-165,-17],[-223,-5],[-281,6],[-313,12]],"archetype":"double","seats":2,"detachable":false,"rise_m":70,"minutes":3.2,"estimated":true,"terminal":"plain"},
+{"id":"80572858","name":"Chair Lift 1","path":[[126,-5],[80,5],[16,19],[-59,35],[-128,50],[-233,72],[-276,82],[-292,85]],"archetype":"double","seats":2,"detachable":false,"rise_m":73,"minutes":3.2,"estimated":true,"terminal":"plain"},
+{"id":"256627893","name":"Big Magic Carpet","path":[[87,105],[16,117]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":7,"minutes":1.7,"estimated":true,"terminal":"plain"},
+{"id":"256627895","name":"Mini Magic","path":[[129,95],[101,98]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":2,"minutes":0.7,"estimated":true,"terminal":"plain"},
+{"id":"693551544","name":"Mega Magic Carpet","path":[[84,60],[-15,82]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":9,"minutes":2.4,"estimated":true,"terminal":"plain"}
+]
+}

@@ -1,0 +1,7 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"759661782","name":"Kanc Rope Tow","path":[[-18,137],[12,91],[31,65],[44,46],[63,22],[89,-23],[119,-58]],"archetype":"surface","surface":"rope","seats":1,"detachable":false,"rise_m":75,"minutes":1.8,"estimated":true,"terminal":"plain"}
+]
+}

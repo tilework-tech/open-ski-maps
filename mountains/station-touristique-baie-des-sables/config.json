@@ -1,0 +1,177 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "station-touristique-baie-des-sables",
+  "name": "Station touristique Baie-des-Sables",
+  "slug": "station-touristique-baie-des-sables",
+  "region": "Ice Coast",
+  "state": "Québec",
+  "country": "CA",
+  "website": "https://www.baiedessables.com/",
+  "center": [
+    45.58808,
+    -70.9327
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -70.93551,
+    45.58645,
+    -70.93046,
+    45.58992
+  ],
+  "elevation": {
+    "summit_m": 460,
+    "base_m": 410
+  },
+  "lifts": {
+    "330915510": {
+      "name": "Arbalète",
+      "archetype": "surface",
+      "surface": "t-bar",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "786236044": null
+  },
+  "trails": {
+    "786236046": {
+      "glade": true
+    }
+  },
+  "lodges": {
+    "969179847": {
+      "name": "Pavillon Claude-Grondin",
+      "description": "Lakeside, across the road from the ski hill. Approximate location.",
+      "dining": "The warming room is upstairs from the ticket office.",
+      "services": "Lac-Mégantic · Estrie",
+      "url": "https://www.baiedessables.com/"
+    }
+  },
+  "places": {
+    "Sommet": {
+      "kind": "station",
+      "coordinates": [
+        45.587216,
+        -70.934814
+      ]
+    }
+  },
+  "roads": [
+    "Rue de la Baie-des-Sables",
+    "Boulevard Jean-Marie Tardif",
+    "Route 161",
+    "Chemin du Lac",
+    "Rue Principale"
+  ],
+  "areas": [
+    {
+      "name": "Chalet",
+      "coordinates": [
+        45.58844,
+        -70.928266
+      ]
+    },
+    {
+      "name": "Summit",
+      "coordinates": [
+        45.587216,
+        -70.934814
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        -13,
+        -19
+      ],
+      "elevation_m": 420.9677419354839,
+      "eye": [
+        272,
+        354,
+        -512
+      ],
+      "icon": "peak",
+      "width_m": 849,
+      "narrow": {
+        "target": [
+          -22,
+          -28
+        ],
+        "elevation_m": 417.741935483871,
+        "eye": [
+          309,
+          428,
+          -582
+        ]
+      }
+    },
+    {
+      "name": "Chalet",
+      "target": [
+        340,
+        -35
+      ],
+      "elevation_m": 400.32258064516134,
+      "eye": [
+        163,
+        150,
+        119
+      ],
+      "icon": "camera",
+      "width_m": 314
+    },
+    {
+      "name": "Pitch",
+      "target": [
+        -10,
+        -3
+      ],
+      "elevation_m": 433.8709677419355,
+      "eye": [
+        0,
+        1050,
+        195
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 1335
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        -10,
+        -3
+      ],
+      "elevation_m": 433.8709677419355,
+      "eye": [
+        0,
+        4600,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 5750
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        45.587216,
+        -70.934814
+      ],
+      "elevation_m": 460
+    },
+    "base": {
+      "coordinates": [
+        45.589106,
+        -70.931342
+      ],
+      "elevation_m": 412
+    },
+    "nws": null
+  }
+}

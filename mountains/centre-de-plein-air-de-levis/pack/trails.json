@@ -1,0 +1,15 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"1083885516","name":"Piste 7","difficulty":"novice","path":[[82,13],[73,38],[63,64],[54,89],[41,102],[34,113],[29,119],[19,132],[2,149],[-16,152],[-54,139],[-77,103],[-87,73],[-94,26],[-86,-18],[-81,-44],[-62,-82]],"lit":false,"glade":false,"length_m":457,"drop_m":39,"maxSlope_deg":14},
+{"id":"1083885517","name":"Piste 4","difficulty":"intermediate","path":[[41,102],[11,104],[-13,84],[-42,40],[-51,13],[-49,-12],[-49,-36],[-55,-57],[-62,-82]],"lit":false,"glade":false,"length_m":242,"drop_m":33,"maxSlope_deg":20},
+{"id":"1083885518","name":"Piste 3","difficulty":"intermediate","path":[[63,64],[45,65],[-8,37],[-29,10],[-49,-36]],"lit":false,"glade":false,"length_m":167,"drop_m":35,"maxSlope_deg":21},
+{"id":"1083885519","name":"Piste 2","difficulty":"advanced","path":[[82,13],[61,18],[26,12],[1,1],[-31,-25],[-55,-57]],"lit":false,"glade":false,"length_m":171,"drop_m":39,"maxSlope_deg":26},
+{"id":"1083885520","name":"Piste 5","difficulty":"novice","path":[[29,119],[15,124],[-7,123],[-40,111],[-61,90],[-94,26]],"lit":false,"glade":false,"length_m":176,"drop_m":24,"maxSlope_deg":15},
+{"id":"1083885522","name":"Sous-bois 4-S","difficulty":null,"path":[[34,113],[16,115],[-15,107],[-46,81],[-56,65],[-76,24],[-86,-18]],"lit":false,"glade":true,"length_m":201,"drop_m":26,"maxSlope_deg":20},
+{"id":"1083885523","name":"1 · La Dom Gauthier","difficulty":"advanced","path":[[82,13],[52,-2],[11,-28],[-16,-48],[-47,-59],[-62,-82]],"lit":false,"glade":false,"length_m":182,"drop_m":39,"maxSlope_deg":25},
+{"id":"1083885524","name":"Sous-bois 2-S","difficulty":null,"path":[[73,38],[64,46],[54,48],[36,38],[17,28],[-12,11],[-31,-25]],"lit":false,"glade":true,"length_m":143,"drop_m":34,"maxSlope_deg":26},
+{"id":"1083885525","name":"6 · Parc à neige","difficulty":null,"path":[[29,119],[7,134],[-6,137],[-31,133],[-46,124],[-60,111],[-73,90],[-94,26]],"lit":false,"glade":false,"length_m":196,"drop_m":24,"maxSlope_deg":12}
+]
+}

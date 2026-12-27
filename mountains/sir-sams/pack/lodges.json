@@ -1,0 +1,14 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"lodges": [
+{"id":"lodge-way-1375053924","name":"Sir Sam’s Chalet","point":[225,-261],"description":"Above the loading area, facing Eagle Lake.","dining":"Chalet Cafeteria and Eagle View Restaurant.","services":"Sir Sam’s Road, Eagle Lake","url":"https://www.sirsams.ca/"}
+],
+"places": [
+{"id":"station-365128239","name":"Summit","kind":"station","point":[153,129]}
+],
+"buildings": [
+{"name":"Sir Sam’s Chalet","path":[[208,-287],[202,-255],[218,-252],[218,-250],[231,-247],[231,-249],[248,-246],[252,-267],[218,-273],[221,-284],[208,-287]]},
+{"path":[[111,-192],[118,-205],[132,-198],[125,-184],[118,-188],[111,-192]]}
+]
+}

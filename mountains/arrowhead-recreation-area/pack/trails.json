@@ -1,0 +1,8 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"564151671","name":"Main Slope","difficulty":"easy","path":[[5,-92],[-122,-321]],"lit":true,"glade":false,"length_m":266,"drop_m":49,"maxSlope_deg":18},
+{"id":"564151673","name":"Ant Hill Terrain Park","difficulty":"easy","path":[[-92,-209],[-44,-83]],"lit":true,"glade":false,"length_m":138,"drop_m":29,"maxSlope_deg":18}
+]
+}

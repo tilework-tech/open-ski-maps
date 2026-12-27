@@ -1,0 +1,41 @@
+[
+  {
+    "id": "lively-ski-hill-1",
+    "targetType": "pin",
+    "category": "access",
+    "title": "First Avenue access",
+    "body": "Use the chalet ticket window at the base. Lively does not offer equipment rentals. Hiking and snowshoeing are prohibited on the hill.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T17:35:08Z",
+    "coordinates": [
+      46.431842,
+      -81.142973
+    ]
+  },
+  {
+    "id": "lively-ski-hill-2",
+    "targetType": "pin",
+    "category": "tip",
+    "title": "Replacement tow",
+    "body": "A platter tow from Capreol is replacing the T-bar. The line follows the older mapped alignment. Exact terminal positions and opening are unconfirmed. Check with the city before travelling.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T17:35:08Z",
+    "coordinates": [
+      46.431842,
+      -81.142973
+    ]
+  },
+  {
+    "id": "lively-ski-hill-3",
+    "targetType": "pin",
+    "category": "tip",
+    "title": "Evening sessions",
+    "body": "The city lists evening skiing when conditions allow. Check the conditions line at 705-688-3968. No individual run has a verified lighting tag.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T17:35:08Z",
+    "coordinates": [
+      46.431842,
+      -81.142973
+    ]
+  }
+]

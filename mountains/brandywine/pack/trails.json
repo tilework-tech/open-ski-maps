@@ -1,0 +1,15 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"498268544","name":"Frosty","difficulty":"novice","path":[[66,-81],[175,-50]],"lit":false,"glade":false,"length_m":114,"drop_m":11,"maxSlope_deg":7},
+{"id":"498268545","name":"J's Way","difficulty":"easy","path":[[58,-89],[4,-193]],"lit":false,"glade":false,"length_m":118,"drop_m":13,"maxSlope_deg":11},
+{"id":"498268546","name":"Easy Rider","difficulty":"easy","path":[[48,-27],[-1,-112],[-28,-180]],"lit":false,"glade":false,"length_m":172,"drop_m":18,"maxSlope_deg":14},
+{"id":"498268548","name":"Outer Limits","difficulty":"intermediate","path":[[90,168],[72,132],[51,87],[12,4],[-13,-40],[-17,-49],[-44,-110],[-65,-152],[-86,-192]],"lit":false,"glade":false,"length_m":404,"drop_m":53,"maxSlope_deg":11},
+{"id":"498268549","name":"Downdraft","difficulty":"intermediate","path":[[60,84],[82,57],[98,27],[110,12],[129,1],[156,-4],[196,-13],[214,-24]],"lit":false,"glade":false,"length_m":203,"drop_m":34,"maxSlope_deg":18},
+{"id":"498268550","name":"Regulator Johnston","difficulty":"advanced","path":[[85,135],[125,71],[152,40],[187,20],[229,-16]],"lit":false,"glade":false,"length_m":217,"drop_m":45,"maxSlope_deg":22},
+{"id":"498268551","name":"Champagne","difficulty":"advanced","path":[[132,163],[187,80],[245,-8]],"lit":false,"glade":false,"length_m":211,"drop_m":49,"maxSlope_deg":22},
+{"id":"498268552","name":"Grizzly","difficulty":"advanced","path":[[146,193],[203,142],[239,103],[278,55],[302,19]],"lit":false,"glade":false,"length_m":240,"drop_m":50,"maxSlope_deg":22},
+{"id":"498268553","name":"Shredder","difficulty":"intermediate","path":[[148,197],[295,116],[424,49]],"lit":false,"glade":false,"length_m":317,"drop_m":49,"maxSlope_deg":19}
+]
+}

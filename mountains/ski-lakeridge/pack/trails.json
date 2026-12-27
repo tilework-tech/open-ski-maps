@@ -1,0 +1,27 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"365103934","name":"Bail Out","difficulty":"advanced","path":[[34,16],[44,67],[46,73],[49,80],[61,87],[81,118],[95,144],[100,149],[107,152],[134,163],[141,165],[168,166]],"lit":false,"glade":false,"length_m":230,"drop_m":46,"maxSlope_deg":23},
+{"id":"365103940","name":"One Way","difficulty":"easy","path":[[-226,135],[-243,110],[-245,107],[-252,95],[-277,66],[-280,63],[-290,51],[-302,35],[-309,27]],"lit":false,"glade":false,"length_m":137,"drop_m":8,"maxSlope_deg":9},
+{"id":"365103944","name":"Highway","difficulty":"easy","path":[[-62,-154],[-82,-135],[-90,-123],[-92,-119],[-97,-103],[-98,-86],[-99,-79],[-97,-55],[-96,-44],[-96,-12],[-96,30],[-95,79],[-88,137],[-77,163],[-74,178],[-74,192],[-73,199],[-67,213],[-63,219],[-56,224],[-44,231],[-37,232],[-3,248],[18,255],[39,260],[69,253],[98,249],[162,231],[167,229],[170,225],[183,207],[218,202],[220,202],[242,192]],"lit":false,"glade":false,"length_m":727,"drop_m":76,"maxSlope_deg":19},
+{"id":"365103948","name":"Snowcross","difficulty":"intermediate","path":[[-58,-83],[-65,-70],[-67,-48],[-63,-27],[-50,7],[-44,30],[-37,134],[-28,154],[-18,166],[-7,175],[13,187],[15,189],[26,203],[63,232]],"lit":false,"glade":false,"length_m":369,"drop_m":49,"maxSlope_deg":22},
+{"id":"365103950","name":"Little Razors Edge","difficulty":null,"path":[[-96,-44],[-80,25],[-78,98],[-68,151],[-52,177],[-37,191],[12,226],[32,231],[63,232],[83,239],[98,249]],"lit":false,"glade":false,"length_m":403,"drop_m":48,"maxSlope_deg":10},
+{"id":"365103962","name":"Razors Edge","difficulty":null,"path":[[-18,-21],[-18,0],[-5,39],[5,107],[7,114],[19,133],[34,150],[69,176],[147,214],[160,223],[170,225]],"lit":false,"glade":false,"length_m":344,"drop_m":52,"maxSlope_deg":24},
+{"id":"365103963","name":"Rieky's Run","difficulty":"expert","path":[[-62,-154],[-58,-134],[-58,-83],[-35,-56],[-26,-33],[-18,-21],[34,16],[72,46],[118,97],[163,157],[168,166],[183,207]],"lit":false,"glade":false,"length_m":466,"drop_m":75,"maxSlope_deg":25},
+{"id":"365103971","name":"Valley Road","difficulty":"intermediate","path":[[-62,-154],[-42,-153],[-36,-151],[-28,-147],[-22,-143],[-5,-132],[11,-117],[17,-105],[20,-91],[18,-70],[22,-43],[27,-32],[36,-22],[45,-13],[63,-2],[111,28],[114,30],[154,53],[181,75],[182,77],[189,88],[190,125],[190,127],[203,158],[242,192]],"lit":false,"glade":false,"length_m":509,"drop_m":76,"maxSlope_deg":21},
+{"id":"878566257","name":"Freeway","difficulty":"advanced","path":[[-22,-143],[21,-132],[45,-120],[67,-105],[81,-91],[87,-74],[90,-58],[99,-44],[114,-25],[129,-11],[142,2],[155,19],[170,46],[182,77]],"lit":false,"glade":false,"length_m":325,"drop_m":53,"maxSlope_deg":24},
+{"id":"878566258","name":"Lower Chute","difficulty":"advanced","path":[[114,30],[124,52],[140,71],[159,91],[181,115],[190,125]],"lit":false,"glade":false,"length_m":127,"drop_m":32,"maxSlope_deg":27},
+{"id":"878566259","name":"Upper Chute","difficulty":"intermediate","path":[[-36,-151],[-29,-125],[-14,-105],[3,-88],[18,-70]],"lit":false,"glade":false,"length_m":102,"drop_m":21,"maxSlope_deg":21},
+{"id":"878566260","name":"Little Rogers Pass","difficulty":"easy","path":[[-211,200],[-192,203],[-168,205],[-149,207],[-129,215],[-103,228],[-54,255],[-27,266],[3,269],[29,271],[54,264],[69,253]],"lit":false,"glade":false,"length_m":300,"drop_m":18,"maxSlope_deg":8},
+{"id":"878566261","name":"Collector","difficulty":"easy","path":[[-95,79],[-114,102],[-152,116],[-202,128],[-226,135]],"lit":false,"glade":false,"length_m":148,"drop_m":15,"maxSlope_deg":12},
+{"id":"878566262","name":"Sunny Side","difficulty":"advanced","path":[[-92,-119],[-126,-109],[-192,-60],[-244,-17],[-276,6],[-286,24],[-302,35]],"lit":false,"glade":false,"length_m":270,"drop_m":49,"maxSlope_deg":19},
+{"id":"878566263","name":"Main Street","difficulty":"intermediate","path":[[-98,-86],[-234,12],[-290,51]],"lit":false,"glade":false,"length_m":240,"drop_m":43,"maxSlope_deg":18},
+{"id":"878566264","name":"Mogul Alley","difficulty":"expert","path":[[-97,-55],[-188,3],[-193,6],[-259,51],[-280,63]],"lit":false,"glade":false,"length_m":221,"drop_m":37,"maxSlope_deg":16},
+{"id":"878566265","name":"Banked Slalom","difficulty":null,"path":[[-96,-12],[-144,14],[-200,55],[-252,95]],"lit":false,"glade":false,"length_m":193,"drop_m":31,"maxSlope_deg":17},
+{"id":"878566266","name":"Short Cut","difficulty":"intermediate","path":[[-96,30],[-121,42],[-134,54],[-143,72],[-152,84],[-160,90],[-194,86],[-245,107]],"lit":false,"glade":false,"length_m":183,"drop_m":25,"maxSlope_deg":21},
+{"id":"878566267","name":"East Avenue","difficulty":"intermediate","path":[[-62,-154],[-61,-172],[-27,-182],[25,-197],[80,-210],[99,-214],[113,-212],[119,-208],[121,-207],[128,-198],[134,-183],[146,-152],[149,-131],[154,-85],[155,-69],[158,-51],[169,-16],[185,35],[192,65],[189,88]],"lit":false,"glade":false,"length_m":519,"drop_m":67,"maxSlope_deg":31},
+{"id":"878566268","name":"Bridge Trail","difficulty":"intermediate","path":[[-61,-172],[-67,-205],[-88,-245],[-93,-270],[-90,-282],[-76,-295],[-59,-304],[-47,-318],[-35,-338],[-15,-347],[13,-340],[35,-324],[60,-307],[84,-287],[98,-270],[107,-243],[119,-208]],"lit":false,"glade":false,"length_m":426,"drop_m":34,"maxSlope_deg":21},
+{"id":"1220662922","name":"Beginner's Area","difficulty":"novice","path":[[-105,156],[-206,180]],"lit":false,"glade":false,"length_m":104,"drop_m":8,"maxSlope_deg":7}
+]
+}

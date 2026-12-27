@@ -1,0 +1,13 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors · Approximate base roof from NRCan surface and terrain heights · Open Government Licence – Canada",
+"lodges": [
+{"id":"lodge-node-1410114376","name":"Main Chalet","point":[-149,-149],"description":"South of the rental area, on the Skyline side of the carpet. The outline is approximate.","dining":"Licensed chalet. Check the operator’s daily hours.","services":"Mount Evergreen Road · Kenora","url":"https://www.skikenora.ca/downhill/"}
+],
+"places": [
+{"id":"station-1220636981","name":"Summit","kind":"station","point":[115,102]}
+],
+"buildings": [
+{"name":"Main Chalet","path":[[-173,-151],[-137,-170],[-125,-147],[-160,-127],[-173,-151]]}
+]
+}

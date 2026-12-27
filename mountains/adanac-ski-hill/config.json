@@ -1,0 +1,197 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "adanac-ski-hill",
+  "name": "Adanac Ski Hill",
+  "slug": "adanac-ski-hill",
+  "region": "Ice Coast",
+  "state": "Ontario",
+  "country": "CA",
+  "website": "https://www.greatersudbury.ca/play/ski-hills/adanac-ski-hill/",
+  "center": [
+    46.50883,
+    -80.96034
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -80.96332,
+    46.50703,
+    -80.95722,
+    46.51112
+  ],
+  "elevation": {
+    "summit_m": 332,
+    "base_m": 260
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "lifts": {
+    "365178479": {
+      "name": "Beginner Carpet",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "1034012489": {
+      "name": "Adanac Quad",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "trails": {
+    "1034012495": {
+      "glade": true
+    },
+    "1049472636": {
+      "difficulty": null
+    }
+  },
+  "lodges": {
+    "221225066": {
+      "name": "Vale Chalet",
+      "description": "On the north side of the hill, near the beginner carpet.",
+      "dining": "Concession and equipment rentals at the base.",
+      "services": "744 Beatrice Crescent, Greater Sudbury",
+      "url": "https://www.greatersudbury.ca/play/ski-hills/adanac-ski-hill/"
+    }
+  },
+  "places": {
+    "Quad · Top": {
+      "kind": "station",
+      "coordinates": [
+        46.507607,
+        -80.960744
+      ]
+    }
+  },
+  "roads": [
+    "Highway 17",
+    "Maley Drive",
+    "Lorne Street",
+    "Barry Downe Road",
+    "Kingsway",
+    "Lansing Avenue",
+    "Beatrice Crescent",
+    "Lasalle Boulevard",
+    "Regent Street",
+    "Lloyd Street",
+    "Elm Street",
+    "Old Highway 17",
+    "Falconbridge Highway"
+  ],
+  "areas": [
+    {
+      "name": "Chalet",
+      "coordinates": [
+        46.51098,
+        -80.960262
+      ]
+    },
+    {
+      "name": "Top",
+      "coordinates": [
+        46.507607,
+        -80.960744
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        12,
+        -43
+      ],
+      "elevation_m": 291.93548387096774,
+      "eye": [
+        145,
+        494,
+        -634
+      ],
+      "icon": "peak",
+      "width_m": 1021,
+      "narrow": {
+        "target": [
+          12,
+          -43
+        ],
+        "elevation_m": 291.93548387096774,
+        "eye": [
+          169,
+          575,
+          -738
+        ]
+      }
+    },
+    {
+      "name": "Chalet",
+      "target": [
+        6,
+        -239
+      ],
+      "elevation_m": 262.90322580645164,
+      "eye": [
+        -120,
+        210,
+        -240
+      ],
+      "icon": "camera",
+      "width_m": 426
+    },
+    {
+      "name": "Pitch",
+      "target": [
+        12,
+        -43
+      ],
+      "elevation_m": 291.93548387096774,
+      "eye": [
+        135,
+        1390,
+        -590
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 1895
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        12,
+        -43
+      ],
+      "elevation_m": 291.93548387096774,
+      "eye": [
+        0,
+        6700,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 8375
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        46.507607,
+        -80.960744
+      ],
+      "elevation_m": 332
+    },
+    "base": {
+      "coordinates": [
+        46.509981,
+        -80.959949
+      ],
+      "elevation_m": 261
+    },
+    "nws": null
+  }
+}

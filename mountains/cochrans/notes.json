@@ -1,0 +1,32 @@
+[
+  {
+    "id": "cochrans-1",
+    "targetType": "lodge",
+    "targetId": "695812854",
+    "title": "From backyard to Olympics",
+    "body": "The Cochran family opened a backyard rope tow in 1961. Barbara Ann Cochran won Olympic slalom gold in 1972. The hill became America’s first 501(c)(3) ski area in 1998.",
+    "category": "tip",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T15:47:22+00:00"
+  },
+  {
+    "id": "cochrans-2",
+    "targetType": "lodge",
+    "targetId": "695812854",
+    "title": "Three surface lifts",
+    "body": "The hill has a T-bar, a rope tow and a handle tow. Ask staff about the right lift for a first lesson.",
+    "category": "access",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T15:47:22+00:00"
+  },
+  {
+    "id": "cochrans-3",
+    "targetType": "lodge",
+    "targetId": "695812854",
+    "title": "Evening sessions",
+    "body": "Check the schedule before heading out. No downhill way in this map has a verified lighting tag, so Night shows the slopes in moonlight.",
+    "category": "tip",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T15:47:22+00:00"
+  }
+]

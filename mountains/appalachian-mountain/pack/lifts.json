@@ -1,0 +1,12 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"256762813","name":"#1 Quad","path":[[-1,49],[13,85],[32,135],[44,167],[54,193],[58,204]],"archetype":"quad","seats":4,"detachable":false,"rise_m":36,"minutes":1.2,"estimated":true,"terminal":"plain"},
+{"id":"256762814","name":"#2 Double","path":[[-31,6],[-39,24],[-67,84],[-84,121],[-132,223],[-174,314],[-184,336]],"archetype":"double","seats":2,"detachable":false,"rise_m":78,"minutes":2.7,"estimated":true,"terminal":"plain"},
+{"id":"256762815","name":"#3 Quad","path":[[-72,51],[-89,84],[-112,131],[-138,184],[-161,231],[-196,302]],"archetype":"quad","seats":4,"detachable":false,"rise_m":75,"minutes":2.1,"estimated":true,"terminal":"plain"},
+{"id":"256762816","name":"Conveyor 1","path":[[10,-7],[101,20]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":10,"minutes":2.3,"estimated":true,"terminal":"plain"},
+{"id":"256762817","name":"Conveyor 2","path":[[-71,-19],[-55,-11]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":2,"minutes":0.4,"estimated":true,"terminal":"plain"},
+{"id":"256762818","name":"Handle Pull","path":[[-122,38],[-211,82]],"archetype":"surface","surface":"rope","seats":1,"detachable":false,"rise_m":12,"minutes":0.7,"estimated":true,"terminal":"plain"}
+]
+}

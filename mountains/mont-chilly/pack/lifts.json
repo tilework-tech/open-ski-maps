@@ -1,0 +1,7 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"402728574","name":"T-Bar · Mont Chilly","path":[[121,-186],[-227,-42]],"archetype":"surface","surface":"t-bar","seats":2,"detachable":false,"rise_m":121,"minutes":2.9,"estimated":true,"terminal":"plain"}
+]
+}

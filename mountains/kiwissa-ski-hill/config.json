@@ -1,0 +1,184 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "kiwissa-ski-hill",
+  "name": "Kiwissa Ski Hill",
+  "slug": "kiwissa-ski-hill",
+  "region": "Ice Coast",
+  "state": "Ontario",
+  "country": "CA",
+  "website": "https://www.manitouwadge.ca/recreation-and-culture/kiwissa-ski-hill/",
+  "center": [
+    49.13291,
+    -85.85136
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -85.85461,
+    49.13,
+    -85.84893,
+    49.13582
+  ],
+  "elevation": {
+    "summit_m": 446,
+    "base_m": 351
+  },
+  "lifts": {
+    "1220632617": {
+      "name": "T-Bar Tow Lift",
+      "archetype": "surface",
+      "surface": "t-bar",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "1220632618": {
+      "name": "Grip Tow Lift",
+      "archetype": "surface",
+      "surface": "rope",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "trails": {
+    "1220632623": {
+      "difficulty": "expert"
+    },
+    "1220632630": {
+      "difficulty": null
+    }
+  },
+  "lodges": {
+    "1580819828": {
+      "name": "Kiwissa warming area",
+      "description": "Near the foot of the Grip Tow. The pin marks a surveyed roof near the chalet symbol.",
+      "dining": "The township lists a warming trailer and fire pit. Check the opening notice before visiting.",
+      "services": "Manitouwadge, Ontario",
+      "url": "https://www.manitouwadge.ca/recreation-and-culture/kiwissa-ski-hill/"
+    }
+  },
+  "places": {
+    "Summit": {
+      "kind": "station",
+      "coordinates": [
+        49.134349,
+        -85.85295
+      ]
+    }
+  },
+  "roads": [
+    "Warbler Drive",
+    "Ohsweken Road"
+  ],
+  "areas": [
+    {
+      "name": "Base",
+      "coordinates": [
+        49.13032,
+        -85.851401
+      ]
+    },
+    {
+      "name": "Summit",
+      "coordinates": [
+        49.134349,
+        -85.85295
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        -10,
+        50
+      ],
+      "elevation_m": 376.4516129032258,
+      "eye": [
+        85,
+        553,
+        892
+      ],
+      "icon": "peak",
+      "width_m": 1316,
+      "narrow": {
+        "target": [
+          -15,
+          47
+        ],
+        "elevation_m": 380.9677419354839,
+        "eye": [
+          94,
+          612,
+          990
+        ]
+      }
+    },
+    {
+      "name": "Base",
+      "target": [
+        -3,
+        288
+      ],
+      "elevation_m": 351.2903225806452,
+      "eye": [
+        14,
+        138,
+        151
+      ],
+      "icon": "camera",
+      "width_m": 256
+    },
+    {
+      "name": "Pitch",
+      "target": [
+        -11,
+        47
+      ],
+      "elevation_m": 380.9677419354839,
+      "eye": [
+        23,
+        1020,
+        252
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 1314
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        -11,
+        47
+      ],
+      "elevation_m": 380.9677419354839,
+      "eye": [
+        0,
+        5600,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 7000
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        49.134349,
+        -85.85295
+      ],
+      "elevation_m": 446
+    },
+    "base": {
+      "coordinates": [
+        49.130563,
+        -85.851168
+      ],
+      "elevation_m": 351
+    },
+    "nws": null
+  }
+}
