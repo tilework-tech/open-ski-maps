@@ -1,0 +1,1129 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "mont-sauvage",
+  "name": "Mont Sauvage",
+  "slug": "mont-sauvage",
+  "region": "Ice Coast",
+  "state": "Québec",
+  "country": "CA",
+  "website": "https://www.journalacces.ca/sports/ski-mont-sauvage-tresor-bien-garde/",
+  "center": [
+    45.98954,
+    -74.16845
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -74.17152,
+    45.98599,
+    -74.16515,
+    45.99343
+  ],
+  "elevation": {
+    "summit_m": 505,
+    "base_m": 378
+  },
+  "lifts": {
+    "95596133": null,
+    "258790457": null,
+    "258790458": null,
+    "258790459": null,
+    "258791050": null,
+    "258791051": null,
+    "258791052": null,
+    "443109655": null,
+    "443109656": null,
+    "563727203": null,
+    "785464017": null,
+    "786073022": {
+      "name": "T-Bar · Mont Sauvage",
+      "archetype": "surface",
+      "surface": "t-bar",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "routes": {
+    "38278760": {
+      "name": "Chemin du Golf",
+      "kind": "tour"
+    },
+    "176777907": {
+      "name": "CCC",
+      "kind": "tour"
+    },
+    "460121273": {
+      "name": "Whizzard-Nord",
+      "kind": "tour"
+    },
+    "460121275": {
+      "name": "Whizzard-Nord",
+      "kind": "tour"
+    },
+    "463749070": {
+      "name": "Ski tour · OSM 463749070",
+      "kind": "tour"
+    },
+    "463749071": {
+      "name": "Ski tour · OSM 463749071",
+      "kind": "tour"
+    },
+    "463749086": {
+      "name": "Ski tour · OSM 463749086",
+      "kind": "tour"
+    },
+    "464739923": {
+      "name": "12-Mustafa",
+      "kind": "tour"
+    },
+    "464739931": {
+      "name": "1-Maple Leaf (Segment Nordique)",
+      "kind": "tour"
+    },
+    "464739933": {
+      "name": "Munson",
+      "kind": "tour"
+    },
+    "464739936": {
+      "name": "Cook",
+      "kind": "tour"
+    },
+    "464739938": {
+      "name": "Sheppard",
+      "kind": "tour"
+    },
+    "464763933": {
+      "name": "Munson",
+      "kind": "tour"
+    },
+    "464767326": {
+      "name": "4-Gillespie",
+      "kind": "tour"
+    },
+    "464792926": {
+      "name": "Ski tour · OSM 464792926",
+      "kind": "tour"
+    },
+    "464792927": {
+      "name": "Dix Lacs",
+      "kind": "tour"
+    },
+    "464800059": {
+      "name": "Lien Gillespie",
+      "kind": "tour"
+    },
+    "464837922": {
+      "name": "Whizzard",
+      "kind": "tour"
+    },
+    "464837923": {
+      "name": "Whizzard",
+      "kind": "tour"
+    },
+    "464839157": {
+      "name": "Stevenson",
+      "kind": "tour"
+    },
+    "467984471": {
+      "name": "14 Western",
+      "kind": "tour"
+    },
+    "467984474": {
+      "name": "Rapide Blanc",
+      "kind": "tour"
+    },
+    "467984477": {
+      "name": "Fleur-de-Lys",
+      "kind": "tour"
+    },
+    "467984486": {
+      "name": "CCC/Fleur-de-Lys",
+      "kind": "tour"
+    },
+    "467984490": {
+      "name": "Fleur-de-Lys (Ski)",
+      "kind": "tour"
+    },
+    "468162492": {
+      "name": "CCC",
+      "kind": "tour"
+    },
+    "468162493": {
+      "name": "CCC",
+      "kind": "tour"
+    },
+    "468555551": {
+      "name": "Maple Leaf",
+      "kind": "tour"
+    },
+    "468555552": {
+      "name": "Oxford-Cambridge",
+      "kind": "tour"
+    },
+    "468555553": {
+      "name": "Oxford-Cambridge/PTDN",
+      "kind": "tour"
+    },
+    "468555558": {
+      "name": "Oxford-Cambridge",
+      "kind": "tour"
+    },
+    "468555564": {
+      "name": "Oxford-Cambridge",
+      "kind": "tour"
+    },
+    "468555565": {
+      "name": "Oxford-Cambridge",
+      "kind": "tour"
+    },
+    "468561707": {
+      "name": "14 Western",
+      "kind": "tour"
+    },
+    "470062603": {
+      "name": "9-Pemberton",
+      "kind": "tour"
+    },
+    "470062606": {
+      "name": "13-Condor",
+      "kind": "tour"
+    },
+    "470078475": {
+      "name": "Lien Gillespie",
+      "kind": "tour"
+    },
+    "470333726": {
+      "name": "Oxford-Cambridge",
+      "kind": "tour"
+    },
+    "470333730": {
+      "name": "Oxford-Cambridge",
+      "kind": "tour"
+    },
+    "470333749": {
+      "name": "Oxford-Cambridge",
+      "kind": "tour"
+    },
+    "470333763": {
+      "name": "Oxford-Cambridge",
+      "kind": "tour"
+    },
+    "470333765": {
+      "name": "Oxford-Cambridge",
+      "kind": "tour"
+    },
+    "470757239": {
+      "name": "10-Iceberg",
+      "kind": "tour"
+    },
+    "473116697": {
+      "name": "Ski tour · OSM 473116697",
+      "kind": "tour"
+    },
+    "473116699": {
+      "name": "Grignon",
+      "kind": "tour"
+    },
+    "473116702": {
+      "name": "Sheppard",
+      "kind": "tour"
+    },
+    "473116704": {
+      "name": "Dix Lacs",
+      "kind": "tour"
+    },
+    "473116706": {
+      "name": "Dix Lacs",
+      "kind": "tour"
+    },
+    "473116709": {
+      "name": "Dix Lacs",
+      "kind": "tour"
+    },
+    "473116711": {
+      "name": "Dix Lacs",
+      "kind": "tour"
+    },
+    "473116716": {
+      "name": "Dix Lacs",
+      "kind": "tour"
+    },
+    "473116719": {
+      "name": "Dix Lacs",
+      "kind": "tour"
+    },
+    "473116722": {
+      "name": "Dix Lacs",
+      "kind": "tour"
+    },
+    "473116723": {
+      "name": "Dix Lacs",
+      "kind": "tour"
+    },
+    "473116726": {
+      "name": "Dix Lacs",
+      "kind": "tour"
+    },
+    "473116728": {
+      "name": "Dix Lacs",
+      "kind": "tour"
+    },
+    "473116730": {
+      "name": "Dix Lacs",
+      "kind": "tour"
+    },
+    "473116732": {
+      "name": "Dix Lacs",
+      "kind": "tour"
+    },
+    "473116734": {
+      "name": "1-Maple Leaf (Segment Nordique)",
+      "kind": "tour"
+    },
+    "473116737": {
+      "name": "1-Maple Leaf (Segment Nordique)",
+      "kind": "tour"
+    },
+    "473116741": {
+      "name": "Maple Leaf",
+      "kind": "tour"
+    },
+    "473116743": {
+      "name": "Maple Leaf",
+      "kind": "tour"
+    },
+    "473116747": {
+      "name": "Maple Leaf",
+      "kind": "tour"
+    },
+    "473116752": {
+      "name": "Munson",
+      "kind": "tour"
+    },
+    "473116755": {
+      "name": "Munson",
+      "kind": "tour"
+    },
+    "473116757": {
+      "name": "Munson",
+      "kind": "tour"
+    },
+    "473116759": {
+      "name": "Whizzard",
+      "kind": "tour"
+    },
+    "473116761": {
+      "name": "Thé des Bois",
+      "kind": "tour"
+    },
+    "473116764": {
+      "name": "Grignon",
+      "kind": "tour"
+    },
+    "473116766": {
+      "name": "Ski tour · OSM 473116766",
+      "kind": "tour"
+    },
+    "473116771": {
+      "name": "Ski tour · OSM 473116771",
+      "kind": "tour"
+    },
+    "473116773": {
+      "name": "Grignon",
+      "kind": "tour"
+    },
+    "473116780": {
+      "name": "Jack-Gauthier",
+      "kind": "tour"
+    },
+    "473116788": {
+      "name": "12-Mustafa (Segment Nordique)",
+      "kind": "tour"
+    },
+    "475719902": {
+      "name": "Fleur-de-Lys",
+      "kind": "tour"
+    },
+    "475719905": {
+      "name": "14 Western",
+      "kind": "tour"
+    },
+    "475719907": {
+      "name": "14 Western",
+      "kind": "tour"
+    },
+    "475719910": {
+      "name": "14 Western",
+      "kind": "tour"
+    },
+    "475719911": {
+      "name": "14 Western",
+      "kind": "tour"
+    },
+    "481847154": {
+      "name": "Ski tour · OSM 481847154",
+      "kind": "tour"
+    },
+    "481847165": {
+      "name": "Adéloise-Est",
+      "kind": "tour"
+    },
+    "481847168": {
+      "name": "Adéloise-Est",
+      "kind": "tour"
+    },
+    "481847174": {
+      "name": "Ski tour · OSM 481847174",
+      "kind": "tour"
+    },
+    "481847178": {
+      "name": "Ski tour · OSM 481847178",
+      "kind": "tour"
+    },
+    "482049783": {
+      "name": "Gillespie",
+      "kind": "tour"
+    },
+    "482049785": {
+      "name": "Gillespie",
+      "kind": "tour"
+    },
+    "542346766": {
+      "name": "Ski tour · OSM 542346766",
+      "kind": "tour"
+    },
+    "542346767": {
+      "name": "Ski tour · OSM 542346767",
+      "kind": "tour"
+    },
+    "551531421": {
+      "name": "Ski tour · OSM 551531421",
+      "kind": "tour"
+    },
+    "551531422": {
+      "name": "P'tite Dix Lacs",
+      "kind": "tour"
+    },
+    "551531423": {
+      "name": "P'tite Dix Lacs",
+      "kind": "tour"
+    },
+    "551531425": {
+      "name": "Ski tour · OSM 551531425",
+      "kind": "tour"
+    },
+    "551531426": {
+      "name": "P'tite Dix Lacs",
+      "kind": "tour"
+    },
+    "551531431": {
+      "name": "P'tite Dix Lacs",
+      "kind": "tour"
+    },
+    "551531433": {
+      "name": "P'tite Dix Lacs",
+      "kind": "tour"
+    },
+    "551531435": {
+      "name": "Dix Lacs",
+      "kind": "tour"
+    },
+    "551531438": {
+      "name": "Bélair",
+      "kind": "tour"
+    },
+    "551531439": {
+      "name": "Bélair",
+      "kind": "tour"
+    },
+    "551531440": {
+      "name": "Bélair",
+      "kind": "tour"
+    },
+    "551531442": {
+      "name": "Pont Gadou",
+      "kind": "tour"
+    },
+    "551531443": {
+      "name": "Stevenson",
+      "kind": "tour"
+    },
+    "551531445": {
+      "name": "Thé des Bois",
+      "kind": "tour"
+    },
+    "551531446": {
+      "name": "Pont Aben",
+      "kind": "tour"
+    },
+    "551709485": {
+      "name": "1-Maple Leaf (Segment Nordique)",
+      "kind": "tour"
+    },
+    "551709486": {
+      "name": "1-Maple Leaf (Segment Nordique)",
+      "kind": "tour"
+    },
+    "552435690": {
+      "name": "Oxford-Cambridge",
+      "kind": "tour"
+    },
+    "559427745": {
+      "name": "Létourneau",
+      "kind": "tour"
+    },
+    "560205345": {
+      "name": "hiver seulement ?",
+      "kind": "tour"
+    },
+    "560422316": {
+      "name": "Oxford-Cambridge",
+      "kind": "tour"
+    },
+    "560422321": {
+      "name": "La Couleuve",
+      "kind": "tour"
+    },
+    "560589635": {
+      "name": "Ski tour · OSM 560589635",
+      "kind": "tour"
+    },
+    "560589636": {
+      "name": "Ski tour · OSM 560589636",
+      "kind": "tour"
+    },
+    "560589639": {
+      "name": "Ski tour · OSM 560589639",
+      "kind": "tour"
+    },
+    "561082148": {
+      "name": "Ski tour · OSM 561082148",
+      "kind": "tour"
+    },
+    "561082153": {
+      "name": "Ski tour · OSM 561082153",
+      "kind": "tour"
+    },
+    "561581297": {
+      "name": "Colline",
+      "kind": "tour"
+    },
+    "561581302": {
+      "name": "Ski tour · OSM 561581302",
+      "kind": "tour"
+    },
+    "569042096": {
+      "name": "Parallèle",
+      "kind": "tour"
+    },
+    "569042097": {
+      "name": "Crazy Spénard",
+      "kind": "tour"
+    },
+    "569042099": {
+      "name": "Ski tour · OSM 569042099",
+      "kind": "tour"
+    },
+    "571044515": {
+      "name": "Western",
+      "kind": "tour"
+    },
+    "673392678": {
+      "name": "Western",
+      "kind": "tour"
+    },
+    "673392679": {
+      "name": "Western",
+      "kind": "tour"
+    },
+    "673392680": {
+      "name": "Fleur-de-Lys",
+      "kind": "tour"
+    },
+    "676307916": {
+      "name": "Western",
+      "kind": "tour"
+    },
+    "676307920": {
+      "name": "Ski tour · OSM 676307920",
+      "kind": "tour"
+    },
+    "676307921": {
+      "name": "Western",
+      "kind": "tour"
+    },
+    "676307927": {
+      "name": "Ski tour · OSM 676307927",
+      "kind": "tour"
+    },
+    "676307932": {
+      "name": "Western",
+      "kind": "tour"
+    },
+    "756365233": {
+      "name": "Adéloise-Est",
+      "kind": "tour"
+    },
+    "765682243": {
+      "name": "Létourneau (Ski)",
+      "kind": "tour"
+    },
+    "767202774": {
+      "name": "Ski tour · OSM 767202774",
+      "kind": "tour"
+    },
+    "772995512": {
+      "name": "Adéloise-Est",
+      "kind": "tour"
+    },
+    "775810523": {
+      "name": "Chap (Ski)",
+      "kind": "tour"
+    },
+    "779185696": {
+      "name": "Jack Gauthier",
+      "kind": "tour"
+    },
+    "779185697": {
+      "name": "Jack Gauthier",
+      "kind": "tour"
+    },
+    "779185698": {
+      "name": "Dix Lacs",
+      "kind": "tour"
+    },
+    "779185699": {
+      "name": "Dix Lacs",
+      "kind": "tour"
+    },
+    "782236481": {
+      "name": "Ski tour · OSM 782236481",
+      "kind": "tour"
+    },
+    "782237332": {
+      "name": "Ski Bobby",
+      "kind": "tour"
+    },
+    "782238837": {
+      "name": "Cook",
+      "kind": "tour"
+    },
+    "782841984": {
+      "name": "Chemin du Golf",
+      "kind": "tour"
+    },
+    "812997571": {
+      "name": "Ski tour · OSM 812997571",
+      "kind": "tour"
+    },
+    "841068896": {
+      "name": "Montée à Jules",
+      "kind": "tour"
+    },
+    "874807005": {
+      "name": "Ski tour · OSM 874807005",
+      "kind": "tour"
+    },
+    "876585065": {
+      "name": "Ski tour · OSM 876585065",
+      "kind": "tour"
+    },
+    "876585066": {
+      "name": "Ski tour · OSM 876585066",
+      "kind": "tour"
+    },
+    "892868222": {
+      "name": "Ski tour · OSM 892868222",
+      "kind": "tour"
+    },
+    "895236574": {
+      "name": "Ski tour · OSM 895236574",
+      "kind": "tour"
+    },
+    "895236575": {
+      "name": "Ski tour · OSM 895236575",
+      "kind": "tour"
+    },
+    "895236576": {
+      "name": "Ski tour · OSM 895236576",
+      "kind": "tour"
+    },
+    "895236577": {
+      "name": "Ski tour · OSM 895236577",
+      "kind": "tour"
+    },
+    "897347247": {
+      "name": "Oxford/Cambridge-PTDN",
+      "kind": "tour"
+    },
+    "897601519": {
+      "name": "Ski tour · OSM 897601519",
+      "kind": "tour"
+    },
+    "897601521": {
+      "name": "Ski tour · OSM 897601521",
+      "kind": "tour"
+    },
+    "897601522": {
+      "name": "Ski tour · OSM 897601522",
+      "kind": "tour"
+    },
+    "897601523": {
+      "name": "Ski tour · OSM 897601523",
+      "kind": "tour"
+    },
+    "897606439": {
+      "name": "Ski tour · OSM 897606439",
+      "kind": "tour"
+    },
+    "901381493": {
+      "name": "Ski tour · OSM 901381493",
+      "kind": "tour"
+    },
+    "1001914315": {
+      "name": "Ski tour · OSM 1001914315",
+      "kind": "tour"
+    },
+    "1017489400": {
+      "name": "Ti-Gilles",
+      "kind": "tour"
+    },
+    "1017490991": {
+      "name": "Dix lacs par les sommets",
+      "kind": "tour"
+    },
+    "1019884276": {
+      "name": "Souka",
+      "kind": "tour"
+    },
+    "1019884277": {
+      "name": "Ski tour · OSM 1019884277",
+      "kind": "tour"
+    },
+    "1019884278": {
+      "name": "Ski tour · OSM 1019884278",
+      "kind": "tour"
+    },
+    "1019884279": {
+      "name": "Ski tour · OSM 1019884279",
+      "kind": "tour"
+    },
+    "1019884280": {
+      "name": "Ski tour · OSM 1019884280",
+      "kind": "tour"
+    },
+    "1019884687": {
+      "name": "Ski tour · OSM 1019884687",
+      "kind": "tour"
+    },
+    "1125088320": {
+      "name": "Fleur-de-Lys",
+      "kind": "tour"
+    },
+    "1125088322": {
+      "name": "Fleur-de-Lys",
+      "kind": "tour"
+    },
+    "1128101840": {
+      "name": "Passe du Castor",
+      "kind": "tour"
+    },
+    "1128101841": {
+      "name": "Dix Lacs",
+      "kind": "tour"
+    },
+    "1128101842": {
+      "name": "Cook",
+      "kind": "tour"
+    },
+    "1128101843": {
+      "name": "Dix Lacs",
+      "kind": "tour"
+    },
+    "1128101844": {
+      "name": "Passe du Castor",
+      "kind": "tour"
+    },
+    "1128101845": {
+      "name": "Passe du Castor",
+      "kind": "tour"
+    },
+    "1128101847": {
+      "name": "Passe du Castor",
+      "kind": "tour"
+    },
+    "1128101850": {
+      "name": "Passe du Castor",
+      "kind": "tour"
+    },
+    "1130751867": {
+      "name": "Bidou",
+      "kind": "tour"
+    },
+    "1130751868": {
+      "name": "Scoubidou",
+      "kind": "tour"
+    },
+    "1132942675": {
+      "name": "Scoubidou 2",
+      "kind": "tour"
+    },
+    "1133921126": {
+      "name": "Ski tour · OSM 1133921126",
+      "kind": "tour"
+    },
+    "1133921127": {
+      "name": "Ski tour · OSM 1133921127",
+      "kind": "tour"
+    },
+    "1133921128": {
+      "name": "Ski tour · OSM 1133921128",
+      "kind": "tour"
+    },
+    "1133921129": {
+      "name": "Ski tour · OSM 1133921129",
+      "kind": "tour"
+    },
+    "1134350273": {
+      "name": "Bidou",
+      "kind": "tour"
+    },
+    "1138956667": {
+      "name": "Scoubidou to you and you and you",
+      "kind": "tour"
+    },
+    "1195656867": {
+      "name": "Maple Leaf",
+      "kind": "tour"
+    },
+    "1223997985": {
+      "name": "Adéloise-Est",
+      "kind": "tour"
+    },
+    "1224774044": {
+      "name": "Adéloise-Est",
+      "kind": "tour"
+    },
+    "1225773649": {
+      "name": "Cook",
+      "kind": "tour"
+    },
+    "1229079623": {
+      "name": "37-Défi",
+      "kind": "tour"
+    },
+    "1229214274": {
+      "name": "4-Gillespie",
+      "kind": "tour"
+    },
+    "1229215746": {
+      "name": "Ski tour · OSM 1229215746",
+      "kind": "tour"
+    },
+    "1229215747": {
+      "name": "Ski tour · OSM 1229215747",
+      "kind": "tour"
+    },
+    "1229215748": {
+      "name": "Ski tour · OSM 1229215748",
+      "kind": "tour"
+    },
+    "1229215749": {
+      "name": "Ski tour · OSM 1229215749",
+      "kind": "tour"
+    },
+    "1229215750": {
+      "name": "Stevenson",
+      "kind": "tour"
+    },
+    "1231262553": {
+      "name": "Montée à Jules",
+      "kind": "tour"
+    },
+    "1327695861": {
+      "name": "Ski tour · OSM 1327695861",
+      "kind": "tour"
+    },
+    "1327695862": {
+      "name": "Ski tour · OSM 1327695862",
+      "kind": "tour"
+    },
+    "1327695863": {
+      "name": "Ski tour · OSM 1327695863",
+      "kind": "tour"
+    },
+    "1327695864": {
+      "name": "Ski tour · OSM 1327695864",
+      "kind": "tour"
+    },
+    "1327695865": {
+      "name": "Bobette Express",
+      "kind": "tour"
+    },
+    "1327695866": {
+      "name": "Ski tour · OSM 1327695866",
+      "kind": "tour"
+    },
+    "1327695867": {
+      "name": "Ski tour · OSM 1327695867",
+      "kind": "tour"
+    },
+    "1327695868": {
+      "name": "Ski tour · OSM 1327695868",
+      "kind": "tour"
+    },
+    "1327695869": {
+      "name": "Ski tour · OSM 1327695869",
+      "kind": "tour"
+    },
+    "1352237400": {
+      "name": "La Serpentine",
+      "kind": "tour"
+    },
+    "1352237401": {
+      "name": "La Serpentine",
+      "kind": "tour"
+    },
+    "1465346262": {
+      "name": "Ski tour · OSM 1465346262",
+      "kind": "tour"
+    },
+    "1465346263": {
+      "name": "Ski tour · OSM 1465346263",
+      "kind": "tour"
+    },
+    "1465346264": {
+      "name": "Ski tour · OSM 1465346264",
+      "kind": "tour"
+    },
+    "1480921614": {
+      "name": "Ski tour · OSM 1480921614",
+      "kind": "tour"
+    },
+    "1480922451": {
+      "name": "Bobette Express",
+      "kind": "tour"
+    },
+    "1494425756": {
+      "name": "Bobette Express",
+      "kind": "tour"
+    },
+    "1568601592": {
+      "name": "Adéloise-Est",
+      "kind": "tour"
+    },
+    "1568601593": {
+      "name": "Adéloise-Est",
+      "kind": "tour"
+    }
+  },
+  "backcountry": {
+    "464739923": {
+      "accessLabel": "Private land · Nordic exception only · Check permission"
+    },
+    "464739931": {
+      "accessLabel": "Private land · Nordic exception only · Check permission"
+    },
+    "464739933": {
+      "accessLabel": "Private land · Nordic exception only · Check permission"
+    },
+    "464739938": {
+      "accessLabel": "Private land · Nordic exception only · Check permission"
+    },
+    "473116699": {
+      "accessLabel": "Private land · Nordic exception only · Check permission"
+    },
+    "473116730": {
+      "accessLabel": "Private land · Nordic exception only · Check permission"
+    },
+    "473116741": {
+      "accessLabel": "Private land · Nordic exception only · Check permission"
+    },
+    "473116757": {
+      "accessLabel": "Private land · Nordic exception only · Check permission"
+    },
+    "473116761": {
+      "accessLabel": "Private land · Nordic exception only · Check permission"
+    },
+    "473116766": {
+      "accessLabel": "Private land · Nordic exception only · Check permission"
+    },
+    "473116771": {
+      "accessLabel": "Private land · Nordic exception only · Check permission"
+    },
+    "473116788": {
+      "accessLabel": "Private land · Nordic exception only · Check permission"
+    },
+    "475719910": {
+      "accessLabel": "Private land · Nordic exception only · Check permission"
+    },
+    "551531421": {
+      "accessLabel": "Private land · Nordic exception only · Check permission"
+    },
+    "551531422": {
+      "accessLabel": "Private land · Nordic exception only · Check permission"
+    },
+    "551531425": {
+      "accessLabel": "Private land · Nordic exception only · Check permission"
+    },
+    "551531426": {
+      "accessLabel": "Private land · Nordic exception only · Check permission"
+    },
+    "551531445": {
+      "accessLabel": "Private land · Nordic exception only · Check permission"
+    },
+    "551531446": {
+      "accessLabel": "Private land · Nordic exception only · Check permission"
+    },
+    "782236481": {
+      "accessLabel": "Private land · Nordic exception only · Check permission"
+    },
+    "1001914315": {
+      "accessLabel": "Private land · Nordic exception only · Check permission"
+    },
+    "1465346262": {
+      "accessLabel": "Private terrain · Permission required"
+    },
+    "1465346263": {
+      "accessLabel": "Private terrain · Permission required"
+    },
+    "1465346264": {
+      "accessLabel": "Private terrain · Permission required"
+    }
+  },
+  "lodges": {
+    "1433495003": {
+      "name": "Station de départ",
+      "description": "Private T-bar entry at the Val-Morin end of the hill.",
+      "dining": "This is a mapped lift station. No public lodge, food service or current lift operation has been verified.",
+      "services": "Private property · Permission required",
+      "url": "https://www.journalacces.ca/sports/ski-mont-sauvage-tresor-bien-garde/"
+    }
+  },
+  "places": {
+    "Lift landing": {
+      "kind": "station",
+      "coordinates": [
+        45.988154,
+        -74.167508
+      ]
+    }
+  },
+  "roads": [
+    "Boulevard Labelle",
+    "Route 117",
+    "2e Avenue",
+    "Boulevard de Sainte-Adèle"
+  ],
+  "areas": [
+    {
+      "name": "Base",
+      "coordinates": [
+        45.992887,
+        -74.168695
+      ]
+    },
+    {
+      "name": "Summit",
+      "coordinates": [
+        45.988154,
+        -74.167508
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        0,
+        0
+      ],
+      "elevation_m": 369.35483870967744,
+      "eye": [
+        -200,
+        750,
+        -1190
+      ],
+      "icon": "peak",
+      "width_m": 1776,
+      "narrow": {
+        "target": [
+          0,
+          0
+        ],
+        "elevation_m": 369.35483870967744,
+        "eye": [
+          -214,
+          802,
+          -1273
+        ]
+      }
+    },
+    {
+      "name": "Base",
+      "target": [
+        -20,
+        -369
+      ],
+      "elevation_m": 379.03225806451616,
+      "eye": [
+        -54,
+        189,
+        -321
+      ],
+      "icon": "camera",
+      "width_m": 471
+    },
+    {
+      "name": "Pitch",
+      "target": [
+        0,
+        0
+      ],
+      "elevation_m": 435.1612903225806,
+      "eye": [
+        0,
+        1600,
+        620
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2145
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        0,
+        0
+      ],
+      "elevation_m": 435.1612903225806,
+      "eye": [
+        0,
+        5600,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 7000
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        45.988154,
+        -74.167508
+      ],
+      "elevation_m": 505
+    },
+    "base": {
+      "coordinates": [
+        45.992887,
+        -74.168695
+      ],
+      "elevation_m": 380
+    },
+    "nws": null
+  }
+}

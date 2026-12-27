@@ -1,0 +1,7 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"582019958","name":"Télésiège triple","path":[[-6,105],[11,72],[22,50],[51,-17],[79,-80],[87,-98],[92,-108]],"archetype":"triple","seats":3,"detachable":false,"rise_m":47,"minutes":1.7,"estimated":true,"terminal":"plain"}
+]
+}

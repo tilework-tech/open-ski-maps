@@ -1,0 +1,11 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"1337776000","name":"Learning Area","area":true,"difficulty":"novice","path":[[-17,2],[-9,-6],[-6,-1],[-14,5],[-17,2]],"lit":false,"glade":false},
+{"id":"1584630124","name":"Alpine","difficulty":"easy","path":[[-86,232],[-89,237],[-87,242],[-71,251],[-37,265],[-29,264],[-23,259],[-19,252],[-18,237],[-20,224],[-20,212],[-14,183],[-10,163],[1,121],[2,86],[3,67]],"lit":false,"glade":false,"length_m":281,"drop_m":30,"maxSlope_deg":19},
+{"id":"1584630125","name":"Champlain","difficulty":"easy","path":[[-89,237],[-109,226],[-124,213],[-128,199],[-131,184],[-133,171],[-133,157],[-129,145],[-117,121],[-112,112],[-88,71],[-73,58],[-41,41],[-10,29],[-3,29],[6,36],[11,43],[9,51],[9,52],[3,67]],"lit":false,"glade":false,"length_m":341,"drop_m":29,"maxSlope_deg":18},
+{"id":"1584630126","name":"Snow Bowl","difficulty":"intermediate","path":[[-131,184],[-82,163],[-66,155],[-50,143],[-35,128],[2,86]],"lit":false,"glade":false,"length_m":171,"drop_m":26,"maxSlope_deg":18},
+{"id":"1584630127","name":"Fox Run","difficulty":"advanced","path":[[-117,121],[-89,113],[-65,100],[-48,91],[-14,65],[-3,55],[9,51]],"lit":false,"glade":false,"length_m":148,"drop_m":22,"maxSlope_deg":22}
+]
+}

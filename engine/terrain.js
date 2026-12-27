@@ -83,8 +83,12 @@ const coverMaps = ({ kind, size, data, half }) =>
       ]
     : [plainMap(data, size), null];
 const createCanvas = () => document.createElement("canvas");
-const litMap = ({ size, pixels }) =>
-  sampled(new T.DataTexture(pixels, size, size, T.RedFormat), true);
+const litMap = (levels) => {
+  const [{ data, width, height }] = levels,
+    texture = new T.DataTexture(data, width, height, T.RedFormat);
+  texture.mipmaps = levels;
+  return sampled(texture, false);
+};
 function sampled(texture, mipmaps) {
   Object.assign(texture, {
     generateMipmaps: mipmaps,
@@ -233,7 +237,6 @@ ${warns ? " vec3 steep=texture2D(steepMap,uv0).rgb*vec3(31./30.,1.,1.);\n vec2 d
  tone=mix(tone,woodsDark+sun*.22,rock*.7);
  if(night){
  tone+=smoothstep(.68,1.,sun)*vec3(.08,.1,.13)*(1.-timber);
-${nightRuns ? " tone=mix(tone,vec3(1.6,1.35,.81),texture2D(lights,uv0).r*trailsOn);" : ""}
  }
  `
      : tree
@@ -261,6 +264,8 @@ ${warns ? " if(max(danger.r,danger.g)>.09)discard;" : ""}
  ${
    near
      ? `
+ // Lamps shine through haze and fog, so they come after both.
+${nightRuns ? " if(night)tone=mix(tone,vec3(1.6,1.35,.81),texture2D(lights,uv0).r*trailsOn);" : ""}
  if(night)tone=mix(tone,vec3(1.65,.84,.33),mask.g);
  vec3 heat=danger.r>.71?vec3(1.29,.095,.22):vec3(1.27,.49,.065);
  heat=mix(heat,vec3(1.28,1.02,.23),smoothstep(.1,.65,danger.g));

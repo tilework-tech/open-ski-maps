@@ -1,0 +1,8 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"768275154","name":"Val Bialas Chair Lift","path":[[-38,19],[-31,84],[-25,146],[-19,198],[-16,226],[-13,256],[-9,297],[-3,357],[4,420],[11,487],[12,498]],"archetype":"double","seats":2,"detachable":false,"rise_m":77,"minutes":3.6,"estimated":true,"terminal":"plain"},
+{"id":"1333662833","name":"Big Tow","path":[[81,92],[139,266]],"archetype":"surface","surface":"rope","seats":1,"detachable":false,"rise_m":39,"minutes":1.4,"estimated":true,"terminal":"plain"}
+]
+}

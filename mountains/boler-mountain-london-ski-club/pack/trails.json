@@ -1,0 +1,21 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"275134557","name":"Hill 55","difficulty":"advanced","path":[[-76,232],[-68,129],[-70,73]],"lit":false,"glade":false,"length_m":163,"drop_m":33,"maxSlope_deg":19},
+{"id":"275134558","name":"J.S.","difficulty":"advanced","path":[[-93,241],[-108,211],[-122,160],[-130,107],[-138,39]],"lit":false,"glade":false,"length_m":212,"drop_m":37,"maxSlope_deg":19},
+{"id":"275134559","name":"Rub-a-dub","difficulty":"intermediate","path":[[-97,243],[-140,209],[-153,191],[-171,106],[-179,35]],"lit":false,"glade":false,"length_m":238,"drop_m":35,"maxSlope_deg":19},
+{"id":"275134560","name":"Rusty's Run","difficulty":"advanced","path":[[-58,238],[-11,171],[21,98]],"lit":false,"glade":false,"length_m":165,"drop_m":32,"maxSlope_deg":22},
+{"id":"275134561","name":"Elbow","difficulty":"easy","path":[[-41,274],[-10,287],[30,296],[53,292],[71,278],[84,259],[94,228],[102,204],[101,174],[95,137]],"lit":false,"glade":false,"length_m":272,"drop_m":33,"maxSlope_deg":16},
+{"id":"1020326890","name":"Willie's Bowl","difficulty":"novice","path":[[-245,123],[-251,43]],"lit":false,"glade":false,"length_m":81,"drop_m":8,"maxSlope_deg":8},
+{"id":"1020326891","name":"Easy Street","difficulty":"easy","path":[[-91,259],[-126,258],[-147,249],[-157,235],[-166,224],[-199,178],[-206,164],[-210,149],[-209,137],[-197,100],[-188,62],[-185,36]],"lit":false,"glade":false,"length_m":296,"drop_m":35,"maxSlope_deg":13},
+{"id":"1020326892","name":"Apple Jack","difficulty":"easy","path":[[-147,249],[-192,226],[-245,199],[-260,187],[-290,138],[-301,106],[-312,63]],"lit":false,"glade":false,"length_m":266,"drop_m":21,"maxSlope_deg":15},
+{"id":"1020326893","name":"Spriet Street","difficulty":"intermediate","path":[[-328,366],[-281,362],[-232,337],[-195,316],[-162,293],[-150,275],[-146,260],[-147,249]],"lit":false,"glade":false,"length_m":236,"drop_m":35,"maxSlope_deg":24},
+{"id":"1020326894","name":"Wayne's Way","difficulty":"expert","path":[[-331,345],[-281,277],[-264,242],[-258,210],[-260,187]],"lit":false,"glade":false,"length_m":187,"drop_m":52,"maxSlope_deg":26},
+{"id":"1020326895","name":"Dedication Trail","difficulty":"advanced","path":[[-359,352],[-367,85]],"lit":false,"glade":false,"length_m":273,"drop_m":57,"maxSlope_deg":26},
+{"id":"1020326896","name":"Red's Run","difficulty":"intermediate","path":[[-366,356],[-410,334],[-439,307],[-453,284],[-468,237],[-470,192],[-449,160],[-422,135],[-375,81]],"lit":false,"glade":false,"length_m":361,"drop_m":55,"maxSlope_deg":19},
+{"id":"1020326897","name":"Kennedy Kruzer","difficulty":"intermediate","path":[[-363,353],[-412,259],[-420,226],[-420,193],[-410,159],[-394,123],[-372,85]],"lit":false,"glade":false,"length_m":298,"drop_m":57,"maxSlope_deg":22},
+{"id":"1020326898","name":"Big Dip","difficulty":"advanced","path":[[-34,262],[94,228]],"lit":false,"glade":false,"length_m":136,"drop_m":29,"maxSlope_deg":21},
+{"id":"1020326899","name":"Double Dip","difficulty":"intermediate","path":[[-56,241],[-35,222],[2,206],[82,135]],"lit":false,"glade":false,"length_m":179,"drop_m":31,"maxSlope_deg":18}
+]
+}

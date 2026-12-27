@@ -43,15 +43,8 @@ export function cluster<T extends Point>(points: T[], radius: number) {
   }
   return groups.filter((g) => !g.merged).map(({ x, y, members }) => ({ x, y, members }))
 }
-export function distance([lon, lat]: number[], [lng, y]: number[]) {
-  const rad = Math.PI / 180
-  const term =
-    Math.sin(((lat - y) * rad) / 2) ** 2 +
-    Math.cos(lat * rad) * Math.cos(y * rad) * Math.sin(((lon - lng) * rad) / 2) ** 2
-  return 7917.6 * Math.asin(Math.sqrt(term))
-}
 export type SortKey =
-  'name' | 'state' | 'status' | 'vertical' | 'trails' | 'lifts' | 'glades' | 'night' | 'miles'
+  'name' | 'state' | 'status' | 'vertical' | 'trails' | 'lifts' | 'glades' | 'night'
 export interface Filters {
   q?: string
   region?: string
@@ -68,7 +61,7 @@ const normalize = (s: string) =>
     .toLowerCase()
     .trim()
 export function selectMountains(rows: Mountain[], f: Filters) {
-  const key = f.sort ?? 'miles'
+  const key = f.sort ?? 'name'
   return rows
     .filter(
       (m) =>

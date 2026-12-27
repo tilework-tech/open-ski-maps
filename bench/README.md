@@ -99,5 +99,7 @@ Findings:
 
 - The shader's `cos` and `sin` are approximate. Turning trees with them moved enough pixels to fail the 0.05% limit, so the script computes the angles.
 - A 16-bit shadow depth in place of 24-bit changed a further 0.004% of pixels in the worst scene.
-- v1 did not leak. The memory left after closing levels off at 6.7 MB after 14 visits, and at 7.4 MB in pass 2, which has more code to keep compiled.
+- v1 did not leak. The memory left after closing levels off at 7.0 MB after 14 visits ([raw results](pass-2/visits-v1.json)), and at 7.9 MB in pass 2 ([raw results](pass-2/visits-pass2.json)), which has more code to keep compiled. Both come from one run with `--stages switch` and 14 mountains in `--switch`.
 - From Pass 1: drawing four neighboring forest blocks at once cut draw calls by 47%, but orbiting got 6 to 8% slower.
+
+Since pass 2, bloom also runs while the map moves, so that night lights do not flicker. In software rendering a night drag on Bolton Valley went from 417 to 433 ms per frame on desktop, and stayed near 270 ms on the phone profile (2 runs each). Clear and overcast days have no bloom.

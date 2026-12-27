@@ -1,0 +1,255 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "chicopee",
+  "slug": "chicopee",
+  "name": "Chicopee",
+  "region": "Ice Coast",
+  "state": "Ontario",
+  "country": "CA",
+  "website": "https://www.discoverchicopee.com/",
+  "center": [
+    43.4345,
+    -80.42029
+  ],
+  "bounds": [
+    -80.49439701052319,
+    43.38049508555279,
+    -80.3461829894768,
+    43.48850491444721
+  ],
+  "timezone": "America/Toronto",
+  "projection": {
+    "origin": [
+      43.4345,
+      -80.42029
+    ],
+    "metersPerDegree": [
+      111101,
+      80964
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 373,
+    "base_m": 317
+  },
+  "stats": {
+    "lifts": 6,
+    "trails": 14,
+    "vertical_m": 56,
+    "trailLength_km": 3.2,
+    "easy": 3,
+    "intermediate": 6,
+    "advanced": 4,
+    "expert": 0,
+    "glades": 0,
+    "areas": 0,
+    "lit": 14,
+    "longestRun_m": 344
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Chalet",
+      "point": [
+        166,
+        -168
+      ]
+    },
+    {
+      "name": "Top",
+      "point": [
+        -94,
+        136
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        -15,
+        -14
+      ],
+      "elevation_m": 339.03225806451616,
+      "eye": [
+        335,
+        632,
+        -643
+      ],
+      "icon": "peak",
+      "width_m": 1202,
+      "narrow": {
+        "target": [
+          -15,
+          -14
+        ],
+        "elevation_m": 339.03225806451616,
+        "eye": [
+          508,
+          959,
+          -976
+        ]
+      }
+    },
+    {
+      "name": "Chalet",
+      "target": [
+        161,
+        -167
+      ],
+      "elevation_m": 317.0967741935484,
+      "eye": [
+        -120,
+        210,
+        -240
+      ],
+      "icon": "camera",
+      "width_m": 426
+    },
+    {
+      "name": "Pitch",
+      "target": [
+        -15,
+        -14
+      ],
+      "elevation_m": 339.03225806451616,
+      "eye": [
+        310,
+        1390,
+        -595
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 1929
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        5,
+        35
+      ],
+      "elevation_m": 339.03225806451616,
+      "eye": [
+        0,
+        6700,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 8375
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        43.433276,
+        -80.421451
+      ],
+      "elevation_m": 371
+    },
+    "base": {
+      "coordinates": [
+        43.435004,
+        -80.418252
+      ],
+      "elevation_m": 318
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Lidar from NRCan HRDEM. Contains information licensed under the Open Government Licence – Canada",
+      "url": "https://open.canada.ca/data/dataset/957782bf-847c-4644-a757-e383c0057995",
+      "license": "OGL-Canada-2.0"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS",
+      "url": "https://registry.opendata.aws/terrain-tiles/"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Lidar gaps filled from the Ontario DTM. Contains information licensed under the Open Government Licence – Ontario",
+      "url": "https://data.ontario.ca/dataset/ontario-digital-terrain-model-lidar-derived",
+      "license": "Open Government Licence – Ontario"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T16:45:00.000Z",
+    "by": "convert/convert.mjs",
+    "osm": "2026-12-27T16:45:00Z",
+    "elevation": [
+      "https://canelevation-dem.s3.ca-central-1.amazonaws.com/hrdem-lidar/ON-Lake_Erie_Fall_2017-1m-dtm.tif",
+      "https://canelevation-dem.s3.ca-central-1.amazonaws.com/hrdem-lidar/ON-Lake_Erie_2018-1m-dtm.tif",
+      "https://ws.geoservices.lrc.gov.on.ca/arcgis5/rest/services/Elevation/Ontario_DTM_LidarDerived/ImageServer/exportImage?bbox=548000%2C4806942%2C549228%2C4807002&bboxSR=26917&imageSR=26917&size=1228%2C60&format=tiff&pixelType=F32&interpolation=RSP_BilinearInterpolation&f=image",
+      "https://ws.geoservices.lrc.gov.on.ca/arcgis5/rest/services/Elevation/Ontario_DTM_LidarDerived/ImageServer/exportImage?bbox=549230%2C4806998%2C550630%2C4807002&bboxSR=26917&imageSR=26917&size=1400%2C4&format=tiff&pixelType=F32&interpolation=RSP_BilinearInterpolation&f=image",
+      "https://ws.geoservices.lrc.gov.on.ca/arcgis5/rest/services/Elevation/Ontario_DTM_LidarDerived/ImageServer/exportImage?bbox=550630%2C4806998%2C552028%2C4807002&bboxSR=26917&imageSR=26917&size=1398%2C4&format=tiff&pixelType=F32&interpolation=RSP_BilinearInterpolation&f=image",
+      "https://ws.geoservices.lrc.gov.on.ca/arcgis5/rest/services/Elevation/Ontario_DTM_LidarDerived/ImageServer/exportImage?bbox=552032%2C4806998%2C553002%2C4807996&bboxSR=26917&imageSR=26917&size=970%2C998&format=tiff&pixelType=F32&interpolation=RSP_BilinearInterpolation&f=image",
+      "https://ws.geoservices.lrc.gov.on.ca/arcgis5/rest/services/Elevation/Ontario_DTM_LidarDerived/ImageServer/exportImage?bbox=544000%2C4805958%2C545028%2C4806002&bboxSR=26917&imageSR=26917&size=1028%2C44&format=tiff&pixelType=F32&interpolation=RSP_BilinearInterpolation&f=image",
+      "https://ws.geoservices.lrc.gov.on.ca/arcgis5/rest/services/Elevation/Ontario_DTM_LidarDerived/ImageServer/exportImage?bbox=545032%2C4805998%2C546430%2C4806002&bboxSR=26917&imageSR=26917&size=1398%2C4&format=tiff&pixelType=F32&interpolation=RSP_BilinearInterpolation&f=image",
+      "https://ws.geoservices.lrc.gov.on.ca/arcgis5/rest/services/Elevation/Ontario_DTM_LidarDerived/ImageServer/exportImage?bbox=546438%2C4805998%2C546952%2C4806002&bboxSR=26917&imageSR=26917&size=514%2C4&format=tiff&pixelType=F32&interpolation=RSP_BilinearInterpolation&f=image",
+      "https://ws.geoservices.lrc.gov.on.ca/arcgis5/rest/services/Elevation/Ontario_DTM_LidarDerived/ImageServer/exportImage?bbox=547918%2C4806000%2C548000%2C4806060&bboxSR=26917&imageSR=26917&size=82%2C60&format=tiff&pixelType=F32&interpolation=RSP_BilinearInterpolation&f=image",
+      "https://ws.geoservices.lrc.gov.on.ca/arcgis5/rest/services/Elevation/Ontario_DTM_LidarDerived/ImageServer/exportImage?bbox=540830%2C4804998%2C542228%2C4805002&bboxSR=26917&imageSR=26917&size=1398%2C4&format=tiff&pixelType=F32&interpolation=RSP_BilinearInterpolation&f=image",
+      "https://ws.geoservices.lrc.gov.on.ca/arcgis5/rest/services/Elevation/Ontario_DTM_LidarDerived/ImageServer/exportImage?bbox=542230%2C4804998%2C543624%2C4805002&bboxSR=26917&imageSR=26917&size=1394%2C4&format=tiff&pixelType=F32&interpolation=RSP_BilinearInterpolation&f=image",
+      "https://ws.geoservices.lrc.gov.on.ca/arcgis5/rest/services/Elevation/Ontario_DTM_LidarDerived/ImageServer/exportImage?bbox=543632%2C4804996%2C544000%2C4805092&bboxSR=26917&imageSR=26917&size=368%2C96&format=tiff&pixelType=F32&interpolation=RSP_BilinearInterpolation&f=image"
+    ],
+    "warnings": [
+      "Streams may be incomplete. Terrain analysis is unverified."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

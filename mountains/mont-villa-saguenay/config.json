@@ -1,0 +1,185 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "mont-villa-saguenay",
+  "name": "Mont Villa Saguenay",
+  "slug": "mont-villa-saguenay",
+  "region": "Ice Coast",
+  "state": "Québec",
+  "country": "CA",
+  "website": "https://parcdunerivealautre.ca/activites/ski-alpin",
+  "center": [
+    48.54748,
+    -71.63082
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -71.63288,
+    48.54499,
+    -71.62887,
+    48.5486
+  ],
+  "elevation": {
+    "summit_m": 121,
+    "base_m": 67
+  },
+  "lifts": {
+    "588520203": null,
+    "588520209": {
+      "name": "T-bar · Est",
+      "archetype": "surface",
+      "surface": "t-bar",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "588520210": {
+      "name": "T-bar · Ouest",
+      "archetype": "surface",
+      "surface": "t-bar",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "lodges": {
+    "588521063": {
+      "name": "Chalet Alfred Marchand",
+      "description": "At the top of the two T-bars.",
+      "dining": "Rental equipment is available at the ski centre. Check evening hours with the operator.",
+      "services": "Mont Villa Saguenay · Alma",
+      "url": "https://parcdunerivealautre.ca/activites/ski-alpin"
+    }
+  },
+  "places": {
+    "Sommet": {
+      "kind": "station",
+      "coordinates": [
+        48.548092,
+        -71.631849
+      ]
+    }
+  },
+  "roads": [
+    "Pont Carcajou",
+    "Avenue du Pont Sud",
+    "Avenue du Pont",
+    "Rue Sainte-Anne",
+    "Rue Belvédère Ouest",
+    "Avenue du Pont Nord",
+    "Route 172 Ouest",
+    "Rue Principale",
+    "Route d'Hébertville",
+    "Route 169"
+  ],
+  "areas": [
+    {
+      "name": "Chalet",
+      "coordinates": [
+        48.548092,
+        -71.631511
+      ]
+    },
+    {
+      "name": "Summit",
+      "coordinates": [
+        48.548092,
+        -71.631849
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        -1,
+        77
+      ],
+      "elevation_m": 79.0322580645161,
+      "eye": [
+        -72,
+        250,
+        503
+      ],
+      "icon": "peak",
+      "width_m": 708,
+      "narrow": {
+        "target": [
+          6,
+          78
+        ],
+        "elevation_m": 78.38709677419354,
+        "eye": [
+          -61,
+          296,
+          555
+        ]
+      }
+    },
+    {
+      "name": "Chalet",
+      "target": [
+        -69,
+        -85
+      ],
+      "elevation_m": 122.25806451612902,
+      "eye": [
+        64,
+        114,
+        138
+      ],
+      "icon": "camera",
+      "width_m": 238
+    },
+    {
+      "name": "Pitch",
+      "target": [
+        -23,
+        62
+      ],
+      "elevation_m": 93.87096774193549,
+      "eye": [
+        0,
+        620,
+        140
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 795
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        -23,
+        62
+      ],
+      "elevation_m": 93.87096774193549,
+      "eye": [
+        0,
+        4600,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 5750
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        48.548092,
+        -71.631849
+      ],
+      "elevation_m": 121
+    },
+    "base": {
+      "coordinates": [
+        48.546221,
+        -71.632229
+      ],
+      "elevation_m": 68
+    },
+    "nws": null
+  }
+}

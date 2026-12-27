@@ -1,0 +1,205 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "mont-fortin",
+  "name": "Mont Fortin",
+  "slug": "mont-fortin",
+  "region": "Ice Coast",
+  "state": "Québec",
+  "country": "CA",
+  "website": "https://montfortin.saguenay.ca/",
+  "center": [
+    48.43589,
+    -71.22581
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -71.23026,
+    48.43525,
+    -71.22347,
+    48.44078
+  ],
+  "elevation": {
+    "summit_m": 122,
+    "base_m": 32
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "lifts": {
+    "259798282": {
+      "name": "Poma",
+      "archetype": "surface",
+      "surface": "platter",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "259798283": {
+      "name": "T-bar · Ouest",
+      "archetype": "surface",
+      "surface": "t-bar",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "259798284": {
+      "name": "T-bar · Est",
+      "archetype": "surface",
+      "surface": "t-bar",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "259798285": {
+      "name": "Télésiège double",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "trails": {
+    "259798291": {
+      "difficulty": "intermediate"
+    },
+    "259798292": {
+      "difficulty": "advanced"
+    }
+  },
+  "lodges": {
+    "103706841": {
+      "name": "Chalet du Mont Fortin",
+      "description": "Near the top of the Poma, below the chairlift summit.",
+      "dining": "Check the city’s daily report before heading down.",
+      "services": "Jonquière · Saguenay",
+      "url": "https://montfortin.saguenay.ca/"
+    }
+  },
+  "places": {
+    "Sommet": {
+      "kind": "station",
+      "coordinates": [
+        48.436879,
+        -71.228486
+      ]
+    }
+  },
+  "roads": [
+    "Boulevard du Royaume",
+    "Rue Desjardins",
+    "Route Mathias",
+    "Route Sainte-Geneviève"
+  ],
+  "areas": [
+    {
+      "name": "Chalet",
+      "coordinates": [
+        48.435827,
+        -71.223783
+      ]
+    },
+    {
+      "name": "Summit",
+      "coordinates": [
+        48.436879,
+        -71.228486
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        -42,
+        -234
+      ],
+      "elevation_m": 47.41935483870975,
+      "eye": [
+        145,
+        448,
+        -855
+      ],
+      "icon": "peak",
+      "width_m": 1220,
+      "narrow": {
+        "target": [
+          -42,
+          -234
+        ],
+        "elevation_m": 79.67741935483878,
+        "eye": [
+          230,
+          810,
+          -1400
+        ]
+      }
+    },
+    {
+      "name": "Chalet",
+      "target": [
+        149,
+        3
+      ],
+      "elevation_m": 91.29032258064512,
+      "eye": [
+        150,
+        175,
+        115
+      ],
+      "icon": "camera",
+      "width_m": 322
+    },
+    {
+      "name": "Pitch",
+      "target": [
+        -42,
+        -234
+      ],
+      "elevation_m": 79.67741935483878,
+      "eye": [
+        0,
+        1400,
+        380
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 1813
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        -42,
+        -234
+      ],
+      "elevation_m": 79.67741935483878,
+      "eye": [
+        0,
+        4600,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 5750
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        48.436879,
+        -71.228486
+      ],
+      "elevation_m": 122
+    },
+    "base": {
+      "coordinates": [
+        48.440162,
+        -71.227107
+      ],
+      "elevation_m": 32
+    },
+    "nws": null
+  }
+}

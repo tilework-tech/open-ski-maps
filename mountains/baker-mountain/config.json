@@ -1,0 +1,172 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "baker-mountain",
+  "name": "Baker Mountain Ski Area",
+  "slug": "baker-mountain",
+  "region": "Ice Coast",
+  "state": "Maine",
+  "country": "US",
+  "website": "https://skimaine.com/bakermountain/",
+  "center": [
+    45.08693,
+    -69.90947
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -69.91322,
+    45.08486,
+    -69.9054,
+    45.08937
+  ],
+  "elevation": {
+    "summit_m": 298,
+    "base_m": 169
+  },
+  "lifts": {
+    "1361202876": {
+      "name": "T-bar",
+      "archetype": "surface",
+      "surface": "t-bar",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain",
+      "minutes": 5.2
+    }
+  },
+  "lodges": {
+    "Base Lodge": {
+      "name": "Base Lodge",
+      "description": "Between the T-bar and Canada Road. The outline is approximate. 353 Canada Road, Moscow, ME",
+      "services": "The lodge has a snack bar. Check volunteer updates for hours.",
+      "url": "https://skimaine.com/bakermountain/"
+    }
+  },
+  "places": {
+    "T-bar top": {
+      "kind": "station",
+      "coordinates": [
+        45.088586,
+        -69.912722
+      ]
+    }
+  },
+  "roads": [
+    "Main Street",
+    "Canada Road",
+    "Jackman Road",
+    "Bingham Road",
+    "River Road"
+  ],
+  "areas": [
+    {
+      "name": "Lodge",
+      "coordinates": [
+        45.085337,
+        -69.905736
+      ]
+    },
+    {
+      "name": "Summit",
+      "coordinates": [
+        45.088586,
+        -69.912722
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Overview",
+      "target": [
+        33,
+        -8
+      ],
+      "elevation_m": 217.0967741935484,
+      "eye": [
+        1003,
+        517,
+        -120
+      ],
+      "width_m": 1418,
+      "narrow": {
+        "target": [
+          37,
+          -23
+        ],
+        "elevation_m": 215.16129032258067,
+        "eye": [
+          942,
+          557,
+          338
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Base",
+      "target": [
+        270,
+        152
+      ],
+      "elevation_m": 177.74193548387098,
+      "eye": [
+        260,
+        195,
+        125
+      ],
+      "width_m": 435,
+      "icon": "camera"
+    },
+    {
+      "name": "Summit",
+      "target": [
+        -230,
+        -160
+      ],
+      "elevation_m": 303.5483870967742,
+      "eye": [
+        220,
+        160,
+        125
+      ],
+      "width_m": 374,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        0,
+        0
+      ],
+      "elevation_m": 233.8709677419355,
+      "eye": [
+        0,
+        1180,
+        1
+      ],
+      "width_m": 1475,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        45.088586,
+        -69.912722
+      ],
+      "elevation_m": 298
+    },
+    "base": {
+      "coordinates": [
+        45.085706,
+        -69.905901
+      ],
+      "elevation_m": 169
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/GYX/71,125/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KWVL/observations?limit=500",
+      "label": "NWS Gray and KWVL"
+    }
+  }
+}

@@ -109,7 +109,6 @@ export function world(canvas, context, state, place, pack, ui, prepared) {
   function updateLifts() {
     lifts.update({
       visible: state.layers.lifts,
-      paused: state.paused,
       night: state.style === 3,
       highlight: state.highlight,
       closed: (f) => pack.ops.closed(f, state.previous),
@@ -234,13 +233,14 @@ export function world(canvas, context, state, place, pack, ui, prepared) {
       span,
       1 / f,
     );
-    const moving =
-      !!(flight || navigating || keys.size) && !renderer.shadowMap.needsUpdate;
+    const moving = !!(flight || navigating || keys.size);
     trees = land.detail(cam, orbit.target, pushed);
     if (renderer.shadowMap.needsUpdate) shadowTrees = trees;
     renderer.setRenderTarget(rt);
     renderer.render(scene, cam);
-    if (!moving && hdr && state.style !== 1) bloom.render(renderer, null, rt);
+    // Every frame gets its bloom, also while the map moves. Leaving it out of
+    // some frames makes night lights flicker.
+    if (hdr && state.style !== 1) bloom.render(renderer, null, rt);
     composite();
     overlay(!moving);
   }
@@ -263,7 +263,7 @@ export function world(canvas, context, state, place, pack, ui, prepared) {
   }
   function render(t) {
     if (keys.size) {
-      const dt = Math.min(0.05, (t - lastPan) * 0.001);
+      const dt = Math.min(0.05, (t - lastFrame) * 0.001);
       const direction = cam.getWorldDirection(new T.Vector3());
       direction.y = 0;
       direction.normalize();
@@ -281,7 +281,9 @@ export function world(canvas, context, state, place, pack, ui, prepared) {
       orbit.update();
       dirty = true;
     }
-    lastPan = t;
+    // Lifts rest for visitors who prefer less motion.
+    if (!ui.still()) clock += t - lastFrame;
+    lastFrame = t;
     if (flight) {
       const frac = clamp((t - flight.t) / 750),
         p = frac * frac * (3 - 2 * frac);
@@ -296,7 +298,7 @@ export function world(canvas, context, state, place, pack, ui, prepared) {
       dirty = true;
       if (frac >= 1) flight = null;
     }
-    const changed = lifts.tick(t, cam, dirty ? undefined : focal);
+    const changed = lifts.tick(clock, cam, dirty ? undefined : focal);
     // Zooming thins the forest or fills it in. Once the view holds still for a
     // few frames, light the trees that now stand there again.
     still = dirty ? 0 : still + 1;
@@ -430,7 +432,8 @@ export function world(canvas, context, state, place, pack, ui, prepared) {
     dirty = true;
   }
   let frame,
-    lastPan = performance.now(),
+    lastFrame = performance.now(),
+    clock = 0,
     panAnchor;
   const keys = new Set();
   const key = (e) =>
@@ -615,22 +618,9 @@ export function world(canvas, context, state, place, pack, ui, prepared) {
       program.getUniforms();
       program.getAttributes();
     }
-    await new Promise((shown, failed) => {
-      frame = requestAnimationFrame((t) => {
-        try {
-          render(t);
-          shown();
-        } catch (error) {
-          failed(error);
-        }
-      });
-      // Browsers draw no frames in a background tab. The map is ready there
-      // too, and draws when someone looks.
-      const once = { once: true, signal };
-      signal.addEventListener("abort", shown, { once: true });
-      document.addEventListener("visibilitychange", shown, once);
-      if (document.hidden) shown();
-    });
+    // Draw now. Browsers hold animation frames back in a background tab, and
+    // in another site's frame that is scrolled out of view.
+    render(performance.now());
     const later = window.requestIdleCallback ?? ((f) => setTimeout(f, 200));
     const prepare = () => {
       if (disposed) return;

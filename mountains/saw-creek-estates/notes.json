@@ -1,0 +1,32 @@
+[
+  {
+    "id": "saw-creek-estates-1",
+    "targetType": "lodge",
+    "targetId": "1220661210",
+    "category": "access",
+    "title": "Private ski hill",
+    "body": "Saw Creek Estates limits skiing to homeowners and authorized guests. Arrange entry with your host. The hill is closed to the general public.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T17:15:00Z"
+  },
+  {
+    "id": "saw-creek-estates-2",
+    "targetType": "lodge",
+    "targetId": "1220661210",
+    "category": "tip",
+    "title": "Start at the top",
+    "body": "The ski lodge is inside Top of the World Restaurant on Cambridge Court, near the upper chair station. The lower terminal is downhill to the west.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T17:15:00Z"
+  },
+  {
+    "id": "saw-creek-estates-3",
+    "targetType": "lodge",
+    "targetId": "1220661210",
+    "category": "tip",
+    "title": "Three trails, six mapped lines",
+    "body": "The association describes three groomed trails and one double chair. OpenStreetMap divides the terrain into six named lines. Confirm open terrain with patrol.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T17:15:00Z"
+  }
+]

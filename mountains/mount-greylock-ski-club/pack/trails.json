@@ -1,0 +1,12 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"1562431282","name":"Chute","difficulty":"advanced","path":[[-127,196],[-107,191],[-101,178],[-85,93],[-52,-130],[-45,-174]],"lit":false,"glade":false,"length_m":404,"drop_m":94,"maxSlope_deg":26},
+{"id":"1562431284","name":"Broken Pillow","difficulty":"advanced","path":[[-127,196],[-140,171],[-140,106],[-141,31],[-142,9]],"lit":false,"glade":false,"length_m":199,"drop_m":55,"maxSlope_deg":23},
+{"id":"1562431285","name":"West Slope","difficulty":"intermediate","path":[[-142,9],[-101,-111],[-89,-177],[-60,-188]],"lit":false,"glade":false,"length_m":229,"drop_m":40,"maxSlope_deg":18},
+{"id":"1562431286","name":"","difficulty":"intermediate","path":[[-142,9],[-181,-19],[-169,-79],[-156,-128],[-135,-163],[-110,-181],[-60,-188]],"lit":false,"glade":false,"length_m":287,"drop_m":41,"maxSlope_deg":23},
+{"id":"1562431287","name":"West Pasture","difficulty":"easy","path":[[-228,1],[-240,-18],[-231,-80],[-210,-153],[-185,-156]],"lit":false,"glade":false,"length_m":190,"drop_m":37,"maxSlope_deg":21},
+{"id":"1562431288","name":"","difficulty":"intermediate","path":[[-240,-18],[-276,-54],[-273,-105],[-210,-153]],"lit":false,"glade":false,"length_m":185,"drop_m":33,"maxSlope_deg":24}
+]
+}

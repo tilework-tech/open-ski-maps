@@ -1,0 +1,12 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"1333664467","name":"White Stag","difficulty":"advanced","path":[[-102,260],[-97,263],[-90,262],[-84,259],[-78,254],[-70,241],[-47,193],[-13,131],[12,88],[30,57],[73,-22],[88,-48],[107,-84],[106,-91],[104,-96],[97,-102]],"lit":false,"glade":false,"length_m":444,"drop_m":83,"maxSlope_deg":22},
+{"id":"1333664468","name":"Fast Fomp","difficulty":"advanced","path":[[12,88],[27,86],[39,83],[50,82],[60,79],[67,74],[75,67],[79,57],[82,40],[84,13],[86,-14],[88,-48]],"lit":false,"glade":false,"length_m":189,"drop_m":33,"maxSlope_deg":24},
+{"id":"1333664469","name":"Buttermilk","difficulty":"intermediate","path":[[-102,260],[-105,257],[-106,252],[-105,244],[-100,232],[-94,217],[-87,204],[-70,170],[5,20],[61,-83],[74,-95],[85,-99],[97,-102]],"lit":false,"glade":false,"length_m":436,"drop_m":83,"maxSlope_deg":20},
+{"id":"1333664471","name":"Bunny Hill","difficulty":"easy","path":[[-63,-34],[-55,-33],[-44,-35],[-31,-44],[-10,-65],[33,-115],[48,-137],[51,-147],[46,-155]],"lit":false,"glade":false,"length_m":180,"drop_m":28,"maxSlope_deg":15},
+{"id":"1333664473","name":"To The Max","difficulty":"advanced","path":[[-70,170],[-69,137],[-69,104],[-70,73],[-72,41],[-69,22],[-66,7],[-63,-10],[-64,-19],[-63,-28],[-63,-34]],"lit":false,"glade":false,"length_m":209,"drop_m":35,"maxSlope_deg":17},
+{"id":"1333664474","name":"Back Trail","difficulty":"intermediate","path":[[-87,204],[-95,156],[-98,112],[-108,63],[-111,44],[-98,-4],[-86,-30],[-70,-50]],"lit":false,"glade":false,"length_m":270,"drop_m":43,"maxSlope_deg":17}
+]
+}

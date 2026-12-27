@@ -1,0 +1,169 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "mount-jefferson",
+  "name": "Mount Jefferson Ski Area",
+  "slug": "mount-jefferson",
+  "region": "Ice Coast",
+  "state": "Maine",
+  "country": "US",
+  "website": "https://www.facebook.com/profile.php?id=100063549221774",
+  "center": [
+    45.35433,
+    -68.3143844
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -68.28697,
+    45.3516,
+    -68.27961,
+    45.35784
+  ],
+  "elevation": {
+    "summit_m": 229,
+    "base_m": 127
+  },
+  "lifts": {
+    "242224544": {
+      "name": "T-bar",
+      "archetype": "surface",
+      "surface": "t-bar",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "242224545": null
+  },
+  "lodges": {
+    "871610061": {
+      "name": "Base Lodge",
+      "description": "At the north end of the T-bar, off Lee Road. 2801 Lee Road, Lee, ME",
+      "services": "Check with the ski area for lift and lodge hours.",
+      "url": "https://www.facebook.com/profile.php?id=100063549221774"
+    }
+  },
+  "places": {
+    "T-bar top": {
+      "kind": "station",
+      "coordinates": [
+        45.35227,
+        -68.282186
+      ]
+    }
+  },
+  "roads": [
+    "Lee Road",
+    "Lee Street"
+  ],
+  "areas": [
+    {
+      "name": "Lodge",
+      "coordinates": [
+        45.357524,
+        -68.283756
+      ]
+    },
+    {
+      "name": "Summit",
+      "coordinates": [
+        45.35227,
+        -68.282186
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Overview",
+      "target": [
+        2382,
+        -21
+      ],
+      "elevation_m": 167.4193548387097,
+      "eye": [
+        -627,
+        627,
+        -756
+      ],
+      "width_m": 1457,
+      "narrow": {
+        "target": [
+          2401,
+          -58
+        ],
+        "elevation_m": 170,
+        "eye": [
+          -141,
+          781,
+          -1030
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Base",
+      "target": [
+        2422,
+        -320
+      ],
+      "elevation_m": 137.0967741935484,
+      "eye": [
+        -70,
+        160,
+        -305
+      ],
+      "width_m": 439,
+      "icon": "camera"
+    },
+    {
+      "name": "Summit",
+      "target": [
+        2525,
+        225
+      ],
+      "elevation_m": 227.4193548387097,
+      "eye": [
+        -60,
+        175,
+        -275
+      ],
+      "width_m": 414,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        2500,
+        -20
+      ],
+      "elevation_m": 179.03225806451616,
+      "eye": [
+        0,
+        1210,
+        1
+      ],
+      "width_m": 1513,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        45.35227,
+        -68.282186
+      ],
+      "elevation_m": 229
+    },
+    "base": {
+      "coordinates": [
+        45.357227,
+        -68.283514
+      ],
+      "elevation_m": 128
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/CAR/77,103/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KMLT/observations?limit=500",
+      "label": "NWS Caribou and KMLT"
+    }
+  }
+}

@@ -1,0 +1,22 @@
+[
+  {
+    "id": "tobo-ski-1",
+    "targetType": "lodge",
+    "targetId": "692971576",
+    "category": "tip",
+    "title": "Learning area",
+    "body": "The learning carpet serves Pente École. The longer tow beside the two tubing lanes is for tubes.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T16:25:00Z"
+  },
+  {
+    "id": "tobo-ski-2",
+    "targetType": "lodge",
+    "targetId": "692971576",
+    "category": "access",
+    "title": "Night skiing",
+    "body": "The club lists eight ski slopes and seven with lighting. Seven downhill lines are mapped, and none carries an individual lighting tag. Check the club’s evening schedule.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T16:25:00Z"
+  }
+]

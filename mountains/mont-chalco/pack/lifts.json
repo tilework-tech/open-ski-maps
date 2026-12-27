@@ -1,0 +1,8 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"296551303","name":"Remonte-pente Sud","path":[[327,292],[88,31]],"archetype":"surface","surface":"rope","seats":1,"detachable":false,"rise_m":80,"minutes":2.6,"estimated":true,"terminal":"plain"},
+{"id":"296551307","name":"Télésiège triple","path":[[-144,-269],[-143,-232],[-141,-163],[-139,-87],[-139,-49]],"archetype":"triple","seats":3,"detachable":false,"rise_m":66,"minutes":1.7,"estimated":true,"terminal":"plain"}
+]
+}

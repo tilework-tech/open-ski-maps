@@ -1,0 +1,7 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"1148053579","name":"Big Hill T-bar","path":[[28,-96],[-41,183]],"archetype":"surface","surface":"t-bar","seats":2,"detachable":false,"rise_m":57,"minutes":2.1,"estimated":true,"terminal":"plain"}
+]
+}

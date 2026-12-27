@@ -1,0 +1,9 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors · School carpet · interpreted from NRCan 2022 surface and terrain lidar · Open Government Licence – Canada",
+"features": [
+{"id":"585945721","name":"R2 · T-bar","path":[[-100,-185],[-19,-83],[101,46],[156,100]],"archetype":"surface","surface":"t-bar","seats":2,"detachable":false,"rise_m":87,"minutes":2.9,"estimated":true,"terminal":"plain"},
+{"id":"585945724","name":"R1 · T-bar","path":[[-181,-54],[-62,64],[17,132]],"archetype":"surface","surface":"t-bar","seats":2,"detachable":false,"rise_m":84,"minutes":2.1,"estimated":true,"terminal":"plain"},
+{"id":"apic-carpet","name":"Tapis magique","path":[[-80,-174],[-60,-149]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":4,"minutes":0.8,"estimated":true,"terminal":"plain"}
+]
+}

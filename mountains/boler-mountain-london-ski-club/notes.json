@@ -1,0 +1,42 @@
+[
+  {
+    "id": "boler-mountain-london-ski-club-1",
+    "targetType": "lodge",
+    "targetId": "125102335",
+    "category": "access",
+    "title": "Starting at Griffith Street",
+    "body": "The chalet sits next to the learning area and the Columbia chair. Use the ski entrance for lessons and rentals. The tubing area has separate access.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T16:59:06Z"
+  },
+  {
+    "id": "boler-mountain-london-ski-club-2",
+    "targetType": "lodge",
+    "targetId": "125102335",
+    "category": "tip",
+    "title": "Four ski lifts",
+    "body": "Three quad chairs and Willie’s Magic Carpet serve the ski area. Jack’s Elevation Station is the West Hill chair. Older trail maps may use a sponsor name.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T16:59:06Z"
+  },
+  {
+    "id": "boler-mountain-london-ski-club-3",
+    "targetType": "lodge",
+    "targetId": "125102335",
+    "category": "tip",
+    "title": "Evening sessions",
+    "body": "Boler offers evening skiing. No downhill way in this extract has a confirmed lighting tag, so the night view keeps all runs in moonlight.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T16:59:06Z"
+  },
+  {
+    "id": "boler-mountain-london-ski-club-4",
+    "targetType": "lodge",
+    "targetId": "125102335",
+    "category": "hazard",
+    "title": "Seasonal trails",
+    "body": "The mountain also operates bike trails and a treetop adventure park. Stay on marked ski terrain. A track on this map does not establish winter access.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T16:59:06Z"
+  }
+]

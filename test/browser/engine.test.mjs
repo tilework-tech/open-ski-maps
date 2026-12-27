@@ -259,6 +259,7 @@ for (const [name, { open: decode, source }] of Object.entries(mountains))
         "true",
       );
       if (!flat && running) {
+        await page.emulateMedia({ reducedMotion: "no-preference" });
         const a = await ui.shot(`${name} ${size} lift`);
         let moved = 0;
         for (let i = 0; i < 10 && moved <= 20; i++) {
@@ -266,17 +267,17 @@ for (const [name, { open: decode, source }] of Object.entries(mountains))
           moved = changed(a, await ui.shot(`${name} ${size} lift`));
         }
         assert.ok(moved > 20, "lifts move");
-        await click("Pause lifts");
+        await page.emulateMedia({ reducedMotion: "reduce" });
         // A slow renderer may still be drawing its last moving frame.
-        let last = await ui.shot("paused"),
+        let last = await ui.shot("resting"),
           still = false;
         for (let i = 0; i < 6 && !still; i++) {
           await page.waitForTimeout(250);
-          const next = await ui.shot("paused");
+          const next = await ui.shot("resting");
           still = changed(last, next) === 0;
           last = next;
         }
-        assert.ok(still, "lifts stop");
+        assert.ok(still, "lifts rest for visitors who prefer less motion");
       }
       await click("Dismiss");
 
@@ -350,7 +351,6 @@ test("pointing at a drawn line names that line, wherever the map sits", async (t
   const ui = await openPage(t, sizes.embedded);
   const { page, $ } = ui;
   await ui.mount(null);
-  await ui.click("Pause lifts");
   await page.evaluate(() => {
     map.set({ layers: { lifts: false, places: false } });
     map.camera("Overview");
@@ -491,7 +491,6 @@ test("page keys belong to the page until the map is in use", async (t) => {
   await ui.mount(null);
   await page.evaluate(() => {
     document.body.style.height = "4000px";
-    map.set({ paused: true });
   });
   // The browser scrolls the page for an arrow key that nobody claims. Software
   // rendering can delay that scroll by seconds, so watch the claim instead.
@@ -708,7 +707,6 @@ for (const renderer of ["3d", "2d"])
           map.set({
             time: "Night",
             weather: "Clear",
-            paused: true,
             layers: { lifts: false, closed: true },
           });
         },
@@ -751,7 +749,7 @@ test("turning the map keeps its focus, even one above the ground", async (t) => 
       });
       window.map = mountSkiMap(document.querySelector("#host"), raw);
       await map.ready;
-      map.set({ time: "Midday", weather: "Clear", paused: true });
+      map.set({ time: "Midday", weather: "Clear" });
     }, target);
     await groundOnly(ui.page);
     await ui.frames();
@@ -782,7 +780,7 @@ test("trees that come back on the way in bring their shadows", async (t) => {
     raw.mountain.cameras[0].eye = [6200, 4200, 5200];
     window.map = mountSkiMap(document.querySelector("#host"), raw);
     await map.ready;
-    map.set({ time: "Midday", weather: "Clear", paused: true });
+    map.set({ time: "Midday", weather: "Clear" });
   });
   await groundOnly(ui.page);
   const settle = async () => {
@@ -817,4 +815,346 @@ test("a host may reuse its grids as soon as it has asked for a map", async (t) =
     return found;
   });
   assert.ok(heights[0] > 840 && heights[1] < 600, heights.join());
+});
+
+/** Pixels that differ clearly, so noise from rounding does not count. */
+const differing = (a, b, limit = 24) => {
+  let n = 0;
+  for (let i = 0; i < a.data.length; i += 4)
+    if (
+      Math.max(
+        Math.abs(a.data[i] - b.data[i]),
+        Math.abs(a.data[i + 1] - b.data[i + 1]),
+        Math.abs(a.data[i + 2] - b.data[i + 2]),
+      ) > limit
+    )
+      n++;
+  return n;
+};
+
+for (const button of ["left", "right"])
+  test(`night lights stay steady while a ${button} drag pauses, goes on and ends`, async (t) => {
+    const ui = await openPage(t, { width: 900, height: 700 }),
+      { mouse } = ui.page;
+    await ui.page.evaluate(async () => {
+      const raw = resort();
+      for (const f of raw.trails.features) f.lit = !f.area;
+      window.map = mountSkiMap(document.querySelector("#host"), raw);
+      await map.ready;
+      map.set({ time: "Night", weather: "Clear", layers: { lifts: false } });
+    });
+    await groundOnly(ui.page);
+    const rest = async () => {
+      for (let i = 0; i < 8; i++) await ui.frames();
+    };
+    await mouse.move(450, 350);
+    await mouse.down({ button });
+    for (let x = 460; x <= 520; x += 20) {
+      await mouse.move(x, 350);
+      await ui.frames();
+    }
+    await rest();
+    const paused = await ui.shot(`night ${button} paused`);
+    // A move of one pixel shifts the picture a little, and back again.
+    await mouse.move(521, 350);
+    await mouse.move(520, 350);
+    await ui.frames();
+    const moving = await ui.shot(`night ${button} moving`);
+    await mouse.up({ button });
+    await rest();
+    const ended = await ui.shot(`night ${button} ended`);
+    for (const [name, shot] of Object.entries({ moving, ended })) {
+      const n = differing(paused, shot);
+      assert.ok(n < 900 * 700 * 0.002, `${name}: ${n} pixels flicker`);
+    }
+    assert.deepEqual(ui.errors, []);
+  });
+
+for (const [size, setup] of Object.entries({
+  desktop: { width: 1440, height: 900 },
+  phone: { width: 390, height: 844, touch: true },
+}))
+  test(`lit runs still glow from far away on ${size}`, async (t) => {
+    const views = ["Clear", "Overcast", "Snow"].flatMap((weather) => [
+      { weather, lines: true },
+      { weather, lines: false },
+    ]);
+    async function shots(lit) {
+      const ui = await openPage(t, setup);
+      await ui.page.evaluate(async (lit) => {
+        const raw = resort();
+        raw.trails.features.find((f) => f.id === "t2").lit = lit;
+        raw.operations.today.closedTrails = [];
+        // Look down on the run from as far away as zooming out allows.
+        raw.mountain.cameras[0].eye = [0, 14000, 8700];
+        window.map = mountSkiMap(document.querySelector("#host"), raw);
+        await map.ready;
+        map.set({ time: "Night", layers: { lifts: false } });
+      }, lit);
+      await groundOnly(ui.page);
+      const out = [];
+      for (const { weather, lines } of views) {
+        await ui.page.evaluate((weather) => map.set({ weather }), weather);
+        // The colored trail lines keep their width and could cover the glow.
+        await ui
+          .$("#trace")
+          .evaluate(
+            (c, value) => c.style.setProperty("visibility", value, "important"),
+            lines ? "visible" : "hidden",
+          );
+        await ui.frames();
+        out.push(await ui.shot(`far ${size} ${weather} ${lines} ${lit}`));
+      }
+      assert.deepEqual(ui.errors, []);
+      return out;
+    }
+    const lit = await shots(true),
+      dark = await shots(false);
+    // Count the rows of the picture where the run shines. It reaches 1,200 m
+    // from north to south, seen from 16.5 km away.
+    const fov = ((size === "phone" ? 53 : 36) * Math.PI) / 180,
+      rows = (1200 * setup.height) / (2 * 16500 * Math.tan(fov / 2));
+    views.forEach(({ weather, lines }, k) => {
+      const { width, data } = lit[k],
+        before = dark[k].data,
+        shining = new Set();
+      for (let i = 0; i < data.length; i += 4)
+        if (
+          data[i] > 190 &&
+          data[i] > data[i + 2] + 20 &&
+          data[i] - before[i] > 70
+        )
+          shining.add(Math.floor(i / 4 / width));
+      assert.ok(
+        shining.size > rows * 0.5,
+        `${weather}, ${lines ? "with" : "without"} lines: ${shining.size} of ${Math.round(rows)} rows`,
+      );
+    });
+  });
+
+test("the night report counts only the lit runs that are open that day", async (t) => {
+  const ui = await openPage(t, sizes.desktop);
+  await ui.page.evaluate(async () => {
+    const raw = resort();
+    for (const f of raw.trails.features) f.lit = ["t2", "t4"].includes(f.id);
+    raw.operations.today.closedTrails = ["t4"];
+    raw.operations.previous.closedTrails = [];
+    window.map = mountSkiMap(document.querySelector("#host"), raw);
+    await map.ready;
+    map.set({ time: "Night" });
+  });
+  const report = () => ui.$("#conditions .availability").innerText();
+  assert.match(await report(), /\b1 lit trail\b/);
+  await ui.page.evaluate(() => map.set({ previous: true }));
+  assert.match(await report(), /\b2 lit trails\b/);
+  await ui.page.evaluate(async () => {
+    map.destroy();
+    const raw = resort();
+    raw.operations.today.closedTrails = ["t2"];
+    window.map = mountSkiMap(document.querySelector("#host"), raw);
+    await map.ready;
+    map.set({ time: "Night" });
+  });
+  assert.match(await report(), /lit trails? closed/);
+  assert.deepEqual(ui.errors, []);
+});
+
+test("a map below the fold of another site's page is ready before anyone scrolls to it", async (t) => {
+  const page = await browser.newPage({
+    viewport: { width: 900, height: 700 },
+    reducedMotion: "reduce",
+  });
+  page.setDefaultTimeout(60000);
+  t.after(() => page.close());
+  // Browsers draw no frames for another site's frame until it comes into view.
+  // The same server has two names, which count as two sites.
+  await page.goto(
+    base.replace("127.0.0.1", "localhost") + "test/browser/page.html",
+  );
+  await page.evaluate((src) => {
+    const frame = document.createElement("iframe");
+    Object.assign(frame, { src, width: 800, height: 600 });
+    frame.style.marginTop = "6000px";
+    document.querySelector("#host").replaceChildren(frame);
+  }, base + "test/browser/page.html");
+  await page.waitForTimeout(500);
+  const frame = page.frames()[1];
+  await frame.waitForFunction(() => window.mountSkiMap, null, { polling: 100 });
+  const draws = await frame.evaluate(() =>
+    Promise.race([
+      new Promise((r) => requestAnimationFrame(() => r(true))),
+      new Promise((r) => setTimeout(r, 1000, false)),
+    ]),
+  );
+  assert.equal(draws, false, "the browser holds frames back here");
+  const outcome = await frame.evaluate(() => {
+    window.map = mountSkiMap(document.querySelector("#host"), resort());
+    return Promise.race([
+      map.ready.then(() => "ready"),
+      new Promise((r) => setTimeout(r, 20000, "still waiting")),
+    ]);
+  });
+  assert.equal(outcome, "ready");
+  // The first look shows a drawn map, not the loading cover.
+  await page.evaluate(() => scrollTo(0, 1e5));
+  await page.waitForTimeout(1500);
+  const { data } = PNG.sync.read(await page.locator("iframe").screenshot());
+  const tones = new Set();
+  for (let i = 0; i < data.length; i += 404)
+    tones.add([data[i] >> 4, data[i + 1] >> 4, data[i + 2] >> 4].join());
+  assert.ok(tones.size > 40, tones.size + " tones");
+});
+
+// A full screen, and what the browser's own bars leave of two phones.
+for (const [width, height] of [
+  [390, 844],
+  [390, 664],
+  [375, 548],
+])
+  test(`every control is large enough to tap on a ${width}×${height} phone`, async (t) => {
+    const ui = await openPage(t, { width, height, touch: true });
+    const { page } = ui;
+    await page.evaluate(async () => {
+      const raw = resort();
+      // More areas than fit side by side.
+      raw.mountain.areas = ["Summit", "Village", "North Bowl", "Old Base"].map(
+        (name, i) => ({ name, point: [i * 200, 0] }),
+      );
+      window.map = mountSkiMap(document.querySelector("#host"), raw, {
+        mountains: [
+          {
+            slug: "testberg",
+            name: "The Testberg Club at Long Name Mountain",
+            state: "Imaginary",
+          },
+        ],
+        home: "/explore",
+      });
+      await map.ready;
+    });
+    // Press 21 pixels from the middle in each direction and see what answers.
+    const small = () =>
+      page.evaluate(() => {
+        const { shadowRoot } =
+            document.querySelector("#host").firstElementChild,
+          missed = [];
+        for (const el of shadowRoot.querySelectorAll(
+          "button, .switcher :is(a, select), #search input",
+        )) {
+          if (!el.checkVisibility({ visibilityProperty: true })) continue;
+          // Labels sit on the map and the day switch is a separate decision.
+          if (el.closest("#labels, #markers, #days, #results")) continue;
+          const { left, top, width, height } = el.getBoundingClientRect(),
+            x = left + width / 2,
+            y = top + height / 2;
+          // A row or card that scrolls may hide part of a button.
+          const scroller = el.closest("#areas, #feature");
+          if (scroller) {
+            const box = scroller.getBoundingClientRect();
+            if (x + 21 > box.right || y + 21 > box.bottom) continue;
+          }
+          for (const [dx, dy] of [
+            [-21, 0],
+            [21, 0],
+            [0, -21],
+            [0, 21],
+          ]) {
+            const hit = shadowRoot.elementFromPoint(x + dx, y + dy);
+            if (hit !== el && !el.contains(hit)) {
+              missed.push(
+                (el.getAttribute("aria-label") || el.textContent.trim()) +
+                  ` ${Math.round(width)}×${Math.round(height)}`,
+              );
+              break;
+            }
+          }
+        }
+        return missed;
+      });
+    assert.deepEqual(await small(), []);
+    // The header keeps its parts apart and inside the screen.
+    const boxes = {};
+    for (const s of [".switcher", "#find", "#days", "#backcountry"])
+      boxes[s] = await ui.$(s).boundingBox();
+    const right = (b) => b.x + b.width,
+      bottom = (b) => b.y + b.height;
+    assert.ok(right(boxes[".switcher"]) < boxes["#find"].x);
+    assert.ok(right(boxes["#days"]) < boxes["#backcountry"].x);
+    assert.ok(bottom(boxes[".switcher"]) <= boxes["#days"].y);
+    for (const id of ["bubble", "t2"]) {
+      await page.evaluate((id) => map.select(id), id);
+      assert.deepEqual(await small(), [], "with the card of " + id);
+    }
+    assert.deepEqual(ui.errors, []);
+  });
+
+test("panels on a phone stay on the screen and out of each other's way", async (t) => {
+  const ui = await openPage(t, sizes.phone);
+  const { page, $, click } = ui;
+  await ui.mount(null);
+  await click("Map information");
+  const info = await $("#notes").boundingBox();
+  assert.ok(info.y >= 0 && info.y + info.height <= 844, JSON.stringify(info));
+  assert.ok(await $("#notes h2").isVisible());
+  await click("Close");
+  // iOS zooms the page when a field with smaller text gets the focus.
+  await click("Find");
+  const size = await $("#search input").evaluate((el) =>
+    parseFloat(getComputedStyle(el).fontSize),
+  );
+  assert.ok(size >= 16, size + "px");
+  await click("Find");
+  await ui.toggle("Steepness Warning");
+  await click("Drop map note");
+  const covered = await $("#dropHint").evaluate((hint) => {
+    const { left, right, top, bottom } = hint.getBoundingClientRect(),
+      y = (top + bottom) / 2;
+    for (let x = left + 4; x < right - 4; x += 6)
+      if (!hint.contains(hint.getRootNode().elementFromPoint(x, y))) return x;
+    return null;
+  });
+  assert.equal(covered, null, "the hint is not covered");
+  assert.ok(await $("#warnings").isHidden(), "one message at a time");
+  assert.deepEqual(ui.errors, []);
+});
+
+test("the legend explains the backcountry lines only while they show", async (t) => {
+  const ui = await openPage(t, sizes.desktop);
+  const { page, $, click } = ui;
+  await ui.mount(null);
+  const legend = () => $("#key").innerText();
+  assert.doesNotMatch(await legend(), /Backcountry/);
+  await click("Backcountry");
+  assert.match(await legend(), /Expert[\s\S]*Backcountry/);
+  // The routes stay when the trails go, and so does their entry.
+  await page.evaluate(() => map.set({ layers: { trails: false } }));
+  assert.match(await legend(), /Backcountry/);
+  assert.doesNotMatch(await legend(), /Expert/);
+  await click("Backcountry");
+  assert.ok(await $("#key").isHidden());
+  assert.deepEqual(ui.errors, []);
+});
+
+test("Escape closes a panel and gives the keyboard back to its button", async (t) => {
+  const ui = await openPage(t, sizes.desktop);
+  const { page, $ } = ui;
+  await ui.mount(null);
+  for (const [name, panel] of [
+    ["Find", "#search"],
+    ["Layers", "#options"],
+    ["Camera", "#cameras"],
+  ]) {
+    const button = page.getByRole("button", { name, exact: true });
+    assert.equal(await button.getAttribute("aria-expanded"), "false");
+    await button.click();
+    assert.equal(await button.getAttribute("aria-expanded"), "true");
+    await $(panel).locator("button, input").first().focus();
+    await page.keyboard.press("Escape");
+    assert.ok(await $(panel).isHidden());
+    assert.ok(
+      await button.evaluate((b) => b.getRootNode().activeElement === b),
+      name,
+    );
+  }
+  assert.deepEqual(ui.errors, []);
 });

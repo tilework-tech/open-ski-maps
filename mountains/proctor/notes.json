@@ -1,0 +1,54 @@
+[
+  {
+    "id": "proctor-1",
+    "category": "access",
+    "title": "Before visiting Blackwater",
+    "body": "Proctor Academy runs this private training hill. Confirm permission, event times and waiver requirements with the school before you visit. A community ski event does not establish daily public access.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T15:52:07Z",
+    "targetType": "pin",
+    "coordinates": [
+      43.431129,
+      -71.826004
+    ]
+  },
+  {
+    "id": "proctor-2",
+    "category": "tip",
+    "title": "Alpine training",
+    "body": "The T-bar serves the main race hill. A shorter handle tow serves the lower slope. Look for Burden Trail, Blackwater Trail and Doc’s Run. Two mapped lines have no names and one has no published map grade.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T15:52:07Z",
+    "targetType": "pin",
+    "coordinates": [
+      43.431129,
+      -71.826004
+    ]
+  },
+  {
+    "id": "proctor-3",
+    "category": "tip",
+    "title": "Evening training",
+    "body": "Proctor trains under lights. The map keeps the hill moonlit because individual downhill ways lack lighting tags. Ask the school which courses are in use.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T15:52:07Z",
+    "targetType": "pin",
+    "coordinates": [
+      43.431129,
+      -71.826004
+    ]
+  },
+  {
+    "id": "proctor-4",
+    "category": "access",
+    "title": "Tim Norris ski jumps",
+    "body": "The academy’s jumping facilities are for scheduled training and competition. The pin marks a mapped jump near the handle tow. Stay clear of the landing and runout.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T15:52:07Z",
+    "targetType": "pin",
+    "coordinates": [
+      43.429494,
+      -71.826842
+    ]
+  }
+]

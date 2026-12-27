@@ -1,0 +1,245 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "centre-de-plein-air-de-la-haute-gaspesie",
+  "slug": "centre-de-plein-air-de-la-haute-gaspesie",
+  "name": "Centre de plein air de la Haute-Gaspésie",
+  "region": "Ice Coast",
+  "state": "Québec",
+  "country": "CA",
+  "website": "https://sadm-loisirs-culture-sports.ca/activites/centre-de-plein-air-hg/",
+  "center": [
+    49.09492,
+    -66.52293
+  ],
+  "bounds": [
+    -66.6050850136398,
+    49.040968764363846,
+    -66.44077498636021,
+    49.14887123563616
+  ],
+  "timezone": "America/Toronto",
+  "projection": {
+    "origin": [
+      49.09492,
+      -66.52293
+    ],
+    "metersPerDegree": [
+      111211.54,
+      73032.67
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 202,
+    "base_m": 62
+  },
+  "stats": {
+    "lifts": 1,
+    "trails": 14,
+    "vertical_m": 140,
+    "trailLength_km": 5.6,
+    "easy": 6,
+    "intermediate": 3,
+    "advanced": 4,
+    "expert": 1,
+    "glades": 0,
+    "lit": 0,
+    "longestRun_m": 984
+  },
+  "nightSkiing": {
+    "available": null,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Chalet",
+      "point": [
+        286,
+        -298
+      ]
+    },
+    {
+      "name": "Summit",
+      "point": [
+        -227,
+        159
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        35,
+        -5
+      ],
+      "elevation_m": 84.19354838709683,
+      "eye": [
+        1005,
+        697,
+        -789
+      ],
+      "icon": "peak",
+      "width_m": 1819,
+      "narrow": {
+        "target": [
+          35,
+          -5
+        ],
+        "elevation_m": 74.51612903225805,
+        "eye": [
+          1019,
+          751,
+          -800
+        ]
+      }
+    },
+    {
+      "name": "Chalet",
+      "target": [
+        286,
+        -298
+      ],
+      "elevation_m": 59.677419354838776,
+      "eye": [
+        225,
+        172,
+        130
+      ],
+      "icon": "camera",
+      "width_m": 390
+    },
+    {
+      "name": "Pitch",
+      "target": [
+        35,
+        -5
+      ],
+      "elevation_m": 132.58064516129036,
+      "eye": [
+        0,
+        1660,
+        540
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2182
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        35,
+        -5
+      ],
+      "elevation_m": 132.58064516129036,
+      "eye": [
+        0,
+        5600,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 7000
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        49.09349,
+        -66.526038
+      ],
+      "elevation_m": 202
+    },
+    "base": {
+      "coordinates": [
+        49.0976,
+        -66.519014
+      ],
+      "elevation_m": 60
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Lidar from NRCan HRDEM. Contains information licensed under the Open Government Licence – Canada",
+      "url": "https://open.canada.ca/data/dataset/957782bf-847c-4644-a757-e383c0057995",
+      "license": "OGL-Canada-2.0"
+    },
+    {
+      "text": "Lidar © Gouvernement du Québec, Ministère des Ressources naturelles et des Forêts",
+      "url": "https://www.donneesquebec.ca/recherche/dataset/produits-derives-de-base-du-lidar",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS",
+      "url": "https://registry.opendata.aws/terrain-tiles/"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T16:00:00.000Z",
+    "by": "Wave 80 · convert/export.mjs",
+    "osm": "2026-12-27T16:00:00Z",
+    "elevation": [
+      "https://canelevation-dem.s3.ca-central-1.amazonaws.com/hrdem-lidar/QC-600018_28_Gaspesie_MTM6_2018_20-1m-dtm.tif",
+      "https://canelevation-dem.s3.ca-central-1.amazonaws.com/hrdem-lidar/QC-600018_27_RisquesNaturels_Gaspesie_A_MTM6_2019-1m-dtm.tif",
+      "https://diffusion.mffp.gouv.qc.ca/Diffusion/DonneeGratuite/Foret/IMAGERIE/Produits_derives_LiDAR/22G/22G02SE/MNT_22G02SE.tif",
+      "https://diffusion.mffp.gouv.qc.ca/Diffusion/DonneeGratuite/Foret/IMAGERIE/Produits_derives_LiDAR/22G/22G01SO/MNT_22G01SO.tif"
+    ],
+    "warnings": [
+      "Operations and waits are illustrative. Stream coverage may be incomplete. Check local closures and access."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

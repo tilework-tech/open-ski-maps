@@ -1,0 +1,8 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"257943538","name":"The Uplifting Chair","path":[[3,67],[-10,88],[-28,120],[-53,167],[-75,209],[-86,232]],"archetype":"quad","seats":4,"detachable":false,"rise_m":29,"minutes":2,"estimated":false,"terminal":"plain"},
+{"id":"1337775996","name":"Magic Carpet","path":[[-9,-6],[-72,43]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":11,"minutes":3,"estimated":false,"terminal":"plain"}
+]
+}

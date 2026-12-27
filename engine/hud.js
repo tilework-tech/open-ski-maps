@@ -18,7 +18,7 @@ export function placeName({ state, country }) {
 function brand(mountain, { mountains, home }) {
   if (mountains?.length)
     return `<div class="switcher">
-      ${home ? `<a id="back" href="${escape(home)}">← All Mountains</a>` : ""}
+      ${home ? `<a id="back" href="${escape(home)}">←<span>&nbsp;All Mountains</span></a>` : ""}
       <select aria-label="Switch mountain">${mountains
         .map(
           (m) =>
@@ -128,7 +128,7 @@ export function hud(mountain, options, exaggeration) {
       </nav>
     </header>
     <aside id="lodge" hidden role="dialog" aria-label="Lodge details"></aside>
-    <aside id="key" aria-label="Trail difficulty"></aside>
+    <aside id="key" aria-label="Map legend"></aside>
     <aside id="conditions"></aside>
     <section id="search" hidden>
       <small>Explore ${name}</small
@@ -189,7 +189,6 @@ export function hud(mountain, options, exaggeration) {
         aria-label="Drop map note"
         title="Drop map note"
       ></button>
-      <button id="play" aria-label="Pause lifts" title="Pause lifts"></button>
       <button aria-label="Face north" title="Face north" id="north">
         <b>N</b
         ><svg viewBox="0 0 24 24">

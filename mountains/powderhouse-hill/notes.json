@@ -1,0 +1,42 @@
+[
+  {
+    "id": "powderhouse-hill-1",
+    "targetType": "lodge",
+    "targetId": "1230188308",
+    "category": "tip",
+    "title": "A truck and a rope",
+    "body": "Powderhouse Hill dates to 1939, when a pickup powered the rope tow. Today the tow serves three mapped trails.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T17:35:00Z"
+  },
+  {
+    "id": "powderhouse-hill-2",
+    "targetType": "lodge",
+    "targetId": "1230188308",
+    "category": "access",
+    "title": "Natural snow",
+    "body": "Check the volunteers’ updates before visiting. Ski sessions depend on natural snow. The map uses sample openings and waits.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T17:35:00Z"
+  },
+  {
+    "id": "powderhouse-hill-3",
+    "targetType": "lodge",
+    "targetId": "1230188308",
+    "category": "tip",
+    "title": "Finding the lodge",
+    "body": "Look for the wood stove and snack bar near the foot of the tow. The map uses the larger of the two unnamed base buildings.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T17:35:00Z"
+  },
+  {
+    "id": "powderhouse-hill-4",
+    "targetType": "lodge",
+    "targetId": "1230188308",
+    "category": "tip",
+    "title": "Evening skiing",
+    "body": "The hill offers evening sessions, but none of its three trails carries an individual lighting tag. The night view leaves them moonlit.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T17:35:00Z"
+  }
+]

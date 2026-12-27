@@ -1,0 +1,252 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "mcintyre",
+  "name": "McIntyre Ski Area",
+  "slug": "mcintyre",
+  "region": "Ice Coast",
+  "state": "New Hampshire",
+  "country": "US",
+  "website": "https://www.mcintyreskiarea.com/",
+  "center": [
+    43.00561,
+    -71.4405
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -71.44239,
+    43.00321,
+    -71.43742,
+    43.00674
+  ],
+  "elevation": {
+    "summit_m": 155,
+    "base_m": 107
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "lifts": {
+    "242370234": {
+      "name": "Apollo 14 · West Double",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain",
+      "minutes": 1
+    },
+    "242370236": {
+      "name": "Mercury–Redstone · East Double",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain",
+      "minutes": 1
+    },
+    "361567289": null,
+    "361567290": {
+      "name": "Moonwalk Magic",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "361567291": {
+      "name": "Freedom 7",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "trails": {
+    "361565200": {
+      "glade": true
+    },
+    "361566425": {
+      "difficulty": "intermediate"
+    },
+    "1052952932": {
+      "difficulty": "intermediate"
+    },
+    "1080850243": {
+      "difficulty": null
+    },
+    "1080850249": {
+      "difficulty": null
+    },
+    "1080850250": {
+      "difficulty": null
+    },
+    "1080850253": {
+      "difficulty": null
+    },
+    "1080850255": {
+      "difficulty": null
+    },
+    "1080850266": {
+      "difficulty": null
+    },
+    "1080850269": {
+      "difficulty": null
+    },
+    "1080850271": {
+      "difficulty": null
+    },
+    "1080850272": {
+      "difficulty": null
+    }
+  },
+  "lodges": {
+    "244606744": {
+      "name": "Base Lodge",
+      "description": "East of the rental shop in Manchester, New Hampshire. 50 Chalet Way, Manchester, NH",
+      "services": "The base lodge has a café and bar with views of the slopes. Check the mountain report for evening hours.",
+      "url": "https://www.mcintyreskiarea.com/"
+    }
+  },
+  "places": {
+    "Summit": {
+      "kind": "station",
+      "coordinates": [
+        43.003774,
+        -71.438881
+      ]
+    }
+  },
+  "roads": [
+    "Queen City Avenue",
+    "Granite Street",
+    "Londonderry Turnpike",
+    "Massabesic Traffic Circle",
+    "Maple Street",
+    "South Maple Street",
+    "Kennard Road",
+    "South Willow Street",
+    "Bridge Street",
+    "South River Road",
+    "Elm Street",
+    "Webster Street",
+    "South Beech Street",
+    "Hooksett Road",
+    "Alan B Shepard Highway",
+    "Everett Turnpike",
+    "Second Street",
+    "Kilton Road",
+    "Beech Street",
+    "Boynton Street",
+    "Chalet Court"
+  ],
+  "areas": [
+    {
+      "name": "Base",
+      "coordinates": [
+        43.006573,
+        -71.441211
+      ]
+    },
+    {
+      "name": "Summit",
+      "coordinates": [
+        43.003774,
+        -71.438881
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "McIntyre",
+      "target": [
+        28,
+        43
+      ],
+      "elevation_m": 130.64516129032256,
+      "eye": [
+        -360,
+        350,
+        -487
+      ],
+      "width_m": 874,
+      "narrow": {
+        "target": [
+          11,
+          43
+        ],
+        "elevation_m": 130.64516129032256,
+        "eye": [
+          -234,
+          473,
+          -677
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Base",
+      "target": [
+        28,
+        -117
+      ],
+      "elevation_m": 96.45161290322585,
+      "eye": [
+        -100,
+        210,
+        -330
+      ],
+      "width_m": 505,
+      "icon": "camera"
+    },
+    {
+      "name": "Summit",
+      "target": [
+        28,
+        43
+      ],
+      "elevation_m": 130.64516129032256,
+      "eye": [
+        360,
+        350,
+        487
+      ],
+      "width_m": 874,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        28,
+        43
+      ],
+      "elevation_m": 130.64516129032256,
+      "eye": [
+        0,
+        716,
+        -1
+      ],
+      "width_m": 895,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        43.003774,
+        -71.438881
+      ],
+      "elevation_m": 155
+    },
+    "base": {
+      "coordinates": [
+        43.006024,
+        -71.440929
+      ],
+      "elevation_m": 107
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/GYX/39,21/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KMHT/observations?limit=500",
+      "label": "NWS Gray and KMHT"
+    }
+  }
+}

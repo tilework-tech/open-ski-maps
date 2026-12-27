@@ -1,0 +1,249 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "arrowhead-recreation-area",
+  "name": "Arrowhead Recreation Area",
+  "slug": "arrowhead-recreation-area",
+  "region": "Ice Coast",
+  "state": "New Hampshire",
+  "country": "US",
+  "website": "https://arrowheadnh.com/",
+  "center": [
+    43.35996,
+    -72.33143
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -72.33344,
+    43.36021,
+    -72.33036,
+    43.36335
+  ],
+  "elevation": {
+    "summit_m": 231,
+    "base_m": 183
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "lifts": {
+    "255545108": {
+      "name": "Pony Lift",
+      "archetype": "surface",
+      "surface": "rope",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "255545109": null
+  },
+  "routes": {
+    "564151653": {
+      "name": "Upper Lion Tamer",
+      "kind": "tour"
+    },
+    "564151655": {
+      "name": "Chute",
+      "kind": "tour"
+    },
+    "564151658": {
+      "name": "Rotary Run",
+      "kind": "tour"
+    },
+    "564151660": {
+      "name": "Lower Lion Tamer",
+      "kind": "tour"
+    },
+    "564151662": {
+      "name": "Wheelock’s Run",
+      "kind": "tour"
+    },
+    "564151665": {
+      "name": "Bow",
+      "kind": "tour"
+    },
+    "564151667": {
+      "name": "Upper Face",
+      "kind": "tour"
+    },
+    "564151669": {
+      "name": "Lower Face",
+      "kind": "tour"
+    }
+  },
+  "backcountry": {
+    "564151653": {
+      "accessLabel": "Unpatrolled · Check permission and current closures"
+    },
+    "564151655": {
+      "accessLabel": "Unpatrolled · Check permission and current closures"
+    },
+    "564151658": {
+      "accessLabel": "Unpatrolled · Check permission and current closures"
+    },
+    "564151660": {
+      "accessLabel": "Unpatrolled · Check permission and current closures"
+    },
+    "564151662": {
+      "accessLabel": "Unpatrolled · Check permission and current closures"
+    },
+    "564151665": {
+      "accessLabel": "Unpatrolled · Check permission and current closures"
+    },
+    "564151667": {
+      "accessLabel": "Unpatrolled · Check permission and current closures"
+    },
+    "564151669": {
+      "accessLabel": "Unpatrolled · Check permission and current closures"
+    }
+  },
+  "lodges": {
+    "Arrowhead Lodge": {
+      "name": "Arrowhead Lodge",
+      "description": "At the foot of Main Slope. The lodge location is inferred from the large municipal building beside the tow. Claremont, New Hampshire",
+      "services": "The Wheel House shares the lodge. Check volunteer hours before visiting.",
+      "url": "https://arrowheadnh.com/"
+    }
+  },
+  "places": {
+    "Pony landing": {
+      "kind": "station",
+      "coordinates": [
+        43.361166,
+        -72.330862
+      ]
+    }
+  },
+  "roads": [
+    "Police Court",
+    "Pleasant Street",
+    "Broad Street",
+    "Robert A. Easter Way",
+    "West Pleasant Street",
+    "Charlestown Road",
+    "Chase Street",
+    "State Route 11",
+    "John Stark Highway",
+    "Washington Street",
+    "Main Street",
+    "Vermont Route 12",
+    "Connecticut River Road",
+    "Tremont Street",
+    "Broad St;Tremont Street",
+    "Opera House Square",
+    "Claremont Road",
+    "U.S. Route 5"
+  ],
+  "areas": [
+    {
+      "name": "Lodge",
+      "coordinates": [
+        43.363191,
+        -72.332999
+      ]
+    },
+    {
+      "name": "Summit",
+      "coordinates": [
+        43.361166,
+        -72.330862
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Overview",
+      "target": [
+        -49,
+        -210
+      ],
+      "elevation_m": 203.5483870967742,
+      "eye": [
+        240,
+        314,
+        -393
+      ],
+      "width_m": 697,
+      "narrow": {
+        "target": [
+          -60,
+          -218
+        ],
+        "elevation_m": 204.8387096774194,
+        "eye": [
+          -220,
+          360,
+          -480
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Base",
+      "target": [
+        -99,
+        -330
+      ],
+      "elevation_m": 184.19354838709677,
+      "eye": [
+        144,
+        110,
+        -127
+      ],
+      "width_m": 277,
+      "icon": "camera"
+    },
+    {
+      "name": "Summit",
+      "target": [
+        46,
+        -134
+      ],
+      "elevation_m": 222.90322580645164,
+      "eye": [
+        140,
+        120,
+        -105
+      ],
+      "width_m": 265,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        -49,
+        -210
+      ],
+      "elevation_m": 203.5483870967742,
+      "eye": [
+        0,
+        750,
+        1
+      ],
+      "width_m": 938,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        43.361166,
+        -72.330862
+      ],
+      "elevation_m": 226
+    },
+    "base": {
+      "coordinates": [
+        43.362822,
+        -72.332394
+      ],
+      "elevation_m": 184
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/GYX/6,32/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KVSF/observations?limit=500",
+      "label": "NWS Gray and KVSF"
+    }
+  }
+}

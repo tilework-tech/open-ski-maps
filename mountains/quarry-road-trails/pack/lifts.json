@@ -1,0 +1,7 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"1362432605","name":"Alpine Rope Tow","path":[[14,200],[128,151]],"archetype":"surface","surface":"rope","seats":1,"detachable":false,"rise_m":24,"minutes":0.9,"estimated":true,"terminal":"plain"}
+]
+}

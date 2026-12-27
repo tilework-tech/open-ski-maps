@@ -1,0 +1,246 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "ski-mont-avalanche",
+  "slug": "ski-mont-avalanche",
+  "name": "Ski Mont Avalanche",
+  "region": "Ice Coast",
+  "state": "Québec",
+  "country": "CA",
+  "website": "https://www.avalancheculturepleinair.com/",
+  "center": [
+    45.96771,
+    -74.3472
+  ],
+  "bounds": [
+    -74.42461101742242,
+    45.913729231890194,
+    -74.26978898257758,
+    46.0216907681098
+  ],
+  "timezone": "America/Toronto",
+  "projection": {
+    "origin": [
+      45.96771,
+      -74.3472
+    ],
+    "metersPerDegree": [
+      111150.697,
+      77508.347
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 508,
+    "base_m": 381
+  },
+  "stats": {
+    "lifts": 1,
+    "trails": 8,
+    "vertical_m": 127,
+    "trailLength_km": 4,
+    "easy": 0,
+    "intermediate": 0,
+    "advanced": 0,
+    "expert": 0,
+    "glades": 0,
+    "lit": 0,
+    "longestRun_m": 721
+  },
+  "nightSkiing": {
+    "available": null,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Base",
+      "point": [
+        19,
+        -262
+      ]
+    },
+    {
+      "name": "Summit",
+      "point": [
+        -83,
+        172
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        0,
+        0
+      ],
+      "elevation_m": 414.51612903225805,
+      "eye": [
+        300,
+        618,
+        -1050
+      ],
+      "icon": "peak",
+      "width_m": 1568,
+      "narrow": {
+        "target": [
+          0,
+          0
+        ],
+        "elevation_m": 414.51612903225805,
+        "eye": [
+          324,
+          667,
+          -1134
+        ]
+      }
+    },
+    {
+      "name": "Base",
+      "target": [
+        20,
+        -266
+      ],
+      "elevation_m": 380.9677419354839,
+      "eye": [
+        81,
+        189,
+        -284
+      ],
+      "icon": "camera",
+      "width_m": 438
+    },
+    {
+      "name": "Pitch",
+      "target": [
+        0,
+        0
+      ],
+      "elevation_m": 446.7741935483871,
+      "eye": [
+        0,
+        1600,
+        620
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2145
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        0,
+        0
+      ],
+      "elevation_m": 446.7741935483871,
+      "eye": [
+        0,
+        5600,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 7000
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        45.966163,
+        -74.348271
+      ],
+      "elevation_m": 508
+    },
+    "base": {
+      "coordinates": [
+        45.970067,
+        -74.346955
+      ],
+      "elevation_m": 385
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Forest gaps filled from ESA WorldCover 2021 v200",
+      "url": "https://esa-worldcover.org/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Lidar from NRCan HRDEM. Contains information licensed under the Open Government Licence – Canada",
+      "url": "https://open.canada.ca/data/dataset/957782bf-847c-4644-a757-e383c0057995",
+      "license": "OGL-Canada-2.0"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS",
+      "url": "https://registry.opendata.aws/terrain-tiles/"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T16:00:00.000Z",
+    "by": "Wave 79 · convert/export.mjs",
+    "osm": "2026-12-27T16:04:00Z",
+    "elevation": [
+      "https://canelevation-dem.s3.ca-central-1.amazonaws.com/hrdem-lidar/NRCAN-FHIMP_PICAI_PetiteNation_LAssomption_2022-1m-dtm.tif",
+      "https://canelevation-dem.s3.ca-central-1.amazonaws.com/hrdem-lidar/QC-600020_36_Vaudreuil-Soulanges_MTM8_2020-21-1m-dtm.tif",
+      "https://canelevation-dem.s3.ca-central-1.amazonaws.com/hrdem-lidar/QC-DIF_Grand_Montreal_2018-1m-dtm.tif",
+      "https://canelevation-dem.s3.ca-central-1.amazonaws.com/hrdem-lidar/QC-600018-23_DIF_Grand_Mtl_2018-1m-dtm.tif",
+      "https://canelevation-dem.s3.ca-central-1.amazonaws.com/hrdem-lidar/QC-600014_36_Matawinie_MTM8_2014_15-1m-dtm.tif"
+    ],
+    "warnings": [
+      "Operations and waits are illustrative. Stream coverage may be incomplete. Check local closures and access."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

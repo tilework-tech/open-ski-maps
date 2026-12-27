@@ -1,0 +1,9 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"215321757","name":"T-Bar","path":[[-109,-211],[-44,49],[-15,155]],"archetype":"surface","surface":"t-bar","seats":2,"detachable":false,"rise_m":70,"minutes":2.8,"estimated":true,"terminal":"plain"},
+{"id":"215321758","name":"Rope Tow","path":[[8,-182],[-5,-22]],"archetype":"surface","surface":"rope","seats":1,"detachable":false,"rise_m":29,"minutes":1.2,"estimated":true,"terminal":"plain"},
+{"id":"1563601935","name":"Bunny Belt","path":[[-1,-165],[-5,-124]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":7,"minutes":1,"estimated":true,"terminal":"plain"}
+]
+}

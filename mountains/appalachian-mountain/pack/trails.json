@@ -1,0 +1,19 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"317572051","name":"Upper Big Appal","difficulty":"advanced","path":[[-171,356],[-92,184]],"lit":true,"glade":false,"length_m":195,"drop_m":48,"maxSlope_deg":19},
+{"id":"317572052","name":"Lower Big Appal","difficulty":"intermediate","path":[[-92,184],[-10,11]],"lit":true,"glade":false,"length_m":194,"drop_m":30,"maxSlope_deg":15},
+{"id":"317572053","name":"Strudel","difficulty":"intermediate","path":[[82,213],[31,20]],"lit":true,"glade":false,"length_m":203,"drop_m":35,"maxSlope_deg":15},
+{"id":"317572054","name":"Appaltizer","difficulty":"easy","path":[[102,31],[6,4]],"lit":true,"glade":false,"length_m":100,"drop_m":10,"maxSlope_deg":9},
+{"id":"317572055","name":"Appaljack","difficulty":"advanced","path":[[11,218],[-18,65]],"lit":true,"glade":false,"length_m":159,"drop_m":33,"maxSlope_deg":18},
+{"id":"317572057","name":"AppalTop","difficulty":"advanced","path":[[-165,386],[-106,307]],"lit":true,"glade":false,"length_m":99,"drop_m":12,"maxSlope_deg":12},
+{"id":"317572829","name":"Hard Core","difficulty":"advanced","path":[[-213,279],[-214,245],[-137,162]],"lit":true,"glade":false,"length_m":154,"drop_m":45,"maxSlope_deg":27},
+{"id":"317572830","name":"Thin Slice","difficulty":"advanced","path":[[-133,152],[-135,120],[-113,90]],"lit":true,"glade":false,"length_m":71,"drop_m":17,"maxSlope_deg":20},
+{"id":"317572831","name":"Candied Appal","difficulty":"easy","path":[[-215,99],[-112,46]],"lit":true,"glade":false,"length_m":117,"drop_m":14,"maxSlope_deg":11},
+{"id":"317572832","name":"Appal Jam","difficulty":"advanced","path":[[-353,157],[-236,110]],"lit":true,"glade":false,"length_m":130,"drop_m":33,"maxSlope_deg":22},
+{"id":"317572833","name":"Orchard Run","difficulty":"intermediate","path":[[-198,322],[-211,297],[-229,287],[-308,263],[-324,239],[-328,212],[-318,180],[-296,164],[-235,143],[-147,90],[-76,37]],"lit":true,"glade":false,"length_m":511,"drop_m":77,"maxSlope_deg":25},
+{"id":"1250653607","name":"Avery's Appal","difficulty":"easy","path":[[-71,-34],[-40,-19]],"lit":true,"glade":false,"length_m":34,"drop_m":1,"maxSlope_deg":6},
+{"id":"1250653618","name":"The Highline","area":true,"difficulty":"intermediate","path":[[-217,305],[-214,301],[-251,284],[-292,272],[-320,262],[-332,247],[-339,229],[-334,202],[-323,164],[-364,176],[-373,173],[-361,190],[-354,210],[-346,243],[-337,256],[-330,266],[-292,280],[-263,286],[-235,298],[-217,305]],"lit":true,"glade":false}
+]
+}

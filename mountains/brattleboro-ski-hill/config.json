@@ -1,0 +1,182 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "brattleboro-ski-hill",
+  "name": "Brattleboro Ski Hill",
+  "slug": "brattleboro-ski-hill",
+  "region": "Ice Coast",
+  "state": "Vermont",
+  "country": "US",
+  "website": "https://www.brattski.org/",
+  "center": [
+    42.84642,
+    -72.58579
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -72.58693,
+    42.84448,
+    -72.58487,
+    42.84871
+  ],
+  "elevation": {
+    "summit_m": 180,
+    "base_m": 130
+  },
+  "lifts": {
+    "759654786": {
+      "name": "Living Memorial Park T-Bar",
+      "archetype": "surface",
+      "surface": "t-bar",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "lodges": {
+    "836463594": {
+      "name": "Warming Hut",
+      "description": "Near the T-bar at Living Memorial Park. The hut location is inferred from the recreation building beside the slope. Living Memorial Park, Brattleboro, Vermont",
+      "services": "Snacks and lift tickets during ski sessions. Bring cash or a check.",
+      "url": "https://www.brattski.org/"
+    }
+  },
+  "places": {
+    "T-bar landing": {
+      "kind": "station",
+      "coordinates": [
+        42.84498,
+        -72.586084
+      ]
+    }
+  },
+  "roads": [
+    "Canal Street",
+    "Marlboro Road",
+    "Calvin Coolidge Memorial Highway",
+    "Coolidge Highway",
+    "Main Street",
+    "Chesterfield Road",
+    "Guilford Street",
+    "Memorial Park Drive",
+    "High Street",
+    "Park Place",
+    "Western Avenue",
+    "Putney Road",
+    "Linden Street",
+    "United States Navy Seabees Bridge",
+    "Franklin Pierce Highway",
+    "West River Road"
+  ],
+  "areas": [
+    {
+      "name": "Lodge",
+      "coordinates": [
+        42.847959,
+        -72.586047
+      ]
+    },
+    {
+      "name": "Summit",
+      "coordinates": [
+        42.84498,
+        -72.586084
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Overview",
+      "target": [
+        -10,
+        -19
+      ],
+      "elevation_m": 153.8709677419355,
+      "eye": [
+        337,
+        383,
+        -539
+      ],
+      "width_m": 928,
+      "narrow": {
+        "target": [
+          -10,
+          -19
+        ],
+        "elevation_m": 153.8709677419355,
+        "eye": [
+          135,
+          383,
+          -539
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Base",
+      "target": [
+        -10,
+        -175
+      ],
+      "elevation_m": 134.51612903225805,
+      "eye": [
+        144,
+        110,
+        -127
+      ],
+      "width_m": 277,
+      "icon": "camera"
+    },
+    {
+      "name": "Summit",
+      "target": [
+        -24,
+        160
+      ],
+      "elevation_m": 173.22580645161293,
+      "eye": [
+        140,
+        120,
+        -105
+      ],
+      "width_m": 265,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        -10,
+        -19
+      ],
+      "elevation_m": 153.8709677419355,
+      "eye": [
+        0,
+        750,
+        1
+      ],
+      "width_m": 938,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        42.84498,
+        -72.586084
+      ],
+      "elevation_m": 180
+    },
+    "base": {
+      "coordinates": [
+        42.848211,
+        -72.58579
+      ],
+      "elevation_m": 130
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/ALY/110,78/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KEEN/observations?limit=500",
+      "label": "NWS Albany and KEEN"
+    }
+  }
+}

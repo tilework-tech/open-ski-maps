@@ -1,0 +1,42 @@
+[
+  {
+    "id": "loch-lomond-1",
+    "targetType": "lodge",
+    "targetId": "373053770",
+    "category": "access",
+    "title": "At the base",
+    "body": "The chalet sits between the North and South sides at 1800 Loch Lomond Road. The cafeteria is downstairs and the North Face Lounge is upstairs.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T17:17:00Z"
+  },
+  {
+    "id": "loch-lomond-2",
+    "targetType": "lodge",
+    "targetId": "373053770",
+    "category": "tip",
+    "title": "Three chairs",
+    "body": "The North Quad, Snoopy and South Double serve skiers. Snoopy is also beside the tubing area.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T17:17:00Z"
+  },
+  {
+    "id": "loch-lomond-3",
+    "targetType": "lodge",
+    "targetId": "373053770",
+    "category": "tip",
+    "title": "Evening terrain",
+    "body": "Seven lines carry lighting tags. Check the hill report for the evening schedule and follow posted closures.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T17:17:00Z"
+  },
+  {
+    "id": "loch-lomond-4",
+    "targetType": "lodge",
+    "targetId": "373053770",
+    "category": "tip",
+    "title": "In the trees",
+    "body": "Pine Glades and Devil’s Playground are mapped as gladed runs. The map follows their centre lines. Check conditions before entering.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T17:17:00Z"
+  }
+]

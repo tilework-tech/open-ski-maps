@@ -88,21 +88,25 @@ export function coverTexture(pack, kind, createCanvas) {
   return { density, cover: { kind, size, data, half } };
 }
 /**
- * Runs lit for night skiing and open that day, one byte per texel. Null when no
- * run has lights.
+ * Runs lit for night skiing and open that day, one byte per texel, for every
+ * size that the GPU may read. Null when no run has lights.
  */
 export function litTexture(pack, createCanvas, previous) {
   if (!pack.trails.some((t) => t.lit)) return null;
-  const canvas = createCanvas();
-  paintLit(pack, canvas, previous);
-  const size = canvas.width,
-    pen = canvas.getContext("2d"),
-    pixels = new Uint8Array(size * size);
-  for (let top = 0; top < size; top += 256) {
-    const rows = Math.min(256, size - top),
-      { data } = pen.getImageData(0, top, size, rows);
-    for (let i = 0; i < size * rows; i++) pixels[top * size + i] = data[i * 4];
+  const canvas = createCanvas(),
+    levels = [];
+  for (let size = 2048; size; size >>= 1) {
+    paintLit(pack, canvas, previous, size);
+    const pen = canvas.getContext("2d"),
+      pixels = new Uint8Array(size * size);
+    for (let top = 0; top < size; top += 256) {
+      const rows = Math.min(256, size - top),
+        { data } = pen.getImageData(0, top, size, rows);
+      for (let i = 0; i < size * rows; i++)
+        pixels[top * size + i] = data[i * 4];
+    }
+    levels.push({ data: pixels, width: size, height: size });
   }
   canvas.width = canvas.height = 0;
-  return { size, pixels };
+  return levels;
 }

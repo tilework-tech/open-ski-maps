@@ -1,0 +1,8 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"1220658497","name":"Red Rocket T-Bar","path":[[186,-71],[-174,81]],"archetype":"surface","surface":"t-bar","seats":2,"detachable":false,"rise_m":98,"minutes":2.9,"estimated":true,"terminal":"plain"},
+{"id":"1220658510","name":"Beginner's Tow","path":[[177,-84],[87,-53]],"archetype":"surface","surface":"rope","seats":1,"detachable":false,"rise_m":19,"minutes":0.7,"estimated":true,"terminal":"plain"}
+]
+}

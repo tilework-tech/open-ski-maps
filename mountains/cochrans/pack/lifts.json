@@ -1,0 +1,9 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"242648881","name":"Mighty Mite","path":[[-34,-193],[-65,-90]],"archetype":"surface","surface":"rope","seats":1,"detachable":false,"rise_m":16,"minutes":0.8,"estimated":true,"terminal":"plain"},
+{"id":"242648882","name":"1100' Rope Tow","path":[[34,-123],[46,251]],"archetype":"surface","surface":"rope","seats":1,"detachable":false,"rise_m":80,"minutes":2.8,"estimated":true,"terminal":"plain"},
+{"id":"759655562","name":"Cochran's T-Bar","path":[[42,-124],[54,327]],"archetype":"surface","surface":"t-bar","seats":2,"detachable":false,"rise_m":94,"minutes":3.3,"estimated":true,"terminal":"plain"}
+]
+}

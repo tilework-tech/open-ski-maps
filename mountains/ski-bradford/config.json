@@ -1,0 +1,253 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "ski-bradford",
+  "name": "Ski Bradford",
+  "slug": "ski-bradford",
+  "region": "Ice Coast",
+  "state": "Massachusetts",
+  "country": "US",
+  "website": "https://skibradford.com/",
+  "center": [
+    42.74341,
+    -71.05687
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -71.0604,
+    42.74043,
+    -71.05394,
+    42.74556
+  ],
+  "elevation": {
+    "summit_m": 80,
+    "base_m": 14
+  },
+  "lifts": {
+    "255803751": {
+      "name": "Evvy's Double Nickel",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "255803752": {
+      "name": "Roger's Carpet",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "255804101": {
+      "name": "Stinger Rope",
+      "archetype": "surface",
+      "surface": "rope",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "255804102": {
+      "name": "Drone Rope",
+      "archetype": "surface",
+      "surface": "rope",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "255804104": {
+      "name": "Pete's Carpet",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "255804718": {
+      "name": "Hornet Chair",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "255804720": {
+      "name": "Hornet T-Bar",
+      "archetype": "surface",
+      "surface": "t-bar",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "255804722": {
+      "name": "Ken's Carpet",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "255804724": {
+      "name": "Wasp Chair",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "lodges": {
+    "213585667": {
+      "name": "Base Lodge",
+      "description": "Above the parking lot, near the foot of Hornet Chair.",
+      "dining": "The cafeteria and fireplace are inside the base lodge.",
+      "services": "60 South Cross Road, Haverhill, MA",
+      "url": "https://skibradford.com/"
+    }
+  },
+  "places": {
+    "Hornet Chair top": {
+      "kind": "station",
+      "coordinates": [
+        42.741754,
+        -71.058558
+      ]
+    }
+  },
+  "roads": [
+    "Central Street",
+    "West Main Street",
+    "Elm Park",
+    "Main Street",
+    "Gardner Street",
+    "School Street",
+    "Osgood Street",
+    "Sutton Street",
+    "Chickering Road",
+    "Killam Hill Road",
+    "Knipe Road",
+    "Water Street",
+    "Bridge Street",
+    "Amesbury Road",
+    "Boston Road",
+    "South Main Street",
+    "Lincoln Avenue",
+    "Merrimack Street",
+    "South Cross Road",
+    "White Street",
+    "Route 125 Connector",
+    "Kenoza Avenue",
+    "Bates Bridge",
+    "Groveland Street",
+    "Salem Street",
+    "Emerson Street",
+    "Washington Square",
+    "enter I495"
+  ],
+  "areas": [
+    {
+      "name": "Lodge",
+      "coordinates": [
+        42.744589,
+        -71.056442
+      ]
+    },
+    {
+      "name": "Summit",
+      "coordinates": [
+        42.741754,
+        -71.058558
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Overview",
+      "target": [
+        -16,
+        31
+      ],
+      "elevation_m": 37.09677419354841,
+      "eye": [
+        413,
+        413,
+        -469
+      ],
+      "width_m": 936,
+      "narrow": {
+        "target": [
+          -42,
+          28
+        ],
+        "elevation_m": 51.9354838709678,
+        "eye": [
+          657,
+          657,
+          -745
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Base",
+      "target": [
+        45,
+        -115
+      ],
+      "elevation_m": 18.387096774193537,
+      "eye": [
+        145,
+        160,
+        -155
+      ],
+      "width_m": 332,
+      "icon": "camera"
+    },
+    {
+      "name": "Summit",
+      "target": [
+        -138,
+        184
+      ],
+      "elevation_m": 79.67741935483878,
+      "eye": [
+        145,
+        160,
+        -165
+      ],
+      "width_m": 340,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        -29,
+        35
+      ],
+      "elevation_m": 48.709677419354875,
+      "eye": [
+        0,
+        990,
+        1
+      ],
+      "width_m": 1238,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        42.741754,
+        -71.058558
+      ],
+      "elevation_m": 80
+    },
+    "base": {
+      "coordinates": [
+        42.743005,
+        -71.054742
+      ],
+      "elevation_m": 15
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/BOX/68,118/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KLWM/observations?limit=500",
+      "label": "NWS Boston and KLWM"
+    }
+  }
+}

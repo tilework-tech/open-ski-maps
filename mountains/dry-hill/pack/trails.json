@@ -1,0 +1,16 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"1333771968","name":"End Run","difficulty":"intermediate","path":[[51,255],[62,241],[93,224],[112,196],[119,165],[118,132],[116,109]],"lit":false,"glade":false,"length_m":179,"drop_m":34,"maxSlope_deg":23},
+{"id":"1333771969","name":"Hefti's Hollow","difficulty":"intermediate","path":[[116,109],[113,88],[112,59],[114,9],[117,-24],[114,-51],[99,-73],[85,-89],[73,-103],[69,-115],[69,-121],[70,-128],[73,-134],[83,-139]],"lit":false,"glade":false,"length_m":275,"drop_m":37,"maxSlope_deg":23},
+{"id":"1333771970","name":"Rock & Roll","difficulty":"intermediate","path":[[65,292],[58,301],[51,297],[48,291],[50,285],[51,278],[51,255],[54,142],[63,-31],[69,-121]],"lit":false,"glade":false,"length_m":448,"drop_m":84,"maxSlope_deg":23},
+{"id":"1333771971","name":"Wagon Trail","difficulty":"easy","path":[[65,292],[58,301],[44,299],[18,288],[-12,266],[-25,250],[-30,234],[-34,221],[-32,200],[-22,152],[-4,68]],"lit":false,"glade":false,"length_m":303,"drop_m":52,"maxSlope_deg":17},
+{"id":"1333771972","name":"Main Trail","difficulty":"easy","path":[[-4,68],[10,-1],[22,-63],[29,-89],[41,-108],[55,-123],[73,-134]],"lit":false,"glade":false,"length_m":228,"drop_m":34,"maxSlope_deg":18},
+{"id":"1333771973","name":"The Face","difficulty":"advanced","path":[[-183,160],[-172,169],[-164,170],[-156,168],[-148,161],[-116,116],[-74,49],[-36,-22],[-13,-92],[-11,-112],[-14,-121],[-18,-130]],"lit":false,"glade":false,"length_m":379,"drop_m":77,"maxSlope_deg":23},
+{"id":"1333771974","name":"Bump Run","difficulty":"advanced","path":[[-30,234],[-43,232],[-65,228],[-80,218],[-84,208],[-84,195],[-80,181],[-72,162],[-62,142],[-54,116]],"lit":false,"glade":false,"length_m":166,"drop_m":28,"maxSlope_deg":24},
+{"id":"1333771975","name":"Suicide","difficulty":"advanced","path":[[-183,160],[-189,153],[-191,143],[-188,124],[-180,114],[-144,65],[-123,24],[-93,-4],[-68,-48],[-51,-81],[-31,-121],[-26,-127],[-18,-130]],"lit":false,"glade":false,"length_m":359,"drop_m":77,"maxSlope_deg":32},
+{"id":"1333771976","name":"El Cid's","difficulty":"advanced","path":[[-189,153],[-197,145],[-205,134],[-213,125],[-217,118],[-217,112],[-213,104],[-204,90],[-175,47],[-167,42],[-152,35],[-134,27],[-123,24]],"lit":false,"glade":false,"length_m":197,"drop_m":53,"maxSlope_deg":36},
+{"id":"1546782151","name":"","difficulty":"novice","path":[[147,-63],[137,-64],[131,-74],[131,-89],[133,-103],[139,-121],[147,-120]],"lit":false,"glade":false,"length_m":78,"drop_m":5,"maxSlope_deg":13}
+]
+}

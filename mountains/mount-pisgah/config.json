@@ -1,0 +1,198 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "mount-pisgah",
+  "name": "Mount Pisgah Ski Center",
+  "slug": "mount-pisgah",
+  "region": "Ice Coast",
+  "state": "New York",
+  "country": "US",
+  "website": "https://www.saranaclakeny.gov/mt-pisgah/",
+  "center": [
+    44.34402,
+    -74.12664
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -74.12853,
+    44.34115,
+    -74.1248,
+    44.34592
+  ],
+  "elevation": {
+    "summit_m": 623,
+    "base_m": 540
+  },
+  "lifts": {
+    "31978858": {
+      "name": "T-Bar",
+      "archetype": "surface",
+      "surface": "t-bar",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "1333664470": null
+  },
+  "routes": {
+    "320111263": {
+      "name": "Jackrabbit Trail",
+      "kind": "tour"
+    },
+    "980715877": {
+      "name": "Jackrabbit Trail",
+      "kind": "tour"
+    }
+  },
+  "backcountry": {
+    "320111263": {
+      "accessLabel": "Jackrabbit Trail · Stay on signed easements"
+    }
+  },
+  "lodges": {
+    "325281204": {
+      "name": "Base Lodge",
+      "description": "By the parking area north of the T-bar.",
+      "dining": "Ticket window and concessions. Check village hours before visiting.",
+      "services": "92 Mount Pisgah Drive, Saranac Lake, NY.",
+      "url": "https://www.saranaclakeny.gov/mt-pisgah/"
+    }
+  },
+  "places": {
+    "T-Bar top": {
+      "kind": "station",
+      "coordinates": [
+        44.34168,
+        -74.127919
+      ]
+    }
+  },
+  "roads": [
+    "Mount Pisgah Road",
+    "State Route 3",
+    "Harrietstown Road",
+    "Broadway Street",
+    "Algonquin Street",
+    "State Highway 186",
+    "Bloomingdale Avenue",
+    "Church Street",
+    "George H Lapan Memorial Highway",
+    "Lake Flower Avenue",
+    "River Street",
+    "Lake Colby Drive",
+    "Main Street",
+    "State Highway 86",
+    "Saranac-Placid Road"
+  ],
+  "areas": [
+    {
+      "name": "Lodge",
+      "coordinates": [
+        44.345586,
+        -74.125699
+      ]
+    },
+    {
+      "name": "Summit",
+      "coordinates": [
+        44.34168,
+        -74.127919
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Overview",
+      "target": [
+        -2,
+        28
+      ],
+      "elevation_m": 568.7096774193549,
+      "eye": [
+        369,
+        550,
+        -781
+      ],
+      "width_m": 1280,
+      "narrow": {
+        "target": [
+          -2,
+          54
+        ],
+        "elevation_m": 580.9677419354839,
+        "eye": [
+          333,
+          497,
+          -706
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Base",
+      "target": [
+        97,
+        -102
+      ],
+      "elevation_m": 539.6774193548388,
+      "eye": [
+        100,
+        149,
+        -212
+      ],
+      "width_m": 347,
+      "icon": "camera"
+    },
+    {
+      "name": "Summit",
+      "target": [
+        -102,
+        260
+      ],
+      "elevation_m": 622.9032258064516,
+      "eye": [
+        109,
+        162,
+        -231
+      ],
+      "width_m": 378,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        -2,
+        54
+      ],
+      "elevation_m": 580.9677419354839,
+      "eye": [
+        0,
+        1166,
+        1
+      ],
+      "width_m": 1458,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        44.34168,
+        -74.127919
+      ],
+      "elevation_m": 623
+    },
+    "base": {
+      "coordinates": [
+        44.344938,
+        -74.125424
+      ],
+      "elevation_m": 540
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/BTV/59,45/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KPBG/observations?limit=500",
+      "label": "NWS Burlington and KPBG"
+    }
+  }
+}

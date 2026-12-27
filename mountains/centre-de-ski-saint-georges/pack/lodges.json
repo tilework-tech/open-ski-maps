@@ -1,0 +1,16 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"lodges": [
+{"id":"lodge-way-361454040","name":"Chalet du centre de ski","point":[-205,-151],"description":"At the foot of the paired T-bars.","dining":"Rental shop, ski school and snack bar.","services":"2800 107e Rue · Saint-Georges","url":"https://ski.saint-georges.ca/"}
+],
+"places": [
+{"id":"station-386857723","name":"Sommet","kind":"station","point":[140,132]}
+],
+"buildings": [
+{"name":"Chalet du centre de ski","path":[[-204,-167],[-190,-156],[-207,-136],[-221,-147],[-204,-167]]},
+{"path":[[-188,-183],[-179,-175],[-185,-168],[-194,-176],[-188,-183]]},
+{"path":[[-179,-202],[-171,-196],[-181,-184],[-189,-189],[-179,-202]]},
+{"path":[[-257,-112],[-254,-109],[-256,-105],[-260,-108],[-257,-112]]}
+]
+}

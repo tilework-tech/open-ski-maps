@@ -1,6 +1,5 @@
 import packs from 'virtual:packs'
 import index from '../../mountains/index.json'
-import { distance } from './explorer'
 
 export const regions: Record<string, string> = {
   VT: 'Vermont',
@@ -12,6 +11,7 @@ export const regions: Record<string, string> = {
   RI: 'Rhode Island',
   NJ: 'New Jersey',
   PA: 'Pennsylvania',
+  OH: 'Ohio',
   MD: 'Maryland',
   WV: 'West Virginia',
   VA: 'Virginia',
@@ -31,15 +31,13 @@ export const statuses: Record<string, string> = {
 }
 type Entry = Omit<(typeof index)[number], 'aliases'> & { aliases?: string[] }
 /** `opens` is the address of a preview that holds this map, when this build does not. */
-export type Mountain = Entry & { miles: number; area: string; opens?: string }
+export type Mountain = Entry & { area: string; opens?: string }
 
 // A Nori preview holds part of the maps. Its build lists where the others are, by slug.
 const previews: Record<string, string> = JSON.parse(import.meta.env.VITE_PREVIEWS || '{}')
 
-const origin = index.find((m) => m.slug === 'killington')!.center
 export const MountainRegistry: Mountain[] = (index as Entry[]).map((m) => ({
   ...m,
-  miles: distance(origin, m.center),
   area: regions[m.region],
   opens: Object.hasOwn(packs, m.slug) ? undefined : previews[m.slug],
   status:

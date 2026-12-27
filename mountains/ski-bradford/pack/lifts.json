@@ -1,0 +1,15 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"255803751","name":"Evvy's Double Nickel","path":[[174,45],[144,75],[95,123],[58,160],[-10,228],[-35,253]],"archetype":"triple","seats":3,"detachable":false,"rise_m":59,"minutes":2.2,"estimated":true,"terminal":"plain"},
+{"id":"255803752","name":"Roger's Carpet","path":[[110,-57],[138,-44]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":1,"minutes":0.7,"estimated":true,"terminal":"plain"},
+{"id":"255804101","name":"Stinger Rope","path":[[97,-43],[32,64]],"archetype":"surface","surface":"rope","seats":1,"detachable":false,"rise_m":17,"minutes":0.9,"estimated":true,"terminal":"plain"},
+{"id":"255804102","name":"Drone Rope","path":[[153,1],[92,104]],"archetype":"surface","surface":"rope","seats":1,"detachable":false,"rise_m":13,"minutes":0.9,"estimated":true,"terminal":"plain"},
+{"id":"255804104","name":"Pete's Carpet","path":[[144,12],[96,92]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":10,"minutes":2.2,"estimated":true,"terminal":"plain"},
+{"id":"255804718","name":"Hornet Chair","path":[[47,-85],[20,-45],[-12,1],[-45,49],[-82,102],[-116,152],[-138,184]],"archetype":"triple","seats":3,"detachable":false,"rise_m":64,"minutes":2.4,"estimated":true,"terminal":"plain"},
+{"id":"255804720","name":"Hornet T-Bar","path":[[24,-64],[-142,169]],"archetype":"surface","surface":"t-bar","seats":2,"detachable":false,"rise_m":60,"minutes":2.1,"estimated":true,"terminal":"plain"},
+{"id":"255804722","name":"Ken's Carpet","path":[[-4,-100],[-35,-64]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":9,"minutes":1.1,"estimated":true,"terminal":"plain"},
+{"id":"255804724","name":"Wasp Chair","path":[[-75,-182],[-91,-145],[-117,-89],[-146,-26],[-165,17],[-184,57],[-201,95]],"archetype":"triple","seats":3,"detachable":false,"rise_m":62,"minutes":2.3,"estimated":true,"terminal":"plain"}
+]
+}

@@ -1,0 +1,574 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "ski-mont-avalanche",
+  "name": "Ski Mont Avalanche",
+  "slug": "ski-mont-avalanche",
+  "region": "Ice Coast",
+  "state": "Québec",
+  "country": "CA",
+  "website": "https://www.avalancheculturepleinair.com/",
+  "center": [
+    45.96771,
+    -74.3472
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -74.3512,
+    45.96505,
+    -74.34417,
+    45.97038
+  ],
+  "elevation": {
+    "summit_m": 508,
+    "base_m": 381
+  },
+  "lifts": {
+    "360578496": {
+      "name": "Télésiège triple",
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "trails": {
+    "441153194": {
+      "difficulty": null
+    },
+    "441153195": {
+      "difficulty": null
+    },
+    "441153196": {
+      "difficulty": null
+    },
+    "441153197": {
+      "difficulty": null
+    },
+    "441153198": {
+      "difficulty": null
+    },
+    "441153199": {
+      "difficulty": null
+    },
+    "441153200": {
+      "difficulty": null
+    },
+    "441153201": {
+      "difficulty": null
+    }
+  },
+  "routes": {
+    "560795034": {
+      "name": "21 Rapide Blanc",
+      "kind": "tour"
+    },
+    "560795038": {
+      "name": "19 Swiss",
+      "kind": "tour"
+    },
+    "560795041": {
+      "name": "19 Swiss",
+      "kind": "tour"
+    },
+    "560795042": {
+      "name": "19 Swiss",
+      "kind": "tour"
+    },
+    "560795043": {
+      "name": "19 Swiss",
+      "kind": "tour"
+    },
+    "560795047": {
+      "name": "16 Lovers Leap",
+      "kind": "tour"
+    },
+    "560795735": {
+      "name": "20 Lac-Green",
+      "kind": "tour"
+    },
+    "560804216": {
+      "name": "Ski tour · OSM 560804216",
+      "kind": "tour"
+    },
+    "560804217": {
+      "name": "Ski tour · OSM 560804217",
+      "kind": "tour"
+    },
+    "560804218": {
+      "name": "Nord (23)",
+      "kind": "tour"
+    },
+    "560804219": {
+      "name": "Corbeau (17)",
+      "kind": "tour"
+    },
+    "560804220": {
+      "name": "Corbeau (17)",
+      "kind": "tour"
+    },
+    "560804221": {
+      "name": "Corbeau (17)",
+      "kind": "tour"
+    },
+    "560804222": {
+      "name": "Corbeau (17)",
+      "kind": "tour"
+    },
+    "560804224": {
+      "name": "17 Corbeau",
+      "kind": "tour"
+    },
+    "560804225": {
+      "name": "17 Corbeau",
+      "kind": "tour"
+    },
+    "560804227": {
+      "name": "Corbeau (17)",
+      "kind": "tour"
+    },
+    "560804231": {
+      "name": "17 Corbeau",
+      "kind": "tour"
+    },
+    "560811414": {
+      "name": "21 Rapide Blanc",
+      "kind": "tour"
+    },
+    "560811417": {
+      "name": "21 Rapide Blanc",
+      "kind": "tour"
+    },
+    "560811427": {
+      "name": "16 Lovers Leap",
+      "kind": "tour"
+    },
+    "560813147": {
+      "name": "Ski tour · OSM 560813147",
+      "kind": "tour"
+    },
+    "571044461": {
+      "name": "Canadienne",
+      "kind": "tour"
+    },
+    "571044468": {
+      "name": "Chemin du Belvédère",
+      "kind": "tour"
+    },
+    "571044487": {
+      "name": "L'Ours",
+      "kind": "tour"
+    },
+    "571044495": {
+      "name": "L'Ours",
+      "kind": "tour"
+    },
+    "571044499": {
+      "name": "L'Ours",
+      "kind": "tour"
+    },
+    "571044504": {
+      "name": "Les Sommets",
+      "kind": "tour"
+    },
+    "578256864": {
+      "name": "20 Lac-Green",
+      "kind": "tour"
+    },
+    "578256877": {
+      "name": "Nord (23)",
+      "kind": "tour"
+    },
+    "578256879": {
+      "name": "Corbeau (17)",
+      "kind": "tour"
+    },
+    "578256882": {
+      "name": "Nord (23)",
+      "kind": "tour"
+    },
+    "578256886": {
+      "name": "Ski tour · OSM 578256886",
+      "kind": "tour"
+    },
+    "578256890": {
+      "name": "Picard",
+      "kind": "tour"
+    },
+    "578256896": {
+      "name": "Ski tour · OSM 578256896",
+      "kind": "tour"
+    },
+    "578256898": {
+      "name": "Ski tour · OSM 578256898",
+      "kind": "tour"
+    },
+    "578256901": {
+      "name": "Ski tour · OSM 578256901",
+      "kind": "tour"
+    },
+    "578256904": {
+      "name": "Laurentienne",
+      "kind": "tour"
+    },
+    "578256906": {
+      "name": "27 Dutch Dash",
+      "kind": "tour"
+    },
+    "578256911": {
+      "name": "27 Dutch Dash",
+      "kind": "tour"
+    },
+    "578256914": {
+      "name": "27 Dutch Dash",
+      "kind": "tour"
+    },
+    "578256917": {
+      "name": "27 Dutch Dash",
+      "kind": "tour"
+    },
+    "578256922": {
+      "name": "Ski tour · OSM 578256922",
+      "kind": "tour"
+    },
+    "578256927": {
+      "name": "Laurentienne",
+      "kind": "tour"
+    },
+    "578256931": {
+      "name": "19 Swiss",
+      "kind": "tour"
+    },
+    "578256934": {
+      "name": "19 Swiss",
+      "kind": "tour"
+    },
+    "578256937": {
+      "name": "19 Swiss",
+      "kind": "tour"
+    },
+    "661056892": {
+      "name": "Ski tour · OSM 661056892",
+      "kind": "tour"
+    },
+    "661056893": {
+      "name": "Ski tour · OSM 661056893",
+      "kind": "tour"
+    },
+    "661056894": {
+      "name": "Ski tour · OSM 661056894",
+      "kind": "tour"
+    },
+    "661056895": {
+      "name": "Ski tour · OSM 661056895",
+      "kind": "tour"
+    },
+    "661056896": {
+      "name": "Ski tour · OSM 661056896",
+      "kind": "tour"
+    },
+    "661056897": {
+      "name": "Ski tour · OSM 661056897",
+      "kind": "tour"
+    },
+    "661056898": {
+      "name": "Ski tour · OSM 661056898",
+      "kind": "tour"
+    },
+    "661056899": {
+      "name": "Ski tour · OSM 661056899",
+      "kind": "tour"
+    },
+    "661056900": {
+      "name": "Ski tour · OSM 661056900",
+      "kind": "tour"
+    },
+    "661056902": {
+      "name": "Ski tour · OSM 661056902",
+      "kind": "tour"
+    },
+    "661056903": {
+      "name": "Ski tour · OSM 661056903",
+      "kind": "tour"
+    },
+    "661056904": {
+      "name": "Ski tour · OSM 661056904",
+      "kind": "tour"
+    },
+    "675209462": {
+      "name": "Les Sommets",
+      "kind": "tour"
+    },
+    "676307932": {
+      "name": "Western",
+      "kind": "tour"
+    },
+    "854476200": {
+      "name": "Ski tour · OSM 854476200",
+      "kind": "tour"
+    },
+    "863988968": {
+      "name": "Harfang (15)",
+      "kind": "tour"
+    },
+    "863988974": {
+      "name": "Les Sommets",
+      "kind": "tour"
+    },
+    "863988975": {
+      "name": "Les Sommets",
+      "kind": "tour"
+    },
+    "900814871": {
+      "name": "8 Portageur",
+      "kind": "tour"
+    },
+    "901642631": {
+      "name": "21 Rapide Blanc",
+      "kind": "tour"
+    },
+    "903098365": {
+      "name": "21 Rapide Blanc",
+      "kind": "tour"
+    },
+    "903098367": {
+      "name": "38 Chasse-Galerie",
+      "kind": "tour"
+    },
+    "903098368": {
+      "name": "16 Lovers Leap",
+      "kind": "tour"
+    },
+    "903098749": {
+      "name": "19 Swiss",
+      "kind": "tour"
+    },
+    "907389189": {
+      "name": "Ski tour · OSM 907389189",
+      "kind": "tour"
+    },
+    "907725358": {
+      "name": "Alpine",
+      "kind": "tour"
+    },
+    "910659601": {
+      "name": "Ski tour · OSM 910659601",
+      "kind": "tour"
+    },
+    "1199317427": {
+      "name": "Corbeau (17)",
+      "kind": "tour"
+    },
+    "1199619260": {
+      "name": "20 Lac-Green",
+      "kind": "tour"
+    },
+    "1199619261": {
+      "name": "20 Lac-Green",
+      "kind": "tour"
+    },
+    "1199619262": {
+      "name": "20 Lac-Green",
+      "kind": "tour"
+    },
+    "1199619266": {
+      "name": "38 Chasse-Galerie",
+      "kind": "tour"
+    },
+    "1199619268": {
+      "name": "38 Chasse-Galerie",
+      "kind": "tour"
+    },
+    "1199619269": {
+      "name": "38 Chasse-Galerie",
+      "kind": "tour"
+    },
+    "1199619274": {
+      "name": "21 Rapide Blanc",
+      "kind": "tour"
+    },
+    "1199619275": {
+      "name": "16 Lovers Leap",
+      "kind": "tour"
+    },
+    "1199619280": {
+      "name": "19 Swiss",
+      "kind": "tour"
+    },
+    "1199619281": {
+      "name": "19 Swiss",
+      "kind": "tour"
+    },
+    "1199619282": {
+      "name": "19 Swiss",
+      "kind": "tour"
+    },
+    "1199619283": {
+      "name": "19 Swiss",
+      "kind": "tour"
+    },
+    "1199619284": {
+      "name": "16 Lovers Leap",
+      "kind": "tour"
+    },
+    "1199619285": {
+      "name": "16 Lovers Leap",
+      "kind": "tour"
+    },
+    "1199619286": {
+      "name": "16 Lovers Leap",
+      "kind": "tour"
+    },
+    "1199619287": {
+      "name": "16 Lovers Leap",
+      "kind": "tour"
+    },
+    "1361725719": {
+      "name": "Canadienne (10)",
+      "kind": "tour"
+    },
+    "1362313786": {
+      "name": "Corbeau (17)",
+      "kind": "tour"
+    },
+    "1362313787": {
+      "name": "Corbeau (17)",
+      "kind": "tour"
+    },
+    "1362314452": {
+      "name": "Ski tour · OSM 1362314452",
+      "kind": "tour"
+    }
+  },
+  "lodges": {
+    "441153192": {
+      "name": "Chalet principal",
+      "description": "At the parking area beside the triple chair.",
+      "dining": "Café Bistro Bar La Montagne operates on lift days. Check the posted schedule.",
+      "services": "1657 chemin de l’Avalanche · Saint-Adolphe-d’Howard",
+      "url": "https://www.avalancheculturepleinair.com/"
+    }
+  },
+  "places": {
+    "Lift landing": {
+      "kind": "station",
+      "coordinates": [
+        45.966163,
+        -74.348271
+      ]
+    }
+  },
+  "roads": [
+    "Chemin de l'Avalanche"
+  ],
+  "areas": [
+    {
+      "name": "Base",
+      "coordinates": [
+        45.970067,
+        -74.346955
+      ]
+    },
+    {
+      "name": "Summit",
+      "coordinates": [
+        45.966163,
+        -74.348271
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        0,
+        0
+      ],
+      "elevation_m": 414.51612903225805,
+      "eye": [
+        300,
+        618,
+        -1050
+      ],
+      "icon": "peak",
+      "width_m": 1568,
+      "narrow": {
+        "target": [
+          0,
+          0
+        ],
+        "elevation_m": 414.51612903225805,
+        "eye": [
+          324,
+          667,
+          -1134
+        ]
+      }
+    },
+    {
+      "name": "Base",
+      "target": [
+        20,
+        -266
+      ],
+      "elevation_m": 380.9677419354839,
+      "eye": [
+        81,
+        189,
+        -284
+      ],
+      "icon": "camera",
+      "width_m": 438
+    },
+    {
+      "name": "Pitch",
+      "target": [
+        0,
+        0
+      ],
+      "elevation_m": 446.7741935483871,
+      "eye": [
+        0,
+        1600,
+        620
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2145
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        0,
+        0
+      ],
+      "elevation_m": 446.7741935483871,
+      "eye": [
+        0,
+        5600,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 7000
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        45.966163,
+        -74.348271
+      ],
+      "elevation_m": 508
+    },
+    "base": {
+      "coordinates": [
+        45.970067,
+        -74.346955
+      ],
+      "elevation_m": 385
+    },
+    "nws": null
+  }
+}

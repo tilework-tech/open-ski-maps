@@ -1,0 +1,251 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "mount-pakenham-ski-hill",
+  "name": "Mount Pakenham Ski Hill",
+  "slug": "mount-pakenham-ski-hill",
+  "region": "Ice Coast",
+  "state": "Ontario",
+  "country": "CA",
+  "website": "https://shop.mountpakenham.com/",
+  "center": [
+    45.32169,
+    -76.33341
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -76.33974,
+    45.31786,
+    -76.32945,
+    45.32442
+  ],
+  "elevation": {
+    "summit_m": 214,
+    "base_m": 134
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "lifts": {
+    "257834510": {
+      "name": "Polar",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "257834512": {
+      "name": "Old Quad",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "257834513": {
+      "name": "Mika",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "321388116": {
+      "name": "Rope Tow",
+      "archetype": "surface",
+      "surface": "rope",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "780624907": {
+      "name": "Carpet Lift",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "885174211": {
+      "name": "Handle tow",
+      "archetype": "surface",
+      "surface": "rope",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "trails": {
+    "387976212": {
+      "difficulty": "intermediate"
+    },
+    "392103620": {
+      "difficulty": "advanced",
+      "glade": true
+    },
+    "392103621": {
+      "difficulty": "advanced",
+      "glade": true
+    },
+    "392103622": {
+      "difficulty": "advanced",
+      "glade": true
+    },
+    "392103623": {
+      "difficulty": "advanced",
+      "glade": true
+    },
+    "392103625": {
+      "difficulty": "advanced",
+      "glade": true
+    },
+    "392103755": {
+      "difficulty": "advanced",
+      "glade": true
+    },
+    "392103756": {
+      "difficulty": "advanced",
+      "glade": true
+    },
+    "392103757": {
+      "difficulty": "advanced",
+      "glade": true
+    },
+    "1113169699": {
+      "difficulty": "advanced",
+      "glade": true
+    }
+  },
+  "lodges": {
+    "321388110": {
+      "name": "Clifford Lodge",
+      "description": "At the foot of the Mika quad, beside the rental shop.",
+      "dining": "Cafeteria and lounge.",
+      "services": "577 Ski Hill Road, Pakenham",
+      "url": "https://shop.mountpakenham.com/"
+    }
+  },
+  "places": {
+    "Summit": {
+      "kind": "station",
+      "coordinates": [
+        45.318496,
+        -76.332402
+      ]
+    }
+  },
+  "roads": [
+    "County Road 29 North",
+    "Ski Hill Road",
+    "Davison Crescent",
+    "Ottawa Road 29"
+  ],
+  "areas": [
+    {
+      "name": "Lodge",
+      "coordinates": [
+        45.323427,
+        -76.330936
+      ]
+    },
+    {
+      "name": "Top",
+      "coordinates": [
+        45.318496,
+        -76.332402
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        -53,
+        -5
+      ],
+      "elevation_m": 143.5483870967742,
+      "eye": [
+        486,
+        719,
+        -833
+      ],
+      "icon": "peak",
+      "width_m": 1504,
+      "narrow": {
+        "target": [
+          -92,
+          -39
+        ],
+        "elevation_m": 140.9677419354839,
+        "eye": [
+          720,
+          1181,
+          -1383
+        ]
+      }
+    },
+    {
+      "name": "Chalet",
+      "target": [
+        202,
+        -160
+      ],
+      "elevation_m": 140.32258064516128,
+      "eye": [
+        110,
+        290,
+        -240
+      ],
+      "icon": "camera",
+      "width_m": 490
+    },
+    {
+      "name": "Pitch",
+      "target": [
+        -48,
+        40
+      ],
+      "elevation_m": 175.16129032258067,
+      "eye": [
+        510,
+        1500,
+        -875
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2262
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        -48,
+        40
+      ],
+      "elevation_m": 175.16129032258067,
+      "eye": [
+        0,
+        7000,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 8750
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        45.318496,
+        -76.332402
+      ],
+      "elevation_m": 214
+    },
+    "base": {
+      "coordinates": [
+        45.322419,
+        -76.330489
+      ],
+      "elevation_m": 135
+    },
+    "nws": null
+  }
+}

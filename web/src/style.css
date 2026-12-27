@@ -103,8 +103,7 @@ p {
   padding: 10px 16px;
   background: #19182955;
 }
-#site nav .github:hover,
-#site .outline:hover {
+#site nav .github:hover {
   background: #191829cc;
 }
 .github i:last-child svg,
@@ -133,8 +132,7 @@ p {
 #site .actions {
   gap: 14px;
 }
-#site .primary,
-#site .outline {
+#site .primary {
   border-radius: 11px;
   font-size: 16px;
   font-weight: 800;
@@ -148,11 +146,6 @@ p {
 }
 #site .primary:hover {
   background: #ffb57d;
-}
-#site .outline {
-  background: #16162b80;
-  border: 1px solid #fff7;
-  backdrop-filter: blur(12px);
 }
 #stats {
   display: flex;
@@ -505,6 +498,13 @@ p {
   color: white;
   padding: 10px 12px;
 }
+.search:focus-within {
+  outline: 3px solid #ffca87;
+  outline-offset: 2px;
+}
+#site .search input:focus-visible {
+  outline: none;
+}
 .search input {
   width: 100%;
   background: none;
@@ -542,6 +542,27 @@ th {
 th:nth-child(-n + 3),
 td:nth-child(-n + 3) {
   text-align: left;
+}
+/* The whole header cell sorts, not only its words. */
+th {
+  padding: 0;
+}
+#site th button {
+  width: 100%;
+  padding: 15px 13px;
+  justify-content: flex-end;
+}
+#site th:nth-child(-n + 3) button {
+  justify-content: flex-start;
+}
+#site th button:hover {
+  background: #ffffff12;
+}
+#site th button:focus-visible {
+  outline-offset: -3px;
+}
+td {
+  font-variant-numeric: tabular-nums;
 }
 th:first-child,
 td:first-child {
@@ -641,11 +662,16 @@ th span {
   background: #18182a;
   font-weight: 750;
 }
+.loading p {
+  margin: 0;
+}
 .loading button {
   color: var(--sun);
   border: 0;
   background: none;
   cursor: pointer;
+  min-height: 44px;
+  padding: 0 16px;
 }
 @media (max-width: 1050px) {
   #site .wrap {
@@ -721,14 +747,11 @@ th span {
   .wide {
     display: none;
   }
-  #site .actions {
-    gap: 8px;
-  }
-  #site :is(.primary, .outline) {
-    font-size: clamp(12px, 3.4vw, 15px);
-    padding: 0 12px;
-    gap: 7px;
-    min-height: 46px;
+  #site .primary {
+    font-size: 16px;
+    padding: 0 18px;
+    gap: 10px;
+    min-height: 48px;
   }
   #site .actions svg {
     width: 17px;
@@ -803,8 +826,8 @@ th span {
   table {
     font-size: 13px;
   }
-  th,
-  td {
+  td,
+  #site th button {
     padding: 14px 10px;
   }
   td:first-child {
@@ -823,12 +846,6 @@ th span {
   #stats svg {
     display: none;
   }
-  #site .actions a {
-    padding: 0 9px;
-  }
-  #site .outline i {
-    display: none;
-  }
   #site .tabs button {
     padding: 7px;
   }
@@ -838,4 +855,43 @@ th span {
 }
 #atlas [role='tooltip'] {
   white-space: pre-line;
+}
+/* Fingers need 44px, and iOS zooms the page into fields with text under 16px. */
+@media (pointer: coarse) {
+  #site nav a,
+  #site .tabs button,
+  #regions button,
+  .filters label,
+  #empty button {
+    min-height: 44px;
+  }
+  #site nav .github {
+    min-width: 44px;
+  }
+  #site .zoom button,
+  #site .dismiss {
+    width: 44px;
+    height: 44px;
+  }
+  #site .filters select,
+  #site .search input {
+    height: 44px;
+    font-size: 16px;
+  }
+  .filters select,
+  .filters .search {
+    padding-block: 0;
+  }
+  #empty button {
+    padding: 0 10px;
+  }
+  #pins button::before {
+    content: '';
+    position: absolute;
+    inset: -5px;
+    border-radius: 50%;
+  }
+  #pins button.pin::before {
+    inset: -8px;
+  }
 }

@@ -1,0 +1,14 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"201140680","name":"Rodney H. Smith Trail","difficulty":"intermediate","path":[[179,190],[167,171],[131,150],[104,127],[78,61],[56,-5],[24,-78],[-19,-152]],"lit":false,"glade":false,"length_m":417,"drop_m":96,"maxSlope_deg":20},
+{"id":"201140681","name":"Bunny Slope","difficulty":"easy","path":[[-151,-165],[-158,-332]],"lit":false,"glade":false,"length_m":169,"drop_m":24,"maxSlope_deg":13},
+{"id":"510323347","name":"Sitzmark","difficulty":"intermediate","path":[[120,53],[113,18],[94,-23],[71,-80],[40,-130],[9,-187],[-13,-231],[-48,-263],[-98,-287]],"lit":false,"glade":false,"length_m":428,"drop_m":88,"maxSlope_deg":21},
+{"id":"510323598","name":"Holman Run","difficulty":"intermediate","path":[[144,327],[123,304],[96,239],[73,189],[48,135],[-21,-16],[-73,-142],[-140,-294],[-152,-316]],"lit":false,"glade":false,"length_m":727,"drop_m":155,"maxSlope_deg":21},
+{"id":"510323600","name":"Wildcat","difficulty":"advanced","path":[[73,189],[39,180],[-18,186],[-46,184],[-66,180],[-67,165],[-49,151],[-39,130],[-48,105],[-113,36],[-104,17],[-93,-33],[-92,-59],[-112,-78],[-148,-116],[-154,-160]],"lit":false,"glade":false,"length_m":555,"drop_m":95,"maxSlope_deg":19},
+{"id":"1465156953","name":"Nose Dive","difficulty":"advanced","path":[[179,190],[170,142],[159,118],[131,74],[120,53]],"lit":false,"glade":false,"length_m":156,"drop_m":37,"maxSlope_deg":27},
+{"id":"1465156954","name":"","difficulty":"intermediate","path":[[154,327],[183,281],[192,258],[196,242],[189,217],[179,190]],"lit":false,"glade":false,"length_m":152,"drop_m":24,"maxSlope_deg":13},
+{"id":"1465156955","name":"Short Snort","difficulty":"intermediate","path":[[-19,-152],[-56,-199],[-90,-261],[-98,-287],[-108,-315],[-124,-336],[-138,-342],[-144,-341]],"lit":false,"glade":false,"length_m":238,"drop_m":34,"maxSlope_deg":18}
+]
+}

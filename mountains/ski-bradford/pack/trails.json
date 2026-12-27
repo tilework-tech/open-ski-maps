@@ -1,0 +1,21 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"915561775","name":"Wasp","difficulty":"intermediate","path":[[-201,95],[-220,85],[-143,-105],[-135,-132],[-127,-156],[-104,-183],[-75,-182]],"lit":false,"glade":false,"length_m":351,"drop_m":62,"maxSlope_deg":19},
+{"id":"915561776","name":"Hugh's Run","difficulty":"advanced","path":[[-220,85],[-248,37],[-245,-16],[-222,-75],[-183,-111],[-135,-132]],"lit":false,"glade":false,"length_m":283,"drop_m":51,"maxSlope_deg":17},
+{"id":"915561777","name":"Upper Hornet","difficulty":"expert","path":[[-142,169],[-157,168],[-162,155],[-145,141],[-124,84],[-102,63],[-78,40],[-59,28]],"lit":false,"glade":false,"length_m":202,"drop_m":35,"maxSlope_deg":19},
+{"id":"915561778","name":"Lower Hornet","difficulty":"intermediate","path":[[-59,28],[-29,-16],[18,-86]],"lit":false,"glade":false,"length_m":140,"drop_m":27,"maxSlope_deg":19},
+{"id":"915561779","name":"Lower Yellow Jacket","difficulty":"easy","path":[[-35,-64],[-43,-70],[-24,-121]],"lit":false,"glade":false,"length_m":65,"drop_m":8,"maxSlope_deg":10},
+{"id":"915561780","name":"Honey Comb","difficulty":"advanced","path":[[-201,95],[-175,72],[-139,54],[-78,40]],"lit":false,"glade":false,"length_m":140,"drop_m":28,"maxSlope_deg":17},
+{"id":"915561781","name":"Upper Yellow Jacket","difficulty":"advanced","path":[[-201,95],[-168,57],[-140,9],[-103,-10],[-75,-25],[-43,-70]],"lit":false,"glade":false,"length_m":241,"drop_m":54,"maxSlope_deg":23},
+{"id":"915561782","name":"Roger's Chute","difficulty":"advanced","path":[[-138,184],[-119,166],[-71,96],[-14,15],[23,-38],[45,-68]],"lit":false,"glade":false,"length_m":319,"drop_m":64,"maxSlope_deg":18},
+{"id":"915561783","name":"Stinger","difficulty":"intermediate","path":[[-138,184],[-123,189],[-95,182],[-67,152],[-13,82],[10,47],[43,-3],[55,-50]],"lit":false,"glade":false,"length_m":331,"drop_m":63,"maxSlope_deg":20},
+{"id":"915561784","name":"Queen","difficulty":"intermediate","path":[[-123,189],[-93,196],[-56,204],[-19,185],[-9,133],[6,83],[10,47]],"lit":false,"glade":false,"length_m":256,"drop_m":45,"maxSlope_deg":19},
+{"id":"915561785","name":"Drone","area":true,"difficulty":"easy","path":[[32,64],[92,104],[153,1],[97,-43],[32,64]],"lit":false,"glade":false},
+{"id":"915561786","name":"Duke's Yard","difficulty":"advanced","path":[[-35,253],[19,276],[50,272],[100,222],[169,154],[199,108],[174,45]],"lit":false,"glade":false,"length_m":386,"drop_m":60,"maxSlope_deg":22},
+{"id":"915561787","name":"Evvy's Glades","difficulty":"advanced","path":[[-35,253],[21,237],[78,205]],"lit":false,"glade":false,"length_m":127,"drop_m":27,"maxSlope_deg":25},
+{"id":"915561788","name":"The Pipe","difficulty":"advanced","path":[[78,205],[133,138],[174,45]],"lit":false,"glade":false,"length_m":191,"drop_m":32,"maxSlope_deg":21},
+{"id":"915561789","name":"Bumble Bee","difficulty":"easy","path":[[92,104],[133,64],[168,17]],"lit":false,"glade":false,"length_m":117,"drop_m":14,"maxSlope_deg":10}
+]
+}

@@ -1,0 +1,16 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"lodges": [
+{"id":"lodge-way-759661156","name":"Base Lodge","point":[-51,159],"description":"Beside the courts at the foot of the slope. Approximate location.","dining":"Check town recreation hours before visiting.","services":"Lincoln, New Hampshire","url":"https://www.lincolnnh.gov/1532/Recreation"}
+],
+"places": [
+{"id":"station-759661782","name":"Rope tow top","kind":"station","point":[119,-58]}
+],
+"buildings": [
+{"name":"Base Lodge","path":[[-41,156],[-58,151],[-60,158],[-52,160],[-53,163],[-44,166],[-41,156]]},
+{"path":[[-26,141],[-35,154],[-25,159],[-14,147],[-26,141]]},
+{"path":[[-78,117],[-74,121],[-66,113],[-72,109],[-78,117]]},
+{"path":[[117,-65],[115,-61],[121,-56],[124,-63],[117,-65]]}
+]
+}

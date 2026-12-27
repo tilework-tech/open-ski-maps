@@ -1,0 +1,6 @@
+{
+"illustrative": true,
+"source": "Illustrative operations and waits",
+"today": {"lifts":{"585945721":{"open":true,"wait_min":1},"585945724":{"open":true,"wait_min":0},"apic-carpet":{"open":true,"wait_min":1}},"closedTrails":["585945733"]},
+"previous": {"lifts":{"585945721":{"open":true,"wait_min":6},"585945724":{"open":true,"wait_min":5},"apic-carpet":{"open":true,"wait_min":3}},"closedTrails":["585945735"]}
+}

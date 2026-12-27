@@ -1,0 +1,180 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "tri-town-ski-and-snowboard-village",
+  "name": "Tri Town Ski and Snowboard Village",
+  "slug": "tri-town-ski-and-snowboard-village",
+  "region": "Ice Coast",
+  "state": "Ontario",
+  "country": "CA",
+  "website": "https://tritownskivillage.ca/",
+  "center": [
+    47.36133,
+    -79.5733
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -79.57731,
+    47.35801,
+    -79.57014,
+    47.36468
+  ],
+  "elevation": {
+    "summit_m": 339,
+    "base_m": 240
+  },
+  "lifts": {
+    "1220658497": {
+      "name": "Red Rocket T-Bar",
+      "archetype": "surface",
+      "surface": "t-bar",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "1220658510": {
+      "name": "Beginner's Tow",
+      "archetype": "surface",
+      "surface": "rope",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "trails": {
+    "1220658514": {
+      "difficulty": "easy"
+    }
+  },
+  "lodges": {
+    "1265610014": {
+      "name": "Tri Town Chalet",
+      "description": "Beside the T-bar and beginner tow.",
+      "dining": "Tickets, rentals and a lunch area.",
+      "services": "974368 Highway 567 · North Cobalt",
+      "url": "https://tritownskivillage.ca/"
+    }
+  },
+  "places": {
+    "Summit": {
+      "kind": "station",
+      "coordinates": [
+        47.360601,
+        -79.575603
+      ]
+    }
+  },
+  "roads": [
+    "Highway 567"
+  ],
+  "areas": [
+    {
+      "name": "Chalet",
+      "coordinates": [
+        47.362005,
+        -79.570044
+      ]
+    },
+    {
+      "name": "Summit",
+      "coordinates": [
+        47.360601,
+        -79.575603
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        0,
+        12
+      ],
+      "elevation_m": 289.35483870967744,
+      "eye": [
+        1210,
+        825,
+        -360
+      ],
+      "icon": "peak",
+      "width_m": 1885,
+      "narrow": {
+        "target": [
+          0,
+          12
+        ],
+        "elevation_m": 289.35483870967744,
+        "eye": [
+          1670,
+          1138,
+          -497
+        ]
+      }
+    },
+    {
+      "name": "Chalet",
+      "target": [
+        220,
+        -84
+      ],
+      "elevation_m": 242.90322580645164,
+      "eye": [
+        194,
+        175,
+        -58
+      ],
+      "icon": "camera",
+      "width_m": 335
+    },
+    {
+      "name": "Pitch",
+      "target": [
+        0,
+        12
+      ],
+      "elevation_m": 289.35483870967744,
+      "eye": [
+        0,
+        1360,
+        410
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 1776
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        0,
+        12
+      ],
+      "elevation_m": 289.35483870967744,
+      "eye": [
+        0,
+        5600,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 7000
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        47.360601,
+        -79.575603
+      ],
+      "elevation_m": 338
+    },
+    "base": {
+      "coordinates": [
+        47.362086,
+        -79.570957
+      ],
+      "elevation_m": 240
+    },
+    "nws": null
+  }
+}

@@ -1,0 +1,13 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors · USA Structures · ORNL 53864681 · Approximate building footprint",
+"lodges": [
+{"id":"lodge-ornl-53864681","name":"Base Lodge","point":[38,-34],"description":"Chalet at the Val Bialas recreation center. 220 Memorial Parkway, Utica, NY","services":"Tickets and refreshments during ski hours.","url":"https://www.cityofutica.com/departments/parks-and-recreation/parks-open-spaces/"}
+],
+"places": [
+{"id":"station-768275154","name":"Chair top","kind":"station","point":[12,498]}
+],
+"buildings": [
+{"name":"Base Lodge","path":[[33,-60],[38,-68],[40,-67],[44,-76],[59,-69],[63,-77],[74,-71],[33,9],[-1,-9],[5,-22],[17,-17],[25,-32],[22,-33],[26,-42],[27,-42],[35,-59],[33,-60]]}
+]
+}

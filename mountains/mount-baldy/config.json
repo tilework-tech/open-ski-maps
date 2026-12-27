@@ -1,0 +1,183 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "mount-baldy",
+  "name": "Mount Baldy",
+  "slug": "mount-baldy",
+  "region": "Ice Coast",
+  "state": "Ontario",
+  "country": "CA",
+  "website": "https://www.skimountbaldy.ca/",
+  "center": [
+    48.5416,
+    -89.12829
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -89.12814,
+    48.52055,
+    -89.11881,
+    48.52846
+  ],
+  "elevation": {
+    "summit_m": 488,
+    "base_m": 347
+  },
+  "lifts": {
+    "561303368": {
+      "name": "T-bar",
+      "archetype": "surface",
+      "surface": "t-bar",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "561303369": {
+      "name": "Magic Carpet",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "1419299906": {
+      "name": "Stanislav Express",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "lodges": {
+    "561303379": {
+      "name": "Mount Baldy Chalet",
+      "description": "Beside the beginner slope and the main lifts.",
+      "dining": "Canteen, fireplace and lockers.",
+      "services": "375 Mount Baldy Road, Shuniah",
+      "url": "https://www.skimountbaldy.ca/"
+    }
+  },
+  "places": {
+    "Quad · Top": {
+      "kind": "station",
+      "coordinates": [
+        48.524406,
+        -89.120056
+      ]
+    }
+  },
+  "roads": [
+    "Terry Fox Courage Highway",
+    "Mount Baldy Road",
+    "Thunder Bay Expressway"
+  ],
+  "areas": [
+    {
+      "name": "Chalet",
+      "coordinates": [
+        48.525989,
+        -89.127938
+      ]
+    },
+    {
+      "name": "Top",
+      "coordinates": [
+        48.524406,
+        -89.120056
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        337,
+        1875
+      ],
+      "elevation_m": 384.8387096774194,
+      "eye": [
+        -1230,
+        965,
+        -95
+      ],
+      "icon": "peak",
+      "width_m": 1958,
+      "narrow": {
+        "target": [
+          377,
+          1913
+        ],
+        "elevation_m": 419.6774193548387,
+        "eye": [
+          -1576,
+          1313,
+          -124
+        ]
+      }
+    },
+    {
+      "name": "Chalet",
+      "target": [
+        24,
+        1736
+      ],
+      "elevation_m": 353.2258064516129,
+      "eye": [
+        108,
+        180,
+        -161
+      ],
+      "icon": "camera",
+      "width_m": 331
+    },
+    {
+      "name": "Pitch",
+      "target": [
+        365,
+        1860
+      ],
+      "elevation_m": 407.4193548387097,
+      "eye": [
+        0,
+        1152,
+        -50
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 1441
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        365,
+        1860
+      ],
+      "elevation_m": 407.4193548387097,
+      "eye": [
+        0,
+        7200,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 9000
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        48.524406,
+        -89.120056
+      ],
+      "elevation_m": 488
+    },
+    "base": {
+      "coordinates": [
+        48.525143,
+        -89.127247
+      ],
+      "elevation_m": 348
+    },
+    "nws": null
+  }
+}

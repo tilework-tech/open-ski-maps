@@ -1,0 +1,8 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"1362432606","name":"Lower Main Slope","difficulty":"easy","path":[[75,185],[19,211]],"lit":false,"glade":false,"length_m":62,"drop_m":6,"maxSlope_deg":9},
+{"id":"1362707724","name":"Upper Main Slope","difficulty":"intermediate","path":[[128,160],[75,185]],"lit":false,"glade":false,"length_m":61,"drop_m":17,"maxSlope_deg":19}
+]
+}

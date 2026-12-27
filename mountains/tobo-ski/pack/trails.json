@@ -1,0 +1,13 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"354933535","name":"Piste 1","difficulty":"easy","path":[[-132,-25],[-157,-31],[-181,-24],[-191,-10],[-195,19],[-186,48],[-147,96],[-103,127],[-63,144],[-41,168],[-2,222],[14,232],[29,229],[38,222],[55,191],[84,137],[95,111],[104,91],[116,54],[128,25],[142,-1]],"lit":false,"glade":false,"length_m":682,"drop_m":68,"maxSlope_deg":14},
+{"id":"354933536","name":"Piste 4","difficulty":"intermediate","path":[[-55,66],[-27,70],[2,70],[66,66],[116,54]],"lit":false,"glade":false,"length_m":180,"drop_m":44,"maxSlope_deg":27},
+{"id":"354933537","name":"Piste 5","difficulty":"advanced","path":[[-96,14],[-24,23],[2,23],[29,20],[77,10],[121,-3]],"lit":false,"glade":false,"length_m":230,"drop_m":61,"maxSlope_deg":25},
+{"id":"354933538","name":"Piste 2","difficulty":"easy","path":[[-132,-25],[-131,6],[-121,51],[-86,118],[-63,144]],"lit":false,"glade":false,"length_m":189,"drop_m":20,"maxSlope_deg":14},
+{"id":"354933539","name":"Piste 3","difficulty":"intermediate","path":[[-132,-25],[-96,14],[-55,66],[-7,118],[20,128],[52,126],[95,111]],"lit":false,"glade":false,"length_m":303,"drop_m":59,"maxSlope_deg":27},
+{"id":"354933540","name":"Piste 6","difficulty":"advanced","path":[[-132,-25],[-110,-48],[-84,-68],[-40,-75],[5,-77],[65,-64],[123,-43]],"lit":false,"glade":false,"length_m":289,"drop_m":71,"maxSlope_deg":31},
+{"id":"692971575","name":"Pente École","difficulty":"easy","path":[[107,-156],[110,-146],[133,-110],[153,-70],[167,-43]],"lit":false,"glade":false,"length_m":129,"drop_m":13,"maxSlope_deg":16}
+]
+}

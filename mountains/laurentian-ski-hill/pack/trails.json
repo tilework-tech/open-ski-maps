@@ -1,0 +1,17 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"365174724","name":"","difficulty":"intermediate","path":[[-3,109],[-60,132],[-92,154],[-118,167],[-126,171],[-147,191],[-150,220],[-140,235],[-133,241],[-115,245],[-89,245]],"lit":false,"glade":false,"length_m":271,"drop_m":28,"maxSlope_deg":18},
+{"id":"365174725","name":"","difficulty":"intermediate","path":[[-22,-223],[-21,-184],[-30,-135],[-32,-76],[-41,-38],[-45,-28],[-54,-22],[-107,-13]],"lit":false,"glade":false,"length_m":264,"drop_m":27,"maxSlope_deg":16},
+{"id":"365174726","name":"Terrain Park","difficulty":null,"path":[[32,-251],[55,-233],[74,-212],[94,-178],[117,-126],[140,-83],[151,-36],[165,-2]],"lit":false,"glade":false,"length_m":290,"drop_m":32,"maxSlope_deg":14},
+{"id":"365174727","name":"Aeroplane","difficulty":"advanced","path":[[-54,-22],[-51,-3],[-52,28],[-65,108],[-65,117],[-60,132]],"lit":false,"glade":false,"length_m":163,"drop_m":46,"maxSlope_deg":29},
+{"id":"365174728","name":"Beginner Hill","difficulty":"easy","path":[[62,-301],[62,-288],[71,-269],[79,-258],[107,-229],[119,-222],[152,-211],[182,-207],[185,-186],[187,-126],[192,-105],[199,-86],[199,-72],[190,-53],[178,-46],[171,-35],[172,-15],[170,-8],[165,-2],[143,11]],"lit":false,"glade":false,"length_m":415,"drop_m":33,"maxSlope_deg":15},
+{"id":"365174729","name":"Glades","difficulty":"expert","path":[[105,55],[105,66],[103,75],[98,91],[86,127],[81,153],[62,182],[47,195],[18,200],[8,201]],"lit":false,"glade":true,"length_m":202,"drop_m":43,"maxSlope_deg":24},
+{"id":"365174730","name":"Jack's Back","difficulty":"intermediate","path":[[-98,-99],[-115,-89],[-152,-75],[-167,-64],[-178,-49],[-181,-31],[-181,-11],[-170,29],[-153,61],[-114,109]],"lit":false,"glade":false,"length_m":279,"drop_m":49,"maxSlope_deg":21},
+{"id":"365174731","name":"Lower Jack's Back","difficulty":"expert","path":[[-170,29],[-174,62],[-174,80],[-172,99],[-165,132],[-156,177],[-147,191]],"lit":false,"glade":false,"length_m":172,"drop_m":38,"maxSlope_deg":34},
+{"id":"365174732","name":"Maples","difficulty":"intermediate","path":[[4,-247],[-22,-223],[-77,-149],[-98,-99],[-106,-41],[-107,-13],[-100,28],[-100,56],[-114,109],[-118,167],[-101,228],[-89,245],[-70,248]],"lit":false,"glade":false,"length_m":565,"drop_m":97,"maxSlope_deg":22},
+{"id":"365174733","name":"Slingshot","difficulty":"intermediate","path":[[4,-247],[7,-240],[8,-231],[7,-222],[10,-183],[14,-164],[24,-137],[45,-102],[58,-76],[61,-55],[61,-36],[59,-27],[50,-7],[40,40],[33,58],[17,85],[-3,109],[-19,148],[-26,176],[-35,196],[-53,229],[-70,248]],"lit":false,"glade":false,"length_m":550,"drop_m":97,"maxSlope_deg":22},
+{"id":"365174734","name":"Steve Omischl","difficulty":"advanced","path":[[61,-55],[81,-36],[103,-4],[113,25],[113,43],[105,55],[64,85],[32,123],[21,159],[20,179],[8,201],[-6,203],[-35,196]],"lit":false,"glade":false,"length_m":363,"drop_m":61,"maxSlope_deg":22}
+]
+}

@@ -1,0 +1,241 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "tri-town-ski-and-snowboard-village",
+  "slug": "tri-town-ski-and-snowboard-village",
+  "name": "Tri Town Ski and Snowboard Village",
+  "region": "Ice Coast",
+  "state": "Ontario",
+  "country": "CA",
+  "website": "https://tritownskivillage.ca/",
+  "center": [
+    47.36133,
+    -79.5733
+  ],
+  "bounds": [
+    -79.65272629855049,
+    47.30736243990038,
+    -79.49387370144952,
+    47.415297560099624
+  ],
+  "timezone": "America/Toronto",
+  "projection": {
+    "origin": [
+      47.36133,
+      -79.5733
+    ],
+    "metersPerDegree": [
+      111177.9,
+      75541.73
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 339,
+    "base_m": 240
+  },
+  "stats": {
+    "lifts": 2,
+    "trails": 16,
+    "vertical_m": 99,
+    "trailLength_km": 5.4,
+    "easy": 7,
+    "intermediate": 6,
+    "advanced": 3,
+    "expert": 0,
+    "glades": 0,
+    "lit": 0,
+    "longestRun_m": 923
+  },
+  "nightSkiing": {
+    "available": null,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Chalet",
+      "point": [
+        246,
+        -75
+      ]
+    },
+    {
+      "name": "Summit",
+      "point": [
+        -174,
+        81
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        0,
+        12
+      ],
+      "elevation_m": 289.35483870967744,
+      "eye": [
+        1210,
+        825,
+        -360
+      ],
+      "icon": "peak",
+      "width_m": 1885,
+      "narrow": {
+        "target": [
+          0,
+          12
+        ],
+        "elevation_m": 289.35483870967744,
+        "eye": [
+          1670,
+          1138,
+          -497
+        ]
+      }
+    },
+    {
+      "name": "Chalet",
+      "target": [
+        220,
+        -84
+      ],
+      "elevation_m": 242.90322580645164,
+      "eye": [
+        194,
+        175,
+        -58
+      ],
+      "icon": "camera",
+      "width_m": 335
+    },
+    {
+      "name": "Pitch",
+      "target": [
+        0,
+        12
+      ],
+      "elevation_m": 289.35483870967744,
+      "eye": [
+        0,
+        1360,
+        410
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 1776
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        0,
+        12
+      ],
+      "elevation_m": 289.35483870967744,
+      "eye": [
+        0,
+        5600,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 7000
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        47.360601,
+        -79.575603
+      ],
+      "elevation_m": 338
+    },
+    "base": {
+      "coordinates": [
+        47.362086,
+        -79.570957
+      ],
+      "elevation_m": 240
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Lidar from NRCan HRDEM. Contains information licensed under the Open Government Licence – Canada",
+      "url": "https://open.canada.ca/data/dataset/957782bf-847c-4644-a757-e383c0057995",
+      "license": "OGL-Canada-2.0"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS",
+      "url": "https://registry.opendata.aws/terrain-tiles/"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather by Open-Meteo",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T16:58:41.659Z",
+    "by": "Wave 88 · convert/export.mjs",
+    "osm": "2026-12-27T16:48:51Z",
+    "elevation": [
+      "https://canelevation-dem.s3.ca-central-1.amazonaws.com/hrdem-lidar/ON-SPL_ON_Temagami_UTM17_2020-1m-dtm.tif",
+      "https://canelevation-dem.s3.ca-central-1.amazonaws.com/hrdem-lidar/NRCAN-FHIMP_PICAI_RiviereOutaouais_2023-1m-dtm.tif",
+      "https://canelevation-dem.s3.ca-central-1.amazonaws.com/hrdem-lidar/ON-Northeastern_Ontario_2025-1m-dtm.tif",
+      "https://canelevation-dem.s3.ca-central-1.amazonaws.com/hrdem-lidar/QC-600016_14_Abitibi_Temiscamingue_MTM10_2016-1m-dtm.tif",
+      "https://canelevation-dem.s3.ca-central-1.amazonaws.com/hrdem-lidar/QC-600016_15_Abitibi_Temiscamingue_MTM10_2016-1m-dtm.tif"
+    ],
+    "warnings": [
+      "Operations and waits are illustrative. Stream coverage may be incomplete. Check local closures and access."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}
