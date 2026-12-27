@@ -485,6 +485,59 @@ test("a hostile pack shows as text and never runs", async (t) => {
   );
 });
 
+test("live status names its source and time, and says what it does not know", async (t) => {
+  const ui = await openPage(t, sizes.desktop),
+    card = ui.$("#feature"),
+    panel = ui.$("#conditions");
+  await ui.mount();
+  assert.match(await panel.innerText(), /sample lifts/i);
+  await ui.page.evaluate(() => map.select("cabin"));
+  assert.match(await card.innerText(), /open · illustrative status/i);
+  const use = (change) =>
+    ui.page.evaluate(
+      (change) =>
+        map.operations({
+          illustrative: false,
+          fetchedAt: new Date().toISOString(),
+          reportedOn: "2026-01-05",
+          source: "<b>Testberg</b> report",
+          sourceUrl: "https://example.com/report",
+          today: {
+            lifts: { cabin: { open: false } },
+            closedTrails: [],
+            unreportedTrails: ["t1"],
+          },
+          ...change,
+        }),
+      change,
+    );
+  assert.equal(await use(), true);
+  // The open card changes in place.
+  assert.match(await card.innerText(), /closed/i);
+  assert.doesNotMatch(await card.innerText(), /illustrative|wait/i);
+  assert.match(await panel.innerText(), /<b>Testberg<\/b> report/i);
+  assert.match(await panel.innerText(), /report of Jan 5 · checked .*\d:\d\d/i);
+  assert.doesNotMatch(await panel.innerText(), /sample|illustrative/i);
+  assert.equal(
+    await panel.locator("a").getAttribute("href"),
+    "https://example.com/report",
+  );
+  for (const id of ["tram", "t1"]) {
+    await ui.page.evaluate((id) => map.select(id), id);
+    assert.match(await card.innerText(), /status not reported/i);
+  }
+  await ui.page.evaluate(() => map.set({ previous: true }));
+  assert.match(
+    await panel.innerText(),
+    /no lift or trail status for this day/i,
+  );
+  assert.doesNotMatch(await panel.innerText(), /checked|illustrative/i);
+  await ui.page.evaluate(() => map.set({ previous: false }));
+  // Old status ends, and the sample comes back under its own name.
+  assert.equal(await use({ fetchedAt: "2020-01-01T12:00:00Z" }), false);
+  assert.match(await panel.innerText(), /sample lifts/i);
+  assert.deepEqual(ui.errors, []);
+});
 test("page keys belong to the page until the map is in use", async (t) => {
   const ui = await openPage(t, sizes.embedded);
   const { page } = ui;

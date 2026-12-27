@@ -54,6 +54,7 @@ mountains/<slug>/pack        |               v
 - **An artifact needs its store filled.** The build writes the grid parts as JSON files to the `TERRAIN_STORE` folder. They must be loaded into the `terrain` collection, with each file name (without `.json`) as the key. Keys include the slug, grid and content hash, so parts used by earlier versions must stay. [stored-pack.js](../tools/stored-pack.js) checks the order and count, and a missing part stops the map from loading.
 - **Aliases keep old addresses working.** The router replaces an alias such as `/m/burke-mountain` with the canonical address before it opens anything.
 - **Failures leave a way back.** If the engine or pack cannot load, the router aborts the mount and shows its own message with the All Mountains button.
-- **Weather is a saved snapshot by default.** Live weather needs `VITE_LIVE_WEATHER=true` at build time and is never used in the artifact. Lift and trail status is illustrative.
+- **Weather is a saved snapshot by default.** Live weather needs `VITE_LIVE_WEATHER=true` at build time and is never used in the artifact.
+- **Lift and trail status is a sample unless a live file exists.** Once the map is ready, [live-ops.ts](src/live-ops.ts) reads `/live/ops/index.json`, and then the mountain's own file only if the index lists it. [main.ts](src/main.ts) repeats this every 10 minutes until the visitor leaves. A failed request never blocks the map: the last status stays until the [engine](../engine/docs.md) finds it too old. The artifact makes no request. The committed index is empty, which avoids failed requests, and [nothing publishes live files yet](../docs/live-feeds.md#publish).
 
 Created and maintained by Nori.

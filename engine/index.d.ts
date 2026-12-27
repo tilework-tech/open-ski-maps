@@ -11,6 +11,8 @@ export interface SkiMap {
     paused?: boolean;
     layers?: Record<string, boolean>;
   }): void;
+  /** Shows live lift and trail status. Null or old status brings the sample back. */
+  operations(live: object | null): boolean;
 }
 export interface SkiMapOptions {
   mountains?: { slug: string; name: string; state: string }[];

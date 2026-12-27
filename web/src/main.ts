@@ -3,6 +3,7 @@ import { MountainRegistry as mountains, findMountain, openPack, regions, type Mo
 import { atlas } from './atlas'
 import { directory, feet, badge } from './directory'
 import { icon } from './icons'
+import { keepLive } from './live-ops'
 
 const analytics = startAnalytics({
   key: import.meta.env.VITE_POSTHOG_KEY,
@@ -168,6 +169,8 @@ async function render() {
     })
     await map.ready
     loading.remove()
+    // The sandbox has no network. Elsewhere the map is already usable while this loads.
+    if (!sandbox) keepLive(map, mountain.slug, signal)
   } catch (error) {
     if (signal.aborted) return
     current.abort()

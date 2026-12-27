@@ -41,7 +41,8 @@ export function landscape(scene, pack, gl, sunDepth) {
   // Paint each mask into a canvas that lasts until the GPU has a copy. A lost
   // context asks for them again.
   const masks = [];
-  let previous = false;
+  let previous = false,
+    status = pack.ops.fetchedAt;
   function mask(paintOn, options) {
     const canvas = document.createElement("canvas"),
       texture = new T.CanvasTexture(canvas);
@@ -333,8 +334,9 @@ ${warns ? " if(max(danger.r,danger.g)>.09)discard;" : ""}
     detail: (cam, focus, pushed) => stand.thin(cam.position, focus, pushed),
     update(state) {
       const { trails, trees: wood, steepness: warning, water } = state.layers;
-      if (previous !== state.previous) {
+      if (previous !== state.previous || status !== state.ops.fetchedAt) {
         previous = state.previous;
+        status = state.ops.fetchedAt;
         lights?.paint();
       }
       trees.visible = wood;

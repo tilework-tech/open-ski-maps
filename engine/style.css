@@ -1440,10 +1440,17 @@ a.label:focus-visible {
 .sample b:last-child {
   color: #ffc7b5;
 }
-.previousNote {
+.previousNote,
+.statusSource {
   font-size: 10px;
   color: #fbdbac;
   margin-top: 4px;
+}
+.statusSource {
+  max-width: 220px;
+}
+.statusSource a {
+  color: inherit;
 }
 #options {
   width: min(310px, 93cqw);
@@ -1660,7 +1667,8 @@ kbd {
   #feature.locked p {
     margin: 3px 0;
   }
-  .previousNote {
+  .previousNote,
+  .statusSource {
     font-size: 8px;
   }
 }
