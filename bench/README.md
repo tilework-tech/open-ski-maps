@@ -32,7 +32,7 @@ Baseline: Engine v1 with 41 mountains. Medians of 3 runs on Killington, in softw
 | JavaScript memory                    |      83 MB |          73 MB |     83 MB |         73 MB |
 | Draw calls in an orbit               |         85 |             94 |        67 |            76 |
 
-At most 0.0306% of pixels differ by more than 16 of 255 levels in any of 54 captures (mont-tremblant, topDown, desktop). An engine compared with itself differs by 0%. The first sky of a map opened in daylight is excluded, because v1 painted it for the night.
+At most 0.0306% of pixels differ by more than 16 of 255 levels in any of 54 captures (mont-tremblant, topDown, desktop). An engine compared with itself differs by 0%. The numbers are for pass 2 alone. Since then the forest thins by the distance to the focus, so trees far from it differ from v1 on purpose. The first sky of a map opened in daylight is excluded, because v1 painted it for the night.
 
 Findings:
 

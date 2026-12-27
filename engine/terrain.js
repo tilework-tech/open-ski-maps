@@ -41,6 +41,7 @@ export function landscape(scene, pack, gl, sunDepth) {
   // Paint each mask into a canvas that lasts until the GPU has a copy. A lost
   // context asks for them again.
   const masks = [];
+  let previous = false;
   function mask(paintOn, options) {
     const canvas = document.createElement("canvas"),
       texture = new T.CanvasTexture(canvas);
@@ -52,11 +53,15 @@ export function landscape(scene, pack, gl, sunDepth) {
     texture.onUpdate = () => (canvas.width = canvas.height = 0);
     paint();
     masks.push({ texture, canvas, paint });
-    return { texture, canvas };
+    return { texture, canvas, paint };
   }
   // The cover holds flat levels, so five bits per channel lose nothing visible.
   const cover = mask(paintCover, { internalFormat: "RGB5_A1" }),
-    lights = nightRuns ? mask(paintLit, { format: T.RedFormat }).texture : null;
+    lights = nightRuns
+      ? mask((pack, canvas) => paintLit(pack, canvas, previous), {
+          format: T.RedFormat,
+        })
+      : null;
   const hazards = new T.DataTexture(
     hazardPixels(flags),
     size,
@@ -68,7 +73,7 @@ export function landscape(scene, pack, gl, sunDepth) {
   hazards.needsUpdate = true;
   const uniforms = {
     sunDepth: { value: sunDepth },
-    lights: { value: lights },
+    lights: { value: lights?.texture ?? null },
     cloudiness: { value: 0 },
     coverMap: { value: cover.texture },
     steepMap: { value: hazards },
@@ -325,9 +330,13 @@ ${warns ? " if(max(danger.r,danger.g)>.09)discard;" : ""}
       }
       for (const item of [hazards, plain, cut, stand]) item.dispose();
     },
-    detail: (cam) => stand.thin(cam.position),
+    detail: (cam, focus, pushed) => stand.thin(cam.position, focus, pushed),
     update(state) {
       const { trails, trees: wood, steepness: warning, water } = state.layers;
+      if (previous !== state.previous) {
+        previous = state.previous;
+        lights?.paint();
+      }
       trees.visible = wood;
       for (const mesh of trees.children) mesh.material = warning ? cut : plain;
       for (const [name, value] of Object.entries({

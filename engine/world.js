@@ -135,7 +135,11 @@ export function world(canvas, context, state, place, pack, ui) {
     dirty = true,
     flight = null,
     style = -1,
-    shadowKey = "";
+    shadowKey = "",
+    trees = 0,
+    shadowTrees = 0,
+    still = 0,
+    pushed = 0; // How far the ground has moved the eye from the focus.
   const ray = new T.Raycaster(),
     v = new T.Vector3(),
     pointer = new T.Vector2();
@@ -183,7 +187,9 @@ export function world(canvas, context, state, place, pack, ui) {
   function draw() {
     const floor = height(cam.position.x, cam.position.z) + 20;
     if (cam.position.y < floor) {
+      const range = orbit.getDistance();
       cam.position.y = floor;
+      pushed += orbit.getDistance() - range;
       cam.lookAt(orbit.target);
     }
     cam.updateMatrixWorld();
@@ -204,7 +210,8 @@ export function world(canvas, context, state, place, pack, ui) {
     );
     const moving =
       !!(flight || navigating || keys.size) && !renderer.shadowMap.needsUpdate;
-    land.detail(cam);
+    trees = land.detail(cam, orbit.target, pushed);
+    if (renderer.shadowMap.needsUpdate) shadowTrees = trees;
     renderer.setRenderTarget(rt);
     renderer.render(scene, cam);
     if (!moving && hdr && state.style !== 1) bloom.render(renderer, null, rt);
@@ -254,6 +261,7 @@ export function world(canvas, context, state, place, pack, ui) {
         p = frac * frac * (3 - 2 * frac);
       orbit.target.lerpVectors(flight.a, flight.b, p);
       cam.position.lerpVectors(flight.c, flight.d, p);
+      pushed = 0;
       cam.position.y = Math.max(
         cam.position.y,
         height(cam.position.x, cam.position.z) + 150 * Math.sin(p * Math.PI),
@@ -263,6 +271,11 @@ export function world(canvas, context, state, place, pack, ui) {
       if (frac >= 1) flight = null;
     }
     const changed = lifts.tick(t, cam, dirty ? undefined : focal);
+    // Zooming thins the forest or fills it in. Once the view holds still for a
+    // few frames, light the trees that now stand there again.
+    still = dirty ? 0 : still + 1;
+    if (still === 8 && trees !== shadowTrees)
+      dirty = renderer.shadowMap.needsUpdate = true;
     if (dirty) {
       dirty = false;
       draw();
@@ -342,6 +355,7 @@ export function world(canvas, context, state, place, pack, ui) {
       flight = null;
       orbit.target.copy(target);
       cam.position.copy(pos);
+      pushed = 0;
       orbit.update();
       dirty = true;
     } else
@@ -446,7 +460,9 @@ export function world(canvas, context, state, place, pack, ui) {
     if (
       navigating &&
       panAnchor &&
-      (panAnchor.x !== orbit.target.x || panAnchor.z !== orbit.target.z)
+      // OrbitControls rounds the focus a little on every turn. That is no pan.
+      Math.hypot(panAnchor.x - orbit.target.x, panAnchor.z - orbit.target.z) >
+        0.001
     ) {
       follow();
       panAnchor.copy(orbit.target);

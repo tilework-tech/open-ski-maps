@@ -245,6 +245,50 @@ test("the forest keeps its density through a full turn", async (t) => {
   assert.deepEqual(ui.errors, []);
 });
 
+test("a turn that skims a hillside keeps every tree", async (t) => {
+  // On this map the ground lifts the camera on its way around.
+  const ui = await openPage(t, { width: 1440, height: 900 });
+  await ui.open("ascutney-outdoors");
+  await ui.set({ time: "Midday", weather: "Clear", paused: true });
+  await ui.frames(12);
+  await ui.page.evaluate(() => {
+    const { prototype } = WebGL2RenderingContext,
+      { bindVertexArray, drawElementsInstanced } = prototype;
+    // Every block of forest has its own vertex array. One instance is a
+    // cluster of 16 trees: two cones each, with five triangles.
+    const blocks = (window.blocks = new Map());
+    let bound;
+    prototype.bindVertexArray = function (array) {
+      bound = array;
+      return bindVertexArray.call(this, array);
+    };
+    prototype.drawElementsInstanced = function (...call) {
+      if (call[1] === 16 * 2 * 5 * 3)
+        blocks.set(bound, (blocks.get(bound) ?? new Set()).add(call[4]));
+      return drawElementsInstanced.apply(this, call);
+    };
+  });
+  // Four quarter turns of 900 / 0.54 / 4 pixels, in steps.
+  for (let quarter = 0; quarter < 4; quarter++) {
+    await ui.page.mouse.move(446, 423);
+    await ui.page.mouse.down();
+    for (let step = 1; step <= 6; step++) {
+      await ui.page.mouse.move(446 + (step * 900) / 0.54 / 24, 423);
+      await ui.frames(2);
+    }
+    await ui.page.mouse.up();
+  }
+  const seen = await ui.page.evaluate(() =>
+    [...window.blocks.values()].map((counts) => [...counts]),
+  );
+  assert.ok(seen.length > 100, "most of the forest came into view");
+  assert.deepEqual(
+    seen.filter((counts) => counts.length > 1),
+    [],
+  );
+  assert.deepEqual(ui.errors, []);
+});
+
 test("trail lines are exact once a drag ends and after every change", async (t) => {
   const ui = await openPage(t);
   await ui.open("killington");

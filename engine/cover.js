@@ -54,9 +54,9 @@ export function paintCover(pack, canvas) {
   for (const { path } of pack.roads) draw(path, "#0f0", 13);
   ctx.globalCompositeOperation = "source-over";
 }
-/** Runs lit for night skiing, in white. */
-export function paintLit(pack, canvas) {
-  const lit = pack.trails.filter((t) => t.lit);
+/** Runs lit for night skiing and open that day, in white. */
+export function paintLit(pack, canvas, previous = false) {
+  const lit = pack.trails.filter((t) => t.lit && !pack.ops.closed(t, previous));
   canvas.width = canvas.height = 2048;
   const ctx = canvas.getContext("2d");
   ctx.fillStyle = "#000";

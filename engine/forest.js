@@ -91,13 +91,22 @@ export function forest(points, gl, block = 1000) {
   // Distant blocks draw a share of their trees. They are in random order, so any
   // leading share is an even thinning. The shader hides the trees past the
   // share, because an instance can only stop at a whole cluster.
-  const eye = { value: new T.Vector3() },
-    share = (distance) =>
-      1 - 0.61 * Math.min(1, Math.max(0, (distance - 4800) / 2600));
+  // Distance combines how far the block is from the focus and how far the eye
+  // is, which is their average over a full turn. Turning the map therefore
+  // leaves every tree in place.
+  const view = { value: new T.Vector4() },
+    share = (block, { x, y, z, w }) =>
+      1 -
+      0.61 *
+        T.MathUtils.clamp(
+          (Math.hypot(block.x - x, block.y - y, block.z - z, w) - 4800) / 2600,
+          0,
+          1,
+        );
   // Replace the standard placement with the lookup above.
   function place(shader) {
     shader.uniforms.treePlaces = { value: texture };
-    shader.uniforms.treeEye = eye;
+    shader.uniforms.treeView = view;
     let code = swap(
       shader.vertexShader,
       "void main() {",
@@ -106,7 +115,7 @@ export function forest(points, gl, block = 1000) {
  vec4 spot=texelFetch(treePlaces,ivec2(id%${rowTrees},id/${rowTrees}),0);
  // Turn the cluster's heading by this tree's share of it.
  vec2 turn=vec2(first.z*member.y-first.w*member.z,first.w*member.y+first.z*member.z);
- float shown=floor(stand.w*(1.-.61*clamp((distance(stand.xyz,treeEye)-4800.)/2600.,0.,1.)));
+ float shown=floor(stand.w*(1.-.61*clamp((length(vec4(stand.xyz-treeView.xyz,treeView.w))-4800.)/2600.,0.,1.)));
  if(first.y+member.x>=shown)spot.w=0.;
  `,
     );
@@ -125,7 +134,7 @@ export function forest(points, gl, block = 1000) {
  `,
     );
     shader.vertexShader =
-      "uniform highp sampler2D treePlaces;\nuniform vec3 treeEye;\nattribute vec4 first;\nattribute vec4 stand;\nattribute vec3 member;\n" +
+      "uniform highp sampler2D treePlaces;\nuniform vec4 treeView;\nattribute vec4 first;\nattribute vec4 stand;\nattribute vec3 member;\n" +
       code;
   }
   // Vertices shared between sides also break the shadow offset, which three.js
@@ -203,14 +212,25 @@ export function forest(points, gl, block = 1000) {
     mesh.userData.trees = trees.length;
     group.add(mesh);
   }
-  function thin(position) {
-    eye.value.copy(position);
+  let drawn = 0;
+  /**
+   * Thin the forest for an eye that turns around `focus`. Leaves out what the
+   * ground pushed the eye away. Returns how many clusters of trees it draws.
+   */
+  function thin(eye, focus, pushed = 0) {
+    // Turning changes both in their last digits. Ignore moves under a meter.
+    const { value: last } = view,
+      range = Math.max(0, eye.distanceTo(focus) - pushed);
+    if (drawn && focus.distanceTo(last) + Math.abs(range - last.w) < 1)
+      return drawn;
+    last.set(...focus, range);
+    drawn = 0;
     for (const { geometry, userData } of group.children)
-      geometry.instanceCount = Math.ceil(
-        (userData.trees *
-          share(geometry.boundingSphere.center.distanceTo(position))) /
+      drawn += geometry.instanceCount = Math.ceil(
+        (userData.trees * share(geometry.boundingSphere.center, last)) /
           cluster,
       );
+    return drawn;
   }
   return {
     group,
