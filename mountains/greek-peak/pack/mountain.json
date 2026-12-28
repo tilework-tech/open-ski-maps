@@ -243,9 +243,9 @@
       "license": "CC-BY-4.0"
     },
     {
-      "text": "Weather by Open-Meteo · NWS Binghamton and KN03",
-      "url": "https://open-meteo.com/",
-      "license": "CC-BY-4.0"
+      "text": "Weather estimated from National Weather Service data · NWS Binghamton and KN03",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
     }
   ],
   "license": {

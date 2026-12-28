@@ -19,6 +19,7 @@ export interface SkiMapOptions {
   home?: string;
   onHome?(): void;
   liveWeather?: boolean;
+  weatherFeed?: string;
   openLink?(url: string): void;
   layers?: Record<string, boolean>;
   renderer?: "2d";

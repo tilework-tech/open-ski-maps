@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { expect, test, type Page } from '@playwright/test'
+import { eccc, nws } from '../test/fixtures/weather.mjs'
 
 type Entry = { slug: string; name: string; region: string; status: string; night: boolean }
 const catalog: Entry[] = JSON.parse(readFileSync('mountains/index.json', 'utf8'))
@@ -28,6 +29,24 @@ const regions = [
   ['Newfoundland and Labrador', 'NL'],
 ] as const
 
+// The weather services answer from here, so that the tests need no network and stay polite.
+const services = () => {
+  const now = Date.now()
+  const us = nws({
+    now,
+    cells: [{ elevation: 1000, temperature: -5, wind: 40, cloud: 95 }],
+    stations: [{ elevation: 200, temperature: 0 }],
+  })
+  const airport = (at: number[]) => ({ name: 'AIRPORT', at, elevation: 200, temperature: 0, present: 376 })
+  return (url: string) => {
+    if (url.startsWith('https://api.weather.gov/')) return us(url)
+    const [west, south, east, north] = new URL(url).searchParams.get('bbox')!.split(',').map(Number)
+    const at = [(west + east) / 2, (south + north) / 2]
+    return eccc({ now, stations: [airport(at)], city: { at, temperature: 0 } })(url)
+  }
+}
+const weatherCalls = new WeakMap<Page, string[]>()
+
 // The Nori preview routes with a hash inside a frame. Everything else is the same.
 const errors = new WeakMap<Page, string[]>()
 test.beforeEach(async ({ page }) => {
@@ -38,7 +57,17 @@ test.beforeEach(async ({ page }) => {
   })
   page.on('pageerror', (e) => issues.push(e.message))
   page.on('request', (req) => {
-    if (/posthog|open-meteo|api.weather.gov/.test(req.url())) issues.push(req.url())
+    if (/posthog|open-meteo/.test(req.url())) issues.push(req.url())
+  })
+  const calls: string[] = []
+  weatherCalls.set(page, calls)
+  const reply = services()
+  await page.route(/^https:\/\/api\.weather\.(gov|gc\.ca)\//, async (route) => {
+    calls.push(route.request().url())
+    await route.fulfill({
+      json: reply(route.request().url()),
+      headers: { 'access-control-allow-origin': '*' },
+    })
   })
   // Every WebGL context the page ever creates, to prove that maps let go of theirs.
   await page.addInitScript(() => {
@@ -164,6 +193,29 @@ test('direct links, older addresses and invalid paths recover', async ({ page })
   const listed = (await page.getByLabel('Switch mountain').locator('option').allInnerTexts()).map((s) => s.replace(/ · \w+$/, ''))
   expect(listed).toHaveLength(live.length)
   expect(listed).toEqual([...listed].sort((a, b) => a.localeCompare(b)))
+})
+test('direct links show live weather from the service of each country', async ({ page }) => {
+  const report = page.locator('#conditions')
+  for (const [slug, host, sky] of [
+    ['burke', 'api.weather.gov', 'Overcast'],
+    ['cape-smokey', 'api.weather.gc.ca', 'Snow'],
+  ]) {
+    await page.goto('/m/' + slug)
+    await drawn(page, slug)
+    await expect(report).toContainText(/Live ·/)
+    await expect(report).toContainText(sky)
+    const calls = weatherCalls.get(page)!
+    expect([...new Set(calls.map((url) => new URL(url).host))]).toEqual([host])
+    calls.length = 0
+  }
+})
+test('direct links keep the dated snapshot when the weather service is down', async ({ page }) => {
+  await page.route(/^https:\/\/api\.weather\.gov\//, (route) =>
+    route.fulfill({ status: 200, json: {}, headers: { 'access-control-allow-origin': '*' } }),
+  )
+  await page.goto('/m/burke')
+  await drawn(page, 'burke')
+  await expect(page.locator('#conditions')).toContainText(/Snapshot ·/)
 })
 test('direct links show live lift status with its source, and the sample without it', async ({ page }) => {
   const panel = page.locator('#conditions')

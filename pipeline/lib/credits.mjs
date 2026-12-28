@@ -36,11 +36,22 @@ export const landCover = {
   license: "CC-BY-4.0",
 };
 export const survey = (provider) => surveys[provider];
-export const weather = (station) => ({
-  text: "Weather by Open-Meteo" + (station ? " · " + station : ""),
-  url: "https://open-meteo.com/",
-  license: "CC-BY-4.0",
-});
+/** The weather service of the country, if we read one. The numbers are estimates from its data. */
+export const weather = (country, station) =>
+  ({
+    US: {
+      text:
+        "Weather estimated from National Weather Service data" +
+        (station ? " · " + station : ""),
+      url: "https://www.weather.gov/disclaimer",
+      license: "Public domain",
+    },
+    CA: {
+      text: "Weather estimates. Data Source: Environment and Climate Change Canada and NAV CANADA",
+      url: "https://eccc-msc.github.io/open-data/en/licence/",
+      license: "ECCC Data Services End-use Licence",
+    },
+  })[country];
 
 /** `lidar` lists the 1 m sources that measured part of the map. */
 export function credits(config, stations, report, lidar) {
@@ -59,7 +70,7 @@ export function credits(config, stations, report, lidar) {
     ...list,
     terrainTiles,
     canopyHeight,
-    weather(stations.nws?.label),
+    weather(config.country, stations.nws?.label),
     ...(config.attribution ?? []),
-  ];
+  ].filter(Boolean);
 }

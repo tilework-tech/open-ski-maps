@@ -216,9 +216,9 @@
       "license": "CC-BY-4.0"
     },
     {
-      "text": "Weather by Open-Meteo · NWS Charleston and KBKW",
-      "url": "https://open-meteo.com/",
-      "license": "CC-BY-4.0"
+      "text": "Weather estimated from National Weather Service data · NWS Charleston and KBKW",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
     }
   ],
   "license": {

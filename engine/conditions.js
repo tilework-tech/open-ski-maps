@@ -1,11 +1,12 @@
 import SunCalc from "suncalc";
+import { usableWeather } from "./pack.js";
+import { hourlyModels } from "./weather.js";
 
+const HOUR = 3600000;
+const round = (value, parts = 10) => Math.round(value * parts) / parts;
 const iso = (seconds) => new Date(seconds * 1000).toISOString();
 
-const fields =
-  "temperature_2m,wind_speed_10m,snowfall,cloud_cover,weather_code,visibility";
-
-// Open-Meteo snowfall is the sum over the hour ending at the reported instant.
+// Snowfall is the sum over the hour ending at the reported instant.
 function band(model, indices, snowIndices, sample) {
   const temperatures = indices.map((i) => model.hourly.temperature_2m[i]);
   const snow = snowIndices.map((i) => model.hourly.snowfall[i]);
@@ -34,43 +35,12 @@ function band(model, indices, snowIndices, sample) {
   };
 }
 
-function skyReport(sample, nws = "", observation) {
+function skyReport(sample) {
   const code = sample.weather_code;
-  const snowing =
-    sample.snowfall > 0 ||
-    [71, 73, 75, 77, 85, 86].includes(code) ||
-    (/snow|flurr/i.test(nws) && !/chance|possible/i.test(nws));
-  const present =
-    observation?.presentWeather?.map((p) => p.weather).join(" ") || "";
-  const wet =
-    !snowing &&
-    ([
-      51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 80, 81, 82, 95, 96, 97, 99,
-    ].includes(code) ||
-      /rain|drizzle/i.test(present) ||
-      (/rain|drizzle/i.test(nws) && !/chance|possible/i.test(nws)));
-  const visibility = sample.visibility ?? observation?.visibility?.value;
-  const fog =
-    !snowing &&
-    !wet &&
-    ([45, 48].includes(code) ||
-      /fog/i.test(present + " " + nws) ||
-      (Number.isFinite(visibility) && visibility >= 0 && visibility < 1000));
-
-  const nwsCloud = /overcast|^cloudy|fog/i.test(nws)
-    ? 100
-    : /mostly cloudy/i.test(nws)
-      ? 80
-      : /partly/i.test(nws)
-        ? 50
-        : /clear|sunny/i.test(nws)
-          ? 10
-          : null;
-  const cloud = Math.round(
-    nwsCloud == null
-      ? sample.cloud_cover
-      : 0.75 * sample.cloud_cover + 0.25 * nwsCloud,
-  );
+  const snowing = code === 73,
+    wet = code === 63,
+    fog = code === 45;
+  const cloud = Math.round(sample.cloud_cover);
   const description = snowing
     ? "Snow"
     : wet
@@ -82,7 +52,15 @@ function skyReport(sample, nws = "", observation) {
           : cloud >= 20
             ? "Partly cloudy"
             : "Clear";
-  return { cloud, snowing, wet, fog, visibility, description, nws };
+  return {
+    cloud,
+    snowing,
+    wet,
+    fog,
+    visibility:
+      sample.visibility == null ? undefined : Math.round(sample.visibility),
+    description,
+  };
 }
 
 function hourly(model, i) {
@@ -136,7 +114,7 @@ export function conditions(mountain) {
     return { sun, moon, mode };
   }
 
-  function summarize(models, forecast, observations = []) {
+  function summarize(models) {
     const [summit, base] = models;
     const now = summit.current.time;
     const times = summit.hourly.time;
@@ -153,17 +131,6 @@ export function conditions(mountain) {
     const previous = dayIndices(yesterday);
     const noon = previous.find((i) => hour.format(times[i] * 1000) === "12");
     const previousTime = times[noon];
-    const nearest = observations
-      .filter(
-        (o) =>
-          o.textDescription &&
-          Math.abs(Date.parse(o.timestamp) / 1000 - previousTime) < 3600,
-      )
-      .sort(
-        (a, b) =>
-          Math.abs(Date.parse(a.timestamp) / 1000 - previousTime) -
-          Math.abs(Date.parse(b.timestamp) / 1000 - previousTime),
-      )[0];
 
     function report(current) {
       const indices = current ? dayIndices(today) : previous;
@@ -173,15 +140,7 @@ export function conditions(mountain) {
         time: iso(current ? now : previousTime),
         summit: band(summit, indices, snowIndices, sample(summit)),
         base: band(base, indices, snowIndices, sample(base)),
-        ...skyReport(
-          sample(summit),
-          current ? forecast : nearest?.textDescription,
-          current
-            ? observations.find(
-                (o) => Math.abs(Date.parse(o.timestamp) - now * 1000) < 3600000,
-              )
-            : nearest,
-        ),
+        ...skyReport(sample(summit)),
       };
     }
 
@@ -189,23 +148,17 @@ export function conditions(mountain) {
       const summitHour = hourly(summit, i),
         baseHour = hourly(base, i);
       const values = (row) => [
-        row.temperature_2m,
-        row.wind_speed_10m,
-        row.snowfall,
+        round(row.temperature_2m),
+        round(row.wind_speed_10m),
+        round(row.snowfall, 100),
         row.cloud_cover,
         row.weather_code,
       ];
-      const station = observations.find(
-        (o) =>
-          Date.parse(o.timestamp) / 1000 <= times[i] &&
-          Date.parse(o.timestamp) / 1000 > times[i] - 3600 &&
-          o.textDescription,
-      );
       return {
         time: iso(times[i]),
         summit: values(summitHour),
         base: values(baseHour),
-        station: station?.textDescription || null,
+        station: summitHour.station ?? null,
       };
     });
     return {
@@ -216,57 +169,55 @@ export function conditions(mountain) {
     };
   }
 
-  const { summit: top, base: foot, nws: links } = mountain.weather ?? {};
-  // A pack must not be able to point a visitor's browser at another server.
-  const nws =
-    links &&
-    [links.forecast, links.observations].every((url) =>
-      url?.startsWith("https://api.weather.gov/"),
-    )
-      ? links
-      : null;
-  const pair = (read) => [read(top), read(foot)].join();
-  const meteo = () =>
-    "https://api.open-meteo.com/v1/forecast?latitude=" +
-    pair((s) => s.coordinates[0]) +
-    "&longitude=" +
-    pair((s) => s.coordinates[1]) +
-    "&elevation=" +
-    pair((s) => s.elevation_m) +
-    "&current=" +
-    fields +
-    "&hourly=" +
-    fields +
-    "&past_days=2&forecast_days=2&temperature_unit=fahrenheit&wind_speed_unit=mph&precipitation_unit=inch&timeformat=unixtime";
+  /** The hours from the start of the day before `from` until the end of today. */
+  function days(from) {
+    const today = dateKey.format(from),
+      last = dateKey.format(Date.now());
+    const hours = Array.from(
+      { length: 80 },
+      (_, i) => (Math.floor(from / HOUR) + i - 50) * HOUR,
+    );
+    const yesterday = hours
+      .map((time) => dateKey.format(time))
+      .findLast((day) => day < today);
+    return hours.filter((time) => {
+      const day = dateKey.format(time);
+      return day >= yesterday && day <= last;
+    });
+  }
 
-  async function fetchWeather({ signal, fetch: get = fetch } = {}) {
-    async function read(url) {
+  /**
+   * Read the weather now. `feed` is the address of a folder of ready reports,
+   * one JSON file per mountain. An old or missing one is read from the service.
+   */
+  async function fetchWeather({ signal, fetch: get = fetch, feed } = {}) {
+    async function read(url, tries = 3) {
       const timeout = AbortSignal.timeout(20000);
       const response = await get(url, {
         signal: signal ? AbortSignal.any([signal, timeout]) : timeout,
       });
-      if (!response.ok)
-        throw new Error("Weather service returned " + response.status);
-      return response.json();
+      if (response.ok) return response.json();
+      if (tries > 1 && (response.status === 429 || response.status >= 500)) {
+        // NWS outages usually clear within five seconds.
+        await new Promise((resolve) => setTimeout(resolve, 6000 / tries));
+        signal?.throwIfAborted();
+        return read(url, tries - 1);
+      }
+      throw new Error("Weather service returned " + response.status);
     }
-    // The model is enough on its own. NWS only refines the sky description.
-    const [models, forecast, observations] = await Promise.all([
-      read(meteo()),
-      nws ? read(nws.forecast).catch(() => null) : null,
-      nws ? read(nws.observations).catch(() => null) : null,
-    ]);
-    const now = models[0].current.time * 1000;
-    if (Math.abs(Date.now() - now) > 3600000)
-      throw new Error("Weather sample expired");
-    const period = forecast?.properties.periods.find(
-      (p) =>
-        Date.parse(p.startTime) <= Date.now() &&
-        Date.parse(p.endTime) > Date.now(),
-    );
+    if (feed) {
+      const ready = usableWeather(
+        await read(feed + mountain.slug + ".json", 1).catch(() => null),
+      );
+      if (
+        ready &&
+        Math.abs(Date.now() - Date.parse(ready.today.time)) < 2 * HOUR
+      )
+        return ready;
+      signal?.throwIfAborted();
+    }
     return summarize(
-      models,
-      period?.shortForecast,
-      observations?.features.map((o) => o.properties),
+      await hourlyModels(mountain, { now: Date.now(), days, read }),
     );
   }
 

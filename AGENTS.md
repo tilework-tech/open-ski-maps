@@ -10,6 +10,10 @@ Public, MIT-licensed 3D ski maps. [README.md](README.md) lists folders and comma
 - Commit with `NORI_CHAT_RESOLVER=none git commit`, so that no internal link reaches this public repository.
 - Deploy only with the `deploy` workflow, run manually from `main`. Never sync files to the bucket from a computer.
 
+## Weather
+
+- [docs/live-weather.md](docs/live-weather.md) explains live weather. Use only services whose terms allow commercial use, and never Open-Meteo without a paid plan. The sandboxed preview must stay offline.
+
 ## Engine and packs
 
 - Keep `engine/` free of mountain names, coordinates and special cases. If a mountain needs something new, add an optional field to [pack.schema.json](pack.schema.json) and read it in the engine. `test/decoupled.test.mjs` enforces this.

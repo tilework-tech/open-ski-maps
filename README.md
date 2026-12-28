@@ -10,7 +10,7 @@ At `/explore`, choose a region and zoom into a cluster, or filter the table by *
 
 One [engine](engine) draws every mountain from a folder of data. It has no code for any single resort. WebGL 2 renders the 3D terrain. Other browsers get an interactive relief map.
 
-Weather is a dated snapshot, and lift and trail operations are samples. Live weather is opt-in for standalone builds with a permitted provider plan and `VITE_LIVE_WEATHER=true`. The map can show live lift and trail status instead of the sample, but nothing publishes it yet. See [live lift and trail status](docs/live-feeds.md).
+Weather is live, estimated for the summit and base from the [US and Canadian weather services](docs/live-weather.md). If they do not answer, the map shows a dated snapshot. Lift and trail operations are samples. The map can show live status instead, but nothing publishes it yet. See [live lift and trail status](docs/live-feeds.md).
 
 ## Add what you know
 
@@ -54,6 +54,7 @@ npm run dev
 | `npm run test:raster` | Terrain analysis. Run it inside the Python environment |
 | `npm run build` | Builds the self-contained site in `dist/` |
 | `npm run mountain -- <slug>` | Builds a mountain from its `config.json`. Add `--weather` to refresh only the weather |
+| `npm run live:weather` | Writes the live weather of every mountain into `.cache/live/weather`. See [live weather](docs/live-weather.md) |
 | `npm run live:ops` | Reads lift and trail status from approved resort pages into `.cache/live/ops`. See [the guide](docs/live-feeds.md) |
 | `npm run lint` | Formatting of the engine, pipeline and their tests |
 | `npm run lifts:export` | Rebuilds the lift GLB files |
@@ -80,4 +81,4 @@ openskimaps.com counts visits with PostHog. It keeps a random ID in the browser 
 
 These maps are not for navigation. Terrain, closures and snow change.
 
-Code, lift models and original contribution layers use the [MIT license](LICENSE). The explorer index and OpenStreetMap-derived features use ODbL. Read [data sources, transformations and attribution](mountains/DATA.md) and [library and font licenses](web/public/THIRD-PARTY.txt). Elevation comes from the U.S. Geological Survey, Natural Resources Canada, and the governments of Québec, Ontario and Nova Scotia. A few lodge outlines come from other open sources. Each map's info panel lists its own credits. The National Park typeface uses the [Open Font License](web/public/fonts-license.txt). Open Ski Maps is independent and not affiliated with any resort. Resort and lift names belong to their owners.
+Code, lift models and original contribution layers use the [MIT license](LICENSE). The explorer index and OpenStreetMap-derived features use ODbL. Read [data sources, transformations and attribution](mountains/DATA.md) and [library and font licenses](web/public/THIRD-PARTY.txt). Elevation comes from the U.S. Geological Survey, Natural Resources Canada, and the governments of Québec, Ontario and Nova Scotia. A few lodge outlines come from other open sources. Weather comes from the National Weather Service and from Environment and Climate Change Canada. Neither endorses this project. Each map's info panel lists its own credits. The National Park typeface uses the [Open Font License](web/public/fonts-license.txt). Open Ski Maps is independent and not affiliated with any resort. Resort and lift names belong to their owners.

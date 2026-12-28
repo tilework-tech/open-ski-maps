@@ -1,5 +1,27 @@
 import { conditions } from "../../engine/conditions.js";
-import { json } from "./http.mjs";
+import { json, request } from "./http.mjs";
+
+// ECCC names the standard time of each climate station.
+const zones = {
+  NST: "America/St_Johns",
+  AST: "America/Halifax",
+  EST: "America/Toronto",
+  CST: "America/Winnipeg",
+  MST: "America/Edmonton",
+  PST: "America/Vancouver",
+};
+async function canadianZone(lat, lon) {
+  const { features } = await json(
+    "https://api.weather.gc.ca/collections/climate-stations/items?f=json&limit=500&bbox=" +
+      [lon - 1, lat - 0.7, lon + 1, lat + 0.7].map((v) => v.toFixed(2)),
+  );
+  const far = ({ geometry: { coordinates: c } }) =>
+    Math.hypot(c[1] - lat, (c[0] - lon) * Math.cos((lat * Math.PI) / 180));
+  const [nearest] = features.sort((a, b) => far(a) - far(b));
+  const zone = zones[nearest?.properties.TIMEZONE];
+  if (!zone) throw new Error("no climate station nearby");
+  return zone;
+}
 
 /** Weather points for the top and bottom of the resort, plus NWS links in the US. */
 export async function weatherStations(config, frame, view, lastZone) {
@@ -16,22 +38,15 @@ export async function weatherStations(config, frame, view, lastZone) {
       ...config.weather?.base,
     },
   };
-  let notice;
+  let notice,
+    timezone = config.timezone;
   const [lat, lon] = stations.summit.coordinates;
-  const { timezone } = await json(
-    `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m&timezone=auto`,
-  ).catch((error) => {
-    // Time zones do not change, so the last build's answer is as good.
-    if (lastZone) return { timezone: lastZone };
-    throw new Error("Open-Meteo gave no time zone: " + error.message);
-  });
-  if (config.weather?.nws !== undefined) {
-    if (config.weather.nws) stations.nws = config.weather.nws;
-  } else if (config.country === "US")
-    try {
+  try {
+    if (config.country === "US") {
       const { properties } = await json(
-        `https://api.weather.gov/points/${lat.toFixed(4)},${lon.toFixed(4)}`,
+        `https://api.weather.gov/points/${+lat.toFixed(4)},${+lon.toFixed(4)}`,
       );
+      timezone ??= properties.timeZone;
       const { features } = await json(properties.observationStations);
       const [nearest] = features;
       stations.nws = {
@@ -39,10 +54,21 @@ export async function weatherStations(config, frame, view, lastZone) {
         observations: nearest.id + "/observations?limit=240",
         label: `NWS ${properties.gridId} and ${nearest.properties.name}`,
       };
-    } catch (error) {
-      // Open-Meteo alone is enough. NWS only refines the sky description.
-      notice = "NWS stations were not found: " + error.message;
-    }
+    } else if (config.country === "CA")
+      timezone ??= await canadianZone(lat, lon);
+    else if (!timezone) throw new Error("add timezone to config.json");
+  } catch (error) {
+    // Time zones do not change, so the last build's answer is as good.
+    timezone ??= lastZone;
+    if (!timezone) throw new Error("No time zone was found: " + error.message);
+    notice = "The weather service did not answer: " + error.message;
+  }
+  // A person may choose another station, or null for the nearest at run time.
+  if (config.weather?.nws !== undefined) {
+    delete stations.nws;
+    if (config.weather.nws) stations.nws = config.weather.nws;
+  }
   return { stations, timezone, notice };
 }
-export const snapshot = (mountain) => conditions(mountain).fetchWeather();
+export const snapshot = (mountain) =>
+  conditions(mountain).fetchWeather({ fetch: (url) => request(url) });
