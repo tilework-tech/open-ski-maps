@@ -1,0 +1,514 @@
+[
+  {
+    "device": "desktop",
+    "mountain": "killington",
+    "scene": "midday",
+    "changed %": 9.282,
+    "over 16/255 %": 0.0124,
+    "mean diff": 0.1266
+  },
+  {
+    "device": "desktop",
+    "mountain": "killington",
+    "scene": "golden",
+    "changed %": 9.402,
+    "over 16/255 %": 0.0045,
+    "mean diff": 0.1124
+  },
+  {
+    "device": "desktop",
+    "mountain": "killington",
+    "scene": "alpenglowSnow",
+    "changed %": 8.992,
+    "over 16/255 %": 0.0177,
+    "mean diff": 0.1212
+  },
+  {
+    "device": "desktop",
+    "mountain": "killington",
+    "scene": "rainNight",
+    "changed %": 11.962,
+    "over 16/255 %": 0.0354,
+    "mean diff": 0.1708
+  },
+  {
+    "device": "desktop",
+    "mountain": "killington",
+    "scene": "morningFog",
+    "changed %": 5.876,
+    "over 16/255 %": 0,
+    "mean diff": 0.063
+  },
+  {
+    "device": "desktop",
+    "mountain": "killington",
+    "scene": "overcast",
+    "changed %": 8.886,
+    "over 16/255 %": 0.0363,
+    "mean diff": 0.1218
+  },
+  {
+    "device": "desktop",
+    "mountain": "killington",
+    "scene": "nightClear",
+    "changed %": 9.405,
+    "over 16/255 %": 0.0108,
+    "mean diff": 0.1213
+  },
+  {
+    "device": "desktop",
+    "mountain": "killington",
+    "scene": "weatherOff",
+    "changed %": 9.335,
+    "over 16/255 %": 0.0045,
+    "mean diff": 0.1115
+  },
+  {
+    "device": "desktop",
+    "mountain": "killington",
+    "scene": "steepness",
+    "changed %": 1.131,
+    "over 16/255 %": 0.0001,
+    "mean diff": 0.0316
+  },
+  {
+    "device": "desktop",
+    "mountain": "killington",
+    "scene": "topDown",
+    "changed %": 3.306,
+    "over 16/255 %": 0.01,
+    "mean diff": 0.0668
+  },
+  {
+    "device": "desktop",
+    "mountain": "killington",
+    "scene": "lastView",
+    "changed %": 1.725,
+    "over 16/255 %": 0.0058,
+    "mean diff": 0.0332
+  },
+  {
+    "device": "desktop",
+    "mountain": "killington",
+    "scene": "liftBase",
+    "changed %": 4.441,
+    "over 16/255 %": 0.0002,
+    "mean diff": 0.0475
+  },
+  {
+    "device": "desktop",
+    "mountain": "killington",
+    "scene": "liftTop",
+    "changed %": 6.227,
+    "over 16/255 %": 0,
+    "mean diff": 0.0831
+  },
+  {
+    "device": "desktop",
+    "mountain": "killington",
+    "scene": "trailFull",
+    "changed %": 2.364,
+    "over 16/255 %": 0.0056,
+    "mean diff": 0.046
+  },
+  {
+    "device": "desktop",
+    "mountain": "killington",
+    "scene": "lodge",
+    "changed %": 2.895,
+    "over 16/255 %": 0.0062,
+    "mean diff": 0.0464
+  },
+  {
+    "device": "desktop",
+    "mountain": "killington",
+    "scene": "noTrees",
+    "changed %": 6.287,
+    "over 16/255 %": 0,
+    "mean diff": 0.0644
+  },
+  {
+    "device": "desktop",
+    "mountain": "killington",
+    "scene": "noLifts",
+    "changed %": 7.929,
+    "over 16/255 %": 0.0085,
+    "mean diff": 0.114
+  },
+  {
+    "device": "desktop",
+    "mountain": "bolton-valley",
+    "scene": "midday",
+    "changed %": 4.969,
+    "over 16/255 %": 0.0059,
+    "mean diff": 0.0908
+  },
+  {
+    "device": "desktop",
+    "mountain": "bolton-valley",
+    "scene": "nightClear",
+    "changed %": 8.814,
+    "over 16/255 %": 0.0261,
+    "mean diff": 0.1283
+  },
+  {
+    "device": "desktop",
+    "mountain": "bolton-valley",
+    "scene": "steepness",
+    "changed %": 3.491,
+    "over 16/255 %": 0.0218,
+    "mean diff": 0.144
+  },
+  {
+    "device": "desktop",
+    "mountain": "bolton-valley",
+    "scene": "topDown",
+    "changed %": 7.672,
+    "over 16/255 %": 0.0188,
+    "mean diff": 0.321
+  },
+  {
+    "device": "desktop",
+    "mountain": "bolton-valley",
+    "scene": "liftBase",
+    "changed %": 7.467,
+    "over 16/255 %": 0.012,
+    "mean diff": 0.085
+  },
+  {
+    "device": "desktop",
+    "mountain": "mont-tremblant",
+    "scene": "midday",
+    "changed %": 7.731,
+    "over 16/255 %": 0.0037,
+    "mean diff": 0.1092
+  },
+  {
+    "device": "desktop",
+    "mountain": "mont-tremblant",
+    "scene": "nightClear",
+    "changed %": 16.011,
+    "over 16/255 %": 0.0369,
+    "mean diff": 0.2149
+  },
+  {
+    "device": "desktop",
+    "mountain": "mont-tremblant",
+    "scene": "steepness",
+    "changed %": 1.183,
+    "over 16/255 %": 0.0157,
+    "mean diff": 0.0442
+  },
+  {
+    "device": "desktop",
+    "mountain": "mont-tremblant",
+    "scene": "topDown",
+    "changed %": 1.363,
+    "over 16/255 %": 0.0078,
+    "mean diff": 0.0241
+  },
+  {
+    "device": "desktop",
+    "mountain": "mont-tremblant",
+    "scene": "liftBase",
+    "changed %": 3.201,
+    "over 16/255 %": 0.0017,
+    "mean diff": 0.035
+  },
+  {
+    "device": "desktop",
+    "mountain": "saskadena-six",
+    "scene": "midday",
+    "changed %": 2.199,
+    "over 16/255 %": 0.0137,
+    "mean diff": 0.0581
+  },
+  {
+    "device": "desktop",
+    "mountain": "saskadena-six",
+    "scene": "nightClear",
+    "changed %": 3.894,
+    "over 16/255 %": 0.0057,
+    "mean diff": 0.0601
+  },
+  {
+    "device": "desktop",
+    "mountain": "saskadena-six",
+    "scene": "steepness",
+    "changed %": 4.387,
+    "over 16/255 %": 0.0271,
+    "mean diff": 0.1172
+  },
+  {
+    "device": "desktop",
+    "mountain": "saskadena-six",
+    "scene": "topDown",
+    "changed %": 3.559,
+    "over 16/255 %": 0.0323,
+    "mean diff": 0.1059
+  },
+  {
+    "device": "desktop",
+    "mountain": "saskadena-six",
+    "scene": "liftBase",
+    "changed %": 10.379,
+    "over 16/255 %": 0.0049,
+    "mean diff": 0.1507
+  },
+  {
+    "device": "mobile",
+    "mountain": "killington",
+    "scene": "midday",
+    "changed %": 7.315,
+    "over 16/255 %": 0.0011,
+    "mean diff": 0.0861
+  },
+  {
+    "device": "mobile",
+    "mountain": "killington",
+    "scene": "golden",
+    "changed %": 7.591,
+    "over 16/255 %": 0.0002,
+    "mean diff": 0.0844
+  },
+  {
+    "device": "mobile",
+    "mountain": "killington",
+    "scene": "alpenglowSnow",
+    "changed %": 12.609,
+    "over 16/255 %": 0.0003,
+    "mean diff": 0.1272
+  },
+  {
+    "device": "mobile",
+    "mountain": "killington",
+    "scene": "rainNight",
+    "changed %": 16.147,
+    "over 16/255 %": 0.0017,
+    "mean diff": 0.1923
+  },
+  {
+    "device": "mobile",
+    "mountain": "killington",
+    "scene": "morningFog",
+    "changed %": 6.292,
+    "over 16/255 %": 0.0003,
+    "mean diff": 0.063
+  },
+  {
+    "device": "mobile",
+    "mountain": "killington",
+    "scene": "overcast",
+    "changed %": 10.397,
+    "over 16/255 %": 0.0003,
+    "mean diff": 0.1055
+  },
+  {
+    "device": "mobile",
+    "mountain": "killington",
+    "scene": "nightClear",
+    "changed %": 10.379,
+    "over 16/255 %": 0.0096,
+    "mean diff": 0.1245
+  },
+  {
+    "device": "mobile",
+    "mountain": "killington",
+    "scene": "weatherOff",
+    "changed %": 7.506,
+    "over 16/255 %": 0.0002,
+    "mean diff": 0.0835
+  },
+  {
+    "device": "mobile",
+    "mountain": "killington",
+    "scene": "steepness",
+    "changed %": 4.187,
+    "over 16/255 %": 0,
+    "mean diff": 0.0716
+  },
+  {
+    "device": "mobile",
+    "mountain": "killington",
+    "scene": "topDown",
+    "changed %": 1.27,
+    "over 16/255 %": 0.0014,
+    "mean diff": 0.0171
+  },
+  {
+    "device": "mobile",
+    "mountain": "killington",
+    "scene": "lastView",
+    "changed %": 1.904,
+    "over 16/255 %": 0.0002,
+    "mean diff": 0.0235
+  },
+  {
+    "device": "mobile",
+    "mountain": "killington",
+    "scene": "liftBase",
+    "changed %": 5.775,
+    "over 16/255 %": 0,
+    "mean diff": 0.07
+  },
+  {
+    "device": "mobile",
+    "mountain": "killington",
+    "scene": "liftTop",
+    "changed %": 12.066,
+    "over 16/255 %": 0,
+    "mean diff": 0.1748
+  },
+  {
+    "device": "mobile",
+    "mountain": "killington",
+    "scene": "trailFull",
+    "changed %": 0.655,
+    "over 16/255 %": 0,
+    "mean diff": 0.0081
+  },
+  {
+    "device": "mobile",
+    "mountain": "killington",
+    "scene": "lodge",
+    "changed %": 2.822,
+    "over 16/255 %": 0.0087,
+    "mean diff": 0.0488
+  },
+  {
+    "device": "mobile",
+    "mountain": "killington",
+    "scene": "noTrees",
+    "changed %": 5.656,
+    "over 16/255 %": 0,
+    "mean diff": 0.0598
+  },
+  {
+    "device": "mobile",
+    "mountain": "killington",
+    "scene": "noLifts",
+    "changed %": 7.251,
+    "over 16/255 %": 0.0015,
+    "mean diff": 0.0917
+  },
+  {
+    "device": "mobile",
+    "mountain": "bolton-valley",
+    "scene": "midday",
+    "changed %": 6.848,
+    "over 16/255 %": 0.0006,
+    "mean diff": 0.0758
+  },
+  {
+    "device": "mobile",
+    "mountain": "bolton-valley",
+    "scene": "nightClear",
+    "changed %": 10.619,
+    "over 16/255 %": 0.0086,
+    "mean diff": 0.1256
+  },
+  {
+    "device": "mobile",
+    "mountain": "bolton-valley",
+    "scene": "steepness",
+    "changed %": 6,
+    "over 16/255 %": 0.0048,
+    "mean diff": 0.1105
+  },
+  {
+    "device": "mobile",
+    "mountain": "bolton-valley",
+    "scene": "topDown",
+    "changed %": 9.54,
+    "over 16/255 %": 0.0019,
+    "mean diff": 0.2408
+  },
+  {
+    "device": "mobile",
+    "mountain": "bolton-valley",
+    "scene": "liftBase",
+    "changed %": 4.771,
+    "over 16/255 %": 0.0039,
+    "mean diff": 0.0524
+  },
+  {
+    "device": "mobile",
+    "mountain": "mont-tremblant",
+    "scene": "midday",
+    "changed %": 2.526,
+    "over 16/255 %": 0.0001,
+    "mean diff": 0.0276
+  },
+  {
+    "device": "mobile",
+    "mountain": "mont-tremblant",
+    "scene": "nightClear",
+    "changed %": 7.259,
+    "over 16/255 %": 0.0002,
+    "mean diff": 0.0919
+  },
+  {
+    "device": "mobile",
+    "mountain": "mont-tremblant",
+    "scene": "steepness",
+    "changed %": 3.378,
+    "over 16/255 %": 0.002,
+    "mean diff": 0.046
+  },
+  {
+    "device": "mobile",
+    "mountain": "mont-tremblant",
+    "scene": "topDown",
+    "changed %": 0.497,
+    "over 16/255 %": 0.0002,
+    "mean diff": 0.0065
+  },
+  {
+    "device": "mobile",
+    "mountain": "mont-tremblant",
+    "scene": "liftBase",
+    "changed %": 2.035,
+    "over 16/255 %": 0.001,
+    "mean diff": 0.0208
+  },
+  {
+    "device": "mobile",
+    "mountain": "saskadena-six",
+    "scene": "midday",
+    "changed %": 4.235,
+    "over 16/255 %": 0.0024,
+    "mean diff": 0.0572
+  },
+  {
+    "device": "mobile",
+    "mountain": "saskadena-six",
+    "scene": "nightClear",
+    "changed %": 4.841,
+    "over 16/255 %": 0.0067,
+    "mean diff": 0.0628
+  },
+  {
+    "device": "mobile",
+    "mountain": "saskadena-six",
+    "scene": "steepness",
+    "changed %": 2.44,
+    "over 16/255 %": 0.0146,
+    "mean diff": 0.0643
+  },
+  {
+    "device": "mobile",
+    "mountain": "saskadena-six",
+    "scene": "topDown",
+    "changed %": 3.777,
+    "over 16/255 %": 0.0064,
+    "mean diff": 0.0775
+  },
+  {
+    "device": "mobile",
+    "mountain": "saskadena-six",
+    "scene": "liftBase",
+    "changed %": 10.91,
+    "over 16/255 %": 0.0002,
+    "mean diff": 0.1707
+  }
+]

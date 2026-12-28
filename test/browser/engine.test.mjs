@@ -168,14 +168,14 @@ for (const [name, { open: decode, source }] of Object.entries(mountains))
       await click("Clear");
       const overhead = pack.mountain.cameras.findIndex((c) => c.eye[0] === 0);
       await page.evaluate((i) => map.camera(i), Math.max(0, overhead));
-      // A run needs some pixels of the overview to show its color.
+      // On a small hill, lift lines cover the short runs of the overview.
       const view = pack.mountain.cameras[Math.max(0, overhead)],
         pixel = (view.width_m ?? 0) / Math.min(setup.width, setup.height),
         [open, shut] = [false, true].map((closed) =>
           pack.trails.filter(
             (x) =>
               pack.ops.closed(x, false) === closed &&
-              x.length_m > Math.max(300, 40 * pixel),
+              x.length_m > Math.max(300, 80 * pixel),
           ),
         );
       for (const time of ["Night", "Midday"]) {
@@ -208,11 +208,14 @@ for (const [name, { open: decode, source }] of Object.entries(mountains))
       else {
         await hud.click();
         await frames();
-        // Some hills only have routes beyond the edge of the overview.
-        const { target, width_m } = view;
-        const near = ([x, z]) =>
-          Math.hypot(x - target[0], z - target[1]) < width_m / 4;
-        if (routes.some((f) => f.path?.some(near)))
+        // Some hills only have routes that are beyond the edge of the overview,
+        // or a few pixels long.
+        const { target, width_m } = view,
+          apart = ([x, z], [a, b]) => Math.hypot(x - a, z - b),
+          near = (p) => apart(p, target) < width_m / 4,
+          reaches = ({ path: [a, ...rest] }) =>
+            near(a) && rest.some((p) => near(p) && apart(p, a) > 40 * pixel);
+        if (routes.some((f) => f.path && reaches(f)))
           assert.ok((await trace())[amber] > 10);
         await click("Layers");
         const control = page.getByRole("switch", {

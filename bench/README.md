@@ -36,7 +36,7 @@ Medians of 3 alternating runs on Killington, in software rendering. [pass-4](pas
 | GPU textures                    |          79 MB |  53 MB |         72 MB |   50 MB |
 | JavaScript memory               |          73 MB |  51 MB |         73 MB |   51 MB |
 
-VISUAL
+At most 0.0369% of pixels differ by more than 16 of 255 levels in any of 64 captures (mont-tremblant, nightClear, desktop), compared with the same baseline. With the texture format of phones it is at most 0.0440% (saskadena-six, topDown, desktop screen). Pass 4 alone changed next to nothing: pass 3 had 0.0367% and 0.0439%. All 290 mountains opened on four screens without a page error. The sweep found nine hills where people waiting for a tow never moved, which is fixed. Closing maps one after another leaves 8.2 MB, against 7.6 before pass 3, which has less code to keep compiled. Each map adds less than the one before, in both.
 
 What made the difference:
 
@@ -48,18 +48,18 @@ Script per frame on mobile did not grow in pass 3 because of more work. The prof
 
 Tried and dropped:
 
-- **Skipping shadow reads on sides that face away from the sun, and 9 reads in place of 17 for the same shadow.** Both give the same pixels. Neither changed the frame time here, and 9 reads in a loop were slower. Try both again on a real phone.
+- **Skipping shadow reads on sides that face away from the sun, and 9 reads in place of 17 for the same shadow.** Both give the same pixels. Neither changed the frame time here. Try both again on a real phone.
 - **Copying one blurred glow for all lift ends.** Skia already blurs circles fast.
 - **A faster visibility test.** Other tile sizes and cached divisions changed nothing. A test takes 0.26 microseconds, mostly waiting for memory.
 
 Findings:
 
 - A machine's speed drifts by 10% or more between two runs. [duel.mjs](duel.mjs) opens all engines in one browser and lets them take turns, which settles differences of 2 to 3%.
-- Without trail lines, lift lines and labels, an orbit frame on the simulated phone takes 201 ms instead of 554. Painting those lines on their own canvas is the largest cost left by far.
+- Without trail and lift lines, an orbit frame on the simulated phone takes 365 ms instead of 607 in one duel. Without trees it takes 410 ms. `LAYERS` in duel.mjs repeats this.
 
 Queued for pass 5:
 
-1. **Trail and lift lines in WebGL.** They take about 60% of an orbit frame. It will change their edges a little, so the pixel limit needs a decision first.
+1. **Trail and lift lines in WebGL.** They take about 40% of an orbit frame. It will change their edges a little, so the pixel limit needs a decision first.
 2. **Measure on real devices.** Use an iPhone, a mid-range Android phone and a laptop with a graphics card. Check BC7, EAC, the 16-bit shadow depth, the depth-only framebuffer and both shadow ideas above on each.
 3. **Slope readout precision.** Still a product decision.
 
