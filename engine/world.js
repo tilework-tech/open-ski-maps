@@ -4,7 +4,7 @@ import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js"
 import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
 import { landscape } from "./terrain.js";
 import { structures } from "./structures.js";
-import { paint } from "./sky.js";
+import { createSky } from "./sky.js";
 import { createLifts } from "./lifts.js";
 import { frameFeature } from "./navigation.js";
 import { disposeModels } from "./astra/models.js";
@@ -12,7 +12,7 @@ import { EXAGGERATION, clamp } from "./pack.js";
 import { occluder } from "./occlusion.js";
 
 /** The WebGL scene: terrain, forest, buildings, lifts and the camera. */
-export function world(canvas, context, state, place, pack, ui) {
+export function world(canvas, context, state, place, pack, ui, prepared) {
   const { radius, height } = pack,
     { cameras, name, brand } = pack.mountain,
     { signal } = ui;
@@ -43,14 +43,45 @@ export function world(canvas, context, state, place, pack, ui) {
   const shadowSize = 2048,
     sunDepth = new T.DepthTexture(shadowSize, shadowSize, T.UnsignedShortType);
   light.shadow.mapSize.setScalar(shadowSize);
-  // Shadows are read from the depth texture. three.js also needs a color
-  // target, so give it the smallest kind in place of 8 bytes per texel.
+  // Shadows are read from the depth texture.
   light.shadow.map = new T.WebGLRenderTarget(shadowSize, shadowSize, {
     format: T.RedFormat,
     minFilter: T.NearestFilter,
     magFilter: T.NearestFilter,
     depthTexture: sunDepth,
   });
+  /**
+   * three.js insists on a color target beside the depth, 4 MB that nothing
+   * reads. Take it off the framebuffer and leave a single texel, because
+   * materials without shadows still name it.
+   */
+  function depthOnly() {
+    const target = light.shadow.map,
+      gl = context;
+    renderer.initRenderTarget(target);
+    const color = renderer.properties.get(target.texture),
+      { state } = renderer;
+    state.bindFramebuffer(
+      gl.FRAMEBUFFER,
+      renderer.properties.get(target).__webglFramebuffer,
+    );
+    gl.framebufferTexture2D(
+      gl.FRAMEBUFFER,
+      gl.COLOR_ATTACHMENT0,
+      gl.TEXTURE_2D,
+      null,
+      0,
+    );
+    state.bindFramebuffer(gl.FRAMEBUFFER, null);
+    gl.deleteTexture(color.__webglTexture);
+    color.__webglTexture = gl.createTexture();
+    state.bindTexture(gl.TEXTURE_2D, color.__webglTexture);
+    gl.texStorage2D(gl.TEXTURE_2D, 1, gl.R8, 1, 1);
+    for (const filter of [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER])
+      gl.texParameteri(gl.TEXTURE_2D, filter, gl.NEAREST);
+    state.unbindTexture();
+  }
+  depthOnly();
   light.castShadow = true;
   Object.assign(light.shadow.camera, {
     left: -3150,
@@ -64,7 +95,8 @@ export function world(canvas, context, state, place, pack, ui) {
   light.shadow.normalBias = 2.3;
   light.shadow.bias = -0.00023;
   scene.add(light, new T.AmbientLight(0xffdfec, 1.45));
-  const land = landscape(scene, pack, context, sunDepth),
+  const land = landscape(scene, pack, prepared, context, sunDepth),
+    sky = createSky(scene, renderer.capabilities.maxTextureSize),
     updateProps = structures(scene, pack);
   const transport = new T.Scene(),
     lifts = createLifts(transport, pack.lifts, height, {
@@ -120,13 +152,6 @@ export function world(canvas, context, state, place, pack, ui) {
     renderer.render(transport, cam);
     renderer.autoClear = true;
   }
-  const sky = document.createElement("canvas");
-  const tex = new T.CanvasTexture(sky);
-  // The GPU has its own copy, so drop the pixels until the next repaint.
-  tex.onUpdate = () => (sky.width = sky.height = 0);
-  tex.colorSpace = T.SRGBColorSpace;
-  scene.background = tex;
-  scene.backgroundIntensity = 1.29;
   let navigating = false;
   let w,
     h,
@@ -200,12 +225,13 @@ export function world(canvas, context, state, place, pack, ui) {
     const delta = Math.sin(
       orbit.getAzimuthalAngle() - Math.atan2(heroX, heroZ),
     );
-    tex.repeat.set(span, 1 / f);
-    tex.offset.set(
+    sky.aim(
       0.663 * (1 - span) +
         delta * (1 - span) * 0.3 -
         (w < 700 ? -0.035 : 0.062) * span,
       1 - 1 / f,
+      span,
+      1 / f,
     );
     const moving = !!(flight || navigating || keys.size);
     trees = land.detail(cam, orbit.target, pushed);
@@ -344,10 +370,7 @@ export function world(canvas, context, state, place, pack, ui) {
     }
     const appearance = [a.time, a.weather, a.cloudiness].join();
     if (appearance !== style) {
-      sky.width = 4350;
-      sky.height = 750;
-      paint(sky, state.style, false, a);
-      tex.needsUpdate = true;
+      sky.update(state.style, a);
       style = appearance;
     }
     dirty = true;
@@ -404,6 +427,7 @@ export function world(canvas, context, state, place, pack, ui) {
     renderer.setSize(w, h, false);
     rt.setSize(canvas.width, canvas.height);
     bloom.setSize(canvas.width * 0.56, canvas.height * 0.56);
+    sky.fit(canvas.height);
     focal = canvas.height / 2 / Math.tan((cam.fov * Math.PI) / 360);
     dirty = true;
   }
@@ -610,8 +634,9 @@ export function world(canvas, context, state, place, pack, ui) {
     "webglcontextrestored",
     () => {
       land.restore();
+      sky.restore();
+      depthOnly();
       renderer.shadowMap.needsUpdate = true;
-      style = -1;
       update();
     },
     { signal },
@@ -656,8 +681,7 @@ export function world(canvas, context, state, place, pack, ui) {
         });
       land.dispose();
       disposeModels();
-      for (const item of [rt, bloom, output, tex]) item.dispose();
-      sky.width = sky.height = 0;
+      for (const item of [rt, bloom, output, sky]) item.dispose();
       renderer.dispose();
       renderer.forceContextLoss();
     },

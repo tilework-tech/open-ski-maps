@@ -15,7 +15,7 @@ export function occluder({ dem, demScale, size: n, spacing, datum }) {
     for (let j = 0; j < across; j++)
       for (let i = 0; i < across; i++) {
         let high = 0;
-        // Include the shared border, because heights interpolate across it.
+        // Include the shared border, because elevations interpolate across it.
         for (let b = j * cells; b <= Math.min(last, (j + 1) * cells); b++)
           for (let a = i * cells; a <= Math.min(last, (i + 1) * cells); a++)
             high = Math.max(high, dem[b * n + a]);

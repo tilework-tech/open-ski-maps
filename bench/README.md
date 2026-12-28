@@ -6,13 +6,76 @@ These tools compare two checkouts of `engine/` through one [host page](host/main
 git worktree add ../old <commit> && ln -s "$PWD/node_modules" ../old/node_modules
 node bench/perf-bench.mjs --engines ../old,. --labels old,new   # speed and memory, runs alternate
 node bench/visual-diff.mjs ../old .                             # pixels, with the clock frozen
-node bench/perf-bench.mjs --compare bench/pass-2/v1.json bench/pass-2/pass2.json
+node bench/perf-bench.mjs --compare bench/pass-3/pass2.json bench/pass-3/pass3.json
 ```
 
 Run nothing else during a speed test, and check for leftover Chrome processes first. Set `GPU=1` on a computer with a graphics card.
 
 - [probe.js](probe.js) counts work where the engine meets WebGL. It must never hold a map, context or texture. An early version did, and every closed map looked like a 73 MB leak.
 - A full circle in 24 frames turns 15° per frame. The slow orbit turns 1.5° and shows what the engine saves between similar frames.
+
+- Chrome slows the page of a simulated phone, but not its workers. The benchmark holds a worker's answer back as if it were as slow as the page.
+- `visual-diff.mjs` uses the texture format of this computer. `TEXTURES=phone` checks the format of phones.
+- `visual-diff.mjs` hides two bars of controls. Chrome draws their text in one of two ways, by chance of when the fonts arrive.
+
+## Pass 3, 27 December 2026
+
+Medians of 3 runs on Killington, in software rendering. [pass-3](pass-3) holds the raw results. The baseline of pass 2 is the engine before lit runs followed the day and the forest stopped thinning in a turn. One more run on top of both changes agreed on loading, memory and the desktop. On mobile the gap in an orbit was wider there: 367 to 417 ms, and 12.4 to 18.1 ms of script. Pass 2 and 3 alternated. v1 alternated with pass 2 in a session before, on the same day.
+
+|                                 | Desktop v1 | Pass 2 | Pass 3 | Mobile v1 |  Pass 2 |  Pass 3 |
+| ------------------------------- | ---------: | -----: | -----: | --------: | ------: | ------: |
+| Load to first frame             |      6.8 s |  4.8 s |  4.3 s |    11.2 s |   8.6 s |   8.1 s |
+| Page blocked during load        |      2.1 s |  2.0 s |  1.3 s |     5.0 s |   4.3 s |   0.8 s |
+| Longest block during load       |      1.7 s |  1.7 s |  1.0 s |     3.6 s |   3.2 s |   0.4 s |
+| Opening the next map, mean of 5 |      6.5 s |  2.9 s |  2.4 s |     8.1 s |   4.7 s |   4.3 s |
+| GPU textures after load         |     123 MB |  79 MB |  48 MB |    116 MB |   72 MB |   41 MB |
+| Orbit, median frame             |    1517 ms | 550 ms | 550 ms |   1000 ms |  367 ms |  383 ms |
+| Orbit, 95th percentile          |    1600 ms | 583 ms | 600 ms |   1080 ms |  417 ms |  447 ms |
+| Orbit, script per frame         |    10.8 ms | 4.0 ms | 4.2 ms |   34.7 ms | 11.2 ms | 14.7 ms |
+| Slow orbit, script per frame    |     7.9 ms | 2.7 ms | 2.9 ms |   25.0 ms |  8.2 ms |  9.6 ms |
+| Draw calls in an orbit          |         85 |     94 |     92 |        67 |      76 |      74 |
+| GPU buffers                     |      43 MB |  35 MB |  35 MB |     43 MB |   35 MB |   35 MB |
+| JavaScript memory               |      83 MB |  73 MB |  72 MB |     83 MB |   73 MB |   72 MB |
+
+GPU textures by sky, desktop / mobile. Pass 2 needs 79 to 82 / 72 to 74 MB in all of them.
+
+|  Clear day | Cloudy day | Snowy alpenglow | Clear night | Snowy night |
+| ---------: | ---------: | --------------: | ----------: | ----------: |
+| 48 / 41 MB | 53 / 50 MB |      56 / 51 MB |  55 / 47 MB |  60 / 56 MB |
+
+At most 0.0367% of pixels differ by more than 16 of 255 levels in any of 64 captures (mont-tremblant, nightClear, desktop). With the texture format of phones it is at most 0.0439% (saskadena-six, topDown, desktop screen). The baseline of both is `main` before pass 3, with 290 mountains. All 209 maps that the site had before opened and closed without an error on both screens, and left 8 MB of compiled code.
+
+Script per frame on mobile went up although both engines do the same work: 92,000 visibility tests in 24 frames, and the same number of steps. With drawing turned off, pass 2 needed 14.5 and 17.0 ms in two runs, and pass 3 needed 13.8 and 15.3 ms. The software renderer shares the processor with the page, and the ground now reads two textures. Measure this again on a real GPU.
+
+What made the difference:
+
+- Two workers do the heavy work. One paints and compresses the ground mask. The other decodes and shapes the terrain and plants the forest. The page starts the GPU and builds the controls in the meantime, which it used to do afterwards. One worker for everything took 1.5 s here, and two take 0.8 s.
+- three.js starts with questions that wait for the GPU. The page now waits for a fence first, which does not hold it up.
+- Grids without a prediction decode through a table.
+- The ground mask is BC7 or EAC at full size and uncompressed from half size down. The first try compressed every size, and the averages in the small ones lost too much: 0.11% of pixels in the worst view.
+- Halves must round to even when the script averages the mask, like the GPU does. Rounding them down alone changed 0.02% of the pixels.
+- The sky shader draws the gradient, glow and sun. Clouds and stars have small textures of their own.
+- The 4 MB color target beside the shadow depth is gone.
+- The size observer used to draw the first frame a second time.
+
+Tried and dropped:
+
+- **ETC2 color with alpha for phones.** Its colors have four levels per half block, which is too coarse for streams: 0.1153% of pixels in the worst view. Two EAC channels have eight levels each at the same size.
+- **Roads and water in one block.** Both formats lost one of them where a road crosses a stream, up to 0.12% of pixels at night on a small mountain.
+- **Batching trail strokes.** Runs of one grade in a single stroke did not change the frame time. The overlay takes about 200 of 550 ms in a software-rendered orbit, and that cost follows the painted area.
+- **`willReadFrequently` on the trail canvas.** Frames got 35% faster without a graphics card, but the page needs 12 ms more per frame. It would slow down computers that have one.
+- **Leaving out points on straight lines.** Only 17% of them can go without a visible change.
+- **Skipping forest blocks behind ridges.** 12 of 65 blocks in the opening view of Killington and 31 of 105 at Stowe are hidden. Close-ups got 3 to 15% faster, but testing the blocks took 0.6 to 1.2 ms of script per frame, and the opening view gained nothing.
+- **Tree positions as 16-bit integers.** Moving trees by 1.5 cm changed 0.2% of the pixels.
+- **Fewer ground tiles.** Three draw calls less made no difference. The distant ground went from four tiles to two, which costs nothing.
+- **Trees before ground, ground triangles in narrow bands, and branches around fog that is off.** No measurable change here. Bands may still help a real GPU.
+
+Queued for pass 4:
+
+1. **Measure on real devices.** Use an iPhone, a mid-range Android phone and a laptop with a graphics card. Check BC7, EAC, the 16-bit shadow depth and the depth-only framebuffer on each.
+2. **Trail and lift lines in WebGL.** This is the largest cost left in a frame. It will change their edges a little, so the pixel limit needs a decision first.
+3. **Slope readout precision.** Still a product decision.
+4. **GPU buffers.** Geometry takes 35 MB. Store normals in fewer bits, and order triangles for the vertex cache.
 
 ## Pass 2, 27 December 2026
 
@@ -42,11 +105,3 @@ Findings:
 - From Pass 1: drawing four neighboring forest blocks at once cut draw calls by 47%, but orbiting got 6 to 8% slower.
 
 Since pass 2, bloom also runs while the map moves, so that night lights do not flicker. In software rendering a night drag on Bolton Valley went from 417 to 433 ms per frame on desktop, and stayed near 270 ms on the phone profile (2 runs each). Clear and overcast days have no bloom.
-
-Queued for pass 3:
-
-1. **Measure on real devices.** Use an iPhone, a mid-range Android phone and a laptop with a graphics card. Check the `RGB5_A1` mask, the `R8` lit runs and the depth texture on each.
-2. **Slope readout precision.** Hazard and slope grids are the largest file in most packs. Coarser values change a displayed number, so this needs a product decision.
-3. **GPU textures.** The surface mask takes 25 MB and the sky 17 MB. Try compressed masks and a smaller sky on phones.
-4. **Decode grids in a worker.** Loading blocks the page while they decode.
-5. **Trail overlay.** Projecting and stroking lines is now most of the script time in a drag.

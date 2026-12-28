@@ -1,14 +1,16 @@
 import "./fonts.css";
 import css from "./style.css?inline";
+import { preparer } from "./background.js";
 import { conditions as weatherFor } from "./conditions.js";
 import { hud } from "./hud.js";
 import { icon, weatherIcons } from "./icons.js";
 import { inspection } from "./inspect.js";
-import { EXAGGERATION, loadPack } from "./pack.js";
+import { EXAGGERATION, loadPack, outlinePack, readFiles } from "./pack.js";
 import { random } from "./random.js";
 import { grades, routeGroup, routeStyles } from "./routes.js";
 import { paint } from "./sky.js";
 import { software } from "./software.js";
+import { maskFormat } from "./terrain.js";
 import { createUi } from "./ui.js";
 import { world } from "./world.js";
 
@@ -77,9 +79,39 @@ export function mountSkiMap(container, source, options = {}) {
     if (options.signal?.aborted) destroy();
     signal.throwIfAborted();
     try {
-      const pack = await loadPack(source, { signal, fetch: options.fetch });
+      const prepare = preparer(signal),
+        files = readFiles(source, { signal, fetch: options.fetch });
+      // Its failure is reported below, after the steps in between.
+      files.catch(() => {});
+      // Let the loading message paint. Then start the GPU while files arrive.
+      await new Promise((r) => setTimeout(r, 30));
       signal.throwIfAborted();
-      map = await draw(pack, ui, options, cleanups);
+      const canvas = document.createElement("canvas"),
+        gl =
+          options.renderer === "2d"
+            ? null
+            : canvas.getContext("webgl2", { alpha: false, antialias: false });
+      // Covers a failure before the renderer exists to clean up after itself.
+      if (gl) {
+        // Without this, a browser that drops the context while files load never
+        // gives it back.
+        canvas.addEventListener("webglcontextlost", (e) => e.preventDefault());
+        cleanups.push(() => {
+          if (!gl.isContextLost())
+            gl.getExtension("WEBGL_lose_context")?.loseContext();
+        });
+      }
+      const raw = await files,
+        { pack, fill } = outlinePack(raw),
+        preparing = prepare(raw, gl && { mask: maskFormat(gl) }).then(
+          ({ grids, land }) => {
+            fill(grids);
+            return land;
+          },
+        );
+      // The controls are built under the loading cover in the meantime.
+      preparing.catch(() => {});
+      map = await draw(pack, preparing, { canvas, gl }, ui, options, cleanups);
       return pack;
     } catch (error) {
       if (!signal.aborted) {
@@ -113,11 +145,37 @@ export function mountSkiMap(container, source, options = {}) {
   };
 }
 
-async function draw(pack, ui, options, cleanups) {
-  const { mountain, ops, elevation, slope, cell } = pack,
+/**
+ * Wait until the GPU has caught up and the context is there. three.js starts
+ * with questions that would otherwise hold up the page for as long.
+ */
+async function idle(gl, signal) {
+  const pause = async () => {
+    await new Promise((r) => setTimeout(r, 10));
+    signal.throwIfAborted();
+  };
+  let fence = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
+  // A context that is lost forgets the fence, and must not be asked about it
+  // once it is back.
+  gl.canvas.addEventListener("webglcontextlost", () => (fence = null), {
+    once: true,
+    signal,
+  });
+  gl.flush();
+  while (fence && gl.getSyncParameter(fence, gl.SYNC_STATUS) === gl.UNSIGNALED)
+    await pause();
+  if (fence) gl.deleteSync(fence);
+  while (gl.isContextLost()) await pause();
+}
+
+async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
+  const { mountain, ops, elevation, cell } = pack,
     { cameras, areas } = mountain,
     { $, $$, signal } = ui;
   ui.root.innerHTML = hud(mountain, options, EXAGGERATION);
+  // Nothing behind the cover answers until the map is there.
+  const behind = [...ui.root.children].filter((el) => el.id !== "load");
+  for (const el of behind) el.inert = true;
   const load = $("#load");
   const weather = weatherFor(mountain);
   const unknown = {
@@ -143,17 +201,10 @@ async function draw(pack, ui, options, cleanups) {
     view: 0,
     layers: { ...defaults, ...options.layers },
   };
-  const canvas = $("#map"),
-    gl =
-      options.renderer === "2d"
-        ? null
-        : canvas.getContext("webgl2", { alpha: false, antialias: false });
-  // Covers a failure before the renderer exists to clean up after itself.
-  if (gl)
-    cleanups.push(() => {
-      if (!gl.isContextLost())
-        gl.getExtension("WEBGL_lose_context")?.loseContext();
-    });
+  // The page's canvas has its graphics context already.
+  for (const { name, value } of $("#map").attributes)
+    canvas.setAttribute(name, value);
+  $("#map").replaceWith(canvas);
   let engine;
 
   // Controls
@@ -296,7 +347,7 @@ async function draw(pack, ui, options, cleanups) {
   const patrol = pack.places.filter((p) => p.kind === "patrol" && p.lodge),
     peaks = pack.places.filter((p) => p.kind === "peak"),
     spots = [
-      ...peaks.sort((a, b) => b.y - a.y),
+      ...peaks,
       ...pack.lodges,
       ...pack.places.filter((p) => !patrol.includes(p) && !peaks.includes(p)),
     ],
@@ -310,7 +361,7 @@ async function draw(pack, ui, options, cleanups) {
           name: lift.label,
           x,
           z,
-          y: pack.height(x, z) + 22,
+          y: 0,
         };
       }),
     markers = [...spots, ...stages];
@@ -354,6 +405,16 @@ async function draw(pack, ui, options, cleanups) {
     warnings = $("#warnings"),
     needle = $("#north svg"),
     styles = pins.map(() => ({ visibility: "", transform: "" }));
+  // Which labels go first when they compete for space. The highest peaks win,
+  // once the terrain tells how high they are.
+  let priority = markers.map((_, i) => i);
+  function rankPeaks() {
+    const high = priority
+      .slice(0, peaks.length)
+      .sort((a, b) => markers[b].y - markers[a].y);
+    priority = [...high, ...priority.slice(peaks.length)];
+    $("#labels").prepend(...high.map((i) => pins[i]));
+  }
   let boxes;
   function remeasure() {
     boxes = null;
@@ -396,7 +457,7 @@ async function draw(pack, ui, options, cleanups) {
       const at = favorites.indexOf(markers[i].id);
       return at < 0 ? favorites.length : at;
     };
-    const order = markers.map((_, i) => i).sort((a, b) => rank(a) - rank(b));
+    const order = [...priority].sort((a, b) => rank(a) - rank(b));
     for (const i of order) {
       const p = pins[i],
         l = markers[i],
@@ -591,7 +652,6 @@ async function draw(pack, ui, options, cleanups) {
     paint(
       chips[0].querySelector("canvas"),
       palette[times.indexOf(state.sky.solar)],
-      true,
       { time: state.sky.solar },
     );
     const night = nightSkiing();
@@ -641,7 +701,7 @@ async function draw(pack, ui, options, cleanups) {
     update(refresh);
   }
   chips.forEach((b, i) =>
-    paint(b.querySelector("canvas"), palette[i], true, { time: times[i] }),
+    paint(b.querySelector("canvas"), palette[i], { time: times[i] }),
   );
 
   // Layers a view turned on go back to how the visitor had them.
@@ -716,7 +776,7 @@ async function draw(pack, ui, options, cleanups) {
       ' ft</strong></div><div class="metric">' +
       icon("angle") +
       "<span>Slope</span><strong>" +
-      slope[cell(x, z)] +
+      pack.slope[cell(x, z)] +
       "°</strong></div>";
   }
 
@@ -763,10 +823,18 @@ async function draw(pack, ui, options, cleanups) {
     frame(0);
   }
 
-  // Let the loading message paint before the heavy work starts.
-  await document.fonts.ready;
-  await new Promise((r) => setTimeout(r, 30));
+  // A size observer also reports the size it starts with. Do not draw it twice.
+  const size = () => ui.width() + "x" + ui.height();
+  let drawn = size();
+  cleanups.push(() => cancelAnimationFrame(animation));
+  borrow(cameras[0]);
+  conditions();
+  const [land] = await Promise.all([preparing, document.fonts.ready]);
   signal.throwIfAborted();
+  // Now the terrain is known. The highest peaks get their labels first.
+  for (const stage of stages) stage.y = pack.height(stage.x, stage.z) + 22;
+  rankPeaks();
+  if (gl) await idle(gl, signal);
   engine = (gl ? world : software)(
     canvas,
     gl ?? state,
@@ -774,19 +842,17 @@ async function draw(pack, ui, options, cleanups) {
     place,
     pack,
     ui,
+    land,
   );
-  cleanups.push(
-    () => engine.dispose(),
-    () => cancelAnimationFrame(animation),
-  );
-  borrow(cameras[0]);
-  conditions();
+  cleanups.push(() => engine.dispose());
   read(...(cameras[0].readout ?? cameras[0].target));
   await engine.start?.();
   signal.throwIfAborted();
   load.remove();
+  for (const el of behind) el.inert = false;
   const observer = new ResizeObserver(() => {
-    if (!ui.width() || !ui.height()) return;
+    if (!ui.width() || !ui.height() || drawn === size()) return;
+    drawn = size();
     remeasure();
     engine.resize();
     precipitation();

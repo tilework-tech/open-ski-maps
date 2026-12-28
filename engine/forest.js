@@ -1,12 +1,10 @@
 import * as T from "three";
+import { CLUSTER, ROW, TURN } from "./prepare.js";
 import { swap } from "./shader.js";
 
 // GPUs start instances slowly when each one is only a few triangles, so an
 // instance is a cluster of trees. Placement comes from a texture with one texel
 // per tree: x, y, z and size. The heading follows from its number in the block.
-const cluster = 16,
-  rowTrees = 2048,
-  turn = 7.5;
 
 // A tree is two five-sided cones. Each side needs its own flat normal, so the
 // base vertex that starts a side carries that side's normal and the shader
@@ -17,7 +15,7 @@ function cones(firstVertex) {
     normal = [],
     member = [],
     index = [];
-  for (let n = 0; n < cluster; n++)
+  for (let n = 0; n < CLUSTER; n++)
     for (const [base, radius, tip] of [
       [0, 0.31, 0.72],
       [0.32, 0.245, 1],
@@ -41,25 +39,24 @@ function cones(firstVertex) {
           next = start + ((i + 1) % 5);
         position.push(...p);
         normal.push(...side);
-        member.push(n, Math.cos(n * turn), Math.sin(n * turn));
+        member.push(n, Math.cos(n * TURN), Math.sin(n * TURN));
         if (firstVertex) index.push(start + i, apex, next);
         else index.push(apex, next, start + i);
       }
       position.push(...top);
       normal.push(0, 1, 0);
-      member.push(n, Math.cos(n * turn), Math.sin(n * turn));
+      member.push(n, Math.cos(n * TURN), Math.sin(n * TURN));
     }
   const g = new T.BufferGeometry();
   g.setAttribute("position", new T.Float32BufferAttribute(position, 3));
   g.setAttribute("normal", new T.Float32BufferAttribute(normal, 3));
   g.setAttribute("member", new T.Float32BufferAttribute(member, 3));
   g.setIndex(index);
-  g.computeBoundingSphere();
   return g;
 }
 
-/** `points` lists each tree as [x, y, z, size], in random order. */
-export function forest(points, gl, block = 1000) {
+/** Draw the forest that `prepare` planted. */
+export function forest({ places, rows, blocks }, gl) {
   // Drivers built on Direct3D shade flat inputs faster from the first vertex.
   function convention() {
     const provoking = gl.getExtension("WEBGL_provoking_vertex");
@@ -67,25 +64,7 @@ export function forest(points, gl, block = 1000) {
     return !!provoking;
   }
   const tree = cones(convention()),
-    blocks = new Map();
-  for (const point of points) {
-    const k =
-      Math.floor(point[0] / block) + 4096 * Math.floor(point[2] / block);
-    if (!blocks.has(k)) blocks.set(k, []);
-    blocks.get(k).push(point);
-  }
-  let slots = 0;
-  for (const trees of blocks.values())
-    slots += Math.ceil(trees.length / cluster);
-  const rows = Math.max(1, Math.ceil((slots * cluster) / rowTrees)),
-    data = new Float32Array(rows * rowTrees * 4),
-    texture = new T.DataTexture(
-      data,
-      rowTrees,
-      rows,
-      T.RGBAFormat,
-      T.FloatType,
-    );
+    texture = new T.DataTexture(places, ROW, rows, T.RGBAFormat, T.FloatType);
   texture.needsUpdate = true;
 
   // Distant blocks draw a share of their trees. They are in random order, so any
@@ -112,7 +91,7 @@ export function forest(points, gl, block = 1000) {
       "void main() {",
       `void main() {
  int id=int(first.x+member.x);
- vec4 spot=texelFetch(treePlaces,ivec2(id%${rowTrees},id/${rowTrees}),0);
+ vec4 spot=texelFetch(treePlaces,ivec2(id%${ROW},id/${ROW}),0);
  // Turn the cluster's heading by this tree's share of it.
  vec2 turn=vec2(first.z*member.y-first.w*member.z,first.w*member.y+first.z*member.z);
  float shown=floor(stand.w*(1.-.61*clamp((length(vec4(stand.xyz-treeView.xyz,treeView.w))-4800.)/2600.,0.,1.)));
@@ -164,52 +143,23 @@ export function forest(points, gl, block = 1000) {
   const shadow = new T.MeshDepthMaterial({ depthPacking: T.RGBADepthPacking });
   shadow.onBeforeCompile = place;
   shadow.customProgramCacheKey = () => "tree-shadow";
-  const group = new T.Group(),
-    sphere = new T.Sphere();
-  const middle = tree.boundingSphere.center.y,
-    { radius } = tree.boundingSphere;
-  let slot = 0;
-  for (const trees of blocks.values()) {
-    const count = Math.ceil(trees.length / cluster),
-      first = new Float32Array(count * 4),
-      stand = new Float32Array(count * 4),
-      bounds = new T.Sphere().makeEmpty();
-    // A tree stands on its axis, so turning it leaves its bounds in place.
-    trees.forEach(([x, y, z, s], i) => {
-      const at = (slot * cluster + i) * 4;
-      data[at] = x;
-      data[at + 1] = y;
-      data[at + 2] = z;
-      data[at + 3] = s;
-      sphere.center.set(x, y + middle * s, z);
-      sphere.radius = radius * s;
-      bounds.union(sphere);
-    });
-    for (let i = 0; i < count; i++) {
-      first.set(
-        [
-          (slot + i) * cluster,
-          i * cluster,
-          Math.cos(i * cluster * turn),
-          Math.sin(i * cluster * turn),
-        ],
-        i * 4,
-      );
-      stand.set([...bounds.center, trees.length], i * 4);
-    }
-    slot += count;
-    const g = new T.InstancedBufferGeometry();
+  const group = new T.Group();
+  for (const { first, stand, radius, trees } of blocks) {
+    const g = new T.InstancedBufferGeometry(),
+      count = first.length / 4,
+      stands = new Float32Array(first.length);
+    for (let i = 0; i < count; i++) stands.set([...stand, trees], i * 4);
     g.setIndex(tree.index);
     for (const name of ["position", "normal", "member"])
       g.setAttribute(name, tree.attributes[name]);
     g.setAttribute("first", new T.InstancedBufferAttribute(first, 4));
-    g.setAttribute("stand", new T.InstancedBufferAttribute(stand, 4));
+    g.setAttribute("stand", new T.InstancedBufferAttribute(stands, 4));
     // Bounds cover every tree, even when distance reduces the draw count.
-    g.boundingSphere = bounds;
+    g.boundingSphere = new T.Sphere(new T.Vector3(...stand), radius);
     const mesh = new T.Mesh(g);
     mesh.customDepthMaterial = shadow;
     mesh.castShadow = mesh.receiveShadow = true;
-    mesh.userData.trees = trees.length;
+    mesh.userData.trees = trees;
     group.add(mesh);
   }
   let drawn = 0;
@@ -228,7 +178,7 @@ export function forest(points, gl, block = 1000) {
     for (const { geometry, userData } of group.children)
       drawn += geometry.instanceCount = Math.ceil(
         (userData.trees * share(geometry.boundingSphere.center, last)) /
-          cluster,
+          CLUSTER,
       );
     return drawn;
   }

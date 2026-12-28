@@ -72,11 +72,14 @@ export function encodeGrid(cells, size) {
   }
   return zlibSync(all, { level: 9 });
 }
+const UNZIG = Uint8Array.from({ length: 256 }, (_, v) => (v >>> 1) ^ -(v & 1));
 export function decodeGrid(bytes, { size, type, planes = 1 }) {
   const wide = type === "uint16",
     area = size * size,
     stride = 1 + area * (wide ? 2 : 1),
-    raw = unzlibSync(bytes);
+    // The size is known, so the inflated bytes need no growing buffer. One byte
+    // to spare shows when there are too many.
+    raw = unzlibSync(bytes, { out: new Uint8Array(planes * stride + 1) });
   if (raw.length !== planes * stride)
     throw new Error("Grid data does not match size " + size);
   const mask = wide ? 0xffff : 0xff,
@@ -85,6 +88,11 @@ export function decodeGrid(bytes, { size, type, planes = 1 }) {
     const kind = raw[p * stride],
       low = p * stride + 1,
       base = p * area;
+    if (!kind && !wide) {
+      // Without a prediction, each byte stands for itself.
+      for (let i = 0; i < area; i++) out[base + i] = UNZIG[raw[low + i]];
+      continue;
+    }
     // Millions of cells pass through here, so carry the neighbors along the row
     // and skip the call to predict.
     for (let y = 0, i = 0; y < size; y++) {
@@ -156,10 +164,19 @@ function check(mountain) {
 }
 
 /** Read a pack from its folder URL, its mountain.json URL, or an object. */
-export async function loadPack(source, { signal, fetch: get = fetch } = {}) {
+export const loadPack = async (source, options) =>
+  createPack(await readFiles(source, options));
+
+/** The same, with its grids still compressed. */
+export async function readFiles(source, { signal, fetch: get = fetch } = {}) {
   if (typeof source !== "string" && !(source instanceof URL)) {
     check(source.mountain);
-    return createPack(source);
+    // The host may change or give away its grids as soon as this returns.
+    const grids = Object.entries(source.grids).map(([name, data]) => [
+      name,
+      typeof data === "string" ? data : data.slice(),
+    ]);
+    return { ...source, grids: Object.fromEntries(grids) };
   }
   const folder =
     String(source)
@@ -192,11 +209,32 @@ export async function loadPack(source, { signal, fetch: get = fetch } = {}) {
       ]),
     ),
   ]);
-  return createPack({ mountain, ...layers, grids });
+  return { mountain, ...layers, grids };
 }
 
+/** Decode the grids of a pack object, or only some of them by name. */
+export const decodeGrids = (
+  { mountain: { terrain }, grids },
+  names = Object.keys(terrain),
+) =>
+  Object.fromEntries(
+    names.map((name) => [
+      name,
+      decodeGrid(toBytes(grids[name]), terrain[name]),
+    ]),
+  );
 /** Decode a pack object and add terrain sampling and feature lookups. */
 export function createPack(raw) {
+  const { pack, fill } = outlinePack(raw);
+  fill(decodeGrids(raw));
+  return pack;
+}
+/**
+ * A pack that waits for its terrain. Everything but elevation, slope and grids
+ * works at once, and those do after `fill` gets the decoded grids. It takes
+ * them all at once or in turns.
+ */
+export function outlinePack(raw) {
   check(raw.mountain);
   positive(raw.mountain.terrain.dem, "dem");
   positive(raw.mountain.terrain.far, "far");
@@ -209,17 +247,11 @@ export function createPack(raw) {
     })),
   };
   const { terrain, projection, elevation: range } = mountain;
-  const grids = Object.fromEntries(
-    Object.entries(terrain).map(([name, spec]) => [
-      name,
-      decodeGrid(toBytes(raw.grids[name]), spec),
-    ]),
-  );
   const radius = mountain.radius_m,
     { size, spacing_m: spacing, scale } = terrain.dem,
     mid = (size - 1) / 2,
-    dem = grids.dem,
     area = size * size;
+  let dem;
   const vertical = Math.max(200, range.summit_m - range.base_m);
   // Zero display height sits a third of the way up, near the shadow center.
   const datum = Math.round(range.base_m + vertical * 0.314);
@@ -242,7 +274,7 @@ export function createPack(raw) {
   const line = (type) => (f) => ({ ...f, type, path: f.path ?? [f.point] });
   const spot = (type) => (f) => {
     const [x, z] = f.point;
-    return { ...f, url: link(f.url), type, x, z, y: height(x, z) };
+    return { ...f, url: link(f.url), type, x, z, y: 0 };
   };
   const trails = raw.trails.features.map(line("trail")),
     lifts = raw.lifts.features.map(line("lift")),
@@ -257,17 +289,12 @@ export function createPack(raw) {
   );
   const [originLat, originLon] = projection.origin,
     [perLat, perLon] = projection.metersPerDegree;
-  return {
+  const pack = {
     mountain,
     radius,
     size,
     spacing,
-    dem,
     demScale: scale,
-    far: grids.far,
-    canopy: grids.canopy,
-    flags: grids.hazards.subarray(0, area),
-    slope: grids.hazards.subarray(area),
     datum,
     base: range.base_m,
     vertical,
@@ -295,4 +322,17 @@ export function createPack(raw) {
       +(originLon + x / perLon).toFixed(6),
     ],
   };
+  function fill(grids) {
+    pack.grids = { ...pack.grids, ...grids };
+    const { far, canopy, hazards } = pack.grids;
+    Object.assign(pack, { dem: pack.grids.dem, far, canopy });
+    if (grids.hazards) {
+      pack.flags = hazards.subarray(0, area);
+      pack.slope = hazards.subarray(area);
+    }
+    if (!grids.dem) return;
+    dem = grids.dem;
+    for (const f of [...lodges, ...places]) f.y = height(f.x, f.z);
+  }
+  return { pack, fill };
 }

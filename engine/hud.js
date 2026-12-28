@@ -259,5 +259,5 @@ export function hud(mountain, options, exaggeration) {
       ${about(mountain, exaggeration)}
       <button class="close">Close</button>
     </section>
-    <div id="load">Drawing ${name}…</div>`;
+    <div id="load" role="status">Drawing ${name}…</div>`;
 }

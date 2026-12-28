@@ -853,6 +853,23 @@ test("trees that come back on the way in bring their shadows", async (t) => {
   assert.deepEqual(ui.errors, []);
 });
 
+test("a host may reuse its grids as soon as it has asked for a map", async (t) => {
+  const ui = await openPage(t, { width: 900, height: 600 });
+  const heights = await ui.page.evaluate(async () => {
+    const host = document.createElement("div");
+    host.style.cssText = "position:fixed;inset:0";
+    document.body.append(host);
+    const raw = window.resort(),
+      map = window.mountSkiMap(host, raw);
+    for (const grid of Object.values(raw.grids)) grid.fill(0);
+    const pack = await map.ready;
+    const found = [pack.elevation(0, 0), pack.elevation(1500, 1500)];
+    map.destroy();
+    return found;
+  });
+  assert.ok(heights[0] > 840 && heights[1] < 600, heights.join());
+});
+
 /** Pixels that differ clearly, so noise from rounding does not count. */
 const differing = (a, b, limit = 24) => {
   let n = 0;

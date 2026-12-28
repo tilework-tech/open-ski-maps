@@ -6,14 +6,20 @@
 // flights land in the same place in both. Results go to .bench/visual.
 //
 // MOUNTAINS=a,b  DEVICE=desktop  ONLY=midday,night  LIMIT=0.05 (percent)
+// TEXTURES=phone uses the texture format of phones.
 // REUSE=1 keeps the reference shots of an earlier run.
 import fs from "node:fs";
 import { chromium } from "playwright";
 import { PNG } from "pngjs";
-import { pinDate } from "./probe.js";
+import { isError, pinDate, hideUnsteadyText, phoneTextures } from "./probe.js";
 import { built, bundle, launchOptions, serve } from "./serve.mjs";
 
-const [reference, candidate, out = ".bench/visual"] = process.argv.slice(2);
+const phone = process.env.TEXTURES === "phone";
+const [
+  reference,
+  candidate,
+  out = phone ? ".bench/visual-phone" : ".bench/visual",
+] = process.argv.slice(2);
 fs.mkdirSync(out, { recursive: true });
 const set = (change) => (page) =>
   page.evaluate((c) => window.map.set(c), change);
@@ -108,8 +114,9 @@ async function capture(side, id, slug) {
   page.setDefaultTimeout(180000);
   const errors = [];
   page.on("pageerror", (e) => errors.push(e.message));
-  page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
+  page.on("console", (m) => isError(m) && errors.push(m.text()));
   await page.addInitScript(pinDate, Date.UTC(2026, 11, 27, 17));
+  if (phone) await page.addInitScript(phoneTextures);
   await page.addInitScript(() => {
     performance.now = () => 1000;
     const native = window.requestAnimationFrame.bind(window);
@@ -122,6 +129,7 @@ async function capture(side, id, slug) {
   });
   await page.goto(`${site.base}${side === "a" ? 0 : 1}/?mountain=${slug}`);
   await page.waitForFunction(() => window.bench?.ready);
+  await page.evaluate(hideUnsteadyText);
   for (const [name, steps] of Object.entries(scenes)) {
     // Shadows are drawn once per light or layer change, from whichever camera
     // is active. Let a frame land after each step so both engines agree.
