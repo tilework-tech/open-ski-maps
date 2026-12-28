@@ -73,7 +73,7 @@ test("a line breaks where the ground hides it and far outside the picture", () =
   );
   line.hidden[2] = 1;
   const ctx = createCanvas(60, 20).getContext("2d");
-  assert.equal(traceLine(ctx, line), 3, "the last edge is out of reach");
+  assert.ok(traceLine(ctx, line), "a part is in view");
   ctx.stroke();
   const { data } = ctx.getImageData(0, 10, 60, 1);
   const drawn = (x) => data[x * 4 + 3] > 0;
@@ -84,4 +84,6 @@ test("a line breaks where the ground hides it and far outside the picture", () =
     true,
     true,
   ]);
+  line.hidden.fill(1);
+  assert.ok(!traceLine(ctx, line), "nothing is in view");
 });

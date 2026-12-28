@@ -6,7 +6,8 @@ These tools compare two checkouts of `engine/` through one [host page](host/main
 git worktree add ../old <commit> && ln -s "$PWD/node_modules" ../old/node_modules
 node bench/perf-bench.mjs --engines ../old,. --labels old,new   # speed and memory, runs alternate
 node bench/visual-diff.mjs ../old .                             # pixels, with the clock frozen
-node bench/perf-bench.mjs --compare bench/pass-3/pass2.json bench/pass-3/pass3.json
+node bench/perf-bench.mjs --compare bench/pass-4/pass2.json bench/pass-4/pass4.json
+node bench/duel.mjs ../old,. 8 mobile                           # frame time, engines take turns
 ```
 
 Run nothing else during a speed test, and check for leftover Chrome processes first. Set `GPU=1` on a computer with a graphics card.
@@ -17,6 +18,50 @@ Run nothing else during a speed test, and check for leftover Chrome processes fi
 - Chrome slows the page of a simulated phone, but not its workers. The benchmark holds a worker's answer back as if it were as slow as the page.
 - `visual-diff.mjs` uses the texture format of this computer. `TEXTURES=phone` checks the format of phones.
 - `visual-diff.mjs` hides two bars of controls. Chrome draws their text in one of two ways, by chance of when the fonts arrive.
+
+## Pass 4, 28 December 2026
+
+Medians of 3 alternating runs on Killington, in software rendering. [pass-4](pass-4) holds the raw results. The baseline is `main` just before pass 3 landed, so the table shows passes 3 and 4 together. The weather of the day was cloudy, which needs 5 to 9 MB more textures than a clear sky.
+
+|                                 | Desktop before |  After | Mobile before |   After |
+| ------------------------------- | -------------: | -----: | ------------: | ------: |
+| Load to first frame             |          4.4 s |  4.2 s |         8.1 s |   7.4 s |
+| Page blocked during load        |          1.7 s |  1.2 s |         3.5 s |   0.7 s |
+| Opening the next map, mean of 4 |          2.8 s |  2.4 s |         4.2 s |   4.0 s |
+| Orbit, median frame             |         667 ms | 650 ms |        450 ms |  450 ms |
+| Orbit, mean frame               |         575 ms | 573 ms |        399 ms |  401 ms |
+| Orbit, script per frame         |         4.0 ms | 3.5 ms |       11.7 ms | 11.5 ms |
+| Slow orbit, script per frame    |         2.4 ms | 2.2 ms |        8.0 ms |  7.0 ms |
+| GPU buffers                     |          35 MB |  14 MB |         35 MB |   14 MB |
+| GPU textures                    |          79 MB |  53 MB |         72 MB |   50 MB |
+| JavaScript memory               |          73 MB |  51 MB |         73 MB |   51 MB |
+
+VISUAL
+
+What made the difference:
+
+- Lift models had 1.7 to 3.7 corners for each different one. Sharing them through an index, with small normals and colors, took models and buildings from 19 to 6 MB. Ropes went from 2 to 1 MB.
+- A ground vertex takes 8 bytes in place of 24. Its height is still exact.
+- Projected trail points were arrays of [x, y, hidden]. The browser allocated both numbers of each point again in every frame. In flat typed arrays, the same work costs 12% less script on a simulated phone than in pass 3.
+
+Script per frame on mobile did not grow in pass 3 because of more work. The profile showed the same functions taking longer, most of all the one that writes those arrays. They run beside the software renderer, which uses every processor.
+
+Tried and dropped:
+
+- **Skipping shadow reads on sides that face away from the sun, and 9 reads in place of 17 for the same shadow.** Both give the same pixels. Neither changed the frame time here, and 9 reads in a loop were slower. Try both again on a real phone.
+- **Copying one blurred glow for all lift ends.** Skia already blurs circles fast.
+- **A faster visibility test.** Other tile sizes and cached divisions changed nothing. A test takes 0.26 microseconds, mostly waiting for memory.
+
+Findings:
+
+- A machine's speed drifts by 10% or more between two runs. [duel.mjs](duel.mjs) opens all engines in one browser and lets them take turns, which settles differences of 2 to 3%.
+- Without trail lines, lift lines and labels, an orbit frame on the simulated phone takes 201 ms instead of 554. Painting those lines on their own canvas is the largest cost left by far.
+
+Queued for pass 5:
+
+1. **Trail and lift lines in WebGL.** They take about 60% of an orbit frame. It will change their edges a little, so the pixel limit needs a decision first.
+2. **Measure on real devices.** Use an iPhone, a mid-range Android phone and a laptop with a graphics card. Check BC7, EAC, the 16-bit shadow depth, the depth-only framebuffer and both shadow ideas above on each.
+3. **Slope readout precision.** Still a product decision.
 
 ## Pass 3, 27 December 2026
 
@@ -69,13 +114,6 @@ Tried and dropped:
 - **Tree positions as 16-bit integers.** Moving trees by 1.5 cm changed 0.2% of the pixels.
 - **Fewer ground tiles.** Three draw calls less made no difference. The distant ground went from four tiles to two, which costs nothing.
 - **Trees before ground, ground triangles in narrow bands, and branches around fog that is off.** No measurable change here. Bands may still help a real GPU.
-
-Queued for pass 4:
-
-1. **Measure on real devices.** Use an iPhone, a mid-range Android phone and a laptop with a graphics card. Check BC7, EAC, the 16-bit shadow depth and the depth-only framebuffer on each.
-2. **Trail and lift lines in WebGL.** This is the largest cost left in a frame. It will change their edges a little, so the pixel limit needs a decision first.
-3. **Slope readout precision.** Still a product decision.
-4. **GPU buffers.** Geometry takes 35 MB. Store normals in fewer bits, and order triangles for the vertex cache.
 
 ## Pass 2, 27 December 2026
 

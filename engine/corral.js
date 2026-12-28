@@ -46,6 +46,11 @@ function shape(jacket) {
 const jacketColors = [
   0xff533c, 0xffb51b, 0x18cebc, 0x337aff, 0xf34179, 0x9de53c, 0xff7929,
 ].map((hex) => new T.Color(hex));
+// Skiers shuffle back and forth this many meters, and this fast.
+const SHUFFLE = 0.47,
+  PACE = 1.66;
+/** The most meters that a waiting skier moves in a second. */
+export const SWAY = SHUFFLE * PACE;
 /** Returns an update that gives the squared distance to the closest skier. */
 export function corral(group, paths, height, fresh) {
   const material = new T.MeshLambertMaterial({ vertexColors: true });
@@ -95,11 +100,11 @@ export function corral(group, paths, height, fresh) {
       for (let i = 0; i < n; i++) {
         const lane = Math.floor(i / 8),
           back = lane % 2,
-          phase = i * 8.31 + time * 1.66;
+          phase = i * 8.31 + time * PACE;
         const along =
           -13 -
           (back ? 7 - (i % 8) : i % 8) * 5.7 +
-          (back ? -1 : 1) * 0.47 * Math.sin(phase);
+          (back ? -1 : 1) * SHUFFLE * Math.sin(phase);
         const across = side * (12 + lane * 4.4 + 0.37 * Math.sin(i * 71));
         const x = a.x + u * along - v * across,
           z = a.z + v * along + u * across;

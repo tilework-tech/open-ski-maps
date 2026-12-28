@@ -376,3 +376,23 @@ test("an open-air cabin shows more of itself up close", () => {
     );
   assert.ok(corners(true) > corners(false));
 });
+
+test("people waiting for a rope tow move, also on a hill with no other lift", () => {
+  const eye = camera.clone();
+  eye.position.set(-20, 30, 60);
+  const lifts = create([lift("surface", 1, { surface: "rope" })]);
+  let closed = false;
+  const report = () =>
+    lifts.update({ closed: () => closed, wait: () => (closed ? null : 3) });
+  const step = (t) => lifts.tick(t, eye, 1000);
+  report();
+  step(0);
+  const before = positions(lifts.group);
+  assert.ok(before.length > 4, "there is a queue");
+  assert.ok(step(500), "the picture changes");
+  assert.notDeepEqual(positions(lifts.group), before);
+  closed = true;
+  report();
+  step(1000);
+  assert.equal(step(1500), false, "nobody waits for a closed lift");
+});

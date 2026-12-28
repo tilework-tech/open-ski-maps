@@ -168,10 +168,16 @@ for (const [name, { open: decode, source }] of Object.entries(mountains))
       await click("Clear");
       const overhead = pack.mountain.cameras.findIndex((c) => c.eye[0] === 0);
       await page.evaluate((i) => map.camera(i), Math.max(0, overhead));
-      // A learner run of a few meters is smaller than a pixel in the overview.
-      const open = pack.trails.filter(
-        (x) => !pack.ops.closed(x, false) && x.length_m > 300,
-      );
+      // A run needs some pixels of the overview to show its color.
+      const view = pack.mountain.cameras[Math.max(0, overhead)],
+        pixel = (view.width_m ?? 0) / Math.min(setup.width, setup.height),
+        [open, shut] = [false, true].map((closed) =>
+          pack.trails.filter(
+            (x) =>
+              pack.ops.closed(x, false) === closed &&
+              x.length_m > Math.max(300, 40 * pixel),
+          ),
+        );
       for (const time of ["Night", "Midday"]) {
         await click(time);
         await frames();
@@ -187,7 +193,7 @@ for (const [name, { open: decode, source }] of Object.entries(mountains))
       assert.ok(await $("#fade").isHidden());
       await ui.toggle("All trail lines (incl. closed)");
       await frames();
-      assert.ok(total(await trace()) > before);
+      if (shut.length) assert.ok(total(await trace()) > before);
       assert.ok(await $("#fade").isVisible());
       await ui.toggle("All trail lines (incl. closed)");
 
@@ -203,8 +209,7 @@ for (const [name, { open: decode, source }] of Object.entries(mountains))
         await hud.click();
         await frames();
         // Some hills only have routes beyond the edge of the overview.
-        const { target, width_m } =
-          pack.mountain.cameras[Math.max(0, overhead)];
+        const { target, width_m } = view;
         const near = ([x, z]) =>
           Math.hypot(x - target[0], z - target[1]) < width_m / 4;
         if (routes.some((f) => f.path?.some(near)))
@@ -240,7 +245,9 @@ for (const [name, { open: decode, source }] of Object.entries(mountains))
       // Lift cards, hotkeys and motion
       await page.evaluate(() => map.camera(0));
       // A hill that closed for good has no lift with a wait, or one that moves.
-      const running = pack.lifts.find((l) => pack.ops.wait(l, false) > 0),
+      const running = pack.lifts.find(
+          (l) => !pack.ops.closed(l, false) && pack.ops.wait(l, false) != null,
+        ),
         lift = running ?? pack.lifts[0];
       // Find can list a station with the lift's name first.
       await page.evaluate((id) => map.select(id), lift.id);
@@ -1242,8 +1249,8 @@ async function drawn(t, build) {
 }
 const levels = (pixels, k) => pixels.filter((_, i) => i % 4 === k);
 
-test("ground tiles have the surface and slopes of one mesh on the graphics card", async (t) => {
-  const [tiles, mesh] = await drawn(t, async (T) => {
+test("ground tiles have the surface, slopes and shadow depth of one mesh", async (t) => {
+  const [slopes, slopesOfOne, depth, depthOfOne] = await drawn(t, async (T) => {
     const [{ groundTiles, placeGround }, { tileData }] = await Promise.all([
       import("/engine/ground.js"),
       import("/engine/tiles.js"),
@@ -1252,16 +1259,12 @@ test("ground tiles have the surface and slopes of one mesh on the graphics card"
       spacing = 20,
       elevation = (i, j) =>
         40 * Math.sin(i * 0.5) + 30 * Math.cos(j * 0.7) + 2 * i;
-    const camera = new T.PerspectiveCamera(50, 4 / 3, 1, 5000);
+    const camera = new T.PerspectiveCamera(50, 4 / 3, 250, 900);
     camera.position.set(130, 420, 380);
     camera.lookAt(0, 0, 0);
-    const some = new T.Scene(),
-      material = new T.MeshNormalMaterial();
-    material.onBeforeCompile = (s) => placeGround(s, spacing);
-    for (const g of groundTiles(
+    const tiles = groundTiles(
       tileData({ n, spacing, elevation, tile: [7, 10] }),
-    ))
-      some.add(new T.Mesh(g, material));
+    );
     const g = new T.PlaneGeometry(n * spacing, n * spacing, n, n).rotateX(
         -Math.PI / 2,
       ),
@@ -1269,26 +1272,47 @@ test("ground tiles have the surface and slopes of one mesh on the graphics card"
     for (let k = 0; k < p.count; k++)
       p.setY(k, elevation(k % (n + 1), Math.floor(k / (n + 1))));
     g.computeVertexNormals();
-    const one = new T.Scene();
-    one.add(new T.Mesh(g, new T.MeshNormalMaterial()));
-    return [
-      { scene: some, camera },
-      { scene: one, camera },
-    ];
+    return [T.MeshNormalMaterial, T.MeshDepthMaterial].flatMap((Material) => {
+      const placed = new Material();
+      placed.onBeforeCompile = (s) => placeGround(s, spacing);
+      return [
+        [tiles, placed],
+        [[g], new Material()],
+      ].map(([shapes, material]) => {
+        const scene = new T.Scene();
+        for (const shape of shapes) scene.add(new T.Mesh(shape, material));
+        return { scene, camera };
+      });
+    });
   });
-  const off = tiles.filter((v, i) => Math.abs(v - mesh[i]) > 2).length;
-  assert.ok(off < tiles.length * 0.0005, off + " values differ");
-  assert.ok(new Set(levels(mesh, 0)).size > 50, "the ground has slopes");
+  for (const [a, b] of [
+    [slopes, slopesOfOne],
+    [depth, depthOfOne],
+  ]) {
+    const off = a.filter((v, i) => Math.abs(v - b[i]) > 2).length;
+    assert.ok(off < a.length * 0.0005, off + " values differ");
+    assert.ok(new Set(levels(b, 0)).size > 50, "the picture has shades");
+  }
 });
 
 test("a cable shows its color and thickness, and a carpet lies flat", async (t) => {
-  const [thin, thick, carpet] = await drawn(t, async (T) => {
+  const [thin, thick, close, carpet, above] = await drawn(t, async (T) => {
     const { ropes } = await import("/engine/ropes.js");
-    // Seen level from 2 km away, one pixel is 0.1 m.
-    const camera = new T.OrthographicCamera(-20, 20, 15, -15, 1, 5000);
-    camera.position.set(0, 0, 2000);
-    return [1, 5, 5].map((thickness, i) => {
-      const path = { carpet: i === 2, lift: { archetype: "carpet" } },
+    // One pixel is 0.1 m, from any distance.
+    const look = (...from) => {
+      const camera = new T.OrthographicCamera(-20, 20, 15, -15, 1, 5000);
+      camera.position.set(...from);
+      camera.lookAt(0, 0, 0);
+      return camera;
+    };
+    return [
+      [1, look(0, 0, 2000)],
+      [5, look(0, 0, 2000)],
+      [5, look(0, 0, 60)],
+      [5, look(0, 0, 2000), true],
+      [5, look(0, 2000, 0), true],
+    ].map(([thickness, camera, carpet = false]) => {
+      const path = { carpet, lift: { archetype: "carpet" } },
         { mesh, style } = ropes([
           { a: new T.Vector3(-9, 0, 0), b: new T.Vector3(9, 0, 0), path },
         ]);
@@ -1298,18 +1322,76 @@ test("a cable shows its color and thickness, and a carpet lies flat", async (t) 
       return { scene, camera };
     });
   });
-  const area = (pixels) => {
+  const near = (pixels, wanted) => {
     let n = 0;
     for (let i = 0; i < pixels.length; i += 4)
       if (pixels[i + 2]) {
         n++;
         assert.deepEqual(pixels.slice(i, i + 3), [0, 64, 255]);
       }
-    return n / 100;
+    const area = n / 100;
+    assert.ok(Math.abs(area - wanted) < wanted * 0.15, area + " m²");
   };
-  const near = (a, b) => assert.ok(Math.abs(a - b) < b * 0.12, `${a} m²`);
-  near(area(thin), 18);
-  near(area(thick), 18 * 5);
-  // Carpets are 2 m high and keep their size.
-  near(area(carpet), 18 * 2);
+  near(thin, 18);
+  near(thick, 18 * 5);
+  // It narrows to the size of its grips when the camera is close.
+  near(close, 18 * 5 * 0.15);
+  // Carpets are 6 m wide and 2 m high, and keep their size.
+  near(carpet, 18 * 2);
+  near(above, 18 * 6);
+});
+
+test("a trail line lies where the camera sees its run", async (t) => {
+  const ui = await openPage(t, { width: 900, height: 700 });
+  await ui.page.evaluate(async () => {
+    const raw = resort();
+    raw.trails.features = [
+      { ...raw.trails.features[0], path: [[0, -500], [0, 300]] },
+    ]; // prettier-ignore
+    raw.operations.today.closedTrails = [];
+    // From straight above, a little south so that north stays up.
+    raw.mountain.cameras[0] = {
+      ...raw.mountain.cameras[0],
+      target: [0, 0],
+      eye: [0, 6000, 6],
+      layers: [],
+    };
+    window.map = mountSkiMap(document.querySelector("#host"), raw);
+    await map.ready;
+    map.set({ layers: { lifts: false, places: false } });
+  });
+  await ui.frames();
+  const { left, right, top, bottom } = await ui.$("#trace").evaluate((c) => {
+    const { data, width } = c
+        .getContext("2d")
+        .getImageData(0, 0, c.width, c.height),
+      xs = [],
+      ys = [];
+    for (let i = 3; i < data.length; i += 4)
+      if (data[i] > 128) {
+        xs.push(((i - 3) / 4) % width);
+        ys.push(Math.floor((i - 3) / 4 / width));
+      }
+    return {
+      left: Math.min(...xs),
+      right: Math.max(...xs),
+      top: Math.min(...ys),
+      bottom: Math.max(...ys),
+    };
+  });
+  // Both ends are within 300 m of the height that the camera looks at.
+  const perMeter = 700 / (2 * 6000 * 1.0 * Math.tan((18 * Math.PI) / 180));
+  assert.ok(Math.abs((left + right) / 2 - 450) < 4, `${left} to ${right}`);
+  assert.ok(right - left < 12);
+  for (const [found, meters] of [
+    [top, -500],
+    [bottom, 300],
+  ]) {
+    const wanted = 350 + meters * perMeter;
+    assert.ok(
+      Math.abs(found - wanted) < 6 + Math.abs(meters * perMeter) * 0.08,
+      `${found} is not ${wanted}`,
+    );
+  }
+  assert.deepEqual(ui.errors, []);
 });

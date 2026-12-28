@@ -98,7 +98,7 @@ test("a grid that does not divide into whole tiles loses nothing", () => {
   same(ground({ n: 11, tile: [4, 3] }), whole(11));
   same(ground({ n: 3, tile: [200, 200] }), whole(3));
 });
-test("a tile is drawn when a part of it is in view, and skipped when none is", () => {
+test("the bounds of a tile hold all of it, and not the far side of the map", () => {
   const tiles = ground({ n: 11, tile: [4, 3] });
   const corners = tiles.map((g) =>
     Array.from(g.index.array, (i) =>

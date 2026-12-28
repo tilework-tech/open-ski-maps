@@ -268,15 +268,6 @@ test("a full-size map keeps its GPU textures small in any light and weather", as
   assert.ok(again < clear + 4, "a night sky does not stay in memory");
 });
 
-test("a full-size map keeps its geometry small, with every model ready", async (t) => {
-  const ui = await openPage(t);
-  await ui.open(pick("killington"));
-  await ui.quiet();
-  const bytes = (await ui.memory()).bufferBytes / 1e6;
-  assert.ok(bytes > 5, "the probe sees the buffers");
-  assert.ok(bytes < 16, bytes + " MB");
-});
-
 // Every browser here asks for less motion, so nothing moves by itself.
 const still = {
   time: "Alpenglow",
@@ -485,10 +476,13 @@ test("an open map holds no copy of what the GPU already has", async (t) => {
   const { bytes: empty } = await ui.held();
   await ui.open(pick("killington"));
   await ui.quiet();
-  const { bytes } = await ui.held();
+  const { bytes } = await ui.held(),
+    geometry = (await ui.memory()).bufferBytes / 1e6;
+  assert.ok(geometry > 5, "the probe sees the buffers");
+  assert.ok(geometry < 16, geometry + " MB of geometry, with every model");
   // Terrain, trees and lifts stay in memory for questions about the map. The
   // 13 MB ground mask and the compressed files must not.
-  assert.ok(bytes - empty < 69.5e6, ((bytes - empty) / 1e6).toFixed(1) + " MB");
+  assert.ok(bytes - empty < 50e6, ((bytes - empty) / 1e6).toFixed(1) + " MB");
 });
 
 test("a graphics context that is lost during loading only delays the map", async (t) => {

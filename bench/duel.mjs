@@ -5,7 +5,7 @@
 // A machine's speed drifts by more than a few percent within minutes. All
 // engines are open in one browser here and take turns, so drift reaches each of
 // them alike. LAYERS='{"trails":false}' or a list with one entry per engine
-// changes what they draw.
+// changes what they draw. Lifts stand still, so that waiting engines rest.
 import { chromium } from "playwright";
 import { installProbe, pinDate } from "./probe.js";
 import { bundle, launchOptions, serve } from "./serve.mjs";
@@ -24,7 +24,9 @@ const site = await serve(await Promise.all(engines.map((dir) => bundle(dir)))),
 const mean = (list) => list.reduce((a, b) => a + b, 0) / list.length;
 try {
   for (const i of engines.keys()) {
-    const page = await (await browser.newContext(shape)).newPage();
+    const page = await (
+      await browser.newContext({ ...shape, reducedMotion: "reduce" })
+    ).newPage();
     await page.addInitScript(pinDate, Date.UTC(2026, 11, 27, 17));
     await page.addInitScript(installProbe);
     await page.goto(`${site.base}${i}/?mountain=killington`);
@@ -52,11 +54,12 @@ try {
   await browser.close();
   site.close();
 }
+const one = (v) => +v.toFixed(1);
 console.table(
   engines.map((engine, i) => ({
     engine,
-    "median ms": Math.round([...took[i]].sort((a, b) => a - b)[rounds >> 1]),
-    "mean ms": Math.round(mean(took[i])),
+    "median ms": one([...took[i]].sort((a, b) => a - b)[rounds >> 1]),
+    "mean ms": one(mean(took[i])),
     rounds: took[i].map(Math.round).join(" "),
   })),
 );
