@@ -9,20 +9,20 @@ export function ribbons(ctx, projections, state, distance) {
   ctx.save();
   ctx.lineJoin = ctx.lineCap = "round";
   ctx.globalAlpha = Math.min(1, strength * 2);
-  for (const [lift, points] of projections) {
+  for (const [lift, { count, screen, hidden }] of projections) {
     if (lift.type !== "lift") continue;
     const shut = state.ops.closed(lift, state.previous),
       selected = state.highlight === lift;
     const ink = selected ? "#ffd277" : shut ? "#bac0ce" : "#52ffce";
     ctx.beginPath();
     let start = true;
-    for (const [x, y, behind] of points) {
-      if (behind) {
+    for (let i = 0; i < count; i++) {
+      if (hidden[i]) {
         start = true;
         continue;
       }
-      if (start) ctx.moveTo(x, y);
-      else ctx.lineTo(x, y);
+      if (start) ctx.moveTo(screen[i * 2], screen[i * 2 + 1]);
+      else ctx.lineTo(screen[i * 2], screen[i * 2 + 1]);
       start = false;
     }
     ctx.setLineDash(shut ? [6, 6] : []);
@@ -33,8 +33,10 @@ export function ribbons(ctx, projections, state, distance) {
     ctx.lineWidth = 1 + 1.5 * strength;
     ctx.stroke();
     ctx.setLineDash([]);
-    for (const [x, y, behind] of [points[0], points.at(-1)]) {
-      if (behind) continue;
+    for (const i of [0, count - 1]) {
+      if (hidden[i]) continue;
+      const x = screen[i * 2],
+        y = screen[i * 2 + 1];
       ctx.beginPath();
       ctx.arc(x, y, 3.2 + strength * 1.7, 0, Math.PI * 2);
       ctx.shadowBlur = shut ? 0 : 7;

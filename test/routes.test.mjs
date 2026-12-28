@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { createCanvas } from "@napi-rs/canvas";
+import { mapLine, traceLine } from "../engine/lines.js";
 import { drawRoutes } from "../engine/routes.js";
 import { invented as pack } from "./packs.mjs";
 
@@ -20,13 +21,14 @@ test("the invented resort closes exactly the runs its file lists", () => {
 test("every grade keeps its color, and closures fade it", () => {
   const trails = pack.trails.filter((t) => t.difficulty);
   const lines = new Map(
-    trails.map((t, i) => [
-      t,
-      [
-        [3, i * 12 + 6.5, false],
-        [28, i * 12 + 6.5, false],
-      ],
-    ]),
+    trails.map((t, i) => {
+      const line = mapLine([
+        [3, 0, i * 12 + 6.5],
+        [28, 0, i * 12 + 6.5],
+      ]);
+      line.screen.set([3, i * 12 + 6.5, 28, i * 12 + 6.5]);
+      return [t, line];
+    }),
   );
   function render(previous, closed) {
     const ctx = createCanvas(32, 12 * lines.size).getContext("2d");
@@ -62,4 +64,24 @@ test("every grade keeps its color, and closures fade it", () => {
       );
     });
   }
+});
+test("a line breaks where the ground hides it and far outside the picture", () => {
+  const line = mapLine(Array.from({ length: 7 }, (_, i) => [i, 0, 0]));
+  // Along the middle, with the third point hidden and the end far away.
+  [5, 15, 25, 35, 45, 400, 900].forEach((x, i) =>
+    line.screen.set([x, 10.5], i * 2),
+  );
+  line.hidden[2] = 1;
+  const ctx = createCanvas(60, 20).getContext("2d");
+  assert.equal(traceLine(ctx, line), 3, "the last edge is out of reach");
+  ctx.stroke();
+  const { data } = ctx.getImageData(0, 10, 60, 1);
+  const drawn = (x) => data[x * 4 + 3] > 0;
+  assert.deepEqual([10, 20, 30, 40, 55].map(drawn), [
+    true,
+    false,
+    false,
+    true,
+    true,
+  ]);
 });

@@ -1,5 +1,6 @@
 import { lodgePanel } from "./lodge.js";
 import { contains } from "./geometry.js";
+import { mapLine, traceLine } from "./lines.js";
 import { notebook } from "./notes.js";
 import { routeStyles, routeGroup, drawRoutes, gradeOf } from "./routes.js";
 import { remoteness, ribbons } from "./ribbons.js";
@@ -225,24 +226,14 @@ export function inspection({
   }
   function draw() {
     pen.clearRect(0, 0, trace.width, trace.height);
-    const points = projections.get(current);
+    const line = projections.get(current);
     trace.hidden = false;
     // The 2D relief paints the lamps into its ground.
     const glow = gl ? remoteness(distance) : 0;
     drawRoutes(pen, projections, current, state, glow);
     ribbons(pen, projections, state, distance);
-    if (!points || current.type !== "lift" || gl) return;
-    pen.beginPath();
-    let first = true;
-    for (const [x, y, behind] of points) {
-      if (behind) {
-        first = true;
-        continue;
-      }
-      if (first) pen.moveTo(x, y);
-      else pen.lineTo(x, y);
-      first = false;
-    }
+    if (!line || current.type !== "lift" || gl) return;
+    traceLine(pen, line);
     pen.lineJoin = pen.lineCap = "round";
     pen.strokeStyle = "#192139b5";
     pen.lineWidth = 7;
@@ -255,20 +246,8 @@ export function inspection({
   const samples = new Map();
   function sample(f) {
     if (samples.has(f)) return samples.get(f);
-    const points = [];
-    const add = (x, z) =>
-      points.push({
-        x,
-        y: height(x, z),
-        z,
-        offset: 2,
-        terrainCheck: true,
-        // The renderer keeps its last terrain test here.
-        hidden: false,
-        eye: -1,
-        from: 0,
-        due: 0,
-      });
+    const points = [],
+      add = (x, z) => points.push([x, height(x, z), z]);
     f.path.forEach(([x, z], i) => {
       if (i) {
         const [a, b] = f.path[i - 1],
@@ -278,27 +257,19 @@ export function inspection({
       }
       add(x, z);
     });
-    samples.set(f, points);
-    return points;
+    const line = mapLine(points, { offset: 2, covered: true });
+    samples.set(f, line);
+    return line;
   }
-  function sampleLift(line) {
-    if (!samples.has(line))
-      samples.set(
-        line,
-        line.points.map(({ x, y, z }) => ({ x, y, z, offset: -6 })),
-      );
-    return samples.get(line);
+  function sampleLift(path) {
+    if (!samples.has(path)) {
+      const points = path.points.map((p) => p.toArray());
+      samples.set(path, mapLine(points, { offset: -6 }));
+    }
+    return samples.get(path);
   }
-  // Each feature keeps its projected points, so dragging allocates nothing.
-  const projected = new Map();
-  function projectAll(points, fn) {
-    let out = projected.get(points);
-    if (!out) projected.set(points, (out = points.map(() => [0, 0, false])));
-    for (let i = 0; i < points.length; i++) fn(points[i], out[i]);
-    return out;
-  }
-  /** `fn` writes [x, y, hidden] for a map point into its second argument. */
-  function project(fn, paths, range = 5000, w = ui.width(), h = ui.height()) {
+  /** `fill` finds the points of a line on the screen. */
+  function project(fill, paths, range = 5000, w = ui.width(), h = ui.height()) {
     distance = range;
     if (trace.width !== w || trace.height !== h) {
       trace.width = w;
@@ -314,8 +285,10 @@ export function inspection({
       ...(state.layers.lifts ? lifts : []),
       ...offmap.filter(visible),
     ]) {
-      const line = f.type === "lift" && paths?.find((l) => l.lift === f);
-      projections.set(f, projectAll(line ? sampleLift(line) : sample(f), fn));
+      const path = f.type === "lift" && paths?.find((l) => l.lift === f),
+        line = path ? sampleLift(path) : sample(f);
+      fill(line);
+      projections.set(f, line);
     }
     draw();
   }
@@ -586,13 +559,15 @@ export function inspection({
   function nearest(x, y, hit) {
     let best = ui.width() < 600 ? 13 : 8,
       found = null;
-    for (const [f, points] of projections) {
-      for (let i = 1; i < points.length; i++) {
-        const [a, b, behind] = points[i - 1],
-          [u, v, hidden] = points[i];
+    for (const [f, { count, screen, hidden }] of projections) {
+      for (let i = 1; i < count; i++) {
+        const a = screen[i * 2 - 2],
+          b = screen[i * 2 - 1],
+          u = screen[i * 2],
+          v = screen[i * 2 + 1];
         if (
-          behind ||
-          hidden ||
+          hidden[i - 1] ||
+          hidden[i] ||
           x < Math.min(a, u) - best ||
           x > Math.max(a, u) + best ||
           y < Math.min(b, v) - best ||

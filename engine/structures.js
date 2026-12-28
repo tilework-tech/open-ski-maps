@@ -1,5 +1,6 @@
 import * as T from "three";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
+import { compact } from "./compact.js";
 
 export function structures(scene, pack) {
   const { height, radius } = pack;
@@ -98,7 +99,7 @@ export function structures(scene, pack) {
     }
     merged.setAttribute("color", new T.BufferAttribute(colors, 3));
     const buildings = new T.Mesh(
-      merged,
+      compact(merged),
       new T.MeshLambertMaterial({ vertexColors: true }),
     );
     buildings.castShadow = true;

@@ -3,7 +3,7 @@ import { REST } from "./bc7.js";
 import { BARE, FOREST, GAP, LEAN, LINE } from "./eac.js";
 import { EXAGGERATION } from "./pack.js";
 import { forest } from "./forest.js";
-import { groundTiles } from "./ground.js";
+import { groundTiles, placeGround } from "./ground.js";
 import { COLORS, groundColors } from "./palette.js";
 import { masks } from "./prepare.js";
 import { swap } from "./shader.js";
@@ -161,7 +161,7 @@ export function landscape(scene, pack, land, gl, sunDepth) {
     },
   };
   for (const name of COLORS) uniforms[name] = { value: new T.Vector3() };
-  function material(kind) {
+  function material(kind, spacing) {
     const mat = new T.MeshLambertMaterial(),
       near = kind === "near",
       tree = kind.startsWith("tree"),
@@ -180,6 +180,7 @@ export function landscape(scene, pack, land, gl, sunDepth) {
           sunLoop,
         );
       if (tree) stand.shade(s);
+      else placeGround(s, spacing);
       s.vertexShader =
         "varying vec3 loc;\n" +
         swap(
@@ -294,11 +295,17 @@ ${nightRuns ? " if(night)tone=mix(tone,vec3(1.6,1.35,.81),texture2D(lights,uv0).
     };
     return mat;
   }
+  const shadow = new T.MeshDepthMaterial({ depthPacking: T.RGBADepthPacking });
+  shadow.customProgramCacheKey = () => "ground-shadow";
   for (const kind of ["far", "near"]) {
-    const mat = material(kind);
-    for (const g of groundTiles(land[kind])) {
+    const { tiles, spacing } = land[kind],
+      mat = material(kind, spacing);
+    if (kind === "near")
+      shadow.onBeforeCompile = (s) => placeGround(s, spacing);
+    for (const g of groundTiles(tiles)) {
       const mesh = new T.Mesh(g, mat);
       mesh.receiveShadow = mesh.castShadow = kind === "near";
+      mesh.customDepthMaterial = shadow;
       scene.add(mesh);
     }
   }
@@ -324,7 +331,15 @@ ${nightRuns ? " if(night)tone=mix(tone,vec3(1.6,1.35,.81),texture2D(lights,uv0).
       if (lights) uniforms.lights.value = lights = litMap(again.lights);
     },
     dispose() {
-      for (const item of [...covers, lights, hazards, plain, cut, stand])
+      for (const item of [
+        ...covers,
+        lights,
+        hazards,
+        plain,
+        cut,
+        shadow,
+        stand,
+      ])
         item?.dispose();
     },
     detail: (cam, focus, pushed) => stand.thin(cam.position, focus, pushed),

@@ -181,32 +181,50 @@ export function world(canvas, context, state, place, pack, ui, prepared) {
     exact = true,
     reused = false,
     turn = 0;
-  function blocked(l) {
-    if (l.eye === look) return l.hidden;
-    if (!exact && look < l.due && traveled - l.from < reach) {
+  const spot = { x: 0, y: 0, z: 0 };
+  function blocked({ place, ground }, i) {
+    const { covers, eye: seen, from, due } = ground;
+    if (seen[i] === look) return covers[i];
+    if (!exact && look < due[i] && traveled - from[i] < reach) {
       reused = true;
-      return l.hidden;
+      return covers[i];
     }
-    l.hidden = hides(eye, l);
-    l.eye = look;
-    l.from = traveled;
+    spot.x = place[i * 3];
+    spot.y = place[i * 3 + 1];
+    spot.z = place[i * 3 + 2];
+    seen[i] = look;
+    from[i] = traveled;
     // Spread the next tests over three frames, so none of them does it all.
-    l.due = look + (exact ? 1 + (turn = (turn + 1) % 3) : 3);
-    return l.hidden;
+    due[i] = look + (exact ? 1 + (turn = (turn + 1) % 3) : 3);
+    return (covers[i] = hides(eye, spot) ? 1 : 0);
   }
-  /** Screen position of a map point, and whether something hides it. */
-  function project(l, out = []) {
+  /** Find every point of a line on the screen, and whether something hides it. */
+  function projectLine(line) {
+    const { count, offset, place, screen, hidden, ground } = line,
+      [a, b, c, d, e, f, g, h2, i, j, k, l, m, n, o, p] =
+        viewProjection.elements;
+    for (let q = 0; q < count; q++) {
+      const x = place[q * 3],
+        y = place[q * 3 + 1] + offset,
+        z = place[q * 3 + 2],
+        near = 1 / (d * x + h2 * y + l * z + p),
+        across = (a * x + e * y + i * z + m) * near,
+        up = (b * x + f * y + j * z + n) * near,
+        deep = (c * x + g * y + k * z + o) * near;
+      screen[q * 2] = (0.5 + across / 2) * w;
+      screen[q * 2 + 1] = (0.5 - up / 2) * h;
+      hidden[q] =
+        deep > 1 || deep < 0
+          ? 1
+          : ground && Math.abs(across) < 1.15 && Math.abs(up) < 1.15
+            ? blocked(line, q)
+            : 0;
+    }
+  }
+  /** Screen position of one map point, and whether it is out of the picture. */
+  function project(l) {
     v.set(l.x, l.y + (l.offset ?? 20), l.z).applyMatrix4(viewProjection);
-    out[0] = (0.5 + v.x / 2) * w;
-    out[1] = (0.5 - v.y / 2) * h;
-    out[2] =
-      v.z > 1 ||
-      v.z < 0 ||
-      (!!l.terrainCheck &&
-        Math.abs(v.x) < 1.15 &&
-        Math.abs(v.y) < 1.15 &&
-        blocked(l));
-    return out;
+    return [(0.5 + v.x / 2) * w, (0.5 - v.y / 2) * h, v.z > 1 || v.z < 0];
   }
   function draw() {
     const floor = height(cam.position.x, cam.position.z) + 20;
@@ -259,7 +277,12 @@ export function world(canvas, context, state, place, pack, ui, prepared) {
       eye.copy(cam.position);
       look++;
     }
-    place(project, orbit.getAzimuthalAngle(), lifts.paths, range);
+    place(
+      { project, projectLine },
+      orbit.getAzimuthalAngle(),
+      lifts.paths,
+      range,
+    );
   }
   function render(t) {
     if (keys.size) {

@@ -177,7 +177,8 @@ test("bubble color comes from the data", () => {
     let found = 0;
     lifts.group.traverseVisible((obj) => {
       const c = obj.isMesh && obj.count && obj.geometry.attributes.color;
-      for (let i = 0; i < (c?.count ?? 0); i++)
+      if (!c) return;
+      for (const i of obj.geometry.index.array)
         found += c.getX(i) > 0.5 && c.getX(i) > 2 * c.getZ(i);
     });
     return found;

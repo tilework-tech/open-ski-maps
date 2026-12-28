@@ -268,6 +268,15 @@ test("a full-size map keeps its GPU textures small in any light and weather", as
   assert.ok(again < clear + 4, "a night sky does not stay in memory");
 });
 
+test("a full-size map keeps its geometry small, with every model ready", async (t) => {
+  const ui = await openPage(t);
+  await ui.open(pick("killington"));
+  await ui.quiet();
+  const bytes = (await ui.memory()).bufferBytes / 1e6;
+  assert.ok(bytes > 5, "the probe sees the buffers");
+  assert.ok(bytes < 16, bytes + " MB");
+});
+
 // Every browser here asks for less motion, so nothing moves by itself.
 const still = {
   time: "Alpenglow",

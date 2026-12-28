@@ -1,3 +1,5 @@
+import { traceLine } from "./lines.js";
+
 export const grades = {
   easy: { symbol: "●", label: "Easy", ink: "#00a255", faded: "#438567" },
   intermediate: {
@@ -45,35 +47,6 @@ export const routeStyles = {
 };
 export const routeGroup = (f) =>
   f.kind === "track" ? "tracks" : "backcountry";
-function path(ctx, points) {
-  ctx.beginPath();
-  let draw = false,
-    visible = false;
-  // Near the camera even short trails can project hundreds of screens away.
-  // Skip offscreen edges before Canvas expands their dash patterns.
-  const w = ctx.canvas.width + 12,
-    h = ctx.canvas.height + 12;
-  for (let j = 1; j < points.length; j++) {
-    const [x, y, hidden] = points[j],
-      [a, b, prevHidden] = points[j - 1];
-    if (
-      hidden ||
-      prevHidden ||
-      Math.max(x, a) < -12 ||
-      Math.min(x, a) > w ||
-      Math.max(y, b) < -12 ||
-      Math.min(y, b) > h
-    ) {
-      draw = false;
-      continue;
-    }
-    if (!draw) ctx.moveTo(a, b);
-    ctx.lineTo(x, y);
-    draw = visible = true;
-  }
-
-  return visible;
-}
 function stroke(ctx, width, ink, alpha = 1) {
   ctx.globalAlpha = alpha;
   ctx.lineWidth = width;
@@ -81,19 +54,21 @@ function stroke(ctx, width, ink, alpha = 1) {
   ctx.stroke();
 }
 /** Shade an area whose outline is fully in view, so it never reads as a run. */
-function region(ctx, points, ink, alpha) {
-  if (points.some(([, , hidden]) => hidden)) return;
+function region(ctx, line, ink, alpha) {
+  const { count, screen, hidden } = line;
+  if (hidden.includes(1)) return;
   ctx.beginPath();
-  points.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)));
+  for (let i = 0; i < count; i++)
+    ctx[i ? "lineTo" : "moveTo"](screen[i * 2], screen[i * 2 + 1]);
   ctx.globalAlpha = alpha;
   ctx.fillStyle = ink;
   ctx.fill();
 }
-function outline(ctx, f, points, shut, selected) {
+function outline(ctx, f, line, shut, selected) {
   const grade = gradeOf(f),
     ink = shut ? grade.faded : grade.ink;
-  region(ctx, points, ink, (shut ? 0.08 : 0.15) + (selected ? 0.1 : 0));
-  if (!path(ctx, points)) return;
+  region(ctx, line, ink, (shut ? 0.08 : 0.15) + (selected ? 0.1 : 0));
+  if (!traceLine(ctx, line)) return;
   if (selected) stroke(ctx, 6, "#ffd977", shut ? 0.42 : 0.95);
   stroke(ctx, 2.8, "#fffdfa", shut ? 0.16 : 0.7);
   stroke(ctx, 1.5, ink, shut ? 0.51 : 1);
@@ -110,8 +85,8 @@ function piste(ctx, f, shut, selected, casing = "#fffdfa") {
  * Lamps along a lit run, beneath its line. The line keeps its width on the
  * screen, so from far away it would cover the glow on the ground.
  */
-function lamps(ctx, points, strength) {
-  if (!path(ctx, points)) return;
+function lamps(ctx, line, strength) {
+  if (!traceLine(ctx, line)) return;
   for (const [width, ink, alpha] of [
     [34, "#ffab4a", 0.13],
     [22, "#ffc06a", 0.24],
@@ -131,7 +106,7 @@ export function drawRoutes(ctx, projections, current, state, glow = 0) {
     tracks = [],
     backcountry = [],
     activeRoute = [];
-  for (const [f, points] of projections) {
+  for (const [f, line] of projections) {
     if (f.type === "lift") continue;
     if (f.type === "offmap") {
       (f === current
@@ -139,25 +114,25 @@ export function drawRoutes(ctx, projections, current, state, glow = 0) {
         : f.kind === "track"
           ? tracks
           : backcountry
-      ).push([f, points]);
+      ).push([f, line]);
     } else if (
       state.layers.trails &&
       ops.visible(f, state.previous, state.layers.closed)
     ) {
       const shut = ops.closed(f, state.previous);
-      (f === current ? picked : shut ? faded : open).push([f, points, shut]);
+      (f === current ? picked : shut ? faded : open).push([f, line, shut]);
     }
   }
   const shines = (f, shut) => !!glow && state.style === 3 && f.lit && !shut;
-  for (const [f, points, shut] of [...open, ...picked])
-    if (shines(f, shut)) lamps(ctx, points, glow);
+  for (const [f, line, shut] of [...open, ...picked])
+    if (shines(f, shut)) lamps(ctx, line, glow);
   for (const pass of [faded, open, picked, tracks, backcountry, activeRoute])
-    for (const [f, points, shut] of pass) {
+    for (const [f, line, shut] of pass) {
       if (f.area && f.type === "trail") {
-        outline(ctx, f, points, shut, current === f);
+        outline(ctx, f, line, shut, current === f);
         continue;
       }
-      if (!path(ctx, points)) continue;
+      if (!traceLine(ctx, line)) continue;
       if (f.type === "trail") {
         const casing = shines(f, shut) ? "#ffd27a" : undefined;
         piste(ctx, f, shut, current === f, casing);

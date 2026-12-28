@@ -1211,3 +1211,105 @@ test("Escape closes a panel and gives the keyboard back to its button", async (t
   }
   assert.deepEqual(ui.errors, []);
 });
+
+/** Draw what `build` makes in the page, and return the pixels. */
+async function drawn(t, build) {
+  const ui = await openPage(t, { width: 400, height: 300 });
+  const made = await ui.page.evaluate(
+    async ([code]) => {
+      const T = await import("/node_modules/three/build/three.module.js");
+      const renderer = new T.WebGLRenderer({ antialias: false });
+      renderer.setSize(400, 300);
+      const target = new T.WebGLRenderTarget(400, 300),
+        out = [];
+      for (const { scene, camera } of await new Function(
+        "T",
+        `return (${code})(T)`,
+      )(T)) {
+        renderer.setRenderTarget(target);
+        renderer.render(scene, camera);
+        const pixels = new Uint8Array(400 * 300 * 4);
+        renderer.readRenderTargetPixels(target, 0, 0, 400, 300, pixels);
+        out.push(Array.from(pixels));
+      }
+      renderer.dispose();
+      return out;
+    },
+    [String(build)],
+  );
+  assert.deepEqual(ui.errors, []);
+  return made;
+}
+const levels = (pixels, k) => pixels.filter((_, i) => i % 4 === k);
+
+test("ground tiles have the surface and slopes of one mesh on the graphics card", async (t) => {
+  const [tiles, mesh] = await drawn(t, async (T) => {
+    const [{ groundTiles, placeGround }, { tileData }] = await Promise.all([
+      import("/engine/ground.js"),
+      import("/engine/tiles.js"),
+    ]);
+    const n = 24,
+      spacing = 20,
+      elevation = (i, j) =>
+        40 * Math.sin(i * 0.5) + 30 * Math.cos(j * 0.7) + 2 * i;
+    const camera = new T.PerspectiveCamera(50, 4 / 3, 1, 5000);
+    camera.position.set(130, 420, 380);
+    camera.lookAt(0, 0, 0);
+    const some = new T.Scene(),
+      material = new T.MeshNormalMaterial();
+    material.onBeforeCompile = (s) => placeGround(s, spacing);
+    for (const g of groundTiles(
+      tileData({ n, spacing, elevation, tile: [7, 10] }),
+    ))
+      some.add(new T.Mesh(g, material));
+    const g = new T.PlaneGeometry(n * spacing, n * spacing, n, n).rotateX(
+        -Math.PI / 2,
+      ),
+      p = g.attributes.position;
+    for (let k = 0; k < p.count; k++)
+      p.setY(k, elevation(k % (n + 1), Math.floor(k / (n + 1))));
+    g.computeVertexNormals();
+    const one = new T.Scene();
+    one.add(new T.Mesh(g, new T.MeshNormalMaterial()));
+    return [
+      { scene: some, camera },
+      { scene: one, camera },
+    ];
+  });
+  const off = tiles.filter((v, i) => Math.abs(v - mesh[i]) > 2).length;
+  assert.ok(off < tiles.length * 0.0005, off + " values differ");
+  assert.ok(new Set(levels(mesh, 0)).size > 50, "the ground has slopes");
+});
+
+test("a cable shows its color and thickness, and a carpet lies flat", async (t) => {
+  const [thin, thick, carpet] = await drawn(t, async (T) => {
+    const { ropes } = await import("/engine/ropes.js");
+    // Seen level from 2 km away, one pixel is 0.1 m.
+    const camera = new T.OrthographicCamera(-20, 20, 15, -15, 1, 5000);
+    camera.position.set(0, 0, 2000);
+    return [1, 5, 5].map((thickness, i) => {
+      const path = { carpet: i === 2, lift: { archetype: "carpet" } },
+        { mesh, style } = ropes([
+          { a: new T.Vector3(-9, 0, 0), b: new T.Vector3(9, 0, 0), path },
+        ]);
+      style(path, new T.Color(0, 0.25, 1), thickness);
+      const scene = new T.Scene();
+      scene.add(mesh);
+      return { scene, camera };
+    });
+  });
+  const area = (pixels) => {
+    let n = 0;
+    for (let i = 0; i < pixels.length; i += 4)
+      if (pixels[i + 2]) {
+        n++;
+        assert.deepEqual(pixels.slice(i, i + 3), [0, 64, 255]);
+      }
+    return n / 100;
+  };
+  const near = (a, b) => assert.ok(Math.abs(a - b) < b * 0.12, `${a} m²`);
+  near(area(thin), 18);
+  near(area(thick), 18 * 5);
+  // Carpets are 2 m high and keep their size.
+  near(area(carpet), 18 * 2);
+});
