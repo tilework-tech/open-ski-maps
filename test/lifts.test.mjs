@@ -177,7 +177,8 @@ test("bubble color comes from the data", () => {
     let found = 0;
     lifts.group.traverseVisible((obj) => {
       const c = obj.isMesh && obj.count && obj.geometry.attributes.color;
-      for (let i = 0; i < (c?.count ?? 0); i++)
+      if (!c) return;
+      for (const i of obj.geometry.index.array)
         found += c.getX(i) > 0.5 && c.getX(i) > 2 * c.getZ(i);
     });
     return found;
@@ -374,4 +375,24 @@ test("an open-air cabin shows more of itself up close", () => {
       0,
     );
   assert.ok(corners(true) > corners(false));
+});
+
+test("people waiting for a rope tow move, also on a hill with no other lift", () => {
+  const eye = camera.clone();
+  eye.position.set(-20, 30, 60);
+  const lifts = create([lift("surface", 1, { surface: "rope" })]);
+  let closed = false;
+  const report = () =>
+    lifts.update({ closed: () => closed, wait: () => (closed ? null : 3) });
+  const step = (t) => lifts.tick(t, eye, 1000);
+  report();
+  step(0);
+  const before = positions(lifts.group);
+  assert.ok(before.length > 4, "there is a queue");
+  assert.ok(step(500), "the picture changes");
+  assert.notDeepEqual(positions(lifts.group), before);
+  closed = true;
+  report();
+  step(1000);
+  assert.equal(step(1500), false, "nobody waits for a closed lift");
 });

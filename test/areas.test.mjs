@@ -5,6 +5,7 @@ import assert from "node:assert/strict";
 import { createCanvas } from "@napi-rs/canvas";
 import { paintCover, paintLit } from "../engine/cover.js";
 import { createPack } from "../engine/pack.js";
+import { mapLine } from "../engine/lines.js";
 import { drawRoutes } from "../engine/routes.js";
 import { validatePack } from "../pipeline/lib/validate.mjs";
 import { resort } from "./fixtures/resort.mjs";
@@ -83,13 +84,15 @@ test("a lit run lights the ground only on days it is open", () => {
 });
 test("an area is shaded in its grade color, and a closed one only when asked for", () => {
   const run = zone(),
-    square = [
-      [10, 10, false],
-      [90, 10, false],
-      [90, 90, false],
-      [10, 90, false],
-      [10, 10, false],
-    ];
+    corners = [
+      [10, 10],
+      [90, 10],
+      [90, 90],
+      [10, 90],
+      [10, 10],
+    ],
+    square = mapLine(corners.map(([x, y]) => [x, 0, y]));
+  square.screen.set(corners.flat());
   function middle(change = {}, { shut = false, closed = false } = {}) {
     const raw = withRun({ ...run, difficulty: "intermediate", ...change });
     raw.operations.today.closedTrails = shut ? ["zone"] : [];

@@ -55,12 +55,20 @@ export function software(canvas, state, place, pack, ui) {
         );
     }
     ctx.restore();
-    place((l, out = []) => {
-      out[0] = w / 2 + (l.x - cx) * scale;
-      out[1] = hh / 2 + (l.z - cz) * scale;
-      out[2] = false;
-      return out;
-    }, 0);
+    const across = (x) => w / 2 + (x - cx) * scale,
+      down = (z) => hh / 2 + (z - cz) * scale;
+    place(
+      {
+        project: ({ x, z }) => [across(x), down(z), false],
+        projectLine({ count, place, screen }) {
+          for (let i = 0; i < count; i++) {
+            screen[i * 2] = across(place[i * 3]);
+            screen[i * 2 + 1] = down(place[i * 3 + 2]);
+          }
+        },
+      },
+      0,
+    );
   }
   function update() {
     b.drawImage(cover, 0, 0, n, n);

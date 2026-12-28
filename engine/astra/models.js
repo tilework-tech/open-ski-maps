@@ -1,6 +1,7 @@
 // The lift kit. The map freezes moving bar and hood pivots in their riding pose.
 import * as T from "three";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
+import { compact } from "../compact.js";
 import { batch } from "./parts.js";
 import {
   tower,
@@ -28,7 +29,7 @@ function flatten(model) {
     for (let j = 0; j < n; j++) shades.setXYZ(j, color.r, color.g, color.b);
     return geometry.setAttribute("color", shades);
   });
-  return mergeGeometries(parts);
+  return compact(mergeGeometries(parts));
 }
 
 function proxy(kind, color, close) {

@@ -151,8 +151,9 @@ function ground(pack) {
     shown = (meters) => (meters - datum) * EXAGGERATION,
     n = side - 1,
     hole = radius - d;
+  const shape = (grid) => ({ tiles: tileData(grid), spacing: grid.spacing });
   return {
-    far: tileData({
+    far: shape({
       n,
       spacing: d,
       // Nearly always all in view, so use the fewest tiles that fit an index.
@@ -169,7 +170,7 @@ function ground(pack) {
         Math.max(Math.abs(i + 0.5 - n / 2), Math.abs(j + 0.5 - n / 2)) * d >=
         hole,
     }),
-    near: tileData({
+    near: shape({
       n: (size - 1) / 2,
       spacing: 2 * spacing,
       tile: [200, 200],

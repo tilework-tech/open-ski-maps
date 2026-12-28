@@ -1,4 +1,4 @@
-import { corral } from "./corral.js";
+import { SWAY, corral } from "./corral.js";
 import * as T from "three";
 import { constant, details, geometry } from "./astra/models.js";
 import { show } from "./instances.js";
@@ -378,7 +378,10 @@ export function createLifts(scene, features, height, look = {}) {
     }
     return part.mesh;
   }
-  const fastest = Math.max(0, ...moving.map((line) => line.speed * line.rush));
+  const fastest = Math.max(
+    SWAY,
+    ...moving.map((line) => line.speed * line.rush),
+  );
   let nearest = 0,
     last,
     dirty = true;
@@ -467,7 +470,8 @@ export function createLifts(scene, features, height, look = {}) {
     }
     const still = !dirty && viewer.equals(camera.position);
     if (still) {
-      if (!dt || moving.every((line) => line.path.stopped)) {
+      // Without a carrier or a skier that moves, none is the nearest.
+      if (!dt || nearest === Infinity) {
         last = t;
         return false;
       }

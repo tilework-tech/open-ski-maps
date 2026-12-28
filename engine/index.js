@@ -435,7 +435,7 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
     if (styles[i][name] === value) return;
     pins[i].style[name] = styles[i][name] = value;
   }
-  function place(project, yaw, paths, range) {
+  function place({ project, projectLine }, yaw, paths, range) {
     if (!boxes) {
       const panel = ui.box(report);
       warnings.style.top = panel.bottom + 8 + "px";
@@ -449,7 +449,7 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
       pins.forEach(sizeOf);
     }
     const { panel, alert, w, h } = boxes;
-    details.project(project, paths, range, w, h);
+    details.project(projectLine, paths, range, w, h);
     const occupied = details.markers(project, sizeOf, w, h);
     needle.style.transform = "rotate(" + yaw + "rad)";
     const favorites = cameras[state.view].labels ?? [];

@@ -1,8 +1,13 @@
 /**
  * Shape a height grid of n by n cells as rectangular tiles, so the renderer can
- * skip the ground behind the camera. Positions and normals match one single
- * mesh. `tile` is [columns, rows], and whole tiles share one index array.
- * `solid(i, j)` leaves out cells, for example under more detailed terrain.
+ * skip the ground behind the camera. The surface and its shading match one
+ * single mesh. `tile` is [columns, rows]. `solid(i, j)` leaves out cells, for
+ * example under more detailed terrain.
+ *
+ * A vertex takes 8 bytes: its height in `level`, and in `tilt` the x and z of
+ * its normal as 16-bit fractions. `cell` counts columns and rows from the
+ * tile's `corner`, which counts them from the middle of the grid. Tiles of the
+ * same shape share `cell` and `index`.
  */
 export function tileData({ n, spacing, elevation, tile, solid }) {
   const [wide, deep] = tile;
@@ -49,6 +54,20 @@ export function tileData({ n, spacing, elevation, tile, solid }) {
       }
     return new Uint16Array(index);
   }
+  const grids = new Map();
+  function grid(columns, rows) {
+    const key = columns + "x" + rows;
+    if (!grids.has(key)) {
+      const cell = new Uint16Array((columns + 1) * (rows + 1) * 2);
+      for (let j = 0, at = 0; j <= rows; j++)
+        for (let i = 0; i <= columns; i++) {
+          cell[at++] = i;
+          cell[at++] = j;
+        }
+      grids.set(key, cell);
+    }
+    return grids.get(key);
+  }
   // Whole tiles share one index buffer per shape.
   const shared = new Map();
   function whole(columns, rows) {
@@ -69,21 +88,35 @@ export function tileData({ n, spacing, elevation, tile, solid }) {
         if (index.length === full.length) index = full;
       }
       const vertices = (columns + 1) * (rows + 1),
-        position = new Float32Array(vertices * 3),
-        normal = new Float32Array(vertices * 3);
+        level = new Float32Array(vertices),
+        tilt = new Int16Array(vertices * 2);
+      let low = Infinity,
+        high = -Infinity;
       for (let j = 0, at = 0; j <= rows; j++)
-        for (let i = 0; i <= columns; i++, at += 3) {
+        for (let i = 0; i <= columns; i++, at++) {
           const k = (top + j) * side + left + i,
             length =
               Math.sqrt(nx[k] * nx[k] + ny[k] * ny[k] + nz[k] * nz[k]) || 1;
-          position[at] = (left + i - n / 2) * spacing;
-          position[at + 1] = y[k];
-          position[at + 2] = (top + j - n / 2) * spacing;
-          normal[at] = nx[k] / length;
-          normal[at + 1] = ny[k] / length;
-          normal[at + 2] = nz[k] / length;
+          level[at] = y[k];
+          tilt[at * 2] = Math.round((nx[k] / length) * 32767);
+          tilt[at * 2 + 1] = Math.round((nz[k] / length) * 32767);
+          low = Math.min(low, y[k]);
+          high = Math.max(high, y[k]);
         }
-      tiles.push({ position, normal, index });
+      const corner = [left - n / 2, top - n / 2];
+      tiles.push({
+        level,
+        tilt,
+        cell: grid(columns, rows),
+        corner,
+        index,
+        center: [
+          (corner[0] + columns / 2) * spacing,
+          (low + high) / 2,
+          (corner[1] + rows / 2) * spacing,
+        ],
+        radius: Math.hypot(columns * spacing, high - low, rows * spacing) / 2,
+      });
     }
   return tiles;
 }
