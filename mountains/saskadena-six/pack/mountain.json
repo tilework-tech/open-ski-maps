@@ -208,9 +208,9 @@
       "license": "CC-BY-4.0"
     },
     {
-      "text": "Weather by Open-Meteo · NWS KLEB",
-      "url": "https://open-meteo.com/",
-      "license": "CC-BY-4.0"
+      "text": "Weather estimated from National Weather Service data · NWS KLEB",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
     },
     {
       "text": "Vermont Enhanced 911 Board · VCGI Building Footprints",

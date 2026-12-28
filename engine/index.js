@@ -136,6 +136,12 @@ export function mountSkiMap(container, source, options = {}) {
     camera: (view) => map?.camera(view) ?? false,
     /** Change { time, weather, previous, layers: { name: boolean } }. */
     set: (change) => map?.set(change),
+    /**
+     * Show live lift and trail status, in the form of operations.sample.json with
+     * `fetchedAt`. Null, or status that is malformed or old, brings the sample back.
+     * Returns whether the map shows live status.
+     */
+    operations: (live) => map?.operations(live) ?? false,
   };
 }
 
@@ -250,7 +256,6 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
       : "") +
     '<small class="routeTitle">Map layers</small>' +
     Object.entries(layerNames)
-      .filter(([key]) => key !== "closed" || ops.known)
       .map(([key, name]) => row(key, name))
       .join("") +
     '<button id="placeNote" data-icon="drop">Drop map note</button>';
@@ -271,11 +276,18 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
   };
   for (const el of $$("[data-icon]"))
     el.insertAdjacentHTML("afterbegin", icon(el.dataset.icon));
-  $("#statusHelp").textContent = !ops.known
-    ? "Lift and trail status is not available."
-    : ops.illustrative
-      ? "Trail and lift status, wait times and queue sizes are illustrative. Mint lift lines are open and dashed ones are closed."
-      : "Mint lift lines are open and dashed ones are closed.";
+  function statusHelp() {
+    const lines = "Mint lift lines are open and dashed ones are closed.";
+    $("#statusHelp").textContent = !ops.known
+      ? "Lift and trail status is not available."
+      : ops.live
+        ? `Lift and trail status comes from ${ops.source} and can change at any time. ${lines} What the source leaves out is drawn as open, and its card says that the status is not reported.`
+        : ops.illustrative
+          ? "Trail and lift status, wait times and queue sizes are illustrative. " +
+            lines
+          : lines;
+  }
+  statusHelp();
   const switcher = $(".switcher select");
   if (switcher) switcher.onchange = () => options.onMountain?.(switcher.value);
   const back = $("#back");
@@ -308,12 +320,14 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
     gl,
   });
   // Credits are links too, so they follow the host's rule for leaving the page.
-  if (options.openLink)
-    for (const a of $$("#credits a"))
+  function leave(a) {
+    if (options.openLink)
       a.onclick = (e) => {
         e.preventDefault();
         options.openLink(a.href);
       };
+  }
+  $$("#credits a").forEach(leave);
   for (const { name, point } of areas) {
     const b = document.createElement("button");
     b.textContent = name;
@@ -581,6 +595,37 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
       ? "Night skiing · lit trails are not mapped"
       : "";
   }
+  /** Where live status comes from and when it was read, as text and a link. */
+  function credit(line) {
+    if (state.previous) {
+      line.textContent = "No lift or trail status for this day";
+      return;
+    }
+    const name = document.createElement(ops.sourceUrl ? "a" : "span");
+    name.textContent = ops.source;
+    if (ops.sourceUrl) {
+      Object.assign(name, {
+        href: ops.sourceUrl,
+        target: "_blank",
+        rel: "noopener noreferrer",
+      });
+      leave(name);
+    }
+    const day = new Date(ops.reportedOn + "T12:00:00Z");
+    line.append(
+      name,
+      (isNaN(day)
+        ? " · undated report"
+        : " · report of " +
+          day.toLocaleDateString("en-US", {
+            month: "short",
+            day: "numeric",
+            timeZone: "UTC",
+          })) +
+        " · checked " +
+        weather.label(ops.fetchedAt),
+    );
+  }
   function conditions(refresh = false) {
     const w = (state.weather = (state.previous && data.previous) || data.today);
     state.sky = weather.atmosphere(
@@ -628,18 +673,20 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
           '<div class="wxnote">' +
           (state.previous
             ? "Range · noon wind · daily snow"
-            : "Modeled · wind · 24h snow") +
+            : "Estimated · wind · 24h snow") +
           "</div>"
         : "") +
       (night ? '<div class="availability">' + night + "</div>" : "") +
-      (ops.known
+      (ops.known && !(ops.live && state.previous)
         ? '<div class="sample"><span>' +
           (ops.illustrative ? "Sample lifts" : "Lifts") +
           "</span> <b>● Open</b> <b>⊖ Closed</b></div>"
         : "") +
       (state.previous && ops.illustrative
         ? '<div class="previousNote">Illustrative trail and lift status</div>'
-        : "");
+        : "") +
+      (ops.live ? '<div class="statusSource"></div>' : "");
+    if (ops.live) credit($("#conditions .statusSource"));
     $("#astro").textContent = ["sun", "moon"]
       .map(
         (k, i) =>
@@ -708,7 +755,11 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
     views.forEach((b, i) =>
       b.setAttribute("aria-pressed", String(i === state.view)),
     );
-    for (const s of switches) s.checked = layers[s.dataset.layer];
+    for (const s of switches) {
+      s.checked = layers[s.dataset.layer];
+      // Without any status there are no closed runs to show.
+      if (s.dataset.layer === "closed") s.parentElement.hidden = !ops.known;
+    }
     backcountry.setAttribute("aria-pressed", String(layers.backcountry));
     $("#warnings").hidden = !layers.steepness;
     $("#camera span").textContent = cameras[state.view].name;
@@ -817,7 +868,11 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
   if (options.liveWeather && mountain.weather) {
     const refresh = async () => {
       try {
-        data = await weather.fetchWeather({ signal, fetch: options.fetch });
+        data = await weather.fetchWeather({
+          signal,
+          fetch: options.fetch,
+          feed: options.weatherFeed,
+        });
         live = true;
         $("#days").hidden = false;
       } catch {
@@ -843,6 +898,18 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
           : cameras.findIndex((c) => c.name === view);
       if (cameras[i]) camera(i);
       return !!cameras[i];
+    },
+    operations(status) {
+      const before = ops.fetchedAt,
+        now = ops.use(status, new Date(), weather.day);
+      if (ops.fetchedAt !== before) {
+        statusHelp();
+        $("#days").hidden = !data.previous && !ops.hasPrevious;
+        if ($("#days").hidden) state.previous = false;
+        conditions(true);
+        details.refresh();
+      }
+      return now;
     },
     set({ time, weather: choice, previous, layers }) {
       if (times.includes(time)) state.time = time;

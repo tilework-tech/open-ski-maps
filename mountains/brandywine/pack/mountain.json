@@ -209,9 +209,9 @@
       "license": "CC-BY-4.0"
     },
     {
-      "text": "Weather by Open-Meteo · NWS Cleveland and KCLE",
-      "url": "https://open-meteo.com/",
-      "license": "CC-BY-4.0"
+      "text": "Weather estimated from National Weather Service data · NWS Cleveland and KCLE",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
     },
     {
       "text": "Lodge outline from USA Structures, Oak Ridge National Laboratory and FEMA",

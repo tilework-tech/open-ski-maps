@@ -260,9 +260,9 @@
       "license": "CC-BY-4.0"
     },
     {
-      "text": "Weather by Open-Meteo · NWS Mount Holly and KFWN",
-      "url": "https://open-meteo.com/",
-      "license": "CC-BY-4.0"
+      "text": "Weather estimated from National Weather Service data · NWS Mount Holly and KFWN",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
     }
   ],
   "license": {

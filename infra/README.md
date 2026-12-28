@@ -37,3 +37,5 @@ gh workflow run deploy.yml --ref main
 ```
 
 Files in `assets/` have a hash in their name, and each map pack in `mountains/` sits in a folder named by its hash. Both are cached for a year and kept after later deploys, so open pages keep working. Everything else is cached for five minutes and invalidated.
+
+A deploy also removes files that are not in the build, including any published live status. Read [Publish](../docs/live-feeds.md#publish) before you publish any.

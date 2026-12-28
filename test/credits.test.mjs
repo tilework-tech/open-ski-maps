@@ -1,7 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { conditions } from "../engine/conditions.js";
 import { credits } from "../pipeline/lib/credits.mjs";
 import { lidarSources } from "../pipeline/lib/elevation.mjs";
 import { frameFor } from "../pipeline/lib/frame.mjs";
@@ -22,7 +21,17 @@ test("every map credits its street map, forest and weather sources with a link",
       );
     assert.ok(linked(/OpenStreetMap/, "ODbL-1.0"), m.slug);
     assert.ok(linked(/Meta.*WRI.*Vantor/s, "CC-BY-4.0"), m.slug);
-    assert.ok(linked(/Open-Meteo/, "CC-BY-4.0"), m.slug);
+    // ECCC asks for these words, and its licence is not the Open Government one.
+    if (m.country === "CA")
+      assert.ok(
+        linked(
+          /Data Source: Environment and Climate Change Canada/,
+          "ECCC Data Services End-use Licence",
+        ),
+        m.slug,
+      );
+    else assert.ok(linked(/National Weather Service/, "Public domain"), m.slug);
+    assert.doesNotMatch(text(m), /open-meteo/i, m.slug);
   }
 });
 test("US maps credit USGS, and Canadian maps credit Canada or Québec instead", () => {
@@ -119,47 +128,6 @@ test("maps add no source without an open license beyond the known ones", () => {
   );
   assert.deepEqual(unlicensed, []);
 });
-const hour = 3600;
-function model() {
-  const now = Math.floor(Date.now() / 1000 / hour) * hour,
-    time = Array.from({ length: 96 }, (_, i) => now + (i - 60) * hour),
-    fill = (v) => time.map(() => v);
-  return {
-    hourly: {
-      time,
-      temperature_2m: fill(12),
-      wind_speed_10m: fill(8),
-      snowfall: fill(0.1),
-      cloud_cover: fill(90),
-      weather_code: fill(3),
-      visibility: fill(20000),
-    },
-    current: {
-      time: now,
-      temperature_2m: 12,
-      wind_speed_10m: 8,
-      snowfall: 0,
-      cloud_cover: 90,
-      weather_code: 3,
-      visibility: 20000,
-    },
-  };
-}
-test("live weather in Canada asks Open-Meteo only", async () => {
-  assert.equal(canadian.length, 121);
-  for (const m of canadian) {
-    const hosts = new Set();
-    const { today } = await conditions(m).fetchWeather({
-      async fetch(url) {
-        hosts.add(new URL(url).host);
-        return Response.json([model(), model()]);
-      },
-    });
-    assert.equal(today.summit.temp, 12);
-    assert.deepEqual([...hosts], ["api.open-meteo.com"], m.slug);
-  }
-});
-
 const report = { canopyGap: 0 };
 const stations = {};
 test("the builder credits the survey that measured the ground", () => {
@@ -174,6 +142,9 @@ test("the builder credits the survey that measured the ground", () => {
   assert.doesNotMatch(list("CA", nrcan), /USGS|Gouvernement du Québec/);
   assert.match(list("CA", quebec), /Gouvernement du Québec.*CC-BY-4\.0/);
   assert.doesNotMatch(list("CA", []), /lidar/i);
+  assert.match(list("US", []), /National Weather Service/);
+  assert.match(list("CA", []), /Environment and Climate Change Canada/);
+  assert.doesNotMatch(list("NZ", []), /Weather/);
 });
 
 const frame = frameFor({ center: [47.2829, -70.6] }, 3000);

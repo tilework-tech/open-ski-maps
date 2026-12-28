@@ -16,7 +16,7 @@ import { parseArgs } from "node:util";
 import { FORMAT, VERSION, encodeGrid } from "../engine/pack.js";
 import { register } from "./lib/catalog.mjs";
 import { resolveConfig } from "./lib/config.mjs";
-import { credits } from "./lib/credits.mjs";
+import { credits, weather } from "./lib/credits.mjs";
 import { elevationSources } from "./lib/elevation.mjs";
 import { readJson, readPack, writePack } from "./lib/files.mjs";
 import {
@@ -131,6 +131,12 @@ async function refreshWeather() {
     throw new Error("Build " + slug + " before refreshing it");
   const pack = readPack(packDir);
   pack.weather = await snapshot(pack.mountain);
+  const { country, weather: stations, attribution } = pack.mountain;
+  pack.mountain.attribution = attribution.map((credit) =>
+    credit.text.startsWith("Weather ")
+      ? weather(country, stations.nws?.label)
+      : credit,
+  );
   save(pack);
   return { slug, refreshed: "weather" };
 }

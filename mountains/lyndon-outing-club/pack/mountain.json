@@ -209,9 +209,9 @@
       "license": "CC-BY-4.0"
     },
     {
-      "text": "Weather by Open-Meteo · NWS Burlington and KCDA",
-      "url": "https://open-meteo.com/",
-      "license": "CC-BY-4.0"
+      "text": "Weather estimated from National Weather Service data · NWS Burlington and KCDA",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
     }
   ],
   "license": {

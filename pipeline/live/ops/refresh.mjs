@@ -1,0 +1,152 @@
+import {
+  mkdirSync,
+  readFileSync,
+  readdirSync,
+  renameSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
+import { join } from "node:path";
+import { reportDate } from "./dates.mjs";
+import { matchFeatures } from "./match.mjs";
+import { politeFetcher } from "./polite.mjs";
+import { onPage, readStatus, tidy } from "./read.mjs";
+
+/** A report older than this says nothing about today. */
+const OLDEST_REPORT_DAYS = 2;
+/** Less than this share of the page or of the map means that one has changed. */
+const LEAST_MATCHED = 0.5;
+
+function save(file, value) {
+  writeFileSync(file + ".new", JSON.stringify(value));
+  renameSync(file + ".new", file);
+}
+
+/** Turns one page into the file for one mountain. */
+export function convert(text, source, pack, now) {
+  let report;
+  if (source.updated) {
+    const words = onPage(text, (page) => tidy(page.body.textContent));
+    const [, stamp] = words.match(source.updated) ?? [];
+    report = stamp ? reportDate(stamp, now, source.dayFirst) : null;
+    if (!report) throw new Error("The report has no date");
+    if (report.age > OLDEST_REPORT_DAYS)
+      throw new Error(`The report is ${report.age} days old`);
+  }
+  const rows = readStatus(text, source);
+  if (!rows.some((row) => row.open !== null))
+    throw new Error("No status on the page");
+  const { status, matched, unmatched, conflicts } = matchFeatures(
+    rows,
+    pack,
+    source.aliases,
+  );
+  const found = rows.length - unmatched.length,
+    named = [...pack.lifts, ...pack.trails].filter((f) => f.name && !f.retired);
+  if (
+    !status.size ||
+    (found < rows.length * LEAST_MATCHED &&
+      matched < named.length * LEAST_MATCHED)
+  )
+    throw new Error(`Only ${found} of ${rows.length} names match the map`);
+  const lifts = pack.lifts.filter((f) => !f.retired),
+    { trails } = pack;
+  const file = {
+    illustrative: false,
+    fetchedAt: now.toISOString(),
+    reportedOn: report?.date,
+    source: source.name,
+    sourceUrl: source.page ?? source.url,
+    today: {
+      lifts: Object.fromEntries(
+        lifts
+          .filter((f) => status.has(f.id))
+          .map((f) => [f.id, { open: status.get(f.id) }]),
+      ),
+      closedTrails: trails
+        .filter((f) => status.get(f.id) === false)
+        .map((f) => f.id),
+      unreportedTrails: trails
+        .filter((f) => !status.has(f.id))
+        .map((f) => f.id),
+    },
+  };
+  const count = (features) => ({
+    reported: features.filter((f) => status.has(f.id)).length,
+    open: features.filter((f) => status.get(f.id)).length,
+    mapped: features.length,
+  });
+  return {
+    file,
+    lifts: count(lifts),
+    trails: count(trails),
+    unmatched,
+    conflicts,
+    unreported: [
+      ...new Set(
+        [...lifts, ...trails]
+          .filter((f) => f.name && !status.has(f.id))
+          .map((f) => f.name),
+      ),
+    ],
+  };
+}
+
+/**
+ * Reads every approved source and writes one file per mountain to `out`, with
+ * an index of them. A source that fails keeps its last file, which the website
+ * stops using once it is too old. Files of mountains that are no longer approved
+ * are removed. Returns one result per source.
+ */
+export async function refresh({
+  sources,
+  providers,
+  packFor,
+  out,
+  now = new Date(),
+  gap,
+}) {
+  mkdirSync(out, { recursive: true });
+  const get = politeFetcher({ gap }),
+    texts = new Map();
+  const results = await Promise.all(
+    sources.map(async (source) => {
+      const { slug, provider, url } = source;
+      try {
+        if (providers[provider]?.status !== "wired")
+          throw new Error("The provider is not approved: " + provider);
+        if (!texts.has(url)) texts.set(url, get(url));
+        const text = await texts.get(url);
+        const { file, ...counts } = convert(text, source, packFor(slug), now);
+        save(join(out, slug + ".json"), file);
+        return { slug, provider, ...counts };
+      } catch (error) {
+        // A network failure keeps its reason in the cause.
+        const reason = error.cause?.code ? ` (${error.cause.code})` : "";
+        return { slug, provider, error: error.message + reason };
+      }
+    }),
+  );
+  const approved = new Set(
+    Object.values(providers).flatMap((p) =>
+      p.status === "wired" ? p.mountains : [],
+    ),
+  );
+  const mountains = {};
+  for (const name of readdirSync(out).sort()) {
+    const slug = name.slice(0, -5),
+      file = join(out, name);
+    if (!name.endsWith(".json") || slug === "index") continue;
+    if (!approved.has(slug)) {
+      rmSync(file);
+      continue;
+    }
+    try {
+      mountains[slug] = JSON.parse(readFileSync(file, "utf8")).fetchedAt;
+    } catch {
+      // A damaged file from an earlier run stays out of the index.
+    }
+  }
+  save(join(out, "index.json"), { mountains });
+  return results;
+}

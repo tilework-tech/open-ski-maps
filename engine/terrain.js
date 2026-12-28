@@ -126,7 +126,8 @@ export function landscape(scene, pack, land, gl, sunDepth) {
     { kind: maskKind, size: maskSize } = land.cover;
   let covers = coverMaps(land.cover),
     lights = nightRuns ? litMap(land.lights) : null,
-    previous = false;
+    previous = false,
+    status = null; // When live status was read. The lit runs follow it.
   const hazards = new T.DataTexture(
     land.hazards,
     size,
@@ -329,8 +330,9 @@ ${nightRuns ? " if(night)tone=mix(tone,vec3(1.6,1.35,.81),texture2D(lights,uv0).
     detail: (cam, focus, pushed) => stand.thin(cam.position, focus, pushed),
     update(state) {
       const { trails, trees: wood, steepness: warning, water } = state.layers;
-      if (previous !== state.previous) {
+      if (previous !== state.previous || status !== state.ops.fetchedAt) {
         previous = state.previous;
+        status = state.ops.fetchedAt;
         // Lights stay off on runs that are closed that day.
         if (lights) {
           lights.dispose();
