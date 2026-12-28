@@ -1,0 +1,20 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"lodges": [
+{"id":"lodge-way-30734164","name":"Earl Bales Chalet","point":[-113,59],"description":"At the top of the main hill, beside the beginner slope.","dining":"Tickets, rentals and indoor washrooms during ski season.","services":"Earl Bales Park, North York","url":"https://www.toronto.ca/explore-enjoy/parks-recreation/program-activities/ice-snow-activities/downhill-skiing-snowboarding-centres/"}
+],
+"places": [
+{"id":"station-1051410838","name":"Top","kind":"station","point":[-35,78]}
+],
+"buildings": [
+{"name":"Earl Bales Chalet","path":[[-122,60],[-117,74],[-96,67],[-104,44],[-123,50],[-119,59],[-122,60]]},
+{"path":[[113,-64],[119,-58],[113,-53],[107,-58],[113,-64]]},
+{"path":[[112,-115],[113,-113],[117,-115],[119,-117],[117,-119],[112,-115]]},
+{"path":[[-133,34],[-136,23],[-118,18],[-115,29],[-133,34]]},
+{"path":[[-155,33],[-139,29],[-138,33],[-154,37],[-155,33]]},
+{"path":[[-164,42],[-146,47],[-147,50],[-165,46],[-164,42]]},
+{"path":[[137,-96],[127,-86],[134,-79],[140,-84],[145,-79],[148,-82],[143,-87],[145,-89],[137,-96]]},
+{"path":[[-157,-105],[-189,-86],[-193,-94],[-183,-101],[-184,-104],[-183,-109],[-179,-112],[-174,-110],[-172,-107],[-161,-113],[-157,-105]]}
+]
+}

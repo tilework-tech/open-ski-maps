@@ -15,6 +15,7 @@ const regions = [
   ['Rhode Island', 'RI'],
   ['New Jersey', 'NJ'],
   ['Pennsylvania', 'PA'],
+  ['Ohio', 'OH'],
   ['Maryland', 'MD'],
   ['West Virginia', 'WV'],
   ['Virginia', 'VA'],
@@ -126,7 +127,7 @@ test('homepage, animated region and cluster zoom, then pin to terrain and back',
   await page.goto('/')
   await expect(page.getByRole('heading', { name: 'Open Ski Maps' })).toBeVisible()
   await expect(page.locator('#stats')).toContainText(new RegExp(live.length + '\\s*live 3D maps'))
-  await expect(page.locator('#stats')).toContainText(/20\s*regions/)
+  await expect(page.locator('#stats')).toContainText(/21\s*regions/)
   await page.getByText('Explore the Ice Coast', { exact: true }).first().click()
   await expect(page).toHaveURL(/\/explore$/)
   const map = page.getByRole('region', { name: 'Regional map' })
@@ -150,9 +151,13 @@ test('homepage, animated region and cluster zoom, then pin to terrain and back',
   await expect.poll(() => contexts(page)).toBe(0)
   await expect(pin).toBeVisible()
 })
-test('table numeric sorting, search, filters, contribution and terrain round-trip', async ({ page }) => {
+test('table numeric sorting, search, filters and terrain round-trip', async ({ page }) => {
   await page.goto('/explore')
   await page.getByRole('button', { name: 'Table', exact: true }).click()
+  // Every mountain starts equal: in order of name.
+  await expect(page.getByRole('columnheader', { name: 'Mountain' })).toHaveAttribute('aria-sort', 'ascending')
+  const names = await page.locator('tbody td:first-child').allInnerTexts()
+  expect(names).toEqual([...names].sort((a, b) => a.localeCompare(b)))
   await page.getByRole('button', { name: 'Vertical drop', exact: true }).click()
   const drops = (await page.locator('tbody td:nth-child(4)').allInnerTexts()).map((t) =>
     Number(t.replace(/\D/g, '')),
@@ -160,16 +165,12 @@ test('table numeric sorting, search, filters, contribution and terrain round-tri
   expect(drops).toHaveLength(catalog.length)
   expect(drops).toEqual([...drops].sort((a, b) => b - a))
   const search = page.getByRole('searchbox', { name: 'Search mountains' })
-  const planned = page.getByRole('row', { name: /Planned/ }).first()
-  const name = await planned.getByRole('button').innerText()
-  await search.fill(name)
-  await planned.click()
-  await expect(page.getByRole('dialog').getByText('Contribute on GitHub')).toBeVisible()
-  await page.keyboard.press('Escape')
-  await search.clear()
-  await page.getByLabel('Filter by status').selectOption('live')
-  await expect(page.locator('tbody tr')).toHaveCount(live.length)
-  await expect(planned).toHaveCount(0)
+  for (const status of ['planned', 'live']) {
+    await page.getByLabel('Filter by status').selectOption(status)
+    const count = catalog.filter((m) => m.status === status).length
+    await expect(page.locator('tbody tr')).toHaveCount(count)
+    await expect(page.getByText('No matches')).toBeVisible({ visible: !count })
+  }
   await search.fill('killing')
   await expect(page.locator('tbody tr')).toHaveCount(1)
   await page.getByRole('row', { name: /^Killington/ }).click()
@@ -189,6 +190,9 @@ test('direct links, older addresses and invalid paths recover', async ({ page })
   await drawn(page, 'burke')
   await page.goto('/m/hunter')
   await drawn(page, 'hunter-mountain')
+  const listed = (await page.getByLabel('Switch mountain').locator('option').allInnerTexts()).map((s) => s.replace(/ · \w+$/, ''))
+  expect(listed).toHaveLength(live.length)
+  expect(listed).toEqual([...listed].sort((a, b) => a.localeCompare(b)))
 })
 test('direct links show live weather from the service of each country', async ({ page }) => {
   const report = page.locator('#conditions')
@@ -231,6 +235,59 @@ test('leaving while a mountain is still loading leaves nothing behind', async ({
   await page.waitForTimeout(3000)
   await expect(terrain(page)).toHaveCount(0)
   expect(await contexts(page)).toBe(0)
+})
+
+test('explorer controls are large enough to tap on a phone', async ({ page, isMobile }) => {
+  test.skip(!isMobile, 'Touch devices')
+  // Press 21 pixels from the middle in each direction and see what answers.
+  const small = (selector: string) =>
+    page.locator(selector).evaluateAll((nodes) =>
+      nodes
+        .filter((node) => {
+          const { left, top, width, height } = node.getBoundingClientRect()
+          const [x, y] = [left + width / 2, top + height / 2]
+          if (!width || x < 21 || x > innerWidth - 21) return false
+          return [
+            [-21, 0],
+            [21, 0],
+            [0, -21],
+            [0, 21],
+          ].some(([dx, dy]) => {
+            const hit = document.elementFromPoint(x + dx, y + dy)
+            return !hit || !(node.contains(hit) || hit.closest('label')?.contains(node))
+          })
+        })
+        .map((node) => node.getAttribute('aria-label') || node.textContent!.trim() || node.id),
+    )
+  await page.goto('/')
+  expect(await small('nav a, .actions a')).toEqual([])
+  await page.goto('/explore')
+  await settled(page)
+  expect(await small('nav a, .tabs button, #regions button, .zoom button')).toEqual([])
+  await page.getByRole('button', { name: 'Table', exact: true }).click()
+  expect(await small('.filters :is([type=search], select), .filters > label, th:nth-child(-n + 2) button')).toEqual([])
+  // iOS zooms the page when a field with smaller text gets the focus.
+  for (const field of await page.locator('.filters :is(input[type=search], select)').all())
+    expect(await field.evaluate((node) => parseFloat(getComputedStyle(node).fontSize))).toBeGreaterThanOrEqual(16)
+  // The page itself never scrolls sideways.
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0)
+})
+test('direct links that fail to load say so and leave a way to try again', async ({ page }) => {
+  let fail = () => {}
+  const failing = new Promise<void>((resolve) => (fail = resolve))
+  await page.route(/dem\.bin/, async (route) => {
+    await failing
+    await route.abort()
+  })
+  await page.goto('/m/stowe')
+  await expect(page.locator('.loading').getByRole('status')).toContainText('Stowe')
+  fail()
+  await expect(page.getByRole('alert')).toContainText(/could not load/i)
+  await page.unroute(/dem\.bin/)
+  await page.getByRole('button', { name: 'Try again' }).click()
+  await drawn(page, 'stowe')
+  // The browser reports the blocked request itself.
+  errors.set(page, errors.get(page)!.filter((e) => !/Failed to load|Failed to fetch/.test(e)))
 })
 
 test('a region polygon changes the table scope and filters are reversible', async ({ page }) => {

@@ -1,0 +1,17 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"lodges": [
+{"id":"lodge-way-262772580","name":"Main Lodge","point":[180,89],"description":"Beside the Learning Center in Mahwah, New Jersey. 200 Campgaw Road, Mahwah, NJ","services":"Find tickets, rentals, food and first aid in the lodge.","url":"https://www.skicampgaw.com/"}
+],
+"places": [
+{"id":"station-80572857","name":"Lift 2 unloading","kind":"station","point":[-313,12]}
+],
+"buildings": [
+{"name":"Tickets","path":[[168,-30],[169,-25],[175,-26],[174,-31],[168,-30]]},
+{"name":"Race Shack","path":[[-8,70],[-8,73],[-2,74],[-2,71],[-8,70]]},
+{"name":"Main Lodge","path":[[186,61],[186,93],[196,93],[196,105],[187,105],[187,108],[163,108],[163,92],[171,92],[171,76],[174,76],[175,61],[186,61]]},
+{"path":[[175,61],[169,61],[169,58],[175,58],[175,61]]},
+{"path":[[-314,71],[-313,75],[-316,76],[-317,71],[-314,71]]}
+]
+}

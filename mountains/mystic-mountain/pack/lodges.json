@@ -1,0 +1,19 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"lodges": [
+{"id":"lodge-way-391310006","name":"The Peak","point":[287,126],"description":"At the upper end of the quad on Nemacolin’s private grounds. Farmington, Pennsylvania","services":"Check resort hours and eligibility before arrival.","url":"https://www.nemacolin.com/hours-of-operation/"}
+],
+"places": [
+{"id":"station-391309527","name":"Chair top","kind":"station","point":[251,36]}
+],
+"buildings": [
+{"path":[[-318,-177],[-322,-175],[-320,-170],[-316,-171],[-318,-177]]},
+{"path":[[130,-111],[120,-105],[136,-79],[146,-86],[130,-111]]},
+{"path":[[231,235],[233,235],[234,234],[235,233],[235,231],[235,230],[235,228],[234,227],[233,226],[231,226],[230,226],[228,227],[227,228],[226,229],[226,230],[226,232],[227,233],[228,234],[229,235],[231,235]]},
+{"path":[[237,165],[231,172],[235,175],[241,168],[237,165]]},
+{"name":"The Peak","path":[[264,137],[272,143],[261,159],[274,170],[305,127],[319,108],[299,93],[296,98],[293,97],[264,137]]},
+{"path":[[360,104],[360,109],[370,110],[371,105],[360,104]]},
+{"name":"Andy's Shelter","path":[[-394,147],[-394,159],[-385,158],[-385,147],[-394,147]]}
+]
+}

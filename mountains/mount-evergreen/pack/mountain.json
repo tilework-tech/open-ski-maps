@@ -1,0 +1,238 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "mount-evergreen",
+  "slug": "mount-evergreen",
+  "name": "Mount Evergreen",
+  "region": "Ice Coast",
+  "state": "Ontario",
+  "country": "CA",
+  "website": "https://www.skikenora.ca/downhill/",
+  "center": [
+    49.79144,
+    -94.41194
+  ],
+  "bounds": [
+    -94.49526704908504,
+    49.73749531272455,
+    -94.32861295091496,
+    49.845384687275455
+  ],
+  "timezone": "America/Winnipeg",
+  "projection": {
+    "origin": [
+      49.79144,
+      -94.41194
+    ],
+    "metersPerDegree": [
+      111225.04,
+      72005.43
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 401,
+    "base_m": 351
+  },
+  "stats": {
+    "lifts": 3,
+    "trails": 17,
+    "vertical_m": 50,
+    "trailLength_km": 3.4,
+    "easy": 6,
+    "intermediate": 5,
+    "advanced": 5,
+    "expert": 0,
+    "glades": 0,
+    "lit": 0,
+    "longestRun_m": 624
+  },
+  "nightSkiing": {
+    "available": null,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Base",
+      "point": [
+        -149,
+        -149
+      ]
+    },
+    {
+      "name": "Summit",
+      "point": [
+        115,
+        102
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        3,
+        12
+      ],
+      "elevation_m": 371.2903225806452,
+      "eye": [
+        -740,
+        490,
+        -225
+      ],
+      "icon": "peak",
+      "width_m": 1145,
+      "narrow": {
+        "target": [
+          0,
+          30
+        ],
+        "elevation_m": 370,
+        "eye": [
+          -1150,
+          776,
+          -369
+        ]
+      }
+    },
+    {
+      "name": "Base",
+      "target": [
+        -149,
+        -149
+      ],
+      "elevation_m": 349.35483870967744,
+      "eye": [
+        -133,
+        138,
+        -40
+      ],
+      "icon": "camera",
+      "width_m": 245
+    },
+    {
+      "name": "Pitch",
+      "target": [
+        3,
+        12
+      ],
+      "elevation_m": 371.2903225806452,
+      "eye": [
+        -222,
+        1020,
+        -68
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 1308
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        3,
+        12
+      ],
+      "elevation_m": 371.2903225806452,
+      "eye": [
+        0,
+        5600,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 7000
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        49.790523,
+        -94.410343
+      ],
+      "elevation_m": 401
+    },
+    "base": {
+      "coordinates": [
+        49.791692,
+        -94.413009
+      ],
+      "elevation_m": 352
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Lidar from NRCan HRDEM. Contains information licensed under the Open Government Licence – Canada",
+      "url": "https://open.canada.ca/data/dataset/957782bf-847c-4644-a757-e383c0057995",
+      "license": "OGL-Canada-2.0"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS",
+      "url": "https://registry.opendata.aws/terrain-tiles/"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimates. Data Source: Environment and Climate Change Canada and NAV CANADA",
+      "url": "https://eccc-msc.github.io/open-data/en/licence/",
+      "license": "ECCC Data Services End-use Licence"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T17:41:43.274Z",
+    "by": "Wave 96 · convert/export.mjs",
+    "osm": "2026-12-27T17:32:36Z",
+    "elevation": [
+      "https://canelevation-dem.s3.ca-central-1.amazonaws.com/hrdem-lidar/ON-Kenora_2025-1m-dtm.tif",
+      "https://canelevation-dem.s3.ca-central-1.amazonaws.com/hrdem-lidar/ON-SPL_ON_Kenora_UTM15_2022-1m-dtm.tif"
+    ],
+    "warnings": [
+      "Operations and waits are illustrative. Stream coverage may be incomplete. Check local closures and access."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

@@ -1,0 +1,170 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "mystic-mountain",
+  "name": "Mystic Mountain Ski Area",
+  "slug": "mystic-mountain",
+  "region": "Ice Coast",
+  "state": "Pennsylvania",
+  "country": "US",
+  "website": "https://www.nemacolin.com/hours-of-operation/",
+  "center": [
+    39.81421,
+    -79.54905
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -79.55318,
+    39.81321,
+    -79.5454,
+    39.81726
+  ],
+  "elevation": {
+    "summit_m": 618,
+    "base_m": 527
+  },
+  "lifts": {
+    "391309527": {
+      "name": "Quad Chair Lift",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "1368204006": null
+  },
+  "lodges": {
+    "391310006": {
+      "name": "The Peak",
+      "description": "At the upper end of the quad on Nemacolin’s private grounds. Farmington, Pennsylvania",
+      "services": "Check resort hours and eligibility before arrival.",
+      "url": "https://www.nemacolin.com/hours-of-operation/"
+    }
+  },
+  "places": {
+    "Chair top": {
+      "kind": "station",
+      "coordinates": [
+        39.813886,
+        -79.546119
+      ]
+    }
+  },
+  "roads": [
+    "Hawes Road",
+    "Lafayette Drive",
+    "Farmington-Ohiopyle Road",
+    "National Pike"
+  ],
+  "areas": [
+    {
+      "name": "The Peak",
+      "coordinates": [
+        39.813075,
+        -79.545698
+      ]
+    },
+    {
+      "name": "Summit",
+      "coordinates": [
+        39.813886,
+        -79.546119
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Overview",
+      "target": [
+        36,
+        -42
+      ],
+      "elevation_m": 564.8387096774194,
+      "eye": [
+        -559,
+        491,
+        444
+      ],
+      "width_m": 1083,
+      "narrow": {
+        "target": [
+          -30,
+          -61
+        ],
+        "elevation_m": 565.483870967742,
+        "eye": [
+          -757,
+          313,
+          -513
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Base",
+      "target": [
+        -311,
+        -188
+      ],
+      "elevation_m": 526.7741935483871,
+      "eye": [
+        -219,
+        193,
+        174
+      ],
+      "width_m": 425,
+      "icon": "camera"
+    },
+    {
+      "name": "Summit",
+      "target": [
+        251,
+        36
+      ],
+      "elevation_m": 617.741935483871,
+      "eye": [
+        -219,
+        193,
+        174
+      ],
+      "width_m": 425,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        -12,
+        -78
+      ],
+      "elevation_m": 575.1612903225806,
+      "eye": [
+        0,
+        1350,
+        1
+      ],
+      "width_m": 1688,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        39.813886,
+        -79.546119
+      ],
+      "elevation_m": 618
+    },
+    "base": {
+      "coordinates": [
+        39.815903,
+        -79.552682
+      ],
+      "elevation_m": 527
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/PBZ/96,40/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/K2G4/observations?limit=500",
+      "label": "NWS Pittsburgh and K2G4"
+    }
+  }
+}

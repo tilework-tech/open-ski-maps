@@ -1,0 +1,220 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "centre-de-plein-air-de-levis",
+  "name": "Centre de plein air de Lévis",
+  "slug": "centre-de-plein-air-de-levis",
+  "region": "Ice Coast",
+  "state": "Québec",
+  "country": "CA",
+  "website": "https://www.centredepleinairdelevis.com/",
+  "center": [
+    46.82079,
+    -71.15858
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -71.16031,
+    46.81892,
+    -71.157,
+    46.82203
+  ],
+  "elevation": {
+    "summit_m": 93,
+    "base_m": 54
+  },
+  "lifts": {
+    "659933120": {
+      "name": "Télésiège quadruple",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "1083885521": {
+      "name": "Tapis magique",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "trails": {
+    "1083885517": {
+      "difficulty": "intermediate"
+    },
+    "1083885518": {
+      "difficulty": "intermediate"
+    },
+    "1083885519": {
+      "difficulty": "advanced"
+    },
+    "1083885522": {
+      "difficulty": null,
+      "glade": true
+    },
+    "1083885523": {
+      "difficulty": "advanced"
+    },
+    "1083885524": {
+      "difficulty": null,
+      "glade": true
+    },
+    "1083885525": {
+      "difficulty": null
+    }
+  },
+  "lodges": {
+    "700666983": {
+      "name": "Chalet de Lévis",
+      "description": "Beside the quad loading area.",
+      "dining": "The city lists rentals, a cafeteria and washrooms. Check daily hours.",
+      "services": "Rue Monseigneur-Bourget · Lévis",
+      "url": "https://www.centredepleinairdelevis.com/"
+    }
+  },
+  "places": {
+    "Sommet": {
+      "kind": "station",
+      "coordinates": [
+        46.820673,
+        -71.157505
+      ]
+    }
+  },
+  "roads": [
+    "Route du Président-Kennedy",
+    "Avenue Honoré-Mercier",
+    "Rue de la Couronne",
+    "18e Rue",
+    "Rue Saint-Paul",
+    "Autoroute Laurentienne",
+    "Boulevard Champlain",
+    "Rue du Marché Champlain",
+    "Rue Dalhousie",
+    "Quai Saint-André",
+    "Boulevard Charest Ouest",
+    "Grande Allée Est",
+    "Chemin de la Canardière",
+    "Boulevard Sainte-Anne",
+    "Rue Saint-Vallier Est",
+    "Côte d'Abraham",
+    "Rue Monseigneur-Bourget",
+    "Rue Dorchester",
+    "Boulevard Charest Est",
+    "Rue du Mémorial",
+    "Boulevard Guillaume-Couture",
+    "Grande Allée Ouest",
+    "Rue du Marché-Champlain"
+  ],
+  "areas": [
+    {
+      "name": "Chalet",
+      "coordinates": [
+        46.821537,
+        -71.159773
+      ]
+    },
+    {
+      "name": "Summit",
+      "coordinates": [
+        46.820673,
+        -71.157505
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        -30,
+        33
+      ],
+      "elevation_m": 62.258064516129025,
+      "eye": [
+        -300,
+        201,
+        -196
+      ],
+      "icon": "peak",
+      "width_m": 514,
+      "narrow": {
+        "target": [
+          -34,
+          45
+        ],
+        "elevation_m": 62.90322580645159,
+        "eye": [
+          -416,
+          279,
+          -238
+        ]
+      }
+    },
+    {
+      "name": "Chalet",
+      "target": [
+        -105,
+        -88
+      ],
+      "elevation_m": 56.45161290322585,
+      "eye": [
+        64,
+        114,
+        138
+      ],
+      "icon": "camera",
+      "width_m": 238
+    },
+    {
+      "name": "Pitch",
+      "target": [
+        -5,
+        16
+      ],
+      "elevation_m": 75.16129032258061,
+      "eye": [
+        0,
+        620,
+        140
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 795
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        -5,
+        16
+      ],
+      "elevation_m": 75.16129032258061,
+      "eye": [
+        0,
+        4600,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 5750
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        46.820673,
+        -71.157505
+      ],
+      "elevation_m": 93
+    },
+    "base": {
+      "coordinates": [
+        46.821528,
+        -71.159392
+      ],
+      "elevation_m": 54
+    },
+    "nws": null
+  }
+}

@@ -1,0 +1,243 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "tobo-ski",
+  "slug": "tobo-ski",
+  "name": "Tobo-Ski",
+  "region": "Ice Coast",
+  "state": "Québec",
+  "country": "CA",
+  "website": "https://www.toboski.ca/",
+  "center": [
+    48.59142,
+    -72.50285
+  ],
+  "bounds": [
+    -72.58418560657316,
+    48.537464048559634,
+    -72.42151439342683,
+    48.645375951440364
+  ],
+  "timezone": "America/Toronto",
+  "projection": {
+    "origin": [
+      48.59142,
+      -72.50285
+    ],
+    "metersPerDegree": [
+      111201.82,
+      73768.43
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 276,
+    "base_m": 202
+  },
+  "stats": {
+    "lifts": 2,
+    "trails": 7,
+    "vertical_m": 74,
+    "trailLength_km": 2,
+    "easy": 3,
+    "intermediate": 2,
+    "advanced": 2,
+    "expert": 0,
+    "glades": 0,
+    "lit": 0,
+    "longestRun_m": 682
+  },
+  "nightSkiing": {
+    "available": null,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Chalet",
+      "point": [
+        174,
+        -8
+      ]
+    },
+    {
+      "name": "Summit",
+      "point": [
+        -132,
+        -25
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        14,
+        -6
+      ],
+      "elevation_m": 238.38709677419354,
+      "eye": [
+        627,
+        380,
+        124
+      ],
+      "icon": "peak",
+      "width_m": 929,
+      "narrow": {
+        "target": [
+          14,
+          -6
+        ],
+        "elevation_m": 238.38709677419354,
+        "eye": [
+          1055,
+          630,
+          208
+        ]
+      }
+    },
+    {
+      "name": "Chalet",
+      "target": [
+        175,
+        -9
+      ],
+      "elevation_m": 206.1290322580645,
+      "eye": [
+        150,
+        175,
+        115
+      ],
+      "icon": "camera",
+      "width_m": 322
+    },
+    {
+      "name": "Pitch",
+      "target": [
+        14,
+        -6
+      ],
+      "elevation_m": 238.38709677419354,
+      "eye": [
+        0,
+        1400,
+        380
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 1813
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        14,
+        -6
+      ],
+      "elevation_m": 238.38709677419354,
+      "eye": [
+        0,
+        4600,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 5750
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        48.591645,
+        -72.504639
+      ],
+      "elevation_m": 276
+    },
+    "base": {
+      "coordinates": [
+        48.59285,
+        -72.501128
+      ],
+      "elevation_m": 203
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Lidar from NRCan HRDEM. Contains information licensed under the Open Government Licence – Canada",
+      "url": "https://open.canada.ca/data/dataset/957782bf-847c-4644-a757-e383c0057995",
+      "license": "OGL-Canada-2.0"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS",
+      "url": "https://registry.opendata.aws/terrain-tiles/"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimates. Data Source: Environment and Climate Change Canada and NAV CANADA",
+      "url": "https://eccc-msc.github.io/open-data/en/licence/",
+      "license": "ECCC Data Services End-use Licence"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T16:30:00.000Z",
+    "by": "Wave 84 · convert/export.mjs",
+    "osm": "2026-12-27T16:25:00Z",
+    "elevation": [
+      "https://canelevation-dem.s3.ca-central-1.amazonaws.com/hrdem-lidar/QC-600019_22_SaguenayLacStJean_MTM7_2019-1m-dtm.tif",
+      "https://canelevation-dem.s3.ca-central-1.amazonaws.com/hrdem-lidar/NRCAN-FHIMP_PICAI_QC_SaguenayLacStJeanMontmorency_2023-1m-dtm.tif",
+      "https://canelevation-dem.s3.ca-central-1.amazonaws.com/hrdem-lidar/QC-600012-22_LacStJeanOuest_MTM8_2013-1m-dtm.tif",
+      "https://canelevation-dem.s3.ca-central-1.amazonaws.com/hrdem-lidar/QC-600017-18_SOR_2017-1m-dtm.tif",
+      "https://canelevation-dem.s3.ca-central-1.amazonaws.com/hrdem-lidar/QC-600018_17_Riviere_Ashuapmushuan_MTM8_2018-1m-dtm.tif",
+      "https://canelevation-dem.s3.ca-central-1.amazonaws.com/hrdem-lidar/QC-600016_18_Lac_Saint_Jean_Nord_MTM7_2016_2018-1m-dtm.tif",
+      "https://canelevation-dem.s3.ca-central-1.amazonaws.com/hrdem-lidar/QC-600017-16_SOR_2017-1m-dtm.tif"
+    ],
+    "warnings": [
+      "Operations and waits are illustrative. Stream coverage may be incomplete. Check local closures and access."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

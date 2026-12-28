@@ -1,0 +1,32 @@
+[
+  {
+    "id": "station-de-ski-du-mont-bellevue-1",
+    "targetType": "lodge",
+    "targetId": "144821183",
+    "category": "tip",
+    "title": "First turns",
+    "body": "The school carpet is at the foot of Piste 1. Start at Chalet Antonio-Pinard for rentals and lessons.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T16:30:00Z"
+  },
+  {
+    "id": "station-de-ski-du-mont-bellevue-2",
+    "targetType": "lodge",
+    "targetId": "144821183",
+    "category": "access",
+    "title": "Evening skiing",
+    "body": "Check the park’s evening schedule and posted openings. Piste 1 is the only descent with mapped lighting, across two connected segments.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T16:30:00Z"
+  },
+  {
+    "id": "station-de-ski-du-mont-bellevue-3",
+    "targetType": "lodge",
+    "targetId": "144821183",
+    "category": "access",
+    "title": "Shared park",
+    "body": "Stay on the signed ski trails. Nearby paths also serve winter walkers and fat bikes. A track on the map does not establish ski access.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T16:30:00Z"
+  }
+]

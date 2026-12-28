@@ -1,0 +1,15 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"lodges": [
+{"id":"lodge-way-325281204","name":"Base Lodge","point":[75,-174],"description":"By the parking area north of the T-bar.","dining":"Ticket window and concessions. Check village hours before visiting.","services":"92 Mount Pisgah Drive, Saranac Lake, NY.","url":"https://www.saranaclakeny.gov/mt-pisgah/"}
+],
+"places": [
+{"id":"station-31978858","name":"T-Bar top","kind":"station","point":[-102,260]}
+],
+"buildings": [
+{"name":"Base Lodge","path":[[73,-189],[67,-176],[65,-177],[64,-175],[66,-174],[64,-171],[76,-166],[78,-169],[82,-167],[83,-169],[84,-171],[80,-173],[84,-181],[85,-183],[73,-189]]},
+{"path":[[124,-141],[134,-143],[136,-126],[126,-125],[124,-141]]},
+{"path":[[142,-73],[132,-78],[139,-93],[149,-88],[142,-73]]}
+]
+}

@@ -1,0 +1,13 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors · Historical roof estimate · NRCan HRDEM 2016–18 · Open Government Licence – Canada",
+"lodges": [
+{"id":"lodge-way-582021841","name":"Pavillon d’accueil · site approximatif","point":[-110,70],"description":"Approximate historical site near the tubing area.","dining":"The pavilion is being replaced. Check arrival instructions and services with Do-Mi-Ski.","services":"Rang Saint-Luc · Dolbeau-Mistassini","url":"https://www.domiski.com/"}
+],
+"places": [
+{"id":"station-582019958","name":"Sommet","kind":"station","point":[92,-108]}
+],
+"buildings": [
+{"name":"Pavillon d’accueil · site approximatif","path":[[-122,58],[-95,69],[-99,80],[-126,70],[-122,58]]}
+]
+}

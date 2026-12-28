@@ -1,0 +1,18 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"lodges": [
+{"id":"lodge-way-208645228","name":"Base Lodge","point":[-143,-172],"description":"Ski Ward Lodge, by the triple chair. 1000 Main Street, Shrewsbury, MA","services":"Check the snow report for daily lift and tubing hours.","url":"https://skiward.com/mountain-info/conditions/"}
+],
+"places": [
+{"id":"station-143792869","name":"Triple Chair top","kind":"station","point":[5,156]}
+],
+"buildings": [
+{"name":"Base Lodge","path":[[-130,-172],[-131,-171],[-126,-166],[-144,-149],[-158,-164],[-153,-168],[-155,-170],[-153,-171],[-152,-170],[-148,-173],[-147,-172],[-144,-174],[-147,-176],[-144,-179],[-142,-177],[-136,-182],[-132,-178],[-134,-176],[-130,-172]]},
+{"path":[[-5,-244],[-2,-245],[-1,-239],[-4,-238],[-5,-244]]},
+{"path":[[1,-253],[9,-255],[12,-244],[4,-242],[1,-253]]},
+{"path":[[-147,-124],[-142,-127],[-140,-122],[-144,-120],[-147,-124]]},
+{"path":[[-43,-227],[-36,-232],[-29,-223],[-36,-218],[-43,-227]]},
+{"path":[[-77,-204],[-64,-216],[-59,-210],[-72,-199],[-77,-204]]}
+]
+}

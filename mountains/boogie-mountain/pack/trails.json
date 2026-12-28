@@ -1,0 +1,17 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"1148053580","name":"Fairhall","difficulty":"intermediate","path":[[-41,183],[-30,181],[1,176],[49,149],[91,126],[125,73],[128,39],[121,-9]],"lit":false,"glade":false,"length_m":296,"drop_m":50,"maxSlope_deg":23},
+{"id":"1148053581","name":"Bonzai","difficulty":"easy","path":[[91,126],[125,102],[146,85],[154,65],[148,19],[121,-9],[111,-19],[94,-36],[63,-65],[48,-86]],"lit":false,"glade":false,"length_m":285,"drop_m":35,"maxSlope_deg":15},
+{"id":"1148053582","name":"Boomerang","difficulty":"intermediate","path":[[49,149],[58,108],[77,70],[106,16],[111,-19]],"lit":false,"glade":false,"length_m":185,"drop_m":38,"maxSlope_deg":20},
+{"id":"1148053583","name":"Main","difficulty":"intermediate","path":[[49,149],[46,82],[30,33],[33,-32],[35,-82]],"lit":false,"glade":false,"length_m":238,"drop_m":43,"maxSlope_deg":20},
+{"id":"1148053584","name":"Stellar Cellar","difficulty":"advanced","path":[[-41,183],[-31,168],[-21,121],[-5,72],[30,33]],"lit":false,"glade":false,"length_m":177,"drop_m":43,"maxSlope_deg":24},
+{"id":"1148053585","name":"Leonard's Leap","difficulty":"expert","path":[[-30,181],[-7,147],[-5,111],[6,82],[30,33]],"lit":false,"glade":false,"length_m":170,"drop_m":43,"maxSlope_deg":30},
+{"id":"1148053586","name":"Round About","difficulty":"easy","path":[[-41,183],[-89,173],[-147,89],[-155,37],[-129,-38],[-91,-92],[-49,-125],[-25,-132],[10,-121]],"lit":false,"glade":false,"length_m":468,"drop_m":56,"maxSlope_deg":21},
+{"id":"1148053587","name":"Nose Dive","difficulty":"intermediate","path":[[-118,17],[-124,-17],[-118,-33],[-82,-67],[-71,-72],[-18,-97],[11,-111]],"lit":false,"glade":false,"length_m":206,"drop_m":27,"maxSlope_deg":18},
+{"id":"1148053588","name":"Gord's Run","difficulty":"intermediate","path":[[-41,183],[-53,142],[-70,98],[-83,63],[-118,17]],"lit":false,"glade":false,"length_m":188,"drop_m":29,"maxSlope_deg":21},
+{"id":"1148053589","name":"Speedo","difficulty":"advanced","path":[[-83,63],[-78,24],[-80,-35],[-71,-72]],"lit":false,"glade":false,"length_m":139,"drop_m":27,"maxSlope_deg":23},
+{"id":"1148053590","name":"Boogie Run","difficulty":"advanced","path":[[-70,98],[-54,45],[-42,22],[-41,-10],[-29,-86],[-18,-97]],"lit":false,"glade":false,"length_m":210,"drop_m":37,"maxSlope_deg":28}
+]
+}

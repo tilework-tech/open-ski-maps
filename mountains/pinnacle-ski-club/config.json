@@ -1,0 +1,179 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "pinnacle-ski-club",
+  "name": "Pinnacle Ski Club",
+  "slug": "pinnacle-ski-club",
+  "region": "Ice Coast",
+  "state": "Maine",
+  "country": "US",
+  "website": "https://www.pinnacleskiclub.com/",
+  "center": [
+    44.79577,
+    -69.38867
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -69.39024,
+    44.79437,
+    -69.38741,
+    44.79698
+  ],
+  "elevation": {
+    "summit_m": 97,
+    "base_m": 66
+  },
+  "lifts": {
+    "1362605330": {
+      "name": "Main Rope Tow",
+      "archetype": "surface",
+      "surface": "rope",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "1366700906": {
+      "name": "Bunny Rope Tow",
+      "archetype": "surface",
+      "surface": "rope",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "lodges": {
+    "881437794": {
+      "name": "Clubhouse",
+      "description": "Beside the lower end of the main tow in Pittsfield. 271 Waverly Street, Pittsfield, ME",
+      "services": "Check with the volunteer club for operating hours and snow conditions.",
+      "url": "https://www.pinnacleskiclub.com/"
+    }
+  },
+  "places": {
+    "Main Rope Tow top": {
+      "kind": "station",
+      "coordinates": [
+        44.796022,
+        -69.389744
+      ]
+    }
+  },
+  "roads": [
+    "Hartland Avenue",
+    "Bow Street",
+    "Waverly Street",
+    "Main Street",
+    "Canaan Road"
+  ],
+  "areas": [
+    {
+      "name": "Lodge",
+      "coordinates": [
+        44.795779,
+        -69.38771
+      ]
+    },
+    {
+      "name": "Tow top",
+      "coordinates": [
+        44.796022,
+        -69.389744
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Overview",
+      "target": [
+        -5,
+        4
+      ],
+      "elevation_m": 75.16129032258061,
+      "eye": [
+        252,
+        179,
+        96
+      ],
+      "width_m": 405,
+      "narrow": {
+        "target": [
+          -11,
+          3
+        ],
+        "elevation_m": 80.9677419354839,
+        "eye": [
+          413,
+          242,
+          3
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Base",
+      "target": [
+        67,
+        1
+      ],
+      "elevation_m": 66.77419354838707,
+      "eye": [
+        102,
+        75,
+        52
+      ],
+      "width_m": 171,
+      "icon": "camera"
+    },
+    {
+      "name": "Tow top",
+      "target": [
+        -72,
+        -23
+      ],
+      "elevation_m": 91.29032258064512,
+      "eye": [
+        114,
+        78,
+        50
+      ],
+      "width_m": 184,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        -7,
+        -9
+      ],
+      "elevation_m": 82.25806451612902,
+      "eye": [
+        0,
+        358,
+        1
+      ],
+      "width_m": 448,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        44.796022,
+        -69.389744
+      ],
+      "elevation_m": 97
+    },
+    "base": {
+      "coordinates": [
+        44.795842,
+        -69.388139
+      ],
+      "elevation_m": 73
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/GYX/91,115/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KBGR/observations?limit=500",
+      "label": "NWS Gray and KBGR"
+    }
+  }
+}

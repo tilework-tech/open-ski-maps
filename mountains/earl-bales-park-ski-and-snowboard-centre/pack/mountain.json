@@ -1,0 +1,238 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "earl-bales-park-ski-and-snowboard-centre",
+  "slug": "earl-bales-park-ski-and-snowboard-centre",
+  "name": "Earl Bales Park Ski and Snowboard Centre",
+  "region": "Ice Coast",
+  "state": "Ontario",
+  "country": "CA",
+  "website": "https://www.toronto.ca/explore-enjoy/parks-recreation/program-activities/ice-snow-activities/downhill-skiing-snowboarding-centres/",
+  "center": [
+    43.75309,
+    -79.43047
+  ],
+  "bounds": [
+    -79.50496899426358,
+    43.69908800192607,
+    -79.35597100573642,
+    43.80709199807393
+  ],
+  "timezone": "America/Toronto",
+  "projection": {
+    "origin": [
+      43.75309,
+      -79.43047
+    ],
+    "metersPerDegree": [
+      111107,
+      80538
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 184,
+    "base_m": 142
+  },
+  "stats": {
+    "lifts": 2,
+    "trails": 4,
+    "vertical_m": 42,
+    "trailLength_km": 0.9,
+    "easy": 3,
+    "intermediate": 1,
+    "advanced": 0,
+    "expert": 0,
+    "glades": 0,
+    "areas": 0,
+    "lit": 0,
+    "longestRun_m": 264
+  },
+  "nightSkiing": {
+    "available": null,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Chalet",
+      "point": [
+        -113,
+        59
+      ]
+    },
+    {
+      "name": "Top",
+      "point": [
+        -35,
+        78
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        -1,
+        -16
+      ],
+      "elevation_m": 162.90322580645164,
+      "eye": [
+        436,
+        457,
+        193
+      ],
+      "icon": "peak",
+      "width_m": 826,
+      "narrow": {
+        "target": [
+          -1,
+          -16
+        ],
+        "elevation_m": 162.90322580645164,
+        "eye": [
+          490,
+          408,
+          -355
+        ]
+      }
+    },
+    {
+      "name": "Chalet",
+      "target": [
+        -113,
+        59
+      ],
+      "elevation_m": 180.9677419354839,
+      "eye": [
+        108,
+        180,
+        -161
+      ],
+      "icon": "camera",
+      "width_m": 331
+    },
+    {
+      "name": "Pitch",
+      "target": [
+        -6,
+        0
+      ],
+      "elevation_m": 163.5483870967742,
+      "eye": [
+        50,
+        780,
+        -220
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 1015
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        -6,
+        0
+      ],
+      "elevation_m": 163.5483870967742,
+      "eye": [
+        0,
+        12000,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 15000
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        43.752388,
+        -79.430905
+      ],
+      "elevation_m": 183
+    },
+    "base": {
+      "coordinates": [
+        43.753873,
+        -79.428781
+      ],
+      "elevation_m": 143
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Lidar from NRCan HRDEM. Contains information licensed under the Open Government Licence – Canada",
+      "url": "https://open.canada.ca/data/dataset/957782bf-847c-4644-a757-e383c0057995",
+      "license": "OGL-Canada-2.0"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS",
+      "url": "https://registry.opendata.aws/terrain-tiles/"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimates. Data Source: Environment and Climate Change Canada and NAV CANADA",
+      "url": "https://eccc-msc.github.io/open-data/en/licence/",
+      "license": "ECCC Data Services End-use Licence"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T17:30:00.000Z",
+    "by": "convert/convert.mjs",
+    "osm": "2026-12-27T17:20:00Z",
+    "elevation": [
+      "https://canelevation-dem.s3.ca-central-1.amazonaws.com/hrdem-lidar/TRCA-GTA_2023-1m-dtm.tif"
+    ],
+    "warnings": [
+      "Streams may be incomplete. Terrain analysis is unverified."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

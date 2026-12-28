@@ -1,0 +1,240 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "mount-pisgah",
+  "slug": "mount-pisgah",
+  "name": "Mount Pisgah Ski Center",
+  "region": "Ice Coast",
+  "state": "New York",
+  "country": "US",
+  "website": "https://www.saranaclakeny.gov/mt-pisgah/",
+  "center": [
+    44.34402,
+    -74.12664
+  ],
+  "bounds": [
+    -74.20188360115874,
+    44.29002431965443,
+    -74.05139639884125,
+    44.39801568034557
+  ],
+  "timezone": "America/New_York",
+  "projection": {
+    "origin": [
+      44.34402,
+      -74.12664
+    ],
+    "metersPerDegree": [
+      111120,
+      79741
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 623,
+    "base_m": 540
+  },
+  "stats": {
+    "lifts": 1,
+    "trails": 6,
+    "vertical_m": 83,
+    "trailLength_km": 1.7,
+    "easy": 1,
+    "intermediate": 2,
+    "advanced": 3,
+    "expert": 0,
+    "glades": 0,
+    "areas": 0,
+    "lit": 0,
+    "longestRun_m": 444
+  },
+  "nightSkiing": {
+    "available": null,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Lodge",
+      "point": [
+        75,
+        -174
+      ]
+    },
+    {
+      "name": "Summit",
+      "point": [
+        -102,
+        260
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Overview",
+      "target": [
+        -2,
+        28
+      ],
+      "elevation_m": 568.7096774193549,
+      "eye": [
+        369,
+        550,
+        -781
+      ],
+      "width_m": 1280,
+      "narrow": {
+        "target": [
+          -2,
+          54
+        ],
+        "elevation_m": 580.9677419354839,
+        "eye": [
+          333,
+          497,
+          -706
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Base",
+      "target": [
+        97,
+        -102
+      ],
+      "elevation_m": 539.6774193548388,
+      "eye": [
+        100,
+        149,
+        -212
+      ],
+      "width_m": 347,
+      "icon": "camera"
+    },
+    {
+      "name": "Summit",
+      "target": [
+        -102,
+        260
+      ],
+      "elevation_m": 622.9032258064516,
+      "eye": [
+        109,
+        162,
+        -231
+      ],
+      "width_m": 378,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        -2,
+        54
+      ],
+      "elevation_m": 580.9677419354839,
+      "eye": [
+        0,
+        1166,
+        1
+      ],
+      "width_m": 1458,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        44.34168,
+        -74.127919
+      ],
+      "elevation_m": 623
+    },
+    "base": {
+      "coordinates": [
+        44.344938,
+        -74.125424
+      ],
+      "elevation_m": 540
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/BTV/59,45/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KPBG/observations?limit=500",
+      "label": "NWS Burlington and KPBG"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS Burlington and KPBG",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T15:51:27.869Z",
+    "by": "convert/convert.mjs",
+    "osm": "2026-12-27T15:42:46Z",
+    "elevation": [
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/2014_New_York_Clinton_Essex_Lake_Champlain_QL2_LiDAR/TIFF/USGS_1M_18_x56y491_2014_New_York_Clinton_Essex_Lake_Champlain_QL2_LiDAR.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/2014_New_York_Clinton_Essex_Lake_Champlain_QL2_LiDAR/TIFF/USGS_1M_18_x56y492_2014_New_York_Clinton_Essex_Lake_Champlain_QL2_LiDAR.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/2014_New_York_Clinton_Essex_Lake_Champlain_QL2_LiDAR/TIFF/USGS_1M_18_x57y491_2014_New_York_Clinton_Essex_Lake_Champlain_QL2_LiDAR.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/2014_New_York_Clinton_Essex_Lake_Champlain_QL2_LiDAR/TIFF/USGS_1M_18_x57y492_2014_New_York_Clinton_Essex_Lake_Champlain_QL2_LiDAR.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_FEMA_R2_Northeast_2017/TIFF/USGS_one_meter_x56y492_NY_FEMA_R2_Northeast_2017.tif"
+    ],
+    "warnings": [
+      "Operations and waits are illustrative. Check posted access and closures. Terrain alerts lack field verification."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

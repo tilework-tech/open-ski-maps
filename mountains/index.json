@@ -388,11 +388,11 @@
       -72.98185,
       44.39219
     ],
-    "status": "planned",
+    "status": "live",
     "vertical": 321,
     "trails": 8,
     "lifts": 3,
-    "glades": false,
+    "glades": true,
     "night": false,
     "source": "https://openskimap.org/?obj=a831062068f3e8869567b4e0bd0393ac431c8c46"
   },
@@ -3586,5 +3586,1365 @@
     "glades": false,
     "night": true,
     "source": "https://openskimap.org/?obj=894b95d4687e417cfe7c0f2bb534237dd082eef5"
+  },
+  {
+    "slug": "appalachian-mountain",
+    "name": "Appalachian Ski Mountain",
+    "state": "NC",
+    "region": "NC",
+    "center": [
+      -81.66264,
+      36.17416
+    ],
+    "status": "live",
+    "vertical": 269,
+    "trails": 12,
+    "lifts": 6,
+    "glades": false,
+    "night": true,
+    "source": "https://openskimap.org/?obj=45c30a769886640c84123a241b58455da11d5b23"
+  },
+  {
+    "slug": "campgaw-mountain",
+    "name": "Campgaw Mountain Ski Area",
+    "state": "NJ",
+    "region": "NJ",
+    "center": [
+      -74.1971,
+      41.05938
+    ],
+    "status": "live",
+    "vertical": 246,
+    "trails": 13,
+    "lifts": 5,
+    "glades": false,
+    "night": true,
+    "source": "https://openskimap.org/?obj=d18f425faeb966fb9058e4b67c11a90d96830ecd"
+  },
+  {
+    "slug": "mount-peter",
+    "name": "Mount Peter",
+    "state": "NY",
+    "region": "NY",
+    "center": [
+      -74.29347,
+      41.24675
+    ],
+    "status": "live",
+    "vertical": 279,
+    "trails": 17,
+    "lifts": 5,
+    "glades": false,
+    "night": false,
+    "source": "https://openskimap.org/?obj=21e8d78976e4deca5e1dd1b65d361bafe03b3312"
+  },
+  {
+    "slug": "caledon-ski-club",
+    "name": "Caledon Ski Club",
+    "state": "ON",
+    "region": "ON",
+    "center": [
+      -80.0109,
+      43.8039
+    ],
+    "status": "live",
+    "vertical": 249,
+    "trails": 26,
+    "lifts": 8,
+    "glades": false,
+    "night": false,
+    "source": "https://openskimap.org/?obj=1f1286e5773321b2aeb9c779ade72a813e8444da"
+  },
+  {
+    "slug": "glen-eden",
+    "name": "Glen Eden",
+    "state": "ON",
+    "region": "ON",
+    "center": [
+      -79.94383,
+      43.50407
+    ],
+    "status": "live",
+    "vertical": 285,
+    "trails": 19,
+    "lifts": 6,
+    "glades": false,
+    "night": true,
+    "source": "https://openskimap.org/?obj=1631cab97d0dd91b596676b6c9e7751419854497"
+  },
+  {
+    "slug": "ski-lakeridge",
+    "name": "Ski Lakeridge",
+    "state": "ON",
+    "region": "ON",
+    "center": [
+      -79.05968,
+      44.02942
+    ],
+    "status": "live",
+    "vertical": 249,
+    "trails": 21,
+    "lifts": 6,
+    "glades": false,
+    "night": false,
+    "source": "https://openskimap.org/?obj=83470f9c617bd61f67b64ae1b16ecc44d6c6c5b3"
+  },
+  {
+    "slug": "hermon-mountain",
+    "name": "Hermon Mountain",
+    "state": "ME",
+    "region": "ME",
+    "center": [
+      -68.96002,
+      44.7797
+    ],
+    "status": "live",
+    "vertical": 276,
+    "trails": 19,
+    "lifts": 2,
+    "glades": false,
+    "night": false,
+    "source": "https://openskimap.org/?obj=0c596f613c9148c046391afaf8f91bedd8f03a3d"
+  },
+  {
+    "slug": "ski-bradford",
+    "name": "Ski Bradford",
+    "state": "MA",
+    "region": "MA",
+    "center": [
+      -71.05687,
+      42.74341
+    ],
+    "status": "live",
+    "vertical": 217,
+    "trails": 14,
+    "lifts": 9,
+    "glades": false,
+    "night": false,
+    "source": "https://openskimap.org/?obj=b2986038f4e1e97971a2a06559e3b8d1da63fe52"
+  },
+  {
+    "slug": "veterans-memorial",
+    "name": "Veterans Memorial Ski Area",
+    "state": "NH",
+    "region": "NH",
+    "center": [
+      -71.69112,
+      43.44298
+    ],
+    "status": "live",
+    "vertical": 233,
+    "trails": 19,
+    "lifts": 3,
+    "glades": false,
+    "night": true,
+    "source": "https://openskimap.org/?obj=6e484493acae09d7e2f5cbc717ef37e76a07fa8b"
+  },
+  {
+    "slug": "mcintyre",
+    "name": "McIntyre Ski Area",
+    "state": "NH",
+    "region": "NH",
+    "center": [
+      -71.4405,
+      43.00561
+    ],
+    "status": "live",
+    "vertical": 157,
+    "trails": 27,
+    "lifts": 4,
+    "glades": true,
+    "night": true,
+    "source": "https://openskimap.org/?obj=e7bdf3f0770b5330ef22f507b3c5b445550bd296"
+  },
+  {
+    "slug": "storrs-hill",
+    "name": "Storrs Hill Ski Area",
+    "state": "NH",
+    "region": "NH",
+    "center": [
+      -72.25219,
+      43.63357
+    ],
+    "status": "live",
+    "vertical": 308,
+    "trails": 6,
+    "lifts": 1,
+    "glades": false,
+    "night": true,
+    "source": "https://openskimap.org/?obj=bb0bfca0a88b5e164849d1ecbca1aafd91c3894e"
+  },
+  {
+    "slug": "maple-ski-ridge",
+    "name": "Maple Ski Ridge",
+    "state": "NY",
+    "region": "NY",
+    "center": [
+      -74.03372,
+      42.81596
+    ],
+    "status": "live",
+    "vertical": 272,
+    "trails": 12,
+    "lifts": 4,
+    "glades": true,
+    "night": true,
+    "source": "https://openskimap.org/?obj=d2a1487e12b6070aa90b7b76966675e9498fe0e3"
+  },
+  {
+    "slug": "ski-ward",
+    "name": "Ski Ward",
+    "state": "MA",
+    "region": "MA",
+    "center": [
+      -71.68111,
+      42.30001
+    ],
+    "status": "live",
+    "vertical": 184,
+    "trails": 9,
+    "lifts": 4,
+    "glades": false,
+    "night": true,
+    "source": "https://openskimap.org/?obj=21d9cab45b8cb0fd1a02bc4d6688a63be7513c31"
+  },
+  {
+    "slug": "victor-constant",
+    "name": "Victor Constant Ski Area",
+    "state": "NY",
+    "region": "NY",
+    "center": [
+      -73.98207,
+      41.39288
+    ],
+    "status": "live",
+    "vertical": 509,
+    "trails": 8,
+    "lifts": 2,
+    "glades": false,
+    "night": false,
+    "source": "https://openskimap.org/?obj=9ee72c96d65e73542ad4a5f177454aa86d409755"
+  },
+  {
+    "slug": "mount-greylock-ski-club",
+    "name": "Mount Greylock Ski Club",
+    "state": "MA",
+    "region": "MA",
+    "center": [
+      -73.21409,
+      42.63239
+    ],
+    "status": "live",
+    "vertical": 322,
+    "trails": 6,
+    "lifts": 2,
+    "glades": true,
+    "night": false,
+    "source": "https://openskimap.org/?obj=bbd1a5a248399b7e59caee86a8e0a09103c0467e"
+  },
+  {
+    "slug": "mount-pisgah",
+    "name": "Mount Pisgah Ski Center",
+    "state": "NY",
+    "region": "NY",
+    "center": [
+      -74.12664,
+      44.34402
+    ],
+    "status": "live",
+    "vertical": 272,
+    "trails": 6,
+    "lifts": 1,
+    "glades": true,
+    "night": false,
+    "source": "https://openskimap.org/?obj=8fd506ce399d0940c37c1c7e173e55bfc00b54ed"
+  },
+  {
+    "slug": "proctor",
+    "name": "Proctor Ski Area",
+    "state": "NH",
+    "region": "NH",
+    "center": [
+      -71.83045,
+      43.43085
+    ],
+    "status": "live",
+    "vertical": 417,
+    "trails": 5,
+    "lifts": 2,
+    "glades": false,
+    "night": false,
+    "source": "https://openskimap.org/?obj=26167f9cfa83551ff16d7bed9d32255180d6d022"
+  },
+  {
+    "slug": "abenaki",
+    "name": "Abenaki Ski Area",
+    "state": "NH",
+    "region": "NH",
+    "center": [
+      -71.22644,
+      43.60441
+    ],
+    "status": "live",
+    "vertical": 203,
+    "trails": 7,
+    "lifts": 2,
+    "glades": true,
+    "night": false,
+    "source": "https://openskimap.org/?obj=65364ea6d1ee8b6e5e53104c3e25238491c45708"
+  },
+  {
+    "slug": "dry-hill",
+    "name": "Dry Hill Ski Area",
+    "state": "NY",
+    "region": "NY",
+    "center": [
+      -75.90187,
+      43.92974
+    ],
+    "status": "live",
+    "vertical": 285,
+    "trails": 10,
+    "lifts": 3,
+    "glades": false,
+    "night": false,
+    "source": "https://openskimap.org/?obj=3fb23f87d6ef57e78baa11cce0d3bf8945e945d4"
+  },
+  {
+    "slug": "kanc-recreation-area",
+    "name": "Kanc Recreation Area",
+    "state": "NH",
+    "region": "NH",
+    "center": [
+      -71.66288,
+      44.05381
+    ],
+    "status": "live",
+    "vertical": 246,
+    "trails": 9,
+    "lifts": 1,
+    "glades": false,
+    "night": false,
+    "source": "https://openskimap.org/?obj=dbbf682650a8708b19691cecfda24e6d7e68d60d"
+  },
+  {
+    "slug": "baker-mountain",
+    "name": "Baker Mountain Ski Area",
+    "state": "ME",
+    "region": "ME",
+    "center": [
+      -69.90947,
+      45.08693
+    ],
+    "status": "live",
+    "vertical": 423,
+    "trails": 5,
+    "lifts": 1,
+    "glades": false,
+    "night": false,
+    "source": "https://openskimap.org/?obj=696b431eb56cd16b75b95eeee2390e78b2317b3d"
+  },
+  {
+    "slug": "mount-jefferson",
+    "name": "Mount Jefferson Ski Area",
+    "state": "ME",
+    "region": "ME",
+    "center": [
+      -68.31438,
+      45.35433
+    ],
+    "status": "live",
+    "vertical": 335,
+    "trails": 10,
+    "lifts": 1,
+    "glades": false,
+    "night": false,
+    "source": "https://openskimap.org/?obj=e51aed942d36ae333de761a4ccb91541ea6da851"
+  },
+  {
+    "slug": "spring-mountain",
+    "name": "Spring Mountain Ski Area",
+    "state": "PA",
+    "region": "PA",
+    "center": [
+      -75.4536,
+      40.27075
+    ],
+    "status": "live",
+    "vertical": 344,
+    "trails": 8,
+    "lifts": 4,
+    "glades": true,
+    "night": false,
+    "source": "https://openskimap.org/?obj=47d1fa18b3f1d3f92c6388cac59dd919c8d20784"
+  },
+  {
+    "slug": "mont-chilly",
+    "name": "Mont Chilly",
+    "state": "QC",
+    "region": "QC",
+    "center": [
+      -76.74629,
+      45.9147
+    ],
+    "status": "live",
+    "vertical": 400,
+    "trails": 11,
+    "lifts": 1,
+    "glades": true,
+    "night": false,
+    "source": "https://openskimap.org/?obj=553901ddad4ce448f11f0a12678d3f1b7d367953"
+  },
+  {
+    "slug": "mont-sauvage",
+    "name": "Mont Sauvage",
+    "state": "QC",
+    "region": "QC",
+    "center": [
+      -74.16845,
+      45.98954
+    ],
+    "status": "live",
+    "vertical": 417,
+    "trails": 11,
+    "lifts": 1,
+    "glades": true,
+    "night": false,
+    "source": "https://openskimap.org/?obj=07e14b42542a57917a2ed0b9a5c0082a3465e659"
+  },
+  {
+    "slug": "ski-mont-avalanche",
+    "name": "Ski Mont Avalanche",
+    "state": "QC",
+    "region": "QC",
+    "center": [
+      -74.3472,
+      45.96771
+    ],
+    "status": "live",
+    "vertical": 417,
+    "trails": 8,
+    "lifts": 1,
+    "glades": true,
+    "night": false,
+    "source": "https://openskimap.org/?obj=9a3492a9ce1cdf8b4ec9ac64662599bf303ff463"
+  },
+  {
+    "slug": "centre-de-plein-air-de-la-haute-gaspesie",
+    "name": "Centre de plein air de la Haute-Gaspésie",
+    "state": "QC",
+    "region": "QC",
+    "center": [
+      -66.52293,
+      49.09492
+    ],
+    "status": "live",
+    "vertical": 459,
+    "trails": 14,
+    "lifts": 1,
+    "glades": false,
+    "night": false,
+    "source": "https://openskimap.org/?obj=7e85605f63344637cdb4740f15c2b9ddc9a5aa7e"
+  },
+  {
+    "slug": "mont-biencourt",
+    "name": "Mont Biencourt",
+    "state": "QC",
+    "region": "QC",
+    "center": [
+      -68.56963,
+      47.99253
+    ],
+    "status": "live",
+    "vertical": 446,
+    "trails": 10,
+    "lifts": 2,
+    "glades": false,
+    "night": false,
+    "source": "https://openskimap.org/?obj=9875e84a7051d0f30a5c8f41a7ac5f8922e059d4"
+  },
+  {
+    "slug": "petit-chamonix",
+    "name": "Petit Chamonix",
+    "state": "QC",
+    "region": "QC",
+    "center": [
+      -66.95601,
+      47.97487
+    ],
+    "status": "live",
+    "vertical": 344,
+    "trails": 14,
+    "lifts": 2,
+    "glades": true,
+    "night": false,
+    "source": "https://openskimap.org/?obj=c7d0453683e10a9aa39677a560fc1454093471a1"
+  },
+  {
+    "slug": "skaneateles-ski-club",
+    "name": "Skaneateles Ski Club",
+    "state": "NY",
+    "region": "NY",
+    "center": [
+      -76.33189,
+      42.91564
+    ],
+    "status": "live",
+    "vertical": 315,
+    "trails": 7,
+    "lifts": 3,
+    "glades": false,
+    "night": false,
+    "source": "https://openskimap.org/?obj=db3f3218e439bdba07b25aedcdc9087403d764e6"
+  },
+  {
+    "slug": "spruce-mountain-ski-slope",
+    "name": "Spruce Mountain Ski Slope",
+    "state": "ME",
+    "region": "ME",
+    "center": [
+      -70.20528,
+      44.47733
+    ],
+    "status": "live",
+    "vertical": 246,
+    "trails": 10,
+    "lifts": 3,
+    "glades": false,
+    "night": false,
+    "source": "https://openskimap.org/?obj=13782f55dc4ba0d92ee1076313f9f2b418d72c30"
+  },
+  {
+    "slug": "val-bialas",
+    "name": "Val Bialas Ski Center",
+    "state": "NY",
+    "region": "NY",
+    "center": [
+      -75.24995,
+      43.08451
+    ],
+    "status": "live",
+    "vertical": 249,
+    "trails": 8,
+    "lifts": 2,
+    "glades": true,
+    "night": false,
+    "source": "https://openskimap.org/?obj=96945a8a8c1bb97d6b14bcd96aef13eb356920b5"
+  },
+  {
+    "slug": "centre-de-ski-saint-georges",
+    "name": "Centre de ski Saint-Georges",
+    "state": "QC",
+    "region": "QC",
+    "center": [
+      -70.66383,
+      46.139
+    ],
+    "status": "live",
+    "vertical": 282,
+    "trails": 12,
+    "lifts": 3,
+    "glades": true,
+    "night": false,
+    "source": "https://openskimap.org/?obj=3fb02db94c84f30f1c4ff934a5cef589f242cf0e"
+  },
+  {
+    "slug": "mont-apic",
+    "name": "Mont Apic",
+    "state": "QC",
+    "region": "QC",
+    "center": [
+      -71.66761,
+      46.22761
+    ],
+    "status": "live",
+    "vertical": 285,
+    "trails": 9,
+    "lifts": 3,
+    "glades": false,
+    "night": false,
+    "source": "https://openskimap.org/?obj=b3df30d3b8bd08ab333332865b514051f095f0e1"
+  },
+  {
+    "slug": "station-de-ski-du-mont-bellevue",
+    "name": "Station de ski du Mont-Bellevue",
+    "state": "QC",
+    "region": "QC",
+    "center": [
+      -71.91147,
+      45.38272
+    ],
+    "status": "live",
+    "vertical": 266,
+    "trails": 12,
+    "lifts": 2,
+    "glades": false,
+    "night": true,
+    "source": "https://openskimap.org/?obj=4a45fbf1ba464c3d72773d83f05d234ca441fae9"
+  },
+  {
+    "slug": "brantling-ski-slopes",
+    "name": "Brantling Ski Slopes",
+    "state": "NY",
+    "region": "NY",
+    "center": [
+      -77.067,
+      43.14911
+    ],
+    "status": "live",
+    "vertical": 197,
+    "trails": 9,
+    "lifts": 6,
+    "glades": false,
+    "night": true,
+    "source": "https://openskimap.org/?obj=76094e91f6e363312d14eee416efd62dc6ac969f"
+  },
+  {
+    "slug": "mystic-mountain",
+    "name": "Mystic Mountain Ski Area",
+    "state": "PA",
+    "region": "PA",
+    "center": [
+      -79.54905,
+      39.81421
+    ],
+    "status": "live",
+    "vertical": 299,
+    "trails": 5,
+    "lifts": 1,
+    "glades": false,
+    "night": false,
+    "source": "https://openskimap.org/?obj=ae853923be9d5a078c753b4d02f0995016b7d1ed"
+  },
+  {
+    "slug": "villa-roma",
+    "name": "Villa Roma Ski Area",
+    "state": "NY",
+    "region": "NY",
+    "center": [
+      -74.97101,
+      41.76338
+    ],
+    "status": "live",
+    "vertical": 190,
+    "trails": 6,
+    "lifts": 1,
+    "glades": false,
+    "night": false,
+    "source": "https://openskimap.org/?obj=aa327edb54fb9f94c76350bd8c8ec9b9de7bc142"
+  },
+  {
+    "slug": "mont-chalco",
+    "name": "Mont Chalco",
+    "state": "QC",
+    "region": "QC",
+    "center": [
+      -74.3033,
+      49.91194
+    ],
+    "status": "live",
+    "vertical": 266,
+    "trails": 13,
+    "lifts": 2,
+    "glades": false,
+    "night": false,
+    "source": "https://openskimap.org/?obj=2bfb6ce8a74a70e840d911beee5e4a0968893494"
+  },
+  {
+    "slug": "mont-fortin",
+    "name": "Mont Fortin",
+    "state": "QC",
+    "region": "QC",
+    "center": [
+      -71.22581,
+      48.43589
+    ],
+    "status": "live",
+    "vertical": 295,
+    "trails": 11,
+    "lifts": 4,
+    "glades": false,
+    "night": true,
+    "source": "https://openskimap.org/?obj=6293c938ad10c4ac3ec059c007ad3501ef866401"
+  },
+  {
+    "slug": "tobo-ski",
+    "name": "Tobo-Ski",
+    "state": "QC",
+    "region": "QC",
+    "center": [
+      -72.50285,
+      48.59142
+    ],
+    "status": "live",
+    "vertical": 243,
+    "trails": 7,
+    "lifts": 2,
+    "glades": false,
+    "night": false,
+    "source": "https://openskimap.org/?obj=e93006f2a26ea48f580ed3166d35845f4559eb92"
+  },
+  {
+    "slug": "campton-mountain",
+    "name": "Campton Mountain",
+    "state": "NH",
+    "region": "NH",
+    "center": [
+      -71.60984,
+      43.86631
+    ],
+    "status": "live",
+    "vertical": 308,
+    "trails": 4,
+    "lifts": 2,
+    "glades": true,
+    "night": false,
+    "source": "https://openskimap.org/?obj=fab1ca1fb96ba1364b6ececfe6400432effeeffc"
+  },
+  {
+    "slug": "newcomb-ski-slope",
+    "name": "Newcomb Ski Slope",
+    "state": "NY",
+    "region": "NY",
+    "center": [
+      -74.17569,
+      43.96002
+    ],
+    "status": "live",
+    "vertical": 164,
+    "trails": 2,
+    "lifts": 1,
+    "glades": true,
+    "night": false,
+    "source": "https://openskimap.org/?obj=abd91cf30b54a8a8c853d8237e644cf22c0bb20a"
+  },
+  {
+    "slug": "red-hill-outing-club",
+    "name": "Red Hill Outing Club",
+    "state": "NH",
+    "region": "NH",
+    "center": [
+      -71.41771,
+      43.74875
+    ],
+    "status": "live",
+    "vertical": 213,
+    "trails": 4,
+    "lifts": 1,
+    "glades": false,
+    "night": false,
+    "source": "https://openskimap.org/?obj=7a85a2e5f3d776fba9dbc862aae5d60f7bfe09b7"
+  },
+  {
+    "slug": "hockley-valley",
+    "name": "Hockley Valley Resort",
+    "state": "ON",
+    "region": "ON",
+    "center": [
+      -80.04785,
+      43.97532
+    ],
+    "status": "live",
+    "vertical": 226,
+    "trails": 17,
+    "lifts": 4,
+    "glades": false,
+    "night": false,
+    "source": "https://openskimap.org/?obj=c734de639710750e1b338f9d173779f6224e56a2"
+  },
+  {
+    "slug": "mount-pakenham-ski-hill",
+    "name": "Mount Pakenham Ski Hill",
+    "state": "ON",
+    "region": "ON",
+    "center": [
+      -76.33341,
+      45.32169
+    ],
+    "status": "live",
+    "vertical": 262,
+    "trails": 15,
+    "lifts": 6,
+    "glades": true,
+    "night": true,
+    "source": "https://openskimap.org/?obj=0d449f3cdbb9e3b90c55031f3c7698e78cb3d51a"
+  },
+  {
+    "slug": "sir-sams",
+    "name": "Sir Sam's",
+    "state": "ON",
+    "region": "ON",
+    "center": [
+      -78.48498,
+      45.12771
+    ],
+    "status": "live",
+    "vertical": 266,
+    "trails": 17,
+    "lifts": 3,
+    "glades": false,
+    "night": false,
+    "source": "https://openskimap.org/?obj=cd69fd6a8474e538f8292dcbefb3338147ca5b28"
+  },
+  {
+    "slug": "club-ski-beauce",
+    "name": "Club ski Beauce",
+    "state": "QC",
+    "region": "QC",
+    "center": [
+      -70.9316,
+      46.37004
+    ],
+    "status": "live",
+    "vertical": 230,
+    "trails": 9,
+    "lifts": 1,
+    "glades": false,
+    "night": true,
+    "source": "https://openskimap.org/?obj=ec180c43d4e0b9105ea8c02e3691b74e5860fcc1"
+  },
+  {
+    "slug": "station-touristique-baie-des-sables",
+    "name": "Station touristique Baie-des-Sables",
+    "state": "QC",
+    "region": "QC",
+    "center": [
+      -70.9327,
+      45.58808
+    ],
+    "status": "live",
+    "vertical": 164,
+    "trails": 9,
+    "lifts": 1,
+    "glades": true,
+    "night": false,
+    "source": "https://openskimap.org/?obj=34b1394a7aeaa9d090768c1fc7f7832e420ca7f0"
+  },
+  {
+    "slug": "vallee-du-parc",
+    "name": "Vallée du Parc",
+    "state": "QC",
+    "region": "QC",
+    "center": [
+      -72.80041,
+      46.61495
+    ],
+    "status": "live",
+    "vertical": 489,
+    "trails": 3,
+    "lifts": 3,
+    "glades": false,
+    "night": false,
+    "source": "https://openskimap.org/?obj=a721fb015778a4abcca08eeb80ea1ec6a194725d"
+  },
+  {
+    "slug": "laurentian-ski-hill",
+    "name": "Laurentian Ski Hill",
+    "state": "ON",
+    "region": "ON",
+    "center": [
+      -79.43208,
+      46.33501
+    ],
+    "status": "live",
+    "vertical": 318,
+    "trails": 11,
+    "lifts": 3,
+    "glades": true,
+    "night": false,
+    "source": "https://openskimap.org/?obj=bd54d7848b7f8cf32a25af7bc8220e338fad4e3d"
+  },
+  {
+    "slug": "mount-dufour",
+    "name": "Mount Dufour",
+    "state": "ON",
+    "region": "ON",
+    "center": [
+      -82.63489,
+      46.38747
+    ],
+    "status": "live",
+    "vertical": 331,
+    "trails": 7,
+    "lifts": 2,
+    "glades": false,
+    "night": false,
+    "source": "https://openskimap.org/?obj=5b716b7e030bfc0901da4b14ddb66aa7076cc53e"
+  },
+  {
+    "slug": "tri-town-ski-and-snowboard-village",
+    "name": "Tri Town Ski and Snowboard Village",
+    "state": "ON",
+    "region": "ON",
+    "center": [
+      -79.5733,
+      47.36133
+    ],
+    "status": "live",
+    "vertical": 325,
+    "trails": 16,
+    "lifts": 2,
+    "glades": false,
+    "night": false,
+    "source": "https://openskimap.org/?obj=c3ecd8e7e4e7c20c3be8b0fb4546d02a01892b88"
+  },
+  {
+    "slug": "adanac-ski-hill",
+    "name": "Adanac Ski Hill",
+    "state": "ON",
+    "region": "ON",
+    "center": [
+      -80.96034,
+      46.50883
+    ],
+    "status": "live",
+    "vertical": 236,
+    "trails": 9,
+    "lifts": 2,
+    "glades": true,
+    "night": true,
+    "source": "https://openskimap.org/?obj=2f994ec6dd4765cd84af21c96e0755597c1c6d9c"
+  },
+  {
+    "slug": "boler-mountain-london-ski-club",
+    "name": "Boler Mountain (London Ski Club)",
+    "state": "ON",
+    "region": "ON",
+    "center": [
+      -81.33767,
+      42.94474
+    ],
+    "status": "live",
+    "vertical": 210,
+    "trails": 15,
+    "lifts": 4,
+    "glades": false,
+    "night": false,
+    "source": "https://openskimap.org/?obj=ade37f3d041813ac8f2aced5687dafa655383556"
+  },
+  {
+    "slug": "chicopee",
+    "name": "Chicopee",
+    "state": "ON",
+    "region": "ON",
+    "center": [
+      -80.42029,
+      43.4345
+    ],
+    "status": "live",
+    "vertical": 184,
+    "trails": 14,
+    "lifts": 6,
+    "glades": false,
+    "night": true,
+    "source": "https://openskimap.org/?obj=01c4587c49e1b4ff2cea333fbd4766b2d8b8f585"
+  },
+  {
+    "slug": "beartown",
+    "name": "Beartown Ski Area",
+    "state": "NY",
+    "region": "NY",
+    "center": [
+      -73.5837,
+      44.76407
+    ],
+    "status": "live",
+    "vertical": 131,
+    "trails": 5,
+    "lifts": 2,
+    "glades": false,
+    "night": false,
+    "source": "https://openskimap.org/?obj=4a0e64e482907f28ef9aab3c996a6d15882010e6"
+  },
+  {
+    "slug": "pinnacle-ski-club",
+    "name": "Pinnacle Ski Club",
+    "state": "ME",
+    "region": "ME",
+    "center": [
+      -69.38867,
+      44.79577
+    ],
+    "status": "live",
+    "vertical": 102,
+    "trails": 7,
+    "lifts": 2,
+    "glades": false,
+    "night": false,
+    "source": "https://openskimap.org/?obj=73ab275d91d59c2699fc43030a5f81b818cc75b6"
+  },
+  {
+    "slug": "quarry-road-trails",
+    "name": "Quarry Road Trails",
+    "state": "ME",
+    "region": "ME",
+    "center": [
+      -69.65694,
+      44.5836
+    ],
+    "status": "live",
+    "vertical": 79,
+    "trails": 2,
+    "lifts": 1,
+    "glades": true,
+    "night": false,
+    "source": "https://openskimap.org/?obj=09a2064b83c2b28a8cf907c92038b5aaee06049f"
+  },
+  {
+    "slug": "boyce-park",
+    "name": "Boyce Park Ski Area",
+    "state": "PA",
+    "region": "PA",
+    "center": [
+      -79.74863,
+      40.45981
+    ],
+    "status": "live",
+    "vertical": 161,
+    "trails": 6,
+    "lifts": 2,
+    "glades": false,
+    "night": false,
+    "source": "https://openskimap.org/?obj=c118c96cc5075062633acc5f36a563e600ed347f"
+  },
+  {
+    "slug": "saw-creek-estates",
+    "name": "Saw Creek Estates Ski Area",
+    "state": "PA",
+    "region": "PA",
+    "center": [
+      -75.0503,
+      41.12679
+    ],
+    "status": "live",
+    "vertical": 184,
+    "trails": 6,
+    "lifts": 1,
+    "glades": false,
+    "night": false,
+    "source": "https://openskimap.org/?obj=158c669295c7409986fca606599a514559fd1a9e"
+  },
+  {
+    "slug": "the-hideout",
+    "name": "The Hideout",
+    "state": "PA",
+    "region": "PA",
+    "center": [
+      -75.35792,
+      41.43098
+    ],
+    "status": "live",
+    "vertical": 131,
+    "trails": 5,
+    "lifts": 2,
+    "glades": false,
+    "night": false,
+    "source": "https://openskimap.org/?obj=9c6d5e7496d30ae94bf1807226ec7a3162bea82a"
+  },
+  {
+    "slug": "centre-de-plein-air-de-levis",
+    "name": "Centre de plein air de Lévis",
+    "state": "QC",
+    "region": "QC",
+    "center": [
+      -71.15858,
+      46.82079
+    ],
+    "status": "live",
+    "vertical": 128,
+    "trails": 9,
+    "lifts": 2,
+    "glades": true,
+    "night": false,
+    "source": "https://openskimap.org/?obj=683b4174b1438da4f496e3a0edbefa057b17900e"
+  },
+  {
+    "slug": "do-mi-ski",
+    "name": "Do-Mi-Ski Ski Area",
+    "state": "QC",
+    "region": "QC",
+    "center": [
+      -72.23692,
+      48.89278
+    ],
+    "status": "live",
+    "vertical": 157,
+    "trails": 6,
+    "lifts": 1,
+    "glades": false,
+    "night": false,
+    "source": "https://openskimap.org/?obj=5a808a79cf29a9f6c8e66a6bf3d669c9482cd44d"
+  },
+  {
+    "slug": "mont-villa-saguenay",
+    "name": "Mont Villa Saguenay",
+    "state": "QC",
+    "region": "QC",
+    "center": [
+      -71.63082,
+      48.54748
+    ],
+    "status": "live",
+    "vertical": 177,
+    "trails": 5,
+    "lifts": 2,
+    "glades": false,
+    "night": false,
+    "source": "https://openskimap.org/?obj=ea0116f7205a258a2201709d3736650ae7d01145"
+  },
+  {
+    "slug": "boogie-mountain",
+    "name": "Boogie Mountain",
+    "state": "ON",
+    "region": "ON",
+    "center": [
+      -81.77438,
+      46.23915
+    ],
+    "status": "live",
+    "vertical": 187,
+    "trails": 11,
+    "lifts": 1,
+    "glades": false,
+    "night": false,
+    "source": "https://openskimap.org/?obj=dbd8bc2c95b97cbeea2dc29eead9b124d9817a9a"
+  },
+  {
+    "slug": "loch-lomond",
+    "name": "Loch Lomond",
+    "state": "ON",
+    "region": "ON",
+    "center": [
+      -89.34783,
+      48.29253
+    ],
+    "status": "live",
+    "vertical": 597,
+    "trails": 22,
+    "lifts": 3,
+    "glades": true,
+    "night": true,
+    "source": "https://openskimap.org/?obj=5795ddd47e05fd5a3d36ff4d9f8ae27b95c3efe1"
+  },
+  {
+    "slug": "mount-baldy",
+    "name": "Mount Baldy",
+    "state": "ON",
+    "region": "ON",
+    "center": [
+      -89.12829,
+      48.5416
+    ],
+    "status": "live",
+    "vertical": 463,
+    "trails": 10,
+    "lifts": 3,
+    "glades": false,
+    "night": false,
+    "source": "https://openskimap.org/?obj=6743030235c4f2386928e0951479efd836730cf4"
+  },
+  {
+    "slug": "arrowhead-recreation-area",
+    "name": "Arrowhead Recreation Area",
+    "state": "NH",
+    "region": "NH",
+    "center": [
+      -72.33143,
+      43.35996
+    ],
+    "status": "live",
+    "vertical": 157,
+    "trails": 2,
+    "lifts": 1,
+    "glades": true,
+    "night": true,
+    "source": "https://openskimap.org/?obj=bd9f8a1480dde17338b2986a01a67ac07ba5c423"
+  },
+  {
+    "slug": "brattleboro-ski-hill",
+    "name": "Brattleboro Ski Hill",
+    "state": "VT",
+    "region": "VT",
+    "center": [
+      -72.58579,
+      42.84642
+    ],
+    "status": "live",
+    "vertical": 164,
+    "trails": 2,
+    "lifts": 1,
+    "glades": false,
+    "night": false,
+    "source": "https://openskimap.org/?obj=be32ac87335fd3796d6d0ccb855519533b9f3fb5"
+  },
+  {
+    "slug": "powderhouse-hill",
+    "name": "Powderhouse Hill Ski Area",
+    "state": "ME",
+    "region": "ME",
+    "center": [
+      -70.80219,
+      43.23614
+    ],
+    "status": "live",
+    "vertical": 135,
+    "trails": 3,
+    "lifts": 1,
+    "glades": false,
+    "night": false,
+    "source": "https://openskimap.org/?obj=1f30ef3cccab444b58598a6748fbb3bb0bc5421c"
+  },
+  {
+    "slug": "earl-bales-park-ski-and-snowboard-centre",
+    "name": "Earl Bales Park Ski and Snowboard Centre",
+    "state": "ON",
+    "region": "ON",
+    "center": [
+      -79.43047,
+      43.75309
+    ],
+    "status": "live",
+    "vertical": 138,
+    "trails": 4,
+    "lifts": 2,
+    "glades": false,
+    "night": false,
+    "source": "https://openskimap.org/?obj=84127fdc1df81ec59c1ea056e89837dd5726c0ac"
+  },
+  {
+    "slug": "lively-ski-hill",
+    "name": "Lively Ski Hill",
+    "state": "ON",
+    "region": "ON",
+    "center": [
+      -81.14296,
+      46.43168
+    ],
+    "status": "live",
+    "vertical": 148,
+    "trails": 4,
+    "lifts": 1,
+    "glades": false,
+    "night": false,
+    "source": "https://openskimap.org/?obj=07dc9cb13be3744ece9d82951837ee9fda17c52e"
+  },
+  {
+    "slug": "uplands-ski-centre",
+    "name": "Uplands Ski Centre",
+    "state": "ON",
+    "region": "ON",
+    "center": [
+      -79.43931,
+      43.8255
+    ],
+    "status": "live",
+    "vertical": 95,
+    "trails": 4,
+    "lifts": 2,
+    "glades": false,
+    "night": false,
+    "source": "https://openskimap.org/?obj=15fde09344c1b0a4f27604ca75dd9a2b2987ab47"
+  },
+  {
+    "slug": "kiwissa-ski-hill",
+    "name": "Kiwissa Ski Hill",
+    "state": "ON",
+    "region": "ON",
+    "center": [
+      -85.85136,
+      49.13291
+    ],
+    "status": "live",
+    "vertical": 312,
+    "trails": 12,
+    "lifts": 2,
+    "glades": false,
+    "night": false,
+    "source": "https://openskimap.org/?obj=1f0c7039052211adb6c8f43fef01f65443f1189c"
+  },
+  {
+    "slug": "mount-evergreen",
+    "name": "Mount Evergreen",
+    "state": "ON",
+    "region": "ON",
+    "center": [
+      -94.41194,
+      49.79144
+    ],
+    "status": "live",
+    "vertical": 164,
+    "trails": 17,
+    "lifts": 3,
+    "glades": false,
+    "night": false,
+    "source": "https://openskimap.org/?obj=32c5d0b6f38f7665a45659b3331142d2db0d6961"
+  },
+  {
+    "slug": "northern-lights-ski-club",
+    "name": "Northern Lights Ski Club",
+    "state": "NL",
+    "region": "NL",
+    "center": [
+      -64.0195,
+      53.5229
+    ],
+    "status": "live",
+    "vertical": 318,
+    "trails": 5,
+    "lifts": 1,
+    "glades": false,
+    "night": false,
+    "source": "https://openskimap.org/?obj=5acf6bd0bf4d982b8d2f32ce5e6eeee06ab50127"
+  },
+  {
+    "slug": "boston-mills",
+    "name": "Boston Mills Ski Resort",
+    "state": "OH",
+    "region": "OH",
+    "center": [
+      -81.56544,
+      41.26443
+    ],
+    "status": "live",
+    "vertical": 207,
+    "trails": 7,
+    "lifts": 7,
+    "glades": true,
+    "night": true,
+    "source": "https://openskimap.org/?obj=cd7f28de9a4b85aff0761e9af449c5e6c9626168"
+  },
+  {
+    "slug": "brandywine",
+    "name": "Brandywine Ski Resort",
+    "state": "OH",
+    "region": "OH",
+    "center": [
+      -81.55531,
+      41.28385
+    ],
+    "status": "live",
+    "vertical": 194,
+    "trails": 9,
+    "lifts": 7,
+    "glades": false,
+    "night": false,
+    "source": "https://openskimap.org/?obj=abc97db78f6238663faf95a23b1bce2f4f6bf1c6"
+  },
+  {
+    "slug": "snow-trails",
+    "name": "Snow Trails",
+    "state": "OH",
+    "region": "OH",
+    "center": [
+      -82.50187,
+      40.67107
+    ],
+    "status": "live",
+    "vertical": 233,
+    "trails": 13,
+    "lifts": 7,
+    "glades": false,
+    "night": true,
+    "source": "https://openskimap.org/?obj=bb8eac4da688c57e39371f6370762ee93e051a08"
   }
 ]

@@ -1,0 +1,246 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "mcintyre",
+  "slug": "mcintyre",
+  "name": "McIntyre Ski Area",
+  "region": "Ice Coast",
+  "state": "New Hampshire",
+  "country": "US",
+  "website": "https://www.mcintyreskiarea.com/",
+  "center": [
+    43.00561,
+    -71.4405
+  ],
+  "bounds": [
+    -71.5140889322246,
+    42.951601196565036,
+    -71.3669110677754,
+    43.05961880343496
+  ],
+  "timezone": "America/New_York",
+  "projection": {
+    "origin": [
+      43.00561,
+      -71.4405
+    ],
+    "metersPerDegree": [
+      111093,
+      81534
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 155,
+    "base_m": 107
+  },
+  "stats": {
+    "lifts": 4,
+    "trails": 27,
+    "vertical_m": 48,
+    "trailLength_km": 2.3,
+    "easy": 12,
+    "intermediate": 6,
+    "advanced": 0,
+    "expert": 0,
+    "glades": 1,
+    "areas": 1,
+    "lit": 22,
+    "longestRun_m": 354
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Base",
+      "point": [
+        -58,
+        -107
+      ]
+    },
+    {
+      "name": "Summit",
+      "point": [
+        132,
+        204
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "McIntyre",
+      "target": [
+        28,
+        43
+      ],
+      "elevation_m": 130.64516129032256,
+      "eye": [
+        -360,
+        350,
+        -487
+      ],
+      "width_m": 874,
+      "narrow": {
+        "target": [
+          11,
+          43
+        ],
+        "elevation_m": 130.64516129032256,
+        "eye": [
+          -234,
+          473,
+          -677
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Base",
+      "target": [
+        28,
+        -117
+      ],
+      "elevation_m": 96.45161290322585,
+      "eye": [
+        -100,
+        210,
+        -330
+      ],
+      "width_m": 505,
+      "icon": "camera"
+    },
+    {
+      "name": "Summit",
+      "target": [
+        28,
+        43
+      ],
+      "elevation_m": 130.64516129032256,
+      "eye": [
+        360,
+        350,
+        487
+      ],
+      "width_m": 874,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        28,
+        43
+      ],
+      "elevation_m": 130.64516129032256,
+      "eye": [
+        0,
+        716,
+        -1
+      ],
+      "width_m": 895,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        43.003774,
+        -71.438881
+      ],
+      "elevation_m": 155
+    },
+    "base": {
+      "coordinates": [
+        43.006024,
+        -71.440929
+      ],
+      "elevation_m": 107
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/GYX/39,21/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KMHT/observations?limit=500",
+      "label": "NWS Gray and KMHT"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Forest gaps filled from ESA WorldCover 2021 v200",
+      "url": "https://esa-worldcover.org/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS Gray and KMHT",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T15:49:17.152Z",
+    "by": "convert/convert.mjs",
+    "osm": "2026-12-27T15:42:46Z",
+    "elevation": [
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_Coastal_2019_B19/TIFF/USGS_1M_19_x29y478_NH_Coastal_2019_B19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_Coastal_2019_B19/TIFF/USGS_1M_19_x29y476_NH_Coastal_2019_B19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_Coastal_2019_B19/TIFF/USGS_1M_19_x29y477_NH_Coastal_2019_B19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_Coastal_2019_B19/TIFF/USGS_1M_19_x30y476_NH_Coastal_2019_B19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_Coastal_2019_B19/TIFF/USGS_1M_19_x30y478_NH_Coastal_2019_B19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_Coastal_2019_B19/TIFF/USGS_1M_19_x30y477_NH_Coastal_2019_B19.tif"
+    ],
+    "warnings": [
+      "Operations and waits are illustrative. Check posted access and closures. Terrain alerts lack field verification."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

@@ -1,0 +1,181 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "club-ski-beauce",
+  "name": "Club ski Beauce",
+  "slug": "club-ski-beauce",
+  "region": "Ice Coast",
+  "state": "Québec",
+  "country": "CA",
+  "website": "https://www.clubskibeauce.com/",
+  "center": [
+    46.37004,
+    -70.9316
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -70.93414,
+    46.36844,
+    -70.92902,
+    46.37193
+  ],
+  "elevation": {
+    "summit_m": 225,
+    "base_m": 155
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "lifts": {
+    "398076706": {
+      "name": "Poma",
+      "archetype": "surface",
+      "surface": "platter",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "lodges": {
+    "936870668": {
+      "name": "Chalet du Club ski Beauce",
+      "description": "At the Poma base beside the ticket office.",
+      "dining": "Cafeteria, upstairs bar and basement shop.",
+      "services": "536, chemin de l’Écore Sud · Vallée-Jonction",
+      "url": "https://www.clubskibeauce.com/"
+    }
+  },
+  "places": {
+    "Sommet": {
+      "kind": "station",
+      "coordinates": [
+        46.36905,
+        -70.932419
+      ]
+    }
+  },
+  "roads": [
+    "Rue Principale",
+    "Boulevard du Cap",
+    "Route du Président-Kennedy",
+    "Chemin de l'Écore Nord",
+    "Route des Érables",
+    "Route 173 Nord",
+    "Route 112",
+    "Rue du Pont",
+    "Route 112 Ouest",
+    "Route 112 Est",
+    "Chemin de l'Écore Sud"
+  ],
+  "areas": [
+    {
+      "name": "Chalet",
+      "coordinates": [
+        46.371731,
+        -70.929495
+      ]
+    },
+    {
+      "name": "Summit",
+      "coordinates": [
+        46.36905,
+        -70.932419
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        21,
+        -29
+      ],
+      "elevation_m": 158.38709677419354,
+      "eye": [
+        606,
+        427,
+        -350
+      ],
+      "icon": "peak",
+      "width_m": 1025,
+      "narrow": {
+        "target": [
+          17,
+          -45
+        ],
+        "elevation_m": 154.5161290322581,
+        "eye": [
+          609,
+          457,
+          -352
+        ]
+      }
+    },
+    {
+      "name": "Chalet",
+      "target": [
+        160,
+        -190
+      ],
+      "elevation_m": 156.4516129032258,
+      "eye": [
+        163,
+        150,
+        119
+      ],
+      "icon": "camera",
+      "width_m": 314
+    },
+    {
+      "name": "Pitch",
+      "target": [
+        -8,
+        -15
+      ],
+      "elevation_m": 191.93548387096774,
+      "eye": [
+        0,
+        1050,
+        195
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 1335
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        -8,
+        -15
+      ],
+      "elevation_m": 191.93548387096774,
+      "eye": [
+        0,
+        4600,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 5750
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        46.36905,
+        -70.932419
+      ],
+      "elevation_m": 225
+    },
+    "base": {
+      "coordinates": [
+        46.371425,
+        -70.929521
+      ],
+      "elevation_m": 155
+    },
+    "nws": null
+  }
+}

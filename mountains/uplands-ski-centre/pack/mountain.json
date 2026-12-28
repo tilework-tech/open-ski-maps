@@ -1,0 +1,245 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "uplands-ski-centre",
+  "slug": "uplands-ski-centre",
+  "name": "Uplands Ski Centre",
+  "region": "Ice Coast",
+  "state": "Ontario",
+  "country": "CA",
+  "website": "https://golfnorth.ca/ski/",
+  "center": [
+    43.8255,
+    -79.43931
+  ],
+  "bounds": [
+    -79.51389882907971,
+    43.771498973980506,
+    -79.3647211709203,
+    43.87950102601949
+  ],
+  "timezone": "America/Toronto",
+  "projection": {
+    "origin": [
+      43.8255,
+      -79.43931
+    ],
+    "metersPerDegree": [
+      111109,
+      80441
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 195,
+    "base_m": 166
+  },
+  "stats": {
+    "lifts": 2,
+    "trails": 4,
+    "vertical_m": 29,
+    "trailLength_km": 0.9,
+    "easy": 3,
+    "intermediate": 1,
+    "advanced": 1,
+    "expert": 0,
+    "glades": 0,
+    "areas": 1,
+    "lit": 0,
+    "longestRun_m": 341
+  },
+  "nightSkiing": {
+    "available": null,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Chalet",
+      "point": [
+        203,
+        -60
+      ]
+    },
+    {
+      "name": "Rentals",
+      "point": [
+        16,
+        -26
+      ]
+    },
+    {
+      "name": "Top",
+      "point": [
+        -86,
+        232
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        -61,
+        130
+      ],
+      "elevation_m": 180.32258064516128,
+      "eye": [
+        373,
+        307,
+        -82
+      ],
+      "icon": "peak",
+      "width_m": 613,
+      "narrow": {
+        "target": [
+          -61,
+          130
+        ],
+        "elevation_m": 180.32258064516128,
+        "eye": [
+          216,
+          406,
+          -460
+        ]
+      }
+    },
+    {
+      "name": "Chalet",
+      "target": [
+        203,
+        -60
+      ],
+      "elevation_m": 172.58064516129036,
+      "eye": [
+        108,
+        180,
+        -161
+      ],
+      "icon": "camera",
+      "width_m": 331
+    },
+    {
+      "name": "Pitch",
+      "target": [
+        -41,
+        110
+      ],
+      "elevation_m": 180.32258064516128,
+      "eye": [
+        50,
+        780,
+        -220
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 1015
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        -41,
+        110
+      ],
+      "elevation_m": 180.32258064516128,
+      "eye": [
+        0,
+        12000,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 15000
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        43.823412,
+        -79.440379
+      ],
+      "elevation_m": 195
+    },
+    "base": {
+      "coordinates": [
+        43.824897,
+        -79.439273
+      ],
+      "elevation_m": 166
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Lidar from NRCan HRDEM. Contains information licensed under the Open Government Licence – Canada",
+      "url": "https://open.canada.ca/data/dataset/957782bf-847c-4644-a757-e383c0057995",
+      "license": "OGL-Canada-2.0"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS",
+      "url": "https://registry.opendata.aws/terrain-tiles/"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimates. Data Source: Environment and Climate Change Canada and NAV CANADA",
+      "url": "https://eccc-msc.github.io/open-data/en/licence/",
+      "license": "ECCC Data Services End-use Licence"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T17:30:00.000Z",
+    "by": "convert/convert.mjs",
+    "osm": "2026-12-27T17:20:00Z",
+    "elevation": [
+      "https://canelevation-dem.s3.ca-central-1.amazonaws.com/hrdem-lidar/TRCA-GTA_2023-1m-dtm.tif"
+    ],
+    "warnings": [
+      "Streams may be incomplete. Terrain analysis is unverified."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

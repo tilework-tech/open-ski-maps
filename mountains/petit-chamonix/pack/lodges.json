@@ -1,0 +1,14 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"lodges": [
+{"id":"lodge-way-1021544328","name":"Chalet d’accueil","point":[17,274],"description":"Beside the T-bars at the end of rue de Chamonix. Approximate chalet location.","dining":"Snack bar, fireplace and rentals.","services":"Matapédia · Vallée de la Matapédia","url":"https://petitchamonix.com/2026/montagne/"}
+],
+"places": [
+{"id":"station-517083465","name":"T-bar · Summit","kind":"station","point":[-459,275]}
+],
+"buildings": [
+{"name":"Chalet d’accueil","path":[[-1,277],[16,291],[24,281],[19,277],[29,265],[16,254],[-1,277]]},
+{"path":[[55,289],[63,298],[75,287],[66,278],[55,289]]}
+]
+}

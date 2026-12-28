@@ -1,0 +1,195 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "boyce-park",
+  "name": "Boyce Park Ski Area",
+  "slug": "boyce-park",
+  "region": "Ice Coast",
+  "state": "Pennsylvania",
+  "country": "US",
+  "website": "https://www.alleghenycounty.us/Parks-and-Events/Activities/Skiing-and-Snowboarding",
+  "center": [
+    40.45981,
+    -79.74863
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -79.75166,
+    40.45819,
+    -79.74669,
+    40.46188
+  ],
+  "elevation": {
+    "summit_m": 386,
+    "base_m": 337
+  },
+  "lifts": {
+    "218918256": {
+      "name": "Adam’s Run Chairlift",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "833908000": null,
+    "833908001": {
+      "name": "Casper Magic Carpet",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "lodges": {
+    "802727964": {
+      "name": "Four Seasons Lodge",
+      "description": "At the foot of the ski hill in Boyce Park, Plum. 901 Centerview Drive, Plum, PA",
+      "services": "Ski and snowboard rentals. Check county hours before arriving.",
+      "url": "https://www.alleghenycounty.us/Parks-and-Events/Activities/Skiing-and-Snowboarding"
+    }
+  },
+  "places": {
+    "Chair summit": {
+      "kind": "station",
+      "coordinates": [
+        40.459441,
+        -79.750968
+      ]
+    }
+  },
+  "roads": [
+    "Haymaker Road",
+    "Pennsylvania Turnpike",
+    "Gateway Drive",
+    "Penn-Lincoln Parkway East",
+    "Leechburg Road",
+    "Old Frankstown Road",
+    "Saltsburg-Leechburg Road",
+    "Golden Mile Highway",
+    "New Texas Road",
+    "Hulton Road",
+    "Northern Pike",
+    "Spring Miller Road",
+    "Fairview Drive",
+    "William Penn Highway",
+    "Old Leechburg Road",
+    "Mosside Boulevard",
+    "Greensburg Road",
+    "Centerview Drive",
+    "Saltsburg Road",
+    "Rodi Road",
+    "Frankstown Road",
+    "Old Haymaker Road"
+  ],
+  "areas": [
+    {
+      "name": "Lodge",
+      "coordinates": [
+        40.46152,
+        -79.746847
+      ]
+    },
+    {
+      "name": "Summit",
+      "coordinates": [
+        40.459441,
+        -79.750968
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Overview",
+      "target": [
+        -24,
+        -42
+      ],
+      "elevation_m": 344.8387096774194,
+      "eye": [
+        22,
+        350,
+        -562
+      ],
+      "width_m": 828,
+      "narrow": {
+        "target": [
+          -30,
+          -35
+        ],
+        "elevation_m": 355.80645161290323,
+        "eye": [
+          494,
+          410,
+          -475
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Base",
+      "target": [
+        85,
+        -150
+      ],
+      "elevation_m": 339.03225806451616,
+      "eye": [
+        225,
+        130,
+        -130
+      ],
+      "width_m": 363,
+      "icon": "camera"
+    },
+    {
+      "name": "Summit",
+      "target": [
+        -175,
+        36
+      ],
+      "elevation_m": 388.06451612903226,
+      "eye": [
+        217,
+        142,
+        -66
+      ],
+      "width_m": 334,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        -30,
+        -25
+      ],
+      "elevation_m": 362.258064516129,
+      "eye": [
+        0,
+        1000,
+        1
+      ],
+      "width_m": 1250,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        40.459441,
+        -79.750968
+      ],
+      "elevation_m": 386
+    },
+    "base": {
+      "coordinates": [
+        40.46125,
+        -79.747827
+      ],
+      "elevation_m": 338
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/PBZ/86,68/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KAGC/observations?limit=500",
+      "label": "NWS Pittsburgh and KAGC"
+    }
+  }
+}

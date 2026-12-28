@@ -296,7 +296,12 @@ async function american({ summit, base, nws }, { now, days, read }) {
       read(link).then((reply) => cell(reply, now)),
     ]),
   );
-  const cells = await Promise.all(links.map((link) => loaded.get(link)));
+  const replies = await Promise.allSettled(
+    links.map((link) => loaded.get(link)),
+  );
+  // One cell can stand in for the other, adjusted for height.
+  const cells = replies.flatMap((reply) => reply.value ?? []);
+  if (!cells.length) throw replies[0].reason;
 
   const stations = nearest ? [nearest] : [];
   const past = times.filter((time) => time <= now);
@@ -330,7 +335,7 @@ async function american({ summit, base, nws }, { now, days, read }) {
     current: hourOf(now),
     time: now,
     bands: [summit, base].map((band, i) =>
-      series(band.elevation_m, times, [cells[i], ...stations]),
+      series(band.elevation_m, times, [cells[i] ?? cells[0], ...stations]),
     ),
   };
 }
@@ -435,7 +440,7 @@ async function canadian({ summit, base }, { now, days, read }) {
         `&datetime=${utc(times[0])}/${utc(now)}&properties=${wanted.join()}` +
         `&_is-minutely_obs-value=false${network}`,
     ).then(({ features }) => surface(features, place));
-  const [stations, towns] = await Promise.all([
+  const [stations, pages] = await Promise.all([
     reports(0.9),
     // Without a city page the sky comes from the stations alone.
     read(
@@ -453,7 +458,7 @@ async function canadian({ summit, base }, { now, days, read }) {
   if (!current || now - current > 3 * HOUR)
     throw new Error("No recent Canadian station reports nearby");
 
-  const town = (towns?.features ?? [])
+  const city = (pages?.features ?? [])
     .filter((f) => now - Date.parse(f.properties.lastUpdated) < 6 * HOUR)
     .map((f) => ({
       ...f.properties,
@@ -461,8 +466,8 @@ async function canadian({ summit, base }, { now, days, read }) {
     }))
     .sort((a, b) => a.km - b.km)[0];
   const english = (value) => value?.en;
-  const forecast = town?.hourlyForecastGroup?.hourlyForecasts ?? [];
-  const observed = english(town?.currentConditions?.condition);
+  const forecast = city?.hourlyForecastGroup?.hourlyForecasts ?? [];
+  const observed = english(city?.currentConditions?.condition);
   const phrase = observed ?? english(forecast[0]?.condition);
   const sky = [...stations];
   const watched = (time) =>
@@ -474,7 +479,7 @@ async function canadian({ summit, base }, { now, days, read }) {
     const seen = words(phrase);
     // A forecast ranks behind everything that was seen nearby.
     const page = source(summit.elevation_m, {
-      km: observed ? town.km : Math.max(LOCAL, town.km),
+      km: observed ? city.km : Math.max(LOCAL, city.km),
     });
     if (observed) seen.falling ??= "none";
     page.add(current, seen);
@@ -483,7 +488,7 @@ async function canadian({ summit, base }, { now, days, read }) {
   sky.sort((a, b) => a.km - b.km);
 
   const start =
-    number(english(town?.currentConditions?.temperature?.value)) ??
+    number(english(city?.currentConditions?.temperature?.value)) ??
     number(english(forecast[0]?.temperature.value));
   const bands = [summit, base].map(({ elevation_m }) => {
     // 100 m of height differ about as much as 10 km of distance.

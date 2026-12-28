@@ -1,5 +1,5 @@
 {
-"today": {"time":"2026-12-27T23:32:49.000Z","summit":{"temp":31,"wind":5,"snow":0,"low":27,"high":37},"base":{"temp":34,"wind":6,"snow":0,"low":30,"high":41},"cloud":91,"snowing":false,"wet":false,"fog":false,"visibility":14693,"description":"Overcast"},
+"today": {"time":"2026-12-27T23:48:36.000Z","summit":{"temp":31,"wind":5,"snow":0,"low":27,"high":37},"base":{"temp":34,"wind":6,"snow":0,"low":30,"high":41},"cloud":91,"snowing":false,"wet":false,"fog":false,"visibility":14693,"description":"Overcast"},
 "previous": {"time":"2026-12-26T17:00:00.000Z","summit":{"temp":31,"wind":19,"snow":0,"low":18,"high":38},"base":{"temp":34,"wind":16,"snow":0,"low":22,"high":41},"cloud":0,"snowing":false,"wet":false,"fog":false,"description":"Clear"},
 "history": [
 {"time":"2026-12-27T00:00:00.000Z","summit":[32.7,19.4,0,0,0],"base":[36.1,16.4,0,0,0],"station":"Clear"},

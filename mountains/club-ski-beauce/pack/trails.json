@@ -1,0 +1,15 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"398076707","name":"Piste 4","difficulty":"easy","path":[[-63,110],[-76,95],[-88,62],[-97,38],[-80,32],[-68,32],[-42,27],[-23,22],[-7,8],[21,-42],[53,-87],[159,-152]],"lit":true,"glade":false,"length_m":422,"drop_m":69,"maxSlope_deg":23},
+{"id":"398076708","name":"Piste 3","difficulty":"intermediate","path":[[-76,95],[-7,8],[70,-73],[160,-154]],"lit":true,"glade":false,"length_m":351,"drop_m":66,"maxSlope_deg":22},
+{"id":"398076709","name":"Piste 1","difficulty":"intermediate","path":[[-63,110],[-25,122],[32,117],[61,106],[98,87],[116,58],[127,15],[126,-63],[160,-154]],"lit":true,"glade":false,"length_m":430,"drop_m":69,"maxSlope_deg":21},
+{"id":"398077366","name":"Piste 2A","difficulty":"advanced","path":[[61,106],[74,71],[80,36],[83,8]],"lit":true,"glade":false,"length_m":104,"drop_m":25,"maxSlope_deg":23},
+{"id":"398077367","name":"Piste 2","difficulty":"intermediate","path":[[-25,122],[-8,111],[2,105],[33,68],[83,8],[112,-26],[126,-63]],"lit":true,"glade":false,"length_m":249,"drop_m":56,"maxSlope_deg":23},
+{"id":"398077369","name":"Piste 5","difficulty":"advanced","path":[[-97,38],[-95,17],[-83,7],[-59,-12],[-22,-30],[-5,-54],[15,-65],[53,-87]],"lit":true,"glade":false,"length_m":211,"drop_m":43,"maxSlope_deg":25},
+{"id":"398077370","name":"Piste 8","difficulty":"intermediate","path":[[-97,38],[-111,5],[-135,-28],[-157,-82],[-143,-115],[-105,-130],[-61,-111],[-14,-109],[16,-107],[48,-111],[84,-127],[160,-154]],"lit":false,"glade":false,"length_m":495,"drop_m":60,"maxSlope_deg":34},
+{"id":"398077371","name":"Piste 7","difficulty":"advanced","path":[[-135,-28],[-118,-87],[-100,-104],[-61,-111]],"lit":false,"glade":false,"length_m":130,"drop_m":30,"maxSlope_deg":28},
+{"id":"398077372","name":"Piste 6","difficulty":"advanced","path":[[-111,5],[-105,-30],[-87,-47],[-64,-54],[-45,-86],[-32,-99],[-14,-109]],"lit":false,"glade":false,"length_m":166,"drop_m":42,"maxSlope_deg":25}
+]
+}

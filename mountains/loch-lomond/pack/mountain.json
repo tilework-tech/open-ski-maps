@@ -1,0 +1,243 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "loch-lomond",
+  "slug": "loch-lomond",
+  "name": "Loch Lomond",
+  "region": "Ice Coast",
+  "state": "Ontario",
+  "country": "CA",
+  "website": "https://www.lochlomond.ca/",
+  "center": [
+    48.29253,
+    -89.34783
+  ],
+  "bounds": [
+    -89.42868926445023,
+    48.238571709758354,
+    -89.26697073554978,
+    48.346488290241645
+  ],
+  "timezone": "America/Toronto",
+  "projection": {
+    "origin": [
+      48.29253,
+      -89.34783
+    ],
+    "metersPerDegree": [
+      111197,
+      74203
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 431,
+    "base_m": 249
+  },
+  "stats": {
+    "lifts": 3,
+    "trails": 22,
+    "vertical_m": 182,
+    "trailLength_km": 8.7,
+    "easy": 6,
+    "intermediate": 7,
+    "advanced": 6,
+    "expert": 3,
+    "glades": 2,
+    "areas": 0,
+    "lit": 7,
+    "longestRun_m": 878
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Chalet",
+      "point": [
+        74,
+        -138
+      ]
+    },
+    {
+      "name": "Top",
+      "point": [
+        -249,
+        377
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        105,
+        -56
+      ],
+      "elevation_m": 323.5483870967742,
+      "eye": [
+        -789,
+        1640,
+        -725
+      ],
+      "icon": "peak",
+      "width_m": 2449,
+      "narrow": {
+        "target": [
+          55,
+          -37
+        ],
+        "elevation_m": 344.19354838709677,
+        "eye": [
+          993,
+          2049,
+          -1863
+        ]
+      }
+    },
+    {
+      "name": "Chalet",
+      "target": [
+        65,
+        -138
+      ],
+      "elevation_m": 256.4516129032258,
+      "eye": [
+        108,
+        180,
+        -161
+      ],
+      "icon": "camera",
+      "width_m": 331
+    },
+    {
+      "name": "Pitch",
+      "target": [
+        130,
+        -25
+      ],
+      "elevation_m": 340.3225806451613,
+      "eye": [
+        0,
+        1863,
+        -50
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2330
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        130,
+        -25
+      ],
+      "elevation_m": 340.3225806451613,
+      "eye": [
+        0,
+        8300,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 10375
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        48.28914,
+        -89.351186
+      ],
+      "elevation_m": 430
+    },
+    "base": {
+      "coordinates": [
+        48.293546,
+        -89.346617
+      ],
+      "elevation_m": 254
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Forest gaps filled from ESA WorldCover 2021 v200",
+      "url": "https://esa-worldcover.org/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Lidar from NRCan HRDEM. Contains information licensed under the Open Government Licence – Canada",
+      "url": "https://open.canada.ca/data/dataset/957782bf-847c-4644-a757-e383c0057995",
+      "license": "OGL-Canada-2.0"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS",
+      "url": "https://registry.opendata.aws/terrain-tiles/"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimates. Data Source: Environment and Climate Change Canada and NAV CANADA",
+      "url": "https://eccc-msc.github.io/open-data/en/licence/",
+      "license": "ECCC Data Services End-use Licence"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T17:15:00.000Z",
+    "by": "convert/convert.mjs",
+    "osm": "2026-12-27T17:13:05Z",
+    "elevation": [
+      "https://canelevation-dem.s3.ca-central-1.amazonaws.com/hrdem-lidar/ON-SPL_ON_Thunder_Bay_UTM16_2021-1m-dtm.tif"
+    ],
+    "warnings": [
+      "Streams may be incomplete. Terrain analysis is unverified."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

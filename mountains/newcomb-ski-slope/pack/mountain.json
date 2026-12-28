@@ -1,0 +1,247 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "newcomb-ski-slope",
+  "slug": "newcomb-ski-slope",
+  "name": "Newcomb Ski Slope",
+  "region": "Ice Coast",
+  "state": "New York",
+  "country": "US",
+  "website": "https://newcombny.gov/newcomb-ski-slope",
+  "center": [
+    43.96002,
+    -74.17569
+  ],
+  "bounds": [
+    -74.25044703962124,
+    43.906019945999944,
+    -74.10093296037877,
+    44.014020054000056
+  ],
+  "timezone": "America/New_York",
+  "projection": {
+    "origin": [
+      43.96002,
+      -74.17569
+    ],
+    "metersPerDegree": [
+      111111,
+      80260
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 560,
+    "base_m": 510
+  },
+  "stats": {
+    "lifts": 1,
+    "trails": 2,
+    "vertical_m": 50,
+    "trailLength_km": 0.6,
+    "easy": 2,
+    "intermediate": 0,
+    "advanced": 0,
+    "expert": 0,
+    "glades": 0,
+    "areas": 0,
+    "lit": 0,
+    "longestRun_m": 342
+  },
+  "nightSkiing": {
+    "available": null,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Lodge",
+      "point": [
+        -94,
+        -125
+      ]
+    },
+    {
+      "name": "Summit",
+      "point": [
+        46,
+        89
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Overview",
+      "target": [
+        -8,
+        -8
+      ],
+      "elevation_m": 529.3548387096774,
+      "eye": [
+        -26,
+        324,
+        -483
+      ],
+      "width_m": 728,
+      "narrow": {
+        "target": [
+          -10,
+          -4
+        ],
+        "elevation_m": 531.2903225806451,
+        "eye": [
+          -238,
+          278,
+          -457
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Base",
+      "target": [
+        -93,
+        -124
+      ],
+      "elevation_m": 513.2258064516129,
+      "eye": [
+        -15,
+        121,
+        -192
+      ],
+      "width_m": 284,
+      "icon": "camera"
+    },
+    {
+      "name": "Summit",
+      "target": [
+        46,
+        89
+      ],
+      "elevation_m": 556.4516129032259,
+      "eye": [
+        -16,
+        133,
+        -210
+      ],
+      "width_m": 311,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        -9,
+        -4
+      ],
+      "elevation_m": 537.741935483871,
+      "eye": [
+        0,
+        838,
+        1
+      ],
+      "width_m": 1048,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        43.959219,
+        -74.175117
+      ],
+      "elevation_m": 556
+    },
+    "base": {
+      "coordinates": [
+        43.961037,
+        -74.176762
+      ],
+      "elevation_m": 513
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/BTV/61,28/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KGFL/observations?limit=500",
+      "label": "NWS Burlington and KGFL"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Forest gaps filled from ESA WorldCover 2021 v200",
+      "url": "https://esa-worldcover.org/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS Burlington and KGFL",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T16:42:01.854Z",
+    "by": "convert/convert.mjs",
+    "osm": "2026-12-27T16:32:34Z",
+    "elevation": [
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_FEMAR2_Central_2018_D19/TIFF/USGS_1M_18_x55y487_NY_FEMAR2_Central_2018_D19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_NH_Gaps_D24/TIFF/USGS_1M_18_x55y487_NY_NH_Gaps_D24.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_NH_Gaps_D24/TIFF/USGS_1M_18_x55y488_NY_NH_Gaps_D24.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_NH_Gaps_D24/TIFF/USGS_1M_18_x56y487_NY_NH_Gaps_D24.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_NH_Gaps_D24/TIFF/USGS_1M_18_x56y488_NY_NH_Gaps_D24.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_NH_Gaps_D24/TIFF/USGS_1M_18_x57y487_NY_NH_Gaps_D24.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_NH_Gaps_D24/TIFF/USGS_1M_18_x57y488_NY_NH_Gaps_D24.tif"
+    ],
+    "warnings": [
+      "Operations and waits are illustrative. Check posted access and closures. Terrain alerts lack field verification."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

@@ -1,0 +1,10 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"1220637162","name":"Beginner Run","difficulty":"easy","path":[[179,68],[186,84],[159,104],[108,121],[80,144],[37,152],[3,142],[-6,115],[-1,87],[3,42],[19,15],[42,2]],"lit":false,"glade":false,"length_m":383,"drop_m":44,"maxSlope_deg":20},
+{"id":"1220637163","name":"Nightmare","difficulty":"advanced","path":[[81,125],[71,113],[68,91],[67,65],[69,58]],"lit":false,"glade":false,"length_m":72,"drop_m":13,"maxSlope_deg":18},
+{"id":"1220637164","name":"Superman","difficulty":"intermediate","path":[[120,109],[106,93],[75,58]],"lit":false,"glade":false,"length_m":70,"drop_m":18,"maxSlope_deg":25},
+{"id":"1220637165","name":"Old Tow","difficulty":"intermediate","path":[[166,89],[152,84],[129,73],[94,57],[72,55],[56,43],[34,12]],"lit":false,"glade":false,"length_m":165,"drop_m":39,"maxSlope_deg":28}
+]
+}

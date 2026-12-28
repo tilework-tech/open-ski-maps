@@ -1,0 +1,534 @@
+{
+  "label": "visits-pass2",
+  "mountain": "killington",
+  "runs": 1,
+  "code": 343218,
+  "devices": {
+    "desktop": {
+      "switch": {
+        "empty": {
+          "heap": {
+            "total": 3526212,
+            "arrays": 861892,
+            "listeners": 13,
+            "nodes": 26
+          },
+          "gpu": {
+            "canvasBytes": 0,
+            "textures": 0,
+            "textureBytes": 0,
+            "buffers": 0,
+            "bufferBytes": 0,
+            "programs": 0
+          }
+        },
+        "visits": [
+          {
+            "slug": "killington",
+            "took": 5108.699999999255,
+            "open": {
+              "heap": {
+                "total": 73249084,
+                "arrays": 62240464,
+                "listeners": 200,
+                "nodes": 726
+              },
+              "gpu": {
+                "canvasBytes": 0,
+                "textures": 10,
+                "textureBytes": 78658240,
+                "buffers": 496,
+                "bufferBytes": 34696048,
+                "programs": 22
+              }
+            },
+            "closed": {
+              "heap": {
+                "total": 6735382,
+                "arrays": 900482,
+                "listeners": 13,
+                "nodes": 26
+              },
+              "gpu": {
+                "canvasBytes": 0,
+                "textures": 2,
+                "textureBytes": 8,
+                "buffers": 0,
+                "bufferBytes": 0,
+                "programs": 22
+              }
+            }
+          },
+          {
+            "slug": "bolton-valley",
+            "took": 3034.10000000149,
+            "open": {
+              "heap": {
+                "total": 55448436,
+                "arrays": 45878212,
+                "listeners": 110,
+                "nodes": 613
+              },
+              "gpu": {
+                "canvasBytes": 0,
+                "textures": 13,
+                "textureBytes": 84283421,
+                "buffers": 371,
+                "bufferBytes": 19218956,
+                "programs": 44
+              }
+            },
+            "closed": {
+              "heap": {
+                "total": 7007057,
+                "arrays": 900493,
+                "listeners": 13,
+                "nodes": 26
+              },
+              "gpu": {
+                "canvasBytes": 0,
+                "textures": 4,
+                "textureBytes": 16,
+                "buffers": 0,
+                "bufferBytes": 0,
+                "programs": 44
+              }
+            }
+          },
+          {
+            "slug": "whiteface",
+            "took": 2683.4000000003725,
+            "open": {
+              "heap": {
+                "total": 60364253,
+                "arrays": 50639145,
+                "listeners": 115,
+                "nodes": 616
+              },
+              "gpu": {
+                "canvasBytes": 0,
+                "textures": 14,
+                "textureBytes": 78428880,
+                "buffers": 442,
+                "bufferBytes": 24171516,
+                "programs": 66
+              }
+            },
+            "closed": {
+              "heap": {
+                "total": 7195673,
+                "arrays": 900493,
+                "listeners": 13,
+                "nodes": 26
+              },
+              "gpu": {
+                "canvasBytes": 0,
+                "textures": 6,
+                "textureBytes": 24,
+                "buffers": 0,
+                "bufferBytes": 0,
+                "programs": 66
+              }
+            }
+          },
+          {
+            "slug": "stowe",
+            "took": 3013.5999999996275,
+            "open": {
+              "heap": {
+                "total": 64941054,
+                "arrays": 54180058,
+                "listeners": 124,
+                "nodes": 632
+              },
+              "gpu": {
+                "canvasBytes": 0,
+                "textures": 16,
+                "textureBytes": 78527192,
+                "buffers": 444,
+                "bufferBytes": 27449836,
+                "programs": 88
+              }
+            },
+            "closed": {
+              "heap": {
+                "total": 7315097,
+                "arrays": 900493,
+                "listeners": 13,
+                "nodes": 26
+              },
+              "gpu": {
+                "canvasBytes": 0,
+                "textures": 8,
+                "textureBytes": 32,
+                "buffers": 0,
+                "bufferBytes": 0,
+                "programs": 88
+              }
+            }
+          },
+          {
+            "slug": "killington",
+            "took": 3233.4000000003725,
+            "open": {
+              "heap": {
+                "total": 74188437,
+                "arrays": 62240493,
+                "listeners": 200,
+                "nodes": 726
+              },
+              "gpu": {
+                "canvasBytes": 0,
+                "textures": 18,
+                "textureBytes": 78658272,
+                "buffers": 496,
+                "bufferBytes": 34696048,
+                "programs": 110
+              }
+            },
+            "closed": {
+              "heap": {
+                "total": 7469709,
+                "arrays": 900493,
+                "listeners": 13,
+                "nodes": 26
+              },
+              "gpu": {
+                "canvasBytes": 0,
+                "textures": 10,
+                "textureBytes": 40,
+                "buffers": 0,
+                "bufferBytes": 0,
+                "programs": 110
+              }
+            }
+          },
+          {
+            "slug": "bolton-valley",
+            "took": 2726.2000000011176,
+            "open": {
+              "heap": {
+                "total": 56029108,
+                "arrays": 45878212,
+                "listeners": 110,
+                "nodes": 613
+              },
+              "gpu": {
+                "canvasBytes": 0,
+                "textures": 21,
+                "textureBytes": 84283453,
+                "buffers": 371,
+                "bufferBytes": 19218956,
+                "programs": 132
+              }
+            },
+            "closed": {
+              "heap": {
+                "total": 7472909,
+                "arrays": 900493,
+                "listeners": 13,
+                "nodes": 26
+              },
+              "gpu": {
+                "canvasBytes": 0,
+                "textures": 12,
+                "textureBytes": 48,
+                "buffers": 0,
+                "bufferBytes": 0,
+                "programs": 132
+              }
+            }
+          },
+          {
+            "slug": "whiteface",
+            "took": 2563.5999999996275,
+            "open": {
+              "heap": {
+                "total": 60794621,
+                "arrays": 50639145,
+                "listeners": 115,
+                "nodes": 616
+              },
+              "gpu": {
+                "canvasBytes": 0,
+                "textures": 22,
+                "textureBytes": 78428912,
+                "buffers": 442,
+                "bufferBytes": 24171516,
+                "programs": 154
+              }
+            },
+            "closed": {
+              "heap": {
+                "total": 7554489,
+                "arrays": 900493,
+                "listeners": 13,
+                "nodes": 26
+              },
+              "gpu": {
+                "canvasBytes": 0,
+                "textures": 14,
+                "textureBytes": 56,
+                "buffers": 0,
+                "bufferBytes": 0,
+                "programs": 154
+              }
+            }
+          },
+          {
+            "slug": "stowe",
+            "took": 2780,
+            "open": {
+              "heap": {
+                "total": 65293266,
+                "arrays": 54180058,
+                "listeners": 124,
+                "nodes": 632
+              },
+              "gpu": {
+                "canvasBytes": 0,
+                "textures": 24,
+                "textureBytes": 78527224,
+                "buffers": 444,
+                "bufferBytes": 27449836,
+                "programs": 176
+              }
+            },
+            "closed": {
+              "heap": {
+                "total": 7568117,
+                "arrays": 900493,
+                "listeners": 13,
+                "nodes": 26
+              },
+              "gpu": {
+                "canvasBytes": 0,
+                "textures": 16,
+                "textureBytes": 64,
+                "buffers": 0,
+                "bufferBytes": 0,
+                "programs": 176
+              }
+            }
+          },
+          {
+            "slug": "killington",
+            "took": 3362.5,
+            "open": {
+              "heap": {
+                "total": 74567633,
+                "arrays": 62240493,
+                "listeners": 200,
+                "nodes": 726
+              },
+              "gpu": {
+                "canvasBytes": 0,
+                "textures": 26,
+                "textureBytes": 78658304,
+                "buffers": 496,
+                "bufferBytes": 34696048,
+                "programs": 198
+              }
+            },
+            "closed": {
+              "heap": {
+                "total": 7814613,
+                "arrays": 900493,
+                "listeners": 13,
+                "nodes": 26
+              },
+              "gpu": {
+                "canvasBytes": 0,
+                "textures": 18,
+                "textureBytes": 72,
+                "buffers": 0,
+                "bufferBytes": 0,
+                "programs": 198
+              }
+            }
+          },
+          {
+            "slug": "bolton-valley",
+            "took": 2693.60000000149,
+            "open": {
+              "heap": {
+                "total": 56441044,
+                "arrays": 45878212,
+                "listeners": 110,
+                "nodes": 613
+              },
+              "gpu": {
+                "canvasBytes": 0,
+                "textures": 29,
+                "textureBytes": 84283485,
+                "buffers": 371,
+                "bufferBytes": 19218956,
+                "programs": 220
+              }
+            },
+            "closed": {
+              "heap": {
+                "total": 7821893,
+                "arrays": 900493,
+                "listeners": 13,
+                "nodes": 26
+              },
+              "gpu": {
+                "canvasBytes": 0,
+                "textures": 20,
+                "textureBytes": 80,
+                "buffers": 0,
+                "bufferBytes": 0,
+                "programs": 220
+              }
+            }
+          },
+          {
+            "slug": "whiteface",
+            "took": 3023.0999999996275,
+            "open": {
+              "heap": {
+                "total": 61178613,
+                "arrays": 50639145,
+                "listeners": 115,
+                "nodes": 616
+              },
+              "gpu": {
+                "canvasBytes": 0,
+                "textures": 30,
+                "textureBytes": 78428944,
+                "buffers": 442,
+                "bufferBytes": 24171516,
+                "programs": 242
+              }
+            },
+            "closed": {
+              "heap": {
+                "total": 7845581,
+                "arrays": 900493,
+                "listeners": 13,
+                "nodes": 26
+              },
+              "gpu": {
+                "canvasBytes": 0,
+                "textures": 22,
+                "textureBytes": 88,
+                "buffers": 0,
+                "bufferBytes": 0,
+                "programs": 242
+              }
+            }
+          },
+          {
+            "slug": "stowe",
+            "took": 2872,
+            "open": {
+              "heap": {
+                "total": 65696110,
+                "arrays": 54180058,
+                "listeners": 124,
+                "nodes": 632
+              },
+              "gpu": {
+                "canvasBytes": 0,
+                "textures": 32,
+                "textureBytes": 78527256,
+                "buffers": 444,
+                "bufferBytes": 27449836,
+                "programs": 264
+              }
+            },
+            "closed": {
+              "heap": {
+                "total": 7878281,
+                "arrays": 900493,
+                "listeners": 13,
+                "nodes": 26
+              },
+              "gpu": {
+                "canvasBytes": 0,
+                "textures": 24,
+                "textureBytes": 96,
+                "buffers": 0,
+                "bufferBytes": 0,
+                "programs": 264
+              }
+            }
+          },
+          {
+            "slug": "killington",
+            "took": 2742.800000000745,
+            "open": {
+              "heap": {
+                "total": 74760345,
+                "arrays": 62240493,
+                "listeners": 200,
+                "nodes": 726
+              },
+              "gpu": {
+                "canvasBytes": 0,
+                "textures": 34,
+                "textureBytes": 78658336,
+                "buffers": 496,
+                "bufferBytes": 34696048,
+                "programs": 286
+              }
+            },
+            "closed": {
+              "heap": {
+                "total": 7908665,
+                "arrays": 900493,
+                "listeners": 13,
+                "nodes": 26
+              },
+              "gpu": {
+                "canvasBytes": 0,
+                "textures": 26,
+                "textureBytes": 104,
+                "buffers": 0,
+                "bufferBytes": 0,
+                "programs": 286
+              }
+            }
+          },
+          {
+            "slug": "bolton-valley",
+            "took": 2763.0999999996275,
+            "open": {
+              "heap": {
+                "total": 56637040,
+                "arrays": 45878212,
+                "listeners": 110,
+                "nodes": 613
+              },
+              "gpu": {
+                "canvasBytes": 0,
+                "textures": 37,
+                "textureBytes": 84283517,
+                "buffers": 371,
+                "bufferBytes": 19218956,
+                "programs": 308
+              }
+            },
+            "closed": {
+              "heap": {
+                "total": 7931513,
+                "arrays": 900493,
+                "listeners": 13,
+                "nodes": 26
+              },
+              "gpu": {
+                "canvasBytes": 0,
+                "textures": 28,
+                "textureBytes": 112,
+                "buffers": 0,
+                "bufferBytes": 0,
+                "programs": 308
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

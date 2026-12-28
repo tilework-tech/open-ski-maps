@@ -1,0 +1,239 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "boston-mills",
+  "slug": "boston-mills",
+  "name": "Boston Mills Ski Resort",
+  "region": "Ice Coast",
+  "state": "Ohio",
+  "country": "US",
+  "website": "https://www.bmbw.com/",
+  "center": [
+    41.26443,
+    -81.56544
+  ],
+  "bounds": [
+    -81.6370407541946,
+    41.2104294599946,
+    -81.49383924580539,
+    41.318430540005394
+  ],
+  "timezone": "America/New_York",
+  "projection": {
+    "origin": [
+      41.26443,
+      -81.56544
+    ],
+    "metersPerDegree": [
+      111110,
+      83798
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 264,
+    "base_m": 201
+  },
+  "stats": {
+    "lifts": 7,
+    "trails": 7,
+    "vertical_m": 63,
+    "trailLength_km": 1.7,
+    "easy": 1,
+    "intermediate": 3,
+    "advanced": 3,
+    "expert": 0,
+    "glades": 0,
+    "areas": 0,
+    "lit": 1,
+    "longestRun_m": 364
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Lodge",
+      "point": [
+        106,
+        -33
+      ]
+    },
+    {
+      "name": "Summit",
+      "point": [
+        -45,
+        327
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Overview",
+      "target": [
+        -22,
+        38
+      ],
+      "elevation_m": 231.29032258064518,
+      "eye": [
+        382,
+        528,
+        -472
+      ],
+      "width_m": 1006,
+      "narrow": {
+        "target": [
+          -50,
+          50
+        ],
+        "elevation_m": 233.22580645161293,
+        "eye": [
+          259,
+          1001,
+          -967
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Base",
+      "target": [
+        98,
+        -39
+      ],
+      "elevation_m": 204.8387096774194,
+      "eye": [
+        164,
+        146,
+        -207
+      ],
+      "width_m": 377,
+      "icon": "camera"
+    },
+    {
+      "name": "Summit",
+      "target": [
+        -45,
+        327
+      ],
+      "elevation_m": 266.77419354838713,
+      "eye": [
+        120,
+        177,
+        -224
+      ],
+      "width_m": 387,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        -24,
+        68
+      ],
+      "elevation_m": 230.64516129032262,
+      "eye": [
+        0,
+        1100,
+        1
+      ],
+      "width_m": 1375,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        41.261487,
+        -81.565977
+      ],
+      "elevation_m": 263
+    },
+    "base": {
+      "coordinates": [
+        41.264286,
+        -81.564557
+      ],
+      "elevation_m": 203
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/CLE/89,55/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KCLE/observations?limit=500",
+      "label": "NWS Cleveland and KCLE"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS Cleveland and KCLE",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T17:41:40.479Z",
+    "by": "convert/convert.mjs",
+    "osm": "2026-12-27T17:33:36Z",
+    "elevation": [
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/OH_Statewide_Phase1_2019_B19/TIFF/USGS_1M_17_x44y457_OH_Statewide_Phase1_2019_B19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/OH_Statewide_Phase1_2019_B19/TIFF/USGS_1M_17_x44y458_OH_Statewide_Phase1_2019_B19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/OH_Statewide_Phase1_2019_B19/TIFF/USGS_1M_17_x45y457_OH_Statewide_Phase1_2019_B19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/OH_Statewide_Phase1_2019_B19/TIFF/USGS_1M_17_x45y458_OH_Statewide_Phase1_2019_B19.tif"
+    ],
+    "warnings": [
+      "Operations and waits are illustrative. Check posted access and closures. Terrain alerts lack field verification."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

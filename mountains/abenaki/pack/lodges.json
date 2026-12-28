@@ -1,0 +1,15 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors · Approximate lodge location · USGS National Map imagery",
+"lodges": [
+{"id":"lodge-usgs-abenaki","name":"Base Lodge","point":[-265,-573],"description":"East of the main tow near the turnaround. Approximate location.","dining":"Buy ski tickets in the lodge. Check town hours for the Kiddie Tow.","services":"390 Pine Hill Road, Wolfeboro, NH","url":"https://www.wolfeboronh.us/245/Abenaki-Ski-Area"}
+],
+"places": [
+{"id":"station-242286385","name":"Main tow top","kind":"station","point":[-316,-265]}
+],
+"buildings": [
+{"name":"Pop Whalen Ice & Arts Center","path":[[-347,-613],[-305,-673],[-284,-659],[-283,-645],[-321,-593],[-347,-613]]},
+{"path":[[-358,-598],[-347,-590],[-359,-570],[-371,-577],[-358,-598]]},
+{"name":"Base Lodge","path":[[-277,-583],[-250,-578],[-252,-564],[-279,-570],[-277,-583]]}
+]
+}

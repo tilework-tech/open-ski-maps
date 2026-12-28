@@ -1,0 +1,239 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "brantling-ski-slopes",
+  "slug": "brantling-ski-slopes",
+  "name": "Brantling Ski Slopes",
+  "region": "Ice Coast",
+  "state": "New York",
+  "country": "US",
+  "website": "https://www.brantling.com/trail-information",
+  "center": [
+    43.14911,
+    -77.067
+  ],
+  "bounds": [
+    -77.14076081825334,
+    43.09510265500108,
+    -76.99323918174665,
+    43.20311734499892
+  ],
+  "timezone": "America/New_York",
+  "projection": {
+    "origin": [
+      43.14911,
+      -77.067
+    ],
+    "metersPerDegree": [
+      111096,
+      81344
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 195,
+    "base_m": 135
+  },
+  "stats": {
+    "lifts": 6,
+    "trails": 9,
+    "vertical_m": 60,
+    "trailLength_km": 1.7,
+    "easy": 5,
+    "intermediate": 4,
+    "advanced": 0,
+    "expert": 0,
+    "glades": 0,
+    "areas": 0,
+    "lit": 2,
+    "longestRun_m": 469
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Lodge",
+      "point": [
+        102,
+        -112
+      ]
+    },
+    {
+      "name": "Summit",
+      "point": [
+        -74,
+        20
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Overview",
+      "target": [
+        -19,
+        29
+      ],
+      "elevation_m": 162.25806451612902,
+      "eye": [
+        485,
+        351,
+        27
+      ],
+      "width_m": 749,
+      "narrow": {
+        "target": [
+          -45,
+          -15
+        ],
+        "elevation_m": 151.29032258064518,
+        "eye": [
+          392,
+          754,
+          -534
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Base",
+      "target": [
+        104,
+        -3
+      ],
+      "elevation_m": 136.45161290322585,
+      "eye": [
+        275,
+        199,
+        15
+      ],
+      "width_m": 425,
+      "icon": "camera"
+    },
+    {
+      "name": "Summit",
+      "target": [
+        -74,
+        20
+      ],
+      "elevation_m": 188.70967741935488,
+      "eye": [
+        275,
+        199,
+        15
+      ],
+      "width_m": 425,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        -22,
+        32
+      ],
+      "elevation_m": 164.8387096774194,
+      "eye": [
+        0,
+        1350,
+        1
+      ],
+      "width_m": 1688,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        43.14893,
+        -77.06791
+      ],
+      "elevation_m": 189
+    },
+    "base": {
+      "coordinates": [
+        43.149137,
+        -77.065721
+      ],
+      "elevation_m": 137
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/BUF/95,67/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KSDC/observations?limit=500",
+      "label": "NWS Buffalo and KSDC"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS Buffalo and KSDC",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T16:31:32.000Z",
+    "by": "convert/convert.mjs",
+    "osm": "2026-12-27T16:26:21Z",
+    "elevation": [
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_FingerLakes_2020_A20/TIFF/USGS_1M_18_x32y478_NY_FingerLakes_2020_A20.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_FingerLakes_2020_A20/TIFF/USGS_1M_18_x32y479_NY_FingerLakes_2020_A20.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_FingerLakes_2020_A20/TIFF/USGS_1M_18_x33y478_NY_FingerLakes_2020_A20.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_FingerLakes_2020_A20/TIFF/USGS_1M_18_x33y479_NY_FingerLakes_2020_A20.tif"
+    ],
+    "warnings": [
+      "Operations and waits are illustrative. Check posted access and closures. Terrain alerts lack field verification."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

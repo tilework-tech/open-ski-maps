@@ -1,0 +1,8 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"201140679","name":"Triple Chair","path":[[-135,-323],[-118,-285],[-94,-230],[-63,-158],[-36,-95],[-7,-28],[25,47],[56,119],[93,205],[121,270],[135,304]],"archetype":"triple","seats":3,"detachable":false,"rise_m":153,"minutes":5.1,"estimated":true,"terminal":"plain"},
+{"id":"510323599","name":"Cable Tow","path":[[-175,-298],[-165,-163]],"archetype":"surface","surface":"rope","seats":1,"detachable":false,"rise_m":22,"minutes":1,"estimated":true,"terminal":"plain"}
+]
+}

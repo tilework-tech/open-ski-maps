@@ -1,0 +1,32 @@
+[
+  {
+    "id": "kiwissa-ski-hill-1",
+    "targetType": "lodge",
+    "targetId": "1580819828",
+    "category": "access",
+    "title": "Opening notice",
+    "body": "On December 27 the township still listed Kiwissa as closed pending its 2026–27 opening. The lift and run examples on this map do not confirm access.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T17:32:36Z"
+  },
+  {
+    "id": "kiwissa-ski-hill-2",
+    "targetType": "lodge",
+    "targetId": "1580819828",
+    "category": "tip",
+    "title": "Practice hill",
+    "body": "The Grip Tow serves Practice. The township lists 11 runs plus the practice hill. Sliding has a separate area.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T17:32:36Z"
+  },
+  {
+    "id": "kiwissa-ski-hill-3",
+    "targetType": "lodge",
+    "targetId": "1580819828",
+    "category": "access",
+    "title": "Woodland access",
+    "body": "Glade is a run name. No separate skiable woodland or touring line was verified. Check permission before using forest tracks.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T17:32:36Z"
+  }
+]

@@ -1,0 +1,244 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "ski-ward",
+  "slug": "ski-ward",
+  "name": "Ski Ward",
+  "region": "Ice Coast",
+  "state": "Massachusetts",
+  "country": "US",
+  "website": "https://skiward.com/mountain-info/conditions/",
+  "center": [
+    42.30001,
+    -71.68111
+  ],
+  "bounds": [
+    -71.75398213369608,
+    42.246011889933854,
+    -71.60823786630392,
+    42.35400811006615
+  ],
+  "timezone": "America/New_York",
+  "projection": {
+    "origin": [
+      42.30001,
+      -71.68111
+    ],
+    "metersPerDegree": [
+      111115,
+      82336
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 162,
+    "base_m": 106
+  },
+  "stats": {
+    "lifts": 4,
+    "trails": 9,
+    "vertical_m": 56,
+    "trailLength_km": 1.8,
+    "easy": 3,
+    "intermediate": 3,
+    "advanced": 3,
+    "expert": 0,
+    "glades": 0,
+    "areas": 0,
+    "lit": 1,
+    "longestRun_m": 323
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Lodge",
+      "point": [
+        -143,
+        -172
+      ]
+    },
+    {
+      "name": "Summit",
+      "point": [
+        5,
+        156
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Overview",
+      "target": [
+        -34,
+        -40
+      ],
+      "elevation_m": 115.16129032258061,
+      "eye": [
+        -433,
+        250,
+        -16
+      ],
+      "width_m": 625,
+      "narrow": {
+        "target": [
+          0,
+          -46
+        ],
+        "elevation_m": 131.9354838709678,
+        "eye": [
+          -348,
+          579,
+          -463
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Base",
+      "target": [
+        -142,
+        -172
+      ],
+      "elevation_m": 120.9677419354839,
+      "eye": [
+        -251,
+        145,
+        -9
+      ],
+      "width_m": 363,
+      "icon": "camera"
+    },
+    {
+      "name": "Summit",
+      "target": [
+        5,
+        156
+      ],
+      "elevation_m": 159.67741935483872,
+      "eye": [
+        -251,
+        145,
+        -9
+      ],
+      "width_m": 363,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        13,
+        -7
+      ],
+      "elevation_m": 115.16129032258061,
+      "eye": [
+        0,
+        1108,
+        1
+      ],
+      "width_m": 1385,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        42.298606,
+        -71.681049
+      ],
+      "elevation_m": 162
+    },
+    "base": {
+      "coordinates": [
+        42.301117,
+        -71.682847
+      ],
+      "elevation_m": 108
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/BOX/51,95/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KORH/observations?limit=500",
+      "label": "NWS Boston and KORH"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Forest gaps filled from ESA WorldCover 2021 v200",
+      "url": "https://esa-worldcover.org/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS Boston and KORH",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T15:49:25.233Z",
+    "by": "convert/convert.mjs",
+    "osm": "2026-12-27T15:41:45Z",
+    "elevation": [
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/MA_CentralEastern_2021_B21/TIFF/USGS_1M_19_x27y469_MA_CentralEastern_2021_B21.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/MA_CentralEastern_2021_B21/TIFF/USGS_1M_19_x27y470_MA_CentralEastern_2021_B21.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/MA_CentralEastern_2021_B21/TIFF/USGS_1M_19_x28y469_MA_CentralEastern_2021_B21.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/MA_CentralEastern_2021_B21/TIFF/USGS_1M_19_x28y470_MA_CentralEastern_2021_B21.tif"
+    ],
+    "warnings": [
+      "Operations and waits are illustrative. Check posted access and closures. Terrain alerts lack field verification."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

@@ -1,0 +1,9 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"257827647","name":"North Quad Chair","path":[[90,-113],[69,-83],[37,-36],[-7,28],[-32,63],[-49,87],[-98,158],[-141,221],[-174,269],[-190,291],[-202,309],[-215,328],[-249,377]],"archetype":"quad","seats":4,"detachable":false,"rise_m":177,"minutes":4.6,"estimated":true,"terminal":"plain"},
+{"id":"257827648","name":"Snoopy Chair","path":[[192,-231],[239,-247],[285,-263],[335,-281],[374,-294],[415,-309],[460,-325]],"archetype":"double","seats":2,"detachable":false,"rise_m":43,"minutes":2.1,"estimated":true,"terminal":"plain"},
+{"id":"257827649","name":"South Double Chair","path":[[164,-273],[198,-301],[235,-330],[280,-365],[329,-405],[377,-442],[426,-481],[455,-504],[506,-544],[576,-599]],"archetype":"double","seats":2,"detachable":false,"rise_m":116,"minutes":3.9,"estimated":true,"terminal":"plain"}
+]
+}

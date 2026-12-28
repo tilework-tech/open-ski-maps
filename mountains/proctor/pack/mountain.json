@@ -1,0 +1,246 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "proctor",
+  "slug": "proctor",
+  "name": "Proctor Ski Area",
+  "region": "Ice Coast",
+  "state": "New Hampshire",
+  "country": "US",
+  "website": "https://www.proctoracademy.org/athletics/proctor-on-snow/proctor-ski-area",
+  "center": [
+    43.43085,
+    -71.83045
+  ],
+  "bounds": [
+    -71.90455243426497,
+    43.37684557163687,
+    -71.75634756573503,
+    43.48485442836313
+  ],
+  "timezone": "America/New_York",
+  "projection": {
+    "origin": [
+      43.43085,
+      -71.83045
+    ],
+    "metersPerDegree": [
+      111102,
+      80969
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 316,
+    "base_m": 189
+  },
+  "stats": {
+    "lifts": 2,
+    "trails": 5,
+    "vertical_m": 127,
+    "trailLength_km": 1.8,
+    "easy": 0,
+    "intermediate": 1,
+    "advanced": 3,
+    "expert": 0,
+    "glades": 0,
+    "areas": 0,
+    "lit": 0,
+    "longestRun_m": 721
+  },
+  "nightSkiing": {
+    "available": null,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Lodge",
+      "point": [
+        360,
+        -31
+      ]
+    },
+    {
+      "name": "Summit",
+      "point": [
+        53,
+        385
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Overview",
+      "target": [
+        136,
+        155
+      ],
+      "elevation_m": 238.38709677419354,
+      "eye": [
+        480,
+        717,
+        -986
+      ],
+      "width_m": 1638,
+      "narrow": {
+        "target": [
+          131,
+          171
+        ],
+        "elevation_m": 241.61290322580646,
+        "eye": [
+          445,
+          690,
+          -975
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Base",
+      "target": [
+        153,
+        -7
+      ],
+      "elevation_m": 191.29032258064518,
+      "eye": [
+        127,
+        190,
+        -261
+      ],
+      "width_m": 434,
+      "icon": "camera"
+    },
+    {
+      "name": "Summit",
+      "target": [
+        53,
+        385
+      ],
+      "elevation_m": 314.51612903225805,
+      "eye": [
+        138,
+        207,
+        -284
+      ],
+      "width_m": 472,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        119,
+        206
+      ],
+      "elevation_m": 251.93548387096774,
+      "eye": [
+        0,
+        1484,
+        1
+      ],
+      "width_m": 1855,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        43.427385,
+        -71.829795
+      ],
+      "elevation_m": 316
+    },
+    "base": {
+      "coordinates": [
+        43.430913,
+        -71.82856
+      ],
+      "elevation_m": 191
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/GYX/22,38/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KLCI/observations?limit=500",
+      "label": "NWS Gray and KLCI"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS Gray and KLCI",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    },
+    {
+      "text": "Microsoft US Building Footprints",
+      "url": "https://github.com/microsoft/USBuildingFootprints",
+      "license": "ODbL-1.0"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T15:51:27.858Z",
+    "by": "convert/convert.mjs",
+    "osm": "2026-12-27T15:44:51Z",
+    "elevation": [
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_Coastal_2019_B19/TIFF/USGS_1M_19_x27y481_NH_Coastal_2019_B19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_Coastal_2019_B19/TIFF/USGS_1M_19_x27y482_NH_Coastal_2019_B19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_CT_River_North_L6_p3_2015/TIFF/USGS_one_meter_x26y481_NH_CT_River_North_L6_p3_2015.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_CT_River_North_L6_p3_2015/TIFF/USGS_one_meter_x26y482_NH_CT_River_North_L6_p3_2015.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_CT_River_North_L6_p3_2015/TIFF/USGS_one_meter_x27y481_NH_CT_River_North_L6_p3_2015.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_CT_River_North_L6_p3_2015/TIFF/USGS_one_meter_x27y482_NH_CT_River_North_L6_p3_2015.tif"
+    ],
+    "warnings": [
+      "Operations and waits are illustrative. Check posted access and closures. Terrain alerts lack field verification."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

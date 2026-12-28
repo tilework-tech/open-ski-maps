@@ -1,0 +1,9 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"11421059","name":"Barn Tow","path":[[131,-90],[17,107]],"archetype":"surface","surface":"rope","seats":1,"detachable":false,"rise_m":35,"minutes":1.7,"estimated":true,"terminal":"plain"},
+{"id":"242229053","name":"Bunny Tow","path":[[181,-157],[180,-70]],"archetype":"surface","surface":"rope","seats":1,"detachable":false,"rise_m":10,"minutes":0.6,"estimated":true,"terminal":"plain"},
+{"id":"242229054","name":"Orchard Tow","path":[[11,50],[-189,124]],"archetype":"surface","surface":"rope","seats":1,"detachable":false,"rise_m":39,"minutes":1.6,"estimated":true,"terminal":"plain"}
+]
+}

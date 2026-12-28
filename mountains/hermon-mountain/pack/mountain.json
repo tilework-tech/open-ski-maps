@@ -1,0 +1,241 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "hermon-mountain",
+  "slug": "hermon-mountain",
+  "name": "Hermon Mountain",
+  "region": "Ice Coast",
+  "state": "Maine",
+  "country": "US",
+  "website": "https://skihermonmountain.com/",
+  "center": [
+    44.7797,
+    -68.96002
+  ],
+  "bounds": [
+    -69.03595302707012,
+    44.72570188993385,
+    -68.88408697292988,
+    44.833698110066145
+  ],
+  "timezone": "America/New_York",
+  "projection": {
+    "origin": [
+      44.7797,
+      -68.96002
+    ],
+    "metersPerDegree": [
+      111115,
+      79017
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 138,
+    "base_m": 54
+  },
+  "stats": {
+    "lifts": 2,
+    "trails": 19,
+    "vertical_m": 84,
+    "trailLength_km": 4,
+    "easy": 6,
+    "intermediate": 4,
+    "advanced": 3,
+    "expert": 3,
+    "glades": 0,
+    "areas": 0,
+    "lit": 0,
+    "longestRun_m": 361
+  },
+  "nightSkiing": {
+    "available": null,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Lodge",
+      "point": [
+        213,
+        -120
+      ]
+    },
+    {
+      "name": "Summit",
+      "point": [
+        -189,
+        179
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Overview",
+      "target": [
+        -3,
+        -11
+      ],
+      "elevation_m": 74.51612903225805,
+      "eye": [
+        786,
+        580,
+        -448
+      ],
+      "width_m": 1343,
+      "narrow": {
+        "target": [
+          -21,
+          -27
+        ],
+        "elevation_m": 82.25806451612902,
+        "eye": [
+          764,
+          564,
+          -435
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Base",
+      "target": [
+        210,
+        -98
+      ],
+      "elevation_m": 56.45161290322585,
+      "eye": [
+        200,
+        170,
+        -100
+      ],
+      "width_m": 351,
+      "icon": "camera"
+    },
+    {
+      "name": "Summit",
+      "target": [
+        -189,
+        179
+      ],
+      "elevation_m": 137.74193548387098,
+      "eye": [
+        210,
+        165,
+        -105
+      ],
+      "width_m": 359,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        0,
+        35
+      ],
+      "elevation_m": 94.51612903225805,
+      "eye": [
+        0,
+        990,
+        1
+      ],
+      "width_m": 1238,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        44.778089,
+        -68.962412
+      ],
+      "elevation_m": 138
+    },
+    "base": {
+      "coordinates": [
+        44.78015,
+        -68.957223
+      ],
+      "elevation_m": 55
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/CAR/60,72/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KBGR/observations?limit=500",
+      "label": "NWS Caribou and KBGR"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS Caribou and KBGR",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T15:34:50.481Z",
+    "by": "convert/convert.mjs",
+    "osm": "2026-12-27T15:23:36Z",
+    "elevation": [
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/ME_MidCoast_2021_B21/TIFF/USGS_1M_19_x49y496_ME_MidCoast_2021_B21.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/ME_MidCoast_2021_B21/TIFF/USGS_1M_19_x49y497_ME_MidCoast_2021_B21.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/ME_MidCoast_2021_B21/TIFF/USGS_1M_19_x50y496_ME_MidCoast_2021_B21.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/ME_MidCoast_2021_B21/TIFF/USGS_1M_19_x50y497_ME_MidCoast_2021_B21.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/ME_MidCentral_B23/TIFF/USGS_1M_19_x49y496_ME_MidCentral_B23.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/ME_MidCentral_B23/TIFF/USGS_1M_19_x49y497_ME_MidCentral_B23.tif"
+    ],
+    "warnings": [
+      "Operations and waits are illustrative. Check posted access and closures. Terrain alerts lack field verification."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

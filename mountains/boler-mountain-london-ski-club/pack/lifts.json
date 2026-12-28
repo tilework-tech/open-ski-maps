@@ -1,0 +1,10 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"257836837","name":"Oxford Dodge Chair","path":[[81,120],[55,146],[26,174],[-7,206],[-44,242],[-57,255]],"archetype":"quad","seats":4,"detachable":false,"rise_m":34,"minutes":1.4,"estimated":true,"terminal":"plain"},
+{"id":"257836838","name":"Columbia Chair","path":[[-163,26],[-149,63],[-120,140],[-92,216],[-83,237]],"archetype":"quad","seats":4,"detachable":false,"rise_m":37,"minutes":1.7,"estimated":true,"terminal":"plain"},
+{"id":"1020326888","name":"Jack's Elevation Station","path":[[-350,70],[-348,133],[-348,191],[-347,229],[-346,296],[-345,329],[-345,345]],"archetype":"quad","seats":4,"detachable":false,"rise_m":59,"minutes":2.1,"estimated":true,"terminal":"plain"},
+{"id":"1020326889","name":"Willie's Magic Carpet","path":[[-259,45],[-254,123]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":7,"minutes":1.9,"estimated":true,"terminal":"plain"}
+]
+}

@@ -1,0 +1,227 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "mount-peter",
+  "name": "Mount Peter",
+  "slug": "mount-peter",
+  "region": "Ice Coast",
+  "state": "New York",
+  "country": "US",
+  "website": "https://mtpeter.com/",
+  "center": [
+    41.24675,
+    -74.29347
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -74.29584,
+    41.24373,
+    -74.29051,
+    41.24912
+  ],
+  "elevation": {
+    "summit_m": 328,
+    "base_m": 243
+  },
+  "lifts": {
+    "256599376": {
+      "name": "The Comet",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "256599377": {
+      "name": "Ol' Pete",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "256599380": {
+      "name": "The Patriot",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "256613091": null,
+    "256613092": null,
+    "256613093": null,
+    "256613094": null,
+    "910570202": {
+      "name": "Snowbasin Carpet",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "910570203": null,
+    "910570204": {
+      "name": "Valley View Carpet",
+      "archetype": "carpet",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "trails": {
+    "910582523": {
+      "difficulty": null
+    }
+  },
+  "lodges": {
+    "910570199": {
+      "name": "Sunrise Lodge",
+      "description": "On the slope side of the access lane in Warwick. 51 Old Mount Peter Road, Warwick, NY",
+      "services": "Wraparound windows look out over the beginner area.",
+      "url": "https://mtpeter.com/"
+    },
+    "910570200": {
+      "name": "Base Lodge",
+      "description": "Beside Sunrise Lodge in Warwick, New York. 51 Old Mount Peter Road, Warwick, NY",
+      "services": "The main café is here. Rentals are across the base area.",
+      "url": "https://mtpeter.com/"
+    }
+  },
+  "places": {
+    "Ol’ Pete unloading": {
+      "kind": "station",
+      "coordinates": [
+        41.244229,
+        -74.291871
+      ]
+    }
+  },
+  "roads": [
+    "Old Mount Peter Road",
+    "Oakland Avenue",
+    "Seward Highway",
+    "Minturn Bridge Road",
+    "Kain Road",
+    "State Highway 17A",
+    "Maple Avenue",
+    "Galloway Road",
+    "Main Street",
+    "Ski Lane",
+    "State Highway 94"
+  ],
+  "areas": [
+    {
+      "name": "Base",
+      "coordinates": [
+        41.247812,
+        -74.295188
+      ]
+    },
+    {
+      "name": "Sunrise",
+      "coordinates": [
+        41.247758,
+        -74.294735
+      ]
+    },
+    {
+      "name": "Summit",
+      "coordinates": [
+        41.244229,
+        -74.291871
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Mt Peter",
+      "target": [
+        20,
+        33
+      ],
+      "elevation_m": 283.5483870967742,
+      "eye": [
+        -385,
+        540,
+        -712
+      ],
+      "width_m": 1216,
+      "narrow": {
+        "target": [
+          8,
+          33
+        ],
+        "elevation_m": 281.61290322580646,
+        "eye": [
+          -640,
+          790,
+          -1100
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Base",
+      "target": [
+        -105,
+        -88
+      ],
+      "elevation_m": 247.4193548387097,
+      "eye": [
+        -95,
+        217,
+        -286
+      ],
+      "width_m": 464,
+      "icon": "camera"
+    },
+    {
+      "name": "Summit",
+      "target": [
+        20,
+        33
+      ],
+      "elevation_m": 283.5483870967742,
+      "eye": [
+        385,
+        540,
+        712
+      ],
+      "width_m": 1216,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        20,
+        33
+      ],
+      "elevation_m": 283.5483870967742,
+      "eye": [
+        0,
+        1080,
+        -1
+      ],
+      "width_m": 1350,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        41.244229,
+        -74.291871
+      ],
+      "elevation_m": 328
+    },
+    "base": {
+      "coordinates": [
+        41.246966,
+        -74.295021
+      ],
+      "elevation_m": 244
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/OKX/20,64/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KSWF/observations?limit=500",
+      "label": "NWS Upton and KSWF"
+    }
+  }
+}

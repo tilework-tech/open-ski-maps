@@ -42,7 +42,7 @@ A visitor's browser can do everything alone. Ready reports help when traffic gro
 node pipeline/live-weather.mjs --out live/weather
 ```
 
-This writes one `<slug>.json` for each mountain. All mountains together need about 700 requests and take one or two minutes. A mountain that fails is listed and keeps its old file. The site ignores a report that is more than two hours old, so a stopped schedule does no harm.
+This writes one `<slug>.json` for each mountain. All mountains together need about 1,000 requests and take one or two minutes. A mountain that fails is listed and keeps its old file. The site ignores a report that is more than two hours old, so a stopped schedule does no harm.
 
 ### Proposed schedule
 
@@ -58,4 +58,4 @@ Nothing below is switched on. It needs approval, and a workflow file that runs o
 3. First add `--exclude "live/*"` to the last upload in `deploy.yml`. That step uses `--delete`, so without it every deploy removes the reports.
 4. Set `VITE_WEATHER_FEED=/live/weather/` in the build only after the first upload. Until then every map would log a missing file in the browser console.
 
-Two runs an hour send about 8,000 requests a day to ECCC and 26,000 to NWS.
+Two runs an hour send about 12,000 requests a day to ECCC and 34,000 to NWS.

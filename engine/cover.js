@@ -54,13 +54,19 @@ export function paintCover(pack, canvas) {
   for (const { path } of pack.roads) draw(path, "#0f0", 13);
   ctx.globalCompositeOperation = "source-over";
 }
-/** Runs lit for night skiing and open that day, in white. */
-export function paintLit(pack, canvas, previous = false) {
-  const lit = pack.trails.filter((t) => t.lit && !pack.ops.closed(t, previous));
-  canvas.width = canvas.height = 2048;
+/**
+ * Runs lit for night skiing and open that day, in white. A canvas of any size
+ * holds the whole map. In a small one, which stands for a distant view, the
+ * runs stay two pixels wide. Averaging a large one would dim them until the
+ * glow is gone.
+ */
+export function paintLit(pack, canvas, previous = false, size = 2048) {
+  const lit = pack.trails.filter((t) => t.lit && !pack.ops.closed(t, previous)),
+    width = Math.max(26, (2 * 2 * pack.radius) / size);
+  canvas.width = canvas.height = size;
   const ctx = canvas.getContext("2d");
   ctx.fillStyle = "#000";
   ctx.fillRect(0, 0, canvas.width, canvas.height);
   const draw = pen(ctx, pack.radius);
-  for (const { path, area } of lit) draw(path, "#fff", 26, area);
+  for (const { path, area } of lit) draw(path, "#fff", width, area);
 }

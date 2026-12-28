@@ -1,0 +1,22 @@
+[
+  {
+    "id": "mont-villa-saguenay-1",
+    "targetType": "lodge",
+    "targetId": "588521063",
+    "category": "tip",
+    "title": "Start at the top",
+    "body": "The chalet is at the upper end of the T-bars. The five downhill lines have descriptive labels. The snow park is shown by its mapped outline.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T17:19:00Z"
+  },
+  {
+    "id": "mont-villa-saguenay-2",
+    "targetType": "lodge",
+    "targetId": "588521063",
+    "category": "access",
+    "title": "Separate tubing lane",
+    "body": "The short tow to the east serves tubing. Skiers use the two parallel T-bars. Check posted night openings before descending.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-27T17:19:00Z"
+  }
+]

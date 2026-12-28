@@ -1,0 +1,239 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "mount-greylock-ski-club",
+  "slug": "mount-greylock-ski-club",
+  "name": "Mount Greylock Ski Club",
+  "region": "Ice Coast",
+  "state": "Massachusetts",
+  "country": "US",
+  "website": "http://www.mtgreylockskiclub.com/",
+  "center": [
+    42.63239,
+    -73.21409
+  ],
+  "bounds": [
+    -73.2872384303566,
+    42.57837827945664,
+    -73.1409415696434,
+    42.68640172054336
+  ],
+  "timezone": "America/New_York",
+  "projection": {
+    "origin": [
+      42.63239,
+      -73.21409
+    ],
+    "metersPerDegree": [
+      111087,
+      82025
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 481,
+    "base_m": 383
+  },
+  "stats": {
+    "lifts": 2,
+    "trails": 6,
+    "vertical_m": 98,
+    "trailLength_km": 1.5,
+    "easy": 1,
+    "intermediate": 3,
+    "advanced": 2,
+    "expert": 0,
+    "glades": 0,
+    "areas": 0,
+    "lit": 0,
+    "longestRun_m": 404
+  },
+  "nightSkiing": {
+    "available": null,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Lodge",
+      "point": [
+        -161,
+        -219
+      ]
+    },
+    {
+      "name": "Summit",
+      "point": [
+        -127,
+        196
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Overview",
+      "target": [
+        -161,
+        -22
+      ],
+      "elevation_m": 419.6774193548387,
+      "eye": [
+        155,
+        583,
+        -831
+      ],
+      "width_m": 1284,
+      "narrow": {
+        "target": [
+          -161,
+          4
+        ],
+        "elevation_m": 431.93548387096774,
+        "eye": [
+          131,
+          491,
+          -700
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Base",
+      "target": [
+        -60,
+        -188
+      ],
+      "elevation_m": 386.1290322580645,
+      "eye": [
+        39,
+        147,
+        -210
+      ],
+      "width_m": 324,
+      "icon": "camera"
+    },
+    {
+      "name": "Summit",
+      "target": [
+        -127,
+        196
+      ],
+      "elevation_m": 480.9677419354839,
+      "eye": [
+        42,
+        160,
+        -229
+      ],
+      "width_m": 353,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        -161,
+        4
+      ],
+      "elevation_m": 431.93548387096774,
+      "eye": [
+        0,
+        1152,
+        1
+      ],
+      "width_m": 1440,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        42.630626,
+        -73.215638
+      ],
+      "elevation_m": 481
+    },
+    "base": {
+      "coordinates": [
+        42.634082,
+        -73.214821
+      ],
+      "elevation_m": 386
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/ALY/90,65/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KAQW/observations?limit=500",
+      "label": "NWS Albany and KAQW"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS Albany and KAQW",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T15:51:27.863Z",
+    "by": "convert/convert.mjs",
+    "osm": "2026-12-27T15:42:46Z",
+    "elevation": [
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/MA_Western_B24/TIFF/USGS_1M_18_x64y472_MA_Western_B24.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/MA_Western_B24/TIFF/USGS_1M_18_x64y473_MA_Western_B24.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/MA_Western_B24/TIFF/USGS_1M_18_x65y472_MA_Western_B24.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/MA_Western_B24/TIFF/USGS_1M_18_x65y473_MA_Western_B24.tif"
+    ],
+    "warnings": [
+      "Operations and waits are illustrative. Check posted access and closures. Terrain alerts lack field verification."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

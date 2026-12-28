@@ -1,0 +1,19 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"1017916985","name":"Competition","difficulty":"advanced","path":[[85,159],[163,-125]],"lit":true,"glade":false,"length_m":300,"drop_m":59,"maxSlope_deg":16},
+{"id":"1017916986","name":"Mt Mansfield","difficulty":"intermediate","path":[[3,230],[34,144],[60,-138]],"lit":false,"glade":false,"length_m":381,"drop_m":68,"maxSlope_deg":17},
+{"id":"1017916987","name":"Possum","difficulty":"easy","path":[[-25,16],[-27,-150]],"lit":true,"glade":false,"length_m":168,"drop_m":25,"maxSlope_deg":13},
+{"id":"1017916988","name":"Bunny","difficulty":"easy","path":[[-75,32],[-78,-9],[-79,-161]],"lit":true,"glade":false,"length_m":195,"drop_m":26,"maxSlope_deg":11},
+{"id":"1017916989","name":"Alpine","difficulty":"intermediate","path":[[-128,220],[-130,-147]],"lit":true,"glade":false,"length_m":372,"drop_m":58,"maxSlope_deg":17},
+{"id":"1017916990","name":"West Woods","difficulty":"advanced","path":[[-206,189],[-256,76],[-267,32],[-267,-3],[-251,-52],[-221,-91],[-189,-135]],"lit":true,"glade":false,"length_m":364,"drop_m":56,"maxSlope_deg":19},
+{"id":"1017916991","name":"Timberline","difficulty":"intermediate","path":[[-194,204],[-208,233],[-225,239],[-262,238],[-308,221],[-347,194],[-370,161],[-379,131],[-380,90],[-375,67],[-358,36],[-268,-91],[-249,-107],[-189,-135]],"lit":true,"glade":false,"length_m":605,"drop_m":58,"maxSlope_deg":16},
+{"id":"1132331165","name":"Outer Limits","difficulty":"advanced","path":[[105,176],[141,139],[124,93],[170,-12],[167,-58],[181,-80],[194,-88],[201,-95]],"lit":true,"glade":false,"length_m":319,"drop_m":59,"maxSlope_deg":19},
+{"id":"1132331166","name":"Rustler","difficulty":"intermediate","path":[[-177,177],[-184,81],[-180,-92],[-179,-135]],"lit":true,"glade":false,"length_m":317,"drop_m":55,"maxSlope_deg":16},
+{"id":"1132331167","name":"Jump Line","difficulty":"advanced","path":[[-216,144],[-198,89],[-204,9],[-197,-113]],"lit":true,"glade":false,"length_m":265,"drop_m":48,"maxSlope_deg":22},
+{"id":"1132331168","name":"Double Cross","difficulty":"intermediate","path":[[-11,183],[-59,132],[-97,62],[-123,-14]],"lit":true,"glade":false,"length_m":233,"drop_m":34,"maxSlope_deg":15},
+{"id":"1132331169","name":"Alpine Cross","difficulty":"intermediate","path":[[-99,204],[-70,139],[-35,82],[17,25],[23,11]],"lit":true,"glade":false,"length_m":232,"drop_m":30,"maxSlope_deg":16},
+{"id":"1132331170","name":"First Timers","difficulty":"novice","path":[[-105,-173],[-46,-174]],"lit":true,"glade":false,"length_m":59,"drop_m":3,"maxSlope_deg":4}
+]
+}

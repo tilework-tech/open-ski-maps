@@ -1,0 +1,248 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "brattleboro-ski-hill",
+  "slug": "brattleboro-ski-hill",
+  "name": "Brattleboro Ski Hill",
+  "region": "Ice Coast",
+  "state": "Vermont",
+  "country": "US",
+  "website": "https://www.brattski.org/",
+  "center": [
+    42.84642,
+    -72.58579
+  ],
+  "bounds": [
+    -72.65930319561862,
+    42.792419459994605,
+    -72.51227680438139,
+    42.9004205400054
+  ],
+  "timezone": "America/New_York",
+  "projection": {
+    "origin": [
+      42.84642,
+      -72.58579
+    ],
+    "metersPerDegree": [
+      111110,
+      81618
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 180,
+    "base_m": 130
+  },
+  "stats": {
+    "lifts": 1,
+    "trails": 2,
+    "vertical_m": 50,
+    "trailLength_km": 0.7,
+    "easy": 1,
+    "intermediate": 1,
+    "advanced": 0,
+    "expert": 0,
+    "glades": 0,
+    "areas": 0,
+    "lit": 0,
+    "longestRun_m": 370
+  },
+  "nightSkiing": {
+    "available": null,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Lodge",
+      "point": [
+        -21,
+        -171
+      ]
+    },
+    {
+      "name": "Summit",
+      "point": [
+        -24,
+        160
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Overview",
+      "target": [
+        -10,
+        -19
+      ],
+      "elevation_m": 153.8709677419355,
+      "eye": [
+        337,
+        383,
+        -539
+      ],
+      "width_m": 928,
+      "narrow": {
+        "target": [
+          -10,
+          -19
+        ],
+        "elevation_m": 153.8709677419355,
+        "eye": [
+          135,
+          383,
+          -539
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Base",
+      "target": [
+        -10,
+        -175
+      ],
+      "elevation_m": 134.51612903225805,
+      "eye": [
+        144,
+        110,
+        -127
+      ],
+      "width_m": 277,
+      "icon": "camera"
+    },
+    {
+      "name": "Summit",
+      "target": [
+        -24,
+        160
+      ],
+      "elevation_m": 173.22580645161293,
+      "eye": [
+        140,
+        120,
+        -105
+      ],
+      "width_m": 265,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        -10,
+        -19
+      ],
+      "elevation_m": 153.8709677419355,
+      "eye": [
+        0,
+        750,
+        1
+      ],
+      "width_m": 938,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        42.84498,
+        -72.586084
+      ],
+      "elevation_m": 180
+    },
+    "base": {
+      "coordinates": [
+        42.848211,
+        -72.58579
+      ],
+      "elevation_m": 130
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/ALY/110,78/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KEEN/observations?limit=500",
+      "label": "NWS Albany and KEEN"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Forest gaps filled from ESA WorldCover 2021 v200",
+      "url": "https://esa-worldcover.org/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS Albany and KEEN",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T17:37:07.354Z",
+    "by": "convert/convert.mjs",
+    "osm": "2026-12-27T17:29:36Z",
+    "elevation": [
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VT_Statewide_A23/TIFF/USGS_1M_18_x69y475_VT_Statewide_A23.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VT_Statewide_A23/TIFF/USGS_1M_18_x69y476_VT_Statewide_A23.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VT_Statewide_A23/TIFF/USGS_1M_18_x70y475_VT_Statewide_A23.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VT_Statewide_A23/TIFF/USGS_1M_18_x70y476_VT_Statewide_A23.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_CT_RiverNorthL6_2015/TIFF/USGS_one_meter_x69y475_NH_CT_RiverNorthL6_2015.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_CT_RiverNorthL6_2015/TIFF/USGS_one_meter_x69y476_NH_CT_RiverNorthL6_2015.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_CT_RiverNorthL6_2015/TIFF/USGS_one_meter_x70y475_NH_CT_RiverNorthL6_2015.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_CT_RiverNorthL6_2015/TIFF/USGS_one_meter_x70y476_NH_CT_RiverNorthL6_2015.tif"
+    ],
+    "warnings": [
+      "Operations and waits are illustrative. Check posted access and closures. Terrain alerts lack field verification."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

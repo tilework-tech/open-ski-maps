@@ -1,0 +1,242 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "skaneateles-ski-club",
+  "slug": "skaneateles-ski-club",
+  "name": "Skaneateles Ski Club",
+  "region": "Ice Coast",
+  "state": "New York",
+  "country": "US",
+  "website": "https://www.skiskan.com/membership",
+  "center": [
+    42.91564,
+    -76.33189
+  ],
+  "bounds": [
+    -76.40537258462744,
+    42.86163022423059,
+    -76.25840741537256,
+    42.96964977576942
+  ],
+  "timezone": "America/New_York",
+  "projection": {
+    "origin": [
+      42.91564,
+      -76.33189
+    ],
+    "metersPerDegree": [
+      111091,
+      81652
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 339,
+    "base_m": 243
+  },
+  "stats": {
+    "lifts": 3,
+    "trails": 7,
+    "vertical_m": 96,
+    "trailLength_km": 2.3,
+    "easy": 4,
+    "intermediate": 1,
+    "advanced": 2,
+    "expert": 0,
+    "glades": 0,
+    "areas": 0,
+    "lit": 0,
+    "longestRun_m": 534
+  },
+  "nightSkiing": {
+    "available": null,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Lodge",
+      "point": [
+        28,
+        1
+      ]
+    },
+    {
+      "name": "Summit",
+      "point": [
+        -517,
+        176
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Overview",
+      "target": [
+        -224,
+        85
+      ],
+      "elevation_m": 279.03225806451616,
+      "eye": [
+        785,
+        601,
+        -627
+      ],
+      "width_m": 1463,
+      "narrow": {
+        "target": [
+          -219,
+          42
+        ],
+        "elevation_m": 286.77419354838713,
+        "eye": [
+          797,
+          481,
+          -181
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Base",
+      "target": [
+        25,
+        0
+      ],
+      "elevation_m": 245.48387096774195,
+      "eye": [
+        226,
+        173,
+        -180
+      ],
+      "width_m": 421,
+      "icon": "camera"
+    },
+    {
+      "name": "Summit",
+      "target": [
+        -517,
+        176
+      ],
+      "elevation_m": 333.8709677419355,
+      "eye": [
+        226,
+        173,
+        -180
+      ],
+      "width_m": 421,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        -239,
+        81
+      ],
+      "elevation_m": 289.35483870967744,
+      "eye": [
+        0,
+        1480,
+        1
+      ],
+      "width_m": 1850,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        42.914056,
+        -76.338222
+      ],
+      "elevation_m": 339
+    },
+    "base": {
+      "coordinates": [
+        42.915127,
+        -76.331755
+      ],
+      "elevation_m": 245
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/BGM/47,92/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KSYR/observations?limit=500",
+      "label": "NWS Binghamton and KSYR"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS Binghamton and KSYR",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T16:16:30.522Z",
+    "by": "convert/convert.mjs",
+    "osm": "2026-12-27T16:06:02Z",
+    "elevation": [
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_CayugaOswego_2018/TIFF/USGS_one_meter_x38y475_NY_CayugaOswego_2018.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_CayugaOswego_2018/TIFF/USGS_one_meter_x38y476_NY_CayugaOswego_2018.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_CayugaOswego_2018/TIFF/USGS_one_meter_x39y475_NY_CayugaOswego_2018.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_FEMAR2_Central_2018_D19/TIFF/USGS_1M_18_x38y475_NY_FEMAR2_Central_2018_D19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_FEMAR2_Central_2018_D19/TIFF/USGS_1M_18_x38y476_NY_FEMAR2_Central_2018_D19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_FEMAR2_Central_2018_D19/TIFF/USGS_1M_18_x39y475_NY_FEMAR2_Central_2018_D19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_FEMAR2_Central_2018_D19/TIFF/USGS_1M_18_x39y476_NY_FEMAR2_Central_2018_D19.tif"
+    ],
+    "warnings": [
+      "Operations and waits are illustrative. Check posted access and closures. Terrain alerts lack field verification."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

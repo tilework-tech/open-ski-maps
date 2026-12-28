@@ -1,0 +1,12 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"256333982","name":"T-Bar","path":[[104,-3],[-74,20]],"archetype":"surface","surface":"t-bar","seats":2,"detachable":false,"rise_m":53,"minutes":1.4,"estimated":true,"terminal":"plain"},
+{"id":"256333983","name":"Beginners Ball tow","path":[[89,-73],[-16,-61]],"archetype":"surface","surface":"rope","seats":1,"detachable":false,"rise_m":24,"minutes":0.8,"estimated":true,"terminal":"plain"},
+{"id":"256333984","name":"Tow beside Diann’s Run","path":[[69,-112],[-147,-110]],"archetype":"surface","surface":"rope","seats":1,"detachable":false,"rise_m":57,"minutes":1.6,"estimated":true,"terminal":"plain"},
+{"id":"256333985","name":"Tow beside Franz’s Run","path":[[66,-120],[-148,-118]],"archetype":"surface","surface":"rope","seats":1,"detachable":false,"rise_m":58,"minutes":1.6,"estimated":true,"terminal":"plain"},
+{"id":"256333986","name":"South tow by Olympic Way","path":[[64,-181],[4,-173]],"archetype":"surface","surface":"rope","seats":1,"detachable":false,"rise_m":9,"minutes":0.4,"estimated":true,"terminal":"plain"},
+{"id":"256333987","name":"North tow by Olympic Way","path":[[65,-214],[-20,-203]],"archetype":"surface","surface":"rope","seats":1,"detachable":false,"rise_m":12,"minutes":0.6,"estimated":true,"terminal":"plain"}
+]
+}

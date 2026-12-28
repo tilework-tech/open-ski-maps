@@ -1,0 +1,240 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "cochrans",
+  "slug": "cochrans",
+  "name": "Cochran's Ski Area",
+  "region": "Ice Coast",
+  "state": "Vermont",
+  "country": "US",
+  "website": "https://cochranskiarea.com/",
+  "center": [
+    44.39279,
+    -72.98173
+  ],
+  "bounds": [
+    -73.05703593034201,
+    44.338794319654426,
+    -72.90642406965799,
+    44.44678568034557
+  ],
+  "timezone": "America/New_York",
+  "projection": {
+    "origin": [
+      44.39279,
+      -72.98173
+    ],
+    "metersPerDegree": [
+      111120,
+      79675
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 216,
+    "base_m": 117
+  },
+  "stats": {
+    "lifts": 3,
+    "trails": 8,
+    "vertical_m": 99,
+    "trailLength_km": 2.1,
+    "easy": 2,
+    "intermediate": 3,
+    "advanced": 3,
+    "expert": 0,
+    "glades": 0,
+    "areas": 0,
+    "lit": 0,
+    "longestRun_m": 494
+  },
+  "nightSkiing": {
+    "available": null,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Base",
+      "point": [
+        -28,
+        -274
+      ]
+    },
+    {
+      "name": "Summit",
+      "point": [
+        54,
+        327
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Cochran’s",
+      "target": [
+        5,
+        -35
+      ],
+      "elevation_m": 154.5161290322581,
+      "eye": [
+        -322,
+        560,
+        -829
+      ],
+      "width_m": 1314,
+      "narrow": {
+        "target": [
+          -12,
+          20
+        ],
+        "elevation_m": 161.61290322580646,
+        "eye": [
+          -195,
+          716,
+          -1086
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Base",
+      "target": [
+        5,
+        -140
+      ],
+      "elevation_m": 127.41935483870964,
+      "eye": [
+        -100,
+        210,
+        -330
+      ],
+      "width_m": 505,
+      "icon": "camera"
+    },
+    {
+      "name": "Summit",
+      "target": [
+        5,
+        20
+      ],
+      "elevation_m": 161.61290322580646,
+      "eye": [
+        300,
+        530,
+        781
+      ],
+      "width_m": 1238,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        5,
+        20
+      ],
+      "elevation_m": 161.61290322580646,
+      "eye": [
+        0,
+        1148,
+        -1
+      ],
+      "width_m": 1435,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        44.389847,
+        -72.981052
+      ],
+      "elevation_m": 216
+    },
+    "base": {
+      "coordinates": [
+        44.393906,
+        -72.981203
+      ],
+      "elevation_m": 123
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/BTV/97,54/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KBTV/observations?limit=500",
+      "label": "NWS Burlington and KBTV"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS Burlington and KBTV",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T15:51:16.205Z",
+    "by": "convert/convert.mjs",
+    "osm": "2026-12-27T15:42:46Z",
+    "elevation": [
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VT_Statewide_A23/TIFF/USGS_1M_18_x65y493_VT_Statewide_A23.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VT_Statewide_A23/TIFF/USGS_1M_18_x66y492_VT_Statewide_A23.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VT_Statewide_A23/TIFF/USGS_1M_18_x66y493_VT_Statewide_A23.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VT_Statewide_A23/TIFF/USGS_1M_18_x65y492_VT_Statewide_A23.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/VT_EasternVermont_L1_2014/TIFF/USGS_one_meter_x66y492_VT_EasternVermont_L1_2014.tif"
+    ],
+    "warnings": [
+      "Operations and waits are illustrative. Check posted access and closures. Terrain alerts lack field verification."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

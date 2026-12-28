@@ -1,0 +1,202 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "campton-mountain",
+  "name": "Campton Mountain",
+  "slug": "campton-mountain",
+  "region": "Ice Coast",
+  "state": "New Hampshire",
+  "country": "US",
+  "website": "https://camptonmountain.com/",
+  "center": [
+    43.86631,
+    -71.60984
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -71.61181,
+    43.86369,
+    -71.60807,
+    43.86869
+  ],
+  "elevation": {
+    "summit_m": 453,
+    "base_m": 359
+  },
+  "lifts": {
+    "263993664": {
+      "name": "Double Chair",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "1362711735": {
+      "name": "Rope Tow",
+      "archetype": "surface",
+      "surface": "rope",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "trails": {
+    "591286500": {
+      "difficulty": null
+    }
+  },
+  "routes": {
+    "50550604": {
+      "name": "Tritown XC Trail",
+      "kind": "tour"
+    },
+    "760106434": {
+      "name": "Old Waterville Road XC Trail",
+      "kind": "tour"
+    }
+  },
+  "backcountry": {
+    "50550604": {
+      "accessLabel": "Backcountry Nordic segment · Check winter access and permission"
+    },
+    "760106434": {
+      "accessLabel": "Backcountry Nordic segment · Check winter access and permission"
+    }
+  },
+  "lodges": {
+    "591286504": {
+      "name": "Base Lodge",
+      "description": "Beside the double chair at Waterville Estates. 24 Parker Road, Campton, NH",
+      "services": "Lodge dining has separate hours. No equipment rentals.",
+      "url": "https://camptonmountain.com/"
+    }
+  },
+  "places": {
+    "Double chair top": {
+      "kind": "station",
+      "coordinates": [
+        43.86424,
+        -71.610972
+      ]
+    }
+  },
+  "roads": [
+    "Donovan Farm Road",
+    "Bell Valley Road",
+    "Knotts Road",
+    "Parker Road",
+    "Daniel Webster Highway",
+    "Styles Bridges Highway"
+  ],
+  "areas": [
+    {
+      "name": "Lodge",
+      "coordinates": [
+        43.868164,
+        -71.609467
+      ]
+    },
+    {
+      "name": "Summit",
+      "coordinates": [
+        43.86424,
+        -71.610972
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Overview",
+      "target": [
+        -15,
+        8
+      ],
+      "elevation_m": 393.2258064516129,
+      "eye": [
+        -540,
+        419,
+        -550
+      ],
+      "width_m": 1097,
+      "narrow": {
+        "target": [
+          -10,
+          -3
+        ],
+        "elevation_m": 397.741935483871,
+        "eye": [
+          30,
+          403,
+          -751
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Base",
+      "target": [
+        30,
+        -206
+      ],
+      "elevation_m": 362.258064516129,
+      "eye": [
+        183,
+        195,
+        -301
+      ],
+      "width_m": 503,
+      "icon": "camera"
+    },
+    {
+      "name": "Summit",
+      "target": [
+        -91,
+        230
+      ],
+      "elevation_m": 456.45161290322585,
+      "eye": [
+        200,
+        213,
+        -329
+      ],
+      "width_m": 550,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        -15,
+        8
+      ],
+      "elevation_m": 402.258064516129,
+      "eye": [
+        0,
+        1346,
+        1
+      ],
+      "width_m": 1683,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        43.86424,
+        -71.610972
+      ],
+      "elevation_m": 452
+    },
+    "base": {
+      "coordinates": [
+        43.868038,
+        -71.609641
+      ],
+      "elevation_m": 360
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/GYX/26,59/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/K1P1/observations?limit=500",
+      "label": "NWS Gray and K1P1"
+    }
+  }
+}

@@ -1,0 +1,238 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "adanac-ski-hill",
+  "slug": "adanac-ski-hill",
+  "name": "Adanac Ski Hill",
+  "region": "Ice Coast",
+  "state": "Ontario",
+  "country": "CA",
+  "website": "https://www.greatersudbury.ca/play/ski-hills/adanac-ski-hill/",
+  "center": [
+    46.50883,
+    -80.96034
+  ],
+  "bounds": [
+    -81.03851589576547,
+    46.45485423511843,
+    -80.88216410423453,
+    46.562805764881574
+  ],
+  "timezone": "America/Toronto",
+  "projection": {
+    "origin": [
+      46.50883,
+      -80.96034
+    ],
+    "metersPerDegree": [
+      111161,
+      76750
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 332,
+    "base_m": 260
+  },
+  "stats": {
+    "lifts": 2,
+    "trails": 9,
+    "vertical_m": 72,
+    "trailLength_km": 2,
+    "easy": 2,
+    "intermediate": 4,
+    "advanced": 1,
+    "expert": 1,
+    "glades": 1,
+    "areas": 0,
+    "lit": 4,
+    "longestRun_m": 548
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Chalet",
+      "point": [
+        6,
+        -239
+      ]
+    },
+    {
+      "name": "Top",
+      "point": [
+        -31,
+        136
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        12,
+        -43
+      ],
+      "elevation_m": 291.93548387096774,
+      "eye": [
+        145,
+        494,
+        -634
+      ],
+      "icon": "peak",
+      "width_m": 1021,
+      "narrow": {
+        "target": [
+          12,
+          -43
+        ],
+        "elevation_m": 291.93548387096774,
+        "eye": [
+          169,
+          575,
+          -738
+        ]
+      }
+    },
+    {
+      "name": "Chalet",
+      "target": [
+        6,
+        -239
+      ],
+      "elevation_m": 262.90322580645164,
+      "eye": [
+        -120,
+        210,
+        -240
+      ],
+      "icon": "camera",
+      "width_m": 426
+    },
+    {
+      "name": "Pitch",
+      "target": [
+        12,
+        -43
+      ],
+      "elevation_m": 291.93548387096774,
+      "eye": [
+        135,
+        1390,
+        -590
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 1895
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        12,
+        -43
+      ],
+      "elevation_m": 291.93548387096774,
+      "eye": [
+        0,
+        6700,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 8375
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        46.507607,
+        -80.960744
+      ],
+      "elevation_m": 332
+    },
+    "base": {
+      "coordinates": [
+        46.509981,
+        -80.959949
+      ],
+      "elevation_m": 261
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Lidar from NRCan HRDEM. Contains information licensed under the Open Government Licence – Canada",
+      "url": "https://open.canada.ca/data/dataset/957782bf-847c-4644-a757-e383c0057995",
+      "license": "OGL-Canada-2.0"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS",
+      "url": "https://registry.opendata.aws/terrain-tiles/"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimates. Data Source: Environment and Climate Change Canada and NAV CANADA",
+      "url": "https://eccc-msc.github.io/open-data/en/licence/",
+      "license": "ECCC Data Services End-use Licence"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T16:45:00.000Z",
+    "by": "convert/convert.mjs",
+    "osm": "2026-12-27T16:45:00Z",
+    "elevation": [
+      "https://canelevation-dem.s3.ca-central-1.amazonaws.com/hrdem-lidar/ON-ON_Sudbury_UTM17_2023-1m-dtm.tif"
+    ],
+    "warnings": [
+      "Streams may be incomplete. Terrain analysis is unverified."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

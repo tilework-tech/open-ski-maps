@@ -1,0 +1,244 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "val-bialas",
+  "slug": "val-bialas",
+  "name": "Val Bialas Ski Center",
+  "region": "Ice Coast",
+  "state": "New York",
+  "country": "US",
+  "website": "https://www.cityofutica.com/departments/parks-and-recreation/parks-open-spaces/",
+  "center": [
+    43.08451,
+    -75.24995
+  ],
+  "bounds": [
+    -75.32363382271672,
+    43.03050168271914,
+    -75.17626617728328,
+    43.13851831728086
+  ],
+  "timezone": "America/New_York",
+  "projection": {
+    "origin": [
+      43.08451,
+      -75.24995
+    ],
+    "metersPerDegree": [
+      111094,
+      81429
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 248,
+    "base_m": 172
+  },
+  "stats": {
+    "lifts": 2,
+    "trails": 8,
+    "vertical_m": 76,
+    "trailLength_km": 2.6,
+    "easy": 5,
+    "intermediate": 3,
+    "advanced": 2,
+    "expert": 0,
+    "glades": 1,
+    "areas": 2,
+    "lit": 0,
+    "longestRun_m": 533
+  },
+  "nightSkiing": {
+    "available": null,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Lodge",
+      "point": [
+        38,
+        -34
+      ]
+    },
+    {
+      "name": "Summit",
+      "point": [
+        12,
+        498
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Overview",
+      "target": [
+        59,
+        214
+      ],
+      "elevation_m": 193.8709677419355,
+      "eye": [
+        -472,
+        524,
+        -664
+      ],
+      "width_m": 1211,
+      "narrow": {
+        "target": [
+          32,
+          201
+        ],
+        "elevation_m": 210,
+        "eye": [
+          -86,
+          556,
+          -744
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Base",
+      "target": [
+        16,
+        -15
+      ],
+      "elevation_m": 179.03225806451616,
+      "eye": [
+        -156,
+        173,
+        -219
+      ],
+      "width_m": 400,
+      "icon": "camera"
+    },
+    {
+      "name": "Summit",
+      "target": [
+        12,
+        498
+      ],
+      "elevation_m": 250,
+      "eye": [
+        -156,
+        173,
+        -219
+      ],
+      "width_m": 400,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        59,
+        229
+      ],
+      "elevation_m": 206.77419354838713,
+      "eye": [
+        0,
+        1480,
+        1
+      ],
+      "width_m": 1850,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        43.080027,
+        -75.249803
+      ],
+      "elevation_m": 248
+    },
+    "base": {
+      "coordinates": [
+        43.084339,
+        -75.250417
+      ],
+      "elevation_m": 172
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/BGM/82,105/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KRME/observations?limit=500",
+      "label": "NWS Binghamton and KRME"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS Binghamton and KRME",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    },
+    {
+      "text": "Lodge outline from USA Structures, Oak Ridge National Laboratory and FEMA",
+      "url": "https://www.arcgis.com/home/item.html?id=0ec8512ad21e4bb987d7e848d14e7e24",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T16:16:30.529Z",
+    "by": "convert/convert.mjs",
+    "osm": "2026-12-27T16:07:04Z",
+    "elevation": [
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_FEMAR2_Central_2018_D19/TIFF/USGS_1M_18_x47y477_NY_FEMAR2_Central_2018_D19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_FEMAR2_Central_2018_D19/TIFF/USGS_1M_18_x47y478_NY_FEMAR2_Central_2018_D19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_FEMAR2_Central_2018_D19/TIFF/USGS_1M_18_x48y477_NY_FEMAR2_Central_2018_D19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_FEMAR2_Central_2018_D19/TIFF/USGS_1M_18_x48y478_NY_FEMAR2_Central_2018_D19.tif"
+    ],
+    "warnings": [
+      "Operations and waits are illustrative. Check posted access and closures. Terrain alerts lack field verification."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

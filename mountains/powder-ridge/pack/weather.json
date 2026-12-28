@@ -1,6 +1,6 @@
 {
-"today": {"time":"2026-12-27T23:32:25.000Z","summit":{"temp":40,"wind":2,"snow":0,"low":26,"high":44},"base":{"temp":42,"wind":1,"snow":0,"low":27,"high":46},"cloud":89,"snowing":false,"wet":false,"fog":false,"visibility":16093,"description":"Overcast"},
-"previous": {"time":"2026-12-26T17:00:00.000Z","summit":{"temp":39,"wind":13,"snow":0,"low":26,"high":42},"base":{"temp":40,"wind":11,"snow":0,"low":27,"high":44},"cloud":0,"snowing":false,"wet":false,"fog":false,"visibility":16093,"description":"Clear"},
+"today": {"time":"2026-12-27T23:48:10.000Z","summit":{"temp":40,"wind":2,"snow":0,"low":26,"high":44},"base":{"temp":42,"wind":1,"snow":0,"low":27,"high":46},"cloud":89,"snowing":false,"wet":false,"fog":false,"visibility":16093,"description":"Overcast"},
+"previous": {"time":"2026-12-26T17:00:00.000Z","summit":{"temp":38,"wind":13,"snow":0,"low":26,"high":42},"base":{"temp":40,"wind":11,"snow":0,"low":27,"high":44},"cloud":0,"snowing":false,"wet":false,"fog":false,"visibility":16093,"description":"Clear"},
 "history": [
 {"time":"2026-12-27T00:00:00.000Z","summit":[36.5,7.3,0,0,0],"base":[38,6.5,0,0,0],"station":"Clear"},
 {"time":"2026-12-27T01:00:00.000Z","summit":[32.6,7.3,0,0,0],"base":[34.1,6.5,0,0,0],"station":"Clear"},

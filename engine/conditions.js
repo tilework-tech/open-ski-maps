@@ -191,14 +191,15 @@ export function conditions(mountain) {
    * one JSON file per mountain. An old or missing one is read from the service.
    */
   async function fetchWeather({ signal, fetch: get = fetch, feed } = {}) {
-    async function read(url, tries = 2) {
+    async function read(url, tries = 3) {
       const timeout = AbortSignal.timeout(20000);
       const response = await get(url, {
         signal: signal ? AbortSignal.any([signal, timeout]) : timeout,
       });
       if (response.ok) return response.json();
       if (tries > 1 && (response.status === 429 || response.status >= 500)) {
-        await new Promise((resolve) => setTimeout(resolve, 2000));
+        // NWS outages usually clear within five seconds.
+        await new Promise((resolve) => setTimeout(resolve, 6000 / tries));
         signal?.throwIfAborted();
         return read(url, tries - 1);
       }

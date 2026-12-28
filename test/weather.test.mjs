@@ -229,7 +229,7 @@ test("a US station that reports every five minutes still covers yesterday", asyn
 test("a US service that is busy is asked again, and one that stays down is reported", async (t) => {
   clock(t);
   const reply = american();
-  let failures = 1;
+  let failures = 3;
   const busy = (url) =>
     url.includes("/points/") && failures-- > 0
       ? new Response("", { status: 503 })
@@ -239,6 +239,16 @@ test("a US service that is busy is asked again, and one that stays down is repor
     live("US", () => new Response("", { status: 503 })),
     /503/,
   );
+});
+test("one US forecast cell stands in for the other while that one is down", async (t) => {
+  clock(t);
+  const reply = american();
+  const { today } = await live("US", (url) =>
+    url.endsWith("/0,1") ? new Response("", { status: 503 }) : reply(url),
+  );
+  // From the base cell, 600 m lower and at -1 °C.
+  assert.equal(today.summit.temp, 23);
+  assert.equal(today.base.temp, 30);
 });
 test("links in a pack or a reply never lead to another server", async (t) => {
   clock(t);

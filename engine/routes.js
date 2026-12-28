@@ -98,15 +98,29 @@ function outline(ctx, f, points, shut, selected) {
   stroke(ctx, 2.8, "#fffdfa", shut ? 0.16 : 0.7);
   stroke(ctx, 1.5, ink, shut ? 0.51 : 1);
 }
-function piste(ctx, f, shut, selected) {
+function piste(ctx, f, shut, selected, casing = "#fffdfa") {
   const grade = gradeOf(f);
   const width = (grade.double ? 4.3 : 2.7) + (selected ? 1.8 : 0);
   if (selected) stroke(ctx, width + 5, "#ffd977", shut ? 0.42 : 0.95);
-  stroke(ctx, width + 1.8, "#fffdfa", shut ? 0.16 : 0.85);
+  stroke(ctx, width + 1.8, casing, shut ? 0.16 : 0.85);
   stroke(ctx, width, shut ? grade.faded : grade.ink, shut ? 0.51 : 1);
   if (grade.double) stroke(ctx, 1.05, "#fffcf1", shut ? 0.34 : 0.93);
 }
-export function drawRoutes(ctx, projections, current, state) {
+/**
+ * Lamps along a lit run, beneath its line. The line keeps its width on the
+ * screen, so from far away it would cover the glow on the ground.
+ */
+function lamps(ctx, points, strength) {
+  if (!path(ctx, points)) return;
+  for (const [width, ink, alpha] of [
+    [34, "#ffab4a", 0.13],
+    [22, "#ffc06a", 0.24],
+    [11, "#ffe0a0", 0.85],
+  ])
+    stroke(ctx, width, ink, alpha * strength);
+}
+/** `glow` from 0 to 1 is how much of the lamps' light the lines must draw. */
+export function drawRoutes(ctx, projections, current, state, glow = 0) {
   const { ops } = state;
   ctx.save();
   ctx.lineCap = ctx.lineJoin = "round";
@@ -134,6 +148,9 @@ export function drawRoutes(ctx, projections, current, state) {
       (f === current ? picked : shut ? faded : open).push([f, points, shut]);
     }
   }
+  const shines = (f, shut) => !!glow && state.style === 3 && f.lit && !shut;
+  for (const [f, points, shut] of [...open, ...picked])
+    if (shines(f, shut)) lamps(ctx, points, glow);
   for (const pass of [faded, open, picked, tracks, backcountry, activeRoute])
     for (const [f, points, shut] of pass) {
       if (f.area && f.type === "trail") {
@@ -142,7 +159,8 @@ export function drawRoutes(ctx, projections, current, state) {
       }
       if (!path(ctx, points)) continue;
       if (f.type === "trail") {
-        piste(ctx, f, shut, current === f);
+        const casing = shines(f, shut) ? "#ffd27a" : undefined;
+        piste(ctx, f, shut, current === f, casing);
         continue;
       }
       const { color, dash, width } = routeStyles[routeGroup(f)];

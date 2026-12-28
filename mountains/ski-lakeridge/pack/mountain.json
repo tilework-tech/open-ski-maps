@@ -1,0 +1,241 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "ski-lakeridge",
+  "slug": "ski-lakeridge",
+  "name": "Ski Lakeridge",
+  "region": "Ice Coast",
+  "state": "Ontario",
+  "country": "CA",
+  "website": "https://ski-lakeridge.com/",
+  "center": [
+    44.02942,
+    -79.05968
+  ],
+  "bounds": [
+    -79.1345237636434,
+    43.975420917984394,
+    -78.9848362363566,
+    44.08341908201561
+  ],
+  "timezone": "America/Toronto",
+  "projection": {
+    "origin": [
+      44.02942,
+      -79.05968
+    ],
+    "metersPerDegree": [
+      111113,
+      80167
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 374,
+    "base_m": 298
+  },
+  "stats": {
+    "lifts": 6,
+    "trails": 21,
+    "vertical_m": 76,
+    "trailLength_km": 6.3,
+    "easy": 5,
+    "intermediate": 7,
+    "advanced": 4,
+    "expert": 2,
+    "glades": 0,
+    "areas": 0,
+    "lit": 0,
+    "longestRun_m": 727
+  },
+  "nightSkiing": {
+    "available": null,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Chalet",
+      "point": [
+        -264,
+        174
+      ]
+    },
+    {
+      "name": "Top",
+      "point": [
+        -62,
+        -154
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        -40,
+        40
+      ],
+      "elevation_m": 330.64516129032256,
+      "eye": [
+        120,
+        710,
+        910
+      ],
+      "icon": "peak",
+      "width_m": 1451,
+      "narrow": {
+        "target": [
+          -40,
+          40
+        ],
+        "elevation_m": 330.64516129032256,
+        "eye": [
+          196,
+          1157,
+          1483
+        ]
+      }
+    },
+    {
+      "name": "Chalet",
+      "target": [
+        -230,
+        140
+      ],
+      "elevation_m": 320.9677419354839,
+      "eye": [
+        190,
+        260,
+        285
+      ],
+      "icon": "camera",
+      "width_m": 538
+    },
+    {
+      "name": "Pitch",
+      "target": [
+        -40,
+        40
+      ],
+      "elevation_m": 330.64516129032256,
+      "eye": [
+        120,
+        1800,
+        910
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2526
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        -40,
+        40
+      ],
+      "elevation_m": 330.64516129032256,
+      "eye": [
+        0,
+        7000,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 8750
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        44.030806,
+        -79.060453
+      ],
+      "elevation_m": 374
+    },
+    "base": {
+      "coordinates": [
+        44.027692,
+        -79.056661
+      ],
+      "elevation_m": 298
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Lidar from NRCan HRDEM. Contains information licensed under the Open Government Licence – Canada",
+      "url": "https://open.canada.ca/data/dataset/957782bf-847c-4644-a757-e383c0057995",
+      "license": "OGL-Canada-2.0"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS",
+      "url": "https://registry.opendata.aws/terrain-tiles/"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimates. Data Source: Environment and Climate Change Canada and NAV CANADA",
+      "url": "https://eccc-msc.github.io/open-data/en/licence/",
+      "license": "ECCC Data Services End-use Licence"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T15:15:00.000Z",
+    "by": "convert/convert.mjs",
+    "osm": "2026-12-27T15:12:00Z",
+    "elevation": [
+      "https://canelevation-dem.s3.ca-central-1.amazonaws.com/hrdem-lidar/ON-Lake_Simcoe_OMAFRA_2022-1m-dtm.tif",
+      "https://canelevation-dem.s3.ca-central-1.amazonaws.com/hrdem-lidar/TRCA-GTA_2023-1m-dtm.tif",
+      "https://canelevation-dem.s3.ca-central-1.amazonaws.com/hrdem-lidar/ON-KawarthaLakes_spring_2023-1m-dtm.tif",
+      "https://canelevation-dem.s3.ca-central-1.amazonaws.com/hrdem-lidar/ON-Central_East_2025-1m-dtm.tif"
+    ],
+    "warnings": [
+      "Streams may be incomplete. Terrain analysis is unverified."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

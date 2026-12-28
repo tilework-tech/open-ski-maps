@@ -1,0 +1,12 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"143865910","name":"Apple Bowl Triple","path":[[20,-199],[-12,-176],[-44,-153],[-97,-115],[-148,-79],[-171,-62]],"archetype":"triple","seats":3,"detachable":false,"rise_m":53,"minutes":1.7,"estimated":true,"terminal":"plain"},
+{"id":"143865911","name":"Red Quad","path":[[165,-56],[128,-32],[74,10],[-2,68],[-41,97],[-94,136]],"archetype":"quad","seats":4,"detachable":false,"rise_m":54,"minutes":2.4,"estimated":true,"terminal":"plain"},
+{"id":"143865912","name":"North Quad","path":[[134,-120],[92,-84],[52,-49],[-2,-2],[-59,47],[-106,88],[-116,96]],"archetype":"quad","seats":4,"detachable":false,"rise_m":54,"minutes":2.4,"estimated":true,"terminal":"plain"},
+{"id":"209214399","name":"Surface Lift 1","path":[[206,-60],[164,30]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":8,"minutes":2.4,"estimated":true,"terminal":"plain"},
+{"id":"1220661171","name":"Surface Lift 3","path":[[76,309],[11,187]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":25,"minutes":3.3,"estimated":true,"terminal":"plain"},
+{"id":"1461325545","name":"Surface Lift 2","path":[[166,54],[105,167]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":14,"minutes":3.1,"estimated":true,"terminal":"plain"}
+]
+}

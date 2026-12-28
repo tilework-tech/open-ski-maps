@@ -38,29 +38,37 @@ export function landscape(scene, pack, gl, sunDepth) {
     extent = 2 * radius,
     { canopy, far: farSpec } = pack.mountain.terrain,
     nightRuns = pack.trails.some((t) => t.lit);
-  // Paint each mask into a canvas that lasts until the GPU has a copy. A lost
-  // context asks for them again.
+  // Paint each mask into canvases that last until the GPU has a copy. A lost
+  // context asks for them again. `sizes` lists the mip levels to paint, for a
+  // mask that the GPU should not scale down by itself.
   const masks = [];
   let previous = false;
-  function mask(paintOn, options) {
-    const canvas = document.createElement("canvas"),
+  function mask(paintOn, options, sizes = [undefined]) {
+    const canvases = sizes.map(() => document.createElement("canvas")),
+      [canvas] = canvases,
       texture = new T.CanvasTexture(canvas);
     Object.assign(texture, { flipY: false, anisotropy: 4 }, options);
+    if (sizes.length > 1)
+      Object.assign(texture, { mipmaps: canvases, generateMipmaps: false });
     const paint = () => {
-      paintOn(pack, canvas);
+      canvases.forEach((c, i) => paintOn(pack, c, sizes[i]));
       texture.needsUpdate = true;
     };
-    texture.onUpdate = () => (canvas.width = canvas.height = 0);
+    const empty = () => canvases.forEach((c) => (c.width = c.height = 0));
+    texture.onUpdate = empty;
     paint();
-    masks.push({ texture, canvas, paint });
-    return { texture, canvas, paint };
+    const made = { texture, canvas, paint, empty };
+    masks.push(made);
+    return made;
   }
   // The cover holds flat levels, so five bits per channel lose nothing visible.
   const cover = mask(paintCover, { internalFormat: "RGB5_A1" }),
     lights = nightRuns
-      ? mask((pack, canvas) => paintLit(pack, canvas, previous), {
-          format: T.RedFormat,
-        })
+      ? mask(
+          (pack, canvas, size) => paintLit(pack, canvas, previous, size),
+          { format: T.RedFormat },
+          Array.from({ length: 12 }, (_, i) => 2048 >> i),
+        )
       : null;
   const hazards = new T.DataTexture(
     hazardPixels(flags),
@@ -183,7 +191,6 @@ ${warns ? " vec3 steep=texture2D(steepMap,uv0).rgb*vec3(31./30.,1.,1.);\n vec2 d
  tone=mix(tone,woodsDark+sun*.22,rock*.7);
  if(night){
  tone+=smoothstep(.68,1.,sun)*vec3(.08,.1,.13)*(1.-timber);
-${nightRuns ? " tone=mix(tone,vec3(1.6,1.35,.81),texture2D(lights,uv0).r*trailsOn);" : ""}
  }
  `
      : tree
@@ -219,6 +226,8 @@ ${warns ? " if(max(danger.r,danger.g)>.09)discard;" : ""}
  ${
    near
      ? `
+ // Lamps shine through haze and fog, so they come after both.
+${nightRuns ? " if(night)tone=mix(tone,vec3(1.6,1.35,.81),texture2D(lights,uv0).r*trailsOn);" : ""}
  if(night)tone=mix(tone,vec3(1.65,.84,.33),mask.g);
  vec3 heat=danger.r>.71?vec3(1.29,.095,.22):vec3(1.27,.49,.065);
  heat=mix(heat,vec3(1.28,1.02,.23),smoothstep(.1,.65,danger.g));
@@ -324,9 +333,9 @@ ${warns ? " if(max(danger.r,danger.g)>.09)discard;" : ""}
       for (const { paint } of masks) paint();
     },
     dispose() {
-      for (const { texture, canvas } of masks) {
+      for (const { texture, empty } of masks) {
         texture.dispose();
-        canvas.width = canvas.height = 0;
+        empty();
       }
       for (const item of [hazards, plain, cut, stand]) item.dispose();
     },

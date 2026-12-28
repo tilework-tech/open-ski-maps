@@ -11,6 +11,7 @@ const codes = {
   "Rhode Island": "RI",
   "New Jersey": "NJ",
   Pennsylvania: "PA",
+  Ohio: "OH",
   Maryland: "MD",
   "West Virginia": "WV",
   Virginia: "VA",

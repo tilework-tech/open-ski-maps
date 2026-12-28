@@ -1,0 +1,9 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"1220636978","name":"Colin Myles T-Bar Lift","path":[[-32,-162],[203,-131]],"archetype":"surface","surface":"t-bar","seats":2,"detachable":false,"rise_m":38,"minutes":1.7,"estimated":true,"terminal":"plain"},
+{"id":"1220636979","name":"Rotary Carpet Lift","path":[[-43,-104],[21,-87]],"archetype":"carpet","seats":1,"detachable":false,"rise_m":10,"minutes":1.6,"estimated":true,"terminal":"plain"},
+{"id":"1220636981","name":"Skyline T-Bar Lift","path":[[-77,-28],[115,102]],"archetype":"surface","surface":"t-bar","seats":2,"detachable":false,"rise_m":50,"minutes":1.7,"estimated":true,"terminal":"plain"}
+]
+}

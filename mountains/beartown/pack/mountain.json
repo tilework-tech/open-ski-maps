@@ -1,0 +1,239 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "beartown",
+  "slug": "beartown",
+  "name": "Beartown Ski Area",
+  "region": "Ice Coast",
+  "state": "New York",
+  "country": "US",
+  "website": "https://www.beartownskiarea.com/",
+  "center": [
+    44.76407,
+    -73.5837
+  ],
+  "bounds": [
+    -73.65948628268283,
+    44.71007820675257,
+    -73.50791371731715,
+    44.81806179324742
+  ],
+  "timezone": "America/New_York",
+  "projection": {
+    "origin": [
+      44.76407,
+      -73.5837
+    ],
+    "metersPerDegree": [
+      111128,
+      79170
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 302,
+    "base_m": 262
+  },
+  "stats": {
+    "lifts": 2,
+    "trails": 5,
+    "vertical_m": 40,
+    "trailLength_km": 1.3,
+    "easy": 2,
+    "intermediate": 3,
+    "advanced": 0,
+    "expert": 0,
+    "glades": 0,
+    "areas": 0,
+    "lit": 0,
+    "longestRun_m": 322
+  },
+  "nightSkiing": {
+    "available": null,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Lodge",
+      "point": [
+        -2,
+        -10
+      ]
+    },
+    {
+      "name": "Tow top",
+      "point": [
+        -296,
+        123
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Overview",
+      "target": [
+        -142,
+        37
+      ],
+      "elevation_m": 280.9677419354839,
+      "eye": [
+        432,
+        260,
+        111
+      ],
+      "width_m": 645,
+      "narrow": {
+        "target": [
+          -130,
+          39
+        ],
+        "elevation_m": 283.5483870967742,
+        "eye": [
+          650,
+          331,
+          -66
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Base",
+      "target": [
+        0,
+        0
+      ],
+      "elevation_m": 264.19354838709677,
+      "eye": [
+        170,
+        118,
+        56
+      ],
+      "width_m": 268,
+      "icon": "camera"
+    },
+    {
+      "name": "Tow top",
+      "target": [
+        -292,
+        110
+      ],
+      "elevation_m": 300.9677419354839,
+      "eye": [
+        150,
+        104,
+        67
+      ],
+      "width_m": 243,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        -150,
+        46
+      ],
+      "elevation_m": 280.3225806451613,
+      "eye": [
+        0,
+        612,
+        1
+      ],
+      "width_m": 765,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        44.762963,
+        -73.587439
+      ],
+      "elevation_m": 301
+    },
+    "base": {
+      "coordinates": [
+        44.763512,
+        -73.584205
+      ],
+      "elevation_m": 262
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/BTV/74,68/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KPBG/observations?limit=500",
+      "label": "NWS Burlington and KPBG"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS Burlington and KPBG",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T17:18:18.888Z",
+    "by": "convert/convert.mjs",
+    "osm": "2026-12-27T17:05:06Z",
+    "elevation": [
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/2014_New_York_Clinton_Essex_Lake_Champlain_QL2_LiDAR/TIFF/USGS_1M_18_x60y496_2014_New_York_Clinton_Essex_Lake_Champlain_QL2_LiDAR.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/2014_New_York_Clinton_Essex_Lake_Champlain_QL2_LiDAR/TIFF/USGS_1M_18_x60y497_2014_New_York_Clinton_Essex_Lake_Champlain_QL2_LiDAR.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/2014_New_York_Clinton_Essex_Lake_Champlain_QL2_LiDAR/TIFF/USGS_1M_18_x61y496_2014_New_York_Clinton_Essex_Lake_Champlain_QL2_LiDAR.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/2014_New_York_Clinton_Essex_Lake_Champlain_QL2_LiDAR/TIFF/USGS_1M_18_x61y497_2014_New_York_Clinton_Essex_Lake_Champlain_QL2_LiDAR.tif"
+    ],
+    "warnings": [
+      "Operations and waits are illustrative. Check posted access and closures. Terrain alerts lack field verification."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

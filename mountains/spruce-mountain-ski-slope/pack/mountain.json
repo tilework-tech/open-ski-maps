@@ -1,0 +1,263 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "spruce-mountain-ski-slope",
+  "slug": "spruce-mountain-ski-slope",
+  "name": "Spruce Mountain Ski Slope",
+  "region": "Ice Coast",
+  "state": "Maine",
+  "country": "US",
+  "website": "https://sprucemountainmaine.wordpress.com/about-us/",
+  "center": [
+    44.47733,
+    -70.20528
+  ],
+  "bounds": [
+    -70.28069478129714,
+    44.423335291481436,
+    -70.12986521870286,
+    44.53132470851857
+  ],
+  "timezone": "America/New_York",
+  "projection": {
+    "origin": [
+      44.47733,
+      -70.20528
+    ],
+    "metersPerDegree": [
+      111122,
+      79560
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 182,
+    "base_m": 107
+  },
+  "stats": {
+    "lifts": 3,
+    "trails": 10,
+    "vertical_m": 75,
+    "trailLength_km": 2,
+    "easy": 2,
+    "intermediate": 6,
+    "advanced": 2,
+    "expert": 0,
+    "glades": 0,
+    "areas": 0,
+    "lit": 0,
+    "longestRun_m": 430
+  },
+  "nightSkiing": {
+    "available": null,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Lodge",
+      "point": [
+        156,
+        -43
+      ]
+    },
+    {
+      "name": "Summit",
+      "point": [
+        -189,
+        124
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Overview",
+      "target": [
+        20,
+        -26
+      ],
+      "elevation_m": 130.64516129032256,
+      "eye": [
+        427,
+        448,
+        -605
+      ],
+      "width_m": 1082,
+      "narrow": {
+        "target": [
+          6,
+          -37
+        ],
+        "elevation_m": 133.8709677419355,
+        "eye": [
+          507,
+          399,
+          -456
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Base",
+      "target": [
+        156,
+        -43
+      ],
+      "elevation_m": 113.87096774193549,
+      "eye": [
+        150,
+        158,
+        -213
+      ],
+      "width_m": 381,
+      "icon": "camera"
+    },
+    {
+      "name": "Summit",
+      "target": [
+        -189,
+        124
+      ],
+      "elevation_m": 180.9677419354839,
+      "eye": [
+        150,
+        158,
+        -213
+      ],
+      "width_m": 381,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        3,
+        -22
+      ],
+      "elevation_m": 144.19354838709677,
+      "eye": [
+        0,
+        1480,
+        1
+      ],
+      "width_m": 1850,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        44.476214,
+        -70.207656
+      ],
+      "elevation_m": 182
+    },
+    "base": {
+      "coordinates": [
+        44.478743,
+        -70.203005
+      ],
+      "elevation_m": 107
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/GYX/67,95/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KAUG/observations?limit=500",
+      "label": "NWS Gray and KAUG"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Forest gaps filled from ESA WorldCover 2021 v200",
+      "url": "https://esa-worldcover.org/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS Gray and KAUG",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    },
+    {
+      "text": "Lodge outline from USA Structures, Oak Ridge National Laboratory and FEMA",
+      "url": "https://www.arcgis.com/home/item.html?id=0ec8512ad21e4bb987d7e848d14e7e24",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T16:16:30.535Z",
+    "by": "convert/convert.mjs",
+    "osm": "2026-12-27T16:07:04Z",
+    "elevation": [
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/ME_SouthCoastal_2020_A20/TIFF/USGS_1M_19_x39y492_ME_SouthCoastal_2020_A20.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/ME_SouthCoastal_2020_A20/TIFF/USGS_1M_19_x39y493_ME_SouthCoastal_2020_A20.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/ME_SouthCoastal_2020_A20/TIFF/USGS_1M_19_x40y492_ME_SouthCoastal_2020_A20.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/ME_SouthCoastal_2020_A20/TIFF/USGS_1M_19_x40y493_ME_SouthCoastal_2020_A20.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/ME_SouthCoastal_2020_A20/TIFF/USGS_1M_19_x41y492_ME_SouthCoastal_2020_A20.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/ME_SouthCoastal_2020_A20/TIFF/USGS_1M_19_x41y493_ME_SouthCoastal_2020_A20.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/ME_SouthCentral_B22/TIFF/USGS_1M_19_x40y492_ME_SouthCentral_B22.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/ME_SouthCentral_B22/TIFF/USGS_1M_19_x40y493_ME_SouthCentral_B22.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/ME_SouthCentral_B22/TIFF/USGS_1M_19_x41y492_ME_SouthCentral_B22.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/ME_SouthCentral_B22/TIFF/USGS_1M_19_x41y493_ME_SouthCentral_B22.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/ME_SouthCentral_B22/TIFF/USGS_1M_19_x41y494_ME_SouthCentral_B22.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/ME_WesternMtns_B24/TIFF/USGS_1M_19_x39y492_ME_WesternMtns_B24.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/ME_WesternMtns_B24/TIFF/USGS_1M_19_x39y493_ME_WesternMtns_B24.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/ME_WesternMtns_B24/TIFF/USGS_1M_19_x39y494_ME_WesternMtns_B24.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/ME_WesternMtns_B24/TIFF/USGS_1M_19_x40y493_ME_WesternMtns_B24.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/ME_WesternMtns_B24/TIFF/USGS_1M_19_x40y494_ME_WesternMtns_B24.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/ME_WesternMtns_B24/TIFF/USGS_1M_19_x41y493_ME_WesternMtns_B24.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/ME_WesternMtns_B24/TIFF/USGS_1M_19_x41y494_ME_WesternMtns_B24.tif"
+    ],
+    "warnings": [
+      "Operations and waits are illustrative. Check posted access and closures. Terrain alerts lack field verification."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

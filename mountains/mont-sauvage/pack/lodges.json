@@ -1,0 +1,27 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"lodges": [
+{"id":"lodge-way-1433495003","name":"Station de départ","point":[-19,-372],"description":"Private T-bar entry at the Val-Morin end of the hill.","dining":"This is a mapped lift station. No public lodge, food service or current lift operation has been verified.","services":"Private property · Permission required","url":"https://www.journalacces.ca/sports/ski-mont-sauvage-tresor-bien-garde/"}
+],
+"places": [
+{"id":"station-786073022","name":"Lift landing","kind":"station","point":[73,154]}
+],
+"buildings": [
+{"path":[[57,94],[58,98],[60,97],[59,93],[57,94]]},
+{"name":"Station de départ","path":[[-21,-375],[-20,-368],[-17,-369],[-18,-375],[-21,-375]]},
+{"path":[[70,87],[69,99],[78,95],[70,87]]},
+{"path":[[78,120],[76,124],[80,126],[83,122],[78,120]]},
+{"path":[[103,64],[98,69],[102,73],[107,68],[103,64]]},
+{"path":[[120,62],[118,65],[121,67],[123,64],[120,62]]},
+{"path":[[117,66],[114,71],[117,73],[120,68],[117,66]]},
+{"path":[[97,70],[92,75],[95,78],[101,73],[97,70]]},
+{"path":[[116,108],[108,115],[112,119],[119,112],[116,108]]},
+{"path":[[115,99],[110,104],[113,108],[118,103],[115,99]]},
+{"path":[[119,105],[117,107],[120,110],[122,108],[119,105]]},
+{"path":[[83,113],[80,118],[83,120],[86,115],[83,113]]},
+{"path":[[71,100],[73,105],[78,103],[76,98],[71,100]]},
+{"path":[[23,144],[24,137],[30,143],[23,144]]},
+{"path":[[19,143],[24,148],[20,151],[16,146],[19,143]]}
+]
+}

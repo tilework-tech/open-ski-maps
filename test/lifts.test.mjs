@@ -57,25 +57,26 @@ for (const [archetype, seats] of [
   ["single", 1],
   ["surface", 1],
 ]) {
-  test(archetype + " runs both ways, pauses, resumes and hides", () => {
-    const lifts = create([lift(archetype, seats)]);
-    lifts.tick(0, camera);
-    const before = positions(lifts.group);
-    lifts.tick(1000, camera);
-    const after = positions(lifts.group);
-    const d = after.map((p, i) => p.x - before[i].x);
-    assert.ok(d.some((x) => x > 2) && d.some((x) => x < -2));
-    assert.ok(d.some((x) => x === 0));
-    lifts.update({ paused: true });
-    lifts.tick(2000, camera);
-    assert.deepEqual(positions(lifts.group), after);
-    lifts.update({ paused: false });
-    lifts.tick(3000, camera);
-    lifts.tick(4000, camera);
-    assert.notDeepEqual(positions(lifts.group), after);
-    lifts.update({ visible: false });
-    assert.equal(positions(lifts.group).length, 0);
-  });
+  test(
+    archetype + " runs both ways, rests while the clock stands still and hides",
+    () => {
+      const lifts = create([lift(archetype, seats)]);
+      lifts.tick(0, camera);
+      const before = positions(lifts.group);
+      lifts.tick(1000, camera);
+      const after = positions(lifts.group);
+      const d = after.map((p, i) => p.x - before[i].x);
+      assert.ok(d.some((x) => x > 2) && d.some((x) => x < -2));
+      assert.ok(d.some((x) => x === 0));
+      lifts.update();
+      lifts.tick(1000, camera);
+      assert.deepEqual(positions(lifts.group), after);
+      lifts.tick(2000, camera);
+      assert.notDeepEqual(positions(lifts.group), after);
+      lifts.update({ visible: false });
+      assert.equal(positions(lifts.group).length, 0);
+    },
+  );
   test(archetype + " gains detail up close", () => {
     const cam = camera.clone();
     cam.position.set(60, 60, 60);

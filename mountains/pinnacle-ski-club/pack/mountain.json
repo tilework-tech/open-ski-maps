@@ -1,0 +1,247 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "pinnacle-ski-club",
+  "slug": "pinnacle-ski-club",
+  "name": "Pinnacle Ski Club",
+  "region": "Ice Coast",
+  "state": "Maine",
+  "country": "US",
+  "website": "https://www.pinnacleskiclub.com/",
+  "center": [
+    44.79577,
+    -69.38867
+  ],
+  "bounds": [
+    -69.46449842554912,
+    44.74177869260049,
+    -69.31284157445089,
+    44.849761307399504
+  ],
+  "timezone": "America/New_York",
+  "projection": {
+    "origin": [
+      44.79577,
+      -69.38867
+    ],
+    "metersPerDegree": [
+      111129,
+      79126
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 97,
+    "base_m": 66
+  },
+  "stats": {
+    "lifts": 2,
+    "trails": 7,
+    "vertical_m": 31,
+    "trailLength_km": 1,
+    "easy": 3,
+    "intermediate": 2,
+    "advanced": 2,
+    "expert": 0,
+    "glades": 0,
+    "areas": 0,
+    "lit": 0,
+    "longestRun_m": 249
+  },
+  "nightSkiing": {
+    "available": null,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Lodge",
+      "point": [
+        76,
+        -1
+      ]
+    },
+    {
+      "name": "Tow top",
+      "point": [
+        -85,
+        -28
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Overview",
+      "target": [
+        -5,
+        4
+      ],
+      "elevation_m": 75.16129032258061,
+      "eye": [
+        252,
+        179,
+        96
+      ],
+      "width_m": 405,
+      "narrow": {
+        "target": [
+          -11,
+          3
+        ],
+        "elevation_m": 80.9677419354839,
+        "eye": [
+          413,
+          242,
+          3
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Base",
+      "target": [
+        67,
+        1
+      ],
+      "elevation_m": 66.77419354838707,
+      "eye": [
+        102,
+        75,
+        52
+      ],
+      "width_m": 171,
+      "icon": "camera"
+    },
+    {
+      "name": "Tow top",
+      "target": [
+        -72,
+        -23
+      ],
+      "elevation_m": 91.29032258064512,
+      "eye": [
+        114,
+        78,
+        50
+      ],
+      "width_m": 184,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        -7,
+        -9
+      ],
+      "elevation_m": 82.25806451612902,
+      "eye": [
+        0,
+        358,
+        1
+      ],
+      "width_m": 448,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        44.796022,
+        -69.389744
+      ],
+      "elevation_m": 97
+    },
+    "base": {
+      "coordinates": [
+        44.795842,
+        -69.388139
+      ],
+      "elevation_m": 73
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/GYX/91,115/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KBGR/observations?limit=500",
+      "label": "NWS Gray and KBGR"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Forest gaps filled from ESA WorldCover 2021 v200",
+      "url": "https://esa-worldcover.org/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS Gray and KBGR",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T17:18:42.715Z",
+    "by": "convert/convert.mjs",
+    "osm": "2026-12-27T17:05:06Z",
+    "elevation": [
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/ME_MidCoast_2021_B21/TIFF/USGS_1M_19_x46y496_ME_MidCoast_2021_B21.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/ME_MidCoast_2021_B21/TIFF/USGS_1M_19_x47y496_ME_MidCoast_2021_B21.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/ME_SouthCentral_B22/TIFF/USGS_1M_19_x46y496_ME_SouthCentral_B22.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/ME_MidCentral_B23/TIFF/USGS_1M_19_x46y496_ME_MidCentral_B23.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/ME_MidCentral_B23/TIFF/USGS_1M_19_x46y497_ME_MidCentral_B23.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/ME_MidCentral_B23/TIFF/USGS_1M_19_x47y496_ME_MidCentral_B23.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/ME_MidCentral_B23/TIFF/USGS_1M_19_x47y497_ME_MidCentral_B23.tif"
+    ],
+    "warnings": [
+      "Operations and waits are illustrative. Check posted access and closures. Terrain alerts lack field verification."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

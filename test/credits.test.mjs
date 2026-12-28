@@ -35,7 +35,7 @@ test("every map credits its street map, forest and weather sources with a link",
   }
 });
 test("US maps credit USGS, and Canadian maps credit Canada or Québec instead", () => {
-  assert.equal(canadian.length, 82);
+  assert.equal(canadian.length, 121);
   for (const m of mountains)
     if (m.country === "US") assert.match(text(m), /USGS/, m.slug);
     else {
@@ -70,6 +70,45 @@ test("maps with gap fill or footprints credit those sources too", () => {
   assert.match(credit("cazenovia-ski-club"), /New York State Building/);
   assert.match(credit("smokey-mountain-ski-club"), /NRCan MRDEM, 30 m/);
   assert.doesNotMatch(credit("smokey-mountain-ski-club"), /lidar from/i);
+  assert.match(credit("northern-lights-ski-club"), /NRCan MRDEM, 30 m/);
+  assert.doesNotMatch(credit("northern-lights-ski-club"), /lidar from/i);
+  assert.match(credit("glen-eden"), /Ontario DTM.*Licence – Ontario/);
+  assert.match(credit("chicopee"), /Ontario DTM.*Licence – Ontario/);
+  assert.match(
+    credit("lively-ski-hill"),
+    /Contains information licensed under the Open Data Licence – City of Greater Sudbury.*greatersudbury\.ca/,
+  );
+  assert.match(
+    credit("station-de-ski-du-mont-bellevue"),
+    /GéoMont.*CC-BY-4\.0.*donneesquebec/,
+  );
+  assert.match(credit("mont-apic"), /Microsoft.*Footprints.*CDLA/);
+  assert.match(credit("proctor"), /Microsoft.*Footprints.*ODbL-1\.0/);
+  assert.match(credit("baker-mountain"), /Maine E911/);
+  for (const slug of [
+    "abenaki",
+    "baker-mountain",
+    "maple-ski-ridge",
+    "veterans-memorial",
+  ])
+    assert.match(
+      credit(slug),
+      /USGS National Map imagery.*Public domain/,
+      slug,
+    );
+  for (const slug of [
+    "arrowhead-recreation-area",
+    "brandywine",
+    "quarry-road-trails",
+    "red-hill-outing-club",
+    "spruce-mountain-ski-slope",
+    "val-bialas",
+  ])
+    assert.match(
+      credit(slug),
+      /USA Structures.*Oak Ridge National Laboratory.*CC-BY-4\.0/,
+      slug,
+    );
   assert.doesNotMatch(credit("mont-ste-marie"), /Open Government Licence/);
 });
 test("maps add no source without an open license beyond the known ones", () => {

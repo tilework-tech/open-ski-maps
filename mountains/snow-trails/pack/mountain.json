@@ -1,0 +1,244 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "snow-trails",
+  "slug": "snow-trails",
+  "name": "Snow Trails",
+  "region": "Ice Coast",
+  "state": "Ohio",
+  "country": "US",
+  "website": "https://www.snowtrails.com/",
+  "center": [
+    40.67107,
+    -82.50187
+  ],
+  "bounds": [
+    -82.57283224808401,
+    40.6170694599946,
+    -82.43090775191598,
+    40.7250705400054
+  ],
+  "timezone": "America/New_York",
+  "projection": {
+    "origin": [
+      40.67107,
+      -82.50187
+    ],
+    "metersPerDegree": [
+      111110,
+      84552
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 445,
+    "base_m": 374
+  },
+  "stats": {
+    "lifts": 7,
+    "trails": 13,
+    "vertical_m": 71,
+    "trailLength_km": 3.8,
+    "easy": 3,
+    "intermediate": 6,
+    "advanced": 4,
+    "expert": 0,
+    "glades": 0,
+    "areas": 0,
+    "lit": 12,
+    "longestRun_m": 605
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Lodge",
+      "point": [
+        97,
+        -168
+      ]
+    },
+    {
+      "name": "Summit",
+      "point": [
+        -191,
+        196
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Overview",
+      "target": [
+        -64,
+        11
+      ],
+      "elevation_m": 396.45161290322585,
+      "eye": [
+        -23,
+        567,
+        -652
+      ],
+      "width_m": 1080,
+      "narrow": {
+        "target": [
+          -94,
+          -5
+        ],
+        "elevation_m": 397.741935483871,
+        "eye": [
+          360,
+          960,
+          -890
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Base",
+      "target": [
+        95,
+        -165
+      ],
+      "elevation_m": 380.3225806451613,
+      "eye": [
+        80,
+        173,
+        -230
+      ],
+      "width_m": 373,
+      "icon": "camera"
+    },
+    {
+      "name": "Summit",
+      "target": [
+        -191,
+        196
+      ],
+      "elevation_m": 439.6774193548387,
+      "eye": [
+        142,
+        160,
+        -208
+      ],
+      "width_m": 373,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        -45,
+        25
+      ],
+      "elevation_m": 403.5483870967742,
+      "eye": [
+        0,
+        1100,
+        1
+      ],
+      "width_m": 1375,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        40.669306,
+        -82.504129
+      ],
+      "elevation_m": 440
+    },
+    "base": {
+      "coordinates": [
+        40.671835,
+        -82.499339
+      ],
+      "elevation_m": 374
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/CLE/59,25/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KMFD/observations?limit=500",
+      "label": "NWS Cleveland and KMFD"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Forest gaps filled from ESA WorldCover 2021 v200",
+      "url": "https://esa-worldcover.org/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS Cleveland and KMFD",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T17:41:48.479Z",
+    "by": "convert/convert.mjs",
+    "osm": "2026-12-27T17:34:36Z",
+    "elevation": [
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/OH_Statewide_Phase1_2019_B19/TIFF/USGS_1M_17_x36y450_OH_Statewide_Phase1_2019_B19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/OH_Statewide_Phase1_2019_B19/TIFF/USGS_1M_17_x36y451_OH_Statewide_Phase1_2019_B19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/OH_Statewide_Phase1_2019_B19/TIFF/USGS_1M_17_x37y450_OH_Statewide_Phase1_2019_B19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/OH_Statewide_Phase1_2019_B19/TIFF/USGS_1M_17_x37y451_OH_Statewide_Phase1_2019_B19.tif"
+    ],
+    "warnings": [
+      "Operations and waits are illustrative. Check posted access and closures. Terrain alerts lack field verification."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

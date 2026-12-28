@@ -1,0 +1,172 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "mont-biencourt",
+  "name": "Mont Biencourt",
+  "slug": "mont-biencourt",
+  "region": "Ice Coast",
+  "state": "Québec",
+  "country": "CA",
+  "website": "https://montbiencourt.com/montagne/",
+  "center": [
+    47.99253,
+    -68.56963
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -68.57423,
+    47.98864,
+    -68.56547,
+    47.99638
+  ],
+  "elevation": {
+    "summit_m": 409,
+    "base_m": 273
+  },
+  "lifts": {
+    "354190886": {
+      "name": "T-bar · South",
+      "archetype": "surface",
+      "surface": "t-bar",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "354190887": {
+      "name": "T-bar · North",
+      "archetype": "surface",
+      "surface": "t-bar",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "lodges": {
+    "1352923316": {
+      "name": "Chalet d’accueil",
+      "description": "Beside the parallel T-bars. Approximate chalet location.",
+      "dining": "Rentals, ski school and food service.",
+      "services": "Biencourt · Bas-Saint-Laurent",
+      "url": "https://montbiencourt.com/montagne/"
+    }
+  },
+  "places": {
+    "T-bar · Summit": {
+      "kind": "station",
+      "coordinates": [
+        47.992503,
+        -68.573676
+      ]
+    }
+  },
+  "areas": [
+    {
+      "name": "Chalet",
+      "coordinates": [
+        47.990803,
+        -68.565677
+      ]
+    },
+    {
+      "name": "Summit",
+      "coordinates": [
+        47.992503,
+        -68.573676
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        0,
+        0
+      ],
+      "elevation_m": 298.38709677419354,
+      "eye": [
+        1129,
+        629,
+        254
+      ],
+      "icon": "peak",
+      "width_m": 1646,
+      "narrow": {
+        "target": [
+          0,
+          0
+        ],
+        "elevation_m": 320.9677419354839,
+        "eye": [
+          1729,
+          1024,
+          389
+        ]
+      }
+    },
+    {
+      "name": "Chalet",
+      "target": [
+        295,
+        191
+      ],
+      "elevation_m": 271.2903225806452,
+      "eye": [
+        225,
+        172,
+        130
+      ],
+      "icon": "camera",
+      "width_m": 390
+    },
+    {
+      "name": "Pitch",
+      "target": [
+        0,
+        0
+      ],
+      "elevation_m": 337.0967741935484,
+      "eye": [
+        0,
+        1660,
+        540
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2182
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        0,
+        0
+      ],
+      "elevation_m": 337.0967741935484,
+      "eye": [
+        0,
+        5600,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 7000
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        47.992503,
+        -68.573676
+      ],
+      "elevation_m": 409
+    },
+    "base": {
+      "coordinates": [
+        47.990803,
+        -68.565677
+      ],
+      "elevation_m": 274
+    },
+    "nws": null
+  }
+}

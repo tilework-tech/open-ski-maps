@@ -1,0 +1,189 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "red-hill-outing-club",
+  "name": "Red Hill Outing Club",
+  "slug": "red-hill-outing-club",
+  "region": "Ice Coast",
+  "state": "New Hampshire",
+  "country": "US",
+  "website": "https://www.facebook.com/p/Red-Hill-Ski-Club-100064893004127/",
+  "center": [
+    43.74875,
+    -71.41771
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -71.41948,
+    43.74737,
+    -71.41588,
+    43.74983
+  ],
+  "elevation": {
+    "summit_m": 255,
+    "base_m": 190
+  },
+  "lifts": {
+    "268548367": null,
+    "1230192463": {
+      "name": "Rope Tow",
+      "archetype": "surface",
+      "surface": "rope",
+      "seats": 1,
+      "detachable": false,
+      "terminal": "plain"
+    }
+  },
+  "trails": {
+    "1230192464": {
+      "difficulty": null
+    },
+    "1230192465": {
+      "difficulty": null
+    },
+    "1230192466": {
+      "difficulty": null
+    },
+    "1230192467": {
+      "difficulty": null
+    }
+  },
+  "backcountry": {
+    "1299637127": {
+      "accessLabel": "Private land · Crosses closed Ossipee Mountain ski area · Do not enter"
+    }
+  },
+  "lodges": {
+    "Base Lodge": {
+      "name": "Base Lodge",
+      "description": "Approximate lodge location at the foot of the tow. Sheridan Road, Moultonborough, NH",
+      "services": "Confirm membership and natural snow conditions with the club.",
+      "url": "https://www.facebook.com/p/Red-Hill-Ski-Club-100064893004127/"
+    }
+  },
+  "places": {
+    "Rope tow top": {
+      "kind": "station",
+      "coordinates": [
+        43.749299,
+        -71.418976
+      ]
+    }
+  },
+  "roads": [
+    "Whittier Highway",
+    "Bears Nest Trail",
+    "Sheridan Road"
+  ],
+  "areas": [
+    {
+      "name": "Lodge",
+      "coordinates": [
+        43.74929,
+        -71.416133
+      ]
+    },
+    {
+      "name": "Summit",
+      "coordinates": [
+        43.749299,
+        -71.418976
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Overview",
+      "target": [
+        14,
+        -7
+      ],
+      "elevation_m": 206.77419354838713,
+      "eye": [
+        337,
+        331,
+        -275
+      ],
+      "width_m": 683,
+      "narrow": {
+        "target": [
+          8,
+          -10
+        ],
+        "elevation_m": 211.93548387096774,
+        "eye": [
+          453,
+          305,
+          -139
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Base",
+      "target": [
+        127,
+        -60
+      ],
+      "elevation_m": 192.58064516129036,
+      "eye": [
+        157,
+        127,
+        80
+      ],
+      "width_m": 272,
+      "icon": "camera"
+    },
+    {
+      "name": "Summit",
+      "target": [
+        -102,
+        -61
+      ],
+      "elevation_m": 253.8709677419355,
+      "eye": [
+        172,
+        139,
+        87
+      ],
+      "width_m": 297,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        7,
+        -6
+      ],
+      "elevation_m": 219.03225806451616,
+      "eye": [
+        0,
+        876,
+        1
+      ],
+      "width_m": 1095,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        43.749299,
+        -71.418976
+      ],
+      "elevation_m": 255
+    },
+    "base": {
+      "coordinates": [
+        43.749326,
+        -71.416406
+      ],
+      "elevation_m": 190
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/GYX/33,55/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KLCI/observations?limit=500",
+      "label": "NWS Gray and KLCI"
+    }
+  }
+}

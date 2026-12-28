@@ -1,0 +1,7 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"169342919","name":"Poma Platter","path":[[56,-134],[53,-102],[51,-81],[49,-57],[46,-13],[40,56],[35,120],[23,269]],"archetype":"surface","seats":1,"detachable":false,"rise_m":90,"minutes":3,"estimated":true,"terminal":"plain","surface":"platter"}
+]
+}

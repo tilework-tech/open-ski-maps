@@ -1,0 +1,174 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "villa-roma",
+  "name": "Villa Roma Ski Area",
+  "slug": "villa-roma",
+  "region": "Ice Coast",
+  "state": "New York",
+  "country": "US",
+  "website": "https://villaroma.com/ski-rentals/",
+  "center": [
+    41.76338,
+    -74.97101
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -74.97401,
+    41.76033,
+    -74.96896,
+    41.76633
+  ],
+  "elevation": {
+    "summit_m": 392,
+    "base_m": 334
+  },
+  "lifts": {
+    "1222878705": null,
+    "1254231347": {
+      "name": "Double Chair",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "1334322139": null
+  },
+  "lodges": {
+    "1119405458": {
+      "name": "Villa Roma Ski Chalet",
+      "description": "Near the upper terminal of the double chair. Callicoon, New York",
+      "services": "Rental desk and Altura lounge. Confirm hours with the resort.",
+      "url": "https://villaroma.com/ski-rentals/"
+    }
+  },
+  "places": {
+    "Chair top": {
+      "kind": "station",
+      "coordinates": [
+        41.763947,
+        -74.969747
+      ]
+    }
+  },
+  "roads": [
+    "State Highway 52A",
+    "State Highway 52",
+    "East Main Street",
+    "Villa Roma Road",
+    "Polster Road",
+    "State Highway 17B",
+    "State Highway 97"
+  ],
+  "areas": [
+    {
+      "name": "Chalet",
+      "coordinates": [
+        41.764154,
+        -74.969206
+      ]
+    },
+    {
+      "name": "Summit",
+      "coordinates": [
+        41.763947,
+        -74.969747
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Overview",
+      "target": [
+        -31,
+        21
+      ],
+      "elevation_m": 362.90322580645164,
+      "eye": [
+        -663,
+        229,
+        82
+      ],
+      "width_m": 883,
+      "narrow": {
+        "target": [
+          -67,
+          40
+        ],
+        "elevation_m": 361.61290322580646,
+        "eye": [
+          -601,
+          593,
+          610
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Base",
+      "target": [
+        -206,
+        247
+      ],
+      "elevation_m": 334.51612903225805,
+      "eye": [
+        -319,
+        110,
+        39
+      ],
+      "width_m": 425,
+      "icon": "camera"
+    },
+    {
+      "name": "Summit",
+      "target": [
+        105,
+        -63
+      ],
+      "elevation_m": 390.64516129032256,
+      "eye": [
+        -319,
+        110,
+        39
+      ],
+      "width_m": 425,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        -29,
+        6
+      ],
+      "elevation_m": 370,
+      "eye": [
+        0,
+        1350,
+        1
+      ],
+      "width_m": 1688,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        41.763947,
+        -74.969747
+      ],
+      "elevation_m": 391
+    },
+    "base": {
+      "coordinates": [
+        41.761156,
+        -74.973487
+      ],
+      "elevation_m": 335
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/BGM/100,46/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KMSV/observations?limit=500",
+      "label": "NWS Binghamton and KMSV"
+    }
+  }
+}

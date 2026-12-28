@@ -1,0 +1,14 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"392779971","name":"Alpine","difficulty":"intermediate","path":[[14,328],[276,-114]],"lit":false,"glade":false,"length_m":519,"drop_m":77,"maxSlope_deg":15},
+{"id":"392779973","name":"Fawn","difficulty":"easy","path":[[129,89],[179,-87]],"lit":false,"glade":false,"length_m":185,"drop_m":25,"maxSlope_deg":9},
+{"id":"392779975","name":"Buck","difficulty":"intermediate","path":[[-123,244],[13,166],[78,135],[122,126]],"lit":false,"glade":false,"length_m":276,"drop_m":33,"maxSlope_deg":17},
+{"id":"392779977","name":"Drifter","difficulty":"intermediate","path":[[-149,322],[-126,305],[-115,254],[-47,127],[-34,54],[-61,-64],[-106,-165],[-126,-187]],"lit":false,"glade":false,"length_m":568,"drop_m":92,"maxSlope_deg":17},
+{"id":"392779979","name":"Hawk","difficulty":"intermediate","path":[[116,113],[60,-37],[-51,-140],[-113,-184]],"lit":false,"glade":false,"length_m":390,"drop_m":40,"maxSlope_deg":12},
+{"id":"392779981","name":"Glacier","difficulty":"advanced","path":[[-157,256],[-145,166],[-145,32],[-157,-71],[-147,-261]],"lit":false,"glade":false,"length_m":528,"drop_m":93,"maxSlope_deg":17},
+{"id":"392779984","name":"Plummet","difficulty":"expert","path":[[-193,296],[-217,250],[-284,213],[-315,97],[-301,48],[-268,0],[-262,-7],[-241,-28],[-230,-77],[-201,-138],[-198,-163],[-196,-166],[-191,-174],[-178,-189],[-171,-249]],"lit":false,"glade":false,"length_m":644,"drop_m":103,"maxSlope_deg":23},
+{"id":"1337142653","name":"Plummet","difficulty":"expert","path":[[-262,-7],[-267,-34],[-274,-63],[-252,-94],[-212,-152],[-196,-166]],"lit":false,"glade":false,"length_m":190,"drop_m":25,"maxSlope_deg":23}
+]
+}

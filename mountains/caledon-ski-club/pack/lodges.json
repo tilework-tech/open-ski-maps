@@ -1,0 +1,17 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"lodges": [
+{"id":"lodge-way-238809865","name":"Main Lodge","point":[377,-217],"description":"By the learning carpets and Eaton’s Annex.","dining":"Meet the ski school here. Guests need a member host.","services":"17431 Mississauga Road, Caledon","url":"https://www.caledonskiclub.com/"},
+{"id":"lodge-way-275004068","name":"West Lodge","point":[-113,205],"description":"At the foot of West Hill.","dining":"Member services, rentals and the pro shop.","services":"Caledon Ski Club, Belfountain","url":"https://www.caledonskiclub.com/"}
+],
+"places": [
+{"id":"station-203682871","name":"Kendall’s · Top","kind":"station","point":[605,120]}
+],
+"buildings": [
+{"name":"Main Lodge","path":[[371,-194],[354,-218],[383,-239],[400,-216],[371,-194]]},
+{"name":"Caledon Ski Club Locker area","path":[[360,-175],[351,-165],[333,-154],[329,-161],[345,-170],[355,-180],[360,-175]]},
+{"name":"West Lodge","path":[[-136,205],[-125,199],[-128,192],[-118,187],[-114,193],[-100,187],[-94,191],[-95,197],[-85,218],[-106,229],[-113,219],[-116,219],[-118,215],[-129,220],[-136,205]]},
+{"name":"Caledon Ski Club Pro Shop","path":[[-94,234],[-84,229],[-68,259],[-77,264],[-94,234]]}
+]
+}

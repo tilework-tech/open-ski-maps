@@ -1,0 +1,237 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "kiwissa-ski-hill",
+  "slug": "kiwissa-ski-hill",
+  "name": "Kiwissa Ski Hill",
+  "region": "Ice Coast",
+  "state": "Ontario",
+  "country": "CA",
+  "website": "https://www.manitouwadge.ca/recreation-and-culture/kiwissa-ski-hill/",
+  "center": [
+    49.13291,
+    -85.85136
+  ],
+  "bounds": [
+    -85.93357779768667,
+    49.07895913790569,
+    -85.76914220231333,
+    49.18686086209431
+  ],
+  "timezone": "America/Toronto",
+  "projection": {
+    "origin": [
+      49.13291,
+      -85.85136
+    ],
+    "metersPerDegree": [
+      111212.31,
+      72976.9
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 446,
+    "base_m": 351
+  },
+  "stats": {
+    "lifts": 2,
+    "trails": 12,
+    "vertical_m": 95,
+    "trailLength_km": 3.5,
+    "easy": 4,
+    "intermediate": 3,
+    "advanced": 3,
+    "expert": 1,
+    "glades": 0,
+    "lit": 0,
+    "longestRun_m": 531
+  },
+  "nightSkiing": {
+    "available": null,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Base",
+      "point": [
+        -3,
+        288
+      ]
+    },
+    {
+      "name": "Summit",
+      "point": [
+        -116,
+        -160
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        -10,
+        50
+      ],
+      "elevation_m": 376.4516129032258,
+      "eye": [
+        85,
+        553,
+        892
+      ],
+      "icon": "peak",
+      "width_m": 1316,
+      "narrow": {
+        "target": [
+          -15,
+          47
+        ],
+        "elevation_m": 380.9677419354839,
+        "eye": [
+          94,
+          612,
+          990
+        ]
+      }
+    },
+    {
+      "name": "Base",
+      "target": [
+        -3,
+        288
+      ],
+      "elevation_m": 351.2903225806452,
+      "eye": [
+        14,
+        138,
+        151
+      ],
+      "icon": "camera",
+      "width_m": 256
+    },
+    {
+      "name": "Pitch",
+      "target": [
+        -11,
+        47
+      ],
+      "elevation_m": 380.9677419354839,
+      "eye": [
+        23,
+        1020,
+        252
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 1314
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        -11,
+        47
+      ],
+      "elevation_m": 380.9677419354839,
+      "eye": [
+        0,
+        5600,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 7000
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        49.134349,
+        -85.85295
+      ],
+      "elevation_m": 446
+    },
+    "base": {
+      "coordinates": [
+        49.130563,
+        -85.851168
+      ],
+      "elevation_m": 351
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Lidar from NRCan HRDEM. Contains information licensed under the Open Government Licence – Canada",
+      "url": "https://open.canada.ca/data/dataset/957782bf-847c-4644-a757-e383c0057995",
+      "license": "OGL-Canada-2.0"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS",
+      "url": "https://registry.opendata.aws/terrain-tiles/"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimates. Data Source: Environment and Climate Change Canada and NAV CANADA",
+      "url": "https://eccc-msc.github.io/open-data/en/licence/",
+      "license": "ECCC Data Services End-use Licence"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T17:41:38.845Z",
+    "by": "Wave 96 · convert/export.mjs",
+    "osm": "2026-12-27T17:32:36Z",
+    "elevation": [
+      "https://canelevation-dem.s3.ca-central-1.amazonaws.com/hrdem-lidar/ON-SPL_ON_White_Lake_UTM16_2021-1m-dtm.tif"
+    ],
+    "warnings": [
+      "Operations and waits are illustrative. Stream coverage may be incomplete. Check local closures and access."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

@@ -1,0 +1,256 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "campgaw-mountain",
+  "slug": "campgaw-mountain",
+  "name": "Campgaw Mountain Ski Area",
+  "region": "Ice Coast",
+  "state": "New Jersey",
+  "country": "US",
+  "website": "https://www.skicampgaw.com/",
+  "center": [
+    41.05938,
+    -74.1971
+  ],
+  "bounds": [
+    -74.26847758743754,
+    41.00535271622169,
+    -74.12572241256247,
+    41.11340728377831
+  ],
+  "timezone": "America/New_York",
+  "projection": {
+    "origin": [
+      41.05938,
+      -74.1971
+    ],
+    "metersPerDegree": [
+      111055,
+      84060
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 221,
+    "base_m": 146
+  },
+  "stats": {
+    "lifts": 5,
+    "trails": 13,
+    "vertical_m": 75,
+    "trailLength_km": 2.8,
+    "easy": 4,
+    "intermediate": 4,
+    "advanced": 3,
+    "expert": 2,
+    "glades": 0,
+    "areas": 0,
+    "lit": 6,
+    "longestRun_m": 546
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Lodge",
+      "point": [
+        180,
+        89
+      ]
+    },
+    {
+      "name": "Summit",
+      "point": [
+        -313,
+        12
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Campgaw",
+      "target": [
+        -62,
+        8
+      ],
+      "elevation_m": 177.0967741935484,
+      "eye": [
+        800,
+        552,
+        -135
+      ],
+      "width_m": 1227,
+      "narrow": {
+        "target": [
+          -64,
+          18
+        ],
+        "elevation_m": 177.0967741935484,
+        "eye": [
+          1280,
+          820,
+          -230
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Base",
+      "target": [
+        116,
+        53
+      ],
+      "elevation_m": 146.77419354838713,
+      "eye": [
+        320,
+        196,
+        -40
+      ],
+      "width_m": 472,
+      "icon": "camera"
+    },
+    {
+      "name": "Summit",
+      "target": [
+        -62,
+        8
+      ],
+      "elevation_m": 177.0967741935484,
+      "eye": [
+        -800,
+        552,
+        135
+      ],
+      "width_m": 1227,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        -62,
+        8
+      ],
+      "elevation_m": 177.0967741935484,
+      "eye": [
+        0,
+        1080,
+        -1
+      ],
+      "width_m": 1350,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        41.059272,
+        -74.200824
+      ],
+      "elevation_m": 216
+    },
+    "base": {
+      "coordinates": [
+        41.060019,
+        -74.195815
+      ],
+      "elevation_m": 146
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/OKX/24,57/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KCDW/observations?limit=500",
+      "label": "NWS Upton and KCDW"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Forest gaps filled from ESA WorldCover 2021 v200",
+      "url": "https://esa-worldcover.org/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS Upton and KCDW",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T15:26:10.544Z",
+    "by": "convert/convert.mjs",
+    "osm": "2026-12-27T15:15:21Z",
+    "elevation": [
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NJ_NW_New_Jersey_6_County_Lidar_2017_B17/TIFF/USGS_1M_18_x56y455_NJ_NW_New_Jersey_6_County_Lidar_2017_B17.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NJ_NW_New_Jersey_6_County_Lidar_2017_B17/TIFF/USGS_1M_18_x56y456_NJ_NW_New_Jersey_6_County_Lidar_2017_B17.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NJ_NW_New_Jersey_6_County_Lidar_2017_B17/TIFF/USGS_1M_18_x57y456_NJ_NW_New_Jersey_6_County_Lidar_2017_B17.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NJ_NW_New_Jersey_6_County_Lidar_2017_B17/TIFF/USGS_1M_18_x56y454_NJ_NW_New_Jersey_6_County_Lidar_2017_B17.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NJ_NW_New_Jersey_6_County_Lidar_2017_B17/TIFF/USGS_1M_18_x57y454_NJ_NW_New_Jersey_6_County_Lidar_2017_B17.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NJ_NW_New_Jersey_6_County_Lidar_2017_B17/TIFF/USGS_1M_18_x57y455_NJ_NW_New_Jersey_6_County_Lidar_2017_B17.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_SouthEast4County_A22/TIFF/USGS_1M_18_x56y455_NY_SouthEast4County_A22.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_SouthEast4County_A22/TIFF/USGS_1M_18_x57y456_NY_SouthEast4County_A22.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_SouthEast4County_A22/TIFF/USGS_1M_18_x57y455_NY_SouthEast4County_A22.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_SouthEast4County_A22/TIFF/USGS_1M_18_x56y456_NY_SouthEast4County_A22.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NJ_NE6County_B23/TIFF/USGS_1M_18_x57y456_NJ_NE6County_B23.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NJ_NE6County_B23/TIFF/USGS_1M_18_x57y454_NJ_NE6County_B23.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NJ_NE6County_B23/TIFF/USGS_1M_18_x56y454_NJ_NE6County_B23.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NJ_NE6County_B23/TIFF/USGS_1M_18_x56y456_NJ_NE6County_B23.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NJ_NE6County_B23/TIFF/USGS_1M_18_x57y455_NJ_NE6County_B23.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NJ_NE6County_B23/TIFF/USGS_1M_18_x56y455_NJ_NE6County_B23.tif"
+    ],
+    "warnings": [
+      "Operations and waits are illustrative. Check posted access and closures. Terrain alerts lack field verification."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

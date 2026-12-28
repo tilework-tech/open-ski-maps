@@ -1,0 +1,13 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"lodges": [
+{"id":"lodge-way-441153192","name":"Chalet principal","point":[19,-262],"description":"At the parking area beside the triple chair.","dining":"Café Bistro Bar La Montagne operates on lift days. Check the posted schedule.","services":"1657 chemin de l’Avalanche · Saint-Adolphe-d’Howard","url":"https://www.avalancheculturepleinair.com/"}
+],
+"places": [
+{"id":"station-360578496","name":"Lift landing","kind":"station","point":[-83,172]}
+],
+"buildings": [
+{"name":"Chalet principal","path":[[22,-286],[6,-264],[4,-245],[22,-245],[22,-258],[36,-275],[22,-286]]}
+]
+}

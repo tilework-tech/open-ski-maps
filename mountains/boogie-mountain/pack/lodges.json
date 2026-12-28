@@ -1,0 +1,13 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors · Boogie Chalet roof estimate · NRCan HRDEM DSM and DTM · Open Government Licence – Canada",
+"lodges": [
+{"id":"lodge-hrdem-boogie-2021","name":"Boogie Chalet","point":[12,-138],"description":"Just uphill from the car park, near the T-bar.","dining":"Ski and snowboard rentals and lessons.","services":"Espanola, Ontario","url":"https://boogiemountain.com/"}
+],
+"places": [
+{"id":"station-1148053579","name":"T-bar · Top","kind":"station","point":[-41,183]}
+],
+"buildings": [
+{"name":"Boogie Chalet","path":[[3,-137],[15,-146],[21,-138],[8,-129],[3,-137]]}
+]
+}

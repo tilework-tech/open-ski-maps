@@ -1,0 +1,249 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "quarry-road-trails",
+  "slug": "quarry-road-trails",
+  "name": "Quarry Road Trails",
+  "region": "Ice Coast",
+  "state": "Maine",
+  "country": "US",
+  "website": "https://quarryroad.org/",
+  "center": [
+    44.5836,
+    -69.65694
+  ],
+  "bounds": [
+    -69.73249152614083,
+    44.52960674915635,
+    -69.58138847385918,
+    44.63759325084364
+  ],
+  "timezone": "America/New_York",
+  "projection": {
+    "origin": [
+      44.5836,
+      -69.65694
+    ],
+    "metersPerDegree": [
+      111125,
+      79416
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 60,
+    "base_m": 36
+  },
+  "stats": {
+    "lifts": 1,
+    "trails": 2,
+    "vertical_m": 24,
+    "trailLength_km": 0.1,
+    "easy": 1,
+    "intermediate": 1,
+    "advanced": 0,
+    "expert": 0,
+    "glades": 0,
+    "areas": 0,
+    "lit": 0,
+    "longestRun_m": 62
+  },
+  "nightSkiing": {
+    "available": null,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Yurt",
+      "point": [
+        -88,
+        104
+      ]
+    },
+    {
+      "name": "Tow top",
+      "point": [
+        128,
+        151
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Overview",
+      "target": [
+        24,
+        154
+      ],
+      "elevation_m": 46.12903225806451,
+      "eye": [
+        -352,
+        213,
+        -206
+      ],
+      "width_m": 575,
+      "narrow": {
+        "target": [
+          23,
+          164
+        ],
+        "elevation_m": 46.774193548387075,
+        "eye": [
+          -409,
+          268,
+          -165
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Base",
+      "target": [
+        -73,
+        112
+      ],
+      "elevation_m": 35.16129032258061,
+      "eye": [
+        -143,
+        116,
+        -82
+      ],
+      "width_m": 252,
+      "icon": "camera"
+    },
+    {
+      "name": "Tow top",
+      "target": [
+        127,
+        153
+      ],
+      "elevation_m": 54.51612903225805,
+      "eye": [
+        -129,
+        108,
+        -72
+      ],
+      "width_m": 229,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        85,
+        175
+      ],
+      "elevation_m": 51.9354838709678,
+      "eye": [
+        0,
+        592,
+        1
+      ],
+      "width_m": 740,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        44.582241,
+        -69.655328
+      ],
+      "elevation_m": 60
+    },
+    "base": {
+      "coordinates": [
+        44.5818,
+        -69.656764
+      ],
+      "elevation_m": 36
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/GYX/84,104/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KAUG/observations?limit=500",
+      "label": "NWS Gray and KAUG"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Forest gaps filled from ESA WorldCover 2021 v200",
+      "url": "https://esa-worldcover.org/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS Gray and KAUG",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    },
+    {
+      "text": "Lodge outline from USA Structures, Oak Ridge National Laboratory and FEMA",
+      "url": "https://www.arcgis.com/home/item.html?id=0ec8512ad21e4bb987d7e848d14e7e24",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T17:18:30.834Z",
+    "by": "convert/convert.mjs",
+    "osm": "2026-12-27T17:06:06Z",
+    "elevation": [
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/ME_SouthCentral_B22/TIFF/USGS_1M_19_x44y494_ME_SouthCentral_B22.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/ME_SouthCentral_B22/TIFF/USGS_1M_19_x44y495_ME_SouthCentral_B22.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/ME_SouthCentral_B22/TIFF/USGS_1M_19_x45y494_ME_SouthCentral_B22.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/ME_SouthCentral_B22/TIFF/USGS_1M_19_x45y495_ME_SouthCentral_B22.tif"
+    ],
+    "warnings": [
+      "Operations and waits are illustrative. Check posted access and closures. Terrain alerts lack field verification."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

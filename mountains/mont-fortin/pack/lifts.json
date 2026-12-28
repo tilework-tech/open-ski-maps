@@ -1,0 +1,10 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"259798282","name":"Poma","path":[[126,-176],[136,-23]],"archetype":"surface","surface":"platter","seats":1,"detachable":false,"rise_m":29,"minutes":1.1,"estimated":true,"terminal":"plain"},
+{"id":"259798283","name":"T-bar · Ouest","path":[[-119,-455],[-227,-187]],"archetype":"surface","surface":"t-bar","seats":2,"detachable":false,"rise_m":83,"minutes":2.2,"estimated":true,"terminal":"plain"},
+{"id":"259798284","name":"T-bar · Est","path":[[77,-186],[-13,-64]],"archetype":"surface","surface":"t-bar","seats":2,"detachable":false,"rise_m":54,"minutes":1.2,"estimated":true,"terminal":"plain"},
+{"id":"259798285","name":"Télésiège double","path":[[-96,-475],[-104,-443],[-117,-399],[-142,-311],[-158,-252],[-175,-193],[-186,-152],[-198,-110]],"archetype":"double","seats":2,"detachable":false,"rise_m":90,"minutes":2.8,"estimated":true,"terminal":"plain"}
+]
+}

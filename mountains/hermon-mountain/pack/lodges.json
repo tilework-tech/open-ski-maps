@@ -1,0 +1,13 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"lodges": [
+{"id":"lodge-way-120770583","name":"Base Lodge","point":[213,-120],"description":"Beside the chairlift at the foot of the mountain.","dining":"Scenic Eats also welcomes visitors who are here without skis.","services":"441 Newburgh Road, Hermon, ME","url":"https://skihermonmountain.com/"}
+],
+"places": [
+{"id":"station-120770582","name":"Chair Lift top","kind":"station","point":[-189,179]}
+],
+"buildings": [
+{"name":"Base Lodge","path":[[215,-97],[189,-126],[210,-143],[236,-114],[215,-97]]}
+]
+}

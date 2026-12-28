@@ -1,0 +1,245 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "ski-bradford",
+  "slug": "ski-bradford",
+  "name": "Ski Bradford",
+  "region": "Ice Coast",
+  "state": "Massachusetts",
+  "country": "US",
+  "website": "https://skibradford.com/",
+  "center": [
+    42.74341,
+    -71.05687
+  ],
+  "bounds": [
+    -71.1302618021357,
+    42.68941188993385,
+    -70.9834781978643,
+    42.797408110066144
+  ],
+  "timezone": "America/New_York",
+  "projection": {
+    "origin": [
+      42.74341,
+      -71.05687
+    ],
+    "metersPerDegree": [
+      111115,
+      81753
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 80,
+    "base_m": 14
+  },
+  "stats": {
+    "lifts": 9,
+    "trails": 14,
+    "vertical_m": 66,
+    "trailLength_km": 3.1,
+    "easy": 3,
+    "intermediate": 4,
+    "advanced": 7,
+    "expert": 1,
+    "glades": 0,
+    "areas": 1,
+    "lit": 0,
+    "longestRun_m": 386
+  },
+  "nightSkiing": {
+    "available": null,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Lodge",
+      "point": [
+        35,
+        -131
+      ]
+    },
+    {
+      "name": "Summit",
+      "point": [
+        -138,
+        184
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Overview",
+      "target": [
+        -16,
+        31
+      ],
+      "elevation_m": 37.09677419354841,
+      "eye": [
+        413,
+        413,
+        -469
+      ],
+      "width_m": 936,
+      "narrow": {
+        "target": [
+          -42,
+          28
+        ],
+        "elevation_m": 51.9354838709678,
+        "eye": [
+          657,
+          657,
+          -745
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Base",
+      "target": [
+        45,
+        -115
+      ],
+      "elevation_m": 18.387096774193537,
+      "eye": [
+        145,
+        160,
+        -155
+      ],
+      "width_m": 332,
+      "icon": "camera"
+    },
+    {
+      "name": "Summit",
+      "target": [
+        -138,
+        184
+      ],
+      "elevation_m": 79.67741935483878,
+      "eye": [
+        145,
+        160,
+        -165
+      ],
+      "width_m": 340,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        -29,
+        35
+      ],
+      "elevation_m": 48.709677419354875,
+      "eye": [
+        0,
+        990,
+        1
+      ],
+      "width_m": 1238,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        42.741754,
+        -71.058558
+      ],
+      "elevation_m": 80
+    },
+    "base": {
+      "coordinates": [
+        42.743005,
+        -71.054742
+      ],
+      "elevation_m": 15
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/BOX/68,118/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KLWM/observations?limit=500",
+      "label": "NWS Boston and KLWM"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS Boston and KLWM",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T15:34:50.473Z",
+    "by": "convert/convert.mjs",
+    "osm": "2026-12-27T15:23:36Z",
+    "elevation": [
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_Coastal_2019_B19/TIFF/USGS_1M_19_x32y474_NH_Coastal_2019_B19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_Coastal_2019_B19/TIFF/USGS_1M_19_x32y475_NH_Coastal_2019_B19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_Coastal_2019_B19/TIFF/USGS_1M_19_x33y474_NH_Coastal_2019_B19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_Coastal_2019_B19/TIFF/USGS_1M_19_x33y475_NH_Coastal_2019_B19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/MA_CentralEastern_2021_B21/TIFF/USGS_1M_19_x32y473_MA_CentralEastern_2021_B21.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/MA_CentralEastern_2021_B21/TIFF/USGS_1M_19_x32y474_MA_CentralEastern_2021_B21.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/MA_CentralEastern_2021_B21/TIFF/USGS_1M_19_x32y475_MA_CentralEastern_2021_B21.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/MA_CentralEastern_2021_B21/TIFF/USGS_1M_19_x33y473_MA_CentralEastern_2021_B21.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/MA_CentralEastern_2021_B21/TIFF/USGS_1M_19_x33y474_MA_CentralEastern_2021_B21.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/MA_CentralEastern_2021_B21/TIFF/USGS_1M_19_x33y475_MA_CentralEastern_2021_B21.tif"
+    ],
+    "warnings": [
+      "Operations and waits are illustrative. Check posted access and closures. Terrain alerts lack field verification."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

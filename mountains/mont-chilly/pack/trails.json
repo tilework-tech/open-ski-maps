@@ -1,0 +1,17 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"402728576","name":"1C","difficulty":"advanced","path":[[64,159],[143,110]],"lit":false,"glade":false,"length_m":98,"drop_m":32,"maxSlope_deg":28},
+{"id":"402728578","name":"1","difficulty":"easy","path":[[-228,-36],[-215,-25],[-145,41],[-134,54],[-135,80],[-131,116],[-132,142],[-118,153],[-105,160],[-55,174],[6,173],[64,159],[116,166],[152,168],[174,172],[183,168],[158,141],[143,110],[157,81],[169,50],[176,9],[173,-33],[167,-77],[146,-154],[130,-185]],"lit":false,"glade":false,"length_m":933,"drop_m":122,"maxSlope_deg":26},
+{"id":"402728580","name":"2 (Lower)","difficulty":"advanced","path":[[39,94],[95,55],[133,14],[167,-77]],"lit":false,"glade":false,"length_m":231,"drop_m":64,"maxSlope_deg":31},
+{"id":"402728581","name":"2 (Upper)","difficulty":"intermediate","path":[[-215,-25],[-173,-19],[-143,-4],[-112,14],[-72,43],[-23,77],[29,91],[39,94],[55,126],[61,148],[64,159]],"lit":false,"glade":true,"length_m":360,"drop_m":56,"maxSlope_deg":19},
+{"id":"402728582","name":"3A","difficulty":"expert","path":[[-98,-25],[-4,-54],[78,-91]],"lit":false,"glade":true,"length_m":200,"drop_m":67,"maxSlope_deg":27},
+{"id":"402728583","name":"3","difficulty":"advanced","path":[[-228,-36],[-173,-40],[-130,-33],[-98,-25],[-45,0],[7,16],[31,13],[53,-6],[73,-43],[78,-91],[99,-106],[118,-120],[131,-156],[130,-185]],"lit":false,"glade":false,"length_m":521,"drop_m":121,"maxSlope_deg":25},
+{"id":"402728584","name":"2A","difficulty":"advanced","path":[[29,91],[26,75],[16,60],[24,47],[40,41],[70,25],[78,-21],[100,-41],[122,-66],[125,-92],[118,-120]],"lit":false,"glade":false,"length_m":275,"drop_m":62,"maxSlope_deg":25},
+{"id":"402728586","name":"4","difficulty":"expert","path":[[-231,-48],[-211,-84],[-181,-103],[-125,-123],[-33,-178],[-3,-203],[33,-218],[76,-211],[122,-197]],"lit":false,"glade":false,"length_m":437,"drop_m":123,"maxSlope_deg":32},
+{"id":"1367949177","name":"1A","difficulty":"intermediate","path":[[-134,54],[-121,63],[-110,78],[-99,98],[-88,110],[-58,116],[-7,129],[20,127],[55,126]],"lit":false,"glade":false,"length_m":224,"drop_m":42,"maxSlope_deg":21},
+{"id":"1367949178","name":"3","difficulty":"advanced","path":[[7,16],[40,41]],"lit":false,"glade":false,"length_m":41,"drop_m":3,"maxSlope_deg":18},
+{"id":"1367949179","name":"3","difficulty":"advanced","path":[[78,-21],[73,-43]],"lit":false,"glade":false,"length_m":23,"drop_m":2,"maxSlope_deg":16}
+]
+}

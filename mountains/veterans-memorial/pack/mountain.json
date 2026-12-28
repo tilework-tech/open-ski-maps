@@ -1,0 +1,248 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "veterans-memorial",
+  "slug": "veterans-memorial",
+  "name": "Veterans Memorial Ski Area",
+  "region": "Ice Coast",
+  "state": "New Hampshire",
+  "country": "US",
+  "website": "https://www.skithevets.org/",
+  "center": [
+    43.44298,
+    -71.69112
+  ],
+  "bounds": [
+    -71.76535445716053,
+    43.38898188993385,
+    -71.61688554283947,
+    43.496978110066145
+  ],
+  "timezone": "America/New_York",
+  "projection": {
+    "origin": [
+      43.44298,
+      -71.69112
+    ],
+    "metersPerDegree": [
+      111115,
+      80825
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 306,
+    "base_m": 235
+  },
+  "stats": {
+    "lifts": 3,
+    "trails": 19,
+    "vertical_m": 71,
+    "trailLength_km": 2.8,
+    "easy": 7,
+    "intermediate": 6,
+    "advanced": 6,
+    "expert": 0,
+    "glades": 0,
+    "areas": 0,
+    "lit": 6,
+    "longestRun_m": 328
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true
+    }
+  },
+  "areas": [
+    {
+      "name": "Lodge",
+      "point": [
+        -5,
+        -212
+      ]
+    },
+    {
+      "name": "Summit",
+      "point": [
+        -15,
+        155
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Overview",
+      "target": [
+        -58,
+        -29
+      ],
+      "elevation_m": 252.5806451612903,
+      "eye": [
+        -225,
+        476,
+        -690
+      ],
+      "width_m": 1085,
+      "narrow": {
+        "target": [
+          -55,
+          -21
+        ],
+        "elevation_m": 261.61290322580646,
+        "eye": [
+          -224,
+          475,
+          -689
+        ]
+      },
+      "icon": "peak"
+    },
+    {
+      "name": "Base",
+      "target": [
+        0,
+        -200
+      ],
+      "elevation_m": 236.4516129032258,
+      "eye": [
+        -45,
+        150,
+        -205
+      ],
+      "width_m": 322,
+      "icon": "camera"
+    },
+    {
+      "name": "Summit",
+      "target": [
+        -15,
+        155
+      ],
+      "elevation_m": 304.8387096774194,
+      "eye": [
+        -55,
+        155,
+        -210
+      ],
+      "width_m": 333,
+      "icon": "camera"
+    },
+    {
+      "name": "Overhead",
+      "target": [
+        -30,
+        -20
+      ],
+      "elevation_m": 270,
+      "eye": [
+        0,
+        990,
+        1
+      ],
+      "width_m": 1238,
+      "icon": "focus"
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        43.441585,
+        -71.691306
+      ],
+      "elevation_m": 306
+    },
+    "base": {
+      "coordinates": [
+        43.444879,
+        -71.692469
+      ],
+      "elevation_m": 236
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/GYX/27,39/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KLCI/observations?limit=500",
+      "label": "NWS Gray and KLCI"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS Gray and KLCI",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    },
+    {
+      "text": "Approximate lodge outline drawn over USGS National Map imagery",
+      "url": "https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "OpenStreetMap-derived map layers are ODbL-1.0. See credits for other inputs."
+  },
+  "generated": {
+    "at": "2026-12-27T15:37:53.320Z",
+    "by": "convert/convert.mjs",
+    "osm": "2026-12-27T15:23:36Z",
+    "elevation": [
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_Coastal_2019_B19/TIFF/USGS_1M_19_x27y481_NH_Coastal_2019_B19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_Coastal_2019_B19/TIFF/USGS_1M_19_x27y482_NH_Coastal_2019_B19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_Coastal_2019_B19/TIFF/USGS_1M_19_x28y481_NH_Coastal_2019_B19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_Coastal_2019_B19/TIFF/USGS_1M_19_x28y482_NH_Coastal_2019_B19.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_CT_River_North_L6_p3_2015/TIFF/USGS_one_meter_x27y481_NH_CT_River_North_L6_p3_2015.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_CT_River_North_L6_p3_2015/TIFF/USGS_one_meter_x27y482_NH_CT_River_North_L6_p3_2015.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_CT_River_North_L6_p3_2015/TIFF/USGS_one_meter_x28y481_NH_CT_River_North_L6_p3_2015.tif",
+      "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NH_CT_River_North_L6_p3_2015/TIFF/USGS_one_meter_x28y482_NH_CT_River_North_L6_p3_2015.tif"
+    ],
+    "warnings": [
+      "Operations and waits are illustrative. Check posted access and closures. Terrain alerts lack field verification."
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

@@ -1,0 +1,196 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "id": "loch-lomond",
+  "name": "Loch Lomond",
+  "slug": "loch-lomond",
+  "region": "Ice Coast",
+  "state": "Ontario",
+  "country": "CA",
+  "website": "https://www.lochlomond.ca/",
+  "center": [
+    48.29253,
+    -89.34783
+  ],
+  "lockCenter": true,
+  "radius_m": 6000,
+  "bbox": [
+    -89.35302,
+    48.28618,
+    -89.33924,
+    48.29914
+  ],
+  "elevation": {
+    "summit_m": 431,
+    "base_m": 249
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit=yes or piste:lit=yes"
+  },
+  "lifts": {
+    "257827647": {
+      "name": "North Quad Chair",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "257827648": {
+      "name": "Snoopy Chair",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "257827649": {
+      "name": "South Double Chair",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false,
+      "terminal": "plain"
+    },
+    "768643978": null,
+    "769798986": null,
+    "769798987": null
+  },
+  "trails": {
+    "365404623": {
+      "glade": true
+    },
+    "365404629": {
+      "glade": true
+    }
+  },
+  "lodges": {
+    "373053770": {
+      "name": "Loch Lomond Chalet",
+      "description": "Between the two main lift bases.",
+      "dining": "Cafeteria downstairs and North Face Lounge upstairs.",
+      "services": "1800 Loch Lomond Road, Thunder Bay",
+      "url": "https://www.lochlomond.ca/"
+    }
+  },
+  "places": {
+    "North · Top": {
+      "kind": "station",
+      "coordinates": [
+        48.28914,
+        -89.351186
+      ]
+    }
+  },
+  "roads": [
+    "Highway 61",
+    "Loch Lomond Road"
+  ],
+  "areas": [
+    {
+      "name": "Chalet",
+      "coordinates": [
+        48.293771,
+        -89.346833
+      ]
+    },
+    {
+      "name": "Top",
+      "coordinates": [
+        48.28914,
+        -89.351186
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Panorama",
+      "target": [
+        105,
+        -56
+      ],
+      "elevation_m": 323.5483870967742,
+      "eye": [
+        -789,
+        1640,
+        -725
+      ],
+      "icon": "peak",
+      "width_m": 2449,
+      "narrow": {
+        "target": [
+          55,
+          -37
+        ],
+        "elevation_m": 344.19354838709677,
+        "eye": [
+          993,
+          2049,
+          -1863
+        ]
+      }
+    },
+    {
+      "name": "Chalet",
+      "target": [
+        65,
+        -138
+      ],
+      "elevation_m": 256.4516129032258,
+      "eye": [
+        108,
+        180,
+        -161
+      ],
+      "icon": "camera",
+      "width_m": 331
+    },
+    {
+      "name": "Pitch",
+      "target": [
+        130,
+        -25
+      ],
+      "elevation_m": 340.3225806451613,
+      "eye": [
+        0,
+        1863,
+        -50
+      ],
+      "icon": "angle",
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2330
+    },
+    {
+      "name": "Top-down",
+      "target": [
+        130,
+        -25
+      ],
+      "elevation_m": 340.3225806451613,
+      "eye": [
+        0,
+        8300,
+        1
+      ],
+      "icon": "focus",
+      "width_m": 10375
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        48.28914,
+        -89.351186
+      ],
+      "elevation_m": 430
+    },
+    "base": {
+      "coordinates": [
+        48.293546,
+        -89.346617
+      ],
+      "elevation_m": 254
+    },
+    "nws": null
+  }
+}
