@@ -39,7 +39,8 @@ The sandboxed preview never asks for weather.
 A visitor's browser can do everything alone. Ready reports help when traffic grows, because ECCC asks anyone who sends more than [86,400 requests a day](https://eccc-msc.github.io/open-data/en/usage-policy/) to get in touch, and does not say whether visitors of one site count together. At 2 requests for each map, that is about 43,000 Canadian maps a day.
 
 ```sh
-node pipeline/live-weather.mjs --out live/weather
+npm run live:weather                          # every mountain, into .cache/live/weather
+npm run live:weather -- --only stowe,burke    # some mountains
 ```
 
 This writes one `<slug>.json` for each mountain. All mountains together need about 1,000 requests and take one or two minutes. A mountain that fails is listed and keeps its old file. The site ignores a report that is more than two hours old, so a stopped schedule does no harm.
@@ -49,13 +50,13 @@ This writes one `<slug>.json` for each mountain. All mountains together need abo
 Nothing below is switched on. It needs approval, and a workflow file that runs on `main` with the deploy role:
 
 1. Run at minutes 12 and 42 of every hour (`12,42 * * * *`). Stations report on the hour and arrive a few minutes later. GitHub can start scheduled runs late, which the two-hour limit allows for.
-2. Run the command above, then upload without `--delete`:
+2. Run `npm ci` and `npm run live:weather`, then upload without `--delete`:
 
    ```sh
-   aws s3 sync live/weather "s3://$BUCKET/live/weather" --cache-control "public,max-age=300"
+   aws s3 sync .cache/live/weather "s3://$BUCKET/live/weather" --cache-control "public,max-age=300"
    ```
 
-3. First add `--exclude "live/*"` to the last upload in `deploy.yml`. That step uses `--delete`, so without it every deploy removes the reports.
+3. First add `--exclude "live/weather/*"` to the last upload in `deploy.yml`. That step uses `--delete`, so without it every deploy removes the reports. [Lift status](live-feeds.md#publish) needs a similar line.
 4. Set `VITE_WEATHER_FEED=/live/weather/` in the build only after the first upload. Until then every map would log a missing file in the browser console.
 
 Two runs an hour send about 12,000 requests a day to ECCC and 34,000 to NWS.

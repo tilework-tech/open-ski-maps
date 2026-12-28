@@ -5,7 +5,7 @@ import { existsSync, mkdtempSync, readFileSync, readdirSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { conditions } from "../engine/conditions.js";
-import { writeFeed } from "../pipeline/live-weather.mjs";
+import { writeFeed } from "../pipeline/live/weather/run.mjs";
 import { invented, folder, slugs } from "./packs.mjs";
 import { eccc, network, nws } from "./fixtures/weather.mjs";
 

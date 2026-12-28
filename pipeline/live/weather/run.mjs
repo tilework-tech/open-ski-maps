@@ -1,7 +1,7 @@
 /**
  * Write the live weather of every mountain to a folder of static files:
  *
- *   node pipeline/live-weather.mjs --out dist/live/weather [--only stowe,burke]
+ *   npm run live:weather -- [--out <folder>] [--only stowe,burke]
  *
  * See docs/live-weather.md.
  */
@@ -15,9 +15,9 @@ import {
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
-import { conditions } from "../engine/conditions.js";
-import { readJson } from "./lib/files.mjs";
-import { request } from "./lib/http.mjs";
+import { conditions } from "../../../engine/conditions.js";
+import { readJson } from "../../lib/files.mjs";
+import { request } from "../../lib/http.mjs";
 
 /** Mountains share forecast cells and stations, so ask for each address once. */
 function once(get) {
@@ -59,10 +59,12 @@ export async function writeFeed({ out, mountains, fetch, parallel = 3 }) {
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const { values } = parseArgs({
-    options: { out: { type: "string" }, only: { type: "string" } },
+    options: {
+      out: { type: "string", default: ".cache/live/weather" },
+      only: { type: "string" },
+    },
   });
-  if (!values.out) throw new Error("--out needs a folder");
-  const root = fileURLToPath(new URL("../mountains", import.meta.url));
+  const root = fileURLToPath(new URL("../../../mountains", import.meta.url));
   const only = values.only?.split(",");
   const mountains = readdirSync(root)
     .filter((slug) => !only || only.includes(slug))

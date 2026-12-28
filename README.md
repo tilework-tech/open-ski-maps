@@ -10,7 +10,7 @@ At `/explore`, choose a region and zoom into a cluster, or filter the table by *
 
 One [engine](engine) draws every mountain from a folder of data. It has no code for any single resort. WebGL 2 renders the 3D terrain. Other browsers get an interactive relief map.
 
-Weather is live, estimated for the summit and base from the [US and Canadian weather services](docs/live-weather.md). If they do not answer, the map shows a dated snapshot. Lift and trail operations are samples. There is no automated resort polling.
+Weather is live, estimated for the summit and base from the [US and Canadian weather services](docs/live-weather.md). If they do not answer, the map shows a dated snapshot. Lift and trail operations are samples. The map can show live status instead, but nothing publishes it yet. See [live lift and trail status](docs/live-feeds.md).
 
 ## Add what you know
 
@@ -54,7 +54,8 @@ npm run dev
 | `npm run test:raster` | Terrain analysis. Run it inside the Python environment |
 | `npm run build` | Builds the self-contained site in `dist/` |
 | `npm run mountain -- <slug>` | Builds a mountain from its `config.json`. Add `--weather` to refresh only the weather |
-| `node pipeline/live-weather.mjs --out <folder>` | Writes the live weather of every mountain to static files. See [live weather](docs/live-weather.md) |
+| `npm run live:weather` | Writes the live weather of every mountain into `.cache/live/weather`. See [live weather](docs/live-weather.md) |
+| `npm run live:ops` | Reads lift and trail status from approved resort pages into `.cache/live/ops`. See [the guide](docs/live-feeds.md) |
 | `npm run lint` | Formatting of the engine, pipeline and their tests |
 | `npm run lifts:export` | Rebuilds the lift GLB files |
 

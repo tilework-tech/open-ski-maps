@@ -56,6 +56,6 @@ mountains/<slug>/pack        |               v
 - **Aliases keep old addresses working.** The router replaces an alias such as `/m/burke-mountain` with the canonical address before it opens anything.
 - **Failures leave a way back.** If the engine or pack cannot load, the router aborts the mount and shows its own message with the All Mountains button and a button to try again.
 - **Weather is live by default.** The visitor's browser asks the national weather service directly, and the map falls back to the pack's dated snapshot. `VITE_LIVE_WEATHER=false` at build time keeps every map on its snapshot. The artifact always does, because its sandbox has no network. `VITE_WEATHER_FEED` names a folder of ready reports to try first. [Live weather](../docs/live-weather.md) covers both settings.
-- **Lift and trail status is illustrative.**
+- **Lift and trail status is a sample unless a live file exists.** Once the map is ready, [live-ops.ts](src/live-ops.ts) reads `/live/ops/index.json`, and then the mountain's own file only if the index lists it. [main.ts](src/main.ts) repeats this every 10 minutes until the visitor leaves. A failed request never blocks the map: the last status stays until the [engine](../engine/docs.md) finds it too old. The artifact makes no request. The committed index is empty, which avoids failed requests, and [nothing publishes live files yet](../docs/live-feeds.md#publish).
 
 Created and maintained by Nori.

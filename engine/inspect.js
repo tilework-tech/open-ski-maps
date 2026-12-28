@@ -86,6 +86,7 @@ export function inspection({
   let distance = 5000;
   let current,
     pinned = false,
+    place = [0, 0],
     start,
     raf;
   const projections = new Map();
@@ -347,6 +348,7 @@ export function inspection({
   }
   function show(f, x, y, lock = false) {
     pinned = lock;
+    place = [x, y];
     if (lock) {
       cancelAnimationFrame(raf);
       panel.hidden = true;
@@ -510,12 +512,19 @@ export function inspection({
         "em",
         f.retired
           ? "Retired · Historical animation"
-          : ops.known
+          : ops.reported(f, state.previous)
             ? (shut ? "Closed" : "Open") +
               (ops.illustrative ? " · Illustrative status" : "")
-            : "Status not available",
+            : ops.known
+              ? "Status not reported"
+              : "Status not available",
       );
-      status.className = !ops.known && !f.retired ? "" : shut ? "shut" : "open";
+      status.className =
+        !f.retired && !ops.reported(f, state.previous)
+          ? ""
+          : shut
+            ? "shut"
+            : "open";
       card.append(status);
       if (lock) {
         if (
@@ -757,6 +766,11 @@ export function inspection({
     markers: placeMarkers,
     link,
     refreshSearch: list,
+    /** Draw the card of a trail or lift again after its status changed. */
+    refresh() {
+      if (["trail", "lift"].includes(current?.type))
+        show(current, ...place, pinned);
+    },
     find() {
       search.value = "";
       list();
