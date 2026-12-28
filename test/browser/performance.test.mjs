@@ -11,6 +11,7 @@ import {
   isError,
   pinDate,
   hideUnsteadyText,
+  phoneTextures,
 } from "../../bench/probe.js";
 import { bundle, launchOptions, serve } from "../../bench/serve.mjs";
 import { load, slugs } from "../packs.mjs";
@@ -385,30 +386,45 @@ test("a map in a sandboxed frame uses its workers", async (t) => {
 });
 
 test("the ground looks the same in every texture format a device may have", async (t) => {
-  const hide = (names) => {
-    const proto = WebGL2RenderingContext.prototype,
-      native = proto.getExtension;
-    proto.getExtension = function (name) {
-      return names.includes(name) ? null : native.call(this, name);
+  // Looking straight down shows the most ground, and the most thin lines. Roads
+  // are lit at night.
+  const large = { width: 1440, height: 900 };
+  async function album(init) {
+    const { ui, pixels } = await portrait(
+        t,
+        pick("bolton-valley"),
+        { init },
+        large,
+      ),
+      shots = { opening: pixels };
+    await ui.page.evaluate(() =>
+      window.map.camera(
+        Math.min(3, window.bench.pack.mountain.cameras.length - 1),
+      ),
+    );
+    for (const time of ["Midday", "Night"]) {
+      await ui.set({ time, weather: "Clear" });
+      await ui.quiet();
+      await ui.frames(6);
+      shots[time] = PNG.sync.read(await ui.page.screenshot()).data;
+    }
+    assert.deepEqual(ui.errors, []);
+    return { shots, bytes: (await ui.memory()).textureBytes };
+  }
+  const whole = await album(() => {
+    const { prototype } = WebGL2RenderingContext,
+      { getExtension } = prototype;
+    prototype.getExtension = function (name) {
+      return /compress/.test(name) ? null : getExtension.call(this, name);
     };
-  };
-  const formats = {
-    phone: ["EXT_texture_compression_bptc"],
-    neither: ["EXT_texture_compression_bptc", "WEBGL_compressed_texture_etc"],
-  };
-  const slug = pick("killington"),
-    desktop = await portrait(t, slug),
-    bytes = async ({ ui }) => (await ui.memory()).textureBytes;
-  for (const [name, names] of Object.entries(formats)) {
-    const other = await portrait(t, slug, {
-      init: { content: `(${hide})(${JSON.stringify(names)})` },
-    });
-    const share = visible(desktop.pixels, other.pixels);
-    assert.ok(share < 0.0005, name + ": " + share);
-    assert.deepEqual(other.ui.errors, []);
-    if (name === "phone")
-      assert.equal(await bytes(other), await bytes(desktop));
-    else assert.ok((await bytes(other)) > (await bytes(desktop)) + 9e6);
+  });
+  for (const [device, init] of [["a computer"], ["a phone", phoneTextures]]) {
+    const { shots, bytes } = await album(init);
+    for (const [view, pixels] of Object.entries(shots)) {
+      const share = visible(whole.shots[view], pixels);
+      assert.ok(share < 0.0005, `${device}, ${view}: ${share}`);
+    }
+    assert.ok(bytes < whole.bytes - 9e6, device + " needs less memory");
   }
 });
 
@@ -700,37 +716,40 @@ test("trail lines are exact once a drag ends and after every change", async (t) 
   assert.deepEqual(ui.errors, []);
 });
 
-test("the map comes back after the browser drops its graphics context", async (t) => {
-  const ui = await openPage(t);
-  await ui.open(pick("bolton-valley", hasLights));
-  await ui.set({ time: "Night", weather: "Clear" });
-  await ui.quiet();
-  const before = PNG.sync.read(await ui.page.screenshot()).data;
-  const draws = await ui.page.evaluate(async () => {
-    const canvas = window.bench.root().querySelector("#map"),
-      lose = canvas.getContext("webgl2").getExtension("WEBGL_lose_context");
-    const event = (name) =>
-      new Promise((r) => canvas.addEventListener(name, r, { once: true }));
-    const lost = event("webglcontextlost");
-    lose.loseContext();
-    await lost;
-    await new Promise((r) => setTimeout(r, 100));
-    const before = window.__probe.draws;
-    const back = event("webglcontextrestored");
-    lose.restoreContext();
-    await back;
-    return before;
+for (const [device, init] of [["a computer"], ["a phone", phoneTextures]])
+  test(`the map comes back after the browser drops its graphics context on ${device}`, async (t) => {
+    const ui = await openPage(t, undefined, { init });
+    await ui.open(pick("bolton-valley", hasLights));
+    await ui.set({ time: "Night", weather: "Clear" });
+    await ui.quiet();
+    const before = PNG.sync.read(await ui.page.screenshot()).data;
+    const draws = await ui.page.evaluate(async () => {
+      const canvas = window.bench.root().querySelector("#map"),
+        lose = canvas.getContext("webgl2").getExtension("WEBGL_lose_context");
+      const event = (name) =>
+        new Promise((r) => canvas.addEventListener(name, r, { once: true }));
+      const lost = event("webglcontextlost");
+      lose.loseContext();
+      await lost;
+      await new Promise((r) => setTimeout(r, 100));
+      const before = window.__probe.draws;
+      const back = event("webglcontextrestored");
+      lose.restoreContext();
+      await back;
+      return before;
+    });
+    await ui.frames(10);
+    await ui.quiet();
+    assert.ok(
+      (await ui.page.evaluate(() => window.__probe.draws)) > draws + 20,
+    );
+    const now = PNG.sync.read(await ui.page.screenshot()).data;
+    let changed = 0;
+    for (let j = 0; j < now.length; j += 4)
+      if (Math.abs(before[j + 1] - now[j + 1]) > 12) changed++;
+    assert.ok(changed < (now.length / 4) * 0.005, changed + " pixels changed");
+    assert.deepEqual(ui.errors, []);
   });
-  await ui.frames(10);
-  await ui.quiet();
-  assert.ok((await ui.page.evaluate(() => window.__probe.draws)) > draws + 20);
-  const now = PNG.sync.read(await ui.page.screenshot()).data;
-  let changed = 0;
-  for (let j = 0; j < now.length; j += 4)
-    if (Math.abs(before[j + 1] - now[j + 1]) > 12) changed++;
-  assert.ok(changed < (now.length / 4) * 0.005, changed + " pixels changed");
-  assert.deepEqual(ui.errors, []);
-});
 
 test("a map opened in daylight has a daylight sky", async (t) => {
   const ui = await openPage(t);

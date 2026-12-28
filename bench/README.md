@@ -15,7 +15,7 @@ Run nothing else during a speed test, and check for leftover Chrome processes fi
 - A full circle in 24 frames turns 15° per frame. The slow orbit turns 1.5° and shows what the engine saves between similar frames.
 
 - Chrome slows the page of a simulated phone, but not its workers. The benchmark holds a worker's answer back as if it were as slow as the page.
-- `visual-diff.mjs` uses the texture format of this computer. To check the format of phones, hide `EXT_texture_compression_bptc` in a copy of `engine/terrain.js`.
+- `visual-diff.mjs` uses the texture format of this computer. `TEXTURES=phone` checks the format of phones.
 - `visual-diff.mjs` hides two bars of controls. Chrome draws their text in one of two ways, by chance of when the fonts arrive.
 
 ## Pass 3, 27 December 2026
@@ -43,7 +43,7 @@ GPU textures by sky, desktop / mobile. Pass 2 needs 79 to 82 / 72 to 74 MB in al
 | ---------: | ---------: | --------------: | ----------: | ----------: |
 | 48 / 41 MB | 53 / 50 MB |      56 / 51 MB |  55 / 47 MB |  60 / 56 MB |
 
-At most 0.0391% of pixels differ by more than 16 of 255 levels in any of 54 captures (mont-tremblant, nightClear, desktop). With the texture format of phones it is at most 0.0549% on a phone screen (killington, lodge) and 0.1153% on a desktop screen (bolton-valley, topDown). Both are over the limit of 0.05%. The first is the edge of water, a little sharper up close. The second is scattered single pixels. All 209 maps of the site opened and closed without an error on both screens, and left 8 MB of compiled code.
+At most 0.0367% of pixels differ by more than 16 of 255 levels in any of 64 captures (mont-tremblant, nightClear, desktop). With the texture format of phones it is at most 0.0439% (saskadena-six, topDown, desktop screen). The baseline of both is `main` before pass 3, with 290 mountains. All 209 maps that the site had before opened and closed without an error on both screens, and left 8 MB of compiled code.
 
 Script per frame on mobile went up although both engines do the same work: 92,000 visibility tests in 24 frames, and the same number of steps. With drawing turned off, pass 2 needed 14.5 and 17.0 ms in two runs, and pass 3 needed 13.8 and 15.3 ms. The software renderer shares the processor with the page, and the ground now reads two textures. Measure this again on a real GPU.
 
@@ -52,7 +52,7 @@ What made the difference:
 - Two workers do the heavy work. One paints and compresses the ground mask. The other decodes and shapes the terrain and plants the forest. The page starts the GPU and builds the controls in the meantime, which it used to do afterwards. One worker for everything took 1.5 s here, and two take 0.8 s.
 - three.js starts with questions that wait for the GPU. The page now waits for a fence first, which does not hold it up.
 - Grids without a prediction decode through a table.
-- The ground mask is BC7 or ETC2 at full size and uncompressed from half size down. The first try compressed every size, and the averages in the small ones lost too much: 0.11% of pixels in the worst view.
+- The ground mask is BC7 or EAC at full size and uncompressed from half size down. The first try compressed every size, and the averages in the small ones lost too much: 0.11% of pixels in the worst view.
 - Halves must round to even when the script averages the mask, like the GPU does. Rounding them down alone changed 0.02% of the pixels.
 - The sky shader draws the gradient, glow and sun. Clouds and stars have small textures of their own.
 - The 4 MB color target beside the shadow depth is gone.
@@ -60,6 +60,8 @@ What made the difference:
 
 Tried and dropped:
 
+- **ETC2 color with alpha for phones.** Its colors have four levels per half block, which is too coarse for streams: 0.1153% of pixels in the worst view. Two EAC channels have eight levels each at the same size.
+- **Roads and water in one block.** Both formats lost one of them where a road crosses a stream, up to 0.12% of pixels at night on a small mountain.
 - **Batching trail strokes.** Runs of one grade in a single stroke did not change the frame time. The overlay takes about 200 of 550 ms in a software-rendered orbit, and that cost follows the painted area.
 - **`willReadFrequently` on the trail canvas.** Frames got 35% faster without a graphics card, but the page needs 12 ms more per frame. It would slow down computers that have one.
 - **Leaving out points on straight lines.** Only 17% of them can go without a visible change.
@@ -70,7 +72,7 @@ Tried and dropped:
 
 Queued for pass 4:
 
-1. **Measure on real devices.** Use an iPhone, a mid-range Android phone and a laptop with a graphics card. Check BC7, ETC2, the 16-bit shadow depth and the depth-only framebuffer on each.
+1. **Measure on real devices.** Use an iPhone, a mid-range Android phone and a laptop with a graphics card. Check BC7, EAC, the 16-bit shadow depth and the depth-only framebuffer on each.
 2. **Trail and lift lines in WebGL.** This is the largest cost left in a frame. It will change their edges a little, so the pixel limit needs a decision first.
 3. **Slope readout precision.** Still a product decision.
 4. **GPU buffers.** Geometry takes 35 MB. Store normals in fewer bits, and order triangles for the vertex cache.

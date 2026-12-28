@@ -88,7 +88,7 @@ export function installProbe() {
     0x881a: 8, 0x8814: 16, 0x822d: 2, 0x822f: 4, 0x822e: 4, 0x8230: 8,
     0x8c3a: 4, 0x81a5: 2, 0x81a6: 4, 0x8cac: 4, 0x88f0: 4, 0x1908: 4,
     0x1907: 3, 0x8059: 4, 0x8057: 2, 0x8056: 2, 0x8d62: 2, 0x8d88: 8,
-    0x83f3: 1, 0x8e8c: 1, 0x9278: 1,
+    0x83f3: 1, 0x8e8c: 1, 0x9278: 1, 0x9272: 1,
   }; // prettier-ignore
   const chain = (w, h, levels) => {
     let total = 0;
@@ -259,6 +259,19 @@ export function slowWorkers(rate) {
         options,
       );
     }
+  };
+}
+
+/** Hide the texture formats of computers, so that a map takes the phones' one. */
+export function phoneTextures() {
+  const { prototype } = WebGL2RenderingContext,
+    { getExtension } = prototype;
+  prototype.getExtension = function (name) {
+    if (name === "EXT_texture_compression_bptc") return null;
+    const found = getExtension.call(this, name);
+    if (name === "WEBGL_compressed_texture_etc" && !found)
+      throw new Error("This browser cannot read the textures of phones");
+    return found;
   };
 }
 

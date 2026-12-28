@@ -6,14 +6,20 @@
 // flights land in the same place in both. Results go to .bench/visual.
 //
 // MOUNTAINS=a,b  DEVICE=desktop  ONLY=midday,night  LIMIT=0.05 (percent)
+// TEXTURES=phone uses the texture format of phones.
 // REUSE=1 keeps the reference shots of an earlier run.
 import fs from "node:fs";
 import { chromium } from "playwright";
 import { PNG } from "pngjs";
-import { isError, pinDate, hideUnsteadyText } from "./probe.js";
+import { isError, pinDate, hideUnsteadyText, phoneTextures } from "./probe.js";
 import { built, bundle, launchOptions, serve } from "./serve.mjs";
 
-const [reference, candidate, out = ".bench/visual"] = process.argv.slice(2);
+const phone = process.env.TEXTURES === "phone";
+const [
+  reference,
+  candidate,
+  out = phone ? ".bench/visual-phone" : ".bench/visual",
+] = process.argv.slice(2);
 fs.mkdirSync(out, { recursive: true });
 const set = (change) => (page) =>
   page.evaluate((c) => window.map.set(c), change);
@@ -110,6 +116,7 @@ async function capture(side, id, slug) {
   page.on("pageerror", (e) => errors.push(e.message));
   page.on("console", (m) => isError(m) && errors.push(m.text()));
   await page.addInitScript(pinDate, Date.UTC(2026, 11, 27, 17));
+  if (phone) await page.addInitScript(phoneTextures);
   await page.addInitScript(() => {
     performance.now = () => 1000;
     const native = window.requestAnimationFrame.bind(window);

@@ -3,7 +3,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { createCanvas } from "@napi-rs/canvas";
 import { REST } from "../engine/bc7.js";
-import { BARE, GAP, LEAN } from "../engine/etc2.js";
+import { BARE, FOREST, GAP, LEAN, LINE } from "../engine/eac.js";
 import { paintCover } from "../engine/cover.js";
 import { createPack, outlinePack } from "../engine/pack.js";
 import { prepare } from "../engine/prepare.js";
@@ -16,13 +16,15 @@ const canvas = () => createCanvas(1, 1);
 /** Forest, lit roads and water as the ground shader reads them, 0 to 255. */
 const read = {
   bc7: ([r, g, b, a]) => [a + (r * REST) / 255, g, b],
-  etc2: ([gray, , , a]) => {
-    const v = gray - BARE,
+  eac: (block) => {
+    // Eighths of a step in 11 bits, as the encoder counts them.
+    const [forest, green] = [0, 1].map((c) => (block[c] - 4) / 8),
+      v = green - BARE,
       line = Math.max(0, Math.min(1, Math.abs(v) / GAP - 1));
     return [
-      a + v * (1 - line) * LEAN,
-      Math.max(0, (-v * 255) / BARE) * line,
-      Math.max(0, (v * 255) / (255 - BARE)) * line,
+      ((forest + v * (1 - line) * LEAN) * 255) / (31 * FOREST),
+      (Math.max(0, -v) * line * 255) / (31 * LINE),
+      (Math.max(0, v) * line * 255) / (31 * LINE),
     ];
   },
 };
@@ -50,7 +52,11 @@ function errors(kind, level, pixels, limit) {
 const killington = readPack(folder("killington"));
 /** One texel of the uncompressed mask, 0 to 255. */
 const wide = (v) => [11, 6, 1].map((shift) => (((v >> shift) & 31) * 255) / 31);
-for (const kind of ["bc7", "etc2"]) {
+// How many texels may be off by more than an eighth, as a share.
+for (const [kind, limit] of [
+  ["bc7", 0.002],
+  ["eac", 0.0003],
+]) {
   test(kind + " ground keeps forest, roads and water where they were", () => {
     // A real forest is uneven, which is the hard case for block compression.
     const { size, pixels } = painted(killington),
@@ -59,7 +65,7 @@ for (const kind of ["bc7", "etc2"]) {
     assert.equal(cover.data.length, size * size, "a byte per texel");
     const level = { data: cover.data, width: size, height: size };
     for (const share of errors(kind, level, pixels, 32))
-      assert.ok(share < 0.002, "texels off by more than 32: " + share);
+      assert.ok(share < limit, "texels off by more than 32: " + share);
   });
   test(kind + " leaves plain ground exactly plain", () => {
     const raw = resort();

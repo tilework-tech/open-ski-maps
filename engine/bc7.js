@@ -110,8 +110,8 @@ const slot = () => ({
   codes: new Uint8Array(16),
   error: 0,
 });
-const [spare, other, forest, lines, forest2, lines2, all] = Array.from(
-    { length: 7 },
+const [spare, forest, lines, forest2, lines2, all] = Array.from(
+    { length: 6 },
     slot,
   ),
   range = new Uint8Array(6), // Lowest and highest of forest, roads and water.
@@ -220,22 +220,8 @@ function fit(into, kinds, bits, precision) {
   }
 }
 const FOREST = [0],
-  LINES = [1, 2],
-  WATER = [2],
-  ALL = [0, 1, 2];
-function fitLines(into, bits) {
-  fit(into, LINES, bits, split);
-  if (!range[3] || !range[5] || into.error <= GOOD) return;
-  // Bare ground, a road and water do not lie on one line. Where a road crosses
-  // a stream, the glow may skip a few meters so that the water fits.
-  let lost = 0;
-  for (let i = 16; i < 32; i++) lost += texels[i] ** 2 * 0.05;
-  fit(other, WATER, bits, split);
-  if (other.error + lost >= into.error) return;
-  into.ends.set(other.ends);
-  into.codes.set(other.codes);
-  into.error = other.error + lost;
-}
+  ROAD = [1],
+  WATER = [2];
 
 // Values have 32 levels, so blocks with one kind of value need no search: the
 // lowest and highest give the ends, and a table the step of each level.
@@ -298,7 +284,7 @@ function encode() {
     }
     return writeSplit(forest, lines, 3, rest);
   }
-  if (low === high && (!road1 || !water1)) {
+  if (low === high) {
     const c = road1 ? 1 : 2,
       { a, b, codes } = road1 ? sixteen(road0, road1) : sixteen(water0, water1);
     all.ends.fill(0);
@@ -309,13 +295,15 @@ function encode() {
     return writeShared(all);
   }
   weigh();
+  // A block never has both.
+  const kinds = road1 ? ROAD : WATER;
   fit(forest, FOREST, 3, split);
-  fitLines(lines, 2);
+  fit(lines, kinds, 2, split);
   const least = forest.error + lines.error;
   if (least <= GOOD) return writeSplit(forest, lines, 3);
-  fit(all, ALL, 4, shared);
+  fit(all, [0, ...kinds], 4, shared);
   fit(forest2, FOREST, 2, split);
-  fitLines(lines2, 3);
+  fit(lines2, kinds, 3, split);
   const swapped = forest2.error + lines2.error;
   if (all.error < Math.min(least, swapped)) writeShared(all);
   else if (swapped < least) writeSplit(forest2, lines2, 2);

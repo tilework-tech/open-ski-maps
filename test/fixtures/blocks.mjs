@@ -1,4 +1,4 @@
-// Texture block decoders written from the BC7 and ETC2 specifications, so the
+// Texture block decoders written from the BC7 and EAC specifications, so the
 // encoder in the engine is checked against something other than itself.
 
 const MIX = {
@@ -72,44 +72,33 @@ const EAC = [
   [-4, -6, -8, -9, 3, 5, 7, 8],
   [-3, -5, -7, -9, 2, 4, 6, 8],
 ];
-const ETC = [
-  [2, 8],
-  [5, 17],
-  [9, 29],
-  [13, 42],
-  [18, 60],
-  [24, 80],
-  [33, 106],
-  [47, 183],
-];
-const clip = (v) => Math.max(0, Math.min(255, v));
-function etc2(b, at, put) {
-  const base = b[at],
-    scale = b[at + 1] >> 4,
-    table = EAC[b[at + 1] & 15];
-  if (!scale) throw new Error("An alpha multiplier of 0 is not allowed");
-  let bits = 0n;
-  for (let i = 2; i < 8; i++) bits = (bits << 8n) | BigInt(b[at + i]);
-  const mode = b[at + 11];
-  if (mode & 2) throw new Error("This decoder reads the individual mode only");
-  const high = (b[at + 12] << 8) | b[at + 13],
-    low = (b[at + 14] << 8) | b[at + 15];
-  for (let x = 0; x < 4; x++)
-    for (let y = 0; y < 4; y++) {
-      const i = x * 4 + y,
-        second = (mode & 1 ? y : x) > 1,
-        modifiers = ETC[(mode >> (second ? 2 : 5)) & 7],
-        size = modifiers[(low >> i) & 1] * ((high >> i) & 1 ? -1 : 1);
-      put(x, y, [
-        ...[8, 9, 10].map((k) =>
-          clip(17 * (second ? b[at + k] & 15 : b[at + k] >> 4) + size),
+/** The two channels of RG11 EAC, from 0 to 2047. */
+function eac(b, at, put) {
+  const channel = (at) => {
+    const scale = b[at + 1] >> 4,
+      table = EAC[b[at + 1] & 15];
+    let bits = 0n;
+    for (let i = 2; i < 8; i++) bits = (bits << 8n) | BigInt(b[at + i]);
+    // A multiplier of 0 stands for an eighth.
+    return (x, y) =>
+      Math.max(
+        0,
+        Math.min(
+          2047,
+          b[at] * 8 +
+            4 +
+            table[Number((bits >> BigInt(45 - 3 * (x * 4 + y))) & 7n)] *
+              (scale * 8 || 1),
         ),
-        clip(base + scale * table[Number((bits >> BigInt(45 - 3 * i)) & 7n)]),
-      ]);
-    }
+      );
+  };
+  const red = channel(at),
+    green = channel(at + 8);
+  for (let x = 0; x < 4; x++)
+    for (let y = 0; y < 4; y++) put(x, y, [red(x, y), green(x, y)]);
 }
 
-/** One compressed level as RGBA values. */
+/** One compressed level, four values per texel. */
 export function decodeBlocks(kind, { data, width, height }) {
   const out = new Float64Array(width * height * 4),
     across = Math.ceil(width / 4);
@@ -118,7 +107,7 @@ export function decodeBlocks(kind, { data, width, height }) {
   for (let at = 0, n = 0; at < data.length; at += 16, n++) {
     const left = (n % across) * 4,
       top = Math.floor(n / across) * 4;
-    ({ bc7, etc2 })[kind](data, at, (x, y, color) => {
+    ({ bc7, eac })[kind](data, at, (x, y, color) => {
       if (left + x < width && top + y < height)
         out.set(color, ((top + y) * width + left + x) * 4);
     });

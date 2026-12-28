@@ -1,6 +1,6 @@
 import * as T from "three";
 import { REST } from "./bc7.js";
-import { BARE, GAP, LEAN } from "./etc2.js";
+import { BARE, FOREST, GAP, LEAN, LINE } from "./eac.js";
 import { EXAGGERATION } from "./pack.js";
 import { forest } from "./forest.js";
 import { groundTiles } from "./ground.js";
@@ -28,19 +28,24 @@ const formats = {
     format: T.RGBA_BPTC_Format,
     read: "fine",
   },
-  etc2: {
+  eac: {
     extension: "WEBGL_compressed_texture_etc",
-    format: T.RGBA_ETC2_EAC_Format,
+    // Three.js 0.180 does not know this format. It looks up unknown ones
+    // on the graphics context, where `maskFormat` puts this one.
+    format: "COMPRESSED_RG11_EAC",
     read: "lines",
   },
   plain: {},
 };
 /** The smallest format for the ground mask that a graphics context can read. */
 export const maskFormat = (gl) =>
-  Object.keys(formats).find(
-    (kind) =>
-      !formats[kind].extension || gl.getExtension(formats[kind].extension),
-  );
+  Object.keys(formats).find((kind) => {
+    const { extension, format } = formats[kind];
+    if (!extension) return true;
+    const names = gl.getExtension(extension);
+    if (names?.[format]) gl[format] = names[format];
+    return !!names;
+  });
 // The full size is compressed and has no smaller ones. Those are in a second
 // texture, so mix the two like a GPU mixes sizes. Reading both is faster than
 // a branch around either.
@@ -52,7 +57,10 @@ const readMask = (kind, size) =>
  float wide=max(dot(du,du),dot(dv,dv))*${(size * size).toFixed(1)};
  float stretch=clamp(wide/max(abs(du.x*dv.y-du.y*dv.x)*${(size * size).toFixed(1)},1e-6),1.,${ANISOTROPY}.);
  float smaller=clamp(.5*log2(max(wide,1e-6)/(stretch*stretch)),0.,1.);
- vec3 mask=mix(${formats[kind].read}(texture2D(coverMap,uv0)),texture2D(coverHalf,uv0).rgb,smaller);
+ vec3 rough=texture2D(coverHalf,uv0).rgb,mask=mix(${formats[kind].read}(texture2D(coverMap,uv0)),rough,smaller);
+ // Blocks where a road meets water hold only the water. Read the road from the
+ // smaller size there, with an edge as steep as that of the full one.
+ mask.g=max(mask.g,clamp(2.*rough.g-.6,0.,1.));
 `;
 const ANISOTROPY = 4;
 const plainMap = (pixels, size) =>
@@ -190,10 +198,13 @@ export function landscape(scene, pack, land, gl, sunDepth) {
  uniform vec3 ${COLORS};
  // Red refines the forest in alpha.
  vec3 fine(vec4 t){return vec3(t.a+t.r*${(REST / 255).toFixed(5)},t.gb);}
- // One gray holds both kinds of line, and refines the forest close to its middle.
+ // Red is the forest. Green is water above its middle and a lit road below, and
+ // refines the forest close to its middle.
  vec3 lines(vec4 t){
-  float v=t.g*255.-${BARE}.,line=clamp(abs(v)/${GAP}.-1.,0.,1.);
-  return vec3(t.a+v*(1.-line)*${(LEAN / 255).toFixed(6)},clamp(-v/${BARE}.,0.,1.)*line,clamp(v/${255 - BARE}.,0.,1.)*line);
+  vec2 v=(t.rg*2047.-4.)/8.;
+  v.g-=${BARE}.;
+  float line=clamp(abs(v.g)/${GAP}.-1.,0.,1.);
+  return vec3((v.r+v.g*(1.-line)*${LEAN}.)/${31 * FOREST}.,vec2(max(-v.g,0.),max(v.g,0.))*line/${31 * LINE}.);
  }
  float hash(vec2 q){vec3 p=fract(vec3(q.xyx)*.1031);p+=dot(p,p.yzx+33.33);return fract((p.x+p.y)*p.z);}
  ` +
@@ -303,6 +314,8 @@ ${nightRuns ? " if(night)tone=mix(tone,vec3(1.6,1.35,.81),texture2D(lights,uv0).
     /** Paint and send again what a lost GPU context forgot. */
     restore() {
       stand.restore();
+      // A new context has to be asked for its texture formats again.
+      maskFormat(gl);
       const again = masks(pack, { mask: maskKind, previous }, createCanvas);
       // The old textures went with the context.
       covers = coverMaps(again.cover);
