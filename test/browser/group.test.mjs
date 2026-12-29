@@ -260,6 +260,31 @@ test("before the service exists the map says so and works on", async (t) => {
   );
 });
 
+test("an open card is left alone while nobody shares", async (t) => {
+  const ada = await visitor(t, newSite());
+  await ada.button("Find").click();
+  await ada.page.getByRole("searchbox").fill("Middle");
+  await ada.page.locator("#results button").first().click();
+  const heading = await ada.card.getByRole("heading").elementHandle();
+  await ada.page.waitForTimeout(11000);
+  assert.ok(await heading.evaluate((el) => el.isConnected));
+});
+
+test("the keyboard keeps its place when the group begins and ends", async (t) => {
+  const ada = await visitor(t, newSite());
+  await ada.button("Share group").click();
+  const inPanel = () =>
+    ada.panel.evaluate((el) => el.contains(el.getRootNode().activeElement));
+  await ada.page.getByRole("textbox", { name: "Your name" }).fill("Ada");
+  await ada.page.keyboard.press("Enter");
+  await ada.button("Leave group").waitFor();
+  assert.ok(await inPanel());
+  await ada.button("Leave group").press("Enter");
+  await ada.button("Start a group").waitFor();
+  assert.ok(await inPanel());
+  assert.deepEqual(ada.errors, []);
+});
+
 test("the relief map of older browsers shows friends too", async (t) => {
   const site = newSite(),
     code = await site.start();

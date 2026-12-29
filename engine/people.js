@@ -121,10 +121,19 @@ export function people({ group, pack, ui, details, close, redraw }) {
 
   // Panel
   let form = "",
-    said = "";
-  const list = node("div", "", "friends"),
-    message = node("p", "", "message");
+    said = "",
+    /** What the open card says, and how many pins the map shows. */
+    told = "",
+    drawn = 0;
+  const heading = node("h2", ""),
+    body = node("div", ""),
+    message = node("p", "", "message"),
+    foot = node("div", ""),
+    list = node("div", "", "friends");
+  heading.tabIndex = -1;
+  // It stays in the page, so that screen readers notice when its text changes.
   message.role = "status";
+  panel.append(heading, body, message, foot);
   const button = (text, action, className) => {
     const b = node("button", text, className);
     b.type = "button";
@@ -172,15 +181,14 @@ export function people({ group, pack, ui, details, close, redraw }) {
       await (invited ? group.join(name) : group.start(name));
       if (!invited && group.state().phase === "sharing") await handOut();
     };
-    panel.replaceChildren(
-      node("small", "Group"),
-      node("h2", invited ? "Your friends are here" : "Ski together"),
+    heading.textContent = invited ? "Your friends are here" : "Ski together";
+    foot.replaceChildren();
+    body.replaceChildren(
       node(
         "p",
         "Everyone who has your link sees where you are while this map is open. No account needed. Positions expire after a day.",
       ),
       el,
-      message,
     );
   }
   function sharing() {
@@ -189,11 +197,9 @@ export function people({ group, pack, ui, details, close, redraw }) {
     link.setAttribute("aria-label", "Group link");
     link.value = group.state().link;
     link.onfocus = () => link.select();
-    panel.replaceChildren(
-      node("small", "Group"),
-      link,
-      button("Share link", handOut, "main"),
-      message,
+    heading.textContent = "Your group";
+    body.replaceChildren(link, button("Share link", handOut, "main"));
+    foot.replaceChildren(
       list,
       button("Leave group", () => group.leave(), "leave"),
     );
@@ -233,7 +239,7 @@ export function people({ group, pack, ui, details, close, redraw }) {
     friend.pin.remove();
     friends.delete(friend.id);
   }
-  /** Shows what the group knows now. Also runs by itself, because ages grow. */
+  /** Shows what the group knows now. */
   function update() {
     const { phase, members, message: news } = group.state();
     for (const friend of friends.values())
@@ -249,16 +255,22 @@ export function people({ group, pack, ui, details, close, redraw }) {
       label(friend);
     }
     const shown = details.showing();
-    if (shown?.type === "person" && !(shown.here && isFresh(shown)))
-      details.clear();
-    else details.refresh();
+    if (shown?.type === "person") {
+      const news = [shown.x, shown.z, ago(shown.seen)].join();
+      if (!shown.here) details.clear();
+      else if (news !== told) details.refresh();
+      told = news;
+    }
 
     const next = phase === "joining" ? form || "idle" : phase;
     if (next !== form) {
+      const held = panel.contains(ui.root.getRootNode().activeElement);
       form = next;
       said = "";
       if (form === "sharing") sharing();
       else asking(form === "invited");
+      // The control that was used is gone, so the keyboard goes on from here.
+      if (held) heading.focus();
     }
     const submit = panel.querySelector("form .main");
     if (submit) submit.disabled = phase === "joining";
@@ -266,11 +278,13 @@ export function people({ group, pack, ui, details, close, redraw }) {
     listed();
     opener.setAttribute("aria-pressed", String(phase === "sharing"));
     opener.querySelector("b").textContent = members.length || "";
-    redraw();
+    if (members.length || drawn) redraw();
+    drawn = members.length;
   }
 
   const stop = group.subscribe(update),
-    timer = setInterval(update, 10000);
+    // The ages of friends grow by themselves.
+    timer = setInterval(() => friends.size && update(), 10000);
   signal.addEventListener("abort", () => {
     stop();
     clearInterval(timer);

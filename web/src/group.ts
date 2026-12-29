@@ -6,8 +6,8 @@ const PACE = 13000
 const PATIENCE = 10000
 /** A phone that has found no new position for this long is asked again. */
 const QUIET_GPS = 60000
-/** The service lists nobody who is older than this, in seconds. */
-const OLDEST = 1800
+/** The service takes no position that is as old as this. */
+const TOO_OLD = 30 * 60000
 const API = '/api/group/rooms'
 const STORED = 'openskimaps.group'
 const COLORS = ['#ff5d73', '#ffc247', '#4cc9f0', '#b388ff', '#5be49b', '#ff8fd8', '#8ea6ff', '#ff9f5a', '#d6f05a', '#4fe0d0']
@@ -16,7 +16,16 @@ const OFFLINE = 'Group sharing is offline right now.'
 const ENDED = 'This group has ended. Start a new one.'
 const FULL = 'This group is full. You see the others, but they cannot see you.'
 const NO_SIGNAL = 'No signal. Trying again…'
-const NO_GPS = 'Your location is off, so the others cannot see you. Allow it in the browser settings.'
+const REFUSED = 'Your position could not be shared. You still see the others.'
+const NO_NAME = 'Please enter a name.'
+const STILL_THERE = 'You left, but without signal your last position can stay visible for up to 30 minutes.'
+/** What the visitor should know about the GPS. Until it works, nobody sees them. */
+const GPS = {
+  found: '',
+  waiting: 'Looking for your location…',
+  lost: 'Your phone cannot find your location right now.',
+  denied: 'Your location is off, so the others cannot see you. Allow it in the browser settings.',
+}
 
 /** What this browser remembers. The token proves that a pin is ours. */
 interface Saved {
@@ -40,31 +49,48 @@ class Refused extends Error {
     this.status = status
   }
 }
-const refusal = (error: unknown) => (error instanceof Refused ? error.status : 0)
+const refusal = (error: unknown) => (error instanceof Refused ? error.status : undefined)
 
 const hex = (bytes: ArrayBuffer) => [...new Uint8Array(bytes)].map((b) => b.toString(16).padStart(2, '0')).join('')
 const randomId = (bytes: number) => hex(crypto.getRandomValues(new Uint8Array(bytes)).buffer)
+/** Whether the service would leave anything of a name. It takes out what is not plain text. */
+const isName = (name: string) => !!name.replace(/[\p{C}<>]/gu, '').trim()
 
-async function request(method: string, path: string, { body, token }: { body?: object; token?: string } = {}) {
+interface Sent {
+  body?: object
+  token?: string
+  signal?: AbortSignal
+  /** Finishes even when the page closes. */
+  keepalive?: boolean
+}
+async function request(method: string, path: string, { body, token, signal, keepalive }: Sent = {}) {
   const text = body && JSON.stringify(body)
   const headers: Record<string, string> = {}
   if (text) headers['content-type'] = 'application/json'
   if (token) headers['x-member-token'] = token
   // CloudFront signs the request for the function, but only the sender can hash the body.
   if (method !== 'GET') headers['x-amz-content-sha256'] = hex(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text ?? '')))
-  const response = await fetch(API + path, { method, headers, body: text, cache: 'no-store', signal: AbortSignal.timeout(PATIENCE) })
+  const late = AbortSignal.timeout(PATIENCE)
+  const response = await fetch(API + path, {
+    method,
+    headers,
+    body: text,
+    keepalive,
+    cache: 'no-store',
+    signal: signal ? AbortSignal.any([signal, late]) : late,
+  })
   // A host without the service answers with its page.
   if (!/\bjson\b/.test(response.headers.get('content-type') ?? '')) throw new Error('There is no group service here')
   if (!response.ok) throw new Refused(response.status)
   return response.json()
 }
 
-// Storage can be blocked. A group then lasts for one visit.
-function recall(): Saved {
+/** Undefined when storage is blocked. A group then lasts for one visit. */
+function recall(): Saved | undefined {
   try {
     return { name: '', ...JSON.parse(localStorage.getItem(STORED) ?? '{}') }
   } catch {
-    return { name: '' }
+    return undefined
   }
 }
 function remember(saved: Saved) {
@@ -88,20 +114,26 @@ export function createGroup({ slug, signal }: { slug: string; signal: AbortSigna
   if (!navigator.geolocation || !globalThis.crypto?.subtle) return undefined
 
   const listeners = new Set<() => void>()
-  let saved = recall(),
-    me: Identity | undefined,
+  let me: Identity | undefined,
     fix: { at: number; coords: GeolocationCoordinates } | undefined,
+    gps: keyof typeof GPS = 'waiting',
+    /** What went wrong in the last exchange. */
+    trouble = '',
     watch: number | undefined,
+    watchedSince = 0,
     timer: ReturnType<typeof setTimeout> | undefined,
-    /** The exchange that is on its way. */
+    /** The exchange that is on its way, and the position in it. */
     busy: Promise<void> | undefined,
-    refusedGps = false
-  let state: GroupState = { phase: 'idle', name: saved.name, link: null, message: '', members: [] }
+    sending: Promise<void> | undefined,
+    /** Counts the visitor's decisions, so that a late answer cannot undo a newer one. */
+    decision = 0
+  let state: GroupState = { phase: 'idle', name: recall()?.name ?? '', link: null, message: '', members: [] }
 
   function tell(change: Partial<GroupState>) {
     state = { ...state, ...change }
     for (const listener of listeners) listener()
   }
+  const warn = (change: Partial<GroupState> = {}) => tell({ ...change, message: trouble || GPS[gps] })
   const code = () => invitation().slice('#group='.length)
   // The router listens to changes of the address, and must not open the map again for this one.
   const address = (hash: string) => history.replaceState(history.state, '', location.pathname + location.search + hash)
@@ -109,19 +141,21 @@ export function createGroup({ slug, signal }: { slug: string; signal: AbortSigna
 
   function listen() {
     if (watch !== undefined) navigator.geolocation.clearWatch(watch)
+    watchedSince = Date.now()
     watch = navigator.geolocation.watchPosition(
       ({ coords }) => {
-        const first = !fix
+        const first = !fix,
+          news = gps !== 'found'
         fix = { at: Date.now(), coords }
-        refusedGps = false
+        gps = 'found'
+        if (news) warn()
         // The others should not wait a whole turn for the first position.
         if (first && busy) void busy.then(exchange)
         else if (first) void exchange()
       },
       ({ code, PERMISSION_DENIED }) => {
-        if (code !== PERMISSION_DENIED) return
-        refusedGps = true
-        tell({ message: NO_GPS })
+        gps = code === PERMISSION_DENIED ? 'denied' : 'lost'
+        warn()
       },
       { enableHighAccuracy: true, maximumAge: 5000 },
     )
@@ -133,10 +167,11 @@ export function createGroup({ slug, signal }: { slug: string; signal: AbortSigna
   }
 
   async function send(mine: Identity) {
-    if (!fix) return
+    if (!fix || Date.now() - fix.at >= TOO_OLD) return
     const { latitude, longitude, accuracy, heading } = fix.coords
     await request('PUT', `/${mine.room}/members/${mine.member}`, {
       token: mine.token,
+      signal,
       body: {
         name: mine.name,
         color: mine.color,
@@ -146,16 +181,22 @@ export function createGroup({ slug, signal }: { slug: string; signal: AbortSigna
         accuracy_m: Math.min(accuracy, 100000),
         heading: Number.isFinite(heading) ? heading : null,
         // How old, not when, because the clock of a phone can be wrong.
-        age_s: Math.min(OLDEST, Math.max(0, Math.round((Date.now() - fix.at) / 1000))),
+        age_s: Math.max(0, Math.floor((Date.now() - fix.at) / 1000)),
       },
     })
   }
   async function read(room: string, own?: string): Promise<GroupMember[]> {
-    const { now, members }: Answered = await request('GET', '/' + room)
+    const { now, members }: Answered = await request('GET', '/' + room, { signal })
     const arrived = Date.now()
     return members
       .filter((m) => m.memberId !== own)
       .map(({ updatedAt, ...member }) => ({ ...member, seen: arrived - (Date.parse(now) - Date.parse(updatedAt)) }))
+  }
+
+  /** Whether another tab of this browser left, or went to another group. */
+  function replaced() {
+    const saved = recall()
+    return !!me && !!saved && saved.member !== me.member
   }
 
   /** Sends our position and reads the others', then waits for the next turn. */
@@ -164,17 +205,18 @@ export function createGroup({ slug, signal }: { slug: string; signal: AbortSigna
     clearTimeout(timer)
     const mine = me
     // Some phones stop reporting after they were locked. A new watch wakes them.
-    if (fix && Date.now() - fix.at > QUIET_GPS) listen()
+    if (Date.now() - Math.max(watchedSince, fix?.at ?? 0) > QUIET_GPS) listen()
+    sending = send(mine)
     busy = (async () => {
       // One can fail without the other: a full group can still be seen.
-      const [sent, members] = await Promise.allSettled([send(mine), read(mine.room, mine.member)])
+      const [sent, members] = await Promise.allSettled([sending, read(mine.room, mine.member)])
       if (me !== mine || signal.aborted) return
-      const problems = [sent, members].map((r) => (r.status === 'rejected' ? r.reason : null))
-      if (problems.some((p) => refusal(p) === 410)) return stop(ENDED)
-      // Another tab of this browser may have left. Take a new pin and go on.
-      if (refusal(problems[0]) === 401) me = identify(mine.room, mine.name, mine.color)
-      const message = refusal(problems[0]) === 409 ? FULL : problems.some(Boolean) ? NO_SIGNAL : refusedGps ? NO_GPS : ''
-      tell({ message, ...(members.status === 'fulfilled' && { members: members.value }) })
+      const [mute, blind] = [sent, members].map((r) => (r.status === 'rejected' ? (refusal(r.reason) ?? 0) : null))
+      if (mute === 410 || blind === 410) return stop(ENDED)
+      if (mute === 409) trouble = FULL
+      else if (mute === 400 || mute === 401) trouble = REFUSED
+      else trouble = mute === null && blind === null ? '' : NO_SIGNAL
+      warn(members.status === 'fulfilled' ? { members: members.value } : {})
     })().finally(() => {
       busy = undefined
       if (me && !signal.aborted && document.visibilityState !== 'hidden') timer = setTimeout(exchange, PACE)
@@ -182,38 +224,60 @@ export function createGroup({ slug, signal }: { slug: string; signal: AbortSigna
     return busy
   }
 
-  function identify(room: string, name: string, color: string): Identity {
-    const identity = { room, name, color, member: randomId(8), token: randomId(24) }
-    remember((saved = identity))
-    return identity
-  }
   function share(mine: Identity, members: GroupMember[]) {
     me = mine
+    gps = 'waiting'
+    trouble = ''
     address('#group=' + mine.room)
-    tell({ phase: 'sharing', name: mine.name, link: linkTo(mine.room), message: '', members })
+    warn({ phase: 'sharing', name: mine.name, link: linkTo(mine.room), members })
     if (document.visibilityState === 'hidden') return
     listen()
     void exchange()
   }
-  /** Ends the sharing in this browser. The name stays for the next group. */
+  /** Ends the sharing in this tab. The name stays for the next group. */
   function stop(message = '') {
+    decision++
     rest()
+    if (me && !replaced()) remember({ name: me.name })
     me = fix = undefined
-    refusedGps = false
-    remember((saved = { name: saved.name }))
     address('')
     tell({ phase: 'idle', link: null, message, members: [] })
   }
+  async function leave() {
+    const mine = me,
+      last = sending
+    stop()
+    if (!mine) return
+    const mark = decision
+    // This must also arrive when the visitor closes the map next, so it ignores the signal.
+    const remove = () => request('DELETE', `/${mine.room}/members/${mine.member}`, { token: mine.token, keepalive: true })
+    try {
+      const first = remove()
+      await Promise.allSettled([first, last])
+      // A position that was on its way can have brought the pin back.
+      await (last ? remove() : first)
+    } catch {
+      if (mark === decision && !signal.aborted) tell({ message: STILL_THERE })
+    }
+  }
 
   /** Runs one question of the visitor. `back` is where a failure leads. */
-  async function ask(name: string, back: 'idle' | 'invited', enter: () => Promise<[Identity, GroupMember[]]>) {
-    remember((saved = { ...saved, name }))
+  async function ask(typed: string, back: 'idle' | 'invited', enter: () => Promise<{ room: string; members: GroupMember[] }>) {
+    const name = typed.trim(),
+      mine = ++decision
+    if (!isName(name)) return tell({ message: NO_NAME })
+    remember({ ...recall(), name })
     tell({ phase: 'joining', name, message: '' })
     try {
-      const entered = await enter()
-      if (!signal.aborted) share(...entered)
+      const { room, members } = await enter()
+      if (signal.aborted || mine !== decision) return
+      const taken = members.map((m) => m.color)
+      const color = COLORS.find((c) => !taken.includes(c)) ?? COLORS[members.length % COLORS.length]
+      const identity = { room, name, color, member: randomId(8), token: randomId(24) }
+      remember(identity)
+      share(identity, members)
     } catch (error) {
-      if (signal.aborted) return
+      if (signal.aborted || mine !== decision) return
       if (refusal(error) === 410) stop(ENDED)
       else tell({ phase: back, message: OFFLINE })
     }
@@ -221,19 +285,22 @@ export function createGroup({ slug, signal }: { slug: string; signal: AbortSigna
 
   function wake() {
     if (!me) return
+    if (replaced()) return void leave()
     if (document.visibilityState === 'hidden') return rest()
     listen()
     void exchange()
   }
   document.addEventListener('visibilitychange', wake, { signal })
   window.addEventListener('online', () => void exchange(), { signal })
+  window.addEventListener('storage', () => replaced() && void leave(), { signal })
   signal.addEventListener('abort', () => {
     rest()
     listeners.clear()
   })
 
-  const invited = code()
-  if (invited && saved.room === invited && saved.member && saved.token && saved.color)
+  const invited = code(),
+    saved = recall()
+  if (invited && saved?.room === invited && saved.member && saved.token && saved.color)
     // They agreed before a reload, or before they opened another mountain.
     share(saved as Identity, [])
   else if (invited) state.phase = 'invited'
@@ -246,30 +313,12 @@ export function createGroup({ slug, signal }: { slug: string; signal: AbortSigna
     },
     start: (name) =>
       ask(name, 'idle', async () => {
-        const { roomId } = await request('POST', '', { body: { slug } })
-        return [identify(roomId, name, COLORS[0]), []]
+        const { roomId } = await request('POST', '', { body: { slug }, signal })
+        return { room: roomId, members: [] }
       }),
-    join: (name) =>
-      ask(name, 'invited', async () => {
-        const room = code(),
-          members = await read(room),
-          taken = members.map((m) => m.color)
-        return [identify(room, name, COLORS.find((c) => !taken.includes(c)) ?? COLORS[members.length % COLORS.length]), members]
-      }),
-    decline() {
-      address('')
-      tell({ phase: 'idle', message: '' })
-    },
-    async leave() {
-      const mine = me,
-        last = busy
-      stop()
-      if (!mine) return
-      // A position that is on its way would bring the pin back.
-      await last
-      // Without signal the pin goes grey and disappears by itself.
-      await request('DELETE', `/${mine.room}/members/${mine.member}`, { token: mine.token }).catch(() => {})
-    },
+    join: (name) => ask(name, 'invited', async () => ({ room: code(), members: await read(code()) })),
+    decline: () => stop(),
+    leave,
     async share() {
       const { link } = state
       if (!link) return 'shown'

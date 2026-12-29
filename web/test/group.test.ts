@@ -13,6 +13,8 @@ const later = setTimeout
 let service: ReturnType<typeof groupService>
 let site: ReturnType<typeof distribution>
 let watches: Map<number, Watch>
+/** How often the GPS was asked. */
+let asked: number
 let reachable: boolean
 let open: AbortController[]
 let hidden: boolean
@@ -32,6 +34,7 @@ beforeEach(() => {
   localStorage.clear()
   ;(window as unknown as Page).happyDOM.setURL(HOME)
   vi.stubGlobal('fetch', async (url: string, init: RequestInit = {}) => {
+    init.signal?.throwIfAborted()
     if (!reachable) throw new TypeError('Failed to fetch')
     const { status, headers, body } = await site.answer({
       method: init.method ?? 'GET',
@@ -41,11 +44,11 @@ beforeEach(() => {
     })
     return new Response(body, { status, headers })
   })
-  let next = 0
+  asked = 0
   const geolocation = {
     watchPosition(found: PositionCallback, failed?: PositionErrorCallback | null) {
-      watches.set(++next, { found, failed })
-      return next
+      watches.set(++asked, { found, failed })
+      return asked
     },
     clearWatch: (id: number) => void watches.delete(id),
   }
@@ -158,6 +161,30 @@ test('an invitation can be turned down', async () => {
   expect(site.requests).toEqual([])
 })
 
+test('changing your mind while joining is respected', async () => {
+  const code = await invitation()
+  const { answer } = site
+  let deliver: (() => void) | undefined
+  site.answer = async (request) => {
+    await new Promise<void>((r) => (deliver = r))
+    return answer(request)
+  }
+  const { group, now } = visit()
+  const joining = group.join('Ada')
+  await rest()
+  group.decline()
+  deliver!()
+  await joining
+  await pass(30000)
+  expect(now().phase).toBe('idle')
+  expect(location.href).toBe(HOME)
+  expect(watches.size).toBe(0)
+  expect(await seenByOthers(code)).toEqual([])
+  // Nor did it leave anything that a later visit would act on.
+  ;(window as unknown as Page).happyDOM.setURL(HOME + '#group=' + code)
+  expect(visit().now().phase).toBe('invited')
+})
+
 test('friends follow each other every 12 to 15 seconds', async () => {
   const { now, code } = await started()
   await friend(code)
@@ -259,7 +286,8 @@ test('an invitation survives a service that is down, so it can be tried again', 
   expect(now()).toMatchObject({ phase: 'invited', message: 'Group sharing is offline right now.' })
   site.deployed = true
   await group.join('Ada')
-  expect(now()).toMatchObject({ phase: 'sharing', message: '' })
+  expect(now().phase).toBe('sharing')
+  expect(now().message).not.toMatch(/offline/)
 })
 
 test('leaving takes the pin away for everyone and stops everything', async () => {
@@ -318,6 +346,109 @@ test('closing the map stops the GPS and the requests', async () => {
   await pass(60000)
   show(true)
   await rest()
+  expect(site.requests).toEqual([])
+})
+
+/** Browsers tell the other tabs when one of them changes what is stored. */
+const tellTabs = () => window.dispatchEvent(new StorageEvent('storage', { key: 'openskimaps.group' }))
+
+test('leaving in one tab ends the sharing in every tab', async () => {
+  const { code, now } = await started()
+  const second = visit()
+  await until(() => second.now().phase === 'sharing')
+  await second.group.leave()
+  tellTabs()
+  moveTo(46.003, -73.003)
+  await pass(30000)
+  expect(now().phase).toBe('idle')
+  expect(watches.size).toBe(0)
+  expect(await seenByOthers(code)).toEqual([])
+})
+
+test('a tab that slept while another one left does not go on when it wakes', async () => {
+  const { code, now } = await started()
+  show(false)
+  localStorage.setItem('openskimaps.group', JSON.stringify({ name: 'Ada' }))
+  show(true)
+  await pass(15000)
+  expect(now().phase).toBe('idle')
+  expect(await seenByOthers(code)).toEqual([])
+})
+
+test('a new group in another tab ends the old one, and stays', async () => {
+  const first = await started()
+  const second = visit()
+  await second.group.leave()
+  await second.group.start('Ada')
+  const link = second.now().link!
+  tellTabs()
+  moveTo(46.003, -73.003)
+  await pass(15000)
+  expect(first.now().phase).toBe('idle')
+  expect(second.now().phase).toBe('sharing')
+  expect(await seenByOthers(first.code)).toEqual([])
+  expect(await seenByOthers(codeOf(link))).toHaveLength(1)
+  second.close()
+  ;(window as unknown as Page).happyDOM.setURL(link)
+  expect(visit().now().phase).toBe('sharing')
+})
+
+test('until the phone has found itself, the visitor knows that nobody sees them', async () => {
+  const { group, now } = visit()
+  await group.start('Ada')
+  await pass(15000)
+  expect(now().message).toMatch(/looking for your location/i)
+  for (const { failed } of watches.values()) failed!({ code: 2, PERMISSION_DENIED: 1 } as GeolocationPositionError)
+  expect(now().message).toMatch(/cannot find your location/i)
+  moveTo(46, -73)
+  await pass(1000)
+  expect(now().message).toBe('')
+  expect(await seenByOthers(codeOf(now().link!))).toHaveLength(1)
+})
+
+test('a phone that finds no position is asked again, but gets time to answer', async () => {
+  await started()
+  const before = asked
+  await pass(300000)
+  expect(asked - before).toBeGreaterThanOrEqual(3)
+  expect(asked - before).toBeLessThanOrEqual(5)
+})
+
+test('nothing is sent once the map is closed, not even what was being prepared', async () => {
+  const { close } = await started()
+  await pass(1000)
+  site.requests.length = 0
+  window.dispatchEvent(new Event('online'))
+  close()
+  await rest()
+  expect(site.requests.filter((r) => r.method === 'PUT')).toEqual([])
+})
+
+test('leaving without signal says how long the pin can stay', async () => {
+  const { group, now } = await started()
+  reachable = false
+  await group.leave()
+  expect(now().message).toMatch(/up to 30 minutes/)
+})
+
+test('a pin disappears at once, without waiting for a slow request', async () => {
+  const { group, code } = await started()
+  const { answer } = site
+  let stuck = false
+  site.answer = async (request) => {
+    if (request.method === 'GET') return new Promise(() => (stuck = true))
+    return answer(request)
+  }
+  await pass(15000)
+  expect(stuck).toBe(true)
+  void group.leave()
+  await until(async () => !(await seenByOthers(code)).length)
+})
+
+test('a name without a single letter is asked for again', async () => {
+  const { group, now } = visit()
+  await group.start(' <> ')
+  expect(now()).toMatchObject({ phase: 'idle', message: 'Please enter a name.' })
   expect(site.requests).toEqual([])
 })
 

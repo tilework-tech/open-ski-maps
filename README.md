@@ -14,6 +14,8 @@ Weather is live, estimated for the summit and base from the [US and Canadian wea
 
 Use **Find** to search for a terrain park or halfpipe. The card shows the resort’s report when available. Zoom in on an open park to see illustrative obstacles along the mapped run. Their positions and number can differ from the actual setup.
 
+Friends can share a link and see each other live on a map, without accounts, once the group function is deployed. See [group sharing](docs/group-sharing.md).
+
 ## Add what you know
 
 You do not need to write code. To correct a run, lift, lodge or view, edit `mountains/<slug>/config.json`. To warn others about access or a closure, use **Add note** on the map, then **Copy JSON for PR**. [CONTRIBUTING.md](CONTRIBUTING.md) explains both, and the MIT layers for your own GPS tracks.

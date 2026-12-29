@@ -20,6 +20,12 @@ Public, MIT-licensed 3D ski maps. [README.md](README.md) lists folders and comma
 - [docs/live-feeds.md](docs/live-feeds.md) explains live lift and trail status. Read only public reports, never get past a login, a key or a bot challenge, and add a resort that asks us to stop to `pipeline/live/ops/opt-out.mjs`.
 - `/api/ops/<slug>` runs `infra/live-ops-lambda/`. It never answers 403 or 404, which the distribution replaces with a page.
 
+## Group sharing
+
+- [docs/group-sharing.md](docs/group-sharing.md) explains how friends see each other on a map. Never log or track names, codes or positions, and never add backups of the table.
+- Names and colors come from other people. Treat them as untrusted.
+- `/api/group/*` runs `infra/group-share-lambda/`. It never answers 403 or 404 either. The `deploy` workflow does not publish it yet.
+
 ## Engine and packs
 
 - Keep `engine/` free of mountain names, coordinates and special cases. If a mountain needs something new, add an optional field to [pack.schema.json](pack.schema.json) and read it in the engine. `test/decoupled.test.mjs` enforces this.

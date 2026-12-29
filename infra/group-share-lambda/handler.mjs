@@ -10,6 +10,8 @@ const ACTIVE_MS = 30 * MINUTE
 /** Everything is due for deletion this long after the last sign of life. */
 const KEEP_MS = 24 * HOUR
 const MOST_PEOPLE = 20
+/** Pins of people who went quiet stay in the table for a day. This many end the growth of a room. */
+const MOST_PINS = 100
 const LONGEST_BODY = 2048
 const LONGEST_NAME = 24
 
@@ -79,7 +81,7 @@ function positionOf(body) {
   insist(within(lat, -90, 90) && within(lon, -180, 180), 'The position is not on Earth')
   insist(within(accuracy_m, 0, 100000), 'The accuracy is not valid')
   insist(heading === null || within(heading, 0, 360), 'The heading is not valid')
-  insist(within(age_s, 0, ACTIVE_MS / 1000), 'The age is not valid')
+  insist(within(age_s, 0, ACTIVE_MS / 1000 - 1), 'The age is not valid')
   const person = {
     name: plain(body.name),
     color: color.toLowerCase(),
@@ -108,7 +110,7 @@ export function createHandler({ store, now = () => new Date(), log = console.err
   async function open(roomId, time) {
     const { room, members } = await store.read(roomId)
     if (!room || room.expires <= time) throw new Refusal(410, 'This group has ended')
-    return { room, members: members.filter((m) => time - m.updatedAt < ACTIVE_MS) }
+    return { room, members: members.filter((m) => time - m.updatedAt < ACTIVE_MS), pins: members }
   }
 
   async function start(event, time) {
@@ -134,9 +136,11 @@ export function createHandler({ store, now = () => new Date(), log = console.err
   async function move(event, roomId, memberId, time) {
     const hash = tokenHash(event)
     const { person, age } = positionOf(bodyOf(event))
-    const { room, members } = await open(roomId, time)
+    const { room, members, pins } = await open(roomId, time)
+    const others = members.filter((m) => m.memberId !== memberId)
+    const isNew = !pins.some((m) => m.memberId === memberId)
     // Two people who join in the same instant can both take the last place. That does no harm.
-    if (members.filter((m) => m.memberId !== memberId).length >= MOST_PEOPLE) throw new Refusal(409, `This group is full (${MOST_PEOPLE} people)`)
+    if (others.length >= MOST_PEOPLE || (isNew && pins.length >= MOST_PINS)) throw new Refusal(409, `This group is full (${MOST_PEOPLE} people)`)
     const updatedAt = time - age
     const saved = await store.saveMember({ roomId, memberId, ...person, updatedAt, tokenHash: hash, expires: time + KEEP_MS })
     if (!saved) throw stranger()

@@ -2950,12 +2950,10 @@ a[role="button"] {
   width: min(290px, calc(100cqw - 2 * var(--pad) - 56px));
   padding: 6px 14px 14px;
 }
-#company small {
-  padding: 8px 0 4px;
-}
 #company h2 {
-  margin: 0 0 6px;
+  margin: 8px 0 6px;
   font-size: 20px;
+  outline: none;
 }
 #company p {
   margin: 0 0 10px;

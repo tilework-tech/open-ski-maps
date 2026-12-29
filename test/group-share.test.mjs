@@ -178,6 +178,21 @@ test("a group holds twenty people, and a place opens when one goes quiet or leav
   assert.equal((await put(...person(21))).status, 200);
 });
 
+test("a group cannot grow without end, however its members come and go", async () => {
+  const { put, wait, db } = await withRoom();
+  let refused = 0;
+  for (let round = 0; round < 12; round++) {
+    for (let i = 0; i < 20; i++) {
+      const id = `visitor-${round}-${i}-`.padEnd(16, "x");
+      const { status } = await put(id, id.repeat(3));
+      if (status === 409) refused++;
+    }
+    wait(31 * MINUTE);
+  }
+  assert.ok(refused > 0);
+  assert.ok(db.items.size <= 101, db.items.size + " items");
+});
+
 test("someone out of reach stays for half an hour, then drops out", async () => {
   const { put, see, wait } = await withRoom();
   await put(ada, adaToken);
@@ -242,6 +257,8 @@ test("a position must be complete, possible and nothing more", async () => {
     { heading: "north" },
     { age_s: -5 },
     { age_s: 99999 },
+    // Nobody would ever see it, so it must not take room.
+    { age_s: 1800 },
     { name: "" },
     { name: " \u0000\u202e " },
     { name: "x".repeat(25) },
