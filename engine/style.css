@@ -2836,3 +2836,209 @@ a[role="button"] {
     font-size: 9.5px;
   }
 }
+
+/* Friends on the map. */
+#friends {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+#friends button {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 0 0 9px;
+  pointer-events: auto;
+}
+#friends button[hidden] {
+  display: none;
+}
+#friends .who,
+#friends small {
+  max-width: 110px;
+  padding: 1px 7px;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #112039e6;
+  color: white;
+  font: 700 11px/16px "Manrope Variable";
+  letter-spacing: 0;
+  text-overflow: ellipsis;
+  text-transform: none;
+  white-space: nowrap;
+}
+#friends small {
+  font-weight: 500;
+  color: #c9d3e8;
+}
+#friends :is(small, .more):empty {
+  display: none;
+}
+#friends b {
+  position: relative;
+  order: 1;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 2.5px solid white;
+  border-radius: 50%;
+  background: var(--ink);
+  color: #14213b;
+  font: 800 12px/1 "Manrope Variable";
+  box-shadow: 0 2px 9px #0a122899;
+}
+#friends b::after {
+  content: "";
+  position: absolute;
+  top: calc(100% + 2px);
+  border: 5px solid transparent;
+  border-top: 7px solid white;
+  border-bottom: 0;
+}
+#friends .more {
+  position: absolute;
+  right: calc(50% - 29px);
+  bottom: 31px;
+  z-index: 1;
+  margin: 0;
+  padding: 0 5px;
+  border-radius: 8px;
+  background: white;
+  color: #14213b;
+  font: 800 10px/16px "Manrope Variable";
+}
+#friends .quiet b {
+  background: color-mix(in srgb, var(--ink) 45%, #8c93a6);
+  border-style: dashed;
+}
+#friends .behind:not(:hover, :focus-visible) {
+  opacity: 0.6;
+}
+.dropping #friends * {
+  pointer-events: none !important;
+}
+#people {
+  position: relative;
+}
+#people b {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  min-width: 18px;
+  padding: 0 4px;
+  border-radius: 9px;
+  background: white;
+  color: #14213b;
+  font: 800 11px/18px "Manrope Variable";
+}
+#people b:empty {
+  display: none;
+}
+#people[aria-pressed="true"] {
+  background: var(--gold);
+  color: #211f32;
+}
+/* Beside the map buttons, so that the one that opens it can close it. */
+#company {
+  right: calc(var(--pad) + 56px);
+  width: min(290px, calc(100cqw - 2 * var(--pad) - 56px));
+  padding: 6px 14px 14px;
+}
+#company h2 {
+  margin: 8px 0 6px;
+  font-size: 20px;
+  outline: none;
+}
+#company p {
+  margin: 0 0 10px;
+  color: #dce2f3;
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+#company .message {
+  margin: 10px 0;
+  color: var(--gold);
+  font-weight: 650;
+}
+#company .message:empty {
+  display: none;
+}
+#company label {
+  display: block;
+  padding: 0;
+  font-size: 12px;
+  font-weight: 650;
+  background: none;
+}
+#company input {
+  width: 100%;
+  height: 44px;
+  margin: 5px 0 8px;
+  padding: 9px 12px;
+  border: var(--edge);
+  border-radius: 10px;
+  background: #fff1;
+  color: white;
+  /* iOS zooms the page into smaller text. */
+  font: 600 16px "Manrope Variable";
+  text-overflow: ellipsis;
+  user-select: text;
+}
+#company button {
+  min-height: 44px;
+}
+#company :is(.main, .leave, form button) {
+  justify-content: center;
+  font-weight: 750;
+}
+#company .main {
+  background: var(--gold);
+  color: #211f32;
+}
+#company .main:disabled {
+  opacity: 0.55;
+}
+#company .leave {
+  margin-top: 6px;
+  color: #ffb3bd;
+}
+#company .friends {
+  margin: 10px 0 0;
+}
+#company .friends button {
+  gap: 10px;
+  padding: 6px 4px;
+  font-size: 13.5px;
+}
+#company .friends button:disabled {
+  cursor: default;
+}
+#company .friends i {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+#company .friends span {
+  flex: 1;
+  overflow: hidden;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#company .friends em {
+  color: #b9c2da;
+  font: 500 11.5px "Manrope Variable";
+}
+@container ski (max-width: 700px) {
+  #company {
+    top: 118px;
+    max-height: calc(100cqh - 132px);
+  }
+}

@@ -3,6 +3,7 @@ import { MountainRegistry as mountains, findMountain, openPack, regions, type Mo
 import { atlas } from './atlas'
 import { directory, feet, badge } from './directory'
 import { icon } from './icons'
+import { createGroup, invitation } from './group'
 import { keepLive } from './live-ops'
 
 const analytics = startAnalytics({
@@ -111,7 +112,8 @@ function navigate(path: string, replace = false) {
       else location.hash = path
       return
     }
-    history[replace ? 'replaceState' : 'pushState'](null, '', path)
+    // An invitation goes on to another mountain, but not to the explorer.
+    history[replace ? 'replaceState' : 'pushState'](null, '', path + (path.startsWith('/m/') ? invitation() : ''))
   }
   void render()
 }
@@ -171,6 +173,7 @@ async function render() {
       liveWeather: !sandbox && import.meta.env.VITE_LIVE_WEATHER !== 'false',
       weatherFeed: import.meta.env.VITE_WEATHER_FEED || undefined,
       openLink: sandbox && nori ? (link) => nori.open(link) : undefined,
+      group: sandbox ? undefined : createGroup({ slug: mountain.slug, signal }),
       onInterest: sandbox ? undefined : ({ slug }) => analytics.track('live_updates_requested', { mountain: slug }),
     })
     if (!sandbox) keepLive(map, mountain.slug, signal)

@@ -1,8 +1,9 @@
 AWSTemplateFormatVersion: '2010-09-09'
 Description: >
   Static hosting for Open Ski Maps: private S3 bucket, CloudFront, TLS certificate,
-  DNS records, a GitHub Actions role that can only publish the site, and the function
-  that reads live lift and trail status on demand.
+  DNS records, a GitHub Actions role that can only publish the site, the function
+  that reads live lift and trail status on demand, and the function and table that let
+  a group of friends see each other on a map.
   Deploy in us-east-1, where CloudFront requires its certificates.
 
 Parameters:
@@ -183,6 +184,12 @@ Resources:
             OriginShield:
               Enabled: true
               OriginShieldRegion: us-east-1
+          - Id: group-share
+            DomainName: !Select [2, !Split ['/', !GetAtt GroupShareUrl.FunctionUrl]]
+            OriginAccessControlId: !GetAtt GroupShareAccessControl.Id
+            CustomOriginConfig:
+              OriginProtocolPolicy: https-only
+              OriginSSLProtocols: [TLSv1.2]
         DefaultCacheBehavior:
           TargetOriginId: site-bucket
           ViewerProtocolPolicy: redirect-to-https
@@ -206,7 +213,20 @@ Resources:
             FunctionAssociations:
               - EventType: viewer-request
                 FunctionARN: !GetAtt ViewerRequestFunction.FunctionARN
-        # These pages replace the answers of every origin, so the function never answers 403 or 404.
+          # Nothing here is cached. CloudFront signs each request for the function, but it cannot hash
+          # a body, so the page sends x-amz-content-sha256. The signature replaces Authorization.
+          - PathPattern: /api/group/*
+            TargetOriginId: group-share
+            ViewerProtocolPolicy: redirect-to-https
+            AllowedMethods: [GET, HEAD, OPTIONS, PUT, POST, PATCH, DELETE]
+            Compress: true
+            CachePolicyId: 4135ea2d-6df8-44a3-9df3-4b5a84be39ad # Managed-CachingDisabled
+            OriginRequestPolicyId: b689b0a8-53d0-40ab-baf2-68738e2966ac # Managed-AllViewerExceptHostHeader
+            ResponseHeadersPolicyId: 67f7725c-6f97-4210-82d7-5512b31e9d03 # Managed-SecurityHeadersPolicy
+            FunctionAssociations:
+              - EventType: viewer-request
+                FunctionARN: !GetAtt ViewerRequestFunction.FunctionARN
+        # These pages replace the answers of every origin, so the functions never answer 403 or 404.
         # S3 answers 403 for a missing object because CloudFront may not list the bucket.
         CustomErrorResponses:
           - { ErrorCode: 403, ResponseCode: 404, ResponsePagePath: /index.html, ErrorCachingMinTTL: 10 }
@@ -299,6 +319,108 @@ Resources:
       InvokedViaFunctionUrl: true
       SourceArn: !Sub 'arn:${AWS::Partition}:cloudfront::${AWS::AccountId}:distribution/${SiteDistribution}'
 
+  # Group sharing. A room holds the last position of each member, and every item deletes itself a day
+  # after its last update. There are no backups, so nothing outlives that.
+  GroupLocationsTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - { AttributeName: roomId, AttributeType: S }
+        - { AttributeName: memberId, AttributeType: S }
+      KeySchema:
+        - { AttributeName: roomId, KeyType: HASH }
+        - { AttributeName: memberId, KeyType: RANGE }
+      TimeToLiveSpecification:
+        AttributeName: ttl
+        Enabled: true
+      SSESpecification:
+        SSEEnabled: true
+
+  GroupShareLogs:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: /aws/lambda/open-ski-maps-group-share
+      RetentionInDays: 30
+
+  GroupShareRole:
+    Type: AWS::IAM::Role
+    Properties:
+      Description: Lets the group sharing function use its table and write its log.
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: lambda.amazonaws.com
+            Action: sts:AssumeRole
+      Policies:
+        - PolicyName: group-share
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action: ['dynamodb:Query', 'dynamodb:PutItem', 'dynamodb:DeleteItem']
+                Resource: !GetAtt GroupLocationsTable.Arn
+              - Effect: Allow
+                Action: ['logs:CreateLogStream', 'logs:PutLogEvents']
+                Resource: !Sub 'arn:${AWS::Partition}:logs:${AWS::Region}:${AWS::AccountId}:log-group:/aws/lambda/open-ski-maps-group-share:log-stream:*'
+
+  GroupShareFunction:
+    Type: AWS::Lambda::Function
+    DependsOn: GroupShareLogs
+    Properties:
+      FunctionName: open-ski-maps-group-share
+      Description: Keeps the last position of friends who share a group link.
+      Runtime: nodejs24.x
+      Architectures: [arm64]
+      Handler: index.handler
+      # Built by group-share-lambda/build.mjs. `aws cloudformation package` uploads it.
+      Code: ../dist-group-lambda
+      Role: !GetAtt GroupShareRole.Arn
+      MemorySize: 256
+      Timeout: 8
+      # Limits the cost of a flood of requests, and how fast anyone can guess codes.
+      ReservedConcurrentExecutions: 20
+      Environment:
+        Variables:
+          TABLE: !Ref GroupLocationsTable
+
+  GroupShareUrl:
+    Type: AWS::Lambda::Url
+    Properties:
+      TargetFunctionArn: !GetAtt GroupShareFunction.Arn
+      AuthType: AWS_IAM
+
+  GroupShareAccessControl:
+    Type: AWS::CloudFront::OriginAccessControl
+    Properties:
+      OriginAccessControlConfig:
+        Name: !Sub '${SiteBucketName}-group-share-oac'
+        Description: CloudFront access to the group sharing function.
+        OriginAccessControlOriginType: lambda
+        SigningBehavior: always
+        SigningProtocol: sigv4
+
+  # A function URL needs both permissions.
+  GroupShareUrlPermission:
+    Type: AWS::Lambda::Permission
+    Properties:
+      FunctionName: !GetAtt GroupShareFunction.Arn
+      Action: lambda:InvokeFunctionUrl
+      Principal: cloudfront.amazonaws.com
+      FunctionUrlAuthType: AWS_IAM
+      SourceArn: !Sub 'arn:${AWS::Partition}:cloudfront::${AWS::AccountId}:distribution/${SiteDistribution}'
+
+  GroupShareInvokePermission:
+    Type: AWS::Lambda::Permission
+    Properties:
+      FunctionName: !GetAtt GroupShareFunction.Arn
+      Action: lambda:InvokeFunction
+      Principal: cloudfront.amazonaws.com
+      InvokedViaFunctionUrl: true
+      SourceArn: !Sub 'arn:${AWS::Partition}:cloudfront::${AWS::AccountId}:distribution/${SiteDistribution}'
+
   # Z2FDTNDATAQYW2 is the fixed hosted zone ID of every CloudFront distribution.
   ApexA:
     Type: AWS::Route53::RecordSet
@@ -365,7 +487,9 @@ Resources:
                 Resource: !Sub 'arn:${AWS::Partition}:cloudfront::${AWS::AccountId}:distribution/${SiteDistribution}'
               - Effect: Allow
                 Action: lambda:UpdateFunctionCode
-                Resource: !GetAtt LiveOpsFunction.Arn
+                Resource:
+                  - !GetAtt LiveOpsFunction.Arn
+                  - !GetAtt GroupShareFunction.Arn
 
 Outputs:
   SiteBucketName: { Value: !Ref SiteBucket }

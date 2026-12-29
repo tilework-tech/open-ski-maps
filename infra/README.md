@@ -1,6 +1,6 @@
 # Hosting
 
-[site.cfn.yaml](site.cfn.yaml) creates a private S3 bucket, a CloudFront distribution, a TLS certificate, DNS records, a role that lets the `deploy` workflow publish from `main`, and the [live status](#live-status) function. `www` redirects to the apex domain. The viewer-request function routes `/explore` and `/m/<slug>` to `/index.html` with the original query. Update the stack before serving deep links from an older distribution. Missing assets and unrelated paths retain status 404.
+[site.cfn.yaml](site.cfn.yaml) creates a private S3 bucket, a CloudFront distribution, a TLS certificate, DNS records, a role that lets the `deploy` workflow publish from `main`, the [live status](#live-status) function, and the [group sharing](#group-sharing) function with its table. `www` redirects to the apex domain. The viewer-request function routes `/explore` and `/m/<slug>` to `/index.html` with the original query. Update the stack before serving deep links from an older distribution. Missing assets and unrelated paths retain status 404.
 
 ## Set up
 
@@ -10,10 +10,12 @@
    gh api repos/OWNER/REPO/actions/oidc/customization/sub --jq .sub_claim_prefix
    ```
 
-2. Build the live status function, upload it, and deploy the stack in `us-east-1`. The upload needs any private bucket of the account in that region. Do not use the site bucket.
+2. Build both functions, upload them, and deploy the stack in `us-east-1`. The upload needs any private bucket of the account in that region. Do not use the site bucket.
 
    ```sh
-   npm ci && node infra/live-ops-lambda/build.mjs
+   npm ci
+   node infra/live-ops-lambda/build.mjs
+   node infra/group-share-lambda/build.mjs
    aws cloudformation package --region us-east-1 --template-file infra/site.cfn.yaml \
      --s3-bucket ... --s3-prefix open-ski-maps --output-template-file dist-lambda/site.packaged.yaml
    aws cloudformation deploy --region us-east-1 --stack-name open-ski-maps-site \
@@ -55,3 +57,20 @@ CloudFront sends `/api/ops/*` to a function that reads one resort's report on de
 - **Update:** the `deploy` workflow publishes both the site and the `open-ski-maps-live-ops` function code on pushes to `main`. Template or IAM changes still use step 2 of [Set up](#set-up).
 - **Check:** `curl -s https://openskimaps.com/api/ops/killington`. The log group is `/aws/lambda/open-ski-maps-live-ops`.
 - **Stop:** set `ReservedConcurrentExecutions` to 0 and deploy the stack. Maps then have no live status.
+
+## Group sharing
+
+CloudFront sends `/api/group/*` to a function that keeps the last position of friends who share a link. [Group sharing](../docs/group-sharing.md) explains the requests and the privacy rules.
+
+- **Access:** only this distribution can call the function. The function can read and write its own table and its log, and nothing else.
+- **Load:** nothing is cached, so every request reaches the function. At most 20 copies of it run at once. The table is billed by request.
+- **Update:** the `deploy` workflow does not publish this function yet. Code changes need step 2 of [Set up](#set-up), like template changes. The deploy role may already update the function. What is missing is a workflow step that builds and zips it, then runs `aws lambda update-function-code --function-name open-ski-maps-group-share`.
+- **Check:** this starts an empty group, which expires after a day. The answer has a `roomId`. The log group is `/aws/lambda/open-ski-maps-group-share`.
+
+  ```sh
+  curl -s -X POST -H 'content-type: application/json' \
+    -H "x-amz-content-sha256: $(printf '{}' | sha256sum | cut -d' ' -f1)" \
+    -d '{}' https://openskimaps.com/api/group/rooms
+  ```
+
+- **Stop:** set `ReservedConcurrentExecutions` to 0 and deploy the stack. Maps then say that group sharing is offline when someone starts or joins a group. Stored positions still expire.

@@ -76,11 +76,16 @@ test('live status goes to the function, read-only and cached without queries, so
   expect(behavior.OriginRequestPolicyId).toBeUndefined()
 })
 
-test('only this distribution can call the function', () => {
-  expect(Resources.LiveOpsUrl.Properties.AuthType).toBe('AWS_IAM')
+test('only this distribution can call the functions', () => {
+  const urls = Object.values(Resources).filter((r) => r.Type === 'AWS::Lambda::Url')
+  expect(urls.map((r) => r.Properties.AuthType)).toEqual(['AWS_IAM', 'AWS_IAM'])
   const permissions = Object.values(Resources).filter((r) => r.Type === 'AWS::Lambda::Permission')
-  // New function URLs need both.
-  expect(permissions.map((p) => p.Properties.Action).sort()).toEqual(['lambda:InvokeFunction', 'lambda:InvokeFunctionUrl'])
+  for (const { Properties } of urls) {
+    const own = permissions.filter((p) => p.Properties.FunctionName === Properties.TargetFunctionArn)
+    // New function URLs need both.
+    expect(own.map((p) => p.Properties.Action).sort()).toEqual(['lambda:InvokeFunction', 'lambda:InvokeFunctionUrl'])
+  }
+  expect(permissions).toHaveLength(4)
   for (const { Properties } of permissions) {
     expect(Properties.Principal).toBe('cloudfront.amazonaws.com')
     expect(Properties.SourceArn).toMatch(/distribution\/\$\{SiteDistribution\}$/)
@@ -113,4 +118,63 @@ test('history is private and is gone after a month', () => {
 
 test('nothing reads the resorts on a schedule', () => {
   expect(Object.values(Resources).map((r) => r.Type).filter((type) => /Events|Scheduler/.test(type))).toEqual([])
+})
+
+// Group sharing
+
+const sharing = distribution.CacheBehaviors.find((b) => b.PathPattern === '/api/group/*')
+
+test('group requests keep their path', () => {
+  const path = '/api/group/rooms/ABCDEFGH23/members/abcdefgh'
+  expect(request('openskimaps.com', path).uri).toBe(path)
+})
+
+test('group requests reach their function with every method, body and header, and no answer is kept', () => {
+  const origin = distribution.Origins.find((o) => o.Id === sharing.TargetOriginId)
+  expect(origin.Id).not.toBe(behavior.TargetOriginId)
+  expect(origin.CustomOriginConfig.OriginProtocolPolicy).toBe('https-only')
+  expect(origin.OriginAccessControlId).toBe('GroupShareAccessControl.Id')
+  const { OriginAccessControlOriginType, SigningBehavior } = Resources.GroupShareAccessControl.Properties.OriginAccessControlConfig
+  expect([OriginAccessControlOriginType, SigningBehavior]).toEqual(['lambda', 'always'])
+  expect(sharing.ViewerProtocolPolicy).toBe('redirect-to-https')
+  expect([...sharing.AllowedMethods].sort()).toEqual(['DELETE', 'GET', 'HEAD', 'OPTIONS', 'PATCH', 'POST', 'PUT'])
+  // Managed-CachingDisabled and Managed-AllViewerExceptHostHeader. A function URL refuses another host's name.
+  expect(sharing.CachePolicyId).toBe('4135ea2d-6df8-44a3-9df3-4b5a84be39ad')
+  expect(sharing.OriginRequestPolicyId).toBe('b689b0a8-53d0-40ab-baf2-68738e2966ac')
+})
+
+test('the group function can use its own table and log, and nothing else', () => {
+  const { Policies, ManagedPolicyArns } = Resources.GroupShareRole.Properties
+  expect(ManagedPolicyArns).toBeUndefined()
+  const statements = Policies.flatMap((p) => p.PolicyDocument.Statement)
+  const [table, logs, ...rest] = statements
+  expect(rest).toEqual([])
+  expect(table).toEqual({
+    Effect: 'Allow',
+    Action: ['dynamodb:Query', 'dynamodb:PutItem', 'dynamodb:DeleteItem'],
+    Resource: 'GroupLocationsTable.Arn',
+  })
+  expect(logs.Action).toEqual(['logs:CreateLogStream', 'logs:PutLogEvents'])
+  expect(logs.Resource).toMatch(/:log-group:\/aws\/lambda\/open-ski-maps-group-share:log-stream:\*$/)
+})
+
+test('positions are encrypted, cost nothing at rest and delete themselves', () => {
+  const { Type, Properties } = Resources.GroupLocationsTable
+  expect(Type).toBe('AWS::DynamoDB::Table')
+  expect(Properties.BillingMode).toBe('PAY_PER_REQUEST')
+  expect(Properties.KeySchema).toEqual([
+    { AttributeName: 'roomId', KeyType: 'HASH' },
+    { AttributeName: 'memberId', KeyType: 'RANGE' },
+  ])
+  expect(Properties.TimeToLiveSpecification).toEqual({ AttributeName: 'ttl', Enabled: true })
+  expect(Properties.SSESpecification).toEqual({ SSEEnabled: true })
+  // Backups would keep positions after they are due for deletion.
+  expect(Properties.PointInTimeRecoverySpecification).toBeUndefined()
+  expect(Properties.StreamSpecification).toBeUndefined()
+})
+
+test('a flood of group requests has a ceiling', () => {
+  const { ReservedConcurrentExecutions, Timeout } = Resources.GroupShareFunction.Properties
+  expect(ReservedConcurrentExecutions).toBe(20)
+  expect(Timeout).toBeLessThanOrEqual(10)
 })
