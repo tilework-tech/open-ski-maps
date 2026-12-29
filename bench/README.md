@@ -19,6 +19,10 @@ Run nothing else during a speed test, and check for leftover Chrome processes fi
 - `visual-diff.mjs` uses the texture format of this computer. `TEXTURES=phone` checks the format of phones.
 - `visual-diff.mjs` hides two bars of controls. Chrome draws their text in one of two ways, by chance of when the fonts arrive.
 
+## Pass 5, 29 December 2026
+
+[Pass 5](pass-5/README.md) compares Killington and Vail in Standard and Backcountry on desktop and DPR 3 mobile. GPU buffers fell 7.5–9.7%. Explorer zoom handlers took 42–43% less time. Mountain frame times were mixed. All 20 frozen image pairs matched.
+
 ## Pass 4, 28 December 2026
 
 Medians of 3 alternating runs on Killington, in software rendering. [pass-4](pass-4) holds the raw results. The baseline is `main` just before pass 3 landed, so the table shows passes 3 and 4 together. The weather of the day was cloudy, which needs 5 to 9 MB more textures than a clear sky.

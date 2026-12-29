@@ -1,0 +1,86 @@
+[
+  {
+    "device": "desktop",
+    "side": "before",
+    "firstPinsMs": 254.8,
+    "zoomScriptMeanMs": 4.61,
+    "intervalP50Ms": 883.3
+  },
+  {
+    "device": "desktop",
+    "side": "after",
+    "firstPinsMs": 212.3,
+    "zoomScriptMeanMs": 2.57,
+    "intervalP50Ms": 866.6
+  },
+  {
+    "device": "desktop",
+    "side": "after",
+    "firstPinsMs": 94.9,
+    "zoomScriptMeanMs": 2.63,
+    "intervalP50Ms": 850
+  },
+  {
+    "device": "desktop",
+    "side": "before",
+    "firstPinsMs": 98.9,
+    "zoomScriptMeanMs": 4.5,
+    "intervalP50Ms": 850
+  },
+  {
+    "device": "desktop",
+    "side": "before",
+    "firstPinsMs": 139.3,
+    "zoomScriptMeanMs": 4.51,
+    "intervalP50Ms": 833.3
+  },
+  {
+    "device": "desktop",
+    "side": "after",
+    "firstPinsMs": 104.8,
+    "zoomScriptMeanMs": 2.61,
+    "intervalP50Ms": 833.3
+  },
+  {
+    "device": "mobile",
+    "side": "before",
+    "firstPinsMs": 292.9,
+    "zoomScriptMeanMs": 19.24,
+    "intervalP50Ms": 966.7
+  },
+  {
+    "device": "mobile",
+    "side": "after",
+    "firstPinsMs": 250.2,
+    "zoomScriptMeanMs": 10.74,
+    "intervalP50Ms": 966.6
+  },
+  {
+    "device": "mobile",
+    "side": "after",
+    "firstPinsMs": 259.8,
+    "zoomScriptMeanMs": 11.01,
+    "intervalP50Ms": 916.6
+  },
+  {
+    "device": "mobile",
+    "side": "before",
+    "firstPinsMs": 296.1,
+    "zoomScriptMeanMs": 19.2,
+    "intervalP50Ms": 916.6
+  },
+  {
+    "device": "mobile",
+    "side": "before",
+    "firstPinsMs": 283.3,
+    "zoomScriptMeanMs": 19,
+    "intervalP50Ms": 916.7
+  },
+  {
+    "device": "mobile",
+    "side": "after",
+    "firstPinsMs": 247.8,
+    "zoomScriptMeanMs": 10.99,
+    "intervalP50Ms": 916.6
+  }
+]
