@@ -1,0 +1,14 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"391399419","name":"Hike to Throne","kind":"hike","path":[[-1580,1190],[-1607,1268],[-1622,1326],[-1610,1385],[-1598,1418],[-1584,1455],[-1553,1491],[-1531,1518],[-1529,1519],[-1506,1535]],"accessLabel":"Hike only · Check posted closures"},
+{"id":"10879770608","kind":"exit","name":"Exit Point 1","featured":true,"accessLabel":"Ski area boundary","point":[-786,2757]},
+{"id":"10879770606","kind":"exit","name":"Exit Point 3","featured":true,"accessLabel":"Ski area boundary","point":[-1043,-417]},
+{"id":"10879770605","kind":"exit","name":"Exit Point 4","featured":true,"accessLabel":"Ski area boundary","point":[-1045,-1617]},
+{"id":"10879770601","kind":"exit","name":"Exit Point 5","featured":true,"accessLabel":"Ski area boundary","point":[-1071,-2094]},
+{"id":"10879770602","kind":"exit","name":"Exit Point 6","featured":true,"accessLabel":"Ski area boundary","point":[-936,-2172]},
+{"id":"10879770603","kind":"exit","name":"Exit Point 7","featured":true,"accessLabel":"Ski area boundary","point":[-717,-2298]},
+{"id":"10879770604","kind":"exit","name":"Exit Point 8","featured":true,"accessLabel":"Ski area boundary","point":[-99,-2549]}
+]
+}

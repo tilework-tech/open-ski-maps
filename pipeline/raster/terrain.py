@@ -180,6 +180,23 @@ def fill(out, layer, transform, crs, frame):
     np.copyto(out, patch, where=np.isnan(out))
 
 
+def fill_ned(out, layer, transform, crs, frame):
+    """Some NED survey edges blend void values into otherwise valid heights."""
+    interior = nd.binary_erosion(np.isfinite(layer), iterations=6, border_value=1)
+    fill(out, np.where(interior, layer, np.nan), transform, crs, frame)
+
+
+def read_ned(frame, archive, out):
+    name = Path(archive).stem
+    with rasterio.open(f"/vsizip/{archive}/{name}.img") as src:
+        # Include the edge mask and interpolation halo outside the analysis grid.
+        area = transform_bounds(frame.crs, src.crs, frame.left - 40, frame.bottom - 40,
+                                frame.right + 40, frame.top + 40)
+        window = src.window(*area).round_offsets().round_lengths()
+        window = window.intersection(rasterio.windows.Window(0, 0, src.width, src.height))
+        fill_ned(out, clean(src.read(1, window=window, masked=True)), src.window_transform(window), src.crs, frame)
+
+
 def read_seamless(frame, url, out):
     with rasterio.open("/vsicurl/" + url) as src:
         area = transform_bounds(4326, src.crs, *frame.bounds(frame.radius + 200))
@@ -228,6 +245,12 @@ def terrain(job, folder):
         note(source["project"], missing)
     measured = np.isfinite(z)
     report["lidar"] = round(float(measured.mean()), 4)
+    for archive in job.get("ned", []):
+        missing = np.isnan(z).mean()
+        if missing:
+            read_ned(frame, archive, z)
+            note("USGS 1/9 arc-second " + Path(archive).stem, missing)
+    report["nedComplete"] = not bool(np.isnan(z).any())
     for url in job["seamless"]:
         missing = np.isnan(z).mean()
         if missing:

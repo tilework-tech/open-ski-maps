@@ -1,0 +1,293 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "crystal-mountain-washington",
+  "slug": "crystal-mountain",
+  "name": "Crystal Mountain",
+  "region": "Pacific Northwest",
+  "state": "Washington",
+  "country": "US",
+  "website": "https://www.crystalmountainresort.com/",
+  "center": [
+    46.9338,
+    -121.4874
+  ],
+  "bounds": [
+    -121.5268,
+    46.90681,
+    -121.448,
+    46.96079
+  ],
+  "timezone": "America/Los_Angeles",
+  "projection": {
+    "origin": [
+      46.9338,
+      -121.4874
+    ],
+    "metersPerDegree": [
+      111170.7,
+      76149.9
+    ]
+  },
+  "radius_m": 3000,
+  "elevation": {
+    "summit_m": 2126,
+    "base_m": 1277
+  },
+  "stats": {
+    "lifts": 11,
+    "trails": 132,
+    "vertical_m": 849,
+    "trailLength_km": 57.4,
+    "easy": 13,
+    "intermediate": 39,
+    "advanced": 35,
+    "expert": 45,
+    "glades": 3,
+    "lit": 0,
+    "longestRun_m": 3077
+  },
+  "nightSkiing": {
+    "available": null
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 601,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 1536,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 3,
+      "cliffs": false,
+      "lidarShare": 0.1973
+    }
+  },
+  "areas": [
+    {
+      "name": "Silver King",
+      "point": [
+        -1260,
+        1999
+      ]
+    },
+    {
+      "name": "Silver Queen",
+      "point": [
+        -1306,
+        610
+      ]
+    },
+    {
+      "name": "Grubstake Peak",
+      "point": [
+        -917,
+        -613
+      ]
+    },
+    {
+      "name": "The Throne",
+      "point": [
+        -1506,
+        1535
+      ]
+    },
+    {
+      "name": "Three Way Peak",
+      "point": [
+        -696,
+        2757
+      ]
+    },
+    {
+      "name": "Northway Peak",
+      "point": [
+        -886,
+        -1189
+      ]
+    },
+    {
+      "name": "Campbell Basin Lodge",
+      "point": [
+        -1100,
+        990
+      ]
+    },
+    {
+      "name": "Summit House",
+      "point": [
+        -987,
+        -147
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Crystal Mountain",
+      "icon": "peak",
+      "target": [
+        -211,
+        -189
+      ],
+      "elevation_m": 1803,
+      "eye": [
+        5077,
+        1612,
+        -1126
+      ],
+      "width_m": 6319
+    },
+    {
+      "name": "Cascade Lodge",
+      "icon": "camera",
+      "target": [
+        768,
+        -121
+      ],
+      "eye": [
+        1123,
+        520,
+        -249
+      ],
+      "labels": [
+        "270506066",
+        "49962023",
+        "49962027",
+        "50612542",
+        "50612543",
+        "101016003",
+        "1491977277"
+      ],
+      "readout": [
+        944,
+        -160
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        -600,
+        2800
+      ],
+      "eye": [
+        1257,
+        900,
+        818
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        -2,
+        94
+      ],
+      "eye": [
+        0,
+        10200,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 6846
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        46.92812,
+        -121.50466
+      ],
+      "elevation_m": 2126
+    },
+    "base": {
+      "coordinates": [
+        46.94673,
+        -121.47404
+      ],
+      "elevation_m": 1277
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/SEW/144,31/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KTCM/observations?limit=240",
+      "label": "NWS SEW and Tacoma / McChord Air Force Base"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS",
+      "url": "https://registry.opendata.aws/terrain-tiles/"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS SEW and Tacoma / McChord Air Force Base",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    },
+    {
+      "text": "USGS National Elevation Dataset, 1/9 arc-second",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-29T06:49:49.037Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-28T20:36:08Z",
+    "elevation": [
+      "WA_EasternCascades_2019_B19 20%",
+      "USGS 1/9 arc-second ned19_n47x00_w121x50_wa_pierceco_2011 47%",
+      "USGS 1/9 arc-second ned19_n47x00_w121x75_wa_pierceco_2011 11%",
+      "USGS 1/9 arc-second ned19_n47x00_w121x75_wa_mounttrainier_2008 22%"
+    ],
+    "warnings": [
+      "1 m lidar covers 20% of the map, so all cliff flags are missing"
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

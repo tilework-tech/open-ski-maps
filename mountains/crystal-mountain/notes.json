@@ -1,0 +1,22 @@
+[
+  {
+    "id": "crystal-mountain-10879770604",
+    "targetType": "offmap",
+    "targetId": "10879770604",
+    "category": "hazard",
+    "title": "Northern boundary",
+    "body": "The mapped exit marks the edge of the ski area. It gives no information about whether the gate is open or whether a return is possible.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-29T06:41:00Z"
+  },
+  {
+    "id": "crystal-mountain-178491542",
+    "targetType": "lodge",
+    "targetId": "178491542",
+    "category": "tip",
+    "title": "Gondola summit",
+    "body": "Summit House is beside the upper station of the Mt. Rainier Gondola.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-29T06:41:00Z"
+  }
+]

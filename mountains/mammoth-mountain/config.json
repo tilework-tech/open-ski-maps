@@ -1,0 +1,155 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Mammoth Mountain",
+  "slug": "mammoth-mountain",
+  "region": "Sierra Nevada",
+  "state": "California",
+  "country": "US",
+  "website": "https://www.mammothmountain.com/",
+  "center": [
+    37.637,
+    -119.032
+  ],
+  "timezone": "America/Los_Angeles",
+  "radius_m": 4000,
+  "lodges": {
+    "42194914": {},
+    "42194498": {},
+    "42187536": {},
+    "42194979": {},
+    "42194970": {},
+    "42194949": {},
+    "42194963": {}
+  },
+  "reviewedRoutesOnly": true,
+  "trails": {
+    "799071156": null
+  },
+  "markers": [
+    {
+      "id": "1422222925",
+      "kind": "hazard",
+      "name": "Cliff",
+      "featured": true,
+      "coordinates": [
+        37.6197177,
+        -119.0114698
+      ],
+      "accessLabel": "Outside ski area"
+    },
+    {
+      "id": "1422223293",
+      "kind": "hazard",
+      "name": "Cliff",
+      "featured": true,
+      "coordinates": [
+        37.6218709,
+        -119.0102547
+      ],
+      "accessLabel": "Outside ski area"
+    },
+    {
+      "id": "1422388230",
+      "kind": "hazard",
+      "name": "Cliff",
+      "featured": true,
+      "coordinates": [
+        37.6151778,
+        -118.9910368
+      ],
+      "accessLabel": "Outside ski area"
+    }
+  ],
+  "attribution": [
+    {
+      "text": "Lodge footprints from Mono County GIS via OpenStreetMap",
+      "url": "https://www.openstreetmap.org/way/42194914",
+      "license": "ODbL-1.0"
+    }
+  ],
+  "weather": {
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/REV/57,17/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KMMH/observations?limit=240",
+      "label": "NWS REV and Mammoth Yosemite Airport"
+    }
+  },
+  "cameras": [
+    {
+      "name": "Mammoth Mountain",
+      "icon": "peak",
+      "target": [
+        -140,
+        -50
+      ],
+      "elevation_m": 3018,
+      "eye": [
+        3150,
+        2230,
+        -5500
+      ],
+      "width_m": 6100
+    },
+    {
+      "name": "Canyon Lodge",
+      "icon": "camera",
+      "target": [
+        1536,
+        -480
+      ],
+      "eye": [
+        621,
+        520,
+        -968
+      ],
+      "labels": [
+        "42187536",
+        "10897937",
+        "32781181",
+        "32781232",
+        "32781342",
+        "258127173",
+        "1211500702"
+      ],
+      "readout": [
+        1633,
+        -632
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        -2200,
+        200
+      ],
+      "eye": [
+        -921,
+        900,
+        -1184
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        -2,
+        -2
+      ],
+      "eye": [
+        0,
+        10800,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 7020
+    }
+  ]
+}

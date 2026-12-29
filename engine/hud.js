@@ -62,7 +62,7 @@ function about(mountain, exaggeration) {
           hazards.cliffs
             ? `Pink marks lidar cliff candidates measured at ${escape(hazards.resolution_m)} m
         and retained on the ${escape(dem.spacing_m)} m grid. Small drops can be missed.${partial}`
-            : `No fine lidar covers this mountain, so cliffs are not marked and
+            : `Fine lidar coverage is limited or unavailable, so cliffs are not marked and
         steep ground can be missed.`
         }
         For visual review only. No route or avalanche guidance.

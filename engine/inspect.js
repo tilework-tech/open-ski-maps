@@ -131,7 +131,7 @@ export function inspection({
     });
   }
   rebuildMarkers();
-  function placeMarkers(project, sizeOf, width, tall) {
+  function placeMarkers(project, sizeOf, width, tall, controls) {
     const occupied = [];
     for (const { f, btn } of markers) {
       const [x, z] = midpoint(f);
@@ -148,6 +148,25 @@ export function inspection({
       if (hidden) continue;
       const [w, high] = sizeOf(btn);
       const left = Math.max(6, Math.min(width - w - 6, u - w / 2));
+      if (f.kind === "exit" || f.kind === "hazard") {
+        const top = v - high - 15;
+        const crowded =
+          top < (width < 700 ? 115 : 88) ||
+          controls.some(
+            (rect) =>
+              left < rect.right &&
+              left + w > rect.left &&
+              top < rect.bottom &&
+              v > rect.top,
+          ) ||
+          occupied.some(
+            ([x, y, otherWidth]) =>
+              Math.abs(u - x) < (w + otherWidth) / 2 + 5 &&
+              Math.abs(v - y) < high + 20,
+          );
+        btn.style.visibility = crowded ? "hidden" : "";
+        if (crowded) continue;
+      }
       btn.style.setProperty("--hook", u - left + "px");
       btn.style.transform =
         "translate(" +
@@ -361,6 +380,8 @@ export function inspection({
               f.accessLabel ||
                 (f.area && "Area boundary") ||
                 {
+                  exit: "Boundary exit",
+                  hazard: "Hazard",
                   hike: "Hiking corridor",
                   cut: "Unmaintained",
                   tour: "Ski tour",

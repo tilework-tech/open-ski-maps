@@ -63,10 +63,11 @@ Never edit files in `mountains/<slug>/pack/`. The next build replaces them. Put 
 }
 ```
 
-- Runs tagged `freeride` go to Backcountry until a person reviews them. Set `trails.<id>.difficulty` to put one on the trail map, or list it in `formerWays`.
+- By default, lines tagged `freeride` go to Backcountry. Set `trails.<id>.difficulty` only for a verified resort run. Keep touring and off-map terrain out of the resort trail layer.
 - Lodge details stay empty until someone supplies them. Do not guess hours, menus or services.
 - `notes.json` holds community notes. Paste what **Copy JSON for PR** gives you.
-- To show a reviewed path or road as a route, list its way ID in `routes` with a name and a kind.
+- To limit Backcountry to reviewed features, set `reviewedRoutesOnly` to `true`. List any approved in-bounds paths by OpenStreetMap way ID in `routes`. Check the trail layer separately for runs that cross the boundary.
+- At the boundary, mark verified exits. Outside it, mark hazards only. Add each point to `markers` with its `id`, `name`, `kind` (`exit` or `hazard`) and `coordinates` in **latitude, longitude** order. Set `featured` to `true` to show the marker with Backcountry on. Leave out paths beyond the boundary.
 - A rebuild reads today's OpenStreetMap, which may differ from the published pack. Read the review list, compare the maps, and update the row in [test/reviewed.test.mjs](test/reviewed.test.mjs) if the change is intended.
 - The first 289 maps after Killington came from earlier exporters. Their configs rebuild, but some lodges that OpenStreetMap lacks or maps as points, a few runs and Cannon's retired tramway can differ. A rebuild draws new sample openings, so a hill, lift or run that a note calls closed can show as open. Val Neigette is closed for good. To keep a lift closed, list its ID in `operations.closedLifts`. The builder also lacks the Ontario, Nova Scotia and 30 m national surveys that fill lidar gaps on the maps that credit them. Until someone reviews the rebuilt map, keep the pack and use `--weather`.
 
@@ -77,7 +78,8 @@ Follow [Add a mountain](README.md#add-a-mountain). The builder adds the mountain
 1. Check the entry. `slug` is the web address, and `aliases` keeps older addresses working. `region` is the postal code of the state or province. A resort on a state line belongs to the first state that its pack names. For a state or province that the explorer does not know, follow [Add a region](web/docs.md#add-a-region) first.
 2. Add the slug to the region list in [web/test/explorer.test.ts](web/test/explorer.test.ts) and a row to [test/reviewed.test.mjs](test/reviewed.test.mjs). Raise the totals in both files, and for a Canadian mountain also in [test/credits.test.mjs](test/credits.test.mjs).
 3. If the scan in [test/decoupled.test.mjs](test/decoupled.test.mjs) reports a run whose name is ordinary words, such as "Time Zone", add the words to [test/common-words.txt](test/common-words.txt). Never add a word that identifies a place.
-4. Run `npm run check:mountains`, `npm test` and `npm run build`.
+4. Where USGS 1 m lidar has gaps, list available 1/9 arc-second NED archive names in `usgsNed`, best first. Use the `ned19_` names without `.zip` and credit the survey in `attribution`. Check for false elevation steps at survey edges before relying on the reported pitch.
+5. Run `npm run check:mountains`, `npm run lint`, `npm test` and `npm run build`.
 
 ## Change code
 

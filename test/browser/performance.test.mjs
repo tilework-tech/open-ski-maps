@@ -389,13 +389,10 @@ test("the ground looks the same in every texture format a device may have", asyn
   // Looking straight down shows the most ground, and the most thin lines. Roads
   // are lit at night.
   const large = { width: 1440, height: 900 };
+  const slug = pick("bolton-valley");
+  const size = load(slug).mountain.terrain.canopy.size;
   async function album(init) {
-    const { ui, pixels } = await portrait(
-        t,
-        pick("bolton-valley"),
-        { init },
-        large,
-      ),
+    const { ui, pixels } = await portrait(t, slug, { init }, large),
       shots = { opening: pixels };
     await ui.page.evaluate(() =>
       window.map.camera(
@@ -424,7 +421,9 @@ test("the ground looks the same in every texture format a device may have", asyn
       const share = visible(whole.shots[view], pixels);
       assert.ok(share < 0.0005, `${device}, ${view}: ${share}`);
     }
-    assert.ok(bytes < whole.bytes - 9e6, device + " needs less memory");
+    // The full-resolution mask saves one byte per texel. Smaller maps use
+    // smaller masks, so the savings scale with their area.
+    assert.ok(bytes <= whole.bytes - size ** 2, device + " needs less memory");
   }
 });
 
@@ -584,7 +583,7 @@ async function turn(ui, dx, dy) {
   await page.mouse.up();
   return { during, settled: await look() };
 }
-const quiet = `#labels, #markers, #cursor, #feature { visibility:hidden !important }`;
+const quiet = `#labels, #labels *, #markers, #cursor, #feature { visibility:hidden !important }`;
 
 test("the forest keeps its density through a full turn", async (t) => {
   // OrbitControls turns 2π × rotateSpeed (0.54) per viewport height, so a

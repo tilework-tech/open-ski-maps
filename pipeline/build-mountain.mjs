@@ -2,7 +2,9 @@
 // Build one mountain: mountains/<slug>/config.json in, mountains/<slug>/pack out.
 import { spawnSync } from "node:child_process";
 import {
+  createWriteStream,
   existsSync,
+  renameSync,
   mkdirSync,
   readdirSync,
   readFileSync,
@@ -10,6 +12,7 @@ import {
   statSync,
   writeFileSync,
 } from "node:fs";
+import { pipeline } from "node:stream/promises";
 import { homedir } from "node:os";
 import { join, relative, resolve } from "node:path";
 import { parseArgs } from "node:util";
@@ -25,7 +28,7 @@ import {
   quadkeys,
   terrariumTiles,
 } from "./lib/frame.mjs";
-import { cache, exists, json } from "./lib/http.mjs";
+import { cache, exists, json, request } from "./lib/http.mjs";
 import { buildLayers } from "./lib/layers.mjs";
 import {
   inheritPistes,
@@ -348,7 +351,23 @@ async function build() {
   const size = (2 * frame.radius) / SPACING + 1,
     canopySize = Math.round((2 * frame.radius) / CANOPY_CELL),
     far = frameFor({ center: frame.origin }, FAR_RADIUS + 500);
+  const ned = [];
+  for (const name of config.usgsNed ?? []) {
+    const file = join(work, name + ".zip");
+    if (flags.fresh || !existsSync(file)) {
+      const response = await request(
+        "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/19/IMG/" +
+          name +
+          ".zip",
+        { timeout: 240000 },
+      );
+      await pipeline(response.body, createWriteStream(file + ".part"));
+      renameSync(file + ".part", file);
+    }
+    ned.push(file);
+  }
   const raster = measure({
+    ned,
     origin: frame.origin,
     metersPerDegree: frame.metersPerDegree,
     radius: frame.radius,
@@ -426,7 +445,7 @@ async function build() {
   if (!cliffs) raster.flags.forEach((v, i) => (raster.flags[i] = v & 7));
   if (lidarShare < 0.98)
     warnings.push(
-      `1 m lidar covers ${Math.round(lidarShare * 100)}% of the map, so ${lidarShare ? "some" : "all"} cliff flags are missing`,
+      `1 m lidar covers ${Math.round(lidarShare * 100)}% of the map, so ${cliffs ? "some" : "all"} cliff flags are missing`,
     );
   const hazards = new Uint8Array(2 * size * size);
   hazards.set(raster.flags);
@@ -478,7 +497,13 @@ async function build() {
         size,
         type: "uint8",
         planes: 2,
-        resolution_m: cliffs ? 2 : config.country === "US" ? 10 : 30,
+        resolution_m: cliffs
+          ? 2
+          : report.nedComplete
+            ? 3
+            : config.country === "US"
+              ? 10
+              : 30,
         cliffs,
         lidarShare,
       },

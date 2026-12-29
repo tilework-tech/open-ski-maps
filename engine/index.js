@@ -441,6 +441,9 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
       warnings.style.top = panel.bottom + 8 + "px";
       boxes = {
         panel,
+        controls: state.layers.backcountry
+          ? [panel, ui.box($("#key")), ui.box($("#tools")), ui.box($("#areas"))]
+          : [],
         alert: ui.box(warnings),
         w: ui.width(),
         h: ui.height(),
@@ -450,7 +453,7 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
     }
     const { panel, alert, w, h } = boxes;
     details.project(projectLine, paths, range, w, h);
-    const occupied = details.markers(project, sizeOf, w, h);
+    const occupied = details.markers(project, sizeOf, w, h, boxes.controls);
     needle.style.transform = "rotate(" + yaw + "rad)";
     const favorites = cameras[state.view].labels ?? [];
     const rank = (i) => {

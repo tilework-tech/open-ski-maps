@@ -72,6 +72,12 @@
       "minItems": 4,
       "maxItems": 4
     },
+    "usgsNed": {
+      "type": "array",
+      "description": "USGS 1/9 arc-second IMG archive names, best first, for gaps in 1 m coverage",
+      "items": { "type": "string", "pattern": "^ned19_[a-zA-Z0-9_]+$" },
+      "uniqueItems": true
+    },
     "elevation": {
       "type": "object",
       "additionalProperties": false,
@@ -127,6 +133,10 @@
         "type": "string",
         "minLength": 1
       }
+    },
+    "reviewedRoutesOnly": {
+      "type": "boolean",
+      "description": "Include only the ways listed in routes and the points in markers in the backcountry layer"
     },
     "routes": {
       "type": "object",

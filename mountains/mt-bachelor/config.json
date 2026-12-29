@@ -1,0 +1,55 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Mt. Bachelor",
+  "slug": "mt-bachelor",
+  "region": "Pacific Northwest",
+  "state": "Oregon",
+  "country": "US",
+  "website": "https://www.mtbachelor.com/",
+  "center": [
+    43.984,
+    -121.688
+  ],
+  "timezone": "America/Los_Angeles",
+  "radius_m": 4000,
+  "lodges": {
+    "209711989": {},
+    "278760556": {},
+    "209711990": {},
+    "209711986": {}
+  },
+  "reviewedRoutesOnly": true,
+  "routes": {
+    "1305473093": {
+      "kind": "tour"
+    },
+    "1305477011": {
+      "kind": "tour"
+    },
+    "1305483534": {
+      "kind": "tour"
+    }
+  },
+  "backcountry": {
+    "1305473093": {
+      "accessLabel": "Uphill only · Check posted access and hours"
+    },
+    "1305477011": {
+      "accessLabel": "Uphill only · Check posted access and hours"
+    },
+    "1305483534": {
+      "accessLabel": "Uphill only · Check posted access and hours"
+    }
+  },
+  "usgsNed": [
+    "ned19_n44x00_w121x75_or_deschutes_2011",
+    "ned19_n44x25_w121x75_or_deschutes_2011"
+  ],
+  "attribution": [
+    {
+      "text": "USGS National Elevation Dataset, 1/9 arc-second",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    }
+  ]
+}
