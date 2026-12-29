@@ -1,6 +1,6 @@
 # Station Petit Chic-Chocs · source notes
 
-© [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0, extract of 2026-12-27. Status and waits are samples. Terrain flags have no field verification.
+© [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0, extract of 2026-12-27. Terrain flags have no field verification.
 
 ## References
 

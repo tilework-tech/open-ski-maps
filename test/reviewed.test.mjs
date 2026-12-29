@@ -1066,8 +1066,8 @@ test("a hill that closed for good never shows as open", () => {
     for (const f of [...pack.lifts, ...pack.trails]) {
       assert.ok(ops.closed(f, previous), f.name);
       assert.equal(ops.wait(f, previous), null, f.name);
+      assert.match(f.outOfService, /closed since 2018/i);
     }
-  assert.match(ops.source, /closed since 2018/);
   assert.ok(pack.notes.some((n) => /private property/.test(n.body)));
 });
 test("private clubs say who may visit", () => {
@@ -1131,6 +1131,9 @@ test("lifts and runs that people found out of service stay closed", () => {
     "hermon-mountain": ["T-Bar"],
     "skaneateles-ski-club": ["Bunny 2"],
     "villa-roma": ["Pepperoni Drop", "Gnocchi Run"],
+    bromont: ["Sarnia (fermé)", "Gilroy (fermé)", "Monterey (fermé)"],
+    "hidden-valley-highlands": ["Pucker Up", "Chalet Chute"],
+    "poley-mountain": ["East platter · Unconfirmed"],
   })) {
     const { lifts, trails, ops } = load(slug);
     for (const name of names) {
@@ -1139,6 +1142,16 @@ test("lifts and runs that people found out of service stay closed", () => {
       for (const f of found)
         for (const previous of [false, true])
           assert.ok(ops.closed(f, previous), slug + " " + name);
+    }
+  }
+});
+test("a map shows no status that nobody reported", () => {
+  for (const { slug } of live) {
+    const { lifts, trails, ops } = load(slug);
+    for (const previous of [false, true]) {
+      assert.equal(ops.known(previous), false, slug);
+      for (const f of [...lifts, ...trails])
+        assert.equal(ops.wait(f, previous), null, slug + " " + f.name);
     }
   }
 });

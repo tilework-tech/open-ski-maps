@@ -1,57 +1,108 @@
 import { afterEach, expect, test, vi } from 'vitest'
-import { keepLive, liveOperations } from '../src/live-ops'
+import { keepLive, statusReader } from '../src/live-ops'
 
 const status = { fetchedAt: '2026-12-27T17:00:00Z', today: { lifts: {}, closedTrails: [] } }
+const older = { ...status, fetchedAt: '2026-12-27T15:00:00Z' }
+const page = () => new Response('<!doctype html>', { headers: { 'content-type': 'text/html' } })
+const missing = () => new Response('<!doctype html>', { status: 404, headers: { 'content-type': 'text/html' } })
+const down = () => new Response('', { status: 503 })
+type Answer = () => Response
 function site(files: Record<string, unknown>) {
   const asked: string[] = []
-  const fetch = vi.fn(async (url: string) => {
+  const fetch = (async (url: string) => {
     asked.push(url)
-    if (!(url in files)) return new Response('<!doctype html>', { status: 404 })
     const body = files[url]
-    return new Response(typeof body === 'string' ? body : JSON.stringify(body))
-  })
-  return { asked, fetch: fetch as unknown as typeof globalThis.fetch }
+    if (body === undefined) return missing()
+    return typeof body === 'function' ? (body as Answer)() : Response.json(body)
+  }) as unknown as typeof globalThis.fetch
+  return { asked, read: statusReader(fetch) }
 }
-const index = '/live/ops/index.json'
+const api = '/api/ops/burke',
+  index = '/live/ops/index.json',
+  file = '/live/ops/burke.json'
+const listed = { mountains: { burke: '' } }
 afterEach(() => vi.useRealTimers())
 
-test('a mountain with live status gets its own file', async () => {
-  const { fetch, asked } = site({ [index]: { mountains: { burke: '' } }, '/live/ops/burke.json': status })
-  expect(await liveOperations('burke', { fetch })).toEqual(status)
-  expect(asked).toEqual([index, '/live/ops/burke.json'])
+test('the on-demand report comes first and is enough', async () => {
+  const { read, asked } = site({ [api]: status, [index]: listed, [file]: older })
+  expect(await read('burke')).toEqual(status)
+  expect(asked).toEqual([api])
 })
-test('a mountain that the index leaves out asks for nothing more', async () => {
-  const { fetch, asked } = site({ [index]: { mountains: { burke: '' } } })
-  expect(await liveOperations('stowe', { fetch })).toBeNull()
-  expect(await liveOperations('constructor', { fetch })).toBeNull()
-  expect(asked).toEqual([index, index])
+test('without an on-demand report the published file is used', async () => {
+  // A host without the service answers with its page, a 404 or an error.
+  for (const answer of [page, missing, down, () => Response.json(null), () => Response.json({ error: 'unknown' }, { status: 404 })]) {
+    const { read } = site({ [api]: answer, [index]: listed, [file]: older })
+    expect(await read('burke')).toEqual(older)
+  }
+})
+test('a mountain that nobody reports on has no status, and asks for no missing file', async () => {
+  const nothing = () => Response.json(null)
+  const { read, asked } = site({ '/api/ops/stowe': nothing, '/api/ops/constructor': nothing, [index]: listed })
+  expect(await read('stowe')).toBeNull()
+  expect(await read('constructor')).toBeNull()
+  expect(asked.filter((url) => url.startsWith('/live/ops/') && url !== index)).toEqual([])
+})
+test('a host without the service is asked for it once', async () => {
+  const { read, asked } = site({ [index]: { mountains: {} } })
+  await read('burke')
+  await read('burke')
+  await read('stowe')
+  expect(asked.filter((url) => url.startsWith('/api/'))).toEqual([api])
+})
+test('a refusal for one mountain does not speak for the others', async () => {
+  const { read } = site({
+    [api]: () => new Response('<html>', { status: 429, headers: { 'content-type': 'text/html' } }),
+    '/api/ops/stowe': status,
+    [index]: { mountains: {} },
+  })
+  expect(await read('burke')).toBeUndefined()
+  expect(await read('stowe')).toEqual(status)
 })
 test('no published status is an answer, and a failed request is not', async () => {
-  const listed = { [index]: { mountains: { burke: '' } } }
-  for (const files of [{}, { [index]: {} }, { [index]: 'null' }, listed])
-    expect(await liveOperations('burke', { fetch: site(files).fetch })).toBeNull()
-  for (const files of [{ [index]: '<!doctype html>' }, { ...listed, '/live/ops/burke.json': '<!doctype html>' }])
-    expect(await liveOperations('burke', { fetch: site(files).fetch })).toBeUndefined()
-  const busy = (async () => new Response('', { status: 503 })) as unknown as typeof globalThis.fetch
+  for (const files of [{}, { [index]: {} }, { [index]: () => Response.json(null) }, { [index]: listed }])
+    expect(await site(files).read('burke')).toBeNull()
+  for (const files of [{ [index]: page }, { [index]: listed, [file]: page }, { [index]: down }, { [api]: down, [index]: { mountains: {} } }])
+    expect(await site(files).read('burke')).toBeUndefined()
   const offline = (async () => {
     throw new TypeError('Failed to fetch')
   }) as unknown as typeof globalThis.fetch
-  for (const fetch of [busy, offline]) expect(await liveOperations('burke', { fetch })).toBeUndefined()
+  expect(await statusReader(offline)('burke')).toBeUndefined()
 })
 test('an open map keeps its status through a failed request, drops it when removed, and stops on leaving', async () => {
   vi.useFakeTimers()
-  let answer = () => Response.json({ mountains: { burke: '' } })
-  const fetch = (async (url: string) => (url === index ? answer() : Response.json(status))) as unknown as typeof globalThis.fetch
+  let answer: Answer = () => Response.json(status)
+  const { read } = site({ [api]: () => answer(), [index]: () => (answer === down ? down() : Response.json({})) })
   const shown: unknown[] = [],
     leave = new AbortController()
-  keepLive({ operations: (live: object | null) => shown.push(live) > 0 }, 'burke', leave.signal, fetch)
+  const map = { ready: Promise.resolve(), operations: (live: object | null) => shown.push(live) > 0 }
+  keepLive(map, 'burke', leave.signal, read)
   await vi.advanceTimersByTimeAsync(1)
-  answer = () => new Response('', { status: 503 })
+  answer = down
   await vi.advanceTimersByTimeAsync(600000)
-  answer = () => new Response('', { status: 404 })
+  answer = () => Response.json(null)
   await vi.advanceTimersByTimeAsync(600000)
   expect(shown).toEqual([status, status, null])
   leave.abort()
   await vi.advanceTimersByTimeAsync(1800000)
   expect(shown).toHaveLength(3)
+})
+test('status that arrives before the map waits for it, and a map that fails gets none', async () => {
+  const { read } = site({ [api]: status })
+  const shown: unknown[] = []
+  let ready = () => {}
+  const map = {
+    ready: new Promise<void>((resolve) => (ready = resolve)),
+    operations: (live: object | null) => shown.push(live) > 0,
+  }
+  const leave = new AbortController()
+  keepLive(map, 'burke', leave.signal, read)
+  await new Promise((resolve) => setTimeout(resolve, 5))
+  expect(shown).toEqual([])
+  ready()
+  await new Promise((resolve) => setTimeout(resolve, 5))
+  expect(shown).toEqual([status])
+  keepLive({ ...map, ready: Promise.reject(new Error('broken')) }, 'burke', leave.signal, read)
+  await new Promise((resolve) => setTimeout(resolve, 5))
+  expect(shown).toHaveLength(1)
+  leave.abort()
 })

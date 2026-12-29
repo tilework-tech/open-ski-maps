@@ -17,4 +17,4 @@ Terrain provenance records the [USGS 3DEP](https://www.usgs.gov/3d-elevation-pro
 
 [Open-Meteo](https://open-meteo.com/) (CC BY 4.0) models conditions at Sugarloaf Mountain and Sugarloaf Base Lodge using 3DEP ground heights at OSM node 2690721108 and building way 372416479. The [NWS Gray forecast](https://api.weather.gov/gridpoints/GYX/59,120/forecast/hourly) and [K8B0 observations](https://api.weather.gov/stations/K8B0/observations) inform the sky. The snapshot covers December 27, 2026 at 04:00 EST and December 26 at noon EST. A later snapshot from the national weather service replaced this one. See [live weather](../../docs/live-weather.md).
 
-Operations, waits, queues and animation speeds are illustrative. The analysis method flags possible bare-earth drops. Terrain hazards and winter access are unverified. Check conditions and closures locally. Do not use this visualization for navigation.
+Animation speeds are illustrative. The analysis method flags possible bare-earth drops. Terrain hazards and winter access are unverified. Check conditions and closures locally. Do not use this visualization for navigation.

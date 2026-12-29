@@ -20,4 +20,4 @@ Elevation processing averages 1 m bare earth into 2 m cells. Cliff candidates re
 
 [Open-Meteo](https://open-meteo.com/) under CC BY 4.0 supplies modeled conditions at Bromley Mountain and Bromley Base Lodge. The [NWS Albany forecast](https://api.weather.gov/gridpoints/ALY/95,94/forecast/hourly) and off-mountain [KRUT observations](https://api.weather.gov/stations/KRUT/observations) inform the sky. The snapshot covers 27 December 2026 at 03:45 EST and 26 December at noon EST. A later snapshot from the national weather service replaced this one. See [live weather](../../docs/live-weather.md).
 
-Lift models and speeds are illustrative. Operations, waits and queues are examples. No resort feed is used. Trails and tracks can cross private land. Verify access, closures and conditions locally. Terrain hazards are unverified. Do not use this visualization for navigation.
+Lift models and speeds are illustrative. No resort feed is used. Trails and tracks can cross private land. Verify access, closures and conditions locally. Terrain hazards are unverified. Do not use this visualization for navigation.

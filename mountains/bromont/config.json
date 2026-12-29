@@ -459,5 +459,16 @@
       "elevation_m": 188
     },
     "nws": null
+  },
+  "trails": {
+    "1026532706": {
+      "outOfService": "Marked closed in OpenStreetMap"
+    },
+    "1026532707": {
+      "outOfService": "Marked closed in OpenStreetMap"
+    },
+    "1367116535": {
+      "outOfService": "Marked closed in OpenStreetMap"
+    }
   }
 }

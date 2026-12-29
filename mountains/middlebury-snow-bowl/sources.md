@@ -17,4 +17,4 @@ Terrain provenance records the [USGS 3DEP](https://www.usgs.gov/3d-elevation-pro
 
 [Open-Meteo](https://open-meteo.com/) (CC BY 4.0) models conditions at the [Worth Mountain geographic summit](https://www.openstreetmap.org/node/356555357) and base lodge centroid. [USGS EPQS](https://epqs.nationalmap.gov/) 1 m raster 30252 gives 987 m and 556 m respectively. The geographic summit is about two kilometres south of the upper lift terminal. The [NWS Burlington hourly forecast](https://api.weather.gov/gridpoints/BTV/101,32/forecast/hourly) and [KRUT observations](https://api.weather.gov/stations/KRUT/observations) supply regional sky information for the snapshot. A later snapshot from the national weather service replaced this one. See [live weather](../../docs/live-weather.md).
 
-Operations, waits and queues are illustrative. The cliff and slope estimates have no field verification. Do not use this map for navigation.
+The cliff and slope estimates have no field verification. Do not use this map for navigation.

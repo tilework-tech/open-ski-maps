@@ -18,12 +18,34 @@ Open-Meteo is not used. Its free service excludes commercial use. Do not add a p
 [engine/weather.js](../engine/weather.js) turns either service into hourly values for the summit and the base. They are estimates:
 
 - **Temperature** changes by 6.5 °C per 1,000 m between the source and the mountain. On calm, clear nights valleys can be colder than summits, so a summit low can be several degrees too cold.
-- **Wind** from a forecast cell is used as it is. Wind from a station follows the 1/7 power law for height.
-- **Snow** is the forecast amount where NWS gives one. Elsewhere it is ten times the measured water when the air is at or below 1 °C. Gauges miss light snow, and some US stations cannot detect rain or snow at all, so yesterday can look dry there.
+- **Wind** from a forecast cell is used as it is. Wind from a station follows the 1/7 power law for height. Gusts work the same way and are left out where nobody reports them.
+- **Snow** is the forecast amount where NWS gives one. Elsewhere it is ten times the measured water when the air is at or below 1 °C. Gauges miss light snow, and some US stations cannot detect rain or snow at all, so yesterday can look dry there. Each hour records whether anything reported precipitation, so that no report is not mistaken for no snow.
 - **Sky** follows what is falling now, then fog within 300 m of the height of the station that saw it, then clouds. A chance of snow is not snow, and Canadian reports of snow or fog count only within 75 km.
 - **Canadian stations** are ranked for each end of the mountain, with 100 m of height counting as much as 10 km of distance. Only stations of ECCC and NAV CANADA are used, because other networks have terms of their own. Values that failed ECCC's quality checks are dropped.
 
 If a service fails, its data is incomplete, a US forecast is a day old, or Canadian stations have been silent for three hours, the map keeps its dated snapshot and says so. An open map reads the weather again every 15 minutes.
+
+## Previous Day
+
+The report keeps hourly values for yesterday and today so far, and for the 16 hours before yesterday where a station has them. Those extra hours give yesterday morning its own 24 hours of snow and its own snow cue.
+
+Between two hours, temperature, wind and clouds are interpolated. The 24-hour snow total is left out when hours are missing or nobody measured precipitation. If there is no hourly weather near the chosen time, the map shows the one daily report instead: the temperature range, the wind at noon and the snow of the whole day.
+
+## Snow cue
+
+[engine/cue.js](../engine/cue.js) suggests what the snow surface may be like. It uses only the weather estimates above. It does not know about grooming, snowmaking or skier traffic, and the map says so.
+
+The first rule that fits at the summit or the base wins:
+
+| Cue | Rule |
+| --- | --- |
+| Likely fresh snow | At least 3 in of new snow in 24 hours, with no rain and no 35 °F since the last of it |
+| Likely wet snow | It rains now, above freezing |
+| Likely softening / spring snow | 35 °F or more now, between 9:00 and 18:00 |
+| Likely to be icy | Rain or 35 °F, then at least 3 hours at 28 °F or less and less than 1 in of new snow. It must still be 30 °F or less |
+| Likely wind-scoured | Sustained wind of 25 mph or more in at least 3 of the last 12 hours, all of them below freezing |
+
+There is no cue when no rule fits. There is also none unless at least 22 of the last 24 hours have readings, the last reading is recent, and precipitation is known for all of them.
 
 ## Settings
 

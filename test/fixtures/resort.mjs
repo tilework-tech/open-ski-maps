@@ -364,7 +364,7 @@ export function resort(change = {}) {
       },
     ],
     operations: {
-      illustrative: true,
+      illustrative: false,
       source: "fixture",
       today: day("old", "t4"),
       previous: day("cabin2", "t3"),

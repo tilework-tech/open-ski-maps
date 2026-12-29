@@ -67,11 +67,12 @@ Never edit files in `mountains/<slug>/pack/`. The next build replaces them. Put 
 - Look for false steps in lidar before you trust pitch or cliffs. To leave out a faulty survey, name it in `skipLidar` and explain why in `sources.md`.
 - For a United States lodge that OpenStreetMap lacks, add `lodge-ornl-<BUILD_ID>` to `lodges`. The ID comes from [USA Structures](https://www.arcgis.com/home/item.html?id=0ec8512ad21e4bb987d7e848d14e7e24).
 - Lodge details stay empty until someone supplies them. Do not guess hours, menus or services.
+- To keep a run or lift closed until further notice, set `outOfService` to the reason, in `trails.<id>` or `lifts.<id>`. Use it only for a closure that you can source, not for daily status. A live report overrides it. A lift that is gone for good is `retired` instead.
 - `notes.json` holds community notes. Paste what **Copy JSON for PR** gives you.
 - To limit Backcountry to reviewed features, set `reviewedRoutesOnly` to `true`. List any approved in-bounds paths by OpenStreetMap way ID in `routes`. Check the trail layer separately for runs that cross the boundary.
 - At the boundary, mark verified exits. Outside it, mark hazards only. Add each point to `markers` with its `id`, `name`, `kind` (`exit` or `hazard`) and `coordinates` in **latitude, longitude** order. Set `featured` to `true` to show the marker with Backcountry on. Leave out paths beyond the boundary.
 - A rebuild reads today's OpenStreetMap, which may differ from the published pack. Read the review list, compare the maps, and update the row in [test/reviewed.test.mjs](test/reviewed.test.mjs) if the change is intended.
-- The first 289 maps after Killington came from earlier exporters. Their configs rebuild, but some lodges that OpenStreetMap lacks or maps as points, a few runs and Cannon's retired tramway can differ. A rebuild draws new sample openings, so a hill, lift or run that a note calls closed can show as open. Val Neigette is closed for good. To keep a lift closed, list its ID in `operations.closedLifts`. The builder also lacks the Ontario, Nova Scotia and 30 m national surveys that fill lidar gaps on the maps that credit them. Until someone reviews the rebuilt map, keep the pack and use `--weather`.
+- The first 289 maps after Killington came from earlier exporters. Their configs rebuild, but some lodges that OpenStreetMap lacks or maps as points, a few runs and Cannon's retired tramway can differ. The builder also lacks the Ontario, Nova Scotia and 30 m national surveys that fill lidar gaps on the maps that credit them. Until someone reviews the rebuilt map, keep the pack and use `--weather`.
 
 ## Add a mountain
 

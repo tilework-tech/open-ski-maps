@@ -37,7 +37,8 @@
       "surface": "t-bar",
       "seats": 2,
       "detachable": false,
-      "terminal": "plain"
+      "terminal": "plain",
+      "outOfService": "Idle for years. Its return is unconfirmed"
     }
   },
   "trails": {
@@ -186,18 +187,6 @@
       "forecast": "https://api.weather.gov/gridpoints/CAR/60,72/forecast/hourly",
       "observations": "https://api.weather.gov/stations/KBGR/observations?limit=500",
       "label": "NWS Caribou and KBGR"
-    }
-  },
-  "operations": {
-    "today": {
-      "closedLifts": [
-        "255080030"
-      ]
-    },
-    "previous": {
-      "closedLifts": [
-        "255080030"
-      ]
     }
   }
 }

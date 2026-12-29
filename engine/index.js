@@ -3,19 +3,22 @@ import css from "./style.css?inline";
 import { preparer } from "./background.js";
 import { conditions as weatherFor } from "./conditions.js";
 import { hud } from "./hud.js";
-import { icon, weatherIcons } from "./icons.js";
+import { icon } from "./icons.js";
 import { inspection } from "./inspect.js";
 import { EXAGGERATION, loadPack, outlinePack, readFiles } from "./pack.js";
 import { random } from "./random.js";
 import { grades, routeGroup, routeStyles } from "./routes.js";
-import { paint } from "./sky.js";
+import { weatherReport } from "./report.js";
 import { software } from "./software.js";
 import { maskFormat } from "./terrain.js";
+import { MARKS, timeline } from "./timeline.js";
 import { createUi } from "./ui.js";
 import { world } from "./world.js";
 
 export { loadPack };
 
+// A host, a test or a screenshot may fix the light and the sky with `set`.
+// Visitors see the real ones.
 const times = [
   "Live",
   "Morning",
@@ -25,7 +28,6 @@ const times = [
   "Night",
 ];
 const weathers = ["Live", "Clear", "Overcast", "Snow", "Rain", "Fog"];
-const palette = [0, 1, 1, 0, 2, 3];
 const layerNames = {
   trails: "Trails",
   closed: "All trail lines (incl. closed)",
@@ -134,12 +136,16 @@ export function mountSkiMap(container, source, options = {}) {
     select: (id) => map?.select(id) ?? false,
     /** Fly to a camera view by index or name. */
     camera: (view) => map?.camera(view) ?? false,
-    /** Change { time, weather, previous, layers: { name: boolean } }. */
+    /**
+     * Change { previous, minutes, layers: { name: boolean } }. `minutes` is the
+     * time on the previous day. For tests and pictures, `time` and `weather`
+     * replace the real light and sky until the visitor chooses a day.
+     */
     set: (change) => map?.set(change),
     /**
-     * Show live lift and trail status, in the form of operations.sample.json with
-     * `fetchedAt`. Null, or status that is malformed or old, brings the sample back.
-     * Returns whether the map shows live status.
+     * Show live lift and trail status, as docs/live-feeds.md describes it. Null
+     * says that there is none. That, and status that is malformed or old, leaves
+     * a map without any. Returns whether the map shows live status.
      */
     operations: (live) => map?.operations(live) ?? false,
   };
@@ -198,6 +204,10 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
     weatherChoice: "Live",
     weather: data.today,
     sky,
+    // The previous day opens at midday.
+    day: "",
+    minutes: MARKS[1].minutes,
+    instant: 0,
     view: 0,
     layers: { ...defaults, ...options.layers },
   };
@@ -208,21 +218,6 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
   let engine;
 
   // Controls
-  const looks = $("#looks"),
-    chips = times.map((name) => {
-      const b = document.createElement("button");
-      b.setAttribute("aria-label", name);
-      b.innerHTML =
-        '<canvas width="440" height="210"></canvas><i data-icon="check"></i>';
-      b.append(name);
-      b.onclick = () => {
-        close();
-        state.time = name;
-        conditions();
-      };
-      looks.append(b);
-      return b;
-    });
   const views = cameras.map((view, i) => {
     const b = document.createElement("button");
     b.dataset.icon = view.icon ?? "camera";
@@ -259,7 +254,8 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
       .map(([key, name]) => row(key, name))
       .join("") +
     '<button id="placeNote" data-icon="drop">Drop map note</button>';
-  const switches = $$("#options input[data-layer]");
+  const switches = $$("#options input[data-layer]"),
+    standing = pack.trails.some((t) => t.outOfService);
   for (const [key, s] of routes) {
     const sample = document.createElement("i"),
       label = $(`input[data-layer="${key}"]`).parentElement;
@@ -278,14 +274,11 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
     el.insertAdjacentHTML("afterbegin", icon(el.dataset.icon));
   function statusHelp() {
     const lines = "Mint lift lines are open and dashed ones are closed.";
-    $("#statusHelp").textContent = !ops.known
-      ? "Lift and trail status is not available."
+    $("#statusHelp").textContent = !ops.known(false)
+      ? "There is no lift and trail report for this map, so all of them are drawn the same way. Moving lifts are only a picture."
       : ops.live
         ? `Lift and trail status comes from ${ops.source} and can change at any time. ${lines} What the source leaves out is drawn as open, and its card says that the status is not reported.`
-        : ops.illustrative
-          ? "Trail and lift status, wait times and queue sizes are illustrative. " +
-            lines
-          : lines;
+        : lines;
   }
   statusHelp();
   const switcher = $(".switcher select");
@@ -299,6 +292,7 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
       options.onHome();
     };
 
+  ui.dayOf = weather.day;
   const details = inspection({
     state,
     pack,
@@ -328,6 +322,18 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
       };
   }
   $$("#credits a").forEach(leave);
+  const report = weatherReport({
+    ui,
+    state,
+    weather,
+    pack,
+    onInterest: options.onInterest,
+    link(a, href) {
+      Object.assign(a, { href, target: "_blank", rel: "noopener noreferrer" });
+      leave(a);
+    },
+    notesFrom: details.notesFrom,
+  });
   for (const { name, point } of areas) {
     const b = document.createElement("button");
     b.textContent = name;
@@ -401,7 +407,7 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
   });
   // Measuring the page forces a layout, so keep each size until something
   // resizes or the controls change.
-  const report = $("#conditions"),
+  const weatherPanel = $("#conditions"),
     warnings = $("#warnings"),
     needle = $("#north svg"),
     styles = pins.map(() => ({ visibility: "", transform: "" }));
@@ -424,7 +430,7 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
     remeasure();
     engine?.redraw?.();
   });
-  for (const el of [report, warnings, ...pins]) resized.observe(el);
+  for (const el of [weatherPanel, warnings, ...pins]) resized.observe(el);
   cleanups.push(() => resized.disconnect());
   function sizeOf(el) {
     let size = boxes.sizes.get(el);
@@ -437,7 +443,7 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
   }
   function place({ project, projectLine }, yaw, paths, range) {
     if (!boxes) {
-      const panel = ui.box(report);
+      const panel = ui.box(weatherPanel);
       warnings.style.top = panel.bottom + 8 + "px";
       boxes = {
         panel,
@@ -527,6 +533,7 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
     "keydown",
     (e) => {
       if (e.key === "Escape" && !$("#editor").open && ui.listening()) {
+        if (report.dismiss()) return;
         // Hiding the focused control would drop the keyboard's place.
         const { activeElement } = ui.root.getRootNode();
         for (const [id, panel] of Object.entries(menus))
@@ -542,28 +549,12 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
     close();
     canvas.focus({ preventScroll: true });
   });
-  const weatherButtons = weathers.map((name, i) => {
-    const b = document.createElement("button");
-    b.innerHTML =
-      '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' +
-      weatherIcons[i] +
-      '"/></svg>' +
-      name;
-    if (!i) b.setAttribute("aria-label", "Live weather");
-    b.onclick = () => {
-      close();
-      state.weatherChoice = name;
-      state.layers.weather = true;
-      conditions();
-    };
-    $("#weatherChoices").append(b);
-    return b;
-  });
-
   // Conditions
-  const days = [...$("#days").children],
-    lights = pack.trails.filter((t) => t.lit);
-  $("#days").hidden = !data.previous && !ops.hasPrevious;
+  const days = [...$("#days").children];
+  function offerDays() {
+    $("#days").hidden = !data.previous && !ops.known(true);
+    if ($("#days").hidden) state.previous = false;
+  }
   days.forEach(
     (button, i) =>
       (button.onclick = () => {
@@ -573,123 +564,92 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
         conditions();
       }),
   );
-  function band(name, b) {
-    return (
-      '<div class="band"><span>' +
-      name +
-      "</span><strong>" +
-      (state.previous ? b.low + "–" + b.high : b.temp) +
-      "°F</strong><span>" +
-      b.wind +
-      " mph</span><span>" +
-      b.snow +
-      "″</span></div>"
-    );
+  $("#veil").onclick = () => {
+    state.layers.weather = !state.layers.weather;
+    conditions(true);
+  };
+  const scrubber = timeline(ui, (minutes) => {
+    state.minutes = minutes;
+    conditions(true);
+    details.refresh();
+  });
+
+  /**
+   * The day that Previous Day shows. That is yesterday, but a snapshot of the
+   * weather that is older than that has only its own previous day.
+   */
+  function pastDay() {
+    if (data.previous && !live && !ops.known(true))
+      return weather.day(data.previous.time);
+    return weather.day(weather.instant(weather.day(new Date()), -720));
   }
-  function nightSkiing() {
-    if (state.style !== 3) return "";
-    if (lights.length) {
-      const open = lights.filter((t) => !ops.closed(t, state.previous)).length;
-      return open
-        ? "Night skiing: " + open + (open > 1 ? " lit trails" : " lit trail")
-        : "Night skiing · lit trails closed";
+  let shownDay = "";
+  function lookBack() {
+    state.day = pastDay();
+    state.instant = weather.instant(state.day, state.minutes);
+    ops.scrub(state.instant);
+    if (shownDay !== state.day) {
+      shownDay = state.day;
+      const at = (minutes) => weather.instant(state.day, minutes);
+      scrubber.day(
+        (minutes) => weather.clock(at(minutes)),
+        (minutes) => weather.atmosphere(at(minutes), { cloud: 0 }),
+      );
     }
-    return mountain.nightSkiing.available
-      ? "Night skiing · lit trails are not mapped"
-      : "";
+    scrubber.show(state.minutes);
   }
-  /** Where live status comes from and when it was read, as text and a link. */
-  function credit(line) {
-    if (state.previous) {
-      line.textContent = "No lift or trail status for this day";
-      return;
-    }
-    const name = document.createElement(ops.sourceUrl ? "a" : "span");
-    name.textContent = ops.source;
-    if (ops.sourceUrl) {
-      Object.assign(name, {
-        href: ops.sourceUrl,
-        target: "_blank",
-        rel: "noopener noreferrer",
-      });
-      leave(name);
-    }
-    const day = new Date(ops.reportedOn + "T12:00:00Z");
-    line.append(
-      name,
-      (isNaN(day)
-        ? " · undated report"
-        : " · report of " +
-          day.toLocaleDateString("en-US", {
-            month: "short",
-            day: "numeric",
-            timeZone: "UTC",
-          })) +
-        " · checked " +
-        weather.label(ops.fetchedAt),
-    );
+  /** Leaves the last picture on top for a moment, so the light changes softly. */
+  const earlier = $("#earlier");
+  earlier.ontransitionend = earlier.ontransitioncancel = () => {
+    earlier.hidden = true;
+    earlier.width = earlier.height = 0;
+  };
+  function dissolve() {
+    if (!engine || ui.still() || !earlier.hidden) return;
+    earlier.width = ui.width();
+    earlier.height = ui.height();
+    engine.copy(earlier.getContext("2d"));
+    earlier.hidden = false;
+    earlier.style.opacity = 1;
+    // Reading a size starts the change from full strength.
+    void earlier.offsetWidth;
+    earlier.style.opacity = 0;
   }
   function conditions(refresh = false) {
-    const w = (state.weather = (state.previous && data.previous) || data.today);
-    state.sky = weather.atmosphere(
-      state.previous ? w.time : new Date(),
-      w,
-      state.time,
-      state.weatherChoice,
-      state.layers.weather,
-    );
+    const now = new Date(),
+      { previous } = state;
+    if (previous) lookBack();
+    const w = (state.weather =
+      (previous && (weather.reportAt(data, state.instant) ?? data.previous)) ||
+      weather.current(data));
+    const sky = (enabled) =>
+      weather.atmosphere(
+        previous ? state.instant : now,
+        w,
+        state.time,
+        state.weatherChoice,
+        enabled,
+      );
+    const next = sky(state.layers.weather);
+    if (next.time !== state.sky.time || next.weather !== state.sky.weather)
+      dissolve();
+    state.sky = next;
+    state.measured = sky(true).weather;
     state.auto = state.time === "Live";
     state.style = state.sky.style;
-    $("#wxTitle").textContent = state.layers.weather
-      ? "Weather"
-      : "Weather · Off";
-    weatherButtons.forEach((b, i) =>
-      b.setAttribute(
-        "aria-pressed",
-        String(state.layers.weather && state.weatherChoice === weathers[i]),
-      ),
-    );
     days.forEach((d, i) =>
-      d.setAttribute("aria-pressed", String(i === +state.previous)),
+      d.setAttribute("aria-pressed", String(i === +previous)),
     );
-    paint(
-      chips[0].querySelector("canvas"),
-      palette[times.indexOf(state.sky.solar)],
-      { time: state.sky.solar },
-    );
-    const night = nightSkiing();
-    $("#conditions").innerHTML =
-      '<div class="stamp">' +
-      (w.summit
-        ? (live && !state.previous ? "Live" : "Snapshot") +
-          " · " +
-          weather.label(w.time)
-        : "No weather report") +
-      '</div><div class="skyname">' +
-      state.sky.time +
-      " <em>" +
-      (state.layers.weather ? state.sky.weather : "Weather off") +
-      "</em></div>" +
-      (w.summit
-        ? band("Summit", w.summit) +
-          band("Base", w.base) +
-          '<div class="wxnote">' +
-          (state.previous
-            ? "Range · noon wind · daily snow"
-            : "Estimated · wind · 24h snow") +
-          "</div>"
-        : "") +
-      (night ? '<div class="availability">' + night + "</div>" : "") +
-      (ops.known && !(ops.live && state.previous)
-        ? '<div class="sample"><span>' +
-          (ops.illustrative ? "Sample lifts" : "Lifts") +
-          "</span> <b>● Open</b> <b>⊖ Closed</b></div>"
-        : "") +
-      (state.previous && ops.illustrative
-        ? '<div class="previousNote">Illustrative trail and lift status</div>'
-        : "") +
-      (ops.live ? '<div class="statusSource"></div>' : "");
-    if (ops.live) credit($("#conditions .statusSource"));
+    ui.root.classList.toggle("past", previous);
+    $("#timeline").hidden = !previous;
+    if (!previous) $("#clock").textContent = weather.clock(now);
+    $("#date").textContent = previous
+      ? weather.date(state.instant)
+      : "Now at the mountain";
+    $("#veil").textContent = state.layers.weather
+      ? "Hide weather"
+      : "Show weather";
+    report.render(w, data, live);
     $("#astro").textContent = ["sun", "moon"]
       .map(
         (k, i) =>
@@ -703,9 +663,6 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
       .join(" · ");
     update(refresh);
   }
-  chips.forEach((b, i) =>
-    paint(b.querySelector("canvas"), palette[i], { time: times[i] }),
-  );
 
   // Layers a view turned on go back to how the visitor had them.
   const borrowed = new Set();
@@ -749,19 +706,15 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
     if (!layers.closed) $("#fade").hidden = true;
     $("#offmap").hidden = !offmap;
     if (!refresh) details.clear();
-    const sample = $("#conditions .sample");
-    if (sample) sample.hidden = !layers.lifts;
     $("#cursor").style.display = "none";
-    chips.forEach((b, i) =>
-      b.setAttribute("aria-pressed", String(times[i] === state.time)),
-    );
     views.forEach((b, i) =>
       b.setAttribute("aria-pressed", String(i === state.view)),
     );
     for (const s of switches) {
       s.checked = layers[s.dataset.layer];
       // Without any status there are no closed runs to show.
-      if (s.dataset.layer === "closed") s.parentElement.hidden = !ops.known;
+      if (s.dataset.layer === "closed")
+        s.parentElement.hidden = !ops.known(state.previous) && !standing;
     }
     backcountry.setAttribute("aria-pressed", String(layers.backcountry));
     $("#warnings").hidden = !layers.steepness;
@@ -788,8 +741,13 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
     ctx = snow.getContext("2d"),
     rand = random(222),
     flakes = Array.from({ length: 980 }, () => [rand(), rand(), 0.25 + rand()]);
-  let animation;
+  let animation,
+    falling = "";
   function precipitation() {
+    const wind = Math.round((state.weather.summit?.wind ?? 0) / 10);
+    const kind = [state.sky.precipitation, wind, size(), ui.still()].join();
+    if (kind === falling) return;
+    falling = kind;
     cancelAnimationFrame(animation);
     snow.width = ui.width();
     snow.height = ui.height();
@@ -798,7 +756,7 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
     if (snow.hidden) return;
     const speed =
       state.weatherChoice === "Live" && state.weather.summit
-        ? Math.min(205, 32 + state.weather.summit.wind * 4)
+        ? Math.min(205, 32 + wind * 40)
         : 95;
     function frame(time) {
       const t = time / 1000,
@@ -831,6 +789,7 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
   let drawn = size();
   cleanups.push(() => cancelAnimationFrame(animation));
   borrow(cameras[0]);
+  offerDays();
   conditions();
   const [land] = await Promise.all([preparing, document.fonts.ready]);
   signal.throwIfAborted();
@@ -856,6 +815,7 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
   const observer = new ResizeObserver(() => {
     if (!ui.width() || !ui.height() || drawn === size()) return;
     drawn = size();
+    report.fit();
     remeasure();
     engine.resize();
     precipitation();
@@ -863,9 +823,24 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
   observer.observe(ui.frame);
   cleanups.push(() => observer.disconnect());
 
+  let lastStatus;
+  function showStatus(status) {
+    lastStatus = status;
+    const was = ops.fetchedAt,
+      now = ops.use(status, new Date(), weather.day);
+    report.answered(
+      status === undefined ? "unreachable" : status ? "old" : "none",
+    );
+    if (ops.fetchedAt !== was) statusHelp();
+    offerDays();
+    conditions(true);
+    details.refresh();
+    return now;
+  }
   const timers = [
     setInterval(() => {
-      if (state.auto && !state.previous) conditions(true);
+      if (ops.expired(new Date(), weather.day)) showStatus(lastStatus);
+      else if (state.auto && !state.previous) conditions(true);
     }, 60000),
   ];
   if (options.liveWeather && mountain.weather) {
@@ -877,7 +852,7 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
           feed: options.weatherFeed,
         });
         live = true;
-        $("#days").hidden = false;
+        offerDays();
       } catch {
         // Keep the last good report and stop calling it live.
         live = false;
@@ -902,23 +877,12 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
       if (cameras[i]) camera(i);
       return !!cameras[i];
     },
-    operations(status) {
-      const grooming = ops.groomingList(false),
-        before = ops.fetchedAt,
-        now = ops.use(status, new Date(), weather.day);
-      if (ops.fetchedAt !== before || ops.groomingList(false) !== grooming) {
-        statusHelp();
-        $("#days").hidden = !data.previous && !ops.hasPrevious;
-        if ($("#days").hidden) state.previous = false;
-        conditions(true);
-        details.refresh();
-      }
-      return now;
-    },
-    set({ time, weather: choice, previous, layers }) {
+    operations: showStatus,
+    set({ time, weather: choice, previous, minutes, layers }) {
       if (times.includes(time)) state.time = time;
       if (weathers.includes(choice)) state.weatherChoice = choice;
       if (previous !== undefined) state.previous = previous;
+      if (Number.isFinite(minutes)) state.minutes = minutes;
       for (const [key, on] of Object.entries(layers ?? {}))
         if (key in state.layers) state.layers[key] = on;
       conditions();

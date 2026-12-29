@@ -28,9 +28,10 @@ The MIT contribution layers in each mountain directory are separate from the fol
 - **Streams:** USGS 3DHP in the United States and OpenStreetMap in Canada, where some may be missing. At Bousquet, stream lines are simplified by up to 1 m.
 - **Weather:** Dated snapshots and live reports, both estimated from public data. United States: National Weather Service, public domain. Canada: Data Source: Environment and Climate Change Canada and NAV CANADA, under the [ECCC Data Services End-use Licence](https://eccc-msc.github.io/open-data/en/licence/). [Live weather](../docs/live-weather.md) explains the estimates.
 - **Night skiing:** Lit runs follow OpenStreetMap tags, except at Gore and Middlebury Snow Bowl, where the pack names the published source. Lighting does not establish opening hours. A lit run glows only on days it is open. At Thunder Ridge and Mount Pleasant of Edinboro the resort closes a run at night that OpenStreetMap tags as lit. A note on each map says so. At Snowbird OpenStreetMap tags one run as lit, but we found no published night hours, and a note says that.
-- **Status, waits and lodge activity:** Samples in every pack. Live status is read from resort reports on demand and never stored here. See [Live lift and trail status](../docs/live-feeds.md).
+- **Status:** Packs hold no lift or trail status that the map shows. It comes only from resort reports that are [read on demand](../docs/live-feeds.md) and never stored here, and a map without one shows none. The exceptions are retired lifts, and runs and lifts that a person marked `outOfService` with a reason.
+- **Lodge activity:** An estimate of typical days, on the few maps that have it. Nobody counts visitors.
 - Cannon's Aerial Tramway II is retired. The map keeps it as history, from OpenStreetMap way 158306412 version 8. Sugar's Handle Tow is also retired.
-- Val Neigette closed in 2018 and is private property. Every run and lift stays closed on both sample days, and the map shows them for history only.
+- Val Neigette closed in 2018 and is private property. Every run and lift is marked out of service, and the map shows them for history only.
 - Positions of the school carpets at Mont Apic and Mont-Bellevue, the L'Expert chair at Vallée du Parc and the replacement tow at Lively are approximate. The Mont-Bellevue carpet was read from the [GéoMont 2023 orthophoto](https://www.donneesquebec.ca/recherche/dataset/geomont-orthophotographies-2023-region-de-l-estrie), CC BY 4.0.
 - A mapped corridor, track or cut does not establish access or safe passage.
 

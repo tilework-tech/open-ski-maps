@@ -1,6 +1,6 @@
 # Live lift and trail status
 
-One address answers with the live status of a mountain: open and closed lifts and trails, groomed runs, snow depth and a note, with a link to the resort's report and the time it was checked. Until the stack is updated and the website asks for it, every map keeps its sample. [web/docs.md](../web/docs.md) explains what the website reads.
+One address answers with the live status of a mountain: open and closed lifts and trails, groomed runs, snow depth and a note, with a link to the resort's report and the time it was checked. A map without an answer shows no status. The website asks this address first, and works without it until the stack is updated. [web/docs.md](../web/docs.md) explains what the website reads.
 
 [On demand](#on-demand) · [Response](#response) · [Try sources on a computer](#try-sources-on-a-computer) · [Rules for sources](#rules-for-sources) · [Stop reading a resort](#stop-reading-a-resort) · [Add a source](#add-a-source) · [Coverage](#coverage)
 

@@ -125,61 +125,9 @@ function clouds(ctx, r, { w, h, x, y, radius, count, vivid, wet, colors }) {
       cloud((r() - 0.4) * w, r() * h * 0.72, w * 0.66, h * 0.18, rain + "55");
 }
 
-/** A small picture of one time of day, for its button. */
-export function paint(c, i, atmosphere) {
-  const ctx = c.getContext("2d"),
-    r = random(218),
-    p = colorsOf(i, atmosphere),
-    w = c.width,
-    h = c.height;
-  const grad = ctx.createLinearGradient(0, 0, 0, h * 0.66);
-  p.slice(0, 4).forEach((v, j) => grad.addColorStop(stops[j], v));
-  ctx.fillStyle = grad;
-  ctx.fillRect(0, 0, w, h);
-  const x = w * 0.72,
-    y = h * (atmosphere?.time === "Morning" ? 0.39 : 0.32),
-    radius = h * 0.121;
-  if (i === 3) scatter(ctx, r, w, h, 92, 1.6, [228, 245, 255]);
-  const { glow, disc } = orbOf(i),
-    halo = ctx.createRadialGradient(x, y, 0, x, y, h * 0.74);
-  glow.forEach((v, j) => halo.addColorStop([0, 0.37, 1][j], v));
-  ctx.fillStyle = halo;
-  ctx.fillRect(0, 0, w, h);
-  ctx.fillStyle = disc;
-  ctx.beginPath();
-  ctx.arc(x, y, radius, 0, 7);
-  ctx.fill();
-  if (i === 3) craters(ctx, r, x, y, radius, "#76a9ce20");
-  clouds(ctx, r, {
-    ...{ w, h, x, y, radius, count: 12, vivid: i === 1 },
-    colors: { body: p[5], rim: p[4] },
-  });
-  for (let j = 0; j < 4; j++) {
-    const color = p[6 + j],
-      base = 0.38 + 0.115 * j;
-    ctx.fillStyle = color;
-    ctx.beginPath();
-    ctx.moveTo(0, h);
-    let v = 0;
-    for (let u = 0; u <= w; u += 2) {
-      const t = u / w;
-      v = v * 0.88 + (r() - 0.5) * 0.032;
-      const a =
-        h *
-        (base +
-          v -
-          0.18 * Math.max(0, 1 - 4 * Math.abs(t - 0.25 - 0.15 * j)) +
-          0.065 * Math.cos(13 * t + j * 3));
-      ctx.lineTo(u, a);
-      if (j > 1 && r() > 0.5) {
-        ctx.lineTo(u + 1, a - h * (0.04 + r() * 0.11));
-        ctx.lineTo(u + 3, a);
-      }
-    }
-    ctx.lineTo(w, h);
-    ctx.fill();
-  }
-}
+/** The color of the sky above the mountains, for a small picture of a day. */
+export const timeColors = (atmosphere) =>
+  colorsOf(atmosphere.style, atmosphere)[1];
 function scatter(ctx, r, w, h, count, largest, ink) {
   for (let j = 0; j < count; j++) {
     const sx = r() * w,

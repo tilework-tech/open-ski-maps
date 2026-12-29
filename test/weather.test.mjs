@@ -494,6 +494,128 @@ test("every mountain gets live weather from its own government only", async (t) 
   }
 });
 
+test("every hour of yesterday can be read back, and the time in between", async (t) => {
+  clock(t);
+  // US stations report a few minutes before the hour.
+  const temperature = (ms) =>
+    ({ 17: 0, 18: 5 })[new Date(ms + HOUR / 4).getUTCHours()] ?? -10;
+  const falling = (ms) =>
+    ms > Date.parse("2026-12-26T19:00Z") &&
+    ms <= Date.parse("2026-12-26T21:00Z");
+  const { reportAt } = conditions(mountain("US"));
+  for (const [country, report] of [
+    [
+      "US",
+      await live(
+        "US",
+        american({
+          stations: [
+            {
+              elevation: 600,
+              temperature,
+              precipitation: (ms) => (falling(ms) ? 2.54 : 0),
+              present: (ms) => (falling(ms) ? [{ weather: "snow" }] : []),
+            },
+          ],
+        }),
+      ),
+    ],
+    [
+      "CA",
+      await live(
+        "CA",
+        canadian({
+          stations: [
+            {
+              name: "A",
+              elevation: 600,
+              temperature,
+              precipitation: (ms) => (falling(ms) ? 2.54 : 0),
+              present: (ms) => (falling(ms) ? 376 : 125),
+            },
+          ],
+        }),
+      ),
+    ],
+  ]) {
+    const at = (time) => reportAt(report, Date.parse(time));
+    assert.equal(at("2026-12-26T17:00Z").base.temp, 32, country);
+    assert.equal(at("2026-12-26T18:00Z").base.temp, 41, country);
+    // Halfway between two readings.
+    assert.equal(at("2026-12-26T17:30Z").base.temp, 37, country);
+    assert.equal(at("2026-12-26T17:00Z").snowing, false, country);
+    assert.equal(at("2026-12-26T20:00Z").description, "Snow", country);
+    // Snow adds up over the 24 hours before.
+    assert.equal(at("2026-12-26T17:00Z").summit.snow, 0, country);
+    assert.equal(at("2026-12-26T23:00Z").summit.snow, 2, country);
+    // From the first lift of yesterday, a whole day before it is known.
+    assert.equal(at("2026-12-26T13:30Z").summit.snow, 0, country);
+    // Nothing was observed then.
+    assert.equal(at("2026-12-20T17:00Z"), null, country);
+    assert.equal(at("2026-12-28T17:00Z"), null, country);
+  }
+});
+test("snow that nobody measured is unknown, not zero", async (t) => {
+  clock(t);
+  const report = await live(
+    "CA",
+    canadian({
+      stations: [
+        {
+          name: "A",
+          elevation: 600,
+          temperature: -10,
+          precipitation: () => null,
+          cloud: 0,
+        },
+      ],
+    }),
+  );
+  const { reportAt, current } = conditions(mountain("CA"));
+  assert.equal(
+    reportAt(report, Date.parse("2026-12-26T20:00Z")).base.snow,
+    null,
+  );
+  assert.equal(current(report).base.snow, null);
+  assert.equal(current(await live("US", american())).base.snow, 0);
+});
+test("wind gusts are reported wherever a service measures them", async (t) => {
+  clock(t);
+  const us = await live(
+    "US",
+    american({
+      cells: [{ elevation: 1200, temperature: -5, wind: 40, gust: 80 }],
+    }),
+  );
+  assert.equal(us.today.summit.gust, 50);
+  const ca = await live(
+    "CA",
+    canadian({
+      stations: [
+        { name: "A", elevation: 1200, temperature: -5, wind: 32, gust: 64 },
+      ],
+    }),
+  );
+  assert.equal(ca.today.summit.gust, 40);
+  const none = await live("US", american());
+  assert.equal(none.today.summit.gust, undefined);
+});
+test("a time of day is found on every day, also when the clocks change", () => {
+  const { instant } = conditions(mountain("US"));
+  const iso = (day, minutes) => new Date(instant(day, minutes)).toISOString();
+  assert.equal(iso("2026-12-26", 510), "2026-12-26T13:30:00.000Z");
+  // Clocks go forward at 2:00 on March 8, and back at 2:00 on November 1.
+  assert.equal(iso("2026-03-08", 750), "2026-03-08T16:30:00.000Z");
+  assert.equal(iso("2026-11-01", 750), "2026-11-01T17:30:00.000Z");
+  assert.equal(iso("2026-11-01", 0), "2026-11-01T04:00:00.000Z");
+  // Time never runs backward, also not through the hour that does not exist.
+  for (let minutes = 5; minutes < 1440; minutes += 5)
+    assert.ok(
+      instant("2026-03-08", minutes) >= instant("2026-03-08", minutes - 5),
+      String(minutes),
+    );
+});
+
 test("a fresh feed is used alone, and any other falls back to the service", async (t) => {
   clock(t);
   const feed = "https://maps.example/live/weather/";

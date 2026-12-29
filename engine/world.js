@@ -355,6 +355,12 @@ export function world(canvas, context, state, place, pack, ui, prepared) {
     }
     frame = requestAnimationFrame(render);
   }
+  /** Copy the picture on the screen, before something changes it. */
+  function copy(target) {
+    if (context.isContextLost()) return;
+    composite();
+    target.drawImage(renderer.domElement, 0, 0, w, h);
+  }
   function update() {
     const a = state.sky;
     const fogColor = [0xcb948a, 0xbccddd, 0xaa7aab, 0x27385f][a.style];
@@ -703,6 +709,7 @@ export function world(canvas, context, state, place, pack, ui, prepared) {
     jump,
     lodge,
     inset,
+    copy,
     update,
     camera,
     zoom,

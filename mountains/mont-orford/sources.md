@@ -1,6 +1,6 @@
 # Mont-Orford · source notes
 
-© OpenStreetMap contributors, [ODbL 1.0](https://www.openstreetmap.org/copyright). Overpass base 2026-12-27T10:01:50Z. Geometry and derived masks are separate from MIT code. Only positive lighting tags on individual ways count. Streams and rivers can be incomplete. Status, waits, queues and opening hours are illustrative.
+© OpenStreetMap contributors, [ODbL 1.0](https://www.openstreetmap.org/copyright). Overpass base 2026-12-27T10:01:50Z. Geometry and derived masks are separate from MIT code. Only positive lighting tags on individual ways count. Streams and rivers can be incomplete.
 
 Winter sports relation 15656310 uses outer ways 1157946490 and 105241457. The peak labels come from nodes 453949165, 712812583 and 712807459. Abri Orford node 10592449454 lies within building 894079851. The base building 42529030 contains locker node 4346673572. Rental node 4346673569 is in the separate building 435351533. Its label is descriptive. The three carpet labels describe location.
 

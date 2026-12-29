@@ -168,8 +168,21 @@ export function notebook({ pack, ui, onSave }) {
     ui.signal.addEventListener("abort", () => dialog.close(), { once: true });
   }
   dialog.querySelector("[type=button]").onclick = () => dialog.close();
+  /** The notes that people wrote on one day, as { title, body, target }. */
+  const written = (day) =>
+    notes()
+      .filter((n) => ui.dayOf(n.createdAt) === day)
+      .map((n) => ({
+        title: n.title,
+        body: n.body,
+        target:
+          n.targetType === "pin"
+            ? pins().find((p) => p.id === n.id)
+            : pack.find(n.targetId),
+      }));
   return {
     pins,
+    written,
     caution(f) {
       return curated.find(
         (n) => n.targetType === "offmap" && n.targetId === f.id,

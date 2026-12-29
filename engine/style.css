@@ -84,7 +84,6 @@ footer,
 nav,
 button,
 .brand,
-#looks,
 output,
 .about,
 .label,
@@ -110,7 +109,6 @@ footer {
   height: 92px;
 }
 nav,
-#looks,
 .about,
 button,
 section {
@@ -324,68 +322,6 @@ section label {
   top: -16px;
   text-shadow: 0 1px 4px #000;
 }
-#looks {
-  position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
-  gap: 12px;
-}
-#looks button {
-  position: relative;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: flex-end;
-  gap: 3px;
-  width: clamp(138px, 12.4cqw, 198px);
-  height: 88px;
-  isolation: isolate;
-  overflow: hidden;
-  border-radius: 12px;
-  border: 1px solid #fffc;
-  padding: 11px 14px;
-  box-shadow: 0 4px 20px #10092340;
-  background: #26233b;
-  font-size: 16px;
-  font-weight: 800;
-  letter-spacing: -0.35px;
-  text-shadow: 0 1px 6px #000b;
-}
-#looks button[aria-pressed="true"] {
-  outline: 2px solid var(--gold);
-  outline-offset: 3px;
-  border-color: transparent;
-}
-#looks button:hover {
-  transform: translateY(-3px);
-}
-#looks canvas {
-  z-index: -2;
-}
-#looks button:after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(transparent 24%, #131225d9);
-  z-index: -1;
-}
-#looks i {
-  position: absolute;
-  right: 9px;
-  top: 9px;
-  background: var(--gold);
-  color: #231b31;
-  padding: 3px;
-  border-radius: 50%;
-}
-#looks i svg {
-  width: 12px;
-  height: 12px;
-  stroke-width: 3;
-  margin: 0;
-}
-#looks [aria-pressed="false"] i {
-  display: none;
-}
 output {
   gap: 24px;
   text-shadow: 0 1px 5px #16122c;
@@ -558,17 +494,6 @@ output {
   footer {
     height: 70px;
   }
-  #looks {
-    width: 100%;
-    gap: 10px;
-  }
-  #looks button {
-    flex: 1;
-    height: 70px;
-    padding: 8px;
-    font-size: 14px;
-    align-items: center;
-  }
   output,
   .about {
     position: absolute;
@@ -590,11 +515,6 @@ output {
   }
   #tools {
     top: 46%;
-  }
-  #looks i {
-    right: 5px;
-    top: 5px;
-    padding: 2px;
   }
 }
 @container ski (max-width: 600px) {
@@ -629,11 +549,6 @@ output {
     letter-spacing: 0;
     padding: 4px 6px;
   }
-  #looks button {
-    font-size: 13px;
-    white-space: nowrap;
-    padding: 8px 2px;
-  }
   #warnings {
     top: 80px;
     padding: 8px 10px;
@@ -652,17 +567,10 @@ output {
   .ski-root {
     --pad: 12px;
   }
-  #looks button {
-    font-size: 12px;
-  }
 }
 @container ski (max-height: 570px) and (orientation: landscape) {
   .ski-root {
     --pad: 12px;
-  }
-  #looks button {
-    height: 49px;
-    font-size: 13px;
   }
   footer {
     height: 50px;
@@ -690,12 +598,6 @@ output {
   }
   #warnings {
     top: 72px;
-  }
-  #looks {
-    width: 65%;
-  }
-  #looks i {
-    display: none;
   }
 }
 #shade {
@@ -744,7 +646,6 @@ output {
   pointer-events: none;
 }
 #days,
-#conditions,
 #feature {
   pointer-events: auto;
   background: rgba(16, 23, 44, 0.86);
@@ -773,73 +674,9 @@ output {
   background: #ffda99;
   color: #282137;
 }
-#conditions {
-  position: absolute;
-  left: var(--pad);
-  top: calc(var(--pad) + 75px);
-  padding: 14px 16px;
-  font-size: 12px;
-  width: 254px;
-  pointer-events: none;
-}
-.stamp,
-.wxnote,
-.band {
-  font: 500 11px var(--mono);
-  letter-spacing: -0.25px;
-}
-.stamp {
-  color: #ffda99;
-}
-.skyname {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  font-size: 17px;
-  font-weight: 800;
-  letter-spacing: -0.4px;
-  margin: 5px 0 9px;
-}
-.skyname em,
-.wxnote {
-  color: #c4cee4;
-  font: 500 10px var(--mono);
-  letter-spacing: -0.3px;
-}
-.band {
-  display: grid;
-  grid-template-columns: 1fr 1.3fr 1fr 0.6fr;
-  align-items: center;
-  text-align: right;
-  line-height: 1.8;
-}
-.band span:first-child {
-  text-align: left;
-  color: #d1d9ee;
-}
-.band strong {
-  font-size: 13px;
-}
-.wxnote {
-  margin-top: 4px;
-}
-.availability,
-.sample {
-  border-top: var(--edge);
-  padding-top: 8px;
-  margin-top: 9px;
-  color: #e5ebff;
-  font-size: 10.5px;
-  letter-spacing: -0.15px;
-}
-.sample {
-  font-size: 12px;
-}
-.sample b:first-child,
 .open {
   color: #65edd0;
 }
-.sample b:last-child,
 .shut {
   color: #ff9788;
 }
@@ -851,41 +688,6 @@ output {
 }
 #warnings b:last-child {
   background: #ff3ca9;
-}
-#looks {
-  gap: 9px;
-}
-#looks button {
-  width: clamp(94px, 8.9cqw, 150px);
-  height: 72px;
-  padding: 9px;
-  font-size: 14px;
-  align-items: center;
-  white-space: nowrap;
-}
-#looks i {
-  right: 6px;
-  top: 6px;
-  padding: 2px;
-}
-#looks i svg {
-  width: 10px;
-  height: 10px;
-}
-#looks button:first-child {
-  min-width: 76px;
-}
-#looks button:first-child:before {
-  content: "";
-  display: block;
-  position: absolute;
-  top: 10px;
-  left: 10px;
-  width: 7px;
-  height: 7px;
-  border-radius: 100%;
-  background: #9ff8de;
-  box-shadow: 0 0 10px #72ffbb;
 }
 #feature {
   pointer-events: none;
@@ -1003,22 +805,8 @@ a.label:focus-visible {
   .metric strong {
     font-size: 16px;
   }
-  #looks button {
-    font-size: 13px;
-    width: 87px;
-  }
 }
 @container ski (max-width: 880px) {
-  #looks {
-    width: 100%;
-  }
-  #looks button {
-    height: 62px;
-    font-size: 13px;
-    width: auto;
-    min-width: 0;
-    padding: 6px 0;
-  }
   nav span,
   nav i {
     display: none;
@@ -1026,9 +814,6 @@ a.label:focus-visible {
   nav button {
     padding: 0;
     width: 44px;
-  }
-  #conditions {
-    top: 83px;
   }
   #warnings {
     top: 260px;
@@ -1073,37 +858,6 @@ a.label:focus-visible {
     padding: 0 11px;
     border-radius: 8px;
   }
-  #conditions {
-    top: 105px;
-    left: var(--pad);
-    width: 195px;
-    padding: 9px 11px;
-    border-radius: 12px;
-  }
-  .skyname {
-    font-size: 13px;
-    margin: 3px 0;
-  }
-  .skyname em,
-  .wxnote {
-    font-size: 8px;
-  }
-  .stamp,
-  .band {
-    font-size: 9px;
-  }
-  .band strong {
-    font-size: 10px;
-  }
-  .wxnote {
-    margin-top: 2px;
-  }
-  .availability,
-  .sample {
-    font-size: 8.6px;
-    margin-top: 4px;
-    padding-top: 5px;
-  }
   #warnings {
     top: 239px;
     max-width: none;
@@ -1111,32 +865,6 @@ a.label:focus-visible {
   }
   #warnings div {
     font-size: 9px;
-  }
-  #looks {
-    gap: 7px;
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-  #looks button,
-  #looks button:first-child {
-    width: 100%;
-    height: 42px;
-    min-width: 0;
-    font-size: 12px;
-    border-radius: 10px;
-    padding: 4px;
-  }
-  #looks button[aria-pressed="true"] {
-    outline-offset: 1px;
-  }
-  #looks i {
-    top: 4px;
-    right: 4px;
-    padding: 1px;
-  }
-  #looks i svg {
-    width: 8px;
-    height: 8px;
   }
   footer {
     height: 91px;
@@ -1169,34 +897,9 @@ a.label:focus-visible {
   }
 }
 @container ski (max-height: 610px) and (orientation: landscape) {
-  #conditions {
-    top: 64px;
-    padding: 8px;
-    width: 200px;
-  }
-  .wxnote,
-  .skyname em {
-    display: none;
-  }
-  .skyname {
-    font-size: 13px;
-    margin: 1px 0;
-  }
-  .band,
-  .stamp,
-  .band strong {
-    font-size: 9px;
-  }
   #tools {
     top: auto;
     bottom: 70px;
-  }
-  #looks {
-    width: 88%;
-    display: flex;
-  }
-  #looks button {
-    height: 43px;
   }
   footer {
     height: 45px;
@@ -1334,10 +1037,6 @@ a.label:focus-visible {
   background: white;
 }
 @container ski (min-width: 881px) and (max-width: 1100px) {
-  #looks button {
-    width: 8.9cqw;
-    font-size: 12px;
-  }
   .metric strong {
     font-size: 15px;
   }
@@ -1421,33 +1120,6 @@ a.label:focus-visible {
 #areas button[aria-pressed="true"] {
   background: #ffffff21;
   color: var(--gold);
-}
-#looks button {
-  width: clamp(83px, 7.6cqw, 128px);
-  font-size: clamp(11px, 0.98cqw, 14px);
-}
-.sample {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-.sample b:first-of-type {
-  color: #64f1c5;
-}
-.sample b:last-child {
-  color: #ffc7b5;
-}
-.previousNote,
-.statusSource {
-  font-size: 10px;
-  color: #fbdbac;
-  margin-top: 4px;
-}
-.statusSource {
-  max-width: 220px;
-}
-.statusSource a {
-  color: inherit;
 }
 #options {
   width: min(310px, 93cqw);
@@ -1588,19 +1260,6 @@ kbd {
 #lodge:not([hidden]) ~ #tools {
   visibility: hidden;
 }
-@container ski (min-width: 881px) and (max-width: 1180px) {
-  #looks {
-    gap: 6px;
-  }
-  #looks button {
-    width: 7.7cqw;
-    padding: 6px 2px;
-    font-size: 11px;
-  }
-  #looks button:first-child {
-    min-width: 54px;
-  }
-}
 @container ski (max-width: 880px) {
   #areas {
     bottom: 115px;
@@ -1612,17 +1271,6 @@ kbd {
     font-size: 11px;
     padding: 7px 10px;
   }
-  #looks {
-    display: grid;
-    grid-template-columns: repeat(8, minmax(0, 1fr));
-    gap: 6px;
-  }
-  #looks button,
-  #looks button:first-child {
-    width: 100%;
-    font-size: 11px;
-    min-width: 0;
-  }
   #feature.locked {
     top: auto !important;
     bottom: calc(var(--pad) + 162px);
@@ -1633,9 +1281,6 @@ kbd {
   }
 }
 @container ski (max-width: 700px) {
-  #looks {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
   #areas {
     bottom: 141px;
   }
@@ -1664,10 +1309,6 @@ kbd {
   #feature.locked p {
     margin: 3px 0;
   }
-  .previousNote,
-  .statusSource {
-    font-size: 8px;
-  }
 }
 @container ski (max-height: 610px) and (orientation: landscape) {
   #areas {
@@ -1675,15 +1316,6 @@ kbd {
     max-width: 70cqw;
     left: 50%;
     transform: translateX(-50%);
-  }
-  #looks {
-    display: flex;
-    width: 75%;
-    gap: 4px;
-  }
-  #looks button {
-    font-size: 10px;
-    height: 38px;
   }
   #lodge {
     top: 7px;
@@ -1730,9 +1362,6 @@ kbd {
   #areas {
     max-width: 64cqw;
   }
-  #looks {
-    left: 46%;
-  }
 }
 #lodge .dismiss {
   position: sticky;
@@ -1776,72 +1405,6 @@ a[role="button"] {
   }
 }
 
-/* Time and weather share a dock but retain independent selections. */
-#climate {
-  position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
-  bottom: 0;
-  width: min(68cqw, 940px);
-  display: grid;
-  grid-template-columns: 1.25fr 1fr;
-  gap: 16px;
-  pointer-events: auto;
-}
-#climate small {
-  display: block;
-  font: 500 10px var(--mono);
-  letter-spacing: 1.6px;
-  text-transform: uppercase;
-  margin: 0 0 6px 2px;
-  color: #fff6dc;
-  text-shadow: 0 1px 4px #001631;
-}
-#climate #looks,
-#weatherChoices {
-  display: grid;
-  position: static;
-  transform: none;
-  width: 100%;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 6px;
-}
-#climate #looks button,
-#weatherChoices button {
-  width: 100%;
-  min-width: 0;
-  height: 60px;
-  font-size: clamp(10px, 0.94cqw, 13px);
-  padding: 6px 0;
-  border-radius: 10px;
-  letter-spacing: -0.3px;
-}
-#weatherChoices {
-  grid-template-columns: repeat(6, 1fr);
-  padding: 4px;
-  gap: 2px;
-  background: #10192eea;
-  border: var(--edge);
-  border-radius: 14px;
-  backdrop-filter: blur(12px);
-}
-#weatherChoices button {
-  height: 50px;
-  gap: 4px;
-  flex-direction: column;
-  font-size: clamp(10px, 0.86cqw, 12px);
-  color: #d1dbee;
-  transition: none;
-}
-#weatherChoices button svg {
-  width: 19px;
-  height: 19px;
-  margin: 0;
-}
-#weatherChoices button:hover {
-  background: #ffffff17;
-}
-#weatherChoices button[aria-pressed="true"],
 #drop[aria-pressed="true"] {
   color: #192339;
   background: var(--gold);
@@ -2075,65 +1638,16 @@ a[role="button"] {
   padding: 11px 18px;
 }
 @container ski (max-width: 1180px) {
-  #climate {
-    width: 80cqw;
-    gap: 10px;
-  }
   #areas {
     bottom: 91px;
   }
 }
 @container ski (max-width: 880px) {
-  #climate {
-    width: 100%;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
-  }
-  #climate #looks button,
-  #weatherChoices button {
-    font-size: 10px;
-    height: 47px;
-  }
-  #weatherChoices button {
-    height: 37px;
-    gap: 1px;
-  }
-  #weatherChoices button svg {
-    width: 16px;
-    height: 16px;
-  }
   #areas {
     bottom: 110px;
   }
 }
 @container ski (max-width: 700px) and (orientation: portrait) {
-  #climate {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-  }
-  #climate small {
-    font-size: 9px;
-    margin-bottom: 3px;
-  }
-  #climate #looks {
-    gap: 5px;
-  }
-  #climate #looks button {
-    height: 39px;
-    padding: 4px 0;
-    font-size: clamp(9px, 2.42cqw, 12px);
-  }
-  #climate #looks button:first-child:before {
-    top: 5px;
-    left: 6px;
-    width: 5px;
-    height: 5px;
-  }
-  #weatherChoices button {
-    font-size: 10px;
-    height: 33px;
-  }
   #areas {
     bottom: 164px;
   }
@@ -2148,21 +1662,11 @@ a[role="button"] {
   #dropHint {
     top: 33%;
   }
-  .ski-root.dropping #conditions {
-    visibility: hidden;
-  }
   #editor :is(input, textarea, select) {
     font-size: 16px;
   }
 }
 @container ski (max-height: 610px) and (orientation: landscape) {
-  #climate {
-    width: 83%;
-    left: 47%;
-  }
-  #climate small {
-    display: none;
-  }
   #areas {
     bottom: 53px;
   }
@@ -2178,27 +1682,6 @@ a[role="button"] {
 #feature h3,
 #results button {
   overflow-wrap: anywhere;
-}
-#climate #looks {
-  grid-template-columns: 1fr 1.13fr 1fr 1.43fr 1.24fr 1fr;
-}
-@container ski (max-width: 970px) {
-  #climate #looks button {
-    font-size: clamp(8px, 2.3cqw, 10px);
-  }
-}
-@container ski (min-width: 701px) and (max-width: 1080px) {
-  #climate #looks button {
-    font-size: 9px;
-  }
-  #weatherChoices button {
-    font-size: 9px;
-  }
-}
-@container ski (max-width: 700px) and (orientation: portrait) {
-  #climate #looks button {
-    font-size: clamp(8px, 2.28cqw, 12px);
-  }
 }
 
 #key:not([hidden]) {
@@ -2490,7 +1973,6 @@ a[role="button"] {
   #options,
   #search,
   #cameras,
-  #conditions,
   #key:not([hidden]) {
     top: 118px;
   }
@@ -2498,37 +1980,8 @@ a[role="button"] {
   #cameras {
     max-height: calc(100cqh - 132px);
   }
-  #conditions {
-    width: min(232px, calc(100cqw - 134px));
-  }
-  .skyname {
-    font-size: 14px;
-  }
-  .stamp,
-  .band,
-  .skyname em,
-  .wxnote,
-  .availability {
-    font-size: 10px;
-  }
-  .band strong {
-    font-size: 11px;
-  }
   #warnings div {
     font-size: 10px;
-  }
-  #climate small {
-    font-size: 10px;
-  }
-  #climate #looks button {
-    height: 44px;
-    font-size: clamp(8px, 2.6cqw, 12px);
-  }
-  #weatherChoices {
-    padding: 2px;
-  }
-  #weatherChoices button {
-    height: 44px;
   }
   /* The map buttons reach down beside these rows on a short screen. */
   #areas {
@@ -2615,5 +2068,626 @@ a[role="button"] {
 @container ski (max-width: 345px) {
   .ski-root {
     --pad: 8px;
+  }
+}
+
+/* The weather report. On a phone it starts folded, to the sky, the two
+   temperatures and the cue. */
+#conditions {
+  --top: calc(var(--pad) + 75px);
+  position: absolute;
+  z-index: 2;
+  left: var(--pad);
+  top: var(--top);
+  display: flex;
+  flex-direction: column;
+  /* The readout stands below it, and on small maps the area buttons too. */
+  max-height: calc(100cqh - var(--top) - var(--pad) - var(--dock) - 58px);
+  width: 286px;
+  padding: 6px 16px 14px;
+  font-size: 12px;
+  line-height: 1.4;
+}
+#fold {
+  width: 100%;
+  height: 32px;
+  justify-content: space-between;
+  color: #c4cee4;
+}
+#fold:hover {
+  background: none;
+  color: #fff;
+}
+#fold i svg {
+  transition: transform 0.2s;
+  transform: rotate(180deg);
+}
+.folded #fold i svg {
+  transform: none;
+}
+.stamp {
+  color: #ffda99;
+  font: 500 11px var(--mono);
+  letter-spacing: -0.25px;
+}
+.skyname {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 5px 0 8px;
+}
+.skyname svg {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.skyname b {
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: -0.4px;
+  white-space: nowrap;
+}
+.skyname em {
+  margin-left: auto;
+  text-align: right;
+  font: 600 12px "Manrope Variable";
+  color: #dbe3f5;
+}
+#gist {
+  display: none;
+  font: 500 12px var(--mono);
+  letter-spacing: -0.3px;
+}
+.folded #gist {
+  display: block;
+}
+.folded :is(#readings, .availability, #status, #dayNotes) {
+  display: none;
+}
+#readings table {
+  width: 100%;
+  border-collapse: collapse;
+  font: 500 12px var(--mono);
+  letter-spacing: -0.4px;
+  font-variant-numeric: tabular-nums;
+}
+#readings :is(th, td) {
+  padding: 3px 0 3px 6px;
+  text-align: right;
+  white-space: nowrap;
+  font-weight: 500;
+}
+#readings th {
+  color: #b9c5dd;
+}
+#readings tr:first-child th {
+  font-size: 10px;
+}
+#readings :is(th, td):first-child {
+  padding-left: 0;
+  text-align: left;
+}
+#readings td:nth-child(2) {
+  font: 800 13px "Manrope Variable";
+}
+#estimate {
+  margin-top: 4px;
+  color: #b9c5dd;
+  font: 500 10px var(--mono);
+  letter-spacing: -0.3px;
+}
+#snowpack {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2px 8px;
+  margin: 6px 0 0;
+}
+#snowpack dt {
+  color: #d1d9ee;
+}
+#snowpack dd {
+  margin: 0;
+  text-align: right;
+  font-weight: 800;
+}
+#cue {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-top: 10px;
+  padding: 0 0 0 11px;
+  border: 1px solid #ffd28b66;
+  border-radius: 10px;
+  background: #ffd28b1f;
+  color: #ffe3b5;
+}
+#cue strong {
+  padding: 6px 0;
+  line-height: 1.25;
+}
+#why {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  font-weight: 800;
+}
+#why:hover {
+  background: none;
+}
+#why::before {
+  content: "";
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+}
+#reason {
+  position: absolute;
+  z-index: 6;
+  top: calc(100% + 8px);
+  left: -1px;
+  width: min(300px, 100cqw - 2 * var(--pad));
+  padding: 12px 14px;
+  border: var(--edge);
+  border-radius: 12px;
+  background: #1b2742;
+  box-shadow: 0 10px 34px #060c1c99;
+  color: #f3f5fb;
+  user-select: text;
+}
+#conditions ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 5px;
+}
+#reason p {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: var(--edge);
+  color: #b9c5dd;
+  font-size: 11px;
+}
+.availability,
+#status,
+#dayNotes,
+#ask {
+  margin-top: 9px;
+  padding-top: 8px;
+  border-top: var(--edge);
+}
+.count {
+  display: inline-flex;
+  gap: 5px;
+  margin-right: 14px;
+  color: #d1d9ee;
+}
+.count b {
+  color: #65edd0;
+}
+.statusSource {
+  margin-top: 3px;
+  color: #fbdbac;
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+.statusSource:first-child {
+  margin-top: 0;
+}
+.statusSource a {
+  color: inherit;
+}
+#dayNotes ul {
+  margin-top: 5px;
+}
+#more {
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+#conditions > :not(#more) {
+  flex: none;
+}
+#cue:has(#reason:not([hidden]))::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  height: 10px;
+}
+#dayNotes li {
+  overflow-wrap: anywhere;
+  color: #e5ebff;
+}
+#dayNotes button {
+  color: var(--gold);
+  font-weight: 700;
+  text-align: left;
+}
+#dayNotes p {
+  color: #c4cee4;
+  font-size: 11px;
+}
+#ask button {
+  display: block;
+  width: 100%;
+  padding: 2px 0;
+  text-align: left;
+  font-size: 12px;
+  line-height: 1.4;
+}
+#ask button:hover {
+  background: none;
+}
+#ask b {
+  color: var(--gold);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+#ask p {
+  color: #a8f3dd;
+}
+#ask p:focus {
+  outline: none;
+}
+
+/* The dock at the bottom: the time and the weather switch, and on the previous
+   day the timeline under them. `--dock` is its height, which the rows above it
+   leave free. */
+.ski-root {
+  --dock: 46px;
+}
+.ski-root.past {
+  --dock: 124px;
+}
+#climate {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: max-content;
+  height: var(--dock);
+  pointer-events: auto;
+  background: #10192ee6;
+  border: 1px solid #d7e7ff36;
+  border-radius: 15px;
+  backdrop-filter: blur(15px);
+  box-shadow: 0 6px 22px #080f2824;
+}
+.past #climate {
+  width: min(66cqw, 780px);
+  padding: 0 14px;
+}
+#when {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 44px;
+  padding: 0 4px 0 16px;
+  white-space: nowrap;
+}
+.past #when {
+  padding: 0;
+}
+#clock {
+  font-size: 16px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.past #clock {
+  min-width: 78px;
+}
+#date {
+  color: #c4cee4;
+  font-size: 12px;
+}
+#veil {
+  height: 36px;
+  margin-left: auto;
+  padding: 0 14px;
+  border-radius: 11px;
+  background: #ffffff1a;
+  font-size: 13px;
+  font-weight: 750;
+}
+#veil:hover {
+  background: #ffffff30;
+}
+#timeline {
+  --thumb: 24px;
+}
+#scrub {
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 30px;
+  margin: 0;
+  background: none;
+  cursor: grab;
+  touch-action: none;
+}
+#scrub:active {
+  cursor: grabbing;
+}
+#scrub:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 0;
+  border-radius: 12px;
+}
+#scrub::-webkit-slider-runnable-track {
+  height: 14px;
+  border: 1px solid #ffffff59;
+  border-radius: 7px;
+  background: var(--sky);
+}
+#scrub::-moz-range-track {
+  height: 12px;
+  border: 1px solid #ffffff59;
+  border-radius: 7px;
+  background: var(--sky);
+}
+#scrub::-webkit-slider-thumb {
+  appearance: none;
+  width: var(--thumb);
+  height: var(--thumb);
+  margin-top: -6px;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background: #ff9954;
+  box-shadow: 0 2px 8px #0009;
+}
+#scrub::-moz-range-thumb {
+  box-sizing: border-box;
+  width: var(--thumb);
+  height: var(--thumb);
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background: #ff9954;
+  box-shadow: 0 2px 8px #0009;
+}
+#marks {
+  position: relative;
+  height: 44px;
+}
+#marks button {
+  position: absolute;
+  top: 0;
+  left: calc(var(--thumb) / 2 + var(--at) * (100% - var(--thumb)));
+  transform: translateX(-50%);
+  flex-direction: column;
+  gap: 0;
+  min-width: 44px;
+  height: 44px;
+  padding: 6px 8px 0;
+  border-radius: 9px;
+  justify-content: flex-start;
+  font-size: 12px;
+  font-weight: 750;
+  line-height: 1.3;
+  white-space: nowrap;
+  transition: none;
+}
+#marks button::before {
+  content: "";
+  position: absolute;
+  top: -4px;
+  width: 2px;
+  height: 8px;
+  border-radius: 1px;
+  background: #fff;
+}
+#marks span {
+  color: #b9c5dd;
+  font: 500 10px var(--mono);
+  letter-spacing: -0.3px;
+}
+#marks button[aria-pressed="true"],
+#marks button[aria-pressed="true"] span {
+  color: var(--gold);
+}
+#earlier {
+  z-index: 0;
+  pointer-events: none;
+  transition: opacity 0.45s;
+}
+
+#conditions {
+  background: rgba(16, 23, 44, 0.9);
+  border: 1px solid #d7e7ff36;
+  border-radius: 15px;
+  box-shadow: 0 6px 22px #080f2824;
+}
+.ski-root.dropping #conditions {
+  visibility: hidden;
+}
+/* Rows above the dock. */
+#areas {
+  bottom: calc(var(--dock) + 10px);
+}
+@container ski (min-width: 881px) {
+  #feature.locked {
+    bottom: calc(var(--pad) + max(64px, var(--dock) + 10px));
+  }
+}
+@container ski (min-width: 881px) and (max-width: 1180px) {
+  output {
+    bottom: calc(var(--dock) + 14px);
+  }
+  .past #climate {
+    width: 100%;
+  }
+  #areas {
+    left: 50%;
+    max-width: 62cqw;
+  }
+}
+@container ski (max-width: 880px) {
+  .past #climate {
+    width: 100%;
+  }
+  output,
+  .about {
+    bottom: calc(var(--dock) + 10px);
+  }
+  #areas {
+    bottom: calc(var(--dock) + 62px);
+  }
+  #feature.locked {
+    bottom: calc(var(--pad) + var(--dock) + 10px);
+  }
+  #notes {
+    bottom: calc(var(--pad) + var(--dock) + 10px);
+    max-height: calc(100cqh - 2 * var(--pad) - var(--dock) - 10px);
+  }
+}
+@container ski (max-width: 700px) {
+  #conditions {
+    --top: 118px;
+    max-height: calc(100cqh - var(--top) - var(--pad) - var(--dock) - 112px);
+    width: min(286px, calc(100cqw - 134px));
+    padding: 0 12px 10px;
+  }
+  /* Open, it needs the width that the legend takes. */
+  #conditions:not(.folded) {
+    width: min(300px, calc(100cqw - 2 * var(--pad)));
+  }
+  .ski-root:has(#conditions:not(.folded)) #key:not([hidden]) {
+    display: none;
+  }
+  #conditions .stamp {
+    margin: 12px 30px 0 0;
+    font-size: 10px;
+    letter-spacing: -0.4px;
+  }
+  #fold {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 44px;
+    height: 44px;
+    justify-content: center;
+  }
+  #fold small {
+    display: none;
+  }
+  .past #climate {
+    padding: 0 10px;
+  }
+  #date {
+    font-size: 11px;
+  }
+  #veil {
+    height: 44px;
+  }
+  .past #veil {
+    margin-right: -6px;
+  }
+  #scrub {
+    height: 36px;
+  }
+  .ski-root.past {
+    --dock: 130px;
+  }
+  #marks button {
+    width: 46px;
+    padding-inline: 0;
+    font-size: 11px;
+    line-height: 1.2;
+    white-space: normal;
+  }
+  #marks span {
+    display: none;
+  }
+  #why {
+    width: 44px;
+    height: 44px;
+  }
+  #ask button {
+    min-height: 44px;
+  }
+  #tools,
+  .ski-root:has(#feature.locked:not(:empty)) #tools {
+    top: auto;
+    bottom: calc(var(--pad) + var(--dock) + 60px);
+    transform: none;
+  }
+}
+@container ski (max-height: 610px) and (orientation: landscape) {
+  .ski-root {
+    --dock: 40px;
+  }
+  .ski-root.past {
+    --dock: 64px;
+  }
+  #conditions {
+    --top: 64px;
+    max-height: calc(100cqh - var(--top) - var(--pad) - var(--dock) - 6px);
+    width: 250px;
+    padding: 0 10px 8px;
+  }
+  .past #climate {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 84%;
+    left: 46%;
+  }
+  #when {
+    height: 38px;
+  }
+  .past #date {
+    display: none;
+  }
+  .past #when {
+    flex: none;
+  }
+  #timeline {
+    flex: 1;
+  }
+  #scrub {
+    height: 26px;
+  }
+  #marks,
+  #marks button {
+    height: 32px;
+  }
+  #marks span {
+    display: none;
+  }
+  /* The timeline leaves no room for these. */
+  .past :is(output, #areas) {
+    display: none;
+  }
+  #tools {
+    bottom: calc(var(--pad) + var(--dock) + 10px);
+  }
+  output {
+    bottom: calc(var(--dock) + 8px);
+  }
+  #areas {
+    bottom: calc(var(--dock) + 8px);
+  }
+  .about {
+    bottom: 2px;
+  }
+  #feature.locked {
+    bottom: calc(var(--pad) + var(--dock) + 8px);
+  }
+}
+@container ski (max-width: 375px) {
+  #marks button {
+    width: 40px;
+    font-size: 10px;
   }
 }

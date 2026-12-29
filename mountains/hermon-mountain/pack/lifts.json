@@ -3,6 +3,6 @@
 "source": "OpenStreetMap contributors",
 "features": [
 {"id":"120770582","name":"Chair Lift","path":[[221,-50],[204,-40],[169,-20],[119,7],[67,36],[12,67],[-22,86],[-65,110],[-109,135],[-158,161],[-189,179]],"archetype":"double","seats":2,"detachable":false,"rise_m":83,"minutes":3.5,"estimated":true,"terminal":"plain"},
-{"id":"255080030","name":"T-Bar","path":[[238,-44],[-199,194]],"archetype":"surface","surface":"t-bar","seats":2,"detachable":false,"rise_m":82,"minutes":3.7,"estimated":true,"terminal":"plain"}
+{"id":"255080030","name":"T-Bar","path":[[238,-44],[-199,194]],"archetype":"surface","surface":"t-bar","seats":2,"detachable":false,"rise_m":82,"minutes":3.7,"estimated":true,"terminal":"plain","outOfService":"Idle for years. Its return is unconfirmed"}
 ]
 }

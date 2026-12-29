@@ -360,9 +360,9 @@ ${ribsGLSL}
     groom: snow.update,
     update(state) {
       const { trails, trees: wood, steepness: warning, water } = state.layers;
-      if (previous !== state.previous || status !== state.ops.fetchedAt) {
+      if (previous !== state.previous || status !== state.ops.version) {
         previous = state.previous;
-        status = state.ops.fetchedAt;
+        status = state.ops.version;
         // Lights stay off on runs that are closed that day.
         if (lights) {
           lights.dispose();

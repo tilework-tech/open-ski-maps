@@ -15,6 +15,13 @@ const icons = {
   peak: "m2 20 8-15 5 9 3-5 5 11zM7 11l3 2 3-2",
   angle: "M22 19H2L19 4M13 19q0-5-4-6",
   lodge: "M2 11 12 3l10 8M5 9v12h14V9m-9 12v-7h4v7",
+  Clear:
+    "M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4",
+  Moon: "M20 14.5A8.5 8.5 0 1 1 9.5 4a6.8 6.8 0 0 0 10.5 10.5Z",
+  Overcast: "M6 18a4 4 0 0 1 0-8 6 6 0 0 1 12 1 3.5 3.5 0 0 1 0 7Z",
+  Snow: "M12 2v20m-9-5L21 7M3 7l18 10M9 4l3 3 3-3M9 20l3-3 3 3M3 11l4-1-1-4m15 5-4-1 1-4M3 13l4 1-1 4m15-5-4 1 1 4",
+  Rain: "M6 14a4 4 0 0 1 0-8 6 6 0 0 1 11 1 3.5 3.5 0 0 1 1 7M8 16l-2 4m7-4-2 5m7-5-2 4",
+  Fog: "M5 6h15M2 10h14M7 14h15M3 18h15",
   focus:
     "M3 3h5M3 3v5M21 3h-5M21 3v5M3 21h5M3 21v-5M21 21h-5M21 21v-5M12 8v8M8 12h8",
 };
@@ -23,11 +30,10 @@ export const icon = (name) =>
   icons[name] +
   '"/></svg>';
 
-export const weatherIcons = [
-  "M3 12a9 9 0 0 1 17-4M21 3v6h-6M21 12a9 9 0 0 1-17 4M3 21v-6h6",
-  "M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4",
-  "M6 18a4 4 0 0 1 0-8 6 6 0 0 1 12 1 3.5 3.5 0 0 1 0 7Z",
-  "M12 2v20m-9-5L21 7M3 7l18 10M9 4l3 3 3-3M9 20l3-3 3 3M3 11l4-1-1-4m15 5-4-1 1-4M3 13l4 1-1 4m15-5-4 1 1 4",
-  "M6 14a4 4 0 0 1 0-8 6 6 0 0 1 11 1 3.5 3.5 0 0 1 1 7M8 16l-2 4m7-4-2 5m7-5-2 4",
-  "M5 6h15M2 10h14M7 14h15M3 18h15",
-];
+/** The icon for a sky, with a moon when it is clear and `style` 3, the night. */
+export const skyIcon = (weather, style) =>
+  weather === "Partly cloudy"
+    ? "Overcast"
+    : weather === "Clear" && style === 3
+      ? "Moon"
+      : weather;
