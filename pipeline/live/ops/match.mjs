@@ -38,6 +38,48 @@ function suits(name, features) {
     features.some((f) => !f.archetype || types.includes(f.archetype))
   );
 }
+const SHORT = {
+  mid: "middle",
+  ext: "extension",
+  blvd: "boulevard",
+  mtn: "mountain",
+  xcut: "crosscut",
+};
+const SECTIONS = {
+  upper: "upper",
+  middle: "middle",
+  lower: "lower",
+  headwall: "headwall",
+  haut: "upper",
+  "haut top": "upper",
+  centre: "middle",
+  bas: "lower",
+  "bas bottom": "lower",
+};
+const SECTION = Object.keys(SECTIONS)
+  .sort((a, b) => b.length - a.length)
+  .join("|");
+/** The section of a run that a name gives, first or last, and the rest of it. */
+function sectionOf(name) {
+  const [, first, rest = name, last] =
+    plain(name).match(
+      new RegExp(`^(?:(${SECTION}) )?(.+?)(?: (${SECTION}))?$`),
+    ) ?? [];
+  // "Lower Bear Upper" names two, so neither is its section.
+  if (!first === !last) return { whole: plain(name) };
+  return { section: SECTIONS[first ?? last], whole: rest };
+}
+/** A name with its section in front, such as "lower giant" for "Giant - Lower". */
+function ordered(name) {
+  const { section, whole } = sectionOf(name);
+  return section ? section + " " + whole : whole;
+}
+/** A name without the number of its lift, such as #9. */
+const numberless = (name) => name.replace(/\s*#\s*\d+\b/, "");
+/** Some maps also put the number of a run first, as in "12A Coucou". */
+const unlisted = (name) =>
+  numberless(name).replace(/^\d+[A-Z]?(?:[.\s-]+)(?=\p{L})/u, "");
+
 export const plain = (name) =>
   name
     .normalize("NFD")
@@ -45,7 +87,11 @@ export const plain = (name) =>
     .toLowerCase()
     .replace(/&/g, " and ")
     .replace(/(?<=\w{2})[’'`´](?=s\b)/g, "")
+    .replace(/\bx-cut\b/g, "xcut")
+    .replace(/^u\. /, "upper ")
+    .replace(/^l\. /, "lower ")
     .replace(/[^a-z0-9]+/g, " ")
+    .replace(/\b(?:mid|ext|blvd|mtn|xcut)\b/g, (word) => SHORT[word])
     .replace(/(?<=\w{2}) s\b/g, "s")
     .replace(/\b([tj]) bar\b/g, "$1bar")
     .replace(/\bglades\b/g, "glade")
@@ -69,8 +115,8 @@ function namesOf(features) {
 
 /**
  * Finds the feature for each row. Returns `status`, a map from feature ID to
- * whether it is open, with the names that found no feature and those whose rows
- * disagree. `aliases` maps a name in the report to a name on the map, or to
+ * whether it is open, and `groomed`, the IDs of groomed runs, with the names that
+ * found no feature and those whose rows disagree. `aliases` maps a name in the report to a name on the map, or to
  * null for something that the map leaves out on purpose.
  */
 export function matchFeatures(rows, { lifts, trails }, aliases = {}) {
@@ -81,16 +127,29 @@ export function matchFeatures(rows, { lifts, trails }, aliases = {}) {
   const joined = (name) => plain(name).replaceAll(" ", "");
   const exactly = (name, kind) => names[kind].get(plain(name));
   function loosely(name, kind) {
-    const heart = core(name, kind);
+    const heart = core(name, kind),
+      bare = numberless(name);
     const only = (rule) => {
       const found = [...names[kind]].filter(
         ([other, features]) =>
-          rule(other) && (kind === "trail" || suits(name, features)),
+          rule(other, features[0].name) &&
+          (kind === "trail" || suits(name, features)),
       );
       return found.length === 1 ? found[0][1] : undefined;
     };
     return (
       only((other) => joined(other) === joined(name)) ??
+      only((other) => ordered(other) === ordered(name)) ??
+      // One of the two leaves out its number. Two different numbers never match.
+      only((_, other) => {
+        const short = unlisted(other);
+        return (
+          (bare === name) !== (short === other) &&
+          (plain(short) === plain(bare) ||
+            core(short, kind) === core(bare, kind)) &&
+          core(bare, kind) !== ""
+        );
+      }) ??
       (heart ? only((other) => core(other, kind) === heart) : undefined)
     );
   }
@@ -106,26 +165,79 @@ export function matchFeatures(rows, { lifts, trails }, aliases = {}) {
   }
 
   const claims = new Map(),
+    sections = new Map(),
     unmatched = [];
+  const claim = (features, row, name) => {
+    for (const feature of features) {
+      const exact = plain(feature.name) === plain(name);
+      claims.set(feature.id, [
+        ...(claims.get(feature.id) ?? []),
+        { ...row, exact },
+      ]);
+    }
+  };
   for (const row of rows) {
     const alias = known.get(plain(row.name));
     if (alias === null) continue;
     const kinds = row.kind === "any" ? ["lift", "trail"] : [row.kind];
     const features = find(alias ?? row.name, kinds);
-    if (!features) unmatched.push(row.name);
-    else
-      for (const { id } of features)
-        claims.set(id, [...(claims.get(id) ?? []), row]);
+    if (features) {
+      claim(features, row, alias ?? row.name);
+      continue;
+    }
+    const { section, whole } = sectionOf(alias ?? row.name);
+    if (section && row.kind !== "lift")
+      sections.set(whole, [...(sections.get(whole) ?? []), { section, row }]);
+    else unmatched.push(row.name);
+  }
+  // A run that the map keeps whole has a status when all its sections share one.
+  for (const [whole, parts] of sections) {
+    const features = find(whole, ["trail"]),
+      rows = parts.map((part) => part.row);
+    // A map that has one of the sections keeps the rest under the plain name.
+    const isSplit = [...names.trail.keys()].some((name) => {
+      const other = sectionOf(name);
+      return other.section && other.whole === whole;
+    });
+    const shared =
+      !isSplit &&
+      new Set(parts.map((part) => part.section)).size > 1 &&
+      rows.every((row) => row.open !== null && row.open === rows[0].open);
+    if (features && shared && !features.some(({ id }) => claims.has(id)))
+      claim(
+        features,
+        {
+          name: whole,
+          open: rows[0].open,
+          groomed: rows.every((row) => row.groomed),
+        },
+        whole,
+      );
+    else unmatched.push(...rows.map((row) => row.name));
   }
   const status = new Map(),
+    groomed = new Set(),
     conflicts = new Set();
-  for (const [id, found] of claims) {
-    // A row without a clear status says nothing, so it cannot disagree.
+  for (const [id, all] of claims) {
+    // The row with the feature's own name counts alone, if there is one.
+    const own = all.filter((row) => row.exact),
+      found = own.length ? own : all;
+    // A row without a clear status says nothing, so it cannot disagree with another
+    // row of the same name. Two names may be two lifts, and then both must be clear.
+    const isOne = new Set(found.map((row) => plain(row.name))).size === 1;
+    if (!isOne && found.some((row) => row.open === null)) continue;
     const answers = new Set(
       found.map((row) => row.open).filter((open) => open !== null),
     );
     if (answers.size > 1) conflicts.add(found[0].name);
     else if (answers.size) status.set(id, [...answers][0]);
+    if (found.some((row) => row.groomed)) groomed.add(id);
   }
-  return { status, matched: claims.size, unmatched, conflicts: [...conflicts] };
+  return {
+    status,
+    groomed,
+    matched: claims.size,
+    unmatched,
+    conflicts: [...conflicts],
+  };
 }

@@ -1,0 +1,245 @@
+// Report systems that several resorts share. Each one is a part of a source, or
+// a function that makes one. See sources.mjs for the fields.
+import { centimetres, excerpt, onPage, plainText, snowfall } from "./read.mjs";
+
+/** Cell of a table row, counted from one. */
+export const cell = (n) => `td:nth-child(${n})`;
+export const table = (rows, kind, name, status, more) => ({
+  kind,
+  rows,
+  name: cell(name),
+  status: cell(status),
+  ...more,
+});
+
+/** The word of a status field. Words such as "scheduled" are no answer. */
+export const word = (status) =>
+  ({ open: true, closed: false })[status?.toLowerCase()] ?? null;
+
+/** The value that a script of the page assigns to a variable, or undefined. */
+function assigned(html, variable) {
+  const start = html.search(
+    new RegExp(variable.replaceAll(".", "\\.") + "\\s*=\\s*\\{"),
+  );
+  if (start < 0) return undefined;
+  const from = html.indexOf("{", start);
+  let depth = 0,
+    quoted = false;
+  for (let i = from; i < html.length; i++) {
+    const c = html[i];
+    if (quoted) {
+      if (c === "\\") i++;
+      else if (c === '"') quoted = false;
+    } else if (c === '"') quoted = true;
+    else if (c === "{") depth++;
+    else if (c === "}" && !--depth) return JSON.parse(html.slice(from, i + 1));
+  }
+  return undefined;
+}
+
+/**
+ * The websites of Vail Resorts. Each page holds the data for its own scripts.
+ * `area` picks one of the mountains that share a website, and `clean` cuts names.
+ */
+export function vail(
+  slug,
+  name,
+  site,
+  { area, clean, report, snow, ...more } = {},
+) {
+  const folder = `https://www.${site}/the-mountain/mountain-conditions/`;
+  const inches = (measure) =>
+    centimetres(measure?.Inches?.split("-")[0] ?? null, "in");
+  return {
+    slug,
+    provider: "vail-resorts",
+    name,
+    url: folder + (report ?? "lift-and-terrain-status.aspx"),
+    also: { snow: folder + (snow ?? "snow-and-weather-report.aspx") },
+    read(html) {
+      const feed = assigned(html, "FR.TerrainStatusFeed");
+      if (!feed) return [];
+      const here = (place) => !area || place === area,
+        named = ({ Name }) => (clean ? Name.replace(clean, "") : Name);
+      return [
+        ...feed.Lifts.filter((lift) => here(lift.Mountain)).map((lift) => ({
+          kind: "lift",
+          name: named(lift),
+          // The page lists 0 closed, 1 open, 2 on hold, 3 scheduled and 4 unknown.
+          open: [false, true][lift.Status] ?? null,
+        })),
+        ...feed.GroomingAreas.filter((part) => here(part.Name))
+          .flatMap((part) => part.Trails)
+          .map((trail) => ({
+            kind: "trail",
+            name: named(trail),
+            open: trail.IsOpen,
+            groomed: !!trail.IsGroomed,
+          })),
+      ];
+    },
+    snow(_, extra) {
+      const data = extra.snow && assigned(extra.snow, "FR.snowReportData");
+      return data
+        ? snowfall({
+            base: inches(data.BaseDepth),
+            fresh: inches(data.TwentyFourHourSnowfall),
+          })
+        : null;
+    },
+    ...more,
+  };
+}
+
+/** The resorts of Boyne. Their report pages load this file without a key. */
+export function boyne(slug, name, site, code, more) {
+  const inches = (measure) =>
+    centimetres(measure?.inches?.split("-")[0] ?? null, "in");
+  return {
+    slug,
+    provider: "boyne-resorts",
+    name,
+    url: `https://www.${site}/api/reportpal?resortName=${code}&useReportPal=true`,
+    page: `https://www.${site}/mountain-report`,
+    updated: /"updated":"(\d{4}-\d\d-\d\d)/,
+    read: (text) =>
+      JSON.parse(text).facilities.areas.area.flatMap((area) => [
+        ...(area.lifts?.lift ?? []).map((lift) => ({
+          kind: "lift",
+          name: lift.name,
+          open: word(lift.status),
+        })),
+        ...(area.trails?.trail ?? []).map((trail) => ({
+          kind: "trail",
+          name: trail.name,
+          open: word(trail.status),
+          groomed: !!trail.groomed,
+        })),
+      ]),
+    snow(text) {
+      const [place] =
+        JSON.parse(text).currentConditions.resortLocations.location;
+      return snowfall({
+        base: inches(place.baseMin ?? place.base),
+        max: inches(place.baseMax),
+        fresh: inches(place.snow24Hours),
+      });
+    },
+    notes: (text) =>
+      (JSON.parse(text).comments?.comment ?? []).map(({ text }) =>
+        excerpt(plainText(text ?? "")),
+      ),
+    ...more,
+  };
+}
+
+/** Rows of a Markdown table, by the names of its columns. */
+function markdown(text) {
+  const [head, , ...rows] = text
+    .split("\n")
+    .filter((line) => line.startsWith("|"))
+    .map((line) =>
+      line
+        .split("|")
+        .slice(1, -1)
+        .map((part) => part.trim()),
+    );
+  return rows.map((row) =>
+    Object.fromEntries(head.map((name, i) => [name, row[i]])),
+  );
+}
+/** Tables that a resort's report page offers "for AI agents crawling this page". */
+export function forAgents(slug, provider, name, site, more) {
+  const api = `https://api.${site}/api/v1/dor/agent-friendly/`;
+  const rows = (text, kind) =>
+    markdown(text ?? "").map((row) => ({
+      kind,
+      name: row.Name,
+      open: word(row.Status),
+      ...(kind === "trail" && {
+        groomed: /^groomed/.test(row["Groom Status"]),
+      }),
+    }));
+  return {
+    slug,
+    provider,
+    name,
+    url: api + "trails",
+    also: { lifts: api + "lifts", snow: api + "snow-reports" },
+    page: `https://www.${site}/the-mountain/mountain-report/`,
+    invited: true,
+    read: (text, extra) => [
+      ...rows(text, "trail"),
+      ...rows(extra.lifts, "lift"),
+    ],
+    snow: { page: "snow", base: "Base Depth", fresh: "24 Hour Total" },
+    ...more,
+  };
+}
+
+/** The dashboard of Killington and Pico. */
+export const dashboard = {
+  updated: /Updated (\w+ \d+, 20\d\d)/,
+  groups: [
+    {
+      kind: "lift",
+      rows: ".lift-row",
+      name: ".lift-name",
+      open: '[data-lift-status="open"]',
+      closed: '[data-lift-status="closed"]',
+    },
+    {
+      kind: "trail",
+      rows: '.trail-row[data-type="alpine_trail"]',
+      name: ".trail-name",
+      open: '[data-trail-status="open"]',
+      closed: '[data-trail-status="closed"]',
+      groomed: '[data-filter-values*="trail-feature::groomed"]',
+    },
+  ],
+  snow: { fresh: "24 Hour" },
+};
+
+/** A report widget with one icon for the status and one for grooming. */
+export const widget = {
+  updated: /Updated:?\s*(.{0,40})/,
+  groups: ["lift", "trail"].map((kind) => ({
+    kind,
+    rows: `.SnowReport-section--${kind}s .SnowReport-feature`,
+    name: ".SnowReport-feature-title",
+    status: ".SnowReport-item-status:not(:has(.pti-groomed))",
+    groomed: kind === "trail" ? ".pti-groomed" : undefined,
+  })),
+  snow: { base: "Base Depth", fresh: "(?:Past|Last) 24 Hours" },
+  notes: ".SnowReport-section--written, .SnowReport-section.written",
+};
+
+export const pgri = {
+  groups: [
+    { kind: "lift", name: '[data-title="Lift Name"]' },
+    {
+      kind: "trail",
+      name: '[data-title="Run Name"]',
+      groomed: /(?<!un)groomed/i,
+    },
+  ].map((group) => ({
+    ...group,
+    rows: "tr",
+    // The icon beside a closed run is a tick too, so only the class counts.
+    open: 'td[data-title="Status"].open',
+    closed: 'td[data-title="Status"].closed',
+  })),
+  snow: { base: "Current Base", fresh: "Last 24 hrs\\." },
+};
+
+export const slopeAccess = {
+  groups: ["slope", "trail"].map((name) => ({
+    kind: name === "slope" ? "lift" : "trail",
+    rows: `.${name}-access-name`,
+    name: "strong",
+    open: '.status-icon[src*="green-check"]',
+    closed: '.status-icon[src*="red-x"]',
+    clean: /:$/,
+  })),
+  snow: { base: "Base Lo", max: "Base Hi", fresh: "Snow Last 24 Hours" },
+};

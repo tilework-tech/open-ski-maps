@@ -7,10 +7,33 @@ const OPEN = word("open|opened|ouverte?s?|✅|✔️?");
 // Plans and denials: "Not open", "Open Friday", "Ouverte bientôt".
 const HEDGED = word(
   "not|never|no|non|pas|yet|encore|soon|bient[ôo]t|will|plan\\p{L}*|until|" +
+    "tomorrow|demain|scheduled|pr[ée]vue?s?|later|" +
     "jusqu\\p{L}*|reopen\\p{L}*|opening|hold|pending|partial\\p{L}*|expected|" +
     CALENDAR,
 );
 const CLOSED = word("closed?|ferm[ée]e?s?|❌");
+
+/** Leaves out every part from `open` to its end. A part without an end goes to the end. */
+function without(html, open, closing) {
+  const kept = [];
+  let at = 0;
+  for (;;) {
+    open.lastIndex = at;
+    const found = open.exec(html);
+    if (!found) return kept.join("") + html.slice(at);
+    kept.push(html.slice(at, found.index));
+    const end = closing(found);
+    end.lastIndex = open.lastIndex;
+    if (!end.test(html)) return kept.join("");
+    at = end.lastIndex;
+  }
+}
+const quiet = (html) =>
+  without(
+    without(html, /<!--/g, () => /-->/g),
+    /<(script|style|noscript|iframe)\b/gi,
+    ([, name]) => new RegExp(`</${name}\\s*>`, "gi"),
+  );
 
 /**
  * Gives `use` a page as a document and returns its answer. Scripts, styles and
@@ -27,12 +50,7 @@ export function onPage(html, use) {
   });
   try {
     return use(
-      new window.DOMParser().parseFromString(
-        html
-          .replace(/<!--[\s\S]*?-->/g, "")
-          .replace(/<(script|style|noscript|iframe)\b[\s\S]*?<\/\1>/gi, ""),
-        "text/html",
-      ),
+      new window.DOMParser().parseFromString(quiet(html), "text/html"),
     );
   } finally {
     void window.happyDOM.close();
@@ -53,20 +71,49 @@ function signs(element) {
     .concat(element.textContent)
     .join(" ");
 }
+/** What an element says to a reader, with the labels of its icons. */
+const said = (element) =>
+  [element, ...element.querySelectorAll("[title], [alt], [aria-label]")]
+    .flatMap((e) =>
+      ["title", "alt", "aria-label"].map((a) => e.getAttribute(a)),
+    )
+    .concat(element.textContent)
+    .join(" ");
 const shows = (row, selector) =>
   row.matches(selector) || !!row.querySelector(selector);
 
+/** Every piece of text in an element, in order. */
+function pieces(element) {
+  const words = [],
+    walk = (node) => {
+      for (const child of node.childNodes)
+        if (child.nodeType === 3) words.push(tidy(child.data));
+        else walk(child);
+    };
+  walk(element);
+  return words.filter(Boolean);
+}
+/** The pieces of a page with bars between them, so that labels stay apart. */
+const wordsOf = (html) => onPage(html, (page) => pieces(page.body).join(" | "));
+
+/** Whether a row says that its run was groomed. A pattern reads its words. */
+const isGroomed = (row, mark) =>
+  mark instanceof RegExp ? mark.test(pieces(row).join(" ")) : shows(row, mark);
+
 /**
- * The rows of a page, as { kind, name, open }. Each group of a source gives the
- * selectors of its rows and names, and either the element with the status
- * (`status`) or marks that only open and closed rows have (`open`, `closed`).
- * A name in several elements is a list of selectors. `clean` cuts the rest.
+ * The rows of a page, as { kind, name, open, groomed }. Each group of a source
+ * gives the selectors of its rows and names, and either the element with the
+ * status (`status`) or marks that only open and closed rows have (`open`,
+ * `closed`). A name in several elements is a list of selectors. `clean` cuts the
+ * rest. `groomed` is a mark or a pattern that only groomed runs have. `extra`
+ * holds the texts of the source's other pages.
  */
-export function readStatus(text, source) {
-  if (source.read) return source.read(text);
+export function readStatus(text, source, extra = {}) {
+  if (source.read) return source.read(text, extra);
   return onPage(text, (page) =>
-    source.groups.flatMap(({ kind, rows, name, status, open, closed, clean }) =>
-      [...page.querySelectorAll(rows)].flatMap((row) => {
+    source.groups.flatMap((group) =>
+      [...page.querySelectorAll(group.rows)].flatMap((row) => {
+        const { kind, name, status, open, closed, clean, groomed } = group;
         const label = name
           ? [name].flat().map((part) => row.querySelector(part)?.textContent)
           : [row.textContent];
@@ -77,15 +124,108 @@ export function readStatus(text, source) {
           kind,
           name: title,
           open: status
-            ? HEDGED.test(place.textContent)
+            ? HEDGED.test(said(place))
               ? null
               : verdict(OPEN.test(signs(place)), CLOSED.test(signs(place)))
             : verdict(shows(row, open), shows(row, closed)),
+          ...(groomed && { groomed: isGroomed(row, groomed) }),
         };
       }),
     ),
   );
 }
+
+// A measure such as 12, 8 - 24" or 30 cm. A number that counts hours or days is none.
+const AMOUNT = String.raw`(?<![\d.])(\d{0,4}\.?\d{1,4})(?![\d.])`,
+  UNIT = String.raw`(cm\b|in\b|inch(?:es)?\b|po\b|pouces?\b|["”″“])?`,
+  MEASURE =
+    `${AMOUNT}\\s*${UNIT}(?:\\s*(?:-|–|—|to|à)\\s*${AMOUNT})?[\\s|]*${UNIT}` +
+    String.raw`(?!\s*(?:h\b|hrs?\b|hours?|heures?|days?|jours?|ft\b|feet\b|foot\b|m\b|m[èe]tres?\b|met(?:er|re)s?\b|['’′]|%|°|\/))`;
+const GAP = String.raw`[\s:|()]*`;
+
+/** Inches or centimetres as centimetres, or null for anything but a number. */
+export function centimetres(value, unit) {
+  const number = value === "" || value === null ? NaN : Number(value);
+  if (!Number.isFinite(number) || number < 0) return null;
+  return +(number * (/^c/i.test(unit) ? 1 : 2.54)).toFixed(1);
+}
+
+/** Snow in the form that the map reads, or null when nothing is reported. */
+export function snowfall({ base, max, fresh }) {
+  // Reports show a base of zero when nobody has measured it.
+  const most = max && max > (base ?? 0) ? max : null,
+    depth = most === null ? base || null : (base ?? null);
+  if (depth === null && most === null && (fresh ?? null) === null) return null;
+  return {
+    baseDepth_cm: depth,
+    ...(most !== null && { baseMax_cm: most }),
+    snowfall24h_cm: fresh ?? null,
+  };
+}
+
+/**
+ * The depth of the snow and the snowfall of the last 24 hours. A source gives the
+ * labels beside them, as patterns: `snow: { base, max, fresh }`. `before` lists the
+ * labels that stand after their value, or is true for all of them, `unit` is the unit of bare numbers
+ * (inches, unless it says "cm"), and `page` names another page of the source.
+ */
+export function readSnow(text, { snow }, extra = {}) {
+  if (!snow) return null;
+  if (typeof snow === "function") return snow(text, extra);
+  const html = snow.page ? extra[snow.page] : text;
+  if (!html) return null;
+  const words = wordsOf(html);
+  const read = (key) => {
+    const label = snow[key];
+    if (!label) return [];
+    const isBefore = snow.before === true || !!snow.before?.includes(key);
+    const parts = [MEASURE, `(?<![\\p{L}\\d])(?:${label})(?!\\p{L})`];
+    const pattern = (isBefore ? parts : parts.reverse()).join(GAP);
+    const found = words.match(new RegExp(pattern, "iu"));
+    if (!found) return [];
+    const [, low, unit, high, unitAfter] = found,
+      used = unitAfter ?? unit ?? snow.unit ?? "in";
+    return [centimetres(low, used), high ? centimetres(high, used) : null];
+  };
+  const [base, high] = read("base"),
+    [most] = read("max"),
+    [fresh] = read("fresh");
+  return snowfall({ base, max: most ?? high, fresh });
+}
+
+/** Notes are quoted in part, with a link to the report that holds them. */
+const LONGEST_NOTE = 300,
+  MOST_NOTES = 2;
+export function excerpt(text) {
+  const note = tidy(text.replace(/\[[^[\]]*\]/g, " "));
+  if (note.length <= LONGEST_NOTE) return note;
+  const start = note.slice(0, LONGEST_NOTE - 2),
+    end = Math.max(
+      ...[". ", "! ", "? "].map((stop) => start.lastIndexOf(stop)),
+    );
+  return (
+    (end > 60 ? start.slice(0, end + 1) : start.replace(/\s\S*$/, "")) + " …"
+  );
+}
+/** What the resort says about the day. `notes` is a selector or a function. */
+export function readNotes(text, { notes }, extra = {}) {
+  if (!notes) return [];
+  const found =
+    typeof notes === "function"
+      ? notes(text, extra)
+      : onPage(text, (page) =>
+          [...page.querySelectorAll(notes)].map((e) => e.textContent),
+        );
+  return found
+    .map(excerpt)
+    .filter((note) => /\p{L}/u.test(note))
+    .slice(0, MOST_NOTES);
+}
+/** The words of a piece of HTML, with a space where a tag was. */
+export const plainText = (html) =>
+  onPage(html.replace(/<(?:br|\/p|\/li|\/h\d|\/div)\b/gi, " $&"), (page) =>
+    tidy(page.body.textContent),
+  );
 
 /** The data that a Next.js page carries for its own scripts. */
 export const nextData = (html) =>

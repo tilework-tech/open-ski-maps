@@ -8,50 +8,34 @@
 // - `page`: where to send people, when `url` is a widget or data file.
 // - `aliases`: names in the report that differ from the map, or null for
 //   something that the map does not show. Never guess one.
-import { nextData, onPage, tidy, verdict, wording } from "./read.mjs";
-
-// Cell of a table row, counted from one.
-const cell = (n) => `td:nth-child(${n})`;
-const table = (rows, kind, name, status, more) => ({
-  kind,
-  rows,
-  name: cell(name),
-  status: cell(status),
-  ...more,
-});
-
-// Report widgets that several resorts embed.
-const widget = {
-  updated: /Updated:?\s*(.{0,40})/,
-  groups: ["lift", "trail"].map((kind) => ({
-    kind,
-    rows: `.SnowReport-section--${kind}s .SnowReport-feature`,
-    name: ".SnowReport-feature-title",
-    status: ".SnowReport-item-status",
-  })),
-};
-const pgri = {
-  groups: [
-    { kind: "lift", name: '[data-title="Lift Name"]' },
-    { kind: "trail", name: '[data-title="Run Name"]' },
-  ].map((group) => ({
-    ...group,
-    rows: "tr",
-    // The icon beside a closed run is a tick too, so only the class counts.
-    open: 'td[data-title="Status"].open',
-    closed: 'td[data-title="Status"].closed',
-  })),
-};
-const slopeAccess = {
-  groups: ["slope", "trail"].map((name) => ({
-    kind: name === "slope" ? "lift" : "trail",
-    rows: `.${name}-access-name`,
-    name: "strong",
-    open: '.status-icon[src*="green-check"]',
-    closed: '.status-icon[src*="red-x"]',
-    clean: /:$/,
-  })),
-};
+// - `also`: more pages, such as one for the snow, by name. They may fail.
+// - `groomed`: in a group, the mark or the words of a groomed run.
+// - `snow`: the labels of the depth and the snowfall. See readSnow in read.mjs.
+// - `notes`: the elements that hold the resort's own words about the day.
+// - `invited`: the resort's page offers this address to programs.
+import {
+  boyne,
+  cell,
+  dashboard,
+  forAgents,
+  pgri,
+  slopeAccess,
+  table,
+  vail,
+  widget,
+  word,
+} from "./platforms.mjs";
+import {
+  centimetres,
+  nextData,
+  onPage,
+  plainText,
+  readStatus,
+  snowfall,
+  tidy,
+  verdict,
+  wording,
+} from "./read.mjs";
 
 const texts = (page, selector) =>
   [...page.querySelectorAll(selector)].map((element) => {
@@ -102,9 +86,6 @@ const marks = (names, open, closed) => (text) =>
       },
     );
   });
-/** The word of a status field. Words such as "scheduled" are no answer. */
-const word = (status) => ({ open: true, closed: false })[status] ?? null;
-
 /** Names that the report and the map spell differently. A person checked each one. */
 const spellings = {
   "bolton-valley": {
@@ -197,6 +178,154 @@ const spellings = {
   "white-hills": {
     "mcbride's hill": "MacBrides Hill",
   },
+  stowe: {
+    "Over Easy Gondola": "Over Easy Transfer Gondola",
+    "Main St. Headwall": "Main Street Headwall",
+  },
+  "mount-sunapee": { "Hawes Hideout": "Hawes's Hideout" },
+  attitash: {
+    Ammonoosuc: "Ammonousuc",
+    "Wildfred's Gawm": "Wilfred's Gawm",
+    "Crawfords Path": "Crawford Path",
+  },
+  wildcat: {
+    "Al's Folly": "Alls-Folly",
+    "The Chute": "The-Chutes",
+    "Hainsville Pass": "Hainesville Pass",
+  },
+  "hunter-mountain": {
+    "20th Century (C Lift)": "20th Century Quad",
+    "Bleeker Street": "Bleecker Street",
+  },
+  "jack-frost": { "Snow Chute": "Sno Chute" },
+  roundtop: {
+    "Upper Lafayette": "Upper Lafeyette Leap",
+    "Lower Lafayette": "Lower Lafeyette Leap",
+    "Palisades Glades": "Palisade Glade",
+  },
+  "seven-springs": { "Philips Run": "Phillip's Run" },
+  "laurel-mountain": { "Heagan's Cut": "Hegan's Cut" },
+  sugarloaf: {
+    "#3 T-Bar/Bateau": "Bateau T-Bar",
+    Hayburner: "Hayburnder",
+    "Hard Tack": "Hard Track",
+  },
+  "pleasant-mountain": {
+    "Li'l Pine Beginner Carpet": "Li'l Pine",
+    "Lower Kancamagus": "Lower Kancamangus",
+    "Upper Kanc": "Upper Kancamangus",
+  },
+  killington: {
+    "Skyeship Express Gondola Stage I": "Skyeship Express Gondola Stage 1",
+    "Skyeship Express Gondola Stage II": "Skyeship Express Gondola Stage 2",
+  },
+  "mt-bachelor": { "Beverly Hills": "Beverley Hills" },
+  "bretton-woods": {
+    "Skyway Gondola": "Bretton Woods Skyway Gondola",
+    Carroll: "Carrol",
+    "McIntire's Ride": "Mcintyre's Ride",
+    "Minahan's Ridge": "Minhan Ridge",
+    Agassiz: "Aggassiz",
+    "Lizzie Bourne Glade": "Lizzie Borne Glades",
+    "Stickney's Escape": "Stickney Escape",
+    "Lazy Man": "Lazy Man's",
+    "Mount Stickney Glade #1": "Stickney 1",
+    "Mount Stickney Glade #2": "Stickney 2",
+    "Mount Stickney Glade #3": "Stickney 3",
+    "Mount Stickney Glade #4": "Stickney 4",
+    "Mount Stickney Glade #5": "Stickney 5",
+  },
+  "mount-abram": {
+    "Snidely Whiplash": "Snidley Whiplash",
+    Egomaineah: "Egomainieh",
+    "Lower Fractured Fairytales": "Lower Fractured Fairy Tails",
+    "Lower Zephyr": "Lower Zephyr's",
+    "Maine T-Bar": "Maine T",
+  },
+  "berkshire-east": { "T-Bar Express Quad": "T-Bar Express" },
+  "windham-mountain": { "Upper Wall Street": "Upper Wall ST" },
+  "greek-peak": {
+    Visions: "Lift 1A - Visions Express",
+    "Crisaen Way": "Crisean Way",
+    Thantos: "Thanatos",
+    "Down & Dirty": "Down n' Dirty",
+  },
+  "kissing-bridge": {
+    "Crazy Eights": "Crazy 8's",
+    World: "World Chair",
+    "Surface Lift (Magic Carpet)": "Magic Carpet",
+  },
+  plattekill: { "Shredded Mozzarella": "Shredded Mozzeralla" },
+  "elk-mountain": {
+    "East Chair (Double) B": "Lift B East Chair",
+    "East Chair (Double) C": "Lift C East Chair",
+    "Middle Chair (Double) D": "Lift D Middle Chair",
+    "North Chair (Double) E": "Lift E North Chair",
+    "North Chair (Quad) F": "Lift F North Chair",
+    "Stompin' Grounds Terrain Park": "Stomping Grounds Terrain Park",
+  },
+  "station-touristique-stoneham": {
+    "Le Tapis Magique": "B-Tapis magique",
+    "Le Mille-Pattes": "C-Tapis magique",
+  },
+  "mont-sutton": {
+    "IV Ouest": "IV OW",
+    Starlet: "3 Startlet",
+    "Dou-de-Lom": "Dou-le-lom",
+  },
+  bromont: {
+    "#4 Télésiège sextuple et télécabines - L'Express du Village":
+      "4 (L'Express du Village)",
+    "#6 Télésiège quadruple - L'Express des Épinettes":
+      "6 (Express des Épinettes)",
+    "#2 Télésiège quadruple du Mont Soleil": "2 (Mt Soleil)",
+    "#9 Télésiège quadruple des Cantons": "9 (Versant des Cantons)",
+    "#7 Télésiège quadruple du Midi": "7 (Versant du Midi)",
+    "#8 Télésiège double de la Côte Ouest": "8 (Versant de la Côte Ouest)",
+    "Max Parrot": "Max Perrot",
+    Pittsburgh: "Pittsburg",
+    Hawkesbury: "Hawksbury",
+  },
+  "owls-head": { Kamikazee: "Kamikaze" },
+  "station-touristique-du-massif-du-sud": { "La Familiale": "La Familliale" },
+  "ski-garceau": {
+    "Chiquita II": "Chiquita 2",
+    "Chiquita III": "Chiquita 3",
+    "Casse gueule I": "Casse-gueule 1",
+    "Casse gueule II": "Casse-gueule 2",
+    "Casse gueule III": "Casse-Gueule 3",
+    "Cap romain I": "Cap Romain 1",
+    "Cap romain II": "Cap Romain 2",
+    "Cap romain III": "Cap Romain 3",
+  },
+  "ski-la-reserve": { "Familiale haut": "Familliale haut" },
+  "horseshoe-valley": {
+    Bushwacker: "Bushwhacker",
+    "Copeland Express 6 Person Chair": "Copeland Express",
+  },
+  "snow-valley": { pennys: "Penny's Lane", "recken run": "Reckon Run" },
+  "mammoth-mountain": {
+    "Broadway Express 1": "Broadway Express",
+    "Stump Alley Express 2": "Stump Alley Express",
+    "Face Lift Express 3": "Face Lift Express",
+    "Roller Coaster Express 4": "Roller Coaster Express",
+    "Unbound Express 6": "Unbound Express",
+    "Cloud Nine Express 9": "Cloud Nine Express",
+    "Gold Rush Express 10": "Gold Rush Express",
+    "Discovery Express 11": "Discovery Express",
+    "Eagle Express 15": "Eagle Express",
+    "Canyon Express 16": "Canyon Express",
+    "Schoolyard Express 17": "Schoolyard Express",
+    "High 5 Express": "High Five Express",
+    "Comin' Thru": "Commin Through",
+    "St. Moritz": "Saint Moritz",
+    "Kiwi Flats": "Kiwi Flat",
+  },
+  bryce: {
+    "Lift One": "Chairlift #1",
+    "Lift Two": "Chairlift #2",
+    "Bunny Slope": "Bunny",
+  },
 };
 
 export const sources = [
@@ -205,6 +334,7 @@ export const sources = [
     slug: "smugglers-notch",
     name: "Smugglers’ Notch Resort",
     url: "https://www.smuggs.com/conditions/winter-report/",
+    snow: { base: "Man-Made Snow Depth" },
     groups: [
       {
         kind: "any",
@@ -212,6 +342,7 @@ export const sources = [
         name: ".facility-report_title",
         status: ".facility-report_status",
         clean: /\s+open \d.*$/i,
+        groomed: '[title="Groomed"]',
       },
     ],
     aliases: {
@@ -230,6 +361,7 @@ export const sources = [
     slug: "burke",
     name: "Burke Mountain",
     url: "https://www.skiburke.com/the-mountain/weather-conditions",
+    snow: { base: "Base Depth", before: true },
     groups: [
       {
         kind: "lift",
@@ -275,6 +407,7 @@ export const sources = [
         rows: ".node--type-lift-trail",
         name: ".title",
         status: ".status",
+        groomed: /\bGroomed/,
       },
     ],
     aliases: {
@@ -309,6 +442,7 @@ export const sources = [
             : trailStatus.includes("pendingInspection")
               ? null
               : false,
+          groomed: trailStatus.includes("groomed"),
         })),
       ];
     },
@@ -388,13 +522,25 @@ export const sources = [
         ["lift", lifts],
         ["trail", trailsByName],
       ].flatMap(([kind, features]) =>
-        Object.values(features).map(({ name, openingStatus }) => ({
-          kind,
-          name,
-          open: { OPEN: true, CLOSED: false }[openingStatus] ?? null,
-        })),
+        Object.values(features).map(
+          ({ name, openingStatus, groomingStatus }) => ({
+            kind,
+            name,
+            open: { OPEN: true, CLOSED: false }[openingStatus] ?? null,
+            groomed: groomingStatus === "GROOMED",
+          }),
+        ),
       );
     },
+    snow(text) {
+      const { snowTotalDepth: depth, freshSnowFallDepth24H: fresh } =
+        JSON.parse(text).data.snow;
+      return snowfall({
+        base: centimetres(depth.value, depth.unit),
+        fresh: centimetres(fresh.value, fresh.unit),
+      });
+    },
+    notes: (text) => [plainText(JSON.parse(text).data.mountainReport ?? "")],
   },
   {
     slug: "titcomb-mountain",
@@ -409,6 +555,7 @@ export const sources = [
     slug: "big-rock-mountain",
     name: "Big Rock Mountain",
     url: "https://bigrockmaine.com/mountain/trail-report/",
+    snow: { base: "Base Depth", fresh: "Past 24 Hours?" },
     groups: [table("tr", "any", 2, 4)],
     aliases: {
       "Quad Chair": "Sunrise Quad",
@@ -433,6 +580,7 @@ export const sources = [
     slug: "otis-ridge",
     name: "Otis Ridge",
     url: "https://otisridge.com/conditions/",
+    snow: { base: "Base" },
     updated: /updated:?\s*(.{0,60})/i,
     groups: [table("tr", "any", 1, 2)],
   },
@@ -452,9 +600,11 @@ export const sources = [
           kind,
           name: Name,
           open: Status.Open,
+          groomed: !!Status.Grooming,
         })),
       );
     },
+    notes: (text) => [plainText(JSON.parse(text).Report.DailyMessage ?? "")],
   },
   {
     slug: "mohawk-mountain",
@@ -478,6 +628,7 @@ export const sources = [
     slug: "powder-ridge",
     name: "Powder Ridge Mountain Park & Resort",
     url: "https://powderridgepark.com/trail-report/",
+    snow: { base: "Base Depth" },
     groups: [
       {
         kind: "any",
@@ -523,7 +674,15 @@ export const sources = [
     slug: "holiday-valley",
     name: "Holiday Valley",
     url: "https://www.holidayvalley.com/snow-report/",
-    groups: [{ kind: "any", rows: ".grid-item", status: ".status-icon" }],
+    snow: { base: "Base", fresh: "Past 24 Hrs" },
+    groups: [
+      {
+        kind: "any",
+        rows: ".grid-item",
+        status: ".status-icon",
+        groomed: 'img[src*="Groomed"]',
+      },
+    ],
     aliases: {
       "Mardi Gras 6": "Mardi Gras Six Xpress",
       "Woodstock Lower": "Lower Woodstock",
@@ -552,7 +711,7 @@ export const sources = [
     slug: "swain-ski-snowboard",
     name: "Swain Resort",
     url: "https://swain.com/trail-report/",
-    groups: [table("tr", "any", 1, 2)],
+    groups: [table("tr", "any", 1, 2, { groomed: /\bgroomed/i })],
   },
   {
     slug: "west-mountain",
@@ -609,6 +768,7 @@ export const sources = [
     slug: "tussey-mountain",
     name: "Tussey Mountain",
     url: "https://tusseymountain.com/mountain-stats",
+    snow: { base: "Base" },
     groups: [table("tr", "any", 1, 3)],
   },
   {
@@ -649,6 +809,7 @@ export const sources = [
     slug: "appalachian-mountain",
     name: "Appalachian Ski Mountain",
     url: "https://appskimtn.com/slope-report",
+    snow: { base: "Base Depth" },
     updated: /Last Updated:?\s*(.{0,60})/i,
     groups: [
       {
@@ -698,6 +859,7 @@ export const sources = [
     slug: "cataloochee",
     name: "Cataloochee Ski Area",
     url: "https://cataloochee.com/the-mountain/snow-report/",
+    snow: { base: "Base", before: true },
     updated: /Updated: (\d+\/\d+\/20\d\d)/,
     groups: ["lift", "trail"].map((kind) => ({
       ...table(`.${kind}s-table tr`, kind, 1, 2),
@@ -720,6 +882,7 @@ export const sources = [
     slug: "belle-neige",
     name: "Belle Neige",
     url: "https://belleneige.com/ski-et-planche/conditions/",
+    snow: { fresh: "24H", unit: "cm" },
     updated: /mises à jour:\s*(.{0,20})/,
     dayFirst: true,
     read: pairs(".mfn-list-desc, .title", /\s*\(.*\)$/),
@@ -743,6 +906,7 @@ export const sources = [
     slug: "centre-de-ski-le-relais",
     name: "Le Relais",
     url: "https://www.skirelais.com/hiver/pistes-conditions-de-neige/",
+    snow: { fresh: "24h", unit: "cm" },
     updated: /Conditions de neige\s*(\d+ \S+ 20\d\d)/,
     groups: [
       {
@@ -763,6 +927,7 @@ export const sources = [
       rows: ".node--type-" + kind,
       name: ".title .m-t-0",
       status: ".status",
+      groomed: '.condition-icon[title="Damée"]',
       clean: /\s*\(sous-bois\)$/i,
     })),
   },
@@ -770,6 +935,7 @@ export const sources = [
     slug: "petit-chamonix",
     name: "Petit Chamonix",
     url: "https://petitchamonix.com/2026/conditions-des-pentes/",
+    snow: { base: "Profondeur de la base" },
     updated: /MISE À JOUR LE : (\S+)/,
     groups: [
       {
@@ -802,6 +968,7 @@ export const sources = [
         name: ".name",
         open: '[data-open-day="true"]',
         closed: '[data-open-day="false"]',
+        groomed: '[data-groomed="true"]',
       },
     ],
   },
@@ -809,6 +976,7 @@ export const sources = [
     slug: "mont-grand-fonds",
     name: "Mont Grand-Fonds",
     url: "https://montgrandfonds.com/fr/live",
+    snow: { fresh: "Neige 24h", unit: "cm" },
     updated: /Conditions pour le (.{0,40})/,
     groups: [
       {
@@ -858,6 +1026,7 @@ export const sources = [
     slug: "mont-rigaud",
     name: "Mont Rigaud",
     url: "https://montrigaud.com/conditions/",
+    snow: { fresh: "24h", unit: "cm" },
     groups: [
       {
         kind: "any",
@@ -875,6 +1044,7 @@ export const sources = [
     slug: "mont-ste-marie",
     name: "Mont Ste-Marie",
     url: "https://montstemarie.com/pages/conditions",
+    snow: { fresh: "New Snow \\(24hrs\\)", unit: "cm" },
     groups: [table("tr", "any", 2, 3)],
   },
   {
@@ -903,6 +1073,7 @@ export const sources = [
     slug: "ski-montcalm",
     name: "Ski Montcalm",
     url: "https://skimontcalm.com/conditions-en-montagne/",
+    snow: { fresh: "Dernier 24h", unit: "cm" },
     groups: [
       {
         kind: "any",
@@ -975,6 +1146,7 @@ export const sources = [
     slug: "station-touristique-val-saint-come",
     name: "Val Saint-Côme",
     url: "https://www.valsaintcome.com/conditions-et-horaire",
+    snow: { fresh: "Depuis 24 h", unit: "cm" },
     groups: [
       {
         kind: "any",
@@ -1032,6 +1204,7 @@ export const sources = [
     slug: "glen-eden",
     name: "Glen Eden",
     url: "https://gleneden.on.ca/at-glen-eden/slope-conditions/",
+    snow: { base: "Base Depth", unit: "cm" },
     groups: [
       {
         kind: "any",
@@ -1051,6 +1224,11 @@ export const sources = [
     slug: "mount-dufour",
     name: "Mount Dufour",
     url: "https://www.mountdufour.com/index.php/the-mountain/ski-conditions",
+    snow: {
+      base: "Snow Base",
+      fresh: "New Snow \\(Last 24 Hours\\)",
+      unit: "cm",
+    },
     groups: [table("tr", "any", 1, 2)],
     aliases: {
       "Quad Lift": "Quad Chair",
@@ -1061,6 +1239,11 @@ export const sources = [
     slug: "mount-evergreen",
     name: "Mount Evergreen",
     url: "https://www.skikenora.ca/downhill/",
+    snow: {
+      base: "Base depth",
+      fresh: "New snow \\(24 h\\)",
+      unit: "cm",
+    },
     updated: /Updated: (\w+, \w+ \d+)/,
     groups: [
       // The table of runs has a column for the color, and that of lifts has not.
@@ -1083,6 +1266,7 @@ export const sources = [
     slug: "mansfield-ski-club",
     name: "Mansfield Ski Club",
     url: "https://www.mansfieldskiclub.com/ski-conditions/",
+    snow: { base: "Base Depth", unit: "cm" },
     read: lines("p", /^(.+?)\s*[–-]\s*(open|closed)$/i),
   },
   {
@@ -1127,7 +1311,7 @@ export const sources = [
     slug: "marble-mountain",
     name: "Marble Mountain",
     url: "https://skimarble.com/terrain-status/",
-    groups: [table("tr", "trail", 1, 3)],
+    groups: [table("tr", "trail", 1, 3, { groomed: /\bgroomed/i })],
   },
   {
     slug: "white-hills",
@@ -1157,6 +1341,7 @@ export const sources = [
         rows: ".jet-listing-grid__item",
         name: "p",
         status: ".e-child > .e-child:last-child p",
+        groomed: /(?<!non[ -])damée/i,
       },
     ],
   },
@@ -1188,6 +1373,7 @@ export const sources = [
     slug: "sugarloaf-provincial-park",
     name: "Sugarloaf Provincial Park",
     url: "https://parcsugarloafpark.ca/conditions/",
+    snow: { fresh: "24 Hours", unit: "cm" },
     updated: /Last Updated:?\s*(.{0,60})/i,
     groups: [
       {
@@ -1195,12 +1381,545 @@ export const sources = [
         rows: "tr",
         name: ".conditions__table__title > span",
         status: ".conditions__table__status_inline",
+        groomed: /\bGroomed/,
         clean: /^\d+[A-Z]?\./,
       },
     ],
     aliases: {
       Beginner: "Débutant",
     },
+  },
+  // Vail Resorts
+  vail("stowe", "Stowe Mountain Resort", "stowe.com", {
+    report: "terrain-and-lift-status.aspx",
+  }),
+  vail("okemo", "Okemo Mountain Resort", "okemo.com"),
+  vail("mount-snow", "Mount Snow", "mountsnow.com", {
+    snow: "weather-report.aspx",
+  }),
+  vail("mount-sunapee", "Mount Sunapee", "mountsunapee.com"),
+  vail("attitash", "Attitash Mountain Resort", "attitash.com"),
+  vail("wildcat", "Wildcat Mountain", "skiwildcat.com"),
+  vail("crotched-mountain", "Crotched Mountain", "crotchedmtn.com"),
+  vail("hunter-mountain", "Hunter Mountain", "huntermtn.com"),
+  vail("jack-frost", "Jack Frost", "jfbb.com", { area: "Jack Frost" }),
+  vail("big-boulder-ski-resort-area", "Big Boulder", "jfbb.com", {
+    area: "Big Boulder",
+  }),
+  vail("liberty", "Liberty Mountain Resort", "libertymountainresort.com"),
+  vail("roundtop", "Roundtop Mountain Resort", "skiroundtop.com"),
+  vail("whitetail", "Whitetail Resort", "skiwhitetail.com"),
+  vail("seven-springs", "Seven Springs", "7springs.com"),
+  vail("hidden-valley", "Hidden Valley", "hiddenvalleyresort.com"),
+  vail("laurel-mountain", "Laurel Mountain", "laurelmountainski.com"),
+  vail("boston-mills", "Boston Mills", "bmbw.com", {
+    area: "Boston Mills",
+    clean: / - Boston Mills$/,
+  }),
+  vail("brandywine", "Brandywine", "bmbw.com", {
+    area: "Brandywine",
+    clean: / - Brandywine$/,
+  }),
+  vail("breckenridge", "Breckenridge", "breckenridge.com", {
+    report: "terrain-and-lift-status.aspx",
+  }),
+  // Boyne
+  boyne("sugarloaf", "Sugarloaf", "sugarloaf.com", "sl"),
+  boyne("sunday-river", "Sunday River", "sundayriver.com", "sr"),
+  boyne("loon", "Loon Mountain Resort", "loonmtn.com", "loon"),
+  boyne("pleasant-mountain", "Pleasant Mountain", "pleasantmountain.com", "pm"),
+  // Killington and Pico
+  {
+    slug: "killington",
+    name: "Killington Resort",
+    url: "https://www.killington.com/lifts-and-trails-status",
+    ...dashboard,
+  },
+  {
+    slug: "pico",
+    provider: "killington",
+    name: "Pico Mountain",
+    url: "https://picomountain.com/lifts-and-trails-status",
+    ...dashboard,
+  },
+  // The West
+  {
+    slug: "mammoth-mountain",
+    provider: "alterra",
+    name: "Mammoth Mountain",
+    // The report page names this feed. It needs no key.
+    url: "https://www.mtnpowder.com/feed?resortId=60",
+    page: "https://www.mammothmountain.com/on-the-mountain/mountain-report",
+    read: (text) =>
+      JSON.parse(text).MountainAreas.flatMap((area) => [
+        ...area.Lifts.map((lift) => ({
+          kind: "lift",
+          name: lift.Name,
+          open: word(lift.StatusEnglish),
+        })),
+        ...area.Trails.map((trail) => ({
+          kind: "trail",
+          name: trail.Name,
+          open: word(trail.StatusEnglish),
+          groomed: trail.Grooming === "Yes",
+        })),
+      ]),
+    snow(text) {
+      const { BaseArea: base, SnowBaseRangeCM: range } =
+        JSON.parse(text).SnowReport;
+      const [low, high] = range.split(" - ").map((n) => centimetres(n, "cm"));
+      return snowfall({
+        base: low,
+        max: high,
+        fresh: centimetres(base.Last24HoursCm, "cm"),
+      });
+    },
+    notes: (text) => [plainText(JSON.parse(text).SnowReport.Report ?? "")],
+  },
+  forAgents("mt-bachelor", "powdr", "Mt. Bachelor", "mtbachelor.com"),
+  forAgents("snowbird", "snowbird", "Snowbird", "snowbird.com"),
+  {
+    slug: "jackson-hole",
+    name: "Jackson Hole Mountain Resort",
+    url: "https://www.jacksonhole.com/api/all.json",
+    page: "https://www.jacksonhole.com/mountain-report",
+    read(text) {
+      const { lifts, trails } = JSON.parse(text);
+      return [
+        ["lift", lifts],
+        ["trail", trails],
+      ].flatMap(([kind, features]) =>
+        Object.values(features).map((f) => ({
+          kind,
+          name: f.name,
+          open: word(f.openingStatus),
+          ...(kind === "trail" && {
+            groomed: /^groomed/i.test(f.groomingStatus ?? ""),
+          }),
+        })),
+      );
+    },
+    snow(text) {
+      const { totalSnowDepth: depth, newSnowLast24H: fresh } =
+        JSON.parse(text).snow.midMountain;
+      return snowfall({
+        base: centimetres(depth?.value, depth?.unit),
+        fresh: centimetres(fresh?.value, fresh?.unit),
+      });
+    },
+    notes: (text) => [plainText(JSON.parse(text).snow.detail ?? "")],
+  },
+  // More of the East
+  {
+    slug: "bromley",
+    name: "Bromley",
+    url: "https://bromley.com/snow-report",
+    // The page lists lifts only. The colors are those of its own legend.
+    groups: [
+      {
+        kind: "lift",
+        rows: ".basis-full:has(> .flex svg)",
+        open: 'path[fill="#6A9769"]',
+        closed: 'path[fill="#A6002D"]',
+      },
+    ],
+  },
+  {
+    slug: "ski-sundown",
+    name: "Ski Sundown",
+    url: "https://skisundown.com/the-mountain/mountain-information/conditions-report/",
+    groups: [
+      {
+        kind: "any",
+        rows: ".row:has(> .col-trail-name)",
+        name: ".col-trail-name",
+        open: '.col-open-closed img[alt="yes"]',
+        closed: '.col-open-closed img[alt="no"]',
+      },
+    ],
+  },
+  {
+    slug: "bryce",
+    name: "Bryce Resort",
+    url: "https://bryceresort.com/mountain-info/conditions",
+    groups: ["lift", "trail"].map((kind) => ({
+      kind,
+      rows:
+        kind === "lift"
+          ? "#lift-status .table-data:not(#ski-trails *)"
+          : "#ski-trails .table-data",
+      name: "h6",
+      open: '[id="OpenIcon"]',
+      closed: '[id="ClosedIcon"]',
+    })),
+  },
+  {
+    slug: "bretton-woods",
+    name: "Bretton Woods",
+    url: "https://www.brettonwoods.com/snow-trail-report/",
+    groups: [
+      {
+        kind: "any",
+        rows: ".trail-reports__table-item",
+        name: ".trail-reports__table-item--name",
+        clean: /\s*\((?:[A-Z ]{2,}|Ski School Only)\)$/,
+        open: '[data-status="open"]',
+        closed: '[data-status="closed"]',
+      },
+    ],
+    snow: { base: "Base Depth", fresh: "24 Hour Snowfall", before: ["fresh"] },
+  },
+  {
+    slug: "cranmore",
+    name: "Cranmore Mountain Resort",
+    url: "https://cranmore.com/snow-report",
+    groups: [
+      {
+        kind: "any",
+        rows: ".row[id]",
+        name: ".col:first-child",
+        status: ".status",
+        groomed: /\bgroomed/i,
+      },
+    ],
+  },
+  {
+    slug: "mount-abram",
+    name: "Mt. Abram",
+    url: "https://www.mtabram.com/winter/mountain-report/",
+    groups: [
+      {
+        kind: "any",
+        rows: ".g-cols:has(> .trail-title)",
+        name: ".trail-title",
+        status: ".w-post-elm-value",
+        groomed: /\bYes\s*$/i,
+      },
+    ],
+  },
+  {
+    slug: "berkshire-east",
+    name: "Berkshire East",
+    url: "https://berkshireeast.com/winter/mountain-conditions",
+    groups: [
+      {
+        kind: "any",
+        rows: '[class^="col-"]:has(.fa-check, .fa-remove)',
+        open: ".fa-check",
+        closed: ".fa-remove",
+        groomed: 'img[src*="snowcat"]',
+      },
+    ],
+  },
+  {
+    slug: "ski-butternut",
+    name: "Ski Butternut",
+    url: "https://skibutternut.com/the-mountain/trails-conditions/condition-report",
+    updated: /Last Updated:?\s*(.{0,60})/i,
+    groups: [
+      table(".ski-report-table tr", "any", 1, 2, { groomed: /Yes\s*$/ }),
+    ],
+    snow: { base: "Base Depth" },
+  },
+  {
+    slug: "nashoba-valley",
+    name: "Nashoba Valley",
+    url: "https://skinashoba.com/snow_report/",
+    // Each popup of the map stands in a template, whose content is a page of its own.
+    read: (text) =>
+      onPage(text.replace(/<(\/?)template\b/g, "<$1div"), (page) =>
+        [...page.querySelectorAll("div[data-info]")].map((popup) => ({
+          kind: /Difficulty:/.test(popup.textContent) ? "trail" : "lift",
+          name: tidy(popup.querySelector("h3")?.textContent ?? ""),
+          open: wording(popup.querySelector("strong")?.textContent ?? ""),
+        })),
+      ),
+    snow: { base: "Base depth", fresh: "New snow \\(24 hours\\)" },
+  },
+  {
+    slug: "windham-mountain",
+    name: "Windham Mountain Club",
+    url: "https://www.windhammountainclub.com/mountain-report/",
+    groups: ["lift", "trail"].map((kind) => ({
+      kind,
+      rows: `#${kind}s_tab .snow-dashboard__status`,
+      name: ".snow-dashboard__status-name",
+      open: ".circle-status.open",
+      closed: ".circle-status.closed",
+      clean: /\s*\([A-Z]-Lift\)$/,
+      groomed: kind === "trail" ? /\bGroomed/ : undefined,
+    })),
+    snow: { base: "Base Depth" },
+  },
+  {
+    slug: "greek-peak",
+    name: "Greek Peak",
+    url: "https://www.greekpeak.net/ski-ride/current-conditions/",
+    updated: /Trails Updated:\s*\w+, (\d+\/\d+)/,
+    groups: [
+      {
+        kind: "trail",
+        rows: "#gp-trail-table tr",
+        name: ".trail-col-name",
+        status: ".trail-col-day",
+        clean: /^[^\p{L}\p{N}]+|[^\p{L}\p{N})'’.]+$/gu,
+        groomed: /🧹/u,
+      },
+      {
+        kind: "lift",
+        rows: "#gp-lift-table tr",
+        name: ".lift-col-name",
+        open: ".lift-col-day.lift-open",
+        closed: ".lift-col-day.lift-closed",
+      },
+    ],
+    snow: { base: "Snowmaking Depth:", fresh: "New Snow \\(24 Hrs\\)" },
+  },
+  {
+    slug: "kissing-bridge",
+    name: "Kissing Bridge",
+    url: "https://www.kissingbridge.com/on-the-slopes/slope-conditions",
+    // Every mark is in every run, and a class hides those that are not true. Lifts
+    // stand in the same list, with their status after their name.
+    read: (text) =>
+      onPage(text, (page) =>
+        [...page.querySelectorAll(".trail_cms_item")].map((row) => {
+          const title = tidy(row.querySelector(".trail-name").textContent),
+            [, lift, status] = title.match(/^(.+?) - (open|closed)$/i) ?? [],
+            shown = (mark) =>
+              !!row.querySelector(
+                `.trail_icon.${mark}:not(.w-condition-invisible)`,
+              );
+          if (lift) return { kind: "lift", name: lift, open: wording(status) };
+          return {
+            kind: "trail",
+            name: title.replace(/[\s-]*\(?(?:closes at|top only).*$/i, ""),
+            open: verdict(shown("open"), shown("closed")),
+            groomed: shown("groomed"),
+          };
+        }),
+      ),
+    snow: { base: "Base Depth", fresh: "(?:Last )?24 Hours?" },
+  },
+  {
+    slug: "holiday-mountain",
+    name: "Holiday Mountain",
+    url: "https://skiholidaymtn.com/trail-conditions-map/",
+    groups: [
+      {
+        kind: "any",
+        rows: "tr:has(img)",
+        name: "td:first-child",
+        open: 'img[src*="status-open"]',
+        closed: 'img[src*="status-closed"]',
+      },
+    ],
+  },
+  {
+    slug: "plattekill",
+    name: "Plattekill Mountain",
+    url: "https://plattekill.com/on-the-trail/",
+    updated: /Report for \w+day, (\d+\/\d+\/\d+)/,
+    groups: [table("tr", "any", 1, 2, { groomed: /\bMG/ })],
+    snow: {
+      base: "Base Depth, MINIMUM",
+      max: "Base Depth, MAXIMUM",
+    },
+  },
+  {
+    slug: "elk-mountain",
+    name: "Elk Mountain",
+    url: "https://www.elkskier.com/conditions/",
+    updated: /Updated (\w+ \d+, 20\d\d)/,
+    groups: [
+      {
+        kind: "any",
+        rows: ".elk-snow-list tbody tr",
+        name: "th",
+        status: '[data-label="Status"]',
+        groomed: '[data-label="Groomed"] .elk-snow-yes',
+        clean: /\s*(?:Snowmaking|Yes|No)\b.*$|(?<=\p{Ll})(?:Yes|No)\b.*$/u,
+      },
+    ],
+    snow: { base: "Base depth", fresh: "New snow, 24 hours", before: true },
+  },
+  {
+    slug: "winterplace",
+    name: "Winterplace",
+    url: "https://winterplace.com/mountain/snow-report",
+    updated: /(\w+ \d+, 20\d\d), \d+:\d+ [ap]m/,
+    groups: [table("tr", "any", 1, 2)],
+    snow: { base: "Snow Base", before: true },
+  },
+  // More of Québec and Ontario
+  {
+    slug: "station-touristique-stoneham",
+    provider: "resorts-of-the-canadian-rockies",
+    name: "Stoneham",
+    url: "https://ski-stoneham.com/conditions-affichage/",
+    page: "https://ski-stoneham.com/en/snow-conditions/",
+    // The first panel is the day and the second is the evening.
+    groups: ["lift", "trail"].map((kind) => ({
+      kind,
+      rows: `[data-cjs="jour"] .${kind}-column-row${kind === "lift" ? "-element" : ""}`,
+      name: kind === "lift" ? ".lift-name-element" : ".trail-name",
+      open:
+        (kind === "lift" ? ".lift-open-element" : ".trail-open") +
+        ' img[src*="/open.png"]',
+      closed:
+        (kind === "lift" ? ".lift-open-element" : ".trail-open") +
+        ' img[src*="/close.png"]',
+      clean: /^\d*[A-Z]*\s*-\s*/,
+      groomed: kind === "trail" ? ".trail-groom .gcircle" : undefined,
+    })),
+  },
+  {
+    slug: "mont-sutton",
+    name: "Mont Sutton",
+    url: "https://montsutton.com/conditions/",
+    groups: [
+      {
+        kind: "lift",
+        rows: ".flexible_statuts_list_row",
+        name: ".-name",
+        open: ".flexible_statuts_dot.-open",
+        closed: ".flexible_statuts_dot.-closed",
+      },
+      {
+        kind: "trail",
+        rows: ".flexible_liste_des_pistes_list_row",
+        name: ".-name",
+        status: ".-status",
+        groomed: /(?<!non-)damée/i,
+      },
+    ],
+    snow: { fresh: "24 H", unit: "cm" },
+  },
+  {
+    slug: "bromont",
+    name: "Bromont",
+    url: "https://www.bromontmontagne.com/conditions-detaillees/",
+    groups: [{ kind: "any", rows: ".liste", name: ".nom", status: ".jour" }],
+    snow: { fresh: "24 ?h(?:eures)?", unit: "cm" },
+  },
+  {
+    slug: "owls-head",
+    name: "Owl’s Head",
+    url: "https://owlshead.com/conditions-de-ski/",
+    groups: [
+      {
+        kind: "trail",
+        rows: ".table-row",
+        name: ".name",
+        open: ".slope-open",
+        closed: ".slope-close",
+        groomed: ".icon-damee",
+      },
+    ],
+  },
+  {
+    slug: "station-touristique-du-massif-du-sud",
+    name: "Massif du Sud",
+    url: "https://massifdusud.net/fr/ouvertures",
+    groups: [
+      {
+        kind: "any",
+        rows: ".m_TableInfoLiveElement_item",
+        name: ".m_TableInfoLiveElement_title",
+        open: ".m_TableInfoLiveElement_header .a_LiveStatusIcon-open",
+        closed: ".m_TableInfoLiveElement_header .a_LiveStatusIcon-close",
+        clean: /\s*\(\w+\)$/,
+        groomed: '.a_LiveStatusIcon-groom[title="Damée"]',
+      },
+    ],
+  },
+  {
+    slug: "station-du-mont-gleason",
+    name: "Mont Gleason",
+    url: "https://www.montgleason.ca/montagne/montagne/conditions/",
+    // The rows stand outside of their table, where a parser drops them.
+    read: (text) =>
+      readStatus(
+        `<table>${(text.match(/<tr>(?:(?!<\/tr>)[\s\S])*<\/tr>/g) ?? []).join("")}</table>`,
+        {
+          groups: [
+            {
+              kind: "trail",
+              rows: "tr",
+              name: "td.titre",
+              open: '.ouverture img[alt="Oui"]',
+              closed: '.ouverture img[alt="Non"]',
+              groomed: '.travaillee img[alt="Oui"]',
+            },
+          ],
+        },
+      ),
+    snow: { fresh: "Dernières 24 h", unit: "cm" },
+  },
+  {
+    slug: "ski-garceau",
+    name: "Ski Garceau",
+    url: "https://skigarceau.com/conditions-de-ski-et-carte-des-pistes/",
+    groups: [
+      {
+        kind: "trail",
+        rows: "tr:has(.pistes-etat)",
+        name: "td:nth-child(2)",
+        open: ".pistes-etat--ouverte",
+        closed: ".pistes-etat--fermee",
+      },
+    ],
+    snow: { fresh: "Accumulation 24 h", unit: "cm", before: true },
+  },
+  {
+    slug: "ski-la-reserve",
+    name: "Ski La Réserve",
+    url: "https://skilareserve.com/conditions-de-ski/",
+    groups: [table("tr", "any", 1, 3, { clean: /^\w+\s*-\s*/ })],
+    snow: { fresh: "Dernière 24h", unit: "cm" },
+  },
+  {
+    slug: "horseshoe-valley",
+    name: "Horseshoe Resort",
+    url: "https://horseshoeresort.com/ski-report-trails/",
+    groups: [
+      {
+        kind: "any",
+        rows: "tr",
+        name: cell(1),
+        open: "td:nth-child(2).open",
+        closed: "td:nth-child(2).closed",
+      },
+    ],
+    snow: { base: "Base Depth", unit: "cm" },
+  },
+  {
+    slug: "snow-valley",
+    name: "Snow Valley",
+    url: "https://www.skisnowvalley.com/plan/weather-webcams/",
+    groups: [
+      {
+        kind: "any",
+        rows: ".run-row",
+        name: ".run-name",
+        open: 'img[alt="Open Day"]',
+        closed: 'img[alt="Closed Day"]',
+      },
+    ],
+    snow: { base: "Base Depth", unit: "cm" },
+  },
+  {
+    slug: "hockley-valley",
+    name: "Hockley Valley Resort",
+    url: "https://hockley.com/snow-conditions/",
+    // The table holds three lists side by side.
+    groups: [1, 3, 5].map((n) => table("tr", "any", n, n + 1)),
+  },
+  {
+    slug: "antoine-mountain",
+    name: "Antoine Mountain",
+    url: "https://antoinemountain.ca/pages/trail-conditions",
+    groups: [table("tr", "any", 1, 2)],
   },
 ].map((source) => ({
   provider: source.slug,

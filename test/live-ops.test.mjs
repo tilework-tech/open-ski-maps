@@ -10,10 +10,12 @@ import {
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, before, test } from "node:test";
+import { reportDate } from "../pipeline/live/ops/dates.mjs";
 import { politeFetcher } from "../pipeline/live/ops/polite.mjs";
-import { readStatus } from "../pipeline/live/ops/read.mjs";
+import { readNotes, readSnow, readStatus } from "../pipeline/live/ops/read.mjs";
 import { matchFeatures } from "../pipeline/live/ops/match.mjs";
 import { refresh } from "../pipeline/live/ops/refresh.mjs";
+import { robots } from "../pipeline/live/ops/robots.mjs";
 import { sources } from "../pipeline/live/ops/sources.mjs";
 
 // A small resort website on this computer. Each test adds its own pages.
@@ -113,6 +115,41 @@ test("a web page in place of robots.txt is not taken as permission", async () =>
   assert.deepEqual(visited(), ["/robots.txt"]);
 });
 
+test("a bot challenge is a refusal, even when it answers 200", async () => {
+  for (const body of [
+    '<html><script src="/_Incapsula_Resource?x=1"></script></html>',
+    "<html><title>Just a moment...</title></html>",
+  ]) {
+    serve({ "/report": body });
+    await assert.rejects(
+      politeFetcher({ gap: 0 })(site + "/report"),
+      /challenge/,
+    );
+    assert.deepEqual(visited(), ["/robots.txt", "/report"]);
+  }
+});
+
+test("a visit ends when its time is over, whatever the site asks for", async () => {
+  serve({
+    "/robots.txt": "User-agent: *\nCrawl-delay: 30",
+    "/a": "A",
+    "/b": "B",
+  });
+  const get = politeFetcher({ gap: 0, budget: 500 });
+  const start = performance.now();
+  assert.equal(await get(site + "/a"), "A");
+  await assert.rejects(get(site + "/b"), /time/);
+  assert.ok(performance.now() - start < 1000);
+});
+
+test("an address that a resort offers to programs needs no robots.txt", async () => {
+  serve({ "/robots.txt": "<html>Home page</html>", "/for-agents": "data" });
+  const get = politeFetcher({ gap: 0 });
+  assert.equal(await get(site + "/for-agents", { invited: true }), "data");
+  assert.deepEqual(visited(), ["/for-agents"]);
+  await assert.rejects(get(site + "/for-agents"), /robots/);
+});
+
 // Reading a page
 
 const table = {
@@ -194,6 +231,8 @@ test("a plan or a denial is not a status", () => {
     "Open: December 30th",
     "Will be open Dec 30",
     "Reopening, closed today",
+    "Open tomorrow",
+    "Scheduled to be open",
     "Pas ouverte",
     "Ouverte bientôt",
     "Not closed",
@@ -226,7 +265,7 @@ test("the shared report widget gives lifts and trails", () => {
     ),
     [
       { kind: "lift", name: "Alpha", open: true },
-      { kind: "trail", name: "Bravo", open: false },
+      { kind: "trail", name: "Bravo", open: false, groomed: false },
     ],
   );
 });
@@ -236,9 +275,10 @@ test("a tick beside a closed run does not open it", () => {
     readAs(
       "wisp",
       `<table><tr><td data-title="Run Name">Alpha</td>
-       <td data-title="Status" class="closed"><img src="tick.png"></td></tr></table>`,
+       <td data-title="Status" class="closed"><img src="tick.png"></td>
+       <td data-title="Conditions">groomed</td></tr></table>`,
     ),
-    [{ kind: "trail", name: "Alpha", open: false }],
+    [{ kind: "trail", name: "Alpha", open: false, groomed: true }],
   );
 });
 
@@ -252,6 +292,357 @@ test("each mountain takes its own list from a page they share", () => {
   const page = list("Sommet Olympia", true) + list("Sommet Edelweiss", false);
   assert.equal(readAs("sommet-olympia", page)[0].open, true);
   assert.equal(readAs("sommet-edelweiss", page)[0].open, false);
+});
+
+// Snow, grooming and notes
+
+const snowOf = (html, snow) => readSnow(html, { snow });
+test("snow comes from the words beside a label, in centimetres", () => {
+  const labels = { base: "Base Depth", fresh: "Past 24 Hours" };
+  for (const [html, base, max, fresh] of [
+    [
+      "<b>Base Depth</b><i>12 - 24 in.</i><p>Past 24 Hours 3”</p>",
+      30.5,
+      61,
+      7.6,
+    ],
+    ["<b>Base Depth:</b> 40 cm <b>Past 24 Hours:</b> 0 cm", 40, null, 0],
+    ["<b>Base Depth</b> 24-38 <b>Past 24 Hours</b> .5", 61, 96.5, 1.3],
+  ])
+    assert.deepEqual(snowOf(html, labels), {
+      baseDepth_cm: base,
+      ...(max && { baseMax_cm: max }),
+      snowfall24h_cm: fresh,
+    });
+});
+
+test("a value can stand before its label, and a unit can belong to the page", () => {
+  assert.deepEqual(
+    snowOf("<b>30</b><i>Base</i><b>5</b><i>24h</i>", {
+      base: "Base",
+      fresh: "24h",
+      before: true,
+      unit: "cm",
+    }),
+    { baseDepth_cm: 30, snowfall24h_cm: 5 },
+  );
+});
+
+test("a blank value does not borrow the number of the next label", () => {
+  const labels = { base: "Base", fresh: "24 Hours" };
+  assert.equal(
+    snowOf("<b>24 Hours</b><i>in.</i><b>48 Hours</b><i>6 in.</i>", labels),
+    null,
+  );
+  assert.equal(snowOf("<b>24 Hours</b><i></i><b>7 Days</b>", labels), null);
+  assert.equal(
+    snowOf("<b>Base</b> Variable <p>24 Hours N/A</p>", labels),
+    null,
+  );
+});
+
+test("a depth in feet or metres is not taken for inches", () => {
+  const labels = { base: "Base", fresh: "24 Hours" };
+  for (const depth of ["3 ft", "3 feet", "1 m", "1 mètre", "3'"])
+    assert.equal(snowOf(`<p>Base ${depth}</p>`, labels), null, depth);
+});
+
+test("hostile pages and rules take no more than a moment", () => {
+  const start = performance.now();
+  const rows = (html) => readStatus(html, table);
+  rows("<!--".repeat(250000));
+  rows("<script ".repeat(125000));
+  snowOf("<p>" + "1".repeat(5000) + " Base</p>", {
+    base: "Base",
+    before: true,
+  });
+  readNotes("<p>" + "[".repeat(100000) + "</p>", { notes: "p" });
+  robots("User-agent: *\nDisallow: /" + "*".repeat(40) + "~", "x").allows(
+    "/" + "a".repeat(2000),
+  );
+  assert.ok(performance.now() - start < 3000);
+});
+
+test("a base of zero is a field that nobody filled in", () => {
+  assert.deepEqual(
+    snowOf("<p>Base 0 in</p><p>24 Hours 0 in</p>", {
+      base: "Base",
+      fresh: "24 Hours",
+    }),
+    { baseDepth_cm: null, snowfall24h_cm: 0 },
+  );
+});
+
+// Report platforms that many resorts share
+
+test("the Vail feed gives status, grooming and snow", () => {
+  const feed = {
+    GroomingAreas: [
+      {
+        Name: "Front",
+        Trails: [
+          { Name: "Alpha", IsOpen: true, IsGroomed: true },
+          { Name: "Bravo", IsOpen: false, IsGroomed: null },
+        ],
+      },
+    ],
+    Lifts: [0, 1, 2, 3].map((Status) => ({ Name: "Lift " + Status, Status })),
+  };
+  const page = `<script>FR.TerrainStatusFeed = ${JSON.stringify(feed)};
+    FR.TerrainStatusFeed = FR.TerrainStatusFeed || {};</script>`;
+  const stowe = sources.find((s) => s.slug === "stowe");
+  assert.deepEqual(readStatus(page, stowe), [
+    // On hold and scheduled are not a status.
+    { kind: "lift", name: "Lift 0", open: false },
+    { kind: "lift", name: "Lift 1", open: true },
+    { kind: "lift", name: "Lift 2", open: null },
+    { kind: "lift", name: "Lift 3", open: null },
+    { kind: "trail", name: "Alpha", open: true, groomed: true },
+    { kind: "trail", name: "Bravo", open: false, groomed: false },
+  ]);
+  const report = `<script>FR.snowReportData = {"BaseDepth":{"Inches":"12","Centimeters":"30"},
+    "TwentyFourHourSnowfall":{"Inches":"1","Centimeters":"2"}};</script>`;
+  assert.deepEqual(readSnow(page, stowe, { snow: report }), {
+    baseDepth_cm: 30.5,
+    snowfall24h_cm: 2.5,
+  });
+  // The second page is a bonus. Without it the status still counts.
+  assert.equal(readSnow(page, stowe, {}), null);
+});
+
+test("resorts that share a Vail page each take their own area", () => {
+  const area = (Name) => ({
+    Name,
+    Trails: [{ Name: Name + " Run", IsOpen: true, IsGroomed: false }],
+  });
+  const feed = {
+    GroomingAreas: [area("Jack Frost"), area("Big Boulder")],
+    Lifts: [{ Name: "A", Status: 1, Mountain: "Big Boulder" }],
+  };
+  const page = `<script>FR.TerrainStatusFeed = ${JSON.stringify(feed)};</script>`;
+  assert.deepEqual(
+    readAs("jack-frost", page).map((row) => row.name),
+    ["Jack Frost Run"],
+  );
+  assert.deepEqual(
+    readAs("big-boulder-ski-resort-area", page).map((row) => row.name),
+    ["A", "Big Boulder Run"],
+  );
+});
+
+test("the Boyne feed gives status, grooming, snow and notes", () => {
+  const inches = (inches) => ({ inches, centimeters: "" });
+  const feed = JSON.stringify({
+    updated: "2026-12-27T12:00:00Z",
+    currentConditions: {
+      resortLocations: {
+        location: [
+          {
+            baseMin: inches("12"),
+            baseMax: inches("24"),
+            snow24Hours: inches("2"),
+          },
+        ],
+      },
+    },
+    comments: { comment: [{ text: "<p>Fresh <b>corduroy</b> today.</p>" }] },
+    facilities: {
+      areas: {
+        area: [
+          {
+            lifts: { lift: [{ name: "Summit", status: "Scheduled" }] },
+            trails: {
+              trail: [{ name: "Alpha", status: "Open", groomed: true }],
+            },
+          },
+          { lifts: null, trails: null },
+        ],
+      },
+    },
+  });
+  const loon = sources.find((s) => s.slug === "loon");
+  assert.deepEqual(readStatus(feed, loon), [
+    { kind: "lift", name: "Summit", open: null },
+    { kind: "trail", name: "Alpha", open: true, groomed: true },
+  ]);
+  assert.deepEqual(readSnow(feed, loon), {
+    baseDepth_cm: 30.5,
+    baseMax_cm: 61,
+    snowfall24h_cm: 5.1,
+  });
+  assert.deepEqual(readNotes(feed, loon), ["Fresh corduroy today."]);
+});
+
+test("the tables that Mt. Bachelor offers to programs are read as they are", () => {
+  const trails = `| Name | Sector | Status | Difficulty | Groom Status | Features | Notes |
+|---|---|---|---|---|---|---|
+| Alpha | EAST | open | easiest | groomed_am | N/A | N/A |
+| Bravo (upper) | EAST | expected | easiest | not_groomed | N/A | N/A |`;
+  const lifts = `| Name | Sector | Status | Type |
+|---|---|---|---|
+| Summit | SUMMIT | closed | quad |`;
+  const snow = `Base Depth: 40
+
+**Mt. Bachelor's Snow Totals:**
+24 Hour Total: 2 inches`;
+  const bachelor = sources.find((s) => s.slug === "mt-bachelor");
+  assert.deepEqual(readStatus(trails, bachelor, { lifts }), [
+    { kind: "trail", name: "Alpha", open: true, groomed: true },
+    { kind: "trail", name: "Bravo (upper)", open: null, groomed: false },
+    { kind: "lift", name: "Summit", open: false },
+  ]);
+  assert.deepEqual(readSnow(trails, bachelor, { snow }), {
+    baseDepth_cm: 101.6,
+    snowfall24h_cm: 5.1,
+  });
+});
+
+test("the Killington dashboard gives status and grooming", () => {
+  const trail = (name, status, more = "") =>
+    `<div class="trail-row" data-type="alpine_trail" data-trail-status="${status}" data-filter-values="trail-status::${status}${more}"><span class="trail-name">${name}</span></div>`;
+  assert.deepEqual(
+    readAs(
+      "killington",
+      `<div class="lift-row" data-lift-status="expected"><div class="lift-name">Summit</div></div>` +
+        trail("Alpha", "open", "|trail-feature::groomed") +
+        trail("Bravo", "closed"),
+    ),
+    [
+      { kind: "lift", name: "Summit", open: null },
+      { kind: "trail", name: "Alpha", open: true, groomed: true },
+      { kind: "trail", name: "Bravo", open: false, groomed: false },
+    ],
+  );
+});
+
+test("a groomed icon in the shared widget is not the status of the run", () => {
+  const icon = (name, label) =>
+    `<span class="SnowReport-item-status"><i class="pti pti-${name}"></i><span>${label}</span></span>`;
+  const run = (name, icons) =>
+    `<article class="SnowReport-feature"><h3 class="SnowReport-feature-title">${name}</h3>${icons}</article>`;
+  assert.deepEqual(
+    readAs(
+      "king-pine",
+      `<section class="SnowReport-section--trails">
+        ${run("Alpha", icon("groomed", "Groomed") + icon("open", "Open"))}
+        ${run("Bravo", icon("closed", "Closed"))}</section>`,
+    ),
+    [
+      { kind: "trail", name: "Alpha", open: true, groomed: true },
+      { kind: "trail", name: "Bravo", open: false, groomed: false },
+    ],
+  );
+});
+
+test("Mammoth's feed gives status, grooming, a range of snow and a note", () => {
+  const feed = JSON.stringify({
+    MountainAreas: [
+      {
+        Lifts: [{ Name: "Summit", StatusEnglish: "expected" }],
+        Trails: [
+          { Name: "Alpha", StatusEnglish: "open", Grooming: "Yes" },
+          { Name: "Bravo", StatusEnglish: "closed", Grooming: "No" },
+        ],
+      },
+    ],
+    SnowReport: {
+      SnowBaseRangeCM: "117 - 157",
+      BaseArea: { Last24HoursCm: "0" },
+      Report: "<p>Clear skies.</p>",
+    },
+  });
+  const mammoth = sources.find((s) => s.slug === "mammoth-mountain");
+  assert.deepEqual(readStatus(feed, mammoth), [
+    { kind: "lift", name: "Summit", open: null },
+    { kind: "trail", name: "Alpha", open: true, groomed: true },
+    { kind: "trail", name: "Bravo", open: false, groomed: false },
+  ]);
+  assert.deepEqual(readSnow(feed, mammoth), {
+    baseDepth_cm: 117,
+    baseMax_cm: 157,
+    snowfall24h_cm: 0,
+  });
+  assert.deepEqual(readNotes(feed, mammoth), ["Clear skies."]);
+});
+
+test("Jackson Hole's file gives status and grooming, and snow only where it is measured", () => {
+  const inches = (value) => ({ value, unit: "INCH" });
+  const file = (midMountain) =>
+    JSON.stringify({
+      lifts: { a: { name: "Tram", openingStatus: "Closed" } },
+      trails: {
+        b: { name: "Alpha", openingStatus: "Open", groomingStatus: "Groomed" },
+        c: { name: "Bravo", openingStatus: "Unknown" },
+      },
+      snow: { midMountain },
+    });
+  const jackson = sources.find((s) => s.slug === "jackson-hole");
+  const full = file({ totalSnowDepth: inches("39"), newSnowLast24H: {} });
+  assert.deepEqual(readStatus(full, jackson), [
+    { kind: "lift", name: "Tram", open: false },
+    { kind: "trail", name: "Alpha", open: true, groomed: true },
+    { kind: "trail", name: "Bravo", open: null, groomed: false },
+  ]);
+  assert.deepEqual(readSnow(full, jackson), {
+    baseDepth_cm: 99.1,
+    snowfall24h_cm: null,
+  });
+  assert.equal(readSnow(file({}), jackson), null);
+});
+
+test("a hidden mark does not count, and a lift can have its status in its name", () => {
+  const item = (name, shown) =>
+    `<div class="trail_cms_item">${["open", "closed", "groomed"]
+      .map(
+        (mark) =>
+          `<img class="trail_icon ${mark}${shown.includes(mark) ? "" : " w-condition-invisible"}">`,
+      )
+      .join("")}<div class="trail-name">${name}</div></div>`;
+  assert.deepEqual(
+    readAs(
+      "kissing-bridge",
+      item("Alpha - Closes at 5:00pm", ["open", "groomed"]) +
+        item("Bravo", ["closed"]) +
+        item("Summit Quad - OPEN", []),
+    ),
+    [
+      { kind: "trail", name: "Alpha", open: true, groomed: true },
+      { kind: "trail", name: "Bravo", open: false, groomed: false },
+      { kind: "lift", name: "Summit Quad", open: true },
+    ],
+  );
+});
+
+test("rows outside of their table are read all the same", () => {
+  const mark = (name, answer) =>
+    `<td class="${name} pistes"><img alt="${answer}"></td>`;
+  assert.deepEqual(
+    readAs(
+      "station-du-mont-gleason",
+      `<div><tr><td class="titre">4A</td>${mark("ouverture", "Oui")}${mark("travaillee", "Oui")}</tr></div>
+       <tr><td class="titre">5</td>${mark("ouverture", "Non")}${mark("travaillee", "Non")}</tr>`,
+    ),
+    [
+      { kind: "trail", name: "4A", open: true, groomed: true },
+      { kind: "trail", name: "5", open: false, groomed: false },
+    ],
+  );
+});
+
+test("the popups of a map tell lifts from runs", () => {
+  const popup = (name, status, more) =>
+    `<template data-info="i"><h3>${name}</h3><strong>${status}</strong>${more}</template>`;
+  assert.deepEqual(
+    readAs(
+      "nashoba-valley",
+      popup("Chief", "Closed", "<div>Difficulty: Advanced</div>") +
+        popup("Chief", "Open", "<div>Triple</div>"),
+    ),
+    [
+      { kind: "trail", name: "Chief", open: false },
+      { kind: "lift", name: "Chief", open: true },
+    ],
+  );
 });
 
 // Matching names
@@ -393,6 +784,113 @@ test("words match whether they are joined, split or plural", () => {
     ),
   );
   assert.deepEqual(unmatched, []);
+});
+
+test("a section is the same wherever its word stands, and short or long", () => {
+  const { status, unmatched } = matchFeatures(
+    [
+      trail("Giant - Lower", true),
+      trail("Giant (upper)"),
+      trail("Cruiser, Middle"),
+      trail("Tote Road Ext"),
+    ],
+    pack(
+      [],
+      [
+        ["1", "Lower Giant"],
+        ["2", "U. Giant"],
+        ["3", "Mid Cruiser"],
+        ["4", "Tote Road Extension"],
+      ],
+    ),
+  );
+  assert.deepEqual(unmatched, []);
+  assert.deepEqual([...status.values()], [true, false, false, false]);
+});
+
+test("a run that the map keeps whole takes a status that all its sections share", () => {
+  const sections = (...open) =>
+    matchFeatures(
+      ["Upper", "Middle", "Lower"].flatMap((part, i) =>
+        open[i] === undefined ? [] : [trail(`Superstar - ${part}`, open[i])],
+      ),
+      pack([], [["1", "Superstar"]]),
+    ).status.get("1");
+  assert.equal(sections(true, true, true), true);
+  assert.equal(sections(false, false), false);
+  // Half of it is open, unknown, or not in the report.
+  assert.equal(sections(true, false, true), undefined);
+  assert.equal(sections(true, null, true), undefined);
+  assert.equal(sections(true), undefined);
+});
+
+test("the number of a lift or a run may be left out, but never swapped", () => {
+  const { status, unmatched } = matchFeatures(
+    [
+      lift("White Cap Quad #9"),
+      lift("Nitro Express", false),
+      lift("Summit Quad #2"),
+      trail("Coucou"),
+    ],
+    pack(
+      [
+        ["1", "White Cap Quad"],
+        ["2", "Nitro Express #2"],
+        ["3", "Summit Quad #1"],
+      ],
+      [["10", "9A Coucou"]],
+    ),
+  );
+  assert.deepEqual([...status.keys()].sort(), ["1", "10", "2"]);
+  assert.deepEqual(unmatched, ["Summit Quad #2"]);
+});
+
+test("a run never speaks for a lift that has a row of its own", () => {
+  const any = (name, open) => ({ kind: "any", name, open });
+  const status = (carpet) =>
+    matchFeatures(
+      [any("Wooly Bear Carpet", carpet), any("Wooly Bear", true)],
+      pack([["1", "Wooly Bear Carpet"]], []),
+    ).status.get("1");
+  assert.equal(status(null), undefined);
+  assert.equal(status(false), false);
+});
+
+test("two lifts that the map shows as one need the same status", () => {
+  const both = (first, second) =>
+    matchFeatures(
+      [lift("Launch Lift #1", first), lift("Launch Lift #2", second)],
+      pack([["1", "Launch"]], []),
+    ).status.get("1");
+  assert.equal(both(true, true), true);
+  assert.equal(both(true, null), undefined);
+  assert.equal(both(true, false), undefined);
+});
+
+test("a number in front of a run in the report is a part of its name", () => {
+  const { status } = matchFeatures(
+    [trail("10 Pin", true)],
+    pack([], [["1", "Pin"]]),
+  );
+  assert.equal(status.size, 0);
+});
+
+test("a run that the map splits takes nothing from the sections that match elsewhere", () => {
+  const { status } = matchFeatures(
+    [
+      trail("Northern - Upper", true),
+      trail("Northern - Middle", true),
+      trail("Northern - Lower", false),
+    ],
+    pack(
+      [],
+      [
+        ["1", "Northern"],
+        ["2", "Lower Northern"],
+      ],
+    ),
+  );
+  assert.deepEqual([...status], [["2", false]]);
 });
 
 test("a row without a status does not hide one that has it", () => {
@@ -549,6 +1047,64 @@ test("a run writes what the source says and lists what it does not", async () =>
   assert.deepEqual(results[0].unreported, ["New Gondola", "Skyline"]);
 });
 
+test("a run keeps grooming, snow and notes when the source has them", async () => {
+  serve({
+    "/report": `${report(rows)}<p class="t"><b>Skyline</b><i class="yes"></i><u>groomed</u></p>
+      <p>Base 10 in</p><div class="note">Fresh   snow!</div><div class="note"> </div>`,
+  });
+  const { file } = await run([
+    source({
+      groups: [
+        table.groups[0],
+        {
+          kind: "trail",
+          rows: ".t",
+          name: "b",
+          open: ".yes",
+          closed: ".no",
+          groomed: "u",
+        },
+      ],
+      snow: { base: "Base", fresh: "24 Hours" },
+      notes: ".note",
+    }),
+  ]);
+  const { today, snow } = file("example.json");
+  assert.deepEqual(today.groomedTrails, ["10"]);
+  assert.deepEqual(today.resortNotes, ["Fresh snow!"]);
+  assert.deepEqual(snow, { baseDepth_cm: 25.4, snowfall24h_cm: null });
+});
+
+test("a trail whose status is missing from the data is not reported as open", async () => {
+  serve({ "/report": report(rows) });
+  const read = () => [
+    lift("Summit Quad"),
+    { kind: "trail", name: "Skyline", open: undefined },
+  ];
+  const { file } = await run([source({ read })]);
+  assert.ok(file("example.json").today.unreportedTrails.includes("10"));
+});
+
+test("long notes are quoted in part, and end at a sentence", () => {
+  const words = "Snow fell all night. ".repeat(40);
+  const [note, ...more] = readNotes(`<p>${words}</p>`, { notes: "p" });
+  assert.equal(more.length, 0);
+  assert.ok(note.length <= 300);
+  assert.match(note, /night\. …$/);
+});
+
+test("a second page is read when there is one, and its failure costs nothing else", async () => {
+  const also = { snow: site + "/snow" };
+  const snow = { page: "snow", base: "Base", fresh: "24 Hours" };
+  serve({ "/report": report(rows), "/snow": "<p>Base 10 in</p>" });
+  const good = await run([source({ also, snow })]);
+  assert.equal(good.file("example.json").snow.baseDepth_cm, 25.4);
+  serve({ "/report": report(rows) });
+  const bad = await run([source({ also, snow })]);
+  assert.equal(bad.results[0].error, undefined);
+  assert.equal(bad.file("example.json").snow, undefined);
+});
+
 test("a source without approval is never contacted", async () => {
   serve({ "/report": report(rows) });
   for (const providers of [{}, { example: { status: "blocked" } }]) {
@@ -581,6 +1137,16 @@ test("a report counts for two days, at any hour in the east", async () => {
     assert.equal(await at(time, "December 25"), true, time);
     assert.equal(await at(time, "December 24"), false, time);
   }
+});
+
+test("today is the date at the resort", () => {
+  // Midnight has passed in New York, and not yet in Los Angeles.
+  const late = new Date("2026-12-28T06:00:00Z");
+  assert.equal(reportDate("December 26", late).age, 2);
+  assert.equal(
+    reportDate("December 26", late, { timeZone: "America/Los_Angeles" }).age,
+    1,
+  );
 });
 
 test("report dates are understood in English and French", async () => {

@@ -52,10 +52,9 @@ const patterns = [
   ],
 ];
 const DAY = 86400000;
-// Nearly every mapped resort keeps Eastern time, so its date is the date there.
-const eastern = new Intl.DateTimeFormat("en-CA", {
-  timeZone: "America/New_York",
-});
+/** The date at a resort, as 2026-12-27. */
+export const localDate = (time, timeZone = "America/New_York") =>
+  new Intl.DateTimeFormat("en-CA", { timeZone }).format(time);
 const midnight = (y, m, d) => {
   const time = Date.UTC(y, m - 1, d);
   return new Date(time).getUTCMonth() === m - 1 ? time : NaN;
@@ -66,7 +65,7 @@ const midnight = (y, m, d) => {
  * there is none. A date without a year is the latest one that has passed, and
  * must agree with a weekday beside it. `dayFirst` reads 5/12 as 5 December.
  */
-export function reportDate(text, now, dayFirst = false) {
+export function reportDate(text, now, { dayFirst = false, timeZone } = {}) {
   const [first] = patterns
     .flatMap(([pattern, read]) => {
       const found = text.match(pattern);
@@ -77,7 +76,7 @@ export function reportDate(text, now, dayFirst = false) {
     .sort((a, b) => a.at - b.at);
   if (!first) return null;
   const [y, m, d] = first.date,
-    today = Date.parse(eastern.format(now)),
+    today = Date.parse(localDate(now, timeZone)),
     thisYear = new Date(today).getUTCFullYear();
   const [time] = (
     y ? [y < 100 ? 2000 + y : y] : [thisYear + 1, thisYear, thisYear - 1]

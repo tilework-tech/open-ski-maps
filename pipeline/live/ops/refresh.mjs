@@ -9,8 +9,9 @@ import {
 import { join } from "node:path";
 import { reportDate } from "./dates.mjs";
 import { matchFeatures } from "./match.mjs";
+import { OPTED_OUT } from "./opt-out.mjs";
 import { politeFetcher } from "./polite.mjs";
-import { onPage, readStatus, tidy } from "./read.mjs";
+import { onPage, readNotes, readSnow, readStatus, tidy } from "./read.mjs";
 
 /** A report older than this says nothing about today. */
 const OLDEST_REPORT_DAYS = 2;
@@ -22,21 +23,49 @@ function save(file, value) {
   renameSync(file + ".new", file);
 }
 
-/** Turns one page into the file for one mountain. */
-export function convert(text, source, pack, now) {
+/**
+ * Reads the pages of a source: the report, and the others in `also` by their name.
+ * Those hold extras, so one that fails is left out.
+ */
+export async function gather({ url, also = {}, invited = false }, get) {
+  const text = await get(url, { invited });
+  const others = await Promise.all(
+    Object.entries(also).map(([name, address]) =>
+      get(address, { invited }).then(
+        (page) => [[name, page]],
+        () => [],
+      ),
+    ),
+  );
+  return { text, extra: Object.fromEntries(others.flat()) };
+}
+
+/**
+ * Turns the pages of a source into the file for one mountain. `pack` holds its
+ * lifts, its trails and its time zone.
+ */
+export function convert({ text, extra }, source, pack, now) {
   let report;
   if (source.updated) {
     const words = onPage(text, (page) => tidy(page.body.textContent));
     const [, stamp] = words.match(source.updated) ?? [];
-    report = stamp ? reportDate(stamp, now, source.dayFirst) : null;
+    report = stamp
+      ? reportDate(stamp, now, {
+          dayFirst: source.dayFirst,
+          timeZone: pack.timeZone,
+        })
+      : null;
     if (!report) throw new Error("The report has no date");
     if (report.age > OLDEST_REPORT_DAYS)
       throw new Error(`The report is ${report.age} days old`);
   }
-  const rows = readStatus(text, source);
+  const rows = readStatus(text, source, extra).map((row) => ({
+    ...row,
+    open: typeof row.open === "boolean" ? row.open : null,
+  }));
   if (!rows.some((row) => row.open !== null))
     throw new Error("No status on the page");
-  const { status, matched, unmatched, conflicts } = matchFeatures(
+  const { status, groomed, matched, unmatched, conflicts } = matchFeatures(
     rows,
     pack,
     source.aliases,
@@ -51,6 +80,7 @@ export function convert(text, source, pack, now) {
     throw new Error(`Only ${found} of ${rows.length} names match the map`);
   const lifts = pack.lifts.filter((f) => !f.retired),
     { trails } = pack;
+  const notes = readNotes(text, source, extra);
   const file = {
     illustrative: false,
     fetchedAt: now.toISOString(),
@@ -69,7 +99,13 @@ export function convert(text, source, pack, now) {
       unreportedTrails: trails
         .filter((f) => !status.has(f.id))
         .map((f) => f.id),
+      // A report without one groomed run may be one that leaves grooming out.
+      groomedTrails: groomed.size
+        ? trails.filter((f) => groomed.has(f.id)).map((f) => f.id)
+        : undefined,
+      resortNotes: notes.length ? notes : undefined,
     },
+    snow: readSnow(text, source, extra) ?? undefined,
   };
   const count = (features) => ({
     reported: features.filter((f) => status.has(f.id)).length,
@@ -80,6 +116,8 @@ export function convert(text, source, pack, now) {
     file,
     lifts: count(lifts),
     trails: count(trails),
+    groomed: file.today.groomedTrails?.length ?? null,
+    snow: file.snow ?? null,
     unmatched,
     conflicts,
     unreported: [
@@ -105,6 +143,7 @@ export async function refresh({
   out,
   now = new Date(),
   gap,
+  optedOut = OPTED_OUT,
 }) {
   mkdirSync(out, { recursive: true });
   const get = politeFetcher({ gap }),
@@ -113,11 +152,12 @@ export async function refresh({
     sources.map(async (source) => {
       const { slug, provider, url } = source;
       try {
+        if (optedOut.has(slug)) throw new Error("The resort opted out");
         if (providers[provider]?.status !== "wired")
           throw new Error("The provider is not approved: " + provider);
-        if (!texts.has(url)) texts.set(url, get(url));
-        const text = await texts.get(url);
-        const { file, ...counts } = convert(text, source, packFor(slug), now);
+        if (!texts.has(url)) texts.set(url, gather(source, get));
+        const pages = await texts.get(url);
+        const { file, ...counts } = convert(pages, source, packFor(slug), now);
         save(join(out, slug + ".json"), file);
         return { slug, provider, ...counts };
       } catch (error) {
@@ -137,7 +177,7 @@ export async function refresh({
     const slug = name.slice(0, -5),
       file = join(out, name);
     if (!name.endsWith(".json") || slug === "index") continue;
-    if (!approved.has(slug)) {
+    if (!approved.has(slug) || optedOut.has(slug)) {
       rmSync(file);
       continue;
     }
