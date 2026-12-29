@@ -225,6 +225,8 @@ export function structures(scene, pack) {
     });
     beams.castShadow = true;
     lodges.add(buildings, glass, beams);
+    // The scene update closure outlives the scratch meshes and matrices.
+    shells.length = windows.length = trim.length = 0;
   }
   return (state) => {
     lodges.visible = state.layers.places;

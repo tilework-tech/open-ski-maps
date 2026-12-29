@@ -1,0 +1,109 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Vail",
+  "slug": "vail",
+  "region": "Rocky Mountains",
+  "state": "Colorado",
+  "country": "US",
+  "center": [
+    39.603,
+    -106.3507
+  ],
+  "website": "https://www.vail.com/",
+  "navigation": true,
+  "weather": {
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/GJT/176,118/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KLXV/observations?limit=240",
+      "label": "NWS GJT and Leadville, Lake County Airport"
+    }
+  },
+  "radius_m": 5500,
+  "lifts": {
+    "191547029": {
+      "retired": false
+    },
+    "444879005": null,
+    "258694653": {
+      "name": "Lionshead Magic Carpet"
+    },
+    "191557300": {
+      "name": "Thunder Cat Carpet #35"
+    },
+    "191557303": {
+      "name": "Lightning Coyote #18"
+    }
+  },
+  "lodges": {
+    "89626085": {
+      "url": "https://www.vail.com/"
+    },
+    "95469662": {
+      "url": "https://www.vail.com/"
+    },
+    "224523104": {
+      "url": "https://www.vail.com/"
+    },
+    "983278084": {
+      "url": "https://www.vail.com/"
+    },
+    "1296204937": {
+      "url": "https://www.vail.com/"
+    },
+    "1296204940": {
+      "url": "https://www.vail.com/"
+    },
+    "1296204942": {
+      "url": "https://www.vail.com/"
+    }
+  },
+  "areas": [
+    {
+      "name": "Golden Peak",
+      "place": "Golden Peak Lodge"
+    },
+    {
+      "name": "Vail Village",
+      "coordinates": [
+        39.6393,
+        -106.3735
+      ]
+    },
+    {
+      "name": "Lionshead",
+      "coordinates": [
+        39.6427,
+        -106.3881
+      ]
+    },
+    {
+      "name": "Mid-Vail",
+      "place": "Mid-Vail"
+    },
+    {
+      "name": "Game Creek",
+      "coordinates": [
+        39.6091,
+        -106.3852
+      ]
+    },
+    {
+      "name": "Two Elk",
+      "place": "Two Elk Lodge"
+    },
+    {
+      "name": "Back Bowls",
+      "coordinates": [
+        39.5905,
+        -106.3611
+      ]
+    },
+    {
+      "name": "Blue Sky Basin",
+      "coordinates": [
+        39.5637,
+        -106.3288
+      ]
+    }
+  ]
+}

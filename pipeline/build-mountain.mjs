@@ -137,7 +137,9 @@ async function locate(config, load) {
   const member = membership(config, search, elements);
   const mine = elements.filter(
     (e) =>
-      e.type === "way" && (isLift(e) || isDownhill(e.tags)) && member.has(e),
+      e.type === "way" &&
+      (isLift(e, config) || isDownhill(e.tags)) &&
+      member.has(e),
   );
   if (!mine.length)
     throw new Error(

@@ -37,9 +37,9 @@ export const mapQuery = (
 (relation["natural"="water"];relation["piste:type"~"downhill"];relation["route"~"hiking|ski|piste"]["name"];);out geom(${box(bounds)});`;
 
 export const latLon = (g) => g && [g.lat, g.lon];
-const gone = (t) =>
+const gone = (t, active = false) =>
   ["abandoned", "disused", "demolished", "proposed", "construction"].some(
-    (k) => t[k] && t[k] !== "no",
+    (k) => !(active && k === "abandoned") && t[k] && t[k] !== "no",
   );
 const carriers = new Set([
   "gondola",
@@ -53,10 +53,10 @@ const carriers = new Set([
   "rope_tow",
   "magic_carpet",
 ]);
-export const isLift = (e) =>
+export const isLift = (e, config) =>
   e.type === "way" &&
   carriers.has(e.tags?.aerialway) &&
-  !gone(e.tags) &&
+  !gone(e.tags, config?.lifts?.[e.id]?.retired === false) &&
   e.geometry?.length > 1;
 export const isDownhill = (t = {}) =>
   /(^|;)downhill(;|$)/.test(t["piste:type"] ?? "") && !gone(t);
@@ -122,8 +122,10 @@ export function membership(config, frame, elements) {
     path.length / 2;
   const home = frame.project(config.center);
   const features = elements
-    .filter((e) => isLift(e) || (e.type === "way" && isDownhill(e.tags)))
-    .map((e) => ({ id: e.id, path: line(e), lift: isLift(e) }));
+    .filter(
+      (e) => isLift(e, config) || (e.type === "way" && isDownhill(e.tags)),
+    )
+    .map((e) => ({ id: e.id, path: line(e), lift: isLift(e, config) }));
   const lifts = features.filter((f) => f.lift);
   // Nordic centers and villages can share the resort's name, so count lifts.
   const wanted = config.name.toLowerCase();

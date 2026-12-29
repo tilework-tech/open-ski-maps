@@ -509,7 +509,7 @@ test('explorer map fits, names and filters mountains from coast to coast', async
   test.skip(!!process.env.SITE_URL, 'Needs the development server, which serves the catalog as a module')
   const west = [
     ['Brian Head', 'UT', 'Utah', -112.843, 37.702],
-    ['Vail', 'CO', 'Colorado', -106.355, 39.606],
+    ['Purgatory', 'CO', 'Colorado', -107.814, 37.63],
     ['Stevens Pass', 'WA', 'Washington', -121.09, 47.745],
     ['Alyeska', 'AK', 'Alaska', -149.098, 60.96],
   ] as const

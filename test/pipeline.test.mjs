@@ -176,6 +176,22 @@ test("retired lifts, goods lines and pylons are left out", () => {
     ["Running"],
   );
 });
+test("a verified active chair can override a stale abandoned tag only on its own way", () => {
+  const tagged = { aerialway: "chair_lift", abandoned: "yes" };
+  const { lifts } = build(
+    [
+      way({ ...tagged, name: "Returning" }, uphill, 50),
+      way({ ...tagged, name: "Gone" }, uphill, 51),
+      way({ ...tagged, demolished: "yes", name: "Removed" }, uphill, 52),
+    ],
+    { lifts: { 50: { retired: false }, 52: { retired: false } } },
+  );
+  assert.deepEqual(
+    lifts.features.map((l) => l.name),
+    ["Returning"],
+  );
+  assert.equal(lifts.features[0].retired, false);
+});
 test("config corrects or removes a lift without touching code", () => {
   const { lifts } = build(
     [

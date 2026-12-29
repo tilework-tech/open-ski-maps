@@ -5458,5 +5458,59 @@
     "backcountry": true,
     "night": false,
     "source": "https://www.snowbasin.com/"
+  },
+  {
+    "slug": "vail",
+    "name": "Vail",
+    "state": "CO",
+    "region": "CO",
+    "center": [
+      -106.3507,
+      39.603
+    ],
+    "status": "live",
+    "vertical": 3530,
+    "trails": 321,
+    "lifts": 32,
+    "glades": true,
+    "backcountry": true,
+    "night": false,
+    "source": "https://www.vail.com/"
+  },
+  {
+    "slug": "beaver-creek",
+    "name": "Beaver Creek Resort",
+    "state": "CO",
+    "region": "CO",
+    "center": [
+      -106.5287,
+      39.5998
+    ],
+    "status": "live",
+    "vertical": 4045,
+    "trails": 249,
+    "lifts": 25,
+    "glades": true,
+    "backcountry": true,
+    "night": false,
+    "source": "https://www.beavercreek.com/"
+  },
+  {
+    "slug": "keystone",
+    "name": "Keystone",
+    "state": "CO",
+    "region": "CO",
+    "center": [
+      -105.9336,
+      39.5718
+    ],
+    "status": "live",
+    "vertical": 3196,
+    "trails": 206,
+    "lifts": 19,
+    "glades": true,
+    "backcountry": true,
+    "night": true,
+    "source": "https://www.keystoneresort.com/"
   }
 ]

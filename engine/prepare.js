@@ -150,14 +150,18 @@ function ground(pack) {
     { spacing_m: d, scale, size: side } = pack.mountain.terrain.far,
     shown = (meters) => (meters - datum) * EXAGGERATION,
     n = side - 1,
-    hole = radius - d;
+    hole = radius - d,
+    cells = (size - 1) / 2;
+  // Equal tiles reuse one index and cell buffer, including at the map edges.
+  let span = Math.min(cells, 200);
+  while (span > 100 && cells % span) span--;
   const shape = (grid) => ({ tiles: tileData(grid), spacing: grid.spacing });
   return {
     far: shape({
       n,
       spacing: d,
-      // Nearly always all in view, so use the fewest tiles that fit an index.
-      tile: [n, Math.floor(65535 / side) - 1],
+      // Four strips share one grid. Only the middle two need indices for the hole.
+      tile: [n, Math.min(Math.ceil(n / 4), Math.floor(65535 / side) - 1)],
       elevation(i, j) {
         const x = (i - n / 2) * d,
           z = (j - n / 2) * d;
@@ -171,9 +175,9 @@ function ground(pack) {
         hole,
     }),
     near: shape({
-      n: (size - 1) / 2,
+      n: cells,
       spacing: 2 * spacing,
-      tile: [200, 200],
+      tile: [span, span],
       elevation: (i, j) => shown(dem[(j * size + i) * 2] * demScale),
     }),
   };
