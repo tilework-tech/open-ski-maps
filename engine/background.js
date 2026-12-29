@@ -1,4 +1,4 @@
-import { join, prepare } from "./prepare.js";
+import { join, prepare, MASK_GRIDS } from "./prepare.js";
 import Preparer from "./worker.js?worker&inline";
 
 /**
@@ -50,11 +50,24 @@ export function preparer(signal) {
       });
     const work = async () => {
       if (!want) return ask(workers[0], { part: "grids" });
+      // Keep the originals for fallback, and copy each grid to just its consumer.
+      const mask = {},
+        terrain = {};
+      for (const [name, bytes] of Object.entries(raw.grids))
+        (MASK_GRIDS.includes(name) ? mask : terrain)[name] = bytes;
       const { port1, port2 } = new MessageChannel();
       return join(
         ...(await Promise.all([
-          ask(workers[0], { part: "mask", link: port1 }, [port1]),
-          ask(workers[1], { part: "terrain", link: port2 }, [port2]),
+          ask(
+            workers[0],
+            { part: "mask", raw: { ...raw, grids: mask }, link: port1 },
+            [port1],
+          ),
+          ask(
+            workers[1],
+            { part: "terrain", raw: { ...raw, grids: terrain }, link: port2 },
+            [port2],
+          ),
         ])),
       );
     };

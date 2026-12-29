@@ -828,7 +828,11 @@ for (const [device, init] of [["a computer"], ["a phone", phoneTextures]])
   test(`the map comes back after the browser drops its graphics context on ${device}`, async (t) => {
     const ui = await openPage(t, undefined, { init });
     await ui.open(pick("bolton-valley", hasLights));
-    await ui.set({ time: "Night", weather: "Clear" });
+    await ui.set({
+      time: "Night",
+      weather: "Clear",
+      layers: { steepness: true },
+    });
     await ui.quiet();
     const before = PNG.sync.read(await ui.page.screenshot()).data;
     const draws = await ui.page.evaluate(async () => {
@@ -953,5 +957,30 @@ test("a map can leave before its first frame", async (t) => {
   assert.equal(outcome, "AbortError");
   await ui.page.waitForTimeout(1500);
   assert.equal((await ui.memory()).buffers, 0);
+  assert.deepEqual(ui.errors, []);
+});
+
+test("opening a mountain sends a single copy of each grid to workers", async (t) => {
+  const ui = await openPage(t, undefined, {
+    init: () => {
+      const send = Worker.prototype.postMessage;
+      window.copied = [];
+      Worker.prototype.postMessage = function (message, ...args) {
+        for (const grid of Object.values(message.raw?.grids ?? {}))
+          window.copied.push(grid.byteLength);
+        return send.call(this, message, ...args);
+      };
+    },
+  });
+  await ui.open("testberg");
+  const { sent, received } = await ui.page.evaluate(() => ({
+    sent: window.copied,
+    received: performance
+      .getEntriesByType("resource")
+      .filter((r) => r.name.endsWith(".bin"))
+      .map((r) => r.decodedBodySize),
+  }));
+  assert.ok(received.length > 0);
+  assert.deepEqual(sent.sort(), received.sort());
   assert.deepEqual(ui.errors, []);
 });

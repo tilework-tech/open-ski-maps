@@ -12,7 +12,13 @@ export function cluster<T extends Point>(points: T[], radius: number) {
   }
   const consider = (g: (typeof groups)[number], j: number) => {
     const other = groups[j]
-    const d = other.merged ? Infinity : Math.hypot(g.x - other.x, g.y - other.y)
+    if (other.merged) return
+    // Keep ties for the ordering rule below, even after a neighbor moves.
+    const dx = g.x - other.x
+    if (Math.abs(dx) > g.gap) return
+    const dy = g.y - other.y
+    if (Math.abs(dy) > g.gap) return
+    const d = Math.hypot(dx, dy)
     // Of two neighbors just as near, the earlier one wins.
     if (d < g.gap || (d === g.gap && j < g.next)) {
       g.gap = d

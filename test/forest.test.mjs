@@ -85,3 +85,18 @@ test("the shadow pass sees a tier change even when every tree is still present",
   assert.notEqual(key(800), key(1100));
   assert.notEqual(key(2400), key(2600));
 });
+
+test("a dense forest needs less than 1.25 bytes of instance data per tree", () => {
+  const attributes = new Set(
+    wood.group.children.flatMap(({ geometry }) =>
+      Object.values(geometry.attributes).filter(
+        (a) => a.isInstancedBufferAttribute,
+      ),
+    ),
+  );
+  const bytes = sum([...attributes].map((a) => a.array.byteLength));
+  assert.ok(
+    bytes < points.length * 1.25,
+    bytes + " B for " + points.length + " trees",
+  );
+});

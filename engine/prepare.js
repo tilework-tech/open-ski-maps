@@ -7,7 +7,7 @@ import { coverTexture, litTexture } from "./surface.js";
 import { tileData } from "./tiles.js";
 
 /** Warning flags as 5-bit red, green and blue. The shader rescales red. */
-function hazardPixels(flags) {
+export function hazardPixels(flags) {
   const out = new Uint16Array(flags.length);
   for (let i = 0; i < out.length; i++) {
     const v = flags[i];
@@ -151,6 +151,7 @@ function ground(pack) {
     shown = (meters) => (meters - datum) * EXAGGERATION,
     n = side - 1,
     hole = radius - d,
+    farSpan = Math.min(254, Math.ceil(n / 4)),
     cells = (size - 1) / 2;
   // Equal tiles reuse one index and cell buffer, including at the map edges.
   let span = Math.min(cells, 200);
@@ -160,8 +161,8 @@ function ground(pack) {
     far: shape({
       n,
       spacing: d,
-      // Four strips share one grid. Only the middle two need indices for the hole.
-      tile: [n, Math.min(Math.ceil(n / 4), Math.floor(65535 / side) - 1)],
+      // Square tiles share one smaller grid outside the central opening.
+      tile: [farSpan, farSpan],
       elevation(i, j) {
         const x = (i - n / 2) * d,
           z = (j - n / 2) * d;
@@ -192,7 +193,7 @@ export const masks = (pack, { mask, previous }, createCanvas) => {
 // The work comes in two parts that can run side by side. The mask needs only
 // the canopy, and the terrain needs everything else. The forest comes last,
 // because it stands on the terrain where the mask has density.
-const MASK_GRIDS = ["canopy"];
+export const MASK_GRIDS = ["canopy"];
 
 /** The first part: { density, made }. `want.mask` names the texture format. */
 export function prepareMask(raw, want, createCanvas) {

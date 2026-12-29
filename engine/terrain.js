@@ -6,7 +6,7 @@ import { corduroy, ribsGLSL } from "./grooming.js";
 import { forest } from "./forest.js";
 import { groundTiles, placeGround } from "./ground.js";
 import { COLORS, groundColors } from "./palette.js";
-import { masks } from "./prepare.js";
+import { hazardPixels, masks } from "./prepare.js";
 import { swap } from "./shader.js";
 import {
   beyondGLSL,
@@ -156,6 +156,8 @@ export function landscape(scene, pack, land, gl, sunDepth) {
   );
   hazards.magFilter = T.LinearFilter;
   hazards.needsUpdate = true;
+  // The pack retains the original flags for picking and context recovery.
+  hazards.onUpdate = () => (hazards.image.data = null);
   const snow = corduroy(pack),
     { navigation } = pack;
   // Most visits never open Backcountry, so its texture waits for the first one.
@@ -361,6 +363,8 @@ ${ribsGLSL}
     /** Paint and send again what a lost GPU context forgot. */
     restore() {
       stand.restore();
+      hazards.image.data = hazardPixels(pack.flags);
+      hazards.needsUpdate = true;
       // A new context has to be asked for its texture formats again.
       maskFormat(gl);
       const again = masks(pack, { mask: maskKind, previous }, createCanvas);
