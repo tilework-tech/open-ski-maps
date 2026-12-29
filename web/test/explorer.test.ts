@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { afterEach, expect, test, vi } from 'vitest'
 import { cluster, selectMountains } from '../src/explorer'
 import { MountainRegistry, findMountain, regions } from '../src/registry'
@@ -98,6 +99,10 @@ test('twenty-one regions hold all 290 live maps between them', () => {
   const listed = Object.values(byRegion).flatMap((slugs) => slugs.split(' '))
   expect(listed).toHaveLength(290)
   expect(selectMountains(MountainRegistry, { status: 'live' })).toHaveLength(290)
+})
+test('the site speaks of mountains everywhere, not of one coast', () => {
+  for (const file of ['README.md', 'web/index.html', 'web/src/main.ts', 'web/docs.md', 'pack.schema.json'])
+    expect(readFileSync(file, 'utf8'), file).not.toMatch(/ice\s+coast|from\s+Tennessee\s+to\s+Newfoundland/i)
 })
 test('the table finds a mountain by its state or province, with or without accents', () => {
   const found = (q: string) => selectMountains(MountainRegistry, { q, status: 'live' }).map((m) => m.slug)

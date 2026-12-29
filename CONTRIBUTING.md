@@ -74,7 +74,7 @@ Never edit files in `mountains/<slug>/pack/`. The next build replaces them. Put 
 
 Follow [Add a mountain](README.md#add-a-mountain). The builder adds the mountain to [mountains/index.json](mountains/index.json) and marks it live. Then:
 
-1. Check the entry. `slug` is the web address, and `aliases` keeps older addresses working. `region` is the postal code of the state or province. A resort on a state line belongs to the first state that its pack names. For a state or province that the explorer does not know, follow [Add a region](web/docs.md#add-a-region) first.
+1. Check the entry. `slug` is the web address, and `aliases` keeps older addresses working. `region` is the code of the state or province in [mountains/regions.json](mountains/regions.json). A resort on a state line belongs to the first state that its pack names. For the first mountain in a state or province, or a mountain in another country, read [Add a region](web/docs.md#add-a-region).
 2. Add the slug to the region list in [web/test/explorer.test.ts](web/test/explorer.test.ts) and a row to [test/reviewed.test.mjs](test/reviewed.test.mjs). Raise the totals in both files, and for a Canadian mountain also in [test/credits.test.mjs](test/credits.test.mjs).
 3. If the scan in [test/decoupled.test.mjs](test/decoupled.test.mjs) reports a run whose name is ordinary words, such as "Time Zone", add the words to [test/common-words.txt](test/common-words.txt). Never add a word that identifies a place.
 4. Run `npm run check:mountains`, `npm test` and `npm run build`.

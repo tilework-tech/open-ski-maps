@@ -1,168 +1,301 @@
-// Draw the regional map: node tools/bake-atlas.mjs [cache folder]
-// Writes web/src/relief.webp, web/src/regions.json and web/src/frame.json.
-// Shaded relief comes from Mapzen Terrain Tiles, shapes from Natural Earth 1:50m.
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+// Draw what the explorer map ships with: node tools/bake-atlas.mjs [cache folder]
+// Writes web/src/basemap/, outlines.json, lakes.json, places.json and coverage.json in web/src.
+// It covers the world and North America, so a new mountain there needs no new drawing.
+// Relief comes from Mapterhorn elevation tiles, everything else from Natural Earth.
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { createCanvas, loadImage } from '@napi-rs/canvas'
+import { WORLD, project } from '../web/src/mercator.ts'
+import { SEA, elevations, shade } from '../web/src/shade.ts'
 
-// Web Mercator tiles at zoom 7. The land around every mountain must also fill a
-// tall phone and a wide screen. To move the edges, change only this line.
-const frame = { west: 23, north: 29, columns: 29, rows: 33 }
 const NATURAL_EARTH =
   'https://raw.githubusercontent.com/nvkelso/natural-earth-vector/ca96624a56bd078437bca8184e78163e5039ad19/geojson/'
+const TERRAIN = 'https://tiles.mapterhorn.com/'
 const cache = process.argv[2] ?? '.cache/atlas'
-const target = (name) => fileURLToPath(new URL('../web/src/' + name, import.meta.url))
-const width = frame.columns * 256,
-  height = frame.rows * 256
-// Stored smaller than it is drawn, because the camera mostly looks from afar.
-// Neither side may pass 4096 pixels, the texture limit of older phones.
-const SCALE = 4095 / Math.max(width, height)
-const SEA = [26, 38, 63]
+const root = (path) => fileURLToPath(new URL('../' + path, import.meta.url))
+const names = JSON.parse(readFileSync(root('mountains/regions.json'), 'utf8'))
+const SIZE = 512
+/** The whole world down to level 3, and around North America down to level 5: west, north, east, south. */
+const WORLDWIDE = 3,
+  AMERICA = [-180, 75, -20.1, 5]
+const LEVELS = 5
+/** Outlines count in pixels of the closest zoom, 12. */
+const UNIT = 4096
 
 async function download(url, name) {
   const file = join(cache, name)
   if (!existsSync(file)) {
     const response = await fetch(url)
+    // Open sea has no elevation tile.
+    if (response.status === 404 && url.startsWith(TERRAIN)) return
     if (!response.ok) throw new Error(url + ' answered ' + response.status)
     mkdirSync(cache, { recursive: true })
     writeFileSync(file, Buffer.from(await response.arrayBuffer()))
   }
   return readFileSync(file)
 }
-const project = ([lon, lat]) => [
-  (((lon + 180) / 360) * 128 - frame.west) * 256,
-  ((1 - Math.asinh(Math.tan((lat * Math.PI) / 180)) / Math.PI) * 64 - frame.north) * 256,
-]
-/** Cut a ring at the edges of the map. */
-function clip(ring, margin = 8) {
-  for (const [axis, edge, side] of [
-    [0, -margin, 1],
-    [0, width + margin, -1],
-    [1, -margin, 1],
-    [1, height + margin, -1],
-  ]) {
-    const inside = (p) => (p[axis] - edge) * side >= 0
-    ring = ring.flatMap((p, i) => {
-      const q = ring[(i + 1) % ring.length]
-      if (inside(p) === inside(q)) return inside(p) ? [p] : []
-      const t = (edge - p[axis]) / (q[axis] - p[axis])
-      const cut = [p[0] + t * (q[0] - p[0]), p[1] + t * (q[1] - p[1])]
-      return inside(p) ? [p, cut] : [cut]
-    })
-  }
-  return ring
+async function features(name) {
+  return JSON.parse(await download(NATURAL_EARTH + name + '.geojson', name + '.geojson')).features
 }
-async function shapes(name) {
-  const { features } = JSON.parse(await download(NATURAL_EARTH + name + '.geojson', name + '.geojson'))
-  return features.map(({ properties, geometry: { type, coordinates } }) => ({
-    properties,
-    rings: (type === 'Polygon' ? [coordinates] : coordinates)
-      .flat()
-      .map((ring) => clip(ring.slice(0, -1).map(project)))
-      .filter((ring) => ring.length > 2),
-  }))
-}
-const round = (v) => Math.round(v * 100) / 100
-/** An SVG path, without points closer together than `gap`. */
-function outline(ring, gap) {
-  const kept = [ring[0]]
-  for (const p of ring.slice(1))
-    if (Math.hypot(p[0] - kept.at(-1)[0], p[1] - kept.at(-1)[1]) > gap) kept.push(p)
-  return kept.length > 2 ? 'M' + kept.map((p) => p.map(round).join()).join('L') + 'Z' : ''
-}
+const parts = ({ type, coordinates }) => (type.startsWith('Multi') ? coordinates : [coordinates])
+const ringsOf = (geometry) => parts(geometry).flat()
 
-async function elevations() {
-  const grid = new Float32Array(width * height)
-  const tiles = Array.from({ length: frame.columns * frame.rows }, (_, i) => [
-    i % frame.columns,
-    Math.floor(i / frame.columns),
-  ])
-  async function next() {
-    for (let tile; (tile = tiles.pop()); ) {
-      const [i, j] = tile,
-        name = `${frame.west + i}/${frame.north + j}.png`
-      const image = await loadImage(
-        await download(
-          'https://s3.amazonaws.com/elevation-tiles-prod/terrarium/7/' + name,
-          name.replace('/', '-'),
-        ),
-      )
-      const context = createCanvas(256, 256).getContext('2d')
-      context.drawImage(image, 0, 0)
-      const { data } = context.getImageData(0, 0, 256, 256)
-      for (let p = 0; p < 65536; p++)
-        grid[(j * 256 + (p >> 8)) * width + i * 256 + (p & 255)] =
-          data[4 * p] * 256 + data[4 * p + 1] + data[4 * p + 2] / 256 - 32768
-    }
+// ---- Relief ----
+
+function tiles() {
+  const all = []
+  const [from, to] = [project(AMERICA.slice(0, 2)), project(AMERICA.slice(2))]
+  for (let z = 0; z <= LEVELS; z++) {
+    const count = 2 ** z,
+      at = (v) => Math.floor((v / WORLD) * count)
+    const [left, top, right, bottom] = z <= WORLDWIDE ? [0, 0, count - 1, count - 1] : [from.x, from.y, to.x, to.y].map(at)
+    for (let y = top; y <= bottom; y++) for (let x = left; x <= right; x++) all.push({ z, x, y })
   }
-  await Promise.all(Array.from({ length: 8 }, next))
-  return grid
+  return all
 }
-/** 1 on land, 0 on water, and fading to 0 at the edges of the map. */
-async function landMask() {
-  const context = createCanvas(width, height).getContext('2d')
-  const fill = (list, color) => {
+function polygons(list) {
+  return list.map(({ geometry }) => ringsOf(geometry).map((ring) => ring.map(project)))
+}
+/** 1 on land and 0 on water, for every pixel of a tile. */
+function mask(land, lakes, { z, x, y }) {
+  const context = createCanvas(SIZE, SIZE).getContext('2d'),
+    scale = (SIZE * 2 ** z) / WORLD
+  for (const [shapes, color] of [
+    [land, '#fff'],
+    [lakes, '#000'],
+  ]) {
     context.fillStyle = color
-    for (const { rings } of list) {
+    for (const shape of shapes) {
       context.beginPath()
-      for (const ring of rings) {
-        ring.forEach(([x, y], i) => (i ? context.lineTo(x, y) : context.moveTo(x, y)))
+      for (const ring of shape) {
+        ring.forEach((p, i) => context[i ? 'lineTo' : 'moveTo'](p.x * scale - x * SIZE, p.y * scale - y * SIZE))
         context.closePath()
       }
       context.fill('evenodd')
     }
   }
-  fill(await shapes('ne_50m_land'), '#fff')
-  fill(await shapes('ne_50m_lakes'), '#000')
-  const { data } = context.getImageData(0, 0, width, height)
-  const smooth = (t) => t * t * (3 - 2 * t)
-  return (x, y) => {
-    const edge = Math.min(x, y, width - 1 - x, height - 1 - y)
-    return (data[4 * (y * width + x)] / 255) * smooth(Math.min(1, edge / 160))
+  const { data } = context.getImageData(0, 0, SIZE, SIZE)
+  return (col, row) => data[4 * (row * SIZE + col)] / 255
+}
+async function relief() {
+  const [land, lakes] = [polygons(await features('ne_50m_land')), polygons(await features('ne_50m_lakes'))]
+  const queue = tiles(),
+    folder = root('web/src/basemap/')
+  rmSync(folder, { recursive: true, force: true })
+  mkdirSync(folder, { recursive: true })
+  let count = 0,
+    bytes = 0
+  async function next() {
+    for (let tile; (tile = queue.pop()); ) {
+      const { z, x, y } = tile,
+        name = [z, x, y].join('-')
+      const elevation = await download(`${TERRAIN}${z}/${x}/${y}.webp`, name + '.webp')
+      const canvas = createCanvas(SIZE, SIZE),
+        context = canvas.getContext('2d')
+      if (elevation) context.drawImage(await loadImage(elevation), 0, 0)
+      // Without a tile every height is below the sea.
+      const heights = elevations(context.getImageData(0, 0, SIZE, SIZE).data)
+      const drawn = context.createImageData(SIZE, SIZE)
+      drawn.data.set(shade(heights, SIZE, tile, mask(land, lakes, tile)))
+      context.putImageData(drawn, 0, 0)
+      const file = await canvas.encode('webp', 80)
+      writeFileSync(folder + name + '.webp', file)
+      count++
+      bytes += file.length
+    }
   }
+  await Promise.all(Array.from({ length: 8 }, next))
+  console.log(count, 'tiles,', Math.round(bytes / 1024), 'kB')
 }
 
-const height_m = await elevations(),
-  land = await landMask()
-const full = createCanvas(width, height),
-  context = full.getContext('2d'),
-  image = context.createImageData(width, height)
-for (let y = 0; y < height; y++) {
-  // Ground distance between pixels shrinks toward the pole.
-  const latitude = Math.atan(Math.sinh(Math.PI * (1 - (y / 256 + frame.north) / 64)))
-  const run = (40075017 / 32768) * Math.cos(latitude)
-  for (let x = 0; x < width; x++) {
-    const at = (a, b) =>
-      height_m[Math.max(0, Math.min(height - 1, b)) * width + Math.max(0, Math.min(width - 1, a))]
-    const dx = (2 * (at(x + 1, y) - at(x - 1, y))) / run,
-      dy = (2 * (at(x, y + 1) - at(x, y - 1))) / run
-    // Light from the north-west, 45 degrees up.
-    const shade = ((dx + dy) / 2 + Math.SQRT1_2) / Math.hypot(dx, dy, 1),
-      km = at(x, y) / 1000,
-      cover = land(x, y),
-      k = 4 * (y * width + x)
-    const tone = -220 * shade + 288 * shade ** 2 + 16 * km * shade + 4.4 * km ** 2
-    const color = [59 + 26 * km, 79 + 17.7 * km, 96 + 27 * km]
-    for (let c = 0; c < 3; c++) image.data[k + c] = SEA[c] + (color[c] + tone - SEA[c]) * cover
-    image.data[k + 3] = 255
-  }
-}
-context.putImageData(image, 0, 0)
-const small = createCanvas(width * SCALE, height * SCALE),
-  brush = small.getContext('2d')
-brush.imageSmoothingQuality = 'high'
-brush.drawImage(full, 0, 0, small.width, small.height)
-writeFileSync(target('relief.webp'), await small.encode('webp', 82))
+// ---- Outlines ----
 
-// Regions that people zoom to need finer lines than the states around them.
-const catalog = JSON.parse(readFileSync(new URL('../mountains/index.json', import.meta.url), 'utf8'))
-const zoomed = new Set(catalog.map((m) => m.region))
-const outlines = {}
-for (const { properties: p, rings } of await shapes('ne_50m_admin_1_states_provinces_lakes')) {
-  const path = ['USA', 'CAN'].includes(p.adm0_a3) ? rings.map((ring) => outline(ring, zoomed.has(p.postal) ? 0.5 : 3)).join('') : ''
-  if (path) outlines[p.postal] = path
+const quantize = (point) => {
+  const { x, y } = project(point)
+  return [Math.round(x * UNIT), Math.round(y * UNIT)]
 }
-writeFileSync(target('regions.json'), JSON.stringify(outlines) + '\n')
-writeFileSync(target('frame.json'), JSON.stringify({ ...frame, width, height }) + '\n')
-console.log(small.width + ' × ' + small.height, 'relief,', Object.keys(outlines).length, 'outlines')
+/** Douglas-Peucker: drop points that lie within `gap` of the line between those that stay. */
+function simplify(points, gap) {
+  const keep = new Set([0, points.length - 1]),
+    spans = [[0, points.length - 1]]
+  for (let span; (span = spans.pop()); ) {
+    const [a, b] = span,
+      [[ax, ay], [bx, by]] = [points[a], points[b]]
+    const length = (bx - ax) ** 2 + (by - ay) ** 2
+    let worst = gap,
+      at = 0
+    for (let i = a + 1; i < b; i++) {
+      const [x, y] = points[i]
+      const t = length && Math.max(0, Math.min(1, ((x - ax) * (bx - ax) + (y - ay) * (by - ay)) / length))
+      const off = Math.hypot(x - ax - t * (bx - ax), y - ay - t * (by - ay))
+      if (off > worst) [worst, at] = [off, i]
+    }
+    if (at) {
+      keep.add(at)
+      spans.push([a, at], [at, b])
+    }
+  }
+  return points.filter((_, i) => keep.has(i))
+}
+const path = (points, closed) => {
+  let [x, y] = points[0]
+  const steps = []
+  for (const p of closed ? points.slice(1, -1) : points.slice(1)) {
+    steps.push(p[0] - x + ',' + (p[1] - y))
+    ;[x, y] = p
+  }
+  return `M${points[0]}l${steps.join(' ')}${closed ? 'z' : ''}`
+}
+/** Nobody looks closely at the shores of the far north, and they are endless. Row of 60° N. */
+const NORTH = project([0, 60]).y * UNIT
+const area = (ring) =>
+  Math.abs(ring.reduce((sum, [x, y], i) => sum + x * ring[(i + 1) % ring.length][1] - ring[(i + 1) % ring.length][0] * y, 0)) / 2
+const clean = (points) => points.filter((p, i) => !i || p[0] !== points[i - 1][0] || p[1] !== points[i - 1][1])
+
+/**
+ * Shapes of each state, and the borders between them. Neighbors share their border point by point,
+ * so it is simplified once and stays the same line on both sides.
+ */
+async function outlines() {
+  const list = (await features('ne_10m_admin_1_states_provinces_lakes')).filter(({ properties: p }) =>
+    ['USA', 'CAN', 'MEX'].includes(p.adm0_a3),
+  )
+  const shapes = list.map(({ properties: p, geometry }) => ({
+    code: p.adm0_a3 === 'MEX' ? undefined : p.postal,
+    rings: ringsOf(geometry)
+      .map((ring) => clean(ring.map(quantize)).slice(0, -1))
+      .sort((a, b) => area(b) - area(a))
+      // Islets below 300 square kilometers would double the size of the file.
+      .filter((ring, i) => !i || area(ring) > (ring[0][1] < NORTH ? 8_000_000 : 400_000)),
+  }))
+  const near = new Map()
+  const link = (a, b) => near.set(a.join(), (near.get(a.join()) ?? new Set()).add(b.join()))
+  const users = new Map()
+  const edge = (a, b) => (a.join() < b.join() ? a + '/' + b : b + '/' + a)
+  for (const { rings } of shapes)
+    for (const ring of rings)
+      ring.forEach((p, i) => {
+        const q = ring[(i + 1) % ring.length]
+        link(p, q)
+        link(q, p)
+        users.set(edge(p, q), (users.get(edge(p, q)) ?? 0) + 1)
+      })
+  // Where three lines meet, a line starts or ends.
+  const corner = (p) => near.get(p.join()).size > 2
+  const borders = new Map()
+  function line(points) {
+    const flip = points[0].join() > points.at(-1).join(),
+      shared = users.get(edge(points[0], points[1])) > 1
+    // The relief shows the coast, so the shape of a state only follows it roughly.
+    const kept = simplify(flip ? points.toReversed() : points, shared ? 12 : points[0][1] < NORTH ? 300 : 60)
+    if (shared) borders.set(kept.join(), kept)
+    return flip ? kept.toReversed() : kept
+  }
+  const areas = {}
+  let mexico = ''
+  for (const { code, rings } of shapes) {
+    let d = ''
+    for (const ring of rings) {
+      const start = Math.max(0, ring.findIndex(corner))
+      const loop = [...ring.slice(start), ...ring.slice(0, start), ring[start]]
+      const cuts = loop.flatMap((p, i) => (i && i < loop.length - 1 && corner(p) ? [i] : []))
+      // A ring that meets nothing still needs a second fixed point.
+      if (!cuts.length) cuts.push(loop.length >> 1)
+      const drawn = [0, ...cuts].flatMap((from, i) => line(loop.slice(from, (cuts[i] ?? loop.length - 1) + 1)).slice(i ? 1 : 0))
+      if (drawn.length > 3) d += path(drawn, true)
+    }
+    if (code) areas[code] = (areas[code] ?? '') + d
+    else mexico += d
+  }
+  const missing = Object.keys(names).filter((code) => !areas[code])
+  if (missing.length) throw new Error('No outline for ' + missing.join(', '))
+  const countries = (await features('ne_50m_admin_0_boundary_lines_land'))
+    // The states above already hold these, in more detail.
+    .filter(({ properties: p }) => !(['USA', 'CAN', 'MEX'].includes(p.ADM0_A3_L) && ['USA', 'CAN', 'MEX'].includes(p.ADM0_A3_R)))
+    .flatMap(({ geometry }) => parts(geometry).map((points) => simplify(clean(points.map(quantize)), 60)))
+  const lines = [...borders.values(), ...countries].filter((points) => points.length > 1)
+  return { areas, mexico, borders: lines.map((points) => path(points)).join('') }
+}
+
+/** Lakes for the tiles that load on demand. Their elevation does not say where the water is. */
+async function lakes() {
+  const shapes = [...(await features('ne_10m_lakes')), ...(await features('ne_10m_lakes_north_america'))]
+  return shapes.flatMap(({ geometry }) =>
+    geometry
+      ? parts(geometry).flatMap((rings) => {
+          const north = project(rings[0][0]).y * UNIT < NORTH,
+            least = north ? 200_000 : 8000
+          const [shore, ...islands] = rings.map((ring) => simplify(clean(ring.map(quantize)), north ? 40 : 9))
+          // Smaller ones, below 6 square kilometers, are hard to see and many.
+          if (shore.length < 4 || area(shore) < least) return []
+          const [xs, ys] = [0, 1].map((axis) => shore.map((p) => p[axis]))
+          return [
+            {
+              box: [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)],
+              d: [shore, ...islands.filter((ring) => ring.length > 3 && area(ring) > least)].map((ring) => path(ring, true)).join(''),
+            },
+          ]
+        })
+      : [],
+  )
+}
+
+/**
+ * Where elevation tiles exist: the one-degree cells of the Copernicus model, as runs for each
+ * row from the south pole. The rest is open sea, and asking for it would only fail.
+ */
+async function coverage() {
+  const list = await download('https://copernicus-dem-30m.s3.amazonaws.com/tileList.txt', 'glo30.txt')
+  const rows = Array.from({ length: 180 }, () => Array(360).fill(false))
+  for (const [, ns, lat, ew, lon] of list.toString().matchAll(/_([NS])(\d\d)_00_([EW])(\d{3})_00_DEM/g))
+    rows[90 + (ns === 'N' ? 1 : -1) * lat][180 + (ew === 'E' ? 1 : -1) * lon] = true
+  // The public list leaves out Armenia and Azerbaijan, but the terrain service has them.
+  for (let lat = 38; lat < 42; lat++) rows[90 + lat].fill(true, 180 + 43, 180 + 50)
+  // Each run is a start and an end, in degrees east of the date line.
+  return rows.map((row) => row.flatMap((land, i) => [...(land && !row[i - 1] ? [i] : []), ...(land && !row[i + 1] ? [i + 1] : [])]))
+}
+
+// ---- Names ----
+
+const degrees = (v) => Math.round(v * 1000) / 1000
+/** Towns near the mountains that Natural Earth leaves out. Positions are approximate. */
+const TOWNS = [
+  ['Rutland', -72.97, 43.61],
+  ['Hanover', -72.29, 43.7],
+  ['Waterbury', -72.76, 44.34],
+  ['Manchester', -73.05, 43.16],
+  ['Barrie', -79.69, 44.39],
+  ['Corner Brook', -57.95, 48.95],
+  ['Gaspé', -64.48, 48.83],
+  ['Rimouski', -68.52, 48.45],
+  ['Kenora', -94.49, 49.77],
+]
+async function places() {
+  const states = (await features('ne_10m_admin_1_states_provinces_lakes'))
+    .filter(({ properties: p }) => ['USA', 'CAN'].includes(p.adm0_a3) && names[p.postal])
+    .map(({ properties: p }) => [names[p.postal], degrees(p.longitude), degrees(p.latitude)])
+  const countries = (await features('ne_110m_admin_0_countries')).map(({ properties: p }) => [
+    p.NAME,
+    degrees(p.LABEL_X),
+    degrees(p.LABEL_Y),
+    p.MIN_LABEL,
+  ])
+  const cities = (await features('ne_10m_populated_places'))
+    .map(({ properties: p }) => p)
+    .filter((p) => ['USA', 'CAN'].includes(p.ADM0_A3) || p.MIN_ZOOM < 5)
+    .sort((a, b) => a.MIN_ZOOM - b.MIN_ZOOM || b.POP_MAX - a.POP_MAX)
+    .map((p) => [p.NAME, degrees(p.LONGITUDE), degrees(p.LATITUDE), p.MIN_ZOOM])
+  return { states, countries, cities: [...cities, ...TOWNS.filter(([name, lon]) => !cities.some(([n, l]) => n === name && Math.abs(l - lon) < 1)).map((town) => [...town, 7])] }
+}
+
+const write = (name, data) => {
+  const text = JSON.stringify(data) + '\n'
+  writeFileSync(root('web/src/' + name), text)
+  console.log(name, Math.round(text.length / 1024), 'kB')
+}
+write('outlines.json', await outlines())
+write('lakes.json', await lakes())
+write('coverage.json', await coverage())
+write('places.json', await places())
+await relief()

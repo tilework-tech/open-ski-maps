@@ -80,8 +80,11 @@ function changeRegion(code: string) {
   region = code
   for (const pill of pills) {
     pill.b.setAttribute('aria-pressed', String(code === pill.code))
-    // On a phone the row scrolls, and a tap on the map can choose a region out of sight.
-    if (code === pill.code) pill.b.parentElement!.scrollLeft = pill.b.offsetLeft - pill.b.parentElement!.offsetLeft - 40
+    // The regions scroll, sideways on a phone, and a tap on the map can choose one out of sight.
+    if (code === pill.code) {
+      const box = pill.b.parentElement!
+      box.scrollTo(pill.b.offsetLeft - box.offsetLeft - 40, pill.b.offsetTop - box.offsetTop - 48)
+    }
   }
   const count = live.filter((m) => !code || m.region === code).length
   get('#live-count').innerHTML = `<i class="dot live"></i><b>${count}</b> live 3D ${count === 1 ? 'map' : 'maps'}`
@@ -130,7 +133,7 @@ async function render() {
   stage.hidden = !viewing
   site.classList.toggle('compact', path !== '/')
   document.title =
-    (mountain ? mountain.name + ' 3D · ' : path === '/' ? '' : 'Ice Coast Explorer · ') + 'Open Ski Maps'
+    (mountain ? mountain.name + ' 3D · ' : path === '/' ? '' : 'Mountain Explorer · ') + 'Open Ski Maps'
   window.scrollTo(0, 0)
   if (!viewing) {
     if (path !== '/' && path !== '/explore') {

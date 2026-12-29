@@ -11,7 +11,10 @@ Path: @/web
 ### How it fits into the larger codebase
 
 ```
-mountains/index.json --> registry.ts --> atlas.ts, directory.ts   (explorer)
+tiles.mapterhorn.com --> terrain.worker.ts --> basemap.ts <-- shipped tiles
+                                                   |
+mountains/index.json                               v
+mountains/regions.json --> registry.ts --> atlas.ts, directory.ts   (explorer)
                              ^               |  choose a mountain
 mountains/<slug>/pack        |               v
    --> tools/packs.mjs --> virtual:packs --> main.ts --> mountSkiMap (engine/)
@@ -19,16 +22,30 @@ mountains/<slug>/pack        |               v
 
 - **Live means a pack exists.** [tools/packs.mjs](../tools/packs.mjs) is a Vite plugin that provides `virtual:packs`, a map from each slug with a pack to a function that opens it. [registry.ts](src/registry.ts) joins it to the [catalog](../mountains/index.json) and marks those mountains live, whatever status the catalog holds. The one exception is a partial build, described below.
 - The catalog also supplies names, table facts, aliases and centers, in longitude, latitude order. The [builder and importer](../pipeline/lib/catalog.mjs) refresh its counts.
+- **One list names the regions.** [regions.json](../mountains/regions.json) holds the code and name of every state and province in the United States and Canada. The site, the [builder](../pipeline/lib/catalog.mjs) and the [map drawing tool](../tools/bake-atlas.mjs) all read it.
+- **The explorer map uses one outside service.** The visitor's browser asks `tiles.mapterhorn.com` for elevation when the map is closer than the shipped tiles. [DATA.md](../mountains/DATA.md#explorer) lists the sources and licenses.
 - [import-pack.mjs](../tools/import-pack.mjs) adds a pack that was built elsewhere. It validates the pack, gives it the catalog slug and refuses to replace an existing one unless told to.
 - [CloudFront](../infra/site.cfn.yaml) serves the app shell for `/explore` and `/m/<slug>`. The router handles unknown slugs.
 
 ### Core Implementation
 
-- **Explorer:** [atlas.ts](src/atlas.ts) projects mountain centers onto a Web Mercator relief image. Each camera frame [merges nearby pins](src/explorer.ts) by screen distance, so zooming separates clusters. The merge runs on every frame, so it must stay fast as the catalog grows. Choosing a region fits the map to its mountains, or filters the [table](src/directory.ts) when that is showing. The fitted map is at least about 50 miles wide, so a region with one mountain still shows its surroundings. It shifts when a pin, or the cluster that holds it, would lie under the zoom buttons or past the edge. Pins and table rows share one selection handler.
+- **Explorer:** [atlas.ts](src/atlas.ts) holds the camera, pins, names and state outlines. Each camera frame [merges nearby pins](src/explorer.ts) by screen distance, so zooming separates clusters. The merge runs on every frame, so it must stay fast as the catalog grows. Choosing a region fits the map to its mountains, or filters the [table](src/directory.ts) when that is showing. The fitted map is at least about 50 miles wide, so a region with one mountain still shows its surroundings. It shifts when a pin, or the cluster that holds it, would lie under the zoom buttons or past the edge. Pins and table rows share one selection handler.
 - **No mountain comes first.** The table and the map's switcher list mountains by name until the visitor picks another order.
 - **Table search** matches the mountain name, the region code and the full state or province name, with or without accents.
-- **Regions:** `regions` in [registry.ts](src/registry.ts) lists the filters.
-- **Regional map image:** [bake-atlas.mjs](../tools/bake-atlas.mjs) draws the relief, the outlines and `frame.json`, which tells [atlas.ts](src/atlas.ts) which map tiles the image covers. The inputs are [public terrain tiles and Natural Earth shapes](../mountains/DATA.md#explorer), with the shapes pinned to one commit, so the map can be redrawn at any time. The land fades to the sea color at the edges, so the image has no visible border. The image is much larger than the area of the mountains. A phone that fits them from side to side also shows the land far north and south of them, and a wide screen shows land to the east and west.
+- **Regions:** `regions` in [registry.ts](src/registry.ts) keeps the entries of [regions.json](../mountains/regions.json) that hold a mountain in the catalog, in the order of that file. Only these get a filter button and react to a tap on the map.
+- **Camera:** positions are in Web Mercator units from [mercator.ts](src/mercator.ts), where the whole world is 256 wide. At a scale of 2^z, one unit is one pixel of zoom z.
+- **Relief:** [basemap.ts](src/basemap.ts) draws 512-pixel tiles on a canvas under the outlines and pins. [tiles.ts](src/tiles.ts) picks them for each view. Until a tile arrives, the matching part of a coarser one stands in.
+
+  | Levels | Area | Where the tiles come from |
+  | --- | --- | --- |
+  | 0 to 3 | The world | Shipped with the site |
+  | 4 and 5 | Around North America | Shipped with the site |
+  | Up to 12, where no tile is shipped | All land | Elevation from Mapterhorn, painted in the browser |
+
+- **Painting:** [terrain.worker.ts](src/terrain.worker.ts) fetches elevation tiles and colors them away from the page, so panning stays smooth. It uses the same [shade.ts](src/shade.ts) as the drawing tool, so shipped and fetched tiles match. Contour lines start at level 10. Lakes come from Natural Earth, because elevation does not say where the water is.
+- **Few requests:** the map asks for tiles only when it comes to rest or when a flight starts. It cancels tiles that leave the view, limits how many load at once, and keeps only the most recently used.
+- **Drawing the shipped files:** [bake-atlas.mjs](../tools/bake-atlas.mjs) writes the tiles in `web/src/basemap/`, and the outlines, lakes, names and `coverage.json`. The Natural Earth shapes are pinned to one commit. Run `node tools/bake-atlas.mjs` with Node.js 22.18 or later, because it imports TypeScript. Downloads stay in `.cache/atlas`.
+- **Counts in the page:** [index.html](index.html) holds `%MOUNTAINS%` and `%REGIONS%`. [vite.config.ts](../vite.config.ts) fills them from the catalog, because search engines read the page without running it.
 - **Opening a mountain:** the engine is a lazy import, and no pack is requested before a mountain opens. The router passes the engine a `signal`, the live mountains in this build for its switcher, and `onMountain` and `onHome` callbacks, so all navigation stays in the router.
 - **Leaving:** every route change aborts the current signal. The engine then removes the map, its page listeners and its WebGL context. This also covers a map that is still loading, and an import that finishes late is ignored.
 - **Pack delivery** depends on the build:
@@ -41,14 +58,22 @@ mountains/<slug>/pack        |               v
 
 ### Add a region
 
-1. Add the postal code and name to `regions` in [registry.ts](src/registry.ts) and to `codes` in [catalog.mjs](../pipeline/lib/catalog.mjs). The builder refuses a new mountain in a state without a code.
-2. Build or import the first mountain there, so that the catalog holds the region.
-3. If the mountain lies outside the regional map or in its faded edge, change the `frame` line in [bake-atlas.mjs](../tools/bake-atlas.mjs).
-4. Run `node tools/bake-atlas.mjs`. It draws fine outlines only for regions in the catalog, and coarse ones for their neighbors.
-5. Add a label to `states` in [atlas.ts](src/atlas.ts), and the region to the tests in [web/test](test) and [e2e](../e2e/site.spec.ts).
+In the United States and Canada, the explorer already knows every state and province. Build or import the first mountain there, and its filter appears. Then add the region to the lists in [explorer.test.ts](test/explorer.test.ts) and [site.spec.ts](../e2e/site.spec.ts).
+
+For another country, start with these steps:
+
+1. Add the code and name of the region to [regions.json](../mountains/regions.json). The builder refuses a new mountain in a region that is not listed. If a postal code is already taken, use an ISO 3166-2 style code.
+2. Include the country's shapes and region names, under the same codes, in [bake-atlas.mjs](../tools/bake-atlas.mjs), and run it. It stops when a listed region has no outline. Without an outline, the filter and pins work, but the region cannot be highlighted or tapped on the map.
+
+The relief needs no change, because elevation tiles cover land worldwide.
 
 ### Things to Know
 
+- **Zoom stops at level 12.** Mapterhorn covers the whole world only down to that level, and a closer view would stretch the terrain. Clusters no longer merge there. The last neighbors stand in a circle instead, so that each pin can be opened. The zoom buttons are disabled at both limits.
+- **Open sea is never requested.** The service answers 404 there, which would log errors in the console. `coverage.json` lists the one-degree cells of the Copernicus GLO-30 model that hold land.
+- **The map works without the terrain service.** A failed tile rests for 30 seconds, and the shipped tiles stay on screen. When nothing sharper will come, the relief around North America fades to plain land with crisp state borders instead of a blur.
+- **Some browsers get only the shipped tiles.** The worker needs `OffscreenCanvas`. It also checks that the canvas returns the pixels it was given, because protection against fingerprinting changes them, and in elevation data that means false cliffs. The artifact never starts the worker and requests no terrain.
+- **Why Mapterhorn:** its [terms](https://mapterhorn.com/faq/) allow commercial use of the public endpoint, and browsers may read its tiles from another site. The Terrain Tiles bucket on AWS is meant for use inside AWS, not for visitors' browsers.
 - **Pack addresses change with their content.** Browsers may cache pack files for a year, so the hash covers every file in the pack. A changed pack gets a new address and the others keep theirs.
 - **The artifact is a second, sandboxed form of the site,** built with `--mode artifact`. It uses hash routes such as `#/m/killington`, and external links go through its host. The sandbox has no network and its bundle is limited to 50 MiB, so the two largest grids cannot be fetched or bundled.
 - **Partial builds are only for these sandboxed previews.** One bundle cannot hold every map. `ONLY=stowe,burke` builds the listed packs, and an unknown slug stops the build. `VITE_PREVIEWS` is a JSON object from slug to web address for maps that another preview holds. Those maps count as live, but open a dialog with a link and stay out of the switcher. The production build sets neither, holds every map and has no size limit.
