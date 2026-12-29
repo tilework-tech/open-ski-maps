@@ -1,0 +1,268 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "northstar-california",
+  "slug": "northstar",
+  "name": "Northstar California",
+  "region": "Sierra Nevada",
+  "state": "California",
+  "country": "US",
+  "website": "https://www.northstarcalifornia.com/",
+  "center": [
+    39.2588,
+    -120.1371
+  ],
+  "bounds": [
+    -120.18344,
+    39.22277,
+    -120.09076,
+    39.29483
+  ],
+  "timezone": "America/Los_Angeles",
+  "projection": {
+    "origin": [
+      39.2588,
+      -120.1371
+    ],
+    "metersPerDegree": [
+      111021.5,
+      86310
+    ]
+  },
+  "radius_m": 4000,
+  "elevation": {
+    "summit_m": 2625,
+    "base_m": 1921
+  },
+  "stats": {
+    "lifts": 18,
+    "trails": 139,
+    "vertical_m": 704,
+    "trailLength_km": 88.2,
+    "easy": 13,
+    "intermediate": 68,
+    "advanced": 28,
+    "expert": 0,
+    "glades": 6,
+    "lit": 0,
+    "longestRun_m": 2479
+  },
+  "nightSkiing": {
+    "available": null
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 801,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 2048,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 801,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 1
+    },
+    "navigation": {
+      "file": "navigation.bin",
+      "size": 801,
+      "type": "uint8",
+      "planes": 2
+    }
+  },
+  "areas": [
+    {
+      "name": "Mount Pluto",
+      "point": [
+        -219,
+        1913
+      ]
+    },
+    {
+      "name": "Lookout Mountain",
+      "point": [
+        -795,
+        -400
+      ]
+    },
+    {
+      "name": "Zephyr Lodge",
+      "point": [
+        -211,
+        332
+      ]
+    },
+    {
+      "name": "Promised Land Express",
+      "point": [
+        -285,
+        1281
+      ]
+    },
+    {
+      "name": "Vista Express",
+      "point": [
+        1036,
+        1201
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Northstar California",
+      "icon": "peak",
+      "target": [
+        159,
+        -51
+      ],
+      "elevation_m": 2357,
+      "eye": [
+        -71,
+        1318,
+        -4251
+      ],
+      "width_m": 5665
+    },
+    {
+      "name": "Zephyr Lodge",
+      "icon": "camera",
+      "target": [
+        -208,
+        512
+      ],
+      "eye": [
+        -19,
+        520,
+        -1150
+      ],
+      "labels": [
+        "399567242",
+        "216067714"
+      ],
+      "readout": [
+        -211,
+        332
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        -800,
+        -200
+      ],
+      "eye": [
+        -610,
+        900,
+        1370
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        -3,
+        1
+      ],
+      "eye": [
+        0,
+        9444,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 6137
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        39.24142,
+        -120.13957
+      ],
+      "elevation_m": 2625
+    },
+    "base": {
+      "coordinates": [
+        39.27712,
+        -120.14739
+      ],
+      "elevation_m": 1921
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/REV/31,96/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KTRK/observations?limit=240",
+      "label": "NWS REV and Truckee Tahoe Airport"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS",
+      "url": "https://registry.opendata.aws/terrain-tiles/"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS REV and Truckee Tahoe Airport",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-29T23:36:27.784Z",
+    "by": "pipeline/build-mountain.mjs",
+    "elevation": [
+      "CA_SierraNevada_B22 100%"
+    ],
+    "warnings": []
+  },
+  "backcountry": {
+    "available": true,
+    "because": [
+      "a continuous slope of 591 m and 155 ha off the runs"
+    ]
+  },
+  "files": {
+    "weather": "weather.json",
+    "navigation": "navigation.json"
+  }
+}

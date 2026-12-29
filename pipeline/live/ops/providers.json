@@ -586,10 +586,12 @@
         "hunter-mountain",
         "jack-frost",
         "keystone",
+        "kirkwood",
         "laurel-mountain",
         "liberty",
         "mount-snow",
         "mount-sunapee",
+        "northstar",
         "okemo",
         "park-city",
         "roundtop",
@@ -2209,6 +2211,35 @@
       "mountains": ["china-peak"],
       "basis": "The embedded report host refused the robots.txt request.",
       "contact": "https://www.skichinapeak.com/"
+    },
+    "mt-hood-meadows": {
+      "name": "Mt. Hood Meadows",
+      "status": "wired",
+      "mountains": ["mt-hood-meadows"],
+      "basis": "The resort publishes lift and trail reports without a login. Only status and grooming facts are kept.",
+      "contact": "https://www.skihood.com/explore/contact-us"
+    },
+    "timberline-lodge": {
+      "name": "Timberline Lodge",
+      "status": "wired",
+      "mountains": ["timberline-lodge"],
+      "basis": "The resort publishes lift and trail reports without a login. Only status and grooming facts are kept.",
+      "contact": "https://timberlinelodge.com/contact-us/"
+    },
+    "sugar-bowl": {
+      "name": "Sugar Bowl Resort",
+      "status": "wired",
+      "mountains": ["sugar-bowl"],
+      "basis": "The resort publishes lift and trail reports without a login. Only status and grooming facts are kept.",
+      "contact": "https://www.sugarbowl.com/"
+    },
+    "sierra-at-tahoe": {
+      "name": "Sierra-at-Tahoe",
+      "status": "wired",
+      "mountains": ["sierra-at-tahoe"],
+      "basis": "The resort publishes lift and trail reports without a login. Only status and grooming facts are kept. Website terms restrict commercial reuse.",
+      "contact": "https://sierraattahoe.com/contact-us/",
+      "terms": "https://sierraattahoe.com/terms-and-conditions/"
     }
   }
 }

@@ -1,0 +1,279 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "kirkwood-california",
+  "slug": "kirkwood",
+  "name": "Kirkwood Mountain Resort",
+  "region": "Sierra Nevada",
+  "state": "California",
+  "country": "US",
+  "website": "https://www.kirkwood.com/",
+  "center": [
+    38.6738,
+    -120.0647
+  ],
+  "bounds": [
+    -120.10492,
+    38.64227,
+    -120.02448,
+    38.70533
+  ],
+  "timezone": "America/Los_Angeles",
+  "projection": {
+    "origin": [
+      38.6738,
+      -120.0647
+    ],
+    "metersPerDegree": [
+      111010.3,
+      87022.8
+    ]
+  },
+  "radius_m": 3500,
+  "elevation": {
+    "summit_m": 2887,
+    "base_m": 2381
+  },
+  "stats": {
+    "lifts": 13,
+    "trails": 74,
+    "vertical_m": 506,
+    "trailLength_km": 50.9,
+    "easy": 8,
+    "intermediate": 18,
+    "advanced": 31,
+    "expert": 17,
+    "glades": 0,
+    "lit": 0,
+    "longestRun_m": 1842
+  },
+  "nightSkiing": {
+    "available": null
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 701,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 1792,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 701,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 1
+    },
+    "navigation": {
+      "file": "navigation.bin",
+      "size": 701,
+      "type": "uint8",
+      "planes": 2
+    }
+  },
+  "areas": [
+    {
+      "name": "Thimble Peak",
+      "point": [
+        369,
+        1265
+      ]
+    },
+    {
+      "name": "Covered Wagon Peak",
+      "point": [
+        1481,
+        1850
+      ]
+    },
+    {
+      "name": "Glove Rock",
+      "point": [
+        -1707,
+        -529
+      ]
+    },
+    {
+      "name": "Martin Point",
+      "point": [
+        -2411,
+        -1665
+      ]
+    },
+    {
+      "name": "Red Cliffs Lodge",
+      "point": [
+        -31,
+        -1212
+      ]
+    },
+    {
+      "name": "Timber Creek",
+      "point": [
+        -845,
+        -1701
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Kirkwood Mountain Resort",
+      "icon": "peak",
+      "target": [
+        -132,
+        -326
+      ],
+      "elevation_m": 2695,
+      "eye": [
+        1552,
+        1542,
+        -4724
+      ],
+      "width_m": 4248
+    },
+    {
+      "name": "Red Cliffs Lodge",
+      "icon": "camera",
+      "target": [
+        -87,
+        -1041
+      ],
+      "eye": [
+        359,
+        520,
+        -1093
+      ],
+      "labels": [
+        "95855914",
+        "10281875",
+        "10281878",
+        "10282087",
+        "32437286",
+        "130100679"
+      ],
+      "readout": [
+        -31,
+        -1212
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        300,
+        700
+      ],
+      "eye": [
+        1075,
+        900,
+        -1046
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        4,
+        -5
+      ],
+      "eye": [
+        0,
+        7082,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 4602
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        38.66127,
+        -120.05768
+      ],
+      "elevation_m": 2887
+    },
+    "base": {
+      "coordinates": [
+        38.68333,
+        -120.06798
+      ],
+      "elevation_m": 2381
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/STO/91,62/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KTVL/observations?limit=240",
+      "label": "NWS STO and South Lake Tahoe, Lake Tahoe Airport"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS",
+      "url": "https://registry.opendata.aws/terrain-tiles/"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS STO and South Lake Tahoe, Lake Tahoe Airport",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-29T23:37:35.260Z",
+    "by": "pipeline/build-mountain.mjs",
+    "elevation": [
+      "CA_SierraNevada_B22 100%"
+    ],
+    "warnings": []
+  },
+  "backcountry": {
+    "available": true,
+    "because": [
+      "a continuous slope of 385 m and 113 ha off the runs"
+    ]
+  },
+  "files": {
+    "weather": "weather.json",
+    "navigation": "navigation.json"
+  }
+}

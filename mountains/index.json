@@ -5911,5 +5911,113 @@
     "backcountry": true,
     "night": false,
     "source": "https://www.mtbaker.us/"
+  },
+  {
+    "slug": "northstar",
+    "name": "Northstar California",
+    "state": "CA",
+    "region": "CA",
+    "center": [
+      -120.1371,
+      39.2588
+    ],
+    "status": "live",
+    "vertical": 2310,
+    "trails": 139,
+    "lifts": 18,
+    "glades": true,
+    "backcountry": true,
+    "night": false,
+    "source": "https://www.northstarcalifornia.com/"
+  },
+  {
+    "slug": "mt-hood-meadows",
+    "name": "Mt. Hood Meadows",
+    "state": "OR",
+    "region": "OR",
+    "center": [
+      -121.6617,
+      45.3437
+    ],
+    "status": "live",
+    "vertical": 4324,
+    "trails": 136,
+    "lifts": 11,
+    "glades": true,
+    "backcountry": true,
+    "night": true,
+    "source": "https://www.skihood.com/"
+  },
+  {
+    "slug": "timberline-lodge",
+    "name": "Timberline Lodge",
+    "state": "OR",
+    "region": "OR",
+    "center": [
+      -121.721,
+      45.335
+    ],
+    "status": "live",
+    "vertical": 4531,
+    "trails": 63,
+    "lifts": 12,
+    "glades": true,
+    "backcountry": true,
+    "night": true,
+    "source": "https://timberlinelodge.com/"
+  },
+  {
+    "slug": "sugar-bowl",
+    "name": "Sugar Bowl Resort",
+    "state": "CA",
+    "region": "CA",
+    "center": [
+      -120.3357,
+      39.3
+    ],
+    "status": "live",
+    "vertical": 1496,
+    "trails": 109,
+    "lifts": 12,
+    "glades": true,
+    "backcountry": true,
+    "night": false,
+    "source": "https://www.sugarbowl.com/"
+  },
+  {
+    "slug": "kirkwood",
+    "name": "Kirkwood Mountain Resort",
+    "state": "CA",
+    "region": "CA",
+    "center": [
+      -120.0647,
+      38.6738
+    ],
+    "status": "live",
+    "vertical": 1660,
+    "trails": 74,
+    "lifts": 13,
+    "glades": true,
+    "backcountry": true,
+    "night": false,
+    "source": "https://www.kirkwood.com/"
+  },
+  {
+    "slug": "sierra-at-tahoe",
+    "name": "Sierra-at-Tahoe",
+    "state": "CA",
+    "region": "CA",
+    "center": [
+      -120.0757,
+      38.7962
+    ],
+    "status": "live",
+    "vertical": 2205,
+    "trails": 48,
+    "lifts": 13,
+    "glades": true,
+    "backcountry": true,
+    "night": false,
+    "source": "https://sierraattahoe.com/"
   }
 ]

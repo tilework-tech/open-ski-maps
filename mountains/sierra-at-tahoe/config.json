@@ -1,0 +1,53 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Sierra-at-Tahoe",
+  "slug": "sierra-at-tahoe",
+  "region": "Sierra Nevada",
+  "state": "California",
+  "country": "US",
+  "website": "https://sierraattahoe.com/",
+  "center": [
+    38.7962,
+    -120.079
+  ],
+  "timezone": "America/Los_Angeles",
+  "navigation": true,
+  "lodges": {
+    "95851061": {
+      "url": "https://sierraattahoe.com/"
+    },
+    "95851063": {
+      "url": "https://sierraattahoe.com/"
+    },
+    "95851066": {
+      "url": "https://sierraattahoe.com/"
+    },
+    "95851075": {
+      "url": "https://sierraattahoe.com/"
+    }
+  },
+  "weather": {
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/STO/92,68/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KTVL/observations?limit=240",
+      "label": "NWS STO and South Lake Tahoe, Lake Tahoe Airport"
+    }
+  },
+  "trails": {
+    "1478727789": null,
+    "1479813116": null
+  },
+  "routes": {
+    "1478727789": {
+      "kind": "tour"
+    },
+    "1479813116": {
+      "kind": "tour"
+    }
+  },
+  "backcountry": {
+    "1478727789": {
+      "accessLabel": "Gates only · Check posted closures"
+    }
+  }
+}

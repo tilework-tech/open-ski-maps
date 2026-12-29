@@ -43,6 +43,19 @@ def points(path, step=5):
     return out + [tuple(path[-1])]
 
 
+class Grid(unittest.TestCase):
+    def test_a_diagonal_at_a_corner_visits_the_cell_the_map_shows_there(self):
+        grid = navigation.Grid(5, 10)
+        for path in ([[0, 10], [10, 0]], [[10, 0], [0, 10]]):
+            cells = set(zip(*grid.crossed(path)))
+            self.assertEqual(cells, {(3, 2), (3, 3), (2, 3)})
+
+    def test_short_crossing_between_samples_counts(self):
+        grid = navigation.Grid(5, 10)
+        cells = set(zip(*grid.crossed([[0, 0], [11, 10]])))
+        self.assertEqual(cells, {(2, 2), (2, 3), (3, 3)})
+
+
 class Zones(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

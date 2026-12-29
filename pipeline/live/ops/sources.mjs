@@ -675,6 +675,168 @@ export const sources = [
     },
   },
 
+  // Cascades and Sierra Nevada
+  {
+    slug: "mt-hood-meadows",
+    name: "Mt. Hood Meadows",
+    page: "https://www.skihood.com/mountain-report",
+    url: "https://www.skihood.com/api/weather/trails",
+    also: { lifts: "https://www.skihood.com/api/weather/poi?include=Lifts" },
+    aliases: {
+      "Mt. Hood Express": "Mount Hood Express",
+      "Super Pipe": "Superpipe",
+      "Accordian Bowl": "Accordion Bowl",
+      "1 1/2 Bowl": "1½ Bowl",
+      "Texas Trail": "Texas Trails",
+      "Wee Bee Gee Bee": "Wee Gee Bee Gee",
+      "Heather Runout": "Heather Canyon Runout",
+    },
+    read(text, extra) {
+      const rows = (report, key) =>
+        report
+          ? JSON.parse(report).data.flatMap((group) => group[key] ?? [])
+          : [];
+      return [
+        ...rows(extra.lifts, "lifts").map((lift) => ({
+          kind: "lift",
+          name: tidy(lift.name),
+          open: word(lift.openingStatus),
+        })),
+        ...rows(text, "trails")
+          .filter((t) => t.trailType === "DOWNHILL_SKIING")
+          .map((t) => ({
+            kind: "trail",
+            name: tidy(t.name),
+            open: word(t.openingStatus),
+            groomed: t.groomingStatus === "GROOMED",
+            ...(t.trailLevel === "TERRAIN_PARKS" && { park: true }),
+          })),
+      ];
+    },
+  },
+  {
+    slug: "timberline-lodge",
+    name: "Timberline Lodge",
+    url: "https://timberlinelodge.com/conditions/",
+    aliases: { "Wingle's Wiggle": "Wingel's Wiggle" },
+    read: (text) =>
+      onPage(text, (page) =>
+        [...page.querySelectorAll("table")].flatMap((table) => {
+          const title = tidy(table.querySelector("th")?.textContent ?? "");
+          if (!["Lifts", "Terrain Parks", "Trail"].includes(title)) return [];
+          return [...table.querySelectorAll("tbody tr")].flatMap((row) => {
+            row.querySelector("td small")?.remove();
+            const [name, status, grooming, comment] = texts(row, "td").map(
+              tidy,
+            );
+            if (!name || name === "Palmer Snowcat") return [];
+            // The grooming table gives closures in comments. A pass by a groomer cannot open a run.
+            if (title === "Trail") {
+              const park = /^terrain park$/i.test(status);
+              return {
+                kind: "trail",
+                name: park ? name.replace(/ Terrain Park$/i, "") : name,
+                ...(park && { park: true }),
+                open: word(comment),
+                groomed: /^(AM|PM|Groomed)$/i.test(grooming),
+              };
+            }
+            return {
+              kind: title === "Lifts" ? "lift" : "trail",
+              name,
+              open: wording(status),
+              ...(title === "Terrain Parks" && { park: true }),
+            };
+          });
+        }),
+      ),
+  },
+  {
+    slug: "sugar-bowl",
+    name: "Sugar Bowl Resort",
+    url: "https://www.sugarbowl.com/conditions_report",
+    read: (text) =>
+      onPage(text, (page) => {
+        const lifts = [...page.querySelectorAll(".lift_status_top")].flatMap(
+          (row) => {
+            const name = row.querySelector(".fw_semi_bold"),
+              status = row.querySelector('[data-update-id$="_status_text"]');
+            return name && status
+              ? [
+                  {
+                    kind: "lift",
+                    name: tidy(name.textContent),
+                    open: wording(status.textContent),
+                  },
+                ]
+              : [];
+          },
+        );
+        const trails = [...page.querySelectorAll(".run_info_row")].flatMap(
+          (row) => {
+            let name = tidy(row.querySelector(".run_name")?.textContent ?? "");
+            const status = row.querySelector(".run_status span");
+            if (!name || !status) return [];
+            // OSM maps East Face below Disney. Lincoln has a separate run of the same name.
+            if (name === "East Face") {
+              const lift = row
+                .closest(".lift_status_dropdown")
+                ?.querySelector(".lift_status_top .fw_semi_bold");
+              const chair = tidy(lift?.textContent ?? "");
+              if (chair === "Mt. Lincoln Express") name = "Lincoln East Face";
+              else if (chair !== "Mt. Disney Express") return [];
+            }
+            return {
+              kind: "trail",
+              name,
+              open: wording(status.textContent),
+              ...(row.querySelector(
+                '.run_difficulty_icon[data-difficulty="5"]',
+              ) && { park: true }),
+              groomed: /\bgroomed\b/i.test(
+                row.querySelector(".run_conditions")?.textContent ?? "",
+              ),
+            };
+          },
+        );
+        return [...lifts, ...trails];
+      }),
+    aliases: {
+      Gondola: "Village Gondola",
+      "Sunset Upper": "Sunset Boulevard Upper",
+      "Sunset Lower": "Sunset Boulevard Lower",
+      "Mt. Disney Express": "Mount Disney Express",
+      "Mt. Lincoln Express": "Mount Lincoln Express",
+      "Mt. Judah Express": "Mount Judah Express",
+    },
+  },
+  {
+    slug: "sierra-at-tahoe",
+    name: "Sierra-at-Tahoe",
+    url: "https://sierraattahoe.com/lifts-trails-grooming/",
+    read: (text) =>
+      onPage(text, (page) =>
+        [
+          ...page.querySelectorAll(
+            "li.sierra_lift, li.sierra_trail, li.sierra_park_feature",
+          ),
+        ].flatMap((row) => {
+          const park = row.matches(".sierra_park_feature"),
+            name = tidy(
+              row.querySelector(park ? "h2" : "h4")?.textContent ?? "",
+            ).replace(/\s*\(Ski\/Ride School Only\)$/i, ""),
+            [status, grooming] = texts(row, ".sierra-status-badge").map(tidy);
+          if (!name || /\btubing\b/i.test(name)) return [];
+          return {
+            kind: row.matches(".sierra_lift") ? "lift" : "trail",
+            name,
+            open: word(status),
+            ...(park && { park: true }),
+            ...(grooming && { groomed: grooming === "Yes" }),
+          };
+        }),
+      ),
+  },
   // Vermont
   {
     slug: "smugglers-notch",
@@ -1736,6 +1898,25 @@ export const sources = [
     },
   },
   // Vail Resorts
+  vail("northstar", "Northstar California", "northstarcalifornia.com", {
+    report: "terrain-and-lift-status.aspx",
+    aliases: {
+      "Lookout Link Platter": "Lookout Link",
+      "Axe Handle": "Ax Handle",
+    },
+  }),
+  vail("kirkwood", "Kirkwood Mountain Resort", "kirkwood.com", {
+    report: "terrain-and-lift-status.aspx",
+    aliases: {
+      "#4 Sunrise": "Sunrise (4)",
+      Boylemaker: "Boylermaker",
+      "Gold Rush": "Gold Rush Kids Adventure Zone",
+      "Hide N' Seek": "Hide and Seek",
+      "False Peak": "False Peak Chute",
+      "#12 Ski School Magic Carpet": "Wonder Carpet 12",
+      "#13 Public Magic Carpet": "Wonder Carpet 13",
+    },
+  }),
   vail("stowe", "Stowe Mountain Resort", "stowe.com", {
     report: "terrain-and-lift-status.aspx",
   }),

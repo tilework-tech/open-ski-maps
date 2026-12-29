@@ -253,10 +253,11 @@ test("a plan or a denial is not a status", () => {
     );
 });
 
-const readAs = (slug, html) =>
+const readAs = (slug, html, extra) =>
   readStatus(
     html,
     sources.find((s) => s.slug === slug),
+    extra,
   );
 test("the shared report widget gives lifts and trails", () => {
   const row = (name, status) =>
@@ -417,6 +418,8 @@ test("the Vail feed gives status, grooming and snow", () => {
 });
 
 for (const [slug, liftName, liftId, trailName, trailId] of [
+  ["northstar", "Comstock Express", "38805256", "Washoe", "216067719"],
+  ["kirkwood", "#6 Cornice Express", "10281878", "Easy Rider", "130099958"],
   ["vail", "Mountaintop Express #4", "95407543", "China Spur", "191585287"],
   [
     "beaver-creek",
@@ -1670,4 +1673,113 @@ test("Mt. Spokane separates lift hours from status and reads the grooming column
       },
     ],
   );
+});
+test("Meadows keeps alpine trails when the lift report fails and omits gates", () => {
+  const report = JSON.stringify({
+    data: [
+      {
+        trails: [
+          {
+            name: "Loop",
+            trailType: "DOWNHILL_SKIING",
+            openingStatus: "CLOSED",
+            groomingStatus: "GROOMED",
+          },
+          { name: "Exit", trailType: "GATE", openingStatus: "OPEN" },
+        ],
+      },
+    ],
+  });
+  const alpine = readAs("mt-hood-meadows", report);
+  assert.deepEqual(alpine, [
+    { kind: "trail", name: "Loop", open: false, groomed: true },
+  ]);
+  const lifts = JSON.stringify({
+    data: [{ lifts: [{ name: "Chair", openingStatus: "FORECAST" }] }],
+  });
+  assert.deepEqual(
+    readAs("mt-hood-meadows", report, { lifts }).filter(
+      (r) => r.kind === "lift",
+    ),
+    [{ kind: "lift", name: "Chair", open: null }],
+  );
+});
+
+test("Timberline separates grooming from explicit status and skips the snowcat", () => {
+  const rows = readAs(
+    "timberline-lodge",
+    `
+    <table><thead><tr><th>Lifts</th></tr></thead><tbody>
+    <tr><td>Palmer</td><td>Closed</td></tr>
+    <tr><td>Palmer Snowcat</td><td>Open</td></tr></tbody></table>
+    <table><thead><tr><th>Trail</th></tr></thead><tbody>
+    <tr><td>Blue</td><td></td><td>AM</td><td></td></tr>
+    <tr><td>Spraypaint Terrain Park</td><td>Terrain park</td><td>Ungroomed</td><td>Closed</td></tr>
+    <tr><td>Red</td><td></td><td></td><td>Closed</td></tr></tbody></table>`,
+  );
+  assert.deepEqual(
+    rows.map((r) => [r.name, r.open]),
+    [
+      ["Palmer", false],
+      ["Blue", null],
+      ["Spraypaint", false],
+      ["Red", false],
+    ],
+  );
+  assert.equal(rows[1].groomed, true);
+  assert.equal(
+    matchFeatures(rows, load("timberline-lodge")).status.get("1378401138"),
+    false,
+  );
+});
+
+test("Sugar Bowl distinguishes wind closures from holds and ungroomed runs", () => {
+  const rows = readAs(
+    "sugar-bowl",
+    `
+    <div class="lift_status_top"><div class="fw_semi_bold">A</div><span data-update-id="lift_01_status_text">Closed - Wind</span></div>
+    <div class="run_info_row"><div class="run_name">C</div><div class="run_status"><span>Open</span><div class="run_conditions">Groomed</div></div></div>
+    <div class="run_info_row"><div class="run_name">B</div><div class="run_status"><span>Hold</span><div class="run_conditions">Ungroomed</div></div></div>`,
+  );
+  assert.deepEqual(
+    rows.map((r) => [r.name, r.open]),
+    [
+      ["A", false],
+      ["C", true],
+      ["B", null],
+    ],
+  );
+  assert.equal(rows[2].groomed, false);
+});
+
+test("Sierra reads separate grooming and opening badges and excludes tubing", () => {
+  const rows = readAs(
+    "sierra-at-tahoe",
+    `<ul>
+    <li class="sierra_lift"><h4>Peak</h4><p class="sierra-status-badge">open</p></li>
+    <li class="sierra_lift"><h4>Blizzard Mountain Tubing</h4><p class="sierra-status-badge">Open</p></li>
+    <li class="sierra_trail"><h4>Birch</h4><p class="sierra-status-badge">Closed</p><p class="sierra-status-badge">Yes</p></li></ul>`,
+  );
+  assert.deepEqual(rows, [
+    { kind: "lift", name: "Peak", open: true },
+    { kind: "trail", name: "Birch", open: false, groomed: true },
+  ]);
+});
+
+test("Sugar Bowl matches both East Face runs by lift and identifies terrain parks", () => {
+  const row = (lift, status) => `<div class="lift_status_dropdown">
+    <div class="lift_status_top"><div class="fw_semi_bold">${lift}</div></div>
+    <div class="run_info_row"><div class="run_name">East Face</div><div class="run_status"><span>${status}</span></div></div></div>`;
+  const report =
+    row("Mt. Disney Express", "open") +
+    row("Mt. Lincoln Express", "closed") +
+    `<div class="run_info_row"><div class="run_difficulty_icon" data-difficulty="5"></div>
+      <div class="run_name">Golden Eagle</div><div class="run_status"><span>Closed</span></div></div>`;
+  const { status } = matchFeatures(
+    readAs("sugar-bowl", report),
+    load("sugar-bowl"),
+  );
+  assert.equal(status.get("879926774"), true);
+  assert.equal(status.get("1473727299"), false);
+  assert.equal(status.get("879082588"), false);
 });
