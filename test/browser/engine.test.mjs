@@ -354,8 +354,11 @@ for (const [name, { open: decode, source }] of Object.entries(mountains))
       assert.ok((await panel.innerText()).includes(lodge.title ?? lodge.name));
       if (lodge.dining)
         assert.ok((await panel.innerText()).includes(lodge.dining));
-      await click("Busy");
-      assert.match(await panel.innerText(), /Saved here · Busy/);
+      // Nobody reports how busy a lodge is, so the map does not guess.
+      assert.doesNotMatch(
+        await panel.innerText(),
+        /busy|busiest|moderate|quiet|typical|activity/i,
+      );
       await ui.shot(`${name} ${size} lodge`);
 
       // Notes

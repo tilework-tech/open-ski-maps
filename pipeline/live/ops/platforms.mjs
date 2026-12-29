@@ -67,6 +67,9 @@ export function vail(
           name: named(lift),
           // The page lists 0 closed, 1 open, 2 on hold, 3 scheduled and 4 unknown.
           open: [false, true][lift.Status] ?? null,
+          ...(Number.isFinite(lift.WaitTimeInMinutes) && {
+            wait: lift.WaitTimeInMinutes,
+          }),
         })),
         ...feed.GroomingAreas.filter((part) => here(part.Name))
           .flatMap((part) => part.Trails)
@@ -136,6 +139,11 @@ export function boyne(slug, name, site, code, more) {
         max: inches(place.baseMax),
         fresh: inches(place.snow24Hours),
       });
+    },
+    acres(text) {
+      const { areaOpen, totalTrailArea } =
+        JSON.parse(text).currentConditions.resortwide ?? {};
+      return { open: areaOpen?.acres, total: totalTrailArea?.acres };
     },
     notes: (text) =>
       (JSON.parse(text).comments?.comment ?? []).map(({ text }) =>
@@ -231,6 +239,7 @@ export const widget = {
     groomed: kind === "trail" ? ".pti-groomed" : undefined,
   })),
   snow: { base: "Base Depth", fresh: "(?:Past|Last) 24 Hours" },
+  acres: "Open Acres|Acreage Open",
   notes: ".SnowReport-section--written, .SnowReport-section.written",
 };
 

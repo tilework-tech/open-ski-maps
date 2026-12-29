@@ -1,6 +1,7 @@
 // Open, closed, groomed and waiting, from a live report. A pack may also hold a
 // status of its own. A sample is none: only what somebody reported is shown,
-// and a feature that nobody reported on has no status.
+// and a feature that nobody reported on has no status. On a day with a report,
+// such a feature is drawn as closed, because nobody said that it is open.
 
 import legacy from "../assets/grooming.json" with { type: "json" };
 import { pathKey } from "./grooming-key.js";
@@ -16,6 +17,8 @@ const LONGEST_WAIT = 240;
 const DAY = 24 * HOUR;
 /** The deepest snow anybody measured was about 465 inches. */
 const DEEPEST = 500;
+/** No ski area is larger than this, in acres. */
+const LARGEST = 50000;
 
 const link = (url) => (/^https?:\/\//i.test(url ?? "") ? url : "");
 const isObject = (value) =>
@@ -36,6 +39,13 @@ function snowOf(report) {
   };
   const known = Object.entries(snow).filter(([, v]) => v !== undefined);
   return known.length ? Object.fromEntries(known) : null;
+}
+
+/** The ground that the resort counts as open, in acres, or null. */
+function acresOf({ openAcres: open, totalAcres: total }) {
+  const real = (n) => Number.isFinite(n) && n >= 0 && n <= LARGEST;
+  if (!real(open)) return null;
+  return real(total) && total >= open && total > 0 ? { open, total } : { open };
 }
 
 /** Days between two dates such as 2026-12-27. */
@@ -71,6 +81,7 @@ function report(day, complete = false) {
       .filter((note) => typeof note === "string" && note.trim())
       .map((note) => note.trim()),
     snow: snowOf(day.snow),
+    acres: acresOf(day),
   };
 }
 
@@ -151,11 +162,14 @@ export function operations(packed) {
       );
     return f.type === "lift" ? Object.hasOwn(now.lifts, f.id) : now.tells(f.id);
   }
+  /**
+   * Whether a feature is drawn as closed. Ask `reported` as well before saying
+   * that somebody closed it.
+   */
   function closed(f, previous) {
     if (f.retired) return true;
-    if (!reported(f, previous))
-      return !!f.outOfService || !!(f.park && day(previous));
     const now = day(previous);
+    if (!reported(f, previous)) return !!now || !!f.outOfService;
     return f.type === "lift" ? !now.lifts[f.id].open : now.closed.has(f.id);
   }
   /** The trails that a live report calls groomed. */
@@ -259,6 +273,8 @@ export function operations(packed) {
     groomReport: (f, previous) => groomingList(previous)?.has(f.id) ?? null,
     /** { base_in, baseMax_in, new24h_in }, each only if reported, or null. */
     snow: (previous) => day(previous)?.snow ?? null,
+    /** { open, total } in acres, as the resort reports them, or null. */
+    acres: (previous) => day(previous)?.acres ?? null,
     /** What the resort wrote, as plain text. */
     notes: (previous) => day(previous)?.notes ?? [],
     /** When the report was read that applies to the day before, in ms. */

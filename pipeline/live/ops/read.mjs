@@ -194,6 +194,38 @@ export function readSnow(text, { snow }, extra = {}) {
   return snowfall({ base, max: most ?? high, fresh });
 }
 
+/**
+ * The open ground in acres, with the total if the report has it, or null.
+ * `acres` is the label in front of the numbers, as a pattern, or a function that
+ * gives { open, total } from the text.
+ */
+export function readAcres(text, { acres }, extra = {}) {
+  if (!acres) return null;
+  let found;
+  if (typeof acres === "function") found = acres(text, extra);
+  else {
+    const number = String.raw`(\d[\d,]*\.?\d*)`,
+      label = `(?<![\\p{L}\\d])(?:${acres})(?!\\p{L})`,
+      pattern = `${label}${GAP}${number}(?:\\s*(?:/|of)\\s*${number})?`,
+      [, open, total] = wordsOf(text).match(new RegExp(pattern, "iu")) ?? [];
+    found = {
+      open: open?.replaceAll(",", ""),
+      total: total?.replaceAll(",", ""),
+    };
+  }
+  const whole = (value) => {
+    const n = value === "" || value == null ? NaN : Math.round(Number(value));
+    return Number.isFinite(n) && n >= 0 ? n : null;
+  };
+  const open = whole(found?.open),
+    total = whole(found?.total);
+  if (open === null) return null;
+  return {
+    openAcres: open,
+    ...(total && total >= open && { totalAcres: total }),
+  };
+}
+
 /** Notes are quoted in part, with a link to the report that holds them. */
 const LONGEST_NOTE = 300,
   MOST_NOTES = 2;

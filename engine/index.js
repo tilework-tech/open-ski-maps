@@ -348,12 +348,12 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
   for (const el of $$("[data-icon]"))
     el.insertAdjacentHTML("afterbegin", icon(el.dataset.icon));
   function statusHelp() {
-    const lines = "Mint lift lines are open and dashed ones are closed.";
+    const lines = "Mint lift lines are open.";
     $("#statusHelp").textContent = !ops.known(false)
       ? "There is no lift and trail report for this map, so all of them are drawn the same way. Moving lifts are only a picture."
       : ops.live
-        ? `Lift and trail status comes from ${ops.source} and can change at any time. ${lines} Cards flag missing reports. Parks without a report use closed styling and show no obstacles.`
-        : lines;
+        ? `Lift and trail status comes from ${ops.source} and can change at any time. ${lines} Whatever the source does not report as open is drawn as closed: lifts stand still with a dashed line, trails show only with all trail lines, and parks show no obstacles. The card says whether it is closed or not reported.`
+        : `${lines} Dashed ones are closed.`;
   }
   statusHelp();
   const switcher = $(".switcher select");
@@ -372,7 +372,6 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
     state,
     pack,
     ui,
-    weather,
     reveal(shut) {
       state.layers.trails = true;
       if (shut) state.layers.closed = true;

@@ -112,3 +112,66 @@ test("on a sharp screen lines keep their place and width, and still end at its e
   assert.ok(Math.abs(plain.covered - sharp.covered) < 0.1);
   assert.deepEqual([plain.beyond, sharp.beyond], [0, 0]);
 });
+
+/** One trail drawn from left to right, as RGBA rows. */
+function strip(change, { closed = false, length = 300 } = {}) {
+  const f = {
+      id: "t",
+      type: "trail",
+      difficulty: "advanced",
+      path: [
+        [0, 0],
+        [1, 0],
+      ],
+      ...change,
+    },
+    line = mapLine([
+      [0, 0, 0],
+      [1, 0, 0],
+    ]);
+  line.screen.set([10, 20.5, 10 + length, 20.5]);
+  const canvas = createCanvas(length + 20, 41),
+    ctx = canvas.getContext("2d");
+  drawRoutes(ctx, new Map([[f, line]]), null, {
+    ops: { visible: () => true, closed: () => closed },
+    layers: { trails: true, closed: true },
+  });
+  const { data } = ctx.getImageData(0, 0, canvas.width, 41);
+  return (x, y) =>
+    Array.from(data.slice(4 * (y * canvas.width + x)).slice(0, 4));
+}
+const count = (at, length, y, test) =>
+  Array.from({ length }, (_, i) => at(10 + i, y)).filter(test).length;
+
+test("a glade line is broken and has trees along it, and a cleared run is solid", () => {
+  for (const difficulty of ["easy", "intermediate", "advanced", "expert"]) {
+    const run = strip({ difficulty }),
+      glade = strip({ difficulty, glade: true });
+    const [r, g, b] = ink[difficulty],
+      // Beside the light stripe in the middle of an expert line.
+      y = difficulty === "expert" ? 21 : 20,
+      own = (px) =>
+        Math.abs(px[0] - r) + Math.abs(px[1] - g) + Math.abs(px[2] - b) < 12;
+    assert.ok(count(run, 300, y, own) > 290, difficulty + " run");
+    const kept = count(glade, 300, y, own);
+    assert.ok(kept > 90 && kept < 240, `${difficulty} glade: ${kept}`);
+    // The trees stand clear of the line, where a cleared run draws nothing.
+    const beside = (at) =>
+      [12, 13, 14].reduce((n, y) => n + count(at, 300, y, (px) => px[3]), 0);
+    assert.equal(beside(run), 0);
+    assert.ok(beside(glade) > 10, difficulty + " trees");
+  }
+});
+test("even a glade that is a few pixels long shows a tree, and a closed one fades", () => {
+  /** How strongly each pixel beside the line is drawn, on both sides of it. */
+  const beside = (at, length) =>
+    [11, 12, 13, 14, 27, 28, 29, 30].flatMap((y) =>
+      Array.from({ length }, (_, i) => at(10 + i, y)[3]),
+    );
+  const short = strip({ glade: true }, { length: 24 });
+  assert.ok(beside(short, 24).filter(Boolean).length > 8);
+  const [open, shut] = [false, true].map((closed) =>
+    Math.max(...beside(strip({ glade: true }, { closed }), 300)),
+  );
+  assert.ok(shut > 0 && shut < open * 0.75, `${shut} of ${open}`);
+});

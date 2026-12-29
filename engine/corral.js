@@ -49,13 +49,15 @@ const jacketColors = [
 // Skiers shuffle back and forth this many meters, and this fast.
 const SHUFFLE = 0.47,
   PACE = 1.66;
+/** The most skiers that one line has room for. */
+const LONGEST = 36;
 /** The most meters that a waiting skier moves in a second. */
 export const SWAY = SHUFFLE * PACE;
 /** Returns an update that gives the squared distance to the closest skier. */
 export function corral(group, paths, height, fresh) {
   const material = new T.MeshLambertMaterial({ vertexColors: true });
   const create = (g) => {
-    const m = new T.InstancedMesh(g, material, paths.length * 36);
+    const m = new T.InstancedMesh(g, material, paths.length * LONGEST);
     m.frustumCulled = false;
     m.count = 0;
     group.add(m);
@@ -87,7 +89,8 @@ export function corral(group, paths, height, fresh) {
     for (const { lift, points, closed, minutes } of paths) {
       if (
         closed ||
-        minutes == null ||
+        // Without a reported wait nobody knows of a line, so none is drawn.
+        !(minutes > 0) ||
         camera.distanceToSquared(points[0]) > 950 ** 2
       )
         continue;
@@ -96,7 +99,7 @@ export function corral(group, paths, height, fresh) {
         u = Math.cos(angle),
         v = Math.sin(angle);
       const side = lift.queue === "left" ? -1 : 1;
-      const n = 4 + Math.round(2 * minutes);
+      const n = Math.min(LONGEST, 4 + Math.round(2 * minutes));
       for (let i = 0; i < n; i++) {
         const lane = Math.floor(i / 8),
           back = lane % 2,

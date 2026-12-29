@@ -3,7 +3,8 @@
 //
 // - `selectReport`: extract one resort from a shared feed before checking its date.
 // - `groups`: the rows of the page. See readStatus in read.mjs.
-// - `read`: for pages that rows cannot describe. Returns { kind, name, open }.
+// - `read`: for pages that rows cannot describe. Returns { kind, name, open }. A
+//   lift may also have a `wait` in minutes, only if the resort reports one.
 // - `updated`: finds the date of the report in the text of the page. A report that
 //   is a few days old is not used.
 // - `page`: where to send people, when `url` is a widget or data file.
@@ -12,6 +13,7 @@
 // - `also`: more pages, such as one for the snow, by name. They may fail.
 // - `groomed`: in a group, the mark or the words of a groomed run.
 // - `snow`: the labels of the depth and the snowfall. See readSnow in read.mjs.
+// - `acres`: the label of the open acres, or a function. See readAcres in read.mjs.
 // - `notes`: the elements that hold the resort's own words about the day.
 // - `invited`: the resort's page offers this address to programs.
 import { localDate } from "./dates.mjs";
@@ -436,6 +438,11 @@ const mountainPowder = {
       max: high,
       fresh: centimetres(base.Last24HoursCm, "cm"),
     });
+  },
+  acres(text) {
+    const { OpenTerrainAcres: open, TotalTerrainAcres: total } =
+      JSON.parse(text).SnowReport;
+    return { open, total };
   },
   notes: (text) => [plainText(JSON.parse(text).SnowReport.Report ?? "")],
 };
@@ -2085,6 +2092,7 @@ export const sources = [
       },
     ],
     snow: { base: "Base Depth", fresh: "24 Hour Snowfall", before: ["fresh"] },
+    acres: "Total Acreage",
   },
   {
     slug: "cranmore",
@@ -2167,6 +2175,7 @@ export const sources = [
       groomed: kind === "trail" ? /\bGroomed/ : undefined,
     })),
     snow: { base: "Base Depth" },
+    acres: "Open Acres",
   },
   {
     slug: "greek-peak",

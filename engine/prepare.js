@@ -39,11 +39,12 @@ function plant({ radius, height }, densities) {
             cells * Math.floor((z + radius) * perMeter)
         ];
       if (!density) continue;
+      // A glade keeps about half of its trees. Fewer would look like a cut run.
       const glade = density < 125;
       const clump = Math.sin(x * 0.036) * Math.cos(z * 0.028);
-      if (rand() > (glade ? 0.19 : density < 200 ? 0.54 : 0.88 + 0.16 * clump))
+      if (rand() > (glade ? 0.48 : density < 200 ? 0.54 : 0.88 + 0.16 * clump))
         continue;
-      const s = (glade ? 19 : 25) + (glade ? 10 : 21) * rand() + clump * 4;
+      const s = (glade ? 22 : 25) + (glade ? 15 : 21) * rand() + clump * 4;
       points.push([x, height(x, z) - 4, z, s]);
     }
   }

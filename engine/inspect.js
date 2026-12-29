@@ -71,7 +71,6 @@ export function inspection({
   state,
   pack,
   ui,
-  weather,
   read,
   close,
   engine,
@@ -94,7 +93,7 @@ export function inspection({
   card.role = "tooltip";
   ui.root.append(card);
   const panel = $("#lodge"),
-    lodge = lodgePanel({ panel, weather, link, onClose: () => clear() });
+    lodge = lodgePanel({ panel, link, onClose: () => clear() });
   signal.addEventListener("abort", () => cancelAnimationFrame(raf));
   let distance = 5000,
     extent = { width: 0, height: 0 };
@@ -544,12 +543,7 @@ export function inspection({
       if (lock) {
         if (f.url) card.append(link(f));
       } else if (f.url || f.type === "lodge")
-        row(
-          "em",
-          f.type === "lodge"
-            ? "View lodge & activity →"
-            : "Open official page ↗",
-        );
+        row("em", f.type === "lodge" ? "View lodge →" : "Open official page ↗");
     } else {
       const shut = ops.closed(f, state.previous);
       card.dataset.statusSource = ops.source;
@@ -642,14 +636,16 @@ export function inspection({
             : "OpenStreetMap route · Model counts and positions are illustrative. Pins mark community reports.",
         );
       }
-      const told = ops.reported(f, state.previous);
+      const told = ops.reported(f, state.previous),
+        // Somebody said that it is closed, today or until further notice.
+        sure = told || f.retired || f.outOfService;
       const text = f.retired
         ? "Retired · Historical animation"
         : told
           ? shut
             ? "Closed"
             : "Open"
-          : shut && f.outOfService
+          : f.outOfService
             ? "Closed · " + f.outOfService
             : // Where nobody reports, a card has nothing to say about it.
               ops.known(state.previous)
@@ -657,8 +653,7 @@ export function inspection({
               : "";
       if (text) {
         const status = node("em", text);
-        if (told || f.outOfService || f.retired)
-          status.className = shut ? "shut" : "open";
+        if (sure) status.className = shut ? "shut" : "open";
         card.append(status);
       }
       if (lock) {
@@ -668,7 +663,7 @@ export function inspection({
         ) {
           const revealLine = node(
             "button",
-            shut ? "Show closed runs" : "Show trails",
+            !shut ? "Show trails" : sure ? "Show closed runs" : "Show this run",
           );
           revealLine.onclick = () => {
             reveal(shut);
@@ -892,9 +887,9 @@ export function inspection({
             (["trail", "lift"].includes(f.type) && ops.closed(f, state.previous)
               ? f.retired
                 ? " · Retired"
-                : f.park && !ops.reported(f, state.previous)
-                  ? " · Status not reported"
-                  : " · Closed"
+                : f.outOfService || ops.reported(f, state.previous)
+                  ? " · Closed"
+                  : " · Not reported"
               : ""),
         ),
       );
