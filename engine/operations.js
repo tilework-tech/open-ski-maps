@@ -1,34 +1,96 @@
-// Open, closed and wait times, from operations.sample.json or from live status
-// with the same shape. In a sample, a feature that the file does not mention
-// counts as open. In live status it counts as not reported.
+// Open, closed, groomed and waiting, from a live report. A pack may also hold a
+// status of its own. A sample is none: only what somebody reported is shown,
+// and a feature that nobody reported on has no status.
 
 import legacy from "../assets/grooming.json" with { type: "json" };
 import { pathKey } from "./grooming-key.js";
 const blocked = new Set(legacy.blocked);
 /** Live status older than this no longer describes the day. */
 const LONGEST_HOURS = 12;
+const HOUR = 3600000;
+const CM = 1 / 2.54;
+/** The deepest snow anybody measured was about 465 inches. */
+const DEEPEST = 500;
 
 const link = (url) => (/^https?:\/\//i.test(url ?? "") ? url : "");
+const isObject = (value) =>
+  !!value && typeof value === "object" && !Array.isArray(value);
 
-/** Live status in a safe form, or null when it is malformed or too old. */
-function usable(live, now, day) {
-  const age = (now - Date.parse(live?.fetchedAt)) / 3600000,
-    today = live?.today;
+/** Depths in inches. The feed measures in centimeters. */
+function snowOf(report) {
+  const depth = (cm, inches) => {
+    const value = Number.isFinite(cm) ? Math.round(10 * cm * CM) / 10 : inches;
+    return Number.isFinite(value) && value >= 0 && value <= DEEPEST
+      ? value
+      : undefined;
+  };
+  const snow = {
+    base_in: depth(report?.baseDepth_cm, report?.base_in),
+    baseMax_in: depth(report?.baseMax_cm, report?.baseMax_in),
+    new24h_in: depth(report?.snowfall24h_cm, report?.new24h_in),
+  };
+  const known = Object.entries(snow).filter(([, v]) => v !== undefined);
+  return known.length ? Object.fromEntries(known) : null;
+}
+
+/** One report in a safe form, or null when it is malformed. */
+function report(day) {
   if (
-    live?.illustrative ||
-    !(age > -0.25 && age < LONGEST_HOURS) ||
-    !today?.lifts ||
-    Array.isArray(today.lifts) ||
-    !Object.values(today.lifts).every((l) => typeof l?.open === "boolean") ||
-    ![today.closedTrails, today.unreportedTrails ?? []].every(Array.isArray) ||
-    ![live.source ?? "", live.sourceUrl ?? "", live.reportedOn ?? ""].every(
-      (text) => typeof text === "string",
-    ) ||
-    day(live.fetchedAt) !== day(now)
+    !isObject(day?.lifts) ||
+    !Object.values(day.lifts).every((l) => typeof l?.open === "boolean") ||
+    ![day.closedTrails, day.unreportedTrails ?? []].every(Array.isArray)
   )
     return null;
   return {
-    today,
+    lifts: day.lifts,
+    closed: new Set(day.closedTrails),
+    unreported: new Set(day.unreportedTrails),
+    groomed: Array.isArray(day.groomedTrails)
+      ? new Set(day.groomedTrails)
+      : null,
+    notes: [day.resortNotes ?? []]
+      .flat()
+      .filter((note) => typeof note === "string" && note.trim())
+      .map((note) => note.trim()),
+    snow: snowOf(day.snow),
+  };
+}
+
+/** The reports of the day before `now`, oldest first. */
+function past(live, now, day) {
+  const { date, snapshots } = live.previousDay ?? {};
+  if (!Array.isArray(snapshots)) return [];
+  // The same time yesterday, or an hour off when the clocks changed.
+  if (date !== day(now - 24 * HOUR)) return [];
+  return snapshots
+    .map((snapshot) => {
+      const at =
+          typeof snapshot?.at === "string" ? Date.parse(snapshot.at) : NaN,
+        checked = report(snapshot);
+      return checked && at && day(at) === date ? { ...checked, at } : null;
+    })
+    .filter(Boolean)
+    .sort((a, b) => a.at - b.at);
+}
+
+/** Live status in a safe form, or null when it is malformed or too old. */
+function usable(live, now, day) {
+  const fetched = Date.parse(live?.fetchedAt),
+    age = (now - fetched) / HOUR;
+  if (
+    live?.illustrative ||
+    !(age > -0.25 && age < LONGEST_HOURS) ||
+    ![live.source ?? "", live.sourceUrl ?? "", live.reportedOn ?? ""].every(
+      (text) => typeof text === "string",
+    ) ||
+    day(fetched) !== day(now)
+  )
+    return null;
+  const today = report(live.today);
+  if (!today) return null;
+  return {
+    today: { ...today, snow: today.snow ?? snowOf(live.snow) },
+    past: past(live, now, day),
     source: live.source ?? "",
     sourceUrl: link(live.sourceUrl),
     fetchedAt: live.fetchedAt,
@@ -36,26 +98,47 @@ function usable(live, now, day) {
   };
 }
 
-export function operations(sample) {
-  let data = sample,
-    live = false,
-    sets = new Map();
-  // Live status covers today only, and says nothing about the day before.
-  const day = (previous) =>
-    previous && (live || data?.previous) ? data.previous : data?.today;
-  const has = (list, id) => {
-    if (!sets.has(list)) sets.set(list, new Set(list));
-    return sets.get(list).has(id);
+/** The status that a pack brings along, unless it is a sample. */
+function own(raw) {
+  const today = raw && !raw.illustrative ? report(raw.today) : null,
+    previous = today && report(raw.previous);
+  return {
+    today,
+    past: previous ? [previous] : [],
+    source: today ? raw.source : "",
+    sourceUrl: "",
+    fetchedAt: null,
+    reportedOn: "",
   };
+}
+
+export function operations(packed) {
+  const usual = own(packed);
+  let data = usual,
+    version = 0,
+    moment = null;
+  /** What was reported about today, or by the chosen time of the day before. */
+  function day(previous) {
+    if (!previous) return data.today;
+    const { past } = data;
+    return past.findLast((r) => !(r.at > moment)) ?? past[0] ?? null;
+  }
+  function reported(f, previous) {
+    const now = day(previous);
+    if (!now) return false;
+    return f.type === "lift"
+      ? Object.hasOwn(now.lifts, f.id)
+      : !now.unreported.has(f.id);
+  }
   function closed(f, previous) {
     if (f.retired) return true;
-    const today = day(previous);
-    if (!today) return false;
-    if (f.type === "lift") return today.lifts[f.id]?.open === false;
-    return has(today.closedTrails, f.id);
+    if (!reported(f, previous)) return !!f.outOfService;
+    const now = day(previous);
+    return f.type === "lift" ? !now.lifts[f.id].open : now.closed.has(f.id);
   }
+  /** The trails that a live report calls groomed. */
   const groomingList = (previous) =>
-    live ? day(previous)?.groomedTrails : undefined;
+    data === usual ? undefined : day(previous)?.groomed;
   function groomedPath(f, previous = false) {
     if (
       f.type !== "trail" ||
@@ -70,7 +153,7 @@ export function operations(sample) {
     const fallback = f.grooming === undefined;
     if (fallback && blocked.has(f.id)) return null;
     const list = groomingList(previous);
-    if (Array.isArray(list)) return has(list, f.id) ? f.path : null;
+    if (list) return list.has(f.id) ? f.path : null;
     if (!fallback) return f.grooming === "classic" ? f.path : null;
     const entry = legacy.verified[f.id];
     if (!entry) return null;
@@ -84,51 +167,58 @@ export function operations(sample) {
     groomedPath,
     groomed: (f, previous) => groomedPath(f, previous) === f.path,
     /**
-     * Replaces the sample with live status. Status that is malformed or too old
-     * brings the sample back, and so does a new day. `dayOf` gives the day of a
+     * Shows live status. Status that is malformed, too old or missing leaves
+     * the map without any, and so does a new day. `dayOf` gives the day of a
      * time at the resort. Returns whether the map now shows live status.
      */
     use(next, now = new Date(), dayOf = () => "") {
-      const checked = usable(next, now, dayOf);
-      live = !!checked;
-      data = checked ?? sample;
-      sets = new Map();
-      return live;
+      const checked = usable(next, +now, dayOf);
+      data = checked ?? usual;
+      version++;
+      return !!checked;
+    },
+    /** Moves the day before to a time, in ms. Returns whether that changes it. */
+    scrub(time) {
+      const before = day(true);
+      moment = time;
+      const changes = day(true) !== before;
+      if (changes) version++;
+      return changes;
+    },
+    /** Grows whenever the status may look different. */
+    get version() {
+      return version;
     },
     get live() {
-      return live;
+      return data !== usual;
     },
-    get known() {
-      return !!data;
-    },
-    get illustrative() {
-      return data?.illustrative ?? false;
-    },
+    /** Whether there is any report about that day. */
+    known: (previous) => !!day(previous),
     get source() {
-      return data?.source ?? "";
+      return data.source;
     },
     get sourceUrl() {
-      return data?.sourceUrl ?? "";
+      return data.sourceUrl;
     },
     get fetchedAt() {
-      return data?.fetchedAt ?? null;
+      return data.fetchedAt;
     },
     /** The day that the source gives its report, as 2026-12-27, if it has one. */
     get reportedOn() {
-      return data?.reportedOn ?? "";
-    },
-    get hasPrevious() {
-      return !!data?.previous;
+      return data.reportedOn;
     },
     closed,
     /** Whether the source says anything about a feature that day. */
-    reported(f, previous) {
-      const today = day(previous);
-      if (!today) return false;
-      if (!live) return true;
-      return f.type === "lift"
-        ? Object.hasOwn(today.lifts, f.id)
-        : !has(today.unreportedTrails ?? [], f.id);
+    reported,
+    /** True or false, or null when no live report mentions grooming. */
+    groomReport: (f, previous) => groomingList(previous)?.has(f.id) ?? null,
+    /** { base_in, baseMax_in, new24h_in }, each only if reported, or null. */
+    snow: (previous) => day(previous)?.snow ?? null,
+    /** What the resort wrote, as plain text. */
+    notes: (previous) => day(previous)?.notes ?? [],
+    /** When the report was read that applies to the day before, in ms. */
+    get snapshotAt() {
+      return day(true)?.at ?? null;
     },
     wait: (f, previous) =>
       closed(f, previous)

@@ -1,8 +1,11 @@
 import SunCalc from "suncalc";
 import { usableWeather } from "./pack.js";
+import { snowCue } from "./cue.js";
 import { hourlyModels } from "./weather.js";
 
 const HOUR = 3600000;
+// Yesterday's first chair needs the weather of the 24 hours before it.
+const LOOKBACK = 16 * HOUR;
 const round = (value, parts = 10) => Math.round(value * parts) / parts;
 const iso = (seconds) => new Date(seconds * 1000).toISOString();
 
@@ -29,6 +32,9 @@ function band(model, indices, snowIndices, sample) {
   return {
     temp: Math.round(temp),
     wind: Math.round(wind),
+    ...(Number.isFinite(sample.wind_gusts) && {
+      gust: Math.round(sample.wind_gusts),
+    }),
     snow: Math.round(10 * snow.reduce((a, b) => a + b, 0)) / 10,
     low: Math.round(Math.min(...temperatures)),
     high: Math.round(Math.max(...temperatures)),
@@ -87,6 +93,20 @@ export function conditions(mountain) {
     timeZone,
     timeZoneName: "shortGeneric",
   });
+  const wall = new Intl.DateTimeFormat("en-US", {
+    ...{ year: "numeric", month: "numeric", day: "numeric" },
+    ...{ hour: "numeric", minute: "numeric", hourCycle: "h23" },
+    timeZone,
+  });
+  const clock = new Intl.DateTimeFormat("en-US", {
+    hour: "numeric",
+    minute: "2-digit",
+    timeZone,
+  });
+  const date = new Intl.DateTimeFormat("en-US", {
+    ...{ weekday: "short", month: "short", day: "numeric" },
+    timeZone,
+  });
   const weekday = new Intl.DateTimeFormat("en-US", {
     weekday: "short",
     timeZone,
@@ -144,15 +164,28 @@ export function conditions(mountain) {
       };
     }
 
-    const history = last24.map((i) => {
+    const known = (i) =>
+      [summit, base].every(({ hourly }) =>
+        [
+          hourly.temperature_2m,
+          hourly.wind_speed_10m,
+          hourly.cloud_cover,
+        ].every((values) => Number.isFinite(values[i])),
+      );
+    const past = times
+      .map((_, i) => i)
+      .filter((i) => times[i] <= now && known(i));
+    const history = past.map((i) => {
       const summitHour = hourly(summit, i),
         baseHour = hourly(base, i);
       const values = (row) => [
         round(row.temperature_2m),
         round(row.wind_speed_10m),
         round(row.snowfall, 100),
-        row.cloud_cover,
+        Math.round(row.cloud_cover),
         row.weather_code,
+        Number.isFinite(row.wind_gusts) ? round(row.wind_gusts) : null,
+        row.precipitation_known ?? 0,
       ];
       return {
         time: iso(times[i]),
@@ -165,26 +198,127 @@ export function conditions(mountain) {
       today: report(true),
       previous: report(false),
       history,
-      fields: ["°F", "mph", "snow in", "cloud %", "WMO"],
+      fields: [
+        ...["°F", "mph", "snow in", "cloud %", "WMO"],
+        ...["gust mph", "precipitation known"],
+      ],
     };
   }
 
-  /** The hours from the start of the day before `from` until the end of today. */
+  /**
+   * The hours of the day before `from` and until the end of today, after some
+   * hours that lead up to them. `since` is the start of that day before.
+   */
   function days(from) {
     const today = dateKey.format(from),
       last = dateKey.format(Date.now());
     const hours = Array.from(
-      { length: 80 },
-      (_, i) => (Math.floor(from / HOUR) + i - 50) * HOUR,
+      { length: 100 },
+      (_, i) => (Math.floor(from / HOUR) + i - 70) * HOUR,
     );
     const yesterday = hours
       .map((time) => dateKey.format(time))
       .findLast((day) => day < today);
-    return hours.filter((time) => {
-      const day = dateKey.format(time);
-      return day >= yesterday && day <= last;
-    });
+    const since = hours.find((time) => dateKey.format(time) === yesterday);
+    return {
+      since,
+      times: hours.filter(
+        (time) => time >= since - LOOKBACK && dateKey.format(time) <= last,
+      ),
+    };
   }
+
+  // Each `history` is read once, and never changes.
+  const decoded = new WeakMap();
+  function hoursOf(data) {
+    const { history } = data ?? {};
+    if (!Array.isArray(history)) return [];
+    if (!decoded.has(history)) {
+      const reading = (row) => {
+        const [temp, wind, snow, cloud, code, gust, measured] = row;
+        return { temp, wind, snow, cloud, code, gust, measured: !!measured };
+      };
+      const rows = history
+        .filter((row) => [row?.summit, row?.base].every(Array.isArray))
+        .map((row) => ({
+          time: Date.parse(row.time),
+          summit: reading(row.summit),
+          base: reading(row.base),
+        }))
+        .filter((row) =>
+          [
+            row.time,
+            ...[row.summit, row.base].flatMap((end) => [
+              ...[end.temp, end.wind, end.snow, end.cloud, end.code],
+            ]),
+          ].every(Number.isFinite),
+        );
+      decoded.set(history, rows);
+    }
+    return decoded.get(history);
+  }
+
+  /** The weather that was observed at `time`, or null if nobody saw it. */
+  function reportAt(data, time) {
+    const rows = hoursOf(data);
+    const after = rows.find((row) => row.time >= time),
+      before = rows.findLast((row) => row.time <= time) ?? after,
+      next = after ?? before;
+    if (!before) return null;
+    const gap = next.time - before.time,
+      nearest = time - before.time <= next.time - time ? before : next;
+    if (Math.abs(nearest.time - time) > 1.5 * HOUR) return null;
+    const share = gap ? (time - before.time) / gap : 0;
+    const day = rows.filter(
+      (row) => row.time > time - 24 * HOUR && row.time <= time,
+    );
+    const between = (end, key) =>
+      before[end][key] + share * (next[end][key] - before[end][key]);
+    const end = (name) => {
+      const { gust } = nearest[name];
+      const total = day.reduce((sum, row) => sum + row[name].snow, 0);
+      return {
+        temp: Math.round(between(name, "temp")),
+        wind: Math.round(between(name, "wind")),
+        ...(Number.isFinite(gust) && { gust: Math.round(gust) }),
+        // Part of a day is not a 24-hour total.
+        snow: day.length >= 23 ? Math.round(10 * total) / 10 : null,
+      };
+    };
+    return {
+      time: iso(time / 1000),
+      summit: end("summit"),
+      base: end("base"),
+      ...skyReport({
+        cloud_cover: between("summit", "cloud"),
+        weather_code: nearest.summit.code,
+      }),
+      hourly: true,
+    };
+  }
+
+  /** The moment, in ms, that clocks at the mountain show `minutes` past midnight. */
+  function instant(day, minutes) {
+    const wanted = Date.parse(day + "T00:00:00Z") + minutes * 60000;
+    let time = wanted;
+    // The second pass corrects a guess on the other side of a clock change.
+    for (let i = 0; i < 2; i++) {
+      const parts = Object.fromEntries(
+        wall.formatToParts(time).map(({ type, value }) => [type, +value]),
+      );
+      const { year, month, day: date, hour: h, minute } = parts;
+      time += wanted - Date.UTC(year, month - 1, date, h, minute);
+    }
+    return time;
+  }
+
+  /** What the weather suggests about the snow at `time`, or null. */
+  const cue = (data, time, { past = false } = {}) =>
+    snowCue(hoursOf(data), time, {
+      hour: (ms) => +hour.format(ms),
+      day: (ms) => dateKey.format(ms),
+      past,
+    });
 
   /**
    * Read the weather now. `feed` is the address of a folder of ready reports,
@@ -300,6 +434,11 @@ export function conditions(mountain) {
     atmosphere,
     summarize,
     fetchWeather,
+    reportAt,
+    instant,
+    cue,
+    clock: (time) => clock.format(new Date(time)),
+    date: (time) => date.format(new Date(time)),
     day: (time) => dateKey.format(new Date(time)),
     label: (time) => stamp.format(new Date(time)),
     zone: stamp.formatToParts(new Date()).find((p) => p.type === "timeZoneName")

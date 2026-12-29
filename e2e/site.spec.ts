@@ -37,8 +37,7 @@ const regions = [
 ] as const
 
 // The weather services answer from here, so that the tests need no network and stay polite.
-const services = () => {
-  const now = Date.now()
+const services = (now: number) => {
   const us = nws({
     now,
     cells: [{ elevation: 1000, temperature: -5, wind: 40, cloud: 95 }],
@@ -53,7 +52,28 @@ const services = () => {
   }
 }
 const tileCalls = new WeakMap<Page, { z: number; x: number; y: number }[]>()
+/** Opens the weather report, which starts folded on a phone. */
+async function unfold(page: Page) {
+  const toggle = page.getByRole('button', { name: /weather report/i })
+  if ((await toggle.getAttribute('aria-expanded')) === 'false') await toggle.click()
+}
 const weatherCalls = new WeakMap<Page, string[]>()
+async function forecast(page: Page, now: number) {
+  const reply = services(now)
+  await page.route(/^https:\/\/api\.weather\.(gov|gc\.ca)\//, async (route) => {
+    weatherCalls.get(page)!.push(route.request().url())
+    await route.fulfill({
+      json: reply(route.request().url()),
+      headers: { 'access-control-allow-origin': '*' },
+    })
+  })
+}
+/** Holds the page at a morning in winter, when 7:30 in the evening is dark. */
+async function winter(page: Page) {
+  const now = Date.parse('2026-12-27T15:20:00Z')
+  await page.clock.setFixedTime(now)
+  await forecast(page, now)
+}
 
 // The Nori preview routes with a hash inside a frame. Everything else is the same.
 const errors = new WeakMap<Page, string[]>()
@@ -67,16 +87,8 @@ test.beforeEach(async ({ page }) => {
   page.on('request', (req) => {
     if (/posthog|open-meteo/.test(req.url())) issues.push(req.url())
   })
-  const calls: string[] = []
-  weatherCalls.set(page, calls)
-  const reply = services()
-  await page.route(/^https:\/\/api\.weather\.(gov|gc\.ca)\//, async (route) => {
-    calls.push(route.request().url())
-    await route.fulfill({
-      json: reply(route.request().url()),
-      headers: { 'access-control-allow-origin': '*' },
-    })
-  })
+  weatherCalls.set(page, [])
+  await forecast(page, Date.now())
   tileCalls.set(page, await terrainTiles(page))
   // Every WebGL context the page ever creates, to prove that maps let go of theirs.
   await page.addInitScript(() => {
@@ -233,32 +245,66 @@ test('direct links keep the dated snapshot when the weather service is down', as
   await drawn(page, 'burke')
   await expect(page.locator('#conditions')).toContainText(/Snapshot ·/)
 })
-test('direct links show live lift status with its source, and the sample without it', async ({ page }) => {
+test('direct links show the on-demand report, or else the published one, with its source', async ({ page }) => {
   const panel = page.locator('#conditions')
-  await page.route('**/live/ops/index.json', (r) => r.fulfill({ json: { mountains: {} } }))
-  const answered = page.waitForResponse('**/live/ops/index.json')
+  const lifts: { features: { id: string }[] } = JSON.parse(readFileSync('mountains/saskadena-six/pack/lifts.json', 'utf8'))
+  const report = (source: string) => ({
+    fetchedAt: new Date().toISOString(),
+    source,
+    sourceUrl: 'https://www.saskadenasix.com/winter/conditions',
+    today: { lifts: { [lifts.features[0].id]: { open: false } }, closedTrails: [], unreportedTrails: [] },
+    snow: { baseDepth_cm: 46, snowfall24h_cm: null },
+  })
+  await page.route('**/live/ops/index.json', (r) => r.fulfill({ json: { mountains: { 'saskadena-six': '' } } }))
+  await page.route('**/live/ops/saskadena-six.json', (r) => r.fulfill({ json: report('Published') }))
   await page.goto('/m/saskadena-six')
   await drawn(page, 'saskadena-six')
-  await answered
-  await expect(panel).toContainText('Sample lifts')
-  const lifts: { features: { id: string }[] } = JSON.parse(readFileSync('mountains/saskadena-six/pack/lifts.json', 'utf8'))
-  await page.route('**/live/ops/index.json', (r) => r.fulfill({ json: { mountains: { 'saskadena-six': '' } } }))
-  await page.route('**/live/ops/saskadena-six.json', (r) =>
-    r.fulfill({
-      json: {
-        illustrative: false,
-        fetchedAt: new Date().toISOString(),
-        source: 'Saskadena Six',
-        sourceUrl: 'https://www.saskadenasix.com/winter/conditions',
-        today: { lifts: { [lifts.features[0].id]: { open: false } }, closedTrails: [], unreportedTrails: [] },
-      },
-    }),
-  )
+  await expect(page.getByRole('button', { name: /weather report/i })).toBeVisible()
+  await unfold(page)
+  await expect(panel.getByRole('link', { name: 'Published' })).toBeVisible()
+  await page.route('**/api/ops/saskadena-six', (r) => r.fulfill({ json: report('On demand') }))
   await page.reload()
   await drawn(page, 'saskadena-six')
-  await expect(panel.getByRole('link', { name: 'Saskadena Six' })).toBeVisible()
+  await unfold(page)
+  await expect(panel.getByRole('link', { name: 'On demand' })).toBeVisible()
   await expect(panel).toContainText(/checked/)
-  await expect(panel).not.toContainText('Sample lifts')
+  await expect(panel).toContainText(/Snow base\s*18″/)
+  await expect(page.getByRole('button', { name: /want live trail updates/i })).toHaveCount(0)
+})
+test('direct links to a mountain without a report take a request for one, once', async ({ page }) => {
+  const events: string[] = []
+  page.on('console', async (m) => {
+    if (m.type() === 'info') events.push(JSON.stringify(await Promise.all(m.args().map((a) => a.jsonValue()))))
+  })
+  await page.addInitScript(() => localStorage.setItem('openskimaps.analytics.debug', 'true'))
+  await page.route('**/api/ops/*', (r) => r.fulfill({ json: null }))
+  await page.goto('/m/killington')
+  await drawn(page, 'killington')
+  const panel = page.locator('#conditions'),
+    ask = page.getByRole('button', { name: 'Want live trail updates for this mountain? Click here.' })
+  await expect(ask).toBeVisible()
+  await expect(panel).not.toContainText(/sample|illustrative|open|closed/i)
+  await ask.click()
+  await expect(panel).toContainText('Thanks — we noted your interest in live updates for Killington')
+  await expect(ask).toHaveCount(0)
+  await expect
+    .poll(() => events.filter((e) => e.includes('live_updates_requested')))
+    .toEqual([JSON.stringify(['[analytics]', 'live_updates_requested', { mountain: 'killington' }])])
+})
+test('direct links look back through yesterday hour by hour', async ({ page }) => {
+  await winter(page)
+  await page.goto('/m/burke')
+  await drawn(page, 'burke')
+  const panel = page.locator('#conditions')
+  await expect(panel).toContainText(/Live ·/)
+  await expect(page.getByRole('slider')).toHaveCount(0)
+  await page.getByRole('button', { name: 'Previous Day' }).click()
+  const slider = page.getByRole('slider', { name: /previous day/i })
+  await expect(slider).toHaveAttribute('aria-valuetext', /12:30 PM/)
+  await page.getByRole('button', { name: /^Night/ }).click()
+  await expect(slider).toHaveAttribute('aria-valuetext', /7:30 PM/)
+  await expect(panel).toContainText(/7:30 PM/)
+  await expect(panel).toContainText(/Night/)
 })
 test('leaving while a mountain is still loading leaves nothing behind', async ({ page }) => {
   let release = () => {}
@@ -582,6 +628,7 @@ test('every live mountain has a pin on the map of all regions, and a row that se
 })
 test('open every map from the live table and switcher', async ({ page }) => {
   test.setTimeout(3600000)
+  await winter(page)
   await page.goto('/explore')
   await page.getByRole('button', { name: 'Table', exact: true }).click()
   await page.getByLabel('Filter by status').selectOption('live')
@@ -594,7 +641,9 @@ test('open every map from the live table and switcher', async ({ page }) => {
     if (m !== first) await page.getByLabel('Switch mountain').selectOption(m.slug)
     await drawn(page, m.slug)
     expect([...new Set(requested.splice(0))]).toEqual([m.slug])
-    await page.getByRole('button', { name: 'Night', exact: true }).click()
+    await page.getByRole('button', { name: 'Previous Day' }).click()
+    await page.getByRole('button', { name: /^Night/ }).click()
+    await unfold(page)
     await expect(page.locator('#conditions .availability')).toHaveCount(m.night ? 1 : 0)
     if (process.env.PROOF)
       await page.screenshot({ path: `${process.env.PROOF}/${m.slug}-${test.info().project.name}.png` })

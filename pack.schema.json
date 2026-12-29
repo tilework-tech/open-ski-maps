@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://openskimaps.com/schema/open-ski-mountain-pack/v1.json",
   "title": "OpenSkiMountainPack v1",
-  "description": "One mountain as data. Each property is one file in the pack folder: `mountain` is mountain.json, `operations` is operations.sample.json. Validate one file with #/$defs/<name>. Positions called point or path are [x, z] integer meters from projection.origin, x east and z south. Properties called coordinates are [latitude, longitude] in WGS84. Lengths end in _m.",
+  "description": "One mountain as data. Each property is one file in the pack folder: `mountain` is mountain.json, `operations` is operations.json. Validate one file with #/$defs/<name>. Positions called point or path are [x, z] integer meters from projection.origin, x east and z south. Properties called coordinates are [latitude, longitude] in WGS84. Lengths end in _m.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -820,6 +820,11 @@
                 "description": "Width of the thinned strip along a glade. Defaults to 68",
                 "exclusiveMinimum": 0
               },
+              "outOfService": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Why it is out of service until further notice, from a source that a person reviewed. It is closed unless live status says otherwise"
+              },
               "lit": {
                 "type": "boolean",
                 "description": "Lit for night skiing"
@@ -997,6 +1002,11 @@
               "clearance_m": {
                 "type": "number",
                 "description": "Cable height at the base when a roof is in the way"
+              },
+              "outOfService": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Why it is out of service until further notice, from a source that a person reviewed. It is closed unless live status says otherwise"
               },
               "retired": {
                 "type": "boolean",
@@ -1513,7 +1523,7 @@
     },
     "operations": {
       "type": "object",
-      "description": "Open, closed and wait times. Features that are not listed count as open. Never mix sample and real values in one file",
+      "description": "Open, closed and wait times that somebody reported. The map ignores a sample. The builder writes none, because live status comes from the website",
       "additionalProperties": false,
       "required": [
         "illustrative",
@@ -1523,7 +1533,7 @@
       "properties": {
         "illustrative": {
           "type": "boolean",
-          "description": "true labels every status as a sample"
+          "description": "true for a sample, which the map does not show"
         },
         "source": {
           "type": "string",
@@ -1557,6 +1567,9 @@
           "type": "number"
         },
         "wind": {
+          "type": "number"
+        },
+        "gust": {
           "type": "number"
         },
         "snow": {

@@ -96,6 +96,7 @@ async function openPage(t, { width, height, touch, box }) {
     errors,
     click,
     trace,
+    set: (change) => page.evaluate((change) => map.set(change), change),
     $: (s) => page.locator(s),
     mount: (source, options = {}) =>
       page.evaluate(
@@ -165,7 +166,7 @@ for (const [name, { open: decode, source }] of Object.entries(mountains))
       }
 
       // Grade colors, in two kinds of light
-      await click("Clear");
+      await ui.set({ weather: "Clear" });
       const overhead = pack.mountain.cameras.findIndex((c) => c.eye[0] === 0);
       await page.evaluate((i) => map.camera(i), Math.max(0, overhead));
       // On a small hill, lift lines cover the short runs of the overview.
@@ -179,7 +180,7 @@ for (const [name, { open: decode, source }] of Object.entries(mountains))
           ),
         );
       for (const time of ["Night", "Midday"]) {
-        await click(time);
+        await ui.set({ time });
         await frames();
         const seen = await trace();
         for (const [grade, color] of Object.entries(ink))
@@ -191,11 +192,13 @@ for (const [name, { open: decode, source }] of Object.entries(mountains))
       const total = (c) => Object.values(c).reduce((a, b) => a + b, 0);
       const before = total(await trace());
       assert.ok(await $("#fade").isHidden());
-      await ui.toggle("All trail lines (incl. closed)");
-      await frames();
-      if (shut.length) assert.ok(total(await trace()) > before);
-      assert.ok(await $("#fade").isVisible());
-      await ui.toggle("All trail lines (incl. closed)");
+      if (pack.trails.some((x) => pack.ops.closed(x, false))) {
+        await ui.toggle("All trail lines (incl. closed)");
+        await frames();
+        if (shut.length) assert.ok(total(await trace()) > before);
+        assert.ok(await $("#fade").isVisible());
+        await ui.toggle("All trail lines (incl. closed)");
+      }
 
       // Backcountry, from the map and from Layers
       const hud = page.getByRole("button", {
@@ -227,38 +230,44 @@ for (const [name, { open: decode, source }] of Object.entries(mountains))
         await click("Layers");
       }
 
-      // Time and weather are separate
-      await click("Night");
-      await click("Snow");
+      // Weather can be hidden at any time of day
+      await ui.set({ time: "Night", weather: "Snow" });
       const report = $("#conditions");
       assert.match(await report.innerText(), /Night[\s\S]*Snow/);
       assert.ok(await $("#snow").isVisible());
-      await ui.toggle("Weather");
+      await click("Hide weather");
       assert.match(await report.innerText(), /Night[\s\S]*Weather off/);
       assert.ok(await $("#snow").isHidden());
+      await click("Show weather");
+      assert.ok(await $("#snow").isVisible());
+      await expandReport(ui);
       const lit = pack.trails.filter((x) => x.lit).length;
       assert.equal(
         /night skiing/i.test(await report.innerText()),
         lit > 0 || pack.mountain.nightSkiing.available === true,
       );
       await ui.shot(`${name} ${size} night`);
-      await click("Clear");
-      await click("Midday");
+      await ui.set({ time: "Midday", weather: "Clear" });
 
       // Lift cards, hotkeys and motion
       await page.evaluate(() => map.camera(0));
-      // A hill that closed for good has no lift with a wait, or one that moves.
-      const running = pack.lifts.find(
-          (l) => !pack.ops.closed(l, false) && pack.ops.wait(l, false) != null,
-        ),
+      // A hill that closed for good has no lift that moves.
+      const running = pack.lifts.find((l) => !pack.ops.closed(l, false)),
         lift = running ?? pack.lifts[0];
       // Find can list a station with the lift's name first.
       await page.evaluate((id) => map.select(id), lift.id);
       const card = $("#feature");
       assert.ok((await card.innerText()).includes(lift.name));
-      assert.match(
-        await card.innerText(),
-        running ? /Illustrative wait/ : /Closed/,
+      // Only a source can say that a lift is open, or how long the wait is.
+      const known = pack.ops.known(false);
+      assert.equal(
+        /\bopen\b(?!-air)/i.test(await card.innerText()),
+        known && !!running,
+      );
+      assert.equal(/closed/i.test(await card.innerText()), !running);
+      assert.equal(
+        /wait/i.test(await card.innerText()),
+        pack.ops.wait(lift, false) != null,
       );
       if (setup.touch) await click("Bottom");
       else await page.keyboard.press("b");
@@ -499,10 +508,15 @@ test("live status names its source and time, and says what it does not know", as
   const ui = await openPage(t, sizes.desktop),
     card = ui.$("#feature"),
     panel = ui.$("#conditions");
-  await ui.mount();
-  assert.match(await panel.innerText(), /sample lifts/i);
-  await ui.page.evaluate(() => map.select("cabin"));
-  assert.match(await card.innerText(), /open · illustrative status/i);
+  await ui.page.evaluate(async () => {
+    window.map = mountSkiMap(
+      document.querySelector("#host"),
+      resort({ operations: undefined }),
+    );
+    await map.ready;
+    map.select("bubble");
+  });
+  assert.doesNotMatch(await card.innerText(), /open|closed|status|wait/i);
   const use = (change) =>
     ui.page.evaluate(
       (change) =>
@@ -513,10 +527,13 @@ test("live status names its source and time, and says what it does not know", as
           source: "<b>Testberg</b> report",
           sourceUrl: "https://example.com/report",
           today: {
-            lifts: { cabin: { open: false } },
-            closedTrails: [],
-            unreportedTrails: ["t1"],
+            lifts: { bubble: { open: false }, bar: { open: true } },
+            closedTrails: ["t2"],
+            unreportedTrails: ["t1", "t3", "t4"],
+            groomedTrails: ["t2"],
+            resortNotes: ["<img src=x> Dress <b>warm</b>"],
           },
+          snow: { baseDepth_cm: 61, baseMax_cm: 102, snowfall24h_cm: 8 },
           ...change,
         }),
       change,
@@ -524,10 +541,12 @@ test("live status names its source and time, and says what it does not know", as
   assert.equal(await use(), true);
   // The open card changes in place.
   assert.match(await card.innerText(), /closed/i);
-  assert.doesNotMatch(await card.innerText(), /illustrative|wait/i);
-  assert.match(await panel.innerText(), /<b>Testberg<\/b> report/i);
-  assert.match(await panel.innerText(), /report of Jan 5 · checked .*\d:\d\d/i);
-  assert.doesNotMatch(await panel.innerText(), /sample|illustrative/i);
+  const report = await panel.innerText();
+  assert.match(report, /<b>Testberg<\/b> report/i);
+  assert.match(report, /report of Jan 5 · checked .*\d:\d\d/i);
+  assert.match(report, /lifts\s*1 of 2 open/i);
+  assert.match(report, /snow base\s*24–40″/i);
+  assert.match(report, /<img src=x> Dress <b>warm<\/b>/);
   assert.equal(
     await panel.locator("a").getAttribute("href"),
     "https://example.com/report",
@@ -536,18 +555,319 @@ test("live status names its source and time, and says what it does not know", as
     await ui.page.evaluate((id) => map.select(id), id);
     assert.match(await card.innerText(), /status not reported/i);
   }
-  await ui.page.evaluate(() => map.set({ previous: true }));
+  await ui.set({ previous: true });
   assert.match(
     await panel.innerText(),
     /no lift or trail status for this day/i,
   );
-  assert.doesNotMatch(await panel.innerText(), /checked|illustrative/i);
-  await ui.page.evaluate(() => map.set({ previous: false }));
-  // Old status ends, and the sample comes back under its own name.
+  assert.doesNotMatch(await panel.innerText(), /checked|24–40/i);
+  await ui.set({ previous: false });
+  // Old status ends, and nothing takes its place.
   assert.equal(await use({ fetchedAt: "2020-01-01T12:00:00Z" }), false);
-  assert.match(await panel.innerText(), /sample lifts/i);
+  assert.doesNotMatch(await panel.innerText(), /open|testberg/i);
   assert.deepEqual(ui.errors, []);
 });
+
+/**
+ * Mounts the invented resort with two real days of weather up to now. The base
+ * is 10 °F at midnight and a degree warmer every hour. Without an argument, the
+ * pack has no status, as every real one.
+ */
+const mountHistory = async (ui, change = {}, options = {}) => {
+  // In winter, so that 7:30 PM is dark. Yesterday is December 26.
+  await ui.page.clock.setFixedTime("2026-12-27T15:20:00Z");
+  await ui.page.evaluate(
+    async ([change, options]) => {
+      const HOUR = 3600000,
+        pack = resort({ operations: undefined, ...change }),
+        { timezone } = pack.mountain;
+      const local = (ms, how) =>
+        new Intl.DateTimeFormat("sv-SE", { timeZone: timezone, ...how }).format(
+          ms,
+        );
+      const hour = (ms) => +local(ms, { hour: "2-digit" });
+      const now = Math.floor(Date.now() / HOUR) * HOUR,
+        times = Array.from({ length: 64 }, (_, i) => now - (63 - i) * HOUR);
+      const row = (ms) => [10 + hour(ms), 9, 0, 100, 3, 21, 1];
+      const yesterday = times.findLast(
+        (ms) => local(ms) < local(now) && hour(ms) === 12,
+      );
+      window.yesterday = { noon: yesterday, date: local(yesterday), HOUR };
+      const { today, previous } = pack.weather;
+      pack.weather = {
+        today: { ...today, time: new Date(now).toISOString() },
+        previous: { ...previous, time: new Date(yesterday).toISOString() },
+        history: times.map((ms) => ({
+          time: new Date(ms).toISOString(),
+          summit: row(ms).with(0, hour(ms)),
+          base: row(ms),
+        })),
+      };
+      window.asked = [];
+      if (options.ask) options.onInterest = (m) => asked.push(m.slug);
+      window.map = mountSkiMap(document.querySelector("#host"), pack, options);
+      await map.ready;
+    },
+    [change, options],
+  );
+};
+const baseTemp = async (ui) =>
+  +/base\s+(-?\d+)°/i.exec(await ui.$("#conditions").innerText())[1];
+
+for (const size of ["desktop", "phone"])
+  test(`a mountain without a report is a plain map that takes requests on ${size}`, async (t) => {
+    const ui = await openPage(t, sizes[size]),
+      panel = ui.$("#conditions"),
+      ask = ui.page.getByRole("button", { name: /want live trail updates/i });
+    await mountHistory(ui, {}, { ask: true });
+    // Until the host has looked for a report, nobody knows.
+    assert.equal(await ask.isVisible(), false);
+    assert.equal(await ui.page.evaluate(() => map.operations(null)), false);
+    await ui.click("Layers");
+    assert.equal(
+      await ui.page.getByRole("switch", { name: /incl\. closed/ }).count(),
+      0,
+    );
+    await ui.click("Layers");
+    for (const previous of [false, true]) {
+      await ui.set({ previous });
+      assert.doesNotMatch(
+        await panel.innerText(),
+        /sample|illustrative|\bopen\b|closed/i,
+      );
+      for (const id of ["bubble", "t1", "t4", "old"]) {
+        await ui.page.evaluate((id) => map.select(id), id);
+        assert.doesNotMatch(
+          await ui.$("#feature").innerText(),
+          /open|closed|wait|illustrative|status/i,
+        );
+      }
+      await ui.click("Dismiss");
+    }
+    await ui.set({ previous: false });
+    assert.match(
+      await ask.innerText(),
+      /Want live trail updates for this mountain\? Click here\./,
+    );
+    await ask.click();
+    assert.match(
+      await panel.getByRole("status").innerText(),
+      /Thanks — we noted your interest in live updates for Testberg/,
+    );
+    assert.equal(await ask.count(), 0);
+    assert.deepEqual(await ui.page.evaluate(() => asked), ["testberg"]);
+    // A report that arrives later replaces all of it.
+    await ui.page.evaluate(() =>
+      map.operations({
+        fetchedAt: new Date().toISOString(),
+        source: "Testberg",
+        today: { lifts: { cabin: { open: true } }, closedTrails: [] },
+      }),
+    );
+    assert.doesNotMatch(await panel.innerText(), /thanks|want live/i);
+    await ui.shot(`static ${size}`);
+    assert.deepEqual(ui.errors, []);
+  });
+
+for (const size of ["desktop", "phone"])
+  test(`dragging through yesterday changes light, weather, status and notes on ${size}`, async (t) => {
+    const ui = await openPage(t, sizes[size]),
+      { page } = ui,
+      slider = page.getByRole("slider", { name: /previous day/i }),
+      panel = ui.$("#conditions"),
+      time = () => slider.getAttribute("aria-valuetext");
+    await mountHistory(ui);
+    await page.evaluate(() => {
+      const { noon, date, HOUR } = yesterday;
+      const snapshot = (hours, open, note) => ({
+        at: new Date(noon + hours * HOUR).toISOString(),
+        lifts: { cabin: { open } },
+        closedTrails: open ? [] : ["t1"],
+        resortNotes: [note],
+      });
+      map.operations({
+        fetchedAt: new Date().toISOString(),
+        source: "Testberg",
+        today: { lifts: { cabin: { open: true } }, closedTrails: [] },
+        previousDay: {
+          date,
+          snapshots: [
+            snapshot(-4, false, "Wind hold"),
+            snapshot(2, true, "All lifts spinning"),
+          ],
+        },
+      });
+    });
+    // Today is always now, with nothing to choose.
+    assert.equal(await slider.isVisible(), false);
+    assert.equal(await page.getByRole("button", { name: "Midday" }).count(), 0);
+    await ui.click("Previous Day");
+    assert.match(await time(), /12:30 PM/);
+
+    // The marks
+    for (const [mark, clock, temp] of [
+      ["Opening", /8:30 AM/, 19],
+      ["Midday", /12:30 PM/, 23],
+      ["End of Day", /3:30 PM/, 26],
+      ["Night", /7:30 PM/, 30],
+    ]) {
+      const button = page.getByRole("button", { name: mark });
+      if (setup(size).touch) await button.tap();
+      else await button.click();
+      assert.match(await time(), clock);
+      assert.match(await time(), new RegExp(mark));
+      await ui.frames();
+      if (setup(size).touch) await expandReport(ui);
+      assert.equal(await baseTemp(ui), temp, mark);
+      await ui.shot(`timeline ${size} ${mark}`);
+    }
+    assert.match(await panel.innerText(), /Night/);
+    assert.match(await panel.innerText(), /All lifts spinning/);
+
+    // A drag, which snaps to a mark that it comes near
+    const { x, y, width, height } = await slider.boundingBox();
+    const spot = async (name) => {
+      const b = await page.getByRole("button", { name }).boundingBox();
+      return b.x + b.width / 2;
+    };
+    const from = await spot("Night"),
+      to = (await spot("Opening")) + 0.004 * width;
+    const middle = y + height / 2;
+    const dark = await ui.shot("timeline night");
+    if (setup(size).touch) {
+      const cdp = await page.context().newCDPSession(page);
+      const touch = (type, x) =>
+        cdp.send("Input.dispatchTouchEvent", {
+          type,
+          touchPoints: x === undefined ? [] : [{ x, y: middle }],
+        });
+      await touch("touchStart", from);
+      for (let i = 1; i <= 6; i++)
+        await touch("touchMove", from + ((to - from) * i) / 6);
+      await touch("touchEnd");
+    } else {
+      await page.mouse.move(from, middle);
+      await page.mouse.down();
+      await page.mouse.move((from + to) / 2, middle, { steps: 4 });
+      const passing = await time();
+      assert.doesNotMatch(passing, /Night|Opening/);
+      await page.mouse.move(to, middle, { steps: 4 });
+      await page.mouse.up();
+    }
+    assert.match(await time(), /8:30 AM.*Opening/);
+    await ui.frames();
+    assert.match(await panel.innerText(), /Wind hold/);
+    assert.ok(changed(dark, await ui.shot("timeline opening")) > 50000);
+    await page.evaluate(() => map.select("cabin"));
+    assert.match(await ui.$("#feature").innerText(), /closed/i);
+    await ui.click("Dismiss");
+
+    // Keys
+    await slider.focus();
+    await page.keyboard.press("ArrowRight");
+    assert.match(await time(), /8:45 AM/);
+    await page.keyboard.press("PageDown");
+    assert.match(await time(), /8:30 AM/);
+    await page.keyboard.press("PageUp");
+    assert.match(await time(), /12:30 PM.*Midday/);
+    await page.keyboard.press("Home");
+    assert.match(await time(), /12:00 AM/);
+    await page.keyboard.press("End");
+    assert.match(await time(), /11:55 PM/);
+
+    await ui.click("Today");
+    assert.equal(await slider.isVisible(), false);
+    assert.doesNotMatch(await panel.innerText(), /Wind hold|spinning/);
+    assert.ok(x >= 0 && x + width <= sizes[size].width);
+    assert.deepEqual(ui.errors, []);
+  });
+const setup = (size) => sizes[size];
+async function expandReport(ui) {
+  const toggle = ui.page.getByRole("button", { name: /weather report/i });
+  if ((await toggle.getAttribute("aria-expanded")) === "false")
+    await toggle.click();
+}
+
+test("without hourly weather, yesterday shows its one report at any time", async (t) => {
+  const ui = await openPage(t, sizes.desktop);
+  await ui.mount(null);
+  await ui.click("Previous Day");
+  for (const mark of ["Opening", "Night"]) {
+    await ui.page.getByRole("button", { name: mark }).click();
+    await ui.frames();
+    const text = await ui.$("#conditions").innerText();
+    assert.match(text, /Snapshot · Dec 26/);
+    assert.match(text, /11–24°F/);
+  }
+  assert.match(await ui.$("#conditions").innerText(), /^[\s\S]*Night/);
+  assert.deepEqual(ui.errors, []);
+});
+
+for (const size of ["desktop", "phone"])
+  test(`the weather report folds away, and its snow cue explains itself on ${size}`, async (t) => {
+    const ui = await openPage(t, sizes[size]),
+      { page } = ui,
+      panel = ui.$("#conditions"),
+      toggle = page.getByRole("button", { name: /weather report/i }),
+      why = page.getByRole("button", { name: /why/i }),
+      reason = page.getByRole("tooltip");
+    const cold = (change) =>
+      page.evaluate(async (change) => {
+        const HOUR = 3600000,
+          pack = resort(),
+          now = Math.floor(Date.now() / HOUR) * HOUR;
+        pack.weather.today.time = new Date(now).toISOString();
+        const history = Array.from({ length: 30 }, (_, i) => {
+          const row = [18, 14, i > 24 ? 1.1 : 0, 100, i > 24 ? 73 : 3, 30, 1];
+          return {
+            time: new Date(now - (29 - i) * HOUR).toISOString(),
+            summit: row,
+            base: row,
+          };
+        });
+        pack.weather.history = history.slice(change.skip ?? 0);
+        window.map?.destroy();
+        window.map = mountSkiMap(document.querySelector("#host"), pack);
+        await map.ready;
+      }, change);
+    await cold({});
+    const phone = size === "phone";
+    assert.equal(await toggle.getAttribute("aria-expanded"), String(!phone));
+    if (phone) await toggle.click();
+    const full = (await panel.boundingBox()).height;
+    assert.match(await panel.innerText(), /summit[\s\S]*base[\s\S]*mph/i);
+    await toggle.click();
+    assert.ok((await panel.boundingBox()).height < full);
+    // The gist stays: the sky, both temperatures and the cue.
+    assert.match(await panel.innerText(), /20°[\s\S]*28°/);
+    assert.match(await panel.innerText(), /likely fresh snow/i);
+    await toggle.click();
+
+    assert.equal(await reason.isVisible(), false);
+    if (phone) await why.tap();
+    else {
+      await why.hover();
+      assert.ok(await reason.isVisible());
+      await page.mouse.move(700, 600);
+      assert.equal(await reason.isVisible(), false);
+      await why.click();
+      await page.mouse.move(700, 600);
+    }
+    assert.ok(await reason.isVisible());
+    assert.match(await reason.innerText(), /5\.5″/);
+    assert.match(await reason.innerText(), /not .*(grooming|groomed)/i);
+    const box = await reason.boundingBox();
+    assert.ok(box.x >= 0 && box.x + box.width <= sizes[size].width);
+    await ui.shot(`cue ${size}`);
+    await page.keyboard.press("Escape");
+    assert.equal(await reason.isVisible(), false);
+
+    // With half a day of observations there is no cue.
+    await cold({ skip: 18 });
+    assert.equal(await why.count(), 0);
+    assert.doesNotMatch(await panel.innerText(), /likely/i);
+    assert.deepEqual(ui.errors, []);
+  });
 test("page keys belong to the page until the map is in use", async (t) => {
   const ui = await openPage(t, sizes.embedded);
   const { page } = ui;

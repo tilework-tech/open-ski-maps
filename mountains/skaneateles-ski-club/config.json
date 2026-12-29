@@ -46,7 +46,8 @@
       "surface": "rope",
       "seats": 1,
       "detachable": false,
-      "terminal": "plain"
+      "terminal": "plain",
+      "outOfService": "Service is unconfirmed"
     }
   },
   "lodges": {
@@ -187,18 +188,6 @@
       "forecast": "https://api.weather.gov/gridpoints/BGM/47,92/forecast/hourly",
       "observations": "https://api.weather.gov/stations/KSYR/observations?limit=500",
       "label": "NWS Binghamton and KSYR"
-    }
-  },
-  "operations": {
-    "today": {
-      "closedLifts": [
-        "1334566947"
-      ]
-    },
-    "previous": {
-      "closedLifts": [
-        "1334566947"
-      ]
     }
   }
 }

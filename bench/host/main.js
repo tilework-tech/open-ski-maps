@@ -18,7 +18,7 @@ window.bench = {
         (t) => t.length_m ?? 0,
       ),
       lift: most(
-        lifts.filter((l) => ops.wait(l, false) != null),
+        lifts.filter((l) => !ops.closed(l, false)),
         (l) => l.rise_m ?? 0,
       ),
       lodge: lodges[0]?.id,

@@ -170,5 +170,13 @@
       "observations": "https://api.weather.gov/stations/KMSV/observations?limit=500",
       "label": "NWS Binghamton and KMSV"
     }
+  },
+  "trails": {
+    "1334322144": {
+      "outOfService": "Former T-bar terrain, reported closed"
+    },
+    "1334322145": {
+      "outOfService": "Former T-bar terrain, reported closed"
+    }
   }
 }

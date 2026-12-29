@@ -15,6 +15,6 @@
 {"id":"1220661170","name":"Racer's Alley","difficulty":"intermediate","path":[[-188,-91],[-198,-107],[-206,-131],[-195,-151],[-156,-187],[-121,-213],[-77,-224],[-46,-217],[-9,-207]],"lit":true,"glade":false,"length_m":285,"drop_m":51,"maxSlope_deg":17},
 {"id":"1220661172","name":"Freedom","difficulty":"intermediate","path":[[25,182],[91,303]],"lit":true,"glade":false,"length_m":140,"drop_m":24,"maxSlope_deg":14},
 {"id":"1461333187","name":"Bridge","difficulty":"intermediate","path":[[113,199],[96,227],[87,273]],"lit":true,"glade":false,"length_m":81,"drop_m":15,"maxSlope_deg":21},
-{"id":"1461333188","name":"Mount St. Louis Moonstone Way","difficulty":"easy","path":[[-112,123],[-121,151],[-131,163],[-136,170],[-139,178],[-137,185],[-131,188],[-68,169],[-41,159],[-19,154],[19,154],[43,158],[86,170],[123,186]],"lit":true,"glade":false,"length_m":344,"drop_m":34,"maxSlope_deg":26}
+{"id":"1461333188","name":"Mount St. Louis Moonstone Way","difficulty":"easy","path":[[-112,123],[-121,151],[-131,163],[-136,170],[-139,178],[-137,185],[-131,188],[-68,169],[-41,159],[-19,154],[19,154],[43,158],[86,170],[123,186]],"lit":true,"glade":false,"length_m":344,"drop_m":34,"maxSlope_deg":26,"outOfService":"Planned for 2027–28"}
 ]
 }

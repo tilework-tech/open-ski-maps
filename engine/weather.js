@@ -20,7 +20,7 @@ const hourOf = (ms) => Math.floor(ms / HOUR) * HOUR;
 
 /**
  * One forecast cell or station. `hours` holds a reading per hour: `temp` in °C,
- * `wind` in km/h, `cloud` in %, `visibility` in m, and `snow` or its `liquid`
+ * `wind` and `gust` in km/h, `cloud` in %, `visibility` in m, and `snow` or its `liquid`
  * in mm over the hour that ends then. `falling` is snow, rain, freezing rain,
  * mixed or none.
  */
@@ -83,15 +83,16 @@ function series(elevation, times, air, sky = air) {
     }),
     6,
   );
+  const blowing = (time, key) => {
+    const found = find(air, time, key);
+    // A forecast cell knows its terrain. A station's wind follows the usual
+    // 1/7 power law, because the air moves faster higher up.
+    if (!found?.from.station) return found?.value;
+    const rise = elevation - found.from.elevation;
+    return found.value * (1 + Math.abs(rise) / 10) ** (Math.sign(rise) / 7);
+  };
   const winds = fill(
-    times.map((time) => {
-      const found = find(air, time, "wind");
-      // A forecast cell knows its terrain. A station's wind follows the usual
-      // 1/7 power law, because the air moves faster higher up.
-      if (!found?.from.station) return found?.value;
-      const rise = elevation - found.from.elevation;
-      return found.value * (1 + Math.abs(rise) / 10) ** (Math.sign(rise) / 7);
-    }),
+    times.map((time) => blowing(time, "wind")),
     6,
   );
   const clouds = fill(
@@ -115,6 +116,7 @@ function series(elevation, times, air, sky = air) {
 
     const snow = find(sky, time, "snow"),
       liquid = find(sky, time, "liquid");
+    const gust = blowing(time, "gust");
     let depth = 0;
     if (snow) depth = snowy("snow", 0, temp) ? snow.value : 0;
     // Snow is usually about ten times as deep as its water.
@@ -124,7 +126,11 @@ function series(elevation, times, air, sky = air) {
     return {
       temperature_2m: known(temp) ? (temp * 9) / 5 + 32 : null,
       wind_speed_10m: known(winds[i]) ? winds[i] / 1.609344 : null,
+      // Many stations send a gust only when there is one.
+      wind_gusts: known(gust) && gust > winds[i] ? gust / 1.609344 : null,
       snowfall: depth / 25.4,
+      // Without any of these, no snow only means that nobody looked.
+      precipitation_known: +!!(snow || liquid || seen),
       cloud_cover: cloud,
       weather_code: wet
         ? snowing
@@ -192,6 +198,7 @@ function cell({ properties }, now) {
   for (const [layer, key] of [
     ["temperature", "temp"],
     ["windSpeed", "wind"],
+    ["windGust", "gust"],
     ["skyCover", "cloud"],
     ["visibility", "visibility"],
   ])
@@ -243,6 +250,7 @@ function airport(reports) {
     from.add(time, {
       temp: measured(row.temperature),
       wind: measured(row.windSpeed),
+      gust: measured(row.windGust),
       visibility: measured(row.visibility),
       cloud: layers.length ? Math.max(...layers) : seen.cloud,
       falling: seen.falling ?? (text ? "none" : null),
@@ -263,7 +271,7 @@ function airport(reports) {
 }
 
 async function american({ summit, base, nws }, { now, days, read }) {
-  const times = days(now);
+  const { times, since } = days(now);
   const official = (url) => {
     // Neither a pack nor a reply may send a visitor's browser elsewhere.
     if (!url?.startsWith(NWS)) throw new Error("Not a link to the NWS");
@@ -304,7 +312,8 @@ async function american({ summit, base, nws }, { now, days, read }) {
   if (!cells.length) throw replies[0].reason;
 
   const stations = nearest ? [nearest] : [];
-  const past = times.filter((time) => time <= now);
+  // The hours before yesterday are welcome, but nothing waits for them.
+  const past = times.filter((time) => time >= since && time <= now);
   const complete = () =>
     past.every((time) =>
       [0, 1, -1, 2, -2].some((h) =>
@@ -368,6 +377,7 @@ const checked = [
   "air_temp",
   "avg_wnd_spd_10m_pst10mts",
   "avg_wnd_spd_10m_pst2mts",
+  "max_wnd_gst_spd_10m_pst10mts",
   "pcpn_amt_pst1hr",
 ];
 const wanted = [
@@ -412,6 +422,7 @@ function surface(features, place) {
       .add(Math.round(Date.parse(p["date_tm-value"]) / HOUR) * HOUR, {
         temp: pass("air_temp"),
         wind: pass(checked[1]) ?? pass(checked[2]),
+        gust: pass(checked[3]),
         cloud:
           number(p.tot_cld_amt) ?? (cover.length ? Math.max(...cover) : null),
         visibility: far === null || !local ? null : 1000 * far,
@@ -432,7 +443,7 @@ function surface(features, place) {
 
 async function canadian({ summit, base }, { now, days, read }) {
   // Stations report late, so just after midnight the last hour is yesterday's.
-  const times = days(now - 3 * HOUR);
+  const { times, since } = days(now - 3 * HOUR);
   const place = summit.coordinates;
   const reports = (size, network = "") =>
     read(
@@ -447,7 +458,7 @@ async function canadian({ summit, base }, { now, days, read }) {
       `${ECCC}citypageweather-realtime/items?f=json&limit=50&bbox=${box(place, 0.6)}`,
     ).catch(() => null),
   ]);
-  const past = times.filter((time) => time <= now);
+  const past = times.filter((time) => time >= since && time <= now);
   // A station that misses many hours would mix its climate with another's.
   const steady = (s) =>
     past.filter((time) => known(s.hours.get(time)?.temp)).length >=
@@ -512,9 +523,9 @@ async function canadian({ summit, base }, { now, days, read }) {
 }
 
 /**
- * Hourly models for the summit and base of `mountain`. `days(from)` lists the
- * hours from the start of the day before `from` until the end of today, and
- * `read(url)` returns JSON.
+ * Hourly models for the summit and base of `mountain`. `days(from)` gives the
+ * `times` to read, until the end of today. Those before `since`, the start of
+ * the day before `from`, may stay empty. `read(url)` returns JSON.
  */
 export async function hourlyModels(mountain, tools) {
   const service = { US: american, CA: canadian }[mountain.country];

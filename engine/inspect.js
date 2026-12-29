@@ -443,7 +443,10 @@ export function inspection({
       card.dataset.statusSource = ops.source;
       row(
         "small",
-        kind(f) + "  /  " + (state.previous ? "Previous day" : "Today"),
+        kind(f) +
+          (ops.known(state.previous)
+            ? "  /  " + (state.previous ? "Previous day" : "Today")
+            : ""),
       );
       row("h3", title(f));
       if (f.type === "lift") {
@@ -461,13 +464,7 @@ export function inspection({
               " min ride",
           );
         const minutes = ops.wait(f, state.previous);
-        if (minutes != null)
-          row(
-            "p",
-            (ops.illustrative ? "Illustrative wait · " : "Wait · ") +
-              minutes +
-              " min",
-          );
+        if (minutes != null) row("p", "Wait · " + minutes + " min");
       } else {
         const grade = gradeOf(f);
         const badge = node("strong", grade.symbol + " " + grade.label);
@@ -502,24 +499,29 @@ export function inspection({
           badge.after(tag);
         }
       }
-      const status = node(
-        "em",
-        f.retired
-          ? "Retired · Historical animation"
-          : ops.reported(f, state.previous)
-            ? (shut ? "Closed" : "Open") +
-              (ops.illustrative ? " · Illustrative status" : "")
-            : ops.known
-              ? "Status not reported"
-              : "Status not available",
-      );
-      status.className =
-        !f.retired && !ops.reported(f, state.previous)
-          ? ""
+      if (ops.groomReport(f, state.previous)) {
+        const tag = node("strong", "Groomed");
+        tag.className = "tag";
+        card.querySelector(".grade")?.after(tag);
+      }
+      const told = ops.reported(f, state.previous);
+      const text = f.retired
+        ? "Retired · Historical animation"
+        : told
+          ? shut
+            ? "Closed"
+            : "Open"
           : shut
-            ? "shut"
-            : "open";
-      card.append(status);
+            ? "Closed · " + f.outOfService
+            : // Where nobody reports, a card has nothing to say about it.
+              ops.known(state.previous)
+              ? "Status not reported"
+              : "";
+      if (text) {
+        const status = node("em", text);
+        if (told || shut) status.className = shut ? "shut" : "open";
+        card.append(status);
+      }
       if (lock) {
         if (
           f.type === "trail" &&
@@ -767,6 +769,12 @@ export function inspection({
       if (["trail", "lift"].includes(current?.type))
         show(current, ...place, pinned);
     },
+    /** Notes from one day. `show` opens what a note is about, if it is there. */
+    notesFrom: (day) =>
+      book.written(day).map(({ target, ...note }) => ({
+        ...note,
+        show: target && (() => open(target)),
+      })),
     find() {
       search.value = "";
       list();

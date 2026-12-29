@@ -344,20 +344,6 @@
       "elevation_m": 356
     }
   },
-  "operations": {
-    "today": {
-      "closedLifts": ["32959881", "203680469", "749970317", "751412809"],
-      "waits": {
-        "32959705": 14
-      }
-    },
-    "previous": {
-      "closedLifts": ["32959270", "203680475", "143877545", "203680476"],
-      "waits": {
-        "32959705": 8
-      }
-    }
-  },
   "attribution": [
     {
       "text": "Dining guide by Killington Pico Area Association",

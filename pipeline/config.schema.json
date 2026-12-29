@@ -242,10 +242,6 @@
         }
       }
     },
-    "operations": {
-      "type": "object",
-      "description": "Sample status: closedLifts (a list of IDs) and waits (minutes by lift ID) for today and previous"
-    },
     "attribution": {
       "type": "array",
       "description": "Extra credits",

@@ -8,9 +8,10 @@ export interface SkiMap {
     time?: string;
     weather?: string;
     previous?: boolean;
+    minutes?: number;
     layers?: Record<string, boolean>;
   }): void;
-  /** Shows live lift and trail status. Null or old status brings the sample back. */
+  /** Shows live lift and trail status. Null or old status leaves the map without any. */
   operations(live: object | null): boolean;
 }
 export interface SkiMapOptions {
@@ -21,6 +22,7 @@ export interface SkiMapOptions {
   liveWeather?: boolean;
   weatherFeed?: string;
   openLink?(url: string): void;
+  onInterest?(mountain: { slug: string; name: string }): void;
   layers?: Record<string, boolean>;
   renderer?: "2d";
   signal?: AbortSignal;

@@ -30,14 +30,16 @@
       "surface": "rope",
       "seats": 1,
       "detachable": false,
-      "terminal": "plain"
+      "terminal": "plain",
+      "outOfService": "Ski area closed since 2018. Private property"
     },
     "354183452": {
       "name": "Télésiège quadruple",
       "archetype": "quad",
       "seats": 4,
       "detachable": false,
-      "terminal": "plain"
+      "terminal": "plain",
+      "outOfService": "Ski area closed since 2018. Private property"
     },
     "354183458": {
       "name": "Téléski double",
@@ -45,7 +47,8 @@
       "surface": "t-bar",
       "seats": 2,
       "detachable": false,
-      "terminal": "plain"
+      "terminal": "plain",
+      "outOfService": "Ski area closed since 2018. Private property"
     }
   },
   "lodges": {
@@ -180,5 +183,70 @@
       "elevation_m": 105
     },
     "nws": null
+  },
+  "trails": {
+    "354183444": {
+      "outOfService": "Ski area closed since 2018. Private property"
+    },
+    "354183445": {
+      "outOfService": "Ski area closed since 2018. Private property"
+    },
+    "354183447": {
+      "outOfService": "Ski area closed since 2018. Private property"
+    },
+    "354183449": {
+      "outOfService": "Ski area closed since 2018. Private property"
+    },
+    "354183450": {
+      "outOfService": "Ski area closed since 2018. Private property"
+    },
+    "354183453": {
+      "outOfService": "Ski area closed since 2018. Private property"
+    },
+    "354183454": {
+      "outOfService": "Ski area closed since 2018. Private property"
+    },
+    "354183456": {
+      "outOfService": "Ski area closed since 2018. Private property"
+    },
+    "354183459": {
+      "outOfService": "Ski area closed since 2018. Private property"
+    },
+    "354183460": {
+      "outOfService": "Ski area closed since 2018. Private property"
+    },
+    "354183462": {
+      "outOfService": "Ski area closed since 2018. Private property"
+    },
+    "354183463": {
+      "outOfService": "Ski area closed since 2018. Private property"
+    },
+    "354183464": {
+      "outOfService": "Ski area closed since 2018. Private property"
+    },
+    "354183465": {
+      "outOfService": "Ski area closed since 2018. Private property"
+    },
+    "354183466": {
+      "outOfService": "Ski area closed since 2018. Private property"
+    },
+    "354183467": {
+      "outOfService": "Ski area closed since 2018. Private property"
+    },
+    "354183468": {
+      "outOfService": "Ski area closed since 2018. Private property"
+    },
+    "354183469": {
+      "outOfService": "Ski area closed since 2018. Private property"
+    },
+    "354183470": {
+      "outOfService": "Ski area closed since 2018. Private property"
+    },
+    "354183472": {
+      "outOfService": "Ski area closed since 2018. Private property"
+    },
+    "354183474": {
+      "outOfService": "Ski area closed since 2018. Private property"
+    }
   }
 }

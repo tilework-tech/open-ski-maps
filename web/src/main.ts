@@ -171,11 +171,13 @@ async function render() {
       liveWeather: !sandbox && import.meta.env.VITE_LIVE_WEATHER !== 'false',
       weatherFeed: import.meta.env.VITE_WEATHER_FEED || undefined,
       openLink: sandbox && nori ? (link) => nori.open(link) : undefined,
+      onInterest: ({ slug }) => analytics.track('live_updates_requested', { mountain: slug }),
     })
-    await map.ready
-    loading.remove()
-    // The sandbox has no network. Elsewhere the map is already usable while this loads.
     if (!sandbox) keepLive(map, mountain.slug, signal)
+    await map.ready
+    // The sandbox has no network, so its maps have no status to wait for.
+    if (sandbox) map.operations(null)
+    loading.remove()
   } catch (error) {
     if (signal.aborted) return
     current.abort()

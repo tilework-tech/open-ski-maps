@@ -79,8 +79,9 @@ function about(mountain, exaggeration) {
       <p id="weatherHelp">
         Weather is our estimate for the summit and base, from government
         forecasts and nearby stations adjusted for height. Valley cold, summit
-        wind and new snow can differ. Previous Day uses local noon and full-day
-        totals. Snapshot dates stay fixed.
+        wind and new snow can differ. Previous Day shows the hour you choose, or
+        the range of the whole day when no hourly reports are left. Snapshot
+        dates stay fixed.
       </p>
       <p id="astro"></p>
       <p id="credits">${attribution
@@ -102,7 +103,7 @@ export function hud(mountain, options, exaggeration) {
         tabindex="0"
         role="application"
         aria-label="${name} terrain. Drag to orbit, scroll to zoom, tap for elevation and slope."
-      ></canvas><canvas id="trace"></canvas><canvas id="snow"></canvas>
+      ></canvas><canvas id="earlier" hidden></canvas><canvas id="trace"></canvas><canvas id="snow"></canvas>
       <div id="shade"></div>
       <div id="labels"></div>
       <div id="markers"></div>
@@ -131,7 +132,33 @@ export function hud(mountain, options, exaggeration) {
     </header>
     <aside id="lodge" hidden role="dialog" aria-label="Lodge details"></aside>
     <aside id="key" aria-label="Map legend"></aside>
-    <aside id="conditions"></aside>
+    <aside id="conditions" aria-label="Weather and snow">
+      <button id="fold" aria-label="Weather report" aria-controls="readings">
+        <small>Weather report</small><i data-icon="down"></i>
+      </button>
+      <div class="stamp"></div>
+      <div class="skyname"></div>
+      <div id="gist"></div>
+      <div id="readings">
+        <table></table>
+        <dl id="snowpack"></dl>
+        <p id="estimate"></p>
+      </div>
+      <div id="cue" hidden>
+        <strong></strong
+        ><button id="why" aria-expanded="false" aria-describedby="reason">
+          ?
+        </button>
+        <div id="reason" role="tooltip" hidden></div>
+      </div>
+      <div class="availability" hidden></div>
+      <div id="status" hidden></div>
+      <div id="dayNotes" hidden>
+        <small>Notes from the day</small>
+        <ul></ul>
+      </div>
+      <div id="ask" hidden></div>
+    </aside>
     <section id="search" hidden>
       <small>Explore ${name}</small
       ><input
@@ -229,13 +256,18 @@ export function hud(mountain, options, exaggeration) {
       <output></output>
       <div id="areas" role="group" aria-label="Jump to area"></div>
       <div id="climate">
-        <div>
-          <small>Time of day</small>
-          <div id="looks" role="group" aria-label="Time of day"></div>
+        <div id="when">
+          <span id="clock"></span><span id="date"></span>
+          <button id="veil">Hide weather</button>
         </div>
-        <div>
-          <small id="wxTitle">Weather</small>
-          <div id="weatherChoices" role="group" aria-label="Weather"></div>
+        <div id="timeline" hidden>
+          <input
+            id="scrub"
+            type="range"
+            min="0"
+            aria-label="Time on the previous day"
+          />
+          <div id="marks" role="group" aria-label="Times of the day"></div>
         </div>
       </div>
       <div class="about">

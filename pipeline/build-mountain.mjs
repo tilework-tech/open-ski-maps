@@ -39,7 +39,6 @@ import {
   overpass,
   resortQuery,
 } from "./lib/osm.mjs";
-import { sampleOperations } from "./lib/sample.mjs";
 import { structureIds, structures } from "./lib/structures.mjs";
 import { validatePack } from "./lib/validate.mjs";
 import { snapshot, weatherStations } from "./lib/weather.mjs";
@@ -548,11 +547,6 @@ async function build() {
     mountain: JSON.parse(JSON.stringify(mountain)),
     ...layers,
     notes: notes.map(follow),
-    operations: sampleOperations(
-      config,
-      layers.trails.features,
-      layers.lifts.features,
-    ),
     weather: undefined,
     grids: {
       dem: encodeGrid(raster.dem, size),

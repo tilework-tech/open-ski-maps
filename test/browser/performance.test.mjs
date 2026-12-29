@@ -30,8 +30,6 @@ const pick = (favorite, suits = () => true) =>
     : (chosen.find((slug) => suits(load(slug))) ?? "testberg");
 const hasLights = (pack) =>
   pack.trails.some((t) => t.lit && !pack.ops.closed(t, false));
-const closuresChange = ({ trails, ops }) =>
-  trails.some((t) => ops.closed(t, false) !== ops.closed(t, true));
 
 let browser, site;
 const invented = mkdtempSync(tmpdir() + "/testberg-") + "/";
@@ -698,7 +696,8 @@ test("a turn that skims a hillside keeps every tree", async (t) => {
 
 test("trail lines are exact once a drag ends and after every change", async (t) => {
   const ui = await openPage(t);
-  await ui.open(pick("killington", closuresChange));
+  // Real maps hold no status, so the invented resort stands in for them.
+  await ui.open("testberg");
   await ui.set({ time: "Midday", weather: "Clear" });
   await ui.frames(6);
   // Another size and the layer switch both draw every line again.

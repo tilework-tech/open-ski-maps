@@ -16,7 +16,7 @@ export const LAYERS = [
   "notes",
 ];
 export const OPTIONAL = {
-  operations: "operations.sample.json",
+  operations: "operations.json",
   weather: "weather.json",
 };
 
@@ -199,7 +199,8 @@ export async function readFiles(source, { signal, fetch: get = fetch } = {}) {
     entries([
       ...LAYERS.map((name) => [name, read(name + ".json")]),
       ...Object.keys(OPTIONAL)
-        .filter((name) => files[name])
+        // Samples are for people who edit a pack. The map shows only reports.
+        .filter((name) => files[name] && !/\.sample\./.test(files[name]))
         .map((name) => [name, read(files[name])]),
     ]),
     entries(
