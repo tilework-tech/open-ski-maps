@@ -50,3 +50,67 @@ test('all live deep links get the app shell and mountain asset requests retain t
     expect(request('openskimaps.com',chunk).uri).toBe(chunk)
   }
 })
+
+// Live status
+
+const { Resources } = template
+const distribution = Resources.SiteDistribution.Properties.DistributionConfig
+const behavior = distribution.CacheBehaviors?.find((b) => b.PathPattern === '/api/ops/*')
+
+test('live status requests keep their path and never become the app shell', () => {
+  for (const path of ['/api/ops/killington', '/api/ops/explore', '/api/ops/m/x', '/api/anything']) {
+    expect(request('openskimaps.com', path).uri).toBe(path)
+  }
+  expect(request('www.openskimaps.com', '/api/ops/killington').headers.location.value).toBe('https://openskimaps.com/api/ops/killington')
+})
+
+test('live status goes to the function, read-only and cached without queries, so nobody can make it read a resort at will', () => {
+  const origin = distribution.Origins.find((o) => o.Id === behavior.TargetOriginId)
+  expect(origin.CustomOriginConfig.OriginProtocolPolicy).toBe('https-only')
+  expect(origin.OriginAccessControlId).toBeDefined()
+  // One shield asks for everyone, so that many places at once do not each read the resort.
+  expect(origin.OriginShield).toEqual({ Enabled: true, OriginShieldRegion: 'us-east-1' })
+  expect(behavior.AllowedMethods).toEqual(['GET', 'HEAD'])
+  // Managed-CachingOptimized keeps queries, cookies and headers out of the cache key.
+  expect(behavior.CachePolicyId).toBe('658327ea-f89d-4fab-a63d-7e88639e58f6')
+  expect(behavior.OriginRequestPolicyId).toBeUndefined()
+})
+
+test('only this distribution can call the function', () => {
+  expect(Resources.LiveOpsUrl.Properties.AuthType).toBe('AWS_IAM')
+  const permissions = Object.values(Resources).filter((r) => r.Type === 'AWS::Lambda::Permission')
+  // New function URLs need both.
+  expect(permissions.map((p) => p.Properties.Action).sort()).toEqual(['lambda:InvokeFunction', 'lambda:InvokeFunctionUrl'])
+  for (const { Properties } of permissions) {
+    expect(Properties.Principal).toBe('cloudfront.amazonaws.com')
+    expect(Properties.SourceArn).toMatch(/distribution\/\$\{SiteDistribution\}$/)
+  }
+})
+
+test('the function can read and write history, and nothing else in the bucket', () => {
+  const statements = Resources.LiveOpsRole.Properties.Policies.flatMap((p) => p.PolicyDocument.Statement)
+  const s3 = statements.filter((s) => JSON.stringify(s.Action).includes('s3:'))
+  expect(s3).toEqual([{ Effect: 'Allow', Action: ['s3:GetObject', 's3:PutObject'], Resource: '${SiteBucket.Arn}/ops-history/*' }])
+  for (const { Action, Resource } of statements) {
+    expect([Action].flat().join()).not.toContain('*')
+    expect(Resource).not.toBe('*')
+  }
+  expect(Resources.LiveOpsRole.Properties.ManagedPolicyArns).toBeUndefined()
+})
+
+test('history is private and is gone after a month', () => {
+  const denied = Resources.SiteBucketPolicy.Properties.PolicyDocument.Statement.find((s) => s.Effect === 'Deny')
+  expect(denied.Principal.Service).toBe('cloudfront.amazonaws.com')
+  expect(denied.Resource).toBe('${SiteBucket.Arn}/ops-history/*')
+  for (const rule of Resources.SiteBucket.Properties.LifecycleConfiguration.Rules) {
+    expect(rule.Prefix).toBe('ops-history/')
+    expect(rule.Status).toBe('Enabled')
+    // The bucket keeps old versions, which need a rule of their own.
+    expect(rule.ExpirationInDays).toBe(30)
+    expect(rule.NoncurrentVersionExpiration.NoncurrentDays).toBeLessThanOrEqual(7)
+  }
+})
+
+test('nothing reads the resorts on a schedule', () => {
+  expect(Object.values(Resources).map((r) => r.Type).filter((type) => /Events|Scheduler/.test(type))).toEqual([])
+})

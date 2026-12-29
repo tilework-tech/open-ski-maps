@@ -10,7 +10,7 @@ At `/explore`, choose a region and zoom into a cluster, or filter the table by *
 
 One [engine](engine) draws every mountain from a folder of data. It has no code for any single resort. WebGL 2 renders the 3D terrain. Other browsers get an interactive relief map.
 
-Weather is live, estimated for the summit and base from the [US and Canadian weather services](docs/live-weather.md). If they do not answer, the map shows a dated snapshot. Lift and trail operations are samples. The map can show live status instead, but nothing publishes it yet. See [live lift and trail status](docs/live-feeds.md).
+Weather is live, estimated for the summit and base from the [US and Canadian weather services](docs/live-weather.md). If they do not answer, the map shows a dated snapshot. Lift and trail operations are samples until live status is read on demand from resort reports. See [live lift and trail status](docs/live-feeds.md).
 
 ## Add what you know
 

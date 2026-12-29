@@ -8,11 +8,16 @@ Public, MIT-licensed 3D ski maps. [README.md](README.md) lists folders and comma
 - Never invent map data. Every feature needs a real `source`. Do not copy resort data. Do not copy coordinates or ratings from commercial trail apps. Credit every source with its license. `test/credits.test.mjs` fails when a new credit has no license, but it cannot find a source that nobody credited. Keep OpenStreetMap-derived data in separate files marked ODbL, never in the MIT layers.
 - Run `npm test`, `npm run check:mountains`, `npm run lint` and `npm run build` before you finish.
 - Commit with `NORI_CHAT_RESOLVER=none git commit`, so that no internal link reaches this public repository.
-- Deploy only with the `deploy` workflow, run manually from `main`. Never sync files to the bucket from a computer.
+- The `deploy` workflow publishes every push to `main`. Never sync files to the bucket from a computer.
 
 ## Weather
 
 - [docs/live-weather.md](docs/live-weather.md) explains live weather. Use only services whose terms allow commercial use, and never Open-Meteo without a paid plan. The sandboxed preview must stay offline.
+
+## Live status
+
+- [docs/live-feeds.md](docs/live-feeds.md) explains live lift and trail status. Read only public reports, never get past a login, a key or a bot challenge, and add a resort that asks us to stop to `pipeline/live/ops/opt-out.mjs`.
+- `/api/ops/<slug>` runs `infra/live-ops-lambda/`. It never answers 403 or 404, which the distribution replaces with a page.
 
 ## Engine and packs
 
