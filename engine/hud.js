@@ -2,6 +2,8 @@ import { features } from "./notes.js";
 import { groupButton, groupPanel } from "./people.js";
 
 // The controls around the map. Text about one mountain comes from its pack.
+import { RUN_WIDTH } from "./acreage.js";
+
 const escape = (text) =>
   String(text).replace(
     /[&<>"']/g,
@@ -72,12 +74,17 @@ function about(mountain, exaggeration) {
       </p>
       <p>
         Trail colors show difficulty. Twin dark lines mark expert terrain.
-        Enable all trail lines for faded closures. Amber dashes show backcountry
+        Broken lines with small trees are glades. Enable all trail lines to see
+        closed runs, faded. Amber dashes show backcountry
         features, including restricted cuts. Check access and community notes.
         <span id="statusHelp"></span> Tree spacing illustrates mapped glades and
         does not indicate safe access. Lift speeds and model sizes are
         exaggerated. Trail metrics cover the selected continuous mapped run.
-        Ride times marked ≈ are estimates.
+        Ride times marked ≈ are estimates, and so are acres. Those count mapped
+        runs as ${escape(RUN_WIDTH)} m wide, without the bowls and woods between
+        them. Acres without the mark come from the resort. So do lift waits, and
+        the lines of people beside a lift show only a reported wait. Your
+        location stays on your device.
       </p>
       ${
         terrain.navigation
@@ -154,12 +161,13 @@ export function hud(mountain, options, exaggeration) {
       </nav>
     </header>
     <aside id="lodge" hidden role="dialog" aria-label="Lodge details"></aside>
-    <aside id="key" aria-label="Map legend"></aside>
-    <aside id="conditions" aria-label="Weather and snow">
-      <button id="fold" aria-label="Weather report" aria-controls="readings">
-        <small>Weather report</small><span id="chip"></span
+    <aside id="conditions" aria-label="Open trails, lifts and weather">
+      <button id="fold" aria-label="Trails, lifts and weather report" aria-controls="readings">
+        <small>At a glance</small><span id="chip"></span
         ><i data-icon="down"></i>
       </button>
+      <div id="stats"></div>
+      <div id="status" hidden></div>
       <div class="stamp"></div>
       <div class="skyname"></div>
       <div id="gist"></div>
@@ -177,7 +185,6 @@ export function hud(mountain, options, exaggeration) {
       </div>
       <div id="more">
       <div class="availability" hidden></div>
-      <div id="status" hidden></div>
       <div id="dayNotes" hidden>
         <small>Notes of the day</small>
         <ul></ul>

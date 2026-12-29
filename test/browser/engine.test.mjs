@@ -209,12 +209,11 @@ for (const [name, { open: decode, source }] of Object.entries(mountains))
       // Closed runs are an option, and look faded
       const total = (c) => Object.values(c).reduce((a, b) => a + b, 0);
       const before = total(await trace());
-      assert.ok(await $("#fade").isHidden());
       if (pack.trails.some((x) => pack.ops.closed(x, false))) {
         await ui.toggle("All trail lines (incl. closed)");
         await frames();
         if (shut.length) assert.ok(total(await trace()) > before);
-        assert.match(await legend(ui), /Faded = Closed/);
+        assert.match(await legend(ui), /faded/i);
         await ui.toggle("All trail lines (incl. closed)");
       }
 
@@ -276,10 +275,10 @@ for (const [name, { open: decode, source }] of Object.entries(mountains))
       await ui.set({ time: "Night", weather: "Snow" });
       const report = $("#conditions");
       await expandReport(ui);
-      assert.match(await report.innerText(), /Night[\s\S]*Snow/);
+      assert.match(await report.innerText(), /Snow/);
       assert.ok(await $("#snow").isVisible());
       await click("Hide weather");
-      assert.match(await report.innerText(), /Night[\s\S]*Weather off/);
+      assert.match(await report.innerText(), /Weather off/);
       assert.ok(await $("#snow").isHidden());
       await click("Show weather");
       assert.ok(await $("#snow").isVisible());
@@ -593,7 +592,8 @@ test("live status names its source and time, and says what it does not know", as
   const report = await panel.innerText();
   assert.match(report, /<b>Testberg<\/b> report/i);
   assert.match(report, /report of \w+ \d+ · checked .*\d:\d\d/i);
-  assert.match(report, /lifts\s*1 of 2 open/i);
+  assert.match(report, /1\s*\/\s*2\s*lifts open/i);
+  assert.match(report, /not reported.*3 trails.*5 lifts/i);
   assert.match(report, /snow base\s*24–40″/i);
   assert.match(report, /<img src=x> Dress <b>warm<\/b>/);
   assert.equal(
@@ -784,7 +784,6 @@ for (const size of ["desktop", "phone"])
       assert.equal(await baseTemp(ui), temp, mark);
       await ui.shot(`timeline ${size} ${mark}`);
     }
-    assert.match(await panel.innerText(), /Night/);
     assert.match(await panel.innerText(), /All lifts spinning/);
 
     // A drag, which snaps to a mark that it comes near
@@ -2100,11 +2099,83 @@ test("the outline of the terrain is smooth against the sky", async (t) => {
   assert.deepEqual(ui.errors, []);
 });
 
+test("the panel starts with what is open, and never names the light", async (t) => {
+  const ui = await openPage(t, sizes.desktop),
+    panel = ui.$("#conditions"),
+    text = async () => (await panel.innerText()).replace(/\s+/g, " ");
+  await ui.page.evaluate(async () => {
+    window.map = mountSkiMap(
+      document.querySelector("#host"),
+      resort({ operations: undefined }),
+    );
+    await map.ready;
+  });
+  // Without a report there are only totals, and nothing claims to be open.
+  assert.match(await text(), /6 trails 7 lifts ≈ ?\d+ acres/i);
+  assert.doesNotMatch(await text(), /open/i);
+  const acres = ui.$("#stats [title]");
+  assert.match(await acres.getAttribute("title"), /estimate/i);
+  for (const time of ["Morning", "Midday", "Golden Hour", "Alpenglow"]) {
+    await ui.set({ time, weather: "Clear" });
+    assert.doesNotMatch(await text(), new RegExp(time, "i"));
+    assert.match(await text(), /Clear/);
+  }
+  const use = (today) =>
+    ui.page.evaluate(
+      (today) =>
+        map.operations({
+          fetchedAt: new Date().toISOString(),
+          source: "Testberg",
+          today: {
+            lifts: {
+              bubble: { open: true, wait_min: 19 },
+              cabin: { open: true, wait_min: 4 },
+              tram: { open: false },
+            },
+            closedTrails: ["t2"],
+            unreportedTrails: ["t6"],
+            ...today,
+          },
+        }),
+      today,
+    );
+  // The resort's own acres stand as they are.
+  await use({ openAcres: 1229, totalAcres: 3360 });
+  assert.match(
+    await text(),
+    /4 ?\/ ?5 trails open 2 ?\/ ?3 lifts open 1,229 ?\/ ?3,360 acres open/i,
+  );
+  assert.doesNotMatch(await text(), /≈/);
+  // Only a reported wait says anything about crowds.
+  assert.match(await text(), /longest reported wait 19 min · orange six/i);
+  await use({ lifts: { bubble: { open: true } } });
+  assert.match(await text(), /≈ ?\d+ ?\/ ?\d+ acres open/i);
+  assert.doesNotMatch(await text(), /wait|busy|crowd|quiet/i);
+  assert.deepEqual(ui.errors, []);
+});
+
+test("nothing explains the colors over the map, and Layers does", async (t) => {
+  for (const size of ["desktop", "phone"]) {
+    const ui = await openPage(t, sizes[size]),
+      key = ui.$("#key");
+    await ui.mount(null);
+    assert.ok(await key.isHidden(), size);
+    await ui.click("Layers");
+    assert.match(
+      (await key.innerText()).replace(/\s+/g, " "),
+      /Easy.*Intermediate.*Advanced.*Expert.*Glade/,
+    );
+    await ui.shot(`legend ${size}`);
+    assert.deepEqual(ui.errors, []);
+  }
+});
+
 test("the legend explains the backcountry lines only while they show", async (t) => {
   const ui = await openPage(t, sizes.desktop);
   const { page, $, click } = ui;
   await ui.mount(null);
   const legend = () => $("#key").innerText();
+  await click("Layers");
   assert.doesNotMatch(await legend(), /Backcountry/);
   await click("Backcountry");
   assert.match(await legend(), /Expert[\s\S]*Backcountry/);
@@ -2128,7 +2199,6 @@ test("a hill without backcountry offers no trace of it", async (t) => {
   assert.ok(await $("#terrain").isHidden());
   assert.equal((await ui.trace())[amber] ?? 0, 0);
   assert.equal(await $("#markers .historicPin:visible").count(), 0);
-  assert.doesNotMatch(await $("#key").innerText(), /Backcountry/);
   await click("Layers");
   assert.doesNotMatch(await $("#options").innerText(), /Backcountry|Logging/);
   await click("Find");

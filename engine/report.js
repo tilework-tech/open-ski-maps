@@ -1,6 +1,10 @@
-// The weather report, with what it suggests about the snow, and what the resort
-// reports. Everything in it was measured or reported, and says by whom.
+// The panel with the mountain at a glance: what is open, the weather, and what it
+// suggests about the snow. Everything in it was measured or reported, and says by
+// whom. The only estimate is that of the acres, and it is marked as one.
+import { RUN_WIDTH, acreage } from "./acreage.js";
 import { icon, skyIcon } from "./icons.js";
+
+const ESTIMATE = `Estimate from the mapped runs, counted as ${RUN_WIDTH} m wide. The resort does not report acres here, and bowls and woods between the runs are not included.`;
 
 const CAVEAT =
   "A cue from the weather alone, not a look at the snow. It does not know about grooming, snowmaking or skier traffic.";
@@ -176,25 +180,117 @@ export function weatherReport({
       ? "Night skiing · lit trails are not mapped"
       : "";
   }
-  /** How many of the reported lifts and trails are open. */
-  function counts() {
-    return [
-      ["Lifts", pack.lifts],
-      ["Trails", pack.trails],
-    ].flatMap(([name, features]) => {
-      const reported = features.filter(
-        (f) => !f.retired && ops.reported(f, state.previous),
-      );
-      if (!reported.length) return [];
-      const open = reported.filter((f) => !ops.closed(f, state.previous));
-      const line = node("div", "count");
-      line.append(
-        node("span", "", name),
-        " ",
-        node("b", "", `${open.length} of ${reported.length} open`),
-      );
-      return [line];
+  const ground = acreage(pack),
+    number = (n) => n.toLocaleString("en-US"),
+    /** Two digits are as exact as an estimate gets. */
+    rough = (n) => number(n && Number(n.toPrecision(2))),
+    mapped = [
+      ["trails", pack.trails.filter((f) => !f.retired)],
+      ["lifts", pack.lifts.filter((f) => !f.retired)],
+    ];
+  /** The trails and the lifts, with what somebody reported about them that day. */
+  const counts = () =>
+    mapped.map(([name, features]) => {
+      const told = features.filter((f) => ops.reported(f, state.previous));
+      return {
+        name,
+        all: features.length,
+        told: told.length,
+        open: told.filter((f) => !ops.closed(f, state.previous)).length,
+      };
     });
+  let area;
+  /** Acres, as the resort reports them or else as an estimate. */
+  function acres(trails) {
+    const found = ops.acres(state.previous);
+    if (found)
+      return {
+        open: number(found.open),
+        of: found.total && number(found.total),
+      };
+    if (!ground.total) return null;
+    if (!trails.told) return { of: "≈" + rough(ground.total), title: ESTIMATE };
+    // Counting takes a while on a large map, so do it once for each report.
+    const key = ops.version + "/" + state.previous;
+    if (area?.key !== key)
+      area = {
+        key,
+        open: ground.of(
+          (f) =>
+            ops.reported(f, state.previous) && !ops.closed(f, state.previous),
+        ),
+      };
+    return {
+      open: "≈" + rough(area.open),
+      of: rough(ground.total),
+      title: ESTIMATE,
+    };
+  }
+  /** One number with its name: "40 / 145 trails open", or "191 trails". */
+  function tile(name, { open, of, title }) {
+    const box = node("div"),
+      value = node("b", open === undefined ? "" : "live", open ?? of);
+    if (open !== undefined && of) value.append(node("span", "", " / " + of));
+    box.append(
+      value,
+      " ",
+      node("small", "", open === undefined ? name : name + " open"),
+    );
+    if (title) box.title = title;
+    return box;
+  }
+  function stats() {
+    const [trails, lifts] = counts(),
+      ground = acres(trails);
+    const tiles = [
+      ...[trails, lifts]
+        .filter(({ all }) => all)
+        .map(({ name, all, told, open }) =>
+          tile(
+            name,
+            told
+              ? { open: number(open), of: number(told) }
+              : { of: number(all) },
+          ),
+        ),
+      ...(ground ? [tile("acres", ground)] : []),
+    ];
+    fill(
+      $("#stats"),
+      tiles.map((el) => el.outerHTML),
+      () => tiles,
+    );
+  }
+  /** What the counts leave out, because nobody said whether it is open. */
+  function silent() {
+    if (!ops.known(state.previous)) return [];
+    const missing = counts()
+      .filter(({ all, told }) => all > told)
+      .map(({ name, all, told }) => {
+        const n = all - told;
+        return n + " " + (n === 1 ? name.slice(0, -1) : name);
+      });
+    return missing.length
+      ? [
+          node(
+            "div",
+            "unreported",
+            "Not reported, drawn as closed: " + missing.join(", "),
+          ),
+        ]
+      : [];
+  }
+  /** The longest wait that the resort reports for a lift. Never a guess. */
+  function longestWait() {
+    const waits = pack.lifts
+      .map((lift) => [ops.wait(lift, state.previous), lift.name])
+      .filter(([minutes]) => minutes > 0)
+      .sort((a, b) => b[0] - a[0]);
+    if (!waits.length) return [];
+    const [[minutes, name]] = waits,
+      line = node("div", "wait", "Longest reported wait ");
+    line.append(node("b", "", minutes + " min"), " · " + name);
+    return [line];
   }
   /** Where the status comes from and when it was read, as text and a link. */
   function credit() {
@@ -306,12 +402,8 @@ export function weatherReport({
       fold.setAttribute("aria-label", "Weather report: " + line);
       $("#conditions .skyname").innerHTML = icon(skyIcon(seen, state.style));
       $("#conditions .skyname").append(
-        node("b", "", state.sky.time),
-        node(
-          "em",
-          "",
-          (w.summit ? seen : "") + (hidden ? " · Weather off" : ""),
-        ),
+        node("b", "", w.summit ? seen : ""),
+        node("em", "", hidden ? "Weather off" : ""),
       );
       $("#gist").textContent = w.summit
         ? `Summit ${degrees(w, w.summit)} · Base ${degrees(w, w.base)}`
@@ -322,7 +414,8 @@ export function weatherReport({
       const night = nightSkiing();
       $("#conditions .availability").hidden = !night;
       $("#conditions .availability").textContent = night;
-      const parts = [...counts(), ...credit()];
+      stats();
+      const parts = [...longestWait(), ...silent(), ...credit()];
       $("#status").hidden = !parts.length;
       fill(
         $("#status"),

@@ -36,7 +36,7 @@ export function standing({ mountain, radius }, { latitude, longitude }) {
     x,
     z,
     inside: Math.max(Math.abs(x), Math.abs(z)) <= radius,
-    /** Meters to the nearest edge of the map, or 0 inside. */
+    /** Meters to the nearest side of the map, or 0 inside. */
     outside: Math.hypot(
       Math.max(0, Math.abs(x) - radius),
       Math.max(0, Math.abs(z) - radius),
@@ -80,8 +80,8 @@ export function tracker({ pack, geolocation, onChange }) {
     at = null;
     // The first guess can be miles off, so wait for one that settles it.
     if (!found && accuracy >= outside) return report(SEARCHING);
-    // Someone at home does not need a watch that runs down the battery. A skier
-    // who only strays over the edge comes back.
+    // Someone at home does not need a watch that costs power. A skier who only
+    // strays beyond the map comes back.
     if (!found) stop();
     const away =
       miles < 10 ? miles.toFixed(1) : Math.round(miles).toLocaleString("en-US");
