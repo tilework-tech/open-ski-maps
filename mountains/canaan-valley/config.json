@@ -495,5 +495,6 @@
       "observations": "https://api.weather.gov/stations/K2G4/observations?limit=500",
       "label": "NWS Pittsburgh and K2G4"
     }
-  }
+  },
+  "navigation": true
 }

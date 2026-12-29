@@ -238,5 +238,6 @@
       "observations": "https://api.weather.gov/stations/KAQW/observations?limit=500",
       "label": "NWS Albany and KAQW"
     }
-  }
+  },
+  "navigation": true
 }

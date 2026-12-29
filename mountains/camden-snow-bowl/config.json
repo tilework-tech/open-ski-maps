@@ -295,5 +295,6 @@
       "observations": "https://api.weather.gov/stations/KIWI/observations?limit=500",
       "label": "NWS Gray and KIWI"
     }
-  }
+  },
+  "navigation": true
 }

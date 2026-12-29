@@ -217,5 +217,6 @@
       "url": "https://eerscmap.usgs.gov/uswtdb/",
       "license": "Public domain"
     }
-  ]
+  ],
+  "navigation": true
 }

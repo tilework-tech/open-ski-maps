@@ -6,6 +6,8 @@
 
 Abandoned platter 1471431418 excluded. Distinct trail numbers retained. Le Mur is a touring area, not a downhill line. The mapped lift landing is separate from the summit.
 
+Computed navigation is off. The model reads terrain and forest, not land use, and drew ski lines across the copper mine (relation/4453686) and its waste ground (relation/4453684). The mapped touring runs stay.
+
 ## References
 
 - Osm: <https://overpass-api.de/api/interpreter>

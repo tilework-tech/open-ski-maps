@@ -195,5 +195,6 @@
       "url": "https://nsgi.novascotia.ca/datalocator/elevation/",
       "license": "Open Government Licence – Nova Scotia"
     }
-  ]
+  ],
+  "navigation": true
 }
