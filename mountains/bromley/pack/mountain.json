@@ -238,5 +238,11 @@
     "operations": "operations.sample.json",
     "weather": "weather.json"
   },
-  "website": "https://www.bromley.com/"
+  "website": "https://www.bromley.com/",
+  "backcountry": {
+    "available": true,
+    "because": [
+      "a continuous slope of 233 m and 46 ha off the runs"
+    ]
+  }
 }

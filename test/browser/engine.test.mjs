@@ -8,7 +8,7 @@ import { createServer } from "vite";
 import { compile } from "../../pipeline/lib/validate.mjs";
 import { load, slugs } from "../packs.mjs";
 import { createPack } from "../../engine/pack.js";
-import { resort } from "../fixtures/resort.mjs";
+import { computed, resort } from "../fixtures/resort.mjs";
 
 const root = new URL("../..", import.meta.url).pathname,
   proof = process.env.PROOF;
@@ -207,7 +207,8 @@ for (const [name, { open: decode, source }] of Object.entries(mountains))
       });
       assert.equal((await trace())[amber] ?? 0, 0);
       const routes = pack.offmap.filter((f) => f.kind !== "track");
-      if (!routes.length) assert.ok(await hud.isHidden());
+      if (!routes.length || pack.mountain.backcountry?.available === false)
+        assert.ok(await hud.isHidden());
       else {
         await hud.click();
         await frames();
@@ -226,7 +227,14 @@ for (const [name, { open: decode, source }] of Object.entries(mountains))
         });
         assert.ok(await control.isChecked());
         await control.click();
-        assert.equal(await hud.getAttribute("aria-pressed"), "false");
+        await frames();
+        assert.equal((await trace())[amber] ?? 0, 0);
+        // Nothing is left to show, unless the pack has computed layers as well.
+        assert.equal(
+          await hud.getAttribute("aria-pressed"),
+          String(!!pack.navigation),
+        );
+        if (pack.navigation) await hud.click();
         await click("Layers");
       }
 
@@ -258,13 +266,12 @@ for (const [name, { open: decode, source }] of Object.entries(mountains))
       await page.evaluate((id) => map.select(id), lift.id);
       const card = $("#feature");
       assert.ok((await card.innerText()).includes(lift.name));
-      // Only a source can say that a lift is open, or how long the wait is.
-      const known = pack.ops.known(false);
-      assert.equal(
-        /\bopen\b(?!-air)/i.test(await card.innerText()),
-        known && !!running,
-      );
-      assert.equal(/closed/i.test(await card.innerText()), !running);
+      // Only a source can say that a lift is open, or how long the wait is. The
+      // notes below the status have words of their own.
+      const known = pack.ops.known(false),
+        status = (await card.locator("em").allInnerTexts()).join(" ");
+      assert.equal(/\bopen\b/i.test(status), known && !!running);
+      assert.equal(/closed/i.test(status), !running);
       assert.equal(
         /wait/i.test(await card.innerText()),
         pack.ops.wait(lift, false) != null,
@@ -333,7 +340,12 @@ for (const [name, { open: decode, source }] of Object.entries(mountains))
 
       // Reviewed warnings
       const note = pack.notes.find((n) => n.targetType === "offmap");
-      if (note) {
+      if (note && pack.mountain.backcountry?.available === false)
+        assert.equal(
+          await page.evaluate((id) => map.select(id), note.targetId),
+          false,
+        );
+      else if (note) {
         const target = pack.find(note.targetId);
         await page.evaluate((id) => map.select(id), target.id);
         assert.ok((await card.innerText()).includes(note.body));
@@ -1529,6 +1541,265 @@ test("the legend explains the backcountry lines only while they show", async (t)
   await click("Backcountry");
   assert.ok(await $("#key").isHidden());
   assert.deepEqual(ui.errors, []);
+});
+
+test("a hill without backcountry offers no trace of it", async (t) => {
+  const ui = await openPage(t, sizes.desktop);
+  const { page, $, click } = ui;
+  const raw = resort();
+  raw.mountain.backcountry = { available: false, because: [] };
+  // A host cannot switch it on either.
+  await ui.mount(raw, { layers: { backcountry: true, tracks: true } });
+  assert.ok(await $("#backcountry").isHidden());
+  assert.ok(await $("#terrain").isHidden());
+  assert.equal((await ui.trace())[amber] ?? 0, 0);
+  assert.equal(await $("#markers .historicPin:visible").count(), 0);
+  assert.doesNotMatch(await $("#key").innerText(), /Backcountry/);
+  await click("Layers");
+  assert.doesNotMatch(await $("#options").innerText(), /Backcountry|Logging/);
+  await click("Find");
+  await page.getByRole("searchbox").fill("Far Traverse");
+  assert.match(await $("#results").innerText(), /No matches/);
+  assert.deepEqual(ui.errors, []);
+});
+
+test("a note cannot open a feature of a hill without backcountry", async (t) => {
+  const ui = await openPage(t, sizes.desktop),
+    raw = computed();
+  raw.mountain.backcountry = { available: false, because: [] };
+  await ui.mount(raw);
+  for (const id of ["b2", "corridor-1"])
+    assert.equal(await ui.page.evaluate((id) => map.select(id), id), false);
+  assert.equal(await ui.$("#feature").innerText(), "");
+  assert.deepEqual(ui.errors, []);
+});
+test("Backcountry survives a lost graphics context", async (t) => {
+  const ui = await above(t, sizes.desktop),
+    { page, frames } = ui;
+  await ui.click("Backcountry");
+  await frames();
+  const spot = [Math.round(700 + 270), Math.round(450 + 120)];
+  const before = colorAt(await ui.shot("before a lost context"), ...spot);
+  await page.evaluate(async () => {
+    const canvas = document
+        .querySelector("#host")
+        .firstElementChild.shadowRoot.querySelector("#map"),
+      lost = canvas.getContext("webgl2").getExtension("WEBGL_lose_context"),
+      back = new Promise((r) =>
+        canvas.addEventListener("webglcontextrestored", r, { once: true }),
+      );
+    lost.loseContext();
+    await new Promise((r) => setTimeout(r, 100));
+    lost.restoreContext();
+    await back;
+  });
+  await page.waitForTimeout(1500);
+  const after = colorAt(await ui.shot("after a lost context"), ...spot);
+  before.forEach((v, i) => assert.ok(Math.abs(v - after[i]) < 8, `${after}`));
+});
+
+/** The average color of the ground around a place on the map. */
+const colorAt = (shot, x, y, r = 14) => {
+  const sum = [0, 0, 0];
+  for (let j = y - r; j <= y + r; j++)
+    for (let i = x - r; i <= x + r; i++)
+      for (let c = 0; c < 3; c++)
+        sum[c] += shot.data[4 * (j * shot.width + i) + c];
+  return sum.map((v) => v / (2 * r + 1) ** 2);
+};
+/** The invented resort from straight above, with north up. */
+async function above(t, setup, change = {}) {
+  const ui = await openPage(t, setup),
+    raw = computed();
+  raw.mountain.cameras = [
+    { name: "Above", target: [0, 0], eye: [0, 7000, 1], width_m: 4400 },
+  ];
+  Object.assign(raw, change);
+  await ui.mount(raw, setup.options);
+  await ui.set({ time: "Midday", weather: "Clear", layers: { trees: false } });
+  return ui;
+}
+for (const size of ["desktop", "phone", "relief"])
+  test(
+    "Backcountry tints hike zones and tree density on " + size,
+    async (t) => {
+      const ui = await above(t, sizes[size]),
+        { page, $, click, frames } = ui,
+        { width, height } = sizes[size],
+        // West is the hike in, east the hike out. North is dense, south open.
+        wide = Math.min(width, height) * 0.3,
+        [west, middle, east] = [-1, 0, 1].map((k) =>
+          Math.round(width / 2 + k * wide),
+        ),
+        // Clear of the labels, the bar and the map buttons.
+        row = Math.round(height / 2 + wide * (size === "phone" ? -0.75 : 0.45));
+      const look = async (name) => {
+        await frames();
+        const shot = await ui.shot(size + " navigation " + name);
+        return (x) => colorAt(shot, x, row);
+      };
+      const warmth = ([r, , b]) => r / b;
+      const plain = await look("off");
+      assert.ok(await $("#terrain").isHidden());
+      await click("Backcountry");
+      await click("Mapped routes");
+      await click("Ski lines");
+      await click("Tree density");
+      const zones = await look("zones");
+      assert.ok(warmth(zones(west)) > warmth(plain(west)) * 1.15, "amber");
+      assert.ok(warmth(zones(east)) > warmth(plain(east)) * 1.15, "red");
+      // Red ground has much less green than amber ground.
+      const [amberRed, amberGreen] = zones(west),
+        [red, green] = zones(east);
+      assert.ok(green / red < (amberGreen / amberRed) * 0.9);
+      // Beyond what a glide reaches there is no way out either, and it shows.
+      const edge = Math.round(width / 2 + (east - width / 2) * 1.22);
+      if (size === "desktop")
+        assert.ok(warmth(zones(edge)) > warmth(plain(edge)) * 1.12, "far red");
+      const clear = zones(middle);
+      plain(middle).forEach((v, i) => assert.ok(Math.abs(v - clear[i]) < 6));
+      await click("Hike zones");
+      const off = await look("nothing");
+      plain(west).forEach((v, i) => assert.ok(Math.abs(v - off(west)[i]) < 6));
+      // Leaving the view takes everything with it, and coming back restores it.
+      await click("Hike zones");
+      await click("Backcountry");
+      assert.ok(await $("#terrain").isHidden());
+      const left = await look("left");
+      plain(east).forEach((v, i) => assert.ok(Math.abs(v - left(east)[i]) < 6));
+      await click("Backcountry");
+      assert.equal(
+        await page
+          .getByRole("button", { name: "Hike zones" })
+          .getAttribute("aria-pressed"),
+        "true",
+      );
+      assert.equal(
+        await page
+          .getByRole("button", { name: "Tree density" })
+          .getAttribute("aria-pressed"),
+        "false",
+      );
+      assert.deepEqual(ui.errors, []);
+    },
+  );
+
+test("the Backcountry bar explains the layers that show, and only those", async (t) => {
+  const ui = await above(t, sizes.desktop),
+    { $, click } = ui,
+    legend = () => $("#terrain").innerText();
+  await click("Backcountry");
+  for (const words of [
+    /Hike in, glide out/,
+    /Hike out/,
+    /Cut-back line/,
+    /No tint inside the map: glide in and out/,
+    /Computed terrain corridors \(canopy \+ slope\)/,
+    /Gladed/,
+    /not patrolled/i,
+    /avalanche/i,
+  ])
+    assert.match(await legend(), words);
+  await click("Hike zones");
+  assert.doesNotMatch(await legend(), /Cut-back line|Hike out/);
+  await click("Ski lines");
+  assert.doesNotMatch(await legend(), /Computed terrain corridors/);
+  // The same choices, in the Layers panel.
+  await click("Layers");
+  const control = ui.page.getByRole("switch", { name: /^Hike zones/ });
+  assert.equal(await control.isChecked(), false);
+  await control.click();
+  assert.match(await legend(), /Cut-back line/);
+  assert.deepEqual(ui.errors, []);
+});
+
+test("a computed line says what it is, and what nobody has checked", async (t) => {
+  const ui = await above(t, sizes.desktop),
+    { page, $, click } = ui;
+  // Selecting it opens the layer that holds it.
+  assert.ok(await page.evaluate(() => map.select("corridor-1")));
+  const card = await $("#feature").innerText();
+  assert.match(card, /Computed terrain corridor \(canopy \+ slope\)/i);
+  assert.match(card, /394 ft drop/);
+  assert.match(card, /24° average · 33° steepest/);
+  assert.match(card, /climb/);
+  assert.match(card, /avalanche/);
+  assert.match(card, /not (a )?(run|patrolled)/i);
+  assert.doesNotMatch(card, /\bopen\b/i);
+  assert.equal(await $("#backcountry").getAttribute("aria-pressed"), "true");
+  await click("Full");
+  await click("Dismiss");
+  await click("Find");
+  await page.getByRole("searchbox").fill("computed");
+  assert.match(await $("#results").innerText(), /No matches/);
+  assert.deepEqual(ui.errors, []);
+});
+
+test("a tap in Backcountry tells whether there is a way out", async (t) => {
+  const ui = await above(t, sizes.desktop),
+    { page, $, click } = ui,
+    { width, height } = sizes.desktop,
+    x = (k) => width / 2 + k * height * 0.3,
+    y = height * 0.6;
+  await page.mouse.click(x(1), y);
+  assert.doesNotMatch(await $("output").innerText(), /way out/i);
+  await click("Backcountry");
+  for (const [k, words] of [
+    [-1, /way out\s*hike in first/i],
+    [0, /way out\s*glide/i],
+    [1, /way out\s*hike out/i],
+  ]) {
+    await page.mouse.click(x(k), y);
+    assert.match(await $("output").innerText(), words);
+  }
+  // No glide goes over a cliff, whatever the ground around it allows.
+  await page.evaluate(async () => {
+    const pack = await map.ready;
+    pack.flags.fill(8);
+  });
+  await page.mouse.click(x(0), y);
+  assert.match(await $("output").innerText(), /way out\s*cliff/i);
+  assert.deepEqual(ui.errors, []);
+});
+
+test("the Backcountry bar fits every screen and covers no control", async (t) => {
+  for (const setup of [
+    sizes.desktop,
+    { width: 1024, height: 700 },
+    { width: 820, height: 1180, touch: true },
+    sizes.phone,
+    { width: 360, height: 640, touch: true },
+    { width: 844, height: 390, touch: true },
+  ]) {
+    const ui = await above(t, setup),
+      { page, $, click } = ui,
+      name = setup.width + "x" + setup.height;
+    await click("Backcountry");
+    await ui.shot("bar " + name);
+    const bar = await $("#terrain").boundingBox();
+    assert.ok(bar.x >= 0 && bar.x + bar.width <= setup.width, name);
+    assert.ok(bar.y >= 0 && bar.y + bar.height <= setup.height, name);
+    for (const s of [
+      "#tools",
+      "header nav",
+      "#backcountry",
+      "output",
+      "#clock",
+    ]) {
+      if (!(await $(s).count()) || !(await $(s).isVisible())) continue;
+      const b = await $(s).boundingBox();
+      assert.ok(
+        b.x >= bar.x + bar.width ||
+          b.x + b.width <= bar.x ||
+          b.y >= bar.y + bar.height ||
+          b.y + b.height <= bar.y,
+        s + " on " + name,
+      );
+    }
+    for (const chip of ["Hike zones", "Ski lines", "Tree density", "Steepness"])
+      await page.getByRole("button", { name: chip }).click();
+    assert.deepEqual(ui.errors, []);
+  }
 });
 
 test("Escape closes a panel and gives the keyboard back to its button", async (t) => {

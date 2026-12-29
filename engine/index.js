@@ -8,6 +8,7 @@ import { inspection } from "./inspect.js";
 import { EXAGGERATION, loadPack, outlinePack, readFiles } from "./pack.js";
 import { random } from "./random.js";
 import { grades, routeGroup, routeStyles } from "./routes.js";
+import { navigationBar, navigationParts, wayOut } from "./sidecountry.js";
 import { weatherReport } from "./report.js";
 import { software } from "./software.js";
 import { maskFormat } from "./terrain.js";
@@ -47,8 +48,13 @@ const defaults = {
   places: true,
   water: true,
   weather: true,
-  backcountry: false,
   tracks: false,
+  // Backcountry is one view. What it holds shows only while it is on.
+  backcountry: false,
+  routes: true,
+  zones: true,
+  corridors: true,
+  density: true,
 };
 
 /**
@@ -210,6 +216,10 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
     instant: 0,
     view: 0,
     layers: { ...defaults, ...options.layers },
+    /** Whether the map has backcountry worth showing. Older packs do not say. */
+    offered: mountain.backcountry?.available ?? true,
+    /** Whether a part of the Backcountry view shows now. */
+    shows: (part) => state.layers.backcountry && state.layers[part],
   };
   // The page's canvas has its graphics context already.
   for (const { name, value } of $("#map").attributes)
@@ -240,13 +250,24 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
   const row = (key, name) =>
     `<label>${name}<input data-layer="${key}" type="checkbox" role="switch"></label>`;
   // Layers with nothing to show would only raise false hopes.
-  const routes = Object.entries(routeStyles).filter(([key]) =>
-    pack.offmap.some((f) => routeGroup(f) === key),
+  const routes = Object.entries(routeStyles).filter(
+    ([key]) => state.offered && pack.offmap.some((f) => routeGroup(f) === key),
   );
+  const computed = state.offered && !!pack.navigation,
+    // Names in Layers, and shorter ones for the bar.
+    parts = [
+      ...(routes.some(([key]) => key === "backcountry")
+        ? [["routes", routeStyles.backcountry.name, "Mapped routes"]]
+        : []),
+      ...(computed ? navigationParts : []),
+    ];
   $("#options").innerHTML =
-    (routes.length
+    (routes.length || parts.length
       ? "<small>Off-Map &amp; Backcountry</small>" +
-        routes.map(([key, s]) => row(key, s.name)).join("") +
+        parts.map(([key, name]) => row(key, name)).join("") +
+        (routes.some(([key]) => key === "tracks")
+          ? row("tracks", routeStyles.tracks.name)
+          : "") +
         "<p>Some cuts cross private land or are closed. Check access before travel.</p>"
       : "") +
     '<small class="routeTitle">Map layers</small>' +
@@ -256,20 +277,59 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
     '<button id="placeNote" data-icon="drop">Drop map note</button>';
   const switches = $$("#options input[data-layer]"),
     standing = pack.trails.some((t) => t.outOfService);
-  for (const [key, s] of routes) {
-    const sample = document.createElement("i"),
-      label = $(`input[data-layer="${key}"]`).parentElement;
-    sample.style.borderColor = s.color;
-    label.className = "routeOpt " + key;
-    label.prepend(sample);
+  for (const [key, color] of [
+    ["routes", routeStyles.backcountry.color],
+    ["tracks", routeStyles.tracks.color],
+    ["corridors", routeStyles.corridor.color],
+    ["zones", routeStyles.cutback.color],
+  ]) {
+    const input = $(`#options input[data-layer="${key}"]`);
+    if (!input) continue;
+    const sample = document.createElement("i");
+    sample.style.borderColor = color;
+    input.parentElement.className = "routeOpt " + key;
+    input.parentElement.prepend(sample);
   }
   const backcountry = $("#backcountry");
-  backcountry.hidden = !routes.some(([key]) => key === "backcountry");
+  backcountry.hidden = !parts.length;
   backcountry.onclick = () => {
     state.layers.backcountry = !state.layers.backcountry;
     update();
     if (!$("#search").hidden) details.refreshSearch();
   };
+  /** Switch one layer. Parts of Backcountry bring the view with them. */
+  function choose(key, on) {
+    const { layers } = state;
+    if (parts.some(([part]) => part === key)) {
+      if (!layers.backcountry) for (const [part] of parts) layers[part] = false;
+      layers.backcountry = true;
+      // With nothing left to show, the view would be an empty promise.
+      if (!on && parts.length === 1) return (layers.backcountry = false);
+    }
+    layers[key] = on;
+    borrowed.delete(key);
+  }
+  const bar = $("#terrain"),
+    chips = [];
+  if (computed) {
+    bar.innerHTML = navigationBar;
+    for (const [key, , name] of [
+      ...parts.slice(-3),
+      ...parts.slice(0, -3),
+      ["steepness", , "Steepness"],
+      ["water", , "Streams"],
+    ]) {
+      const b = document.createElement("button");
+      b.textContent = name;
+      b.dataset.layer = key;
+      b.onclick = () => {
+        choose(key, b.getAttribute("aria-pressed") !== "true");
+        update();
+      };
+      bar.firstElementChild.append(b);
+      chips.push(b);
+    }
+  }
   for (const el of $$("[data-icon]"))
     el.insertAdjacentHTML("afterbegin", icon(el.dataset.icon));
   function statusHelp() {
@@ -304,7 +364,12 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
       update(true);
     },
     enable(f) {
-      state.layers[routeGroup(f)] = true;
+      const { layers } = state;
+      if (f.kind === "track") layers.tracks = true;
+      else {
+        layers.backcountry = true;
+        layers[f.type === "corridor" ? "corridors" : "routes"] = true;
+      }
       update();
     },
     read,
@@ -448,7 +513,12 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
       boxes = {
         panel,
         controls: state.layers.backcountry
-          ? [panel, ui.box($("#key")), ui.box($("#tools")), ui.box($("#areas"))]
+          ? [
+              panel,
+              ui.box($("#key")),
+              ui.box($("#tools")),
+              ui.box(computed ? bar : $("#areas")),
+            ]
           : [],
         alert: ui.box(warnings),
         w: ui.width(),
@@ -687,8 +757,7 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
   for (const s of switches)
     s.onchange = () => {
       const { layer } = s.dataset;
-      state.layers[layer] = s.checked;
-      borrowed.delete(layer);
+      choose(layer, s.checked);
       if (layer === "weather") return conditions();
       if (layer === "closed" && s.checked) state.layers.trails = true;
       update();
@@ -700,7 +769,15 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
   function update(refresh = false) {
     const { layers } = state;
     remeasure();
-    const offmap = layers.backcountry && !backcountry.hidden;
+    if (!state.offered) layers.backcountry = layers.tracks = false;
+    const offmap = state.shows("routes") && !backcountry.hidden;
+    bar.hidden = !(computed && layers.backcountry);
+    $("#areas").hidden = !areas.length || !bar.hidden;
+    const on = (key) =>
+      parts.some(([part]) => part === key) ? state.shows(key) : layers[key];
+    for (const b of chips)
+      b.setAttribute("aria-pressed", String(on(b.dataset.layer)));
+    for (const el of $$("#terrain [data-for]")) el.hidden = !on(el.dataset.for);
     $("#key").hidden = !layers.trails && !offmap;
     for (const el of $("#key").children) el.hidden = !layers.trails;
     if (!layers.closed) $("#fade").hidden = true;
@@ -711,18 +788,21 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
       b.setAttribute("aria-pressed", String(i === state.view)),
     );
     for (const s of switches) {
-      s.checked = layers[s.dataset.layer];
+      s.checked = on(s.dataset.layer);
       // Without any status there are no closed runs to show.
       if (s.dataset.layer === "closed")
         s.parentElement.hidden = !ops.known(state.previous) && !standing;
     }
     backcountry.setAttribute("aria-pressed", String(layers.backcountry));
     $("#warnings").hidden = !layers.steepness;
+    if (last && engine) read(...last);
     $("#camera span").textContent = cameras[state.view].name;
     engine?.update();
     precipitation();
   }
+  let last;
   function read(x, z) {
+    last = [x, z];
     const feet = Math.round(elevation(x, z) * 3.28084);
     $("output").innerHTML =
       '<div class="metric">' +
@@ -733,7 +813,16 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
       icon("angle") +
       "<span>Slope</span><strong>" +
       pack.slope[cell(x, z)] +
-      "°</strong></div>";
+      "°</strong></div>" +
+      (computed && state.layers.backcountry
+        ? '<div class="metric">' +
+          icon("route") +
+          "<span>Way out</span><strong>" +
+          (pack.flags[cell(x, z)] & 8
+            ? "Cliff"
+            : wayOut[pack.navigation.at(x, z).zone]) +
+          "</strong></div>"
+        : "");
   }
 
   // Snow and rain
@@ -866,8 +955,7 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
   return {
     select(id) {
       const f = pack.find(id);
-      if (f) details.open(f);
-      return !!f;
+      return !!f && details.open(f);
     },
     camera(view) {
       const i =

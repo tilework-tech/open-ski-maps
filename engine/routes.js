@@ -44,9 +44,54 @@ export const routeStyles = {
     dash: [0.6, 4.7],
     width: 2,
   },
+  corridor: {
+    label: "Computed line",
+    color: "#dcaeff",
+    dash: [11, 5],
+    width: 2.6,
+  },
+  cutback: { label: "Cut-back line", color: "#ff4a5e", width: 3.2 },
 };
 export const routeGroup = (f) =>
-  f.kind === "track" ? "tracks" : "backcountry";
+  f.type === "corridor"
+    ? "corridor"
+    : f.kind === "track"
+      ? "tracks"
+      : "backcountry";
+/** A line with teeth on its right, where the ground has no way back. */
+function teeth(ctx, { count, screen, hidden }, every = 22, size = 9) {
+  ctx.beginPath();
+  let left = every / 2;
+  for (let i = 1; i < count; i++) {
+    if (hidden[i - 1] || hidden[i]) continue;
+    const x = screen[i * 2 - 2],
+      y = screen[i * 2 - 1],
+      dx = screen[i * 2] - x,
+      dy = screen[i * 2 + 1] - y,
+      length = Math.hypot(dx, dy);
+    if (!length) continue;
+    const u = dx / length,
+      v = dy / length;
+    for (; left < length; left += every) {
+      const a = x + u * left,
+        b = y + v * left;
+      ctx.moveTo(a - (u * size) / 2, b - (v * size) / 2);
+      ctx.lineTo(a - v * size, b + u * size);
+      ctx.lineTo(a + (u * size) / 2, b + (v * size) / 2);
+    }
+    left -= length;
+  }
+}
+function turnBack(ctx, line) {
+  const { color, width } = routeStyles.cutback;
+  if (!traceLine(ctx, line)) return;
+  stroke(ctx, width + 2.6, "#2b1526", 0.9);
+  stroke(ctx, width, color);
+  teeth(ctx, line);
+  ctx.globalAlpha = 1;
+  ctx.fillStyle = color;
+  ctx.fill();
+}
 function stroke(ctx, width, ink, alpha = 1) {
   ctx.globalAlpha = alpha;
   ctx.lineWidth = width;
@@ -105,10 +150,13 @@ export function drawRoutes(ctx, projections, current, state, glow = 0) {
     picked = [],
     tracks = [],
     backcountry = [],
+    corridors = [],
     activeRoute = [];
   for (const [f, line] of projections) {
-    if (f.type === "lift") continue;
-    if (f.type === "offmap") {
+    if (f.type === "lift" || f.type === "cutback") continue;
+    if (f.type === "corridor")
+      (f === current ? activeRoute : corridors).push([f, line]);
+    else if (f.type === "offmap") {
       (f === current
         ? activeRoute
         : f.kind === "track"
@@ -126,7 +174,15 @@ export function drawRoutes(ctx, projections, current, state, glow = 0) {
   const shines = (f, shut) => !!glow && state.style === 3 && f.lit && !shut;
   for (const [f, line, shut] of [...open, ...picked])
     if (shines(f, shut)) lamps(ctx, line, glow);
-  for (const pass of [faded, open, picked, tracks, backcountry, activeRoute])
+  for (const pass of [
+    faded,
+    open,
+    picked,
+    tracks,
+    corridors,
+    backcountry,
+    activeRoute,
+  ])
     for (const [f, line, shut] of pass) {
       if (f.area && f.type === "trail") {
         outline(ctx, f, line, shut, current === f);
@@ -147,5 +203,8 @@ export function drawRoutes(ctx, projections, current, state, glow = 0) {
         current === f ? "#fff8ce" : color,
       );
     }
+  ctx.setLineDash([]);
+  for (const [f, line] of projections)
+    if (f.type === "cutback") turnBack(ctx, line);
   ctx.restore();
 }

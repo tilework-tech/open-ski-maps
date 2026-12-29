@@ -254,5 +254,11 @@
     "operations": "operations.sample.json",
     "weather": "weather.json"
   },
-  "website": "https://www.stratton.com/"
+  "website": "https://www.stratton.com/",
+  "backcountry": {
+    "available": true,
+    "because": [
+      "a continuous slope of 489 m and 51 ha off the runs"
+    ]
+  }
 }

@@ -78,6 +78,12 @@
       "resolution_m": 2,
       "cliffs": true,
       "lidarShare": 1
+    },
+    "navigation": {
+      "file": "navigation.bin",
+      "size": 801,
+      "type": "uint8",
+      "planes": 2
     }
   },
   "areas": [
@@ -283,6 +289,14 @@
   },
   "files": {
     "operations": "operations.sample.json",
-    "weather": "weather.json"
+    "weather": "weather.json",
+    "navigation": "navigation.json"
+  },
+  "backcountry": {
+    "available": true,
+    "because": [
+      "3 reviewed exits or hazards",
+      "a continuous slope of 926 m and 295 ha off the runs"
+    ]
   }
 }

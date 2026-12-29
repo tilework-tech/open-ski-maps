@@ -8,6 +8,12 @@ import { groundTiles, placeGround } from "./ground.js";
 import { COLORS, groundColors } from "./palette.js";
 import { masks } from "./prepare.js";
 import { swap } from "./shader.js";
+import {
+  beyondGLSL,
+  densityGLSL,
+  navigationPixels,
+  zonesGLSL,
+} from "./sidecountry.js";
 import { litTexture } from "./surface.js";
 
 // Read the sun's depth texture in place of the packed colors three.js expects.
@@ -116,6 +122,18 @@ function sampled(texture, mipmaps) {
   return texture;
 }
 
+const wayMap = ({ navigation, size }) =>
+  sampled(
+    new T.DataTexture(
+      navigationPixels(navigation),
+      size,
+      size,
+      T.RGBAFormat,
+      T.UnsignedShort5551Type,
+    ),
+    true,
+  );
+
 /**
  * The ground and forest, from what `prepare` made. `sunDepth` is the depth
  * texture of the sun's view.
@@ -138,8 +156,14 @@ export function landscape(scene, pack, land, gl, sunDepth) {
   );
   hazards.magFilter = T.LinearFilter;
   hazards.needsUpdate = true;
-  const snow = corduroy(pack);
+  const snow = corduroy(pack),
+    { navigation } = pack;
+  // Most visits never open Backcountry, so its texture waits for the first one.
+  let ways = null;
   const uniforms = {
+    wayMap: { value: null },
+    zonesOn: { value: 0 },
+    densityOn: { value: 0 },
     ...snow.uniforms,
     sunDepth: { value: sunDepth },
     lights: { value: lights },
@@ -169,7 +193,9 @@ export function landscape(scene, pack, land, gl, sunDepth) {
       near = kind === "near",
       tree = kind.startsWith("tree"),
       warns = near || kind === "tree-steep";
-    mat.customProgramCacheKey = () => kind + (near && nightRuns ? "-lit" : "");
+    const tinted = !!navigation;
+    mat.customProgramCacheKey = () =>
+      kind + (near && nightRuns ? "-lit" : "") + (tinted ? "-ways" : "");
     mat.onBeforeCompile = (s) => {
       Object.assign(s.uniforms, uniforms);
       if (near || tree)
@@ -199,6 +225,7 @@ export function landscape(scene, pack, land, gl, sunDepth) {
  varying vec3 loc;
  uniform sampler2D ribs; uniform vec2 ribCenter; uniform bool ribbed;
  uniform sampler2D coverMap,coverHalf,steepMap,lights;
+ ${tinted ? "uniform sampler2D wayMap; uniform float zonesOn,densityOn;" : ""}
  uniform vec4 frame;
  uniform float cloudiness,styleId,treesOn,trailsOn,waterOn,steepOn,deck,hazeAmount,veilAmount,rainAmount,grey;
  uniform vec3 ${COLORS};
@@ -271,6 +298,7 @@ ${warns ? " if(max(danger.r,danger.g)>.09)discard;" : ""}
  tone=mix(distant*.83,distant*1.3,sun);
  `
  }
+ ${tinted && (near || tree) ? densityGLSL : ""}
  float low=1.-smoothstep(.29,.93,level);
  tone=mix(tone,mid,hazeAmount*clamp((dist-1150.)/4500.,0.,.66)*(.36+.41*low));
  float fog=smoothstep(3300.,15600.,dist+low*650.);
@@ -283,6 +311,7 @@ ${warns ? " if(max(danger.r,danger.g)>.09)discard;" : ""}
  float veil=(.23+.72*bank)*(.53+.47*smoothstep(40.,2300.,dist));
  tone=mix(tone,(night?vec3(.26,.32,.51):mix(haze,vec3(.848,.893,.914),.77))+patchy*.24,veil*veilAmount);
  }
+ ${tinted ? (near || tree ? zonesGLSL : beyondGLSL) : ""}
  ${
    near
      ? `
@@ -339,11 +368,13 @@ ${ribsGLSL}
       covers = coverMaps(again.cover);
       [uniforms.coverMap.value, uniforms.coverHalf.value] = covers;
       if (lights) uniforms.lights.value = lights = litMap(again.lights);
+      if (ways) uniforms.wayMap.value = ways = wayMap(pack);
     },
     dispose() {
       for (const item of [
         ...covers,
         lights,
+        ways,
         hazards,
         plain,
         cut,
@@ -370,6 +401,10 @@ ${ribsGLSL}
           uniforms.lights.value = lights;
         }
       }
+      const zones = !!navigation && state.shows("zones"),
+        density = !!navigation && state.shows("density");
+      if ((zones || density) && !ways)
+        uniforms.wayMap.value = ways = wayMap(pack);
       trees.visible = wood;
       for (const mesh of trees.children) mesh.material = warning ? cut : plain;
       for (const [name, value] of Object.entries({
@@ -377,6 +412,8 @@ ${ribsGLSL}
         treesOn: wood,
         waterOn: water,
         steepOn: warning,
+        zonesOn: zones,
+        densityOn: density,
         grey: state.style === 1 && state.sky.deck > 0,
         styleId: state.style,
         deck: state.sky.deck,

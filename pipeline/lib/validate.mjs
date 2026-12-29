@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import Ajv from "ajv/dist/2020.js";
 import formats from "ajv-formats";
-import { decodeGrid } from "../../engine/pack.js";
+import { decodeGrid, TREES, ZONES } from "../../engine/pack.js";
 import { ring } from "./geometry.mjs";
 
 const METRICS = ["length_m", "drop_m", "maxSlope_deg"];
@@ -36,14 +36,24 @@ export function validatePack({ grids, ...raw }) {
   const problems = schema(raw);
   // Cross-references are only meaningful once the shapes are right.
   if (problems.length) return problems;
-  const { mountain, trails, lifts, backcountry, lodges, notes, operations } =
-    raw;
+  const {
+    mountain,
+    trails,
+    lifts,
+    backcountry,
+    lodges,
+    notes,
+    operations,
+    navigation,
+  } = raw;
   const groups = {
     trail: trails.features,
     lift: lifts.features,
     offmap: backcountry.features,
     lodge: lodges.lodges,
     place: lodges.places,
+    corridor: navigation?.corridors ?? [],
+    cutback: navigation?.cutback ?? [],
   };
   const ids = new Map();
   for (const [type, features] of Object.entries(groups))
@@ -127,6 +137,20 @@ export function validatePack({ grids, ...raw }) {
     } catch (error) {
       problems.push("terrain " + name + ": " + error.message);
     }
+  }
+  if (!navigation !== !terrain.navigation)
+    problems.push("navigation needs both its grid and its lines");
+  else if (navigation) {
+    const { size, planes } = terrain.navigation,
+      area = size * size;
+    if (size !== terrain.dem.size || planes !== 2)
+      problems.push("terrain navigation must have two planes on the dem grid");
+    else if (
+      decodeGrid(grids.navigation, terrain.navigation).some(
+        (v, i) => v >= (i < area ? ZONES : TREES).length,
+      )
+    )
+      problems.push("terrain navigation holds an unknown zone or tree class");
   }
   if ((terrain.dem.size - 1) * terrain.dem.spacing_m !== 2 * radius_m)
     problems.push("terrain dem does not span the radius");

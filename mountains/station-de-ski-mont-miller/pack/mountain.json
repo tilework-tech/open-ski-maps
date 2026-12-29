@@ -243,5 +243,12 @@
   "files": {
     "operations": "operations.sample.json",
     "weather": "weather.json"
+  },
+  "backcountry": {
+    "available": true,
+    "because": [
+      "18 mapped ski routes, up to 303 m of descent",
+      "a continuous slope of 259 m and 30 ha off the runs"
+    ]
   }
 }

@@ -382,3 +382,54 @@ export function resort(change = {}) {
     ...change,
   };
 }
+
+/** The invented resort with computed navigation. The zones run from west to east. */
+export function computed() {
+  const raw = resort(),
+    area = SIZE * SIZE,
+    grid = new Uint8Array(2 * area);
+  for (let k = 0; k < area; k++) {
+    const x = (k % SIZE) * SPACING - RADIUS,
+      z = Math.floor(k / SIZE) * SPACING - RADIUS;
+    grid[k] = x < -1000 ? 1 : x > 1700 ? 3 : x > 1000 ? 2 : 0;
+    grid[area + k] = z < -500 ? 2 : z < 0 ? 1 : 0;
+  }
+  raw.mountain.backcountry = { available: true, because: ["fixture"] };
+  raw.mountain.terrain.navigation = {
+    file: "navigation.bin",
+    size: SIZE,
+    type: "uint8",
+    planes: 2,
+  };
+  raw.grids.navigation = encodeGrid(grid, SIZE);
+  raw.navigation = {
+    license: "CC0-1.0",
+    source: "fixture",
+    cutback: [
+      {
+        id: "cutback-1",
+        path: [
+          [1000, 1200],
+          [1000, -1200],
+        ],
+      },
+    ],
+    corridors: [
+      {
+        id: "corridor-1",
+        path: [
+          [-1100, -700],
+          [-900, 300],
+          [-600, 1100],
+        ],
+        drop_m: 120,
+        length_m: 1900,
+        slope_deg: 24,
+        maxSlope_deg: 33,
+        cover: 0.4,
+        hike: true,
+      },
+    ],
+  };
+  return raw;
+}

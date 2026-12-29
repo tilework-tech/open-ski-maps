@@ -266,5 +266,11 @@
   "files": {
     "operations": "operations.sample.json",
     "weather": "weather.json"
+  },
+  "backcountry": {
+    "available": true,
+    "because": [
+      "a continuous slope of 480 m and 39 ha off the runs"
+    ]
   }
 }

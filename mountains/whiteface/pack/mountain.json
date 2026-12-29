@@ -246,5 +246,12 @@
     "operations": "operations.sample.json",
     "weather": "weather.json"
   },
-  "website": "https://whiteface.com/"
+  "website": "https://whiteface.com/",
+  "backcountry": {
+    "available": true,
+    "because": [
+      "1 mapped ski routes, up to 398 m of descent",
+      "a continuous slope of 1102 m and 414 ha off the runs"
+    ]
+  }
 }

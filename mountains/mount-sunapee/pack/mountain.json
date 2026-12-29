@@ -251,5 +251,11 @@
     "operations": "operations.sample.json",
     "weather": "weather.json"
   },
-  "website": "https://www.mountsunapee.com/"
+  "website": "https://www.mountsunapee.com/",
+  "backcountry": {
+    "available": true,
+    "because": [
+      "a continuous slope of 268 m and 105 ha off the runs"
+    ]
+  }
 }

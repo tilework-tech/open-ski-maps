@@ -1,0 +1,269 @@
+// Which maps offer Backcountry, and what a pack with computed navigation holds.
+import test from "node:test";
+import assert from "node:assert/strict";
+import { contains } from "../engine/geometry.js";
+import { createPack } from "../engine/pack.js";
+import { eligibility } from "../pipeline/lib/backcountry.mjs";
+import { facts } from "../pipeline/lib/catalog.mjs";
+import { validatePack } from "../pipeline/lib/validate.mjs";
+import { computed, resort } from "./fixtures/resort.mjs";
+import { load, slugs } from "./packs.mjs";
+
+const judge = (raw) => eligibility(createPack(raw)).available;
+/** The invented resort without any off-map feature but these. */
+const hill = (...features) => {
+  const raw = resort();
+  raw.backcountry.features = features;
+  raw.notes = [];
+  return raw;
+};
+const line = (id, kind, ...path) => ({ id, name: id, kind, path });
+
+for (const slug of [
+  "jack-frost",
+  "yawgoo-valley",
+  "boston-mills",
+  "ski-ward",
+  "blue-hills",
+  "big-boulder-ski-resort-area",
+  "nashoba-valley",
+  "vallee-bleue",
+  "peekn-peak",
+  // Steep, but closed forest that nobody has mapped a glade or route in.
+  "ober-mountain",
+  "sugar",
+  "massanutten",
+])
+  test(slug + " has no backcountry, whatever tracks are near it", () => {
+    const pack = load(slug);
+    assert.ok(pack.offmap.length, "the test needs off-map features");
+    assert.equal(pack.mountain.backcountry.available, false);
+  });
+for (const slug of [
+  "sugarloaf",
+  "jay-peak",
+  "stowe",
+  "killington",
+  "mad-river-glen",
+  "smugglers-notch",
+  "snowbird",
+  "jackson-hole",
+  "mammoth-mountain",
+  "crystal-mountain",
+  "mt-bachelor",
+  "breckenridge",
+  "wildcat",
+  "cannon",
+])
+  test(slug + " has backcountry, and says why", () => {
+    const { available, because } = load(slug).mountain.backcountry;
+    assert.equal(available, true);
+    assert.ok(because.length);
+  });
+
+test("tracks and hiking paths beside a hill are not backcountry skiing", () => {
+  assert.equal(judge(hill()), false);
+  assert.equal(
+    judge(
+      hill(
+        line("a", "track", [0, 0], [-1500, -1500]),
+        line("b", "hike", [0, 0], [1500, -1500]),
+      ),
+    ),
+    false,
+  );
+});
+test("a ski route counts when it descends for long enough away from the runs", () => {
+  const down = line("a", "tour", [-150, -150], [-1400, -1400]);
+  assert.equal(judge(hill(down)), true);
+  assert.equal(
+    judge(hill({ ...down, path: [down.path[0], [-500, -500]] })),
+    false,
+    "too short",
+  );
+});
+test("a reviewed boundary exit counts on its own", () =>
+  assert.equal(
+    judge(hill({ id: "x", name: "Gate", kind: "exit", point: [-900, 900] })),
+    true,
+  ));
+test("a long slope beside the runs counts without any mapped route", () => {
+  const raw = hill(),
+    { size } = raw.mountain.terrain.dem;
+  const pack = createPack(raw);
+  // One steep side of the cone, 430 m high.
+  pack.slope.fill(25);
+  assert.equal(eligibility(pack).available, false, "closed forest");
+  pack.canopy.fill(0);
+  assert.equal(eligibility(pack).available, true);
+  // The same ground cut into benches is no descent.
+  for (let k = 0; k < pack.slope.length; k++)
+    if (
+      Math.floor(
+        pack.elevation(
+          ((k % size) - 200) * 10,
+          (Math.floor(k / size) - 200) * 10,
+        ) / 60,
+      ) % 2
+    )
+      pack.slope[k] = 5;
+  assert.equal(eligibility(pack).available, false);
+});
+test("the explorer's facts follow the same answer", () => {
+  const raw = hill(line("a", "tour", [-150, -150], [-300, -300]));
+  raw.trails.features = raw.trails.features.filter((t) => !t.glade);
+  raw.mountain.backcountry = { available: false, because: [] };
+  assert.deepEqual(
+    [facts(raw).glades, facts(raw).backcountry],
+    [false, false],
+    "a short tour on a small hill",
+  );
+  raw.mountain.backcountry = { available: true, because: ["Gate"] };
+  assert.deepEqual([facts(raw).glades, facts(raw).backcountry], [true, true]);
+});
+
+test("a pack with computed navigation is valid and readable by place", () => {
+  const raw = computed();
+  assert.deepEqual(validatePack(raw), []);
+  const pack = createPack(raw),
+    at = (x, z) => pack.navigation.at(x, z);
+  assert.deepEqual(at(0, 1000), { zone: "clear", trees: "open" });
+  assert.equal(at(-1500, 0).zone, "hike-in");
+  assert.equal(at(1500, 0).zone, "hike-out");
+  assert.equal(at(0, -1000).trees, "dense");
+  assert.equal(pack.find("corridor-1").type, "corridor");
+  assert.equal(createPack(resort()).navigation, null);
+});
+test("computed navigation that contradicts itself is refused", () => {
+  const problems = (change) => {
+    const raw = computed();
+    change(raw);
+    return validatePack(raw).join("\n");
+  };
+  assert.match(
+    problems((raw) => delete raw.navigation),
+    /navigation/,
+    "a grid without its lines",
+  );
+  assert.match(
+    problems((raw) => (raw.navigation.corridors[0].id = "t1")),
+    /t1 is used twice/,
+  );
+  assert.match(
+    problems((raw) => (raw.navigation.cutback[0].path[0] = [9999, 0])),
+    /leaves the terrain/,
+  );
+});
+
+const pilots = slugs.filter((s) => load(s).navigation);
+/** Shares of each zone inside a mapped outline. */
+function shares(pack, name) {
+  const { path } = pack.offmap.find((f) => f.area && f.name.includes(name)),
+    count = {};
+  let all = 0;
+  for (let x = -pack.radius; x <= pack.radius; x += 20)
+    for (let z = -pack.radius; z <= pack.radius; z += 20)
+      if (contains([x, z], path)) {
+        const { zone } = pack.navigation.at(x, z);
+        count[zone] = (count[zone] ?? 0) + 1;
+        all++;
+      }
+  return (zone) => (count[zone] ?? 0) / all;
+}
+test("seven mountains in the East and the West have computed navigation", () =>
+  assert.deepEqual(pilots, [
+    "jackson-hole",
+    "jay-peak",
+    "killington",
+    "mammoth-mountain",
+    "snowbird",
+    "stowe",
+    "sugarloaf",
+  ]));
+test("Sugarloaf's Burnt Mountain needs a hike in, and Brackett Basin glides back", () => {
+  const pack = load("sugarloaf"),
+    burnt = shares(pack, "Burnt"),
+    brackett = shares(pack, "Brackett");
+  assert.ok(burnt("hike-in") > 0.6, String(burnt("hike-in")));
+  assert.ok(brackett("clear") > 0.6, String(brackett("clear")));
+  assert.ok(burnt("hike-out") + burnt("no-way-out") < 0.05);
+});
+for (const slug of pilots)
+  test(
+    slug + "'s computed lines go down, stay off cliffs and never enter a trap",
+    () => {
+      const pack = load(slug),
+        { cutback, corridors } = pack.navigation;
+      assert.ok(cutback.length && corridors.length > 5);
+      const steps = ({ path }) =>
+        path.slice(1).flatMap(([x, z], i) => {
+          const [a, b] = path[i],
+            n = Math.ceil(Math.hypot(x - a, z - b) / 10);
+          return Array.from({ length: n }, (_, k) => [
+            a + ((x - a) * (k + 1)) / n,
+            b + ((z - b) * (k + 1)) / n,
+          ]);
+        });
+      for (const line of corridors) {
+        const spots = steps(line),
+          zones = spots.map((p) => pack.navigation.at(...p).zone);
+        assert.ok(
+          zones.every((z) => z === "clear" || z === "hike-in"),
+          line.id,
+        );
+        assert.ok(!spots.some((p) => pack.flags[pack.cell(...p)] & 8), line.id);
+        const drop =
+          pack.elevation(...line.path[0]) - pack.elevation(...line.path.at(-1));
+        assert.ok(Math.abs(drop - line.drop_m) < 15, line.id);
+        // The card's warning about avalanches depends on this number.
+        const steepest = Math.max(
+          ...spots.map((p) => pack.slope[pack.cell(...p)]),
+        );
+        assert.ok(line.maxSlope_deg >= steepest, line.id);
+        assert.ok(line.maxSlope_deg >= 30 || steepest < 30, line.id);
+      }
+      // The line itself is still on ground with a way back. What lies to the
+      // right of it, seen along it, is not.
+      let trapped = 0,
+        right = 0,
+        all = 0;
+      for (const line of cutback)
+        for (const p of steps(line)) {
+          all++;
+          const { zone } = pack.navigation.at(...p);
+          if (zone === "hike-out" || zone === "no-way-out") trapped++;
+        }
+      // It passes a few pits that are too small for a line of their own.
+      assert.ok(trapped / all < 0.03, `${trapped} of ${all}`);
+      all = 0;
+      for (const { path } of cutback)
+        for (let i = 1; i < path.length; i++) {
+          const [a, b] = path[i - 1],
+            [x, z] = path[i],
+            d = Math.hypot(x - a, z - b);
+          if (d < 40) continue;
+          const { zone } = pack.navigation.at(
+            (a + x) / 2 - ((z - b) / d) * 60,
+            (b + z) / 2 + ((x - a) / d) * 60,
+          );
+          all++;
+          if (zone === "hike-out" || zone === "no-way-out") right++;
+        }
+      assert.ok(right / all > 0.85, `${right} of ${all}`);
+    },
+  );
+test("a navigation grid that does not fit the terrain is refused, and odd values warn", () => {
+  const small = computed();
+  small.mountain.terrain.navigation.size = 201;
+  assert.throws(() => createPack(small), /navigation/i);
+  const odd = computed(),
+    pack = createPack(odd);
+  pack.navigation.zones.fill(9);
+  assert.equal(pack.navigation.at(0, 0).zone, "no-way-out");
+});
+test("every stored answer is what the rule says today", () => {
+  for (const slug of slugs) {
+    const pack = load(slug);
+    assert.deepEqual(eligibility(pack), pack.mountain.backcountry, slug);
+  }
+});

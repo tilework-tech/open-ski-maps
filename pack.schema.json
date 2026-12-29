@@ -45,6 +45,9 @@
     },
     "weather": {
       "$ref": "#/$defs/weather"
+    },
+    "navigation": {
+      "$ref": "#/$defs/navigation"
     }
   },
   "$defs": {
@@ -268,6 +271,28 @@
             }
           }
         },
+        "backcountry": {
+          "type": "object",
+          "description": "Whether the map offers its backcountry layer. Without it, any mapped route brings the layer",
+          "additionalProperties": false,
+          "required": [
+            "available",
+            "because"
+          ],
+          "properties": {
+            "available": {
+              "type": "boolean"
+            },
+            "because": {
+              "type": "array",
+              "description": "The findings that support it",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
         "terrain": {
           "type": "object",
           "additionalProperties": false,
@@ -460,6 +485,48 @@
                   "description": "Part of the map measured with 1 m lidar. Cliffs are only marked there",
                   "minimum": 0,
                   "maximum": 1
+                }
+              }
+            },
+            "navigation": {
+              "type": "object",
+              "description": "Computed backcountry navigation on the dem grid. Plane 0 holds zones: 0 glide in and out, 1 hike in and glide out, 2 hike out, 3 no way out and not reached by a glide. Plane 1 holds trees: 0 open, 1 gladed, 2 dense",
+              "additionalProperties": false,
+              "required": [
+                "file",
+                "size",
+                "type",
+                "planes"
+              ],
+              "properties": {
+                "file": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "^[\\w.-]+$"
+                },
+                "size": {
+                  "type": "integer",
+                  "description": "Cells along one side. The grid is square, row-major, north-west first",
+                  "minimum": 2,
+                  "maximum": 4097
+                },
+                "type": {
+                  "const": "uint8"
+                },
+                "spacing_m": {
+                  "type": "number",
+                  "description": "Distance between nodes in meters",
+                  "exclusiveMinimum": 0
+                },
+                "scale": {
+                  "type": "number",
+                  "description": "Stored integer × scale = value",
+                  "exclusiveMinimum": 0
+                },
+                "planes": {
+                  "type": "integer",
+                  "description": "Square planes stored back to back",
+                  "minimum": 1
                 }
               }
             }
@@ -720,6 +787,11 @@
               "pattern": "^[\\w.-]+$"
             },
             "weather": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[\\w.-]+$"
+            },
+            "navigation": {
               "type": "string",
               "minLength": 1,
               "pattern": "^[\\w.-]+$"
@@ -1639,6 +1711,114 @@
         },
         "fields": {
           "type": "array"
+        }
+      }
+    },
+    "navigation": {
+      "type": "object",
+      "description": "Lines computed from elevation and canopy. Nobody has checked, patrolled or marked them",
+      "additionalProperties": false,
+      "required": [
+        "license",
+        "source",
+        "cutback",
+        "corridors"
+      ],
+      "properties": {
+        "license": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "model": {
+          "type": "object",
+          "description": "Settings of the glide model",
+          "additionalProperties": {
+            "type": "number"
+          }
+        },
+        "cutback": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "path"
+            ],
+            "description": "The last chance to turn back. The ground to the right of the line has no way back without a climb",
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/id"
+              },
+              "path": {
+                "$ref": "#/$defs/path"
+              }
+            }
+          }
+        },
+        "corridors": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "path",
+              "drop_m",
+              "length_m",
+              "slope_deg",
+              "maxSlope_deg",
+              "cover"
+            ],
+            "description": "A computed way down through skiable trees, from top to bottom",
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/id"
+              },
+              "path": {
+                "$ref": "#/$defs/path"
+              },
+              "drop_m": {
+                "type": "number",
+                "description": "Descent",
+                "minimum": 0
+              },
+              "length_m": {
+                "type": "number",
+                "description": "Length along the ground",
+                "minimum": 0
+              },
+              "slope_deg": {
+                "type": "integer",
+                "description": "Average pitch of the ground",
+                "minimum": 0,
+                "maximum": 90
+              },
+              "maxSlope_deg": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 90
+              },
+              "cover": {
+                "type": "number",
+                "description": "Share of the line under trees, seen from above",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "hike": {
+                "type": "boolean",
+                "description": "The top needs a climb from the lifts"
+              },
+              "brook": {
+                "type": "boolean",
+                "description": "The line crosses a mapped brook"
+              }
+            }
+          }
         }
       }
     }

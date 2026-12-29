@@ -270,5 +270,12 @@
     "operations": "operations.sample.json",
     "weather": "weather.json"
   },
-  "website": "https://montorford.com/"
+  "website": "https://montorford.com/",
+  "backcountry": {
+    "available": true,
+    "because": [
+      "1 mapped ski routes, up to 273 m of descent",
+      "a continuous slope of 338 m and 137 ha off the runs"
+    ]
+  }
 }

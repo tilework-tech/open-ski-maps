@@ -54,6 +54,7 @@ npm run dev
 | `npm run test:raster` | Terrain analysis. Run it inside the Python environment |
 | `npm run build` | Builds the self-contained site in `dist/` |
 | `npm run mountain -- <slug>` | Builds a mountain from its `config.json`. Add `--weather` to refresh only the weather |
+| `npm run backcountry [-- <slug>...]` | Decides again which mountains offer Backcountry, and computes its navigation where `config.json` asks for it. Uses the existing packs |
 | `npm run live:weather` | Writes the live weather of every mountain into `.cache/live/weather`. See [live weather](docs/live-weather.md) |
 | `npm run live:ops` | Reads lift and trail status from approved resort pages into `.cache/live/ops`. See [the guide](docs/live-feeds.md) |
 | `npm run lint` | Formatting of the engine, pipeline and their tests |

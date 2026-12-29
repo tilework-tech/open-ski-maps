@@ -254,5 +254,11 @@
     "operations": "operations.sample.json",
     "weather": "weather.json"
   },
-  "website": "https://www.mountsnow.com/"
+  "website": "https://www.mountsnow.com/",
+  "backcountry": {
+    "available": true,
+    "because": [
+      "a continuous slope of 402 m and 125 ha off the runs"
+    ]
+  }
 }

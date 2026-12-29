@@ -222,5 +222,11 @@
     "operations": "operations.sample.json",
     "weather": "weather.json"
   },
-  "website": "https://middleburysnowbowl.com/"
+  "website": "https://middleburysnowbowl.com/",
+  "backcountry": {
+    "available": true,
+    "because": [
+      "a continuous slope of 392 m and 97 ha off the runs"
+    ]
+  }
 }

@@ -16,7 +16,7 @@ import {
 import { bundle, launchOptions, serve } from "../../bench/serve.mjs";
 import { load, slugs } from "../packs.mjs";
 import { writePack } from "../../pipeline/lib/files.mjs";
-import { resort } from "../fixtures/resort.mjs";
+import { computed, resort } from "../fixtures/resort.mjs";
 
 // ONLY=stowe,burke limits these tests to some mountains, as in engine.test.mjs.
 const chosen = process.env.ONLY?.split(",") ?? slugs;
@@ -219,6 +219,48 @@ test("time, weather and layers change without compiling another shader", async (
       await ui.frames();
       assert.equal((await ui.memory()).programs, programs, time + weather);
     }
+  assert.deepEqual(ui.errors, []);
+});
+
+test("Backcountry costs one small texture, when it first opens, and no shader", async (t) => {
+  const ui = await openPage(t),
+    folder = mkdtempSync(tmpdir() + "/computed-") + "/";
+  t.after(() => rmSync(folder, { recursive: true }));
+  writePack(folder, computed());
+  await ui.page.route("**/mountains/testberg/pack/*", (route) =>
+    route.fulfill({
+      path: folder + new URL(route.request().url()).pathname.split("/").at(-1),
+    }),
+  );
+  await ui.open("testberg");
+  await ui.quiet();
+  const before = await ui.memory();
+  await ui.set({ layers: { backcountry: true } });
+  await ui.frames(6);
+  const open = await ui.memory(),
+    grid = 401 ** 2;
+  assert.equal(open.programs, before.programs);
+  const added = open.textureBytes - before.textureBytes;
+  assert.ok(added >= 2 * grid, "the zones reached the GPU");
+  assert.ok(added < 3 * grid, added + " B for " + grid + " cells");
+  for (const layers of [
+    { zones: false },
+    { density: false, zones: true },
+    { backcountry: false },
+    { backcountry: true, density: true, steepness: true },
+  ]) {
+    await ui.set({ layers });
+    await ui.frames();
+  }
+  const again = await ui.memory();
+  assert.equal(again.programs, before.programs);
+  assert.equal(again.textureBytes, open.textureBytes);
+  const left = await ui.page.evaluate(() => {
+    const renderer = renderers.at(-1).deref();
+    window.bench.close();
+    return { ...renderer.info.memory };
+  });
+  assert.deepEqual(left, { geometries: 0, textures: 0 });
   assert.deepEqual(ui.errors, []);
 });
 

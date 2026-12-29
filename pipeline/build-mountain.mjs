@@ -13,22 +13,18 @@ import {
   writeFileSync,
 } from "node:fs";
 import { pipeline } from "node:stream/promises";
-import { homedir } from "node:os";
 import { join, relative, resolve } from "node:path";
 import { parseArgs } from "node:util";
-import { FORMAT, VERSION, encodeGrid } from "../engine/pack.js";
+import { FORMAT, VERSION, createPack, encodeGrid } from "../engine/pack.js";
 import { register } from "./lib/catalog.mjs";
 import { resolveConfig } from "./lib/config.mjs";
 import { credits, weather } from "./lib/credits.mjs";
 import { elevationSources, skipSurveys } from "./lib/elevation.mjs";
+import { eligibility } from "./lib/backcountry.mjs";
+import { canopyTiles } from "./lib/canopy.mjs";
 import { readJson, readPack, writePack } from "./lib/files.mjs";
-import {
-  frameFor,
-  landCoverTiles,
-  quadkeys,
-  terrariumTiles,
-} from "./lib/frame.mjs";
-import { cache, exists, json, request } from "./lib/http.mjs";
+import { frameFor, landCoverTiles, terrariumTiles } from "./lib/frame.mjs";
+import { cache, json, request } from "./lib/http.mjs";
 import { buildLayers } from "./lib/layers.mjs";
 import {
   inheritPistes,
@@ -39,6 +35,8 @@ import {
   overpass,
   resortQuery,
 } from "./lib/osm.mjs";
+import { navigate } from "./lib/navigation.mjs";
+import { python } from "./lib/python.mjs";
 import { structureIds, structures } from "./lib/structures.mjs";
 import { validatePack } from "./lib/validate.mjs";
 import { snapshot, weatherStations } from "./lib/weather.mjs";
@@ -84,26 +82,6 @@ const root = resolve(import.meta.dirname, ".."),
   packDir = join(home, "pack"),
   work = join(root, ".cache", slug);
 const say = (...parts) => console.error(...parts);
-
-function python() {
-  const choices = [
-    process.env.SKI_PYTHON,
-    join(root, ".venv/bin/python"),
-    join(homedir(), ".ski-venv/bin/python"),
-    "python3",
-  ].filter(Boolean);
-  const found = choices.find(
-    (p) =>
-      spawnSync(p, ["-c", "import numpy, rasterio, scipy"], {
-        stdio: "ignore",
-      }).status === 0,
-  );
-  if (!found)
-    throw new Error(
-      "No Python with rasterio. Run: uv venv .venv && uv pip install --python .venv/bin/python -r pipeline/raster/requirements.txt",
-    );
-  return found;
-}
 
 function start() {
   if (!flags.init) return;
@@ -229,19 +207,6 @@ async function streams(frame) {
         ]),
       })),
     );
-}
-
-async function canopyTiles(frame) {
-  const keys = quadkeys(frame.bounds, 10).map(
-    (key) =>
-      `https://dataforgood-fb-data.s3.amazonaws.com/forests/v2/global/dinov3_global_chm_v2_ml3/chm/${key}.tif`,
-  );
-  const live = await Promise.all(keys.map((url) => exists(url)));
-  if (!live.some(Boolean))
-    throw new Error(
-      "Meta canopy height v2 has no tile here: " + keys.join(", "),
-    );
-  return keys.filter((_, i) => live[i]);
 }
 
 function measure(job) {
@@ -564,6 +529,9 @@ async function build() {
     pack.mountain.generated.warnings = warnings;
   }
   if (!pack.weather) delete pack.weather;
+  if (config.navigation)
+    await navigate(pack, { work, canopy, fresh: flags.fresh });
+  pack.mountain.backcountry = eligibility(createPack(pack));
   save(pack);
   register(join(root, "mountains/index.json"), slug, pack);
   const bytes = readdirSync(packDir).reduce(

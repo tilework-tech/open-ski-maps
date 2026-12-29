@@ -352,5 +352,6 @@
   ],
   "brand": {
     "accent": "#009fea"
-  }
+  },
+  "navigation": true
 }
