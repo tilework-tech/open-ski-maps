@@ -1,6 +1,0 @@
-{
-"illustrative": true,
-"source": "Illustrative operations and waits",
-"today": {"lifts":{"256594535":{"open":true,"wait_min":15},"256596318":{"open":true,"wait_min":5},"256596319":{"open":true,"wait_min":7},"256596321":{"open":true,"wait_min":5},"256596322":{"open":true,"wait_min":12},"256596323":{"open":true,"wait_min":1},"256596324":{"open":true,"wait_min":2},"1026090906":{"open":true,"wait_min":8}},"closedTrails":["1246301881","1246301883","1246301890","1246301899","1246301907"]},
-"previous": {"lifts":{"256594535":{"open":true,"wait_min":4},"256596318":{"open":true,"wait_min":10},"256596319":{"open":true,"wait_min":12},"256596321":{"open":true,"wait_min":10},"256596322":{"open":true,"wait_min":1},"256596323":{"open":true,"wait_min":3},"256596324":{"open":true,"wait_min":7},"1026090906":{"open":true,"wait_min":13}},"closedTrails":["1246301879","1246301882","1246301885","1246301886","1246301887","1246301888","1246301896","1246301900","1246301903","1246301905","1246301906","1246301910"]}
-}
