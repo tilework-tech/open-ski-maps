@@ -337,7 +337,7 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
     $("#statusHelp").textContent = !ops.known(false)
       ? "There is no lift and trail report for this map, so all of them are drawn the same way. Moving lifts are only a picture."
       : ops.live
-        ? `Lift and trail status comes from ${ops.source} and can change at any time. ${lines} What the source leaves out is drawn as open, and its card says that the status is not reported.`
+        ? `Lift and trail status comes from ${ops.source} and can change at any time. ${lines} Cards flag missing reports. Parks without a report use closed styling and show no obstacles.`
         : lines;
   }
   statusHelp();
@@ -523,7 +523,7 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
         alert: ui.box(warnings),
         w: ui.width(),
         h: ui.height(),
-        sizes: new Map(),
+        sizes: new WeakMap(),
       };
       pins.forEach(sizeOf);
     }

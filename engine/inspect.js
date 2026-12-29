@@ -1,3 +1,4 @@
+import { icon } from "./icons.js";
 import { lodgePanel } from "./lodge.js";
 import { contains } from "./geometry.js";
 import { mapLine, traceLine } from "./lines.js";
@@ -42,10 +43,18 @@ const title = (f) =>
       : "Unnamed trail");
 const kind = (f) =>
   ({
-    pin: "Map note",
+    pin: f.feature ? "Community pin · " + f.feature : "Map note",
     lodge: "Lodge",
     lift: "Lift",
-    trail: !f.area ? "Trail" : f.glade ? "Glade area" : "Ski area",
+    trail: f.halfpipe
+      ? "Halfpipe"
+      : f.park
+        ? "Terrain park"
+        : !f.area
+          ? "Trail"
+          : f.glade
+            ? "Glade area"
+            : "Ski area",
     place: placeType[f.kind],
   })[f.type] ?? routeStyles[routeGroup(f)].label;
 const midpoint = (f) =>
@@ -107,16 +116,24 @@ export function inspection({
   let markers = [];
   function rebuildMarkers() {
     $("#markers").replaceChildren();
+    const pins = book.pins();
+    state.parkPins = pins.filter((p) => p.feature);
     markers = [
-      ...book.pins(),
+      ...pins,
       ...offmap.filter((f) => f.approximate || f.featured),
     ].map((f) => {
       const btn = node("button", "");
-      btn.append(node("span", title(f)));
+      btn.append(node("span", f.feature || title(f)));
+      if (f.feature) btn.append(node("small", f.freshness));
       if (f.accessLabel) btn.append(node("small", f.accessLabel));
       btn.hidden = true;
       btn.className = f.type === "pin" ? "userPin" : "historicPin";
-      btn.title = f.type === "pin" ? "Map note" : "Backcountry · " + f.name;
+      if (f.feature) {
+        btn.classList.add("parkPin");
+        btn.insertAdjacentHTML("afterbegin", icon(f.featureId));
+        btn.dataset.freshness = f.freshness;
+      }
+      btn.title = f.type === "pin" ? kind(f) : "Backcountry · " + f.name;
       btn.onpointerenter = (e) => {
         if (!pinned && e.pointerType === "mouse") show(f, ...ui.local(e));
       };
@@ -137,7 +154,12 @@ export function inspection({
     const occupied = [];
     for (const { f, btn } of markers) {
       const [x, z] = midpoint(f);
-      const [u, v, behind] = project({ x, y: height(x, z), z, offset: 2 });
+      const [u, v, behind] = project({
+        x,
+        y: height(x, z),
+        z,
+        offset: f.feature ? 0 : 2,
+      });
       const hidden = !!(
         behind ||
         (f.type === "offmap" && !visible(f)) ||
@@ -550,6 +572,32 @@ export function inspection({
         tag.className = "tag";
         card.querySelector(".grade")?.after(tag);
       }
+      if (f.park) {
+        const counts = ops.parkCounts(f, state.previous);
+        if (counts) {
+          const labels = {
+            total: "feature",
+            jumps: "open jump",
+            jibs: "open jib",
+            rails: "rail",
+            halfpipes: "halfpipe",
+            superpipes: "superpipe",
+          };
+          const parts = Object.entries(labels)
+            .filter(([key]) => counts[key] != null)
+            .map(
+              ([key, label]) =>
+                counts[key] + " " + label + (counts[key] === 1 ? "" : "s"),
+            );
+          row("p", "Resort report · " + parts.join(" · "));
+        }
+        row(
+          "p",
+          f.halfpipe
+            ? "OpenStreetMap halfpipe · Shape and dimensions are illustrative."
+            : "OpenStreetMap route · Model counts and positions are illustrative. Pins mark community reports.",
+        );
+      }
       const told = ops.reported(f, state.previous);
       const text = f.retired
         ? "Retired · Historical animation"
@@ -557,7 +605,7 @@ export function inspection({
           ? shut
             ? "Closed"
             : "Open"
-          : shut
+          : shut && f.outOfService
             ? "Closed · " + f.outOfService
             : // Where nobody reports, a card has nothing to say about it.
               ops.known(state.previous)
@@ -565,7 +613,8 @@ export function inspection({
               : "";
       if (text) {
         const status = node("em", text);
-        if (told || shut) status.className = shut ? "shut" : "open";
+        if (told || f.outOfService || f.retired)
+          status.className = shut ? "shut" : "open";
         card.append(status);
       }
       if (lock) {
@@ -760,7 +809,8 @@ export function inspection({
       (f.type === "corridor" && !state.shows("corridors"))
     )
       enable(f);
-    if (f.type !== "lodge") focus(f);
+    if (gl && f.park && !f.area) engine().jump(f, "Park");
+    else if (f.type !== "lodge") focus(f);
     show(f, 0, 0, true);
     return true;
   }
@@ -772,10 +822,16 @@ export function inspection({
       ...places.filter((p) => p.kind === "patrol"),
       ...labels.filter((l) => l.kind !== "patrol"),
       ...lifts,
-      ...trails.filter((t) => t.name),
+      ...trails.filter((t) => t.name || t.park),
       ...book.pins(),
       ...offmap.filter((f) => visible(f) || query),
-    ].filter((f) => [title(f), ...(f.aliases ?? [])].some(matches));
+    ].filter((f) =>
+      [
+        title(f),
+        ...(f.park || f.feature ? [kind(f)] : []),
+        ...(f.aliases ?? []),
+      ].some(matches),
+    );
     results.replaceChildren();
     for (const f of items) {
       const b = node("button", title(f));
@@ -786,7 +842,9 @@ export function inspection({
             (["trail", "lift"].includes(f.type) && ops.closed(f, state.previous)
               ? f.retired
                 ? " · Retired"
-                : " · Closed"
+                : f.park && !ops.reported(f, state.previous)
+                  ? " · Status not reported"
+                  : " · Closed"
               : ""),
         ),
       );

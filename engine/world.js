@@ -7,6 +7,7 @@ import { structures } from "./structures.js";
 import { createSky } from "./sky.js";
 import { skiers } from "./skiers.js";
 import { snowcats } from "./snowcats.js";
+import { parks } from "./parks.js";
 import { createLifts } from "./lifts.js";
 import { frameFeature } from "./navigation.js";
 import { disposeModels } from "./astra/models.js";
@@ -126,7 +127,8 @@ export function world(canvas, context, state, place, pack, ui, prepared) {
     );
   }
   const cats = snowcats(transport, snow),
-    riders = skiers(transport, pack, snow, state);
+    riders = skiers(transport, pack, snow, state),
+    updateParks = parks(scene, pack, snow);
   function updateLifts() {
     lifts.update({
       visible: state.layers.lifts,
@@ -274,6 +276,12 @@ export function world(canvas, context, state, place, pack, ui, prepared) {
       1 / f,
     );
     const moving = !!(flight || navigating || keys.size);
+    updateParks(
+      cam.position,
+      orbit.getDistance(),
+      state.previous,
+      state.parkPins,
+    );
     trees = land.detail(cam, orbit.target, pushed);
     if (renderer.shadowMap.needsUpdate) shadowTrees = trees;
     renderer.setRenderTarget(rt);

@@ -26,7 +26,7 @@ await build({
 
 /** What the function needs from a map: the names that a report can give, and no shapes. */
 const layer = (slug, name) => JSON.parse(readFileSync(new URL(`mountains/${slug}/pack/${name}.json`, root), 'utf8'))
-const features = (slug, name) => layer(slug, name).features.map(({ id, name, archetype, retired }) => ({ id, name, archetype, retired: retired && true }))
+const features = (slug, name) => layer(slug, name).features.map(({ id, name, archetype, park, retired }) => ({ id, name, archetype, park, retired: retired && true }))
 const maps = Object.fromEntries(
   sources.map(({ slug }) => [slug, { timeZone: layer(slug, 'mountain').timezone, lifts: features(slug, 'lifts'), trails: features(slug, 'trails') }]),
 )

@@ -73,6 +73,7 @@ export function vail(
           .map((trail) => ({
             kind: "trail",
             name: named(trail),
+            ...(trail.Difficulty === 5 && { park: true }),
             open: trail.IsOpen,
             groomed: !!trail.IsGroomed,
           })),
@@ -108,6 +109,17 @@ export function boyne(slug, name, site, code, more) {
           kind: "lift",
           name: lift.name,
           open: word(lift.status),
+        })),
+        ...[
+          ...(area.freestyleTerrain?.parks?.park ?? []),
+          ...(area.freestyleTerrain?.pipes?.pipe ?? []),
+        ].map((park) => ({
+          kind: "trail",
+          name: park.name,
+          park: true,
+          open: word(park.status),
+          groomed: !!park.groomed,
+          counts: { jumps: park.jumpsOpen, jibs: park.jibsOpen },
         })),
         ...(area.trails?.trail ?? []).map((trail) => ({
           kind: "trail",
@@ -195,6 +207,14 @@ export const dashboard = {
       open: '[data-trail-status="open"]',
       closed: '[data-trail-status="closed"]',
       groomed: '[data-filter-values*="trail-feature::groomed"]',
+    },
+    {
+      kind: "trail",
+      park: true,
+      rows: '.trail-row[data-type="terrain_park_trail"]',
+      name: ".trail-name",
+      open: '[data-trail-status="open"]',
+      closed: '[data-trail-status="closed"]',
     },
   ],
   snow: { fresh: "24 Hour" },

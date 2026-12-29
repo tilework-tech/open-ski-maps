@@ -344,10 +344,10 @@ export function outlinePack(raw) {
     cell,
     elevation,
     height,
-    project: ([lat, lon]) => [
-      Math.round((lon - originLon) * perLon),
-      Math.round((originLat - lat) * perLat),
-    ],
+    project: ([lat, lon], precise = false) => {
+      const point = [(lon - originLon) * perLon, (originLat - lat) * perLat];
+      return precise === true ? point : point.map(Math.round);
+    },
     locate: (x, z) => [
       +(originLat - z / perLat).toFixed(6),
       +(originLon + x / perLon).toFixed(6),

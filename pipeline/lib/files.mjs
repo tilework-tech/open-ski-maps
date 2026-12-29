@@ -73,3 +73,11 @@ export function writeNavigation(folder, { mountain, navigation, grids }) {
 }
 export const readJson = (file, fallback) =>
   existsSync(file) ? read(file) : fallback;
+/** Preserve all other layers and the original filenames in legacy packs. */
+export function writeTrails(folder, { mountain, trails }) {
+  writeFileSync(join(folder, "trails.json"), stringify(trails));
+  writeFileSync(
+    join(folder, "mountain.json"),
+    JSON.stringify(mountain, null, 2) + "\n",
+  );
+}

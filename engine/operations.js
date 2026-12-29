@@ -57,6 +57,8 @@ function report(day, complete = false) {
   return {
     lifts: day.lifts,
     closed,
+    openParks: new Set(Array.isArray(day.openParks) ? day.openParks : []),
+    parkCounts: isObject(day.parkCounts) ? day.parkCounts : {},
     tells:
       complete || day.unreportedTrails
         ? (id) => !unreported.has(id)
@@ -142,11 +144,17 @@ export function operations(packed) {
   function reported(f, previous) {
     const now = day(previous);
     if (!now) return false;
+    // An omitted ID can mean the park was mapped after this report.
+    if (f.park)
+      return (
+        now.tells(f.id) && (now.closed.has(f.id) || now.openParks.has(f.id))
+      );
     return f.type === "lift" ? Object.hasOwn(now.lifts, f.id) : now.tells(f.id);
   }
   function closed(f, previous) {
     if (f.retired) return true;
-    if (!reported(f, previous)) return !!f.outOfService;
+    if (!reported(f, previous))
+      return !!f.outOfService || !!(f.park && day(previous));
     const now = day(previous);
     return f.type === "lift" ? !now.lifts[f.id].open : now.closed.has(f.id);
   }
@@ -230,6 +238,23 @@ export function operations(packed) {
     closed,
     /** Whether the source says anything about a feature that day. */
     reported,
+    /** Recorded park totals or counts by type. Missing fields are unknown. */
+    parkCounts(f, previous) {
+      if (!f.park || !reported(f, previous)) return null;
+      const counts = day(previous).parkCounts[f.id];
+      if (!isObject(counts)) return null;
+      const known = [
+        "total",
+        "jumps",
+        "jibs",
+        "rails",
+        "halfpipes",
+        "superpipes",
+      ].filter((key) => Number.isSafeInteger(counts[key]) && counts[key] >= 0);
+      return known.length
+        ? Object.fromEntries(known.map((key) => [key, counts[key]]))
+        : null;
+    },
     /** True or false, or null when no live report mentions grooming. */
     groomReport: (f, previous) => groomingList(previous)?.has(f.id) ?? null,
     /** { base_in, baseMax_in, new24h_in }, each only if reported, or null. */

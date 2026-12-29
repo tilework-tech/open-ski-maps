@@ -883,6 +883,14 @@
                 "minLength": 1,
                 "description": "OSM piste:grooming on downhill lines. Only classic qualifies. Use no for excluded terrain."
               },
+              "park": {
+                "type": "boolean",
+                "description": "Terrain park line or outline. Does not imply an open park or exact obstacle locations."
+              },
+              "halfpipe": {
+                "type": "boolean",
+                "description": "The mapped park geometry is a dedicated halfpipe."
+              },
               "glade": {
                 "type": "boolean",
                 "description": "Trees are thinned around it"
@@ -1502,7 +1510,8 @@
               "access",
               "hazard",
               "backcountry",
-              "tip"
+              "tip",
+              "park"
             ]
           },
           "title": {
@@ -1526,6 +1535,28 @@
           "createdAt": {
             "type": "string",
             "minLength": 1,
+            "format": "date-time"
+          },
+          "feature": {
+            "enum": [
+              "smallJump",
+              "mediumJump",
+              "largeJump",
+              "box",
+              "rail",
+              "tube",
+              "halfpipe",
+              "wallride"
+            ]
+          },
+          "freshness": {
+            "enum": [
+              "present",
+              "reshaped"
+            ]
+          },
+          "checkedAt": {
+            "type": "string",
             "format": "date-time"
           }
         },
@@ -1555,7 +1586,51 @@
               "coordinates"
             ]
           }
-        }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "category": {
+                  "const": "park"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "targetType": {
+                  "const": "pin"
+                }
+              },
+              "required": [
+                "feature",
+                "freshness",
+                "checkedAt"
+              ]
+            },
+            "else": {
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "feature"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "freshness"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "checkedAt"
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        ]
       }
     },
     "day": {

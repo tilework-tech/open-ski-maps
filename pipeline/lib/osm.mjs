@@ -28,13 +28,13 @@ const box = ([west, south, east, north]) =>
 export const resortQuery = (
   bounds,
 ) => `[out:json][timeout:120][bbox:${box(bounds)}];
-(way["aerialway"];way["piste:type"~"downhill"];relation["piste:type"~"downhill"];way["landuse"="winter_sports"];relation["landuse"="winter_sports"];);out geom;`;
+(way["aerialway"];way["piste:grooming"="halfpipe"];way["man_made"="piste:halfpipe"];way["piste:type"~"downhill|snow_park|halfpipe"];relation["piste:type"~"downhill|snow_park|halfpipe"];way["landuse"="winter_sports"];relation["landuse"="winter_sports"];);out geom;`;
 
 export const mapQuery = (
   bounds,
 ) => `[out:json][timeout:180][bbox:${box(bounds)}];
-(way["aerialway"];way["piste:type"];way["abandoned:piste:type"];way["landuse"="winter_sports"];relation["landuse"="winter_sports"];way["waterway"~"^(river|stream|canal|ditch)$"];way["natural"="water"];way["building"];way["amenity"];way["highway"];node["natural"="peak"];node["amenity"];node["shop"];node["tourism"];node["emergency"];);out geom;
-(relation["natural"="water"];relation["piste:type"~"downhill"];relation["route"~"hiking|ski|piste"]["name"];);out geom(${box(bounds)});`;
+(way["aerialway"];way["piste:grooming"="halfpipe"];way["man_made"="piste:halfpipe"];way["piste:type"];way["abandoned:piste:type"];way["landuse"="winter_sports"];relation["landuse"="winter_sports"];way["waterway"~"^(river|stream|canal|ditch)$"];way["natural"="water"];way["building"];way["amenity"];way["highway"];node["natural"="peak"];node["amenity"];node["shop"];node["tourism"];node["emergency"];);out geom;
+(relation["natural"="water"];relation["piste:type"~"downhill|snow_park|halfpipe"];relation["route"~"hiking|ski|piste"]["name"];);out geom(${box(bounds)});`;
 
 export const latLon = (g) => g && [g.lat, g.lon];
 const gone = (t, active = false) =>
@@ -58,8 +58,31 @@ export const isLift = (e, config) =>
   carriers.has(e.tags?.aerialway) &&
   !gone(e.tags, config?.lifts?.[e.id]?.retired === false) &&
   e.geometry?.length > 1;
+const pipeTag = (t) =>
+  t["piste:grooming"] === "halfpipe" ||
+  t.man_made === "piste:halfpipe" ||
+  /(^|;)halfpipe(;|$)/.test(t["piste:type"]);
 export const isDownhill = (t = {}) =>
-  /(^|;)downhill(;|$)/.test(t["piste:type"] ?? "") && !gone(t);
+  (/(^|;)(downhill|snow_park)(;|$)/.test(t["piste:type"]) || pipeTag(t)) &&
+  !gone(t);
+
+/** A shared park-and-pipe run does not locate the pipe itself. */
+export function parkFlags(t) {
+  const name = t["piste:name"] ?? t.name ?? "";
+  if (
+    pipeTag(t) ||
+    (/\b(?:half|super)[ -]?pipe$/i.test(name) &&
+      !/(?:&|\band\b|\/)\s*(?:half|super)[ -]?pipe$/i.test(name))
+  )
+    return { park: true, halfpipe: true };
+  if (
+    /(^|;)snow_park(;|$)/.test(t["piste:type"]) ||
+    /^terrain park$/i.test(t.description) ||
+    /\bterrain park$/i.test(name)
+  )
+    return { park: true };
+  return {};
+}
 
 /** Some resorts put the piste tags on a relation around untagged ways. */
 export function inheritPistes(elements) {
@@ -69,7 +92,24 @@ export function inheritPistes(elements) {
   for (const r of elements) {
     if (r.type !== "relation" || !isDownhill(r.tags)) continue;
     const { type, route, ...tags } = r.tags;
-    if (type === "multipolygon") continue;
+    if (type === "multipolygon") {
+      // A pack outline cannot represent holes. Never fill them with park terrain.
+      if (!parkFlags(tags).park || r.members.some((m) => m.role === "inner"))
+        continue;
+      const edges = r.members
+        .filter((m) => m.type === "way" && m.geometry?.every(Boolean))
+        .map((m) => m.geometry.map(latLon));
+      for (const [i, outline] of rings(edges).entries()) {
+        const id = "relation-" + r.id + (i ? "-" + i : "");
+        ways.set(id, {
+          type: "way",
+          id,
+          geometry: outline.map(([lat, lon]) => ({ lat, lon })),
+          tags: { ...tags, area: "yes" },
+        });
+      }
+      continue;
+    }
     for (const m of r.members) {
       if (m.type !== "way" || !(m.geometry?.length > 1)) continue;
       const own = ways.get(m.ref);
