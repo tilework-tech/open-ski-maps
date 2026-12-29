@@ -255,5 +255,6 @@
       "observations": "https://api.weather.gov/stations/KIZG/observations?limit=240",
       "label": "NWS Gray and KIZG"
     }
-  }
+  },
+  "navigation": true
 }

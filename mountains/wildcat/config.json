@@ -315,5 +315,6 @@
       "observations": "https://api.weather.gov/stations/KHIE/observations?limit=100",
       "label": "KHIE"
     }
-  }
+  },
+  "navigation": true
 }

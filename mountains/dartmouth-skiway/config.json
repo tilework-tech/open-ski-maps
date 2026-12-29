@@ -245,5 +245,6 @@
       "observations": "https://api.weather.gov/stations/KLEB/observations?limit=240",
       "label": "NWS KLEB"
     }
-  }
+  },
+  "navigation": true
 }

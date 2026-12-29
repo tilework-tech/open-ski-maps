@@ -78,6 +78,12 @@
       "planes": 2,
       "resolution_m": 2,
       "cliffs": true
+    },
+    "navigation": {
+      "file": "navigation.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2
     }
   },
   "areas": [
@@ -267,7 +273,8 @@
   },
   "files": {
     "operations": "operations.sample.json",
-    "weather": "weather.json"
+    "weather": "weather.json",
+    "navigation": "navigation.json"
   },
   "backcountry": {
     "available": true,

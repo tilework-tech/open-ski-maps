@@ -133,5 +133,6 @@
       "observations": "https://api.weather.gov/stations/KTCM/observations?limit=240",
       "label": "NWS SEW and Tacoma / McChord Air Force Base"
     }
-  }
+  },
+  "navigation": true
 }

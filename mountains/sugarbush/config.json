@@ -299,5 +299,6 @@
       "observations": "https://api.weather.gov/stations/KMPV/observations?limit=240",
       "label": "NWS Burlington and KMPV"
     }
-  }
+  },
+  "navigation": true
 }

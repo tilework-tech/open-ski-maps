@@ -15,12 +15,11 @@ import {
 import { pipeline } from "node:stream/promises";
 import { join, relative, resolve } from "node:path";
 import { parseArgs } from "node:util";
-import { FORMAT, VERSION, createPack, encodeGrid } from "../engine/pack.js";
+import { FORMAT, VERSION, encodeGrid } from "../engine/pack.js";
 import { register } from "./lib/catalog.mjs";
 import { resolveConfig } from "./lib/config.mjs";
 import { credits, weather } from "./lib/credits.mjs";
 import { elevationSources, skipSurveys } from "./lib/elevation.mjs";
-import { eligibility } from "./lib/backcountry.mjs";
 import { canopyTiles } from "./lib/canopy.mjs";
 import { readJson, readPack, writePack } from "./lib/files.mjs";
 import { frameFor, landCoverTiles, terrariumTiles } from "./lib/frame.mjs";
@@ -529,9 +528,12 @@ async function build() {
     pack.mountain.generated.warnings = warnings;
   }
   if (!pack.weather) delete pack.weather;
-  if (config.navigation)
-    await navigate(pack, { work, canopy, fresh: flags.fresh });
-  pack.mountain.backcountry = eligibility(createPack(pack));
+  await navigate(pack, {
+    work,
+    canopy,
+    fresh: flags.fresh,
+    navigation: config.navigation,
+  });
   save(pack);
   register(join(root, "mountains/index.json"), slug, pack);
   const bytes = readdirSync(packDir).reduce(

@@ -220,5 +220,6 @@
       "observations": "https://api.weather.gov/stations/KRUT/observations?limit=240",
       "label": "NWS Albany and KRUT"
     }
-  }
+  },
+  "navigation": true
 }

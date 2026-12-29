@@ -253,5 +253,6 @@
       "observations": "https://api.weather.gov/stations/KDDH/observations?limit=240",
       "label": "NWS ALY and KDDH"
     }
-  }
+  },
+  "navigation": true
 }

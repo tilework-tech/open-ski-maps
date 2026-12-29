@@ -164,5 +164,6 @@
       "observations": "https://api.weather.gov/stations/KVSF/observations?limit=240",
       "label": "NWS Albany and KVSF"
     }
-  }
+  },
+  "navigation": true
 }

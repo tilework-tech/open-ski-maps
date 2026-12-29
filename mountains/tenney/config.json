@@ -265,5 +265,6 @@
       "observations": "https://api.weather.gov/stations/K1P1/observations?limit=240",
       "label": "NWS Gray and K1P1"
     }
-  }
+  },
+  "navigation": true
 }

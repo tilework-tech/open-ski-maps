@@ -337,5 +337,6 @@
       "observations": "https://api.weather.gov/stations/KBML/observations?limit=240",
       "label": "NWS KBML"
     }
-  }
+  },
+  "navigation": true
 }
