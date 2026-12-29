@@ -4946,5 +4946,56 @@
     "glades": false,
     "night": true,
     "source": "https://openskimap.org/?obj=bb8eac4da688c57e39371f6370762ee93e051a08"
+  },
+  {
+    "slug": "mt-bachelor",
+    "name": "Mt. Bachelor",
+    "state": "OR",
+    "region": "OR",
+    "center": [
+      -121.6838,
+      43.9842
+    ],
+    "status": "live",
+    "vertical": 3363,
+    "trails": 113,
+    "lifts": 15,
+    "glades": true,
+    "night": false,
+    "source": "https://www.mtbachelor.com/"
+  },
+  {
+    "slug": "mammoth-mountain",
+    "name": "Mammoth Mountain",
+    "state": "CA",
+    "region": "CA",
+    "center": [
+      -119.0205,
+      37.6391
+    ],
+    "status": "live",
+    "vertical": 2972,
+    "trails": 195,
+    "lifts": 28,
+    "glades": true,
+    "night": false,
+    "source": "https://www.mammothmountain.com/"
+  },
+  {
+    "slug": "crystal-mountain",
+    "name": "Crystal Mountain",
+    "state": "WA",
+    "region": "WA",
+    "center": [
+      -121.4874,
+      46.9338
+    ],
+    "status": "live",
+    "vertical": 2785,
+    "trails": 132,
+    "lifts": 11,
+    "glades": true,
+    "night": false,
+    "source": "https://www.crystalmountainresort.com/"
   }
 ]

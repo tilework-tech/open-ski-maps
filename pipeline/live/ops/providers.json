@@ -602,14 +602,24 @@
       "status": "blocked",
       "mountains": [
         "blue-mountain",
+        "crystal-mountain",
+        "mammoth-mountain",
         "mont-tremblant",
         "snowshoe-mountain",
         "stratton",
         "sugarbush"
       ],
-      "basis": "Terms prohibit bots, spiders, scraping and aggregation. The status feed behind the sites needs a key.",
-      "terms": "https://www.alterramtnco.com/terms-of-use/",
+      "basis": "Terms prohibit bots, scraping and aggregation. The status feed requires a key. On 2026-12-29 Mammoth allowed the report in robots.txt and Crystal returned a challenge.",
+      "terms": "https://www.alterramtn.co/en/terms-of-use",
       "contact": "https://www.alterramtnco.com/"
+    },
+    "powdr": {
+      "name": "POWDR (Mt. Bachelor)",
+      "status": "blocked",
+      "mountains": ["mt-bachelor"],
+      "basis": "On 2026-12-29 robots.txt allowed the report. Section 5 of the terms prohibits automated collection and restricts use to personal, noncommercial purposes.",
+      "terms": "https://www.powdr.com/terms/",
+      "contact": "https://www.mtbachelor.com/culture/community/contact-us/"
     },
     "boyne-resorts": {
       "name": "Boyne Resorts",

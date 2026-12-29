@@ -1398,3 +1398,27 @@ test("a trail line lies where the camera sees its run", async (t) => {
   }
   assert.deepEqual(ui.errors, []);
 });
+
+test("nearby exits keep distinct search results without stacking labels", async (t) => {
+  const ui = await openPage(t, sizes.phone);
+  await ui.page.evaluate(async () => {
+    const raw = resort();
+    raw.backcountry.features = [0, 1].map((n) => ({
+      id: "gate-" + n,
+      name: "Boundary gate " + n,
+      kind: "exit",
+      point: [n * 8, 0],
+      featured: true,
+    }));
+    window.map = mountSkiMap(document.querySelector("#host"), raw, {
+      renderer: "2d",
+    });
+    await map.ready;
+  });
+  await ui.click("Backcountry");
+  await ui.frames();
+  assert.equal(await ui.$("#markers button:visible").count(), 1);
+  await ui.click("Find");
+  await ui.page.getByRole("searchbox").fill("Boundary gate");
+  assert.equal(await ui.$("#results button").count(), 2);
+});

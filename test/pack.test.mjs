@@ -234,3 +234,23 @@ test("a grid with too little or too much data is refused", () => {
       /does not match size 10/,
     );
 });
+
+for (const kind of ["hazard", "exit"])
+  test(
+    "a backcountry " + kind + " marks a location without suggesting a route",
+    () => {
+      const raw = resort();
+      const marker = { id: "edge", name: "Ridge", kind, point: [100, 220] };
+      raw.backcountry.features.push(marker);
+      assert.deepEqual(validatePack(raw), []);
+      assert.deepEqual(createPack(raw).find("edge").path, [[100, 220]]);
+      delete marker.point;
+      marker.path = [
+        [100, 220],
+        [450, 600],
+      ];
+      assert.ok(
+        validatePack(raw).some((p) => p.includes("edge needs a single point")),
+      );
+    },
+  );

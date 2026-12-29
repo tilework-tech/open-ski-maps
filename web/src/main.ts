@@ -130,7 +130,7 @@ async function render() {
   stage.hidden = !viewing
   site.classList.toggle('compact', path !== '/')
   document.title =
-    (mountain ? mountain.name + ' 3D · ' : path === '/' ? '' : 'Ice Coast Explorer · ') + 'Open Ski Maps'
+    (mountain ? mountain.name + ' 3D · ' : path === '/' ? '' : 'Mountain Explorer · ') + 'Open Ski Maps'
   window.scrollTo(0, 0)
   if (!viewing) {
     if (path !== '/' && path !== '/explore') {

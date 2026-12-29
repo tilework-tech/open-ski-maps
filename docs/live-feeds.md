@@ -182,12 +182,13 @@ Checked 2026-12-27.
 
 ### Blocked by terms, robots.txt or a firewall
 
-97 mapped mountains.
+100 mapped mountains.
 
 | Provider | Mountains | Basis | Terms | Ask |
 | --- | --- | --- | --- | --- |
 | Vail Resorts (Epic) | attitash, big-boulder-ski-resort-area, boston-mills, brandywine, crotched-mountain, hidden-valley, hunter-mountain, jack-frost, laurel-mountain, liberty, mount-snow, mount-sunapee, okemo, roundtop, seven-springs, stowe, whitetail, wildcat | Terms allow one copy for personal, noncommercial use only. | [Terms](https://www.epicpass.com/policies) | [Contact](https://www.vailresorts.com/) |
-| Alterra Mountain Company (Ikon) | blue-mountain, mont-tremblant, snowshoe-mountain, stratton, sugarbush | Terms prohibit bots, spiders, scraping and aggregation. The status feed behind the sites needs a key. | [Terms](https://www.alterramtnco.com/terms-of-use/) | [Contact](https://www.alterramtnco.com/) |
+| Alterra Mountain Company (Ikon) | blue-mountain, crystal-mountain, mammoth-mountain, mont-tremblant, snowshoe-mountain, stratton, sugarbush | Terms prohibit bots, scraping and aggregation. The status feed requires a key. On 2026-12-29 Mammoth allowed the report in robots.txt and Crystal returned a challenge. | [Terms](https://www.alterramtn.co/en/terms-of-use) | [Contact](https://www.alterramtnco.com/) |
+| POWDR (Mt. Bachelor) | mt-bachelor | On 2026-12-29 robots.txt allowed the report. Section 5 of the terms prohibits automated collection and restricts use to personal, noncommercial purposes. | [Terms](https://www.powdr.com/terms/) | [Contact](https://www.mtbachelor.com/culture/community/contact-us/) |
 | Boyne Resorts | loon, pleasant-mountain, sugarloaf, sunday-river | Terms prohibit scraping, crawling and automated data extraction. | [Terms](https://www.boyneresorts.com/terms-and-conditions) | [Contact](https://www.boyneresorts.com/) |
 | Killington and Pico | killington, pico | Terms prohibit automated access. This survey did not contact Killington. | [Terms](https://picomountain.com/terms-of-use) | [Contact](https://picomountain.com/media-contact) |
 | Olympic Regional Development Authority | belleayre, gore, whiteface | The firewall refuses an identified program, even for robots.txt. | None found | [Contact](https://orda.org/) |

@@ -1,0 +1,288 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "mammoth-mountain-california",
+  "slug": "mammoth-mountain",
+  "name": "Mammoth Mountain",
+  "region": "Sierra Nevada",
+  "state": "California",
+  "country": "US",
+  "website": "https://www.mammothmountain.com/",
+  "center": [
+    37.6391,
+    -119.0205
+  ],
+  "bounds": [
+    -119.06582,
+    37.60306,
+    -118.97518,
+    37.67514
+  ],
+  "timezone": "America/Los_Angeles",
+  "projection": {
+    "origin": [
+      37.6391,
+      -119.0205
+    ],
+    "metersPerDegree": [
+      110990.7,
+      88261.2
+    ]
+  },
+  "radius_m": 4000,
+  "elevation": {
+    "summit_m": 3362,
+    "base_m": 2456
+  },
+  "stats": {
+    "lifts": 28,
+    "trails": 195,
+    "vertical_m": 906,
+    "trailLength_km": 106,
+    "easy": 27,
+    "intermediate": 74,
+    "advanced": 36,
+    "expert": 37,
+    "glades": 4,
+    "lit": 0,
+    "longestRun_m": 3528
+  },
+  "nightSkiing": {
+    "available": null
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 801,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 2048,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 801,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 1
+    }
+  },
+  "areas": [
+    {
+      "name": "Lincoln Mountain",
+      "point": [
+        275,
+        247
+      ]
+    },
+    {
+      "name": "Canyon Lodge",
+      "point": [
+        1633,
+        -632
+      ]
+    },
+    {
+      "name": "Eagle Lodge",
+      "point": [
+        2644,
+        307
+      ]
+    },
+    {
+      "name": "Main Lodge",
+      "point": [
+        -1433,
+        -1309
+      ]
+    },
+    {
+      "name": "Outpost 14",
+      "point": [
+        -3007,
+        141
+      ]
+    },
+    {
+      "name": "Top of the Sierra",
+      "point": [
+        -1116,
+        943
+      ]
+    },
+    {
+      "name": "McCoy Station",
+      "point": [
+        -922,
+        -397
+      ]
+    },
+    {
+      "name": "Mill Cafe",
+      "point": [
+        -547,
+        -1335
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Mammoth Mountain",
+      "icon": "peak",
+      "target": [
+        -140,
+        -50
+      ],
+      "elevation_m": 3018,
+      "eye": [
+        3150,
+        2230,
+        -5500
+      ],
+      "width_m": 6100
+    },
+    {
+      "name": "Canyon Lodge",
+      "icon": "camera",
+      "target": [
+        1536,
+        -480
+      ],
+      "eye": [
+        621,
+        520,
+        -968
+      ],
+      "labels": [
+        "42187536",
+        "10897937",
+        "32781181",
+        "32781232",
+        "32781342",
+        "258127173",
+        "1211500702"
+      ],
+      "readout": [
+        1633,
+        -632
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        -2200,
+        200
+      ],
+      "eye": [
+        -921,
+        900,
+        -1184
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        -2,
+        -2
+      ],
+      "eye": [
+        0,
+        10800,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 7020
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        37.63065,
+        -119.03322
+      ],
+      "elevation_m": 3362
+    },
+    "base": {
+      "coordinates": [
+        37.64994,
+        -118.98552
+      ],
+      "elevation_m": 2456
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/REV/57,17/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KMMH/observations?limit=240",
+      "label": "NWS REV and Mammoth Yosemite Airport"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS",
+      "url": "https://registry.opendata.aws/terrain-tiles/"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS REV and Mammoth Yosemite Airport",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    },
+    {
+      "text": "Lodge footprints from Mono County GIS via OpenStreetMap",
+      "url": "https://www.openstreetmap.org/way/42194914",
+      "license": "ODbL-1.0"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-29T06:59:04.114Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-28T20:36:08Z",
+    "elevation": [
+      "CA_SierraNevada_B22 100%"
+    ],
+    "warnings": []
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

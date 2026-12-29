@@ -1,0 +1,270 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "mt-bachelor-oregon",
+  "slug": "mt-bachelor",
+  "name": "Mt. Bachelor",
+  "region": "Pacific Northwest",
+  "state": "Oregon",
+  "country": "US",
+  "website": "https://www.mtbachelor.com/",
+  "center": [
+    43.9842,
+    -121.6838
+  ],
+  "bounds": [
+    -121.73366,
+    43.9482,
+    -121.63394,
+    44.0202
+  ],
+  "timezone": "America/Los_Angeles",
+  "projection": {
+    "origin": [
+      43.9842,
+      -121.6838
+    ],
+    "metersPerDegree": [
+      111113.1,
+      80227.5
+    ]
+  },
+  "radius_m": 4000,
+  "elevation": {
+    "summit_m": 2763,
+    "base_m": 1738
+  },
+  "stats": {
+    "lifts": 15,
+    "trails": 113,
+    "vertical_m": 1025,
+    "trailLength_km": 93.1,
+    "easy": 22,
+    "intermediate": 64,
+    "advanced": 27,
+    "expert": 0,
+    "glades": 0,
+    "lit": 0,
+    "longestRun_m": 4659
+  },
+  "nightSkiing": {
+    "available": null
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 801,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 2048,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 801,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 3,
+      "cliffs": false,
+      "lidarShare": 0
+    }
+  },
+  "areas": [
+    {
+      "name": "Tot Mountain",
+      "point": [
+        -304,
+        1867
+      ]
+    },
+    {
+      "name": "Mountain Gateway",
+      "point": [
+        368,
+        -2079
+      ]
+    },
+    {
+      "name": "Sunrise Lodge",
+      "point": [
+        1801,
+        -882
+      ]
+    },
+    {
+      "name": "Pine Marten Lodge",
+      "point": [
+        -243,
+        -690
+      ]
+    },
+    {
+      "name": "Northwest Express",
+      "point": [
+        -879,
+        -20
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Mt. Bachelor",
+      "icon": "peak",
+      "target": [
+        -63,
+        -220
+      ],
+      "elevation_m": 2374,
+      "eye": [
+        1444,
+        1612,
+        -4996
+      ],
+      "width_m": 5005
+    },
+    {
+      "name": "Sunrise Lodge",
+      "icon": "camera",
+      "target": [
+        1751,
+        -709
+      ],
+      "eye": [
+        319,
+        520,
+        -1105
+      ],
+      "labels": [
+        "209711989",
+        "40016031",
+        "134866491",
+        "134866492",
+        "910655533",
+        "910655534",
+        "910655535"
+      ],
+      "readout": [
+        1801,
+        -882
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        -1400,
+        800
+      ],
+      "eye": [
+        -1463,
+        900,
+        329
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        -1,
+        0
+      ],
+      "eye": [
+        0,
+        8344,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 5422
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        43.97951,
+        -121.6885
+      ],
+      "elevation_m": 2763
+    },
+    "base": {
+      "coordinates": [
+        43.99963,
+        -121.71718
+      ],
+      "elevation_m": 1738
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/PDT/23,40/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/K6K5/observations?limit=240",
+      "label": "NWS PDT and SISTERS"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP and 3DHP",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS",
+      "url": "https://registry.opendata.aws/terrain-tiles/"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS PDT and SISTERS",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    },
+    {
+      "text": "USGS National Elevation Dataset, 1/9 arc-second",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-29T06:44:57.845Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-29T06:37:20Z",
+    "elevation": [
+      "USGS 1/9 arc-second ned19_n44x00_w121x75_or_deschutes_2011 72%",
+      "USGS 1/9 arc-second ned19_n44x25_w121x75_or_deschutes_2011 28%"
+    ],
+    "warnings": [
+      "1 m lidar covers 0% of the map, so all cliff flags are missing"
+    ]
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

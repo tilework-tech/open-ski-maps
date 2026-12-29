@@ -68,6 +68,16 @@ async function openPage(
   page.on("console", (m) => isError(m) && errors.push(m.text()));
   await page.addInitScript(pinDate, Date.UTC(2026, 11, 27, 17));
   await page.addInitScript(installProbe);
+  await page.addInitScript(() => {
+    const proto = CanvasRenderingContext2D.prototype;
+    const read = proto.getImageData;
+    window.readPixels2D = 0;
+    proto.getImageData = function (...args) {
+      const image = read.apply(this, args);
+      window.readPixels2D += image.width * image.height;
+      return image;
+    };
+  });
   if (init) await page.addInitScript(init);
   if (headers)
     await page.route(site.base + "0/", async (route) => {
@@ -326,16 +336,25 @@ test("a map opens the same way with and without workers", async (t) => {
       init: inWorkers("OffscreenCanvas.prototype.getContext = () => null;"),
     },
   };
+  const read = (ui) => ui.page.evaluate(() => window.readPixels2D);
+  const size = load(slug).mountain.terrain.canopy.size;
   for (const [name, options] of Object.entries(cases)) {
     const other = await portrait(t, slug, options);
     assert.equal(visible(normal.pixels, other.pixels), 0, name);
-    // The page did the work, which takes it far longer than reading a result.
+    // The page must now read at least the entire ground mask itself.
+    assert.ok(
+      (await read(other.ui)) - (await read(normal.ui)) >= size ** 2,
+      name,
+    );
+    // On small maps shader compilation can outlast terrain preparation.
+    // Compare long tasks on the full-size grids used in the benchmark.
     const longest = (ui) =>
       ui.page.evaluate(() => Math.max(...window.__probe.long.map((l) => l[1])));
-    assert.ok(
-      (await longest(other.ui)) > 1.5 * (await longest(normal.ui)),
-      name + " still had help",
-    );
+    if (size >= 3072)
+      assert.ok(
+        (await longest(other.ui)) > 1.5 * (await longest(normal.ui)),
+        name + " still had help",
+      );
     assert.equal(other.ui.page.workers().length, 0, name);
   }
 });
@@ -389,13 +408,10 @@ test("the ground looks the same in every texture format a device may have", asyn
   // Looking straight down shows the most ground, and the most thin lines. Roads
   // are lit at night.
   const large = { width: 1440, height: 900 };
+  const slug = pick("bolton-valley");
+  const size = load(slug).mountain.terrain.canopy.size;
   async function album(init) {
-    const { ui, pixels } = await portrait(
-        t,
-        pick("bolton-valley"),
-        { init },
-        large,
-      ),
+    const { ui, pixels } = await portrait(t, slug, { init }, large),
       shots = { opening: pixels };
     await ui.page.evaluate(() =>
       window.map.camera(
@@ -424,7 +440,9 @@ test("the ground looks the same in every texture format a device may have", asyn
       const share = visible(whole.shots[view], pixels);
       assert.ok(share < 0.0005, `${device}, ${view}: ${share}`);
     }
-    assert.ok(bytes < whole.bytes - 9e6, device + " needs less memory");
+    // The full-resolution mask saves one byte per texel. Smaller maps use
+    // smaller masks, so the savings scale with their area.
+    assert.ok(bytes <= whole.bytes - size ** 2, device + " needs less memory");
   }
 });
 
@@ -584,7 +602,7 @@ async function turn(ui, dx, dy) {
   await page.mouse.up();
   return { during, settled: await look() };
 }
-const quiet = `#labels, #markers, #cursor, #feature { visibility:hidden !important }`;
+const quiet = `#labels, #labels *, #markers, #cursor, #feature { visibility:hidden !important }`;
 
 test("the forest keeps its density through a full turn", async (t) => {
   // OrbitControls turns 2π × rotateSpeed (0.54) per viewport height, so a

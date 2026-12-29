@@ -1047,9 +1047,11 @@
                   "tour",
                   "hike",
                   "cut",
-                  "track"
+                  "track",
+                  "exit",
+                  "hazard"
                 ],
-                "description": "tour and hike follow mapped corridors, cut is an unmaintained run, track is a logging road or forest track"
+                "description": "tour and hike follow mapped corridors, cut is an unmaintained run, track is a logging road or forest track. An exit or hazard marks a point only."
               },
               "path": {
                 "$ref": "#/$defs/path"

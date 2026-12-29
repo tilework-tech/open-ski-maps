@@ -85,6 +85,7 @@ const counts = [
   ["craigleith-ski-club", 37, 6, 0, 26, 3],
   ["cranmore", 60, 7, 7, 132, 4],
   ["crotched-mountain", 28, 5, 25, 253, 3],
+  ["crystal-mountain", 132, 11, 0, 8, 2],
   ["dartmouth-skiway", 53, 4, 0, 114, 2],
   ["devils-glen-country-club", 25, 4, 0, 18, 3],
   ["do-mi-ski", 6, 1, 0, 49, 2],
@@ -131,6 +132,7 @@ const counts = [
   ["lyndon-outing-club", 17, 2, 0, 144, 3],
   ["mad-river-glen", 76, 5, 0, 75, 3],
   ["magic-mountain", 68, 5, 0, 102, 2],
+  ["mammoth-mountain", 195, 28, 0, 3, 2],
   ["mansfield-ski-club", 20, 6, 0, 37, 3],
   ["maple-ski-ridge", 12, 4, 8, 49, 4],
   ["marble-mountain", 44, 3, 11, 44, 3],
@@ -182,6 +184,7 @@ const counts = [
   ["mount-st-louis-moonstone", 41, 10, 1, 31, 4],
   ["mount-sunapee", 87, 8, 0, 157, 3],
   ["mountain-creek", 44, 11, 1, 111, 5],
+  ["mt-bachelor", 113, 15, 0, 3, 2],
   ["mystic-mountain", 5, 1, 0, 114, 4],
   ["nashoba-valley", 17, 12, 17, 120, 4],
   ["newcomb-ski-slope", 2, 1, 0, 71, 4],
@@ -492,6 +495,8 @@ const lifts = {
 };
 // Every outline and warned route, by count.
 const outlines = {
+  "crystal-mountain": 6,
+  "mt-bachelor": 15,
   attitash: 2,
   belleayre: 7,
   bromley: 3,
@@ -560,6 +565,7 @@ const outlines = {
   "uplands-ski-centre": 1,
 };
 const steep = {
+  "mt-bachelor": 3,
   bromont: 13,
   "mont-orford": 18,
   "mont-sutton": 7,
@@ -902,8 +908,8 @@ const warnings = {
     /Shared path · Check winter conditions, posted rules and permission/,
 };
 
-test("290 mountains are live, and each has its own pack folder", () => {
-  assert.equal(live.length, 290);
+test("293 mountains are live, and each has its own pack folder", () => {
+  assert.equal(live.length, 293);
   assert.deepEqual(live.map((m) => m.slug).sort(), [...slugs].sort());
   assert.deepEqual(
     [...counts.map(([slug]) => slug), "killington"].sort(),
