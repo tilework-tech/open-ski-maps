@@ -157,6 +157,7 @@ export function operations(packed) {
     if (
       f.type !== "trail" ||
       f.retired ||
+      f.outOfService ||
       f.area ||
       f.glade ||
       (f.grooming !== undefined &&

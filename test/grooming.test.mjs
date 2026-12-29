@@ -29,6 +29,7 @@ test("a live grooming list replaces the fallback even when empty, and never admi
     { grooming: "classic;backcountry" },
     { grooming: "no" },
     { retired: true },
+    { outOfService: "Closed since 2018" },
   ])
     assert.equal(ops.groomed({ ...pack.find("t1"), ...extra }), false);
   report(undefined);
