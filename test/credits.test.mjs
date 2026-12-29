@@ -147,6 +147,16 @@ test("the builder credits the survey that measured the ground", () => {
   assert.doesNotMatch(list("NZ", []), /Weather/);
 });
 
+test("the builder credits USA Structures only for a lodge that uses it", () => {
+  const list = (lodges) =>
+    credits({ country: "US", lodges }, stations, report, []).map(
+      (c) => c.text + " " + c.license,
+    );
+  const used = /USA Structures.*Oak Ridge National Laboratory.*CC-BY-4\.0/;
+  assert.match(list({ "lodge-ornl-42": { name: "Top" } }).join(), used);
+  assert.doesNotMatch(list({ 1234: { name: "Base" } }).join(), used);
+});
+
 const frame = frameFor({ center: [47.2829, -70.6] }, 3000);
 const item = (id, spacing) => ({
   id,

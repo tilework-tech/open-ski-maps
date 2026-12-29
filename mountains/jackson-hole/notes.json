@@ -1,0 +1,52 @@
+[
+  {
+    "id": "jackson-hole-1",
+    "targetType": "offmap",
+    "targetId": "318672230",
+    "title": "Beyond the gates",
+    "body": "These lines are outside the ski area. Jackson Hole opens its backcountry gates only when conditions allow. Beyond them there is no patrol, avalanche work or marked way back. Check the gate signs and the forecast at bridgertetonavalanchecenter.org.",
+    "category": "access",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-29T09:00:00Z"
+  },
+  {
+    "id": "jackson-hole-2",
+    "targetType": "offmap",
+    "targetId": "1297466410",
+    "title": "Lidar slope estimate",
+    "body": "The steepest ground under this line is 61° on the 10 m lidar grid. This measures bare earth, and single spots can be steeper. Snow, cornices and the real line may differ. Nobody has checked it on site.",
+    "category": "hazard",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-29T09:00:00Z"
+  },
+  {
+    "id": "jackson-hole-3",
+    "targetType": "trail",
+    "targetId": "882553696",
+    "title": "Lidar slope estimate",
+    "body": "The steepest ground under this line is 53° on the 10 m lidar grid. This measures bare earth, and single spots can be steeper. Snow, cornices and the real line may differ. Nobody has checked it on site.",
+    "category": "hazard",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-29T09:00:00Z"
+  },
+  {
+    "id": "jackson-hole-4",
+    "targetType": "lift",
+    "targetId": "15778036",
+    "title": "Granite Canyon is in the national park",
+    "body": "North of Apres Vous the ground drops into Granite Canyon, in Grand Teton National Park. The park describes it as avalanche terrain for expert backcountry skiers only, and it closes some areas in winter to protect wildlife. Check nps.gov/grte first.",
+    "category": "access",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-29T09:00:00Z"
+  },
+  {
+    "id": "jackson-hole-5",
+    "targetType": "offmap",
+    "targetId": "1489631907",
+    "title": "No longer a half pipe",
+    "body": "OpenStreetMap records this half pipe as abandoned since 2017.",
+    "category": "tip",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-29T09:00:00Z"
+  }
+]

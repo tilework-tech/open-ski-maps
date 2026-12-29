@@ -578,6 +578,7 @@
         "big-boulder-ski-resort-area",
         "boston-mills",
         "brandywine",
+        "breckenridge",
         "crotched-mountain",
         "hidden-valley",
         "hunter-mountain",
@@ -2034,6 +2035,22 @@
       "basis": "Runs the status systems of many resorts. Its terms allow personal use only.",
       "terms": "https://www.lumiplan.com/mentions-legales",
       "contact": "https://www.lumiplan.com/"
+    },
+    "jackson-hole": {
+      "name": "Jackson Hole Mountain Resort",
+      "status": "blocked",
+      "mountains": ["jackson-hole"],
+      "basis": "Terms prohibit copying or publishing the content without written permission. Checked 2026-12-29.",
+      "terms": "https://www.jacksonhole.com/terms-and-conditions",
+      "contact": "https://www.jacksonhole.com/contact"
+    },
+    "snowbird": {
+      "name": "Snowbird",
+      "status": "partner",
+      "mountains": ["snowbird"],
+      "basis": "Invites AI agents to read its lift and trail tables, but does not say that they may be published. The terms of its owner, POWDR, prohibit automated access and reuse without permission. Ask first. Checked 2026-12-29.",
+      "terms": "https://www.powdr.com/terms/",
+      "contact": "https://www.snowbird.com/contact/"
     }
   }
 }

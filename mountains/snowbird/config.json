@@ -1,0 +1,144 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Snowbird",
+  "slug": "snowbird",
+  "region": "Rocky Mountains",
+  "state": "Utah",
+  "country": "US",
+  "center": [
+    40.57,
+    -111.65
+  ],
+  "skipLidar": [
+    "NV_USFSR4_D23"
+  ],
+  "places": {
+    "557341973": null
+  },
+  "website": "https://www.snowbird.com/",
+  "lifts": {
+    "137691201": {
+      "name": "Chickadee",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false
+    },
+    "137670515": {
+      "name": "Mid-Gad"
+    },
+    "976562095": {
+      "name": "Baby Thunder Conveyor"
+    }
+  },
+  "lodges": {
+    "256023700": {
+      "name": "Snowbird Center",
+      "description": "At the base of the Aerial Tram.",
+      "url": "https://www.snowbird.com/"
+    },
+    "564872333": {
+      "name": "The Nest",
+      "description": "Mid-mountain, near the top of Mid-Gad. It opened in December 2025 in place of the Mid-Gad Restaurant. The outline is the older building.",
+      "url": "https://www.snowbird.com/"
+    },
+    "971866236": {
+      "name": "Creekside Lodge",
+      "description": "At the base of Gad Valley, near Gadzoom.",
+      "url": "https://www.snowbird.com/"
+    },
+    "661616336": {
+      "name": "The Cliff Lodge",
+      "description": "Beside the top of the Chickadee beginner area.",
+      "url": "https://www.snowbird.com/"
+    },
+    "lodge-ornl-50871162": {
+      "name": "The Summit",
+      "description": "On Hidden Peak, beside the top of the Aerial Tram. The outline comes from USA Structures.",
+      "url": "https://www.snowbird.com/"
+    }
+  },
+  "backcountry": {
+    "10133310": {
+      "accessLabel": "Alta Ski Area · Check openings and uphill policy"
+    },
+    "1080413374": {
+      "accessLabel": "Alta Ski Area · Check openings and uphill policy"
+    },
+    "1335849269": {
+      "accessLabel": "Alta Ski Area · Check openings and uphill policy"
+    },
+    "1335849270": {
+      "accessLabel": "Alta Ski Area · Check openings and uphill policy"
+    },
+    "1598089997": {
+      "accessLabel": "Alta Ski Area · Check openings and uphill policy"
+    },
+    "1336684444": {
+      "accessLabel": "Alta Ski Area · Check openings and uphill policy"
+    },
+    "1335849282": {
+      "accessLabel": "Hike-to route in the ski area · Check with patrol"
+    },
+    "1336684442": {
+      "accessLabel": "Hike-to route in the ski area · Check with patrol"
+    },
+    "1336684443": {
+      "accessLabel": "Hike-to route in the ski area · Check with patrol"
+    },
+    "1456991700": {
+      "accessLabel": "Leaves the ski area · Unpatrolled beyond the boundary"
+    },
+    "159550226": {
+      "accessLabel": "Unpatrolled avalanche terrain",
+      "featured": true
+    },
+    "967618611": {
+      "accessLabel": "Unpatrolled avalanche terrain"
+    },
+    "1176012634": {
+      "accessLabel": "Unpatrolled avalanche terrain"
+    }
+  },
+  "weather": {
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/SLC/107,165/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KHCR/observations?limit=240",
+      "label": "NWS SLC and Heber Valley Airport"
+    }
+  },
+  "areas": [
+    {
+      "name": "Hidden Peak",
+      "place": "Hidden Peak"
+    },
+    {
+      "name": "Gad Valley",
+      "place": "Creekside Lodge"
+    },
+    {
+      "name": "Mineral Basin",
+      "coordinates": [
+        40.55716,
+        -111.63478
+      ]
+    },
+    {
+      "name": "Little Cloud",
+      "coordinates": [
+        40.56223,
+        -111.65673
+      ]
+    },
+    {
+      "name": "Baby Thunder",
+      "coordinates": [
+        40.57708,
+        -111.67393
+      ]
+    },
+    {
+      "name": "Snowbird Center",
+      "place": "Snowbird Center"
+    }
+  ]
+}

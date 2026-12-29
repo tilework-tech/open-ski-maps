@@ -30,6 +30,9 @@ const states: Place[] = [
   ['California', -120.4, 36.8],
   ['Washington', -120.4, 47.55],
   ['Oregon', -120.55, 43.65],
+  ['Colorado', -105.3, 38.75],
+  ['Utah', -111.7, 39.2],
+  ['Wyoming', -107.4, 43],
   ['Vermont', -72.64, 44.8],
   ['New Hampshire', -71.44, 43.55],
   ['Massachusetts', -71.55, 42.22],
@@ -39,6 +42,8 @@ const states: Place[] = [
   ['Prince Edward Island', -63.4, 46.42],
 ]
 const cities: Place[] = [
+  ['Denver', -104.99, 39.74],
+  ['Salt Lake City', -111.89, 40.76],
   ['Montréal', -73.57, 45.5],
   ['Québec City', -71.21, 46.81],
   ['Boston', -71.06, 42.36],

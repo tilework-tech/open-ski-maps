@@ -22,6 +22,14 @@ export async function pickRasters(rows, alive = exists) {
     dead: fine.filter((_, i) => !live[i]).map((r) => r.url),
   };
 }
+/** Leave out surveys that a person found to hold false ground. */
+export function skipSurveys(lidar, skip = []) {
+  const known = new Set(lidar.map((r) => r.project));
+  return {
+    lidar: lidar.filter((r) => !skip.includes(r.project)),
+    unknown: skip.filter((name) => !known.has(name)),
+  };
+}
 /** 1 m rasters from the US national catalog. */
 async function american(frame, ask) {
   // Without spatialRel the service ignores the envelope and returns everything.
