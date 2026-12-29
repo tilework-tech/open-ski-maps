@@ -107,6 +107,7 @@ export function buildLayers({
   frame,
   elements: raw,
   streams = [],
+  structures = [],
   elevation,
   slopeAt,
   flagsAt = () => 0,
@@ -195,6 +196,9 @@ export function buildLayers({
   let cropped = 0;
   for (const e of ways.values()) {
     const t = e.tags ?? {};
+    // A line that a person listed as a route needs no other decision.
+    const route = config.routes?.[e.id];
+    if (route && t["piste:difficulty"] === "freeride" && !reviewed(e)) continue;
     if (former.has(e.id) || t["abandoned:piste:type"] === "downhill") {
       cuts.add(e.id);
       continue;
@@ -535,6 +539,10 @@ export function buildLayers({
     if (!path.every((p) => p && frame.inside(p, 100))) continue;
     footprints.push({ e, path, point: centroid(path) });
   }
+  for (const { id, outline } of structures) {
+    const path = outline.map(([lon, lat]) => frame.project([lat, lon]));
+    footprints.push({ e: { id, tags: {} }, path, point: centroid(path) });
+  }
   const spots = elements
     .filter(
       (e) =>
@@ -748,7 +756,13 @@ export function buildLayers({
     backcountry: layer(backcountry),
     lodges: {
       license: ODBL,
-      source: "OpenStreetMap contributors",
+      source: [
+        "OpenStreetMap contributors",
+        ...structures.map(
+          ({ id }) =>
+            "ORNL USA Structures · BUILD_ID " + id.replace("lodge-ornl-", ""),
+        ),
+      ].join(" · "),
       lodges,
       places,
       buildings,

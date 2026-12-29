@@ -6,9 +6,10 @@ import {
   quadkeys,
   terrariumTiles,
 } from "../pipeline/lib/frame.mjs";
-import { pickRasters } from "../pipeline/lib/elevation.mjs";
+import { pickRasters, skipSurveys } from "../pipeline/lib/elevation.mjs";
 import { buildLayers } from "../pipeline/lib/layers.mjs";
 import { resolveConfig } from "../pipeline/lib/config.mjs";
+import { structures } from "../pipeline/lib/structures.mjs";
 import { weatherStations } from "../pipeline/lib/weather.mjs";
 
 const config = (extra = {}) =>
@@ -37,10 +38,11 @@ const way = (tags, points, id = next++) => ({
   geometry: at(frame(config()), points),
 });
 const slope = (x, z) => 700 - 0.3 * z;
-const build = (elements, extra = {}) => {
+const build = (elements, { structures, ...extra } = {}) => {
   const c = config(extra);
   return buildLayers({
     config: c,
+    structures,
     frame: frame(c),
     elements,
     streams: [],
@@ -103,6 +105,18 @@ test("lidar beats coarser rasters, newest best project first, dead links dropped
     ["New_2023", "Old_2013"],
   );
   assert.deepEqual((await pickRasters([rows[0]], alive)).lidar, []);
+});
+test("a survey with false ground gives way to the next one, and a wrong name is reported", () => {
+  const lidar = ["Bad_D23", "Good_2020", "Bad_D23", "Good_2018"].map(
+    (project) => ({ project }),
+  );
+  const names = (skip) => skipSurveys(lidar, skip).lidar.map((r) => r.project);
+  assert.deepEqual(names(["Bad_D23"]), ["Good_2020", "Good_2018"]);
+  assert.deepEqual(
+    names(undefined),
+    lidar.map((r) => r.project),
+  );
+  assert.deepEqual(skipSurveys(lidar, ["Bad_D23", "Gone"]).unknown, ["Gone"]);
 });
 
 const archetypes = [
@@ -385,6 +399,107 @@ const square = (x, z, r = 20) => [
   [x - r, z + r],
   [x - r, z - r],
 ];
+test("a freeride line that a person listed as a route is a ski tour, with no review left", () => {
+  const { trails, backcountry, warnings } = build(
+    [
+      run({ name: "Lift line", "piste:difficulty": "easy" }, uphill, 90),
+      run({ "piste:difficulty": "freeride" }, uphill, 91),
+    ],
+    { routes: { 91: { name: "Far Bowl", kind: "tour" } } },
+  );
+  assert.deepEqual(
+    trails.features.map((t) => t.id),
+    ["90"],
+  );
+  const [bowl] = backcountry.features;
+  assert.deepEqual(
+    [bowl.id, bowl.name, bowl.kind, bowl.maxSlope_deg],
+    ["91", "Far Bowl", "tour", 17],
+  );
+  assert.doesNotMatch(warnings.join(), /freeride/i);
+});
+test("a freeride line with a reviewed grade can be a run and a route", () => {
+  const { trails, backcountry, warnings } = build(
+    [run({ name: "Both", "piste:difficulty": "freeride" }, uphill, 92)],
+    {
+      trails: { 92: { difficulty: "expert" } },
+      routes: { 92: { name: "Way up", kind: "tour" } },
+    },
+  );
+  assert.deepEqual(
+    trails.features.map((t) => [t.id, t.difficulty]),
+    [["92", "expert"]],
+  );
+  assert.deepEqual(
+    backcountry.features.map((f) => [f.id, f.kind]),
+    [["route-92", "tour"]],
+  );
+  assert.doesNotMatch(warnings.join(), /freeride|matches nothing/i);
+});
+test("a lodge that OSM lacks can use its USA Structures outline, and keeps the BUILD_ID", () => {
+  const outline = at(frame(config()), [
+    [100, 100],
+    [120, 100],
+    [120, 130],
+    [100, 130],
+    [100, 100],
+  ]).map((g) => [g.lon, g.lat]);
+  const { lodges } = build(
+    [way({ aerialway: "chair_lift", name: "Chair" }, uphill)],
+    {
+      lodges: { "lodge-ornl-42": { name: "Top Lodge" } },
+      structures: [{ id: "lodge-ornl-42", outline }],
+    },
+  );
+  const [top] = lodges.lodges;
+  assert.deepEqual([top.id, top.name], ["lodge-ornl-42", "Top Lodge"]);
+  assert.deepEqual(top.point.map(Math.round), [110, 115]);
+  assert.equal(lodges.buildings.length, 1);
+  assert.match(lodges.source, /USA Structures.*BUILD_ID 42/);
+});
+test("a BUILD_ID that two states share finds the building on this map", async () => {
+  const building = (id, lon, lat) => ({
+    properties: { BUILD_ID: id },
+    geometry: {
+      type: "Polygon",
+      coordinates: [
+        [
+          [lon, lat],
+          [lon + 0.001, lat],
+          [lon, lat + 0.001],
+          [lon, lat],
+        ],
+      ],
+    },
+  });
+  const country = [building(42, -82.2, 38), building(42, -111.6, 40.6)];
+  // Like the service: without an envelope it answers for the whole country.
+  const service = async (url) => {
+    const query = new URL(url).searchParams;
+    const [west, south, east, north] = (
+      query.get("geometry") ?? "-180,-90,180,90"
+    )
+      .split(",")
+      .map(Number);
+    return {
+      features: country.filter(({ geometry }) => {
+        const [lon, lat] = geometry.coordinates[0][0];
+        return lon > west && lon < east && lat > south && lat < north;
+      }),
+    };
+  };
+  const utah = [-112, 40, -111, 41];
+  const [found] = await structures([42], utah, service);
+  assert.deepEqual(
+    [found.id, found.outline[0]],
+    ["lodge-ornl-42", [-111.6, 40.6]],
+  );
+  await assert.rejects(structures([43], utah, service), /no building 43/);
+  await assert.rejects(
+    structures([42], [-180, 0, 0, 90], service),
+    /more than one building 42/,
+  );
+});
 test("lodges come from OSM, and unknown services are never invented", () => {
   const { lodges } = build([
     way({ aerialway: "chair_lift", name: "Main Quad" }, uphill),

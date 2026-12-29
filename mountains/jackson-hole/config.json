@@ -1,0 +1,213 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Jackson Hole",
+  "slug": "jackson-hole",
+  "region": "Rocky Mountains",
+  "state": "Wyoming",
+  "country": "US",
+  "center": [
+    43.595,
+    -110.85
+  ],
+  "website": "https://www.jacksonhole.com/",
+  "lifts": {
+    "15779211": {
+      "detachable": true
+    },
+    "129586252": {
+      "detachable": true
+    },
+    "386718947": {
+      "detachable": true
+    },
+    "1363486566": {
+      "name": "Rope tow"
+    }
+  },
+  "routes": {
+    "318672230": {
+      "name": "Rock Springs Bowl",
+      "kind": "tour"
+    },
+    "1293309745": {
+      "name": "Rock Springs Bowl",
+      "kind": "tour"
+    },
+    "1293309746": {
+      "name": "Rock Springs Bowl",
+      "kind": "tour"
+    },
+    "1297464829": {
+      "name": "Rock Springs Bowl",
+      "kind": "tour"
+    },
+    "1293309747": {
+      "name": "Rock Springs Lower Traverse",
+      "kind": "tour"
+    },
+    "1297464828": {
+      "name": "Cody Bowl Traverse",
+      "kind": "tour"
+    },
+    "1297464830": {
+      "name": "Rock Springs Upper Traverse",
+      "kind": "tour"
+    },
+    "1297464831": {
+      "name": "Cody Bowl",
+      "kind": "tour"
+    },
+    "1297464832": {
+      "name": "Cody Bowl",
+      "kind": "tour"
+    },
+    "1297466408": {
+      "name": "Pucker Face",
+      "kind": "tour"
+    },
+    "1297466409": {
+      "name": "Four Shadows",
+      "kind": "tour"
+    },
+    "1297466410": {
+      "name": "Powder 8",
+      "kind": "tour"
+    },
+    "1297466411": {
+      "name": "No Shadows",
+      "kind": "tour"
+    },
+    "1297466412": {
+      "name": "No-Name Traverse",
+      "kind": "tour"
+    },
+    "1305149292": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "1305407651": {
+      "name": "Ski tour",
+      "kind": "tour"
+    },
+    "1363957790": {
+      "name": "Ski tour",
+      "kind": "tour"
+    }
+  },
+  "corridors": {
+    "7570160": "Valley Trail"
+  },
+  "backcountry": {
+    "318672230": {
+      "accessLabel": "Gates only · Unpatrolled",
+      "featured": true
+    },
+    "1293309745": {
+      "accessLabel": "Gates only · Unpatrolled"
+    },
+    "1293309746": {
+      "accessLabel": "Gates only · Unpatrolled"
+    },
+    "1297464829": {
+      "accessLabel": "Gates only · Unpatrolled"
+    },
+    "1293309747": {
+      "accessLabel": "Gates only · Unpatrolled"
+    },
+    "1297464828": {
+      "accessLabel": "Gates only · Unpatrolled"
+    },
+    "1297464830": {
+      "accessLabel": "Gates only · Unpatrolled"
+    },
+    "1297464831": {
+      "accessLabel": "Gates only · Unpatrolled",
+      "featured": true
+    },
+    "1297464832": {
+      "accessLabel": "Gates only · Unpatrolled"
+    },
+    "1297466408": {
+      "accessLabel": "Gates only · Unpatrolled"
+    },
+    "1297466409": {
+      "accessLabel": "Gates only · Unpatrolled"
+    },
+    "1297466410": {
+      "accessLabel": "Gates only · Unpatrolled"
+    },
+    "1297466411": {
+      "accessLabel": "Gates only · Unpatrolled"
+    },
+    "1297466412": {
+      "accessLabel": "Gates only · Unpatrolled"
+    },
+    "1305149292": {
+      "accessLabel": "Gates only · Check park closures"
+    },
+    "1305407651": {
+      "accessLabel": "Gates only · Check park closures"
+    },
+    "1363957790": {
+      "accessLabel": "Gates only · Unpatrolled"
+    },
+    "388126876": {
+      "accessLabel": "Grand Teton National Park · Check winter closures"
+    }
+  },
+  "lodges": {
+    "401834395": {
+      "name": "Corbet's Cabin",
+      "description": "On Rendezvous Mountain, beside the top of the Aerial Tram.",
+      "url": "https://www.jacksonhole.com/"
+    },
+    "235394032": {
+      "name": "Casper Restaurant",
+      "description": "Near the base of the Casper lift.",
+      "url": "https://www.jacksonhole.com/"
+    },
+    "318672163": {
+      "name": "Rendezvous Lodge",
+      "description": "At the top of the Bridger Gondola.",
+      "url": "https://www.jacksonhole.com/"
+    },
+    "1272905102": {
+      "name": "Solitude Station",
+      "description": "At the middle station of the Sweetwater Gondola.",
+      "url": "https://www.jacksonhole.com/"
+    },
+    "235170081": {
+      "name": "Bridger Center",
+      "description": "In Teton Village, at the base of the Bridger Gondola.",
+      "url": "https://www.jacksonhole.com/"
+    }
+  },
+  "areas": [
+    {
+      "name": "Rendezvous Mountain",
+      "place": "Rendezvous Mountain"
+    },
+    {
+      "name": "Apres Vous",
+      "coordinates": [
+        43.60875,
+        -110.83121
+      ]
+    },
+    {
+      "name": "Casper",
+      "place": "Casper Restaurant"
+    },
+    {
+      "name": "Sublette",
+      "coordinates": [
+        43.58939,
+        -110.85478
+      ]
+    },
+    {
+      "name": "Teton Village",
+      "place": "Bridger Center"
+    }
+  ]
+}

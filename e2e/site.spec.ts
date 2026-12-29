@@ -25,6 +25,9 @@ const regions = [
   ['California', 'CA'],
   ['Washington', 'WA'],
   ['Oregon', 'OR'],
+  ['Colorado', 'CO'],
+  ['Utah', 'UT'],
+  ['Wyoming', 'WY'],
   ['Québec', 'QC'],
   ['Ontario', 'ON'],
   ['New Brunswick', 'NB'],
@@ -459,7 +462,7 @@ test('explorer map finishes tiles that it left behind and came back to', async (
 test('explorer map fits, names and filters mountains from coast to coast', async ({ page }) => {
   test.skip(!!process.env.SITE_URL, 'Needs the development server, which serves the catalog as a module')
   const west = [
-    ['Alta', 'UT', 'Utah', -111.638, 40.588],
+    ['Brian Head', 'UT', 'Utah', -112.843, 37.702],
     ['Vail', 'CO', 'Colorado', -106.355, 39.606],
     ['Stevens Pass', 'WA', 'Washington', -121.09, 47.745],
     ['Alyeska', 'AK', 'Alaska', -149.098, 60.96],
@@ -497,7 +500,7 @@ test('explorer map fits, names and filters mountains from coast to coast', async
     expect(x > legend.x + legend.width || y > legend.y + legend.height).toBe(true)
   }
   const labels = await map.locator('#pins button').evaluateAll((nodes) => nodes.map((n) => n.getAttribute('aria-label')).join())
-  for (const name of ['Alyeska', 'Alta', 'Killington', 'Marble Mountain']) expect(labels).toContain(name)
+  for (const name of ['Alyeska', 'Brian Head', 'Killington', 'Marble Mountain']) expect(labels).toContain(name)
 })
 
 test('touch pinch zooms in continuously without opening a resort', async ({ page, isMobile }) => {

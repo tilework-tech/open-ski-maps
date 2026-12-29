@@ -97,10 +97,12 @@ test.each([
   ['Ontario', 'ON'],
   ['Maryland', 'MD'],
   ['Tennessee', 'TN'],
+  ['Colorado', 'CO'],
+  ['Utah', 'UT'],
+  ['Wyoming', 'WY'],
   ['New Brunswick', 'NB'],
   ['Nova Scotia', 'NS'],
   ['Newfoundland and Labrador', 'NL'],
-  ['Utah', 'UT'],
   ['Alaska', 'AK'],
   ['British Columbia', 'BC'],
   // On the state line. The first state holds the base.

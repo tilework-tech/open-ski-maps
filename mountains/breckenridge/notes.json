@@ -1,0 +1,42 @@
+[
+  {
+    "id": "breckenridge-1",
+    "targetType": "lift",
+    "targetId": "23259961",
+    "title": "Leave only through open gates",
+    "body": "Breckenridge allows exits to the White River National Forest only at its designated gates. Terrain beyond them is not patrolled. OpenStreetMap has no gate here, so the map shows none. Read the signs, and the Colorado Avalanche Information Center forecast at avalanche.state.co.us, before you go.",
+    "category": "access",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-29T09:00:00Z"
+  },
+  {
+    "id": "breckenridge-2",
+    "targetType": "lodge",
+    "targetId": "174394365",
+    "title": "No night skiing",
+    "body": "Breckenridge says that it does not offer night skiing. OpenStreetMap maps no lit run here, so no run glows after dark.",
+    "category": "tip",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-29T09:00:00Z"
+  },
+  {
+    "id": "breckenridge-3",
+    "targetType": "lift",
+    "targetId": "23259946",
+    "title": "One lift in two parts",
+    "body": "OpenStreetMap maps the Peak 8 SuperConnect in two parts, below and above its middle station. The lift count includes both.",
+    "category": "tip",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-29T09:00:00Z"
+  },
+  {
+    "id": "breckenridge-4",
+    "targetType": "trail",
+    "targetId": "1389341776",
+    "title": "Lidar slope estimate",
+    "body": "The steepest ground under this line is 58° on the 10 m lidar grid. This measures bare earth, and single spots can be steeper. Snow, cornices and the real line may differ. Nobody has checked it on site.",
+    "category": "hazard",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-29T09:00:00Z"
+  }
+]

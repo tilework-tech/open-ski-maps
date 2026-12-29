@@ -91,6 +91,14 @@
         }
       }
     },
+    "skipLidar": {
+      "type": "array",
+      "description": "1 m lidar surveys to leave out, because a person found false ground in them. The next survey fills the gap. sources.md says what was wrong",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
     "nightSkiing": {
       "type": "object",
       "additionalProperties": false,
@@ -173,7 +181,7 @@
     },
     "lodges": {
       "type": "object",
-      "description": "Changes by OSM building name or ID. null removes the lodge",
+      "description": "Changes by OSM building name or ID. null removes the lodge. For a building that OSM lacks in the United States, use lodge-ornl- and its BUILD_ID in USA Structures",
       "additionalProperties": {
         "type": ["object", "null"]
       }

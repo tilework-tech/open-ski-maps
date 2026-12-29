@@ -81,6 +81,9 @@ const byRegion = {
   Virginia: 'bryce massanutten the-homestead wintergreen',
   'North Carolina': 'appalachian-mountain beech cataloochee hatley-pointe sugar',
   Tennessee: 'ober-mountain',
+  Colorado: 'breckenridge',
+  Utah: 'snowbird',
+  Wyoming: 'jackson-hole',
   California: 'mammoth-mountain',
   Washington: 'crystal-mountain',
   Oregon: 'mt-bachelor',
@@ -100,8 +103,8 @@ test('regions hold all live maps between them', () => {
     expect(live.map((m) => m.slug).sort()).toEqual(byRegion[name as keyof typeof byRegion].split(' '))
   }
   const listed = Object.values(byRegion).flatMap((slugs) => slugs.split(' '))
-  expect(listed).toHaveLength(293)
-  expect(selectMountains(MountainRegistry, { status: 'live' })).toHaveLength(293)
+  expect(listed).toHaveLength(296)
+  expect(selectMountains(MountainRegistry, { status: 'live' })).toHaveLength(296)
 })
 test('the site speaks of mountains everywhere, not of one coast', () => {
   for (const file of ['README.md', 'web/index.html', 'web/src/main.ts', 'web/docs.md', 'pack.schema.json'])
@@ -117,6 +120,9 @@ test('the table finds a mountain by its state or province, with or without accen
   expect(found('rhode island')).toEqual(['yawgoo-valley'])
   expect(found('Prince Edward')).toEqual(['mark-arendz-provincial-ski-park-at-brookvale'])
   expect(found('tennessee')).toEqual(['ober-mountain'])
+  expect(found('colorado')).toEqual(['breckenridge'])
+  expect(found('utah')).toEqual(['snowbird'])
+  expect(found('wyoming')).toEqual(['jackson-hole'])
   expect(found('val saint-come')).toEqual(['station-touristique-val-saint-come'])
 })
 test.each([
@@ -128,6 +134,8 @@ test.each([
   ['magic', 'magic-mountain'],
   ['burke', 'burke'],
   ['stowe', 'stowe'],
+  ['breck', 'breckenridge'],
+  ['jackson-hole-mountain-resort', 'jackson-hole'],
 ])('/m/%s finds %s', (address, slug) => {
   expect(findMountain(address)?.slug).toBe(slug)
 })

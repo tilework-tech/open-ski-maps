@@ -1,0 +1,264 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "jackson-hole-wyoming",
+  "slug": "jackson-hole",
+  "name": "Jackson Hole",
+  "region": "Rocky Mountains",
+  "state": "Wyoming",
+  "country": "US",
+  "website": "https://www.jacksonhole.com/",
+  "center": [
+    43.597,
+    -110.8542
+  ],
+  "bounds": [
+    -110.90993,
+    43.5565,
+    -110.79847,
+    43.6375
+  ],
+  "timezone": "America/Denver",
+  "projection": {
+    "origin": [
+      43.597,
+      -110.8542
+    ],
+    "metersPerDegree": [
+      111105.5,
+      80747.2
+    ]
+  },
+  "radius_m": 4500,
+  "elevation": {
+    "summit_m": 3175,
+    "base_m": 1926
+  },
+  "stats": {
+    "lifts": 17,
+    "trails": 184,
+    "vertical_m": 1249,
+    "trailLength_km": 105.2,
+    "easy": 24,
+    "intermediate": 69,
+    "advanced": 63,
+    "expert": 28,
+    "glades": 0,
+    "lit": 0,
+    "longestRun_m": 3744
+  },
+  "nightSkiing": {
+    "available": null
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 901,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 2304,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 901,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 1
+    }
+  },
+  "areas": [
+    {
+      "name": "Rendezvous Mountain",
+      "point": [
+        -1367,
+        -15
+      ]
+    },
+    {
+      "name": "Apres Vous",
+      "point": [
+        1856,
+        -1305
+      ]
+    },
+    {
+      "name": "Casper",
+      "point": [
+        1222,
+        -26
+      ]
+    },
+    {
+      "name": "Sublette",
+      "point": [
+        -47,
+        846
+      ]
+    },
+    {
+      "name": "Teton Village",
+      "point": [
+        2151,
+        943
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Jackson Hole",
+      "icon": "peak",
+      "target": [
+        665,
+        63
+      ],
+      "elevation_m": 2700,
+      "eye": [
+        3496,
+        1402,
+        2869
+      ],
+      "width_m": 4066
+    },
+    {
+      "name": "Bridger Center",
+      "icon": "camera",
+      "target": [
+        2012,
+        829
+      ],
+      "eye": [
+        889,
+        520,
+        730
+      ],
+      "labels": [
+        "235170081",
+        "15778675",
+        "15778727",
+        "129586249",
+        "1125559594",
+        "1128082055",
+        "1128082056",
+        "1363486566"
+      ],
+      "readout": [
+        2151,
+        943
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        500,
+        -1500
+      ],
+      "eye": [
+        712,
+        900,
+        -1320
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        383,
+        237
+      ],
+      "eye": [
+        0,
+        6778,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 4404
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        43.59726,
+        -110.87076
+      ],
+      "elevation_m": 3175
+    },
+    "base": {
+      "coordinates": [
+        43.58754,
+        -110.8279
+      ],
+      "elevation_m": 1926
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/RIW/39,145/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KJAC/observations?limit=240",
+      "label": "NWS RIW and Jackson, Jackson Hole Airport"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS",
+      "url": "https://registry.opendata.aws/terrain-tiles/"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS RIW and Jackson, Jackson Hole Airport",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-29T07:19:44.011Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-28T20:36:08Z",
+    "elevation": [
+      "WY_North_Converse_2020_D20 61%",
+      "WY_GrandTetonElkRefuge_2014 39%"
+    ],
+    "warnings": []
+  },
+  "files": {
+    "operations": "operations.sample.json",
+    "weather": "weather.json"
+  }
+}

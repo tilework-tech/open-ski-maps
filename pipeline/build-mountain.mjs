@@ -20,7 +20,7 @@ import { FORMAT, VERSION, encodeGrid } from "../engine/pack.js";
 import { register } from "./lib/catalog.mjs";
 import { resolveConfig } from "./lib/config.mjs";
 import { credits, weather } from "./lib/credits.mjs";
-import { elevationSources } from "./lib/elevation.mjs";
+import { elevationSources, skipSurveys } from "./lib/elevation.mjs";
 import { readJson, readPack, writePack } from "./lib/files.mjs";
 import {
   frameFor,
@@ -40,6 +40,7 @@ import {
   resortQuery,
 } from "./lib/osm.mjs";
 import { sampleOperations } from "./lib/sample.mjs";
+import { structureIds, structures } from "./lib/structures.mjs";
 import { validatePack } from "./lib/validate.mjs";
 import { snapshot, weatherStations } from "./lib/weather.mjs";
 
@@ -330,7 +331,7 @@ async function build() {
   );
 
   const notices = [];
-  const [osm, water, sources, canopy] = await Promise.all([
+  const [osm, water, found, canopy, outlines] = await Promise.all([
     load("map", [frame.bounds, mapQuery(frame.bounds)], () =>
       overpass(mapQuery(frame.bounds)),
     ),
@@ -344,7 +345,14 @@ async function build() {
       elevationSources(frame, config),
     ),
     load("canopy", frame.bounds, () => canopyTiles(frame)),
+    load("structures", [frame.bounds, structureIds(config)], () =>
+      structures(structureIds(config), frame.bounds),
+    ),
   ]);
+  const { unknown, ...reviewed } = skipSurveys(found.lidar, config.skipLidar),
+    sources = { ...found, ...reviewed };
+  for (const name of unknown)
+    notices.push(`config skipLidar names ${name}, which is not a survey here`);
   say(
     `OpenStreetMap: ${osm.elements.length} elements · streams: ${water.length} · 1 m rasters: ${sources.lidar.length}`,
   );
@@ -398,6 +406,7 @@ async function build() {
     frame,
     elements: osm.elements,
     streams: water,
+    structures: outlines,
     elevation: at(raster.dem, 0.25),
     slopeAt: at(raster.slope, 1),
     flagsAt: at(raster.flags, 1),

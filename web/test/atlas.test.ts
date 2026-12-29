@@ -238,7 +238,7 @@ async function withMountains(...added: [string, string, number, number][]) {
   return import('../src/registry')
 }
 const west: [string, string, number, number][] = [
-  ['alta', 'UT', -111.638, 40.588],
+  ['brian-head', 'UT', -112.843, 37.702],
   ['vail', 'CO', -106.355, 39.606],
   ['stevens', 'WA', -121.09, 47.745],
   ['alyeska', 'AK', -149.098, 60.96],

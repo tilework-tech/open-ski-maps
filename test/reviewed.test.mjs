@@ -306,6 +306,9 @@ const counts = [
   ["wisp", 34, 12, 0, 281, 3],
   ["woods-valley", 19, 2, 0, 11, 4],
   ["yawgoo-valley", 14, 4, 0, 76, 3],
+  ["breckenridge", 262, 35, 0, 115, 4],
+  ["snowbird", 214, 14, 1, 150, 6],
+  ["jackson-hole", 184, 17, 0, 92, 5],
 ];
 // Lifts whose model says something about the place.
 const lifts = {
@@ -492,6 +495,21 @@ const lifts = {
   "mount-evergreen": [["Skyline T-Bar Lift", { surface: "t-bar" }]],
   "northern-lights-ski-club": [["Northern Lights T-Bar", { surface: "t-bar" }]],
   "ski-lakeridge": [["Rieky’s Express", { archetype: "six" }]],
+  breckenridge: [
+    ["BreckConnect Gondola", { archetype: "gondola", seats: 8 }],
+    ["Imperial SuperChair", { archetype: "quad", detachable: true }],
+    ["Horseshoe Bowl T-Bar", { surface: "t-bar" }],
+  ],
+  snowbird: [
+    ["Aerial Tram", { archetype: "tram", seats: 125 }],
+    ["Chickadee", { archetype: "quad", seats: 4 }],
+    ["Wilbere", { archetype: "quad", seats: 4 }],
+  ],
+  "jackson-hole": [
+    ["Aerial Tram", { archetype: "tram", seats: 100 }],
+    ["Sublette Quad Chair", { archetype: "quad", detachable: true }],
+    ["Thunder Quad Chair", { archetype: "quad", detachable: true }],
+  ],
 };
 // Every outline and warned route, by count.
 const outlines = {
@@ -563,6 +581,8 @@ const outlines = {
   "mount-pakenham-ski-hill": 12,
   "mont-villa-saguenay": 1,
   "uplands-ski-centre": 1,
+  breckenridge: 21,
+  snowbird: 7,
 };
 const steep = {
   "mt-bachelor": 3,
@@ -754,6 +774,8 @@ const steep = {
   "boston-mills": 55,
   brandywine: 21,
   "snow-trails": 15,
+  snowbird: 13,
+  "jackson-hole": 16,
 };
 const areas = {
   belleayre: ["Belleayre Glades", "Papoose Landing Learning Area"],
@@ -807,6 +829,8 @@ const areas = {
   "appalachian-mountain": ["The Highline"],
   mcintyre: ["Quarry Glades"],
   "val-bialas": ["Jr. Area", "The Glades"],
+  breckenridge: ["Imperial Bowl", "Whale's Tail"],
+  snowbird: ["Pipeline Bowl", "West Baldy"],
 };
 const warnings = {
   attitash: /Managed Nordic trail/,
@@ -906,10 +930,13 @@ const warnings = {
     /Private land · Crosses closed Ossipee Mountain ski area · Do not enter/,
   "spring-mountain":
     /Shared path · Check winter conditions, posted rules and permission/,
+  breckenridge: /Snowshoe and Nordic network · Check pass requirements/,
+  snowbird: /Unpatrolled avalanche terrain/,
+  "jackson-hole": /Gates only · Unpatrolled/,
 };
 
-test("293 mountains are live, and each has its own pack folder", () => {
-  assert.equal(live.length, 293);
+test("296 mountains are live, and each has its own pack folder", () => {
+  assert.equal(live.length, 296);
   assert.deepEqual(live.map((m) => m.slug).sort(), [...slugs].sort());
   assert.deepEqual(
     [...counts.map(([slug]) => slug), "killington"].sort(),
@@ -1125,4 +1152,33 @@ test("a hill beside another ski area shows only its own lifts and runs", () => {
 });
 test("a tow for snow tubing is not a ski lift", () => {
   assert.ok(!load("dry-hill").lifts.some((l) => l.id === "1546783317"));
+});
+test("ski lines beyond the gates are tours, never runs of the resort", () => {
+  const { trails, offmap } = load("jackson-hole");
+  const beyond = offmap.filter((f) => /^Gates only/.test(f.accessLabel ?? ""));
+  assert.ok(beyond.some((f) => f.name === "Rock Springs Bowl"));
+  assert.ok(beyond.some((f) => f.name === "Cody Bowl"));
+  for (const f of beyond) {
+    assert.equal(f.kind, "tour", f.name);
+    assert.ok(f.maxSlope_deg > 0, f.name);
+  }
+  const names = new Set(beyond.map((f) => f.name));
+  assert.deepEqual(
+    trails.filter((t) => names.has(t.name)),
+    [],
+  );
+});
+test("a mountain lake lies level with its shore, not in a pit from a bad survey", () => {
+  // One lidar survey flattened this lake 88 m too low.
+  const { mountain, elevation } = load("snowbird"),
+    { origin, metersPerDegree } = mountain.projection;
+  const x = (-111.61673 - origin[1]) * metersPerDegree[1],
+    z = (origin[0] - 40.55837) * metersPerDegree[0];
+  const shore = [0, 1, 2, 3].map((i) =>
+    elevation(
+      x + 130 * Math.cos((i * Math.PI) / 2),
+      z + 130 * Math.sin((i * Math.PI) / 2),
+    ),
+  );
+  assert.ok(elevation(x, z) > Math.min(...shore) - 10);
 });

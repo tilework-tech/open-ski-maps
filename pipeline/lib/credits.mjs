@@ -1,4 +1,6 @@
 // Credits for the sources a build used. Each license asks for its own wording.
+import { structureIds } from "./structures.mjs";
+
 const surveys = {
   usgs: {
     text: "USGS 3DEP lidar and 3DHP streams",
@@ -35,6 +37,11 @@ export const landCover = {
   url: "https://esa-worldcover.org/",
   license: "CC-BY-4.0",
 };
+export const usaStructures = {
+  text: "Lodge outline from USA Structures, Oak Ridge National Laboratory and FEMA",
+  url: "https://www.arcgis.com/home/item.html?id=0ec8512ad21e4bb987d7e848d14e7e24",
+  license: "CC-BY-4.0",
+};
 export const survey = (provider) => surveys[provider];
 /** The weather service of the country, if we read one. The numbers are estimates from its data. */
 export const weather = (country, station) =>
@@ -57,6 +64,7 @@ export const weather = (country, station) =>
 export function credits(config, stations, report, lidar) {
   const list = [openStreetMap];
   if (report.canopyGap > 0.0005) list.push(landCover);
+  if (structureIds(config).length) list.push(usaStructures);
   if (config.country === "US")
     list.push(
       lidar.length
