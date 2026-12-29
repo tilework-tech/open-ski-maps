@@ -182,6 +182,35 @@ test("five mountains in a row leave nothing behind", async (t) => {
   assert.deepEqual(ui.errors, []);
 });
 
+test("close-up riders move independently of lifts, pause and release their buffers", async (t) => {
+  const ui = await openPage(t);
+  await ui.open("testberg");
+  await ui.set({ time: "Midday", weather: "Clear", layers: { lifts: false } });
+  await ui.page.evaluate(() => window.map.camera(1));
+  await ui.quiet();
+  const draws = () => ui.page.evaluate(() => window.__probe.draws);
+  const paused = await draws();
+  await ui.frames(5);
+  assert.equal(await draws(), paused);
+  await ui.page.emulateMedia({ reducedMotion: "no-preference" });
+  await ui.frames(6);
+  assert.ok((await draws()) > paused, "riders animate on open trails");
+  await ui.page.emulateMedia({ reducedMotion: "reduce" });
+  await ui.frames();
+  const stopped = await draws();
+  await ui.frames(5);
+  assert.equal(await draws(), stopped);
+  await ui.page.emulateMedia({ reducedMotion: "no-preference" });
+  await ui.set({ layers: { trails: false } });
+  await ui.frames(12);
+  const hidden = await draws();
+  await ui.frames(5);
+  assert.equal(await draws(), hidden);
+  await ui.close();
+  assert.equal((await ui.memory()).buffers, 0);
+  assert.deepEqual(ui.errors, []);
+});
+
 test("leaving while the map still prepares things in idle time stops the work", async (t) => {
   const ui = await openPage(t);
   // A lost context records nothing, so watch the calls themselves.

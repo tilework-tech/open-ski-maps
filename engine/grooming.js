@@ -82,11 +82,8 @@ export function groomingField(
 }
 
 export function corduroy(pack) {
-  const bytes = new Uint8Array(side * side * 2),
-    texture = new T.DataTexture(bytes, side, side, T.RGFormat),
+  const ribs = { value: null },
     center = new T.Vector2();
-  texture.magFilter = texture.minFilter = T.LinearFilter;
-  texture.needsUpdate = true;
   let day,
     report,
     runs = [],
@@ -95,7 +92,7 @@ export function corduroy(pack) {
   const enabled = { value: false };
   return {
     uniforms: {
-      ribs: { value: texture },
+      ribs,
       ribCenter: { value: center },
       ribbed: enabled,
     },
@@ -123,11 +120,19 @@ export function corduroy(pack) {
       )
         return;
       center.set(Math.round(x / step) * step, Math.round(z / step) * step);
-      groomingField(runs, excluded, center.x, center.y, bytes);
+      // Overview maps never sample corduroy. Allocate both the field and its
+      // GPU texture on the first close view of a groomed mountain.
+      if (!ribs.value) {
+        const bytes = new Uint8Array(side * side * 2);
+        ribs.value = new T.DataTexture(bytes, side, side, T.RGFormat);
+        ribs.value.magFilter = ribs.value.minFilter = T.LinearFilter;
+      }
+      const texture = ribs.value;
+      groomingField(runs, excluded, center.x, center.y, texture.image.data);
       texture.needsUpdate = ready = true;
     },
     dispose() {
-      texture.dispose();
+      ribs.value?.dispose();
     },
   };
 }
