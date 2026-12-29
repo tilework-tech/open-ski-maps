@@ -140,5 +140,6 @@
       "name": "Snowbird Center",
       "place": "Snowbird Center"
     }
-  ]
+  ],
+  "navigation": true
 }

@@ -70,7 +70,8 @@ export function inspection({
   reveal,
 }) {
   const { $, signal } = ui,
-    { ops, trails, lifts, offmap, places, lodges } = pack,
+    { ops, trails, lifts, places, lodges, navigation } = pack,
+    offmap = state.offered ? pack.offmap : [],
     { elevation, height, cell } = pack,
     labels = [...lodges, ...places];
   const canvas = $("#map"),
@@ -91,7 +92,8 @@ export function inspection({
     start,
     raf;
   const projections = new Map();
-  const visible = (f) => state.layers[routeGroup(f)];
+  const visible = (f) =>
+    f.kind === "track" ? state.layers.tracks : state.shows("routes");
   const book = notebook({
     pack,
     ui,
@@ -303,6 +305,8 @@ export function inspection({
         : []),
       ...(state.layers.lifts ? lifts : []),
       ...offmap.filter(visible),
+      ...(navigation && state.shows("corridors") ? navigation.corridors : []),
+      ...(navigation && state.shows("zones") ? navigation.cutback : []),
     ]) {
       const path = f.type === "lift" && paths?.find((l) => l.lift === f),
         line = path ? sampleLift(path) : sample(f);
@@ -338,6 +342,24 @@ export function inspection({
       engine().focus((x + a) / 2, (z + b) / 2, true);
     } else engine().focus(x, z, false);
   }
+  /** Buttons that fly to the top, the bottom or all of a line. */
+  function actions(f) {
+    const row = node("div", "");
+    row.className = "actions";
+    for (const action of f.area ? ["Full"] : ["Top", "Bottom", "Full"]) {
+      const b = node("button", action);
+      b.setAttribute("aria-label", action);
+      b.setAttribute("aria-keyshortcuts", action[0]);
+      b.append(node("kbd", action[0]));
+      b.onclick = () => {
+        for (const opt of row.children)
+          opt.setAttribute("aria-pressed", String(opt === b));
+        engine().jump(f, action);
+      };
+      row.append(b);
+    }
+    card.append(row);
+  }
   function show(f, x, y, lock = false) {
     pinned = lock;
     place = [x, y];
@@ -371,7 +393,31 @@ export function inspection({
       btn.onclick = clear;
       card.append(btn);
     }
-    if (f.type === "offmap" || f.type === "pin") {
+    if (f.type === "corridor") {
+      row("small", "Computed terrain corridor (canopy + slope)");
+      row("h3", "Computed ski line");
+      row(
+        "p",
+        [
+          (f.length_m / 1609.34).toFixed(2) + " mi",
+          feet(f.drop_m) + " drop",
+          f.slope_deg + "° average",
+          f.maxSlope_deg + "° steepest",
+        ].join(" · "),
+      );
+      row("p", Math.round(f.cover * 100) + "% under trees, seen from above");
+      const warnings = [
+        f.hike && "Reaching the top takes a climb from the lifts.",
+        f.brook && "It crosses a mapped brook, which can be open.",
+        f.maxSlope_deg >= 30 && "Slopes of 30° and more can avalanche.",
+      ].filter(Boolean);
+      if (warnings.length) row("p", warnings.join(" "));
+      row(
+        "p",
+        "Not a run, and not patrolled, marked or checked by anyone. Brush, drops and closures do not show from above. Check with ski patrol and the avalanche forecast, carry rescue gear and rely on yourself.",
+      );
+      if (lock) actions(f);
+    } else if (f.type === "offmap" || f.type === "pin") {
       if (lock && ui.width() < 700) engine().inset?.(true, 0.19);
       const label =
         f.type === "pin"
@@ -537,21 +583,7 @@ export function inspection({
           };
           card.append(revealLine);
         }
-        const actions = node("div", "");
-        actions.className = "actions";
-        for (const action of f.area ? ["Full"] : ["Top", "Bottom", "Full"]) {
-          const b = node("button", action);
-          b.setAttribute("aria-label", action);
-          b.setAttribute("aria-keyshortcuts", action[0]);
-          b.append(node("kbd", action[0]));
-          b.onclick = () => {
-            for (const opt of actions.children)
-              opt.setAttribute("aria-pressed", String(opt === b));
-            engine().jump(f, action);
-          };
-          actions.append(b);
-        }
-        card.append(actions);
+        actions(f);
         book.attach(card, f);
       }
     }
@@ -619,6 +651,8 @@ export function inspection({
       );
       if (place) return place;
     }
+    if (found?.type === "cutback")
+      return "Cut-back line · Below it, the way out is a climb";
     if (found) return found;
     if (hit && state.layers.steepness) {
       const k = pack.flags[cell(...hit)];
@@ -630,6 +664,12 @@ export function inspection({
             : k & 2
               ? "Over 38°"
               : "Over 32°";
+    }
+    if (hit && navigation && state.shows("zones")) {
+      const { zone } = navigation.at(...hit);
+      if (zone === "hike-in")
+        return "Hike in · No lift glides here, but you can glide out";
+      if (zone !== "clear") return "Hike out · No glide back to a lift";
     }
     if (hit)
       for (const f of projections.keys())
@@ -713,10 +753,16 @@ export function inspection({
     results = $("#results");
   /** Fly to a feature and pin its card, switching on its layer if needed. */
   function open(f) {
+    if (["offmap", "corridor"].includes(f.type) && !state.offered) return false;
     close();
-    if (f.type === "offmap" && !visible(f)) enable(f);
+    if (
+      (f.type === "offmap" && !visible(f)) ||
+      (f.type === "corridor" && !state.shows("corridors"))
+    )
+      enable(f);
     if (f.type !== "lodge") focus(f);
     show(f, 0, 0, true);
+    return true;
   }
   function list() {
     const query = search.value.toLowerCase().trim().replaceAll("–", "-");

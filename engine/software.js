@@ -1,6 +1,7 @@
 import { endpoints } from "./navigation.js";
 import { paintCover } from "./cover.js";
 import { clamp } from "./pack.js";
+import { tintsAt } from "./sidecountry.js";
 
 /** North-up relief on a 2D canvas, for browsers without WebGL 2. */
 export function software(canvas, state, place, pack, ui) {
@@ -102,7 +103,15 @@ export function software(canvas, state, place, pack, ui) {
           [149, 177, 196],
           [233, 248, 255],
         ][state.style];
-      const warn = state.layers.steepness && flags[i];
+      const warn = state.layers.steepness && flags[i],
+        { wood, zone } = pack.navigation
+          ? tintsAt(pack.navigation, i, state)
+          : {},
+        tint = (tone, color, j) =>
+          color
+            ? tone * (1 - color[3]) +
+              color[j] * 255 * color[3] * (0.5 + 0.5 * light)
+            : tone;
       d.set(
         warn
           ? warn & 8
@@ -121,9 +130,14 @@ export function software(canvas, state, place, pack, ui) {
                 state.sky.veil *
                   0.54 *
                   clamp((h[i] * demScale - pack.base) / pack.vertical - 0.12);
-              return (
-                base * (1 - over) +
-                over * (state.style === 3 ? [57, 73, 108] : [182, 200, 215])[j]
+              // Clouds and fog lie over the trees, but never over a warning.
+              const sky = (state.style === 3 ? [57, 73, 108] : [182, 200, 215])[
+                j
+              ];
+              return tint(
+                tint(base, wood, j) * (1 - over) + over * sky,
+                zone,
+                j,
               );
             }),
         i * 4,

@@ -270,5 +270,12 @@
     "operations": "operations.sample.json",
     "weather": "weather.json"
   },
-  "website": "https://mont-sainte-anne.com/en/"
+  "website": "https://mont-sainte-anne.com/en/",
+  "backcountry": {
+    "available": true,
+    "because": [
+      "3 mapped ski routes, up to 601 m of descent",
+      "a continuous slope of 572 m and 77 ha off the runs"
+    ]
+  }
 }

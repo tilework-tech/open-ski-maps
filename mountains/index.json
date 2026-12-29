@@ -14,7 +14,8 @@
     "lifts": 21,
     "glades": true,
     "night": false,
-    "source": "https://openskimap.org/?obj=ac774efde21231d04a2cd3a7b6cfd380dfcb4bef"
+    "source": "https://openskimap.org/?obj=ac774efde21231d04a2cd3a7b6cfd380dfcb4bef",
+    "backcountry": true
   },
   {
     "slug": "pico",
@@ -31,7 +32,8 @@
     "lifts": 5,
     "glades": true,
     "night": false,
-    "source": "https://openskimap.org/?obj=5263141e47dd13bf5e7529ecdeb1d1f61aecb0ae"
+    "source": "https://openskimap.org/?obj=5263141e47dd13bf5e7529ecdeb1d1f61aecb0ae",
+    "backcountry": true
   },
   {
     "slug": "okemo",
@@ -48,7 +50,8 @@
     "lifts": 21,
     "glades": true,
     "night": false,
-    "source": "https://openskimap.org/?obj=d4448911efd5d54eb529fc721be379ebee786c8f"
+    "source": "https://openskimap.org/?obj=d4448911efd5d54eb529fc721be379ebee786c8f",
+    "backcountry": true
   },
   {
     "slug": "saskadena-six",
@@ -65,7 +68,8 @@
     "lifts": 2,
     "glades": true,
     "night": false,
-    "source": "https://openskimap.org/?obj=8966d0ea45002cbef23efd6b912df21d0e428822"
+    "source": "https://openskimap.org/?obj=8966d0ea45002cbef23efd6b912df21d0e428822",
+    "backcountry": false
   },
   {
     "slug": "middlebury-snow-bowl",
@@ -82,7 +86,8 @@
     "lifts": 4,
     "glades": true,
     "night": true,
-    "source": "https://openskimap.org/?obj=0589077799a0fce5af4bc382569b143114eafd5f"
+    "source": "https://openskimap.org/?obj=0589077799a0fce5af4bc382569b143114eafd5f",
+    "backcountry": true
   },
   {
     "slug": "bromley",
@@ -99,7 +104,8 @@
     "lifts": 8,
     "glades": true,
     "night": false,
-    "source": "https://openskimap.org/?obj=fa16a61731235c3921ea61bc374d44f3f8fd8f78"
+    "source": "https://openskimap.org/?obj=fa16a61731235c3921ea61bc374d44f3f8fd8f78",
+    "backcountry": true
   },
   {
     "slug": "magic-mountain",
@@ -119,7 +125,8 @@
     "lifts": 5,
     "glades": true,
     "night": false,
-    "source": "https://openskimap.org/?obj=b46091ab4d973392d23af15f0bd86f684c91bae2"
+    "source": "https://openskimap.org/?obj=b46091ab4d973392d23af15f0bd86f684c91bae2",
+    "backcountry": true
   },
   {
     "slug": "sugarbush",
@@ -136,7 +143,8 @@
     "lifts": 16,
     "glades": true,
     "night": false,
-    "source": "https://openskimap.org/?obj=51088afbd7eaf31cf6e677c0b2b6e3ca621754ba"
+    "source": "https://openskimap.org/?obj=51088afbd7eaf31cf6e677c0b2b6e3ca621754ba",
+    "backcountry": true
   },
   {
     "slug": "stratton",
@@ -153,7 +161,8 @@
     "lifts": 16,
     "glades": true,
     "night": false,
-    "source": "https://openskimap.org/?obj=29d4f3257670a7a1101c27d7df60cb103d5dcd6c"
+    "source": "https://openskimap.org/?obj=29d4f3257670a7a1101c27d7df60cb103d5dcd6c",
+    "backcountry": true
   },
   {
     "slug": "mad-river-glen",
@@ -170,7 +179,8 @@
     "lifts": 5,
     "glades": true,
     "night": false,
-    "source": "https://openskimap.org/?obj=556e089aeadb5ea6194bd0456cb5548a0fa22bd6"
+    "source": "https://openskimap.org/?obj=556e089aeadb5ea6194bd0456cb5548a0fa22bd6",
+    "backcountry": true
   },
   {
     "slug": "mount-snow",
@@ -187,7 +197,8 @@
     "lifts": 19,
     "glades": true,
     "night": false,
-    "source": "https://openskimap.org/?obj=74dd4473e21693f4e2d2fdfb66ed5eee9493d4cc"
+    "source": "https://openskimap.org/?obj=74dd4473e21693f4e2d2fdfb66ed5eee9493d4cc",
+    "backcountry": true
   },
   {
     "slug": "bolton-valley",
@@ -204,7 +215,8 @@
     "lifts": 6,
     "glades": true,
     "night": true,
-    "source": "https://openskimap.org/?obj=58a8eaf51064587c7b2426a3dcebae8e185bb78b"
+    "source": "https://openskimap.org/?obj=58a8eaf51064587c7b2426a3dcebae8e185bb78b",
+    "backcountry": true
   },
   {
     "slug": "stowe",
@@ -221,7 +233,8 @@
     "lifts": 12,
     "glades": true,
     "night": false,
-    "source": "https://openskimap.org/?obj=250dde2234669632d4f5d31783530c50b53ec9b4"
+    "source": "https://openskimap.org/?obj=250dde2234669632d4f5d31783530c50b53ec9b4",
+    "backcountry": true
   },
   {
     "slug": "smugglers-notch",
@@ -238,7 +251,8 @@
     "lifts": 9,
     "glades": true,
     "night": false,
-    "source": "https://openskimap.org/?obj=4e33ba5d0c4bb24ebff1c1270b9d8ec5f86f3f92"
+    "source": "https://openskimap.org/?obj=4e33ba5d0c4bb24ebff1c1270b9d8ec5f86f3f92",
+    "backcountry": true
   },
   {
     "slug": "loon",
@@ -255,7 +269,8 @@
     "lifts": 11,
     "glades": true,
     "night": false,
-    "source": "https://openskimap.org/?obj=84db66751dfc13969441d94cb66617193fe7407d"
+    "source": "https://openskimap.org/?obj=84db66751dfc13969441d94cb66617193fe7407d",
+    "backcountry": true
   },
   {
     "slug": "cannon",
@@ -272,7 +287,8 @@
     "lifts": 9,
     "glades": true,
     "night": false,
-    "source": "https://openskimap.org/?obj=fc60aa0866f0d633caaf1891d089663d53d43ab4"
+    "source": "https://openskimap.org/?obj=fc60aa0866f0d633caaf1891d089663d53d43ab4",
+    "backcountry": true
   },
   {
     "slug": "waterville-valley",
@@ -289,7 +305,8 @@
     "lifts": 10,
     "glades": true,
     "night": false,
-    "source": "https://openskimap.org/?obj=48eb377ddfe9e682fba0d64818a5d9a082a33117"
+    "source": "https://openskimap.org/?obj=48eb377ddfe9e682fba0d64818a5d9a082a33117",
+    "backcountry": true
   },
   {
     "slug": "bretton-woods",
@@ -306,7 +323,8 @@
     "lifts": 9,
     "glades": true,
     "night": true,
-    "source": "https://openskimap.org/?obj=92fcb6dd76ddb1d1b1374e2d308a6f4939d46817"
+    "source": "https://openskimap.org/?obj=92fcb6dd76ddb1d1b1374e2d308a6f4939d46817",
+    "backcountry": true
   },
   {
     "slug": "whiteface",
@@ -323,7 +341,8 @@
     "lifts": 11,
     "glades": true,
     "night": false,
-    "source": "https://openskimap.org/?obj=d8b3d7d48706c9ce19bd6ba147c156ae89574ad8"
+    "source": "https://openskimap.org/?obj=d8b3d7d48706c9ce19bd6ba147c156ae89574ad8",
+    "backcountry": true
   },
   {
     "slug": "jay-peak",
@@ -340,7 +359,8 @@
     "lifts": 9,
     "glades": true,
     "night": false,
-    "source": "https://openskimap.org/?obj=e1a32fce69402dd1c018c22b0216990d077531fa"
+    "source": "https://openskimap.org/?obj=e1a32fce69402dd1c018c22b0216990d077531fa",
+    "backcountry": true
   },
   {
     "slug": "sugarloaf",
@@ -357,7 +377,8 @@
     "lifts": 14,
     "glades": true,
     "night": false,
-    "source": "https://openskimap.org/?obj=ba6f009c039cdf1008684fbf790a3fef14ec068a"
+    "source": "https://openskimap.org/?obj=ba6f009c039cdf1008684fbf790a3fef14ec068a",
+    "backcountry": true
   },
   {
     "slug": "burke",
@@ -377,7 +398,8 @@
     "lifts": 5,
     "glades": true,
     "night": false,
-    "source": "https://openskimap.org/?obj=78dff31bfb6ad8ca4aff38c381f44a301e7e765b"
+    "source": "https://openskimap.org/?obj=78dff31bfb6ad8ca4aff38c381f44a301e7e765b",
+    "backcountry": true
   },
   {
     "slug": "cochrans",
@@ -392,9 +414,10 @@
     "vertical": 321,
     "trails": 8,
     "lifts": 3,
-    "glades": true,
+    "glades": false,
     "night": false,
-    "source": "https://openskimap.org/?obj=a831062068f3e8869567b4e0bd0393ac431c8c46"
+    "source": "https://openskimap.org/?obj=a831062068f3e8869567b4e0bd0393ac431c8c46",
+    "backcountry": false
   },
   {
     "slug": "mount-sunapee",
@@ -411,7 +434,8 @@
     "lifts": 8,
     "glades": true,
     "night": false,
-    "source": "https://openskimap.org/?obj=8107ea0d4b45b275d05b6566e2cf37be111e1ff7"
+    "source": "https://openskimap.org/?obj=8107ea0d4b45b275d05b6566e2cf37be111e1ff7",
+    "backcountry": true
   },
   {
     "slug": "cranmore",
@@ -428,7 +452,8 @@
     "lifts": 7,
     "glades": true,
     "night": true,
-    "source": "https://openskimap.org/?obj=0ca8f9b88fbe461e372112f839f21ba8d01e27af"
+    "source": "https://openskimap.org/?obj=0ca8f9b88fbe461e372112f839f21ba8d01e27af",
+    "backcountry": true
   },
   {
     "slug": "wildcat",
@@ -445,7 +470,8 @@
     "lifts": 4,
     "glades": true,
     "night": false,
-    "source": "https://openskimap.org/?obj=0df6f2636ac79f4cfabf19a4d6954d6b8e00d01a"
+    "source": "https://openskimap.org/?obj=0df6f2636ac79f4cfabf19a4d6954d6b8e00d01a",
+    "backcountry": true
   },
   {
     "slug": "attitash",
@@ -462,7 +488,8 @@
     "lifts": 8,
     "glades": true,
     "night": true,
-    "source": "https://openskimap.org/?obj=513237f93d127ca8e5cdbcd527ac3c99cef7c6ed"
+    "source": "https://openskimap.org/?obj=513237f93d127ca8e5cdbcd527ac3c99cef7c6ed",
+    "backcountry": true
   },
   {
     "slug": "gunstock",
@@ -479,7 +506,8 @@
     "lifts": 6,
     "glades": true,
     "night": true,
-    "source": "https://openskimap.org/?obj=cefd1da1b8fdb384a00984e693f0726d403ddbf1"
+    "source": "https://openskimap.org/?obj=cefd1da1b8fdb384a00984e693f0726d403ddbf1",
+    "backcountry": true
   },
   {
     "slug": "ragged-mountain",
@@ -496,7 +524,8 @@
     "lifts": 5,
     "glades": true,
     "night": false,
-    "source": "https://openskimap.org/?obj=79a1940e13ccae5bf38fb38169f1a70236b06eec"
+    "source": "https://openskimap.org/?obj=79a1940e13ccae5bf38fb38169f1a70236b06eec",
+    "backcountry": true
   },
   {
     "slug": "pats-peak",
@@ -513,7 +542,8 @@
     "lifts": 11,
     "glades": true,
     "night": true,
-    "source": "https://openskimap.org/?obj=e43e8b6f95fd0fa7b449d11bdd0aa0df2a18915a"
+    "source": "https://openskimap.org/?obj=e43e8b6f95fd0fa7b449d11bdd0aa0df2a18915a",
+    "backcountry": false
   },
   {
     "slug": "crotched-mountain",
@@ -530,7 +560,8 @@
     "lifts": 5,
     "glades": true,
     "night": true,
-    "source": "https://openskimap.org/?obj=414efa2c476272bdab8a3fa83688a01a1b3b3600"
+    "source": "https://openskimap.org/?obj=414efa2c476272bdab8a3fa83688a01a1b3b3600",
+    "backcountry": false
   },
   {
     "slug": "dartmouth-skiway",
@@ -547,7 +578,8 @@
     "lifts": 4,
     "glades": true,
     "night": false,
-    "source": "https://openskimap.org/?obj=85d62e305294135550ef07bdfbb7094ec1d9862c"
+    "source": "https://openskimap.org/?obj=85d62e305294135550ef07bdfbb7094ec1d9862c",
+    "backcountry": true
   },
   {
     "slug": "sunday-river",
@@ -564,7 +596,8 @@
     "lifts": 20,
     "glades": true,
     "night": true,
-    "source": "https://openskimap.org/?obj=54bceeb62ccd2209e50b8dc7e06b8daa1727ce34"
+    "source": "https://openskimap.org/?obj=54bceeb62ccd2209e50b8dc7e06b8daa1727ce34",
+    "backcountry": true
   },
   {
     "slug": "saddleback",
@@ -584,7 +617,8 @@
     "lifts": 5,
     "glades": true,
     "night": false,
-    "source": "https://openskimap.org/?obj=02977acc39c35bef4a956c76fe455121d13c25eb"
+    "source": "https://openskimap.org/?obj=02977acc39c35bef4a956c76fe455121d13c25eb",
+    "backcountry": true
   },
   {
     "slug": "pleasant-mountain",
@@ -601,7 +635,8 @@
     "lifts": 5,
     "glades": true,
     "night": true,
-    "source": "https://openskimap.org/?obj=b79de3aab3b6117aa25e77138ed762ac3a38aa08"
+    "source": "https://openskimap.org/?obj=b79de3aab3b6117aa25e77138ed762ac3a38aa08",
+    "backcountry": true
   },
   {
     "slug": "mount-abram",
@@ -618,7 +653,8 @@
     "lifts": 4,
     "glades": true,
     "night": false,
-    "source": "https://openskimap.org/?obj=5e39ee03c92ff9381445a5956d47332e8182cddc"
+    "source": "https://openskimap.org/?obj=5e39ee03c92ff9381445a5956d47332e8182cddc",
+    "backcountry": false
   },
   {
     "slug": "gore",
@@ -638,7 +674,8 @@
     "lifts": 14,
     "glades": true,
     "night": true,
-    "source": "https://openskimap.org/?obj=e1f84d1db6400792fab6a62ebce29f661bc4a128"
+    "source": "https://openskimap.org/?obj=e1f84d1db6400792fab6a62ebce29f661bc4a128",
+    "backcountry": true
   },
   {
     "slug": "hunter-mountain",
@@ -658,7 +695,8 @@
     "lifts": 10,
     "glades": true,
     "night": false,
-    "source": "https://openskimap.org/?obj=0220b9172bf819d9b5fbd07c2f2218a8cfabb864"
+    "source": "https://openskimap.org/?obj=0220b9172bf819d9b5fbd07c2f2218a8cfabb864",
+    "backcountry": true
   },
   {
     "slug": "belleayre",
@@ -675,7 +713,8 @@
     "lifts": 8,
     "glades": true,
     "night": false,
-    "source": "https://openskimap.org/?obj=f16be64558f5124a26f4797260671c96ad2fde8b"
+    "source": "https://openskimap.org/?obj=f16be64558f5124a26f4797260671c96ad2fde8b",
+    "backcountry": true
   },
   {
     "slug": "windham-mountain",
@@ -690,9 +729,10 @@
     "vertical": 1417,
     "trails": 54,
     "lifts": 10,
-    "glades": true,
+    "glades": false,
     "night": false,
-    "source": "https://openskimap.org/?obj=9f11458d1b9a3f6758ba74fd6c9d8ac938c37d60"
+    "source": "https://openskimap.org/?obj=9f11458d1b9a3f6758ba74fd6c9d8ac938c37d60",
+    "backcountry": false
   },
   {
     "slug": "plattekill",
@@ -709,7 +749,8 @@
     "lifts": 2,
     "glades": true,
     "night": false,
-    "source": "https://openskimap.org/?obj=82a945a89a3b8d7e65aebd5c29fdc3f009c3dbff"
+    "source": "https://openskimap.org/?obj=82a945a89a3b8d7e65aebd5c29fdc3f009c3dbff",
+    "backcountry": false
   },
   {
     "slug": "jiminy-peak",
@@ -726,7 +767,8 @@
     "lifts": 8,
     "glades": true,
     "night": true,
-    "source": "https://openskimap.org/?obj=c72edda705173b26fcdc210933239a43de5fc7b9"
+    "source": "https://openskimap.org/?obj=c72edda705173b26fcdc210933239a43de5fc7b9",
+    "backcountry": false
   },
   {
     "slug": "berkshire-east",
@@ -743,7 +785,8 @@
     "lifts": 6,
     "glades": true,
     "night": true,
-    "source": "https://openskimap.org/?obj=67e7df96a02813bdeb573bf9e852ab856505192e"
+    "source": "https://openskimap.org/?obj=67e7df96a02813bdeb573bf9e852ab856505192e",
+    "backcountry": true
   },
   {
     "slug": "wachusett-mountain",
@@ -761,9 +804,10 @@
     "vertical": 937,
     "trails": 38,
     "lifts": 8,
-    "glades": true,
+    "glades": false,
     "night": true,
-    "source": "https://openskimap.org/?obj=4e00c4f2d352eea64e0aacf21a79040af75d7e73"
+    "source": "https://openskimap.org/?obj=4e00c4f2d352eea64e0aacf21a79040af75d7e73",
+    "backcountry": false
   },
   {
     "slug": "ski-butternut",
@@ -778,9 +822,10 @@
     "vertical": 934,
     "trails": 20,
     "lifts": 10,
-    "glades": true,
+    "glades": false,
     "night": false,
-    "source": "https://openskimap.org/?obj=693e9c8d76f05e298edc758bb6c41d7879498a1f"
+    "source": "https://openskimap.org/?obj=693e9c8d76f05e298edc758bb6c41d7879498a1f",
+    "backcountry": false
   },
   {
     "slug": "bousquet-mountain",
@@ -797,7 +842,8 @@
     "lifts": 3,
     "glades": true,
     "night": true,
-    "source": "https://openskimap.org/?obj=031a23bc9ebb837beed75b7c4237a2d966bb1684"
+    "source": "https://openskimap.org/?obj=031a23bc9ebb837beed75b7c4237a2d966bb1684",
+    "backcountry": false
   },
   {
     "slug": "mohawk-mountain",
@@ -814,7 +860,8 @@
     "lifts": 7,
     "glades": false,
     "night": false,
-    "source": "https://openskimap.org/?obj=6092f3086c206feb2645543b0e5283b23754e8b8"
+    "source": "https://openskimap.org/?obj=6092f3086c206feb2645543b0e5283b23754e8b8",
+    "backcountry": false
   },
   {
     "slug": "yawgoo-valley",
@@ -831,7 +878,8 @@
     "lifts": 4,
     "glades": false,
     "night": false,
-    "source": "https://openskimap.org/?obj=1cc41cdd374a6e09a02fda34cfa2dd62dec704ff"
+    "source": "https://openskimap.org/?obj=1cc41cdd374a6e09a02fda34cfa2dd62dec704ff",
+    "backcountry": false
   },
   {
     "slug": "ski-sundown",
@@ -848,7 +896,8 @@
     "lifts": 5,
     "glades": false,
     "night": false,
-    "source": "https://openskimap.org/?obj=8e22fd1aad88b5e263f01a4e6a96a5c1382299e8"
+    "source": "https://openskimap.org/?obj=8e22fd1aad88b5e263f01a4e6a96a5c1382299e8",
+    "backcountry": false
   },
   {
     "slug": "mont-tremblant",
@@ -865,7 +914,8 @@
     "lifts": 15,
     "glades": true,
     "night": true,
-    "source": "https://openskimap.org/?obj=b7cad93e857de92335debf15f4d0bfe9a04f4d1b"
+    "source": "https://openskimap.org/?obj=b7cad93e857de92335debf15f4d0bfe9a04f4d1b",
+    "backcountry": true
   },
   {
     "slug": "mont-orford",
@@ -882,7 +932,8 @@
     "lifts": 8,
     "glades": true,
     "night": false,
-    "source": "https://openskimap.org/?obj=443f083a450bb1a2f3beb7248d51c7c195c55a97"
+    "source": "https://openskimap.org/?obj=443f083a450bb1a2f3beb7248d51c7c195c55a97",
+    "backcountry": true
   },
   {
     "slug": "mont-sutton",
@@ -899,7 +950,8 @@
     "lifts": 6,
     "glades": true,
     "night": false,
-    "source": "https://openskimap.org/?obj=67b5c6852f920dd04961d91ab13aa83a9b47c255"
+    "source": "https://openskimap.org/?obj=67b5c6852f920dd04961d91ab13aa83a9b47c255",
+    "backcountry": true
   },
   {
     "slug": "bromont",
@@ -916,7 +968,8 @@
     "lifts": 11,
     "glades": true,
     "night": true,
-    "source": "https://openskimap.org/?obj=a87ccf8c2949bc2ea5db0cf94c7c95fa6da0c874"
+    "source": "https://openskimap.org/?obj=a87ccf8c2949bc2ea5db0cf94c7c95fa6da0c874",
+    "backcountry": true
   },
   {
     "slug": "owls-head",
@@ -933,7 +986,8 @@
     "lifts": 6,
     "glades": true,
     "night": false,
-    "source": "https://openskimap.org/?obj=bf2acdeaa2a1f3d3bd04ac406819c73b6165a33c"
+    "source": "https://openskimap.org/?obj=bf2acdeaa2a1f3d3bd04ac406819c73b6165a33c",
+    "backcountry": true
   },
   {
     "slug": "mont-sainte-anne",
@@ -950,7 +1004,8 @@
     "lifts": 9,
     "glades": true,
     "night": true,
-    "source": "https://openskimap.org/?obj=c3223bf0f420e74e051ce4b09ea498c8dd80c847"
+    "source": "https://openskimap.org/?obj=c3223bf0f420e74e051ce4b09ea498c8dd80c847",
+    "backcountry": true
   },
   {
     "slug": "le-massif",
@@ -967,7 +1022,8 @@
     "lifts": 9,
     "glades": true,
     "night": false,
-    "source": "https://openskimap.org/?obj=ef6c8dc160b9330d799cf95bf76ae29b58d33c5c"
+    "source": "https://openskimap.org/?obj=ef6c8dc160b9330d799cf95bf76ae29b58d33c5c",
+    "backcountry": true
   },
   {
     "slug": "sommet-saint-sauveur",
@@ -984,7 +1040,8 @@
     "lifts": 9,
     "glades": true,
     "night": true,
-    "source": "https://openskimap.org/?obj=78ac27731bb078db310933e9828665ca59858de2"
+    "source": "https://openskimap.org/?obj=78ac27731bb078db310933e9828665ca59858de2",
+    "backcountry": false
   },
   {
     "slug": "mont-blanc",
@@ -1001,7 +1058,8 @@
     "lifts": 7,
     "glades": true,
     "night": true,
-    "source": "https://openskimap.org/?obj=9ba1da0fcaef1c5a5d1ced87bfe780e1a4c6cc78"
+    "source": "https://openskimap.org/?obj=9ba1da0fcaef1c5a5d1ced87bfe780e1a4c6cc78",
+    "backcountry": false
   },
   {
     "slug": "black-mountain",
@@ -1018,7 +1076,8 @@
     "lifts": 5,
     "glades": true,
     "night": false,
-    "source": "https://openskimap.org/?obj=79a1ebea9bb231f8530b4764afc74ab3ef061c24"
+    "source": "https://openskimap.org/?obj=79a1ebea9bb231f8530b4764afc74ab3ef061c24",
+    "backcountry": true
   },
   {
     "slug": "tenney",
@@ -1035,7 +1094,8 @@
     "lifts": 4,
     "glades": true,
     "night": false,
-    "source": "https://openskimap.org/?obj=7d26be88853e89f3377b2050201f439ebe390a0d"
+    "source": "https://openskimap.org/?obj=7d26be88853e89f3377b2050201f439ebe390a0d",
+    "backcountry": true
   },
   {
     "slug": "king-pine",
@@ -1050,9 +1110,10 @@
     "vertical": 328,
     "trails": 17,
     "lifts": 5,
-    "glades": true,
+    "glades": false,
     "night": false,
-    "source": "https://openskimap.org/?obj=686d876607619cc6e0181728511173270b7429c8"
+    "source": "https://openskimap.org/?obj=686d876607619cc6e0181728511173270b7429c8",
+    "backcountry": false
   },
   {
     "slug": "whaleback-mountain",
@@ -1069,7 +1130,8 @@
     "lifts": 5,
     "glades": true,
     "night": true,
-    "source": "https://openskimap.org/?obj=c8c26f11a3b39a1171cc899d67435d90c997e76e"
+    "source": "https://openskimap.org/?obj=c8c26f11a3b39a1171cc899d67435d90c997e76e",
+    "backcountry": false
   },
   {
     "slug": "catamount",
@@ -1086,7 +1148,8 @@
     "lifts": 7,
     "glades": false,
     "night": false,
-    "source": "https://openskimap.org/?obj=cb083bf97c150cb981c781367693cfc615b98d51"
+    "source": "https://openskimap.org/?obj=cb083bf97c150cb981c781367693cfc615b98d51",
+    "backcountry": false
   },
   {
     "slug": "titus-mountain",
@@ -1103,7 +1166,8 @@
     "lifts": 8,
     "glades": true,
     "night": true,
-    "source": "https://openskimap.org/?obj=30bdb26aafeede97f796dd60b7fd2c735c4eb778"
+    "source": "https://openskimap.org/?obj=30bdb26aafeede97f796dd60b7fd2c735c4eb778",
+    "backcountry": true
   },
   {
     "slug": "west-mountain",
@@ -1120,7 +1184,8 @@
     "lifts": 6,
     "glades": false,
     "night": false,
-    "source": "https://openskimap.org/?obj=9aa9eb2e7e4946a91f4fef6e021de4cc353742df"
+    "source": "https://openskimap.org/?obj=9aa9eb2e7e4946a91f4fef6e021de4cc353742df",
+    "backcountry": false
   },
   {
     "slug": "blue",
@@ -1135,9 +1200,10 @@
     "vertical": 1083,
     "trails": 39,
     "lifts": 13,
-    "glades": true,
+    "glades": false,
     "night": true,
-    "source": "https://openskimap.org/?obj=4bca16dce4783e4eab06c9a39ee02168c67ca488"
+    "source": "https://openskimap.org/?obj=4bca16dce4783e4eab06c9a39ee02168c67ca488",
+    "backcountry": false
   },
   {
     "slug": "camelback",
@@ -1154,7 +1220,8 @@
     "lifts": 11,
     "glades": false,
     "night": true,
-    "source": "https://openskimap.org/?obj=f34b05b63db9dcbcc7e3ba106a82072ec6a197f9"
+    "source": "https://openskimap.org/?obj=f34b05b63db9dcbcc7e3ba106a82072ec6a197f9",
+    "backcountry": false
   },
   {
     "slug": "elk-mountain",
@@ -1169,9 +1236,10 @@
     "vertical": 922,
     "trails": 30,
     "lifts": 7,
-    "glades": true,
+    "glades": false,
     "night": true,
-    "source": "https://openskimap.org/?obj=6be6628be711e925f71a19ff354cdd0acc2e9220"
+    "source": "https://openskimap.org/?obj=6be6628be711e925f71a19ff354cdd0acc2e9220",
+    "backcountry": false
   },
   {
     "slug": "black-mountain-of-maine",
@@ -1188,7 +1256,8 @@
     "lifts": 3,
     "glades": true,
     "night": false,
-    "source": "https://openskimap.org/?obj=3e195ef86e8d0357faac23bea3775f9af661d8d5"
+    "source": "https://openskimap.org/?obj=3e195ef86e8d0357faac23bea3775f9af661d8d5",
+    "backcountry": true
   },
   {
     "slug": "camden-snow-bowl",
@@ -1205,7 +1274,8 @@
     "lifts": 4,
     "glades": true,
     "night": false,
-    "source": "https://openskimap.org/?obj=217767f4b5f73eb3d4c1ab7f5084952516bf912e"
+    "source": "https://openskimap.org/?obj=217767f4b5f73eb3d4c1ab7f5084952516bf912e",
+    "backcountry": true
   },
   {
     "slug": "greek-peak",
@@ -1222,7 +1292,8 @@
     "lifts": 9,
     "glades": true,
     "night": true,
-    "source": "https://openskimap.org/?obj=7562c396d81596d2faea3f12adbb2ca323603642"
+    "source": "https://openskimap.org/?obj=7562c396d81596d2faea3f12adbb2ca323603642",
+    "backcountry": false
   },
   {
     "slug": "mountain-creek",
@@ -1239,7 +1310,8 @@
     "lifts": 11,
     "glades": true,
     "night": true,
-    "source": "https://openskimap.org/?obj=1925d141bfd550bffbf608b766ebb3bed43eaa48"
+    "source": "https://openskimap.org/?obj=1925d141bfd550bffbf608b766ebb3bed43eaa48",
+    "backcountry": false
   },
   {
     "slug": "station-touristique-stoneham",
@@ -1256,7 +1328,8 @@
     "lifts": 6,
     "glades": true,
     "night": true,
-    "source": "https://openskimap.org/?obj=be5907f3a0e595753c3c944ee9f9957d9a2cd11d"
+    "source": "https://openskimap.org/?obj=be5907f3a0e595753c3c944ee9f9957d9a2cd11d",
+    "backcountry": true
   },
   {
     "slug": "bristol-mountain",
@@ -1271,9 +1344,10 @@
     "vertical": 1142,
     "trails": 40,
     "lifts": 6,
-    "glades": true,
+    "glades": false,
     "night": true,
-    "source": "https://openskimap.org/?obj=69a316b32d68d678d82b8614d9c6b9e51e06cae9"
+    "source": "https://openskimap.org/?obj=69a316b32d68d678d82b8614d9c6b9e51e06cae9",
+    "backcountry": false
   },
   {
     "slug": "montage-mountain",
@@ -1290,7 +1364,8 @@
     "lifts": 6,
     "glades": true,
     "night": true,
-    "source": "https://openskimap.org/?obj=a81d1a654cb6d27a2c57ab333b861e73cab51385"
+    "source": "https://openskimap.org/?obj=a81d1a654cb6d27a2c57ab333b861e73cab51385",
+    "backcountry": false
   },
   {
     "slug": "oak-mountain",
@@ -1305,9 +1380,10 @@
     "vertical": 597,
     "trails": 21,
     "lifts": 3,
-    "glades": true,
+    "glades": false,
     "night": false,
-    "source": "https://openskimap.org/?obj=1b1e559c38116f042c97bb4298811de00600afdd"
+    "source": "https://openskimap.org/?obj=1b1e559c38116f042c97bb4298811de00600afdd",
+    "backcountry": false
   },
   {
     "slug": "labrador-mountain",
@@ -1324,7 +1400,8 @@
     "lifts": 5,
     "glades": true,
     "night": false,
-    "source": "https://openskimap.org/?obj=37892a58b713cc85394640beee6117367457a932"
+    "source": "https://openskimap.org/?obj=37892a58b713cc85394640beee6117367457a932",
+    "backcountry": false
   },
   {
     "slug": "shawnee-mountain",
@@ -1341,7 +1418,8 @@
     "lifts": 9,
     "glades": false,
     "night": false,
-    "source": "https://openskimap.org/?obj=355c556419de6098b79e1a9f6b714c000068a8fe"
+    "source": "https://openskimap.org/?obj=355c556419de6098b79e1a9f6b714c000068a8fe",
+    "backcountry": false
   },
   {
     "slug": "song",
@@ -1356,9 +1434,10 @@
     "vertical": 587,
     "trails": 25,
     "lifts": 4,
-    "glades": true,
+    "glades": false,
     "night": true,
-    "source": "https://openskimap.org/?obj=fa2eed8414df38d62dc3e7922c5747a79249bb4e"
+    "source": "https://openskimap.org/?obj=fa2eed8414df38d62dc3e7922c5747a79249bb4e",
+    "backcountry": false
   },
   {
     "slug": "mont-ste-marie",
@@ -1375,7 +1454,8 @@
     "lifts": 3,
     "glades": true,
     "night": false,
-    "source": "https://openskimap.org/?obj=d24745dc804b0fcdeb509d24a353f5f7a7947d63"
+    "source": "https://openskimap.org/?obj=d24745dc804b0fcdeb509d24a353f5f7a7947d63",
+    "backcountry": true
   },
   {
     "slug": "ski-garceau",
@@ -1392,7 +1472,8 @@
     "lifts": 3,
     "glades": true,
     "night": false,
-    "source": "https://openskimap.org/?obj=b7967e9ed10cee4768e4620d25ed4375ec7b5587"
+    "source": "https://openskimap.org/?obj=b7967e9ed10cee4768e4620d25ed4375ec7b5587",
+    "backcountry": true
   },
   {
     "slug": "station-touristique-val-saint-come",
@@ -1409,7 +1490,8 @@
     "lifts": 3,
     "glades": false,
     "night": false,
-    "source": "https://openskimap.org/?obj=dcd0e25e4e6f8e48c1db18efaa6f6332b164aede"
+    "source": "https://openskimap.org/?obj=dcd0e25e4e6f8e48c1db18efaa6f6332b164aede",
+    "backcountry": false
   },
   {
     "slug": "royal-mountain",
@@ -1426,7 +1508,8 @@
     "lifts": 4,
     "glades": true,
     "night": false,
-    "source": "https://openskimap.org/?obj=7febf8c5794cbcb07b3ae029566c5d265eb6e1b9"
+    "source": "https://openskimap.org/?obj=7febf8c5794cbcb07b3ae029566c5d265eb6e1b9",
+    "backcountry": false
   },
   {
     "slug": "ski-quechee",
@@ -1443,7 +1526,8 @@
     "lifts": 3,
     "glades": false,
     "night": false,
-    "source": "https://openskimap.org/?obj=322b5dcbed64160e4c4126c4d02ce26e5c7ab21f"
+    "source": "https://openskimap.org/?obj=322b5dcbed64160e4c4126c4d02ce26e5c7ab21f",
+    "backcountry": false
   },
   {
     "slug": "the-hermitage-club-at-haystack-mountain",
@@ -1460,7 +1544,8 @@
     "lifts": 5,
     "glades": true,
     "night": false,
-    "source": "https://openskimap.org/?obj=89b900f893a6988e2563ad210357a54307c711f9"
+    "source": "https://openskimap.org/?obj=89b900f893a6988e2563ad210357a54307c711f9",
+    "backcountry": true
   },
   {
     "slug": "calabogie-peaks",
@@ -1477,7 +1562,8 @@
     "lifts": 3,
     "glades": false,
     "night": false,
-    "source": "https://openskimap.org/?obj=f6950418728474f314474e4a9f083b8928636181"
+    "source": "https://openskimap.org/?obj=f6950418728474f314474e4a9f083b8928636181",
+    "backcountry": false
   },
   {
     "slug": "centre-de-ski-le-relais",
@@ -1494,7 +1580,8 @@
     "lifts": 7,
     "glades": true,
     "night": true,
-    "source": "https://openskimap.org/?obj=12b42e95a8502f0786f21ea0733356b7f1674685"
+    "source": "https://openskimap.org/?obj=12b42e95a8502f0786f21ea0733356b7f1674685",
+    "backcountry": false
   },
   {
     "slug": "ski-la-reserve",
@@ -1511,7 +1598,8 @@
     "lifts": 3,
     "glades": true,
     "night": false,
-    "source": "https://openskimap.org/?obj=7a7ac5152d0bb3575cbe2589326d3bfd577bca88"
+    "source": "https://openskimap.org/?obj=7a7ac5152d0bb3575cbe2589326d3bfd577bca88",
+    "backcountry": true
   },
   {
     "slug": "big-bear",
@@ -1528,7 +1616,8 @@
     "lifts": 6,
     "glades": false,
     "night": false,
-    "source": "https://openskimap.org/?obj=7adf49bcc5e9f369b1749003582b14effa4010c0"
+    "source": "https://openskimap.org/?obj=7adf49bcc5e9f369b1749003582b14effa4010c0",
+    "backcountry": false
   },
   {
     "slug": "jack-frost",
@@ -1545,7 +1634,8 @@
     "lifts": 7,
     "glades": true,
     "night": false,
-    "source": "https://openskimap.org/?obj=4fbb65912b802e995555462c3a3952bce5cce852"
+    "source": "https://openskimap.org/?obj=4fbb65912b802e995555462c3a3952bce5cce852",
+    "backcountry": false
   },
   {
     "slug": "swain-ski-snowboard",
@@ -1562,7 +1652,8 @@
     "lifts": 5,
     "glades": true,
     "night": false,
-    "source": "https://openskimap.org/?obj=b0b9519425df4d4c587f76eec37e302360d9603c"
+    "source": "https://openskimap.org/?obj=b0b9519425df4d4c587f76eec37e302360d9603c",
+    "backcountry": false
   },
   {
     "slug": "canaan-valley",
@@ -1579,7 +1670,8 @@
     "lifts": 6,
     "glades": true,
     "night": false,
-    "source": "https://openskimap.org/?obj=231b2f98395106bbc077717ef2b1a25d22383c4a"
+    "source": "https://openskimap.org/?obj=231b2f98395106bbc077717ef2b1a25d22383c4a",
+    "backcountry": true
   },
   {
     "slug": "snowshoe-mountain",
@@ -1596,7 +1688,8 @@
     "lifts": 13,
     "glades": true,
     "night": true,
-    "source": "https://openskimap.org/?obj=1facaf3d92da6719b1c7aa95f763fbeda72222b3"
+    "source": "https://openskimap.org/?obj=1facaf3d92da6719b1c7aa95f763fbeda72222b3",
+    "backcountry": true
   },
   {
     "slug": "timberline-mountain",
@@ -1613,7 +1706,8 @@
     "lifts": 4,
     "glades": true,
     "night": true,
-    "source": "https://openskimap.org/?obj=d14a034493f9a3c6996be7b2e2d7aa988c0fe5f0"
+    "source": "https://openskimap.org/?obj=d14a034493f9a3c6996be7b2e2d7aa988c0fe5f0",
+    "backcountry": false
   },
   {
     "slug": "blue-knob",
@@ -1630,7 +1724,8 @@
     "lifts": 5,
     "glades": true,
     "night": true,
-    "source": "https://openskimap.org/?obj=bb999437b96b0531dd23d01aff6bf9462cf94e3c"
+    "source": "https://openskimap.org/?obj=bb999437b96b0531dd23d01aff6bf9462cf94e3c",
+    "backcountry": true
   },
   {
     "slug": "holiday-valley",
@@ -1647,7 +1742,8 @@
     "lifts": 13,
     "glades": true,
     "night": true,
-    "source": "https://openskimap.org/?obj=0869c25a13555a8fab3f820e3556efc28939a558"
+    "source": "https://openskimap.org/?obj=0869c25a13555a8fab3f820e3556efc28939a558",
+    "backcountry": false
   },
   {
     "slug": "seven-springs",
@@ -1664,7 +1760,8 @@
     "lifts": 16,
     "glades": true,
     "night": false,
-    "source": "https://openskimap.org/?obj=58ebc9836ec25e4498e8608b3a078c918ed1ce69"
+    "source": "https://openskimap.org/?obj=58ebc9836ec25e4498e8608b3a078c918ed1ce69",
+    "backcountry": false
   },
   {
     "slug": "massanutten",
@@ -1681,7 +1778,8 @@
     "lifts": 9,
     "glades": false,
     "night": true,
-    "source": "https://openskimap.org/?obj=08bcd7a173c04efe03440e2dde2cb71e48c06bf8"
+    "source": "https://openskimap.org/?obj=08bcd7a173c04efe03440e2dde2cb71e48c06bf8",
+    "backcountry": false
   },
   {
     "slug": "sugar",
@@ -1698,7 +1796,8 @@
     "lifts": 7,
     "glades": false,
     "night": false,
-    "source": "https://openskimap.org/?obj=125edf155ba3fa26990fab722fd3487b85667346"
+    "source": "https://openskimap.org/?obj=125edf155ba3fa26990fab722fd3487b85667346",
+    "backcountry": false
   },
   {
     "slug": "wintergreen",
@@ -1715,7 +1814,8 @@
     "lifts": 9,
     "glades": true,
     "night": true,
-    "source": "https://openskimap.org/?obj=a00ec8c55ed346d773c504320a2b707dbfb97b24"
+    "source": "https://openskimap.org/?obj=a00ec8c55ed346d773c504320a2b707dbfb97b24",
+    "backcountry": false
   },
   {
     "slug": "le-valinouet",
@@ -1732,7 +1832,8 @@
     "lifts": 5,
     "glades": false,
     "night": false,
-    "source": "https://openskimap.org/?obj=d07ab9fcb782b80a88c895a9aa3d8f1e803af18f"
+    "source": "https://openskimap.org/?obj=d07ab9fcb782b80a88c895a9aa3d8f1e803af18f",
+    "backcountry": false
   },
   {
     "slug": "mont-grand-fonds",
@@ -1749,7 +1850,8 @@
     "lifts": 3,
     "glades": true,
     "night": false,
-    "source": "https://openskimap.org/?obj=25caa6e00f5875fc204f0d762e63632589e0fcb0"
+    "source": "https://openskimap.org/?obj=25caa6e00f5875fc204f0d762e63632589e0fcb0",
+    "backcountry": false
   },
   {
     "slug": "parc-du-mont-comi",
@@ -1764,9 +1866,10 @@
     "vertical": 951,
     "trails": 20,
     "lifts": 4,
-    "glades": true,
+    "glades": false,
     "night": false,
-    "source": "https://openskimap.org/?obj=e51c914940658334ecf006a31a8c1a65386f0b0d"
+    "source": "https://openskimap.org/?obj=e51c914940658334ecf006a31a8c1a65386f0b0d",
+    "backcountry": false
   },
   {
     "slug": "roundtop",
@@ -1783,7 +1886,8 @@
     "lifts": 9,
     "glades": true,
     "night": false,
-    "source": "https://openskimap.org/?obj=67139981d789d29cdb4da8f3c4818ab3b10e579e"
+    "source": "https://openskimap.org/?obj=67139981d789d29cdb4da8f3c4818ab3b10e579e",
+    "backcountry": false
   },
   {
     "slug": "whitetail",
@@ -1800,7 +1904,8 @@
     "lifts": 8,
     "glades": false,
     "night": false,
-    "source": "https://openskimap.org/?obj=97655053adc3665312bf8601a0a73ac25fc9bb38"
+    "source": "https://openskimap.org/?obj=97655053adc3665312bf8601a0a73ac25fc9bb38",
+    "backcountry": false
   },
   {
     "slug": "wisp",
@@ -1815,9 +1920,10 @@
     "vertical": 643,
     "trails": 34,
     "lifts": 12,
-    "glades": true,
+    "glades": false,
     "night": false,
-    "source": "https://openskimap.org/?obj=474eb18d133632b436ad8ef5adb04b1087dd8d0b"
+    "source": "https://openskimap.org/?obj=474eb18d133632b436ad8ef5adb04b1087dd8d0b",
+    "backcountry": false
   },
   {
     "slug": "beech",
@@ -1834,7 +1940,8 @@
     "lifts": 8,
     "glades": false,
     "night": false,
-    "source": "https://openskimap.org/?obj=8e7cf171ad25ff857bfb2d7f3c8a50b2faf3a47b"
+    "source": "https://openskimap.org/?obj=8e7cf171ad25ff857bfb2d7f3c8a50b2faf3a47b",
+    "backcountry": false
   },
   {
     "slug": "cataloochee",
@@ -1851,7 +1958,8 @@
     "lifts": 5,
     "glades": true,
     "night": false,
-    "source": "https://openskimap.org/?obj=652698804287694a17b8250681e7a5080e4f4f4d"
+    "source": "https://openskimap.org/?obj=652698804287694a17b8250681e7a5080e4f4f4d",
+    "backcountry": true
   },
   {
     "slug": "ober-mountain",
@@ -1868,7 +1976,8 @@
     "lifts": 6,
     "glades": false,
     "night": true,
-    "source": "https://openskimap.org/?obj=0c5660d4eef0f04e94747339f8514016002ef02f"
+    "source": "https://openskimap.org/?obj=0c5660d4eef0f04e94747339f8514016002ef02f",
+    "backcountry": false
   },
   {
     "slug": "pin-rouge",
@@ -1885,7 +1994,8 @@
     "lifts": 2,
     "glades": true,
     "night": false,
-    "source": "https://openskimap.org/?obj=ea606308332a4b01a65298c7ada0574a6b33203e"
+    "source": "https://openskimap.org/?obj=ea606308332a4b01a65298c7ada0574a6b33203e",
+    "backcountry": true
   },
   {
     "slug": "station-de-ski-mont-edouard",
@@ -1902,7 +2012,8 @@
     "lifts": 2,
     "glades": true,
     "night": false,
-    "source": "https://openskimap.org/?obj=376ba1fb724275ccb68f0e6871c6fd0c9cfe97c0"
+    "source": "https://openskimap.org/?obj=376ba1fb724275ccb68f0e6871c6fd0c9cfe97c0",
+    "backcountry": true
   },
   {
     "slug": "station-touristique-du-massif-du-sud",
@@ -1919,7 +2030,8 @@
     "lifts": 2,
     "glades": true,
     "night": false,
-    "source": "https://openskimap.org/?obj=955991488460cf202d88f0ab82b53e8042291b25"
+    "source": "https://openskimap.org/?obj=955991488460cf202d88f0ab82b53e8042291b25",
+    "backcountry": true
   },
   {
     "slug": "blue-mountain",
@@ -1936,7 +2048,8 @@
     "lifts": 13,
     "glades": true,
     "night": true,
-    "source": "https://openskimap.org/?obj=c5f70b639b76f6496d08a74e0691d5d71836cb4d"
+    "source": "https://openskimap.org/?obj=c5f70b639b76f6496d08a74e0691d5d71836cb4d",
+    "backcountry": false
   },
   {
     "slug": "georgian-peaks-club",
@@ -1953,7 +2066,8 @@
     "lifts": 5,
     "glades": false,
     "night": false,
-    "source": "https://openskimap.org/?obj=07bf513724cfdf9c04741da36ad1f537c8b32f60"
+    "source": "https://openskimap.org/?obj=07bf513724cfdf9c04741da36ad1f537c8b32f60",
+    "backcountry": false
   },
   {
     "slug": "osler-bluff-ski-club",
@@ -1970,7 +2084,8 @@
     "lifts": 4,
     "glades": true,
     "night": false,
-    "source": "https://openskimap.org/?obj=7f911a40aab23eff6cf712233bd1b9b7f272aa48"
+    "source": "https://openskimap.org/?obj=7f911a40aab23eff6cf712233bd1b9b7f272aa48",
+    "backcountry": false
   },
   {
     "slug": "big-moose-mountain",
@@ -1987,7 +2102,8 @@
     "lifts": 1,
     "glades": true,
     "night": false,
-    "source": "https://openskimap.org/?obj=01a2c20b6b73ef0dfd7aab4197302672ba34ef0c"
+    "source": "https://openskimap.org/?obj=01a2c20b6b73ef0dfd7aab4197302672ba34ef0c",
+    "backcountry": true
   },
   {
     "slug": "big-rock-mountain",
@@ -2004,7 +2120,8 @@
     "lifts": 3,
     "glades": false,
     "night": false,
-    "source": "https://openskimap.org/?obj=ebca2bf5e94a323dbf7032c08f0cc1a6bde2fb60"
+    "source": "https://openskimap.org/?obj=ebca2bf5e94a323dbf7032c08f0cc1a6bde2fb60",
+    "backcountry": false
   },
   {
     "slug": "hunt-hollow-ski-club",
@@ -2021,7 +2138,8 @@
     "lifts": 3,
     "glades": true,
     "night": true,
-    "source": "https://openskimap.org/?obj=7aea477834febc46e7505d1bc249d8824b9b2b13"
+    "source": "https://openskimap.org/?obj=7aea477834febc46e7505d1bc249d8824b9b2b13",
+    "backcountry": false
   },
   {
     "slug": "cape-smokey",
@@ -2038,7 +2156,8 @@
     "lifts": 2,
     "glades": true,
     "night": false,
-    "source": "https://openskimap.org/?obj=092ffda88d607e8757fbf4493f1a37189bbe3f34"
+    "source": "https://openskimap.org/?obj=092ffda88d607e8757fbf4493f1a37189bbe3f34",
+    "backcountry": true
   },
   {
     "slug": "crabbe-mountain",
@@ -2055,7 +2174,8 @@
     "lifts": 3,
     "glades": true,
     "night": true,
-    "source": "https://openskimap.org/?obj=6d3108c0551f212c6c408aecae7d834707297d6b"
+    "source": "https://openskimap.org/?obj=6d3108c0551f212c6c408aecae7d834707297d6b",
+    "backcountry": false
   },
   {
     "slug": "marble-mountain",
@@ -2072,7 +2192,8 @@
     "lifts": 3,
     "glades": true,
     "night": true,
-    "source": "https://openskimap.org/?obj=3cd3dae98351a0c8d84257d5263926e5d557b028"
+    "source": "https://openskimap.org/?obj=3cd3dae98351a0c8d84257d5263926e5d557b028",
+    "backcountry": false
   },
   {
     "slug": "holimont",
@@ -2089,7 +2210,8 @@
     "lifts": 6,
     "glades": false,
     "night": false,
-    "source": "https://openskimap.org/?obj=ced13a30faaf3ced276f803dd2e18f6d44169de9"
+    "source": "https://openskimap.org/?obj=ced13a30faaf3ced276f803dd2e18f6d44169de9",
+    "backcountry": false
   },
   {
     "slug": "laurel-mountain",
@@ -2106,7 +2228,8 @@
     "lifts": 2,
     "glades": true,
     "night": true,
-    "source": "https://openskimap.org/?obj=c4e2d22a88c1e1bf40138fece3f03c1b6fcda84b"
+    "source": "https://openskimap.org/?obj=c4e2d22a88c1e1bf40138fece3f03c1b6fcda84b",
+    "backcountry": false
   },
   {
     "slug": "liberty",
@@ -2123,7 +2246,8 @@
     "lifts": 8,
     "glades": false,
     "night": false,
-    "source": "https://openskimap.org/?obj=6fab99ca0f48e48b41acc39f35e85a4cc88c672a"
+    "source": "https://openskimap.org/?obj=6fab99ca0f48e48b41acc39f35e85a4cc88c672a",
+    "backcountry": false
   },
   {
     "slug": "camp-fortune",
@@ -2140,7 +2264,8 @@
     "lifts": 7,
     "glades": true,
     "night": true,
-    "source": "https://openskimap.org/?obj=99d183d639efdd0bbec46e0d9acf125ad46d6bdb"
+    "source": "https://openskimap.org/?obj=99d183d639efdd0bbec46e0d9acf125ad46d6bdb",
+    "backcountry": false
   },
   {
     "slug": "ski-morin-heights",
@@ -2157,7 +2282,8 @@
     "lifts": 5,
     "glades": true,
     "night": true,
-    "source": "https://openskimap.org/?obj=443dd2dabb95a0b9fa2ee43fd1d407d1fe9a4c4c"
+    "source": "https://openskimap.org/?obj=443dd2dabb95a0b9fa2ee43fd1d407d1fe9a4c4c",
+    "backcountry": false
   },
   {
     "slug": "sommet-olympia",
@@ -2174,7 +2300,8 @@
     "lifts": 6,
     "glades": true,
     "night": true,
-    "source": "https://openskimap.org/?obj=8707cfba777ce41e7e7d47fa8013786a604c62e4"
+    "source": "https://openskimap.org/?obj=8707cfba777ce41e7e7d47fa8013786a604c62e4",
+    "backcountry": false
   },
   {
     "slug": "hatley-pointe",
@@ -2191,7 +2318,8 @@
     "lifts": 4,
     "glades": true,
     "night": false,
-    "source": "https://openskimap.org/?obj=a067d2fb98def060789478950c0589f624cbfc5d"
+    "source": "https://openskimap.org/?obj=a067d2fb98def060789478950c0589f624cbfc5d",
+    "backcountry": false
   },
   {
     "slug": "kissing-bridge",
@@ -2208,7 +2336,8 @@
     "lifts": 8,
     "glades": false,
     "night": false,
-    "source": "https://openskimap.org/?obj=e73bf437e9de8843a1f6ffa585ccd3a2157c98d5"
+    "source": "https://openskimap.org/?obj=e73bf437e9de8843a1f6ffa585ccd3a2157c98d5",
+    "backcountry": false
   },
   {
     "slug": "the-homestead",
@@ -2225,7 +2354,8 @@
     "lifts": 2,
     "glades": true,
     "night": false,
-    "source": "https://openskimap.org/?obj=254bfb8ce6a791198d840b5c37bd5299e3a79b55"
+    "source": "https://openskimap.org/?obj=254bfb8ce6a791198d840b5c37bd5299e3a79b55",
+    "backcountry": false
   },
   {
     "slug": "martock",
@@ -2240,9 +2370,10 @@
     "vertical": 538,
     "trails": 12,
     "lifts": 3,
-    "glades": true,
+    "glades": false,
     "night": true,
-    "source": "https://openskimap.org/?obj=8e4a49e399da52b6d67b97fab26de72b202dc5c7"
+    "source": "https://openskimap.org/?obj=8e4a49e399da52b6d67b97fab26de72b202dc5c7",
+    "backcountry": false
   },
   {
     "slug": "poley-mountain",
@@ -2259,7 +2390,8 @@
     "lifts": 5,
     "glades": true,
     "night": true,
-    "source": "https://openskimap.org/?obj=7fcb596d42ff21ef763be356e17d8ce76f2a72f5"
+    "source": "https://openskimap.org/?obj=7fcb596d42ff21ef763be356e17d8ce76f2a72f5",
+    "backcountry": false
   },
   {
     "slug": "ski-wentworth",
@@ -2274,9 +2406,10 @@
     "vertical": 751,
     "trails": 34,
     "lifts": 3,
-    "glades": true,
+    "glades": false,
     "night": true,
-    "source": "https://openskimap.org/?obj=4e42bb97e6ea3dc6b8d06b3017748884e2e9e7e1"
+    "source": "https://openskimap.org/?obj=4e42bb97e6ea3dc6b8d06b3017748884e2e9e7e1",
+    "backcountry": false
   },
   {
     "slug": "mont-orignal",
@@ -2293,7 +2426,8 @@
     "lifts": 3,
     "glades": false,
     "night": true,
-    "source": "https://openskimap.org/?obj=6dde52204783a077fa2f29b345bfe67c104ee3d1"
+    "source": "https://openskimap.org/?obj=6dde52204783a077fa2f29b345bfe67c104ee3d1",
+    "backcountry": false
   },
   {
     "slug": "sommet-edelweiss",
@@ -2310,7 +2444,8 @@
     "lifts": 6,
     "glades": false,
     "night": true,
-    "source": "https://openskimap.org/?obj=312924ceb645651355c1878cf67501d12fa91a1f"
+    "source": "https://openskimap.org/?obj=312924ceb645651355c1878cf67501d12fa91a1f",
+    "backcountry": false
   },
   {
     "slug": "station-du-mont-gleason",
@@ -2327,7 +2462,8 @@
     "lifts": 5,
     "glades": false,
     "night": true,
-    "source": "https://openskimap.org/?obj=a38e8e299e5b9e127d677e5bd28cfa8b08fa95fd"
+    "source": "https://openskimap.org/?obj=a38e8e299e5b9e127d677e5bd28cfa8b08fa95fd",
+    "backcountry": false
   },
   {
     "slug": "alpine-ski-club",
@@ -2344,7 +2480,8 @@
     "lifts": 5,
     "glades": false,
     "night": false,
-    "source": "https://openskimap.org/?obj=95cc5e1f6b9f78d45ffeb4c7826419a7415048f2"
+    "source": "https://openskimap.org/?obj=95cc5e1f6b9f78d45ffeb4c7826419a7415048f2",
+    "backcountry": false
   },
   {
     "slug": "antoine-mountain",
@@ -2361,7 +2498,8 @@
     "lifts": 2,
     "glades": false,
     "night": false,
-    "source": "https://openskimap.org/?obj=20fb73569121820581158d68ceac2a576efe37d9"
+    "source": "https://openskimap.org/?obj=20fb73569121820581158d68ceac2a576efe37d9",
+    "backcountry": false
   },
   {
     "slug": "craigleith-ski-club",
@@ -2378,7 +2516,8 @@
     "lifts": 6,
     "glades": true,
     "night": false,
-    "source": "https://openskimap.org/?obj=3a4789dae9a8fb1f8b4d92d5b5bd49bdef9390cd"
+    "source": "https://openskimap.org/?obj=3a4789dae9a8fb1f8b4d92d5b5bd49bdef9390cd",
+    "backcountry": false
   },
   {
     "slug": "mont-habitant",
@@ -2395,7 +2534,8 @@
     "lifts": 3,
     "glades": true,
     "night": true,
-    "source": "https://openskimap.org/?obj=3a2b2195eb8c807db46ac3726b21c09efce6c2e7"
+    "source": "https://openskimap.org/?obj=3a2b2195eb8c807db46ac3726b21c09efce6c2e7",
+    "backcountry": false
   },
   {
     "slug": "ski-chantecler",
@@ -2412,7 +2552,8 @@
     "lifts": 3,
     "glades": true,
     "night": false,
-    "source": "https://openskimap.org/?obj=a32b10cbc755d832546615d19b1875d1f3b15639"
+    "source": "https://openskimap.org/?obj=a32b10cbc755d832546615d19b1875d1f3b15639",
+    "backcountry": false
   },
   {
     "slug": "ski-mont-gabriel",
@@ -2429,7 +2570,8 @@
     "lifts": 5,
     "glades": true,
     "night": false,
-    "source": "https://openskimap.org/?obj=c4d3dbb8aa677d8c162bf57c68049fbf17b4051e"
+    "source": "https://openskimap.org/?obj=c4d3dbb8aa677d8c162bf57c68049fbf17b4051e",
+    "backcountry": false
   },
   {
     "slug": "mont-adstock",
@@ -2446,7 +2588,8 @@
     "lifts": 1,
     "glades": true,
     "night": false,
-    "source": "https://openskimap.org/?obj=0045ee251b8cd2d28a01701a52911f58cbfee3ea"
+    "source": "https://openskimap.org/?obj=0045ee251b8cd2d28a01701a52911f58cbfee3ea",
+    "backcountry": true
   },
   {
     "slug": "mont-farlagne",
@@ -2463,7 +2606,8 @@
     "lifts": 3,
     "glades": false,
     "night": false,
-    "source": "https://openskimap.org/?obj=b03ad962c13a115d0bb263dc274af88448521f37"
+    "source": "https://openskimap.org/?obj=b03ad962c13a115d0bb263dc274af88448521f37",
+    "backcountry": false
   },
   {
     "slug": "mont-lac-vert",
@@ -2480,7 +2624,8 @@
     "lifts": 2,
     "glades": true,
     "night": false,
-    "source": "https://openskimap.org/?obj=42ad645f11ed44c9338166ea34f8ef92aa20a3b3"
+    "source": "https://openskimap.org/?obj=42ad645f11ed44c9338166ea34f8ef92aa20a3b3",
+    "backcountry": true
   },
   {
     "slug": "centre-de-ski-mont-belu",
@@ -2497,7 +2642,8 @@
     "lifts": 2,
     "glades": false,
     "night": true,
-    "source": "https://openskimap.org/?obj=3d91f3360ae2ac9d4285f71a864b2bc5b08d6aec"
+    "source": "https://openskimap.org/?obj=3d91f3360ae2ac9d4285f71a864b2bc5b08d6aec",
+    "backcountry": false
   },
   {
     "slug": "parc-du-mont-saint-mathieu",
@@ -2514,7 +2660,8 @@
     "lifts": 2,
     "glades": false,
     "night": false,
-    "source": "https://openskimap.org/?obj=9682b2bf306da260eb285916335d88040d3493b3"
+    "source": "https://openskimap.org/?obj=9682b2bf306da260eb285916335d88040d3493b3",
+    "backcountry": false
   },
   {
     "slug": "val-neigette",
@@ -2531,7 +2678,8 @@
     "lifts": 3,
     "glades": true,
     "night": false,
-    "source": "https://openskimap.org/?obj=78afebf16c7ead347579076b7b116e60908c5c66"
+    "source": "https://openskimap.org/?obj=78afebf16c7ead347579076b7b116e60908c5c66",
+    "backcountry": false
   },
   {
     "slug": "mont-castor",
@@ -2546,9 +2694,10 @@
     "vertical": 554,
     "trails": 31,
     "lifts": 3,
-    "glades": true,
+    "glades": false,
     "night": false,
-    "source": "https://openskimap.org/?obj=2825ade21c262b345790c509ee6dea69e880611f"
+    "source": "https://openskimap.org/?obj=2825ade21c262b345790c509ee6dea69e880611f",
+    "backcountry": false
   },
   {
     "slug": "station-de-ski-mont-miller",
@@ -2565,7 +2714,8 @@
     "lifts": 1,
     "glades": true,
     "night": false,
-    "source": "https://openskimap.org/?obj=96b8deda5318bdf65091f81eab1ed3347dc62469"
+    "source": "https://openskimap.org/?obj=96b8deda5318bdf65091f81eab1ed3347dc62469",
+    "backcountry": true
   },
   {
     "slug": "val-direne",
@@ -2582,7 +2732,8 @@
     "lifts": 2,
     "glades": true,
     "night": false,
-    "source": "https://openskimap.org/?obj=f925374f52ee352c407a54b9a5f14f8f3f35696a"
+    "source": "https://openskimap.org/?obj=f925374f52ee352c407a54b9a5f14f8f3f35696a",
+    "backcountry": false
   },
   {
     "slug": "centre-de-ski-mont-bechervaise",
@@ -2597,9 +2748,10 @@
     "vertical": 804,
     "trails": 23,
     "lifts": 2,
-    "glades": true,
+    "glades": false,
     "night": false,
-    "source": "https://openskimap.org/?obj=508011c1e4ce53f35bade0d9899fd6d9e43df766"
+    "source": "https://openskimap.org/?obj=508011c1e4ce53f35bade0d9899fd6d9e43df766",
+    "backcountry": false
   },
   {
     "slug": "gallix",
@@ -2614,9 +2766,10 @@
     "vertical": 554,
     "trails": 22,
     "lifts": 3,
-    "glades": true,
+    "glades": false,
     "night": false,
-    "source": "https://openskimap.org/?obj=06dcb7befe77ca8dbe2a6e610e50403fb1d23ad5"
+    "source": "https://openskimap.org/?obj=06dcb7befe77ca8dbe2a6e610e50403fb1d23ad5",
+    "backcountry": false
   },
   {
     "slug": "searchmont-resort",
@@ -2633,7 +2786,8 @@
     "lifts": 4,
     "glades": false,
     "night": false,
-    "source": "https://openskimap.org/?obj=acf98e56a3ab6ac1fdc702835ad737ae68622058"
+    "source": "https://openskimap.org/?obj=acf98e56a3ab6ac1fdc702835ad737ae68622058",
+    "backcountry": false
   },
   {
     "slug": "smokey-mountain-ski-club",
@@ -2648,9 +2802,10 @@
     "vertical": 696,
     "trails": 27,
     "lifts": 4,
-    "glades": true,
+    "glades": false,
     "night": false,
-    "source": "https://openskimap.org/?obj=5f049fa511ae919e1b009c8419f71067cf63427c"
+    "source": "https://openskimap.org/?obj=5f049fa511ae919e1b009c8419f71067cf63427c",
+    "backcountry": false
   },
   {
     "slug": "sugarloaf-provincial-park",
@@ -2665,9 +2820,10 @@
     "vertical": 515,
     "trails": 15,
     "lifts": 3,
-    "glades": true,
+    "glades": false,
     "night": true,
-    "source": "https://openskimap.org/?obj=8385607ead709eeed8d2acaf638273dafb76f337"
+    "source": "https://openskimap.org/?obj=8385607ead709eeed8d2acaf638273dafb76f337",
+    "backcountry": false
   },
   {
     "slug": "white-hills",
@@ -2684,7 +2840,8 @@
     "lifts": 2,
     "glades": false,
     "night": false,
-    "source": "https://openskimap.org/?obj=12fac582d8fc0619fff0cf24aa9f41c2184ffbba"
+    "source": "https://openskimap.org/?obj=12fac582d8fc0619fff0cf24aa9f41c2184ffbba",
+    "backcountry": false
   },
   {
     "slug": "ascutney-outdoors",
@@ -2701,7 +2858,8 @@
     "lifts": 3,
     "glades": true,
     "night": false,
-    "source": "https://openskimap.org/?obj=f2d3f1e215f7e54f0062dd044b5e0fa0764bb13b"
+    "source": "https://openskimap.org/?obj=f2d3f1e215f7e54f0062dd044b5e0fa0764bb13b",
+    "backcountry": true
   },
   {
     "slug": "granite-gorge",
@@ -2718,7 +2876,8 @@
     "lifts": 4,
     "glades": true,
     "night": false,
-    "source": "https://openskimap.org/?obj=65c79334a44128cba93011f526e937ed96a79126"
+    "source": "https://openskimap.org/?obj=65c79334a44128cba93011f526e937ed96a79126",
+    "backcountry": false
   },
   {
     "slug": "willard-mountain",
@@ -2735,7 +2894,8 @@
     "lifts": 5,
     "glades": false,
     "night": false,
-    "source": "https://openskimap.org/?obj=6aeaad7444d0083f4afa4c516f1528e676e0a256"
+    "source": "https://openskimap.org/?obj=6aeaad7444d0083f4afa4c516f1528e676e0a256",
+    "backcountry": false
   },
   {
     "slug": "mccauley-mountain",
@@ -2752,7 +2912,8 @@
     "lifts": 5,
     "glades": false,
     "night": false,
-    "source": "https://openskimap.org/?obj=367ab5aa27576eec7a90701646bd99e9b689fb53"
+    "source": "https://openskimap.org/?obj=367ab5aa27576eec7a90701646bd99e9b689fb53",
+    "backcountry": false
   },
   {
     "slug": "snow-ridge",
@@ -2769,7 +2930,8 @@
     "lifts": 5,
     "glades": true,
     "night": false,
-    "source": "https://openskimap.org/?obj=f30d1166d286a1c7eb53ac281736bfb0f7695f45"
+    "source": "https://openskimap.org/?obj=f30d1166d286a1c7eb53ac281736bfb0f7695f45",
+    "backcountry": false
   },
   {
     "slug": "woods-valley",
@@ -2786,7 +2948,8 @@
     "lifts": 2,
     "glades": true,
     "night": false,
-    "source": "https://openskimap.org/?obj=94b56a0c23e9d4ff76a42c933017a15ec1e67e5e"
+    "source": "https://openskimap.org/?obj=94b56a0c23e9d4ff76a42c933017a15ec1e67e5e",
+    "backcountry": false
   },
   {
     "slug": "mount-southington",
@@ -2803,7 +2966,8 @@
     "lifts": 6,
     "glades": false,
     "night": true,
-    "source": "https://openskimap.org/?obj=f45fae331568dab0a9cc11b6e421d308b9526e11"
+    "source": "https://openskimap.org/?obj=f45fae331568dab0a9cc11b6e421d308b9526e11",
+    "backcountry": false
   },
   {
     "slug": "powder-ridge",
@@ -2820,7 +2984,8 @@
     "lifts": 8,
     "glades": false,
     "night": false,
-    "source": "https://openskimap.org/?obj=fac42701c8f1addc2ed860fcdfd84ef6ee0cab75"
+    "source": "https://openskimap.org/?obj=fac42701c8f1addc2ed860fcdfd84ef6ee0cab75",
+    "backcountry": false
   },
   {
     "slug": "thunder-ridge",
@@ -2837,7 +3002,8 @@
     "lifts": 6,
     "glades": false,
     "night": true,
-    "source": "https://openskimap.org/?obj=37fe3ad0ee6a598976687b5ed1c132c481d6188d"
+    "source": "https://openskimap.org/?obj=37fe3ad0ee6a598976687b5ed1c132c481d6188d",
+    "backcountry": false
   },
   {
     "slug": "mont-rigaud",
@@ -2854,7 +3020,8 @@
     "lifts": 3,
     "glades": true,
     "night": false,
-    "source": "https://openskimap.org/?obj=a960ae1969b583612b9bc118612c69c83bdbfb0b"
+    "source": "https://openskimap.org/?obj=a960ae1969b583612b9bc118612c69c83bdbfb0b",
+    "backcountry": false
   },
   {
     "slug": "ski-montcalm",
@@ -2869,9 +3036,10 @@
     "vertical": 371,
     "trails": 22,
     "lifts": 6,
-    "glades": true,
+    "glades": false,
     "night": false,
-    "source": "https://openskimap.org/?obj=e78367f7b4ea224123ad43adc096689d9199c5c7"
+    "source": "https://openskimap.org/?obj=e78367f7b4ea224123ad43adc096689d9199c5c7",
+    "backcountry": false
   },
   {
     "slug": "ski-saint-bruno",
@@ -2888,7 +3056,8 @@
     "lifts": 7,
     "glades": true,
     "night": false,
-    "source": "https://openskimap.org/?obj=b6a4ea696c3ce7ff680fcb2878b769de28c9e155"
+    "source": "https://openskimap.org/?obj=b6a4ea696c3ce7ff680fcb2878b769de28c9e155",
+    "backcountry": false
   },
   {
     "slug": "cazenovia-ski-club",
@@ -2903,9 +3072,10 @@
     "vertical": 479,
     "trails": 13,
     "lifts": 3,
-    "glades": true,
+    "glades": false,
     "night": false,
-    "source": "https://openskimap.org/?obj=0575eec7c7053baf19513b47ffce202a3f246f73"
+    "source": "https://openskimap.org/?obj=0575eec7c7053baf19513b47ffce202a3f246f73",
+    "backcountry": false
   },
   {
     "slug": "holiday-mountain",
@@ -2922,7 +3092,8 @@
     "lifts": 5,
     "glades": false,
     "night": true,
-    "source": "https://openskimap.org/?obj=b899c8adf8c77b1dd1f0b52482a1c933c62c3a5b"
+    "source": "https://openskimap.org/?obj=b899c8adf8c77b1dd1f0b52482a1c933c62c3a5b",
+    "backcountry": false
   },
   {
     "slug": "lyndon-outing-club",
@@ -2939,7 +3110,8 @@
     "lifts": 2,
     "glades": false,
     "night": false,
-    "source": "https://openskimap.org/?obj=b43bf93ce975155351dff3e60c15cdc11422ea59"
+    "source": "https://openskimap.org/?obj=b43bf93ce975155351dff3e60c15cdc11422ea59",
+    "backcountry": false
   },
   {
     "slug": "bear-creek-mountain-resort-ski-slopes",
@@ -2954,9 +3126,10 @@
     "vertical": 479,
     "trails": 22,
     "lifts": 6,
-    "glades": true,
+    "glades": false,
     "night": false,
-    "source": "https://openskimap.org/?obj=3078e997deb12b6686a9f0db8a3865acd3c0b733"
+    "source": "https://openskimap.org/?obj=3078e997deb12b6686a9f0db8a3865acd3c0b733",
+    "backcountry": false
   },
   {
     "slug": "big-boulder-ski-resort-area",
@@ -2971,9 +3144,10 @@
     "vertical": 377,
     "trails": 18,
     "lifts": 7,
-    "glades": true,
+    "glades": false,
     "night": false,
-    "source": "https://openskimap.org/?obj=d80406be9f977e44ccd65c57449b9ec22da23855"
+    "source": "https://openskimap.org/?obj=d80406be9f977e44ccd65c57449b9ec22da23855",
+    "backcountry": false
   },
   {
     "slug": "tussey-mountain",
@@ -2990,7 +3164,8 @@
     "lifts": 3,
     "glades": true,
     "night": true,
-    "source": "https://openskimap.org/?obj=fd00fdefb3462da486a46ffe87a05820428c206d"
+    "source": "https://openskimap.org/?obj=fd00fdefb3462da486a46ffe87a05820428c206d",
+    "backcountry": false
   },
   {
     "slug": "belle-neige",
@@ -3007,7 +3182,8 @@
     "lifts": 4,
     "glades": true,
     "night": false,
-    "source": "https://openskimap.org/?obj=33802bf489d7fa59096dcde101307d682fd6b1ec"
+    "source": "https://openskimap.org/?obj=33802bf489d7fa59096dcde101307d682fd6b1ec",
+    "backcountry": false
   },
   {
     "slug": "centre-vorlage",
@@ -3024,7 +3200,8 @@
     "lifts": 4,
     "glades": true,
     "night": false,
-    "source": "https://openskimap.org/?obj=fe2866748ad2d4d5363fc65ebf6d1a0f5395cd53"
+    "source": "https://openskimap.org/?obj=fe2866748ad2d4d5363fc65ebf6d1a0f5395cd53",
+    "backcountry": false
   },
   {
     "slug": "mont-cascades-ski",
@@ -3041,7 +3218,8 @@
     "lifts": 6,
     "glades": true,
     "night": true,
-    "source": "https://openskimap.org/?obj=63b75cce88cfc42d7c7c6f6e7244b89144a395a6"
+    "source": "https://openskimap.org/?obj=63b75cce88cfc42d7c7c6f6e7244b89144a395a6",
+    "backcountry": false
   },
   {
     "slug": "mansfield-ski-club",
@@ -3058,7 +3236,8 @@
     "lifts": 6,
     "glades": false,
     "night": false,
-    "source": "https://openskimap.org/?obj=dce55b31a87b4bde8e7299c2081059c58a6bb346"
+    "source": "https://openskimap.org/?obj=dce55b31a87b4bde8e7299c2081059c58a6bb346",
+    "backcountry": false
   },
   {
     "slug": "mount-st-louis-moonstone",
@@ -3075,7 +3254,8 @@
     "lifts": 10,
     "glades": false,
     "night": true,
-    "source": "https://openskimap.org/?obj=59502ccf9594422399bf75afaa641f1943de0dc2"
+    "source": "https://openskimap.org/?obj=59502ccf9594422399bf75afaa641f1943de0dc2",
+    "backcountry": false
   },
   {
     "slug": "the-heights-ski-country-club",
@@ -3092,7 +3272,8 @@
     "lifts": 5,
     "glades": true,
     "night": false,
-    "source": "https://openskimap.org/?obj=2cc476e8029cfdf456d8e261ff997c3fe57c8adf"
+    "source": "https://openskimap.org/?obj=2cc476e8029cfdf456d8e261ff997c3fe57c8adf",
+    "backcountry": false
   },
   {
     "slug": "buffalo-ski-club",
@@ -3109,7 +3290,8 @@
     "lifts": 6,
     "glades": false,
     "night": false,
-    "source": "https://openskimap.org/?obj=1b3cf146441575653e9139beba2f246baa5a1ee8"
+    "source": "https://openskimap.org/?obj=1b3cf146441575653e9139beba2f246baa5a1ee8",
+    "backcountry": false
   },
   {
     "slug": "lonesome-pine-trails",
@@ -3124,9 +3306,10 @@
     "vertical": 436,
     "trails": 18,
     "lifts": 2,
-    "glades": true,
+    "glades": false,
     "night": true,
-    "source": "https://openskimap.org/?obj=91604b5bd1a440e66148432dca35dd2e723d8552"
+    "source": "https://openskimap.org/?obj=91604b5bd1a440e66148432dca35dd2e723d8552",
+    "backcountry": false
   },
   {
     "slug": "ski-sawmill-family",
@@ -3143,7 +3326,8 @@
     "lifts": 5,
     "glades": true,
     "night": false,
-    "source": "https://openskimap.org/?obj=b444752fcee1a3ce5745eb664c06e157ac98f52b"
+    "source": "https://openskimap.org/?obj=b444752fcee1a3ce5745eb664c06e157ac98f52b",
+    "backcountry": false
   },
   {
     "slug": "bryce",
@@ -3160,7 +3344,8 @@
     "lifts": 6,
     "glades": false,
     "night": false,
-    "source": "https://openskimap.org/?obj=03e8538093aa18eebbfc0cc34aea9e72737a5567"
+    "source": "https://openskimap.org/?obj=03e8538093aa18eebbfc0cc34aea9e72737a5567",
+    "backcountry": false
   },
   {
     "slug": "hidden-valley",
@@ -3177,7 +3362,8 @@
     "lifts": 7,
     "glades": true,
     "night": false,
-    "source": "https://openskimap.org/?obj=04a5001a288a997399f4bca3661a2ee0d26e17e3"
+    "source": "https://openskimap.org/?obj=04a5001a288a997399f4bca3661a2ee0d26e17e3",
+    "backcountry": false
   },
   {
     "slug": "winterplace",
@@ -3194,7 +3380,8 @@
     "lifts": 10,
     "glades": true,
     "night": true,
-    "source": "https://openskimap.org/?obj=8cd0e5b9f5a6086fe6eb0135c29784435808d163"
+    "source": "https://openskimap.org/?obj=8cd0e5b9f5a6086fe6eb0135c29784435808d163",
+    "backcountry": false
   },
   {
     "slug": "beaver-valley",
@@ -3211,7 +3398,8 @@
     "lifts": 6,
     "glades": true,
     "night": false,
-    "source": "https://openskimap.org/?obj=0d9126b0f39537f2e8ae5b4be473496996b0bb00"
+    "source": "https://openskimap.org/?obj=0d9126b0f39537f2e8ae5b4be473496996b0bb00",
+    "backcountry": false
   },
   {
     "slug": "ben-eoin",
@@ -3228,7 +3416,8 @@
     "lifts": 2,
     "glades": false,
     "night": true,
-    "source": "https://openskimap.org/?obj=bf04287461fb1a2b0937a830a6a389d7cb2c74e2"
+    "source": "https://openskimap.org/?obj=bf04287461fb1a2b0937a830a6a389d7cb2c74e2",
+    "backcountry": false
   },
   {
     "slug": "devils-glen-country-club",
@@ -3245,7 +3434,8 @@
     "lifts": 4,
     "glades": true,
     "night": false,
-    "source": "https://openskimap.org/?obj=72cd57e1c500830358e8e621305f30712e81577d"
+    "source": "https://openskimap.org/?obj=72cd57e1c500830358e8e621305f30712e81577d",
+    "backcountry": false
   },
   {
     "slug": "mont-kanasuta",
@@ -3262,7 +3452,8 @@
     "lifts": 2,
     "glades": true,
     "night": true,
-    "source": "https://openskimap.org/?obj=381c03a5b99ba84aec5abd3c81d01ee1d3b49e10"
+    "source": "https://openskimap.org/?obj=381c03a5b99ba84aec5abd3c81d01ee1d3b49e10",
+    "backcountry": false
   },
   {
     "slug": "mont-ti-basse",
@@ -3279,7 +3470,8 @@
     "lifts": 4,
     "glades": true,
     "night": true,
-    "source": "https://openskimap.org/?obj=b8c26e882bd2f5562daf3cfb3a412082169cc511"
+    "source": "https://openskimap.org/?obj=b8c26e882bd2f5562daf3cfb3a412082169cc511",
+    "backcountry": false
   },
   {
     "slug": "ski-la-tuque",
@@ -3296,7 +3488,8 @@
     "lifts": 3,
     "glades": true,
     "night": true,
-    "source": "https://openskimap.org/?obj=84c596d8f923fb8981e46034320bed205e76190c"
+    "source": "https://openskimap.org/?obj=84c596d8f923fb8981e46034320bed205e76190c",
+    "backcountry": false
   },
   {
     "slug": "mount-pleasant-of-edinboro",
@@ -3313,7 +3506,8 @@
     "lifts": 4,
     "glades": true,
     "night": true,
-    "source": "https://openskimap.org/?obj=799d4b137a1bf1c3453a52674289932850537347"
+    "source": "https://openskimap.org/?obj=799d4b137a1bf1c3453a52674289932850537347",
+    "backcountry": false
   },
   {
     "slug": "northeast-slopes",
@@ -3330,7 +3524,8 @@
     "lifts": 3,
     "glades": true,
     "night": false,
-    "source": "https://openskimap.org/?obj=417415bae14bee212558f569ef31a58f65dea81a"
+    "source": "https://openskimap.org/?obj=417415bae14bee212558f569ef31a58f65dea81a",
+    "backcountry": false
   },
   {
     "slug": "peekn-peak",
@@ -3345,9 +3540,10 @@
     "vertical": 351,
     "trails": 25,
     "lifts": 10,
-    "glades": true,
+    "glades": false,
     "night": true,
-    "source": "https://openskimap.org/?obj=4a70580006db14f084698eb63dc4db03e220ecda"
+    "source": "https://openskimap.org/?obj=4a70580006db14f084698eb63dc4db03e220ecda",
+    "backcountry": false
   },
   {
     "slug": "blue-hills",
@@ -3364,7 +3560,8 @@
     "lifts": 4,
     "glades": false,
     "night": true,
-    "source": "https://openskimap.org/?obj=ce12cf879e40086a49f3c3f2a567e532b72a3ab6"
+    "source": "https://openskimap.org/?obj=ce12cf879e40086a49f3c3f2a567e532b72a3ab6",
+    "backcountry": false
   },
   {
     "slug": "otis-ridge",
@@ -3381,7 +3578,8 @@
     "lifts": 4,
     "glades": true,
     "night": true,
-    "source": "https://openskimap.org/?obj=89be4a538bd3cd39788d2b9685dc1238c4e3a8bd"
+    "source": "https://openskimap.org/?obj=89be4a538bd3cd39788d2b9685dc1238c4e3a8bd",
+    "backcountry": false
   },
   {
     "slug": "titcomb-mountain",
@@ -3396,9 +3594,10 @@
     "vertical": 305,
     "trails": 17,
     "lifts": 3,
-    "glades": true,
+    "glades": false,
     "night": false,
-    "source": "https://openskimap.org/?obj=c5187b505ff8b3fd4c96c3d657392a62a774c8ab"
+    "source": "https://openskimap.org/?obj=c5187b505ff8b3fd4c96c3d657392a62a774c8ab",
+    "backcountry": false
   },
   {
     "slug": "hidden-valley-highlands",
@@ -3415,7 +3614,8 @@
     "lifts": 4,
     "glades": true,
     "night": false,
-    "source": "https://openskimap.org/?obj=8b869941b8a5773b1c7effe058eea475fd621518"
+    "source": "https://openskimap.org/?obj=8b869941b8a5773b1c7effe058eea475fd621518",
+    "backcountry": false
   },
   {
     "slug": "horseshoe-valley",
@@ -3432,7 +3632,8 @@
     "lifts": 6,
     "glades": false,
     "night": true,
-    "source": "https://openskimap.org/?obj=e60a38601caaf68c3154b8092bc6be2b478fef69"
+    "source": "https://openskimap.org/?obj=e60a38601caaf68c3154b8092bc6be2b478fef69",
+    "backcountry": false
   },
   {
     "slug": "kamiskotia",
@@ -3449,7 +3650,8 @@
     "lifts": 2,
     "glades": true,
     "night": false,
-    "source": "https://openskimap.org/?obj=96c84b264a2ce5bc7030399ba773185df3def0ec"
+    "source": "https://openskimap.org/?obj=96c84b264a2ce5bc7030399ba773185df3def0ec",
+    "backcountry": false
   },
   {
     "slug": "mont-video",
@@ -3466,7 +3668,8 @@
     "lifts": 3,
     "glades": true,
     "night": true,
-    "source": "https://openskimap.org/?obj=a0f175e3a1d059925b58d52e8410deedf69303bd"
+    "source": "https://openskimap.org/?obj=a0f175e3a1d059925b58d52e8410deedf69303bd",
+    "backcountry": false
   },
   {
     "slug": "station-petit-chic-chocs",
@@ -3483,7 +3686,8 @@
     "lifts": 1,
     "glades": true,
     "night": false,
-    "source": "https://openskimap.org/?obj=6bab1683240ee666dbbb98bea4dca85cc911e9f4"
+    "source": "https://openskimap.org/?obj=6bab1683240ee666dbbb98bea4dca85cc911e9f4",
+    "backcountry": false
   },
   {
     "slug": "vallee-bleue",
@@ -3500,7 +3704,8 @@
     "lifts": 3,
     "glades": true,
     "night": false,
-    "source": "https://openskimap.org/?obj=78688106352077e2f6ad2f2a55e1be73e5380f1e"
+    "source": "https://openskimap.org/?obj=78688106352077e2f6ad2f2a55e1be73e5380f1e",
+    "backcountry": false
   },
   {
     "slug": "lost-valley",
@@ -3515,9 +3720,10 @@
     "vertical": 233,
     "trails": 26,
     "lifts": 3,
-    "glades": true,
+    "glades": false,
     "night": true,
-    "source": "https://openskimap.org/?obj=d6a722d4a7962b1014b2c3ba86fe813a9e423162"
+    "source": "https://openskimap.org/?obj=d6a722d4a7962b1014b2c3ba86fe813a9e423162",
+    "backcountry": false
   },
   {
     "slug": "nashoba-valley",
@@ -3532,9 +3738,10 @@
     "vertical": 230,
     "trails": 17,
     "lifts": 12,
-    "glades": true,
+    "glades": false,
     "night": true,
-    "source": "https://openskimap.org/?obj=60b83421587126e2d51ce3f1dab7da936f38f2f6"
+    "source": "https://openskimap.org/?obj=60b83421587126e2d51ce3f1dab7da936f38f2f6",
+    "backcountry": false
   },
   {
     "slug": "brimacombe",
@@ -3551,7 +3758,8 @@
     "lifts": 7,
     "glades": false,
     "night": true,
-    "source": "https://openskimap.org/?obj=2d5c06eea65f3619ebb4dd2a81a49175e66f1c69"
+    "source": "https://openskimap.org/?obj=2d5c06eea65f3619ebb4dd2a81a49175e66f1c69",
+    "backcountry": false
   },
   {
     "slug": "mark-arendz-provincial-ski-park-at-brookvale",
@@ -3566,9 +3774,10 @@
     "vertical": 223,
     "trails": 17,
     "lifts": 2,
-    "glades": true,
+    "glades": false,
     "night": false,
-    "source": "https://openskimap.org/?obj=058a5f1d15dac801fd40a796a114c0524536813f"
+    "source": "https://openskimap.org/?obj=058a5f1d15dac801fd40a796a114c0524536813f",
+    "backcountry": false
   },
   {
     "slug": "snow-valley",
@@ -3585,7 +3794,8 @@
     "lifts": 8,
     "glades": false,
     "night": true,
-    "source": "https://openskimap.org/?obj=894b95d4687e417cfe7c0f2bb534237dd082eef5"
+    "source": "https://openskimap.org/?obj=894b95d4687e417cfe7c0f2bb534237dd082eef5",
+    "backcountry": false
   },
   {
     "slug": "appalachian-mountain",
@@ -3602,7 +3812,8 @@
     "lifts": 6,
     "glades": false,
     "night": true,
-    "source": "https://openskimap.org/?obj=45c30a769886640c84123a241b58455da11d5b23"
+    "source": "https://openskimap.org/?obj=45c30a769886640c84123a241b58455da11d5b23",
+    "backcountry": false
   },
   {
     "slug": "campgaw-mountain",
@@ -3619,7 +3830,8 @@
     "lifts": 5,
     "glades": false,
     "night": true,
-    "source": "https://openskimap.org/?obj=d18f425faeb966fb9058e4b67c11a90d96830ecd"
+    "source": "https://openskimap.org/?obj=d18f425faeb966fb9058e4b67c11a90d96830ecd",
+    "backcountry": false
   },
   {
     "slug": "mount-peter",
@@ -3636,7 +3848,8 @@
     "lifts": 5,
     "glades": false,
     "night": false,
-    "source": "https://openskimap.org/?obj=21e8d78976e4deca5e1dd1b65d361bafe03b3312"
+    "source": "https://openskimap.org/?obj=21e8d78976e4deca5e1dd1b65d361bafe03b3312",
+    "backcountry": false
   },
   {
     "slug": "caledon-ski-club",
@@ -3653,7 +3866,8 @@
     "lifts": 8,
     "glades": false,
     "night": false,
-    "source": "https://openskimap.org/?obj=1f1286e5773321b2aeb9c779ade72a813e8444da"
+    "source": "https://openskimap.org/?obj=1f1286e5773321b2aeb9c779ade72a813e8444da",
+    "backcountry": false
   },
   {
     "slug": "glen-eden",
@@ -3670,7 +3884,8 @@
     "lifts": 6,
     "glades": false,
     "night": true,
-    "source": "https://openskimap.org/?obj=1631cab97d0dd91b596676b6c9e7751419854497"
+    "source": "https://openskimap.org/?obj=1631cab97d0dd91b596676b6c9e7751419854497",
+    "backcountry": false
   },
   {
     "slug": "ski-lakeridge",
@@ -3687,7 +3902,8 @@
     "lifts": 6,
     "glades": false,
     "night": false,
-    "source": "https://openskimap.org/?obj=83470f9c617bd61f67b64ae1b16ecc44d6c6c5b3"
+    "source": "https://openskimap.org/?obj=83470f9c617bd61f67b64ae1b16ecc44d6c6c5b3",
+    "backcountry": false
   },
   {
     "slug": "hermon-mountain",
@@ -3704,7 +3920,8 @@
     "lifts": 2,
     "glades": false,
     "night": false,
-    "source": "https://openskimap.org/?obj=0c596f613c9148c046391afaf8f91bedd8f03a3d"
+    "source": "https://openskimap.org/?obj=0c596f613c9148c046391afaf8f91bedd8f03a3d",
+    "backcountry": false
   },
   {
     "slug": "ski-bradford",
@@ -3721,7 +3938,8 @@
     "lifts": 9,
     "glades": false,
     "night": false,
-    "source": "https://openskimap.org/?obj=b2986038f4e1e97971a2a06559e3b8d1da63fe52"
+    "source": "https://openskimap.org/?obj=b2986038f4e1e97971a2a06559e3b8d1da63fe52",
+    "backcountry": false
   },
   {
     "slug": "veterans-memorial",
@@ -3738,7 +3956,8 @@
     "lifts": 3,
     "glades": false,
     "night": true,
-    "source": "https://openskimap.org/?obj=6e484493acae09d7e2f5cbc717ef37e76a07fa8b"
+    "source": "https://openskimap.org/?obj=6e484493acae09d7e2f5cbc717ef37e76a07fa8b",
+    "backcountry": false
   },
   {
     "slug": "mcintyre",
@@ -3755,7 +3974,8 @@
     "lifts": 4,
     "glades": true,
     "night": true,
-    "source": "https://openskimap.org/?obj=e7bdf3f0770b5330ef22f507b3c5b445550bd296"
+    "source": "https://openskimap.org/?obj=e7bdf3f0770b5330ef22f507b3c5b445550bd296",
+    "backcountry": false
   },
   {
     "slug": "storrs-hill",
@@ -3772,7 +3992,8 @@
     "lifts": 1,
     "glades": false,
     "night": true,
-    "source": "https://openskimap.org/?obj=bb0bfca0a88b5e164849d1ecbca1aafd91c3894e"
+    "source": "https://openskimap.org/?obj=bb0bfca0a88b5e164849d1ecbca1aafd91c3894e",
+    "backcountry": false
   },
   {
     "slug": "maple-ski-ridge",
@@ -3787,9 +4008,10 @@
     "vertical": 272,
     "trails": 12,
     "lifts": 4,
-    "glades": true,
+    "glades": false,
     "night": true,
-    "source": "https://openskimap.org/?obj=d2a1487e12b6070aa90b7b76966675e9498fe0e3"
+    "source": "https://openskimap.org/?obj=d2a1487e12b6070aa90b7b76966675e9498fe0e3",
+    "backcountry": false
   },
   {
     "slug": "ski-ward",
@@ -3806,7 +4028,8 @@
     "lifts": 4,
     "glades": false,
     "night": true,
-    "source": "https://openskimap.org/?obj=21d9cab45b8cb0fd1a02bc4d6688a63be7513c31"
+    "source": "https://openskimap.org/?obj=21d9cab45b8cb0fd1a02bc4d6688a63be7513c31",
+    "backcountry": false
   },
   {
     "slug": "victor-constant",
@@ -3823,7 +4046,8 @@
     "lifts": 2,
     "glades": false,
     "night": false,
-    "source": "https://openskimap.org/?obj=9ee72c96d65e73542ad4a5f177454aa86d409755"
+    "source": "https://openskimap.org/?obj=9ee72c96d65e73542ad4a5f177454aa86d409755",
+    "backcountry": false
   },
   {
     "slug": "mount-greylock-ski-club",
@@ -3840,7 +4064,8 @@
     "lifts": 2,
     "glades": true,
     "night": false,
-    "source": "https://openskimap.org/?obj=bbd1a5a248399b7e59caee86a8e0a09103c0467e"
+    "source": "https://openskimap.org/?obj=bbd1a5a248399b7e59caee86a8e0a09103c0467e",
+    "backcountry": true
   },
   {
     "slug": "mount-pisgah",
@@ -3855,9 +4080,10 @@
     "vertical": 272,
     "trails": 6,
     "lifts": 1,
-    "glades": true,
+    "glades": false,
     "night": false,
-    "source": "https://openskimap.org/?obj=8fd506ce399d0940c37c1c7e173e55bfc00b54ed"
+    "source": "https://openskimap.org/?obj=8fd506ce399d0940c37c1c7e173e55bfc00b54ed",
+    "backcountry": false
   },
   {
     "slug": "proctor",
@@ -3874,7 +4100,8 @@
     "lifts": 2,
     "glades": false,
     "night": false,
-    "source": "https://openskimap.org/?obj=26167f9cfa83551ff16d7bed9d32255180d6d022"
+    "source": "https://openskimap.org/?obj=26167f9cfa83551ff16d7bed9d32255180d6d022",
+    "backcountry": false
   },
   {
     "slug": "abenaki",
@@ -3889,9 +4116,10 @@
     "vertical": 203,
     "trails": 7,
     "lifts": 2,
-    "glades": true,
+    "glades": false,
     "night": false,
-    "source": "https://openskimap.org/?obj=65364ea6d1ee8b6e5e53104c3e25238491c45708"
+    "source": "https://openskimap.org/?obj=65364ea6d1ee8b6e5e53104c3e25238491c45708",
+    "backcountry": false
   },
   {
     "slug": "dry-hill",
@@ -3908,7 +4136,8 @@
     "lifts": 3,
     "glades": false,
     "night": false,
-    "source": "https://openskimap.org/?obj=3fb23f87d6ef57e78baa11cce0d3bf8945e945d4"
+    "source": "https://openskimap.org/?obj=3fb23f87d6ef57e78baa11cce0d3bf8945e945d4",
+    "backcountry": false
   },
   {
     "slug": "kanc-recreation-area",
@@ -3925,7 +4154,8 @@
     "lifts": 1,
     "glades": false,
     "night": false,
-    "source": "https://openskimap.org/?obj=dbbf682650a8708b19691cecfda24e6d7e68d60d"
+    "source": "https://openskimap.org/?obj=dbbf682650a8708b19691cecfda24e6d7e68d60d",
+    "backcountry": false
   },
   {
     "slug": "baker-mountain",
@@ -3942,7 +4172,8 @@
     "lifts": 1,
     "glades": false,
     "night": false,
-    "source": "https://openskimap.org/?obj=696b431eb56cd16b75b95eeee2390e78b2317b3d"
+    "source": "https://openskimap.org/?obj=696b431eb56cd16b75b95eeee2390e78b2317b3d",
+    "backcountry": false
   },
   {
     "slug": "mount-jefferson",
@@ -3959,7 +4190,8 @@
     "lifts": 1,
     "glades": false,
     "night": false,
-    "source": "https://openskimap.org/?obj=e51aed942d36ae333de761a4ccb91541ea6da851"
+    "source": "https://openskimap.org/?obj=e51aed942d36ae333de761a4ccb91541ea6da851",
+    "backcountry": false
   },
   {
     "slug": "spring-mountain",
@@ -3974,9 +4206,10 @@
     "vertical": 344,
     "trails": 8,
     "lifts": 4,
-    "glades": true,
+    "glades": false,
     "night": false,
-    "source": "https://openskimap.org/?obj=47d1fa18b3f1d3f92c6388cac59dd919c8d20784"
+    "source": "https://openskimap.org/?obj=47d1fa18b3f1d3f92c6388cac59dd919c8d20784",
+    "backcountry": false
   },
   {
     "slug": "mont-chilly",
@@ -3993,7 +4226,8 @@
     "lifts": 1,
     "glades": true,
     "night": false,
-    "source": "https://openskimap.org/?obj=553901ddad4ce448f11f0a12678d3f1b7d367953"
+    "source": "https://openskimap.org/?obj=553901ddad4ce448f11f0a12678d3f1b7d367953",
+    "backcountry": false
   },
   {
     "slug": "mont-sauvage",
@@ -4008,9 +4242,10 @@
     "vertical": 417,
     "trails": 11,
     "lifts": 1,
-    "glades": true,
+    "glades": false,
     "night": false,
-    "source": "https://openskimap.org/?obj=07e14b42542a57917a2ed0b9a5c0082a3465e659"
+    "source": "https://openskimap.org/?obj=07e14b42542a57917a2ed0b9a5c0082a3465e659",
+    "backcountry": false
   },
   {
     "slug": "ski-mont-avalanche",
@@ -4025,9 +4260,10 @@
     "vertical": 417,
     "trails": 8,
     "lifts": 1,
-    "glades": true,
+    "glades": false,
     "night": false,
-    "source": "https://openskimap.org/?obj=9a3492a9ce1cdf8b4ec9ac64662599bf303ff463"
+    "source": "https://openskimap.org/?obj=9a3492a9ce1cdf8b4ec9ac64662599bf303ff463",
+    "backcountry": false
   },
   {
     "slug": "centre-de-plein-air-de-la-haute-gaspesie",
@@ -4044,7 +4280,8 @@
     "lifts": 1,
     "glades": false,
     "night": false,
-    "source": "https://openskimap.org/?obj=7e85605f63344637cdb4740f15c2b9ddc9a5aa7e"
+    "source": "https://openskimap.org/?obj=7e85605f63344637cdb4740f15c2b9ddc9a5aa7e",
+    "backcountry": false
   },
   {
     "slug": "mont-biencourt",
@@ -4061,7 +4298,8 @@
     "lifts": 2,
     "glades": false,
     "night": false,
-    "source": "https://openskimap.org/?obj=9875e84a7051d0f30a5c8f41a7ac5f8922e059d4"
+    "source": "https://openskimap.org/?obj=9875e84a7051d0f30a5c8f41a7ac5f8922e059d4",
+    "backcountry": false
   },
   {
     "slug": "petit-chamonix",
@@ -4078,7 +4316,8 @@
     "lifts": 2,
     "glades": true,
     "night": false,
-    "source": "https://openskimap.org/?obj=c7d0453683e10a9aa39677a560fc1454093471a1"
+    "source": "https://openskimap.org/?obj=c7d0453683e10a9aa39677a560fc1454093471a1",
+    "backcountry": false
   },
   {
     "slug": "skaneateles-ski-club",
@@ -4095,7 +4334,8 @@
     "lifts": 3,
     "glades": false,
     "night": false,
-    "source": "https://openskimap.org/?obj=db3f3218e439bdba07b25aedcdc9087403d764e6"
+    "source": "https://openskimap.org/?obj=db3f3218e439bdba07b25aedcdc9087403d764e6",
+    "backcountry": false
   },
   {
     "slug": "spruce-mountain-ski-slope",
@@ -4112,7 +4352,8 @@
     "lifts": 3,
     "glades": false,
     "night": false,
-    "source": "https://openskimap.org/?obj=13782f55dc4ba0d92ee1076313f9f2b418d72c30"
+    "source": "https://openskimap.org/?obj=13782f55dc4ba0d92ee1076313f9f2b418d72c30",
+    "backcountry": false
   },
   {
     "slug": "val-bialas",
@@ -4129,7 +4370,8 @@
     "lifts": 2,
     "glades": true,
     "night": false,
-    "source": "https://openskimap.org/?obj=96945a8a8c1bb97d6b14bcd96aef13eb356920b5"
+    "source": "https://openskimap.org/?obj=96945a8a8c1bb97d6b14bcd96aef13eb356920b5",
+    "backcountry": false
   },
   {
     "slug": "centre-de-ski-saint-georges",
@@ -4146,7 +4388,8 @@
     "lifts": 3,
     "glades": true,
     "night": false,
-    "source": "https://openskimap.org/?obj=3fb02db94c84f30f1c4ff934a5cef589f242cf0e"
+    "source": "https://openskimap.org/?obj=3fb02db94c84f30f1c4ff934a5cef589f242cf0e",
+    "backcountry": false
   },
   {
     "slug": "mont-apic",
@@ -4163,7 +4406,8 @@
     "lifts": 3,
     "glades": false,
     "night": false,
-    "source": "https://openskimap.org/?obj=b3df30d3b8bd08ab333332865b514051f095f0e1"
+    "source": "https://openskimap.org/?obj=b3df30d3b8bd08ab333332865b514051f095f0e1",
+    "backcountry": false
   },
   {
     "slug": "station-de-ski-du-mont-bellevue",
@@ -4180,7 +4424,8 @@
     "lifts": 2,
     "glades": false,
     "night": true,
-    "source": "https://openskimap.org/?obj=4a45fbf1ba464c3d72773d83f05d234ca441fae9"
+    "source": "https://openskimap.org/?obj=4a45fbf1ba464c3d72773d83f05d234ca441fae9",
+    "backcountry": false
   },
   {
     "slug": "brantling-ski-slopes",
@@ -4197,7 +4442,8 @@
     "lifts": 6,
     "glades": false,
     "night": true,
-    "source": "https://openskimap.org/?obj=76094e91f6e363312d14eee416efd62dc6ac969f"
+    "source": "https://openskimap.org/?obj=76094e91f6e363312d14eee416efd62dc6ac969f",
+    "backcountry": false
   },
   {
     "slug": "mystic-mountain",
@@ -4214,7 +4460,8 @@
     "lifts": 1,
     "glades": false,
     "night": false,
-    "source": "https://openskimap.org/?obj=ae853923be9d5a078c753b4d02f0995016b7d1ed"
+    "source": "https://openskimap.org/?obj=ae853923be9d5a078c753b4d02f0995016b7d1ed",
+    "backcountry": false
   },
   {
     "slug": "villa-roma",
@@ -4231,7 +4478,8 @@
     "lifts": 1,
     "glades": false,
     "night": false,
-    "source": "https://openskimap.org/?obj=aa327edb54fb9f94c76350bd8c8ec9b9de7bc142"
+    "source": "https://openskimap.org/?obj=aa327edb54fb9f94c76350bd8c8ec9b9de7bc142",
+    "backcountry": false
   },
   {
     "slug": "mont-chalco",
@@ -4248,7 +4496,8 @@
     "lifts": 2,
     "glades": false,
     "night": false,
-    "source": "https://openskimap.org/?obj=2bfb6ce8a74a70e840d911beee5e4a0968893494"
+    "source": "https://openskimap.org/?obj=2bfb6ce8a74a70e840d911beee5e4a0968893494",
+    "backcountry": false
   },
   {
     "slug": "mont-fortin",
@@ -4265,7 +4514,8 @@
     "lifts": 4,
     "glades": false,
     "night": true,
-    "source": "https://openskimap.org/?obj=6293c938ad10c4ac3ec059c007ad3501ef866401"
+    "source": "https://openskimap.org/?obj=6293c938ad10c4ac3ec059c007ad3501ef866401",
+    "backcountry": false
   },
   {
     "slug": "tobo-ski",
@@ -4282,7 +4532,8 @@
     "lifts": 2,
     "glades": false,
     "night": false,
-    "source": "https://openskimap.org/?obj=e93006f2a26ea48f580ed3166d35845f4559eb92"
+    "source": "https://openskimap.org/?obj=e93006f2a26ea48f580ed3166d35845f4559eb92",
+    "backcountry": false
   },
   {
     "slug": "campton-mountain",
@@ -4297,9 +4548,10 @@
     "vertical": 308,
     "trails": 4,
     "lifts": 2,
-    "glades": true,
+    "glades": false,
     "night": false,
-    "source": "https://openskimap.org/?obj=fab1ca1fb96ba1364b6ececfe6400432effeeffc"
+    "source": "https://openskimap.org/?obj=fab1ca1fb96ba1364b6ececfe6400432effeeffc",
+    "backcountry": false
   },
   {
     "slug": "newcomb-ski-slope",
@@ -4314,9 +4566,10 @@
     "vertical": 164,
     "trails": 2,
     "lifts": 1,
-    "glades": true,
+    "glades": false,
     "night": false,
-    "source": "https://openskimap.org/?obj=abd91cf30b54a8a8c853d8237e644cf22c0bb20a"
+    "source": "https://openskimap.org/?obj=abd91cf30b54a8a8c853d8237e644cf22c0bb20a",
+    "backcountry": false
   },
   {
     "slug": "red-hill-outing-club",
@@ -4333,7 +4586,8 @@
     "lifts": 1,
     "glades": false,
     "night": false,
-    "source": "https://openskimap.org/?obj=7a85a2e5f3d776fba9dbc862aae5d60f7bfe09b7"
+    "source": "https://openskimap.org/?obj=7a85a2e5f3d776fba9dbc862aae5d60f7bfe09b7",
+    "backcountry": false
   },
   {
     "slug": "hockley-valley",
@@ -4350,7 +4604,8 @@
     "lifts": 4,
     "glades": false,
     "night": false,
-    "source": "https://openskimap.org/?obj=c734de639710750e1b338f9d173779f6224e56a2"
+    "source": "https://openskimap.org/?obj=c734de639710750e1b338f9d173779f6224e56a2",
+    "backcountry": false
   },
   {
     "slug": "mount-pakenham-ski-hill",
@@ -4367,7 +4622,8 @@
     "lifts": 6,
     "glades": true,
     "night": true,
-    "source": "https://openskimap.org/?obj=0d449f3cdbb9e3b90c55031f3c7698e78cb3d51a"
+    "source": "https://openskimap.org/?obj=0d449f3cdbb9e3b90c55031f3c7698e78cb3d51a",
+    "backcountry": false
   },
   {
     "slug": "sir-sams",
@@ -4384,7 +4640,8 @@
     "lifts": 3,
     "glades": false,
     "night": false,
-    "source": "https://openskimap.org/?obj=cd69fd6a8474e538f8292dcbefb3338147ca5b28"
+    "source": "https://openskimap.org/?obj=cd69fd6a8474e538f8292dcbefb3338147ca5b28",
+    "backcountry": false
   },
   {
     "slug": "club-ski-beauce",
@@ -4401,7 +4658,8 @@
     "lifts": 1,
     "glades": false,
     "night": true,
-    "source": "https://openskimap.org/?obj=ec180c43d4e0b9105ea8c02e3691b74e5860fcc1"
+    "source": "https://openskimap.org/?obj=ec180c43d4e0b9105ea8c02e3691b74e5860fcc1",
+    "backcountry": false
   },
   {
     "slug": "station-touristique-baie-des-sables",
@@ -4418,7 +4676,8 @@
     "lifts": 1,
     "glades": true,
     "night": false,
-    "source": "https://openskimap.org/?obj=34b1394a7aeaa9d090768c1fc7f7832e420ca7f0"
+    "source": "https://openskimap.org/?obj=34b1394a7aeaa9d090768c1fc7f7832e420ca7f0",
+    "backcountry": false
   },
   {
     "slug": "vallee-du-parc",
@@ -4435,7 +4694,8 @@
     "lifts": 3,
     "glades": false,
     "night": false,
-    "source": "https://openskimap.org/?obj=a721fb015778a4abcca08eeb80ea1ec6a194725d"
+    "source": "https://openskimap.org/?obj=a721fb015778a4abcca08eeb80ea1ec6a194725d",
+    "backcountry": false
   },
   {
     "slug": "laurentian-ski-hill",
@@ -4452,7 +4712,8 @@
     "lifts": 3,
     "glades": true,
     "night": false,
-    "source": "https://openskimap.org/?obj=bd54d7848b7f8cf32a25af7bc8220e338fad4e3d"
+    "source": "https://openskimap.org/?obj=bd54d7848b7f8cf32a25af7bc8220e338fad4e3d",
+    "backcountry": false
   },
   {
     "slug": "mount-dufour",
@@ -4469,7 +4730,8 @@
     "lifts": 2,
     "glades": false,
     "night": false,
-    "source": "https://openskimap.org/?obj=5b716b7e030bfc0901da4b14ddb66aa7076cc53e"
+    "source": "https://openskimap.org/?obj=5b716b7e030bfc0901da4b14ddb66aa7076cc53e",
+    "backcountry": false
   },
   {
     "slug": "tri-town-ski-and-snowboard-village",
@@ -4486,7 +4748,8 @@
     "lifts": 2,
     "glades": false,
     "night": false,
-    "source": "https://openskimap.org/?obj=c3ecd8e7e4e7c20c3be8b0fb4546d02a01892b88"
+    "source": "https://openskimap.org/?obj=c3ecd8e7e4e7c20c3be8b0fb4546d02a01892b88",
+    "backcountry": false
   },
   {
     "slug": "adanac-ski-hill",
@@ -4503,7 +4766,8 @@
     "lifts": 2,
     "glades": true,
     "night": true,
-    "source": "https://openskimap.org/?obj=2f994ec6dd4765cd84af21c96e0755597c1c6d9c"
+    "source": "https://openskimap.org/?obj=2f994ec6dd4765cd84af21c96e0755597c1c6d9c",
+    "backcountry": false
   },
   {
     "slug": "boler-mountain-london-ski-club",
@@ -4520,7 +4784,8 @@
     "lifts": 4,
     "glades": false,
     "night": false,
-    "source": "https://openskimap.org/?obj=ade37f3d041813ac8f2aced5687dafa655383556"
+    "source": "https://openskimap.org/?obj=ade37f3d041813ac8f2aced5687dafa655383556",
+    "backcountry": false
   },
   {
     "slug": "chicopee",
@@ -4537,7 +4802,8 @@
     "lifts": 6,
     "glades": false,
     "night": true,
-    "source": "https://openskimap.org/?obj=01c4587c49e1b4ff2cea333fbd4766b2d8b8f585"
+    "source": "https://openskimap.org/?obj=01c4587c49e1b4ff2cea333fbd4766b2d8b8f585",
+    "backcountry": false
   },
   {
     "slug": "beartown",
@@ -4554,7 +4820,8 @@
     "lifts": 2,
     "glades": false,
     "night": false,
-    "source": "https://openskimap.org/?obj=4a0e64e482907f28ef9aab3c996a6d15882010e6"
+    "source": "https://openskimap.org/?obj=4a0e64e482907f28ef9aab3c996a6d15882010e6",
+    "backcountry": false
   },
   {
     "slug": "pinnacle-ski-club",
@@ -4571,7 +4838,8 @@
     "lifts": 2,
     "glades": false,
     "night": false,
-    "source": "https://openskimap.org/?obj=73ab275d91d59c2699fc43030a5f81b818cc75b6"
+    "source": "https://openskimap.org/?obj=73ab275d91d59c2699fc43030a5f81b818cc75b6",
+    "backcountry": false
   },
   {
     "slug": "quarry-road-trails",
@@ -4586,9 +4854,10 @@
     "vertical": 79,
     "trails": 2,
     "lifts": 1,
-    "glades": true,
+    "glades": false,
     "night": false,
-    "source": "https://openskimap.org/?obj=09a2064b83c2b28a8cf907c92038b5aaee06049f"
+    "source": "https://openskimap.org/?obj=09a2064b83c2b28a8cf907c92038b5aaee06049f",
+    "backcountry": false
   },
   {
     "slug": "boyce-park",
@@ -4605,7 +4874,8 @@
     "lifts": 2,
     "glades": false,
     "night": false,
-    "source": "https://openskimap.org/?obj=c118c96cc5075062633acc5f36a563e600ed347f"
+    "source": "https://openskimap.org/?obj=c118c96cc5075062633acc5f36a563e600ed347f",
+    "backcountry": false
   },
   {
     "slug": "saw-creek-estates",
@@ -4622,7 +4892,8 @@
     "lifts": 1,
     "glades": false,
     "night": false,
-    "source": "https://openskimap.org/?obj=158c669295c7409986fca606599a514559fd1a9e"
+    "source": "https://openskimap.org/?obj=158c669295c7409986fca606599a514559fd1a9e",
+    "backcountry": false
   },
   {
     "slug": "the-hideout",
@@ -4639,7 +4910,8 @@
     "lifts": 2,
     "glades": false,
     "night": false,
-    "source": "https://openskimap.org/?obj=9c6d5e7496d30ae94bf1807226ec7a3162bea82a"
+    "source": "https://openskimap.org/?obj=9c6d5e7496d30ae94bf1807226ec7a3162bea82a",
+    "backcountry": false
   },
   {
     "slug": "centre-de-plein-air-de-levis",
@@ -4656,7 +4928,8 @@
     "lifts": 2,
     "glades": true,
     "night": false,
-    "source": "https://openskimap.org/?obj=683b4174b1438da4f496e3a0edbefa057b17900e"
+    "source": "https://openskimap.org/?obj=683b4174b1438da4f496e3a0edbefa057b17900e",
+    "backcountry": false
   },
   {
     "slug": "do-mi-ski",
@@ -4673,7 +4946,8 @@
     "lifts": 1,
     "glades": false,
     "night": false,
-    "source": "https://openskimap.org/?obj=5a808a79cf29a9f6c8e66a6bf3d669c9482cd44d"
+    "source": "https://openskimap.org/?obj=5a808a79cf29a9f6c8e66a6bf3d669c9482cd44d",
+    "backcountry": false
   },
   {
     "slug": "mont-villa-saguenay",
@@ -4690,7 +4964,8 @@
     "lifts": 2,
     "glades": false,
     "night": false,
-    "source": "https://openskimap.org/?obj=ea0116f7205a258a2201709d3736650ae7d01145"
+    "source": "https://openskimap.org/?obj=ea0116f7205a258a2201709d3736650ae7d01145",
+    "backcountry": false
   },
   {
     "slug": "boogie-mountain",
@@ -4707,7 +4982,8 @@
     "lifts": 1,
     "glades": false,
     "night": false,
-    "source": "https://openskimap.org/?obj=dbd8bc2c95b97cbeea2dc29eead9b124d9817a9a"
+    "source": "https://openskimap.org/?obj=dbd8bc2c95b97cbeea2dc29eead9b124d9817a9a",
+    "backcountry": false
   },
   {
     "slug": "loch-lomond",
@@ -4724,7 +5000,8 @@
     "lifts": 3,
     "glades": true,
     "night": true,
-    "source": "https://openskimap.org/?obj=5795ddd47e05fd5a3d36ff4d9f8ae27b95c3efe1"
+    "source": "https://openskimap.org/?obj=5795ddd47e05fd5a3d36ff4d9f8ae27b95c3efe1",
+    "backcountry": false
   },
   {
     "slug": "mount-baldy",
@@ -4741,7 +5018,8 @@
     "lifts": 3,
     "glades": false,
     "night": false,
-    "source": "https://openskimap.org/?obj=6743030235c4f2386928e0951479efd836730cf4"
+    "source": "https://openskimap.org/?obj=6743030235c4f2386928e0951479efd836730cf4",
+    "backcountry": false
   },
   {
     "slug": "arrowhead-recreation-area",
@@ -4756,9 +5034,10 @@
     "vertical": 157,
     "trails": 2,
     "lifts": 1,
-    "glades": true,
+    "glades": false,
     "night": true,
-    "source": "https://openskimap.org/?obj=bd9f8a1480dde17338b2986a01a67ac07ba5c423"
+    "source": "https://openskimap.org/?obj=bd9f8a1480dde17338b2986a01a67ac07ba5c423",
+    "backcountry": false
   },
   {
     "slug": "brattleboro-ski-hill",
@@ -4775,7 +5054,8 @@
     "lifts": 1,
     "glades": false,
     "night": false,
-    "source": "https://openskimap.org/?obj=be32ac87335fd3796d6d0ccb855519533b9f3fb5"
+    "source": "https://openskimap.org/?obj=be32ac87335fd3796d6d0ccb855519533b9f3fb5",
+    "backcountry": false
   },
   {
     "slug": "powderhouse-hill",
@@ -4792,7 +5072,8 @@
     "lifts": 1,
     "glades": false,
     "night": false,
-    "source": "https://openskimap.org/?obj=1f30ef3cccab444b58598a6748fbb3bb0bc5421c"
+    "source": "https://openskimap.org/?obj=1f30ef3cccab444b58598a6748fbb3bb0bc5421c",
+    "backcountry": false
   },
   {
     "slug": "earl-bales-park-ski-and-snowboard-centre",
@@ -4809,7 +5090,8 @@
     "lifts": 2,
     "glades": false,
     "night": false,
-    "source": "https://openskimap.org/?obj=84127fdc1df81ec59c1ea056e89837dd5726c0ac"
+    "source": "https://openskimap.org/?obj=84127fdc1df81ec59c1ea056e89837dd5726c0ac",
+    "backcountry": false
   },
   {
     "slug": "lively-ski-hill",
@@ -4826,7 +5108,8 @@
     "lifts": 1,
     "glades": false,
     "night": false,
-    "source": "https://openskimap.org/?obj=07dc9cb13be3744ece9d82951837ee9fda17c52e"
+    "source": "https://openskimap.org/?obj=07dc9cb13be3744ece9d82951837ee9fda17c52e",
+    "backcountry": false
   },
   {
     "slug": "uplands-ski-centre",
@@ -4843,7 +5126,8 @@
     "lifts": 2,
     "glades": false,
     "night": false,
-    "source": "https://openskimap.org/?obj=15fde09344c1b0a4f27604ca75dd9a2b2987ab47"
+    "source": "https://openskimap.org/?obj=15fde09344c1b0a4f27604ca75dd9a2b2987ab47",
+    "backcountry": false
   },
   {
     "slug": "kiwissa-ski-hill",
@@ -4860,7 +5144,8 @@
     "lifts": 2,
     "glades": false,
     "night": false,
-    "source": "https://openskimap.org/?obj=1f0c7039052211adb6c8f43fef01f65443f1189c"
+    "source": "https://openskimap.org/?obj=1f0c7039052211adb6c8f43fef01f65443f1189c",
+    "backcountry": false
   },
   {
     "slug": "mount-evergreen",
@@ -4877,7 +5162,8 @@
     "lifts": 3,
     "glades": false,
     "night": false,
-    "source": "https://openskimap.org/?obj=32c5d0b6f38f7665a45659b3331142d2db0d6961"
+    "source": "https://openskimap.org/?obj=32c5d0b6f38f7665a45659b3331142d2db0d6961",
+    "backcountry": false
   },
   {
     "slug": "northern-lights-ski-club",
@@ -4894,7 +5180,8 @@
     "lifts": 1,
     "glades": false,
     "night": false,
-    "source": "https://openskimap.org/?obj=5acf6bd0bf4d982b8d2f32ce5e6eeee06ab50127"
+    "source": "https://openskimap.org/?obj=5acf6bd0bf4d982b8d2f32ce5e6eeee06ab50127",
+    "backcountry": false
   },
   {
     "slug": "boston-mills",
@@ -4909,9 +5196,10 @@
     "vertical": 207,
     "trails": 7,
     "lifts": 7,
-    "glades": true,
+    "glades": false,
     "night": true,
-    "source": "https://openskimap.org/?obj=cd7f28de9a4b85aff0761e9af449c5e6c9626168"
+    "source": "https://openskimap.org/?obj=cd7f28de9a4b85aff0761e9af449c5e6c9626168",
+    "backcountry": false
   },
   {
     "slug": "brandywine",
@@ -4928,7 +5216,8 @@
     "lifts": 7,
     "glades": false,
     "night": false,
-    "source": "https://openskimap.org/?obj=abc97db78f6238663faf95a23b1bce2f4f6bf1c6"
+    "source": "https://openskimap.org/?obj=abc97db78f6238663faf95a23b1bce2f4f6bf1c6",
+    "backcountry": false
   },
   {
     "slug": "snow-trails",
@@ -4945,7 +5234,8 @@
     "lifts": 7,
     "glades": false,
     "night": true,
-    "source": "https://openskimap.org/?obj=bb8eac4da688c57e39371f6370762ee93e051a08"
+    "source": "https://openskimap.org/?obj=bb8eac4da688c57e39371f6370762ee93e051a08",
+    "backcountry": false
   },
   {
     "slug": "mt-bachelor",
@@ -4962,7 +5252,8 @@
     "lifts": 15,
     "glades": true,
     "night": false,
-    "source": "https://www.mtbachelor.com/"
+    "source": "https://www.mtbachelor.com/",
+    "backcountry": true
   },
   {
     "slug": "mammoth-mountain",
@@ -4979,7 +5270,8 @@
     "lifts": 28,
     "glades": true,
     "night": false,
-    "source": "https://www.mammothmountain.com/"
+    "source": "https://www.mammothmountain.com/",
+    "backcountry": true
   },
   {
     "slug": "crystal-mountain",
@@ -4996,7 +5288,8 @@
     "lifts": 11,
     "glades": true,
     "night": false,
-    "source": "https://www.crystalmountainresort.com/"
+    "source": "https://www.crystalmountainresort.com/",
+    "backcountry": true
   },
   {
     "slug": "breckenridge",
@@ -5016,7 +5309,8 @@
     "source": "https://openskimap.org/?obj=27206747b07d41c64659c2ffd8753c554127752d",
     "aliases": [
       "breck"
-    ]
+    ],
+    "backcountry": true
   },
   {
     "slug": "jackson-hole",
@@ -5036,7 +5330,8 @@
     "source": "https://openskimap.org/?obj=2b812055300b5107fc2ffed8f5ae27a4c4f94f0a",
     "aliases": [
       "jackson-hole-mountain-resort"
-    ]
+    ],
+    "backcountry": true
   },
   {
     "slug": "snowbird",
@@ -5053,6 +5348,7 @@
     "lifts": 14,
     "glades": true,
     "night": true,
-    "source": "https://openskimap.org/?obj=8cbbb46cdace32e91492bfe6abd8014ed16328e6"
+    "source": "https://openskimap.org/?obj=8cbbb46cdace32e91492bfe6abd8014ed16328e6",
+    "backcountry": true
   }
 ]

@@ -268,5 +268,6 @@
       "observations": "https://api.weather.gov/stations/KEFK/observations?limit=240",
       "label": "NWS KEFK"
     }
-  }
+  },
+  "navigation": true
 }

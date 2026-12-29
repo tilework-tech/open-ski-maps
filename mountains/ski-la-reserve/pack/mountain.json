@@ -238,5 +238,11 @@
   "files": {
     "operations": "operations.sample.json",
     "weather": "weather.json"
+  },
+  "backcountry": {
+    "available": true,
+    "because": [
+      "3 mapped ski routes, up to 279 m of descent"
+    ]
   }
 }

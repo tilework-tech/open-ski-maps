@@ -76,6 +76,18 @@ function about(mountain, exaggeration) {
         exaggerated. Trail metrics cover the selected continuous mapped run.
         Ride times marked ≈ are estimates.
       </p>
+      ${
+        terrain.navigation
+          ? `<p>
+        Hike zones, cut-back lines and ski lines in Backcountry are computed from
+        elevation and tree cover seen from above. The model glides where the
+        ground drops 4%, or 10% in dense woods, and carries a little speed across
+        flats. Ways out end at a lift, a run, or a road within 1 km of a lift.
+        Snow, brush, open water, closures, private land and avalanches are not in
+        it, and nobody has checked it on the ground.
+      </p>`
+          : ""
+      }
       <p id="weatherHelp">
         Weather is our estimate for the summit and base, from government
         forecasts and nearby stations adjusted for height. Valley cold, summit
@@ -257,6 +269,12 @@ export function hud(mountain, options, exaggeration) {
     <footer>
       <output></output>
       <div id="areas" role="group" aria-label="Jump to area"></div>
+      <div
+        id="terrain"
+        role="group"
+        aria-label="Backcountry layers"
+        hidden
+      ></div>
       <div id="climate">
         <div id="when">
           <span id="clock"></span><span id="date"></span>

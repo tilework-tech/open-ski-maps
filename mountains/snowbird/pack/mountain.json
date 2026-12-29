@@ -79,6 +79,12 @@
       "resolution_m": 2,
       "cliffs": true,
       "lidarShare": 1
+    },
+    "navigation": {
+      "file": "navigation.bin",
+      "size": 701,
+      "type": "uint8",
+      "planes": 2
     }
   },
   "areas": [
@@ -271,6 +277,14 @@
   },
   "files": {
     "operations": "operations.sample.json",
-    "weather": "weather.json"
+    "weather": "weather.json",
+    "navigation": "navigation.json"
+  },
+  "backcountry": {
+    "available": true,
+    "because": [
+      "1 mapped ski routes, up to 275 m of descent",
+      "a continuous slope of 1046 m and 141 ha off the runs"
+    ]
   }
 }

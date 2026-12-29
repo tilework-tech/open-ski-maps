@@ -48,5 +48,19 @@ export function writePack(folder, raw) {
     JSON.stringify({ ...raw.mountain, files }, null, 2) + "\n",
   );
 }
+/** Write the computed navigation and the description of a pack, and nothing else. */
+export function writeNavigation(folder, { mountain, navigation, grids }) {
+  const { terrain, files } = mountain,
+    out = { ...mountain };
+  if (navigation) {
+    out.files = { ...files, navigation: OPTIONAL.navigation };
+    writeFileSync(join(folder, OPTIONAL.navigation), stringify(navigation));
+    writeFileSync(join(folder, terrain.navigation.file), grids.navigation);
+  }
+  writeFileSync(
+    join(folder, "mountain.json"),
+    JSON.stringify(out, null, 2) + "\n",
+  );
+}
 export const readJson = (file, fallback) =>
   existsSync(file) ? read(file) : fallback;

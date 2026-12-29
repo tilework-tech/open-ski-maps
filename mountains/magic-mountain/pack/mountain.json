@@ -235,5 +235,11 @@
     "operations": "operations.sample.json",
     "weather": "weather.json"
   },
-  "website": "https://magicmtn.com/"
+  "website": "https://magicmtn.com/",
+  "backcountry": {
+    "available": true,
+    "because": [
+      "a continuous slope of 405 m and 72 ha off the runs"
+    ]
+  }
 }

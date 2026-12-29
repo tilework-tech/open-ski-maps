@@ -246,5 +246,9 @@
   "files": {
     "operations": "operations.sample.json",
     "weather": "weather.json"
+  },
+  "backcountry": {
+    "available": false,
+    "because": []
   }
 }

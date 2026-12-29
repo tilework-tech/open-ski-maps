@@ -250,5 +250,12 @@
     "operations": "operations.sample.json",
     "weather": "weather.json"
   },
-  "website": "https://www.montsutton.com/"
+  "website": "https://www.montsutton.com/",
+  "backcountry": {
+    "available": true,
+    "because": [
+      "1 mapped ski routes, up to 213 m of descent",
+      "a continuous slope of 501 m and 198 ha off the runs"
+    ]
+  }
 }

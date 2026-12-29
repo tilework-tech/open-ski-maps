@@ -283,5 +283,11 @@
     "operations": "operations.sample.json",
     "weather": "weather.json"
   },
-  "website": "https://www.bromontmontagne.com/"
+  "website": "https://www.bromontmontagne.com/",
+  "backcountry": {
+    "available": true,
+    "because": [
+      "2 mapped ski routes, up to 228 m of descent"
+    ]
+  }
 }

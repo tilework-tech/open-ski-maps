@@ -18,7 +18,11 @@ export const LAYERS = [
 export const OPTIONAL = {
   operations: "operations.json",
   weather: "weather.json",
+  navigation: "navigation.json",
 };
+/** What the two planes of the navigation grid stand for. */
+export const ZONES = ["clear", "hike-in", "hike-out", "no-way-out"];
+export const TREES = ["open", "gladed", "dense"];
 
 export const clamp = (a, l = 0, r = 1) => Math.max(l, Math.min(r, a));
 
@@ -239,6 +243,10 @@ export function outlinePack(raw) {
   check(raw.mountain);
   positive(raw.mountain.terrain.dem, "dem");
   positive(raw.mountain.terrain.far, "far");
+  const { dem: relief, navigation: ways } = raw.mountain.terrain;
+  // Shifted zones would show ground without a way out as safe.
+  if (ways && (ways.size !== relief.size || ways.planes !== 2))
+    throw new Error("Terrain navigation does not fit the elevation grid");
   const mountain = {
     ...raw.mountain,
     website: link(raw.mountain.website),
@@ -282,11 +290,32 @@ export function outlinePack(raw) {
     offmap = raw.backcountry.features.map(line("offmap")),
     lodges = raw.lodges.lodges.map(spot("lodge")),
     places = raw.lodges.places.map(spot("place"));
+  // The grid and the lines come from one computation and mean little apart.
+  const navigation =
+    raw.navigation && terrain.navigation
+      ? {
+          cutback: raw.navigation.cutback.map(line("cutback")),
+          corridors: raw.navigation.corridors.map(line("corridor")),
+          /** What the computation found at a place, once the grids are there. */
+          at(x, z) {
+            const k = cell(x, z);
+            return {
+              // Whatever is not known to be safe is not.
+              zone: ZONES[this.zones[k]] ?? "no-way-out",
+              trees: TREES[this.trees[k]],
+            };
+          },
+        }
+      : null;
   const index = new Map(
-    [...trails, ...lifts, ...offmap, ...lodges, ...places].map((f) => [
-      f.id,
-      f,
-    ]),
+    [
+      ...trails,
+      ...lifts,
+      ...offmap,
+      ...lodges,
+      ...places,
+      ...(navigation?.corridors ?? []),
+    ].map((f) => [f.id, f]),
   );
   const [originLat, originLon] = projection.origin,
     [perLat, perLon] = projection.metersPerDegree;
@@ -308,6 +337,7 @@ export function outlinePack(raw) {
     water: raw.streams.features,
     roads: raw.roads.features,
     notes: raw.notes,
+    navigation,
     weather: usableWeather(raw.weather),
     ops: operations(raw.operations),
     find: (id) => index.get(String(id)),
@@ -330,6 +360,10 @@ export function outlinePack(raw) {
     if (grids.hazards) {
       pack.flags = hazards.subarray(0, area);
       pack.slope = hazards.subarray(area);
+    }
+    if (navigation && grids.navigation) {
+      navigation.zones = grids.navigation.subarray(0, area);
+      navigation.trees = grids.navigation.subarray(area);
     }
     if (!grids.dem) return;
     dem = grids.dem;

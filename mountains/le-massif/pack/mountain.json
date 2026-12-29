@@ -251,5 +251,12 @@
     "operations": "operations.sample.json",
     "weather": "weather.json"
   },
-  "website": "https://www.lemassif.com/"
+  "website": "https://www.lemassif.com/",
+  "backcountry": {
+    "available": true,
+    "because": [
+      "9 mapped ski routes, up to 527 m of descent",
+      "a continuous slope of 777 m and 167 ha off the runs"
+    ]
+  }
 }

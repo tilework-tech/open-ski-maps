@@ -171,6 +171,10 @@
         "type": ["object", "null"]
       }
     },
+    "navigation": {
+      "type": "boolean",
+      "description": "Compute hike zones, cut-back lines, tree density and ski lines for Backcountry"
+    },
     "markers": {
       "type": "array",
       "description": "Backcountry points that OSM lacks",

@@ -15,6 +15,7 @@
     "build": "tsc && vite build",
     "preview": "vite preview",
     "mountain": "node pipeline/build-mountain.mjs",
+    "backcountry": "node pipeline/build-backcountry.mjs",
     "import:pack": "node tools/import-pack.mjs",
     "live:ops": "node pipeline/live/ops/run.mjs",
     "live:weather": "node pipeline/live/weather/run.mjs",

@@ -315,5 +315,6 @@
       "observations": "https://api.weather.gov/stations/K8B0/observations?limit=240",
       "label": "NWS GYX and K8B0"
     }
-  }
+  },
+  "navigation": true
 }

@@ -1334,5 +1334,6 @@
       "observations": "https://api.weather.gov/stations/KMVL/observations?limit=240",
       "label": "NWS KMVL"
     }
-  }
+  },
+  "navigation": true
 }

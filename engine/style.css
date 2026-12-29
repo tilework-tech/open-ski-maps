@@ -1261,7 +1261,7 @@ kbd {
   visibility: hidden;
 }
 @container ski (max-width: 880px) {
-  #areas {
+  :is(#areas, #terrain) {
     bottom: 115px;
     max-width: 100%;
     left: 0;
@@ -1281,7 +1281,7 @@ kbd {
   }
 }
 @container ski (max-width: 700px) {
-  #areas {
+  :is(#areas, #terrain) {
     bottom: 141px;
   }
   #lodge {
@@ -1299,7 +1299,8 @@ kbd {
     overflow: auto;
     padding: 11px 14px;
   }
-  .ski-root:has(#feature.locked:not(:empty)) :is(#areas, output, .about) {
+  .ski-root:has(#feature.locked:not(:empty))
+    :is(#areas, #terrain, output, .about) {
     visibility: hidden;
   }
   #feature.locked h3 {
@@ -1311,7 +1312,7 @@ kbd {
   }
 }
 @container ski (max-height: 610px) and (orientation: landscape) {
-  #areas {
+  :is(#areas, #terrain) {
     bottom: 57px;
     max-width: 70cqw;
     left: 50%;
@@ -1400,7 +1401,7 @@ a[role="button"] {
     top: auto !important;
     bottom: calc(var(--pad) + 100px);
   }
-  .ski-root:has(#feature.locked:not(:empty)) #areas {
+  .ski-root:has(#feature.locked:not(:empty)) :is(#areas, #terrain) {
     visibility: hidden;
   }
 }
@@ -1638,17 +1639,17 @@ a[role="button"] {
   padding: 11px 18px;
 }
 @container ski (max-width: 1180px) {
-  #areas {
+  :is(#areas, #terrain) {
     bottom: 91px;
   }
 }
 @container ski (max-width: 880px) {
-  #areas {
+  :is(#areas, #terrain) {
     bottom: 110px;
   }
 }
 @container ski (max-width: 700px) and (orientation: portrait) {
-  #areas {
+  :is(#areas, #terrain) {
     bottom: 164px;
   }
   output,
@@ -1667,7 +1668,7 @@ a[role="button"] {
   }
 }
 @container ski (max-height: 610px) and (orientation: landscape) {
-  #areas {
+  :is(#areas, #terrain) {
     bottom: 53px;
   }
   #feature.locked {
@@ -1905,7 +1906,7 @@ a[role="button"] {
 }
 /* Tablets stack the area buttons over the readout, so leave room for both. */
 @container ski (min-width: 701px) and (max-width: 880px) and (min-height: 611px) {
-  #areas {
+  :is(#areas, #terrain) {
     bottom: 134px;
   }
 }
@@ -1984,7 +1985,7 @@ a[role="button"] {
     font-size: 10px;
   }
   /* The map buttons reach down beside these rows on a short screen. */
-  #areas {
+  :is(#areas, #terrain) {
     bottom: 184px;
     max-width: calc(100% - 56px);
     padding: 0;
@@ -2512,7 +2513,7 @@ a[role="button"] {
   visibility: hidden;
 }
 /* Rows above the dock. */
-#areas {
+:is(#areas, #terrain) {
   bottom: calc(var(--dock) + 10px);
 }
 @container ski (min-width: 881px) {
@@ -2540,7 +2541,7 @@ a[role="button"] {
   .about {
     bottom: calc(var(--dock) + 10px);
   }
-  #areas {
+  :is(#areas, #terrain) {
     bottom: calc(var(--dock) + 62px);
   }
   #feature.locked {
@@ -2666,7 +2667,7 @@ a[role="button"] {
     display: none;
   }
   /* The timeline leaves no room for these. */
-  .past :is(output, #areas) {
+  .past :is(output, #areas, #terrain) {
     display: none;
   }
   #tools {
@@ -2675,7 +2676,7 @@ a[role="button"] {
   output {
     bottom: calc(var(--dock) + 8px);
   }
-  #areas {
+  :is(#areas, #terrain) {
     bottom: calc(var(--dock) + 8px);
   }
   .about {
@@ -2689,5 +2690,118 @@ a[role="button"] {
   #marks button {
     width: 40px;
     font-size: 10px;
+  }
+}
+
+/* The Backcountry view: its layers and what their colors mean. It takes the
+   place of the area buttons. */
+#terrain {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: min(720px, 62cqw);
+  padding: 6px;
+  color: var(--ink, #fff);
+  background: #10192eeb;
+  border: 1px solid #ffffff30;
+  border-radius: 14px;
+  pointer-events: auto;
+}
+#terrain .chips {
+  display: flex;
+  gap: 4px;
+  overflow: auto;
+  scrollbar-width: none;
+}
+#terrain button {
+  flex: 1 0 auto;
+  height: 34px;
+  padding: 0 11px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  color: #c3cce0;
+}
+#terrain button[aria-pressed="true"] {
+  color: #211f32;
+  background: var(--gold);
+}
+#terrain p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px 13px;
+  margin: 8px 6px 4px;
+  font-size: 11px;
+  font-weight: 650;
+}
+#terrain p:not(:has(span:not([hidden]))) {
+  display: none;
+}
+#terrain span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+#terrain .patch {
+  width: 11px;
+  height: 11px;
+  border-radius: 3px;
+  border: 1px solid #ffffff59;
+  background: var(--ink);
+}
+#terrain .stroke {
+  width: 18px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--ink);
+}
+#terrain small {
+  display: block;
+  margin: 0 6px 3px;
+  color: #b4bfd6;
+  font-size: 10.5px;
+  font-weight: 500;
+  line-height: 1.35;
+  font-family: inherit;
+  letter-spacing: 0;
+  text-transform: none;
+}
+@container ski (max-width: 880px) {
+  #terrain {
+    max-width: 86cqw;
+  }
+}
+@container ski (max-width: 700px) and (min-height: 611px) {
+  #terrain {
+    left: 0;
+    transform: none;
+    max-width: calc(100% - 56px);
+  }
+  #terrain button {
+    height: 44px;
+  }
+  #terrain p {
+    gap: 2px 10px;
+    font-size: 10.5px;
+  }
+}
+@container ski (max-height: 610px) and (orientation: landscape) {
+  /* Above the readout and the map buttons, which share one row here. */
+  #terrain {
+    bottom: calc(var(--dock) + 62px);
+    max-width: 74cqw;
+    padding: 4px;
+  }
+  #terrain button {
+    height: 30px;
+  }
+  #terrain p {
+    gap: 1px 10px;
+    margin: 4px 5px 2px;
+    font-size: 10px;
+  }
+  #terrain small {
+    font-size: 9.5px;
   }
 }

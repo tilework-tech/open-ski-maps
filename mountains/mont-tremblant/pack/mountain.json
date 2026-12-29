@@ -270,5 +270,12 @@
     "operations": "operations.sample.json",
     "weather": "weather.json"
   },
-  "website": "https://www.tremblant.ca/"
+  "website": "https://www.tremblant.ca/",
+  "backcountry": {
+    "available": true,
+    "because": [
+      "5 mapped ski routes, up to 432 m of descent",
+      "a continuous slope of 344 m and 73 ha off the runs"
+    ]
+  }
 }

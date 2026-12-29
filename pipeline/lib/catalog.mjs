@@ -14,15 +14,15 @@ export const findEntry = (catalog, slug) =>
   catalog.find((m) => m.slug === slug || m.aliases?.includes(slug));
 
 /** Facts the table shows, counted from the pack so both views agree. */
-export function facts({ mountain, trails, lifts, backcountry }) {
-  const runs = trails.features;
+export function facts({ mountain, trails, lifts }) {
+  const runs = trails.features,
+    offered = mountain.backcountry?.available === true;
   return {
     status: "live",
     trails: runs.filter((t) => !t.area).length,
     lifts: lifts.features.filter((l) => !l.retired).length,
-    glades:
-      runs.some((t) => t.glade) ||
-      backcountry.features.some((f) => ["tour", "cut"].includes(f.kind)),
+    glades: runs.some((t) => t.glade) || offered,
+    backcountry: offered,
     night: mountain.nightSkiing.available === true || runs.some((t) => t.lit),
   };
 }
@@ -51,6 +51,7 @@ export function register(file, slug, pack) {
       trails: 0,
       lifts: 0,
       glades: false,
+      backcountry: false,
       night: false,
       source: website ?? "https://www.openstreetmap.org",
     };

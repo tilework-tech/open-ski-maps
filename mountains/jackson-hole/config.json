@@ -209,5 +209,6 @@
       "name": "Teton Village",
       "place": "Bridger Center"
     }
-  ]
+  ],
+  "navigation": true
 }

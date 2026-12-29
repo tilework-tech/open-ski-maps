@@ -247,5 +247,11 @@
     "operations": "operations.sample.json",
     "weather": "weather.json"
   },
-  "website": "https://www.huntermtn.com/"
+  "website": "https://www.huntermtn.com/",
+  "backcountry": {
+    "available": true,
+    "because": [
+      "a continuous slope of 564 m and 294 ha off the runs"
+    ]
+  }
 }
