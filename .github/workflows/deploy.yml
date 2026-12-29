@@ -1,7 +1,9 @@
 name: deploy
 
-# Publishes the site. Manual only, from main. See infra/README.md.
+# Publishes the site on pushes to main, or manually via workflow_dispatch. See infra/README.md.
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
