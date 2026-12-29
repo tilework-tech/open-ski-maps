@@ -101,7 +101,8 @@
     },
     {
       "rank": 7,
-      "status": "next",
+      "slug": "steamboat",
+      "status": "live",
       "name": "Steamboat Ski Resort",
       "state": "CO",
       "country": "US",
@@ -148,7 +149,8 @@
     },
     {
       "rank": 10,
-      "status": "next",
+      "slug": "telluride",
+      "status": "live",
       "name": "Telluride Ski Area",
       "state": "CO",
       "country": "US",
@@ -163,7 +165,8 @@
     },
     {
       "rank": 11,
-      "status": "next",
+      "slug": "winter-park",
+      "status": "live",
       "name": "Winter Park Resort",
       "state": "CO",
       "country": "US",

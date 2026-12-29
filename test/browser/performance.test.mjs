@@ -559,7 +559,15 @@ test("leaving while the workers prepare the map stops them", async (t) => {
 });
 
 // Include dense villages and terrain whose grid does not divide into 200-cell tiles.
-const memoryMaps = ["killington", "vail", "beaver-creek", "keystone"];
+const memoryMaps = [
+  "killington",
+  "vail",
+  "beaver-creek",
+  "keystone",
+  "steamboat",
+  "telluride",
+  "winter-park",
+];
 for (const slug of new Set(memoryMaps.map((name) => pick(name))))
   test(`an open map holds no copy of what the GPU already has on ${slug}`, async (t) => {
     const ui = await openPage(t);

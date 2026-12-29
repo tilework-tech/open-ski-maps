@@ -318,9 +318,21 @@ const counts = [
   ["powder-mountain", 162, 7, 0, 103, 0],
   ["sun-valley", 155, 12, 0, 15, 0],
   ["snowbasin", 165, 13, 0, 48, 0],
+  ["steamboat", 192, 23, 7, 28, 0],
+  ["telluride", 188, 19, 0, 64, 0],
+  ["winter-park", 186, 24, 0, 72, 0],
 ];
 // Lifts whose model says something about the place.
 const lifts = {
+  steamboat: [["Christie Peak Express", { midUnload: 7, seats: 6 }]],
+  telluride: [
+    ["Chondola", { archetype: "chondola", seats: 4 }],
+    ["Plunge Express", { archetype: "quad", detachable: true }],
+  ],
+  "winter-park": [
+    ["Pony Express", { archetype: "double", detachable: false }],
+    ["Village Cabriolet", { openAir: true, transfer: true }],
+  ],
   "big-sky": [
     ["Lone Peak Tram", { archetype: "tram", seats: 75 }],
     ["Explorer Gondola", { archetype: "gondola", seats: 10 }],
@@ -549,6 +561,9 @@ const lifts = {
 };
 // Every outline and warned route, by count.
 const outlines = {
+  steamboat: 11,
+  telluride: 1,
+  "winter-park": 6,
   "big-sky": 13,
   "deer-valley": 1,
   snowbasin: 3,
@@ -980,8 +995,8 @@ const warnings = {
   "jackson-hole": /Gates only · Unpatrolled/,
 };
 
-test("305 mountains are live, and each has its own pack folder", () => {
-  assert.equal(live.length, 305);
+test("308 mountains are live, and each has its own pack folder", () => {
+  assert.equal(live.length, 308);
   assert.deepEqual(live.map((m) => m.slug).sort(), [...slugs].sort());
   assert.deepEqual(
     [...counts.map(([slug]) => slug), "killington"].sort(),

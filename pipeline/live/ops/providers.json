@@ -605,8 +605,13 @@
     "alterra": {
       "name": "Alterra Mountain Company (Ikon)",
       "status": "wired",
-      "mountains": ["deer-valley", "mammoth-mountain"],
-      "basis": "Mammoth and Deer Valley publish public reports through Mountain Powder. The feeds require no key and robots.txt allows them. The website terms restrict automated reading or reuse.",
+      "mountains": [
+        "deer-valley",
+        "mammoth-mountain",
+        "steamboat",
+        "winter-park"
+      ],
+      "basis": "Mammoth, Deer Valley, Steamboat and Winter Park publish public reports through Mountain Powder. The feeds require no key and robots.txt allows them. The website terms restrict automated reading or reuse.",
       "terms": "https://www.alterramtn.co/en/terms-of-use",
       "contact": "https://www.alterramtnco.com/"
     },
@@ -2074,6 +2079,13 @@
       "basis": "The report page is public and robots.txt allows it. The website terms restrict automated reading or reuse. Only facts and a short, credited excerpt are kept.",
       "terms": "https://www.jacksonhole.com/terms-and-conditions",
       "contact": "https://www.jacksonhole.com/contact"
+    },
+    "telluride": {
+      "name": "Telluride Ski Resort",
+      "status": "wired",
+      "mountains": ["telluride"],
+      "basis": "The public snow report lists lift and trail status. Robots.txt allows the page. No separate website terms were linked.",
+      "contact": "https://tellurideskiresort.com/contact/"
     },
     "snowbird": {
       "name": "Snowbird",

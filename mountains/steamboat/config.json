@@ -1,0 +1,40 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Steamboat Ski Resort",
+  "slug": "steamboat",
+  "region": "Rocky Mountains",
+  "state": "Colorado",
+  "country": "US",
+  "center": [
+    40.4554,
+    -106.7752
+  ],
+  "timezone": "America/Denver",
+  "website": "https://www.steamboat.com/",
+  "lifts": {
+    "51722270": {
+      "midUnload": 7
+    }
+  },
+  "lodges": {
+    "617678446": {
+      "name": "Thunderhead Lodge"
+    },
+    "lodge-ornl-16734734": {
+      "name": "Rendezvous Saddle Lodge"
+    },
+    "1234661494": {
+      "name": "Four Points Lodge"
+    }
+  },
+  "weather": {
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/GJT/164,159/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KSBS/observations?limit=240",
+      "label": "NWS GJT and Steamboat Springs Airport"
+    }
+  },
+  "trails": {
+    "397898190": null
+  }
+}
