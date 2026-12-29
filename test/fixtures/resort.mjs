@@ -262,6 +262,20 @@ export function resort(change = {}) {
           path: line([1500, 1500], [1100, 1300]),
         },
         {
+          id: "edge-exit",
+          name: "Ridge exit",
+          kind: "exit",
+          point: [-1500, 1300],
+          featured: true,
+        },
+        {
+          id: "edge-hazard",
+          name: "Cliff",
+          kind: "hazard",
+          point: [-1650, 1400],
+          featured: true,
+        },
+        {
           id: "b4",
           name: "Old Shelter",
           kind: "hike",

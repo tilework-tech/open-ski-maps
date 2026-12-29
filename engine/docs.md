@@ -74,7 +74,8 @@ mountains/<slug>/pack --> readFiles --> worker.js --> prepare.js   grids, ground
 ### Things to Know
 
 - **An area is not a descent.** Some runs are mapped only as an outline. With `area`, a trail's `path` is a closed outline, shaded in its grade color. It has no length, drop or pitch, and its card offers only the Full view. A glade area thins the forest inside it, and any other area clears it. On a backcountry feature, `area` marks a perimeter: it is drawn as a dashed line without shading, and the card says that it shows no descent.
-- **Route warnings come from the pack.** On backcountry features, `accessLabel` replaces the generic label for the route's kind on the card, and also shows under its marker. `maxSlope_deg` adds the steepest pitch, and `nearCliff` adds a possible cliff to that line.
+- **Boundary exits and hazards are points.** [Pack validation](../pipeline/lib/validate.mjs) requires a single `point` for each `exit` or `hazard`. With Backcountry on, [inspect.js](inspect.js) displays markers for `featured` or `approximate` points. These markers are independent of the steepness layer's lidar cliff flags.
+- **Route warnings come from the pack.** On backcountry features, `accessLabel` replaces the default label on the card and also shows under the marker. On a route, `maxSlope_deg` adds the steepest pitch and `nearCliff` flags a possible cliff nearby.
 - **Retired lifts are history.** A `retired` lift is always closed and has no wait, whatever the operations file says. It still moves, while a lift that is closed for the day stops.
 - **Performance work has a benchmark.** [bench/](../bench/README.md) compares two checkouts of the engine, frame by frame and pixel by pixel. Read its rejected ideas before trying a new one.
 - **Fog is never removed.** Clear air sets the fog density to zero. Removing the fog, like adding an instance color late, would compile every shader again during use.

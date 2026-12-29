@@ -38,13 +38,13 @@ config.json --> locate --> OSM map, streams, catalogs --> terrain.py --> layers,
 - **Layers:** [lib/layers.mjs](lib/layers.mjs) is pure, with no network or files. The build calls it twice, because the steepness view needs the final runs to choose its spot. [lib/view.mjs](lib/view.mjs) generates cameras, area buttons and headline numbers.
 - **Details from people:** `lifts` and `trails` in the config accept any field of the pack format. The builder reads T-bars, J-bars and rope tows from OpenStreetMap, but `openAir`, `aliases` and `width_m` come only from the config.
 - **Mapped areas:** a run mapped as an area is drawn as a closed outline with `area: true`, unless a line has the same name. In that case the area only shows how wide the run is. Unnamed areas and areas that leave the terrain are skipped.
-- **Elevation order:** [lib/elevation.mjs](lib/elevation.mjs) lists the sources, best first. [raster/terrain.py](raster/terrain.py) works down the list, and each source fills only the gaps left by better ones.
+- **Elevation order.** [lib/elevation.mjs](lib/elevation.mjs) finds the surveys. [build-mountain.mjs](build-mountain.mjs) also downloads any USGS National Elevation Dataset (NED) archives listed in `usgsNed`. [raster/terrain.py](raster/terrain.py) uses each source only to fill gaps left by earlier ones.
 
-  | Country   | Sources in order                                                                             |
-  | --------- | -------------------------------------------------------------------------------------------- |
-  | US        | USGS 1 m lidar by `Best` rank, newest first on ties. USGS 10 m tiles. Terrain Tiles          |
-  | Canada    | NRCan HRDEM 1 m lidar, newest first. In Québec, the province's own 1 m sheets. Terrain Tiles |
-  | Elsewhere | Terrain Tiles                                                                                |
+  | Country   | Sources in order                                                                                                                          |
+  | --------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+  | US        | USGS 1 m lidar by `Best` rank, newest first on ties. Optional 1/9 arc-second NED archives in config order. USGS 10 m tiles. Terrain Tiles |
+  | Canada    | NRCan HRDEM 1 m lidar, newest first. In Québec, the province's own 1 m sheets. Terrain Tiles                                              |
+  | Elsewhere | Terrain Tiles                                                                                                                             |
 
 - **Credits:** [lib/credits.mjs](lib/credits.mjs) holds the wording that each license asks for. A lidar survey is credited only if it measured part of the map. US maps always credit USGS, which also supplies their streams, but mention lidar only if it was used. The weather credit names the national service of the mountain's country.
 - **Two grids:** slope and cliffs are measured on a 2 m grid in UTM, where distances are true meters. Results are then resampled to the 10 m display grid. Slope is averaged, but a cliff flag survives if any fine cell under it is a cliff. Rollovers are measured on the display grid.
@@ -57,7 +57,9 @@ config.json --> locate --> OSM map, streams, catalogs --> terrain.py --> layers,
 - **Tags on relations:** some resorts tag a route relation and leave its ways untagged. `inheritPistes` copies the tags to member ways that have no piste type of their own. It runs before membership in both passes, so both see the same runs.
 - **Corrections are keyed by OSM ID,** and lodges and places can also use their name. A key that matches nothing is reported for review instead of being ignored, because OSM IDs change. An unknown config field stops the build before any download.
 - **One way can be a run and a route.** A tour up a run keeps the way's geometry but gets a `route-` ID. When pieces join into one feature, notes and corrections for any piece follow it.
-- **Freeride waits for a review.** Lines go to backcountry and areas are left out until a person sets a difficulty for that ID.
+- **Freeride waits for a review.** By default, lines go to backcountry and areas are left out until a person sets a difficulty for that ID.
+- **Reviewed routes.** With `reviewedRoutesOnly` enabled, [lib/layers.mjs](lib/layers.mjs) keeps only backcountry ways listed in `routes`, even for tracks, former runs and touring relations. It still projects `markers` from latitude and longitude to points. Check resort runs separately because the filter applies only to backcountry.
+- **NED survey edges can distort pitch.** Some heights next to missing cells blend real elevations with void values. Before resampling, `fill_ned` masks a six-cell buffer around voids so later sources can fill it. Only the original 1 m coverage contributes to `lidarShare` and cliff detection.
 - **The 3DEP catalog query must send `spatialRel`.** Without it, the service ignores the envelope and returns everything. A truncated answer stops the build.
 - **Québec's sheets hold false zeros outside their outline.** Each sheet is clipped to the outline from the province's index, so that the zeros are not read as ground.
 - **Dead links are normal.** The catalogs list rasters that no longer exist, so each is checked first. Only a "not found" answer counts as missing. Other failures are retried and then stop the build, so an outage cannot quietly lower the data quality.

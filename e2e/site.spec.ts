@@ -22,6 +22,9 @@ const regions = [
   ['Virginia', 'VA'],
   ['North Carolina', 'NC'],
   ['Tennessee', 'TN'],
+  ['California', 'CA'],
+  ['Washington', 'WA'],
+  ['Oregon', 'OR'],
   ['Québec', 'QC'],
   ['Ontario', 'ON'],
   ['New Brunswick', 'NB'],
@@ -458,7 +461,7 @@ test('explorer map fits, names and filters mountains from coast to coast', async
   const west = [
     ['Alta', 'UT', 'Utah', -111.638, 40.588],
     ['Vail', 'CO', 'Colorado', -106.355, 39.606],
-    ['Crystal Mountain', 'WA', 'Washington', -121.474, 46.935],
+    ['Stevens Pass', 'WA', 'Washington', -121.09, 47.745],
     ['Alyeska', 'AK', 'Alaska', -149.098, 60.96],
   ] as const
   const others = ['ID', 'MT', 'WY', 'NM', 'AZ', 'NV', 'CA', 'OR', 'MI', 'WI', 'MN', 'AB', 'BC'].map(

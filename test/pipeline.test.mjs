@@ -820,3 +820,42 @@ test("a new mountain learns its time zone from its own weather service", async (
   assert.equal(far.timezone, "Pacific/Auckland");
   assert.deepEqual([...hosts], []);
 });
+
+test("reviewed routes keep boundary exits without drawing unreviewed descents or tracks", () => {
+  const { backcountry } = build(
+    [
+      way({ "piste:type": "skitour", name: "Inside" }, uphill, 31),
+      way({ "piste:type": "skitour", name: "Outside" }, uphill, 32),
+      way({ highway: "track" }, uphill, 33),
+    ],
+    {
+      reviewedRoutesOnly: true,
+      routes: { 31: { kind: "tour" } },
+      markers: [
+        { id: "gate", name: "Gate", kind: "exit", coordinates: [44, -72] },
+      ],
+    },
+  );
+  assert.deepEqual(
+    backcountry.features.map((f) => f.name),
+    ["Inside", "Gate"],
+  );
+});
+
+test("an excluded boundary crossing does not warn that a resort run was clipped", () => {
+  const { warnings } = build(
+    [
+      run(
+        { name: "Boundary" },
+        [
+          [0, 0],
+          [0, 2300],
+        ],
+        98,
+      ),
+      run({ name: "Inside" }, uphill, 99),
+    ],
+    { trails: { 98: null } },
+  );
+  assert.ok(!warnings.some((s) => s.includes("edge of the terrain")));
+});

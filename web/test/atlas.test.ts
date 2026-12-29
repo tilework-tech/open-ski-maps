@@ -240,7 +240,7 @@ async function withMountains(...added: [string, string, number, number][]) {
 const west: [string, string, number, number][] = [
   ['alta', 'UT', -111.638, 40.588],
   ['vail', 'CO', -106.355, 39.606],
-  ['crystal', 'WA', -121.474, 46.935],
+  ['stevens', 'WA', -121.09, 47.745],
   ['alyeska', 'AK', -149.098, 60.96],
   ['whistler', 'BC', -122.957, 50.115],
 ]

@@ -217,7 +217,7 @@ export function buildLayers({
       continue;
     }
     if (!whole(path)) {
-      cropped++;
+      if (config.trails?.[e.id] !== null) cropped++;
       path = clip(path, frame.radius).sort((a, b) => b.length - a.length)[0];
       if (!path) continue;
     }
@@ -426,6 +426,7 @@ export function buildLayers({
           !["driveway", "parking_aisle"].includes(t.service) &&
           unpaved.has(t.surface));
       const listed = config.routes?.[id];
+      if (config.reviewedRoutesOnly && !listed) continue;
       if (listed) used.routes.add(String(id));
       const walked = names.has(id) && !tour && t.highway === "path";
       const kind = cuts.has(id)

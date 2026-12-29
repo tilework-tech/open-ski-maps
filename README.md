@@ -2,7 +2,7 @@
 
 Open-source 3D maps of ski trails, glades, lifts and backcountry terrain, built by the people who ski them.
 
-[openskimaps.com](https://openskimaps.com) · Ski mountains in 3D, region by region, on their way around the world
+[openskimaps.com](https://openskimaps.com) · 3D mountains across the United States and Canada
 
 ![Sunset behind the Killington range](web/public/og.jpg)
 

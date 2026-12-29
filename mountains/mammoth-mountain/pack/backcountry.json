@@ -1,0 +1,9 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"1422222925","kind":"hazard","name":"Cliff","featured":true,"accessLabel":"Outside ski area","point":[797,2151]},
+{"id":"1422223293","kind":"hazard","name":"Cliff","featured":true,"accessLabel":"Outside ski area","point":[904,1912]},
+{"id":"1422388230","kind":"hazard","name":"Cliff","featured":true,"accessLabel":"Outside ski area","point":[2600,2655]}
+]
+}

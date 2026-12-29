@@ -66,6 +66,9 @@ export function validatePack({ grids, ...raw }) {
           f.id + " is an area, which has no length, drop or pitch along a line",
         );
     }
+  for (const f of backcountry.features)
+    if (["hazard", "exit"].includes(f.kind) && !f.point)
+      problems.push(f.id + " needs a single point for a " + f.kind);
   for (const l of lifts.features)
     if (l.openAir && l.archetype !== "gondola")
       problems.push(l.id + " has open cabins, but it is not a gondola");
