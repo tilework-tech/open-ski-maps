@@ -948,6 +948,107 @@ for (const size of ["desktop", "phone"])
     assert.doesNotMatch(await panel.innerText(), /likely/i);
     assert.deepEqual(ui.errors, []);
   });
+for (const size of ["desktop", "phone", "relief"])
+  test(`a visitor on the mountain sees a dot where they stand on ${size}`, async (t) => {
+    const ui = await openPage(t, sizes[size]),
+      { page, $ } = ui,
+      pack = load("killington"),
+      peak = pack.places.find((p) => p.kind === "peak"),
+      [latitude, longitude] = pack.locate(peak.x, peak.z),
+      context = page.context(),
+      me = page.getByRole("button", { name: "My location" }),
+      dot = $("#me .dot"),
+      say = (change) =>
+        context.setGeolocation({
+          latitude,
+          longitude,
+          accuracy: 40,
+          ...change,
+        });
+    await context.grantPermissions(["geolocation"]);
+    await say();
+    await ui.mount("/mountains/killington/pack/", sizes[size].options);
+    assert.ok(await dot.isHidden(), "nothing asks before a tap");
+    await me.click();
+    await dot.waitFor({ state: "visible" });
+    assert.equal(await me.getAttribute("aria-pressed"), "true");
+    await ui.frames();
+    await ui.frames();
+    // The camera went there, so the dot is about in the middle.
+    const middle = async (part) => {
+      const b = await $("#me " + part).boundingBox();
+      return [b.x + b.width / 2, b.y + b.height / 2, b.width];
+    };
+    const { width, height } = sizes[size],
+      [x, y] = await middle(".dot");
+    assert.ok(Math.abs(x - width / 2) < width * 0.12, `x ${x}`);
+    assert.ok(Math.abs(y - height / 2) < height * 0.14, `y ${y}`);
+    // The circle is as wide as the device is unsure, and around the dot.
+    const [ringX, , wide] = await middle(".reach");
+    assert.ok(Math.abs(ringX - x) < 8 && wide > 16, `${ringX} ${wide}`);
+    await ui.shot(`location ${size}`);
+    // Walking 200 m east moves the dot and leaves the camera alone.
+    const before = await middle(".dot");
+    await say({ longitude: longitude + 200 / 80729.8 });
+    await page.waitForFunction(
+      ([x, y]) => {
+        const { shadowRoot } =
+            document.querySelector("#host").firstElementChild,
+          b = shadowRoot.querySelector("#me .dot").getBoundingClientRect();
+        return Math.hypot(b.x + b.width / 2 - x, b.y + b.height / 2 - y) > 12;
+      },
+      before.slice(0, 2),
+    );
+    // It stays on the ground while the map moves.
+    const walked = await middle(".dot");
+    await ui.click("Reset view");
+    await ui.frames();
+    await ui.frames();
+    const [u, v] = await middle(".dot");
+    assert.ok(Math.hypot(u - walked[0], v - walked[1]) > 5, "follows the map");
+    await me.click();
+    assert.ok(await dot.isHidden());
+    assert.equal(await me.getAttribute("aria-pressed"), "false");
+    assert.deepEqual(ui.errors, []);
+  });
+test("a visitor at home is told how far away the mountain is", async (t) => {
+  const ui = await openPage(t, sizes.desktop),
+    context = ui.page.context(),
+    me = ui.page.getByRole("button", { name: "My location" });
+  await context.grantPermissions(["geolocation"]);
+  await context.setGeolocation({ latitude: 42.3601, longitude: -71.0589 });
+  await ui.mount("/mountains/killington/pack/");
+  await me.click();
+  const note = ui.page.getByText(
+    /^Outside this mountain's map — 12\d mi away$/,
+  );
+  await note.waitFor();
+  assert.ok(await ui.$("#me .dot").isHidden());
+  assert.equal(await me.getAttribute("aria-pressed"), "false");
+  assert.deepEqual(ui.errors, []);
+});
+test("leaving the map stops the search for the visitor", async (t) => {
+  const ui = await openPage(t, sizes.desktop);
+  const counts = await ui.page.evaluate(async () => {
+    let next = 0;
+    const live = new Set();
+    Object.defineProperty(navigator, "geolocation", {
+      value: {
+        watchPosition: () => (live.add(++next), next),
+        clearWatch: (id) => live.delete(id),
+      },
+    });
+    const map = mountSkiMap(document.querySelector("#host"), resort());
+    await map.ready;
+    const { shadowRoot } = document.querySelector("#host").firstElementChild;
+    shadowRoot.querySelector('[aria-label="My location"]').click();
+    const during = live.size;
+    map.destroy();
+    return [during, live.size];
+  });
+  assert.deepEqual(counts, [1, 0]);
+});
+
 test("page keys belong to the page until the map is in use", async (t) => {
   const ui = await openPage(t, sizes.embedded);
   const { page } = ui;

@@ -3273,3 +3273,67 @@ a[role="button"] {
     }
   }
 }
+/* The visitor on the map */
+#me {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+}
+#me .reach {
+  fill: #2f8bff2e;
+  stroke: #7db7ffcc;
+  stroke-width: 1.5;
+}
+#me .sight {
+  fill: #2f8bff73;
+}
+#me .dot {
+  fill: #1f7dff;
+  stroke: #fff;
+  stroke-width: 3;
+  filter: drop-shadow(0 1px 3px #0009);
+}
+#me .pulse {
+  fill: #2f8bff;
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #me .pulse {
+    animation: pulse 2.2s ease-out infinite;
+  }
+}
+@keyframes pulse {
+  from {
+    transform: none;
+    opacity: 0.65;
+  }
+  to {
+    transform: scale(3.4);
+    opacity: 0;
+  }
+}
+#tools #locate[aria-pressed="true"] {
+  color: #fff;
+  background: #1f7dff;
+}
+#whereabouts {
+  position: absolute;
+  z-index: 2;
+  top: 25%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: min(360px, 100cqw - 2 * var(--pad));
+  padding: 11px 16px;
+  background: #112039f5;
+  border: var(--edge);
+  border-radius: 14px;
+  box-shadow: 0 5px 35px #07102345;
+  font-size: 13px;
+  line-height: 1.4;
+  text-align: center;
+  pointer-events: none;
+}

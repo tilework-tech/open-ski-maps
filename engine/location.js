@@ -111,3 +111,72 @@ export function tracker({ pack, geolocation, onChange }) {
     stop,
   };
 }
+
+/** Points of the circle around a visitor, and of the arc they look along. */
+const RING = 48,
+  ARC = 6,
+  SIGHT = (28 * Math.PI) / 180;
+
+/**
+ * Draws the visitor over the map: a dot, a circle for how unsure the device is,
+ * and a cone for where they look, if it says so. `show` takes the place from the
+ * tracker, and `draw` puts it on the screen for the camera of this moment.
+ */
+export function visitor(svg, { height, radius }) {
+  const [reach, sight, dot] = [".reach", ".sight", ".me"].map((part) =>
+    svg.querySelector(part),
+  );
+  let at = null,
+    circle = [];
+  const ground = (x, z) => {
+    const inside = (v) => Math.max(-radius, Math.min(radius, v));
+    return { x, z, y: height(inside(x), inside(z)), offset: 3 };
+  };
+  const around = (angle, distance) =>
+    ground(
+      at.x + Math.sin(angle) * distance,
+      at.z - Math.cos(angle) * distance,
+    );
+  /** Fills a shape, or hides it when a part of it is behind the camera. */
+  function outline(shape, points, project) {
+    const spots = points.map(project),
+      seen = spots.length > 0 && !spots.some(([, , behind]) => behind);
+    shape.toggleAttribute("hidden", !seen);
+    if (seen)
+      shape.setAttribute(
+        "points",
+        spots.map(([x, y]) => x.toFixed(1) + "," + y.toFixed(1)).join(" "),
+      );
+  }
+  return {
+    show(next) {
+      at = next;
+      svg.toggleAttribute("hidden", !at);
+      if (!at) return;
+      circle = Array.from({ length: at.accuracy ? RING : 0 }, (_, i) =>
+        around((i / RING) * 2 * Math.PI, at.accuracy),
+      );
+    },
+    draw(project, range = 2000) {
+      if (!at) return;
+      const [x, y, behind] = project(ground(at.x, at.z));
+      dot.toggleAttribute("hidden", behind);
+      dot.setAttribute(
+        "transform",
+        `translate(${x.toFixed(1)} ${y.toFixed(1)})`,
+      );
+      outline(reach, circle, project);
+      const heading = (at.heading * Math.PI) / 180,
+        cone =
+          at.heading === null
+            ? []
+            : [
+                ground(at.x, at.z),
+                ...Array.from({ length: ARC + 1 }, (_, i) =>
+                  around(heading + SIGHT * ((2 * i) / ARC - 1), range * 0.06),
+                ),
+              ];
+      outline(sight, cone, project);
+    },
+  };
+}

@@ -5,6 +5,7 @@ import { conditions as weatherFor } from "./conditions.js";
 import { hud } from "./hud.js";
 import { icon } from "./icons.js";
 import { inspection } from "./inspect.js";
+import { tracker, visitor } from "./location.js";
 import { people } from "./people.js";
 import { EXAGGERATION, loadPack, outlinePack, readFiles } from "./pack.js";
 import { random } from "./random.js";
@@ -568,6 +569,7 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
           bottom > b.top - 4,
       );
     details.project(projectLine, paths, range, w, h);
+    me.draw(project, range);
     const occupied = details.markers(project, sizeOf, w, h, controls),
       // Labels make room for friends, who do not count as labels.
       guests = friends?.place(view, sizeOf, w, h) ?? [];
@@ -621,6 +623,40 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
       }
     }
   }
+
+  // Where the visitor is. Nothing asks for it before a tap on the button.
+  const me = visitor($("#me"), pack),
+    locate = $("#locate"),
+    whereabouts = $("#whereabouts");
+  let quiet;
+  const position = tracker({
+    pack,
+    geolocation: navigator.geolocation,
+    onChange({ on, at, arrived, message }) {
+      locate.setAttribute("aria-pressed", String(on));
+      me.show(at);
+      whereabouts.textContent = message;
+      whereabouts.hidden = !message;
+      clearTimeout(quiet);
+      // While the search goes on, so does its message.
+      if (message && !on)
+        quiet = setTimeout(() => (whereabouts.hidden = true), 8000);
+      if (arrived) {
+        close();
+        details.clear();
+        for (const b of $$("#areas button")) b.removeAttribute("aria-pressed");
+        engine.focus(at.x, at.z, false);
+        read(at.x, at.z);
+      }
+      engine.redraw();
+    },
+  });
+  locate.hidden = !navigator.geolocation;
+  locate.onclick = position.toggle;
+  cleanups.push(() => {
+    clearTimeout(quiet);
+    position.stop();
+  });
 
   // Panels
   const menus = {

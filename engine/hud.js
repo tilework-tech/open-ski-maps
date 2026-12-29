@@ -121,6 +121,12 @@ export function hud(mountain, options, exaggeration) {
         aria-label="${name} terrain. Drag to orbit, scroll to zoom, tap for elevation and slope."
       ></canvas><canvas id="earlier" hidden></canvas><canvas id="trace"></canvas><canvas id="snow"></canvas>
       <div id="shade"></div>
+      <svg id="me" hidden aria-hidden="true">
+        <polygon class="reach" /><polygon class="sight" />
+        <g class="me">
+          <circle class="pulse" r="9" /><circle class="dot" r="8" />
+        </g>
+      </svg>
       <div id="labels"></div>
       <div id="markers"></div>
       <div id="friends"></div>
@@ -195,6 +201,7 @@ export function hud(mountain, options, exaggeration) {
     <div id="dropHint" hidden>
       <span>Tap terrain to place a note</span><button>Cancel</button>
     </div>
+    <div id="whereabouts" role="status" hidden></div>
     <dialog id="editor" aria-labelledby="noteHeading">
       <form>
         <small id="target"></small>
@@ -250,6 +257,13 @@ export function hud(mountain, options, exaggeration) {
         data-icon="drop"
         aria-label="Drop map note"
         title="Drop map note"
+      ></button>
+      <button
+        id="locate"
+        data-icon="locate"
+        aria-label="My location"
+        title="My location"
+        aria-pressed="false"
       ></button>
       <button aria-label="Face north" title="Face north" id="north">
         <b>N</b
