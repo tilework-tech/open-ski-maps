@@ -150,7 +150,7 @@ export function resort(change = {}) {
           "t2",
           "Long Way",
           "easy",
-          { lit: true },
+          { lit: true, grooming: "classic" },
           line([0, 20], [-300, 500], [-200, 1200]),
         ],
         [
@@ -160,7 +160,13 @@ export function resort(change = {}) {
           {},
           line([20, 0], [600, -100], [1200, 200]),
         ],
-        ["t4", "Drop", "advanced", {}, line([0, -20], [100, -600], [0, -1200])],
+        [
+          "t4",
+          "Drop",
+          "advanced",
+          { grooming: "mogul" },
+          line([0, -20], [100, -600], [0, -1200]),
+        ],
         [
           "t5",
           "Woods",

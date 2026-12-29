@@ -231,6 +231,10 @@ export function buildLayers({
       difficulty: gradeOf(grade),
       path,
       glade: gladed(t),
+      grooming:
+        t["piste:type"] === "downhill" && grade !== "freeride" && !gladed(t)
+          ? t["piste:grooming"] || "unknown"
+          : "no",
       lit: lighted(t),
     });
     if (feature) trails.push(omit(feature));
@@ -288,7 +292,7 @@ export function buildLayers({
           (u) =>
             u !== t &&
             !u.area &&
-            ["name", "glade", "difficulty", "lit"].every(
+            ["name", "glade", "difficulty", "lit", "grooming"].every(
               (k) => u[k] === t[k],
             ) &&
             same(u.path.at(end ? 0 : -1), joint),

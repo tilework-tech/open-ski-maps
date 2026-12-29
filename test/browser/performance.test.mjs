@@ -661,7 +661,7 @@ test("a turn that skims a hillside keeps every tree", async (t) => {
     const { prototype } = WebGL2RenderingContext,
       { bindVertexArray, drawElementsInstanced } = prototype;
     // Every block of forest has its own vertex array. One instance is a
-    // cluster of 16 trees: two cones each, with five triangles.
+    // cluster of 16 trees: eight, ten or fifteen triangles per tree.
     const blocks = (window.blocks = new Map());
     let bound;
     prototype.bindVertexArray = function (array) {
@@ -669,7 +669,7 @@ test("a turn that skims a hillside keeps every tree", async (t) => {
       return bindVertexArray.call(this, array);
     };
     prototype.drawElementsInstanced = function (...call) {
-      if (call[1] === 16 * 2 * 5 * 3)
+      if ([16 * 8 * 3, 16 * 10 * 3, 16 * 15 * 3].includes(call[1]))
         blocks.set(bound, (blocks.get(bound) ?? new Set()).add(call[4]));
       return drawElementsInstanced.apply(this, call);
     };

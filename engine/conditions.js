@@ -268,6 +268,10 @@ export function conditions(mountain) {
       time,
       weather,
       solar,
+      grooming:
+        time === "Night" ||
+        time === "Morning" ||
+        (timeChoice === "Live" && +hour.format(new Date(date)) < 10),
       style:
         time === "Morning"
           ? 1

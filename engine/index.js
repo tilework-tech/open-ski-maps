@@ -903,9 +903,10 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
       return !!cameras[i];
     },
     operations(status) {
-      const before = ops.fetchedAt,
+      const grooming = ops.groomingList(false),
+        before = ops.fetchedAt,
         now = ops.use(status, new Date(), weather.day);
-      if (ops.fetchedAt !== before) {
+      if (ops.fetchedAt !== before || ops.groomingList(false) !== grooming) {
         statusHelp();
         $("#days").hidden = !data.previous && !ops.hasPrevious;
         if ($("#days").hidden) state.previous = false;
