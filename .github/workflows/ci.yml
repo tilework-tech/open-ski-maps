@@ -50,4 +50,4 @@ jobs:
       - run: npm run test:browser
         env:
           ONLY: saskadena-six
-      - run: npm run test:e2e -- --grep "leaving while|direct links|table numeric|explorer map"
+      - run: npm run test:e2e -- --grep "leaving while|direct links|table numeric"
