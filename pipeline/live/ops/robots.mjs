@@ -1,7 +1,5 @@
 // Reads a robots.txt file as RFC 9309 describes.
 
-const escape = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-
 /** One spelling for a path, whether or not its characters are percent-encoded. */
 function plain(path) {
   try {
@@ -11,12 +9,22 @@ function plain(path) {
   }
 }
 
+/** Whether a rule covers a path. A star is any text. It takes one pass, whatever the rule. */
 function matcher(rule) {
-  const end = rule.endsWith("$");
-  const body = plain(end ? rule.slice(0, -1) : rule);
-  return new RegExp(
-    "^" + body.split("*").map(escape).join(".*") + (end ? "$" : ""),
-  );
+  const end = rule.endsWith("$"),
+    [first, ...rest] = plain(end ? rule.slice(0, -1) : rule).split("*"),
+    last = end ? rest.pop() : undefined;
+  return (path) => {
+    if (end && last === undefined) return path === first;
+    if (!path.startsWith(first)) return false;
+    let at = first.length;
+    for (const part of rest) {
+      const found = path.indexOf(part, at);
+      if (found < 0) return false;
+      at = found + part.length;
+    }
+    return !end || (path.length - last.length >= at && path.endsWith(last));
+  };
 }
 
 /** What a robots.txt file allows one agent to fetch. Paths include the query. */
@@ -40,7 +48,7 @@ export function robots(text, agent) {
         group.rules.push({
           allow: field === "allow",
           length: plain(value).length,
-          pattern: matcher(value),
+          covers: matcher(value),
         });
     }
   }
@@ -54,7 +62,7 @@ export function robots(text, agent) {
     allows(path) {
       const target = plain(path);
       const [best] = rules
-        .filter((rule) => rule.pattern.test(target))
+        .filter((rule) => rule.covers(target))
         .sort((a, b) => b.length - a.length || b.allow - a.allow);
       return best ? best.allow : true;
     },

@@ -25,13 +25,14 @@ const layer = (slug, name) =>
       new URL(`../../../mountains/${slug}/pack/${name}.json`, import.meta.url),
       "utf8",
     ),
-  ).features;
+  );
 const results = await refresh({
   sources: chosen,
   providers: registry.providers,
   packFor: (slug) => ({
-    lifts: layer(slug, "lifts"),
-    trails: layer(slug, "trails"),
+    lifts: layer(slug, "lifts").features,
+    trails: layer(slug, "trails").features,
+    timeZone: layer(slug, "mountain").timezone,
   }),
   out: values.out,
 });
@@ -42,7 +43,7 @@ for (const r of results) {
   if (r.error) console.log(`✗ ${r.slug}: ${r.error}`);
   else
     console.log(
-      `✓ ${r.slug}: lifts ${part(r.lifts)}; trails ${part(r.trails)}`,
+      `✓ ${r.slug}: lifts ${part(r.lifts)}; trails ${part(r.trails)}; ${r.groomed ?? "no"} groomed; base ${r.snow?.baseDepth_cm ?? "?"} cm, new ${r.snow?.snowfall24h_cm ?? "?"} cm`,
     );
   if (values.names && !r.error) {
     console.log("    not on the map: " + r.unmatched.join(", "));
@@ -53,4 +54,8 @@ for (const r of results) {
 }
 const good = results.filter((r) => !r.error).length;
 console.log(`${good} of ${results.length} mountains refreshed`);
+const having = (test) => results.filter((r) => !r.error && test(r)).length;
+console.log(
+  `${having((r) => r.groomed)} with groomed runs, ${having((r) => r.snow?.baseDepth_cm)} with base depth, ${having((r) => (r.snow?.snowfall24h_cm ?? null) !== null)} with snowfall`,
+);
 if (!good) process.exitCode = 1;

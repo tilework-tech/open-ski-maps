@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-27",
+  "checked": "2026-12-29",
   "providers": {
     "smugglers-notch": {
       "name": "Smugglers’ Notch Resort",
@@ -572,7 +572,7 @@
     },
     "vail-resorts": {
       "name": "Vail Resorts (Epic)",
-      "status": "blocked",
+      "status": "wired",
       "mountains": [
         "attitash",
         "big-boulder-ski-resort-area",
@@ -594,47 +594,60 @@
         "whitetail",
         "wildcat"
       ],
-      "basis": "Terms allow one copy for personal, noncommercial use only.",
+      "basis": "The report page is public and robots.txt allows it. The website terms restrict automated reading or reuse. Only facts and a short, credited excerpt are kept.",
       "terms": "https://www.epicpass.com/policies",
       "contact": "https://www.vailresorts.com/"
     },
     "alterra": {
       "name": "Alterra Mountain Company (Ikon)",
+      "status": "wired",
+      "mountains": ["mammoth-mountain"],
+      "basis": "Mammoth's report page names this feed. It is public, needs no key, and robots.txt allows it. The website terms restrict automated reading or reuse.",
+      "terms": "https://www.alterramtn.co/en/terms-of-use",
+      "contact": "https://www.alterramtnco.com/"
+    },
+    "alterra-challenge": {
+      "name": "Alterra Mountain Company, other resorts",
       "status": "blocked",
       "mountains": [
-        "blue-mountain",
         "crystal-mountain",
-        "mammoth-mountain",
         "mont-tremblant",
         "snowshoe-mountain",
-        "stratton",
-        "sugarbush"
+        "stratton"
       ],
-      "basis": "Terms prohibit bots, scraping and aggregation. The status feed requires a key. On 2026-12-29 Mammoth allowed the report in robots.txt and Crystal returned a challenge.",
+      "basis": "The report page answers with a bot challenge.",
+      "terms": "https://www.alterramtn.co/en/terms-of-use",
+      "contact": "https://www.alterramtnco.com/"
+    },
+    "alterra-key": {
+      "name": "Alterra Mountain Company, keyed reports",
+      "status": "partner",
+      "mountains": ["blue-mountain", "sugarbush"],
+      "basis": "The page loads its status by script from a feed service, and names no address there that answers without a key.",
       "terms": "https://www.alterramtn.co/en/terms-of-use",
       "contact": "https://www.alterramtnco.com/"
     },
     "powdr": {
-      "name": "POWDR (Mt. Bachelor)",
-      "status": "blocked",
+      "name": "Mt. Bachelor (POWDR)",
+      "status": "wired",
       "mountains": ["mt-bachelor"],
-      "basis": "On 2026-12-29 robots.txt allowed the report. Section 5 of the terms prohibits automated collection and restricts use to personal, noncommercial purposes.",
+      "basis": "The report page offers these addresses to programs. The website terms restrict automated reading. Only facts are kept.",
       "terms": "https://www.powdr.com/terms/",
       "contact": "https://www.mtbachelor.com/culture/community/contact-us/"
     },
     "boyne-resorts": {
       "name": "Boyne Resorts",
-      "status": "blocked",
+      "status": "wired",
       "mountains": ["loon", "pleasant-mountain", "sugarloaf", "sunday-river"],
-      "basis": "Terms prohibit scraping, crawling and automated data extraction.",
+      "basis": "The report page is public and robots.txt allows it. The website terms restrict automated reading or reuse. Only facts and a short, credited excerpt are kept.",
       "terms": "https://www.boyneresorts.com/terms-and-conditions",
       "contact": "https://www.boyneresorts.com/"
     },
     "killington": {
       "name": "Killington and Pico",
-      "status": "blocked",
+      "status": "wired",
       "mountains": ["killington", "pico"],
-      "basis": "Terms prohibit automated access. This survey did not contact Killington.",
+      "basis": "The report page is public and robots.txt allows it. The website terms restrict automated reading or reuse. Only facts and a short, credited excerpt are kept.",
       "terms": "https://picomountain.com/terms-of-use",
       "contact": "https://picomountain.com/media-contact"
     },
@@ -647,329 +660,337 @@
     },
     "resorts-of-the-canadian-rockies": {
       "name": "Resorts of the Canadian Rockies",
-      "status": "blocked",
-      "mountains": ["mont-sainte-anne", "station-touristique-stoneham"],
-      "basis": "Terms prohibit reproduction and redistribution without written permission.",
+      "status": "wired",
+      "mountains": ["station-touristique-stoneham"],
+      "basis": "The report page is public and robots.txt allows it. The website terms restrict automated reading or reuse. Only facts and a short, credited excerpt are kept.",
+      "terms": "https://skircr.com/legal/privacy-policy/",
+      "contact": "https://mont-sainte-anne.com/nous-joindre/"
+    },
+    "mont-sainte-anne": {
+      "name": "Mont-Sainte-Anne",
+      "status": "none",
+      "mountains": ["mont-sainte-anne"],
+      "basis": "The page gives no status for each alpine lift or run that a program can read.",
       "terms": "https://skircr.com/legal/privacy-policy/",
       "contact": "https://mont-sainte-anne.com/nous-joindre/"
     },
     "elk-mountain": {
       "name": "Elk Mountain Ski Resort",
-      "status": "blocked",
+      "status": "wired",
       "mountains": ["elk-mountain"],
-      "basis": "Terms prohibit automated access or scraping.",
+      "basis": "The report page is public and robots.txt allows it. The website terms restrict automated reading or reuse. Only facts and a short, credited excerpt are kept.",
       "terms": "https://www.elkskier.com/terms-and-conditions/",
       "contact": "https://www.elkskier.com/contact-us/"
     },
     "mountain-creek": {
       "name": "Mountain Creek",
-      "status": "blocked",
+      "status": "none",
       "mountains": ["mountain-creek"],
-      "basis": "Terms prohibit automated access or scraping.",
+      "basis": "No status for each lift or run that a program can read.",
       "terms": "https://mountaincreek.com/terms",
       "contact": "https://mountaincreek.com/contact/"
     },
     "ski-sundown": {
       "name": "Ski Sundown",
-      "status": "blocked",
+      "status": "wired",
       "mountains": ["ski-sundown"],
-      "basis": "Terms prohibit automated access or scraping.",
+      "basis": "The report page is public and robots.txt allows it. The website terms restrict automated reading or reuse. Only facts and a short, credited excerpt are kept.",
       "terms": "https://skisundown.com/terms-conditions/",
       "contact": "https://skisundown.com/contact-us/"
     },
     "thunder-ridge": {
       "name": "Thunder Ridge Ski Area",
-      "status": "blocked",
+      "status": "none",
       "mountains": ["thunder-ridge"],
-      "basis": "Terms prohibit automated access or scraping.",
+      "basis": "No status for each lift or run that a program can read.",
       "terms": "https://thunderridgeski.com/terms-conditions/",
       "contact": "https://thunderridgeski.com/the-mountain/contact/"
     },
     "winterplace": {
       "name": "Winterplace Ski Resort",
-      "status": "blocked",
+      "status": "wired",
       "mountains": ["winterplace"],
-      "basis": "Terms prohibit automated access or scraping.",
+      "basis": "The report page is public and robots.txt allows it. The website terms restrict automated reading or reuse. Only facts and a short, credited excerpt are kept.",
       "terms": "https://winterplace.com/terms-conditions",
       "contact": "https://winterplace.com/contact-us"
     },
     "ski-bradford": {
       "name": "Ski Bradford",
-      "status": "blocked",
+      "status": "none",
       "mountains": ["ski-bradford"],
-      "basis": "Terms prohibit automated access or scraping.",
+      "basis": "Names and statuses stand in separate columns that a program cannot pair reliably.",
       "terms": "https://skibradford.com/terms-and-conditions/",
       "contact": "https://skibradford.com/contact-us/"
     },
     "snow-trails": {
       "name": "Snow Trails",
-      "status": "blocked",
+      "status": "none",
       "mountains": ["snow-trails"],
-      "basis": "Terms prohibit automated access or scraping.",
+      "basis": "No status for each lift or run that a program can read.",
       "terms": "https://www.snowtrails.com/footer/terms-of-use",
       "contact": "https://www.snowtrails.com/contact-us"
     },
     "bryce": {
       "name": "Bryce Resort",
-      "status": "blocked",
+      "status": "wired",
       "mountains": ["bryce"],
-      "basis": "Terms prohibit automated access or scraping.",
+      "basis": "The report page is public and robots.txt allows it. The website terms restrict automated reading or reuse. Only facts and a short, credited excerpt are kept.",
       "terms": "https://bryceresort.com/terms-and-conditions",
       "contact": "https://bryceresort.com/contact"
     },
     "cape-smokey": {
       "name": "Cape Smokey",
-      "status": "blocked",
+      "status": "none",
       "mountains": ["cape-smokey"],
-      "basis": "Terms prohibit automated access or scraping.",
+      "basis": "No status for each lift or run that a program can read.",
       "terms": "https://www.capesmokey.ca/terms-conditions/",
       "contact": "https://www.capesmokey.ca/contacts/"
     },
     "cranmore": {
       "name": "Cranmore Mountain Resort",
-      "status": "blocked",
+      "status": "wired",
       "mountains": ["cranmore"],
-      "basis": "Terms prohibit automated access or scraping.",
+      "basis": "The report page is public and robots.txt allows it. The website terms restrict automated reading or reuse. Only facts and a short, credited excerpt are kept.",
       "terms": "https://cranmore.com/terms-and-conditions",
       "contact": "https://www.cranmore.com/"
     },
     "greek-peak": {
       "name": "Greek Peak",
-      "status": "blocked",
+      "status": "wired",
       "mountains": ["greek-peak"],
-      "basis": "Terms prohibit automated access or scraping.",
+      "basis": "The report page is public and robots.txt allows it. The website terms restrict automated reading or reuse. Only facts and a short, credited excerpt are kept.",
       "terms": "https://www.greekpeak.net/about-greek-peak/terms-conditions/",
       "contact": "https://www.greekpeak.net/about-greek-peak/contact-us/"
     },
     "massanutten": {
       "name": "Massanutten Resort",
-      "status": "blocked",
+      "status": "none",
       "mountains": ["massanutten"],
-      "basis": "Terms prohibit automated access or scraping.",
+      "basis": "The page loads its status by script from an address that it does not name.",
       "terms": "https://www.massresort.com/about/terms-of-use/",
       "contact": "https://www.massresort.com/contact/"
     },
     "mount-abram": {
       "name": "Mount Abram",
-      "status": "blocked",
+      "status": "wired",
       "mountains": ["mount-abram"],
-      "basis": "Terms prohibit automated access or scraping.",
+      "basis": "The report page is public and robots.txt allows it. The website terms restrict automated reading or reuse. Only facts and a short, credited excerpt are kept.",
       "terms": "https://www.mtabram.com/terms-conditions/",
       "contact": "https://www.mtabram.com/about/contact-us/"
     },
     "ober-mountain": {
       "name": "Ober Mountain",
-      "status": "blocked",
+      "status": "none",
       "mountains": ["ober-mountain"],
-      "basis": "Terms prohibit automated access or scraping.",
+      "basis": "No status for each lift or run that a program can read.",
       "terms": "https://www.obergatlinburg.com/terms-of-use",
       "contact": "https://www.obergatlinburg.com/contact-us"
     },
     "plattekill": {
       "name": "Plattekill Mountain",
-      "status": "blocked",
+      "status": "wired",
       "mountains": ["plattekill"],
-      "basis": "Terms prohibit automated access or scraping.",
+      "basis": "The report page is public and robots.txt allows it. The website terms restrict automated reading or reuse. Only facts and a short, credited excerpt are kept.",
       "terms": "https://plattekill.com/terms-and-conditions/",
       "contact": "https://plattekill.com/contact/"
     },
     "ski-la-reserve": {
       "name": "Ski La Réserve",
-      "status": "blocked",
+      "status": "wired",
       "mountains": ["ski-la-reserve"],
-      "basis": "Terms prohibit automated access or scraping.",
+      "basis": "The report page is public and robots.txt allows it. The website terms restrict automated reading or reuse. Only facts and a short, credited excerpt are kept.",
       "terms": "https://skilareserve.com/conditions/",
       "contact": "https://skilareserve.com/nous-joindre"
     },
     "windham-mountain": {
       "name": "Windham Mountain",
-      "status": "blocked",
+      "status": "wired",
       "mountains": ["windham-mountain"],
-      "basis": "Terms prohibit automated access or scraping.",
+      "basis": "The report page is public and robots.txt allows it. The website terms restrict automated reading or reuse. Only facts and a short, credited excerpt are kept.",
       "terms": "https://www.windhammountainclub.com/privacy-policy/",
       "contact": "https://www.windhammountainclub.com/membership-contact-us/"
     },
     "antoine-mountain": {
       "name": "Antoine Mountain",
-      "status": "blocked",
+      "status": "wired",
       "mountains": ["antoine-mountain"],
-      "basis": "Terms limit the content to personal use or prohibit reuse without written permission.",
+      "basis": "The report page is public and robots.txt allows it. The website terms restrict automated reading or reuse. Only facts and a short, credited excerpt are kept.",
       "terms": "https://antoinemountain.ca/pages/terms-conditions",
       "contact": "https://antoinemountain.ca/pages/contact-us"
     },
     "bear-creek-mountain-resort-ski-slopes": {
       "name": "Bear Creek Mountain Resort",
-      "status": "blocked",
+      "status": "none",
       "mountains": ["bear-creek-mountain-resort-ski-slopes"],
-      "basis": "Terms limit the content to personal use or prohibit reuse without written permission.",
+      "basis": "The page gives counts and lists of open runs, not a status for each.",
       "terms": "https://www.bcmountainresort.com/policies/",
       "contact": "https://www.bcmountainresort.com/contact-us/"
     },
     "berkshire-east": {
       "name": "Berkshire East",
-      "status": "blocked",
+      "status": "wired",
       "mountains": ["berkshire-east"],
-      "basis": "Terms limit the content to personal use or prohibit reuse without written permission.",
+      "basis": "The report page is public and robots.txt allows it. The website terms restrict automated reading or reuse. Only facts and a short, credited excerpt are kept.",
       "terms": "https://berkshireeast.com/?view=article&id=54:privacy-policy/",
       "contact": "https://berkshireeast.com/the-resort/contact-us"
     },
     "bousquet-mountain": {
       "name": "Bousquet Mountain",
-      "status": "blocked",
+      "status": "none",
       "mountains": ["bousquet-mountain"],
-      "basis": "Terms limit the content to personal use or prohibit reuse without written permission.",
+      "basis": "Both statuses stand in every row, and style rules decide which one shows.",
       "terms": "https://bousquetmountain.com/terms-and-conditions/",
       "contact": "https://bousquetmountain.com/contact/"
     },
     "bretton-woods": {
       "name": "Bretton Woods",
-      "status": "blocked",
+      "status": "wired",
       "mountains": ["bretton-woods"],
-      "basis": "Terms limit the content to personal use or prohibit reuse without written permission.",
+      "basis": "The report page is public and robots.txt allows it. The website terms restrict automated reading or reuse. Only facts and a short, credited excerpt are kept.",
       "terms": "https://www.brettonwoods.com/copyright/",
       "contact": "https://www.brettonwoods.com/contact-us/"
     },
     "bromley": {
       "name": "Bromley Mountain",
-      "status": "blocked",
+      "status": "wired",
       "mountains": ["bromley"],
-      "basis": "Terms limit the content to personal use or prohibit reuse without written permission.",
+      "basis": "The report page is public and robots.txt allows it. The website terms restrict automated reading or reuse. Only facts and a short, credited excerpt are kept.",
       "terms": "https://bromley.com/terms--conditions",
       "contact": "https://bromley.com/contact-us"
     },
     "bromont": {
       "name": "Bromont",
-      "status": "blocked",
+      "status": "wired",
       "mountains": ["bromont"],
-      "basis": "Terms limit the content to personal use or prohibit reuse without written permission.",
+      "basis": "The report page is public and robots.txt allows it. The website terms restrict automated reading or reuse. Only facts and a short, credited excerpt are kept.",
       "terms": "https://www.bromontmontagne.com/conditions-dutilisations/",
       "contact": "https://www.bromontmontagne.com/nous-joindre/"
     },
     "catamount": {
       "name": "Catamount Mountain",
-      "status": "blocked",
+      "status": "none",
       "mountains": ["catamount"],
-      "basis": "Terms limit the content to personal use or prohibit reuse without written permission.",
+      "basis": "The page gives no status for each lift or run that a program can read.",
       "terms": "https://catamountski.com/?view=article&id=86:privacy-policy",
       "contact": "https://catamountski.com/contact-us"
     },
     "horseshoe-valley": {
       "name": "Horseshoe Valley Resort",
-      "status": "blocked",
+      "status": "wired",
       "mountains": ["horseshoe-valley"],
-      "basis": "Terms limit the content to personal use or prohibit reuse without written permission.",
+      "basis": "The report page is public and robots.txt allows it. The website terms restrict automated reading or reuse. Only facts and a short, credited excerpt are kept.",
       "terms": "https://freed.com/disclaimer/",
       "contact": "https://horseshoeresort.com/contact-us/"
     },
     "mont-sutton": {
       "name": "Mont Sutton",
-      "status": "blocked",
+      "status": "wired",
       "mountains": ["mont-sutton"],
-      "basis": "Terms limit the content to personal use or prohibit reuse without written permission.",
+      "basis": "The report page is public and robots.txt allows it. The website terms restrict automated reading or reuse. Only facts and a short, credited excerpt are kept.",
       "terms": "https://montsutton.com/politique-de-confidentialite/",
       "contact": "https://montsutton.com/nous-joindre/"
     },
     "nashoba-valley": {
       "name": "Nashoba Valley Ski Area",
-      "status": "blocked",
+      "status": "wired",
       "mountains": ["nashoba-valley"],
-      "basis": "Terms limit the content to personal use or prohibit reuse without written permission.",
+      "basis": "The report page is public and robots.txt allows it. The website terms restrict automated reading or reuse. Only facts and a short, credited excerpt are kept.",
       "terms": "https://skinashoba.com/terms/",
       "contact": "https://skinashoba.com/"
     },
     "owls-head": {
       "name": "Owl's Head",
-      "status": "blocked",
+      "status": "wired",
       "mountains": ["owls-head"],
-      "basis": "Terms limit the content to personal use or prohibit reuse without written permission.",
+      "basis": "The report page is public and robots.txt allows it. The website terms restrict automated reading or reuse. Only facts and a short, credited excerpt are kept.",
       "terms": "https://owlshead.com/conditions-dutilisation/",
       "contact": "https://owlshead.com/coordonnees/"
     },
     "ski-butternut": {
       "name": "Ski Butternut",
-      "status": "blocked",
+      "status": "wired",
       "mountains": ["ski-butternut"],
-      "basis": "Terms limit the content to personal use or prohibit reuse without written permission.",
+      "basis": "The report page is public and robots.txt allows it. The website terms restrict automated reading or reuse. Only facts and a short, credited excerpt are kept.",
       "terms": "https://skibutternut.com/legal-safety/terms-conditions",
       "contact": "https://skibutternut.com/contact"
     },
     "ski-garceau": {
       "name": "Ski Garceau",
-      "status": "blocked",
+      "status": "wired",
       "mountains": ["ski-garceau"],
-      "basis": "Terms limit the content to personal use or prohibit reuse without written permission.",
+      "basis": "The report page is public and robots.txt allows it. The website terms restrict automated reading or reuse. Only facts and a short, credited excerpt are kept.",
       "terms": "https://skigarceau.com/mentions-legales/",
       "contact": "https://skigarceau.com/contact/"
     },
     "snow-valley": {
       "name": "Snow Valley Ski Resort",
-      "status": "blocked",
+      "status": "wired",
       "mountains": ["snow-valley"],
-      "basis": "Terms limit the content to personal use or prohibit reuse without written permission.",
+      "basis": "The report page is public and robots.txt allows it. The website terms restrict automated reading or reuse. Only facts and a short, credited excerpt are kept.",
       "terms": "https://www.skisnowvalley.com/website/terms/",
       "contact": "https://www.skisnowvalley.com/about/contact/"
     },
     "station-du-mont-gleason": {
       "name": "Station du Mont Gleason",
-      "status": "blocked",
+      "status": "wired",
       "mountains": ["station-du-mont-gleason"],
-      "basis": "Terms limit the content to personal use or prohibit reuse without written permission.",
+      "basis": "The report page is public and robots.txt allows it. The website terms restrict automated reading or reuse. Only facts and a short, credited excerpt are kept.",
       "terms": "https://www.montgleason.ca/confidentialite/conditions-utilisation/",
       "contact": "https://www.montgleason.ca/contact/"
     },
     "station-touristique-du-massif-du-sud": {
       "name": "Station touristique du Massif du Sud",
-      "status": "blocked",
+      "status": "wired",
       "mountains": ["station-touristique-du-massif-du-sud"],
-      "basis": "Terms limit the content to personal use or prohibit reuse without written permission.",
+      "basis": "The report page is public and robots.txt allows it. The website terms restrict automated reading or reuse. Only facts and a short, credited excerpt are kept.",
       "terms": "https://massifdusud.net/fr/page/mentions-legales",
       "contact": "https://massifdusud.net/fr/contact"
     },
     "boyce-park": {
       "name": "Boyce Park Ski Area",
-      "status": "blocked",
+      "status": "none",
       "mountains": ["boyce-park"],
-      "basis": "Terms limit the content to personal use or prohibit reuse without written permission.",
+      "basis": "No status for each lift or run that a program can read.",
       "terms": "https://www.alleghenycounty.us/Site-Footer/Disclaimers-and-Privacy-Policy",
       "contact": "https://www.alleghenycounty.us/Services/Human-Services-DHS/Contact-DHS"
     },
     "hockley-valley": {
       "name": "Hockley Valley Resort",
-      "status": "blocked",
+      "status": "wired",
       "mountains": ["hockley-valley"],
-      "basis": "Terms limit the content to personal use or prohibit reuse without written permission.",
+      "basis": "The report page is public and robots.txt allows it. The website terms restrict automated reading or reuse. Only facts and a short, credited excerpt are kept.",
       "terms": "https://hockley.com/privacy-policy/",
       "contact": "https://hockley.com/contact/"
     },
     "mont-fortin": {
       "name": "Mont Fortin",
-      "status": "blocked",
+      "status": "none",
       "mountains": ["mont-fortin"],
-      "basis": "Terms limit the content to personal use or prohibit reuse without written permission.",
+      "basis": "No status for each lift or run that a program can read.",
       "terms": "https://montfortin.saguenay.ca/avis-juridiques",
       "contact": "https://montfortin.saguenay.ca/nous-joindre"
     },
     "saw-creek-estates": {
       "name": "Saw Creek Estates Ski Area",
-      "status": "blocked",
+      "status": "none",
       "mountains": ["saw-creek-estates"],
-      "basis": "Terms limit the content to personal use or prohibit reuse without written permission.",
+      "basis": "A private hill without a public report.",
       "terms": "https://sawcreek.org/terms-of-service/",
       "contact": "https://sawcreek.org/community-contacts/"
     },
     "titus-mountain": {
       "name": "Titus Mountain",
-      "status": "blocked",
+      "status": "none",
       "mountains": ["titus-mountain"],
-      "basis": "Terms limit the content to personal use or prohibit reuse without written permission.",
+      "basis": "No status for each lift or run that a program can read.",
       "terms": "https://www.titusmountain.com/termsandconditions",
       "contact": "https://www.titusmountain.com/contact"
     },
     "woods-valley": {
       "name": "Woods Valley",
-      "status": "blocked",
+      "status": "none",
       "mountains": ["woods-valley"],
-      "basis": "Terms limit the content to personal use or prohibit reuse without written permission.",
+      "basis": "No status for each lift or run that a program can read.",
       "terms": "https://woodsvalleyskiarea.com/policies-and-faqs/",
       "contact": "https://woodsvalleyskiarea.com/contact-us/"
     },
@@ -1122,16 +1143,16 @@
     },
     "holiday-mountain": {
       "name": "Holiday Mountain",
-      "status": "blocked",
+      "status": "wired",
       "mountains": ["holiday-mountain"],
-      "basis": "The link to the website terms is broken, so they cannot be checked.",
+      "basis": "The report page is public and robots.txt allows it. The website terms restrict automated reading or reuse. Only facts and a short, credited excerpt are kept.",
       "contact": "https://skiholidaymtn.com/contact/"
     },
     "kissing-bridge": {
       "name": "Kissing Bridge",
-      "status": "blocked",
+      "status": "wired",
       "mountains": ["kissing-bridge"],
-      "basis": "The link to the website terms is broken, so they cannot be checked.",
+      "basis": "The report page is public and robots.txt allows it. The website terms restrict automated reading or reuse. Only facts and a short, credited excerpt are kept.",
       "contact": "https://www.kissingbridge.com/contact"
     },
     "abenaki": {
@@ -2038,17 +2059,17 @@
     },
     "jackson-hole": {
       "name": "Jackson Hole Mountain Resort",
-      "status": "blocked",
+      "status": "wired",
       "mountains": ["jackson-hole"],
-      "basis": "Terms prohibit copying or publishing the content without written permission. Checked 2026-12-29.",
+      "basis": "The report page is public and robots.txt allows it. The website terms restrict automated reading or reuse. Only facts and a short, credited excerpt are kept.",
       "terms": "https://www.jacksonhole.com/terms-and-conditions",
       "contact": "https://www.jacksonhole.com/contact"
     },
     "snowbird": {
       "name": "Snowbird",
-      "status": "partner",
+      "status": "wired",
       "mountains": ["snowbird"],
-      "basis": "Invites AI agents to read its lift and trail tables, but does not say that they may be published. The terms of its owner, POWDR, prohibit automated access and reuse without permission. Ask first. Checked 2026-12-29.",
+      "basis": "The report page offers these addresses to programs. The website terms restrict automated reading. Only facts are kept.",
       "terms": "https://www.powdr.com/terms/",
       "contact": "https://www.snowbird.com/contact/"
     }

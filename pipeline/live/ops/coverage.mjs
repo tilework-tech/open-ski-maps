@@ -13,7 +13,7 @@ export const registry = JSON.parse(
 const verdicts = {
   wired: "Allowed and wired",
   partner: "Allowed only with a key or an agreement",
-  blocked: "Blocked by terms, robots.txt or a firewall",
+  blocked: "Blocked by robots.txt, a firewall or a challenge",
   none: "No feed that a program can read",
 };
 

@@ -13,6 +13,8 @@ The MIT contribution layers in each mountain directory are separate from the fol
   - Copernicus GLO-30, produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. Its [list of tiles](https://copernicus-dem-30m.s3.amazonaws.com/tileList.txt) also tells the map where there is land.
 - The sunset illustration is decorative. Only the explorer and viewer use geographic data.
 
+- [top-250-na.json](../pipeline/top-250-na.json) ranks resorts with the same ski area GeoJSON, accessed 29 December 2026, and is under the same license.
+
 ## Map packs
 
 `<slug>/config.json` and `<slug>/notes.json` are written by people. The builder generates `<slug>/pack/`. [LICENSE.md](LICENSE.md) lists the license of each file. `mountain.json` in every pack holds the credits that the map shows, the surveys used and any warnings. `<slug>/sources.md` records the evidence behind reviewed runs, lifts, lodges and access warnings.
@@ -26,7 +28,7 @@ The MIT contribution layers in each mountain directory are separate from the fol
 - **Streams:** USGS 3DHP in the United States and OpenStreetMap in Canada, where some may be missing. At Bousquet, stream lines are simplified by up to 1 m.
 - **Weather:** Dated snapshots and live reports, both estimated from public data. United States: National Weather Service, public domain. Canada: Data Source: Environment and Climate Change Canada and NAV CANADA, under the [ECCC Data Services End-use Licence](https://eccc-msc.github.io/open-data/en/licence/). [Live weather](../docs/live-weather.md) explains the estimates.
 - **Night skiing:** Lit runs follow OpenStreetMap tags, except at Gore and Middlebury Snow Bowl, where the pack names the published source. Lighting does not establish opening hours. A lit run glows only on days it is open. At Thunder Ridge and Mount Pleasant of Edinboro the resort closes a run at night that OpenStreetMap tags as lit. A note on each map says so. At Snowbird OpenStreetMap tags one run as lit, but we found no published night hours, and a note says that.
-- **Status, waits and lodge activity:** Samples. No resort is polled.
+- **Status, waits and lodge activity:** Samples in every pack. Live status is read from resort reports on demand and never stored here. See [Live lift and trail status](../docs/live-feeds.md).
 - Cannon's Aerial Tramway II is retired. The map keeps it as history, from OpenStreetMap way 158306412 version 8. Sugar's Handle Tow is also retired.
 - Val Neigette closed in 2018 and is private property. Every run and lift stays closed on both sample days, and the map shows them for history only.
 - Positions of the school carpets at Mont Apic and Mont-Bellevue, the L'Expert chair at Vallée du Parc and the replacement tow at Lively are approximate. The Mont-Bellevue carpet was read from the [GéoMont 2023 orthophoto](https://www.donneesquebec.ca/recherche/dataset/geomont-orthophotographies-2023-region-de-l-estrie), CC BY 4.0.

@@ -1,45 +1,26 @@
 # Live lift and trail status
 
-A map opens with an illustrative sample of lift and trail status. When the site has live status for that mountain, the map shows it instead, with a link to the source and the time it was checked.
+One address answers with the live status of a mountain: open and closed lifts and trails, groomed runs, snow depth and a note, with a link to the resort's report and the time it was checked. Until the stack is updated and the website asks for it, every map keeps its sample. [web/docs.md](../web/docs.md) explains what the website reads.
 
-[Refresh](#refresh) · [Publish](#publish) · [Rules for sources](#rules-for-sources) · [Add a source](#add-a-source) · [Coverage](#coverage)
+[On demand](#on-demand) · [Response](#response) · [Try sources on a computer](#try-sources-on-a-computer) · [Rules for sources](#rules-for-sources) · [Stop reading a resort](#stop-reading-a-resort) · [Add a source](#add-a-source) · [Coverage](#coverage)
 
-## Refresh
+## On demand
 
-```sh
-npm run live:ops                                   # every approved source, into .cache/live/ops
-npm run live:ops -- --only burke,cannon --names    # some mountains, with the names that did not match
-npm run live:ops -- --out dist/live/ops            # into a build, to try it with npm run preview
-```
+`GET /api/ops/<slug>` goes through CloudFront to a [function](../infra/live-ops-lambda/handler.mjs), which uses the same sources as the command below. Nothing runs on a schedule.
 
-A run reads each page once and writes `<slug>.json` for each mountain, and `index.json` with the mountains that have a file. It takes under a minute.
+- **A resort is read about once in ten minutes at most**, however many people look. CloudFront keeps an answer for ten minutes, and may show it for another hour while it asks again. All its locations ask through one shield, and the function looks at the history before it reads a resort.
+- **A visit ends after 18 seconds**, whatever the resort's website does.
+- **History:** the bucket keeps `ops-history/<slug>/<date>.json` with one snapshot for each hour in which somebody asked, by the date at the resort. Files expire after 30 days. They are private, and the function can reach nothing else in the bucket.
+- **A day without visitors has no history.** Only a schedule could fill the gaps, and that needs approval.
+- **Failures:** a resort that does not answer keeps its last status of the day, and is asked again after ten minutes.
 
-A source that fails keeps its last file and does not stop the others. A run refuses a report when:
+The function starts to answer when the stack is updated. See [Hosting](../infra/README.md#live-status).
 
-- robots.txt disallows the page, or the server refuses robots.txt
-- the page redirects to another website
-- the report has a date and is more than two days old
-- the page has no status, or too few of its names match the map
-
-## Publish
-
-**Nothing publishes live status yet.** Until something does, every map keeps its sample. This is the proposed job, which needs approval because it is a recurring schedule and a change to the workflows:
-
-| Part | Proposal |
-| --- | --- |
-| Command | `npm ci`, `npm run live:ops`, then `aws s3 sync .cache/live/ops "s3://$BUCKET/live/ops" --cache-control "public,max-age=300"` |
-| Cadence | Every 2 hours from 6:00 to 20:00 Eastern, December to April |
-| Where | A GitHub Actions workflow on `main` with the deploy role. Never from a computer. |
-| Before the sync | Copy the published `live/ops` folder into `.cache/live/ops`, so that a failed source keeps its last file |
-
-The `deploy` workflow removes files that are not in the build, so it would remove published status until the next refresh. Add `--exclude "live/ops/*"` to its last sync at the same time.
-
-Do not poll more often. Most resorts update once or twice a day. The website drops status that is more than 12 hours old or from the day before, so a map shows its sample from midnight until the first refresh of the day.
-
-## What a file holds
+## Response
 
 ```json
 {
+  "slug": "example-mountain",
   "illustrative": false,
   "fetchedAt": "2026-12-27T17:00:00.000Z",
   "reportedOn": "2026-12-27",
@@ -48,35 +29,76 @@ Do not poll more often. Most resorts update once or twice a day. The website dro
   "today": {
     "lifts": { "204726132": { "open": true } },
     "closedTrails": ["255900833"],
-    "unreportedTrails": ["255901786"]
-  }
+    "unreportedTrails": ["255901786"],
+    "groomedTrails": ["255900834"],
+    "resortNotes": ["Fresh corduroy on the lower mountain."],
+    "snow": { "baseDepth_cm": 30.5, "baseMax_cm": 61, "snowfall24h_cm": 5.1 }
+  },
+  "previousDay": {
+    "date": "2026-12-26",
+    "snapshots": [{ "at": "2026-12-26T13:40:00.000Z", "moment": "opening", "lifts": {} }]
+  },
+  "snow": { "baseDepth_cm": 30.5, "baseMax_cm": 61, "snowfall24h_cm": 5.1 }
 }
 ```
 
-The keys are feature IDs from the map. A lift that is missing, or a trail in `unreportedTrails`, has no status. Its card says "Status not reported". The map still draws it as open, because there is no third line style. Words such as "on hold", "scheduled" and "open Friday" are not a status either. For a report with day and night columns, the file holds the day.
+| Answer | Meaning |
+| --- | --- |
+| 200 with `null` | No live status: the mountain has no source, the resort opted out, or its report says nothing about today |
+| 503 with an `error` | The resort did not answer, and there is no status from earlier today |
+| 400 or 405 | The address names no mountain, or the request is not a read |
 
-`reportedOn` is the date that the report gives. About half of the sources give none, and the map then says "undated report". A page left over from last season would look the same, so compare undated sources with the resort's home page before the season starts.
+The function never answers 403 or 404, because the distribution replaces those with a page of the site.
 
-Live files are the resorts' reports, so they stay out of this repository and out of its licenses. Only the facts are kept: a name, matched to a map ID, and whether it is open.
+- **IDs:** the keys are feature IDs from the map. A lift that is missing, or a trail in `unreportedTrails`, has no status. Words such as "on hold", "scheduled" and "open Friday" are not a status either, so most lifts have none before opening time. For a report with day and night columns, the answer holds the day.
+- **Runs in sections:** where the map keeps a run whole and the report splits it, the run has a status only when all its sections share one, and the map has none of those sections by itself.
+- **`reportedOn`** is the date that the report gives. Many sources give none, and the map then says "undated report". A page left over from last season would look the same, so compare undated sources with the resort's home page before the season starts.
+- **`groomedTrails`** is missing when the report marks no run as groomed, because many reports leave grooming out.
+- **`snow`** is in centimetres. `baseMax_cm` is the upper end of a range. A reported base of zero counts as not reported.
+- **`resortNotes`** quotes at most two short parts of the resort's own words. Always show them with the link to the report.
+- **`previousDay.snapshots`** are the oldest first. The one nearest to 8:30, 12:30, 15:30 and 19:30 at the resort has a `moment`: `opening`, `midday`, `endOfDay` or `night`.
+
+Reports stay out of this repository and out of its licenses.
+
+## Try sources on a computer
+
+```sh
+npm run live:ops                                   # every wired source, into .cache/live/ops
+npm run live:ops -- --only burke,cannon --names    # some mountains, with the names that did not match
+npm run live:ops -- --out dist/live/ops            # into a build, to try it with npm run preview
+```
+
+A run reads each page once and writes `<slug>.json` for each mountain, and `index.json` with the mountains that have a file. It takes a few minutes. A source that fails keeps its last file and does not stop the others. A report is refused when:
+
+- robots.txt disallows the page, or the server refuses robots.txt
+- the page redirects to another website, or is a bot challenge
+- the report has a date and is more than two days old
+- the page has no status, or too few of its names match the map
 
 ## Rules for sources
 
-1. Read robots.txt and the website terms before writing any code. Look for terms in the footer, on the policy pages and inside embedded documents. Several resorts here publish theirs only in a Termly frame, and others only two pages deep.
-2. Leave out a provider whose terms prohibit automated access, limit use to personal or noncommercial use, or prohibit reuse. Leave out one whose terms cannot be read.
-3. Never work around a firewall, a key or a robots.txt rule. A refusal is an answer.
-4. Record the verdict in [providers.json](../pipeline/live/ops/providers.json). The fetcher contacts only providers with the status `wired`.
+1. Read only public pages and the files that they load, with a request that names this project. Read robots.txt first.
+2. Never get past a login, a paywall, a key, a CAPTCHA, a firewall or a bot challenge, and never look for another way to the data of a resort that refuses. A refusal is an answer.
+3. Keep facts: a name, matched to a map ID, whether it is open or groomed, and the depth of the snow. Quote notes only in part, with a link.
+4. Website terms do not decide whether a source is wired. This is a decision of the project's owner from 29 December 2026. Record what the terms say in the basis, and honor every request to stop.
+5. Record the verdict in [providers.json](../pipeline/live/ops/providers.json). Only providers with the status `wired` are contacted.
 
-The absence of terms is not a permission. For those sources the basis is that robots.txt allows the page and that the file keeps only facts. If a provider objects, set its status to `blocked`, remove its source and delete its published file.
+One exception to robots.txt: Snowbird and Mt. Bachelor offer tables to programs on their report pages, at an address whose robots.txt only leads to their home page. Those sources are marked `invited`.
 
-Terms change. Check them again before each season.
+## Stop reading a resort
+
+Add its slug to [opt-out.mjs](../pipeline/live/ops/opt-out.mjs), with the date. After the function is deployed again, nothing contacts the resort and its map has no live status. Do this first, and answer the resort afterwards.
 
 ## Add a source
 
 1. Add the verdict to [providers.json](../pipeline/live/ops/providers.json).
-2. Add the page to [sources.mjs](../pipeline/live/ops/sources.mjs). Most need only selectors.
+2. Add the page to [sources.mjs](../pipeline/live/ops/sources.mjs). Most need only selectors. [platforms.mjs](../pipeline/live/ops/platforms.mjs) has the systems that several resorts share, such as those of Vail Resorts and Boyne.
 3. Run it with `--only <slug> --names`. Read every match and compare the counts with the page.
 4. Add an alias only when the page or the map proves that two names are one feature. Without proof, leave the name unmatched.
 5. Run `node pipeline/live/ops/coverage.mjs` to update the tables below.
+6. Deploy the function again. The site and the function are deployed separately.
+
+[top-250-na.json](../pipeline/top-250-na.json) lists the 250 largest resorts of the United States and Canada, and which of them still need a map. Run `node tools/rank-resorts.mjs` after you add a mountain.
 
 ## Coverage
 
@@ -84,11 +106,11 @@ These tables come from [providers.json](../pipeline/live/ops/providers.json). A 
 
 <!-- coverage: start -->
 
-Checked 2026-12-27.
+Checked 2026-12-29.
 
 ### Allowed and wired
 
-82 mapped mountains.
+139 mapped mountains.
 
 | Provider | Mountains | Basis | Terms | Ask |
 | --- | --- | --- | --- | --- |
@@ -169,71 +191,61 @@ Checked 2026-12-27.
 | Poley Mountain | poley-mountain | robots.txt allows the page. The site publishes no website terms. | None found | [Contact](https://www.poleymountain.com/contact-us/) |
 | Ski Wentworth | ski-wentworth | robots.txt allows the page. The site publishes no website terms. | None found | [Contact](https://www.skiwentworth.ca/contact-us-group) |
 | Sugarloaf Provincial Park | sugarloaf-provincial-park | robots.txt allows the page. The site publishes no website terms. | None found | [Contact](https://parcsugarloafpark.ca/contact/) |
+| Vail Resorts (Epic) | attitash, big-boulder-ski-resort-area, boston-mills, brandywine, breckenridge, crotched-mountain, hidden-valley, hunter-mountain, jack-frost, laurel-mountain, liberty, mount-snow, mount-sunapee, okemo, roundtop, seven-springs, stowe, whitetail, wildcat | The report page is public and robots.txt allows it. The website terms restrict automated reading or reuse. Only facts and a short, credited excerpt are kept. | [Terms](https://www.epicpass.com/policies) | [Contact](https://www.vailresorts.com/) |
+| Alterra Mountain Company (Ikon) | mammoth-mountain | Mammoth's report page names this feed. It is public, needs no key, and robots.txt allows it. The website terms restrict automated reading or reuse. | [Terms](https://www.alterramtn.co/en/terms-of-use) | [Contact](https://www.alterramtnco.com/) |
+| Mt. Bachelor (POWDR) | mt-bachelor | The report page offers these addresses to programs. The website terms restrict automated reading. Only facts are kept. | [Terms](https://www.powdr.com/terms/) | [Contact](https://www.mtbachelor.com/culture/community/contact-us/) |
+| Boyne Resorts | loon, pleasant-mountain, sugarloaf, sunday-river | The report page is public and robots.txt allows it. The website terms restrict automated reading or reuse. Only facts and a short, credited excerpt are kept. | [Terms](https://www.boyneresorts.com/terms-and-conditions) | [Contact](https://www.boyneresorts.com/) |
+| Killington and Pico | killington, pico | The report page is public and robots.txt allows it. The website terms restrict automated reading or reuse. Only facts and a short, credited excerpt are kept. | [Terms](https://picomountain.com/terms-of-use) | [Contact](https://picomountain.com/media-contact) |
+| Resorts of the Canadian Rockies | station-touristique-stoneham | The report page is public and robots.txt allows it. The website terms restrict automated reading or reuse. Only facts and a short, credited excerpt are kept. | [Terms](https://skircr.com/legal/privacy-policy/) | [Contact](https://mont-sainte-anne.com/nous-joindre/) |
+| Elk Mountain Ski Resort | elk-mountain | The report page is public and robots.txt allows it. The website terms restrict automated reading or reuse. Only facts and a short, credited excerpt are kept. | [Terms](https://www.elkskier.com/terms-and-conditions/) | [Contact](https://www.elkskier.com/contact-us/) |
+| Ski Sundown | ski-sundown | The report page is public and robots.txt allows it. The website terms restrict automated reading or reuse. Only facts and a short, credited excerpt are kept. | [Terms](https://skisundown.com/terms-conditions/) | [Contact](https://skisundown.com/contact-us/) |
+| Winterplace Ski Resort | winterplace | The report page is public and robots.txt allows it. The website terms restrict automated reading or reuse. Only facts and a short, credited excerpt are kept. | [Terms](https://winterplace.com/terms-conditions) | [Contact](https://winterplace.com/contact-us) |
+| Bryce Resort | bryce | The report page is public and robots.txt allows it. The website terms restrict automated reading or reuse. Only facts and a short, credited excerpt are kept. | [Terms](https://bryceresort.com/terms-and-conditions) | [Contact](https://bryceresort.com/contact) |
+| Cranmore Mountain Resort | cranmore | The report page is public and robots.txt allows it. The website terms restrict automated reading or reuse. Only facts and a short, credited excerpt are kept. | [Terms](https://cranmore.com/terms-and-conditions) | [Contact](https://www.cranmore.com/) |
+| Greek Peak | greek-peak | The report page is public and robots.txt allows it. The website terms restrict automated reading or reuse. Only facts and a short, credited excerpt are kept. | [Terms](https://www.greekpeak.net/about-greek-peak/terms-conditions/) | [Contact](https://www.greekpeak.net/about-greek-peak/contact-us/) |
+| Mount Abram | mount-abram | The report page is public and robots.txt allows it. The website terms restrict automated reading or reuse. Only facts and a short, credited excerpt are kept. | [Terms](https://www.mtabram.com/terms-conditions/) | [Contact](https://www.mtabram.com/about/contact-us/) |
+| Plattekill Mountain | plattekill | The report page is public and robots.txt allows it. The website terms restrict automated reading or reuse. Only facts and a short, credited excerpt are kept. | [Terms](https://plattekill.com/terms-and-conditions/) | [Contact](https://plattekill.com/contact/) |
+| Ski La Réserve | ski-la-reserve | The report page is public and robots.txt allows it. The website terms restrict automated reading or reuse. Only facts and a short, credited excerpt are kept. | [Terms](https://skilareserve.com/conditions/) | [Contact](https://skilareserve.com/nous-joindre) |
+| Windham Mountain | windham-mountain | The report page is public and robots.txt allows it. The website terms restrict automated reading or reuse. Only facts and a short, credited excerpt are kept. | [Terms](https://www.windhammountainclub.com/privacy-policy/) | [Contact](https://www.windhammountainclub.com/membership-contact-us/) |
+| Antoine Mountain | antoine-mountain | The report page is public and robots.txt allows it. The website terms restrict automated reading or reuse. Only facts and a short, credited excerpt are kept. | [Terms](https://antoinemountain.ca/pages/terms-conditions) | [Contact](https://antoinemountain.ca/pages/contact-us) |
+| Berkshire East | berkshire-east | The report page is public and robots.txt allows it. The website terms restrict automated reading or reuse. Only facts and a short, credited excerpt are kept. | [Terms](https://berkshireeast.com/?view=article&id=54:privacy-policy/) | [Contact](https://berkshireeast.com/the-resort/contact-us) |
+| Bretton Woods | bretton-woods | The report page is public and robots.txt allows it. The website terms restrict automated reading or reuse. Only facts and a short, credited excerpt are kept. | [Terms](https://www.brettonwoods.com/copyright/) | [Contact](https://www.brettonwoods.com/contact-us/) |
+| Bromley Mountain | bromley | The report page is public and robots.txt allows it. The website terms restrict automated reading or reuse. Only facts and a short, credited excerpt are kept. | [Terms](https://bromley.com/terms--conditions) | [Contact](https://bromley.com/contact-us) |
+| Bromont | bromont | The report page is public and robots.txt allows it. The website terms restrict automated reading or reuse. Only facts and a short, credited excerpt are kept. | [Terms](https://www.bromontmontagne.com/conditions-dutilisations/) | [Contact](https://www.bromontmontagne.com/nous-joindre/) |
+| Horseshoe Valley Resort | horseshoe-valley | The report page is public and robots.txt allows it. The website terms restrict automated reading or reuse. Only facts and a short, credited excerpt are kept. | [Terms](https://freed.com/disclaimer/) | [Contact](https://horseshoeresort.com/contact-us/) |
+| Mont Sutton | mont-sutton | The report page is public and robots.txt allows it. The website terms restrict automated reading or reuse. Only facts and a short, credited excerpt are kept. | [Terms](https://montsutton.com/politique-de-confidentialite/) | [Contact](https://montsutton.com/nous-joindre/) |
+| Nashoba Valley Ski Area | nashoba-valley | The report page is public and robots.txt allows it. The website terms restrict automated reading or reuse. Only facts and a short, credited excerpt are kept. | [Terms](https://skinashoba.com/terms/) | [Contact](https://skinashoba.com/) |
+| Owl's Head | owls-head | The report page is public and robots.txt allows it. The website terms restrict automated reading or reuse. Only facts and a short, credited excerpt are kept. | [Terms](https://owlshead.com/conditions-dutilisation/) | [Contact](https://owlshead.com/coordonnees/) |
+| Ski Butternut | ski-butternut | The report page is public and robots.txt allows it. The website terms restrict automated reading or reuse. Only facts and a short, credited excerpt are kept. | [Terms](https://skibutternut.com/legal-safety/terms-conditions) | [Contact](https://skibutternut.com/contact) |
+| Ski Garceau | ski-garceau | The report page is public and robots.txt allows it. The website terms restrict automated reading or reuse. Only facts and a short, credited excerpt are kept. | [Terms](https://skigarceau.com/mentions-legales/) | [Contact](https://skigarceau.com/contact/) |
+| Snow Valley Ski Resort | snow-valley | The report page is public and robots.txt allows it. The website terms restrict automated reading or reuse. Only facts and a short, credited excerpt are kept. | [Terms](https://www.skisnowvalley.com/website/terms/) | [Contact](https://www.skisnowvalley.com/about/contact/) |
+| Station du Mont Gleason | station-du-mont-gleason | The report page is public and robots.txt allows it. The website terms restrict automated reading or reuse. Only facts and a short, credited excerpt are kept. | [Terms](https://www.montgleason.ca/confidentialite/conditions-utilisation/) | [Contact](https://www.montgleason.ca/contact/) |
+| Station touristique du Massif du Sud | station-touristique-du-massif-du-sud | The report page is public and robots.txt allows it. The website terms restrict automated reading or reuse. Only facts and a short, credited excerpt are kept. | [Terms](https://massifdusud.net/fr/page/mentions-legales) | [Contact](https://massifdusud.net/fr/contact) |
+| Hockley Valley Resort | hockley-valley | The report page is public and robots.txt allows it. The website terms restrict automated reading or reuse. Only facts and a short, credited excerpt are kept. | [Terms](https://hockley.com/privacy-policy/) | [Contact](https://hockley.com/contact/) |
+| Holiday Mountain | holiday-mountain | The report page is public and robots.txt allows it. The website terms restrict automated reading or reuse. Only facts and a short, credited excerpt are kept. | None found | [Contact](https://skiholidaymtn.com/contact/) |
+| Kissing Bridge | kissing-bridge | The report page is public and robots.txt allows it. The website terms restrict automated reading or reuse. Only facts and a short, credited excerpt are kept. | None found | [Contact](https://www.kissingbridge.com/contact) |
+| Jackson Hole Mountain Resort | jackson-hole | The report page is public and robots.txt allows it. The website terms restrict automated reading or reuse. Only facts and a short, credited excerpt are kept. | [Terms](https://www.jacksonhole.com/terms-and-conditions) | [Contact](https://www.jacksonhole.com/contact) |
+| Snowbird | snowbird | The report page offers these addresses to programs. The website terms restrict automated reading. Only facts are kept. | [Terms](https://www.powdr.com/terms/) | [Contact](https://www.snowbird.com/contact/) |
 
 ### Allowed only with a key or an agreement
 
-1 mapped mountain.
+2 mapped mountains.
 
 | Provider | Mountains | Basis | Terms | Ask |
 | --- | --- | --- | --- | --- |
+| Alterra Mountain Company, keyed reports | blue-mountain, sugarbush | The page loads its status by script from a feed service, and names no address there that answers without a key. | [Terms](https://www.alterramtn.co/en/terms-of-use) | [Contact](https://www.alterramtnco.com/) |
 | SnoCountry | – | The feed needs a key and an agreement. Ski Maine and others take their reports from it. | [Terms](https://snocountry.com/privacy-policy-terms) | [Contact](https://snocountry.com/) |
 | OpenSnow | – | Terms prohibit automated access. A data licence is available. | [Terms](https://support.opensnow.com/legal/terms) | [Contact](https://support.opensnow.com/legal/partnerships) |
 | Lumiplan (Skiplan) | – | Runs the status systems of many resorts. Its terms allow personal use only. | [Terms](https://www.lumiplan.com/mentions-legales) | [Contact](https://www.lumiplan.com/) |
-| Snowbird | snowbird | Invites AI agents to read its lift and trail tables, but does not say that they may be published. The terms of its owner, POWDR, prohibit automated access and reuse without permission. Ask first. Checked 2026-12-29. | [Terms](https://www.powdr.com/terms/) | [Contact](https://www.snowbird.com/contact/) |
 
-### Blocked by terms, robots.txt or a firewall
+### Blocked by robots.txt, a firewall or a challenge
 
-102 mapped mountains.
+28 mapped mountains.
 
 | Provider | Mountains | Basis | Terms | Ask |
 | --- | --- | --- | --- | --- |
-| Vail Resorts (Epic) | attitash, big-boulder-ski-resort-area, boston-mills, brandywine, breckenridge, crotched-mountain, hidden-valley, hunter-mountain, jack-frost, laurel-mountain, liberty, mount-snow, mount-sunapee, okemo, roundtop, seven-springs, stowe, whitetail, wildcat | Terms allow one copy for personal, noncommercial use only. | [Terms](https://www.epicpass.com/policies) | [Contact](https://www.vailresorts.com/) |
-| Alterra Mountain Company (Ikon) | blue-mountain, crystal-mountain, mammoth-mountain, mont-tremblant, snowshoe-mountain, stratton, sugarbush | Terms prohibit bots, scraping and aggregation. The status feed requires a key. On 2026-12-29 Mammoth allowed the report in robots.txt and Crystal returned a challenge. | [Terms](https://www.alterramtn.co/en/terms-of-use) | [Contact](https://www.alterramtnco.com/) |
-| POWDR (Mt. Bachelor) | mt-bachelor | On 2026-12-29 robots.txt allowed the report. Section 5 of the terms prohibits automated collection and restricts use to personal, noncommercial purposes. | [Terms](https://www.powdr.com/terms/) | [Contact](https://www.mtbachelor.com/culture/community/contact-us/) |
-| Boyne Resorts | loon, pleasant-mountain, sugarloaf, sunday-river | Terms prohibit scraping, crawling and automated data extraction. | [Terms](https://www.boyneresorts.com/terms-and-conditions) | [Contact](https://www.boyneresorts.com/) |
-| Killington and Pico | killington, pico | Terms prohibit automated access. This survey did not contact Killington. | [Terms](https://picomountain.com/terms-of-use) | [Contact](https://picomountain.com/media-contact) |
+| Alterra Mountain Company, other resorts | crystal-mountain, mont-tremblant, snowshoe-mountain, stratton | The report page answers with a bot challenge. | [Terms](https://www.alterramtn.co/en/terms-of-use) | [Contact](https://www.alterramtnco.com/) |
 | Olympic Regional Development Authority | belleayre, gore, whiteface | The firewall refuses an identified program, even for robots.txt. | None found | [Contact](https://orda.org/) |
-| Resorts of the Canadian Rockies | mont-sainte-anne, station-touristique-stoneham | Terms prohibit reproduction and redistribution without written permission. | [Terms](https://skircr.com/legal/privacy-policy/) | [Contact](https://mont-sainte-anne.com/nous-joindre/) |
-| Elk Mountain Ski Resort | elk-mountain | Terms prohibit automated access or scraping. | [Terms](https://www.elkskier.com/terms-and-conditions/) | [Contact](https://www.elkskier.com/contact-us/) |
-| Mountain Creek | mountain-creek | Terms prohibit automated access or scraping. | [Terms](https://mountaincreek.com/terms) | [Contact](https://mountaincreek.com/contact/) |
-| Ski Sundown | ski-sundown | Terms prohibit automated access or scraping. | [Terms](https://skisundown.com/terms-conditions/) | [Contact](https://skisundown.com/contact-us/) |
-| Thunder Ridge Ski Area | thunder-ridge | Terms prohibit automated access or scraping. | [Terms](https://thunderridgeski.com/terms-conditions/) | [Contact](https://thunderridgeski.com/the-mountain/contact/) |
-| Winterplace Ski Resort | winterplace | Terms prohibit automated access or scraping. | [Terms](https://winterplace.com/terms-conditions) | [Contact](https://winterplace.com/contact-us) |
-| Ski Bradford | ski-bradford | Terms prohibit automated access or scraping. | [Terms](https://skibradford.com/terms-and-conditions/) | [Contact](https://skibradford.com/contact-us/) |
-| Snow Trails | snow-trails | Terms prohibit automated access or scraping. | [Terms](https://www.snowtrails.com/footer/terms-of-use) | [Contact](https://www.snowtrails.com/contact-us) |
-| Bryce Resort | bryce | Terms prohibit automated access or scraping. | [Terms](https://bryceresort.com/terms-and-conditions) | [Contact](https://bryceresort.com/contact) |
-| Cape Smokey | cape-smokey | Terms prohibit automated access or scraping. | [Terms](https://www.capesmokey.ca/terms-conditions/) | [Contact](https://www.capesmokey.ca/contacts/) |
-| Cranmore Mountain Resort | cranmore | Terms prohibit automated access or scraping. | [Terms](https://cranmore.com/terms-and-conditions) | [Contact](https://www.cranmore.com/) |
-| Greek Peak | greek-peak | Terms prohibit automated access or scraping. | [Terms](https://www.greekpeak.net/about-greek-peak/terms-conditions/) | [Contact](https://www.greekpeak.net/about-greek-peak/contact-us/) |
-| Massanutten Resort | massanutten | Terms prohibit automated access or scraping. | [Terms](https://www.massresort.com/about/terms-of-use/) | [Contact](https://www.massresort.com/contact/) |
-| Mount Abram | mount-abram | Terms prohibit automated access or scraping. | [Terms](https://www.mtabram.com/terms-conditions/) | [Contact](https://www.mtabram.com/about/contact-us/) |
-| Ober Mountain | ober-mountain | Terms prohibit automated access or scraping. | [Terms](https://www.obergatlinburg.com/terms-of-use) | [Contact](https://www.obergatlinburg.com/contact-us) |
-| Plattekill Mountain | plattekill | Terms prohibit automated access or scraping. | [Terms](https://plattekill.com/terms-and-conditions/) | [Contact](https://plattekill.com/contact/) |
-| Ski La Réserve | ski-la-reserve | Terms prohibit automated access or scraping. | [Terms](https://skilareserve.com/conditions/) | [Contact](https://skilareserve.com/nous-joindre) |
-| Windham Mountain | windham-mountain | Terms prohibit automated access or scraping. | [Terms](https://www.windhammountainclub.com/privacy-policy/) | [Contact](https://www.windhammountainclub.com/membership-contact-us/) |
-| Antoine Mountain | antoine-mountain | Terms limit the content to personal use or prohibit reuse without written permission. | [Terms](https://antoinemountain.ca/pages/terms-conditions) | [Contact](https://antoinemountain.ca/pages/contact-us) |
-| Bear Creek Mountain Resort | bear-creek-mountain-resort-ski-slopes | Terms limit the content to personal use or prohibit reuse without written permission. | [Terms](https://www.bcmountainresort.com/policies/) | [Contact](https://www.bcmountainresort.com/contact-us/) |
-| Berkshire East | berkshire-east | Terms limit the content to personal use or prohibit reuse without written permission. | [Terms](https://berkshireeast.com/?view=article&id=54:privacy-policy/) | [Contact](https://berkshireeast.com/the-resort/contact-us) |
-| Bousquet Mountain | bousquet-mountain | Terms limit the content to personal use or prohibit reuse without written permission. | [Terms](https://bousquetmountain.com/terms-and-conditions/) | [Contact](https://bousquetmountain.com/contact/) |
-| Bretton Woods | bretton-woods | Terms limit the content to personal use or prohibit reuse without written permission. | [Terms](https://www.brettonwoods.com/copyright/) | [Contact](https://www.brettonwoods.com/contact-us/) |
-| Bromley Mountain | bromley | Terms limit the content to personal use or prohibit reuse without written permission. | [Terms](https://bromley.com/terms--conditions) | [Contact](https://bromley.com/contact-us) |
-| Bromont | bromont | Terms limit the content to personal use or prohibit reuse without written permission. | [Terms](https://www.bromontmontagne.com/conditions-dutilisations/) | [Contact](https://www.bromontmontagne.com/nous-joindre/) |
-| Catamount Mountain | catamount | Terms limit the content to personal use or prohibit reuse without written permission. | [Terms](https://catamountski.com/?view=article&id=86:privacy-policy) | [Contact](https://catamountski.com/contact-us) |
-| Horseshoe Valley Resort | horseshoe-valley | Terms limit the content to personal use or prohibit reuse without written permission. | [Terms](https://freed.com/disclaimer/) | [Contact](https://horseshoeresort.com/contact-us/) |
-| Mont Sutton | mont-sutton | Terms limit the content to personal use or prohibit reuse without written permission. | [Terms](https://montsutton.com/politique-de-confidentialite/) | [Contact](https://montsutton.com/nous-joindre/) |
-| Nashoba Valley Ski Area | nashoba-valley | Terms limit the content to personal use or prohibit reuse without written permission. | [Terms](https://skinashoba.com/terms/) | [Contact](https://skinashoba.com/) |
-| Owl's Head | owls-head | Terms limit the content to personal use or prohibit reuse without written permission. | [Terms](https://owlshead.com/conditions-dutilisation/) | [Contact](https://owlshead.com/coordonnees/) |
-| Ski Butternut | ski-butternut | Terms limit the content to personal use or prohibit reuse without written permission. | [Terms](https://skibutternut.com/legal-safety/terms-conditions) | [Contact](https://skibutternut.com/contact) |
-| Ski Garceau | ski-garceau | Terms limit the content to personal use or prohibit reuse without written permission. | [Terms](https://skigarceau.com/mentions-legales/) | [Contact](https://skigarceau.com/contact/) |
-| Snow Valley Ski Resort | snow-valley | Terms limit the content to personal use or prohibit reuse without written permission. | [Terms](https://www.skisnowvalley.com/website/terms/) | [Contact](https://www.skisnowvalley.com/about/contact/) |
-| Station du Mont Gleason | station-du-mont-gleason | Terms limit the content to personal use or prohibit reuse without written permission. | [Terms](https://www.montgleason.ca/confidentialite/conditions-utilisation/) | [Contact](https://www.montgleason.ca/contact/) |
-| Station touristique du Massif du Sud | station-touristique-du-massif-du-sud | Terms limit the content to personal use or prohibit reuse without written permission. | [Terms](https://massifdusud.net/fr/page/mentions-legales) | [Contact](https://massifdusud.net/fr/contact) |
-| Boyce Park Ski Area | boyce-park | Terms limit the content to personal use or prohibit reuse without written permission. | [Terms](https://www.alleghenycounty.us/Site-Footer/Disclaimers-and-Privacy-Policy) | [Contact](https://www.alleghenycounty.us/Services/Human-Services-DHS/Contact-DHS) |
-| Hockley Valley Resort | hockley-valley | Terms limit the content to personal use or prohibit reuse without written permission. | [Terms](https://hockley.com/privacy-policy/) | [Contact](https://hockley.com/contact/) |
-| Mont Fortin | mont-fortin | Terms limit the content to personal use or prohibit reuse without written permission. | [Terms](https://montfortin.saguenay.ca/avis-juridiques) | [Contact](https://montfortin.saguenay.ca/nous-joindre) |
-| Saw Creek Estates Ski Area | saw-creek-estates | Terms limit the content to personal use or prohibit reuse without written permission. | [Terms](https://sawcreek.org/terms-of-service/) | [Contact](https://sawcreek.org/community-contacts/) |
-| Titus Mountain | titus-mountain | Terms limit the content to personal use or prohibit reuse without written permission. | [Terms](https://www.titusmountain.com/termsandconditions) | [Contact](https://www.titusmountain.com/contact) |
-| Woods Valley | woods-valley | Terms limit the content to personal use or prohibit reuse without written permission. | [Terms](https://woodsvalleyskiarea.com/policies-and-faqs/) | [Contact](https://woodsvalleyskiarea.com/contact-us/) |
 | Proctor Ski Area | proctor | The website refuses an identified program. (403) | None found | [Contact](https://www.proctoracademy.org/) |
 | Ascutney Outdoors | ascutney-outdoors | The website refuses an identified program. (403) | None found | [Contact](https://www.ascutneyoutdoors.org/) |
 | Blue Knob All Seasons Resort | blue-knob | The website refuses an identified program. (403) | None found | [Contact](https://blueknob.com/) |
@@ -255,8 +267,6 @@ Checked 2026-12-27.
 | Mount Jefferson Ski Area | mount-jefferson | Only a Facebook page, and its robots.txt disallows programs. | None found | [Contact](https://www.facebook.com/profile.php?id=100063549221774) |
 | Red Hill Outing Club | red-hill-outing-club | Only a Facebook page, and its robots.txt disallows programs. | None found | [Contact](https://www.facebook.com/p/Red-Hill-Ski-Club-100064893004127/) |
 | Smokey Mountain Ski Club | smokey-mountain-ski-club | The website has an invalid certificate, so robots.txt cannot be read. | None found | [Contact](https://skismokey.ca/) |
-| Holiday Mountain | holiday-mountain | The link to the website terms is broken, so they cannot be checked. | None found | [Contact](https://skiholidaymtn.com/contact/) |
-| Kissing Bridge | kissing-bridge | The link to the website terms is broken, so they cannot be checked. | None found | [Contact](https://www.kissingbridge.com/contact) |
 | I Ski NY | – | Terms prohibit automated access or scraping. | [Terms](https://www.iskiny.com/terms-and-conditions/) | [Contact](https://www.iskiny.com/) |
 | Pennsylvania Ski Areas Association | – | The website refuses an identified program. (403) | None found | [Contact](https://www.skipa.com/) |
 | Association des stations de ski du Québec (Maneige) | – | The website refuses an identified program. (403) | None found | [Contact](https://maneige.ski/) |
@@ -264,14 +274,29 @@ Checked 2026-12-27.
 | Liftie | – | The website refuses an identified program. Its data comes from the resorts’ own pages, so their terms apply to it. | None found | [Contact](https://github.com/pirxpilot/liftie) |
 | OnTheSnow | – | Terms prohibit any automated access and any use that is not personal. | [Terms](https://www.onthesnow.com/news/onthesnow-terms-conditions/) | [Contact](https://www.onthesnow.com/) |
 | Snow-Forecast.com | – | Terms allow personal use only. Commercial use needs a licence. | [Terms](https://www.snow-forecast.com/pages/terms) | [Contact](https://www.snow-forecast.com/) |
-| Jackson Hole Mountain Resort | jackson-hole | Terms prohibit copying or publishing the content without written permission. Checked 2026-12-29. | [Terms](https://www.jacksonhole.com/terms-and-conditions) | [Contact](https://www.jacksonhole.com/contact) |
 
 ### No feed that a program can read
 
-111 mapped mountains.
+127 mapped mountains.
 
 | Provider | Mountains | Basis | Terms | Ask |
 | --- | --- | --- | --- | --- |
+| Mont-Sainte-Anne | mont-sainte-anne | The page gives no status for each alpine lift or run that a program can read. | [Terms](https://skircr.com/legal/privacy-policy/) | [Contact](https://mont-sainte-anne.com/nous-joindre/) |
+| Mountain Creek | mountain-creek | No status for each lift or run that a program can read. | [Terms](https://mountaincreek.com/terms) | [Contact](https://mountaincreek.com/contact/) |
+| Thunder Ridge Ski Area | thunder-ridge | No status for each lift or run that a program can read. | [Terms](https://thunderridgeski.com/terms-conditions/) | [Contact](https://thunderridgeski.com/the-mountain/contact/) |
+| Ski Bradford | ski-bradford | Names and statuses stand in separate columns that a program cannot pair reliably. | [Terms](https://skibradford.com/terms-and-conditions/) | [Contact](https://skibradford.com/contact-us/) |
+| Snow Trails | snow-trails | No status for each lift or run that a program can read. | [Terms](https://www.snowtrails.com/footer/terms-of-use) | [Contact](https://www.snowtrails.com/contact-us) |
+| Cape Smokey | cape-smokey | No status for each lift or run that a program can read. | [Terms](https://www.capesmokey.ca/terms-conditions/) | [Contact](https://www.capesmokey.ca/contacts/) |
+| Massanutten Resort | massanutten | The page loads its status by script from an address that it does not name. | [Terms](https://www.massresort.com/about/terms-of-use/) | [Contact](https://www.massresort.com/contact/) |
+| Ober Mountain | ober-mountain | No status for each lift or run that a program can read. | [Terms](https://www.obergatlinburg.com/terms-of-use) | [Contact](https://www.obergatlinburg.com/contact-us) |
+| Bear Creek Mountain Resort | bear-creek-mountain-resort-ski-slopes | The page gives counts and lists of open runs, not a status for each. | [Terms](https://www.bcmountainresort.com/policies/) | [Contact](https://www.bcmountainresort.com/contact-us/) |
+| Bousquet Mountain | bousquet-mountain | Both statuses stand in every row, and style rules decide which one shows. | [Terms](https://bousquetmountain.com/terms-and-conditions/) | [Contact](https://bousquetmountain.com/contact/) |
+| Catamount Mountain | catamount | The page gives no status for each lift or run that a program can read. | [Terms](https://catamountski.com/?view=article&id=86:privacy-policy) | [Contact](https://catamountski.com/contact-us) |
+| Boyce Park Ski Area | boyce-park | No status for each lift or run that a program can read. | [Terms](https://www.alleghenycounty.us/Site-Footer/Disclaimers-and-Privacy-Policy) | [Contact](https://www.alleghenycounty.us/Services/Human-Services-DHS/Contact-DHS) |
+| Mont Fortin | mont-fortin | No status for each lift or run that a program can read. | [Terms](https://montfortin.saguenay.ca/avis-juridiques) | [Contact](https://montfortin.saguenay.ca/nous-joindre) |
+| Saw Creek Estates Ski Area | saw-creek-estates | A private hill without a public report. | [Terms](https://sawcreek.org/terms-of-service/) | [Contact](https://sawcreek.org/community-contacts/) |
+| Titus Mountain | titus-mountain | No status for each lift or run that a program can read. | [Terms](https://www.titusmountain.com/termsandconditions) | [Contact](https://www.titusmountain.com/contact) |
+| Woods Valley | woods-valley | No status for each lift or run that a program can read. | [Terms](https://woodsvalleyskiarea.com/policies-and-faqs/) | [Contact](https://woodsvalleyskiarea.com/contact-us/) |
 | Abenaki Ski Area | abenaki | No status for each lift or run that a program can read. | None found | [Contact](https://www.wolfeboronh.us/FormCenter/General-Forms-4/Contact-Us-79) |
 | Adanac Ski Hill | adanac-ski-hill | No status for each lift or run that a program can read. | None found | [Contact](https://www.greatersudbury.ca/city-hall/contact-the-city/) |
 | Alpine Ski Club | alpine-ski-club | No status for each lift or run that a program can read. | None found | [Contact](https://alpineskiclub.com/contact/) |
