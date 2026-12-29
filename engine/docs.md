@@ -42,21 +42,21 @@ mountains/<slug>/pack --> readFiles --> worker.js --> prepare.js   grids, ground
 
   `minutes` is the time on the previous day, counted from midnight. `set` also takes `time` and `weather`, which replace the real light and sky. They are only for tests and pictures, and visitors have no control for them.
 
-  | Option                       | Effect                                                                                                                                       |
-  | ---------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
-  | `mountains`                  | List of `{ slug, name, state }`. Replaces the title with a mountain switcher                                                                 |
-  | `onMountain(slug)`           | Called when the visitor picks another mountain                                                                                               |
-  | `home`                       | Address of the All Mountains link, which appears beside the switcher                                                                         |
-  | `onHome()`                   | Handles a plain click on that link. Clicks with a modifier key still open a new tab or window                                                |
-  | `liveWeather`                | Reads the weather on load and then regularly, if the pack names its weather points. A failure keeps the last report and labels it a snapshot |
-  | `weatherFeed`                | With `liveWeather`, the address of a folder of ready reports, ending in a slash. `<slug>.json` is tried before the weather service           |
-  | `onInterest({ slug, name })` | Called when the visitor asks for live trail updates. Without it, the map does not offer that button                                          |
-  | `group` | A `Group` from [index.d.ts](index.d.ts). Adds the button, the panel and the pins of [group sharing](../docs/group-sharing.md). Without it, the map offers none |
-  | `openLink(url)`              | Receives external links, for hosts that control how visitors leave the page                                                                  |
-  | `layers`                     | Starting layer switches by name, merged over the defaults                                                                                    |
-  | `renderer`                   | `"2d"` forces the relief map that browsers without WebGL 2 get                                                                               |
-  | `signal`                     | Aborting it has the same effect as `destroy()`                                                                                               |
-  | `fetch`                      | Replaces `fetch` for pack files, ready reports and weather                                                                                   |
+  | Option                       | Effect                                                                                                                                                         |
+  | ---------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+  | `mountains`                  | List of `{ slug, name, state }`. Replaces the title with a mountain switcher                                                                                   |
+  | `onMountain(slug)`           | Called when the visitor picks another mountain                                                                                                                 |
+  | `home`                       | Address of the All Mountains link, which appears beside the switcher                                                                                           |
+  | `onHome()`                   | Handles a plain click on that link. Clicks with a modifier key still open a new tab or window                                                                  |
+  | `liveWeather`                | Reads the weather on load and then regularly, if the pack names its weather points. A failure keeps the last report and labels it a snapshot                   |
+  | `weatherFeed`                | With `liveWeather`, the address of a folder of ready reports, ending in a slash. `<slug>.json` is tried before the weather service                             |
+  | `onInterest({ slug, name })` | Called when the visitor asks for live trail updates. Without it, the map does not offer that button                                                            |
+  | `group`                      | A `Group` from [index.d.ts](index.d.ts). Adds the button, the panel and the pins of [group sharing](../docs/group-sharing.md). Without it, the map offers none |
+  | `openLink(url)`              | Receives external links, for hosts that control how visitors leave the page                                                                                    |
+  | `layers`                     | Starting layer switches by name, merged over the defaults                                                                                                      |
+  | `renderer`                   | `"2d"` forces the relief map that browsers without WebGL 2 get                                                                                                 |
+  | `signal`                     | Aborting it has the same effect as `destroy()`                                                                                                                 |
+  | `fetch`                      | Replaces `fetch` for pack files, ready reports and weather                                                                                                     |
 
 - **Preparing a map:** [background.js](background.js) starts two inline workers while the files load. One paints and compresses the ground mask. The other decodes and shapes the terrain, then plants the forest with the density that the first one sends it. Both hand their arrays over without a copy. Meanwhile the page starts the GPU and builds the controls under the loading cover. `outlinePack` in [pack.js](pack.js) gives it a pack without elevation, and `fill` adds that later. If a page's policy blocks workers, or one fails for any reason, the page runs the same steps itself through `prepare`. `createPack` returns a complete pack for tools and tests.
 - **Grid storage:** each `.bin` file is one zlib stream of square planes, row by row from the north-west corner. [pack.js](pack.js) predicts every cell from its west, north and north-west neighbors and stores the zigzag-coded difference. A plane starts with a byte that names its predictor, chosen by compressed size. In a `uint16` plane, all low bytes come before all high bytes. The coding is lossless. `mountain.json` gives each grid's size, type, spacing and scale, and a grid of another length is refused.
