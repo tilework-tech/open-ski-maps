@@ -5,6 +5,7 @@ import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
 import { landscape } from "./terrain.js";
 import { structures } from "./structures.js";
 import { createSky } from "./sky.js";
+import { skiers } from "./skiers.js";
 import { snowcats } from "./snowcats.js";
 import { createLifts } from "./lifts.js";
 import { frameFeature } from "./navigation.js";
@@ -108,7 +109,7 @@ export function world(canvas, context, state, place, pack, ui, prepared) {
     ambient = new T.AmbientLight(0xffeed9, 1.9);
   transport.add(keyLight, ambient);
   // Use the same diagonal as the ground tiles, even across steep contours.
-  const cats = snowcats(transport, (x, z) => {
+  function snow(x, z) {
     const step = pack.spacing * 2,
       u = (x + radius) / step,
       v = (z + radius) / step,
@@ -123,7 +124,9 @@ export function world(canvas, context, state, place, pack, ui, prepared) {
         ? height(a, b) * (1 - i - j)
         : height(a + step, b + step) * (i + j - 1))
     );
-  });
+  }
+  const cats = snowcats(transport, snow),
+    riders = skiers(transport, pack, snow, state);
   function updateLifts() {
     lifts.update({
       visible: state.layers.lifts,
@@ -165,7 +168,7 @@ export function world(canvas, context, state, place, pack, ui, prepared) {
     );
   function composite() {
     output.render(renderer, null, rt);
-    if (!state.layers.lifts && !cats.visible) return;
+    if (!state.layers.lifts && !cats.visible && !riders.visible) return;
     renderer.autoClear = false;
     renderer.render(transport, cam);
     renderer.autoClear = true;
@@ -253,6 +256,7 @@ export function world(canvas, context, state, place, pack, ui, prepared) {
       cam.lookAt(orbit.target);
     }
     cam.updateMatrixWorld();
+    riders.tick(clock, cam, orbit.getDistance(), true);
     const pitch = Math.PI / 2 - orbit.getPolarAngle();
     const horizon =
       0.5 - (Math.tan(pitch) * 0.5) / Math.tan((cam.fov * Math.PI) / 360);
@@ -322,7 +326,7 @@ export function world(canvas, context, state, place, pack, ui, prepared) {
       orbit.update();
       dirty = true;
     }
-    // Lifts rest for visitors who prefer less motion.
+    // Vehicles and riders rest for visitors who prefer less motion.
     if (!ui.still()) clock += t - lastFrame;
     lastFrame = t;
     if (flight) {
@@ -350,7 +354,8 @@ export function world(canvas, context, state, place, pack, ui, prepared) {
       dirty = false;
       draw();
     } else {
-      if (changed) composite();
+      if (riders.tick(clock, cam, orbit.getDistance(), false) || changed)
+        composite();
       if (reused) overlay(true);
     }
     frame = requestAnimationFrame(render);
