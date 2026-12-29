@@ -216,5 +216,6 @@
       "observations": "https://api.weather.gov/stations/KMSV/observations?limit=240",
       "label": "NWS ALY and KMSV"
     }
-  }
+  },
+  "navigation": true
 }

@@ -206,5 +206,6 @@
       "observations": "https://api.weather.gov/stations/KPBG/observations?limit=240",
       "label": "NWS BTV and KPBG"
     }
-  }
+  },
+  "navigation": true
 }

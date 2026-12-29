@@ -263,5 +263,6 @@
       "observations": "https://api.weather.gov/stations/KMLT/observations?limit=500",
       "label": "NWS Caribou and KMLT"
     }
-  }
+  },
+  "navigation": true
 }

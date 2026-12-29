@@ -263,5 +263,6 @@
       "elevation_m": 182
     },
     "nws": null
-  }
+  },
+  "navigation": true
 }

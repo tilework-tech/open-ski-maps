@@ -340,5 +340,6 @@
       "elevation_m": 369
     },
     "nws": null
-  }
+  },
+  "navigation": true
 }

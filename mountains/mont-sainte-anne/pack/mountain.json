@@ -71,6 +71,12 @@
       "resolution_m": 2,
       "cliffs": true,
       "lidarShare": 0.9714
+    },
+    "navigation": {
+      "file": "navigation.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2
     }
   },
   "areas": [
@@ -268,7 +274,8 @@
   },
   "files": {
     "operations": "operations.sample.json",
-    "weather": "weather.json"
+    "weather": "weather.json",
+    "navigation": "navigation.json"
   },
   "website": "https://mont-sainte-anne.com/en/",
   "backcountry": {

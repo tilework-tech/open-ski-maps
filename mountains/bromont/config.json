@@ -470,5 +470,6 @@
     "1367116535": {
       "outOfService": "Marked closed in OpenStreetMap"
     }
-  }
+  },
+  "navigation": true
 }

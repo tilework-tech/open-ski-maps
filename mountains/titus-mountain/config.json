@@ -299,5 +299,6 @@
       "observations": "https://api.weather.gov/stations/KSLK/observations?limit=240",
       "label": "NWS Burlington and KSLK"
     }
-  }
+  },
+  "navigation": true
 }

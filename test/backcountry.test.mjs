@@ -246,16 +246,15 @@ function shares(pack, name) {
       }
   return (zone) => (count[zone] ?? 0) / all;
 }
-test("every mountain requesting navigation ships it on eligible terrain", () => {
+test("every mountain on eligible terrain ships navigation unless it opted out", () => {
   for (const slug of slugs) {
-    const { navigation } = readJson(join(folder(slug), "../config.json"), {});
-    if (navigation !== undefined)
-      assert.equal(
-        navigable.includes(slug),
-        navigation &&
-          readJson(join(folder(slug), "mountain.json")).backcountry.available,
-        slug,
-      );
+    const { navigation } = readJson(join(folder(slug), "../config.json"), {}),
+      { backcountry } = readJson(join(folder(slug), "mountain.json"));
+    assert.equal(
+      navigable.includes(slug),
+      backcountry.available && navigation !== false,
+      slug,
+    );
   }
 });
 test("Sugarloaf's Burnt Mountain needs a hike in, and Brackett Basin glides back", () => {

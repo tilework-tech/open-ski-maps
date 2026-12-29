@@ -312,5 +312,6 @@
       "observations": "https://api.weather.gov/stations/KAUG/observations?limit=240",
       "label": "NWS Gray and KAUG"
     }
-  }
+  },
+  "navigation": true
 }

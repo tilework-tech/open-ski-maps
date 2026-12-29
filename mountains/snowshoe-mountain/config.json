@@ -320,5 +320,6 @@
       "observations": "https://api.weather.gov/stations/KEKN/observations?limit=500",
       "label": "NWS Charleston and KEKN"
     }
-  }
+  },
+  "navigation": true
 }

@@ -310,5 +310,6 @@
       "observations": "https://api.weather.gov/stations/KAOO/observations?limit=500",
       "label": "NWS State College and KAOO"
     }
-  }
+  },
+  "navigation": true
 }

@@ -224,5 +224,6 @@
       "observations": "https://api.weather.gov/stations/KAVL/observations?limit=500",
       "label": "NWS Greenville and KAVL"
     }
-  }
+  },
+  "navigation": true
 }

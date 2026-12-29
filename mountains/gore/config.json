@@ -338,5 +338,6 @@
       "observations": "https://api.weather.gov/stations/KGFL/observations?limit=100",
       "label": "KGFL"
     }
-  }
+  },
+  "navigation": true
 }
