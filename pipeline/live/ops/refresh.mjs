@@ -45,6 +45,7 @@ export async function gather({ url, also = {}, invited = false }, get) {
  * lifts, its trails and its time zone.
  */
 export function convert({ text, extra }, source, pack, now) {
+  if (source.selectReport) text = source.selectReport(text);
   let report;
   if (source.updated) {
     const stamp =

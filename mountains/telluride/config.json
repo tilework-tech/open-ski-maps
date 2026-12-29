@@ -1,0 +1,105 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Telluride Ski Area",
+  "slug": "telluride",
+  "region": "Rocky Mountains",
+  "state": "Colorado",
+  "country": "US",
+  "center": [
+    37.9174,
+    -107.8468
+  ],
+  "timezone": "America/Denver",
+  "website": "https://tellurideskiresort.com/",
+  "lifts": {
+    "200763621": {
+      "detachable": true
+    },
+    "258652724": {
+      "name": "Plunge Express",
+      "detachable": true
+    },
+    "230902139": {
+      "detachable": true,
+      "transfer": true
+    },
+    "17145067": {
+      "transfer": true,
+      "name": "Free Gondola"
+    },
+    "1525904143": {
+      "transfer": true,
+      "name": "Free Gondola"
+    },
+    "231107982": {
+      "transfer": true
+    }
+  },
+  "markers": [
+    {
+      "id": "gate-2740212266",
+      "name": "Gold Hill Backcountry Access Gate N",
+      "kind": "exit",
+      "coordinates": [
+        37.8937944,
+        -107.8230892
+      ],
+      "featured": true,
+      "accessLabel": "Unpatrolled terrain beyond gate · Check with patrol"
+    },
+    {
+      "id": "gate-2740214107",
+      "name": "Gold Hill Backcountry Access Gate S",
+      "kind": "exit",
+      "coordinates": [
+        37.8911016,
+        -107.8233432
+      ],
+      "featured": true,
+      "accessLabel": "Unpatrolled terrain beyond gate · Check with patrol"
+    },
+    {
+      "id": "gate-2740214645",
+      "name": "Palmyra Backcountry Access Gate North",
+      "kind": "exit",
+      "coordinates": [
+        37.8837947,
+        -107.8288778
+      ],
+      "featured": true,
+      "accessLabel": "Unpatrolled terrain beyond gate · Check with patrol"
+    },
+    {
+      "id": "gate-2740216278",
+      "name": "Bald Mtn Backcountry Access Gate",
+      "kind": "exit",
+      "coordinates": [
+        37.8923552,
+        -107.8462693
+      ],
+      "featured": true,
+      "accessLabel": "Unpatrolled terrain beyond gate · Check with patrol"
+    }
+  ],
+  "weather": {
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/GJT/115,46/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KTEX/observations?limit=240",
+      "label": "NWS GJT and Telluride Regional Airport"
+    }
+  },
+  "lodges": {
+    "lodge-ornl-16873568": {
+      "name": "Gorrono Ranch"
+    },
+    "lodge-ornl-16873481": {
+      "name": "Allred’s Restaurant"
+    },
+    "lodge-ornl-8515261": {
+      "name": "High Camp Warming Hut"
+    },
+    "lodge-ornl-8516163": {
+      "name": "Bon Vivant"
+    }
+  }
+}

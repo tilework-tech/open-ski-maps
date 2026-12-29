@@ -1,0 +1,51 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Winter Park Resort",
+  "slug": "winter-park",
+  "region": "Rocky Mountains",
+  "state": "Colorado",
+  "country": "US",
+  "center": [
+    39.8639,
+    -105.778
+  ],
+  "timezone": "America/Denver",
+  "website": "https://www.winterparkresort.com/",
+  "lifts": {
+    "1214436867": null,
+    "258679727": {
+      "detachable": false
+    },
+    "72608831": {
+      "openAir": true,
+      "transfer": true
+    },
+    "258676847": {
+      "name": "Endeavour"
+    }
+  },
+  "weather": {
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/BOU/36,68/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KGNB/observations?limit=240",
+      "label": "NWS BOU and Granby / Grand County Airport"
+    }
+  },
+  "lodges": {
+    "86143571": {
+      "name": "Sunspot"
+    },
+    "85932018": {
+      "name": "Snoasis"
+    },
+    "86143564": {
+      "name": "Mary Jane Base Complex"
+    },
+    "785666504": {
+      "name": "Lunch Rock"
+    },
+    "207435264": {
+      "name": "Balcony House"
+    }
+  }
+}

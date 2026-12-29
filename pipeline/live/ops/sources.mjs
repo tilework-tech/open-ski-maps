@@ -1,6 +1,7 @@
 // Where each mountain's status comes from, and how to read it. A source works
 // only while its provider in providers.json has the status "wired".
 //
+// - `selectReport`: extract one resort from a shared feed before checking its date.
 // - `groups`: the rows of the page. See readStatus in read.mjs.
 // - `read`: for pages that rows cannot describe. Returns { kind, name, open }.
 // - `updated`: finds the date of the report in the text of the page. A report that
@@ -389,6 +390,25 @@ const mountainPowder = {
   },
   notes: (text) => [plainText(JSON.parse(text).SnowReport.Report ?? "")],
 };
+
+// The public directory includes separate summer entries with similar names.
+const sharedPowder = (name) => ({
+  ...mountainPowder,
+  provider: "alterra",
+  url: "https://www.mtnpowder.com/feed/",
+  updated: /^\{"reportedOn":"(\d{4}-\d\d-\d\d)/,
+  selectReport(text) {
+    const resort = JSON.parse(text).Resorts.find((r) => r.Name === name);
+    if (!resort) throw new Error("No report for " + name);
+    // The outer timestamp changes whenever the directory is generated.
+    const { SnowReport, MountainAreas } = resort;
+    return JSON.stringify({
+      reportedOn: SnowReport.LastUpdate,
+      SnowReport,
+      MountainAreas,
+    });
+  },
+});
 
 const mountainReport = (lifts, trails) => ({
   updated: /Last Updated:\s*(\w+ \d{1,2})/i,
@@ -1567,6 +1587,53 @@ export const sources = [
     ...dashboard,
   },
   // The West
+  {
+    slug: "telluride",
+    name: "Telluride Ski Resort",
+    url: "https://tellurideskiresort.com/snow-report/",
+    aliases: {
+      "Free Gondola – Town to MV": "Free Gondola",
+      "Humboldt Draw": "Humbolt Draw",
+      "O’Riley’s": "O'Reilly's",
+      "Double Cabin (Upper)": "Upper Double Cabins",
+      "Double Cabin (Lower)": "Lower Double Cabins",
+      "Telluride Trail – Lower (below Easy Out)": "Lower Telluride Trail",
+      "Telluride Trail – Upper (above Easy Out)": "Upper Telluride Trail",
+    },
+    updated: /Last Updated:?\s*(.{0,60})/i,
+    snow: { base: "Snow depth", fresh: "Last 24 hours" },
+    groups: [
+      table("#tsr-report-app-lift-table tbody tr", "lift", 2, 1),
+      {
+        kind: "trail",
+        rows: ".tsr-report-app-trail-list-trail",
+        name: "span:nth-child(2)",
+        open: ".tsr-report-app-icon-open",
+        closed: ".tsr-report-app-icon-closed",
+        groomed: ".tsr-report-app-icon-groomed",
+      },
+    ],
+  },
+  {
+    slug: "steamboat",
+    name: "Steamboat Ski Resort",
+    page: "https://www.steamboat.com/the-mountain/mountain-report",
+    ...sharedPowder("Steamboat"),
+    aliases: {
+      "Wild Blue Gondola Lower": "Wild Blue Gondola I",
+      "Wild Blue Gondola Upper": "Wild Blue Gondola II",
+    },
+  },
+  {
+    slug: "winter-park",
+    name: "Winter Park Resort",
+    page: "https://www.winterparkresort.com/the-mountain/mountain-report",
+    ...sharedPowder("Winter Park"),
+    aliases: {
+      Cabriolet: "Village Cabriolet",
+      "Hi-Lonesome Express": "High Lonesome Express",
+    },
+  },
   {
     slug: "deer-valley",
     provider: "alterra",

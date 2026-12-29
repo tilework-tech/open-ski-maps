@@ -5512,5 +5512,59 @@
     "backcountry": true,
     "night": true,
     "source": "https://www.keystoneresort.com/"
+  },
+  {
+    "slug": "steamboat",
+    "name": "Steamboat Ski Resort",
+    "state": "CO",
+    "region": "CO",
+    "center": [
+      -106.7709,
+      40.4554
+    ],
+    "status": "live",
+    "vertical": 3671,
+    "trails": 192,
+    "lifts": 23,
+    "glades": true,
+    "backcountry": true,
+    "night": true,
+    "source": "https://www.steamboat.com/"
+  },
+  {
+    "slug": "telluride",
+    "name": "Telluride Ski Area",
+    "state": "CO",
+    "region": "CO",
+    "center": [
+      -107.8392,
+      37.9117
+    ],
+    "status": "live",
+    "vertical": 4511,
+    "trails": 188,
+    "lifts": 19,
+    "glades": true,
+    "backcountry": true,
+    "night": false,
+    "source": "https://tellurideskiresort.com/"
+  },
+  {
+    "slug": "winter-park",
+    "name": "Winter Park Resort",
+    "state": "CO",
+    "region": "CO",
+    "center": [
+      -105.778,
+      39.8639
+    ],
+    "status": "live",
+    "vertical": 2930,
+    "trails": 186,
+    "lifts": 24,
+    "glades": true,
+    "backcountry": true,
+    "night": false,
+    "source": "https://www.winterparkresort.com/"
   }
 ]

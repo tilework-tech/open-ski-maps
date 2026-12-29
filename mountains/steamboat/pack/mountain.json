@@ -1,0 +1,282 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "steamboat-colorado",
+  "slug": "steamboat",
+  "name": "Steamboat Ski Resort",
+  "region": "Rocky Mountains",
+  "state": "Colorado",
+  "country": "US",
+  "website": "https://www.steamboat.com/",
+  "center": [
+    40.4554,
+    -106.7709
+  ],
+  "bounds": [
+    -106.82395,
+    40.41488,
+    -106.71785,
+    40.49592
+  ],
+  "timezone": "America/Denver",
+  "projection": {
+    "origin": [
+      40.4554,
+      -106.7709
+    ],
+    "metersPerDegree": [
+      111044.5,
+      84824
+    ]
+  },
+  "radius_m": 4500,
+  "elevation": {
+    "summit_m": 3219,
+    "base_m": 2100
+  },
+  "stats": {
+    "lifts": 23,
+    "trails": 192,
+    "vertical_m": 1119,
+    "trailLength_km": 125.1,
+    "easy": 26,
+    "intermediate": 74,
+    "advanced": 78,
+    "expert": 9,
+    "glades": 8,
+    "lit": 7,
+    "longestRun_m": 2736
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit runs"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 901,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 2304,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 901,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 1
+    },
+    "navigation": {
+      "file": "navigation.bin",
+      "size": 901,
+      "type": "uint8",
+      "planes": 2
+    }
+  },
+  "areas": [
+    {
+      "name": "Mount Werner",
+      "point": [
+        2594,
+        -77
+      ]
+    },
+    {
+      "name": "Sunshine Peak",
+      "point": [
+        1895,
+        747
+      ]
+    },
+    {
+      "name": "Storm Peak",
+      "point": [
+        1835,
+        348
+      ]
+    },
+    {
+      "name": "Thunderhead Lodge",
+      "point": [
+        -245,
+        205
+      ]
+    },
+    {
+      "name": "Four Points Lodge",
+      "point": [
+        1158,
+        -21
+      ]
+    },
+    {
+      "name": "Rendezvous Saddle Lodge",
+      "point": [
+        963,
+        1913
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Steamboat Ski Resort",
+      "icon": "peak",
+      "target": [
+        597,
+        -178
+      ],
+      "elevation_m": 2794,
+      "eye": [
+        -5064,
+        1612,
+        -1182
+      ],
+      "width_m": 5762
+    },
+    {
+      "name": "Thunderhead Lodge",
+      "icon": "camera",
+      "target": [
+        -70,
+        246
+      ],
+      "eye": [
+        -1120,
+        520,
+        -261
+      ],
+      "labels": [
+        "617678446"
+      ],
+      "readout": [
+        -245,
+        205
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        1700,
+        -2100
+      ],
+      "eye": [
+        -838,
+        900,
+        -1244
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        -1,
+        -4
+      ],
+      "eye": [
+        0,
+        9606,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 6243
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        40.45644,
+        -106.74033
+      ],
+      "elevation_m": 3219
+    },
+    "base": {
+      "coordinates": [
+        40.45658,
+        -106.80396
+      ],
+      "elevation_m": 2100
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/GJT/164,159/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KSBS/observations?limit=240",
+      "label": "NWS GJT and Steamboat Springs Airport"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Lodge outline from USA Structures, Oak Ridge National Laboratory and FEMA",
+      "url": "https://www.arcgis.com/home/item.html?id=0ec8512ad21e4bb987d7e848d14e7e24",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS",
+      "url": "https://registry.opendata.aws/terrain-tiles/"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS GJT and Steamboat Springs Airport",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-29T22:00:03.560Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-29T21:53:10Z",
+    "elevation": [
+      "CO_CONMGaps_D24 47%",
+      "CO_NorthwestCO_2020_D20 53%"
+    ],
+    "warnings": []
+  },
+  "backcountry": {
+    "available": true,
+    "because": [
+      "a continuous slope of 743 m and 402 ha off the runs"
+    ]
+  },
+  "files": {
+    "weather": "weather.json",
+    "navigation": "navigation.json"
+  }
+}

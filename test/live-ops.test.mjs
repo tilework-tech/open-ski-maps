@@ -14,7 +14,7 @@ import { reportDate } from "../pipeline/live/ops/dates.mjs";
 import { politeFetcher } from "../pipeline/live/ops/polite.mjs";
 import { readNotes, readSnow, readStatus } from "../pipeline/live/ops/read.mjs";
 import { matchFeatures } from "../pipeline/live/ops/match.mjs";
-import { refresh } from "../pipeline/live/ops/refresh.mjs";
+import { convert, refresh } from "../pipeline/live/ops/refresh.mjs";
 import { robots } from "../pipeline/live/ops/robots.mjs";
 import { load } from "./packs.mjs";
 import { sources } from "../pipeline/live/ops/sources.mjs";
@@ -1345,4 +1345,73 @@ test("mountains that share a page fetch it once", async () => {
   serve({ "/report": report(rows) });
   await run([source(), source({ slug: "second" })]);
   assert.deepEqual(visited(), ["/robots.txt", "/report"]);
+});
+
+test("Telluride reads individual lifts, trail icons and grooming independently", () => {
+  const source = sources.find((s) => s.slug === "telluride");
+  assert.ok(source);
+  const page = `<table id="tsr-report-app-lift-table"><tbody>
+    <tr><td>Closed</td><td>Peak</td></tr></tbody></table>
+    <div class="tsr-report-app-trail-list-trail"><span class="tsr-report-app-icon-open"></span><span>Meadow</span><i class="tsr-report-app-icon-groomed"></i></div>
+    <div class="tsr-report-app-trail-list-trail"><span class="tsr-report-app-icon-open"></span><span>Loop</span></div>
+    <div class="tsr-report-app-trail-list-trail"><span></span><span>Bowl</span></div>
+    <div class="tsr-report-app-trail-list-trail"><span class="tsr-report-app-icon-closed"></span><span>Ridge</span></div>`;
+  assert.deepEqual(readStatus(page, source), [
+    { kind: "lift", name: "Peak", open: false },
+    { kind: "trail", name: "Meadow", open: true, groomed: true },
+    { kind: "trail", name: "Loop", open: true, groomed: false },
+    { kind: "trail", name: "Bowl", open: null, groomed: false },
+    { kind: "trail", name: "Ridge", open: false, groomed: false },
+  ]);
+});
+
+test("the shared snow report uses only the selected resort’s date, lifts and trails", () => {
+  const resort = (Name, LastUpdate, StatusEnglish) => ({
+    Name,
+    LastUpdate: "2026-12-29",
+    SnowReport: {
+      LastUpdate,
+      BaseArea: { Last24HoursCm: "0" },
+      SnowBaseRangeCM: "40 - 60",
+    },
+    MountainAreas: [
+      {
+        Lifts: [{ Name: "Pony Express", StatusEnglish }],
+        Trails: [{ Name: "Meadow", StatusEnglish, Grooming: "No" }],
+      },
+    ],
+  });
+  const pack = {
+    lifts: [{ name: "Pony Express", id: "1" }],
+    trails: [{ name: "Meadow", id: "2" }],
+    timeZone: "America/Denver",
+  };
+  const reports = [
+    resort("Steamboat Summer", "2026-07-01", "open"),
+    resort("Winter Park", "2026-12-28", "open"),
+    resort("Steamboat", "2026-12-29", "closed"),
+  ];
+  const read = (slug, Resorts) => {
+    const source = sources.find((s) => s.slug === slug);
+    assert.ok(source);
+    return convert(
+      { text: JSON.stringify({ Resorts }) },
+      source,
+      pack,
+      new Date("2026-12-29T19:00Z"),
+    ).file;
+  };
+  const steamboat = read("steamboat", reports);
+  assert.equal(steamboat.reportedOn, "2026-12-29");
+  assert.equal(steamboat.today.lifts["1"].open, false);
+  assert.deepEqual(steamboat.today.closedTrails, ["2"]);
+  const winterPark = read("winter-park", reports);
+  assert.equal(winterPark.reportedOn, "2026-12-28");
+  assert.equal(winterPark.today.lifts["1"].open, true);
+  assert.deepEqual(winterPark.today.closedTrails, []);
+  assert.throws(() => read("steamboat", reports.slice(0, 2)), /Steamboat/);
+  assert.throws(
+    () => read("steamboat", [resort("Steamboat", "2026-12-17", "open")]),
+    /12 days old/,
+  );
 });
