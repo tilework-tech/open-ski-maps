@@ -619,7 +619,7 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
   // Where the visitor is. Nothing asks for it before a tap on the button.
   const me = visitor($("#me"), pack),
     locate = $("#locate"),
-    whereabouts = $("#whereabouts");
+    locating = $("#locating");
   let quiet;
   const position = tracker({
     pack,
@@ -627,12 +627,12 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
     onChange({ on, at, arrived, message }) {
       locate.setAttribute("aria-pressed", String(on));
       me.show(at);
-      whereabouts.textContent = message;
-      whereabouts.hidden = !message;
+      locating.textContent = message;
+      locating.hidden = !message;
       clearTimeout(quiet);
       // While the search goes on, so does its message.
       if (message && !on)
-        quiet = setTimeout(() => (whereabouts.hidden = true), 8000);
+        quiet = setTimeout(() => (locating.hidden = true), 8000);
       if (arrived) {
         close();
         details.clear();

@@ -83,8 +83,8 @@ function about(mountain, exaggeration) {
         Ride times marked ≈ are estimates, and so are acres. Those count mapped
         runs as ${escape(RUN_WIDTH)} m wide, without the bowls and woods between
         them. Acres without the mark come from the resort. So do lift waits, and
-        the lines of people beside a lift show only a reported wait. Your
-        location stays on your device.
+        the lines of people beside a lift show only a reported wait. My location
+        stays on your device. Only a group that you start or join shares it.
       </p>
       ${
         terrain.navigation
@@ -208,7 +208,7 @@ export function hud(mountain, options, exaggeration) {
     <div id="dropHint" hidden>
       <span>Tap terrain to place a note</span><button>Cancel</button>
     </div>
-    <div id="whereabouts" role="status" hidden></div>
+    <div id="locating" role="status" hidden></div>
     <dialog id="editor" aria-labelledby="noteHeading">
       <form>
         <small id="target"></small>
