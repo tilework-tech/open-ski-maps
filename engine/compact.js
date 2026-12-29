@@ -17,7 +17,7 @@ export function compact(geometry) {
     place = new Float32Array(vertex.buffer, 0, 3),
     side = new Int8Array(vertex.buffer, 12, 4),
     shade = new Uint16Array(vertex.buffer, 16, 4);
-  shade[3] = half(1);
+
   const kept = new Uint32Array(n * 6),
     moved = new Uint32Array(n);
   // An open hash table of vertices. It is never more than half full.
@@ -34,7 +34,10 @@ export function compact(geometry) {
       side[c] = Math.round(normal.array[i * 3 + c] * 127);
     }
     // Neighbors nearly always have the same color.
-    const [r, g, b] = [0, 1, 2].map((c) => color.array[i * 3 + c]);
+    const r = color.getX(i),
+      g = color.getY(i),
+      b = color.getZ(i);
+    shade[3] = half(color.itemSize === 4 ? color.getW(i) : 1);
     if (r !== red || g !== green || b !== blue) {
       shade[0] = half((red = r));
       shade[1] = half((green = g));

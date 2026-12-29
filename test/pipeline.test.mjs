@@ -974,3 +974,18 @@ test("an excluded boundary crossing does not warn that a resort run was clipped"
   );
   assert.ok(!warnings.some((s) => s.includes("edge of the terrain")));
 });
+
+test("grooming stops at the end of a tagged downhill section", () => {
+  const { trails } = build(
+    ["classic", undefined, "classic+mogul", "backcountry"].map((tag, i) =>
+      run({ name: "Long", "piste:grooming": tag }, [
+        [0, i * 200],
+        [0, i * 200 + 200],
+      ]),
+    ),
+  );
+  assert.deepEqual(
+    trails.features.map((t) => t.grooming),
+    ["classic", "unknown", "classic+mogul", "backcountry"],
+  );
+});

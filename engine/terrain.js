@@ -2,6 +2,7 @@ import * as T from "three";
 import { REST } from "./bc7.js";
 import { BARE, FOREST, GAP, LEAN, LINE } from "./eac.js";
 import { EXAGGERATION } from "./pack.js";
+import { corduroy, ribsGLSL } from "./grooming.js";
 import { forest } from "./forest.js";
 import { groundTiles, placeGround } from "./ground.js";
 import { COLORS, groundColors } from "./palette.js";
@@ -137,7 +138,9 @@ export function landscape(scene, pack, land, gl, sunDepth) {
   );
   hazards.magFilter = T.LinearFilter;
   hazards.needsUpdate = true;
+  const snow = corduroy(pack);
   const uniforms = {
+    ...snow.uniforms,
     sunDepth: { value: sunDepth },
     lights: { value: lights },
     cloudiness: { value: 0 },
@@ -194,6 +197,7 @@ export function landscape(scene, pack, land, gl, sunDepth) {
       s.fragmentShader =
         `
  varying vec3 loc;
+ uniform sampler2D ribs; uniform vec2 ribCenter; uniform bool ribbed;
  uniform sampler2D coverMap,coverHalf,steepMap,lights;
  uniform vec4 frame;
  uniform float cloudiness,styleId,treesOn,trailsOn,waterOn,steepOn,deck,hazeAmount,veilAmount,rainAmount,grey;
@@ -256,7 +260,12 @@ ${warns ? " vec3 steep=texture2D(steepMap,uv0).rgb*vec3(31./30.,1.,1.);\n vec2 d
        ? `
 ${warns ? " if(max(danger.r,danger.g)>.09)discard;" : ""}
  tone=mix(woodsDark*.63,woodsLight,sun*.84)+patchy*.32;
- tone+=smoothstep(.7,1.02,level)*.084;
+ float branch=foliage.x;
+ float snowCap=smoothstep(.48,.82,branch+.19*foliage.z+.06*sun);
+ tone*=.82+.22*foliage.z;
+ if(foliage.y>.5)tone=mix(tone,shade*.76+sun*.18,1.-smoothstep(.38,.47,branch));
+ tone=mix(tone,mix(shade,snow,sun*.77),snowCap*(.36+.26*foliage.z));
+ tone+=smoothstep(.7,1.02,level)*.06;
  `
        : `
  tone=mix(distant*.83,distant*1.3,sun);
@@ -280,6 +289,7 @@ ${warns ? " if(max(danger.r,danger.g)>.09)discard;" : ""}
  // Lamps shine through haze and fog, so they come after both.
 ${nightRuns ? " if(night)tone=mix(tone,vec3(1.6,1.35,.81),texture2D(lights,uv0).r*trailsOn);" : ""}
  if(night)tone=mix(tone,vec3(1.65,.84,.33),mask.g);
+${ribsGLSL}
  vec3 heat=danger.r>.71?vec3(1.29,.095,.22):vec3(1.27,.49,.065);
  heat=mix(heat,vec3(1.28,1.02,.23),smoothstep(.1,.65,danger.g));
  float stripes=smoothstep(.4,.56,fract((loc.x+loc.z)/22.));
@@ -338,11 +348,16 @@ ${nightRuns ? " if(night)tone=mix(tone,vec3(1.6,1.35,.81),texture2D(lights,uv0).
         plain,
         cut,
         shadow,
+        snow,
         stand,
       ])
         item?.dispose();
     },
-    detail: (cam, focus, pushed) => stand.thin(cam.position, focus, pushed),
+    detail(cam, focus, pushed) {
+      snow.focus(cam.position);
+      return stand.thin(cam.position, focus, pushed);
+    },
+    groom: snow.update,
     update(state) {
       const { trails, trees: wood, steepness: warning, water } = state.layers;
       if (previous !== state.previous || status !== state.ops.fetchedAt) {

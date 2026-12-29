@@ -5,6 +5,7 @@ import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
 import { landscape } from "./terrain.js";
 import { structures } from "./structures.js";
 import { createSky } from "./sky.js";
+import { snowcats } from "./snowcats.js";
 import { createLifts } from "./lifts.js";
 import { frameFeature } from "./navigation.js";
 import { disposeModels } from "./astra/models.js";
@@ -106,6 +107,23 @@ export function world(canvas, context, state, place, pack, ui, prepared) {
   const keyLight = new T.DirectionalLight(0xffffff, 2.1),
     ambient = new T.AmbientLight(0xffeed9, 1.9);
   transport.add(keyLight, ambient);
+  // Use the same diagonal as the ground tiles, even across steep contours.
+  const cats = snowcats(transport, (x, z) => {
+    const step = pack.spacing * 2,
+      u = (x + radius) / step,
+      v = (z + radius) / step,
+      a = Math.floor(u) * step - radius,
+      b = Math.floor(v) * step - radius,
+      i = u - Math.floor(u),
+      j = v - Math.floor(v);
+    return (
+      height(a + step, b) * Math.min(i, 1 - j) +
+      height(a, b + step) * Math.min(j, 1 - i) +
+      (i + j < 1
+        ? height(a, b) * (1 - i - j)
+        : height(a + step, b + step) * (i + j - 1))
+    );
+  });
   function updateLifts() {
     lifts.update({
       visible: state.layers.lifts,
@@ -147,7 +165,7 @@ export function world(canvas, context, state, place, pack, ui, prepared) {
     );
   function composite() {
     output.render(renderer, null, rt);
-    if (!state.layers.lifts) return;
+    if (!state.layers.lifts && !cats.visible) return;
     renderer.autoClear = false;
     renderer.render(transport, cam);
     renderer.autoClear = true;
@@ -321,7 +339,8 @@ export function world(canvas, context, state, place, pack, ui, prepared) {
       dirty = true;
       if (frac >= 1) flight = null;
     }
-    const changed = lifts.tick(clock, cam, dirty ? undefined : focal);
+    const moved = cats.tick(clock, cam.position, dirty ? undefined : focal);
+    const changed = lifts.tick(clock, cam, dirty ? undefined : focal) || moved;
     // Zooming thins the forest or fills it in. Once the view holds still for a
     // few frames, light the trees that now stand there again.
     still = dirty ? 0 : still + 1;
@@ -342,6 +361,7 @@ export function world(canvas, context, state, place, pack, ui, prepared) {
     scene.fog.color.setHex(fogColor);
     scene.fog.density = a.fogDensity || 0;
     land.update(state);
+    cats.update(land.groom(state.previous), a.grooming);
     updateProps(state);
     updateLifts();
     light.position.set(

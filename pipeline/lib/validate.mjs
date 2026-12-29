@@ -75,6 +75,9 @@ export function validatePack({ grids, ...raw }) {
   for (const t of trails.features)
     if (t.width_m && (!t.glade || t.area))
       problems.push(t.id + " has a glade width, but it is not a glade line");
+  for (const t of trails.features)
+    if (t.grooming === "classic" && (t.glade || t.area))
+      problems.push(t.id + " cannot be groomed on a glade or area");
   const noted = new Set();
   for (const n of notes) {
     if (noted.has(n.id)) problems.push("note " + n.id + " is used twice");

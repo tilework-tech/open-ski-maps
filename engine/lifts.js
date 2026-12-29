@@ -1,6 +1,12 @@
 import { SWAY, corral } from "./corral.js";
 import * as T from "three";
-import { constant, details, geometry } from "./astra/models.js";
+import {
+  constant,
+  details,
+  geometry,
+  liftMaterial,
+  numberPlates,
+} from "./astra/models.js";
 import { show } from "./instances.js";
 import { distance } from "./navigation.js";
 import { ropes } from "./ropes.js";
@@ -272,6 +278,7 @@ export function createLifts(scene, features, height, look = {}) {
         p,
         cos: Math.cos(yaw),
         sin: Math.sin(yaw),
+        number: i,
         asset: count(asset, own),
         sy,
         path,
@@ -306,10 +313,7 @@ export function createLifts(scene, features, height, look = {}) {
   }
   const { mesh: lines, style } = ropes(cables);
   if (cables.length) group.add(lines);
-  const material = new T.MeshLambertMaterial({
-    vertexColors: true,
-    side: T.DoubleSide,
-  });
+  const material = liftMaterial();
   // Towers and stations only change with the camera or a status. Carriers move.
   const fixed = [],
     carriers = [],
@@ -375,6 +379,20 @@ export function createLifts(scene, features, height, look = {}) {
       part.mesh.setColorAt(0, white);
       part.meshes.push(part.mesh);
       fresh.add(part.mesh);
+      if (["tower", "gondola", "tram"].includes(part.kind)) {
+        const panel = numberPlates(part.kind);
+        part.plates = instanced(
+          group,
+          panel.shape,
+          panel.material,
+          part.n,
+          part.kind + " plates",
+          true,
+        );
+        part.plates.setColorAt(0, white);
+        part.meshes.push(part.plates);
+        fresh.add(part.plates);
+      }
     }
     return part.mesh;
   }
@@ -440,15 +458,29 @@ export function createLifts(scene, features, height, look = {}) {
     m[at + 15] = 1;
     mesh.setColorAt(mesh.count++, tint);
   }
+  const digits = new T.Color();
   /** Draw one model and return its squared distance from the viewer. */
-  function place({ far, near }, p, cos, sin, sy, path, size = 1) {
+  function place({ far, near }, p, cos, sin, sy, path, number, size = 1) {
     const range = p.distanceToSquared(viewer),
       wide = scale * size,
       tall = sy * size;
-    if (near.length && range < 235 ** 2)
+    if (
+      near.length &&
+      range < (far.name.startsWith("terminal") ? 580 : 365) ** 2
+    )
       for (const part of near) {
         const mesh = part.mesh === undefined ? detail(part) : part.mesh;
         if (mesh) put(mesh, p, cos, sin, wide, tall, path.tint);
+        if (part.plates)
+          put(
+            part.plates,
+            p,
+            cos,
+            sin,
+            wide,
+            tall,
+            digits.setRGB(Math.floor(number / 10) % 10, number % 10, 0),
+          );
       }
     else put(far, p, cos, sin, wide, tall, path.tint);
     return range;
@@ -485,8 +517,8 @@ export function createLifts(scene, features, height, look = {}) {
     let closest = queue.update(viewer, dt);
     if (!still) {
       begin(fixed);
-      for (const { pool, p, cos, sin, sy, path } of support)
-        place(pool, p, cos, sin, sy, path);
+      for (const { pool, p, cos, sin, sy, path, number } of support)
+        place(pool, p, cos, sin, sy, path, number);
       finish(fixed);
     }
     begin(carriers);
@@ -501,7 +533,7 @@ export function createLifts(scene, features, height, look = {}) {
         while (k < segments.length - 1 && segments[k + 1].start <= s) k++;
         const { a, b, cos, sin, start, distance } = segments[k];
         pos.lerpVectors(a, b, (s - start) / distance);
-        const range = place(models[i], pos, cos, sin, scale, path, size);
+        const range = place(models[i], pos, cos, sin, scale, path, i + 1, size);
         if (range < closest && !path.stopped) closest = range;
       }
     }

@@ -2,6 +2,9 @@
 // with the same shape. In a sample, a feature that the file does not mention
 // counts as open. In live status it counts as not reported.
 
+import legacy from "../assets/grooming.json" with { type: "json" };
+import { pathKey } from "./grooming-key.js";
+const blocked = new Set(legacy.blocked);
 /** Live status older than this no longer describes the day. */
 const LONGEST_HOURS = 12;
 
@@ -51,7 +54,35 @@ export function operations(sample) {
     if (f.type === "lift") return today.lifts[f.id]?.open === false;
     return has(today.closedTrails, f.id);
   }
+  const groomingList = (previous) =>
+    live ? day(previous)?.groomedTrails : undefined;
+  function groomedPath(f, previous = false) {
+    if (
+      f.type !== "trail" ||
+      f.retired ||
+      f.area ||
+      f.glade ||
+      (f.grooming !== undefined &&
+        f.grooming !== "unknown" &&
+        f.grooming !== "classic")
+    )
+      return null;
+    const fallback = f.grooming === undefined;
+    if (fallback && blocked.has(f.id)) return null;
+    const list = groomingList(previous);
+    if (Array.isArray(list)) return has(list, f.id) ? f.path : null;
+    if (!fallback) return f.grooming === "classic" ? f.path : null;
+    const entry = legacy.verified[f.id];
+    if (!entry) return null;
+    const key = pathKey(f.path);
+    if (Array.isArray(entry))
+      return key === entry[0] ? f.path.slice(entry[1], entry[2]) : null;
+    return entry === key ? f.path : null;
+  }
   return {
+    groomingList,
+    groomedPath,
+    groomed: (f, previous) => groomedPath(f, previous) === f.path,
     /**
      * Replaces the sample with live status. Status that is malformed or too old
      * brings the sample back, and so does a new day. `dayOf` gives the day of a

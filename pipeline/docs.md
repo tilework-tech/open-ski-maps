@@ -37,6 +37,7 @@ config.json --> locate --> OSM map, streams, catalogs --> terrain.py --> layers,
 
 - **Layers:** [lib/layers.mjs](lib/layers.mjs) is pure, with no network or files. The build calls it twice, because the steepness view needs the final runs to choose its spot. [lib/view.mjs](lib/view.mjs) generates cameras, area buttons and headline numbers.
 - **Details from people:** `lifts` and `trails` in the config accept any field of the pack format. The builder reads T-bars, J-bars and rope tows from OpenStreetMap, but `openAir`, `aliases` and `width_m` come only from the config.
+- **Trail grooming.** [lib/layers.mjs](lib/layers.mjs) preserves the optional OpenStreetMap `piste:grooming` value as `grooming` on downhill lines. Only `classic` qualifies for the static fallback. Untagged lines carry `unknown` to prevent stale legacy matches, and the builder keeps adjacent sections separate when their tags differ. [Pack validation](lib/validate.mjs) rejects `classic` on a glade or area.
 - **Mapped areas:** a run mapped as an area is drawn as a closed outline with `area: true`, unless a line has the same name. In that case the area only shows how wide the run is. Unnamed areas and areas that leave the terrain are skipped.
 - **Elevation order.** [lib/elevation.mjs](lib/elevation.mjs) finds the surveys. [build-mountain.mjs](build-mountain.mjs) also downloads any USGS National Elevation Dataset (NED) archives listed in `usgsNed`. [raster/terrain.py](raster/terrain.py) uses each source only to fill gaps left by earlier ones.
 
@@ -53,6 +54,17 @@ config.json --> locate --> OSM map, streams, catalogs --> terrain.py --> layers,
 - **Weather:** [lib/weather.mjs](lib/weather.mjs) places the summit and base weather points and finds the time zone. In the US, both the time zone and the nearest station come from NWS. In Canada, the time zone comes from the nearest ECCC climate station. The snapshot is then read with the same code as live weather. `--weather` refreshes the snapshot and its credit, and leaves the rest of the pack alone.
 - **Ready reports:** [live/weather](live/weather/run.mjs) writes the current weather of every built mountain to a folder that the map can read first. Mountains share forecast cells and stations, so each address is requested only once per run. A mountain that fails keeps its old file. [Live weather](../docs/live-weather.md) explains when this is useful.
 - **Saving:** `save` validates the complete pack in memory and throws on any problem before it removes the old `pack/`. A weather-only refresh takes the same path.
+
+#### Legacy grooming
+
+Older packs joined some groomed and untagged sections. [tools/grooming.mjs](../tools/grooming.mjs) matches the way ID and every projected vertex of a tagged downhill way against a contiguous part of the pack line. [The separate index](../assets/grooming.json) records the whole path fingerprint, the matched range for partial lines and IDs to exclude. A change to the path invalidates its match. The index is © OpenStreetMap contributors, [ODbL 1.0](https://www.openstreetmap.org/copyright).
+
+To refresh it, export Overpass JSON for the pack way IDs with `piste:grooming` (`out tags`) and the `classic` ways (`out geom`). From the repository root, write a temporary file before replacing the index.
+
+```sh
+node tools/grooming.mjs tags.json geometry.json > assets/grooming.tmp &&
+  mv assets/grooming.tmp assets/grooming.json
+```
 
 ### Things to Know
 

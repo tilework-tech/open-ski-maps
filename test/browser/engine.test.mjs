@@ -1422,3 +1422,64 @@ test("nearby exits keep distinct search results without stacking labels", async 
   await ui.page.getByRole("searchbox").fill("Boundary gate");
   assert.equal(await ui.$("#results button").count(), 2);
 });
+
+test("a corrected grooming report changes near snow and working machines, never distant snow", async (t) => {
+  const ui = await openPage(t, { width: 900, height: 600 });
+  await ui.page.evaluate(async () => {
+    const raw = resort();
+    raw.trails.features[0].path = [
+      [400, 300],
+      [400, 700],
+    ];
+    Object.assign(raw.mountain.cameras[0], {
+      target: [400, 444],
+      eye: [42, 37, 24],
+    });
+    window.map = mountSkiMap(document.querySelector("#host"), raw);
+    await map.ready;
+    window.stamp = new Date().toISOString();
+  });
+  await groundOnly(ui.page);
+  async function compare(time, far = false) {
+    await ui.page.evaluate(
+      ([time, far]) => {
+        map.set({
+          time,
+          weather: "Clear",
+          layers: { lifts: false, trees: false, trails: false, places: false },
+        });
+        if (far) map.camera(1);
+      },
+      [time, far],
+    );
+    const shot = async (list) => {
+      assert.ok(
+        await ui.page.evaluate(
+          (groomedTrails) =>
+            map.operations({
+              fetchedAt: stamp,
+              today: { lifts: {}, closedTrails: [], groomedTrails },
+            }),
+          list,
+        ),
+      );
+      await ui.frames();
+      await ui.frames();
+      return ui.shot(
+        time + (far ? " far" : " near") + (list.length ? " groomed" : " bare"),
+      );
+    };
+    const a = await shot(["t1"]),
+      b = await shot([]);
+    return [differing(a, b, 3), differing(a, b, 42)];
+  }
+  const [ribs, bright] = await compare("Midday");
+  assert.ok(ribs > 250, "visible corduroy: " + ribs);
+  assert.ok(bright < 100, "no machine: " + bright);
+  for (const time of ["Night", "Morning"]) {
+    const [, machine] = await compare(time);
+    assert.ok(machine > 120, time + " machine pixels: " + machine);
+  }
+  assert.deepEqual(await compare("Midday", true), [0, 0]);
+  assert.deepEqual(ui.errors, []);
+});

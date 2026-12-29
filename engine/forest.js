@@ -6,37 +6,40 @@ import { swap } from "./shader.js";
 // instance is a cluster of trees. Placement comes from a texture with one texel
 // per tree: x, y, z and size. The heading follows from its number in the block.
 
-// A tree is two five-sided cones. Each side needs its own flat normal, so the
+// Distant trees use two four-sided tiers. Closer trees have five sides and a
+// third tier near the focus. Each side needs its own flat normal, so the
 // base vertex that starts a side carries that side's normal and the shader
-// reads it with `flat` interpolation. That shades 12 vertices per tree in place
-// of 30.
+// reads it with `flat` interpolation. The apex is shared.
 function cones(firstVertex) {
   const position = [],
     normal = [],
     member = [],
     index = [];
-  for (let n = 0; n < CLUSTER; n++)
-    for (const [base, radius, tip] of [
-      [0, 0.31, 0.72],
-      [0.32, 0.245, 1],
-    ]) {
+  for (const [base, radius, tip, sides] of [
+    [0, 0.31, 0.72, 5],
+    [0.32, 0.245, 1, 5],
+    [0.61, 0.174, 1.0, 5],
+    [0, 0.335, 0.72, 4],
+    [0.32, 0.265, 1, 4],
+  ])
+    for (let n = 0; n < CLUSTER; n++) {
       const start = position.length / 3,
-        apex = start + 5;
+        apex = start + sides;
       const rim = (i) =>
         new T.Vector3(
-          radius * Math.cos(i * Math.PI * 0.4),
+          radius * Math.cos((i * 2 * Math.PI) / sides),
           base,
-          radius * Math.sin(i * Math.PI * 0.4),
+          radius * Math.sin((i * 2 * Math.PI) / sides),
         );
       const top = new T.Vector3(0, tip, 0);
-      for (let i = 0; i < 5; i++) {
+      for (let i = 0; i < sides; i++) {
         const p = rim(i),
           side = top
             .clone()
             .sub(p)
             .cross(rim(i + 1).sub(p))
             .normalize(),
-          next = start + ((i + 1) % 5);
+          next = start + ((i + 1) % sides);
         position.push(...p);
         normal.push(...side);
         member.push(n, Math.cos(n * TURN), Math.sin(n * TURN));
@@ -109,7 +112,17 @@ export function forest({ places, rows, blocks }, gl) {
       code,
       "#include <begin_vertex>",
       `
- vec3 transformed=vec3(turn.x*position.x+turn.y*position.z,position.y,turn.x*position.z-turn.y*position.x)*spot.w+spot.xyz;
+ // Slender birches have a pale trunk and narrower, higher crown.
+ bool birch=(id%11)==0;
+ vec3 branch=position;
+ if(birch){
+   if(position.y<.01)branch.xz*=.16;
+   else if(position.y<.4){branch.y=.43;branch.xz*=.76;}
+ }
+ #ifdef TREE_SHADE
+ foliage=vec3(position.y, float(birch),float(id%7)/7.);
+ #endif
+ vec3 transformed=vec3(turn.x*branch.x+turn.y*branch.z,branch.y,turn.x*branch.z-turn.y*branch.x)*spot.w+spot.xyz;
  `,
     );
     shader.vertexShader =
@@ -122,7 +135,9 @@ export function forest({ places, rows, blocks }, gl) {
   // Expects the caller to have expanded the light loop in the fragment shader.
   function shade(shader) {
     place(shader);
-    const flat = "flat varying vec3 vNormal;\nflat varying vec4 shadowLift;\n";
+    shader.vertexShader = "#define TREE_SHADE\n" + shader.vertexShader;
+    const flat =
+      "varying vec3 foliage;\nflat varying vec3 vNormal;\nflat varying vec4 shadowLift;\n";
     shader.vertexShader = swap(
       swap(shader.vertexShader, "#include <normal_pars_vertex>", flat),
       "#include <shadowmap_vertex>",
@@ -165,7 +180,8 @@ export function forest({ places, rows, blocks }, gl) {
   let drawn = 0;
   /**
    * Thin the forest for an eye that turns around `focus`. Leaves out what the
-   * ground pushed the eye away. Returns how many clusters of trees it draws.
+   * ground pushed the eye away. Triangle count tells the shadow pass when to
+   * redraw after a density or detail change.
    */
   function thin(eye, focus, pushed = 0) {
     // Turning changes both in their last digits. Ignore moves under a meter.
@@ -175,11 +191,21 @@ export function forest({ places, rows, blocks }, gl) {
       return drawn;
     last.set(...focus, range);
     drawn = 0;
-    for (const { geometry, userData } of group.children)
-      drawn += geometry.instanceCount = Math.ceil(
+    for (const { geometry, userData } of group.children) {
+      const close =
+        range < 900 && focus.distanceTo(geometry.boundingSphere.center) < 1500;
+      // Match the projected crown width when four faces replace five.
+      const far = range > 2500;
+      geometry.setDrawRange(
+        far ? CLUSTER * 15 * 3 : 0,
+        CLUSTER * (far ? 8 : close ? 15 : 10) * 3,
+      );
+      geometry.instanceCount = Math.ceil(
         (userData.trees * share(geometry.boundingSphere.center, last)) /
           CLUSTER,
       );
+      drawn += (geometry.instanceCount * geometry.drawRange.count) / 3;
+    }
     return drawn;
   }
   return {

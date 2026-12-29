@@ -806,6 +806,11 @@
               "path": {
                 "$ref": "#/$defs/path"
               },
+              "grooming": {
+                "type": "string",
+                "minLength": 1,
+                "description": "OSM piste:grooming on downhill lines. Only classic qualifies. Use no for excluded terrain."
+              },
               "glade": {
                 "type": "boolean",
                 "description": "Trees are thinned around it"

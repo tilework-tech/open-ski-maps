@@ -55,3 +55,33 @@ test("the forest still thins far from the focus, and as the eye backs away", () 
   assert.equal(share([1800, 40, -900]), 1, "full at the focus");
   assert.ok(share([-5500, 40, 5500]) < 0.6, "thin across the valley");
 });
+
+test("an overview saves triangles per tree without losing a stand or thinning the focus", () => {
+  const cost = (range) => {
+    const counts = drawn(0, range);
+    const triangles = sum(
+      wood.group.children.map(
+        ({ geometry }, i) => (counts[i] * geometry.drawRange.count) / 3,
+      ),
+    );
+    return { counts, perTree: triangles / (16 * sum(counts)) };
+  };
+  const mid = cost(1600),
+    far = cost(4000);
+  assert.ok(far.perTree <= 8, "at most eight triangles per distant tree");
+  assert.ok(mid.perTree > far.perTree, "closer trees keep their detail");
+  const block = wood.group.children.findIndex(
+    ({ geometry: { boundingSphere: b } }) =>
+      b.containsPoint(new T.Vector3(1800, 40, -900)),
+  );
+  assert.equal(far.counts[block], mid.counts[block]);
+  assert.ok(far.counts.every((n) => n > 0));
+});
+
+test("the shadow pass sees a tier change even when every tree is still present", () => {
+  const stand = forest(arrange([[0, 0, 0, 12]]), { getExtension: () => null });
+  const key = (distance) =>
+    stand.thin(new T.Vector3(0, distance, 0), new T.Vector3());
+  assert.notEqual(key(800), key(1100));
+  assert.notEqual(key(2400), key(2600));
+});

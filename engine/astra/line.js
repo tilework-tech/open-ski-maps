@@ -111,6 +111,10 @@ export function tower(i) {
         0.084,
       );
     }
+  for (const s of sides) {
+    box(root, dark, 0, -1.36, s * 0.398, 0.78, 0.61, 0.11);
+    box(root, amber, 0, -1.36, s * 0.46, 0.69, 0.52, 0.035);
+  }
   ladder(root, -0.535, -7.4, 1.72);
   if (i === 0) round(root, rubber, 0, -6.59, 0, 0.565, 1.87, 20);
   box(root, steel, 0, -0.52, 0, 0.54, 0.329, 4.96);

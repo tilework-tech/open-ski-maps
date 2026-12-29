@@ -295,7 +295,7 @@ function carriers(archetype, seats, look, near) {
   const shapes = [];
   lifts.group.traverse((obj) => {
     if (!obj.isInstancedMesh || !obj.count) return;
-    if (/tower|terminal|rope/i.test(obj.name)) return;
+    if (/tower|terminal|rope|plates/i.test(obj.name)) return;
     const { position } = obj.geometry.attributes;
     shapes.push(
       Array.from({ length: position.count }, (_, i) =>
@@ -395,4 +395,19 @@ test("people waiting for a rope tow move, also on a hill with no other lift", ()
   report();
   step(1000);
   assert.equal(step(1500), false, "nobody waits for a closed lift");
+});
+
+test("cabin hardware stays visible from across the trail at 320 metres", () => {
+  const lifts = create([lift("gondola", 8)]),
+    cam = camera.clone();
+  const detail = (z) => {
+    cam.position.set(160, 50, z);
+    lifts.tick(0, cam);
+    return Math.max(
+      ...each(lifts.group, (o) =>
+        o.name.startsWith("gondola") ? o.geometry.attributes.position.count : 0,
+      ),
+    );
+  };
+  assert.ok(detail(320) > detail(2000) * 3);
 });
