@@ -141,8 +141,8 @@ export function hud(mountain, options, exaggeration) {
       <div id="gist"></div>
       <div id="readings">
         <table></table>
-        <dl id="snowpack"></dl>
         <p id="estimate"></p>
+        <dl id="snowpack"></dl>
       </div>
       <div id="cue" hidden>
         <strong></strong
@@ -155,7 +155,7 @@ export function hud(mountain, options, exaggeration) {
       <div class="availability" hidden></div>
       <div id="status" hidden></div>
       <div id="dayNotes" hidden>
-        <small>Notes from the day</small>
+        <small>Notes of the day</small>
         <ul></ul>
       </div>
       <div id="ask" hidden></div>
