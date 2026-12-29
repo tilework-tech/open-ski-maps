@@ -10,7 +10,8 @@ import {
   writeFileSync,
 } from "node:fs";
 import { join } from "node:path";
-import { decodeGrids, encodeGrid } from "../../engine/pack.js";
+import { createPack, decodeGrids, encodeGrid } from "../../engine/pack.js";
+import { eligibility } from "./backcountry.mjs";
 import { canopyTiles } from "./canopy.mjs";
 import { frameFor } from "./frame.mjs";
 import { python } from "./python.mjs";
@@ -30,8 +31,20 @@ function linesOf({ trails, lifts, roads, backcountry, streams, lodges }) {
   };
 }
 
-/** Adds `navigation` to a pack object. `work` is a folder for its cache. */
-export async function navigate(pack, { work, canopy, fresh }) {
+/** Reassess the base map without any results from a previous build. */
+export function prepareNavigation(pack, navigation) {
+  const { mountain } = pack;
+  delete mountain.files?.navigation;
+  delete mountain.terrain.navigation;
+  delete pack.grids.navigation;
+  delete pack.navigation;
+  mountain.backcountry = eligibility(createPack(pack));
+  return mountain.backcountry.available && navigation !== false;
+}
+
+/** Compute navigation when eligible. `work` is a folder for its cache. */
+export async function navigate(pack, { work, canopy, fresh, navigation }) {
+  if (!prepareNavigation(pack, navigation)) return;
   const { mountain } = pack,
     { terrain, projection, radius_m: radius } = mountain,
     { size, spacing_m: spacing, scale } = terrain.dem;

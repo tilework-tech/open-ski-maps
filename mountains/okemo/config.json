@@ -329,5 +329,6 @@
       "observations": "https://api.weather.gov/stations/KRUT/observations?limit=240",
       "label": "NWS KRUT"
     }
-  }
+  },
+  "navigation": true
 }

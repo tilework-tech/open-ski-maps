@@ -78,6 +78,12 @@
       "resolution_m": 3,
       "cliffs": false,
       "lidarShare": 0
+    },
+    "navigation": {
+      "file": "navigation.bin",
+      "size": 801,
+      "type": "uint8",
+      "planes": 2
     }
   },
   "areas": [
@@ -265,7 +271,8 @@
   },
   "files": {
     "operations": "operations.sample.json",
-    "weather": "weather.json"
+    "weather": "weather.json",
+    "navigation": "navigation.json"
   },
   "backcountry": {
     "available": true,

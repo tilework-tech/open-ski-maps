@@ -1,4 +1,10 @@
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import {
+  existsSync,
+  mkdirSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
 import { join } from "node:path";
 import { LAYERS, OPTIONAL } from "../../engine/pack.js";
 
@@ -56,6 +62,9 @@ export function writeNavigation(folder, { mountain, navigation, grids }) {
     out.files = { ...files, navigation: OPTIONAL.navigation };
     writeFileSync(join(folder, OPTIONAL.navigation), stringify(navigation));
     writeFileSync(join(folder, terrain.navigation.file), grids.navigation);
+  } else {
+    rmSync(join(folder, OPTIONAL.navigation), { force: true });
+    rmSync(join(folder, "navigation.bin"), { force: true });
   }
   writeFileSync(
     join(folder, "mountain.json"),

@@ -239,5 +239,6 @@
       "observations": "https://api.weather.gov/stations/KHIE/observations?limit=240",
       "label": "NWS KHIE"
     }
-  }
+  },
+  "navigation": true
 }

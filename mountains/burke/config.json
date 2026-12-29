@@ -191,5 +191,6 @@
       "observations": "https://api.weather.gov/stations/KCDA/observations?limit=240",
       "label": "NWS KCDA"
     }
-  }
+  },
+  "navigation": true
 }

@@ -370,5 +370,6 @@
       "observations": "https://api.weather.gov/stations/KDDH/observations?limit=500",
       "label": "NWS Albany and KDDH"
     }
-  }
+  },
+  "navigation": true
 }

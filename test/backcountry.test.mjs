@@ -1,13 +1,23 @@
 // Which maps offer Backcountry, and what a pack with computed navigation holds.
 import test from "node:test";
 import assert from "node:assert/strict";
+import { existsSync, mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { navigate, prepareNavigation } from "../pipeline/lib/navigation.mjs";
+import {
+  readJson,
+  readPack,
+  writeNavigation,
+  writePack,
+} from "../pipeline/lib/files.mjs";
 import { contains } from "../engine/geometry.js";
 import { createPack } from "../engine/pack.js";
 import { eligibility } from "../pipeline/lib/backcountry.mjs";
 import { facts } from "../pipeline/lib/catalog.mjs";
 import { validatePack } from "../pipeline/lib/validate.mjs";
 import { computed, resort } from "./fixtures/resort.mjs";
-import { load, slugs } from "./packs.mjs";
+import { folder, load, slugs } from "./packs.mjs";
 
 const judge = (raw) => eligibility(createPack(raw)).available;
 /** The invented resort without any off-map feature but these. */
@@ -155,7 +165,61 @@ test("computed navigation that contradicts itself is refused", () => {
   );
 });
 
-const pilots = slugs.filter((s) => load(s).navigation);
+test("navigation defaults on for eligible terrain and cannot override eligibility", () => {
+  for (const setting of [undefined, true, false]) {
+    const eligible = resort(),
+      small = hill();
+    assert.equal(prepareNavigation(eligible, setting), setting !== false);
+    assert.equal(eligible.mountain.backcountry.available, true);
+    assert.equal(prepareNavigation(small, setting), false);
+    assert.equal(small.mountain.backcountry.available, false);
+  }
+});
+
+for (const reason of ["opt-out", "lost eligibility"])
+  test("a refresh removes stale navigation after " + reason, async (t) => {
+    const dir = mkdtempSync(join(tmpdir(), "backcountry-"));
+    t.after(() => rmSync(dir, { recursive: true, force: true }));
+    writePack(dir, computed());
+    const pack = readPack(dir);
+    const enabled = reason !== "opt-out";
+    if (enabled) {
+      pack.backcountry.features = [];
+      pack.notes = [];
+    }
+    await navigate(pack, { work: dir, navigation: enabled, canopy: [] });
+    assert.deepEqual(validatePack(pack), []);
+    writeNavigation(dir, pack);
+    const refreshed = createPack(readPack(dir));
+    assert.equal(refreshed.mountain.backcountry.available, !enabled);
+    assert.equal(refreshed.navigation, null);
+    for (const file of ["navigation.bin", "navigation.json"])
+      assert.equal(existsSync(join(dir, file)), false);
+  });
+
+const navigable = slugs.filter(
+  (s) => readJson(join(folder(s), "mountain.json")).files?.navigation,
+);
+
+// These mountains have enough open terrain for multiple distinct descents.
+// A densely wooded mountain can have hike zones without a single ski line.
+test("the original seven maps retain their cut-back lines and ski corridors", () => {
+  for (const slug of [
+    "jackson-hole",
+    "jay-peak",
+    "killington",
+    "mammoth-mountain",
+    "snowbird",
+    "stowe",
+    "sugarloaf",
+  ]) {
+    const { navigation } = load(slug);
+    assert.ok(
+      navigation?.cutback.length && navigation.corridors.length > 5,
+      slug,
+    );
+  }
+});
 /** Shares of each zone inside a mapped outline. */
 function shares(pack, name) {
   const { path } = pack.offmap.find((f) => f.area && f.name.includes(name)),
@@ -170,16 +234,18 @@ function shares(pack, name) {
       }
   return (zone) => (count[zone] ?? 0) / all;
 }
-test("seven mountains in the East and the West have computed navigation", () =>
-  assert.deepEqual(pilots, [
-    "jackson-hole",
-    "jay-peak",
-    "killington",
-    "mammoth-mountain",
-    "snowbird",
-    "stowe",
-    "sugarloaf",
-  ]));
+test("every mountain requesting navigation ships it on eligible terrain", () => {
+  for (const slug of slugs) {
+    const { navigation } = readJson(join(folder(slug), "../config.json"), {});
+    if (navigation !== undefined)
+      assert.equal(
+        navigable.includes(slug),
+        navigation &&
+          readJson(join(folder(slug), "mountain.json")).backcountry.available,
+        slug,
+      );
+  }
+});
 test("Sugarloaf's Burnt Mountain needs a hike in, and Brackett Basin glides back", () => {
   const pack = load("sugarloaf"),
     burnt = shares(pack, "Burnt"),
@@ -188,13 +254,13 @@ test("Sugarloaf's Burnt Mountain needs a hike in, and Brackett Basin glides back
   assert.ok(brackett("clear") > 0.6, String(brackett("clear")));
   assert.ok(burnt("hike-out") + burnt("no-way-out") < 0.05);
 });
-for (const slug of pilots)
+for (const slug of navigable)
   test(
     slug + "'s computed lines go down, stay off cliffs and never enter a trap",
     () => {
       const pack = load(slug),
         { cutback, corridors } = pack.navigation;
-      assert.ok(cutback.length && corridors.length > 5);
+      assert.ok(cutback.length, "expected a cut-back line");
       const steps = ({ path }) =>
         path.slice(1).flatMap(([x, z], i) => {
           const [a, b] = path[i],

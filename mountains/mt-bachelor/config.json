@@ -51,5 +51,6 @@
       "url": "https://www.usgs.gov/3d-elevation-program",
       "license": "Public domain"
     }
-  ]
+  ],
+  "navigation": true
 }

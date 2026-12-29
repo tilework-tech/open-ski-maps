@@ -490,5 +490,6 @@
       "observations": "https://api.weather.gov/stations/KVSF/observations?limit=500",
       "label": "NWS Burlington and KVSF"
     }
-  }
+  },
+  "navigation": true
 }

@@ -202,5 +202,6 @@
       "observations": "https://api.weather.gov/stations/KLCI/observations?limit=240",
       "label": "NWS KLCI"
     }
-  }
+  },
+  "navigation": true
 }

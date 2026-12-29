@@ -187,5 +187,6 @@
       "observations": "https://api.weather.gov/stations/K8B0/observations?limit=100",
       "label": "K8B0"
     }
-  }
+  },
+  "navigation": true
 }
