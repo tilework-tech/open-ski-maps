@@ -4,7 +4,7 @@
 import { RUN_WIDTH, acreage } from "./acreage.js";
 import { icon, skyIcon } from "./icons.js";
 
-const ESTIMATE = `Estimate from the mapped runs, counted as ${RUN_WIDTH} m wide. The resort does not report acres here, and bowls and woods between the runs are not included.`;
+const ESTIMATE = `Estimate from the mapped runs, counted as ${RUN_WIDTH} m wide, without the bowls and woods between them. No acres are reported for this day.`;
 
 const CAVEAT =
   "A cue from the weather alone, not a look at the snow. It does not know about grooming, snowmaking or skier traffic.";
@@ -168,10 +168,14 @@ export function weatherReport({
   }
   function nightSkiing() {
     if (state.style !== 3) return "";
-    const open = lights.filter((t) => !ops.closed(t, state.previous)).length;
-    if (lights.length && !lights.some((t) => ops.reported(t, state.previous)))
+    const told = lights.filter((t) => ops.reported(t, state.previous)),
+      open = told.filter((t) => !ops.closed(t, state.previous)).length;
+    if (lights.length && !told.length)
       return `Night skiing · ${lights.length} lit on the map, status not reported`;
-    if (lights.length && !open) return "Night skiing · lit trails closed";
+    if (lights.length && !open)
+      return told.length === lights.length
+        ? "Night skiing · lit trails closed"
+        : "Night skiing · no lit trail is reported open";
     if (open)
       return (
         "Night skiing: " + open + (open > 1 ? " lit trails" : " lit trail")
@@ -196,6 +200,9 @@ export function weatherReport({
         name,
         all: features.length,
         told: told.length,
+        // Out of service until further notice, which is an answer too.
+        idle: features.filter((f) => f.outOfService && !told.includes(f))
+          .length,
         open: told.filter((f) => !ops.closed(f, state.previous)).length,
       };
     });
@@ -265,9 +272,9 @@ export function weatherReport({
   function silent() {
     if (!ops.known(state.previous)) return [];
     const missing = counts()
-      .filter(({ all, told }) => all > told)
-      .map(({ name, all, told }) => {
-        const n = all - told;
+      .map(({ name, all, told, idle }) => ({ name, n: all - told - idle }))
+      .filter(({ n }) => n)
+      .map(({ name, n }) => {
         return n + " " + (n === 1 ? name.slice(0, -1) : name);
       });
     return missing.length

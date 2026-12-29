@@ -1519,6 +1519,21 @@ test("the night report counts only the lit runs that are open that day", async (
     map.set({ time: "Night" });
   });
   assert.match(await report(), /lit trails? closed/);
+  // One lit run is closed, and nobody says anything about the other.
+  await ui.page.evaluate(async () => {
+    map.destroy();
+    const raw = resort({ operations: undefined });
+    for (const f of raw.trails.features) f.lit = ["t2", "t4"].includes(f.id);
+    window.map = mountSkiMap(document.querySelector("#host"), raw);
+    await map.ready;
+    map.set({ time: "Night" });
+    map.operations({
+      fetchedAt: new Date().toISOString(),
+      source: "Testberg",
+      today: { lifts: {}, closedTrails: ["t2"], unreportedTrails: ["t4"] },
+    });
+  });
+  assert.match(await report(), /no lit trail is reported open/i);
   assert.deepEqual(ui.errors, []);
 });
 

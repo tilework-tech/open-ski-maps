@@ -1,6 +1,10 @@
 // Where the visitor stands on the map. The position comes from the browser, and
 // it never leaves the page: nothing here stores it or sends it anywhere.
 
+/** A place less exact than this, in meters, does not tell where to look. */
+const VAGUE = 2000;
+/** How long a search may take, in ms. */
+const PATIENCE = 45000;
 const MILE = 1609.344,
   EARTH = 6371000;
 const SEARCHING = "Finding your location…",
@@ -53,10 +57,12 @@ export function standing({ mountain, radius }, { latitude, longitude }) {
 export function tracker({ pack, geolocation, onChange }) {
   let watch = null,
     at = null,
-    found = false;
+    found = false,
+    limit;
   const report = (message = "", arrived = false) =>
     onChange({ on: watch !== null, at, arrived, message });
   function stop() {
+    clearTimeout(limit);
     if (watch === null) return;
     geolocation.clearWatch(watch);
     watch = at = null;
@@ -66,9 +72,13 @@ export function tracker({ pack, geolocation, onChange }) {
     if (watch === null) return;
     const { x, z, inside, outside, miles } = standing(pack, coords),
       { accuracy, heading } = coords;
+    // The first guess can be miles off, so wait for one that settles it.
+    if (!found && accuracy > (inside ? VAGUE : outside))
+      return report(SEARCHING);
     if (inside) {
       const arrived = !found;
       found = true;
+      clearTimeout(limit);
       at = {
         x,
         z,
@@ -78,8 +88,6 @@ export function tracker({ pack, geolocation, onChange }) {
       return report("", arrived);
     }
     at = null;
-    // The first guess can be miles off, so wait for one that settles it.
-    if (!found && accuracy >= outside) return report(SEARCHING);
     // Someone at home does not need a watch that costs power. A skier who only
     // strays beyond the map comes back.
     if (!found) stop();
@@ -87,13 +95,16 @@ export function tracker({ pack, geolocation, onChange }) {
       miles < 10 ? miles.toFixed(1) : Math.round(miles).toLocaleString("en-US");
     report(`Outside this mountain's map — ${away} mi away`);
   }
+  function giveUp(message) {
+    stop();
+    report(message);
+  }
   function fail({ code }) {
     if (watch === null) return;
     const refused = code === 1;
     // A gap in the signal keeps the last place.
     if (found && !refused) return;
-    stop();
-    report(refused ? BLOCKED : LOST);
+    giveUp(refused ? BLOCKED : LOST);
   }
   return {
     toggle() {
@@ -106,6 +117,7 @@ export function tracker({ pack, geolocation, onChange }) {
         maximumAge: 5000,
         timeout: 30000,
       });
+      limit = setTimeout(giveUp, PATIENCE, LOST);
       report(SEARCHING);
     },
     stop,
@@ -137,10 +149,10 @@ export function visitor(svg, { height, radius }) {
       at.x + Math.sin(angle) * distance,
       at.z - Math.cos(angle) * distance,
     );
-  /** Fills a shape, or hides it when a part of it is behind the camera. */
+  /** Fills a shape. Points behind the camera have no place, so it skips them. */
   function outline(shape, points, project) {
-    const spots = points.map(project),
-      seen = spots.length > 0 && !spots.some(([, , behind]) => behind);
+    const spots = points.map(project).filter(([, , behind]) => !behind),
+      seen = spots.length > 2;
     shape.toggleAttribute("hidden", !seen);
     if (seen)
       shape.setAttribute(

@@ -594,10 +594,19 @@ test("acres that a report leaves empty or gets wrong are left out", () => {
     openAcres: 120,
     totalAcres: 300,
   });
-  for (const words of ["Open Acres", "Open Acres: n/a", "Acres: 40"])
+  for (const words of [
+    "Open Acres",
+    "Open Acres: n/a",
+    "Acres: 40",
+    "Open Acres: 45%",
+    "Open Acres</p><p>24 Hour Snowfall</p><p>3",
+  ])
     assert.equal(read(words), null, words);
   assert.deepEqual(read("Open Acres: 300/120"), { openAcres: 300 });
   assert.equal(readAcres("<p>Open Acres 40</p>", {}), null);
+  // "Total Acreage" holds the open part only in front of the total.
+  const bretton = sources.find((s) => s.slug === "bretton-woods");
+  assert.equal(readAcres("<p>Total Acreage 466.3</p>", bretton), null);
 });
 
 test("the tables that Mt. Bachelor offers to programs are read as they are", () => {

@@ -2092,7 +2092,7 @@ export const sources = [
       },
     ],
     snow: { base: "Base Depth", fresh: "24 Hour Snowfall", before: ["fresh"] },
-    acres: "Total Acreage",
+    acres: { label: "Total Acreage", both: true },
   },
   {
     slug: "cranmore",

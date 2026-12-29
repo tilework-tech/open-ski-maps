@@ -107,6 +107,31 @@ test("a first guess from far away that could still be on the map is not the last
   phone.say(fix(LAT, LON));
   assert.ok(last().at);
 });
+test("a guess that is miles wide is no arrival, even inside the map", () => {
+  const { phone, me, last } = track();
+  me.toggle();
+  phone.say(fix(LAT, LON, { accuracy: 20000 }));
+  assert.deepEqual([last().on, last().at, last().arrived], [true, null, false]);
+  phone.say(fix(42.3601, -71.0589));
+  assert.equal(last().on, false);
+  assert.equal(phone.watches.size, 0);
+});
+test("a search that finds nothing exact ends by itself", (t) => {
+  t.mock.timers.enable({ apis: ["setTimeout"] });
+  const { phone, me, last } = track();
+  me.toggle();
+  phone.say(fix(LAT, LON, { accuracy: 50000 }));
+  t.mock.timers.tick(60000);
+  assert.equal(phone.watches.size, 0);
+  assert.equal(last().on, false);
+  assert.match(last().message, /could not/i);
+  // A visitor who was found is followed for as long as they like.
+  me.toggle();
+  phone.say(fix(LAT, LON));
+  t.mock.timers.tick(3600000);
+  assert.equal(phone.watches.size, 1);
+  assert.ok(last().at);
+});
 test("a skier who leaves the map loses the dot and gets it back", () => {
   const { phone, me, last } = track();
   me.toggle();
@@ -139,11 +164,4 @@ test("a refusal and a lost signal say so", () => {
   gap.phone.fail(2);
   assert.ok(gap.last().at);
   assert.equal(gap.phone.watches.size, 1);
-});
-test("leaving the map ends the watch", () => {
-  const { phone, me } = track();
-  me.toggle();
-  me.stop();
-  assert.equal(phone.watches.size, 0);
-  me.stop();
 });
