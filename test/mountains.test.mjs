@@ -33,7 +33,9 @@ for (const slug of slugs) {
         lift.archetype === "carpet" ||
         lift.surface === "rope" ||
         (lift.archetype === "surface" && Math.hypot(u - x, v - z) < 100);
-      assert.ok(high - low > (flat ? -2 : 5), lift.name);
+      // Wapiti is a one-way platter along the China Bowl ridge, rising only 2 m.
+      const traverse = slug === "vail" && lift.id === "95469496";
+      assert.ok(high - low > (flat ? -2 : traverse ? 0 : 5), lift.name);
     }
   });
 }

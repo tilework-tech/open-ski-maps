@@ -1,0 +1,113 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Beaver Creek Resort",
+  "slug": "beaver-creek",
+  "region": "Rocky Mountains",
+  "state": "Colorado",
+  "country": "US",
+  "center": [
+    39.5998,
+    -106.5305
+  ],
+  "website": "https://www.beavercreek.com/",
+  "navigation": true,
+  "weather": {
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/GJT/169,118/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KEGE/observations?limit=240",
+      "label": "NWS GJT and Eagle County Regional"
+    }
+  },
+  "areas": [
+    {
+      "name": "Beaver Creek Village",
+      "coordinates": [
+        39.6027,
+        -106.517
+      ]
+    },
+    {
+      "name": "Spruce Saddle",
+      "place": "Spruce Saddle Lodge"
+    },
+    {
+      "name": "Birds of Prey",
+      "coordinates": [
+        39.5859,
+        -106.5252
+      ]
+    },
+    {
+      "name": "Rose Bowl",
+      "coordinates": [
+        39.5889,
+        -106.4968
+      ]
+    },
+    {
+      "name": "McCoy Park",
+      "coordinates": [
+        39.5993,
+        -106.5466
+      ]
+    },
+    {
+      "name": "Bachelor Gulch",
+      "coordinates": [
+        39.6227,
+        -106.5417
+      ]
+    },
+    {
+      "name": "Arrowhead",
+      "coordinates": [
+        39.6326,
+        -106.5627
+      ]
+    },
+    {
+      "name": "Riverfront",
+      "coordinates": [
+        39.6331,
+        -106.525
+      ]
+    }
+  ],
+  "lodges": {
+    "37378015": {
+      "url": "https://www.beavercreek.com/"
+    },
+    "238572975": {
+      "url": "https://www.beavercreek.com/"
+    },
+    "238608963": {
+      "url": "https://www.beavercreek.com/"
+    },
+    "1294854713": {
+      "url": "https://www.beavercreek.com/"
+    },
+    "1327093420": {
+      "url": "https://www.beavercreek.com/"
+    },
+    "1353204499": {
+      "url": "https://www.beavercreek.com/"
+    }
+  },
+  "lifts": {
+    "238752119": {
+      "transfer": true
+    },
+    "842879768": {
+      "name": "McCoy Park Express Lift"
+    }
+  },
+  "trails": {
+    "1324864734": {
+      "lit": false
+    }
+  },
+  "nightSkiing": {
+    "available": false,
+    "source": "Beaver Creek Basecamp FAQ says the resort does not offer night skiing"
+  }
+}

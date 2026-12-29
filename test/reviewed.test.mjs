@@ -306,6 +306,9 @@ const counts = [
   ["wisp", 34, 12, 0, 281, 3],
   ["woods-valley", 19, 2, 0, 11, 4],
   ["yawgoo-valley", 14, 4, 0, 76, 3],
+  ["vail", 321, 32, 0, 80, 0],
+  ["beaver-creek", 249, 25, 0, 89, 0],
+  ["keystone", 206, 19, 27, 66, 0],
   ["breckenridge", 262, 35, 0, 115, 4],
   ["snowbird", 214, 14, 1, 150, 6],
   ["jackson-hole", 184, 17, 0, 92, 5],
@@ -515,6 +518,19 @@ const lifts = {
   "mount-evergreen": [["Skyline T-Bar Lift", { surface: "t-bar" }]],
   "northern-lights-ski-club": [["Northern Lights T-Bar", { surface: "t-bar" }]],
   "ski-lakeridge": [["Rieky’s Express", { archetype: "six" }]],
+  vail: [
+    ["Gopher Hill Lift", { archetype: "triple", retired: false }],
+    ["Game Creek Express Lift", { archetype: "six" }],
+    ["Eagle Bahn Gondola", { archetype: "gondola", seats: 12 }],
+  ],
+  "beaver-creek": [
+    ["Centennial Express Lift", { archetype: "chondola" }],
+    ["Riverfront Express Gondola", { transfer: true }],
+  ],
+  keystone: [
+    ["Bergman Express", { archetype: "six" }],
+    ["Outpost Gondola", { archetype: "gondola", transfer: true }],
+  ],
   breckenridge: [
     ["BreckConnect Gondola", { archetype: "gondola", seats: 8 }],
     ["Imperial SuperChair", { archetype: "quad", detachable: true }],
@@ -604,6 +620,7 @@ const outlines = {
   "mount-pakenham-ski-hill": 12,
   "mont-villa-saguenay": 1,
   "uplands-ski-centre": 1,
+  vail: 1,
   breckenridge: 21,
   snowbird: 7,
 };
@@ -963,8 +980,8 @@ const warnings = {
   "jackson-hole": /Gates only · Unpatrolled/,
 };
 
-test("302 mountains are live, and each has its own pack folder", () => {
-  assert.equal(live.length, 302);
+test("305 mountains are live, and each has its own pack folder", () => {
+  assert.equal(live.length, 305);
   assert.deepEqual(live.map((m) => m.slug).sort(), [...slugs].sort());
   assert.deepEqual(
     [...counts.map(([slug]) => slug), "killington"].sort(),

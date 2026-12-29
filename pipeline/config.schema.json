@@ -122,7 +122,7 @@
     },
     "lifts": {
       "type": "object",
-      "description": "Changes by OSM way ID. null removes the lift",
+      "description": "Changes by OSM way ID. null removes the lift. Set retired to false only to correct a verified active lift tagged abandoned",
       "additionalProperties": {
         "type": ["object", "null"]
       }

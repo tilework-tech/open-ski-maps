@@ -309,7 +309,7 @@ export function buildLayers({
   for (const t of trails) if (!t.area) Object.assign(t, along(t.path));
 
   for (const e of ways.values()) {
-    if (!isLift(e) || !member.has(e)) continue;
+    if (!isLift(e, config) || !member.has(e)) continue;
     const t = e.tags,
       path = line(e.geometry);
     // Cabin rails inside a station are tagged like lifts.

@@ -110,7 +110,7 @@ Checked 2026-12-29.
 
 ### Allowed and wired
 
-145 mapped mountains.
+148 mapped mountains.
 
 | Provider | Mountains | Basis | Terms | Ask |
 | --- | --- | --- | --- | --- |
@@ -191,7 +191,7 @@ Checked 2026-12-29.
 | Poley Mountain | poley-mountain | robots.txt allows the page. The site publishes no website terms. | None found | [Contact](https://www.poleymountain.com/contact-us/) |
 | Ski Wentworth | ski-wentworth | robots.txt allows the page. The site publishes no website terms. | None found | [Contact](https://www.skiwentworth.ca/contact-us-group) |
 | Sugarloaf Provincial Park | sugarloaf-provincial-park | robots.txt allows the page. The site publishes no website terms. | None found | [Contact](https://parcsugarloafpark.ca/contact/) |
-| Vail Resorts (Epic) | attitash, big-boulder-ski-resort-area, boston-mills, brandywine, breckenridge, crotched-mountain, hidden-valley, hunter-mountain, jack-frost, laurel-mountain, liberty, mount-snow, mount-sunapee, okemo, park-city, roundtop, seven-springs, stowe, whitetail, wildcat | The report page is public and robots.txt allows it. The website terms restrict automated reading or reuse. Only facts and a short, credited excerpt are kept. | [Terms](https://www.epicpass.com/policies) | [Contact](https://www.vailresorts.com/) |
+| Vail Resorts (Epic) | attitash, beaver-creek, big-boulder-ski-resort-area, boston-mills, brandywine, breckenridge, crotched-mountain, hidden-valley, hunter-mountain, jack-frost, keystone, laurel-mountain, liberty, mount-snow, mount-sunapee, okemo, park-city, roundtop, seven-springs, stowe, vail, whitetail, wildcat | The report page is public and robots.txt allows it. The website terms restrict automated reading or reuse. Only facts and a short, credited excerpt are kept. | [Terms](https://www.epicpass.com/policies) | [Contact](https://www.vailresorts.com/) |
 | Alterra Mountain Company (Ikon) | deer-valley, mammoth-mountain | Mammoth and Deer Valley publish public reports through Mountain Powder. The feeds require no key and robots.txt allows them. The website terms restrict automated reading or reuse. | [Terms](https://www.alterramtn.co/en/terms-of-use) | [Contact](https://www.alterramtnco.com/) |
 | Mt. Bachelor (POWDR) | mt-bachelor | The report page offers these addresses to programs. The website terms restrict automated reading. Only facts are kept. | [Terms](https://www.powdr.com/terms/) | [Contact](https://www.mtbachelor.com/culture/community/contact-us/) |
 | Boyne Resorts | big-sky, loon, pleasant-mountain, sugarloaf, sunday-river | The report page is public and robots.txt allows it. The website terms restrict automated reading or reuse. Only facts and a short, credited excerpt are kept. | [Terms](https://www.boyneresorts.com/terms-and-conditions) | [Contact](https://www.boyneresorts.com/) |

@@ -16,6 +16,7 @@ import { readNotes, readSnow, readStatus } from "../pipeline/live/ops/read.mjs";
 import { matchFeatures } from "../pipeline/live/ops/match.mjs";
 import { refresh } from "../pipeline/live/ops/refresh.mjs";
 import { robots } from "../pipeline/live/ops/robots.mjs";
+import { load } from "./packs.mjs";
 import { sources } from "../pipeline/live/ops/sources.mjs";
 
 // A small resort website on this computer. Each test adds its own pages.
@@ -409,6 +410,34 @@ test("the Vail feed gives status, grooming and snow", () => {
   // The second page is a bonus. Without it the status still counts.
   assert.equal(readSnow(page, stowe, {}), null);
 });
+
+for (const [slug, liftName, liftId, trailName, trailId] of [
+  ["vail", "Mountaintop Express #4", "95407543", "China Spur", "191585287"],
+  [
+    "beaver-creek",
+    "Centennial Express: Chair 6",
+    "37378014",
+    "Saddleridge Skiway",
+    "286434968",
+  ],
+  ["keystone", "Bergman Express", "868873488", "Jackwacker", "685991897"],
+]) {
+  test(slug + " applies the report to the right lift and run", () => {
+    const source = sources.find((s) => s.slug === slug);
+    const report = {
+      Lifts: [{ Name: liftName, Status: 1 }],
+      GroomingAreas: [{ Trails: [{ Name: trailName, IsOpen: false }] }],
+    };
+    const page = `<script>FR.TerrainStatusFeed = ${JSON.stringify(report)};</script>`;
+    const { status } = matchFeatures(
+      readStatus(page, source),
+      load(slug),
+      source.aliases,
+    );
+    assert.equal(status.get(liftId), true);
+    assert.equal(status.get(trailId), false);
+  });
+}
 
 test("resorts that share a Vail page each take their own area", () => {
   const area = (Name) => ({

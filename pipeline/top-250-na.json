@@ -69,7 +69,8 @@
     },
     {
       "rank": 5,
-      "status": "next",
+      "slug": "vail",
+      "status": "live",
       "name": "Vail",
       "state": "CO",
       "country": "US",
@@ -115,7 +116,8 @@
     },
     {
       "rank": 8,
-      "status": "next",
+      "slug": "beaver-creek",
+      "status": "live",
       "name": "Beaver Creek Resort (Arrowhead Mountain)",
       "state": "CO",
       "country": "US",
@@ -207,7 +209,8 @@
     },
     {
       "rank": 14,
-      "status": "next",
+      "slug": "keystone",
+      "status": "live",
       "name": "Keystone",
       "state": "CO",
       "country": "US",

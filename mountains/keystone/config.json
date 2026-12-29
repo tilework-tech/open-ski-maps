@@ -1,0 +1,93 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Keystone",
+  "slug": "keystone",
+  "region": "Rocky Mountains",
+  "state": "Colorado",
+  "country": "US",
+  "center": [
+    39.5718,
+    -105.9336
+  ],
+  "website": "https://www.keystoneresort.com/",
+  "navigation": true,
+  "weather": {
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/BOU/30,57/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KLXV/observations?limit=240",
+      "label": "NWS BOU and Leadville, Lake County Airport"
+    }
+  },
+  "lifts": {
+    "258685915": null,
+    "103287821": {
+      "transfer": true
+    }
+  },
+  "lodges": {
+    "173930812": {
+      "url": "https://www.keystoneresort.com/"
+    },
+    "173933600": {
+      "url": "https://www.keystoneresort.com/"
+    },
+    "173935301": {
+      "url": "https://www.keystoneresort.com/"
+    },
+    "173935302": {
+      "url": "https://www.keystoneresort.com/"
+    }
+  },
+  "areas": [
+    {
+      "name": "River Run",
+      "coordinates": [
+        39.6058,
+        -105.9414
+      ]
+    },
+    {
+      "name": "Mountain House",
+      "place": "Mountain House Lodge"
+    },
+    {
+      "name": "Dercum Mountain",
+      "place": "Summit House"
+    },
+    {
+      "name": "North Peak",
+      "place": "Timber Ridge Lodge"
+    },
+    {
+      "name": "The Outback",
+      "coordinates": [
+        39.5452,
+        -105.9201
+      ]
+    },
+    {
+      "name": "Bergman Bowl",
+      "coordinates": [
+        39.5634,
+        -105.9147
+      ]
+    }
+  ],
+  "routes": {
+    "1249353902": {
+      "kind": "hike"
+    },
+    "1249353903": {
+      "kind": "hike"
+    },
+    "1249353904": {
+      "kind": "hike"
+    },
+    "1249353905": {
+      "kind": "hike"
+    },
+    "1562095787": {
+      "kind": "hike"
+    }
+  }
+}

@@ -1,0 +1,289 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "keystone-colorado",
+  "slug": "keystone",
+  "name": "Keystone",
+  "region": "Rocky Mountains",
+  "state": "Colorado",
+  "country": "US",
+  "website": "https://www.keystoneresort.com/",
+  "center": [
+    39.5718,
+    -105.9336
+  ],
+  "bounds": [
+    -105.99179,
+    39.52677,
+    -105.87541,
+    39.61683
+  ],
+  "timezone": "America/Denver",
+  "projection": {
+    "origin": [
+      39.5718,
+      -105.9336
+    ],
+    "metersPerDegree": [
+      111027.5,
+      85924.9
+    ]
+  },
+  "radius_m": 5000,
+  "elevation": {
+    "summit_m": 3803,
+    "base_m": 2829
+  },
+  "stats": {
+    "lifts": 19,
+    "trails": 206,
+    "vertical_m": 974,
+    "trailLength_km": 134.1,
+    "easy": 59,
+    "intermediate": 59,
+    "advanced": 77,
+    "expert": 11,
+    "glades": 32,
+    "lit": 27,
+    "longestRun_m": 3820
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit runs"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1001,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 2560,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1001,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 1
+    },
+    "navigation": {
+      "file": "navigation.bin",
+      "size": 1001,
+      "type": "uint8",
+      "planes": 2
+    }
+  },
+  "areas": [
+    {
+      "name": "River Run",
+      "point": [
+        -670,
+        -3775
+      ]
+    },
+    {
+      "name": "Mountain House",
+      "point": [
+        -1818,
+        -3634
+      ]
+    },
+    {
+      "name": "Dercum Mountain",
+      "point": [
+        -696,
+        -853
+      ]
+    },
+    {
+      "name": "North Peak",
+      "point": [
+        181,
+        1366
+      ]
+    },
+    {
+      "name": "The Outback",
+      "point": [
+        1160,
+        2953
+      ]
+    },
+    {
+      "name": "Bergman Bowl",
+      "point": [
+        1624,
+        933
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Keystone",
+      "icon": "peak",
+      "target": [
+        -679,
+        -733
+      ],
+      "elevation_m": 3433,
+      "eye": [
+        -3228,
+        1535,
+        -3755
+      ],
+      "width_m": 9071
+    },
+    {
+      "name": "Mountain House Lodge",
+      "icon": "camera",
+      "target": [
+        -1701,
+        -3497
+      ],
+      "eye": [
+        -750,
+        520,
+        -872
+      ],
+      "labels": [
+        "173930812",
+        "17143975",
+        "17143983",
+        "258685059",
+        "258685060",
+        "258685061"
+      ],
+      "readout": [
+        -1818,
+        -3634
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        2400,
+        -400
+      ],
+      "eye": [
+        1485,
+        900,
+        212
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        -2,
+        1
+      ],
+      "eye": [
+        0,
+        10200,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 9827
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        39.57607,
+        -105.90826
+      ],
+      "elevation_m": 3803
+    },
+    "base": {
+      "coordinates": [
+        39.60465,
+        -105.95674
+      ],
+      "elevation_m": 2829
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/BOU/30,57/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KLXV/observations?limit=240",
+      "label": "NWS BOU and Leadville, Lake County Airport"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Forest gaps filled from ESA WorldCover 2021 v200",
+      "url": "https://esa-worldcover.org/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS",
+      "url": "https://registry.opendata.aws/terrain-tiles/"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS BOU and Leadville, Lake County Airport",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-29T21:37:45.258Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-29T21:33:06Z",
+    "elevation": [
+      "CO_ParkFremontCuster_2018_C21 0%",
+      "CO_Central_Western_2016 100%"
+    ],
+    "warnings": [
+      "0.2% of the forest map comes from ESA WorldCover, because Meta canopy data is missing there"
+    ]
+  },
+  "backcountry": {
+    "available": true,
+    "because": [
+      "a continuous slope of 758 m and 276 ha off the runs"
+    ]
+  },
+  "files": {
+    "weather": "weather.json",
+    "navigation": "navigation.json"
+  }
+}
