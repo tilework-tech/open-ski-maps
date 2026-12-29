@@ -581,6 +581,7 @@
         "brandywine",
         "breckenridge",
         "crotched-mountain",
+        "heavenly",
         "hidden-valley",
         "hunter-mountain",
         "jack-frost",
@@ -595,6 +596,7 @@
         "seven-springs",
         "stowe",
         "vail",
+        "whistler-blackcomb",
         "whitetail",
         "wildcat"
       ],
@@ -631,7 +633,7 @@
     "alterra-key": {
       "name": "Alterra Mountain Company, keyed reports",
       "status": "partner",
-      "mountains": ["blue-mountain", "sugarbush"],
+      "mountains": ["blue-mountain", "palisades-tahoe", "sugarbush"],
       "basis": "The page loads its status by script from a feed service, and names no address there that answers without a key.",
       "terms": "https://www.alterramtn.co/en/terms-of-use",
       "contact": "https://www.alterramtnco.com/"
@@ -1127,6 +1129,13 @@
       "mountains": ["mount-southington"],
       "basis": "robots.txt answers with an error, so its rules are unknown.",
       "contact": "https://mountsouthington.com/"
+    },
+    "lake-louise": {
+      "name": "Lake Louise Ski Area",
+      "status": "blocked",
+      "mountains": ["lake-louise"],
+      "basis": "The status host answers for robots.txt with its own web page, so its rules are unknown.",
+      "contact": "https://www.skilouise.com/contact-us/"
     },
     "station-touristique-baie-des-sables": {
       "name": "Station touristique Baie-des-Sables",
@@ -2086,6 +2095,22 @@
       "mountains": ["telluride"],
       "basis": "The public snow report lists lift and trail status. Robots.txt allows the page. No separate website terms were linked.",
       "contact": "https://tellurideskiresort.com/contact/"
+    },
+    "banff-sunshine": {
+      "name": "Banff Sunshine Village",
+      "status": "wired",
+      "mountains": ["banff-sunshine"],
+      "basis": "robots.txt allows the page. The published terms do not limit automated reading or reuse of the report.",
+      "terms": "https://www.skibanff.com/safety-policies/resort-policies",
+      "contact": "https://www.skibanff.com/the-mountain/about/contact-us"
+    },
+    "sun-peaks": {
+      "name": "Sun Peaks Resort",
+      "status": "wired",
+      "mountains": ["sun-peaks"],
+      "basis": "robots.txt allows the page. The published terms do not limit automated reading or reuse of the report.",
+      "terms": "https://www.sunpeaksresort.com/terms-of-use",
+      "contact": "https://www.sunpeaksresort.com/contact-us"
     },
     "snowbird": {
       "name": "Snowbird",

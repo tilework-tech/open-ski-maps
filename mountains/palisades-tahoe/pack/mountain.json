@@ -1,0 +1,297 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "palisades-tahoe-california",
+  "slug": "palisades-tahoe",
+  "name": "Palisades Tahoe",
+  "region": "Sierra Nevada",
+  "state": "California",
+  "country": "US",
+  "website": "https://www.palisadestahoe.com/",
+  "center": [
+    39.17,
+    -120.2521
+  ],
+  "bounds": [
+    -120.31574,
+    39.12046,
+    -120.18846,
+    39.21954
+  ],
+  "timezone": "America/Los_Angeles",
+  "projection": {
+    "origin": [
+      39.17,
+      -120.2521
+    ],
+    "metersPerDegree": [
+      111019.8,
+      86418.8
+    ]
+  },
+  "radius_m": 5500,
+  "elevation": {
+    "summit_m": 2736,
+    "base_m": 1889
+  },
+  "stats": {
+    "lifts": 43,
+    "trails": 282,
+    "vertical_m": 847,
+    "trailLength_km": 129.5,
+    "easy": 48,
+    "intermediate": 107,
+    "advanced": 94,
+    "expert": 33,
+    "glades": 13,
+    "lit": 0,
+    "longestRun_m": 3498
+  },
+  "nightSkiing": {
+    "available": null
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1101,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 2816,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1101,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 1
+    },
+    "navigation": {
+      "file": "navigation.bin",
+      "size": 1101,
+      "type": "uint8",
+      "planes": 2
+    }
+  },
+  "areas": [
+    {
+      "name": "Olympic Valley",
+      "point": [
+        1427,
+        -2867
+      ]
+    },
+    {
+      "name": "Alpine Meadows",
+      "point": [
+        1153,
+        610
+      ]
+    },
+    {
+      "name": "High Camp",
+      "point": [
+        -766,
+        -2780
+      ]
+    },
+    {
+      "name": "Gold Coast",
+      "point": [
+        -1170,
+        -2117
+      ]
+    },
+    {
+      "name": "KT-22",
+      "point": [
+        856,
+        -1458
+      ]
+    },
+    {
+      "name": "Granite Chief",
+      "point": [
+        -2656,
+        -2984
+      ]
+    },
+    {
+      "name": "Ward Peak",
+      "point": [
+        335,
+        2134
+      ]
+    },
+    {
+      "name": "Sherwood",
+      "point": [
+        1326,
+        2247
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Palisades Tahoe",
+      "icon": "peak",
+      "target": [
+        1051,
+        -1097
+      ],
+      "elevation_m": 2414,
+      "eye": [
+        3429,
+        1612,
+        -3909
+      ],
+      "width_m": 9304
+    },
+    {
+      "name": "Alpine Lodge",
+      "icon": "camera",
+      "target": [
+        1034,
+        745
+      ],
+      "eye": [
+        758,
+        520,
+        -865
+      ],
+      "labels": [
+        "452732179",
+        "10481191",
+        "10481193",
+        "31484135",
+        "31484607",
+        "31484763",
+        "187210721",
+        "187210722"
+      ],
+      "readout": [
+        1153,
+        610
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        -3100,
+        -3300
+      ],
+      "eye": [
+        -691,
+        900,
+        -1331
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        -3,
+        4
+      ],
+      "eye": [
+        0,
+        10200,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 10079
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        39.19825,
+        -120.28698
+      ],
+      "elevation_m": 2736
+    },
+    "base": {
+      "coordinates": [
+        39.19652,
+        -120.22905
+      ],
+      "elevation_m": 1889
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/STO/88,88/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KTRK/observations?limit=240",
+      "label": "NWS STO and Truckee Tahoe Airport"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS",
+      "url": "https://registry.opendata.aws/terrain-tiles/"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS STO and Truckee Tahoe Airport",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-29T23:41:07.372Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-29T23:39:49Z",
+    "elevation": [
+      "CA_SierraNevada_B22 100%"
+    ],
+    "warnings": []
+  },
+  "backcountry": {
+    "available": true,
+    "because": [
+      "2 mapped ski routes, up to 582 m of descent",
+      "a continuous slope of 660 m and 522 ha off the runs"
+    ]
+  },
+  "files": {
+    "weather": "weather.json",
+    "navigation": "navigation.json"
+  }
+}

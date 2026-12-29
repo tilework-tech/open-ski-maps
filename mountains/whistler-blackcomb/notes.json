@@ -1,0 +1,42 @@
+[
+  {
+    "id": "whistler-blackcomb-1",
+    "targetType": "lift",
+    "targetId": "32775430",
+    "title": "Part of Whistler Peak is closed",
+    "body": "Whistler Bowl, West Cirque and their entrances are closed for the 2026–27 season after rockslides on Whistler Peak. The map marks the closed runs that OpenStreetMap has. Read the resort’s signs and closures before you ski here.",
+    "category": "hazard",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-29T22:00:00Z"
+  },
+  {
+    "id": "whistler-blackcomb-2",
+    "targetType": "lift",
+    "targetId": "29473069",
+    "title": "Beyond the boundary",
+    "body": "The Spearhead, Fissile and Singing Pass lines are outside the ski area, on glaciers and avalanche terrain in Garibaldi Provincial Park. Nobody patrols or controls them. Read the Avalanche Canada forecast at avalanche.ca, and carry a transceiver, probe and shovel.",
+    "category": "access",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-29T22:00:00Z"
+  },
+  {
+    "id": "whistler-blackcomb-3",
+    "targetType": "lift",
+    "targetId": "32774598",
+    "title": "A link between two mountains",
+    "body": "The Peak 2 Peak Gondola runs level between Roundhouse Lodge and Rendezvous Lodge. Skiers board at both ends.",
+    "category": "tip",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-29T22:00:00Z"
+  },
+  {
+    "id": "whistler-blackcomb-4",
+    "targetType": "trail",
+    "targetId": "1167250476",
+    "title": "Slopes from a coarse model",
+    "body": "1 m lidar covers only the valley here. Most slopes come from a 30 m ground model, which smooths over small cliffs and gullies. The real ground can be much steeper than the map shows.",
+    "category": "hazard",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-29T22:00:00Z"
+  }
+]

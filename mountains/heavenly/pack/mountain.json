@@ -1,0 +1,298 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "heavenly-california-nevada",
+  "slug": "heavenly",
+  "name": "Heavenly Mountain Resort",
+  "region": "Sierra Nevada",
+  "state": "California / Nevada",
+  "country": "US",
+  "website": "https://www.skiheavenly.com/",
+  "center": [
+    38.9397,
+    -119.912
+  ],
+  "bounds": [
+    -119.9639,
+    38.89917,
+    -119.8601,
+    38.98023
+  ],
+  "timezone": "America/Los_Angeles",
+  "projection": {
+    "origin": [
+      38.9397,
+      -119.912
+    ],
+    "metersPerDegree": [
+      111015.4,
+      86700
+    ]
+  },
+  "radius_m": 4500,
+  "elevation": {
+    "summit_m": 3049,
+    "base_m": 1915
+  },
+  "stats": {
+    "lifts": 23,
+    "trails": 168,
+    "vertical_m": 1134,
+    "trailLength_km": 99.4,
+    "easy": 19,
+    "intermediate": 75,
+    "advanced": 40,
+    "expert": 29,
+    "glades": 52,
+    "lit": 0,
+    "longestRun_m": 3726
+  },
+  "nightSkiing": {
+    "available": null
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 901,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 2304,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 901,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 1
+    },
+    "navigation": {
+      "file": "navigation.bin",
+      "size": 901,
+      "type": "uint8",
+      "planes": 2
+    }
+  },
+  "areas": [
+    {
+      "name": "California Base",
+      "point": [
+        -2457,
+        540
+      ]
+    },
+    {
+      "name": "Heavenly Village",
+      "point": [
+        -2660,
+        -1899
+      ]
+    },
+    {
+      "name": "Tamarack",
+      "point": [
+        170,
+        366
+      ]
+    },
+    {
+      "name": "Sky Express",
+      "point": [
+        831,
+        2478
+      ]
+    },
+    {
+      "name": "East Peak",
+      "point": [
+        1342,
+        -243
+      ]
+    },
+    {
+      "name": "Mott Canyon",
+      "point": [
+        2066,
+        765
+      ]
+    },
+    {
+      "name": "Stagecoach Base",
+      "point": [
+        2278,
+        -2377
+      ]
+    },
+    {
+      "name": "Boulder Base",
+      "point": [
+        1805,
+        -2899
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Heavenly Mountain Resort",
+      "icon": "peak",
+      "target": [
+        710,
+        830
+      ],
+      "elevation_m": 2618,
+      "eye": [
+        -1084,
+        1612,
+        -5086
+      ],
+      "width_m": 6944
+    },
+    {
+      "name": "California Lodge",
+      "icon": "camera",
+      "target": [
+        -2419,
+        716
+      ],
+      "eye": [
+        -240,
+        520,
+        -1125
+      ],
+      "labels": [
+        "38796500",
+        "313466491",
+        "313466562",
+        "313466574",
+        "313466746",
+        "1575986158"
+      ],
+      "readout": [
+        -2457,
+        540
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        2500,
+        900
+      ],
+      "eye": [
+        1484,
+        900,
+        221
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        4,
+        -2
+      ],
+      "eye": [
+        0,
+        10200,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 7523
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        38.92321,
+        -119.89767
+      ],
+      "elevation_m": 3049
+    },
+    "base": {
+      "coordinates": [
+        38.95666,
+        -119.94246
+      ],
+      "elevation_m": 1915
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/REV/37,80/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KTVL/observations?limit=240",
+      "label": "NWS REV and South Lake Tahoe Airport"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS",
+      "url": "https://registry.opendata.aws/terrain-tiles/"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS REV and South Lake Tahoe Airport",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-29T23:40:48.412Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-29T23:38:51Z",
+    "elevation": [
+      "NV_USFSR4_D23 5%",
+      "CA_SierraNevada_B22 70%",
+      "NV_WestCentral_EarthMRI_2020_D20 25%",
+      "NV_Reno_Carson_QL1_2017 0%"
+    ],
+    "warnings": []
+  },
+  "backcountry": {
+    "available": true,
+    "because": [
+      "6 reviewed exits or hazards",
+      "a continuous slope of 1107 m and 1019 ha off the runs"
+    ]
+  },
+  "files": {
+    "weather": "weather.json",
+    "navigation": "navigation.json"
+  }
+}

@@ -306,7 +306,7 @@ async function build() {
           return [];
         })
       : [],
-    load("elevation", [frame.bounds, config.country, config.state], () =>
+    load("surveys", [frame.bounds, config.country, config.state], () =>
       elevationSources(frame, config),
     ),
     load("canopy", frame.bounds, () => canopyTiles(frame)),
@@ -352,6 +352,8 @@ async function build() {
     })),
     seamless: sources.seamless,
     terrarium: sources.terrarium,
+    // Where the map's own ground is the national model, its horizon must match.
+    farModels: config.country === "CA" ? sources.seamless : [],
     farTiles: terrariumTiles(far.bounds, 11),
     farRadius: FAR_RADIUS,
     farSpacing: FAR_SPACING,
@@ -390,6 +392,7 @@ async function build() {
     "stations",
     [
       config.weather,
+      config.timezone,
       config.country,
       view.top,
       view.bottom,

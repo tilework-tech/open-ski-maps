@@ -1,0 +1,4 @@
+[
+{"id":"lake-louise-1","targetType":"lift","targetId":"843637677","title":"Beyond the boundary","body":"The ground outside the ski area is in Banff National Park, with serious avalanche terrain. Parks Canada publishes the forecast for Banff, Yoho and Kootenay at avalanche.ca. Nobody patrols the ground beyond the ropes.","category":"access","author":"Open Ski Maps","createdAt":"2026-12-29T22:00:00Z"},
+{"id":"lake-louise-2","targetType":"lift","targetId":"883604040","title":"Slopes from a coarse model","body":"No open 1 m lidar covers this map. The slopes come from a 30 m ground model, which smooths over small cliffs and gullies. The real ground can be much steeper than the map shows.","category":"hazard","author":"Open Ski Maps","createdAt":"2026-12-29T22:00:00Z"}
+]

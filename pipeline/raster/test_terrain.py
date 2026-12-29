@@ -61,6 +61,7 @@ class Canopy(unittest.TestCase):
 class Projection(unittest.TestCase):
     grid = from_bounds(600000, 5100000, 600144, 5100144, 48, 48)
     crs = "EPSG:26910"
+    shape = (48, 48)
 
     def test_ned_fills_only_gaps_and_skips_bad_pixels_near_voids(self):
         sheet = np.full((48, 48), 1650.0, "f4")
@@ -72,6 +73,16 @@ class Projection(unittest.TestCase):
         self.assertTrue(np.isnan(ground[:, :7]).all())
         self.assertEqual(ground[18, 19], 1653)
         self.assertEqual(ground[18, 20], 1650)
+
+    def test_the_horizon_prefers_the_national_model_and_fills_its_gaps(self):
+        national = np.full((48, 48), 2000.0, "f4")
+        national[:, 24:] = np.nan
+        world = np.full((48, 48), 1900.0, "f4")
+        far = terrain.horizon([(national, self.grid, self.crs), (world, self.grid, self.crs)],
+                              self.grid, self.crs, self.shape)
+        self.assertEqual(far[24, 5], 2000)
+        self.assertEqual(far[24, 40], 1900)
+        self.assertTrue(np.isfinite(far).all())
 
     def test_zones_for_vermont_maine_and_new_zealand(self):
         self.assertEqual(terrain.utm(-72.8, 43.6), "EPSG:26918")

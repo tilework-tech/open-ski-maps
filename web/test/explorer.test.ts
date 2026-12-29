@@ -86,7 +86,7 @@ const byRegion = {
   Wyoming: 'jackson-hole',
   Montana: 'big-sky',
   Idaho: 'sun-valley',
-  California: 'mammoth-mountain',
+  California: 'heavenly mammoth-mountain palisades-tahoe',
   Washington: 'crystal-mountain',
   Oregon: 'mt-bachelor',
   Québec:
@@ -97,6 +97,8 @@ const byRegion = {
   'Nova Scotia': 'ben-eoin cape-smokey martock ski-wentworth',
   'Prince Edward Island': 'mark-arendz-provincial-ski-park-at-brookvale',
   'Newfoundland and Labrador': 'marble-mountain northern-lights-ski-club smokey-mountain-ski-club white-hills',
+  Alberta: 'banff-sunshine lake-louise',
+  'British Columbia': 'sun-peaks whistler-blackcomb',
 }
 test('regions hold all live maps between them', () => {
   expect(Object.values(regions)).toEqual(Object.keys(byRegion))
@@ -105,8 +107,8 @@ test('regions hold all live maps between them', () => {
     expect(live.map((m) => m.slug).sort()).toEqual(byRegion[name as keyof typeof byRegion].split(' '))
   }
   const listed = Object.values(byRegion).flatMap((slugs) => slugs.split(' '))
-  expect(listed).toHaveLength(308)
-  expect(selectMountains(MountainRegistry, { status: 'live' })).toHaveLength(308)
+  expect(listed).toHaveLength(314)
+  expect(selectMountains(MountainRegistry, { status: 'live' })).toHaveLength(314)
 })
 test('the site speaks of mountains everywhere, not of one coast', () => {
   for (const file of ['README.md', 'web/index.html', 'web/src/main.ts', 'web/docs.md', 'pack.schema.json'])
@@ -127,6 +129,7 @@ test('the table finds a mountain by its state or province, with or without accen
   expect(found('montana')).toEqual(['big-sky'])
   expect(found('idaho')).toEqual(['sun-valley'])
   expect(found('wyoming')).toEqual(['jackson-hole'])
+  expect(found('british columbia').sort()).toEqual(['sun-peaks', 'whistler-blackcomb'])
   expect(found('val saint-come')).toEqual(['station-touristique-val-saint-come'])
 })
 test.each([
@@ -139,6 +142,9 @@ test.each([
   ['burke', 'burke'],
   ['stowe', 'stowe'],
   ['breck', 'breckenridge'],
+  ['whistler', 'whistler-blackcomb'],
+  ['sunshine-village', 'banff-sunshine'],
+  ['alpine-meadows', 'palisades-tahoe'],
   ['jackson-hole-mountain-resort', 'jackson-hole'],
 ])('/m/%s finds %s', (address, slug) => {
   expect(findMountain(address)?.slug).toBe(slug)

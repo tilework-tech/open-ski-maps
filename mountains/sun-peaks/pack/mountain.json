@@ -1,0 +1,299 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "sun-peaks-british-columbia",
+  "slug": "sun-peaks",
+  "name": "Sun Peaks Resort",
+  "region": "Thompson Okanagan",
+  "state": "British Columbia",
+  "country": "CA",
+  "website": "https://www.sunpeaksresort.com/",
+  "center": [
+    50.8911,
+    -119.8939
+  ],
+  "bounds": [
+    -119.95786,
+    50.85065,
+    -119.82994,
+    50.93155
+  ],
+  "timezone": "America/Vancouver",
+  "projection": {
+    "origin": [
+      50.8911,
+      -119.8939
+    ],
+    "metersPerDegree": [
+      111247.3,
+      70361.9
+    ]
+  },
+  "radius_m": 4500,
+  "elevation": {
+    "summit_m": 2099,
+    "base_m": 1196
+  },
+  "stats": {
+    "lifts": 12,
+    "trails": 252,
+    "vertical_m": 903,
+    "trailLength_km": 167.5,
+    "easy": 78,
+    "intermediate": 79,
+    "advanced": 76,
+    "expert": 13,
+    "glades": 29,
+    "lit": 1,
+    "longestRun_m": 5058
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit runs"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 901,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 2304,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 901,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 30,
+      "cliffs": false,
+      "lidarShare": 0.0764
+    },
+    "navigation": {
+      "file": "navigation.bin",
+      "size": 901,
+      "type": "uint8",
+      "planes": 2
+    }
+  },
+  "areas": [
+    {
+      "name": "Sun Peaks Village",
+      "point": [
+        568,
+        733
+      ]
+    },
+    {
+      "name": "Sunburst",
+      "point": [
+        -1084,
+        -891
+      ]
+    },
+    {
+      "name": "Mount Tod",
+      "point": [
+        -1870,
+        -1060
+      ]
+    },
+    {
+      "name": "West Bowl",
+      "point": [
+        -2267,
+        -1555
+      ]
+    },
+    {
+      "name": "Sundance",
+      "point": [
+        1007,
+        -1233
+      ]
+    },
+    {
+      "name": "Mount Morrisey",
+      "point": [
+        640,
+        2620
+      ]
+    },
+    {
+      "name": "Orient Ridge",
+      "point": [
+        2033,
+        23
+      ]
+    },
+    {
+      "name": "Burfield Base",
+      "point": [
+        -1256,
+        1568
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Sun Peaks Resort",
+      "icon": "peak",
+      "target": [
+        -217,
+        -193
+      ],
+      "elevation_m": 1756,
+      "eye": [
+        2011,
+        1612,
+        4795
+      ],
+      "width_m": 7368
+    },
+    {
+      "name": "Village Day Lodge",
+      "icon": "camera",
+      "target": [
+        498,
+        567
+      ],
+      "eye": [
+        445,
+        520,
+        1060
+      ],
+      "labels": [
+        "85736406",
+        "85730823",
+        "85730829",
+        "85730856",
+        "85730860",
+        "258228924",
+        "1360222756"
+      ],
+      "readout": [
+        568,
+        733
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        -1500,
+        2100
+      ],
+      "eye": [
+        -160,
+        900,
+        -1491
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        -2,
+        4
+      ],
+      "eye": [
+        0,
+        10200,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 7982
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        50.90911,
+        -119.92836
+      ],
+      "elevation_m": 2099
+    },
+    "base": {
+      "coordinates": [
+        50.87544,
+        -119.91253
+      ],
+      "elevation_m": 1196
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Lidar from LidarBC. Contains information licensed under the Open Government Licence – British Columbia",
+      "url": "https://lidar.gov.bc.ca/",
+      "license": "OGL-BC-2.0"
+    },
+    {
+      "text": "Ground from NRCan MRDEM-30. Contains information licensed under the Open Government Licence – Canada",
+      "url": "https://open.canada.ca/data/en/dataset/18752265-bda3-498c-a4ba-9dfe68cb98da",
+      "license": "OGL-Canada-2.0"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS",
+      "url": "https://registry.opendata.aws/terrain-tiles/"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimates. Data Source: Environment and Climate Change Canada and NAV CANADA",
+      "url": "https://eccc-msc.github.io/open-data/en/licence/",
+      "license": "ECCC Data Services End-use Licence"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-29T23:41:35.064Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-29T23:39:49Z",
+    "elevation": [
+      "bc_082l081_xli1m_utm11_2021 8%",
+      "NRCan MRDEM 30 m 92%"
+    ],
+    "warnings": [
+      "1 m lidar covers 8% of the map, so all cliff flags are missing"
+    ]
+  },
+  "backcountry": {
+    "available": true,
+    "because": [
+      "a continuous slope of 452 m and 64 ha off the runs"
+    ]
+  },
+  "files": {
+    "weather": "weather.json",
+    "navigation": "navigation.json"
+  }
+}

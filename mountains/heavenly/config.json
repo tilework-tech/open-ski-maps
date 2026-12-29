@@ -1,0 +1,198 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Heavenly Mountain Resort",
+  "slug": "heavenly",
+  "region": "Sierra Nevada",
+  "state": "California / Nevada",
+  "country": "US",
+  "center": [
+    38.9397,
+    -119.912
+  ],
+  "website": "https://www.skiheavenly.com/",
+  "lifts": {
+    "313466728": null,
+    "313466515": {
+      "seats": 3,
+      "archetype": "triple"
+    },
+    "313466746": {
+      "seats": 2,
+      "archetype": "double"
+    }
+  },
+  "markers": [
+    {
+      "id": "3194456654",
+      "kind": "exit",
+      "name": "The Beach Gate",
+      "featured": true,
+      "coordinates": [
+        38.92075,
+        -119.90065
+      ],
+      "accessLabel": "Gates only · Unpatrolled"
+    },
+    {
+      "id": "3194458345",
+      "kind": "exit",
+      "name": "Fullstone Gate",
+      "featured": true,
+      "coordinates": [
+        38.92491,
+        -119.89525
+      ],
+      "accessLabel": "Gates only · Unpatrolled"
+    },
+    {
+      "id": "3240171420",
+      "kind": "exit",
+      "name": "Broad Daylight Gate",
+      "featured": true,
+      "coordinates": [
+        38.9222,
+        -119.9354
+      ],
+      "accessLabel": "Gates only · Unpatrolled"
+    },
+    {
+      "id": "8303480072",
+      "kind": "exit",
+      "name": "Stateline Gate",
+      "featured": true,
+      "coordinates": [
+        38.9386,
+        -119.9107
+      ],
+      "accessLabel": "Gates only · Unpatrolled"
+    },
+    {
+      "id": "8303485818",
+      "kind": "exit",
+      "name": "Fire Break Gate",
+      "featured": true,
+      "coordinates": [
+        38.94298,
+        -119.90677
+      ],
+      "accessLabel": "Gates only · Unpatrolled"
+    },
+    {
+      "id": "12700581451",
+      "kind": "exit",
+      "name": "Raleys Gate",
+      "featured": true,
+      "coordinates": [
+        38.93571,
+        -119.91523
+      ],
+      "accessLabel": "Gates only · Unpatrolled"
+    }
+  ],
+  "lodges": {
+    "38796500": {
+      "name": "California Lodge",
+      "description": "At the California base, beside the Aerial Tramway.",
+      "url": "https://www.skiheavenly.com/"
+    },
+    "95752102": {
+      "name": "Lakeview Lodge",
+      "description": "At the top of the Aerial Tramway.",
+      "url": "https://www.skiheavenly.com/"
+    },
+    "95752078": {
+      "name": "Tamarack Lodge",
+      "description": "Near the top of the Heavenly Gondola.",
+      "url": "https://www.skiheavenly.com/"
+    },
+    "95752051": {
+      "name": "East Peak Lodge",
+      "description": "On the Nevada side, at the base of the Comet and Dipper lifts.",
+      "url": "https://www.skiheavenly.com/"
+    },
+    "95752096": {
+      "name": "Boulder Lodge",
+      "description": "At the Boulder base in Nevada.",
+      "url": "https://www.skiheavenly.com/"
+    },
+    "186155506": {
+      "name": "Stagecoach Lodge",
+      "description": "At the Stagecoach base in Nevada.",
+      "url": "https://www.skiheavenly.com/"
+    }
+  },
+  "areas": [
+    {
+      "name": "California Base",
+      "place": "California Lodge"
+    },
+    {
+      "name": "Heavenly Village",
+      "coordinates": [
+        38.95681,
+        -119.94268
+      ]
+    },
+    {
+      "name": "Tamarack",
+      "place": "Tamarack Lodge"
+    },
+    {
+      "name": "Sky Express",
+      "coordinates": [
+        38.91738,
+        -119.90242
+      ]
+    },
+    {
+      "name": "East Peak",
+      "place": "East Peak Lodge"
+    },
+    {
+      "name": "Mott Canyon",
+      "coordinates": [
+        38.93281,
+        -119.88817
+      ]
+    },
+    {
+      "name": "Stagecoach Base",
+      "place": "Stagecoach Lodge"
+    },
+    {
+      "name": "Boulder Base",
+      "place": "Boulder Lodge"
+    }
+  ],
+  "weather": {
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/REV/37,80/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KTVL/observations?limit=240",
+      "label": "NWS REV and South Lake Tahoe Airport"
+    }
+  },
+  "navigation": true,
+  "trails": {
+    "313466516": {
+      "name": "Boundary Chutes"
+    }
+  },
+  "places": {
+    "775375616": null,
+    "2669085836": null,
+    "2669085838": null,
+    "2669085839": null,
+    "3695638627": null,
+    "3695638628": null,
+    "3695639234": null,
+    "4212943574": null,
+    "4212943577": null,
+    "4229033854": null,
+    "4236860286": null,
+    "10105322314": null,
+    "11954889381": null,
+    "11954889384": null,
+    "11956738001": null,
+    "222646246": null
+  }
+}

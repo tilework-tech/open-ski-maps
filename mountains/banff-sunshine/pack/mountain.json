@@ -1,0 +1,320 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "banff-sunshine-alberta",
+  "slug": "banff-sunshine",
+  "name": "Banff Sunshine Village",
+  "region": "Canadian Rockies",
+  "state": "Alberta",
+  "country": "CA",
+  "website": "https://www.skibanff.com/",
+  "center": [
+    51.0917,
+    -115.7685
+  ],
+  "bounds": [
+    -115.82559,
+    51.05575,
+    -115.71141,
+    51.12765
+  ],
+  "timezone": "America/Edmonton",
+  "projection": {
+    "origin": [
+      51.0917,
+      -115.7685
+    ],
+    "metersPerDegree": [
+      111251.1,
+      70059.2
+    ]
+  },
+  "radius_m": 4000,
+  "elevation": {
+    "summit_m": 2783,
+    "base_m": 1667
+  },
+  "stats": {
+    "lifts": 14,
+    "trails": 167,
+    "vertical_m": 1116,
+    "trailLength_km": 86.5,
+    "easy": 32,
+    "intermediate": 39,
+    "advanced": 86,
+    "expert": 10,
+    "glades": 1,
+    "lit": 0,
+    "longestRun_m": 3815
+  },
+  "nightSkiing": {
+    "available": null
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 801,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 2048,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 801,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 30,
+      "cliffs": false,
+      "lidarShare": 0
+    },
+    "navigation": {
+      "file": "navigation.bin",
+      "size": 801,
+      "type": "uint8",
+      "planes": 2
+    }
+  },
+  "areas": [
+    {
+      "name": "Sunshine Village",
+      "point": [
+        -990,
+        1368
+      ]
+    },
+    {
+      "name": "Gondola Base",
+      "point": [
+        300,
+        -2594
+      ]
+    },
+    {
+      "name": "Goat’s Eye Mountain",
+      "point": [
+        1207,
+        -459
+      ]
+    },
+    {
+      "name": "Lookout Mountain",
+      "point": [
+        984,
+        1986
+      ]
+    },
+    {
+      "name": "Mount Standish",
+      "point": [
+        -1265,
+        2280
+      ]
+    },
+    {
+      "name": "Wawa Ridge",
+      "point": [
+        -1620,
+        1153
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Banff Sunshine Village",
+      "icon": "peak",
+      "target": [
+        -297,
+        994
+      ],
+      "elevation_m": 2359,
+      "eye": [
+        -3928,
+        1612,
+        -3407
+      ],
+      "width_m": 6211
+    },
+    {
+      "name": "Day Lodge",
+      "icon": "camera",
+      "target": [
+        -854,
+        1486
+      ],
+      "eye": [
+        -869,
+        520,
+        -753
+      ],
+      "labels": [
+        "56117046",
+        "23259660",
+        "23259661",
+        "23259678",
+        "23259679",
+        "58931793",
+        "258174501",
+        "258178409"
+      ],
+      "readout": [
+        -990,
+        1368
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        1200,
+        1200
+      ],
+      "eye": [
+        -1500,
+        900,
+        28
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        3,
+        -1
+      ],
+      "eye": [
+        0,
+        10200,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 6729
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        51.08078,
+        -115.74515
+      ],
+      "elevation_m": 2783
+    },
+    "base": {
+      "coordinates": [
+        51.11496,
+        -115.7636
+      ],
+      "elevation_m": 1667
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Forest gaps filled from ESA WorldCover 2021 v200",
+      "url": "https://esa-worldcover.org/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Ground from NRCan MRDEM-30. Contains information licensed under the Open Government Licence – Canada",
+      "url": "https://open.canada.ca/data/en/dataset/18752265-bda3-498c-a4ba-9dfe68cb98da",
+      "license": "OGL-Canada-2.0"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS",
+      "url": "https://registry.opendata.aws/terrain-tiles/"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimates. Data Source: Environment and Climate Change Canada and NAV CANADA",
+      "url": "https://eccc-msc.github.io/open-data/en/licence/",
+      "license": "ECCC Data Services End-use Licence"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-29T23:42:07.138Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-29T23:40:51Z",
+    "elevation": [
+      "NRCan MRDEM 30 m 100%"
+    ],
+    "warnings": [
+      "Freeride run 155155533 (Luxton's) went to backcountry. Review it, then set trails.155155533.difficulty or formerWays",
+      "Freeride run 155155534 (Kain Cliffs) went to backcountry. Review it, then set trails.155155534.difficulty or formerWays",
+      "Freeride run 155155535 (Engler's) went to backcountry. Review it, then set trails.155155535.difficulty or formerWays",
+      "Freeride run 155155536 (Wheeler's) went to backcountry. Review it, then set trails.155155536.difficulty or formerWays",
+      "Freeride run 155155537 (Kain Cliffs) went to backcountry. Review it, then set trails.155155537.difficulty or formerWays",
+      "Freeride run 155155538 (Peyto's) went to backcountry. Review it, then set trails.155155538.difficulty or formerWays",
+      "Freeride run 842310496 (Exit) went to backcountry. Review it, then set trails.842310496.difficulty or formerWays",
+      "Freeride run 842327923 (Cream) went to backcountry. Review it, then set trails.842327923.difficulty or formerWays",
+      "Freeride run 842327924 (Morain Gully) went to backcountry. Review it, then set trails.842327924.difficulty or formerWays",
+      "Freeride run 842327925 (Hayes Hill) went to backcountry. Review it, then set trails.842327925.difficulty or formerWays",
+      "Freeride run 842327926 (Hayes Hill) went to backcountry. Review it, then set trails.842327926.difficulty or formerWays",
+      "Freeride run 842327928 (Java Hill) went to backcountry. Review it, then set trails.842327928.difficulty or formerWays",
+      "Freeride run 842327929 (Diamond Back) went to backcountry. Review it, then set trails.842327929.difficulty or formerWays",
+      "Freeride run 842327930 (G4 Enterance) went to backcountry. Review it, then set trails.842327930.difficulty or formerWays",
+      "Freeride run 842327931 (Galaxy Chutes Traverse) went to backcountry. Review it, then set trails.842327931.difficulty or formerWays",
+      "Freeride run 842327932 (Z Gully) went to backcountry. Review it, then set trails.842327932.difficulty or formerWays",
+      "Freeride run 842327933 (G6) went to backcountry. Review it, then set trails.842327933.difficulty or formerWays",
+      "Freeride run 842327934 (G5) went to backcountry. Review it, then set trails.842327934.difficulty or formerWays",
+      "Freeride run 842327935 (G4) went to backcountry. Review it, then set trails.842327935.difficulty or formerWays",
+      "Freeride run 842327936 (G3) went to backcountry. Review it, then set trails.842327936.difficulty or formerWays",
+      "Freeride run 842327937 (G2) went to backcountry. Review it, then set trails.842327937.difficulty or formerWays",
+      "Freeride run 842327938 (G1) went to backcountry. Review it, then set trails.842327938.difficulty or formerWays",
+      "Freeride run 842327939 (Sugar Cubes) went to backcountry. Review it, then set trails.842327939.difficulty or formerWays",
+      "Freeride run 842327940 (Practice Cliffs) went to backcountry. Review it, then set trails.842327940.difficulty or formerWays",
+      "Freeride run 842327941 (Sweet & Low) went to backcountry. Review it, then set trails.842327941.difficulty or formerWays",
+      "Freeride run 842327942 (Sugar Bowl) went to backcountry. Review it, then set trails.842327942.difficulty or formerWays",
+      "Freeride run 842327943 (Buffalo Jump) went to backcountry. Review it, then set trails.842327943.difficulty or formerWays",
+      "Freeride run 842327944 (Star $$) went to backcountry. Review it, then set trails.842327944.difficulty or formerWays",
+      "Freeride run 842327945 (Bre X) went to backcountry. Review it, then set trails.842327945.difficulty or formerWays",
+      "Freeride run 842327946 (Delirium) went to backcountry. Review it, then set trails.842327946.difficulty or formerWays",
+      "Freeride run 842327947 (Steel Pipe) went to backcountry. Review it, then set trails.842327947.difficulty or formerWays",
+      "Freeride run 842327948 (Milky Way) went to backcountry. Review it, then set trails.842327948.difficulty or formerWays",
+      "Freeride run 842327949 (Fat Boy) went to backcountry. Review it, then set trails.842327949.difficulty or formerWays",
+      "Freeride run 842327950 (Fat Boy Traverse) went to backcountry. Review it, then set trails.842327950.difficulty or formerWays",
+      "0.2% of the forest map comes from ESA WorldCover, because Meta canopy data is missing there",
+      "1 m lidar covers 0% of the map, so all cliff flags are missing"
+    ]
+  },
+  "backcountry": {
+    "available": true,
+    "because": [
+      "5 mapped ski routes, up to 281 m of descent",
+      "a continuous slope of 1162 m and 225 ha off the runs"
+    ]
+  },
+  "files": {
+    "weather": "weather.json",
+    "navigation": "navigation.json"
+  }
+}

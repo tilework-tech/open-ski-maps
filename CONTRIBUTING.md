@@ -76,7 +76,7 @@ Never edit files in `mountains/<slug>/pack/`. The next build replaces them. Put 
 - Maps that offer Backcountry get hike zones, cut-back lines, tree density and ski lines automatically. To keep the mapped features alone, set `"navigation": false` in `config.json` and run `npm run backcountry -- <slug>`. Remove the setting and rerun the command to restore computed navigation.
 - If a result looks wrong, correct the lifts or runs in `config.json`, or the roads in OpenStreetMap, and rebuild. Never edit the computed files.
 - A rebuild reads today's OpenStreetMap, which may differ from the published pack. Read the review list, compare the maps, and update the row in [test/reviewed.test.mjs](test/reviewed.test.mjs) if the change is intended.
-- The first 289 maps after Killington came from earlier exporters. Their configs rebuild, but some lodges that OpenStreetMap lacks or maps as points, a few runs and Cannon's retired tramway can differ. The builder also lacks the Ontario, Nova Scotia and 30 m national surveys that fill lidar gaps on the maps that credit them. Until someone reviews the rebuilt map, keep the pack and use `--weather`.
+- The first 289 maps after Killington came from earlier exporters. Their configs rebuild, but some lodges that OpenStreetMap lacks or maps as points, a few runs and Cannon's retired tramway can differ. The builder also lacks the Ontario and Nova Scotia surveys that fill lidar gaps on the maps that credit them. In Canada it now fills gaps from the 30 m national model before Terrain Tiles, so heights there can change too. Until someone reviews the rebuilt map, keep the pack and use `--weather`.
 
 ## Add a mountain
 
@@ -86,7 +86,8 @@ Follow [Add a mountain](README.md#add-a-mountain). The builder adds the mountain
 2. Add the slug to the region list in [web/test/explorer.test.ts](web/test/explorer.test.ts) and a row to [test/reviewed.test.mjs](test/reviewed.test.mjs). Raise the totals in both files, and for a Canadian mountain also in [test/credits.test.mjs](test/credits.test.mjs).
 3. If the scan in [test/decoupled.test.mjs](test/decoupled.test.mjs) reports a run whose name is ordinary words, such as "Time Zone", add the words to [test/common-words.txt](test/common-words.txt). Never add a word that identifies a place.
 4. Where USGS 1 m lidar has gaps, list available 1/9 arc-second NED archive names in `usgsNed`, best first. Use the `ned19_` names without `.zip` and credit the survey in `attribution`. Check for false elevation steps at survey edges before relying on the reported pitch.
-5. Run `npm run check:mountains`, `npm run lint`, `npm test` and `npm run build`.
+5. In Canada, check `timezone` in `pack/mountain.json`. The nearest climate station can carry the wrong zone. If it does, set `timezone` in `config.json` and rebuild. For British Columbia and Alberta, build with a Node whose `node -p process.versions.tz` prints 2026c or newer.
+6. Run `npm run check:mountains`, `npm run lint`, `npm test` and `npm run build`.
 
 ## Change code
 
