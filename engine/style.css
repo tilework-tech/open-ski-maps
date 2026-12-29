@@ -2420,7 +2420,7 @@ a[role="button"] {
     width: min(286px, calc(100cqw - 134px));
     padding: 0 12px 10px;
   }
-  /* Open, it needs the width that the legend takes. */
+  /* Open, it takes the whole width. */
   #conditions:not(.folded) {
     width: min(300px, calc(100cqw - 2 * var(--pad)));
   }

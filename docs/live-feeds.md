@@ -1,6 +1,6 @@
 # Live lift and trail status
 
-The status service reports open and closed lifts, trails and terrain parks, park feature counts, grooming and snow depth when the resort supplies them. Each answer links to the report and gives the time it was checked. The map works without the service. [web/docs.md](../web/docs.md) explains what the website reads.
+The status service reports open and closed lifts, trails and terrain parks, park feature counts, lift waits, grooming, open acres and snow depth when the resort supplies them. Each answer links to the report and gives the time it was checked. The map works without the service. [web/docs.md](../web/docs.md) explains what the website reads.
 
 [On demand](#on-demand) · [Response](#response) · [Try sources on a computer](#try-sources-on-a-computer) · [Rules for sources](#rules-for-sources) · [Stop reading a resort](#stop-reading-a-resort) · [Add a source](#add-a-source) · [Coverage](#coverage)
 
@@ -27,13 +27,15 @@ The deploy workflow updates the function along with the website. See [Hosting](.
   "source": "Example Mountain",
   "sourceUrl": "https://example.com/report",
   "today": {
-    "lifts": { "204726132": { "open": true } },
+    "lifts": { "204726132": { "open": true, "wait_min": 10 } },
     "closedTrails": ["255900833"],
     "unreportedTrails": ["255901786"],
     "groomedTrails": ["255900834"],
     "openParks": ["255900835"],
     "parkCounts": { "255900835": { "jumps": 3, "jibs": 7 } },
     "resortNotes": ["Fresh corduroy on the lower mountain."],
+    "openAcres": 229,
+    "totalAcres": 1360,
     "snow": { "baseDepth_cm": 30.5, "baseMax_cm": 61, "snowfall24h_cm": 5.1 }
   },
   "previousDay": {
@@ -52,12 +54,14 @@ The deploy workflow updates the function along with the website. See [Hosting](.
 
 The function never answers 403 or 404, because the distribution replaces those with a page of the site.
 
-- **IDs:** the keys are feature IDs from the map. A lift that is missing, or a trail in `unreportedTrails`, has no status. Words such as "on hold", "scheduled" and "open Friday" are not a status either, so most lifts have none before opening time. For a report with day and night columns, the answer holds the day.
+- **IDs:** the keys are feature IDs from the map. A lift that is missing, or a trail in `unreportedTrails`, has no status. The map draws it as closed, and its card says that the status is not reported. A source that lists only lifts therefore hides every run. Words such as "on hold", "scheduled" and "open Friday" are not a status either, so most lifts have none before opening time. For a report with day and night columns, the answer holds the day.
 - **`openParks`** lists mapped trail IDs with an explicit open park or pipe report. A park needs a matching name or reviewed alias in a park row. An open alpine trail with the same name cannot open the park. Closed and unreported parks use the usual trail lists. Older snapshots without this field cannot establish an opening.
 - **`parkCounts`** gives optional counts by park ID. Mountain Powder supplies a `total` per park. Its default zero also appears on runs without a report, so only positive totals are shown. Boyne reports open `jumps` and `jibs`, including explicit zeroes. The map can also read `rails`, `halfpipes` and `superpipes` when supplied. A missing field is unknown. Resort-wide totals, park size labels, illustrative models and community pins never supply a count.
 - **Runs in sections:** where the map keeps a run whole and the report splits it, the run has a status only when all its sections share one, and the map has none of those sections by itself. Revelstoke repeats run names by elevation band. Conflicting or unknown openings leave the run unreported. Every band must report grooming for the run to count as groomed.
 - **`reportedOn`** is the date that the report gives. Many sources give none, and the map then says "undated report". A page left over from last season would look the same, so compare undated sources with the resort's home page before the season starts.
 - **`groomedTrails`** is missing when the report marks no run as groomed, because many reports leave grooming out.
+- **`wait_min`** is the wait in minutes that the resort reports. It is there only for an open lift, and only from 0 to 240. Only the pages of Vail Resorts give one. The map never estimates a wait.
+- **`openAcres` and `totalAcres`** are the resort's own numbers. Many reports give none, and the map then shows an estimate marked ≈. Zero open acres beside an open run count as not filled in.
 - **`snow`** is in centimetres. `baseMax_cm` is the upper end of a range. A reported base of zero counts as not reported.
 - **`resortNotes`** quotes at most two short parts of the resort's own words. Always show them with the link to the report.
 - **`previousDay.snapshots`** are the oldest first. The one nearest to 8:30, 12:30, 15:30 and 19:30 at the resort has a `moment`: `opening`, `midday`, `endOfDay` or `night`.
@@ -85,7 +89,7 @@ A run reads each page once and writes `<slug>.json` for each mountain, and `inde
 
 1. Read only public pages and the files that they load, with a request that names this project. Read robots.txt first.
 2. Never get past a login, a paywall, a key, a CAPTCHA, a firewall or a bot challenge, and never look for another way to the data of a resort that refuses. A refusal is an answer.
-3. Keep the name matched to a map ID, opening and grooming status, reported park counts and snow depth. Quote notes only in part, with a link.
+3. Keep the name matched to a map ID, opening and grooming status, lift waits, open and total acres, reported park counts and snow depth. Quote notes only in part, with a link.
 4. Website terms do not decide whether a source is wired. This is a decision of the project's owner from 29 December 2026. Record what the terms say in the basis, and honor every request to stop.
 5. Record the verdict in [providers.json](../pipeline/live/ops/providers.json). Only providers with the status `wired` are contacted.
 
