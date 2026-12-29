@@ -3,8 +3,10 @@ import { lodgePanel } from "./lodge.js";
 import { contains } from "./geometry.js";
 import { mapLine, traceLine } from "./lines.js";
 import { notebook } from "./notes.js";
+import { ago } from "./people.js";
 import { routeStyles, routeGroup, drawRoutes, gradeOf } from "./routes.js";
 import { remoteness, ribbons } from "./ribbons.js";
+import { whereabouts } from "./whereabouts.js";
 
 const feet = (m) => Math.round(m * 3.28084).toLocaleString("en-US") + " ft";
 const surfaces = {
@@ -493,6 +495,22 @@ export function inspection({
         if (warning) row("p", warning);
         row("em", "Select for notes →");
       }
+    } else if (f.type === "person") {
+      if (lock && ui.width() < 700) engine().inset?.(true, 0.19);
+      row("small", "Friend  /  " + feet(elevation(f.x, f.z)));
+      row("h3", f.name);
+      const near = whereabouts(pack, f.x, f.z);
+      if (near)
+        row(
+          "p",
+          near.away
+            ? `Near ${near.name} · ${feet(near.away)} away`
+            : "In " + near.name,
+        );
+      row("p", `${ago(f.seen)} · GPS ±${feet(f.accuracy)}`);
+      const fly = node("button", "Fly to friend");
+      fly.onclick = () => focus(f);
+      card.append(fly);
     } else if (f.type === "lodge" || f.type === "place") {
       row("small", kind(f) + "  /  " + feet(elevation(f.x, f.z)));
       row("h3", f.name);
@@ -868,11 +886,18 @@ export function inspection({
     markers: placeMarkers,
     link,
     refreshSearch: list,
-    /** Draw the card of a trail or lift again after its status changed. */
+    /** Draw the card of a trail, lift or friend again after a change. */
     refresh() {
-      if (["trail", "lift"].includes(current?.type))
-        show(current, ...place, pinned);
+      if (!["trail", "lift", "person"].includes(current?.type)) return;
+      // The card is built anew, so the keyboard needs its place back.
+      const held = [...card.querySelectorAll("button")].findIndex((b) =>
+        b.matches(":focus"),
+      );
+      show(current, ...place, pinned);
+      card.querySelectorAll("button")[held]?.focus();
     },
+    /** What the open card is about. */
+    showing: () => current,
     /** Notes from one day. `show` opens what a note is about, if it is there. */
     notesFrom: (day) =>
       book.written(day).map(({ target, ...note }) => ({

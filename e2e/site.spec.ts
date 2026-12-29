@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { expect, test, type Page } from '@playwright/test'
 import { eccc, nws } from '../test/fixtures/weather.mjs'
+import { distribution, groupService } from '../test/fixtures/group-service.mjs'
 import { TERRAIN, stretch, terrainTiles } from './terrain'
 
 type Entry = { slug: string; name: string; region: string; status: string; night: boolean }
@@ -244,6 +245,36 @@ test('direct links keep the dated snapshot when the weather service is down', as
   await page.goto('/m/burke')
   await drawn(page, 'burke')
   await expect(page.locator('#conditions')).toContainText(/Snapshot ·/)
+})
+test('direct links to a group ask for a name, and the group follows to another mountain', async ({ page, context }) => {
+  const service = groupService()
+  const site = distribution(service)
+  await context.grantPermissions(['geolocation'])
+  await context.setGeolocation({ latitude: 44.6, longitude: -71.9 })
+  await page.route('**/api/group/**', async (route) => {
+    const request = route.request()
+    const { pathname } = new URL(request.url())
+    await route.fulfill(await site.answer({ method: request.method(), path: pathname, headers: request.headers(), body: request.postData() ?? undefined }))
+  })
+  const { json } = await service.call('POST', '/api/group/rooms', { body: { slug: 'burke' } })
+  const members = async () => (await service.call('GET', '/api/group/rooms/' + json.roomId)).json.members
+  // An older address of the mountain keeps the invitation.
+  await page.goto('/m/burke-mountain#group=' + json.roomId)
+  await expect(page).toHaveURL('/m/burke#group=' + json.roomId)
+  await page.getByRole('textbox', { name: 'Your name' }).fill('Ada')
+  expect(await members()).toEqual([])
+  await page.getByRole('button', { name: 'Join the group' }).click()
+  await expect.poll(async () => (await members()).map((m: { slug: string }) => m.slug)).toEqual(['burke'])
+  await page.getByRole('button', { name: 'Share group' }).click()
+  await page.getByLabel('Switch mountain').selectOption('saskadena-six')
+  await expect(page).toHaveURL('/m/saskadena-six#group=' + json.roomId)
+  await expect.poll(async () => (await members()).map((m: { slug: string }) => m.slug), { timeout: 60000 }).toEqual(['saskadena-six'])
+  // The explorer has no group, so nothing is sent from there.
+  await page.getByRole('link', { name: /All Mountains/ }).click()
+  await expect(page).toHaveURL(/\/explore$/)
+  site.requests.length = 0
+  await page.waitForTimeout(16000)
+  expect(site.requests).toEqual([])
 })
 test('direct links show the on-demand report, or else the published one, with its source', async ({ page }) => {
   const panel = page.locator('#conditions')

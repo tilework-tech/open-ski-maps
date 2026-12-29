@@ -231,6 +231,7 @@ export function software(canvas, state, place, pack, ui) {
       draw();
     },
     updateLifts() {},
+    redraw: draw,
     copy: (target) => target.drawImage(canvas, 0, 0),
     update,
     camera,

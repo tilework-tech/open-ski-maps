@@ -1,4 +1,6 @@
 import { features } from "./notes.js";
+import { groupButton, groupPanel } from "./people.js";
+
 // The controls around the map. Text about one mountain comes from its pack.
 const escape = (text) =>
   String(text).replace(
@@ -121,6 +123,7 @@ export function hud(mountain, options, exaggeration) {
       <div id="shade"></div>
       <div id="labels"></div>
       <div id="markers"></div>
+      <div id="friends"></div>
       <div id="cursor"></div>
     </main>
     <header>
@@ -186,6 +189,7 @@ export function hud(mountain, options, exaggeration) {
     </section>
     <section id="cameras" hidden></section>
     <section id="options" hidden></section>
+    ${options.group ? groupPanel : ""}
     <div id="dropHint" hidden>
       <span>Tap terrain to place a note</span><button>Cancel</button>
     </div>
@@ -238,6 +242,7 @@ export function hud(mountain, options, exaggeration) {
       </form>
     </dialog>
     <div id="tools">
+      ${options.group ? groupButton : ""}
       <button
         id="drop"
         data-icon="drop"

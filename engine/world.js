@@ -244,6 +244,8 @@ export function world(canvas, context, state, place, pack, ui, prepared) {
             : 0;
     }
   }
+  /** Whether terrain stands between the eye and a map point. */
+  const covered = ({ x, y, z }) => hides(eye, { x, y: y + 10, z });
   /** Screen position of one map point, and whether it is out of the picture. */
   function project(l) {
     v.set(l.x, l.y + (l.offset ?? 20), l.z).applyMatrix4(viewProjection);
@@ -308,7 +310,7 @@ export function world(canvas, context, state, place, pack, ui, prepared) {
       look++;
     }
     place(
-      { project, projectLine },
+      { project, projectLine, covered },
       orbit.getAzimuthalAngle(),
       lifts.paths,
       range,

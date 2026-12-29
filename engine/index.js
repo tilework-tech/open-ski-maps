@@ -5,6 +5,7 @@ import { conditions as weatherFor } from "./conditions.js";
 import { hud } from "./hud.js";
 import { icon } from "./icons.js";
 import { inspection } from "./inspect.js";
+import { people } from "./people.js";
 import { EXAGGERATION, loadPack, outlinePack, readFiles } from "./pack.js";
 import { random } from "./random.js";
 import { grades, routeGroup, routeStyles } from "./routes.js";
@@ -225,7 +226,7 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
   for (const { name, value } of $("#map").attributes)
     canvas.setAttribute(name, value);
   $("#map").replaceWith(canvas);
-  let engine;
+  let engine, friends;
 
   // Controls
   const views = cameras.map((view, i) => {
@@ -506,7 +507,8 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
     if (styles[i][name] === value) return;
     pins[i].style[name] = styles[i][name] = value;
   }
-  function place({ project, projectLine }, yaw, paths, range) {
+  function place(view, yaw, paths, range) {
+    const { project, projectLine } = view;
     if (!boxes) {
       const panel = ui.box(weatherPanel);
       warnings.style.top = panel.bottom + 8 + "px";
@@ -529,7 +531,10 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
     }
     const { panel, alert, w, h } = boxes;
     details.project(projectLine, paths, range, w, h);
-    const occupied = details.markers(project, sizeOf, w, h, boxes.controls);
+    const occupied = details.markers(project, sizeOf, w, h, boxes.controls),
+      // Labels make room for friends, who do not count as labels.
+      guests = friends?.place(view, sizeOf, w, h) ?? [];
+    occupied.push(...guests);
     needle.style.transform = "rotate(" + yaw + "rad)";
     const favorites = cameras[state.view].labels ?? [];
     const rank = (i) => {
@@ -561,7 +566,7 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
             Math.abs(x - u) < (wid + b) / 2 + (w < 700 ? 3 : 12) &&
             Math.abs(y - v) < (l.lift && w < 700 ? 34 : l.lift ? 39 : 62),
         ) ||
-        occupied.length >= (w < 620 ? 6 : 9);
+        occupied.length - guests.length >= (w < 620 ? 6 : 9);
       restyle(i, "visibility", skip ? "hidden" : "visible");
       if (!skip) {
         restyle(
@@ -584,6 +589,7 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
     layers: "options",
     info: "notes",
     find: "search",
+    ...(options.group && { people: "company" }),
   };
   function close(except) {
     for (const [id, panel] of Object.entries(menus)) {
@@ -911,6 +917,21 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
   });
   observer.observe(ui.frame);
   cleanups.push(() => observer.disconnect());
+
+  if (options.group) {
+    friends = people({
+      group: options.group,
+      pack,
+      ui,
+      details,
+      close,
+      redraw() {
+        remeasure();
+        engine.redraw();
+      },
+    });
+    if (options.group.state().phase === "invited") close("people");
+  }
 
   let lastStatus;
   function showStatus(status) {
