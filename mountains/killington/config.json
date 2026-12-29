@@ -19,6 +19,15 @@
     "available": false,
     "source": "No lit trails mapped or advertised, reviewed 2026-12-27"
   },
+  "trails": {
+    "203956140": { "park": true },
+    "203956143": { "park": true },
+    "203956146": { "park": true },
+    "204493076": { "park": true },
+    "204851362": { "park": true },
+    "204851365": { "park": true },
+    "1509279995": { "park": true }
+  },
   "lifts": {
     "33280742": {
       "archetype": "bubble-6",

@@ -170,6 +170,12 @@ export function matchFeatures(rows, { lifts, trails }, aliases = {}) {
   const claim = (features, row, name) => {
     for (const feature of features) {
       const exact = plain(feature.name) === plain(name);
+      // Alpine and park rows can share a name and disagree on opening.
+      // Parks need an explicit park row and an exact name or reviewed alias.
+      if (feature.park && (!row.park || !exact)) continue;
+      // Older maps can have a park's name without its classification.
+      if (row.park && !feature.park && (!exact || features.some((f) => f.park)))
+        continue;
       claims.set(feature.id, [
         ...(claims.get(feature.id) ?? []),
         { ...row, exact },
@@ -216,6 +222,7 @@ export function matchFeatures(rows, { lifts, trails }, aliases = {}) {
     else unmatched.push(...rows.map((row) => row.name));
   }
   const status = new Map(),
+    parkCounts = new Map(),
     groomed = new Set(),
     conflicts = new Set();
   for (const [id, all] of claims) {
@@ -230,11 +237,26 @@ export function matchFeatures(rows, { lifts, trails }, aliases = {}) {
       found.map((row) => row.open).filter((open) => open !== null),
     );
     if (answers.size > 1) conflicts.add(found[0].name);
-    else if (answers.size) status.set(id, [...answers][0]);
+    else if (answers.size) {
+      status.set(id, [...answers][0]);
+      // Duplicate rows may describe separate sections. Never add them up.
+      if (found.length === 1 && found[0].counts) {
+        const entries = Object.entries(found[0].counts)
+          .filter(
+            ([, value]) =>
+              typeof value === "number" ||
+              (typeof value === "string" && /^\d+$/.test(value)),
+          )
+          .map(([key, value]) => [key, Number(value)])
+          .filter(([, n]) => Number.isSafeInteger(n) && n >= 0);
+        if (entries.length) parkCounts.set(id, Object.fromEntries(entries));
+      }
+    }
     if (found.some((row) => row.groomed)) groomed.add(id);
   }
   return {
     status,
+    parkCounts,
     groomed,
     matched: claims.size,
     unmatched,

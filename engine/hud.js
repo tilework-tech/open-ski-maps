@@ -1,3 +1,4 @@
+import { features } from "./notes.js";
 // The controls around the map. Text about one mountain comes from its pack.
 const escape = (text) =>
   String(text).replace(
@@ -88,6 +89,7 @@ function about(mountain, exaggeration) {
       </p>`
           : ""
       }
+      <p>OpenStreetMap supplies park and halfpipe locations. The resort reports status and any counts. At close zoom, open parks show illustrative obstacles. Community pins mark the positions people chose and can go out of date.</p>
       <p id="weatherHelp">
         Weather is our estimate for the summit and base, from government
         forecasts and nearby stations adjusted for height. Valley cold, summit
@@ -198,17 +200,27 @@ export function hud(mountain, options, exaggeration) {
             <option value="hazard">Hazard</option>
             <option value="closure">Closure</option>
             <option value="backcountry">Backcountry</option>
+            <option value="park">Terrain park feature</option>
           </select></label
         >
+        <label hidden>Park feature<select name="feature" disabled>
+          ${Object.entries(features)
+            .map(([id, label]) => `<option value="${id}">${label}</option>`)
+            .join("")}
+        </select></label>
+        <label hidden>Freshness<select name="freshness" disabled>
+          <option value="present">Still here</option>
+          <option value="reshaped">Reshaped</option>
+        </select></label>
         <label
-          >Title<input
+          >Title<span hidden> (optional)</span><input
             required
             maxlength="90"
             name="title"
             placeholder="A short headline"
         /></label>
         <label
-          >Note<textarea
+          >Note<span hidden> (optional)</span><textarea
             required
             maxlength="900"
             name="body"

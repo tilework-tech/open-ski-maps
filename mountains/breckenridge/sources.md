@@ -22,3 +22,7 @@ Read on 2026-12-29, for facts only:
 ## Terrain
 
 USGS 3DEP 1 m lidar: CO_Central_Western_2016. It agrees with the USGS 10 m elevation model within 4 m on 99.98% of the ground, and has no false steps.
+
+## Terrain parks
+
+The 2026-12-29 OSM extract adds [Freeway](https://www.openstreetmap.org/way/127129007) and [Eldorado](https://www.openstreetmap.org/way/129586765), both tagged `snow_park`. Freeway's one line covers the combined park and pipe. The map lacks a separate pipe alignment. The [resort report](https://www.breckenridge.com/the-mountain/mountain-conditions/terrain-and-lift-status) identifies [Park Lane](https://www.openstreetmap.org/way/127129017) as a terrain park.

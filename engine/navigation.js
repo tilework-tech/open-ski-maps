@@ -15,6 +15,20 @@ export function frameFeature(f, action, height, cam) {
   const across = new T.Vector3(-up.z, 0, up.x);
   const mobile = cam.aspect < 0.86;
   let target, offset;
+  if (action === "Park") {
+    const line = course(f.path, height);
+    if (line) {
+      const { x, z, dx, dz } = line.at(line.length / 2);
+      target = vector([x, z]);
+      const side = mobile ? 0.32 : 0.86;
+      offset = new T.Vector3(
+        dx + dz * side,
+        0.52,
+        dz - dx * side,
+      ).multiplyScalar(mobile ? 92 : 115);
+      return [target, target.clone().add(offset)];
+    }
+  }
   if (action === "Full") {
     const points = f.path.map(vector);
     const box = new T.Box3().setFromPoints(points);
@@ -71,4 +85,29 @@ export function frameFeature(f, action, height, cam) {
     }
   }
   return [target, target.clone().add(offset)];
+}
+
+/** Distance and downhill direction on a mapped line in the horizontal plane. */
+export function course(path, height) {
+  if (height(...path[0]) < height(...path.at(-1))) path = path.toReversed();
+  const curve = new T.CurvePath();
+  for (let i = 1; i < path.length; i++) {
+    const [x, z] = path[i - 1],
+      [u, v] = path[i];
+    if (x === u && z === v) continue;
+    curve.add(new T.LineCurve(new T.Vector2(x, z), new T.Vector2(u, v)));
+  }
+  const length = curve.getLength();
+  if (!(length > 0)) return null;
+  return {
+    length,
+    at(d) {
+      const point = (s) => curve.getPoint(T.MathUtils.clamp(s / length, 0, 1));
+      const { x, y: z } = point(d);
+      const { x: dx, y: dz } = point(d + 4)
+        .sub(point(d - 4))
+        .normalize();
+      return { x, z, dx, dz };
+    },
+  };
 }

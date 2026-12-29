@@ -10,11 +10,15 @@ At `/explore`, choose a region and zoom into a cluster, or filter the table by *
 
 One [engine](engine) draws every mountain from a folder of data. It has no code for any single resort. WebGL 2 renders the 3D terrain. Other browsers get an interactive relief map.
 
-Weather is live, estimated for the summit and base from the [US and Canadian weather services](docs/live-weather.md). If they do not answer, the map shows a dated snapshot. **Previous Day** replays yesterday hour by hour. Lifts and trails show a status only where a resort reports one, read on demand once the function is deployed. See [live lift and trail status](docs/live-feeds.md).
+Weather is live, estimated for the summit and base from the [US and Canadian weather services](docs/live-weather.md). If they do not answer, the map shows a dated snapshot. **Previous Day** replays yesterday hour by hour. Lifts and trails show status only where a resort reports it. See [live lift and trail status](docs/live-feeds.md).
+
+Use **Find** to search for a terrain park or halfpipe. The card shows the resort’s report when available. Zoom in on an open park to see illustrative obstacles along the mapped run. Their positions and number can differ from the actual setup.
 
 ## Add what you know
 
 You do not need to write code. To correct a run, lift, lodge or view, edit `mountains/<slug>/config.json`. To warn others about access or a closure, use **Add note** on the map, then **Copy JSON for PR**. [CONTRIBUTING.md](CONTRIBUTING.md) explains both, and the MIT layers for your own GPS tracks.
+
+To pin an obstacle, choose **Drop map note**, tap its location and select **Terrain park feature**. Choose the type and mark it **Still here** or **Reshaped**. You can update that report from the pin. It stays on your device unless you contribute the JSON.
 
 ## Add a mountain
 

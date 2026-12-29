@@ -23,6 +23,10 @@
   },
   "reviewedRoutesOnly": true,
   "trails": {
+    "87096654": { "park": true },
+    "87096672": { "park": true },
+    "87208034": { "park": true },
+    "87208035": { "park": true },
     "799071156": null
   },
   "markers": [

@@ -10,3 +10,7 @@
 - The lighted section of Town is a footbridge. The [resort FAQ](https://www.parkcitymountain.com/explore-the-resort/about-the-resort/park-city-basecamp.aspx) confirms that Park City has no night skiing.
 - The 1 m surveys NV_USFSR4_D23 and UT_Central_QL1_B1_2018 both show a 2.4 m drop along [carpet 257815626](https://www.openstreetmap.org/way/257815626). Its path uses the same OSM endpoints in uphill order, relative to the configured center. The 6 km radius leaves at least 1 km beyond the outermost run.
 - OSM marks [Flatiron](https://www.openstreetmap.org/way/257816729), [Quicksilver](https://www.openstreetmap.org/way/398430290), [Timberline](https://www.openstreetmap.org/way/32205939) and [Frostwood](https://www.openstreetmap.org/way/258163806) as two-way links. Flatiron crosses a dip with its endpoints less than a meter apart in elevation.
+
+## Terrain parks
+
+The [resort guide](https://www.parkcitymountain.com/the-mountain/about-the-mountain/terrain-parks.aspx) identifies Pick Axe as a park. The 2026-12-29 OSM extract describes 3 Kings and Pick'n Shovel as terrain parks. The nearby pipes lack distinct mapped lines.

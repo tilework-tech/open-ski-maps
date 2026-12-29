@@ -16,6 +16,7 @@ import {
   isLift,
   latLon,
   membership,
+  parkFlags,
 } from "./osm.mjs";
 import { views } from "./view.mjs";
 
@@ -231,6 +232,7 @@ export function buildLayers({
       difficulty: gradeOf(grade),
       path,
       glade: gladed(t),
+      ...parkFlags(t),
       grooming:
         t["piste:type"] === "downhill" && grade !== "freeride" && !gladed(t)
           ? t["piste:grooming"] || "unknown"
@@ -245,11 +247,18 @@ export function buildLayers({
       name = t.name ?? t["piste:name"] ?? "",
       grade = gradeOf(t["piste:difficulty"]);
     // Many runs have both a line and an outline of how wide they are.
-    const lines = trails.filter((run) => !run.area);
+    const park = parkFlags(t);
+    const lines = trails.filter(
+      (run) =>
+        !run.area &&
+        (!park.park || (run.park && run.halfpipe === park.halfpipe)),
+    );
     if (
       name
         ? lines.some((run) => run.name === name)
-        : !grade || lines.some((run) => run.path.some((p) => contains(p, path)))
+        : !park.park &&
+          (!grade ||
+            lines.some((run) => run.path.some((p) => contains(p, path))))
     )
       continue;
     if (!path.every(Boolean) || !whole(path)) {
@@ -272,6 +281,7 @@ export function buildLayers({
       difficulty: grade,
       path: ring(path) ? path : [...path, path[0]],
       area: true,
+      ...park,
       glade: gladed(t),
       lit: lighted(t),
     });
@@ -292,9 +302,15 @@ export function buildLayers({
           (u) =>
             u !== t &&
             !u.area &&
-            ["name", "glade", "difficulty", "lit", "grooming"].every(
-              (k) => u[k] === t[k],
-            ) &&
+            [
+              "name",
+              "glade",
+              "difficulty",
+              "lit",
+              "grooming",
+              "park",
+              "halfpipe",
+            ].every((k) => u[k] === t[k]) &&
             same(u.path.at(end ? 0 : -1), joint),
         );
         if (next.length !== 1) break;

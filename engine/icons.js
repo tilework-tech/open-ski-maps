@@ -1,5 +1,14 @@
 // Stroke paths on a 24 unit grid.
 const icons = {
+  smallJump: "M2 18h2q8 0 11-5l3 5h4",
+  mediumJump: "M2 18h2q8 0 11-9l3 9h4",
+  largeJump: "M2 18h2q8 0 11-13l3 13h4",
+  box: "M3 11l12-5 6 3v6l-12 5-6-3zM3 11l6 3 12-5M9 14v6",
+  rail: "M2 13l20-7M6 12v7m12-12v7",
+  tube: "M3 11l13-5a4 4 0 0 1 4 7l-13 5M9 14.5a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0",
+  halfpipe: "M2 6v2a10 10 0 0 0 20 0V6M5 6v2a7 7 0 0 0 14 0V6",
+  wallride: "M3 4h18v12H3zM5 20l6-9 8 9",
+
   drop: "M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0zM12 6v8m-4-4h8",
   find: "M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0 M15 15l6 6",
   camera: "M3 7h4l2-3h6l2 3h4v13H3z M16 13a4 4 0 1 1-8 0 4 4 0 1 1 8 0",

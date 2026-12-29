@@ -1,6 +1,6 @@
 # Live lift and trail status
 
-One address answers with the live status of a mountain: open and closed lifts and trails, groomed runs, snow depth and a note, with a link to the resort's report and the time it was checked. A map without an answer shows no status. The website asks this address first, and works without it until the stack is updated. [web/docs.md](../web/docs.md) explains what the website reads.
+The status service reports open and closed lifts, trails and terrain parks, park feature counts, grooming and snow depth when the resort supplies them. Each answer links to the report and gives the time it was checked. The map works without the service. [web/docs.md](../web/docs.md) explains what the website reads.
 
 [On demand](#on-demand) · [Response](#response) · [Try sources on a computer](#try-sources-on-a-computer) · [Rules for sources](#rules-for-sources) · [Stop reading a resort](#stop-reading-a-resort) · [Add a source](#add-a-source) · [Coverage](#coverage)
 
@@ -14,7 +14,7 @@ One address answers with the live status of a mountain: open and closed lifts an
 - **A day without visitors has no history.** Only a schedule could fill the gaps, and that needs approval.
 - **Failures:** a resort that does not answer keeps its last status of the day, and is asked again after ten minutes.
 
-The function starts to answer when the stack is updated. See [Hosting](../infra/README.md#live-status).
+The deploy workflow updates the function along with the website. See [Hosting](../infra/README.md#live-status).
 
 ## Response
 
@@ -31,6 +31,8 @@ The function starts to answer when the stack is updated. See [Hosting](../infra/
     "closedTrails": ["255900833"],
     "unreportedTrails": ["255901786"],
     "groomedTrails": ["255900834"],
+    "openParks": ["255900835"],
+    "parkCounts": { "255900835": { "jumps": 3, "jibs": 7 } },
     "resortNotes": ["Fresh corduroy on the lower mountain."],
     "snow": { "baseDepth_cm": 30.5, "baseMax_cm": 61, "snowfall24h_cm": 5.1 }
   },
@@ -51,6 +53,8 @@ The function starts to answer when the stack is updated. See [Hosting](../infra/
 The function never answers 403 or 404, because the distribution replaces those with a page of the site.
 
 - **IDs:** the keys are feature IDs from the map. A lift that is missing, or a trail in `unreportedTrails`, has no status. Words such as "on hold", "scheduled" and "open Friday" are not a status either, so most lifts have none before opening time. For a report with day and night columns, the answer holds the day.
+- **`openParks`** lists mapped trail IDs with an explicit open park or pipe report. A park needs a matching name or reviewed alias in a park row. An open alpine trail with the same name cannot open the park. Closed and unreported parks use the usual trail lists. Older snapshots without this field cannot establish an opening.
+- **`parkCounts`** gives optional counts by park ID. Mountain Powder supplies a `total` per park. Its default zero also appears on runs without a report, so only positive totals are shown. Boyne reports open `jumps` and `jibs`, including explicit zeroes. The map can also read `rails`, `halfpipes` and `superpipes` when supplied. A missing field is unknown. Resort-wide totals, park size labels, illustrative models and community pins never supply a count.
 - **Runs in sections:** where the map keeps a run whole and the report splits it, the run has a status only when all its sections share one, and the map has none of those sections by itself.
 - **`reportedOn`** is the date that the report gives. Many sources give none, and the map then says "undated report". A page left over from last season would look the same, so compare undated sources with the resort's home page before the season starts.
 - **`groomedTrails`** is missing when the report marks no run as groomed, because many reports leave grooming out.
@@ -79,7 +83,7 @@ A run reads each page once and writes `<slug>.json` for each mountain, and `inde
 
 1. Read only public pages and the files that they load, with a request that names this project. Read robots.txt first.
 2. Never get past a login, a paywall, a key, a CAPTCHA, a firewall or a bot challenge, and never look for another way to the data of a resort that refuses. A refusal is an answer.
-3. Keep facts: a name, matched to a map ID, whether it is open or groomed, and the depth of the snow. Quote notes only in part, with a link.
+3. Keep the name matched to a map ID, opening and grooming status, reported park counts and snow depth. Quote notes only in part, with a link.
 4. Website terms do not decide whether a source is wired. This is a decision of the project's owner from 29 December 2026. Record what the terms say in the basis, and honor every request to stop.
 5. Record the verdict in [providers.json](../pipeline/live/ops/providers.json). Only providers with the status `wired` are contacted.
 

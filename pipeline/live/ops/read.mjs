@@ -123,6 +123,7 @@ export function readStatus(text, source, extra = {}) {
         return {
           kind,
           name: title,
+          ...(group.park && { park: true }),
           open: status
             ? HEDGED.test(said(place))
               ? null

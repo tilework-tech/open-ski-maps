@@ -2103,3 +2103,39 @@ test("a corrected grooming report changes near snow and working machines, never 
   assert.deepEqual(await compare("Midday", true), [0, 0]);
   assert.deepEqual(ui.errors, []);
 });
+
+test("a park card separates reported counts from model placement and refreshes when closed", async (t) => {
+  const ui = await openPage(t, sizes.phone);
+  const { page, $, errors } = ui;
+  await page.evaluate(async () => {
+    const raw = resort();
+    raw.trails.features[0].park = true;
+    window.map = mountSkiMap(document.querySelector("#host"), raw);
+    await map.ready;
+    map.select("t1");
+  });
+  const live = (closed) =>
+    page.evaluate(
+      (closed) =>
+        map.operations({
+          fetchedAt: new Date().toISOString(),
+          today: {
+            lifts: {},
+            closedTrails: closed ? ["t1"] : [],
+            openParks: closed ? [] : ["t1"],
+            unreportedTrails: [],
+            ...(!closed && { parkCounts: { t1: { total: 8, rails: 0 } } }),
+          },
+        }),
+      closed,
+    );
+  assert.ok(await live(false));
+  const card = $("#feature");
+  assert.match(await card.innerText(), /8 features/);
+  assert.match(await card.innerText(), /0 rails/);
+  assert.match(await card.innerText(), /illustrative/i);
+  assert.ok(await live(true));
+  assert.doesNotMatch(await card.innerText(), /8 features/);
+  assert.match(await card.innerText(), /Closed/i);
+  assert.deepEqual(errors, []);
+});

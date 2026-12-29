@@ -1473,6 +1473,29 @@ a[role="button"] {
   background: #103749;
   color: #9ffae8;
 }
+#markers button.parkPin {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  column-gap: 7px;
+  background: #32213e;
+  color: #ffce82;
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-size: 13px;
+}
+#markers button.parkPin svg {
+  grid-row: span 2;
+}
+#markers button.parkPin small {
+  display: block;
+  font: 10px/14px var(--mono);
+  color: #fffbef;
+}
+#markers button.parkPin[data-freshness="Reshaped"] {
+  color: #ff9884;
+  border-style: dashed;
+}
 #markers button:before,
 #markers button:after {
   content: "";
@@ -1568,6 +1591,14 @@ a[role="button"] {
   font-size: 10px;
   color: #aebed7;
   margin: 6px 0;
+}
+.beta .freshness {
+  display: flex;
+  gap: 6px;
+}
+#feature .beta .freshness button[aria-pressed="true"] {
+  background: #ffd28b;
+  color: #22233b;
 }
 .beta textarea {
   width: 100%;

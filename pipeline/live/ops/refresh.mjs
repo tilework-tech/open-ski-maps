@@ -47,8 +47,13 @@ export async function gather({ url, also = {}, invited = false }, get) {
 export function convert({ text, extra }, source, pack, now) {
   let report;
   if (source.updated) {
-    const words = onPage(text, (page) => tidy(page.body.textContent));
-    const [, stamp] = words.match(source.updated) ?? [];
+    const stamp =
+      typeof source.updated === "function"
+        ? source.updated(text)
+        : onPage(
+            text,
+            (page) => tidy(page.body.textContent).match(source.updated)?.[1],
+          );
     report = stamp
       ? reportDate(stamp, now, {
           dayFirst: source.dayFirst,
@@ -65,11 +70,8 @@ export function convert({ text, extra }, source, pack, now) {
   }));
   if (!rows.some((row) => row.open !== null))
     throw new Error("No status on the page");
-  const { status, groomed, matched, unmatched, conflicts } = matchFeatures(
-    rows,
-    pack,
-    source.aliases,
-  );
+  const { status, parkCounts, groomed, matched, unmatched, conflicts } =
+    matchFeatures(rows, pack, source.aliases);
   const found = rows.length - unmatched.length,
     named = [...pack.lifts, ...pack.trails].filter((f) => f.name && !f.retired);
   if (
@@ -81,6 +83,10 @@ export function convert({ text, extra }, source, pack, now) {
   const lifts = pack.lifts.filter((f) => !f.retired),
     { trails } = pack;
   const notes = readNotes(text, source, extra);
+  const parks = trails.filter((f) => f.park);
+  const counts = parks
+    .filter((f) => parkCounts.has(f.id))
+    .map((f) => [f.id, parkCounts.get(f.id)]);
   const file = {
     illustrative: false,
     fetchedAt: now.toISOString(),
@@ -93,6 +99,11 @@ export function convert({ text, extra }, source, pack, now) {
           .filter((f) => status.has(f.id))
           .map((f) => [f.id, { open: status.get(f.id) }]),
       ),
+      // Older reports cannot know about parks newly added to the map.
+      ...(parks.length && {
+        openParks: parks.filter((f) => status.get(f.id)).map((f) => f.id),
+      }),
+      ...(counts.length && { parkCounts: Object.fromEntries(counts) }),
       closedTrails: trails
         .filter((f) => status.get(f.id) === false)
         .map((f) => f.id),

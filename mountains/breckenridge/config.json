@@ -14,6 +14,9 @@
     "available": false,
     "source": "Breckenridge says that it does not offer night skiing"
   },
+  "trails": {
+    "127129017": { "park": true }
+  },
   "lifts": {
     "23260004": {
       "detachable": true

@@ -15,6 +15,17 @@
     "base_m": 580,
     "summit_m": 1094
   },
+  "trails": {
+    "263977234": { "park": true },
+    "263977235": { "park": true },
+    "263977239": { "park": true },
+    "263977247": { "park": true },
+    "263977250": { "park": true },
+    "263977252": { "park": true },
+    "546708522": { "park": true },
+    "1122191950": { "park": true },
+    "1356017204": { "park": true }
+  },
   "lifts": {
     "143874598": {
       "name": "Outpost #10",

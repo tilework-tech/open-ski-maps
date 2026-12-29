@@ -226,7 +226,17 @@ const spellings = {
     "Lower Kancamagus": "Lower Kancamangus",
     "Upper Kanc": "Upper Kancamangus",
   },
+  breckenridge: {
+    "Freeway Terrain Park": "Freeway Terrain Park & Pipe",
+  },
+  loon: {
+    "Springboard Park": "Springboard",
+    "Little Sister Park": "Little Sister",
+  },
   killington: {
+    "Reason Park": "Reason",
+    "Timberline Park": "Timberline",
+    "Easy Street Park": "Easy Street",
     "Skyeship Express Gondola Stage I": "Skyeship Express Gondola Stage 1",
     "Skyeship Express Gondola Stage II": "Skyeship Express Gondola Stage 2",
   },
@@ -316,6 +326,8 @@ const spellings = {
   },
   "snow-valley": { pennys: "Penny's Lane", "recken run": "Reckon Run" },
   "mammoth-mountain": {
+    "Main Pipe": "Main Park Half Pipe",
+    "Forest Trail": "Forest Trail Park",
     "Broadway Express 1": "Broadway Express",
     "Stump Alley Express 2": "Stump Alley Express",
     "Face Lift Express 3": "Face Lift Express",
@@ -352,6 +364,14 @@ const mountainPowder = {
         kind: "trail",
         name: trail.Name,
         open: word(trail.StatusEnglish),
+        ...((["Park", "Halfpipe"].includes(trail.TrailIcon) ||
+          trail.TerrainParkOnRun === "Yes") && {
+          park: true,
+          // Zero is also the default on runs without any feature report.
+          ...(trail.TerrainParkFeatures > 0 && {
+            counts: { total: trail.TerrainParkFeatures },
+          }),
+        }),
         groomed: ["Yes", "First Shift", "Second Shift"].includes(
           trail.Grooming,
         ),
@@ -1608,6 +1628,8 @@ export const sources = [
     // The report page names this feed. It needs no key.
     url: "https://www.mtnpowder.com/feed?resortId=60",
     page: "https://www.mammothmountain.com/on-the-mountain/mountain-report",
+    // The outer timestamp also changes when the ski report is dormant.
+    updated: (text) => JSON.parse(text).SnowReport.LastUpdate,
     ...mountainPowder,
   },
   forAgents("mt-bachelor", "powdr", "Mt. Bachelor", "mtbachelor.com"),

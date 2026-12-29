@@ -309,7 +309,7 @@ const counts = [
   ["vail", 321, 32, 0, 80, 0],
   ["beaver-creek", 249, 25, 0, 89, 0],
   ["keystone", 206, 19, 27, 66, 0],
-  ["breckenridge", 262, 35, 0, 115, 4],
+  ["breckenridge", 264, 35, 0, 115, 4],
   ["snowbird", 214, 14, 1, 150, 6],
   ["jackson-hole", 184, 17, 0, 92, 5],
   ["big-sky", 484, 40, 0, 179, 0],

@@ -15,6 +15,12 @@
     "summit_m": 929,
     "base_m": 262
   },
+  "trails": {
+    "143801546": { "park": true },
+    "143801549": { "park": true },
+    "143801582": { "park": true },
+    "1489649650": { "park": true }
+  },
   "lifts": {
     "18840637": {
       "name": "Seven Brothers Express Quad",

@@ -433,3 +433,11 @@ export function computed() {
   };
   return raw;
 }
+
+/** A park and dedicated pipe on separate measured lines. */
+export function parkResort() {
+  const raw = resort();
+  raw.trails.features[0].park = true;
+  Object.assign(raw.trails.features[2], { park: true, halfpipe: true });
+  return raw;
+}

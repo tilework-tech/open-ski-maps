@@ -88,6 +88,9 @@ export function validatePack({ grids, ...raw }) {
   for (const t of trails.features)
     if (t.grooming === "classic" && (t.glade || t.area))
       problems.push(t.id + " cannot be groomed on a glade or area");
+  for (const t of trails.features)
+    if (t.halfpipe && !t.park)
+      problems.push(t.id + " has a halfpipe but is not a terrain park");
   const noted = new Set();
   for (const n of notes) {
     if (noted.has(n.id)) problems.push("note " + n.id + " is used twice");

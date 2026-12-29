@@ -14,3 +14,7 @@
 ## Terrain
 
 USGS 3DEP 1 m lidar, 9 tiles: NH_Umbagog_LiDAR_2016_D16, NH_Umbagog_QL1_2016, NY_NH_Gaps_D24.
+
+## Terrain parks
+
+The [Loon guide](https://www.loonmtn.com/parks) identifies the parks on Springboard, Loon Mountain Park, Little Sister and Lil' Stash. Progression shares Little Sister trail and lacks a distinct mapped line. The four lines match the 2026-12-29 OSM extract.
