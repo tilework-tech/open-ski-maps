@@ -116,7 +116,7 @@ export function atlas(root: HTMLElement, choose: (m: Mountain) => void, regionCh
     const { x, y } = screen({ x: 0, y: 0 })
     shapes.setAttribute('transform', `translate(${x},${y}) scale(${cam.z / CLOSEST})`)
     // Close up the whole screen lies inside one state, and its color would only gray the relief.
-    land.classList.toggle('close', cam.z > 2 ** 9)
+    land.classList.toggle('close', cam.z > 2 ** 8)
     relief.draw(view(), true)
     // Ask for sharper relief once the map rests, not for everything it passes.
     clearTimeout(calm)
