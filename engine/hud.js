@@ -42,7 +42,7 @@ function brand(mountain, { mountains, home }) {
       </div>
     </div>`;
 }
-function about(mountain, exaggeration) {
+function about(mountain, exaggeration, { avalanche }) {
   const { terrain, attribution, generated } = mountain,
     { hazards, dem } = terrain;
   const date = new Date(generated.osm ?? generated.at).toLocaleDateString(
@@ -95,6 +95,18 @@ function about(mountain, exaggeration) {
         flats. Ways out end at a lift, a run, or a road within 1 km of a lift.
         Snow, brush, open water, closures, private land and avalanches are not in
         it, and nobody has checked it on the ground.
+      </p>`
+          : ""
+      }
+      ${
+        avalanche &&
+        mountain.country === "US" &&
+        mountain.backcountry?.available
+          ? `<p>
+        Where an avalanche center covers this mountain, Backcountry shows its
+        danger rating, read through <a href="https://avalanche.org/" target="_blank" rel="noopener noreferrer">Avalanche.org</a>.
+        A rating covers a whole region, not one slope. Read the full forecast
+        before you go.
       </p>`
           : ""
       }
@@ -350,7 +362,7 @@ export function hud(mountain, options, exaggeration) {
         and use T, B or F for top, bottom or full view. Esc clears selection.
         Tap or hover over the terrain to inspect it.
       </p>
-      ${about(mountain, exaggeration)}
+      ${about(mountain, exaggeration, options)}
       <button class="close">Close</button>
     </section>
     <div id="load" role="status">Drawing ${name}…</div>`;

@@ -92,6 +92,9 @@ test.beforeEach(async ({ page }) => {
   })
   weatherCalls.set(page, [])
   await forecast(page, Date.now())
+  await page.route('https://api.avalanche.org/**', (route) =>
+    route.fulfill({ json: { features: [] }, headers: { 'access-control-allow-origin': '*' } }),
+  )
   tileCalls.set(page, await terrainTiles(page))
   // Every WebGL context the page ever creates, to prove that maps let go of theirs.
   await page.addInitScript(() => {

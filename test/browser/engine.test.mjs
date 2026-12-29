@@ -9,6 +9,7 @@ import { compile } from "../../pipeline/lib/validate.mjs";
 import { claimCard, pinMemory } from "../../bench/probe.js";
 import { load, slugs } from "../packs.mjs";
 import { createPack } from "../../engine/pack.js";
+import { avalancheOrg } from "../fixtures/avalanche.mjs";
 import { computed, resort } from "../fixtures/resort.mjs";
 
 const root = new URL("../..", import.meta.url).pathname,
@@ -1774,9 +1775,10 @@ const layout = (page) =>
     return { open: (100 * free) / points, problems };
   });
 /** A resort with everything that the controls of a phone may have to hold. */
-const mountFull = (ui, options = {}) =>
+const mountFull = (ui, options = {}, country = "CA") =>
   ui.page.evaluate(
-    async ([raw, options]) => {
+    async ([raw, options, country]) => {
+      raw.mountain.country = country;
       raw.mountain.areas = ["Lincoln Mountain", "Canyon Lodge", "Eagle Lodge"]
         .concat("Main Lodge")
         .map((name, i) => ({ name, point: [i * 200 - 300, 0] }));
@@ -1795,7 +1797,7 @@ const mountFull = (ui, options = {}) =>
       await map.ready;
       map.operations(null);
     },
-    [computed(), options],
+    [computed(), options, country],
   );
 for (const [width, height, least] of [
   [412, 915, 80],
@@ -2476,6 +2478,157 @@ test("a tap in Backcountry tells whether there is a way out", async (t) => {
   assert.deepEqual(ui.errors, []);
 });
 
+/** Avalanche.org answers from here, with one forecast that is hours old. */
+async function avalanches(page, change = {}) {
+  const at = (hours) =>
+    new Date(Date.now() + hours * 3600000).toISOString().slice(0, 19) + "Z";
+  const service = avalancheOrg([
+    {
+      id: 1,
+      center: "Test Range",
+      name: "Middle Zone",
+      bounds: [-74, 45, -72, 47],
+      issued: at(-5),
+      expires: at(19),
+      level: 3,
+      bands: [1, 2, 3],
+      ...change,
+    },
+  ]);
+  await page.route("https://api.avalanche.org/**", (route) =>
+    route.fulfill({
+      json: service.reply(route.request().url()),
+      headers: { "access-control-allow-origin": "*" },
+    }),
+  );
+  return service;
+}
+/** The invented resort in the United States, where a center may cover it. */
+async function forecasted(t, setup, change) {
+  const ui = await openPage(t, setup),
+    service = await avalanches(ui.page, change),
+    raw = computed();
+  raw.mountain.country = "US";
+  await ui.mount(raw, { avalanche: true, ...setup.options });
+  return { ...ui, service, card: ui.$("#avalanche") };
+}
+for (const size of ["desktop", "phone", "relief"])
+  test(
+    "Backcountry leads with the avalanche forecast on " + size,
+    async (t) => {
+      const ui = await forecasted(t, sizes[size]),
+        { page, click, card, service } = ui;
+      // Most visits never open Backcountry, so nothing is asked before that.
+      assert.deepEqual(service.calls, []);
+      await click("Backcountry");
+      await card.getByText("Upper").waitFor();
+      // A phone keeps who issued it, and when, behind Key.
+      if (size === "phone") await click("Key");
+      const text = await card.innerText();
+      for (const words of [
+        /3\s*Considerable/,
+        /avalanche danger/i,
+        /Upper\s*3\s*Middle\s*2\s*Lower\s*1/,
+        /Test Range Avalanche Center/,
+        /Issued/,
+        /expires/,
+      ])
+        assert.match(text, words);
+      assert.equal(
+        await card.getAttribute("href"),
+        "https://example.org/forecast/1",
+      );
+      await ui.shot(size + " avalanche");
+      // It is about today, and leaves with the view.
+      await page.evaluate(() => map.set({ previous: true }));
+      assert.ok(await card.isHidden());
+      await page.evaluate(() => map.set({ previous: false }));
+      assert.ok(await card.isVisible());
+      await click("Backcountry");
+      assert.ok(await card.isHidden());
+      assert.deepEqual(ui.errors, []);
+    },
+  );
+test("a slow answer about elevation bands does not hold up the rating", async (t) => {
+  const ui = await forecasted(t, sizes.desktop);
+  let answer;
+  await ui.page.route(/avalanche_center_id/, async (route) => {
+    await new Promise((r) => (answer = r));
+    await route.fallback();
+  });
+  await ui.click("Backcountry");
+  await ui.card.waitFor({ timeout: 3000 });
+  assert.match(await ui.card.innerText(), /Considerable/);
+  assert.doesNotMatch(await ui.card.innerText(), /Upper/);
+  answer();
+  await ui.card.getByText("Upper").waitFor();
+  assert.deepEqual(ui.errors, []);
+});
+test("without a current rating the card only leads to the center", async (t) => {
+  const ui = await forecasted(t, sizes.phone, {
+    level: undefined,
+    bands: undefined,
+  });
+  await ui.click("Backcountry");
+  await ui.card.waitFor();
+  const text = await ui.card.innerText();
+  assert.match(text, /No current danger rating/);
+  assert.doesNotMatch(text, /Low|Moderate|Considerable|High|Extreme|Upper/);
+  assert.deepEqual(ui.errors, []);
+});
+test("outside every forecast zone Backcountry has no avalanche card", async (t) => {
+  const ui = await forecasted(t, sizes.desktop, { bounds: [10, 45, 12, 47] });
+  const answered = ui.page.waitForResponse(/map-layer/);
+  await ui.click("Backcountry");
+  await answered;
+  // Long enough for a card to show, if there was one.
+  await ui.page.waitForTimeout(500);
+  assert.ok(await ui.card.isHidden());
+  assert.match(
+    await ui.$("#terrain").innerText(),
+    /No avalanche forecast shown/,
+  );
+  assert.deepEqual(ui.errors, []);
+});
+
+for (const [width, height, least] of [
+  [412, 915, 75],
+  [390, 844, 75],
+  [375, 553, 60],
+  [360, 640, 62],
+])
+  test(`the avalanche forecast leaves a ${width}×${height} phone its mountain`, async (t) => {
+    const ui = await openPage(t, { width, height, touch: true, dpr: 3 }),
+      { page, $, click } = ui;
+    await avalanches(page);
+    await mountFull(ui, { avalanche: true }, "US");
+    await click("Backcountry");
+    const card = $("#avalanche");
+    await card.getByText("Upper").waitFor();
+    await page.waitForTimeout(400);
+    await ui.shot(`avalanche ${width}`);
+    const { open, problems } = await layout(page);
+    assert.deepEqual(problems, []);
+    assert.ok(open >= least, open.toFixed(1) + "% is open");
+    const row = await Promise.all(
+      ["Upper", "Lower"].map((text) => card.getByText(text).boundingBox()),
+    );
+    assert.equal(row[0].y, row[1].y, "the bands share one line");
+    assert.match(
+      await card.innerText(),
+      /3\s*Considerable avalanche danger\s*Upper\s*3\s*Middle\s*2\s*Lower\s*1\s*Forecast/,
+    );
+    // Who issued it and when is one tap away.
+    await click("Key");
+    assert.match(
+      await card.innerText(),
+      /Test Range Avalanche Center[\s\S]*Issued [\s\S]*expires/,
+    );
+    await ui.shot(`avalanche key ${width}`);
+    assert.deepEqual((await layout(page)).problems, []);
+    assert.deepEqual(ui.errors, []);
+  });
+
 test("the Backcountry bar fits every screen and covers no control", async (t) => {
   for (const setup of [
     sizes.desktop,
@@ -2483,18 +2636,22 @@ test("the Backcountry bar fits every screen and covers no control", async (t) =>
     { width: 820, height: 1180, touch: true },
     sizes.phone,
     { width: 360, height: 640, touch: true },
+    { width: 375, height: 553, touch: true },
     { width: 844, height: 390, touch: true },
+    { width: 568, height: 320, touch: true },
   ]) {
-    const ui = await above(t, setup),
+    const ui = await forecasted(t, setup),
       { page, $, click } = ui,
       name = setup.width + "x" + setup.height;
     await click("Backcountry");
+    await ui.card.waitFor();
     await ui.shot("bar " + name);
     const bar = await $("#terrain").boundingBox();
     assert.ok(bar.x >= 0 && bar.x + bar.width <= setup.width, name);
     assert.ok(bar.y >= 0 && bar.y + bar.height <= setup.height, name);
     for (const s of [
       "#tools",
+      "#conditions",
       "header nav",
       "#backcountry",
       "output",
@@ -2510,6 +2667,26 @@ test("the Backcountry bar fits every screen and covers no control", async (t) =>
         s + " on " + name,
       );
     }
+    // Nothing in the forecast is cut off.
+    for (const part of await ui.card.locator("> :visible").all()) {
+      const b = await part.boundingBox();
+      // Some only group others, and have no place of their own.
+      if (!b) continue;
+      assert.ok(
+        b.x >= bar.x &&
+          b.x + b.width <= bar.x + bar.width &&
+          b.y >= bar.y &&
+          b.y + b.height <= bar.y + bar.height,
+        (await part.innerText()) + " on " + name,
+      );
+    }
+    // A small map folds the key away, and a tap brings it back.
+    const key = page.getByRole("button", { name: "Key", exact: true });
+    if (await key.isVisible()) {
+      assert.ok(await $("#meaning").isHidden(), name);
+      await key.click();
+    }
+    assert.match(await $("#meaning").innerText(), /Cut-back line/);
     for (const chip of ["Hike zones", "Ski lines", "Tree density", "Steepness"])
       await page.getByRole("button", { name: chip }).click();
     assert.deepEqual(ui.errors, []);

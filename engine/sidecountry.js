@@ -53,7 +53,7 @@ export const navigationBar = `
     <span data-for="density">${patch(css(treeTints.gladed))}Gladed</span>
     <span data-for="density">${patch(css(treeTints.dense))}Dense</span>
   </p>
-  <small>Estimated from terrain. Not patrolled, checked or marked. No avalanche forecast.</small>
+  <small>Estimated from terrain. Not patrolled, checked or marked. <i class="rated">These layers leave out avalanche danger.</i><i class="unrated">No avalanche forecast shown.</i></small>
   </div>`;
 
 /** The tints of one cell, for the 2D relief: [r, g, b, strength]. */

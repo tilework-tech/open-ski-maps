@@ -14,6 +14,7 @@ Public, MIT-licensed 3D ski maps. [README.md](README.md) lists folders and comma
 ## Weather
 
 - [docs/live-weather.md](docs/live-weather.md) explains live weather. Use only services whose terms allow commercial use, and never Open-Meteo without a paid plan. The sandboxed preview must stay offline.
+- [docs/avalanche-forecasts.md](docs/avalanche-forecasts.md) explains avalanche ratings. Never show a rating that has expired or that does not match the mountain's zone. Canada stays off, because its service needs a private key.
 
 ## Live status
 

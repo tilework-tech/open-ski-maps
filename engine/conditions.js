@@ -459,5 +459,7 @@ export function conditions(mountain) {
     date: (time) => date.format(new Date(time)),
     day: (time) => dateKey.format(new Date(time)),
     label: (time) => stamp.format(new Date(time)),
+    zone: stamp.formatToParts(new Date()).find((p) => p.type === "timeZoneName")
+      .value,
   };
 }

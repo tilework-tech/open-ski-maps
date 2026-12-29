@@ -60,6 +60,8 @@ export interface SkiMapOptions {
   onHome?(): void;
   liveWeather?: boolean;
   weatherFeed?: string;
+  /** Shows the regional avalanche forecast in Backcountry, where a US center issues one. */
+  avalanche?: boolean;
   openLink?(url: string): void;
   onInterest?(mountain: { slug: string; name: string }): void;
   layers?: Record<string, boolean>;
