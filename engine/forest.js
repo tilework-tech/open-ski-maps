@@ -162,13 +162,15 @@ export function forest({ places, rows, blocks }, gl) {
   for (const { first, stand, radius, trees } of blocks) {
     const g = new T.InstancedBufferGeometry(),
       count = first.length / 4,
-      stands = new Float32Array(first.length);
-    for (let i = 0; i < count; i++) stands.set([...stand, trees], i * 4);
+      stands = new Float32Array([...stand, trees]);
     g.setIndex(tree.index);
     for (const name of ["position", "normal", "member"])
       g.setAttribute(name, tree.attributes[name]);
     g.setAttribute("first", new T.InstancedBufferAttribute(first, 4));
-    g.setAttribute("stand", new T.InstancedBufferAttribute(stands, 4));
+    g.setAttribute(
+      "stand",
+      new T.InstancedBufferAttribute(stands, 4, false, count),
+    );
     // Bounds cover every tree, even when distance reduces the draw count.
     g.boundingSphere = new T.Sphere(new T.Vector3(...stand), radius);
     const mesh = new T.Mesh(g);

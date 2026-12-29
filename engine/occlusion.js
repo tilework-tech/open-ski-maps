@@ -24,8 +24,24 @@ export function occluder({ dem, demScale, size: n, spacing, datum }) {
     return { cells, across, top };
   };
   const coarse = level(64),
-    fine = level(12),
+    fine = level(8),
     peak = coarse.top.reduce((a, b) => Math.max(a, b), -Infinity);
+
+  // A ray rising at least this fast can stop once it clears the skyline.
+  // For each tile, bound every other tile's height less the climb to get
+  // there. Manhattan distance / sqrt(2) never exceeds Euclidean distance.
+  const grade = 0.4,
+    climb = (grade * fine.cells * spacing) / Math.SQRT2,
+    skyline = fine.top.slice(),
+    width = fine.across;
+  for (const stride of [1, width])
+    for (let i = 0; i < width; i++) {
+      const start = stride === 1 ? i * width : i;
+      for (let j = 1, k = start + stride; j < width; j++, k += stride)
+        skyline[k] = Math.max(skyline[k], skyline[k - stride] - climb);
+      for (let j = width - 2, k = start + j * stride; j >= 0; j--, k -= stride)
+        skyline[k] = Math.max(skyline[k], skyline[k + stride] - climb);
+    }
 
   // Steps the ray can take from (i, j) before it leaves a cleared tile.
   function leap({ cells, across, top }, i, j, y, di, dj, step) {
@@ -43,7 +59,9 @@ export function occluder({ dem, demScale, size: n, spacing, datum }) {
     const dx = eye.x - point.x,
       dz = eye.z - point.z,
       dy = eye.y - point.y,
-      steps = Math.ceil(Math.sqrt(dx * dx + dz * dz) / 45);
+      distance = Math.sqrt(dx * dx + dz * dz),
+      uphill = dy >= grade * distance,
+      steps = Math.ceil(distance / 45);
     const di = dx / steps / spacing,
       dj = dz / steps / spacing,
       rise = dy / steps;
@@ -56,12 +74,21 @@ export function occluder({ dem, demScale, size: n, spacing, datum }) {
       if (x > edge || x < -edge || z > edge || z < -edge) return false;
       const i = Math.min(x / spacing + half, last - 0.001),
         j = Math.min(z / spacing + half, last - 0.001);
-      const skip =
-        leap(coarse, i, j, y, di, dj, rise) ||
-        leap(fine, i, j, y, di, dj, rise);
-      if (skip) {
-        s += skip;
-        continue;
+      if (uphill) {
+        const k =
+          Math.floor(j / fine.cells) * width + Math.floor(i / fine.cells);
+        // Both endpoints may be on the inside edges of their tiles,
+        // shortening the climb by up to one tile on each axis.
+        if (y + 8 > skyline[k] + 2 * climb) return false;
+        if (y + 8 > fine.top[k]) continue;
+      } else {
+        const skip =
+          leap(coarse, i, j, y, di, dj, rise) ||
+          leap(fine, i, j, y, di, dj, rise);
+        if (skip) {
+          s += skip;
+          continue;
+        }
       }
       const u = Math.floor(i),
         v = Math.floor(j),

@@ -163,3 +163,12 @@ test('a preview that holds some of the maps says where the others open', async (
   expect(sugar).toMatchObject({ status: 'live', opens: 'https://example.org/south' })
   expect(stowe.status).toBe('planned')
 })
+
+test('a merged pin can tie an earlier candidate on either axis, and pins exactly a radius apart stay separate', () => {
+  for (const reverse of [false, true]) {
+    const points = [[0, 0], [10, 1], [10, -1], [0, 10], [0, 21]].map(([x, y], id) =>
+      reverse ? { x: y, y: x, id } : { x, y, id },
+    )
+    expect(cluster(points, 11).map((g) => g.members.map((m) => m.id))).toEqual([[0, 1, 2], [3], [4]])
+  }
+})

@@ -8,6 +8,8 @@
 //
 // Options: --devices desktop,mobile  --runs 3  --mountain killington
 //          --stages load,frames,switch
+//          --backcountry    start in Backcountry
+//          --stages orbit   load and a single full turn per visit
 //          --switch a,b,c     mountains to open and close, one after another
 //          --profile          CPU profile of the frame scenarios, unminified
 //
@@ -41,6 +43,7 @@ const engines = list("engines", "."),
   route = built(
     option("switch", "killington,bolton-valley,whiteface,stowe,killington"),
   ),
+  backcountry = argv.includes("--backcountry"),
   profiling = argv.includes("--profile");
 const devices = {
   desktop: {
@@ -144,8 +147,16 @@ async function load(browser, device, url) {
     };
     p.native(wait);
   });
-  await page.goto(url + "?mountain=" + mountain, { waitUntil: "commit" });
+  await page.goto(
+    url + "?mountain=" + mountain + (backcountry ? "&backcountry" : ""),
+    { waitUntil: "commit" },
+  );
   await page.waitForFunction(() => window.__probe?.shown);
+  if (
+    backcountry &&
+    !(await page.locator("#backcountry[aria-pressed=true]").count())
+  )
+    throw Error("Backcountry unavailable on " + mountain);
   const m = await metrics(cdp);
   // The browser reports a long task a moment after it ends.
   await page.waitForTimeout(300);
@@ -159,9 +170,10 @@ async function load(browser, device, url) {
     received: Math.max(
       ...performance.getEntriesByType("resource").map((e) => e.responseEnd),
     ),
-    bytes: performance
-      .getEntriesByType("resource")
-      .reduce((sum, e) => sum + e.encodedBodySize, 0),
+    bytes: [
+      ...performance.getEntriesByType("navigation"),
+      ...performance.getEntriesByType("resource"),
+    ].reduce((sum, e) => sum + e.encodedBodySize, 0),
   }));
   return {
     ...tab,
@@ -226,6 +238,13 @@ async function scenarios(page, cdp, device) {
   const result = {};
 
   await set({ time: "Midday", weather: "Clear" });
+  if (stages.includes("orbit")) {
+    await settle(4);
+    await orbit(4);
+    await settle(3);
+    result.orbit = await orbit();
+    return result;
+  }
   await settle(20);
   result.idle = await watch(3000);
   await orbit(6); // Warm the JIT before the measured pass.
@@ -344,7 +363,7 @@ async function measureBuild(build, id, run) {
   const device = devices[id],
     browser = await chromium.launch(launchOptions),
     record = {};
-  if (stages.includes("load") || stages.includes("frames")) {
+  if (stages.some((s) => ["load", "frames", "orbit"].includes(s))) {
     const { page, cdp, errors, result } = await load(
       browser,
       device,
@@ -360,7 +379,7 @@ async function measureBuild(build, id, run) {
     await page.waitForTimeout(id === "mobile" ? 8000 : 4000);
     record.heap = await heap(cdp);
     record.gpu = await page.evaluate(() => window.__probe.memory());
-    if (stages.includes("frames")) {
+    if (stages.includes("frames") || stages.includes("orbit")) {
       if (profiling && !run) {
         await cdp.send("Profiler.enable");
         await cdp.send("Profiler.setSamplingInterval", { interval: 200 });
@@ -412,6 +431,7 @@ const reports = builds.map(({ label, code, renderer, results, out }) => {
   const report = {
     label,
     mountain,
+    backcountry,
     runs,
     renderer,
     code,

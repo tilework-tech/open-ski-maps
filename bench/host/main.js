@@ -5,8 +5,8 @@ import { mountSkiMap } from "@engine/index.js";
 const host = document.querySelector("#host");
 window.bench = {
   root: () => host.firstElementChild.shadowRoot,
-  async open(slug) {
-    window.map = mountSkiMap(host, "/mountains/" + slug + "/pack/");
+  async open(slug, options) {
+    window.map = mountSkiMap(host, "/mountains/" + slug + "/pack/", options);
     const pack = (window.bench.pack = await window.map.ready),
       { trails, lifts, lodges, ops } = pack;
     // Pick features by shape, so every mountain runs the same steps.
@@ -29,5 +29,9 @@ window.bench = {
     window.map = window.bench.features = window.bench.pack = null;
   },
 };
-const slug = new URLSearchParams(location.search).get("mountain");
-if (slug) window.bench.open(slug).then(() => (window.bench.ready = true));
+const params = new URLSearchParams(location.search),
+  slug = params.get("mountain");
+if (slug)
+  window.bench
+    .open(slug, { layers: { backcountry: params.has("backcountry") } })
+    .then(() => (window.bench.ready = true));

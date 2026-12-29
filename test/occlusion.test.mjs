@@ -57,3 +57,17 @@ for (const [name, pack] of [
     }
     assert.ok(hidden > total * 0.05 && hidden < total * 0.95, "both cases");
   });
+
+test("steep uphill rays still see a ridge beyond the first clear valley", () => {
+  const size = 129,
+    spacing = 10,
+    dem = new Uint16Array(size * size);
+  for (let row = 0; row < size; row++) dem[row * size + 96] = 180;
+  const hides = occluder({ dem, size, spacing, demScale: 1, datum: 0 });
+  const point = { x: 5, y: 0, z: 0 };
+  // The seventh step lands just short of the ridge crest.
+  for (const z of [0, 1, -1]) {
+    assert.ok(hides({ x: 904, y: 700, z }, point));
+    assert.ok(!hides({ x: 904, y: 880, z }, point));
+  }
+});

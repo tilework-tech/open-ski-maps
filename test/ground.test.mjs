@@ -2,6 +2,9 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import * as T from "three";
 import { groundTiles } from "../engine/ground.js";
+import { prepareTerrain, buffersOf } from "../engine/prepare.js";
+import { folder } from "./packs.mjs";
+import { readPack } from "../pipeline/lib/files.mjs";
 import { tileData } from "../engine/tiles.js";
 
 const spacing = 20,
@@ -112,4 +115,13 @@ test("the bounds of a tile hold all of it, and not the far side of the map", () 
   // The sphere of the first tile ends before the opposite corner of the map.
   const { center, radius } = tiles[0].boundingSphere;
   assert.ok(corners.at(-1).every((p) => center.distanceTo(p) > radius));
+});
+
+test("a distant valley shares its grid around the central opening", () => {
+  const { land } = prepareTerrain(readPack(folder("vail")))(new Uint8Array(1));
+  const bytes = buffersOf(land.far).reduce(
+    (sum, buffer) => sum + buffer.byteLength,
+    0,
+  );
+  assert.ok(bytes < 1.3e6, bytes + " B of distant geometry");
 });

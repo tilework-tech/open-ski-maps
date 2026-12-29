@@ -6,7 +6,8 @@
 // flights land in the same place in both. Results go to .bench/visual.
 //
 // MOUNTAINS=a,b  DEVICE=desktop  ONLY=midday,night  LIMIT=0.05 (percent)
-// TEXTURES=phone uses the texture format of phones.
+// TEXTURES=phone uses the texture format of phones. DPR sets the phone scale.
+// ONLY=midday,backcountry compares both layers at the same camera and time.
 // REUSE=1 keeps the reference shots of an earlier run.
 import fs from "node:fs";
 import { chromium } from "playwright";
@@ -42,10 +43,14 @@ const pin = (kind, key) => (page) =>
     [kind, key],
   );
 const clear = (page) => page.keyboard.press("Escape");
+const only = process.env.ONLY?.split(",");
 const scenes = {
   // Another time first, so both engines paint the sky for this one.
   midday: [set({ time: "Night" }), set({ time: "Midday", weather: "Clear" })],
-  golden: [set({ time: "Golden Hour" })],
+  ...(only?.includes("backcountry")
+    ? { backcountry: [layers({ backcountry: true })] }
+    : {}),
+  golden: [set({ time: "Golden Hour", layers: { backcountry: false } })],
   alpenglowSnow: [
     set({
       time: "Alpenglow",
@@ -78,13 +83,19 @@ const scenes = {
 const [main, ...others] = built(
   process.env.MOUNTAINS ?? "killington,bolton-valley,mont-tremblant",
 );
-const brief = ["midday", "nightClear", "steepness", "topDown", "liftBase"];
-const only = process.env.ONLY?.split(",");
+const brief = [
+  "midday",
+  "backcountry",
+  "nightClear",
+  "steepness",
+  "topDown",
+  "liftBase",
+];
 const devices = {
   desktop: { viewport: { width: 1440, height: 900 } },
   mobile: {
     viewport: { width: 390, height: 844 },
-    deviceScaleFactor: 2,
+    deviceScaleFactor: Number(process.env.DPR ?? 2),
     hasTouch: true,
   },
 };
@@ -138,6 +149,11 @@ async function capture(side, id, slug) {
       await page.evaluate(() => window.nextFrames(3));
     }
     if (!wanted.includes(name)) continue;
+    if (
+      name === "backcountry" &&
+      !(await page.locator("#backcountry[aria-pressed=true]").count())
+    )
+      throw Error("Backcountry unavailable on " + slug);
     await page.evaluate(() => window.nextFrames(4));
     // A slow rasterizer presents late. Wait until two captures agree.
     let last;
@@ -149,6 +165,7 @@ async function capture(side, id, slug) {
       await page.waitForTimeout(700);
     }
     fs.writeFileSync(file(name), last);
+    if (name === wanted.at(-1)) break;
   }
   await context.close();
   if (errors.length) throw Error(`${side} ${slug}: ${errors.join("; ")}`);
@@ -185,6 +202,9 @@ try {
           device: id,
           mountain: slug,
           scene,
+          pixels: n,
+          changed: any,
+          over16: visible,
           "changed %": +((any / n) * 100).toFixed(3),
           "over 16/255 %": +((visible / n) * 100).toFixed(4),
           "mean diff": +(sum / n).toFixed(4),
