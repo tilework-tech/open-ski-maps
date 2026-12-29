@@ -30,7 +30,7 @@
 
 ## Deploy
 
-Run the `deploy` workflow from `main`:
+The `deploy` workflow runs automatically on pushes to `main`. You can also trigger it manually from `main`:
 
 ```sh
 gh workflow run deploy.yml --ref main
