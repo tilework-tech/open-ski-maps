@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { afterEach, expect, test, vi } from 'vitest'
 import { cluster, selectMountains } from '../src/explorer'
 import { MountainRegistry, findMountain, regions } from '../src/registry'
@@ -80,12 +81,12 @@ const byRegion = {
   Virginia: 'bryce massanutten the-homestead wintergreen',
   'North Carolina': 'appalachian-mountain beech cataloochee hatley-pointe sugar',
   Tennessee: 'ober-mountain',
-  California: 'mammoth-mountain',
-  Washington: 'crystal-mountain',
-  Oregon: 'mt-bachelor',
   Colorado: 'breckenridge',
   Utah: 'snowbird',
   Wyoming: 'jackson-hole',
+  California: 'mammoth-mountain',
+  Washington: 'crystal-mountain',
+  Oregon: 'mt-bachelor',
   Québec:
     'belle-neige bromont camp-fortune centre-de-plein-air-de-la-haute-gaspesie centre-de-plein-air-de-levis centre-de-ski-le-relais centre-de-ski-mont-bechervaise centre-de-ski-mont-belu centre-de-ski-saint-georges centre-vorlage club-ski-beauce do-mi-ski gallix le-massif le-valinouet mont-adstock mont-apic mont-biencourt mont-blanc mont-cascades-ski mont-castor mont-chalco mont-chilly mont-fortin mont-grand-fonds mont-habitant mont-kanasuta mont-lac-vert mont-orford mont-orignal mont-rigaud mont-sainte-anne mont-sauvage mont-ste-marie mont-sutton mont-ti-basse mont-tremblant mont-video mont-villa-saguenay owls-head parc-du-mont-comi parc-du-mont-saint-mathieu petit-chamonix pin-rouge ski-chantecler ski-garceau ski-la-reserve ski-la-tuque ski-mont-avalanche ski-mont-gabriel ski-montcalm ski-morin-heights ski-saint-bruno sommet-edelweiss sommet-olympia sommet-saint-sauveur station-de-ski-du-mont-bellevue station-de-ski-mont-edouard station-de-ski-mont-miller station-du-mont-gleason station-petit-chic-chocs station-touristique-baie-des-sables station-touristique-du-massif-du-sud station-touristique-stoneham station-touristique-val-saint-come tobo-ski val-direne val-neigette vallee-bleue vallee-du-parc',
   Ontario:
@@ -104,6 +105,10 @@ test('regions hold all live maps between them', () => {
   const listed = Object.values(byRegion).flatMap((slugs) => slugs.split(' '))
   expect(listed).toHaveLength(296)
   expect(selectMountains(MountainRegistry, { status: 'live' })).toHaveLength(296)
+})
+test('the site speaks of mountains everywhere, not of one coast', () => {
+  for (const file of ['README.md', 'web/index.html', 'web/src/main.ts', 'web/docs.md', 'pack.schema.json'])
+    expect(readFileSync(file, 'utf8'), file).not.toMatch(/ice\s+coast|from\s+Tennessee\s+to\s+Newfoundland/i)
 })
 test('the table finds a mountain by its state or province, with or without accents', () => {
   const found = (q: string) => selectMountains(MountainRegistry, { q, status: 'live' }).map((m) => m.slug)

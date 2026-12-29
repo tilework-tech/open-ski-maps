@@ -156,7 +156,7 @@
         "region": {
           "type": "string",
           "minLength": 1,
-          "description": "Group on the regional map, such as Ice Coast"
+          "description": "Ski region, such as Wasatch Mountains"
         },
         "state": {
           "type": "string",

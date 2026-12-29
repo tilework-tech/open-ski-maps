@@ -1,35 +1,11 @@
 import packs from 'virtual:packs'
 import index from '../../mountains/index.json'
+import names from '../../mountains/regions.json'
 
-export const regions: Record<string, string> = {
-  VT: 'Vermont',
-  NH: 'New Hampshire',
-  ME: 'Maine',
-  NY: 'New York',
-  MA: 'Massachusetts',
-  CT: 'Connecticut',
-  RI: 'Rhode Island',
-  NJ: 'New Jersey',
-  PA: 'Pennsylvania',
-  OH: 'Ohio',
-  MD: 'Maryland',
-  WV: 'West Virginia',
-  VA: 'Virginia',
-  NC: 'North Carolina',
-  TN: 'Tennessee',
-  CA: 'California',
-  WA: 'Washington',
-  OR: 'Oregon',
-  CO: 'Colorado',
-  UT: 'Utah',
-  WY: 'Wyoming',
-  QC: 'Québec',
-  ON: 'Ontario',
-  NB: 'New Brunswick',
-  NS: 'Nova Scotia',
-  PE: 'Prince Edward Island',
-  NL: 'Newfoundland and Labrador',
-}
+/** The states and provinces that hold a mountain, by code, in the order of mountains/regions.json. */
+export const regions: Record<string, string> = Object.fromEntries(
+  Object.entries(names).filter(([code]) => index.some((m) => m.region === code)),
+)
 export const statuses: Record<string, string> = {
   live: '3D Live',
   queued: 'Pipeline Queued',

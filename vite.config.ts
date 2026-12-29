@@ -1,5 +1,17 @@
+import { readFileSync } from 'node:fs'
 import { defineConfig } from 'vite'
 import { packs } from './tools/packs.mjs'
+
+/** Search engines read the page without running it, so its counts are filled in here. */
+const counts = {
+  name: 'counts',
+  transformIndexHtml(html: string) {
+    const catalog: { region: string }[] = JSON.parse(readFileSync('mountains/index.json', 'utf8'))
+    return html
+      .replaceAll('%MOUNTAINS%', String(catalog.length))
+      .replaceAll('%REGIONS%', String(new Set(catalog.map((m) => m.region)).size))
+  },
+}
 
 export default defineConfig(({ mode }) => ({
   base: mode === 'artifact' ? './' : '/',
@@ -8,6 +20,7 @@ export default defineConfig(({ mode }) => ({
   // An artifact bundle keeps its largest grids in the document store. One artifact cannot
   // hold every mountain, so ONLY lists the slugs of a part. The website always has them all.
   plugins: [
+    counts,
     packs(
       mode === 'artifact'
         ? { artifact: true, store: process.env.TERRAIN_STORE, only: process.env.ONLY?.split(',') }
@@ -19,6 +32,8 @@ export default defineConfig(({ mode }) => ({
     outDir: '../dist',
     emptyOutDir: true,
     chunkSizeWarningLimit: 5000,
+    // Hundreds of map tiles must not end up inside the script.
+    assetsInlineLimit: (file) => (file.includes('/basemap/') ? false : undefined),
     modulePreload: mode === 'artifact' ? false : undefined,
     rolldownOptions: {
       output: {

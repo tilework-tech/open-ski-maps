@@ -1,132 +1,83 @@
-import image from './frame.json'
-import outlines from './regions.json'
+import outlines from './outlines.json'
+import places from './places.json'
+import { basemap } from './basemap'
 import { cluster, type Point } from './explorer'
+import { WORLD, meters, project } from './mercator'
 import { MountainRegistry, regions, type Mountain } from './registry'
+import { MAX_ZOOM } from './tiles'
 import { feet } from './directory'
 import { icon } from './icons'
 
-// Pixel space of the relief image. tools/bake-atlas.mjs draws it from Web Mercator tiles at zoom 7.
-const project = ([lon, lat]: number[]) => ({
-  x: (((lon + 180) / 360) * 128 - image.west) * 256,
-  y: ((1 - Math.asinh(Math.tan((lat * Math.PI) / 180)) / Math.PI) * 64 - image.north) * 256,
-})
 const points = MountainRegistry.map((m) => ({ ...project(m.center), m }))
-type Place = [string, number, number]
-const states: Place[] = [
-  ['Québec', -73.03, 46.5],
-  ['Ontario', -78.6, 45.35],
-  ['Maine', -69.1, 45.3],
-  ['New Brunswick', -66.3, 46.6],
-  ['Nova Scotia', -63.3, 45.15],
-  ['Newfoundland and Labrador', -56, 48.6],
-  ['New York', -75.65, 43.03],
-  ['Pennsylvania', -77.6, 40.95],
-  ['Ohio', -82.85, 40.15],
-  ['Maryland', -76.75, 39.45],
-  ['Virginia', -78.1, 37.3],
-  ['West Virginia', -81, 38.75],
-  ['North Carolina', -79.2, 35.55],
-  ['Tennessee', -86.4, 35.85],
-  ['California', -120.4, 36.8],
-  ['Washington', -120.4, 47.55],
-  ['Oregon', -120.55, 43.65],
-  ['Colorado', -105.3, 38.75],
-  ['Utah', -111.7, 39.2],
-  ['Wyoming', -107.4, 43],
-  ['Vermont', -72.64, 44.8],
-  ['New Hampshire', -71.44, 43.55],
-  ['Massachusetts', -71.55, 42.22],
-  ['New Jersey', -74.5, 39.95],
-  ['Connecticut', -72.7, 41.55],
-  ['Rhode Island', -71.55, 41.72],
-  ['Prince Edward Island', -63.4, 46.42],
-]
-const cities: Place[] = [
-  ['Denver', -104.99, 39.74],
-  ['Salt Lake City', -111.89, 40.76],
-  ['Montréal', -73.57, 45.5],
-  ['Québec City', -71.21, 46.81],
-  ['Boston', -71.06, 42.36],
-  ['New York City', -74, 40.71],
-  ['Philadelphia', -75.16, 39.95],
-  ['Pittsburgh', -79.99, 40.44],
-  ['Washington', -77.04, 38.9],
-  ['Ottawa', -75.69, 45.42],
-  ['Toronto', -79.38, 43.65],
-  ['Buffalo', -78.87, 42.89],
-  ['Cleveland', -81.69, 41.5],
-  ['Columbus', -83, 39.96],
-  ['London', -81.25, 42.98],
-  ['Portland', -70.25, 43.66],
-  ['Albany', -73.76, 42.65],
-  ['Hartford', -72.67, 41.76],
-  ['Richmond', -77.44, 37.54],
-  ['Charlotte', -80.84, 35.23],
-  ['Charleston', -81.63, 38.35],
-  ['Roanoke', -79.94, 37.27],
-  ['Asheville', -82.55, 35.6],
-  ['Syracuse', -76.15, 43.05],
-  ['Scranton', -75.66, 41.41],
-  ['Harrisburg', -76.88, 40.27],
-  ['Burlington', -73.21, 44.48],
-  ['Bangor', -68.77, 44.8],
-  ['Fredericton', -66.64, 45.96],
-  ['Halifax', -63.58, 44.65],
-  ['Moncton', -64.78, 46.09],
-  ['Corner Brook', -57.95, 48.95],
-  ['Sydney', -60.19, 46.14],
-  ['Gaspé', -64.48, 48.83],
-  ['Knoxville', -83.92, 35.96],
-  ['Baltimore', -76.61, 39.29],
-  ['Barrie', -79.69, 44.39],
-  ['North Bay', -79.46, 46.31],
-  ['Sudbury', -80.99, 46.49],
-  ['Thunder Bay', -89.25, 48.38],
-  ['Kenora', -94.49, 49.77],
-  ['Saguenay', -71.07, 48.43],
-  ['Rimouski', -68.52, 48.45],
-  ['Sherbrooke', -71.89, 45.4],
-  ['Concord', -71.54, 43.21],
-  ['Rutland', -72.97, 43.61],
-  ['Hanover', -72.29, 43.7],
-  ['Waterbury', -72.76, 44.34],
-  ['Manchester', -73.05, 43.16],
-]
+/** Names by importance. `from` and `to` are the zooms between which each one helps. */
+const names = [
+  ...places.countries.map(([name, lon, lat, from]) => ({ name, lon, lat, from, to: 3.4, kind: 'state' })),
+  ...places.states.map(([name, lon, lat]) => ({ name, lon, lat, from: 3.4, to: 10, kind: 'state' })),
+  ...places.cities.map(([name, lon, lat, from]) => ({ name, lon, lat, from, to: Infinity, kind: '' })),
+].map(({ name, lon, lat, from, to, kind }) => ({
+  name: String(name),
+  from: Number(from),
+  to,
+  kind,
+  ...project([Number(lon), Number(lat)]),
+  node: undefined as HTMLElement | undefined,
+}))
+/** The closest view, in pixels for one unit of the world. */
+const CLOSEST = 2 ** MAX_ZOOM
 const limit = (x: number, min: number, max: number) => Math.max(min, Math.min(x, max))
 type Camera = Point & { z: number }
 export function atlas(root: HTMLElement, choose: (m: Mountain) => void, regionChange: (r: string) => void) {
-  const land = root.querySelector<HTMLElement>('#land')!,
+  const land = root.querySelector<SVGSVGElement>('#land')!,
     pins = root.querySelector<HTMLElement>('#pins')!,
     tip = root.querySelector<HTMLElement>('[role=tooltip]')!
   const scale = root.querySelector<HTMLElement>('.scale')!
-  const svg = land.querySelector('svg')!
-  svg.setAttribute('viewBox', `0 0 ${image.width} ${image.height}`)
-  Object.assign(land.style, { width: image.width + 'px', height: image.height + 'px' })
-  for (const [state, d] of Object.entries(outlines)) {
-    const path = document.createElementNS(svg.namespaceURI!, 'path')
+  const shapes = land.querySelector('g')!,
+    labels = root.querySelector('#names')!
+  const shape = (d: string, code?: string) => {
+    const path = document.createElementNS(land.namespaceURI, 'path')
     path.setAttribute('d', d)
-    if (regions[state]) path.setAttribute('data-region', state)
-    svg.append(path)
+    if (code) path.setAttribute('data-code', code)
+    if (code && regions[code]) path.setAttribute('data-region', code)
+    shapes.append(path)
+    return path
   }
-  const labels = [...states, ...cities].map(([name, lon, lat], i) => {
-    const node = document.createElement('span')
-    node.textContent = name
-    if (i < states.length) node.className = 'state'
-    root.querySelector('#names')!.append(node)
-    return { node, ...project([lon, lat]) }
-  })
+  for (const [code, d] of Object.entries(outlines.areas)) shape(d, code)
+  shape(outlines.borders).setAttribute('class', 'border')
+  for (const label of names) label.node = undefined
   let w = 0,
     h = 0,
     cam: Camera = { x: 0, y: 0, z: 1 },
     min = 1,
+    // The scale that shows every mountain.
+    home = 1,
     frame = 0,
-    active = ''
+    active = '',
+    // Whether the map still shows a region as it was fitted, so that a new size fits it again.
+    fitted = true,
+    calm = 0,
+    // The legend, the scale and the buttons, which names must not run under.
+    corners: { x: number; y: number; width: number; height: number }[] = []
+  const relief = basemap(root.querySelector('#relief')!, () => relief.draw(view(), !!calm))
+  const view = ({ x, y, z } = cam) => ({ x, y, scale: z, width: w, height: h, ratio: devicePixelRatio || 1 })
   const screen = (p: Point, { x, y, z } = cam) => ({ x: (p.x - x) * z + w / 2, y: (p.y - y) * z + h / 2 })
-  const pinsIn = (view: Camera) =>
-    cluster(
+  const pinsIn = (view: Camera) => {
+    const close = view.z >= CLOSEST
+    const groups = cluster(
       points.map((p) => ({ ...screen(p, view), p })),
-      w < 520 ? 44 : 51,
+      close ? 32 : w < 520 ? 44 : 51,
     )
+    if (!close) return groups
+    // Nobody can zoom in further, so the last neighbors stand around their middle.
+    return groups.flatMap(({ x, y, members }) => {
+      const turn = (2 * Math.PI) / members.length,
+        reach = members.length > 1 ? 17 / Math.sin(turn / 2) : 0
+      return members.map((m, i) => ({
+        x: x + reach * Math.cos(i * turn),
+        y: y + reach * Math.sin(i * turn),
+        members: [m],
+      }))
+    })
+  }
   const fit = (ps: typeof points) => {
     const xs = ps.map((p) => p.x),
       ys = ps.map((p) => p.y)
@@ -135,7 +86,7 @@ export function atlas(root: HTMLElement, choose: (m: Mountain) => void, regionCh
       t = Math.min(...ys),
       b = Math.max(...ys)
     let view: Camera
-    // Keep pins whole and out from under the zoom buttons. Move the map down if there is
+    // Keep pins whole and out from under the legend and the zoom buttons. Move the map down if there is
     // room, or left. A pin can also merge with neighbors past the edge, so try right too.
     for (const [right, top] of [
       [0, 0],
@@ -145,22 +96,35 @@ export function atlas(root: HTMLElement, choose: (m: Mountain) => void, regionCh
       [-52, 110],
     ]) {
       // At least 50 miles across, so that a region with one mountain still shows where it is.
-      const z = Math.min((w - 95 - Math.abs(right)) / Math.max(90, r - l), (h - 144 - top) / Math.max(60, b - t))
+      const z = Math.min((w - 95 - Math.abs(right)) / Math.max(0.7, r - l), (h - 144 - top) / Math.max(0.47, b - t))
       view = bound({ x: (l + r + right / z) / 2, y: (t + b - top / z) / 2, z }, 0)
       const shown = pinsIn(view).filter(({ members }) => members.some(({ p }) => ps.includes(p)))
-      if (shown.every(({ x, y }) => x > 22 && x < w - 22 && y > 22 && y < h - 22 && (x < w - 76 || y > 164))) break
+      const [legend] = corners
+      const free = ({ x, y }: Point) =>
+        x > 22 &&
+        x < w - 22 &&
+        y > 22 &&
+        y < h - 22 &&
+        (x < w - 76 || y > 164) &&
+        (x > legend.x + legend.width / 2 + 20 || y > legend.y + legend.height / 2 + 20)
+      if (shown.every(free)) break
     }
     return view!
   }
   function draw() {
     tip.hidden = true
     const { x, y } = screen({ x: 0, y: 0 })
-    land.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(' + cam.z + ')'
-    const miles =
-      (80 * 69.09) / Math.cosh(Math.PI * (1 - (2 * (cam.y / 256 + image.north)) / 128)) / ((cam.z * 32768) / 360)
+    shapes.setAttribute('transform', `translate(${x},${y}) scale(${cam.z / CLOSEST})`)
+    // Close up the whole screen lies inside one state, and its color would only gray the relief.
+    land.classList.toggle('close', cam.z > 2 ** 8)
+    relief.draw(view(), true)
+    // Ask for sharper relief once the map rests, not for everything it passes.
+    clearTimeout(calm)
+    calm = window.setTimeout(rest, 90)
+    const miles = ((80 / cam.z) * meters(cam.y)) / 1609.344
     scale.textContent = (miles >= 10 ? Math.round(miles) : miles.toFixed(1)) + ' mi'
     const visible = pinsIn(cam).filter((p) => p.x >= -15 && p.x < w + 15 && p.y >= -15 && p.y < h + 15)
-    const occupied = visible.map((p) => ({ x: p.x, y: p.y, width: 48 }))
+    const occupied = [...visible.map((p) => ({ x: p.x, y: p.y, width: 48 })), ...corners]
     function space(x: number, y: number, width: number) {
       if (
         x < width / 2 ||
@@ -192,7 +156,7 @@ export function atlas(root: HTMLElement, choose: (m: Mountain) => void, regionCh
             : m.name + ' · ' + (live ? '3D Live' : 'Contribute'),
         )
         b.innerHTML = group ? String(members.length) : icon('mountain')
-        if (live || (!group && cam.z > min * 4)) {
+        if (live || (!group && cam.z > home * 4)) {
           const labelName = group
             ? members.find(({ p }) => p.m.status === 'live')!.p.m.name + ' +' + (members.length - 1)
             : m.name
@@ -237,18 +201,53 @@ export function atlas(root: HTMLElement, choose: (m: Mountain) => void, regionCh
         return b
       }),
     )
-    for (const { node, ...point } of labels) {
-      const { x, y } = screen(point)
-      node.hidden = !space(x, y, node.textContent!.length * (node.className ? 10 : 7) + 12)
-      node.style.left = x + 'px'
-      node.style.top = y + 'px'
+    const zoom = Math.log2(cam.z)
+    for (const label of names) {
+      const { x, y } = screen(label),
+        { name, kind } = label
+      const show =
+        zoom >= label.from &&
+        zoom < label.to &&
+        Math.abs(x - w / 2) < w / 2 &&
+        Math.abs(y - h / 2) < h / 2 &&
+        space(x, y, name.length * (kind ? 12 : 7) + 12)
+      if (show && !label.node) {
+        label.node = document.createElement('span')
+        label.node.textContent = name
+        label.node.className = kind
+        labels.append(label.node)
+      }
+      if (!label.node) continue
+      label.node.hidden = !show
+      if (!show) continue
+      label.node.style.left = x + 'px'
+      label.node.style.top = y + 'px'
+    }
+    limits()
+  }
+  function rest() {
+    // On a slow device two frames of a flight can lie further apart than this pause.
+    if (root.getAttribute('aria-busy') === 'true') calm = window.setTimeout(rest, 90)
+    else {
+      calm = 0
+      relief.draw(view(), false)
+    }
+  }
+  /** Buttons that can do no more say so. */
+  function limits() {
+    for (const [button, over] of [
+      [plus, cam.z > CLOSEST * 0.999],
+      [minus, cam.z < min * 1.001],
+    ] as const) {
+      if (over && !button.disabled && document.activeElement === button) root.focus({ preventScroll: true })
+      button.disabled = over
     }
   }
   function bound(p: Camera, least = min) {
-    const z = limit(p.z, least, 48)
+    const z = limit(p.z, least, CLOSEST)
     const clamp = (v: number, size: number, max: number) =>
       size / z > max ? max / 2 : limit(v, size / z / 2, max - size / z / 2)
-    return { x: clamp(p.x, w, image.width), y: clamp(p.y, h, image.height), z }
+    return { x: clamp(p.x, w, WORLD), y: clamp(p.y, h, WORLD), z }
   }
   function stop() {
     cancelAnimationFrame(frame)
@@ -256,6 +255,7 @@ export function atlas(root: HTMLElement, choose: (m: Mountain) => void, regionCh
   }
   function fly(target: Camera, animate = true) {
     stop()
+    fitted = false
     const from = cam,
       to = bound(target),
       start = performance.now()
@@ -265,12 +265,14 @@ export function atlas(root: HTMLElement, choose: (m: Mountain) => void, regionCh
       return
     }
     root.setAttribute('aria-busy', 'true')
+    relief.want(view(to))
     function tick(now: number) {
       const k = limit((now - start) / 570, 0, 1),
         t = k * k * (3 - 2 * k)
       const z = from.z * (to.z / from.z) ** t
-      const mix = from.z === to.z ? t : (1 - from.z / z) / (1 - from.z / to.z)
-      cam = { x: from.x + (to.x - from.x) * mix, y: from.y + (to.y - from.y) * mix, z }
+      // Two regions can fit at almost the same scale, which leaves nothing to divide by.
+      const mix = Math.abs(to.z / from.z - 1) < 1e-6 ? t : (1 - from.z / z) / (1 - from.z / to.z)
+      cam = k < 1 ? { x: from.x + (to.x - from.x) * mix, y: from.y + (to.y - from.y) * mix, z } : to
       draw()
       if (k < 1) frame = requestAnimationFrame(tick)
       else stop()
@@ -279,27 +281,34 @@ export function atlas(root: HTMLElement, choose: (m: Mountain) => void, regionCh
   }
   function focus(region: string, animate = true) {
     active = region
-    for (const path of svg.children)
+    for (const path of shapes.children)
       path.classList.toggle('selected', path.getAttribute('data-region') === region)
     if (w) fly(fit(region ? points.filter((p) => p.m.region === region) : points), animate)
+    fitted = true
   }
   function zoom(factor: number, p = { x: w / 2, y: h / 2 }, animate = true) {
-    const z = limit(cam.z * factor, min, 48)
+    const z = limit(cam.z * factor, min, CLOSEST)
     fly(
       { x: cam.x + (p.x - w / 2) * (1 / cam.z - 1 / z), y: cam.y + (p.y - h / 2) * (1 / cam.z - 1 / z), z },
       animate,
     )
   }
+  const [plus, minus, reset] = root.querySelectorAll<HTMLButtonElement>('.zoom button')
   new ResizeObserver(() => {
     if (!root.clientWidth || !root.clientHeight || (w === root.clientWidth && h === root.clientHeight)) return
-    const keepView = w > 0 && cam.z > min * 1.01
+    const keepView = w > 0 && !fitted
     w = root.clientWidth
     h = root.clientHeight
-    min = fit(points).z
+    const frame = root.getBoundingClientRect()
+    corners = [...root.querySelectorAll('.legend, .scale, .zoom button')].map((node) => {
+      const { left, top, width, height } = node.getBoundingClientRect()
+      return { x: left - frame.left + width / 2, y: top - frame.top + height / 2, width, height }
+    })
+    home = fit(points).z
+    min = Math.min(home, Math.max(w, h) / WORLD)
     if (keepView) fly(cam, false)
     else focus(active, false)
   }).observe(root)
-  const [plus, minus, reset] = root.querySelectorAll<HTMLButtonElement>('.zoom button')
   plus.onclick = () => zoom(1.8)
   minus.onclick = () => zoom(1 / 1.8)
   reset.onclick = () => regionChange('')

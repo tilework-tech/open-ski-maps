@@ -117,7 +117,7 @@ function start() {
     $schema: "../../pipeline/config.schema.json",
     name: flags.name,
     slug,
-    region: flags.region ?? "Ice Coast",
+    region: flags.region ?? flags.state,
     state: flags.state,
     country: flags.country ?? "US",
     center,

@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { expect, test, type Page } from '@playwright/test'
 import { eccc, nws } from '../test/fixtures/weather.mjs'
+import { TERRAIN, stretch, terrainTiles } from './terrain'
 
 type Entry = { slug: string; name: string; region: string; status: string; night: boolean }
 const catalog: Entry[] = JSON.parse(readFileSync('mountains/index.json', 'utf8'))
@@ -51,6 +52,7 @@ const services = () => {
     return eccc({ now, stations: [airport(at)], city: { at, temperature: 0 } })(url)
   }
 }
+const tileCalls = new WeakMap<Page, { z: number; x: number; y: number }[]>()
 const weatherCalls = new WeakMap<Page, string[]>()
 
 // The Nori preview routes with a hash inside a frame. Everything else is the same.
@@ -75,6 +77,7 @@ test.beforeEach(async ({ page }) => {
       headers: { 'access-control-allow-origin': '*' },
     })
   })
+  tileCalls.set(page, await terrainTiles(page))
   // Every WebGL context the page ever creates, to prove that maps let go of theirs.
   await page.addInitScript(() => {
     // Weak, so that watching a map does not keep it in memory.
@@ -133,9 +136,16 @@ test('homepage, animated region and cluster zoom, then pin to terrain and back',
   await page.goto('/')
   await expect(page.getByRole('heading', { name: 'Open Ski Maps' })).toBeVisible()
   await expect(page.locator('#stats')).toContainText(new RegExp(live.length + '\\s*live 3D maps'))
-  await expect(page.locator('#stats')).toContainText(new RegExp(regions.length + '\\s*regions'))
-  await page.getByText('Explore Mountains', { exact: true }).first().click()
+  await expect(page.locator('#stats')).toContainText(new RegExp(new Set(catalog.map((m) => m.region)).size + '\\s*regions'))
+  await expect(page.locator('meta[name=description]')).toHaveAttribute('content', new RegExp(`${catalog.length} mountains`))
+  // The overview comes with the site. Only a closer look asks the terrain service.
+  await settled(page)
+  await expect(page.locator('#relief')).toHaveAttribute('data-loading', 'false')
+  expect(tileCalls.get(page)).toEqual([])
+  await page.getByRole('link', { name: 'Explore Mountains' }).click()
   await expect(page).toHaveURL(/\/explore$/)
+  await expect(page).toHaveTitle('Mountain Explorer · Open Ski Maps')
+  await expect(page.getByRole('heading', { name: 'Mountain Explorer' })).toBeVisible()
   const map = page.getByRole('region', { name: 'Regional map' })
   const scale = map.getByLabel('Map scale')
   const original = await scale.innerText()
@@ -343,6 +353,154 @@ test('a region polygon changes the table scope and filters are reversible', asyn
   await page.getByRole('checkbox', { name: 'Night skiing' }).check()
   await expect(page.getByRole('row', { name: /Bolton Valley/ })).toBeVisible()
   await expect(page.getByRole('row', { name: /^Killington/ })).toHaveCount(0)
+})
+
+/** Zoom with the wheel over a place, as given by its outline, until the map goes no closer. */
+async function diveInto(page: Page, code: string) {
+  const map = page.getByRole('region', { name: 'Regional map' })
+  const middle = () =>
+    page.locator(`path[data-code="${code}"]`).evaluate((path) => {
+      const { left, top, width, height } = path.getBoundingClientRect()
+      return { x: left + width / 2, y: top + height / 2 }
+    })
+  const box = (await map.boundingBox())!
+  const [cx, cy] = [box.x + box.width / 2, box.y + box.height / 2]
+  // Drag the place to the middle of the map first.
+  for (let i = 0; i < 25; i++) {
+    const at = await middle()
+    const [dx, dy] = [at.x - cx, at.y - cy].map((d) => Math.max(-150, Math.min(150, d)))
+    if (Math.hypot(dx, dy) < 3) break
+    await page.mouse.move(cx + dx / 2, cy + dy / 2)
+    await page.mouse.down()
+    await page.mouse.move(cx - dx / 2, cy - dy / 2, { steps: 4 })
+    await page.mouse.up()
+  }
+  await page.mouse.move(cx, cy)
+  for (let i = 0; i < 40 && (await map.getByLabel('Zoom in').isEnabled()); i++) await page.mouse.wheel(0, -120)
+  await expect(map.getByLabel('Zoom in')).toBeDisabled()
+}
+for (const [place, code, west, east] of [
+  ['Vermont in the East', 'VT', -73.5, -71.4],
+  ['Utah in the West', 'UT', -114.1, -109],
+] as const)
+  test(`explorer map stays sharp down to the closest zoom over ${place}`, async ({ page }) => {
+    await page.goto('/explore')
+    await settled(page)
+    await diveInto(page, code)
+    // At most one screen pixel for each sample of the terrain, with a little room for measuring.
+    await expect(page.locator('#relief')).toHaveAttribute('data-loading', 'false')
+    const stretched = await stretch(page)
+    expect(stretched).toBeGreaterThan(0.4)
+    expect(stretched).toBeLessThan(1.1)
+    const calls = tileCalls.get(page)!,
+      last = calls.at(-1)!
+    expect(Math.max(...calls.map(({ z }) => z))).toBeLessThanOrEqual(12)
+    const lon = (last.x / 2 ** last.z) * 360 - 180
+    expect(lon).toBeGreaterThan(west - 1)
+    expect(lon).toBeLessThan(east + 1)
+    await page.getByLabel('Zoom out').click()
+    await expect(page.getByLabel('Zoom in')).toBeEnabled()
+    await page.getByLabel('Fit all mountains').click()
+    await settled(page)
+    await expect(page.locator('#pins button').first()).toBeVisible()
+  })
+test('explorer map stays usable when the terrain service is down, and does not hammer it', async ({ page }) => {
+  const asked: string[] = []
+  await page.route(TERRAIN, (route) => {
+    asked.push(route.request().url())
+    return route.abort()
+  })
+  await page.goto('/explore')
+  await page.getByRole('button', { name: 'Vermont', exact: true }).click()
+  const pin = await pinFor(page, 'Killington')
+  await expect.poll(() => asked.length).toBeGreaterThan(0)
+  await page.waitForTimeout(2500)
+  expect(asked).toEqual([...new Set(asked)])
+  expect(asked.length).toBeLessThan(40)
+  await expect(pin).toBeVisible()
+  // The browser reports the blocked requests itself.
+  errors.set(page, errors.get(page)!.filter((e) => !/Failed to load resource/.test(e)))
+})
+test('explorer map gets its detail back by itself after an outage', async ({ page }) => {
+  await page.clock.install()
+  let down = true,
+    refused = 0
+  await page.route(TERRAIN, (route) => {
+    if (!down) return route.fallback()
+    refused++
+    return route.abort()
+  })
+  await page.goto('/explore')
+  await page.getByRole('button', { name: 'Vermont', exact: true }).click()
+  await expect.poll(() => refused).toBeGreaterThan(0)
+  await expect(page.locator('#relief')).toHaveAttribute('data-loading', 'false')
+  expect(tileCalls.get(page)).toEqual([])
+  down = false
+  await page.clock.fastForward(31_000)
+  await expect.poll(() => stretch(page)).toBeLessThan(1.1)
+  errors.set(page, errors.get(page)!.filter((e) => !/Failed to load resource/.test(e)))
+})
+test('explorer map finishes tiles that it left behind and came back to', async ({ page }) => {
+  let release = () => {}
+  const held = new Promise<void>((resolve) => (release = resolve))
+  await page.route(TERRAIN, async (route) => {
+    await held
+    await route.fallback().catch(() => {})
+  })
+  await page.goto('/explore')
+  const show = async (region: string) => {
+    await page.getByRole('button', { name: region, exact: true }).click()
+    await settled(page)
+    await page.waitForTimeout(150)
+  }
+  for (const region of ['Vermont', 'Maine', 'Vermont', 'Maine', 'Vermont']) await show(region)
+  await expect(page.locator('#relief')).toHaveAttribute('data-loading', 'true')
+  release()
+  await expect.poll(() => stretch(page)).toBeLessThan(1.1)
+  await expect(page.locator('#relief')).toHaveAttribute('data-loading', 'false')
+})
+test('explorer map fits, names and filters mountains from coast to coast', async ({ page }) => {
+  test.skip(!!process.env.SITE_URL, 'Needs the development server, which serves the catalog as a module')
+  const west = [
+    ['Brian Head', 'UT', 'Utah', -112.843, 37.702],
+    ['Vail', 'CO', 'Colorado', -106.355, 39.606],
+    ['Stevens Pass', 'WA', 'Washington', -121.09, 47.745],
+    ['Alyeska', 'AK', 'Alaska', -149.098, 60.96],
+  ] as const
+  const others = ['ID', 'MT', 'WY', 'NM', 'AZ', 'NV', 'CA', 'OR', 'MI', 'WI', 'MN', 'AB', 'BC'].map(
+    (code, i) => ['Hill ' + code, code, '', -118 + i, 45] as const,
+  )
+  const more = [...west, ...others].map(([name, region, , lon, lat]) => ({
+    ...catalog[0],
+    slug: name.toLowerCase().replace(' ', '-'),
+    name,
+    region,
+    state: region,
+    center: [lon, lat],
+  }))
+  await page.route(/\/mountains\/index\.json/, (route) =>
+    route.fulfill({ contentType: 'text/javascript', body: 'export default ' + JSON.stringify([...catalog, ...more]) }),
+  )
+  await page.goto('/explore')
+  await settled(page)
+  const map = page.getByRole('region', { name: 'Regional map' })
+  for (const [name, code, state] of west) {
+    await page.getByRole('button', { name: state, exact: true }).click()
+    await settled(page)
+    await expect(map.getByRole('button', { name: new RegExp('^' + name) })).toBeVisible()
+    await expect(page.locator(`path[data-region="${code}"]`)).toHaveClass('selected')
+  }
+  await map.getByLabel('Fit all mountains').click()
+  await settled(page)
+  // Dozens of regions must not push the map off the screen.
+  expect((await map.boundingBox())!.y).toBeLessThan(380)
+  const legend = (await page.locator('.legend').boundingBox())!
+  for (const pin of await map.locator('#pins button').all()) {
+    const { x, y } = (await pin.boundingBox())!
+    expect(x > legend.x + legend.width || y > legend.y + legend.height).toBe(true)
+  }
+  const labels = await map.locator('#pins button').evaluateAll((nodes) => nodes.map((n) => n.getAttribute('aria-label')).join())
+  for (const name of ['Alyeska', 'Brian Head', 'Killington', 'Marble Mountain']) expect(labels).toContain(name)
 })
 
 test('touch pinch zooms in continuously without opening a resort', async ({ page, isMobile }) => {

@@ -1,35 +1,15 @@
 // The explorer's list of mountains, mountains/index.json.
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 
-const codes = {
-  Vermont: "VT",
-  "New Hampshire": "NH",
-  Maine: "ME",
-  "New York": "NY",
-  Massachusetts: "MA",
-  Connecticut: "CT",
-  "Rhode Island": "RI",
-  "New Jersey": "NJ",
-  Pennsylvania: "PA",
-  Ohio: "OH",
-  Maryland: "MD",
-  "West Virginia": "WV",
-  Virginia: "VA",
-  "North Carolina": "NC",
-  Tennessee: "TN",
-  California: "CA",
-  Washington: "WA",
-  Oregon: "OR",
-  Colorado: "CO",
-  Utah: "UT",
-  Wyoming: "WY",
-  Québec: "QC",
-  Ontario: "ON",
-  "New Brunswick": "NB",
-  "Nova Scotia": "NS",
-  "Prince Edward Island": "PE",
-  "Newfoundland and Labrador": "NL",
-};
+const regions = JSON.parse(
+  readFileSync(
+    new URL("../../mountains/regions.json", import.meta.url),
+    "utf8",
+  ),
+);
+const codes = Object.fromEntries(
+  Object.entries(regions).map(([code, name]) => [name, code]),
+);
 export const findEntry = (catalog, slug) =>
   catalog.find((m) => m.slug === slug || m.aliases?.includes(slug));
 

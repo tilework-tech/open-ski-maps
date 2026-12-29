@@ -6,7 +6,7 @@
     <title>Open Ski Maps: open-source 3D ski and backcountry maps</title>
     <meta
       name="description"
-      content="Open-source 3D maps of ski trails, glades, lifts and backcountry terrain, built by the people who ski them. Explore mountains across the United States and Canada."
+      content="Open-source 3D maps of ski trails, glades, lifts and backcountry terrain, built by the people who ski them. Explore %MOUNTAINS% mountains in %REGIONS% regions, with more on the way."
     />
     <meta name="theme-color" content="#161628" />
     <link rel="canonical" href="https://openskimaps.com/" />
@@ -16,7 +16,7 @@
     <meta property="og:title" content="Open Ski Maps" />
     <meta
       property="og:description"
-      content="Open-source 3D ski and backcountry maps. Explore mountains across the United States and Canada."
+      content="Open-source 3D ski and backcountry maps. Explore %MOUNTAINS% mountains in %REGIONS% regions, with more on the way."
     />
     <meta property="og:image" content="https://openskimaps.com/og.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -71,7 +71,8 @@
           <p id="live-count" aria-live="polite"></p>
         </div>
         <div id="atlas" role="region" aria-label="Regional map" tabindex="0">
-          <div id="land"><svg aria-hidden="true"></svg></div>
+          <canvas id="relief" aria-hidden="true"></canvas>
+          <svg id="land" aria-hidden="true"><g></g></svg>
           <div id="names"></div>
           <div id="pins"></div>
           <div class="legend">
@@ -118,8 +119,9 @@
         <div class="credit">
           Data from <a href="https://openskidata.org/">OpenSkiData / OpenSkiMap.org</a>,
           <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors (ODbL)</a>,
-          Skimap.org, Who’s On First, © Mapterhorn · Natural Earth ·
-          <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">Mapzen Terrain</a>
+          Skimap.org, Who’s On First · Natural Earth · Terrain
+          <a href="https://mapterhorn.com/attribution">© Mapterhorn and its sources</a>, including USGS 3DEP,
+          Copernicus GLO-30 and Natural Resources Canada (Open Government Licence – Canada)
         </div>
       </main>
       <footer class="wrap">

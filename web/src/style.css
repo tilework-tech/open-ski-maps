@@ -224,6 +224,11 @@ p {
   display: flex;
   flex-wrap: wrap;
   gap: 9px;
+  /* Three rows and the top of the next, which shows that there are more. */
+  max-height: 160px;
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #ffffff40 transparent;
 }
 #live-count {
   display: flex;
@@ -267,7 +272,7 @@ p {
   touch-action: none;
   user-select: none;
   height: clamp(500px, 44vw, 720px);
-  /* The sea of the relief image, which fades to it at the edges. */
+  /* The sea of the relief. */
   background: #1a263f;
   cursor: grab;
   contain: layout paint;
@@ -278,30 +283,37 @@ p {
 #atlas:active {
   cursor: grabbing;
 }
+#relief,
 #land {
-  transform-origin: 0 0;
-  background: url(./relief.webp) center/100% 100%;
   position: absolute;
-  will-change: transform;
+  inset: 0;
+  width: 100%;
+  height: 100%;
 }
 #land path {
   fill: transparent;
-  stroke: #b4bed57a;
-  stroke-width: 1.1;
+  stroke: none;
   vector-effect: non-scaling-stroke;
+  pointer-events: none;
+}
+#land .border {
+  fill: none;
+  stroke: #d9dfef80;
+  stroke-width: 1.1;
 }
 #land path[data-region] {
   cursor: pointer;
-  stroke: #d9dfef99;
-  stroke-dasharray: 4 3;
+  pointer-events: fill;
   fill: #a39ae10a;
 }
 #land path.selected,
 #land path[data-region]:hover {
   fill: #ffa3632b;
   stroke: #ffc487;
-  stroke-dasharray: none;
   stroke-width: 1.7;
+}
+#land.close path[data-region] {
+  fill: transparent;
 }
 #names span,
 .scale {
@@ -438,6 +450,11 @@ p {
 }
 #site .zoom button:hover {
   background: #434458;
+}
+#site .zoom button:disabled {
+  color: #ffffff4d;
+  background: none;
+  cursor: default;
 }
 #site .zoom button + button {
   border-top: 1px solid var(--stroke);
