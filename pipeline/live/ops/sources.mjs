@@ -30,6 +30,7 @@ import {
   nextData,
   onPage,
   plainText,
+  readSnow,
   readStatus,
   snowfall,
   tidy,
@@ -88,6 +89,16 @@ const marks = (names, open, closed) => (text) =>
   });
 /** Names that the report and the map spell differently. A person checked each one. */
 const spellings = {
+  "deer-valley": {
+    "East Village Gondola Mid Station": "East Village Gondola I",
+    "East Village Gondola": "East Village Gondola II",
+  },
+  "park-city": {
+    "Skyway Gondola": "Canyons Village Skyway",
+    "9990 Express": "Ninety-Nine 90 Express",
+    "Quicksilver CV Side": "Quicksilver Gondola",
+    "Quicksilver MV Side": "Quicksilver Gondola",
+  },
   "bolton-valley": {
     "Lower Bently": "Lower Bentley",
   },
@@ -327,6 +338,45 @@ const spellings = {
     "Bunny Slope": "Bunny",
   },
 };
+
+// Public Mountain Powder feeds distinguish an open section from an open run.
+const mountainPowder = {
+  read: (text) =>
+    JSON.parse(text).MountainAreas.flatMap((area) => [
+      ...area.Lifts.map((lift) => ({
+        kind: "lift",
+        name: lift.Name,
+        open: word(lift.StatusEnglish),
+      })),
+      ...area.Trails.map((trail) => ({
+        kind: "trail",
+        name: trail.Name,
+        open: word(trail.StatusEnglish),
+        groomed: ["Yes", "First Shift", "Second Shift"].includes(
+          trail.Grooming,
+        ),
+      })),
+    ]),
+  snow(text) {
+    const { BaseArea: base, SnowBaseRangeCM: range } =
+      JSON.parse(text).SnowReport;
+    const [low, high] = range.split(" - ").map((n) => centimetres(n, "cm"));
+    return snowfall({
+      base: low,
+      max: high,
+      fresh: centimetres(base.Last24HoursCm, "cm"),
+    });
+  },
+  notes: (text) => [plainText(JSON.parse(text).SnowReport.Report ?? "")],
+};
+
+const mountainReport = (lifts, trails) => ({
+  updated: /Last Updated:\s*(\w+ \d{1,2})/i,
+  groups: [
+    table(lifts, "lift", 1, 3),
+    table(trails, "trail", 1, 2, { groomed: ".mc__icon-groomed" }),
+  ],
+});
 
 export const sources = [
   // Vermont
@@ -1423,7 +1473,14 @@ export const sources = [
   vail("breckenridge", "Breckenridge", "breckenridge.com", {
     report: "terrain-and-lift-status.aspx",
   }),
+  vail("park-city", "Park City Mountain Resort", "parkcitymountain.com", {
+    report: "terrain-and-lift-status.aspx",
+    snow: "weather-report.aspx",
+  }),
   // Boyne
+  boyne("big-sky", "Big Sky Resort", "bigskyresort.com", "bs", {
+    page: "https://www.bigskyresort.com/current-conditions",
+  }),
   boyne("sugarloaf", "Sugarloaf", "sugarloaf.com", "sl"),
   boyne("sunday-river", "Sunday River", "sundayriver.com", "sr"),
   boyne("loon", "Loon Mountain Resort", "loonmtn.com", "loon"),
@@ -1444,37 +1501,67 @@ export const sources = [
   },
   // The West
   {
+    slug: "deer-valley",
+    provider: "alterra",
+    name: "Deer Valley Resort",
+    url: "https://www.mtnpowder.com/feed?resortId=49",
+    page: "https://www.deervalley.com/explore-the-mountain/mountain-report",
+    updated: /"LastUpdate":"(\d{4}-\d\d-\d\d)/,
+    ...mountainPowder,
+  },
+  {
+    slug: "sun-valley",
+    name: "Sun Valley - Bald Mountain",
+    url: "https://www.sunvalley.com/the-mountain/mountain-report/",
+    snow: (text) =>
+      onPage(text, (page) =>
+        readSnow(
+          page.querySelector('div[data-tab="weather-bald"]')?.innerHTML,
+          { snow: { base: "Base", fresh: "24 hours" } },
+        ),
+      ),
+    ...mountainReport(
+      '[data-tab="lifts-bald"] tbody tr',
+      '[data-tab="trails-bald"] tbody tr',
+    ),
+  },
+  {
+    slug: "snowbasin",
+    name: "Snowbasin Resort",
+    url: "https://www.snowbasin.com/the-mountain/mountain-report",
+    ...mountainReport(".mc-lifts__table tr", ".mc-trails__table tr"),
+    snow: { base: "Base", fresh: "24 hours", before: true },
+  },
+  {
+    slug: "powder-mountain",
+    name: "Powder Mountain Ski Resort",
+    url: "https://powdermountain.com/conditions",
+    updated: /Mountain Report\s*\w+,\s*(\w+ \d{1,2})\s*Updated/i,
+    groups: [
+      {
+        kind: "lift",
+        rows: 'button[class*="status_lift__"]:not([aria-controls^="terrain-"])',
+        name: '[class*="status_liftName__"]',
+        status: '[class*="status_tag__"]',
+      },
+      {
+        kind: "trail",
+        rows: 'div[class*="status_trail__"]',
+        name: '[class*="status_trailName__"]',
+        status: '[class*="status_tag__"]',
+        groomed: /(?:morning|evening) groomed/i,
+      },
+    ],
+    snow: { base: "Base Depth", fresh: "24h Snowfall" },
+  },
+  {
     slug: "mammoth-mountain",
     provider: "alterra",
     name: "Mammoth Mountain",
     // The report page names this feed. It needs no key.
     url: "https://www.mtnpowder.com/feed?resortId=60",
     page: "https://www.mammothmountain.com/on-the-mountain/mountain-report",
-    read: (text) =>
-      JSON.parse(text).MountainAreas.flatMap((area) => [
-        ...area.Lifts.map((lift) => ({
-          kind: "lift",
-          name: lift.Name,
-          open: word(lift.StatusEnglish),
-        })),
-        ...area.Trails.map((trail) => ({
-          kind: "trail",
-          name: trail.Name,
-          open: word(trail.StatusEnglish),
-          groomed: trail.Grooming === "Yes",
-        })),
-      ]),
-    snow(text) {
-      const { BaseArea: base, SnowBaseRangeCM: range } =
-        JSON.parse(text).SnowReport;
-      const [low, high] = range.split(" - ").map((n) => centimetres(n, "cm"));
-      return snowfall({
-        base: low,
-        max: high,
-        fresh: centimetres(base.Last24HoursCm, "cm"),
-      });
-    },
-    notes: (text) => [plainText(JSON.parse(text).SnowReport.Report ?? "")],
+    ...mountainPowder,
   },
   forAgents("mt-bachelor", "powdr", "Mt. Bachelor", "mtbachelor.com"),
   forAgents("snowbird", "snowbird", "Snowbird", "snowbird.com"),

@@ -309,9 +309,29 @@ const counts = [
   ["breckenridge", 262, 35, 0, 115, 4],
   ["snowbird", 214, 14, 1, 150, 6],
   ["jackson-hole", 184, 17, 0, 92, 5],
+  ["big-sky", 484, 40, 0, 179, 0],
+  ["deer-valley", 320, 33, 0, 219, 0],
+  ["park-city", 424, 41, 0, 314, 0],
+  ["powder-mountain", 162, 7, 0, 103, 0],
+  ["sun-valley", 155, 12, 0, 15, 0],
+  ["snowbasin", 165, 13, 0, 48, 0],
 ];
 // Lifts whose model says something about the place.
 const lifts = {
+  "big-sky": [
+    ["Lone Peak Tram", { archetype: "tram", seats: 75 }],
+    ["Explorer Gondola", { archetype: "gondola", seats: 10 }],
+  ],
+  "park-city": [
+    ["Sunrise Gondola", { archetype: "gondola", seats: 10 }],
+    ["Flatiron", { archetype: "double", transfer: true }],
+    ["Quicksilver Gondola", { transfer: true }],
+  ],
+  "sun-valley": [["Lookout Express", { archetype: "six", seats: 6 }]],
+  "powder-mountain": [
+    ["Sundown Express", { archetype: "quad", detachable: true }],
+  ],
+  snowbasin: [["Allen Peak Tram", { archetype: "tram", seats: 15 }]],
   "bolton-valley": [["Wilderness", { midUnload: 17 }]],
   bromley: [["Lord's Prayer T-Bar", { surface: "t-bar" }]],
   cannon: [
@@ -513,6 +533,9 @@ const lifts = {
 };
 // Every outline and warned route, by count.
 const outlines = {
+  "big-sky": 13,
+  "deer-valley": 1,
+  snowbasin: 3,
   "crystal-mountain": 6,
   "mt-bachelor": 15,
   attitash: 2,
@@ -585,6 +608,10 @@ const outlines = {
   snowbird: 7,
 };
 const steep = {
+  "big-sky": 23,
+  "park-city": 9,
+  "sun-valley": 1,
+  snowbasin: 3,
   "mt-bachelor": 3,
   bromont: 13,
   "mont-orford": 18,
@@ -833,6 +860,7 @@ const areas = {
   snowbird: ["Pipeline Bowl", "West Baldy"],
 };
 const warnings = {
+  "sun-valley": /Outside the ski area/,
   attitash: /Managed Nordic trail/,
   belleayre: /Private land · No access assumed/,
   "berkshire-east": /Hiking only · Skiing prohibited/,
@@ -935,8 +963,8 @@ const warnings = {
   "jackson-hole": /Gates only · Unpatrolled/,
 };
 
-test("296 mountains are live, and each has its own pack folder", () => {
-  assert.equal(live.length, 296);
+test("302 mountains are live, and each has its own pack folder", () => {
+  assert.equal(live.length, 302);
   assert.deepEqual(live.map((m) => m.slug).sort(), [...slugs].sort());
   assert.deepEqual(
     [...counts.map(([slug]) => slug), "killington"].sort(),
@@ -1160,6 +1188,8 @@ test("a hill beside another ski area shows only its own lifts and runs", () => {
     const { lifts, trails } = load(slug);
     return [...lifts, ...trails].map((f) => f.id);
   };
+  const parkCity = new Set(ids("park-city"));
+  assert.ok(!ids("deer-valley").some((id) => parkCity.has(id)));
   const loon = new Set(ids("loon"));
   assert.ok(!ids("kanc-recreation-area").some((id) => loon.has(id)));
 });

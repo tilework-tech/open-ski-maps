@@ -1,0 +1,290 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "big-sky-montana",
+  "slug": "big-sky",
+  "name": "Big Sky Resort",
+  "region": "Rocky Mountains",
+  "state": "Montana",
+  "country": "US",
+  "website": "https://www.bigskyresort.com/",
+  "center": [
+    45.2841,
+    -111.4099
+  ],
+  "bounds": [
+    -111.48,
+    45.23461,
+    -111.3398,
+    45.33359
+  ],
+  "timezone": "America/Denver",
+  "projection": {
+    "origin": [
+      45.2841,
+      -111.4099
+    ],
+    "metersPerDegree": [
+      111138.5,
+      78456.3
+    ]
+  },
+  "radius_m": 5500,
+  "elevation": {
+    "summit_m": 3402,
+    "base_m": 2077
+  },
+  "stats": {
+    "lifts": 40,
+    "trails": 484,
+    "vertical_m": 1325,
+    "trailLength_km": 261,
+    "easy": 138,
+    "intermediate": 126,
+    "advanced": 139,
+    "expert": 79,
+    "glades": 12,
+    "lit": 0,
+    "longestRun_m": 5023
+  },
+  "nightSkiing": {
+    "available": null
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1101,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 2816,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1101,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 1
+    },
+    "navigation": {
+      "file": "navigation.bin",
+      "size": 1101,
+      "type": "uint8",
+      "planes": 2
+    }
+  },
+  "areas": [
+    {
+      "name": "Lone Mountain",
+      "point": [
+        -3170,
+        672
+      ]
+    },
+    {
+      "name": "Castle Rock",
+      "point": [
+        -2854,
+        46
+      ]
+    },
+    {
+      "name": "Andesite Mountain",
+      "point": [
+        1167,
+        1177
+      ]
+    },
+    {
+      "name": "Brainstorm Knob",
+      "point": [
+        -2900,
+        -1565
+      ]
+    },
+    {
+      "name": "Flatiron Mountain",
+      "point": [
+        2577,
+        1462
+      ]
+    },
+    {
+      "name": "Spirit Mountain",
+      "point": [
+        1870,
+        2610
+      ]
+    },
+    {
+      "name": "The Exchange",
+      "point": [
+        724,
+        -15
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Big Sky Resort",
+      "icon": "peak",
+      "target": [
+        -1634,
+        42
+      ],
+      "elevation_m": 2899,
+      "eye": [
+        4895,
+        1612,
+        -1755
+      ],
+      "width_m": 9750
+    },
+    {
+      "name": "The Exchange",
+      "icon": "camera",
+      "target": [
+        555,
+        46
+      ],
+      "eye": [
+        1083,
+        520,
+        -388
+      ],
+      "labels": [
+        "232593604",
+        "5759657",
+        "257003834",
+        "257003835",
+        "260354686",
+        "843634522",
+        "1031856219",
+        "1211485930"
+      ],
+      "readout": [
+        724,
+        -15
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        -3100,
+        100
+      ],
+      "eye": [
+        -433,
+        900,
+        -1436
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        -3,
+        4
+      ],
+      "eye": [
+        0,
+        10200,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 10563
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        45.2782,
+        -111.45053
+      ],
+      "elevation_m": 3402
+    },
+    "base": {
+      "coordinates": [
+        45.2798,
+        -111.36752
+      ],
+      "elevation_m": 2077
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/TFX/81,41/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KEKS/observations?limit=240",
+      "label": "NWS TFX and Ennis - Big Sky Airport"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS",
+      "url": "https://registry.opendata.aws/terrain-tiles/"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS TFX and Ennis - Big Sky Airport",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-29T21:24:58.276Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-29T21:18:47Z",
+    "elevation": [
+      "MT_Statewide_Phase3_2021_B21 25%",
+      "MT_Statewide_Phase4_B22 75%"
+    ],
+    "warnings": []
+  },
+  "backcountry": {
+    "available": true,
+    "because": [
+      "a continuous slope of 956 m and 268 ha off the runs"
+    ]
+  },
+  "files": {
+    "weather": "weather.json",
+    "navigation": "navigation.json"
+  }
+}

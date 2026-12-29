@@ -1,0 +1,106 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Park City Mountain Resort",
+  "slug": "park-city",
+  "state": "Utah",
+  "region": "Rocky Mountains",
+  "country": "US",
+  "center": [
+    40.6543,
+    -111.5487
+  ],
+  "website": "https://www.parkcitymountain.com/",
+  "navigation": true,
+  "radius_m": 6000,
+  "lockCenter": true,
+  "weather": {
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/SLC/112,167/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KHCR/observations?limit=240",
+      "label": "NWS SLC and Heber Valley Airport"
+    }
+  },
+  "lifts": {
+    "31773201": {
+      "detachable": true
+    },
+    "31773248": {
+      "name": "PayDay Express"
+    },
+    "31773295": {
+      "name": "Bonanza Express"
+    },
+    "32205939": {
+      "transfer": true
+    },
+    "52181953": {
+      "name": "Crescent Express"
+    },
+    "52186624": {
+      "name": "McConkey's Express"
+    },
+    "168077031": {
+      "name": "Silverlode Express"
+    },
+    "257815626": {
+      "path": [
+        [
+          -2387,
+          -2598
+        ],
+        [
+          -2359,
+          -2601
+        ]
+      ]
+    },
+    "257816729": {
+      "transfer": true
+    },
+    "257820569": null,
+    "258163806": {
+      "transfer": true
+    },
+    "398430290": {
+      "transfer": true
+    }
+  },
+  "lodges": {
+    "32217156": {
+      "name": "Red Pine Lodge"
+    },
+    "227992747": {
+      "name": "Legacy Lodge"
+    },
+    "309481197": {
+      "name": "Mid-Mountain Lodge"
+    },
+    "990526025": {
+      "name": "Cloud Dine"
+    },
+    "1036083682": {
+      "name": "Miners Camp"
+    },
+    "1088053425": {
+      "name": "Summit House"
+    }
+  },
+  "trails": {
+    "10158573": {
+      "name": "Pick Axe",
+      "difficulty": null
+    },
+    "37222260": {
+      "lit": false
+    },
+    "266245093": null,
+    "612605989": {
+      "lit": false
+    },
+    "1421200362": null
+  },
+  "nightSkiing": {
+    "available": false,
+    "source": "https://www.parkcitymountain.com/explore-the-resort/about-the-resort/park-city-basecamp.aspx"
+  }
+}

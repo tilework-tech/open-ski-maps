@@ -203,15 +203,21 @@ const navigable = slugs.filter(
 
 // These mountains have enough open terrain for multiple distinct descents.
 // A densely wooded mountain can have hike zones without a single ski line.
-test("the original seven maps retain their cut-back lines and ski corridors", () => {
+test("the reviewed maps retain their cut-back lines and ski corridors", () => {
   for (const slug of [
+    "big-sky",
+    "deer-valley",
     "jackson-hole",
     "jay-peak",
     "killington",
     "mammoth-mountain",
+    "park-city",
+    "powder-mountain",
+    "snowbasin",
     "snowbird",
     "stowe",
     "sugarloaf",
+    "sun-valley",
   ]) {
     const { navigation } = load(slug);
     assert.ok(

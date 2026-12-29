@@ -1,0 +1,301 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "park-city-utah",
+  "slug": "park-city",
+  "name": "Park City Mountain Resort",
+  "region": "Rocky Mountains",
+  "state": "Utah",
+  "country": "US",
+  "website": "https://www.parkcitymountain.com/",
+  "center": [
+    40.6543,
+    -111.5487
+  ],
+  "bounds": [
+    -111.61964,
+    40.60027,
+    -111.47776,
+    40.70833
+  ],
+  "timezone": "America/Denver",
+  "projection": {
+    "origin": [
+      40.6543,
+      -111.5487
+    ],
+    "metersPerDegree": [
+      111048.4,
+      84573.3
+    ]
+  },
+  "radius_m": 6000,
+  "elevation": {
+    "summit_m": 3045,
+    "base_m": 2050
+  },
+  "stats": {
+    "lifts": 41,
+    "trails": 424,
+    "vertical_m": 995,
+    "trailLength_km": 271.6,
+    "easy": 44,
+    "intermediate": 170,
+    "advanced": 99,
+    "expert": 73,
+    "glades": 10,
+    "lit": 0,
+    "longestRun_m": 4442
+  },
+  "nightSkiing": {
+    "available": false,
+    "source": "https://www.parkcitymountain.com/explore-the-resort/about-the-resort/park-city-basecamp.aspx"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1201,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 3072,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 1
+    },
+    "navigation": {
+      "file": "navigation.bin",
+      "size": 1201,
+      "type": "uint8",
+      "planes": 2
+    }
+  },
+  "areas": [
+    {
+      "name": "Jupiter Peak",
+      "point": [
+        748,
+        4545
+      ]
+    },
+    {
+      "name": "Desolation Peak",
+      "point": [
+        -3981,
+        -409
+      ]
+    },
+    {
+      "name": "Guardsman Peak",
+      "point": [
+        -381,
+        4929
+      ]
+    },
+    {
+      "name": "Murdock Peak",
+      "point": [
+        -4788,
+        -4331
+      ]
+    },
+    {
+      "name": "Saddleback Knob",
+      "point": [
+        -3773,
+        -2290
+      ]
+    },
+    {
+      "name": "Iron Mountain",
+      "point": [
+        484,
+        -323
+      ]
+    },
+    {
+      "name": "Treasure Hill",
+      "point": [
+        3374,
+        2210
+      ]
+    },
+    {
+      "name": "Red Pine Lodge",
+      "point": [
+        -2420,
+        -2620
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Park City Mountain Resort",
+      "icon": "peak",
+      "target": [
+        -337,
+        202
+      ],
+      "elevation_m": 2667,
+      "eye": [
+        3288,
+        1612,
+        -4028
+      ],
+      "width_m": 11915
+    },
+    {
+      "name": "Red Pine Lodge",
+      "icon": "camera",
+      "target": [
+        -2534,
+        -2481
+      ],
+      "eye": [
+        727,
+        520,
+        -891
+      ],
+      "labels": [
+        "32217156",
+        "31560107",
+        "31560114",
+        "257815623",
+        "257815624",
+        "257815625",
+        "257815626"
+      ],
+      "readout": [
+        -2420,
+        -2620
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        -3600,
+        -1000
+      ],
+      "eye": [
+        -951,
+        900,
+        -1160
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        -3,
+        -4
+      ],
+      "eye": [
+        0,
+        10200,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 12908
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        40.61337,
+        -111.53986
+      ],
+      "elevation_m": 3045
+    },
+    "base": {
+      "coordinates": [
+        40.68785,
+        -111.54725
+      ],
+      "elevation_m": 2050
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/SLC/112,167/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KHCR/observations?limit=240",
+      "label": "NWS SLC and Heber Valley Airport"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS",
+      "url": "https://registry.opendata.aws/terrain-tiles/"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS SLC and Heber Valley Airport",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-29T21:39:08.342Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-29T21:18:47Z",
+    "elevation": [
+      "NV_USFSR4_D23 60%",
+      "UT_StatewideNCentral_2020_A20 18%",
+      "UT_FEMAHQ_2018_D18 4%",
+      "UT_Central_QL1_B1_2018 18%"
+    ],
+    "warnings": [
+      "2 elevation rasters are listed but missing"
+    ]
+  },
+  "backcountry": {
+    "available": true,
+    "because": [
+      "a continuous slope of 993 m and 683 ha off the runs"
+    ]
+  },
+  "files": {
+    "weather": "weather.json",
+    "navigation": "navigation.json"
+  }
+}

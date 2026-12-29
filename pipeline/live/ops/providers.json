@@ -588,6 +588,7 @@
         "mount-snow",
         "mount-sunapee",
         "okemo",
+        "park-city",
         "roundtop",
         "seven-springs",
         "stowe",
@@ -601,8 +602,8 @@
     "alterra": {
       "name": "Alterra Mountain Company (Ikon)",
       "status": "wired",
-      "mountains": ["mammoth-mountain"],
-      "basis": "Mammoth's report page names this feed. It is public, needs no key, and robots.txt allows it. The website terms restrict automated reading or reuse.",
+      "mountains": ["deer-valley", "mammoth-mountain"],
+      "basis": "Mammoth and Deer Valley publish public reports through Mountain Powder. The feeds require no key and robots.txt allows them. The website terms restrict automated reading or reuse.",
       "terms": "https://www.alterramtn.co/en/terms-of-use",
       "contact": "https://www.alterramtnco.com/"
     },
@@ -638,7 +639,13 @@
     "boyne-resorts": {
       "name": "Boyne Resorts",
       "status": "wired",
-      "mountains": ["loon", "pleasant-mountain", "sugarloaf", "sunday-river"],
+      "mountains": [
+        "big-sky",
+        "loon",
+        "pleasant-mountain",
+        "sugarloaf",
+        "sunday-river"
+      ],
       "basis": "The report page is public and robots.txt allows it. The website terms restrict automated reading or reuse. Only facts and a short, credited excerpt are kept.",
       "terms": "https://www.boyneresorts.com/terms-and-conditions",
       "contact": "https://www.boyneresorts.com/"
@@ -2072,6 +2079,28 @@
       "basis": "The report page offers these addresses to programs. The website terms restrict automated reading. Only facts are kept.",
       "terms": "https://www.powdr.com/terms/",
       "contact": "https://www.snowbird.com/contact/"
+    },
+    "powder-mountain": {
+      "name": "Powder Mountain Ski Resort",
+      "status": "wired",
+      "mountains": ["powder-mountain"],
+      "basis": "The public mountain report displays lift and trail status without a login. Only facts are kept. The website terms restrict reuse.",
+      "contact": "https://powdermountain.com/contact",
+      "terms": "https://powdermountain.com/termsofuse"
+    },
+    "snowbasin": {
+      "name": "Snowbasin Resort",
+      "status": "wired",
+      "mountains": ["snowbasin"],
+      "basis": "The public mountain report displays lift and trail status without a login. Only facts are kept.",
+      "contact": "https://www.snowbasin.com/about/contact-us/"
+    },
+    "sun-valley": {
+      "name": "Sun Valley - Bald Mountain",
+      "status": "wired",
+      "mountains": ["sun-valley"],
+      "basis": "The public mountain report displays lift and trail status without a login. Only facts are kept.",
+      "contact": "https://www.sunvalley.com/"
     }
   }
 }

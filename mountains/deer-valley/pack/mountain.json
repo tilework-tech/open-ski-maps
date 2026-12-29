@@ -1,0 +1,299 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "deer-valley-utah",
+  "slug": "deer-valley",
+  "name": "Deer Valley Resort",
+  "region": "Rocky Mountains",
+  "state": "Utah",
+  "country": "US",
+  "website": "https://www.deervalley.com/",
+  "center": [
+    40.615,
+    -111.4832
+  ],
+  "bounds": [
+    -111.54229,
+    40.56997,
+    -111.42411,
+    40.66003
+  ],
+  "timezone": "America/Denver",
+  "projection": {
+    "origin": [
+      40.615,
+      -111.4832
+    ],
+    "metersPerDegree": [
+      111047.6,
+      84622.9
+    ]
+  },
+  "radius_m": 5000,
+  "elevation": {
+    "summit_m": 2912,
+    "base_m": 1964
+  },
+  "stats": {
+    "lifts": 33,
+    "trails": 320,
+    "vertical_m": 948,
+    "trailLength_km": 195.9,
+    "easy": 83,
+    "intermediate": 103,
+    "advanced": 67,
+    "expert": 10,
+    "glades": 12,
+    "lit": 0,
+    "longestRun_m": 7129
+  },
+  "nightSkiing": {
+    "available": null
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1001,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 2560,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1001,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 1
+    },
+    "navigation": {
+      "file": "navigation.bin",
+      "size": 1001,
+      "type": "uint8",
+      "planes": 2
+    }
+  },
+  "areas": [
+    {
+      "name": "Park Benchmark",
+      "point": [
+        -283,
+        1492
+      ]
+    },
+    {
+      "name": "Bald Mountain",
+      "point": [
+        231,
+        684
+      ]
+    },
+    {
+      "name": "Flagstaff Mountain",
+      "point": [
+        -1415,
+        1054
+      ]
+    },
+    {
+      "name": "Bald Eagle Mountain",
+      "point": [
+        137,
+        -951
+      ]
+    },
+    {
+      "name": "Big Dutch Peak",
+      "point": [
+        1872,
+        1058
+      ]
+    },
+    {
+      "name": "Rossi Hill",
+      "point": [
+        -228,
+        -2664
+      ]
+    },
+    {
+      "name": "Hail Benchmark",
+      "point": [
+        3416,
+        1084
+      ]
+    },
+    {
+      "name": "Snow Park Lodge",
+      "point": [
+        411,
+        -2482
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Deer Valley Resort",
+      "icon": "peak",
+      "target": [
+        459,
+        -124
+      ],
+      "elevation_m": 2552,
+      "eye": [
+        3961,
+        1612,
+        -3368
+      ],
+      "width_m": 7060
+    },
+    {
+      "name": "Silver Lake Lodge",
+      "icon": "camera",
+      "target": [
+        -552,
+        -660
+      ],
+      "eye": [
+        876,
+        520,
+        -745
+      ],
+      "labels": [
+        "241190808",
+        "36742290",
+        "36927945",
+        "36927946",
+        "104085879",
+        "104085882",
+        "104085884"
+      ],
+      "readout": [
+        -415,
+        -777
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        800,
+        2600
+      ],
+      "eye": [
+        -245,
+        900,
+        1480
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        3,
+        -1
+      ],
+      "eye": [
+        0,
+        10200,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 7648
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        40.61238,
+        -111.52753
+      ],
+      "elevation_m": 2912
+    },
+    "base": {
+      "coordinates": [
+        40.61619,
+        -111.44075
+      ],
+      "elevation_m": 1964
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/SLC/112,167/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KHCR/observations?limit=240",
+      "label": "NWS SLC and Heber Valley Airport"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS",
+      "url": "https://registry.opendata.aws/terrain-tiles/"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS SLC and Heber Valley Airport",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-29T21:25:42.679Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-29T21:18:47Z",
+    "elevation": [
+      "NV_USFSR4_D23 44%",
+      "UT_FEMAHQ_2018_D18 52%",
+      "UT_Central_QL1_B1_2018 3%"
+    ],
+    "warnings": [
+      "4 elevation rasters are listed but missing"
+    ]
+  },
+  "backcountry": {
+    "available": true,
+    "because": [
+      "a continuous slope of 788 m and 395 ha off the runs"
+    ]
+  },
+  "files": {
+    "weather": "weather.json",
+    "navigation": "navigation.json"
+  }
+}
