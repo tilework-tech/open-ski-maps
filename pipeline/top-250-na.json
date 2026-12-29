@@ -6,7 +6,7 @@
   "resorts": [
     {
       "rank": 1,
-      "status": "next",
+      "status": "live",
       "name": "Big Sky Resort",
       "state": "MT",
       "country": "US",
@@ -17,7 +17,8 @@
       "lifts": 45,
       "aerialLifts": 29,
       "score": 100,
-      "source": "https://openskimap.org/?obj=d4086b2e9d44022ca27bde811816b5a4fc859c87"
+      "source": "https://openskimap.org/?obj=d4086b2e9d44022ca27bde811816b5a4fc859c87",
+      "slug": "big-sky"
     },
     {
       "rank": 2,
@@ -36,7 +37,7 @@
     },
     {
       "rank": 3,
-      "status": "next",
+      "status": "live",
       "name": "Deer Valley Resort",
       "state": "UT",
       "country": "US",
@@ -47,11 +48,12 @@
       "lifts": 37,
       "aerialLifts": 36,
       "score": 99.1,
-      "source": "https://openskimap.org/?obj=b7a200210f3dac1b9a5ca7b71429e6205c8c413e"
+      "source": "https://openskimap.org/?obj=b7a200210f3dac1b9a5ca7b71429e6205c8c413e",
+      "slug": "deer-valley"
     },
     {
       "rank": 4,
-      "status": "next",
+      "status": "live",
       "name": "Park City Mountain Resort",
       "state": "UT",
       "country": "US",
@@ -62,7 +64,8 @@
       "lifts": 44,
       "aerialLifts": 40,
       "score": 98.9,
-      "source": "https://openskimap.org/?obj=3dad9d62b112c018cb658fd1eb49bcd41c96f257"
+      "source": "https://openskimap.org/?obj=3dad9d62b112c018cb658fd1eb49bcd41c96f257",
+      "slug": "park-city"
     },
     {
       "rank": 5,
@@ -326,7 +329,7 @@
     },
     {
       "rank": 22,
-      "status": "next",
+      "status": "live",
       "name": "Powder Mountain Ski Resort",
       "state": "UT",
       "country": "US",
@@ -337,7 +340,8 @@
       "lifts": 14,
       "aerialLifts": 11,
       "score": 88,
-      "source": "https://openskimap.org/?obj=e15b214ba75941c2a0150d22cd5e75584bf9c068"
+      "source": "https://openskimap.org/?obj=e15b214ba75941c2a0150d22cd5e75584bf9c068",
+      "slug": "powder-mountain"
     },
     {
       "rank": 23,
@@ -356,7 +360,7 @@
     },
     {
       "rank": 24,
-      "status": "next",
+      "status": "live",
       "name": "Sun Valley - Bald Mountain",
       "state": "ID",
       "country": "US",
@@ -367,7 +371,8 @@
       "lifts": 12,
       "aerialLifts": 11,
       "score": 87.3,
-      "source": "https://openskimap.org/?obj=b9ec1edd75823059c063c7c7b2a4078cf82542ab"
+      "source": "https://openskimap.org/?obj=b9ec1edd75823059c063c7c7b2a4078cf82542ab",
+      "slug": "sun-valley"
     },
     {
       "rank": 25,
@@ -402,7 +407,7 @@
     },
     {
       "rank": 27,
-      "status": "next",
+      "status": "live",
       "name": "Snowbasin Resort",
       "state": "UT",
       "country": "US",
@@ -413,7 +418,8 @@
       "lifts": 13,
       "aerialLifts": 10,
       "score": 85.8,
-      "source": "https://openskimap.org/?obj=423504a1fa53bcfbe5bf956f0cd48c12868c7f06"
+      "source": "https://openskimap.org/?obj=423504a1fa53bcfbe5bf956f0cd48c12868c7f06",
+      "slug": "snowbasin"
     },
     {
       "rank": 28,

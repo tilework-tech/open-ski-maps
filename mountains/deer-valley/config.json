@@ -1,0 +1,41 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Deer Valley Resort",
+  "slug": "deer-valley",
+  "state": "Utah",
+  "region": "Rocky Mountains",
+  "country": "US",
+  "center": [
+    40.615,
+    -111.4832
+  ],
+  "website": "https://www.deervalley.com/",
+  "navigation": true,
+  "weather": {
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/SLC/112,167/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KHCR/observations?limit=240",
+      "label": "NWS SLC and Heber Valley Airport"
+    }
+  },
+  "lifts": {
+    "1210150101": null
+  },
+  "lodges": {
+    "251098891": null,
+    "256637669": null,
+    "256870039": null
+  },
+  "trails": {
+    "875650362": null,
+    "1333611163": null,
+    "1410402586": null,
+    "1410402591": null,
+    "1488981499": null,
+    "1488981500": null
+  },
+  "backcountry": {
+    "835843156": null,
+    "994053174": null
+  }
+}

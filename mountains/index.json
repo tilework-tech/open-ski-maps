@@ -5350,5 +5350,113 @@
     "night": true,
     "source": "https://openskimap.org/?obj=8cbbb46cdace32e91492bfe6abd8014ed16328e6",
     "backcountry": true
+  },
+  {
+    "slug": "big-sky",
+    "name": "Big Sky Resort",
+    "state": "MT",
+    "region": "MT",
+    "center": [
+      -111.4099,
+      45.2841
+    ],
+    "status": "live",
+    "vertical": 4347,
+    "trails": 484,
+    "lifts": 40,
+    "glades": true,
+    "backcountry": true,
+    "night": false,
+    "source": "https://www.bigskyresort.com/"
+  },
+  {
+    "slug": "deer-valley",
+    "name": "Deer Valley Resort",
+    "state": "UT",
+    "region": "UT",
+    "center": [
+      -111.4832,
+      40.615
+    ],
+    "status": "live",
+    "vertical": 3110,
+    "trails": 320,
+    "lifts": 33,
+    "glades": true,
+    "backcountry": true,
+    "night": false,
+    "source": "https://www.deervalley.com/"
+  },
+  {
+    "slug": "park-city",
+    "name": "Park City Mountain Resort",
+    "state": "UT",
+    "region": "UT",
+    "center": [
+      -111.5487,
+      40.6543
+    ],
+    "status": "live",
+    "vertical": 3264,
+    "trails": 424,
+    "lifts": 41,
+    "glades": true,
+    "backcountry": true,
+    "night": false,
+    "source": "https://www.parkcitymountain.com/"
+  },
+  {
+    "slug": "powder-mountain",
+    "name": "Powder Mountain Ski Resort",
+    "state": "UT",
+    "region": "UT",
+    "center": [
+      -111.7636,
+      41.3839
+    ],
+    "status": "live",
+    "vertical": 2585,
+    "trails": 162,
+    "lifts": 7,
+    "glades": true,
+    "backcountry": true,
+    "night": true,
+    "source": "https://powdermountain.com/"
+  },
+  {
+    "slug": "sun-valley",
+    "name": "Sun Valley - Bald Mountain",
+    "state": "ID",
+    "region": "ID",
+    "center": [
+      -114.3895,
+      43.6618
+    ],
+    "status": "live",
+    "vertical": 3392,
+    "trails": 155,
+    "lifts": 12,
+    "glades": true,
+    "backcountry": true,
+    "night": false,
+    "source": "https://www.sunvalley.com/"
+  },
+  {
+    "slug": "snowbasin",
+    "name": "Snowbasin Resort",
+    "state": "UT",
+    "region": "UT",
+    "center": [
+      -111.8628,
+      41.2011
+    ],
+    "status": "live",
+    "vertical": 3058,
+    "trails": 165,
+    "lifts": 13,
+    "glades": true,
+    "backcountry": true,
+    "night": false,
+    "source": "https://www.snowbasin.com/"
   }
 ]

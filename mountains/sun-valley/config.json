@@ -1,0 +1,77 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Sun Valley - Bald Mountain",
+  "slug": "sun-valley",
+  "state": "Idaho",
+  "region": "Rocky Mountains",
+  "country": "US",
+  "center": [
+    43.6618,
+    -114.3895
+  ],
+  "website": "https://www.sunvalley.com/",
+  "navigation": true,
+  "weather": {
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/PIH/46,93/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KSUN/observations?limit=240",
+      "label": "NWS PIH and Friedman Memorial Airport"
+    }
+  },
+  "lifts": {
+    "58996544": {
+      "name": "Roundhouse Express"
+    },
+    "205819327": {
+      "seats": 6,
+      "minutes": 8.5
+    },
+    "205819328": {
+      "detachable": true
+    },
+    "205819409": {
+      "detachable": true
+    },
+    "1020102786": {
+      "detachable": true
+    },
+    "1020102787": {
+      "detachable": true,
+      "minutes": 4.5
+    },
+    "1125537044": {
+      "detachable": true
+    }
+  },
+  "lodges": {
+    "13727963": {
+      "name": "River Run Lodge",
+      "url": "https://www.sunvalley.com/dining/river-run-day-lodge/"
+    },
+    "257990059": {
+      "name": "Warm Springs Lodge",
+      "url": "https://www.sunvalley.com/dining/warm-springs-lodge/"
+    },
+    "1415011844": {
+      "name": "Lookout Lodge",
+      "url": "https://www.sunvalley.com/dining/lookout-day-lodge/"
+    },
+    "lodge-ornl-3536050": {
+      "name": "Seattle Ridge Lodge",
+      "url": "https://www.sunvalley.com/dining/seattle-ridge-day-lodge/"
+    },
+    "lodge-ornl-3536365": {
+      "name": "Roundhouse",
+      "url": "https://www.sunvalley.com/dining/the-roundhouse/"
+    }
+  },
+  "trails": {
+    "1340804770": null,
+    "1359433818": null
+  },
+  "backcountry": {
+    "1340804770": {
+      "accessLabel": "Outside the ski area · Check access and avalanche conditions"
+    }
+  }
+}

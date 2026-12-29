@@ -1,0 +1,292 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "sun-valley-idaho",
+  "slug": "sun-valley",
+  "name": "Sun Valley - Bald Mountain",
+  "region": "Rocky Mountains",
+  "state": "Idaho",
+  "country": "US",
+  "website": "https://www.sunvalley.com/",
+  "center": [
+    43.6618,
+    -114.3895
+  ],
+  "bounds": [
+    -114.43909,
+    43.6258,
+    -114.33991,
+    43.6978
+  ],
+  "timezone": "America/Boise",
+  "projection": {
+    "origin": [
+      43.6618,
+      -114.3895
+    ],
+    "metersPerDegree": [
+      111106.8,
+      80660.4
+    ]
+  },
+  "radius_m": 4000,
+  "elevation": {
+    "summit_m": 2790,
+    "base_m": 1756
+  },
+  "stats": {
+    "lifts": 12,
+    "trails": 155,
+    "vertical_m": 1034,
+    "trailLength_km": 92.9,
+    "easy": 57,
+    "intermediate": 38,
+    "advanced": 52,
+    "expert": 8,
+    "glades": 4,
+    "lit": 0,
+    "longestRun_m": 3163
+  },
+  "nightSkiing": {
+    "available": null
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 801,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 2048,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 801,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 1
+    },
+    "navigation": {
+      "file": "navigation.bin",
+      "size": 801,
+      "type": "uint8",
+      "planes": 2
+    }
+  },
+  "areas": [
+    {
+      "name": "Bald Mountain",
+      "point": [
+        -1591,
+        766
+      ]
+    },
+    {
+      "name": "Seattle Ridge",
+      "point": [
+        -749,
+        1969
+      ]
+    },
+    {
+      "name": "River Run Lodge",
+      "point": [
+        1786,
+        -978
+      ]
+    },
+    {
+      "name": "Warm Springs Lodge",
+      "point": [
+        -1014,
+        -2461
+      ]
+    },
+    {
+      "name": "Lookout Lodge",
+      "point": [
+        -1262,
+        179
+      ]
+    },
+    {
+      "name": "Roundhouse",
+      "point": [
+        139,
+        -62
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Sun Valley - Bald Mountain",
+      "icon": "peak",
+      "target": [
+        -473,
+        -349
+      ],
+      "elevation_m": 2397,
+      "eye": [
+        3888,
+        1612,
+        -3453
+      ],
+      "width_m": 5324
+    },
+    {
+      "name": "River Run Lodge",
+      "icon": "camera",
+      "target": [
+        1651,
+        -858
+      ],
+      "eye": [
+        860,
+        520,
+        -764
+      ],
+      "labels": [
+        "13727963",
+        "58996544",
+        "205819328",
+        "257191070"
+      ],
+      "readout": [
+        1786,
+        -978
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        1000,
+        -1400
+      ],
+      "eye": [
+        1332,
+        900,
+        -691
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        4,
+        -156
+      ],
+      "eye": [
+        0,
+        8876,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 5768
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        43.65486,
+        -114.40937
+      ],
+      "elevation_m": 2790
+    },
+    "base": {
+      "coordinates": [
+        43.67089,
+        -114.36847
+      ],
+      "elevation_m": 1756
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/PIH/46,93/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KSUN/observations?limit=240",
+      "label": "NWS PIH and Friedman Memorial Airport"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Forest gaps filled from ESA WorldCover 2021 v200",
+      "url": "https://esa-worldcover.org/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Lodge outline from USA Structures, Oak Ridge National Laboratory and FEMA",
+      "url": "https://www.arcgis.com/home/item.html?id=0ec8512ad21e4bb987d7e848d14e7e24",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS",
+      "url": "https://registry.opendata.aws/terrain-tiles/"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS PIH and Friedman Memorial Airport",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-29T21:27:07.954Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-29T21:19:48Z",
+    "elevation": [
+      "ID_SouthernGaps_D23 58%",
+      "ID_SouthernID_2018_D19 42%"
+    ],
+    "warnings": [
+      "2.5% of the forest map comes from ESA WorldCover, because Meta canopy data is missing there"
+    ]
+  },
+  "backcountry": {
+    "available": true,
+    "because": [
+      "1 mapped ski routes, up to 488 m of descent",
+      "a continuous slope of 971 m and 430 ha off the runs"
+    ]
+  },
+  "files": {
+    "weather": "weather.json",
+    "navigation": "navigation.json"
+  }
+}

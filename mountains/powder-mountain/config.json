@@ -1,0 +1,137 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Powder Mountain Ski Resort",
+  "slug": "powder-mountain",
+  "state": "Utah",
+  "region": "Rocky Mountains",
+  "country": "US",
+  "center": [
+    41.3839,
+    -111.7636
+  ],
+  "website": "https://powdermountain.com/",
+  "navigation": true,
+  "weather": {
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/SLC/107,204/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KOGD/observations?limit=240",
+      "label": "NWS SLC and Ogden-Hinckley Airport"
+    }
+  },
+  "lifts": {
+    "194711789": null,
+    "194711791": {
+      "name": "Sundown Express"
+    },
+    "194794108": null,
+    "766578648": null,
+    "766578649": null,
+    "1290313435": null,
+    "1442776087": null,
+    "1458191127": null
+  },
+  "lodges": {
+    "276091699": {
+      "name": "Timberline Lodge",
+      "url": "https://powdermountain.com/first-day-at-powder-mountain-guide"
+    },
+    "276093038": {
+      "name": "Sundown Lodge",
+      "url": "https://powdermountain.com/first-day-at-powder-mountain-guide"
+    },
+    "276094195": {
+      "name": "Hidden Lake Lodge",
+      "url": "https://powdermountain.com/first-day-at-powder-mountain-guide"
+    }
+  },
+  "trails": {
+    "766578672": null,
+    "771502658": null,
+    "771502659": null,
+    "771502660": null,
+    "771502661": null,
+    "771502662": null,
+    "771502663": null,
+    "771502664": null,
+    "771502665": null,
+    "771502668": null,
+    "771502669": null,
+    "771502671": null,
+    "778986133": null,
+    "1025892219": null,
+    "1080859841": null,
+    "1080859842": null,
+    "1080859843": null,
+    "1080859844": null,
+    "1110669020": null,
+    "1110669021": null,
+    "1132346820": null,
+    "1132346824": null,
+    "1230727231": null,
+    "1241835827": null,
+    "1241836376": null,
+    "1243205361": null,
+    "1268202487": null,
+    "1272593655": null,
+    "1272593656": null,
+    "1272593657": null,
+    "1274639942": null,
+    "1274639943": null,
+    "1274751449": null,
+    "1274760551": null,
+    "1279525928": null,
+    "1279525930": null,
+    "1385465335": null,
+    "1385465336": null,
+    "1385465337": null,
+    "1385466366": null,
+    "1385467827": null,
+    "1458189204": null,
+    "1458189205": null,
+    "1458190654": null,
+    "1458190655": null,
+    "1458190656": null,
+    "1458190657": null,
+    "1458190658": null,
+    "1458190659": null,
+    "1458190660": null,
+    "1458190661": null,
+    "1458190662": null,
+    "1458190663": null,
+    "1458190664": null,
+    "1458190665": null,
+    "1458190666": null,
+    "1458190667": null,
+    "1458190668": null,
+    "1458190669": null,
+    "1458190670": null,
+    "1458190671": null,
+    "1458190672": null,
+    "1458190673": null,
+    "1458190674": null,
+    "1458190675": null,
+    "1458190676": null,
+    "1458190677": null,
+    "1458190678": null,
+    "1458190679": null,
+    "1458190680": null,
+    "1458190681": null,
+    "1458190682": null,
+    "1272570024": {
+      "difficulty": null
+    },
+    "1274639941": {
+      "difficulty": null
+    },
+    "1385656726": {
+      "difficulty": null
+    },
+    "1385656727": {
+      "difficulty": null
+    }
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "https://powdermountain.com/night-skiing"
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Snowbasin Resort",
+  "slug": "snowbasin",
+  "state": "Utah",
+  "region": "Rocky Mountains",
+  "country": "US",
+  "center": [
+    41.2012,
+    -111.8626
+  ],
+  "website": "https://www.snowbasin.com/",
+  "navigation": true,
+  "weather": {
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/SLC/103,195/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KOGD/observations?limit=240",
+      "label": "NWS SLC and Ogden-Hinckley Airport"
+    }
+  },
+  "lifts": {
+    "10203748": {
+      "name": "Wildcat Express"
+    },
+    "136016336": {
+      "name": "Needles Gondola"
+    },
+    "136016402": {
+      "name": "John Paul Express"
+    },
+    "136016424": {
+      "detachable": false
+    },
+    "195798979": {
+      "name": "Littlecat Express"
+    },
+    "195798981": {
+      "detachable": true
+    },
+    "195798982": {
+      "name": "Strawberry Gondola"
+    },
+    "1125736936": {
+      "name": "Grizzly Carpet"
+    },
+    "1125736937": {
+      "name": "Wildflower Carpet"
+    }
+  },
+  "lodges": {
+    "64126639": {
+      "name": "John Paul Lodge",
+      "url": "https://www.snowbasin.com/dining/john-paul-lodge"
+    },
+    "64126736": {
+      "name": "Needles Lodge",
+      "url": "https://www.snowbasin.com/dining/needles-lodge"
+    },
+    "132191152": {
+      "name": "Strawberry Patio",
+      "url": "https://www.snowbasin.com/dining/strawberry-patio"
+    },
+    "136016356": {
+      "name": "Grizzly Center",
+      "url": "https://www.snowbasin.com/the-mountain/"
+    },
+    "136016447": {
+      "name": "Earl's Lodge",
+      "url": "https://www.snowbasin.com/dining/earls-lodge"
+    }
+  },
+  "trails": {
+    "1468799455": null,
+    "1468804997": null,
+    "1468805001": null,
+    "1550172151": null
+  }
+}

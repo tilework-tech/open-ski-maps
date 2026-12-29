@@ -534,6 +534,79 @@ test("a groomed icon in the shared widget is not the status of the run", () => {
   );
 });
 
+test("Deer Valley distinguishes partial openings and both grooming shifts", () => {
+  const feed = JSON.stringify({
+    MountainAreas: [
+      {
+        Lifts: [{ Name: "Summit", StatusEnglish: "hold" }],
+        Trails: ["First Shift", "Second Shift", "No"].map((Grooming, i) => ({
+          Name: "Run " + i,
+          Grooming,
+          StatusEnglish: i ? "open" : "lower_open",
+        })),
+      },
+    ],
+  });
+  assert.deepEqual(readAs("deer-valley", feed), [
+    { kind: "lift", name: "Summit", open: null },
+    { kind: "trail", name: "Run 0", open: null, groomed: true },
+    { kind: "trail", name: "Run 1", open: true, groomed: true },
+    { kind: "trail", name: "Run 2", open: true, groomed: false },
+  ]);
+});
+
+test("Powder Mountain separates lift status from terrain headings and grooming", () => {
+  const row = (id, name) =>
+    `<button class="status_lift__a" aria-controls="${id}"><b class="status_liftName__a">${name}</b><span class="status_tag__x">Closed</span></button>`;
+  assert.deepEqual(
+    readAs(
+      "powder-mountain",
+      row("terrain-1", "Glades") +
+        row("lift-2", "Base") +
+        '<div class="status_trail__x"><span class="status_trailName__q">Ridge</span><span class="status_tag__x">Open</span>Evening Groomed</div>',
+    ),
+    [
+      { kind: "lift", name: "Base", open: false },
+      { kind: "trail", name: "Ridge", open: true, groomed: true },
+    ],
+  );
+});
+
+test("Sun Valley reads Bald Mountain separately from Dollar Mountain", () => {
+  const lifts = (area, name) =>
+    `<section data-tab="lifts-${area}"><table class="mc-lifts__table"><tbody><tr><td>${name}</td><td>9–4</td><td><i class="mc__icon-open"></i></td></tr></tbody></table></section>`;
+  const runs =
+    '<section data-tab="trails-bald"><table class="mc-trails__table"><tbody><tr><td>Ridge</td><td><i class="mc__icon-closed"></i></td><td><i class="mc__icon-groomed"></i></td></tr></tbody></table></section>';
+  const html = lifts("bald", "West") + lifts("dollar", "East") + runs;
+  const west = { kind: "lift", name: "West", open: true },
+    ridge = { kind: "trail", name: "Ridge", open: false, groomed: true };
+  assert.deepEqual(
+    readAs(
+      "sun-valley",
+      html +
+        runs.replace("trails-bald", "trails-dollar").replace("Ridge", "Meadow"),
+    ),
+    [west, ridge],
+  );
+  assert.deepEqual(readAs("snowbasin", html), [
+    west,
+    { ...west, name: "East" },
+    ridge,
+  ]);
+});
+
+test("Sun Valley snow measurements belong to Bald Mountain", () => {
+  const source = sources.find((s) => s.slug === "sun-valley");
+  const report = (area, depth) =>
+    `<div data-tab="weather-${area}"><b>Base</b> ${depth}” <b>24 hours</b> 1”</div>`;
+  const dollar = report("dollar", 10);
+  assert.equal(readSnow(dollar, source), null);
+  assert.deepEqual(readSnow(dollar + report("bald", 30), source), {
+    baseDepth_cm: 76.2,
+    snowfall24h_cm: 2.5,
+  });
+});
+
 test("Mammoth's feed gives status, grooming, a range of snow and a note", () => {
   const feed = JSON.stringify({
     MountainAreas: [

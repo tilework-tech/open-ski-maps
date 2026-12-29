@@ -1,0 +1,99 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Big Sky Resort",
+  "slug": "big-sky",
+  "state": "Montana",
+  "region": "Rocky Mountains",
+  "country": "US",
+  "center": [
+    45.2841,
+    -111.4099
+  ],
+  "website": "https://www.bigskyresort.com/",
+  "navigation": true,
+  "weather": {
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/TFX/81,41/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KEKS/observations?limit=240",
+      "label": "NWS TFX and Ennis - Big Sky Airport"
+    }
+  },
+  "lifts": {
+    "5759657": {
+      "name": "Ramcharger 8"
+    },
+    "5760329": {
+      "name": "Thunder Wolf 4",
+      "detachable": true
+    },
+    "188386457": {
+      "name": "Shedhorn 4"
+    },
+    "188386458": {
+      "name": "Lone Moose 3"
+    },
+    "188393406": {
+      "name": "Southern Comfort 4",
+      "detachable": true
+    },
+    "209633075": {
+      "detachable": false
+    },
+    "257005477": {
+      "name": "Lewis and Clark 4",
+      "detachable": true
+    },
+    "260354686": {
+      "name": "Bear Back",
+      "surface": "platter"
+    },
+    "770562267": {
+      "name": "Highlands 3"
+    },
+    "770562268": {
+      "name": "Jayhawk 3"
+    },
+    "771933502": {
+      "name": "Stagecoach 2"
+    },
+    "773673146": {
+      "name": "Pull-Up Tow",
+      "surface": "rope"
+    },
+    "773673147": {
+      "name": "Tweener Poma",
+      "surface": "platter"
+    },
+    "773673148": {
+      "name": "Homer Poma",
+      "surface": "platter"
+    },
+    "1031856219": {
+      "name": "Explorer Gondola"
+    },
+    "1208615972": {
+      "minutes": 4,
+      "detachable": false
+    },
+    "1235067967": {
+      "name": "One&Only Gondola"
+    },
+    "1528599466": {
+      "name": "Explorer Gondola"
+    }
+  },
+  "lodges": {
+    "174360629": null,
+    "209633073": null,
+    "232593604": {
+      "name": "The Exchange"
+    },
+    "232702246": null,
+    "556032598": {
+      "name": "Everett's 8800"
+    }
+  },
+  "trails": {
+    "1461424417": null
+  }
+}

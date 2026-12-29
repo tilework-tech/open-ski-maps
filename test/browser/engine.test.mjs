@@ -207,9 +207,25 @@ for (const [name, { open: decode, source }] of Object.entries(mountains))
       });
       assert.equal((await trace())[amber] ?? 0, 0);
       const routes = pack.offmap.filter((f) => f.kind !== "track");
-      if (!routes.length || pack.mountain.backcountry?.available === false)
+      if (
+        pack.mountain.backcountry?.available === false ||
+        (!routes.length && !pack.navigation)
+      )
         assert.ok(await hud.isHidden());
-      else {
+      else if (!routes.length) {
+        // A map can have computed navigation without any mapped ski routes.
+        await hud.click();
+        assert.ok(await $("#terrain").isVisible());
+        assert.ok(
+          await page.getByRole("button", { name: "Hike zones" }).isVisible(),
+        );
+        assert.equal(
+          await page.getByRole("button", { name: "Mapped routes" }).count(),
+          0,
+        );
+        await hud.click();
+        assert.ok(await $("#terrain").isHidden());
+      } else {
         await hud.click();
         await frames();
         // Some hills only have routes that are beyond the edge of the overview,

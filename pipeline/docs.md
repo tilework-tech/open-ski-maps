@@ -84,6 +84,7 @@ node tools/grooming.mjs tags.json geometry.json > assets/grooming.tmp &&
 ### Things to Know
 
 - **Tags on relations:** some resorts tag a route relation and leave its ways untagged. `inheritPistes` copies the tags to member ways that have no piste type of their own. It runs before membership in both passes, so both see the same runs.
+- **Boundary exits.** The [map query](lib/osm.mjs) does not request gate nodes explicitly. Query them separately and check where each nearby downhill way leads. A way that starts at a gate and leaves the resort can still pass the proximity test. Keep those ways out of the resort runs.
 - **Corrections are keyed by OSM ID,** and lodges and places can also use their name. A key that matches nothing is reported for review instead of being ignored, because OSM IDs change. An unknown config field stops the build before any download.
 - **One way can be a run and a route.** A tour up a run keeps the way's geometry but gets a `route-` ID. When pieces join into one feature, notes and corrections for any piece follow it.
 - **Freeride waits for a review.** By default, lines go to backcountry and areas are left out until a person sets a difficulty for that ID. For a line outside the ski area, list it in `routes` with the kind `tour` instead.
@@ -99,9 +100,10 @@ node tools/grooming.mjs tags.json geometry.json > assets/grooming.tmp &&
 - **Caches live in `.cache/<slug>/`.** Downloaded answers are stored under a hash of their inputs. Raster output is reused while a stamp of the job and the full text of `terrain.py` matches. Computed navigation has its own stamp, which also covers the pack's grids and lines. `--fresh` ignores all of them.
 - **Dense woods cost 10% on purpose.** A lower value lets the model traverse kilometers of closed forest, and moves the cut-back lines to the unsafe side.
 - **When in doubt, the zones say hike out.** Cleaning up small patches may only make ground worse, never better, because a small trap can be a real pit. A longer step must clear the ridge that it crosses. Roads count as a way home only within 1 km of the end of a lift, because a highway is no ski run. Keep it that way: the tests in [raster/test_navigation.py](raster/test_navigation.py) under `Caution` hold each case.
-- **Tree classes come from 1 m canopy height,** not from the pack's canopy grid, which calls nearly all eastern forest dense. Height seen from above still hides how open the understory is.
+- **Tree classes** come from 1 m canopy height. Where those tiles have gaps, [navigation.py](raster/navigation.py) fills them from the pack’s coarser canopy classes. Height seen from above still hides how open the understory is.
 - **Navigation is an estimate that nobody has checked.** No published standard gives the friction and speed values. The model ignores snow, open water, blowdown and closures.
 - **Weather covers the US and Canada only.** Elsewhere `timezone` in `config.json` must name the time zone, and the map has no weather report.
+- **US weather stations.** A nearby road sensor may have temperatures but no cloud observations. If the weather snapshot is incomplete, check recent NWS observations for `cloudLayers`. Use `weather.nws` to select the nearest airport with cloud reports and keep the forecast grid at the summit. [Weather estimates](../engine/weather.js) use separate forecast cells for the summit and base when available.
 - **Outages differ by source.** In a full build, a failed weather snapshot keeps the last one, missing USGS streams fall back to OpenStreetMap, and a missing NWS station leaves the choice to the map at run time, each with a review note. A missing time zone falls back to the last build, also with a note, and stops a first build. Outside the US, OpenStreetMap streams are the normal source. A `--weather` refresh that fails changes nothing. OpenStreetMap, elevation and canopy failures stop the build.
 
 Created and maintained by Nori.
