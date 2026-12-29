@@ -49,9 +49,9 @@ A deploy also removes files that are not in the build.
 
 CloudFront sends `/api/ops/*` to a function that reads one resort's report on demand. [Live lift and trail status](../docs/live-feeds.md) explains what it reads and answers.
 
-- **Before the first stack update with this function:** add `--exclude "ops-history/*"` to the `aws s3 sync ... --delete` line of the [deploy workflow](../.github/workflows/deploy.yml). Without it, every deploy of the site deletes the history.
+- **History protection:** the [deploy workflow](../.github/workflows/deploy.yml) passes `--exclude "ops-history/*"` to `aws s3 sync ... --delete` so site deploys do not delete saved history.
 - **Access:** only this distribution can call the function. The function can read and write `ops-history/` in the site bucket and nothing else, and CloudFront cannot serve that folder. Its files expire after 30 days.
 - **Load:** queries and headers do not reach the function or the cache key, so they cannot get past the cache. At most 20 copies of the function run at once.
-- **Update:** the `deploy` workflow publishes the site, not the function. After a change to `pipeline/live/ops/`, or to the lifts and trails of a map with live status, repeat step 2 of [Set up](#set-up).
+- **Update:** the `deploy` workflow publishes both the site and the `open-ski-maps-live-ops` function code on pushes to `main`. Template or IAM changes still use step 2 of [Set up](#set-up).
 - **Check:** `curl -s https://openskimaps.com/api/ops/killington`. The log group is `/aws/lambda/open-ski-maps-live-ops`.
 - **Stop:** set `ReservedConcurrentExecutions` to 0 and deploy the stack. Maps then have no live status.

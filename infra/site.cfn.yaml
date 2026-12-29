@@ -363,6 +363,9 @@ Resources:
               - Effect: Allow
                 Action: cloudfront:CreateInvalidation
                 Resource: !Sub 'arn:${AWS::Partition}:cloudfront::${AWS::AccountId}:distribution/${SiteDistribution}'
+              - Effect: Allow
+                Action: lambda:UpdateFunctionCode
+                Resource: !GetAtt LiveOpsFunction.Arn
 
 Outputs:
   SiteBucketName: { Value: !Ref SiteBucket }
