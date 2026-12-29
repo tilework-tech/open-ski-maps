@@ -650,6 +650,12 @@ test("a turn that skims a hillside keeps every tree", async (t) => {
   const ui = await openPage(t, { width: 1440, height: 900 });
   await ui.open(pick("ascutney-outdoors"));
   await ui.set({ time: "Midday", weather: "Clear" });
+  // A drag that starts on a label would not turn the map.
+  await ui.page.evaluate((css) => {
+    const style = document.createElement("style");
+    style.textContent = css;
+    window.bench.root().append(style);
+  }, quiet);
   await ui.frames(12);
   await ui.page.evaluate(() => {
     const { prototype } = WebGL2RenderingContext,

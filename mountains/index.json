@@ -4997,5 +4997,62 @@
     "glades": true,
     "night": false,
     "source": "https://www.crystalmountainresort.com/"
+  },
+  {
+    "slug": "breckenridge",
+    "name": "Breckenridge",
+    "state": "CO",
+    "region": "CO",
+    "center": [
+      -106.0808,
+      39.4754
+    ],
+    "status": "live",
+    "vertical": 3330,
+    "trails": 262,
+    "lifts": 35,
+    "glades": true,
+    "night": false,
+    "source": "https://openskimap.org/?obj=27206747b07d41c64659c2ffd8753c554127752d",
+    "aliases": [
+      "breck"
+    ]
+  },
+  {
+    "slug": "jackson-hole",
+    "name": "Jackson Hole",
+    "state": "WY",
+    "region": "WY",
+    "center": [
+      -110.8542,
+      43.597
+    ],
+    "status": "live",
+    "vertical": 4098,
+    "trails": 184,
+    "lifts": 17,
+    "glades": true,
+    "night": false,
+    "source": "https://openskimap.org/?obj=2b812055300b5107fc2ffed8f5ae27a4c4f94f0a",
+    "aliases": [
+      "jackson-hole-mountain-resort"
+    ]
+  },
+  {
+    "slug": "snowbird",
+    "name": "Snowbird",
+    "state": "UT",
+    "region": "UT",
+    "center": [
+      -111.6523,
+      40.5672
+    ],
+    "status": "live",
+    "vertical": 3638,
+    "trails": 214,
+    "lifts": 14,
+    "glades": true,
+    "night": true,
+    "source": "https://openskimap.org/?obj=8cbbb46cdace32e91492bfe6abd8014ed16328e6"
   }
 ]

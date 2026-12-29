@@ -172,21 +172,22 @@ Checked 2026-12-27.
 
 ### Allowed only with a key or an agreement
 
-0 mapped mountains.
+1 mapped mountain.
 
 | Provider | Mountains | Basis | Terms | Ask |
 | --- | --- | --- | --- | --- |
 | SnoCountry | – | The feed needs a key and an agreement. Ski Maine and others take their reports from it. | [Terms](https://snocountry.com/privacy-policy-terms) | [Contact](https://snocountry.com/) |
 | OpenSnow | – | Terms prohibit automated access. A data licence is available. | [Terms](https://support.opensnow.com/legal/terms) | [Contact](https://support.opensnow.com/legal/partnerships) |
 | Lumiplan (Skiplan) | – | Runs the status systems of many resorts. Its terms allow personal use only. | [Terms](https://www.lumiplan.com/mentions-legales) | [Contact](https://www.lumiplan.com/) |
+| Snowbird | snowbird | Invites AI agents to read its lift and trail tables, but does not say that they may be published. The terms of its owner, POWDR, prohibit automated access and reuse without permission. Ask first. Checked 2026-12-29. | [Terms](https://www.powdr.com/terms/) | [Contact](https://www.snowbird.com/contact/) |
 
 ### Blocked by terms, robots.txt or a firewall
 
-100 mapped mountains.
+102 mapped mountains.
 
 | Provider | Mountains | Basis | Terms | Ask |
 | --- | --- | --- | --- | --- |
-| Vail Resorts (Epic) | attitash, big-boulder-ski-resort-area, boston-mills, brandywine, crotched-mountain, hidden-valley, hunter-mountain, jack-frost, laurel-mountain, liberty, mount-snow, mount-sunapee, okemo, roundtop, seven-springs, stowe, whitetail, wildcat | Terms allow one copy for personal, noncommercial use only. | [Terms](https://www.epicpass.com/policies) | [Contact](https://www.vailresorts.com/) |
+| Vail Resorts (Epic) | attitash, big-boulder-ski-resort-area, boston-mills, brandywine, breckenridge, crotched-mountain, hidden-valley, hunter-mountain, jack-frost, laurel-mountain, liberty, mount-snow, mount-sunapee, okemo, roundtop, seven-springs, stowe, whitetail, wildcat | Terms allow one copy for personal, noncommercial use only. | [Terms](https://www.epicpass.com/policies) | [Contact](https://www.vailresorts.com/) |
 | Alterra Mountain Company (Ikon) | blue-mountain, crystal-mountain, mammoth-mountain, mont-tremblant, snowshoe-mountain, stratton, sugarbush | Terms prohibit bots, scraping and aggregation. The status feed requires a key. On 2026-12-29 Mammoth allowed the report in robots.txt and Crystal returned a challenge. | [Terms](https://www.alterramtn.co/en/terms-of-use) | [Contact](https://www.alterramtnco.com/) |
 | POWDR (Mt. Bachelor) | mt-bachelor | On 2026-12-29 robots.txt allowed the report. Section 5 of the terms prohibits automated collection and restricts use to personal, noncommercial purposes. | [Terms](https://www.powdr.com/terms/) | [Contact](https://www.mtbachelor.com/culture/community/contact-us/) |
 | Boyne Resorts | loon, pleasant-mountain, sugarloaf, sunday-river | Terms prohibit scraping, crawling and automated data extraction. | [Terms](https://www.boyneresorts.com/terms-and-conditions) | [Contact](https://www.boyneresorts.com/) |
@@ -263,6 +264,7 @@ Checked 2026-12-27.
 | Liftie | – | The website refuses an identified program. Its data comes from the resorts’ own pages, so their terms apply to it. | None found | [Contact](https://github.com/pirxpilot/liftie) |
 | OnTheSnow | – | Terms prohibit any automated access and any use that is not personal. | [Terms](https://www.onthesnow.com/news/onthesnow-terms-conditions/) | [Contact](https://www.onthesnow.com/) |
 | Snow-Forecast.com | – | Terms allow personal use only. Commercial use needs a licence. | [Terms](https://www.snow-forecast.com/pages/terms) | [Contact](https://www.snow-forecast.com/) |
+| Jackson Hole Mountain Resort | jackson-hole | Terms prohibit copying or publishing the content without written permission. Checked 2026-12-29. | [Terms](https://www.jacksonhole.com/terms-and-conditions) | [Contact](https://www.jacksonhole.com/contact) |
 
 ### No feed that a program can read
 

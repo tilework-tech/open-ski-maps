@@ -1,0 +1,174 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Breckenridge",
+  "slug": "breckenridge",
+  "region": "Rocky Mountains",
+  "state": "Colorado",
+  "country": "US",
+  "center": [
+    39.473,
+    -106.085
+  ],
+  "website": "https://www.breckenridge.com/",
+  "nightSkiing": {
+    "available": false,
+    "source": "Breckenridge says that it does not offer night skiing"
+  },
+  "lifts": {
+    "23260004": {
+      "detachable": true
+    }
+  },
+  "routes": {
+    "1349624411": {
+      "name": "Willow",
+      "kind": "hike"
+    },
+    "1349624412": {
+      "name": "Willow",
+      "kind": "hike"
+    },
+    "1349624422": {
+      "name": "Willow",
+      "kind": "hike"
+    },
+    "1349624425": {
+      "name": "Engleman",
+      "kind": "hike"
+    }
+  },
+  "corridors": {
+    "19469031": "Colorado Trail"
+  },
+  "backcountry": {
+    "133428470": {
+      "accessLabel": "Snowshoe and Nordic network · Check pass requirements"
+    },
+    "225927402": {
+      "accessLabel": "Snowshoe and Nordic network · Check pass requirements"
+    },
+    "389323764": {
+      "accessLabel": "Snowshoe and Nordic network · Check pass requirements"
+    },
+    "1349624411": {
+      "accessLabel": "Snowshoe and Nordic network · Check pass requirements"
+    },
+    "1349624425": {
+      "accessLabel": "Snowshoe and Nordic network · Check pass requirements"
+    },
+    "1349624412": {
+      "accessLabel": "Snowshoe and Nordic network · Check pass requirements"
+    },
+    "1349624422": {
+      "accessLabel": "Snowshoe and Nordic network · Check pass requirements"
+    },
+    "258976356": {
+      "accessLabel": "Forest Service trail · Unpatrolled avalanche terrain"
+    }
+  },
+  "lodges": {
+    "174388099": {
+      "name": "Vista Haus",
+      "description": "On Peak 8, near the top of the Colorado SuperChair.",
+      "url": "https://www.breckenridge.com/"
+    },
+    "37353754": {
+      "name": "The Overlook",
+      "description": "On Peak 9, near the top of the C-Chair and Beaver Run SuperChair.",
+      "url": "https://www.breckenridge.com/"
+    },
+    "174298754": {
+      "name": "TenMile Station",
+      "description": "On Peak 9, near the top of the QuickSilver SuperChair.",
+      "url": "https://www.breckenridge.com/"
+    },
+    "469585372": {
+      "name": "Pioneer Crossing",
+      "description": "On Peak 7, near the top of the Independence SuperChair.",
+      "url": "https://www.breckenridge.com/"
+    },
+    "469268307": {
+      "name": "Horizon Hut",
+      "url": "https://www.breckenridge.com/"
+    },
+    "366090305": {
+      "name": "6-Chair Warming Hut",
+      "url": "https://www.breckenridge.com/"
+    },
+    "470098855": {
+      "name": "Peak 10 Warming Hut",
+      "url": "https://www.breckenridge.com/"
+    },
+    "302393038": {
+      "name": "Warming Hut",
+      "url": "https://www.breckenridge.com/"
+    },
+    "174394365": {
+      "name": "One Ski Hill Place",
+      "description": "At the Peak 8 base.",
+      "url": "https://www.breckenridge.com/"
+    },
+    "225853062": {
+      "name": "Crystal Peak Lodge",
+      "description": "At the Peak 7 base.",
+      "url": "https://www.breckenridge.com/"
+    },
+    "225451532": {
+      "name": "The Maggie",
+      "description": "At the Peak 9 base, beside the Village.",
+      "url": "https://www.breckenridge.com/"
+    }
+  },
+  "places": {
+    "Skill Hill Grill": {
+      "name": "Ski Hill Grill"
+    },
+    "4351989165": null,
+    "4351989170": null,
+    "4351989171": null,
+    "5070721036": null,
+    "7251949264": null,
+    "11247140220": null,
+    "11247377953": null,
+    "11250019383": null,
+    "11251921418": null,
+    "11251921425": null,
+    "11251921426": null,
+    "11251921427": null,
+    "13189760553": null,
+    "13189765259": null,
+    "427153262": null
+  },
+  "areas": [
+    {
+      "name": "Peak 6",
+      "place": "Peak 6"
+    },
+    {
+      "name": "Peak 7",
+      "place": "Crystal Peak Lodge"
+    },
+    {
+      "name": "Peak 8",
+      "place": "One Ski Hill Place"
+    },
+    {
+      "name": "Peak 9",
+      "place": "The Overlook"
+    },
+    {
+      "name": "Peak 10",
+      "coordinates": [
+        39.45355,
+        -106.07441
+      ]
+    },
+    {
+      "name": "Imperial Bowl",
+      "coordinates": [
+        39.47273,
+        -106.10134
+      ]
+    }
+  ]
+}

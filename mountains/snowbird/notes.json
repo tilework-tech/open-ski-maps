@@ -1,0 +1,62 @@
+[
+  {
+    "id": "snowbird-1",
+    "targetType": "lift",
+    "targetId": "31845481",
+    "title": "Backcountry exit near this base",
+    "body": "Snowbird closes its boundary except at designated Forest Service exits. It names one at the base of Mineral Basin Express. No ski patrol or avalanche work covers the ground beyond. Check the Utah Avalanche Center forecast at utahavalanchecenter.org first.",
+    "category": "access",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-29T09:00:00Z"
+  },
+  {
+    "id": "snowbird-2",
+    "targetType": "trail",
+    "targetId": "261414394",
+    "title": "Backcountry exit off this run",
+    "body": "Snowbird names its second Forest Service exit off Thunder Alley, uphill from the base of Baby Thunder. The exact place is not on the map. Terrain beyond is unpatrolled avalanche terrain.",
+    "category": "access",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-29T09:00:00Z"
+  },
+  {
+    "id": "snowbird-3",
+    "targetType": "lodge",
+    "targetId": "256023700",
+    "title": "Interlodge",
+    "body": "When avalanche danger is extreme, Snowbird can hold everyone indoors while crews work, and the canyon road closes. Travel outside is then illegal. Follow Snowbird and UDOT notices.",
+    "category": "closure",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-29T09:00:00Z"
+  },
+  {
+    "id": "snowbird-4",
+    "targetType": "lift",
+    "targetId": "137691201",
+    "title": "New chair, older line",
+    "body": "Snowbird replaced the Chickadee double with a quad in 2026 and moved the loading area out from under the deck. OpenStreetMap still draws the older line, so the lower end is approximate.",
+    "category": "tip",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-29T09:00:00Z"
+  },
+  {
+    "id": "snowbird-5",
+    "targetType": "trail",
+    "targetId": "261410171",
+    "title": "Lit, but no hours found",
+    "body": "OpenStreetMap tags this run as lit. We found no published night skiing hours for this season, so check with Snowbird.",
+    "category": "tip",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-29T09:00:00Z"
+  },
+  {
+    "id": "snowbird-6",
+    "targetType": "offmap",
+    "targetId": "159550226",
+    "title": "Avalanche terrain",
+    "body": "White Pine is outside the ski area. No patrol or avalanche work covers it. Check the Utah Avalanche Center forecast and any road or canyon closure before you go.",
+    "category": "backcountry",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-29T09:00:00Z"
+  }
+]
