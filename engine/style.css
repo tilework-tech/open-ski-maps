@@ -2074,10 +2074,15 @@ a[role="button"] {
 /* The weather report. On a phone it starts folded, to the sky, the two
    temperatures and the cue. */
 #conditions {
+  --top: calc(var(--pad) + 75px);
   position: absolute;
   z-index: 2;
   left: var(--pad);
-  top: calc(var(--pad) + 75px);
+  top: var(--top);
+  display: flex;
+  flex-direction: column;
+  /* The readout stands below it, and on small maps the area buttons too. */
+  max-height: calc(100cqh - var(--top) - var(--pad) - var(--dock) - 58px);
   width: 286px;
   padding: 6px 16px 14px;
   font-size: 12px;
@@ -2282,11 +2287,24 @@ a[role="button"] {
   color: inherit;
 }
 #dayNotes ul {
-  max-height: 132px;
   margin-top: 5px;
+}
+#more {
+  min-height: 0;
   overflow: auto;
   overscroll-behavior: contain;
   scrollbar-width: thin;
+}
+#conditions > :not(#more) {
+  flex: none;
+}
+#cue:has(#reason:not([hidden]))::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  height: 10px;
 }
 #dayNotes li {
   overflow-wrap: anywhere;
@@ -2535,7 +2553,8 @@ a[role="button"] {
 }
 @container ski (max-width: 700px) {
   #conditions {
-    top: 118px;
+    --top: 118px;
+    max-height: calc(100cqh - var(--top) - var(--pad) - var(--dock) - 112px);
     width: min(286px, calc(100cqw - 134px));
     padding: 0 12px 10px;
   }
@@ -2612,9 +2631,9 @@ a[role="button"] {
     --dock: 64px;
   }
   #conditions {
-    top: 64px;
+    --top: 64px;
+    max-height: calc(100cqh - var(--top) - var(--pad) - var(--dock) - 6px);
     width: 250px;
-    max-height: calc(100cqh - 80px - var(--dock));
     padding: 0 10px 8px;
   }
   .past #climate {

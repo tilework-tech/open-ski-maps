@@ -11,8 +11,8 @@ export interface SkiMap {
     minutes?: number;
     layers?: Record<string, boolean>;
   }): void;
-  /** Shows live lift and trail status. Null or old status leaves the map without any. */
-  operations(live: object | null): boolean;
+  /** Shows live lift and trail status. Null or old status leaves the map without any, and undefined says that it is out of reach. */
+  operations(live?: object | null): boolean;
 }
 export interface SkiMapOptions {
   mountains?: { slug: string; name: string; state: string }[];

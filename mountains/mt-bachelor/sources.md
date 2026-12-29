@@ -1,6 +1,6 @@
 # Mt. Bachelor · source notes
 
-© [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0, extract dated 2026-12-29. Lift status and waits are samples.
+© [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0, extract dated 2026-12-29.
 
 - [Ski area boundary](https://www.openstreetmap.org/way/1306486693). The three winter uphill ways are tagged `piste:type=skitour` and stay within the polygon. No ski exits or outside cliff markers were verified. The combined Glades / Backcountry filter reflects the uphill routes. No mapped runs have verified glade or lighting tags.
 - The lodge buildings and Mountain Gateway are OSM footprints. West Village Lodge needs an explicit entry because the builder normally skips buildings with “Village” in the name.

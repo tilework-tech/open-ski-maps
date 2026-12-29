@@ -16,4 +16,4 @@ Terrain provenance records the [USGS 3DEP](https://www.usgs.gov/3d-elevation-pro
 
 [Open-Meteo](https://open-meteo.com/) (CC BY 4.0) models conditions at the summit and Main Base Lodge using 3DEP ground heights at OSM node 356555273 and building way 255720183. The [NWS Albany forecast](https://api.weather.gov/gridpoints/ALY/97,82/forecast/hourly) and [KDDH observations](https://api.weather.gov/stations/KDDH/observations) inform the sky. The snapshot covers December 27, 2026 at 04:00 EST and December 26 at noon EST. A later snapshot from the national weather service replaced this one. See [live weather](../../docs/live-weather.md).
 
-Operations, waits, queues and animation speeds are illustrative. The analysis method flags possible drops on bare ground. Terrain hazards and winter access are unverified. Check conditions and closures locally. Do not use this visualization for navigation.
+Animation speeds are illustrative. The analysis method flags possible drops on bare ground. Terrain hazards and winter access are unverified. Check conditions and closures locally. Do not use this visualization for navigation.

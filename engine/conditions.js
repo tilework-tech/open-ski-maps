@@ -258,7 +258,29 @@ export function conditions(mountain) {
     return decoded.get(history);
   }
 
-  /** The weather that was observed at `time`, or null if nobody saw it. */
+  /** Snow over the 24 hours before `time`, or null where nobody measured it. */
+  function snowfall(rows, name, time) {
+    const last = rows.filter(
+        (row) => row.time > time - 24 * HOUR && row.time <= time,
+      ),
+      seen = last.filter((row) => row[name].measured);
+    if (last.length < 23 || seen.length < last.length - 2) return null;
+    return round(last.reduce((sum, row) => sum + row[name].snow, 0));
+  }
+  /** Today's report. Snow that nobody measured is null, and not zero. */
+  function current({ today, history }) {
+    // Older snapshots do not say whether anybody measured.
+    if (!today.summit || !(history?.at(-1)?.summit?.length > 6)) return today;
+    const rows = hoursOf({ history }),
+      time = Date.parse(today.time);
+    const end = (name) =>
+      snowfall(rows, name, time) === null
+        ? { ...today[name], snow: null }
+        : today[name];
+    return { ...today, summit: end("summit"), base: end("base") };
+  }
+
+  /** The weather at `time`, between two hourly readings, or null without any. */
   function reportAt(data, time) {
     const rows = hoursOf(data);
     const after = rows.find((row) => row.time >= time),
@@ -269,20 +291,15 @@ export function conditions(mountain) {
       nearest = time - before.time <= next.time - time ? before : next;
     if (Math.abs(nearest.time - time) > 1.5 * HOUR) return null;
     const share = gap ? (time - before.time) / gap : 0;
-    const day = rows.filter(
-      (row) => row.time > time - 24 * HOUR && row.time <= time,
-    );
     const between = (end, key) =>
       before[end][key] + share * (next[end][key] - before[end][key]);
     const end = (name) => {
       const { gust } = nearest[name];
-      const total = day.reduce((sum, row) => sum + row[name].snow, 0);
       return {
         temp: Math.round(between(name, "temp")),
         wind: Math.round(between(name, "wind")),
         ...(Number.isFinite(gust) && { gust: Math.round(gust) }),
-        // Part of a day is not a 24-hour total.
-        snow: day.length >= 23 ? Math.round(10 * total) / 10 : null,
+        snow: snowfall(rows, name, time),
       };
     };
     return {
@@ -300,16 +317,20 @@ export function conditions(mountain) {
   /** The moment, in ms, that clocks at the mountain show `minutes` past midnight. */
   function instant(day, minutes) {
     const wanted = Date.parse(day + "T00:00:00Z") + minutes * 60000;
-    let time = wanted;
-    // The second pass corrects a guess on the other side of a clock change.
-    for (let i = 0; i < 2; i++) {
+    function offset(time) {
       const parts = Object.fromEntries(
         wall.formatToParts(time).map(({ type, value }) => [type, +value]),
       );
       const { year, month, day: date, hour: h, minute } = parts;
-      time += wanted - Date.UTC(year, month - 1, date, h, minute);
+      return Date.UTC(year, month - 1, date, h, minute) - time;
     }
-    return time;
+    const guess = wanted - offset(wanted),
+      time = wanted - offset(guess);
+    if (offset(time) === offset(guess)) return time;
+    // The clocks skip these minutes, so stay where they go forward.
+    let after = Math.max(time, guess);
+    while (offset(after - 60000) === offset(after)) after -= 60000;
+    return after;
   }
 
   /** What the weather suggests about the snow at `time`, or null. */
@@ -435,6 +456,7 @@ export function conditions(mountain) {
     summarize,
     fetchWeather,
     reportAt,
+    current,
     instant,
     cue,
     clock: (time) => clock.format(new Date(time)),

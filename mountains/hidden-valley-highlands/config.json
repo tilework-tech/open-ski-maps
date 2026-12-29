@@ -57,6 +57,12 @@
   "trails": {
     "1419295125": {
       "glade": true
+    },
+    "1419295124": {
+      "outOfService": "Unconfirmed on the club map"
+    },
+    "1419295127": {
+      "outOfService": "Unconfirmed on the club map"
     }
   },
   "lodges": {

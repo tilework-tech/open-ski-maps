@@ -1,6 +1,8 @@
 type Fetch = typeof globalThis.fetch
 type Reader = (slug: string, signal?: AbortSignal) => Promise<object | null | undefined>
 
+/** A source that takes longer than this, in ms, is out of reach. */
+const PATIENCE = 20000
 const isJson = (response: Response) => /\bjson\b/.test(response.headers.get('content-type') ?? '')
 
 /**
@@ -9,20 +11,24 @@ const isJson = (response: Response) => /\bjson\b/.test(response.headers.get('con
  * neither has any, and undefined that something was broken or out of reach. Neither is an error,
  * because the map works without it.
  */
-export function statusReader(fetch: Fetch = (...args) => globalThis.fetch(...args)): Reader {
+export function statusReader(get: Fetch = (...args) => globalThis.fetch(...args)): Reader {
+  const fetch = (url: string, signal?: AbortSignal) => {
+    const late = AbortSignal.timeout(PATIENCE)
+    return get(url, { signal: signal ? AbortSignal.any([signal, late]) : late })
+  }
   // A host without the service answers with a page. One question per visit is enough to know.
   let served = true
 
   async function onDemand(slug: string, signal?: AbortSignal) {
     if (!served) return null
-    const response = await fetch('/api/ops/' + slug, { signal })
+    const response = await fetch('/api/ops/' + slug, signal)
     if (response.ok && isJson(response)) return response.json()
-    if (response.status >= 500) throw new Error(response.status + ' from ' + response.url)
+    if (!response.ok && response.status !== 404) throw new Error(response.status + ' from ' + response.url)
     if (!isJson(response)) served = false
     return null
   }
   async function file(name: string, signal?: AbortSignal) {
-    const response = await fetch('/live/ops/' + name + '.json', { signal })
+    const response = await fetch('/live/ops/' + name + '.json', signal)
     if (response.status === 404) return null
     if (!response.ok) throw new Error(response.status + ' from ' + response.url)
     return response.json()
@@ -48,7 +54,7 @@ const read = statusReader()
 
 interface LiveMap {
   ready: Promise<unknown>
-  operations(live: object | null): boolean
+  operations(live?: object | null): boolean
 }
 /** Shows live status on a map when there is any, and keeps it current until the signal aborts. */
 export function keepLive(map: LiveMap, slug: string, signal: AbortSignal, reader = read) {
@@ -58,7 +64,7 @@ export function keepLive(map: LiveMap, slug: string, signal: AbortSignal, reader
     const [status] = await Promise.all([reader(slug, signal), map.ready])
     // After a failed request the last status stays until the engine finds it too old.
     if (status !== undefined) latest = status
-    if (!signal.aborted) map.operations(latest)
+    if (!signal.aborted) map.operations(latest ?? status)
   }
   // A map that could not load says so itself.
   const update = () => void refresh().catch(() => {})

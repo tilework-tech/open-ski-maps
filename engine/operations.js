@@ -9,6 +9,11 @@ const blocked = new Set(legacy.blocked);
 const LONGEST_HOURS = 12;
 const HOUR = 3600000;
 const CM = 1 / 2.54;
+/** A report older than this, in days, is not about today. */
+const OLDEST_REPORT = 2;
+/** Nobody waits longer than this, in minutes. */
+const LONGEST_WAIT = 240;
+const DAY = 24 * HOUR;
 /** The deepest snow anybody measured was about 465 inches. */
 const DEEPEST = 500;
 
@@ -33,18 +38,29 @@ function snowOf(report) {
   return known.length ? Object.fromEntries(known) : null;
 }
 
-/** One report in a safe form, or null when it is malformed. */
-function report(day) {
+/** Days between two dates such as 2026-12-27. */
+const daysApart = (from, to) => (Date.parse(to) - Date.parse(from)) / DAY;
+
+/**
+ * One report in a safe form, or null when it is malformed. `complete` says that
+ * a trail it does not mention is open. Otherwise that trail has no status.
+ */
+function report(day, complete = false) {
   if (
     !isObject(day?.lifts) ||
     !Object.values(day.lifts).every((l) => typeof l?.open === "boolean") ||
     ![day.closedTrails, day.unreportedTrails ?? []].every(Array.isArray)
   )
     return null;
+  const closed = new Set(day.closedTrails),
+    unreported = new Set(day.unreportedTrails);
   return {
     lifts: day.lifts,
-    closed: new Set(day.closedTrails),
-    unreported: new Set(day.unreportedTrails),
+    closed,
+    tells:
+      complete || day.unreportedTrails
+        ? (id) => !unreported.has(id)
+        : (id) => closed.has(id),
     groomed: Array.isArray(day.groomedTrails)
       ? new Set(day.groomedTrails)
       : null,
@@ -60,8 +76,7 @@ function report(day) {
 function past(live, now, day) {
   const { date, snapshots } = live.previousDay ?? {};
   if (!Array.isArray(snapshots)) return [];
-  // The same time yesterday, or an hour off when the clocks changed.
-  if (date !== day(now - 24 * HOUR)) return [];
+  if (daysApart(date, day(now)) !== 1) return [];
   return snapshots
     .map((snapshot) => {
       const at =
@@ -83,7 +98,8 @@ function usable(live, now, day) {
     ![live.source ?? "", live.sourceUrl ?? "", live.reportedOn ?? ""].every(
       (text) => typeof text === "string",
     ) ||
-    day(fetched) !== day(now)
+    day(fetched) !== day(now) ||
+    daysApart(live.reportedOn, day(now)) > OLDEST_REPORT
   )
     return null;
   const today = report(live.today);
@@ -100,8 +116,8 @@ function usable(live, now, day) {
 
 /** The status that a pack brings along, unless it is a sample. */
 function own(raw) {
-  const today = raw && !raw.illustrative ? report(raw.today) : null,
-    previous = today && report(raw.previous);
+  const today = raw && !raw.illustrative ? report(raw.today, true) : null,
+    previous = today && report(raw.previous, true);
   return {
     today,
     past: previous ? [previous] : [],
@@ -126,9 +142,7 @@ export function operations(packed) {
   function reported(f, previous) {
     const now = day(previous);
     if (!now) return false;
-    return f.type === "lift"
-      ? Object.hasOwn(now.lifts, f.id)
-      : !now.unreported.has(f.id);
+    return f.type === "lift" ? Object.hasOwn(now.lifts, f.id) : now.tells(f.id);
   }
   function closed(f, previous) {
     if (f.retired) return true;
@@ -185,6 +199,11 @@ export function operations(packed) {
       if (changes) version++;
       return changes;
     },
+    /** Whether live status is on the map after its day has ended. */
+    expired: (now, dayOf) =>
+      data !== usual &&
+      (dayOf(data.fetchedAt) !== dayOf(now) ||
+        now - Date.parse(data.fetchedAt) > LONGEST_HOURS * HOUR),
     /** Grows whenever the status may look different. */
     get version() {
       return version;
@@ -220,10 +239,15 @@ export function operations(packed) {
     get snapshotAt() {
       return day(true)?.at ?? null;
     },
-    wait: (f, previous) =>
-      closed(f, previous)
-        ? null
-        : (day(previous)?.lifts[f.id]?.wait_min ?? null),
+    wait(f, previous) {
+      const minutes = day(previous)?.lifts[f.id]?.wait_min;
+      return !closed(f, previous) &&
+        Number.isFinite(minutes) &&
+        minutes >= 0 &&
+        minutes <= LONGEST_WAIT
+        ? minutes
+        : null;
+    },
     visible: (f, previous, all) => all || !closed(f, previous),
   };
 }

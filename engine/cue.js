@@ -20,7 +20,7 @@ const inches = (depth) => Math.round(10 * depth) / 10 + "″";
  * `hours` are readings for the `summit` and the `base`, oldest first. `clock`
  * tells the `hour` and the `day` of a moment at the mountain, and whether the
  * text looks back at a `past` day. Returns { label, facts }, or null when the
- * readings suggest nothing or miss too much.
+ * readings suggest nothing or have gaps.
  */
 export function snowCue(hours, time, clock) {
   const rows = hours.filter(
@@ -53,11 +53,12 @@ export function snowCue(hours, time, clock) {
   const peak = (end, key, from = 0) =>
     rows.slice(from).reduce((a, b) => (b[end][key] > a[end][key] ? b : a));
 
+  const wetted = (r) => r.temp >= THAW || r.code === RAINING;
+  /** What a thaw or rain melted is no longer fresh. */
+  const dry = (end) => sum(end, last(end, wetted) + 1);
   function fresh(end) {
-    const depth = sum(end),
-      fell = last(end, (r) => r.snow > 0),
-      spoiled = last(end, (r) => r.temp >= THAW || r.code === RAINING);
-    if (depth < FRESH || spoiled >= fell) return null;
+    const depth = dry(end);
+    if (depth < FRESH) return null;
     return `${inches(depth)} of new snow ${place(end)} in 24 hours.`;
   }
   function soft(end) {
@@ -65,8 +66,12 @@ export function snowCue(hours, time, clock) {
     if (now[end].temp < THAW || h < 9 || h >= 18) return null;
     return `${degrees(now[end].temp)} ${place(end)}, above freezing.`;
   }
+  const raining = (end) =>
+    now[end].code === RAINING && now[end].temp > FREEZING
+      ? `Rain ${place(end)} at ${degrees(now[end].temp)}.`
+      : null;
   function icy(end) {
-    const wet = last(end, (r) => r.temp >= THAW || r.code === RAINING);
+    const wet = last(end, wetted);
     if (wet < 0 || now[end].temp > REFREEZE + 2) return null;
     const after = rows.slice(wet + 1),
       rain = rows.slice(0, wet + 1).filter((r) => r[end].code === RAINING);
@@ -124,6 +129,9 @@ export function snowCue(hours, time, clock) {
       ],
     };
   }
+  const rain = both(raining);
+  if (rain.length)
+    return { label: "Likely wet snow", facts: [...rain, ...split] };
   const thawing = both(soft);
   if (thawing.length)
     return {
@@ -143,7 +151,7 @@ export function snowCue(hours, time, clock) {
       label: "Likely wind-scoured",
       facts: [
         ...scoured,
-        `Only ${inches(Math.max(sum("summit"), sum("base")))} of new snow in 24 hours.`,
+        `Only ${inches(Math.max(dry("summit"), dry("base")))} of new snow in 24 hours.`,
         ...split,
       ],
     };

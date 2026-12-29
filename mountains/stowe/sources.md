@@ -1,6 +1,6 @@
 # Stowe Mountain Resort · source notes
 
-© [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0, extract of 2026-12-26. Status and waits are samples. Terrain flags have no field verification.
+© [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0, extract of 2026-12-26. Terrain flags have no field verification.
 
 ## References
 

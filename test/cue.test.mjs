@@ -84,6 +84,23 @@ test("fresh snow in a gale says that the wind may have moved it", () => {
   assert.match(found.label, /fresh snow/i);
   assert.match(text(found), /40 mph/);
 });
+test("snow that a thaw or rain fell on is not fresh", () => {
+  const found = at(
+    weather((ago) =>
+      ago > 14
+        ? { snow: 1, code: 73 }
+        : ago > 3
+          ? { temp: 40, code: 63 }
+          : { temp: 27, snow: 0.05, code: 73 },
+    ),
+  );
+  assert.doesNotMatch(found?.label ?? "", /fresh/i);
+});
+test("rain that is falling makes wet snow, and not spring snow", () => {
+  const found = at(weather((ago) => (ago < 3 ? { temp: 38, code: 63 } : {})));
+  assert.match(found.label, /wet snow/i);
+  assert.match(text(found), /rain.*38°F/i);
+});
 test("hours of strong wind on cold, dry snow is likely wind-scoured", () => {
   const found = at(
     weather(

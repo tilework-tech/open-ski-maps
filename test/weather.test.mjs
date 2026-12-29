@@ -555,6 +555,30 @@ test("every hour of yesterday can be read back, and the time in between", async 
     assert.equal(at("2026-12-28T17:00Z"), null, country);
   }
 });
+test("snow that nobody measured is unknown, not zero", async (t) => {
+  clock(t);
+  const report = await live(
+    "CA",
+    canadian({
+      stations: [
+        {
+          name: "A",
+          elevation: 600,
+          temperature: -10,
+          precipitation: () => null,
+          cloud: 0,
+        },
+      ],
+    }),
+  );
+  const { reportAt, current } = conditions(mountain("CA"));
+  assert.equal(
+    reportAt(report, Date.parse("2026-12-26T20:00Z")).base.snow,
+    null,
+  );
+  assert.equal(current(report).base.snow, null);
+  assert.equal(current(await live("US", american())).base.snow, 0);
+});
 test("wind gusts are reported wherever a service measures them", async (t) => {
   clock(t);
   const us = await live(
@@ -584,6 +608,12 @@ test("a time of day is found on every day, also when the clocks change", () => {
   assert.equal(iso("2026-03-08", 750), "2026-03-08T16:30:00.000Z");
   assert.equal(iso("2026-11-01", 750), "2026-11-01T17:30:00.000Z");
   assert.equal(iso("2026-11-01", 0), "2026-11-01T04:00:00.000Z");
+  // Time never runs backward, also not through the hour that does not exist.
+  for (let minutes = 5; minutes < 1440; minutes += 5)
+    assert.ok(
+      instant("2026-03-08", minutes) >= instant("2026-03-08", minutes - 5),
+      String(minutes),
+    );
 });
 
 test("a fresh feed is used alone, and any other falls back to the service", async (t) => {

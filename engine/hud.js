@@ -151,6 +151,7 @@ export function hud(mountain, options, exaggeration) {
         </button>
         <div id="reason" role="tooltip" hidden></div>
       </div>
+      <div id="more">
       <div class="availability" hidden></div>
       <div id="status" hidden></div>
       <div id="dayNotes" hidden>
@@ -158,6 +159,7 @@ export function hud(mountain, options, exaggeration) {
         <ul></ul>
       </div>
       <div id="ask" hidden></div>
+      </div>
     </aside>
     <section id="search" hidden>
       <small>Explore ${name}</small

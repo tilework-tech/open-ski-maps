@@ -55,7 +55,8 @@
       "surface": "platter",
       "seats": 1,
       "detachable": false,
-      "terminal": "plain"
+      "terminal": "plain",
+      "outOfService": "Service is unconfirmed"
     },
     "321222349": {
       "name": "Platter tow",

@@ -523,7 +523,7 @@ test("live status names its source and time, and says what it does not know", as
         map.operations({
           illustrative: false,
           fetchedAt: new Date().toISOString(),
-          reportedOn: "2026-01-05",
+          reportedOn: new Date().toISOString().slice(0, 10),
           source: "<b>Testberg</b> report",
           sourceUrl: "https://example.com/report",
           today: {
@@ -543,7 +543,7 @@ test("live status names its source and time, and says what it does not know", as
   assert.match(await card.innerText(), /closed/i);
   const report = await panel.innerText();
   assert.match(report, /<b>Testberg<\/b> report/i);
-  assert.match(report, /report of Jan 5 · checked .*\d:\d\d/i);
+  assert.match(report, /report of \w+ \d+ · checked .*\d:\d\d/i);
   assert.match(report, /lifts\s*1 of 2 open/i);
   assert.match(report, /snow base\s*24–40″/i);
   assert.match(report, /<img src=x> Dress <b>warm<\/b>/);
@@ -622,7 +622,20 @@ for (const size of ["desktop", "phone"])
     await mountHistory(ui, {}, { ask: true });
     // Until the host has looked for a report, nobody knows.
     assert.equal(await ask.isVisible(), false);
+    assert.equal(
+      await ui.page.evaluate(() => map.operations(undefined)),
+      false,
+    );
+    assert.match(await panel.innerText(), /out of reach/i);
+    assert.equal(await ask.isVisible(), false);
     assert.equal(await ui.page.evaluate(() => map.operations(null)), false);
+    // The keyboard keeps its place while the report renews itself.
+    await ask.focus();
+    await ui.page.evaluate(() => map.operations(null));
+    assert.equal(
+      await ask.evaluate((el) => el.getRootNode().activeElement === el),
+      true,
+    );
     await ui.click("Layers");
     assert.equal(
       await ui.page.getByRole("switch", { name: /incl\. closed/ }).count(),

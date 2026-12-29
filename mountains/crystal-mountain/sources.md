@@ -1,6 +1,6 @@
 # Crystal Mountain · source notes
 
-© [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0, extract dated 2026-12-28. Lift status and waits are samples.
+© [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0, extract dated 2026-12-28.
 
 - [Ski area boundary](https://www.openstreetmap.org/relation/11518092). Lower North starts at Exit Point 8 and leads outside. The trail exclusions also cover crossings on Lower Employee Housing, Jump Hill and Upper Boondoggle. Hike to Throne stays inside. The three glades have explicit tags. No mapped piste has a positive lighting tag.
 - Exit points use OSM node IDs and coordinates. Exit Point 2 falls about 8 m inside the mapped polygon and is omitted. The other seven are on its edge. These markers carry no opening or return information.

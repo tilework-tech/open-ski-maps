@@ -17,4 +17,4 @@ Terrain sources records the USGS 3DEP query and the four 1 m NH_CT_River_North_L
 
 [Open-Meteo](https://open-meteo.com/) (CC BY 4.0) models weather at OSM nodes 357729473 and 2612914175. USGS 1 m elevation queries place the [summit](https://epqs.nationalmap.gov/v1/json?x=-72.0736959&y=43.3142423&wkid=4326&units=Meters&includeDate=true) at 827 m and [Sunapee Lodge](https://epqs.nationalmap.gov/v1/json?x=-72.0803943&y=43.3306355&wkid=4326&units=Meters&includeDate=true) at 398 m. The [NWS forecast](https://api.weather.gov/gridpoints/GYX/15,31/forecast/hourly) and [KVSF observations](https://api.weather.gov/stations/KVSF/observations) inform the sky. The snapshot covers December 27, 2026 at 04:30 EST and December 26 at noon EST. A later snapshot from the national weather service replaced this one. See [live weather](../../docs/live-weather.md).
 
-Operations, wait times, queues and animation speeds are illustrative. Do not use this map for navigation.
+Animation speeds are illustrative. Do not use this map for navigation.

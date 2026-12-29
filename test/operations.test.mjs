@@ -73,6 +73,44 @@ test("live status says what is open, closed and not reported today", () => {
   assert.equal(ops.closed(find("tram"), true), false);
 });
 
+test("a trail that the report does not list has no status", () => {
+  const { ops, find, use } = open({ operations: undefined });
+  const { lifts, closedTrails } = live().today;
+  use(live({ today: { lifts, closedTrails } }));
+  assert.equal(ops.reported(find("t1"), false), true);
+  assert.equal(ops.closed(find("t1"), false), true);
+  assert.equal(ops.reported(find("t2"), false), false);
+});
+test("only a wait that could be real is shown", () => {
+  const { ops, find, use } = open({ operations: undefined });
+  const wait = (wait_min) => {
+    use(
+      live({
+        today: { ...live().today, lifts: { cabin: { open: true, wait_min } } },
+      }),
+    );
+    return ops.wait(find("cabin"), false);
+  };
+  assert.equal(wait(12), 12);
+  for (const bad of [1e9, -5, "12", { a: 1 }, null])
+    assert.equal(wait(bad), null);
+});
+test("a report from days ago is not today's, however lately it was read", () => {
+  const { use } = open({ operations: undefined });
+  assert.equal(use(live({ reportedOn: "2026-12-27" })), true);
+  assert.equal(use(live({ reportedOn: "2026-12-26" })), true);
+  assert.equal(use(live({ reportedOn: "2026-02-10" })), false);
+});
+test("a map knows when the day of its status is over", () => {
+  const { ops, use } = open({ operations: undefined }),
+    { day } = conditions(createPack(resort()).mountain);
+  const over = (time) => ops.expired(new Date(time), day);
+  assert.equal(over("2026-12-27T18:00:00Z"), false);
+  use(live());
+  assert.equal(over("2026-12-27T18:00:00Z"), false);
+  assert.equal(over("2026-12-28T05:01:00Z"), true);
+});
+
 const snapshots = [
   {
     at: "2026-12-26T13:40:00Z",
@@ -122,6 +160,19 @@ test("yesterday follows the report that was current at the chosen time", () => {
   ]);
   // Today does not move along.
   assert.equal(ops.closed(find("tram"), false), true);
+});
+test("yesterday is the day before on the calendar, also when the clocks change", () => {
+  // Half past midnight, after a day of 23 hours.
+  const { ops, use } = open({ operations: undefined });
+  const at = "2027-03-14T17:00:00Z";
+  use(
+    live({
+      fetchedAt: "2027-03-15T04:20:00Z",
+      previousDay: { date: "2027-03-14", snapshots: [{ ...snapshots[0], at }] },
+    }),
+    "2027-03-15T04:30:00Z",
+  );
+  assert.equal(ops.known(true), true);
 });
 test("history from another day, or without a usable report, is left out", () => {
   for (const previousDay of [

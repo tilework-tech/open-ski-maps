@@ -1,6 +1,6 @@
 # Mammoth Mountain · source notes
 
-© [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0, extract dated 2026-12-28. Lift status and waits are samples.
+© [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0, extract dated 2026-12-28.
 
 - [Ski area boundary](https://www.openstreetmap.org/way/682231907). The four glades have explicit `gladed=yes` tags. No mapped piste has a positive lighting tag. Way 799071156 crosses the boundary and is omitted.
 - Three point warnings use vertices of OSM cliff ways 1422222925, 1422223293 and 1422388230. They are outside the boundary and do not trace the extent of a cliff or indicate a descent.

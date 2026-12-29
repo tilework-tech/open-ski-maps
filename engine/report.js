@@ -57,15 +57,27 @@ export function weatherReport({
   why.onpointerenter = (e) => {
     if (e.pointerType === "mouse" && !kept) explain(true);
   };
-  why.onpointerleave = (e) => {
+  // The way from the question mark to its answer stays inside the cue.
+  $("#cue").onpointerleave = (e) => {
     if (e.pointerType === "mouse" && !kept) explain(false);
   };
   why.onblur = () => explain(false);
+  // Without this, a click on the text would take the focus and close it.
+  reason.onmousedown = (e) => e.preventDefault();
+
+  // Drawing something again takes the keyboard's place away, so do it only when
+  // it changed.
+  const drawn = new Map();
+  function fill(el, content, build) {
+    const key = JSON.stringify(content);
+    if (drawn.get(el) === key) return;
+    drawn.set(el, key);
+    el.replaceChildren(...build());
+  }
   fit();
 
   let requested = false,
-    asked = false,
-    outdated = false;
+    answer = null;
   /** Yesterday without hourly weather has only the range of the whole day. */
   const daily = (w) => state.previous && !w.hourly;
   const degrees = (w, { temp, low, high }) =>
@@ -144,6 +156,8 @@ export function weatherReport({
   function nightSkiing() {
     if (state.style !== 3) return "";
     const open = lights.filter((t) => !ops.closed(t, state.previous)).length;
+    if (lights.length && !lights.some((t) => ops.reported(t, state.previous)))
+      return `Night skiing · ${lights.length} lit on the map, status not reported`;
     if (lights.length && !open) return "Night skiing · lit trails closed";
     if (open)
       return (
@@ -213,19 +227,27 @@ export function weatherReport({
         said.push(item);
       }
     $("#dayNotes").hidden = !said.length;
-    $("#dayNotes ul").replaceChildren(...said);
+    fill(
+      $("#dayNotes ul"),
+      said.map((item) => item.outerHTML),
+      () => said,
+    );
   }
   function request() {
     const box = $("#ask");
-    box.hidden = !asked || ops.live || ops.known(false) || !onInterest;
-    if (box.hidden) return;
-    if (outdated) {
-      box.replaceChildren(
-        node("p", "", "No lift or trail report for today yet."),
-      );
-      return;
-    }
-    if (requested) return;
+    const kind = requested && answer === "none" ? "thanks" : answer;
+    box.hidden =
+      !answer ||
+      ops.live ||
+      ops.known(false) ||
+      (kind === "none" && !onInterest);
+    if (!box.hidden && kind !== "thanks") fill(box, kind, () => offer(kind));
+  }
+  function offer(kind) {
+    if (kind === "old")
+      return [node("p", "", "No lift or trail report for today yet.")];
+    if (kind === "unreachable")
+      return [node("p", "", "Lift and trail reports are out of reach.")];
     const button = node("button", "");
     button.append(
       "Want live trail updates for this mountain? ",
@@ -240,11 +262,11 @@ export function weatherReport({
       );
       thanks.role = "status";
       thanks.tabIndex = -1;
-      box.replaceChildren(thanks);
+      $("#ask").replaceChildren(thanks);
       thanks.focus({ preventScroll: true });
       onInterest({ slug: mountain.slug, name: mountain.name });
     };
-    box.replaceChildren(button);
+    return [button];
   }
   return {
     /** Shows the reading `w` out of the weather `data`. `live` says it is new. */
@@ -253,7 +275,7 @@ export function weatherReport({
       $("#conditions .stamp").textContent = !w.summit
         ? "No weather report"
         : (state.previous && w.hourly
-            ? "Observed"
+            ? "Previous Day"
             : live && !state.previous
               ? "Live"
               : "Snapshot") +
@@ -278,15 +300,19 @@ export function weatherReport({
       const night = nightSkiing();
       $("#conditions .availability").hidden = !night;
       $("#conditions .availability").textContent = night;
-      $("#status").replaceChildren(...counts(), ...credit());
-      $("#status").hidden = !$("#status").childNodes.length;
+      const parts = [...counts(), ...credit()];
+      $("#status").hidden = !parts.length;
+      fill(
+        $("#status"),
+        parts.map((part) => part.outerHTML),
+        () => parts,
+      );
       notes();
       request();
     },
-    /** The host has looked for a report. `refused` says that it found an old one. */
-    answered(refused) {
-      asked = true;
-      outdated = refused;
+    /** What the host found: "none", or an "old" or "unreachable" report. */
+    answered(found) {
+      answer = found;
     },
     /** The map has another size. */
     fit,

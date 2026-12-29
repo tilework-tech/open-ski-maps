@@ -1131,6 +1131,9 @@ test("lifts and runs that people found out of service stay closed", () => {
     "hermon-mountain": ["T-Bar"],
     "skaneateles-ski-club": ["Bunny 2"],
     "villa-roma": ["Pepperoni Drop", "Gnocchi Run"],
+    bromont: ["Sarnia (fermé)", "Gilroy (fermé)", "Monterey (fermé)"],
+    "hidden-valley-highlands": ["Pucker Up", "Chalet Chute"],
+    "poley-mountain": ["East platter · Unconfirmed"],
   })) {
     const { lifts, trails, ops } = load(slug);
     for (const name of names) {

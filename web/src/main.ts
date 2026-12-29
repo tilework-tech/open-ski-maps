@@ -171,7 +171,7 @@ async function render() {
       liveWeather: !sandbox && import.meta.env.VITE_LIVE_WEATHER !== 'false',
       weatherFeed: import.meta.env.VITE_WEATHER_FEED || undefined,
       openLink: sandbox && nori ? (link) => nori.open(link) : undefined,
-      onInterest: ({ slug }) => analytics.track('live_updates_requested', { mountain: slug }),
+      onInterest: sandbox ? undefined : ({ slug }) => analytics.track('live_updates_requested', { mountain: slug }),
     })
     if (!sandbox) keepLive(map, mountain.slug, signal)
     await map.ready

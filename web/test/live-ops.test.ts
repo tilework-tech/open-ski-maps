@@ -49,6 +49,15 @@ test('a host without the service is asked for it once', async () => {
   await read('stowe')
   expect(asked.filter((url) => url.startsWith('/api/'))).toEqual([api])
 })
+test('a refusal for one mountain does not speak for the others', async () => {
+  const { read } = site({
+    [api]: () => new Response('<html>', { status: 429, headers: { 'content-type': 'text/html' } }),
+    '/api/ops/stowe': status,
+    [index]: { mountains: {} },
+  })
+  expect(await read('burke')).toBeUndefined()
+  expect(await read('stowe')).toEqual(status)
+})
 test('no published status is an answer, and a failed request is not', async () => {
   for (const files of [{}, { [index]: {} }, { [index]: () => Response.json(null) }, { [index]: listed }])
     expect(await site(files).read('burke')).toBeNull()

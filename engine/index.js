@@ -275,7 +275,7 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
   function statusHelp() {
     const lines = "Mint lift lines are open and dashed ones are closed.";
     $("#statusHelp").textContent = !ops.known(false)
-      ? "Nobody reports lift and trail status to this map, so every lift and trail is drawn the same way. Moving lifts are only a picture."
+      ? "There is no lift and trail report for this map, so all of them are drawn the same way. Moving lifts are only a picture."
       : ops.live
         ? `Lift and trail status comes from ${ops.source} and can change at any time. ${lines} What the source leaves out is drawn as open, and its card says that the status is not reported.`
         : lines;
@@ -621,7 +621,7 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
     if (previous) lookBack();
     const w = (state.weather =
       (previous && (weather.reportAt(data, state.instant) ?? data.previous)) ||
-      data.today);
+      weather.current(data));
     const sky = (enabled) =>
       weather.atmosphere(
         previous ? state.instant : now,
@@ -823,9 +823,24 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
   observer.observe(ui.frame);
   cleanups.push(() => observer.disconnect());
 
+  let lastStatus;
+  function showStatus(status) {
+    lastStatus = status;
+    const was = ops.fetchedAt,
+      now = ops.use(status, new Date(), weather.day);
+    report.answered(
+      status === undefined ? "unreachable" : status ? "old" : "none",
+    );
+    if (ops.fetchedAt !== was) statusHelp();
+    offerDays();
+    conditions(true);
+    details.refresh();
+    return now;
+  }
   const timers = [
     setInterval(() => {
-      if (state.auto && !state.previous) conditions(true);
+      if (ops.expired(new Date(), weather.day)) showStatus(lastStatus);
+      else if (state.auto && !state.previous) conditions(true);
     }, 60000),
   ];
   if (options.liveWeather && mountain.weather) {
@@ -862,19 +877,7 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
       if (cameras[i]) camera(i);
       return !!cameras[i];
     },
-    operations(status) {
-      const before = ops.version,
-        was = ops.fetchedAt,
-        now = ops.use(status, new Date(), weather.day);
-      report.answered(!now && !!status);
-      if (ops.fetchedAt !== was || before === 0) {
-        statusHelp();
-        offerDays();
-      }
-      conditions(true);
-      details.refresh();
-      return now;
-    },
+    operations: showStatus,
     set({ time, weather: choice, previous, minutes, layers }) {
       if (times.includes(time)) state.time = time;
       if (weathers.includes(choice)) state.weatherChoice = choice;
