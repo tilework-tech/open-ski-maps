@@ -96,6 +96,7 @@ function enclose(trees) {
       dy = b - y,
       dz = c - z,
       d = Math.sqrt(dx * dx + dy * dy + dz * dz);
+    if (d + size < r) continue;
     if (!d) {
       r = Math.max(r, size);
       continue;
@@ -129,7 +130,13 @@ export function arrange(points, block = 1000) {
         first = new Float32Array(count * 4),
         [x, y, z, radius] = enclose(trees),
         stand = [x, y, z];
-      trees.forEach((tree, i) => places.set(tree, (slot * CLUSTER + i) * 4));
+      let at = slot * CLUSTER * 4;
+      for (const tree of trees) {
+        places[at++] = tree[0];
+        places[at++] = tree[1];
+        places[at++] = tree[2];
+        places[at++] = tree[3];
+      }
       for (let i = 0; i < count; i++)
         first.set(
           [
@@ -155,8 +162,8 @@ function ground(pack) {
     farSpan = Math.min(254, Math.ceil(n / 4)),
     cells = (size - 1) / 2;
   // Equal tiles reuse one index and cell buffer, including at the map edges.
-  let span = Math.min(cells, 200);
-  while (span > 100 && cells % span) span--;
+  let span = Math.min(cells, 110);
+  while (span > 80 && cells % span) span--;
   const shape = (grid) => ({ tiles: tileData(grid), spacing: grid.spacing });
   return {
     far: shape({
@@ -186,8 +193,13 @@ function ground(pack) {
 }
 
 /** Only the masks, for a graphics context that lost them. */
-export const masks = (pack, { mask, previous }, createCanvas) => {
-  const { density, cover } = coverTexture(pack, mask, createCanvas);
+export const masks = (pack, { mask, previous }, createCanvas, sendDensity) => {
+  const { density, cover } = coverTexture(
+    pack,
+    mask,
+    createCanvas,
+    sendDensity,
+  );
   return { density, cover, lights: litTexture(pack, createCanvas, previous) };
 };
 
@@ -197,11 +209,11 @@ export const masks = (pack, { mask, previous }, createCanvas) => {
 export const MASK_GRIDS = ["canopy"];
 
 /** The first part: { density, made }. `want.mask` names the texture format. */
-export function prepareMask(raw, want, createCanvas) {
+export function prepareMask(raw, want, createCanvas, sendDensity) {
   const { pack, fill } = outlinePack(raw),
     grids = decodeGrids(raw, MASK_GRIDS);
   fill(grids);
-  const { density, ...land } = masks(pack, want, createCanvas);
+  const { density, ...land } = masks(pack, want, createCanvas, sendDensity);
   return { density, made: { grids, land } };
 }
 /** The second part. Returns a function that finishes it with the density. */

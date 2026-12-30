@@ -11,7 +11,7 @@ export function occluder({ dem, demScale, size: n, spacing, datum }) {
     edge = half * spacing;
   const level = (cells) => {
     const across = Math.ceil(last / cells),
-      top = new Float64Array(across * across);
+      top = new Uint16Array(across * across);
     for (let j = 0; j < across; j++)
       for (let i = 0; i < across; i++) {
         let high = 0;
@@ -19,35 +19,50 @@ export function occluder({ dem, demScale, size: n, spacing, datum }) {
         for (let b = j * cells; b <= Math.min(last, (j + 1) * cells); b++)
           for (let a = i * cells; a <= Math.min(last, (i + 1) * cells); a++)
             high = Math.max(high, dem[b * n + a]);
-        top[j * across + i] = (high * demScale - datum) * EXAGGERATION;
+        top[j * across + i] = high;
       }
     return { cells, across, top };
   };
   const coarse = level(64),
     fine = level(8),
-    peak = coarse.top.reduce((a, b) => Math.max(a, b), -Infinity);
-
-  // A ray rising at least this fast can stop once it clears the skyline.
-  // For each tile, bound every other tile's height less the climb to get
-  // there. Manhattan distance / sqrt(2) never exceeds Euclidean distance.
-  const grade = 0.4,
-    climb = (grade * fine.cells * spacing) / Math.SQRT2,
-    skyline = fine.top.slice(),
+    height = (value) => (value * demScale - datum) * EXAGGERATION,
+    peak = height(coarse.top.reduce((a, b) => Math.max(a, b))),
     width = fine.across;
-  for (const stride of [1, width])
-    for (let i = 0; i < width; i++) {
-      const start = stride === 1 ? i * width : i;
-      for (let j = 1, k = start + stride; j < width; j++, k += stride)
-        skyline[k] = Math.max(skyline[k], skyline[k - stride] - climb);
-      for (let j = width - 2, k = start + j * stride; j >= 0; j--, k -= stride)
-        skyline[k] = Math.max(skyline[k], skyline[k + stride] - climb);
-    }
+
+  // A ray can only meet peaks in the quadrant toward the eye. Sweep from
+  // that corner, discounting peaks by the minimum climb per tile along
+  // either axis. Round the climb down so the bound stays conservative in
+  // the original 16-bit elevation units.
+  function skylines(grade) {
+    const climb = Math.floor(
+      (grade * fine.cells * spacing) / (demScale * EXAGGERATION),
+    );
+    const quadrants = [];
+    for (const dz of [1, -1])
+      for (const dx of [1, -1]) {
+        const top = fine.top.slice();
+        for (let row = 0; row < width; row++) {
+          const j = dz > 0 ? width - 1 - row : row;
+          for (let col = 0; col < width; col++) {
+            const i = dx > 0 ? width - 1 - col : col,
+              k = j * width + i;
+            if (col) top[k] = Math.max(top[k], top[k + dx] - climb);
+            if (row) top[k] = Math.max(top[k], top[k + dz * width] - climb);
+          }
+        }
+        quadrants.push(top);
+      }
+    // Points can start and finish at the inner edges of their tiles.
+    return { grade, quadrants, margin: 2 * climb * demScale * EXAGGERATION };
+  }
+  const steep = skylines(0.2),
+    gentle = skylines(0.125);
 
   // Steps the ray can take from (i, j) before it leaves a cleared tile.
   function leap({ cells, across, top }, i, j, y, di, dj, step) {
     const a = Math.min(across - 1, Math.floor(i / cells)),
       b = Math.min(across - 1, Math.floor(j / cells)),
-      high = top[b * across + a] - 8;
+      high = height(top[b * across + a]) - 8;
     if (y < high) return 0;
     let steps = Infinity;
     if (di) steps = ((di > 0 ? a + 1 : a) * cells - i) / di;
@@ -60,7 +75,14 @@ export function occluder({ dem, demScale, size: n, spacing, datum }) {
       dz = eye.z - point.z,
       dy = eye.y - point.y,
       distance = Math.sqrt(dx * dx + dz * dz),
-      uphill = dy >= grade * distance,
+      across = Math.abs(dx) + Math.abs(dz),
+      slope =
+        dy >= steep.grade * across
+          ? steep
+          : dy >= gentle.grade * across
+            ? gentle
+            : null,
+      skyline = slope && slope.quadrants[(dx < 0 ? 1 : 0) + (dz < 0 ? 2 : 0)],
       steps = Math.ceil(distance / 45);
     const di = dx / steps / spacing,
       dj = dz / steps / spacing,
@@ -74,13 +96,11 @@ export function occluder({ dem, demScale, size: n, spacing, datum }) {
       if (x > edge || x < -edge || z > edge || z < -edge) return false;
       const i = Math.min(x / spacing + half, last - 0.001),
         j = Math.min(z / spacing + half, last - 0.001);
-      if (uphill) {
+      if (skyline) {
         const k =
           Math.floor(j / fine.cells) * width + Math.floor(i / fine.cells);
-        // Both endpoints may be on the inside edges of their tiles,
-        // shortening the climb by up to one tile on each axis.
-        if (y + 8 > skyline[k] + 2 * climb) return false;
-        if (y + 8 > fine.top[k]) continue;
+        if (y + 8 > height(skyline[k]) + slope.margin) return false;
+        if (y + 8 > height(fine.top[k])) continue;
       } else {
         const skip =
           leap(coarse, i, j, y, di, dj, rise) ||

@@ -346,11 +346,14 @@ test("a full-size map keeps its GPU textures small in any light and weather", as
   assert.ok(clear < 49, clear + " MB in clear daylight");
   const cloudy = await size({ time: "Midday", weather: "Overcast" });
   assert.ok(cloudy < 53.5, cloudy + " MB under clouds");
+  const sunset = await size({ time: "Alpenglow", weather: "Overcast" });
+  assert.ok(sunset - cloudy < 2.3, sunset - cloudy + " MB for bloom");
   // Glowing lights add bloom, and the stars have their own texture.
   const night = await size({ time: "Night", weather: "Snow" });
   assert.ok(night < 61, night + " MB on a snowy night");
   const again = await size({ time: "Midday", weather: "Clear" });
   assert.ok(again < clear + 4, "a night sky does not stay in memory");
+  assert.deepEqual(ui.errors, []);
 });
 
 for (const [screen, size, textures, samples] of [
@@ -606,12 +609,16 @@ for (const slug of new Set(memoryMaps.map((name) => pick(name))))
     await ui.open(slug);
     await ui.quiet();
     const { bytes } = await ui.held(),
-      geometry = (await ui.memory()).bufferBytes / 1e6;
-    assert.ok(geometry > 5, "the probe sees the buffers");
+      { buffers, bufferBytes } = await ui.memory(),
+      geometry = bufferBytes / 1e6;
+    assert.ok(buffers > 0 && bufferBytes > 0, "the probe sees live buffers");
     assert.ok(geometry < 16, geometry + " MB of geometry, with every model");
     // Terrain, trees and lifts stay in memory for questions about the map. The
     // 13 MB ground mask and the compressed files must not.
     assert.ok(bytes - empty < 50e6, ((bytes - empty) / 1e6).toFixed(1) + " MB");
+    await ui.close();
+    assert.equal((await ui.memory()).bufferBytes, 0);
+    assert.deepEqual(ui.errors, []);
   });
 
 test("a graphics context that is lost during loading only delays the map", async (t) => {

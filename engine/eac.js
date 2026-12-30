@@ -45,7 +45,9 @@ const CLOSE = 24;
 // reach, squared. The second one is for forest that leans.
 const REACH = 256,
   WIDTH = 2 * REACH;
-const [alone, leaning] = [[0], LEANS].map((leans) => {
+// Only the encoder for phone textures needs these tables.
+let alone, leaning;
+function distances(leans) {
   const far = new Uint16Array(16 * 16 * WIDTH);
   STEPS.forEach((steps, table) => {
     for (let scale = 1; scale < 16; scale++) {
@@ -63,7 +65,7 @@ const [alone, leaning] = [[0], LEANS].map((leans) => {
     }
   });
   return far;
-});
+}
 
 // The different values of a block and how much they matter.
 const values = new Uint8Array(16),
@@ -171,6 +173,7 @@ const PLAIN = (BARE << 8) | (1 << 4) | FLAT;
 
 /** Encode the shared texels into 16 bytes of `out`. */
 export function eac(out, at) {
+  alone ??= distances([0]);
   weigh();
   let bare = true;
   for (let i = 0; i < 16; i++) {
@@ -193,7 +196,7 @@ export function eac(out, at) {
   const n = list(0);
   let found = fit(n, alone);
   const lean = bare && left > CLOSE;
-  if (lean) found = fit(n, leaning);
+  if (lean) found = fit(n, (leaning ??= distances(LEANS)));
   choose(n, found, lean);
   write(found, codes, out, at);
   if (!bare) return;

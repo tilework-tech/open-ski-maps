@@ -125,3 +125,27 @@ test("a distant valley shares its grid around the central opening", () => {
   );
   assert.ok(bytes < 1.3e6, bytes + " B of distant geometry");
 });
+
+test("a view over the central slopes can skip the outer valley without dropping any ground", () => {
+  const raw = readPack(folder("killington"));
+  const { land } = prepareTerrain(raw)(new Uint8Array(1));
+  const camera = new T.PerspectiveCamera(36, 1.6, 4, 34000);
+  camera.position.set(2370, 1700, -3260);
+  camera.lookAt(0, 500, 0);
+  camera.updateMatrixWorld();
+  const frustum = new T.Frustum().setFromProjectionMatrix(
+    new T.Matrix4().multiplyMatrices(
+      camera.projectionMatrix,
+      camera.matrixWorldInverse,
+    ),
+  );
+  let drawn = 0,
+    total = 0;
+  for (const g of groundTiles(land.near.tiles)) {
+    const triangles = g.index.count / 3;
+    total += triangles;
+    if (frustum.intersectsSphere(g.boundingSphere)) drawn += triangles;
+  }
+  assert.equal(total, 2 * ((raw.mountain.terrain.dem.size - 1) / 2) ** 2);
+  assert.ok(drawn > 0 && drawn / total < 0.7, drawn + " triangles in view");
+});
