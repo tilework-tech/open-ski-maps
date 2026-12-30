@@ -1050,8 +1050,20 @@ test("close lift trips pause, resume and leave no graphics objects after switchi
       const r = renderers.at(-1).deref();
       const render = r.render;
       window.foliage = window.carvers = 0;
+      window.trip = { frame: 0, positions: [] };
       r.render = function (scene, ...args) {
+        if (scene.getObjectByName("Lifts")) {
+          trip.frame++;
+          trip.positions = [];
+        }
         scene.traverseVisible((o) => {
+          if (o.name.startsWith("Passenger torso"))
+            for (let i = 0; i < o.count; i++) {
+              const at = 16 * i + 12;
+              trip.positions.push(
+                ...o.instanceMatrix.array.subarray(at, at + 3),
+              );
+            }
           if (o.name === "Snow boughs")
             foliage = Math.max(foliage, o.geometry.instanceCount);
           if (o.name.startsWith("Carver torso"))
@@ -1090,16 +1102,19 @@ test("close lift trips pause, resume and leave no graphics objects after switchi
       );
     }
     if (slug === "testberg") {
-      const draws = () => ui.page.evaluate(() => __probe.draws);
-      const frozen = await draws();
-      await ui.frames(4);
-      assert.equal(await draws(), frozen);
+      // Idle preparation and shadow updates can redraw a paused scene.
+      // Force a redraw and compare the passengers across actual renders.
+      const snapshot = () => ui.page.evaluate(() => trip);
+      const frozen = await snapshot();
+      assert.ok(frozen.positions.length > 0);
       await ui.set({ layers: { trails: false } });
+      await ui.frames(5);
+      const paused = await snapshot();
+      assert.ok(paused.frame > frozen.frame);
+      assert.deepEqual(paused.positions, frozen.positions);
       await ui.page.emulateMedia({ reducedMotion: "no-preference" });
-      await ui.frames(4);
-      const before = await draws();
-      await ui.frames(4);
-      assert.ok((await draws()) > before);
+      await ui.frames(6);
+      assert.notDeepEqual((await snapshot()).positions, paused.positions);
       await ui.page.emulateMedia({ reducedMotion: "reduce" });
     }
     const counts = await ui.page.evaluate(() => {
