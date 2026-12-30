@@ -1,0 +1,59 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Mt. Hood Meadows",
+  "slug": "mt-hood-meadows",
+  "region": "Cascade Range",
+  "state": "Oregon",
+  "country": "US",
+  "website": "https://www.skihood.com/",
+  "center": [
+    45.3398,
+    -121.6594
+  ],
+  "timezone": "America/Los_Angeles",
+  "navigation": true,
+  "lodges": {
+    "119274420": {
+      "url": "https://www.skihood.com/"
+    },
+    "119274422": {
+      "url": "https://www.skihood.com/"
+    },
+    "368564727": {
+      "url": "https://www.skihood.com/"
+    },
+    "966329769": {
+      "url": "https://www.skihood.com/"
+    }
+  },
+  "formerWays": [
+    53543840
+  ],
+  "trails": {
+    "51653996": {
+      "difficulty": null,
+      "park": true,
+      "halfpipe": true
+    },
+    "1228346651": {
+      "difficulty": null
+    }
+  },
+  "usgsNed": [
+    "ned19_n45x50_w121x75_or_portland_2008"
+  ],
+  "attribution": [
+    {
+      "text": "USGS National Elevation Dataset, 1/9 arc-second",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    }
+  ],
+  "weather": {
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/PQR/143,90/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/K4S2/observations?limit=240",
+      "label": "NWS PQR and Hood River, Ken Jernstedt Airfield"
+    }
+  }
+}

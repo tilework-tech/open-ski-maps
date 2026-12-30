@@ -1,0 +1,33 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Kirkwood Mountain Resort",
+  "slug": "kirkwood",
+  "region": "Sierra Nevada",
+  "state": "California",
+  "country": "US",
+  "website": "https://www.kirkwood.com/",
+  "center": [
+    38.6738,
+    -120.0647
+  ],
+  "timezone": "America/Los_Angeles",
+  "navigation": true,
+  "lodges": {
+    "95855914": {
+      "url": "https://www.kirkwood.com/"
+    },
+    "259281392": {
+      "url": "https://www.kirkwood.com/"
+    },
+    "95855893": null,
+    "95855903": null,
+    "95855904": null
+  },
+  "weather": {
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/STO/91,62/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KTVL/observations?limit=240",
+      "label": "NWS STO and South Lake Tahoe, Lake Tahoe Airport"
+    }
+  }
+}

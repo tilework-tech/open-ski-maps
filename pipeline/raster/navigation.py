@@ -99,6 +99,23 @@ class Grid:
         return (np.clip(np.rint(p[:, 1] / self.spacing + self.mid), 0, self.size - 1).astype(int),
                 np.clip(np.rint(p[:, 0] / self.spacing + self.mid), 0, self.size - 1).astype(int))
 
+    def crossed(self, path):
+        """Cells along a drawn line, including exact corners as rounded by the map."""
+        points = np.asarray(path, float) / self.spacing + self.mid + 0.5
+        visits = [points]
+        for start, end in zip(points, points[1:]):
+            cuts = [0, 1]
+            for a, b in zip(start, end):
+                lo, hi = sorted((a, b))
+                cuts.extend((k - a) / (b - a) for k in range(math.floor(lo) + 1, math.ceil(hi)))
+            # A line can graze a cell for an arbitrarily short distance. Check
+            # every boundary and one point in each interval between boundaries.
+            t = np.unique(cuts)
+            at = np.concatenate((t, (t[:-1] + t[1:]) / 2))
+            visits.append(start + at[:, None] * (end - start))
+        cells = np.floor(np.concatenate(visits) + 1e-10).astype(int)
+        return tuple(np.clip(cells, 0, self.size - 1).T[::-1])
+
     def points(self, rows, columns):
         return np.stack([(columns - self.mid) * self.spacing, (rows - self.mid) * self.spacing], 1)
 
@@ -496,14 +513,15 @@ def corridors(ground, zones, lines):
             drawn = nd.gaussian_filter1d(bare, sigma, axis=0, mode="nearest") if sigma else bare.copy()
             drawn[[0, -1]] = bare[[0, -1]]
             drawn = np.rint(simplify(drawn, tolerance))
-            if fine[grid.cells(walk(drawn, 2))].all():
+            crossed = grid.crossed(drawn)
+            if fine[crossed].all():
                 break
         else:
             continue
         length = np.hypot(np.hypot(*np.diff(bare, axis=0).T), np.diff(height[path])).sum()
         found.append(dict(
             cells=cells, path=drawn, drop=height[path[0]] - height[path[-1]], length=length,
-            slope=tilt[path].mean(), steepest=beside[grid.cells(walk(drawn, 2))].max(), cover=trees[path].mean(),
+            slope=tilt[path].mean(), steepest=beside[crossed].max(), cover=trees[path].mean(),
             hike=zones[tuple(cells[0])] == HIKE_IN, brook=bool(brook[tuple(cells.T)].any())))
     return found
 

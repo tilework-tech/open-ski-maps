@@ -1,0 +1,288 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "mt-hood-meadows-oregon",
+  "slug": "mt-hood-meadows",
+  "name": "Mt. Hood Meadows",
+  "region": "Cascade Range",
+  "state": "Oregon",
+  "country": "US",
+  "website": "https://www.skihood.com/",
+  "center": [
+    45.3437,
+    -121.6617
+  ],
+  "bounds": [
+    -121.70636,
+    45.31221,
+    -121.61704,
+    45.37519
+  ],
+  "timezone": "America/Los_Angeles",
+  "projection": {
+    "origin": [
+      45.3437,
+      -121.6617
+    ],
+    "metersPerDegree": [
+      111139.7,
+      78374.1
+    ]
+  },
+  "radius_m": 3500,
+  "elevation": {
+    "summit_m": 2696,
+    "base_m": 1378
+  },
+  "stats": {
+    "lifts": 11,
+    "trails": 136,
+    "vertical_m": 1318,
+    "trailLength_km": 81.6,
+    "easy": 13,
+    "intermediate": 51,
+    "advanced": 35,
+    "expert": 36,
+    "glades": 0,
+    "lit": 26,
+    "longestRun_m": 3440
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit runs"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 701,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 1792,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 701,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 3,
+      "cliffs": false,
+      "lidarShare": 0
+    },
+    "navigation": {
+      "file": "navigation.bin",
+      "size": 701,
+      "type": "uint8",
+      "planes": 2
+    }
+  },
+  "areas": [
+    {
+      "name": "Picnic Rock",
+      "point": [
+        1351,
+        1366
+      ]
+    },
+    {
+      "name": "North Lodge",
+      "point": [
+        -236,
+        1314
+      ]
+    },
+    {
+      "name": "Hood River Express",
+      "point": [
+        377,
+        659
+      ]
+    },
+    {
+      "name": "Cascade Express",
+      "point": [
+        -1578,
+        -629
+      ]
+    },
+    {
+      "name": "Mount Hood Express",
+      "point": [
+        -798,
+        -23
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Mt. Hood Meadows",
+      "icon": "peak",
+      "target": [
+        -370,
+        451
+      ],
+      "elevation_m": 2195,
+      "eye": [
+        2525,
+        1144,
+        2691
+      ],
+      "width_m": 5143
+    },
+    {
+      "name": "North Lodge",
+      "icon": "camera",
+      "target": [
+        -359,
+        1183
+      ],
+      "eye": [
+        787,
+        520,
+        839
+      ],
+      "labels": [
+        "119274420",
+        "5039422",
+        "5039713",
+        "5040048",
+        "5040192",
+        "45230041",
+        "45230042",
+        "132505248"
+      ],
+      "readout": [
+        -236,
+        1314
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        -500,
+        -1700
+      ],
+      "eye": [
+        1467,
+        900,
+        315
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        3,
+        3
+      ],
+      "eye": [
+        0,
+        8574,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 5572
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        45.36205,
+        -121.68844
+      ],
+      "elevation_m": 2696
+    },
+    "base": {
+      "coordinates": [
+        45.32468,
+        -121.64301
+      ],
+      "elevation_m": 1378
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/PQR/143,90/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/K4S2/observations?limit=240",
+      "label": "NWS PQR and Hood River, Ken Jernstedt Airfield"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Forest gaps filled from ESA WorldCover 2021 v200",
+      "url": "https://esa-worldcover.org/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "USGS 3DEP and 3DHP",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS",
+      "url": "https://registry.opendata.aws/terrain-tiles/"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS PQR and Hood River, Ken Jernstedt Airfield",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    },
+    {
+      "text": "USGS National Elevation Dataset, 1/9 arc-second",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-29T23:36:46.799Z",
+    "by": "pipeline/build-mountain.mjs",
+    "elevation": [
+      "USGS 1/9 arc-second ned19_n45x50_w121x75_or_portland_2008 100%"
+    ],
+    "warnings": [
+      "2.5% of the forest map comes from ESA WorldCover, because Meta canopy data is missing there",
+      "1 m lidar covers 0% of the map, so all cliff flags are missing"
+    ]
+  },
+  "backcountry": {
+    "available": true,
+    "because": [
+      "a continuous slope of 890 m and 234 ha off the runs"
+    ]
+  },
+  "files": {
+    "weather": "weather.json",
+    "navigation": "navigation.json"
+  }
+}

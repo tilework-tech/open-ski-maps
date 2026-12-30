@@ -1,0 +1,42 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Northstar California",
+  "slug": "northstar",
+  "region": "Sierra Nevada",
+  "state": "California",
+  "country": "US",
+  "website": "https://www.northstarcalifornia.com/",
+  "center": [
+    39.2588,
+    -120.1371
+  ],
+  "timezone": "America/Los_Angeles",
+  "navigation": true,
+  "lodges": {
+    "239192722": {
+      "url": "https://www.northstarcalifornia.com/"
+    },
+    "239192724": {
+      "url": "https://www.northstarcalifornia.com/"
+    },
+    "399567242": {
+      "url": "https://www.northstarcalifornia.com/"
+    },
+    "229712478": null,
+    "1355980418": null
+  },
+  "lifts": {
+    "258155606": null,
+    "258155608": null,
+    "216078142": {
+      "seats": 4
+    }
+  },
+  "weather": {
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/REV/31,96/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KTRK/observations?limit=240",
+      "label": "NWS REV and Truckee Tahoe Airport"
+    }
+  }
+}

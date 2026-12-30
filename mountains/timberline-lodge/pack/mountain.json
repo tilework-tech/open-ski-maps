@@ -1,0 +1,286 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "timberline-lodge-oregon",
+  "slug": "timberline-lodge",
+  "name": "Timberline Lodge",
+  "region": "Cascade Range",
+  "state": "Oregon",
+  "country": "US",
+  "website": "https://timberlinelodge.com/",
+  "center": [
+    45.335,
+    -121.721
+  ],
+  "bounds": [
+    -121.77841,
+    45.29451,
+    -121.66359,
+    45.37549
+  ],
+  "timezone": "America/Los_Angeles",
+  "projection": {
+    "origin": [
+      45.335,
+      -121.721
+    ],
+    "metersPerDegree": [
+      111139.5,
+      78386.1
+    ]
+  },
+  "radius_m": 4500,
+  "elevation": {
+    "summit_m": 2594,
+    "base_m": 1213
+  },
+  "stats": {
+    "lifts": 12,
+    "trails": 63,
+    "vertical_m": 1381,
+    "trailLength_km": 54.3,
+    "easy": 15,
+    "intermediate": 25,
+    "advanced": 22,
+    "expert": 0,
+    "glades": 0,
+    "lit": 11,
+    "longestRun_m": 4474
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit runs"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 901,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 2304,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 901,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 3,
+      "cliffs": false,
+      "lidarShare": 0
+    },
+    "navigation": {
+      "file": "navigation.bin",
+      "size": 901,
+      "type": "uint8",
+      "planes": 2
+    }
+  },
+  "areas": [
+    {
+      "name": "Timberline Lodge",
+      "point": [
+        765,
+        430
+      ]
+    },
+    {
+      "name": "Silcox Hut",
+      "point": [
+        901,
+        -1069
+      ]
+    },
+    {
+      "name": "Palmer",
+      "point": [
+        1216,
+        -2631
+      ]
+    },
+    {
+      "name": "Stormin' Norman",
+      "point": [
+        337,
+        -208
+      ]
+    },
+    {
+      "name": "Summit Pass",
+      "point": [
+        -1539,
+        2960
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Timberline Lodge",
+      "icon": "peak",
+      "target": [
+        460,
+        866
+      ],
+      "elevation_m": 2069,
+      "eye": [
+        -946,
+        1253,
+        3930
+      ],
+      "width_m": 7385
+    },
+    {
+      "name": "Timberline Lodge",
+      "icon": "camera",
+      "target": [
+        807,
+        255
+      ],
+      "eye": [
+        -269,
+        520,
+        1118
+      ],
+      "labels": [
+        "149173768",
+        "5282193",
+        "50427222",
+        "257542070"
+      ],
+      "readout": [
+        765,
+        430
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        1500,
+        -1100
+      ],
+      "eye": [
+        1137,
+        900,
+        979
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        -242,
+        446
+      ],
+      "eye": [
+        0,
+        10200,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 8000
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        45.35867,
+        -121.70549
+      ],
+      "elevation_m": 2594
+    },
+    "base": {
+      "coordinates": [
+        45.30331,
+        -121.74612
+      ],
+      "elevation_m": 1213
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/PQR/143,90/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/K4S2/observations?limit=240",
+      "label": "NWS PQR and Hood River, Ken Jernstedt Airfield"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Forest gaps filled from ESA WorldCover 2021 v200",
+      "url": "https://esa-worldcover.org/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "USGS 3DEP and 3DHP",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS",
+      "url": "https://registry.opendata.aws/terrain-tiles/"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS PQR and Hood River, Ken Jernstedt Airfield",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    },
+    {
+      "text": "USGS National Elevation Dataset, 1/9 arc-second",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-29T23:37:00.213Z",
+    "by": "pipeline/build-mountain.mjs",
+    "elevation": [
+      "USGS 1/9 arc-second ned19_n45x50_w121x75_or_portland_2008 75%",
+      "USGS 1/9 arc-second ned19_n45x50_w122x00_or_portland_2008 25%"
+    ],
+    "warnings": [
+      "2.1% of the forest map comes from ESA WorldCover, because Meta canopy data is missing there",
+      "1 m lidar covers 0% of the map, so all cliff flags are missing"
+    ]
+  },
+  "backcountry": {
+    "available": true,
+    "because": [
+      "5 mapped ski routes, up to 449 m of descent",
+      "a continuous slope of 1499 m and 640 ha off the runs"
+    ]
+  },
+  "files": {
+    "weather": "weather.json",
+    "navigation": "navigation.json"
+  }
+}

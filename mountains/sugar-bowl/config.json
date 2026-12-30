@@ -1,0 +1,39 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Sugar Bowl Resort",
+  "slug": "sugar-bowl",
+  "region": "Sierra Nevada",
+  "state": "California",
+  "country": "US",
+  "website": "https://www.sugarbowl.com/",
+  "center": [
+    39.3007,
+    -120.3357
+  ],
+  "timezone": "America/Los_Angeles",
+  "navigation": true,
+  "lodges": {
+    "271959659": {
+      "url": "https://www.sugarbowl.com/"
+    },
+    "93025091": {
+      "url": "https://www.sugarbowl.com/"
+    },
+    "761191370": {
+      "url": "https://www.sugarbowl.com/"
+    }
+  },
+  "trails": {
+    "1474495169": null,
+    "1474498003": null,
+    "1474498004": null,
+    "1474498006": null
+  },
+  "weather": {
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/STO/87,92/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KTRK/observations?limit=240",
+      "label": "NWS STO and Truckee Tahoe Airport"
+    }
+  }
+}

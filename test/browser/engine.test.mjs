@@ -292,8 +292,13 @@ for (const [name, { open: decode, source }] of Object.entries(mountains))
 
       // Lift cards, hotkeys and motion
       await page.evaluate(() => map.camera(0));
-      // A hill that closed for good has no lift that moves.
-      const running = pack.lifts.find((l) => !pack.ops.closed(l, false)),
+      // Carpets and rope tows have no moving carriers. Visit a lift with
+      // carriers when possible, even when the first lift is a beginner tow.
+      const available = pack.lifts.filter((l) => !pack.ops.closed(l, false)),
+        moving = available.find(
+          (l) => l.archetype !== "carpet" && l.surface !== "rope",
+        ),
+        running = moving ?? available[0],
         lift = running ?? pack.lifts[0];
       // Find can list a station with the lift's name first.
       await page.evaluate((id) => map.select(id), lift.id);
@@ -318,15 +323,17 @@ for (const [name, { open: decode, source }] of Object.entries(mountains))
         "true",
       );
       if (!flat && running) {
-        await page.emulateMedia({ reducedMotion: "no-preference" });
-        const a = await ui.shot(`${name} ${size} lift`);
-        let moved = 0;
-        for (let i = 0; i < 10 && moved <= 20; i++) {
-          await page.waitForTimeout(250);
-          moved = changed(a, await ui.shot(`${name} ${size} lift`));
+        if (moving) {
+          await page.emulateMedia({ reducedMotion: "no-preference" });
+          const a = await ui.shot(`${name} ${size} lift`);
+          let moved = 0;
+          for (let i = 0; i < 10 && moved <= 20; i++) {
+            await page.waitForTimeout(250);
+            moved = changed(a, await ui.shot(`${name} ${size} lift`));
+          }
+          assert.ok(moved > 20, "lifts move");
+          await page.emulateMedia({ reducedMotion: "reduce" });
         }
-        assert.ok(moved > 20, "lifts move");
-        await page.emulateMedia({ reducedMotion: "reduce" });
         // A slow renderer may still be drawing its last moving frame.
         let last = await ui.shot("resting"),
           still = false;

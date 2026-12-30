@@ -120,7 +120,7 @@ Checked 2026-12-30.
 
 ### Allowed and wired
 
-163 mapped mountains.
+169 mapped mountains.
 
 | Provider | Mountains | Basis | Terms | Ask |
 | --- | --- | --- | --- | --- |
@@ -201,7 +201,7 @@ Checked 2026-12-30.
 | Poley Mountain | poley-mountain | robots.txt allows the page. The site publishes no website terms. | None found | [Contact](https://www.poleymountain.com/contact-us/) |
 | Ski Wentworth | ski-wentworth | robots.txt allows the page. The site publishes no website terms. | None found | [Contact](https://www.skiwentworth.ca/contact-us-group) |
 | Sugarloaf Provincial Park | sugarloaf-provincial-park | robots.txt allows the page. The site publishes no website terms. | None found | [Contact](https://parcsugarloafpark.ca/contact/) |
-| Vail Resorts (Epic) | attitash, beaver-creek, big-boulder-ski-resort-area, boston-mills, brandywine, breckenridge, crotched-mountain, heavenly, hidden-valley, hunter-mountain, jack-frost, keystone, laurel-mountain, liberty, mount-snow, mount-sunapee, okemo, park-city, roundtop, seven-springs, stowe, vail, whistler-blackcomb, whitetail, wildcat | The report page is public and robots.txt allows it. The website terms restrict automated reading or reuse. Only facts and a short, credited excerpt are kept. | [Terms](https://www.epicpass.com/policies) | [Contact](https://www.vailresorts.com/) |
+| Vail Resorts (Epic) | attitash, beaver-creek, big-boulder-ski-resort-area, boston-mills, brandywine, breckenridge, crotched-mountain, heavenly, hidden-valley, hunter-mountain, jack-frost, keystone, kirkwood, laurel-mountain, liberty, mount-snow, mount-sunapee, northstar, okemo, park-city, roundtop, seven-springs, stowe, vail, whistler-blackcomb, whitetail, wildcat | The report page is public and robots.txt allows it. The website terms restrict automated reading or reuse. Only facts and a short, credited excerpt are kept. | [Terms](https://www.epicpass.com/policies) | [Contact](https://www.vailresorts.com/) |
 | Alterra Mountain Company (Ikon) | deer-valley, mammoth-mountain, steamboat, winter-park | Mammoth, Deer Valley, Steamboat and Winter Park publish public reports through Mountain Powder. The feeds require no key and robots.txt allows them. The website terms restrict automated reading or reuse. | [Terms](https://www.alterramtn.co/en/terms-of-use) | [Contact](https://www.alterramtnco.com/) |
 | Mt. Bachelor (POWDR) | mt-bachelor | The report page offers these addresses to programs. The website terms restrict automated reading. Only facts are kept. | [Terms](https://www.powdr.com/terms/) | [Contact](https://www.mtbachelor.com/culture/community/contact-us/) |
 | Boyne Resorts | big-sky, loon, pleasant-mountain, sugarloaf, sunday-river | The report page is public and robots.txt allows it. The website terms restrict automated reading or reuse. Only facts and a short, credited excerpt are kept. | [Terms](https://www.boyneresorts.com/terms-and-conditions) | [Contact](https://www.boyneresorts.com/) |
@@ -248,6 +248,10 @@ Checked 2026-12-30.
 | Revelstoke Mountain Resort | revelstoke | The public lifts and grooming report lists chairs, trail sections and grooming. | None found | [Contact](https://www.revelstokemountainresort.com/) |
 | Mount Rose Ski Tahoe | mount-rose | Robots.txt allows the public snow report. Grooming alone gives no opening status. No website terms were linked. | None found | [Contact](https://skirose.com/snow-report/) |
 | Mt. Spokane | mt-spokane | Robots.txt allows the public trail tables. Lift hours alone give no opening status. No website terms were linked. | None found | [Contact](https://www.mtspokane.com/contact-us) |
+| Mt. Hood Meadows | mt-hood-meadows | The resort publishes lift and trail reports without a login. Only status and grooming facts are kept. | None found | [Contact](https://www.skihood.com/explore/contact-us) |
+| Timberline Lodge | timberline-lodge | The resort publishes lift and trail reports without a login. Only status and grooming facts are kept. | None found | [Contact](https://timberlinelodge.com/contact-us/) |
+| Sugar Bowl Resort | sugar-bowl | The resort publishes lift and trail reports without a login. Only status and grooming facts are kept. | None found | [Contact](https://www.sugarbowl.com/) |
+| Sierra-at-Tahoe | sierra-at-tahoe | The resort publishes lift and trail reports without a login. Only status and grooming facts are kept. Website terms restrict commercial reuse. | [Terms](https://sierraattahoe.com/terms-and-conditions/) | [Contact](https://sierraattahoe.com/contact-us/) |
 
 ### Allowed only with a key or an agreement
 

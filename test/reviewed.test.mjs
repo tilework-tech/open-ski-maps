@@ -20,6 +20,12 @@ const counts = [
   ["silver-star", 195, 10, 8, 42, 0],
   ["fernie", 151, 10, 0, 41, 0],
   ["panorama", 174, 10, 0, 30, 1],
+  ["northstar", 139, 18, 0, 215, 0],
+  ["mt-hood-meadows", 136, 11, 26, 32, 0],
+  ["timberline-lodge", 63, 12, 11, 68, 0],
+  ["sugar-bowl", 109, 12, 0, 140, 0],
+  ["kirkwood", 74, 13, 0, 25, 0],
+  ["sierra-at-tahoe", 48, 13, 0, 199, 0],
   ["abenaki", 7, 2, 0, 158, 3],
   ["adanac-ski-hill", 9, 2, 4, 307, 4],
   ["alpine-ski-club", 35, 5, 0, 24, 3],
@@ -590,6 +596,11 @@ const outlines = {
   steamboat: 11,
   telluride: 1,
   "winter-park": 6,
+  northstar: 5,
+  "mt-hood-meadows": 5,
+  "timberline-lodge": 8,
+  "sugar-bowl": 10,
+  "sierra-at-tahoe": 2,
   "big-sky": 13,
   "deer-valley": 1,
   snowbasin: 3,
@@ -676,6 +687,10 @@ const steep = {
   "bear-valley": 7,
   "mt-baker": 19,
   "mt-spokane": 1,
+  "mt-hood-meadows": 4,
+  "timberline-lodge": 6,
+  "sugar-bowl": 4,
+  "sierra-at-tahoe": 1,
   "big-sky": 23,
   "park-city": 9,
   "sun-valley": 1,
@@ -1037,8 +1052,8 @@ const warnings = {
   heavenly: /Gates only · Unpatrolled/,
 };
 
-test("326 mountains are live, and each has its own pack folder", () => {
-  assert.equal(live.length, 326);
+test("332 mountains are live, and each has its own pack folder", () => {
+  assert.equal(live.length, 332);
   assert.deepEqual(live.map((m) => m.slug).sort(), [...slugs].sort());
   assert.deepEqual(
     [...counts.map(([slug]) => slug), "killington"].sort(),
@@ -1346,4 +1361,14 @@ test("an entrance to a closed bowl is out of service, and freeride zones ask for
   const zones = load("banff-sunshine").offmap.filter((f) => f.kind === "cut");
   assert.ok(zones.length > 30);
   for (const f of zones) assert.match(f.accessLabel, /avalanche gear/i, f.name);
+});
+test("Huckleberry is gated backcountry and the crater is outside Timberline's runs", () => {
+  for (const [slug, name] of [
+    ["sierra-at-tahoe", "Huckleberry Gates"],
+    ["timberline-lodge", "West Crater Rim"],
+  ]) {
+    const { trails, offmap } = load(slug);
+    assert.ok(!trails.some((t) => t.name === name));
+    assert.ok(offmap.some((t) => t.name === name && t.kind === "tour"));
+  }
 });

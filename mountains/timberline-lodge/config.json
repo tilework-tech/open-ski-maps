@@ -1,0 +1,126 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Timberline Lodge",
+  "slug": "timberline-lodge",
+  "region": "Cascade Range",
+  "state": "Oregon",
+  "country": "US",
+  "website": "https://timberlinelodge.com/",
+  "center": [
+    45.335,
+    -121.721
+  ],
+  "timezone": "America/Los_Angeles",
+  "navigation": true,
+  "lodges": {
+    "149173768": {
+      "url": "https://timberlinelodge.com/"
+    },
+    "303644873": {
+      "url": "https://timberlinelodge.com/"
+    },
+    "548667995": {
+      "url": "https://timberlinelodge.com/"
+    },
+    "344096916": null
+  },
+  "lifts": {
+    "5275472": {
+      "detachable": true
+    },
+    "5280949": {
+      "detachable": true
+    },
+    "5282193": {
+      "detachable": true
+    },
+    "44164310": {
+      "seats": 4,
+      "detachable": true
+    },
+    "45230418": {
+      "name": "Summit Pass"
+    }
+  },
+  "trails": {
+    "1378401131": {
+      "difficulty": null,
+      "park": true
+    },
+    "1378401132": {
+      "difficulty": null,
+      "park": true,
+      "halfpipe": true
+    },
+    "1378401133": {
+      "difficulty": null,
+      "park": true
+    },
+    "1378401134": {
+      "difficulty": null,
+      "park": true
+    },
+    "1378401135": {
+      "difficulty": null,
+      "park": true
+    },
+    "1378401136": {
+      "difficulty": null,
+      "park": true
+    },
+    "1378401137": {
+      "difficulty": null,
+      "park": true
+    },
+    "1378401138": {
+      "difficulty": null,
+      "park": true
+    },
+    "1378207220": null,
+    "1378207221": null,
+    "1378207230": null,
+    "1378207231": null,
+    "1378207232": null,
+    "1378207235": null
+  },
+  "routes": {
+    "1378207220": {
+      "kind": "tour"
+    },
+    "1378207221": {
+      "kind": "tour"
+    },
+    "1378207230": {
+      "kind": "tour"
+    },
+    "1378207231": {
+      "kind": "tour"
+    },
+    "1378207232": {
+      "kind": "tour"
+    },
+    "1378207235": {
+      "kind": "tour"
+    }
+  },
+  "usgsNed": [
+    "ned19_n45x50_w121x75_or_portland_2008",
+    "ned19_n45x50_w122x00_or_portland_2008"
+  ],
+  "attribution": [
+    {
+      "text": "USGS National Elevation Dataset, 1/9 arc-second",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    }
+  ],
+  "weather": {
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/PQR/143,90/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/K4S2/observations?limit=240",
+      "label": "NWS PQR and Hood River, Ken Jernstedt Airfield"
+    }
+  },
+  "lockCenter": true,
+  "radius_m": 4500
+}
