@@ -171,6 +171,27 @@ test("computed navigation that contradicts itself is refused", () => {
     problems((raw) => (raw.navigation.cutback[0].path[0] = [9999, 0])),
     /leaves the terrain/,
   );
+  const way = (change) =>
+    problems((raw) => change(raw.navigation.corridors[0].approach));
+  assert.match(
+    way((path) => (path[0] = [9999, 0])),
+    /leaves the terrain/,
+  );
+  assert.match(
+    problems((raw) => delete raw.navigation.corridors[0].hike),
+    /way up, but its top needs no climb/,
+  );
+  assert.match(
+    way((path) => path.pop()),
+    /way up that does not lead to its top/,
+  );
+});
+test("a computed line needs no way up", () => {
+  const raw = computed();
+  const [line] = raw.navigation.corridors;
+  delete line.approach;
+  delete line.approachMaxSlope_deg;
+  assert.deepEqual(validatePack(raw), []);
 });
 
 test("navigation defaults on for eligible terrain and cannot override eligibility", () => {
@@ -222,6 +243,73 @@ for (const reason of ["opt-out", "lost eligibility"])
 const navigable = slugs.filter(
   (s) => readJson(join(folder(s), "mountain.json")).files?.navigation,
 );
+
+/** Points along a line, at most 10 m apart. */
+const steps = ({ path }) =>
+  path.slice(1).flatMap(([x, z], i) => {
+    const [a, b] = path[i],
+      n = Math.ceil(Math.hypot(x - a, z - b) / 10);
+    return Array.from({ length: n }, (_, k) => [
+      a + ((x - a) * (k + 1)) / n,
+      b + ((z - b) * (k + 1)) / n,
+    ]);
+  });
+/** Meters from a point to the nearest of some lines. */
+const away = ([x, z], paths) =>
+  Math.min(
+    ...paths.flatMap((path) =>
+      path.slice(1).map(([u, v], i) => {
+        const [a, b] = path[i],
+          along = (u - a) ** 2 + (v - b) ** 2 || 1,
+          t = ((x - a) * (u - a) + (z - b) * (v - b)) / along,
+          k = Math.max(0, Math.min(1, t));
+        return Math.hypot(x - a - k * (u - a), z - b - k * (v - b));
+      }),
+    ),
+  );
+// Until every map is refreshed, the others still hold lines from an older search.
+for (const slug of [
+  "jackson-hole",
+  "jay-peak",
+  "sugarloaf",
+  "whistler-blackcomb",
+])
+  test(slug + "'s computed lines run from a real start to a way home", () => {
+    const pack = load(slug),
+      { corridors } = pack.navigation,
+      lifts = pack.lifts.filter((l) => !l.retired),
+      stations = lifts.map((l) => [l.path[0], l.path.at(-1)]),
+      open = (t) => !t.outOfService && !t.glade && !t.area,
+      runs = pack.trails.filter(open).map((t) => t.path),
+      shut = pack.trails.filter((t) => t.outOfService).map((t) => t.path),
+      roads = pack.roads.map((r) => r.path),
+      onLift = (p) =>
+        Math.min(
+          ...stations.flat().map((s) => Math.hypot(p[0] - s[0], p[1] - s[1])),
+        );
+    assert.ok(corridors.length > 0 && corridors.length <= 18, slug);
+    for (const line of corridors) {
+      const top = line.path[0],
+        end = line.path.at(-1),
+        start = line.hike ? line.approach[0] : top;
+      assert.ok(
+        Math.min(onLift(start), away(start, runs)) < 2,
+        line.id + " start",
+      );
+      assert.ok(
+        Math.min(onLift(end), away(end, [...runs, ...roads])) < 2,
+        line.id + " end",
+      );
+      // Nobody can come from a run that is out of service, or ski home on it.
+      for (const p of [...line.path, ...(line.approach ?? [])])
+        assert.ok(away(p, shut) > 20, line.id + " uses a closed run");
+      if (line.hike) assert.deepEqual(line.approach.at(-1), top, line.id);
+      for (const [x, z] of steps({ path: line.approach ?? [] })) {
+        assert.ok(!(pack.flags[pack.cell(x, z)] & 8), line.id + " way up");
+        assert.match(pack.navigation.at(x, z).zone, /clear|hike-in/, line.id);
+      }
+    }
+  });
 
 // These mountains have enough open terrain for multiple distinct descents.
 // A densely wooded mountain can have hike zones without a single ski line.
@@ -313,15 +401,6 @@ for (const slug of navigable)
           coordinates.map((point) => pack.project(point, true)),
         );
       assert.ok(cutback.length, "expected a cut-back line");
-      const steps = ({ path }) =>
-        path.slice(1).flatMap(([x, z], i) => {
-          const [a, b] = path[i],
-            n = Math.ceil(Math.hypot(x - a, z - b) / 10);
-          return Array.from({ length: n }, (_, k) => [
-            a + ((x - a) * (k + 1)) / n,
-            b + ((z - b) * (k + 1)) / n,
-          ]);
-        });
       for (const line of corridors) {
         const spots = steps(line),
           zones = spots.map((p) => pack.navigation.at(...p).zone);
@@ -329,9 +408,10 @@ for (const slug of navigable)
           zones.every((z) => z === "clear" || z === "hike-in"),
           line.id,
         );
+        const ways = [...spots, ...steps({ path: line.approach ?? [] })];
         for (const polygon of exclusions)
           assert.ok(
-            !spots.some((p) => contains(p, polygon)),
+            !ways.some((p) => contains(p, polygon)),
             line.id + " enters excluded land",
           );
         assert.ok(!spots.some((p) => pack.flags[pack.cell(...p)] & 8), line.id);

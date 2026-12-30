@@ -2740,6 +2740,10 @@ a[role="button"] {
   border-radius: 2px;
   background: var(--ink);
 }
+#terrain .wayUp .stroke {
+  background: radial-gradient(circle, var(--ink) 1.6px, transparent 2px) 0 / 6px
+    100%;
+}
 #terrain small {
   display: block;
   margin: 0 6px 3px;

@@ -23,6 +23,7 @@ Read on 2026-12-29, for facts only:
 - Restaurants on the streets of the village are left out. Those on the mountain and at the lifts stay.
 - OpenStreetMap gives the whole ride time of the Whistler Village and Blackcomb gondolas to each of their two parts. It is shared out by length.
 - OpenStreetMap maps no backcountry gate, so the map shows none.
+- [ski-line-exclusions.json](ski-line-exclusions.json) keeps computed ski lines off the areas that OpenStreetMap marks as "Permanently Closed" for avalanche danger, and off its mapped cliffs (read on 2026-12-30). The terrain gives no cliff flags here, and OpenStreetMap does not map every cliff.
 
 ## Terrain
 

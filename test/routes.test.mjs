@@ -145,6 +145,26 @@ function strip(change, { closed = false, length = 300 } = {}) {
   return (x, y) =>
     Array.from(data.slice(4 * (y * canvas.width + x)).slice(0, 4));
 }
+/** Computed lines on their way across the picture, drawn as [x, y] points. */
+function computedLines(...lines) {
+  const projections = new Map(
+    lines.map(({ points, approach }, i) => {
+      const flat = (list) =>
+        Object.assign(mapLine(list.map(([x, y]) => [x, 0, y])), {
+          screen: Float64Array.from(list.flat()),
+        });
+      return [
+        { id: "corridor-" + i, type: "corridor" },
+        Object.assign(flat(points), { approach: approach && flat(approach) }),
+      ];
+    }),
+  );
+  const canvas = createCanvas(320, 41),
+    ctx = canvas.getContext("2d");
+  drawRoutes(ctx, projections, null, { ops: {}, layers: {} });
+  const { data } = ctx.getImageData(0, 0, 320, 41);
+  return (x, y) => Array.from(data.slice(4 * (y * 320 + x)).slice(0, 4));
+}
 const count = (at, length, y, test) =>
   Array.from({ length }, (_, i) => at(10 + i, y)).filter(test).length;
 
@@ -179,4 +199,23 @@ test("even a glade that is a few pixels long shows a tree, and a closed one fade
     Math.max(...beside(strip({ glade: true }, { closed }), 300)),
   );
   assert.ok(shut > 0 && shut < open * 0.75, `${shut} of ${open}`);
+});
+
+test("the way up to a computed line is dotted, and lighter than the line", () => {
+  const at = computedLines({
+    points: [
+      [160, 10.5],
+      [310, 10.5],
+    ],
+    approach: [
+      [10, 30.5],
+      [150, 30.5],
+    ],
+  });
+  const inked = (y, from, length) =>
+    Array.from({ length }, (_, i) => at(from + i, y)[3]).filter((a) => a > 200)
+      .length / length;
+  const way = inked(30, 10, 140);
+  assert.ok(way > 0.1 && way < 0.8, String(way));
+  assert.ok(way < inked(10, 160, 150));
 });

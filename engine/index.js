@@ -362,6 +362,8 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
     // Nor does the legend explain what is not there.
     for (const el of $$("#terrain [data-for]"))
       if (!parts.some(([key]) => key === el.dataset.for)) el.remove();
+    if (!pack.navigation.corridors.some((f) => f.approach))
+      $("#terrain .wayUp")?.remove();
     for (const [key, , name] of [
       ...guides,
       ...mapped,

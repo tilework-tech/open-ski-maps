@@ -2626,6 +2626,7 @@ test("the Backcountry bar explains the layers that show, and only those", async 
     /Cut-back line/,
     /No tint inside the map: glide in and out/,
     /Computed terrain corridors \(canopy \+ slope\)/,
+    /Estimated way up on foot/,
     /Gladed/,
     /not patrolled/i,
     /avalanche/i,
@@ -2634,7 +2635,7 @@ test("the Backcountry bar explains the layers that show, and only those", async 
   await click("Hike zones");
   assert.doesNotMatch(await legend(), /Cut-back line|Hike out/);
   await click("Ski lines");
-  assert.doesNotMatch(await legend(), /Computed terrain corridors/);
+  assert.doesNotMatch(await legend(), /Computed terrain corridors|way up/);
   // The same choices, in the Layers panel.
   await click("Layers");
   const control = ui.page.getByRole("switch", { name: /^Hike zones/ });
@@ -2654,6 +2655,10 @@ test("a computed line says what it is, and what nobody has checked", async (t) =
   assert.match(card, /394 ft drop/);
   assert.match(card, /24° average · 33° steepest/);
   assert.match(card, /climb/);
+  assert.match(
+    card,
+    /dotted.*estimated way up, 0\.\d+ mi long and up to 27° steep/i,
+  );
   assert.match(card, /avalanche/);
   assert.match(card, /not (a )?(run|patrolled)/i);
   assert.doesNotMatch(card, /\bopen\b/i);
