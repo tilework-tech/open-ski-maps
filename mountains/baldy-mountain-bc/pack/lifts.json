@@ -1,0 +1,9 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"101303263","name":"Sugarlump Chair (Alyce)","archetype":"quad","seats":4,"path":[[530,561],[561,531],[577,516],[634,462],[692,407],[773,330],[829,277],[914,197],[951,161],[1024,92],[1100,20],[1161,-37],[1206,-80],[1225,-98]],"rise_m":224,"minutes":6.7},
+{"id":"101303274","name":"Eagle Chair","archetype":"double","seats":2,"path":[[495,585],[472,560],[419,502],[336,416],[271,345],[179,245],[115,176],[21,72],[-5,43],[-117,-78],[-159,-127],[-239,-211],[-305,-283],[-352,-335],[-429,-422]],"rise_m":389,"minutes":10.3,"estimated":true},
+{"id":"773552692","name":"Magic Carpet","archetype":"carpet","seats":1,"path":[[590,624],[704,604]],"rise_m":14,"minutes":2.8,"estimated":true}
+]
+}

@@ -1,0 +1,280 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "arctic-valley-alaska",
+  "slug": "arctic-valley",
+  "name": "Arctic Valley Ski Area",
+  "region": "Chugach Mountains",
+  "state": "Alaska",
+  "country": "US",
+  "website": "https://arcticvalley.org/",
+  "center": [
+    61.25,
+    -149.5215
+  ],
+  "bounds": [
+    -149.57739,
+    61.22308,
+    -149.46561,
+    61.27692
+  ],
+  "timezone": "America/Anchorage",
+  "projection": {
+    "origin": [
+      61.25,
+      -149.5215
+    ],
+    "metersPerDegree": [
+      111433.7,
+      53681.6
+    ]
+  },
+  "radius_m": 3000,
+  "elevation": {
+    "summit_m": 1245,
+    "base_m": 768
+  },
+  "stats": {
+    "lifts": 3,
+    "trails": 21,
+    "vertical_m": 477,
+    "trailLength_km": 10.2,
+    "easy": 1,
+    "intermediate": 12,
+    "advanced": 8,
+    "expert": 0,
+    "glades": 0,
+    "lit": 0,
+    "longestRun_m": 1146
+  },
+  "nightSkiing": {
+    "available": null
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 601,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 1536,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 1
+    },
+    "navigation": {
+      "file": "navigation.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2
+    }
+  },
+  "areas": [
+    {
+      "name": "Rendezvous Peak",
+      "point": [
+        812,
+        -12
+      ]
+    },
+    {
+      "name": "Little Teton Mountain",
+      "point": [
+        725,
+        360
+      ]
+    },
+    {
+      "name": "Alpenglow Lodge",
+      "point": [
+        -588,
+        381
+      ]
+    },
+    {
+      "name": "T-Bar",
+      "point": [
+        133,
+        527
+      ]
+    },
+    {
+      "name": "Chair One",
+      "point": [
+        -203,
+        702
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Arctic Valley Ski Area",
+      "icon": "peak",
+      "target": [
+        119,
+        158
+      ],
+      "elevation_m": 1064,
+      "eye": [
+        -2369,
+        739,
+        -267
+      ],
+      "width_m": 1841
+    },
+    {
+      "name": "Alpenglow Lodge",
+      "icon": "camera",
+      "target": [
+        -409,
+        401
+      ],
+      "eye": [
+        -1143,
+        520,
+        -129
+      ],
+      "labels": [
+        "1125376105",
+        "257385601",
+        "257385602",
+        "257385603"
+      ],
+      "readout": [
+        -588,
+        381
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        0,
+        800
+      ],
+      "eye": [
+        -114,
+        900,
+        1496
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        1,
+        0
+      ],
+      "eye": [
+        0,
+        3069,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 1994
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        61.25018,
+        -149.50654
+      ],
+      "elevation_m": 1245
+    },
+    "base": {
+      "coordinates": [
+        61.24449,
+        -149.5367
+      ],
+      "elevation_m": 768
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/AER/150,237/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/PAFR/observations?limit=240",
+      "label": "NWS AER and Bryant Army Airfield"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Forest gaps filled from ESA WorldCover 2021 v200",
+      "url": "https://esa-worldcover.org/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS · USGS 3DEP, GMTED2010 and SRTM",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "Public domain (USGS)"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS AER and Bryant Army Airfield",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-30T04:04:29.803Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-30T03:00:58Z",
+    "elevation": [
+      "AK_Anchorage_2015 100%"
+    ],
+    "warnings": [
+      "The weather service did not answer: Cannot read properties of undefined (reading 'id')",
+      "0.5% of the forest map comes from ESA WorldCover, because Meta canopy data is missing there"
+    ]
+  },
+  "backcountry": {
+    "available": true,
+    "because": [
+      "a continuous slope of 682 m and 478 ha off the runs"
+    ]
+  },
+  "files": {
+    "weather": "weather.json",
+    "navigation": "navigation.json"
+  }
+}

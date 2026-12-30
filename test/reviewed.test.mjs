@@ -375,6 +375,12 @@ const counts = [
   ["49-degrees-north", 85, 6, 0, 62, 0],
   ["white-pass", 63, 8, 5, 8, 0],
   ["mission-ridge", 69, 7, 5, 16, 0],
+  ["baldy-mountain-bc", 38, 3, 0, 12, 0],
+  ["murray-ridge", 26, 2, 0, 1, 2],
+  ["ski-land", 45, 1, 0, 13, 0],
+  ["mount-timothy", 38, 4, 0, 9, 1],
+  ["purden-ski-village", 23, 2, 0, 2, 0],
+  ["arctic-valley", 21, 3, 0, 12, 2],
 ];
 // Lifts whose model says something about the place.
 const lifts = {
@@ -745,6 +751,7 @@ const outlines = {
   "mount-washington-bc": 12,
   whitewater: 10,
   "cypress-mountain": 2,
+  "baldy-mountain-bc": 11,
 };
 const steep = {
   bluewood: 2,
@@ -1127,8 +1134,8 @@ const warnings = {
   heavenly: /Gates only · Unpatrolled/,
 };
 
-test("362 mountains are live, and each has its own pack folder", () => {
-  assert.equal(live.length, 362);
+test("368 mountains are live, and each has its own pack folder", () => {
+  assert.equal(live.length, 368);
   assert.deepEqual(live.map((m) => m.slug).sort(), [...slugs].sort());
   assert.deepEqual(
     [...counts.map(([slug]) => slug), "killington"].sort(),

@@ -1,0 +1,8 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"183640930","name":"Rope Tow","archetype":"surface","seats":1,"path":[[-611,793],[-740,632]],"surface":"rope","rise_m":37,"minutes":1.5,"estimated":true},
+{"id":"183640931","name":"T-Bar","archetype":"surface","seats":2,"path":[[-533,850],[23,31],[551,-731]],"surface":"t-bar","rise_m":496,"minutes":8.4}
+]
+}

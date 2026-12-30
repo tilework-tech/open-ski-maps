@@ -1,0 +1,19 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Mount Timothy",
+  "slug": "mount-timothy",
+  "region": "Cariboo",
+  "state": "British Columbia",
+  "country": "CA",
+  "center": [51.9088, -121.2533],
+  "timezone": "America/Vancouver",
+  "website": "https://skitimothy.com/",
+  "lifts": {
+    "372280218": {
+      "name": "Magic Carpet Upper"
+    },
+    "372280219": {
+      "name": "Magic Carpet Lower"
+    }
+  }
+}

@@ -347,10 +347,11 @@ async function build() {
     metersPerDegree: frame.metersPerDegree,
     radius: frame.radius,
     spacing: SPACING,
-    lidar: sources.lidar.map(({ project, url, outline }) => ({
+    lidar: sources.lidar.map(({ project, url, outline, heights }) => ({
       project,
       url,
       outline,
+      heights,
     })),
     seamless: sources.seamless,
     terrarium: sources.terrarium,

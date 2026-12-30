@@ -1,0 +1,11 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"lodges": [
+{"id":"183640826","name":"Day Lodge","point":[-512,903]}
+],
+"places": [],
+"buildings": [
+{"height_m":22,"path":[[-528,888],[-490,900],[-496,918],[-533,906],[-528,888]]}
+]
+}

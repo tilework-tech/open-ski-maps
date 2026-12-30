@@ -1,0 +1,14 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors · ORNL USA Structures · BUILD_ID 9418970 · ORNL USA Structures · BUILD_ID 9419055",
+"lodges": [
+{"id":"lodge-ornl-9418970","name":"Day Lodge","point":[18,600]},
+{"id":"lodge-ornl-9419055","name":"Tamarack Grill","point":[11,633]}
+],
+"places": [],
+"buildings": [
+{"name":"Mt Aurora Fairbanks Creek Lodge","path":[[-295,940],[-297,934],[-300,935],[-308,913],[-296,909],[-288,931],[-290,932],[-288,937],[-295,940]]},
+{"height_m":22,"path":[[8,607],[8,593],[27,593],[28,607],[8,607]]},
+{"height_m":22,"path":[[-1,638],[-2,631],[23,627],[24,634],[-1,638]]}
+]
+}

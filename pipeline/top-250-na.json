@@ -2995,7 +2995,8 @@
     },
     {
       "rank": 192,
-      "status": "next",
+      "slug": "baldy-mountain-bc",
+      "status": "live",
       "name": "Mt. Baldy Family Ski Area",
       "state": "BC",
       "country": "CA",
@@ -3557,7 +3558,8 @@
     },
     {
       "rank": 228,
-      "status": "next",
+      "slug": "murray-ridge",
+      "status": "live",
       "name": "Murray Ridge",
       "state": "BC",
       "country": "CA",
@@ -3572,7 +3574,8 @@
     },
     {
       "rank": 229,
-      "status": "next",
+      "slug": "ski-land",
+      "status": "live",
       "name": "Ski Land (Mt Aurora)",
       "state": "AK",
       "country": "US",
@@ -3683,7 +3686,8 @@
     },
     {
       "rank": 236,
-      "status": "next",
+      "slug": "mount-timothy",
+      "status": "live",
       "name": "Mount Timothy",
       "state": "BC",
       "country": "CA",
@@ -3730,7 +3734,8 @@
     },
     {
       "rank": 239,
-      "status": "next",
+      "slug": "purden-ski-village",
+      "status": "live",
       "name": "Purden Ski Village",
       "state": "BC",
       "country": "CA",
@@ -3808,7 +3813,8 @@
     },
     {
       "rank": 244,
-      "status": "next",
+      "slug": "arctic-valley",
+      "status": "live",
       "name": "Arctic Valley Ski Area",
       "state": "AK",
       "country": "US",

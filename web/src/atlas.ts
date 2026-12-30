@@ -24,6 +24,8 @@ const names = [
 }))
 /** The closest view, in pixels for one unit of the world. */
 const CLOSEST = 2 ** MAX_ZOOM
+/** Vertical shifts for the name of a state, the smallest first. Pins can stand close on both sides. */
+const STATE_SHIFTS = [0, 1, 2, 3, 4, 5, 6].flatMap((n) => (n ? [-12 * n, 12 * n] : [0]))
 const limit = (x: number, min: number, max: number) => Math.max(min, Math.min(x, max))
 type Camera = Point & { z: number }
 export function atlas(root: HTMLElement, choose: (m: Mountain) => void, regionChange: (r: string) => void) {
@@ -147,7 +149,7 @@ export function atlas(root: HTMLElement, choose: (m: Mountain) => void, regionCh
     // States come before the names of their mountains, which would fill a busy state. They can
     // stand beside their middle, where a pin may be.
     const states = new Map(
-      names.filter((n) => n.kind === 'state').map((n) => [n, place(n, [0, -36, 36, -72, 72])] as const),
+      names.filter((n) => n.kind === 'state').map((n) => [n, place(n, STATE_SHIFTS)] as const),
     )
     pins.replaceChildren(
       ...visible.map(({ x, y, members }) => {

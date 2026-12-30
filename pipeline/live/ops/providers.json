@@ -2425,6 +2425,50 @@
       "basis": "robots.txt allows the page. The website terms allow personal use only. Only facts are kept.",
       "terms": "https://www.diamondpeak.com/terms-of-use/",
       "contact": "https://www.diamondpeak.com/contact-us/"
+    },
+    "baldy-mountain-bc": {
+      "name": "Baldy Mountain Resort",
+      "status": "wired",
+      "mountains": ["baldy-mountain-bc"],
+      "basis": "robots.txt allows both pages. The published terms cover tickets and passes and do not limit automated reading or reuse of the report. The report marks each run. Only the headline of the home page says whether the chairs run.",
+      "terms": "https://baldyresort.com/terms/",
+      "contact": "https://baldyresort.com/contact-us/"
+    },
+    "murray-ridge": {
+      "name": "Murray Ridge Ski Area",
+      "status": "wired",
+      "mountains": ["murray-ridge"],
+      "basis": "robots.txt allows the page. The site publishes no website terms. The daily report is a news post in the resort's own words, so many days give a status only for the lifts.",
+      "contact": "https://www.murrayridge.com/contact-us"
+    },
+    "ski-land": {
+      "name": "Ski Land",
+      "status": "none",
+      "mountains": ["ski-land"],
+      "basis": "The home page gives opening days in prose. The trail conditions page holds no data, and snow and grooming reports appear only on social media.",
+      "contact": "https://skilandfairbanks.com/contact-us/"
+    },
+    "mount-timothy": {
+      "name": "Mount Timothy Recreation Resort",
+      "status": "wired",
+      "mountains": ["mount-timothy"],
+      "basis": "robots.txt allows both pages. The site publishes no terms for the use of its website. The report covers the lifts and names the runs without a status.",
+      "terms": "https://skitimothy.com/website-policies/",
+      "contact": "https://skitimothy.com/ski-resort/plan-your-visit/contact/"
+    },
+    "purden-ski-village": {
+      "name": "Purden Ski Village",
+      "status": "wired",
+      "mountains": ["purden-ski-village"],
+      "basis": "The site has no robots.txt and publishes no website terms. The report covers the two chairs and no runs.",
+      "contact": "https://www.purden.com/skicontact.html"
+    },
+    "arctic-valley": {
+      "name": "Arctic Valley Ski Area",
+      "status": "none",
+      "mountains": ["arctic-valley"],
+      "basis": "The conditions page gives planned hours for each lift, without a date of their own or an opening status. They stay on the page on days when the area is closed. Runs have only grooming dates.",
+      "contact": "https://arcticvalley.org/contact/"
     }
   }
 }

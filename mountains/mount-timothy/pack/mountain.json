@@ -1,0 +1,247 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "mount-timothy-british-columbia",
+  "slug": "mount-timothy",
+  "name": "Mount Timothy",
+  "region": "Cariboo",
+  "state": "British Columbia",
+  "country": "CA",
+  "website": "https://skitimothy.com/",
+  "center": [
+    51.9088,
+    -121.2533
+  ],
+  "bounds": [
+    -121.29689,
+    51.88184,
+    -121.20971,
+    51.93576
+  ],
+  "timezone": "America/Vancouver",
+  "projection": {
+    "origin": [
+      51.9088,
+      -121.2533
+    ],
+    "metersPerDegree": [
+      111266.7,
+      68817.5
+    ]
+  },
+  "radius_m": 3000,
+  "elevation": {
+    "summit_m": 1648,
+    "base_m": 1374
+  },
+  "stats": {
+    "lifts": 4,
+    "trails": 38,
+    "vertical_m": 274,
+    "trailLength_km": 27,
+    "easy": 4,
+    "intermediate": 17,
+    "advanced": 9,
+    "expert": 7,
+    "glades": 1,
+    "lit": 0,
+    "longestRun_m": 2986
+  },
+  "nightSkiing": {
+    "available": null
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 601,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 1536,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 30,
+      "cliffs": false,
+      "lidarShare": 0
+    }
+  },
+  "areas": [
+    {
+      "name": "Mount Timothy",
+      "point": [
+        -554,
+        498
+      ]
+    },
+    {
+      "name": "Lodge",
+      "point": [
+        80,
+        -682
+      ]
+    },
+    {
+      "name": "Red Chair",
+      "point": [
+        55,
+        417
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Mount Timothy",
+      "icon": "peak",
+      "target": [
+        40,
+        161
+      ],
+      "elevation_m": 1544,
+      "eye": [
+        156,
+        918,
+        -2957
+      ],
+      "width_m": 1806
+    },
+    {
+      "name": "Lodge",
+      "icon": "camera",
+      "target": [
+        71,
+        -502
+      ],
+      "eye": [
+        61,
+        520,
+        -1148
+      ],
+      "labels": [
+        "808635545",
+        "101303236",
+        "101303252",
+        "372280218",
+        "372280219"
+      ],
+      "readout": [
+        80,
+        -682
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        -800,
+        400
+      ],
+      "eye": [
+        -1366,
+        900,
+        -619
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        -3,
+        3
+      ],
+      "eye": [
+        0,
+        3011,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 1957
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        51.90466,
+        -121.25262
+      ],
+      "elevation_m": 1648
+    },
+    "base": {
+      "coordinates": [
+        51.91554,
+        -121.25285
+      ],
+      "elevation_m": 1374
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Ground from NRCan MRDEM-30. Contains information licensed under the Open Government Licence – Canada",
+      "url": "https://open.canada.ca/data/en/dataset/18752265-bda3-498c-a4ba-9dfe68cb98da",
+      "license": "OGL-Canada-2.0"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS · Canadian terrain contains information licensed under the Open Government Licence – Canada",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "OGL-Canada-2.0"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimates. Data Source: Environment and Climate Change Canada and NAV CANADA",
+      "url": "https://eccc-msc.github.io/open-data/en/licence/",
+      "license": "ECCC Data Services End-use Licence"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-30T04:04:39.662Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-30T02:56:51Z",
+    "elevation": [
+      "NRCan MRDEM 30 m 100%"
+    ],
+    "warnings": [
+      "1 m lidar covers 0% of the map, so all cliff flags are missing"
+    ]
+  },
+  "backcountry": {
+    "available": false,
+    "because": []
+  },
+  "files": {
+    "weather": "weather.json"
+  }
+}

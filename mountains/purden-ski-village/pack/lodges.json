@@ -1,0 +1,13 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"lodges": [
+{"id":"183669081","name":"Day Lodge","point":[-242,-596]}
+],
+"places": [
+{"id":"1677175543","name":"Mount Purden","kind":"peak","point":[140,683]}
+],
+"buildings": [
+{"height_m":22,"path":[[-251,-611],[-230,-608],[-233,-581],[-254,-583],[-251,-611]]}
+]
+}

@@ -1,0 +1,47 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Ski Land",
+  "slug": "ski-land",
+  "region": "Fairbanks",
+  "state": "Alaska",
+  "country": "US",
+  "center": [65.0514, -147.4104],
+  "timezone": "America/Anchorage",
+  "website": "https://skilandfairbanks.com/",
+  "usgsSurveys": [
+    {
+      "survey": "AK_Fairbanks_NSB_Lidar_2017_B17/AK_FairbanksNSB_QL2_2017",
+      "heights": "feet"
+    }
+  ],
+  "lifts": {
+    "257386343": {
+      "name": "Silver Star Express"
+    }
+  },
+  "trails": {
+    "1018872096": {
+      "name": "Speinle Bahn"
+    },
+    "1018874195": {
+      "name": "Dan's West Rim"
+    },
+    "1018880039": {
+      "name": "Binkley's Bowl"
+    },
+    "1018880056": {
+      "name": "Walrus"
+    },
+    "1018880052": {
+      "name": "Dan's West Rim"
+    }
+  },
+  "lodges": {
+    "lodge-ornl-9418970": {
+      "name": "Day Lodge"
+    },
+    "lodge-ornl-9419055": {
+      "name": "Tamarack Grill"
+    }
+  }
+}

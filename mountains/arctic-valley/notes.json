@@ -1,0 +1,22 @@
+[
+  {
+    "id": "arctic-valley-military",
+    "targetType": "lift",
+    "targetId": "257385603",
+    "title": "Military land to the west",
+    "body": "Joint Base Elmendorf-Richardson begins just west of the lifts. Part of it is off limits to recreation. The computed ski lines stay out of it, but the hike zones and cut-back lines do not. Check the current access rules before you leave the ski area.",
+    "category": "access",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-30T04:00:00Z"
+  },
+  {
+    "id": "arctic-valley-uphill",
+    "targetType": "lift",
+    "targetId": "257385601",
+    "title": "Uphill travel",
+    "body": "During the season the ski area is closed to uphill travel in bounds. It names two ways out for tourers: the trail to Mount Gordon Lyon from the hiking kiosk, and the Ship Creek route from the Marston trailhead behind Chair 1.",
+    "category": "access",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-30T04:00:00Z"
+  }
+]

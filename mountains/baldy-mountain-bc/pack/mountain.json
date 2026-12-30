@@ -1,0 +1,274 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "baldy-mountain-bc-british-columbia",
+  "slug": "baldy-mountain-bc",
+  "name": "Baldy Mountain Resort",
+  "region": "Okanagan",
+  "state": "British Columbia",
+  "country": "CA",
+  "website": "https://baldyresort.com/",
+  "center": [
+    49.1587,
+    -119.2428
+  ],
+  "bounds": [
+    -119.28393,
+    49.13172,
+    -119.20167,
+    49.18568
+  ],
+  "timezone": "America/Vancouver",
+  "projection": {
+    "origin": [
+      49.1587,
+      -119.2428
+    ],
+    "metersPerDegree": [
+      111213.9,
+      72939.1
+    ]
+  },
+  "radius_m": 3000,
+  "elevation": {
+    "summit_m": 2123,
+    "base_m": 1724
+  },
+  "stats": {
+    "lifts": 3,
+    "trails": 38,
+    "vertical_m": 399,
+    "trailLength_km": 29.9,
+    "easy": 10,
+    "intermediate": 16,
+    "advanced": 12,
+    "expert": 0,
+    "glades": 0,
+    "lit": 0,
+    "longestRun_m": 3468
+  },
+  "nightSkiing": {
+    "available": null
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 601,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 1536,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 0.9983
+    }
+  },
+  "areas": [
+    {
+      "name": "Baldy Mountain",
+      "point": [
+        -837,
+        -788
+      ]
+    },
+    {
+      "name": "Eagle Chair",
+      "point": [
+        -429,
+        -422
+      ]
+    },
+    {
+      "name": "Sugarlump Chair (Alyce)",
+      "point": [
+        1225,
+        -98
+      ]
+    },
+    {
+      "name": "Magic Carpet",
+      "point": [
+        704,
+        604
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Baldy Mountain Resort",
+      "icon": "peak",
+      "target": [
+        337,
+        100
+      ],
+      "elevation_m": 1971,
+      "eye": [
+        714,
+        1142,
+        3616
+      ],
+      "width_m": 2378
+    },
+    {
+      "name": "Base area",
+      "icon": "camera",
+      "target": [
+        460,
+        408
+      ],
+      "eye": [
+        223,
+        520,
+        1128
+      ],
+      "labels": [
+        "101303263",
+        "101303274",
+        "773552692"
+      ],
+      "readout": [
+        495,
+        585
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        -400,
+        -600
+      ],
+      "eye": [
+        1376,
+        900,
+        598
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        3,
+        4
+      ],
+      "eye": [
+        0,
+        3965,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 2577
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        49.16255,
+        -119.24879
+      ],
+      "elevation_m": 2123
+    },
+    "base": {
+      "coordinates": [
+        49.15184,
+        -119.235
+      ],
+      "elevation_m": 1724
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Lidar from NRCan HRDEM. Contains information licensed under the Open Government Licence – Canada",
+      "url": "https://open.canada.ca/data/dataset/957782bf-847c-4644-a757-e383c0057995",
+      "license": "OGL-Canada-2.0"
+    },
+    {
+      "text": "Lidar from LidarBC. Contains information licensed under the Open Government Licence – British Columbia",
+      "url": "https://lidar.gov.bc.ca/",
+      "license": "OGL-BC-2.0"
+    },
+    {
+      "text": "Ground from NRCan MRDEM-30. Contains information licensed under the Open Government Licence – Canada",
+      "url": "https://open.canada.ca/data/en/dataset/18752265-bda3-498c-a4ba-9dfe68cb98da",
+      "license": "OGL-Canada-2.0"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS · Canadian terrain contains information licensed under the Open Government Licence – Canada",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "OGL-Canada-2.0"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimates. Data Source: Environment and Climate Change Canada and NAV CANADA",
+      "url": "https://eccc-msc.github.io/open-data/en/licence/",
+      "license": "ECCC Data Services End-use Licence"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-30T04:04:36.875Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-30T02:54:51Z",
+    "elevation": [
+      "BC-Okanagan_2018-1m 57%",
+      "bc_082e014_2_3_4_xli1m_utm11_20250628_20250726 0%",
+      "bc_082e014_4_2_3_xli1m_utm11_20250628_20250726 0%",
+      "bc_082e014_2_4_1_xli1m_utm11_20250628_20250628 4%",
+      "bc_082e014_4_2_4_xli1m_utm11_20250628_20250726 6%",
+      "bc_082e014_4_2_1_xli1m_utm11_20250628_20250726 6%",
+      "bc_082e014_2_4_3_xli1m_utm11_20250628_20250726 6%",
+      "bc_082e014_2_3_2_xli1m_utm11_20250628_20250726 4%",
+      "bc_082e015_3_1_1_xli1m_utm11_20240728_20250628 0%",
+      "bc_082e014_4_2_2_xli1m_utm11_20240728_20250726 6%",
+      "bc_082e014_2_4_2_xli1m_utm11_20240728_20250628 3%",
+      "bc_082e014_2_4_4_xli1m_utm11_20240728_20250726 6%",
+      "bc_082e015_1_3_3_xli1m_utm11_20240728_20250628 0%",
+      "bc_082e015_3_1_3_xli1m_utm11_20240728_20250726 0%",
+      "NRCan MRDEM 30 m 0%"
+    ],
+    "warnings": []
+  },
+  "backcountry": {
+    "available": false,
+    "because": []
+  },
+  "files": {
+    "weather": "weather.json"
+  }
+}
