@@ -47,8 +47,8 @@ export const treeTints = {
 const css = ([r, g, b]) =>
   `rgb(${[r, g, b].map((v) => Math.round(v * 255)).join()})`;
 const patch = (color) => `<i class="patch" style="--ink:${color}"></i>`;
-const stroke = (style) =>
-  `<i class="stroke" style="--ink:${routeStyles[style].color}"></i>`;
+const stroke = (style, look = "") =>
+  `<i class="stroke ${look}" style="--ink:${routeStyles[style].color}"></i>`;
 
 /**
  * The bar of the Backcountry view. A phone shows only its first row, and the
@@ -67,6 +67,7 @@ export const navigationBar = `
     <span data-for="zones">No tint inside the map: glide in and out</span>
     <span data-for="corridors">${stroke("corridor")}Computed terrain corridors (canopy + slope)</span>
     <span data-for="routes" class="mapped">${stroke("backcountry")}Mapped routes</span>
+    <span data-for="tracks">${stroke("tracks", "dots")}Logging roads &amp; tracks</span>
     <span data-for="density">${patch("#fffaf0")}Open</span>
     <span data-for="density">${patch(css(treeTints.gladed))}Gladed</span>
     <span data-for="density">${patch(css(treeTints.dense))}Dense</span>

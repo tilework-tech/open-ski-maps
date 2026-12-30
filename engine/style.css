@@ -2740,6 +2740,10 @@ a[role="button"] {
   border-radius: 2px;
   background: var(--ink);
 }
+#terrain .dots {
+  background: radial-gradient(circle, var(--ink) 1.7px, #0000 2.2px) 0 0 / 6px
+    4px;
+}
 #terrain small {
   display: block;
   margin: 0 6px 3px;
@@ -2756,13 +2760,26 @@ a[role="button"] {
     max-width: 86cqw;
   }
 }
-/* A low window leaves the bar no room beneath the report, only beside it. */
-@container ski (min-width: 881px) and (max-width: 1180px) and (min-height: 611px) and (max-height: 800px) {
+/* A medium map leaves the bar room only beside the map buttons. A mouse cannot
+   scroll the row, so buttons that do not fit go to a second one. */
+@container ski (min-width: 701px) and (max-width: 1180px) and (min-height: 611px) {
   #terrain {
-    left: calc(var(--pad) + 296px);
+    left: var(--pad);
     right: calc(var(--pad) + 62px);
     max-width: none;
     transform: none;
+  }
+  #terrain .chips {
+    flex-wrap: wrap;
+  }
+  #terrain .chips button {
+    flex-grow: 0;
+  }
+}
+/* Here the report and the readout stand beside it as well. */
+@container ski (min-width: 881px) and (max-width: 1180px) and (min-height: 611px) {
+  #terrain {
+    left: calc(var(--pad) + 296px);
   }
 }
 @container ski (max-width: 700px) {

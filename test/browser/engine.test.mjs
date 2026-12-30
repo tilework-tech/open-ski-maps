@@ -166,7 +166,8 @@ const ink = {
   advanced: "34,40,53,255",
   expert: "8,12,22,255",
 };
-const amber = "255,173,97,255";
+const amber = "255,173,97,255",
+  sand = "229,198,142,255";
 
 for (const [name, { open: decode, source }] of Object.entries(mountains))
   for (const [size, setup] of Object.entries(sizes))
@@ -1967,6 +1968,7 @@ for (const [width, height, least] of [
       key = page.getByRole("button", { name: "Key", exact: true });
     assert.doesNotMatch(await bar.innerText(), /patrolled/i);
     assert.equal(await key.getAttribute("aria-expanded"), "false");
+    await click("Logging roads");
     await key.tap();
     assert.equal(await key.getAttribute("aria-expanded"), "true");
     assert.match(await bar.innerText(), /Hike in, glide out/);
@@ -2644,6 +2646,153 @@ test("the Backcountry bar explains the layers that show, and only those", async 
   assert.deepEqual(ui.errors, []);
 });
 
+/** How many pixels show the color of logging roads. */
+const roadsDrawn = async (ui) => {
+  await ui.frames();
+  return (await ui.trace())[sand] ?? 0;
+};
+for (const size of ["desktop", "phone", "relief"])
+  test(
+    "logging roads wait for their button in Backcountry and leave with it on " +
+      size,
+    async (t) => {
+      const ui = await above(t, sizes[size]),
+        { page, $, click } = ui,
+        road = page.getByRole("button", { name: "Logging roads", exact: true }),
+        key = async () => {
+          const button = page.getByRole("button", { name: "Key", exact: true });
+          if (
+            (await button.isVisible()) &&
+            (await button.getAttribute("aria-expanded")) === "false"
+          )
+            await button.click();
+          return $("#meaning").innerText();
+        };
+      assert.equal(await roadsDrawn(ui), 0);
+      await click("Backcountry");
+      assert.equal(await road.getAttribute("aria-pressed"), "false");
+      assert.equal(await roadsDrawn(ui), 0);
+      assert.doesNotMatch(await key(), /logging roads/i);
+      await ui.shot("roads off " + size);
+
+      await road.click();
+      assert.equal(await road.getAttribute("aria-pressed"), "true");
+      assert.ok((await roadsDrawn(ui)) > 5);
+      assert.match(await key(), /logging roads/i);
+      await ui.shot("roads on " + size);
+
+      await click("Backcountry");
+      assert.ok(await $("#terrain").isHidden());
+      assert.equal(await roadsDrawn(ui), 0);
+      await click("Layers");
+      assert.equal(
+        await page.getByRole("switch", { name: /^Logging roads/ }).isChecked(),
+        false,
+      );
+      assert.deepEqual(ui.errors, []);
+    },
+  );
+
+test("switching on logging roads in Layers opens Backcountry with them alone", async (t) => {
+  const ui = await above(t, sizes.desktop),
+    { page, $, click } = ui;
+  await click("Layers");
+  await page.getByRole("switch", { name: /^Logging roads/ }).click();
+  assert.equal(await $("#backcountry").getAttribute("aria-pressed"), "true");
+  assert.ok((await roadsDrawn(ui)) > 5);
+  for (const [chip, on] of [
+    ["Logging roads", "true"],
+    ["Hike zones", "false"],
+    ["Ski lines", "false"],
+    ["Mapped routes", "false"],
+  ])
+    assert.equal(
+      await page
+        .getByRole("button", { name: chip, exact: true })
+        .getAttribute("aria-pressed"),
+      on,
+      chip,
+    );
+  // Both controls say the same.
+  await click("Logging roads");
+  assert.equal(
+    await page.getByRole("switch", { name: /^Logging roads/ }).isChecked(),
+    false,
+  );
+  assert.equal(await roadsDrawn(ui), 0);
+  assert.deepEqual(ui.errors, []);
+});
+
+test("finding a logging road opens Backcountry and draws it", async (t) => {
+  const ui = await above(t, sizes.desktop),
+    { page, $, click } = ui,
+    // The color of a line whose card is open.
+    chosen = "255,248,206,255";
+  await ui.find("Forest track");
+  assert.match(await $("#feature").innerText(), /Forest track/);
+  assert.equal(await $("#backcountry").getAttribute("aria-pressed"), "true");
+  // An open card takes the place of the bar.
+  await click("Dismiss");
+  assert.equal(
+    await page
+      .getByRole("button", { name: "Logging roads", exact: true })
+      .getAttribute("aria-pressed"),
+    "true",
+  );
+  assert.ok((await roadsDrawn(ui)) > 5);
+  // Leaving Backcountry takes the card of the road away too.
+  await ui.find("Forest track");
+  await ui.frames();
+  assert.ok((await ui.trace())[chosen] > 5);
+  await click("Backcountry");
+  assert.equal(await $("#feature").innerText(), "");
+  assert.equal(await roadsDrawn(ui), 0);
+  assert.equal((await ui.trace())[chosen] ?? 0, 0);
+  assert.deepEqual(ui.errors, []);
+});
+
+test("a map without logging roads offers no button for them", async (t) => {
+  const { backcountry } = computed();
+  backcountry.features = backcountry.features.filter((f) => f.kind !== "track");
+  const ui = await above(t, sizes.desktop, { backcountry }),
+    { page, $, click } = ui;
+  await click("Backcountry");
+  assert.ok(await page.getByRole("button", { name: "Ski lines" }).isVisible());
+  await click("Layers");
+  assert.doesNotMatch(await $("#terrain").innerText(), /logging/i);
+  assert.doesNotMatch(await $("#options").innerText(), /logging/i);
+  assert.deepEqual(ui.errors, []);
+});
+
+test("Backcountry without computed layers closes once nothing in it shows", async (t) => {
+  const ui = await openPage(t, sizes.desktop),
+    { page, $, click } = ui,
+    pressed = () => $("#backcountry").getAttribute("aria-pressed"),
+    routes = page.getByRole("switch", { name: "Backcountry routes" }),
+    roads = page.getByRole("switch", { name: /^Logging roads/ }),
+    raw = resort();
+  raw.mountain.cameras = [
+    { name: "Above", target: [0, 0], eye: [0, 7000, 1], width_m: 4400 },
+  ];
+  await ui.mount(raw);
+  await click("Backcountry");
+  await click("Layers");
+  assert.ok(await routes.isChecked());
+  assert.equal(await roads.isChecked(), false);
+  await roads.click();
+  await routes.click();
+  assert.equal(await pressed(), "true");
+  assert.ok((await roadsDrawn(ui)) > 5);
+  await roads.click();
+  assert.equal(await pressed(), "false");
+  assert.equal(await roadsDrawn(ui), 0);
+  // It opens again as it first did, not empty.
+  await click("Backcountry");
+  assert.ok(await routes.isChecked());
+  assert.equal(await roads.isChecked(), false);
+  assert.deepEqual(ui.errors, []);
+});
+
 test("a computed line says what it is, and what nobody has checked", async (t) => {
   const ui = await above(t, sizes.desktop),
     { page, $, click } = ui;
@@ -2847,8 +2996,12 @@ for (const [width, height, least] of [
 test("the Backcountry bar fits every screen and covers no control", async (t) => {
   for (const setup of [
     sizes.desktop,
+    { width: 1280, height: 800 },
+    { width: 1100, height: 900 },
     { width: 1024, height: 700 },
+    { width: 900, height: 900 },
     { width: 820, height: 1180, touch: true },
+    { width: 760, height: 820 },
     sizes.phone,
     { width: 360, height: 640, touch: true },
     { width: 375, height: 553, touch: true },
@@ -2860,6 +3013,8 @@ test("the Backcountry bar fits every screen and covers no control", async (t) =>
       name = setup.width + "x" + setup.height;
     await click("Backcountry");
     await ui.card.waitFor();
+    // The bar is at its largest with everything on.
+    await click("Logging roads");
     await ui.shot("bar " + name);
     const bar = await $("#terrain").boundingBox();
     assert.ok(bar.x >= 0 && bar.x + bar.width <= setup.width, name);
@@ -2902,8 +3057,23 @@ test("the Backcountry bar fits every screen and covers no control", async (t) =>
       await key.click();
     }
     assert.match(await $("#meaning").innerText(), /Cut-back line/);
-    for (const chip of ["Hike zones", "Ski lines", "Tree density", "Steepness"])
+    for (const chip of [
+      "Hike zones",
+      "Ski lines",
+      "Tree density",
+      "Logging roads",
+      "Steepness",
+    ])
       await page.getByRole("button", { name: chip }).click();
+    // Only a small map scrolls the row. Elsewhere every button shows.
+    if (setup.width > 700 && setup.height > 610)
+      for (const button of await $("#terrain .chips button").all()) {
+        const b = await button.boundingBox();
+        assert.ok(
+          b.x >= bar.x && b.x + b.width <= bar.x + bar.width,
+          (await button.innerText()) + " on " + name,
+        );
+      }
     assert.deepEqual(ui.errors, []);
   }
 });

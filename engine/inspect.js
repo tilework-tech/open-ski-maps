@@ -104,8 +104,7 @@ export function inspection({
     start,
     raf;
   const projections = new Map();
-  const visible = (f) =>
-    f.kind === "track" ? state.layers.tracks : state.shows("routes");
+  const visible = (f) => state.shows(f.kind === "track" ? "tracks" : "routes");
   const book = notebook({
     pack,
     ui,
