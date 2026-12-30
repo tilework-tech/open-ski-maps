@@ -210,3 +210,50 @@ test("corduroy follows a turn and leaves the adjoining mogul trail bare", async 
   assert.equal(across(25, 2), across(35, 2));
   assert.notEqual(across(25, 2), across(25, 4));
 });
+
+test("grooming comes from a report first, then from static map data, and is never guessed", () => {
+  const { ops, find } = createPack(resort());
+  const all = (previous = false) =>
+    Object.fromEntries(
+      ["t1", "t2", "t3", "t4", "t5"].map((id) => [
+        id,
+        ops.grooming(find(id), previous),
+      ]),
+    );
+  const report = (today) =>
+    ops.use({
+      fetchedAt: new Date().toISOString(),
+      today: { lifts: {}, closedTrails: [], unreportedTrails: [], ...today },
+    });
+  // t2 is tagged as groomed, t4 as moguls, and t5 is a glade.
+  const usual = {
+    t1: "unknown",
+    t2: "typical",
+    t3: "unknown",
+    t4: "unknown",
+    t5: null,
+  };
+  assert.deepEqual(all(), usual);
+  report({ groomedTrails: ["t1", "t5"], unreportedTrails: ["t3"] });
+  assert.deepEqual(all(), {
+    t1: "reported",
+    t2: "unlisted",
+    // The report may know this run by a name that nobody matched.
+    t3: "unknown",
+    t4: "unlisted",
+    t5: "reported",
+  });
+  assert.deepEqual(all(true), usual);
+  // A list without a run may come from a report that leaves grooming out.
+  report({ groomedTrails: [] });
+  assert.equal(ops.grooming(find("t2")), "unknown");
+  report({});
+  assert.deepEqual(all(), usual);
+  for (const change of [
+    { retired: true },
+    { outOfService: "Closed since 2018" },
+    { area: true },
+    { type: "lift" },
+  ])
+    assert.equal(ops.grooming({ ...find("t2"), ...change }), null);
+});

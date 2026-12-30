@@ -6,7 +6,7 @@ import { createPack } from "../engine/pack.js";
 import { ribbons } from "../engine/ribbons.js";
 import { drawRoutes } from "../engine/routes.js";
 import { resort } from "./fixtures/resort.mjs";
-import { invented as pack } from "./packs.mjs";
+import { invented as pack, load } from "./packs.mjs";
 
 const ink = {
   novice: [0, 162, 85],
@@ -140,6 +140,8 @@ function strip(change, { closed = false, length = 300 } = {}) {
       visible: () => true,
       closed: () => closed,
       running: () => !closed,
+      grooming: () => null,
+      groomedLine: () => null,
     },
     layers: { trails: true, closed: true },
   });
@@ -181,6 +183,125 @@ test("even a glade that is a few pixels long shows a tree, and a closed one fade
     Math.max(...beside(strip({ glade: true }, { closed }), 300)),
   );
   assert.ok(shut > 0 && shut < open * 0.75, `${shut} of ${open}`);
+});
+
+/** Trails of a pack, each drawn from left to right in a row of its own. */
+function rows(pack, ids, layers = {}, spotlight = false) {
+  const HIGH = 40,
+    WIDE = 300,
+    lines = new Map(
+      ids.map((id, row) => {
+        const f = pack.find(id),
+          line = mapLine(f.path.map(([x, z]) => [x, 0, z])),
+          last = f.path.length - 1;
+        f.path.forEach((_, i) =>
+          line.screen.set([(WIDE * i) / last, HIGH * row + 20.5], i * 2),
+        );
+        return [f, line];
+      }),
+    ),
+    canvas = createCanvas(WIDE, HIGH * ids.length),
+    ctx = canvas.getContext("2d");
+  drawRoutes(ctx, lines, null, {
+    ops: pack.ops,
+    previous: false,
+    spotlight,
+    layers: { trails: true, closed: false, ...layers },
+  });
+  const { data } = ctx.getImageData(0, 0, WIDE, canvas.height);
+  const at = (id, x, aside = 0) =>
+    Array.from(
+      data.slice(4 * ((ids.indexOf(id) * HIGH + 20 + aside) * WIDE + x)),
+    ).slice(0, 4);
+  return {
+    at,
+    /** Drawn pixels beside the line, where a plain run draws nothing. */
+    beside: (id, from = 0, to = WIDE) =>
+      [-4, 4].reduce((n, aside) => {
+        for (let x = from; x < to; x++) if (at(id, x, aside)[3]) n++;
+        return n;
+      }, 0),
+  };
+}
+const live = (pack, today) =>
+  assert.ok(
+    pack.ops.use({
+      fetchedAt: new Date().toISOString(),
+      today: { lifts: {}, closedTrails: [], unreportedTrails: [], ...today },
+    }),
+  );
+
+test("a groomed run has ribs beside its line, and keeps the color of its grade", () => {
+  const pack = createPack(resort());
+  const ribbed = () => {
+    const { beside, at } = rows(pack, ["t1", "t2", "t3"]);
+    // The line itself stays whole, without a gap or a stain from the ribs.
+    for (const [id, grade] of [
+      ["t1", "novice"],
+      ["t2", "easy"],
+      ["t3", "intermediate"],
+    ])
+      for (let x = 2; x < 298; x++)
+        assert.deepEqual(at(id, x), [...ink[grade], 255]);
+    return ["t1", "t2", "t3"].filter((id) => {
+      if (!beside(id)) return false;
+      // Light and dark in turn, and not one band.
+      const shades = Array.from(
+        { length: 60 },
+        (_, i) => at(id, 100 + i, 4)[0],
+      );
+      const turns = shades.filter(
+        (v, i) => i && v > 150 !== shades[i - 1] > 150,
+      );
+      assert.ok(turns.length > 10, `${id}: ${turns.length} turns`);
+      return true;
+    });
+  };
+  assert.deepEqual(ribbed(), ["t2"]);
+  live(pack, { groomedTrails: ["t1", "t3"] });
+  assert.deepEqual(ribbed(), ["t1", "t3"]);
+  live(pack, { groomedTrails: [] });
+  assert.deepEqual(ribbed(), []);
+});
+test("a run that is groomed in part has ribs only there", () => {
+  const pack = load("mammoth-mountain"),
+    id = "87208043",
+    // OpenStreetMap tags its first 16 points as groomed.
+    end = Math.round((300 * 15) / (pack.find(id).path.length - 1)),
+    { beside } = rows(pack, [id]);
+  assert.ok(beside(id, 0, end - 4) > end);
+  assert.equal(beside(id, end + 4), 0);
+});
+test("the spotlight dims every run that is not groomed, and closes nothing", () => {
+  const pack = createPack(resort());
+  live(pack, { groomedTrails: ["t2"], closedTrails: ["t4"] });
+  const ids = ["t1", "t2", "t3", "t4"],
+    { at } = rows(pack, ids, {}, true);
+  assert.deepEqual(at("t2", 150), [...ink.easy, 255]);
+  for (const id of ["t1", "t3"]) {
+    const [, , , alpha] = at(id, 150);
+    assert.ok(alpha > 40 && alpha < 170, `${id} is faint: ${alpha}`);
+  }
+  // Closed runs stay an option.
+  assert.equal(at("t4", 150)[3], 0);
+});
+test("the spotlight finds a groomed run that is not open yet, and keeps it faded", () => {
+  const pack = createPack(resort());
+  live(pack, {
+    groomedTrails: ["t1", "t2"],
+    unreportedTrails: ["t2", "t3"],
+    closedTrails: ["t1", "t4"],
+  });
+  const ids = ["t1", "t2", "t3", "t4"],
+    shown = (spotlight) => {
+      const { at } = rows(pack, ids, {}, spotlight);
+      return ids.filter((id) => at(id, 150)[3] > 100);
+    };
+  assert.deepEqual(shown(false), []);
+  assert.deepEqual(shown(true), ["t1", "t2"]);
+  const { at } = rows(pack, ids, {}, true);
+  for (const id of ["t1", "t2"])
+    assert.notDeepEqual(at(id, 150), [...ink.easy, 255]);
 });
 
 /** A map whose resort reports today, but whose day before nobody recorded. */
