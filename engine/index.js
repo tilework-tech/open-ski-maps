@@ -69,13 +69,14 @@ const defaults = {
   places: true,
   water: true,
   weather: true,
-  tracks: false,
   // Backcountry is one view. What it holds shows only while it is on.
   backcountry: false,
   routes: true,
   zones: true,
   corridors: true,
   density: true,
+  // There can be hundreds, so they wait until somebody asks for them.
+  tracks: false,
 };
 
 /** How long live weather and avalanche forecasts stand before the next look. */
@@ -309,17 +310,17 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
           ([key]) => key !== "corridors" || pack.navigation.corridors.length,
         )
       : [],
-    parts = [...mapped, ...guides];
+    roads = routes.some(([key]) => key === "tracks")
+      ? [["tracks", routeStyles.tracks.name, "Logging roads"]]
+      : [],
+    parts = [...mapped, ...guides, ...roads];
   $("#options").innerHTML =
     legend +
     row("groomed", "Highlight groomed runs") +
     (options.offline ? offlineControl.markup : "") +
-    (routes.length || parts.length
+    (parts.length
       ? "<small>Off-Map &amp; Backcountry</small>" +
         parts.map(([key, name]) => row(key, name)).join("") +
-        (routes.some(([key]) => key === "tracks")
-          ? row("tracks", routeStyles.tracks.name)
-          : "") +
         "<p>Some cuts cross private land or are closed. Check access before travel.</p>"
       : "") +
     '<small class="routeTitle">Map layers</small>' +
@@ -345,7 +346,8 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
     input.parentElement.prepend(sample);
   }
   const backcountry = $("#backcountry");
-  backcountry.hidden = !parts.length;
+  // Roads alone are not backcountry skiing.
+  backcountry.hidden = !mapped.length && !guides.length;
   backcountry.onclick = () => {
     state.layers.backcountry = !state.layers.backcountry;
     explain(false);
@@ -354,15 +356,20 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
   };
   /** Switch one layer. Parts of Backcountry bring the view with them. */
   function choose(key, on) {
-    const { layers } = state;
-    if (parts.some(([part]) => part === key)) {
-      if (!layers.backcountry) for (const [part] of parts) layers[part] = false;
+    const { layers } = state,
+      part = parts.some(([part]) => part === key);
+    if (part && !layers.backcountry) {
+      for (const [other] of parts) layers[other] = false;
       layers.backcountry = true;
-      // With nothing left to show, the view would be an empty promise.
-      if (!on && parts.length === 1) return (layers.backcountry = false);
     }
     layers[key] = on;
     borrowed.delete(key);
+    // With nothing left to show, the view would be an empty promise, unless
+    // its bar offers more. It opens again as it first did.
+    if (part && !computed && !parts.some(([other]) => layers[other])) {
+      layers.backcountry = false;
+      for (const [other] of parts) layers[other] = defaults[other];
+    }
   }
   const bar = $("#terrain"),
     chips = [];
@@ -379,6 +386,7 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
     for (const [key, , name] of [
       ...guides,
       ...mapped,
+      ...roads,
       ["steepness", , "Steepness"],
       ["water", , "Streams"],
     ]) {
@@ -431,11 +439,14 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
     },
     enable(f) {
       const { layers } = state;
-      if (f.kind === "track") layers.tracks = true;
-      else {
-        layers.backcountry = true;
-        layers[f.type === "corridor" ? "corridors" : "routes"] = true;
-      }
+      layers.backcountry = true;
+      layers[
+        f.type === "corridor"
+          ? "corridors"
+          : f.kind === "track"
+            ? "tracks"
+            : "routes"
+      ] = true;
       update();
     },
     read,
@@ -904,7 +915,7 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
   function update(refresh = false) {
     const { layers } = state;
     remeasure();
-    if (!state.offered) layers.backcountry = layers.tracks = false;
+    if (!state.offered) layers.backcountry = false;
     const offmap = state.shows("routes") && !backcountry.hidden;
     // Without a groomed run to show, the spotlight would only dim the map.
     const lit = { ...state, spotlight: true },
