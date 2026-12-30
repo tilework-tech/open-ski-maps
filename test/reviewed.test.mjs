@@ -14,6 +14,12 @@ const live = catalog.filter((m) => m.status === "live");
 // data, review the difference and update the row.
 // slug, mapped runs, lifts, lit runs, off-map features, notes
 const counts = [
+  ["kicking-horse", 77, 5, 0, 31, 1],
+  ["revelstoke", 82, 7, 0, 36, 0],
+  ["big-white", 119, 15, 7, 56, 1],
+  ["silver-star", 195, 10, 8, 42, 0],
+  ["fernie", 151, 10, 0, 41, 0],
+  ["panorama", 174, 10, 0, 30, 1],
   ["abenaki", 7, 2, 0, 158, 3],
   ["adanac-ski-hill", 9, 2, 4, 307, 4],
   ["alpine-ski-club", 35, 5, 0, 24, 3],
@@ -567,6 +573,10 @@ const lifts = {
 };
 // Every outline and warned route, by count.
 const outlines = {
+  "kicking-horse": 4,
+  revelstoke: 11,
+  "big-white": 3,
+  panorama: 1,
   steamboat: 11,
   telluride: 1,
   "winter-park": 6,
@@ -650,6 +660,9 @@ const outlines = {
   "banff-sunshine": 7,
 };
 const steep = {
+  revelstoke: 9,
+  "silver-star": 6,
+  panorama: 6,
   "big-sky": 23,
   "park-city": 9,
   "sun-valley": 1,
@@ -1011,8 +1024,8 @@ const warnings = {
   heavenly: /Gates only · Unpatrolled/,
 };
 
-test("314 mountains are live, and each has its own pack folder", () => {
-  assert.equal(live.length, 314);
+test("320 mountains are live, and each has its own pack folder", () => {
+  assert.equal(live.length, 320);
   assert.deepEqual(live.map((m) => m.slug).sort(), [...slugs].sort());
   assert.deepEqual(
     [...counts.map(([slug]) => slug), "killington"].sort(),

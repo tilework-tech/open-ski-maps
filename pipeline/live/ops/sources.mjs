@@ -14,6 +14,8 @@
 // - `snow`: the labels of the depth and the snowfall. See readSnow in read.mjs.
 // - `notes`: the elements that hold the resort's own words about the day.
 // - `invited`: the resort's page offers this address to programs.
+import { localDate } from "./dates.mjs";
+import { rockies } from "./rockies.mjs";
 import {
   boyne,
   cell,
@@ -477,7 +479,195 @@ const sunshine = ["lift", "trail"].map((kind) => ({
   groomed: kind === "trail" ? ".icon-condition" : undefined,
 }));
 
+function silverStarAlpine(text) {
+  const { lift, trail } = JSON.parse(text);
+  return {
+    lift: lift.filter(
+      (l) => l.season !== "summer" && !/Tube Town/i.test(l.name),
+    ),
+    trail: trail.filter(
+      (t) => t.type === "alpine_trail" && t.include && t.season !== "summer",
+    ),
+  };
+}
+
+const bigWhiteDate = (text) =>
+  text.match(/Last Updated:\s*<strong>(\w+ \d+\w*, 20\d\d)/i)?.[1];
+
 export const sources = [
+  rockies("fernie", "Fernie Alpine Resort", "skifernie.com", {
+    "Mighty Moose Platter": "Mighty Moose",
+  }),
+  rockies("kicking-horse", "Kicking Horse Resort", "kickinghorseresort.com", {
+    "T2 North": "T2 North Ridge",
+    "Jelly Bean Surface Lift": "Jelly Bean",
+    // The report divides these ridges into faces. None has its own map feature.
+    "T1 South": null,
+    "T1 North": null,
+    "CPR Ridge S.": null,
+    "CPR Ridge N.": null,
+    "Redempt. Rid. S.": null,
+    "Redempt. Rid. N.": null,
+    "Middle Ridge S.": null,
+    "Middle Ridge N.": null,
+    // Ozone is mapped only as a peak. White Wall has no mapped run.
+    Ozone: null,
+    "White Wall": null,
+  }),
+  {
+    slug: "panorama",
+    aliases: { "Campbell's Canyon": "Cambell's Canyon" },
+    name: "Panorama Mountain Resort",
+    url: "https://www.panoramaresort.com/panorama-today/daily-snow-report",
+    updated: /Last published\s+\d+:\d+\s*[ap]m\s+(\d+\s+\w+,?\s+20\d\d)/i,
+    read(text) {
+      return onPage(text, (page) =>
+        [...page.querySelectorAll("#lifts-info tr, #trails-info tr")].flatMap(
+          (row) => {
+            const name = row.querySelector("td")?.textContent,
+              status = row.querySelector(".label")?.textContent;
+            if (!name || !status || /Snowcat/i.test(name)) return [];
+            return {
+              kind: row.closest("#lifts-info") ? "lift" : "trail",
+              name: tidy(name),
+              open: /race in progress/i.test(status) ? false : wording(status),
+              groomed: !!row.querySelector(".groomed-icon"),
+            };
+          },
+        ),
+      );
+    },
+  },
+  {
+    slug: "silver-star",
+    aliases: {
+      "Home Run Tee Bar": "Home Run Tee",
+      "Cloud 9": "Cloud Nine",
+      "Russty Whistle": "Rusty Whistle",
+      "Spruce Meadow": "Spruce Meadows",
+    },
+    name: "Silver Star Mountain Resort",
+    page: "https://www.skisilverstar.com/the-mountain/weather-conditions/lift-trail-status/",
+    url: "https://api.skisilverstar.com/api/v1/dor/lift-trail-report",
+    // The public site reads this JSON directly. The API robots URL redirects to the homepage.
+    invited: true,
+    updated(text) {
+      const { lift, trail } = silverStarAlpine(text);
+      const latest = Math.max(
+        ...[...lift, ...trail].map((row) => Number(row.updated) || 0),
+      );
+      return latest
+        ? localDate(new Date(latest * 1000), "America/Vancouver")
+        : null;
+    },
+    read(text) {
+      const { lift, trail } = silverStarAlpine(text);
+      return [
+        ...lift.map((l) => ({
+          kind: "lift",
+          name: l.name,
+          open: word(l.status),
+        })),
+        ...trail.map((t) => ({
+          kind: "trail",
+          name: t.name,
+          open: word(t.status),
+          groomed: /^groomed_/.test(t.groom_status),
+        })),
+      ];
+    },
+  },
+  {
+    slug: "big-white",
+    aliases: {
+      "Snow Ghost Express 6 Pack": "Snow Ghost Express",
+      "Lower Gem Lift": "Lower Gem Lift Line",
+      "Upper Gem Lift": "Upper Gem Lift Line",
+    },
+    name: "Big White Ski Resort",
+    url: "https://www.bigwhite.com/mountain-conditions/lift-status-hours",
+    also: { trails: "https://www.bigwhite.com/grooming-report" },
+    updated: bigWhiteDate,
+    read(text, { trails }) {
+      const lifts = readStatus(text, {
+        groups: [
+          {
+            kind: "lift",
+            rows: ".panel .open_icon, .panel .closed_icon",
+            name: "strong",
+            clean: /\s*\(free access\)/i,
+            open: ".open_icon",
+            closed: ".closed_icon",
+          },
+        ],
+      }).filter((l) => !/tube park|beginner area lifts/i.test(l.name));
+      if (
+        !trails ||
+        !bigWhiteDate(text) ||
+        bigWhiteDate(text) !== bigWhiteDate(trails)
+      )
+        return lifts;
+      const runs = onPage(trails, (page) =>
+        [...page.querySelectorAll(".run-line")].flatMap((row) => {
+          const title = row.querySelector(".run-name"),
+            label = row
+              .querySelector(
+                'img[alt="Open"],img[alt="Open and Groomed"],img[alt="Closed"]',
+              )
+              ?.getAttribute("alt");
+          if (!title || !label) return [];
+          for (const note of title.querySelectorAll("div")) note.remove();
+          return {
+            kind: "trail",
+            name: tidy(title.textContent),
+            open: wording(label),
+            groomed: label === "Open and Groomed",
+          };
+        }),
+      );
+      return lifts.concat(runs);
+    },
+  },
+  {
+    slug: "revelstoke",
+    name: "Revelstoke Mountain Resort",
+    url: "https://www.revelstokemountainresort.com/mountain/conditions/lifts-grooming/",
+    updated: (text) =>
+      text.match(/lifts-runs__timestamp[^]*?(20\d\d-\d\d-\d\d)/)?.[1],
+    read(text) {
+      const rows = readStatus(text, {
+        groups: [
+          {
+            kind: "lift",
+            rows: ".lifts-runs__header:has(.lift-status)",
+            name: "h2",
+            open: ".lift-status--open",
+            closed: ".lift-status--closed",
+          },
+          {
+            kind: "trail",
+            rows: ".lifts-runs__table tr",
+            name: ".run-name",
+            open: ".run-status--open",
+            closed: ".run-status--closed",
+            groomed: ".run-status--groomed",
+          },
+        ],
+      });
+      // Each elevation band reports independently. An uncertain or conflicting
+      // section cannot establish an opening or grooming of the entire run.
+      const runs = new Map();
+      for (const row of rows.filter((r) => r.kind === "trail")) {
+        const previous = runs.get(row.name);
+        if (previous) {
+          if (previous.open !== row.open) previous.open = null;
+          previous.groomed &&= row.groomed;
+        } else runs.set(row.name, row);
+      }
+      return [...rows.filter((r) => r.kind === "lift"), ...runs.values()];
+    },
+  },
+
   // Vermont
   {
     slug: "smugglers-notch",

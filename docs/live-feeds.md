@@ -55,12 +55,14 @@ The function never answers 403 or 404, because the distribution replaces those w
 - **IDs:** the keys are feature IDs from the map. A lift that is missing, or a trail in `unreportedTrails`, has no status. Words such as "on hold", "scheduled" and "open Friday" are not a status either, so most lifts have none before opening time. For a report with day and night columns, the answer holds the day.
 - **`openParks`** lists mapped trail IDs with an explicit open park or pipe report. A park needs a matching name or reviewed alias in a park row. An open alpine trail with the same name cannot open the park. Closed and unreported parks use the usual trail lists. Older snapshots without this field cannot establish an opening.
 - **`parkCounts`** gives optional counts by park ID. Mountain Powder supplies a `total` per park. Its default zero also appears on runs without a report, so only positive totals are shown. Boyne reports open `jumps` and `jibs`, including explicit zeroes. The map can also read `rails`, `halfpipes` and `superpipes` when supplied. A missing field is unknown. Resort-wide totals, park size labels, illustrative models and community pins never supply a count.
-- **Runs in sections:** where the map keeps a run whole and the report splits it, the run has a status only when all its sections share one, and the map has none of those sections by itself.
+- **Runs in sections:** where the map keeps a run whole and the report splits it, the run has a status only when all its sections share one, and the map has none of those sections by itself. Revelstoke repeats run names by elevation band. Conflicting or unknown openings leave the run unreported. Every band must report grooming for the run to count as groomed.
 - **`reportedOn`** is the date that the report gives. Many sources give none, and the map then says "undated report". A page left over from last season would look the same, so compare undated sources with the resort's home page before the season starts.
 - **`groomedTrails`** is missing when the report marks no run as groomed, because many reports leave grooming out.
 - **`snow`** is in centimetres. `baseMax_cm` is the upper end of a range. A reported base of zero counts as not reported.
 - **`resortNotes`** quotes at most two short parts of the resort's own words. Always show them with the link to the report.
 - **`previousDay.snapshots`** are the oldest first. The one nearest to 8:30, 12:30, 15:30 and 19:30 at the resort has a `moment`: `opening`, `midday`, `endOfDay` or `night`.
+
+[Fernie and Kicking Horse](../pipeline/live/ops/rockies.mjs) publish separate lift, bowl and grooming updates. The parser reads literal values from the snow report iframe without executing its scripts. It uses bowl status and grooming only when each update matches the lift report date. A grooming checkmark alone never establishes that a run is open. [Big White](../pipeline/live/ops/sources.mjs) also requires matching dates, but its grooming page gives explicit opening status for each run.
 
 Reports stay out of this repository and out of its licenses.
 
@@ -87,7 +89,7 @@ A run reads each page once and writes `<slug>.json` for each mountain, and `inde
 4. Website terms do not decide whether a source is wired. This is a decision of the project's owner from 29 December 2026. Record what the terms say in the basis, and honor every request to stop.
 5. Record the verdict in [providers.json](../pipeline/live/ops/providers.json). Only providers with the status `wired` are contacted.
 
-One exception to robots.txt: Snowbird and Mt. Bachelor offer tables to programs on their report pages, at an address whose robots.txt only leads to their home page. Those sources are marked `invited`.
+The [reader](../pipeline/live/ops/polite.mjs) skips the robots.txt check for addresses marked `invited`. These include the tables offered to programs by Snowbird and Mt. Bachelor and the public JSON API that Silver Star’s lift and trail page loads. Each host redirects robots.txt to a home page. The exception applies only to the listed addresses and does not follow redirects.
 
 ## Stop reading a resort
 
@@ -114,7 +116,7 @@ Checked 2026-12-29.
 
 ### Allowed and wired
 
-155 mapped mountains.
+161 mapped mountains.
 
 | Provider | Mountains | Basis | Terms | Ask |
 | --- | --- | --- | --- | --- |
@@ -200,7 +202,7 @@ Checked 2026-12-29.
 | Mt. Bachelor (POWDR) | mt-bachelor | The report page offers these addresses to programs. The website terms restrict automated reading. Only facts are kept. | [Terms](https://www.powdr.com/terms/) | [Contact](https://www.mtbachelor.com/culture/community/contact-us/) |
 | Boyne Resorts | big-sky, loon, pleasant-mountain, sugarloaf, sunday-river | The report page is public and robots.txt allows it. The website terms restrict automated reading or reuse. Only facts and a short, credited excerpt are kept. | [Terms](https://www.boyneresorts.com/terms-and-conditions) | [Contact](https://www.boyneresorts.com/) |
 | Killington and Pico | killington, pico | The report page is public and robots.txt allows it. The website terms restrict automated reading or reuse. Only facts and a short, credited excerpt are kept. | [Terms](https://picomountain.com/terms-of-use) | [Contact](https://picomountain.com/media-contact) |
-| Resorts of the Canadian Rockies | station-touristique-stoneham | The report page is public and robots.txt allows it. The website terms restrict automated reading or reuse. Only facts and a short, credited excerpt are kept. | [Terms](https://skircr.com/legal/privacy-policy/) | [Contact](https://mont-sainte-anne.com/nous-joindre/) |
+| Resorts of the Canadian Rockies | station-touristique-stoneham, fernie, kicking-horse | The report page is public and robots.txt allows it. The website terms restrict automated reading or reuse. Only facts and a short, credited excerpt are kept. | [Terms](https://skircr.com/legal/privacy-policy/) | [Contact](https://mont-sainte-anne.com/nous-joindre/) |
 | Elk Mountain Ski Resort | elk-mountain | The report page is public and robots.txt allows it. The website terms restrict automated reading or reuse. Only facts and a short, credited excerpt are kept. | [Terms](https://www.elkskier.com/terms-and-conditions/) | [Contact](https://www.elkskier.com/contact-us/) |
 | Ski Sundown | ski-sundown | The report page is public and robots.txt allows it. The website terms restrict automated reading or reuse. Only facts and a short, credited excerpt are kept. | [Terms](https://skisundown.com/terms-conditions/) | [Contact](https://skisundown.com/contact-us/) |
 | Winterplace Ski Resort | winterplace | The report page is public and robots.txt allows it. The website terms restrict automated reading or reuse. Only facts and a short, credited excerpt are kept. | [Terms](https://winterplace.com/terms-conditions) | [Contact](https://winterplace.com/contact-us) |
@@ -236,6 +238,10 @@ Checked 2026-12-29.
 | Powder Mountain Ski Resort | powder-mountain | The public mountain report displays lift and trail status without a login. Only facts are kept. The website terms restrict reuse. | [Terms](https://powdermountain.com/termsofuse) | [Contact](https://powdermountain.com/contact) |
 | Snowbasin Resort | snowbasin | The public mountain report displays lift and trail status without a login. Only facts are kept. | None found | [Contact](https://www.snowbasin.com/about/contact-us/) |
 | Sun Valley - Bald Mountain | sun-valley | The public mountain report displays lift and trail status without a login. Only facts are kept. | None found | [Contact](https://www.sunvalley.com/) |
+| Panorama Mountain Resort | panorama | The daily snow report lists lift and trail status separately. | None found | [Contact](https://www.panoramaresort.com/) |
+| Silver Star Mountain Resort | silver-star | The resort publishes a public JSON lift and trail report for its website. | None found | [Contact](https://www.skisilverstar.com/) |
+| Big White Ski Resort | big-white | Public lift icons and run status labels on the grooming report. | None found | [Contact](https://www.bigwhite.com/) |
+| Revelstoke Mountain Resort | revelstoke | The public lifts and grooming report lists chairs, trail sections and grooming. | None found | [Contact](https://www.revelstokemountainresort.com/) |
 
 ### Allowed only with a key or an agreement
 

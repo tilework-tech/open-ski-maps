@@ -1,0 +1,20 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Big White Ski Resort",
+  "slug": "big-white",
+  "region": "Thompson Okanagan",
+  "state": "British Columbia",
+  "country": "CA",
+  "center": [
+    49.7341,
+    -118.9316
+  ],
+  "website": "https://www.bigwhite.com/",
+  "timezone": "America/Vancouver",
+  "lifts": {
+    "269444360": null
+  },
+  "lodges": {
+    "Snowy Creek Lodge": null
+  }
+}

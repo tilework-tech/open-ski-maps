@@ -1,0 +1,41 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Panorama Mountain Resort",
+  "slug": "panorama",
+  "region": "Kootenay Rockies",
+  "state": "British Columbia",
+  "country": "CA",
+  "center": [
+    50.4428,
+    -116.2132
+  ],
+  "website": "https://www.panoramaresort.com/",
+  "timezone": "America/Edmonton",
+  "lodges": {
+    "Toby Creek Lodge": null,
+    "Taynton Lodge": null,
+    "Summit Lodge": null,
+    "1000 Peaks Lodge": null,
+    "Greywolf Golf Clubhouse": null
+  },
+  "areas": [
+    {
+      "name": "Village",
+      "place": "Ski Tip Lodge"
+    },
+    {
+      "name": "Summit Hut",
+      "coordinates": [
+        50.432459,
+        -116.204867
+      ]
+    },
+    {
+      "name": "Elkhorn Cabin",
+      "coordinates": [
+        50.4366833,
+        -116.2204409
+      ]
+    }
+  ]
+}

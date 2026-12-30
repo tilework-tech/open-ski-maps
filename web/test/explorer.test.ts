@@ -98,7 +98,7 @@ const byRegion = {
   'Prince Edward Island': 'mark-arendz-provincial-ski-park-at-brookvale',
   'Newfoundland and Labrador': 'marble-mountain northern-lights-ski-club smokey-mountain-ski-club white-hills',
   Alberta: 'banff-sunshine lake-louise',
-  'British Columbia': 'sun-peaks whistler-blackcomb',
+  'British Columbia': 'big-white fernie kicking-horse panorama revelstoke silver-star sun-peaks whistler-blackcomb',
 }
 test('regions hold all live maps between them', () => {
   expect(Object.values(regions)).toEqual(Object.keys(byRegion))
@@ -107,8 +107,8 @@ test('regions hold all live maps between them', () => {
     expect(live.map((m) => m.slug).sort()).toEqual(byRegion[name as keyof typeof byRegion].split(' '))
   }
   const listed = Object.values(byRegion).flatMap((slugs) => slugs.split(' '))
-  expect(listed).toHaveLength(314)
-  expect(selectMountains(MountainRegistry, { status: 'live' })).toHaveLength(314)
+  expect(listed).toHaveLength(320)
+  expect(selectMountains(MountainRegistry, { status: 'live' })).toHaveLength(320)
 })
 test('the site speaks of mountains everywhere, not of one coast', () => {
   for (const file of ['README.md', 'web/index.html', 'web/src/main.ts', 'web/docs.md', 'pack.schema.json'])
@@ -129,7 +129,7 @@ test('the table finds a mountain by its state or province, with or without accen
   expect(found('montana')).toEqual(['big-sky'])
   expect(found('idaho')).toEqual(['sun-valley'])
   expect(found('wyoming')).toEqual(['jackson-hole'])
-  expect(found('british columbia').sort()).toEqual(['sun-peaks', 'whistler-blackcomb'])
+  expect(found('british columbia').sort()).toEqual(byRegion['British Columbia'].split(' '))
   expect(found('val saint-come')).toEqual(['station-touristique-val-saint-come'])
 })
 test.each([

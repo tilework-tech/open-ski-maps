@@ -1,0 +1,27 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Kicking Horse Resort",
+  "slug": "kicking-horse",
+  "region": "Kootenay Rockies",
+  "state": "British Columbia",
+  "country": "CA",
+  "center": [
+    51.2849,
+    -117.0716
+  ],
+  "website": "https://kickinghorseresort.com/",
+  "timezone": "America/Edmonton",
+  "lifts": {
+    "1483302018": {
+      "name": "Jelly Bean"
+    }
+  },
+  "lodges": {
+    "172464312": {
+      "name": "Eagle's Eye"
+    },
+    "172464313": {
+      "name": "Heaven's Door Yurt cafe"
+    }
+  }
+}

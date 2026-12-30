@@ -1,0 +1,3 @@
+[
+{"id":"panorama-terrain","targetType":"lift","targetId":"31290854","title":"Limits of the terrain map","body":"1 m lidar covers 41.1% of this map. The 30 m ground model used elsewhere can miss cliffs and gullies. This map shows no cliff flags.","category":"hazard","author":"Open Ski Maps","createdAt":"2026-12-29T23:56:00Z"}
+]

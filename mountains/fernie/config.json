@@ -1,0 +1,20 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Fernie Alpine Resort",
+  "slug": "fernie",
+  "region": "Kootenay Rockies",
+  "state": "British Columbia",
+  "country": "CA",
+  "center": [
+    49.457,
+    -115.1062
+  ],
+  "website": "https://skifernie.com/",
+  "timezone": "America/Edmonton",
+  "lodges": {
+    "222375350": {
+      "name": "Lost Boys Cafe"
+    },
+    "Cornerstone Lodge": null
+  }
+}

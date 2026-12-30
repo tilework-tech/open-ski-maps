@@ -625,10 +625,6 @@ export function buildLayers({
       point,
       url: /^https?:/.test(t.website ?? "") ? t.website : undefined,
       amenities: amenities.length ? amenities : undefined,
-      busyness: {
-        from: 8,
-        typical: [0.2, 0.27, 0.24, 0.42, 0.66, 0.62, 0.38, 0.29, 0.2],
-      },
     });
     if (feature) lodges.push(omit(feature));
   }

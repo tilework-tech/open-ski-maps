@@ -1,0 +1,280 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "revelstoke-british-columbia",
+  "slug": "revelstoke",
+  "name": "Revelstoke Mountain Resort",
+  "region": "Kootenay Rockies",
+  "state": "British Columbia",
+  "country": "CA",
+  "website": "https://www.revelstokemountainresort.com/",
+  "center": [
+    50.9687,
+    -118.1255
+  ],
+  "bounds": [
+    -118.18244,
+    50.93274,
+    -118.06856,
+    51.00466
+  ],
+  "timezone": "America/Vancouver",
+  "projection": {
+    "origin": [
+      50.9687,
+      -118.1255
+    ],
+    "metersPerDegree": [
+      111248.7,
+      70244.9
+    ]
+  },
+  "radius_m": 4000,
+  "elevation": {
+    "summit_m": 2358,
+    "base_m": 513
+  },
+  "stats": {
+    "lifts": 7,
+    "trails": 82,
+    "vertical_m": 1845,
+    "trailLength_km": 92,
+    "easy": 17,
+    "intermediate": 31,
+    "advanced": 27,
+    "expert": 7,
+    "glades": 12,
+    "lit": 0,
+    "longestRun_m": 8308
+  },
+  "nightSkiing": {
+    "available": null
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 801,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 2048,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 801,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 0.9953
+    },
+    "navigation": {
+      "file": "navigation.bin",
+      "size": 801,
+      "type": "uint8",
+      "planes": 2
+    }
+  },
+  "areas": [
+    {
+      "name": "Mount Mackenzie",
+      "point": [
+        2537,
+        540
+      ]
+    },
+    {
+      "name": "Sub Peak",
+      "point": [
+        1836,
+        545
+      ]
+    },
+    {
+      "name": "Revelation Lodge",
+      "point": [
+        -1748,
+        1581
+      ]
+    },
+    {
+      "name": "Mackenzie Outpost",
+      "point": [
+        -107,
+        -47
+      ]
+    },
+    {
+      "name": "The Ripper",
+      "point": [
+        1583,
+        -506
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Revelstoke Mountain Resort",
+      "icon": "peak",
+      "target": [
+        935,
+        445
+      ],
+      "elevation_m": 1657,
+      "eye": [
+        -5126,
+        1589,
+        -111
+      ],
+      "width_m": 5320
+    },
+    {
+      "name": "Revelation Lodge",
+      "icon": "camera",
+      "target": [
+        -1568,
+        1585
+      ],
+      "eye": [
+        -1150,
+        520,
+        -25
+      ],
+      "labels": [
+        "172813803",
+        "101303267",
+        "481720772"
+      ],
+      "readout": [
+        -1748,
+        1581
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        600,
+        -2200
+      ],
+      "eye": [
+        -94,
+        900,
+        -1497
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        -64,
+        3
+      ],
+      "eye": [
+        0,
+        8868,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 5763
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        50.96261,
+        -118.09256
+      ],
+      "elevation_m": 2358
+    },
+    "base": {
+      "coordinates": [
+        50.95831,
+        -118.16311
+      ],
+      "elevation_m": 513
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Lidar from NRCan HRDEM. Contains information licensed under the Open Government Licence – Canada",
+      "url": "https://open.canada.ca/data/dataset/957782bf-847c-4644-a757-e383c0057995",
+      "license": "OGL-Canada-2.0"
+    },
+    {
+      "text": "Lidar from LidarBC. Contains information licensed under the Open Government Licence – British Columbia",
+      "url": "https://lidar.gov.bc.ca/",
+      "license": "OGL-BC-2.0"
+    },
+    {
+      "text": "Ground from NRCan MRDEM-30. Contains information licensed under the Open Government Licence – Canada",
+      "url": "https://open.canada.ca/data/en/dataset/18752265-bda3-498c-a4ba-9dfe68cb98da",
+      "license": "OGL-Canada-2.0"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS",
+      "url": "https://registry.opendata.aws/terrain-tiles/"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimates. Data Source: Environment and Climate Change Canada and NAV CANADA",
+      "url": "https://eccc-msc.github.io/open-data/en/licence/",
+      "license": "ECCC Data Services End-use Licence"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-30T00:09:07.808Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-29T23:42:50Z",
+    "elevation": [
+      "BC-Golden_UTM11_2021-1m 37%",
+      "BC-Riverine_Floodplain_UTM11_2019-1m 61%",
+      "bc_082m010_xli1m_utm11_2019 0%",
+      "bc_082l100_xli1m_utm11_2019 1%",
+      "NRCan MRDEM 30 m 0%"
+    ],
+    "warnings": []
+  },
+  "backcountry": {
+    "available": true,
+    "because": [
+      "3 mapped ski routes, up to 574 m of descent",
+      "a continuous slope of 821 m and 194 ha off the runs"
+    ]
+  },
+  "files": {
+    "weather": "weather.json",
+    "navigation": "navigation.json"
+  }
+}

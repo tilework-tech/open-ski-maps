@@ -1,0 +1,36 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Silver Star Mountain Resort",
+  "slug": "silver-star",
+  "region": "Thompson Okanagan",
+  "state": "British Columbia",
+  "country": "CA",
+  "center": [
+    50.3689,
+    -119.0452
+  ],
+  "website": "https://www.skisilverstar.com/",
+  "timezone": "America/Vancouver",
+  "lifts": {
+    "874484360": null
+  },
+  "trails": {
+    "446410174": null,
+    "874477384": null,
+    "1029179520": null,
+    "1354293682": null,
+    "1354293683": null,
+    "1354293684": null,
+    "1354293685": null,
+    "1354745681": null
+  },
+  "lodges": {
+    "66110825": {
+      "name": "Paradise Lodge"
+    },
+    "Snowbird Lodge": null
+  },
+  "skipLidar": [
+    "BC-Okanagan_2018-1m"
+  ]
+}
