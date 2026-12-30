@@ -6,7 +6,6 @@
   "region": "Ice Coast",
   "state": "Québec",
   "country": "CA",
-  "website": "https://www.montchilly.ca/",
   "center": [
     45.9147,
     -76.74629
@@ -46,8 +45,7 @@
       "name": "Bâtiment de base",
       "description": "Unnamed building above the T-bar base. Its use as the chalet is unconfirmed.",
       "dining": "A chalet snack bar is listed for the hill. Confirm its location and hours on arrival.",
-      "services": "220 chemin du Lac de la Truite · Mansfield-et-Pontefract",
-      "url": "https://www.montchilly.ca/"
+      "services": "220 chemin du Lac de la Truite · Mansfield-et-Pontefract"
     }
   },
   "places": {

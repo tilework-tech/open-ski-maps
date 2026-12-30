@@ -2,7 +2,7 @@
 "license": "ODbL-1.0",
 "source": "OpenStreetMap contributors",
 "lodges": [
-{"id":"lodge-way-402728589","name":"Bâtiment de base","point":[98,-224],"description":"Unnamed building above the T-bar base. Its use as the chalet is unconfirmed.","dining":"A chalet snack bar is listed for the hill. Confirm its location and hours on arrival.","services":"220 chemin du Lac de la Truite · Mansfield-et-Pontefract","url":"https://www.montchilly.ca/"}
+{"id":"lodge-way-402728589","name":"Bâtiment de base","point":[98,-224],"description":"Unnamed building above the T-bar base. Its use as the chalet is unconfirmed.","dining":"A chalet snack bar is listed for the hill. Confirm its location and hours on arrival.","services":"220 chemin du Lac de la Truite · Mansfield-et-Pontefract"}
 ],
 "places": [
 {"id":"station-402728574","name":"Lift landing","kind":"station","point":[-227,-42]}

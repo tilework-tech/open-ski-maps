@@ -172,6 +172,7 @@ async function render() {
       // The sandbox has no network, so its maps keep their dated snapshots.
       liveWeather: !sandbox && import.meta.env.VITE_LIVE_WEATHER !== 'false',
       weatherFeed: import.meta.env.VITE_WEATHER_FEED || undefined,
+      avalanche: !sandbox,
       openLink: sandbox && nori ? (link) => nori.open(link) : undefined,
       group: sandbox ? undefined : createGroup({ slug: mountain.slug, signal }),
       onInterest: sandbox ? undefined : ({ slug }) => analytics.track('live_updates_requested', { mountain: slug }),

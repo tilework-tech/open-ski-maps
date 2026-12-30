@@ -7,7 +7,6 @@
   "region": "Ice Coast",
   "state": "Québec",
   "country": "CA",
-  "website": "https://www.montchilly.ca/",
   "center": [
     45.9147,
     -76.74629
@@ -245,7 +244,6 @@
     ]
   },
   "files": {
-    "operations": "operations.sample.json",
     "weather": "weather.json"
   },
   "backcountry": {

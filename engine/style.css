@@ -2568,6 +2568,69 @@ a[role="button"] {
   border-radius: 14px;
   pointer-events: auto;
 }
+/* The regional avalanche forecast, in one link. */
+#avalanche {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  column-gap: 10px;
+  margin: 2px 4px 7px;
+  color: inherit;
+  text-decoration: none;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 17px;
+  animation: arrive 0.25s;
+}
+@keyframes arrive {
+  from {
+    opacity: 0;
+  }
+}
+#avalanche b {
+  display: inline-grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  outline: 1px solid #ffffff59;
+  background: #ffffff1f;
+  font-size: 11px;
+}
+#avalanche > b {
+  grid-row: span 3;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  font-size: 19px;
+}
+#avalanche strong {
+  font-size: 13px;
+}
+#avalanche .bands {
+  display: flex;
+  gap: 10px;
+}
+#avalanche :is(.source, time) {
+  grid-column: 2 / -1;
+  color: #c3cce0;
+}
+#avalanche .source {
+  display: flex;
+  gap: 8px;
+}
+#avalanche em {
+  overflow: hidden;
+  font-style: normal;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#avalanche u {
+  white-space: nowrap;
+  flex: none;
+  color: var(--gold);
+  text-underline-offset: 2px;
+}
 #terrain .chips {
   gap: 4px;
 }
@@ -2604,6 +2667,10 @@ a[role="button"] {
   align-items: center;
   gap: 5px;
 }
+#terrain small i {
+  display: inline;
+  font-style: normal;
+}
 #terrain .patch {
   width: 11px;
   height: 11px;
@@ -2633,6 +2700,35 @@ a[role="button"] {
     max-width: 86cqw;
   }
 }
+/* A low window leaves the bar no room beneath the report, only beside it. */
+@container ski (min-width: 881px) and (max-width: 1180px) and (min-height: 611px) and (max-height: 800px) {
+  #terrain {
+    left: calc(var(--pad) + 296px);
+    right: calc(var(--pad) + 62px);
+    max-width: none;
+    transform: none;
+  }
+}
+@container ski (max-width: 700px) {
+  #avalanche > b {
+    grid-row: span 2;
+  }
+  #avalanche .bands {
+    grid-column: 2 / -1;
+    flex-wrap: wrap;
+    row-gap: 0;
+  }
+  #avalanche strong:has(+ .bands:empty) {
+    grid-row: span 2;
+  }
+  #avalanche :is(.source, time) {
+    grid-column: 1 / -1;
+    font-size: 10.5px;
+  }
+  #avalanche .source {
+    justify-content: space-between;
+  }
+}
 @container ski (max-width: 700px) and (min-height: 611px) {
   #terrain {
     left: 0;
@@ -2644,14 +2740,40 @@ a[role="button"] {
   }
 }
 @container ski (max-height: 610px) and (orientation: landscape) {
-  /* Above the readout and the map buttons, which share one row here. */
+  /* Between the map buttons and the clock, beside the report and the readout.
+     Its key folds away. */
   #terrain {
-    bottom: calc(var(--dock) + 62px);
-    max-width: 74cqw;
+    bottom: calc(var(--dock) + 8px);
+    left: calc(var(--pad) + 258px);
+    right: var(--pad);
+    max-width: 560px;
+    transform: none;
     padding: 4px;
+  }
+  .past #terrain {
+    display: none;
+  }
+  .strip {
+    display: flex;
+    gap: 4px;
+  }
+  #terrain .chips {
+    flex: 1;
   }
   #terrain button {
     height: 30px;
+  }
+  #terrain #explain {
+    display: block;
+    flex: none;
+    color: var(--gold);
+  }
+  #terrain:not(.explained) #meaning {
+    display: none;
+  }
+  #avalanche {
+    margin: 0 4px 3px;
+    line-height: 15px;
   }
   #terrain p {
     gap: 1px 10px;
@@ -3028,6 +3150,36 @@ a[role="button"] {
     display: flex;
     flex-direction: column-reverse;
   }
+  /* The forecast comes first: the rating, its bands and a way to the full one.
+     Key adds who issued it and when. */
+  #avalanche {
+    order: 1;
+    margin: 6px 10px 3px;
+    column-gap: 8px;
+    line-height: 16px;
+  }
+  #terrain:not(.explained)
+    :is(#avalanche time, .bands:not(:empty) + .source em) {
+    display: none;
+  }
+  #terrain:not(.explained) .source {
+    display: contents;
+  }
+  #terrain:not(.explained) .bands:not(:empty) {
+    grid-column: 2;
+    flex-wrap: nowrap;
+    gap: 7px;
+    font-size: 10.5px;
+  }
+  #avalanche .bands span {
+    gap: 3px;
+  }
+  #terrain:not(.explained) .bands:empty {
+    display: none;
+  }
+  #terrain:not(.explained) #avalanche strong {
+    grid-area: 1 / 2 / 2 / -1;
+  }
   #terrain:not(.explained) #meaning {
     display: none;
   }
@@ -3296,5 +3448,15 @@ a[role="button"] {
     left: auto;
     transform: none;
     max-width: calc(100% - 150px);
+  }
+}
+@container ski (max-width: 375px) and (orientation: portrait) {
+  #terrain:not(.explained) #avalanche {
+    margin-inline: 8px;
+    column-gap: 6px;
+  }
+  #terrain:not(.explained) .bands:not(:empty) {
+    gap: 5px;
+    letter-spacing: -0.2px;
   }
 }

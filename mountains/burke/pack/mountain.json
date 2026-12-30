@@ -255,7 +255,6 @@
     "warnings": []
   },
   "files": {
-    "operations": "operations.sample.json",
     "weather": "weather.json",
     "navigation": "navigation.json"
   },

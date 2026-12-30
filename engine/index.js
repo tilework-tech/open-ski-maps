@@ -1,7 +1,9 @@
 import "./fonts.css";
 import css from "./style.css?inline";
+import { fetchForecast, forecastAt } from "./avalanche.js";
 import { preparer } from "./background.js";
 import { conditions as weatherFor } from "./conditions.js";
+import { forecastCard } from "./forecast-card.js";
 import { hud } from "./hud.js";
 import { icon } from "./icons.js";
 import { inspection } from "./inspect.js";
@@ -58,6 +60,9 @@ const defaults = {
   corridors: true,
   density: true,
 };
+
+/** How long live weather and avalanche forecasts stand before the next look. */
+const REFRESH = 900000;
 
 /**
  * Draw one mountain in `container`, which needs a height. `source` is a pack
@@ -343,6 +348,8 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
     ui.fadeEdges($("#terrain .chips"));
     $("#explain").onclick = () => explain(!bar.classList.contains("explained"));
   }
+  const danger = forecastCard(weather);
+  bar.prepend(danger.card);
   for (const el of $$("[data-icon]"))
     el.insertAdjacentHTML("afterbegin", icon(el.dataset.icon));
   function statusHelp() {
@@ -390,15 +397,17 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
     openLink: options.openLink,
     gl,
   });
-  // Credits are links too, so they follow the host's rule for leaving the page.
+  // Sources and credits are links too, so they follow the host's rule for leaving the page.
   function leave(a) {
     if (options.openLink)
       a.onclick = (e) => {
         e.preventDefault();
+        if (!a.href) return;
         options.openLink(a.href);
       };
   }
-  $$("#credits a").forEach(leave);
+  $$("#notes a").forEach(leave);
+  leave(danger.card);
   const report = weatherReport({
     ui,
     state,
@@ -545,13 +554,14 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
             ? [panel, ui.box($("#tools")), ui.box(computed ? bar : $("#areas"))]
             : [],
         alert: ui.box(warnings),
+        bar: ui.box(bar),
         w: ui.width(),
         h: ui.height(),
         sizes: new WeakMap(),
       };
       pins.forEach(sizeOf);
     }
-    const { panel, alert, w, h, phone, controls } = boxes;
+    const { panel, alert, bar: low, w, h, phone, controls } = boxes;
     const covered = (left, top, right, bottom) =>
       controls.some(
         (b) =>
@@ -588,6 +598,9 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
         top < (w < 600 ? 66 : 88) ||
         (top < panel.bottom + 5 && x - wid / 2 < panel.right + 5) ||
         (top < alert.bottom + 4 && x - wid / 2 < alert.right + 4) ||
+        (y > low.top - 5 &&
+          x - wid / 2 < low.right + 5 &&
+          x + wid / 2 > low.left - 5) ||
         x < wid / 2 + 6 ||
         x > w - wid / 2 - 6 ||
         (phone
@@ -845,7 +858,15 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
     remeasure();
     if (!state.offered) layers.backcountry = layers.tracks = false;
     const offmap = state.shows("routes") && !backcountry.hidden;
-    bar.hidden = !(computed && layers.backcountry);
+    askForecast();
+    danger.show(
+      layers.backcountry && !state.previous
+        ? forecastAt(forecast, new Date())
+        : null,
+    );
+    for (const el of $$("#terrain .unrated")) el.hidden = !danger.card.hidden;
+    for (const el of $$("#terrain .rated")) el.hidden = danger.card.hidden;
+    bar.hidden = !(layers.backcountry && (computed || !danger.card.hidden));
     $("#areas").hidden = !areas.length || !bar.hidden;
     const on = (key) =>
       parts.some(([part]) => part === key) ? state.shows(key) : layers[key];
@@ -873,6 +894,34 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
     $("#camera span").textContent = cameras[state.view].name;
     engine?.update();
     precipitation();
+  }
+  // The avalanche forecast is only asked for once Backcountry opens.
+  let forecast = null,
+    asked = 0;
+  async function askForecast() {
+    if (!options.avalanche || !state.layers.backcountry) return;
+    if (Date.now() - asked < REFRESH) return;
+    asked = Date.now();
+    const use = (next) => {
+      forecast = next;
+      if (!signal.aborted) update(true);
+    };
+    try {
+      use(
+        await fetchForecast(mountain, {
+          signal,
+          fetch: options.fetch,
+          // The bands on the card stay if the rating did not change.
+          onRating(next) {
+            const shown = forecastAt(forecast, new Date());
+            if (shown?.level !== next.level) use(next);
+          },
+        }),
+      );
+    } catch {
+      // The last forecast stays until it expires. Look again in two minutes.
+      asked += 120000 - REFRESH;
+    }
   }
   let last;
   function read(x, z) {
@@ -1054,7 +1103,7 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
       if (!signal.aborted) conditions(true);
     };
     refresh();
-    timers.push(setInterval(refresh, 900000));
+    timers.push(setInterval(refresh, REFRESH));
   }
   cleanups.push(() => timers.forEach(clearInterval));
   return {

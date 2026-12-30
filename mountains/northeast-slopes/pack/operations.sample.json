@@ -1,6 +1,0 @@
-{
-"illustrative": true,
-"source": "Illustrative operations and waits",
-"today": {"lifts":{"759658202":{"open":true,"wait_min":1},"759658443":{"open":true,"wait_min":14},"759658819":{"open":true,"wait_min":7}},"closedTrails":["976088670","976088671","976088676","976088680","976088684","976088694"]},
-"previous": {"lifts":{"759658202":{"open":true,"wait_min":6},"759658443":{"open":true,"wait_min":3},"759658819":{"open":true,"wait_min":12}},"closedTrails":["976088672","976088677","976088681","976088707"]}
-}
