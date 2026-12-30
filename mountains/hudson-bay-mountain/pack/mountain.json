@@ -1,0 +1,276 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "hudson-bay-mountain-british-columbia",
+  "slug": "hudson-bay-mountain",
+  "name": "Hudson Bay Mountain",
+  "region": "Northern British Columbia",
+  "state": "British Columbia",
+  "country": "CA",
+  "website": "https://www.hudsonbaymountain.com/",
+  "center": [
+    54.7764,
+    -127.2403
+  ],
+  "bounds": [
+    -127.30246,
+    54.74047,
+    -127.17814,
+    54.81233
+  ],
+  "timezone": "America/Vancouver",
+  "projection": {
+    "origin": [
+      54.7764,
+      -127.2403
+    ],
+    "metersPerDegree": [
+      111320.3,
+      64349.5
+    ]
+  },
+  "radius_m": 4000,
+  "elevation": {
+    "summit_m": 1669,
+    "base_m": 1143
+  },
+  "stats": {
+    "lifts": 4,
+    "trails": 44,
+    "vertical_m": 526,
+    "trailLength_km": 44.6,
+    "easy": 20,
+    "intermediate": 14,
+    "advanced": 7,
+    "expert": 3,
+    "glades": 6,
+    "lit": 0,
+    "longestRun_m": 4318
+  },
+  "nightSkiing": {
+    "available": null
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 801,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 2048,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 801,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 0.5952
+    },
+    "navigation": {
+      "file": "navigation.bin",
+      "size": 801,
+      "type": "uint8",
+      "planes": 2
+    }
+  },
+  "areas": [
+    {
+      "name": "Panorama Lodge",
+      "point": [
+        -1847,
+        1245
+      ]
+    },
+    {
+      "name": "Skyline",
+      "point": [
+        -1324,
+        138
+      ]
+    },
+    {
+      "name": "Panorama",
+      "point": [
+        -1887,
+        344
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Hudson Bay Mountain",
+      "icon": "peak",
+      "target": [
+        -997,
+        558
+      ],
+      "elevation_m": 1469,
+      "eye": [
+        3530,
+        1612,
+        3818
+      ],
+      "width_m": 4136
+    },
+    {
+      "name": "Panorama Lodge",
+      "icon": "camera",
+      "target": [
+        -1969,
+        1113
+      ],
+      "eye": [
+        781,
+        520,
+        844
+      ],
+      "labels": [
+        "91374065",
+        "101303247",
+        "101303268"
+      ],
+      "readout": [
+        -1847,
+        1245
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        2000,
+        -1000
+      ],
+      "eye": [
+        835,
+        900,
+        -1246
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        0,
+        6
+      ],
+      "eye": [
+        0,
+        6896,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 4481
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        54.77307,
+        -127.27025
+      ],
+      "elevation_m": 1669
+    },
+    "base": {
+      "coordinates": [
+        54.77387,
+        -127.23345
+      ],
+      "elevation_m": 1143
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Forest gaps filled from ESA WorldCover 2021 v200",
+      "url": "https://esa-worldcover.org/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Lidar from NRCan HRDEM. Contains information licensed under the Open Government Licence – Canada",
+      "url": "https://open.canada.ca/data/dataset/957782bf-847c-4644-a757-e383c0057995",
+      "license": "OGL-Canada-2.0"
+    },
+    {
+      "text": "Lidar from LidarBC. Contains information licensed under the Open Government Licence – British Columbia",
+      "url": "https://lidar.gov.bc.ca/",
+      "license": "OGL-BC-2.0"
+    },
+    {
+      "text": "Ground from NRCan MRDEM-30. Contains information licensed under the Open Government Licence – Canada",
+      "url": "https://open.canada.ca/data/en/dataset/18752265-bda3-498c-a4ba-9dfe68cb98da",
+      "license": "OGL-Canada-2.0"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS · Canadian terrain contains information licensed under the Open Government Licence – Canada",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "OGL-Canada-2.0"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimates. Data Source: Environment and Climate Change Canada and NAV CANADA",
+      "url": "https://eccc-msc.github.io/open-data/en/licence/",
+      "license": "ECCC Data Services End-use Licence"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-30T02:03:06.972Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-30T01:46:32Z",
+    "elevation": [
+      "BC-Riverine_Floodplain_UTM09_2019-1m 17%",
+      "BC-BCTS_Skeena_Babine_BCAlbers_2018-1m 43%",
+      "bc_093l084_xli1m_utm09_2019 0%",
+      "bc_093l075_xli1m_utm09_2018 0%",
+      "bc_093l074_xli1m_utm09_2018 0%",
+      "bc_093l084_xli1m_utm09_2018 0%",
+      "NRCan MRDEM 30 m 40%"
+    ],
+    "warnings": [
+      "3.5% of the forest map comes from ESA WorldCover, because Meta canopy data is missing there",
+      "1 m lidar covers 60% of the map, so some cliff flags are missing"
+    ]
+  },
+  "backcountry": {
+    "available": true,
+    "because": [
+      "a continuous slope of 445 m and 158 ha off the runs"
+    ]
+  },
+  "files": {
+    "weather": "weather.json",
+    "navigation": "navigation.json"
+  }
+}

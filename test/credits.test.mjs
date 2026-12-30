@@ -50,7 +50,7 @@ test("the Interior maps credit the provincial lidar they use", () => {
   }
 });
 test("US maps credit USGS, and Canadian maps credit Canada or Québec instead", () => {
-  assert.equal(canadian.length, 137);
+  assert.equal(canadian.length, 142);
   for (const m of mountains)
     if (m.country === "US") assert.match(text(m), /USGS/, m.slug);
     else {
@@ -159,6 +159,7 @@ test("the builder credits the survey that measured the ground", () => {
   assert.doesNotMatch(list("CA", []), /lidar/i);
   assert.match(list("US", []), /National Weather Service/);
   assert.match(list("US", []), /Terrain Tiles.*Public domain/);
+  assert.match(list("CA", []), /Terrain Tiles.*OGL-Canada-2\.0/);
   assert.match(list("CA", []), /Environment and Climate Change Canada/);
   assert.doesNotMatch(list("NZ", []), /Weather/);
 });

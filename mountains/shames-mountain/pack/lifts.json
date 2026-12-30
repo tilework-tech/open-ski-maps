@@ -1,0 +1,9 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"101303221","name":"Handle Tow","archetype":"surface","seats":1,"path":[[777,878],[692,776]],"surface":"rope","rise_m":18,"minutes":1,"estimated":true},
+{"id":"101303266","name":"Blue Chair","archetype":"double","seats":2,"path":[[714,888],[661,833],[594,764],[520,688],[431,596],[383,546],[313,474],[227,385],[155,310],[76,229],[5,156],[-85,63],[-153,-8],[-256,-115],[-298,-158]],"rise_m":299,"minutes":10},
+{"id":"101303270","name":"Red T-Bar","archetype":"surface","seats":2,"path":[[-483,-103],[-13,-644]],"surface":"t-bar","rise_m":157,"minutes":4.3}
+]
+}

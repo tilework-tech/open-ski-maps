@@ -2334,7 +2334,8 @@
     },
     {
       "rank": 150,
-      "status": "next",
+      "slug": "hudson-bay-mountain",
+      "status": "live",
       "name": "Hudson Bay Mountain",
       "state": "BC",
       "country": "CA",
@@ -2442,7 +2443,8 @@
     },
     {
       "rank": 157,
-      "status": "next",
+      "slug": "powder-king",
+      "status": "live",
       "name": "Powder King Mountain Resort",
       "state": "BC",
       "country": "CA",
@@ -3096,7 +3098,8 @@
     },
     {
       "rank": 199,
-      "status": "next",
+      "slug": "troll-resort",
+      "status": "live",
       "name": "Troll Resort",
       "state": "BC",
       "country": "CA",
@@ -3157,7 +3160,8 @@
     },
     {
       "rank": 203,
-      "status": "next",
+      "slug": "sasquatch",
+      "status": "live",
       "name": "Sasquatch Mountain Resort",
       "state": "BC",
       "country": "CA",
@@ -3298,7 +3302,8 @@
     },
     {
       "rank": 212,
-      "status": "next",
+      "slug": "shames-mountain",
+      "status": "live",
       "name": "Shames Mountain",
       "state": "BC",
       "country": "CA",
@@ -3592,7 +3597,8 @@
     },
     {
       "rank": 231,
-      "status": "next",
+      "slug": "bluewood",
+      "status": "live",
       "name": "Bluewood",
       "state": "WA",
       "country": "US",

@@ -1,0 +1,12 @@
+[
+  {
+    "id": "troll-resort-terrain",
+    "targetType": "lift",
+    "targetId": "101303219",
+    "title": "Limits of the terrain model",
+    "body": "Lidar covers 39% of the map. The rest uses a 30 m ground model. Cliff markers are unavailable across the map. Small cliffs and gullies can disappear between measurements.",
+    "category": "hazard",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-30T02:02:57Z"
+  }
+]

@@ -1,0 +1,19 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Shames Mountain",
+  "slug": "shames-mountain",
+  "region": "Northern British Columbia",
+  "state": "British Columbia",
+  "country": "CA",
+  "center": [
+    54.4931,
+    -128.9641
+  ],
+  "website": "https://mymountaincoop.ca/",
+  "timezone": "America/Vancouver",
+  "lodges": {
+    "90758737": {
+      "name": "Shames Day Lodge"
+    }
+  }
+}

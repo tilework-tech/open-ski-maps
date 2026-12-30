@@ -588,6 +588,12 @@ test("leaving while the workers prepare the map stops them", async (t) => {
 
 // Include dense villages and terrain whose grid does not divide into 200-cell tiles.
 const memoryMaps = [
+  "hudson-bay-mountain",
+  "powder-king",
+  "troll-resort",
+  "sasquatch",
+  "shames-mountain",
+  "bluewood",
   "northstar",
   "mt-hood-meadows",
   "timberline-lodge",

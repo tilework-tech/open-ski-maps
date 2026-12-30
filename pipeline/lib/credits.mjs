@@ -94,7 +94,15 @@ export function credits(config, stations, report, lidar) {
           text: terrainTiles.text + " · USGS 3DEP, GMTED2010 and SRTM",
           license: "Public domain (USGS)",
         }
-      : terrainTiles,
+      : config.country === "CA"
+        ? {
+            ...terrainTiles,
+            text:
+              terrainTiles.text +
+              " · Canadian terrain contains information licensed under the Open Government Licence – Canada",
+            license: "OGL-Canada-2.0",
+          }
+        : terrainTiles,
     canopyHeight,
     weather(config.country, stations.nws?.label),
     ...(config.attribution ?? []),

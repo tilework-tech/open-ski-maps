@@ -122,7 +122,7 @@ Checked 2026-12-30.
 
 ### Allowed and wired
 
-184 mapped mountains.
+188 mapped mountains.
 
 | Provider | Mountains | Basis | Terms | Ask |
 | --- | --- | --- | --- | --- |
@@ -262,6 +262,10 @@ Checked 2026-12-30.
 | 49° North Mountain Resort | 49-degrees-north | The public trail status and conditions pages need no login and robots.txt allows them. Only facts are kept. | [Terms](https://www.ski49n.com/terms) | [Contact](https://www.ski49n.com/mountain-news/details/contact-us) |
 | White Pass Ski Area | white-pass | The daily report and the lift page need no login. Robots.txt allows both. No website terms were found. The resort publishes no status for its runs. | None found | [Contact](https://skiwhitepass.com/the-mountain/contact-us) |
 | Mission Ridge Ski & Board Resort | mission-ridge | The public mountain report lists lift, trail and park status. Robots.txt allows the page. Only facts are kept. | [Terms](https://www.missionridge.com/terms-and-conditions/) | [Contact](https://www.missionridge.com/contact/) |
+| Hudson Bay Mountain | hudson-bay-mountain | Robots.txt allows the snow report. Each lift and trail has its own update date. Grooming alone does not establish an opening. No website terms were linked. | None found | [Contact](https://www.hudsonbaymountain.com/connect) |
+| Powder King Mountain Resort | powder-king | Robots.txt allows the ski report. The policy covers privacy and liability. Only explicit lift and run statuses count. | [Terms](https://www.powderking.com/mountain/policy-liability) | [Contact](https://www.powderking.com/contact/contact) |
+| Troll Resort | troll-resort | Robots.txt allows the morning report. It names lifts and a terrain park but gives no individual alpine trail status. No website terms were linked. | None found | [Contact](https://www.trollresort.com/contact) |
+| Sasquatch Mountain Resort | sasquatch | Robots.txt allows the public lift and run report loaded by the snow page. The terms restrict reproduction and require written consent for linking. The report has a separate update date. | [Terms](https://sasquatchmountain.ca/terms-conditions/) | [Contact](https://sasquatchmountain.ca/contact-sasquatch-mountain-resort/) |
 
 ### Allowed only with a key or an agreement
 
@@ -319,7 +323,7 @@ Checked 2026-12-30.
 
 ### No feed that a program can read
 
-128 mapped mountains.
+130 mapped mountains.
 
 | Provider | Mountains | Basis | Terms | Ask |
 | --- | --- | --- | --- | --- |
@@ -458,5 +462,7 @@ Checked 2026-12-30.
 | Atlantic Canada associations | – | No working website with reports was found. | None found | [Contact](https://www.skicanada.org/) |
 | Snow Operating | – | Mountain Creek, its Ice Coast resort, is listed above. | None found | [Contact](https://www.snowoperating.com/) |
 | Mt. Baker | mt-baker | The snow report lists anticipated operations, without actual opening status for each chair or run. | None found | [Contact](https://www.mtbaker.us/contact-info/) |
+| Shames Mountain | shames-mountain | The snow report lists groomed runs and general operating hours without individual lift or run opening statuses. | None found | [Contact](https://mymountaincoop.ca/contact/get-in-touch/) |
+| Bluewood | bluewood | The mountain report gives snow conditions without individual lift or trail opening statuses. The published policy covers privacy. | [Terms](https://bluewood.com/privacy) | [Contact](https://bluewood.com/contact) |
 
 <!-- coverage: end -->

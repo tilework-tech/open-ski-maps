@@ -1,0 +1,290 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "troll-resort-british-columbia",
+  "slug": "troll-resort",
+  "name": "Troll Resort",
+  "region": "Cariboo",
+  "state": "British Columbia",
+  "country": "CA",
+  "website": "https://www.trollresort.com/",
+  "center": [
+    53.077,
+    -121.9435
+  ],
+  "bounds": [
+    -121.98826,
+    53.05004,
+    -121.89874,
+    53.10396
+  ],
+  "timezone": "America/Vancouver",
+  "projection": {
+    "origin": [
+      53.077,
+      -121.9435
+    ],
+    "metersPerDegree": [
+      111288.7,
+      67017.7
+    ]
+  },
+  "radius_m": 3000,
+  "elevation": {
+    "summit_m": 1526,
+    "base_m": 1012
+  },
+  "stats": {
+    "lifts": 5,
+    "trails": 38,
+    "vertical_m": 514,
+    "trailLength_km": 34.9,
+    "easy": 4,
+    "intermediate": 11,
+    "advanced": 22,
+    "expert": 0,
+    "glades": 11,
+    "lit": 0,
+    "longestRun_m": 4203
+  },
+  "nightSkiing": {
+    "available": null
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 601,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 1536,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 30,
+      "cliffs": false,
+      "lidarShare": 0.3945
+    },
+    "navigation": {
+      "file": "navigation.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2
+    }
+  },
+  "areas": [
+    {
+      "name": "Main Day Lodge",
+      "point": [
+        92,
+        1188
+      ]
+    },
+    {
+      "name": "Black",
+      "point": [
+        -1369,
+        1220
+      ]
+    },
+    {
+      "name": "Silver Lift",
+      "point": [
+        -82,
+        -1163
+      ]
+    },
+    {
+      "name": "Blue",
+      "point": [
+        319,
+        411
+      ]
+    },
+    {
+      "name": "Yellow",
+      "point": [
+        -1,
+        797
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Troll Resort",
+      "icon": "peak",
+      "target": [
+        25,
+        -120
+      ],
+      "elevation_m": 1331,
+      "eye": [
+        531,
+        1019,
+        3245
+      ],
+      "width_m": 2917
+    },
+    {
+      "name": "Main Day Lodge",
+      "icon": "camera",
+      "target": [
+        63,
+        1010
+      ],
+      "eye": [
+        186,
+        520,
+        1135
+      ],
+      "labels": [
+        "192024253",
+        "101303219",
+        "101303261",
+        "101303271",
+        "1362987462"
+      ],
+      "readout": [
+        92,
+        1188
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        1000,
+        600
+      ],
+      "eye": [
+        -897,
+        900,
+        1202
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        -1,
+        5
+      ],
+      "eye": [
+        0,
+        4863,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 3160
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        53.0873,
+        -121.94453
+      ],
+      "elevation_m": 1526
+    },
+    "base": {
+      "coordinates": [
+        53.06692,
+        -121.94202
+      ],
+      "elevation_m": 1012
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Lidar from LidarBC. Contains information licensed under the Open Government Licence – British Columbia",
+      "url": "https://lidar.gov.bc.ca/",
+      "license": "OGL-BC-2.0"
+    },
+    {
+      "text": "Ground from NRCan MRDEM-30. Contains information licensed under the Open Government Licence – Canada",
+      "url": "https://open.canada.ca/data/en/dataset/18752265-bda3-498c-a4ba-9dfe68cb98da",
+      "license": "OGL-Canada-2.0"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS · Canadian terrain contains information licensed under the Open Government Licence – Canada",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "OGL-Canada-2.0"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimates. Data Source: Environment and Climate Change Canada and NAV CANADA",
+      "url": "https://eccc-msc.github.io/open-data/en/licence/",
+      "license": "ECCC Data Services End-use Licence"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-30T02:05:44.179Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-30T01:47:33Z",
+    "elevation": [
+      "bc_093h011_2_1_1_xli1m_utm10_20240608_20240609 0%",
+      "bc_093h001_3_2_3_xli1m_utm10_20240608_20240608 6%",
+      "bc_093h011_1_2_1_xli1m_utm10_20240608_20240608 2%",
+      "bc_093h001_3_2_2_xyes_8_utm10_20240608_20240608 6%",
+      "bc_093h001_4_3_1_xli1m_utm10_20240608_20240609 1%",
+      "bc_093h001_2_3_3_xli1m_utm10_20240608_20240609 0%",
+      "bc_093h001_1_4_3_xli1m_utm10_20240608_20240608 1%",
+      "bc_093h011_1_2_2_xyes_8_utm10_20240608_20240608 2%",
+      "bc_093h001_3_2_4_xli1m_utm10_20240608_20240608 6%",
+      "bc_093h001_4_1_3_xli1m_utm10_20240608_20240609 1%",
+      "bc_093h001_3_1_2_xli1m_utm10_20240608_20240608 6%",
+      "bc_093h001_3_2_1_xli1m_utm10_20240608_20240608 6%",
+      "bc_093h001_4_1_1_xli1m_utm10_20240608_20240609 1%",
+      "bc_093h001_4_3_3_xli1m_utm10_20240608_20240609 1%",
+      "bc_093h001_1_3_4_xyes_8_utm10_20240608_20240608 0%",
+      "NRCan MRDEM 30 m 61%"
+    ],
+    "warnings": [
+      "1 m lidar covers 39% of the map, so all cliff flags are missing"
+    ]
+  },
+  "backcountry": {
+    "available": true,
+    "because": [
+      "a continuous slope of 535 m and 227 ha off the runs"
+    ]
+  },
+  "files": {
+    "weather": "weather.json",
+    "navigation": "navigation.json"
+  }
+}

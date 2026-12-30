@@ -1,0 +1,17 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Powder King Mountain Resort",
+  "slug": "powder-king",
+  "region": "Northern British Columbia",
+  "state": "British Columbia",
+  "country": "CA",
+  "center": [
+    55.3694,
+    -122.6284
+  ],
+  "website": "https://www.powderking.com/",
+  "timezone": "America/Vancouver",
+  "lodges": {
+    "98243946": {}
+  }
+}

@@ -89,7 +89,7 @@ const byRegion = {
   Nevada: 'mount-rose',
   California:
     'bear-mountain bear-valley china-peak heavenly june-mountain kirkwood mammoth-mountain mt-baldy northstar palisades-tahoe sierra-at-tahoe snow-summit snow-valley-mountain-resort sugar-bowl',
-  Washington: '49-degrees-north crystal-mountain mission-ridge mt-baker mt-spokane stevens-pass summit-at-snoqualmie white-pass',
+  Washington: '49-degrees-north bluewood crystal-mountain mission-ridge mt-baker mt-spokane stevens-pass summit-at-snoqualmie white-pass',
   Oregon: 'mount-ashland mt-bachelor mt-hood-meadows timberline-lodge willamette-pass',
   Alaska: 'alyeska',
   Québec:
@@ -101,7 +101,7 @@ const byRegion = {
   'Prince Edward Island': 'mark-arendz-provincial-ski-park-at-brookvale',
   'Newfoundland and Labrador': 'marble-mountain northern-lights-ski-club smokey-mountain-ski-club white-hills',
   Alberta: 'banff-sunshine lake-louise',
-  'British Columbia': 'apex-mountain big-white cypress-mountain fernie kicking-horse kimberley mount-washington-bc panorama red-mountain revelstoke silver-star sun-peaks whistler-blackcomb whitewater',
+  'British Columbia': 'apex-mountain big-white cypress-mountain fernie hudson-bay-mountain kicking-horse kimberley mount-washington-bc panorama powder-king red-mountain revelstoke sasquatch shames-mountain silver-star sun-peaks troll-resort whistler-blackcomb whitewater',
 }
 test('regions hold all live maps between them', () => {
   expect(Object.values(regions)).toEqual(Object.keys(byRegion))
@@ -110,8 +110,8 @@ test('regions hold all live maps between them', () => {
     expect(live.map((m) => m.slug).sort()).toEqual(byRegion[name as keyof typeof byRegion].split(' '))
   }
   const listed = Object.values(byRegion).flatMap((slugs) => slugs.split(' '))
-  expect(listed).toHaveLength(350)
-  expect(selectMountains(MountainRegistry, { status: 'live' })).toHaveLength(350)
+  expect(listed).toHaveLength(356)
+  expect(selectMountains(MountainRegistry, { status: 'live' })).toHaveLength(356)
 })
 test('the site speaks of mountains everywhere, not of one coast', () => {
   for (const file of ['README.md', 'web/index.html', 'web/src/main.ts', 'web/docs.md', 'pack.schema.json'])

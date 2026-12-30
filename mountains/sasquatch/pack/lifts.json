@@ -1,0 +1,11 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"55314594","name":"Yeti Cruiser Quad","archetype":"quad","seats":4,"path":[[245,565],[217,561],[141,550],[0,529],[-114,508],[-271,483],[-404,463],[-513,446],[-639,426],[-723,415],[-736,412],[-747,410]],"rise_m":317,"minutes":7.6},
+{"id":"55314595","name":"Sasquatch Triple","archetype":"triple","seats":3,"path":[[407,497],[411,362],[413,281],[416,199],[418,117],[424,-70],[429,-241],[433,-368],[435,-437],[438,-517],[441,-628],[442,-672]],"rise_m":341,"minutes":8.3},
+{"id":"55314596","name":"Whistlepunk Double","archetype":"double","seats":2,"path":[[224,508],[208,443],[193,381],[171,293],[153,221],[138,158],[124,100],[108,36],[104,22]],"rise_m":92,"minutes":3.7,"estimated":true},
+{"id":"775141383","name":"Bigfoot Carpet Lift","archetype":"carpet","seats":1,"path":[[266,499],[240,311]],"rise_m":33,"minutes":4.6,"estimated":true},
+{"id":"1240954638","name":"Littlefoot Carpet Lift","archetype":"carpet","seats":1,"path":[[601,252],[616,168]],"rise_m":14,"minutes":2,"estimated":true}
+]
+}

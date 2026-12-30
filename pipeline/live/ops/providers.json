@@ -2335,6 +2335,51 @@
       "mountains": ["alyeska"],
       "basis": "The website answers an identified program with a bot challenge.",
       "contact": "https://www.alyeskaresort.com/contact/"
+    },
+    "hudson-bay-mountain": {
+      "name": "Hudson Bay Mountain",
+      "status": "wired",
+      "mountains": ["hudson-bay-mountain"],
+      "basis": "Robots.txt allows the snow report. Each lift and trail has its own update date. Grooming alone does not establish an opening. No website terms were linked.",
+      "contact": "https://www.hudsonbaymountain.com/connect"
+    },
+    "powder-king": {
+      "name": "Powder King Mountain Resort",
+      "status": "wired",
+      "mountains": ["powder-king"],
+      "basis": "Robots.txt allows the ski report. The policy covers privacy and liability. Only explicit lift and run statuses count.",
+      "terms": "https://www.powderking.com/mountain/policy-liability",
+      "contact": "https://www.powderking.com/contact/contact"
+    },
+    "troll-resort": {
+      "name": "Troll Resort",
+      "status": "wired",
+      "mountains": ["troll-resort"],
+      "basis": "Robots.txt allows the morning report. It names lifts and a terrain park but gives no individual alpine trail status. No website terms were linked.",
+      "contact": "https://www.trollresort.com/contact"
+    },
+    "sasquatch": {
+      "name": "Sasquatch Mountain Resort",
+      "status": "wired",
+      "mountains": ["sasquatch"],
+      "basis": "Robots.txt allows the public lift and run report loaded by the snow page. The terms restrict reproduction and require written consent for linking. The report has a separate update date.",
+      "terms": "https://sasquatchmountain.ca/terms-conditions/",
+      "contact": "https://sasquatchmountain.ca/contact-sasquatch-mountain-resort/"
+    },
+    "shames-mountain": {
+      "name": "Shames Mountain",
+      "status": "none",
+      "mountains": ["shames-mountain"],
+      "basis": "The snow report lists groomed runs and general operating hours without individual lift or run opening statuses.",
+      "contact": "https://mymountaincoop.ca/contact/get-in-touch/"
+    },
+    "bluewood": {
+      "name": "Bluewood",
+      "status": "none",
+      "mountains": ["bluewood"],
+      "basis": "The mountain report gives snow conditions without individual lift or trail opening statuses. The published policy covers privacy.",
+      "terms": "https://bluewood.com/privacy",
+      "contact": "https://bluewood.com/contact"
     }
   }
 }

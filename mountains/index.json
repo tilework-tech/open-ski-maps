@@ -6364,5 +6364,113 @@
     "backcountry": true,
     "night": true,
     "source": "https://www.missionridge.com/"
+  },
+  {
+    "slug": "hudson-bay-mountain",
+    "name": "Hudson Bay Mountain",
+    "state": "BC",
+    "region": "BC",
+    "center": [
+      -127.2403,
+      54.7764
+    ],
+    "status": "live",
+    "vertical": 1726,
+    "trails": 44,
+    "lifts": 4,
+    "glades": true,
+    "backcountry": true,
+    "night": false,
+    "source": "https://www.hudsonbaymountain.com/"
+  },
+  {
+    "slug": "powder-king",
+    "name": "Powder King Mountain Resort",
+    "state": "BC",
+    "region": "BC",
+    "center": [
+      -122.6284,
+      55.3694
+    ],
+    "status": "live",
+    "vertical": 1867,
+    "trails": 40,
+    "lifts": 3,
+    "glades": true,
+    "backcountry": true,
+    "night": false,
+    "source": "https://www.powderking.com/"
+  },
+  {
+    "slug": "troll-resort",
+    "name": "Troll Resort",
+    "state": "BC",
+    "region": "BC",
+    "center": [
+      -121.9435,
+      53.077
+    ],
+    "status": "live",
+    "vertical": 1686,
+    "trails": 38,
+    "lifts": 5,
+    "glades": true,
+    "backcountry": true,
+    "night": false,
+    "source": "https://www.trollresort.com/"
+  },
+  {
+    "slug": "sasquatch",
+    "name": "Sasquatch Mountain Resort",
+    "state": "BC",
+    "region": "BC",
+    "center": [
+      -121.9406,
+      49.3851
+    ],
+    "status": "live",
+    "vertical": 1122,
+    "trails": 37,
+    "lifts": 5,
+    "glades": true,
+    "backcountry": true,
+    "night": false,
+    "source": "https://sasquatchmountain.ca/"
+  },
+  {
+    "slug": "shames-mountain",
+    "name": "Shames Mountain",
+    "state": "BC",
+    "region": "BC",
+    "center": [
+      -128.9641,
+      54.4931
+    ],
+    "status": "live",
+    "vertical": 1450,
+    "trails": 29,
+    "lifts": 3,
+    "glades": true,
+    "backcountry": true,
+    "night": false,
+    "source": "https://mymountaincoop.ca/"
+  },
+  {
+    "slug": "bluewood",
+    "name": "Bluewood",
+    "state": "WA",
+    "region": "WA",
+    "center": [
+      -117.8548,
+      46.0761
+    ],
+    "status": "live",
+    "vertical": 1122,
+    "trails": 36,
+    "lifts": 4,
+    "glades": true,
+    "backcountry": true,
+    "night": false,
+    "source": "https://bluewood.com/"
   }
 ]

@@ -1,0 +1,261 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "powder-king-british-columbia",
+  "slug": "powder-king",
+  "name": "Powder King Mountain Resort",
+  "region": "Northern British Columbia",
+  "state": "British Columbia",
+  "country": "CA",
+  "website": "https://www.powderking.com/",
+  "center": [
+    55.3694,
+    -122.6284
+  ],
+  "bounds": [
+    -122.67572,
+    55.34245,
+    -122.58108,
+    55.39635
+  ],
+  "timezone": "America/Vancouver",
+  "projection": {
+    "origin": [
+      55.3694,
+      -122.6284
+    ],
+    "metersPerDegree": [
+      111331.2,
+      63404.8
+    ]
+  },
+  "radius_m": 3000,
+  "elevation": {
+    "summit_m": 1523,
+    "base_m": 954
+  },
+  "stats": {
+    "lifts": 3,
+    "trails": 40,
+    "vertical_m": 569,
+    "trailLength_km": 36.3,
+    "easy": 17,
+    "intermediate": 14,
+    "advanced": 9,
+    "expert": 0,
+    "glades": 0,
+    "lit": 0,
+    "longestRun_m": 5447
+  },
+  "nightSkiing": {
+    "available": null
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 601,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 1536,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 30,
+      "cliffs": false,
+      "lidarShare": 0
+    },
+    "navigation": {
+      "file": "navigation.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2
+    }
+  },
+  "areas": [
+    {
+      "name": "Powder King Peak",
+      "point": [
+        -1168,
+        1083
+      ]
+    },
+    {
+      "name": "Powder King Triple Chair",
+      "point": [
+        -140,
+        587
+      ]
+    },
+    {
+      "name": "Alpine",
+      "point": [
+        -851,
+        930
+      ]
+    },
+    {
+      "name": "Handle Tow",
+      "point": [
+        860,
+        534
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Powder King Mountain Resort",
+      "icon": "peak",
+      "target": [
+        -170,
+        320
+      ],
+      "elevation_m": 1307,
+      "eye": [
+        3571,
+        1172,
+        -1245
+      ],
+      "width_m": 3614
+    },
+    {
+      "name": "Powder King Mountain Resort",
+      "icon": "camera",
+      "target": [
+        912,
+        635
+      ],
+      "eye": [
+        1086,
+        520,
+        -379
+      ],
+      "labels": [
+        "98243946",
+        "43315253",
+        "99813529"
+      ],
+      "readout": [
+        1082,
+        576
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        -1200,
+        600
+      ],
+      "eye": [
+        1188,
+        900,
+        -916
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        -3,
+        -4
+      ],
+      "eye": [
+        0,
+        6025,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 3916
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        55.36105,
+        -122.64182
+      ],
+      "elevation_m": 1523
+    },
+    "base": {
+      "coordinates": [
+        55.36417,
+        -122.61247
+      ],
+      "elevation_m": 954
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Ground from NRCan MRDEM-30. Contains information licensed under the Open Government Licence – Canada",
+      "url": "https://open.canada.ca/data/en/dataset/18752265-bda3-498c-a4ba-9dfe68cb98da",
+      "license": "OGL-Canada-2.0"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS · Canadian terrain contains information licensed under the Open Government Licence – Canada",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "OGL-Canada-2.0"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimates. Data Source: Environment and Climate Change Canada and NAV CANADA",
+      "url": "https://eccc-msc.github.io/open-data/en/licence/",
+      "license": "ECCC Data Services End-use Licence"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-30T02:02:57.576Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-30T01:47:33Z",
+    "elevation": [
+      "NRCan MRDEM 30 m 100%"
+    ],
+    "warnings": [
+      "1 m lidar covers 0% of the map, so all cliff flags are missing"
+    ]
+  },
+  "backcountry": {
+    "available": true,
+    "because": [
+      "a continuous slope of 565 m and 115 ha off the runs"
+    ]
+  },
+  "files": {
+    "weather": "weather.json",
+    "navigation": "navigation.json"
+  }
+}

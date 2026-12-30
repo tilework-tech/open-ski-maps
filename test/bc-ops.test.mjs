@@ -220,3 +220,97 @@ test("summer and hidden updates cannot refresh Silver Star's alpine report", () 
     "2026-12-28",
   );
 });
+
+test("Hudson Bay keeps each lift's date separate from older trail updates", () => {
+  const card = (name, status, date) =>
+    `<div role="listitem"><h2>${name}</h2><h2>${status}</h2><p>Groomed Runs:</p><ul><li>Ridge</li></ul><p>Last Updated:</p><p>December ${date}, 2026 at 9 am</p></div>`;
+  const rows = report(
+    "hudson-bay-mountain",
+    card("South Chair Lift", "CLOSED", 28) +
+      card("North T-Bar", "OPEN", 29) +
+      card("North Lodge", "OPEN", 29) +
+      card("Local Terrain Park", "CLOSED", 29),
+  );
+  assert.deepEqual(
+    rows.filter((r) => r.open !== null).map((r) => [r.kind, r.name, r.open]),
+    [
+      ["lift", "North T-Bar", true],
+      ["trail", "Local Terrain Park", false],
+    ],
+  );
+  assert.ok(rows.at(-1).park);
+});
+
+test("Powder King separates split runs and does not promote a request-only tow", () => {
+  const rows = report(
+    "powder-king",
+    `<p>CHAIR LIFT - OPEN</p><h3>T - BAR - CLOSED</h3>
+    <p>HANDLE TOW (Strawberry Fields) - Request at Rental Shop</p>
+    <table><tr><td></td><td>24 Hour</td><td>48 Hour</td><td>Base</td></tr><tr><td>⬤</td><td>1 Ridge</td><td>Open But Marginal</td></tr>
+    <tr><td>⬤</td><td>2 Peak</td><td><p>Upper: CLOSED</p><p>Lower: OPEN</p></td></tr></table>`,
+  );
+  assert.ok(!rows.some((r) => r.name === "Hour"));
+  assert.deepEqual(
+    rows.filter((r) => r.open !== null).map((r) => [r.kind, r.name, r.open]),
+    [
+      ["lift", "CHAIR LIFT", true],
+      ["lift", "T - BAR", false],
+      ["trail", "Ridge", true],
+      ["trail", "Upper Peak", false],
+      ["trail", "Lower Peak", true],
+    ],
+  );
+});
+
+test("Troll applies a shared report only to the named lifts and distinguishes the park", () => {
+  const rows = report(
+    "troll-resort",
+    `<p>Red + Yellow Lifts: OPEN</p><p>Black Lift: Open Friday</p><p>Terrain Park: CLOSED</p>`,
+  );
+  assert.deepEqual(
+    rows.filter((r) => r.open !== null).map((r) => [r.kind, r.name, r.open]),
+    [
+      ["lift", "Red", true],
+      ["lift", "Yellow", true],
+      ["trail", "Terrain Park", false],
+    ],
+  );
+  assert.ok(rows.at(-1).park);
+});
+
+test("Sasquatch strips difficulty symbols, preserves grooming and refuses stale reports", () => {
+  const slug = "sasquatch",
+    text = JSON.stringify({
+      status_updated: "December 9, 2026 8:08 am",
+      lifts: [
+        {
+          lift_name: "North Chair",
+          lift_status: "closed: 🔴 Closed",
+          runs: [
+            { run_name: "◆ Steep", run_status: "open", groomed: true },
+            { run_name: "🟦 Ridge", run_status: "marginal", groomed: false },
+          ],
+        },
+      ],
+    });
+  const rows = report(slug, text);
+  assert.deepEqual(
+    rows.map((r) => [r.name, r.open]),
+    [
+      ["North Chair", false],
+      ["Steep", true],
+      ["Ridge", null],
+    ],
+  );
+  assert.ok(rows[1].groomed);
+  assert.throws(
+    () =>
+      convert(
+        { text },
+        sources.find((s) => s.slug === slug),
+        { timeZone: "America/Vancouver" },
+        new Date("2026-12-29T20:00Z"),
+      ),
+    /days old/,
+  );
+});

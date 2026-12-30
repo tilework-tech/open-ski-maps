@@ -1,0 +1,9 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"43315253","name":"Powder King Triple Chair","archetype":"triple","seats":3,"path":[[996,569],[966,569],[899,570],[813,572],[749,573],[683,574],[593,575],[484,577],[407,578],[333,579],[257,581],[198,582],[80,583],[-58,586],[-106,586],[-140,587]],"rise_m":352,"minutes":3.4},
+{"id":"80556463","name":"Alpine","archetype":"surface","seats":2,"path":[[-293,332],[-555,604],[-851,930]],"surface":"t-bar","rise_m":248,"minutes":3.5},
+{"id":"99813529","name":"Handle Tow","archetype":"surface","seats":1,"path":[[926,538],[860,534]],"rise_m":14,"minutes":0.5,"estimated":true}
+]
+}
