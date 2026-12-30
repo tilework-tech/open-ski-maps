@@ -18,7 +18,15 @@ import {
   usableWeather,
 } from "./pack.js";
 import { random } from "./random.js";
-import { gladeStyle, grades, routeGroup, routeStyles } from "./routes.js";
+import {
+  drawn as onMap,
+  gladeStyle,
+  grades,
+  marked,
+  ribStyle,
+  routeGroup,
+  routeStyles,
+} from "./routes.js";
 import { offlineControl } from "./offline.js";
 import { navigationBar, navigationParts, wayOut } from "./sidecountry.js";
 import { weatherReport } from "./report.js";
@@ -54,6 +62,7 @@ const layerNames = {
 const defaults = {
   trails: true,
   closed: false,
+  groomed: false,
   lifts: true,
   trees: true,
   steepness: false,
@@ -248,6 +257,8 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
     layers: { ...defaults, ...options.layers },
     /** Whether the map has backcountry worth showing. Older packs do not say. */
     offered: mountain.backcountry?.available ?? true,
+    /** Whether only groomed runs stand out now. */
+    spotlight: false,
     /** Whether a part of the Backcountry view shows now. */
     shows: (part) => state.layers.backcountry && state.layers[part],
   };
@@ -277,6 +288,8 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
       )
       .join("") +
     `<span><svg viewBox="0 0 26 16" aria-hidden="true"><path stroke="${grades.advanced.ink}" stroke-width="2.6" stroke-dasharray="6 4" d="M0 14h26"/><path fill="${gladeStyle.tree}" d="M13 0 9.6 5.4h1.5L8.4 11h9.2l-2.7-5.6h1.5z"/></svg>${gladeStyle.label}</span>` +
+    `<span id="ribbed"><svg viewBox="0 0 26 16" aria-hidden="true"><path stroke="${grades.intermediate.ink}" stroke-opacity="${ribStyle.alpha}" stroke-width="10" stroke-dasharray="${ribStyle.dash.join(" ")}" d="M0 8h26"/><path stroke="${grades.intermediate.ink}" stroke-width="2.7" d="M0 8h26"/></svg><span></span></span>` +
+    '<span id="faint">Faint = not marked as groomed</span>' +
     '<span id="fade">Faded = closed or not reported</span>' +
     `<span id="offmap"><i style="--ink:${routeStyles.backcountry.color}"></i>Backcountry</span></div>`;
   const row = (key, name) =>
@@ -302,6 +315,7 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
     parts = [...mapped, ...guides, ...roads];
   $("#options").innerHTML =
     legend +
+    row("groomed", "Highlight groomed runs") +
     (options.offline ? offlineControl.markup : "") +
     (parts.length
       ? "<small>Off-Map &amp; Backcountry</small>" +
@@ -891,7 +905,8 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
       const { layer } = s.dataset;
       choose(layer, s.checked);
       if (layer === "weather") return conditions();
-      if (layer === "closed" && s.checked) state.layers.trails = true;
+      if (["closed", "groomed"].includes(layer) && s.checked)
+        state.layers.trails = true;
       update();
     };
   $("#zin").onclick = () => engine.zoom(0.75);
@@ -903,6 +918,11 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
     remeasure();
     if (!state.offered) layers.backcountry = false;
     const offmap = state.shows("routes") && !backcountry.hidden;
+    // Without a groomed run to show, the spotlight would only dim the map.
+    const lit = { ...state, spotlight: true },
+      combed = pack.trails.filter((f) => marked(f, state) && onMap(f, lit)),
+      { previous } = state;
+    state.spotlight = layers.groomed && !!combed.length;
     askForecast();
     danger.show(
       layers.backcountry && !state.previous
@@ -920,9 +940,20 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
     for (const el of $$("#terrain [data-for]")) el.hidden = !on(el.dataset.for);
     $("#key").hidden = !layers.trails && !offmap;
     for (const el of $("#key").children) el.hidden = !layers.trails;
+    if (!combed.length) $("#ribbed").hidden = true;
+    $("#ribbed span").textContent = combed.some(
+      (f) => ops.grooming(f, previous) === "reported",
+    )
+      ? "Groomed " + details.groomedWhen()
+      : "Typically groomed (OpenStreetMap)";
+    if (!state.spotlight) $("#faint").hidden = true;
     // Without any status there are no closed runs to show.
-    const closures = ops.known(state.previous) || standing;
-    if (!layers.closed || !closures) $("#fade").hidden = true;
+    const closures = ops.known(previous) || standing;
+    if (
+      !(layers.closed && closures) &&
+      !(state.spotlight && combed.some((f) => ops.closed(f, previous)))
+    )
+      $("#fade").hidden = true;
     $("#offmap").hidden = !offmap;
     if (!refresh) details.clear();
     $("#cursor").style.display = "none";
@@ -932,6 +963,8 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
     for (const s of switches) {
       s.checked = on(s.dataset.layer);
       if (s.dataset.layer === "closed") s.parentElement.hidden = !closures;
+      if (s.dataset.layer === "groomed")
+        s.parentElement.hidden = !combed.length;
     }
     backcountry.setAttribute("aria-pressed", String(layers.backcountry));
     $("#warnings").hidden = !layers.steepness;

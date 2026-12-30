@@ -141,7 +141,7 @@ function dashes(ctx) {
   ctx.setLineDash(gladeStyle.dash);
   ctx.lineCap = "butt";
 }
-function piste(ctx, f, line, view, shut, selected, casing = "#fffdfa") {
+function piste(ctx, f, line, view, shut, selected, casing = CASING) {
   const grade = gradeOf(f);
   const width = (grade.double ? 4.3 : 2.7) + (selected ? 1.8 : 0);
   if (selected) stroke(ctx, width + 5, "#ffd977", shut ? 0.42 : 0.95);
@@ -152,6 +152,43 @@ function piste(ctx, f, line, view, shut, selected, casing = "#fffdfa") {
   ctx.setLineDash([]);
   ctx.lineCap = "round";
   if (f.glade) trees(ctx, line, view, shut);
+}
+const CASING = "#fffdfa";
+/** Ribs across a groomed run. They fill its casing, so no line looks like rails. */
+export const ribStyle = { dash: [1.3, 2.4], width: 6.4, alpha: 0.62 };
+/** The samples of a line along `path`, which is all or a part of a run. */
+function along(f, line, path) {
+  if (path === f.path) return line;
+  const from = f.path.indexOf(path[0]),
+    [a, b] = [from, from + path.length - 1].map((i) => line.stops?.[i] ?? i);
+  return {
+    count: b - a + 1,
+    screen: line.screen.subarray(2 * a, 2 * b + 2),
+    hidden: line.hidden.subarray(a, b + 1),
+  };
+}
+/** Corduroy for a map from far away, beneath the line in the color of its grade. */
+function ribs(ctx, f, line, view, shut, casing = CASING) {
+  if (!traceLine(ctx, line, view)) return;
+  const grade = gradeOf(f),
+    { dash, width, alpha } = ribStyle,
+    wide = width + (grade.double ? 4.3 : 2.7);
+  stroke(ctx, wide + 1.2, casing, shut ? 0.16 : 0.85);
+  ctx.setLineDash(dash);
+  ctx.lineCap = "butt";
+  stroke(ctx, wide, shut ? grade.faded : grade.ink, shut ? 0.3 : alpha);
+  ctx.setLineDash([]);
+  ctx.lineCap = "round";
+}
+/** A run in the background while the spotlight is on others. */
+function dim(ctx, f, line, view, shut) {
+  if (!traceLine(ctx, line, view)) return;
+  const grade = gradeOf(f);
+  if (f.glade) dashes(ctx);
+  stroke(ctx, 3, "#fffdfa", shut ? 0.08 : 0.2);
+  stroke(ctx, 1.8, shut ? grade.faded : grade.ink, shut ? 0.18 : 0.34);
+  ctx.setLineDash([]);
+  ctx.lineCap = "round";
 }
 /** The outline of a small conifer that stands on a point of the screen. */
 function conifer(ctx, x, y) {
@@ -215,6 +252,17 @@ function lamps(ctx, line, view, strength) {
   ])
     stroke(ctx, width, ink, alpha * strength);
 }
+/** Whether the map marks a run as groomed that day. */
+export const marked = (f, { ops, previous }) =>
+  ["reported", "typical"].includes(ops.grooming(f, previous));
+/**
+ * Whether a run is on the map. The spotlight also finds runs that a report calls
+ * groomed but not open. Many wait for the lifts, or their source never says what
+ * is open.
+ */
+export const drawn = (f, { ops, previous, layers, spotlight }) =>
+  ops.visible(f, previous, layers.closed) ||
+  (!!spotlight && ops.grooming(f, previous) === "reported");
 /**
  * `glow` from 0 to 1 is how much of the lamps' light the lines must draw. `view`
  * is the size of the picture, as in `traceLine`.
@@ -249,18 +297,22 @@ export function drawRoutes(
           ? tracks
           : backcountry
       ).push([f, line]);
-    } else if (
-      state.layers.trails &&
-      ops.visible(f, state.previous, state.layers.closed)
-    ) {
+    } else if (state.layers.trails && drawn(f, state)) {
       const shut = ops.closed(f, state.previous);
-      (f === current ? picked : shut ? faded : open).push([f, line, shut]);
+      if (state.spotlight && f !== current && !marked(f, state))
+        dim(ctx, f, line, view, shut);
+      else (f === current ? picked : shut ? faded : open).push([f, line, shut]);
     }
   }
   const shines = (f) =>
     !!glow && state.style === 3 && f.lit && ops.running(f, state.previous);
+  const casingOf = (f) => (shines(f) ? "#ffd27a" : undefined);
   for (const [f, line] of [...open, ...picked])
     if (shines(f)) lamps(ctx, line, view, glow);
+  for (const [f, line, shut] of [...faded, ...open, ...picked]) {
+    const path = ops.groomedLine(f, state.previous);
+    if (path) ribs(ctx, f, along(f, line, path), view, shut, casingOf(f));
+  }
   // The climb to a computed line, lighter than any way down.
   for (const [f, { approach }] of [...corridors, ...activeRoute]) {
     if (!approach || !traceLine(ctx, approach, view)) continue;
@@ -286,8 +338,7 @@ export function drawRoutes(
       }
       if (!traceLine(ctx, line, view)) continue;
       if (f.type === "trail") {
-        const casing = shines(f) ? "#ffd27a" : undefined;
-        piste(ctx, f, line, view, shut, current === f, casing);
+        piste(ctx, f, line, view, shut, current === f, casingOf(f));
         continue;
       }
       const { color, dash, width } = routeStyles[routeGroup(f)];

@@ -4,7 +4,13 @@ import { contains } from "./geometry.js";
 import { mapLine, traceLine } from "./lines.js";
 import { notebook } from "./notes.js";
 import { ago } from "./people.js";
-import { routeStyles, routeGroup, drawRoutes, gradeOf } from "./routes.js";
+import {
+  routeStyles,
+  routeGroup,
+  drawn,
+  drawRoutes,
+  gradeOf,
+} from "./routes.js";
 import { remoteness, ribbons } from "./ribbons.js";
 import { whereabouts } from "./whereabouts.js";
 
@@ -315,6 +321,7 @@ export function inspection({
   const samples = new Map();
   function drape(path) {
     const points = [],
+      stops = [], // Where the points of the path are among the samples.
       add = (x, z) => points.push([x, height(x, z), z]);
     path.forEach(([x, z], i) => {
       if (i) {
@@ -324,8 +331,11 @@ export function inspection({
           add(a + ((x - a) * j) / n, b + ((z - b) * j) / n);
       }
       add(x, z);
+      stops.push(points.length - 1);
     });
-    return mapLine(points, { offset: 2, covered: true });
+    const line = mapLine(points, { offset: 2, covered: true });
+    line.stops = stops;
+    return line;
   }
   function sample(f) {
     if (!samples.has(f)) {
@@ -355,11 +365,7 @@ export function inspection({
     }
     projections.clear();
     for (const f of [
-      ...(state.layers.trails
-        ? trails.filter((t) =>
-            ops.visible(t, state.previous, state.layers.closed),
-          )
-        : []),
+      ...(state.layers.trails ? trails.filter((t) => drawn(t, state)) : []),
       ...(state.layers.lifts ? lifts : []),
       ...offmap.filter(visible),
       ...(navigation && state.shows("corridors") ? navigation.corridors : []),
@@ -421,6 +427,52 @@ export function inspection({
       row.append(b);
     }
     card.append(row);
+  }
+  /** The day that a report speaks for, which can be an earlier date. */
+  function groomedWhen() {
+    if (state.previous) return "that day";
+    const date = new Date(ops.reportedOn + "T12:00:00Z");
+    if (isNaN(date) || ops.reportedOn >= ui.dayOf(new Date())) return "today";
+    return (
+      "on " +
+      date.toLocaleDateString("en-US", {
+        month: "short",
+        day: "numeric",
+        timeZone: "UTC",
+      })
+    );
+  }
+  /** What is known about the grooming of a run, and from whom. */
+  function grooming(f) {
+    const known = ops.grooming(f, state.previous);
+    if (!known) return null;
+    const when = groomedWhen(),
+      part =
+        known === "typical" && ops.groomedPath(f, state.previous) !== f.path;
+    const [text, source] = {
+      reported: [
+        "Groomed " + when,
+        "Resort report" +
+          (state.previous
+            ? " read that day"
+            : ops.reportedOn
+              ? ""
+              : ", undated"),
+      ],
+      unlisted: ["Not listed as groomed " + when],
+      typical: [
+        `Typically groomed${part ? " in part" : ""} (OpenStreetMap)`,
+        "Map data, not a report for this day",
+      ],
+      unknown: ["Grooming not reported"],
+    }[known];
+    const line = node("p", "");
+    line.className = "groom " + known;
+    if (source) line.innerHTML = icon("corduroy");
+    const words = node("span", text);
+    if (source) words.append(" ", node("small", source));
+    line.append(words);
+    return line;
   }
   function show(f, x, y, lock = false) {
     pinned = lock;
@@ -622,11 +674,8 @@ export function inspection({
           badge.after(tag);
         }
       }
-      if (ops.groomReport(f, state.previous)) {
-        const tag = node("strong", "Groomed");
-        tag.className = "tag";
-        card.querySelector(".grade")?.after(tag);
-      }
+      const groomed = grooming(f);
+      if (groomed) card.append(groomed);
       if (f.park) {
         const counts = ops.parkCounts(f, state.previous);
         if (counts) {
@@ -676,10 +725,7 @@ export function inspection({
         card.append(status);
       }
       if (lock) {
-        if (
-          f.type === "trail" &&
-          (!state.layers.trails || (shut && !state.layers.closed))
-        ) {
+        if (f.type === "trail" && (!state.layers.trails || !drawn(f, state))) {
           const revealLine = node(
             "button",
             !shut ? "Show trails" : sure ? "Show closed runs" : "Show this run",
@@ -932,6 +978,7 @@ export function inspection({
     markers: placeMarkers,
     link,
     refreshSearch: list,
+    groomedWhen,
     /** Draw the card of a trail, lift or friend again after a change. */
     refresh() {
       if (!["trail", "lift", "person"].includes(current?.type)) return;
