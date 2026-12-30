@@ -1953,6 +1953,8 @@ test("a phone turned on its side shows the numbers, and one line when upright", 
   assert.ok(await ui.$("#stats").isHidden());
   await ui.page.setViewportSize({ width: 844, height: 390 });
   await ui.$("#stats").waitFor({ state: "visible" });
+  await ui.shot("side");
+  assert.deepEqual((await layout(ui.page)).problems, []);
   await ui.page.setViewportSize({ width: 390, height: 844 });
   await ui.$("#stats").waitFor({ state: "hidden" });
   assert.match(await legend(ui), /Expert/);
@@ -2165,6 +2167,31 @@ test("the panel starts with what is open, and never names the light", async (t) 
   await use({ lifts: { bubble: { open: true } } });
   assert.match(await text(), /≈ ?\d+ ?\/ ?\d+ acres open/i);
   assert.doesNotMatch(await text(), /wait|busy|crowd|quiet/i);
+  assert.deepEqual(ui.errors, []);
+});
+
+test("the numbers on a phone keep clear of the button that folds them", async (t) => {
+  const ui = await openPage(t, sizes.phone);
+  await ui.mount(null);
+  await ui.page.evaluate(() =>
+    map.operations({
+      fetchedAt: new Date().toISOString(),
+      source: "Testberg",
+      today: {
+        lifts: { cabin: { open: true } },
+        closedTrails: [],
+        unreportedTrails: [],
+        openAcres: 13348,
+        totalAcres: 13500,
+      },
+    }),
+  );
+  await expandReport(ui);
+  const button = await ui.$("#fold").boundingBox();
+  for (const number of await ui.$("#stats b").all()) {
+    const { x, y, width } = await number.boundingBox();
+    assert.ok(x + width <= button.x || y >= button.y + button.height);
+  }
   assert.deepEqual(ui.errors, []);
 });
 
