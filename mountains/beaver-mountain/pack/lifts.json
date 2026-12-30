@@ -1,0 +1,12 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"10082611","name":"Harry's Dream Lift","archetype":"triple","seats":3,"path":[[882,-91],[843,-77],[757,-46],[719,-32],[637,-3],[526,37],[475,55],[411,78],[306,116],[199,155],[118,184],[-7,229],[-90,259],[-133,274],[-144,279],[-261,321],[-316,341],[-350,353]],"rise_m":455,"minutes":10.1,"estimated":true},
+{"id":"10082613","name":"Beaver's Face Lift","archetype":"double","seats":2,"path":[[937,9],[884,37],[816,73],[765,99],[729,118],[674,145],[587,190],[513,229],[455,259],[351,313],[259,360],[167,408]],"rise_m":307,"minutes":6.7,"estimated":true},
+{"id":"10082615","name":"Little Beaver","archetype":"triple","seats":3,"path":[[1154,-26],[1127,15],[1082,79],[1036,155],[1013,194],[965,269],[927,331],[883,414]],"rise_m":114,"minutes":3.8,"estimated":true},
+{"id":"257798052","name":"The LittleEEZY","archetype":"carpet","seats":1,"path":[[1078,-2],[1012,0]],"rise_m":8,"minutes":1.6,"estimated":true},
+{"id":"257798053","name":"Marge's Triple","archetype":"triple","seats":3,"path":[[109,-1459],[-61,-1402],[-172,-1364],[-262,-1333],[-343,-1305],[-444,-1271],[-560,-1231],[-676,-1191],[-746,-1167],[-809,-1146],[-869,-1125],[-1046,-1065],[-1059,-1060],[-1075,-1055]],"rise_m":324,"minutes":9.4,"estimated":true},
+{"id":"1149923677","name":"The BigEEZY","archetype":"carpet","seats":1,"path":[[1078,37],[966,86]],"rise_m":17,"minutes":2.9,"estimated":true}
+]
+}

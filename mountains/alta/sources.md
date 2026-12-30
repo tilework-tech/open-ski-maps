@@ -1,0 +1,13 @@
+# Alta Ski Area · source notes
+
+© [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0. Extract and checks dated 2026-12-30.
+
+- The [ski area](https://www.openstreetmap.org/way/1023308077) and [Snowbird](https://www.openstreetmap.org/way/1023308078) have outlines of their own in OpenStreetMap. The two maps share no run and no lift. Hike-to routes on the Snowbird side stay in Backcountry with a label.
+- Alta’s [mountain policy](https://www.alta.com/mountain-policy) bans snowboards. Its [uphill page](https://www.alta.com/uphill-travel) opens and closes the Summer Road, and its [status page](https://www.alta.com/lift-terrain-status) lists the gates to Snowbird. The Town of Alta explains [Interlodge](https://townofalta.utah.gov/faq).
+- The [realigned Supreme](https://www.alta.com/stories/supreme-realignment) of 2025 is a detachable quad.
+- One area outline is left out because its name in OpenStreetMap contains a slur. Alta’s report does not list it.
+- The survey NV_USFSR4_D23 ranks first in the USGS catalog but is left out. It flattens the lake at 40.5587, -111.6173 about 88 m too low, as on the [Snowbird map](../snowbird/sources.md). [USGS 3DEP](https://www.usgs.gov/3d-elevation-program) 1 m lidar from 2018 and 2020 covers the whole map.
+- [ski-line-exclusions.json](ski-line-exclusions.json) keeps computed ski lines off mapped mine ground, the neighboring ski areas and private land outside [Alta](https://www.openstreetmap.org/way/1023308077). Private land comes from the [Surface Management Agency map](https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_SMA_LimitedScale/MapServer) of the U.S. Bureau of Land Management, public domain. It is drawn at a small scale, so its edges are approximate. Cut-back lines and hike zones still cross such land, and a note on the map says so. OpenStreetMap maps most mine openings here as points, which the exclusions do not cover. No ski line passes within 15 m of one.
+- No rule was found that closes the Salt Lake City watershed to skiers. The [published rules](https://cwc.utah.gov/watershed-101/) limit dogs, swimming, camping and vehicles. The text of the city code could not be read.
+- The status page carries the lifts and runs as data. `open` is the status, because a run can say “Groomed” before it opens. The date is the newest change of a lift or run. The tows and the Snowpine and Rustler lifts are not in the report. Nina’s, Harold’s and Baldy Shoulder resemble mapped names, but nothing proves that they are the same.
+- The nearest weather station does not report clouds, so observations come from [Heber Valley Airport](https://api.weather.gov/stations/KHCR).

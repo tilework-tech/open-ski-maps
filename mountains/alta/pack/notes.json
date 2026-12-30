@@ -1,0 +1,6 @@
+[
+{"id":"alta-1","targetType":"lift","targetId":"10140309","title":"Skis only","body":"Alta does not allow snowboards or splitboards.","category":"access","author":"Open Ski Maps","createdAt":"2026-12-30T23:00:00Z"},
+{"id":"alta-2","targetType":"lift","targetId":"137670512","title":"Gates to Snowbird","body":"Alta connects to Snowbird through gates, and one is near the top of this lift. Its report lists them as open or closed. Check that your ticket covers both resorts. Snowbird has a map of its own.","category":"access","author":"Open Ski Maps","createdAt":"2026-12-30T23:00:00Z"},
+{"id":"alta-3","targetType":"lodge","targetId":"328606382","title":"Interlodge","body":"When avalanche danger is high, the Town of Alta can ban all outdoor travel. Follow the notices of the town and the resort.","category":"closure","author":"Open Ski Maps","createdAt":"2026-12-30T23:00:00Z"},
+{"id":"alta-4","targetType":"offmap","targetId":"296112244","title":"Old mines and private land","body":"The ground north and west of the ski area has many old mines and private parcels. The computed ski lines stay out of mapped mine ground and of private land outside the ski area. The hike zones and cut-back lines do not.","category":"backcountry","author":"Open Ski Maps","createdAt":"2026-12-30T23:00:00Z"}
+]

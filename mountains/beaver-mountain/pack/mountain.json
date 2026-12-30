@@ -1,0 +1,286 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "beaver-mountain-utah",
+  "slug": "beaver-mountain",
+  "name": "Beaver Mountain",
+  "region": "Rocky Mountains",
+  "state": "Utah",
+  "country": "US",
+  "website": "https://www.skithebeav.com/",
+  "center": [
+    41.9677,
+    -111.5524
+  ],
+  "bounds": [
+    -111.59462,
+    41.93619,
+    -111.51018,
+    41.99921
+  ],
+  "timezone": "America/Denver",
+  "projection": {
+    "origin": [
+      41.9677,
+      -111.5524
+    ],
+    "metersPerDegree": [
+      111073.8,
+      82892.7
+    ]
+  },
+  "radius_m": 3500,
+  "elevation": {
+    "summit_m": 2670,
+    "base_m": 2181
+  },
+  "stats": {
+    "lifts": 6,
+    "trails": 54,
+    "vertical_m": 489,
+    "trailLength_km": 31.8,
+    "easy": 16,
+    "intermediate": 16,
+    "advanced": 19,
+    "expert": 0,
+    "glades": 0,
+    "lit": 0,
+    "longestRun_m": 1903
+  },
+  "nightSkiing": {
+    "available": null
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 701,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 1792,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 701,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 1
+    },
+    "navigation": {
+      "file": "navigation.bin",
+      "size": 701,
+      "type": "uint8",
+      "planes": 2
+    }
+  },
+  "areas": [
+    {
+      "name": "Beaver Mountain",
+      "point": [
+        -463,
+        400
+      ]
+    },
+    {
+      "name": "Beaver Mountain Lodge",
+      "point": [
+        912,
+        -52
+      ]
+    },
+    {
+      "name": "Marge's Triple",
+      "point": [
+        -1075,
+        -1055
+      ]
+    },
+    {
+      "name": "Beaver's Face Lift",
+      "point": [
+        167,
+        408
+      ]
+    },
+    {
+      "name": "Little Beaver",
+      "point": [
+        883,
+        414
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Beaver Mountain",
+      "icon": "peak",
+      "target": [
+        163,
+        -213
+      ],
+      "elevation_m": 2484,
+      "eye": [
+        3623,
+        1238,
+        -1676
+      ],
+      "width_m": 2654
+    },
+    {
+      "name": "Beaver Mountain Lodge",
+      "icon": "camera",
+      "target": [
+        749,
+        24
+      ],
+      "eye": [
+        1044,
+        520,
+        -483
+      ],
+      "labels": [
+        "317588775",
+        "10082611",
+        "10082613",
+        "10082615",
+        "257798052",
+        "1149923677"
+      ],
+      "readout": [
+        912,
+        -52
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        -300,
+        700
+      ],
+      "eye": [
+        692,
+        900,
+        1331
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        -1,
+        -613
+      ],
+      "eye": [
+        0,
+        4425,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 2876
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        41.96452,
+        -111.55662
+      ],
+      "elevation_m": 2670
+    },
+    "base": {
+      "coordinates": [
+        41.96793,
+        -111.53848
+      ],
+      "elevation_m": 2181
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/SLC/119,229/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KLGU/observations?limit=240",
+      "label": "NWS SLC and Logan-Cache Airport"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS · USGS 3DEP, GMTED2010 and SRTM",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "Public domain (USGS)"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS SLC and Logan-Cache Airport",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-30T23:50:20.676Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-30T22:38:24Z",
+    "elevation": [
+      "UT_FEMA_FS_FlamingGorge_2020_B20 100%"
+    ],
+    "warnings": [
+      "Freeride run 317588779 (unnamed) went to backcountry. Review it, then set trails.317588779.difficulty or formerWays",
+      "Freeride run 1184001496 (Backside) went to backcountry. Review it, then set trails.1184001496.difficulty or formerWays",
+      "Freeride run 1184001497 (unnamed) went to backcountry. Review it, then set trails.1184001497.difficulty or formerWays",
+      "Freeride run 1184001498 (unnamed) went to backcountry. Review it, then set trails.1184001498.difficulty or formerWays",
+      "Freeride run 1184001501 (unnamed) went to backcountry. Review it, then set trails.1184001501.difficulty or formerWays",
+      "Freeride run 1184001503 (Sour Grapes) went to backcountry. Review it, then set trails.1184001503.difficulty or formerWays",
+      "Freeride run 1184001504 (unnamed) went to backcountry. Review it, then set trails.1184001504.difficulty or formerWays",
+      "Freeride run 1422867886 (Canyon View) went to backcountry. Review it, then set trails.1422867886.difficulty or formerWays",
+      "Freeride run 1422867887 (unnamed) went to backcountry. Review it, then set trails.1422867887.difficulty or formerWays",
+      "Freeride run 1422867888 (unnamed) went to backcountry. Review it, then set trails.1422867888.difficulty or formerWays"
+    ]
+  },
+  "backcountry": {
+    "available": true,
+    "because": [
+      "4 mapped ski routes, up to 549 m of descent",
+      "a continuous slope of 602 m and 299 ha off the runs"
+    ]
+  },
+  "files": {
+    "weather": "weather.json",
+    "navigation": "navigation.json"
+  }
+}

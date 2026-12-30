@@ -1,0 +1,50 @@
+[
+  {
+    "source": "U.S. Bureau of Land Management, Surface Management Agency · https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_SMA_LimitedScale/MapServer",
+    "license": "Public domain",
+    "landuse": "private",
+    "coordinates": [
+      [41.93619, -111.59462],
+      [41.93619, -111.5916235],
+      [41.9417796, -111.5913483],
+      [41.9417684, -111.59462],
+      [41.93619, -111.59462]
+    ]
+  },
+  {
+    "source": "U.S. Bureau of Land Management, Surface Management Agency · https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_SMA_LimitedScale/MapServer",
+    "license": "Public domain",
+    "landuse": "private",
+    "coordinates": [
+      [41.9792948, -111.5857252],
+      [41.9938599, -111.5857282],
+      [41.9937921, -111.59462],
+      [41.979231, -111.59462],
+      [41.9792596, -111.5906366],
+      [41.9719345, -111.590718],
+      [41.9719685, -111.5858191],
+      [41.9792948, -111.5857252]
+    ]
+  },
+  {
+    "source": "U.S. Bureau of Land Management, Surface Management Agency · https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_SMA_LimitedScale/MapServer",
+    "license": "Public domain",
+    "landuse": "private",
+    "coordinates": [
+      [41.9651235, -111.5175691],
+      [41.9651413, -111.5274563],
+      [41.9432062, -111.5276979],
+      [41.9432378, -111.5251487],
+      [41.9505317, -111.525363],
+      [41.9505329, -111.5251717],
+      [41.9523259, -111.5251612],
+      [41.9523746, -111.5226988],
+      [41.9542019, -111.5226723],
+      [41.9542295, -111.5177668],
+      [41.9578829, -111.5177006],
+      [41.9579228, -111.51018],
+      [41.9652086, -111.51018],
+      [41.9651235, -111.5175691]
+    ]
+  }
+]

@@ -14,6 +14,12 @@ const live = catalog.filter((m) => m.status === "live");
 // data, review the difference and update the row.
 // slug, mapped runs, lifts, lit runs, off-map features, notes
 const counts = [
+  ["alta", 138, 11, 0, 174, 4],
+  ["solitude", 83, 9, 0, 119, 3],
+  ["brighton", 89, 8, 39, 105, 2],
+  ["sundance", 91, 10, 21, 61, 2],
+  ["wasatch-peaks-ranch", 58, 7, 0, 70, 3],
+  ["beaver-mountain", 54, 6, 0, 49, 3],
   ["lookout-pass", 56, 5, 0, 17, 1],
   ["pebble-creek", 57, 3, 0, 10, 1],
   ["kelly-canyon", 55, 4, 30, 42, 1],
@@ -658,6 +664,16 @@ const lifts = {
     ["Imperial SuperChair", { archetype: "quad", detachable: true }],
     ["Horseshoe Bowl T-Bar", { surface: "t-bar" }],
   ],
+  alta: [
+    ["Sunnyside", { archetype: "six" }],
+    ["Supreme", { archetype: "quad", detachable: true }],
+    ["Wildcat", { archetype: "double" }],
+  ],
+  brighton: [["Crest 6", { archetype: "six" }]],
+  sundance: [["Magic Carpet 3", { archetype: "carpet" }]],
+  "wasatch-peaks-ranch": [
+    ["Diamond Peak", { archetype: "bubble-4", detachable: true }],
+  ],
   snowbird: [
     ["Aerial Tram", { archetype: "tram", seats: 125 }],
     ["Chickadee", { archetype: "quad", seats: 4 }],
@@ -671,6 +687,8 @@ const lifts = {
 };
 // Every outline and warned route, by count.
 const outlines = {
+  alta: 13,
+  solitude: 7,
   "kelly-canyon": 3,
   "soldier-mountain": 1,
   "arapahoe-basin": 13,
@@ -792,6 +810,10 @@ const outlines = {
   "baldy-mountain-bc": 11,
 };
 const steep = {
+  alta: 11,
+  solitude: 8,
+  brighton: 6,
+  "beaver-mountain": 11,
   "pebble-creek": 2,
   "soldier-mountain": 10,
   "grand-targhee": 6,
@@ -1177,13 +1199,16 @@ const warnings = {
     /Shared path · Check winter conditions, posted rules and permission/,
   breckenridge: /Snowshoe and Nordic network · Check pass requirements/,
   snowbird: /Unpatrolled avalanche terrain/,
+  alta: /^Snowbird · /,
+  solitude: /Open gates only/,
+  "beaver-mountain": /not patrolled/,
   "jackson-hole": /Gates only · Unpatrolled/,
   "banff-sunshine": /Delirium Dive freeride zone · Avalanche gear/,
   heavenly: /Gates only · Unpatrolled/,
 };
 
-test("387 mountains are live, and each has its own pack folder", () => {
-  assert.equal(live.length, 387);
+test("393 mountains are live, and each has its own pack folder", () => {
+  assert.equal(live.length, 393);
   assert.deepEqual(live.map((m) => m.slug).sort(), [...slugs].sort());
   assert.deepEqual(
     [...counts.map(([slug]) => slug), "killington"].sort(),
@@ -1317,6 +1342,23 @@ test("a hill that closed for good never shows as open", () => {
     }
   assert.ok(pack.notes.some((n) => /private property/.test(n.body)));
 });
+test("neighbors in the Wasatch share no run and no lift", () => {
+  const owner = new Map();
+  for (const slug of [
+    "alta",
+    "brighton",
+    "deer-valley",
+    "park-city",
+    "snowbird",
+    "solitude",
+  ]) {
+    const { trails, lifts } = load(slug);
+    for (const { id } of [...trails, ...lifts]) {
+      assert.equal(owner.get(id), undefined, `${slug} repeats ${id}`);
+      owner.set(id, slug);
+    }
+  }
+});
 test("private clubs say who may visit", () => {
   for (const slug of [
     "alpine-ski-club",
@@ -1345,6 +1387,7 @@ test("private clubs say who may visit", () => {
     ["proctor", /private training hill/],
     ["saw-creek-estates", /homeowners and authorized guests/],
     ["the-hideout", /for members and their guests/],
+    ["wasatch-peaks-ranch", /members and their invited guests/],
     ["victor-constant", /authorized sponsor/],
   ])
     assert.ok(

@@ -1,0 +1,24 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Wasatch Peaks Ranch",
+  "slug": "wasatch-peaks-ranch",
+  "region": "Rocky Mountains",
+  "state": "Utah",
+  "country": "US",
+  "center": [
+    41.0956,
+    -111.8295
+  ],
+  "lifts": {
+    "900877548": {
+      "detachable": true
+    },
+    "900877549": {
+      "detachable": true
+    },
+    "1195645172": {
+      "detachable": true
+    }
+  },
+  "navigation": false
+}
