@@ -228,6 +228,7 @@ const navigable = slugs.filter(
 test("the reviewed maps retain their cut-back lines and ski corridors", () => {
   for (const slug of [
     "49-degrees-north",
+    "alpental",
     "alyeska",
     "beaver-creek",
     "big-sky",

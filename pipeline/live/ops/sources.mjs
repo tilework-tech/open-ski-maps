@@ -2296,6 +2296,19 @@ export const sources = [
       "76 Road": "Road 76",
     },
   }),
+  boyne("alpental", "Alpental", "summitatsnoqualmie.com", "ss", {
+    area: "Alpental",
+    page: "https://www.summitatsnoqualmie.com/alpental/mountain-report",
+    notes: null,
+    aliases: {
+      "St. Bernard Chair": "Saint Bernard",
+      "St. Bernard": "Saint Bernard",
+      "Upper International": "Upper Internationale",
+      "Lower International": "Lower Internationale",
+      Adrenaline: "Adrenalin",
+      Schluct: "Schlucht",
+    },
+  }),
   boyne(
     "summit-at-snoqualmie",
     "The Summit at Snoqualmie",

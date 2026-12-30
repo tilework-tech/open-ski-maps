@@ -1,0 +1,40 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Alpental",
+  "slug": "alpental",
+  "region": "Pacific Northwest",
+  "state": "Washington",
+  "country": "US",
+  "center": [47.4411, -121.4359],
+  "timezone": "America/Los_Angeles",
+  "website": "https://www.summitatsnoqualmie.com/alpental",
+  "nightSkiing": {
+    "available": true,
+    "source": "https://www.summitatsnoqualmie.com/activities/night-skiing"
+  },
+  "lifts": {
+    "31246073": { "detachable": true }
+  },
+  "trails": {
+    "388130583": null,
+    "388149045": null,
+    "1025052385": null,
+    "1357896474": null
+  },
+  "reviewedRoutesOnly": true,
+  "routes": {
+    "388149062": { "kind": "tour" },
+    "388300393": { "kind": "tour" },
+    "1025052386": { "kind": "tour" },
+    "1025052389": { "kind": "tour" },
+    "1132246336": { "kind": "tour" },
+    "1132246337": { "kind": "tour" }
+  },
+  "weather": {
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/SEW/151,55/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KSMP/observations?limit=240",
+      "label": "NWS SEW and Stampede Pass"
+    }
+  }
+}

@@ -6796,5 +6796,23 @@
     "backcountry": true,
     "night": false,
     "source": "https://skieaglecrest.com/"
+  },
+  {
+    "slug": "alpental",
+    "name": "Alpental",
+    "state": "WA",
+    "region": "WA",
+    "center": [
+      -121.4359,
+      47.4411
+    ],
+    "status": "live",
+    "vertical": 2310,
+    "trails": 36,
+    "lifts": 6,
+    "glades": true,
+    "backcountry": true,
+    "night": true,
+    "source": "https://www.summitatsnoqualmie.com/alpental"
   }
 ]
