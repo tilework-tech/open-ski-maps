@@ -2,8 +2,9 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { createCanvas } from "@napi-rs/canvas";
 import { mapLine, traceLine } from "../engine/lines.js";
-import { drawRoutes } from "../engine/routes.js";
 import { createPack } from "../engine/pack.js";
+import { ribbons } from "../engine/ribbons.js";
+import { drawRoutes } from "../engine/routes.js";
 import { resort } from "./fixtures/resort.mjs";
 import { invented as pack, load } from "./packs.mjs";
 
@@ -139,7 +140,6 @@ function strip(change, { closed = false, length = 300 } = {}) {
       visible: () => true,
       closed: () => closed,
       running: () => !closed,
-      unrecorded: () => false,
       grooming: () => null,
       groomedLine: () => null,
     },
@@ -302,4 +302,58 @@ test("the spotlight finds a groomed run that is not open yet, and keeps it faded
   const { at } = rows(pack, ids, {}, true);
   for (const id of ["t1", "t2"])
     assert.notDeepEqual(at(id, 150), [...ink.easy, 255]);
+});
+
+/** A map whose resort reports today, but whose day before nobody recorded. */
+function unrecorded() {
+  const { ops } = createPack(resort({ operations: undefined }));
+  const now = new Date("2026-12-27T18:00:00Z"),
+    day = (time) => new Date(time).toISOString().slice(0, 10);
+  const status = {
+    fetchedAt: "2026-12-27T17:00:00Z",
+    source: "Testberg",
+    today: { lifts: { tram: { open: false } }, closedTrails: ["shut"] },
+  };
+  assert.ok(ops.use(status, now, day));
+  assert.equal(ops.known(true), false);
+  return ops;
+}
+/** Everything in the picture of one feature. */
+function picture(draw, f) {
+  const canvas = createCanvas(320, 60),
+    ctx = canvas.getContext("2d");
+  const shape = f.area
+      ? [10, 15, 300, 15, 300, 45, 10, 45, 10, 15]
+      : [10, 30.5, 300, 30.5],
+    line = mapLine(Array.from({ length: shape.length / 2 }, () => [0, 0, 0]));
+  line.screen.set(shape);
+  draw(ctx, new Map([[f, line]]));
+  return Buffer.from(ctx.getImageData(0, 0, canvas.width, canvas.height).data);
+}
+test("a day before that nobody recorded has the lines of a map without a report", () => {
+  const plain = createPack(resort({ operations: undefined })).ops,
+    ops = unrecorded(),
+    layers = { trails: true, lifts: true, closed: false };
+  const trails = Object.keys(ink).flatMap((difficulty) =>
+    [{}, { glade: true }, { area: true }, { area: true, glade: true }].map(
+      (kind, i) => ({ id: difficulty + i, type: "trail", difficulty, ...kind }),
+    ),
+  );
+  // Today's report closes these two, which says nothing about the day before.
+  trails.push({ id: "shut", type: "trail", difficulty: "easy" });
+  const lifts = [{ id: "tram", type: "lift" }];
+  for (const f of [...trails, ...lifts]) {
+    const draw = (state) => (ctx, lines) =>
+      f.type === "lift"
+        ? ribbons(ctx, lines, state, 4000)
+        : drawRoutes(ctx, lines, state.highlight, state);
+    for (const highlight of [null, f]) {
+      const [today, before] = [
+        { ops: plain, previous: false, layers, highlight },
+        { ops, previous: true, layers, highlight },
+      ].map((state) => picture(draw(state), f));
+      assert.ok(today.some(Boolean), "something is drawn");
+      assert.ok(today.equals(before), `${f.id} ${highlight ? "selected" : ""}`);
+    }
+  }
 });

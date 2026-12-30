@@ -1,4 +1,4 @@
-import { DOTS, traceLine } from "./lines.js";
+import { traceLine } from "./lines.js";
 
 export const grades = {
   easy: { symbol: "●", label: "Easy", ink: "#00a255", faded: "#438567" },
@@ -117,37 +117,35 @@ function region(ctx, line, ink, alpha) {
   ctx.fillStyle = ink;
   ctx.fill();
 }
-function outline(ctx, f, line, view, [shut, unsure], selected) {
+function outline(ctx, f, line, view, shut, selected) {
   const grade = gradeOf(f),
     ink = shut ? grade.faded : grade.ink;
   region(ctx, line, ink, (shut ? 0.08 : 0.15) + (selected ? 0.1 : 0));
   if (!traceLine(ctx, line, view)) return;
-  if (unsure) ctx.setLineDash(DOTS);
   if (selected) stroke(ctx, 6, "#ffd977", shut ? 0.42 : 0.95);
   stroke(ctx, 2.8, "#fffdfa", shut ? 0.16 : 0.7);
-  if (f.glade && !unsure) dashes(ctx);
+  if (f.glade) dashes(ctx);
   stroke(ctx, 1.5, ink, shut ? 0.51 : 1);
   ctx.setLineDash([]);
   ctx.lineCap = "round";
-  if (f.glade) trees(ctx, line, view, shut || unsure);
+  if (f.glade) trees(ctx, line, view, shut);
 }
 /** A glade has a broken line. Round ends would close its gaps. */
 function dashes(ctx) {
   ctx.setLineDash(gladeStyle.dash);
   ctx.lineCap = "butt";
 }
-function piste(ctx, f, line, view, [shut, unsure], selected, casing = CASING) {
+function piste(ctx, f, line, view, shut, selected, casing = CASING) {
   const grade = gradeOf(f);
-  if (unsure) ctx.setLineDash(DOTS);
   const width = (grade.double ? 4.3 : 2.7) + (selected ? 1.8 : 0);
   if (selected) stroke(ctx, width + 5, "#ffd977", shut ? 0.42 : 0.95);
   stroke(ctx, width + 1.8, casing, shut ? 0.16 : 0.85);
-  if (f.glade && !unsure) dashes(ctx);
+  if (f.glade) dashes(ctx);
   stroke(ctx, width, shut ? grade.faded : grade.ink, shut ? 0.51 : 1);
   if (grade.double) stroke(ctx, 1.05, "#fffcf1", shut ? 0.34 : 0.93);
   ctx.setLineDash([]);
   ctx.lineCap = "round";
-  if (f.glade) trees(ctx, line, view, shut || unsure);
+  if (f.glade) trees(ctx, line, view, shut);
 }
 const CASING = "#fffdfa";
 /** Ribs across a groomed run. They fill its casing, so no line looks like rails. */
@@ -177,11 +175,10 @@ function ribs(ctx, f, line, view, shut, casing = CASING) {
   ctx.lineCap = "round";
 }
 /** A run in the background while the spotlight is on others. */
-function dim(ctx, f, line, view, [shut, unsure]) {
+function dim(ctx, f, line, view, shut) {
   if (!traceLine(ctx, line, view)) return;
   const grade = gradeOf(f);
-  if (unsure) ctx.setLineDash(DOTS);
-  else if (f.glade) dashes(ctx);
+  if (f.glade) dashes(ctx);
   stroke(ctx, 3, "#fffdfa", shut ? 0.08 : 0.2);
   stroke(ctx, 1.8, shut ? grade.faded : grade.ink, shut ? 0.18 : 0.34);
   ctx.setLineDash([]);
@@ -295,16 +292,10 @@ export function drawRoutes(
           : backcountry
       ).push([f, line]);
     } else if (state.layers.trails && drawn(f, state)) {
-      const shut = ops.closed(f, state.previous),
-        status = [shut, ops.unrecorded(f, state.previous)];
+      const shut = ops.closed(f, state.previous);
       if (state.spotlight && f !== current && !marked(f, state))
-        dim(ctx, f, line, view, status);
-      else
-        (f === current ? picked : shut ? faded : open).push([
-          f,
-          line,
-          ...status,
-        ]);
+        dim(ctx, f, line, view, shut);
+      else (f === current ? picked : shut ? faded : open).push([f, line, shut]);
     }
   }
   const shines = (f) =>
@@ -325,14 +316,14 @@ export function drawRoutes(
     backcountry,
     activeRoute,
   ])
-    for (const [f, line, shut, unsure] of pass) {
+    for (const [f, line, shut] of pass) {
       if (f.area && f.type === "trail") {
-        outline(ctx, f, line, view, [shut, unsure], current === f);
+        outline(ctx, f, line, view, shut, current === f);
         continue;
       }
       if (!traceLine(ctx, line, view)) continue;
       if (f.type === "trail") {
-        piste(ctx, f, line, view, [shut, unsure], current === f, casingOf(f));
+        piste(ctx, f, line, view, shut, current === f, casingOf(f));
         continue;
       }
       const { color, dash, width } = routeStyles[routeGroup(f)];

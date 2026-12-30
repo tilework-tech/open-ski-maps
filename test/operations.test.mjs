@@ -219,7 +219,7 @@ test("yesterday follows the report that was current at the chosen time", () => {
   // Today does not move along.
   assert.equal(ops.closed(find("tram"), false), true);
 });
-test("a day that nobody recorded is unknown, and nothing runs or shows as open", () => {
+test("a day that nobody recorded is unknown, and nothing runs", () => {
   const { ops, find, use } = open({ operations: undefined });
   use(live());
   for (const id of ["tram", "cabin", "bubble", "t1", "t2"]) {

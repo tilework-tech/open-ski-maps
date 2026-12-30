@@ -291,7 +291,6 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
     `<span id="ribbed"><svg viewBox="0 0 26 16" aria-hidden="true"><path stroke="${grades.intermediate.ink}" stroke-opacity="${ribStyle.alpha}" stroke-width="10" stroke-dasharray="${ribStyle.dash.join(" ")}" d="M0 8h26"/><path stroke="${grades.intermediate.ink}" stroke-width="2.7" d="M0 8h26"/></svg><span></span></span>` +
     '<span id="faint">Faint = not marked as groomed</span>' +
     '<span id="fade">Faded = closed or not reported</span>' +
-    '<span id="dotted">Dotted = No status that day</span>' +
     `<span id="offmap"><i style="--ink:${routeStyles.backcountry.color}"></i>Backcountry</span></div>`;
   const row = (key, name) =>
     `<label>${name}<input data-layer="${key}" type="checkbox" role="switch"></label>`;
@@ -412,7 +411,7 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
     $("#statusHelp").textContent = !ops.known(false)
       ? "There is no lift and trail report for this map, so all of them are drawn the same way. Moving lifts are only a picture."
       : ops.live
-        ? `Lift and trail status comes from ${ops.source} and can change at any time. ${lines} Whatever the source does not report as open is drawn as closed: lifts stand still with a dashed line, trails show only with all trail lines, and parks show no obstacles. The card says whether it is closed or not reported. Dotted lines on Previous Day mean that no report was saved.`
+        ? `Lift and trail status comes from ${ops.source} and can change at any time. ${lines} Whatever the source does not report as open is drawn as closed: lifts stand still with a dashed line, trails show only with all trail lines, and parks show no obstacles. The card says whether it is closed or not reported. On a Previous Day without a saved report, lines keep their usual look, and mint does not mean open.`
         : `${lines} Dashed ones are closed.`;
   }
   statusHelp();
@@ -937,11 +936,8 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
     for (const b of chips)
       b.setAttribute("aria-pressed", String(on(b.dataset.layer)));
     for (const el of $$("#terrain [data-for]")) el.hidden = !on(el.dataset.for);
-    const dotted =
-      state.previous && !ops.known(true) && (layers.trails || layers.lifts);
-    $("#key").hidden = !layers.trails && !offmap && !dotted;
+    $("#key").hidden = !layers.trails && !offmap;
     for (const el of $("#key").children) el.hidden = !layers.trails;
-    $("#dotted").hidden = !dotted;
     if (!combed.length) $("#ribbed").hidden = true;
     $("#ribbed span").textContent = combed.some(
       (f) => ops.grooming(f, previous) === "reported",
@@ -949,8 +945,10 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
       ? "Groomed " + details.groomedWhen()
       : "Typically groomed (OpenStreetMap)";
     if (!state.spotlight) $("#faint").hidden = true;
+    // Without any status there are no closed runs to show.
+    const closures = ops.known(previous) || standing;
     if (
-      !layers.closed &&
+      !(layers.closed && closures) &&
       !(state.spotlight && combed.some((f) => ops.closed(f, previous)))
     )
       $("#fade").hidden = true;
@@ -962,9 +960,7 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
     );
     for (const s of switches) {
       s.checked = on(s.dataset.layer);
-      // Without any status there are no closed runs to show.
-      if (s.dataset.layer === "closed")
-        s.parentElement.hidden = !ops.known(state.previous) && !standing;
+      if (s.dataset.layer === "closed") s.parentElement.hidden = !closures;
       if (s.dataset.layer === "groomed")
         s.parentElement.hidden = !combed.length;
     }
