@@ -1,4 +1,5 @@
 import * as T from "three";
+import { boughs } from "./astra/boughs.js";
 import { CLUSTER, ROW, TURN } from "./prepare.js";
 import { swap } from "./shader.js";
 
@@ -85,10 +86,66 @@ export function forest({ places, rows, blocks }, gl) {
           0,
           1,
         );
+  // A 225 m disk meets at most 26 by 26 of the 19 m planting cells.
+  const detail = boughs(),
+    slots = 26 ** 2;
+  const ids = new T.InstancedBufferAttribute(
+    new Float32Array(4 * slots),
+    4,
+  ).setUsage(T.DynamicDrawUsage);
+  detail.setAttribute("first", ids);
+  detail.setAttribute(
+    "stand",
+    new T.InstancedBufferAttribute(
+      new Float32Array([0, 0, 0, -1]),
+      4,
+      false,
+      slots,
+    ),
+  );
+  const hero = new T.Mesh(detail);
+  hero.name = "Snow boughs";
+  hero.visible = false;
+  hero.frustumCulled = false;
+  hero.castShadow = hero.receiveShadow = true;
+  const center = { value: new T.Vector4(0, 0, 0, 0) };
+  function select(eye) {
+    const { value: c } = center;
+    if (c.w && Math.hypot(eye.x - c.x, eye.y - c.y, eye.z - c.z) < 5) return;
+    let n = 0;
+    for (const { first, stand, radius, trees } of blocks) {
+      if (
+        Math.hypot(eye.x - stand[0], eye.y - stand[1], eye.z - stand[2]) >
+        radius + 225
+      )
+        continue;
+      for (let j = 0; j < trees; j++) {
+        const id = first[0] + j,
+          i = id * 4;
+        if (
+          (places[i] - eye.x) ** 2 +
+            (places[i + 1] - eye.y) ** 2 +
+            (places[i + 2] - eye.z) ** 2 >
+          225 ** 2
+        )
+          continue;
+        ids.setXYZW(n++, id, j, Math.cos(j * TURN), Math.sin(j * TURN));
+      }
+    }
+    c.set(...eye, n ? 225 : 0);
+    detail.instanceCount = n;
+    hero.visible = n > 0;
+    if (n) {
+      ids.clearUpdateRanges();
+      ids.addUpdateRange(0, 4 * n);
+      ids.needsUpdate = true;
+    }
+  }
   // Replace the standard placement with the lookup above.
   function place(shader) {
     shader.uniforms.treePlaces = { value: texture };
     shader.uniforms.treeView = view;
+    shader.uniforms.treeCenter = center;
     let code = swap(
       shader.vertexShader,
       "void main() {",
@@ -98,7 +155,9 @@ export function forest({ places, rows, blocks }, gl) {
  // Turn the cluster's heading by this tree's share of it.
  vec2 turn=vec2(first.z*member.y-first.w*member.z,first.w*member.y+first.z*member.z);
  float shown=floor(stand.w*(1.-.61*clamp((length(vec4(stand.xyz-treeView.xyz,treeView.w))-4800.)/2600.,0.,1.)));
- if(first.y+member.x>=shown)spot.w=0.;
+ bool detailed=stand.w<0.;
+ if(detailed)turn=first.zw;
+ else if(first.y+member.x>=shown || (treeCenter.w>0. && distance(treeCenter.xyz,spot.xyz)<=treeCenter.w))spot.w=0.;
  `,
     );
     code = swap(
@@ -115,18 +174,21 @@ export function forest({ places, rows, blocks }, gl) {
  // Slender birches have a pale trunk and narrower, higher crown.
  bool birch=(id%11)==0;
  vec3 branch=position;
- if(birch){
+ if(detailed){
+   if((birch&&member.y==1.)||(!birch&&member.y==2.)) branch=vec3(0.);
+   if(!birch&&id%3==0)branch.xz*=.74;
+ }else if(birch){
    if(position.y<.01)branch.xz*=.16;
    else if(position.y<.4){branch.y=.43;branch.xz*=.76;}
  }
  #ifdef TREE_SHADE
- foliage=vec3(position.y, float(birch),float(id%7)/7.);
+ foliage=vec3(detailed?member.z:position.y, float(birch),float(id%7)/7.);
  #endif
  vec3 transformed=vec3(turn.x*branch.x+turn.y*branch.z,branch.y,turn.x*branch.z-turn.y*branch.x)*spot.w+spot.xyz;
  `,
     );
     shader.vertexShader =
-      "uniform highp sampler2D treePlaces;\nuniform vec4 treeView;\nattribute vec4 first;\nattribute vec4 stand;\nattribute vec3 member;\n" +
+      "uniform highp sampler2D treePlaces;\nuniform vec4 treeView,treeCenter;\nattribute vec4 first;\nattribute vec4 stand;\nattribute vec3 member;\n" +
       code;
   }
   // Vertices shared between sides also break the shadow offset, which three.js
@@ -156,6 +218,7 @@ export function forest({ places, rows, blocks }, gl) {
   }
 
   const shadow = new T.MeshDepthMaterial({ depthPacking: T.RGBADepthPacking });
+  hero.customDepthMaterial = shadow;
   shadow.onBeforeCompile = place;
   shadow.customProgramCacheKey = () => "tree-shadow";
   const group = new T.Group();
@@ -186,11 +249,14 @@ export function forest({ places, rows, blocks }, gl) {
    * redraw after a density or detail change.
    */
   function thin(eye, focus, pushed = 0) {
+    select(eye);
     // Turning changes both in their last digits. Ignore moves under a meter.
     const { value: last } = view,
       range = Math.max(0, eye.distanceTo(focus) - pushed);
     if (drawn && focus.distanceTo(last) + Math.abs(range - last.w) < 1)
-      return drawn;
+      return (
+        drawn + (detail.instanceCount * detail.attributes.position.count) / 3
+      );
     last.set(...focus, range);
     drawn = 0;
     for (const { geometry, userData } of group.children) {
@@ -208,10 +274,13 @@ export function forest({ places, rows, blocks }, gl) {
       );
       drawn += (geometry.instanceCount * geometry.drawRange.count) / 3;
     }
-    return drawn;
+    return (
+      drawn + (detail.instanceCount * detail.attributes.position.count) / 3
+    );
   }
   return {
     group,
+    hero,
     shade,
     thin,
     /** Set the vertex convention again after the GPU context comes back. */

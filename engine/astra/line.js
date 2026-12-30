@@ -157,6 +157,17 @@ export function tower(i) {
         );
       }
     }
+    for (let i = -11; i <= 11; i++)
+      box(
+        chassis,
+        i % 5 ? grey : amber,
+        i * 0.199,
+        0.307,
+        -0.533 * s,
+        0.146,
+        0.046,
+        0.39,
+      );
     for (const y of [0.746, 1.143])
       box(chassis, steel, 0, y, -0.69 * s, 4.62, 0.042, 0.045);
   }
@@ -371,10 +382,10 @@ export function terminal(style, sign = "", color) {
       );
     }
   }
-  for (let j = -4; j <= 4; j++)
+  for (let j = -1; j <= 1; j++)
     box(station, steel, 5.66, -3.83, 1.33 * j, 0.065, 1.06, 0.065);
   for (const y of [-3.79, -3.31])
-    box(station, steel, 5.66, y, 0, 0.065, 0.065, 10.67);
+    box(station, steel, 5.66, y, 0, 0.065, 0.065, 2.72);
   for (const s of sides) {
     const x = -4.42 + 4.19 * s;
     const foot = x - (style === "wedge" ? 1.76 : 0) * s;
@@ -528,5 +539,48 @@ export function vintageStation(kind, detail, sign = "") {
     box(g, grey, 0, 0.25, 0, 0.41, 0.62, 0.41);
     box(g, dark, 5.5, -3.29, 0, 1, 1.82, 2.59);
   }
+  return g;
+}
+
+// Both pads use the carrier heading. A wide stripe marks the chair line.
+export function landing(end) {
+  const g = new Group(),
+    sign = end === "base" ? 1 : -1;
+  box(g, slate, sign * 2, -0.49, 0, 15, 0.94, 4.84);
+  box(g, dark, sign * 2, -0.015, 0, 15, 0.03, 4.79);
+  for (const s of sides) {
+    box(g, amber, sign * 2, 0.002, s * 2.29, 15, 0.012, 0.056);
+    box(g, light, sign * 2, -0.081, s * 2.43, 15, 0.09, 0.05);
+  }
+  box(g, white, sign * 2.5, 0.004, 0, 0.19, 0.012, 4.5);
+  for (let j = -4; j <= 6; j++)
+    box(g, grey, sign * j, 0.003, 0, 0.032, 0.008, 4.46);
+  const hut = group(g, sign * 3, 0, -4.3);
+  box(hut, grey, 0, -0.63, 0, 1.89, 1.26, 1.63);
+  box(hut, slate, 0, 0.45, 0, 1.91, 0.9, 1.65);
+  box(hut, pane, 0, 1.465, 0, 1.88, 1.15, 1.62);
+  for (const s of sides)
+    for (const k of sides)
+      box(hut, steel, 0.916 * s, 1.46, 0.79 * k, 0.063, 1.2, 0.062);
+  for (const s of sides) {
+    box(hut, steel, 0, 1.46, 0.81 * s, 0.04, 1.2, 0.04);
+    box(hut, steel, 0.94 * s, 1.46, 0, 0.04, 1.2, 0.04);
+  }
+  box(hut, amber, 0, 0.88, 0, 1.94, 0.066, 1.69);
+  box(hut, dark, 0, 2.12, 0, 2.24, 0.18, 1.93);
+  box(hut, white, 0, 2.24, 0, 2.16, 0.09, 1.86);
+  box(hut, lamp, 0, 2.01, 0.87, 1.6, 0.06, 0.05);
+  box(hut, blue, 0, 0.517, 0.841, 1.83, 0.56, 0.036);
+  lettering(
+    hut,
+    end === "base" ? "LOAD" : "EXIT",
+    white,
+    0.27,
+    0,
+    0.52,
+    0.87,
+    1,
+    1.62,
+  );
   return g;
 }

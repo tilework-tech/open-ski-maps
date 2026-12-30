@@ -1029,3 +1029,182 @@ test("opening a mountain sends a single copy of each grid to workers", async (t)
   assert.deepEqual(sent.sort(), received.sort());
   assert.deepEqual(ui.errors, []);
 });
+
+test("close lift trips pause, resume and leave no graphics objects after switching", async (t) => {
+  const ui = await openPage(t, { width: 390, height: 844, dpr: 2 });
+  for (const slug of [
+    "testberg",
+    "killington",
+    "whistler-blackcomb",
+    "testberg",
+  ]) {
+    await ui.open(slug);
+    await ui.set({ time: "Midday", weather: "Clear" });
+    await ui.page.evaluate(() => {
+      const p = bench.pack,
+        l =
+          p.lifts.find((f) => f.id === "bubble") ??
+          p.lifts.find((f) => f.archetype === "quad") ??
+          p.lifts[0];
+      const view = p.mountain.cameras[0];
+      const r = renderers.at(-1).deref();
+      const render = r.render;
+      window.foliage = window.carvers = 0;
+      r.render = function (scene, ...args) {
+        scene.traverseVisible((o) => {
+          if (o.name === "Snow boughs")
+            foliage = Math.max(foliage, o.geometry.instanceCount);
+          if (o.name.startsWith("Carver torso"))
+            carvers = Math.max(carvers, o.count);
+        });
+        return render.call(this, scene, ...args);
+      };
+      Object.assign(view, {
+        target: l.path[0],
+        elevation_m: undefined,
+        eye: [50, 50, 82],
+        narrow: { scale: 1 },
+      });
+      map.camera(0);
+    });
+    await ui.quiet();
+    await ui.frames(10);
+    const m = await ui.memory();
+    assert.ok(
+      m.bufferBytes > 0 && m.bufferBytes < 16e6,
+      slug + " " + m.bufferBytes,
+    );
+    if (slug === "whistler-blackcomb") {
+      await ui.page.evaluate(() => {
+        const p = bench.pack;
+        p.mountain.cameras[0].target = p.lifts
+          .find((l) => l.archetype === "quad")
+          .path.at(-1);
+        map.camera(0);
+      });
+      await ui.frames(6);
+      const [trees, riders] = await ui.page.evaluate(() => [foliage, carvers]);
+      assert.ok(
+        trees > 0 && riders > 0 && riders <= 32,
+        JSON.stringify({ trees, riders }),
+      );
+    }
+    if (slug === "testberg") {
+      const draws = () => ui.page.evaluate(() => __probe.draws);
+      const frozen = await draws();
+      await ui.frames(4);
+      assert.equal(await draws(), frozen);
+      await ui.set({ layers: { trails: false } });
+      await ui.page.emulateMedia({ reducedMotion: "no-preference" });
+      await ui.frames(4);
+      const before = await draws();
+      await ui.frames(4);
+      assert.ok((await draws()) > before);
+      await ui.page.emulateMedia({ reducedMotion: "reduce" });
+    }
+    const counts = await ui.page.evaluate(() => {
+      const r = renderers.at(-1).deref(),
+        gl = r.getContext();
+      bench.close();
+      return { ...r.info.memory, lost: gl.isContextLost() };
+    });
+    assert.deepEqual(counts, { textures: 0, geometries: 0, lost: true });
+    const left = await ui.memory();
+    assert.equal(left.buffers, 0);
+    assert.equal(left.sampleBytes, 0);
+    assert.ok(left.textureBytes < 1000);
+  }
+  assert.deepEqual(ui.errors, []);
+});
+
+test("an open lift shows moving passengers and ambient visitors without a reported wait", async (t) => {
+  const ui = await openPage(t, undefined, {
+    init: () => {
+      window.traffic = [];
+      window.addEventListener("DOMContentLoaded", () => {
+        __THREE_DEVTOOLS__.addEventListener("observe", ({ detail: r }) => {
+          if (!r.isWebGLRenderer) return;
+          const render = r.render;
+          r.render = function (scene, ...args) {
+            const group = scene.getObjectByName("Lifts");
+            if (group) {
+              let visitors = 0,
+                up = 0,
+                boarding = 0,
+                exit = 0;
+              group.traverseVisible((o) => {
+                if (o.name === "Corral jackets") visitors += o.count;
+                if (!o.name.startsWith("Passenger torso")) return;
+                for (let i = 0; i < o.count; i++) {
+                  const z = o.instanceMatrix.array[i * 16 + 14];
+                  if (z > 1201) boarding++;
+                  else if (z < 29) exit++;
+                  else up++;
+                }
+              });
+              traffic.push({ visitors, up, boarding, exit });
+            }
+            return render.call(this, scene, ...args);
+          };
+        });
+      });
+    },
+  });
+  await ui.open("testberg");
+  const report = async (open, wait_min) =>
+    ui.page.evaluate(
+      ([open, wait_min]) => {
+        const p = bench.pack;
+        Object.assign(p.mountain.cameras[0], {
+          target: [0, 1200],
+          eye: [45, 45, 70],
+        });
+        map.camera(0);
+        map.set({ time: "Midday", weather: "Clear" });
+        return map.operations({
+          fetchedAt: new Date().toISOString(),
+          today: { lifts: { bubble: { open, wait_min } }, closedTrails: [] },
+        });
+      },
+      [open, wait_min],
+    );
+  assert.ok(await report(true));
+  await ui.frames(6);
+  const latest = () => ui.page.evaluate(() => traffic.at(-1));
+  assert.ok((await latest()).visitors > 0);
+  assert.ok((await latest()).up > 0);
+  assert.equal(
+    await ui.page.evaluate(() =>
+      bench.pack.ops.wait(
+        bench.pack.lifts.find((l) => l.id === "bubble"),
+        false,
+      ),
+    ),
+    null,
+  );
+  await report(true, 0);
+  await ui.frames();
+  assert.equal((await latest()).visitors, 0);
+  await ui.page.emulateMedia({ reducedMotion: "no-preference" });
+  await ui.page.evaluate(() => (traffic.length = 0));
+  await ui.page.waitForFunction(() => traffic.some((f) => f.boarding > 0));
+  await ui.page.evaluate(() => {
+    Object.assign(bench.pack.mountain.cameras[0], {
+      target: [0, 30],
+      eye: [45, 45, 70],
+    });
+    map.camera(0);
+  });
+  await ui.page.evaluate(() => (traffic.length = 0));
+  await ui.page.waitForFunction(() => traffic.some((f) => f.exit > 0));
+  await ui.page.emulateMedia({ reducedMotion: "reduce" });
+  await report(false);
+  await ui.frames(6);
+  assert.deepEqual(await latest(), {
+    visitors: 0,
+    up: 0,
+    boarding: 0,
+    exit: 0,
+  });
+  assert.deepEqual(ui.errors, []);
+});

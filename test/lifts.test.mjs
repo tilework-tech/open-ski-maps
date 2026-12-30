@@ -144,7 +144,9 @@ test("a longer wait fills the corral, and closing empties it", () => {
   function guests(minutes) {
     lifts.update({ closed: () => minutes === null, wait: () => minutes });
     lifts.tick(200, cam);
-    return positions(lifts.group).filter((p) => p.x < -20).length;
+    return each(lifts.group, (obj) => obj.name === "Corral jackets").filter(
+      Boolean,
+    ).length;
   }
   const short = guests(2);
   assert.ok(short >= 3);
@@ -170,7 +172,11 @@ test("a lift whose wait nobody reported has no line", () => {
   const lifts = create([lift("gondola", 8)]);
   lifts.update({ closed: () => false, wait: () => null });
   lifts.tick(200, cam);
-  assert.equal(positions(lifts.group).filter((p) => p.x < -20).length, 0);
+  assert.equal(
+    each(lifts.group, (obj) => obj.name === "Corral jackets").filter(Boolean)
+      .length,
+    0,
+  );
 });
 test("two lifts that meet at one station leave room for both bullwheels", () => {
   const one = lift("gondola", 8, { id: "a" }),
@@ -316,7 +322,7 @@ function carriers(archetype, seats, look, near) {
   const shapes = [];
   lifts.group.traverse((obj) => {
     if (!obj.isInstancedMesh || !obj.count) return;
-    if (/tower|terminal|rope|plates/i.test(obj.name)) return;
+    if (/tower|terminal|rope|plates|Grip assembly|door/i.test(obj.name)) return;
     const { position } = obj.geometry.attributes;
     shapes.push(
       Array.from({ length: position.count }, (_, i) =>
