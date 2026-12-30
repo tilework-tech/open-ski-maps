@@ -1,0 +1,289 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "kicking-horse-british-columbia",
+  "slug": "kicking-horse",
+  "name": "Kicking Horse Resort",
+  "region": "Kootenay Rockies",
+  "state": "British Columbia",
+  "country": "CA",
+  "website": "https://kickinghorseresort.com/",
+  "center": [
+    51.2849,
+    -117.0716
+  ],
+  "bounds": [
+    -117.12177,
+    51.25344,
+    -117.02143,
+    51.31636
+  ],
+  "timezone": "America/Edmonton",
+  "projection": {
+    "origin": [
+      51.2849,
+      -117.0716
+    ],
+    "metersPerDegree": [
+      111254.8,
+      69766.9
+    ]
+  },
+  "radius_m": 3500,
+  "elevation": {
+    "summit_m": 2491,
+    "base_m": 1262
+  },
+  "stats": {
+    "lifts": 5,
+    "trails": 77,
+    "vertical_m": 1229,
+    "trailLength_km": 52.9,
+    "easy": 20,
+    "intermediate": 18,
+    "advanced": 26,
+    "expert": 13,
+    "glades": 0,
+    "lit": 0,
+    "longestRun_m": 7239
+  },
+  "nightSkiing": {
+    "available": null
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 701,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 1792,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 701,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 0.6067
+    },
+    "navigation": {
+      "file": "navigation.bin",
+      "size": 701,
+      "type": "uint8",
+      "planes": 2
+    }
+  },
+  "areas": [
+    {
+      "name": "Ozone",
+      "point": [
+        -2025,
+        129
+      ]
+    },
+    {
+      "name": "Whitetooth",
+      "point": [
+        -1456,
+        798
+      ]
+    },
+    {
+      "name": "Terminator Peak",
+      "point": [
+        137,
+        1294
+      ]
+    },
+    {
+      "name": "Terminator 2 Peak",
+      "point": [
+        515,
+        1680
+      ]
+    },
+    {
+      "name": "Eagle's Eye",
+      "point": [
+        -482,
+        1163
+      ]
+    },
+    {
+      "name": "Heaven's Door Yurt cafe",
+      "point": [
+        -164,
+        202
+      ]
+    },
+    {
+      "name": "Kicking Horse Day Lodge",
+      "point": [
+        1568,
+        -1447
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Kicking Horse Resort",
+      "icon": "peak",
+      "target": [
+        276,
+        -23
+      ],
+      "elevation_m": 2024,
+      "eye": [
+        2382,
+        1084,
+        -2559
+      ],
+      "width_m": 4088
+    },
+    {
+      "name": "Kicking Horse Day Lodge",
+      "icon": "camera",
+      "target": [
+        1445,
+        -1315
+      ],
+      "eye": [
+        783,
+        520,
+        -842
+      ],
+      "labels": [
+        "172464322",
+        "31289028",
+        "31289030",
+        "31289145",
+        "1483302018"
+      ],
+      "readout": [
+        1568,
+        -1447
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        300,
+        900
+      ],
+      "eye": [
+        605,
+        900,
+        -1372
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        0,
+        -4
+      ],
+      "eye": [
+        0,
+        6816,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 4429
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        51.28337,
+        -117.09843
+      ],
+      "elevation_m": 2491
+    },
+    "base": {
+      "coordinates": [
+        51.29742,
+        -117.0473
+      ],
+      "elevation_m": 1262
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Lidar from NRCan HRDEM. Contains information licensed under the Open Government Licence – Canada",
+      "url": "https://open.canada.ca/data/dataset/957782bf-847c-4644-a757-e383c0057995",
+      "license": "OGL-Canada-2.0"
+    },
+    {
+      "text": "Ground from NRCan MRDEM-30. Contains information licensed under the Open Government Licence – Canada",
+      "url": "https://open.canada.ca/data/en/dataset/18752265-bda3-498c-a4ba-9dfe68cb98da",
+      "license": "OGL-Canada-2.0"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS",
+      "url": "https://registry.opendata.aws/terrain-tiles/"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimates. Data Source: Environment and Climate Change Canada and NAV CANADA",
+      "url": "https://eccc-msc.github.io/open-data/en/licence/",
+      "license": "ECCC Data Services End-use Licence"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-30T00:09:23.867Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-29T23:42:50Z",
+    "elevation": [
+      "BC-Golden_UTM11_2021-1m 61%",
+      "NRCan MRDEM 30 m 39%"
+    ],
+    "warnings": [
+      "1 m lidar covers 61% of the map, so some cliff flags are missing"
+    ]
+  },
+  "backcountry": {
+    "available": true,
+    "because": [
+      "a continuous slope of 826 m and 128 ha off the runs"
+    ]
+  },
+  "files": {
+    "weather": "weather.json",
+    "navigation": "navigation.json"
+  }
+}

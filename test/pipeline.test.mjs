@@ -561,6 +561,7 @@ test("lodges come from OSM, and unknown services are never invented", () => {
     ["Example Base Lodge"],
   );
   assert.equal(lodges.lodges[0].dining, undefined);
+  assert.equal(lodges.lodges[0].busyness, undefined);
   assert.equal(lodges.buildings.length, 2);
 });
 test("the builder supplies views, areas and labels that refer to real features", () => {

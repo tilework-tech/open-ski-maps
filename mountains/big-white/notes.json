@@ -1,0 +1,12 @@
+[
+  {
+    "id": "big-white-terrain",
+    "targetType": "lift",
+    "targetId": "99370608",
+    "title": "Limits of the terrain map",
+    "body": "1 m lidar covers 50.6% of this map. The 30 m ground model used elsewhere can miss cliffs and gullies. Cliff flags are missing outside the lidar coverage.",
+    "category": "hazard",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-29T23:56:00Z"
+  }
+]

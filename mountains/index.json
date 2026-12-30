@@ -5695,5 +5695,113 @@
       "alpine-meadows",
       "olympic-valley"
     ]
+  },
+  {
+    "slug": "panorama",
+    "name": "Panorama Mountain Resort",
+    "state": "BC",
+    "region": "BC",
+    "center": [
+      -116.2132,
+      50.4428
+    ],
+    "status": "live",
+    "vertical": 4304,
+    "trails": 174,
+    "lifts": 10,
+    "glades": true,
+    "backcountry": true,
+    "night": false,
+    "source": "https://www.panoramaresort.com/"
+  },
+  {
+    "slug": "fernie",
+    "name": "Fernie Alpine Resort",
+    "state": "BC",
+    "region": "BC",
+    "center": [
+      -115.1062,
+      49.457
+    ],
+    "status": "live",
+    "vertical": 3409,
+    "trails": 151,
+    "lifts": 10,
+    "glades": true,
+    "backcountry": true,
+    "night": false,
+    "source": "https://skifernie.com/"
+  },
+  {
+    "slug": "silver-star",
+    "name": "Silver Star Mountain Resort",
+    "state": "BC",
+    "region": "BC",
+    "center": [
+      -119.0452,
+      50.3769
+    ],
+    "status": "live",
+    "vertical": 2434,
+    "trails": 195,
+    "lifts": 10,
+    "glades": true,
+    "backcountry": true,
+    "night": true,
+    "source": "https://www.skisilverstar.com/"
+  },
+  {
+    "slug": "big-white",
+    "name": "Big White Ski Resort",
+    "state": "BC",
+    "region": "BC",
+    "center": [
+      -118.9469,
+      49.7375
+    ],
+    "status": "live",
+    "vertical": 2507,
+    "trails": 119,
+    "lifts": 15,
+    "glades": true,
+    "backcountry": true,
+    "night": true,
+    "source": "https://www.bigwhite.com/"
+  },
+  {
+    "slug": "revelstoke",
+    "name": "Revelstoke Mountain Resort",
+    "state": "BC",
+    "region": "BC",
+    "center": [
+      -118.1255,
+      50.9687
+    ],
+    "status": "live",
+    "vertical": 6053,
+    "trails": 82,
+    "lifts": 7,
+    "glades": true,
+    "backcountry": true,
+    "night": false,
+    "source": "https://www.revelstokemountainresort.com/"
+  },
+  {
+    "slug": "kicking-horse",
+    "name": "Kicking Horse Resort",
+    "state": "BC",
+    "region": "BC",
+    "center": [
+      -117.0716,
+      51.2849
+    ],
+    "status": "live",
+    "vertical": 4032,
+    "trails": 77,
+    "lifts": 5,
+    "glades": true,
+    "backcountry": true,
+    "night": false,
+    "source": "https://kickinghorseresort.com/"
   }
 ]

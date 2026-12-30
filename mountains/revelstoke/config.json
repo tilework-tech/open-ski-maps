@@ -1,0 +1,26 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Revelstoke Mountain Resort",
+  "slug": "revelstoke",
+  "region": "Kootenay Rockies",
+  "state": "British Columbia",
+  "country": "CA",
+  "center": [
+    50.9687,
+    -118.1264
+  ],
+  "website": "https://www.revelstokemountainresort.com/",
+  "timezone": "America/Vancouver",
+  "lodges": {
+    "172816196": {
+      "name": "Mackenzie Outpost"
+    }
+  },
+  "trails": {
+    "1317761507": null,
+    "1317761508": null,
+    "1317761509": null,
+    "1317761510": null,
+    "1317761523": null
+  }
+}

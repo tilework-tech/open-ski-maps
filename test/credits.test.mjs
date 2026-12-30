@@ -34,8 +34,23 @@ test("every map credits its street map, forest and weather sources with a link",
     assert.doesNotMatch(text(m), /open-meteo/i, m.slug);
   }
 });
+test("the Interior maps credit the provincial lidar they use", () => {
+  for (const slug of [
+    "panorama",
+    "fernie",
+    "silver-star",
+    "big-white",
+    "revelstoke",
+    "kicking-horse",
+  ]) {
+    const m = canadian.find((m) => m.slug === slug);
+    assert.ok(m, slug);
+    if (slug !== "kicking-horse")
+      assert.match(text(m), /LidarBC.*OGL-BC-2.0/, slug);
+  }
+});
 test("US maps credit USGS, and Canadian maps credit Canada or Québec instead", () => {
-  assert.equal(canadian.length, 125);
+  assert.equal(canadian.length, 131);
   for (const m of mountains)
     if (m.country === "US") assert.match(text(m), /USGS/, m.slug);
     else {

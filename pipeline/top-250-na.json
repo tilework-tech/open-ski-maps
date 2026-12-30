@@ -356,7 +356,7 @@
     },
     {
       "rank": 23,
-      "status": "next",
+      "status": "live",
       "name": "Panorama Mountain Resort",
       "state": "BC",
       "country": "CA",
@@ -367,7 +367,8 @@
       "lifts": 10,
       "aerialLifts": 7,
       "score": 87.8,
-      "source": "https://openskimap.org/?obj=7f0f9748509826cf58fa1961ee12560933bbf7ab"
+      "source": "https://openskimap.org/?obj=7f0f9748509826cf58fa1961ee12560933bbf7ab",
+      "slug": "panorama"
     },
     {
       "rank": 24,
@@ -451,7 +452,7 @@
     },
     {
       "rank": 29,
-      "status": "next",
+      "status": "live",
       "name": "Fernie Alpine Resort",
       "state": "BC",
       "country": "CA",
@@ -462,11 +463,12 @@
       "lifts": 10,
       "aerialLifts": 7,
       "score": 84.7,
-      "source": "https://openskimap.org/?obj=ecea3ea316650e534c05c56dca021977818dc214"
+      "source": "https://openskimap.org/?obj=ecea3ea316650e534c05c56dca021977818dc214",
+      "slug": "fernie"
     },
     {
       "rank": 30,
-      "status": "next",
+      "status": "live",
       "name": "Silver Star Mountain Resort",
       "state": "BC",
       "country": "CA",
@@ -477,7 +479,8 @@
       "lifts": 11,
       "aerialLifts": 6,
       "score": 84.5,
-      "source": "https://openskimap.org/?obj=ca99961abe8fc871ad3abe87479e4dbb2875d978"
+      "source": "https://openskimap.org/?obj=ca99961abe8fc871ad3abe87479e4dbb2875d978",
+      "slug": "silver-star"
     },
     {
       "rank": 31,
@@ -544,7 +547,7 @@
     },
     {
       "rank": 35,
-      "status": "next",
+      "status": "live",
       "name": "Big White Ski Resort",
       "state": "BC",
       "country": "CA",
@@ -555,7 +558,8 @@
       "lifts": 16,
       "aerialLifts": 11,
       "score": 81.8,
-      "source": "https://openskimap.org/?obj=f3592759a147841bcd9a939f6ce75e8ecf30433c"
+      "source": "https://openskimap.org/?obj=f3592759a147841bcd9a939f6ce75e8ecf30433c",
+      "slug": "big-white"
     },
     {
       "rank": 36,
@@ -697,7 +701,7 @@
     },
     {
       "rank": 45,
-      "status": "next",
+      "status": "live",
       "name": "Revelstoke Mountain Resort",
       "state": "BC",
       "country": "CA",
@@ -708,7 +712,8 @@
       "lifts": 7,
       "aerialLifts": 5,
       "score": 78.5,
-      "source": "https://openskimap.org/?obj=6faaf565a7e86fda4d669a8faa004d9aa5b7ad49"
+      "source": "https://openskimap.org/?obj=6faaf565a7e86fda4d669a8faa004d9aa5b7ad49",
+      "slug": "revelstoke"
     },
     {
       "rank": 46,
@@ -1020,7 +1025,7 @@
     },
     {
       "rank": 66,
-      "status": "next",
+      "status": "live",
       "name": "Kicking Horse Resort",
       "state": "BC",
       "country": "CA",
@@ -1031,7 +1036,8 @@
       "lifts": 5,
       "aerialLifts": 4,
       "score": 70.8,
-      "source": "https://openskimap.org/?obj=64e116daf22181604ec3123222b9e6757d0d6ebb"
+      "source": "https://openskimap.org/?obj=64e116daf22181604ec3123222b9e6757d0d6ebb",
+      "slug": "kicking-horse"
     },
     {
       "rank": 67,

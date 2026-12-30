@@ -1,0 +1,282 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "fernie-british-columbia",
+  "slug": "fernie",
+  "name": "Fernie Alpine Resort",
+  "region": "Kootenay Rockies",
+  "state": "British Columbia",
+  "country": "CA",
+  "website": "https://skifernie.com/",
+  "center": [
+    49.457,
+    -115.1062
+  ],
+  "bounds": [
+    -115.15448,
+    49.42553,
+    -115.05792,
+    49.48847
+  ],
+  "timezone": "America/Edmonton",
+  "projection": {
+    "origin": [
+      49.457,
+      -115.1062
+    ],
+    "metersPerDegree": [
+      111219.7,
+      72500
+    ]
+  },
+  "radius_m": 3500,
+  "elevation": {
+    "summit_m": 2098,
+    "base_m": 1059
+  },
+  "stats": {
+    "lifts": 10,
+    "trails": 151,
+    "vertical_m": 1039,
+    "trailLength_km": 99.5,
+    "easy": 22,
+    "intermediate": 49,
+    "advanced": 47,
+    "expert": 31,
+    "glades": 2,
+    "lit": 0,
+    "longestRun_m": 4881
+  },
+  "nightSkiing": {
+    "available": null
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 701,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 1792,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 701,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 0.9938
+    },
+    "navigation": {
+      "file": "navigation.bin",
+      "size": 701,
+      "type": "uint8",
+      "planes": 2
+    }
+  },
+  "areas": [
+    {
+      "name": "Grizzly Peak",
+      "point": [
+        -1652,
+        -418
+      ]
+    },
+    {
+      "name": "Polar Peak",
+      "point": [
+        -923,
+        652
+      ]
+    },
+    {
+      "name": "Day Lodge",
+      "point": [
+        1413,
+        -688
+      ]
+    },
+    {
+      "name": "Lost Boys Cafe",
+      "point": [
+        457,
+        1865
+      ]
+    },
+    {
+      "name": "Boomerang",
+      "point": [
+        -703,
+        -775
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Fernie Alpine Resort",
+      "icon": "peak",
+      "target": [
+        -47,
+        -252
+      ],
+      "elevation_m": 1703,
+      "eye": [
+        4664,
+        1612,
+        -2299
+      ],
+      "width_m": 5429
+    },
+    {
+      "name": "Day Lodge",
+      "icon": "camera",
+      "target": [
+        1252,
+        -608
+      ],
+      "eye": [
+        1031,
+        520,
+        -508
+      ],
+      "labels": [
+        "171808650",
+        "31363883",
+        "31363886",
+        "35034836",
+        "35035513",
+        "258234541"
+      ],
+      "readout": [
+        1413,
+        -688
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        -1100,
+        1100
+      ],
+      "eye": [
+        -980,
+        900,
+        1135
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        2,
+        -4
+      ],
+      "eye": [
+        0,
+        9050,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 5881
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        49.45117,
+        -115.11908
+      ],
+      "elevation_m": 2098
+    },
+    "base": {
+      "coordinates": [
+        49.46516,
+        -115.08703
+      ],
+      "elevation_m": 1059
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Lidar from NRCan HRDEM. Contains information licensed under the Open Government Licence – Canada",
+      "url": "https://open.canada.ca/data/dataset/957782bf-847c-4644-a757-e383c0057995",
+      "license": "OGL-Canada-2.0"
+    },
+    {
+      "text": "Lidar from LidarBC. Contains information licensed under the Open Government Licence – British Columbia",
+      "url": "https://lidar.gov.bc.ca/",
+      "license": "OGL-BC-2.0"
+    },
+    {
+      "text": "Ground from NRCan MRDEM-30. Contains information licensed under the Open Government Licence – Canada",
+      "url": "https://open.canada.ca/data/en/dataset/18752265-bda3-498c-a4ba-9dfe68cb98da",
+      "license": "OGL-Canada-2.0"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS",
+      "url": "https://registry.opendata.aws/terrain-tiles/"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimates. Data Source: Environment and Climate Change Canada and NAV CANADA",
+      "url": "https://eccc-msc.github.io/open-data/en/licence/",
+      "license": "ECCC Data Services End-use Licence"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-30T00:08:24.536Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-29T23:40:51Z",
+    "elevation": [
+      "NRCAN-FHIMP_PICAI_BC_South_East_UTM11_2023-1m 56%",
+      "BC-BC_East_Kootenay_UTM11_2016-1m 28%",
+      "bc_082g045_xli1m_utm11_2022 13%",
+      "bc_082g045_xli1m_utm11_2016 2%",
+      "NRCan MRDEM 30 m 1%"
+    ],
+    "warnings": []
+  },
+  "backcountry": {
+    "available": true,
+    "because": [
+      "a continuous slope of 777 m and 106 ha off the runs"
+    ]
+  },
+  "files": {
+    "weather": "weather.json",
+    "navigation": "navigation.json"
+  }
+}

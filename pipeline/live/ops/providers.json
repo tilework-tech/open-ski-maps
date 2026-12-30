@@ -678,7 +678,7 @@
     "resorts-of-the-canadian-rockies": {
       "name": "Resorts of the Canadian Rockies",
       "status": "wired",
-      "mountains": ["station-touristique-stoneham"],
+      "mountains": ["station-touristique-stoneham", "fernie", "kicking-horse"],
       "basis": "The report page is public and robots.txt allows it. The website terms restrict automated reading or reuse. Only facts and a short, credited excerpt are kept.",
       "terms": "https://skircr.com/legal/privacy-policy/",
       "contact": "https://mont-sainte-anne.com/nous-joindre/"
@@ -2141,6 +2141,34 @@
       "mountains": ["sun-valley"],
       "basis": "The public mountain report displays lift and trail status without a login. Only facts are kept.",
       "contact": "https://www.sunvalley.com/"
+    },
+    "panorama": {
+      "name": "Panorama Mountain Resort",
+      "status": "wired",
+      "mountains": ["panorama"],
+      "basis": "The daily snow report lists lift and trail status separately.",
+      "contact": "https://www.panoramaresort.com/"
+    },
+    "silver-star": {
+      "name": "Silver Star Mountain Resort",
+      "status": "wired",
+      "mountains": ["silver-star"],
+      "basis": "The resort publishes a public JSON lift and trail report for its website.",
+      "contact": "https://www.skisilverstar.com/"
+    },
+    "big-white": {
+      "name": "Big White Ski Resort",
+      "status": "wired",
+      "mountains": ["big-white"],
+      "basis": "Public lift icons and run status labels on the grooming report.",
+      "contact": "https://www.bigwhite.com/"
+    },
+    "revelstoke": {
+      "name": "Revelstoke Mountain Resort",
+      "status": "wired",
+      "mountains": ["revelstoke"],
+      "basis": "The public lifts and grooming report lists chairs, trail sections and grooming.",
+      "contact": "https://www.revelstokemountainresort.com/"
     }
   }
 }
