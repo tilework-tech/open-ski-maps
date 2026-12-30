@@ -53,7 +53,7 @@ const pack5551 = (pixels, out, from = 0) => {
  *
  * Also returns the forest density that the cover was made of.
  */
-export function coverTexture(pack, kind, createCanvas) {
+export function coverTexture(pack, kind, createCanvas, sendDensity) {
   const canvas = createCanvas();
   paintCover(pack, canvas);
   const size = canvas.width,
@@ -66,6 +66,17 @@ export function coverTexture(pack, kind, createCanvas) {
     half = compress ? new Uint16Array((size / 2) ** 2) : null;
   // One full readback would hold 38 MB, so read strips.
   const strip = 256;
+  // With two workers, let planting overlap block compression. A second
+  // striped read costs less than keeping a full RGBA copy of the canvas.
+  if (sendDensity) {
+    for (let top = 0; top < size; top += strip) {
+      const rows = Math.min(strip, size - top),
+        { data } = pen.getImageData(0, top, size, rows);
+      for (let i = 0; i < size * rows; i++)
+        density[top * size + i] = data[4 * i];
+    }
+    sendDensity(density);
+  }
   for (let top = 0; top < size; top += strip) {
     const rows = Math.min(strip, size - top),
       image = pen.getImageData(0, top, size, rows).data,
@@ -73,7 +84,7 @@ export function coverTexture(pack, kind, createCanvas) {
       from = top * size;
     for (let i = 0; i < pixels.length; i++) {
       const v = pixels[i];
-      density[from + i] = v;
+      if (!sendDensity) density[from + i] = v;
       pixels[i] =
         five[v & 255] |
         (five[(v >>> 8) & 255] << 8) |

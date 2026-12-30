@@ -7,12 +7,12 @@ const answer = (made) => self.postMessage(made, buffersOf(made));
 const parts = {
   mask({ raw, want, link }) {
     if (!self.OffscreenCanvas) throw new Error("No canvas in a worker");
-    const { density, made } = prepareMask(
+    const { made } = prepareMask(
       raw,
       want,
       () => new OffscreenCanvas(1, 1),
+      (density) => link.postMessage(density, [density.buffer]),
     );
-    link.postMessage(density, [density.buffer]);
     answer(made);
   },
   terrain({ raw, link }) {

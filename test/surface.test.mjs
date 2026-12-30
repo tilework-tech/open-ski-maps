@@ -7,7 +7,12 @@ import { REST } from "../engine/bc7.js";
 import { BARE, FOREST, GAP, LEAN, LINE } from "../engine/eac.js";
 import { paintCover } from "../engine/cover.js";
 import { createPack, outlinePack } from "../engine/pack.js";
-import { prepare } from "../engine/prepare.js";
+import {
+  prepare,
+  prepareMask,
+  prepareTerrain,
+  join,
+} from "../engine/prepare.js";
 import { readPack } from "../pipeline/lib/files.mjs";
 import { decodeBlocks } from "./fixtures/blocks.mjs";
 import { resort } from "./fixtures/resort.mjs";
@@ -194,4 +199,19 @@ test("the 2D relief asks for the grids alone", () => {
   assert.equal(again.elevation(12, 34), pack.elevation(12, 34));
   assert.deepEqual(again.canopy, pack.canopy);
   assert.deepEqual(again.slope, pack.slope);
+});
+
+test("transferring forest density leaves the same trees, lights and ground as on the page", () => {
+  const raw = resort();
+  for (const mask of ["bc7", "eac", "plain"]) {
+    const finish = prepareTerrain(raw);
+    let terrain;
+    const { made } = prepareMask(raw, { mask }, canvas, (density) => {
+      terrain = finish(
+        structuredClone(density, { transfer: [density.buffer] }),
+      );
+    });
+    assert.ok(terrain, "density reached the terrain worker");
+    assert.deepEqual(join(made, terrain), prepare(raw, { mask }, canvas));
+  }
 });

@@ -346,11 +346,14 @@ test("a full-size map keeps its GPU textures small in any light and weather", as
   assert.ok(clear < 49, clear + " MB in clear daylight");
   const cloudy = await size({ time: "Midday", weather: "Overcast" });
   assert.ok(cloudy < 53.5, cloudy + " MB under clouds");
+  const sunset = await size({ time: "Alpenglow", weather: "Overcast" });
+  assert.ok(sunset - cloudy < 2.3, sunset - cloudy + " MB for bloom");
   // Glowing lights add bloom, and the stars have their own texture.
   const night = await size({ time: "Night", weather: "Snow" });
   assert.ok(night < 61, night + " MB on a snowy night");
   const again = await size({ time: "Midday", weather: "Clear" });
   assert.ok(again < clear + 4, "a night sky does not stay in memory");
+  assert.deepEqual(ui.errors, []);
 });
 
 for (const [screen, size, textures, samples] of [

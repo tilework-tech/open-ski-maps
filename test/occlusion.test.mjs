@@ -71,3 +71,34 @@ test("steep uphill rays still see a ridge beyond the first clear valley", () => 
     assert.ok(!hides({ x: 904, y: 880, z }, point));
   }
 });
+
+test("shallow climbs past shared tile corners match the full march in every direction", () => {
+  const pack = load("whistler-blackcomb"),
+    hides = occluder(pack);
+  let hidden = 0,
+    total = 0;
+  for (const x of [-1580, 20, 1620])
+    for (const z of [-780, 20, 820]) {
+      const point = { x, y: pack.height(x, z), z };
+      for (const dx of [-3200, 0, 3200])
+        for (const dz of [-3200, 0, 3200]) {
+          if (!dx && !dz) continue;
+          for (const grade of [0.1249, 0.125, 0.1999, 0.2, 0.4]) {
+            const eye = {
+              x: x + dx,
+              y: point.y + grade * (Math.abs(dx) + Math.abs(dz)),
+              z: z + dz,
+            };
+            const expected = march(pack, eye, point);
+            assert.equal(
+              hides(eye, point),
+              expected,
+              JSON.stringify({ eye, point }),
+            );
+            hidden += expected;
+            total++;
+          }
+        }
+    }
+  assert.ok(hidden && hidden < total);
+});

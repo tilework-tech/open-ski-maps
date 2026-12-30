@@ -177,9 +177,11 @@ export function world(canvas, context, state, place, pack, ui, prepared) {
     samples: samples(),
   });
   const bloom = new UnrealBloomPass(new T.Vector2(64, 64), 0.46, 0.4, 1.45);
+  // The horizontal blur consumes the bright image before the vertical
+  // blur writes its result at the same resolution (UnrealBloomPass r180).
+  bloom.renderTargetBright = bloom.renderTargetsVertical[0];
   // Blurs never test depth, and each target would bring its own buffer.
   for (const target of [
-    bloom.renderTargetBright,
     ...bloom.renderTargetsHorizontal,
     ...bloom.renderTargetsVertical,
   ])
