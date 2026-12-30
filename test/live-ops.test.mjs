@@ -1855,6 +1855,62 @@ test("a Boyne resort leaves out the areas that its map does not cover", () => {
     snowfall24h_cm: 2.5,
   });
   assert.deepEqual(readNotes(feed, summit), ["Fresh corduroy today."]);
+  const alpental = sources.find((s) => s.slug === "alpental");
+  assert.ok(alpental);
+  assert.deepEqual(readAs("alpental", feed), [
+    { kind: "lift", name: "Alpental Chair", open: false },
+    { kind: "trail", name: "Creek Run", open: false, groomed: false },
+  ]);
+  assert.equal(readAcres(feed, alpental), null);
+  assert.deepEqual(readSnow(feed, alpental), {
+    baseDepth_cm: 203.2,
+    snowfall24h_cm: 15.2,
+  });
+  assert.deepEqual(readNotes(feed, alpental), []);
+});
+
+test("Alpental never falls back to Summit when absent from the shared report", () => {
+  const feed = JSON.stringify({
+    currentConditions: {
+      resortLocations: {
+        location: [{ name: "Summit West", base: { inches: "50" } }],
+      },
+    },
+    facilities: {
+      areas: {
+        area: [
+          {
+            name: "Summit West",
+            lifts: { lift: [{ name: "Carpet", status: "Open" }] },
+          },
+        ],
+      },
+    },
+  });
+  const alpental = sources.find((s) => s.slug === "alpental");
+  assert.ok(alpental);
+  assert.deepEqual(readAs("alpental", feed), []);
+  assert.equal(readSnow(feed, alpental), null);
+});
+
+test("Alpental distinguishes the Saint Bernard chair and run and both Internationale sections", () => {
+  const source = sources.find((s) => s.slug === "alpental");
+  assert.ok(source);
+  const { status } = matchFeatures(
+    [
+      { kind: "lift", name: "St. Bernard Chair", open: true },
+      { kind: "trail", name: "St. Bernard", open: false },
+      { kind: "trail", name: "Upper International", open: false },
+      { kind: "trail", name: "Lower International", open: true },
+    ],
+    load("alpental"),
+    source.aliases,
+  );
+  assert.equal(status.get("31246070"), true);
+  assert.equal(status.get("126248368"), false);
+  assert.equal(status.get("127125252"), false);
+  assert.equal(status.get("464211557"), true);
+  assert.equal(status.get("1326369681"), true);
 });
 
 const missionRidge = (updated) => `

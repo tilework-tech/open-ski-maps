@@ -98,15 +98,22 @@ export function vail(
 /**
  * The resorts of Boyne. Their report pages load this file without a key. Areas
  * and places called Nordic hold cross-country tracks, which the maps leave out.
- * `without` names others that belong to another map or to no map.
+ * `area` selects one area and its base station. `without` excludes whole areas,
+ * including their other stations (for example, Alpental Top).
  */
-export function boyne(slug, name, site, code, { without = [], ...more } = {}) {
+export function boyne(
+  slug,
+  name,
+  site,
+  code,
+  { area, without = [], ...more } = {},
+) {
   const inches = (measure) =>
       centimetres(measure?.inches?.split("-")[0] ?? null, "in"),
     alpine = ({ name = "" }) =>
       !/^nordic\b/i.test(name) &&
-      // "Alpental" also stands for its other places, such as "Alpental Top".
-      !without.some((area) => name.startsWith(area));
+      (!area || name === area) &&
+      !without.some((prefix) => name.startsWith(prefix));
   return {
     slug,
     provider: "boyne-resorts",
@@ -142,15 +149,15 @@ export function boyne(slug, name, site, code, { without = [], ...more } = {}) {
           })),
         ]),
     snow(text) {
-      const places =
-          JSON.parse(text).currentConditions.resortLocations.location.filter(
-            alpine,
-          ),
+      const places = (
+          JSON.parse(text).currentConditions?.resortLocations?.location ?? []
+        ).filter(alpine),
         // A base of zero means that nobody has measured it there.
         place =
           places.find(
             (p) => inches(p.baseMin ?? p.base) || inches(p.baseMax),
           ) ?? places[0];
+      if (!place) return null;
       return snowfall({
         base: inches(place.baseMin ?? place.base),
         max: inches(place.baseMax),
@@ -159,7 +166,7 @@ export function boyne(slug, name, site, code, { without = [], ...more } = {}) {
     },
     acres(text) {
       // The acres of the whole resort say nothing about a part of it.
-      if (without.length) return {};
+      if (area || without.length) return {};
       const { areaOpen, totalTrailArea } =
         JSON.parse(text).currentConditions.resortwide ?? {};
       return { open: areaOpen?.acres, total: totalTrailArea?.acres };

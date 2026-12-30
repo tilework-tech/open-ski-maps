@@ -1,0 +1,22 @@
+[
+  {
+    "id": "alpental-back-bowls",
+    "targetType": "lift",
+    "targetId": "31246074",
+    "title": "Back Bowls access",
+    "body": "Enter only through an open gate with a current Back Bowls pass, a partner, a beacon, a shovel and a probe. Check with patrol first. Computed ski lines and hike zones do not show gate closures or permission to enter.",
+    "category": "access",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-30T05:40:13Z"
+  },
+  {
+    "id": "alpental-uphill",
+    "targetType": "lift",
+    "targetId": "31246073",
+    "title": "No uphill travel during the operating season",
+    "body": "Alpental prohibits uphill travel inside the ski area from the start of winter preparations until crews finish closing for the season. This includes days when lifts are closed.",
+    "category": "access",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-30T05:40:13Z"
+  }
+]

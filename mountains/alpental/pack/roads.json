@@ -1,0 +1,16 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"name":"National Forest Development Road 9040","path":[[1170,149],[1138,83],[1127,68]]},
+{"name":"Erste Strasse","path":[[1326,692],[1322,683],[1314,654],[1291,450],[1288,382],[1285,363],[1280,347],[1253,297],[1228,240],[1216,219],[1192,185],[1170,149]]},
+{"name":"National Forest Development Road 9040","path":[[933,-479],[921,-493],[893,-512],[885,-516],[875,-517],[863,-517],[853,-515],[801,-492]]},
+{"name":"National Forest Development Road 9040","path":[[801,-492],[780,-480]]},
+{"name":"National Forest Development Road 9040","path":[[780,-480],[765,-473],[750,-469],[734,-467],[712,-472],[702,-479],[650,-532],[605,-565],[557,-614],[542,-630],[484,-703],[464,-723],[443,-738],[359,-780]]},
+{"name":"National Forest Development Road 9040","path":[[967,-242],[973,-276],[985,-307],[988,-325],[988,-337],[984,-356],[975,-381],[963,-407],[954,-422]]},
+{"name":"National Forest Development Road 9040","path":[[961,-214],[967,-242]]},
+{"name":"National Forest Development Road 9040","path":[[1127,68],[1105,43],[1010,-76],[977,-124],[968,-140],[959,-170],[957,-185],[961,-214]]},
+{"name":"National Forest Development Road 9040","path":[[359,-780],[347,-776]]},
+{"name":"National Forest Development Road 9040","path":[[954,-422],[948,-434],[933,-479]]}
+]
+}

@@ -89,7 +89,7 @@ const byRegion = {
   Nevada: 'diamond-peak mount-rose',
   California:
     'bear-mountain bear-valley china-peak dodge-ridge donner-ski-ranch heavenly homewood june-mountain kirkwood mammoth-mountain mountain-high mt-baldy mt-shasta-ski-park northstar palisades-tahoe sierra-at-tahoe snow-summit snow-valley-mountain-resort sugar-bowl',
-  Washington: '49-degrees-north bluewood crystal-mountain mission-ridge mt-baker mt-spokane stevens-pass summit-at-snoqualmie white-pass',
+  Washington: '49-degrees-north alpental bluewood crystal-mountain mission-ridge mt-baker mt-spokane stevens-pass summit-at-snoqualmie white-pass',
   Oregon: 'hoodoo mount-ashland mt-bachelor mt-hood-meadows mt-hood-skibowl timberline-lodge willamette-pass',
   Alaska: 'alyeska arctic-valley eaglecrest ski-land',
   Québec:
@@ -110,8 +110,8 @@ test('regions hold all live maps between them', () => {
     expect(live.map((m) => m.slug).sort()).toEqual(byRegion[name as keyof typeof byRegion].split(' '))
   }
   const listed = Object.values(byRegion).flatMap((slugs) => slugs.split(' '))
-  expect(listed).toHaveLength(374)
-  expect(selectMountains(MountainRegistry, { status: 'live' })).toHaveLength(374)
+  expect(listed).toHaveLength(375)
+  expect(selectMountains(MountainRegistry, { status: 'live' })).toHaveLength(375)
 })
 test('the site speaks of mountains everywhere, not of one coast', () => {
   for (const file of ['README.md', 'web/index.html', 'web/src/main.ts', 'web/docs.md', 'pack.schema.json'])

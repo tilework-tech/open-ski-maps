@@ -380,6 +380,7 @@ const counts = [
   ["ski-land", 45, 1, 0, 13, 0],
   ["mount-timothy", 38, 4, 0, 9, 1],
   ["purden-ski-village", 23, 2, 0, 2, 0],
+  ["alpental", 36, 6, 1, 2, 2],
   ["arctic-valley", 21, 3, 0, 12, 2],
   ["donner-ski-ranch", 67, 7, 0, 154, 0],
   ["eaglecrest", 37, 3, 0, 2, 0],
@@ -393,6 +394,10 @@ const lifts = {
   "grouse-mountain": [
     ["Red Skyride", { archetype: "tram", seats: 100 }],
     ["Short Cut Handle Tow", { surface: "rope" }],
+  ],
+  alpental: [
+    ["Armstrong Express", { archetype: "quad", detachable: true }],
+    ["Internationale", { archetype: "triple", seats: 3 }],
   ],
   "stevens-pass": [
     ["Kehr's Chair", { archetype: "quad", seats: 4 }],
@@ -657,6 +662,7 @@ const outlines = {
   eaglecrest: 3,
   "grouse-mountain": 1,
   "mt-seymour": 4,
+  alpental: 1,
   "hudson-bay-mountain": 1,
   "mount-ashland": 8,
   "willamette-pass": 2,
@@ -771,6 +777,7 @@ const steep = {
   hoodoo: 15,
   "manning-park": 4,
   "mt-seymour": 1,
+  alpental: 2,
   bluewood: 2,
   "mt-shasta-ski-park": 2,
   "mt-hood-skibowl": 1,
@@ -1152,8 +1159,8 @@ const warnings = {
   heavenly: /Gates only · Unpatrolled/,
 };
 
-test("374 mountains are live, and each has its own pack folder", () => {
-  assert.equal(live.length, 374);
+test("375 mountains are live, and each has its own pack folder", () => {
+  assert.equal(live.length, 375);
   assert.deepEqual(live.map((m) => m.slug).sort(), [...slugs].sort());
   assert.deepEqual(
     [...counts.map(([slug]) => slug), "killington"].sort(),
@@ -1390,10 +1397,24 @@ test("a hill beside another ski area shows only its own lifts and runs", () => {
     const { lifts, trails } = load(slug);
     return [...lifts, ...trails].map((f) => f.id);
   };
+  const summit = new Set(ids("summit-at-snoqualmie"));
+  assert.ok(!ids("alpental").some((id) => summit.has(id)));
   const parkCity = new Set(ids("park-city"));
   assert.ok(!ids("deer-valley").some((id) => parkCity.has(id)));
   const loon = new Set(ids("loon"));
   assert.ok(!ids("kanc-recreation-area").some((id) => loon.has(id)));
+});
+test("Alpental keeps gated terrain and the Summit uphill route off its run list", () => {
+  const { trails, offmap } = load("alpental");
+  const excluded = [
+    "Brownie Bowl",
+    "What's That Trees",
+    "Lower Return to Lifts",
+    "Homework",
+  ];
+  assert.ok(!trails.some((t) => excluded.includes(t.name)));
+  assert.ok(trails.some((t) => t.name === "Snake Dance"));
+  assert.ok(!offmap.some((t) => t.id === "1008786595"));
 });
 test("a tow for snow tubing is not a ski lift", () => {
   assert.ok(!load("dry-hill").lifts.some((l) => l.id === "1546783317"));

@@ -1,0 +1,284 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "alpental-washington",
+  "slug": "alpental",
+  "name": "Alpental",
+  "region": "Pacific Northwest",
+  "state": "Washington",
+  "country": "US",
+  "website": "https://www.summitatsnoqualmie.com/alpental",
+  "center": [
+    47.4411,
+    -121.4359
+  ],
+  "bounds": [
+    -121.47567,
+    47.41412,
+    -121.39613,
+    47.46808
+  ],
+  "timezone": "America/Los_Angeles",
+  "projection": {
+    "origin": [
+      47.4411,
+      -121.4359
+    ],
+    "metersPerDegree": [
+      111180.6,
+      75427.8
+    ]
+  },
+  "radius_m": 3000,
+  "elevation": {
+    "summit_m": 1661,
+    "base_m": 957
+  },
+  "stats": {
+    "lifts": 6,
+    "trails": 36,
+    "vertical_m": 704,
+    "trailLength_km": 15.3,
+    "easy": 1,
+    "intermediate": 6,
+    "advanced": 14,
+    "expert": 12,
+    "glades": 2,
+    "lit": 1,
+    "longestRun_m": 1375
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "https://www.summitatsnoqualmie.com/activities/night-skiing"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 601,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 1536,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 1
+    },
+    "navigation": {
+      "file": "navigation.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2
+    }
+  },
+  "areas": [
+    {
+      "name": "Denny Mountain",
+      "point": [
+        -617,
+        225
+      ]
+    },
+    {
+      "name": "Alpental Lodge",
+      "point": [
+        776,
+        -352
+      ]
+    },
+    {
+      "name": "Internationale",
+      "point": [
+        -706,
+        -147
+      ]
+    },
+    {
+      "name": "Armstrong Express",
+      "point": [
+        119,
+        611
+      ]
+    },
+    {
+      "name": "Sessel",
+      "point": [
+        182,
+        -168
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Alpental",
+      "icon": "peak",
+      "target": [
+        -41,
+        174
+      ],
+      "elevation_m": 1393,
+      "eye": [
+        1922,
+        615,
+        -484
+      ],
+      "width_m": 1680
+    },
+    {
+      "name": "Alpental Lodge",
+      "icon": "camera",
+      "target": [
+        601,
+        -308
+      ],
+      "eye": [
+        1115,
+        520,
+        -281
+      ],
+      "labels": [
+        "261585256",
+        "31246070",
+        "31246073",
+        "257784426",
+        "1208396232",
+        "1326369682"
+      ],
+      "readout": [
+        776,
+        -352
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        -800,
+        800
+      ],
+      "eye": [
+        -1393,
+        900,
+        556
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        5,
+        121
+      ],
+      "eye": [
+        0,
+        3700,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 2400
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        47.43883,
+        -121.44277
+      ],
+      "elevation_m": 1661
+    },
+    "base": {
+      "coordinates": [
+        47.44467,
+        -121.42639
+      ],
+      "elevation_m": 957
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/SEW/151,55/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KSMP/observations?limit=240",
+      "label": "NWS SEW and Stampede Pass"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Forest gaps filled from ESA WorldCover 2021 v200",
+      "url": "https://esa-worldcover.org/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS · USGS 3DEP, GMTED2010 and SRTM",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "Public domain (USGS)"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS SEW and Stampede Pass",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-30T06:02:12.590Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-30T05:32:46Z",
+    "elevation": [
+      "WA_KingCounty_2021_B21 89%",
+      "WA_EasternCascades_2019_B19 11%"
+    ],
+    "warnings": [
+      "0.1% of the forest map comes from ESA WorldCover, because Meta canopy data is missing there"
+    ]
+  },
+  "backcountry": {
+    "available": true,
+    "because": [
+      "2 mapped ski routes, up to 948 m of descent",
+      "a continuous slope of 793 m and 275 ha off the runs"
+    ]
+  },
+  "files": {
+    "weather": "weather.json",
+    "navigation": "navigation.json"
+  }
+}

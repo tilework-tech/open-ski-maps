@@ -1,0 +1,84 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Alpental",
+  "slug": "alpental",
+  "region": "Pacific Northwest",
+  "state": "Washington",
+  "country": "US",
+  "center": [47.4411, -121.4359],
+  "timezone": "America/Los_Angeles",
+  "website": "https://www.summitatsnoqualmie.com/alpental",
+  "nightSkiing": {
+    "available": true,
+    "source": "https://www.summitatsnoqualmie.com/activities/night-skiing"
+  },
+  "lifts": {
+    "31246073": { "detachable": true }
+  },
+  "trails": {
+    "388130583": null,
+    "388149045": null,
+    "1025052385": null,
+    "1357896474": null
+  },
+  "reviewedRoutesOnly": true,
+  "routes": {
+    "388149062": { "kind": "tour" },
+    "388300393": { "kind": "tour" },
+    "1025052386": { "kind": "tour" },
+    "1025052389": { "kind": "tour" },
+    "1132246336": { "kind": "tour" },
+    "1132246337": { "kind": "tour" }
+  },
+  "weather": {
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/SEW/151,55/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KSMP/observations?limit=240",
+      "label": "NWS SEW and Stampede Pass"
+    }
+  },
+  "cameras": [
+    {
+      "name": "Alpental",
+      "icon": "peak",
+      "target": [-41, 174],
+      "elevation_m": 1393,
+      "eye": [1922, 615, -484],
+      "width_m": 1680
+    },
+    {
+      "name": "Alpental Lodge",
+      "icon": "camera",
+      "target": [601, -308],
+      "eye": [1115, 520, -281],
+      "labels": [
+        "261585256",
+        "31246070",
+        "31246073",
+        "257784426",
+        "1208396232",
+        "1326369682"
+      ],
+      "readout": [776, -352],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [-800, 800],
+      "eye": [-1393, 900, 556],
+      "layers": ["steepness"],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [5, 121],
+      "eye": [0, 3700, 1],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 2400
+    }
+  ]
+}
