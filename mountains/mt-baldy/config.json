@@ -1,0 +1,64 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Mt. Baldy",
+  "slug": "mt-baldy",
+  "region": "Southern California",
+  "state": "California",
+  "country": "US",
+  "center": [
+    34.2736,
+    -117.612
+  ],
+  "website": "https://www.mtbaldyresort.com/",
+  "timezone": "America/Los_Angeles",
+  "lodges": {
+    "285596290": {}
+  },
+  "weather": {
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/SGX/52,84/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KCCB/observations?limit=240",
+      "label": "NWS SGX and Cable Airport"
+    }
+  },
+  "lifts": {
+    "7025990": {
+      "seats": 2
+    },
+    "7165340": {
+      "seats": 2
+    },
+    "128920521": {
+      "seats": 2
+    },
+    "258007924": {
+      "seats": 2
+    }
+  },
+  "backcountry": {
+    "7201157": null
+  },
+  "trails": {
+    "7196045": {
+      "name": "Rollercoaster"
+    },
+    "330997475": {
+      "name": "Bentley's Dream"
+    },
+    "330997478": {
+      "name": "Roller Coaster"
+    },
+    "330997494": {
+      "name": "Toilet Bowl"
+    },
+    "330997498": {
+      "name": "Mullin's Mile"
+    },
+    "907467048": {
+      "name": "Skyline"
+    },
+    "330997499": {
+      "name": "Easy Road"
+    }
+  }
+}

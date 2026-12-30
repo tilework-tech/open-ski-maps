@@ -1,0 +1,285 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "snow-valley-mountain-resort-california",
+  "slug": "snow-valley-mountain-resort",
+  "name": "Snow Valley Mountain Resort",
+  "region": "Southern California",
+  "state": "California",
+  "country": "US",
+  "website": "https://www.bigbearmountainresort.com/",
+  "center": [
+    34.213,
+    -117.0367
+  ],
+  "bounds": [
+    -117.06925,
+    34.18596,
+    -117.00415,
+    34.24004
+  ],
+  "timezone": "America/Los_Angeles",
+  "projection": {
+    "origin": [
+      34.213,
+      -117.0367
+    ],
+    "metersPerDegree": [
+      110927.1,
+      92153.6
+    ]
+  },
+  "radius_m": 3000,
+  "elevation": {
+    "summit_m": 2388,
+    "base_m": 2049
+  },
+  "stats": {
+    "lifts": 10,
+    "trails": 42,
+    "vertical_m": 339,
+    "trailLength_km": 13.6,
+    "easy": 11,
+    "intermediate": 16,
+    "advanced": 8,
+    "expert": 2,
+    "glades": 0,
+    "lit": 1,
+    "longestRun_m": 1329
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit runs"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 601,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 1536,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 1
+    },
+    "navigation": {
+      "file": "navigation.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2
+    }
+  },
+  "areas": [
+    {
+      "name": "Slide Peak",
+      "point": [
+        25,
+        1010
+      ]
+    },
+    {
+      "name": "Lodge",
+      "point": [
+        103,
+        -1310
+      ]
+    },
+    {
+      "name": "Chair 1",
+      "point": [
+        141,
+        184
+      ]
+    },
+    {
+      "name": "Chair 2",
+      "point": [
+        39,
+        -124
+      ]
+    },
+    {
+      "name": "Chair 13",
+      "point": [
+        379,
+        -955
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Snow Valley Mountain Resort",
+      "icon": "peak",
+      "target": [
+        39,
+        9
+      ],
+      "elevation_m": 2259,
+      "eye": [
+        -479,
+        649,
+        -2038
+      ],
+      "width_m": 3086
+    },
+    {
+      "name": "Lodge",
+      "icon": "camera",
+      "target": [
+        144,
+        -1135
+      ],
+      "eye": [
+        -263,
+        520,
+        -1120
+      ],
+      "labels": [
+        "122553673",
+        "7077209",
+        "7153966",
+        "104596011",
+        "257999884",
+        "258003288",
+        "330951556",
+        "1020039931"
+      ],
+      "readout": [
+        103,
+        -1310
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        400,
+        600
+      ],
+      "eye": [
+        1372,
+        900,
+        -606
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        -2,
+        4
+      ],
+      "eye": [
+        0,
+        5145,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 3344
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        34.20421,
+        -117.03629
+      ],
+      "elevation_m": 2388
+    },
+    "base": {
+      "coordinates": [
+        34.22382,
+        -117.03642
+      ],
+      "elevation_m": 2049
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/SGX/72,78/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KL35/observations?limit=240",
+      "label": "NWS SGX and Big Bear City Airport"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Forest gaps filled from ESA WorldCover 2021 v200",
+      "url": "https://esa-worldcover.org/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS · USGS 3DEP, GMTED2010 and SRTM",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "Public domain (USGS)"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS SGX and Big Bear City Airport",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-30T01:32:45.460Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-30T01:22:06Z",
+    "elevation": [
+      "CA_FEMAR9Southeast_D24 34%",
+      "CA_SoCal_Wildfires_B1_2018 66%"
+    ],
+    "warnings": [
+      "2.8% of the forest map comes from ESA WorldCover, because Meta canopy data is missing there"
+    ]
+  },
+  "backcountry": {
+    "available": true,
+    "because": [
+      "a continuous slope of 676 m and 318 ha off the runs"
+    ]
+  },
+  "files": {
+    "weather": "weather.json",
+    "navigation": "navigation.json"
+  }
+}

@@ -1,0 +1,12 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"28713033","name":"Ariel","archetype":"double","seats":2,"path":[[133,-260],[122,-248],[119,-245],[104,-230],[99,-224],[64,-187],[1,-121],[-64,-53],[-109,-5],[-220,112],[-255,149],[-303,200],[-398,299],[-402,303],[-405,307],[-410,312],[-442,345]],"rise_m":324,"minutes":6.5,"estimated":true},
+{"id":"28713040","name":"Windsor","archetype":"double","seats":2,"path":[[345,-26],[306,9],[240,67],[183,118],[153,144],[118,175],[103,188],[43,241],[12,268],[-16,293],[-58,330],[-64,335],[-86,355]],"rise_m":230,"minutes":4.5,"estimated":true},
+{"id":"28713064","name":"Comer","archetype":"triple","seats":3,"path":[[401,-4],[395,33],[386,89],[378,139],[371,176],[364,220],[360,248],[353,287],[348,319],[345,340],[342,355]],"rise_m":108,"minutes":2.8,"estimated":true},
+{"id":"164881924","name":"Sonnet","archetype":"triple","seats":3,"path":[[612,343],[658,325],[676,318],[717,302],[808,266],[832,257],[858,246]],"rise_m":33,"minutes":1.9,"estimated":true},
+{"id":"1211965314","name":"Lithia","archetype":"triple","seats":3,"path":[[687,170],[866,231]],"rise_m":65,"minutes":1.5},
+{"id":"1579025666","name":"First Act","archetype":"carpet","seats":1,"path":[[661,290],[707,293]],"rise_m":2,"minutes":1.1,"estimated":true}
+]
+}

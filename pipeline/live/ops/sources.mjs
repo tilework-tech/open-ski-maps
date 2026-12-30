@@ -448,7 +448,7 @@ const mountainPowder = {
 };
 
 // The public directory includes separate summer entries with similar names.
-const sharedPowder = (name) => ({
+const sharedPowder = (name, areaName) => ({
   ...mountainPowder,
   provider: "alterra",
   url: "https://www.mtnpowder.com/feed/",
@@ -461,10 +461,47 @@ const sharedPowder = (name) => ({
     return JSON.stringify({
       reportedOn: SnowReport.LastUpdate,
       SnowReport,
-      MountainAreas,
+      MountainAreas: areaName
+        ? MountainAreas.filter((area) => area.Name === areaName)
+        : MountainAreas,
     });
   },
 });
+
+// Big Bear publishes daytime and night operations in separate areas.
+const bigBear = (name) => ({
+  name,
+  page: "https://www.bigbearmountainresort.com/mountain-information",
+  ...sharedPowder(name, name),
+});
+
+function ashlandStatus(text) {
+  return onPage(text, (page) => {
+    const rows = [];
+    for (const table of page.querySelectorAll("table")) {
+      let kind;
+      for (const row of table.querySelectorAll("tr")) {
+        const cells = [...row.querySelectorAll("td")].map((td) =>
+          tidy(td.textContent),
+        );
+        if (cells.join("|") === "Chair Lift|Status") kind = "lift";
+        else if (cells.join("|") === "Run|Difficulty|Status") kind = "trail";
+        else if (
+          kind &&
+          cells.length === (kind === "lift" ? 2 : 3) &&
+          cells[0] !== "Uphill Access"
+        ) {
+          rows.push({
+            kind,
+            name: cells[0].replace(/ \(easiest\)$/i, ""),
+            open: word(cells.at(-1)),
+          });
+        }
+      }
+    }
+    return rows;
+  });
+}
 
 const mountainReport = (lifts, trails) => ({
   updated: /Last Updated:\s*(\w+ \d{1,2})/i,
@@ -2133,6 +2170,64 @@ export const sources = [
         groomed: ".tsr-report-app-icon-groomed",
       },
     ],
+  },
+  {
+    slug: "snow-summit",
+    ...bigBear("Snow Summit"),
+    aliases: {
+      "Chair 1": "Chair 1 East-Mountain Xpress",
+      "Chair 2": "Chair 2 All-Mountain Xpress",
+    },
+  },
+  {
+    slug: "bear-mountain",
+    ...bigBear("Bear Mountain"),
+    aliases: {
+      "Chair 5": "Midway Chair 5",
+      "Chair 6": "Access Xpress",
+      "Chair 9": "Bear Mountain Xpress",
+    },
+  },
+  {
+    slug: "snow-valley-mountain-resort",
+    ...bigBear("Snow Valley"),
+  },
+  {
+    slug: "willamette-pass",
+    name: "Willamette Pass",
+    aliases: {
+      "The Magic Carpet (Conveyor)": "The Magic Carpet",
+      Perseverance: "Perseverence",
+    },
+    url: "https://www.willamettepass.ski/weather-conditions-webcams/lifts-trails/",
+    groups: [
+      {
+        kind: "lift",
+        rows: 'li[class*="m-lift-status-"]',
+        name: "h3",
+        open: ".m-status-open",
+        closed: ".m-status-closed",
+      },
+      {
+        kind: "trail",
+        rows: "li.m-filter-target.m-filter-status",
+        name: "h4",
+        open: ".m-status-open",
+        closed: ".m-status-closed",
+        groomed: ".m-filter-value-groomed",
+      },
+    ],
+  },
+  {
+    slug: "mount-ashland",
+    name: "Mt. Ashland Ski Area",
+    url: "https://www.mtashland.com/mountain-report/",
+    updated: /Updated\s+(\w+ \d{1,2}, 20\d\d)/i,
+    read: ashlandStatus,
+    aliases: {
+      "First Act Learning Carpet": "First Act",
+      "2nd Bowl": "Second Bowl",
+    },
   },
   {
     slug: "steamboat",

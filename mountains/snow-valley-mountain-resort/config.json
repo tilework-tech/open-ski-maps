@@ -1,0 +1,52 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Snow Valley Mountain Resort",
+  "slug": "snow-valley-mountain-resort",
+  "region": "Southern California",
+  "state": "California",
+  "country": "US",
+  "center": [
+    34.213,
+    -117.0367
+  ],
+  "website": "https://www.bigbearmountainresort.com/",
+  "timezone": "America/Los_Angeles",
+  "lifts": {
+    "258003289": null,
+    "258004025": null,
+    "777214258": null
+  },
+  "trails": {
+    "330951558": {
+      "park": true
+    },
+    "661883697": {
+      "park": true
+    },
+    "104596004": {
+      "difficulty": null
+    },
+    "104595990": {
+      "difficulty": null
+    },
+    "661883706": {
+      "name": "Surprise Run"
+    },
+    "661883707": {
+      "name": "Lower Wine Rock"
+    },
+    "661883708": {
+      "name": "Upper Wine Rock"
+    }
+  },
+  "lodges": {
+    "122553673": {}
+  },
+  "weather": {
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/SGX/72,78/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KL35/observations?limit=240",
+      "label": "NWS SGX and Big Bear City Airport"
+    }
+  }
+}

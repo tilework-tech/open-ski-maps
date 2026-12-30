@@ -1,0 +1,14 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Mount Ashland",
+  "slug": "mount-ashland",
+  "region": "Pacific Northwest",
+  "state": "Oregon",
+  "country": "US",
+  "center": [
+    42.0819,
+    -122.7204
+  ],
+  "website": "https://www.mtashland.com/",
+  "timezone": "America/Los_Angeles"
+}

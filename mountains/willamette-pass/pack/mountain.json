@@ -1,0 +1,270 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "willamette-pass-oregon",
+  "slug": "willamette-pass",
+  "name": "Willamette Pass",
+  "region": "Pacific Northwest",
+  "state": "Oregon",
+  "country": "US",
+  "website": "https://www.willamettepass.ski/",
+  "center": [
+    43.6074,
+    -122.0228
+  ],
+  "bounds": [
+    -122.05996,
+    43.5804,
+    -121.98564,
+    43.6344
+  ],
+  "timezone": "America/Los_Angeles",
+  "projection": {
+    "origin": [
+      43.6074,
+      -122.0228
+    ],
+    "metersPerDegree": [
+      111105.7,
+      80733.2
+    ]
+  },
+  "radius_m": 3000,
+  "elevation": {
+    "summit_m": 2036,
+    "base_m": 1561
+  },
+  "stats": {
+    "lifts": 6,
+    "trails": 32,
+    "vertical_m": 475,
+    "trailLength_km": 23.5,
+    "easy": 6,
+    "intermediate": 14,
+    "advanced": 10,
+    "expert": 2,
+    "glades": 0,
+    "lit": 6,
+    "longestRun_m": 2001
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit runs"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 601,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 1536,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 0.5547
+    }
+  },
+  "areas": [
+    {
+      "name": "Eagle Peak",
+      "point": [
+        259,
+        75
+      ]
+    },
+    {
+      "name": "Pulpit Rock",
+      "point": [
+        1545,
+        85
+      ]
+    },
+    {
+      "name": "Lodge",
+      "point": [
+        -1104,
+        748
+      ]
+    },
+    {
+      "name": "Peak 2 Lift",
+      "point": [
+        484,
+        -267
+      ]
+    },
+    {
+      "name": "Twilight Lift",
+      "point": [
+        -245,
+        139
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Willamette Pass",
+      "icon": "peak",
+      "target": [
+        246,
+        148
+      ],
+      "elevation_m": 1856,
+      "eye": [
+        -2084,
+        698,
+        849
+      ],
+      "width_m": 2292
+    },
+    {
+      "name": "Lodge",
+      "icon": "camera",
+      "target": [
+        -937,
+        680
+      ],
+      "eye": [
+        -1065,
+        520,
+        434
+      ],
+      "labels": [
+        "816333999",
+        "130939384",
+        "130939385",
+        "257534255",
+        "257534256",
+        "257534257"
+      ],
+      "readout": [
+        -1104,
+        748
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        1400,
+        200
+      ],
+      "eye": [
+        1397,
+        900,
+        545
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        -3,
+        -3
+      ],
+      "eye": [
+        0,
+        3821,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 2483
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        43.6099,
+        -122.01684
+      ],
+      "elevation_m": 2036
+    },
+    "base": {
+      "coordinates": [
+        43.59892,
+        -122.03427
+      ],
+      "elevation_m": 1561
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/PQR/116,12/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KEUG/observations?limit=240",
+      "label": "NWS PQR and Eugene, Mahlon Sweet Field"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS · USGS 3DEP, GMTED2010 and SRTM",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "Public domain (USGS)"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS PQR and Eugene, Mahlon Sweet Field",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-30T01:30:10.895Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-30T01:21:06Z",
+    "elevation": [
+      "OR_SouthEast_D22 55%",
+      "USGS 1/3 arc-second 45%"
+    ],
+    "warnings": [
+      "Freeride area 1578771809 (SDN) is not drawn. Review it, then set trails.1578771809.difficulty",
+      "1 m lidar covers 55% of the map, so some cliff flags are missing"
+    ]
+  },
+  "backcountry": {
+    "available": false,
+    "because": []
+  },
+  "files": {
+    "weather": "weather.json"
+  }
+}
