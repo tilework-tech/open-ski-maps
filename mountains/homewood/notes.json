@@ -1,0 +1,12 @@
+[
+  {
+    "id": "homewood-gondola",
+    "targetType": "lodge",
+    "targetId": "598966431",
+    "title": "The Homewood Gondola is not on this map yet",
+    "body": "The gondola opened on December 11, 2026 and replaced the Madden Chair. OpenStreetMap has no line for it, nor for two new beginner lifts at its top. This map leaves them out instead of guessing where they run.",
+    "category": "tip",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-30T01:30:00Z"
+  }
+]

@@ -1,0 +1,281 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "diamond-peak-nevada",
+  "slug": "diamond-peak",
+  "name": "Diamond Peak",
+  "region": "Sierra Nevada",
+  "state": "Nevada",
+  "country": "US",
+  "website": "https://www.diamondpeak.com/",
+  "center": [
+    39.2542,
+    -119.9141
+  ],
+  "bounds": [
+    -119.94886,
+    39.22718,
+    -119.87934,
+    39.28122
+  ],
+  "timezone": "America/Los_Angeles",
+  "projection": {
+    "origin": [
+      39.2542,
+      -119.9141
+    ],
+    "metersPerDegree": [
+      111021.4,
+      86315.7
+    ]
+  },
+  "radius_m": 3000,
+  "elevation": {
+    "summit_m": 2597,
+    "base_m": 2052
+  },
+  "stats": {
+    "lifts": 6,
+    "trails": 29,
+    "vertical_m": 545,
+    "trailLength_km": 15.9,
+    "easy": 4,
+    "intermediate": 10,
+    "advanced": 13,
+    "expert": 2,
+    "glades": 1,
+    "lit": 0,
+    "longestRun_m": 1291
+  },
+  "nightSkiing": {
+    "available": null
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 601,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 1536,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 1
+    },
+    "navigation": {
+      "file": "navigation.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2
+    }
+  },
+  "areas": [
+    {
+      "name": "Base Lodge",
+      "point": [
+        -835,
+        48
+      ]
+    },
+    {
+      "name": "Snowflake Lodge",
+      "point": [
+        -695,
+        751
+      ]
+    },
+    {
+      "name": "Crystal Express",
+      "point": [
+        1070,
+        -440
+      ]
+    },
+    {
+      "name": "Red Fox",
+      "point": [
+        -401,
+        508
+      ]
+    },
+    {
+      "name": "Ridge",
+      "point": [
+        103,
+        160
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Diamond Peak",
+      "icon": "peak",
+      "target": [
+        -281,
+        103
+      ],
+      "elevation_m": 2390,
+      "eye": [
+        -2465,
+        775,
+        -404
+      ],
+      "width_m": 1766
+    },
+    {
+      "name": "Base Lodge",
+      "icon": "camera",
+      "target": [
+        -657,
+        77
+      ],
+      "eye": [
+        -1135,
+        520,
+        -186
+      ],
+      "labels": [
+        "1027601451",
+        "38782306",
+        "38795686",
+        "38795687",
+        "38795689",
+        "257192329"
+      ],
+      "readout": [
+        -835,
+        48
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        1200,
+        0
+      ],
+      "eye": [
+        1251,
+        900,
+        827
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        -2,
+        -2
+      ],
+      "eye": [
+        0,
+        2945,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 1914
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        39.25816,
+        -119.9017
+      ],
+      "elevation_m": 2597
+    },
+    "base": {
+      "coordinates": [
+        39.25063,
+        -119.92655
+      ],
+      "elevation_m": 2052
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/REV/40,95/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KTRK/observations?limit=500",
+      "label": "NWS REV and Truckee-Tahoe Airport"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Lodge outline from USA Structures, Oak Ridge National Laboratory and FEMA",
+      "url": "https://www.arcgis.com/home/item.html?id=0ec8512ad21e4bb987d7e848d14e7e24",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS · USGS 3DEP, GMTED2010 and SRTM",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "Public domain (USGS)"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS REV and Truckee-Tahoe Airport",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-30T02:06:04.344Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-30T01:08:53Z",
+    "elevation": [
+      "NV_USFSR4_D23 44%",
+      "CA_SierraNevada_B22 56%",
+      "CA_NoCAL_Wildfires_B1_2018 0%"
+    ],
+    "warnings": []
+  },
+  "backcountry": {
+    "available": true,
+    "because": [
+      "a continuous slope of 705 m and 599 ha off the runs"
+    ]
+  },
+  "files": {
+    "weather": "weather.json",
+    "navigation": "navigation.json"
+  }
+}

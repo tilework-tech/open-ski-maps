@@ -1,0 +1,12 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"38782306","name":"Crystal Express","archetype":"quad","seats":4,"path":[[-307,-102],[-241,-118],[-181,-133],[-127,-146],[-17,-173],[47,-189],[125,-208],[201,-227],[281,-246],[401,-276],[460,-290],[589,-322],[673,-343],[748,-361],[882,-394],[999,-423],[1035,-432],[1070,-440]],"detachable":true,"rise_m":447,"minutes":5,"estimated":true},
+{"id":"38795686","name":"Lodgepole Quad","archetype":"quad","seats":4,"path":[[-802,88],[-769,73],[-732,55],[-666,24],[-566,-24],[-489,-61],[-419,-94],[-296,-152],[-256,-172]],"rise_m":82,"minutes":4.4,"estimated":true},
+{"id":"38795687","name":"Lakeview Quad","archetype":"quad","seats":4,"path":[[-867,109],[-858,134],[-852,154],[-836,203],[-809,285],[-786,354],[-747,473],[-681,674],[-669,712]],"rise_m":204,"minutes":4.9,"estimated":true},
+{"id":"38795689","name":"Red Fox","archetype":"double","seats":2,"path":[[-564,62],[-550,99],[-535,139],[-513,200],[-473,311],[-453,365],[-434,418],[-412,476],[-401,508]],"rise_m":133,"minutes":3.6,"estimated":true},
+{"id":"38795714","name":"Ridge","archetype":"double","seats":2,"path":[[-285,417],[-261,401],[-194,357],[-140,321],[-80,281],[-49,260],[103,160]],"rise_m":86,"minutes":3.4,"estimated":true},
+{"id":"257192329","name":"School House","archetype":"double","seats":2,"path":[[-1075,396],[-1058,370],[-1028,327],[-995,278],[-963,232],[-943,202]],"rise_m":18,"minutes":1.7,"estimated":true}
+]
+}

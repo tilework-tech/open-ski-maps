@@ -1,0 +1,36 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Mountain High",
+  "slug": "mountain-high",
+  "region": "San Gabriel Mountains",
+  "state": "California",
+  "country": "US",
+  "center": [
+    34.3721,
+    -117.6863
+  ],
+  "website": "https://www.mthigh.com/",
+  "bbox": [
+    -117.7005,
+    34.3555,
+    -117.6745,
+    34.379
+  ],
+  "lodges": {
+    "440777673": {
+      "name": "Big Pines Lodge",
+      "description": "At the base of the West Resort."
+    },
+    "440777703": {
+      "name": "Angeles Crest Cafe",
+      "description": "At the base of the East Resort."
+    }
+  },
+  "weather": {
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/LOX/177,55/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KPMD/observations?limit=500",
+      "label": "NWS LOX and Palmdale Regional Airport"
+    }
+  }
+}

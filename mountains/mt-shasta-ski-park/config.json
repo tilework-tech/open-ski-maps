@@ -1,0 +1,20 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Mt. Shasta Ski Park",
+  "slug": "mt-shasta-ski-park",
+  "region": "Cascade Range",
+  "state": "California",
+  "country": "US",
+  "center": [
+    41.3329,
+    -122.1973
+  ],
+  "website": "https://www.skipark.com/",
+  "lodges": {
+    "957610936": {
+      "name": "Upper Lodge",
+      "description": "At the base of the Douglas and Marmot lifts.",
+      "url": "https://www.skipark.com/"
+    }
+  }
+}

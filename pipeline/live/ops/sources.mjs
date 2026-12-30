@@ -3294,6 +3294,154 @@ export const sources = [
     url: "https://antoinemountain.ca/pages/trail-conditions",
     groups: [table("tr", "any", 1, 2)],
   },
+  // California, Nevada and Oregon
+  {
+    slug: "dodge-ridge",
+    name: "Dodge Ridge",
+    url: "https://app.calipassresorts.com/embed/DR/status",
+    page: "https://dodgeridge.com/lift-status/",
+    updated: /Updated (\w+ \d+)/,
+    groups: ["Lifts", "Trails"].map((list) => ({
+      kind: list === "Lifts" ? "lift" : "trail",
+      rows: `table[aria-label="${list}"] tbody tr`,
+      name: cell(1),
+      // Amber stands for a lift or run that opens later.
+      open: ".s-open",
+      closed: ".s-closed",
+      groomed: list === "Trails" ? ".rg" : undefined,
+    })),
+    aliases: {
+      // Its line in OpenStreetMap is a guess, so the map leaves it out.
+      "Coyote Trail": null,
+    },
+  },
+  {
+    slug: "homewood",
+    name: "Homewood",
+    url: "https://skihomewood.com/snowreport/",
+    // The page prints the time of the visit as its update, so it has no date.
+    read: (text) =>
+      onPage(text, (page) => [
+        ...[...page.querySelectorAll(".elementor-toggle-title")].map((row) => {
+          const [name, , , status = ""] = row.textContent.split("|");
+          return { kind: "lift", name: tidy(name), open: word(tidy(status)) };
+        }),
+        ...[...page.querySelectorAll("[data-level][data-status]")].map(
+          (row) => {
+            const [name, detail] = row.querySelectorAll("span > span");
+            return {
+              kind: "trail",
+              name: tidy(name.textContent),
+              open: word(row.dataset.status),
+              groomed: /· Groomed$/.test(tidy(detail.textContent)),
+            };
+          },
+        ),
+      ]),
+    snow: { base: "Base depth", fresh: "New snow 24h" },
+    aliases: {
+      // It opened in December 2026 and OpenStreetMap does not have it yet.
+      "Homewood Gondola": null,
+      // OpenStreetMap shortens one name and misspells the other.
+      "Kolby's Escape": "Kolby's",
+      "Gilbert's Gulch": "Gilbert's Gluch",
+    },
+  },
+  {
+    slug: "mt-hood-skibowl",
+    name: "Mt. Hood Skibowl",
+    url: "https://skibowl.com/winter-condition-and-lift-status/",
+    updated: /report updated (\w+ \d+)/,
+    // Lifts have a status. Runs are only listed as groomed, beside their lift.
+    read: (text) =>
+      onPage(text, (page) => [
+        ...[...page.querySelectorAll(".sbc-lifts tbody tr")].map((row) => {
+          const [name, status, note = ""] = [...row.children].map((part) =>
+              tidy(part.textContent),
+            ),
+            open = word(status);
+          // A note beside an open lift limits it, such as to an hour or to racers.
+          return { kind: "lift", name, open: open && note ? null : open };
+        }),
+        ...[...page.querySelectorAll(".sbc-groom tbody tr")]
+          .filter((row) =>
+            /^groomed$/i.test(tidy(row.querySelector(cell(2)).textContent)),
+          )
+          .flatMap((row) => row.querySelector(cell(3)).textContent.split(","))
+          .map((name) => ({
+            kind: "trail",
+            name: tidy(name),
+            open: null,
+            groomed: true,
+          })),
+      ]),
+    snow: { base: "Snow Depth", fresh: "New Snow \\(Last 24 Hours\\)" },
+    aliases: {
+      // A tow named after the park that it serves.
+      "West Rope Tow Terrain Park": "West Rope Tow",
+      // OpenStreetMap lacks the first, and the second is for tubing.
+      "West Learning Conveyor Lift": null,
+      "Snow Tube Conveyor Lift": null,
+    },
+  },
+  {
+    slug: "diamond-peak",
+    name: "Diamond Peak",
+    url: "https://www.diamondpeak.com/the-mountain/mountain-report/",
+    updated: /UPDATED (\d+\/\d+)/,
+    // The page says that "groomed" means open and groomed overnight.
+    read: (text) =>
+      onPage(text, (page) =>
+        [...page.querySelectorAll(".conditions__row")].map((row) => {
+          const name = tidy(row.querySelector(".conditions__name").textContent),
+            status = tidy(row.querySelector(".conditions__status").textContent);
+          if (row.matches(".conditions__row--header"))
+            return {
+              kind: "lift",
+              name: name.replace(/ - .*$/, ""),
+              open: word(status),
+            };
+          const groomed = status === "groomed";
+          return {
+            kind: "trail",
+            name,
+            // The parks are "The Village" and the run that they stand on.
+            ...(name.startsWith("The Village - ") && { park: true }),
+            open: groomed || word(status),
+            groomed,
+          };
+        }),
+      ),
+    // Each row of labels stands above the row of its values.
+    snow: (text) =>
+      onPage(text, (page) => {
+        const under = (label) => {
+          const heads = [...page.querySelectorAll("td")].filter(
+            (td) => tidy(td.textContent) === label,
+          );
+          const values =
+            heads[0]?.parentElement.nextElementSibling?.querySelector(
+              cell(heads[0].cellIndex + 1),
+            );
+          return centimetres(
+            values?.textContent.match(/^\s*([\d.]+)\s*"/)?.[1] ?? null,
+            "in",
+          );
+        };
+        return snowfall({
+          base: under("Base Depth"),
+          max: under("Peak Depth"),
+          fresh: under("New Snow 24H Total"),
+        });
+      }),
+    aliases: {
+      // The heading above the parks.
+      "Terrain Parks": null,
+      // OpenStreetMap writes one name apart and misspells the other.
+      "Schoolhouse Lift": "School House",
+      Corkscrew: "Corkshrew",
+    },
+  },
 ].map((source) => ({
   provider: source.slug,
   ...source,

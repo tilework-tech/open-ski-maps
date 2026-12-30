@@ -59,7 +59,8 @@ The function never answers 403 or 404, because the distribution replaces those w
 - **`parkCounts`** gives optional counts by park ID. Mountain Powder supplies a `total` per park. Its default zero also appears on runs without a report, so only positive totals are shown. Boyne reports open `jumps` and `jibs`, including explicit zeroes. The map can also read `rails`, `halfpipes` and `superpipes` when supplied. A missing field is unknown. Resort-wide totals, park size labels, illustrative models and community pins never supply a count.
 - **Runs in sections:** where the map keeps a run whole and the report splits it, the run has a status only when all its sections share one, and the map has none of those sections by itself. Revelstoke repeats run names by elevation band. Conflicting or unknown openings leave the run unreported. Every band must report grooming for the run to count as groomed.
 - **`reportedOn`** is the date that the report gives. Many sources give none, and the map then says "undated report". A page left over from last season would look the same, so compare undated sources with the resort's home page before the season starts.
-- **`groomedTrails`** is missing when the report marks no run as groomed, because many reports leave grooming out.
+- **An "Updated" time can be the time of the visit.** Homewood's page prints the current time there, so an old report would always look fresh. Before you use such a time as the report date, fetch the page twice, some minutes apart. If the time follows the clock, leave the source undated.
+- **`groomedTrails`** is missing when the report marks no run as groomed, because many reports leave grooming out. Grooming is separate from opening. Skibowl lists its groomed runs but never says which runs are open, so those runs are in both `groomedTrails` and `unreportedTrails`.
 - **`wait_min`** is the wait in minutes that the resort reports. It is there only for an open lift, and only from 0 to 240. Only the pages of Vail Resorts give one. The map never estimates a wait.
 - **`openAcres` and `totalAcres`** are the resort's own numbers. Many reports give none, and the map then shows an estimate marked ≈. Zero open acres beside an open run count as not filled in.
 - **`snow`** is in centimetres. `baseMax_cm` is the upper end of a range. A reported base of zero counts as not reported.
@@ -122,7 +123,7 @@ Checked 2026-12-30.
 
 ### Allowed and wired
 
-188 mapped mountains.
+192 mapped mountains.
 
 | Provider | Mountains | Basis | Terms | Ask |
 | --- | --- | --- | --- | --- |
@@ -266,6 +267,10 @@ Checked 2026-12-30.
 | Powder King Mountain Resort | powder-king | Robots.txt allows the ski report. The policy covers privacy and liability. Only explicit lift and run statuses count. | [Terms](https://www.powderking.com/mountain/policy-liability) | [Contact](https://www.powderking.com/contact/contact) |
 | Troll Resort | troll-resort | Robots.txt allows the morning report. It names lifts and a terrain park but gives no individual alpine trail status. No website terms were linked. | None found | [Contact](https://www.trollresort.com/contact) |
 | Sasquatch Mountain Resort | sasquatch | Robots.txt allows the public lift and run report loaded by the snow page. The terms restrict reproduction and require written consent for linking. The report has a separate update date. | [Terms](https://sasquatchmountain.ca/terms-conditions/) | [Contact](https://sasquatchmountain.ca/contact-sasquatch-mountain-resort/) |
+| Dodge Ridge Mountain Resort | dodge-ridge | The public lift status page embeds this report from the resort’s pass system. It answers without a login or a key, and that host has no robots.txt. | [Terms](https://dodgeridge.com/terms-and-conditions/) | [Contact](https://dodgeridge.com/contact-us/) |
+| Homewood Mountain Resort | homewood | robots.txt allows the page and asks for ten seconds between requests. The page prints the time of the visit instead of the time of the report. | [Terms](https://skihomewood.com/terms/) | [Contact](https://skihomewood.com/contact-us/) |
+| Mt. Hood Skibowl | mt-hood-skibowl | robots.txt allows the page. It gives a status for each lift and lists the groomed runs, but it never says which runs are open. | None found | [Contact](https://skibowl.com/contact/) |
+| Diamond Peak Ski Resort | diamond-peak | robots.txt allows the page. The website terms allow personal use only. Only facts are kept. | [Terms](https://www.diamondpeak.com/terms-of-use/) | [Contact](https://www.diamondpeak.com/contact-us/) |
 
 ### Allowed only with a key or an agreement
 
@@ -280,7 +285,7 @@ Checked 2026-12-30.
 
 ### Blocked by robots.txt, a firewall or a challenge
 
-34 mapped mountains.
+35 mapped mountains.
 
 | Provider | Mountains | Basis | Terms | Ask |
 | --- | --- | --- | --- | --- |
@@ -320,10 +325,11 @@ Checked 2026-12-30.
 | China Peak Mountain Resort | china-peak | The embedded report host refused the robots.txt request. | None found | [Contact](https://www.skichinapeak.com/) |
 | Apex Mountain Resort | apex-mountain | The website refuses an identified program, even for robots.txt. | None found | [Contact](https://apexresort.com/) |
 | Alyeska Resort | alyeska | The website answers an identified program with a bot challenge. | None found | [Contact](https://www.alyeskaresort.com/contact/) |
+| Mountain High | mountain-high | robots.txt disallows the whole website. | None found | [Contact](https://www.mthigh.com/) |
 
 ### No feed that a program can read
 
-130 mapped mountains.
+131 mapped mountains.
 
 | Provider | Mountains | Basis | Terms | Ask |
 | --- | --- | --- | --- | --- |
@@ -464,5 +470,6 @@ Checked 2026-12-30.
 | Mt. Baker | mt-baker | The snow report lists anticipated operations, without actual opening status for each chair or run. | None found | [Contact](https://www.mtbaker.us/contact-info/) |
 | Shames Mountain | shames-mountain | The snow report lists groomed runs and general operating hours without individual lift or run opening statuses. | None found | [Contact](https://mymountaincoop.ca/contact/get-in-touch/) |
 | Bluewood | bluewood | The mountain report gives snow conditions without individual lift or trail opening statuses. The published policy covers privacy. | [Terms](https://bluewood.com/privacy) | [Contact](https://bluewood.com/contact) |
+| Mt. Shasta Ski Park | mt-shasta-ski-park | The report is a published Google document. Its address redirects to another website, which the reader does not follow, and it never says that a run is open. | None found | [Contact](https://www.skipark.com/) |
 
 <!-- coverage: end -->

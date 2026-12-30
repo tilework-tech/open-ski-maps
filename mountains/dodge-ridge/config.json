@@ -1,0 +1,34 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Dodge Ridge Ski Area",
+  "slug": "dodge-ridge",
+  "region": "Sierra Nevada",
+  "state": "California",
+  "country": "US",
+  "center": [
+    38.191,
+    -119.9388
+  ],
+  "website": "https://dodgeridge.com/",
+  "trails": {
+    "235393259": null
+  },
+  "lodges": {
+    "lodge-ornl-56598706": {
+      "name": "Base Lodge",
+      "description": "At the base, with the ticket office and a bar.",
+      "url": "https://dodgeridge.com/dining-options/"
+    },
+    "222401078": {
+      "name": "Locals Cafe",
+      "description": "On the mountain. Reached on skis."
+    }
+  },
+  "weather": {
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/STO/92,41/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KTVL/observations?limit=500",
+      "label": "NWS STO and South Lake Tahoe Airport"
+    }
+  }
+}

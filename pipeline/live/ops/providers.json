@@ -2380,6 +2380,51 @@
       "basis": "The mountain report gives snow conditions without individual lift or trail opening statuses. The published policy covers privacy.",
       "terms": "https://bluewood.com/privacy",
       "contact": "https://bluewood.com/contact"
+    },
+    "dodge-ridge": {
+      "name": "Dodge Ridge Mountain Resort",
+      "status": "wired",
+      "mountains": ["dodge-ridge"],
+      "basis": "The public lift status page embeds this report from the resort’s pass system. It answers without a login or a key, and that host has no robots.txt.",
+      "terms": "https://dodgeridge.com/terms-and-conditions/",
+      "contact": "https://dodgeridge.com/contact-us/"
+    },
+    "homewood": {
+      "name": "Homewood Mountain Resort",
+      "status": "wired",
+      "mountains": ["homewood"],
+      "basis": "robots.txt allows the page and asks for ten seconds between requests. The page prints the time of the visit instead of the time of the report.",
+      "terms": "https://skihomewood.com/terms/",
+      "contact": "https://skihomewood.com/contact-us/"
+    },
+    "mt-shasta-ski-park": {
+      "name": "Mt. Shasta Ski Park",
+      "status": "none",
+      "mountains": ["mt-shasta-ski-park"],
+      "basis": "The report is a published Google document. Its address redirects to another website, which the reader does not follow, and it never says that a run is open.",
+      "contact": "https://www.skipark.com/"
+    },
+    "mountain-high": {
+      "name": "Mountain High",
+      "status": "blocked",
+      "mountains": ["mountain-high"],
+      "basis": "robots.txt disallows the whole website.",
+      "contact": "https://www.mthigh.com/"
+    },
+    "mt-hood-skibowl": {
+      "name": "Mt. Hood Skibowl",
+      "status": "wired",
+      "mountains": ["mt-hood-skibowl"],
+      "basis": "robots.txt allows the page. It gives a status for each lift and lists the groomed runs, but it never says which runs are open.",
+      "contact": "https://skibowl.com/contact/"
+    },
+    "diamond-peak": {
+      "name": "Diamond Peak Ski Resort",
+      "status": "wired",
+      "mountains": ["diamond-peak"],
+      "basis": "robots.txt allows the page. The website terms allow personal use only. Only facts are kept.",
+      "terms": "https://www.diamondpeak.com/terms-of-use/",
+      "contact": "https://www.diamondpeak.com/contact-us/"
     }
   }
 }

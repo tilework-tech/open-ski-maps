@@ -1,0 +1,41 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Diamond Peak",
+  "slug": "diamond-peak",
+  "region": "Sierra Nevada",
+  "state": "Nevada",
+  "country": "US",
+  "center": [
+    39.2542,
+    -119.9141
+  ],
+  "website": "https://www.diamondpeak.com/",
+  "lifts": {
+    "38795714": {
+      "name": "Ridge"
+    },
+    "257192329": {
+      "seats": 2,
+      "archetype": "double"
+    }
+  },
+  "lodges": {
+    "1027601451": {
+      "name": "Base Lodge",
+      "description": "At the base, with a food court and the Loft Bar.",
+      "url": "https://www.diamondpeak.com/visit/dining/"
+    },
+    "lodge-ornl-50673282": {
+      "name": "Snowflake Lodge",
+      "description": "At the top of the Lakeview lift. For intermediate and advanced skiers.",
+      "url": "https://www.diamondpeak.com/visit/dining/"
+    }
+  },
+  "weather": {
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/REV/40,95/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KTRK/observations?limit=500",
+      "label": "NWS REV and Truckee-Tahoe Airport"
+    }
+  }
+}

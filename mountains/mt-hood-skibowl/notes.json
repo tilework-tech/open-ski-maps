@@ -1,0 +1,12 @@
+[
+  {
+    "id": "skibowl-terrain",
+    "targetType": "lift",
+    "targetId": "5279988",
+    "title": "Limits of the terrain map",
+    "body": "No 1 m lidar covers Skibowl. A 3 m survey covers 62% of this map. The 10 m model used for the rest, including Upper Bowl and the Outback, can miss cliffs and gullies. This map shows no cliff flags.",
+    "category": "hazard",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-30T01:45:00Z"
+  }
+]

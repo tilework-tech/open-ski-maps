@@ -1,0 +1,277 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "mt-shasta-ski-park-california",
+  "slug": "mt-shasta-ski-park",
+  "name": "Mt. Shasta Ski Park",
+  "region": "Cascade Range",
+  "state": "California",
+  "country": "US",
+  "website": "https://www.skipark.com/",
+  "center": [
+    41.3329,
+    -122.1973
+  ],
+  "bounds": [
+    -122.23314,
+    41.30589,
+    -122.16146,
+    41.35991
+  ],
+  "timezone": "America/Los_Angeles",
+  "projection": {
+    "origin": [
+      41.3329,
+      -122.1973
+    ],
+    "metersPerDegree": [
+      111061.5,
+      83710.5
+    ]
+  },
+  "radius_m": 3000,
+  "elevation": {
+    "summit_m": 2298,
+    "base_m": 1666
+  },
+  "stats": {
+    "lifts": 6,
+    "trails": 35,
+    "vertical_m": 632,
+    "trailLength_km": 28.2,
+    "easy": 9,
+    "intermediate": 12,
+    "advanced": 13,
+    "expert": 1,
+    "glades": 0,
+    "lit": 0,
+    "longestRun_m": 1476
+  },
+  "nightSkiing": {
+    "available": null
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 601,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 1536,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 1
+    },
+    "navigation": {
+      "file": "navigation.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2
+    }
+  },
+  "areas": [
+    {
+      "name": "Gray Butte",
+      "point": [
+        380,
+        -1819
+      ]
+    },
+    {
+      "name": "Red Hill",
+      "point": [
+        215,
+        -158
+      ]
+    },
+    {
+      "name": "Douglas Butte",
+      "point": [
+        331,
+        844
+      ]
+    },
+    {
+      "name": "Marmot Ridge",
+      "point": [
+        -860,
+        256
+      ]
+    },
+    {
+      "name": "Upper Lodge",
+      "point": [
+        -511,
+        1313
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Mt. Shasta Ski Park",
+      "icon": "peak",
+      "target": [
+        -4,
+        328
+      ],
+      "elevation_m": 2058,
+      "eye": [
+        -995,
+        742,
+        2177
+      ],
+      "width_m": 3371
+    },
+    {
+      "name": "Upper Lodge",
+      "icon": "camera",
+      "target": [
+        -436,
+        1149
+      ],
+      "eye": [
+        -478,
+        520,
+        1046
+      ],
+      "labels": [
+        "957610936",
+        "188552094",
+        "188552097",
+        "258166091",
+        "530730510"
+      ],
+      "readout": [
+        -511,
+        1313
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        1000,
+        -1200
+      ],
+      "eye": [
+        1070,
+        900,
+        1052
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        -1,
+        -36
+      ],
+      "eye": [
+        0,
+        5619,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 3652
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        41.34587,
+        -122.19121
+      ],
+      "elevation_m": 2298
+    },
+    "base": {
+      "coordinates": [
+        41.32103,
+        -122.20272
+      ],
+      "elevation_m": 1666
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/MFR/119,24/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KMHS/observations?limit=240",
+      "label": "NWS MFR and Mount Shasta"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS · USGS 3DEP, GMTED2010 and SRTM",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "Public domain (USGS)"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS MFR and Mount Shasta",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-30T02:05:34.656Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-30T01:08:01Z",
+    "elevation": [
+      "CA_CarrHirzDeltaFires_2019_B19 100%"
+    ],
+    "warnings": [
+      "Freeride run 332412616 (Douglas Get Back) went to backcountry. Review it, then set trails.332412616.difficulty or formerWays",
+      "Freeride run 332412618 (Little Canada) went to backcountry. Review it, then set trails.332412618.difficulty or formerWays"
+    ]
+  },
+  "backcountry": {
+    "available": true,
+    "because": [
+      "2 mapped ski routes, up to 340 m of descent",
+      "a continuous slope of 886 m and 518 ha off the runs"
+    ]
+  },
+  "files": {
+    "weather": "weather.json",
+    "navigation": "navigation.json"
+  }
+}

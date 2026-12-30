@@ -1,0 +1,260 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "homewood-california",
+  "slug": "homewood",
+  "name": "Homewood Ski Area",
+  "region": "Sierra Nevada",
+  "state": "California",
+  "country": "US",
+  "website": "https://skihomewood.com/",
+  "center": [
+    39.0774,
+    -120.1734
+  ],
+  "bounds": [
+    -120.20807,
+    39.05038,
+    -120.13873,
+    39.10442
+  ],
+  "timezone": "America/Los_Angeles",
+  "projection": {
+    "origin": [
+      39.0774,
+      -120.1734
+    ],
+    "metersPerDegree": [
+      111018,
+      86532
+    ]
+  },
+  "radius_m": 3000,
+  "elevation": {
+    "summit_m": 2403,
+    "base_m": 1903
+  },
+  "stats": {
+    "lifts": 4,
+    "trails": 87,
+    "vertical_m": 500,
+    "trailLength_km": 37.5,
+    "easy": 13,
+    "intermediate": 46,
+    "advanced": 25,
+    "expert": 3,
+    "glades": 0,
+    "lit": 0,
+    "longestRun_m": 1983
+  },
+  "nightSkiing": {
+    "available": null
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 601,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 1536,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 1
+    }
+  },
+  "areas": [
+    {
+      "name": "The North Lodge",
+      "point": [
+        1116,
+        -908
+      ]
+    },
+    {
+      "name": "The South Lodge",
+      "point": [
+        1126,
+        -191
+      ]
+    },
+    {
+      "name": "Ellis Chair",
+      "point": [
+        -897,
+        242
+      ]
+    },
+    {
+      "name": "Quail Chair",
+      "point": [
+        632,
+        399
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Homewood Ski Area",
+      "icon": "peak",
+      "target": [
+        144,
+        46
+      ],
+      "elevation_m": 2213,
+      "eye": [
+        2555,
+        959,
+        -1742
+      ],
+      "width_m": 2800
+    },
+    {
+      "name": "The South Lodge",
+      "icon": "camera",
+      "target": [
+        977,
+        -90
+      ],
+      "eye": [
+        950,
+        520,
+        -648
+      ],
+      "labels": [
+        "lodge-ornl-5034631",
+        "258141697",
+        "258141698"
+      ],
+      "readout": [
+        1126,
+        -191
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        400,
+        1200
+      ],
+      "eye": [
+        1412,
+        900,
+        -506
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        2,
+        -1
+      ],
+      "eye": [
+        0,
+        4667,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 3033
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        39.0759,
+        -120.18393
+      ],
+      "elevation_m": 2403
+    },
+    "base": {
+      "coordinates": [
+        39.08455,
+        -120.16116
+      ],
+      "elevation_m": 1903
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/REV/28,88/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KTVL/observations?limit=500",
+      "label": "NWS REV and South Lake Tahoe Airport"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Lodge outline from USA Structures, Oak Ridge National Laboratory and FEMA",
+      "url": "https://www.arcgis.com/home/item.html?id=0ec8512ad21e4bb987d7e848d14e7e24",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS · USGS 3DEP, GMTED2010 and SRTM",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "Public domain (USGS)"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS REV and South Lake Tahoe Airport",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-30T02:05:29.850Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-30T01:06:57Z",
+    "elevation": [
+      "CA_SierraNevada_B22 100%"
+    ],
+    "warnings": []
+  },
+  "backcountry": {
+    "available": false,
+    "because": []
+  },
+  "files": {
+    "weather": "weather.json"
+  }
+}

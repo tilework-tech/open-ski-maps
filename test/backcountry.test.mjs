@@ -47,6 +47,7 @@ for (const slug of [
   "ober-mountain",
   "sugar",
   "massanutten",
+  "mt-hood-skibowl",
 ])
   test(slug + " has no backcountry, whatever tracks are near it", () => {
     const pack = load(slug);
@@ -65,6 +66,9 @@ for (const slug of [
   "mammoth-mountain",
   "crystal-mountain",
   "mt-bachelor",
+  "diamond-peak",
+  "mountain-high",
+  "mt-shasta-ski-park",
   "breckenridge",
   "wildcat",
   "cannon",

@@ -1,0 +1,14 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"5250234","name":"Multorpor","archetype":"double","seats":2,"path":[[857,-182],[837,-171],[817,-159],[763,-129],[693,-90],[624,-52],[570,-22],[529,1],[488,23],[434,54],[385,81],[330,111],[297,130],[228,168],[178,195],[169,201],[161,205],[148,212]],"rise_m":183,"minutes":6.1,"estimated":true},
+{"id":"5278611","name":"Lower Bowl Chair Lift","archetype":"double","seats":2,"path":[[-54,-703],[-60,-673],[-67,-633],[-79,-574],[-89,-517],[-108,-421],[-117,-375],[-129,-311],[-137,-268],[-145,-228],[-155,-175],[-162,-134],[-168,-106],[-188,6],[-206,101],[-222,187],[-230,229],[-233,241]],"rise_m":215,"minutes":7.2,"estimated":true},
+{"id":"5279988","name":"Upper Bowl Chair Lift","archetype":"double","seats":2,"path":[[-433,276],[-456,302],[-518,371],[-591,453],[-630,496],[-690,562],[-710,585],[-765,646],[-783,666]],"rise_m":233,"minutes":4.2,"estimated":true},
+{"id":"92829722","name":"Cascade","archetype":"double","seats":2,"path":[[1135,-299],[1146,-284],[1161,-263],[1209,-196],[1249,-142],[1253,-136],[1289,-85],[1323,-38],[1360,12],[1375,33]],"rise_m":129,"minutes":3.1,"estimated":true},
+{"id":"144851614","name":"Handle Tow","archetype":"surface","seats":1,"path":[[932,-197],[1107,-98]],"rise_m":53,"minutes":1.5,"estimated":true},
+{"id":"144953980","name":"Mogul Buster Rope Tow","archetype":"surface","seats":1,"path":[[983,-277],[1074,-262]],"surface":"rope","rise_m":12,"minutes":0.7,"estimated":true},
+{"id":"144953981","name":"Parking Lot Rope Tow","archetype":"surface","seats":1,"path":[[-126,-785],[-92,-846]],"surface":"rope","rise_m":10,"minutes":0.5,"estimated":true},
+{"id":"144953982","name":"West Rope Tow","archetype":"surface","seats":1,"path":[[-109,-713],[-152,-590]],"surface":"rope","rise_m":16,"minutes":0.9,"estimated":true}
+]
+}
