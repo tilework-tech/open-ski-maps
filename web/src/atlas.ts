@@ -137,6 +137,18 @@ export function atlas(root: HTMLElement, choose: (m: Mountain) => void, regionCh
       occupied.push({ x, y, width })
       return true
     }
+    const zoom = Math.log2(cam.z)
+    /** The first of some vertical shifts that leaves a name free, or undefined. */
+    function place(label: (typeof names)[number], shifts: number[]) {
+      const { x, y } = screen(label)
+      if (zoom < label.from || zoom >= label.to || Math.abs(x - w / 2) >= w / 2 || Math.abs(y - h / 2) >= h / 2) return undefined
+      return shifts.find((d) => space(x, y + d, label.name.length * (label.kind ? 12 : 7) + 12))
+    }
+    // States come before the names of their mountains, which would fill a busy state. They can
+    // stand beside their middle, where a pin may be.
+    const states = new Map(
+      names.filter((n) => n.kind === 'state').map((n) => [n, place(n, [0, -36, 36, -72, 72])] as const),
+    )
     pins.replaceChildren(
       ...visible.map(({ x, y, members }) => {
         const b = document.createElement('button'),
@@ -201,16 +213,11 @@ export function atlas(root: HTMLElement, choose: (m: Mountain) => void, regionCh
         return b
       }),
     )
-    const zoom = Math.log2(cam.z)
     for (const label of names) {
       const { x, y } = screen(label),
         { name, kind } = label
-      const show =
-        zoom >= label.from &&
-        zoom < label.to &&
-        Math.abs(x - w / 2) < w / 2 &&
-        Math.abs(y - h / 2) < h / 2 &&
-        space(x, y, name.length * (kind ? 12 : 7) + 12)
+      const shift = kind === 'state' ? states.get(label) : place(label, [0])
+      const show = shift !== undefined
       if (show && !label.node) {
         label.node = document.createElement('span')
         label.node.textContent = name
@@ -221,7 +228,7 @@ export function atlas(root: HTMLElement, choose: (m: Mountain) => void, regionCh
       label.node.hidden = !show
       if (!show) continue
       label.node.style.left = x + 'px'
-      label.node.style.top = y + 'px'
+      label.node.style.top = y + shift + 'px'
     }
     limits()
   }

@@ -1,0 +1,29 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "49° North Mountain Resort",
+  "slug": "49-degrees-north",
+  "region": "Selkirk Mountains",
+  "state": "Washington",
+  "country": "US",
+  "center": [48.2923, -117.5616],
+  "timezone": "America/Los_Angeles",
+  "website": "https://www.ski49n.com/",
+  "lifts": {
+    "6205514": null,
+    "257544081": {
+      "archetype": "carpet"
+    }
+  },
+  "lodges": {
+    "452588665": {
+      "name": "Calispel Creek Lodge"
+    }
+  },
+  "weather": {
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/OTX/141,120/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KDEW/observations?limit=240",
+      "label": "NWS OTX and Deer Park Airport"
+    }
+  }
+}

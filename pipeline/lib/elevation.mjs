@@ -30,6 +30,34 @@ export function skipSurveys(lidar, skip = []) {
     unknown: skip.filter((name) => !known.has(name)),
   };
 }
+/**
+ * The tiles of 1 m USGS surveys that the national catalog lacks, by their folder
+ * names, in that order. The National Map lists them as original product resolution.
+ */
+export async function namedSurveys(frame, names = [], ask = json) {
+  if (!names.length) return [];
+  const query = new URLSearchParams({
+    datasets: "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+    bbox: frame.bounds.join(),
+    max: 1000,
+  });
+  const { total, items } = await ask(
+    "https://tnmaccess.nationalmap.gov/api/v1/products?" + query,
+    { timeout: 90000 },
+  );
+  if (!Array.isArray(items) || items.length < total)
+    throw new Error("Incomplete National Map answer");
+  return names.flatMap((name) => {
+    const tiles = items.filter((item) =>
+      item.downloadURL?.includes(`/OPR/Projects/${name}/`),
+    );
+    if (!tiles.length) throw new Error("No tiles here from survey " + name);
+    return tiles.map((item) => ({
+      project: name.split("/").pop(),
+      url: item.downloadURL,
+    }));
+  });
+}
 /** 1 m rasters from the US national catalog. */
 async function american(frame, ask) {
   // Without spatialRel the service ignores the envelope and returns everything.
@@ -177,5 +205,7 @@ export async function elevationSources(frame, config, ask = json) {
         url: `https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/13/TIFF/current/${cell}/USGS_13_${cell}.tif`,
       });
     }
-  return { ...(await pickRasters(rows)), seamless, terrarium };
+  const { lidar, dead } = await pickRasters(rows);
+  lidar.push(...(await namedSurveys(frame, config.usgsSurveys, ask)));
+  return { lidar, dead, seamless, terrarium };
 }

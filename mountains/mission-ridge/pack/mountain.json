@@ -1,0 +1,273 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "mission-ridge-washington",
+  "slug": "mission-ridge",
+  "name": "Mission Ridge",
+  "region": "Pacific Northwest",
+  "state": "Washington",
+  "country": "US",
+  "website": "https://www.missionridge.com/",
+  "center": [
+    47.2834,
+    -120.4097
+  ],
+  "bounds": [
+    -120.44935,
+    47.25642,
+    -120.37005,
+    47.31038
+  ],
+  "timezone": "America/Los_Angeles",
+  "projection": {
+    "origin": [
+      47.2834,
+      -120.4097
+    ],
+    "metersPerDegree": [
+      111177.5,
+      75652.9
+    ]
+  },
+  "radius_m": 3000,
+  "elevation": {
+    "summit_m": 2066,
+    "base_m": 1400
+  },
+  "stats": {
+    "lifts": 7,
+    "trails": 69,
+    "vertical_m": 666,
+    "trailLength_km": 40.1,
+    "easy": 4,
+    "intermediate": 31,
+    "advanced": 14,
+    "expert": 17,
+    "glades": 0,
+    "lit": 5,
+    "longestRun_m": 2813
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit runs"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 601,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 1536,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 1
+    },
+    "navigation": {
+      "file": "navigation.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2
+    }
+  },
+  "areas": [
+    {
+      "name": "Wenatchee Mountain",
+      "point": [
+        267,
+        1035
+      ]
+    },
+    {
+      "name": "Hampton Lodge",
+      "point": [
+        747,
+        -1003
+      ]
+    },
+    {
+      "name": "Midway Lodge",
+      "point": [
+        35,
+        -277
+      ]
+    },
+    {
+      "name": "Chair 4",
+      "point": [
+        690,
+        346
+      ]
+    },
+    {
+      "name": "Chair 3",
+      "point": [
+        -161,
+        766
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Mission Ridge",
+      "icon": "peak",
+      "target": [
+        -56,
+        241
+      ],
+      "elevation_m": 1813,
+      "eye": [
+        1398,
+        895,
+        -2525
+      ],
+      "width_m": 2599
+    },
+    {
+      "name": "Hampton Lodge",
+      "icon": "camera",
+      "target": [
+        660,
+        -846
+      ],
+      "eye": [
+        557,
+        520,
+        -1006
+      ],
+      "labels": [
+        "42016954",
+        "5847763",
+        "42016930",
+        "1047769647",
+        "1159446485"
+      ],
+      "readout": [
+        747,
+        -1003
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        1200,
+        0
+      ],
+      "eye": [
+        -874,
+        900,
+        -1219
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        -152,
+        4
+      ],
+      "eye": [
+        0,
+        4333,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 2816
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        47.27369,
+        -120.42725
+      ],
+      "elevation_m": 2066
+    },
+    "base": {
+      "coordinates": [
+        47.29143,
+        -120.39922
+      ],
+      "elevation_m": 1400
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/PDT/93,184/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KEAT/observations?limit=240",
+      "label": "NWS PDT and Wenatchee Pangborn Memorial Airport"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS",
+      "url": "https://registry.opendata.aws/terrain-tiles/"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS PDT and Wenatchee Pangborn Memorial Airport",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-30T00:49:09.424Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-29T23:52:59Z",
+    "elevation": [
+      "WA_CentralWildfire_D22 100%"
+    ],
+    "warnings": []
+  },
+  "backcountry": {
+    "available": true,
+    "because": [
+      "a continuous slope of 605 m and 85 ha off the runs"
+    ]
+  },
+  "files": {
+    "weather": "weather.json",
+    "navigation": "navigation.json"
+  }
+}

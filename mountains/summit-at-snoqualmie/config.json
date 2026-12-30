@@ -1,0 +1,82 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "The Summit at Snoqualmie",
+  "slug": "summit-at-snoqualmie",
+  "region": "Pacific Northwest",
+  "state": "Washington",
+  "country": "US",
+  "center": [47.4031, -121.4118],
+  "timezone": "America/Los_Angeles",
+  "website": "https://www.summitatsnoqualmie.com/",
+  "nightSkiing": {
+    "available": true,
+    "source": "https://www.summitatsnoqualmie.com/activities/night-skiing"
+  },
+  "lifts": {
+    "26353482": {
+      "name": "Silver Fir Express",
+      "detachable": true
+    }
+  },
+  "trails": {
+    "1314733656": null
+  },
+  "lodges": {
+    "261164357": {
+      "name": "Milwaukee Lodge"
+    }
+  },
+  "weather": {
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/PDT/62,196/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KSMP/observations?limit=240",
+      "label": "NWS PDT and Stampede Pass"
+    }
+  },
+  "cameras": [
+    {
+      "name": "The Summit at Snoqualmie",
+      "icon": "peak",
+      "target": [-250, 60],
+      "elevation_m": 1037,
+      "eye": [6300, 2050, -700],
+      "width_m": 6200
+    },
+    {
+      "name": "Summit West Base Lodge",
+      "icon": "camera",
+      "target": [-488, -2280],
+      "eye": [1028, 520, -515],
+      "labels": [
+        "260881266",
+        "26352818",
+        "26352830",
+        "26352850",
+        "26353661",
+        "26353677",
+        "257783205",
+        "257783206"
+      ],
+      "readout": [-327, -2361],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [-1400, -2000],
+      "eye": [-1474, 900, -278],
+      "layers": ["steepness"],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [-1, -5],
+      "eye": [0, 9902, 1],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 6435
+    }
+  ]
+}

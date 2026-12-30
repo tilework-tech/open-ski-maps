@@ -1,0 +1,13 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"lodges": [
+{"id":"452588665","name":"Calispel Creek Lodge","point":[-101,-976],"amenities":["cafe"],"busyness":{"from":8,"typical":[0.2,0.27,0.24,0.42,0.66,0.62,0.38,0.29,0.2]}}
+],
+"places": [
+{"id":"356544555","name":"Chewelah Mountain","kind":"peak","point":[-764,885]}
+],
+"buildings": [
+{"height_m":22,"path":[[-121,-982],[-112,-957],[-103,-960],[-101,-956],[-88,-960],[-91,-969],[-83,-971],[-90,-989],[-96,-987],[-102,-1004],[-117,-998],[-112,-985],[-121,-982]]}
+]
+}

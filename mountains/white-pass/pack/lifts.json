@@ -1,0 +1,14 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"257791123","name":"Small Carpet","archetype":"carpet","seats":1,"path":[[620,-1833],[640,-1800]],"rise_m":3,"minutes":0.9,"estimated":true},
+{"id":"257791124","name":"Long Carpet","archetype":"carpet","seats":1,"path":[[674,-1860],[767,-1795]],"rise_m":19,"minutes":2.7,"estimated":true},
+{"id":"257791125","name":"Far East Triple","archetype":"triple","seats":3,"path":[[845,-1884],[840,-1841],[828,-1750],[816,-1661],[805,-1573],[793,-1481],[782,-1394],[768,-1291],[762,-1241]],"rise_m":154,"minutes":4.8,"estimated":true},
+{"id":"257791126","name":"Great White Express","archetype":"quad","seats":4,"path":[[591,-1794],[593,-1772],[598,-1729],[608,-1644],[619,-1548],[630,-1451],[642,-1348],[652,-1267],[662,-1177],[674,-1071],[681,-1009],[691,-929],[698,-862],[707,-788],[717,-702],[729,-593],[743,-476],[755,-368],[759,-339]],"detachable":true,"rise_m":454,"minutes":5.2,"estimated":true},
+{"id":"257791128","name":"4 The Birds","archetype":"quad","seats":4,"path":[[-82,-385],[-59,-382],[2,-374],[101,-360],[192,-348],[315,-332],[397,-321],[471,-311],[561,-299],[717,-278]],"rise_m":215,"minutes":6.1,"estimated":true},
+{"id":"257791129","name":"Basin Quad","archetype":"quad","seats":4,"path":[[81,274],[62,324],[38,390],[12,459],[-16,533],[-46,612],[-77,695],[-108,778],[-142,870],[-181,974],[-216,1068],[-249,1156],[-289,1263],[-308,1313]],"rise_m":197,"minutes":8.2,"estimated":true},
+{"id":"257791130","name":"Couloir Express","archetype":"quad","seats":4,"path":[[-936,656],[-926,709],[-914,781],[-893,895],[-875,995],[-854,1115],[-832,1239],[-810,1363],[-787,1491],[-762,1632],[-753,1685],[-738,1769],[-726,1837],[-719,1869]],"detachable":true,"rise_m":278,"minutes":4.2,"estimated":true},
+{"id":"1373233210","name":"Medium Carpet","archetype":"carpet","seats":1,"path":[[643,-1846],[680,-1810]],"rise_m":7,"minutes":1.2,"estimated":true}
+]
+}

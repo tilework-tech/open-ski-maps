@@ -1,0 +1,41 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Stevens Pass",
+  "slug": "stevens-pass",
+  "region": "Pacific Northwest",
+  "state": "Washington",
+  "country": "US",
+  "center": [47.7353, -121.0886],
+  "timezone": "America/Los_Angeles",
+  "website": "https://www.stevenspass.com/",
+  "weather": {
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/SEW/165,66/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KSMP/observations?limit=240",
+      "label": "NWS SEW and Stampede Pass"
+    }
+  },
+  "backcountry": {
+    "386640347": {
+      "accessLabel": "In bounds · Reference name, not a designated run"
+    },
+    "386640956": {
+      "accessLabel": "In bounds · Reference name, not a designated run"
+    },
+    "386641790": {
+      "accessLabel": "In bounds · Ungroomed, not a designated run"
+    },
+    "386642015": {
+      "accessLabel": "In bounds · Ungroomed, not a designated run"
+    },
+    "386647760": {
+      "accessLabel": "In bounds · Ungroomed, not a designated run"
+    },
+    "386648023": {
+      "accessLabel": "In bounds · Ungroomed, not a designated run"
+    },
+    "386648090": {
+      "accessLabel": "In bounds · Ungroomed, not a designated run"
+    }
+  }
+}

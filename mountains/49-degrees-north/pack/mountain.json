@@ -1,0 +1,271 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "49-degrees-north-washington",
+  "slug": "49-degrees-north",
+  "name": "49° North Mountain Resort",
+  "region": "Selkirk Mountains",
+  "state": "Washington",
+  "country": "US",
+  "website": "https://www.ski49n.com/",
+  "center": [
+    48.2923,
+    -117.5616
+  ],
+  "bounds": [
+    -117.61551,
+    48.25633,
+    -117.50769,
+    48.32827
+  ],
+  "timezone": "America/Los_Angeles",
+  "projection": {
+    "origin": [
+      48.2923,
+      -117.5616
+    ],
+    "metersPerDegree": [
+      111197.1,
+      74202.9
+    ]
+  },
+  "radius_m": 4000,
+  "elevation": {
+    "summit_m": 1760,
+    "base_m": 1191
+  },
+  "stats": {
+    "lifts": 6,
+    "trails": 85,
+    "vertical_m": 569,
+    "trailLength_km": 57,
+    "easy": 21,
+    "intermediate": 28,
+    "advanced": 33,
+    "expert": 3,
+    "glades": 7,
+    "lit": 0,
+    "longestRun_m": 2284
+  },
+  "nightSkiing": {
+    "available": null
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 801,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 2048,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 801,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 1
+    },
+    "navigation": {
+      "file": "navigation.bin",
+      "size": 801,
+      "type": "uint8",
+      "planes": 2
+    }
+  },
+  "areas": [
+    {
+      "name": "Chewelah Mountain",
+      "point": [
+        -764,
+        885
+      ]
+    },
+    {
+      "name": "Calispel Creek Lodge",
+      "point": [
+        -101,
+        -976
+      ]
+    },
+    {
+      "name": "Angel Peak #6",
+      "point": [
+        -2397,
+        -161
+      ]
+    },
+    {
+      "name": "Grubstake #2",
+      "point": [
+        -781,
+        95
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "49° North Mountain Resort",
+      "icon": "peak",
+      "target": [
+        -516,
+        17
+      ],
+      "elevation_m": 1544,
+      "eye": [
+        2310,
+        1433,
+        -4003
+      ],
+      "width_m": 3853
+    },
+    {
+      "name": "Calispel Creek Lodge",
+      "icon": "camera",
+      "target": [
+        -191,
+        -820
+      ],
+      "eye": [
+        575,
+        520,
+        -996
+      ],
+      "labels": [
+        "452588665",
+        "6205507",
+        "6205510",
+        "257544081"
+      ],
+      "readout": [
+        -101,
+        -976
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        -2000,
+        800
+      ],
+      "eye": [
+        -1385,
+        900,
+        577
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        2,
+        9
+      ],
+      "eye": [
+        0,
+        6423,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 4174
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        48.28448,
+        -117.57218
+      ],
+      "elevation_m": 1760
+    },
+    "base": {
+      "coordinates": [
+        48.30203,
+        -117.56583
+      ],
+      "elevation_m": 1191
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/OTX/141,120/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KDEW/observations?limit=240",
+      "label": "NWS OTX and Deer Park Airport"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Forest gaps filled from ESA WorldCover 2021 v200",
+      "url": "https://esa-worldcover.org/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS",
+      "url": "https://registry.opendata.aws/terrain-tiles/"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS OTX and Deer Park Airport",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-30T00:48:25.882Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-29T23:50:58Z",
+    "elevation": [
+      "WA_NorthEast_B22 100%"
+    ],
+    "warnings": [
+      "0.1% of the forest map comes from ESA WorldCover, because Meta canopy data is missing there"
+    ]
+  },
+  "backcountry": {
+    "available": true,
+    "because": [
+      "a continuous slope of 618 m and 484 ha off the runs"
+    ]
+  },
+  "files": {
+    "weather": "weather.json",
+    "navigation": "navigation.json"
+  }
+}

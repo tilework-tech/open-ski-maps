@@ -1807,3 +1807,284 @@ test("Sugar Bowl matches both East Face runs by lift and identifies terrain park
   assert.equal(status.get("1473727299"), false);
   assert.equal(status.get("879082588"), false);
 });
+
+test("a Boyne resort leaves out the areas that its map does not cover", () => {
+  const area = (name, status) => ({
+    name,
+    lifts: { lift: [{ name: name + " Chair", status }] },
+    trails: { trail: [{ name: "Creek Run", status, groomed: false }] },
+  });
+  const place = (name, base) => ({ name, base: { inches: base } }),
+    comment = (name, text) => ({ name, text });
+  const feed = JSON.stringify({
+    currentConditions: {
+      resortwide: { areaOpen: { acres: 900 }, totalTrailArea: { acres: 999 } },
+      resortLocations: {
+        location: [
+          { ...place("Alpental", "80"), snow24Hours: { inches: "6" } },
+          { ...place("Alpental Top", "99"), snow24Hours: { inches: "9" } },
+          { ...place("Summit West", "50"), snow24Hours: { inches: "1" } },
+        ],
+      },
+    },
+    comments: {
+      comment: [
+        comment("Alpental Comment", "The upper lift closes early."),
+        comment("Comment", "Fresh corduroy today."),
+      ],
+    },
+    facilities: {
+      areas: {
+        area: [
+          area("Alpental", "Closed"),
+          area("Summit East", "Open"),
+          area("Nordic", "Closed"),
+          area("Uphill Travel", "Closed"),
+        ],
+      },
+    },
+  });
+  assert.deepEqual(readAs("summit-at-snoqualmie", feed), [
+    { kind: "lift", name: "Summit East Chair", open: true },
+    { kind: "trail", name: "Creek Run", open: true, groomed: false },
+  ]);
+  const summit = sources.find((s) => s.slug === "summit-at-snoqualmie");
+  assert.equal(readAcres(feed, summit), null);
+  assert.deepEqual(readSnow(feed, summit), {
+    baseDepth_cm: 127,
+    snowfall24h_cm: 2.5,
+  });
+  assert.deepEqual(readNotes(feed, summit), ["Fresh corduroy today."]);
+});
+
+const missionRidge = (updated) => `
+  <p>Last updated: 3:36:33, 2026-12-29</p>
+  <div id="chair_status"><h2>Lift &amp; Trail Status</h2></div>
+  <!--// <h2 id="chair_status">Lift & Trail Status</h2> //-->
+  <p>Last updated: ${updated}</p>
+  <table class="conditions"><tr><td class="title">Base Depth</td>
+    <td class="summit">36"</td><td class="mid">32"</td><td class="base">20"</td></tr>
+    <tr><td class="title">24 hr snow</td><td class="summit">2"</td><td class="mid">1"</td>
+    <td class="base">1"</td></tr></table>
+  <table class="status"><tr><th class="Lift">Lift</th><th class="summit">Status</th></tr>
+    <tr><td class="title">Chair 1</td><td class="summit">Open</td></tr>
+    <tr><td class="title">Chair 3</td><td class="summit">Closed</td></tr>
+    <tr><td class="title">Chair 4</td><td class="summit">On Hold</td></tr></table>
+  <table class="status trail"><tr><th class="trail">Trail Name</th><th class="status">Status</th></tr>
+    <tr><td class="trail">Alpha</td><td class="status">O</td></tr>
+    <tr><td class="trail">Bravo</td><td class="status">X</td></tr>
+    <tr><td class="trail">Charlie</td><td class="status">AM</td></tr>
+    <tr><td class="trail">Delta</td><td class="status">PM</td></tr>
+    <tr><td class="trail">Echo</td><td class="status"></td></tr></table>
+  <table class="status trail"><tr><th class="trail">Terrain Parks</th><th class="status">Status</th></tr>
+    <tr><td class="trail">Foxtrot Park</td><td class="status">O</td></tr></table>`;
+
+test("Mission Ridge's letters give open, closed and groomed runs, and parks apart", () => {
+  assert.deepEqual(
+    readAs("mission-ridge", missionRidge("12:25:50, 2026-12-29")),
+    [
+      { kind: "lift", name: "Chair 1", open: true },
+      { kind: "lift", name: "Chair 3", open: false },
+      { kind: "lift", name: "Chair 4", open: null },
+      { kind: "trail", name: "Alpha", open: true, groomed: false },
+      { kind: "trail", name: "Bravo", open: false, groomed: false },
+      { kind: "trail", name: "Charlie", open: true, groomed: true },
+      { kind: "trail", name: "Delta", open: true, groomed: true },
+      { kind: "trail", name: "Echo", open: null, groomed: false },
+      {
+        kind: "trail",
+        name: "Foxtrot Park",
+        park: true,
+        open: true,
+        groomed: false,
+      },
+    ],
+  );
+  const mission = sources.find((s) => s.slug === "mission-ridge");
+  assert.deepEqual(readSnow(missionRidge("2026-12-29"), mission), {
+    baseDepth_cm: 50.8,
+    baseMax_cm: 91.4,
+    snowfall24h_cm: 5.1,
+  });
+});
+
+test("a fresh forecast does not make an old Mission Ridge status look current", () => {
+  const source = sources.find((s) => s.slug === "mission-ridge"),
+    pack = {
+      lifts: [{ name: "Chair 1", id: "1" }],
+      trails: [{ name: "Alpha", id: "2" }],
+      timeZone: "America/Los_Angeles",
+    },
+    read = (updated) =>
+      convert(
+        { text: missionRidge(updated), extra: {} },
+        source,
+        pack,
+        new Date("2026-12-29T20:00Z"),
+      ).file;
+  assert.equal(read("12:25:50, 2026-12-28").reportedOn, "2026-12-28");
+  assert.throws(() => read("12:25:50, 2026-12-20"), /9 days old/);
+});
+
+test("49° North opens only the chairs that its report names, on the same day", () => {
+  const source = sources.find((s) => s.slug === "49-degrees-north"),
+    pack = {
+      lifts: [
+        { name: "Northern Spirit Express #1", id: "1", archetype: "quad" },
+        { name: "Silver Lode #4", id: "4", archetype: "double" },
+        { name: "Angel Peak #6", id: "6", archetype: "double" },
+      ],
+      trails: [
+        { name: "Alpha", id: "a" },
+        { name: "Bravo", id: "b" },
+        { name: "Charlie", id: "c" },
+        { name: "Delta", id: "d" },
+      ],
+      timeZone: "America/Los_Angeles",
+    };
+  const text = `<p>Last updated: 12/22/26 at 9:58am</p>
+    <p>Last updated: 12/29/26 at 10:00am</p>
+    <ul><li>Closed</li></ul>
+    <section class="mountain-stats"><h3>WEST BASIN</h3>
+      <h4>Alpha - <span>Groomed</span></h4><h4>Bravo - <span>Closed</span></h4>
+      <h4>Charlie - <span>Open</span></h4><h4>Delta - <span></span></h4></section>`;
+  const conditions = (
+    date,
+    chairs = "Northern Spirit Express High Speed Quad, and Silverlode Double ",
+  ) => `<p>Last updated: ${date} at 9:58am</p>
+    <div class="box"><h4>24 Hours</h4><h3>2"</h3></div>
+    <div class="box"><h4>Snow Depth</h4><h3>31"</h3></div>
+    <div class="box"><h4>Chairs Operating</h4>
+      <h3>${chairs}</h3></div>`;
+  const read = (extra) =>
+    convert({ text, extra }, source, pack, new Date("2026-12-29T20:00Z")).file;
+  const today = read({ conditions: conditions("12/29/26") });
+  assert.equal(today.reportedOn, "2026-12-29");
+  assert.deepEqual(today.today.lifts, { 1: { open: true }, 4: { open: true } });
+  assert.deepEqual(today.today.closedTrails, ["b"]);
+  assert.deepEqual(today.today.unreportedTrails, ["d"]);
+  assert.deepEqual(today.today.groomedTrails, ["a"]);
+  assert.deepEqual(today.snow, { baseDepth_cm: 78.7, snowfall24h_cm: 5.1 });
+  // A sentence is not a list of open chairs.
+  for (const chairs of [
+    "All chairs except Silverlode Double, and Angel Peak Double",
+    "Northern Spirit Express. Closed today: Silverlode Double, Angel Peak Double",
+  ])
+    assert.deepEqual(
+      read({ conditions: conditions("12/29/26", chairs) }).today.lifts,
+      {},
+    );
+  // Yesterday's chairs and snow say nothing about today.
+  for (const extra of [{}, { conditions: conditions("12/28/26") }]) {
+    const { today, snow } = read(extra);
+    assert.deepEqual(today.lifts, {});
+    assert.deepEqual(today.closedTrails, ["b"]);
+    assert.equal(snow, undefined);
+  }
+});
+
+test("White Pass joins its lift table to the parks and snow of a dated report", () => {
+  const source = sources.find((s) => s.slug === "white-pass"),
+    pack = {
+      lifts: [
+        { name: "Alpha Express", id: "1" },
+        { name: "Bravo Triple", id: "2" },
+        { name: "Charlie", id: "3" },
+      ],
+      trails: [
+        { name: "Delta Park", id: "d", park: true },
+        { name: "Echo Park", id: "e", park: true },
+        { name: "Foxtrot", id: "f" },
+      ],
+      timeZone: "America/Los_Angeles",
+    };
+  const row = (...cells) =>
+    `<tr>${cells.map((c) => `<td><p>${c}</p></td>`).join("")}</tr>`;
+  const lifts = `<div class="content"><table>
+    <tr><th>Lifts</th><th>Status</th><th>Length</th></tr>
+    ${row("Alpha Express", "<em>OPEN</em>", "5,250’")}
+    ${row("Bravo Triple", "CLOSED", "2,500’")}
+    ${row("Charlie", "Opening soon", "2,500’")}</table></div>`;
+  const report = (
+    day,
+    noted,
+  ) => `<p class="timestamp">Updated Tuesday 12/29, 3:00 pm</p>
+    <div class="conditions-notes"><div class="prose">
+    <h5>${noted} | Snow Report</h5><p>Two inches overnight.</p>
+    <ul><li><p><strong>Delta Park</strong> is OPEN - 19 features</p></li>
+      <li><p><strong>Echo Park</strong> is OPEN Friday</p></li>
+      <li><p><strong>Golf Park</strong> is under construction - Opening date TBA</p></li></ul></div></div>
+    <div id="snow-report"><p class="timestamp">Updated ${day}, 5:07 am <span>by the resort</span></p>
+      <h5>New Snow 12 Hours</h5><p>1-2″</p><h5>New Snow 24 Hours</h5><p>2″</p>
+      <h5>Base Depth</h5><p>86″</p></div>`;
+  const read = (day, noted = "Tuesday, December 29, 2026") =>
+    convert(
+      { text: report(day, noted), extra: { lifts } },
+      source,
+      pack,
+      new Date("2026-12-29T20:00Z"),
+    ).file;
+  const file = read("Tuesday 12/29");
+  assert.equal(file.reportedOn, "2026-12-29");
+  assert.deepEqual(file.today.lifts, { 1: { open: true }, 2: { open: false } });
+  assert.deepEqual(file.today.openParks, ["d"]);
+  assert.deepEqual(file.today.parkCounts, { d: { total: 19 } });
+  assert.deepEqual(file.today.unreportedTrails, ["e", "f"]);
+  assert.deepEqual(file.today.resortNotes, ["Two inches overnight."]);
+  assert.deepEqual(file.snow, { baseDepth_cm: 218.4, snowfall24h_cm: 5.1 });
+  // The notes have a date of their own.
+  const { today } = read("Tuesday 12/29", "Saturday, December 19, 2026");
+  assert.deepEqual(today.openParks, []);
+  assert.equal(today.resortNotes, undefined);
+  // The lift table has no date, so an old report must not carry it.
+  assert.throws(() => read("Sunday 12/20"), /9 days old/);
+});
+
+for (const [slug, reported, id] of [
+  ["stevens-pass", "Seventh Heaven", "6363087"],
+  ["49-degrees-north", "Silverlode Double", "54673424"],
+  ["white-pass", "4 The Birds (Chair 4)*", "257791128"],
+  ["mission-ridge", "Chair 2", "5847765"],
+])
+  test(`${slug} finds the lift that its report calls ${reported}`, () => {
+    const { aliases } = sources.find((s) => s.slug === slug);
+    const { status } = matchFeatures(
+      [{ kind: "lift", name: reported, open: true }],
+      load(slug),
+      aliases,
+    );
+    assert.deepEqual([...status], [[id, true]]);
+  });
+
+test("a report stamped in universal time takes the date at the resort", () => {
+  const read = (stamp, timeZone, now) =>
+    reportDate(stamp, new Date(now), { timeZone });
+  const evening = "2026-12-30T00:40:00Z";
+  assert.deepEqual(read(evening, "America/Los_Angeles", "2026-12-30T00:52Z"), {
+    date: "2026-12-29",
+    age: 0,
+  });
+  const source = sources.find((s) => s.slug === "summit-at-snoqualmie");
+  const area = {
+    name: "Summit West",
+    lifts: { lift: [{ name: "Alpha", status: "Open" }] },
+  };
+  const { file } = convert(
+    {
+      text: JSON.stringify({
+        updated: evening,
+        currentConditions: { resortLocations: { location: [{}] } },
+        facilities: { areas: { area: [area] } },
+      }),
+      extra: {},
+    },
+    source,
+    {
+      lifts: [{ name: "Alpha", id: "1" }],
+      trails: [],
+      timeZone: "America/Los_Angeles",
+    },
+    new Date("2026-12-30T00:52Z"),
+  );
+  assert.equal(file.reportedOn, "2026-12-29");
+});

@@ -111,7 +111,7 @@ export function nws({ now, cells, stations, summit }) {
     const cell = path.match(/^gridpoints\/XYZ\/(\d)/);
     if (cell) return grid(cells[cell[1]], now);
     // A pack names its own station, which stands in for the nearest one.
-    const station = path.match(/^stations\/K(\w+)\/observations/);
+    const station = path.match(/^stations\/[KP](\w+)\/observations/);
     if (station)
       return observations(stations[station[1]] ?? stations[0], url, now);
   };

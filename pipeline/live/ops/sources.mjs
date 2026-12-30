@@ -16,7 +16,7 @@
 // - `acres`: the label of the open acres, or a function. See readAcres in read.mjs.
 // - `notes`: the elements that hold the resort's own words about the day.
 // - `invited`: the resort's page offers this address to programs.
-import { localDate } from "./dates.mjs";
+import { localDate, reportDate } from "./dates.mjs";
 import { rockies } from "./rockies.mjs";
 import {
   boyne,
@@ -536,6 +536,33 @@ function ashlandStatus(text) {
     return rows;
   });
 }
+/** The date beside the last "Last updated" in some HTML, as the page writes it. */
+const lastUpdated = (html) =>
+  html?.match(/[\s\S]*Last updated:\s*([^<]*)/i)?.[1].trim();
+
+const isSameDay = (...pages) => {
+  const [first, ...days] = pages.map(
+    (html) => lastUpdated(html)?.match(/^[\d/]+/)?.[0],
+  );
+  return !!first && days.every((day) => day === first);
+};
+
+const whitePassDate = (text) =>
+  text.split('id="snow-report"')[1]?.match(/Updated ([^<]*)/)?.[1];
+/** The notes of White Pass, whose heading has a date of its own. */
+const whitePassNotes = (text, selector) =>
+  onPage(text, (page) => {
+    const box = page.querySelector(".conditions-notes"),
+      heading = box?.querySelector(".prose h5")?.textContent ?? "",
+      // The heading gives its year, so any later day can read it.
+      noted = reportDate(heading, new Date("2100-01-01"))?.date.slice(5),
+      day = whitePassDate(text)
+        ?.match(/(\d+)\/(\d+)/)
+        ?.slice(1)
+        .map((n) => n.padStart(2, "0"))
+        .join("-");
+    return noted && noted === day ? texts(box, selector).map(tidy) : [];
+  });
 
 const mountainReport = (lifts, trails) => ({
   updated: /Last Updated:\s*(\w+ \d{1,2})/i,
@@ -2103,6 +2130,185 @@ export const sources = [
     ...dashboard,
   },
   // The West
+  vail("stevens-pass", "Stevens Pass", "stevenspass.com", {
+    snow: "weather-report.aspx",
+    aliases: {
+      "Seventh Heaven": "7th Heaven",
+      "Hagen Hill": "Haagen Hill",
+      "76 Road": "Road 76",
+    },
+  }),
+  boyne(
+    "summit-at-snoqualmie",
+    "The Summit at Snoqualmie",
+    "summitatsnoqualmie.com",
+    "ss",
+    // Alpental is a mountain of its own, across the highway.
+    {
+      without: ["Alpental", "Uphill Travel"],
+      aliases: {
+        "Central to West Upper": "Central to West Upper Crossover",
+        "West to Central Lower": "West to Central Lower Crossover",
+        "West to Central Upper": "West to Central Upper Crossover",
+        Chikamin: "Chickamin",
+      },
+    },
+  ),
+  {
+    slug: "49-degrees-north",
+    name: "49° North Mountain Resort",
+    url: "https://www.ski49n.com/mountain-info/trail-status",
+    also: {
+      conditions: "https://www.ski49n.com/mountain-info/expanded-conditions",
+    },
+    // The page has a link in place of one of its runs.
+    aliases: {
+      "Silverlode Double": "Silver Lode #4",
+      "Gold Pan Alley": "Gold Pan",
+      Griz: "Gritz",
+      "Hobbit Forest": "Hobbit Forrest",
+      "Silver Drift": "Silver Drife",
+      "Wolfs Den": "Wolf Den",
+      "mountain-info/": null,
+    },
+    // The first date is that of the conditions, which every page repeats.
+    updated: lastUpdated,
+    read(text, { conditions }) {
+      const trails = readStatus(text, {
+        groups: [
+          {
+            kind: "trail",
+            rows: ".mountain-stats h4",
+            status: "span",
+            clean: /\s*- *(?:Open|Closed|Groomed)?$/,
+            groomed: /Groomed$/,
+          },
+        ],
+      }).map((row) => (row.groomed ? { ...row, open: true } : row));
+      if (!isSameDay(conditions, text)) return trails;
+      // The report names the chairs that run and says nothing about the others.
+      const chairs = onPage(conditions, (page) =>
+        [...page.querySelectorAll(".box")]
+          .filter((box) => /^\s*Chairs Operating/.test(box.textContent))
+          // A sentence about closed chairs is not a list of open ones.
+          .filter(
+            (box) =>
+              !/\b(?:all|but|clos\w*|delay\w*|except|hold|later|no|not|until)\b/i.test(
+                box.textContent,
+              ),
+          )
+          .flatMap((box) =>
+            box.querySelector("h3").textContent.split(/,(?:\s*and\s)?|\sand\s/),
+          ),
+      );
+      return [
+        ...chairs
+          .map(tidy)
+          .filter(Boolean)
+          .map((name) => ({ kind: "lift", name, open: true })),
+        ...trails,
+      ];
+    },
+    snow: (text, { conditions }) =>
+      isSameDay(conditions, text)
+        ? readSnow(conditions, {
+            snow: { base: "Snow Depth", fresh: "24 Hours" },
+          })
+        : null,
+  },
+  {
+    slug: "white-pass",
+    name: "White Pass Ski Area",
+    // The conditions page loads its report from here. The lift table has no date.
+    url: "https://skiwhitepass.com/fragments/blocks/074101ba-e952-45eb-9a87-d90143a17849/shared_component/0",
+    also: { lifts: "https://skiwhitepass.com/the-mountain/hours-and-lifts" },
+    page: "https://skiwhitepass.com/the-mountain/snow-report",
+    aliases: {
+      "4 The Birds (Chair 4)*": "4 The Birds",
+      "Rib Eye Park": "Rib Eye (Ski Park)",
+    },
+    updated: whitePassDate,
+    read: (text, { lifts }) => [
+      ...(lifts
+        ? readStatus(lifts, { groups: [table(".content tr", "lift", 1, 2)] })
+        : []),
+      ...whitePassNotes(text, "li").flatMap((line) => {
+        const [, name, status, features] =
+          line.match(
+            /^(.+ Park) is (open|closed)(?: - (\d+) features?)?\.?$/i,
+          ) ?? [];
+        return name
+          ? {
+              kind: "trail",
+              name,
+              park: true,
+              open: word(status),
+              counts: { total: features },
+            }
+          : [];
+      }),
+    ],
+    snow: { base: "Base Depth", fresh: "New Snow 24 Hours" },
+    notes: (text) => whitePassNotes(text, ".prose > p"),
+  },
+  {
+    slug: "mission-ridge",
+    name: "Mission Ridge Ski & Board Resort",
+    url: "https://www.missionridge.com/mountain-report/",
+    aliases: {
+      "Chair 2": "Chair 2 - Wenatchee Express",
+      "Ottoban Carpet": "Ottobahn Carpet",
+      "Chilli Fries": "Chilli Frys",
+      Lomax: "Lowmax",
+    },
+    // The first date is that of the forecast above the status.
+    updated: lastUpdated,
+    read: (text) =>
+      onPage(text, (page) => [
+        ...[...page.querySelectorAll("table.status:not(.trail) tr")].flatMap(
+          (row) => {
+            const [name, status] = [".title", ".summit"].map((part) =>
+              tidy(row.querySelector("td" + part)?.textContent ?? ""),
+            );
+            return name ? [{ kind: "lift", name, open: word(status) }] : [];
+          },
+        ),
+        ...[...page.querySelectorAll("table.status.trail tr")].flatMap(
+          (row) => {
+            const [name, status] = [".trail", ".status"].map((part) =>
+              tidy(row.querySelector("td" + part)?.textContent ?? ""),
+            );
+            const isPark = /Terrain Parks/.test(
+              row.closest("table").querySelector("th.trail").textContent,
+            );
+            if (!name) return [];
+            return {
+              kind: "trail",
+              name,
+              ...(isPark && { park: true }),
+              // The key on the page: AM and PM say when an open run was groomed.
+              open: { O: true, AM: true, PM: true, X: false }[status] ?? null,
+              groomed: /^[AP]M$/.test(status),
+            };
+          },
+        ),
+      ]),
+    snow: (text) =>
+      onPage(text, (page) => {
+        const measure = (label, place) => {
+          const row = [...page.querySelectorAll("table.conditions tr")].find(
+            (r) => tidy(r.querySelector(".title")?.textContent ?? "") === label,
+          );
+          const inches = row?.querySelector(place)?.textContent.match(/[\d.]+/);
+          return centimetres(inches?.[0] ?? null, "in");
+        };
+        return snowfall({
+          base: measure("Base Depth", ".base"),
+          max: measure("Base Depth", ".summit"),
+          fresh: measure("24 hr snow", ".summit"),
+        });
+      }),
+  },
   {
     slug: "mount-rose",
     name: "Mount Rose Ski Tahoe",

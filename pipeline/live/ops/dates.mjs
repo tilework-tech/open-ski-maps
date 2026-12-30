@@ -60,12 +60,17 @@ const midnight = (y, m, d) => {
   return new Date(time).getUTCMonth() === m - 1 ? time : NaN;
 };
 
+/** A moment in universal time, such as 2026-12-30T00:40:00Z. */
+const MOMENT = /\b20\d\d-\d\d-\d\dT\d\d:\d\d(?::\d\d(?:\.\d+)?)?Z/g;
+
 /**
  * The first date in a text and its age in whole days, as { date, age }, or null when
  * there is none. A date without a year is the latest one that has passed, and
  * must agree with a weekday beside it. `dayFirst` reads 5/12 as 5 December.
  */
 export function reportDate(text, now, { dayFirst = false, timeZone } = {}) {
+  // Late in the day it is already tomorrow in universal time.
+  text = text.replace(MOMENT, (at) => localDate(new Date(at), timeZone));
   const [first] = patterns
     .flatMap(([pattern, read]) => {
       const found = text.match(pattern);

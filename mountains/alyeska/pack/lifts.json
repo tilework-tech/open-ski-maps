@@ -1,0 +1,13 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"153320086","name":"Aerial Tram","archetype":"tram","seats":60,"path":[[-555,-869],[-505,-815],[254,-59],[368,54]],"detachable":true,"rise_m":617,"minutes":3},
+{"id":"184077717","name":"Ted's Express","archetype":"quad","seats":4,"path":[[-1302,412],[-1268,412],[-1139,409],[-1066,408],[-965,406],[-859,404],[-752,402],[-648,400],[-554,399],[-479,397],[-384,396],[-310,394],[-170,391],[-85,389],[-33,389],[-3,389]],"detachable":true,"rise_m":411,"minutes":4.6,"estimated":true},
+{"id":"257383114","name":"Wade's Way","archetype":"carpet","seats":1,"path":[[-1372,242],[-1301,298]],"rise_m":7,"minutes":2.2,"estimated":true},
+{"id":"257384252","name":"Finnland","archetype":"carpet","seats":1,"path":[[-1108,198],[-1038,187]],"rise_m":10,"minutes":1.7,"estimated":true},
+{"id":"257384253","name":"Bear Cub Quad","archetype":"quad","seats":4,"path":[[-1144,191],[-1121,189],[-1055,176],[-983,163],[-907,148],[-820,132],[-801,129]],"rise_m":87,"minutes":2.6,"estimated":true},
+{"id":"257384523","name":"Chair 7","archetype":"quad","seats":4,"path":[[-567,-782],[-585,-691],[-602,-611],[-620,-532],[-642,-429],[-650,-382],[-667,-299],[-686,-208],[-714,-86],[-730,-2],[-739,35]],"rise_m":88,"minutes":6.1,"estimated":true},
+{"id":"257384863","name":"Glacier Bowl Express","archetype":"quad","seats":4,"path":[[-339,361],[-275,339],[-205,316],[-122,288],[-23,254],[88,217],[182,185],[280,152],[311,142],[441,100],[558,60],[645,31],[743,-2],[779,-14],[807,-23],[832,-32]],"detachable":true,"rise_m":428,"minutes":4.4,"estimated":true}
+]
+}

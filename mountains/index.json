@@ -6256,5 +6256,113 @@
       "apex",
       "apex-mountain-resort"
     ]
+  },
+  {
+    "slug": "stevens-pass",
+    "name": "Stevens Pass",
+    "state": "WA",
+    "region": "WA",
+    "center": [
+      -121.0886,
+      47.7353
+    ],
+    "status": "live",
+    "vertical": 1883,
+    "trails": 103,
+    "lifts": 14,
+    "glades": true,
+    "backcountry": true,
+    "night": true,
+    "source": "https://www.stevenspass.com/"
+  },
+  {
+    "slug": "summit-at-snoqualmie",
+    "name": "The Summit at Snoqualmie",
+    "state": "WA",
+    "region": "WA",
+    "center": [
+      -121.4118,
+      47.4031
+    ],
+    "status": "live",
+    "vertical": 1257,
+    "trails": 104,
+    "lifts": 19,
+    "glades": true,
+    "backcountry": true,
+    "night": true,
+    "source": "https://www.summitatsnoqualmie.com/"
+  },
+  {
+    "slug": "alyeska",
+    "name": "Alyeska Resort",
+    "state": "AK",
+    "region": "AK",
+    "center": [
+      -149.0859,
+      60.9623
+    ],
+    "status": "live",
+    "vertical": 2871,
+    "trails": 97,
+    "lifts": 7,
+    "glades": true,
+    "backcountry": true,
+    "night": true,
+    "source": "https://www.alyeskaresort.com/"
+  },
+  {
+    "slug": "49-degrees-north",
+    "name": "49° North Mountain Resort",
+    "state": "WA",
+    "region": "WA",
+    "center": [
+      -117.5616,
+      48.2923
+    ],
+    "status": "live",
+    "vertical": 1870,
+    "trails": 85,
+    "lifts": 6,
+    "glades": true,
+    "backcountry": true,
+    "night": false,
+    "source": "https://www.ski49n.com/"
+  },
+  {
+    "slug": "white-pass",
+    "name": "White Pass Ski Area",
+    "state": "WA",
+    "region": "WA",
+    "center": [
+      -121.3978,
+      46.6214
+    ],
+    "status": "live",
+    "vertical": 2037,
+    "trails": 63,
+    "lifts": 8,
+    "glades": true,
+    "backcountry": true,
+    "night": true,
+    "source": "https://skiwhitepass.com/"
+  },
+  {
+    "slug": "mission-ridge",
+    "name": "Mission Ridge",
+    "state": "WA",
+    "region": "WA",
+    "center": [
+      -120.4097,
+      47.2834
+    ],
+    "status": "live",
+    "vertical": 2185,
+    "trails": 69,
+    "lifts": 7,
+    "glades": true,
+    "backcountry": true,
+    "night": true,
+    "source": "https://www.missionridge.com/"
   }
 ]

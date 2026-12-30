@@ -26,6 +26,7 @@ const regions = [
   ['California', 'CA'],
   ['Washington', 'WA'],
   ['Oregon', 'OR'],
+  ['Alaska', 'AK'],
   ['Colorado', 'CO'],
   ['Utah', 'UT'],
   ['Wyoming', 'WY'],
@@ -468,7 +469,9 @@ async function diveInto(page: Page, code: string) {
     await page.mouse.move(cx - dx / 2, cy - dy / 2, { steps: 4 })
     await page.mouse.up()
   }
-  await page.mouse.move(cx, cy)
+  // The edge of the world can keep a western place out of the middle, so zoom in on the place itself.
+  const at = await middle()
+  await page.mouse.move(at.x, at.y)
   for (let i = 0; i < 40 && (await map.getByLabel('Zoom in').isEnabled()); i++) await page.mouse.wheel(0, -120)
   await expect(map.getByLabel('Zoom in')).toBeDisabled()
 }
@@ -557,8 +560,10 @@ test('explorer map fits, names and filters mountains from coast to coast', async
   const west = [
     ['Brian Head', 'UT', 'Utah', -112.843, 37.702],
     ['Purgatory', 'CO', 'Colorado', -107.814, 37.63],
-    ['Stevens Pass', 'WA', 'Washington', -121.09, 47.745],
-    ['Alyeska', 'AK', 'Alaska', -149.098, 60.96],
+  ] as const
+  const real = [
+    ['Stevens Pass', 'WA', 'Washington'],
+    ['Alyeska', 'AK', 'Alaska'],
   ] as const
   const others = ['ID', 'MT', 'WY', 'NM', 'AZ', 'NV', 'CA', 'OR', 'MI', 'WI', 'MN', 'AB', 'BC'].map(
     (code, i) => ['Hill ' + code, code, '', -118 + i, 45] as const,
@@ -577,10 +582,11 @@ test('explorer map fits, names and filters mountains from coast to coast', async
   await page.goto('/explore')
   await settled(page)
   const map = page.getByRole('region', { name: 'Regional map' })
-  for (const [name, code, state] of west) {
+  for (const [name, code, state] of [...west, ...real]) {
     await page.getByRole('button', { name: state, exact: true }).click()
     await settled(page)
-    await expect(map.getByRole('button', { name: new RegExp('^' + name) })).toBeVisible()
+    // A mountain close to others stands in their cluster, whose label names it.
+    await expect(map.getByRole('button', { name: new RegExp('\\b' + name) })).toBeVisible()
     await expect(page.locator(`path[data-region="${code}"]`)).toHaveClass('selected')
   }
   await map.getByLabel('Fit all mountains').click()

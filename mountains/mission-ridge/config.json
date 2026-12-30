@@ -1,0 +1,24 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Mission Ridge",
+  "slug": "mission-ridge",
+  "region": "Pacific Northwest",
+  "state": "Washington",
+  "country": "US",
+  "center": [47.2834, -120.4097],
+  "timezone": "America/Los_Angeles",
+  "website": "https://www.missionridge.com/",
+  "lodges": {
+    "42016954": {},
+    "42016962": {
+      "name": "Midway Lodge"
+    }
+  },
+  "weather": {
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/PDT/93,184/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KEAT/observations?limit=240",
+      "label": "NWS PDT and Wenatchee Pangborn Memorial Airport"
+    }
+  }
+}

@@ -596,6 +596,7 @@
         "park-city",
         "roundtop",
         "seven-springs",
+        "stevens-pass",
         "stowe",
         "vail",
         "whistler-blackcomb",
@@ -684,11 +685,12 @@
       "status": "wired",
       "mountains": [
         "big-sky",
+        "cypress-mountain",
         "loon",
         "pleasant-mountain",
         "sugarloaf",
-        "sunday-river",
-        "cypress-mountain"
+        "summit-at-snoqualmie",
+        "sunday-river"
       ],
       "basis": "The report page is public and robots.txt allows it. The website terms restrict automated reading or reuse. Only facts and a short, credited excerpt are kept.",
       "terms": "https://www.boyneresorts.com/terms-and-conditions",
@@ -2303,6 +2305,36 @@
       "mountains": ["apex-mountain"],
       "basis": "The website refuses an identified program, even for robots.txt.",
       "contact": "https://apexresort.com/"
+    },
+    "49-degrees-north": {
+      "name": "49° North Mountain Resort",
+      "status": "wired",
+      "mountains": ["49-degrees-north"],
+      "basis": "The public trail status and conditions pages need no login and robots.txt allows them. Only facts are kept.",
+      "terms": "https://www.ski49n.com/terms",
+      "contact": "https://www.ski49n.com/mountain-news/details/contact-us"
+    },
+    "white-pass": {
+      "name": "White Pass Ski Area",
+      "status": "wired",
+      "mountains": ["white-pass"],
+      "basis": "The daily report and the lift page need no login. Robots.txt allows both. No website terms were found. The resort publishes no status for its runs.",
+      "contact": "https://skiwhitepass.com/the-mountain/contact-us"
+    },
+    "mission-ridge": {
+      "name": "Mission Ridge Ski & Board Resort",
+      "status": "wired",
+      "mountains": ["mission-ridge"],
+      "basis": "The public mountain report lists lift, trail and park status. Robots.txt allows the page. Only facts are kept.",
+      "terms": "https://www.missionridge.com/terms-and-conditions/",
+      "contact": "https://www.missionridge.com/contact/"
+    },
+    "alyeska": {
+      "name": "Alyeska Resort",
+      "status": "blocked",
+      "mountains": ["alyeska"],
+      "basis": "The website answers an identified program with a bot challenge.",
+      "contact": "https://www.alyeskaresort.com/contact/"
     }
   }
 }
