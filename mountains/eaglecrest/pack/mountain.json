@@ -1,0 +1,259 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "eaglecrest-alaska",
+  "slug": "eaglecrest",
+  "name": "Eaglecrest Ski Area",
+  "region": "Southeast Alaska",
+  "state": "Alaska",
+  "country": "US",
+  "website": "https://skieaglecrest.com/",
+  "center": [
+    58.2665,
+    -134.5136
+  ],
+  "bounds": [
+    -134.56471,
+    58.23957,
+    -134.46249,
+    58.29343
+  ],
+  "timezone": "America/Anchorage",
+  "projection": {
+    "origin": [
+      58.2665,
+      -134.5136
+    ],
+    "metersPerDegree": [
+      111383,
+      58692.8
+    ]
+  },
+  "radius_m": 3000,
+  "elevation": {
+    "summit_m": 833,
+    "base_m": 351
+  },
+  "stats": {
+    "lifts": 3,
+    "trails": 37,
+    "vertical_m": 482,
+    "trailLength_km": 18,
+    "easy": 10,
+    "intermediate": 16,
+    "advanced": 10,
+    "expert": 1,
+    "glades": 1,
+    "lit": 0,
+    "longestRun_m": 2284
+  },
+  "nightSkiing": {
+    "available": null
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 601,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 1536,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 0.9935
+    },
+    "navigation": {
+      "file": "navigation.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2
+    }
+  },
+  "areas": [
+    {
+      "name": "Fish Creek Lodge",
+      "point": [
+        -83,
+        -1051
+      ]
+    },
+    {
+      "name": "Ptarmigan Chair",
+      "point": [
+        101,
+        560
+      ]
+    },
+    {
+      "name": "Hooter Chair",
+      "point": [
+        353,
+        -203
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Eaglecrest Ski Area",
+      "icon": "peak",
+      "target": [
+        255,
+        188
+      ],
+      "elevation_m": 650,
+      "eye": [
+        -174,
+        633,
+        -2033
+      ],
+      "width_m": 2711
+    },
+    {
+      "name": "Fish Creek Lodge",
+      "icon": "camera",
+      "target": [
+        -68,
+        -872
+      ],
+      "eye": [
+        -98,
+        520,
+        -1146
+      ],
+      "labels": [
+        "886318686",
+        "131231082",
+        "131231083",
+        "257388299"
+      ],
+      "readout": [
+        -83,
+        -1051
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        -1200,
+        600
+      ],
+      "eye": [
+        847,
+        900,
+        -1238
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        0,
+        4
+      ],
+      "eye": [
+        0,
+        4519,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 2937
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        58.25764,
+        -134.51282
+      ],
+      "elevation_m": 833
+    },
+    "base": {
+      "coordinates": [
+        58.27661,
+        -134.51643
+      ],
+      "elevation_m": 351
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/AJK/192,161/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/PAJN/observations?limit=240",
+      "label": "NWS AJK and Juneau, Juneau International Airport"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS · USGS 3DEP, GMTED2010 and SRTM",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "Public domain (USGS)"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS AJK and Juneau, Juneau International Airport",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-30T03:19:33.431Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-30T01:43:30Z",
+    "elevation": [
+      "AK_SELandslides_2_D22 99%",
+      "USGS 1/3 arc-second 1%"
+    ],
+    "warnings": []
+  },
+  "backcountry": {
+    "available": true,
+    "because": [
+      "a continuous slope of 489 m and 97 ha off the runs"
+    ]
+  },
+  "files": {
+    "weather": "weather.json",
+    "navigation": "navigation.json"
+  }
+}

@@ -1,0 +1,289 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "mt-seymour-british-columbia",
+  "slug": "mt-seymour",
+  "name": "Mt Seymour",
+  "region": "Coast Mountains",
+  "state": "British Columbia",
+  "country": "CA",
+  "website": "https://mtseymour.ca/",
+  "center": [
+    49.3711,
+    -122.9449
+  ],
+  "bounds": [
+    -122.98621,
+    49.34413,
+    -122.90359,
+    49.39807
+  ],
+  "timezone": "America/Vancouver",
+  "projection": {
+    "origin": [
+      49.3711,
+      -122.9449
+    ],
+    "metersPerDegree": [
+      111218,
+      72626.7
+    ]
+  },
+  "radius_m": 3000,
+  "elevation": {
+    "summit_m": 1250,
+    "base_m": 933
+  },
+  "stats": {
+    "lifts": 4,
+    "trails": 72,
+    "vertical_m": 317,
+    "trailLength_km": 17.6,
+    "easy": 14,
+    "intermediate": 33,
+    "advanced": 20,
+    "expert": 0,
+    "glades": 4,
+    "lit": 22,
+    "longestRun_m": 1518
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit runs"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 601,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 1536,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 30,
+      "cliffs": false,
+      "lidarShare": 0.3553
+    },
+    "navigation": {
+      "file": "navigation.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2
+    }
+  },
+  "areas": [
+    {
+      "name": "Brockton Point",
+      "point": [
+        203,
+        -1144
+      ]
+    },
+    {
+      "name": "Mystery Peak",
+      "point": [
+        192,
+        -628
+      ]
+    },
+    {
+      "name": "De Pencier Bluff",
+      "point": [
+        810,
+        -855
+      ]
+    },
+    {
+      "name": "Dinkey Peak",
+      "point": [
+        -440,
+        -41
+      ]
+    },
+    {
+      "name": "Three Peaks Lodge",
+      "point": [
+        -252,
+        635
+      ]
+    },
+    {
+      "name": "Enquist Lodge",
+      "point": [
+        -399,
+        997
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Mt Seymour",
+      "icon": "peak",
+      "target": [
+        70,
+        -278
+      ],
+      "elevation_m": 1130,
+      "eye": [
+        38,
+        467,
+        1505
+      ],
+      "width_m": 2516
+    },
+    {
+      "name": "Three Peaks Lodge",
+      "icon": "camera",
+      "target": [
+        -257,
+        455
+      ],
+      "eye": [
+        29,
+        520,
+        1150
+      ],
+      "labels": [
+        "57118113",
+        "40044497",
+        "60314751",
+        "258200000"
+      ],
+      "readout": [
+        -252,
+        635
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        600,
+        -1000
+      ],
+      "eye": [
+        1293,
+        900,
+        -760
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        35,
+        -87
+      ],
+      "eye": [
+        0,
+        4195,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 2726
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        49.38071,
+        -122.94074
+      ],
+      "elevation_m": 1250
+    },
+    "base": {
+      "coordinates": [
+        49.36409,
+        -122.94223
+      ],
+      "elevation_m": 933
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Lidar from NRCan HRDEM. Contains information licensed under the Open Government Licence – Canada",
+      "url": "https://open.canada.ca/data/dataset/957782bf-847c-4644-a757-e383c0057995",
+      "license": "OGL-Canada-2.0"
+    },
+    {
+      "text": "Lidar from LidarBC. Contains information licensed under the Open Government Licence – British Columbia",
+      "url": "https://lidar.gov.bc.ca/",
+      "license": "OGL-BC-2.0"
+    },
+    {
+      "text": "Ground from NRCan MRDEM-30. Contains information licensed under the Open Government Licence – Canada",
+      "url": "https://open.canada.ca/data/en/dataset/18752265-bda3-498c-a4ba-9dfe68cb98da",
+      "license": "OGL-Canada-2.0"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS",
+      "url": "https://registry.opendata.aws/terrain-tiles/"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimates. Data Source: Environment and Climate Change Canada and NAV CANADA",
+      "url": "https://eccc-msc.github.io/open-data/en/licence/",
+      "license": "ECCC Data Services End-use Licence"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-30T03:16:24.253Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-30T01:43:30Z",
+    "elevation": [
+      "BC-Lower_Mainland_2016-1m 35%",
+      "bc_092g036_1_4_3_xli1m_utm10_20250826_20250826 0%",
+      "bc_092g036_1_4_4_xli1m_utm10_20250826_20250826 1%",
+      "NRCan MRDEM 30 m 64%"
+    ],
+    "warnings": [
+      "1 m lidar covers 36% of the map, so all cliff flags are missing"
+    ]
+  },
+  "backcountry": {
+    "available": true,
+    "because": [
+      "a continuous slope of 475 m and 238 ha off the runs"
+    ]
+  },
+  "files": {
+    "weather": "weather.json",
+    "navigation": "navigation.json"
+  }
+}

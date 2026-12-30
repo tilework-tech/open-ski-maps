@@ -1,0 +1,16 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Eaglecrest Ski Area",
+  "slug": "eaglecrest",
+  "region": "Southeast Alaska",
+  "state": "Alaska",
+  "country": "US",
+  "center": [
+    58.2673,
+    -134.511
+  ],
+  "website": "https://skieaglecrest.com/",
+  "usgsSurveys": [
+    "AK_SouthEastLandslides_D22/AK_SELandslides_2_D22"
+  ]
+}

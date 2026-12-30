@@ -2655,7 +2655,8 @@
     },
     {
       "rank": 170,
-      "status": "next",
+      "slug": "grouse-mountain",
+      "status": "live",
       "name": "Grouse Mountain",
       "state": "BC",
       "country": "CA",
@@ -2795,7 +2796,8 @@
     },
     {
       "rank": 179,
-      "status": "next",
+      "slug": "manning-park",
+      "status": "live",
       "name": "Manning Park Resort",
       "state": "BC",
       "country": "CA",
@@ -2903,7 +2905,8 @@
     },
     {
       "rank": 186,
-      "status": "next",
+      "slug": "hoodoo",
+      "status": "live",
       "name": "Hoodoo Ski Area",
       "state": "OR",
       "country": "US",
@@ -2918,7 +2921,8 @@
     },
     {
       "rank": 187,
-      "status": "next",
+      "slug": "donner-ski-ranch",
+      "status": "live",
       "name": "Donner Ski Ranch",
       "state": "CA",
       "country": "US",
@@ -2949,7 +2953,8 @@
     },
     {
       "rank": 189,
-      "status": "next",
+      "slug": "eaglecrest",
+      "status": "live",
       "name": "Eaglecrest Ski Area",
       "state": "AK",
       "country": "US",
@@ -2964,7 +2969,8 @@
     },
     {
       "rank": 190,
-      "status": "next",
+      "slug": "mt-seymour",
+      "status": "live",
       "name": "Mt Seymour",
       "state": "BC",
       "country": "CA",

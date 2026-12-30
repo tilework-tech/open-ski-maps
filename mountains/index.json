@@ -6688,5 +6688,113 @@
     "backcountry": false,
     "night": false,
     "source": "https://skitimothy.com/"
+  },
+  {
+    "slug": "grouse-mountain",
+    "name": "Grouse Mountain",
+    "state": "BC",
+    "region": "BC",
+    "center": [
+      -123.084,
+      49.3793
+    ],
+    "status": "live",
+    "vertical": 2999,
+    "trails": 57,
+    "lifts": 8,
+    "glades": true,
+    "backcountry": true,
+    "night": true,
+    "source": "https://www.grousemountain.com/"
+  },
+  {
+    "slug": "mt-seymour",
+    "name": "Mt Seymour",
+    "state": "BC",
+    "region": "BC",
+    "center": [
+      -122.9449,
+      49.3711
+    ],
+    "status": "live",
+    "vertical": 1040,
+    "trails": 72,
+    "lifts": 4,
+    "glades": true,
+    "backcountry": true,
+    "night": true,
+    "source": "https://mtseymour.ca/"
+  },
+  {
+    "slug": "manning-park",
+    "name": "Manning Park Resort",
+    "state": "BC",
+    "region": "BC",
+    "center": [
+      -120.9162,
+      49.0726
+    ],
+    "status": "live",
+    "vertical": 1411,
+    "trails": 62,
+    "lifts": 5,
+    "glades": false,
+    "backcountry": false,
+    "night": false,
+    "source": "https://www.manningpark.com/"
+  },
+  {
+    "slug": "hoodoo",
+    "name": "Hoodoo Ski Area",
+    "state": "OR",
+    "region": "OR",
+    "center": [
+      -121.8806,
+      44.4042
+    ],
+    "status": "live",
+    "vertical": 1004,
+    "trails": 47,
+    "lifts": 6,
+    "glades": false,
+    "backcountry": false,
+    "night": true,
+    "source": "https://skihoodoo.com/"
+  },
+  {
+    "slug": "donner-ski-ranch",
+    "name": "Donner Ski Ranch",
+    "state": "CA",
+    "region": "CA",
+    "center": [
+      -120.3385,
+      39.3231
+    ],
+    "status": "live",
+    "vertical": 719,
+    "trails": 67,
+    "lifts": 7,
+    "glades": false,
+    "backcountry": false,
+    "night": false,
+    "source": "https://www.donnerskiranch.com/"
+  },
+  {
+    "slug": "eaglecrest",
+    "name": "Eaglecrest Ski Area",
+    "state": "AK",
+    "region": "AK",
+    "center": [
+      -134.5136,
+      58.2665
+    ],
+    "status": "live",
+    "vertical": 1581,
+    "trails": 37,
+    "lifts": 3,
+    "glades": true,
+    "backcountry": true,
+    "night": false,
+    "source": "https://skieaglecrest.com/"
   }
 ]

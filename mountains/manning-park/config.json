@@ -1,0 +1,11 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Manning Park Resort",
+  "slug": "manning-park",
+  "region": "Cascade Mountains",
+  "state": "British Columbia",
+  "country": "CA",
+  "center": [49.0811, -120.843],
+  "website": "https://www.manningpark.com/",
+  "timezone": "America/Vancouver"
+}

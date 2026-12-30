@@ -20,7 +20,7 @@ import {
   tidy,
 } from "./read.mjs";
 
-/** A report older than this says nothing about today. */
+/** A report older than this says nothing about today, unless its source is stricter. */
 const OLDEST_REPORT_DAYS = 2;
 /** Nobody waits longer than this, in minutes. */
 const LONGEST_WAIT = 240;
@@ -71,7 +71,7 @@ export function convert({ text, extra }, source, pack, now) {
         })
       : null;
     if (!report) throw new Error("The report has no date");
-    if (report.age > OLDEST_REPORT_DAYS)
+    if (report.age > (source.oldest ?? OLDEST_REPORT_DAYS))
       throw new Error(`The report is ${report.age} days old`);
   }
   const rows = readStatus(text, source, extra).map((row) => ({
@@ -103,7 +103,7 @@ export function convert({ text, extra }, source, pack, now) {
   const file = {
     illustrative: false,
     fetchedAt: now.toISOString(),
-    reportedOn: report?.date,
+    reportedOn: source.undated ? undefined : report?.date,
     source: source.name,
     sourceUrl: source.page ?? source.url,
     today: {

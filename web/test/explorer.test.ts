@@ -88,10 +88,10 @@ const byRegion = {
   Idaho: 'sun-valley',
   Nevada: 'diamond-peak mount-rose',
   California:
-    'bear-mountain bear-valley china-peak dodge-ridge heavenly homewood june-mountain kirkwood mammoth-mountain mountain-high mt-baldy mt-shasta-ski-park northstar palisades-tahoe sierra-at-tahoe snow-summit snow-valley-mountain-resort sugar-bowl',
+    'bear-mountain bear-valley china-peak dodge-ridge donner-ski-ranch heavenly homewood june-mountain kirkwood mammoth-mountain mountain-high mt-baldy mt-shasta-ski-park northstar palisades-tahoe sierra-at-tahoe snow-summit snow-valley-mountain-resort sugar-bowl',
   Washington: '49-degrees-north bluewood crystal-mountain mission-ridge mt-baker mt-spokane stevens-pass summit-at-snoqualmie white-pass',
-  Oregon: 'mount-ashland mt-bachelor mt-hood-meadows mt-hood-skibowl timberline-lodge willamette-pass',
-  Alaska: 'alyeska arctic-valley ski-land',
+  Oregon: 'hoodoo mount-ashland mt-bachelor mt-hood-meadows mt-hood-skibowl timberline-lodge willamette-pass',
+  Alaska: 'alyeska arctic-valley eaglecrest ski-land',
   Québec:
     'belle-neige bromont camp-fortune centre-de-plein-air-de-la-haute-gaspesie centre-de-plein-air-de-levis centre-de-ski-le-relais centre-de-ski-mont-bechervaise centre-de-ski-mont-belu centre-de-ski-saint-georges centre-vorlage club-ski-beauce do-mi-ski gallix le-massif le-valinouet mont-adstock mont-apic mont-biencourt mont-blanc mont-cascades-ski mont-castor mont-chalco mont-chilly mont-fortin mont-grand-fonds mont-habitant mont-kanasuta mont-lac-vert mont-orford mont-orignal mont-rigaud mont-sainte-anne mont-sauvage mont-ste-marie mont-sutton mont-ti-basse mont-tremblant mont-video mont-villa-saguenay owls-head parc-du-mont-comi parc-du-mont-saint-mathieu petit-chamonix pin-rouge ski-chantecler ski-garceau ski-la-reserve ski-la-tuque ski-mont-avalanche ski-mont-gabriel ski-montcalm ski-morin-heights ski-saint-bruno sommet-edelweiss sommet-olympia sommet-saint-sauveur station-de-ski-du-mont-bellevue station-de-ski-mont-edouard station-de-ski-mont-miller station-du-mont-gleason station-petit-chic-chocs station-touristique-baie-des-sables station-touristique-du-massif-du-sud station-touristique-stoneham station-touristique-val-saint-come tobo-ski val-direne val-neigette vallee-bleue vallee-du-parc',
   Ontario:
@@ -101,7 +101,7 @@ const byRegion = {
   'Prince Edward Island': 'mark-arendz-provincial-ski-park-at-brookvale',
   'Newfoundland and Labrador': 'marble-mountain northern-lights-ski-club smokey-mountain-ski-club white-hills',
   Alberta: 'banff-sunshine lake-louise',
-  'British Columbia': 'apex-mountain baldy-mountain-bc big-white cypress-mountain fernie hudson-bay-mountain kicking-horse kimberley mount-timothy mount-washington-bc murray-ridge panorama powder-king purden-ski-village red-mountain revelstoke sasquatch shames-mountain silver-star sun-peaks troll-resort whistler-blackcomb whitewater',
+  'British Columbia': 'apex-mountain baldy-mountain-bc big-white cypress-mountain fernie grouse-mountain hudson-bay-mountain kicking-horse kimberley manning-park mount-timothy mount-washington-bc mt-seymour murray-ridge panorama powder-king purden-ski-village red-mountain revelstoke sasquatch shames-mountain silver-star sun-peaks troll-resort whistler-blackcomb whitewater',
 }
 test('regions hold all live maps between them', () => {
   expect(Object.values(regions)).toEqual(Object.keys(byRegion))
@@ -110,8 +110,8 @@ test('regions hold all live maps between them', () => {
     expect(live.map((m) => m.slug).sort()).toEqual(byRegion[name as keyof typeof byRegion].split(' '))
   }
   const listed = Object.values(byRegion).flatMap((slugs) => slugs.split(' '))
-  expect(listed).toHaveLength(368)
-  expect(selectMountains(MountainRegistry, { status: 'live' })).toHaveLength(368)
+  expect(listed).toHaveLength(374)
+  expect(selectMountains(MountainRegistry, { status: 'live' })).toHaveLength(374)
 })
 test('the site speaks of mountains everywhere, not of one coast', () => {
   for (const file of ['README.md', 'web/index.html', 'web/src/main.ts', 'web/docs.md', 'pack.schema.json'])

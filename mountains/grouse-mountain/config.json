@@ -1,0 +1,104 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Grouse Mountain",
+  "slug": "grouse-mountain",
+  "region": "Coast Mountains",
+  "state": "British Columbia",
+  "country": "CA",
+  "center": [
+    49.3793,
+    -123.084
+  ],
+  "website": "https://www.grousemountain.com/",
+  "timezone": "America/Vancouver",
+  "lifts": {
+    "1120473840": {
+      "name": "Short Cut Handle Tow"
+    }
+  },
+  "trails": {
+    "1122811645": {
+      "name": "Centennial"
+    }
+  },
+  "lodges": {
+    "85379838": {
+      "description": "At the top of the Blue Grouse Gondola and the Red Skyride.",
+      "url": "https://www.grousemountain.com/dining"
+    }
+  },
+  "areas": [
+    {
+      "name": "Peak Chalet",
+      "place": "Peak Chalet"
+    },
+    {
+      "name": "Grouse Mountain Summit",
+      "coordinates": [
+        49.38615,
+        -123.0764
+      ]
+    },
+    {
+      "name": "Olympic Express",
+      "coordinates": [
+        49.3811,
+        -123.0687
+      ]
+    },
+    {
+      "name": "Screaming Eagle",
+      "coordinates": [
+        49.3712,
+        -123.0788
+      ]
+    }
+  ],
+  "backcountry": {
+    "1489010536": {
+      "accessLabel": "Inside the ski area · Not on the resort’s run list"
+    },
+    "1489013705": {
+      "accessLabel": "Inside the ski area · Not on the resort’s run list"
+    },
+    "89530618": {
+      "accessLabel": "Capilano Watershed · No public access"
+    },
+    "89530618-1": {
+      "accessLabel": "Capilano Watershed · No public access"
+    },
+    "95045767": {
+      "accessLabel": "Capilano Watershed · No public access"
+    },
+    "95045771": {
+      "accessLabel": "Capilano Watershed · No public access"
+    },
+    "802310713": {
+      "accessLabel": "Capilano Watershed · No public access"
+    },
+    "952127476": {
+      "accessLabel": "Capilano Watershed · No public access"
+    },
+    "1190263100": {
+      "accessLabel": "Capilano Watershed · No public access"
+    },
+    "1190263101": {
+      "accessLabel": "Capilano Watershed · No public access"
+    },
+    "1225583903": {
+      "accessLabel": "Capilano Watershed · No public access"
+    },
+    "1532837052": {
+      "accessLabel": "Capilano Watershed · No public access"
+    },
+    "1568399962": {
+      "accessLabel": "Capilano Watershed · No public access"
+    },
+    "1571160616": {
+      "accessLabel": "Capilano Watershed · No public access"
+    },
+    "1580323458": {
+      "accessLabel": "Capilano Watershed · No public access"
+    }
+  }
+}

@@ -1,0 +1,276 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "donner-ski-ranch-california",
+  "slug": "donner-ski-ranch",
+  "name": "Donner Ski Ranch",
+  "region": "Sierra Nevada",
+  "state": "California",
+  "country": "US",
+  "website": "https://www.donnerskiranch.com/",
+  "center": [
+    39.3231,
+    -120.3385
+  ],
+  "bounds": [
+    -120.37329,
+    39.29608,
+    -120.30371,
+    39.35012
+  ],
+  "timezone": "America/Los_Angeles",
+  "projection": {
+    "origin": [
+      39.3231,
+      -120.3385
+    ],
+    "metersPerDegree": [
+      111022.7,
+      86231.1
+    ]
+  },
+  "radius_m": 3000,
+  "elevation": {
+    "summit_m": 2364,
+    "base_m": 2145
+  },
+  "stats": {
+    "lifts": 7,
+    "trails": 67,
+    "vertical_m": 219,
+    "trailLength_km": 21.6,
+    "easy": 31,
+    "intermediate": 21,
+    "advanced": 15,
+    "expert": 0,
+    "glades": 0,
+    "lit": 0,
+    "longestRun_m": 1301
+  },
+  "nightSkiing": {
+    "available": null
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 601,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 1536,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 1
+    }
+  },
+  "areas": [
+    {
+      "name": "Signal Hill",
+      "point": [
+        181,
+        142
+      ]
+    },
+    {
+      "name": "Mount Stephens",
+      "point": [
+        1338,
+        355
+      ]
+    },
+    {
+      "name": "Donner Ski Ranch",
+      "point": [
+        725,
+        530
+      ]
+    },
+    {
+      "name": "Chairlift 3",
+      "point": [
+        -78,
+        377
+      ]
+    },
+    {
+      "name": "Chairlift 5",
+      "point": [
+        183,
+        -772
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Donner Ski Ranch",
+      "icon": "peak",
+      "target": [
+        171,
+        267
+      ],
+      "elevation_m": 2281,
+      "eye": [
+        1004,
+        769,
+        2267
+      ],
+      "width_m": 1874
+    },
+    {
+      "name": "Donner Ski Ranch",
+      "icon": "camera",
+      "target": [
+        652,
+        365
+      ],
+      "eye": [
+        466,
+        520,
+        1051
+      ],
+      "labels": [
+        "lodge-ornl-51896275",
+        "82867160",
+        "187436934",
+        "236641651",
+        "258160913"
+      ],
+      "readout": [
+        725,
+        530
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        800,
+        -200
+      ],
+      "eye": [
+        1093,
+        900,
+        1027
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        -15,
+        -5
+      ],
+      "eye": [
+        0,
+        3125,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 2031
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        39.32177,
+        -120.33633
+      ],
+      "elevation_m": 2364
+    },
+    "base": {
+      "coordinates": [
+        39.31828,
+        -120.33054
+      ],
+      "elevation_m": 2145
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/STO/87,93/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KTRK/observations?limit=500",
+      "label": "NWS STO and Truckee, Truckee-Tahoe Airport"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Forest gaps filled from ESA WorldCover 2021 v200",
+      "url": "https://esa-worldcover.org/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Lodge outline from USA Structures, Oak Ridge National Laboratory and FEMA",
+      "url": "https://www.arcgis.com/home/item.html?id=0ec8512ad21e4bb987d7e848d14e7e24",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS · USGS 3DEP, GMTED2010 and SRTM",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "Public domain (USGS)"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS STO and Truckee, Truckee-Tahoe Airport",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-30T03:18:20.354Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-30T01:47:33Z",
+    "elevation": [
+      "CA_SierraNevada_B22 100%"
+    ],
+    "warnings": [
+      "0.4% of the forest map comes from ESA WorldCover, because Meta canopy data is missing there"
+    ]
+  },
+  "backcountry": {
+    "available": false,
+    "because": []
+  },
+  "files": {
+    "weather": "weather.json"
+  }
+}

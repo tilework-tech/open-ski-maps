@@ -381,9 +381,19 @@ const counts = [
   ["mount-timothy", 38, 4, 0, 9, 1],
   ["purden-ski-village", 23, 2, 0, 2, 0],
   ["arctic-valley", 21, 3, 0, 12, 2],
+  ["donner-ski-ranch", 67, 7, 0, 154, 0],
+  ["eaglecrest", 37, 3, 0, 2, 0],
+  ["grouse-mountain", 57, 8, 16, 130, 1],
+  ["hoodoo", 47, 6, 14, 117, 0],
+  ["manning-park", 62, 5, 0, 15, 0],
+  ["mt-seymour", 72, 4, 22, 27, 0],
 ];
 // Lifts whose model says something about the place.
 const lifts = {
+  "grouse-mountain": [
+    ["Red Skyride", { archetype: "tram", seats: 100 }],
+    ["Short Cut Handle Tow", { surface: "rope" }],
+  ],
   "stevens-pass": [
     ["Kehr's Chair", { archetype: "quad", seats: 4 }],
     ["Jupiter Express", { archetype: "quad", detachable: true }],
@@ -644,6 +654,9 @@ const lifts = {
 };
 // Every outline and warned route, by count.
 const outlines = {
+  eaglecrest: 3,
+  "grouse-mountain": 1,
+  "mt-seymour": 4,
   "hudson-bay-mountain": 1,
   "mount-ashland": 8,
   "willamette-pass": 2,
@@ -754,6 +767,10 @@ const outlines = {
   "baldy-mountain-bc": 11,
 };
 const steep = {
+  "grouse-mountain": 2,
+  hoodoo: 15,
+  "manning-park": 4,
+  "mt-seymour": 1,
   bluewood: 2,
   "mt-shasta-ski-park": 2,
   "mt-hood-skibowl": 1,
@@ -1029,6 +1046,7 @@ const areas = {
   snowbird: ["Pipeline Bowl", "West Baldy"],
 };
 const warnings = {
+  "grouse-mountain": /Capilano Watershed · No public access/,
   "sun-valley": /Outside the ski area/,
   attitash: /Managed Nordic trail/,
   belleayre: /Private land · No access assumed/,
@@ -1134,8 +1152,8 @@ const warnings = {
   heavenly: /Gates only · Unpatrolled/,
 };
 
-test("368 mountains are live, and each has its own pack folder", () => {
-  assert.equal(live.length, 368);
+test("374 mountains are live, and each has its own pack folder", () => {
+  assert.equal(live.length, 374);
   assert.deepEqual(live.map((m) => m.slug).sort(), [...slugs].sort());
   assert.deepEqual(
     [...counts.map(([slug]) => slug), "killington"].sort(),
@@ -1323,6 +1341,19 @@ test("a map with coarse ground says where its cliffs are unknown", () => {
     /30 m MRDEM only/,
   );
   assert.ok(churchill.notes.some((n) => /30 m/.test(n.body)));
+
+  for (const slug of ["grouse-mountain", "manning-park", "mt-seymour"]) {
+    const { hazards } = load(slug).mountain.terrain;
+    assert.ok(hazards.lidarShare < 0.5, slug);
+    assert.equal(hazards.cliffs, false, slug);
+  }
+});
+test("Hoodoo and Eaglecrest keep their lidar, which the 1 m catalog lacks", () => {
+  for (const slug of ["hoodoo", "eaglecrest"]) {
+    const { hazards } = load(slug).mountain.terrain;
+    assert.ok(hazards.lidarShare > 0.9, slug);
+    assert.equal(hazards.cliffs, true, slug);
+  }
 });
 test("lifts and runs that people found out of service stay closed", () => {
   for (const [slug, names] of Object.entries({

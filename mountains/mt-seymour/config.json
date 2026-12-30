@@ -1,0 +1,28 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Mt Seymour",
+  "slug": "mt-seymour",
+  "region": "Coast Mountains",
+  "state": "British Columbia",
+  "country": "CA",
+  "center": [
+    49.3711,
+    -122.9449
+  ],
+  "website": "https://mtseymour.ca/",
+  "timezone": "America/Vancouver",
+  "lifts": {
+    "40044498": {
+      "name": "Brockton Chair"
+    },
+    "60314751": {
+      "name": "Lodge Chair"
+    },
+    "397372366": null
+  },
+  "lodges": {
+    "1052361711": null,
+    "1052361712": null,
+    "397371940": {}
+  }
+}

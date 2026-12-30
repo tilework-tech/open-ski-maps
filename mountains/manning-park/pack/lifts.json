@@ -1,0 +1,11 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"66405316","name":"T-Bar","archetype":"surface","seats":2,"path":[[530,903],[213,643]],"surface":"t-bar","rise_m":52,"minutes":3,"estimated":true},
+{"id":"66405317","name":"Handle Tow","archetype":"surface","seats":1,"path":[[217,673],[65,493]],"surface":"rope","rise_m":27,"minutes":1.7,"estimated":true},
+{"id":"66405321","name":"Blue Chair","archetype":"double","seats":2,"path":[[-183,612],[-188,607],[-223,563],[-402,336],[-417,316],[-448,278],[-530,171],[-575,113],[-607,73]],"rise_m":212,"minutes":5.3},
+{"id":"66405322","name":"Bear Chair","archetype":"quad","seats":4,"path":[[-46,421],[-13,338],[6,290],[32,221],[37,208],[77,111],[117,18],[191,-163],[229,-253],[278,-372],[316,-463],[359,-566],[383,-627],[397,-662],[402,-675]],"rise_m":330,"minutes":9.7},
+{"id":"440685949","name":"Whiskey Jack Carpet","archetype":"carpet","seats":1,"path":[[65,665],[-15,575]],"rise_m":10,"minutes":2.9,"estimated":true}
+]
+}
