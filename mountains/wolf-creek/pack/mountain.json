@@ -1,0 +1,276 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "wolf-creek-colorado",
+  "slug": "wolf-creek",
+  "name": "Wolf Creek Ski Area",
+  "region": "Rocky Mountains",
+  "state": "Colorado",
+  "country": "US",
+  "website": "https://wolfcreekski.com/",
+  "center": [
+    37.4642,
+    -106.7859
+  ],
+  "bounds": [
+    -106.82546,
+    37.43266,
+    -106.74634,
+    37.49574
+  ],
+  "timezone": "America/Denver",
+  "projection": {
+    "origin": [
+      37.4642,
+      -106.7859
+    ],
+    "metersPerDegree": [
+      110987.4,
+      88467.7
+    ]
+  },
+  "radius_m": 3500,
+  "elevation": {
+    "summit_m": 3619,
+    "base_m": 3125
+  },
+  "stats": {
+    "lifts": 11,
+    "trails": 162,
+    "vertical_m": 494,
+    "trailLength_km": 64.8,
+    "easy": 27,
+    "intermediate": 47,
+    "advanced": 41,
+    "expert": 47,
+    "glades": 0,
+    "lit": 0,
+    "longestRun_m": 2046
+  },
+  "nightSkiing": {
+    "available": null
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 701,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 1792,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 701,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 1
+    },
+    "navigation": {
+      "file": "navigation.bin",
+      "size": 701,
+      "type": "uint8",
+      "planes": 2
+    }
+  },
+  "areas": [
+    {
+      "name": "Alberta Peak",
+      "point": [
+        -809,
+        928
+      ]
+    },
+    {
+      "name": "Base area food court",
+      "point": [
+        -673,
+        -885
+      ]
+    },
+    {
+      "name": "Alberta Lift",
+      "point": [
+        -274,
+        975
+      ]
+    },
+    {
+      "name": "Treasure Stoke Chairlift",
+      "point": [
+        -1510,
+        152
+      ]
+    },
+    {
+      "name": "Bonanza Chair",
+      "point": [
+        -1772,
+        -553
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Wolf Creek Ski Area",
+      "icon": "peak",
+      "target": [
+        -374,
+        24
+      ],
+      "elevation_m": 3431,
+      "eye": [
+        3930,
+        1504,
+        -2844
+      ],
+      "width_m": 3834
+    },
+    {
+      "name": "Base area food court",
+      "icon": "camera",
+      "target": [
+        -819,
+        -779
+      ],
+      "eye": [
+        932,
+        520,
+        -674
+      ],
+      "labels": [
+        "1047025043",
+        "17096076",
+        "17096079",
+        "138622382",
+        "138622384",
+        "258649229",
+        "258649230",
+        "685996703"
+      ],
+      "readout": [
+        -673,
+        -885
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        100,
+        1100
+      ],
+      "eye": [
+        -369,
+        900,
+        1454
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        -1,
+        -1
+      ],
+      "eye": [
+        0,
+        6392,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 4154
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        37.45585,
+        -106.79472
+      ],
+      "elevation_m": 3619
+    },
+    "base": {
+      "coordinates": [
+        37.46646,
+        -106.77726
+      ],
+      "elevation_m": 3125
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/PUB/15,35/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KCPW/observations?limit=240",
+      "label": "NWS PUB and Pagosa Springs, Wolf Creek Pass"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS · USGS 3DEP, GMTED2010 and SRTM",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "Public domain (USGS)"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS PUB and Pagosa Springs, Wolf Creek Pass",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-30T22:40:31.690Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-30T22:30:21Z",
+    "elevation": [
+      "CO_SanLuisJuanMiguel_2020_D20 100%"
+    ],
+    "warnings": []
+  },
+  "backcountry": {
+    "available": true,
+    "because": [
+      "a continuous slope of 452 m and 252 ha off the runs"
+    ]
+  },
+  "files": {
+    "weather": "weather.json",
+    "navigation": "navigation.json"
+  }
+}

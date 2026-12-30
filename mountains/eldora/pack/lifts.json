@@ -1,0 +1,16 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"99641627","name":"Tenderfoot","archetype":"carpet","seats":1,"path":[[1228,670],[1210,799]],"rise_m":16,"minutes":3.1,"estimated":true},
+{"id":"99641637","name":"Little Hawk","archetype":"double","seats":2,"path":[[1181,652],[1180,672],[1176,735],[1169,842],[1168,872],[1166,892]],"rise_m":33,"minutes":1.8,"estimated":true},
+{"id":"99641640","name":"EZ","archetype":"triple","seats":3,"path":[[1096,662],[1066,682],[1035,704],[976,743],[914,784],[864,818],[812,853],[733,906]],"rise_m":75,"minutes":3.2,"estimated":true},
+{"id":"99641646","name":"Caribou","archetype":"double","seats":2,"path":[[1091,650],[1066,663],[1010,691],[954,720],[896,751],[833,783],[787,807],[763,819]],"rise_m":73,"minutes":2.7,"estimated":true},
+{"id":"99645413","name":"Race","archetype":"surface","seats":1,"path":[[911,507],[684,681]],"rise_m":77,"minutes":2.1,"estimated":true},
+{"id":"99645420","name":"Indian Peaks","archetype":"quad","seats":4,"path":[[209,-573],[184,-538],[147,-485],[98,-416],[44,-341],[-10,-265],[-38,-226],[-65,-188],[-103,-134],[-139,-84],[-187,-16],[-208,14],[-233,48],[-258,83],[-304,148],[-365,234],[-430,325],[-483,402],[-500,427]],"rise_m":336,"minutes":9.3,"estimated":true},
+{"id":"99645422","name":"Corona","archetype":"quad","seats":4,"path":[[-390,-866],[-416,-834],[-451,-789],[-512,-712],[-569,-641],[-571,-638],[-604,-598],[-635,-559],[-707,-468],[-772,-387],[-826,-318],[-895,-232],[-951,-161],[-1001,-99],[-1111,39]],"rise_m":412,"minutes":8.9,"estimated":true},
+{"id":"99645425","name":"Sundance","archetype":"double","seats":2,"path":[[1051,576],[1036,586],[1013,600],[968,628],[905,668],[842,707],[756,761],[703,794],[648,829],[636,836]],"rise_m":107,"minutes":3.6,"estimated":true},
+{"id":"1125554719","name":"Alpenglow","archetype":"six","seats":6,"path":[[930,433],[865,438],[799,444],[719,451],[648,458],[567,465],[502,470],[434,477],[334,485],[251,493],[158,501],[84,507],[22,513],[-22,517],[-121,526],[-253,537]],"detachable":true,"rise_m":304,"minutes":4.1,"estimated":true},
+{"id":"1453393760","name":"Sun Kid","archetype":"carpet","seats":1,"path":[[1065,527],[1039,516]],"rise_m":2,"minutes":0.7,"estimated":true}
+]
+}

@@ -829,7 +829,8 @@
     },
     {
       "rank": 53,
-      "status": "next",
+      "slug": "purgatory",
+      "status": "live",
       "name": "Purgatory Resort",
       "state": "CO",
       "country": "US",
@@ -968,7 +969,8 @@
     },
     {
       "rank": 62,
-      "status": "next",
+      "slug": "arapahoe-basin",
+      "status": "live",
       "name": "Arapahoe Basin",
       "state": "CO",
       "country": "US",
@@ -1015,7 +1017,8 @@
     },
     {
       "rank": 65,
-      "status": "next",
+      "slug": "wolf-creek",
+      "status": "live",
       "name": "Wolf Creek Ski Area",
       "state": "CO",
       "country": "US",
@@ -1123,7 +1126,8 @@
     },
     {
       "rank": 72,
-      "status": "next",
+      "slug": "loveland-basin",
+      "status": "live",
       "name": "Loveland Basin Ski Area",
       "state": "CO",
       "country": "US",
@@ -2060,7 +2064,8 @@
     },
     {
       "rank": 132,
-      "status": "next",
+      "slug": "eldora",
+      "status": "live",
       "name": "Eldora",
       "state": "CO",
       "country": "US",
@@ -2106,7 +2111,8 @@
     },
     {
       "rank": 135,
-      "status": "next",
+      "slug": "monarch-mountain",
+      "status": "live",
       "name": "Monarch Mountain",
       "state": "CO",
       "country": "US",

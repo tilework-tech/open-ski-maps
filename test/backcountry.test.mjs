@@ -273,6 +273,12 @@ for (const slug of [
   "jay-peak",
   "sugarloaf",
   "whistler-blackcomb",
+  "arapahoe-basin",
+  "loveland-basin",
+  "wolf-creek",
+  "purgatory",
+  "eldora",
+  "monarch-mountain",
 ])
   test(slug + "'s computed lines run from a real start to a way home", () => {
     const pack = load(slug),
