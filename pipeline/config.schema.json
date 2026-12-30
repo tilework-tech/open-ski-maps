@@ -72,6 +72,15 @@
       "minItems": 4,
       "maxItems": 4
     },
+    "usgsSurveys": {
+      "type": "array",
+      "description": "1 m USGS lidar surveys that the national 1 m catalog lacks, best first, as the project and work unit folders of their original product resolution (OPR) tiles. Check first that heights are in meters",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-zA-Z0-9_-]+/[a-zA-Z0-9_-]+$"
+      },
+      "uniqueItems": true
+    },
     "usgsNed": {
       "type": "array",
       "description": "USGS 1/9 arc-second IMG archive names, best first, for gaps in 1 m coverage",

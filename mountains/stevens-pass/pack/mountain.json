@@ -1,0 +1,290 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "stevens-pass-washington",
+  "slug": "stevens-pass",
+  "name": "Stevens Pass",
+  "region": "Pacific Northwest",
+  "state": "Washington",
+  "country": "US",
+  "website": "https://www.stevenspass.com/",
+  "center": [
+    47.7353,
+    -121.0886
+  ],
+  "bounds": [
+    -121.1286,
+    47.70832,
+    -121.0486,
+    47.76228
+  ],
+  "timezone": "America/Los_Angeles",
+  "projection": {
+    "origin": [
+      47.7353,
+      -121.0886
+    ],
+    "metersPerDegree": [
+      111186.3,
+      75006.3
+    ]
+  },
+  "radius_m": 3000,
+  "elevation": {
+    "summit_m": 1740,
+    "base_m": 1166
+  },
+  "stats": {
+    "lifts": 14,
+    "trails": 103,
+    "vertical_m": 574,
+    "trailLength_km": 39.9,
+    "easy": 28,
+    "intermediate": 36,
+    "advanced": 25,
+    "expert": 9,
+    "glades": 5,
+    "lit": 18,
+    "longestRun_m": 1651
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit runs"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 601,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 1536,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 1
+    },
+    "navigation": {
+      "file": "navigation.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2
+    }
+  },
+  "areas": [
+    {
+      "name": "Cowboy Mountain",
+      "point": [
+        -1020,
+        346
+      ]
+    },
+    {
+      "name": "Tye Creek Lodge",
+      "point": [
+        -165,
+        -1031
+      ]
+    },
+    {
+      "name": "Southern Cross",
+      "point": [
+        728,
+        -407
+      ]
+    },
+    {
+      "name": "Jupiter Express",
+      "point": [
+        282,
+        374
+      ]
+    },
+    {
+      "name": "Skyline Express",
+      "point": [
+        -1414,
+        94
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Stevens Pass",
+      "icon": "peak",
+      "target": [
+        -96,
+        -180
+      ],
+      "elevation_m": 1522,
+      "eye": [
+        3050,
+        1351,
+        -3113
+      ],
+      "width_m": 2654
+    },
+    {
+      "name": "Tye Creek Lodge",
+      "icon": "camera",
+      "target": [
+        -291,
+        -902
+      ],
+      "eye": [
+        805,
+        520,
+        -821
+      ],
+      "labels": [
+        "26982845",
+        "6432372",
+        "6518841",
+        "6521234",
+        "26982638",
+        "26982784",
+        "257777875",
+        "1020119689"
+      ],
+      "readout": [
+        -165,
+        -1031
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        -600,
+        400
+      ],
+      "eye": [
+        1249,
+        900,
+        -830
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        -6,
+        -3
+      ],
+      "eye": [
+        0,
+        4425,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 2876
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        47.73337,
+        -121.10408
+      ],
+      "elevation_m": 1740
+    },
+    "base": {
+      "coordinates": [
+        47.73083,
+        -121.06911
+      ],
+      "elevation_m": 1166
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/SEW/165,66/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KSMP/observations?limit=240",
+      "label": "NWS SEW and Stampede Pass"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS",
+      "url": "https://registry.opendata.aws/terrain-tiles/"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS SEW and Stampede Pass",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-30T00:47:21.265Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-29T23:41:46Z",
+    "elevation": [
+      "WA_CentralWildfire_D22 42%",
+      "WA_KingCounty_2021_B21 47%",
+      "WA_EasternCascades_2019_B19 11%"
+    ],
+    "warnings": [
+      "Freeride run 386640347 (Pegasus Gulch) went to backcountry. Review it, then set trails.386640347.difficulty or formerWays",
+      "Freeride run 386640956 (Andromeda Face) went to backcountry. Review it, then set trails.386640956.difficulty or formerWays",
+      "Freeride run 386641790 (unnamed) went to backcountry. Review it, then set trails.386641790.difficulty or formerWays",
+      "Freeride run 386642015 (Out of Bounds Woods) went to backcountry. Review it, then set trails.386642015.difficulty or formerWays",
+      "Freeride run 386647760 (Meadows) went to backcountry. Review it, then set trails.386647760.difficulty or formerWays",
+      "Freeride run 386648023 (unnamed) went to backcountry. Review it, then set trails.386648023.difficulty or formerWays",
+      "Freeride run 386648090 (Lower Meadows) went to backcountry. Review it, then set trails.386648090.difficulty or formerWays",
+      "Freeride area 386642962 (Big Chief cliffs) is not drawn. Review it, then set trails.386642962.difficulty",
+      "Freeride area 386643697 (Tye Cliffs/Chutes) is not drawn. Review it, then set trails.386643697.difficulty",
+      "Freeride area 386648841 (Cowboy Cliffs) is not drawn. Review it, then set trails.386648841.difficulty"
+    ]
+  },
+  "backcountry": {
+    "available": true,
+    "because": [
+      "4 mapped ski routes, up to 536 m of descent",
+      "a continuous slope of 683 m and 394 ha off the runs"
+    ]
+  },
+  "files": {
+    "weather": "weather.json",
+    "navigation": "navigation.json"
+  }
+}

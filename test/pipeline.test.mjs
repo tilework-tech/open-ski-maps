@@ -6,7 +6,11 @@ import {
   quadkeys,
   terrariumTiles,
 } from "../pipeline/lib/frame.mjs";
-import { pickRasters, skipSurveys } from "../pipeline/lib/elevation.mjs";
+import {
+  namedSurveys,
+  pickRasters,
+  skipSurveys,
+} from "../pipeline/lib/elevation.mjs";
 import { buildLayers } from "../pipeline/lib/layers.mjs";
 import { resolveConfig } from "../pipeline/lib/config.mjs";
 import { structures } from "../pipeline/lib/structures.mjs";
@@ -117,6 +121,43 @@ test("a survey with false ground gives way to the next one, and a wrong name is 
     lidar.map((r) => r.project),
   );
   assert.deepEqual(skipSurveys(lidar, ["Bad_D23", "Gone"]).unknown, ["Gone"]);
+});
+test("a survey that the 1 m catalog lacks is taken by its name, in the order given", async () => {
+  const area = frameFor({ center: [44, -72] }, 2000),
+    tile = (project, file) => ({
+      downloadURL: `https://example.org/OPR/Projects/${project}/TIFF/${file}.tif`,
+    }),
+    items = [
+      tile("Old_Lidar/Old_2012", "one"),
+      tile("New_Lidar/New_2015", "two"),
+      tile("Other_Lidar/Other_2016", "three"),
+      tile("New_Lidar/New_2015", "four"),
+    ],
+    answer = async () => ({ total: items.length, items });
+  const found = await namedSurveys(
+    area,
+    ["New_Lidar/New_2015", "Old_Lidar/Old_2012"],
+    answer,
+  );
+  assert.deepEqual(
+    found.map((r) => [r.project, r.url.split("/").pop()]),
+    [
+      ["New_2015", "two.tif"],
+      ["New_2015", "four.tif"],
+      ["Old_2012", "one.tif"],
+    ],
+  );
+  await assert.rejects(
+    namedSurveys(area, ["Gone_Lidar/Gone_2015"], answer),
+    /Gone_2015/,
+  );
+  await assert.rejects(
+    namedSurveys(area, ["New_Lidar/New_2015"], async () => ({
+      total: 900,
+      items,
+    })),
+    /[Ii]ncomplete/,
+  );
 });
 
 const archetypes = [

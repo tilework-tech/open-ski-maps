@@ -102,7 +102,9 @@ Add its slug to [opt-out.mjs](../pipeline/live/ops/opt-out.mjs), with the date. 
 ## Add a source
 
 1. Add the verdict to [providers.json](../pipeline/live/ops/providers.json).
-2. Add the page to [sources.mjs](../pipeline/live/ops/sources.mjs). Most need only selectors. [platforms.mjs](../pipeline/live/ops/platforms.mjs) has the systems that several resorts share, such as those of Vail Resorts and Boyne.
+2. Add the page to [sources.mjs](../pipeline/live/ops/sources.mjs). Most need only selectors. [platforms.mjs](../pipeline/live/ops/platforms.mjs) has the systems that several resorts share, such as those of Vail Resorts and Boyne. In the Boyne reader, `without` leaves out the areas of a report that belong to another map, such as Alpental, or to none, such as Nordic.
+   - If the page with the status has no date, use a dated report as the `url` and read the status page through `also`. An old report then stops both, as for White Pass.
+   - If you join two dated pages, use the second only when both have the same date, as for 49° North.
 3. Run it with `--only <slug> --names`. Check the lift and trail counts separately against the report. Review unmatched names and conflicting rows. When checking several resorts, read the final refresh count. The command can succeed with only one resort refreshed, and a failed source can leave an older file in place.
 4. Add an alias only when the page or the map proves that two names are one feature. Without proof, leave the name unmatched.
 5. Run `node pipeline/live/ops/coverage.mjs` to update the tables below.
@@ -120,7 +122,7 @@ Checked 2026-12-30.
 
 ### Allowed and wired
 
-179 mapped mountains.
+184 mapped mountains.
 
 | Provider | Mountains | Basis | Terms | Ask |
 | --- | --- | --- | --- | --- |
@@ -201,12 +203,12 @@ Checked 2026-12-30.
 | Poley Mountain | poley-mountain | robots.txt allows the page. The site publishes no website terms. | None found | [Contact](https://www.poleymountain.com/contact-us/) |
 | Ski Wentworth | ski-wentworth | robots.txt allows the page. The site publishes no website terms. | None found | [Contact](https://www.skiwentworth.ca/contact-us-group) |
 | Sugarloaf Provincial Park | sugarloaf-provincial-park | robots.txt allows the page. The site publishes no website terms. | None found | [Contact](https://parcsugarloafpark.ca/contact/) |
-| Vail Resorts (Epic) | attitash, beaver-creek, big-boulder-ski-resort-area, boston-mills, brandywine, breckenridge, crotched-mountain, heavenly, hidden-valley, hunter-mountain, jack-frost, keystone, kirkwood, laurel-mountain, liberty, mount-snow, mount-sunapee, northstar, okemo, park-city, roundtop, seven-springs, stowe, vail, whistler-blackcomb, whitetail, wildcat | The report page is public and robots.txt allows it. The website terms restrict automated reading or reuse. Only facts and a short, credited excerpt are kept. | [Terms](https://www.epicpass.com/policies) | [Contact](https://www.vailresorts.com/) |
+| Vail Resorts (Epic) | attitash, beaver-creek, big-boulder-ski-resort-area, boston-mills, brandywine, breckenridge, crotched-mountain, heavenly, hidden-valley, hunter-mountain, jack-frost, keystone, kirkwood, laurel-mountain, liberty, mount-snow, mount-sunapee, northstar, okemo, park-city, roundtop, seven-springs, stevens-pass, stowe, vail, whistler-blackcomb, whitetail, wildcat | The report page is public and robots.txt allows it. The website terms restrict automated reading or reuse. Only facts and a short, credited excerpt are kept. | [Terms](https://www.epicpass.com/policies) | [Contact](https://www.vailresorts.com/) |
 | Alterra Mountain Company (Ikon) | bear-mountain, deer-valley, mammoth-mountain, snow-summit, snow-valley-mountain-resort, steamboat, winter-park | These resorts publish public reports through Mountain Powder. The feeds require no key and robots.txt allows them. The website terms restrict automated reading or reuse. | [Terms](https://www.alterramtn.co/en/terms-of-use) | [Contact](https://www.alterramtnco.com/) |
 | Willamette Pass | willamette-pass | robots.txt allows the public lift and trail page. Website terms prohibit automated access and restrict reuse. | [Terms](https://www.willamettepass.ski/website-terms-of-use/) | [Contact](https://www.willamettepass.ski/contact-us/) |
 | Mt. Ashland Ski Area | mount-ashland | robots.txt allows the public mountain report. No restriction on automated reading was found in the published terms. | [Terms](https://www.mtashland.com/terms-privacy/) | [Contact](https://www.mtashland.com/contact-us/) |
 | Mt. Bachelor (POWDR) | mt-bachelor | The report page offers these addresses to programs. The website terms restrict automated reading. Only facts are kept. | [Terms](https://www.powdr.com/terms/) | [Contact](https://www.mtbachelor.com/culture/community/contact-us/) |
-| Boyne Resorts | big-sky, loon, pleasant-mountain, sugarloaf, sunday-river, cypress-mountain | The report page is public and robots.txt allows it. The website terms restrict automated reading or reuse. Only facts and a short, credited excerpt are kept. | [Terms](https://www.boyneresorts.com/terms-and-conditions) | [Contact](https://www.boyneresorts.com/) |
+| Boyne Resorts | big-sky, cypress-mountain, loon, pleasant-mountain, sugarloaf, summit-at-snoqualmie, sunday-river | The report page is public and robots.txt allows it. The website terms restrict automated reading or reuse. Only facts and a short, credited excerpt are kept. | [Terms](https://www.boyneresorts.com/terms-and-conditions) | [Contact](https://www.boyneresorts.com/) |
 | Killington and Pico | killington, pico | The report page is public and robots.txt allows it. The website terms restrict automated reading or reuse. Only facts and a short, credited excerpt are kept. | [Terms](https://picomountain.com/terms-of-use) | [Contact](https://picomountain.com/media-contact) |
 | Resorts of the Canadian Rockies | station-touristique-stoneham, fernie, kicking-horse, kimberley | The report page is public and robots.txt allows it. The website terms restrict automated reading or reuse. Only facts and a short, credited excerpt are kept. | [Terms](https://skircr.com/legal/privacy-policy/) | [Contact](https://mont-sainte-anne.com/nous-joindre/) |
 | Elk Mountain Ski Resort | elk-mountain | The report page is public and robots.txt allows it. The website terms restrict automated reading or reuse. Only facts and a short, credited excerpt are kept. | [Terms](https://www.elkskier.com/terms-and-conditions/) | [Contact](https://www.elkskier.com/contact-us/) |
@@ -257,6 +259,9 @@ Checked 2026-12-30.
 | RED Mountain Resort | red-mountain | robots.txt allows the page. The published terms do not limit automated reading or reuse of the report. | [Terms](https://www.redresort.com/terms-and-conditions/) | [Contact](https://www.redresort.com/contact-us/) |
 | Whitewater Ski Resort | whitewater | The report page is public and robots.txt allows it. The website terms restrict copying and reuse. Only facts are kept. Runs have only a grooming mark, so just the lifts and the avalanche closures have a status. | [Terms](https://whitewatermountainresort.com/terms-of-use/) | [Contact](https://whitewatermountainresort.com/contact-us/) |
 | Mount Washington Alpine Resort | mount-washington-bc | robots.txt allows the page. The published terms do not limit automated reading or reuse of the report. | [Terms](https://www.mountwashington.ca/policies-terms-and-conditions/) | [Contact](https://www.mountwashington.ca/the-mountain/contact/) |
+| 49° North Mountain Resort | 49-degrees-north | The public trail status and conditions pages need no login and robots.txt allows them. Only facts are kept. | [Terms](https://www.ski49n.com/terms) | [Contact](https://www.ski49n.com/mountain-news/details/contact-us) |
+| White Pass Ski Area | white-pass | The daily report and the lift page need no login. Robots.txt allows both. No website terms were found. The resort publishes no status for its runs. | None found | [Contact](https://skiwhitepass.com/the-mountain/contact-us) |
+| Mission Ridge Ski & Board Resort | mission-ridge | The public mountain report lists lift, trail and park status. Robots.txt allows the page. Only facts are kept. | [Terms](https://www.missionridge.com/terms-and-conditions/) | [Contact](https://www.missionridge.com/contact/) |
 
 ### Allowed only with a key or an agreement
 
@@ -271,7 +276,7 @@ Checked 2026-12-30.
 
 ### Blocked by robots.txt, a firewall or a challenge
 
-33 mapped mountains.
+34 mapped mountains.
 
 | Provider | Mountains | Basis | Terms | Ask |
 | --- | --- | --- | --- | --- |
@@ -310,6 +315,7 @@ Checked 2026-12-30.
 | Bear Valley | bear-valley | The embedded report host refused the robots.txt request. | None found | [Contact](https://www.bearvalley.com/contact-us) |
 | China Peak Mountain Resort | china-peak | The embedded report host refused the robots.txt request. | None found | [Contact](https://www.skichinapeak.com/) |
 | Apex Mountain Resort | apex-mountain | The website refuses an identified program, even for robots.txt. | None found | [Contact](https://apexresort.com/) |
+| Alyeska Resort | alyeska | The website answers an identified program with a bot challenge. | None found | [Contact](https://www.alyeskaresort.com/contact/) |
 
 ### No feed that a program can read
 

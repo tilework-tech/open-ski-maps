@@ -205,6 +205,8 @@ const navigable = slugs.filter(
 // A densely wooded mountain can have hike zones without a single ski line.
 test("the reviewed maps retain their cut-back lines and ski corridors", () => {
   for (const slug of [
+    "49-degrees-north",
+    "alyeska",
     "beaver-creek",
     "big-sky",
     "deer-valley",
@@ -219,17 +221,21 @@ test("the reviewed maps retain their cut-back lines and ski corridors", () => {
     "sugar-bowl",
     "kirkwood",
     "sierra-at-tahoe",
+    "mission-ridge",
     "park-city",
     "powder-mountain",
     "snowbasin",
     "snowbird",
     "steamboat",
+    "stevens-pass",
+    "summit-at-snoqualmie",
     "telluride",
     "winter-park",
     "stowe",
     "sugarloaf",
     "sun-valley",
     "vail",
+    "white-pass",
   ]) {
     const { navigation } = load(slug);
     assert.ok(

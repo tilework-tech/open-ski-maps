@@ -1138,7 +1138,8 @@
     },
     {
       "rank": 73,
-      "status": "next",
+      "slug": "stevens-pass",
+      "status": "live",
       "name": "Stevens Pass",
       "state": "WA",
       "country": "US",
@@ -1199,7 +1200,8 @@
     },
     {
       "rank": 77,
-      "status": "next",
+      "slug": "summit-at-snoqualmie",
+      "status": "live",
       "name": "Three Summits",
       "state": "WA",
       "country": "US",
@@ -1261,7 +1263,8 @@
     },
     {
       "rank": 81,
-      "status": "next",
+      "slug": "alyeska",
+      "status": "live",
       "name": "Alyeska Resort",
       "state": "AK",
       "country": "US",
@@ -1307,7 +1310,8 @@
     },
     {
       "rank": 84,
-      "status": "next",
+      "slug": "49-degrees-north",
+      "status": "live",
       "name": "49° North Mountain Resort",
       "state": "WA",
       "country": "US",
@@ -1556,7 +1560,8 @@
     },
     {
       "rank": 100,
-      "status": "next",
+      "slug": "white-pass",
+      "status": "live",
       "name": "White Pass Ski Area",
       "state": "WA",
       "country": "US",
@@ -1603,7 +1608,8 @@
     },
     {
       "rank": 103,
-      "status": "next",
+      "slug": "mission-ridge",
+      "status": "live",
       "name": "Mission Ridge",
       "state": "WA",
       "country": "US",

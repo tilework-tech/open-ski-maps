@@ -1,0 +1,45 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "White Pass Ski Area",
+  "slug": "white-pass",
+  "region": "Pacific Northwest",
+  "state": "Washington",
+  "country": "US",
+  "center": [46.6214, -121.3978],
+  "timezone": "America/Los_Angeles",
+  "website": "https://skiwhitepass.com/",
+  "lifts": {
+    "257791124": {
+      "name": "Long Carpet",
+      "archetype": "carpet"
+    },
+    "257791130": {
+      "archetype": "quad",
+      "seats": 4
+    },
+    "1373233210": {
+      "name": "Medium Carpet"
+    },
+    "257791123": {
+      "name": "Small Carpet"
+    }
+  },
+  "lodges": {
+    "371839233": {
+      "name": "Day Lodge"
+    },
+    "1303357031": {}
+  },
+  "backcountry": {
+    "1374535415": {
+      "accessLabel": "In bounds · Ungroomed, not a designated run"
+    }
+  },
+  "weather": {
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/SEW/145,15/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KYKM/observations?limit=240",
+      "label": "NWS SEW and Yakima Air Terminal"
+    }
+  }
+}

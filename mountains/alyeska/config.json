@@ -1,0 +1,39 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Alyeska Resort",
+  "slug": "alyeska",
+  "region": "Chugach Mountains",
+  "state": "Alaska",
+  "country": "US",
+  "center": [60.9623, -149.0859],
+  "timezone": "America/Anchorage",
+  "website": "https://www.alyeskaresort.com/",
+  "bbox": [-149.1145, 60.945, -149.05, 60.98],
+  "usgsSurveys": ["Anchorage_Lidar/AK_Anchorage_2015"],
+  "nightSkiing": {
+    "available": true,
+    "source": "https://www.alyeskaresort.com/night-skiing-riding/"
+  },
+  "lodges": {
+    "184067540": {
+      "name": "Daylodge"
+    },
+    "222153080": {
+      "name": "Sitzmark Bar & Grill"
+    },
+    "222153195": {},
+    "222153198": {},
+    "184067558": {},
+    "222155097": {},
+    "153320080": {
+      "name": "Hotel Alyeska"
+    }
+  },
+  "weather": {
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/AER/158,227/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/PATO/observations?limit=240",
+      "label": "NWS AER and Portage Glacier"
+    }
+  }
+}

@@ -357,9 +357,38 @@ const counts = [
   ["kimberley", 72, 5, 0, 17, 2],
   ["cypress-mountain", 91, 7, 24, 86, 2],
   ["apex-mountain", 78, 4, 1, 58, 1],
+  ["stevens-pass", 103, 14, 18, 53, 0],
+  ["summit-at-snoqualmie", 104, 19, 0, 135, 0],
+  ["alyeska", 97, 7, 1, 13, 0],
+  ["49-degrees-north", 85, 6, 0, 62, 0],
+  ["white-pass", 63, 8, 5, 8, 0],
+  ["mission-ridge", 69, 7, 5, 16, 0],
 ];
 // Lifts whose model says something about the place.
 const lifts = {
+  "stevens-pass": [
+    ["Kehr's Chair", { archetype: "quad", seats: 4 }],
+    ["Jupiter Express", { archetype: "quad", detachable: true }],
+  ],
+  "summit-at-snoqualmie": [
+    ["Silver Fir Express", { archetype: "quad", detachable: true }],
+    ["Hidden Valley", { archetype: "triple", seats: 3 }],
+  ],
+  alyeska: [
+    ["Aerial Tram", { archetype: "tram", seats: 60 }],
+    ["Glacier Bowl Express", { archetype: "quad", detachable: true }],
+  ],
+  "49-degrees-north": [
+    ["Northern Spirit Express #1", { archetype: "quad", detachable: true }],
+    ["Gold Fever #7", { archetype: "carpet" }],
+  ],
+  "white-pass": [
+    ["Couloir Express", { archetype: "quad", seats: 4, detachable: true }],
+    ["Long Carpet", { archetype: "carpet" }],
+  ],
+  "mission-ridge": [
+    ["Chair 2 - Wenatchee Express", { archetype: "bubble-4", seats: 4 }],
+  ],
   steamboat: [["Christie Peak Express", { midUnload: 7, seats: 6 }]],
   telluride: [
     ["Chondola", { archetype: "chondola", seats: 4 }],
@@ -607,6 +636,11 @@ const outlines = {
   "china-peak": 2,
   "mount-rose": 2,
   "mt-spokane": 8,
+  "stevens-pass": 8,
+  "summit-at-snoqualmie": 2,
+  "49-degrees-north": 3,
+  "white-pass": 3,
+  "mission-ridge": 3,
   steamboat: 11,
   telluride: 1,
   "winter-park": 6,
@@ -709,6 +743,9 @@ const steep = {
   "timberline-lodge": 6,
   "sugar-bowl": 4,
   "sierra-at-tahoe": 1,
+  "stevens-pass": 7,
+  "summit-at-snoqualmie": 3,
+  "white-pass": 1,
   "big-sky": 23,
   "park-city": 9,
   "sun-valley": 1,
@@ -1073,8 +1110,8 @@ const warnings = {
   heavenly: /Gates only · Unpatrolled/,
 };
 
-test("344 mountains are live, and each has its own pack folder", () => {
-  assert.equal(live.length, 344);
+test("350 mountains are live, and each has its own pack folder", () => {
+  assert.equal(live.length, 350);
   assert.deepEqual(live.map((m) => m.slug).sort(), [...slugs].sort());
   assert.deepEqual(
     [...counts.map(([slug]) => slug), "killington"].sort(),

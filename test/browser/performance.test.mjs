@@ -598,6 +598,7 @@ const memoryMaps = [
   "steamboat",
   "telluride",
   "winter-park",
+  "summit-at-snoqualmie",
 ];
 for (const slug of new Set(memoryMaps.map((name) => pick(name))))
   test(`an open map holds no copy of what the GPU already has on ${slug}`, async (t) => {

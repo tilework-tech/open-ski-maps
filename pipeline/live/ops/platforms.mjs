@@ -98,18 +98,22 @@ export function vail(
 /**
  * The resorts of Boyne. Their report pages load this file without a key. Areas
  * and places called Nordic hold cross-country tracks, which the maps leave out.
+ * `without` names others that belong to another map or to no map.
  */
-export function boyne(slug, name, site, code, more) {
+export function boyne(slug, name, site, code, { without = [], ...more } = {}) {
   const inches = (measure) =>
       centimetres(measure?.inches?.split("-")[0] ?? null, "in"),
-    alpine = ({ name }) => !/^nordic\b/i.test(name ?? "");
+    alpine = ({ name = "" }) =>
+      !/^nordic\b/i.test(name) &&
+      // "Alpental" also stands for its other places, such as "Alpental Top".
+      !without.some((area) => name.startsWith(area));
   return {
     slug,
     provider: "boyne-resorts",
     name,
     url: `https://www.${site}/api/reportpal?resortName=${code}&useReportPal=true`,
     page: `https://www.${site}/mountain-report`,
-    updated: /"updated":"(\d{4}-\d\d-\d\d)/,
+    updated: /"updated":"([^"]+)"/,
     read: (text) =>
       JSON.parse(text)
         .facilities.areas.area.filter(alpine)
@@ -154,6 +158,8 @@ export function boyne(slug, name, site, code, more) {
       });
     },
     acres(text) {
+      // The acres of the whole resort say nothing about a part of it.
+      if (without.length) return {};
       const { areaOpen, totalTrailArea } =
         JSON.parse(text).currentConditions.resortwide ?? {};
       return { open: areaOpen?.acres, total: totalTrailArea?.acres };

@@ -306,8 +306,10 @@ async function build() {
           return [];
         })
       : [],
-    load("surveys", [frame.bounds, config.country, config.state], () =>
-      elevationSources(frame, config),
+    load(
+      "surveys",
+      [frame.bounds, config.country, config.state, config.usgsSurveys],
+      () => elevationSources(frame, config),
     ),
     load("canopy", frame.bounds, () => canopyTiles(frame)),
     load("structures", [frame.bounds, structureIds(config)], () =>
