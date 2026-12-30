@@ -7645,5 +7645,119 @@
     "night": false,
     "source": "https://www.pinecreekskiresort.com/",
     "liveOps": false
+  },
+  {
+    "slug": "montana-snowbowl",
+    "name": "Montana Snowbowl",
+    "state": "MT",
+    "region": "MT",
+    "center": [
+      -114.0061,
+      47.0229
+    ],
+    "status": "live",
+    "vertical": 2549,
+    "trails": 64,
+    "lifts": 6,
+    "glades": true,
+    "backcountry": true,
+    "night": false,
+    "source": "https://montanasnowbowl.com/",
+    "liveOps": true
+  },
+  {
+    "slug": "red-lodge-mountain",
+    "name": "Red Lodge Mountain",
+    "state": "MT",
+    "region": "MT",
+    "center": [
+      -109.3565,
+      45.1897
+    ],
+    "status": "live",
+    "vertical": 2293,
+    "trails": 64,
+    "lifts": 7,
+    "glades": true,
+    "backcountry": true,
+    "night": false,
+    "source": "https://www.redlodgemountain.com/",
+    "liveOps": true
+  },
+  {
+    "slug": "great-divide",
+    "name": "Great Divide Ski Area",
+    "state": "MT",
+    "region": "MT",
+    "center": [
+      -112.3261,
+      46.7512
+    ],
+    "status": "live",
+    "vertical": 1450,
+    "trails": 127,
+    "lifts": 6,
+    "glades": true,
+    "backcountry": true,
+    "night": true,
+    "source": "https://www.skigd.com/",
+    "liveOps": false
+  },
+  {
+    "slug": "showdown",
+    "name": "Showdown",
+    "state": "MT",
+    "region": "MT",
+    "center": [
+      -110.7085,
+      46.8358
+    ],
+    "status": "live",
+    "vertical": 1332,
+    "trails": 40,
+    "lifts": 4,
+    "glades": false,
+    "backcountry": false,
+    "night": false,
+    "source": "https://www.showdownmontana.com/",
+    "liveOps": false
+  },
+  {
+    "slug": "turner-mountain",
+    "name": "Turner Mountain",
+    "state": "MT",
+    "region": "MT",
+    "center": [
+      -115.6434,
+      48.6061
+    ],
+    "status": "live",
+    "vertical": 2103,
+    "trails": 29,
+    "lifts": 1,
+    "glades": true,
+    "backcountry": true,
+    "night": false,
+    "source": "https://www.skiturner.com/",
+    "liveOps": false
+  },
+  {
+    "slug": "blacktail-mountain",
+    "name": "Blacktail Mountain Ski Area",
+    "state": "MT",
+    "region": "MT",
+    "center": [
+      -114.3741,
+      48.0229
+    ],
+    "status": "live",
+    "vertical": 1424,
+    "trails": 23,
+    "lifts": 4,
+    "glades": true,
+    "backcountry": true,
+    "night": false,
+    "source": "https://adventure.blacktailmountain.com/",
+    "liveOps": true
   }
 ]

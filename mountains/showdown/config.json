@@ -1,0 +1,43 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Showdown",
+  "slug": "showdown",
+  "region": "Little Belt Mountains",
+  "state": "Montana",
+  "country": "US",
+  "center": [
+    46.8358,
+    -110.7085
+  ],
+  "website": "https://www.showdownmontana.com/",
+  "lodges": {
+    "837402311": {
+      "name": "Base Lodge"
+    }
+  },
+  "usgsSurveys": [
+    "MT_Statewide_Phase5_D23/MT_Statewide_P5_2_D23",
+    "MT_Statewide_Phase3_2021_B21/MT_Statewide_P3_3_B21"
+  ],
+  "lifts": {
+    "256998655": {
+      "seats": 2
+    },
+    "256998656": {
+      "seats": 3
+    },
+    "256998657": {
+      "name": "Hoxters Express"
+    },
+    "256998658": {
+      "name": "Little Belt Conveyor"
+    }
+  },
+  "weather": {
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/TFX/113,111/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KGTF/observations?limit=240",
+      "label": "NWS TFX and Great Falls International Airport"
+    }
+  }
+}

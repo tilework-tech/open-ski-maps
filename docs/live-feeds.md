@@ -171,7 +171,7 @@ Checked 2026-12-30.
 
 ### Allowed and wired
 
-213 mapped mountains.
+216 mapped mountains.
 
 | Provider | Mountains | Basis | Terms | Ask |
 | --- | --- | --- | --- | --- |
@@ -337,10 +337,13 @@ Checked 2026-12-30.
 | Sundance Mountain Resort | sundance | Robots.txt allows the public mountain report. The site publishes no website terms. It dates only its weather. | None found | [Contact](https://www.sundanceresort.com/contact/) |
 | Beaver Mountain | beaver-mountain | Robots.txt allows the public conditions page. The website terms limit use to personal use. Only facts are kept. | [Terms](https://www.skithebeav.com/terms-conditions/) | [Contact](https://www.skithebeav.com/contact-us/) |
 | Granby Ranch | granby-ranch | robots.txt allows the dated report of lifts, runs, parks and snow. The website terms grant personal use and restrict copying and deep links, but do not mention automated reading. Only facts are kept. | [Terms](https://granbyranch.com/terms-conditions/) | [Contact](https://granbyranch.com/contact-us/) |
+| Montana Snowbowl | montana-snowbowl | Robots.txt allows the dated report. Only explicit lift and trail status counts. Hours and past grooming do not count. | None found | [Contact](https://montanasnowbowl.com/sbblog/contact-us/) |
+| Red Lodge Mountain | red-lodge-mountain | Robots.txt allows the dated snow report. Terms restrict copying and limit use to personal, noncommercial purposes. Only chair, trail and grooming facts are read. | [Terms](https://www.redlodgemountain.com/terms-conditions/) | [Contact](https://www.redlodgemountain.com/contact-us/) |
+| Blacktail Mountain Ski Area | blacktail-mountain | Robots.txt allows the JSON report used by the public mountain page. The dated report lists lift status and grooming. Grooming alone gives no trail status. | None found | [Contact](https://adventure.blacktailmountain.com/mountain-report/) |
 
 ### Allowed only with a key or an agreement
 
-5 mapped mountains.
+6 mapped mountains.
 
 | Provider | Mountains | Basis | Terms | Ask |
 | --- | --- | --- | --- | --- |
@@ -348,10 +351,11 @@ Checked 2026-12-30.
 | SnoCountry | – | The feed needs a key and an agreement. Ski Maine and others take their reports from it. | [Terms](https://snocountry.com/privacy-policy-terms) | [Contact](https://snocountry.com/) |
 | OpenSnow | – | Terms prohibit automated access. A data licence is available. | [Terms](https://support.opensnow.com/legal/terms) | [Contact](https://support.opensnow.com/legal/partnerships) |
 | Lumiplan (Skiplan) | – | Runs the status systems of many resorts. Its terms allow personal use only. | [Terms](https://www.lumiplan.com/mentions-legales) | [Contact](https://www.lumiplan.com/) |
+| Showdown | showdown | The report requests data with an embedded API key. The terms limit use to personal, noncommercial purposes and restrict bulk copying. | [Terms](https://www.showdownmontana.com/terms-conditions) | [Contact](https://www.showdownmontana.com/contact-us) |
 
 ### Blocked by robots.txt, a firewall or a challenge
 
-38 mapped mountains.
+39 mapped mountains.
 
 | Provider | Mountains | Basis | Terms | Ask |
 | --- | --- | --- | --- | --- |
@@ -395,10 +399,11 @@ Checked 2026-12-30.
 | Pebble Creek | pebble-creek | Robots.txt disallows /umbraco/, which serves the trail conditions and snow report data. | None found | [Contact](https://pebblecreekskiarea.com/contact-us/) |
 | Soldier Mountain Ski Area | soldier-mountain | The site returned HTTP 403 for robots.txt. The reader cannot confirm access. | None found | [Contact](https://soldiermountain.com/) |
 | Snow King Mountain | snow-king-mountain | robots.txt allows the website, but it answers an identified program with a bot challenge. No report was read. | None found | [Contact](https://snowkingmountain.com/) |
+| Great Divide Ski Area | great-divide | The conditions page needs a script whose host returns 403 for robots.txt. The site terms also prohibit automated collection. | [Terms](https://www.skigd.com/terms-of-use) | [Contact](https://www.skigd.com/contact-us) |
 
 ### No feed that a program can read
 
-143 mapped mountains.
+144 mapped mountains.
 
 | Provider | Mountains | Basis | Terms | Ask |
 | --- | --- | --- | --- | --- |
@@ -552,5 +557,6 @@ Checked 2026-12-30.
 | Ski Cooper | ski-cooper | The daily report of lifts and runs exists only as pictures, without text that a program can read. | None found | [Contact](https://www.skicooper.com/contact-us/) |
 | Snowy Range Ski Area | snowy-range | The lift report explains “Open” as open for the season and has no date. On 30 December 2026 it listed the Virginian lift as open while the home page listed it as closed. | None found | [Contact](https://snowyrangeski.com/hours-and-directions/) |
 | Pine Creek Ski Area | pine-creek | The website gives planned lift hours and public days. Its conditions page still shows the end of last season. | None found | [Contact](https://www.pinecreekskiresort.com/contact-info) |
+| Turner Mountain | turner-mountain | The resort publishes operating dates and hours, cameras and a weather station, without individual lift or trail status. | None found | [Contact](https://www.skiturner.com/contact.html) |
 
 <!-- coverage: end -->

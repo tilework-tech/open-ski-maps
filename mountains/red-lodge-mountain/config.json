@@ -1,0 +1,31 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Red Lodge Mountain",
+  "slug": "red-lodge-mountain",
+  "region": "Beartooth Mountains",
+  "state": "Montana",
+  "country": "US",
+  "center": [
+    45.1897,
+    -109.3565
+  ],
+  "website": "https://www.redlodgemountain.com/",
+  "lodges": {
+    "334247002": {
+      "name": "Main Lodge"
+    },
+    "334247004": {},
+    "641442903": {}
+  },
+  "usgsSurveys": [
+    "MT_Statewide_Phase6_D24/MT_StatewideP6_2_D24",
+    "MT_Statewide_Phase5_D23/MT_Statewide_P5_5_D23"
+  ],
+  "weather": {
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/BYZ/72,66/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/K6S0/observations?limit=240",
+      "label": "NWS BYZ and Big Timber Airport"
+    }
+  }
+}

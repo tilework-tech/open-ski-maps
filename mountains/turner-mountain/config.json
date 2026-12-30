@@ -1,0 +1,25 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Turner Mountain",
+  "slug": "turner-mountain",
+  "region": "Purcell Mountains",
+  "state": "Montana",
+  "country": "US",
+  "center": [
+    48.6061,
+    -115.6434
+  ],
+  "website": "https://www.skiturner.com/",
+  "lodges": {
+    "227021856": {
+      "name": "Turner Mountain Lodge"
+    }
+  },
+  "weather": {
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/MSO/65,221/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KGPI/observations?limit=240",
+      "label": "NWS MSO and Glacier Park International Airport"
+    }
+  }
+}

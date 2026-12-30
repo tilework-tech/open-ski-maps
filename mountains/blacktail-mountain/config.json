@@ -1,0 +1,25 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Blacktail Mountain Ski Area",
+  "slug": "blacktail-mountain",
+  "region": "Salish Mountains",
+  "state": "Montana",
+  "country": "US",
+  "center": [
+    48.0229,
+    -114.3741
+  ],
+  "website": "https://adventure.blacktailmountain.com/",
+  "lodges": {
+    "1230161387": {
+      "name": "Blacktail Mountain Lodge"
+    }
+  },
+  "weather": {
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/MSO/101,187/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KGPI/observations?limit=240",
+      "label": "NWS MSO and Glacier Park International Airport"
+    }
+  }
+}

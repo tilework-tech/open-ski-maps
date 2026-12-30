@@ -2672,6 +2672,51 @@
       "mountains": ["pine-creek"],
       "basis": "The website gives planned lift hours and public days. Its conditions page still shows the end of last season.",
       "contact": "https://www.pinecreekskiresort.com/contact-info"
+    },
+    "montana-snowbowl": {
+      "name": "Montana Snowbowl",
+      "status": "wired",
+      "mountains": ["montana-snowbowl"],
+      "basis": "Robots.txt allows the dated report. Only explicit lift and trail status counts. Hours and past grooming do not count.",
+      "contact": "https://montanasnowbowl.com/sbblog/contact-us/"
+    },
+    "red-lodge-mountain": {
+      "name": "Red Lodge Mountain",
+      "status": "wired",
+      "mountains": ["red-lodge-mountain"],
+      "basis": "Robots.txt allows the dated snow report. Terms restrict copying and limit use to personal, noncommercial purposes. Only chair, trail and grooming facts are read.",
+      "terms": "https://www.redlodgemountain.com/terms-conditions/",
+      "contact": "https://www.redlodgemountain.com/contact-us/"
+    },
+    "great-divide": {
+      "name": "Great Divide Ski Area",
+      "status": "blocked",
+      "mountains": ["great-divide"],
+      "basis": "The conditions page needs a script whose host returns 403 for robots.txt. The site terms also prohibit automated collection.",
+      "terms": "https://www.skigd.com/terms-of-use",
+      "contact": "https://www.skigd.com/contact-us"
+    },
+    "showdown": {
+      "name": "Showdown",
+      "status": "partner",
+      "mountains": ["showdown"],
+      "basis": "The report requests data with an embedded API key. The terms limit use to personal, noncommercial purposes and restrict bulk copying.",
+      "terms": "https://www.showdownmontana.com/terms-conditions",
+      "contact": "https://www.showdownmontana.com/contact-us"
+    },
+    "turner-mountain": {
+      "name": "Turner Mountain",
+      "status": "none",
+      "mountains": ["turner-mountain"],
+      "basis": "The resort publishes operating dates and hours, cameras and a weather station, without individual lift or trail status.",
+      "contact": "https://www.skiturner.com/contact.html"
+    },
+    "blacktail-mountain": {
+      "name": "Blacktail Mountain Ski Area",
+      "status": "wired",
+      "mountains": ["blacktail-mountain"],
+      "basis": "Robots.txt allows the JSON report used by the public mountain page. The dated report lists lift status and grooming. Grooming alone gives no trail status.",
+      "contact": "https://adventure.blacktailmountain.com/mountain-report/"
     }
   }
 }

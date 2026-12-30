@@ -1,0 +1,35 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Great Divide Ski Area",
+  "slug": "great-divide",
+  "region": "Continental Divide",
+  "state": "Montana",
+  "country": "US",
+  "center": [
+    46.7512,
+    -112.3261
+  ],
+  "website": "https://www.skigd.com/",
+  "lodges": {
+    "953809944": {
+      "name": "Base Lodge"
+    },
+    "1133008775": {}
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "https://www.skigd.com/hours-of-operations"
+  },
+  "lifts": {
+    "1133008774": {
+      "name": "Rope Tow"
+    }
+  },
+  "weather": {
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/TFX/61,113/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KHLN/observations?limit=240",
+      "label": "NWS TFX and Helena Regional Airport"
+    }
+  }
+}

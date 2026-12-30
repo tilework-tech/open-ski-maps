@@ -1,0 +1,24 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Montana Snowbowl",
+  "slug": "montana-snowbowl",
+  "region": "Rattlesnake Mountains",
+  "state": "Montana",
+  "country": "US",
+  "center": [
+    47.0229,
+    -114.0061
+  ],
+  "website": "https://montanasnowbowl.com/",
+  "lodges": {
+    "1119753288": {
+      "name": "Snowbowl Lodge"
+    },
+    "1119753286": {}
+  },
+  "lifts": {
+    "470368946": {
+      "name": "Rope Tow"
+    }
+  }
+}

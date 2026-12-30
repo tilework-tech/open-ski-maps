@@ -3936,6 +3936,100 @@ export const sources = [
     aliases: { "Rodeo Grounds": "Rodeo Grounds Terrain Park" },
   },
   ...community,
+  {
+    slug: "montana-snowbowl",
+    aliases: {
+      "LaVALLE Double Chair": "LaVelle Creek Chair",
+      'Il Cesso"Outhouse"': "Il Cesso",
+      "Come On Down": "Come One Down",
+    },
+    name: "Montana Snowbowl",
+    url: "https://www.montanasnowbowl.com/trails-report/index.php",
+    updated: (text) =>
+      onPage(text, (page) => page.querySelector(".updated")?.textContent),
+    read: (text) =>
+      onPage(text, (page) =>
+        [...page.querySelectorAll("table tbody tr")].flatMap((row) => {
+          const cells = [...row.querySelectorAll("td")].map((td) =>
+            tidy(td.textContent),
+          );
+          const [name, status, condition] = cells;
+          if (!name) return [];
+          if (cells.length === 2)
+            return [{ kind: "lift", name, open: word(status) }];
+          if (cells.length !== 4) return [];
+          return [
+            {
+              kind: "trail",
+              name,
+              open: word(status),
+              groomed: /^groomed$/i.test(condition),
+            },
+          ];
+        }),
+      ),
+  },
+  {
+    slug: "red-lodge-mountain",
+    name: "Red Lodge Mountain",
+    url: "https://www.redlodgemountain.com/mountain/snow-report/",
+    updated: (text) =>
+      onPage(
+        text,
+        (page) => page.querySelector("#sr-page-title .left")?.textContent,
+      ),
+    groups: [
+      {
+        kind: "lift",
+        rows: ".chair-header",
+        name: "h2",
+        open: '.chair-status img[alt="open"]',
+        closed: '.chair-status img[alt="closed"]',
+      },
+      {
+        kind: "trail",
+        rows: ".run",
+        name: ".run-name",
+        open: '.run-status img[alt="open"]',
+        closed:
+          '.run-status img[alt="closed"], .run-status img[alt="closed-contest"]',
+        groomed:
+          '.run-groomed img[alt="groomed_am"], .run-groomed img[alt="groomed"]',
+        park: /terrain park/i,
+      },
+    ],
+  },
+  {
+    slug: "blacktail-mountain",
+    aliases: { "Independance Park": "Independence Park" },
+    name: "Blacktail Mountain Ski Area",
+    url: "https://adventure.blacktailmountain.com/wp-json/blacktail/v1/mountain-report",
+    page: "https://adventure.blacktailmountain.com/mountain-report/",
+    selectReport(text) {
+      const report = JSON.parse(text);
+      if (report.success !== true) throw new Error("No report from Blacktail");
+      return report;
+    },
+    updated: ({ conditions }) => conditions.reportDate,
+    read: ({ lifts, grooming = [] }) => [
+      ...lifts.map(({ name, status }) => ({
+        kind: "lift",
+        name,
+        open: word(status),
+      })),
+      ...grooming.map(({ name, groomed }) => ({
+        kind: "trail",
+        name,
+        open: null,
+        groomed: groomed === true,
+      })),
+    ],
+    snow: ({ conditions }) =>
+      snowfall({
+        base: centimetres(conditions.baseDepth, "in"),
+        fresh: centimetres(conditions.snow24, "in"),
+      }),
+  },
 ].map((source) => ({
   provider: source.slug,
   ...source,
