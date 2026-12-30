@@ -1,0 +1,16 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"lodges": [
+{"id":"426438712","name":"Day Lodge","point":[634,-248],"url":"https://whitewatermountainresort.com/trail-maps/","amenities":["fast_food","bar","cafe","toilets"],"description":"At the base, near the Silver King and Raven chairs."}
+],
+"places": [
+{"id":"3994441611","name":"The Prospector","kind":"peak","point":[1074,920]},
+{"id":"3994441615","name":"Hummingbird Peak","kind":"peak","point":[1312,798]},
+{"id":"3994441627","name":"Half Dome","kind":"peak","point":[2535,33]}
+],
+"buildings": [
+{"height_m":22,"path":[[628,-271],[607,-244],[629,-227],[638,-238],[641,-236],[646,-242],[641,-247],[649,-257],[629,-272],[628,-271]]},
+{"path":[[361,-308],[351,-301],[356,-295],[353,-293],[358,-285],[370,-292],[361,-308]]}
+]
+}

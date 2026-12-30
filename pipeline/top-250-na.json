@@ -813,7 +813,8 @@
     },
     {
       "rank": 52,
-      "status": "next",
+      "slug": "red-mountain",
+      "status": "live",
       "name": "Red Mountain Resort",
       "state": "BC",
       "country": "CA",
@@ -935,7 +936,8 @@
     },
     {
       "rank": 60,
-      "status": "next",
+      "slug": "mount-washington-bc",
+      "status": "live",
       "name": "Mount Washington Alpine Resort",
       "state": "BC",
       "country": "CA",
@@ -1243,7 +1245,8 @@
     },
     {
       "rank": 80,
-      "status": "next",
+      "slug": "whitewater",
+      "status": "live",
       "name": "Whitewater Ski Resort",
       "state": "BC",
       "country": "CA",
@@ -1366,7 +1369,8 @@
     },
     {
       "rank": 88,
-      "status": "next",
+      "slug": "kimberley",
+      "status": "live",
       "name": "Kimberley Alpine Resort",
       "state": "BC",
       "country": "CA",
@@ -1472,7 +1476,8 @@
     },
     {
       "rank": 95,
-      "status": "next",
+      "slug": "cypress-mountain",
+      "status": "live",
       "name": "Cypress Mountain",
       "state": "BC",
       "country": "CA",
@@ -1692,7 +1697,8 @@
     },
     {
       "rank": 109,
-      "status": "next",
+      "slug": "apex-mountain",
+      "status": "live",
       "name": "Apex Mountain Resort",
       "state": "BC",
       "country": "CA",

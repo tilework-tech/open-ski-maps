@@ -1,0 +1,32 @@
+[
+  {
+    "id": "mount-washington-bc-1",
+    "targetType": "lift",
+    "targetId": "66339684",
+    "title": "Slopes from a coarse model",
+    "body": "No 1 m lidar covers this map. Slopes come from a 30 m ground model, which smooths over small cliffs and gullies. The real ground can be steeper than the map shows.",
+    "category": "hazard",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-30T00:00:00Z"
+  },
+  {
+    "id": "mount-washington-bc-2",
+    "targetType": "lift",
+    "targetId": "66339704",
+    "title": "Beyond the boundary",
+    "body": "Nobody patrols or controls the ground outside the ski area. Read the Avalanche Canada forecast at avalanche.ca before you go.",
+    "category": "access",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-30T00:00:00Z"
+  },
+  {
+    "id": "mount-washington-bc-3",
+    "targetType": "lift",
+    "targetId": "66339695",
+    "title": "No uphill travel on the runs",
+    "body": "The resort does not allow uphill travel on its alpine runs. Skinning is limited to some of its Nordic trails.",
+    "category": "access",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-30T00:00:00Z"
+  }
+]

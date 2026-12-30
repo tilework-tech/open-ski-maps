@@ -1,6 +1,13 @@
 // Resorts of the Canadian Rockies populate the snow report from an iframe.
 // Read its literal assignments as data, without running the site's scripts.
-import { onPage, tidy, wording } from "./read.mjs";
+import {
+  centimetres,
+  onPage,
+  plainText,
+  snowfall,
+  tidy,
+  wording,
+} from "./read.mjs";
 
 function fields(text) {
   const assignments =
@@ -86,6 +93,15 @@ export function rockies(slug, name, host, aliases) {
     page: "https://" + host + "/conditions/snow-report/",
     updated: (text) => liftDate(fields(text)),
     read,
+    snow(text) {
+      const data = fields(text),
+        depth = (id) => centimetres(data[id] ?? null, "cm");
+      return snowfall({
+        base: depth("snowReportNewSnowFallPack"),
+        fresh: depth("snowReportNewSnowFall24"),
+      });
+    },
+    notes: (text) => [plainText(fields(text).SnowreportComments ?? "")],
     aliases,
   };
 }

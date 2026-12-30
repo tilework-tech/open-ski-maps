@@ -5,8 +5,8 @@
 // - `groups`: the rows of the page. See readStatus in read.mjs.
 // - `read`: for pages that rows cannot describe. Returns { kind, name, open }. A
 //   lift may also have a `wait` in minutes, only if the resort reports one.
-// - `updated`: finds the date of the report in the text of the page. A report that
-//   is a few days old is not used.
+// - `updated`: finds the date of the report in the text of the page. A function also
+//   gets the other pages. A report that is a few days old is not used.
 // - `page`: where to send people, when `url` is a widget or data file.
 // - `aliases`: names in the report that differ from the map, or null for
 //   something that the map does not show. Never guess one.
@@ -396,6 +396,40 @@ const spellings = {
     "PV X-Course": "Powder Ventures Cross Course",
     "Terrain Park - Drop Zone": "Drop Zone",
   },
+  "red-mountain": {
+    "Grey Chair": "Grey Mountain Chair",
+    // A snowcat and not a lift.
+    "Kirkup Cat": null,
+    "Capt Jack's Trees": "Captain Jack's Trees",
+    "Ez Rider": "EZ Ryder",
+    "Gamblers Towers": "Gambler Towers",
+    "High Spirits": "High Spirit",
+    Inagadavida: "Inagadadavida",
+    "Roots Meadows": "Roots",
+    "Schulz Trees": "Schultz Trees",
+    "Unknown Legends": "Unknown Legend",
+  },
+  whitewater: {
+    "Glory Chair": "Glory Ridge",
+    "Trash Traverse": "Trash Chutes Traverse",
+  },
+  "mount-washington-bc": {
+    "Hawk 6 Pack": "Hawk Express",
+    "Westerly Lower": "Lower Westerley",
+    "Westerly Upper": "Upper Westerley",
+    "Training Carpet": "Teaching Carpet",
+    "Tube Carpet": null,
+    "Washington Terrain Park": "Terrain Park",
+  },
+  "cypress-mountain": {
+    "B-Hip": "The B Hip",
+    "Bilodeau's Gold": "Alexandre Bilodeau's (Moguls Run)",
+    "Darkside Glades": "Darkside",
+    "Elevator Glades": "Elevator",
+    "Gibson Glades": "Gibsons Glades",
+    "Horsefly Canyon": "Horsefly",
+    "L.T.D. Glades": "L. T. D",
+  },
   bryce: {
     "Lift One": "Chairlift #1",
     "Lift Two": "Chairlift #2",
@@ -542,6 +576,7 @@ export const sources = [
   rockies("fernie", "Fernie Alpine Resort", "skifernie.com", {
     "Mighty Moose Platter": "Mighty Moose",
   }),
+  rockies("kimberley", "Kimberley Alpine Resort", "skikimberley.com"),
   rockies("kicking-horse", "Kicking Horse Resort", "kickinghorseresort.com", {
     "T2 North": "T2 North Ridge",
     "Jelly Bean Surface Lift": "Jelly Bean",
@@ -2052,6 +2087,7 @@ export const sources = [
   boyne("sunday-river", "Sunday River", "sundayriver.com", "sr"),
   boyne("loon", "Loon Mountain Resort", "loonmtn.com", "loon"),
   boyne("pleasant-mountain", "Pleasant Mountain", "pleasantmountain.com", "pm"),
+  boyne("cypress-mountain", "Cypress Mountain", "cypressmountain.com", "cy"),
   // Killington and Pico
   {
     slug: "killington",
@@ -2383,6 +2419,112 @@ export const sources = [
       base: "Mid Mountain",
       max: "Alpine",
       fresh: "24 Hr Snow",
+      unit: "cm",
+    },
+  },
+  {
+    slug: "red-mountain",
+    name: "RED Mountain Resort",
+    url: "https://www.redresort.com/snow-report/report-data",
+    also: { snow: "https://www.redresort.com/snow-report/station-data" },
+    page: "https://www.redresort.com/report/",
+    // Each lift and run has its own time, in UTC.
+    updated: (text) => {
+      const [latest] = JSON.parse(text)
+        .lifts.flatMap((lift) => [lift, ...lift.runs.map(({ run }) => run)])
+        .map((row) => row.updated_at ?? "")
+        .sort()
+        .reverse();
+      return latest && localDate(new Date(latest), "America/Vancouver");
+    },
+    read(text) {
+      const { lifts, park } = JSON.parse(text),
+        // Several lifts can list the same run.
+        runs = new Map(
+          lifts.flatMap((lift) => lift.runs.map(({ run }) => [run.id, run])),
+        ),
+        trail = (run, more) => ({
+          kind: "trail",
+          name: run.name,
+          ...more,
+          open: word(run.status),
+          groomed: run.grooming === "GROOMED",
+        });
+      return [
+        ...lifts.map((lift) => ({
+          kind: "lift",
+          name: lift.name.replace(/\s*\(.*\)$/, ""),
+          open: word(lift.status),
+        })),
+        ...[...runs.values()].map((run) => trail(run)),
+        ...(park?.name ? [trail(park, { park: true })] : []),
+      ];
+    },
+    snow(_, { snow }) {
+      const report = snow && JSON.parse(snow).MountainReport;
+      return report
+        ? snowfall({
+            base: centimetres(report.MetricAlpineSnowDepth ?? null, "cm"),
+            fresh: centimetres(report.Metric24hours ?? null, "cm"),
+          })
+        : null;
+    },
+  },
+  {
+    slug: "whitewater",
+    name: "Whitewater Ski Resort",
+    // The page has the names, and its script adds the status from this file.
+    url: "https://whitewatermountainresort.com/lift-grooming-status/",
+    also: { status: "https://whitewatermountainresort.com/lifts-json/" },
+    updated: (_, { status }) => status && JSON.parse(status).update_date,
+    read(text, { status }) {
+      const { lifts } = JSON.parse(status);
+      return onPage(text, (page) =>
+        [...page.querySelectorAll("[data-update-run]")].flatMap((mark) => {
+          const { updateLift: group, updateRun: run } = mark.dataset,
+            name =
+              mark.closest("tr")?.querySelector(cell(2)) ??
+              mark
+                .closest(".status__item")
+                ?.querySelector(".status__item__heading");
+          if (!name || group === "nordic_trails") return [];
+          const isLift = group === "terrain",
+            open = word(lifts[group]?.runs[run]?.key);
+          return {
+            kind: isLift ? "lift" : "trail",
+            name: tidy(name.textContent),
+            // Other rows give grooming or avalanche closures. The end of a closure
+            // does not say that the run is open.
+            open: isLift || open === false ? open : null,
+          };
+        }),
+      );
+    },
+    snow: {
+      base: "Base[\\s|]*Snow",
+      fresh: "24 hr[\\s|]*Snow",
+      unit: "cm",
+    },
+  },
+  {
+    slug: "mount-washington-bc",
+    name: "Mount Washington Alpine Resort",
+    url: "https://www.mountwashington.ca/the-mountain/snow-report/",
+    updated: /Updated (\w+ \d+, 20\d\d)/,
+    groups: ["lift", "trail"].map((kind) => ({
+      kind,
+      rows: `.pgri-clist--${kind}s .pgri-clist__row`,
+      name: ".pgri-clist__name",
+      clean: / Snowmaking$/,
+      park: /\bterrain park$/i,
+      open: ".pgri-clist__pill--open",
+      closed: ".pgri-clist__pill--closed",
+    })),
+    snow: {
+      before: true,
+      base: "Base · \\d+m",
+      max: "Mid · \\d+m",
+      fresh: "24 Hours",
       unit: "cm",
     },
   },

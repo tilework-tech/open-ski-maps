@@ -1,0 +1,287 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "kimberley-british-columbia",
+  "slug": "kimberley",
+  "name": "Kimberley Alpine Resort",
+  "region": "East Kootenay",
+  "state": "British Columbia",
+  "country": "CA",
+  "website": "https://skikimberley.com/",
+  "center": [
+    49.6882,
+    -116.0293
+  ],
+  "bounds": [
+    -116.07088,
+    49.66123,
+    -115.98772,
+    49.71517
+  ],
+  "timezone": "America/Edmonton",
+  "projection": {
+    "origin": [
+      49.6882,
+      -116.0293
+    ],
+    "metersPerDegree": [
+      111224.2,
+      72158.4
+    ]
+  },
+  "radius_m": 3000,
+  "elevation": {
+    "summit_m": 1906,
+    "base_m": 1234
+  },
+  "stats": {
+    "lifts": 5,
+    "trails": 72,
+    "vertical_m": 672,
+    "trailLength_km": 63.6,
+    "easy": 17,
+    "intermediate": 22,
+    "advanced": 33,
+    "expert": 0,
+    "glades": 1,
+    "lit": 0,
+    "longestRun_m": 5673
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "https://skikimberley.com/purchase/winter-activities/"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 601,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 1536,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 0.8832
+    }
+  },
+  "areas": [
+    {
+      "name": "Base",
+      "point": [
+        1787,
+        -34
+      ]
+    },
+    {
+      "name": "North Star Mountain",
+      "point": [
+        -329,
+        1012
+      ]
+    },
+    {
+      "name": "Tamarack Ridge",
+      "point": [
+        -165,
+        425
+      ]
+    },
+    {
+      "name": "Black Forest",
+      "point": [
+        -1317,
+        566
+      ]
+    },
+    {
+      "name": "Easter Base",
+      "point": [
+        -510,
+        52
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Kimberley Alpine Resort",
+      "icon": "peak",
+      "target": [
+        -231,
+        105
+      ],
+      "elevation_m": 1651,
+      "eye": [
+        2990,
+        1254,
+        -2723
+      ],
+      "width_m": 3139
+    },
+    {
+      "name": "Polaris Lodge",
+      "icon": "camera",
+      "target": [
+        1654,
+        87
+      ],
+      "eye": [
+        850,
+        520,
+        -774
+      ],
+      "labels": [
+        "172527161",
+        "101303238",
+        "101303240",
+        "258236371"
+      ],
+      "readout": [
+        1787,
+        -34
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        1000,
+        -600
+      ],
+      "eye": [
+        1190,
+        900,
+        -913
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        2,
+        3
+      ],
+      "eye": [
+        0,
+        5233,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 3401
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        49.68311,
+        -116.04755
+      ],
+      "elevation_m": 1906
+    },
+    "base": {
+      "coordinates": [
+        49.68865,
+        -116.00578
+      ],
+      "elevation_m": 1234
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Forest gaps filled from ESA WorldCover 2021 v200",
+      "url": "https://esa-worldcover.org/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Lidar from NRCan HRDEM. Contains information licensed under the Open Government Licence – Canada",
+      "url": "https://open.canada.ca/data/dataset/957782bf-847c-4644-a757-e383c0057995",
+      "license": "OGL-Canada-2.0"
+    },
+    {
+      "text": "Lidar from LidarBC. Contains information licensed under the Open Government Licence – British Columbia",
+      "url": "https://lidar.gov.bc.ca/",
+      "license": "OGL-BC-2.0"
+    },
+    {
+      "text": "Ground from NRCan MRDEM-30. Contains information licensed under the Open Government Licence – Canada",
+      "url": "https://open.canada.ca/data/en/dataset/18752265-bda3-498c-a4ba-9dfe68cb98da",
+      "license": "OGL-Canada-2.0"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS",
+      "url": "https://registry.opendata.aws/terrain-tiles/"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimates. Data Source: Environment and Climate Change Canada and NAV CANADA",
+      "url": "https://eccc-msc.github.io/open-data/en/licence/",
+      "license": "ECCC Data Services End-use Licence"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-30T00:55:29.206Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-29T23:51:52Z",
+    "elevation": [
+      "NRCAN-FHIMP_PICAI_BC_South_East_UTM11_2023-1m 15%",
+      "BC-BC_East_Kootenay_UTM11_2017-1m 2%",
+      "BC-BC_East_Kootenay_UTM11_2016-1m 4%",
+      "bc_082g061_3_1_3_xli1m_utm11_20241007_20241007 3%",
+      "bc_082g061_3_1_1_xli1m_utm11_20241007_20241007 1%",
+      "bc_082g061_3_3_1_xli1m_utm11_20241007_20241007 2%",
+      "bc_082f080_xli1m_utm11_2022 13%",
+      "bc_082g061_xli1m_utm11_2022 0%",
+      "bc_082f070_xli1m_utm11_2022 49%",
+      "bc_082g071_xli1m_utm11_2016 0%",
+      "bc_082f080_xli1m_utm11_2015 0%",
+      "NRCan MRDEM 30 m 12%"
+    ],
+    "warnings": [
+      "1.2% of the forest map comes from ESA WorldCover, because Meta canopy data is missing there",
+      "1 m lidar covers 88% of the map, so some cliff flags are missing"
+    ]
+  },
+  "backcountry": {
+    "available": false,
+    "because": []
+  },
+  "files": {
+    "weather": "weather.json"
+  }
+}

@@ -105,7 +105,7 @@ const isGroomed = (row, mark) =>
  * gives the selectors of its rows and names, and either the element with the
  * status (`status`) or marks that only open and closed rows have (`open`,
  * `closed`). A name in several elements is a list of selectors. `clean` cuts the
- * rest. `groomed` is a mark or a pattern that only groomed runs have. `extra`
+ * rest. `park` is true, or a pattern for the names of terrain parks. `groomed` is a mark or a pattern that only groomed runs have. `extra`
  * holds the texts of the source's other pages.
  */
 export function readStatus(text, source, extra = {}) {
@@ -123,7 +123,9 @@ export function readStatus(text, source, extra = {}) {
         return {
           kind,
           name: title,
-          ...(group.park && { park: true }),
+          ...((group.park instanceof RegExp
+            ? group.park.test(title)
+            : group.park) && { park: true }),
           open: status
             ? HEDGED.test(said(place))
               ? null
@@ -253,10 +255,13 @@ export function readNotes(text, { notes }, extra = {}) {
       : onPage(text, (page) =>
           [...page.querySelectorAll(notes)].map((e) => e.textContent),
         );
-  return found
-    .map(excerpt)
-    .filter((note) => /\p{L}/u.test(note))
-    .slice(0, MOST_NOTES);
+  return (
+    found
+      .map(excerpt)
+      // Some notes are only the address of a picture.
+      .filter((note) => /\p{L}/u.test(note) && !/^https?:\/\/\S+$/.test(note))
+      .slice(0, MOST_NOTES)
+  );
 }
 /** The words of a piece of HTML, with a space where a tag was. */
 export const plainText = (html) =>

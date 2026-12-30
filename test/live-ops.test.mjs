@@ -513,7 +513,12 @@ test("the Boyne feed gives status, grooming, snow and notes", () => {
         ],
       },
     },
-    comments: { comment: [{ text: "<p>Fresh <b>corduroy</b> today.</p>" }] },
+    comments: {
+      comment: [
+        { name: "Events", text: "<p>do not use</p>" },
+        { name: "Comment", text: "<p>Fresh <b>corduroy</b> today.</p>" },
+      ],
+    },
     facilities: {
       areas: {
         area: [
@@ -1393,6 +1398,14 @@ test("a run keeps the open acres, but no zero beside an open run", async () => {
   assert.deepEqual(await today("Open", "0 / 90"), [undefined, undefined]);
 });
 
+test("a note that is only the address of a picture is left out", () => {
+  const notes = (text) => [text];
+  assert.deepEqual(readNotes("https://example.com/a/b-1.png", { notes }), []);
+  assert.deepEqual(
+    readNotes("Alpha is open. See https://example.com/a for more.", { notes }),
+    ["Alpha is open. See https://example.com/a for more."],
+  );
+});
 test("long notes are quoted in part, and end at a sentence", () => {
   const words = "Snow fell all night. ".repeat(40);
   const [note, ...more] = readNotes(`<p>${words}</p>`, { notes: "p" });

@@ -1,0 +1,139 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Mount Washington Alpine Resort",
+  "slug": "mount-washington-bc",
+  "region": "Vancouver Island",
+  "state": "British Columbia",
+  "country": "CA",
+  "center": [
+    49.7508,
+    -125.2982
+  ],
+  "timezone": "America/Vancouver",
+  "website": "https://www.mountwashington.ca/",
+  "lifts": {
+    "66339693": null,
+    "258227602": {
+      "name": "Upper Carpet",
+      "archetype": "carpet"
+    },
+    "258227603": {
+      "name": "Mid Carpet",
+      "archetype": "carpet"
+    },
+    "258227604": {
+      "name": "Lower Carpet",
+      "archetype": "carpet"
+    },
+    "760881077": {
+      "name": "Teaching Carpet",
+      "archetype": "carpet"
+    }
+  },
+  "trails": {
+    "876334345": {
+      "glade": true
+    },
+    "1359467991": {
+      "glade": true
+    },
+    "1447059163": {
+      "glade": true
+    },
+    "1447059733": {
+      "glade": true
+    },
+    "1447059734": {
+      "glade": true
+    },
+    "1447059746": {
+      "glade": true
+    },
+    "1560737315": {
+      "glade": true
+    },
+    "1560743872": {
+      "glade": true
+    },
+    "1597564580": null,
+    "1597564581": null,
+    "1597564582": null,
+    "1597564583": null,
+    "1597564584": null,
+    "1597564585": null,
+    "1597564586": null,
+    "1597564587": null,
+    "1597564588": null,
+    "1597564589": null,
+    "1597564590": null,
+    "1597564591": null,
+    "1597564592": null,
+    "1597564593": null,
+    "1597564594": null,
+    "1597564595": null,
+    "1597564596": null,
+    "1597564597": null,
+    "1597564598": null,
+    "1597564599": null,
+    "1597564600": null,
+    "1597564601": null,
+    "1597564602": null,
+    "1597564603": null,
+    "1597564604": null
+  },
+  "lodges": {
+    "425070735": {
+      "name": "Alpine Lodge",
+      "description": "At the base, beside the Eagle Express and the Whiskey Jack Chair.",
+      "url": "https://www.mountwashington.ca/dining/alpine-cafeteria/"
+    }
+  },
+  "areas": [
+    {
+      "name": "Village",
+      "place": "Alpine Lodge"
+    },
+    {
+      "name": "Mount Washington",
+      "coordinates": [
+        49.75245,
+        -125.29622
+      ]
+    },
+    {
+      "name": "Hawk",
+      "coordinates": [
+        49.75201,
+        -125.30163
+      ]
+    },
+    {
+      "name": "Whiskey Jack",
+      "coordinates": [
+        49.74941,
+        -125.29454
+      ]
+    },
+    {
+      "name": "Sunrise",
+      "coordinates": [
+        49.74623,
+        -125.28709
+      ]
+    },
+    {
+      "name": "Boomerang",
+      "coordinates": [
+        49.76347,
+        -125.29373
+      ]
+    },
+    {
+      "name": "Easy Acres",
+      "coordinates": [
+        49.74247,
+        -125.3089
+      ]
+    }
+  ]
+}

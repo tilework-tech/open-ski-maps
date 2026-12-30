@@ -687,7 +687,8 @@
         "loon",
         "pleasant-mountain",
         "sugarloaf",
-        "sunday-river"
+        "sunday-river",
+        "cypress-mountain"
       ],
       "basis": "The report page is public and robots.txt allows it. The website terms restrict automated reading or reuse. Only facts and a short, credited excerpt are kept.",
       "terms": "https://www.boyneresorts.com/terms-and-conditions",
@@ -711,7 +712,12 @@
     "resorts-of-the-canadian-rockies": {
       "name": "Resorts of the Canadian Rockies",
       "status": "wired",
-      "mountains": ["station-touristique-stoneham", "fernie", "kicking-horse"],
+      "mountains": [
+        "station-touristique-stoneham",
+        "fernie",
+        "kicking-horse",
+        "kimberley"
+      ],
       "basis": "The report page is public and robots.txt allows it. The website terms restrict automated reading or reuse. Only facts and a short, credited excerpt are kept.",
       "terms": "https://skircr.com/legal/privacy-policy/",
       "contact": "https://mont-sainte-anne.com/nous-joindre/"
@@ -2266,6 +2272,37 @@
       "basis": "The resort publishes lift and trail reports without a login. Only status and grooming facts are kept. Website terms restrict commercial reuse.",
       "contact": "https://sierraattahoe.com/contact-us/",
       "terms": "https://sierraattahoe.com/terms-and-conditions/"
+    },
+    "red-mountain": {
+      "name": "RED Mountain Resort",
+      "status": "wired",
+      "mountains": ["red-mountain"],
+      "basis": "robots.txt allows the page. The published terms do not limit automated reading or reuse of the report.",
+      "terms": "https://www.redresort.com/terms-and-conditions/",
+      "contact": "https://www.redresort.com/contact-us/"
+    },
+    "whitewater": {
+      "name": "Whitewater Ski Resort",
+      "status": "wired",
+      "mountains": ["whitewater"],
+      "basis": "The report page is public and robots.txt allows it. The website terms restrict copying and reuse. Only facts are kept. Runs have only a grooming mark, so just the lifts and the avalanche closures have a status.",
+      "terms": "https://whitewatermountainresort.com/terms-of-use/",
+      "contact": "https://whitewatermountainresort.com/contact-us/"
+    },
+    "mount-washington-bc": {
+      "name": "Mount Washington Alpine Resort",
+      "status": "wired",
+      "mountains": ["mount-washington-bc"],
+      "basis": "robots.txt allows the page. The published terms do not limit automated reading or reuse of the report.",
+      "terms": "https://www.mountwashington.ca/policies-terms-and-conditions/",
+      "contact": "https://www.mountwashington.ca/the-mountain/contact/"
+    },
+    "apex-mountain": {
+      "name": "Apex Mountain Resort",
+      "status": "blocked",
+      "mountains": ["apex-mountain"],
+      "basis": "The website refuses an identified program, even for robots.txt.",
+      "contact": "https://apexresort.com/"
     }
   }
 }

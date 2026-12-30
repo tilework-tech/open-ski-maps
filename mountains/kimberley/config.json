@@ -1,0 +1,69 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Kimberley Alpine Resort",
+  "slug": "kimberley",
+  "region": "East Kootenay",
+  "state": "British Columbia",
+  "country": "CA",
+  "center": [
+    49.6882,
+    -116.0293
+  ],
+  "timezone": "America/Edmonton",
+  "website": "https://skikimberley.com/",
+  "lifts": {
+    "101303240": {
+      "name": "Northstar Express"
+    }
+  },
+  "lodges": {
+    "172466345": {
+      "name": "Kootenay Haus",
+      "description": "Near the top of the Northstar Express.",
+      "url": "https://skikimberley.com/purchase/winter-activities/"
+    },
+    "172527161": {
+      "name": "Polaris Lodge",
+      "description": "At the base. It holds the Stemwinder Bar & Grill.",
+      "url": "https://skikimberley.com/discover-kimberley/restaurants/"
+    }
+  },
+  "areas": [
+    {
+      "name": "Base",
+      "place": "Polaris Lodge"
+    },
+    {
+      "name": "North Star Mountain",
+      "coordinates": [
+        49.6791,
+        -116.03386
+      ]
+    },
+    {
+      "name": "Tamarack Ridge",
+      "coordinates": [
+        49.68438,
+        -116.03159
+      ]
+    },
+    {
+      "name": "Black Forest",
+      "coordinates": [
+        49.68311,
+        -116.04755
+      ]
+    },
+    {
+      "name": "Easter Base",
+      "coordinates": [
+        49.68773,
+        -116.03637
+      ]
+    }
+  ],
+  "nightSkiing": {
+    "available": true,
+    "source": "https://skikimberley.com/purchase/winter-activities/"
+  }
+}

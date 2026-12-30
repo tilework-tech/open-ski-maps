@@ -1,0 +1,32 @@
+[
+  {
+    "id": "red-mountain-1",
+    "targetType": "lift",
+    "targetId": "277944989",
+    "title": "Beyond the boundary",
+    "body": "The resort lists its backcountry gates on its safety page. Nobody patrols or controls the ground beyond them, and some slopes lead far from any road. Read the Avalanche Canada forecast at avalanche.ca before you go.",
+    "category": "access",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-30T00:00:00Z"
+  },
+  {
+    "id": "red-mountain-2",
+    "targetType": "lift",
+    "targetId": "101303243",
+    "title": "No touring inside the boundary",
+    "body": "Once the season opens, the resort allows no hiking or touring inside its boundary, during or outside operating hours.",
+    "category": "access",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-30T00:00:00Z"
+  },
+  {
+    "id": "red-mountain-3",
+    "targetType": "trail",
+    "targetId": "876354332",
+    "title": "Mount Kirkup needs the snowcat",
+    "body": "No lift reaches the runs on Mount Kirkup. The resort runs a snowcat there later in the season.",
+    "category": "access",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-30T00:00:00Z"
+  }
+]

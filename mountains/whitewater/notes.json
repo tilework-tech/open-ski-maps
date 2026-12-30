@@ -1,0 +1,32 @@
+[
+  {
+    "id": "whitewater-1",
+    "targetType": "lift",
+    "targetId": "326976587",
+    "title": "Beyond the boundary",
+    "body": "Nobody patrols or controls the ground outside the ski area. The mapped ski tours cross avalanche terrain. Read the Avalanche Canada forecast at avalanche.ca before you go.",
+    "category": "access",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-30T00:00:00Z"
+  },
+  {
+    "id": "whitewater-2",
+    "targetType": "lift",
+    "targetId": "101303225",
+    "title": "No touring inside the boundary",
+    "body": "The resort allows no hiking or ski touring inside its boundary during the season, at any hour. Its safety page shows the uphill route that stays outside.",
+    "category": "access",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-30T00:00:00Z"
+  },
+  {
+    "id": "whitewater-3",
+    "targetType": "lift",
+    "targetId": "1039462415",
+    "title": "Runs without a status",
+    "body": "The resort reports which lifts are open and which runs were groomed. It does not say which runs are open.",
+    "category": "tip",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-30T00:00:00Z"
+  }
+]
