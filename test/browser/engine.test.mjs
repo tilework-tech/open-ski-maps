@@ -6,6 +6,7 @@ import { chromium } from "playwright";
 import { PNG } from "pngjs";
 import { createServer } from "vite";
 import { compile } from "../../pipeline/lib/validate.mjs";
+import { claimCard, pinMemory } from "../../bench/probe.js";
 import { load, slugs } from "../packs.mjs";
 import { createPack } from "../../engine/pack.js";
 import { computed, resort } from "../fixtures/resort.mjs";
@@ -45,6 +46,7 @@ const sizes = {
   phone: { width: 390, height: 844, touch: true },
   relief: { width: 1100, height: 800, options: { renderer: "2d" } },
 };
+// SMOOTH=1 draws smooth edges in every test, as on a graphics card.
 // ONLY=stowe,burke checks some mountains. Every one takes about an hour.
 const chosen = process.env.ONLY?.split(",") ?? slugs;
 const mountains = {
@@ -57,11 +59,25 @@ const mountains = {
   ),
 };
 
-async function openPage(t, { width, height, touch, box }) {
+async function openPage(
+  t,
+  {
+    width,
+    height,
+    touch,
+    box,
+    dpr,
+    motion,
+    memory = 8,
+    card = process.env.SMOOTH,
+  },
+) {
   const page = await browser.newPage({
     viewport: { width, height },
     hasTouch: !!touch,
-    reducedMotion: "reduce",
+    isMobile: !!touch,
+    deviceScaleFactor: dpr,
+    reducedMotion: motion ? "no-preference" : "reduce",
   });
   page.setDefaultTimeout(60000);
   const errors = [];
@@ -70,6 +86,8 @@ async function openPage(t, { width, height, touch, box }) {
     if (m.type() === "error") errors.push(m.text());
   });
   t.after(() => page.close());
+  await page.addInitScript(pinMemory, memory);
+  if (card) await page.addInitScript(claimCard);
   await page.goto(base + "test/browser/page.html");
   await page.waitForFunction(() => window.mountSkiMap);
   if (box)
@@ -196,7 +214,7 @@ for (const [name, { open: decode, source }] of Object.entries(mountains))
         await ui.toggle("All trail lines (incl. closed)");
         await frames();
         if (shut.length) assert.ok(total(await trace()) > before);
-        assert.ok(await $("#fade").isVisible());
+        assert.match(await legend(ui), /Faded = Closed/);
         await ui.toggle("All trail lines (incl. closed)");
       }
 
@@ -257,6 +275,7 @@ for (const [name, { open: decode, source }] of Object.entries(mountains))
       // Weather can be hidden at any time of day
       await ui.set({ time: "Night", weather: "Snow" });
       const report = $("#conditions");
+      await expandReport(ui);
       assert.match(await report.innerText(), /Night[\s\S]*Snow/);
       assert.ok(await $("#snow").isVisible());
       await click("Hide weather");
@@ -264,7 +283,6 @@ for (const [name, { open: decode, source }] of Object.entries(mountains))
       assert.ok(await $("#snow").isHidden());
       await click("Show weather");
       assert.ok(await $("#snow").isVisible());
-      await expandReport(ui);
       const lit = pack.trails.filter((x) => x.lit).length;
       assert.equal(
         /night skiing/i.test(await report.innerText()),
@@ -377,10 +395,10 @@ for (const [name, { open: decode, source }] of Object.entries(mountains))
       if (steep < 0)
         await page.evaluate(() => map.set({ layers: { steepness: true } }));
       else await page.evaluate((i) => map.camera(i), steep);
-      const legend = $("#warnings");
-      assert.ok(await legend.isVisible());
+      const warning = $("#warnings");
+      assert.ok(await warning.isVisible());
       assert.equal(
-        /cliff/i.test(await legend.innerText()),
+        /cliff/i.test(await warning.innerText()),
         pack.mountain.terrain.hazards.cliffs,
       );
       await ui.shot(`${name} ${size} steep`);
@@ -654,6 +672,7 @@ for (const size of ["desktop", "phone"])
       await ui.page.evaluate(() => map.operations(undefined)),
       false,
     );
+    await expandReport(ui);
     assert.match(await panel.innerText(), /out of reach/i);
     assert.equal(await ask.isVisible(), false);
     assert.equal(await ui.page.evaluate(() => map.operations(null)), false);
@@ -688,7 +707,7 @@ for (const size of ["desktop", "phone"])
     await ui.set({ previous: false });
     assert.match(
       await ask.innerText(),
-      /Want live trail updates for this mountain\? Click here\./,
+      /Want live trail updates for this mountain\? Request live data here\./,
     );
     await ask.click();
     assert.match(
@@ -828,6 +847,15 @@ async function expandReport(ui) {
   if ((await toggle.getAttribute("aria-expanded")) === "false")
     await toggle.click();
 }
+/** What the legend says. A phone keeps it in the Layers panel. */
+async function legend(ui) {
+  const key = ui.$("#key");
+  if (await key.isVisible()) return key.innerText();
+  await ui.click("Layers");
+  const text = (await key.isVisible()) ? await key.innerText() : "";
+  await ui.click("Layers");
+  return text;
+}
 
 test("without hourly weather, yesterday shows its one report at any time", async (t) => {
   const ui = await openPage(t, sizes.desktop);
@@ -879,9 +907,17 @@ for (const size of ["desktop", "phone"])
     assert.match(await panel.innerText(), /summit[\s\S]*base[\s\S]*mph/i);
     await toggle.click();
     assert.ok((await panel.boundingBox()).height < full);
-    // The gist stays: the sky, both temperatures and the cue.
-    assert.match(await panel.innerText(), /20°[\s\S]*28°/);
-    assert.match(await panel.innerText(), /likely fresh snow/i);
+    if (phone) {
+      // One line stays: how old it is, the range of temperatures and the sky.
+      const chip = await toggle.innerText();
+      assert.match(chip, /^Snapshot · 20–28°F · [\w ]+$/);
+      assert.ok((await toggle.boundingBox()).height <= 44);
+      assert.doesNotMatch(await panel.innerText(), /likely fresh snow/i);
+    } else {
+      // The gist stays: the sky, both temperatures and the cue.
+      assert.match(await panel.innerText(), /20°[\s\S]*28°/);
+      assert.match(await panel.innerText(), /likely fresh snow/i);
+    }
     await toggle.click();
 
     assert.equal(await reason.isVisible(), false);
@@ -1438,8 +1474,7 @@ for (const [width, height] of [
   test(`every control is large enough to tap on a ${width}×${height} phone`, async (t) => {
     const ui = await openPage(t, { width, height, touch: true });
     const { page } = ui;
-    await page.evaluate(async () => {
-      const raw = resort();
+    await page.evaluate(async (raw) => {
       // More areas than fit side by side.
       raw.mountain.areas = ["Summit", "Village", "North Bowl", "Old Base"].map(
         (name, i) => ({ name, point: [i * 200, 0] }),
@@ -1455,7 +1490,7 @@ for (const [width, height] of [
         home: "/explore",
       });
       await map.ready;
-    });
+    }, computed());
     // Press 21 pixels from the middle in each direction and see what answers.
     const small = () =>
       page.evaluate(() => {
@@ -1472,10 +1507,11 @@ for (const [width, height] of [
             x = left + width / 2,
             y = top + height / 2;
           // A row or card that scrolls may hide part of a button.
-          const scroller = el.closest("#areas, #feature");
+          const scroller = el.closest(".chips, #feature");
           if (scroller) {
             const box = scroller.getBoundingClientRect();
-            if (x + 21 > box.right || y + 21 > box.bottom) continue;
+            if (x + 21 > box.right) continue;
+            if (scroller.id === "feature" && y + 21 > box.bottom) continue;
           }
           for (const [dx, dy] of [
             [-21, 0],
@@ -1496,6 +1532,10 @@ for (const [width, height] of [
         return missed;
       });
     assert.deepEqual(await small(), []);
+    for (const view of ["with", "without"]) {
+      await ui.click("Backcountry");
+      assert.deepEqual(await small(), [], view + " Backcountry");
+    }
     // The header keeps its parts apart and inside the screen.
     const boxes = {};
     for (const s of [".switcher", "#find", "#days", "#backcountry"])
@@ -1529,6 +1569,7 @@ test("panels on a phone stay on the screen and out of each other's way", async (
   assert.ok(size >= 16, size + "px");
   await click("Find");
   await ui.toggle("Steepness Warning");
+  await click("Layers");
   await click("Drop map note");
   const covered = await $("#dropHint").evaluate((hint) => {
     const { left, right, top, bottom } = hint.getBoundingClientRect(),
@@ -1539,6 +1580,419 @@ test("panels on a phone stay on the screen and out of each other's way", async (
   });
   assert.equal(covered, null, "the hint is not covered");
   assert.ok(await $("#warnings").isHidden(), "one message at a time");
+  assert.deepEqual(ui.errors, []);
+});
+
+/**
+ * What covers the map: every visible control and panel. Labels belong to the
+ * map. Returns the share of the map left open, in percent, and which controls
+ * overlap or leave the screen.
+ */
+const layout = (page) =>
+  page.evaluate(async () => {
+    // Labels move out of the way of a control that has just appeared.
+    for (let i = 0; i < 3; i++) await new Promise(requestAnimationFrame);
+    const { shadowRoot } = document.querySelector("#host").firstElementChild,
+      frame = shadowRoot.querySelector("#map").getBoundingClientRect();
+    const boxes = [
+      ".switcher, #find, #camera, #layers, #days, #backcountry, #key",
+      "#conditions, #warnings, #areas, #terrain, #tools > button, #tools > div",
+      ".about, #climate, output, #feature",
+    ]
+      .flatMap((s) => [...shadowRoot.querySelectorAll(s)])
+      .filter((el) => el.checkVisibility({ visibilityProperty: true }))
+      .map((el) => [el.id || el.className || el.tagName, el])
+      .map(([name, el]) => [name, el.getBoundingClientRect()])
+      .filter(([, b]) => b.width && b.height);
+    const problems = [];
+    boxes.forEach(([name, a], i) => {
+      if (
+        a.left < 0 ||
+        a.top < 0 ||
+        a.right > frame.right ||
+        a.bottom > frame.bottom
+      )
+        problems.push(name + " leaves the screen");
+      for (const [other, b] of boxes.slice(i + 1))
+        if (
+          a.left < b.right - 0.5 &&
+          b.left < a.right - 0.5 &&
+          a.top < b.bottom - 0.5 &&
+          b.top < a.bottom - 0.5
+        )
+          problems.push(name + " overlaps " + other);
+    });
+    // Labels that show must not sit under a control either.
+    for (const el of shadowRoot.querySelectorAll("#labels > *")) {
+      if (!el.checkVisibility({ visibilityProperty: true })) continue;
+      const a = el.getBoundingClientRect();
+      for (const [other, b] of boxes)
+        if (
+          a.left < b.right &&
+          b.left < a.right &&
+          a.top < b.bottom &&
+          b.top < a.bottom
+        )
+          problems.push(el.textContent + " is under " + other);
+    }
+    let points = 0,
+      free = 0;
+    for (let y = 1; y < frame.height; y += 3)
+      for (let x = 1; x < frame.width; x += 3) {
+        points++;
+        const covered = boxes.some(
+          ([, b]) => x >= b.left && x < b.right && y >= b.top && y < b.bottom,
+        );
+        // Whatever else answers there covers the map as well.
+        const top = shadowRoot.elementFromPoint(x, y);
+        if (!covered && top?.closest("#map, #labels, #markers")) free++;
+      }
+    return { open: (100 * free) / points, problems };
+  });
+/** A resort with everything that the controls of a phone may have to hold. */
+const mountFull = (ui, options = {}) =>
+  ui.page.evaluate(
+    async ([raw, options]) => {
+      raw.mountain.areas = ["Lincoln Mountain", "Canyon Lodge", "Eagle Lodge"]
+        .concat("Main Lodge")
+        .map((name, i) => ({ name, point: [i * 200 - 300, 0] }));
+      window.map = mountSkiMap(document.querySelector("#host"), raw, {
+        mountains: [
+          { slug: "testberg", name: "The Long Testberg", state: "Imaginary" },
+        ],
+        home: "/explore",
+        // The site offers to share a group on every map.
+        group: {
+          state: () => ({ phase: "idle", members: [], name: "" }),
+          subscribe: () => () => {},
+        },
+        ...options,
+      });
+      await map.ready;
+      map.operations(null);
+    },
+    [computed(), options],
+  );
+for (const [width, height, least] of [
+  [412, 915, 80],
+  [390, 844, 78],
+  // What the browser's own bars leave of a small phone.
+  [360, 640, 70],
+])
+  test(`a ${width}×${height} phone shows the mountain, not the controls`, async (t) => {
+    const ui = await openPage(t, { width, height, touch: true, dpr: 3 }),
+      { page, $, click } = ui;
+    await mountFull(ui);
+    const check = async (name, atLeast) => {
+      await ui.frames();
+      await ui.shot(`open ${width} ${name}`);
+      const { open, problems } = await layout(page);
+      assert.deepEqual(problems, [], name);
+      assert.ok(open >= atLeast, `${name}: ${open.toFixed(1)}% is open`);
+    };
+    await check("today", least);
+    // The legend waits in Layers.
+    assert.ok(await $("#key").isHidden());
+    assert.match(await legend(ui), /Easy[\s\S]*Expert/);
+    await click("Backcountry");
+    await check("backcountry", least);
+    assert.match(await legend(ui), /Expert[\s\S]*Backcountry/);
+    await ui.toggle("Steepness Warning");
+    await check("steepness", least - 7);
+    await ui.toggle("Steepness Warning");
+
+    // What the colors mean, and what nobody has checked, is one tap away.
+    const bar = $("#terrain"),
+      key = page.getByRole("button", { name: "Key", exact: true });
+    assert.doesNotMatch(await bar.innerText(), /patrolled/i);
+    assert.equal(await key.getAttribute("aria-expanded"), "false");
+    await key.tap();
+    assert.equal(await key.getAttribute("aria-expanded"), "true");
+    assert.match(await bar.innerText(), /Hike in, glide out/);
+    assert.match(await bar.innerText(), /not patrolled/i);
+    await check("key", least - 25);
+    await key.tap();
+    assert.doesNotMatch(await bar.innerText(), /patrolled/i);
+
+    await click("Previous Day");
+    await check("previous day", least - 14);
+    await click("Today");
+    await click("Backcountry");
+    assert.deepEqual(ui.errors, []);
+  });
+
+test("every button in a row that scrolls on a phone comes fully into view", async (t) => {
+  const ui = await openPage(t, {
+      width: 412,
+      height: 915,
+      touch: true,
+      dpr: 3,
+    }),
+    { page, $, click } = ui;
+  await mountFull(ui);
+  const hidden = (row) =>
+    $(row).evaluate(async (row) => {
+      const root = row.getRootNode(),
+        faded = () => getComputedStyle(row).maskImage,
+        settle = () =>
+          new Promise((r) =>
+            requestAnimationFrame(() => requestAnimationFrame(() => r())),
+          ),
+        missed = [];
+      row.scrollLeft = 0;
+      await settle();
+      const start = faded();
+      for (const b of row.querySelectorAll("button")) {
+        b.scrollIntoView({ inline: "center", block: "nearest" });
+        await settle();
+        const { left, right, top, bottom } = b.getBoundingClientRect();
+        for (const x of [left + 3, right - 3])
+          if (!b.contains(root.elementFromPoint(x, (top + bottom) / 2)))
+            missed.push(b.textContent);
+      }
+      row.scrollLeft = 1e4;
+      await settle();
+      return { missed, start, end: faded() };
+    });
+  for (const row of ["#areas .chips", "#terrain .chips"]) {
+    if (row.startsWith("#terrain")) await click("Backcountry");
+    const { missed, start, end } = await hidden(row);
+    assert.deepEqual(missed, [], row);
+    // The edge fades on the side where there is more.
+    assert.match(start, /gradient/, row);
+    assert.notEqual(start, end, row);
+  }
+  assert.deepEqual(ui.errors, []);
+});
+
+test("a phone shows elevation and slope for the place that was tapped, until the map moves", async (t) => {
+  const ui = await openPage(t, {
+      width: 390,
+      height: 844,
+      touch: true,
+      dpr: 3,
+    }),
+    { page, $ } = ui;
+  await mountFull(ui);
+  const readout = $("output");
+  assert.ok(await readout.isHidden());
+  await ui.set({ layers: { trails: false, lifts: false, places: false } });
+  await ui.frames();
+  await page.touchscreen.tap(200, 520);
+  await ui.frames();
+  assert.ok(await readout.isVisible());
+  assert.match(await readout.innerText(), /elevation\s*[\d,]+ ft/i);
+  assert.match(await readout.innerText(), /slope\s*\d+°/i);
+  assert.deepEqual((await layout(page)).problems, []);
+  // The ring stays on its place on the mountain when the map turns.
+  const ring = () => $("#cursor").boundingBox(),
+    before = await ring();
+  await ui.click("Face north");
+  await ui.frames();
+  const after = await ring();
+  assert.ok(Math.hypot(after.x - before.x, after.y - before.y) > 20);
+  assert.ok(await readout.isVisible());
+  // A drag puts the place out of mind.
+  const cdp = await page.context().newCDPSession(page);
+  const touch = (type, x) =>
+    cdp.send("Input.dispatchTouchEvent", {
+      type,
+      touchPoints: x === undefined ? [] : [{ x, y: 500 }],
+    });
+  await touch("touchStart", 150);
+  for (const x of [170, 200, 230]) await touch("touchMove", x);
+  await touch("touchEnd");
+  await readout.waitFor({ state: "hidden" });
+  // A chosen run brings it back, beside its card.
+  await page.evaluate(() => map.select("t2"));
+  assert.ok(await readout.isVisible());
+  assert.deepEqual((await layout(page)).problems, []);
+  await page.evaluate(() => map.camera(0));
+  assert.ok(await readout.isHidden());
+  assert.deepEqual(ui.errors, []);
+});
+
+test("a phone needs no zoom buttons on the 3D map, and keeps them on the flat one", async (t) => {
+  for (const [renderer, shows] of [
+    [undefined, false],
+    ["2d", true],
+  ]) {
+    const ui = await openPage(t, sizes.phone);
+    await mountFull(ui, { renderer });
+    const plus = ui.page.getByRole("button", { name: "Zoom in" });
+    assert.equal(await plus.isVisible(), shows, renderer);
+    assert.deepEqual((await layout(ui.page)).problems, []);
+  }
+  // A narrow map on a computer has no fingers.
+  const ui = await openPage(t, { width: 390, height: 844 });
+  await mountFull(ui);
+  assert.ok(await ui.page.getByRole("button", { name: "Zoom in" }).isVisible());
+  assert.deepEqual((await layout(ui.page)).problems, []);
+});
+
+test("a phone turned on its side gets the wide layout and its legend back", async (t) => {
+  const ui = await openPage(t, { width: 390, height: 844, touch: true });
+  await mountFull(ui);
+  assert.ok(await ui.$("#key").isHidden());
+  await ui.page.setViewportSize({ width: 844, height: 390 });
+  await ui.$("#key").waitFor({ state: "visible" });
+  await ui.page.setViewportSize({ width: 390, height: 844 });
+  await ui.$("#key").waitFor({ state: "hidden" });
+  assert.match(await legend(ui), /Expert/);
+  assert.deepEqual(ui.errors, []);
+});
+
+/** How many canvas pixels stand behind each pixel of the page. */
+const density = (ui, id) =>
+  ui.$(id).evaluate((c) => c.width / c.getBoundingClientRect().width);
+
+test("a sharp phone screen gets lines, snow and ground in its own pixels", async (t) => {
+  const ui = await openPage(t, {
+    width: 412,
+    height: 915,
+    touch: true,
+    dpr: 3,
+    motion: true,
+  });
+  await mountFull(ui);
+  await ui.set({ time: "Midday", weather: "Snow" });
+  await ui.frames();
+  assert.equal(await density(ui, "#trace"), 3);
+  assert.ok((await density(ui, "#snow")) >= 2);
+  const ground = await density(ui, "#map");
+  // Three would cost more than twice as many pixels.
+  assert.equal(ground, 2);
+  // The picture that fades out when the light changes is as sharp as the map.
+  await ui.$("#earlier").waitFor({ state: "hidden" });
+  const fading = await ui.page.evaluate(() => {
+    const { shadowRoot } = document.querySelector("#host").firstElementChild,
+      earlier = shadowRoot.querySelector("#earlier");
+    map.set({ time: "Night" });
+    return [earlier.hidden, earlier.width / earlier.clientWidth];
+  });
+  assert.deepEqual(fading, [false, ground]);
+  assert.deepEqual(ui.errors, []);
+});
+
+test("the flat map is sharp on a phone, and a tap finds the place under it", async (t) => {
+  const { width, height } = sizes.phone,
+    ui = await above(t, {
+      ...sizes.phone,
+      dpr: 3,
+      options: { renderer: "2d" },
+    });
+  assert.equal(await density(ui, "#map"), 3);
+  await ui.click("Backcountry");
+  for (const layer of ["trails", "lifts", "places", "routes", "corridors"])
+    await ui.set({ layers: { [layer]: false } });
+  for (const [k, words] of [
+    [-1, /way out\s*hike in first/i],
+    [1, /way out\s*hike out/i],
+  ]) {
+    await ui.page.touchscreen.tap(
+      width / 2 + k * width * 0.3,
+      height / 2 - width * 0.22,
+    );
+    assert.ok(await ui.$("output").isVisible());
+    assert.match(await ui.$("output").innerText(), words);
+  }
+  assert.deepEqual(ui.errors, []);
+});
+
+test("a phone with little memory draws the ground with fewer pixels, and lines as sharp", async (t) => {
+  const phone = { width: 412, height: 915, touch: true, dpr: 3, memory: 2 },
+    ui = await openPage(t, phone);
+  await ui.mount(null);
+  assert.equal(await density(ui, "#map"), 1.5);
+  assert.equal(await density(ui, "#trace"), 3);
+  assert.deepEqual(ui.errors, []);
+});
+
+test("lines keep their place and width on every screen, and only get sharper", async (t) => {
+  /** Rows and columns that the lines reach, and the area they cover. */
+  const drawn = async (dpr) => {
+    const ui = await openPage(t, { width: 390, height: 700, dpr });
+    await ui.mount(null);
+    await ui.set({ layers: { places: false } });
+    // Close up, some lines cross the edge of the picture.
+    await ui.page.evaluate(() => map.camera(1));
+    await ui.frames();
+    return ui.$("#trace").evaluate((c) => {
+      const { width, height } = c,
+        { data } = c.getContext("2d").getImageData(0, 0, width, height),
+        scale = width / 390,
+        out = { scale, left: 1e9, right: 0, top: 1e9, bottom: 0, area: 0 };
+      for (let i = 3; i < data.length; i += 4) {
+        if (!data[i]) continue;
+        out.area += data[i] / 255 / scale ** 2;
+        if (data[i] < 128) continue;
+        const x = (((i - 3) / 4) % width) / scale,
+          y = Math.floor((i - 3) / 4 / width) / scale;
+        out.left = Math.min(out.left, x);
+        out.right = Math.max(out.right, x);
+        out.top = Math.min(out.top, y);
+        out.bottom = Math.max(out.bottom, y);
+      }
+      return out;
+    });
+  };
+  const plain = await drawn(1),
+    sharp = await drawn(3);
+  assert.ok(plain.area > 500, "there are lines");
+  assert.deepEqual([plain.scale, sharp.scale], [1, 3]);
+  for (const side of ["left", "right", "top", "bottom"])
+    assert.ok(
+      Math.abs(plain[side] - sharp[side]) < 1.5,
+      `${side}: ${plain[side]} and ${sharp[side]}`,
+    );
+  assert.ok(Math.abs(sharp.area / plain.area - 1) < 0.04, "the same width");
+});
+
+test("the outline of the terrain is smooth against the sky", async (t) => {
+  const ui = await openPage(t, { width: 900, height: 600, card: true });
+  await ui.page.evaluate(async () => {
+    const raw = resort();
+    Object.assign(raw.mountain.cameras[0], {
+      target: [0, 0],
+      elevation_m: 900,
+      eye: [2600, 60, 1900],
+    });
+    window.map = mountSkiMap(document.querySelector("#host"), raw);
+    await map.ready;
+    map.set({
+      time: "Night",
+      weather: "Clear",
+      layers: { trees: false, places: false, lifts: false, trails: false },
+    });
+  });
+  await groundOnly(ui.page);
+  await ui.frames();
+  const { data, width, height } = await ui.shot("outline");
+  const light = (x, y) => {
+    const i = 4 * (y * width + x);
+    return data[i] + data[i + 1] + data[i + 2];
+  };
+  // On both sides of the hill, dark mountains far away meet a pale sky. A hard
+  // edge steps from one to the other. A smooth one has a tone between them
+  // wherever it crosses a pixel, which is in most columns.
+  let edges = 0,
+    between = 0;
+  for (let x = 0; x < width; x++) {
+    if (Math.abs(x - width / 2) < 200) continue;
+    let y = Math.round(height / 2);
+    while (y < height - 8 && light(x, y) - light(x, y + 3) < 250) y++;
+    if (y === height - 8) continue;
+    edges++;
+    const above = light(x, y - 1),
+      below = light(x, y + 4);
+    const soft = [0, 1, 2, 3].some((k) => {
+      const share = (light(x, y + k) - below) / (above - below);
+      return share > 0.12 && share < 0.88;
+    });
+    if (soft) between++;
+  }
+  assert.ok(edges > 300, edges + " columns show the outline");
+  assert.ok(between > edges * 0.3, `${between} of ${edges} edges are soft`);
   assert.deepEqual(ui.errors, []);
 });
 

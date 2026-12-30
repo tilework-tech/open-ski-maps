@@ -19,6 +19,38 @@ Run nothing else during a speed test, and check for leftover Chrome processes fi
 - `visual-diff.mjs` uses the texture format of this computer. `TEXTURES=phone` checks the format of phones.
 - `visual-diff.mjs` hides two bars of controls. Chrome draws their text in one of two ways, by chance of when the fonts arrive.
 
+## Sharp phones, 30 December 2026
+
+This change makes the map sharp on phones with 3 device pixels per CSS pixel, and smooths edges. It costs time and memory. All numbers come from software rendering. No real phone or graphics card was available.
+
+| Killington, median orbit frame in duel.mjs         | Before |  After |
+| -------------------------------------------------- | -----: | -----: |
+| Mobile, 390×844 at 3 device pixels, 4 rounds       | 615 ms | 728 ms |
+| Desktop, from the smooth edges of the canvas alone | 848 ms | 914 ms |
+
+| Memory on a large mountain, 412×915 at 3 device pixels | Before |   After |
+| ------------------------------------------------------ | -----: | ------: |
+| GPU textures, clear day                                |  28 MB |   36 MB |
+| GPU textures, snowy night                              |  43 MB |   53 MB |
+| GPU samples of the ground                              |      0 |   36 MB |
+| Canvas for lines                                       | 1.5 MB | 13.6 MB |
+| Canvas for snow                                        | 1.5 MB |    6 MB |
+
+The probe cannot see the canvas's own samples. By calculation they take about 48 MB at 4 samples per pixel. On a 1440×900 desktop the textures did not change, and the ground samples take 62 MB.
+
+Findings:
+
+- With 4 samples on the ground, a software-rendered orbit frame went from 631 to 1091 ms in a duel. Software rendering therefore goes without them. Their cost on a graphics card is not measured.
+- Pixel comparisons with older engines now differ on purpose, on dense screens and along edges.
+- [probe.js](probe.js) counts samples as `sampleBytes`. `pinMemory` fixes the memory that the browser reports, because the engine draws with less on small devices. `claimCard` hides the software renderer, so that smooth edges can be tested without a graphics card. `SMOOTH=1` does this for all browser tests.
+
+Tried and dropped:
+
+- **A ratio of up to 2.25 for the ground.** It shows no visible gain over 2 and needs 27% more pixels.
+- **4 samples on phones.** They need 36 MB more. This computer offers no other number, so how smooth 2 samples look is one more thing to check on a phone.
+
+Next: measure on real phones. The list at the end of pass 4 is still open.
+
 ## Pass 5, 29 December 2026
 
 [Pass 5](pass-5/README.md) compares Killington and Vail in Standard and Backcountry on desktop and DPR 3 mobile. GPU buffers fell 7.5–9.7%. Explorer zoom handlers took 42–43% less time. Mountain frame times were mixed. All 20 frozen image pairs matched.
@@ -61,7 +93,7 @@ Findings:
 - A machine's speed drifts by 10% or more between two runs. [duel.mjs](duel.mjs) opens all engines in one browser and lets them take turns, which settles differences of 2 to 3%.
 - Without trail and lift lines, an orbit frame on the simulated phone takes 365 ms instead of 607 in one duel. Without trees it takes 410 ms. `LAYERS` in duel.mjs repeats this.
 
-Queued for pass 5:
+Still to do:
 
 1. **Trail and lift lines in WebGL.** They take about 40% of an orbit frame. It will change their edges a little, so the pixel limit needs a decision first.
 2. **Measure on real devices.** Use an iPhone, a mid-range Android phone and a laptop with a graphics card. Check BC7, EAC, the 16-bit shadow depth, the depth-only framebuffer and both shadow ideas above on each.

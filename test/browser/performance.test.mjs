@@ -9,7 +9,9 @@ import { PNG } from "pngjs";
 import {
   installProbe,
   isError,
+  claimCard,
   pinDate,
+  pinMemory,
   hideUnsteadyText,
   phoneTextures,
 } from "../../bench/probe.js";
@@ -18,6 +20,7 @@ import { load, slugs } from "../packs.mjs";
 import { writePack } from "../../pipeline/lib/files.mjs";
 import { computed, resort } from "../fixtures/resort.mjs";
 
+// SMOOTH=1 runs all of them with smooth edges, as on a graphics card.
 // ONLY=stowe,burke limits these tests to some mountains, as in engine.test.mjs.
 const chosen = process.env.ONLY?.split(",") ?? slugs;
 /**
@@ -54,7 +57,8 @@ async function openPage(
   { init, headers } = {},
 ) {
   const page = await browser.newPage({
-      viewport: size,
+      viewport: { width: size.width, height: size.height },
+      deviceScaleFactor: size.dpr,
       reducedMotion: "reduce",
     }),
     cdp = await page.context().newCDPSession(page),
@@ -65,6 +69,8 @@ async function openPage(
   page.on("pageerror", (e) => errors.push(e.stack));
   page.on("console", (m) => isError(m) && errors.push(m.text()));
   await page.addInitScript(pinDate, Date.UTC(2026, 11, 27, 17));
+  await page.addInitScript(pinMemory, 8);
+  if (process.env.SMOOTH) await page.addInitScript(claimCard);
   await page.addInitScript(installProbe);
   await page.addInitScript(() => {
     const proto = CanvasRenderingContext2D.prototype;
@@ -337,7 +343,7 @@ test("a full-size map keeps its GPU textures small in any light and weather", as
   };
   const clear = await size({ time: "Midday", weather: "Clear" });
   assert.ok(clear > 20, "the probe sees the textures");
-  assert.ok(clear < 48, clear + " MB in clear daylight");
+  assert.ok(clear < 49, clear + " MB in clear daylight");
   const cloudy = await size({ time: "Midday", weather: "Overcast" });
   assert.ok(cloudy < 53.5, cloudy + " MB under clouds");
   // Glowing lights add bloom, and the stars have their own texture.
@@ -346,6 +352,25 @@ test("a full-size map keeps its GPU textures small in any light and weather", as
   const again = await size({ time: "Midday", weather: "Clear" });
   assert.ok(again < clear + 4, "a night sky does not stay in memory");
 });
+
+for (const [screen, size, textures, samples] of [
+  ["computer", { width: 1440, height: 900 }, 61, 63],
+  ["phone", { width: 412, height: 915, dpr: 3 }, 70, 37],
+])
+  test(`smooth edges on a ${screen} stay within their share of graphics memory`, async (t) => {
+    const ui = await openPage(t, size, { init: claimCard });
+    await ui.open(pick("killington"));
+    await ui.set({ time: "Night", weather: "Snow" });
+    await ui.frames(6);
+    const { textureBytes, sampleBytes } = await ui.memory();
+    assert.ok(sampleBytes > 1e6, `${sampleBytes} B of samples`);
+    assert.ok(sampleBytes < samples * 1e6, sampleBytes / 1e6 + " MB");
+    assert.ok(textureBytes < textures * 1e6, textureBytes / 1e6 + " MB");
+    await ui.close();
+    await ui.frames();
+    assert.equal((await ui.memory()).sampleBytes, 0);
+    assert.deepEqual(ui.errors, []);
+  });
 
 // Every browser here asks for less motion, so nothing moves by itself.
 const still = {

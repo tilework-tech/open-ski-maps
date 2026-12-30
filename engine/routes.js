@@ -82,9 +82,9 @@ function teeth(ctx, { count, screen, hidden }, every = 22, size = 9) {
     left -= length;
   }
 }
-function turnBack(ctx, line) {
+function turnBack(ctx, line, view) {
   const { color, width } = routeStyles.cutback;
-  if (!traceLine(ctx, line)) return;
+  if (!traceLine(ctx, line, view)) return;
   stroke(ctx, width + 2.6, "#2b1526", 0.9);
   stroke(ctx, width, color);
   teeth(ctx, line);
@@ -109,11 +109,11 @@ function region(ctx, line, ink, alpha) {
   ctx.fillStyle = ink;
   ctx.fill();
 }
-function outline(ctx, f, line, shut, selected) {
+function outline(ctx, f, line, view, shut, selected) {
   const grade = gradeOf(f),
     ink = shut ? grade.faded : grade.ink;
   region(ctx, line, ink, (shut ? 0.08 : 0.15) + (selected ? 0.1 : 0));
-  if (!traceLine(ctx, line)) return;
+  if (!traceLine(ctx, line, view)) return;
   if (selected) stroke(ctx, 6, "#ffd977", shut ? 0.42 : 0.95);
   stroke(ctx, 2.8, "#fffdfa", shut ? 0.16 : 0.7);
   stroke(ctx, 1.5, ink, shut ? 0.51 : 1);
@@ -130,8 +130,8 @@ function piste(ctx, f, shut, selected, casing = "#fffdfa") {
  * Lamps along a lit run, beneath its line. The line keeps its width on the
  * screen, so from far away it would cover the glow on the ground.
  */
-function lamps(ctx, line, strength) {
-  if (!traceLine(ctx, line)) return;
+function lamps(ctx, line, view, strength) {
+  if (!traceLine(ctx, line, view)) return;
   for (const [width, ink, alpha] of [
     [34, "#ffab4a", 0.13],
     [22, "#ffc06a", 0.24],
@@ -139,8 +139,18 @@ function lamps(ctx, line, strength) {
   ])
     stroke(ctx, width, ink, alpha * strength);
 }
-/** `glow` from 0 to 1 is how much of the lamps' light the lines must draw. */
-export function drawRoutes(ctx, projections, current, state, glow = 0) {
+/**
+ * `glow` from 0 to 1 is how much of the lamps' light the lines must draw. `view`
+ * is the size of the picture, as in `traceLine`.
+ */
+export function drawRoutes(
+  ctx,
+  projections,
+  current,
+  state,
+  glow = 0,
+  view = ctx.canvas,
+) {
   const { ops } = state;
   ctx.save();
   ctx.lineCap = ctx.lineJoin = "round";
@@ -173,7 +183,7 @@ export function drawRoutes(ctx, projections, current, state, glow = 0) {
   }
   const shines = (f, shut) => !!glow && state.style === 3 && f.lit && !shut;
   for (const [f, line, shut] of [...open, ...picked])
-    if (shines(f, shut)) lamps(ctx, line, glow);
+    if (shines(f, shut)) lamps(ctx, line, view, glow);
   for (const pass of [
     faded,
     open,
@@ -185,10 +195,10 @@ export function drawRoutes(ctx, projections, current, state, glow = 0) {
   ])
     for (const [f, line, shut] of pass) {
       if (f.area && f.type === "trail") {
-        outline(ctx, f, line, shut, current === f);
+        outline(ctx, f, line, view, shut, current === f);
         continue;
       }
-      if (!traceLine(ctx, line)) continue;
+      if (!traceLine(ctx, line, view)) continue;
       if (f.type === "trail") {
         const casing = shines(f, shut) ? "#ffd27a" : undefined;
         piste(ctx, f, shut, current === f, casing);
@@ -205,6 +215,6 @@ export function drawRoutes(ctx, projections, current, state, glow = 0) {
     }
   ctx.setLineDash([]);
   for (const [f, line] of projections)
-    if (f.type === "cutback") turnBack(ctx, line);
+    if (f.type === "cutback") turnBack(ctx, line, view);
   ctx.restore();
 }

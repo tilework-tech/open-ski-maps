@@ -87,3 +87,28 @@ test("a line breaks where the ground hides it and far outside the picture", () =
   line.hidden.fill(1);
   assert.ok(!traceLine(ctx, line), "nothing is in view");
 });
+test("on a sharp screen lines keep their place and width, and still end at its edge", () => {
+  // The same picture of 60 by 20, once in three times as many pixels.
+  const [plain, sharp] = [1, 3].map((ratio) => {
+    const line = mapLine([
+        [0, 0, 0],
+        [1, 0, 0],
+        [2, 0, 0],
+      ]),
+      ctx = createCanvas(60 * ratio, 20 * ratio).getContext("2d");
+    line.screen.set([5, 10, 30, 10, 58, 10]);
+    ctx.scale(ratio, ratio);
+    const f = pack.trails.find((f) => f.difficulty === "intermediate"),
+      state = { ops: pack.ops, layers: { trails: true, closed: true } },
+      view = { width: 60, height: 20 };
+    drawRoutes(ctx, new Map([[f, line]]), null, state, 0, view);
+    const { data } = ctx.getImageData(20 * ratio, 0, 1, 20 * ratio);
+    let covered = 0;
+    for (let i = 3; i < data.length; i += 4) covered += data[i] / 255;
+    // Beyond the right edge there is nothing left to stroke.
+    line.screen.set([90, 10, 120, 10, 150, 10]);
+    return { covered: covered / ratio, beyond: traceLine(ctx, line, view) };
+  });
+  assert.ok(Math.abs(plain.covered - sharp.covered) < 0.1);
+  assert.deepEqual([plain.beyond, sharp.beyond], [0, 0]);
+});

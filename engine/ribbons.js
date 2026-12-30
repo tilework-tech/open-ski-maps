@@ -3,7 +3,8 @@ export function remoteness(distance) {
   const t = Math.max(0, Math.min(1, (distance - 550) / 3200));
   return t * t * (3 - 2 * t);
 }
-export function ribbons(ctx, projections, state, distance) {
+/** `ratio` is the scale of `ctx`, which a shadow does not follow by itself. */
+export function ribbons(ctx, projections, state, distance, ratio = 1) {
   const strength = remoteness(distance);
   if (!strength) return;
   ctx.save();
@@ -39,7 +40,7 @@ export function ribbons(ctx, projections, state, distance) {
         y = screen[i * 2 + 1];
       ctx.beginPath();
       ctx.arc(x, y, 3.2 + strength * 1.7, 0, Math.PI * 2);
-      ctx.shadowBlur = shut ? 0 : 7;
+      ctx.shadowBlur = shut ? 0 : 7 * ratio;
       ctx.shadowColor = ink;
       ctx.fillStyle = shut ? "#404557" : ink;
       ctx.fill();

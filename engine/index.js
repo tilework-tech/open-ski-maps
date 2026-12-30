@@ -15,7 +15,7 @@ import { software } from "./software.js";
 import { maskFormat } from "./terrain.js";
 import { MARKS, timeline } from "./timeline.js";
 import { createUi } from "./ui.js";
-import { world } from "./world.js";
+import { roomy, world } from "./world.js";
 
 export { loadPack };
 
@@ -99,7 +99,7 @@ export function mountSkiMap(container, source, options = {}) {
         gl =
           options.renderer === "2d"
             ? null
-            : canvas.getContext("webgl2", { alpha: false, antialias: false });
+            : canvas.getContext("webgl2", { alpha: false, antialias: roomy });
       // Covers a failure before the renderer exists to clean up after itself.
       if (gl) {
         // Without this, a browser that drops the context while files load never
@@ -248,6 +248,11 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
       .join("") +
     '<span id="fade">Faded = Closed</span>' +
     `<span id="offmap"><i style="--ink:${routeStyles.backcountry.color}"></i>Backcountry</span>`;
+  /** A phone has no room for the legend on the map, and keeps it in Layers. */
+  function placeKey() {
+    if (ui.phone()) $("#options").prepend($("#key"));
+    else $("#conditions").before($("#key"));
+  }
   const row = (key, name) =>
     `<label>${name}<input data-layer="${key}" type="checkbox" role="switch"></label>`;
   // Layers with nothing to show would only raise false hopes.
@@ -276,6 +281,7 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
       .map(([key, name]) => row(key, name))
       .join("") +
     '<button id="placeNote" data-icon="drop">Drop map note</button>';
+  placeKey();
   const switches = $$("#options input[data-layer]"),
     standing = pack.trails.some((t) => t.outOfService);
   for (const [key, color] of [
@@ -295,6 +301,7 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
   backcountry.hidden = !parts.length;
   backcountry.onclick = () => {
     state.layers.backcountry = !state.layers.backcountry;
+    explain(false);
     update();
     if (!$("#search").hidden) details.refreshSearch();
   };
@@ -312,6 +319,11 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
   }
   const bar = $("#terrain"),
     chips = [];
+  /** Whether a phone shows what the colors of the Backcountry view mean. */
+  function explain(open) {
+    bar.classList.toggle("explained", open);
+    $("#explain")?.setAttribute("aria-expanded", String(open));
+  }
   if (computed) {
     bar.innerHTML = navigationBar;
     for (const [key, , name] of [
@@ -327,9 +339,11 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
         choose(key, b.getAttribute("aria-pressed") !== "true");
         update();
       };
-      bar.firstElementChild.append(b);
+      $("#terrain .chips").append(b);
       chips.push(b);
     }
+    ui.fadeEdges($("#terrain .chips"));
+    $("#explain").onclick = () => explain(!bar.classList.contains("explained"));
   }
   for (const el of $$("[data-icon]"))
     el.insertAdjacentHTML("afterbegin", icon(el.dataset.icon));
@@ -406,13 +420,14 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
     b.onclick = () => {
       close();
       details.clear();
-      for (const other of $("#areas").children)
+      for (const other of $("#areas .chips").children)
         other.setAttribute("aria-pressed", String(other === b));
       engine.focus(...point, false);
       read(...point);
     };
-    $("#areas").append(b);
+    $("#areas .chips").append(b);
   }
+  ui.fadeEdges($("#areas .chips"));
   $("#areas").hidden = !areas.length;
 
   // Labels
@@ -492,11 +507,15 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
     boxes = null;
   }
   // Cards hide panels on phones, and late fonts resize labels.
-  const resized = new ResizeObserver(() => {
+  const readout = $("output");
+  const resized = new ResizeObserver((entries) => {
+    // Only on a phone do labels make room for the readout.
+    if (!ui.phone() && entries.every((e) => e.target === readout)) return;
     remeasure();
     engine?.redraw?.();
   });
-  for (const el of [weatherPanel, warnings, ...pins]) resized.observe(el);
+  for (const el of [weatherPanel, warnings, bar, readout, ...pins])
+    resized.observe(el);
   cleanups.push(() => resized.disconnect());
   function sizeOf(el) {
     let size = boxes.sizes.get(el);
@@ -514,14 +533,25 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
       warnings.style.top = panel.bottom + 8 + "px";
       boxes = {
         panel,
-        controls: state.layers.backcountry
+        // A phone has controls on every side of a small picture, so nothing
+        // but their real places will do.
+        phone: ui.phone(),
+        controls: ui.phone()
           ? [
-              panel,
-              ui.box($("#key")),
-              ui.box($("#tools")),
-              ui.box(computed ? bar : $("#areas")),
+              ...$$("header > *, nav > *, #tools > *, footer > *"),
+              weatherPanel,
+              warnings,
             ]
-          : [],
+              .map(ui.box)
+              .filter((b) => b.right > b.left)
+          : state.layers.backcountry
+            ? [
+                panel,
+                ui.box($("#key")),
+                ui.box($("#tools")),
+                ui.box(computed ? bar : $("#areas")),
+              ]
+            : [],
         alert: ui.box(warnings),
         w: ui.width(),
         h: ui.height(),
@@ -529,9 +559,17 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
       };
       pins.forEach(sizeOf);
     }
-    const { panel, alert, w, h } = boxes;
+    const { panel, alert, w, h, phone, controls } = boxes;
+    const covered = (left, top, right, bottom) =>
+      controls.some(
+        (b) =>
+          left < b.right + 4 &&
+          right > b.left - 4 &&
+          top < b.bottom + 4 &&
+          bottom > b.top - 4,
+      );
     details.project(projectLine, paths, range, w, h);
-    const occupied = details.markers(project, sizeOf, w, h, boxes.controls),
+    const occupied = details.markers(project, sizeOf, w, h, controls),
       // Labels make room for friends, who do not count as labels.
       guests = friends?.place(view, sizeOf, w, h) ?? [];
     occupied.push(...guests);
@@ -559,8 +597,10 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
         (top < alert.bottom + 4 && x - wid / 2 < alert.right + 4) ||
         x < wid / 2 + 6 ||
         x > w - wid / 2 - 6 ||
-        y > h - (w < 880 ? 165 : 168) ||
-        (x > w - 78 && y > h * 0.3 && y < h * 0.7) ||
+        (phone
+          ? covered(x - wid / 2, top, x + wid / 2, y)
+          : y > h - (w < 880 ? 165 : 168) ||
+            (x > w - 78 && y > h * 0.3 && y < h * 0.7)) ||
         occupied.some(
           ([u, v, b]) =>
             Math.abs(x - u) < (wid + b) / 2 + (w < 700 ? 3 : 12) &&
@@ -623,6 +663,7 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
   $(".close").onclick = () => close();
   canvas.addEventListener("pointerdown", () => {
     close();
+    explain(false);
     canvas.focus({ preventScroll: true });
   });
   // Conditions
@@ -640,10 +681,12 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
         conditions();
       }),
   );
-  $("#veil").onclick = () => {
-    state.layers.weather = !state.layers.weather;
-    conditions(true);
-  };
+  // One beside the time, and one in the report, where a phone keeps it.
+  for (const b of $$(".veil"))
+    b.onclick = () => {
+      state.layers.weather = !state.layers.weather;
+      conditions(true);
+    };
   const scrubber = timeline(ui, (minutes) => {
     state.minutes = minutes;
     conditions(true);
@@ -682,9 +725,7 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
   };
   function dissolve() {
     if (!engine || ui.still() || !earlier.hidden) return;
-    earlier.width = ui.width();
-    earlier.height = ui.height();
-    engine.copy(earlier.getContext("2d"));
+    engine.copy(earlier);
     earlier.hidden = false;
     earlier.style.opacity = 1;
     // Reading a size starts the change from full strength.
@@ -722,9 +763,8 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
     $("#date").textContent = previous
       ? weather.date(state.instant)
       : "Now at the mountain";
-    $("#veil").textContent = state.layers.weather
-      ? "Hide weather"
-      : "Show weather";
+    for (const b of $$(".veil"))
+      b.textContent = state.layers.weather ? "Hide weather" : "Show weather";
     report.render(w, data, live);
     $("#astro").textContent = ["sun", "moon"]
       .map(
@@ -752,7 +792,8 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
   }
   function camera(i) {
     close();
-    for (const b of $("#areas").children) b.removeAttribute("aria-pressed");
+    for (const b of $("#areas .chips").children)
+      b.removeAttribute("aria-pressed");
     const view = cameras[i];
     state.view = i;
     borrow(view);
@@ -844,8 +885,13 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
     if (kind === falling) return;
     falling = kind;
     cancelAnimationFrame(animation);
-    snow.width = ui.width();
-    snow.height = ui.height();
+    // Flakes are soft and never rest, so two pixels are as good as three.
+    const ratio = ui.ratio(2),
+      w = ui.width(),
+      h = ui.height();
+    snow.width = Math.round(w * ratio);
+    snow.height = Math.round(h * ratio);
+    ctx.scale(ratio, ratio);
     const rain = state.sky.precipitation === "rain";
     snow.hidden = !state.sky.precipitation;
     if (snow.hidden) return;
@@ -854,9 +900,7 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
         ? Math.min(205, 32 + wind * 40)
         : 95;
     function frame(time) {
-      const t = time / 1000,
-        w = snow.width,
-        h = snow.height;
+      const t = time / 1000;
       ctx.clearRect(0, 0, w, h);
       ctx.strokeStyle = rain ? "#cde9ff70" : "#fffbfbad";
       ctx.lineCap = "round";
@@ -880,7 +924,8 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
   }
 
   // A size observer also reports the size it starts with. Do not draw it twice.
-  const size = () => ui.width() + "x" + ui.height();
+  // A browser zoom, or a move to another screen, changes only the pixels.
+  const size = () => [ui.width(), ui.height(), ui.ratio()].join("x");
   let drawn = size();
   cleanups.push(() => cancelAnimationFrame(animation));
   borrow(cameras[0]);
@@ -907,16 +952,29 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
   signal.throwIfAborted();
   load.remove();
   for (const el of behind) el.inert = false;
-  const observer = new ResizeObserver(() => {
+  function resize() {
     if (!ui.width() || !ui.height() || drawn === size()) return;
     drawn = size();
     report.fit();
+    placeKey();
     remeasure();
     engine.resize();
     precipitation();
-  });
+  }
+  const observer = new ResizeObserver(resize);
   observer.observe(ui.frame);
   cleanups.push(() => observer.disconnect());
+  // A move to a screen with other pixels can leave the size as it was.
+  (function watchPixels() {
+    matchMedia(`(resolution: ${devicePixelRatio}dppx)`).addEventListener(
+      "change",
+      () => {
+        resize();
+        watchPixels();
+      },
+      { once: true, signal },
+    );
+  })();
 
   if (options.group) {
     friends = people({

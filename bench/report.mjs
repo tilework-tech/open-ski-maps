@@ -55,6 +55,8 @@ export function rows(r) {
       add("JS heap and arrays", d.heap.total, mb);
       add("2D canvas memory", d.gpu.canvasBytes, mb);
       add("GPU textures", d.gpu.textureBytes, mb);
+      // Runs from before the edges were smooth have none.
+      add("GPU samples", d.gpu.sampleBytes ?? 0, mb);
       add("GPU buffers", d.gpu.bufferBytes, mb);
       add("Textures", d.gpu.textures, whole);
       add("Buffers", d.gpu.buffers, whole);
