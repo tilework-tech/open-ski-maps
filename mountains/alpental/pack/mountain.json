@@ -192,13 +192,13 @@
       ],
       "eye": [
         0,
-        2801,
+        3700,
         1
       ],
       "narrow": {
         "scale": 1.25
       },
-      "width_m": 1820
+      "width_m": 2400
     }
   ],
   "weather": {
@@ -259,7 +259,7 @@
     "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
   },
   "generated": {
-    "at": "2026-12-30T05:40:14.164Z",
+    "at": "2026-12-30T06:02:12.590Z",
     "by": "pipeline/build-mountain.mjs",
     "osm": "2026-12-30T05:32:46Z",
     "elevation": [
