@@ -1,4 +1,5 @@
 import type { PostHog } from 'posthog-js-lite'
+import { disconnected } from './offline'
 
 type Properties = Record<string, string | number | boolean>
 
@@ -59,16 +60,37 @@ export function startAnalytics({ key, host }: { key?: string; host?: string }) {
 
   function track(event: string, properties: Properties = {}) {
     if (debug.status()) console.info('[analytics]', event, properties)
-    if (!live) return
+    // What happens on the mountain stays there: nothing waits for the connection to come back.
+    if (!live || disconnected()) return
     if (client) client.capture(event, properties)
     else queue.push([event, properties])
   }
 
   async function load() {
     const { PostHog } = await import('posthog-js-lite')
-    client = new PostHog(key!, {
+    type Property = Parameters<PostHog['getPersistedProperty']>[0]
+    const QUEUE = 'queue' as Property
+    let waiting: unknown = null
+    /**
+     * Sends each event once. The library would keep those that fail, or that are on their way when the
+     * page closes, and send them on a later visit.
+     */
+    class Once extends PostHog {
+      protected shouldRetainBatchOnError() {
+        return false
+      }
+      getPersistedProperty<T>(key: Property): T | undefined {
+        return key === QUEUE ? (waiting as T) : super.getPersistedProperty<T>(key)
+      }
+      setPersistedProperty<T>(key: Property, value: T | null) {
+        if (key === QUEUE) waiting = value
+        else super.setPersistedProperty(key, value)
+      }
+    }
+    client = new Once(key!, {
       host: host || 'https://us.i.posthog.com',
       flushAt: 1,
+      fetchRetryCount: 0,
       personProfiles: 'identified_only',
       preloadFeatureFlags: false,
       before_send(event) {
@@ -85,6 +107,8 @@ export function startAnalytics({ key, host }: { key?: string; host?: string }) {
     queue = []
   }
 
+  // A visit that begins without a connection sends nothing, also later.
+  if (disconnected()) live = false
   track('$pageview')
   if (live) {
     // Blocked storage or an ad blocker makes loading fail. The page must not notice.

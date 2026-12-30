@@ -75,7 +75,7 @@ test('an open map keeps its status through a failed request, drops it when remov
   const shown: unknown[] = [],
     leave = new AbortController()
   const map = { ready: Promise.resolve(), operations: (live: object | null) => shown.push(live) > 0 }
-  keepLive(map, 'burke', leave.signal, read)
+  keepLive(map, 'burke', leave.signal, { reader: read })
   await vi.advanceTimersByTimeAsync(1)
   answer = down
   await vi.advanceTimersByTimeAsync(600000)
@@ -95,14 +95,46 @@ test('status that arrives before the map waits for it, and a map that fails gets
     operations: (live: object | null) => shown.push(live) > 0,
   }
   const leave = new AbortController()
-  keepLive(map, 'burke', leave.signal, read)
+  keepLive(map, 'burke', leave.signal, { reader: read })
   await new Promise((resolve) => setTimeout(resolve, 5))
   expect(shown).toEqual([])
   ready()
   await new Promise((resolve) => setTimeout(resolve, 5))
   expect(shown).toEqual([status])
-  keepLive({ ...map, ready: Promise.reject(new Error('broken')) }, 'burke', leave.signal, read)
+  keepLive({ ...map, ready: Promise.reject(new Error('broken')) }, 'burke', leave.signal, { reader: read })
   await new Promise((resolve) => setTimeout(resolve, 5))
   expect(shown).toHaveLength(1)
+  leave.abort()
+})
+
+test('without a signal the last status stays, is called saved, and no request is made', async () => {
+  vi.useFakeTimers()
+  const { read, asked } = site({ [api]: status, [index]: { mountains: {} } })
+  let online = false
+  const shown: unknown[] = [],
+    leave = new AbortController()
+  const map = {
+    ready: Promise.resolve(),
+    operations: (live?: object | null, how?: { saved: boolean }) => shown.push([live, how?.saved]) > 0,
+  }
+  const kept: object[] = []
+  keepLive(map, 'burke', leave.signal, {
+    reader: read,
+    online: () => online,
+    recall: async () => older,
+    note: (live) => kept.push(live),
+  })
+  await vi.advanceTimersByTimeAsync(1)
+  expect(shown).toEqual([[older, true]])
+  expect(asked).toEqual([])
+  // The signal is back.
+  online = true
+  await vi.advanceTimersByTimeAsync(600000)
+  expect(shown.at(-1)).toEqual([status, false])
+  expect(kept).toEqual([status])
+  online = false
+  await vi.advanceTimersByTimeAsync(600000)
+  expect(shown.at(-1)).toEqual([status, true])
+  expect(asked).toEqual([api])
   leave.abort()
 })

@@ -3,6 +3,7 @@ import { WORLD } from './mercator'
 import { LAND, SEA } from './shade'
 import { MAX_ZOOM, baked, hasLand, parent, tilesFor, type Tile, type View } from './tiles'
 import type { Reply, Request } from './terrain.worker'
+import { disconnected } from './offline'
 
 /** Painted tiles take a megabyte each. */
 const KEEP = 90
@@ -97,7 +98,7 @@ export function basemap(canvas: HTMLCanvasElement, changed: () => void) {
   }
   /** Bring the tiles of a view, the middle first, and drop requests for others. */
   function want(view: View) {
-    const tiles = tilesFor(view, { live }).filter((tile) => baked(tile) || hasLand(tile))
+    const tiles = tilesFor(view, { live, offline: disconnected() }).filter((tile) => baked(tile) || hasLand(tile))
     const ids = new Set(tiles.map(key))
     for (const [id, request] of loading)
       if (request && !ids.has(id)) {
@@ -161,7 +162,7 @@ export function basemap(canvas: HTMLCanvasElement, changed: () => void) {
       loaded.set(id, source)
     }
     // Rather plain land with sharp borders than a blurred picture, when nothing better will come.
-    const waiting = live && misses < BUSY && (moving || loading.size > 0)
+    const waiting = live && !disconnected() && misses < BUSY && (moving || loading.size > 0)
     const plain = !drawn.length || waiting ? 0 : Math.max(0, Math.min(1, Math.log2(stretch) - 1))
     if (plain) {
       land ??= new Path2D(Object.values(outlines.areas).join('') + outlines.mexico)
@@ -180,5 +181,7 @@ export function basemap(canvas: HTMLCanvasElement, changed: () => void) {
       loaded.delete(id)
     }
   }
+  // Sharper tiles come with the connection, and none are asked for without it.
+  for (const event of ['online', 'offline']) window.addEventListener(event, changed)
   return { draw, want }
 }

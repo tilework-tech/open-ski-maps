@@ -574,3 +574,43 @@ test('an address that holds no code is not an invitation', () => {
     expect(visit().now().phase).toBe('idle')
   }
 })
+
+test('a phone without a connection says so before anyone types a name, and asks for nothing', async () => {
+  let online = false
+  vi.spyOn(navigator, 'onLine', 'get').mockImplementation(() => online)
+  const asks = vi.fn(fetch)
+  vi.stubGlobal('fetch', asks)
+  const { group, now } = visit()
+  expect(now()).toMatchObject({ phase: 'idle', offline: true })
+  expect(now().message).toMatch(/connection/i)
+  await group.start('Ada')
+  expect(now()).toMatchObject({ phase: 'idle', offline: true })
+  group.decline()
+  expect(now().message).toMatch(/connection/i)
+  expect(asks).not.toHaveBeenCalled()
+  online = true
+  window.dispatchEvent(new Event('online'))
+  expect(now()).toMatchObject({ offline: false, message: '' })
+  await group.start('Ada')
+  expect(now().phase).toBe('sharing')
+})
+test('a shared group that loses its connection makes no requests until it is back', async () => {
+  let online = true
+  vi.spyOn(navigator, 'onLine', 'get').mockImplementation(() => online)
+  const asks = vi.fn(fetch)
+  vi.stubGlobal('fetch', asks)
+  const { group, now } = visit()
+  await group.start('Ada')
+  await pass(2000)
+  online = false
+  window.dispatchEvent(new Event('offline'))
+  asks.mockClear()
+  await pass(60000)
+  expect(asks).not.toHaveBeenCalled()
+  expect(now()).toMatchObject({ phase: 'sharing', offline: true })
+  expect(now().message).toMatch(/signal/i)
+  online = true
+  window.dispatchEvent(new Event('online'))
+  await until(() => asks.mock.calls.length)
+  await until(() => !now().message.match(/signal/i))
+})

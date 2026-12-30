@@ -26,6 +26,7 @@ Friends share a link and see each other live on a map. Nobody needs an account. 
 - **One browser is in one group.** Leaving, or starting another group, in one tab ends the sharing in the other tabs too.
 - **No GPS:** until the phone has found its position, the panel says so, because nobody sees the visitor yet. Someone who refuses the GPS still sees the others.
 - **No signal:** the last pins stay and get older. The page keeps trying.
+- **Without a connection,** when the device itself knows that it has none, the page makes no requests. Nobody can start or join a group then: the panel says why, and the button is disabled. A group that is already running goes on when the connection returns. My location needs no connection. See [offline maps](offline-maps.md).
 - **No button** appears where the browser has no GPS or the page is not secure.
 
 ## Requests

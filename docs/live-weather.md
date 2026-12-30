@@ -23,7 +23,9 @@ Open-Meteo is not used. Its free service excludes commercial use. Do not add a p
 - **Sky** follows what is falling now, then fog within 300 m of the height of the station that saw it, then clouds. A chance of snow is not snow, and Canadian reports of snow or fog count only within 75 km.
 - **Canadian stations** are ranked for each end of the mountain, with 100 m of height counting as much as 10 km of distance. Only stations of ECCC and NAV CANADA are used, because other networks have terms of their own. Values that failed ECCC's quality checks are dropped.
 
-If a service fails, its data is incomplete, a US forecast is a day old, or Canadian stations have been silent for three hours, the map keeps its dated snapshot and says so. An open map reads the weather again every 15 minutes.
+If a service fails, its data is incomplete, a US forecast is a day old, or Canadian stations have been silent for three hours, the map keeps its dated snapshot and says so. An open map reads the weather again every 15 minutes. If that fails, it keeps the last report and shows when it was read.
+
+A [saved mountain](offline-maps.md) keeps its last report on the device. The map shows it, marked "Saved" with the time when it was read, until a newer one arrives. It has no age limit, but a newer snapshot in the pack replaces it.
 
 ## Previous Day
 
@@ -78,7 +80,7 @@ Nothing below is switched on. It needs approval, and a workflow file that runs o
    aws s3 sync .cache/live/weather "s3://$BUCKET/live/weather" --cache-control "public,max-age=300"
    ```
 
-3. First add `--exclude "live/weather/*"` to the last upload in `deploy.yml`. That step uses `--delete`, so without it every deploy removes the reports. [Lift status](live-feeds.md#publish) needs a similar line.
+3. First add `--exclude "live/weather/*"` to the last upload in `deploy.yml`. That step uses `--delete`, so without it every deploy removes the reports. The step already protects the [history of lift status](../infra/README.md#live-status) this way.
 4. Set `VITE_WEATHER_FEED=/live/weather/` in the build only after the first upload. Until then every map would log a missing file in the browser console.
 
 Two runs an hour send about 12,000 requests a day to ECCC and 34,000 to NWS.

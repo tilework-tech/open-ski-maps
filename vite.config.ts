@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { defineConfig } from 'vite'
+import { offline } from './tools/offline.mjs'
 import { packs } from './tools/packs.mjs'
 import { pages } from './tools/pages.mjs'
 
@@ -29,6 +30,7 @@ export default defineConfig(({ mode }) => ({
     ),
     // An artifact has one page and routes with a hash.
     mode === 'artifact' ? undefined : pages(),
+    offline({ enabled: mode !== 'artifact' }),
   ],
   envDir: '..',
   build: {

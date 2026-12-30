@@ -115,3 +115,23 @@ test('store items respect the size limit, and an incomplete store fails instead 
   const list = await open(artifact)
   await expect(list.whiteface(documents({ missing: items.at(-1).key }))).rejects.toThrow(/terrain/i)
 })
+
+test('the size of each download is known before it starts', async () => {
+  const outDir = join(root, 'sizes'),
+    entry = join(root, 'sizes.js')
+  writeFileSync(entry, 'export { default } from "virtual:pack-sizes"')
+  await build({
+    root,
+    configFile: false,
+    logLevel: 'error',
+    plugins: [packs({ mountains: join(root, 'mountains') })],
+    build: { outDir, lib: { entry, formats: ['es'], fileName: 'entry' } },
+  })
+  const sizes = await open(outDir)
+  expect(Object.keys(sizes).sort()).toEqual([...slugs].sort())
+  for (const slug of slugs) {
+    const folder = join(root, 'mountains', slug, 'pack')
+    const all = readdirSync(folder).reduce((sum, file) => sum + readFileSync(join(folder, file)).length, 0)
+    expect(sizes[slug]).toBe(all)
+  }
+})

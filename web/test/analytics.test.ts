@@ -164,3 +164,56 @@ test('the debug toggle prints events, can be turned off, and is remembered on th
   await openPage()
   expect(window.openSkiAnalytics.status()).toBe(false)
 })
+
+test('what happens without a connection is never sent, not even later', async () => {
+  let online = false
+  vi.spyOn(navigator, 'onLine', 'get').mockImplementation(() => online)
+  visit('https://openskimaps.com/m/killington')
+  const analytics = await openPage()
+  analytics.track('cta_clicked', { cta: 'hero' })
+  await settle()
+  online = true
+  window.dispatchEvent(new Event('online'))
+  await settle()
+  expect(requests).toEqual([])
+  // A later visit starts with nothing left over.
+  await openPage()
+  await vi.waitFor(() => expect(sent).toHaveLength(1))
+  expect(sent[0].event).toBe('$pageview')
+})
+test('an event that fails to arrive is dropped, not tried again or kept', async () => {
+  let failures = 0
+  const working = fetch
+  vi.stubGlobal('fetch', async () => {
+    failures++
+    throw new TypeError('Failed to fetch')
+  })
+  visit('https://openskimaps.com/m/killington')
+  await openPage()
+  await vi.waitFor(() => expect(failures).toBe(1))
+  await new Promise((resolve) => setTimeout(resolve, 3600))
+  expect(failures).toBe(1)
+  vi.stubGlobal('fetch', working)
+  await openPage()
+  await vi.waitFor(() => expect(sent.length).toBeGreaterThan(0))
+  await settle()
+  expect(sent).toHaveLength(1)
+}, 10000)
+
+test('an event that was on its way when the page closed is not kept for a later visit', async () => {
+  const working = fetch
+  let asked = 0
+  vi.stubGlobal('fetch', () => {
+    asked++
+    return new Promise(() => {})
+  })
+  visit('https://openskimaps.com/m/killington')
+  await openPage()
+  await vi.waitFor(() => expect(asked).toBe(1))
+  expect(JSON.stringify({ ...localStorage })).not.toContain('$pageview')
+  vi.stubGlobal('fetch', working)
+  await openPage()
+  await vi.waitFor(() => expect(sent.length).toBeGreaterThan(0))
+  await settle()
+  expect(sent).toHaveLength(1)
+})

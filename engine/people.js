@@ -241,7 +241,7 @@ export function people({ group, pack, ui, details, close, redraw }) {
   }
   /** Shows what the group knows now. */
   function update() {
-    const { phase, members, message: news } = group.state();
+    const { phase, members, message: news, offline } = group.state();
     for (const friend of friends.values())
       if (!members.some((m) => m.memberId === friend.id)) forget(friend);
     for (const m of members) {
@@ -273,7 +273,7 @@ export function people({ group, pack, ui, details, close, redraw }) {
       if (held) heading.focus();
     }
     const submit = panel.querySelector("form .main");
-    if (submit) submit.disabled = phase === "joining";
+    if (submit) submit.disabled = phase === "joining" || !!offline;
     message.textContent = news || said;
     listed();
     opener.setAttribute("aria-pressed", String(phase === "sharing"));

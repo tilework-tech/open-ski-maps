@@ -35,6 +35,8 @@ Some addresses of the Canadian API still answer without a key. Do not use them. 
 
 Nothing is asked until a visitor opens Backcountry on a US map. That takes two requests, about 110 KB compressed for all zones and a few KB for the center. The rating shows before the second answer arrives. An open Backcountry view asks again after 15 minutes, or after 2 if the service failed. The last rating stays until it expires.
 
+A rating is never kept on the device, not even with a [saved mountain](offline-maps.md). A map that opens without a connection has no card, and the Backcountry bar, where the map has computed navigation, says that no forecast is shown.
+
 The map layer also marks zones under an avalanche warning. The card does not show that mark yet.
 
 On an upright phone the card shows the rating, the bands and the link. A tap on Key adds the center and the issue and expiry times.

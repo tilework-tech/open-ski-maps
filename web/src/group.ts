@@ -1,4 +1,5 @@
 import type { Group, GroupMember, GroupState } from '../../engine/index.js'
+import { disconnected } from './offline'
 
 /** Friends see each other move about this often, in ms. */
 const PACE = 13000
@@ -17,6 +18,7 @@ const ENDED = 'This group has ended. Start a new one.'
 const FULL = 'This group is full. You see the others, but they cannot see you.'
 const NO_SIGNAL = 'No signal. Trying again…'
 const REFUSED = 'Your position could not be shared. You still see the others.'
+const NO_CONNECTION = 'Group sharing needs a connection. My location works without one.'
 const NO_NAME = 'Please enter a name.'
 const STILL_THERE = 'You left, but without signal your last position can stay visible for up to 30 minutes.'
 /** What the visitor should know about the GPS. Until it works, nobody sees them. */
@@ -127,7 +129,14 @@ export function createGroup({ slug, signal }: { slug: string; signal: AbortSigna
     sending: Promise<void> | undefined,
     /** Counts the visitor's decisions, so that a late answer cannot undo a newer one. */
     decision = 0
-  let state: GroupState = { phase: 'idle', name: recall()?.name ?? '', link: null, message: '', members: [] }
+  let state: GroupState = {
+    phase: 'idle',
+    name: recall()?.name ?? '',
+    link: null,
+    message: disconnected() ? NO_CONNECTION : '',
+    offline: disconnected(),
+    members: [],
+  }
 
   function tell(change: Partial<GroupState>) {
     state = { ...state, ...change }
@@ -203,6 +212,12 @@ export function createGroup({ slug, signal }: { slug: string; signal: AbortSigna
   function exchange() {
     if (busy || !me || signal.aborted || document.visibilityState === 'hidden') return busy
     clearTimeout(timer)
+    if (disconnected()) {
+      // The `online` event goes on from here.
+      trouble = NO_SIGNAL
+      warn()
+      return
+    }
     const mine = me
     // Some phones stop reporting after they were locked. A new watch wakes them.
     if (Date.now() - Math.max(watchedSince, fix?.at ?? 0) > QUIET_GPS) listen()
@@ -241,13 +256,14 @@ export function createGroup({ slug, signal }: { slug: string; signal: AbortSigna
     if (me && !replaced()) remember({ name: me.name })
     me = fix = undefined
     address('')
-    tell({ phase: 'idle', link: null, message, members: [] })
+    tell({ phase: 'idle', link: null, message: message || (disconnected() ? NO_CONNECTION : ''), members: [] })
   }
   async function leave() {
     const mine = me,
       last = sending
     stop()
     if (!mine) return
+    if (disconnected()) return tell({ message: STILL_THERE })
     const mark = decision
     // This must also arrive when the visitor closes the map next, so it ignores the signal.
     const remove = () => request('DELETE', `/${mine.room}/members/${mine.member}`, { token: mine.token, keepalive: true })
@@ -265,6 +281,7 @@ export function createGroup({ slug, signal }: { slug: string; signal: AbortSigna
   async function ask(typed: string, back: 'idle' | 'invited', enter: () => Promise<{ room: string; members: GroupMember[] }>) {
     const name = typed.trim(),
       mine = ++decision
+    if (disconnected()) return tell({ message: NO_CONNECTION })
     if (!isName(name)) return tell({ message: NO_NAME })
     remember({ ...recall(), name })
     tell({ phase: 'joining', name, message: '' })
@@ -291,7 +308,14 @@ export function createGroup({ slug, signal }: { slug: string; signal: AbortSigna
     void exchange()
   }
   document.addEventListener('visibilitychange', wake, { signal })
-  window.addEventListener('online', () => void exchange(), { signal })
+  function connection() {
+    const offline = disconnected()
+    if (me) {
+      tell({ offline })
+      void exchange()
+    } else tell({ offline, message: offline ? NO_CONNECTION : state.message === NO_CONNECTION ? '' : state.message })
+  }
+  for (const event of ['online', 'offline']) window.addEventListener(event, connection, { signal })
   window.addEventListener('storage', () => replaced() && void leave(), { signal })
   signal.addEventListener('abort', () => {
     rest()

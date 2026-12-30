@@ -168,7 +168,8 @@ nav {
 }
 button svg,
 .metric svg,
-.label svg {
+.label svg,
+#keep strong svg {
   width: 19px;
   height: 19px;
   stroke: currentColor;
@@ -1429,6 +1430,56 @@ a[role="button"] {
   color: #bdc7dc;
   font-size: 11px;
   margin: 5px 10px 10px;
+}
+#keep {
+  margin: 4px 0 8px;
+  padding: 4px;
+  border: var(--edge);
+  border-radius: 12px;
+}
+#keep button {
+  width: 100%;
+  min-height: 44px;
+  padding: 9px 10px;
+  gap: 10px;
+  justify-content: flex-start;
+  font-size: 14px;
+  border-radius: 9px;
+}
+#keep button[aria-disabled="true"] {
+  color: #fff9;
+  background: none;
+  cursor: default;
+}
+#keep strong {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 10px 2px;
+  font-size: 14px;
+  color: #8fe3c0;
+}
+#keep:focus {
+  outline: none;
+}
+#keep em {
+  margin-left: auto;
+  color: #bdc7dc;
+  font: 500 11px var(--mono);
+}
+#keep progress {
+  display: block;
+  width: calc(100% - 20px);
+  height: 5px;
+  margin: 2px 10px 6px;
+  accent-color: var(--gold);
+}
+#keep #dropMap {
+  color: #ffb3bd;
+}
+#options #keep p {
+  margin: 4px 10px 6px;
+  line-height: 1.45;
 }
 #placeNote {
   border-top: var(--edge);

@@ -25,7 +25,15 @@ Public, MIT-licensed 3D ski maps. [README.md](README.md) lists folders and comma
 
 - [docs/group-sharing.md](docs/group-sharing.md) explains how friends see each other on a map. Never log or track names, codes or positions, and never add backups of the table.
 - Names and colors come from other people. Treat them as untrusted.
-- `/api/group/*` runs `infra/group-share-lambda/`. It never answers 403 or 404 either. The `deploy` workflow does not publish it yet.
+- `/api/group/*` runs `infra/group-share-lambda/`. It never answers 403 or 404 either.
+
+## Offline maps
+
+- [docs/offline-maps.md](docs/offline-maps.md) explains how a saved mountain opens without a connection.
+- The service worker never touches `/api/*`, `/live/*` or other sites. It never deletes a saved mountain.
+- Saved weather and status always show the time when they were read. Saved status follows the same age rules as live status. Never keep an avalanche forecast on the device.
+- `OFFLINE` in `web/src/tiles.ts` and the relief level in `tools/offline.mjs` must match.
+- Never cache `sw.js` as immutable.
 
 ## Engine and packs
 
@@ -45,6 +53,7 @@ Public, MIT-licensed 3D ski maps. [README.md](README.md) lists folders and comma
 
 - `web/src/analytics.ts` sends events only from `openskimaps.com` and `www.openskimaps.com`, and only when the build has `VITE_POSTHOG_KEY`. Keep both conditions.
 - Events carry no personal data. Page addresses keep only `utm_*` parameters, referrers keep only their origin, and the IP address is replaced.
+- Events without a connection are dropped. Never store them or send them later.
 - Add an event by putting `data-cta` on a link, or by calling `track`.
 - In the browser console, `openSkiAnalytics.enable()` prints events. `disable()` stops, and `status()` reports the setting. It never changes what is sent.
 

@@ -2932,6 +2932,78 @@ test("Escape closes a panel and gives the keyboard back to its button", async (t
   assert.deepEqual(ui.errors, []);
 });
 
+test("a report that was kept says when, and one from another day is not shown", async (t) => {
+  const ui = await openPage(t, sizes.desktop);
+  const { page, $ } = ui;
+  const HOUR = 3600000,
+    now = Date.parse("2026-12-27T15:20:00Z");
+  await mountHistory(
+    ui,
+    {},
+    {
+      savedWeather: {
+        at: now - HOUR / 12,
+        value: {
+          today: {
+            time: new Date(now - HOUR / 12).toISOString(),
+            cloud: 90,
+            snowing: false,
+            wet: false,
+            fog: false,
+            summit: { temp: 11, wind: 12, snow: 3, low: 5, high: 15 },
+            base: { temp: 21, wind: 4, snow: 1, low: 15, high: 25 },
+          },
+          previous: {
+            time: new Date(now - 24 * HOUR).toISOString(),
+            cloud: 90,
+            snowing: false,
+            wet: false,
+            fog: false,
+            summit: { temp: 11, wind: 12, snow: 3, low: 5, high: 15 },
+            base: { temp: 21, wind: 4, snow: 1, low: 15, high: 25 },
+          },
+        },
+      },
+    },
+  );
+  assert.match(await $("#conditions .stamp").innerText(), /^Saved .*\d:\d\d/);
+  assert.match(await $("#readings").innerText(), /11°F/);
+  const shown = await page.evaluate(
+    (at) =>
+      map.operations(
+        {
+          fetchedAt: new Date(at).toISOString(),
+          source: "Testers",
+          today: { lifts: {}, closedTrails: [], unreportedTrails: [] },
+        },
+        { saved: true },
+      ),
+    now - 30 * HOUR,
+  );
+  assert.equal(shown, false);
+  assert.match(await $("#ask").innerText(), /saved .* report is too old/);
+  assert.doesNotMatch(await $("#stats").innerText(), /open/);
+  assert.deepEqual(ui.errors, []);
+});
+
+test("the folded line never shows a kept trail count without its time", async (t) => {
+  const ui = await openPage(t, sizes.phone);
+  await mountHistory(ui);
+  await ui.page.evaluate(() =>
+    map.operations(
+      {
+        fetchedAt: "2026-12-27T13:05:00Z",
+        source: "Testers",
+        today: { lifts: {}, closedTrails: [], unreportedTrails: [] },
+      },
+      { saved: true },
+    ),
+  );
+  const line = await ui.$("#chip").innerText();
+  assert.match(line, /trails · Saved \d+:05/);
+  assert.deepEqual(ui.errors, []);
+});
+
 /** Draw what `build` makes in the page, and return the pixels. */
 async function drawn(t, build) {
   const ui = await openPage(t, { width: 400, height: 300 });

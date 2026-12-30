@@ -68,7 +68,10 @@
         </div>
         <div class="scope">
           <div id="regions" role="group" aria-label="Regions"></div>
-          <p id="live-count" aria-live="polite"></p>
+          <div class="counts">
+            <button id="offline-maps" hidden></button>
+            <p id="live-count" aria-live="polite"></p>
+          </div>
         </div>
         <div id="atlas" role="region" aria-label="Regional map" tabindex="0">
           <canvas id="relief" aria-hidden="true"></canvas>
@@ -100,6 +103,7 @@
             </select>
             <label><input type="checkbox" id="glades" />Glades / Backcountry</label>
             <label><input type="checkbox" id="night" />Night skiing</label>
+            <label hidden><input type="checkbox" id="kept" />Saved offline</label>
             <span id="result" aria-live="polite"></span>
           </div>
           <div class="scroll">

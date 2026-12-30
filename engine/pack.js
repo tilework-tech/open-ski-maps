@@ -167,6 +167,19 @@ function check(mountain) {
     );
 }
 
+/** The optional layers that a pack holds. */
+const extras = ({ files = {} }) =>
+  Object.keys(OPTIONAL)
+    // Samples are for people who edit a pack. The map shows only reports.
+    .filter((name) => files[name] && !/\.sample\./.test(files[name]));
+/** Every file that `readFiles` asks for, by name, for hosts that keep a copy. */
+export const packFiles = (mountain) => [
+  "mountain.json",
+  ...LAYERS.map((name) => name + ".json"),
+  ...extras(mountain).map((name) => safeFile(mountain.files[name])),
+  ...Object.values(mountain.terrain).map((grid) => safeFile(grid.file)),
+];
+
 /** Read a pack from its folder URL, its mountain.json URL, or an object. */
 export const loadPack = async (source, options) =>
   createPack(await readFiles(source, options));
@@ -194,7 +207,7 @@ export async function readFiles(source, { signal, fetch: get = fetch } = {}) {
   }
   const mountain = await read("mountain.json");
   check(mountain);
-  const { files = {}, terrain } = mountain;
+  const { terrain } = mountain;
   const entries = async (list) =>
     Object.fromEntries(
       await Promise.all(list.map(async ([key, job]) => [key, await job])),
@@ -202,10 +215,7 @@ export async function readFiles(source, { signal, fetch: get = fetch } = {}) {
   const [layers, grids] = await Promise.all([
     entries([
       ...LAYERS.map((name) => [name, read(name + ".json")]),
-      ...Object.keys(OPTIONAL)
-        // Samples are for people who edit a pack. The map shows only reports.
-        .filter((name) => files[name] && !/\.sample\./.test(files[name]))
-        .map((name) => [name, read(files[name])]),
+      ...extras(mountain).map((name) => [name, read(mountain.files[name])]),
     ]),
     entries(
       Object.entries(terrain).map(([name, grid]) => [

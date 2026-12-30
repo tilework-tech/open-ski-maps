@@ -9,9 +9,17 @@ import { icon } from "./icons.js";
 import { inspection } from "./inspect.js";
 import { tracker, visitor } from "./location.js";
 import { people } from "./people.js";
-import { EXAGGERATION, loadPack, outlinePack, readFiles } from "./pack.js";
+import {
+  EXAGGERATION,
+  loadPack,
+  outlinePack,
+  packFiles,
+  readFiles,
+  usableWeather,
+} from "./pack.js";
 import { random } from "./random.js";
 import { gladeStyle, grades, routeGroup, routeStyles } from "./routes.js";
+import { offlineControl } from "./offline.js";
 import { navigationBar, navigationParts, wayOut } from "./sidecountry.js";
 import { weatherReport } from "./report.js";
 import { software } from "./software.js";
@@ -20,7 +28,7 @@ import { MARKS, timeline } from "./timeline.js";
 import { createUi } from "./ui.js";
 import { roomy, world } from "./world.js";
 
-export { loadPack };
+export { loadPack, packFiles };
 
 // A host, a test or a screenshot may fix the light and the sky with `set`.
 // Visitors see the real ones.
@@ -158,9 +166,10 @@ export function mountSkiMap(container, source, options = {}) {
     /**
      * Show live lift and trail status, as docs/live-feeds.md describes it. Null
      * says that there is none. That, and status that is malformed or old, leaves
-     * a map without any. Returns whether the map shows live status.
+     * a map without any. `how.saved` says that the host kept it from an earlier
+     * request. Returns whether the map shows live status.
      */
-    operations: (live) => map?.operations(live) ?? false,
+    operations: (live, how) => map?.operations(live, how) ?? false,
   };
 }
 
@@ -205,7 +214,20 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
     fog: false,
   };
   let data = pack.weather ?? { today: unknown, previous: null },
-    live = false;
+    live = false,
+    /** When the weather was read from its service, or null for the pack's own. */
+    readAt = null;
+  const { savedWeather: saved } = options;
+  if (
+    usableWeather(saved?.value) &&
+    !(
+      Date.parse(data.today.time) > Date.parse(saved.value.today.time) &&
+      pack.weather
+    )
+  ) {
+    data = saved.value;
+    readAt = saved.at;
+  }
   const sky = weather.atmosphere(new Date(), data.today);
   const state = {
     ops,
@@ -277,6 +299,7 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
     parts = [...mapped, ...guides];
   $("#options").innerHTML =
     legend +
+    (options.offline ? offlineControl.markup : "") +
     (routes.length || parts.length
       ? "<small>Off-Map &amp; Backcountry</small>" +
         parts.map(([key, name]) => row(key, name)).join("") +
@@ -290,6 +313,8 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
       .map(([key, name]) => row(key, name))
       .join("") +
     '<button id="placeNote" data-icon="drop">Drop map note</button>';
+  if (options.offline)
+    offlineControl(options.offline, ui, (at) => weather.label(at));
   const switches = $$("#options input[data-layer]"),
     standing = pack.trails.some((t) => t.outOfService);
   for (const [key, color] of [
@@ -813,7 +838,7 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
       : "Now at the mountain";
     for (const b of $$(".veil"))
       b.textContent = state.layers.weather ? "Hide weather" : "Show weather";
-    report.render(w, data, live);
+    report.render(w, data, live, readAt);
     $("#astro").textContent = ["sun", "moon"]
       .map(
         (k, i) =>
@@ -1077,13 +1102,15 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
     if (options.group.state().phase === "invited") close("people");
   }
 
-  let lastStatus;
-  function showStatus(status) {
+  let lastStatus, lastHow;
+  function showStatus(status, how) {
     lastStatus = status;
+    lastHow = how;
     const was = ops.fetchedAt,
       now = ops.use(status, new Date(), weather.day);
     report.answered(
       status === undefined ? "unreachable" : status ? "old" : "none",
+      !!how?.saved,
     );
     if (ops.fetchedAt !== was) statusHelp();
     offerDays();
@@ -1093,19 +1120,23 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
   }
   const timers = [
     setInterval(() => {
-      if (ops.expired(new Date(), weather.day)) showStatus(lastStatus);
+      if (ops.expired(new Date(), weather.day)) showStatus(lastStatus, lastHow);
       else if (state.auto && !state.previous) conditions(true);
     }, 60000),
   ];
   if (options.liveWeather && mountain.weather) {
     const refresh = async () => {
       try {
+        // A device that knows it is offline would only fill its log with errors.
+        if (navigator.onLine === false) throw new Error("No connection");
         data = await weather.fetchWeather({
           signal,
           fetch: options.fetch,
           feed: options.weatherFeed,
         });
         live = true;
+        readAt = Date.now();
+        options.onWeather?.(data);
         offerDays();
       } catch {
         // Keep the last good report and stop calling it live.
@@ -1115,6 +1146,16 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
     };
     refresh();
     timers.push(setInterval(refresh, REFRESH));
+    for (const event of ["online", "offline"])
+      window.addEventListener(
+        event,
+        () => {
+          // Ask for the avalanche forecast again too.
+          asked = 0;
+          refresh();
+        },
+        { signal },
+      );
   }
   cleanups.push(() => timers.forEach(clearInterval));
   return {

@@ -1,4 +1,5 @@
 import { selectMountains, type Filters, type SortKey } from './explorer'
+import type { Keeper } from './offline'
 import { MountainRegistry, statuses, type Mountain } from './registry'
 
 export const feet = (m: Mountain) => m.vertical.toLocaleString('en-US') + ' ft'
@@ -13,8 +14,10 @@ const columns: Record<SortKey, string> = {
   glades: 'Glades / Backcountry',
   night: 'Night skiing',
 }
-export function directory(root: HTMLElement, choose: (m: Mountain) => void, clear: () => void) {
+export function directory(root: HTMLElement, choose: (m: Mountain) => void, clear: () => void, keeper?: Keeper) {
   const filters: Filters = { sort: 'name' }
+  const saved = root.querySelector<HTMLInputElement>('#kept')!
+  saved.parentElement!.hidden = !keeper
   const search = root.querySelector('input')!,
     select = root.querySelector('select')!,
     body = root.querySelector('tbody')!
@@ -38,7 +41,7 @@ export function directory(root: HTMLElement, choose: (m: Mountain) => void, clea
       th.setAttribute('aria-sort', active ? (filters.descending ? 'descending' : 'ascending') : 'none')
       th.querySelector('span')!.textContent = active ? (filters.descending ? '↓' : '↑') : '↕'
     })
-    const results = selectMountains(MountainRegistry, filters)
+    const results = selectMountains(MountainRegistry, filters).filter((m) => !saved.checked || keeper?.get(m.slug))
     root.querySelector('#result')!.textContent = results.length + ' of ' + MountainRegistry.length
     root.querySelector<HTMLElement>('#empty')!.hidden = !!results.length
     body.replaceChildren(
@@ -55,7 +58,7 @@ export function directory(root: HTMLElement, choose: (m: Mountain) => void, clea
           m.night ? 'Yes' : '—',
         ])
           row.insertCell().textContent = String(value)
-        row.cells[2].innerHTML = badge(m)
+        row.cells[2].innerHTML = badge(m) + (keeper?.get(m.slug) ? ' <span class="status kept">Saved offline</span>' : '')
         const b = document.createElement('button')
         b.textContent = m.name
         row.cells[0].replaceChildren(b)
@@ -79,6 +82,10 @@ export function directory(root: HTMLElement, choose: (m: Mountain) => void, clea
       render()
     }
   }
+  saved.onchange = render
+  keeper?.onChange(() => {
+    if (!root.hidden) render()
+  })
   root.querySelector<HTMLButtonElement>('#empty button')!.onclick = () => {
     select.value = search.value = ''
     for (const box of root.querySelectorAll<HTMLInputElement>('[type=checkbox]')) box.checked = false
