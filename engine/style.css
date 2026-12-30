@@ -3096,7 +3096,7 @@ a[role="button"] {
     padding: 0;
     border-radius: 19px;
   }
-  /* Without its reason, a map of dotted lines would look broken. */
+  /* The lines look as usual on a day without any status, so say so here too. */
   .folded > :not(#fold, #unrecorded) {
     display: none;
   }

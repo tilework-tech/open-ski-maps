@@ -1,4 +1,4 @@
-import { DOTS, traceLine } from "./lines.js";
+import { traceLine } from "./lines.js";
 
 export const grades = {
   easy: { symbol: "●", label: "Easy", ink: "#00a255", faded: "#438567" },
@@ -50,7 +50,12 @@ export const routeStyles = {
     dash: [11, 5],
     width: 2.6,
   },
-  approach: { label: "Way up on foot", color: "#dcaeff", width: 2.2 },
+  approach: {
+    label: "Way up on foot",
+    color: "#dcaeff",
+    dash: [0.1, 7.5],
+    width: 2.2,
+  },
   cutback: { label: "Cut-back line", color: "#ff4a5e", width: 3.2 },
 };
 /** Trees beside a glade, so that it never reads as a cut run. */
@@ -118,45 +123,35 @@ function region(ctx, line, ink, alpha) {
   ctx.fillStyle = ink;
   ctx.fill();
 }
-function outline(ctx, f, line, view, [shut, unsure], selected) {
+function outline(ctx, f, line, view, shut, selected) {
   const grade = gradeOf(f),
     ink = shut ? grade.faded : grade.ink;
   region(ctx, line, ink, (shut ? 0.08 : 0.15) + (selected ? 0.1 : 0));
   if (!traceLine(ctx, line, view)) return;
-  if (unsure) ctx.setLineDash(DOTS);
   if (selected) stroke(ctx, 6, "#ffd977", shut ? 0.42 : 0.95);
   stroke(ctx, 2.8, "#fffdfa", shut ? 0.16 : 0.7);
-  if (f.glade && !unsure) dashes(ctx);
+  if (f.glade) dashes(ctx);
   stroke(ctx, 1.5, ink, shut ? 0.51 : 1);
   ctx.setLineDash([]);
   ctx.lineCap = "round";
-  if (f.glade) trees(ctx, line, view, shut || unsure);
+  if (f.glade) trees(ctx, line, view, shut);
 }
 /** A glade has a broken line. Round ends would close its gaps. */
 function dashes(ctx) {
   ctx.setLineDash(gladeStyle.dash);
   ctx.lineCap = "butt";
 }
-function piste(
-  ctx,
-  f,
-  line,
-  view,
-  [shut, unsure],
-  selected,
-  casing = "#fffdfa",
-) {
+function piste(ctx, f, line, view, shut, selected, casing = "#fffdfa") {
   const grade = gradeOf(f);
-  if (unsure) ctx.setLineDash(DOTS);
   const width = (grade.double ? 4.3 : 2.7) + (selected ? 1.8 : 0);
   if (selected) stroke(ctx, width + 5, "#ffd977", shut ? 0.42 : 0.95);
   stroke(ctx, width + 1.8, casing, shut ? 0.16 : 0.85);
-  if (f.glade && !unsure) dashes(ctx);
+  if (f.glade) dashes(ctx);
   stroke(ctx, width, shut ? grade.faded : grade.ink, shut ? 0.51 : 1);
   if (grade.double) stroke(ctx, 1.05, "#fffcf1", shut ? 0.34 : 0.93);
   ctx.setLineDash([]);
   ctx.lineCap = "round";
-  if (f.glade) trees(ctx, line, view, shut || unsure);
+  if (f.glade) trees(ctx, line, view, shut);
 }
 /** The outline of a small conifer that stands on a point of the screen. */
 function conifer(ctx, x, y) {
@@ -259,12 +254,7 @@ export function drawRoutes(
       ops.visible(f, state.previous, state.layers.closed)
     ) {
       const shut = ops.closed(f, state.previous);
-      (f === current ? picked : shut ? faded : open).push([
-        f,
-        line,
-        shut,
-        ops.unrecorded(f, state.previous),
-      ]);
+      (f === current ? picked : shut ? faded : open).push([f, line, shut]);
     }
   }
   const shines = (f) =>
@@ -274,8 +264,8 @@ export function drawRoutes(
   // The climb to a computed line, lighter than any way down.
   for (const [f, { approach }] of [...corridors, ...activeRoute]) {
     if (!approach || !traceLine(ctx, approach, view)) continue;
-    const { color, width } = routeStyles.approach;
-    ctx.setLineDash(DOTS);
+    const { color, dash, width } = routeStyles.approach;
+    ctx.setLineDash(dash);
     stroke(ctx, width + 2, "#322539", 0.8);
     stroke(ctx, width, current === f ? "#fff8ce" : color);
     ctx.setLineDash([]);
@@ -289,15 +279,15 @@ export function drawRoutes(
     backcountry,
     activeRoute,
   ])
-    for (const [f, line, shut, unsure] of pass) {
+    for (const [f, line, shut] of pass) {
       if (f.area && f.type === "trail") {
-        outline(ctx, f, line, view, [shut, unsure], current === f);
+        outline(ctx, f, line, view, shut, current === f);
         continue;
       }
       if (!traceLine(ctx, line, view)) continue;
       if (f.type === "trail") {
         const casing = shines(f) ? "#ffd27a" : undefined;
-        piste(ctx, f, line, view, [shut, unsure], current === f, casing);
+        piste(ctx, f, line, view, shut, current === f, casing);
         continue;
       }
       const { color, dash, width } = routeStyles[routeGroup(f)];
