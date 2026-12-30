@@ -1,0 +1,41 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Donner Ski Ranch",
+  "slug": "donner-ski-ranch",
+  "region": "Sierra Nevada",
+  "state": "California",
+  "country": "US",
+  "center": [
+    39.3231,
+    -120.3384
+  ],
+  "website": "https://www.donnerskiranch.com/",
+  "bbox": [
+    -120.349,
+    39.3155,
+    -120.328,
+    39.329
+  ],
+  "lifts": {
+    "258160914": null
+  },
+  "trails": {
+    "879912944": {
+      "park": false,
+      "halfpipe": false
+    }
+  },
+  "lodges": {
+    "187356788": null,
+    "lodge-ornl-51896275": {
+      "name": "Donner Ski Ranch"
+    }
+  },
+  "weather": {
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/STO/87,93/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KTRK/observations?limit=500",
+      "label": "NWS STO and Truckee, Truckee-Tahoe Airport"
+    }
+  }
+}

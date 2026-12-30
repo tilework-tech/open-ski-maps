@@ -2469,6 +2469,51 @@
       "mountains": ["arctic-valley"],
       "basis": "The conditions page gives planned hours for each lift, without a date of their own or an opening status. They stay on the page on days when the area is closed. Runs have only grooming dates.",
       "contact": "https://arcticvalley.org/contact/"
+    },
+    "grouse-mountain": {
+      "name": "Grouse Mountain",
+      "status": "wired",
+      "mountains": ["grouse-mountain"],
+      "basis": "Robots.txt allows the public conditions page. It gives no date. Lifts on standby have no status.",
+      "terms": "https://www.grousemountain.com/privacy",
+      "contact": "https://www.grousemountain.com/contact"
+    },
+    "mt-seymour": {
+      "name": "Mt Seymour",
+      "status": "wired",
+      "mountains": ["mt-seymour"],
+      "basis": "Robots.txt allows the public conditions page. Hours alone give no opening status.",
+      "terms": "https://mtseymour.ca/terms-conditions",
+      "contact": "https://mtseymour.ca/contact-us"
+    },
+    "manning-park": {
+      "name": "Manning Park Resort",
+      "status": "wired",
+      "mountains": ["manning-park"],
+      "basis": "The conditions page embeds this report, and robots.txt allows it. It gives no date. The website terms restrict reuse. Only facts are kept.",
+      "terms": "https://manningpark.com/terms-conditions/",
+      "contact": "https://manningpark.com/contact-us/"
+    },
+    "hoodoo": {
+      "name": "Hoodoo Ski Area",
+      "status": "wired",
+      "mountains": ["hoodoo"],
+      "basis": "Robots.txt allows the public status page. The lift table is a schedule, so only its closures count.",
+      "contact": "https://hoodoo.com/contact/"
+    },
+    "donner-ski-ranch": {
+      "name": "Donner Ski Ranch",
+      "status": "none",
+      "mountains": ["donner-ski-ranch"],
+      "basis": "The lift status page shows the planned schedule for each day, without actual opening status.",
+      "contact": "https://www.donnerskiranch.com/contact"
+    },
+    "eaglecrest": {
+      "name": "Eaglecrest Ski Area",
+      "status": "wired",
+      "mountains": ["eaglecrest"],
+      "basis": "Robots.txt allows the public conditions page. It lists chairs, runs and gates, and dates only its weather.",
+      "contact": "https://skieaglecrest.com/info/#contact"
     }
   }
 }

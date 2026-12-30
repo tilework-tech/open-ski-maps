@@ -1,0 +1,247 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "manning-park-british-columbia",
+  "slug": "manning-park",
+  "name": "Manning Park Resort",
+  "region": "Cascade Mountains",
+  "state": "British Columbia",
+  "country": "CA",
+  "website": "https://www.manningpark.com/",
+  "center": [
+    49.0726,
+    -120.9162
+  ],
+  "bounds": [
+    -120.95726,
+    49.04562,
+    -120.87514,
+    49.09958
+  ],
+  "timezone": "America/Vancouver",
+  "projection": {
+    "origin": [
+      49.0726,
+      -120.9162
+    ],
+    "metersPerDegree": [
+      111212.3,
+      73065.4
+    ]
+  },
+  "radius_m": 3000,
+  "elevation": {
+    "summit_m": 1788,
+    "base_m": 1358
+  },
+  "stats": {
+    "lifts": 5,
+    "trails": 62,
+    "vertical_m": 430,
+    "trailLength_km": 21.3,
+    "easy": 21,
+    "intermediate": 20,
+    "advanced": 21,
+    "expert": 0,
+    "glades": 0,
+    "lit": 0,
+    "longestRun_m": 1479
+  },
+  "nightSkiing": {
+    "available": null
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 601,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 1536,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 30,
+      "cliffs": false,
+      "lidarShare": 0
+    }
+  },
+  "areas": [
+    {
+      "name": "Daylodge",
+      "point": [
+        -50,
+        527
+      ]
+    },
+    {
+      "name": "Bear Chair",
+      "point": [
+        402,
+        -675
+      ]
+    },
+    {
+      "name": "Blue Chair",
+      "point": [
+        -607,
+        73
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Manning Park Resort",
+      "icon": "peak",
+      "target": [
+        47,
+        -56
+      ],
+      "elevation_m": 1625,
+      "eye": [
+        290,
+        689,
+        2204
+      ],
+      "width_m": 2249
+    },
+    {
+      "name": "Daylodge",
+      "icon": "camera",
+      "target": [
+        -73,
+        349
+      ],
+      "eye": [
+        150,
+        520,
+        1140
+      ],
+      "labels": [
+        "330742494",
+        "66405317",
+        "66405321",
+        "66405322",
+        "440685949"
+      ],
+      "readout": [
+        -50,
+        527
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        -600,
+        400
+      ],
+      "eye": [
+        -190,
+        900,
+        1488
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        2,
+        -5
+      ],
+      "eye": [
+        0,
+        3749,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 2436
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        49.07645,
+        -120.90569
+      ],
+      "elevation_m": 1788
+    },
+    "base": {
+      "coordinates": [
+        49.06448,
+        -120.90895
+      ],
+      "elevation_m": 1358
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Ground from NRCan MRDEM-30. Contains information licensed under the Open Government Licence – Canada",
+      "url": "https://open.canada.ca/data/en/dataset/18752265-bda3-498c-a4ba-9dfe68cb98da",
+      "license": "OGL-Canada-2.0"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS",
+      "url": "https://registry.opendata.aws/terrain-tiles/"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimates. Data Source: Environment and Climate Change Canada and NAV CANADA",
+      "url": "https://eccc-msc.github.io/open-data/en/licence/",
+      "license": "ECCC Data Services End-use Licence"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-30T03:16:45.865Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-30T01:44:30Z",
+    "elevation": [
+      "NRCan MRDEM 30 m 100%",
+      "Terrain Tiles 0%"
+    ],
+    "warnings": [
+      "1 m lidar covers 0% of the map, so all cliff flags are missing"
+    ]
+  },
+  "backcountry": {
+    "available": false,
+    "because": []
+  },
+  "files": {
+    "weather": "weather.json"
+  }
+}

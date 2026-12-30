@@ -1,0 +1,262 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "hoodoo-oregon",
+  "slug": "hoodoo",
+  "name": "Hoodoo Ski Area",
+  "region": "Cascade Range",
+  "state": "Oregon",
+  "country": "US",
+  "website": "https://hoodoo.com/",
+  "center": [
+    44.4042,
+    -121.8806
+  ],
+  "bounds": [
+    -121.91826,
+    44.3772,
+    -121.84294,
+    44.4312
+  ],
+  "timezone": "America/Los_Angeles",
+  "projection": {
+    "origin": [
+      44.4042,
+      -121.8806
+    ],
+    "metersPerDegree": [
+      111121.3,
+      79659.7
+    ]
+  },
+  "radius_m": 3000,
+  "elevation": {
+    "summit_m": 1738,
+    "base_m": 1424
+  },
+  "stats": {
+    "lifts": 6,
+    "trails": 47,
+    "vertical_m": 314,
+    "trailLength_km": 21.6,
+    "easy": 17,
+    "intermediate": 15,
+    "advanced": 14,
+    "expert": 1,
+    "glades": 0,
+    "lit": 14,
+    "longestRun_m": 1689
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit runs"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 601,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 1536,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 0.9243
+    }
+  },
+  "areas": [
+    {
+      "name": "Hoodoo Butte",
+      "point": [
+        -138,
+        262
+      ]
+    },
+    {
+      "name": "Hayrick Butte",
+      "point": [
+        842,
+        520
+      ]
+    },
+    {
+      "name": "Hoodoo Mountain Resort",
+      "point": [
+        734,
+        -510
+      ]
+    },
+    {
+      "name": "Manzanita",
+      "point": [
+        172,
+        -479
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Hoodoo Ski Area",
+      "icon": "peak",
+      "target": [
+        189,
+        -92
+      ],
+      "elevation_m": 1619,
+      "eye": [
+        1148,
+        568,
+        -1426
+      ],
+      "width_m": 2138
+    },
+    {
+      "name": "Hoodoo Mountain Resort",
+      "icon": "camera",
+      "target": [
+        621,
+        -370
+      ],
+      "eye": [
+        721,
+        520,
+        -896
+      ],
+      "labels": [
+        "159251398",
+        "132579196",
+        "132579197",
+        "132579199",
+        "132579200",
+        "1009399521"
+      ],
+      "readout": [
+        734,
+        -510
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        800,
+        200
+      ],
+      "eye": [
+        -829,
+        900,
+        -1250
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        0,
+        2
+      ],
+      "eye": [
+        0,
+        3565,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 2317
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        44.40207,
+        -121.88206
+      ],
+      "elevation_m": 1738
+    },
+    "base": {
+      "coordinates": [
+        44.40939,
+        -121.87204
+      ],
+      "elevation_m": 1424
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/PQR/128,47/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KRDM/observations?limit=500",
+      "label": "NWS PQR and Redmond, Roberts Field"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS · USGS 3DEP, GMTED2010 and SRTM",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "Public domain (USGS)"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS PQR and Redmond, Roberts Field",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-30T03:18:05.457Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-30T01:42:24Z",
+    "elevation": [
+      "OR_Western_1_D23 92%",
+      "USGS 1/3 arc-second 8%"
+    ],
+    "warnings": [
+      "1 m lidar covers 92% of the map, so some cliff flags are missing"
+    ]
+  },
+  "backcountry": {
+    "available": false,
+    "because": []
+  },
+  "files": {
+    "weather": "weather.json"
+  }
+}

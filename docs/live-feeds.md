@@ -54,11 +54,11 @@ The deploy workflow updates the function along with the website. See [Hosting](.
 
 The function never answers 403 or 404, because the distribution replaces those with a page of the site.
 
-- **IDs:** the keys are feature IDs from the map. A lift that is missing, or a trail in `unreportedTrails`, has no status. The map draws it as closed, and its card says that the status is not reported. A source that lists only lifts therefore hides every run. Words such as "on hold", "scheduled" and "open Friday" are not a status either, so most lifts have none before opening time. For a report with day and night columns, the answer holds the day.
+- **IDs:** the keys are feature IDs from the map. A lift that is missing, or a trail in `unreportedTrails`, has no status. The map draws it as closed, and its card says that the status is not reported. A source that lists only lifts therefore hides every run. Words such as "on hold", "scheduled" and "open Friday" are not a status either, so most lifts have none before opening time. Hoodoo and Mt Seymour list hours for their lifts. Hours are a plan, so there only "Closed" counts. For a report with day and night columns, the answer holds the day.
 - **`openParks`** lists mapped trail IDs with an explicit open park or pipe report. A park needs a matching name or reviewed alias in a park row. An open alpine trail with the same name cannot open the park. Closed and unreported parks use the usual trail lists. Older snapshots without this field cannot establish an opening.
 - **`parkCounts`** gives optional counts by park ID. Mountain Powder supplies a `total` per park. Its default zero also appears on runs without a report, so only positive totals are shown. Boyne reports open `jumps` and `jibs`, including explicit zeroes. The map can also read `rails`, `halfpipes` and `superpipes` when supplied. A missing field is unknown. Resort-wide totals, park size labels, illustrative models and community pins never supply a count.
 - **Runs in sections:** where the map keeps a run whole and the report splits it, the run has a status only when all its sections share one, and the map has none of those sections by itself. Revelstoke repeats run names by elevation band. Conflicting or unknown openings leave the run unreported. Every band must report grooming for the run to count as groomed.
-- **`reportedOn`** is the date that the report gives. Many sources give none, and the map then says "undated report". A page left over from last season would look the same, so compare undated sources with the resort's home page before the season starts.
+- **`reportedOn`** is the date that the report gives. Many sources give none, and the map then says "undated report". So does Eaglecrest, whose only date is that of the weather table. A page left over from last season would look the same, so compare undated sources with the resort's home page before the season starts.
 - **An "Updated" time can be the time of the visit.** Homewood's page prints the current time there, so an old report would always look fresh. Before you use such a time as the report date, fetch the page twice, some minutes apart. If the time follows the clock, leave the source undated.
 - **`groomedTrails`** is missing when the report marks no run as groomed, because many reports leave grooming out. Grooming is separate from opening. Skibowl lists its groomed runs but never says which runs are open, so those runs are in both `groomedTrails` and `unreportedTrails`.
 - **`wait_min`** is the wait in minutes that the resort reports. It is there only for an open lift, and only from 0 to 240. Only the pages of Vail Resorts give one. The map never estimates a wait.
@@ -92,7 +92,7 @@ A run reads each page once and writes `<slug>.json` for each mountain, and `inde
 
 - robots.txt disallows the page, or the server refuses robots.txt
 - the page redirects to another website, or is a bot challenge
-- the report has a date and is more than two days old
+- the report has a date and is more than two days old. A source can set a stricter limit with `oldest`. Hoodoo’s report counts only on its own day, because the resort closes on some weekdays
 - the page has no status, or too few of its names match the map
 
 ## Rules for sources
@@ -132,7 +132,7 @@ Checked 2026-12-30.
 
 ### Allowed and wired
 
-196 mapped mountains.
+201 mapped mountains.
 
 | Provider | Mountains | Basis | Terms | Ask |
 | --- | --- | --- | --- | --- |
@@ -284,6 +284,11 @@ Checked 2026-12-30.
 | Murray Ridge Ski Area | murray-ridge | robots.txt allows the page. The site publishes no website terms. The daily report is a news post in the resort's own words, so many days give a status only for the lifts. | None found | [Contact](https://www.murrayridge.com/contact-us) |
 | Mount Timothy Recreation Resort | mount-timothy | robots.txt allows both pages. The site publishes no terms for the use of its website. The report covers the lifts and names the runs without a status. | [Terms](https://skitimothy.com/website-policies/) | [Contact](https://skitimothy.com/ski-resort/plan-your-visit/contact/) |
 | Purden Ski Village | purden-ski-village | The site has no robots.txt and publishes no website terms. The report covers the two chairs and no runs. | None found | [Contact](https://www.purden.com/skicontact.html) |
+| Grouse Mountain | grouse-mountain | Robots.txt allows the public conditions page. It gives no date. Lifts on standby have no status. | [Terms](https://www.grousemountain.com/privacy) | [Contact](https://www.grousemountain.com/contact) |
+| Mt Seymour | mt-seymour | Robots.txt allows the public conditions page. Hours alone give no opening status. | [Terms](https://mtseymour.ca/terms-conditions) | [Contact](https://mtseymour.ca/contact-us) |
+| Manning Park Resort | manning-park | The conditions page embeds this report, and robots.txt allows it. It gives no date. The website terms restrict reuse. Only facts are kept. | [Terms](https://manningpark.com/terms-conditions/) | [Contact](https://manningpark.com/contact-us/) |
+| Hoodoo Ski Area | hoodoo | Robots.txt allows the public status page. The lift table is a schedule, so only its closures count. | None found | [Contact](https://hoodoo.com/contact/) |
+| Eaglecrest Ski Area | eaglecrest | Robots.txt allows the public conditions page. It lists chairs, runs and gates, and dates only its weather. | None found | [Contact](https://skieaglecrest.com/info/#contact) |
 
 ### Allowed only with a key or an agreement
 
@@ -342,7 +347,7 @@ Checked 2026-12-30.
 
 ### No feed that a program can read
 
-133 mapped mountains.
+134 mapped mountains.
 
 | Provider | Mountains | Basis | Terms | Ask |
 | --- | --- | --- | --- | --- |
@@ -486,5 +491,6 @@ Checked 2026-12-30.
 | Mt. Shasta Ski Park | mt-shasta-ski-park | The report is a published Google document. Its address redirects to another website, which the reader does not follow, and it never says that a run is open. | None found | [Contact](https://www.skipark.com/) |
 | Ski Land | ski-land | The home page gives opening days in prose. The trail conditions page holds no data, and snow and grooming reports appear only on social media. | None found | [Contact](https://skilandfairbanks.com/contact-us/) |
 | Arctic Valley Ski Area | arctic-valley | The conditions page gives planned hours for each lift, without a date of their own or an opening status. They stay on the page on days when the area is closed. Runs have only grooming dates. | None found | [Contact](https://arcticvalley.org/contact/) |
+| Donner Ski Ranch | donner-ski-ranch | The lift status page shows the planned schedule for each day, without actual opening status. | None found | [Contact](https://www.donnerskiranch.com/contact) |
 
 <!-- coverage: end -->

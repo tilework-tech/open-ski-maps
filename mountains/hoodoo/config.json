@@ -1,0 +1,39 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Hoodoo Ski Area",
+  "slug": "hoodoo",
+  "region": "Cascade Range",
+  "state": "Oregon",
+  "country": "US",
+  "center": [
+    44.4042,
+    -121.8806
+  ],
+  "website": "https://hoodoo.com/",
+  "usgsSurveys": [
+    "OR_Western_D23/OR_Western_1_D23"
+  ],
+  "lifts": {
+    "1009399521": {
+      "name": "Harold's Magic Carpet"
+    }
+  },
+  "trails": {
+    "338051026": {
+      "difficulty": "advanced"
+    },
+    "338051027": {
+      "difficulty": "advanced"
+    }
+  },
+  "lodges": {
+    "159251398": {}
+  },
+  "weather": {
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/PQR/128,47/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KRDM/observations?limit=500",
+      "label": "NWS PQR and Redmond, Roberts Field"
+    }
+  }
+}

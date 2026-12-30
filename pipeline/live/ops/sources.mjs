@@ -7,6 +7,9 @@
 //   lift may also have a `wait` in minutes, only if the resort reports one.
 // - `updated`: finds the date of the report in the text of the page. A function also
 //   gets the other pages. A report that is a few days old is not used.
+//   `oldest` sets another limit in days. With `undated`, the date belongs to
+//   another part of the page, such as the weather. It still refuses an old page,
+//   but is not shown as the date of the report.
 // - `page`: where to send people, when `url` is a widget or data file.
 // - `aliases`: names in the report that differ from the map, or null for
 //   something that the map does not show. Never guess one.
@@ -93,6 +96,14 @@ const marks = (names, open, closed) => (text) =>
       },
     );
   });
+/** The words of an element itself, without those of the elements in it. */
+const ownText = (element) =>
+  tidy(
+    [...element.childNodes]
+      .filter((node) => node.nodeType === 3)
+      .map((node) => node.data)
+      .join(" "),
+  );
 /** Names that the report and the map spell differently. A person checked each one. */
 const spellings = {
   "deer-valley": {
@@ -2534,6 +2545,83 @@ export const sources = [
     },
   },
   {
+    slug: "hoodoo",
+    name: "Hoodoo Ski Area",
+    url: "https://hoodoo.com/the-mountain/mountain-lift-status/",
+    updated: /Grooming Information for (\w+, \w+ \d+, 20\d\d)/,
+    // It closes on some weekdays, and then the page of the day before can stay.
+    oldest: 0,
+    read(text) {
+      return onPage(text, (page) =>
+        [...page.querySelectorAll("table")].flatMap((table) => {
+          const [head, ...rows] = [...table.querySelectorAll("tr")].map(
+            (tr) => [...tr.querySelectorAll("th, td")],
+          );
+          const kind = { trail: "trail", lift: "lift" }[
+            tidy(head[0].textContent).toLowerCase()
+          ];
+          if (!kind) return [];
+          return rows.map((cells) => {
+            // The hours of a lift are a plan, so only "CLOSED" is a status.
+            const [name, second, status, groomed] = cells;
+            return {
+              kind,
+              // "OVER EASY, LOWER (Below top of Manzanita)"
+              name: tidy(name.textContent.replace(/\(.*/s, "")),
+              open: word(tidy((kind === "lift" ? second : status).textContent)),
+              ...(kind === "trail" && {
+                groomed: !!groomed?.querySelector('img[src*="black-check"]'),
+              }),
+            };
+          });
+        }),
+      );
+    },
+    snow: { base: "Base:" },
+  },
+  {
+    slug: "eaglecrest",
+    name: "Eaglecrest Ski Area",
+    url: "https://skieaglecrest.com/conditions/",
+    updated: /Last updated:\s*(\w+ \d+, 20\d\d)/,
+    undated: true,
+    aliases: {
+      Cheechako: "Cheechacko",
+      // The map has one run where the report has two parts.
+      "Upper Hilary's": "Hillary's",
+      "Middle Hilary's": "Hillary's",
+      "Lower Hilary's": "Lower Hillary's",
+      "Hours of Operation": null,
+      "Beacon Park": null,
+    },
+    read(text) {
+      return onPage(text, (page) =>
+        [...page.querySelectorAll("table")].flatMap((table) => {
+          // The table of Nordic trails has a date in place of "Status".
+          const head = tidy(
+            [...table.querySelectorAll("th")]
+              .map((th) => th.textContent)
+              .join(" "),
+          );
+          const kind = {
+            "chairlift status": "lift",
+            "trail status": "trail",
+            // The gates
+            "terrain status": "trail",
+          }[head.toLowerCase()];
+          if (!kind) return [];
+          return [...table.querySelectorAll("tr")].flatMap((tr) => {
+            const [name, status] = [...tr.querySelectorAll("td")].map((td) =>
+              tidy(td.textContent),
+            );
+            return name && status ? [{ kind, name, open: word(status) }] : [];
+          });
+        }),
+      );
+    },
+    snow: { base: "Snowpack", max: "Snowpack[\\s|]*\\d+" },
+  },
+  {
     slug: "telluride",
     name: "Telluride Ski Resort",
     url: "https://tellurideskiresort.com/snow-report/",
@@ -2879,6 +2967,112 @@ export const sources = [
       max: "Mid · \\d+m",
       fresh: "24 Hours",
       unit: "cm",
+    },
+  },
+  {
+    slug: "grouse-mountain",
+    name: "Grouse Mountain",
+    url: "https://www.grousemountain.com/current_conditions",
+    aliases: {
+      "Paradise Jib Park": "Jib Park",
+      // The map has one run where the report has two, so both must agree.
+      "Upper Blazes": "Blazes",
+      "Lower Side Cut": "Side Cut",
+    },
+    read(text) {
+      return onPage(text, (page) =>
+        [
+          ["lifts", "lift"],
+          ["runs", "trail"],
+          ["parks", "trail"],
+        ].flatMap(([tab, kind]) =>
+          [...page.querySelectorAll(`#${tab} .data-table li`)].map((row) => ({
+            kind,
+            name: ownText(row.firstElementChild),
+            // A note such as "To Midstation" says that only a part is meant.
+            open: tidy(row.querySelector(".note")?.textContent ?? "")
+              ? null
+              : word(ownText(row.lastElementChild)),
+            ...(tab === "parks" && { park: true }),
+          })),
+        ),
+      );
+    },
+    snow: { base: "Depth Plateau", max: "Depth Peak", fresh: "24hrs" },
+  },
+  {
+    slug: "mt-seymour",
+    name: "Mt Seymour",
+    url: "https://mtseymour.ca/the-mountain/todays-conditions-hours",
+    updated: /Last Updated:\s*(\w+ \w+ \d+)/,
+    aliases: {
+      // The map has one run where the report has two parts.
+      "Upper Trapper John": "Trapper John's",
+      "Lower Trapper John": "Trapper John's",
+    },
+    read(text) {
+      return onPage(text, (page) =>
+        [...page.querySelectorAll("table")].flatMap((table) => {
+          const caption = tidy(
+            table.querySelector("caption")?.textContent ?? "",
+          );
+          const park = caption === "Terrain Parks";
+          if (!park && caption !== "Lifts") return [];
+          return [
+            // Hours are a plan, so only "Closed" is a status here.
+            ...[...table.querySelectorAll("tr:has(> th)")].map((row) => ({
+              kind: park ? "trail" : "lift",
+              name: ownText(row.querySelector("th")),
+              open: word(tidy(row.querySelector("td").textContent)),
+              ...(park && { park: true }),
+            })),
+            ...[...table.querySelectorAll(".node--type-trail")].map((row) => ({
+              kind: "trail",
+              name: ownText(row.querySelector(".title")),
+              // The first of two columns is the day.
+              open: word(
+                row
+                  .querySelector(".cell.status")
+                  ?.querySelector("[title]")
+                  ?.getAttribute("title"),
+              ),
+            })),
+          ];
+        }),
+      );
+    },
+    snow: {
+      base: "At The Base",
+      max: "At The Summit",
+      fresh: "24hr Snowfall",
+      before: true,
+    },
+  },
+  {
+    slug: "manning-park",
+    name: "Manning Park Resort",
+    // The conditions page embeds this report. It prints today's date, and gives
+    // only times for its updates.
+    url: "https://manningpark.mtnmanager.net/_mtn/snow-report?sections=snow,lifts,runs",
+    page: "https://manningpark.com/weather-webcams-trail-stats/",
+    aliases: {
+      "Polar Coaster": null,
+      "Tower Six": "Tower 6",
+      "Out Apple Bowl": "Outer Apple Bowl",
+    },
+    groups: ["lift", "trail"].map((kind) => ({
+      kind,
+      rows: kind === "lift" ? "#lifts li" : "#runs li",
+      name: ".mtn-list__name",
+      open: '[data-status="open"]',
+      closed: '[data-status="closed"]',
+      groomed: kind === "trail" ? '[data-groomed="true"]' : undefined,
+    })),
+    // Each depth stands in inches and then in centimetres.
+    snow: {
+      base: 'Base[\\s|]*\\d+["”]',
+      max: 'Top of Bear Chair.*?Base[\\s|]*\\d+["”]',
+      fresh: '24 hours[\\s|]*\\d+["”]',
     },
   },
   // More of the East

@@ -1,0 +1,11 @@
+# Grouse Mountain · source notes
+
+© [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0. Extract and checks dated 2026-12-30.
+
+- The [handle tow](https://www.openstreetmap.org/way/1120473840) is mapped as Side Cut Handle Tow. The [status report](https://www.grousemountain.com/current_conditions) calls it Short Cut Handle Tow. A [short run](https://www.openstreetmap.org/way/1122811645) that joins Centennial has its name misspelled in OpenStreetMap.
+- The [Jib Park](https://www.openstreetmap.org/way/1352837826) starts on Paradise, so it takes the report’s Paradise Jib Park. The other four parks of the [park guide](https://www.grousemountain.com/terrain-parks) have no outline in OpenStreetMap.
+- The lines under the Inferno and Olympic chairs are tagged as freeride and are not on the resort’s run list. They stay in Backcountry with a label.
+- The [Capilano Watershed](https://www.openstreetmap.org/relation/13691312) west of the resort is closed to the public. The [Grouse Mountain Regional Park plan](https://metrovancouver.org/services/regional-parks/Documents/grouse-mountain-regional-park-management-plan-2018.pdf) says that it is closed to protect drinking water. Its outline in [ski-line-exclusions.json](ski-line-exclusions.json) keeps computed ski lines out. Mapped tracks that lie at least half inside carry a label. The [Snowshoe Grind](https://www.openstreetmap.org/way/39996490), a public trail along the edge, does not. The hike zones and one cut-back line still cover the watershed, and a note on the map says so.
+- A separate search found no mapped ski area gate. The computed ski lines have no field verification and imply no right of access. No ski line crosses mapped quarry, landfill, industrial or military land.
+- NRCan HRDEM 1 m lidar (Lower Mainland 2016) covers 34% of the map. NRCan MRDEM-30, a 30 m ground model, fills the rest, so the map shows no cliff flags and the pitch of the upper runs is smoother than the ground. See [data licences](../DATA.md).
+- The report gives no date. Lifts on standby have no status, and neither has a run with a note such as “To Midstation”, because only a part is meant. It lists Blazes and Upper Blazes, and Side Cut and Lower Side Cut, where the map has one name, so both must agree.

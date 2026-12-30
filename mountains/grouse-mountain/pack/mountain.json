@@ -1,0 +1,272 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "grouse-mountain-british-columbia",
+  "slug": "grouse-mountain",
+  "name": "Grouse Mountain",
+  "region": "Coast Mountains",
+  "state": "British Columbia",
+  "country": "CA",
+  "website": "https://www.grousemountain.com/",
+  "center": [
+    49.3793,
+    -123.084
+  ],
+  "bounds": [
+    -123.12531,
+    49.35233,
+    -123.04269,
+    49.40627
+  ],
+  "timezone": "America/Vancouver",
+  "projection": {
+    "origin": [
+      49.3793,
+      -123.084
+    ],
+    "metersPerDegree": [
+      111218.2,
+      72614.6
+    ]
+  },
+  "radius_m": 3000,
+  "elevation": {
+    "summit_m": 1205,
+    "base_m": 291
+  },
+  "stats": {
+    "lifts": 8,
+    "trails": 57,
+    "vertical_m": 914,
+    "trailLength_km": 17,
+    "easy": 14,
+    "intermediate": 24,
+    "advanced": 9,
+    "expert": 5,
+    "glades": 2,
+    "lit": 16,
+    "longestRun_m": 1153
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit runs"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 601,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 1536,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 30,
+      "cliffs": false,
+      "lidarShare": 0.3446
+    },
+    "navigation": {
+      "file": "navigation.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2
+    }
+  },
+  "areas": [
+    {
+      "name": "Peak Chalet",
+      "point": [
+        49,
+        1
+      ]
+    },
+    {
+      "name": "Grouse Mountain Summit",
+      "point": [
+        552,
+        -762
+      ]
+    },
+    {
+      "name": "Olympic Express",
+      "point": [
+        1111,
+        -200
+      ]
+    },
+    {
+      "name": "Screaming Eagle",
+      "point": [
+        378,
+        901
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Grouse Mountain",
+      "icon": "peak",
+      "target": [
+        561,
+        -257
+      ],
+      "elevation_m": 858,
+      "eye": [
+        -1122,
+        563,
+        1427
+      ],
+      "width_m": 2184
+    },
+    {
+      "name": "Peak Chalet",
+      "icon": "camera",
+      "target": [
+        160,
+        -141
+      ],
+      "eye": [
+        -711,
+        520,
+        904
+      ],
+      "labels": [
+        "85379838",
+        "39838288",
+        "39838290",
+        "866809044",
+        "1120473840"
+      ],
+      "readout": [
+        49,
+        1
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        -200,
+        0
+      ],
+      "eye": [
+        -1295,
+        900,
+        757
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        -2,
+        2
+      ],
+      "eye": [
+        0,
+        3641,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 2366
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        49.38615,
+        -123.0764
+      ],
+      "elevation_m": 1205
+    },
+    "base": {
+      "coordinates": [
+        49.37261,
+        -123.09951
+      ],
+      "elevation_m": 291
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Lidar from NRCan HRDEM. Contains information licensed under the Open Government Licence – Canada",
+      "url": "https://open.canada.ca/data/dataset/957782bf-847c-4644-a757-e383c0057995",
+      "license": "OGL-Canada-2.0"
+    },
+    {
+      "text": "Ground from NRCan MRDEM-30. Contains information licensed under the Open Government Licence – Canada",
+      "url": "https://open.canada.ca/data/en/dataset/18752265-bda3-498c-a4ba-9dfe68cb98da",
+      "license": "OGL-Canada-2.0"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS · Canadian terrain contains information licensed under the Open Government Licence – Canada",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "OGL-Canada-2.0"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimates. Data Source: Environment and Climate Change Canada and NAV CANADA",
+      "url": "https://eccc-msc.github.io/open-data/en/licence/",
+      "license": "ECCC Data Services End-use Licence"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-30T05:29:53.176Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-30T01:42:24Z",
+    "elevation": [
+      "BC-Lower_Mainland_2016-1m 34%",
+      "NRCan MRDEM 30 m 66%"
+    ],
+    "warnings": [
+      "Freeride run 1489010536 (Inferno Chair Lift Line) went to backcountry. Review it, then set trails.1489010536.difficulty or formerWays",
+      "Freeride run 1489013705 (Olympic Lift Line) went to backcountry. Review it, then set trails.1489013705.difficulty or formerWays",
+      "1 m lidar covers 34% of the map, so all cliff flags are missing"
+    ]
+  },
+  "backcountry": {
+    "available": true,
+    "because": [
+      "a continuous slope of 1157 m and 693 ha off the runs"
+    ]
+  },
+  "files": {
+    "weather": "weather.json",
+    "navigation": "navigation.json"
+  }
+}

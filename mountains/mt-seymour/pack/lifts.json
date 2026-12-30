@@ -1,0 +1,10 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"40044497","name":"Mystery Peak Express","archetype":"quad","seats":4,"path":[[-268,331],[-261,311],[-241,266],[-215,205],[-178,116],[-146,43],[-96,-78],[-67,-149],[-21,-254],[7,-321],[18,-348],[79,-487],[125,-599],[145,-646]],"detachable":true,"rise_m":196,"minutes":3.6},
+{"id":"40044498","name":"Brockton Chair","archetype":"double","seats":2,"path":[[361,-720],[360,-730],[359,-735],[357,-767],[343,-898],[331,-976],[321,-1055]],"rise_m":64,"minutes":5.2},
+{"id":"60314751","name":"Lodge Chair","archetype":"quad","seats":4,"path":[[194,780],[176,770],[105,730],[54,702],[-10,666],[-84,625],[-160,583],[-189,567]],"rise_m":72,"minutes":3.2},
+{"id":"258200000","name":"Goldie Magic Carpet","archetype":"carpet","seats":1,"path":[[-37,417],[-171,429]],"rise_m":13,"minutes":3.2,"estimated":true}
+]
+}
