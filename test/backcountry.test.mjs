@@ -276,7 +276,13 @@ for (const slug of navigable)
     slug + "'s computed lines go down, stay off cliffs and never enter a trap",
     () => {
       const pack = load(slug),
-        { cutback, corridors } = pack.navigation;
+        { cutback, corridors } = pack.navigation,
+        exclusions = readJson(
+          join(folder(slug), "../ski-line-exclusions.json"),
+          [],
+        ).map(({ coordinates }) =>
+          coordinates.map((point) => pack.project(point, true)),
+        );
       assert.ok(cutback.length, "expected a cut-back line");
       const steps = ({ path }) =>
         path.slice(1).flatMap(([x, z], i) => {
@@ -294,6 +300,11 @@ for (const slug of navigable)
           zones.every((z) => z === "clear" || z === "hike-in"),
           line.id,
         );
+        for (const polygon of exclusions)
+          assert.ok(
+            !spots.some((p) => contains(p, polygon)),
+            line.id + " enters excluded land",
+          );
         assert.ok(!spots.some((p) => pack.flags[pack.cell(...p)] & 8), line.id);
         const drop =
           pack.elevation(...line.path[0]) - pack.elevation(...line.path.at(-1));
