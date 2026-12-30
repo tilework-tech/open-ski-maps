@@ -1,3 +1,4 @@
+import { passengers, platforms, rampPose } from "./passengers.js";
 import { SWAY, corral } from "./corral.js";
 import * as T from "three";
 import {
@@ -90,6 +91,10 @@ function layout(lift, height, shared) {
       const y = Math.max(...flat.map((p) => p.y));
       for (const p of flat) p.y = y;
     }
+  }
+  if (!carpet) {
+    stations[0] = points[0];
+    stations[stations.length - 1] = points.at(-1);
   }
   return { lift, points, stations, carpet };
 }
@@ -195,7 +200,13 @@ function instanced(group, geometry, material, count, name, dynamic = false) {
   return mesh;
 }
 
-export function createLifts(scene, features, height, look = {}) {
+export function createLifts(
+  scene,
+  features,
+  height,
+  look = {},
+  { snow = height, findExit } = {},
+) {
   const group = new T.Group();
   group.name = "Lifts";
   scene.add(group);
@@ -219,7 +230,7 @@ export function createLifts(scene, features, height, look = {}) {
     return [path, reverse];
   });
   const fresh = new Set(),
-    queue = corral(group, boarding, height, fresh);
+    queue = corral(group, boarding, snow, fresh);
   const support = [],
     cables = [],
     looks = new Map(),
@@ -306,11 +317,18 @@ export function createLifts(scene, features, height, look = {}) {
       speed,
       // A tram eases in and out, so midway it runs faster than its average.
       rush: tram ? 1.5 : 1,
+      cabin: (i) => cabin || isCabin(i),
       path,
       offset: 0,
       at: tram ? shuttle(segments, points.length) : circulate(length, n),
     });
   }
+  const served = moving.filter(
+    ({ path: { lift } }) =>
+      lift.archetype !== "surface" && lift.archetype !== "tram",
+  );
+  for (const line of served) platforms(line, snow);
+  const people = served.length ? passengers(group, snow, findExit) : null;
   const { mesh: lines, style } = ropes(cables);
   if (cables.length) group.add(lines);
   const material = liftMaterial();
@@ -320,6 +338,30 @@ export function createLifts(scene, features, height, look = {}) {
     parts = [],
     pools = new Map(),
     shared = new Map();
+  const pads = served.length
+    ? ["base", "top"].map((end) =>
+        instanced(
+          group,
+          geometry("landing-" + end, true),
+          material,
+          served.length,
+          "terminal " + end,
+        ),
+      )
+    : [];
+  const ramp =
+    served.length &&
+    instanced(
+      group,
+      new T.BoxGeometry(1, 0.42, 1).translate(0, -0.21, 0),
+      new T.MeshLambertMaterial({ color: 0xe9f5fe }),
+      served.length * 2,
+      "terminal ramp",
+    );
+  if (ramp) {
+    fixed.push(...pads, ramp);
+    for (const pad of pads) pad.setColorAt(0, white);
+  }
   function pool(key, meshes) {
     if (pools.has(key)) return pools.get(key);
     const { kind, color } = looks.get(key),
@@ -379,6 +421,20 @@ export function createLifts(scene, features, height, look = {}) {
       part.mesh.setColorAt(0, white);
       part.meshes.push(part.mesh);
       fresh.add(part.mesh);
+      part.joints = shape.userData.joints.map(({ name, origin, shape }) => {
+        const mesh = instanced(
+          group,
+          shape,
+          material,
+          part.n,
+          part.kind + " " + name,
+          true,
+        );
+        mesh.setColorAt(0, white);
+        carriers.push(mesh);
+        fresh.add(mesh);
+        return { name, origin, mesh };
+      });
       if (["tower", "gondola", "tram"].includes(part.kind)) {
         const panel = numberPlates(part.kind);
         part.plates = instanced(
@@ -396,6 +452,9 @@ export function createLifts(scene, features, height, look = {}) {
     }
     return part.mesh;
   }
+  const terminals = support.filter((item) =>
+    item.pool.far.name.startsWith("terminal"),
+  );
   const fastest = Math.max(
     SWAY,
     ...moving.map((line) => line.speed * line.rush),
@@ -409,6 +468,8 @@ export function createLifts(scene, features, height, look = {}) {
     visible = true,
     night = false,
     closed,
+    reported,
+    hour = night ? 21 : 12,
     wait,
     highlight,
   } = {}) {
@@ -419,6 +480,8 @@ export function createLifts(scene, features, height, look = {}) {
       path.closed = !!closed?.(path.lift);
       path.stopped = path.closed && !path.lift.retired;
       path.minutes = wait?.(path.lift);
+      path.open = !path.closed && !path.lift.retired && !!reported?.(path.lift);
+      path.hour = night ? 21 : hour;
       path.tint.setHex(
         path.selected
           ? 0xfff2cd
@@ -438,6 +501,7 @@ export function createLifts(scene, features, height, look = {}) {
               : 0x241c36,
       );
     }
+    for (const line of served) line.pads[1].exit = undefined;
     for (const path of paths)
       style(path, path.cable, path.selected ? 5.5 : path.closed ? 1.1 : 1.55);
   }
@@ -459,6 +523,62 @@ export function createLifts(scene, features, height, look = {}) {
     mesh.setColorAt(mesh.count++, tint);
   }
   const digits = new T.Color();
+  const jointFrame = new T.Matrix4(),
+    localFrame = new T.Matrix4(),
+    scaleVector = new T.Vector3();
+  function joint({ name, origin, mesh }, base, tint, bar, door, slope, spin) {
+    localFrame.identity();
+    if (name === "Bullwheel") localFrame.makeRotationY(spin);
+    if (name === "Grip assembly") localFrame.makeRotationZ(slope);
+    if (name === "Bar" || name === "Hood")
+      localFrame.makeRotationZ(bar * (name === "Bar" ? 1.85 : 1.15));
+    localFrame.setPosition(origin);
+    if (name.endsWith("door")) {
+      localFrame.elements[12] = (name === "Left door" ? -1 : 1) * door * 0.55;
+      localFrame.elements[14] = door * 0.09;
+    }
+    jointFrame.multiplyMatrices(base, localFrame);
+    mesh.setMatrixAt(mesh.count, jointFrame);
+    mesh.setColorAt(mesh.count++, tint);
+  }
+  const base = new T.Matrix4(),
+    rampMatrix = new T.Matrix4();
+  function station(line) {
+    const { path, pads: ends } = line;
+    for (const pad of ends) {
+      const { p, top, cos, sin } = pad;
+      if (p.distanceToSquared(viewer) > 300 ** 2) continue;
+      const pos = p.clone();
+      pos.y = pad.level;
+      put(pads[+top], pos, cos, sin, scale, scale, path.tint);
+      rampPose(pad, rampMatrix);
+      ramp.setMatrixAt(ramp.count++, rampMatrix);
+    }
+  }
+
+  function articulate(model, line, s, cos, sin, segment) {
+    const { path, summit = 0, at } = line;
+    const distance = Math.min(s, at.cycle - s, Math.abs(s - summit));
+    const raised =
+      !path.open || s > summit
+        ? 1
+        : 1 - T.MathUtils.smoothstep(distance, 13, 31);
+    const door =
+      path.open && s <= summit
+        ? T.MathUtils.smoothstep(distance, 0, 4) *
+          (1 - T.MathUtils.smoothstep(distance, 15, 22))
+        : 0;
+    const slope = Math.asin(
+      T.MathUtils.clamp((segment.b.y - segment.a.y) / segment.distance, -1, 1),
+    );
+    base
+      .makeRotationY(Math.atan2(sin, cos))
+      .scale(scaleVector.setScalar(scale * line.size))
+      .setPosition(pos);
+    for (const part of model.near)
+      for (const j of part.joints ?? [])
+        joint(j, base, path.tint, raised, door, slope, 0);
+  }
   /** Draw one model and return its squared distance from the viewer. */
   function place({ far, near }, p, cos, sin, sy, path, number, size = 1) {
     const range = p.distanceToSquared(viewer),
@@ -515,17 +635,22 @@ export function createLifts(scene, features, height, look = {}) {
     dirty = false;
     viewer.copy(camera.position);
     let closest = queue.update(viewer, dt);
+
+    people?.clear();
+    begin(carriers);
     if (!still) {
       begin(fixed);
       for (const { pool, p, cos, sin, sy, path, number } of support)
         place(pool, p, cos, sin, sy, path, number);
+      for (const line of served) station(line);
       finish(fixed);
     }
-    begin(carriers);
     for (const line of moving) {
       const { path, models, size, speed, segments, at } = line;
-      if (!path.stopped)
+      if (!path.stopped) {
         line.offset = (line.offset + speed * dt) % line.at.cycle;
+        path.spin = ((path.spin ?? 0) + (dt * speed) / lane) % (Math.PI * 2);
+      }
       let k = 0;
       for (let i = 0; i < models.length; i++) {
         const s = at(line.offset, i);
@@ -534,9 +659,28 @@ export function createLifts(scene, features, height, look = {}) {
         const { a, b, cos, sin, start, distance } = segments[k];
         pos.lerpVectors(a, b, (s - start) / distance);
         const range = place(models[i], pos, cos, sin, scale, path, i + 1, size);
+        if (range < 365 ** 2 && (line.pads || line.size !== 1)) {
+          articulate(models[i], line, s, cos, sin, segments[k]);
+          if (line.pads && range < 300 ** 2)
+            people.ride(line, i, s, pos, cos, sin, line.cabin(i));
+        }
         if (range < closest && !path.stopped) closest = range;
       }
     }
+    for (const { pool, p, cos, sin, path } of terminals) {
+      if (p.distanceToSquared(viewer) >= 580 ** 2) continue;
+      base
+        .makeRotationY(Math.atan2(sin, cos))
+        .scale(scaleVector.setScalar(scale))
+        .setPosition(p);
+      for (const part of pool.near)
+        for (const j of part.joints ?? [])
+          joint(j, base, path.tint, 0, 0, 0, path.spin ?? 0);
+    }
+    people?.finish();
+    if (people)
+      for (const mesh of people.meshes)
+        if (fresh.delete(mesh)) mesh.visible = true;
     finish(carriers);
     nearest = Math.sqrt(closest);
     return true;
@@ -545,7 +689,12 @@ export function createLifts(scene, features, height, look = {}) {
    * Build one close-up model ahead of the first close view. Returns false once
    * every model is ready.
    */
-  const waiting = [...queue.meshes];
+  const waiting = [
+    ...queue.meshes,
+    ...(people?.meshes ?? []),
+    ...pads,
+    ...(ramp ? [ramp] : []),
+  ];
   function prepare() {
     // The skiers are built already and only have to reach the GPU.
     for (const mesh of waiting.splice(0)) fresh.add(mesh);

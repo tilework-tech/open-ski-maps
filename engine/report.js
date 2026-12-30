@@ -1,7 +1,7 @@
 // The panel with the mountain at a glance: what is open, the weather, and what it
 // suggests about the snow. Everything in it was measured or reported, and says by
 // whom. The only estimate is that of the acres, and it is marked as one.
-import { RUN_WIDTH, acreage } from "./acreage.js";
+import { RUN_WIDTH, acreage, rough } from "./acreage.js";
 import { icon, skyIcon } from "./icons.js";
 
 const ESTIMATE = `Estimate from the mapped runs, counted as ${RUN_WIDTH} m wide, without the bowls and woods between them. No acres are reported for this day.`;
@@ -199,8 +199,7 @@ export function weatherReport({
   }
   const ground = acreage(pack),
     number = (n) => n.toLocaleString("en-US"),
-    /** Two digits are as exact as an estimate gets. */
-    rough = (n) => number(n && Number(n.toPrecision(2))),
+    estimate = (n) => number(rough(n)),
     mapped = [
       ["trails", pack.trails.filter((f) => !f.retired)],
       ["lifts", pack.lifts.filter((f) => !f.retired)],
@@ -229,7 +228,8 @@ export function weatherReport({
         of: found.total && number(found.total),
       };
     if (!ground.total) return null;
-    if (!trails.told) return { of: "≈" + rough(ground.total), title: ESTIMATE };
+    if (!trails.told)
+      return { of: "≈" + estimate(ground.total), title: ESTIMATE };
     // Counting takes a while on a large map, so do it once for each report.
     const key = ops.version + "/" + state.previous;
     if (area?.key !== key)
@@ -241,8 +241,8 @@ export function weatherReport({
         ),
       };
     return {
-      open: "≈" + rough(area.open),
-      of: rough(ground.total),
+      open: "≈" + estimate(area.open),
+      of: estimate(ground.total),
       title: ESTIMATE,
     };
   }

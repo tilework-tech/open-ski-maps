@@ -1,4 +1,4 @@
-// The lift kit. The map freezes moving bar and hood pivots in their riding pose.
+// The lift kit. Retain the moving joints on close models.
 import * as T from "three";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import { compact } from "../compact.js";
@@ -10,6 +10,7 @@ import {
   terminalSign,
   lattice,
   vintageStation,
+  landing,
 } from "./line.js";
 import { chair, singleChair } from "./chair.js";
 import { gondola } from "./gondola.js";
@@ -205,6 +206,7 @@ function proxy(kind, color, close) {
 }
 function build(kind, close, look) {
   const [family, detail] = kind.split(/-(.*)/);
+  if (family === "landing") return landing(detail);
   if (family === "terminal") return terminal(detail, look.sign, look.color);
   if (family === "terminalsign") return terminalSign(look.sign, look.color);
   if (family === "tower") return tower(2);
@@ -245,20 +247,44 @@ export function geometry(kind, close, look = {}) {
     look.color,
     ...(close ? [look.sign, look.brand, look.accent] : []),
   ].join("|");
-  if (!assets.has(key))
-    assets.set(
-      key,
-      flatten(
-        plain(kind) || (!close && !vintage(kind))
-          ? proxy(kind, look.color, close)
-          : build(kind, close, look),
-      ),
-    );
+  if (!assets.has(key)) {
+    const model =
+      plain(kind) || (!close && !vintage(kind))
+        ? proxy(kind, look.color, close)
+        : build(kind, close, look);
+    const joints = [];
+    if (close)
+      for (const pivot of [...model.children]) {
+        if (
+          ![
+            "Bar",
+            "Hood",
+            "Bullwheel",
+            "Grip assembly",
+            "Left door",
+            "Right door",
+          ].includes(pivot.name)
+        )
+          continue;
+        model.remove(pivot);
+        joints.push({
+          name: pivot.name,
+          origin: pivot.position,
+          shape: flatten(pivot),
+        });
+      }
+    const shape = flatten(model);
+    if (shape) shape.userData.joints = joints;
+    assets.set(key, shape);
+  }
   return assets.get(key);
 }
 /** Release every cached model, for example when the map is removed. */
 export function disposeModels() {
-  for (const geo of assets.values()) geo?.dispose();
+  for (const geo of assets.values()) {
+    for (const j of geo?.userData.joints ?? []) j.shape.dispose();
+    geo?.dispose();
+  }
   assets.clear();
 }
 

@@ -54,6 +54,34 @@ export function statusReader(get: Fetch = (...args) => globalThis.fetch(...args)
 }
 const read = statusReader()
 
+/** What is open at one resort. A field that the resort did not report is missing. */
+export interface OpenCounts {
+  trailsOpen?: number
+  trailsTotal?: number
+  liftsOpen?: number
+  liftsTotal?: number
+  acresOpen?: number
+  acresTotal?: number
+  /** Whether the acres are counted from the mapped runs, because the resort gives none. */
+  acresEstimated?: boolean
+  reportedOn?: string
+  fetchedAt: string
+  /** When the report stops describing the day at the resort. */
+  validUntil: string
+}
+/** By the slug of the mountain. A mountain without a report today is missing. */
+export type OpenToday = Record<string, OpenCounts>
+
+/** Reads what is open today at every resort. Undefined means that the service is missing or out of reach. */
+export async function readOpenToday(get: Fetch = (...args) => globalThis.fetch(...args)): Promise<OpenToday | undefined> {
+  try {
+    const response = await get('/api/ops/summary', { signal: AbortSignal.timeout(PATIENCE) })
+    return response.ok && isJson(response) ? (await response.json())?.resorts : undefined
+  } catch {
+    return undefined
+  }
+}
+
 interface LiveMap {
   ready: Promise<unknown>
   operations(live?: object | null, how?: { saved: boolean }): boolean

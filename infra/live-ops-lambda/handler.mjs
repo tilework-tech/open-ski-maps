@@ -1,14 +1,24 @@
 // Answers GET /api/ops/<slug> with the lift and trail status of one mountain. It reads the resort's
 // public report when somebody asks, at most once in ten minutes, and keeps a snapshot for each hour.
-// The response is described in docs/live-feeds.md.
+// GET /api/ops/summary counts what is open at every resort, from those snapshots alone. Once a day a
+// schedule reads all resorts. The responses are described in docs/live-feeds.md.
 import { localDate } from '../../pipeline/live/ops/dates.mjs'
 import { OPTED_OUT } from '../../pipeline/live/ops/opt-out.mjs'
 import { politeFetcher } from '../../pipeline/live/ops/polite.mjs'
 import { convert, gather } from '../../pipeline/live/ops/refresh.mjs'
+import { isCurrent, summarize } from './summary.mjs'
 
 const FRESH_MS = 10 * 60 * 1000
 /** CloudFront waits 30 seconds, and the page must still be read and saved after this. */
 const BUDGET_MS = 18 * 1000
+/** The daily visit starts no request after this. The function's timeout leaves time to save the rest. */
+export const RUN_MS = 240 * 1000
+/** Resorts that the daily visit reads at once, each on its own website. More need much more memory. */
+const READERS = 8
+/** Files that a new summary reads at once. */
+const FILES = 32
+/** Changes to the summary that lose to another one are made again, at most this often. */
+const TRIES = 6
 const HOUR_MS = 60 * 60 * 1000
 const DAY_MS = 24 * HOUR_MS
 
@@ -59,13 +69,48 @@ function withSnapshot(day, snapshot) {
   return { snapshots: [...others, snapshot].sort((a, b) => Date.parse(a.at) - Date.parse(b.at)) }
 }
 
+/** Does the work for every item, a few at a time, and gives the results in order. */
+async function each(items, limit, work) {
+  const results = [],
+    queue = items.entries()
+  const worker = async () => {
+    for (const [i, item] of queue) results[i] = await work(item)
+  }
+  await Promise.all(Array.from({ length: limit }, worker))
+  return results
+}
+
+/** Asks for each address once, for resorts that share a page. */
+function once(get) {
+  const asked = new Map()
+  return (address, options) => {
+    if (!asked.has(address)) asked.set(address, get(address, options))
+    return asked.get(address)
+  }
+}
+
+const isDailyVisit = (event) => event.source === 'aws.events' && event['detail-type'] === 'Scheduled Event'
+
 /**
- * `maps` holds the time zone and the features of each mountain. `store` keeps one file for each
- * mountain and day: `read` gives { day, version } or null, and `write` gives false when the file is no
- * longer at the version that the caller read.
+ * `maps` holds the time zone, the features and the patches of ground of each mountain. `store` keeps
+ * one file for each mountain and day: `read` gives { day, version } or null, and `write` gives false
+ * when the file is no longer at the version that the caller read. `readSummary` and `writeSummary` do
+ * the same for the summary.
  */
-export function createHandler({ sources, providers, maps, store, optedOut = OPTED_OUT, now = () => new Date(), log = console.error, gap = 1000 }) {
-  const feeds = new Map(sources.map((source) => [source.slug, source]))
+export function createHandler({
+  sources,
+  providers,
+  maps,
+  store,
+  optedOut = OPTED_OUT,
+  now = () => new Date(),
+  log = console.error,
+  gap = 1000,
+  run = RUN_MS,
+}) {
+  const feeds = new Map(
+    sources.filter((s) => !optedOut.has(s.slug) && providers[s.provider]?.status === 'wired').map((source) => [source.slug, source]),
+  )
 
   /** The history of a day. Without it people still get the status of now. */
   async function load(slug, date) {
@@ -89,11 +134,10 @@ export function createHandler({ sources, providers, maps, store, optedOut = OPTE
   }
 
   /** Reads the report. Gives a snapshot, or what went wrong. */
-  async function look(source, map, time) {
+  async function look(source, map, time, get) {
     let pages
     try {
-      // One fetcher for each visit, so that a failure to read robots.txt is not remembered.
-      pages = await gather(source, politeFetcher({ gap, timeout: 8000, budget: BUDGET_MS }))
+      pages = await gather(source, get)
     } catch (error) {
       log(`${source.slug}: ${error.message}`)
       return { problem: 'unreachable' }
@@ -107,32 +151,108 @@ export function createHandler({ sources, providers, maps, store, optedOut = OPTE
     }
   }
 
+  /**
+   * The latest status of today at a resort. It is read again when nobody did so in the last ten
+   * minutes. `isNew` says that this visit found it. When time is `up`, a failure says nothing about
+   * the resort.
+   */
+  async function visit(source, time, get, up = () => false) {
+    const { slug } = source
+    const map = maps[slug]
+    const date = localDate(time, map.timeZone)
+    const saved = await load(slug, date)
+    const latest = saved?.day.snapshots.at(-1)
+    const failed = saved?.day.failed
+    const isRecent = (stamp) => stamp && time - Date.parse(stamp) < FRESH_MS
+    if (isRecent(latest?.at) || isRecent(failed?.at)) return { latest, problem: failed?.problem }
+    const { snapshot, problem } = await look(source, map, time, get)
+    if (snapshot) {
+      await save(slug, date, saved, (day) => withSnapshot(day, snapshot))
+      return { latest: snapshot, isNew: true }
+    }
+    if (!up()) await save(slug, date, saved, (day) => ({ snapshots: day?.snapshots ?? [], failed: { at: time.toISOString(), problem } }))
+    return { latest, problem }
+  }
+
+  /** The rows of the summary from the snapshots of today. No resort is read. Without all of them it fails. */
+  async function collect(time) {
+    const rows = await each([...feeds.keys()], FILES, async (slug) => {
+      const saved = await store.read(slug, localDate(time, maps[slug].timeZone))
+      const latest = saved?.day.snapshots.at(-1)
+      return [slug, latest && summarize(latest, maps[slug], time)]
+    })
+    return Object.fromEntries(rows.filter(([, row]) => row))
+  }
+
+  /** Puts rows into the summary, and gives all of it. The newest row of a resort stays. */
+  async function record(rows, time) {
+    for (let turn = 0; turn < TRIES; turn++) {
+      // Others write at the same moment, so they must not all come back together.
+      if (turn) await new Promise((done) => setTimeout(done, Math.random() * 100 * turn))
+      const saved = await store.readSummary()
+      const resorts = saved ? { ...saved.summary.resorts } : await collect(time)
+      for (const [slug, row] of Object.entries(rows)) if (!(resorts[slug]?.fetchedAt > row.fetchedAt)) resorts[slug] = row
+      const summary = { updatedAt: time.toISOString(), resorts }
+      if (await store.writeSummary(summary, saved?.version)) return summary
+    }
+    throw new Error(`The summary changed ${TRIES} times in between`)
+  }
+
+  async function summary(time) {
+    let found
+    try {
+      found = (await store.readSummary())?.summary ?? (await record({}, time))
+    } catch (error) {
+      log(`The summary could not be read: ${error.message}`)
+      return reply(503, { error: 'The summary could not be read' }, UNREACHABLE)
+    }
+    const resorts = Object.entries(found.resorts).filter(([slug, row]) => feeds.has(slug) && isCurrent(row, maps[slug], time))
+    return reply(200, { updatedAt: found.updatedAt, resorts: Object.fromEntries(resorts) }, LIVE)
+  }
+
+  /**
+   * Reads every resort. One fetcher for all keeps to one request at a time on each website. When the
+   * summary cannot be saved this fails, and Lambda repeats it a minute later without a new visit.
+   */
+  async function dailyVisit() {
+    const start = performance.now()
+    const up = () => performance.now() - start >= run
+    const get = once(politeFetcher({ gap, timeout: 8000, budget: run }))
+    const rows = {}
+    await each([...feeds.values()], READERS, async (source) => {
+      const time = now()
+      const { latest } = await visit(source, time, get, up)
+      const row = latest && summarize(latest, maps[source.slug], time)
+      if (row) rows[source.slug] = row
+    })
+    await record(rows, now())
+    const result = { resorts: feeds.size, withStatus: Object.keys(rows).length, seconds: Math.round((performance.now() - start) / 1000) }
+    log(`The daily visit: ${JSON.stringify(result)}`)
+    return result
+  }
+
   return async function handler(event) {
+    if (isDailyVisit(event)) return dailyVisit()
     const { method } = event.requestContext.http
     if (method !== 'GET' && method !== 'HEAD') return reply(405, { error: 'Only GET is allowed' }, NO_FEED)
     const [, slug] = event.rawPath.match(/^\/api\/ops\/([a-z0-9-]{1,80})$/) ?? []
     if (!slug) return reply(400, { error: 'The address names no mountain' }, NO_FEED)
+    const time = now()
+    if (slug === 'summary') return summary(time)
     const source = feeds.get(slug)
-    if (!source || optedOut.has(slug) || providers[source.provider]?.status !== 'wired') return reply(200, null, NO_FEED)
+    if (!source) return reply(200, null, NO_FEED)
 
     const map = maps[slug]
-    const time = now()
-    const date = localDate(time, map.timeZone)
-    const dayBefore = new Date(Date.parse(date) - DAY_MS).toISOString().slice(0, 10)
-    const [saved, before] = await Promise.all([load(slug, date), load(slug, dayBefore)])
-
-    let latest = saved?.day.snapshots.at(-1)
-    let problem = saved?.day.failed?.problem
-    const isRecent = (stamp) => stamp && time - Date.parse(stamp) < FRESH_MS
-    if (!isRecent(latest?.at) && !isRecent(saved?.day.failed?.at)) {
-      const found = await look(source, map, time)
-      problem = found.problem
-      if (found.snapshot) {
-        latest = found.snapshot
-        await save(slug, date, saved, (day) => withSnapshot(day, found.snapshot))
-      } else {
-        await save(slug, date, saved, (day) => ({ snapshots: day?.snapshots ?? [], failed: { at: time.toISOString(), problem } }))
-      }
+    const dayBefore = new Date(Date.parse(localDate(time, map.timeZone)) - DAY_MS).toISOString().slice(0, 10)
+    const [{ latest, problem, isNew }, before] = await Promise.all([
+      // One fetcher for each visit, so that a failure to read robots.txt is not remembered.
+      visit(source, time, politeFetcher({ gap, timeout: 8000, budget: BUDGET_MS })),
+      load(slug, dayBefore),
+    ])
+    if (isNew) {
+      const row = summarize(latest, map, time)
+      // The summary is an extra: without it people still get the status that they asked for.
+      if (row) await record({ [slug]: row }, time).catch((error) => log(`${slug}: the summary could not be written: ${error.message}`))
     }
 
     if (!latest) {
