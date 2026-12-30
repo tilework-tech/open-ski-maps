@@ -54,7 +54,7 @@ const LONGEST = 36;
 /** The most meters that a waiting skier moves in a second. */
 export const SWAY = SHUFFLE * PACE;
 /** Returns an update that gives the squared distance to the closest skier. */
-export function corral(group, paths, height, fresh) {
+export function corral(group, paths, snow, fresh) {
   const material = new T.MeshLambertMaterial({ vertexColors: true });
   const create = (g) => {
     const m = new T.InstancedMesh(g, material, paths.length * LONGEST);
@@ -65,20 +65,28 @@ export function corral(group, paths, height, fresh) {
   };
   const jackets = create(shape(true)),
     equipment = create(shape(false));
+  jackets.name = "Corral jackets";
+  equipment.name = "Corral equipment";
   // Add the color buffer now. Adding it later compiles the shader again.
   jackets.setColorAt(0, jacketColors[0]);
   const dummy = new T.Object3D();
-  // Match the two triangles of each rendered 20 m ground cell.
-  function snow(x, z) {
-    const i = 20 * Math.floor(x / 20),
-      j = 20 * Math.floor(z / 20);
-    const a = (x - i) / 20,
-      b = (z - j) / 20;
-    const y0 = height(i + 20, j),
-      y1 = height(i, j + 20);
-    return a + b <= 1
-      ? height(i, j) * (1 - a - b) + a * y0 + b * y1
-      : height(i + 20, j + 20) * (a + b - 1) + (1 - b) * y0 + (1 - a) * y1;
+  const low = Math.min(...paths.map(({ points }) => points[0].y)),
+    high = Math.max(...paths.map(({ points }) => points[0].y));
+  // A few groups at the entrance, never a queue inferred from a missing wait.
+  function visitors(lift, a, hour) {
+    const base =
+      1 - T.MathUtils.smoothstep(a.y - low, 0, Math.max(high - low, 1));
+    const size = Math.min(8, lift.seats ?? 2);
+    const rush =
+      T.MathUtils.smoothstep(hour, 6, 9) *
+      (1 - T.MathUtils.smoothstep(hour, 13, 18));
+    const phase = a.x * 0.031 + a.z * 0.017;
+    return Math.round(
+      1 +
+        (0.08 + 0.92 * rush) *
+          (size * 1.32 + base * 5 + (lift.detachable ? 4 : 0)) *
+          (0.91 + 0.15 * Math.sin(phase + hour * 0.9)),
+    );
   }
   let time = 0;
   /** Skiers for a viewer at `camera`, `dt` seconds later. */
@@ -86,11 +94,20 @@ export function corral(group, paths, height, fresh) {
     time += dt;
     let count = 0,
       closest = Infinity;
-    for (const { lift, points, closed, minutes } of paths) {
+    for (const {
+      lift,
+      points,
+      closed,
+      minutes,
+      stopped,
+      open,
+      hour,
+    } of paths) {
       if (
         closed ||
-        // Without a reported wait nobody knows of a line, so none is drawn.
-        !(minutes > 0) ||
+        stopped ||
+        lift.retired ||
+        (minutes == null ? !open : !(minutes > 0)) ||
         camera.distanceToSquared(points[0]) > 950 ** 2
       )
         continue;
@@ -99,22 +116,37 @@ export function corral(group, paths, height, fresh) {
         u = Math.cos(angle),
         v = Math.sin(angle);
       const side = lift.queue === "left" ? -1 : 1;
-      const n = Math.min(LONGEST, 4 + Math.round(2 * minutes));
+      const ambient = minutes == null;
+      const n = ambient
+        ? visitors(lift, a, hour)
+        : Math.min(LONGEST, 4 + Math.round(2 * minutes));
       for (let i = 0; i < n; i++) {
         const lane = Math.floor(i / 8),
           back = lane % 2,
           phase = i * 8.31 + time * PACE;
-        const along =
-          -13 -
-          (back ? 7 - (i % 8) : i % 8) * 5.7 +
-          (back ? -1 : 1) * SHUFFLE * Math.sin(phase);
-        const across = side * (12 + lane * 4.4 + 0.37 * Math.sin(i * 71));
+        const lead =
+          open && lift.archetype !== "surface" && lift.archetype !== "carpet"
+            ? 49
+            : 13;
+        const along = ambient
+          ? -lead -
+            (i % 4) * 5.1 +
+            Math.sin(i * 4) * 1.5 +
+            SHUFFLE * Math.sin(phase)
+          : -lead -
+            (back ? 7 - (i % 8) : i % 8) * 5.7 +
+            (back ? -1 : 1) * SHUFFLE * Math.sin(phase);
+        const across = ambient
+          ? side * (14 + Math.floor(i / 4) * 4 + Math.sin(i * 8) * 1.4)
+          : side * (12 + lane * 4.4 + 0.37 * Math.sin(i * 71));
         const x = a.x + u * along - v * across,
           z = a.z + v * along + u * across;
         dummy.position.set(x, snow(x, z) + 0.12, z);
         dummy.rotation.set(
           0,
-          -angle + (back ? Math.PI : 0) + 0.08 * Math.sin(i * 9),
+          -angle +
+            (ambient ? 0.63 * Math.sin(i * 3.7) : back ? Math.PI : 0) +
+            0.08 * Math.sin(i * 9),
           0.023 * Math.cos(phase),
         );
         dummy.scale.setScalar(0.94 + 0.08 * Math.cos(i * 29));
