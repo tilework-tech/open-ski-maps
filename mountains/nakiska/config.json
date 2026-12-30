@@ -1,0 +1,27 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Nakiska",
+  "slug": "nakiska",
+  "region": "Canadian Rockies",
+  "state": "Alberta",
+  "country": "CA",
+  "center": [50.9484, -115.1695],
+  "website": "https://skinakiska.com/",
+  "lifts": {
+    "1325579254": null,
+    "4412032": {
+      "detachable": true
+    }
+  },
+  "timezone": "America/Edmonton",
+  "lodges": {
+    "184249260": {
+      "name": "Mid-Mountain Lodge"
+    }
+  },
+  "trails": {
+    "1341155904": {
+      "name": "Rye Whiskey"
+    }
+  }
+}

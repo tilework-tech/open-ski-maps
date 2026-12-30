@@ -819,10 +819,11 @@
         "station-touristique-stoneham",
         "fernie",
         "kicking-horse",
-        "kimberley"
+        "kimberley",
+        "nakiska"
       ],
       "basis": "The report page is public and robots.txt allows it. The website terms restrict automated reading or reuse. Only facts and a short, credited excerpt are kept.",
-      "terms": "https://skircr.com/legal/privacy-policy/",
+      "terms": "https://skircr.com/tac/privacy-policy/",
       "contact": "https://mont-sainte-anne.com/nous-joindre/"
     },
     "mont-sainte-anne": {
@@ -2940,6 +2941,44 @@
       "basis": "The report page offers these addresses to programs. The website terms restrict automated reading. Only facts are kept.",
       "terms": "https://www.powdr.com/terms/",
       "contact": "https://www.coppercolorado.com/"
+    },
+    "mt-norquay": {
+      "name": "Mt Norquay",
+      "status": "wired",
+      "mountains": ["mt-norquay"],
+      "basis": "Robots.txt allows the public conditions page. The website terms prohibit crawling, scraping and copying. Only facts are kept.",
+      "terms": "https://banffnorquay.com/terms-conditions/",
+      "contact": "https://banffnorquay.com/contact/"
+    },
+    "whitefish": {
+      "name": "Whitefish Mountain Resort",
+      "status": "wired",
+      "mountains": ["whitefish"],
+      "basis": "The site has an empty robots.txt. The published policies do not limit automated reading or reuse of the report.",
+      "terms": "https://skiwhitefish.com/policies/",
+      "contact": "https://skiwhitefish.com/contact-us"
+    },
+    "bridger-bowl": {
+      "name": "Bridger Bowl",
+      "status": "wired",
+      "mountains": ["bridger-bowl"],
+      "basis": "Robots.txt allows the public snow report. It gives a status for each lift and none for the runs. The website terms allow personal use only and prohibit robots and the collection of data. Only facts are kept.",
+      "terms": "https://bridgerbowl.com/terms-of-use",
+      "contact": "https://bridgerbowl.com/contact"
+    },
+    "yellowstone-club": {
+      "name": "Yellowstone Club",
+      "status": "none",
+      "mountains": ["yellowstone-club"],
+      "basis": "A private club. Its public site reports only summer trails, and no lift or run in winter.",
+      "contact": "https://yellowstoneclub.com/contact"
+    },
+    "discovery": {
+      "name": "Discovery Ski Area",
+      "status": "wired",
+      "mountains": ["discovery"],
+      "basis": "Robots.txt allows the public trail report and asks for 30 seconds between requests. The site publishes no website terms.",
+      "contact": "https://www.skidiscovery.com/snow-report/"
     }
   }
 }

@@ -1218,6 +1218,145 @@ export const sources = [
     Ozone: null,
     "White Wall": null,
   }),
+  rockies(
+    "nakiska",
+    "Nakiska",
+    "skinakiska.com",
+    {},
+    {
+      runs: "https://skinakiska.com/conditions/open-runs-report/",
+      grooming: "https://skinakiska.com/conditions/grooming-report/",
+    },
+  ),
+  {
+    slug: "mt-norquay",
+    name: "Mt Norquay",
+    url: "https://banffnorquay.com/conditions/",
+    updated: /Conditions update for (.{0,40})/i,
+    // Each lift is a heading, with the rows of its runs below it. The name of a
+    // run, its status and its grooming are separate elements in that order.
+    read: (text) =>
+      onPage(text, (page) => {
+        const rows = [];
+        for (const e of page.querySelectorAll(
+          ".jet-toggle__label-text, .conditions-run-name, .run-status, .run-groomed",
+        )) {
+          const row = rows.at(-1);
+          if (e.matches(".jet-toggle__label-text")) {
+            const status = e.querySelector(".lift-status")?.textContent ?? "";
+            const name = tidy(e.textContent.replace(status, ""));
+            rows.push({ kind: "lift", name, open: wording(status) });
+          } else if (e.matches(".conditions-run-name"))
+            rows.push({
+              kind: "trail",
+              name: tidy(e.textContent),
+              open: null,
+              groomed: false,
+            });
+          else if (row?.kind !== "trail") continue;
+          else if (e.matches(".run-status"))
+            row.open = verdict(
+              e.matches(".status-open"),
+              e.matches(".status-closed"),
+            );
+          else row.groomed = e.matches(".groomed-groomed");
+        }
+        return rows;
+      }),
+    snow: {
+      base: "Snow Base - Lower Mountain",
+      max: "Snow Base - Upper Mountain",
+      fresh: "Last 24 Hours",
+      before: ["fresh"],
+    },
+    aliases: {
+      "Tube Park": null,
+      "Mystic Chair": "Mystic Express",
+      "Artillery Chutes": "Artillery Chute",
+      "Goat Chutes": "Goat Chute",
+      // One name on the map covers both parts, so they must agree.
+      "Abracadabra pitch": "Abracadabra",
+      "Abracadabra lower": "Abracadabra",
+    },
+  },
+  {
+    slug: "whitefish",
+    name: "Whitefish Mountain Resort",
+    url: "https://skiwhitefish.com/snowreport/",
+    updated: /Snow Reporter:(.{0,80})/i,
+    groups: [
+      {
+        kind: "lift",
+        rows: ".wmr-lift-section",
+        name: ".wmr-accordion-header span",
+        status: ".wmr-lift-status-img",
+      },
+      {
+        kind: "trail",
+        rows: ".wmr-lift-section .wmr-run-row",
+        name: ".wmr-run-name",
+        status: ".wmr-status-img",
+        groomed: ".wmr-col-groomed",
+        park: /\bPark$/,
+      },
+    ],
+    snow: { base: "Settled Base", fresh: "Past 24 Hours" },
+    aliases: {
+      "Bigfoot T-Bar 2": "Bigfoot T-Bar",
+      "Bench Runs": "Bench Run",
+      "Depot Terrain Park": "The Depot",
+      "2nd Street Park": "2nd Street",
+    },
+  },
+  {
+    slug: "bridger-bowl",
+    name: "Bridger Bowl",
+    url: "https://bridgerbowl.com/weather",
+    updated: /Last updated (.{0,50})/i,
+    groups: [
+      {
+        kind: "lift",
+        rows: "#lift-status + ul > li",
+        name: ".font-bold",
+        status: "span:last-child",
+      },
+    ],
+    snow: { base: "Base Depth" },
+  },
+  {
+    slug: "discovery",
+    name: "Discovery Ski Area",
+    // robots.txt asks for 30 seconds between requests, so a visit reads one page.
+    url: "https://www.skidiscovery.com/trail-report/",
+    updated: /UPDATED:\s*(.{0,40})/,
+    read: (text) =>
+      onPage(text, (page) => [
+        // A heading holds one or two lifts, such as "EASY TRIPLE CHAIR - OPEN",
+        // with hard spaces between them. "OPEN FRIDAY" is a plan.
+        ...[...page.querySelectorAll("#section1 h4")]
+          .flatMap((heading) => heading.textContent.split("\u00a0"))
+          .flatMap((part) => {
+            const [, name, status] = tidy(part).match(/^(.+?) - (.+)$/) ?? [];
+            return name ? { kind: "lift", name, open: word(status) } : [];
+          }),
+        ...[...page.querySelectorAll("#section1 tr")].flatMap((row) => {
+          const [, name, status, condition] = row.querySelectorAll("td");
+          if (!condition || row.querySelector("h5")) return [];
+          return {
+            kind: "trail",
+            name: tidy(name.textContent),
+            open: wording(status.textContent),
+            groomed: /^groomed$/i.test(tidy(condition.textContent)),
+          };
+        }),
+      ]),
+    aliases: {
+      "Jubliee Triple Chair": "Jubilee",
+      "Tap'er Lite": "Tap Lite",
+      "Catch-A-Wave": "Catchwave",
+      Russell: "Russel",
+    },
+  },
   {
     slug: "panorama",
     aliases: { "Campbell's Canyon": "Cambell's Canyon" },

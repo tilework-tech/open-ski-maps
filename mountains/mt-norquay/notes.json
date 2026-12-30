@@ -1,0 +1,22 @@
+[
+  {
+    "id": "mt-norquay-park",
+    "targetType": "lift",
+    "targetId": "1347194346",
+    "title": "National park rules",
+    "body": "The ski area lies in Banff National Park. Parks Canada can close ground for wildlife at any time and marks such closures only on site. The resort forbids closed runs, and all access while the ski area is closed. Nobody has checked the computed ski lines on the ground, and they give no right of access.",
+    "category": "access",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-30T23:00:00Z"
+  },
+  {
+    "id": "mt-norquay-terrain",
+    "targetType": "lift",
+    "targetId": "23259693",
+    "title": "Limits of the terrain model",
+    "body": "No open lidar covers this map. It uses a 30 m ground model and marks no cliffs. Small cliffs and gullies can be missing.",
+    "category": "hazard",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-30T23:00:00Z"
+  }
+]

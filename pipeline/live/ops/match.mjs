@@ -258,8 +258,9 @@ export function matchFeatures(rows, { lifts, trails }, aliases = {}) {
       }
     }
     // Two names are two parts of the run, and one groomed part is not all of it.
+    // Rows that disagree about the opening may be two runs with one name.
     if (
-      isOne
+      isOne && answers.size < 2
         ? found.some((row) => row.groomed)
         : found.every((row) => row.groomed)
     )

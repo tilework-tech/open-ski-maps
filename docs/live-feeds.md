@@ -9,7 +9,7 @@ The status service reports open and closed lifts, trails and terrain parks, park
 `GET /api/ops/<slug>` goes through CloudFront to a [function](../infra/live-ops-lambda/handler.mjs), which uses the same sources as the command below.
 
 - **A resort is read about once in ten minutes at most**, however many people look. CloudFront keeps an answer for ten minutes, and may show it for another hour while it asks again. All its locations ask through one shield, and the function looks at the history before it reads a resort.
-- **A visit ends after 18 seconds**, whatever the resort's website does. The `url` of a source must therefore be the final address, because each redirect is another request that waits for the site's `Crawl-delay`. With a delay of 10 seconds, two redirects already take longer than the visit.
+- **A visit ends after 18 seconds**, whatever the resort's website does. The `url` of a source must therefore be the final address, because each redirect is another request that waits for the site's `Crawl-delay`. With a delay of 10 seconds, two redirects already take longer than the visit. Where robots.txt asks for 30 seconds, as at Discovery, a visit can read only one page.
 - **History:** the bucket keeps `ops-history/<slug>/<date>.json` with one snapshot for each hour in which the report was read, by the date at the resort. The [summary](#summary) is beside them. Files expire after 30 days. They are private, and the function can reach nothing else in the bucket.
 - **Failures:** a resort that does not answer keeps its last status of the day, and is asked again after ten minutes.
 
@@ -75,7 +75,7 @@ The function never answers 403 or 404, because the distribution replaces those w
 - **`resortNotes`** quotes at most two short parts of the resort's own words. Always show them with the link to the report.
 - **`previousDay.snapshots`** are the oldest first. The one nearest to 8:30, 12:30, 15:30 and 19:30 at the resort has a `moment`: `opening`, `midday`, `endOfDay` or `night`.
 
-[Fernie, Kicking Horse and Kimberley](../pipeline/live/ops/rockies.mjs) share one system with separate lift, bowl and grooming updates. Kimberley reports only its lifts there. The parser reads literal values from the snow report iframe without executing its scripts. It uses bowl status and grooming only when each update matches the lift report date. A grooming checkmark alone never establishes that a run is open. [Big White](../pipeline/live/ops/sources.mjs) also requires matching dates, but its grooming page gives explicit opening status for each run.
+[Fernie, Kicking Horse and Kimberley](../pipeline/live/ops/rockies.mjs) share one system with separate lift, bowl and grooming updates. Kimberley reports only its lifts there. The parser reads literal values from the snow report iframe without executing its scripts. It uses bowl status and grooming only when each update matches the lift report date. A grooming checkmark alone never establishes that a run is open. Nakiska uses the same system, but lists its runs on two more pages. Its dated report gives the lifts. Its list of open runs has no date, so it counts only while the dated report, updated on the same day as the lifts, gives the same number of open runs. A run that is not on the list has no status. The grooming page counts only when its date is that same day. [Big White](../pipeline/live/ops/sources.mjs) also requires matching dates, but its grooming page gives explicit opening status for each run.
 
 [Four small resorts in British Columbia](../pipeline/live/ops/community.mjs) write their pages by hand, so each has its own reader:
 
@@ -207,7 +207,7 @@ Checked 2026-12-30.
 
 ### Allowed and wired
 
-249 mapped mountains.
+254 mapped mountains.
 
 | Provider | Mountains | Basis | Terms | Ask |
 | --- | --- | --- | --- | --- |
@@ -307,7 +307,7 @@ Checked 2026-12-30.
 | Mt. Bachelor (POWDR) | mt-bachelor | The report page offers these addresses to programs. The website terms restrict automated reading. Only facts are kept. | [Terms](https://www.powdr.com/terms/) | [Contact](https://www.mtbachelor.com/culture/community/contact-us/) |
 | Boyne Resorts | alpental, big-sky, boyne-mountain, brighton, cypress-mountain, loon, pleasant-mountain, sugarloaf, summit-at-snoqualmie, sunday-river, the-highlands | The report page is public and robots.txt allows it. The website terms restrict automated reading or reuse. Only facts and a short, credited excerpt are kept. | [Terms](https://www.boyneresorts.com/terms-and-conditions) | [Contact](https://www.boyneresorts.com/) |
 | Killington and Pico | killington, pico | The report page is public and robots.txt allows it. The website terms restrict automated reading or reuse. Only facts and a short, credited excerpt are kept. | [Terms](https://picomountain.com/terms-of-use) | [Contact](https://picomountain.com/media-contact) |
-| Resorts of the Canadian Rockies | station-touristique-stoneham, fernie, kicking-horse, kimberley | The report page is public and robots.txt allows it. The website terms restrict automated reading or reuse. Only facts and a short, credited excerpt are kept. | [Terms](https://skircr.com/legal/privacy-policy/) | [Contact](https://mont-sainte-anne.com/nous-joindre/) |
+| Resorts of the Canadian Rockies | station-touristique-stoneham, fernie, kicking-horse, kimberley, nakiska | The report page is public and robots.txt allows it. The website terms restrict automated reading or reuse. Only facts and a short, credited excerpt are kept. | [Terms](https://skircr.com/tac/privacy-policy/) | [Contact](https://mont-sainte-anne.com/nous-joindre/) |
 | Elk Mountain Ski Resort | elk-mountain | The report page is public and robots.txt allows it. The website terms restrict automated reading or reuse. Only facts and a short, credited excerpt are kept. | [Terms](https://www.elkskier.com/terms-and-conditions/) | [Contact](https://www.elkskier.com/contact-us/) |
 | Ski Sundown | ski-sundown | The report page is public and robots.txt allows it. The website terms restrict automated reading or reuse. Only facts and a short, credited excerpt are kept. | [Terms](https://skisundown.com/terms-conditions/) | [Contact](https://skisundown.com/contact-us/) |
 | Winterplace Ski Resort | winterplace | The report page is public and robots.txt allows it. The website terms restrict automated reading or reuse. Only facts and a short, credited excerpt are kept. | [Terms](https://winterplace.com/terms-conditions) | [Contact](https://winterplace.com/contact-us) |
@@ -401,6 +401,10 @@ Checked 2026-12-30.
 | Lost Trail Ski Area | lost-trail | robots.txt allows the daily report. The published policies do not limit automated reading or reuse. The report counts the open lifts and runs without naming them, so only all or none gives a status. | [Terms](https://losttrail.com/lost-trail-policies/) | [Contact](https://losttrail.com/contact-us/) |
 | Aspen Skiing Company | aspen-highlands, aspen-mountain, aspen-snowmass, buttermilk | The public report pages load lift, run and snow files without a key, and robots.txt allows everything. The website terms allow personal use only. Only facts and a short, credited excerpt are kept. | [Terms](https://www.aspensnowmass.com/aspen-snowmass-app/terms-and-conditions) | [Contact](https://www.aspensnowmass.com/) |
 | Copper Mountain (POWDR) | copper-mountain | The report page offers these addresses to programs. The website terms restrict automated reading. Only facts are kept. | [Terms](https://www.powdr.com/terms/) | [Contact](https://www.coppercolorado.com/) |
+| Mt Norquay | mt-norquay | Robots.txt allows the public conditions page. The website terms prohibit crawling, scraping and copying. Only facts are kept. | [Terms](https://banffnorquay.com/terms-conditions/) | [Contact](https://banffnorquay.com/contact/) |
+| Whitefish Mountain Resort | whitefish | The site has an empty robots.txt. The published policies do not limit automated reading or reuse of the report. | [Terms](https://skiwhitefish.com/policies/) | [Contact](https://skiwhitefish.com/contact-us) |
+| Bridger Bowl | bridger-bowl | Robots.txt allows the public snow report. It gives a status for each lift and none for the runs. The website terms allow personal use only and prohibit robots and the collection of data. Only facts are kept. | [Terms](https://bridgerbowl.com/terms-of-use) | [Contact](https://bridgerbowl.com/contact) |
+| Discovery Ski Area | discovery | Robots.txt allows the public trail report and asks for 30 seconds between requests. The site publishes no website terms. | None found | [Contact](https://www.skidiscovery.com/snow-report/) |
 
 ### Allowed only with a key or an agreement
 
@@ -466,7 +470,7 @@ Checked 2026-12-30.
 
 ### No feed that a program can read
 
-145 mapped mountains.
+146 mapped mountains.
 
 | Provider | Mountains | Basis | Terms | Ask |
 | --- | --- | --- | --- | --- |
@@ -622,5 +626,6 @@ Checked 2026-12-30.
 | Pine Creek Ski Area | pine-creek | The website gives planned lift hours and public days. Its conditions page still shows the end of last season. | None found | [Contact](https://www.pinecreekskiresort.com/contact-info) |
 | Turner Mountain | turner-mountain | The resort publishes operating dates and hours, cameras and a weather station, without individual lift or trail status. | None found | [Contact](https://www.skiturner.com/contact.html) |
 | Antelope Butte | antelope-butte | The public report describes planned operations. The map cannot distinguish plans from confirmed openings. | None found | [Contact](https://www.skiantelopebutte.com/weather-reports) |
+| Yellowstone Club | yellowstone-club | A private club. Its public site reports only summer trails, and no lift or run in winter. | None found | [Contact](https://yellowstoneclub.com/contact) |
 
 <!-- coverage: end -->

@@ -74,6 +74,12 @@ const counts = [
   ["showdown", 40, 4, 0, 34, 0],
   ["turner-mountain", 29, 1, 0, 64, 1],
   ["blacktail-mountain", 23, 4, 0, 35, 1],
+  ["nakiska", 84, 6, 0, 25, 2],
+  ["mt-norquay", 86, 7, 3, 12, 2],
+  ["whitefish", 136, 16, 9, 39, 2],
+  ["bridger-bowl", 70, 11, 0, 48, 2],
+  ["yellowstone-club", 114, 21, 0, 0, 1],
+  ["discovery", 68, 8, 0, 56, 2],
   ["hudson-bay-mountain", 44, 4, 0, 42, 1],
   ["powder-king", 40, 3, 0, 10, 1],
   ["troll-resort", 38, 5, 0, 2, 1],
@@ -486,6 +492,19 @@ const lifts = {
   ],
   "red-river": [["Rug Rat", { archetype: "carpet" }]],
   showdown: [["Payload", { archetype: "triple", seats: 3 }]],
+  nakiska: [["Gold Chair", { archetype: "quad", detachable: true }]],
+  whitefish: [
+    [
+      "Chair 11 Flower Point",
+      { outOfService: "Closed until the resort installs a new motor" },
+    ],
+    ["Heritage T-Bar", { surface: "t-bar" }],
+  ],
+  "yellowstone-club": [
+    ["Lake", { archetype: "bubble-6", seats: 6 }],
+    ["Alpine Greens", { archetype: "tram", seats: 8 }],
+  ],
+  discovery: [["Granite", { archetype: "triple", seats: 3 }]],
   "grouse-mountain": [
     ["Red Skyride", { archetype: "tram", seats: 100 }],
     ["Short Cut Handle Tow", { surface: "rope" }],
@@ -800,6 +819,9 @@ const outlines = {
   eldora: 7,
   "monarch-mountain": 9,
   "montana-snowbowl": 3,
+  whitefish: 1,
+  "bridger-bowl": 5,
+  "yellowstone-club": 2,
   eaglecrest: 3,
   "grouse-mountain": 1,
   "mt-seymour": 4,
@@ -932,6 +954,7 @@ const steep = {
   "grand-targhee": 6,
   "wolf-creek": 1,
   "montana-snowbowl": 1,
+  nakiska: 1,
   "grouse-mountain": 2,
   hoodoo: 15,
   "manning-park": 4,
@@ -1328,8 +1351,8 @@ const warnings = {
   heavenly: /Gates only · Unpatrolled/,
 };
 
-test("441 mountains are live, and each has its own pack folder", () => {
-  assert.equal(live.length, 441);
+test("447 mountains are live, and each has its own pack folder", () => {
+  assert.equal(live.length, 447);
   assert.deepEqual(live.map((m) => m.slug).sort(), [...slugs].sort());
   assert.deepEqual(
     [...counts.map(([slug]) => slug), "killington"].sort(),
@@ -1408,6 +1431,24 @@ test("every map measures the pitch of its runs on the ground it draws", () => {
     const mean = errors.reduce((a, b) => a + b, 0) / errors.length;
     assert.ok(Math.abs(mean) < 3, slug + " is off by " + mean.toFixed(1));
   }
+});
+test("Yellowstone Club and Big Sky share no run, lift or route", () => {
+  const ids = (slug) => {
+    const { trails, lifts, offmap } = load(slug);
+    return [...trails, ...lifts, ...offmap].map((f) => f.id);
+  };
+  const neighbor = new Set(ids("big-sky"));
+  assert.deepEqual(
+    ids("yellowstone-club").filter((id) => neighbor.has(id)),
+    [],
+  );
+});
+test("a lift that only the ski patrol may ride stays off the map", () => {
+  for (const [slug, id] of [
+    ["nakiska", "1325579254"],
+    ["bridger-bowl", "428087163"],
+  ])
+    assert.equal(load(slug).find(id), undefined, slug);
 });
 test("lit and dark pieces of one run stay apart", () => {
   for (const [slug, lit, dark] of [
@@ -1495,6 +1536,7 @@ test("private clubs say who may visit", () => {
     "osler-bluff-ski-club",
     "skaneateles-ski-club",
     "the-heights-ski-country-club",
+    "yellowstone-club",
   ])
     assert.ok(
       load(slug).notes.some(

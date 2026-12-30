@@ -1,0 +1,31 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Discovery Ski Area",
+  "slug": "discovery",
+  "region": "Rocky Mountains",
+  "state": "Montana",
+  "country": "US",
+  "center": [46.2639, -113.2522],
+  "website": "https://www.skidiscovery.com/",
+  "weather": {
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/MSO/125,99/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/K3U3/observations?limit=240",
+      "label": "NWS MSO and Bowman Field Airport"
+    }
+  },
+  "lifts": {
+    "257009998": {
+      "seats": 3,
+      "archetype": "triple"
+    },
+    "257008371": {
+      "name": "Totemoff Carpet"
+    }
+  },
+  "lodges": {
+    "967695210": {
+      "name": "Base Lodge"
+    }
+  }
+}

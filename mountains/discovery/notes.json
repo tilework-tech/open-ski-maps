@@ -1,0 +1,22 @@
+[
+  {
+    "id": "discovery-uphill",
+    "targetType": "lift",
+    "targetId": "5562941",
+    "title": "Uphill travel",
+    "body": "The ski area allows no uphill travel from opening day to closing day, and none between sunset and sunrise at any time of the year.",
+    "category": "access",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-30T23:00:00Z"
+  },
+  {
+    "id": "discovery-private",
+    "targetType": "lift",
+    "targetId": "257009998",
+    "title": "Land outside the national forest",
+    "body": "Some land north and west of the lifts is not national forest. The computed ski lines stay out of it, but the hike zones and cut-back lines do not.",
+    "category": "access",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-30T23:00:00Z"
+  }
+]

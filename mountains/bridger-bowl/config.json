@@ -1,0 +1,26 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Bridger Bowl",
+  "slug": "bridger-bowl",
+  "region": "Rocky Mountains",
+  "state": "Montana",
+  "country": "US",
+  "center": [45.8225, -110.9092],
+  "website": "https://bridgerbowl.com/",
+  "weather": {
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/TFX/101,63/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KBZN/observations?limit=240",
+      "label": "NWS TFX and Bozeman Yellowstone International Airport"
+    }
+  },
+  "lifts": {
+    "428087163": null,
+    "809968900": {
+      "name": "Snowflake"
+    }
+  },
+  "lodges": {
+    "97510393": {}
+  }
+}

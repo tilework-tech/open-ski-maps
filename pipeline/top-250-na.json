@@ -438,7 +438,8 @@
     },
     {
       "rank": 28,
-      "status": "next",
+      "slug": "yellowstone-club",
+      "status": "live",
       "membersOnly": true,
       "name": "Yellowstone Club",
       "state": "MT",
@@ -629,7 +630,8 @@
     },
     {
       "rank": 40,
-      "status": "next",
+      "slug": "whitefish",
+      "status": "live",
       "name": "Whitefish Mountain Resort",
       "state": "MT",
       "country": "US",
@@ -1171,7 +1173,8 @@
     },
     {
       "rank": 74,
-      "status": "next",
+      "slug": "discovery",
+      "status": "live",
       "name": "Discovery Ski Area",
       "state": "MT",
       "country": "US",
@@ -1234,7 +1237,8 @@
     },
     {
       "rank": 78,
-      "status": "next",
+      "slug": "bridger-bowl",
+      "status": "live",
       "name": "Bridger Bowl",
       "state": "MT",
       "country": "US",
@@ -1713,7 +1717,8 @@
     },
     {
       "rank": 108,
-      "status": "next",
+      "slug": "nakiska",
+      "status": "live",
       "name": "Nakiska",
       "state": "AB",
       "country": "CA",
@@ -2076,7 +2081,8 @@
     },
     {
       "rank": 131,
-      "status": "next",
+      "slug": "mt-norquay",
+      "status": "live",
       "name": "Mt Norquay",
       "state": "AB",
       "country": "CA",

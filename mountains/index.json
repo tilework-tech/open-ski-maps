@@ -8452,5 +8452,119 @@
     "night": false,
     "source": "https://www.openstreetmap.org",
     "liveOps": true
+  },
+  {
+    "slug": "mt-norquay",
+    "name": "Mt Norquay",
+    "state": "AB",
+    "region": "AB",
+    "center": [
+      -115.6037,
+      51.2012
+    ],
+    "status": "live",
+    "vertical": 2356,
+    "trails": 86,
+    "lifts": 7,
+    "glades": true,
+    "backcountry": true,
+    "night": true,
+    "source": "https://banffnorquay.com/",
+    "liveOps": true
+  },
+  {
+    "slug": "whitefish",
+    "name": "Whitefish Mountain Resort",
+    "state": "MT",
+    "region": "MT",
+    "center": [
+      -114.3469,
+      48.4959
+    ],
+    "status": "live",
+    "vertical": 2293,
+    "trails": 136,
+    "lifts": 16,
+    "glades": true,
+    "backcountry": true,
+    "night": true,
+    "source": "https://skiwhitefish.com/",
+    "liveOps": true
+  },
+  {
+    "slug": "nakiska",
+    "name": "Nakiska",
+    "state": "AB",
+    "region": "AB",
+    "center": [
+      -115.17,
+      50.9479
+    ],
+    "status": "live",
+    "vertical": 2539,
+    "trails": 84,
+    "lifts": 6,
+    "glades": true,
+    "backcountry": true,
+    "night": false,
+    "source": "https://skinakiska.com/",
+    "liveOps": true
+  },
+  {
+    "slug": "bridger-bowl",
+    "name": "Bridger Bowl",
+    "state": "MT",
+    "region": "MT",
+    "center": [
+      -110.9152,
+      45.8151
+    ],
+    "status": "live",
+    "vertical": 2680,
+    "trails": 70,
+    "lifts": 11,
+    "glades": true,
+    "backcountry": true,
+    "night": false,
+    "source": "https://bridgerbowl.com/",
+    "liveOps": true
+  },
+  {
+    "slug": "yellowstone-club",
+    "name": "Yellowstone Club",
+    "state": "MT",
+    "region": "MT",
+    "center": [
+      -111.4313,
+      45.2385
+    ],
+    "status": "live",
+    "vertical": 2667,
+    "trails": 114,
+    "lifts": 21,
+    "glades": true,
+    "backcountry": true,
+    "night": false,
+    "source": "https://yellowstoneclub.com/",
+    "liveOps": false
+  },
+  {
+    "slug": "discovery",
+    "name": "Discovery Ski Area",
+    "state": "MT",
+    "region": "MT",
+    "center": [
+      -113.2522,
+      46.2639
+    ],
+    "status": "live",
+    "vertical": 2444,
+    "trails": 68,
+    "lifts": 8,
+    "glades": true,
+    "backcountry": true,
+    "night": false,
+    "source": "https://www.skidiscovery.com/",
+    "liveOps": true
   }
 ]

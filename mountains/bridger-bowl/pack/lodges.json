@@ -1,0 +1,25 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"lodges": [
+{"id":"97510391","name":"Jim Bridger Lodge","point":[1369,-280],"amenities":["restaurant","ski_school"]},
+{"id":"97510393","name":"Deer Park Chalet","point":[280,-130],"amenities":["restaurant"]},
+{"id":"97510394","name":"Saddle Peak Lodge","point":[1447,-243],"amenities":["restaurant"]}
+],
+"places": [
+{"id":"357938735","name":"Saddle Peak","kind":"peak","point":[-1664,2396]},
+{"id":"4272334370","name":"Grizzly Ridge","kind":"food","point":[1472,-326]},
+{"id":"97510392","name":"Ski Patrol Headquarters","kind":"patrol","point":[1490,-161]}
+],
+"buildings": [
+{"name":"Jim Bridger Lodge","height_m":22,"path":[[1349,-293],[1376,-302],[1389,-268],[1361,-258],[1349,-293]]},
+{"name":"Ski Patrol Headquarters","path":[[1476,-158],[1488,-175],[1504,-163],[1493,-147],[1476,-158]]},
+{"name":"Deer Park Chalet","height_m":22,"path":[[256,-131],[296,-148],[304,-128],[264,-112],[256,-131]]},
+{"name":"Saddle Peak Lodge","height_m":22,"path":[[1445,-219],[1418,-257],[1444,-275],[1470,-237],[1445,-219]]},
+{"path":[[2308,-635],[2317,-638],[2316,-641],[2319,-642],[2315,-655],[2303,-652],[2308,-635]]},
+{"name":"Round House Sports","path":[[1457,-330],[1477,-325],[1479,-340],[1461,-345],[1457,-330]]},
+{"name":"Bridger Bowl Maintenance Building","path":[[1682,-319],[1678,-301],[1652,-309],[1647,-309],[1644,-306],[1636,-306],[1637,-316],[1645,-316],[1645,-324],[1682,-319]]},
+{"name":"Alpine Cabin","path":[[348,-1209],[361,-1199],[371,-1212],[358,-1222],[348,-1209]]},
+{"name":"Snowflake Hut","path":[[1563,-79],[1564,-70],[1575,-71],[1574,-80],[1563,-79]]}
+]
+}
