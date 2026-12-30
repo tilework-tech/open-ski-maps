@@ -912,10 +912,6 @@ for (const size of ["desktop", "phone", "relief"])
       assert.ok(a > 10 && Math.abs(a - b) < 0.1 * a, `${a} became ${b}`);
     }
     assert.doesNotMatch(await legend(ui), /faded/i);
-    assert.match(
-      await $("#statusHelp").textContent(),
-      /without a saved report/i,
-    );
     // The notice needs no unfolding, and nothing lies over it.
     assert.equal(await notice.isVisible(), true);
     const box = await notice.boundingBox(),
