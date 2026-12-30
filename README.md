@@ -16,6 +16,8 @@ Use **Find** to search for a terrain park or halfpipe. The card shows the resort
 
 Friends can share a link and see each other live on a map, without accounts, once the group function is deployed. See [group sharing](docs/group-sharing.md).
 
+For days without a signal, open a mountain and choose **Layers**, then **Save offline**. Its 3D map and your location then work without a connection, and the last weather and lift status show when they were read. See [offline maps](docs/offline-maps.md).
+
 ## Add what you know
 
 You do not need to write code. To correct a run, lift, lodge or view, edit `mountains/<slug>/config.json`. To warn others about access or a closure, use **Add note** on the map, then **Copy JSON for PR**. [CONTRIBUTING.md](CONTRIBUTING.md) explains both, and the MIT layers for your own GPS tracks.
@@ -55,7 +57,7 @@ npm run dev
 | `npm test` | Site, infrastructure, engine and pack tests, including the scan for mountain names in the engine |
 | `npm run check:mountains` | Validates every pack and contributed layer |
 | `npm run test:e2e` | The site in desktop and mobile Chromium. Set `CHROME` to a local Chrome, and `SITE_URL` to test a running build |
-| `npm run test:browser` | The engine in Chrome on every mountain and four screen types. `ONLY=stowe,burke` picks some |
+| `npm run test:browser` | The engine in Chrome on every mountain and four screen types, group sharing, and the built site without a connection. `ONLY=stowe,burke` picks some mountains for the engine |
 | `node bench/perf-bench.mjs --engines ../old,.` | Compares the speed and memory of two checkouts. See [bench](bench/README.md) |
 | `npm run test:raster` | Terrain analysis. Run it inside the Python environment |
 | `npm run build` | Builds the self-contained site in `dist/` |
@@ -78,7 +80,7 @@ npm run dev
 | [mountains](mountains) | Per mountain: `config.json` and `notes.json` from people, `pack/` from the builder |
 | [assets/lifts](assets/lifts) | Lift models as GLB files, and the code that generates them |
 | [infra](infra) | AWS hosting for the website |
-| [tools](tools) | Vite plugin for packs, importer, data checks, and the generators of the regional map and the skyline |
+| [tools](tools) | Vite plugins for packs and offline use, importer, data checks, and the generators of the regional map, the skyline and the app icons |
 
 ## Analytics
 

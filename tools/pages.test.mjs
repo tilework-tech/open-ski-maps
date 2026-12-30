@@ -18,8 +18,8 @@ beforeAll(async () => {
   const { config } = await loadConfigFromFile({ command: 'build', mode: 'production' }, join(root, 'vite.config.ts'))
   const packs = {
     name: 'packs',
-    resolveId: (id) => (id === 'virtual:packs' ? '\0' + id : null),
-    load: (id) => (id === '\0virtual:packs' ? 'export default {}' : null),
+    resolveId: (id) => (id.startsWith('virtual:pack') ? '\0' + id : null),
+    load: (id) => (id.startsWith('\0virtual:pack') ? 'export default {}' : null),
   }
   await build({
     ...config,

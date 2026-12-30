@@ -1,3 +1,5 @@
+import { disconnected } from './offline'
+
 type Fetch = typeof globalThis.fetch
 type Reader = (slug: string, signal?: AbortSignal) => Promise<object | null | undefined>
 
@@ -54,21 +56,38 @@ const read = statusReader()
 
 interface LiveMap {
   ready: Promise<unknown>
-  operations(live?: object | null): boolean
+  operations(live?: object | null, how?: { saved: boolean }): boolean
+}
+interface Sources {
+  reader?: Reader
+  online?: () => boolean
+  /** The status that this device kept, for a visit without a connection. */
+  recall?: () => Promise<object | null | undefined>
+  /** Gets each status that was read. */
+  note?: (status: object) => void
 }
 /** Shows live status on a map when there is any, and keeps it current until the signal aborts. */
-export function keepLive(map: LiveMap, slug: string, signal: AbortSignal, reader = read) {
+export function keepLive(
+  map: LiveMap,
+  slug: string,
+  signal: AbortSignal,
+  { reader = read, online = () => !disconnected(), recall, note }: Sources = {},
+) {
   let latest: object | null = null
   const refresh = async () => {
     // The map takes seconds to draw, so ask in the meantime.
-    const [status] = await Promise.all([reader(slug, signal), map.ready])
+    const [status] = await Promise.all([online() ? reader(slug, signal) : undefined, map.ready])
+    if (signal.aborted) return
+    if (status) note?.(status)
     // After a failed request the last status stays until the engine finds it too old.
     if (status !== undefined) latest = status
-    if (!signal.aborted) map.operations(latest ?? status)
+    else latest ??= (await recall?.()) ?? null
+    if (!signal.aborted) map.operations(latest ?? status, { saved: status === undefined })
   }
   // A map that could not load says so itself.
   const update = () => void refresh().catch(() => {})
   update()
   const timer = setInterval(update, 600000)
   signal.addEventListener('abort', () => clearInterval(timer))
+  for (const event of ['online', 'offline']) globalThis.addEventListener?.(event, update, { signal })
 }

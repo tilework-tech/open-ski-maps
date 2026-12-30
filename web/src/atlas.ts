@@ -7,6 +7,7 @@ import { MountainRegistry, regions, type Mountain } from './registry'
 import { MAX_ZOOM } from './tiles'
 import { feet } from './directory'
 import { icon } from './icons'
+import type { Keeper } from './offline'
 
 const points = MountainRegistry.map((m) => ({ ...project(m.center), m }))
 /** Names by importance. `from` and `to` are the zooms between which each one helps. */
@@ -28,7 +29,12 @@ const CLOSEST = 2 ** MAX_ZOOM
 const STATE_SHIFTS = [0, 1, 2, 3, 4, 5, 6].flatMap((n) => (n ? [-12 * n, 12 * n] : [0]))
 const limit = (x: number, min: number, max: number) => Math.max(min, Math.min(x, max))
 type Camera = Point & { z: number }
-export function atlas(root: HTMLElement, choose: (m: Mountain) => void, regionChange: (r: string) => void) {
+export function atlas(
+  root: HTMLElement,
+  choose: (m: Mountain) => void,
+  regionChange: (r: string) => void,
+  keeper?: Keeper,
+) {
   const land = root.querySelector<SVGSVGElement>('#land')!,
     pins = root.querySelector<HTMLElement>('#pins')!,
     tip = root.querySelector<HTMLElement>('[role=tooltip]')!
@@ -156,18 +162,20 @@ export function atlas(root: HTMLElement, choose: (m: Mountain) => void, regionCh
         const b = document.createElement('button'),
           group = members.length > 1
         const m = members[0].p.m,
-          live = members.some(({ p }) => p.m.status === 'live')
+          live = members.some(({ p }) => p.m.status === 'live'),
+          saved = members.filter(({ p }) => keeper?.get(p.m.slug)).length
         b.className =
           (group ? 'cluster' : 'pin') +
           ' ' +
-          (live ? 'live' : members.some(({ p }) => p.m.status === 'queued') ? 'queued' : 'planned')
+          (live ? 'live' : members.some(({ p }) => p.m.status === 'queued') ? 'queued' : 'planned') +
+          (saved ? ' kept' : '')
         b.style.left = x + 'px'
         b.style.top = y + 'px'
         b.setAttribute(
           'aria-label',
           group
             ? members.length + ' mountains · ' + members.map(({ p }) => p.m.name).join(', ')
-            : m.name + ' · ' + (live ? '3D Live' : 'Contribute'),
+            : m.name + ' · ' + (live ? '3D Live' : 'Contribute') + (saved ? ' · Saved offline' : ''),
         )
         b.innerHTML = group ? String(members.length) : icon('mountain')
         if (live || (!group && cam.z > home * 4)) {
@@ -190,14 +198,16 @@ export function atlas(root: HTMLElement, choose: (m: Mountain) => void, regionCh
                 .slice(0, 3)
                 .map(({ p }) => p.m.name)
                 .join(', ') +
-              (members.length > 3 ? '…' : '')
+              (members.length > 3 ? '…' : '') +
+              (saved ? `\n${saved} saved offline` : '')
             : m.name +
               (live ? ' · 3D Live' : ' · Contribute') +
               '\n' +
               feet(m) +
               ' vertical · ' +
               m.trails +
-              ' trails'
+              ' trails' +
+              (saved ? '\nSaved offline' : '')
           tip.hidden = false
           tip.style.left = limit(x - tip.offsetWidth / 2, 8, w - tip.offsetWidth - 8) + 'px'
           tip.style.top = (y > tip.offsetHeight + 35 ? y - tip.offsetHeight - 28 : y + 28) + 'px'
@@ -302,6 +312,9 @@ export function atlas(root: HTMLElement, choose: (m: Mountain) => void, regionCh
       animate,
     )
   }
+  keeper?.onChange(() => {
+    if (w) draw()
+  })
   const [plus, minus, reset] = root.querySelectorAll<HTMLButtonElement>('.zoom button')
   new ResizeObserver(() => {
     if (!root.clientWidth || !root.clientHeight || (w === root.clientWidth && h === root.clientHeight)) return

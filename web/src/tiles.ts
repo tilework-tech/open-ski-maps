@@ -12,6 +12,8 @@ export type View = Camera & { width: number; height: number; ratio: number }
 export const MAX_ZOOM = 12
 /** The deepest level that ships with the site. */
 const SHIPPED = 5
+/** The deepest level that the site keeps on the device. tools/offline.mjs names the same one. */
+const OFFLINE = 2
 
 const files = import.meta.glob<string>('./basemap/*.webp', { eager: true, query: '?url', import: 'default' })
 /** The address of a tile that ships with the site. */
@@ -45,8 +47,12 @@ function cover({ x, y, scale, width, height }: View, z: number) {
   for (let row = top; row <= bottom; row++) for (let col = left; col <= right; col++) tiles.push({ z, x: col, y: row })
   return tiles
 }
-/** The tiles that fill a view. Without `live`, only those that ship with the site. */
-export function tilesFor(view: View, { live }: { live: boolean }): Tile[] {
+/**
+ * The tiles that fill a view. Without `live`, only those that ship with the site, and `offline` only
+ * those that the device keeps.
+ */
+export function tilesFor(view: View, { live, offline = false }: { live: boolean; offline?: boolean }): Tile[] {
+  if (offline) return cover(view, Math.min(OFFLINE, level(view)))
   const wanted = level(view)
   // From afar the shipped tiles are sharp enough for every screen, and cost the visitor much less.
   if (wanted > SHIPPED && Math.log2(view.scale) <= SHIPPED + 1.1) {

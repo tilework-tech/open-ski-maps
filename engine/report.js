@@ -51,19 +51,19 @@ export function weatherReport({
   // tap keeps it open.
   const why = $("#why"),
     reason = $("#reason");
-  let kept = false;
+  let pinned = false;
   function explain(open, keep = false) {
-    kept = open && keep;
+    pinned = open && keep;
     reason.hidden = !open;
     why.setAttribute("aria-expanded", String(open));
   }
-  why.onclick = () => explain(!kept, true);
+  why.onclick = () => explain(!pinned, true);
   why.onpointerenter = (e) => {
-    if (e.pointerType === "mouse" && !kept) explain(true);
+    if (e.pointerType === "mouse" && !pinned) explain(true);
   };
   // The way from the question mark to its answer stays inside the cue.
   $("#cue").onpointerleave = (e) => {
-    if (e.pointerType === "mouse" && !kept) explain(false);
+    if (e.pointerType === "mouse" && !pinned) explain(false);
   };
   why.onblur = () => explain(false);
   // Without this, a click on the text would take the focus and close it.
@@ -81,7 +81,18 @@ export function weatherReport({
   fit();
 
   let requested = false,
-    answer = null;
+    answer = null,
+    /** Whether the host kept the status from an earlier request. */
+    kept = false;
+  /** The time on the same day, and else the date. */
+  const brief = (time) =>
+    weather.day(time) === weather.day(Date.now())
+      ? weather.clock(time)
+      : weather.date(time);
+  /** How old something is that could not be read again. */
+  const savedAt = (time) =>
+    (navigator.onLine === false ? "Offline · Saved " : "Saved ") +
+    weather.label(time);
   /** Yesterday without hourly weather has only the range of the whole day. */
   const daily = (w) => state.previous && !w.hourly;
   const degrees = (w, { temp, low, high }) =>
@@ -320,8 +331,9 @@ export function weatherReport({
                 day: "numeric",
                 timeZone: "UTC",
               })) +
-            " · checked " +
-            weather.label(ops.fetchedAt),
+            (kept
+              ? " · " + savedAt(ops.fetchedAt)
+              : " · checked " + weather.label(ops.fetchedAt)),
     );
     return [line];
   }
@@ -350,11 +362,20 @@ export function weatherReport({
       ops.live ||
       ops.known(false) ||
       (kind === "none" && !onInterest);
-    if (!box.hidden && kind !== "thanks") fill(box, kind, () => offer(kind));
+    if (!box.hidden && kind !== "thanks")
+      fill(box, [kind, kept], () => offer(kind));
   }
   function offer(kind) {
     if (kind === "old")
-      return [node("p", "", "No lift or trail report for today yet.")];
+      return [
+        node(
+          "p",
+          "",
+          kept
+            ? "The saved lift and trail report is too old to show."
+            : "No lift or trail report for today yet.",
+        ),
+      ];
     if (kind === "unreachable")
       return [node("p", "", "Lift and trail reports are out of reach.")];
     const button = node("button", "");
@@ -378,27 +399,41 @@ export function weatherReport({
     return [button];
   }
   return {
-    /** Shows the reading `w` out of the weather `data`. `live` says it is new. */
-    render(w, data, live) {
+    /**
+     * Shows the reading `w` out of the weather `data`. `live` says it is new, and
+     * `readAt` when it was read, which nobody knows about the weather of a pack.
+     */
+    render(w, data, live, readAt) {
       const hidden = !state.layers.weather;
       $("#conditions .stamp").textContent = !w.summit
         ? "No weather report"
-        : (state.previous && w.hourly
-            ? "Previous Day"
-            : live && !state.previous
-              ? "Live"
-              : "Snapshot") +
-          " · " +
-          weather.label(w.time);
+        : !live && readAt && !state.previous
+          ? savedAt(readAt)
+          : (state.previous && w.hourly
+              ? "Previous Day"
+              : live && !state.previous
+                ? "Live"
+                : "Snapshot") +
+            " · " +
+            weather.label(w.time);
       const seen = hidden ? state.measured : state.sky.weather;
       const [trails] = counts(),
         isOld = !live && w.summit;
+      // Whatever is not from now says since when. Of two times, the older one.
+      const times = [
+        ops.live && kept && trails.told && Date.parse(ops.fetchedAt),
+        isOld && readAt,
+      ].filter(Boolean);
       const line = [
         trails.told && `${trails.open}/${trails.told} trails`,
         // Previous Day shows its time beside the slider. Old weather must not
         // look like the weather of this minute.
         !state.previous &&
-          (isOld ? "Snapshot" : !trails.told && weather.clock(new Date())),
+          (times.length
+            ? "Saved " + brief(Math.min(...times))
+            : isOld
+              ? "Snapshot"
+              : !trails.told && weather.clock(new Date())),
         w.summit ? range(w) : "No weather report",
         w.summit && seen,
       ]
@@ -437,9 +472,13 @@ export function weatherReport({
       notes();
       request();
     },
-    /** What the host found: "none", or an "old" or "unreachable" report. */
-    answered(found) {
+    /**
+     * What the host found: "none", or an "old" or "unreachable" report. `saved`
+     * says that it comes from an earlier request.
+     */
+    answered(found, saved = false) {
       answer = found;
+      kept = saved;
     },
     /** The map has another size. */
     fit,

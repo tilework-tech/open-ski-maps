@@ -47,6 +47,8 @@ gh workflow run deploy.yml --ref main
 
 Files in `assets/` have a hash in their name, and each map pack in `mountains/` sits in a folder named by its hash. Both are cached for a year and kept after later deploys, so open pages keep working. Everything else is cached for five minutes and invalidated.
 
+`sw.js`, the worker for [offline maps](../docs/offline-maps.md), and `shell.json`, its list of files, are part of everything else and need no header of their own. Browsers skip their HTTP cache when they look for a new worker, because the site registers it with `updateViaCache: 'none'`. If you raise `max-age` for these files or stop the invalidation, give `sw.js`, `shell.json` and `index.html` `Cache-Control: no-cache`. Never cache `sw.js` as immutable, because its address stays the same when its content changes.
+
 A deploy also removes files that are not in the build.
 
 ## Live status
@@ -66,7 +68,7 @@ CloudFront sends `/api/group/*` to a function that keeps the last position of fr
 
 - **Access:** only this distribution can call the function. The function can read and write its own table and its log, and nothing else.
 - **Load:** nothing is cached, so every request reaches the function. At most 20 copies of it run at once. The table is billed by request.
-- **Update:** the `deploy` workflow does not publish this function yet. Code changes need step 2 of [Set up](#set-up), like template changes. The deploy role may already update the function. What is missing is a workflow step that builds and zips it, then runs `aws lambda update-function-code --function-name open-ski-maps-group-share`.
+- **Update:** the `deploy` workflow also publishes the `open-ski-maps-group-share` function code on pushes to `main`. It updates a function that the stack already has, and fails without one. Template or IAM changes still use step 2 of [Set up](#set-up).
 - **Check:** this starts an empty group, which expires after a day. The answer has a `roomId`. The log group is `/aws/lambda/open-ski-maps-group-share`.
 
   ```sh

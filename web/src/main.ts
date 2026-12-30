@@ -6,11 +6,15 @@ import { icon } from './icons'
 import { createGroup, invitation } from './group'
 import { keepLive } from './live-ops'
 import { SITE, mountainTitle } from './meta'
+import { disconnected, startOffline } from './offline'
+import { savedMaps } from './saved'
+import sizes from 'virtual:pack-sizes'
 
 const analytics = startAnalytics({
   key: import.meta.env.VITE_POSTHOG_KEY,
   host: import.meta.env.VITE_POSTHOG_HOST,
 })
+const keeper = startOffline()
 const get = <T extends HTMLElement = HTMLElement>(selector: string) => document.querySelector<T>(selector)!
 const site = get('#site'),
   stage = get('#stage'),
@@ -67,8 +71,14 @@ function choose(m: Mountain) {
   if (here.includes(m)) navigate('/m/' + m.slug)
   else info(m)
 }
-const focus = atlas(map, choose, changeRegion)
-const filter = directory(table, choose, () => changeRegion(''))
+const focus = atlas(map, choose, changeRegion, keeper)
+const filter = directory(table, choose, () => changeRegion(''), keeper)
+if (keeper) savedMaps({ keeper, opener: get('#offline-maps'), dialog, box: get('#details'), find: findMountain, open: choose })
+/** What the engine asks from other sites would only fill the log with errors when there is no connection. */
+const reach: typeof fetch = async (input, init) => {
+  if (disconnected() && new URL(String(input), location.href).origin !== location.origin) throw new TypeError('No connection')
+  return fetch(input, init)
+}
 let region = ''
 const pills = Object.entries({ '': 'All regions', ...regions }).map(([code, name]) => {
   const b = document.createElement('button')
@@ -162,8 +172,40 @@ async function render() {
   const canvas = document.createElement('div')
   canvas.className = 'map'
   stage.replaceChildren(canvas, loading)
+  /** Says why there is no map, and leaves the ways out. */
+  function stop(reason: string, again: () => void) {
+    const message = loading.querySelector('p')!,
+      retry = document.createElement('button')
+    message.role = 'alert'
+    message.textContent = reason
+    retry.textContent = 'Try again'
+    retry.onclick = again
+    loading.append(retry)
+  }
+  const { slug } = mountain
+  const redraw = () => {
+    void render()
+    stage.querySelector('button')?.focus()
+  }
+  /** After a deploy, a page that was open for long asks for scripts that this device never had. */
+  let outdated = false
   try {
-    const [pack, { mountSkiMap }] = await Promise.all([openPack(mountain.slug), import('../../engine/index.js')])
+    const [source, { mountSkiMap }] = await Promise.all([
+      openPack(slug),
+      import('../../engine/index.js').catch((error) => {
+        outdated = true
+        throw error
+      }),
+    ])
+    const published = typeof source === 'string' ? source : undefined
+    const pack = keeper && published ? await keeper.folder(slug, published) : source
+    if (signal.aborted) return
+    if (!pack) {
+      stop(mountain.name + ' is not saved on this device. Connect to the internet to open it.', redraw)
+      window.addEventListener('online', () => void render(), { signal, once: true })
+      return
+    }
+    const savedWeather = await keeper?.recall(slug, 'weather')
     // Aborting the signal removes the map and frees its graphics memory.
     if (signal.aborted) return
     const map = mountSkiMap(canvas, pack, {
@@ -176,28 +218,28 @@ async function render() {
       liveWeather: !sandbox && import.meta.env.VITE_LIVE_WEATHER !== 'false',
       weatherFeed: import.meta.env.VITE_WEATHER_FEED || undefined,
       avalanche: !sandbox,
+      savedWeather,
+      onWeather: (report) => void keeper?.note(slug, 'weather', report),
+      offline: published ? keeper?.copy(slug, published, sizes[slug]) : undefined,
+      fetch: reach,
       openLink: sandbox && nori ? (link) => nori.open(link) : undefined,
-      group: sandbox ? undefined : createGroup({ slug: mountain.slug, signal }),
+      group: sandbox ? undefined : createGroup({ slug, signal }),
       onInterest: sandbox ? undefined : ({ slug }) => analytics.track('live_updates_requested', { mountain: slug }),
     })
-    if (!sandbox) keepLive(map, mountain.slug, signal)
+    if (!sandbox)
+      keepLive(map, slug, signal, {
+        recall: async () => (await keeper?.recall(slug, 'ops'))?.value,
+        note: (status) => void keeper?.note(slug, 'ops', status),
+      })
     await map.ready
     // The sandbox has no network, so its maps have no status to wait for.
     if (sandbox) map.operations(null)
     loading.remove()
+    keeper?.begin()
   } catch (error) {
     if (signal.aborted) return
     current.abort()
-    const message = loading.querySelector('p')!,
-      retry = document.createElement('button')
-    message.role = 'alert'
-    message.textContent = mountain.name + ' could not load.'
-    retry.textContent = 'Try again'
-    retry.onclick = () => {
-      void render()
-      stage.querySelector('button')?.focus()
-    }
-    loading.append(retry)
+    stop(mountain.name + ' could not load.', outdated ? () => location.reload() : redraw)
     console.error(error)
   }
 }

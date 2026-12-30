@@ -230,6 +230,30 @@ p {
   scrollbar-width: thin;
   scrollbar-color: #ffffff40 transparent;
 }
+.counts {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+#site #offline-maps {
+  padding: 9px 15px;
+  border: 1px solid #ffffff30;
+  border-radius: 30px;
+  font-size: 14px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+#site #offline-maps:hover {
+  background: #37354b;
+}
+#offline-maps svg {
+  width: 17px;
+  height: 17px;
+}
+#offline-maps b {
+  color: #8fe3c0;
+}
 #live-count {
   display: flex;
   align-items: center;
@@ -374,6 +398,18 @@ p {
     0 0 0 6px #ff865542,
     0 0 25px #ff754588;
   color: #201724;
+}
+/* A map on this device. */
+#pins button.kept::after {
+  content: '';
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  width: 13px;
+  height: 13px;
+  border: 2px solid #17172b;
+  border-radius: 50%;
+  background: #8fe3c0;
 }
 #pins button:hover,
 #pins button:focus-visible {
@@ -613,6 +649,10 @@ th span {
   background: #ff854529;
   color: #ffad7b;
 }
+.status.kept {
+  background: #8fe3c01f;
+  color: #a8ecd0;
+}
 .status.queued {
   background: #ffcd7e18;
   color: #ffd79b;
@@ -661,6 +701,41 @@ th span {
 .facts b {
   display: block;
   font-size: 22px;
+}
+.saved {
+  max-height: 40dvh;
+  margin: 14px 0;
+  padding: 0;
+  overflow: auto;
+  list-style: none;
+}
+.saved li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 0 12px;
+  padding: 10px 0;
+  border-top: 1px solid var(--stroke);
+}
+#site .saved button {
+  min-height: 44px;
+  justify-content: flex-start;
+  text-align: left;
+  font-weight: 750;
+}
+#site .saved button:not(.remove, :disabled):hover {
+  color: var(--sun);
+}
+#site .saved .remove {
+  color: #ffb3bd;
+  font-size: 14px;
+}
+.saved small {
+  grid-column: 1 / -1;
+  color: #c9c8d6;
+}
+#details h2:focus {
+  outline: none;
 }
 #details a {
   margin-top: 22px;
@@ -879,6 +954,7 @@ th span {
   #site .tabs button,
   #regions button,
   .filters label,
+  #site #offline-maps,
   #empty button {
     min-height: 44px;
   }

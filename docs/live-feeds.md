@@ -78,6 +78,8 @@ The function never answers 403 or 404, because the distribution replaces those w
 
 Planned lift hours without an opening status, as at Arctic Valley, are not a status.
 
+A [saved mountain](offline-maps.md) keeps its last report on the visitor's device, for times without a connection or an answer. The map marks it "Saved" with the time of `fetchedAt`, and refuses it by the same rules as any other report: after 12 hours, or on another day at the resort.
+
 Reports stay out of this repository and out of its licenses.
 
 ## Try sources on a computer

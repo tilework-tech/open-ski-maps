@@ -1,8 +1,9 @@
 import { createHash } from 'node:crypto'
-import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { zlibSync } from 'fflate'
+import { packFiles } from '../engine/pack.js'
 import { readPack } from '../pipeline/lib/files.mjs'
 
 // Most of a pack is its two finest grids. An artifact bundle is limited to
@@ -16,6 +17,8 @@ const base64 = (bytes) => Buffer.from(bytes).toString('base64')
 /**
  * `virtual:packs` maps every built mountain to a function that returns what
  * mountSkiMap needs: a folder URL, or in an artifact a pack object.
+ * `virtual:pack-sizes` maps it to the bytes that its map reads, so that the site
+ * can say how large a download is.
  *
  * `mountains` is the data folder. `store` is where an artifact build writes the
  * items for the document store. `only` lists the slugs of a partial build.
@@ -23,7 +26,8 @@ const base64 = (bytes) => Buffer.from(bytes).toString('base64')
  */
 export function packs({ mountains = fileURLToPath(new URL('../mountains', import.meta.url)), store, artifact, only } = {}) {
   if (artifact && !store) throw new Error('Set TERRAIN_STORE to a folder for the document store items')
-  const name = 'virtual:packs'
+  const name = 'virtual:packs',
+    sizes = 'virtual:pack-sizes'
   const folder = (slug) => join(mountains, slug, 'pack')
   const built = () => readdirSync(mountains).filter((s) => existsSync(join(folder(s), 'mountain.json')))
   const slugs = () => {
@@ -42,6 +46,10 @@ export function packs({ mountains = fileURLToPath(new URL('../mountains', import
     const path = `mountains/${slug}/${hash.digest('hex').slice(0, 12)}/`
     for (const [file, source] of files) plugin.emitFile({ type: 'asset', fileName: path + file, source })
     return config.base + path
+  }
+  const size = (slug) => {
+    const mountain = JSON.parse(readFileSync(join(folder(slug), 'mountain.json'), 'utf8'))
+    return packFiles(mountain).reduce((sum, file) => sum + statSync(join(folder(slug), file)).size, 0)
   }
   function split(slug, grid, bytes) {
     const hash = createHash('sha256').update(bytes).digest('hex').slice(0, 16),
@@ -71,8 +79,13 @@ export function packs({ mountains = fileURLToPath(new URL('../mountains', import
     configResolved(resolved) {
       config = resolved
     },
-    resolveId: (id) => (id === name || id.startsWith(name + '/') ? '\0' + id : null),
+    resolveId: (id) => (id === sizes || id === name || id.startsWith(name + '/') ? '\0' + id : null),
     load(id) {
+      if (id === '\0' + sizes) {
+        // An artifact has no network to download with.
+        const all = artifact ? [] : slugs().map((slug) => [slug, size(slug)])
+        return 'export default ' + JSON.stringify(Object.fromEntries(all))
+      }
       if (!id.startsWith('\0' + name)) return
       const slug = id.slice(name.length + 2)
       if (slug) return bundled(slug)

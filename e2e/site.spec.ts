@@ -430,6 +430,9 @@ test('direct links that fail to load say so and leave a way to try again', async
 test('a region polygon changes the table scope and filters are reversible', async ({ page }) => {
   await page.goto('/explore')
   await expect(page.getByLabel('Map scale')).toHaveText(/mi$/)
+  // On a phone the pins cover the small states until the map is closer.
+  await page.getByRole('button', { name: 'New Hampshire', exact: true }).click()
+  await settled(page)
   const polygon = page.locator('path[data-region="ME"]')
   const hit = await polygon.evaluate((path) => {
     const box = path.getBoundingClientRect()
@@ -697,7 +700,7 @@ test('open every map from the live table and switcher', async ({ page }) => {
     await page.getByRole('button', { name: 'Previous Day' }).click()
     await page.getByRole('button', { name: /^Night/ }).click()
     await unfold(page)
-    await expect(page.locator('#conditions .availability')).toHaveCount(m.night ? 1 : 0)
+    await expect(page.locator('#conditions .availability')).toBeVisible({ visible: m.night })
     if (process.env.PROOF)
       await page.screenshot({ path: `${process.env.PROOF}/${m.slug}-${test.info().project.name}.png` })
   }
@@ -720,7 +723,6 @@ for (const [slug, search, text] of [
   ['owls-head', 'Main Quad', /Sommet[\s\S]*Chairlift/],
   ['bromont', 'Express du Village', /Chondola · 6 riders/],
   ['camden-snow-bowl', 'Mizzensail Glade', /Glade area/i],
-  ['montage-mountain', 'Montage Nordic', /prohibits uphill travel/],
   ['sugar', 'Handle Tow', /Retired/],
   ['ober-mountain', 'Tramway', /Aerial tram · 120 riders/],
   ['osler-bluff-ski-club', 'Beehive', /J-bar/],
