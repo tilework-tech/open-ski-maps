@@ -14,6 +14,18 @@ import { disposeModels } from "./astra/models.js";
 import { EXAGGERATION, clamp } from "./pack.js";
 import { occluder } from "./occlusion.js";
 
+/** Whether the device has memory for smooth edges. Safari does not say. */
+export const roomy = !(navigator.deviceMemory < 4);
+/**
+ * Whether the processor stands in for a graphics card. Every sample costs it a
+ * whole pixel, and an orbit would take 70% longer.
+ */
+function onProcessor(gl) {
+  const info = gl.getExtension("WEBGL_debug_renderer_info"),
+    name = gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER);
+  return /swiftshader|llvmpipe|softpipe|basic render/i.test(name);
+}
+
 /** The WebGL scene: terrain, forest, buildings, lifts and the camera. */
 export function world(canvas, context, state, place, pack, ui, prepared) {
   const { radius, height } = pack,
@@ -26,7 +38,7 @@ export function world(canvas, context, state, place, pack, ui, prepared) {
     canvas,
     context,
     alpha: false,
-    antialias: false,
+    antialias: roomy,
   });
   // Reading compile logs blocks the main thread until the GPU catches up.
   renderer.debug.checkShaderErrors = !!import.meta.env?.DEV;
@@ -142,9 +154,27 @@ export function world(canvas, context, state, place, pack, ui, prepared) {
   // again when the weather changes.
   scene.fog = transport.fog = new T.FogExp2(0xffffff, 0);
   const hdr = renderer.extensions.has("EXT_color_buffer_float");
+  /**
+   * Samples per pixel that smooth the edges of the ground and what stands on
+   * it. Small pixels need fewer, and phones have less memory for them. The
+   * canvas smooths the lifts, which are drawn on it directly.
+   */
+  function samples() {
+    if (!roomy || onProcessor(context)) return 0;
+    // three.js drops the samples of a finished picture there, and bloom still
+    // needs them.
+    if (/OculusBrowser/.test(navigator.userAgent)) return 0;
+    const offered = context.getInternalformatParameter(
+      context.RENDERBUFFER,
+      hdr ? context.RGBA16F : context.RGBA8,
+      context.SAMPLES,
+    );
+    return Math.min(ui.ratio() < 1.5 ? 4 : 2, Math.max(0, ...(offered ?? [])));
+  }
   const rt = new T.WebGLRenderTarget(1, 1, {
     depthTexture: new T.DepthTexture(1, 1),
     type: hdr ? T.HalfFloatType : T.UnsignedByteType,
+    samples: samples(),
   });
   const bloom = new UnrealBloomPass(new T.Vector2(64, 64), 0.46, 0.4, 1.45);
   // Blurs never test depth, and each target would bring its own buffer.
@@ -370,11 +400,13 @@ export function world(canvas, context, state, place, pack, ui, prepared) {
     }
     frame = requestAnimationFrame(render);
   }
-  /** Copy the picture on the screen, before something changes it. */
+  /** Copy the picture on the screen to a canvas, before something changes it. */
   function copy(target) {
     if (context.isContextLost()) return;
     composite();
-    target.drawImage(renderer.domElement, 0, 0, w, h);
+    target.width = canvas.width;
+    target.height = canvas.height;
+    target.getContext("2d").drawImage(canvas, 0, 0);
   }
   function update() {
     const a = state.sky;
@@ -483,8 +515,7 @@ export function world(canvas, context, state, place, pack, ui, prepared) {
     cam.fov = w / h < 0.86 ? 53 : 36;
     cam.updateProjectionMatrix();
     const ratio = Math.min(
-      1.5,
-      Math.max(1, devicePixelRatio),
+      ui.ratio(roomy ? 2 : 1.5),
       Math.sqrt(2150000 / (w * h)),
     );
     renderer.setPixelRatio(ratio);

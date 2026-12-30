@@ -151,7 +151,8 @@ export function hud(mountain, options, exaggeration) {
     <aside id="key" aria-label="Map legend"></aside>
     <aside id="conditions" aria-label="Weather and snow">
       <button id="fold" aria-label="Weather report" aria-controls="readings">
-        <small>Weather report</small><i data-icon="down"></i>
+        <small>Weather report</small><span id="chip"></span
+        ><i data-icon="down"></i>
       </button>
       <div class="stamp"></div>
       <div class="skyname"></div>
@@ -177,6 +178,7 @@ export function hud(mountain, options, exaggeration) {
       </div>
       <div id="ask" hidden></div>
       </div>
+      <button class="veil"></button>
     </aside>
     <section id="search" hidden>
       <small>Explore ${name}</small
@@ -285,7 +287,9 @@ export function hud(mountain, options, exaggeration) {
     </div>
     <footer>
       <output></output>
-      <div id="areas" role="group" aria-label="Jump to area"></div>
+      <div id="areas" role="group" aria-label="Jump to area">
+        <div class="chips"></div>
+      </div>
       <div
         id="terrain"
         role="group"
@@ -295,7 +299,7 @@ export function hud(mountain, options, exaggeration) {
       <div id="climate">
         <div id="when">
           <span id="clock"></span><span id="date"></span>
-          <button id="veil">Hide weather</button>
+          <button id="veil" class="veil"></button>
         </div>
         <div id="timeline" hidden>
           <input

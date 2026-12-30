@@ -225,7 +225,7 @@ test('direct links, older addresses and invalid paths recover', async ({ page })
   expect(listed).toHaveLength(live.length)
   expect(listed).toEqual([...listed].sort((a, b) => a.localeCompare(b)))
 })
-test('direct links show live weather from the service of each country', async ({ page }) => {
+test('direct links show live weather from the service of each country', async ({ page, isMobile }) => {
   const report = page.locator('#conditions')
   for (const [slug, host, sky] of [
     ['burke', 'api.weather.gov', 'Overcast'],
@@ -235,6 +235,8 @@ test('direct links show live weather from the service of each country', async ({
     await drawn(page, slug)
     await expect(report).toContainText(/Live ·/)
     await expect(report).toContainText(sky)
+    // A phone says it in one line, with the time at the mountain.
+    if (isMobile) await expect(page.locator('#fold')).toHaveText(new RegExp(`\\d:\\d\\d [AP]M · .*°F · ${sky}`))
     const calls = weatherCalls.get(page)!
     expect([...new Set(calls.map((url) => new URL(url).host))]).toEqual([host])
     calls.length = 0
@@ -314,7 +316,8 @@ test('direct links to a mountain without a report take a request for one, once',
   await page.goto('/m/killington')
   await drawn(page, 'killington')
   const panel = page.locator('#conditions'),
-    ask = page.getByRole('button', { name: 'Want live trail updates for this mountain? Click here.' })
+    ask = page.getByRole('button', { name: 'Want live trail updates for this mountain? Request live data here.' })
+  await unfold(page)
   await expect(ask).toBeVisible()
   await expect(panel).not.toContainText(/sample|illustrative|open|closed/i)
   await ask.click()

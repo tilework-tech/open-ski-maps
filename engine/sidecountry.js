@@ -32,19 +32,29 @@ const patch = (color) => `<i class="patch" style="--ink:${color}"></i>`;
 const stroke = (style) =>
   `<i class="stroke" style="--ink:${routeStyles[style].color}"></i>`;
 
+/**
+ * The bar of the Backcountry view. A phone shows only its first row, and the
+ * meaning of the colors once somebody asks for it.
+ */
 export const navigationBar = `
-  <div class="chips"></div>
+  <div class="strip">
+    <div class="chips"></div>
+    <button id="explain" aria-expanded="false" aria-controls="meaning">Key</button>
+  </div>
+  <div id="meaning">
   <p>
     <span data-for="zones">${patch(css(zoneTints["hike-in"]))}Hike in, glide out</span>
     <span data-for="zones">${patch(css(zoneTints["hike-out"]))}Hike out</span>
     <span data-for="zones">${stroke("cutback")}Cut-back line</span>
     <span data-for="zones">No tint inside the map: glide in and out</span>
     <span data-for="corridors">${stroke("corridor")}Computed terrain corridors (canopy + slope)</span>
+    <span data-for="routes" class="mapped">${stroke("backcountry")}Mapped routes</span>
     <span data-for="density">${patch("#fffaf0")}Open</span>
     <span data-for="density">${patch(css(treeTints.gladed))}Gladed</span>
     <span data-for="density">${patch(css(treeTints.dense))}Dense</span>
   </p>
-  <small>Estimated from terrain. Not patrolled, checked or marked. No avalanche forecast.</small>`;
+  <small>Estimated from terrain. Not patrolled, checked or marked. No avalanche forecast.</small>
+  </div>`;
 
 /** The tints of one cell, for the 2D relief: [r, g, b, strength]. */
 export const tintsAt = ({ zones, trees }, k, state) => ({

@@ -19,7 +19,13 @@
 // everywhere.
 import fs from "node:fs";
 import { chromium } from "playwright";
-import { installProbe, isError, pinDate, slowWorkers } from "./probe.js";
+import {
+  installProbe,
+  isError,
+  pinDate,
+  pinMemory,
+  slowWorkers,
+} from "./probe.js";
 import { compare, percentile, summarize } from "./report.mjs";
 import { built, bundle, launchOptions, serve } from "./serve.mjs";
 
@@ -84,6 +90,7 @@ async function open(browser, device) {
   page.on("console", (m) => isError(m) && errors.push(m.text()));
   // Fixed daylight keeps scenes identical between runs.
   await page.addInitScript(pinDate, Date.UTC(2026, 11, 27, 17));
+  await page.addInitScript(pinMemory, 8);
   await page.addInitScript(installProbe);
   if (cpu > 1) await page.addInitScript(slowWorkers, cpu);
   await cdp.send("Performance.enable");

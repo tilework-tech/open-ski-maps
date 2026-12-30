@@ -10,6 +10,7 @@ export function installProbe() {
     textures: new Map(),
     buffers: new Map(),
     renderbuffers: new Map(),
+    sampled: new Map(),
     frames: [],
     recording: false,
     canvases: [],
@@ -117,7 +118,18 @@ export function installProbe() {
       w * h * (bytes[format] ?? 4),
     );
   });
-  wrap("deleteRenderbuffer", ([b]) => p.renderbuffers.delete(id(b)));
+  // Smooth edges keep several samples of every pixel. The canvas has its own,
+  // which no call here shows.
+  wrap("renderbufferStorageMultisample", function ([, n, format, w, h]) {
+    p[n ? "sampled" : "renderbuffers"].set(
+      id(this.getParameter(36007)),
+      w * h * (bytes[format] ?? 4) * Math.max(1, n),
+    );
+  });
+  wrap("deleteRenderbuffer", ([b]) => {
+    p.renderbuffers.delete(id(b));
+    p.sampled.delete(id(b));
+  });
   wrap("linkProgram", () => p.programs++);
 
   // Batch every callback of one displayed frame into a single record.
@@ -171,6 +183,7 @@ export function installProbe() {
       }, 0),
       textures: p.textures.size,
       textureBytes: sum(p.textures) + sum(p.renderbuffers),
+      sampleBytes: sum(p.sampled),
       buffers: p.buffers.size,
       bufferBytes: sum(p.buffers),
       programs: p.programs,
@@ -226,6 +239,28 @@ export function installProbe() {
     await new Promise((r) => setTimeout(r, ms));
     p.recording = false;
     return p.frames;
+  };
+}
+
+/**
+ * The engine draws with less on devices that report little memory. What Chrome
+ * reports can change between two pages on a shared computer, so fix it, in GB.
+ */
+export function pinMemory(size) {
+  Object.defineProperty(Navigator.prototype, "deviceMemory", {
+    get: () => size,
+  });
+}
+
+/**
+ * Software rendering goes without smooth edges. Say that there is a graphics
+ * card, so that a computer without one can test them.
+ */
+export function claimCard() {
+  const { prototype } = WebGL2RenderingContext,
+    { getParameter } = prototype;
+  prototype.getParameter = function (name) {
+    return name === 0x9246 ? "A graphics card" : getParameter.call(this, name);
   };
 }
 

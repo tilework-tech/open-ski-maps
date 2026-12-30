@@ -340,7 +340,7 @@ test("on a phone a full group stays out of the way of the controls", async (t) =
   await ada.button("Share group").click();
   assert.ok(await ada.panel.isHidden());
 
-  const tools = await ada.$("#tools button").all(),
+  const tools = await ada.$("#tools button, #info").all(),
     boxes = [];
   for (const tool of tools) {
     if (!(await tool.isVisible())) continue;
@@ -349,7 +349,8 @@ test("on a phone a full group stays out of the way of the controls", async (t) =
     assert.ok(!boxes.some((b) => meets(b, box)), "two controls overlap");
     boxes.push(box);
   }
-  assert.ok(boxes.length >= 5);
+  // The group, north, the whole view, and the information about the map.
+  assert.equal(boxes.length, 4);
   // The control answers where it stands, with nothing on top of it.
   await ada.button("Share group").click();
   assert.ok(await ada.panel.isVisible());

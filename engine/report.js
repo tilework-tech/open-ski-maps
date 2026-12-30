@@ -82,6 +82,15 @@ export function weatherReport({
   const daily = (w) => state.previous && !w.hourly;
   const degrees = (w, { temp, low, high }) =>
     (daily(w) ? low + "–" + high : temp) + "°F";
+  /** From the coldest to the warmest of the summit and the base. */
+  function range(w) {
+    const temps = [w.summit, w.base].flatMap((r) =>
+        daily(w) ? [r.low, r.high] : [r.temp],
+      ),
+      [low, high] = [Math.min(...temps), Math.max(...temps)];
+    if (low === high) return low + "°F";
+    return low + (low < 0 ? " to " : "–") + high + "°F";
+  }
   function readings(w) {
     const table = $("#readings table"),
       rows = w.summit ? [w.summit, w.base] : [];
@@ -251,7 +260,7 @@ export function weatherReport({
     const button = node("button", "");
     button.append(
       "Want live trail updates for this mountain? ",
-      node("b", "", "Click here."),
+      node("b", "", "Request live data here."),
     );
     button.onclick = () => {
       requested = true;
@@ -282,6 +291,19 @@ export function weatherReport({
           " · " +
           weather.label(w.time);
       const seen = hidden ? state.measured : state.sky.weather;
+      const line = [
+        // Previous Day shows its time beside the slider. Old weather must not
+        // look like the weather of this minute.
+        !state.previous &&
+          (live || !w.summit ? weather.clock(new Date()) : "Snapshot"),
+        w.summit ? range(w) : "No weather report",
+        w.summit && seen,
+      ]
+        .filter(Boolean)
+        .join(" · ");
+      $("#chip").innerHTML = icon(skyIcon(seen, state.style));
+      $("#chip").append(node("span", "", line));
+      fold.setAttribute("aria-label", "Weather report: " + line);
       $("#conditions .skyname").innerHTML = icon(skyIcon(seen, state.style));
       $("#conditions .skyname").append(
         node("b", "", state.sky.time),

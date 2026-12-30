@@ -26,15 +26,19 @@ export function mapLine(points, { offset = 0, covered = false } = {}) {
     },
   };
 }
-/** Trace the parts of a line in view. Returns how many edges there are. */
-export function traceLine(ctx, { count, screen, hidden }) {
+/**
+ * Trace the parts of a line in view. Returns how many edges there are. `view`
+ * is the size of the picture in the units of `screen`. A canvas for a sharp
+ * screen has more pixels than that, so its own size only serves without scale.
+ */
+export function traceLine(ctx, { count, screen, hidden }, view = ctx.canvas) {
   ctx.beginPath();
   let edges = 0,
     draw = false;
   // Near the camera even short trails can project hundreds of screens away.
   // Skip offscreen edges before Canvas expands their dash patterns.
-  const w = ctx.canvas.width + 12,
-    h = ctx.canvas.height + 12;
+  const w = view.width + 12,
+    h = view.height + 12;
   for (let i = 1; i < count; i++) {
     const a = screen[i * 2 - 2],
       b = screen[i * 2 - 1],

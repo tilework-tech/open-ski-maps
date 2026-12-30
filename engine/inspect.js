@@ -96,10 +96,12 @@ export function inspection({
   const panel = $("#lodge"),
     lodge = lodgePanel({ panel, weather, link, onClose: () => clear() });
   signal.addEventListener("abort", () => cancelAnimationFrame(raf));
-  let distance = 5000;
+  let distance = 5000,
+    extent = { width: 0, height: 0 };
   let current,
     pinned = false,
     place = [0, 0],
+    spot, // The place on the map under the ring.
     start,
     raf;
   const projections = new Map();
@@ -152,7 +154,18 @@ export function inspection({
     });
   }
   rebuildMarkers();
+  /** The ring and its hint stay on their place while the map moves. */
+  function followSpot(project) {
+    if (!spot) return;
+    const [x, z] = spot,
+      [u, v, behind] = project({ x, y: height(x, z), z, offset: 0 });
+    pin.style.display = behind ? "none" : "block";
+    pin.style.left = u + "px";
+    pin.style.top = v + "px";
+    if (!pinned && card.firstChild) position(u, v);
+  }
   function placeMarkers(project, sizeOf, width, tall, controls) {
+    followSpot(project);
     const occupied = [];
     for (const { f, btn } of markers) {
       const [x, z] = midpoint(f);
@@ -270,15 +283,19 @@ export function inspection({
     return a;
   }
   function draw() {
+    // Everything is drawn in CSS pixels, on as many as the screen has.
+    const ratio = extent.width ? trace.width / extent.width : 1;
+    pen.setTransform(1, 0, 0, 1, 0, 0);
     pen.clearRect(0, 0, trace.width, trace.height);
+    pen.setTransform(ratio, 0, 0, ratio, 0, 0);
     const line = projections.get(current);
     trace.hidden = false;
     // The 2D relief paints the lamps into its ground.
     const glow = gl ? remoteness(distance) : 0;
-    drawRoutes(pen, projections, current, state, glow);
-    ribbons(pen, projections, state, distance);
+    drawRoutes(pen, projections, current, state, glow, extent);
+    ribbons(pen, projections, state, distance, ratio);
     if (!line || current.type !== "lift" || gl) return;
-    traceLine(pen, line);
+    traceLine(pen, line, extent);
     pen.lineJoin = pen.lineCap = "round";
     pen.strokeStyle = "#192139b5";
     pen.lineWidth = 7;
@@ -316,9 +333,13 @@ export function inspection({
   /** `fill` finds the points of a line on the screen. */
   function project(fill, paths, range = 5000, w = ui.width(), h = ui.height()) {
     distance = range;
-    if (trace.width !== w || trace.height !== h) {
-      trace.width = w;
-      trace.height = h;
+    extent = { width: w, height: h };
+    const ratio = ui.ratio(),
+      across = Math.round(w * ratio),
+      down = Math.round(h * ratio);
+    if (trace.width !== across || trace.height !== down) {
+      trace.width = across;
+      trace.height = down;
     }
     projections.clear();
     for (const f of [
@@ -346,11 +367,15 @@ export function inspection({
     engine()?.updateLifts();
     draw();
   }
+  /** On a phone, the readout shows only while it is about a chosen place. */
+  const reading = (on) => ui.root.classList.toggle("reading", on);
   function clear() {
     cancelAnimationFrame(raf);
     if (state.dropping) dropMode(false);
     if (pinned) engine()?.inset?.(false);
     pinned = false;
+    spot = null;
+    reading(false);
     panel.hidden = true;
     panel.replaceChildren();
     select(null);
@@ -405,6 +430,7 @@ export function inspection({
       return;
     }
     read(...midpoint(f));
+    if (lock) reading(true);
     if (lock && f.type === "lodge") {
       lodge.show(f, state, feet(elevation(f.x, f.z)));
       book.attach(panel, f);
@@ -747,12 +773,16 @@ export function inspection({
     const [x, y] = ui.local(e),
       hit = engine().pick(x, y);
     const f = nearest(x, y, hit);
+    spot = hit;
     pin.style.display = hit ? "block" : "none";
     pin.style.left = x + "px";
     pin.style.top = y + "px";
     canvas.style.cursor = f ? "pointer" : "";
     show(f, x, y, lock && !!f && typeof f !== "string");
-    if (hit) read(...hit);
+    if (hit) {
+      read(...hit);
+      reading(true);
+    }
   }
   canvas.addEventListener("pointermove", (e) => {
     if (
@@ -810,7 +840,9 @@ export function inspection({
     }
     start = null;
   });
-  canvas.addEventListener("pointerleave", () => {
+  canvas.addEventListener("pointerleave", (e) => {
+    // A finger leaves after every tap, and what it found should stay.
+    if (e.pointerType === "touch") return;
     if (!pinned && !state.dropping) clear();
   });
   canvas.addEventListener("wheel", () => {

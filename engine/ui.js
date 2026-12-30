@@ -31,6 +31,14 @@ export function createUi(container, css, signal) {
     $$: (selector) => [...root.querySelectorAll(selector)],
     width: () => frame.clientWidth,
     height: () => frame.clientHeight,
+    /** Whether the map has the layout of an upright phone, as in style.css. */
+    phone: () =>
+      frame.clientWidth <= 700 && frame.clientHeight >= frame.clientWidth,
+    /**
+     * Device pixels per CSS pixel for the 2D canvases, up to `most`. Few eyes
+     * see more than three, and memory grows with its square.
+     */
+    ratio: (most = 3) => Math.min(most, Math.max(1, devicePixelRatio || 1)),
     local({ clientX, clientY }) {
       const { left, top } = origin();
       return [clientX - left, clientY - top];
@@ -44,6 +52,18 @@ export function createUi(container, css, signal) {
         right: box.right - left,
         bottom: box.bottom - top,
       };
+    },
+    /** Fades a row of buttons at the edges beyond which it can scroll. */
+    fadeEdges(row) {
+      const mark = () => {
+        const rest = row.scrollWidth - row.clientWidth - row.scrollLeft;
+        row.classList.toggle("before", row.scrollLeft > 3);
+        row.classList.toggle("after", rest > 3);
+      };
+      const resized = new ResizeObserver(mark);
+      for (const el of [row, ...row.children]) resized.observe(el);
+      row.addEventListener("scroll", mark, { passive: true });
+      signal.addEventListener("abort", () => resized.disconnect());
     },
     /** Whether a page key press is meant for this map and not the page. */
     listening() {

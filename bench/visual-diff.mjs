@@ -12,7 +12,13 @@
 import fs from "node:fs";
 import { chromium } from "playwright";
 import { PNG } from "pngjs";
-import { isError, pinDate, hideUnsteadyText, phoneTextures } from "./probe.js";
+import {
+  isError,
+  pinDate,
+  pinMemory,
+  hideUnsteadyText,
+  phoneTextures,
+} from "./probe.js";
 import { built, bundle, launchOptions, serve } from "./serve.mjs";
 
 const phone = process.env.TEXTURES === "phone";
@@ -127,6 +133,7 @@ async function capture(side, id, slug) {
   page.on("pageerror", (e) => errors.push(e.message));
   page.on("console", (m) => isError(m) && errors.push(m.text()));
   await page.addInitScript(pinDate, Date.UTC(2026, 11, 27, 17));
+  await page.addInitScript(pinMemory, 8);
   if (phone) await page.addInitScript(phoneTextures);
   await page.addInitScript(() => {
     performance.now = () => 1000;

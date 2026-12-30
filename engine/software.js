@@ -15,19 +15,23 @@ export function software(canvas, state, place, pack, ui) {
   paintCover(pack, cover);
   base.width = base.height = n;
   const b = base.getContext("2d", { willReadFrequently: true });
-  let cx = 0,
+  // The size in CSS pixels, which everything below counts in.
+  let w = 0,
+    hh = 0,
+    cx = 0,
     cz = 0,
     scale = 1,
     drag,
     drawn = false;
+  // Fingers cannot zoom this map, so a phone keeps the buttons for it.
+  ui.root.classList.add("relief");
   $("#hint").textContent = "2D relief";
   $("#hint").style.display = "block";
   $("#north").disabled = true;
   $("#instructions").textContent =
     "WebGL is unavailable. This north-up relief map shows the same elevation data. Drag to pan, use + and − to zoom, and tap to inspect a point.";
   function draw() {
-    const w = canvas.width,
-      hh = canvas.height;
+    ctx.setTransform(canvas.width / w, 0, 0, canvas.height / hh, 0, 0);
     ctx.fillStyle = "#232239";
     ctx.fillRect(0, 0, w, hh);
     ctx.save();
@@ -150,23 +154,22 @@ export function software(canvas, state, place, pack, ui) {
     const { target, eye, width_m } = cameras[i];
     [cx, cz] = target;
     const width = width_m ?? Math.hypot(...eye) * 0.9;
-    scale = Math.min(canvas.width, canvas.height) / width;
+    scale = Math.min(w, hh) / width;
     draw();
   }
   function resize() {
     if (!ui.width() || !ui.height()) return;
     const first = !drawn;
-    canvas.width = ui.width();
-    canvas.height = ui.height();
+    w = ui.width();
+    hh = ui.height();
+    canvas.width = Math.round(w * ui.ratio());
+    canvas.height = Math.round(hh * ui.ratio());
     if (first) camera(state.view);
     else draw();
     drawn = true;
   }
   function pick(x, z) {
-    const p = [
-      cx + (x - canvas.width / 2) / scale,
-      cz + (z - canvas.height / 2) / scale,
-    ];
+    const p = [cx + (x - w / 2) / scale, cz + (z - hh / 2) / scale];
     if (p.every((v) => Math.abs(v) < radius)) return p;
   }
   function zoom(f) {
@@ -198,13 +201,13 @@ export function software(canvas, state, place, pack, ui) {
     e.preventDefault();
     zoom(e.deltaY > 0 ? 1.2 : 0.82);
   };
-  update();
   resize();
+  update();
   return {
     lodge(f) {
       cx = f.x;
       cz = f.z;
-      scale = Math.min(canvas.width, canvas.height) / 480;
+      scale = Math.min(w, hh) / 480;
       draw();
     },
     jump(f, action) {
@@ -215,12 +218,12 @@ export function software(canvas, state, place, pack, ui) {
         cz = (Math.min(...zs) + Math.max(...zs)) / 2;
         scale =
           Math.min(
-            canvas.width / (Math.max(...xs) - Math.min(...xs) + 120),
-            canvas.height / (Math.max(...zs) - Math.min(...zs) + 120),
+            w / (Math.max(...xs) - Math.min(...xs) + 120),
+            hh / (Math.max(...zs) - Math.min(...zs) + 120),
           ) * 0.6;
       } else {
         [cx, cz] = endpoints(f, height)[action === "Top" ? 0 : 1];
-        scale = Math.min(canvas.width, canvas.height) / 380;
+        scale = Math.min(w, hh) / 380;
       }
       draw();
     },
@@ -232,7 +235,11 @@ export function software(canvas, state, place, pack, ui) {
     },
     updateLifts() {},
     redraw: draw,
-    copy: (target) => target.drawImage(canvas, 0, 0),
+    copy(target) {
+      target.width = canvas.width;
+      target.height = canvas.height;
+      target.getContext("2d").drawImage(canvas, 0, 0);
+    },
     update,
     camera,
     resize,
