@@ -100,9 +100,13 @@ async function openPage(
     page.getByRole("button", { name, exact: true }).click();
   const trace = () =>
     page.locator("#trace").evaluate((c) => {
+      // Reading a canvas a few times makes Chrome smooth its edges in another
+      // way, so read a copy.
       const { width, height } = c,
-        d = c.getContext("2d").getImageData(0, 0, width, height).data,
+        copy = new OffscreenCanvas(width, height).getContext("2d"),
         count = {};
+      copy.drawImage(c, 0, 0);
+      const d = copy.getImageData(0, 0, width, height).data;
       for (let i = 0; i < d.length; i += 4) {
         if (!d[i + 3]) continue;
         const key = [d[i], d[i + 1], d[i + 2], d[i + 3]].join();
@@ -860,7 +864,7 @@ const setup = (size) => sizes[size];
 
 const mint = "82,255,206,255";
 for (const size of ["desktop", "phone", "relief"])
-  test(`a day without any saved status says so and shows nothing as open on ${size}`, async (t) => {
+  test(`a day without any saved status says so and keeps its solid lines on ${size}`, async (t) => {
     const ui = await openPage(t, sizes[size]),
       { page, $ } = ui,
       notice = $("#conditions").getByText(
@@ -882,35 +886,36 @@ for (const size of ["desktop", "phone", "relief"])
           }),
         change,
       );
-    await report();
     const overhead = await page.evaluate(async () =>
       (await map.ready).mountain.cameras.findIndex((c) => c.eye[0] === 0),
     );
     await page.evaluate((i) => map.camera(i), Math.max(0, overhead));
     await ui.frames();
+    const plain = await ui.trace();
+    await report();
+    await ui.frames();
     const today = await ui.trace();
     assert.ok(today[mint] > 20, "open lifts today");
     assert.equal(await notice.isVisible(), false);
-    // A phone keeps the legend in Layers.
-    const explained = async () => {
-      const tucked = !(await $("#key").isVisible());
-      if (tucked) await ui.click("Layers");
-      const shown = await $("#key")
-        .getByText(/^Dotted = No status/)
-        .isVisible();
-      if (tucked) await ui.click("Layers");
-      return shown;
-    };
-    assert.equal(await explained(), false);
+    // Closed runs are faded, so the legend explains that.
+    await ui.set({ layers: { closed: true } });
+    assert.match(await legend(ui), /faded/i);
 
     await ui.click("Previous Day");
     await ui.frames();
     const before = await ui.trace();
-    assert.equal(before[mint] ?? 0, 0, "no lift looks open");
+    // Neither fainter than on a map without any report, nor with more on it.
     const inked = (seen) =>
       Object.values(ink).reduce((n, color) => n + (seen[color] ?? 0), 0);
-    assert.ok(inked(before) > 10, "runs keep the color of their grade");
-    assert.ok(inked(before) < 0.7 * inked(today), "runs lose their solid line");
+    for (const amount of [inked, (seen) => seen[mint] ?? 0]) {
+      const [a, b] = [plain, before].map(amount);
+      assert.ok(a > 10 && Math.abs(a - b) < 0.1 * a, `${a} became ${b}`);
+    }
+    assert.doesNotMatch(await legend(ui), /faded/i);
+    assert.match(
+      await $("#statusHelp").textContent(),
+      /without a saved report/i,
+    );
     // The notice needs no unfolding, and nothing lies over it.
     assert.equal(await notice.isVisible(), true);
     const box = await notice.boundingBox(),
@@ -926,7 +931,6 @@ for (const size of ["desktop", "phone", "relief"])
       }),
       true,
     );
-    assert.equal(await explained(), true);
     for (const id of ["cabin", "t2"]) {
       await page.evaluate((id) => map.select(id), id);
       const status = await $("#feature").locator("em").first().innerText();
@@ -953,7 +957,6 @@ for (const size of ["desktop", "phone", "relief"])
     await ui.frames();
     assert.equal(await notice.isVisible(), false);
     assert.ok((await ui.trace())[mint] > 10);
-    assert.equal(await explained(), false);
     assert.deepEqual(ui.errors, []);
   });
 

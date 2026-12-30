@@ -278,7 +278,6 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
       .join("") +
     `<span><svg viewBox="0 0 26 16" aria-hidden="true"><path stroke="${grades.advanced.ink}" stroke-width="2.6" stroke-dasharray="6 4" d="M0 14h26"/><path fill="${gladeStyle.tree}" d="M13 0 9.6 5.4h1.5L8.4 11h9.2l-2.7-5.6h1.5z"/></svg>${gladeStyle.label}</span>` +
     '<span id="fade">Faded = closed or not reported</span>' +
-    '<span id="dotted">Dotted = No status that day</span>' +
     `<span id="offmap"><i style="--ink:${routeStyles.backcountry.color}"></i>Backcountry</span></div>`;
   const row = (key, name) =>
     `<label>${name}<input data-layer="${key}" type="checkbox" role="switch"></label>`;
@@ -398,7 +397,7 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
     $("#statusHelp").textContent = !ops.known(false)
       ? "There is no lift and trail report for this map, so all of them are drawn the same way. Moving lifts are only a picture."
       : ops.live
-        ? `Lift and trail status comes from ${ops.source} and can change at any time. ${lines} Whatever the source does not report as open is drawn as closed: lifts stand still with a dashed line, trails show only with all trail lines, and parks show no obstacles. The card says whether it is closed or not reported. Dotted lines on Previous Day mean that no report was saved.`
+        ? `Lift and trail status comes from ${ops.source} and can change at any time. ${lines} Whatever the source does not report as open is drawn as closed: lifts stand still with a dashed line, trails show only with all trail lines, and parks show no obstacles. The card says whether it is closed or not reported. On a Previous Day without a saved report, all of them are drawn the same way.`
         : `${lines} Dashed ones are closed.`;
   }
   statusHelp();
@@ -917,12 +916,11 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
     for (const b of chips)
       b.setAttribute("aria-pressed", String(on(b.dataset.layer)));
     for (const el of $$("#terrain [data-for]")) el.hidden = !on(el.dataset.for);
-    const dotted =
-      state.previous && !ops.known(true) && (layers.trails || layers.lifts);
-    $("#key").hidden = !layers.trails && !offmap && !dotted;
+    $("#key").hidden = !layers.trails && !offmap;
     for (const el of $("#key").children) el.hidden = !layers.trails;
-    $("#dotted").hidden = !dotted;
-    if (!layers.closed) $("#fade").hidden = true;
+    // Without any status there are no closed runs to show.
+    const closures = ops.known(state.previous) || standing;
+    if (!layers.closed || !closures) $("#fade").hidden = true;
     $("#offmap").hidden = !offmap;
     if (!refresh) details.clear();
     $("#cursor").style.display = "none";
@@ -931,9 +929,7 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
     );
     for (const s of switches) {
       s.checked = on(s.dataset.layer);
-      // Without any status there are no closed runs to show.
-      if (s.dataset.layer === "closed")
-        s.parentElement.hidden = !ops.known(state.previous) && !standing;
+      if (s.dataset.layer === "closed") s.parentElement.hidden = !closures;
     }
     backcountry.setAttribute("aria-pressed", String(layers.backcountry));
     $("#warnings").hidden = !layers.steepness;
