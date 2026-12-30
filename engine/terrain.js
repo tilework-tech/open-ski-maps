@@ -295,6 +295,8 @@ ${warns ? " if(max(danger.r,danger.g)>.09)discard;" : ""}
  tone*=.82+.22*foliage.z;
  if(foliage.y>.5)tone=mix(tone,shade*.76+sun*.18,1.-smoothstep(.38,.47,branch));
  tone=mix(tone,mix(shade,snow,sun*.77),snowCap*(.36+.26*foliage.z));
+ if(branch<0. && foliage.y<.5)tone=mix(woodsDark,vec3(.36,.19,.12),.6);
+ if(branch>1.)tone=mix(tone,mix(shade,snow,sun),.65);
  tone+=smoothstep(.7,1.02,level)*.06;
  `
        : `
@@ -357,7 +359,9 @@ ${ribsGLSL}
     cut = material("tree-steep");
   const stand = forest(land.forest, gl),
     trees = stand.group;
-  scene.add(trees);
+  const canopy = new T.Group();
+  canopy.add(trees, stand.hero);
+  scene.add(canopy);
   return {
     // Shaders to compile ahead of their first use.
     spare: trees.children[0] && new T.Mesh(trees.children[0].geometry, cut),
@@ -410,7 +414,8 @@ ${ribsGLSL}
         density = !!navigation && state.shows("density");
       if ((zones || density) && !ways)
         uniforms.wayMap.value = ways = wayMap(pack);
-      trees.visible = wood;
+      canopy.visible = wood;
+      stand.hero.material = warning ? cut : plain;
       for (const mesh of trees.children) mesh.material = warning ? cut : plain;
       for (const [name, value] of Object.entries({
         trailsOn: trails,

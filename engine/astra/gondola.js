@@ -44,11 +44,18 @@ export function gondola({ brand = "", accent = "#009fea", color } = {}) {
       0.5,
       { side: T.DoubleSide },
     );
+  let parent = group;
+  const doors = [-1, 1].map((s) => {
+    const g = new T.Group();
+    g.name = s < 0 ? "Left door" : "Right door";
+    group.add(g);
+    return g;
+  });
   function put(geo, m, pos = [0, 0, 0], name = "") {
     const o = new T.Mesh(geo, m);
     o.position.set(...pos);
     o.name = name;
-    group.add(o);
+    parent.add(o);
     return o;
   }
   function box(m, p, a, b, c, r = 0, name = "") {
@@ -132,11 +139,22 @@ export function gondola({ brand = "", accent = "#009fea", color } = {}) {
         end
           ? [side * (X(y) + d), y, -side * u * Z(y)]
           : [side * u * X(y), y, side * (Z(y) + d)];
-      const panel = (m, l, r, a, b, d = 0) =>
-        strip(
-          m,
-          slices(a, b).map((y) => [point(l, y, d), point(r, y, d)]),
-        );
+      const doorway = !end && side > 0;
+      const panel = (m, l, r, a, b, d = 0) => {
+        const cuts = doorway
+          ? [l, ...[-0.51, 0, 0.51].filter((x) => l < x && x < r), r]
+          : [l, r];
+        for (let i = 1; i < cuts.length; i++) {
+          const u = cuts[i - 1],
+            v = cuts[i];
+          if (doorway && u >= -0.51 && v <= 0.51) parent = doors[+(u >= 0)];
+          strip(
+            m,
+            slices(a, b).map((y) => [point(u, y, d), point(v, y, d)]),
+          );
+          parent = group;
+        }
+      };
       panel(enamel, -1, 1, -3.68, -3.34);
       panel(midnight, -1, 1, -3.34, -2.77);
       panel(rubber, -1, 1, -2.77, -2.71);
@@ -146,19 +164,20 @@ export function gondola({ brand = "", accent = "#009fea", color } = {}) {
       panel(edge, -1, 1, -1.35, -1.32, 0.004);
       panel(rubber, -1, 1, -3.57, -3.55, 0.004);
       panel(steel, -0.94, 0.94, -2.758, -2.735, 0.004);
-      for (const [a, w] of [
-        [-0.67, 0.15],
-        [-0.48, 0.035],
-        [0.42, 0.09],
-      ]) {
-        strip(
-          shine,
-          slices(-2.7, -1.65).map((y) => {
-            const u = a + (y + 2.7) * 0.29;
-            return [point(u, y, 0.006), point(u + w, y, 0.006)];
-          }),
-        );
-      }
+      if (!doorway)
+        for (const [a, w] of [
+          [-0.67, 0.15],
+          [-0.48, 0.035],
+          [0.42, 0.09],
+        ]) {
+          strip(
+            shine,
+            slices(-2.7, -1.65).map((y) => {
+              const u = a + (y + 2.7) * 0.29;
+              return [point(u, y, 0.006), point(u + w, y, 0.006)];
+            }),
+          );
+        }
       if (end) {
         wordmark((x, y) => point(x, y, 0.007));
         const badge = (x, y) =>
@@ -215,6 +234,7 @@ export function gondola({ brand = "", accent = "#009fea", color } = {}) {
       } else {
         for (const s of [-1, 0, 1]) {
           const k = s * 0.51;
+          if (doorway && !s) continue;
           panel(enamel, k - 0.049, k + 0.049, -3.68, -1.32, 0.018);
           panel(rubber, k - 0.014, k + 0.014, -3.68, -1.32, 0.026);
           for (const y of [-1.56, -1.92, -2.71, -3.56])
@@ -275,6 +295,7 @@ export function gondola({ brand = "", accent = "#009fea", color } = {}) {
     for (const s of signs)
       box(rubber, [side * 0.73, -3.44, s * 0.55], 0.31, 0.345, 0.07);
     // Hollow ski pockets with two rows of slots, wear strips and drainage ports.
+    parent = doors[+(side > 0)];
     const x = 0.595 * side;
     for (const z of [1.075, 1.206, 1.337]) {
       box(steel, [x, -3.398, z], 0.721, 0.48, 0.022).rotation.x = -0.135;
@@ -299,6 +320,7 @@ export function gondola({ brand = "", accent = "#009fea", color } = {}) {
     box(bright, [x, -3.655, 1.24], 0.74, 0.044, 0.294);
     for (const y of [-3.17, -3.57])
       box(steel, [x, y, 1.018], 0.535, 0.052, 0.21);
+    parent = group;
   }
   box(rubber, [0, -3.697, 0], 2.02, 0.116, 1.93, 0.05);
   box(edge, [0, -3.62, 0], 1.976, 0.06, 1.86);
@@ -342,6 +364,9 @@ export function gondola({ brand = "", accent = "#009fea", color } = {}) {
   rod(edge, [-0.157, -0.59, 0.38], [0.156, -0.59, 0.38], 0.087, 12);
   rod(bright, [-0.17, -0.59, 0.38], [0.17, -0.59, 0.38], 0.047, 6);
   rod(steel, [0, -0.59, 0.38], [0, -0.18, 0.61], 0.023);
+  parent = new T.Group();
+  parent.name = "Grip assembly";
+  group.add(parent);
   box(steel, [0, -0.158, 0.266], 0.248, 0.177, 0.682, 0.03);
   box(midnight, [0, -0.045, 0], 0.52, 0.215, 0.237, 0.032);
   rod(edge, [-0.37, 0, 0], [0.37, 0, 0], 0.079, 12, "Grip");

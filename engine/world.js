@@ -5,7 +5,7 @@ import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
 import { landscape } from "./terrain.js";
 import { structures } from "./structures.js";
 import { createSky } from "./sky.js";
-import { skiers } from "./skiers.js";
+import { skiers, trailExit } from "./skiers.js";
 import { snowcats } from "./snowcats.js";
 import { parks } from "./parks.js";
 import { createLifts } from "./lifts.js";
@@ -114,10 +114,16 @@ export function world(canvas, context, state, place, pack, ui, prepared) {
     sky = createSky(scene, renderer.capabilities.maxTextureSize),
     updateProps = structures(scene, pack);
   const transport = new T.Scene(),
-    lifts = createLifts(transport, pack.lifts, height, {
-      brand: name,
-      accent: brand?.accent,
-    });
+    lifts = createLifts(
+      transport,
+      pack.lifts,
+      height,
+      {
+        brand: name,
+        accent: brand?.accent,
+      },
+      { snow, findExit: (p) => trailExit(p, pack, snow, state) },
+    );
   const keyLight = new T.DirectionalLight(0xffffff, 2.1),
     ambient = new T.AmbientLight(0xffeed9, 1.9);
   transport.add(keyLight, ambient);
@@ -147,6 +153,8 @@ export function world(canvas, context, state, place, pack, ui, prepared) {
       night: state.style === 3,
       highlight: state.highlight,
       closed: (f) => !pack.ops.running(f, state.previous),
+      hour: state.sky.localHour,
+      reported: (f) => pack.ops.reported(f, state.previous),
       wait: (f) => pack.ops.wait(f, state.previous),
     });
   }
