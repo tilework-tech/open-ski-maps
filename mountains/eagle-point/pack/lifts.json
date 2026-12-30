@@ -1,0 +1,11 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"380773998","name":"Skyline","archetype":"double","seats":2,"path":[[47,-284],[52,-295],[72,-336],[112,-420],[147,-495],[148,-496],[192,-589],[223,-655],[261,-734],[299,-815],[335,-892],[368,-961],[397,-1022],[411,-1052]],"rise_m":131,"minutes":6.2,"estimated":true},
+{"id":"380773999","name":"Monarch","archetype":"triple","seats":3,"path":[[934,-905],[917,-951],[887,-1033],[858,-1115],[828,-1196],[794,-1287],[762,-1371],[732,-1456],[704,-1529],[696,-1552]],"rise_m":133,"minutes":5.1,"estimated":true},
+{"id":"380785605","name":"Canyonside","archetype":"double","seats":2,"path":[[-727,604],[-710,582],[-651,506],[-603,444],[-571,403],[-549,374],[-514,329],[-486,294]],"rise_m":100,"minutes":2.9,"estimated":true},
+{"id":"380785622","name":"Lookout","archetype":"quad","seats":4,"path":[[-651,621],[-615,624],[-525,632],[-467,638],[-382,646],[-284,655],[-183,664],[-90,673],[5,682],[94,690],[219,702],[324,712],[350,714]],"rise_m":290,"minutes":7.6,"estimated":true},
+{"id":"1111195872","name":"Tushar Peaks Surface Lift","archetype":"surface","seats":1,"path":[[-166,1150],[-307,1162]],"rise_m":31,"minutes":1.1,"estimated":true}
+]
+}

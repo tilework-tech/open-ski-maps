@@ -780,7 +780,188 @@ function stamped(open, close) {
   return between(stampOf(open)[1], time, day);
 }
 
+// The visible Cherry Peak table uses the first record in the page's Wix dataset.
+// Other records on that page describe earlier days.
+function cherryDate(text) {
+  const data = text.match(
+    /<script[^>]*id="wix-warmup-data"[^>]*>([\s\S]*?)<\/script>/i,
+  )?.[1];
+  if (!data) return null;
+  const store = JSON.parse(data).appsWarmupData?.dataBinding?.dataStore;
+  const records = store?.recordsByCollectionId?.weather_data_output;
+  for (const { itemIds } of Object.values(
+    store?.recordInfosByDatasetId ?? {},
+  )) {
+    const first = records?.[itemIds?.[0]];
+    if (first) return first._updatedDate?.$date;
+  }
+  return null;
+}
+function cherryRows(text) {
+  return onPage(text, (page) =>
+    [...page.querySelectorAll("h2")].flatMap((heading) => {
+      const title = tidy(heading.textContent);
+      if (
+        !/^(Lifts|Easiest Trails|More Difficult Trails|Most Difficult Trails)$/i.test(
+          title,
+        )
+      )
+        return [];
+      const group = heading.closest('[data-testid="mesh-container-content"]');
+      if (!group) return [];
+      const kind = /^lifts$/i.test(title) ? "lift" : "trail";
+      return [
+        ...group.querySelectorAll('[data-testid="mesh-container-content"]'),
+      ].flatMap((row) => {
+        const cells = texts(row, "p").map(tidy);
+        if (cells.length !== 3) return [];
+        const [name, status, condition] = cells;
+        if (
+          !name ||
+          !/^(?:open|closed|on hold|delayed|standby|scheduled)$/i.test(status)
+        )
+          return [];
+        return [
+          {
+            kind,
+            name,
+            open: wording(status),
+            groomed: kind === "trail" && /^groomed$/i.test(condition),
+          },
+        ];
+      });
+    }),
+  );
+}
+
+function marmotRows(text) {
+  return onPage(text, (page) =>
+    [...page.querySelectorAll(".lf-status-group")].flatMap((group) => {
+      const title = tidy(group.querySelector("h2")?.textContent ?? "");
+      const kind =
+        title === "Lift Status"
+          ? "lift"
+          : /Trail Status$/.test(title)
+            ? "trail"
+            : null;
+      if (!kind) return [];
+      return [...group.querySelectorAll(".lf-status-heading")].flatMap(
+        (label) => {
+          const name = tidy(label.textContent);
+          // Hours also say "Open", and the grooming badge uses the open icon.
+          const badges = texts(
+            label.parentElement,
+            ".lf-status-container .lf-status-status",
+          ).map(tidy);
+          if (!name || !badges.length) return [];
+          return [
+            {
+              kind,
+              name,
+              open: wording(badges[0]),
+              groomed:
+                kind === "trail" && badges.some((t) => /^groomed$/i.test(t)),
+            },
+          ];
+        },
+      );
+    }),
+  );
+}
+
+function eagleRows(text) {
+  return onPage(text, (page) =>
+    [...page.querySelectorAll("table.runs-table")].flatMap((table) => {
+      const heading = table.querySelector("tr.label-status-row");
+      const name = tidy(heading?.querySelector(".label")?.textContent ?? "");
+      if (!name) return [];
+      const park = name === "Terrain Parks";
+      const open = wording(
+        heading.querySelector(".main-status")?.textContent ?? "",
+      );
+      const runs = [
+        ...table.querySelectorAll("tr:not(.label-status-row)"),
+      ].flatMap((row) => {
+        const cells = texts(row, "td").map(tidy);
+        if (cells.length !== 3 || !cells[0]) return [];
+        return [
+          {
+            kind: "trail",
+            name: cells[0],
+            open: wording(cells[1]),
+            groomed: /^groomed$/i.test(cells[2]),
+            park,
+          },
+        ];
+      });
+      return park ? runs : [{ kind: "lift", name, open }, ...runs];
+    }),
+  );
+}
+
 export const sources = [
+  {
+    slug: "brian-head",
+    aliases: { "Moon Boggle": "Moonboogle", Outskirts: "Outskirks" },
+    name: "Brian Head Resort",
+    url: "https://www.brianhead.com/weather-conditions-webcams/",
+    groups: mountainCapitalGroups,
+  },
+  {
+    slug: "nordic-valley",
+    aliases: { Cub: "Little Cub", "Ephriam’s Revenge": "Ephraim's Revenge" },
+    name: "Nordic Valley Resort",
+    url: "https://www.nordicvalley.ski/nordic-valley-weather-conditions-webcams/",
+    groups: mountainCapitalGroups,
+  },
+  {
+    slug: "cherry-peak",
+    aliases: { "Little Bit": "Magic Carpet", Doubtful: "Doubtfull" },
+    name: "Cherry Peak Ski Area",
+    url: "https://www.skicpr.com/ski-report",
+    updated: cherryDate,
+    read: cherryRows,
+  },
+  {
+    slug: "eagle-point",
+    aliases: { "Black Diamonds Pass": "Black Daimaonds Pass" },
+    name: "Eagle Point",
+    url: "https://www.eaglepointresort.com/mountain-conditions/",
+    read: eagleRows,
+  },
+  {
+    slug: "marmot-basin",
+    name: "Marmot Basin",
+    url: "https://www.skimarmot.com/mountain/trail-map-lift-status/",
+    read: marmotRows,
+  },
+  {
+    slug: "castle-mountain",
+    aliases: {
+      "Sundance (Blue) Chair": "Sundance Triple Chair",
+      "Tamarack (Red) Chair": "Tamarack Chair",
+      "Minus One": "Minus 1",
+      "Minus Two": "Minus 2",
+    },
+    name: "Castle Mountain Resort",
+    url: "https://www.skicastle.ca/snowreport/",
+    groups: [
+      {
+        kind: "lift",
+        rows: ".cml-lifts tbody tr",
+        name: "td:nth-child(2)",
+        status: "td:nth-child(3)",
+      },
+      {
+        kind: "trail",
+        rows: ".cml-trails tbody tr",
+        name: "td:nth-child(2)",
+        status: "td:nth-child(3)",
+        groomed: 'td:nth-child(4) img[src$="/D-D.svg"]',
+      },
+    ],
+  },
+
   {
     slug: "red-river",
     name: "Red River Ski Area",

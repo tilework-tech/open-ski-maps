@@ -1,0 +1,19 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"27185099","name":"Navajo Express","archetype":"quad","seats":4,"path":[[-342,-1218],[-421,-1111],[-458,-1064],[-498,-1013],[-543,-957],[-582,-908],[-623,-856],[-668,-800],[-713,-742],[-764,-678],[-816,-613],[-868,-547],[-920,-482],[-975,-412],[-1028,-345],[-1082,-277],[-1113,-238],[-1125,-223]],"detachable":true,"rise_m":188,"minutes":4.3,"estimated":true},
+{"id":"27185113","name":"Giant Steps Express","archetype":"quad","seats":4,"path":[[-22,-202],[19,-160],[82,-97],[149,-29],[222,44],[298,121],[324,147],[404,228],[421,245],[469,294],[543,370],[627,454],[707,535],[783,612],[848,677],[910,743],[941,775],[1000,834]],"detachable":true,"rise_m":348,"minutes":5,"estimated":true},
+{"id":"127684384","name":"Roulette","archetype":"triple","seats":3,"path":[[725,-274],[732,-267],[752,-246],[789,-207],[829,-164],[874,-116],[921,-65],[966,-16],[1003,24],[1049,73],[1093,121],[1137,168],[1173,208],[1226,266],[1278,321],[1326,370],[1337,384]],"rise_m":229,"minutes":6.8,"estimated":true},
+{"id":"127684385","name":"Alpen Glow","archetype":"triple","seats":3,"path":[[-433,376],[-391,378],[-310,383],[-251,385],[-175,389],[-108,393],[-19,397],[64,401],[149,405],[223,409],[238,410],[291,412]],"rise_m":165,"minutes":5.4,"estimated":true},
+{"id":"127684386","name":"The Dunes","archetype":"triple","seats":3,"path":[[219,947],[260,942],[323,934],[395,925],[470,916],[545,906],[606,899],[681,889],[757,879],[827,871],[896,863],[950,856],[966,854]],"rise_m":167,"minutes":5.6,"estimated":true},
+{"id":"153261048","name":"Pioneer","archetype":"double","seats":2,"path":[[-181,-1214],[-191,-1173],[-202,-1129],[-214,-1084],[-227,-1034],[-239,-984],[-253,-932],[-261,-899]],"rise_m":45,"minutes":2.4,"estimated":true},
+{"id":"256976506","name":"Blackfoot","archetype":"triple","seats":3,"path":[[19,-248],[46,-241],[99,-227],[156,-212],[215,-197],[273,-182],[331,-167],[392,-152],[458,-134],[529,-116],[611,-95],[639,-87],[655,-82],[672,-77]],"rise_m":132,"minutes":5,"estimated":true},
+{"id":"257797050","name":"Wildflower","archetype":"triple","seats":3,"path":[[-514,262],[-547,265],[-613,271],[-692,278],[-782,286],[-867,294],[-942,301],[-1057,311],[-1174,322],[-1302,333],[-1365,339],[-1387,340]],"rise_m":174,"minutes":6.5,"estimated":true},
+{"id":"257797051","name":"Surface lift","archetype":"surface","seats":1,"path":[[-383,-1240],[-510,-1234]],"surface":"rope","rise_m":29,"minutes":0.9,"estimated":true},
+{"id":"1107153527","name":"Surface lift","archetype":"surface","seats":1,"path":[[-79,-71],[22,44]],"surface":"rope","rise_m":31,"minutes":1.1,"estimated":true},
+{"id":"1464505488","name":"Magic carpet","archetype":"carpet","seats":1,"path":[[-280,-1178],[-317,-1130]],"rise_m":5,"minutes":1.5,"estimated":true},
+{"id":"1464505494","name":"Magic carpet","archetype":"carpet","seats":1,"path":[[-988,-56],[-1047,-149]],"rise_m":17,"minutes":2.6,"estimated":true},
+{"id":"1464505495","name":"Magic carpet","archetype":"carpet","seats":1,"path":[[-164,-1229],[-171,-1080]],"rise_m":20,"minutes":3.6,"estimated":true}
+]
+}

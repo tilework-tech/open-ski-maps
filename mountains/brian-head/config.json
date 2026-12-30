@@ -1,0 +1,40 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Brian Head Resort",
+  "slug": "brian-head",
+  "state": "Utah",
+  "region": "Rocky Mountains",
+  "country": "US",
+  "center": [
+    37.6911,
+    -112.847
+  ],
+  "timezone": "America/Denver",
+  "website": "https://www.brianhead.com/",
+  "weather": {
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/SLC/50,42/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KCDC/observations?limit=240",
+      "label": "NWS SLC and Cedar City Municipal Airport"
+    }
+  },
+  "lodges": {
+    "958220317": {
+      "name": "Navajo Lodge"
+    }
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "https://www.brianhead.com/night-tickets/"
+  },
+  "backcountry": {
+    "10107679": null,
+    "1107153550": null,
+    "1107153555": null,
+    "1107153556": null,
+    "1107168384": null,
+    "1161189741": null,
+    "1346774512": null,
+    "1497140538": null
+  }
+}

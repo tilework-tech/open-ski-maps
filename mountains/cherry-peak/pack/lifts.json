@@ -1,0 +1,10 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"770898917","name":"Gateway","archetype":"triple","seats":3,"path":[[-683,-418],[-672,-368],[-656,-301],[-649,-270],[-639,-224],[-623,-156],[-607,-85],[-593,-24],[-579,36],[-569,80],[-564,99]],"rise_m":175,"minutes":4.1,"estimated":true},
+{"id":"770898919","name":"Magic Carpet","archetype":"carpet","seats":1,"path":[[-626,-483],[-483,-441]],"rise_m":18,"minutes":3.6,"estimated":true},
+{"id":"770898921","name":"Vista","archetype":"triple","seats":3,"path":[[-737,246],[-703,262],[-657,284],[-598,312],[-540,340],[-483,367],[-430,393],[-383,415],[-358,427]],"rise_m":108,"minutes":3.1,"estimated":true},
+{"id":"770898922","name":"Summit","archetype":"triple","seats":3,"path":[[-691,188],[-648,189],[-586,191],[-522,192],[-452,194],[-375,196],[-292,198],[-219,200],[-175,201],[-92,203],[-13,204],[6,205]],"rise_m":226,"minutes":5.3,"estimated":true}
+]
+}

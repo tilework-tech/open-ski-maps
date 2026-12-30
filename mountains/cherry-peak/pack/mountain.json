@@ -1,0 +1,267 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "cherry-peak-utah",
+  "slug": "cherry-peak",
+  "name": "Cherry Peak Ski Area",
+  "region": "Rocky Mountains",
+  "state": "Utah",
+  "country": "US",
+  "website": "https://www.skicpr.com/",
+  "center": [
+    41.9223,
+    -111.7489
+  ],
+  "bounds": [
+    -111.78507,
+    41.89529,
+    -111.71273,
+    41.94931
+  ],
+  "timezone": "America/Denver",
+  "projection": {
+    "origin": [
+      41.9223,
+      -111.7489
+    ],
+    "metersPerDegree": [
+      111072.9,
+      82951.5
+    ]
+  },
+  "radius_m": 3000,
+  "elevation": {
+    "summit_m": 2132,
+    "base_m": 1763
+  },
+  "stats": {
+    "lifts": 4,
+    "trails": 36,
+    "vertical_m": 369,
+    "trailLength_km": 12,
+    "easy": 13,
+    "intermediate": 11,
+    "advanced": 11,
+    "expert": 1,
+    "glades": 0,
+    "lit": 0,
+    "longestRun_m": 1447
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "https://www.skicpr.com/mountain-policies"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 601,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 1536,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 1
+    },
+    "navigation": {
+      "file": "navigation.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2
+    }
+  },
+  "areas": [
+    {
+      "name": "Cherry Peak Lodge",
+      "point": [
+        -660,
+        -465
+      ]
+    },
+    {
+      "name": "Summit",
+      "point": [
+        6,
+        205
+      ]
+    },
+    {
+      "name": "Gateway",
+      "point": [
+        -564,
+        99
+      ]
+    },
+    {
+      "name": "Vista",
+      "point": [
+        -358,
+        427
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Cherry Peak Ski Area",
+      "icon": "peak",
+      "target": [
+        -491,
+        137
+      ],
+      "elevation_m": 1992,
+      "eye": [
+        -1507,
+        545,
+        -904
+      ],
+      "width_m": 1680
+    },
+    {
+      "name": "Cherry Peak Lodge",
+      "icon": "camera",
+      "target": [
+        -506,
+        -372
+      ],
+      "eye": [
+        -986,
+        520,
+        -592
+      ],
+      "labels": [
+        "958222831",
+        "770898917",
+        "770898919"
+      ],
+      "readout": [
+        -660,
+        -465
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        200,
+        0
+      ],
+      "eye": [
+        -728,
+        900,
+        -1311
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        -369,
+        1
+      ],
+      "eye": [
+        0,
+        2801,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 1820
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        41.92045,
+        -111.74883
+      ],
+      "elevation_m": 2132
+    },
+    "base": {
+      "coordinates": [
+        41.92584,
+        -111.75719
+      ],
+      "elevation_m": 1763
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/SLC/112,227/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KLGU/observations?limit=240",
+      "label": "NWS SLC and Logan-Cache Airport"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS · USGS 3DEP, GMTED2010 and SRTM",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "Public domain (USGS)"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS SLC and Logan-Cache Airport",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-30T22:36:43.653Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-30T22:30:21Z",
+    "elevation": [
+      "UT_FEMA_FS_FlamingGorge_2020_B20 46%",
+      "UT_Northern_QL1_2018 48%",
+      "UT_BearLake_Cache_2016 6%"
+    ],
+    "warnings": []
+  },
+  "backcountry": {
+    "available": true,
+    "because": [
+      "a continuous slope of 729 m and 326 ha off the runs"
+    ]
+  },
+  "files": {
+    "weather": "weather.json",
+    "navigation": "navigation.json"
+  }
+}

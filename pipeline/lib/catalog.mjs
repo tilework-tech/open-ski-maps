@@ -15,9 +15,11 @@ export const findEntry = (catalog, slug) =>
   catalog.find((m) => m.slug === slug || m.aliases?.includes(slug));
 
 /** Facts the table shows, counted from the pack so both views agree. */
-export function facts({ mountain, trails, lifts }) {
+export function facts({ mountain, trails, lifts, backcountry, navigation }) {
   const runs = trails.features,
-    offered = mountain.backcountry?.available === true;
+    offered =
+      mountain.backcountry?.available === true &&
+      (!!navigation || backcountry.features.some((f) => f.kind !== "track"));
   return {
     status: "live",
     trails: runs.filter((t) => !t.area).length,

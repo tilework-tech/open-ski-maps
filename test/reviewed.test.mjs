@@ -14,6 +14,12 @@ const live = catalog.filter((m) => m.status === "live");
 // data, review the difference and update the row.
 // slug, mapped runs, lifts, lit runs, off-map features, notes
 const counts = [
+  ["brian-head", 72, 13, 0, 112, 1],
+  ["nordic-valley", 41, 6, 0, 14, 1],
+  ["eagle-point", 42, 5, 0, 66, 1],
+  ["cherry-peak", 36, 4, 0, 0, 1],
+  ["castle-mountain", 161, 7, 0, 28, 1],
+  ["marmot-basin", 99, 6, 0, 0, 1],
   ["mount-bohemia", 148, 2, 6, 0, 0],
   ["boyne-mountain", 62, 10, 0, 48, 0],
   ["the-highlands", 54, 7, 1, 51, 0],
@@ -1257,8 +1263,8 @@ const warnings = {
   heavenly: /Gates only · Unpatrolled/,
 };
 
-test("417 mountains are live, and each has its own pack folder", () => {
-  assert.equal(live.length, 417);
+test("423 mountains are live, and each has its own pack folder", () => {
+  assert.equal(live.length, 423);
   assert.deepEqual(live.map((m) => m.slug).sort(), [...slugs].sort());
   assert.deepEqual(
     [...counts.map(([slug]) => slug), "killington"].sort(),
@@ -1678,4 +1684,27 @@ test("Wolf Creek shows the posted uphill route with its pass reminder", () => {
     (f) => f.kind === "tour" && /Kelly Boyce.*Divide/.test(f.name),
   );
   assert.match(tour?.accessLabel ?? "", /uphill pass/i);
+});
+
+test("Utah and Alberta route review keeps restricted tracks out of navigation", () => {
+  for (const slug of [
+    "brian-head",
+    "nordic-valley",
+    "cherry-peak",
+    "eagle-point",
+    "marmot-basin",
+    "castle-mountain",
+  ]) {
+    const pack = load(slug);
+    assert.deepEqual(
+      pack.offmap
+        .filter((f) => ["private", "no"].includes(f.access))
+        .map((f) => f.id),
+      [],
+      slug,
+    );
+  }
+  const marmot = load("marmot-basin");
+  assert.equal(marmot.navigation, null);
+  assert.ok(marmot.notes.some((n) => /caribou/i.test(n.body)));
 });

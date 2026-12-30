@@ -1,0 +1,38 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Nordic Valley Resort",
+  "slug": "nordic-valley",
+  "state": "Utah",
+  "region": "Rocky Mountains",
+  "country": "US",
+  "center": [
+    41.3024,
+    -111.8672
+  ],
+  "timezone": "America/Denver",
+  "website": "https://www.nordicvalley.ski/",
+  "weather": {
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/SLC/104,199/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KOGD/observations?limit=240",
+      "label": "NWS SLC and Ogden-Hinckley Airport"
+    }
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "https://www.nordicvalley.ski/nordic-valley-lights-up-the-mountain-for-night-skiing/"
+  },
+  "backcountry": {
+    "10203725": null,
+    "10204427": null,
+    "43316953": null,
+    "61155048": null,
+    "61227333": null,
+    "61227336": null,
+    "61227399": null,
+    "914927102": null,
+    "1103905576": null,
+    "1114703544": null,
+    "1321871291": null
+  }
+}

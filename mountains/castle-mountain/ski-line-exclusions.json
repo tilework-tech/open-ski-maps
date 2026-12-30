@@ -1,0 +1,56 @@
+[
+  {
+    "landuse": "access review limit",
+    "source": "Open Ski Maps review limit in the map frame for https://www.openstreetmap.org/way/766056081 (© OpenStreetMap contributors). See sources.md.",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [
+        49.349362,
+        -114.490783
+      ],
+      [
+        49.349362,
+        -114.398646
+      ],
+      [
+        49.268438,
+        -114.398646
+      ],
+      [
+        49.268438,
+        -114.490783
+      ],
+      [
+        49.349362,
+        -114.490783
+      ]
+    ]
+  },
+  {
+    "landuse": "access review limit",
+    "source": "Open Ski Maps review limit in the map frame for https://www.openstreetmap.org/way/766056081 (© OpenStreetMap contributors). See sources.md.",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [
+        49.3089,
+        -114.490783
+      ],
+      [
+        49.3089,
+        -114.367017
+      ],
+      [
+        49.268438,
+        -114.367017
+      ],
+      [
+        49.268438,
+        -114.490783
+      ],
+      [
+        49.3089,
+        -114.490783
+      ]
+    ]
+  }
+]

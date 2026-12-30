@@ -672,7 +672,8 @@
     },
     {
       "rank": 43,
-      "status": "next",
+      "slug": "castle-mountain",
+      "status": "live",
       "name": "Castle Mountain Resort",
       "state": "AB",
       "country": "CA",
@@ -1067,7 +1068,8 @@
     },
     {
       "rank": 68,
-      "status": "next",
+      "slug": "marmot-basin",
+      "status": "live",
       "name": "Marmot Basin",
       "state": "AB",
       "country": "CA",
@@ -1919,7 +1921,8 @@
     },
     {
       "rank": 122,
-      "status": "next",
+      "slug": "brian-head",
+      "status": "live",
       "name": "Brian Head Resort",
       "state": "UT",
       "country": "US",
@@ -2428,7 +2431,8 @@
     },
     {
       "rank": 154,
-      "status": "next",
+      "slug": "nordic-valley",
+      "status": "live",
       "name": "Nordic Valley Resort (Wolf Mountain)",
       "state": "UT",
       "country": "US",
@@ -2763,7 +2767,8 @@
     },
     {
       "rank": 175,
-      "status": "next",
+      "slug": "eagle-point",
+      "status": "live",
       "name": "Eagle Point",
       "state": "UT",
       "country": "US",
@@ -3479,7 +3484,8 @@
     },
     {
       "rank": 220,
-      "status": "next",
+      "slug": "cherry-peak",
+      "status": "live",
       "name": "Cherry Peak Ski Area",
       "state": "UT",
       "country": "US",

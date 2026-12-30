@@ -140,6 +140,15 @@ test("the explorer's facts follow the same answer", () => {
   assert.deepEqual([facts(raw).glades, facts(raw).backcountry], [true, true]);
 });
 
+test("the explorer does not advertise backcountry when navigation and ski routes are withheld", () => {
+  const raw = hill(line("a", "track", [-150, -150], [-300, -300]));
+  raw.trails.features = raw.trails.features.filter((t) => !t.glade);
+  raw.mountain.backcountry = { available: true, because: ["Steep terrain"] };
+  assert.equal(facts(raw).backcountry, false);
+  assert.equal(facts(raw).glades, false);
+  assert.equal(facts(computed()).backcountry, true);
+});
+
 test("a pack with computed navigation is valid and readable by place", () => {
   const raw = computed();
   assert.deepEqual(validatePack(raw), []);

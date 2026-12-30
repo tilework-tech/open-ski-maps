@@ -4,7 +4,7 @@
 import { existsSync, readdirSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { parseArgs } from "node:util";
-import { register } from "./lib/catalog.mjs";
+import { facts, register } from "./lib/catalog.mjs";
 import { readJson, readPack, writeNavigation } from "./lib/files.mjs";
 import { navigate } from "./lib/navigation.mjs";
 import { validatePack } from "./lib/validate.mjs";
@@ -48,11 +48,12 @@ for (const slug of slugs) {
   if (problems.length) throw new Error(slug + ":\n- " + problems.join("\n- "));
   writeNavigation(folder, pack);
   register(join(mountains, "index.json"), slug, pack);
-  offered += answer.available;
+  const available = facts(pack).backcountry;
+  offered += available;
   if (pack.navigation || positionals.length)
     console.log(
       slug.padEnd(28),
-      answer.available ? answer.because.join(" · ") : "no backcountry",
+      available ? answer.because.join(" · ") : "no backcountry",
       pack.navigation
         ? `· ${pack.navigation.corridors.length} lines, ${pack.navigation.cutback.length} cut-back lines, ${Math.round(pack.grids.navigation.length / 1024)} kB grid`
         : "",

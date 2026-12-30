@@ -1,0 +1,9 @@
+# Castle Mountain Resort · source notes
+
+© [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0. Map and access review on 2026-12-30.
+
+- NRCan HRDEM 1 m lidar from the 2016 East Kootenay survey covers 74.1%. MRDEM-30 fills 25.86% and Terrain Tiles fill the last 0.04%. Weather uses Environment and Climate Change Canada.
+- The [resort’s description](https://www.skicastle.ca/hiking/) places the trailhead between the Day Lodge and T-Bar Pub. OSM places the pub in the smaller footprint. The larger adjacent building is the Day Lodge. The [conditions page](https://www.skicastle.ca/snowreport/) identifies Sundance and Tamarack with Blue and Red in parentheses. Minus One and Two use digits on the map. The snow update time is separate from the lift and run tables.
+- The [uphill policy](https://www.skicastle.ca/uphill/) requires a ticket or pass and a designated route. The Stagecoach sector is closed to uphill travel. The [backcountry notice](https://www.skicastle.ca/wp-content/uploads/2016/12/Backcountry-skiing-statement.pdf) identifies Lower Haig Creek as closed.
+- Review limits retain only the northeast sector outside the ski area. All 20 computed lines are inside [provincial park boundaries](https://geospatial.alberta.ca/titan/rest/services/boundary/parks_protected_areas_alberta/FeatureServer/0), clear of the West Castle Wetlands Ecological Reserve and the village. [Castle Wildland](https://albertaparks.ca/parks/south/castle-wpp/) lists ski touring. Check current notices before travel.
+- Screened each final polyline against OSM private and no-access features, military and industrial land, quarries, landfills, construction and reservoirs. No intersection or applicable closed watershed was identified. The ODbL exclusion rectangles are conservative review limits. No parcel or park data is redistributed. Hike zones and cut-back lines describe terrain only. Check posted closures and permissions.

@@ -1,0 +1,268 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "nordic-valley-utah",
+  "slug": "nordic-valley",
+  "name": "Nordic Valley Resort",
+  "region": "Rocky Mountains",
+  "state": "Utah",
+  "country": "US",
+  "website": "https://www.nordicvalley.ski/",
+  "center": [
+    41.3024,
+    -111.8672
+  ],
+  "bounds": [
+    -111.90302,
+    41.27539,
+    -111.83138,
+    41.32941
+  ],
+  "timezone": "America/Denver",
+  "projection": {
+    "origin": [
+      41.3024,
+      -111.8672
+    ],
+    "metersPerDegree": [
+      111060.9,
+      83749.5
+    ]
+  },
+  "radius_m": 3000,
+  "elevation": {
+    "summit_m": 2155,
+    "base_m": 1631
+  },
+  "stats": {
+    "lifts": 6,
+    "trails": 41,
+    "vertical_m": 524,
+    "trailLength_km": 24,
+    "easy": 10,
+    "intermediate": 13,
+    "advanced": 14,
+    "expert": 3,
+    "glades": 0,
+    "lit": 0,
+    "longestRun_m": 2598
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "https://www.nordicvalley.ski/nordic-valley-lights-up-the-mountain-for-night-skiing/"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 601,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 1536,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 1
+    },
+    "navigation": {
+      "file": "navigation.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2
+    }
+  },
+  "areas": [
+    {
+      "name": "Nordic Express",
+      "point": [
+        -486,
+        992
+      ]
+    },
+    {
+      "name": "Apollo",
+      "point": [
+        -491,
+        -307
+      ]
+    },
+    {
+      "name": "Crocket",
+      "point": [
+        -284,
+        -849
+      ]
+    },
+    {
+      "name": "Surface lift",
+      "point": [
+        25,
+        -1025
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Nordic Valley Resort",
+      "icon": "peak",
+      "target": [
+        -103,
+        272
+      ],
+      "elevation_m": 1956,
+      "eye": [
+        1924,
+        801,
+        -1725
+      ],
+      "width_m": 2447
+    },
+    {
+      "name": "Base area",
+      "icon": "camera",
+      "target": [
+        117,
+        -857
+      ],
+      "eye": [
+        856,
+        520,
+        -767
+      ],
+      "labels": [
+        "257799883",
+        "257799884",
+        "257799885",
+        "257799886",
+        "1110626199"
+      ],
+      "readout": [
+        251,
+        -977
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        -600,
+        0
+      ],
+      "eye": [
+        1272,
+        900,
+        795
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        -3,
+        -5
+      ],
+      "eye": [
+        0,
+        4079,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 2651
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        41.29355,
+        -111.87341
+      ],
+      "elevation_m": 2155
+    },
+    "base": {
+      "coordinates": [
+        41.31133,
+        -111.86426
+      ],
+      "elevation_m": 1631
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/SLC/104,199/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KOGD/observations?limit=240",
+      "label": "NWS SLC and Ogden-Hinckley Airport"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS · USGS 3DEP, GMTED2010 and SRTM",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "Public domain (USGS)"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS SLC and Ogden-Hinckley Airport",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-30T22:38:45.978Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-30T22:29:19Z",
+    "elevation": [
+      "UT_StatewideNCentral_2020_A20 73%",
+      "UT_Northern_QL1_2018 27%"
+    ],
+    "warnings": []
+  },
+  "backcountry": {
+    "available": true,
+    "because": [
+      "a continuous slope of 658 m and 352 ha off the runs"
+    ]
+  },
+  "files": {
+    "weather": "weather.json",
+    "navigation": "navigation.json"
+  }
+}
