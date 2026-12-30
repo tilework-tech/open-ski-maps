@@ -430,6 +430,9 @@ test('direct links that fail to load say so and leave a way to try again', async
 test('a region polygon changes the table scope and filters are reversible', async ({ page }) => {
   await page.goto('/explore')
   await expect(page.getByLabel('Map scale')).toHaveText(/mi$/)
+  // On a phone the pins cover the small states until the map is closer.
+  await page.getByRole('button', { name: 'New Hampshire', exact: true }).click()
+  await settled(page)
   const polygon = page.locator('path[data-region="ME"]')
   const hit = await polygon.evaluate((path) => {
     const box = path.getBoundingClientRect()
