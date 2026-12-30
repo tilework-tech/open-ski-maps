@@ -609,12 +609,16 @@ for (const slug of new Set(memoryMaps.map((name) => pick(name))))
     await ui.open(slug);
     await ui.quiet();
     const { bytes } = await ui.held(),
-      geometry = (await ui.memory()).bufferBytes / 1e6;
-    assert.ok(geometry > 5, "the probe sees the buffers");
+      { buffers, bufferBytes } = await ui.memory(),
+      geometry = bufferBytes / 1e6;
+    assert.ok(buffers > 0 && bufferBytes > 0, "the probe sees live buffers");
     assert.ok(geometry < 16, geometry + " MB of geometry, with every model");
     // Terrain, trees and lifts stay in memory for questions about the map. The
     // 13 MB ground mask and the compressed files must not.
     assert.ok(bytes - empty < 50e6, ((bytes - empty) / 1e6).toFixed(1) + " MB");
+    await ui.close();
+    assert.equal((await ui.memory()).bufferBytes, 0);
+    assert.deepEqual(ui.errors, []);
   });
 
 test("a graphics context that is lost during loading only delays the map", async (t) => {

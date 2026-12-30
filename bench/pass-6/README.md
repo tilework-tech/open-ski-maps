@@ -51,7 +51,7 @@ mkdir -p .bench/before .bench/after
 for dir in before after; do
   git archive d5e14eb engine assets | tar -x -C .bench/$dir
 done
-git diff 564cc83 4e21a5e -- 'engine/*.js' > .bench/pass-6.patch
+git diff aa7137c 0fb3be6 -- 'engine/*.js' > .bench/pass-6.patch
 git apply --directory=.bench/after .bench/pass-6.patch
 for order in after,before before,after; do
   for device in mobile desktop; do
