@@ -2854,6 +2854,8 @@ a[role="button"] {
   gap: 3px;
   padding: 0 0 9px;
   pointer-events: auto;
+  /* Pins stand on the ground, so they must not ease after it. */
+  transition: none;
 }
 #friends button[hidden] {
   display: none;

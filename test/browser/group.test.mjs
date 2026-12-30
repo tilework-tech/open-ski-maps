@@ -182,11 +182,29 @@ test("two friends find each other through a link, on a computer and a phone", as
   assert.match(text, /Seen just now|Last seen \d+ s ago/);
 
   // Flying there puts the friend in the middle of the map.
+  await ada.page.evaluate(() => {
+    const { shadowRoot } = document.querySelector("#host > div"),
+      pin = shadowRoot.querySelector("#friends button:not([hidden])");
+    window.lag = 0;
+    (function watch() {
+      const { e } = new DOMMatrix(pin.style.transform);
+      lag = Math.max(lag, Math.abs(pin.getBoundingClientRect().x - e));
+      requestAnimationFrame(watch);
+    })();
+  });
   await ada.button("Fly to friend").click();
-  await ada.page.waitForTimeout(1200);
-  const [x, y] = await middleOf(ada.pin(/^Bo/));
-  assert.ok(Math.abs(x - 700) < 60, "x " + x);
-  assert.ok(Math.abs(y - 450) < 160, "y " + y);
+  // The first picture after the flight can take a slow machine a while.
+  await ada.page.waitForFunction(() => {
+    const { shadowRoot } = document.querySelector("#host > div"),
+      { x, y, width, height } = shadowRoot
+        .querySelector("#friends button:not([hidden])")
+        .getBoundingClientRect();
+    return (
+      Math.abs(x + width / 2 - 700) < 60 && Math.abs(y + height / 2 - 450) < 160
+    );
+  });
+  // Pins stand on the ground, so they never trail behind it.
+  assert.ok((await ada.page.evaluate(() => lag)) < 2, "the pin trails");
   await ada.shot("group-desktop-card");
 
   // The phone shows the friend on the map too.
