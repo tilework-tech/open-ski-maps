@@ -1888,6 +1888,16 @@
                 "type": "boolean",
                 "description": "The top needs a climb from the lifts"
               },
+              "approach": {
+                "$ref": "#/$defs/path",
+                "description": "An estimated way up on foot or skins, from a lift or run to the first point of the path"
+              },
+              "approachMaxSlope_deg": {
+                "type": "integer",
+                "description": "Steepest pitch of the ground along the way up",
+                "minimum": 0,
+                "maximum": 90
+              },
               "brook": {
                 "type": "boolean",
                 "description": "The line crosses a mapped brook"

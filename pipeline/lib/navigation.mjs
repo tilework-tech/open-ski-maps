@@ -28,6 +28,11 @@ function linesOf({ trails, lifts, roads, backcountry, streams, lodges }) {
     tracks: paths(backcountry.features.filter((f) => f.kind === "track")),
     streams: paths(streams.features),
     buildings: paths(lodges.buildings),
+    // The glide model still knows these, but no ski line may use or cross them.
+    closed: paths(trails.features.filter((t) => t.outOfService)),
+    gates: backcountry.features
+      .filter((f) => f.kind === "exit")
+      .map((f) => f.point),
   };
 }
 

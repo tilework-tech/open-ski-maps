@@ -428,6 +428,12 @@ export function computed() {
         maxSlope_deg: 33,
         cover: 0.4,
         hike: true,
+        approach: [
+          [-500, -900],
+          [-900, -900],
+          [-1100, -700],
+        ],
+        approachMaxSlope_deg: 27,
       },
     ],
   };

@@ -65,6 +65,15 @@ const kind = (f) =>
             : "Ski area",
     place: placeType[f.kind],
   })[f.type] ?? routeStyles[routeGroup(f)].label;
+const miles = (path) =>
+  (
+    path
+      .slice(1)
+      .reduce(
+        (sum, [x, z], i) => sum + Math.hypot(x - path[i][0], z - path[i][1]),
+        0,
+      ) / 1609.34
+  ).toFixed(2);
 const midpoint = (f) =>
   f.path ? f.path[Math.floor(f.path.length / 2)] : [f.x, f.z];
 const node = (tag, text) => {
@@ -310,14 +319,13 @@ export function inspection({
   }
   // Sample long segments against the DEM once for both linework and picking.
   const samples = new Map();
-  function sample(f) {
-    if (samples.has(f)) return samples.get(f);
+  function drape(path) {
     const points = [],
       stops = [], // Where the points of the path are among the samples.
       add = (x, z) => points.push([x, height(x, z), z]);
-    f.path.forEach(([x, z], i) => {
+    path.forEach(([x, z], i) => {
       if (i) {
-        const [a, b] = f.path[i - 1],
+        const [a, b] = path[i - 1],
           n = Math.ceil(Math.hypot(x - a, z - b) / 25);
         for (let j = 1; j < n; j++)
           add(a + ((x - a) * j) / n, b + ((z - b) * j) / n);
@@ -327,8 +335,15 @@ export function inspection({
     });
     const line = mapLine(points, { offset: 2, covered: true });
     line.stops = stops;
-    samples.set(f, line);
     return line;
+  }
+  function sample(f) {
+    if (!samples.has(f)) {
+      const line = drape(f.path);
+      if (f.approach) line.approach = drape(f.approach);
+      samples.set(f, line);
+    }
+    return samples.get(f);
   }
   function sampleLift(path) {
     if (!samples.has(path)) {
@@ -359,6 +374,7 @@ export function inspection({
       const path = f.type === "lift" && paths?.find((l) => l.lift === f),
         line = path ? sampleLift(path) : sample(f);
       fill(line);
+      if (line.approach) fill(line.approach);
       projections.set(f, line);
     }
     draw();
@@ -507,8 +523,11 @@ export function inspection({
       row("p", Math.round(f.cover * 100) + "% under trees, seen from above");
       const warnings = [
         f.hike && "Reaching the top takes a climb from the lifts.",
+        f.approach &&
+          `The dotted line is an estimated way up, ${miles(f.approach)} mi long${f.approachMaxSlope_deg ? ` and up to ${f.approachMaxSlope_deg}° steep` : ""}.`,
         f.brook && "It crosses a mapped brook, which can be open.",
-        f.maxSlope_deg >= 30 && "Slopes of 30° and more can avalanche.",
+        Math.max(f.maxSlope_deg, f.approachMaxSlope_deg ?? 0) >= 30 &&
+          "Slopes of 30° and more can avalanche.",
       ].filter(Boolean);
       if (warnings.length) row("p", warnings.join(" "));
       row(

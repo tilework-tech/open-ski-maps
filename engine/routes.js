@@ -50,6 +50,12 @@ export const routeStyles = {
     dash: [11, 5],
     width: 2.6,
   },
+  approach: {
+    label: "Way up on foot",
+    color: "#dcaeff",
+    dash: [0.1, 7.5],
+    width: 2.2,
+  },
   cutback: { label: "Cut-back line", color: "#ff4a5e", width: 3.2 },
 };
 /** Trees beside a glade, so that it never reads as a cut run. */
@@ -306,6 +312,15 @@ export function drawRoutes(
   for (const [f, line, shut] of [...faded, ...open, ...picked]) {
     const path = ops.groomedLine(f, state.previous);
     if (path) ribs(ctx, f, along(f, line, path), view, shut, casingOf(f));
+  }
+  // The climb to a computed line, lighter than any way down.
+  for (const [f, { approach }] of [...corridors, ...activeRoute]) {
+    if (!approach || !traceLine(ctx, approach, view)) continue;
+    const { color, dash, width } = routeStyles.approach;
+    ctx.setLineDash(dash);
+    stroke(ctx, width + 2, "#322539", 0.8);
+    stroke(ctx, width, current === f ? "#fff8ce" : color);
+    ctx.setLineDash([]);
   }
   for (const pass of [
     faded,

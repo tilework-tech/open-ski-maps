@@ -63,7 +63,7 @@ export function validatePack({ grids, ...raw }) {
           f.id + " is used twice (" + ids.get(f.id) + ", " + type + ")",
         );
       ids.set(f.id, type);
-      for (const [x, z] of f.path ?? [f.point])
+      for (const [x, z] of [...(f.path ?? [f.point]), ...(f.approach ?? [])])
         if (Math.max(Math.abs(x), Math.abs(z)) > mountain.radius_m) {
           problems.push(f.id + " leaves the terrain at " + [x, z]);
           break;
@@ -76,6 +76,13 @@ export function validatePack({ grids, ...raw }) {
           f.id + " is an area, which has no length, drop or pitch along a line",
         );
     }
+  for (const f of navigation?.corridors ?? []) {
+    if (!f.approach) continue;
+    if (!f.hike)
+      problems.push(f.id + " has a way up, but its top needs no climb");
+    if (String(f.approach.at(-1)) !== String(f.path[0]))
+      problems.push(f.id + " has a way up that does not lead to its top");
+  }
   for (const f of backcountry.features)
     if (["hazard", "exit"].includes(f.kind) && !f.point)
       problems.push(f.id + " needs a single point for a " + f.kind);

@@ -66,6 +66,7 @@ export const navigationBar = `
     <span data-for="zones">${stroke("cutback")}Cut-back line</span>
     <span data-for="zones">No tint inside the map: glide in and out</span>
     <span data-for="corridors">${stroke("corridor")}Computed terrain corridors (canopy + slope)</span>
+    <span data-for="corridors" class="wayUp">${stroke("approach", "dots")}Estimated way up on foot</span>
     <span data-for="routes" class="mapped">${stroke("backcountry")}Mapped routes</span>
     <span data-for="tracks">${stroke("tracks", "dots")}Logging roads &amp; tracks</span>
     <span data-for="density">${patch("#fffaf0")}Open</span>

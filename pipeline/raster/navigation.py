@@ -26,6 +26,7 @@ from rasterio.transform import from_bounds
 from rasterio.vrt import WarpedVRT
 from rasterio.warp import Resampling
 from scipy import ndimage as nd
+from scipy.signal import fftconvolve
 from scipy.sparse import csr_matrix
 from scipy.sparse.csgraph import dijkstra
 from scipy.spatial import cKDTree
@@ -47,17 +48,24 @@ TOO_STEEP = 55  # degrees that nobody glides across
 
 THIN, THICK = 0.15, 0.85  # share of a cell under trees
 SKIABLE = 15, 38  # degrees
-MIN_DROP = 80  # meters that a computed line must fall on skiable ground
 MIN_CUTBACK = 250  # meters
 MARGIN = 3  # cells between a cut-back line and the trap below it
-APART = 70  # meters between computed lines
-LONGEST_EXIT = 300  # meters of gentle ground drawn at the end of a computed line
-DESCENT = 0.9  # meters of travel that a meter of descent is worth
-GENTLE = 8  # degrees
-REST = 400  # cost of ending a line on gentle ground and not on a run
-LEAST_WORTH = 9  # meters of descent, counted less through trees and across the slope
-LONGEST_JOIN = 25  # cells that a line may take to meet the one that it joins
-MOST_LINES = 40
+
+LEAST_DROP = 0.15, 80, 200  # descent of a computed line: share of the lifts' vertical, and its limits in meters
+OWN = 0.6, 0.5, 0.3  # what a line has to itself, at least: shares of that descent, of its own, and of its length
+LEAST_WORTH = 0.15  # share of that descent that must be left when trees and traverses count against it
+LEAST_FALL = 0.14  # drop over distance. A line that falls less is mostly a traverse
+MOST_LINES = 18
+APART = 70  # meters between computed lines that do not share their way
+CROWDED, SHARED = 2.5, 0.2  # price of ground beside a computed line, and of the line itself
+DESCENT = 12  # meters of travel that a meter of descent is worth
+STATION = 60  # meters around the end of a lift, or a gate, where a line can touch it
+BESIDE, ROADSIDE = 30, 20  # meters from a run or road that count as part of it
+TOUCH = 45  # meters from a run at which a line turns onto it
+CREST = (200, 12), (1000, 40)  # meters around a high point, and how far it stands above the average there
+LONGEST_WAY_UP = 5000  # meters on the flat that the climb to a line may be worth
+CLIMB = 8  # meters on the flat that climbing one meter is worth
+STEEPEST_CLIMB = 35  # degrees of the ground that a way up may cross
 
 FINE = 8  # canopy pixels along one cell
 MOVES = [(a, b) for a in range(-2, 3) for b in range(-2, 3) if math.gcd(a, b) == 1]
@@ -218,6 +226,8 @@ class Terrain:
         self.lifts = [p for p in lines["lifts"] if len(p) > 1]
         self.roads = self.near(lines["roads"])
         self.runs = Runs(lines["runs"] + self.roads, z, grid)
+        # Runs come first among those points, and the roads follow.
+        self.groomed = sum(len(walk(p, spacing)) for p in lines["runs"] if len(p) > 1)
         groomed = grid.mask(lines["runs"] + self.roads, spacing)
         friction = FRICTION["open"] + (FRICTION["dense"] - FRICTION["open"]) * np.clip(cover, 0, 1)
         friction[grid.mask(lines["tracks"])] = FRICTION["track"]
@@ -245,14 +255,18 @@ class Terrain:
         n = self.grid.size + 4
         return padded.reshape(n, n)[2:-2, 2:-2]
 
-    def ends(self, which):
-        """Cells at the tops or bases of lifts. A nearly level lift runs both ways."""
+    def stations(self, which):
+        """The tops or bases of lifts. A nearly level lift runs both ways."""
         found = []
         for path in self.lifts:
             pair = [path[-1], path[0]] if which == "top" else [path[0], path[-1]]
             low, high = self.z[self.grid.cells([path[0], path[-1]])]
             found += pair if high - low < 15 else pair[:1]
-        return self.grid.mask([[p] for p in found], 60)
+        return found
+
+    def ends(self, which):
+        """Cells at the tops or bases of lifts."""
+        return self.grid.mask([[p] for p in self.stations(which)], STATION)
 
     def reach(self, backward):
         """Height that a skier has left at each cell, or lacks on the way out.
@@ -394,136 +408,344 @@ def right_of(path, mask, grid):
     return mask[grid.cells(p + side)].mean() >= mask[grid.cells(p - side)].mean()
 
 
-def corridors(ground, zones, lines):
-    """The easiest ways down through skiable trees, each ending on a run or at a lift."""
-    grid, z, slope, cover = ground.grid, ground.z, ground.slope, ground.cover
-    spacing = grid.spacing
-    low, high = SKIABLE
-    runs = grid.mask(lines["runs"], 30)
-    home = np.zeros(z.shape, bool)
-    home[tuple(c[ground.home] for c in ground.runs.cells)] = True
-    home = (nd.binary_dilation(home, iterations=2) & (runs | grid.mask(ground.roads, 20))) | ground.ends("base")
-    fine = ((zones <= HIKE_IN) & ~nd.binary_dilation(ground.cliff, iterations=1) & (slope <= 42)
-            & ~grid.mask(lines["buildings"], 40) & ~grid.mask(ground.lifts, 25) & (home | ~runs))
+def above(z, reach, spacing):
+    """How far each cell stands above the average within `reach` meters."""
+    k = min(int(reach / spacing), len(z) - 1)
+    disk = np.hypot(*np.mgrid[-k:k + 1, -k:k + 1]) <= k
+    # Past the edge the slope goes on, or every rise that the map cuts off would look like a top.
+    ground = np.pad(z - z.mean(), k, mode="reflect", reflect_type="odd")
+    return z - z.mean() - fftconvolve(ground, disk / disk.sum(), "valid")
+
+
+def crests(z, spacing):
+    """Peaks, ridges and high shoulders: ground that stands out both nearby and from afar."""
+    return np.all([above(z, reach, spacing) >= least for reach, least in CREST], 0)
+
+
+class Paths:
+    """The least costly paths over allowed cells, along moves that can be priced again."""
+
+    def __init__(self, allowed):
+        self.ids = np.full(allowed.shape, -1)
+        self.rows, self.columns = np.nonzero(allowed)
+        self.n = n = len(self.rows)
+        self.ids[self.rows, self.columns] = np.arange(n)
+        origins, targets, middles = [], [], []
+        for a, b in MOVES:
+            r, c = self.rows + a, self.columns + b
+            ok = (r >= 0) & (c >= 0) & (r < len(allowed)) & (c < len(allowed))
+            # The map may show a diagonal step in either cell beside its corner.
+            sides = between(a, b) or [(a, 0), (0, b)]
+            for i, j in [(a, b)] + sides:
+                ok[ok] &= self.ids[self.rows[ok] + i, self.columns[ok] + j] >= 0
+            origins.append(np.flatnonzero(ok))
+            targets.append(self.ids[r[ok], c[ok]])
+            middle = [self.ids[self.rows[ok] + i, self.columns[ok] + j] for i, j in between(a, b)]
+            middles.append(np.stack([middle[0], middle[-1]], 1) if middle else np.stack([origins[-1], targets[-1]], 1))
+        self.origin, self.target, self.middle = map(np.concatenate, (origins, targets, middles))
+        self.far = np.hypot(self.rows[self.origin] - self.rows[self.target],
+                            self.columns[self.origin] - self.columns[self.target])
+
+    def tree(self, cost, sources, start, back=False):
+        """The next cell on the best path to a source, itself at a source, or -1. And what it costs.
+
+        Moves lead away from the sources, or toward them with `back`. A move
+        without a finite cost does not exist.
+        """
+        use = np.isfinite(cost)
+        tails, heads = (self.target, self.origin) if back else (self.origin, self.target)
+        n = self.n
+        graph = csr_matrix((np.concatenate([cost[use], start + 1e-3]), (
+            np.concatenate([tails[use], np.full(len(sources), n)]),
+            np.concatenate([heads[use], sources]))), (n + 1, n + 1))
+        far, before = dijkstra(graph, indices=n, return_predecessors=True)
+        before = np.where(before[:n] == n, np.arange(n), before[:n])
+        return np.where(np.isfinite(far[:n]), before, -1), far[:n]
+
+
+def add_up(following, *values):
+    """Sums of the values of each cell and of all cells after it on its path."""
+    jump = np.where(following < 0, np.arange(len(following)), following)
+    ends = jump == np.arange(len(jump))
+    sums = [np.where(ends, 0, v) for v in values]
+    while (jump[jump] != jump).any():
+        sums = [v + v[jump] for v in sums]
+        jump = jump[jump]
+    return *sums, jump
+
+
+def follow(following, k):
+    path = [k]
+    while following[path[-1]] != path[-1]:
+        path.append(following[path[-1]])
+    return path
+
+
+def touch(at, height, spots, tall, clear, grid, reach, up):
+    """The spot that a line from each point should turn to, or -1 where none is in reach.
+
+    `up` looks for a place to start from, which must not lie below the point,
+    and otherwise for one to end at. The straight way there must be clear.
+    """
+    best, choice = np.full(len(at), -np.inf), np.full(len(at), -1)
+    if not len(at) or not len(spots):
+        return choice
+    gap, near = cKDTree(spots).query(at, k=min(16, len(spots)), distance_upper_bound=reach)
+    for d, i in zip(gap.reshape(len(at), -1).T, near.reshape(len(at), -1).T):
+        k = np.flatnonzero(np.isfinite(d))
+        rise = (tall[i[k]] - height[k]) * (1 if up else -1)
+        ok = rise >= -PUSH
+        for t in np.linspace(0, 1, 2 * math.ceil(reach / grid.spacing) + 1):
+            ok &= clear[grid.cells(at[k] + t * (spots[i[k]] - at[k]))]
+        # Turning along the run looks like a skier's way. Meeting it head-on does not.
+        good = np.where(ok, rise - 0.35 * d[k], -np.inf)
+        better = good > best[k]
+        best[k[better]], choice[k[better]] = good[better], i[k[better]]
+    return choice
+
+
+class Ends:
+    """Cells where lines can start or end, and the place on a run or lift that each leads to."""
+
+    def __init__(self, paths, at, height, allowed, groups, up, grid):
+        self.cells, self.spots = np.zeros(0, int), np.zeros((0, 2))
+        for spots, z, beside, clear, reach in groups:
+            cells = np.setdiff1d(paths.ids[beside & allowed], self.cells)
+            choice = touch(at[cells], height[cells], spots, z, clear, grid, reach, up)
+            self.cells = np.concatenate([self.cells, cells[choice >= 0]])
+            self.spots = np.concatenate([self.spots, spots[choice[choice >= 0]]])
+        self.of = dict(zip(self.cells.tolist(), self.spots))
+
+
+class Climbs:
+    """The easiest way up on foot or skins to each cell, from the spots that lifts and runs lead to."""
+
+    def __init__(self, ground, safe, spots):
+        safe = safe & (ground.slope <= STEEPEST_CLIMB)
+        self.grid, self.safe, self.spots = ground.grid, safe, spots
+        self.paths = paths = Paths(safe)
+        self.effort = np.full(safe.shape, np.inf)
+        sources = np.unique(paths.ids[self.grid.mask([[p] for p in spots]) & safe])
+        if not len(sources):
+            return
+        z, slope = ground.z[safe], ground.slope[safe]
+        # Skiers climb gentle ground and keep off slopes that can avalanche.
+        price = np.interp(slope, [25, 30, 35], [1, 2, 5]) * (1 + np.clip(ground.cover[safe], 0, 1))
+        a, b = paths.origin, paths.target
+        cost = paths.far * self.grid.spacing * (price[a] + price[b]) / 2 + CLIMB * np.maximum(z[b] - z[a], 0)
+        self.back, spent = paths.tree(cost, sources, np.zeros(len(sources)))
+        self.effort[safe] = spent
+
+    def to(self, row, column):
+        """The way to a cell as the map draws it, or None."""
+        cells = follow(self.back, self.paths.ids[row, column])[::-1]
+        way = self.grid.points(self.paths.rows[cells], self.paths.columns[cells])
+        way[0] = self.spots[np.hypot(*(self.spots - way[0]).T).argmin()]
+        return draw(way, self.safe, self.grid)
+
+
+def draw(bare, clear, grid):
+    """A path as the map file rounds it, as smooth as the ground beside it allows, or None."""
+    for sigma, tolerance in ((2, 4), (1.2, 4), (0.8, 3), (0, 1), (0, 0)):
+        drawn = nd.gaussian_filter1d(bare, sigma, axis=0, mode="nearest") if sigma else bare.copy()
+        drawn[[0, -1]] = bare[[0, -1]]
+        drawn = np.rint(simplify(drawn, tolerance))
+        if clear[grid.crossed(drawn)].all():
+            return drawn
+
+
+def split(path, point):
+    """A drawn line before and after its place nearest to a point, both with that place."""
+    a, b = path[:-1], path[1:]
+    along = b - a
+    t = np.clip(((point - a) * along).sum(1) / np.maximum((along ** 2).sum(1), 1e-9), 0, 1)
+    place = a + t[:, None] * along
+    k = int(np.hypot(*(place - point).T).argmin())
+    spot = np.rint(place[k:k + 1])
+    return np.concatenate([path[:k + 1], spot]), np.concatenate([spot, path[k + 1:]])
+
+
+def safe_ground(ground, zones, lines):
+    """Cells that a computed line may cross, on the way up or down."""
+    grid, size = ground.grid, ground.grid.size
+    safe = ((zones <= HIKE_IN) & ~nd.binary_dilation(ground.cliff, iterations=1) & (ground.slope <= 42)
+            & ~grid.mask(lines["buildings"], 40) & ~grid.mask(lines.get("closed", []), BESIDE))
     if lines.get("exclusions"):
         # Map z increases southward with row number. Block every touched cell
         # and a one-cell margin for path smoothing and rounding.
-        edge = grid.size * spacing / 2
+        edge = size * grid.spacing / 2
         polygons = [dict(type="Polygon", coordinates=[ring]) for ring in lines["exclusions"]]
-        blocked = geometry_mask(polygons, z.shape, from_bounds(-edge, edge, edge, -edge, grid.size, grid.size),
+        blocked = geometry_mask(polygons, safe.shape, from_bounds(-edge, edge, edge, -edge, size, size),
                                 all_touched=True, invert=True)
-        fine &= ~nd.binary_dilation(blocked)
+        safe &= ~nd.binary_dilation(blocked)
+    return safe
+
+
+def corridors(ground, zones, lines):
+    """The best ways down through skiable trees, each from a real start to a run or lift."""
+    grid, z, slope, cover = ground.grid, ground.z, ground.slope, ground.cover
+    spacing, size = grid.spacing, grid.size
+    low, high = SKIABLE
+    runs = grid.mask(lines["runs"], BESIDE)
+    safe = safe_ground(ground, zones, lines)
     brook = grid.mask(lines["streams"], 15)
+    lifted = grid.mask(ground.lifts, 25)
 
-    price = 1 + 4 * np.clip(cover, 0, 1) ** 3
-    price *= np.interp(slope, [8, low, 32, 42], [3, 1, 1, 4])
-    price[brook] *= 10
-    ids = np.full(z.shape, -1)
-    rows, columns = np.nonzero(fine)
-    ids[rows, columns] = np.arange(len(rows))
-    fall = np.tan(np.radians(np.clip(slope, 3, 80)))
-    tails, heads, costs = [], [], []
-    for a, b in MOVES:
-        r, c = rows + a, columns + b
-        ok = (r >= 0) & (c >= 0) & (r < grid.size) & (c < grid.size)
-        for i, j in [(a, b)] + between(a, b):
-            ok[ok] &= ids[rows[ok] + i, columns[ok] + j] >= 0
-        here = rows[ok], columns[ok]
-        there = r[ok], c[ok]
-        far = math.hypot(a, b) * spacing
-        grade = (z[here] - z[there]) / far
-        # A glide carries over small rises, but they are no place to look for a line.
-        down = (grade >= -SKATE) & ~home[here]
-        middle = between(a, b)
-        if middle:
-            ridge = sum(z[rows[ok] + i, columns[ok] + j] for i, j in middle) / len(middle)
-            down &= ridge <= np.maximum(z[here], z[there]) + PUSH
-        direct = np.clip(grade / np.maximum(fall[here], 0.05), 0, 1)
-        effort = far * (1 + 3 * (1 - direct)) * np.where(grade < FRICTION["open"], 4, 1)
-        # Without a reward for descent, every line would leave for the nearest run.
-        effort = np.maximum(effort - DESCENT * (z[here] - z[there]), 0.05 * far)
-        cost = effort * (price[here] + price[there]) / 2
-        # Edges run uphill, because the search starts at the ways home.
-        tails.append(ids[there][down])
-        heads.append(ids[here][down])
-        costs.append(cost[down])
-    # A line may also end where the skiable ground does. The zones say that it glides on from there.
-    ends = ids[home & fine]
-    rest = ids[fine & ~home & (slope < GENTLE)]
-    n = len(rows)
-    if not len(ends) + len(rest):
+    def near(spots, reach):
+        return grid.mask([[p] for p in spots], reach)
+
+    # Where a skier can come from, and what leads home.
+    on_run = np.arange(len(ground.runs.points)) < ground.groomed
+    points = ground.runs.points
+    tops, bases = (np.array(ground.stations(w)).reshape(-1, 2) for w in ("top", "base"))
+    gates = np.array(lines.get("gates") or []).reshape(-1, 2)
+    # Nobody glides to a gate on ground that needs a climb.
+    gates = gates[zones[grid.cells(gates)] == CLEAR]
+    stops = np.concatenate([tops, gates])
+    stations = near(np.concatenate([tops, bases]), STATION)
+    runs_from, home = points[ground.served & on_run], points[ground.home]
+    # As wide as the ground that is off limits beside runs, or nothing could cross into it.
+    from_run = near(runs_from, BESIDE)
+    to_run = near(points[ground.home & on_run], BESIDE) | near(points[ground.home & ~on_run], ROADSIDE)
+    from_stop, to_stop = near(stops, STATION), near(bases, STATION)
+    edge = from_run | to_run | from_stop | to_stop
+
+    allowed = safe & ~lifted & (edge | ~runs)
+    paths = Paths(allowed)
+    if not paths.n:
         return []
-    tails += [np.full(len(ends), n), np.full(len(rest), n)]
-    heads += [ends, rest]
-    costs += [np.full(len(ends), 0.01), np.full(len(rest), REST)]
-    graph = csr_matrix((np.concatenate(costs), (np.concatenate(tails), np.concatenate(heads))), (n + 1, n + 1))
-    following = dijkstra(graph, indices=n, return_predecessors=True)[1][:n]
-    following = np.where((following < 0) | (following == n), np.arange(n), following)
+    rows, columns = paths.rows, paths.columns
+    height, tilt, trees = z[allowed], slope[allowed], np.clip(cover[allowed], 0, 1)
+    at, edge = grid.points(rows, columns), edge[allowed]
+    onto = safe & ~lifted
+    level = lambda spots: z[grid.cells(spots)]
+    starts = Ends(paths, at, height, allowed, [
+        (stops, level(stops), from_stop, safe & (~lifted | stations), STATION),
+        (runs_from, level(runs_from), from_run, onto, TOUCH)], True, grid)
+    ends = Ends(paths, at, height, allowed, [
+        (bases, level(bases), to_stop, safe & (~lifted | stations), STATION),
+        (home, level(home), to_run, onto, TOUCH)], False, grid)
+    # Without a lift to it, a line starts on high ground that is worth the climb.
+    climbs = Climbs(ground, safe, np.concatenate([runs_from, tops]))
+    effort = climbs.effort[allowed]
+    margin = np.minimum(np.minimum(rows, columns), size - 1 - np.maximum(rows, columns)) > 3
+    hikes = np.flatnonzero(crests(z, spacing)[allowed] & (zones[allowed] == HIKE_IN) & ~edge & margin
+                           & (effort <= LONGEST_WAY_UP))
+    if not len(ends.cells) or not len(starts.cells) + len(hikes):
+        return []
 
-    # What each step down is worth. A line starts where climbing higher adds nothing.
-    height, tilt, trees = z[rows, columns], slope[rows, columns], np.clip(cover[rows, columns], 0, 1)
-    at = grid.points(rows, columns)
+    price = 1 + 4 * trees ** 3
+    price *= np.interp(tilt, [8, low, 32, 42], [3, 1, 1, 4])
+    price[brook[allowed]] *= 10
+    fall = np.maximum(np.tan(np.radians(np.clip(tilt, 3, 80))), 0.05)
+    a, b, far = paths.origin, paths.target, paths.far * spacing
+    grade = (height[a] - height[b]) / far
+    # A glide carries over small rises, but they are no place to look for a line.
+    down = ((grade >= -SKATE)
+            & (height[paths.middle].mean(1) <= np.maximum(height[a], height[b]) + PUSH))
+    direct = np.clip(grade / fall[a], 0, 1)
+    travel = np.where(down, far * (1 + 3 * (1 - direct)) * np.where(grade < FRICTION["open"], 4, 1), np.inf)
+    # A line leaves the run that it starts on and ends at the first one that it meets.
+    out_of, into = travel.copy(), travel.copy()
+    out_of[edge[b]] = np.inf
+    into[edge[a]] = np.inf
+
+    # What each step is worth. A line that is all egress is worth nothing.
     good = (tilt >= low) & (tilt <= high)
-    step = np.hypot(*(at - at[following]).T)
-    fallen = height - height[following]
-    direct = np.clip(fallen / np.maximum(step * fall[rows, columns], 0.1), 0, 1)
-    worth = fallen * good * direct ** 2 * (1 - 0.92 * trees ** 4) - 0.04 * step
-    taken = np.zeros(z.shape, bool)
-    steps = following.copy()
-    found = []
-    beside = nd.maximum_filter(slope, 3)
-    border = np.minimum(np.minimum(rows, columns), grid.size - 1 - np.maximum(rows, columns)) <= 3
+
+    def steps(origin, target):
+        step = np.hypot(*(at[origin] - at[target]).T)
+        fallen = height[origin] - height[target]
+        straight = np.clip(fallen / np.maximum(step * fall[origin], 0.1), 0, 1)
+        skied = fallen * good[origin]
+        return np.stack([skied * straight ** 2 * (1 - 0.92 * trees[origin] ** 4) - 0.04 * step, skied, step])
+
+    share, least, most = LEAST_DROP
+    vertical = np.ptp(level([p for path in ground.lifts for p in (path[0], path[-1])])) if ground.lifts else 0
+    least = min(max(share * vertical, least), most)
+    here = np.arange(paths.n)
+    sources = np.concatenate([starts.cells, hikes])
+    # Descent is paid for at both ends, so that no move has a negative cost.
+    begin = DESCENT * (height.max() - height[sources])
+    begin[len(starts.cells):] += 0.2 * effort[hikes]
+    finish = DESCENT * (height[ends.cells] - height.min())
+    weight, taken = np.ones(paths.n), np.zeros(z.shape, bool)
+    # Lines that meet a found line follow it, and lines that branch off one begin with it.
+    after, before = np.full(paths.n, -1), np.full(paths.n, -1)
+    found, beside = [], nd.maximum_filter(slope, 3)
     while len(found) < MOST_LINES:
-        shut = taken[rows, columns]
-        steps[shut] = np.flatnonzero(shut)
-        gain, use, jump = np.where(steps == np.arange(n), 0, worth), np.where(steps == np.arange(n), 0, fallen * good), steps
-        while (jump[jump] != jump).any():
-            gain, use, jump = gain + gain[jump], use + use[jump], jump[jump]
-        gain = np.where(shut | border | (use < MIN_DROP), 0, gain)
-        k = int(gain.argmax())
-        if gain[k] < LEAST_WORTH:
+        cost = (price[a] * weight[a] + price[b] * weight[b]) / 2
+        coming, _ = paths.tree(np.where((before[b] < 0) | (before[b] == a), out_of, np.inf) * cost, sources, begin)
+        going, _ = paths.tree(np.where((after[a] < 0) | (after[a] == b), into, np.inf) * cost,
+                              ends.cells, finish, back=True)
+        whole = (coming >= 0) & (going >= 0) & ~edge
+        if not whole.any():
             break
-        path = [k]
-        while steps[path[-1]] != path[-1]:
-            path.append(steps[path[-1]])
-        # Follow the way on until it meets the line that it joins.
-        extra, joins = [], True
-        if taken[rows[path[-1]], columns[path[-1]]]:
-            lined = {tuple(p) for line in found for p in line["cells"]}
-            k = path[-1]
-            while following[k] != k and (rows[k], columns[k]) not in lined and len(extra) < LONGEST_JOIN:
-                k = following[k]
-                extra.append(k)
-            joins = following[k] == k or (rows[k], columns[k]) in lined
-        path = np.array(path + extra)
-        # Where the skiable ground ends, a long way out is not part of the line.
-        last = np.flatnonzero(good[path])[-1]
-        if step[path[last:-1]].sum() > LONGEST_EXIT:
-            path = path[:last + 2]
-        cells = np.stack([rows[path], columns[path]], 1)
-        line = np.zeros(z.shape, bool)
-        line[cells[:, 0], cells[:, 1]] = True
-        taken |= nd.distance_transform_edt(~line) * spacing <= APART
-        if not joins:
-            # It would end on a slope or run beside its neighbor for too long.
+        new = ~taken[allowed]
+        back, on = np.where(coming < 0, here, coming), np.where(going < 0, here, going)
+        above_it, below_it = steps(back, here), steps(here, on)
+        *before_it, top = add_up(coming, *above_it, *above_it * new)
+        *after_it, foot = add_up(going, *below_it, *below_it * new)
+        _, skied, length, worth, own, stretch = np.add(before_it, after_it)
+        drop = height[top] - height[foot]
+        fits = (whole & new & (drop >= np.maximum(least, LEAST_FALL * length)) & (own >= OWN[0] * least)
+                & (own >= OWN[1] * skied) & (stretch >= OWN[2] * length))
+        worth = np.where(fits, worth, 0)
+        k = int(worth.argmax())
+        if worth[k] < LEAST_WORTH * least:
+            break
+        cells = np.array(follow(coming, k)[::-1] + follow(going, k)[1:])
+        mine = np.flatnonzero((after[cells] < 0) & (before[cells] < 0))
+        line = trace(cells, mine, found, starts, ends, at, allowed, safe & (~lifted | stations), grid)
+        track = np.zeros(z.shape, bool)
+        track[rows[cells], columns[cells]] = True
+        taken |= nd.distance_transform_edt(~track) * spacing <= APART
+        hike = int(cells[0]) not in starts.of
+        way = climbs.to(rows[cells[0]], columns[cells[0]]) if hike else None
+        if line is None or hike and way is None:
             continue
-        bare = at[path]
-        # Rounded like the map file, so that what is measured is what is drawn. As smooth as the cliffs, runs and buildings beside the line allow.
-        for sigma, tolerance in ((2, 4), (1.2, 4), (0.8, 3), (0, 1), (0, 0)):
-            drawn = nd.gaussian_filter1d(bare, sigma, axis=0, mode="nearest") if sigma else bare.copy()
-            drawn[[0, -1]] = bare[[0, -1]]
-            drawn = np.rint(simplify(drawn, tolerance))
-            crossed = grid.crossed(drawn)
-            if fine[crossed].all():
-                break
-        else:
-            continue
-        length = np.hypot(np.hypot(*np.diff(bare, axis=0).T), np.diff(height[path])).sum()
+        bare, drawn = line
+        rise = level(bare)
         found.append(dict(
-            cells=cells, path=drawn, drop=height[path[0]] - height[path[-1]], length=length,
-            slope=tilt[path].mean(), steepest=beside[crossed].max(), cover=trees[path].mean(),
-            hike=zones[tuple(cells[0])] == HIKE_IN, brook=bool(brook[tuple(cells.T)].any())))
+            cells=cells, path=drawn, drop=rise[0] - rise[-1],
+            length=np.hypot(np.hypot(*np.diff(bare, axis=0).T), np.diff(rise)).sum(),
+            slope=tilt[cells].mean(), steepest=beside[grid.crossed(drawn)].max(), cover=trees[cells].mean(),
+            hike=hike, approach=way, climb=beside[grid.crossed(way)].max() if hike else None,
+             brook=bool(brook[allowed][cells].any())))
+        weight[taken[allowed]] = CROWDED
+        for f in found:
+            weight[f["cells"]] = SHARED
+        # What it shares keeps the neighbors that it has, so that others can still follow the whole of it.
+        for link, there in (after, np.append(cells[1:], cells[-1])), (before, np.append(cells[0], cells[:-1])):
+            link[cells] = np.where(link[cells] < 0, there, link[cells])
     return found
+
+
+def trace(cells, mine, found, starts, ends, at, allowed, clear, grid):
+    """The points of a line, and how the map draws it. What it shares is drawn as the line that has it."""
+    first, last = int(cells[0]), int(cells[-1])
+    bare = [starts.of[first][None]] if first in starts.of else []
+    bare = np.concatenate(bare + [at[cells], ends.of[last][None]])
+    lead = len(bare) - len(cells) - 1
+    head, tail = np.zeros((0, 2)), np.zeros((0, 2))
+    a, b = 0, len(bare)
+    if mine[0] > 0:
+        a, part = mine[0] - 1 + lead, cells[:mine[0]]
+        head = next(split(f["path"], bare[a])[0] for f in found if np.array_equal(f["cells"][:len(part)], part))
+    if mine[-1] < len(cells) - 1:
+        b, part = mine[-1] + 2 + lead, cells[mine[-1] + 1:]
+        tail = next(split(f["path"], bare[b - 1])[1] for f in found if np.array_equal(f["cells"][-len(part):], part))
+    own = bare[a:b].copy()
+    if len(head):
+        own[0] = head[-1]
+    if len(tail):
+        own[-1] = tail[0]
+    # Off the runs, except where it leaves one or turns onto one.
+    fine = allowed | clear & grid.mask([[own[0]], [own[-1]]], STATION + 2 * grid.spacing)
+    own = draw(own, fine, grid)
+    if own is None:
+        return None
+    return bare, np.concatenate([head[:-1], own, tail[1:]])
 
 
 def navigate(dem, slope, flags, cover, lines, spacing):
@@ -570,7 +792,9 @@ def main(job, folder):
         corridors=[dict(
             path=whole(c["path"]), drop_m=round(c["drop"]), length_m=round(c["length"]),
             slope_deg=round(float(c["slope"])), maxSlope_deg=int(c["steepest"]), cover=round(float(c["cover"]), 2),
-            **({"hike": True} if c["hike"] else {}), **({"brook": True} if c["brook"] else {}),
+            **({"hike": True, "approach": whole(c["approach"]), "approachMaxSlope_deg": int(c["climb"])}
+               if c["hike"] else {}),
+            **({"brook": True} if c["brook"] else {}),
         ) for c in found["corridors"]])))
 
 
