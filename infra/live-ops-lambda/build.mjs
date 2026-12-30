@@ -3,6 +3,7 @@
 import { readFileSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { build } from 'vite'
+import { patches } from '../../engine/acreage.js'
 import { sources } from '../../pipeline/live/ops/sources.mjs'
 
 const root = new URL('../../', import.meta.url)
@@ -24,11 +25,15 @@ await build({
   },
 })
 
-/** What the function needs from a map: the names that a report can give, and no shapes. */
+/** What the function needs from a map: the names that a report can give, and the ground without its shapes. */
 const layer = (slug, name) => JSON.parse(readFileSync(new URL(`mountains/${slug}/pack/${name}.json`, root), 'utf8'))
 const features = (slug, name) => layer(slug, name).features.map(({ id, name, archetype, park, retired }) => ({ id, name, archetype, park, retired: retired && true }))
 const maps = Object.fromEntries(
-  sources.map(({ slug }) => [slug, { timeZone: layer(slug, 'mountain').timezone, lifts: features(slug, 'lifts'), trails: features(slug, 'trails') }]),
+  sources.map(({ slug }) => {
+    const { timezone, radius_m } = layer(slug, 'mountain')
+    const ground = patches({ trails: layer(slug, 'trails').features, radius: radius_m })
+    return [slug, { timeZone: timezone, lifts: features(slug, 'lifts'), trails: features(slug, 'trails'), ground }]
+  }),
 )
 writeFileSync(new URL('maps.json', out), JSON.stringify(maps))
 console.log(`Built the function for ${sources.length} mountains in dist-lambda`)

@@ -42,12 +42,11 @@ test('without a chosen column the table lists mountains by name, whatever their 
   expect(listed).toEqual([...listed].sort((a, b) => a.localeCompare(b)))
   expect(names([...MountainRegistry].reverse())).toEqual(listed)
 })
-test('table combines status, region and text and sorts numbers', () => {
+test('table combines live maps, region and text and sorts numbers', () => {
   const rows = MountainRegistry.map((m) => (m.slug === 'burke' ? { ...m, status: 'queued' } : m))
   const filtered = selectMountains(rows, {
     q: '  MOUnt ',
     region: 'VT',
-    status: 'live',
     sort: 'vertical',
     descending: true,
   })
@@ -106,19 +105,19 @@ const byRegion = {
 test('regions hold all live maps between them', () => {
   expect(Object.values(regions)).toEqual(Object.keys(byRegion))
   for (const [code, name] of Object.entries(regions)) {
-    const live = selectMountains(MountainRegistry, { region: code, status: 'live' })
+    const live = selectMountains(MountainRegistry, { region: code })
     expect(live.map((m) => m.slug).sort()).toEqual(byRegion[name as keyof typeof byRegion].split(' '))
   }
   const listed = Object.values(byRegion).flatMap((slugs) => slugs.split(' '))
   expect(listed).toHaveLength(375)
-  expect(selectMountains(MountainRegistry, { status: 'live' })).toHaveLength(375)
+  expect(selectMountains(MountainRegistry, {})).toHaveLength(375)
 })
 test('the site speaks of mountains everywhere, not of one coast', () => {
   for (const file of ['README.md', 'web/index.html', 'web/src/main.ts', 'web/docs.md', 'pack.schema.json'])
     expect(readFileSync(file, 'utf8'), file).not.toMatch(/ice\s+coast|from\s+Tennessee\s+to\s+Newfoundland/i)
 })
 test('the table finds a mountain by its state or province, with or without accents', () => {
-  const found = (q: string) => selectMountains(MountainRegistry, { q, status: 'live' }).map((m) => m.slug)
+  const found = (q: string) => selectMountains(MountainRegistry, { q }).map((m) => m.slug)
   expect(found('west virginia')).toHaveLength(4)
   expect(found('quebec')).toHaveLength(70)
   expect(found('Ontario')).toHaveLength(38)

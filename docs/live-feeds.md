@@ -1,20 +1,27 @@
 # Live lift and trail status
 
-The status service reports open and closed lifts, trails and terrain parks, park feature counts, lift waits, grooming, open acres and snow depth when the resort supplies them. Each answer links to the report and gives the time it was checked. The map works without the service. [web/docs.md](../web/docs.md) explains what the website reads.
+The status service reports open and closed lifts, trails and terrain parks, park feature counts, lift waits, grooming, open acres and snow depth when the resort supplies them. The answer for a mountain links to the report and gives the time it was checked. A [summary](#summary) counts what is open at every resort, for the explorer's table. The map and the table work without the service. [web/docs.md](../web/docs.md) explains what the website reads.
 
-[On demand](#on-demand) · [Response](#response) · [Try sources on a computer](#try-sources-on-a-computer) · [Rules for sources](#rules-for-sources) · [Stop reading a resort](#stop-reading-a-resort) · [Add a source](#add-a-source) · [Coverage](#coverage)
+[On demand](#on-demand) · [Daily visit](#daily-visit) · [Response](#response) · [Try sources on a computer](#try-sources-on-a-computer) · [Rules for sources](#rules-for-sources) · [Stop reading a resort](#stop-reading-a-resort) · [Add a source](#add-a-source) · [Coverage](#coverage)
 
 ## On demand
 
-`GET /api/ops/<slug>` goes through CloudFront to a [function](../infra/live-ops-lambda/handler.mjs), which uses the same sources as the command below. Nothing runs on a schedule.
+`GET /api/ops/<slug>` goes through CloudFront to a [function](../infra/live-ops-lambda/handler.mjs), which uses the same sources as the command below.
 
 - **A resort is read about once in ten minutes at most**, however many people look. CloudFront keeps an answer for ten minutes, and may show it for another hour while it asks again. All its locations ask through one shield, and the function looks at the history before it reads a resort.
 - **A visit ends after 18 seconds**, whatever the resort's website does. The `url` of a source must therefore be the final address, because each redirect is another request that waits for the site's `Crawl-delay`. With a delay of 10 seconds, two redirects already take longer than the visit.
-- **History:** the bucket keeps `ops-history/<slug>/<date>.json` with one snapshot for each hour in which somebody asked, by the date at the resort. Files expire after 30 days. They are private, and the function can reach nothing else in the bucket.
-- **A day without visitors has no history.** Only a schedule could fill the gaps, and that needs approval.
+- **History:** the bucket keeps `ops-history/<slug>/<date>.json` with one snapshot for each hour in which the report was read, by the date at the resort. The [summary](#summary) is beside them. Files expire after 30 days. They are private, and the function can reach nothing else in the bucket.
 - **Failures:** a resort that does not answer keeps its last status of the day, and is asked again after ten minutes.
 
 The deploy workflow updates the function along with the website. See [Hosting](../infra/README.md#live-status).
+
+## Daily visit
+
+At 17:00 UTC every day, a schedule starts the same function to read every wired resort that has not opted out. This fills the summary, and gives resorts without visitors a snapshot for the day. The project's owner approved the schedule. It starts with a [stack update](../infra/README.md#live-status). Until then, only visits by people fill the summary.
+
+- It reads 8 resorts at a time, but sends one request at a time to each website and keeps to its `Crawl-delay`. A page that several resorts share is read once.
+- It skips a resort that was read in the last ten minutes.
+- It starts no request after 240 seconds. Resorts that it did not reach keep what they had.
 
 ## Response
 
@@ -62,7 +69,7 @@ The function never answers 403 or 404, because the distribution replaces those w
 - **An "Updated" time can be the time of the visit.** Homewood's page prints the current time there, so an old report would always look fresh. Before you use such a time as the report date, fetch the page twice, some minutes apart. If the time follows the clock, leave the source undated.
 - **`groomedTrails`** is missing when the report marks no run as groomed, because many reports leave grooming out. Grooming is separate from opening. Skibowl lists its groomed runs but never says which runs are open, so those runs are in both `groomedTrails` and `unreportedTrails`.
 - **`wait_min`** is the wait in minutes that the resort reports. It is there only for an open lift, and only from 0 to 240. Only the pages of Vail Resorts give one. The map never estimates a wait.
-- **`openAcres` and `totalAcres`** are the resort's own numbers. Many reports give none, and the map then shows an estimate marked ≈. Zero open acres beside an open run count as not filled in.
+- **`openAcres` and `totalAcres`** are the resort's own numbers. Many reports give none, and the map and the [summary](#summary) then use an estimate, marked ≈ on the site. Zero open acres beside an open run count as not filled in.
 - **`snow`** is in centimetres. `baseMax_cm` is the upper end of a range. A reported base of zero counts as not reported.
 - **`resortNotes`** quotes at most two short parts of the resort's own words. Always show them with the link to the report.
 - **`previousDay.snapshots`** are the oldest first. The one nearest to 8:30, 12:30, 15:30 and 19:30 at the resort has a `moment`: `opening`, `midday`, `endOfDay` or `night`.
@@ -81,6 +88,36 @@ Planned lift hours without an opening status, as at Arctic Valley, are not a sta
 A [saved mountain](offline-maps.md) keeps its last report on the visitor's device, for times without a connection or an answer. The map marks it "Saved" with the time of `fetchedAt`, and refuses it by the same rules as any other report: after 12 hours, or on another day at the resort.
 
 Reports stay out of this repository and out of its licenses.
+
+### Summary
+
+`GET /api/ops/summary` counts what is open today at every resort, by slug:
+
+```json
+{
+  "updatedAt": "2026-12-27T17:04:00.000Z",
+  "resorts": {
+    "example-mountain": {
+      "trailsOpen": 84,
+      "trailsTotal": 144,
+      "liftsOpen": 9,
+      "liftsTotal": 16,
+      "acresOpen": 530,
+      "acresTotal": 1000,
+      "acresEstimated": true,
+      "reportedOn": "2026-12-27",
+      "fetchedAt": "2026-12-27T17:00:00.000Z",
+      "validUntil": "2026-12-28T05:00:00.000Z"
+    }
+  }
+}
+```
+
+- **A missing field was not reported.** The totals count the mapped trails and lifts that the report covers, not all that are mapped.
+- **Rows follow the [rules of the map](../engine/operations.js).** A resort is missing when its last status is 12 hours old or from another day at the resort. `validUntil` is that moment, for a page that stays open.
+- **Acres** are the resort's own, or an estimate with `acresEstimated`. The estimate adds up the ground under the runs that are reported open. Without an open run there is none.
+- **A request never reads a resort.** The function updates `ops-history/summary.json` whenever it reads one, and rebuilds a missing file from today's snapshots. If the daily visit cannot save the summary, it fails and Lambda repeats it, without reading the resorts again.
+- CloudFront keeps the answer as long as that of a mountain. If the summary cannot be read, the answer is 503.
 
 ## Try sources on a computer
 
@@ -109,7 +146,7 @@ The [reader](../pipeline/live/ops/polite.mjs) skips the robots.txt check for add
 
 ## Stop reading a resort
 
-Add its slug to [opt-out.mjs](../pipeline/live/ops/opt-out.mjs), with the date. After the function is deployed again, nothing contacts the resort and its map has no live status. Do this first, and answer the resort afterwards.
+Add its slug to [opt-out.mjs](../pipeline/live/ops/opt-out.mjs), with the date. Then run `node pipeline/live/ops/coverage.mjs`, which marks the mountain "Map only" in the explorer's table. The tests, and so the deploy, fail without it. After the function is deployed again, nothing contacts the resort, its map has no live status and the summary leaves it out. Do this first, and answer the resort afterwards.
 
 ## Add a source
 
@@ -119,7 +156,7 @@ Add its slug to [opt-out.mjs](../pipeline/live/ops/opt-out.mjs), with the date. 
    - If you join two dated pages, use the second only when both have the same date, as for 49° North.
 3. Run it with `--only <slug> --names`. Check the lift and trail counts separately against the report. Review unmatched names and conflicting rows. When checking several resorts, read the final refresh count. The command can succeed with only one resort refreshed, and a failed source can leave an older file in place.
 4. Add an alias only when the page or the map proves that two names are one feature. Without proof, leave the name unmatched.
-5. Run `node pipeline/live/ops/coverage.mjs` to update the tables below.
+5. Run `node pipeline/live/ops/coverage.mjs` to update the tables below and `liveOps` in [mountains/index.json](../mountains/index.json), which marks the mountain "Live data" in the explorer's table. A test fails when either is out of date.
 6. After merge, verify the [deploy workflow](../.github/workflows/deploy.yml) publishes both the site and the live status function. Check the response at `/api/ops/<slug>`.
 
 [top-250-na.json](../pipeline/top-250-na.json) lists the 250 largest resorts of the United States and Canada, and which of them still need a map. Run `node tools/rank-resorts.mjs` after you add a mountain.

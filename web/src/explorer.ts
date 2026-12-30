@@ -1,3 +1,4 @@
+import type { OpenToday } from './live-ops'
 import type { Mountain } from './registry'
 
 export type Point = { x: number; y: number }
@@ -49,12 +50,16 @@ export function cluster<T extends Point>(points: T[], radius: number) {
   }
   return groups.filter((g) => !g.merged).map(({ x, y, members }) => ({ x, y, members }))
 }
+/** The columns that come from the reports of the resorts, and not from the maps. */
+export const openKeys = ['trailsOpen', 'liftsOpen', 'acresOpen'] as const
+export type OpenKey = (typeof openKeys)[number]
 export type SortKey =
-  'name' | 'state' | 'status' | 'vertical' | 'trails' | 'lifts' | 'glades' | 'night'
+  'name' | 'state' | 'liveOps' | OpenKey | 'vertical' | 'trails' | 'lifts' | 'glades' | 'night'
 export interface Filters {
   q?: string
   region?: string
-  status?: string
+  /** Only mountains whose resort has a live report, or only the others. */
+  liveOps?: boolean
   glades?: boolean
   night?: boolean
   sort?: SortKey
@@ -66,21 +71,27 @@ const normalize = (s: string) =>
     .replace(/[\u0300-\u036f']/g, '')
     .toLowerCase()
     .trim()
-export function selectMountains(rows: Mountain[], f: Filters) {
+const isOpenKey = (key: SortKey): key is OpenKey => (openKeys as readonly string[]).includes(key)
+/** The rows of the table: the mountains with a 3D map that pass the filters, in order. */
+export function selectMountains(rows: Mountain[], f: Filters, open: OpenToday = {}) {
   const key = f.sort ?? 'name'
+  const value = (m: Mountain) => (isOpenKey(key) ? open[m.slug]?.[key] : m[key])
   return rows
     .filter(
       (m) =>
+        m.status === 'live' &&
         (!f.region || m.region === f.region) &&
-        (!f.status || m.status === f.status) &&
+        (f.liveOps === undefined || m.liveOps === f.liveOps) &&
         (!f.glades || m.glades) &&
         (!f.night || m.night) &&
         normalize([m.name, m.area, m.state].join(' ')).includes(normalize(f.q ?? '')),
     )
     .sort((a, b) => {
-      const x = a[key],
-        y = b[key]
-      const order = typeof x === 'string' ? x.localeCompare(String(y)) : Number(x) - Number(y)
-      return order * (f.descending ? -1 : 1) || a.name.localeCompare(b.name)
+      const x = value(a),
+        y = value(b)
+      // What nobody reported comes last in both directions.
+      const unknown = Number(x === undefined) - Number(y === undefined)
+      const order = typeof x === 'string' ? x.localeCompare(String(y)) : Number(x ?? 0) - Number(y ?? 0)
+      return unknown || order * (f.descending ? -1 : 1) || a.name.localeCompare(b.name)
     })
 }

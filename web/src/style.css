@@ -602,6 +602,8 @@ th {
 }
 #site th button {
   width: 100%;
+  white-space: normal;
+  text-align: inherit;
   padding: 15px 13px;
   justify-content: flex-end;
 }
@@ -628,6 +630,12 @@ th:first-child {
 td:first-child {
   font-weight: 800;
   background: #1c1c2e;
+  /* Long names take a second line, so that every column fits on a desktop. */
+  min-width: 165px;
+  white-space: normal;
+}
+#site td button {
+  text-align: left;
 }
 tbody tr:hover,
 tbody tr:hover td:first-child {
@@ -923,11 +931,15 @@ th span {
     padding: 14px 10px;
   }
   td:first-child {
+    min-width: 0;
     max-width: 115px;
-    white-space: normal;
   }
-  #site td button {
-    text-align: left;
+  /* The status fits beside the name and the region. */
+  th:nth-child(2),
+  td:nth-child(2) {
+    width: 105px;
+    min-width: 105px;
+    white-space: normal;
   }
   #site dialog {
     padding: 24px;

@@ -1,5 +1,5 @@
 import { afterEach, expect, test, vi } from 'vitest'
-import { keepLive, statusReader } from '../src/live-ops'
+import { keepLive, readOpenToday, statusReader } from '../src/live-ops'
 
 const status = { fetchedAt: '2026-12-27T17:00:00Z', today: { lifts: {}, closedTrails: [] } }
 const older = { ...status, fetchedAt: '2026-12-27T15:00:00Z' }
@@ -137,4 +137,15 @@ test('without a signal the last status stays, is called saved, and no request is
   expect(shown.at(-1)).toEqual([status, true])
   expect(asked).toEqual([api])
   leave.abort()
+})
+
+test('the table reads the counts of all resorts, and gets none where nothing answers', async () => {
+  const resorts = { burke: { trailsOpen: 3, trailsTotal: 9, fetchedAt: status.fetchedAt } }
+  const read = (answer: Answer) => readOpenToday((async () => answer()) as unknown as typeof globalThis.fetch)
+  expect(await read(() => Response.json({ updatedAt: status.fetchedAt, resorts }))).toEqual(resorts)
+  const offline = () => {
+    throw new TypeError('Failed to fetch')
+  }
+  // `null` is what the service says to a name it does not know, as before it had a summary.
+  for (const answer of [page, missing, down, () => Response.json(null), offline]) expect(await read(answer)).toBeUndefined()
 })

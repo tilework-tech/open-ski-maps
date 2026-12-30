@@ -1,5 +1,6 @@
 // The explorer's list of mountains, mountains/index.json.
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { hasReport } from "../live/ops/wired.mjs";
 
 const regions = JSON.parse(
   readFileSync(
@@ -26,6 +27,9 @@ export function facts({ mountain, trails, lifts }) {
     night: mountain.nightSkiing.available === true || runs.some((t) => t.lit),
   };
 }
+
+const save = (file, catalog) =>
+  writeFileSync(file, JSON.stringify(catalog, null, 2) + "\n");
 
 /** Mark a built mountain live, and list it if it is new. Returns its entry. */
 export function register(file, slug, pack) {
@@ -57,7 +61,16 @@ export function register(file, slug, pack) {
     };
     catalog.push(entry);
   }
-  Object.assign(entry, facts(pack));
-  writeFileSync(file, JSON.stringify(catalog, null, 2) + "\n");
+  Object.assign(entry, facts(pack), { liveOps: hasReport(entry.slug) });
+  save(file, catalog);
   return entry;
+}
+
+/** Say of every mountain whether its resort has a live report. */
+export function markReports(file) {
+  const catalog = JSON.parse(readFileSync(file, "utf8"));
+  save(
+    file,
+    catalog.map((m) => ({ ...m, liveOps: hasReport(m.slug) })),
+  );
 }
