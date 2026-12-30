@@ -1,0 +1,255 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "pomerelle-idaho",
+  "slug": "pomerelle",
+  "name": "Pomerelle Mountain Resort",
+  "region": "Albion Mountains",
+  "state": "Idaho",
+  "country": "US",
+  "website": "https://www.pomerelle.com/",
+  "center": [
+    42.3138,
+    -113.6137
+  ],
+  "bounds": [
+    -113.65009,
+    42.28679,
+    -113.57731,
+    42.34081
+  ],
+  "timezone": "America/Denver",
+  "projection": {
+    "origin": [
+      42.3138,
+      -113.6137
+    ],
+    "metersPerDegree": [
+      111080.5,
+      82442.5
+    ]
+  },
+  "radius_m": 3000,
+  "elevation": {
+    "summit_m": 2640,
+    "base_m": 2353
+  },
+  "stats": {
+    "lifts": 3,
+    "trails": 46,
+    "vertical_m": 287,
+    "trailLength_km": 21.2,
+    "easy": 11,
+    "intermediate": 25,
+    "advanced": 10,
+    "expert": 0,
+    "glades": 0,
+    "lit": 0,
+    "longestRun_m": 1175
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "https://www.pomerelle.com/trail-map"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 601,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 1536,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 1
+    }
+  },
+  "areas": [
+    {
+      "name": "Pomerelle Peak",
+      "point": [
+        -100,
+        888
+      ]
+    },
+    {
+      "name": "Base Lodge",
+      "point": [
+        477,
+        -463
+      ]
+    },
+    {
+      "name": "EZ Rider",
+      "point": [
+        -259,
+        87
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Pomerelle Mountain Resort",
+      "icon": "peak",
+      "target": [
+        46,
+        -6
+      ],
+      "elevation_m": 2531,
+      "eye": [
+        1077,
+        608,
+        -1640
+      ],
+      "width_m": 1729
+    },
+    {
+      "name": "Base Lodge",
+      "icon": "camera",
+      "target": [
+        378,
+        -313
+      ],
+      "eye": [
+        631,
+        520,
+        -961
+      ],
+      "labels": [
+        "lodge-ornl-3616277",
+        "158789249",
+        "158789252",
+        "158789254"
+      ],
+      "readout": [
+        477,
+        -463
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        -200,
+        1000
+      ],
+      "eye": [
+        -1167,
+        900,
+        943
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        2,
+        -3
+      ],
+      "eye": [
+        0,
+        2883,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 1873
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        42.30753,
+        -113.61467
+      ],
+      "elevation_m": 2640
+    },
+    "base": {
+      "coordinates": [
+        42.31807,
+        -113.60835
+      ],
+      "elevation_m": 2353
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/PIH/64,27/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KBYI/observations?limit=240",
+      "label": "NWS PIH and Burley Municipal Airport"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Lodge outline from USA Structures, Oak Ridge National Laboratory and FEMA",
+      "url": "https://www.arcgis.com/home/item.html?id=0ec8512ad21e4bb987d7e848d14e7e24",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS · USGS 3DEP, GMTED2010 and SRTM",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "Public domain (USGS)"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS PIH and Burley Municipal Airport",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-30T22:37:11.679Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-30T22:30:21Z",
+    "elevation": [
+      "ID_SouthernID_2018_D19 100%"
+    ],
+    "warnings": []
+  },
+  "backcountry": {
+    "available": false,
+    "because": []
+  },
+  "files": {
+    "weather": "weather.json"
+  }
+}

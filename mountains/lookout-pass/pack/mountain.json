@@ -1,0 +1,260 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "lookout-pass-idaho",
+  "slug": "lookout-pass",
+  "name": "Lookout Pass",
+  "region": "Bitterroot Range",
+  "state": "Idaho",
+  "country": "US",
+  "website": "https://skilookout.com/",
+  "center": [
+    47.451,
+    -115.7203
+  ],
+  "bounds": [
+    -115.76008,
+    47.42402,
+    -115.68052,
+    47.47798
+  ],
+  "timezone": "America/Los_Angeles",
+  "projection": {
+    "origin": [
+      47.451,
+      -115.7203
+    ],
+    "metersPerDegree": [
+      111180.8,
+      75413.7
+    ]
+  },
+  "radius_m": 3000,
+  "elevation": {
+    "summit_m": 1879,
+    "base_m": 1374
+  },
+  "stats": {
+    "lifts": 5,
+    "trails": 56,
+    "vertical_m": 505,
+    "trailLength_km": 38.6,
+    "easy": 6,
+    "intermediate": 26,
+    "advanced": 22,
+    "expert": 1,
+    "glades": 5,
+    "lit": 0,
+    "longestRun_m": 3314
+  },
+  "nightSkiing": {
+    "available": null
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 601,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 1536,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 1
+    },
+    "navigation": {
+      "file": "navigation.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2
+    }
+  },
+  "areas": [
+    {
+      "name": "Runt Mountain",
+      "point": [
+        974,
+        -283
+      ]
+    },
+    {
+      "name": "Base Lodge",
+      "point": [
+        1735,
+        -572
+      ]
+    },
+    {
+      "name": "Eagle Peak",
+      "point": [
+        -1577,
+        953
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Lookout Pass",
+      "icon": "peak",
+      "target": [
+        728,
+        138
+      ],
+      "elevation_m": 1687,
+      "eye": [
+        2144,
+        754,
+        -1152
+      ],
+      "width_m": 2833
+    },
+    {
+      "name": "Base Lodge",
+      "icon": "camera",
+      "target": [
+        1576,
+        -487
+      ],
+      "eye": [
+        1013,
+        520,
+        -544
+      ],
+      "labels": [
+        "828505881",
+        "257036061",
+        "257036062"
+      ],
+      "readout": [
+        1735,
+        -572
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        2000,
+        -1200
+      ],
+      "eye": [
+        1373,
+        900,
+        -605
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        -3,
+        4
+      ],
+      "eye": [
+        0,
+        4723,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 3069
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        47.44232,
+        -115.74366
+      ],
+      "elevation_m": 1879
+    },
+    "base": {
+      "coordinates": [
+        47.44456,
+        -115.70974
+      ],
+      "elevation_m": 1374
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/MSO/53,166/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KMLP/observations?limit=240",
+      "label": "NWS MSO and Mullan Pass, Mullan Pass Vor"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS · USGS 3DEP, GMTED2010 and SRTM",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "Public domain (USGS)"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS MSO and Mullan Pass, Mullan Pass Vor",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-30T22:40:30.829Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-30T22:28:17Z",
+    "elevation": [
+      "ID_NorthCentral_D22 54%",
+      "MT_Statewide_Phase4_B22 43%",
+      "MT_Statewide_Phase2_2020_B20 0%",
+      "ID_NorthernID_2019_D19 3%"
+    ],
+    "warnings": []
+  },
+  "backcountry": {
+    "available": true,
+    "because": [
+      "a continuous slope of 687 m and 230 ha off the runs"
+    ]
+  },
+  "files": {
+    "weather": "weather.json",
+    "navigation": "navigation.json"
+  }
+}

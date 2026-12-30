@@ -2553,6 +2553,50 @@
       "mountains": ["wolf-creek"],
       "basis": "The report gives a lift count and hike-to area openings. It does not identify individual open lifts or runs. Grooming alone cannot establish openings.",
       "contact": "https://wolfcreekski.com/"
+    },
+    "lookout-pass": {
+      "name": "Lookout Pass",
+      "status": "wired",
+      "mountains": ["lookout-pass"],
+      "basis": "Robots.txt allows the dated snow report. It lists each chair, run and park separately and marks groomed trails. No website terms were found.",
+      "contact": "https://skilookout.com/contact/"
+    },
+    "grand-targhee": {
+      "name": "Grand Targhee Resort",
+      "status": "wired",
+      "mountains": ["grand-targhee"],
+      "basis": "Robots.txt allows the public winter lift and trail report. Its status rows have no report date. The terms limit copying to personal, noncommercial use. Only opening and grooming facts are extracted.",
+      "terms": "https://www.grandtarghee.com/policies/terms-conditions",
+      "contact": "https://www.grandtarghee.com/about/contact"
+    },
+    "pebble-creek": {
+      "name": "Pebble Creek",
+      "status": "blocked",
+      "mountains": ["pebble-creek"],
+      "basis": "Robots.txt disallows /umbraco/, which serves the trail conditions and snow report data.",
+      "contact": "https://pebblecreekskiarea.com/contact-us/"
+    },
+    "soldier-mountain": {
+      "name": "Soldier Mountain Ski Area",
+      "status": "blocked",
+      "mountains": ["soldier-mountain"],
+      "basis": "The site returned HTTP 403 for robots.txt. The reader cannot confirm access.",
+      "contact": "https://soldiermountain.com/"
+    },
+    "kelly-canyon": {
+      "name": "Kelly Canyon Ski Resort",
+      "status": "none",
+      "mountains": ["kelly-canyon"],
+      "basis": "The snow report gives snow measurements and grooming without individual opening status. The terms limit use to personal, noncommercial purposes.",
+      "terms": "https://kellycanyonresort.com/terms-and-conditions",
+      "contact": "https://kellycanyonresort.com/"
+    },
+    "pomerelle": {
+      "name": "Pomerelle Mountain Resort",
+      "status": "none",
+      "mountains": ["pomerelle"],
+      "basis": "The conditions page gives totals. The lift table lists scheduled hours and has empty status cells. Run icons mark difficulty.",
+      "contact": "https://www.pomerelle.com/contact"
     }
   }
 }

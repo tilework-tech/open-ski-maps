@@ -1,0 +1,34 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Grand Targhee Resort",
+  "slug": "grand-targhee",
+  "region": "Teton Range",
+  "state": "Wyoming",
+  "country": "US",
+  "center": [
+    43.7858,
+    -110.9456
+  ],
+  "timezone": "America/Denver",
+  "website": "https://www.grandtarghee.com/",
+  "liftAccessOnly": true,
+  "lifts": {
+    "15777783": {
+      "detachable": true
+    },
+    "206279599": {
+      "seats": 4
+    },
+    "206280596": {
+      "detachable": true
+    }
+  },
+  "trails": {
+    "1286452774": {
+      "name": "K1"
+    },
+    "781868042": {
+      "park": true
+    }
+  }
+}

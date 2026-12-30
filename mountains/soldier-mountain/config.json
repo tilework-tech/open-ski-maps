@@ -1,0 +1,37 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Soldier Mountain Ski Area",
+  "slug": "soldier-mountain",
+  "region": "Soldier Mountains",
+  "state": "Idaho",
+  "country": "US",
+  "center": [
+    43.4893,
+    -114.8411
+  ],
+  "timezone": "America/Denver",
+  "website": "https://soldiermountain.com/",
+  "liftAccessOnly": true,
+  "lodges": {
+    "341688230": {
+      "name": "Day Lodge"
+    }
+  },
+  "lifts": {
+    "341688228": {
+      "detachable": false
+    }
+  },
+  "formerWays": [
+    1365441175,
+    1365441176,
+    1365441177
+  ],
+  "weather": {
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/BOI/177,73/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KSUN/observations?limit=240",
+      "label": "NWS BOI and Friedman Memorial Airport"
+    }
+  }
+}

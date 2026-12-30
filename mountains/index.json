@@ -7303,5 +7303,119 @@
     "night": false,
     "source": "https://skimonarch.com/",
     "liveOps": true
+  },
+  {
+    "slug": "lookout-pass",
+    "name": "Lookout Pass",
+    "state": "ID",
+    "region": "ID",
+    "center": [
+      -115.7203,
+      47.451
+    ],
+    "status": "live",
+    "vertical": 1657,
+    "trails": 56,
+    "lifts": 5,
+    "glades": true,
+    "backcountry": true,
+    "night": false,
+    "source": "https://skilookout.com/",
+    "liveOps": true
+  },
+  {
+    "slug": "pebble-creek",
+    "name": "Pebble Creek",
+    "state": "ID",
+    "region": "ID",
+    "center": [
+      -112.1528,
+      42.772
+    ],
+    "status": "live",
+    "vertical": 2133,
+    "trails": 57,
+    "lifts": 3,
+    "glades": true,
+    "backcountry": true,
+    "night": false,
+    "source": "https://pebblecreekskiarea.com/",
+    "liveOps": false
+  },
+  {
+    "slug": "kelly-canyon",
+    "name": "Kelly Canyon Ski Resort",
+    "state": "ID",
+    "region": "ID",
+    "center": [
+      -111.6206,
+      43.6391
+    ],
+    "status": "live",
+    "vertical": 883,
+    "trails": 55,
+    "lifts": 4,
+    "glades": false,
+    "backcountry": false,
+    "night": true,
+    "source": "https://kellycanyonresort.com/",
+    "liveOps": false
+  },
+  {
+    "slug": "soldier-mountain",
+    "name": "Soldier Mountain Ski Area",
+    "state": "ID",
+    "region": "ID",
+    "center": [
+      -114.844,
+      43.4855
+    ],
+    "status": "live",
+    "vertical": 1407,
+    "trails": 44,
+    "lifts": 3,
+    "glades": true,
+    "backcountry": true,
+    "night": false,
+    "source": "https://soldiermountain.com/",
+    "liveOps": false
+  },
+  {
+    "slug": "pomerelle",
+    "name": "Pomerelle Mountain Resort",
+    "state": "ID",
+    "region": "ID",
+    "center": [
+      -113.6137,
+      42.3138
+    ],
+    "status": "live",
+    "vertical": 942,
+    "trails": 46,
+    "lifts": 3,
+    "glades": false,
+    "backcountry": false,
+    "night": true,
+    "source": "https://www.pomerelle.com/",
+    "liveOps": false
+  },
+  {
+    "slug": "grand-targhee",
+    "name": "Grand Targhee Resort",
+    "state": "WY",
+    "region": "WY",
+    "center": [
+      -110.9428,
+      43.7834
+    ],
+    "status": "live",
+    "vertical": 2238,
+    "trails": 126,
+    "lifts": 6,
+    "glades": true,
+    "backcountry": true,
+    "night": false,
+    "source": "https://www.grandtarghee.com/",
+    "liveOps": true
   }
 ]

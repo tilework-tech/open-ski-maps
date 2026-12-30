@@ -171,7 +171,7 @@ Checked 2026-12-30.
 
 ### Allowed and wired
 
-206 mapped mountains.
+208 mapped mountains.
 
 | Provider | Mountains | Basis | Terms | Ask |
 | --- | --- | --- | --- | --- |
@@ -331,6 +331,8 @@ Checked 2026-12-30.
 | Eldora | eldora | The page explicitly offers three Markdown reports to automated readers. The API redirects robots.txt to the resort home page. Use only the offered addresses. General terms restrict automated access. | [Terms](https://www.powdr.com/terms) | [Contact](https://www.eldora.com/the-mountain/about-contact-sustainability/contact-us/) |
 | Purgatory Resort | purgatory | robots.txt allows the lift, trail and park report. Website terms restrict automated access. | [Terms](https://www.purgatory.ski/website-terms-of-use/) | [Contact](https://www.purgatory.ski/contact-us/) |
 | Monarch Mountain | monarch-mountain | robots.txt allows the dated lift and trail tables. No website terms found. | None found | [Contact](https://skimonarch.com/contact-us/) |
+| Lookout Pass | lookout-pass | Robots.txt allows the dated snow report. It lists each chair, run and park separately and marks groomed trails. No website terms were found. | None found | [Contact](https://skilookout.com/contact/) |
+| Grand Targhee Resort | grand-targhee | Robots.txt allows the public winter lift and trail report. Its status rows have no report date. The terms limit copying to personal, noncommercial use. Only opening and grooming facts are extracted. | [Terms](https://www.grandtarghee.com/policies/terms-conditions) | [Contact](https://www.grandtarghee.com/about/contact) |
 
 ### Allowed only with a key or an agreement
 
@@ -345,7 +347,7 @@ Checked 2026-12-30.
 
 ### Blocked by robots.txt, a firewall or a challenge
 
-35 mapped mountains.
+37 mapped mountains.
 
 | Provider | Mountains | Basis | Terms | Ask |
 | --- | --- | --- | --- | --- |
@@ -386,10 +388,12 @@ Checked 2026-12-30.
 | Apex Mountain Resort | apex-mountain | The website refuses an identified program, even for robots.txt. | None found | [Contact](https://apexresort.com/) |
 | Alyeska Resort | alyeska | The website answers an identified program with a bot challenge. | None found | [Contact](https://www.alyeskaresort.com/contact/) |
 | Mountain High | mountain-high | robots.txt disallows the whole website. | None found | [Contact](https://www.mthigh.com/) |
+| Pebble Creek | pebble-creek | Robots.txt disallows /umbraco/, which serves the trail conditions and snow report data. | None found | [Contact](https://pebblecreekskiarea.com/contact-us/) |
+| Soldier Mountain Ski Area | soldier-mountain | The site returned HTTP 403 for robots.txt. The reader cannot confirm access. | None found | [Contact](https://soldiermountain.com/) |
 
 ### No feed that a program can read
 
-136 mapped mountains.
+138 mapped mountains.
 
 | Provider | Mountains | Basis | Terms | Ask |
 | --- | --- | --- | --- | --- |
@@ -536,5 +540,7 @@ Checked 2026-12-30.
 | Donner Ski Ranch | donner-ski-ranch | The lift status page shows the planned schedule for each day, without actual opening status. | None found | [Contact](https://www.donnerskiranch.com/contact) |
 | Loveland Basin Ski Area | loveland-basin | The resort says it does not update the lift and trail report for daily weather or mechanical closures and holds. The daily snow report gives totals only. | None found | [Contact](https://skiloveland.com/) |
 | Wolf Creek Ski Area | wolf-creek | The report gives a lift count and hike-to area openings. It does not identify individual open lifts or runs. Grooming alone cannot establish openings. | None found | [Contact](https://wolfcreekski.com/) |
+| Kelly Canyon Ski Resort | kelly-canyon | The snow report gives snow measurements and grooming without individual opening status. The terms limit use to personal, noncommercial purposes. | [Terms](https://kellycanyonresort.com/terms-and-conditions) | [Contact](https://kellycanyonresort.com/) |
+| Pomerelle Mountain Resort | pomerelle | The conditions page gives totals. The lift table lists scheduled hours and has empty status cells. Run icons mark difficulty. | None found | [Contact](https://www.pomerelle.com/contact) |
 
 <!-- coverage: end -->

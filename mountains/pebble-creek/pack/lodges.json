@@ -1,0 +1,12 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors · ORNL USA Structures · BUILD_ID 944381",
+"lodges": [
+{"id":"lodge-ornl-944381","name":"Day Lodge","point":[-531,-729]}
+],
+"places": [],
+"buildings": [
+{"path":[[658,83],[658,72],[652,72],[652,83],[658,83]]},
+{"height_m":22,"path":[[-532,-743],[-519,-736],[-531,-714],[-544,-722],[-532,-743]]}
+]
+}

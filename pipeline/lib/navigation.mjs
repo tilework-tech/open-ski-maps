@@ -56,7 +56,7 @@ export function prepareNavigation(pack, navigation) {
 /** Compute navigation when eligible. `work` is a folder for its cache. */
 export async function navigate(
   pack,
-  { work, canopy, fresh, navigation, exclusions = [] },
+  { work, canopy, fresh, navigation, liftAccessOnly, exclusions = [] },
 ) {
   if (!prepareNavigation(pack, navigation)) return;
   const { mountain } = pack,
@@ -73,6 +73,7 @@ export async function navigate(
     canopy: canopy ?? (await canopyTiles(frame)),
     lines: {
       ...linesOf(pack),
+      liftAccessOnly,
       exclusions: exclusions.map(({ coordinates }) =>
         coordinates.map(frame.project),
       ),
