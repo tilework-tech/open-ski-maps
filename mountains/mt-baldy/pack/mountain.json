@@ -1,0 +1,266 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "mt-baldy-california",
+  "slug": "mt-baldy",
+  "name": "Mt. Baldy",
+  "region": "Southern California",
+  "state": "California",
+  "country": "US",
+  "website": "https://www.mtbaldyresort.com/",
+  "center": [
+    34.2736,
+    -117.612
+  ],
+  "bounds": [
+    -117.64458,
+    34.24656,
+    -117.57942,
+    34.30064
+  ],
+  "timezone": "America/Los_Angeles",
+  "projection": {
+    "origin": [
+      34.2736,
+      -117.612
+    ],
+    "metersPerDegree": [
+      110928.2,
+      92087.6
+    ]
+  },
+  "radius_m": 3000,
+  "elevation": {
+    "summit_m": 2610,
+    "base_m": 1974
+  },
+  "stats": {
+    "lifts": 4,
+    "trails": 29,
+    "vertical_m": 636,
+    "trailLength_km": 16,
+    "easy": 4,
+    "intermediate": 8,
+    "advanced": 9,
+    "expert": 6,
+    "glades": 0,
+    "lit": 0,
+    "longestRun_m": 1408
+  },
+  "nightSkiing": {
+    "available": null
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 601,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 1536,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 1
+    },
+    "navigation": {
+      "file": "navigation.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2
+    }
+  },
+  "areas": [
+    {
+      "name": "Thunder Mountain",
+      "point": [
+        537,
+        923
+      ]
+    },
+    {
+      "name": "North Thunder",
+      "point": [
+        814,
+        55
+      ]
+    },
+    {
+      "name": "The Notch",
+      "point": [
+        109,
+        -90
+      ]
+    },
+    {
+      "name": "Chair 4",
+      "point": [
+        -510,
+        -909
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Mt. Baldy",
+      "icon": "peak",
+      "target": [
+        189,
+        187
+      ],
+      "elevation_m": 2368,
+      "eye": [
+        -3099,
+        1044,
+        1320
+      ],
+      "width_m": 2252
+    },
+    {
+      "name": "The Notch",
+      "icon": "camera",
+      "target": [
+        275,
+        -161
+      ],
+      "eye": [
+        -1058,
+        520,
+        451
+      ],
+      "labels": [
+        "285596290",
+        "7025990",
+        "128920521",
+        "258007924"
+      ],
+      "readout": [
+        109,
+        -90
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        1200,
+        400
+      ],
+      "eye": [
+        1492,
+        900,
+        154
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        1,
+        0
+      ],
+      "eye": [
+        0,
+        3755,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 2440
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        34.26523,
+        -117.60601
+      ],
+      "elevation_m": 2610
+    },
+    "base": {
+      "coordinates": [
+        34.26997,
+        -117.62163
+      ],
+      "elevation_m": 1974
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/SGX/52,84/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KCCB/observations?limit=240",
+      "label": "NWS SGX and Cable Airport"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS · USGS 3DEP, GMTED2010 and SRTM",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "Public domain (USGS)"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS SGX and Cable Airport",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-30T01:33:25.726Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-30T01:20:03Z",
+    "elevation": [
+      "CA_LosAngeles_B23 0%",
+      "CA_SoCal_Wildfires_B1_2018 100%"
+    ],
+    "warnings": []
+  },
+  "backcountry": {
+    "available": true,
+    "because": [
+      "a continuous slope of 941 m and 334 ha off the runs"
+    ]
+  },
+  "files": {
+    "weather": "weather.json",
+    "navigation": "navigation.json"
+  }
+}

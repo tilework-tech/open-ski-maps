@@ -1,0 +1,270 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "bear-mountain-california",
+  "slug": "bear-mountain",
+  "name": "Bear Mountain",
+  "region": "Southern California",
+  "state": "California",
+  "country": "US",
+  "website": "https://www.bigbearmountainresort.com/",
+  "center": [
+    34.2195,
+    -116.8594
+  ],
+  "bounds": [
+    -116.89196,
+    34.19246,
+    -116.82684,
+    34.24654
+  ],
+  "timezone": "America/Los_Angeles",
+  "projection": {
+    "origin": [
+      34.2195,
+      -116.8594
+    ],
+    "metersPerDegree": [
+      110927.2,
+      92146.6
+    ]
+  },
+  "radius_m": 3000,
+  "elevation": {
+    "summit_m": 2679,
+    "base_m": 2171
+  },
+  "stats": {
+    "lifts": 11,
+    "trails": 28,
+    "vertical_m": 508,
+    "trailLength_km": 14.2,
+    "easy": 7,
+    "intermediate": 12,
+    "advanced": 4,
+    "expert": 3,
+    "glades": 0,
+    "lit": 0,
+    "longestRun_m": 1581
+  },
+  "nightSkiing": {
+    "available": null
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 601,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 1536,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 1
+    },
+    "navigation": {
+      "file": "navigation.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2
+    }
+  },
+  "areas": [
+    {
+      "name": "Sugarlump",
+      "point": [
+        812,
+        1053
+      ]
+    },
+    {
+      "name": "Geronimo's Outpost",
+      "point": [
+        427,
+        -23
+      ]
+    },
+    {
+      "name": "Bear Mountain Xpress",
+      "point": [
+        -635,
+        732
+      ]
+    },
+    {
+      "name": "Chair 4",
+      "point": [
+        -107,
+        861
+      ]
+    },
+    {
+      "name": "Chair 3",
+      "point": [
+        -746,
+        -36
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Bear Mountain",
+      "icon": "peak",
+      "target": [
+        -173,
+        -53
+      ],
+      "elevation_m": 2486,
+      "eye": [
+        -14,
+        822,
+        -2652
+      ],
+      "width_m": 2467
+    },
+    {
+      "name": "Geronimo's Outpost",
+      "icon": "camera",
+      "target": [
+        428,
+        157
+      ],
+      "eye": [
+        -6,
+        520,
+        -1150
+      ],
+      "labels": [
+        "1348307567",
+        "257995914"
+      ],
+      "readout": [
+        427,
+        -23
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        1000,
+        1200
+      ],
+      "eye": [
+        722,
+        900,
+        1315
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        3,
+        1
+      ],
+      "eye": [
+        0,
+        4113,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 2673
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        34.21022,
+        -116.85082
+      ],
+      "elevation_m": 2679
+    },
+    "base": {
+      "coordinates": [
+        34.22876,
+        -116.85874
+      ],
+      "elevation_m": 2171
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/SGX/79,77/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KL35/observations?limit=240",
+      "label": "NWS SGX and Big Bear City Airport"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS · USGS 3DEP, GMTED2010 and SRTM",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "Public domain (USGS)"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS SGX and Big Bear City Airport",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-30T01:29:50.172Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-23T00:16:17Z",
+    "elevation": [
+      "CA_SoCal_Wildfires_B1_2018 100%"
+    ],
+    "warnings": []
+  },
+  "backcountry": {
+    "available": true,
+    "because": [
+      "a continuous slope of 545 m and 553 ha off the runs"
+    ]
+  },
+  "files": {
+    "weather": "weather.json",
+    "navigation": "navigation.json"
+  }
+}

@@ -610,14 +610,40 @@
       "name": "Alterra Mountain Company (Ikon)",
       "status": "wired",
       "mountains": [
+        "bear-mountain",
         "deer-valley",
         "mammoth-mountain",
+        "snow-summit",
+        "snow-valley-mountain-resort",
         "steamboat",
         "winter-park"
       ],
-      "basis": "Mammoth, Deer Valley, Steamboat and Winter Park publish public reports through Mountain Powder. The feeds require no key and robots.txt allows them. The website terms restrict automated reading or reuse.",
+      "basis": "These resorts publish public reports through Mountain Powder. The feeds require no key and robots.txt allows them. The website terms restrict automated reading or reuse.",
       "terms": "https://www.alterramtn.co/en/terms-of-use",
       "contact": "https://www.alterramtnco.com/"
+    },
+    "willamette-pass": {
+      "name": "Willamette Pass",
+      "status": "wired",
+      "mountains": ["willamette-pass"],
+      "basis": "robots.txt allows the public lift and trail page. Website terms prohibit automated access and restrict reuse.",
+      "terms": "https://www.willamettepass.ski/website-terms-of-use/",
+      "contact": "https://www.willamettepass.ski/contact-us/"
+    },
+    "mount-ashland": {
+      "name": "Mt. Ashland Ski Area",
+      "status": "wired",
+      "mountains": ["mount-ashland"],
+      "basis": "robots.txt allows the public mountain report. No restriction on automated reading was found in the published terms.",
+      "terms": "https://www.mtashland.com/terms-privacy/",
+      "contact": "https://www.mtashland.com/contact-us/"
+    },
+    "mt-baldy": {
+      "name": "Mt. Baldy Resort (California)",
+      "status": "blocked",
+      "mountains": ["mt-baldy"],
+      "basis": "The mountain operations host returns a web page for robots.txt. The reader cannot verify access to its status API.",
+      "contact": "https://mtbaldyresort.com/"
     },
     "alterra-challenge": {
       "name": "Alterra Mountain Company, other resorts",

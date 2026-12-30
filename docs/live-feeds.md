@@ -120,7 +120,7 @@ Checked 2026-12-30.
 
 ### Allowed and wired
 
-169 mapped mountains.
+174 mapped mountains.
 
 | Provider | Mountains | Basis | Terms | Ask |
 | --- | --- | --- | --- | --- |
@@ -202,7 +202,9 @@ Checked 2026-12-30.
 | Ski Wentworth | ski-wentworth | robots.txt allows the page. The site publishes no website terms. | None found | [Contact](https://www.skiwentworth.ca/contact-us-group) |
 | Sugarloaf Provincial Park | sugarloaf-provincial-park | robots.txt allows the page. The site publishes no website terms. | None found | [Contact](https://parcsugarloafpark.ca/contact/) |
 | Vail Resorts (Epic) | attitash, beaver-creek, big-boulder-ski-resort-area, boston-mills, brandywine, breckenridge, crotched-mountain, heavenly, hidden-valley, hunter-mountain, jack-frost, keystone, kirkwood, laurel-mountain, liberty, mount-snow, mount-sunapee, northstar, okemo, park-city, roundtop, seven-springs, stowe, vail, whistler-blackcomb, whitetail, wildcat | The report page is public and robots.txt allows it. The website terms restrict automated reading or reuse. Only facts and a short, credited excerpt are kept. | [Terms](https://www.epicpass.com/policies) | [Contact](https://www.vailresorts.com/) |
-| Alterra Mountain Company (Ikon) | deer-valley, mammoth-mountain, steamboat, winter-park | Mammoth, Deer Valley, Steamboat and Winter Park publish public reports through Mountain Powder. The feeds require no key and robots.txt allows them. The website terms restrict automated reading or reuse. | [Terms](https://www.alterramtn.co/en/terms-of-use) | [Contact](https://www.alterramtnco.com/) |
+| Alterra Mountain Company (Ikon) | bear-mountain, deer-valley, mammoth-mountain, snow-summit, snow-valley-mountain-resort, steamboat, winter-park | These resorts publish public reports through Mountain Powder. The feeds require no key and robots.txt allows them. The website terms restrict automated reading or reuse. | [Terms](https://www.alterramtn.co/en/terms-of-use) | [Contact](https://www.alterramtnco.com/) |
+| Willamette Pass | willamette-pass | robots.txt allows the public lift and trail page. Website terms prohibit automated access and restrict reuse. | [Terms](https://www.willamettepass.ski/website-terms-of-use/) | [Contact](https://www.willamettepass.ski/contact-us/) |
+| Mt. Ashland Ski Area | mount-ashland | robots.txt allows the public mountain report. No restriction on automated reading was found in the published terms. | [Terms](https://www.mtashland.com/terms-privacy/) | [Contact](https://www.mtashland.com/contact-us/) |
 | Mt. Bachelor (POWDR) | mt-bachelor | The report page offers these addresses to programs. The website terms restrict automated reading. Only facts are kept. | [Terms](https://www.powdr.com/terms/) | [Contact](https://www.mtbachelor.com/culture/community/contact-us/) |
 | Boyne Resorts | big-sky, loon, pleasant-mountain, sugarloaf, sunday-river | The report page is public and robots.txt allows it. The website terms restrict automated reading or reuse. Only facts and a short, credited excerpt are kept. | [Terms](https://www.boyneresorts.com/terms-and-conditions) | [Contact](https://www.boyneresorts.com/) |
 | Killington and Pico | killington, pico | The report page is public and robots.txt allows it. The website terms restrict automated reading or reuse. Only facts and a short, credited excerpt are kept. | [Terms](https://picomountain.com/terms-of-use) | [Contact](https://picomountain.com/media-contact) |
@@ -266,10 +268,11 @@ Checked 2026-12-30.
 
 ### Blocked by robots.txt, a firewall or a challenge
 
-31 mapped mountains.
+32 mapped mountains.
 
 | Provider | Mountains | Basis | Terms | Ask |
 | --- | --- | --- | --- | --- |
+| Mt. Baldy Resort (California) | mt-baldy | The mountain operations host returns a web page for robots.txt. The reader cannot verify access to its status API. | None found | [Contact](https://mtbaldyresort.com/) |
 | Alterra Mountain Company, other resorts | crystal-mountain, mont-tremblant, snowshoe-mountain, stratton | The report page answers with a bot challenge. | [Terms](https://www.alterramtn.co/en/terms-of-use) | [Contact](https://www.alterramtnco.com/) |
 | Olympic Regional Development Authority | belleayre, gore, whiteface | The firewall refuses an identified program, even for robots.txt. | None found | [Contact](https://orda.org/) |
 | Proctor Ski Area | proctor | The website refuses an identified program. (403) | None found | [Contact](https://www.proctoracademy.org/) |

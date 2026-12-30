@@ -345,6 +345,12 @@ const counts = [
   ["mount-rose", 78, 8, 0, 142, 0],
   ["mt-baker", 60, 10, 0, 27, 0],
   ["mt-spokane", 61, 7, 17, 58, 0],
+  ["bear-mountain", 28, 11, 0, 55, 0],
+  ["mount-ashland", 50, 6, 5, 29, 0],
+  ["mt-baldy", 29, 4, 0, 23, 0],
+  ["snow-summit", 36, 15, 9, 67, 0],
+  ["snow-valley-mountain-resort", 42, 10, 1, 42, 0],
+  ["willamette-pass", 32, 6, 6, 22, 0],
 ];
 // Lifts whose model says something about the place.
 const lifts = {
@@ -585,6 +591,8 @@ const lifts = {
 };
 // Every outline and warned route, by count.
 const outlines = {
+  "mount-ashland": 8,
+  "willamette-pass": 2,
   "kicking-horse": 4,
   revelstoke: 11,
   "big-white": 3,
@@ -1052,8 +1060,8 @@ const warnings = {
   heavenly: /Gates only · Unpatrolled/,
 };
 
-test("332 mountains are live, and each has its own pack folder", () => {
-  assert.equal(live.length, 332);
+test("338 mountains are live, and each has its own pack folder", () => {
+  assert.equal(live.length, 338);
   assert.deepEqual(live.map((m) => m.slug).sort(), [...slugs].sort());
   assert.deepEqual(
     [...counts.map(([slug]) => slug), "killington"].sort(),

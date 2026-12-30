@@ -1,0 +1,257 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "mount-ashland-oregon",
+  "slug": "mount-ashland",
+  "name": "Mount Ashland",
+  "region": "Pacific Northwest",
+  "state": "Oregon",
+  "country": "US",
+  "website": "https://www.mtashland.com/",
+  "center": [
+    42.0844,
+    -122.7123
+  ],
+  "bounds": [
+    -122.74856,
+    42.05739,
+    -122.67604,
+    42.11141
+  ],
+  "timezone": "America/Los_Angeles",
+  "projection": {
+    "origin": [
+      42.0844,
+      -122.7123
+    ],
+    "metersPerDegree": [
+      111076.1,
+      82741.3
+    ]
+  },
+  "radius_m": 3000,
+  "elevation": {
+    "summit_m": 2280,
+    "base_m": 1925
+  },
+  "stats": {
+    "lifts": 6,
+    "trails": 50,
+    "vertical_m": 355,
+    "trailLength_km": 18.4,
+    "easy": 2,
+    "intermediate": 23,
+    "advanced": 13,
+    "expert": 5,
+    "glades": 6,
+    "lit": 5,
+    "longestRun_m": 1005
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit runs"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 601,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 1536,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 10,
+      "cliffs": false,
+      "lidarShare": 0.0175
+    },
+    "navigation": {
+      "file": "navigation.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2
+    }
+  },
+  "areas": [
+    {
+      "name": "Mount Ashland",
+      "point": [
+        -381,
+        389
+      ]
+    },
+    {
+      "name": "Karen & Sid DeBoer Lodge",
+      "point": [
+        622,
+        299
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Mount Ashland",
+      "icon": "peak",
+      "target": [
+        -17,
+        175
+      ],
+      "elevation_m": 2145,
+      "eye": [
+        1288,
+        746,
+        -2034
+      ],
+      "width_m": 1680
+    },
+    {
+      "name": "Karen & Sid DeBoer Lodge",
+      "icon": "camera",
+      "target": [
+        526,
+        451
+      ],
+      "eye": [
+        615,
+        520,
+        -972
+      ],
+      "labels": [
+        "28712896",
+        "28713040",
+        "28713064",
+        "164881924",
+        "1211965314",
+        "1579025666"
+      ],
+      "readout": [
+        622,
+        299
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        -400,
+        400
+      ],
+      "eye": [
+        824,
+        900,
+        1253
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        2,
+        5
+      ],
+      "eye": [
+        0,
+        2801,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 1820
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        42.08129,
+        -122.71764
+      ],
+      "elevation_m": 2280
+    },
+    "base": {
+      "coordinates": [
+        42.0841,
+        -122.70753
+      ],
+      "elevation_m": 1925
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/MFR/108,61/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KMFR/observations?limit=240",
+      "label": "NWS MFR and Rogue Valley International Airport"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS · USGS 3DEP, GMTED2010 and SRTM",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "Public domain (USGS)"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS MFR and Rogue Valley International Airport",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-30T01:29:11.982Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-30T01:23:05Z",
+    "elevation": [
+      "OR_RogueSiskiyouNF_2019_B19 2%",
+      "USGS 1/3 arc-second 98%"
+    ],
+    "warnings": [
+      "1 m lidar covers 2% of the map, so all cliff flags are missing"
+    ]
+  },
+  "backcountry": {
+    "available": true,
+    "because": [
+      "a continuous slope of 682 m and 480 ha off the runs"
+    ]
+  },
+  "files": {
+    "weather": "weather.json",
+    "navigation": "navigation.json"
+  }
+}

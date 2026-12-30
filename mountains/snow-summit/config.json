@@ -1,0 +1,39 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Snow Summit",
+  "slug": "snow-summit",
+  "region": "Southern California",
+  "state": "California",
+  "country": "US",
+  "center": [
+    34.2286,
+    -116.8917
+  ],
+  "website": "https://www.bigbearmountainresort.com/",
+  "timezone": "America/Los_Angeles",
+  "lodges": {
+    "251838453": {},
+    "251838456": {}
+  },
+  "trails": {
+    "330977771": {
+      "park": true
+    },
+    "330977775": {
+      "park": true
+    },
+    "330977785": {
+      "park": true
+    },
+    "330977786": {
+      "park": true
+    }
+  },
+  "weather": {
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/SGX/77,78/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KL35/observations?limit=240",
+      "label": "NWS SGX and Big Bear City Airport"
+    }
+  }
+}

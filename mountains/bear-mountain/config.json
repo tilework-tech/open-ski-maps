@@ -1,0 +1,62 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Bear Mountain",
+  "slug": "bear-mountain",
+  "region": "Southern California",
+  "state": "California",
+  "country": "US",
+  "center": [
+    34.2195,
+    -116.8594
+  ],
+  "website": "https://www.bigbearmountainresort.com/",
+  "timezone": "America/Los_Angeles",
+  "trails": {
+    "7141201": {
+      "park": true
+    },
+    "330982365": {
+      "park": true
+    },
+    "330982366": {
+      "park": true
+    },
+    "330982368": {
+      "park": true
+    },
+    "330982370": {
+      "park": true
+    },
+    "330987503": {
+      "park": true
+    },
+    "330987504": {
+      "park": true
+    },
+    "330987506": {
+      "park": true
+    },
+    "330987510": {
+      "park": true
+    },
+    "330987511": {
+      "park": true
+    },
+    "330987512": {
+      "park": true
+    },
+    "330987513": {
+      "park": true
+    }
+  },
+  "lodges": {
+    "1348307567": {}
+  },
+  "weather": {
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/SGX/79,77/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KL35/observations?limit=240",
+      "label": "NWS SGX and Big Bear City Airport"
+    }
+  }
+}

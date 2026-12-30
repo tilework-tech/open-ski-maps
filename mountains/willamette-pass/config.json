@@ -1,0 +1,42 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Willamette Pass",
+  "slug": "willamette-pass",
+  "region": "Pacific Northwest",
+  "state": "Oregon",
+  "country": "US",
+  "center": [
+    43.6125,
+    -122.0289
+  ],
+  "website": "https://www.willamettepass.ski/",
+  "timezone": "America/Los_Angeles",
+  "lifts": {
+    "130939385": {
+      "seats": 3
+    },
+    "130941646": {
+      "seats": 3
+    },
+    "257534256": {
+      "seats": 3,
+      "name": "Sleepy Hollow"
+    },
+    "257534257": {
+      "seats": 3
+    },
+    "257534255": {
+      "name": "The Magic Carpet"
+    }
+  },
+  "weather": {
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/PQR/116,12/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KEUG/observations?limit=240",
+      "label": "NWS PQR and Eugene, Mahlon Sweet Field"
+    }
+  },
+  "lodges": {
+    "816333999": {}
+  }
+}

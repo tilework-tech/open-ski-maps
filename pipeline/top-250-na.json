@@ -2445,7 +2445,8 @@
     },
     {
       "rank": 158,
-      "status": "next",
+      "slug": "snow-summit",
+      "status": "live",
       "name": "Snow Summit",
       "state": "CA",
       "country": "US",
@@ -2491,7 +2492,8 @@
     },
     {
       "rank": 161,
-      "status": "next",
+      "slug": "mt-baldy",
+      "status": "live",
       "name": "Mt. Baldy",
       "state": "CA",
       "country": "US",
@@ -2522,7 +2524,8 @@
     },
     {
       "rank": 163,
-      "status": "next",
+      "slug": "willamette-pass",
+      "status": "live",
       "name": "Willamette Pass",
       "state": "OR",
       "country": "US",
@@ -2584,7 +2587,8 @@
     },
     {
       "rank": 167,
-      "status": "next",
+      "slug": "snow-valley-mountain-resort",
+      "status": "live",
       "name": "Snow Valley Mountain Resort",
       "state": "CA",
       "country": "US",
@@ -2662,7 +2666,8 @@
     },
     {
       "rank": 172,
-      "status": "next",
+      "slug": "bear-mountain",
+      "status": "live",
       "name": "Bear Mountain",
       "state": "CA",
       "country": "US",
@@ -2677,7 +2682,8 @@
     },
     {
       "rank": 173,
-      "status": "next",
+      "slug": "mount-ashland",
+      "status": "live",
       "name": "Mount Ashland",
       "state": "OR",
       "country": "US",

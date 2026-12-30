@@ -6019,5 +6019,113 @@
     "backcountry": true,
     "night": false,
     "source": "https://sierraattahoe.com/"
+  },
+  {
+    "slug": "mt-baldy",
+    "name": "Mt. Baldy",
+    "state": "CA",
+    "region": "CA",
+    "center": [
+      -117.612,
+      34.2736
+    ],
+    "status": "live",
+    "vertical": 2087,
+    "trails": 29,
+    "lifts": 4,
+    "glades": true,
+    "backcountry": true,
+    "night": false,
+    "source": "https://www.mtbaldyresort.com/"
+  },
+  {
+    "slug": "snow-summit",
+    "name": "Snow Summit",
+    "state": "CA",
+    "region": "CA",
+    "center": [
+      -116.8917,
+      34.2286
+    ],
+    "status": "live",
+    "vertical": 1240,
+    "trails": 36,
+    "lifts": 15,
+    "glades": true,
+    "backcountry": true,
+    "night": true,
+    "source": "https://www.bigbearmountainresort.com/"
+  },
+  {
+    "slug": "willamette-pass",
+    "name": "Willamette Pass",
+    "state": "OR",
+    "region": "OR",
+    "center": [
+      -122.0228,
+      43.6074
+    ],
+    "status": "live",
+    "vertical": 1558,
+    "trails": 32,
+    "lifts": 6,
+    "glades": false,
+    "backcountry": false,
+    "night": true,
+    "source": "https://www.willamettepass.ski/"
+  },
+  {
+    "slug": "bear-mountain",
+    "name": "Bear Mountain",
+    "state": "CA",
+    "region": "CA",
+    "center": [
+      -116.8594,
+      34.2195
+    ],
+    "status": "live",
+    "vertical": 1667,
+    "trails": 28,
+    "lifts": 11,
+    "glades": true,
+    "backcountry": true,
+    "night": false,
+    "source": "https://www.bigbearmountainresort.com/"
+  },
+  {
+    "slug": "snow-valley-mountain-resort",
+    "name": "Snow Valley Mountain Resort",
+    "state": "CA",
+    "region": "CA",
+    "center": [
+      -117.0367,
+      34.213
+    ],
+    "status": "live",
+    "vertical": 1112,
+    "trails": 42,
+    "lifts": 10,
+    "glades": true,
+    "backcountry": true,
+    "night": true,
+    "source": "https://www.bigbearmountainresort.com/"
+  },
+  {
+    "slug": "mount-ashland",
+    "name": "Mount Ashland",
+    "state": "OR",
+    "region": "OR",
+    "center": [
+      -122.7123,
+      42.0844
+    ],
+    "status": "live",
+    "vertical": 1165,
+    "trails": 50,
+    "lifts": 6,
+    "glades": true,
+    "backcountry": true,
+    "night": true,
+    "source": "https://www.mtashland.com/"
   }
 ]
