@@ -1,0 +1,89 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Cypress Mountain",
+  "slug": "cypress-mountain",
+  "region": "Coast Mountains",
+  "state": "British Columbia",
+  "country": "CA",
+  "center": [
+    49.392,
+    -123.1917
+  ],
+  "timezone": "America/Vancouver",
+  "website": "https://www.cypressmountain.com/",
+  "lodges": {
+    "85235275": {
+      "name": "Cypress Creek Lodge",
+      "description": "At the main base, near the Eagle Express.",
+      "url": "https://www.cypressmountain.com/dining"
+    },
+    "121960457": {
+      "name": "Black Mountain Lodge",
+      "description": "At the base, near the Easy Rider chair.",
+      "url": "https://www.cypressmountain.com/"
+    }
+  },
+  "areas": [
+    {
+      "name": "Main Base",
+      "place": "Cypress Creek Lodge"
+    },
+    {
+      "name": "Black Mountain",
+      "coordinates": [
+        49.3916,
+        -123.2133
+      ]
+    },
+    {
+      "name": "Mount Strachan",
+      "coordinates": [
+        49.4102,
+        -123.1965
+      ]
+    },
+    {
+      "name": "Raven Ridge",
+      "coordinates": [
+        49.3899,
+        -123.2093
+      ]
+    },
+    {
+      "name": "Lions Express",
+      "coordinates": [
+        49.404,
+        -123.195
+      ]
+    }
+  ],
+  "lifts": {
+    "258201046": {
+      "name": "Magic Carpet"
+    }
+  },
+  "trails": {
+    "52735125": {
+      "glade": true
+    },
+    "91042582": null,
+    "899502449": {
+      "glade": true
+    },
+    "1120473835": {
+      "glade": true
+    },
+    "1120473836": {
+      "glade": true
+    },
+    "1120473837": {
+      "glade": true
+    }
+  },
+  "backcountry": {
+    "189013160": {
+      "name": "Strachan",
+      "accessLabel": "Outside the ski area boundary"
+    }
+  }
+}

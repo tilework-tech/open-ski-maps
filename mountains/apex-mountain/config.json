@@ -1,0 +1,58 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Apex Mountain Resort",
+  "slug": "apex-mountain",
+  "region": "Thompson Okanagan",
+  "state": "British Columbia",
+  "country": "CA",
+  "center": [
+    49.3835,
+    -119.9142
+  ],
+  "timezone": "America/Vancouver",
+  "website": "https://apexresort.com/",
+  "lifts": {
+    "101303234": {
+      "name": "Stock's Chair"
+    }
+  },
+  "trails": {
+    "374339384": {
+      "name": "Dude-Ney Trail"
+    }
+  },
+  "lodges": {
+    "171556492": {
+      "name": "Gunbarrel Saloon",
+      "description": "In the village, near the base of the T-Bar.",
+      "url": "https://apexresort.com/"
+    }
+  },
+  "areas": [
+    {
+      "name": "Village",
+      "place": "Gunbarrel Saloon"
+    },
+    {
+      "name": "Beaconsfield Mountain",
+      "coordinates": [
+        49.3809,
+        -119.91499
+      ]
+    },
+    {
+      "name": "Stock's",
+      "coordinates": [
+        49.37871,
+        -119.90796
+      ]
+    },
+    {
+      "name": "T-Bar",
+      "coordinates": [
+        49.38678,
+        -119.9108
+      ]
+    }
+  ]
+}

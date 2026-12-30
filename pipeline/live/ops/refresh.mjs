@@ -59,7 +59,7 @@ export function convert({ text, extra }, source, pack, now) {
   if (source.updated) {
     const stamp =
       typeof source.updated === "function"
-        ? source.updated(text)
+        ? source.updated(text, extra)
         : onPage(
             text,
             (page) => tidy(page.body.textContent).match(source.updated)?.[1],

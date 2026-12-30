@@ -1,0 +1,62 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Whitewater Ski Resort",
+  "slug": "whitewater",
+  "region": "West Kootenay",
+  "state": "British Columbia",
+  "country": "CA",
+  "center": [
+    49.4421,
+    -117.1551
+  ],
+  "timezone": "America/Vancouver",
+  "website": "https://whitewatermountainresort.com/",
+  "lodges": {
+    "426438712": {
+      "name": "Day Lodge",
+      "description": "At the base, near the Silver King and Raven chairs.",
+      "url": "https://whitewatermountainresort.com/trail-maps/"
+    }
+  },
+  "areas": [
+    {
+      "name": "Base",
+      "place": "Day Lodge"
+    },
+    {
+      "name": "Summit Chair",
+      "coordinates": [
+        49.43735,
+        -117.15535
+      ]
+    },
+    {
+      "name": "Silver King",
+      "coordinates": [
+        49.44548,
+        -117.13589
+      ]
+    },
+    {
+      "name": "Raven",
+      "coordinates": [
+        49.44807,
+        -117.13477
+      ]
+    },
+    {
+      "name": "Glory Ridge",
+      "coordinates": [
+        49.44073,
+        -117.16239
+      ]
+    },
+    {
+      "name": "Glory Base",
+      "coordinates": [
+        49.44071,
+        -117.1825
+      ]
+    }
+  ]
+}

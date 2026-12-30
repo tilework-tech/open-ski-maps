@@ -351,6 +351,12 @@ const counts = [
   ["snow-summit", 36, 15, 9, 67, 0],
   ["snow-valley-mountain-resort", 42, 10, 1, 42, 0],
   ["willamette-pass", 32, 6, 6, 22, 0],
+  ["red-mountain", 94, 8, 0, 99, 3],
+  ["mount-washington-bc", 222, 9, 49, 84, 3],
+  ["whitewater", 95, 5, 0, 24, 3],
+  ["kimberley", 72, 5, 0, 17, 2],
+  ["cypress-mountain", 91, 7, 24, 86, 2],
+  ["apex-mountain", 78, 4, 1, 58, 1],
 ];
 // Lifts whose model says something about the place.
 const lifts = {
@@ -687,6 +693,10 @@ const outlines = {
   "palisades-tahoe": 9,
   "lake-louise": 2,
   "banff-sunshine": 7,
+  "red-mountain": 17,
+  "mount-washington-bc": 12,
+  whitewater: 10,
+  "cypress-mountain": 2,
 };
 const steep = {
   revelstoke: 9,
@@ -898,6 +908,9 @@ const steep = {
   "palisades-tahoe": 3,
   "lake-louise": 2,
   "banff-sunshine": 36,
+  "mount-washington-bc": 1,
+  whitewater: 16,
+  "cypress-mountain": 13,
 };
 const areas = {
   belleayre: ["Belleayre Glades", "Papoose Landing Learning Area"],
@@ -1060,8 +1073,8 @@ const warnings = {
   heavenly: /Gates only · Unpatrolled/,
 };
 
-test("338 mountains are live, and each has its own pack folder", () => {
-  assert.equal(live.length, 338);
+test("344 mountains are live, and each has its own pack folder", () => {
+  assert.equal(live.length, 344);
   assert.deepEqual(live.map((m) => m.slug).sort(), [...slugs].sort());
   assert.deepEqual(
     [...counts.map(([slug]) => slug), "killington"].sort(),
@@ -1335,6 +1348,12 @@ test("the lifts that make each western mountain what it is are on its map", () =
       "West Bowl Express",
       "Morrisey Platter Poma Lift",
     ],
+    "red-mountain": ["Motherlode Chair", "Grey Mountain Chair"],
+    "mount-washington-bc": ["Eagle Express", "Hawk Express", "Boomerang"],
+    whitewater: ["Raven", "Silver King Chair", "Glory Ridge"],
+    kimberley: ["Northstar Express", "Easter", "Tamarack"],
+    "cypress-mountain": ["Sky Quad", "Lions Express Quad"],
+    "apex-mountain": ["Quickdraw", "Stock's Chair", "T-Bar"],
   };
   for (const [slug, names] of Object.entries(iconic)) {
     const { lifts } = load(slug);
@@ -1379,4 +1398,19 @@ test("Huckleberry is gated backcountry and the crater is outside Timberline's ru
     assert.ok(!trails.some((t) => t.name === name));
     assert.ok(offmap.some((t) => t.name === name && t.kind === "tour"));
   }
+});
+
+test("RED's gate stands where the resort describes it, and is marked approximate", () => {
+  const { trails, offmap } = load("red-mountain"),
+    gate = offmap.find((f) => f.kind === "exit"),
+    near = (name) =>
+      Math.min(
+        ...trails
+          .filter((t) => t.name === name)
+          .flatMap((t) => t.path)
+          .map(([x, z]) => Math.hypot(x - gate.point[0], z - gate.point[1])),
+      );
+  assert.ok(gate.approximate);
+  for (const run of ["Silver Sheep", "Rino's Run"])
+    assert.ok(near(run) < 10, run);
 });

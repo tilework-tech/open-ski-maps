@@ -58,6 +58,42 @@ class Canopy(unittest.TestCase):
         self.assertEqual([classes[15, c] for c in (15, 45, 75)], [0, 1, 2])
 
 
+class FalsePits(unittest.TestCase):
+    """Lidar under dense trees can hold narrow holes tens of meters deep."""
+
+    def setUp(self):
+        x, y = np.meshgrid(np.arange(200) * 2.0, np.arange(200) * 2.0)
+        self.slope = (1000 - 0.5 * y).astype("f4")
+        self.far = np.hypot(x - 200, y - 200)
+
+    def test_a_narrow_deep_hole_in_a_slope_becomes_a_gap(self):
+        hole = np.where(self.far < 16, self.slope - 40, self.slope)
+        found = terrain.without_pits(hole)
+        self.assertTrue(np.isnan(found[self.far < 16]).all())
+        away = self.far > 60
+        self.assertTrue(np.array_equal(found[away], self.slope[away]))
+
+    def test_two_holes_side_by_side_both_become_gaps(self):
+        x, y = np.meshgrid(np.arange(200) * 2.0, np.arange(200) * 2.0)
+        holes = [np.hypot(x - center, y - 200) < 16 for center in (180, 216)]
+        found = terrain.without_pits(np.where(holes[0] | holes[1], self.slope - 40, self.slope))
+        for hole in holes:
+            self.assertTrue(np.isnan(found[hole]).all())
+
+    def test_a_ravine_a_wide_quarry_and_a_shallow_dip_are_ground(self):
+        ravine = self.slope.copy()
+        ravine[60:, 95:105] -= 30
+        quarry = np.where(self.far < 100, self.slope - 40, self.slope)
+        dip = np.where(self.far < 16, self.slope - 8, self.slope)
+        for ground in (ravine, quarry, dip):
+            self.assertTrue(np.array_equal(terrain.without_pits(ground), ground))
+
+    def test_a_gap_in_the_survey_stays_a_gap_and_spoils_nothing(self):
+        torn = self.slope.copy()
+        torn[50:70, 50:70] = np.nan
+        self.assertTrue(np.array_equal(terrain.without_pits(torn), torn, equal_nan=True))
+
+
 class Projection(unittest.TestCase):
     grid = from_bounds(600000, 5100000, 600144, 5100144, 48, 48)
     crs = "EPSG:26910"

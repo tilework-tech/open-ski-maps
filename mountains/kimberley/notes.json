@@ -1,0 +1,22 @@
+[
+  {
+    "id": "kimberley-1",
+    "targetType": "lift",
+    "targetId": "101303240",
+    "title": "Uphill route",
+    "body": "Uphill travel needs a pass or a ticket and follows only the Boundary run to the Kootenay Haus. Check the hours on the resort’s up-tracking page.",
+    "category": "access",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-30T00:00:00Z"
+  },
+  {
+    "id": "kimberley-2",
+    "targetType": "lift",
+    "targetId": "101303244",
+    "title": "Beyond the boundary",
+    "body": "Nobody patrols or controls the ground outside the ski area, and the resort strongly discourages leaving it. Read the Avalanche Canada forecast at avalanche.ca first.",
+    "category": "access",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-30T00:00:00Z"
+  }
+]

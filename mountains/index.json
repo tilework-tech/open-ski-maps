@@ -6127,5 +6127,134 @@
     "backcountry": true,
     "night": true,
     "source": "https://www.mtashland.com/"
+  },
+  {
+    "slug": "red-mountain",
+    "name": "RED Mountain Resort",
+    "state": "BC",
+    "region": "BC",
+    "center": [
+      -117.8419,
+      49.1086
+    ],
+    "status": "live",
+    "vertical": 2949,
+    "trails": 94,
+    "lifts": 8,
+    "glades": true,
+    "backcountry": true,
+    "night": true,
+    "source": "https://openskimap.org/?obj=d43bd0f16a1d4436ace9396379fcdfa999dd8033",
+    "aliases": [
+      "red-resort",
+      "red-mountain-resort"
+    ]
+  },
+  {
+    "slug": "mount-washington-bc",
+    "name": "Mount Washington Alpine Resort",
+    "state": "BC",
+    "region": "BC",
+    "center": [
+      -125.2982,
+      49.7508
+    ],
+    "status": "live",
+    "vertical": 1624,
+    "trails": 222,
+    "lifts": 9,
+    "glades": true,
+    "backcountry": true,
+    "night": true,
+    "source": "https://openskimap.org/?obj=26d2df5f88caa4a30012e6c865526ce3040b6388",
+    "aliases": [
+      "mount-washington",
+      "mount-washington-alpine-resort"
+    ]
+  },
+  {
+    "slug": "whitewater",
+    "name": "Whitewater Ski Resort",
+    "state": "BC",
+    "region": "BC",
+    "center": [
+      -117.1541,
+      49.4407
+    ],
+    "status": "live",
+    "vertical": 2297,
+    "trails": 95,
+    "lifts": 5,
+    "glades": true,
+    "backcountry": true,
+    "night": false,
+    "source": "https://openskimap.org/?obj=5e0f5c940cee44b22481b5599698c2ce040e5693",
+    "aliases": [
+      "whitewater-ski-resort"
+    ]
+  },
+  {
+    "slug": "kimberley",
+    "name": "Kimberley Alpine Resort",
+    "state": "BC",
+    "region": "BC",
+    "center": [
+      -116.0293,
+      49.6882
+    ],
+    "status": "live",
+    "vertical": 2205,
+    "trails": 72,
+    "lifts": 5,
+    "glades": true,
+    "backcountry": false,
+    "night": true,
+    "source": "https://openskimap.org/?obj=14471d68a332d98392513ac010a190fe8d0ed3f4",
+    "aliases": [
+      "kimberley-alpine-resort"
+    ]
+  },
+  {
+    "slug": "cypress-mountain",
+    "name": "Cypress Mountain",
+    "state": "BC",
+    "region": "BC",
+    "center": [
+      -123.2014,
+      49.3941
+    ],
+    "status": "live",
+    "vertical": 1982,
+    "trails": 91,
+    "lifts": 7,
+    "glades": true,
+    "backcountry": true,
+    "night": true,
+    "source": "https://openskimap.org/?obj=7599cb6e98e206b310f1be3d95fe1e27fa08f307",
+    "aliases": [
+      "cypress"
+    ]
+  },
+  {
+    "slug": "apex-mountain",
+    "name": "Apex Mountain Resort",
+    "state": "BC",
+    "region": "BC",
+    "center": [
+      -119.9142,
+      49.3835
+    ],
+    "status": "live",
+    "vertical": 1867,
+    "trails": 78,
+    "lifts": 4,
+    "glades": true,
+    "backcountry": true,
+    "night": true,
+    "source": "https://openskimap.org/?obj=5f1f624e6535fdea28612a24b96567a8cf82fa15",
+    "aliases": [
+      "apex",
+      "apex-mountain-resort"
+    ]
   }
 ]

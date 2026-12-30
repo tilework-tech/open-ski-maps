@@ -39,6 +39,8 @@ ENV = dict(
 )
 CELL = 2  # meters between analysis samples
 WORKERS = 6
+PIT_WIDTH = 80  # meters. A narrower hole can be false
+PIT_DEPTH = 15  # meters, if it is also this deep
 
 
 def pitch(z):
@@ -172,6 +174,34 @@ def read_lidar(frame, url, out, outline=None):
         list(pool.map(one, blocks))
 
 
+def without_pits(z):
+    """Lidar with its false pits left out, so that the next source fills them.
+
+    Under dense trees a survey can hold holes tens of meters deep and only a few
+    trees wide. A ravine has an outlet and a quarry is wide, so both stay.
+    """
+    known = np.isfinite(z)
+    solid = np.where(known, z, -1000)
+    margin, widest = 5, PIT_WIDTH // CELL
+    deep = known & (nd.grey_closing(solid, widest) - solid > PIT_DEPTH)
+    labels, _ = nd.label(np.pad(deep, margin), np.ones((3, 3)))
+    # A gap or the edge of the map beside a hole could hide its outlet. Both are
+    # missing here, and a missing height never compares as higher.
+    ground = np.pad(z, margin, constant_values=np.nan)
+    holes = labels > 0
+    out = ground.copy()
+    for i, (rows, cols) in enumerate(nd.find_objects(labels), 1):
+        # The corners of a wide hole look narrow, but run along its rim.
+        if max(rows.stop - rows.start, cols.stop - cols.start) > widest:
+            continue
+        near = (slice(rows.start - margin, rows.stop + margin), slice(cols.start - margin, cols.stop + margin))
+        pit = labels[near] == i
+        around = nd.binary_dilation(pit, iterations=margin)
+        if ground[near][around & ~holes[near]].min() - ground[near][pit].min() > PIT_DEPTH / 2:
+            out[near][around] = np.nan
+    return out[margin:-margin, margin:-margin]
+
+
 def fill(out, layer, transform, crs, frame):
     """Resample a coarser elevation layer into the gaps."""
     patch = np.full(out.shape, np.nan, "f4")
@@ -259,6 +289,7 @@ def terrain(job, folder):
             break
         read_lidar(frame, source["url"], z, source.get("outline"))
         note(source["project"], missing)
+    z = without_pits(z)
     measured = np.isfinite(z)
     report["lidar"] = round(float(measured.mean()), 4)
     for archive in job.get("ned", []):

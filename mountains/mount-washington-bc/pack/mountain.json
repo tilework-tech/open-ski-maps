@@ -1,0 +1,287 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "mount-washington-bc-british-columbia",
+  "slug": "mount-washington-bc",
+  "name": "Mount Washington Alpine Resort",
+  "region": "Vancouver Island",
+  "state": "British Columbia",
+  "country": "CA",
+  "website": "https://www.mountwashington.ca/",
+  "center": [
+    49.7508,
+    -125.2982
+  ],
+  "bounds": [
+    -125.33983,
+    49.72383,
+    -125.25657,
+    49.77777
+  ],
+  "timezone": "America/Vancouver",
+  "projection": {
+    "origin": [
+      49.7508,
+      -125.2982
+    ],
+    "metersPerDegree": [
+      111225.4,
+      72065.7
+    ]
+  },
+  "radius_m": 3000,
+  "elevation": {
+    "summit_m": 1575,
+    "base_m": 1080
+  },
+  "stats": {
+    "lifts": 9,
+    "trails": 222,
+    "vertical_m": 495,
+    "trailLength_km": 66,
+    "easy": 55,
+    "intermediate": 67,
+    "advanced": 36,
+    "expert": 27,
+    "glades": 26,
+    "lit": 49,
+    "longestRun_m": 1614
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit runs"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 601,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 1536,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 30,
+      "cliffs": false,
+      "lidarShare": 0
+    },
+    "navigation": {
+      "file": "navigation.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2
+    }
+  },
+  "areas": [
+    {
+      "name": "Village",
+      "point": [
+        -384,
+        1091
+      ]
+    },
+    {
+      "name": "Mount Washington",
+      "point": [
+        143,
+        -184
+      ]
+    },
+    {
+      "name": "Hawk",
+      "point": [
+        -247,
+        -135
+      ]
+    },
+    {
+      "name": "Whiskey Jack",
+      "point": [
+        264,
+        155
+      ]
+    },
+    {
+      "name": "Sunrise",
+      "point": [
+        801,
+        508
+      ]
+    },
+    {
+      "name": "Boomerang",
+      "point": [
+        322,
+        -1409
+      ]
+    },
+    {
+      "name": "Easy Acres",
+      "point": [
+        -771,
+        927
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Mount Washington Alpine Resort",
+      "icon": "peak",
+      "target": [
+        -5,
+        353
+      ],
+      "elevation_m": 1387,
+      "eye": [
+        -1380,
+        926,
+        2648
+      ],
+      "width_m": 4001
+    },
+    {
+      "name": "Alpine Lodge",
+      "icon": "camera",
+      "target": [
+        -301,
+        931
+      ],
+      "eye": [
+        -531,
+        520,
+        1020
+      ],
+      "labels": [
+        "425070735",
+        "66339684",
+        "66339688",
+        "66339695",
+        "258227602",
+        "258227603",
+        "258227604",
+        "760881077"
+      ],
+      "readout": [
+        -384,
+        1091
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        600,
+        -1000
+      ],
+      "eye": [
+        -559,
+        900,
+        -1392
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        -1,
+        0
+      ],
+      "eye": [
+        0,
+        6670,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 4334
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        49.75313,
+        -125.2966
+      ],
+      "elevation_m": 1575
+    },
+    "base": {
+      "coordinates": [
+        49.73582,
+        -125.29393
+      ],
+      "elevation_m": 1080
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Ground from NRCan MRDEM-30. Contains information licensed under the Open Government Licence – Canada",
+      "url": "https://open.canada.ca/data/en/dataset/18752265-bda3-498c-a4ba-9dfe68cb98da",
+      "license": "OGL-Canada-2.0"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS",
+      "url": "https://registry.opendata.aws/terrain-tiles/"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimates. Data Source: Environment and Climate Change Canada and NAV CANADA",
+      "url": "https://eccc-msc.github.io/open-data/en/licence/",
+      "license": "ECCC Data Services End-use Licence"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-30T00:55:45.965Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-29T23:54:00Z",
+    "elevation": [
+      "NRCan MRDEM 30 m 100%"
+    ],
+    "warnings": [
+      "1 m lidar covers 0% of the map, so all cliff flags are missing"
+    ]
+  },
+  "backcountry": {
+    "available": true,
+    "because": [
+      "a continuous slope of 582 m and 203 ha off the runs"
+    ]
+  },
+  "files": {
+    "weather": "weather.json",
+    "navigation": "navigation.json"
+  }
+}

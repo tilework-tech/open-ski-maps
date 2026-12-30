@@ -100,7 +100,7 @@ const byRegion = {
   'Prince Edward Island': 'mark-arendz-provincial-ski-park-at-brookvale',
   'Newfoundland and Labrador': 'marble-mountain northern-lights-ski-club smokey-mountain-ski-club white-hills',
   Alberta: 'banff-sunshine lake-louise',
-  'British Columbia': 'big-white fernie kicking-horse panorama revelstoke silver-star sun-peaks whistler-blackcomb',
+  'British Columbia': 'apex-mountain big-white cypress-mountain fernie kicking-horse kimberley mount-washington-bc panorama red-mountain revelstoke silver-star sun-peaks whistler-blackcomb whitewater',
 }
 test('regions hold all live maps between them', () => {
   expect(Object.values(regions)).toEqual(Object.keys(byRegion))
@@ -109,8 +109,8 @@ test('regions hold all live maps between them', () => {
     expect(live.map((m) => m.slug).sort()).toEqual(byRegion[name as keyof typeof byRegion].split(' '))
   }
   const listed = Object.values(byRegion).flatMap((slugs) => slugs.split(' '))
-  expect(listed).toHaveLength(338)
-  expect(selectMountains(MountainRegistry, { status: 'live' })).toHaveLength(338)
+  expect(listed).toHaveLength(344)
+  expect(selectMountains(MountainRegistry, { status: 'live' })).toHaveLength(344)
 })
 test('the site speaks of mountains everywhere, not of one coast', () => {
   for (const file of ['README.md', 'web/index.html', 'web/src/main.ts', 'web/docs.md', 'pack.schema.json'])
@@ -147,6 +147,8 @@ test.each([
   ['whistler', 'whistler-blackcomb'],
   ['sunshine-village', 'banff-sunshine'],
   ['alpine-meadows', 'palisades-tahoe'],
+  ['mount-washington', 'mount-washington-bc'],
+  ['cypress', 'cypress-mountain'],
   ['jackson-hole-mountain-resort', 'jackson-hole'],
 ])('/m/%s finds %s', (address, slug) => {
   expect(findMountain(address)?.slug).toBe(slug)

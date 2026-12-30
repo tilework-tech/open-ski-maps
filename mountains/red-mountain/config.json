@@ -1,0 +1,95 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "RED Mountain Resort",
+  "slug": "red-mountain",
+  "region": "West Kootenay",
+  "state": "British Columbia",
+  "country": "CA",
+  "center": [
+    49.1054,
+    -117.8419
+  ],
+  "timezone": "America/Vancouver",
+  "website": "https://www.redresort.com/",
+  "lifts": {
+    "258636368": {
+      "name": "Magic Carpet"
+    },
+    "770744308": {
+      "name": "Topping Creek Chair"
+    }
+  },
+  "trails": {
+    "570017989": {
+      "difficulty": "expert"
+    }
+  },
+  "lodges": {
+    "101303260": {
+      "name": "Paradise Lodge",
+      "description": "In Paradise Basin.",
+      "url": "https://www.redresort.com/dining/"
+    },
+    "265717653": {
+      "name": "Day Lodge",
+      "description": "At the base, beside the Red and Silverlode chairs.",
+      "url": "https://www.redresort.com/dining/"
+    }
+  },
+  "areas": [
+    {
+      "name": "Base",
+      "place": "Day Lodge"
+    },
+    {
+      "name": "Red Mountain",
+      "coordinates": [
+        49.09197,
+        -117.82081
+      ]
+    },
+    {
+      "name": "Granite Mountain",
+      "coordinates": [
+        49.10229,
+        -117.85461
+      ]
+    },
+    {
+      "name": "Paradise Basin",
+      "place": "Paradise Lodge"
+    },
+    {
+      "name": "Grey Mountain",
+      "coordinates": [
+        49.11759,
+        -117.86357
+      ]
+    },
+    {
+      "name": "Topping Creek",
+      "coordinates": [
+        49.11939,
+        -117.8423
+      ]
+    }
+  ],
+  "nightSkiing": {
+    "available": true,
+    "source": "https://www.redresort.com/hours/"
+  },
+  "markers": [
+    {
+      "id": "silver-sheep-gate",
+      "name": "Silver Sheep Gate",
+      "kind": "exit",
+      "coordinates": [
+        49.10535,
+        -117.8682
+      ],
+      "approximate": true,
+      "featured": true,
+      "accessLabel": "Gate · Unpatrolled"
+    }
+  ]
+}

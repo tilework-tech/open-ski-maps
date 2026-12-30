@@ -95,10 +95,14 @@ export function vail(
   };
 }
 
-/** The resorts of Boyne. Their report pages load this file without a key. */
+/**
+ * The resorts of Boyne. Their report pages load this file without a key. Areas
+ * and places called Nordic hold cross-country tracks, which the maps leave out.
+ */
 export function boyne(slug, name, site, code, more) {
   const inches = (measure) =>
-    centimetres(measure?.inches?.split("-")[0] ?? null, "in");
+      centimetres(measure?.inches?.split("-")[0] ?? null, "in"),
+    alpine = ({ name }) => !/^nordic\b/i.test(name ?? "");
   return {
     slug,
     provider: "boyne-resorts",
@@ -107,33 +111,42 @@ export function boyne(slug, name, site, code, more) {
     page: `https://www.${site}/mountain-report`,
     updated: /"updated":"(\d{4}-\d\d-\d\d)/,
     read: (text) =>
-      JSON.parse(text).facilities.areas.area.flatMap((area) => [
-        ...(area.lifts?.lift ?? []).map((lift) => ({
-          kind: "lift",
-          name: lift.name,
-          open: word(lift.status),
-        })),
-        ...[
-          ...(area.freestyleTerrain?.parks?.park ?? []),
-          ...(area.freestyleTerrain?.pipes?.pipe ?? []),
-        ].map((park) => ({
-          kind: "trail",
-          name: park.name,
-          park: true,
-          open: word(park.status),
-          groomed: !!park.groomed,
-          counts: { jumps: park.jumpsOpen, jibs: park.jibsOpen },
-        })),
-        ...(area.trails?.trail ?? []).map((trail) => ({
-          kind: "trail",
-          name: trail.name,
-          open: word(trail.status),
-          groomed: !!trail.groomed,
-        })),
-      ]),
+      JSON.parse(text)
+        .facilities.areas.area.filter(alpine)
+        .flatMap((area) => [
+          ...(area.lifts?.lift ?? []).map((lift) => ({
+            kind: "lift",
+            name: lift.name,
+            open: word(lift.status),
+          })),
+          ...[
+            ...(area.freestyleTerrain?.parks?.park ?? []),
+            ...(area.freestyleTerrain?.pipes?.pipe ?? []),
+          ].map((park) => ({
+            kind: "trail",
+            name: park.name,
+            park: true,
+            open: word(park.status),
+            groomed: !!park.groomed,
+            counts: { jumps: park.jumpsOpen, jibs: park.jibsOpen },
+          })),
+          ...(area.trails?.trail ?? []).map((trail) => ({
+            kind: "trail",
+            name: trail.name,
+            open: word(trail.status),
+            groomed: !!trail.groomed,
+          })),
+        ]),
     snow(text) {
-      const [place] =
-        JSON.parse(text).currentConditions.resortLocations.location;
+      const places =
+          JSON.parse(text).currentConditions.resortLocations.location.filter(
+            alpine,
+          ),
+        // A base of zero means that nobody has measured it there.
+        place =
+          places.find(
+            (p) => inches(p.baseMin ?? p.base) || inches(p.baseMax),
+          ) ?? places[0];
       return snowfall({
         base: inches(place.baseMin ?? place.base),
         max: inches(place.baseMax),
@@ -146,9 +159,10 @@ export function boyne(slug, name, site, code, more) {
       return { open: areaOpen?.acres, total: totalTrailArea?.acres };
     },
     notes: (text) =>
-      (JSON.parse(text).comments?.comment ?? []).map(({ text }) =>
-        excerpt(plainText(text ?? "")),
-      ),
+      (JSON.parse(text).comments?.comment ?? [])
+        // The others can be a placeholder, or be left over from another season.
+        .filter(({ name }) => name === "Comment")
+        .map(({ text }) => excerpt(plainText(text ?? ""))),
     ...more,
   };
 }
