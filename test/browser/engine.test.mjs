@@ -911,7 +911,7 @@ for (const size of ["desktop", "phone"])
     if (phone) {
       // One line stays: how old it is, the range of temperatures and the sky.
       const chip = await toggle.innerText();
-      assert.match(chip, /^Snapshot · 20–28°F · [\w ]+$/);
+      assert.match(chip, /^5\/6 trails · Snapshot · 20–28°F · [\w ]+$/);
       assert.ok((await toggle.boundingBox()).height <= 44);
       assert.doesNotMatch(await panel.innerText(), /likely fresh snow/i);
     } else {
