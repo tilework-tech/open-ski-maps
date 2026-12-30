@@ -1,0 +1,276 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "bear-valley-california",
+  "slug": "bear-valley",
+  "name": "Bear Valley",
+  "region": "Sierra Nevada",
+  "state": "California",
+  "country": "US",
+  "website": "https://www.bearvalley.com/",
+  "center": [
+    38.4837,
+    -120.0528
+  ],
+  "bounds": [
+    -120.09291,
+    38.45217,
+    -120.01269,
+    38.51523
+  ],
+  "timezone": "America/Los_Angeles",
+  "projection": {
+    "origin": [
+      38.4837,
+      -120.0528
+    ],
+    "metersPerDegree": [
+      111006.7,
+      87252.5
+    ]
+  },
+  "radius_m": 3500,
+  "elevation": {
+    "summit_m": 2586,
+    "base_m": 2006
+  },
+  "stats": {
+    "lifts": 9,
+    "trails": 96,
+    "vertical_m": 580,
+    "trailLength_km": 53.3,
+    "easy": 8,
+    "intermediate": 23,
+    "advanced": 59,
+    "expert": 4,
+    "glades": 0,
+    "lit": 0,
+    "longestRun_m": 1818
+  },
+  "nightSkiing": {
+    "available": null
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 701,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 1792,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 701,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 1
+    },
+    "navigation": {
+      "file": "navigation.bin",
+      "size": 701,
+      "type": "uint8",
+      "planes": 2
+    }
+  },
+  "areas": [
+    {
+      "name": "Bear Top",
+      "point": [
+        2,
+        -338
+      ]
+    },
+    {
+      "name": "Koala Top",
+      "point": [
+        1158,
+        -657
+      ]
+    },
+    {
+      "name": "Bear Valley Day Lodge",
+      "point": [
+        747,
+        -983
+      ]
+    },
+    {
+      "name": "Grizzly",
+      "point": [
+        311,
+        -1032
+      ]
+    },
+    {
+      "name": "Super Cub",
+      "point": [
+        597,
+        -486
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Bear Valley",
+      "icon": "peak",
+      "target": [
+        221,
+        -587
+      ],
+      "elevation_m": 2366,
+      "eye": [
+        -2528,
+        1256,
+        -3166
+      ],
+      "width_m": 4693
+    },
+    {
+      "name": "Bear Valley Day Lodge",
+      "icon": "camera",
+      "target": [
+        859,
+        -842
+      ],
+      "eye": [
+        -718,
+        520,
+        -899
+      ],
+      "labels": [
+        "374489122",
+        "10282436",
+        "258027228",
+        "258027229",
+        "258027231",
+        "258027232",
+        "1565059116"
+      ],
+      "readout": [
+        747,
+        -983
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        -300,
+        -1500
+      ],
+      "eye": [
+        -5,
+        900,
+        -1500
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        -1,
+        -1
+      ],
+      "eye": [
+        0,
+        7824,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 5084
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        38.48675,
+        -120.05299
+      ],
+      "elevation_m": 2586
+    },
+    "base": {
+      "coordinates": [
+        38.50073,
+        -120.0498
+      ],
+      "elevation_m": 2006
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/STO/90,55/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KAUN/observations?limit=500",
+      "label": "NWS STO and Auburn Municipal Airport"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS · USGS 3DEP, GMTED2010 and SRTM",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "Public domain (USGS)"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS STO and Auburn Municipal Airport",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-30T00:40:30.501Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-30T00:29:14Z",
+    "elevation": [
+      "CA_SierraNevada_B22 100%",
+      "Terrain Tiles 0%"
+    ],
+    "warnings": []
+  },
+  "backcountry": {
+    "available": true,
+    "because": [
+      "a continuous slope of 863 m and 369 ha off the runs"
+    ]
+  },
+  "files": {
+    "weather": "weather.json",
+    "navigation": "navigation.json"
+  }
+}

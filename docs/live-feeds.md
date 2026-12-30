@@ -112,11 +112,11 @@ These tables come from [providers.json](../pipeline/live/ops/providers.json). A 
 
 <!-- coverage: start -->
 
-Checked 2026-12-29.
+Checked 2026-12-30.
 
 ### Allowed and wired
 
-161 mapped mountains.
+163 mapped mountains.
 
 | Provider | Mountains | Basis | Terms | Ask |
 | --- | --- | --- | --- | --- |
@@ -242,21 +242,23 @@ Checked 2026-12-29.
 | Silver Star Mountain Resort | silver-star | The resort publishes a public JSON lift and trail report for its website. | None found | [Contact](https://www.skisilverstar.com/) |
 | Big White Ski Resort | big-white | Public lift icons and run status labels on the grooming report. | None found | [Contact](https://www.bigwhite.com/) |
 | Revelstoke Mountain Resort | revelstoke | The public lifts and grooming report lists chairs, trail sections and grooming. | None found | [Contact](https://www.revelstokemountainresort.com/) |
+| Mount Rose Ski Tahoe | mount-rose | Robots.txt allows the public snow report. Grooming alone gives no opening status. No website terms were linked. | None found | [Contact](https://skirose.com/snow-report/) |
+| Mt. Spokane | mt-spokane | Robots.txt allows the public trail tables. Lift hours alone give no opening status. No website terms were linked. | None found | [Contact](https://www.mtspokane.com/contact-us) |
 
 ### Allowed only with a key or an agreement
 
-3 mapped mountains.
+4 mapped mountains.
 
 | Provider | Mountains | Basis | Terms | Ask |
 | --- | --- | --- | --- | --- |
-| Alterra Mountain Company, keyed reports | blue-mountain, palisades-tahoe, sugarbush | The page loads its status by script from a feed service, and names no address there that answers without a key. | [Terms](https://www.alterramtn.co/en/terms-of-use) | [Contact](https://www.alterramtnco.com/) |
+| Alterra Mountain Company, keyed reports | blue-mountain, june-mountain, palisades-tahoe, sugarbush | The page loads its status by script from a feed service, and names no address there that answers without a key. | [Terms](https://www.alterramtn.co/en/terms-of-use) | [Contact](https://www.alterramtnco.com/) |
 | SnoCountry | – | The feed needs a key and an agreement. Ski Maine and others take their reports from it. | [Terms](https://snocountry.com/privacy-policy-terms) | [Contact](https://snocountry.com/) |
 | OpenSnow | – | Terms prohibit automated access. A data licence is available. | [Terms](https://support.opensnow.com/legal/terms) | [Contact](https://support.opensnow.com/legal/partnerships) |
 | Lumiplan (Skiplan) | – | Runs the status systems of many resorts. Its terms allow personal use only. | [Terms](https://www.lumiplan.com/mentions-legales) | [Contact](https://www.lumiplan.com/) |
 
 ### Blocked by robots.txt, a firewall or a challenge
 
-29 mapped mountains.
+31 mapped mountains.
 
 | Provider | Mountains | Basis | Terms | Ask |
 | --- | --- | --- | --- | --- |
@@ -291,10 +293,12 @@ Checked 2026-12-29.
 | Liftie | – | The website refuses an identified program. Its data comes from the resorts’ own pages, so their terms apply to it. | None found | [Contact](https://github.com/pirxpilot/liftie) |
 | OnTheSnow | – | Terms prohibit any automated access and any use that is not personal. | [Terms](https://www.onthesnow.com/news/onthesnow-terms-conditions/) | [Contact](https://www.onthesnow.com/) |
 | Snow-Forecast.com | – | Terms allow personal use only. Commercial use needs a licence. | [Terms](https://www.snow-forecast.com/pages/terms) | [Contact](https://www.snow-forecast.com/) |
+| Bear Valley | bear-valley | The embedded report host refused the robots.txt request. | None found | [Contact](https://www.bearvalley.com/contact-us) |
+| China Peak Mountain Resort | china-peak | The embedded report host refused the robots.txt request. | None found | [Contact](https://www.skichinapeak.com/) |
 
 ### No feed that a program can read
 
-127 mapped mountains.
+128 mapped mountains.
 
 | Provider | Mountains | Basis | Terms | Ask |
 | --- | --- | --- | --- | --- |
@@ -432,5 +436,6 @@ Checked 2026-12-29.
 | Ontario Snow Resorts Association | – | Base depth and whether each resort is open, but no lifts or runs. | None found | [Contact](https://skiontario.ca/) |
 | Atlantic Canada associations | – | No working website with reports was found. | None found | [Contact](https://www.skicanada.org/) |
 | Snow Operating | – | Mountain Creek, its Ice Coast resort, is listed above. | None found | [Contact](https://www.snowoperating.com/) |
+| Mt. Baker | mt-baker | The snow report lists anticipated operations, without actual opening status for each chair or run. | None found | [Contact](https://www.mtbaker.us/contact-info/) |
 
 <!-- coverage: end -->

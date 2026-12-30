@@ -1,0 +1,258 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "june-mountain-california",
+  "slug": "june-mountain",
+  "name": "June Mountain",
+  "region": "Sierra Nevada",
+  "state": "California",
+  "country": "US",
+  "website": "https://www.junemountain.com/",
+  "center": [
+    37.755,
+    -119.0745
+  ],
+  "bounds": [
+    -119.10854,
+    37.72797,
+    -119.04046,
+    37.78203
+  ],
+  "timezone": "America/Los_Angeles",
+  "projection": {
+    "origin": [
+      37.755,
+      -119.0745
+    ],
+    "metersPerDegree": [
+      110992.9,
+      88123.9
+    ]
+  },
+  "radius_m": 3000,
+  "elevation": {
+    "summit_m": 3089,
+    "base_m": 2308
+  },
+  "stats": {
+    "lifts": 7,
+    "trails": 36,
+    "vertical_m": 781,
+    "trailLength_km": 27.9,
+    "easy": 5,
+    "intermediate": 12,
+    "advanced": 9,
+    "expert": 7,
+    "glades": 0,
+    "lit": 0,
+    "longestRun_m": 2461
+  },
+  "nightSkiing": {
+    "available": null
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 601,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 1536,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 1
+    },
+    "navigation": {
+      "file": "navigation.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2
+    }
+  },
+  "areas": [
+    {
+      "name": "June Mountain",
+      "point": [
+        384,
+        1672
+      ]
+    },
+    {
+      "name": "Rainbow Summit",
+      "point": [
+        1415,
+        744
+      ]
+    },
+    {
+      "name": "June Meadows Chalet",
+      "point": [
+        -850,
+        -773
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "June Mountain",
+      "icon": "peak",
+      "target": [
+        -89,
+        432
+      ],
+      "elevation_m": 2792,
+      "eye": [
+        -2102,
+        965,
+        -2294
+      ],
+      "width_m": 3984
+    },
+    {
+      "name": "June Meadows Chalet",
+      "icon": "camera",
+      "target": [
+        -728,
+        -640
+      ],
+      "eye": [
+        -777,
+        520,
+        -848
+      ],
+      "labels": [
+        "42151491",
+        "258025252",
+        "258025254",
+        "258025255"
+      ],
+      "readout": [
+        -850,
+        -773
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        -800,
+        -1000
+      ],
+      "eye": [
+        -799,
+        900,
+        -1269
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        -1,
+        -2
+      ],
+      "eye": [
+        0,
+        6642,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 4316
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        37.74029,
+        -119.07307
+      ],
+      "elevation_m": 3089
+    },
+    "base": {
+      "coordinates": [
+        37.76809,
+        -119.08973
+      ],
+      "elevation_m": 2308
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/REV/56,22/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KMMH/observations?limit=500",
+      "label": "NWS REV and Mammoth Yosemite Airport"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS · USGS 3DEP, GMTED2010 and SRTM",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "Public domain (USGS)"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS REV and Mammoth Yosemite Airport",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-30T00:40:46.100Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-30T00:30:19Z",
+    "elevation": [
+      "CA_SierraNevada_B22 100%"
+    ],
+    "warnings": []
+  },
+  "backcountry": {
+    "available": true,
+    "because": [
+      "a continuous slope of 439 m and 56 ha off the runs"
+    ]
+  },
+  "files": {
+    "weather": "weather.json",
+    "navigation": "navigation.json"
+  }
+}

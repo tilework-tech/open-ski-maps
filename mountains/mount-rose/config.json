@@ -1,0 +1,20 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Mount Rose Ski Tahoe",
+  "slug": "mount-rose",
+  "region": "Sierra Nevada",
+  "state": "Nevada",
+  "country": "US",
+  "center": [
+    39.3194,
+    -119.8838
+  ],
+  "website": "https://skirose.com/",
+  "weather": {
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/REV/41,97/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KCXP/observations?limit=500",
+      "label": "NWS REV and Carson City Airport"
+    }
+  }
+}

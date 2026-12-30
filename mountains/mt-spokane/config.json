@@ -1,0 +1,28 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Mt. Spokane",
+  "slug": "mt-spokane",
+  "region": "Selkirk Mountains",
+  "state": "Washington",
+  "country": "US",
+  "center": [
+    47.9279,
+    -117.1125
+  ],
+  "website": "https://www.mtspokane.com/",
+  "lifts": {
+    "1524759677": null
+  },
+  "weather": {
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/OTX/152,101/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KDEW/observations?limit=500",
+      "label": "NWS OTX and Deer Park, Deer Park Airport"
+    }
+  },
+  "trails": {
+    "386410032": {
+      "park": true
+    }
+  }
+}

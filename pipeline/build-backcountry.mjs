@@ -36,6 +36,7 @@ for (const slug of slugs) {
   await navigate(pack, {
     work: join(root, ".cache", slug),
     navigation,
+    exclusions: readJson(join(mountains, slug, "ski-line-exclusions.json"), []),
     ...flags,
   });
   const answer = pack.mountain.backcountry;
