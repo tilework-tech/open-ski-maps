@@ -599,6 +599,25 @@ test("wind gusts are reported wherever a service measures them", async (t) => {
   assert.equal(ca.today.summit.gust, 40);
   const none = await live("US", american());
   assert.equal(none.today.summit.gust, undefined);
+  // Stations often send a gust only when there is one. The nearest station has
+  // calm air, so the storm at a lighthouse far below says nothing here.
+  const calm = await live(
+    "CA",
+    canadian({
+      stations: [
+        { name: "Valley", elevation: 600, temperature: -5, wind: 0 },
+        {
+          name: "Lighthouse",
+          at: [-73.4, 45.6],
+          elevation: 5,
+          temperature: 4,
+          wind: 50,
+          gust: 65,
+        },
+      ],
+    }),
+  );
+  assert.equal(calm.today.summit.gust, undefined);
 });
 test("a time of day is found on every day, also when the clocks change", () => {
   const { instant } = conditions(mountain("US"));

@@ -1,0 +1,22 @@
+[
+  {
+    "id": "sun-peaks-1",
+    "targetType": "lift",
+    "targetId": "85730843",
+    "title": "Slopes from a coarse model",
+    "body": "1 m lidar covers only the south edge of this map. Other slopes come from a 30 m ground model, which smooths over small cliffs and gullies. The real ground can be steeper than the map shows.",
+    "category": "hazard",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-29T22:00:00Z"
+  },
+  {
+    "id": "sun-peaks-2",
+    "targetType": "lift",
+    "targetId": "1099859832",
+    "title": "Beyond the boundary",
+    "body": "Nobody patrols or controls the ground outside the ski area. Read the Avalanche Canada forecast at avalanche.ca before you go.",
+    "category": "access",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-29T22:00:00Z"
+  }
+]

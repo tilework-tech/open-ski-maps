@@ -38,7 +38,7 @@ const way = (tags, points, id = next++) => ({
   geometry: at(frame(config()), points),
 });
 const slope = (x, z) => 700 - 0.3 * z;
-const build = (elements, { structures, ...extra } = {}) => {
+const build = (elements, { structures, elevation = slope, ...extra } = {}) => {
   const c = config(extra);
   return buildLayers({
     config: c,
@@ -46,7 +46,7 @@ const build = (elements, { structures, ...extra } = {}) => {
     frame: frame(c),
     elements,
     streams: [],
-    elevation: slope,
+    elevation,
     slopeAt: () => 17,
     // Hazard bits as on the grid: 1 is over 32°, 8 is a cliff candidate.
     flagsAt: (x, z) => (Math.hypot(x, z + 300) < 60 ? 9 : 1),
@@ -157,6 +157,40 @@ test("lifts board at the bottom even when OSM draws them downhill", () => {
     way({ aerialway: "chair_lift", name: "Backwards" }, [...uphill].reverse()),
   ]).lifts.features;
   assert.deepEqual(lift.path[0], [0, 600]);
+});
+test("a gondola across a valley climbs from its lower station, not from the valley floor", () => {
+  const valley = (x) => 100 + Math.abs(x);
+  const [lift] = build(
+    [
+      way({ aerialway: "gondola", name: "Peak Link" }, [
+        [-900, 0],
+        [-300, 0],
+        [850, 0],
+      ]),
+    ],
+    { elevation: valley },
+  ).lifts.features;
+  assert.equal(lift.rise_m, 50);
+});
+test("a platter drawn as the loop of its rope climbs to the far end, and cabin rails are no lift", () => {
+  const { lifts } = build([
+    way({ aerialway: "platter", name: "Loop Platter" }, [
+      [0, 0],
+      [5, -200],
+      [0, -400],
+      [-5, -200],
+      [0, 0],
+    ]),
+    way({ aerialway: "gondola", name: "Rails" }, [
+      [300, 0],
+      [300, -90],
+      [310, 0],
+    ]),
+  ]);
+  assert.deepEqual(
+    lifts.features.map((l) => [l.name, l.path[0], l.path.at(-1), l.rise_m]),
+    [["Loop Platter", [0, 0], [0, -400], 120]],
+  );
 });
 test("retired lifts, goods lines and pylons are left out", () => {
   const { lifts } = build([
@@ -520,7 +554,7 @@ test("lodges come from OSM, and unknown services are never invented", () => {
   const { lodges } = build([
     way({ aerialway: "chair_lift", name: "Main Quad" }, uphill),
     way({ building: "yes", name: "Example Base Lodge" }, square(40, 620)),
-    way({ building: "house", name: "Someone's House" }, square(1500, 1500)),
+    way({ building: "house", name: "Someone's House" }, square(600, 600)),
   ]);
   assert.deepEqual(
     lodges.lodges.map((l) => l.name),
@@ -1003,5 +1037,25 @@ test("grooming stops at the end of a tagged downhill section", () => {
   assert.deepEqual(
     trails.features.map((t) => t.grooming),
     ["classic", "unknown", "classic+mogul", "backcountry"],
+  );
+});
+
+test("houses far from every run and lift are left out, and those of the village stay", () => {
+  const house = (name, x) =>
+    way({ building: "house", name }, [
+      [x, 0],
+      [x + 12, 0],
+      [x + 12, 12],
+      [x, 12],
+      [x, 0],
+    ]);
+  const { lodges } = build([
+    run({ name: "Main", "piste:difficulty": "easy" }, uphill),
+    house("Village", 400),
+    house("Across the lake", 1500),
+  ]);
+  assert.deepEqual(
+    lodges.buildings.map((b) => b.name),
+    ["Village"],
   );
 });

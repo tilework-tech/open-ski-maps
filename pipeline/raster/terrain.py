@@ -197,12 +197,28 @@ def read_ned(frame, archive, out):
         fill_ned(out, clean(src.read(1, window=window, masked=True)), src.window_transform(window), src.crs, frame)
 
 
-def read_seamless(frame, url, out):
+def seamless(frame, url, radius):
+    """The part of a coarse elevation model within `radius` of the center."""
     with rasterio.open("/vsicurl/" + url) as src:
-        area = transform_bounds(4326, src.crs, *frame.bounds(frame.radius + 200))
+        area = transform_bounds(4326, src.crs, *frame.bounds(radius + 200))
         window = src.window(*area).round_offsets().round_lengths()
         window = window.intersection(rasterio.windows.Window(0, 0, src.width, src.height))
-        fill(out, clean(src.read(1, window=window, masked=True)), src.window_transform(window), src.crs, frame)
+        return clean(src.read(1, window=window, masked=True)), src.window_transform(window), src.crs
+
+
+def read_seamless(frame, url, out):
+    fill(out, *seamless(frame, url, frame.radius), frame)
+
+
+def horizon(layers, grid, crs, shape):
+    """The ground around the map from (heights, transform, crs), best first."""
+    out = np.full(shape, np.nan, "f4")
+    for layer, transform, layer_crs in layers:
+        patch = np.full(shape, np.nan, "f4")
+        reproject(layer, patch, src_transform=transform, src_crs=layer_crs, src_nodata=np.nan, dst_transform=grid,
+                  dst_crs=crs, dst_nodata=np.nan, resampling=Resampling.average)
+        np.copyto(out, patch, where=np.isnan(out))
+    return out
 
 
 def terrarium(tiles):
@@ -251,11 +267,11 @@ def terrain(job, folder):
             read_ned(frame, archive, z)
             note("USGS 1/9 arc-second " + Path(archive).stem, missing)
     report["nedComplete"] = not bool(np.isnan(z).any())
-    for url in job["seamless"]:
+    for source in job["seamless"]:
         missing = np.isnan(z).mean()
         if missing:
-            read_seamless(frame, url, z)
-            note("USGS 1/3 arc-second", missing)
+            read_seamless(frame, source["url"], z)
+            note(source["name"], missing)
     missing = np.isnan(z).mean()
     if missing and job["terrarium"]:
         layer, transform = terrarium(job["terrarium"])
@@ -282,11 +298,9 @@ def terrain(job, folder):
     report["sources"] = [dict(name=k, share=v) for k, v in shares.items()]
     report.update(low=float(height.min()), high=float(height.max()), cliffs=int((flags & 8 > 0).sum()))
 
-    layer, transform = terrarium(job["farTiles"])
     grid, n = frame.nodes(job["farRadius"], job["farSpacing"])
-    far = np.zeros((n, n), "f4")
-    reproject(layer, far, src_transform=transform, src_crs="EPSG:3857", dst_transform=grid, dst_crs=4326,
-              resampling=Resampling.average)
+    layers = [seamless(frame, source["url"], job["farRadius"]) for source in job["farModels"]]
+    far = horizon([*layers, (*terrarium(job["farTiles"]), "EPSG:3857")], grid, 4326, (n, n))
     np.rint(np.clip(far, 0, 16000) * 4).astype("<u2").tofile(folder / "far.raw")
     return frame, report
 

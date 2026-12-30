@@ -23,6 +23,7 @@ const counts = [
   ["ascutney-outdoors", 28, 3, 0, 130, 3],
   ["attitash", 87, 8, 1, 102, 3],
   ["baker-mountain", 5, 1, 0, 76, 4],
+  ["banff-sunshine", 167, 14, 0, 48, 3],
   ["bear-creek-mountain-resort-ski-slopes", 22, 6, 0, 40, 4],
   ["beartown", 5, 2, 0, 37, 4],
   ["beaver-valley", 30, 6, 0, 26, 3],
@@ -100,6 +101,7 @@ const counts = [
   ["greek-peak", 60, 9, 30, 40, 4],
   ["gunstock", 74, 6, 35, 222, 3],
   ["hatley-pointe", 21, 4, 0, 107, 3],
+  ["heavenly", 168, 23, 0, 133, 2],
   ["hermon-mountain", 19, 2, 0, 16, 4],
   ["hidden-valley", 36, 7, 0, 156, 4],
   ["hidden-valley-highlands", 13, 4, 0, 72, 4],
@@ -119,6 +121,7 @@ const counts = [
   ["kissing-bridge", 35, 8, 0, 32, 4],
   ["kiwissa-ski-hill", 12, 2, 0, 18, 3],
   ["labrador-mountain", 23, 5, 0, 95, 3],
+  ["lake-louise", 172, 13, 0, 29, 2],
   ["laurel-mountain", 22, 2, 12, 116, 3],
   ["laurentian-ski-hill", 11, 3, 0, 57, 4],
   ["le-massif", 86, 9, 0, 134, 1],
@@ -196,6 +199,7 @@ const counts = [
   ["osler-bluff-ski-club", 33, 4, 0, 21, 3],
   ["otis-ridge", 12, 4, 7, 31, 4],
   ["owls-head", 36, 6, 0, 175, 2],
+  ["palisades-tahoe", 282, 43, 0, 203, 2],
   ["parc-du-mont-comi", 20, 4, 0, 191, 3],
   ["parc-du-mont-saint-mathieu", 8, 2, 0, 281, 3],
   ["pats-peak", 38, 11, 29, 223, 3],
@@ -268,6 +272,7 @@ const counts = [
   ["sugarbush", 142, 16, 0, 92, 3],
   ["sugarloaf", 147, 14, 0, 139, 2],
   ["sugarloaf-provincial-park", 15, 3, 3, 104, 2],
+  ["sun-peaks", 252, 12, 1, 89, 2],
   ["sunday-river", 149, 20, 9, 165, 5],
   ["swain-ski-snowboard", 32, 5, 0, 12, 4],
   ["tenney", 64, 4, 0, 263, 1],
@@ -295,6 +300,7 @@ const counts = [
   ["waterville-valley", 81, 10, 0, 74, 4],
   ["west-mountain", 25, 6, 0, 105, 2],
   ["whaleback-mountain", 40, 5, 23, 150, 1],
+  ["whistler-blackcomb", 710, 35, 0, 338, 4],
   ["white-hills", 22, 2, 0, 16, 2],
   ["whiteface", 100, 11, 0, 35, 2],
   ["whitetail", 22, 8, 0, 126, 3],
@@ -638,6 +644,10 @@ const outlines = {
   vail: 1,
   breckenridge: 21,
   snowbird: 7,
+  "whistler-blackcomb": 43,
+  "palisades-tahoe": 9,
+  "lake-louise": 2,
+  "banff-sunshine": 7,
 };
 const steep = {
   "big-sky": 23,
@@ -835,6 +845,10 @@ const steep = {
   "snow-trails": 15,
   snowbird: 13,
   "jackson-hole": 16,
+  "whistler-blackcomb": 38,
+  "palisades-tahoe": 3,
+  "lake-louise": 2,
+  "banff-sunshine": 36,
 };
 const areas = {
   belleayre: ["Belleayre Glades", "Papoose Landing Learning Area"],
@@ -993,10 +1007,12 @@ const warnings = {
   breckenridge: /Snowshoe and Nordic network · Check pass requirements/,
   snowbird: /Unpatrolled avalanche terrain/,
   "jackson-hole": /Gates only · Unpatrolled/,
+  "banff-sunshine": /Delirium Dive freeride zone · Avalanche gear/,
+  heavenly: /Gates only · Unpatrolled/,
 };
 
-test("308 mountains are live, and each has its own pack folder", () => {
-  assert.equal(live.length, 308);
+test("314 mountains are live, and each has its own pack folder", () => {
+  assert.equal(live.length, 314);
   assert.deepEqual(live.map((m) => m.slug).sort(), [...slugs].sort());
   assert.deepEqual(
     [...counts.map(([slug]) => slug), "killington"].sort(),
@@ -1256,4 +1272,52 @@ test("a mountain lake lies level with its shore, not in a pit from a bad survey"
     ),
   );
   assert.ok(elevation(x, z) > Math.min(...shore) - 10);
+});
+
+test("the lifts that make each western mountain what it is are on its map", () => {
+  const iconic = {
+    "whistler-blackcomb": ["Peak 2 Peak Gondola", "Peak Express"],
+    heavenly: ["Heavenly Gondola", "Aerial Tramway"],
+    "palisades-tahoe": ["Base to Base Gondola", "Aerial Tram", "Summit Six"],
+    "banff-sunshine": ["Sunshine Village Gondola", "Super Angel Express"],
+    "lake-louise": ["Grizzly Express Gondola", "Richardson's Ridge Express"],
+    "sun-peaks": [
+      "Burfield",
+      "West Bowl Express",
+      "Morrisey Platter Poma Lift",
+    ],
+  };
+  for (const [slug, names] of Object.entries(iconic)) {
+    const { lifts } = load(slug);
+    for (const name of names)
+      assert.ok(
+        lifts.some((l) => l.name === name && !l.retired),
+        slug + " " + name,
+      );
+    assert.ok(!lifts.some((l) => /tub(e|ing)/i.test(l.name)), slug);
+  }
+});
+test("Palisades Tahoe holds both of its valleys", () => {
+  const { trails, lifts } = load("palisades-tahoe"),
+    [north, south] = [
+      lifts.find((l) => l.name === "KT22 Express"),
+      lifts.find((l) => l.name === "Scott"),
+    ].map((l) => l.path[0][1]);
+  assert.ok(south - north > 2000);
+  assert.ok(trails.filter((t) => t.path[0][1] > south - 500).length > 20);
+});
+test("an entrance to a closed bowl is out of service, and freeride zones ask for gear", () => {
+  const { trails, ops } = load("whistler-blackcomb");
+  for (const name of ["Whistler Bowl", "Whistler Bowl Access", "West Cirque"]) {
+    const runs = trails.filter((t) => t.name === name);
+    assert.ok(runs.length, name);
+    for (const run of runs) assert.ok(ops.closed(run, false), name);
+  }
+  // The resort reports the Everglades on Blackcomb, 5 km from these.
+  const glades = trails.filter((t) => t.name === "Everglades"),
+    far = trails.find((t) => t.id === "1173097991");
+  assert.ok(glades.length && far.name !== "Everglades");
+  const zones = load("banff-sunshine").offmap.filter((f) => f.kind === "cut");
+  assert.ok(zones.length > 30);
+  for (const f of zones) assert.match(f.accessLabel, /avalanche gear/i, f.name);
 });

@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { credits } from "../pipeline/lib/credits.mjs";
-import { lidarSources } from "../pipeline/lib/elevation.mjs";
+import { elevationSources, lidarSources } from "../pipeline/lib/elevation.mjs";
 import { frameFor } from "../pipeline/lib/frame.mjs";
 import { folder, slugs } from "./packs.mjs";
 
@@ -35,7 +35,7 @@ test("every map credits its street map, forest and weather sources with a link",
   }
 });
 test("US maps credit USGS, and Canadian maps credit Canada or Québec instead", () => {
-  assert.equal(canadian.length, 121);
+  assert.equal(canadian.length, 125);
   for (const m of mountains)
     if (m.country === "US") assert.match(text(m), /USGS/, m.slug);
     else {
@@ -238,4 +238,72 @@ test("Québec's own survey fills the gaps, limited to each sheet's outline", asy
   // The rasters hold false zeros outside the sheet.
   assert.equal(found[0].outline, undefined);
   assert.equal(found[1].outline.type, "MultiPolygon");
+});
+
+/** A catalog answer of LidarBC, and an empty federal one. */
+const columbia = async (url) => {
+  if (/stac/.test(url)) return { features: [] };
+  const { searchParams } = new URL(url);
+  assert.equal(searchParams.get("geometry"), frame.bounds.join());
+  const tile = (name, year, spacing = "1 metre") => ({
+    attributes: {
+      filename: name + ".tif",
+      year,
+      spacing,
+      s3Url: `https://example.org/${name}.tif`,
+    },
+  });
+  // Two scales of sheets, each in a layer of its own.
+  return /\/6\/query/.test(url)
+    ? { features: [tile("wide-2016", 2016), tile("coarse", 2022, "2 metre")] }
+    : { features: [tile("small-2021", 2021)] };
+};
+test("British Columbia's own survey fills the gaps, newest first", async () => {
+  const found = await lidarSources(
+    frame,
+    { country: "CA", state: "British Columbia" },
+    columbia,
+  );
+  assert.deepEqual(
+    found.map((s) => [s.provider, s.project]),
+    [
+      ["lidarbc", "small-2021"],
+      ["lidarbc", "wide-2016"],
+    ],
+  );
+  const elsewhere = await lidarSources(
+    frame,
+    { country: "CA", state: "Alberta" },
+    async (url) => {
+      assert.match(url, /stac/, "asks only the federal catalog");
+      return { features: [] };
+    },
+  );
+  assert.deepEqual(elsewhere, []);
+});
+test("a cut-off LidarBC answer is refused instead of used in part", async () => {
+  await assert.rejects(
+    lidarSources(
+      frame,
+      { country: "CA", state: "British Columbia" },
+      async (url) =>
+        /stac/.test(url)
+          ? { features: [] }
+          : { features: [], exceededTransferLimit: true },
+    ),
+    /incomplete/i,
+  );
+});
+test("Canada's national model fills what lidar leaves, and every Canadian map credits it", async () => {
+  const { seamless } = await elevationSources(
+    frame,
+    { country: "CA", state: "Alberta" },
+    async () => ({ features: [] }),
+  );
+  assert.match(seamless.map((s) => s.name).join(), /MRDEM/);
+  const credited = (country, sources) =>
+    credits({ country }, {}, { sources }, []).some((c) => /MRDEM/.test(c.text));
+  // The horizon comes from it even where lidar covers the whole map.
+  assert.ok(credited("CA", [{ name: "QC-1m", share: 1 }]));
+  assert.ok(!credited("US", [{ name: "VT_A23", share: 1 }]));
 });

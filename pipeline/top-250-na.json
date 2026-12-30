@@ -6,6 +6,7 @@
   "resorts": [
     {
       "rank": 1,
+      "slug": "big-sky",
       "status": "live",
       "name": "Big Sky Resort",
       "state": "MT",
@@ -17,12 +18,12 @@
       "lifts": 45,
       "aerialLifts": 29,
       "score": 100,
-      "source": "https://openskimap.org/?obj=d4086b2e9d44022ca27bde811816b5a4fc859c87",
-      "slug": "big-sky"
+      "source": "https://openskimap.org/?obj=d4086b2e9d44022ca27bde811816b5a4fc859c87"
     },
     {
       "rank": 2,
-      "status": "next",
+      "slug": "whistler-blackcomb",
+      "status": "live",
       "name": "Whistler Blackcomb",
       "state": "BC",
       "country": "CA",
@@ -37,6 +38,7 @@
     },
     {
       "rank": 3,
+      "slug": "deer-valley",
       "status": "live",
       "name": "Deer Valley Resort",
       "state": "UT",
@@ -48,11 +50,11 @@
       "lifts": 37,
       "aerialLifts": 36,
       "score": 99.1,
-      "source": "https://openskimap.org/?obj=b7a200210f3dac1b9a5ca7b71429e6205c8c413e",
-      "slug": "deer-valley"
+      "source": "https://openskimap.org/?obj=b7a200210f3dac1b9a5ca7b71429e6205c8c413e"
     },
     {
       "rank": 4,
+      "slug": "park-city",
       "status": "live",
       "name": "Park City Mountain Resort",
       "state": "UT",
@@ -64,8 +66,7 @@
       "lifts": 44,
       "aerialLifts": 40,
       "score": 98.9,
-      "source": "https://openskimap.org/?obj=3dad9d62b112c018cb658fd1eb49bcd41c96f257",
-      "slug": "park-city"
+      "source": "https://openskimap.org/?obj=3dad9d62b112c018cb658fd1eb49bcd41c96f257"
     },
     {
       "rank": 5,
@@ -181,7 +182,8 @@
     },
     {
       "rank": 12,
-      "status": "next",
+      "slug": "heavenly",
+      "status": "live",
       "name": "Heavenly Mountain Resort",
       "state": "NV",
       "country": "US",
@@ -275,7 +277,8 @@
     },
     {
       "rank": 18,
-      "status": "next",
+      "slug": "banff-sunshine",
+      "status": "live",
       "name": "Banff Sunshine Village",
       "state": "AB",
       "country": "CA",
@@ -290,7 +293,8 @@
     },
     {
       "rank": 19,
-      "status": "next",
+      "slug": "lake-louise",
+      "status": "live",
       "name": "Lake Louise Ski Area",
       "state": "AB",
       "country": "CA",
@@ -305,7 +309,8 @@
     },
     {
       "rank": 20,
-      "status": "next",
+      "slug": "sun-peaks",
+      "status": "live",
       "name": "Sun Peaks Resort",
       "state": "BC",
       "country": "CA",
@@ -335,6 +340,7 @@
     },
     {
       "rank": 22,
+      "slug": "powder-mountain",
       "status": "live",
       "name": "Powder Mountain Ski Resort",
       "state": "UT",
@@ -346,8 +352,7 @@
       "lifts": 14,
       "aerialLifts": 11,
       "score": 88,
-      "source": "https://openskimap.org/?obj=e15b214ba75941c2a0150d22cd5e75584bf9c068",
-      "slug": "powder-mountain"
+      "source": "https://openskimap.org/?obj=e15b214ba75941c2a0150d22cd5e75584bf9c068"
     },
     {
       "rank": 23,
@@ -366,6 +371,7 @@
     },
     {
       "rank": 24,
+      "slug": "sun-valley",
       "status": "live",
       "name": "Sun Valley - Bald Mountain",
       "state": "ID",
@@ -377,8 +383,7 @@
       "lifts": 12,
       "aerialLifts": 11,
       "score": 87.3,
-      "source": "https://openskimap.org/?obj=b9ec1edd75823059c063c7c7b2a4078cf82542ab",
-      "slug": "sun-valley"
+      "source": "https://openskimap.org/?obj=b9ec1edd75823059c063c7c7b2a4078cf82542ab"
     },
     {
       "rank": 25,
@@ -398,7 +403,8 @@
     },
     {
       "rank": 26,
-      "status": "next",
+      "slug": "palisades-tahoe",
+      "status": "live",
       "name": "Palisades Tahoe Olympic Valley",
       "state": "CA",
       "country": "US",
@@ -413,6 +419,7 @@
     },
     {
       "rank": 27,
+      "slug": "snowbasin",
       "status": "live",
       "name": "Snowbasin Resort",
       "state": "UT",
@@ -424,8 +431,7 @@
       "lifts": 13,
       "aerialLifts": 10,
       "score": 85.8,
-      "source": "https://openskimap.org/?obj=423504a1fa53bcfbe5bf956f0cd48c12868c7f06",
-      "slug": "snowbasin"
+      "source": "https://openskimap.org/?obj=423504a1fa53bcfbe5bf956f0cd48c12868c7f06"
     },
     {
       "rank": 28,

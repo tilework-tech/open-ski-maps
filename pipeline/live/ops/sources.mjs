@@ -345,6 +345,53 @@ const spellings = {
     "St. Moritz": "Saint Moritz",
     "Kiwi Flats": "Kiwi Flat",
   },
+  "whistler-blackcomb": {
+    "Fitzsimmons 8 Express": "Fitzsimmons Express",
+    "Whistler T-Bar": "T-Bar 2",
+    "Base 2 - Blackcomb - Ski and Ride School Only": "Base2 Carpet",
+    "Chateau Carpet - Blackcomb": "Chateau Carpet",
+    "Scampland Carpet - Whistler - CLC -Whistler Kids Only": "Scampland Carpet",
+    "Ross' Gold": "Ross's Gold",
+    "Grand Finale": "Grande Finale",
+    Krummholz: "Krummholtz",
+    "Mathews' Traverse": "Matthew's Traverse",
+    "McKonkey's - Upper": "Upper McConkeys",
+    "Rock & Roll Lower": "Rock N'Roll - Lower",
+    "Rock & Roll Upper": "Rock N'Roll - Upper",
+    // The map has an upper and a lower part of it, and another run near by.
+    "Kadenwood Trail": null,
+  },
+  heavenly: {
+    "The Tram": "Aerial Tramway",
+    Gondola: "Heavenly Gondola",
+    Mott: "Mott Canyon",
+    "Cloud Nine": "Cloud 9",
+    "Groove Terrain Park": "Groove Park",
+    "Ski Way Glades": "Ski Ways Glades",
+  },
+  "banff-sunshine": {
+    Gondola: "Sunshine Village Gondola",
+    "Super Angel Luxury Express Six Pack": "Super Angel Express",
+    "Christmas Tree": "Christmas Trees",
+    "N. Pocket": "North Pocket",
+    "S. Pocket": "South Pocket",
+    "TP Main Chutes": "Teepee Main Chutes",
+    "Grizzly Terrain Park": "Grizzly Park",
+    "Strawberry Terrain Park": "Strawberry Park",
+    "Springhill Terrain Park": "Spring Hill Park",
+    "Kid's Play Terrain Park": "Kid's Play Park",
+    Wildside: "Wildslide",
+  },
+  "sun-peaks": {
+    // This platter stands beside the Village Day Lodge.
+    "Village Platter": "Platter Poma Lift",
+    "Morrisey Platter": "Morrisey Platter Poma Lift",
+    Chikamichi: "Chicamichi",
+    "Little Headwalls": "Little Headwall",
+    "Lone Fir Centre": "Lone Fir Center",
+    "PV X-Course": "Powder Ventures Cross Course",
+    "Terrain Park - Drop Zone": "Drop Zone",
+  },
   bryce: {
     "Lift One": "Chairlift #1",
     "Lift Two": "Chairlift #2",
@@ -417,6 +464,18 @@ const mountainReport = (lifts, trails) => ({
     table(trails, "trail", 1, 2, { groomed: ".mc__icon-groomed" }),
   ],
 });
+
+/** The rows of Banff Sunshine's report. */
+const sunshine = ["lift", "trail"].map((kind) => ({
+  kind,
+  rows: ".node--type-" + kind,
+  name: ".title",
+  // The grade stands before the name of a run, the hours after that of a lift.
+  clean:
+    /^(?:easiest|more difficult|most difficult|experts only) | \d+:\d\d ?[ap]m.*$/gi,
+  status: ".icon-status",
+  groomed: kind === "trail" ? ".icon-condition" : undefined,
+}));
 
 export const sources = [
   // Vermont
@@ -1564,6 +1623,12 @@ export const sources = [
       "Murphy's Mine": "murpheys mine",
     },
   }),
+  vail("whistler-blackcomb", "Whistler Blackcomb", "whistlerblackcomb.com", {
+    report: "terrain-and-lift-status.aspx",
+  }),
+  vail("heavenly", "Heavenly Mountain Resort", "skiheavenly.com", {
+    report: "terrain-and-lift-status.aspx",
+  }),
   // Boyne
   boyne("big-sky", "Big Sky Resort", "bigskyresort.com", "bs", {
     page: "https://www.bigskyresort.com/current-conditions",
@@ -1731,6 +1796,45 @@ export const sources = [
       });
     },
     notes: (text) => [plainText(JSON.parse(text).snow.detail ?? "")],
+  },
+  // Western Canada
+  {
+    slug: "banff-sunshine",
+    name: "Banff Sunshine Village",
+    url: "https://www.skibanff.com/the-mountain/mountain-report/lifts-trails-report",
+    also: {
+      snow: "https://www.skibanff.com/the-mountain/mountain-report/current-conditions",
+    },
+    read: (text) =>
+      readStatus(text, { groups: sunshine }).map((row) => ({
+        ...row,
+        ...(/ Terrain Park$/.test(row.name) && { park: true }),
+      })),
+    snow: { page: "snow", base: "Settled Base", max: "Base" },
+  },
+  {
+    slug: "sun-peaks",
+    name: "Sun Peaks Resort",
+    url: "https://www.sunpeaksresort.com/ski-ride/weather-conditions-cams/lifts-trail-status",
+    also: {
+      snow: "https://www.sunpeaksresort.com/ski-ride/weather-conditions-cams/weather-snow-report",
+    },
+    // The page has one mark for each run, and a groomed run is an open one.
+    groups: ["lift", "trail"].map((kind) => ({
+      kind,
+      rows: ".node-type-" + kind,
+      name: ".field--name-title",
+      open: ".icon-open, .icon-tick",
+      closed: ".icon-close",
+      groomed: kind === "trail" ? ".icon-tick" : undefined,
+    })),
+    snow: {
+      page: "snow",
+      base: "Mid Mountain",
+      max: "Alpine",
+      fresh: "24 Hr Snow",
+      unit: "cm",
+    },
   },
   // More of the East
   {

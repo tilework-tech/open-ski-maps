@@ -5566,5 +5566,134 @@
     "backcountry": true,
     "night": false,
     "source": "https://www.winterparkresort.com/"
+  },
+  {
+    "slug": "whistler-blackcomb",
+    "name": "Whistler Blackcomb",
+    "state": "BC",
+    "region": "BC",
+    "center": [
+      -122.9262,
+      50.0807
+    ],
+    "status": "live",
+    "vertical": 5541,
+    "trails": 710,
+    "lifts": 35,
+    "glades": true,
+    "backcountry": true,
+    "night": false,
+    "source": "https://openskimap.org/?obj=19291bcc85a3b6bda5a0817e6a20bf8b8b71a5c0",
+    "aliases": [
+      "whistler",
+      "blackcomb"
+    ]
+  },
+  {
+    "slug": "heavenly",
+    "name": "Heavenly Mountain Resort",
+    "state": "CA",
+    "region": "CA",
+    "center": [
+      -119.912,
+      38.9397
+    ],
+    "status": "live",
+    "vertical": 3720,
+    "trails": 168,
+    "lifts": 23,
+    "glades": true,
+    "backcountry": true,
+    "night": false,
+    "source": "https://openskimap.org/?obj=3f61859b47be735a77df9b1b9e102edbeb529286",
+    "aliases": [
+      "heavenly-mountain-resort"
+    ]
+  },
+  {
+    "slug": "banff-sunshine",
+    "name": "Banff Sunshine Village",
+    "state": "AB",
+    "region": "AB",
+    "center": [
+      -115.7685,
+      51.0917
+    ],
+    "status": "live",
+    "vertical": 3661,
+    "trails": 167,
+    "lifts": 14,
+    "glades": true,
+    "backcountry": true,
+    "night": false,
+    "source": "https://openskimap.org/?obj=2e930948b63381f43e2f796fb4cafd3ce1657b3e",
+    "aliases": [
+      "sunshine-village",
+      "banff-sunshine-village"
+    ]
+  },
+  {
+    "slug": "lake-louise",
+    "name": "Lake Louise Ski Area",
+    "state": "AB",
+    "region": "AB",
+    "center": [
+      -116.1325,
+      51.4555
+    ],
+    "status": "live",
+    "vertical": 3261,
+    "trails": 172,
+    "lifts": 13,
+    "glades": true,
+    "backcountry": true,
+    "night": false,
+    "source": "https://openskimap.org/?obj=df5bcaa2d80a82e1fea8cce7a4a4383250c3a296",
+    "aliases": [
+      "lake-louise-ski-area"
+    ]
+  },
+  {
+    "slug": "sun-peaks",
+    "name": "Sun Peaks Resort",
+    "state": "BC",
+    "region": "BC",
+    "center": [
+      -119.8939,
+      50.8911
+    ],
+    "status": "live",
+    "vertical": 2963,
+    "trails": 252,
+    "lifts": 12,
+    "glades": true,
+    "backcountry": true,
+    "night": true,
+    "source": "https://openskimap.org/?obj=9f1d79969a331ae7d0969bf41f5d4910c7d07a0d",
+    "aliases": [
+      "sun-peaks-resort"
+    ]
+  },
+  {
+    "slug": "palisades-tahoe",
+    "name": "Palisades Tahoe",
+    "state": "CA",
+    "region": "CA",
+    "center": [
+      -120.2521,
+      39.17
+    ],
+    "status": "live",
+    "vertical": 2779,
+    "trails": 282,
+    "lifts": 43,
+    "glades": true,
+    "backcountry": true,
+    "night": false,
+    "source": "https://openskimap.org/?obj=fa7bea0bfe372c06b3cccc3e8113949837d688fb",
+    "aliases": [
+      "alpine-meadows",
+      "olympic-valley"
+    ]
   }
 ]

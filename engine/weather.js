@@ -84,12 +84,16 @@ function series(elevation, times, air, sky = air) {
     6,
   );
   const blowing = (time, key) => {
-    const found = find(air, time, key);
+    // A gust counts only where the wind was measured. Another station's gust can
+    // come from the coast.
+    const found = find(air, time, "wind"),
+      value = found?.reading[key];
+    if (!known(value)) return undefined;
     // A forecast cell knows its terrain. A station's wind follows the usual
     // 1/7 power law, because the air moves faster higher up.
-    if (!found?.from.station) return found?.value;
+    if (!found.from.station) return value;
     const rise = elevation - found.from.elevation;
-    return found.value * (1 + Math.abs(rise) / 10) ** (Math.sign(rise) / 7);
+    return value * (1 + Math.abs(rise) / 10) ** (Math.sign(rise) / 7);
   };
   const winds = fill(
     times.map((time) => blowing(time, "wind")),

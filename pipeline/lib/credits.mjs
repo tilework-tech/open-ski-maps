@@ -17,6 +17,16 @@ const surveys = {
     url: "https://www.donneesquebec.ca/recherche/dataset/produits-derives-de-base-du-lidar",
     license: "CC-BY-4.0",
   },
+  lidarbc: {
+    text: "Lidar from LidarBC. Contains information licensed under the Open Government Licence – British Columbia",
+    url: "https://lidar.gov.bc.ca/",
+    license: "OGL-BC-2.0",
+  },
+};
+export const groundModel = {
+  text: "Ground from NRCan MRDEM-30. Contains information licensed under the Open Government Licence – Canada",
+  url: "https://open.canada.ca/data/en/dataset/18752265-bda3-498c-a4ba-9dfe68cb98da",
+  license: "OGL-Canada-2.0",
 };
 export const openStreetMap = {
   text: "© OpenStreetMap contributors",
@@ -74,6 +84,8 @@ export function credits(config, stations, report, lidar) {
   else
     for (const provider of new Set(lidar.map((s) => s.provider)))
       list.push(surveys[provider]);
+  // It fills gaps in the lidar, and draws the horizon of every Canadian map.
+  if (config.country === "CA") list.push(groundModel);
   return [
     ...list,
     terrainTiles,

@@ -1,0 +1,214 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Banff Sunshine Village",
+  "slug": "banff-sunshine",
+  "region": "Canadian Rockies",
+  "state": "Alberta",
+  "country": "CA",
+  "center": [
+    51.0917,
+    -115.7691
+  ],
+  "website": "https://www.skibanff.com/",
+  "trails": {
+    "739168528": {
+      "difficulty": "expert"
+    },
+    "842328287": {
+      "difficulty": "expert"
+    },
+    "1597046455": null,
+    "842302932": {
+      "name": "Boundary Bowl"
+    }
+  },
+  "backcountry": {
+    "155155533": {
+      "accessLabel": "Wild West freeride zone · Avalanche gear and an equipped partner required"
+    },
+    "155155534": {
+      "accessLabel": "Wild West freeride zone · Avalanche gear and an equipped partner required"
+    },
+    "155155535": {
+      "accessLabel": "Wild West freeride zone · Avalanche gear and an equipped partner required"
+    },
+    "155155536": {
+      "accessLabel": "Wild West freeride zone · Avalanche gear and an equipped partner required"
+    },
+    "155155537": {
+      "accessLabel": "Wild West freeride zone · Avalanche gear and an equipped partner required"
+    },
+    "155155538": {
+      "accessLabel": "Wild West freeride zone · Avalanche gear and an equipped partner required"
+    },
+    "842310496": {
+      "accessLabel": "Delirium Dive freeride zone · Avalanche gear and an equipped partner required"
+    },
+    "842327923": {
+      "accessLabel": "Delirium Dive freeride zone · Avalanche gear and an equipped partner required"
+    },
+    "842327924": {
+      "accessLabel": "Delirium Dive freeride zone · Avalanche gear and an equipped partner required"
+    },
+    "842327925": {
+      "accessLabel": "Delirium Dive freeride zone · Avalanche gear and an equipped partner required"
+    },
+    "842327926": {
+      "accessLabel": "Delirium Dive freeride zone · Avalanche gear and an equipped partner required"
+    },
+    "842327928": {
+      "accessLabel": "Delirium Dive freeride zone · Avalanche gear and an equipped partner required"
+    },
+    "842327929": {
+      "accessLabel": "Delirium Dive freeride zone · Avalanche gear and an equipped partner required"
+    },
+    "842327930": {
+      "accessLabel": "Delirium Dive freeride zone · Avalanche gear and an equipped partner required"
+    },
+    "842327931": {
+      "accessLabel": "Delirium Dive freeride zone · Avalanche gear and an equipped partner required"
+    },
+    "842327932": {
+      "accessLabel": "Delirium Dive freeride zone · Avalanche gear and an equipped partner required"
+    },
+    "842327933": {
+      "accessLabel": "Delirium Dive freeride zone · Avalanche gear and an equipped partner required"
+    },
+    "842327934": {
+      "accessLabel": "Delirium Dive freeride zone · Avalanche gear and an equipped partner required"
+    },
+    "842327935": {
+      "accessLabel": "Delirium Dive freeride zone · Avalanche gear and an equipped partner required"
+    },
+    "842327936": {
+      "accessLabel": "Delirium Dive freeride zone · Avalanche gear and an equipped partner required"
+    },
+    "842327937": {
+      "accessLabel": "Delirium Dive freeride zone · Avalanche gear and an equipped partner required"
+    },
+    "842327938": {
+      "accessLabel": "Delirium Dive freeride zone · Avalanche gear and an equipped partner required"
+    },
+    "842327939": {
+      "accessLabel": "Delirium Dive freeride zone · Avalanche gear and an equipped partner required"
+    },
+    "842327940": {
+      "accessLabel": "Delirium Dive freeride zone · Avalanche gear and an equipped partner required"
+    },
+    "842327941": {
+      "accessLabel": "Delirium Dive freeride zone · Avalanche gear and an equipped partner required"
+    },
+    "842327942": {
+      "accessLabel": "Delirium Dive freeride zone · Avalanche gear and an equipped partner required"
+    },
+    "842327943": {
+      "accessLabel": "Delirium Dive freeride zone · Avalanche gear and an equipped partner required"
+    },
+    "842327944": {
+      "accessLabel": "Delirium Dive freeride zone · Avalanche gear and an equipped partner required"
+    },
+    "842327945": {
+      "accessLabel": "Delirium Dive freeride zone · Avalanche gear and an equipped partner required"
+    },
+    "842327946": {
+      "accessLabel": "Delirium Dive freeride zone · Avalanche gear and an equipped partner required"
+    },
+    "842327947": {
+      "accessLabel": "Delirium Dive freeride zone · Avalanche gear and an equipped partner required"
+    },
+    "842327948": {
+      "accessLabel": "Delirium Dive freeride zone · Avalanche gear and an equipped partner required"
+    },
+    "842327949": {
+      "accessLabel": "Delirium Dive freeride zone · Avalanche gear and an equipped partner required"
+    },
+    "842327950": {
+      "accessLabel": "Delirium Dive freeride zone · Avalanche gear and an equipped partner required"
+    },
+    "1597046455": {
+      "accessLabel": "Out of bounds · No patrol or avalanche control"
+    }
+  },
+  "lodges": {
+    "51863595": {
+      "name": "Creekside Lodge",
+      "description": "At the gondola base.",
+      "url": "https://www.skibanff.com/"
+    },
+    "56117046": {
+      "name": "Day Lodge",
+      "description": "In the village, at the top of the gondola.",
+      "url": "https://www.skibanff.com/"
+    },
+    "56117041": {
+      "name": "Old Sunshine Lodge",
+      "description": "In the village.",
+      "url": "https://www.skibanff.com/"
+    },
+    "258178484": {
+      "name": "Goat’s Eye Lodge",
+      "description": "At the base of the Goat’s Eye Express.",
+      "url": "https://www.skibanff.com/"
+    },
+    "285056656": null
+  },
+  "areas": [
+    {
+      "name": "Sunshine Village",
+      "place": "Day Lodge"
+    },
+    {
+      "name": "Gondola Base",
+      "place": "Creekside Lodge"
+    },
+    {
+      "name": "Goat’s Eye Mountain",
+      "coordinates": [
+        51.09583,
+        -115.75127
+      ]
+    },
+    {
+      "name": "Lookout Mountain",
+      "coordinates": [
+        51.07385,
+        -115.75446
+      ]
+    },
+    {
+      "name": "Mount Standish",
+      "coordinates": [
+        51.07121,
+        -115.78655
+      ]
+    },
+    {
+      "name": "Wawa Ridge",
+      "coordinates": [
+        51.08134,
+        -115.79163
+      ]
+    }
+  ],
+  "navigation": true,
+  "lifts": {
+    "51863591": {
+      "name": "Sunshine Village Gondola",
+      "minutes": 2.1
+    },
+    "1551467721": {
+      "name": "Sunshine Village Gondola",
+      "minutes": 4.9
+    },
+    "1528642543": {
+      "name": "Sunshine Village Gondola",
+      "minutes": 5.4
+    }
+  },
+  "routes": {
+    "1597046455": {
+      "name": "Side Door",
+      "kind": "tour"
+    }
+  }
+}

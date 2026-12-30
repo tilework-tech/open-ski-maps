@@ -1,0 +1,22 @@
+[
+  {
+    "id": "palisades-tahoe-1",
+    "targetType": "lift",
+    "targetId": "847810336",
+    "title": "Two mountains, one ticket",
+    "body": "The Base to Base Gondola joins Olympic Valley and Alpine Meadows. Skiers board at both ends. The ground between the two is not all open to skiing.",
+    "category": "tip",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-29T22:00:00Z"
+  },
+  {
+    "id": "palisades-tahoe-2",
+    "targetType": "lift",
+    "targetId": "30786856",
+    "title": "Gates are not mapped",
+    "body": "OpenStreetMap has no backcountry gate here, so the map shows none. Leave the ski area only where the resort allows it. Read the Sierra Avalanche Center forecast at sierraavalanchecenter.org before you go.",
+    "category": "access",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-29T22:00:00Z"
+  }
+]

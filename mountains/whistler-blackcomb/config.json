@@ -1,0 +1,386 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Whistler Blackcomb",
+  "slug": "whistler-blackcomb",
+  "region": "Coast Mountains",
+  "state": "British Columbia",
+  "country": "CA",
+  "center": [
+    50.0807,
+    -122.9283
+  ],
+  "timezone": "America/Vancouver",
+  "website": "https://www.whistlerblackcomb.com/",
+  "lifts": {
+    "682523542": null,
+    "1525851044": {
+      "minutes": 5.5
+    },
+    "29166965": {
+      "minutes": 12.5
+    },
+    "1525849949": {
+      "minutes": 6.3
+    },
+    "29362437": {
+      "minutes": 6.7
+    },
+    "32774598": {
+      "transfer": true
+    }
+  },
+  "trails": {
+    "1167250476": {
+      "difficulty": "expert"
+    },
+    "292816606": null,
+    "1173097984": {
+      "name": "Whistler Bowl",
+      "outOfService": "Closed for the 2026–27 season after rockslides on Whistler Peak"
+    },
+    "1173097985": {
+      "name": "Whistler Bowl",
+      "outOfService": "Closed for the 2026–27 season after rockslides on Whistler Peak"
+    },
+    "1174175612": {
+      "name": "Whistler Bowl",
+      "outOfService": "Closed for the 2026–27 season after rockslides on Whistler Peak"
+    },
+    "1174287413": {
+      "name": "Whistler Bowl",
+      "outOfService": "Closed for the 2026–27 season after rockslides on Whistler Peak"
+    },
+    "1315937947": {
+      "name": "Whistler Bowl Access",
+      "outOfService": "Closed for the 2026–27 season after rockslides on Whistler Peak"
+    },
+    "1379000414": {
+      "name": "Whistler Bowl Shoulder",
+      "outOfService": "Closed for the 2026–27 season after rockslides on Whistler Peak"
+    },
+    "1379000415": {
+      "name": "Whistler Bowl Shoulder",
+      "outOfService": "Closed for the 2026–27 season after rockslides on Whistler Peak"
+    },
+    "1173097986": {
+      "name": "West Cirque",
+      "outOfService": "Closed for the 2026–27 season after rockslides on Whistler Peak"
+    },
+    "48083475": {
+      "name": "East Ridge",
+      "outOfService": "Closed for the 2026–27 season after rockslides on Whistler Peak"
+    },
+    "1175905508": {
+      "name": "East Ridge",
+      "outOfService": "Closed for the 2026–27 season after rockslides on Whistler Peak"
+    },
+    "358301724": {
+      "name": "Sneaky Pete",
+      "outOfService": "Closed for the 2026–27 season after rockslides on Whistler Peak"
+    },
+    "1323298990": {
+      "name": "Stuie's Slope"
+    },
+    "1171890550": {
+      "name": "Franz's"
+    },
+    "1171902554": {
+      "name": "Garbanzo Express Chairlift Line"
+    },
+    "1284102315": {
+      "name": "Symphony Glades"
+    },
+    "1315438781": {
+      "name": "7th Heaven Express Chairlift Line"
+    },
+    "1383532838": {
+      "name": "Secret Bowl Traverse (High Side)"
+    },
+    "1482734758": null,
+    "1173097991": {
+      "name": "Everglades (Whistler)"
+    }
+  },
+  "backcountry": {
+    "48303778": null,
+    "89382670": null,
+    "369438034": null,
+    "1236673519": null,
+    "93282788": null,
+    "300167654": null,
+    "369401889": null,
+    "369401898": null,
+    "369401906": null,
+    "1165666440": {
+      "accessLabel": "Inside the ski area · Not on the resort’s trail list"
+    },
+    "1165666441": {
+      "accessLabel": "Inside the ski area · Not on the resort’s trail list"
+    },
+    "1165666442": {
+      "accessLabel": "Inside the ski area · Not on the resort’s trail list"
+    },
+    "1165666444": {
+      "accessLabel": "Inside the ski area · Not on the resort’s trail list"
+    },
+    "1166014968": {
+      "accessLabel": "Inside the ski area · Not on the resort’s trail list"
+    },
+    "1166014969": {
+      "accessLabel": "Inside the ski area · Not on the resort’s trail list"
+    },
+    "1166014970": {
+      "accessLabel": "Inside the ski area · Not on the resort’s trail list"
+    },
+    "1166014971": {
+      "accessLabel": "Inside the ski area · Not on the resort’s trail list"
+    },
+    "1166216592": {
+      "accessLabel": "Inside the ski area · Not on the resort’s trail list"
+    },
+    "1166216601": {
+      "accessLabel": "Inside the ski area · Not on the resort’s trail list"
+    },
+    "1167351959": {
+      "accessLabel": "Inside the ski area · Not on the resort’s trail list"
+    },
+    "1167540640": {
+      "accessLabel": "Inside the ski area · Not on the resort’s trail list"
+    },
+    "1167734538": {
+      "accessLabel": "Inside the ski area · Not on the resort’s trail list"
+    },
+    "1167852426": {
+      "accessLabel": "Inside the ski area · Not on the resort’s trail list"
+    },
+    "1173817557": {
+      "accessLabel": "Inside the ski area · Not on the resort’s trail list"
+    },
+    "1173817560": {
+      "accessLabel": "Inside the ski area · Not on the resort’s trail list"
+    },
+    "1174287410": {
+      "accessLabel": "Inside the ski area · Not on the resort’s trail list"
+    },
+    "1250603183": {
+      "accessLabel": "Inside the ski area · Not on the resort’s trail list"
+    },
+    "1286255434": {
+      "accessLabel": "Inside the ski area · Not on the resort’s trail list"
+    },
+    "1482734758": null,
+    "1174175613": {
+      "name": "The Coffin",
+      "accessLabel": "Closed for the 2026–27 season after rockslides"
+    },
+    "292816606": {
+      "accessLabel": "Outside the ski area · No patrol or avalanche control"
+    }
+  },
+  "lodges": {
+    "50677441": null,
+    "50906866": null,
+    "151613604": null,
+    "151613605": null,
+    "50909775": {
+      "name": "Roundhouse Lodge",
+      "description": "On Whistler, at the top of the Whistler Village Gondola.",
+      "url": "https://www.whistlerblackcomb.com/"
+    },
+    "159368636": {
+      "name": "Rendezvous Lodge",
+      "description": "On Blackcomb, beside the Peak 2 Peak Gondola.",
+      "url": "https://www.whistlerblackcomb.com/"
+    },
+    "50680614": {
+      "name": "Glacier Creek Lodge",
+      "description": "On Blackcomb, at the base of the Jersey Cream and Glacier Express lifts.",
+      "url": "https://www.whistlerblackcomb.com/"
+    },
+    "90784468": {
+      "name": "Crystal Hut",
+      "description": "On Blackcomb, at the top of the Crystal Ridge Express.",
+      "url": "https://www.whistlerblackcomb.com/"
+    },
+    "173161228": {
+      "name": "Horstman Hut",
+      "description": "On Blackcomb, at the top of the 7th Heaven Express.",
+      "url": "https://www.whistlerblackcomb.com/"
+    },
+    "50906787": {
+      "name": "Chic Pea",
+      "description": "On Whistler, at the top of the Garbanzo Express.",
+      "url": "https://www.whistlerblackcomb.com/"
+    },
+    "50903857": {
+      "name": "Blackcomb Daylodge",
+      "description": "At the Blackcomb base.",
+      "url": "https://www.whistlerblackcomb.com/"
+    }
+  },
+  "areas": [
+    {
+      "name": "Whistler Village",
+      "coordinates": [
+        50.11275,
+        -122.95453
+      ]
+    },
+    {
+      "name": "Creekside",
+      "coordinates": [
+        50.09367,
+        -122.98877
+      ]
+    },
+    {
+      "name": "Blackcomb Base",
+      "place": "Blackcomb Daylodge"
+    },
+    {
+      "name": "Roundhouse",
+      "place": "Roundhouse Lodge"
+    },
+    {
+      "name": "Rendezvous",
+      "place": "Rendezvous Lodge"
+    },
+    {
+      "name": "Symphony Bowl",
+      "coordinates": [
+        50.04614,
+        -122.93959
+      ]
+    },
+    {
+      "name": "7th Heaven",
+      "place": "Horstman Hut"
+    },
+    {
+      "name": "Whistler Peak",
+      "coordinates": [
+        50.05924,
+        -122.95745
+      ]
+    }
+  ],
+  "navigation": true,
+  "routes": {
+    "292816606": {
+      "name": "DOA (Down, Over, and Around)",
+      "kind": "tour"
+    }
+  },
+  "cameras": [
+    {
+      "name": "Whistler Blackcomb",
+      "icon": "peak",
+      "target": [
+        0,
+        -700
+      ],
+      "elevation_m": 1500,
+      "eye": [
+        -3950,
+        2700,
+        -6900
+      ],
+      "width_m": 10960,
+      "narrow": {
+        "scale": 1.9
+      }
+    },
+    {
+      "name": "Blackcomb Daylodge",
+      "icon": "camera",
+      "target": [
+        -1506,
+        -3743
+      ],
+      "eye": [
+        -569,
+        520,
+        -999
+      ],
+      "labels": [
+        "50903857",
+        "47941929",
+        "258644617",
+        "258644618",
+        "867166527",
+        "1525849949",
+        "1525850290",
+        "1525851044"
+      ],
+      "readout": [
+        -1595,
+        -3899
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        -1200,
+        4200
+      ],
+      "eye": [
+        -955,
+        900,
+        1157
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        1,
+        -4
+      ],
+      "eye": [
+        0,
+        10200,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 11873
+    }
+  ],
+  "radius_m": 5500,
+  "places": {
+    "1366681161": null,
+    "1609539210": null,
+    "2986113936": null,
+    "2986113939": null,
+    "2986113941": null,
+    "2986113948": null,
+    "2986239409": null,
+    "2986963284": null,
+    "2986972259": null,
+    "2986972263": null,
+    "2986983892": null,
+    "2986984343": null,
+    "2986984344": null,
+    "2987126911": null,
+    "2988613305": null,
+    "3242196234": null,
+    "3618984395": null,
+    "4071058900": null,
+    "4983718022": null,
+    "4983718023": null,
+    "6045547382": null,
+    "6327967962": null,
+    "6391781019": null,
+    "6448416315": null,
+    "7431823233": null,
+    "12079406429": null,
+    "146693953": null
+  }
+}

@@ -52,12 +52,53 @@ async function american(frame, ask) {
 const federal =
     "https://datacube.services.geo.ca/stac/api/collections/hrdem-lidar/items?",
   provincial =
-    "https://diffusion.mffp.gouv.qc.ca/Diffusion/DonneeGratuite/Foret/IMAGERIE/Produits_derives_LiDAR/Produit_derive_lidar/03-Telechargement/URL_Lidar.geojson";
+    "https://diffusion.mffp.gouv.qc.ca/Diffusion/DonneeGratuite/Foret/IMAGERIE/Produits_derives_LiDAR/Produit_derive_lidar/03-Telechargement/URL_Lidar.geojson",
+  // LidarBC keeps its sheets in one layer for each scale.
+  columbian = [5, 6].map(
+    (layer) =>
+      `https://services6.arcgis.com/ubm4tcTYICKBpist/arcgis/rest/services/LiDAR_BC_S3_Public/FeatureServer/${layer}/query?`,
+  );
+/** NRCan's 30 m ground model of all of Canada. */
+export const MRDEM = {
+  name: "NRCan MRDEM 30 m",
+  url: "https://canelevation-dem.s3.ca-central-1.amazonaws.com/mrdem-30/mrdem-30-dtm.tif",
+};
+
+/** The 1 m sheets of LidarBC, newest first. */
+async function britishColumbia(frame, ask) {
+  const query = new URLSearchParams({
+    f: "json",
+    where: "1=1",
+    geometry: frame.bounds.join(),
+    geometryType: "esriGeometryEnvelope",
+    inSR: "4326",
+    spatialRel: "esriSpatialRelIntersects",
+    outFields: "filename,year,spacing,s3Url",
+    returnGeometry: "false",
+  });
+  const answers = await Promise.all(
+    columbian.map((layer) => ask(layer + query, { timeout: 90000 })),
+  );
+  if (
+    answers.some((a) => !Array.isArray(a.features) || a.exceededTransferLimit)
+  )
+    throw new Error("Incomplete LidarBC catalog answer");
+  return answers
+    .flatMap((a) => a.features)
+    .map(({ attributes }) => attributes)
+    .filter((sheet) => parseFloat(sheet.spacing) <= 1.5)
+    .sort((a, b) => b.year - a.year)
+    .map((sheet) => ({
+      provider: "lidarbc",
+      project: sheet.filename.replace(/\.tif$/i, ""),
+      url: sheet.s3Url,
+    }));
+}
 
 /**
  * 1 m rasters for a Canadian mountain, best first: the federal mosaic, then
- * Québec's own sheets. Those hold false zeros past the sheet, so each keeps its
- * outline.
+ * those of the province. Québec's sheets hold false zeros past their edge, so
+ * each keeps its outline.
  */
 export async function lidarSources(frame, { state }, ask = json) {
   const query = new URLSearchParams({ bbox: frame.bounds.join(), limit: 100 });
@@ -77,6 +118,8 @@ export async function lidarSources(frame, { state }, ask = json) {
       project: id,
       url: assets.dtm.href,
     }));
+  if (state === "British Columbia")
+    return [...found, ...(await britishColumbia(frame, ask))];
   if (state !== "Québec") return found;
   const [west, south, east, north] = frame.bounds;
   const { features: sheets } = await ask(provincial, { timeout: 180000 });
@@ -104,7 +147,7 @@ export async function lidarSources(frame, { state }, ask = json) {
 }
 
 /** Every elevation source for the frame, best first. */
-export async function elevationSources(frame, config) {
+export async function elevationSources(frame, config, ask = json) {
   const [west, south, east, north] = frame.bounds;
   // The analysis grid reaches a little past the frame.
   const [dx, dy] = [0.005, 0.004];
@@ -113,25 +156,26 @@ export async function elevationSources(frame, config) {
     14,
   );
   if (config.country === "CA") {
-    const found = await lidarSources(frame, config),
+    const found = await lidarSources(frame, config, ask),
       live = await Promise.all(found.map((s) => exists(s.url)));
     return {
       lidar: found.filter((_, i) => live[i]),
       dead: found.filter((_, i) => !live[i]).map((s) => s.url),
-      seamless: [],
+      seamless: [MRDEM],
       terrarium,
     };
   }
   if (config.country !== "US")
     return { lidar: [], dead: [], seamless: [], terrarium };
-  const rows = await american(frame, json);
+  const rows = await american(frame, ask);
   const seamless = [];
   for (let lat = Math.ceil(south); lat <= Math.ceil(north); lat++)
     for (let lon = Math.ceil(-east); lon <= Math.ceil(-west); lon++) {
       const cell = "n" + lat + "w" + String(lon).padStart(3, "0");
-      seamless.push(
-        `https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/13/TIFF/current/${cell}/USGS_13_${cell}.tif`,
-      );
+      seamless.push({
+        name: "USGS 1/3 arc-second",
+        url: `https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/13/TIFF/current/${cell}/USGS_13_${cell}.tif`,
+      });
     }
   return { ...(await pickRasters(rows)), seamless, terrarium };
 }

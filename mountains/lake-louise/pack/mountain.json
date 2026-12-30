@@ -1,0 +1,292 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "lake-louise-alberta",
+  "slug": "lake-louise",
+  "name": "Lake Louise Ski Area",
+  "region": "Canadian Rockies",
+  "state": "Alberta",
+  "country": "CA",
+  "website": "https://www.skilouise.com/",
+  "center": [
+    51.4555,
+    -116.1325
+  ],
+  "bounds": [
+    -116.19005,
+    51.41955,
+    -116.07495,
+    51.49145
+  ],
+  "timezone": "America/Edmonton",
+  "projection": {
+    "origin": [
+      51.4555,
+      -116.1325
+    ],
+    "metersPerDegree": [
+      111258,
+      69508.1
+    ]
+  },
+  "radius_m": 4000,
+  "elevation": {
+    "summit_m": 2643,
+    "base_m": 1649
+  },
+  "stats": {
+    "lifts": 13,
+    "trails": 172,
+    "vertical_m": 994,
+    "trailLength_km": 108.8,
+    "easy": 26,
+    "intermediate": 30,
+    "advanced": 79,
+    "expert": 35,
+    "glades": 0,
+    "lit": 0,
+    "longestRun_m": 4106
+  },
+  "nightSkiing": {
+    "available": null
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 801,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 2048,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 801,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 30,
+      "cliffs": false,
+      "lidarShare": 0
+    },
+    "navigation": {
+      "file": "navigation.bin",
+      "size": 801,
+      "type": "uint8",
+      "planes": 2
+    }
+  },
+  "areas": [
+    {
+      "name": "Main Base",
+      "point": [
+        -2069,
+        1476
+      ]
+    },
+    {
+      "name": "Summit",
+      "point": [
+        -571,
+        -1259
+      ]
+    },
+    {
+      "name": "Top of the World",
+      "point": [
+        -197,
+        -749
+      ]
+    },
+    {
+      "name": "Back Bowls",
+      "point": [
+        69,
+        -556
+      ]
+    },
+    {
+      "name": "Ptarmigan",
+      "point": [
+        536,
+        138
+      ]
+    },
+    {
+      "name": "Temple",
+      "point": [
+        1313,
+        605
+      ]
+    },
+    {
+      "name": "Larch",
+      "point": [
+        1832,
+        2050
+      ]
+    },
+    {
+      "name": "Richardson’s Ridge",
+      "point": [
+        1203,
+        -1292
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Lake Louise Ski Area",
+      "icon": "peak",
+      "target": [
+        -33,
+        113
+      ],
+      "elevation_m": 2265,
+      "eye": [
+        -2315,
+        1612,
+        4656
+      ],
+      "width_m": 5664
+    },
+    {
+      "name": "Lodge of the Ten Peaks",
+      "icon": "camera",
+      "target": [
+        -1989,
+        1315
+      ],
+      "eye": [
+        -512,
+        520,
+        1030
+      ],
+      "labels": [
+        "262074706",
+        "4412028",
+        "23259584",
+        "258181309",
+        "474516938",
+        "883604038",
+        "1326513050"
+      ],
+      "readout": [
+        -2069,
+        1476
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        2200,
+        1200
+      ],
+      "eye": [
+        -1134,
+        900,
+        982
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        -2,
+        -4
+      ],
+      "eye": [
+        0,
+        9442,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 6136
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        51.46719,
+        -116.14086
+      ],
+      "elevation_m": 2643
+    },
+    "base": {
+      "coordinates": [
+        51.44157,
+        -116.16071
+      ],
+      "elevation_m": 1649
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Ground from NRCan MRDEM-30. Contains information licensed under the Open Government Licence – Canada",
+      "url": "https://open.canada.ca/data/en/dataset/18752265-bda3-498c-a4ba-9dfe68cb98da",
+      "license": "OGL-Canada-2.0"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS",
+      "url": "https://registry.opendata.aws/terrain-tiles/"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimates. Data Source: Environment and Climate Change Canada and NAV CANADA",
+      "url": "https://eccc-msc.github.io/open-data/en/licence/",
+      "license": "ECCC Data Services End-use Licence"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-29T23:42:01.592Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-29T23:40:51Z",
+    "elevation": [
+      "NRCan MRDEM 30 m 100%"
+    ],
+    "warnings": [
+      "1 m lidar covers 0% of the map, so all cliff flags are missing"
+    ]
+  },
+  "backcountry": {
+    "available": true,
+    "because": [
+      "a continuous slope of 652 m and 102 ha off the runs"
+    ]
+  },
+  "files": {
+    "weather": "weather.json",
+    "navigation": "navigation.json"
+  }
+}

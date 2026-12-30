@@ -1,0 +1,83 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Lake Louise Ski Area",
+  "slug": "lake-louise",
+  "region": "Canadian Rockies",
+  "state": "Alberta",
+  "country": "CA",
+  "center": [
+    51.4555,
+    -116.1325
+  ],
+  "website": "https://www.skilouise.com/",
+  "lodges": {
+    "262074706": {
+      "name": "Lodge of the Ten Peaks",
+      "description": "At the base, joined to the Whiskey Jack Lodge.",
+      "url": "https://www.skilouise.com/"
+    },
+    "392103358": {
+      "name": "Temple Lodge",
+      "description": "At the base of the Larch and Ptarmigan lifts.",
+      "url": "https://www.skilouise.com/"
+    },
+    "392103362": {
+      "name": "Whitehorn Bistro",
+      "description": "At mid-mountain, near the top of the Glacier Express.",
+      "url": "https://www.skilouise.com/"
+    }
+  },
+  "areas": [
+    {
+      "name": "Main Base",
+      "place": "Lodge of the Ten Peaks"
+    },
+    {
+      "name": "Summit",
+      "coordinates": [
+        51.46682,
+        -116.14072
+      ]
+    },
+    {
+      "name": "Top of the World",
+      "coordinates": [
+        51.46223,
+        -116.13534
+      ]
+    },
+    {
+      "name": "Back Bowls",
+      "coordinates": [
+        51.4605,
+        -116.13151
+      ]
+    },
+    {
+      "name": "Ptarmigan",
+      "coordinates": [
+        51.45426,
+        -116.12479
+      ]
+    },
+    {
+      "name": "Temple",
+      "place": "Temple Lodge"
+    },
+    {
+      "name": "Larch",
+      "coordinates": [
+        51.43707,
+        -116.10614
+      ]
+    },
+    {
+      "name": "Richardson’s Ridge",
+      "coordinates": [
+        51.46711,
+        -116.11519
+      ]
+    }
+  ],
+  "navigation": true
+}

@@ -1,0 +1,94 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Sun Peaks Resort",
+  "slug": "sun-peaks",
+  "region": "Thompson Okanagan",
+  "state": "British Columbia",
+  "country": "CA",
+  "center": [
+    50.8865,
+    -119.885
+  ],
+  "timezone": "America/Vancouver",
+  "website": "https://www.sunpeaksresort.com/",
+  "lifts": {
+    "258228923": null
+  },
+  "lodges": {
+    "1482080988": {
+      "name": "Burfield Base Lodge",
+      "description": "At the base of the Burfield Chairlift.",
+      "url": "https://www.sunpeaksresort.com/"
+    },
+    "85736406": {
+      "name": "Village Day Lodge",
+      "description": "In the village, near the Sunburst Express.",
+      "url": "https://www.sunpeaksresort.com/"
+    },
+    "171916272": {
+      "name": "Sunburst Lodge",
+      "description": "At the top of the Sunburst Express.",
+      "url": "https://www.sunpeaksresort.com/"
+    },
+    "1175512742": {
+      "name": "Umbrella Cafe",
+      "description": "Near the base of the Morrisey Express.",
+      "url": "https://www.sunpeaksresort.com/"
+    }
+  },
+  "areas": [
+    {
+      "name": "Sun Peaks Village",
+      "place": "Village Day Lodge"
+    },
+    {
+      "name": "Sunburst",
+      "place": "Sunburst Lodge"
+    },
+    {
+      "name": "Mount Tod",
+      "coordinates": [
+        50.90063,
+        -119.92048
+      ]
+    },
+    {
+      "name": "West Bowl",
+      "coordinates": [
+        50.90508,
+        -119.92612
+      ]
+    },
+    {
+      "name": "Sundance",
+      "coordinates": [
+        50.90218,
+        -119.87959
+      ]
+    },
+    {
+      "name": "Mount Morrisey",
+      "coordinates": [
+        50.86755,
+        -119.8848
+      ]
+    },
+    {
+      "name": "Orient Ridge",
+      "coordinates": [
+        50.89089,
+        -119.865
+      ]
+    },
+    {
+      "name": "Burfield Base",
+      "place": "Burfield Base Lodge"
+    }
+  ],
+  "navigation": true,
+  "trails": {
+    "1178193508": {
+      "name": "Bushwacker Glades"
+    }
+  }
+}

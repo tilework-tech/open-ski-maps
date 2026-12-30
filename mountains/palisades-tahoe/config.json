@@ -1,0 +1,104 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Palisades Tahoe",
+  "slug": "palisades-tahoe",
+  "region": "Sierra Nevada",
+  "state": "California",
+  "country": "US",
+  "center": [
+    39.18,
+    -120.252
+  ],
+  "bbox": [
+    -120.302,
+    39.137,
+    -120.208,
+    39.222
+  ],
+  "website": "https://www.palisadestahoe.com/",
+  "lodges": {
+    "151683990": null,
+    "81601781": {
+      "name": "Gold Coast Lodge",
+      "description": "In Olympic Valley, at the top of the Funitel.",
+      "url": "https://www.palisadestahoe.com/"
+    },
+    "81601784": {
+      "name": "High Camp",
+      "description": "In Olympic Valley, at the top of the Aerial Tram.",
+      "url": "https://www.palisadestahoe.com/"
+    },
+    "452732179": {
+      "name": "Alpine Lodge",
+      "description": "At the Alpine Meadows base, beside the Base to Base Gondola.",
+      "url": "https://www.palisadestahoe.com/"
+    },
+    "31484774": {
+      "name": "The Chalet",
+      "description": "At mid-mountain in Alpine Meadows.",
+      "url": "https://www.palisadestahoe.com/"
+    }
+  },
+  "areas": [
+    {
+      "name": "Olympic Valley",
+      "coordinates": [
+        39.19582,
+        -120.23559
+      ]
+    },
+    {
+      "name": "Alpine Meadows",
+      "place": "Alpine Lodge"
+    },
+    {
+      "name": "High Camp",
+      "place": "High Camp"
+    },
+    {
+      "name": "Gold Coast",
+      "place": "Gold Coast Lodge"
+    },
+    {
+      "name": "KT-22",
+      "coordinates": [
+        39.18313,
+        -120.2422
+      ]
+    },
+    {
+      "name": "Granite Chief",
+      "coordinates": [
+        39.19688,
+        -120.28283
+      ]
+    },
+    {
+      "name": "Ward Peak",
+      "coordinates": [
+        39.15078,
+        -120.24822
+      ]
+    },
+    {
+      "name": "Sherwood",
+      "coordinates": [
+        39.14976,
+        -120.23676
+      ]
+    }
+  ],
+  "weather": {
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/STO/88,88/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KTRK/observations?limit=240",
+      "label": "NWS STO and Truckee Tahoe Airport"
+    }
+  },
+  "navigation": true,
+  "lifts": {
+    "847810336": {
+      "transfer": true
+    }
+  }
+}

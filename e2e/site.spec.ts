@@ -35,6 +35,8 @@ const regions = [
   ['Nova Scotia', 'NS'],
   ['Prince Edward Island', 'PE'],
   ['Newfoundland and Labrador', 'NL'],
+  ['Alberta', 'AB'],
+  ['British Columbia', 'BC'],
 ] as const
 
 // The weather services answer from here, so that the tests need no network and stay polite.

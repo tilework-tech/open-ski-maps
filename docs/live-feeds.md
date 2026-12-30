@@ -114,7 +114,7 @@ Checked 2026-12-29.
 
 ### Allowed and wired
 
-151 mapped mountains.
+155 mapped mountains.
 
 | Provider | Mountains | Basis | Terms | Ask |
 | --- | --- | --- | --- | --- |
@@ -195,7 +195,7 @@ Checked 2026-12-29.
 | Poley Mountain | poley-mountain | robots.txt allows the page. The site publishes no website terms. | None found | [Contact](https://www.poleymountain.com/contact-us/) |
 | Ski Wentworth | ski-wentworth | robots.txt allows the page. The site publishes no website terms. | None found | [Contact](https://www.skiwentworth.ca/contact-us-group) |
 | Sugarloaf Provincial Park | sugarloaf-provincial-park | robots.txt allows the page. The site publishes no website terms. | None found | [Contact](https://parcsugarloafpark.ca/contact/) |
-| Vail Resorts (Epic) | attitash, beaver-creek, big-boulder-ski-resort-area, boston-mills, brandywine, breckenridge, crotched-mountain, hidden-valley, hunter-mountain, jack-frost, keystone, laurel-mountain, liberty, mount-snow, mount-sunapee, okemo, park-city, roundtop, seven-springs, stowe, vail, whitetail, wildcat | The report page is public and robots.txt allows it. The website terms restrict automated reading or reuse. Only facts and a short, credited excerpt are kept. | [Terms](https://www.epicpass.com/policies) | [Contact](https://www.vailresorts.com/) |
+| Vail Resorts (Epic) | attitash, beaver-creek, big-boulder-ski-resort-area, boston-mills, brandywine, breckenridge, crotched-mountain, heavenly, hidden-valley, hunter-mountain, jack-frost, keystone, laurel-mountain, liberty, mount-snow, mount-sunapee, okemo, park-city, roundtop, seven-springs, stowe, vail, whistler-blackcomb, whitetail, wildcat | The report page is public and robots.txt allows it. The website terms restrict automated reading or reuse. Only facts and a short, credited excerpt are kept. | [Terms](https://www.epicpass.com/policies) | [Contact](https://www.vailresorts.com/) |
 | Alterra Mountain Company (Ikon) | deer-valley, mammoth-mountain, steamboat, winter-park | Mammoth, Deer Valley, Steamboat and Winter Park publish public reports through Mountain Powder. The feeds require no key and robots.txt allows them. The website terms restrict automated reading or reuse. | [Terms](https://www.alterramtn.co/en/terms-of-use) | [Contact](https://www.alterramtnco.com/) |
 | Mt. Bachelor (POWDR) | mt-bachelor | The report page offers these addresses to programs. The website terms restrict automated reading. Only facts are kept. | [Terms](https://www.powdr.com/terms/) | [Contact](https://www.mtbachelor.com/culture/community/contact-us/) |
 | Boyne Resorts | big-sky, loon, pleasant-mountain, sugarloaf, sunday-river | The report page is public and robots.txt allows it. The website terms restrict automated reading or reuse. Only facts and a short, credited excerpt are kept. | [Terms](https://www.boyneresorts.com/terms-and-conditions) | [Contact](https://www.boyneresorts.com/) |
@@ -230,6 +230,8 @@ Checked 2026-12-29.
 | Kissing Bridge | kissing-bridge | The report page is public and robots.txt allows it. The website terms restrict automated reading or reuse. Only facts and a short, credited excerpt are kept. | None found | [Contact](https://www.kissingbridge.com/contact) |
 | Jackson Hole Mountain Resort | jackson-hole | The report page is public and robots.txt allows it. The website terms restrict automated reading or reuse. Only facts and a short, credited excerpt are kept. | [Terms](https://www.jacksonhole.com/terms-and-conditions) | [Contact](https://www.jacksonhole.com/contact) |
 | Telluride Ski Resort | telluride | The public snow report lists lift and trail status. Robots.txt allows the page. No separate website terms were linked. | None found | [Contact](https://tellurideskiresort.com/contact/) |
+| Banff Sunshine Village | banff-sunshine | robots.txt allows the page. The published terms do not limit automated reading or reuse of the report. | [Terms](https://www.skibanff.com/safety-policies/resort-policies) | [Contact](https://www.skibanff.com/the-mountain/about/contact-us) |
+| Sun Peaks Resort | sun-peaks | robots.txt allows the page. The published terms do not limit automated reading or reuse of the report. | [Terms](https://www.sunpeaksresort.com/terms-of-use) | [Contact](https://www.sunpeaksresort.com/contact-us) |
 | Snowbird | snowbird | The report page offers these addresses to programs. The website terms restrict automated reading. Only facts are kept. | [Terms](https://www.powdr.com/terms/) | [Contact](https://www.snowbird.com/contact/) |
 | Powder Mountain Ski Resort | powder-mountain | The public mountain report displays lift and trail status without a login. Only facts are kept. The website terms restrict reuse. | [Terms](https://powdermountain.com/termsofuse) | [Contact](https://powdermountain.com/contact) |
 | Snowbasin Resort | snowbasin | The public mountain report displays lift and trail status without a login. Only facts are kept. | None found | [Contact](https://www.snowbasin.com/about/contact-us/) |
@@ -237,18 +239,18 @@ Checked 2026-12-29.
 
 ### Allowed only with a key or an agreement
 
-2 mapped mountains.
+3 mapped mountains.
 
 | Provider | Mountains | Basis | Terms | Ask |
 | --- | --- | --- | --- | --- |
-| Alterra Mountain Company, keyed reports | blue-mountain, sugarbush | The page loads its status by script from a feed service, and names no address there that answers without a key. | [Terms](https://www.alterramtn.co/en/terms-of-use) | [Contact](https://www.alterramtnco.com/) |
+| Alterra Mountain Company, keyed reports | blue-mountain, palisades-tahoe, sugarbush | The page loads its status by script from a feed service, and names no address there that answers without a key. | [Terms](https://www.alterramtn.co/en/terms-of-use) | [Contact](https://www.alterramtnco.com/) |
 | SnoCountry | – | The feed needs a key and an agreement. Ski Maine and others take their reports from it. | [Terms](https://snocountry.com/privacy-policy-terms) | [Contact](https://snocountry.com/) |
 | OpenSnow | – | Terms prohibit automated access. A data licence is available. | [Terms](https://support.opensnow.com/legal/terms) | [Contact](https://support.opensnow.com/legal/partnerships) |
 | Lumiplan (Skiplan) | – | Runs the status systems of many resorts. Its terms allow personal use only. | [Terms](https://www.lumiplan.com/mentions-legales) | [Contact](https://www.lumiplan.com/) |
 
 ### Blocked by robots.txt, a firewall or a challenge
 
-28 mapped mountains.
+29 mapped mountains.
 
 | Provider | Mountains | Basis | Terms | Ask |
 | --- | --- | --- | --- | --- |
@@ -271,6 +273,7 @@ Checked 2026-12-29.
 | Georgian Peaks Club | georgian-peaks-club | The website refuses an identified program. (403 for robots.txt) | None found | [Contact](https://www.georgianpeaks.com/) |
 | Osler Bluff Ski Club | osler-bluff-ski-club | The website refuses an identified program. (403 for robots.txt) | None found | [Contact](https://www.oslerbluff.com/) |
 | Mount Southington Ski Area | mount-southington | robots.txt answers with an error, so its rules are unknown. | None found | [Contact](https://mountsouthington.com/) |
+| Lake Louise Ski Area | lake-louise | The status host answers for robots.txt with its own web page, so its rules are unknown. | None found | [Contact](https://www.skilouise.com/contact-us/) |
 | Station touristique Baie-des-Sables | station-touristique-baie-des-sables | The website certificate has expired, so robots.txt cannot be read. | None found | [Contact](https://www.baiedessables.com/) |
 | Mount Jefferson Ski Area | mount-jefferson | Only a Facebook page, and its robots.txt disallows programs. | None found | [Contact](https://www.facebook.com/profile.php?id=100063549221774) |
 | Red Hill Outing Club | red-hill-outing-club | Only a Facebook page, and its robots.txt disallows programs. | None found | [Contact](https://www.facebook.com/p/Red-Hill-Ski-Club-100064893004127/) |

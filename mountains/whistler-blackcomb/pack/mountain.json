@@ -1,0 +1,331 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "whistler-blackcomb-british-columbia",
+  "slug": "whistler-blackcomb",
+  "name": "Whistler Blackcomb",
+  "region": "Coast Mountains",
+  "state": "British Columbia",
+  "country": "CA",
+  "website": "https://www.whistlerblackcomb.com/",
+  "center": [
+    50.0807,
+    -122.9262
+  ],
+  "bounds": [
+    -123.00304,
+    50.03125,
+    -122.84936,
+    50.13015
+  ],
+  "timezone": "America/Vancouver",
+  "projection": {
+    "origin": [
+      50.0807,
+      -122.9262
+    ],
+    "metersPerDegree": [
+      111231.7,
+      71575.7
+    ]
+  },
+  "radius_m": 5500,
+  "elevation": {
+    "summit_m": 2339,
+    "base_m": 650
+  },
+  "stats": {
+    "lifts": 35,
+    "trails": 710,
+    "vertical_m": 1689,
+    "trailLength_km": 352.1,
+    "easy": 167,
+    "intermediate": 211,
+    "advanced": 223,
+    "expert": 96,
+    "glades": 51,
+    "lit": 0,
+    "longestRun_m": 4647
+  },
+  "nightSkiing": {
+    "available": null
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 1101,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 2816,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 1101,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 30,
+      "cliffs": false,
+      "lidarShare": 0.0884
+    },
+    "navigation": {
+      "file": "navigation.bin",
+      "size": 1101,
+      "type": "uint8",
+      "planes": 2
+    }
+  },
+  "areas": [
+    {
+      "name": "Whistler Village",
+      "point": [
+        -2028,
+        -3565
+      ]
+    },
+    {
+      "name": "Creekside",
+      "point": [
+        -4478,
+        -1443
+      ]
+    },
+    {
+      "name": "Blackcomb Base",
+      "point": [
+        -1595,
+        -3899
+      ]
+    },
+    {
+      "name": "Roundhouse",
+      "point": [
+        -1452,
+        1222
+      ]
+    },
+    {
+      "name": "Rendezvous",
+      "point": [
+        1769,
+        -1749
+      ]
+    },
+    {
+      "name": "Symphony Bowl",
+      "point": [
+        -958,
+        3844
+      ]
+    },
+    {
+      "name": "7th Heaven",
+      "point": [
+        2987,
+        -1242
+      ]
+    },
+    {
+      "name": "Whistler Peak",
+      "point": [
+        -2237,
+        2387
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Whistler Blackcomb",
+      "icon": "peak",
+      "target": [
+        0,
+        -700
+      ],
+      "elevation_m": 1500,
+      "eye": [
+        -3950,
+        2700,
+        -6900
+      ],
+      "width_m": 10960,
+      "narrow": {
+        "scale": 1.9
+      }
+    },
+    {
+      "name": "Blackcomb Daylodge",
+      "icon": "camera",
+      "target": [
+        -1506,
+        -3743
+      ],
+      "eye": [
+        -569,
+        520,
+        -999
+      ],
+      "labels": [
+        "50903857",
+        "47941929",
+        "258644617",
+        "258644618",
+        "867166527",
+        "1525849949",
+        "1525850290",
+        "1525851044"
+      ],
+      "readout": [
+        -1595,
+        -3899
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        -1200,
+        4200
+      ],
+      "eye": [
+        -955,
+        900,
+        1157
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        1,
+        -4
+      ],
+      "eye": [
+        0,
+        10200,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 11873
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        50.10333,
+        -122.86153
+      ],
+      "elevation_m": 2339
+    },
+    "base": {
+      "coordinates": [
+        50.0951,
+        -122.98907
+      ],
+      "elevation_m": 650
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Lidar from NRCan HRDEM. Contains information licensed under the Open Government Licence – Canada",
+      "url": "https://open.canada.ca/data/dataset/957782bf-847c-4644-a757-e383c0057995",
+      "license": "OGL-Canada-2.0"
+    },
+    {
+      "text": "Lidar from LidarBC. Contains information licensed under the Open Government Licence – British Columbia",
+      "url": "https://lidar.gov.bc.ca/",
+      "license": "OGL-BC-2.0"
+    },
+    {
+      "text": "Ground from NRCan MRDEM-30. Contains information licensed under the Open Government Licence – Canada",
+      "url": "https://open.canada.ca/data/en/dataset/18752265-bda3-498c-a4ba-9dfe68cb98da",
+      "license": "OGL-Canada-2.0"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS",
+      "url": "https://registry.opendata.aws/terrain-tiles/"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimates. Data Source: Environment and Climate Change Canada and NAV CANADA",
+      "url": "https://eccc-msc.github.io/open-data/en/licence/",
+      "license": "ECCC Data Services End-use Licence"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-29T23:40:39.522Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-29T23:38:51Z",
+    "elevation": [
+      "BC-Squamish_2016-1m 9%",
+      "bc_092j005_xl1m_utm10_170601 0%",
+      "bc_092j006_xl1m_utm10_170601 0%",
+      "bc_092j016_xl1m_utm10_170601 0%",
+      "NRCan MRDEM 30 m 91%"
+    ],
+    "warnings": [
+      "Freeride run 1165666440 (Chainsaw Ridge) went to backcountry. Review it, then set trails.1165666440.difficulty or formerWays",
+      "Freeride run 1165666441 (False Face) went to backcountry. Review it, then set trails.1165666441.difficulty or formerWays",
+      "Freeride run 1165666442 (Hawaii 5-0) went to backcountry. Review it, then set trails.1165666442.difficulty or formerWays",
+      "Freeride run 1165666444 (Sunrise Chute) went to backcountry. Review it, then set trails.1165666444.difficulty or formerWays",
+      "Freeride run 1166014968 (Bushrat) went to backcountry. Review it, then set trails.1166014968.difficulty or formerWays",
+      "Freeride run 1166014969 (Bushrat Shoulder) went to backcountry. Review it, then set trails.1166014969.difficulty or formerWays",
+      "Freeride run 1166014970 (Whiplash) went to backcountry. Review it, then set trails.1166014970.difficulty or formerWays",
+      "Freeride run 1166014971 (Bushwip) went to backcountry. Review it, then set trails.1166014971.difficulty or formerWays",
+      "Freeride run 1166216592 (Purple Haze) went to backcountry. Review it, then set trails.1166216592.difficulty or formerWays",
+      "Freeride run 1166216601 (The Curl / Lone Pine) went to backcountry. Review it, then set trails.1166216601.difficulty or formerWays",
+      "Freeride run 1167351959 (CBC Trees) went to backcountry. Review it, then set trails.1167351959.difficulty or formerWays",
+      "Freeride run 1167540640 (Fraggle Rock) went to backcountry. Review it, then set trails.1167540640.difficulty or formerWays",
+      "Freeride run 1167734538 (Wild Thing) went to backcountry. Review it, then set trails.1167734538.difficulty or formerWays",
+      "Freeride run 1167852426 (Bad Attitude) went to backcountry. Review it, then set trails.1167852426.difficulty or formerWays",
+      "Freeride run 1173817557 (Flute Chutes) went to backcountry. Review it, then set trails.1173817557.difficulty or formerWays",
+      "Freeride run 1173817560 (Flute Chutes) went to backcountry. Review it, then set trails.1173817560.difficulty or formerWays",
+      "Freeride run 1174175613 (The Coffin (CLOSED FOR 2027)) went to backcountry. Review it, then set trails.1174175613.difficulty or formerWays",
+      "Freeride run 1174287410 (Air Jordan Drop) went to backcountry. Review it, then set trails.1174287410.difficulty or formerWays",
+      "Freeride run 1250603183 (Lit Champs Glades) went to backcountry. Review it, then set trails.1250603183.difficulty or formerWays",
+      "Freeride run 1286255434 (Teetering) went to backcountry. Review it, then set trails.1286255434.difficulty or formerWays",
+      "1 m lidar covers 9% of the map, so all cliff flags are missing"
+    ]
+  },
+  "backcountry": {
+    "available": true,
+    "because": [
+      "4 mapped ski routes, up to 394 m of descent",
+      "a continuous slope of 1210 m and 896 ha off the runs"
+    ]
+  },
+  "files": {
+    "weather": "weather.json",
+    "navigation": "navigation.json"
+  }
+}

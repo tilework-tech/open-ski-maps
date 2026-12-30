@@ -326,8 +326,16 @@ export function buildLayers({
 
   for (const e of ways.values()) {
     if (!isLift(e, config) || !member.has(e)) continue;
-    const t = e.tags,
-      path = line(e.geometry);
+    const t = e.tags;
+    let path = line(e.geometry);
+    // Some surface lifts are drawn as the loop of their rope. Keep the way up.
+    if (
+      /^(platter|t-bar|j-bar|rope_tow|drag_lift)$/.test(t.aerialway) &&
+      same(path[0], path.at(-1))
+    ) {
+      const reach = path.map((p) => distance(path[0], p));
+      path = path.slice(0, reach.indexOf(Math.max(...reach)) + 1);
+    }
     // Cabin rails inside a station are tagged like lifts.
     if (t.aerialway !== "magic_carpet" && distance(path[0], path.at(-1)) < 40)
       continue;
@@ -376,7 +384,10 @@ export function buildLayers({
       feature.seats >= 6 ||
       undefined;
     feature.name ||= liftNames[feature.archetype] ?? "Chairlift";
-    const { length_m, drop_m } = profile(path);
+    const { length_m } = profile(path);
+    // From the lower station to the highest point. A cable can cross a valley.
+    const heights = path.map((p) => elevation(...p)),
+      rise = Math.max(...heights) - Math.min(heights[0], heights.at(-1));
     const speed =
       feature.archetype === "carpet"
         ? 0.7
@@ -391,7 +402,7 @@ export function buildLayers({
     lifts.push(
       omit({
         ...feature,
-        rise_m: drop_m,
+        rise_m: Math.round(rise),
         minutes: +(minutes ?? length_m / (60 * speed)).toFixed(1),
         estimated: minutes ? undefined : true,
       }),
@@ -693,13 +704,16 @@ export function buildLayers({
     }
 
   const lodgeAt = (point) => lodges.some((l) => distance(l.point, point) < 20);
-  const buildings = footprints.map(({ e, path, point }) =>
-    omit({
-      name: e.tags.name,
-      height_m: lodgeAt(point) ? 22 : undefined,
-      path: simplify(path, 0.7),
-    }),
-  );
+  // Towns can hold thousands of houses, and each costs the viewer memory.
+  const buildings = footprints
+    .filter(({ point }) => toResort(point) < 1000)
+    .map(({ e, path, point }) =>
+      omit({
+        name: e.tags.name,
+        height_m: lodgeAt(point) ? 22 : undefined,
+        path: simplify(path, 0.7),
+      }),
+    );
 
   const water = [];
   for (const e of elements) {
