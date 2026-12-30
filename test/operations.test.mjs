@@ -35,7 +35,7 @@ const everything = ({ ops, find }) =>
       ops.closed(find(id), previous),
       ops.reported(find(id), previous),
       ops.wait(find(id), previous),
-      ops.groomReport(find(id), previous),
+      ops.groomingList(previous) ?? null,
     ]),
   }));
 
@@ -269,15 +269,6 @@ test("history from another day, or without a usable report, is left out", () => 
     assert.equal(use(live({ previousDay })), true);
     assert.equal(ops.known(true), false, JSON.stringify(previousDay));
   }
-});
-test("grooming is yes, no or not reported", () => {
-  const { ops, find, use } = open({ operations: undefined });
-  use(live());
-  assert.equal(ops.groomReport(find("t2"), false), null);
-  const today = { ...live().today, groomedTrails: ["t2"] };
-  use(live({ today, fetchedAt: "2026-12-27T17:10:00Z" }));
-  assert.equal(ops.groomReport(find("t2"), false), true);
-  assert.equal(ops.groomReport(find("t3"), false), false);
 });
 test("a snow report is read in centimeters, and keeps only plausible numbers", () => {
   const { ops, use } = open({ operations: undefined });

@@ -6,6 +6,8 @@ import { icon, skyIcon } from "./icons.js";
 
 const ESTIMATE = `Estimate from the mapped runs, counted as ${RUN_WIDTH} m wide, without the bowls and woods between them. No acres are reported for this day.`;
 
+const GROOMED = "Runs that the resort’s report lists as groomed.";
+
 const CAVEAT =
   "A cue from the weather alone, not a look at the snow. It does not know about grooming, snowmaking or skier traffic.";
 
@@ -259,7 +261,10 @@ export function weatherReport({
   }
   function stats() {
     const [trails, lifts] = counts(),
-      ground = acres(trails);
+      ground = acres(trails),
+      groomed = pack.trails.filter(
+        (f) => ops.grooming(f, state.previous) === "reported",
+      ).length;
     const tiles = [
       ...[trails, lifts]
         .filter(({ all }) => all)
@@ -272,6 +277,9 @@ export function weatherReport({
           ),
         ),
       ...(ground ? [tile("acres", ground)] : []),
+      ...(groomed
+        ? [tile("groomed", { of: number(groomed), title: GROOMED })]
+        : []),
     ];
     fill(
       $("#stats"),

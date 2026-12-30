@@ -74,7 +74,10 @@ function about(mountain, exaggeration, { avalanche }) {
       </p>
       <p>
         Trail colors show difficulty. Twin dark lines mark expert terrain.
-        Broken lines with small trees are glades. Enable all trail lines to see
+        Broken lines with small trees are glades. Ribs across a line mark a
+        groomed run: from the resort's report when it lists any, and else from
+        OpenStreetMap, which tells what is typical and not what was done today.
+        Enable all trail lines to see
         closed runs, faded. Amber dashes show backcountry
         features, including restricted cuts. Check access and community notes.
         <span id="statusHelp"></span> Tree spacing illustrates mapped glades and

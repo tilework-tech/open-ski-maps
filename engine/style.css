@@ -3438,9 +3438,15 @@ a[role="button"] {
 /* The mountain at a glance */
 #stats {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   gap: 6px 12px;
   margin: 2px 0 0;
+}
+/* Four numbers are two even rows. */
+#stats:where(:has(> :nth-child(4))) {
+  display: grid;
+  grid-template-columns: repeat(2, auto);
 }
 #stats b {
   display: block;
@@ -3521,4 +3527,44 @@ a[role="button"] {
     gap: 5px;
     letter-spacing: -0.2px;
   }
+}
+
+/* What is known about grooming, on the card of a run */
+#feature .groom {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 8px 0 6px;
+  line-height: 1.35;
+}
+#feature .groom:is(.reported, .typical) {
+  padding: 7px 10px;
+  border: 1px solid #ffffff2e;
+  border-radius: 9px;
+  background: #ffffff0f;
+  color: #eef2fb;
+  font-weight: 700;
+}
+#feature .groom.reported {
+  border-color: #66c7ae99;
+  background: #23766580;
+  color: #d3ffe9;
+  font-size: 14px;
+  font-weight: 800;
+}
+.groom svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+}
+#feature .groom small {
+  display: block;
+  color: #c7d1e6;
+  font: 500 11px "Manrope Variable";
+  letter-spacing: 0;
+  text-transform: none;
 }

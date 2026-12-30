@@ -3301,3 +3301,198 @@ test("a park card separates reported counts from model placement and refreshes w
   assert.match(await card.innerText(), /Closed/i);
   assert.deepEqual(errors, []);
 });
+
+/** Mounts the invented resort without a report, at 10:20 in the morning. */
+async function mountGrooming(ui) {
+  await ui.page.clock.setFixedTime("2026-12-27T15:20:00Z");
+  await ui.page.evaluate(async () => {
+    window.map = mountSkiMap(
+      document.querySelector("#host"),
+      resort({ operations: undefined }),
+    );
+    await map.ready;
+    /** Shows a report from now, with changes. */
+    window.report = (today, more) =>
+      map.operations({
+        fetchedAt: new Date().toISOString(),
+        reportedOn: "2026-12-27",
+        source: "Testberg",
+        today: { lifts: {}, closedTrails: [], unreportedTrails: [], ...today },
+        ...more,
+      });
+  });
+  return {
+    report: async (today, more) =>
+      assert.ok(
+        await ui.page.evaluate(([a, b]) => report(a, b), [today, more]),
+      ),
+    card: async (id) => {
+      await ui.page.evaluate((id) => map.select(id), id);
+      return (await ui.$("#feature").innerText()).replace(/\s+/g, " ");
+    },
+  };
+}
+for (const size of ["desktop", "phone"]) {
+  test(`every trail card says what is known about grooming, and from whom, on ${size}`, async (t) => {
+    const ui = await openPage(t, sizes[size]),
+      { report, card } = await mountGrooming(ui);
+    // Without a report, only the static map data has anything to say.
+    assert.match(await card("t2"), /typically groomed \(OpenStreetMap\)/i);
+    assert.match(await card("t2"), /map data, not a report for this day/i);
+    assert.doesNotMatch(await card("t2"), /today/i);
+    await ui.shot(`grooming card typical ${size}`);
+    assert.match(await card("t1"), /grooming not reported/i);
+    for (const id of ["t5", "tram"])
+      assert.doesNotMatch(await card(id), /groom/i);
+
+    await report({ groomedTrails: ["t1"], unreportedTrails: ["t3"] });
+    assert.match(await card("t1"), /groomed today resort report/i);
+    assert.doesNotMatch(await card("t1"), /not listed/i);
+    const box = await ui.$("#feature").boundingBox(),
+      { width, height } = sizes[size];
+    assert.ok(box.x >= 0 && box.x + box.width <= width);
+    assert.ok(box.y >= 0 && box.y + box.height <= height);
+    await ui.shot(`grooming card reported ${size}`);
+    assert.match(await card("t2"), /not listed as groomed today/i);
+    assert.doesNotMatch(await card("t2"), /typically|ungroomed/i);
+    assert.match(await card("t3"), /grooming not reported/i);
+
+    // A report from the day before does not speak for today.
+    await report({ groomedTrails: ["t1"] }, { reportedOn: "2026-12-26" });
+    assert.match(await card("t1"), /groomed on Dec 26 resort report/i);
+    assert.doesNotMatch(await card("t1"), /not listed/i);
+    assert.match(await card("t2"), /not listed as groomed on Dec 26/i);
+    for (const id of ["t1", "t2"])
+      assert.doesNotMatch(await card(id), /groomed today/i);
+
+    // A report without a date says so.
+    await report({ groomedTrails: ["t1"] }, { reportedOn: undefined });
+    assert.match(await card("t1"), /groomed today resort report, undated/i);
+
+    // Neither does today's report speak for the day before.
+    const at = "2026-12-26T17:00:00Z",
+      day = { lifts: {}, closedTrails: [], unreportedTrails: [] };
+    await report(
+      { groomedTrails: ["t1"] },
+      {
+        previousDay: {
+          date: "2026-12-26",
+          snapshots: [{ at, ...day, groomedTrails: ["t2"] }],
+        },
+      },
+    );
+    await ui.set({ previous: true });
+    assert.match(
+      await card("t2"),
+      /groomed that day resort report read that day/i,
+    );
+    assert.doesNotMatch(await card("t2"), /not listed/i);
+    assert.match(await card("t1"), /not listed as groomed that day/i);
+    assert.deepEqual(ui.errors, []);
+  });
+
+  test(`one switch finds the groomed runs from the overview on ${size}`, async (t) => {
+    const ui = await openPage(t, sizes[size]),
+      { page } = ui,
+      { report } = await mountGrooming(ui),
+      control = page.getByRole("switch", { name: "Highlight groomed runs" });
+    await ui.set({ weather: "Clear", time: "Midday" });
+    // Chrome smooths edges in another way once a canvas was read a few times,
+    // so a line does not keep its exact number of pixels.
+    const blue = async () => {
+      await ui.frames();
+      return (await ui.trace())[ink.intermediate] ?? 0;
+    };
+    /** Of the two green runs, the report lists one. */
+    const green = async () => {
+      await ui.frames();
+      return (await ui.trace())[ink.easy] ?? 0;
+    };
+    // Nothing about grooming covers the map until somebody looks into Layers.
+    assert.ok(await control.isHidden());
+    assert.match(await legend(ui), /typically groomed \(OpenStreetMap\)/i);
+    await report({ groomedTrails: ["t1"] });
+    assert.match(await legend(ui), /groomed today/i);
+    assert.doesNotMatch(await legend(ui), /typically/i);
+    await ui.shot(`grooming overview ${size}`);
+    const before = await blue(),
+      both = await green();
+    assert.ok(before > 20, "the blue run shows");
+    await ui.toggle("Highlight groomed runs");
+    assert.equal(await blue(), 0);
+    const one = await green();
+    assert.ok(one > 20 && one < both * 0.8, "only the groomed run stays");
+    await ui.shot(`grooming spotlight ${size}`);
+
+    // Faint is not closed, and the legend tells one from the other.
+    assert.match(await legend(ui), /faint = not marked as groomed/i);
+    assert.doesNotMatch(await legend(ui), /faded/i);
+    await report({ groomedTrails: ["t3"], closedTrails: ["t3"] });
+    assert.match(await legend(ui), /faded = closed/i);
+
+    // Static map data about a closed run leaves nothing to find either.
+    await report({ closedTrails: ["t2"] });
+    assert.ok((await blue()) > before / 2);
+    assert.doesNotMatch(await legend(ui), /groomed|faint/i);
+
+    // With no groomed run to find, nothing stays dim and no switch is left.
+    await report({ groomedTrails: [] });
+    assert.ok((await blue()) > before / 2);
+    assert.doesNotMatch(await legend(ui), /groomed/i);
+    await ui.click("Layers");
+    assert.ok(await control.isHidden());
+    await ui.click("Layers");
+
+    // The choice holds for the next list, and a second tap ends it.
+    await report({ groomedTrails: ["t1"] });
+    assert.equal(await blue(), 0);
+    await ui.toggle("Highlight groomed runs");
+    assert.ok((await blue()) > before / 2);
+
+    // Looking for groomed runs brings the trails back.
+    await ui.toggle("Trails");
+    assert.equal((await green()) + (await blue()), 0);
+    await ui.toggle("Highlight groomed runs");
+    assert.ok((await green()) > one / 2);
+    assert.equal(await blue(), 0);
+    assert.deepEqual(ui.errors, []);
+  });
+
+  test(`the panel counts the groomed runs of a report on ${size}`, async (t) => {
+    const ui = await openPage(t, sizes[size]),
+      { report } = await mountGrooming(ui);
+    await expandReport(ui);
+    const stats = async () =>
+      (await ui.$("#stats").innerText()).replace(/\s+/g, " ");
+    // Static map data is no count for today.
+    assert.doesNotMatch(await stats(), /groomed/i);
+    const acres = { openAcres: 13348, totalAcres: 13500 };
+    await report({
+      lifts: { cabin: { open: true } },
+      groomedTrails: ["t1", "t2", "gone"],
+      ...acres,
+    });
+    assert.match(await stats(), /\b2 groomed/i);
+    const panel = await ui.$("#conditions").boundingBox(),
+      fold = await ui.$("#fold").boundingBox();
+    const numbers = await ui.$("#stats b").all();
+    assert.equal(numbers.length, 4);
+    for (const number of numbers) {
+      const { x, y, width, height } = await number.boundingBox();
+      assert.ok(x >= panel.x && x + width <= panel.x + panel.width);
+      assert.ok(
+        x + width <= fold.x ||
+          y >= fold.y + fold.height ||
+          y + height <= fold.y,
+      );
+    }
+    await ui.shot(`grooming stats ${size}`);
+    // Folded, a phone keeps its one line.
+    await ui.$("#fold").click();
+    assert.equal(await ui.$("#stats").isVisible(), size === "desktop");
+    await expandReport(ui);
+    await report({ groomedTrails: [], ...acres });
+    assert.doesNotMatch(await stats(), /groomed/i);
+    assert.deepEqual(ui.errors, []);
+  });
+}

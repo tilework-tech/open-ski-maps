@@ -178,6 +178,21 @@ export function operations(packed) {
   /** The trails that a live report calls groomed. */
   const groomingList = (previous) =>
     data === usual ? undefined : day(previous)?.groomed;
+  /** Checking a whole path takes a while, and maps ask in every frame. */
+  const verified = new WeakMap();
+  function verifiedPath(f) {
+    if (!verified.has(f)) verified.set(f, legacyPath(f));
+    return verified.get(f);
+  }
+  function legacyPath(f) {
+    const entry = legacy.verified[f.id];
+    if (!entry) return null;
+    const key = pathKey(f.path);
+    if (Array.isArray(entry))
+      return key === entry[0] ? f.path.slice(entry[1], entry[2]) : null;
+    return entry === key ? f.path : null;
+  }
+  /** Where snow shows corduroy and machines work: all or a part of a run. */
   function groomedPath(f, previous = false) {
     if (
       f.type !== "trail" ||
@@ -195,16 +210,32 @@ export function operations(packed) {
     const list = groomingList(previous);
     if (list) return list.has(f.id) ? f.path : null;
     if (!fallback) return f.grooming === "classic" ? f.path : null;
-    const entry = legacy.verified[f.id];
-    if (!entry) return null;
-    const key = pathKey(f.path);
-    if (Array.isArray(entry))
-      return key === entry[0] ? f.path.slice(entry[1], entry[2]) : null;
-    return entry === key ? f.path : null;
+    return verifiedPath(f);
+  }
+  /**
+   * What is known about the grooming of a run. "reported" and "unlisted" come
+   * from a live report with a list of groomed runs. "typical" is static map data
+   * and says nothing about the day. "unknown" is an open question, and null
+   * means that the question does not arise.
+   */
+  function grooming(f, previous) {
+    if (f.type !== "trail" || f.retired || f.outOfService) return null;
+    const list = groomingList(previous);
+    if (list?.has(f.id)) return "reported";
+    if (f.area || f.glade) return null;
+    // A run without a status may be on the list under a name nobody matched.
+    if (list?.size) return reported(f, previous) ? "unlisted" : "unknown";
+    return groomedPath(f, previous) ? "typical" : "unknown";
   }
   return {
     groomingList,
     groomedPath,
+    grooming,
+    /** The part of a run to mark as groomed on the map, or null. */
+    groomedLine: (f, previous) =>
+      grooming(f, previous) === "reported" && !f.area
+        ? f.path
+        : groomedPath(f, previous),
     groomed: (f, previous) => groomedPath(f, previous) === f.path,
     /**
      * Shows live status. Status that is malformed, too old or missing leaves
@@ -275,8 +306,6 @@ export function operations(packed) {
         ? Object.fromEntries(known.map((key) => [key, counts[key]]))
         : null;
     },
-    /** True or false, or null when no live report mentions grooming. */
-    groomReport: (f, previous) => groomingList(previous)?.has(f.id) ?? null,
     /** { base_in, baseMax_in, new24h_in }, each only if reported, or null. */
     snow: (previous) => day(previous)?.snow ?? null,
     /** { open, total } in acres, as the resort reports them, or null. */
