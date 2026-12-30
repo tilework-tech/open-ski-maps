@@ -1,0 +1,12 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"name":"Yellowhead Highway","path":[[2794,-3065],[2767,-3088]]},
+{"name":"Yellowhead Highway","path":[[2767,-3088],[2739,-3111]]},
+{"name":"Yellowhead Highway","path":[[3443,-2257],[2855,-3013],[2794,-3065]]},
+{"name":"Yellowhead Highway","path":[[2537,-3282],[2510,-3309],[2475,-3357],[2417,-3485],[2401,-3537],[2394,-3596],[2400,-3644],[2412,-3691],[2428,-3736],[2501,-3848],[2520,-3897],[2538,-4000]]},
+{"name":"Yellowhead Highway","path":[[2739,-3111],[2537,-3282]]},
+{"name":"Yellowhead Highway","path":[[4000,-1544],[3443,-2257]]}
+]
+}

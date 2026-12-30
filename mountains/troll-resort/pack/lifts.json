@@ -1,0 +1,11 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"101303219","name":"Red","archetype":"surface","seats":2,"path":[[73,1117],[672,-698]],"surface":"t-bar","rise_m":446,"minutes":7.5},
+{"id":"101303235","name":"Silver Lift","archetype":"surface","seats":2,"path":[[-314,-348],[-82,-1163]],"surface":"t-bar","rise_m":202,"minutes":7.3},
+{"id":"101303261","name":"Yellow","archetype":"surface","seats":2,"path":[[57,1118],[-1,797]],"surface":"t-bar","rise_m":37,"minutes":2.7},
+{"id":"101303271","name":"Blue","archetype":"surface","seats":2,"path":[[91,1112],[319,411]],"surface":"t-bar","rise_m":196,"minutes":3.9},
+{"id":"1362987462","name":"Black","archetype":"surface","seats":2,"path":[[-5,1101],[-1369,1220]],"surface":"t-bar","rise_m":383,"minutes":10.3,"estimated":true}
+]
+}

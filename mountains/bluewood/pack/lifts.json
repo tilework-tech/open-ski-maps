@@ -1,0 +1,10 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"186084313","name":"Triple Nickel","archetype":"triple","seats":3,"path":[[239,-577],[176,-609],[53,-672],[32,-682],[16,-691],[-42,-720],[-54,-726],[-131,-765],[-157,-778]],"rise_m":116,"minutes":3.4,"estimated":true},
+{"id":"186084325","name":"Skyline Express","archetype":"quad","seats":4,"path":[[301,-703],[300,-650],[300,-585],[300,-562],[299,-523],[298,-439],[298,-411],[297,-307],[297,-236],[294,41],[293,179],[292,257],[292,322],[291,374],[291,463],[290,507],[290,545],[290,573],[289,619]],"detachable":true,"rise_m":342,"minutes":4.6,"estimated":true},
+{"id":"338032558","name":"Easy Rider","archetype":"carpet","seats":1,"path":[[370,-621],[450,-530]],"rise_m":14,"minutes":2.9,"estimated":true},
+{"id":"1254508476","name":"Magic carpet","archetype":"carpet","seats":1,"path":[[339,-645],[354,-612]],"rise_m":4,"minutes":0.9,"estimated":true}
+]
+}

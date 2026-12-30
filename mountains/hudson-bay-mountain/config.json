@@ -1,0 +1,30 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Hudson Bay Mountain",
+  "slug": "hudson-bay-mountain",
+  "region": "Northern British Columbia",
+  "state": "British Columbia",
+  "country": "CA",
+  "center": [
+    54.7764,
+    -127.2403
+  ],
+  "website": "https://www.hudsonbaymountain.com/",
+  "timezone": "America/Vancouver",
+  "trails": {
+    "1163931312": {
+      "name": "Local Terrain Park"
+    }
+  },
+  "elevation": {
+    "base_m": 1143
+  },
+  "weather": {
+    "base": {
+      "coordinates": [
+        54.77387,
+        -127.23345
+      ]
+    }
+  }
+}

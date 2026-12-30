@@ -599,6 +599,50 @@ function silverStarAlpine(text) {
 const bigWhiteDate = (text) =>
   text.match(/Last Updated:\s*<strong>(\w+ \d+\w*, 20\d\d)/i)?.[1];
 
+// Each lift, lodge and trail has its own timestamp. Only use ski reports
+// from the latest reported day, even when the cards appear out of order.
+function hudsonBay(text) {
+  return onPage(text, (page) => {
+    const cards = [...page.querySelectorAll('[role="listitem"]')].flatMap(
+      (card) => {
+        const [name, status] = texts(card, "h2").map(tidy);
+        const lift = /(?:t-bar|lift)$/i.test(name);
+        const park = /terrain park$/i.test(name);
+        if (!lift && !park && !/^rotary trail to town$/i.test(name)) return [];
+        const stamp = tidy(card.textContent).match(
+          /Last Updated:\s*([a-z]+ \d{1,2}, 20\d\d)/i,
+        )?.[1];
+        const date = Date.parse(stamp + " UTC");
+        if (!Number.isFinite(date)) return [];
+        return [
+          {
+            date,
+            rows: [
+              {
+                kind: lift ? "lift" : "trail",
+                name,
+                open: wording(status),
+                park,
+              },
+              ...(lift ? texts(card, "li") : []).map((run) => ({
+                kind: "trail",
+                name: tidy(run),
+                open: null,
+                groomed: true,
+              })),
+            ],
+          },
+        ];
+      },
+    );
+    const latest = Math.max(...cards.map((c) => c.date));
+    return {
+      date: cards.length ? new Date(latest).toISOString().slice(0, 10) : null,
+      rows: cards.filter((c) => c.date === latest).flatMap((c) => c.rows),
+    };
+  });
+}
+
 export const sources = [
   rockies("fernie", "Fernie Alpine Resort", "skifernie.com", {
     "Mighty Moose Platter": "Mighty Moose",
@@ -733,6 +777,108 @@ export const sources = [
       );
       return lifts.concat(runs);
     },
+  },
+  {
+    slug: "hudson-bay-mountain",
+    name: "Hudson Bay Mountain",
+    url: "https://www.hudsonbaymountain.com/snowreport",
+    updated: (text) => hudsonBay(text).date,
+    read: (text) => hudsonBay(text).rows,
+    snow: { base: "Alpine Base Depth", unit: "cm" },
+  },
+  {
+    slug: "powder-king",
+    name: "Powder King Mountain Resort",
+    url: "https://www.powderking.com/mountain/ski-report",
+    updated: (text) =>
+      plainText(text).match(/LAST UPDATED:\s*(.{1,55}?\b20\d\d)/i)?.[1],
+    aliases: {
+      "Chair Lift": "Powder King Triple Chair",
+      "T-Bar": "Alpine",
+      "Jim's Way": "Jim's Way (T-Bar Connector)",
+      "Octopus's Garden": "Octopus's Garden (Snow-cross)",
+      "Lower Abbey": "Lower Abbey Road",
+    },
+    read: (text) =>
+      onPage(text, (page) => {
+        const lifts = texts(page, "p,h3").flatMap((line) => {
+          const [, name, status] =
+            tidy(line).match(
+              /^(chair lift|t\s*-\s*bar|handle tow)(?: \([^)]+\))?\s*-\s*(.+)$/i,
+            ) ?? [];
+          return name ? [{ kind: "lift", name, open: wording(status) }] : [];
+        });
+        const runs = [...page.querySelectorAll("tr")].flatMap((row) => {
+          const [, label, result, extra] = row.querySelectorAll("td");
+          if (!result || extra) return [];
+          const name = tidy(label.textContent).match(/^\d+\s+(.+)$/)?.[1];
+          if (!name) return [];
+          const parts = texts(result, "p")
+            .map((p) => tidy(p).match(/^(Upper|Lower):\s*(.*)$/i))
+            .filter(Boolean);
+          if (parts.length)
+            return parts.map(([, section, status]) => ({
+              kind: "trail",
+              name: section + " " + name,
+              open: wording(status),
+            }));
+          return [{ kind: "trail", name, open: wording(result.textContent) }];
+        });
+        return lifts.concat(runs);
+      }),
+  },
+  {
+    slug: "troll-resort",
+    name: "Troll Resort",
+    url: "https://www.trollresort.com/",
+    updated: (text) =>
+      plainText(text).match(
+        /Morning Report\s+((?:\w+day\s+)?[a-z]+\s+\d{1,2}(?:,? 20\d\d)?)/i,
+      )?.[1],
+    read: (text) =>
+      onPage(text, (page) =>
+        texts(page, "p").flatMap((line) => {
+          const [, names, park, status] =
+            tidy(line).match(
+              /^(?:([a-z +]+?) lifts?|(terrain park)):\s*(.+)$/i,
+            ) ?? [];
+          if (park)
+            return [
+              { kind: "trail", name: park, park: true, open: wording(status) },
+            ];
+          return names
+            ? names
+                .split(/\s*\+\s*/)
+                .map((name) => ({ kind: "lift", name, open: wording(status) }))
+            : [];
+        }),
+      ),
+    snow: { base: "Total Base", fresh: "Last 24 hours", unit: "cm" },
+  },
+  {
+    slug: "sasquatch",
+    name: "Sasquatch Mountain Resort",
+    url: "https://sasquatchmountain.ca/wp-json/custom/v1/lifts",
+    page: "https://sasquatchmountain.ca/snow-report/",
+    updated: (text) => JSON.parse(text).status_updated,
+    aliases: {
+      "Yeti Chair": "Yeti Cruiser Quad",
+      "Whistle Punk Chair": "Whistlepunk Double",
+      "JJ's": "J.J's",
+      Undercut: "Undercut Road",
+      "Molly Hogan": "Molly Hogan's",
+    },
+    read: (text) =>
+      JSON.parse(text).lifts.flatMap((lift) => [
+        { kind: "lift", name: lift.lift_name, open: wording(lift.lift_status) },
+        ...(lift.runs ?? []).map((run) => ({
+          kind: "trail",
+          name: run.run_name.replace(/^[🟢🟦◆♦️\s]+/u, ""),
+          open: wording(run.run_status),
+          groomed: run.groomed === true,
+          park: /terrain park$/i.test(run.run_name),
+        })),
+      ]),
   },
   {
     slug: "revelstoke",

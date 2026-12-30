@@ -1,0 +1,10 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"101303228","name":"Prairie","archetype":"surface","seats":2,"path":[[-2555,924],[-2144,271]],"surface":"t-bar","rise_m":172,"minutes":3.9},
+{"id":"101303247","name":"Little Rascal Handle Tow","archetype":"surface","seats":1,"path":[[-1699,1285],[-1712,1192]],"surface":"rope","rise_m":20,"minutes":0.7,"estimated":true},
+{"id":"101303259","name":"Skyline","archetype":"triple","seats":3,"path":[[441,282],[405,279],[314,271],[153,258],[48,250],[-27,244],[-196,230],[-291,222],[-372,215],[-436,210],[-514,204],[-605,196],[-722,187],[-819,179],[-897,173],[-912,171],[-991,165],[-1075,158],[-1121,154],[-1194,148],[-1278,142],[-1299,140],[-1324,138]],"rise_m":460,"minutes":9.7},
+{"id":"101303268","name":"Panorama","archetype":"surface","seats":2,"path":[[-1716,1308],[-1887,344]],"surface":"t-bar","rise_m":248,"minutes":5.6}
+]
+}

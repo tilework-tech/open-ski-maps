@@ -1,0 +1,47 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Sasquatch Mountain Resort",
+  "slug": "sasquatch",
+  "region": "Fraser Valley",
+  "state": "British Columbia",
+  "country": "CA",
+  "center": [
+    49.3851,
+    -121.9406
+  ],
+  "website": "https://sasquatchmountain.ca/",
+  "timezone": "America/Vancouver",
+  "trails": {
+    "105310042": null,
+    "105310068": null,
+    "365582271": null
+  },
+  "backcountry": {
+    "105196287": null,
+    "105196322": null,
+    "105196346": null,
+    "105310032": null,
+    "105310034": null,
+    "105310039": null,
+    "105310043": null,
+    "105310047": null,
+    "105310049": null,
+    "105310050": null,
+    "105310051": null,
+    "105310052": null,
+    "105310053": null,
+    "105310054": null,
+    "105310055": null,
+    "105310058": null,
+    "105310065": null,
+    "105310067": null,
+    "365582272": null,
+    "365582275": null,
+    "105310054-1": null
+  },
+  "lodges": {
+    "958334454": {
+      "name": "Cafeteria"
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Bluewood",
+  "slug": "bluewood",
+  "region": "Blue Mountains",
+  "state": "Washington",
+  "country": "US",
+  "center": [
+    46.0761,
+    -117.8523
+  ],
+  "website": "https://bluewood.com/",
+  "lodges": {
+    "186084314": {
+      "name": "Main Lodge"
+    }
+  }
+}

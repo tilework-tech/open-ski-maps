@@ -1,0 +1,24 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Troll Resort",
+  "slug": "troll-resort",
+  "region": "Cariboo",
+  "state": "British Columbia",
+  "country": "CA",
+  "center": [
+    53.077,
+    -121.9435
+  ],
+  "website": "https://www.trollresort.com/",
+  "timezone": "America/Vancouver",
+  "trails": {
+    "372269243": {
+      "name": "Terrain Park"
+    }
+  },
+  "lodges": {
+    "192024253": {
+      "name": "Main Day Lodge"
+    }
+  }
+}
