@@ -1,6 +1,6 @@
 # Hosting
 
-[site.cfn.yaml](site.cfn.yaml) creates a private S3 bucket, a CloudFront distribution, a TLS certificate, DNS records, a role that lets the `deploy` workflow publish from `main`, the [live status](#live-status) function, and the [group sharing](#group-sharing) function with its table. `www` redirects to the apex domain. The viewer-request function routes `/explore` to `/index.html` and `/m/<slug>` to `/m/<slug>/index.html`, with the original query. Missing pages, missing assets and unrelated paths get the app as the error page, with status 404.
+[site.cfn.yaml](site.cfn.yaml) creates a private S3 bucket, a CloudFront distribution, a TLS certificate, DNS records, a role that lets the `deploy` workflow publish from `main`, the [live status](#live-status) function with its daily schedule, and the [group sharing](#group-sharing) function with its table. `www` redirects to the apex domain. The viewer-request function routes `/explore` to `/index.html` and `/m/<slug>` to `/m/<slug>/index.html`, with the original query. Missing pages, missing assets and unrelated paths get the app as the error page, with status 404.
 
 The `deploy` workflow publishes the mountain pages but not this function. The mountain addresses serve their own pages only after a stack update (step 2 of [Set up](#set-up)). Until then they serve the homepage's file and still work.
 
@@ -53,14 +53,15 @@ A deploy also removes files that are not in the build.
 
 ## Live status
 
-CloudFront sends `/api/ops/*` to a function that reads one resort's report on demand. [Live lift and trail status](../docs/live-feeds.md) explains what it reads and answers.
+CloudFront sends `/api/ops/*` to a function that reads one resort's report on demand, and counts what is open at all of them for `/api/ops/summary`. A daily schedule starts the same function to read every resort. [Live lift and trail status](../docs/live-feeds.md) explains what it reads and answers.
 
 - **History protection:** the [deploy workflow](../.github/workflows/deploy.yml) passes `--exclude "ops-history/*"` to `aws s3 sync ... --delete` so site deploys do not delete saved history.
-- **Access:** only this distribution can call the function. The function can read and write `ops-history/` in the site bucket and nothing else, and CloudFront cannot serve that folder. Its files expire after 30 days.
+- **Daily visit:** the rule `LiveOpsDailyRule` starts the function at 17:00 UTC. The rule, its permission and the function's timeout of 300 seconds take effect only after a stack update (step 2 of [Set up](#set-up)). Until then the summary holds only resorts that people looked at. Visits on demand still end after 18 seconds.
+- **Access:** only this distribution and the daily rule can call the function. The function can read and write `ops-history/` in the site bucket and nothing else, and CloudFront cannot serve that folder. Its files expire after 30 days.
 - **Load:** queries and headers do not reach the function or the cache key, so they cannot get past the cache. At most 20 copies of the function run at once.
 - **Update:** the `deploy` workflow publishes both the site and the `open-ski-maps-live-ops` function code on pushes to `main`. Template or IAM changes still use step 2 of [Set up](#set-up).
-- **Check:** `curl -s https://openskimaps.com/api/ops/killington`. The log group is `/aws/lambda/open-ski-maps-live-ops`.
-- **Stop:** set `ReservedConcurrentExecutions` to 0 and deploy the stack. Maps then have no live status.
+- **Check:** `curl -s https://openskimaps.com/api/ops/killington`, and the same with `summary` as the name. The log group is `/aws/lambda/open-ski-maps-live-ops`. Each daily visit logs a line that starts with "The daily visit" and counts the resorts with a status.
+- **Stop:** set `ReservedConcurrentExecutions` to 0 and deploy the stack. Maps then have no live status, and the table has no open counts. To stop only the daily visit, set `State` of `LiveOpsDailyRule` to `DISABLED` and deploy the stack.
 
 ## Group sharing
 

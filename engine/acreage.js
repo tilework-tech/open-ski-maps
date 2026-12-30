@@ -50,3 +50,30 @@ export function acreage({ trails, radius }) {
   }
   return { total: of((trail) => !trail.retired), of };
 }
+
+/**
+ * The same ground in patches, as [acres, ids]: one for each set of trails that
+ * share it. The patches under some of them add up to their ground, so a program
+ * can count it without the shapes.
+ */
+export function patches({ trails, radius }) {
+  const over = new Map();
+  for (const trail of trails)
+    if (!trail.retired) {
+      const own = new Set();
+      squares(trail, radius, (k) => own.add(k));
+      for (const k of own) over.set(k, [...(over.get(k) ?? []), trail.id]);
+    }
+  const sizes = new Map();
+  for (const ids of over.values()) {
+    const key = JSON.stringify(ids);
+    sizes.set(key, (sizes.get(key) ?? 0) + 1);
+  }
+  return [...sizes].map(([key, count]) => [
+    +((count * CELL * CELL) / ACRE).toFixed(3),
+    JSON.parse(key),
+  ]);
+}
+
+/** Two digits are as exact as an estimate gets. */
+export const rough = (acres) => acres && Number(acres.toPrecision(2));

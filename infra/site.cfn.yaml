@@ -2,7 +2,7 @@ AWSTemplateFormatVersion: '2010-09-09'
 Description: >
   Static hosting for Open Ski Maps: private S3 bucket, CloudFront, TLS certificate,
   DNS records, a GitHub Actions role that can only publish the site, the function
-  that reads live lift and trail status on demand, and the function and table that let
+  that reads live lift and trail status on demand and once a day, and the function and table that let
   a group of friends see each other on a map.
   Deploy in us-east-1, where CloudFront requires its certificates.
 
@@ -234,7 +234,7 @@ Resources:
           - { ErrorCode: 403, ResponseCode: 404, ResponsePagePath: /index.html, ErrorCachingMinTTL: 10 }
           - { ErrorCode: 404, ResponseCode: 404, ResponsePagePath: /index.html, ErrorCachingMinTTL: 10 }
 
-  # Live lift and trail status, read when somebody opens a map. Nothing runs on a schedule.
+  # Live lift and trail status, read when somebody opens a map, and once a day for the explorer's table.
   LiveOpsLogs:
     Type: AWS::Logs::LogGroup
     Properties:
@@ -269,7 +269,7 @@ Resources:
     DependsOn: LiveOpsLogs
     Properties:
       FunctionName: open-ski-maps-live-ops
-      Description: Reads the public lift and trail report of one resort on demand.
+      Description: Reads the public lift and trail report of one resort on demand, and of all once a day.
       Runtime: nodejs24.x
       Architectures: [arm64]
       Handler: index.handler
@@ -278,13 +278,15 @@ Resources:
       Role: !GetAtt LiveOpsRole.Arn
       # One full CPU, for the largest report pages.
       MemorySize: 1769
-      # CloudFront waits 30 seconds for an answer.
-      Timeout: 29
+      # For the daily visit. A visit on demand stops by itself, before CloudFront gives up after 30 seconds.
+      Timeout: 300
       # Limits the cost of a flood of requests.
       ReservedConcurrentExecutions: 20
       Environment:
         Variables:
           BUCKET: !Ref SiteBucket
+          # The daily visit parses about 200 pages. Without a limit, Node.js may leave more garbage than fits.
+          NODE_OPTIONS: --max-old-space-size=1024
 
   LiveOpsUrl:
     Type: AWS::Lambda::Url
@@ -320,6 +322,25 @@ Resources:
       Principal: cloudfront.amazonaws.com
       InvokedViaFunctionUrl: true
       SourceArn: !Sub 'arn:${AWS::Partition}:cloudfront::${AWS::AccountId}:distribution/${SiteDistribution}'
+
+  # Midday in North America: noon in the east, 9 in the morning in the west.
+  LiveOpsDailyRule:
+    Type: AWS::Events::Rule
+    Properties:
+      Description: Starts the daily visit to the public reports of all resorts.
+      ScheduleExpression: cron(0 17 * * ? *)
+      State: ENABLED
+      Targets:
+        - Id: live-ops
+          Arn: !GetAtt LiveOpsFunction.Arn
+
+  LiveOpsDailyPermission:
+    Type: AWS::Lambda::Permission
+    Properties:
+      FunctionName: !GetAtt LiveOpsFunction.Arn
+      Action: lambda:InvokeFunction
+      Principal: events.amazonaws.com
+      SourceArn: !GetAtt LiveOpsDailyRule.Arn
 
   # Group sharing. A room holds the last position of each member, and every item deletes itself a day
   # after its last update. There are no backups, so nothing outlives that.

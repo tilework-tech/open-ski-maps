@@ -1,6 +1,8 @@
-// Writes the coverage tables of docs/live-feeds.md from providers.json.
+// Writes the coverage tables of docs/live-feeds.md, and which mountains have live
+// data in the explorer's list, from providers.json and opt-out.mjs.
 import { readFileSync, writeFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
+import { markReports } from "../../lib/catalog.mjs";
 
 const DOC = "docs/live-feeds.md";
 const START = "<!-- coverage: start -->",
@@ -44,4 +46,5 @@ if (import.meta.url === pathToFileURL(process.argv[1]).href) {
     [before] = doc.split(START),
     [, after] = doc.split(END);
   writeFileSync(DOC, before + coverage(registry) + after);
+  markReports("mountains/index.json");
 }
