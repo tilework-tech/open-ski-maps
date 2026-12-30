@@ -2,6 +2,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { createCanvas } from "@napi-rs/canvas";
+import { compressor } from "../engine/blocks.js";
 import { REST } from "../engine/bc7.js";
 import { BARE, FOREST, GAP, LEAN, LINE } from "../engine/eac.js";
 import { paintCover } from "../engine/cover.js";
@@ -48,6 +49,23 @@ function errors(kind, level, pixels, limit) {
   }
   return over.map((v) => v / n);
 }
+
+test("BC7 preserves the shade of sparse forest beside a clearing", () => {
+  // Unpainted woodland has three possible densities. Its shade should not
+  // depend on whether dense trees are in the same block.
+  for (const neighbor of [0, 21, 31]) {
+    const pixels = new Uint32Array(16).fill(21),
+      data = new Uint8Array(16);
+    pixels[0] = 0;
+    pixels[1] = neighbor;
+    compressor("bc7")(pixels, 4, 4, data);
+    const decoded = decodeBlocks("bc7", { width: 4, height: 4, data });
+    for (const [i, shade] of pixels.entries()) {
+      const [forest] = read.bc7(decoded.subarray(i * 4, i * 4 + 4));
+      assert.ok(Math.abs(forest - (shade * 255) / 31) <= 1, String(forest));
+    }
+  }
+});
 
 const killington = readPack(folder("killington"));
 /** One texel of the uncompressed mask, 0 to 255. */

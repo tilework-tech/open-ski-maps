@@ -252,7 +252,10 @@ const fine = byRange((low, high) => {
       const codes = Uint8Array.from(WIDE, (v, i) => {
         if (v < low || v > high) return 0;
         const code = closest(mixes, v);
-        error += (mixes[code] - v) ** 2 * forestMatters[i];
+        // Edge blocks often contain just bare ground and the densest shade.
+        // Give that endpoint as much weight as the full range of 32 levels.
+        const weight = v === high ? WIDE.length : 1;
+        error += (mixes[code] - v) ** 2 * forestMatters[i] * weight;
         return code;
       });
       if (error >= least) continue;
