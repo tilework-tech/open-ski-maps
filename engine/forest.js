@@ -133,7 +133,7 @@ export function forest({ places, rows, blocks }, gl) {
             ? crown.center.distanceToSquared(focus) / (patch * patch)
             : Infinity,
         );
-        // Stagger the outer edge by tree ID so it doesn't draw a ring.
+        // Vary the cutoff by tree ID to avoid a visible ring.
         if (score > 1 - ((id * 73) % 256) / 1024) continue;
         const size = places[i + 3];
         crown.center.y += size * 0.5;
