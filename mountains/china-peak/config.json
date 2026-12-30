@@ -1,0 +1,28 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "China Peak Mountain Resort",
+  "slug": "china-peak",
+  "region": "Sierra Nevada",
+  "state": "California",
+  "country": "US",
+  "center": [
+    37.2266,
+    -119.1572
+  ],
+  "website": "https://www.skichinapeak.com/",
+  "trails": {
+    "1168416256": {
+      "difficulty": null
+    },
+    "1223581702": {
+      "difficulty": null
+    }
+  },
+  "weather": {
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/HNX/78,117/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KO32/observations?limit=500",
+      "label": "NWS HNX and Reedley Municipal Airport"
+    }
+  }
+}

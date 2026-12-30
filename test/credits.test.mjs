@@ -158,6 +158,7 @@ test("the builder credits the survey that measured the ground", () => {
   assert.match(list("CA", quebec), /Gouvernement du Québec.*CC-BY-4\.0/);
   assert.doesNotMatch(list("CA", []), /lidar/i);
   assert.match(list("US", []), /National Weather Service/);
+  assert.match(list("US", []), /Terrain Tiles.*Public domain/);
   assert.match(list("CA", []), /Environment and Climate Change Canada/);
   assert.doesNotMatch(list("NZ", []), /Weather/);
 });

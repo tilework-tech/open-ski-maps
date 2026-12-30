@@ -109,6 +109,16 @@ class Caution(unittest.TestCase):
         spots = [p for line in found["cutback"] for p in points(line)]
         self.assertTrue(all(at(found["zones"], *p) < navigation.HIKE_OUT for p in spots))
 
+    def test_a_cut_back_line_breaks_at_a_small_pit_in_its_path(self):
+        zones = np.full(X.shape, navigation.CLEAR, "u1")
+        zones[X < 0] = navigation.HIKE_OUT
+        zones[(X >= 10) & (X <= 50) & (np.abs(Z) <= 30)] = navigation.NO_WAY_OUT
+        grid = navigation.Grid(SIZE, SPACING)
+        lines = navigation.cutback(zones, np.zeros(X.shape, bool), grid)
+        spots = np.array([p for line in lines for p in points(line)])
+        self.assertTrue(np.any(spots[:, 1] < -100) and np.any(spots[:, 1] > 100))
+        self.assertTrue(np.all(zones[grid.cells(spots)] < navigation.HIKE_OUT))
+
     def test_a_ledge_in_a_cliff_does_not_turn_the_cliff_into_a_trap(self):
         """The steepness layer marks cliffs. A cut-back line around one would only hide the real ones."""
         flags = np.zeros(X.shape, "u1")
@@ -182,6 +192,13 @@ class Corridors(unittest.TestCase):
             self.assertLess(max(b - a for a, b in zip(heights, heights[1:])), 4)
             zones = {int(at(found["zones"], *p)) for p in points(line["path"])}
             self.assertLessEqual(zones, {navigation.CLEAR, navigation.HIKE_IN})
+
+    def test_lines_avoid_excluded_land_even_in_an_open_lane(self):
+        parcel = [[420, 210], [580, 210], [580, 390], [420, 390], [420, 210]]
+        found = self.forest(exclusions=[parcel])
+        self.assertTrue(found["corridors"])
+        for line in found["corridors"]:
+            self.assertFalse(any(420 <= x <= 580 and 210 <= z <= 390 for x, z in points(line["path"])))
 
     def test_lines_go_around_cliffs(self):
         flags = np.zeros(X.shape, "u1")

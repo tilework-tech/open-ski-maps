@@ -88,7 +88,13 @@ export function credits(config, stations, report, lidar) {
   if (config.country === "CA") list.push(groundModel);
   return [
     ...list,
-    terrainTiles,
+    config.country === "US"
+      ? {
+          ...terrainTiles,
+          text: terrainTiles.text + " · USGS 3DEP, GMTED2010 and SRTM",
+          license: "Public domain (USGS)",
+        }
+      : terrainTiles,
     canopyHeight,
     weather(config.country, stations.nws?.label),
     ...(config.attribution ?? []),

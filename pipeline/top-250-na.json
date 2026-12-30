@@ -1270,7 +1270,8 @@
     },
     {
       "rank": 82,
-      "status": "next",
+      "slug": "bear-valley",
+      "status": "live",
       "name": "Bear Valley",
       "state": "CA",
       "country": "US",
@@ -1575,7 +1576,8 @@
     },
     {
       "rank": 102,
-      "status": "next",
+      "slug": "china-peak",
+      "status": "live",
       "name": "China Peak Mountain Resort",
       "state": "CA",
       "country": "US",
@@ -1605,7 +1607,8 @@
     },
     {
       "rank": 104,
-      "status": "next",
+      "slug": "mt-spokane",
+      "status": "live",
       "name": "Mt. Spokane",
       "state": "WA",
       "country": "US",
@@ -1652,7 +1655,8 @@
     },
     {
       "rank": 107,
-      "status": "next",
+      "slug": "june-mountain",
+      "status": "live",
       "name": "June Mountain",
       "state": "CA",
       "country": "US",
@@ -1773,7 +1777,8 @@
     },
     {
       "rank": 115,
-      "status": "next",
+      "slug": "mount-rose",
+      "status": "live",
       "name": "Mount Rose Ski Tahoe",
       "state": "NV",
       "country": "US",
@@ -1944,7 +1949,8 @@
     },
     {
       "rank": 126,
-      "status": "next",
+      "slug": "mt-baker",
+      "status": "live",
       "name": "Mt Baker",
       "state": "WA",
       "country": "US",

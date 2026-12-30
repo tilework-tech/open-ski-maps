@@ -1495,3 +1495,56 @@ test("the shared snow report uses only the selected resort’s date, lifts and t
     /12 days old/,
   );
 });
+
+test("Mount Rose reads lift text and lazy trail icons without treating grooming as opening", () => {
+  const trail = (name, icon) =>
+    `<div class="fx-table-groom"><div class="fx-table-cell"><img data-src="/icons/${icon}.svg"></div>
+    <div class="fx-table-cell">${name}</div></div>`;
+  assert.deepEqual(
+    readAs(
+      "mount-rose",
+      `<div class="rose-data"><div class="column-lift-name"><span class="rose-name">Summit</span></div>
+    <div class="column-status">On Hold</div></div>
+    ${trail("Pines", "open")}${trail("Ridge", "closed")}${trail("Grove", "groomed-v2")}
+    <div class="terrain-parks"><div class="rose-accordion"><div class="rose-name">Test Park</div>
+    <div class="column"><span>Open</span></div></div></div>`,
+    ),
+    [
+      { kind: "lift", name: "Summit", open: null },
+      { kind: "trail", name: "Pines", open: true, groomed: false },
+      { kind: "trail", name: "Ridge", open: false, groomed: false },
+      { kind: "trail", name: "Grove", open: null, groomed: true },
+      { kind: "trail", name: "Test Park", open: true, park: true },
+    ],
+  );
+});
+
+test("Mt. Spokane separates lift hours from status and reads the grooming column", () => {
+  assert.deepEqual(
+    readAs(
+      "mt-spokane",
+      `<table class="table">
+      <tr><td>Summit, Chair 1</td><td>9am to 4pm</td></tr>
+      <tr><td>Double, Chair 2</td><td>Closed</td></tr>
+      <tr><td>Ridge</td><td>Open EXPERTS ONLY</td><td>Yes/ AM</td></tr>
+      <tr><td>Ridge</td><td>Open</td><td>No</td></tr>
+      <tr><td>Glade</td><td>Closed</td><td>No</td></tr>
+      <tr><td>Half Hitch</td><td>Open</td><td>Yes / PM</td></tr>
+    </table>`,
+    ),
+    [
+      { kind: "lift", name: "Summit", open: null },
+      { kind: "lift", name: "Double", open: false },
+      { kind: "trail", name: "Ridge", open: null, groomed: true },
+      { kind: "trail", name: "Ridge", open: null, groomed: false },
+      { kind: "trail", name: "Glade", open: false, groomed: false },
+      {
+        kind: "trail",
+        name: "Half Hitch",
+        open: true,
+        groomed: true,
+        park: true,
+      },
+    ],
+  );
+});

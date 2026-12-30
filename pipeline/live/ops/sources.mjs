@@ -1843,6 +1843,83 @@ export const sources = [
   },
   // The West
   {
+    slug: "mount-rose",
+    name: "Mount Rose Ski Tahoe",
+    url: "https://skirose.com/snow-report/",
+    updated: /Last Update:\s*(\w+ \d+, 20\d\d)/i,
+    aliases: { "Badlands Park": "Badlands" },
+    groups: [
+      {
+        kind: "lift",
+        rows: ".rose-data",
+        name: ".column-lift-name .rose-name",
+        status: ".column-status",
+      },
+      {
+        kind: "trail",
+        rows: ".fx-table-groom",
+        name: ".fx-table-cell:nth-child(2)",
+        // The grooming icon can replace the status icon.
+        open: 'img[data-src$="/open.svg"], img[src$="/open.svg"]',
+        closed: 'img[data-src$="/closed.svg"], img[src$="/closed.svg"]',
+        groomed:
+          'img[data-src$="/groomed-v2.svg"], img[src$="/groomed-v2.svg"]',
+      },
+      {
+        kind: "trail",
+        park: true,
+        rows: ".terrain-parks .rose-accordion",
+        name: ".rose-name",
+        status: ".column:last-child span",
+      },
+    ],
+  },
+  {
+    slug: "mt-spokane",
+    name: "Mt. Spokane",
+    url: "https://www.mtspokane.com/trail-maps",
+    aliases: {
+      "Terrain Parks": null,
+      "Uphill Route": null,
+      "Half Hitch Handle Tow": null,
+      "Half Hitch": "Half Hitch (Terrain Park)",
+      "Allison's Way": "Alison's Way",
+      "Swede's Folly": "Swede's Folley",
+      "Upper NW Passage": "Upper Northwest passage",
+    },
+    read(text) {
+      return onPage(text, (page) => {
+        const rows = [],
+          restricted = new Set();
+        for (const tr of page.querySelectorAll("table.table tr")) {
+          const [label, status, grooming] = [...tr.querySelectorAll("td")].map(
+            (cell) => tidy(cell.textContent),
+          );
+          if (!label || !status) continue;
+          if (grooming === undefined) {
+            const name = label.replace(/,\s*Chair\s*\d+$/i, "");
+            rows.push({ kind: "lift", name, open: word(status) });
+            continue;
+          }
+          if (/experts? only/i.test(status))
+            restricted.add(label.toLowerCase());
+          rows.push({
+            kind: "trail",
+            name: label,
+            open: word(status),
+            groomed: /^Yes\s*\/\s*(?:AM|PM)\b/i.test(grooming),
+            ...(/^(Half Hitch|Lamonga Pass)$/i.test(label) && { park: true }),
+          });
+        }
+        // Another chair can list the same run without its expert restriction.
+        for (const row of rows)
+          if (row.kind === "trail" && restricted.has(row.name.toLowerCase()))
+            row.open = null;
+        return rows;
+      });
+    },
+  },
+  {
     slug: "telluride",
     name: "Telluride Ski Resort",
     url: "https://tellurideskiresort.com/snow-report/",

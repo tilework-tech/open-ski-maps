@@ -333,6 +333,12 @@ const counts = [
   ["steamboat", 192, 23, 7, 28, 0],
   ["telluride", 188, 19, 0, 64, 0],
   ["winter-park", 186, 24, 0, 72, 0],
+  ["bear-valley", 96, 9, 0, 37, 0],
+  ["china-peak", 91, 10, 0, 71, 0],
+  ["june-mountain", 36, 7, 0, 43, 0],
+  ["mount-rose", 78, 8, 0, 142, 0],
+  ["mt-baker", 60, 10, 0, 27, 0],
+  ["mt-spokane", 61, 7, 17, 58, 0],
 ];
 // Lifts whose model says something about the place.
 const lifts = {
@@ -577,6 +583,10 @@ const outlines = {
   revelstoke: 11,
   "big-white": 3,
   panorama: 1,
+  "bear-valley": 1,
+  "china-peak": 2,
+  "mount-rose": 2,
+  "mt-spokane": 8,
   steamboat: 11,
   telluride: 1,
   "winter-park": 6,
@@ -663,6 +673,9 @@ const steep = {
   revelstoke: 9,
   "silver-star": 6,
   panorama: 6,
+  "bear-valley": 7,
+  "mt-baker": 19,
+  "mt-spokane": 1,
   "big-sky": 23,
   "park-city": 9,
   "sun-valley": 1,
@@ -1024,8 +1037,8 @@ const warnings = {
   heavenly: /Gates only · Unpatrolled/,
 };
 
-test("320 mountains are live, and each has its own pack folder", () => {
-  assert.equal(live.length, 320);
+test("326 mountains are live, and each has its own pack folder", () => {
+  assert.equal(live.length, 326);
   assert.deepEqual(live.map((m) => m.slug).sort(), [...slugs].sort());
   assert.deepEqual(
     [...counts.map(([slug]) => slug), "killington"].sort(),

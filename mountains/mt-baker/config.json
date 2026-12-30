@@ -1,0 +1,33 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Mt. Baker",
+  "slug": "mt-baker",
+  "region": "North Cascades",
+  "state": "Washington",
+  "country": "US",
+  "center": [
+    48.8548,
+    -121.6665
+  ],
+  "website": "https://www.mtbaker.us/",
+  "trails": {
+    "1012899441": {
+      "park": false,
+      "halfpipe": false
+    }
+  },
+  "weather": {
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/SEW/157,122/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KBLI/observations?limit=500",
+      "label": "NWS SEW and Bellingham, Bellingham International Airport"
+    }
+  },
+  "attribution": [
+    {
+      "text": "Canadian horizon from NRCan CDEM via Terrain Tiles. Contains information licensed under the Open Government Licence – Canada",
+      "url": "https://open.canada.ca/en/open-government-licence-canada",
+      "license": "OGL-Canada-2.0"
+    }
+  ]
+}

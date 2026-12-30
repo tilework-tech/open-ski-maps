@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "providers": {
     "smugglers-notch": {
       "name": "Smugglers’ Notch Resort",
@@ -633,7 +633,12 @@
     "alterra-key": {
       "name": "Alterra Mountain Company, keyed reports",
       "status": "partner",
-      "mountains": ["blue-mountain", "palisades-tahoe", "sugarbush"],
+      "mountains": [
+        "blue-mountain",
+        "june-mountain",
+        "palisades-tahoe",
+        "sugarbush"
+      ],
       "basis": "The page loads its status by script from a feed service, and names no address there that answers without a key.",
       "terms": "https://www.alterramtn.co/en/terms-of-use",
       "contact": "https://www.alterramtnco.com/"
@@ -2169,6 +2174,41 @@
       "mountains": ["revelstoke"],
       "basis": "The public lifts and grooming report lists chairs, trail sections and grooming.",
       "contact": "https://www.revelstokemountainresort.com/"
+    },
+    "mount-rose": {
+      "name": "Mount Rose Ski Tahoe",
+      "status": "wired",
+      "mountains": ["mount-rose"],
+      "basis": "Robots.txt allows the public snow report. Grooming alone gives no opening status. No website terms were linked.",
+      "contact": "https://skirose.com/snow-report/"
+    },
+    "mt-spokane": {
+      "name": "Mt. Spokane",
+      "status": "wired",
+      "mountains": ["mt-spokane"],
+      "basis": "Robots.txt allows the public trail tables. Lift hours alone give no opening status. No website terms were linked.",
+      "contact": "https://www.mtspokane.com/contact-us"
+    },
+    "mt-baker": {
+      "name": "Mt. Baker",
+      "status": "none",
+      "mountains": ["mt-baker"],
+      "basis": "The snow report lists anticipated operations, without actual opening status for each chair or run.",
+      "contact": "https://www.mtbaker.us/contact-info/"
+    },
+    "bear-valley": {
+      "name": "Bear Valley",
+      "status": "blocked",
+      "mountains": ["bear-valley"],
+      "basis": "The embedded report host refused the robots.txt request.",
+      "contact": "https://www.bearvalley.com/contact-us"
+    },
+    "china-peak": {
+      "name": "China Peak Mountain Resort",
+      "status": "blocked",
+      "mountains": ["china-peak"],
+      "basis": "The embedded report host refused the robots.txt request.",
+      "contact": "https://www.skichinapeak.com/"
     }
   }
 }

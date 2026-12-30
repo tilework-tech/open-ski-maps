@@ -21,7 +21,7 @@ import sys
 
 import numpy as np
 import rasterio
-from rasterio.features import shapes, sieve
+from rasterio.features import geometry_mask, shapes, sieve
 from rasterio.transform import from_bounds
 from rasterio.vrt import WarpedVRT
 from rasterio.warp import Resampling
@@ -318,9 +318,11 @@ def simplify(path, tolerance):
     return path[keep]
 
 
-def stretches(mask, bridge):
+def stretches(mask, bridge, allowed=None):
     """Start and end of each stretch of True, across gaps of up to `bridge`."""
     joined = nd.binary_closing(np.pad(mask, bridge + 1), np.ones(bridge + 1))[bridge + 1:-bridge - 1] | mask
+    if allowed is not None:
+        joined &= allowed
     edges = np.flatnonzero(np.diff(np.concatenate([[0], joined.astype(int), [0]])))
     return edges.reshape(-1, 2)
 
@@ -356,7 +358,8 @@ def cutback(zones, cliff, grid):
             # Start a ring where the line breaks, so it is not cut in two there.
             turn = int(np.argmin(keep))
             path, keep = np.roll(path, -turn, 0), np.roll(keep, -turn)
-            for a, b in stretches(keep, 10):
+            # Bridge brief gaps in the warning, but never across a pit.
+            for a, b in stretches(keep, 10, np.roll(fine[r, c], -turn)):
                 part = path[a:b]
                 if len(part) < 2 or np.hypot(*np.diff(part, axis=0).T).sum() < MIN_CUTBACK:
                     continue
@@ -385,6 +388,14 @@ def corridors(ground, zones, lines):
     home = (nd.binary_dilation(home, iterations=2) & (runs | grid.mask(ground.roads, 20))) | ground.ends("base")
     fine = ((zones <= HIKE_IN) & ~nd.binary_dilation(ground.cliff, iterations=1) & (slope <= 42)
             & ~grid.mask(lines["buildings"], 40) & ~grid.mask(ground.lifts, 25) & (home | ~runs))
+    if lines.get("exclusions"):
+        # Map z increases southward with row number. Block every touched cell
+        # and a one-cell margin for path smoothing and rounding.
+        edge = grid.size * spacing / 2
+        polygons = [dict(type="Polygon", coordinates=[ring]) for ring in lines["exclusions"]]
+        blocked = geometry_mask(polygons, z.shape, from_bounds(-edge, edge, edge, -edge, grid.size, grid.size),
+                                all_touched=True, invert=True)
+        fine &= ~nd.binary_dilation(blocked)
     brook = grid.mask(lines["streams"], 15)
 
     price = 1 + 4 * np.clip(cover, 0, 1) ** 3

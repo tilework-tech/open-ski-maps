@@ -5803,5 +5803,113 @@
     "backcountry": true,
     "night": false,
     "source": "https://kickinghorseresort.com/"
+  },
+  {
+    "slug": "mount-rose",
+    "name": "Mount Rose Ski Tahoe",
+    "state": "NV",
+    "region": "NV",
+    "center": [
+      -119.8838,
+      39.3194
+    ],
+    "status": "live",
+    "vertical": 1654,
+    "trails": 78,
+    "lifts": 8,
+    "glades": true,
+    "backcountry": true,
+    "night": false,
+    "source": "https://skirose.com/"
+  },
+  {
+    "slug": "mt-spokane",
+    "name": "Mt. Spokane",
+    "state": "WA",
+    "region": "WA",
+    "center": [
+      -117.1125,
+      47.9279
+    ],
+    "status": "live",
+    "vertical": 1988,
+    "trails": 61,
+    "lifts": 7,
+    "glades": true,
+    "backcountry": true,
+    "night": true,
+    "source": "https://www.mtspokane.com/"
+  },
+  {
+    "slug": "bear-valley",
+    "name": "Bear Valley",
+    "state": "CA",
+    "region": "CA",
+    "center": [
+      -120.0528,
+      38.4837
+    ],
+    "status": "live",
+    "vertical": 1903,
+    "trails": 96,
+    "lifts": 9,
+    "glades": true,
+    "backcountry": true,
+    "night": false,
+    "source": "https://www.bearvalley.com/"
+  },
+  {
+    "slug": "june-mountain",
+    "name": "June Mountain",
+    "state": "CA",
+    "region": "CA",
+    "center": [
+      -119.0745,
+      37.755
+    ],
+    "status": "live",
+    "vertical": 2562,
+    "trails": 36,
+    "lifts": 7,
+    "glades": true,
+    "backcountry": true,
+    "night": false,
+    "source": "https://www.junemountain.com/"
+  },
+  {
+    "slug": "china-peak",
+    "name": "China Peak Mountain Resort",
+    "state": "CA",
+    "region": "CA",
+    "center": [
+      -119.1572,
+      37.2267
+    ],
+    "status": "live",
+    "vertical": 1614,
+    "trails": 91,
+    "lifts": 10,
+    "glades": false,
+    "backcountry": false,
+    "night": false,
+    "source": "https://www.skichinapeak.com/"
+  },
+  {
+    "slug": "mt-baker",
+    "name": "Mt. Baker",
+    "state": "WA",
+    "region": "WA",
+    "center": [
+      -121.6665,
+      48.8548
+    ],
+    "status": "live",
+    "vertical": 1480,
+    "trails": 60,
+    "lifts": 10,
+    "glades": true,
+    "backcountry": true,
+    "night": false,
+    "source": "https://www.mtbaker.us/"
   }
 ]

@@ -1,0 +1,23 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "June Mountain",
+  "slug": "june-mountain",
+  "region": "Sierra Nevada",
+  "state": "California",
+  "country": "US",
+  "center": [
+    37.755,
+    -119.0745
+  ],
+  "website": "https://www.junemountain.com/",
+  "lodges": {
+    "42151491": {}
+  },
+  "weather": {
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/REV/56,22/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KMMH/observations?limit=500",
+      "label": "NWS REV and Mammoth Yosemite Airport"
+    }
+  }
+}
