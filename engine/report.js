@@ -304,10 +304,7 @@ export function weatherReport({
     const line = node("div", "statusSource");
     if (!ops.live)
       return ops.source ? [node("div", "statusSource", ops.source)] : [];
-    if (state.previous && !ops.known(true)) {
-      line.textContent = "No lift or trail status for this day";
-      return [line];
-    }
+    if (state.previous && !ops.known(true)) return [];
     const name = node(ops.sourceUrl ? "a" : "span", "", ops.source);
     if (ops.sourceUrl) link(name, ops.sourceUrl);
     const day = new Date(ops.reportedOn + "T12:00:00Z");
@@ -428,6 +425,8 @@ export function weatherReport({
       $("#conditions .availability").hidden = !night;
       $("#conditions .availability").textContent = night;
       stats();
+      // Above the part that folds away, because the map cannot explain itself.
+      $("#unrecorded").hidden = !state.previous || ops.known(true);
       const parts = [...longestWait(), ...silent(), ...credit()];
       $("#status").hidden = !parts.length;
       fill(

@@ -1,6 +1,8 @@
 # Hosting
 
-[site.cfn.yaml](site.cfn.yaml) creates a private S3 bucket, a CloudFront distribution, a TLS certificate, DNS records, a role that lets the `deploy` workflow publish from `main`, the [live status](#live-status) function, and the [group sharing](#group-sharing) function with its table. `www` redirects to the apex domain. The viewer-request function routes `/explore` and `/m/<slug>` to `/index.html` with the original query. Update the stack before serving deep links from an older distribution. Missing assets and unrelated paths retain status 404.
+[site.cfn.yaml](site.cfn.yaml) creates a private S3 bucket, a CloudFront distribution, a TLS certificate, DNS records, a role that lets the `deploy` workflow publish from `main`, the [live status](#live-status) function, and the [group sharing](#group-sharing) function with its table. `www` redirects to the apex domain. The viewer-request function routes `/explore` to `/index.html` and `/m/<slug>` to `/m/<slug>/index.html`, with the original query. Missing pages, missing assets and unrelated paths get the app as the error page, with status 404.
+
+The `deploy` workflow publishes the mountain pages but not this function. The mountain addresses serve their own pages only after a stack update (step 2 of [Set up](#set-up)). Until then they serve the homepage's file and still work.
 
 ## Set up
 

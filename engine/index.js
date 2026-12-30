@@ -255,6 +255,7 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
       .join("") +
     `<span><svg viewBox="0 0 26 16" aria-hidden="true"><path stroke="${grades.advanced.ink}" stroke-width="2.6" stroke-dasharray="6 4" d="M0 14h26"/><path fill="${gladeStyle.tree}" d="M13 0 9.6 5.4h1.5L8.4 11h9.2l-2.7-5.6h1.5z"/></svg>${gladeStyle.label}</span>` +
     '<span id="fade">Faded = closed or not reported</span>' +
+    '<span id="dotted">Dotted = No status that day</span>' +
     `<span id="offmap"><i style="--ink:${routeStyles.backcountry.color}"></i>Backcountry</span></div>`;
   const row = (key, name) =>
     `<label>${name}<input data-layer="${key}" type="checkbox" role="switch"></label>`;
@@ -264,12 +265,16 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
   );
   const computed = state.offered && !!pack.navigation,
     // Names in Layers, and shorter ones for the bar.
-    parts = [
-      ...(routes.some(([key]) => key === "backcountry")
-        ? [["routes", routeStyles.backcountry.name, "Mapped routes"]]
-        : []),
-      ...(computed ? navigationParts : []),
-    ];
+    mapped = routes.some(([key]) => key === "backcountry")
+      ? [["routes", routeStyles.backcountry.name, "Mapped routes"]]
+      : [],
+    // Dense woods or gentle ground can leave a map without a single ski line.
+    guides = computed
+      ? navigationParts.filter(
+          ([key]) => key !== "corridors" || pack.navigation.corridors.length,
+        )
+      : [],
+    parts = [...mapped, ...guides];
   $("#options").innerHTML =
     legend +
     (routes.length || parts.length
@@ -329,9 +334,12 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
   }
   if (computed) {
     bar.innerHTML = navigationBar;
+    // Nor does the legend explain what is not there.
+    for (const el of $$("#terrain [data-for]"))
+      if (!parts.some(([key]) => key === el.dataset.for)) el.remove();
     for (const [key, , name] of [
-      ...parts.slice(-3),
-      ...parts.slice(0, -3),
+      ...guides,
+      ...mapped,
       ["steepness", , "Steepness"],
       ["water", , "Streams"],
     ]) {
@@ -357,7 +365,7 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
     $("#statusHelp").textContent = !ops.known(false)
       ? "There is no lift and trail report for this map, so all of them are drawn the same way. Moving lifts are only a picture."
       : ops.live
-        ? `Lift and trail status comes from ${ops.source} and can change at any time. ${lines} Whatever the source does not report as open is drawn as closed: lifts stand still with a dashed line, trails show only with all trail lines, and parks show no obstacles. The card says whether it is closed or not reported.`
+        ? `Lift and trail status comes from ${ops.source} and can change at any time. ${lines} Whatever the source does not report as open is drawn as closed: lifts stand still with a dashed line, trails show only with all trail lines, and parks show no obstacles. The card says whether it is closed or not reported. Dotted lines on Previous Day mean that no report was saved.`
         : `${lines} Dashed ones are closed.`;
   }
   statusHelp();
@@ -873,8 +881,11 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
     for (const b of chips)
       b.setAttribute("aria-pressed", String(on(b.dataset.layer)));
     for (const el of $$("#terrain [data-for]")) el.hidden = !on(el.dataset.for);
-    $("#key").hidden = !layers.trails && !offmap;
+    const dotted =
+      state.previous && !ops.known(true) && (layers.trails || layers.lifts);
+    $("#key").hidden = !layers.trails && !offmap && !dotted;
     for (const el of $("#key").children) el.hidden = !layers.trails;
+    $("#dotted").hidden = !dotted;
     if (!layers.closed) $("#fade").hidden = true;
     $("#offmap").hidden = !offmap;
     if (!refresh) details.clear();

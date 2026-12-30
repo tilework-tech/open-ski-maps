@@ -852,6 +852,137 @@ for (const size of ["desktop", "phone"])
     assert.deepEqual(ui.errors, []);
   });
 const setup = (size) => sizes[size];
+
+const mint = "82,255,206,255";
+for (const size of ["desktop", "phone", "relief"])
+  test(`a day without any saved status says so and shows nothing as open on ${size}`, async (t) => {
+    const ui = await openPage(t, sizes[size]),
+      { page, $ } = ui,
+      notice = $("#conditions").getByText(
+        "No lift or trail status for this day",
+      );
+    await mountHistory(ui, {}, sizes[size].options);
+    const report = (change = {}) =>
+      page.evaluate(
+        (change) =>
+          map.operations({
+            fetchedAt: new Date().toISOString(),
+            source: "Testberg",
+            today: {
+              lifts: { cabin: { open: true }, tram: { open: true } },
+              closedTrails: ["t1"],
+              unreportedTrails: [],
+            },
+            ...change,
+          }),
+        change,
+      );
+    await report();
+    const overhead = await page.evaluate(async () =>
+      (await map.ready).mountain.cameras.findIndex((c) => c.eye[0] === 0),
+    );
+    await page.evaluate((i) => map.camera(i), Math.max(0, overhead));
+    await ui.frames();
+    const today = await ui.trace();
+    assert.ok(today[mint] > 20, "open lifts today");
+    assert.equal(await notice.isVisible(), false);
+    // A phone keeps the legend in Layers.
+    const explained = async () => {
+      const tucked = !(await $("#key").isVisible());
+      if (tucked) await ui.click("Layers");
+      const shown = await $("#key")
+        .getByText(/^Dotted = No status/)
+        .isVisible();
+      if (tucked) await ui.click("Layers");
+      return shown;
+    };
+    assert.equal(await explained(), false);
+
+    await ui.click("Previous Day");
+    await ui.frames();
+    const before = await ui.trace();
+    assert.equal(before[mint] ?? 0, 0, "no lift looks open");
+    const inked = (seen) =>
+      Object.values(ink).reduce((n, color) => n + (seen[color] ?? 0), 0);
+    assert.ok(inked(before) > 10, "runs keep the color of their grade");
+    assert.ok(inked(before) < 0.7 * inked(today), "runs lose their solid line");
+    // The notice needs no unfolding, and nothing lies over it.
+    assert.equal(await notice.isVisible(), true);
+    const box = await notice.boundingBox(),
+      { width, height } = sizes[size];
+    assert.ok(box.x >= 0 && box.x + box.width <= width);
+    assert.ok(box.y >= 0 && box.y + box.height <= height);
+    assert.equal(
+      await notice.evaluate((el) => {
+        const { left, top, width, height } = el.getBoundingClientRect();
+        return el.contains(
+          el.getRootNode().elementFromPoint(left + width / 2, top + height / 2),
+        );
+      }),
+      true,
+    );
+    assert.equal(await explained(), true);
+    for (const id of ["cabin", "t2"]) {
+      await page.evaluate((id) => map.select(id), id);
+      const status = await $("#feature").locator("em").first().innerText();
+      assert.match(status, /^no status for this day$/i);
+    }
+    await ui.click("Dismiss");
+    await ui.shot(`no status ${size}`);
+
+    // A saved report takes the notice away.
+    await page.evaluate((i) => map.camera(i), Math.max(0, overhead));
+    const { date, noon } = await page.evaluate(() => yesterday);
+    await report({
+      previousDay: {
+        date,
+        snapshots: [
+          {
+            at: new Date(noon).toISOString(),
+            lifts: { cabin: { open: true } },
+            closedTrails: [],
+          },
+        ],
+      },
+    });
+    await ui.frames();
+    assert.equal(await notice.isVisible(), false);
+    assert.ok((await ui.trace())[mint] > 10);
+    assert.equal(await explained(), false);
+    assert.deepEqual(ui.errors, []);
+  });
+
+test("lifts stand still on a day without any saved status", async (t) => {
+  const ui = await openPage(t, { width: 720, height: 480 }),
+    { page } = ui;
+  await mountHistory(ui);
+  await page.evaluate(() => {
+    map.operations({
+      fetchedAt: new Date().toISOString(),
+      source: "Testberg",
+      today: { lifts: { cabin: { open: true } }, closedTrails: [] },
+    });
+    map.select("cabin");
+  });
+  await ui.click("Bottom");
+  await ui.set({ time: "Midday", weather: "Clear" });
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  const shifts = async () => {
+    const first = await ui.shot("lift");
+    await page.waitForTimeout(250);
+    return changed(first, await ui.shot("lift")) > 0;
+  };
+  let moved = false;
+  for (let i = 0; i < 10 && !moved; i++) moved = await shifts();
+  assert.ok(moved, "today the cabins move");
+  await ui.set({ previous: true, time: "Midday", weather: "Clear" });
+  // A slow renderer may still be drawing its last moving frame.
+  let still = 0;
+  for (let i = 0; i < 10 && still < 3; i++)
+    still = (await shifts()) ? 0 : still + 1;
+  assert.equal(still, 3, "nobody knows whether they ran");
+  assert.deepEqual(ui.errors, []);
+});
 async function expandReport(ui) {
   const toggle = ui.page.getByRole("button", { name: /weather report/i });
   if ((await toggle.getAttribute("aria-expanded")) === "false")
@@ -2399,6 +2530,86 @@ for (const size of ["desktop", "phone", "relief"])
       assert.deepEqual(ui.errors, []);
     },
   );
+
+/** Color as lightness and two hues, where distance follows what people see. */
+function perceived([r, g, b]) {
+  const [lr, lg, lb] = [r, g, b].map((v) =>
+      v > 10.3 ? ((v / 255 + 0.055) / 1.055) ** 2.4 : v / 255 / 12.92,
+    ),
+    f = (v) => (v > 0.008856 ? Math.cbrt(v) : 7.787 * v + 16 / 116),
+    x = f((0.4124 * lr + 0.3576 * lg + 0.1805 * lb) / 0.9505),
+    y = f(0.2126 * lr + 0.7152 * lg + 0.0722 * lb),
+    z = f((0.0193 * lr + 0.1192 * lg + 0.9505 * lb) / 1.089);
+  return [116 * y - 16, 500 * (x - y), 200 * (y - z)];
+}
+for (const size of ["desktop", "relief"])
+  test(`hike zones stand out from clear snow in any light on ${size}`, async (t) => {
+    const { width, height } = sizes[size],
+      ui = await above(t, sizes[size], { roads: { features: [] } }),
+      wide = height * 0.3,
+      row = Math.round(height / 2 + wide * 0.45);
+    await ui.click("Backcountry");
+    for (const chip of ["Mapped routes", "Ski lines", "Tree density"])
+      await ui.click(chip);
+    for (const time of [
+      "Morning",
+      "Midday",
+      "Golden Hour",
+      "Alpenglow",
+      "Night",
+    ]) {
+      await ui.set({ time, weather: "Clear" });
+      await ui.frames();
+      await ui.frames();
+      const shot = await ui.shot(`zones ${size} ${time}`),
+        [hikeIn, clear, hikeOut] = [-1, 0, 1].map((k) =>
+          perceived(colorAt(shot, Math.round(width / 2 + k * wide), row)),
+        ),
+        apart = (a, b) => Math.hypot(...a.map((v, i) => v - b[i])),
+        // How far a color leans toward the red and amber of a warning.
+        warm = ([, a, b]) => Math.max(0, a) + Math.max(0, b);
+      const seen = `${time}: ${[hikeIn, clear, hikeOut].map((c) => c.map(Math.round))}`;
+      assert.ok(apart(hikeOut, clear) > 28, "hike out at " + seen);
+      assert.ok(apart(hikeIn, clear) > 20, "hike in at " + seen);
+      assert.ok(apart(hikeIn, hikeOut) > 18, "each other at " + seen);
+      assert.ok(warm(clear) < 0.45 * warm(hikeOut), "clear snow at " + seen);
+    }
+    // Without the zones, the sunset keeps its color.
+    await ui.set({ time: "Alpenglow", weather: "Clear" });
+    await ui.click("Backcountry");
+    await ui.frames();
+    const [r, g] = colorAt(
+      await ui.shot(`sunset ${size}`),
+      Math.round(width / 2),
+      row,
+    );
+    assert.ok(r > 1.25 * g, "the sunset stays pink");
+    assert.deepEqual(ui.errors, []);
+  });
+
+test("a map without computed ski lines offers no button for them", async (t) => {
+  const raw = computed();
+  raw.navigation.corridors = [];
+  const ui = await openPage(t, sizes.desktop),
+    { page, $, click } = ui;
+  await ui.mount(raw);
+  await click("Backcountry");
+  for (const chip of ["Hike zones", "Tree density", "Mapped routes"])
+    assert.ok(await page.getByRole("button", { name: chip }).isVisible(), chip);
+  assert.equal(
+    await page.getByRole("button", { name: "Ski lines" }).count(),
+    0,
+  );
+  assert.doesNotMatch(await $("#terrain").innerText(), /corridor/i);
+  await click("Layers");
+  assert.equal(
+    await page.getByRole("switch", { name: /ski lines/i }).count(),
+    0,
+  );
+  await page.getByRole("switch", { name: /^Hike zones/ }).click();
+  assert.doesNotMatch(await $("#terrain").innerText(), /hike out|corridor/i);
+  assert.deepEqual(ui.errors, []);
+});
 
 test("the Backcountry bar explains the layers that show, and only those", async (t) => {
   const ui = await above(t, sizes.desktop),

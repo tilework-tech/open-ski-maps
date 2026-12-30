@@ -650,7 +650,9 @@ export function inspection({
             : // Where nobody reports, a card has nothing to say about it.
               ops.known(state.previous)
               ? "Status not reported"
-              : "";
+              : ops.live && ops.unrecorded(f, state.previous)
+                ? "No status for this day"
+                : "";
       if (text) {
         const status = node("em", text);
         if (sure) status.className = shut ? "shut" : "open";

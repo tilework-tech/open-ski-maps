@@ -1,7 +1,7 @@
 import { endpoints } from "./navigation.js";
 import { paintCover } from "./cover.js";
 import { clamp } from "./pack.js";
-import { tintsAt } from "./sidecountry.js";
+import { plainGround, tintsAt } from "./sidecountry.js";
 
 /** North-up relief on a 2D canvas, for browsers without WebGL 2. */
 export function software(canvas, state, place, pack, ui) {
@@ -54,7 +54,7 @@ export function software(canvas, state, place, pack, ui) {
       // The trail colors are drawn over this glow.
       if (state.layers.trails)
         lines(
-          lit.filter((t) => !pack.ops.closed(t, state.previous)),
+          lit.filter((t) => pack.ops.running(t, state.previous)),
           "#ffdd8d",
           7,
         );
@@ -79,6 +79,32 @@ export function software(canvas, state, place, pack, ui) {
     b.drawImage(cover, 0, 0, n, n);
     const image = b.getImageData(0, 0, n, n),
       d = image.data;
+    let low = [
+        [62, 39, 83],
+        [12, 62, 121],
+        [43, 25, 80],
+        [11, 17, 44],
+        [40, 53, 80],
+        [64, 87, 119],
+        [26, 45, 66],
+        [121, 153, 169],
+      ][state.style],
+      high = [
+        [255, 198, 130],
+        [255, 254, 243],
+        [255, 105, 136],
+        [117, 150, 214],
+        [201, 220, 250],
+        [224, 233, 255],
+        [149, 177, 196],
+        [233, 248, 255],
+      ][state.style];
+    if (state.sky.time === "Morning")
+      [low, high] = [low, high].map((color) =>
+        color.map((v, j) => v * [1.09, 0.92, 0.87][j]),
+      );
+    if (pack.navigation && state.shows("zones"))
+      [low, high] = [low, high].map((color) => plainGround(color, state));
     for (let i = 0; i < h.length; i++) {
       const light =
         clamp(
@@ -87,26 +113,6 @@ export function software(canvas, state, place, pack, ui) {
               (demScale / 25),
         ) || 0.4;
       const v = d[4 * i] > 120 && state.layers.trees ? 0.58 : 1;
-      const low = [
-          [62, 39, 83],
-          [12, 62, 121],
-          [43, 25, 80],
-          [11, 17, 44],
-          [40, 53, 80],
-          [64, 87, 119],
-          [26, 45, 66],
-          [121, 153, 169],
-        ][state.style],
-        high = [
-          [255, 198, 130],
-          [255, 254, 243],
-          [255, 105, 136],
-          [117, 150, 214],
-          [201, 220, 250],
-          [224, 233, 255],
-          [149, 177, 196],
-          [233, 248, 255],
-        ][state.style];
       const warn = state.layers.steepness && flags[i],
         { wood, zone } = pack.navigation
           ? tintsAt(pack.navigation, i, state)
@@ -127,8 +133,7 @@ export function software(canvas, state, place, pack, ui) {
                 : [255, 133, 27]
           : low.map((a, j) => {
               const base =
-                (a + (high[j] - a) * light * v * (1 - state.sky.wet * 0.22)) *
-                (state.sky.time === "Morning" ? [1.09, 0.92, 0.87][j] : 1);
+                a + (high[j] - a) * light * v * (1 - state.sky.wet * 0.22);
               const over =
                 state.sky.cloudiness * 0.3 +
                 state.sky.veil *

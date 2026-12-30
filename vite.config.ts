@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { defineConfig } from 'vite'
 import { packs } from './tools/packs.mjs'
+import { pages } from './tools/pages.mjs'
 
 /** Search engines read the page without running it, so its counts are filled in here. */
 const counts = {
@@ -26,6 +27,8 @@ export default defineConfig(({ mode }) => ({
         ? { artifact: true, store: process.env.TERRAIN_STORE, only: process.env.ONLY?.split(',') }
         : {},
     ),
+    // An artifact has one page and routes with a hash.
+    mode === 'artifact' ? undefined : pages(),
   ],
   envDir: '..',
   build: {

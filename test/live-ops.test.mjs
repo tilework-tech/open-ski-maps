@@ -147,6 +147,17 @@ test("a visit ends when its time is over, whatever the site asks for", async () 
   await assert.rejects(get(site + "/b"), /time/);
   assert.ok(performance.now() - start < 1000);
 });
+test("a visit that ends between two hops says which wait was too long", async () => {
+  serve({
+    "/robots.txt": "User-agent: *\nCrawl-delay: 10",
+    "/old": { status: 301, headers: { location: "/new" } },
+    "/new": "Report",
+  });
+  await assert.rejects(
+    politeFetcher({ gap: 0, budget: 500 })(site + "/old"),
+    /time.* 10 s\b.*\/new/,
+  );
+});
 
 test("an address that a resort offers to programs needs no robots.txt", async () => {
   serve({ "/robots.txt": "<html>Home page</html>", "/for-agents": "data" });
