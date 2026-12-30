@@ -3275,3 +3275,12 @@ a[role="button"] {
   color: #b4c8dc;
   font-size: 10px;
 }
+/* A phone on its side has room for the numbers and one line of weather. */
+@container ski (max-height: 610px) and (orientation: landscape) {
+  .folded :is(.stamp, .skyname) {
+    display: none;
+  }
+  .folded #gist {
+    margin-top: 6px;
+  }
+}
