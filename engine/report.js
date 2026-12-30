@@ -394,11 +394,14 @@ export function weatherReport({
           " · " +
           weather.label(w.time);
       const seen = hidden ? state.measured : state.sky.weather;
+      const [trails] = counts(),
+        isOld = !live && w.summit;
       const line = [
+        trails.told && `${trails.open}/${trails.told} trails`,
         // Previous Day shows its time beside the slider. Old weather must not
         // look like the weather of this minute.
         !state.previous &&
-          (live || !w.summit ? weather.clock(new Date()) : "Snapshot"),
+          (isOld ? "Snapshot" : !trails.told && weather.clock(new Date())),
         w.summit ? range(w) : "No weather report",
         w.summit && seen,
       ]
@@ -406,7 +409,10 @@ export function weatherReport({
         .join(" · ");
       $("#chip").innerHTML = icon(skyIcon(seen, state.style));
       $("#chip").append(node("span", "", line));
-      fold.setAttribute("aria-label", "Weather report: " + line);
+      fold.setAttribute(
+        "aria-label",
+        "Trails, lifts and weather report: " + line,
+      );
       $("#conditions .skyname").innerHTML = icon(skyIcon(seen, state.style));
       $("#conditions .skyname").append(
         node("b", "", w.summit ? seen : ""),

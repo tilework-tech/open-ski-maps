@@ -128,14 +128,14 @@ function outline(ctx, f, line, view, shut, selected) {
   stroke(ctx, 1.5, ink, shut ? 0.51 : 1);
   ctx.setLineDash([]);
   ctx.lineCap = "round";
-  if (f.glade) trees(ctx, line, shut);
+  if (f.glade) trees(ctx, line, view, shut);
 }
 /** A glade has a broken line. Round ends would close its gaps. */
 function dashes(ctx) {
   ctx.setLineDash(gladeStyle.dash);
   ctx.lineCap = "butt";
 }
-function piste(ctx, f, line, shut, selected, casing = "#fffdfa") {
+function piste(ctx, f, line, view, shut, selected, casing = "#fffdfa") {
   const grade = gradeOf(f);
   const width = (grade.double ? 4.3 : 2.7) + (selected ? 1.8 : 0);
   if (selected) stroke(ctx, width + 5, "#ffd977", shut ? 0.42 : 0.95);
@@ -145,7 +145,7 @@ function piste(ctx, f, line, shut, selected, casing = "#fffdfa") {
   if (grade.double) stroke(ctx, 1.05, "#fffcf1", shut ? 0.34 : 0.93);
   ctx.setLineDash([]);
   ctx.lineCap = "round";
-  if (f.glade) trees(ctx, line, shut);
+  if (f.glade) trees(ctx, line, view, shut);
 }
 /** The outline of a small conifer that stands on a point of the screen. */
 function conifer(ctx, x, y) {
@@ -162,9 +162,10 @@ function conifer(ctx, x, y) {
   ctx.closePath();
 }
 /** Trees on both sides of a line in turn, and at least one on a short line. */
-function trees(ctx, { count, screen, hidden }, shut, every = 34, aside = 9) {
-  const w = ctx.canvas.width + 20,
-    h = ctx.canvas.height + 20,
+function trees(ctx, line, view, shut, every = 34, aside = 9) {
+  const { count, screen, hidden } = line,
+    w = view.width + 20,
+    h = view.height + 20,
     edges = [];
   let total = 0;
   for (let i = 1; i < count; i++) {
@@ -270,7 +271,7 @@ export function drawRoutes(
       if (!traceLine(ctx, line, view)) continue;
       if (f.type === "trail") {
         const casing = shines(f, shut) ? "#ffd27a" : undefined;
-        piste(ctx, f, line, shut, current === f, casing);
+        piste(ctx, f, line, view, shut, current === f, casing);
         continue;
       }
       const { color, dash, width } = routeStyles[routeGroup(f)];

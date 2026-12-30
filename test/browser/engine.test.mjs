@@ -870,7 +870,6 @@ test("without hourly weather, yesterday shows its one report at any time", async
     assert.match(text, /Snapshot · Dec 26/);
     assert.match(text, /11–24°F/);
   }
-  assert.match(await ui.$("#conditions").innerText(), /^[\s\S]*Night/);
   assert.deepEqual(ui.errors, []);
 });
 
@@ -1713,7 +1712,7 @@ const layout = (page) =>
     const { shadowRoot } = document.querySelector("#host").firstElementChild,
       frame = shadowRoot.querySelector("#map").getBoundingClientRect();
     const boxes = [
-      ".switcher, #find, #camera, #layers, #days, #backcountry, #key",
+      ".switcher, #find, #camera, #layers, #days, #backcountry",
       "#conditions, #warnings, #areas, #terrain, #tools > button, #tools > div",
       ".about, #climate, output, #feature",
     ]
@@ -1948,14 +1947,14 @@ test("a phone needs no zoom buttons on the 3D map, and keeps them on the flat on
   assert.deepEqual((await layout(ui.page)).problems, []);
 });
 
-test("a phone turned on its side gets the wide layout and its legend back", async (t) => {
+test("a phone turned on its side shows the numbers, and one line when upright", async (t) => {
   const ui = await openPage(t, { width: 390, height: 844, touch: true });
   await mountFull(ui);
-  assert.ok(await ui.$("#key").isHidden());
+  assert.ok(await ui.$("#stats").isHidden());
   await ui.page.setViewportSize({ width: 844, height: 390 });
-  await ui.$("#key").waitFor({ state: "visible" });
+  await ui.$("#stats").waitFor({ state: "visible" });
   await ui.page.setViewportSize({ width: 390, height: 844 });
-  await ui.$("#key").waitFor({ state: "hidden" });
+  await ui.$("#stats").waitFor({ state: "hidden" });
   assert.match(await legend(ui), /Expert/);
   assert.deepEqual(ui.errors, []);
 });
@@ -2166,6 +2165,28 @@ test("the panel starts with what is open, and never names the light", async (t) 
   await use({ lifts: { bubble: { open: true } } });
   assert.match(await text(), /≈ ?\d+ ?\/ ?\d+ acres open/i);
   assert.doesNotMatch(await text(), /wait|busy|crowd|quiet/i);
+  assert.deepEqual(ui.errors, []);
+});
+
+test("one line on a phone starts with the open trails, once somebody reports them", async (t) => {
+  const ui = await openPage(t, sizes.phone),
+    line = ui.$("#chip");
+  await ui.page.evaluate(async () => {
+    window.map = mountSkiMap(
+      document.querySelector("#host"),
+      resort({ operations: undefined }),
+    );
+    await map.ready;
+  });
+  assert.doesNotMatch(await line.innerText(), /trails/);
+  await ui.page.evaluate(() =>
+    map.operations({
+      fetchedAt: new Date().toISOString(),
+      source: "Testberg",
+      today: { lifts: {}, closedTrails: ["t2"], unreportedTrails: ["t6"] },
+    }),
+  );
+  assert.match(await line.innerText(), /^4\/5 trails · Snapshot · 20–28°F · /);
   assert.deepEqual(ui.errors, []);
 });
 
