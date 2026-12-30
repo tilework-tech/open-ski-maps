@@ -1,0 +1,290 @@
+[
+  {
+    "texture": "native",
+    "device": "desktop",
+    "mountain": "killington",
+    "scene": "midday",
+    "pixels": 1296000,
+    "changed": 0
+  },
+  {
+    "texture": "native",
+    "device": "desktop",
+    "mountain": "killington",
+    "scene": "backcountry",
+    "pixels": 1296000,
+    "changed": 0
+  },
+  {
+    "texture": "native",
+    "device": "desktop",
+    "mountain": "killington",
+    "scene": "nightClear",
+    "pixels": 1296000,
+    "changed": 0
+  },
+  {
+    "texture": "native",
+    "device": "desktop",
+    "mountain": "killington",
+    "scene": "steepness",
+    "pixels": 1296000,
+    "changed": 0
+  },
+  {
+    "texture": "native",
+    "device": "desktop",
+    "mountain": "killington",
+    "scene": "liftBase",
+    "pixels": 1296000,
+    "changed": 0
+  },
+  {
+    "texture": "native",
+    "device": "desktop",
+    "mountain": "vail",
+    "scene": "midday",
+    "pixels": 1296000,
+    "changed": 0
+  },
+  {
+    "texture": "native",
+    "device": "desktop",
+    "mountain": "vail",
+    "scene": "backcountry",
+    "pixels": 1296000,
+    "changed": 0
+  },
+  {
+    "texture": "native",
+    "device": "desktop",
+    "mountain": "vail",
+    "scene": "nightClear",
+    "pixels": 1296000,
+    "changed": 0
+  },
+  {
+    "texture": "native",
+    "device": "desktop",
+    "mountain": "vail",
+    "scene": "steepness",
+    "pixels": 1296000,
+    "changed": 0
+  },
+  {
+    "texture": "native",
+    "device": "desktop",
+    "mountain": "vail",
+    "scene": "liftBase",
+    "pixels": 1296000,
+    "changed": 0
+  },
+  {
+    "texture": "native",
+    "device": "desktop",
+    "mountain": "whistler-blackcomb",
+    "scene": "midday",
+    "pixels": 1296000,
+    "changed": 0
+  },
+  {
+    "texture": "native",
+    "device": "desktop",
+    "mountain": "whistler-blackcomb",
+    "scene": "backcountry",
+    "pixels": 1296000,
+    "changed": 0
+  },
+  {
+    "texture": "native",
+    "device": "desktop",
+    "mountain": "whistler-blackcomb",
+    "scene": "nightClear",
+    "pixels": 1296000,
+    "changed": 0
+  },
+  {
+    "texture": "native",
+    "device": "desktop",
+    "mountain": "whistler-blackcomb",
+    "scene": "steepness",
+    "pixels": 1296000,
+    "changed": 0
+  },
+  {
+    "texture": "native",
+    "device": "desktop",
+    "mountain": "whistler-blackcomb",
+    "scene": "liftBase",
+    "pixels": 1296000,
+    "changed": 0
+  },
+  {
+    "texture": "native",
+    "device": "mobile",
+    "mountain": "killington",
+    "scene": "midday",
+    "pixels": 2962440,
+    "changed": 0
+  },
+  {
+    "texture": "native",
+    "device": "mobile",
+    "mountain": "killington",
+    "scene": "backcountry",
+    "pixels": 2962440,
+    "changed": 0
+  },
+  {
+    "texture": "native",
+    "device": "mobile",
+    "mountain": "killington",
+    "scene": "nightClear",
+    "pixels": 2962440,
+    "changed": 0
+  },
+  {
+    "texture": "native",
+    "device": "mobile",
+    "mountain": "killington",
+    "scene": "steepness",
+    "pixels": 2962440,
+    "changed": 0
+  },
+  {
+    "texture": "native",
+    "device": "mobile",
+    "mountain": "killington",
+    "scene": "liftBase",
+    "pixels": 2962440,
+    "changed": 0
+  },
+  {
+    "texture": "native",
+    "device": "mobile",
+    "mountain": "vail",
+    "scene": "midday",
+    "pixels": 2962440,
+    "changed": 0
+  },
+  {
+    "texture": "native",
+    "device": "mobile",
+    "mountain": "vail",
+    "scene": "backcountry",
+    "pixels": 2962440,
+    "changed": 0
+  },
+  {
+    "texture": "native",
+    "device": "mobile",
+    "mountain": "vail",
+    "scene": "nightClear",
+    "pixels": 2962440,
+    "changed": 0
+  },
+  {
+    "texture": "native",
+    "device": "mobile",
+    "mountain": "vail",
+    "scene": "steepness",
+    "pixels": 2962440,
+    "changed": 0
+  },
+  {
+    "texture": "native",
+    "device": "mobile",
+    "mountain": "vail",
+    "scene": "liftBase",
+    "pixels": 2962440,
+    "changed": 0
+  },
+  {
+    "texture": "native",
+    "device": "mobile",
+    "mountain": "whistler-blackcomb",
+    "scene": "midday",
+    "pixels": 2962440,
+    "changed": 0
+  },
+  {
+    "texture": "native",
+    "device": "mobile",
+    "mountain": "whistler-blackcomb",
+    "scene": "backcountry",
+    "pixels": 2962440,
+    "changed": 0
+  },
+  {
+    "texture": "native",
+    "device": "mobile",
+    "mountain": "whistler-blackcomb",
+    "scene": "nightClear",
+    "pixels": 2962440,
+    "changed": 0
+  },
+  {
+    "texture": "native",
+    "device": "mobile",
+    "mountain": "whistler-blackcomb",
+    "scene": "steepness",
+    "pixels": 2962440,
+    "changed": 0
+  },
+  {
+    "texture": "native",
+    "device": "mobile",
+    "mountain": "whistler-blackcomb",
+    "scene": "liftBase",
+    "pixels": 2962440,
+    "changed": 0
+  },
+  {
+    "texture": "eac",
+    "device": "mobile",
+    "mountain": "killington",
+    "scene": "midday",
+    "pixels": 2962440,
+    "changed": 0
+  },
+  {
+    "texture": "eac",
+    "device": "mobile",
+    "mountain": "killington",
+    "scene": "backcountry",
+    "pixels": 2962440,
+    "changed": 0
+  },
+  {
+    "texture": "eac",
+    "device": "mobile",
+    "mountain": "vail",
+    "scene": "midday",
+    "pixels": 2962440,
+    "changed": 0
+  },
+  {
+    "texture": "eac",
+    "device": "mobile",
+    "mountain": "vail",
+    "scene": "backcountry",
+    "pixels": 2962440,
+    "changed": 0
+  },
+  {
+    "texture": "eac",
+    "device": "mobile",
+    "mountain": "whistler-blackcomb",
+    "scene": "midday",
+    "pixels": 2962440,
+    "changed": 0
+  },
+  {
+    "texture": "eac",
+    "device": "mobile",
+    "mountain": "whistler-blackcomb",
+    "scene": "backcountry",
+    "pixels": 2962440,
+    "changed": 0
+  }
+]

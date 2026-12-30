@@ -19,6 +19,10 @@ Run nothing else during a speed test, and check for leftover Chrome processes fi
 - `visual-diff.mjs` uses the texture format of this computer. `TEXTURES=phone` checks the format of phones.
 - `visual-diff.mjs` hides two bars of controls. Chrome draws their text in one of two ways, by chance of when the fonts arrive.
 
+## Pass 6, 30 December 2026
+
+[Pass 6](pass-6/README.md) compares Killington, Vail and Whistler Blackcomb with the sharper HUD. Mean scripting per frame fell 14.6% on mobile and 10.1% on desktop. First frames arrived about 7% earlier. Frame intervals changed little.
+
 ## Sharp phones, 30 December 2026
 
 This change makes the map sharp on phones with 3 device pixels per CSS pixel, and smooths edges. It costs time and memory. All numbers come from software rendering. No real phone or graphics card was available.
