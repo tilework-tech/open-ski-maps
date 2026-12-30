@@ -1921,7 +1921,7 @@
     },
     {
       "rank": 123,
-      "status": "next",
+      "status": "live",
       "name": "Dodge Ridge Ski Area",
       "state": "CA",
       "country": "US",
@@ -1932,7 +1932,8 @@
       "lifts": 11,
       "aerialLifts": 7,
       "score": 59.2,
-      "source": "https://openskimap.org/?obj=162525ff9a2a65810a602b74f338303d1bb9ea38"
+      "source": "https://openskimap.org/?obj=162525ff9a2a65810a602b74f338303d1bb9ea38",
+      "slug": "dodge-ridge"
     },
     {
       "rank": 124,
@@ -1998,7 +1999,7 @@
     },
     {
       "rank": 128,
-      "status": "next",
+      "status": "live",
       "name": "Homewood Ski Area",
       "state": "CA",
       "country": "US",
@@ -2009,7 +2010,8 @@
       "lifts": 7,
       "aerialLifts": 4,
       "score": 58.5,
-      "source": "https://openskimap.org/?obj=f3545b1a07aba1aff23c5cb645c24225d9eea12a"
+      "source": "https://openskimap.org/?obj=f3545b1a07aba1aff23c5cb645c24225d9eea12a",
+      "slug": "homewood"
     },
     {
       "rank": 129,
@@ -2150,7 +2152,7 @@
     },
     {
       "rank": 138,
-      "status": "next",
+      "status": "live",
       "name": "Mt. Shasta Ski Park",
       "state": "CA",
       "country": "US",
@@ -2161,7 +2163,8 @@
       "lifts": 6,
       "aerialLifts": 4,
       "score": 56.6,
-      "source": "https://openskimap.org/?obj=d02d16e39611d48a0421991064355899bce16402"
+      "source": "https://openskimap.org/?obj=d02d16e39611d48a0421991064355899bce16402",
+      "slug": "mt-shasta-ski-park"
     },
     {
       "rank": 139,
@@ -2272,7 +2275,7 @@
     },
     {
       "rank": 146,
-      "status": "next",
+      "status": "live",
       "name": "Mountain High",
       "state": "CA",
       "country": "US",
@@ -2283,11 +2286,12 @@
       "lifts": 12,
       "aerialLifts": 8,
       "score": 54.9,
-      "source": "https://openskimap.org/?obj=d7cc8768ea056dd9a46d954ce7d03d433288ba8a"
+      "source": "https://openskimap.org/?obj=d7cc8768ea056dd9a46d954ce7d03d433288ba8a",
+      "slug": "mountain-high"
     },
     {
       "rank": 147,
-      "status": "next",
+      "status": "live",
       "name": "Mt. Hood Skibowl",
       "state": "OR",
       "country": "US",
@@ -2298,7 +2302,8 @@
       "lifts": 9,
       "aerialLifts": 4,
       "score": 54.9,
-      "source": "https://openskimap.org/?obj=4edeb68c1b51b4fce1d7289cf145de7e1b7b70cc"
+      "source": "https://openskimap.org/?obj=4edeb68c1b51b4fce1d7289cf145de7e1b7b70cc",
+      "slug": "mt-hood-skibowl"
     },
     {
       "rank": 148,
@@ -2491,7 +2496,7 @@
     },
     {
       "rank": 160,
-      "status": "next",
+      "status": "live",
       "name": "Diamond Peak",
       "state": "NV",
       "country": "US",
@@ -2502,7 +2507,8 @@
       "lifts": 6,
       "aerialLifts": 6,
       "score": 52.4,
-      "source": "https://openskimap.org/?obj=3457f201618d26c97cf0ab0fdbd2a291d4a916c6"
+      "source": "https://openskimap.org/?obj=3457f201618d26c97cf0ab0fdbd2a291d4a916c6",
+      "slug": "diamond-peak"
     },
     {
       "rank": 161,

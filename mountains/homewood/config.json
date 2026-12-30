@@ -1,0 +1,37 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Homewood Ski Area",
+  "slug": "homewood",
+  "region": "Sierra Nevada",
+  "state": "California",
+  "country": "US",
+  "center": [
+    39.0774,
+    -120.1734
+  ],
+  "website": "https://skihomewood.com/",
+  "lifts": {
+    "258140909": null,
+    "258140910": null,
+    "258140911": null
+  },
+  "lodges": {
+    "598966431": {
+      "name": "The North Lodge",
+      "description": "At the north base.",
+      "url": "https://skihomewood.com/"
+    },
+    "lodge-ornl-5034631": {
+      "name": "The South Lodge",
+      "description": "At the south base, below the Quail Chair.",
+      "url": "https://skihomewood.com/"
+    }
+  },
+  "weather": {
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/REV/28,88/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KTVL/observations?limit=500",
+      "label": "NWS REV and South Lake Tahoe Airport"
+    }
+  }
+}

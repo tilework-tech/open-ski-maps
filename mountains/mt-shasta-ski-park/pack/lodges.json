@@ -1,0 +1,23 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"lodges": [
+{"id":"957610936","name":"Upper Lodge","point":[-511,1313],"url":"https://www.skipark.com/","amenities":["fast_food","restaurant","cafe","bar","ski_rental","ski_school","shop:sports"],"description":"At the base of the Douglas and Marmot lifts."}
+],
+"places": [
+{"id":"358797988","name":"Gray Butte","kind":"peak","point":[380,-1819]},
+{"id":"358818527","name":"Red Hill","kind":"peak","point":[215,-158]},
+{"id":"8860853322","name":"Douglas Butte","kind":"peak","point":[331,844]},
+{"id":"8860853325","name":"Marmot Ridge","kind":"peak","point":[-860,256]},
+{"id":"8860853326","name":"Black Diamond Grill","kind":"food","point":[339,834]}
+],
+"buildings": [
+{"name":"Upper Lodge","height_m":22,"path":[[-530,1296],[-531,1326],[-515,1327],[-515,1321],[-511,1322],[-510,1316],[-494,1317],[-494,1303],[-507,1302],[-506,1297],[-530,1296]]},
+{"path":[[-531,1338],[-532,1356],[-506,1357],[-502,1340],[-531,1338]]},
+{"path":[[-595,1357],[-587,1362],[-591,1368],[-599,1363],[-595,1357]]},
+{"path":[[-544,1375],[-543,1380],[-528,1377],[-529,1372],[-544,1375]]},
+{"path":[[-535,1362],[-536,1368],[-529,1369],[-528,1363],[-535,1362]]},
+{"path":[[120,-1360],[130,-1358],[129,-1353],[120,-1355],[120,-1360]]},
+{"path":[[124,-1379],[130,-1377],[129,-1372],[122,-1374],[124,-1379]]}
+]
+}

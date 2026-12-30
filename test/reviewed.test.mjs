@@ -20,6 +20,12 @@ const counts = [
   ["sasquatch", 37, 5, 0, 34, 0],
   ["shames-mountain", 29, 3, 0, 4, 1],
   ["bluewood", 36, 4, 0, 14, 0],
+  ["dodge-ridge", 64, 11, 0, 15, 0],
+  ["homewood", 87, 4, 0, 48, 1],
+  ["mt-shasta-ski-park", 35, 6, 0, 53, 0],
+  ["mountain-high", 39, 10, 0, 54, 0],
+  ["mt-hood-skibowl", 73, 8, 31, 35, 1],
+  ["diamond-peak", 29, 6, 0, 37, 0],
   ["kicking-horse", 77, 5, 0, 31, 1],
   ["revelstoke", 82, 7, 0, 36, 0],
   ["big-white", 119, 15, 7, 56, 1],
@@ -635,6 +641,7 @@ const outlines = {
   "hudson-bay-mountain": 1,
   "mount-ashland": 8,
   "willamette-pass": 2,
+  "dodge-ridge": 2,
   "kicking-horse": 4,
   revelstoke: 11,
   "big-white": 3,
@@ -741,6 +748,8 @@ const outlines = {
 };
 const steep = {
   bluewood: 2,
+  "mt-shasta-ski-park": 2,
+  "mt-hood-skibowl": 1,
   revelstoke: 9,
   "silver-star": 6,
   panorama: 6,
@@ -1118,8 +1127,8 @@ const warnings = {
   heavenly: /Gates only · Unpatrolled/,
 };
 
-test("356 mountains are live, and each has its own pack folder", () => {
-  assert.equal(live.length, 356);
+test("362 mountains are live, and each has its own pack folder", () => {
+  assert.equal(live.length, 362);
   assert.deepEqual(live.map((m) => m.slug).sort(), [...slugs].sort());
   assert.deepEqual(
     [...counts.map(([slug]) => slug), "killington"].sort(),
@@ -1409,6 +1418,35 @@ test("the lifts that make each western mountain what it is are on its map", () =
       );
     assert.ok(!lifts.some((l) => /tub(e|ing)/i.test(l.name)), slug);
   }
+});
+test("Mountain High holds its West and East resorts, and not the snow play hill", () => {
+  const names = load("mountain-high").lifts.map((l) => l.name);
+  for (const name of ["Blue Ridge Express", "Mtn High Express"])
+    assert.ok(names.includes(name), name);
+  assert.ok(!names.includes("Sunrise Quad"));
+});
+test("Homewood shows no lift that the gondola replaced, and says what is missing", () => {
+  const { lifts, notes } = load("homewood");
+  assert.deepEqual(lifts.map((l) => l.name).sort(), [
+    "Ellis Chair",
+    "Old Homewood Express",
+    "Quail Chair",
+    "South Carpet",
+  ]);
+  assert.ok(notes.some((n) => /gondola/i.test(n.title)));
+});
+test("a run whose line is a guess stays off the map", () => {
+  const { trails } = load("dodge-ridge");
+  assert.ok(!trails.some((t) => t.name === "Coyote Trail"));
+});
+test("Skibowl says that its ground is too coarse for cliffs", () => {
+  const { mountain, notes } = load("mt-hood-skibowl"),
+    { lidarShare, cliffs } = mountain.terrain.hazards;
+  assert.deepEqual([lidarShare, cliffs], [0, false]);
+  assert.ok(notes.some((n) => /no cliff flags/.test(n.body)));
+  const surveys = JSON.stringify(mountain.generated.elevation);
+  for (const sheet of ["w121x75", "w122x00"])
+    assert.ok(surveys.includes(sheet + "_or_portland_2008"), sheet);
 });
 test("Palisades Tahoe holds both of its valleys", () => {
   const { trails, lifts } = load("palisades-tahoe"),

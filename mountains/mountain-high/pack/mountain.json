@@ -1,0 +1,277 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "mountain-high-california",
+  "slug": "mountain-high",
+  "name": "Mountain High",
+  "region": "San Gabriel Mountains",
+  "state": "California",
+  "country": "US",
+  "website": "https://www.mthigh.com/",
+  "center": [
+    34.3669,
+    -117.6863
+  ],
+  "bounds": [
+    -117.71891,
+    34.33986,
+    -117.65369,
+    34.39394
+  ],
+  "timezone": "America/Los_Angeles",
+  "projection": {
+    "origin": [
+      34.3669,
+      -117.6863
+    ],
+    "metersPerDegree": [
+      110929.9,
+      91985.8
+    ]
+  },
+  "radius_m": 3000,
+  "elevation": {
+    "summit_m": 2494,
+    "base_m": 2007
+  },
+  "stats": {
+    "lifts": 10,
+    "trails": 39,
+    "vertical_m": 487,
+    "trailLength_km": 17.9,
+    "easy": 7,
+    "intermediate": 13,
+    "advanced": 17,
+    "expert": 2,
+    "glades": 0,
+    "lit": 0,
+    "longestRun_m": 1966
+  },
+  "nightSkiing": {
+    "available": null
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 601,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 1536,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 0.9961
+    },
+    "navigation": {
+      "file": "navigation.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2
+    }
+  },
+  "areas": [
+    {
+      "name": "Big Pines Lodge",
+      "point": [
+        -476,
+        -1115
+      ]
+    },
+    {
+      "name": "Angeles Crest Cafe",
+      "point": [
+        858,
+        -619
+      ]
+    },
+    {
+      "name": "Mtn High Express",
+      "point": [
+        364,
+        997
+      ]
+    },
+    {
+      "name": "Blue Ridge Express",
+      "point": [
+        -478,
+        -48
+      ]
+    },
+    {
+      "name": "Conquest",
+      "point": [
+        -1066,
+        -163
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Mountain High",
+      "icon": "peak",
+      "target": [
+        -512,
+        -315
+      ],
+      "elevation_m": 2309,
+      "eye": [
+        711,
+        1262,
+        -4008
+      ],
+      "width_m": 2611
+    },
+    {
+      "name": "Big Pines Lodge",
+      "icon": "camera",
+      "target": [
+        -507,
+        -938
+      ],
+      "eye": [
+        201,
+        520,
+        -1132
+      ],
+      "labels": [
+        "440777673",
+        "26663219",
+        "236761767",
+        "236761768",
+        "236761770",
+        "236761771",
+        "258013844"
+      ],
+      "readout": [
+        -476,
+        -1115
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        -1000,
+        200
+      ],
+      "eye": [
+        -1233,
+        900,
+        854
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        -2,
+        0
+      ],
+      "eye": [
+        0,
+        4353,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 2829
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        34.35791,
+        -117.68234
+      ],
+      "elevation_m": 2494
+    },
+    "base": {
+      "coordinates": [
+        34.37183,
+        -117.67661
+      ],
+      "elevation_m": 2007
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/LOX/177,55/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KPMD/observations?limit=500",
+      "label": "NWS LOX and Palmdale Regional Airport"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS · USGS 3DEP, GMTED2010 and SRTM",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "Public domain (USGS)"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS LOX and Palmdale Regional Airport",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-30T02:05:48.152Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-30T01:14:03Z",
+    "elevation": [
+      "CA_LosAngeles_B23 99%",
+      "CA_SoCal_Wildfires_B2_2018 0%",
+      "USGS 1/3 arc-second 0%"
+    ],
+    "warnings": []
+  },
+  "backcountry": {
+    "available": true,
+    "because": [
+      "a continuous slope of 762 m and 365 ha off the runs"
+    ]
+  },
+  "files": {
+    "weather": "weather.json",
+    "navigation": "navigation.json"
+  }
+}
