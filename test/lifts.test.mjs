@@ -150,6 +150,27 @@ test("a longer wait fills the corral, and closing empties it", () => {
   assert.ok(short >= 3);
   assert.ok(guests(12) > short * 2);
   assert.equal(guests(null), 0);
+  // A report of no wait is a report of no line.
+  assert.equal(guests(0), 0);
+});
+test("the longest line that a report may give still fits the corral", () => {
+  const cam = camera.clone();
+  cam.position.set(-45, 35, 42);
+  const lifts = create([lift("gondola", 8)]);
+  lifts.update({ closed: () => false, wait: () => 240 });
+  lifts.tick(200, cam);
+  lifts.group.traverse((o) => {
+    if (o.isInstancedMesh)
+      assert.ok(o.count <= o.instanceMatrix.count, `${o.count} drawn`);
+  });
+});
+test("a lift whose wait nobody reported has no line", () => {
+  const cam = camera.clone();
+  cam.position.set(-45, 35, 42);
+  const lifts = create([lift("gondola", 8)]);
+  lifts.update({ closed: () => false, wait: () => null });
+  lifts.tick(200, cam);
+  assert.equal(positions(lifts.group).filter((p) => p.x < -20).length, 0);
 });
 test("two lifts that meet at one station leave room for both bullwheels", () => {
   const one = lift("gondola", 8, { id: "a" }),

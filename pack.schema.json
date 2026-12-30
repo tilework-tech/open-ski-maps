@@ -1280,7 +1280,7 @@
               },
               "busyness": {
                 "type": "object",
-                "description": "Estimated curve, never a live reading",
+                "description": "An estimated curve in older packs. The map ignores it, because it shows only reported waits",
                 "additionalProperties": false,
                 "required": [
                   "from",

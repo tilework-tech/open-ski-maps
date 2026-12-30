@@ -107,11 +107,7 @@
       "description": "K-1 gondola base · dining, restrooms, tickets and rentals.",
       "dining": "Pizza, rice bowls, deli and grill at the food court. Coffee bar and a patio with fire pits.",
       "drinks": "Third-floor K-1 Pub · Superstar Umbrella Bar nearby in spring.",
-      "services": "Restrooms · Lockers · Rentals · Tickets · First aid room at the lodge",
-      "busyness": {
-        "from": 8,
-        "typical": [0.27, 0.36, 0.32, 0.56, 0.88, 0.82, 0.5, 0.39, 0.26]
-      }
+      "services": "Restrooms · Lockers · Rentals · Tickets · First aid room at the lodge"
     },
     "Peak Lodge": {
       "title": "Peak Lodge",
@@ -120,10 +116,6 @@
       "dining": "Summit dining above the K-1 gondola with panoramic Green Mountain views.",
       "drinks": "Full bar at the summit.",
       "services": "Restrooms · Access via K-1 gondola",
-      "busyness": {
-        "from": 8,
-        "typical": [0.26, 0.34, 0.3, 0.53, 0.84, 0.78, 0.47, 0.37, 0.25]
-      },
       "view": [132, 161, -155]
     },
     "Skyeship Lodge": {
@@ -133,10 +125,6 @@
       "dining": "Quick bites by the Route 4 gondola on select winter dates.",
       "drinks": "Seasonal après. The Jerk Jamaican Mountain Grill is up at midstation.",
       "services": "Restrooms · Parking · Stage 1 boarding",
-      "busyness": {
-        "from": 8,
-        "typical": [0.17, 0.22, 0.2, 0.35, 0.55, 0.51, 0.31, 0.24, 0.16]
-      },
       "view": [248, 192, 128]
     },
     "Bear Mountain Lodge": {
@@ -146,10 +134,6 @@
       "dining": "Breakfast, sandwiches, chili and a seasonal grill. Waffle Cabin nearby.",
       "drinks": "Check the seasonal drinks selection at the lodge.",
       "services": "Restrooms · Parking · Bear Mountain and Skye Peak lifts",
-      "busyness": {
-        "from": 8,
-        "typical": [0.21, 0.27, 0.24, 0.43, 0.67, 0.62, 0.38, 0.3, 0.2]
-      },
       "view": [248, 192, 128]
     },
     "Ramshead Lodge": {
@@ -158,11 +142,7 @@
       "description": "Family base · lessons, rentals and dining.",
       "dining": "Seasonal breakfast sandwiches, soups and grab-and-go meals.",
       "drinks": "For a pub, head to nearby Snowshed.",
-      "services": "Restrooms · Lockers · Tickets · Youth programs and family terrain",
-      "busyness": {
-        "from": 8,
-        "typical": [0.22, 0.29, 0.26, 0.45, 0.7, 0.66, 0.4, 0.31, 0.21]
-      }
+      "services": "Restrooms · Lockers · Tickets · Youth programs and family terrain"
     },
     "Snowshed Lodge": {
       "title": "Snowshed Lodge",
@@ -170,11 +150,7 @@
       "description": "Learning area · rentals, lessons, dining and restrooms.",
       "dining": "Food court with soups, burgers, salads and coffee. Patio in warmer weather.",
       "drinks": "Third-floor Snowshed Pub (Long Trail Pub) · Summer Umbrella Bar outside.",
-      "services": "Restrooms · Lockers · Rentals · Tickets · Lessons · Killington Sports",
-      "busyness": {
-        "from": 8,
-        "typical": [0.25, 0.34, 0.3, 0.53, 0.83, 0.77, 0.47, 0.37, 0.24]
-      }
+      "services": "Restrooms · Lockers · Rentals · Tickets · Lessons · Killington Sports"
     },
     "Cooper Lodge": null
   },

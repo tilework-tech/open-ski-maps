@@ -1155,13 +1155,13 @@ a.label:focus-visible {
 #feature.locked {
   min-width: min(298px, 94cqw);
 }
-.actions,
-.choices {
+
+.actions {
   display: flex;
   gap: 5px;
 }
-#feature .actions button,
-.choices button {
+
+#feature .actions button {
   display: flex;
   align-items: center;
   gap: 6px;
@@ -1179,10 +1179,9 @@ kbd {
   padding: 1px 4px;
   border-radius: 4px;
 }
+
 #feature .actions button:hover,
-.choices button:hover,
-#feature .actions button[aria-pressed="true"],
-.choices button[aria-pressed="true"] {
+#feature .actions button[aria-pressed="true"] {
   background: #fbd59a;
   color: #201c30;
 }
@@ -1240,43 +1239,7 @@ kbd {
   padding: 8px 0 0;
   border-top: var(--edge);
 }
-.activity {
-  border-radius: 12px;
-  background: #eafaff0d;
-  padding: 11px 14px;
-  margin: 12px 0;
-  font-size: 11px;
-  color: #bfcedf;
-}
-#lodge .activity h4 {
-  margin: 0;
-  color: white;
-}
-.bars,
-.times {
-  display: flex;
-  align-items: end;
-  justify-content: space-between;
-  gap: 6px;
-}
-.bars {
-  height: 53px;
-  margin: 6px 0 3px;
-}
-.bars i {
-  flex: 1;
-  background: #77cfca;
-  border-radius: 4px 4px 0 0;
-}
-.bars i:nth-child(5),
-.bars i:nth-child(6) {
-  background: #ffd295;
-}
-.times {
-  font: 10px var(--mono);
-  margin-bottom: 5px;
-}
-.season,
+
 #lodge [role="status"] {
   font-size: 10px;
   color: #b4c8dc;
@@ -1420,8 +1383,8 @@ a[role="button"] {
     gap: 5px;
   }
 }
-#feature .actions button,
-.choices button {
+
+#feature .actions button {
   transition: none;
 }
 @container ski (min-width: 881px) {
@@ -1732,37 +1695,6 @@ a[role="button"] {
 #results button {
   overflow-wrap: anywhere;
 }
-
-#key:not([hidden]) {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  position: absolute;
-  top: calc(var(--pad) + 59px);
-  left: 50%;
-  transform: translateX(-50%);
-  color: #192336;
-  background: #fffdf5f2;
-  border: 1px solid #fff9;
-  border-radius: 20px;
-  box-shadow: 0 2px 9px #0b1b3326;
-  padding: 6px 14px;
-  pointer-events: none;
-  font-size: 11px;
-  font-weight: 800;
-  white-space: nowrap;
-}
-#key b {
-  font:
-    700 15px/1 Arial,
-    sans-serif;
-  vertical-align: -1px;
-}
-#fade {
-  border-left: 1px solid #26344838;
-  padding-left: 12px;
-  color: #546073;
-}
 #options .routeOpt {
   font-size: 14px;
   font-weight: 750;
@@ -1779,51 +1711,6 @@ a[role="button"] {
   color: white;
   border: 1px solid #ffffff6b;
   text-shadow: 0 1px 2px #0005;
-}
-@container ski (max-width: 1180px) {
-  #key:not([hidden]) {
-    left: auto;
-    right: var(--pad);
-    top: calc(var(--pad) + 70px);
-    transform: none;
-    align-items: start;
-    flex-direction: column;
-    gap: 4px;
-    border-radius: 12px;
-    padding: 9px 12px;
-  }
-  #fade {
-    border: 0;
-    border-top: 1px solid #26344838;
-    padding: 4px 0 0;
-  }
-}
-@container ski (max-width: 700px) {
-  #key:not([hidden]) {
-    top: 105px;
-    font-size: 10px;
-    gap: 4px;
-    padding: 8px;
-  }
-  .ski-root:has(#feature.locked:not(:empty), #lodge:not([hidden]))
-    > #key:not([hidden]),
-  .ski-root.dropping > #key:not([hidden]) {
-    display: none;
-  }
-}
-@container ski (max-width: 345px) {
-  #key:not([hidden]) {
-    right: 5px;
-    font-size: 9px;
-    padding: 7px 5px;
-  }
-}
-@container ski (max-height: 610px) and (orientation: landscape) {
-  #key:not([hidden]) {
-    top: 68px;
-    right: 70px;
-    gap: 1px;
-  }
 }
 
 #markers small {
@@ -1906,22 +1793,6 @@ a[role="button"] {
   .switcher a {
     font-size: 10px;
   }
-}
-
-/* The amber dashes need the dark casing that they have on the map. */
-#offmap {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-#offmap i {
-  width: 24px;
-  height: 9px;
-  border-radius: 5px;
-  background:
-    repeating-linear-gradient(90deg, var(--ink) 0 5px, transparent 5px 8px)
-      center / 21px 3px no-repeat,
-    #322539;
 }
 #results:not(:has(button)) {
   padding: 10px 12px;
@@ -2019,6 +1890,7 @@ a[role="button"] {
     width: auto;
     height: 44px;
   }
+
   #options,
   #search,
   #cameras {
@@ -2033,7 +1905,6 @@ a[role="button"] {
   }
   #notes button,
   #placeNote,
-  .choices button,
   #feature .actions button,
   #feature .beta button,
   #lodge .beta button {
@@ -2135,12 +2006,6 @@ a[role="button"] {
   font-weight: 800;
   letter-spacing: -0.4px;
   white-space: nowrap;
-}
-.skyname em {
-  margin-left: auto;
-  text-align: right;
-  font: 600 12px "Manrope Variable";
-  color: #dbe3f5;
 }
 #gist {
   display: none;
@@ -2268,15 +2133,6 @@ a[role="button"] {
   margin-top: 9px;
   padding-top: 8px;
   border-top: var(--edge);
-}
-.count {
-  display: inline-flex;
-  gap: 5px;
-  margin-right: 14px;
-  color: #d1d9ee;
-}
-.count b {
-  color: #65edd0;
 }
 .statusSource {
   margin-top: 3px;
@@ -2564,15 +2420,15 @@ a[role="button"] {
     width: min(286px, calc(100cqw - 134px));
     padding: 0 12px 10px;
   }
-  /* Open, it needs the width that the legend takes. */
+  /* Open, it takes the whole width. */
   #conditions:not(.folded) {
     width: min(300px, calc(100cqw - 2 * var(--pad)));
   }
-  .ski-root:has(#conditions:not(.folded)) > #key:not([hidden]) {
-    display: none;
+  /* The button that folds the panel stands beside the numbers. */
+  #conditions #stats {
+    margin: 12px 34px 0 0;
   }
   #conditions .stamp {
-    margin: 12px 30px 0 0;
     font-size: 10px;
     letter-spacing: -0.4px;
   }
@@ -3091,23 +2947,6 @@ a[role="button"] {
     margin-top: 10px;
   }
 
-  /* The legend, as the first thing in Layers */
-  #options #key:not([hidden]) {
-    position: static;
-    transform: none;
-    flex-flow: row wrap;
-    align-items: center;
-    gap: 6px 14px;
-    margin-bottom: 4px;
-    padding: 10px 12px;
-    border-radius: 10px;
-    font-size: 12px;
-  }
-  #options #fade {
-    padding: 0;
-    border: 0;
-  }
-
   /* Previous Day keeps its slider at the bottom. Today has nothing to choose. */
   .ski-root:not(.past) #climate,
   #veil {
@@ -3271,5 +3110,191 @@ a[role="button"] {
     .ski-root:not(.relief) #tools div {
       display: none;
     }
+  }
+}
+/* The visitor on the map */
+#me {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+}
+#me .reach {
+  fill: #2f8bff2e;
+  stroke: #7db7ffcc;
+  stroke-width: 1.5;
+}
+#me .sight {
+  fill: #2f8bff73;
+}
+#me .dot {
+  fill: #1f7dff;
+  stroke: #fff;
+  stroke-width: 3;
+  filter: drop-shadow(0 1px 3px #0009);
+}
+#me .pulse {
+  fill: #2f8bff;
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #me .pulse {
+    animation: pulse 2.2s ease-out infinite;
+  }
+}
+@keyframes pulse {
+  from {
+    transform: none;
+    opacity: 0.65;
+  }
+  to {
+    transform: scale(3.4);
+    opacity: 0;
+  }
+}
+#tools #locate[aria-pressed="true"] {
+  color: #fff;
+  background: #1f7dff;
+}
+#locating {
+  position: absolute;
+  z-index: 2;
+  top: 25%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: min(360px, 100cqw - 2 * var(--pad));
+  padding: 11px 16px;
+  background: #112039f5;
+  border: var(--edge);
+  border-radius: 14px;
+  box-shadow: 0 5px 35px #07102345;
+  font-size: 13px;
+  line-height: 1.4;
+  text-align: center;
+  pointer-events: none;
+}
+
+/* The legend stands first in Layers. The map itself stays clear. */
+#key:not([hidden]) {
+  display: flex;
+  flex-flow: row wrap;
+  align-items: center;
+  gap: 6px 14px;
+  margin-bottom: 4px;
+  padding: 10px 12px;
+  color: #192336;
+  background: #fffdf5f2;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 800;
+}
+#key span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+#key b {
+  font:
+    700 15px/1 Arial,
+    sans-serif;
+}
+#key i {
+  width: 24px;
+  height: 9px;
+}
+#key svg {
+  width: 26px;
+  height: 16px;
+}
+/* The amber dashes need the dark casing that they have on the map. */
+#offmap i {
+  border-radius: 5px;
+  background:
+    repeating-linear-gradient(90deg, var(--ink) 0 5px, transparent 5px 8px)
+      center / 21px 3px no-repeat,
+    #322539;
+}
+#fade {
+  color: #546073;
+}
+
+/* The mountain at a glance */
+#stats {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px 12px;
+  margin: 2px 0 0;
+}
+#stats b {
+  display: block;
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -0.6px;
+  line-height: 1.2;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+#stats .live {
+  color: #65edd0;
+}
+#stats span {
+  color: #b9c5dd;
+  font-size: 13px;
+  letter-spacing: -0.4px;
+}
+#stats small {
+  color: #d1d9ee;
+  font: 600 11px "Manrope Variable";
+  letter-spacing: 0;
+  text-transform: none;
+}
+#stats [title] small {
+  text-decoration: underline dotted #ffffff80;
+  text-underline-offset: 3px;
+}
+#status {
+  margin-top: 6px;
+  color: #d1d9ee;
+  font-size: 11px;
+}
+#status .wait b {
+  color: #ffd28b;
+}
+.stamp {
+  margin-top: 9px;
+  padding-top: 8px;
+  border-top: var(--edge);
+}
+.skyname em {
+  margin-left: auto;
+  font: 600 12px "Manrope Variable";
+  color: #dbe3f5;
+}
+.season {
+  margin-top: 6px;
+  color: #b4c8dc;
+  font-size: 10px;
+}
+/* A phone on its side has room for the numbers and one line of weather. */
+@container ski (max-height: 610px) and (orientation: landscape) {
+  .folded :is(.stamp, .skyname) {
+    display: none;
+  }
+  .folded #gist {
+    margin-top: 6px;
+  }
+  /* The map buttons stand under the header, clear of the places at the bottom. */
+  #tools {
+    top: 64px;
+    bottom: auto;
+  }
+  #areas {
+    right: 0;
+    left: auto;
+    transform: none;
+    max-width: calc(100% - 150px);
   }
 }

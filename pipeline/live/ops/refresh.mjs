@@ -11,10 +11,19 @@ import { reportDate } from "./dates.mjs";
 import { matchFeatures } from "./match.mjs";
 import { OPTED_OUT } from "./opt-out.mjs";
 import { politeFetcher } from "./polite.mjs";
-import { onPage, readNotes, readSnow, readStatus, tidy } from "./read.mjs";
+import {
+  onPage,
+  readAcres,
+  readNotes,
+  readSnow,
+  readStatus,
+  tidy,
+} from "./read.mjs";
 
 /** A report older than this says nothing about today. */
 const OLDEST_REPORT_DAYS = 2;
+/** Nobody waits longer than this, in minutes. */
+const LONGEST_WAIT = 240;
 /** Less than this share of the page or of the map means that one has changed. */
 const LEAST_MATCHED = 0.5;
 
@@ -71,7 +80,7 @@ export function convert({ text, extra }, source, pack, now) {
   }));
   if (!rows.some((row) => row.open !== null))
     throw new Error("No status on the page");
-  const { status, parkCounts, groomed, matched, unmatched, conflicts } =
+  const { status, parkCounts, waits, groomed, matched, unmatched, conflicts } =
     matchFeatures(rows, pack, source.aliases);
   const found = rows.length - unmatched.length,
     named = [...pack.lifts, ...pack.trails].filter((f) => f.name && !f.retired);
@@ -83,7 +92,10 @@ export function convert({ text, extra }, source, pack, now) {
     throw new Error(`Only ${found} of ${rows.length} names match the map`);
   const lifts = pack.lifts.filter((f) => !f.retired),
     { trails } = pack;
-  const notes = readNotes(text, source, extra);
+  const notes = readNotes(text, source, extra),
+    acres = readAcres(text, source, extra),
+    // Zero beside an open run is a field that nobody filled in.
+    blank = !acres?.openAcres && trails.some((f) => status.get(f.id));
   const parks = trails.filter((f) => f.park);
   const counts = parks
     .filter((f) => parkCounts.has(f.id))
@@ -98,7 +110,16 @@ export function convert({ text, extra }, source, pack, now) {
       lifts: Object.fromEntries(
         lifts
           .filter((f) => status.has(f.id))
-          .map((f) => [f.id, { open: status.get(f.id) }]),
+          .map((f) => {
+            const open = status.get(f.id),
+              wait = waits.get(f.id);
+            // Nobody waits for a lift that stands still.
+            const real = open && wait >= 0 && wait <= LONGEST_WAIT;
+            return [
+              f.id,
+              { open, ...(real && { wait_min: Math.round(wait) }) },
+            ];
+          }),
       ),
       // Older reports cannot know about parks newly added to the map.
       ...(parks.length && {
@@ -116,6 +137,7 @@ export function convert({ text, extra }, source, pack, now) {
         ? trails.filter((f) => groomed.has(f.id)).map((f) => f.id)
         : undefined,
       resortNotes: notes.length ? notes : undefined,
+      ...(blank ? null : acres),
     },
     snow: readSnow(text, source, extra) ?? undefined,
   };
@@ -130,6 +152,7 @@ export function convert({ text, extra }, source, pack, now) {
     trails: count(trails),
     groomed: file.today.groomedTrails?.length ?? null,
     snow: file.snow ?? null,
+    acres: file.today.openAcres ?? null,
     unmatched,
     conflicts,
     unreported: [

@@ -209,12 +209,11 @@ for (const [name, { open: decode, source }] of Object.entries(mountains))
       // Closed runs are an option, and look faded
       const total = (c) => Object.values(c).reduce((a, b) => a + b, 0);
       const before = total(await trace());
-      assert.ok(await $("#fade").isHidden());
       if (pack.trails.some((x) => pack.ops.closed(x, false))) {
         await ui.toggle("All trail lines (incl. closed)");
         await frames();
         if (shut.length) assert.ok(total(await trace()) > before);
-        assert.match(await legend(ui), /Faded = Closed/);
+        assert.match(await legend(ui), /faded/i);
         await ui.toggle("All trail lines (incl. closed)");
       }
 
@@ -276,10 +275,10 @@ for (const [name, { open: decode, source }] of Object.entries(mountains))
       await ui.set({ time: "Night", weather: "Snow" });
       const report = $("#conditions");
       await expandReport(ui);
-      assert.match(await report.innerText(), /Night[\s\S]*Snow/);
+      assert.match(await report.innerText(), /Snow/);
       assert.ok(await $("#snow").isVisible());
       await click("Hide weather");
-      assert.match(await report.innerText(), /Night[\s\S]*Weather off/);
+      assert.match(await report.innerText(), /Weather off/);
       assert.ok(await $("#snow").isHidden());
       await click("Show weather");
       assert.ok(await $("#snow").isVisible());
@@ -354,8 +353,11 @@ for (const [name, { open: decode, source }] of Object.entries(mountains))
       assert.ok((await panel.innerText()).includes(lodge.title ?? lodge.name));
       if (lodge.dining)
         assert.ok((await panel.innerText()).includes(lodge.dining));
-      await click("Busy");
-      assert.match(await panel.innerText(), /Saved here · Busy/);
+      // Nobody reports how busy a lodge is, so the map does not guess.
+      assert.doesNotMatch(
+        await panel.innerText(),
+        /busy|busiest|moderate|quiet|typical|activity/i,
+      );
       await ui.shot(`${name} ${size} lodge`);
 
       // Notes
@@ -590,7 +592,8 @@ test("live status names its source and time, and says what it does not know", as
   const report = await panel.innerText();
   assert.match(report, /<b>Testberg<\/b> report/i);
   assert.match(report, /report of \w+ \d+ · checked .*\d:\d\d/i);
-  assert.match(report, /lifts\s*1 of 2 open/i);
+  assert.match(report, /1\s*\/\s*2\s*lifts open/i);
+  assert.match(report, /not reported.*3 trails.*5 lifts/i);
   assert.match(report, /snow base\s*24–40″/i);
   assert.match(report, /<img src=x> Dress <b>warm<\/b>/);
   assert.equal(
@@ -781,7 +784,6 @@ for (const size of ["desktop", "phone"])
       assert.equal(await baseTemp(ui), temp, mark);
       await ui.shot(`timeline ${size} ${mark}`);
     }
-    assert.match(await panel.innerText(), /Night/);
     assert.match(await panel.innerText(), /All lifts spinning/);
 
     // A drag, which snaps to a mark that it comes near
@@ -868,7 +870,6 @@ test("without hourly weather, yesterday shows its one report at any time", async
     assert.match(text, /Snapshot · Dec 26/);
     assert.match(text, /11–24°F/);
   }
-  assert.match(await ui.$("#conditions").innerText(), /^[\s\S]*Night/);
   assert.deepEqual(ui.errors, []);
 });
 
@@ -910,7 +911,7 @@ for (const size of ["desktop", "phone"])
     if (phone) {
       // One line stays: how old it is, the range of temperatures and the sky.
       const chip = await toggle.innerText();
-      assert.match(chip, /^Snapshot · 20–28°F · [\w ]+$/);
+      assert.match(chip, /^5\/6 trails · Snapshot · 20–28°F · [\w ]+$/);
       assert.ok((await toggle.boundingBox()).height <= 44);
       assert.doesNotMatch(await panel.innerText(), /likely fresh snow/i);
     } else {
@@ -945,6 +946,107 @@ for (const size of ["desktop", "phone"])
     assert.doesNotMatch(await panel.innerText(), /likely/i);
     assert.deepEqual(ui.errors, []);
   });
+for (const size of ["desktop", "phone", "relief"])
+  test(`a visitor on the mountain sees a dot where they stand on ${size}`, async (t) => {
+    const ui = await openPage(t, sizes[size]),
+      { page, $ } = ui,
+      pack = load("killington"),
+      peak = pack.places.find((p) => p.kind === "peak"),
+      [latitude, longitude] = pack.locate(peak.x, peak.z),
+      context = page.context(),
+      me = page.getByRole("button", { name: "My location" }),
+      dot = $("#me .dot"),
+      say = (change) =>
+        context.setGeolocation({
+          latitude,
+          longitude,
+          accuracy: 40,
+          ...change,
+        });
+    await context.grantPermissions(["geolocation"]);
+    await say();
+    await ui.mount("/mountains/killington/pack/", sizes[size].options);
+    assert.ok(await dot.isHidden(), "nothing asks before a tap");
+    await me.click();
+    await dot.waitFor({ state: "visible" });
+    assert.equal(await me.getAttribute("aria-pressed"), "true");
+    await ui.frames();
+    await ui.frames();
+    // The camera went there, so the dot is about in the middle.
+    const middle = async (part) => {
+      const b = await $("#me " + part).boundingBox();
+      return [b.x + b.width / 2, b.y + b.height / 2, b.width];
+    };
+    const { width, height } = sizes[size],
+      [x, y] = await middle(".dot");
+    assert.ok(Math.abs(x - width / 2) < width * 0.12, `x ${x}`);
+    assert.ok(Math.abs(y - height / 2) < height * 0.14, `y ${y}`);
+    // The circle is as wide as the device is unsure, and around the dot.
+    const [ringX, , wide] = await middle(".reach");
+    assert.ok(Math.abs(ringX - x) < 8 && wide > 16, `${ringX} ${wide}`);
+    await ui.shot(`location ${size}`);
+    // Walking 200 m east moves the dot and leaves the camera alone.
+    const before = await middle(".dot");
+    await say({ longitude: longitude + 200 / 80729.8 });
+    await page.waitForFunction(
+      ([x, y]) => {
+        const { shadowRoot } =
+            document.querySelector("#host").firstElementChild,
+          b = shadowRoot.querySelector("#me .dot").getBoundingClientRect();
+        return Math.hypot(b.x + b.width / 2 - x, b.y + b.height / 2 - y) > 12;
+      },
+      before.slice(0, 2),
+    );
+    // It stays on the ground while the map moves.
+    const walked = await middle(".dot");
+    await ui.click("Reset view");
+    await ui.frames();
+    await ui.frames();
+    const [u, v] = await middle(".dot");
+    assert.ok(Math.hypot(u - walked[0], v - walked[1]) > 5, "follows the map");
+    await me.click();
+    assert.ok(await dot.isHidden());
+    assert.equal(await me.getAttribute("aria-pressed"), "false");
+    assert.deepEqual(ui.errors, []);
+  });
+test("a visitor at home is told how far away the mountain is", async (t) => {
+  const ui = await openPage(t, sizes.desktop),
+    context = ui.page.context(),
+    me = ui.page.getByRole("button", { name: "My location" });
+  await context.grantPermissions(["geolocation"]);
+  await context.setGeolocation({ latitude: 42.3601, longitude: -71.0589 });
+  await ui.mount("/mountains/killington/pack/");
+  await me.click();
+  const note = ui.page.getByText(
+    /^Outside this mountain's map — 12\d mi away$/,
+  );
+  await note.waitFor();
+  assert.ok(await ui.$("#me .dot").isHidden());
+  assert.equal(await me.getAttribute("aria-pressed"), "false");
+  assert.deepEqual(ui.errors, []);
+});
+test("leaving the map stops the search for the visitor", async (t) => {
+  const ui = await openPage(t, sizes.desktop);
+  const counts = await ui.page.evaluate(async () => {
+    let next = 0;
+    const live = new Set();
+    Object.defineProperty(navigator, "geolocation", {
+      value: {
+        watchPosition: () => (live.add(++next), next),
+        clearWatch: (id) => live.delete(id),
+      },
+    });
+    const map = mountSkiMap(document.querySelector("#host"), resort());
+    await map.ready;
+    const { shadowRoot } = document.querySelector("#host").firstElementChild;
+    shadowRoot.querySelector('[aria-label="My location"]').click();
+    const during = live.size;
+    map.destroy();
+    return [during, live.size];
+  });
+  assert.deepEqual(counts, [1, 0]);
+});
+
 test("page keys belong to the page until the map is in use", async (t) => {
   const ui = await openPage(t, sizes.embedded);
   const { page } = ui;
@@ -1416,6 +1518,21 @@ test("the night report counts only the lit runs that are open that day", async (
     map.set({ time: "Night" });
   });
   assert.match(await report(), /lit trails? closed/);
+  // One lit run is closed, and nobody says anything about the other.
+  await ui.page.evaluate(async () => {
+    map.destroy();
+    const raw = resort({ operations: undefined });
+    for (const f of raw.trails.features) f.lit = ["t2", "t4"].includes(f.id);
+    window.map = mountSkiMap(document.querySelector("#host"), raw);
+    await map.ready;
+    map.set({ time: "Night" });
+    map.operations({
+      fetchedAt: new Date().toISOString(),
+      source: "Testberg",
+      today: { lifts: {}, closedTrails: ["t2"], unreportedTrails: ["t4"] },
+    });
+  });
+  assert.match(await report(), /no lit trail is reported open/i);
   assert.deepEqual(ui.errors, []);
 });
 
@@ -1595,7 +1712,7 @@ const layout = (page) =>
     const { shadowRoot } = document.querySelector("#host").firstElementChild,
       frame = shadowRoot.querySelector("#map").getBoundingClientRect();
     const boxes = [
-      ".switcher, #find, #camera, #layers, #days, #backcountry, #key",
+      ".switcher, #find, #camera, #layers, #days, #backcountry",
       "#conditions, #warnings, #areas, #terrain, #tools > button, #tools > div",
       ".about, #climate, output, #feature",
     ]
@@ -1830,14 +1947,16 @@ test("a phone needs no zoom buttons on the 3D map, and keeps them on the flat on
   assert.deepEqual((await layout(ui.page)).problems, []);
 });
 
-test("a phone turned on its side gets the wide layout and its legend back", async (t) => {
+test("a phone turned on its side shows the numbers, and one line when upright", async (t) => {
   const ui = await openPage(t, { width: 390, height: 844, touch: true });
   await mountFull(ui);
-  assert.ok(await ui.$("#key").isHidden());
+  assert.ok(await ui.$("#stats").isHidden());
   await ui.page.setViewportSize({ width: 844, height: 390 });
-  await ui.$("#key").waitFor({ state: "visible" });
+  await ui.$("#stats").waitFor({ state: "visible" });
+  await ui.shot("side");
+  assert.deepEqual((await layout(ui.page)).problems, []);
   await ui.page.setViewportSize({ width: 390, height: 844 });
-  await ui.$("#key").waitFor({ state: "hidden" });
+  await ui.$("#stats").waitFor({ state: "hidden" });
   assert.match(await legend(ui), /Expert/);
   assert.deepEqual(ui.errors, []);
 });
@@ -1996,11 +2115,130 @@ test("the outline of the terrain is smooth against the sky", async (t) => {
   assert.deepEqual(ui.errors, []);
 });
 
+test("the panel starts with what is open, and never names the light", async (t) => {
+  const ui = await openPage(t, sizes.desktop),
+    panel = ui.$("#conditions"),
+    text = async () => (await panel.innerText()).replace(/\s+/g, " ");
+  await ui.page.evaluate(async () => {
+    window.map = mountSkiMap(
+      document.querySelector("#host"),
+      resort({ operations: undefined }),
+    );
+    await map.ready;
+  });
+  // Without a report there are only totals, and nothing claims to be open.
+  assert.match(await text(), /6 trails 7 lifts ≈ ?\d+ acres/i);
+  assert.doesNotMatch(await text(), /open/i);
+  const acres = ui.$("#stats [title]");
+  assert.match(await acres.getAttribute("title"), /estimate/i);
+  for (const time of ["Morning", "Midday", "Golden Hour", "Alpenglow"]) {
+    await ui.set({ time, weather: "Clear" });
+    assert.doesNotMatch(await text(), new RegExp(time, "i"));
+    assert.match(await text(), /Clear/);
+  }
+  const use = (today) =>
+    ui.page.evaluate(
+      (today) =>
+        map.operations({
+          fetchedAt: new Date().toISOString(),
+          source: "Testberg",
+          today: {
+            lifts: {
+              bubble: { open: true, wait_min: 19 },
+              cabin: { open: true, wait_min: 4 },
+              tram: { open: false },
+            },
+            closedTrails: ["t2"],
+            unreportedTrails: ["t6"],
+            ...today,
+          },
+        }),
+      today,
+    );
+  // The resort's own acres stand as they are.
+  await use({ openAcres: 1229, totalAcres: 3360 });
+  assert.match(
+    await text(),
+    /4 ?\/ ?5 trails open 2 ?\/ ?3 lifts open 1,229 ?\/ ?3,360 acres open/i,
+  );
+  assert.doesNotMatch(await text(), /≈/);
+  // Only a reported wait says anything about crowds.
+  assert.match(await text(), /longest reported wait 19 min · orange six/i);
+  await use({ lifts: { bubble: { open: true } } });
+  assert.match(await text(), /≈ ?\d+ ?\/ ?\d+ acres open/i);
+  assert.doesNotMatch(await text(), /wait|busy|crowd|quiet/i);
+  assert.deepEqual(ui.errors, []);
+});
+
+test("the numbers on a phone keep clear of the button that folds them", async (t) => {
+  const ui = await openPage(t, sizes.phone);
+  await ui.mount(null);
+  await ui.page.evaluate(() =>
+    map.operations({
+      fetchedAt: new Date().toISOString(),
+      source: "Testberg",
+      today: {
+        lifts: { cabin: { open: true } },
+        closedTrails: [],
+        unreportedTrails: [],
+        openAcres: 13348,
+        totalAcres: 13500,
+      },
+    }),
+  );
+  await expandReport(ui);
+  const button = await ui.$("#fold").boundingBox();
+  for (const number of await ui.$("#stats b").all()) {
+    const { x, y, width } = await number.boundingBox();
+    assert.ok(x + width <= button.x || y >= button.y + button.height);
+  }
+  assert.deepEqual(ui.errors, []);
+});
+
+test("one line on a phone starts with the open trails, once somebody reports them", async (t) => {
+  const ui = await openPage(t, sizes.phone),
+    line = ui.$("#chip");
+  await ui.page.evaluate(async () => {
+    window.map = mountSkiMap(
+      document.querySelector("#host"),
+      resort({ operations: undefined }),
+    );
+    await map.ready;
+  });
+  assert.doesNotMatch(await line.innerText(), /trails/);
+  await ui.page.evaluate(() =>
+    map.operations({
+      fetchedAt: new Date().toISOString(),
+      source: "Testberg",
+      today: { lifts: {}, closedTrails: ["t2"], unreportedTrails: ["t6"] },
+    }),
+  );
+  assert.match(await line.innerText(), /^4\/5 trails · Snapshot · 20–28°F · /);
+  assert.deepEqual(ui.errors, []);
+});
+
+test("nothing explains the colors over the map, and Layers does", async (t) => {
+  for (const size of ["desktop", "phone"]) {
+    const ui = await openPage(t, sizes[size]),
+      key = ui.$("#key");
+    await ui.mount(null);
+    assert.ok(await key.isHidden(), size);
+    await ui.click("Layers");
+    assert.match(
+      (await key.innerText()).replace(/\s+/g, " "),
+      /Easy.*Intermediate.*Advanced.*Expert.*Glade/,
+    );
+    await ui.shot(`legend ${size}`);
+    assert.deepEqual(ui.errors, []);
+  }
+});
+
 test("the legend explains the backcountry lines only while they show", async (t) => {
   const ui = await openPage(t, sizes.desktop);
   const { page, $, click } = ui;
   await ui.mount(null);
   const legend = () => $("#key").innerText();
+  await click("Layers");
   assert.doesNotMatch(await legend(), /Backcountry/);
   await click("Backcountry");
   assert.match(await legend(), /Expert[\s\S]*Backcountry/);
@@ -2024,7 +2262,6 @@ test("a hill without backcountry offers no trace of it", async (t) => {
   assert.ok(await $("#terrain").isHidden());
   assert.equal((await ui.trace())[amber] ?? 0, 0);
   assert.equal(await $("#markers .historicPin:visible").count(), 0);
-  assert.doesNotMatch(await $("#key").innerText(), /Backcountry/);
   await click("Layers");
   assert.doesNotMatch(await $("#options").innerText(), /Backcountry|Logging/);
   await click("Find");

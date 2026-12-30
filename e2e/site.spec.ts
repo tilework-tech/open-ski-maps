@@ -340,7 +340,6 @@ test('direct links look back through yesterday hour by hour', async ({ page }) =
   await page.getByRole('button', { name: /^Night/ }).click()
   await expect(slider).toHaveAttribute('aria-valuetext', /7:30 PM/)
   await expect(panel).toContainText(/7:30 PM/)
-  await expect(panel).toContainText(/Night/)
 })
 test('leaving while a mountain is still loading leaves nothing behind', async ({ page }) => {
   let release = () => {}

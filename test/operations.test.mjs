@@ -81,6 +81,61 @@ test("a trail that the report does not list has no status", () => {
   assert.equal(ops.closed(find("t1"), false), true);
   assert.equal(ops.reported(find("t2"), false), false);
 });
+test("what a report leaves out is drawn as closed, on the days that have a report", () => {
+  const { ops, find, use } = open({ operations: undefined });
+  const shut = (previous) =>
+    ["cabin", "bubble", "t1", "t2", "t3"].filter((id) =>
+      ops.closed(find(id), previous),
+    );
+  // Without any report the map claims nothing.
+  assert.deepEqual([shut(false), shut(true)], [[], []]);
+  const today = { ...live().today, unreportedTrails: ["t2"] };
+  use(live({ today }));
+  assert.deepEqual(shut(false), ["bubble", "t1", "t2"]);
+  assert.deepEqual(shut(true), [], "nobody reported on yesterday");
+  assert.equal(ops.visible(find("t2"), false, false), false);
+  assert.equal(ops.visible(find("t2"), false, true), true);
+  use(
+    live({
+      today,
+      previousDay: {
+        date: "2026-12-26",
+        snapshots: [
+          {
+            at: "2026-12-26T17:30:00Z",
+            lifts: { bubble: { open: true } },
+            closedTrails: ["t3"],
+            unreportedTrails: ["t1"],
+          },
+        ],
+      },
+    }),
+  );
+  assert.deepEqual(shut(true), ["cabin", "t1", "t3"]);
+});
+test("open acres are shown only as a number that could be real", () => {
+  const { ops, use } = open({ operations: undefined });
+  const acres = (change) => {
+    use(live({ today: { ...live().today, ...change } }));
+    return ops.acres(false);
+  };
+  assert.deepEqual(acres({ openAcres: 229, totalAcres: 1360 }), {
+    open: 229,
+    total: 1360,
+  });
+  assert.deepEqual(acres({ openAcres: 82 }), { open: 82 });
+  for (const bad of [
+    {},
+    { totalAcres: 1360 },
+    { openAcres: "82" },
+    { openAcres: -1 },
+    { openAcres: 1e9 },
+  ])
+    assert.equal(acres(bad), null, JSON.stringify(bad));
+  // A total below the open part is a mistake, and the open part still counts.
+  assert.deepEqual(acres({ openAcres: 900, totalAcres: 80 }), { open: 900 });
+  assert.equal(ops.acres(true), null);
+});
 test("only a wait that could be real is shown", () => {
   const { ops, find, use } = open({ operations: undefined });
   const wait = (wait_min) => {
@@ -111,19 +166,22 @@ test("a map knows when the day of its status is over", () => {
   assert.equal(over("2026-12-28T05:01:00Z"), true);
 });
 
+const others = { bubble: { open: true }, old: { open: true } };
 const snapshots = [
   {
     at: "2026-12-26T13:40:00Z",
-    lifts: { tram: { open: false }, cabin: { open: false } },
+    lifts: { ...others, tram: { open: false }, cabin: { open: false } },
     closedTrails: ["t1", "t2"],
+    unreportedTrails: [],
     resortNotes: ["Tram on wind hold"],
     snow: { baseDepth_cm: 50, snowfall24h_cm: null },
     moment: "opening",
   },
   {
     at: "2026-12-26T17:30:00Z",
-    lifts: { tram: { open: true }, cabin: { open: true } },
+    lifts: { ...others, tram: { open: true }, cabin: { open: true } },
     closedTrails: ["t2"],
+    unreportedTrails: [],
     groomedTrails: ["t1"],
     resortNotes: ["Tram is spinning", 7, " "],
     snow: { baseDepth_cm: 56, snowfall24h_cm: 8 },

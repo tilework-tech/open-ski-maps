@@ -66,7 +66,7 @@ Never edit files in `mountains/<slug>/pack/`. The next build replaces them. Put 
 - By default, lines tagged `freeride` go to Backcountry. Set `trails.<id>.difficulty` only for a verified resort run. Keep touring and off-map terrain out of the resort trail layer. For a mapped line beyond the ski area boundary, list it in `routes` with the kind `tour`.
 - Look for false steps in lidar before you trust pitch or cliffs. To leave out a faulty survey, name it in `skipLidar` and explain why in `sources.md`.
 - For a United States lodge that OpenStreetMap lacks, add `lodge-ornl-<BUILD_ID>` to `lodges`. The ID comes from [USA Structures](https://www.arcgis.com/home/item.html?id=0ec8512ad21e4bb987d7e848d14e7e24).
-- Lodge details stay empty until someone supplies them. Do not guess hours, menus or services.
+- Lodge details stay empty until someone supplies them. Do not guess hours, menus, services or crowds.
 - To keep a run or lift closed until further notice, set `outOfService` to the reason, in `trails.<id>` or `lifts.<id>`. Use it only for a closure that you can source, not for daily status. A live report overrides it. A lift that is gone for good is `retired` instead.
 - If OpenStreetMap still tags a lift as `abandoned`, set `lifts.<id>.retired` to `false` only after confirming that the current lift uses that way’s alignment. This overrides only the `abandoned` tag.
 - `notes.json` holds community notes. Paste what **Copy JSON for PR** gives you.

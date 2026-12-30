@@ -52,6 +52,14 @@ export const routeStyles = {
   },
   cutback: { label: "Cut-back line", color: "#ff4a5e", width: 3.2 },
 };
+/** Trees beside a glade, so that it never reads as a cut run. */
+export const gladeStyle = {
+  label: "Glade",
+  dash: [7, 5],
+  tree: "#17734c",
+  faded: "#5c8672",
+  edge: "#f6fff4",
+};
 export const routeGroup = (f) =>
   f.type === "corridor"
     ? "corridor"
@@ -116,15 +124,77 @@ function outline(ctx, f, line, view, shut, selected) {
   if (!traceLine(ctx, line, view)) return;
   if (selected) stroke(ctx, 6, "#ffd977", shut ? 0.42 : 0.95);
   stroke(ctx, 2.8, "#fffdfa", shut ? 0.16 : 0.7);
+  if (f.glade) dashes(ctx);
   stroke(ctx, 1.5, ink, shut ? 0.51 : 1);
+  ctx.setLineDash([]);
+  ctx.lineCap = "round";
+  if (f.glade) trees(ctx, line, view, shut);
 }
-function piste(ctx, f, shut, selected, casing = "#fffdfa") {
+/** A glade has a broken line. Round ends would close its gaps. */
+function dashes(ctx) {
+  ctx.setLineDash(gladeStyle.dash);
+  ctx.lineCap = "butt";
+}
+function piste(ctx, f, line, view, shut, selected, casing = "#fffdfa") {
   const grade = gradeOf(f);
   const width = (grade.double ? 4.3 : 2.7) + (selected ? 1.8 : 0);
   if (selected) stroke(ctx, width + 5, "#ffd977", shut ? 0.42 : 0.95);
   stroke(ctx, width + 1.8, casing, shut ? 0.16 : 0.85);
+  if (f.glade) dashes(ctx);
   stroke(ctx, width, shut ? grade.faded : grade.ink, shut ? 0.51 : 1);
   if (grade.double) stroke(ctx, 1.05, "#fffcf1", shut ? 0.34 : 0.93);
+  ctx.setLineDash([]);
+  ctx.lineCap = "round";
+  if (f.glade) trees(ctx, line, view, shut);
+}
+/** The outline of a small conifer that stands on a point of the screen. */
+function conifer(ctx, x, y) {
+  ctx.moveTo(x, y - 11);
+  for (const [a, b] of [
+    [3.4, -5.6],
+    [1.9, -5.6],
+    [4.6, 0],
+    [-4.6, 0],
+    [-1.9, -5.6],
+    [-3.4, -5.6],
+  ])
+    ctx.lineTo(x + a, y + b);
+  ctx.closePath();
+}
+/** Trees on both sides of a line in turn, and at least one on a short line. */
+function trees(ctx, line, view, shut, every = 34, aside = 9) {
+  const { count, screen, hidden } = line,
+    w = view.width + 20,
+    h = view.height + 20,
+    edges = [];
+  let total = 0;
+  for (let i = 1; i < count; i++) {
+    if (hidden[i - 1] || hidden[i]) continue;
+    const x = screen[i * 2 - 2],
+      y = screen[i * 2 - 1],
+      dx = screen[i * 2] - x,
+      dy = screen[i * 2 + 1] - y,
+      length = Math.hypot(dx, dy);
+    // Close to the camera, an edge can reach far beyond the picture.
+    if (!length || length > 4000) continue;
+    edges.push([x, y, dx / length, dy / length, length]);
+    total += length;
+  }
+  ctx.beginPath();
+  let left = Math.min(every, total) / 2,
+    side = 1;
+  for (const [x, y, u, v, length] of edges) {
+    for (; left < length; left += every, side = -side) {
+      const a = x + u * left - v * aside * side,
+        b = y + v * left + u * aside * side + 5;
+      if (a > -20 && a < w && b > -20 && b < h) conifer(ctx, a, b);
+    }
+    left -= length;
+  }
+  stroke(ctx, 2.6, gladeStyle.edge, shut ? 0.2 : 0.9);
+  ctx.globalAlpha = shut ? 0.5 : 1;
+  ctx.fillStyle = shut ? gladeStyle.faded : gladeStyle.tree;
+  ctx.fill();
 }
 /**
  * Lamps along a lit run, beneath its line. The line keeps its width on the
@@ -201,7 +271,7 @@ export function drawRoutes(
       if (!traceLine(ctx, line, view)) continue;
       if (f.type === "trail") {
         const casing = shines(f, shut) ? "#ffd27a" : undefined;
-        piste(ctx, f, shut, current === f, casing);
+        piste(ctx, f, line, view, shut, current === f, casing);
         continue;
       }
       const { color, dash, width } = routeStyles[routeGroup(f)];

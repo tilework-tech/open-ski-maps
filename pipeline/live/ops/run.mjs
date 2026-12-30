@@ -43,7 +43,7 @@ for (const r of results) {
   if (r.error) console.log(`✗ ${r.slug}: ${r.error}`);
   else
     console.log(
-      `✓ ${r.slug}: lifts ${part(r.lifts)}; trails ${part(r.trails)}; ${r.groomed ?? "no"} groomed; base ${r.snow?.baseDepth_cm ?? "?"} cm, new ${r.snow?.snowfall24h_cm ?? "?"} cm`,
+      `✓ ${r.slug}: lifts ${part(r.lifts)}; trails ${part(r.trails)}; ${r.groomed ?? "no"} groomed; base ${r.snow?.baseDepth_cm ?? "?"} cm, new ${r.snow?.snowfall24h_cm ?? "?"} cm; ${r.acres ?? "?"} acres open`,
     );
   if (values.names && !r.error) {
     console.log("    not on the map: " + r.unmatched.join(", "));
@@ -56,6 +56,6 @@ const good = results.filter((r) => !r.error).length;
 console.log(`${good} of ${results.length} mountains refreshed`);
 const having = (test) => results.filter((r) => !r.error && test(r)).length;
 console.log(
-  `${having((r) => r.groomed)} with groomed runs, ${having((r) => r.snow?.baseDepth_cm)} with base depth, ${having((r) => (r.snow?.snowfall24h_cm ?? null) !== null)} with snowfall`,
+  `${having((r) => r.groomed)} with groomed runs, ${having((r) => r.snow?.baseDepth_cm)} with base depth, ${having((r) => (r.snow?.snowfall24h_cm ?? null) !== null)} with snowfall, ${having((r) => r.acres !== null)} with open acres`,
 );
 if (!good) process.exitCode = 1;

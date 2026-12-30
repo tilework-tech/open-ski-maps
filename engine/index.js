@@ -5,10 +5,11 @@ import { conditions as weatherFor } from "./conditions.js";
 import { hud } from "./hud.js";
 import { icon } from "./icons.js";
 import { inspection } from "./inspect.js";
+import { tracker, visitor } from "./location.js";
 import { people } from "./people.js";
 import { EXAGGERATION, loadPack, outlinePack, readFiles } from "./pack.js";
 import { random } from "./random.js";
-import { grades, routeGroup, routeStyles } from "./routes.js";
+import { gladeStyle, grades, routeGroup, routeStyles } from "./routes.js";
 import { navigationBar, navigationParts, wayOut } from "./sidecountry.js";
 import { weatherReport } from "./report.js";
 import { software } from "./software.js";
@@ -239,20 +240,17 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
   const caption = document.createElement("small");
   caption.textContent = "Camera views";
   $("#cameras").append(caption, ...views);
-  $("#key").innerHTML =
+  const legend =
+    '<div id="key" role="note" aria-label="Map legend">' +
     Object.values(grades)
       .map(
         (g) =>
           `<span><b style="color:${g.ink}">${g.symbol}</b> ${g.label}</span>`,
       )
       .join("") +
-    '<span id="fade">Faded = Closed</span>' +
-    `<span id="offmap"><i style="--ink:${routeStyles.backcountry.color}"></i>Backcountry</span>`;
-  /** A phone has no room for the legend on the map, and keeps it in Layers. */
-  function placeKey() {
-    if (ui.phone()) $("#options").prepend($("#key"));
-    else $("#conditions").before($("#key"));
-  }
+    `<span><svg viewBox="0 0 26 16" aria-hidden="true"><path stroke="${grades.advanced.ink}" stroke-width="2.6" stroke-dasharray="6 4" d="M0 14h26"/><path fill="${gladeStyle.tree}" d="M13 0 9.6 5.4h1.5L8.4 11h9.2l-2.7-5.6h1.5z"/></svg>${gladeStyle.label}</span>` +
+    '<span id="fade">Faded = closed or not reported</span>' +
+    `<span id="offmap"><i style="--ink:${routeStyles.backcountry.color}"></i>Backcountry</span></div>`;
   const row = (key, name) =>
     `<label>${name}<input data-layer="${key}" type="checkbox" role="switch"></label>`;
   // Layers with nothing to show would only raise false hopes.
@@ -268,6 +266,7 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
       ...(computed ? navigationParts : []),
     ];
   $("#options").innerHTML =
+    legend +
     (routes.length || parts.length
       ? "<small>Off-Map &amp; Backcountry</small>" +
         parts.map(([key, name]) => row(key, name)).join("") +
@@ -281,7 +280,6 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
       .map(([key, name]) => row(key, name))
       .join("") +
     '<button id="placeNote" data-icon="drop">Drop map note</button>';
-  placeKey();
   const switches = $$("#options input[data-layer]"),
     standing = pack.trails.some((t) => t.outOfService);
   for (const [key, color] of [
@@ -348,12 +346,12 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
   for (const el of $$("[data-icon]"))
     el.insertAdjacentHTML("afterbegin", icon(el.dataset.icon));
   function statusHelp() {
-    const lines = "Mint lift lines are open and dashed ones are closed.";
+    const lines = "Mint lift lines are open.";
     $("#statusHelp").textContent = !ops.known(false)
       ? "There is no lift and trail report for this map, so all of them are drawn the same way. Moving lifts are only a picture."
       : ops.live
-        ? `Lift and trail status comes from ${ops.source} and can change at any time. ${lines} Cards flag missing reports. Parks without a report use closed styling and show no obstacles.`
-        : lines;
+        ? `Lift and trail status comes from ${ops.source} and can change at any time. ${lines} Whatever the source does not report as open is drawn as closed: lifts stand still with a dashed line, trails show only with all trail lines, and parks show no obstacles. The card says whether it is closed or not reported.`
+        : `${lines} Dashed ones are closed.`;
   }
   statusHelp();
   const switcher = $(".switcher select");
@@ -372,7 +370,6 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
     state,
     pack,
     ui,
-    weather,
     reveal(shut) {
       state.layers.trails = true;
       if (shut) state.layers.closed = true;
@@ -545,12 +542,7 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
               .map(ui.box)
               .filter((b) => b.right > b.left)
           : state.layers.backcountry
-            ? [
-                panel,
-                ui.box($("#key")),
-                ui.box($("#tools")),
-                ui.box(computed ? bar : $("#areas")),
-              ]
+            ? [panel, ui.box($("#tools")), ui.box(computed ? bar : $("#areas"))]
             : [],
         alert: ui.box(warnings),
         w: ui.width(),
@@ -569,6 +561,7 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
           bottom > b.top - 4,
       );
     details.project(projectLine, paths, range, w, h);
+    me.draw(project, range);
     const occupied = details.markers(project, sizeOf, w, h, controls),
       // Labels make room for friends, who do not count as labels.
       guests = friends?.place(view, sizeOf, w, h) ?? [];
@@ -622,6 +615,40 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
       }
     }
   }
+
+  // Where the visitor is. Nothing asks for it before a tap on the button.
+  const me = visitor($("#me"), pack),
+    locate = $("#locate"),
+    locating = $("#locating");
+  let quiet;
+  const position = tracker({
+    pack,
+    geolocation: navigator.geolocation,
+    onChange({ on, at, arrived, message }) {
+      locate.setAttribute("aria-pressed", String(on));
+      me.show(at);
+      locating.textContent = message;
+      locating.hidden = !message;
+      clearTimeout(quiet);
+      // While the search goes on, so does its message.
+      if (message && !on)
+        quiet = setTimeout(() => (locating.hidden = true), 8000);
+      if (arrived) {
+        close();
+        details.clear();
+        for (const b of $$("#areas button")) b.removeAttribute("aria-pressed");
+        engine.focus(at.x, at.z, false);
+        read(at.x, at.z);
+      }
+      engine.redraw();
+    },
+  });
+  locate.hidden = !navigator.geolocation;
+  locate.onclick = position.toggle;
+  cleanups.push(() => {
+    clearTimeout(quiet);
+    position.stop();
+  });
 
   // Panels
   const menus = {
@@ -956,7 +983,6 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
     if (!ui.width() || !ui.height() || drawn === size()) return;
     drawn = size();
     report.fit();
-    placeKey();
     remeasure();
     engine.resize();
     precipitation();

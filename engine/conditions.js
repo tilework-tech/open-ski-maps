@@ -107,10 +107,6 @@ export function conditions(mountain) {
     ...{ weekday: "short", month: "short", day: "numeric" },
     timeZone,
   });
-  const weekday = new Intl.DateTimeFormat("en-US", {
-    weekday: "short",
-    timeZone,
-  });
 
   function sky(date, weather) {
     const at = new Date(date);
@@ -463,8 +459,5 @@ export function conditions(mountain) {
     date: (time) => date.format(new Date(time)),
     day: (time) => dateKey.format(new Date(time)),
     label: (time) => stamp.format(new Date(time)),
-    zone: stamp.formatToParts(new Date()).find((p) => p.type === "timeZoneName")
-      .value,
-    weekend: (time) => /Sat|Sun/.test(weekday.format(new Date(time))),
   };
 }

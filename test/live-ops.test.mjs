@@ -12,7 +12,12 @@ import { join } from "node:path";
 import { after, before, test } from "node:test";
 import { reportDate } from "../pipeline/live/ops/dates.mjs";
 import { politeFetcher } from "../pipeline/live/ops/polite.mjs";
-import { readNotes, readSnow, readStatus } from "../pipeline/live/ops/read.mjs";
+import {
+  readAcres,
+  readNotes,
+  readSnow,
+  readStatus,
+} from "../pipeline/live/ops/read.mjs";
 import { matchFeatures } from "../pipeline/live/ops/match.mjs";
 import { convert, refresh } from "../pipeline/live/ops/refresh.mjs";
 import { robots } from "../pipeline/live/ops/robots.mjs";
@@ -439,6 +444,37 @@ for (const [slug, liftName, liftId, trailName, trailId] of [
   });
 }
 
+test("only waits that the resort reports for a running lift are kept", async () => {
+  const lifts = [
+    ["Summit Quad", 1, 16],
+    ["Old T-Bar", 3, 0],
+    ["Carpet", 1, null],
+    ["New Gondola", 1, 0],
+    ["Skyline Double", 0, 12],
+  ].map(([Name, Status, WaitTimeInMinutes]) => ({
+    Name,
+    Status,
+    WaitTimeInMinutes,
+  }));
+  serve({
+    "/report": `<script>FR.TerrainStatusFeed = ${JSON.stringify({ Lifts: lifts, GroomingAreas: [] })};</script>`,
+  });
+  const { read } = sources.find((s) => s.slug === "stowe");
+  const map = pack(
+    lifts.map(({ Name }, i) => [String(i + 1), Name]),
+    [],
+  );
+  const { file } = await run([source({ groups: undefined, read })], {
+    packFor: () => map,
+  });
+  assert.deepEqual(file("example.json").today.lifts, {
+    1: { open: true, wait_min: 16 },
+    3: { open: true },
+    4: { open: true, wait_min: 0 },
+    5: { open: false },
+  });
+});
+
 test("resorts that share a Vail page each take their own area", () => {
   const area = (Name) => ({
     Name,
@@ -500,6 +536,77 @@ test("the Boyne feed gives status, grooming, snow and notes", () => {
     snowfall24h_cm: 5.1,
   });
   assert.deepEqual(readNotes(feed, loon), ["Fresh corduroy today."]);
+});
+
+test("open acres come from the words of a page or the numbers of a feed", () => {
+  const acres = (slug, text) =>
+    readAcres(
+      text,
+      sources.find((s) => s.slug === slug),
+    );
+  const measure = (name, value) =>
+    `<dl class="SnowReport-measure"><dt>${name}</dt><dd>${value}</dd></dl>`;
+  assert.deepEqual(
+    acres(
+      "king-pine",
+      measure("Open Trails", "9 / 17") +
+        measure("Open Acres", "<span>9.00</span>"),
+    ),
+    { openAcres: 9 },
+  );
+  assert.deepEqual(
+    acres("waterville-valley", measure("Acreage Open", "1,042.6 Acres")),
+    { openAcres: 1043 },
+  );
+  assert.deepEqual(
+    acres("windham-mountain", "<p>Open Acres</p> <p>82 ac</p>"),
+    { openAcres: 82 },
+  );
+  assert.deepEqual(
+    acres(
+      "bretton-woods",
+      "<div>Total Acreage</div><div>86.6/466.3</div><div>Total Miles</div><div>5/40</div>",
+    ),
+    { openAcres: 87, totalAcres: 466 },
+  );
+  const boyne = (areaOpen, totalTrailArea) =>
+    JSON.stringify({
+      currentConditions: { resortwide: { areaOpen, totalTrailArea } },
+    });
+  assert.deepEqual(acres("sugarloaf", boyne({ acres: 229 }, { acres: 1360 })), {
+    openAcres: 229,
+    totalAcres: 1360,
+  });
+  assert.equal(acres("sugarloaf", boyne(null, null)), null);
+  assert.deepEqual(
+    acres(
+      "mammoth-mountain",
+      JSON.stringify({
+        SnowReport: { OpenTerrainAcres: "3348", TotalTerrainAcres: "3500" },
+      }),
+    ),
+    { openAcres: 3348, totalAcres: 3500 },
+  );
+});
+test("acres that a report leaves empty or gets wrong are left out", () => {
+  const read = (words) => readAcres(`<p>${words}</p>`, { acres: "Open Acres" });
+  assert.deepEqual(read("Open Acres: 120 of 300"), {
+    openAcres: 120,
+    totalAcres: 300,
+  });
+  for (const words of [
+    "Open Acres",
+    "Open Acres: n/a",
+    "Acres: 40",
+    "Open Acres: 45%",
+    "Open Acres</p><p>24 Hour Snowfall</p><p>3",
+  ])
+    assert.equal(read(words), null, words);
+  assert.deepEqual(read("Open Acres: 300/120"), { openAcres: 300 });
+  assert.equal(readAcres("<p>Open Acres 40</p>", {}), null);
+  // "Total Acreage" holds the open part only in front of the total.
+  const bretton = sources.find((s) => s.slug === "bretton-woods");
+  assert.equal(readAcres("<p>Total Acreage 466.3</p>", bretton), null);
 });
 
 test("the tables that Mt. Bachelor offers to programs are read as they are", () => {
@@ -1265,6 +1372,22 @@ test("a trail whose status is missing from the data is not reported as open", as
   ];
   const { file } = await run([source({ read })]);
   assert.ok(file("example.json").today.unreportedTrails.includes("10"));
+});
+
+test("a run keeps the open acres, but no zero beside an open run", async () => {
+  const today = async (status, acres) => {
+    serve({
+      "/report":
+        report([...rows, ["Skyline", status]]) + `<p>Open Acres ${acres}</p>`,
+    });
+    const groups = [{ ...table.groups[0], kind: "any" }];
+    const { file } = await run([source({ groups, acres: "Open Acres" })]);
+    const { openAcres, totalAcres } = file("example.json").today;
+    return [openAcres, totalAcres];
+  };
+  assert.deepEqual(await today("Open", "42 / 90"), [42, 90]);
+  assert.deepEqual(await today("Closed", "0 / 90"), [0, 90]);
+  assert.deepEqual(await today("Open", "0 / 90"), [undefined, undefined]);
 });
 
 test("long notes are quoted in part, and end at a sentence", () => {
