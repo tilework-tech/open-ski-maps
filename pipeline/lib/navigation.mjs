@@ -31,6 +31,12 @@ function linesOf({ trails, lifts, roads, backcountry, streams, lodges }) {
   };
 }
 
+/** What navigation is computed from. `streams` is the layer of the pack. */
+export const navigationSource = (streams) =>
+  "Computed from this map's elevation, Meta and WRI canopy height, " +
+  (/USGS|nationalmap\.gov/.test(streams.source) ? "USGS 3DHP streams, " : "") +
+  "and OpenStreetMap lifts, runs, roads and streams. Not checked by anyone";
+
 /** Reassess the base map without any results from a previous build. */
 export function prepareNavigation(pack, navigation) {
   const { mountain } = pack;
@@ -119,8 +125,7 @@ export async function navigate(
   pack.navigation = {
     // The search starts and ends on lifts, runs and roads from OpenStreetMap.
     license: "ODbL-1.0",
-    source:
-      "Computed from this map's elevation, Meta and WRI canopy height, and OpenStreetMap lifts, runs, roads and streams. Not checked by anyone",
+    source: navigationSource(pack.streams),
     model,
     cutback: cutback.map((path, i) => ({ id: "cutback-" + (i + 1), path })),
     corridors: corridors.map((c, i) => ({ id: "corridor-" + (i + 1), ...c })),

@@ -219,6 +219,29 @@ test("yesterday follows the report that was current at the chosen time", () => {
   // Today does not move along.
   assert.equal(ops.closed(find("tram"), false), true);
 });
+test("a day that nobody recorded is unknown, and nothing runs or shows as open", () => {
+  const { ops, find, use } = open({ operations: undefined });
+  use(live());
+  for (const id of ["tram", "cabin", "bubble", "t1", "t2"]) {
+    assert.equal(ops.unrecorded(find(id), true), true, id);
+    assert.equal(ops.running(find(id), true), false, id);
+    assert.equal(ops.unrecorded(find(id), false), false, id);
+  }
+  assert.equal(ops.running(find("cabin"), false), true);
+  assert.equal(ops.running(find("tram"), false), false);
+  // What closed for good or for the season needs no report.
+  for (const lasting of [{ retired: true }, { outOfService: "Repairs" }])
+    assert.equal(
+      ops.unrecorded({ id: "x", type: "lift", ...lasting }, true),
+      false,
+    );
+  use(live({ previousDay: { date: "2026-12-26", snapshots } }));
+  ops.scrub(Date.parse("2026-12-26T14:00:00Z"));
+  for (const id of IDS) assert.equal(ops.unrecorded(find(id), true), false, id);
+  ops.scrub(Date.parse("2026-12-26T20:30:00Z"));
+  assert.equal(ops.running(find("cabin"), true), true);
+  assert.equal(ops.running(find("t2"), true), false);
+});
 test("yesterday is the day before on the calendar, also when the clocks change", () => {
   // Half past midnight, after a day of 23 hours.
   const { ops, use } = open({ operations: undefined });

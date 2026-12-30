@@ -38,8 +38,9 @@ export function politeFetcher({
   const sites = new Map(),
     end = performance.now() + budget;
   /** Fails when a wait would go past the end of the visit. */
-  function within(ms) {
-    if (performance.now() + ms > end) throw new Error("No time is left");
+  function within(ms, wait, url) {
+    if (performance.now() + ms > end)
+      throw new Error(`No time is left to wait ${wait / 1000} s before ${url}`);
     return ms;
   }
 
@@ -86,7 +87,9 @@ export function politeFetcher({
         throw new Error("robots.txt disallows " + url);
       const wait = Math.max(gap, rules.delay * 1000);
       if (site.last)
-        await pause(within(Math.max(0, site.last + wait - Date.now())));
+        await pause(
+          within(Math.max(0, site.last + wait - Date.now()), wait, url),
+        );
       try {
         return await work();
       } finally {

@@ -15,12 +15,30 @@ export const wayOut = {
   "hike-out": "Hike out",
   "no-way-out": "Hike out",
 };
+/**
+ * A color of the ground while zones show. Low sun paints snow in the pink and
+ * amber that stand for a way out on foot, so clear ground gives up that cast and
+ * keeps its brightness. The sky keeps its sunset.
+ */
+export function plainGround([r, g, b], { style, sky }) {
+  const amount =
+    style === 0 || style === 2 ? 0.95 : sky.time === "Morning" ? 0.75 : 0;
+  if (!amount) return [r, g, b];
+  const light = ([r, g, b]) => 0.3 * r + 0.55 * g + 0.15 * b,
+    cool = [
+      Math.min(r, 0.98 * g),
+      g,
+      Math.min(Math.max(b, 1.06 * g), 1.45 * g),
+    ],
+    scale = light([r, g, b]) / light(cool);
+  return [r, g, b].map((v, i) => v + (cool[i] * scale - v) * amount);
+}
 /** Color from 0 to 1, and how strongly it covers the ground. */
 export const zoneTints = {
-  "hike-in": [1, 0.67, 0.22, 0.58],
-  "hike-out": [0.96, 0.27, 0.3, 0.56],
+  "hike-in": [1, 0.67, 0.22, 0.64],
+  "hike-out": [0.96, 0.24, 0.29, 0.68],
   // The far side of what a glide reaches is only a backdrop.
-  "no-way-out": [0.96, 0.27, 0.3, 0.42],
+  "no-way-out": [0.96, 0.24, 0.29, 0.6],
 };
 export const treeTints = {
   gladed: [0.62, 0.84, 0.54, 0.6],

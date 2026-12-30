@@ -172,6 +172,9 @@ export function operations(packed) {
     if (!reported(f, previous)) return !!now || !!f.outOfService;
     return f.type === "lift" ? !now.lifts[f.id].open : now.closed.has(f.id);
   }
+  /** Whether the day before has no saved report that tells about a feature. */
+  const unrecorded = (f, previous) =>
+    !!previous && !day(true) && !f.retired && !f.outOfService;
   /** The trails that a live report calls groomed. */
   const groomingList = (previous) =>
     data === usual ? undefined : day(previous)?.groomed;
@@ -250,6 +253,9 @@ export function operations(packed) {
       return data.reportedOn;
     },
     closed,
+    unrecorded,
+    /** Whether a feature may look open: chairs move, skiers ski, lamps are lit. */
+    running: (f, previous) => !closed(f, previous) && !unrecorded(f, previous),
     /** Whether the source says anything about a feature that day. */
     reported,
     /** Recorded park totals or counts by type. Missing fields are unknown. */

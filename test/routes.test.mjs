@@ -133,7 +133,12 @@ function strip(change, { closed = false, length = 300 } = {}) {
   const canvas = createCanvas(length + 20, 41),
     ctx = canvas.getContext("2d");
   drawRoutes(ctx, new Map([[f, line]]), null, {
-    ops: { visible: () => true, closed: () => closed },
+    ops: {
+      visible: () => true,
+      closed: () => closed,
+      running: () => !closed,
+      unrecorded: () => false,
+    },
     layers: { trails: true, closed: true },
   });
   const { data } = ctx.getImageData(0, 0, canvas.width, 41);

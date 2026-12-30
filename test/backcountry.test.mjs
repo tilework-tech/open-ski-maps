@@ -4,7 +4,11 @@ import assert from "node:assert/strict";
 import { existsSync, mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { navigate, prepareNavigation } from "../pipeline/lib/navigation.mjs";
+import {
+  navigate,
+  navigationSource,
+  prepareNavigation,
+} from "../pipeline/lib/navigation.mjs";
 import {
   readJson,
   readPack,
@@ -174,6 +178,20 @@ test("navigation defaults on for eligible terrain and cannot override eligibilit
     assert.equal(prepareNavigation(small, setting), false);
     assert.equal(small.mountain.backcountry.available, false);
   }
+});
+
+test("computed navigation credits USGS exactly when its streams were used", () => {
+  for (const source of [
+    "OpenStreetMap contributors and USGS 3DHP",
+    "https://overpass-api.de/api/interpreter + https://hydro.nationalmap.gov/arcgis/rest/services/3DHP_all/MapServer/50/query",
+  ]) {
+    const credit = navigationSource({ source });
+    assert.match(credit, /USGS 3DHP streams/);
+    assert.match(credit, /OpenStreetMap lifts, runs, roads and streams/);
+  }
+  const credit = navigationSource({ source: "OpenStreetMap contributors" });
+  assert.doesNotMatch(credit, /USGS/);
+  assert.match(credit, /OpenStreetMap lifts, runs, roads and streams/);
 });
 
 for (const reason of ["opt-out", "lost eligibility"])

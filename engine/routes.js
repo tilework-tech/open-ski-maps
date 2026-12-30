@@ -1,4 +1,4 @@
-import { traceLine } from "./lines.js";
+import { DOTS, traceLine } from "./lines.js";
 
 export const grades = {
   easy: { symbol: "●", label: "Easy", ink: "#00a255", faded: "#438567" },
@@ -117,35 +117,45 @@ function region(ctx, line, ink, alpha) {
   ctx.fillStyle = ink;
   ctx.fill();
 }
-function outline(ctx, f, line, view, shut, selected) {
+function outline(ctx, f, line, view, [shut, unsure], selected) {
   const grade = gradeOf(f),
     ink = shut ? grade.faded : grade.ink;
   region(ctx, line, ink, (shut ? 0.08 : 0.15) + (selected ? 0.1 : 0));
   if (!traceLine(ctx, line, view)) return;
+  if (unsure) ctx.setLineDash(DOTS);
   if (selected) stroke(ctx, 6, "#ffd977", shut ? 0.42 : 0.95);
   stroke(ctx, 2.8, "#fffdfa", shut ? 0.16 : 0.7);
-  if (f.glade) dashes(ctx);
+  if (f.glade && !unsure) dashes(ctx);
   stroke(ctx, 1.5, ink, shut ? 0.51 : 1);
   ctx.setLineDash([]);
   ctx.lineCap = "round";
-  if (f.glade) trees(ctx, line, view, shut);
+  if (f.glade) trees(ctx, line, view, shut || unsure);
 }
 /** A glade has a broken line. Round ends would close its gaps. */
 function dashes(ctx) {
   ctx.setLineDash(gladeStyle.dash);
   ctx.lineCap = "butt";
 }
-function piste(ctx, f, line, view, shut, selected, casing = "#fffdfa") {
+function piste(
+  ctx,
+  f,
+  line,
+  view,
+  [shut, unsure],
+  selected,
+  casing = "#fffdfa",
+) {
   const grade = gradeOf(f);
+  if (unsure) ctx.setLineDash(DOTS);
   const width = (grade.double ? 4.3 : 2.7) + (selected ? 1.8 : 0);
   if (selected) stroke(ctx, width + 5, "#ffd977", shut ? 0.42 : 0.95);
   stroke(ctx, width + 1.8, casing, shut ? 0.16 : 0.85);
-  if (f.glade) dashes(ctx);
+  if (f.glade && !unsure) dashes(ctx);
   stroke(ctx, width, shut ? grade.faded : grade.ink, shut ? 0.51 : 1);
   if (grade.double) stroke(ctx, 1.05, "#fffcf1", shut ? 0.34 : 0.93);
   ctx.setLineDash([]);
   ctx.lineCap = "round";
-  if (f.glade) trees(ctx, line, view, shut);
+  if (f.glade) trees(ctx, line, view, shut || unsure);
 }
 /** The outline of a small conifer that stands on a point of the screen. */
 function conifer(ctx, x, y) {
@@ -248,12 +258,18 @@ export function drawRoutes(
       ops.visible(f, state.previous, state.layers.closed)
     ) {
       const shut = ops.closed(f, state.previous);
-      (f === current ? picked : shut ? faded : open).push([f, line, shut]);
+      (f === current ? picked : shut ? faded : open).push([
+        f,
+        line,
+        shut,
+        ops.unrecorded(f, state.previous),
+      ]);
     }
   }
-  const shines = (f, shut) => !!glow && state.style === 3 && f.lit && !shut;
-  for (const [f, line, shut] of [...open, ...picked])
-    if (shines(f, shut)) lamps(ctx, line, view, glow);
+  const shines = (f) =>
+    !!glow && state.style === 3 && f.lit && ops.running(f, state.previous);
+  for (const [f, line] of [...open, ...picked])
+    if (shines(f)) lamps(ctx, line, view, glow);
   for (const pass of [
     faded,
     open,
@@ -263,15 +279,15 @@ export function drawRoutes(
     backcountry,
     activeRoute,
   ])
-    for (const [f, line, shut] of pass) {
+    for (const [f, line, shut, unsure] of pass) {
       if (f.area && f.type === "trail") {
-        outline(ctx, f, line, view, shut, current === f);
+        outline(ctx, f, line, view, [shut, unsure], current === f);
         continue;
       }
       if (!traceLine(ctx, line, view)) continue;
       if (f.type === "trail") {
-        const casing = shines(f, shut) ? "#ffd27a" : undefined;
-        piste(ctx, f, line, view, shut, current === f, casing);
+        const casing = shines(f) ? "#ffd27a" : undefined;
+        piste(ctx, f, line, view, [shut, unsure], current === f, casing);
         continue;
       }
       const { color, dash, width } = routeStyles[routeGroup(f)];

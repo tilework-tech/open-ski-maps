@@ -146,7 +146,7 @@ export function world(canvas, context, state, place, pack, ui, prepared) {
       visible: state.layers.lifts,
       night: state.style === 3,
       highlight: state.highlight,
-      closed: (f) => pack.ops.closed(f, state.previous),
+      closed: (f) => !pack.ops.running(f, state.previous),
       wait: (f) => pack.ops.wait(f, state.previous),
     });
   }

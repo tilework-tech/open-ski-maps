@@ -35,20 +35,20 @@ test('the apex domain is served without a redirect', () => {
   expect(result.statusCode).toBeUndefined()
 })
 
-test('the app owns region and mountain deep links, but not missing assets', () => {
-  for (const path of ['/explore','/explore/', '/m/mad-river-glen','/m/killington/']) {
-    expect(request('openskimaps.com',path).uri).toBe('/index.html')
-  }
-  expect(request('openskimaps.com','/m/not-a-file.js').uri).toBe('/m/not-a-file.js')
+test('the explorer gets the app shell, and a mountain gets its own page', () => {
+  for (const path of ['/explore', '/explore/']) expect(request('openskimaps.com', path).uri).toBe('/index.html')
+  const catalog = JSON.parse(readFileSync(new URL('../mountains/index.json', import.meta.url)))
+  for (const { slug, aliases = [] } of catalog)
+    for (const name of [slug, ...aliases])
+      for (const path of ['/m/' + name, `/m/${name}/`])
+        expect(request('openskimaps.com', path).uri).toBe(`/m/${name}/index.html`)
+  for (const path of ['/m/not-a-file.js', '/m/killington/index.html', '/sitemap.xml', '/robots.txt'])
+    expect(request('openskimaps.com', path).uri).toBe(path)
 })
 
-test('all live deep links get the app shell and mountain asset requests retain their path', () => {
-  const catalog = JSON.parse(readFileSync(new URL('../mountains/index.json', import.meta.url)))
-  for (const {slug} of catalog.filter(m => m.status === 'live')) {
-    expect(request('openskimaps.com','/m/' + slug).uri).toBe('/index.html')
-    const chunk = '/mountains/' + slug + '/field-hash.js'
-    expect(request('openskimaps.com',chunk).uri).toBe(chunk)
-  }
+test('mountain asset requests retain their path', () => {
+  const chunk = '/mountains/killington/field-hash.js'
+  expect(request('openskimaps.com', chunk).uri).toBe(chunk)
 })
 
 // Live status

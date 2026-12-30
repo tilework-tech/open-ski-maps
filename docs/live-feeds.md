@@ -9,7 +9,7 @@ The status service reports open and closed lifts, trails and terrain parks, park
 `GET /api/ops/<slug>` goes through CloudFront to a [function](../infra/live-ops-lambda/handler.mjs), which uses the same sources as the command below. Nothing runs on a schedule.
 
 - **A resort is read about once in ten minutes at most**, however many people look. CloudFront keeps an answer for ten minutes, and may show it for another hour while it asks again. All its locations ask through one shield, and the function looks at the history before it reads a resort.
-- **A visit ends after 18 seconds**, whatever the resort's website does.
+- **A visit ends after 18 seconds**, whatever the resort's website does. The `url` of a source must therefore be the final address, because each redirect is another request that waits for the site's `Crawl-delay`. With a delay of 10 seconds, two redirects already take longer than the visit.
 - **History:** the bucket keeps `ops-history/<slug>/<date>.json` with one snapshot for each hour in which somebody asked, by the date at the resort. Files expire after 30 days. They are private, and the function can reach nothing else in the bucket.
 - **A day without visitors has no history.** Only a schedule could fill the gaps, and that needs approval.
 - **Failures:** a resort that does not answer keeps its last status of the day, and is asked again after ten minutes.

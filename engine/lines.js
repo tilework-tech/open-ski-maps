@@ -26,6 +26,8 @@ export function mapLine(points, { offset = 0, covered = false } = {}) {
     },
   };
 }
+/** Round dots, for a line that nobody has a status of. Needs round caps. */
+export const DOTS = [0.1, 7.5];
 /**
  * Trace the parts of a line in view. Returns how many edges there are. `view`
  * is the size of the picture in the units of `screen`. A canvas for a sharp

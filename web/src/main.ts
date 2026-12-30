@@ -5,6 +5,7 @@ import { directory, feet, badge } from './directory'
 import { icon } from './icons'
 import { createGroup, invitation } from './group'
 import { keepLive } from './live-ops'
+import { SITE, mountainTitle } from './meta'
 
 const analytics = startAnalytics({
   key: import.meta.env.VITE_POSTHOG_KEY,
@@ -134,8 +135,10 @@ async function render() {
   site.hidden = !!viewing
   stage.hidden = !viewing
   site.classList.toggle('compact', path !== '/')
-  document.title =
-    (mountain ? mountain.name + ' 3D · ' : path === '/' ? '' : 'Mountain Explorer · ') + 'Open Ski Maps'
+  document.title = mountain
+    ? mountainTitle(mountain.name)
+    : (path === '/' ? '' : 'Mountain Explorer · ') + 'Open Ski Maps'
+  get<HTMLLinkElement>('link[rel=canonical]').href = SITE + (mountain ? '/m/' + mountain.slug : '/')
   window.scrollTo(0, 0)
   if (!viewing) {
     if (path !== '/' && path !== '/explore') {

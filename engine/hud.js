@@ -195,6 +195,9 @@ export function hud(mountain, options, exaggeration) {
         </button>
         <div id="reason" role="tooltip" hidden></div>
       </div>
+      <p id="unrecorded" role="status" hidden>
+        No lift or trail status for this day
+      </p>
       <div id="more">
       <div class="availability" hidden></div>
       <div id="dayNotes" hidden>

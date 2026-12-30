@@ -2126,6 +2126,11 @@ a[role="button"] {
   color: #b9c5dd;
   font-size: 11px;
 }
+#unrecorded {
+  margin-top: 8px;
+  color: #fbdbac;
+  font-weight: 700;
+}
 .availability,
 #status,
 #dayNotes,
@@ -3023,8 +3028,14 @@ a[role="button"] {
     padding: 0;
     border-radius: 19px;
   }
-  .folded > :not(#fold) {
+  /* Without its reason, a map of dotted lines would look broken. */
+  .folded > :not(#fold, #unrecorded) {
     display: none;
+  }
+  .folded > #unrecorded {
+    margin: 0;
+    padding: 0 12px 9px;
+    font-size: 12px;
   }
   .folded #fold {
     position: relative;

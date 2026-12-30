@@ -211,7 +211,7 @@ export function skiers(scene, { trails, ops }, snow, state) {
     nearby = runs.filter(
       ({ trail, bounds }) =>
         (style !== 3 || trail.lit) &&
-        !ops.closed(trail, previous) &&
+        ops.running(trail, previous) &&
         (!reported || ops.reported(trail, previous)) &&
         bounds.distanceToPoint(camera.position) < RANGE &&
         frustum.intersectsBox(bounds),

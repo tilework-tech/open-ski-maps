@@ -14,7 +14,9 @@ test('a mountain without a map asks for help instead of opening', async () => {
   vi.stubGlobal('Option', function (text: string, value: string) {
     return Object.assign(document.createElement('option'), { text, value })
   })
-  document.body.innerHTML = readFileSync('web/index.html', 'utf8').match(/<body>([\s\S]*)<\/body>/)![1]
+  const page = readFileSync('web/index.html', 'utf8')
+  document.head.innerHTML = page.match(/<link rel="canonical"[^>]*>/)![0]
+  document.body.innerHTML = page.match(/<body>([\s\S]*)<\/body>/)![1]
   await import('../src/main')
 
   document.querySelector<HTMLElement>('#show-table')!.click()

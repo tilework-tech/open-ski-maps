@@ -137,7 +137,9 @@ Resources:
           var request = event.request;
           var host = request.headers.host ? request.headers.host.value : '';
           if (host.indexOf('www.') !== 0) {
-            if (/^[/](explore|m[/][a-z0-9-]+)[/]?$/.test(request.uri)) request.uri = '/index.html';
+            // The build writes a page for each mountain. Without one, the error page is the app.
+            var page = request.uri.match(/^[/](explore|m[/][a-z0-9-]+)[/]?$/);
+            if (page) request.uri = page[1] === 'explore' ? '/index.html' : '/' + page[1] + '/index.html';
             return request;
           }
           return {

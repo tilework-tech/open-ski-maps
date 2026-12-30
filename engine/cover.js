@@ -61,7 +61,7 @@ export function paintCover(pack, canvas) {
  * glow is gone.
  */
 export function paintLit(pack, canvas, previous = false, size = 2048) {
-  const lit = pack.trails.filter((t) => t.lit && !pack.ops.closed(t, previous)),
+  const lit = pack.trails.filter((t) => t.lit && pack.ops.running(t, previous)),
     width = Math.max(26, (2 * 2 * pack.radius) / size);
   canvas.width = canvas.height = size;
   const ctx = canvas.getContext("2d");

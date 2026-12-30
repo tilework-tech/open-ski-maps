@@ -12,6 +12,7 @@ import {
   beyondGLSL,
   densityGLSL,
   navigationPixels,
+  plainGround,
   zonesGLSL,
 } from "./sidecountry.js";
 import { litTexture } from "./surface.js";
@@ -428,7 +429,10 @@ ${ribsGLSL}
       }))
         uniforms[name].value = +value;
       const colors = groundColors(state.style, state.sky);
-      for (const name of COLORS) uniforms[name].value.fromArray(colors[name]);
+      for (const name of COLORS)
+        uniforms[name].value.fromArray(
+          zones ? plainGround(colors[name], state) : colors[name],
+        );
     },
   };
 }

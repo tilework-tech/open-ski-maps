@@ -933,7 +933,7 @@ export const sources = [
   {
     slug: "bolton-valley",
     name: "Bolton Valley Resort",
-    url: "https://snow.boltonvalley.com/snow-report/snow/snow-report/",
+    url: "https://snow.boltonvalley.com/snow-report/",
     page: "https://www.boltonvalley.com/winter/trail-maps-snow-reports/snow-reports/",
     ...widget,
   },
