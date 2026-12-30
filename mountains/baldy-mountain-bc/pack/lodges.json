@@ -1,0 +1,11 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"lodges": [],
+"places": [
+{"id":"7725821730","name":"Baldy Mountain","kind":"peak","point":[-837,-788]}
+],
+"buildings": [
+{"path":[[-1371,1388],[-1364,1388],[-1364,1383],[-1371,1383],[-1371,1388]]}
+]
+}

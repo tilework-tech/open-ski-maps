@@ -1,0 +1,3 @@
+[
+{"id":"mount-timothy-terrain","targetType":"lift","targetId":"101303252","title":"Limits of the terrain model","body":"The terrain comes from a 30 m ground model. This map has no cliff markers. Small cliffs and gullies can disappear between measurements.","category":"hazard","author":"Open Ski Maps","createdAt":"2026-12-30T04:00:00Z"}
+]

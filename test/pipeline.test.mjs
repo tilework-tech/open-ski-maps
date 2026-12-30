@@ -159,6 +159,28 @@ test("a survey that the 1 m catalog lacks is taken by its name, in the order giv
     /[Ii]ncomplete/,
   );
 });
+test("only the tiles of a survey listed in feet are marked for conversion", async () => {
+  const items = ["Meters_Lidar/Meters_2015", "Feet_Lidar/Feet_2017"].map(
+    (project) => ({
+      downloadURL: `https://example.org/OPR/Projects/${project}/TIFF/one.tif`,
+    }),
+  );
+  const found = await namedSurveys(
+    frameFor({ center: [44, -72] }, 2000),
+    [
+      "Meters_Lidar/Meters_2015",
+      { survey: "Feet_Lidar/Feet_2017", heights: "feet" },
+    ],
+    async () => ({ total: items.length, items }),
+  );
+  assert.deepEqual(
+    found.map((r) => [r.project, r.heights]),
+    [
+      ["Meters_2015", undefined],
+      ["Feet_2017", "feet"],
+    ],
+  );
+});
 
 const archetypes = [
   [{ aerialway: "gondola", "aerialway:occupancy": "8" }, "gondola", 8],

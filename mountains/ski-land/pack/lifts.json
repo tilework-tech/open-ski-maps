@@ -1,0 +1,7 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"257386343","name":"Silver Star Express","archetype":"double","seats":2,"path":[[50,-458],[51,-416],[52,-332],[54,-270],[56,-183],[58,-71],[60,27],[62,102],[64,192],[66,296],[68,398],[71,510],[73,618]],"detachable":true,"rise_m":321,"minutes":3.8,"estimated":true}
+]
+}

@@ -1,0 +1,27 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"932229730","name":"Duane's","difficulty":"advanced","path":[[627,-168],[529,-267],[485,-283],[438,-297],[379,-301],[315,-307],[255,-301],[185,-295],[167,-294],[144,-286]],"grooming":"unknown","length_m":583,"drop_m":232,"maxSlope_deg":39},
+{"id":"932229731","name":"Powder Town","difficulty":"intermediate","path":[[317,-84],[290,-91],[247,-105],[204,-121],[157,-135],[116,-143],[96,-146],[32,-160],[-26,-172]],"grooming":"unknown","length_m":377,"drop_m":124,"maxSlope_deg":29},
+{"id":"932229732","name":"Rock Garden","difficulty":"advanced","path":[[619,-43],[548,-43],[475,-45],[432,-51],[405,-57],[347,-75],[317,-84]],"grooming":"unknown","length_m":340,"drop_m":146,"maxSlope_deg":31},
+{"id":"932229733","name":"Creekbed","difficulty":"intermediate","path":[[260,-413],[183,-335],[144,-286],[70,-238],[1,-208],[-24,-178],[-26,-172],[-43,-109],[-56,-59],[-93,-6],[-120,24],[-173,45],[-203,57],[-335,77],[-414,87],[-454,106],[-498,138],[-529,164],[-559,187],[-578,204],[-594,230]],"grooming":"unknown","length_m":1146,"drop_m":126,"maxSlope_deg":23},
+{"id":"932229734","name":"Lefty","difficulty":"intermediate","path":[[437,-767],[411,-719],[388,-668],[372,-613],[358,-574],[312,-521],[273,-470],[260,-413]],"grooming":"unknown","length_m":413,"drop_m":91,"maxSlope_deg":29},
+{"id":"932229735","name":"Saddle","difficulty":"intermediate","path":[[832,-616],[765,-598],[610,-562],[552,-530],[460,-492],[387,-475],[340,-460],[297,-436],[260,-413]],"grooming":"unknown","length_m":622,"drop_m":113,"maxSlope_deg":26},
+{"id":"932229736","name":"Champagne","difficulty":"intermediate","path":[[841,-232],[837,-258],[830,-301],[817,-344],[806,-405],[812,-446],[805,-544],[791,-570],[765,-598]],"grooming":"unknown","length_m":398,"drop_m":100,"maxSlope_deg":24},
+{"id":"932229737","name":"Windy Corner","difficulty":"advanced","path":[[803,-20],[784,-51],[761,-85],[738,-105],[723,-140],[719,-209]],"grooming":"unknown","length_m":238,"drop_m":98,"maxSlope_deg":32},
+{"id":"932229738","name":"Avalanche Gully","difficulty":"advanced","path":[[719,-209],[722,-259],[707,-317],[692,-368],[670,-415],[629,-457],[594,-492],[574,-514],[552,-530]],"grooming":"unknown","length_m":408,"drop_m":146,"maxSlope_deg":36},
+{"id":"932229739","name":"High Traverse","difficulty":"advanced","path":[[775,182],[765,163],[734,127],[692,77],[633,-1],[622,-28],[619,-43],[616,-59],[617,-94],[627,-168],[647,-184],[665,-197],[719,-209],[781,-232],[825,-233],[841,-232]],"grooming":"unknown","length_m":638,"drop_m":53,"maxSlope_deg":37},
+{"id":"932229740","name":"Brandy Bowl","difficulty":"intermediate","path":[[160,465],[144,393],[117,343],[74,297],[53,255],[24,181],[6,152],[-31,84]],"grooming":"unknown","length_m":480,"drop_m":208,"maxSlope_deg":30},
+{"id":"932229741","name":"Rondy Bowl","difficulty":"intermediate","path":[[385,397],[375,378],[356,353],[339,332],[325,305],[316,278],[299,256],[294,252],[282,236],[256,196],[244,178],[231,148]],"grooming":"unknown","length_m":321,"drop_m":124,"maxSlope_deg":31},
+{"id":"932229742","name":"Shooter","difficulty":"intermediate","path":[[765,163],[641,162],[590,158],[536,152],[454,147],[381,155],[309,160],[253,152],[231,148],[214,144],[183,136],[142,121],[119,116],[34,97],[-31,84],[-69,76],[-95,70],[-139,61],[-151,57],[-173,45]],"grooming":"unknown","length_m":1014,"drop_m":331,"maxSlope_deg":31},
+{"id":"932229743","name":"Skiers Right T-bar","difficulty":"advanced","path":[[140,504],[79,465],[47,454],[13,445]],"grooming":"unknown","length_m":150,"drop_m":49,"maxSlope_deg":26},
+{"id":"932229744","name":"Skiers Right T-bar","difficulty":"easy","path":[[-444,298],[-498,290],[-530,286],[-555,285],[-574,288],[-588,295]],"grooming":"unknown","length_m":150,"drop_m":29,"maxSlope_deg":21},
+{"id":"932229745","name":"Skiers Right T-bar","difficulty":"intermediate","path":[[13,445],[-58,412],[-208,376],[-274,365],[-334,348],[-381,328],[-444,298]],"grooming":"unknown","length_m":526,"drop_m":209,"maxSlope_deg":30},
+{"id":"932229746","name":"Ptarmigan Bowl","difficulty":"intermediate","path":[[-74,571],[-131,557],[-196,536],[-268,497],[-319,466],[-351,444],[-409,421],[-459,404],[-488,396],[-526,375],[-558,359]],"grooming":"unknown","length_m":578,"drop_m":223,"maxSlope_deg":29},
+{"id":"932229747","name":"T-Bar Cornice","difficulty":"advanced","path":[[103,535],[41,534],[24,537],[-14,546],[-59,560],[-74,571],[-91,589],[-113,605],[-175,638],[-179,646],[-191,662],[-194,662]],"grooming":"unknown","length_m":351,"drop_m":87,"maxSlope_deg":31},
+{"id":"932229748","name":"Thompson Run","difficulty":"advanced","path":[[-194,662],[-230,650],[-318,629],[-388,616]],"grooming":"unknown","length_m":221,"drop_m":95,"maxSlope_deg":30},
+{"id":"932229749","name":"Thompson Run","difficulty":"intermediate","path":[[-388,616],[-579,598],[-650,593],[-718,592],[-761,599],[-799,605],[-816,614],[-840,633]],"grooming":"unknown","length_m":494,"drop_m":156,"maxSlope_deg":30},
+{"id":"932229750","name":"Military","difficulty":"intermediate","path":[[-215,719],[-237,733],[-302,752],[-373,763],[-443,767],[-566,767],[-706,766],[-751,755],[-794,731],[-813,711],[-835,683]],"grooming":"unknown","length_m":709,"drop_m":249,"maxSlope_deg":31}
+]
+}

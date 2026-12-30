@@ -354,33 +354,37 @@ for (const [name, { open: decode, source }] of Object.entries(mountains))
       assert.equal(await page.getByRole("searchbox").inputValue(), "wasdtbf");
       await page.keyboard.press("Escape");
 
-      // Lodges
+      // Lodges, where the map has any
       const [lodge] = pack.lodges;
-      await ui.find(lodge.name);
-      const panel = $("#lodge");
-      assert.ok((await panel.innerText()).includes(lodge.title ?? lodge.name));
-      if (lodge.dining)
-        assert.ok((await panel.innerText()).includes(lodge.dining));
-      // Nobody reports how busy a lodge is, so the map does not guess.
-      assert.doesNotMatch(
-        await panel.innerText(),
-        /busy|busiest|moderate|quiet|typical|activity/i,
-      );
-      await ui.shot(`${name} ${size} lodge`);
+      if (lodge) {
+        await ui.find(lodge.name);
+        const panel = $("#lodge");
+        assert.ok(
+          (await panel.innerText()).includes(lodge.title ?? lodge.name),
+        );
+        if (lodge.dining)
+          assert.ok((await panel.innerText()).includes(lodge.dining));
+        // Nobody reports how busy a lodge is, so the map does not guess.
+        assert.doesNotMatch(
+          await panel.innerText(),
+          /busy|busiest|moderate|quiet|typical|activity/i,
+        );
+        await ui.shot(`${name} ${size} lodge`);
 
-      // Notes
-      const add = panel.getByRole("button", { name: "Add note" });
-      await add.click();
-      await page.locator("#editor [name=title]").fill("Test <b>note</b>");
-      await page.locator("#editor [name=body]").fill("Quiet before ten.");
-      await click("Save note");
-      assert.ok((await panel.innerText()).includes("Test <b>note</b>"));
-      await click("Copy JSON for PR");
-      const json = JSON.parse(await panel.locator("textarea").inputValue());
-      assert.equal(json.targetId, lodge.id);
-      assert.deepEqual(validNote([json]), []);
-      await page.keyboard.press("Escape");
-      assert.ok(await panel.isHidden());
+        // Notes
+        const add = panel.getByRole("button", { name: "Add note" });
+        await add.click();
+        await page.locator("#editor [name=title]").fill("Test <b>note</b>");
+        await page.locator("#editor [name=body]").fill("Quiet before ten.");
+        await click("Save note");
+        assert.ok((await panel.innerText()).includes("Test <b>note</b>"));
+        await click("Copy JSON for PR");
+        const json = JSON.parse(await panel.locator("textarea").inputValue());
+        assert.equal(json.targetId, lodge.id);
+        assert.deepEqual(validNote([json]), []);
+        await page.keyboard.press("Escape");
+        assert.ok(await panel.isHidden());
+      }
 
       // Reviewed warnings
       const note = pack.notes.find((n) => n.targetType === "offmap");

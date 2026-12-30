@@ -1,0 +1,24 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Purden Ski Village",
+  "slug": "purden-ski-village",
+  "region": "Northern British Columbia",
+  "state": "British Columbia",
+  "country": "CA",
+  "center": [53.8954, -121.8807],
+  "timezone": "America/Vancouver",
+  "website": "https://www.purden.com/",
+  "lifts": {
+    "101303230": null
+  },
+  "trails": {
+    "316428989": {
+      "name": "Kienzle's Kanyon"
+    }
+  },
+  "lodges": {
+    "183669081": {
+      "name": "Day Lodge"
+    }
+  }
+}

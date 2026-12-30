@@ -138,5 +138,16 @@ class Projection(unittest.TestCase):
         self.assertFalse(kept[:, 48:].any())
 
 
+class Heights(unittest.TestCase):
+    def test_a_survey_in_feet_becomes_meters_before_impossible_heights_are_dropped(self):
+        feet = np.ma.masked_array([[10000.0, 3000.0, -999999.0, 3000.0]], mask=[[0, 0, 0, 1]])
+        meters = terrain.clean(feet, "feet")
+        self.assertTrue(np.allclose(meters[0, :2], [3048.006, 914.402], atol=1e-3))
+        self.assertTrue(np.isnan(meters[0, 2:]).all())
+
+    def test_a_survey_in_meters_keeps_its_heights(self):
+        self.assertEqual(terrain.clean(np.ma.masked_array([[914.5]]))[0, 0], 914.5)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -125,9 +125,14 @@ class Frame:
         return out
 
 
-def clean(block):
-    """Mask nodata, including rasters that forget to declare it."""
+FOOT = 1200 / 3937  # US survey foot in meters
+
+
+def clean(block, heights=None):
+    """Mask nodata, including rasters that forget to declare it, and convert feet."""
     z = block.astype("f4").filled(np.nan)
+    if heights == "feet":
+        z *= FOOT
     z[(z < -500) | (z > 9000)] = np.nan
     return z
 
@@ -142,7 +147,7 @@ def within(z, outline, transform, crs):
     return np.where(nd.binary_erosion(inside, iterations=2, border_value=1), z, np.nan)
 
 
-def read_lidar(frame, url, out, outline=None):
+def read_lidar(frame, url, out, outline=None, heights=None):
     """Fill the gaps in `out` with 2 m averages of one 1 m raster."""
     with rasterio.open("/vsicurl/" + url) as src:
         b = transform_bounds(src.crs, frame.crs, *src.bounds) if src.crs != frame.crs else src.bounds
@@ -164,7 +169,7 @@ def read_lidar(frame, url, out, outline=None):
         with rasterio.Env(**ENV), rasterio.open("/vsicurl/" + url) as src, WarpedVRT(
                 src, crs=frame.crs, transform=from_origin(x, y, 1, 1), width=w, height=h,
                 resampling=Resampling.nearest if src.crs == frame.crs else Resampling.bilinear) as vrt:
-            fine = clean(vrt.read(1, masked=True))
+            fine = clean(vrt.read(1, masked=True), heights)
         if outline:
             fine = within(fine, outline, from_origin(x, y, 1, 1), frame.crs)
         mean = fine.reshape(h // CELL, CELL, w // CELL, CELL).mean((1, 3))
@@ -287,7 +292,7 @@ def terrain(job, folder):
         missing = np.isnan(z).mean()
         if not missing:
             break
-        read_lidar(frame, source["url"], z, source.get("outline"))
+        read_lidar(frame, source["url"], z, source.get("outline"), source.get("heights"))
         note(source["project"], missing)
     z = without_pits(z)
     measured = np.isfinite(z)

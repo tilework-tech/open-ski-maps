@@ -1,0 +1,29 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Murray Ridge",
+  "slug": "murray-ridge",
+  "region": "Northern British Columbia",
+  "state": "British Columbia",
+  "country": "CA",
+  "center": [54.5253, -124.2018],
+  "timezone": "America/Vancouver",
+  "website": "https://www.murrayridge.com/",
+  "lifts": {
+    "183640931": {
+      "name": "T-Bar"
+    },
+    "183640930": {
+      "name": "Rope Tow"
+    }
+  },
+  "trails": {
+    "371532467": {
+      "name": "Terrain Park"
+    }
+  },
+  "lodges": {
+    "183640826": {
+      "name": "Day Lodge"
+    }
+  }
+}

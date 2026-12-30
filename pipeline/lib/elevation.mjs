@@ -33,6 +33,7 @@ export function skipSurveys(lidar, skip = []) {
 /**
  * The tiles of 1 m USGS surveys that the national catalog lacks, by their folder
  * names, in that order. The National Map lists them as original product resolution.
+ * Files do not say when their heights are in feet, so the config does.
  */
 export async function namedSurveys(frame, names = [], ask = json) {
   if (!names.length) return [];
@@ -47,7 +48,9 @@ export async function namedSurveys(frame, names = [], ask = json) {
   );
   if (!Array.isArray(items) || items.length < total)
     throw new Error("Incomplete National Map answer");
-  return names.flatMap((name) => {
+  return names.flatMap((entry) => {
+    const { survey: name, heights } =
+      typeof entry === "string" ? { survey: entry } : entry;
     const tiles = items.filter((item) =>
       item.downloadURL?.includes(`/OPR/Projects/${name}/`),
     );
@@ -55,6 +58,7 @@ export async function namedSurveys(frame, names = [], ask = json) {
     return tiles.map((item) => ({
       project: name.split("/").pop(),
       url: item.downloadURL,
+      ...(heights && { heights }),
     }));
   });
 }

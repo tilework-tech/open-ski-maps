@@ -6580,5 +6580,113 @@
     "backcountry": true,
     "night": false,
     "source": "https://www.diamondpeak.com/"
+  },
+  {
+    "slug": "purden-ski-village",
+    "name": "Purden Ski Village",
+    "state": "BC",
+    "region": "BC",
+    "center": [
+      -121.8807,
+      53.8954
+    ],
+    "status": "live",
+    "vertical": 1063,
+    "trails": 23,
+    "lifts": 2,
+    "glades": false,
+    "backcountry": false,
+    "night": false,
+    "source": "https://www.purden.com/"
+  },
+  {
+    "slug": "baldy-mountain-bc",
+    "name": "Baldy Mountain Resort",
+    "state": "BC",
+    "region": "BC",
+    "center": [
+      -119.2428,
+      49.1587
+    ],
+    "status": "live",
+    "vertical": 1309,
+    "trails": 38,
+    "lifts": 3,
+    "glades": false,
+    "backcountry": false,
+    "night": false,
+    "source": "https://baldyresort.com/"
+  },
+  {
+    "slug": "ski-land",
+    "name": "Ski Land",
+    "state": "AK",
+    "region": "AK",
+    "center": [
+      -147.4104,
+      65.0514
+    ],
+    "status": "live",
+    "vertical": 1093,
+    "trails": 45,
+    "lifts": 1,
+    "glades": false,
+    "backcountry": false,
+    "night": false,
+    "source": "https://skilandfairbanks.com/"
+  },
+  {
+    "slug": "arctic-valley",
+    "name": "Arctic Valley Ski Area",
+    "state": "AK",
+    "region": "AK",
+    "center": [
+      -149.5215,
+      61.25
+    ],
+    "status": "live",
+    "vertical": 1565,
+    "trails": 21,
+    "lifts": 3,
+    "glades": true,
+    "backcountry": true,
+    "night": false,
+    "source": "https://arcticvalley.org/"
+  },
+  {
+    "slug": "murray-ridge",
+    "name": "Murray Ridge",
+    "state": "BC",
+    "region": "BC",
+    "center": [
+      -124.2018,
+      54.5253
+    ],
+    "status": "live",
+    "vertical": 1644,
+    "trails": 26,
+    "lifts": 2,
+    "glades": true,
+    "backcountry": true,
+    "night": false,
+    "source": "https://www.murrayridge.com/"
+  },
+  {
+    "slug": "mount-timothy",
+    "name": "Mount Timothy",
+    "state": "BC",
+    "region": "BC",
+    "center": [
+      -121.2533,
+      51.9088
+    ],
+    "status": "live",
+    "vertical": 899,
+    "trails": 38,
+    "lifts": 4,
+    "glades": true,
+    "backcountry": false,
+    "night": false,
+    "source": "https://skitimothy.com/"
   }
 ]

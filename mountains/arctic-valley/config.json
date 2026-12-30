@@ -1,0 +1,32 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Arctic Valley Ski Area",
+  "slug": "arctic-valley",
+  "region": "Chugach Mountains",
+  "state": "Alaska",
+  "country": "US",
+  "center": [61.25, -149.5215],
+  "timezone": "America/Anchorage",
+  "website": "https://arcticvalley.org/",
+  "usgsSurveys": ["Anchorage_Lidar/AK_Anchorage_2015"],
+  "lifts": {
+    "257385602": {
+      "seats": 2
+    },
+    "257385603": {
+      "seats": 2
+    }
+  },
+  "trails": {
+    "932229741": {
+      "name": "Rondy Bowl"
+    }
+  },
+  "weather": {
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/AER/150,237/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/PAFR/observations?limit=240",
+      "label": "NWS AER and Bryant Army Airfield"
+    }
+  }
+}

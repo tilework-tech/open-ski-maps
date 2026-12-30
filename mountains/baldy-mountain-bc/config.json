@@ -1,0 +1,27 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Baldy Mountain Resort",
+  "slug": "baldy-mountain-bc",
+  "region": "Okanagan",
+  "state": "British Columbia",
+  "country": "CA",
+  "center": [49.1587, -119.2428],
+  "timezone": "America/Vancouver",
+  "website": "https://baldyresort.com/",
+  "lifts": {
+    "773552692": {
+      "name": "Magic Carpet"
+    }
+  },
+  "trails": {
+    "773552677": {
+      "name": "Fairweather"
+    },
+    "773552678": {
+      "name": "Hulton's Hollow"
+    },
+    "773552700": {
+      "name": "Forney's Glades"
+    }
+  }
+}

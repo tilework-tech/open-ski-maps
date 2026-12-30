@@ -74,10 +74,20 @@
     },
     "usgsSurveys": {
       "type": "array",
-      "description": "1 m USGS lidar surveys that the national 1 m catalog lacks, best first, as the project and work unit folders of their original product resolution (OPR) tiles. Check first that heights are in meters",
+      "description": "1 m USGS lidar surveys that the national 1 m catalog lacks, best first, as the project and work unit folders of their original product resolution (OPR) tiles. Compare a height with the 10 m model first: a survey in US survey feet needs the object form with heights set to feet",
       "items": {
-        "type": "string",
-        "pattern": "^[a-zA-Z0-9_-]+/[a-zA-Z0-9_-]+$"
+        "anyOf": [
+          { "$ref": "#/$defs/survey" },
+          {
+            "type": "object",
+            "properties": {
+              "survey": { "$ref": "#/$defs/survey" },
+              "heights": { "const": "feet" }
+            },
+            "required": ["survey", "heights"],
+            "additionalProperties": false
+          }
+        ]
       },
       "uniqueItems": true
     },
@@ -268,6 +278,10 @@
     }
   },
   "$defs": {
+    "survey": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9_-]+/[a-zA-Z0-9_-]+$"
+    },
     "coordinates": {
       "type": "array",
       "description": "WGS84 [latitude, longitude]",

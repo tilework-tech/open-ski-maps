@@ -69,6 +69,15 @@ The function never answers 403 or 404, because the distribution replaces those w
 
 [Fernie, Kicking Horse and Kimberley](../pipeline/live/ops/rockies.mjs) share one system with separate lift, bowl and grooming updates. Kimberley reports only its lifts there. The parser reads literal values from the snow report iframe without executing its scripts. It uses bowl status and grooming only when each update matches the lift report date. A grooming checkmark alone never establishes that a run is open. [Big White](../pipeline/live/ops/sources.mjs) also requires matching dates, but its grooming page gives explicit opening status for each run.
 
+[Four small resorts in British Columbia](../pipeline/live/ops/community.mjs) write their pages by hand, so each has its own reader:
+
+- **Baldy Mountain:** icons give the status of each run. The chairs count as open only when the headline of the home page is "All chairs open" or "All chairs, all runs open" and both pages have the same day. That day is the older of the written date and the last edit.
+- **Murray Ridge:** the report is the latest news post with lines such as "LIFTS OPEN: both". It does not count if its title or a newer post speaks of a closure. "All runs open" covers the runs named on the trail map. With an exception in that line, only the runs named as closed get a status.
+- **Mount Timothy:** the lift list and the snow report have separate dates. Snow that is older than the lift list is left out.
+- **Purden:** "CLOSED" counts even though the day of the next opening stands below it. "OPEN" beside a day or a condition is a plan, not a status.
+
+Planned lift hours without an opening status, as at Arctic Valley, are not a status.
+
 Reports stay out of this repository and out of its licenses.
 
 ## Try sources on a computer
@@ -123,7 +132,7 @@ Checked 2026-12-30.
 
 ### Allowed and wired
 
-192 mapped mountains.
+196 mapped mountains.
 
 | Provider | Mountains | Basis | Terms | Ask |
 | --- | --- | --- | --- | --- |
@@ -271,6 +280,10 @@ Checked 2026-12-30.
 | Homewood Mountain Resort | homewood | robots.txt allows the page and asks for ten seconds between requests. The page prints the time of the visit instead of the time of the report. | [Terms](https://skihomewood.com/terms/) | [Contact](https://skihomewood.com/contact-us/) |
 | Mt. Hood Skibowl | mt-hood-skibowl | robots.txt allows the page. It gives a status for each lift and lists the groomed runs, but it never says which runs are open. | None found | [Contact](https://skibowl.com/contact/) |
 | Diamond Peak Ski Resort | diamond-peak | robots.txt allows the page. The website terms allow personal use only. Only facts are kept. | [Terms](https://www.diamondpeak.com/terms-of-use/) | [Contact](https://www.diamondpeak.com/contact-us/) |
+| Baldy Mountain Resort | baldy-mountain-bc | robots.txt allows both pages. The published terms cover tickets and passes and do not limit automated reading or reuse of the report. The report marks each run. Only the headline of the home page says whether the chairs run. | [Terms](https://baldyresort.com/terms/) | [Contact](https://baldyresort.com/contact-us/) |
+| Murray Ridge Ski Area | murray-ridge | robots.txt allows the page. The site publishes no website terms. The daily report is a news post in the resort's own words, so many days give a status only for the lifts. | None found | [Contact](https://www.murrayridge.com/contact-us) |
+| Mount Timothy Recreation Resort | mount-timothy | robots.txt allows both pages. The site publishes no terms for the use of its website. The report covers the lifts and names the runs without a status. | [Terms](https://skitimothy.com/website-policies/) | [Contact](https://skitimothy.com/ski-resort/plan-your-visit/contact/) |
+| Purden Ski Village | purden-ski-village | The site has no robots.txt and publishes no website terms. The report covers the two chairs and no runs. | None found | [Contact](https://www.purden.com/skicontact.html) |
 
 ### Allowed only with a key or an agreement
 
@@ -329,7 +342,7 @@ Checked 2026-12-30.
 
 ### No feed that a program can read
 
-131 mapped mountains.
+133 mapped mountains.
 
 | Provider | Mountains | Basis | Terms | Ask |
 | --- | --- | --- | --- | --- |
@@ -471,5 +484,7 @@ Checked 2026-12-30.
 | Shames Mountain | shames-mountain | The snow report lists groomed runs and general operating hours without individual lift or run opening statuses. | None found | [Contact](https://mymountaincoop.ca/contact/get-in-touch/) |
 | Bluewood | bluewood | The mountain report gives snow conditions without individual lift or trail opening statuses. The published policy covers privacy. | [Terms](https://bluewood.com/privacy) | [Contact](https://bluewood.com/contact) |
 | Mt. Shasta Ski Park | mt-shasta-ski-park | The report is a published Google document. Its address redirects to another website, which the reader does not follow, and it never says that a run is open. | None found | [Contact](https://www.skipark.com/) |
+| Ski Land | ski-land | The home page gives opening days in prose. The trail conditions page holds no data, and snow and grooming reports appear only on social media. | None found | [Contact](https://skilandfairbanks.com/contact-us/) |
+| Arctic Valley Ski Area | arctic-valley | The conditions page gives planned hours for each lift, without a date of their own or an opening status. They stay on the page on days when the area is closed. Runs have only grooming dates. | None found | [Contact](https://arcticvalley.org/contact/) |
 
 <!-- coverage: end -->

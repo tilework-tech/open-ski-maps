@@ -16,6 +16,7 @@
 // - `acres`: the label of the open acres, or a function. See readAcres in read.mjs.
 // - `notes`: the elements that hold the resort's own words about the day.
 // - `invited`: the resort's page offers this address to programs.
+import { community } from "./community.mjs";
 import { localDate, reportDate } from "./dates.mjs";
 import { rockies } from "./rockies.mjs";
 import {
@@ -3442,6 +3443,7 @@ export const sources = [
       Corkscrew: "Corkshrew",
     },
   },
+  ...community,
 ].map((source) => ({
   provider: source.slug,
   ...source,
