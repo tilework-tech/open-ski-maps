@@ -1,7 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { OPTED_OUT } from '../pipeline/live/ops/opt-out.mjs'
 import { SITE, mountainTitle } from '../web/src/meta.ts'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
@@ -10,7 +9,7 @@ const escape = (text) => text.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&
 const count = (n, thing) => `${n.toLocaleString('en-US')} ${thing}${n === 1 ? '' : 's'}`
 
 /** What a search result says about one mountain. It names only what the map has. */
-function describe(mountain, regions, live) {
+function describe(mountain, regions) {
   const { elevation } = readJson(`mountains/${mountain.slug}/pack/mountain.json`)
   // The map shows this height, which can differ from the one in the catalog.
   const drop = Math.round((elevation.summit_m - elevation.base_m) * 3.28084)
@@ -19,7 +18,7 @@ function describe(mountain, regions, live) {
     count(mountain.trails, 'trail'),
     count(mountain.lifts, 'lift'),
     ...(mountain.backcountry ? ['backcountry terrain'] : []),
-    ...(live.has(mountain.slug) ? ['live resort status'] : []),
+    ...(mountain.liveOps ? ['live resort status'] : []),
   ]
   return `Interactive 3D ski map of ${mountain.name}, ${regions[mountain.region]}: ${facts.join(', ')}.`
 }
@@ -57,20 +56,14 @@ export function pages() {
       handler(_, bundle) {
         const home = bundle['index.html'].source.toString(),
           catalog = readJson('mountains/index.json'),
-          regions = readJson('mountains/regions.json'),
-          { providers } = readJson('pipeline/live/ops/providers.json'),
-          live = new Set(
-            Object.values(providers)
-              .flatMap((p) => (p.status === 'wired' ? p.mountains : []))
-              .filter((slug) => !OPTED_OUT.has(slug)),
-          )
+          regions = readJson('mountains/regions.json')
         const urls = [SITE + '/']
         for (const mountain of catalog) {
           if (mountain.status !== 'live') continue
           const url = `${SITE}/m/${mountain.slug}`
           const source = introduce(home, {
             title: mountainTitle(mountain.name),
-            description: describe(mountain, regions, live),
+            description: describe(mountain, regions),
             url,
           })
           urls.push(url)

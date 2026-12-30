@@ -414,7 +414,13 @@ export function conditions(mountain) {
       rain = weather === "Rain",
       snow = weather === "Snow",
       partly = weather === "Partly cloudy";
+    const local = Object.fromEntries(
+      wall
+        .formatToParts(new Date(date))
+        .map(({ type, value }) => [type, +value]),
+    );
     return {
+      localHour: local.hour + local.minute / 60,
       ...ephemeris,
       time,
       weather,

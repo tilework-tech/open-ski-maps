@@ -1,3 +1,5 @@
+import { OPTED_OUT } from '../pipeline/live/ops/opt-out.mjs'
+import { sources } from '../pipeline/live/ops/sources.mjs'
 import { execFileSync } from 'node:child_process'
 import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
@@ -113,6 +115,20 @@ test.each([
   Object.assign(pack.mountain, { slug: 'new-hill', state })
   register(join(root, 'mountains/index.json'), 'new-hill', pack)
   expect(read('index.json')[1]).toMatchObject({ state: region, region })
+})
+test('a built mountain says whether its resort has a live report', async () => {
+  const { register } = await import('../pipeline/lib/catalog.mjs')
+  const index = join(root, 'mountains/index.json')
+  const { slug: wired } = sources.find((s) => !OPTED_OUT.has(s.slug))
+  for (const slug of ['new-hill', wired]) {
+    const pack = resort()
+    Object.assign(pack.mountain, { slug, state: 'Vermont' })
+    register(index, slug, pack)
+  }
+  expect(read('index.json').slice(1).map((m) => [m.slug, m.liveOps])).toEqual([
+    ['new-hill', false],
+    [wired, true],
+  ])
 })
 test('a newly built mountain that nobody listed appears in the catalog by itself', async () => {
   const { register } = await import('../pipeline/lib/catalog.mjs')

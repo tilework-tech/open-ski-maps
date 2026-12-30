@@ -3,33 +3,45 @@ import { afterAll, beforeAll, beforeEach, expect, test } from 'vitest'
 import { createHandler } from './handler.mjs'
 
 // A resort website on this computer, and a store in memory with the rules of S3.
-let server, site, visits, page
+let server, site, visits, page, pages, busy
 beforeAll(async () => {
   server = createServer((request, response) => {
     if (request.url === '/robots.txt') return response.writeHead(404).end()
     visits++
-    response.writeHead(page.status ?? 200).end(page.body)
+    busy.now++
+    busy.most = Math.max(busy.most, busy.now)
+    const { status = 200, body, wait = 0 } = pages[request.url] ?? page
+    setTimeout(() => {
+      busy.now--
+      response.writeHead(status).end(body)
+    }, wait)
   })
   await new Promise((done) => server.listen(0, '127.0.0.1', done))
   site = 'http://127.0.0.1:' + server.address().port
 })
-afterAll(() => server.close())
+afterAll(() => {
+  server.close()
+  server.closeAllConnections()
+})
 
 function memory() {
   const files = new Map()
   let version = 0
+  const get = (key, name) => {
+    const file = files.get(key)
+    return file ? { [name]: JSON.parse(file.text), version: file.version } : null
+  }
+  const put = (key, value, expected) => {
+    if (files.get(key)?.version !== expected) return false
+    files.set(key, { text: JSON.stringify(value), version: ++version })
+    return true
+  }
   return {
     files,
-    async read(slug, date) {
-      const file = files.get(`${slug}/${date}`)
-      return file ? { day: JSON.parse(file.text), version: file.version } : null
-    },
-    async write(slug, date, day, expected) {
-      const key = `${slug}/${date}`
-      if (files.get(key)?.version !== expected) return false
-      files.set(key, { text: JSON.stringify(day), version: ++version })
-      return true
-    },
+    read: async (slug, date) => get(`${slug}/${date}`, 'day'),
+    write: async (slug, date, day, expected) => put(`${slug}/${date}`, day, expected),
+    readSummary: async () => get('summary', 'summary'),
+    writeSummary: async (summary, expected) => put('summary', summary, expected),
   }
 }
 
@@ -40,6 +52,8 @@ const cell = (n) => `td:nth-child(${n})`
 let store, clock, options
 beforeEach(() => {
   visits = 0
+  busy = { now: 0, most: 0 }
+  pages = {}
   page = report('Open')
   store = memory()
   clock = new Date('2026-12-28T17:00:00Z')
@@ -65,9 +79,15 @@ beforeEach(() => {
           { id: '10', name: 'Easy Way' },
           { id: '11', name: 'Steep' },
         ],
+        // The two runs cross.
+        ground: [
+          [80, ['10']],
+          [20, ['10', '11']],
+          [50, ['11']],
+        ],
       },
     },
-    store: { read: (...a) => store.read(...a), write: (...a) => store.write(...a) },
+    store: Object.fromEntries(['read', 'write', 'readSummary', 'writeSummary'].map((name) => [name, (...a) => store[name](...a)])),
     now: () => clock,
     log: () => {},
     gap: 0,
@@ -226,4 +246,258 @@ test('a store that cannot be written still leaves people with the status', async
   expect(status).toBe(200)
   expect(body.today.lifts['1'].open).toBe(true)
   expect(lines.join()).toMatch(/no space/)
+})
+
+// The summary of all resorts
+
+const summary = async (more) => ask('summary', 'GET', more)
+const rows = async (more) => (await summary(more)).body.resorts
+
+test('the summary counts what each resort reported, and estimates acres that it left out', async () => {
+  await ask()
+  at('2026-12-28T17:05:00Z')
+  const { status, cache, body } = await summary()
+  expect([status, cache]).toEqual([200, 'public, max-age=600, stale-while-revalidate=3600'])
+  expect(body).toEqual({
+    updatedAt: '2026-12-28T17:00:00.000Z',
+    resorts: {
+      example: {
+        // Nobody reported on Steep.
+        trailsOpen: 1,
+        trailsTotal: 1,
+        liftsOpen: 1,
+        liftsTotal: 1,
+        acresOpen: 100,
+        acresTotal: 150,
+        acresEstimated: true,
+        fetchedAt: '2026-12-28T17:00:00.000Z',
+        // Midnight at the resort. Twelve hours would end at the same time.
+        validUntil: '2026-12-29T05:00:00.000Z',
+      },
+    },
+  })
+  expect(visits).toBe(1)
+})
+
+test('ground that two open runs share is estimated once', async () => {
+  page = { body: '<table><tr><td>Easy Way</td><td>Open</td></tr><tr><td>Steep</td><td>Open</td></tr></table>' }
+  await ask()
+  expect((await rows()).example).toMatchObject({ trailsOpen: 2, trailsTotal: 2, acresOpen: 150 })
+})
+
+test('without an open run there is no estimate, because closed runs say little about the others', async () => {
+  page = { body: '<table><tr><td>Summit</td><td>Open</td></tr><tr><td>Steep</td><td>Closed</td></tr></table>' }
+  await ask()
+  const { example } = await rows()
+  expect(example).toMatchObject({ trailsOpen: 0, trailsTotal: 1, liftsOpen: 1 })
+  expect(example.acresOpen).toBeUndefined()
+})
+
+test("the resort's own acres and date come before any estimate", async () => {
+  Object.assign(options.sources[0], { acres: 'Acres Open', updated: /Updated ([\d-]+)/ })
+  page = report('Closed', '<p>Acres Open 12 / 40</p><p>Updated 2026-12-28</p>')
+  await ask()
+  expect((await rows()).example).toMatchObject({
+    liftsOpen: 0,
+    liftsTotal: 1,
+    acresOpen: 12,
+    acresTotal: 40,
+    acresEstimated: false,
+    reportedOn: '2026-12-28',
+  })
+})
+
+test('a report about lifts alone says nothing about trails or acres', async () => {
+  page = { body: '<table><tr><td>Summit</td><td>Open</td></tr></table>' }
+  await ask()
+  expect((await rows()).example).toEqual({
+    liftsOpen: 1,
+    liftsTotal: 1,
+    fetchedAt: '2026-12-28T17:00:00.000Z',
+    validUntil: '2026-12-29T05:00:00.000Z',
+  })
+})
+
+test('without a summary, it is put together from the reports of today, and no resort is read', async () => {
+  expect(await rows()).toEqual({})
+  expect(visits).toBe(0)
+  await ask()
+  store.files.delete('summary')
+  expect(Object.keys(await rows())).toEqual(['example'])
+  expect(visits).toBe(1)
+  // It was kept, so the next request needs no history.
+  store.read = async () => {
+    throw new Error('read the history again')
+  }
+  expect(Object.keys(await rows())).toEqual(['example'])
+})
+
+test('the first new report does not hide what others reported earlier today', async () => {
+  second()
+  await ask('other')
+  store.files.delete('summary')
+  await ask('example')
+  expect(Object.keys(await rows()).sort()).toEqual(['example', 'other'])
+})
+
+test('a row says until when it holds: twelve hours, or the end of the day at the resort', async () => {
+  for (const [read, until] of [
+    ['2026-12-28T13:00:00Z', '2026-12-29T01:00:00.000Z'],
+    ['2026-12-29T03:00:30Z', '2026-12-29T05:00:00.000Z'],
+  ]) {
+    at(read)
+    await ask()
+    expect((await rows()).example.validUntil).toBe(until)
+  }
+})
+
+test('the summary drops a status that the map would refuse', async () => {
+  at('2026-12-28T13:00:00Z')
+  await ask()
+  at('2026-12-29T00:50:00Z')
+  expect(Object.keys(await rows())).toEqual(['example'])
+  at('2026-12-29T01:10:00Z') // more than 12 hours later
+  expect(await rows()).toEqual({})
+  at('2026-12-29T03:00:00Z') // 10 in the evening
+  await ask()
+  at('2026-12-29T04:50:00Z')
+  expect(Object.keys(await rows())).toEqual(['example'])
+  at('2026-12-29T05:10:00Z') // the next day at the resort
+  expect(await rows()).toEqual({})
+})
+
+test('a resort that opted out leaves the summary at once', async () => {
+  await ask()
+  expect(await rows({ optedOut: new Set(['example']) })).toEqual({})
+})
+
+test('resorts that report at the same moment all reach the summary', async () => {
+  const slugs = ['example', 'b', 'c', 'd']
+  for (const slug of slugs.slice(1)) second({ slug, url: site + '/' + slug })
+  const real = store.writeSummary
+  // Every writer has read the same version before the first one writes.
+  let waiting = []
+  store.writeSummary = async (...change) => {
+    if (waiting) {
+      await new Promise((go) => {
+        waiting.push(go)
+        if (waiting.length === slugs.length) {
+          for (const next of waiting) next()
+          waiting = null
+        }
+      })
+    }
+    return real(...change)
+  }
+  await Promise.all(slugs.map((slug) => ask(slug)))
+  expect(Object.keys(await rows()).sort()).toEqual([...slugs].sort())
+})
+
+test('a summary out of reach is an error, and never hides the status of one mountain', async () => {
+  store.readSummary = async () => {
+    throw new Error('slow down')
+  }
+  expect((await ask()).status).toBe(200)
+  const { status, cache } = await summary()
+  expect([status, cache]).toEqual([503, 'public, max-age=120'])
+})
+
+test('a summary is never put together from a part of the history', async () => {
+  await ask()
+  store.files.delete('summary')
+  const { read } = store
+  store.read = async () => {
+    throw new Error('slow down')
+  }
+  expect((await summary()).status).toBe(503)
+  store.read = read
+  expect(Object.keys(await rows())).toEqual(['example'])
+})
+
+// The daily visit
+
+/** A second resort on the same website. */
+function second(change = {}) {
+  const source = { ...options.sources[0], slug: 'other', name: 'Other Mountain', url: site + '/other', ...change }
+  options.sources.push(source)
+  options.maps[source.slug] = options.maps.example
+}
+const daily = (more = {}) =>
+  createHandler({ ...options, ...more })({ version: '0', source: 'aws.events', 'detail-type': 'Scheduled Event', detail: {} })
+
+test('the daily visit reads every resort that allows it, and keeps history and summary', async () => {
+  second()
+  second({ slug: 'left', url: site + '/left' })
+  second({ slug: 'refused', url: site + '/refused', provider: 'refused' })
+  options.providers.refused = { status: 'blocked' }
+  pages['/other'] = report('Closed')
+  await daily({ optedOut: new Set(['left']) })
+  expect(visits).toBe(2)
+  const { example, other, ...more } = await rows()
+  expect([example.liftsOpen, other.liftsOpen, more]).toEqual([1, 0, {}])
+  // People who open a map now get the same report without another visit.
+  expect((await ask('other')).body.today.lifts['1'].open).toBe(false)
+  expect(visits).toBe(2)
+})
+
+test('a resort that fails does not stop the daily visit, and keeps its earlier status', async () => {
+  second()
+  at('2026-12-28T14:00:00Z')
+  await ask('example')
+  at('2026-12-28T17:00:00Z')
+  pages['/report'] = { status: 500, body: '' }
+  await daily()
+  const { example, other } = await rows()
+  expect([example.fetchedAt, other.fetchedAt]).toEqual(['2026-12-28T14:00:00.000Z', '2026-12-28T17:00:00.000Z'])
+})
+
+test('the daily visit asks a website for one page at a time, and for a shared page once', async () => {
+  page.wait = 30
+  second()
+  second({ slug: 'third', url: site + '/third' })
+  second({ slug: 'twin' })
+  await daily()
+  expect(visits).toBe(3)
+  expect(busy.most).toBe(1)
+  expect(Object.keys(await rows()).sort()).toEqual(['example', 'other', 'third', 'twin'])
+})
+
+test('a repeated daily visit does not read the same resorts again', async () => {
+  second()
+  await daily()
+  at('2026-12-28T17:03:00Z')
+  await daily()
+  expect(visits).toBe(2)
+})
+
+test('the daily visit reads different websites at the same time', async () => {
+  const elsewhere = createServer((request, response) => server.emit('request', request, response))
+  await new Promise((done) => elsewhere.listen(0, '127.0.0.1', done))
+  page.wait = 200
+  second({ url: `http://127.0.0.1:${elsewhere.address().port}/other` })
+  await daily()
+  elsewhere.close()
+  expect(busy.most).toBe(2)
+})
+
+test('the daily visit ends on time and keeps what it has', async () => {
+  second()
+  pages['/other'] = { ...report('Open'), wait: 20000 }
+  await daily({ run: 2000 })
+  expect(Object.keys(await rows())).toEqual(['example'])
+  // Running out of time says nothing about the resort, so the next visitor is not turned away.
+  delete pages['/other']
+  expect((await ask('other')).status).toBe(200)
+}, 10000)
+
+test('a daily visit that cannot save its summary fails, so that it is repeated', async () => {
+  const { writeSummary } = store
+  store.writeSummary = async () => {
+    throw new Error('no space')
+  }
+  await expect(daily()).rejects.toThrow('no space')
+  store.writeSummary = writeSummary
+  await daily()
+  expect(visits).toBe(1)
+  expect(Object.keys(await rows())).toEqual(['example'])
 })

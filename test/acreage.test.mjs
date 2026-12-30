@@ -1,7 +1,7 @@
 // Skiable ground, estimated from the mapped runs where a resort reports none.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { acreage } from "../engine/acreage.js";
+import { acreage, patches } from "../engine/acreage.js";
 import { createPack } from "../engine/pack.js";
 import { resort } from "./fixtures/resort.mjs";
 
@@ -65,4 +65,33 @@ test("only the runs that are open count as open", () => {
 });
 test("a map without runs has no estimate", () => {
   assert.equal(estimate([]).total, 0);
+});
+test("patches give the same open ground without the shapes of the runs", () => {
+  const raw = resort({ operations: undefined }),
+    crossing = {
+      path: [
+        [0, -400],
+        [0, 400],
+      ],
+    };
+  raw.trails.features = [
+    { id: "a", ...straight(0) },
+    { id: "b", ...straight(10, 600) },
+    { id: "c", ...crossing },
+    { id: "gone", ...straight(300), retired: true },
+  ].map((t) => ({ name: t.id, difficulty: "easy", ...t }));
+  const pack = createPack(raw),
+    ground = acreage(pack),
+    parts = patches(pack);
+  const under = (open) =>
+    parts
+      .filter(([, ids]) => ids.some((id) => open.includes(id)))
+      .reduce((sum, [acres]) => sum + acres, 0);
+  for (const open of [[], ["a"], ["c"], ["a", "b"], ["b", "c"]])
+    assert.ok(
+      Math.abs(under(open) - ground.of((t) => open.includes(t.id))) < 0.1,
+      open.join(),
+    );
+  assert.ok(Math.abs(under(["a", "b", "c"]) - ground.total) < 0.1);
+  assert.equal(under(["gone"]), 0);
 });

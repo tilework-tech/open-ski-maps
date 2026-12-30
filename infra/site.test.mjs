@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs'
 import vm from 'node:vm'
 import { expect, test } from 'vitest'
 import { parse } from 'yaml'
+import { RUN_MS } from './live-ops-lambda/handler.mjs'
 
 // Runs the viewer-request function exactly as it is written in the template.
 const template = parse(readFileSync(new URL('./site.cfn.yaml', import.meta.url), 'utf8'), { logLevel: 'silent' })
@@ -76,20 +77,26 @@ test('live status goes to the function, read-only and cached without queries, so
   expect(behavior.OriginRequestPolicyId).toBeUndefined()
 })
 
-test('only this distribution can call the functions', () => {
+test('only this distribution can call the functions, and only the daily rule starts a visit', () => {
   const urls = Object.values(Resources).filter((r) => r.Type === 'AWS::Lambda::Url')
   expect(urls.map((r) => r.Properties.AuthType)).toEqual(['AWS_IAM', 'AWS_IAM'])
   const permissions = Object.values(Resources).filter((r) => r.Type === 'AWS::Lambda::Permission')
+  const [web, others] = [true, false].map((yes) => permissions.filter((p) => (p.Properties.Principal === 'cloudfront.amazonaws.com') === yes))
   for (const { Properties } of urls) {
-    const own = permissions.filter((p) => p.Properties.FunctionName === Properties.TargetFunctionArn)
+    const own = web.filter((p) => p.Properties.FunctionName === Properties.TargetFunctionArn)
     // New function URLs need both.
     expect(own.map((p) => p.Properties.Action).sort()).toEqual(['lambda:InvokeFunction', 'lambda:InvokeFunctionUrl'])
   }
-  expect(permissions).toHaveLength(4)
-  for (const { Properties } of permissions) {
-    expect(Properties.Principal).toBe('cloudfront.amazonaws.com')
-    expect(Properties.SourceArn).toMatch(/distribution\/\$\{SiteDistribution\}$/)
-  }
+  expect(web).toHaveLength(4)
+  for (const { Properties } of web) expect(Properties.SourceArn).toMatch(/distribution\/\$\{SiteDistribution\}$/)
+  expect(others.map((p) => p.Properties)).toEqual([
+    {
+      FunctionName: 'LiveOpsFunction.Arn',
+      Action: 'lambda:InvokeFunction',
+      Principal: 'events.amazonaws.com',
+      SourceArn: 'LiveOpsDailyRule.Arn',
+    },
+  ])
 })
 
 test('the function can read and write history, and nothing else in the bucket', () => {
@@ -116,8 +123,17 @@ test('history is private and is gone after a month', () => {
   }
 })
 
-test('nothing reads the resorts on a schedule', () => {
-  expect(Object.values(Resources).map((r) => r.Type).filter((type) => /Events|Scheduler/.test(type))).toEqual([])
+test('the resorts are read once a day, at midday in North America', () => {
+  const timers = Object.values(Resources).filter((r) => /Events|Scheduler/.test(r.Type))
+  expect(timers.map((r) => [r.Type, r.Properties.ScheduleExpression, r.Properties.State])).toEqual([
+    ['AWS::Events::Rule', 'cron(0 17 * * ? *)', 'ENABLED'],
+  ])
+  expect(timers[0].Properties.Targets.map((t) => t.Arn)).toEqual(['LiveOpsFunction.Arn'])
+})
+
+test('the function has time to finish the daily visit and save it', () => {
+  // The last pages take up to 8 seconds, and then they are read and saved.
+  expect(Resources.LiveOpsFunction.Properties.Timeout * 1000).toBeGreaterThanOrEqual(RUN_MS + 45000)
 })
 
 // Group sharing

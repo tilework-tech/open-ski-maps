@@ -6,7 +6,7 @@ Open-source 3D maps of ski trails, glades, lifts and backcountry terrain, built 
 
 ![Sunset behind the Killington range](web/public/og.jpg)
 
-At `/explore`, choose a region and zoom into a cluster, or filter the table by **3D Live**. Open a mountain from either view, switch mountains in the viewer, or choose **All Mountains** to return. Direct links use `/m/<slug>`, for example `/m/jay-peak`.
+At `/explore`, choose a region and zoom into a cluster, or use the table to see what is open today and filter it by **Live data**. Open a mountain from either view, switch mountains in the viewer, or choose **All Mountains** to return. Direct links use `/m/<slug>`, for example `/m/jay-peak`.
 
 One [engine](engine) draws every mountain from a folder of data. It has no code for any single resort. WebGL 2 renders the 3D terrain. Other browsers get an interactive relief map.
 

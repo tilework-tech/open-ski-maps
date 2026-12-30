@@ -11,6 +11,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
 import { coverage, registry } from "../pipeline/live/ops/coverage.mjs";
+import { OPTED_OUT } from "../pipeline/live/ops/opt-out.mjs";
 import { refresh } from "../pipeline/live/ops/refresh.mjs";
 import { sources } from "../pipeline/live/ops/sources.mjs";
 
@@ -25,6 +26,19 @@ test("every source has an approved provider that lists its mountain, and the rev
   assert.deepEqual(
     sources.map((s) => s.provider + " " + s.slug).sort(),
     listed("wired"),
+  );
+});
+
+test("the explorer marks exactly the mountains with a source that nobody stopped", () => {
+  const catalog = JSON.parse(readFileSync("mountains/index.json", "utf8"));
+  const expected = sources.map((s) => s.slug).filter((s) => !OPTED_OUT.has(s));
+  assert.deepEqual(
+    catalog
+      .filter((m) => m.liveOps)
+      .map((m) => m.slug)
+      .sort(),
+    expected.sort(),
+    "Run node pipeline/live/ops/coverage.mjs",
   );
 });
 

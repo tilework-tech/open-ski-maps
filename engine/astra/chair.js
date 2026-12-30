@@ -98,6 +98,8 @@ function hanger(root, width) {
       0.029,
     );
   }
+  const grip = group(root, "Grip assembly", [0, 0, 0]);
+  grip.add(...assembly.children.slice());
   pipe(
     assembly,
     zinc,
@@ -480,6 +482,20 @@ export function chair(n, bubble, color) {
       );
   }
   bench(root, n, pitch, accent);
+  for (let k = 0; k < n; k++) {
+    const z = (k + 0.5 - n / 2) * pitch;
+    box(root, trim, [0.033, -2.654, z], [0.49, 0.057, pitch - 0.047], 0.023);
+    box(root, accent, [0.279, -2.661, z], [0.014, 0.032, pitch - 0.083]);
+    for (const y of [-2.28, -2.39, -2.5])
+      box(
+        root,
+        vinyl,
+        [-0.195, y, z],
+        [0.065, 0.091, pitch - 0.085],
+        0.025,
+        -0.11,
+      );
+  }
   restraint(root, n, pitch);
   if (bubble) canopy(root, width - 0.092, color);
   return root;

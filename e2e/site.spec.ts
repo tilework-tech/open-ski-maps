@@ -4,7 +4,7 @@ import { eccc, nws } from '../test/fixtures/weather.mjs'
 import { distribution, groupService } from '../test/fixtures/group-service.mjs'
 import { TERRAIN, stretch, terrainTiles } from './terrain'
 
-type Entry = { slug: string; name: string; region: string; status: string; night: boolean }
+type Entry = { slug: string; name: string; region: string; status: string; night: boolean; liveOps: boolean }
 const catalog: Entry[] = JSON.parse(readFileSync('mountains/index.json', 'utf8'))
 const live = catalog.filter((m) => m.status === 'live')
 const regions = [
@@ -194,17 +194,15 @@ test('table numeric sorting, search, filters and terrain round-trip', async ({ p
   const names = await page.locator('tbody td:first-child').allInnerTexts()
   expect(names).toEqual([...names].sort((a, b) => a.localeCompare(b)))
   await page.getByRole('button', { name: 'Vertical drop', exact: true }).click()
-  const drops = (await page.locator('tbody td:nth-child(4)').allInnerTexts()).map((t) =>
+  const drops = (await page.locator('tbody td:nth-child(7)').allInnerTexts()).map((t) =>
     Number(t.replace(/\D/g, '')),
   )
-  expect(drops).toHaveLength(catalog.length)
+  expect(drops).toHaveLength(live.length)
   expect(drops).toEqual([...drops].sort((a, b) => b - a))
   const search = page.getByRole('searchbox', { name: 'Search mountains' })
-  for (const status of ['planned', 'live']) {
+  for (const [status, reports] of [['Map only', false], ['Live data', true]] as const) {
     await page.getByLabel('Filter by status').selectOption(status)
-    const count = catalog.filter((m) => m.status === status).length
-    await expect(page.locator('tbody tr')).toHaveCount(count)
-    await expect(page.getByText('No matches')).toBeVisible({ visible: !count })
+    await expect(page.locator('tbody tr')).toHaveCount(live.filter((m) => m.liveOps === reports).length)
   }
   await search.fill('killing')
   await expect(page.locator('tbody tr')).toHaveCount(1)
@@ -215,6 +213,41 @@ test('table numeric sorting, search, filters and terrain round-trip', async ({ p
   await expect(search).toHaveValue('killing')
   await expect(page.locator('tbody tr')).toHaveCount(1)
   await expect.poll(() => contexts(page)).toBe(0)
+})
+test('table numeric columns show what is open today, and nothing is cut off', async ({ page }) => {
+  const fetchedAt = new Date().toISOString(),
+    validUntil = new Date(Date.now() + 3600000).toISOString()
+  await page.route('**/api/ops/summary', (route) =>
+    route.fulfill({
+      json: {
+        updatedAt: fetchedAt,
+        resorts: {
+          killington: { trailsOpen: 84, trailsTotal: 144, liftsOpen: 9, liftsTotal: 16, acresOpen: 530, acresTotal: 1000, acresEstimated: true, fetchedAt, validUntil },
+          'whistler-blackcomb': { trailsOpen: 1218, trailsTotal: 1301, liftsOpen: 30, liftsTotal: 36, acresOpen: 7340, acresTotal: 8171, acresEstimated: false, fetchedAt, validUntil },
+        },
+      },
+    }),
+  )
+  await page.goto('/explore')
+  await page.getByRole('button', { name: 'Table', exact: true }).click()
+  await page.getByRole('button', { name: 'Acres open', exact: true }).click()
+  await expect(page.locator('tbody tr').nth(0)).toContainText(/^Whistler Blackcomb.*Live data.*1,218 \/ 1,301.*30 \/ 36.*7,340/)
+  await expect(page.locator('tbody tr').nth(1)).toContainText(/^Killington.*Live data.*84 \/ 144.*9 \/ 16.*≈ 530/)
+  await expect(page.locator('tbody tr').nth(2).locator('td:nth-child(6)')).toHaveText('—')
+  const cut = await page.locator('#directory').evaluate((box) => {
+    const scroll = box.querySelector('.scroll')!
+    scroll.scrollLeft = scroll.scrollWidth
+    const edge = scroll.getBoundingClientRect(),
+      last = box.querySelector('th:last-child')!.getBoundingClientRect()
+    return {
+      page: document.documentElement.scrollWidth - innerWidth,
+      end: Math.round(last.right - edge.right),
+      cells: [...box.querySelectorAll('th button, td, .status')].filter((n) => n.scrollWidth > n.clientWidth + 1).map((n) => n.textContent),
+    }
+  })
+  expect(cut.page).toBeLessThanOrEqual(0)
+  expect(cut.end).toBeLessThanOrEqual(0)
+  expect(cut.cells).toEqual([])
 })
 test('direct links, older addresses and invalid paths recover', async ({ page }) => {
   await page.goto('/m/missing')
@@ -687,7 +720,6 @@ test('open every map from the live table and switcher', async ({ page }) => {
   await winter(page)
   await page.goto('/explore')
   await page.getByRole('button', { name: 'Table', exact: true }).click()
-  await page.getByLabel('Filter by status').selectOption('live')
   const rows = page.locator('tbody tr')
   await expect(rows).toHaveCount(live.length)
   const requested = packRequests(page)

@@ -4,7 +4,7 @@ import { atlas } from './atlas'
 import { directory, feet, badge } from './directory'
 import { icon } from './icons'
 import { createGroup, invitation } from './group'
-import { keepLive } from './live-ops'
+import { keepLive, readOpenToday } from './live-ops'
 import { SITE, mountainTitle } from './meta'
 import { disconnected, startOffline } from './offline'
 import { savedMaps } from './saved'
@@ -72,7 +72,9 @@ function choose(m: Mountain) {
   else info(m)
 }
 const focus = atlas(map, choose, changeRegion, keeper)
-const filter = directory(table, choose, () => changeRegion(''), keeper)
+// The sandbox has no network.
+const openToday = sandbox ? undefined : async () => (disconnected() ? undefined : readOpenToday())
+const filter = directory(table, choose, () => changeRegion(''), keeper, openToday)
 if (keeper) savedMaps({ keeper, opener: get('#offline-maps'), dialog, box: get('#details'), find: findMountain, open: choose })
 /** What the engine asks from other sites would only fill the log with errors when there is no connection. */
 const reach: typeof fetch = async (input, init) => {
@@ -151,6 +153,8 @@ async function render() {
   get<HTMLLinkElement>('link[rel=canonical]').href = SITE + (mountain ? '/m/' + mountain.slug : '/')
   window.scrollTo(0, 0)
   if (!viewing) {
+    // The counts in the table may have ended while a map was open.
+    if (!table.hidden) filter(region)
     if (path !== '/' && path !== '/explore') {
       info(mountain)
       dialog.addEventListener(

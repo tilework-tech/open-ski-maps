@@ -1,11 +1,13 @@
 import * as T from "three";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
+import { figures } from "./astra/riders.js";
 import { compact } from "./compact.js";
 import { upload } from "./instances.js";
 import { random } from "./random.js";
 import { swap } from "./shader.js";
 
 const LIMIT = 96,
+  HERO = 32,
   RANGE = 1400;
 const colors = [0xff3926, 0xffb015, 0x00c8b6, 0x2776ff, 0xff2678, 0xa5de23].map(
   (c) => new T.Color(c),
@@ -87,6 +89,7 @@ function model(board) {
     );
   };
   const mesh = pool(compact(mergeGeometries(parts)), material);
+  mesh.name = board ? "Silhouette board" : "Silhouette skis";
   mesh.setColorAt(0, colors[0]);
   mesh.instanceColor.setUsage(T.DynamicDrawUsage);
   return mesh;
@@ -190,7 +193,9 @@ export function skiers(scene, { trails, ops }, snow, state) {
     along = new T.Vector3(),
     side = new T.Vector3(),
     up = new T.Vector3();
-  let runs,
+  const candidates = [];
+  let close,
+    runs,
     meshes,
     nearby = [],
     last,
@@ -219,6 +224,7 @@ export function skiers(scene, { trails, ops }, snow, state) {
   }
   function tick(time, camera, range, dirty) {
     if (range >= RANGE || !state.layers.trails) {
+      close?.clear();
       if (visible) for (const mesh of meshes) mesh.visible = false;
       visible = false;
       return false;
@@ -229,8 +235,9 @@ export function skiers(scene, { trails, ops }, snow, state) {
     const was = visible;
     if (meshes) for (const mesh of meshes) mesh.count = 0;
     const zoom = 1 - T.MathUtils.smoothstep(range, 950, RANGE);
+    close?.clear();
     let count = 0;
-    outer: for (const run of nearby) {
+    for (const run of nearby) {
       const { length, speed, width, frequency } = run;
       for (const rider of run.riders) {
         const d = (rider.start + time * 0.001 * speed) % length;
@@ -268,9 +275,7 @@ export function skiers(scene, { trails, ops }, snow, state) {
             2;
           axis.normalize();
         }
-        up.crossVectors(side, along)
-          .normalize()
-          .addScaledVector(side, -0.26 * turn);
+        up.crossVectors(side, along).normalize();
         const size =
           zoom *
           (1 - T.MathUtils.smoothstep(rise, 0, 0.6)) *
@@ -281,24 +286,46 @@ export function skiers(scene, { trails, ops }, snow, state) {
               1000,
               RANGE,
             ));
-        pose
+        const candidate = (candidates[count] ??= { pose: new T.Matrix4() });
+        candidate.range = center.distanceToSquared(camera.position);
+        candidate.rider = rider;
+        candidate.turn = turn;
+        candidate.pose
           .makeBasis(
             along.multiplyScalar(size),
             up.multiplyScalar(size),
             side.multiplyScalar(size),
           )
           .setPosition(center);
-        if (!meshes) {
-          meshes = [model(false), model(true), shadows()];
-          scene.add(...meshes);
-        }
-        const mesh = meshes[+rider.board];
-        mesh.setMatrixAt(mesh.count, pose);
-        mesh.setColorAt(mesh.count++, rider.color);
-        meshes[2].setMatrixAt(count, pose);
-        if (++count === LIMIT) break outer;
+        count++;
       }
     }
+    if (count && !meshes) {
+      meshes = [model(false), model(true), shadows()];
+      scene.add(...meshes);
+    }
+    // Rank after testing the whole frustum, including trails late in the pack.
+    const visibleRiders = candidates
+      .slice(0, count)
+      .sort((a, b) => a.range - b.range);
+    count = Math.min(count, LIMIT);
+    for (let i = 0; i < count; i++) {
+      const { rider, turn, range, pose: frame } = visibleRiders[i];
+      meshes[2].setMatrixAt(i, frame);
+      if (i < HERO && range < 300 ** 2) {
+        close ??= figures(scene, "Carver", HERO, true);
+        pose.copy(frame).scale(up.setScalar(2.68));
+        close.draw(pose, rider.board, rider.color, turn);
+      } else {
+        const mesh = meshes[+rider.board];
+        pose.copy(frame);
+        for (let j = 0; j < 3; j++)
+          pose.elements[j + 4] -= 0.26 * turn * pose.elements[j + 8];
+        mesh.setMatrixAt(mesh.count, pose);
+        mesh.setColorAt(mesh.count++, rider.color);
+      }
+    }
+    close?.finish();
     if (meshes) {
       meshes[2].count = count;
       for (const mesh of meshes) {
@@ -315,4 +342,52 @@ export function skiers(scene, { trails, ops }, snow, state) {
       return visible;
     },
   };
+}
+
+// Look only when a passenger reaches the ramp. Follow a nearby downhill
+// segment, using the same status and night restrictions as the carving pass.
+export function trailExit(foot, { trails, ops }, snow, { previous, style }) {
+  let best = 65 ** 2,
+    exit = null;
+  for (const f of trails) {
+    if (
+      f.type !== "trail" ||
+      f.area ||
+      f.glade ||
+      f.retired ||
+      f.outOfService ||
+      (style === 3 && !f.lit) ||
+      !ops.running(f, previous) ||
+      !ops.reported(f, previous)
+    )
+      continue;
+    for (let j = 1; j < f.path.length; j++) {
+      const [x, z] = f.path[j - 1],
+        [u, v] = f.path[j];
+      const dx = u - x,
+        dz = v - z,
+        len = dx * dx + dz * dz;
+      if (!len) continue;
+      const t = T.MathUtils.clamp(
+        ((foot.x - x) * dx + (foot.z - z) * dz) / len,
+        0,
+        1,
+      );
+      const distance = (x + dx * t - foot.x) ** 2 + (z + dz * t - foot.z) ** 2;
+      if (distance >= best) continue;
+      const direction = Math.sign(snow(x, z) - snow(u, v));
+      if (!direction) continue;
+      const ahead = T.MathUtils.clamp(
+        t + (direction * 20) / Math.sqrt(len),
+        0,
+        1,
+      );
+      const tx = x + dx * ahead,
+        tz = z + dz * ahead;
+      if (snow(tx, tz) > foot.y + 1) continue;
+      best = distance;
+      exit = { x: tx, z: tz, yaw: -Math.atan2(direction * dz, direction * dx) };
+    }
+  }
+  return exit;
 }
