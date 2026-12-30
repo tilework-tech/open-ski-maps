@@ -67,7 +67,7 @@ test("an overview saves triangles per tree without losing a stand or thinning th
     return { counts, perTree: triangles / (16 * sum(counts)) };
   };
   const mid = cost(1600),
-    far = cost(4000);
+    far = cost(4200);
   assert.ok(far.perTree <= 8, "at most eight triangles per distant tree");
   assert.ok(mid.perTree > far.perTree, "closer trees keep their detail");
   const block = wood.group.children.findIndex(
@@ -82,8 +82,8 @@ test("the shadow pass sees a tier change even when every tree is still present",
   const stand = forest(arrange([[0, 0, 0, 12]]), { getExtension: () => null });
   const key = (distance) =>
     stand.thin(new T.Vector3(0, distance, 0), new T.Vector3());
-  assert.notEqual(key(800), key(1100));
-  assert.notEqual(key(2400), key(2600));
+  assert.notEqual(key(1900), key(2100));
+  assert.notEqual(key(3900), key(4100));
 });
 
 test("a dense forest needs less than 1.25 bytes of instance data per tree", () => {
@@ -99,4 +99,59 @@ test("a dense forest needs less than 1.25 bytes of instance data per tree", () =
     bytes < points.length * 1.25,
     bytes + " B for " + points.length + " trees",
   );
+});
+
+test("three-tier crowns reach slopes over two kilometres from the focus", () => {
+  const grove = forest(
+    arrange([
+      [2300, 0, 0, 30],
+      [3200, 0, 0, 30],
+    ]),
+    {
+      getExtension: () => null,
+    },
+  );
+  function triangles(range) {
+    grove.thin(new T.Vector3(0, range, 0), new T.Vector3());
+    return grove.group.children.map(
+      ({ geometry }) => geometry.drawRange.count / (3 * 16),
+    );
+  }
+  assert.deepEqual(triangles(1800), [15, 10]);
+  assert.deepEqual(triangles(3500), [10, 10]);
+  assert.deepEqual(triangles(4100), [8, 8]);
+});
+
+test("boughs reach the trail under a high camera and clear on zoom out", () => {
+  const grove = forest(
+    arrange([
+      [0, 0, 0, 30],
+      [120, 0, 0, 30],
+    ]),
+    {
+      getExtension: () => null,
+    },
+  );
+  const visit = (x, height) => {
+    grove.thin(new T.Vector3(x, height, 0), new T.Vector3(x, 0, 0));
+    return grove.hero.visible ? grove.hero.geometry.instanceCount : 0;
+  };
+  for (const range of [900, 500, 350, 200]) assert.equal(visit(0, range), 2);
+  assert.equal(visit(0, 1800), 0);
+  assert.equal(visit(1200, 900), 0);
+  assert.equal(visit(0, 900), 2);
+});
+
+test("swapping equal numbers of boughs at constant zoom refreshes shadows", () => {
+  const grove = forest(
+    arrange([
+      [-650, 0, 0, 30],
+      [650, 0, 0, 30],
+    ]),
+    { getExtension: () => null },
+  );
+  const visit = (x) => grove.thin(new T.Vector3(x, 50, 0), new T.Vector3());
+  const left = visit(-650);
+  assert.equal(left, visit(-650));
+  assert.notEqual(left, visit(650));
 });
