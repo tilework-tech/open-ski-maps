@@ -142,7 +142,7 @@ A run reads each page once and writes `<slug>.json` for each mountain, and `inde
 4. Website terms do not decide whether a source is wired. This is a decision of the project's owner from 29 December 2026. Record what the terms say in the basis, and honor every request to stop.
 5. Record the verdict in [providers.json](../pipeline/live/ops/providers.json). Only providers with the status `wired` are contacted.
 
-The [reader](../pipeline/live/ops/polite.mjs) skips the robots.txt check for addresses marked `invited`. These include the tables offered to programs by Snowbird and Mt. Bachelor and the public JSON API that Silver Star’s lift and trail page loads. Each host redirects robots.txt to a home page. The exception applies only to the listed addresses and does not follow redirects.
+The [reader](../pipeline/live/ops/polite.mjs) skips the robots.txt check for addresses marked `invited`. Snowbird, Mt. Bachelor and Eldora offer [Markdown tables](../pipeline/live/ops/platforms.mjs) to programs. Eldora's reader skips the Nordic and Uphill sectors. Silver Star’s lift and trail page loads a public JSON API. Each API host redirects robots.txt to a home page. The exception covers only the listed addresses and never follows redirects.
 
 ## Stop reading a resort
 
@@ -171,7 +171,7 @@ Checked 2026-12-30.
 
 ### Allowed and wired
 
-202 mapped mountains.
+206 mapped mountains.
 
 | Provider | Mountains | Basis | Terms | Ask |
 | --- | --- | --- | --- | --- |
@@ -253,7 +253,7 @@ Checked 2026-12-30.
 | Ski Wentworth | ski-wentworth | robots.txt allows the page. The site publishes no website terms. | None found | [Contact](https://www.skiwentworth.ca/contact-us-group) |
 | Sugarloaf Provincial Park | sugarloaf-provincial-park | robots.txt allows the page. The site publishes no website terms. | None found | [Contact](https://parcsugarloafpark.ca/contact/) |
 | Vail Resorts (Epic) | attitash, beaver-creek, big-boulder-ski-resort-area, boston-mills, brandywine, breckenridge, crotched-mountain, heavenly, hidden-valley, hunter-mountain, jack-frost, keystone, kirkwood, laurel-mountain, liberty, mount-snow, mount-sunapee, northstar, okemo, park-city, roundtop, seven-springs, stevens-pass, stowe, vail, whistler-blackcomb, whitetail, wildcat | The report page is public and robots.txt allows it. The website terms restrict automated reading or reuse. Only facts and a short, credited excerpt are kept. | [Terms](https://www.epicpass.com/policies) | [Contact](https://www.vailresorts.com/) |
-| Alterra Mountain Company (Ikon) | bear-mountain, deer-valley, mammoth-mountain, snow-summit, snow-valley-mountain-resort, steamboat, winter-park | These resorts publish public reports through Mountain Powder. The feeds require no key and robots.txt allows them. The website terms restrict automated reading or reuse. | [Terms](https://www.alterramtn.co/en/terms-of-use) | [Contact](https://www.alterramtnco.com/) |
+| Alterra Mountain Company (Ikon) | arapahoe-basin, bear-mountain, deer-valley, mammoth-mountain, snow-summit, snow-valley-mountain-resort, steamboat, winter-park | These resorts publish public reports through Mountain Powder. The feeds require no key and robots.txt allows them. The website terms restrict automated reading or reuse. | [Terms](https://www.alterramtn.co/en/terms-of-use) | [Contact](https://www.alterramtnco.com/) |
 | Willamette Pass | willamette-pass | robots.txt allows the public lift and trail page. Website terms prohibit automated access and restrict reuse. | [Terms](https://www.willamettepass.ski/website-terms-of-use/) | [Contact](https://www.willamettepass.ski/contact-us/) |
 | Mt. Ashland Ski Area | mount-ashland | robots.txt allows the public mountain report. No restriction on automated reading was found in the published terms. | [Terms](https://www.mtashland.com/terms-privacy/) | [Contact](https://www.mtashland.com/contact-us/) |
 | Mt. Bachelor (POWDR) | mt-bachelor | The report page offers these addresses to programs. The website terms restrict automated reading. Only facts are kept. | [Terms](https://www.powdr.com/terms/) | [Contact](https://www.mtbachelor.com/culture/community/contact-us/) |
@@ -328,6 +328,9 @@ Checked 2026-12-30.
 | Manning Park Resort | manning-park | The conditions page embeds this report, and robots.txt allows it. It gives no date. The website terms restrict reuse. Only facts are kept. | [Terms](https://manningpark.com/terms-conditions/) | [Contact](https://manningpark.com/contact-us/) |
 | Hoodoo Ski Area | hoodoo | Robots.txt allows the public status page. The lift table is a schedule, so only its closures count. | None found | [Contact](https://hoodoo.com/contact/) |
 | Eaglecrest Ski Area | eaglecrest | Robots.txt allows the public conditions page. It lists chairs, runs and gates, and dates only its weather. | None found | [Contact](https://skieaglecrest.com/info/#contact) |
+| Eldora | eldora | The page explicitly offers three Markdown reports to automated readers. The API redirects robots.txt to the resort home page. Use only the offered addresses. General terms restrict automated access. | [Terms](https://www.powdr.com/terms) | [Contact](https://www.eldora.com/the-mountain/about-contact-sustainability/contact-us/) |
+| Purgatory Resort | purgatory | robots.txt allows the lift, trail and park report. Website terms restrict automated access. | [Terms](https://www.purgatory.ski/website-terms-of-use/) | [Contact](https://www.purgatory.ski/contact-us/) |
+| Monarch Mountain | monarch-mountain | robots.txt allows the dated lift and trail tables. No website terms found. | None found | [Contact](https://skimonarch.com/contact-us/) |
 
 ### Allowed only with a key or an agreement
 
@@ -386,7 +389,7 @@ Checked 2026-12-30.
 
 ### No feed that a program can read
 
-134 mapped mountains.
+136 mapped mountains.
 
 | Provider | Mountains | Basis | Terms | Ask |
 | --- | --- | --- | --- | --- |
@@ -531,5 +534,7 @@ Checked 2026-12-30.
 | Ski Land | ski-land | The home page gives opening days in prose. The trail conditions page holds no data, and snow and grooming reports appear only on social media. | None found | [Contact](https://skilandfairbanks.com/contact-us/) |
 | Arctic Valley Ski Area | arctic-valley | The conditions page gives planned hours for each lift, without a date of their own or an opening status. They stay on the page on days when the area is closed. Runs have only grooming dates. | None found | [Contact](https://arcticvalley.org/contact/) |
 | Donner Ski Ranch | donner-ski-ranch | The lift status page shows the planned schedule for each day, without actual opening status. | None found | [Contact](https://www.donnerskiranch.com/contact) |
+| Loveland Basin Ski Area | loveland-basin | The resort says it does not update the lift and trail report for daily weather or mechanical closures and holds. The daily snow report gives totals only. | None found | [Contact](https://skiloveland.com/) |
+| Wolf Creek Ski Area | wolf-creek | The report gives a lift count and hike-to area openings. It does not identify individual open lifts or runs. Grooming alone cannot establish openings. | None found | [Contact](https://wolfcreekski.com/) |
 
 <!-- coverage: end -->
