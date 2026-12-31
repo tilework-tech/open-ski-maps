@@ -1,11 +1,12 @@
 // What the renderer costs, measured where it meets the browser: WebGL calls,
 // memory and pixels.
-import test, { after, before } from "node:test";
+import test from "node:test";
 import assert from "node:assert/strict";
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { chromium } from "playwright";
 import { PNG } from "pngjs";
+import { after, before } from "./hooks.mjs";
 import {
   installProbe,
   isError,
@@ -132,7 +133,9 @@ async function openPage(
      * more. A label that changes size late, such as with its font, takes a frame.
      */
     async quiet() {
+      const end = Date.now() + 120000;
       for (let last, same = 0; same < 4;) {
+        assert.ok(Date.now() < end, "the map comes to rest");
         const { buffers, programs } = await this.memory(),
           draws = await page.evaluate(() => window.__probe.draws),
           now = [buffers, programs, draws].join("/");

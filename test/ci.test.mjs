@@ -26,13 +26,14 @@ const root = new URL("..", import.meta.url).pathname,
 function runner(t, timings, files) {
   const folder = mkdtempSync(join(tmpdir(), "shards-"));
   t.after(() => rmSync(folder, { recursive: true }));
-  for (const file of ["run.mjs", "plan.mjs"])
+  for (const file of ["run.mjs", "plan.mjs", "hooks.mjs"])
     copyFileSync(join(suites, file), join(folder, file));
   writeFileSync(join(folder, "timings.json"), JSON.stringify(timings));
   for (const [file, body] of Object.entries(files))
     writeFileSync(
       join(folder, file),
-      `import test, { after, before } from "node:test";\n` +
+      `import test from "node:test";\n` +
+        `import { after, before } from "./hooks.mjs";\n` +
         `import { createServer } from "node:http";\n` +
         `import { appendFileSync } from "node:fs";\n` +
         `const ran = (name) => appendFileSync(process.env.RAN, name + "\\n");\n` +
@@ -105,10 +106,10 @@ test("the shards together run every browser test once, also those without a reco
   }
 });
 
-test("a file whose tests all run on other shards does not hold up the first", (t) => {
+test("a shard ends when none of a file's tests are its own, also after a test was renamed", (t) => {
   const run = runner(
     t,
-    { "a.test.mjs": { long: 9 }, "b.test.mjs": { short: 1 } },
+    { "a.test.mjs": { long: 9 }, "b.test.mjs": { short: 1, "old name": 8 } },
     {
       "a.test.mjs": passing("a", ["long"]),
       "b.test.mjs":
@@ -117,14 +118,15 @@ test("a file whose tests all run on other shards does not hold up the first", (t
         `  await new Promise((done) => setTimeout(done, 300));\n` +
         `  await new Promise((done) => { server = createServer().listen(0, done) });\n` +
         `});\n` +
-        `after(() => server?.close());\n` +
-        passing("b", ["short"]),
+        `after(() => server.close());\n` +
+        passing("b", ["short", "new name"]),
     },
   );
-  const [first, second] = [run("--shard=1/2"), run("--shard=2/2")];
-  assert.equal(first.status, 0, first.output);
-  assert.deepEqual([...first.ran, ...second.ran].sort(), [
+  const shards = [1, 2, 3].map((i) => run(`--shard=${i}/3`));
+  for (const { status, output } of shards) assert.equal(status, 0, output);
+  assert.deepEqual(shards.flatMap((s) => s.ran).sort(), [
     "a: long",
+    "b: new name",
     "b: short",
   ]);
 });

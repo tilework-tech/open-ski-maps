@@ -1,10 +1,11 @@
 // The real renderer in Chrome, through the same calls a website makes.
-import test, { after, before } from "node:test";
+import test from "node:test";
 import assert from "node:assert/strict";
 import { mkdirSync } from "node:fs";
 import { chromium } from "playwright";
 import { PNG } from "pngjs";
 import { createServer } from "vite";
+import { after, before } from "./hooks.mjs";
 import { compile } from "../../pipeline/lib/validate.mjs";
 import { claimCard, pinMemory } from "../../bench/probe.js";
 import { load, slugs } from "../packs.mjs";
