@@ -1,0 +1,30 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Ski Cloudcroft",
+  "slug": "ski-cloudcroft",
+  "region": "Sacramento Mountains",
+  "state": "New Mexico",
+  "country": "US",
+  "center": [32.9494, -105.7087],
+  "website": "https://skicloudcroft.net/",
+  "lifts": {
+    "229026950": {
+      "archetype": "double",
+      "seats": 2
+    },
+    "1213510154": null
+  },
+  "trails": {
+    "1213510177": {
+      "difficulty": "advanced"
+    },
+    "1213510156": null
+  },
+  "lodges": {
+    "243501031": {
+      "name": "The Chalet",
+      "description": "Restaurant upstairs and ticket window below.",
+      "url": "https://skicloudcroft.net/faqs/"
+    }
+  }
+}

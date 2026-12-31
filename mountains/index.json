@@ -8908,5 +8908,214 @@
     "night": true,
     "source": "https://cityoflakecity.com/missaukee-mountain/",
     "liveOps": false
+  },
+  {
+    "slug": "cuchara-mountain-park",
+    "name": "Cuchara Mountain Park",
+    "state": "CO",
+    "region": "CO",
+    "center": [
+      -105.1316,
+      37.3417
+    ],
+    "status": "live",
+    "vertical": 325,
+    "trails": 9,
+    "lifts": 1,
+    "glades": true,
+    "backcountry": true,
+    "night": false,
+    "source": "https://cucharamountainpark.org/",
+    "liveOps": false
+  },
+  {
+    "slug": "echo-mountain",
+    "name": "Echo Mountain",
+    "state": "CO",
+    "region": "CO",
+    "center": [
+      -105.5212,
+      39.6857
+    ],
+    "status": "live",
+    "vertical": 600,
+    "trails": 7,
+    "lifts": 2,
+    "glades": false,
+    "backcountry": false,
+    "night": false,
+    "source": "https://echomtn.com/",
+    "liveOps": false
+  },
+  {
+    "slug": "howelsen-hill",
+    "name": "Howelsen Hill",
+    "state": "CO",
+    "region": "CO",
+    "center": [
+      -106.8387,
+      40.4815
+    ],
+    "status": "live",
+    "vertical": 466,
+    "trails": 16,
+    "lifts": 4,
+    "glades": false,
+    "backcountry": false,
+    "night": true,
+    "source": "https://www.steamboatsprings.net/131/Howelsen-Hill-Ski-Area",
+    "liveOps": false
+  },
+  {
+    "slug": "kendall-mountain",
+    "name": "Kendall Mountain",
+    "state": "CO",
+    "region": "CO",
+    "center": [
+      -107.6546,
+      37.8115
+    ],
+    "status": "live",
+    "vertical": 223,
+    "trails": 10,
+    "lifts": 1,
+    "glades": true,
+    "backcountry": false,
+    "night": false,
+    "source": "https://www.skikendall.com/",
+    "liveOps": false
+  },
+  {
+    "slug": "hogadon-basin",
+    "name": "Hogadon Basin",
+    "state": "WY",
+    "region": "WY",
+    "center": [
+      -106.341,
+      42.7469
+    ],
+    "status": "live",
+    "vertical": 587,
+    "trails": 22,
+    "lifts": 2,
+    "glades": false,
+    "backcountry": false,
+    "night": false,
+    "source": "https://www.casperwy.gov/explore/hogadon_basin_ski_area/index.php",
+    "liveOps": false
+  },
+  {
+    "slug": "meadowlark",
+    "name": "Meadowlark",
+    "state": "WY",
+    "region": "WY",
+    "center": [
+      -107.218,
+      44.161
+    ],
+    "status": "live",
+    "vertical": 797,
+    "trails": 23,
+    "lifts": 2,
+    "glades": false,
+    "backcountry": false,
+    "night": false,
+    "source": "https://visitmeadowlark.com/",
+    "liveOps": false
+  },
+  {
+    "slug": "sleeping-giant",
+    "name": "Sleeping Giant",
+    "state": "WY",
+    "region": "WY",
+    "center": [
+      -109.9439,
+      44.4903
+    ],
+    "status": "live",
+    "vertical": 807,
+    "trails": 20,
+    "lifts": 3,
+    "glades": true,
+    "backcountry": false,
+    "night": false,
+    "source": "https://skisg.com/",
+    "liveOps": false
+  },
+  {
+    "slug": "white-pine",
+    "name": "White Pine",
+    "state": "WY",
+    "region": "WY",
+    "center": [
+      -109.7516,
+      42.9725
+    ],
+    "status": "live",
+    "vertical": 906,
+    "trails": 29,
+    "lifts": 2,
+    "glades": false,
+    "backcountry": false,
+    "night": false,
+    "source": "https://www.whitepineresort.com/",
+    "liveOps": false
+  },
+  {
+    "slug": "ski-cloudcroft",
+    "name": "Ski Cloudcroft",
+    "state": "NM",
+    "region": "NM",
+    "center": [
+      -105.7087,
+      32.9483
+    ],
+    "status": "live",
+    "vertical": 623,
+    "trails": 27,
+    "lifts": 1,
+    "glades": false,
+    "backcountry": false,
+    "night": false,
+    "source": "https://skicloudcroft.net/",
+    "liveOps": false
+  },
+  {
+    "slug": "mount-lemmon-ski-valley",
+    "name": "Mount Lemmon Ski Valley",
+    "state": "AZ",
+    "region": "AZ",
+    "center": [
+      -110.783,
+      32.4449
+    ],
+    "status": "live",
+    "vertical": 781,
+    "trails": 21,
+    "lifts": 3,
+    "glades": true,
+    "backcountry": true,
+    "night": false,
+    "source": "https://www.skithelemmon.com/",
+    "liveOps": false
+  },
+  {
+    "slug": "lee-canyon",
+    "name": "Lee Canyon",
+    "state": "NV",
+    "region": "NV",
+    "center": [
+      -115.6801,
+      36.3006
+    ],
+    "status": "live",
+    "vertical": 791,
+    "trails": 29,
+    "lifts": 5,
+    "glades": true,
+    "backcountry": true,
+    "night": false,
+    "source": "https://www.leecanyonlv.com/",
+    "liveOps": false
   }
 ]

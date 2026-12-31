@@ -1,0 +1,19 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Echo Mountain",
+  "slug": "echo-mountain",
+  "region": "Front Range",
+  "state": "Colorado",
+  "country": "US",
+  "center": [39.6855, -105.5204],
+  "website": "https://echomtn.com/",
+  "lodges": {
+    "669584488": {
+      "name": "Base lodge"
+    },
+    "669584489": {
+      "name": "The Cafe",
+      "url": "https://echomtn.com/food-drink"
+    }
+  }
+}

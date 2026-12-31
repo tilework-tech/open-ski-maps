@@ -1,0 +1,8 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"27631212","name":"Prospector","archetype":"double","seats":2,"path":[[-224,-293],[-171,-236],[-125,-185],[-86,-143],[-43,-96],[28,-20],[59,15],[79,36],[126,87],[145,107],[165,129],[197,164],[212,181]],"rise_m":179,"minutes":4.9,"estimated":true},
+{"id":"1225515492","name":"Mine Shaft","archetype":"carpet","seats":1,"path":[[89,297],[176,323]],"rise_m":11,"minutes":2.2,"estimated":true}
+]
+}

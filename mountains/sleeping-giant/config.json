@@ -1,0 +1,35 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Sleeping Giant",
+  "slug": "sleeping-giant",
+  "region": "Absaroka Range",
+  "state": "Wyoming",
+  "country": "US",
+  "center": [44.4904, -109.9438],
+  "website": "https://skisg.com/",
+  "navigation": false,
+  "lifts": {
+    "257372849": {
+      "outOfService": "Closed for winter 2026–27"
+    },
+    "257372850": {
+      "outOfService": "Closed for winter 2026–27"
+    },
+    "257372851": {
+      "outOfService": "Closed for winter 2026–27"
+    }
+  },
+  "lodges": {
+    "332096171": {
+      "name": "The Lodge",
+      "url": "https://skisg.com/the-yurt-1"
+    }
+  },
+  "weather": {
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/RIW/74,182/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KCOD/observations?limit=240",
+      "label": "NWS RIW and Cody"
+    }
+  }
+}

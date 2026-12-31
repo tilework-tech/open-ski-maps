@@ -63,7 +63,7 @@ Never edit files in `mountains/<slug>/pack/`. The next build replaces them. Put 
 }
 ```
 
-- By default, lines tagged `freeride` go to Backcountry. Set `trails.<id>.difficulty` only for a verified resort run. Keep touring and off-map terrain out of the resort trail layer. For a mapped line beyond the ski area boundary, list it in `routes` with the kind `tour`.
+- By default, lines tagged `freeride` go to Backcountry. Set `trails.<id>.difficulty` only for a verified resort run. Keep touring and off-map terrain out of the resort trail layer. For a mapped line beyond the ski area boundary, list it in `routes` with the kind `tour`. If OpenStreetMap tags a run as downhill but skiers can only reach it on foot or skins, also set `trails.<id>` to `null`, as at Cuchara Mountain Park.
 - Look for false steps in lidar before you trust pitch or cliffs. To leave out a faulty survey, name it in `skipLidar` and explain why in `sources.md`.
 - For a United States lodge that OpenStreetMap lacks, add `lodge-ornl-<BUILD_ID>` to `lodges`. The ID comes from [USA Structures](https://www.arcgis.com/home/item.html?id=0ec8512ad21e4bb987d7e848d14e7e24).
 - Lodge details stay empty until someone supplies them. Do not guess hours, menus, services or crowds.

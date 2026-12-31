@@ -1,0 +1,28 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Lee Canyon",
+  "slug": "lee-canyon",
+  "region": "Spring Mountains",
+  "state": "Nevada",
+  "country": "US",
+  "center": [36.3004, -115.6799],
+  "website": "https://www.leecanyonlv.com/",
+  "liftAccessOnly": true,
+  "lifts": {
+    "1208543354": null
+  },
+  "lodges": {
+    "1349230744": {
+      "name": "Hillside Lodge",
+      "description": "Brewin’ Burro and Bristlecone Bar are inside.",
+      "url": "https://www.leecanyonlv.com/brewin-burro/"
+    }
+  },
+  "weather": {
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/VEF/104,106/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KVGT/observations?limit=240",
+      "label": "NWS VEF and North Las Vegas Airport"
+    }
+  }
+}

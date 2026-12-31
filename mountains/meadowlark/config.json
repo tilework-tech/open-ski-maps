@@ -1,0 +1,17 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Meadowlark",
+  "slug": "meadowlark",
+  "region": "Bighorn Mountains",
+  "state": "Wyoming",
+  "country": "US",
+  "center": [44.1609, -107.2179],
+  "website": "https://visitmeadowlark.com/",
+  "lodges": {
+    "335441336": {
+      "name": "Lark's Restaurant & Bar",
+      "description": "Restaurant and bar in the base lodge.",
+      "url": "https://visitmeadowlark.com/cuisine"
+    }
+  }
+}

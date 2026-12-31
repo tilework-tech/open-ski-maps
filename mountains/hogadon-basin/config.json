@@ -1,0 +1,16 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Hogadon Basin",
+  "slug": "hogadon-basin",
+  "region": "Laramie Mountains",
+  "state": "Wyoming",
+  "country": "US",
+  "center": [42.7466, -106.3411],
+  "website": "https://www.casperwy.gov/explore/hogadon_basin_ski_area/index.php",
+  "lodges": {
+    "1596843579": {
+      "name": "Hogadon Basin Lodge",
+      "url": "https://www.hogadonlodge.com/about"
+    }
+  }
+}

@@ -1,0 +1,248 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "white-pine-wyoming",
+  "slug": "white-pine",
+  "name": "White Pine",
+  "region": "Wind River Range",
+  "state": "Wyoming",
+  "country": "US",
+  "website": "https://www.whitepineresort.com/",
+  "center": [
+    42.9725,
+    -109.7516
+  ],
+  "bounds": [
+    -109.78837,
+    42.9455,
+    -109.71483,
+    42.9995
+  ],
+  "timezone": "America/Denver",
+  "projection": {
+    "origin": [
+      42.9725,
+      -109.7516
+    ],
+    "metersPerDegree": [
+      111093.4,
+      81577.4
+    ]
+  },
+  "radius_m": 3000,
+  "elevation": {
+    "summit_m": 2846,
+    "base_m": 2570
+  },
+  "stats": {
+    "lifts": 2,
+    "trails": 29,
+    "vertical_m": 276,
+    "trailLength_km": 13.5,
+    "easy": 7,
+    "intermediate": 9,
+    "advanced": 13,
+    "expert": 0,
+    "glades": 0,
+    "lit": 0,
+    "longestRun_m": 1009
+  },
+  "nightSkiing": {
+    "available": null
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 601,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 1536,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 1
+    }
+  },
+  "areas": [
+    {
+      "name": "Fortification Mountain",
+      "point": [
+        300,
+        500
+      ]
+    },
+    {
+      "name": "Base Lodge",
+      "point": [
+        -512,
+        -580
+      ]
+    },
+    {
+      "name": "Little Spirit Lift",
+      "point": [
+        -289,
+        -247
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "White Pine",
+      "icon": "peak",
+      "target": [
+        -18,
+        -152
+      ],
+      "elevation_m": 2741,
+      "eye": [
+        -1026,
+        535,
+        -1387
+      ],
+      "width_m": 1680
+    },
+    {
+      "name": "Base Lodge",
+      "icon": "camera",
+      "target": [
+        -405,
+        -435
+      ],
+      "eye": [
+        -684,
+        520,
+        -925
+      ],
+      "labels": [
+        "654073585",
+        "257373072",
+        "257373073"
+      ],
+      "readout": [
+        -512,
+        -580
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        0,
+        400
+      ],
+      "eye": [
+        -196,
+        900,
+        -1487
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        2,
+        -3
+      ],
+      "eye": [
+        0,
+        2801,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 1820
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        42.96769,
+        -109.74797
+      ],
+      "elevation_m": 2846
+    },
+    "base": {
+      "coordinates": [
+        42.97675,
+        -109.75793
+      ],
+      "elevation_m": 2570
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/RIW/73,111/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KPNA/observations?limit=240",
+      "label": "NWS RIW and Pinedale, Ralph Wenz Field Airport"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS · USGS 3DEP, GMTED2010 and SRTM",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "Public domain (USGS)"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS RIW and Pinedale, Ralph Wenz Field Airport",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-31T05:56:46.260Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-31T05:44:23Z",
+    "elevation": [
+      "WY_FEMA_East_2019_D19 100%"
+    ],
+    "warnings": []
+  },
+  "backcountry": {
+    "available": false,
+    "because": []
+  },
+  "files": {
+    "weather": "weather.json"
+  }
+}

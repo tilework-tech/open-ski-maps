@@ -1,0 +1,11 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"1208543351","name":"Rabbit Peak","archetype":"quad","seats":4,"path":[[236,-460],[205,-427],[162,-381],[118,-335],[89,-305]],"rise_m":25,"minutes":1.6,"estimated":true},
+{"id":"1208543352","name":"Sherwood","archetype":"triple","seats":3,"path":[[75,-274],[83,-240],[99,-170],[122,-67],[136,-6],[158,88],[166,127],[179,180],[201,276],[209,309]],"rise_m":196,"minutes":4.6,"estimated":true},
+{"id":"1208543353","name":"Bluebird","archetype":"quad","seats":4,"path":[[54,-291],[23,-241],[-13,-182],[-53,-117],[-127,3],[-167,69],[-207,134],[-244,194],[-286,262],[-330,333],[-381,416],[-408,461]],"rise_m":208,"minutes":6.6,"estimated":true},
+{"id":"1208543355","name":"Alpenglow","archetype":"carpet","seats":1,"path":[[258,-449],[394,-501]],"rise_m":15,"minutes":3.5,"estimated":true},
+{"id":"1208543356","name":"Ponderosa","archetype":"quad","seats":4,"path":[[448,-483],[429,-433],[410,-384],[390,-330],[371,-279],[346,-213],[324,-155],[305,-106]],"rise_m":77,"minutes":3,"estimated":true}
+]
+}

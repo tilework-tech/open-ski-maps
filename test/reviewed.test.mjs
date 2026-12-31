@@ -14,6 +14,17 @@ const live = catalog.filter((m) => m.status === "live");
 // data, review the difference and update the row.
 // slug, mapped runs, lifts, lit runs, off-map features, notes
 const counts = [
+  ["cuchara-mountain-park", 9, 1, 0, 31, 1],
+  ["echo-mountain", 7, 2, 0, 19, 0],
+  ["howelsen-hill", 16, 4, 1, 17, 0],
+  ["kendall-mountain", 10, 1, 0, 86, 0],
+  ["hogadon-basin", 22, 2, 0, 90, 0],
+  ["meadowlark", 23, 2, 0, 37, 0],
+  ["sleeping-giant", 20, 3, 0, 15, 1],
+  ["white-pine", 29, 2, 0, 35, 0],
+  ["ski-cloudcroft", 27, 1, 0, 20, 0],
+  ["mount-lemmon-ski-valley", 21, 3, 0, 15, 1],
+  ["lee-canyon", 29, 5, 0, 14, 1],
   ["mt-holly", 18, 12, 18, 13, 0],
   ["pine-knob", 16, 12, 17, 6, 0],
   ["bittersweet", 17, 10, 0, 5, 0],
@@ -481,6 +492,15 @@ const counts = [
 ];
 // Lifts whose model says something about the place.
 const lifts = {
+  "cuchara-mountain-park": [["Chair 4", { archetype: "double", seats: 2 }]],
+  "howelsen-hill": [["Schnackenberg Poma Lift", { surface: "platter" }]],
+  "lee-canyon": [["Sherwood", { archetype: "triple", seats: 3 }]],
+  "sleeping-giant": [
+    ["Bighorn", { outOfService: "Closed for winter 2026–27" }],
+    ["Cub Tow", { outOfService: "Closed for winter 2026–27" }],
+    ["Sheepeater", { outOfService: "Closed for winter 2026–27" }],
+  ],
+  "white-pine": [["Great Spirit Lift", { archetype: "triple", seats: 3 }]],
   "angel-fire": [["Lift #2", { retired: true }]],
   "ski-apache": [
     ["Lincoln Triple Chair #2", { archetype: "triple", seats: 3 }],
@@ -819,6 +839,9 @@ const lifts = {
 };
 // Every outline and warned route, by count.
 const outlines = {
+  "echo-mountain": 2,
+  "hogadon-basin": 1,
+  "lee-canyon": 1,
   "pine-knob": 1,
   "otsego-club": 3,
   "the-homestead-mi": 1,
@@ -968,6 +991,7 @@ const outlines = {
   "baldy-mountain-bc": 11,
 };
 const steep = {
+  "cuchara-mountain-park": 22,
   "angel-fire": 2,
   "aspen-highlands": 2,
   "crested-butte": 9,
@@ -1383,8 +1407,8 @@ const warnings = {
   heavenly: /Gates only · Unpatrolled/,
 };
 
-test("465 mountains are live, and each has its own pack folder", () => {
-  assert.equal(live.length, 465);
+test("476 mountains are live, and each has its own pack folder", () => {
+  assert.equal(live.length, 476);
   assert.deepEqual(live.map((m) => m.slug).sort(), [...slugs].sort());
   assert.deepEqual(
     [...counts.map(([slug]) => slug), "killington"].sort(),

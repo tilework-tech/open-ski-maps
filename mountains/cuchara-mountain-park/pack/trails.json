@@ -1,0 +1,15 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"1208609344","name":"Francisco's Revenge","difficulty":"intermediate","path":[[447,-447],[480,-460],[511,-490],[519,-499],[515,-534],[508,-565],[507,-583],[507,-598],[507,-612],[516,-665],[518,-677],[566,-740],[583,-767],[618,-822]],"grooming":"unknown","length_m":453,"drop_m":72,"maxSlope_deg":18},
+{"id":"1208609345","name":"Timber","difficulty":"intermediate","path":[[433,-455],[507,-583]],"grooming":"unknown","length_m":154,"drop_m":44,"maxSlope_deg":28},
+{"id":"1208609346","name":"Tantrum","difficulty":"intermediate","path":[[507,-598],[583,-727],[583,-767]],"grooming":"unknown","length_m":191,"drop_m":25,"maxSlope_deg":12},
+{"id":"1208609347","name":"El Tejano","difficulty":"easy","path":[[412,-447],[407,-472],[415,-503],[428,-523],[443,-538],[445,-561],[445,-589],[452,-617],[475,-640],[516,-665]],"grooming":"unknown","length_m":269,"drop_m":55,"maxSlope_deg":24},
+{"id":"1208609348","name":"Walk It Out","difficulty":"intermediate","path":[[713,-259],[706,-292],[693,-324],[680,-338],[666,-346],[654,-352],[647,-366],[636,-401],[636,-422],[637,-438],[645,-494],[646,-519],[641,-542],[633,-577],[626,-608],[623,-623],[617,-669],[617,-673],[619,-709],[620,-744],[620,-797],[625,-824]],"grooming":"unknown","length_m":599,"drop_m":43,"maxSlope_deg":18},
+{"id":"1208609349","name":"Apishapa","difficulty":"easy","path":[[519,-499],[542,-533],[568,-577],[578,-595],[617,-673]],"grooming":"unknown","length_m":202,"drop_m":31,"maxSlope_deg":14},
+{"id":"1208609354","name":"High Rider","difficulty":"easy","path":[[348,-714],[365,-729],[401,-749],[449,-774],[513,-819]],"grooming":"unknown","length_m":198,"drop_m":28,"maxSlope_deg":13},
+{"id":"1208609355","name":"R2 Detour","difficulty":"easy","path":[[359,-698],[390,-723],[431,-747],[491,-758]],"grooming":"unknown","length_m":150,"drop_m":20,"maxSlope_deg":13},
+{"id":"1577583924","name":"Lower Grandote","difficulty":"intermediate","path":[[343,-447],[354,-523],[379,-588],[436,-676],[536,-763],[568,-801]],"grooming":"unknown","length_m":443,"drop_m":89,"maxSlope_deg":19}
+]
+}

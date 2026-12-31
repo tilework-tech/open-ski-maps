@@ -1,0 +1,210 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Cuchara Mountain Park",
+  "slug": "cuchara-mountain-park",
+  "region": "Sangre de Cristo Mountains",
+  "state": "Colorado",
+  "country": "US",
+  "center": [37.3425, -105.1314],
+  "website": "https://cucharamountainpark.org/",
+  "trails": {
+    "1208609349": {
+      "difficulty": "easy"
+    },
+    "1208609350": null,
+    "1208609351": null,
+    "1208609352": null,
+    "1208609353": null,
+    "1208609357": null,
+    "1208609358": null,
+    "1208609359": null,
+    "1208609360": null,
+    "1208609361": null,
+    "1208609362": null,
+    "1208609363": null,
+    "1208609364": null,
+    "1208609365": null,
+    "1208609366": null,
+    "1208609367": null,
+    "1208609368": null,
+    "1208609369": null,
+    "1208609370": null,
+    "1208609371": null,
+    "1208609372": null,
+    "1208609373": null,
+    "1208609374": null,
+    "1208609375": null,
+    "1208609376": null,
+    "1208609377": null
+  },
+  "routes": {
+    "1208609351": {
+      "name": "Goofy",
+      "kind": "tour"
+    },
+    "1208609353": {
+      "name": "Gallina Gulch",
+      "kind": "tour"
+    },
+    "1208609357": {
+      "name": "Chicken Alley",
+      "kind": "tour"
+    },
+    "1208609358": {
+      "name": "Stinger",
+      "kind": "tour"
+    },
+    "1208609359": {
+      "name": "Aspen Valley",
+      "kind": "tour"
+    },
+    "1208609360": {
+      "name": "Upper Diablo",
+      "kind": "tour"
+    },
+    "1208609361": {
+      "name": "Grandote",
+      "kind": "tour"
+    },
+    "1208609362": {
+      "name": "Rattlesnake",
+      "kind": "tour"
+    },
+    "1208609363": {
+      "kind": "tour"
+    },
+    "1208609364": {
+      "name": "Eclipse",
+      "kind": "tour"
+    },
+    "1208609365": {
+      "name": "Longhorn",
+      "kind": "tour"
+    },
+    "1208609366": {
+      "name": "Devil's Stairsteps",
+      "kind": "tour"
+    },
+    "1208609367": {
+      "name": "Smoke Out",
+      "kind": "tour"
+    },
+    "1208609368": {
+      "name": "Hit or Miss",
+      "kind": "tour"
+    },
+    "1208609369": {
+      "name": "Upper Bear Bumps",
+      "kind": "tour"
+    },
+    "1208609370": {
+      "name": "Lower Bear Bumps",
+      "kind": "tour"
+    },
+    "1208609371": {
+      "name": "Ultima",
+      "kind": "tour"
+    },
+    "1208609372": {
+      "name": "Lower Diablo",
+      "kind": "tour"
+    },
+    "1208609373": {
+      "name": "Upper Purgatoire Glades",
+      "kind": "tour"
+    },
+    "1208609374": {
+      "name": "Middle Purgatoire Glades",
+      "kind": "tour"
+    },
+    "1208609375": {
+      "name": "Lower Purgatoire Glades",
+      "kind": "tour"
+    },
+    "1208609376": {
+      "name": "The Burn",
+      "kind": "tour"
+    },
+    "1208609377": {
+      "name": "Burnout",
+      "kind": "tour"
+    }
+  },
+  "backcountry": {
+    "1208609351": {
+      "accessLabel": "Uphill pass required outside the park"
+    },
+    "1208609353": {
+      "accessLabel": "National Forest · Uphill pass required"
+    },
+    "1208609357": {
+      "accessLabel": "National Forest · Uphill pass required"
+    },
+    "1208609358": {
+      "accessLabel": "National Forest · Uphill pass required"
+    },
+    "1208609359": {
+      "accessLabel": "National Forest · Uphill pass required"
+    },
+    "1208609360": {
+      "accessLabel": "National Forest · Uphill pass required"
+    },
+    "1208609361": {
+      "accessLabel": "National Forest · Uphill pass required"
+    },
+    "1208609362": {
+      "accessLabel": "National Forest · Uphill pass required"
+    },
+    "1208609363": {
+      "accessLabel": "National Forest · Uphill pass required"
+    },
+    "1208609364": {
+      "accessLabel": "National Forest · Uphill pass required"
+    },
+    "1208609365": {
+      "accessLabel": "National Forest · Uphill pass required"
+    },
+    "1208609366": {
+      "accessLabel": "National Forest · Uphill pass required"
+    },
+    "1208609367": {
+      "accessLabel": "National Forest · Uphill pass required"
+    },
+    "1208609368": {
+      "accessLabel": "National Forest · Uphill pass required"
+    },
+    "1208609369": {
+      "accessLabel": "National Forest · Uphill pass required"
+    },
+    "1208609370": {
+      "accessLabel": "National Forest · Uphill pass required"
+    },
+    "1208609371": {
+      "accessLabel": "National Forest · Uphill pass required"
+    },
+    "1208609372": {
+      "accessLabel": "National Forest · Uphill pass required"
+    },
+    "1208609373": {
+      "accessLabel": "National Forest · Uphill pass required"
+    },
+    "1208609374": {
+      "accessLabel": "National Forest · Uphill pass required"
+    },
+    "1208609375": {
+      "accessLabel": "National Forest · Uphill pass required"
+    },
+    "1208609376": {
+      "accessLabel": "National Forest · Uphill pass required"
+    },
+    "1208609377": {
+      "accessLabel": "National Forest · Uphill pass required"
+    }
+  },
+  "lodges": {
+    "1418714553": {
+      "name": "Day Lodge",
+      "url": "https://cucharamountainpark.org/pages/facility-rental"
+    }
+  }
+}

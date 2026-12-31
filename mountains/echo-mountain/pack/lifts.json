@@ -1,0 +1,8 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"136372162","name":"Hot Laps Special Triple Chair","archetype":"triple","seats":3,"path":[[89,-293],[88,-289],[80,-241],[72,-200],[61,-136],[48,-65],[35,8],[22,83],[7,170],[-8,251],[-14,284]],"rise_m":178,"minutes":4.4,"estimated":true},
+{"id":"1197823307","name":"Stairway to Shreddin Conveyor","archetype":"carpet","seats":1,"path":[[103,130],[40,132]],"rise_m":4,"minutes":1.5,"estimated":true}
+]
+}

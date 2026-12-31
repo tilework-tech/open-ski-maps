@@ -1,0 +1,7 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"1137129465","name":"Chair 4","archetype":"double","seats":2,"path":[[646,-823],[603,-750],[576,-705],[544,-652],[517,-605],[488,-557],[470,-526],[443,-480],[431,-461],[427,-454]],"rise_m":81,"minutes":3.2,"estimated":true}
+]
+}

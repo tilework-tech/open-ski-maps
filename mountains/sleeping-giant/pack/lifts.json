@@ -1,0 +1,9 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"257372849","name":"Cub Tow","archetype":"carpet","seats":1,"path":[[195,-235],[134,-171]],"outOfService":"Closed for winter 2026–27","rise_m":15,"minutes":2.1,"estimated":true},
+{"id":"257372850","name":"Bighorn","archetype":"double","seats":2,"path":[[245,-178],[227,-125],[214,-85],[189,-12],[153,94],[128,167],[118,196],[95,266],[89,284]],"outOfService":"Closed for winter 2026–27","rise_m":116,"minutes":3.7,"estimated":true},
+{"id":"257372851","name":"Sheepeater","archetype":"triple","seats":3,"path":[[32,-325],[-1,-288],[-57,-225],[-112,-163],[-165,-103],[-217,-46],[-258,1],[-288,35],[-305,54],[-378,135],[-400,160],[-431,195],[-451,217]],"outOfService":"Closed for winter 2026–27","rise_m":241,"minutes":5.6,"estimated":true}
+]
+}
