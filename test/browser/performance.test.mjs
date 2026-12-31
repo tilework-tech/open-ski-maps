@@ -127,11 +127,15 @@ async function openPage(
         const c = window.bench.root().querySelector("#trace");
         return c.toDataURL();
       }),
-    /** Wait until the map stops preparing things in idle time. */
+    /**
+     * Wait until the map stops preparing things in idle time, and draws nothing
+     * more. A label that changes size late, such as with its font, takes a frame.
+     */
     async quiet() {
       for (let last, same = 0; same < 4;) {
         const { buffers, programs } = await this.memory(),
-          now = buffers + "/" + programs;
+          draws = await page.evaluate(() => window.__probe.draws),
+          now = [buffers, programs, draws].join("/");
         same = now === last ? same + 1 : 0;
         last = now;
         await page.waitForTimeout(500);
