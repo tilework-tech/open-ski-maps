@@ -1,0 +1,11 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"256986647","name":"Von Triple","archetype":"triple","seats":3,"path":[[101,-242],[100,-213],[97,-120],[93,-30],[91,29],[88,104],[85,163],[82,244],[80,292],[79,325],[78,351]],"rise_m":89,"minutes":4.4,"estimated":true},
+{"id":"256986648","name":"Handle Tow","archetype":"surface","seats":1,"path":[[46,192],[-42,274]],"surface":"rope","rise_m":14,"minutes":0.9,"estimated":true},
+{"id":"256986785","name":"Odin Double","archetype":"double","seats":2,"path":[[65,-302],[45,-250],[19,-183],[1,-138],[-16,-96],[-34,-48],[-65,32],[-93,104],[-114,156],[-128,192]],"rise_m":88,"minutes":3.9,"estimated":true},
+{"id":"256986786","name":"Thor Double","archetype":"double","seats":2,"path":[[-69,-355],[-72,-345],[-83,-310],[-105,-237],[-114,-208],[-132,-147],[-150,-90],[-172,-19],[-181,14],[-194,54],[-208,100],[-220,140]],"rise_m":92,"minutes":3.8,"estimated":true},
+{"id":"1057550045","name":"Handle Tow","archetype":"surface","seats":1,"path":[[-33,-75],[-90,49],[-114,101],[-133,141]],"surface":"rope","rise_m":38,"minutes":1.7,"estimated":true}
+]
+}

@@ -1,0 +1,10 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"127271496","name":"T-Bar","archetype":"surface","seats":2,"path":[[36,289],[37,272],[37,226],[37,151],[38,75],[38,0],[38,-8],[38,-15],[38,-51],[39,-127],[39,-159],[40,-232],[40,-245],[40,-251],[40,-275]],"surface":"t-bar","rise_m":124,"minutes":4.2,"estimated":true},
+{"id":"127271497","name":"Husky Chair","archetype":"double","seats":2,"path":[[-130,329],[-135,266],[-139,219],[-144,158],[-150,87],[-152,66],[-159,-20],[-165,-88],[-172,-176],[-175,-206]],"rise_m":127,"minutes":4,"estimated":true},
+{"id":"127271498","name":"Copper Hoist","archetype":"double","seats":2,"path":[[90,319],[95,298],[106,257],[107,252],[108,246],[119,205],[147,92],[171,1],[205,-133],[207,-142],[209,-151],[214,-170]],"rise_m":120,"minutes":3.8,"estimated":true},
+{"id":"1218935297","name":"Handle Tow","archetype":"surface","seats":1,"path":[[56,116],[83,-45]],"surface":"rope","rise_m":30,"minutes":1.2,"estimated":true}
+]
+}

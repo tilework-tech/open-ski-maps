@@ -1,0 +1,26 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Mount Zion Ski Area",
+  "slug": "mount-zion",
+  "region": "Michigan",
+  "state": "Michigan",
+  "country": "US",
+  "center": [
+    46.4735,
+    -90.1636
+  ],
+  "website": "https://www.gogebic.edu/community/mtzion.html",
+  "trails": {
+    "1218935300": {
+      "difficulty": null,
+      "park": true
+    },
+    "1218935301": null
+  },
+  "lodges": {
+    "1106106673": {}
+  },
+  "lifts": {
+    "1218935298": null
+  }
+}

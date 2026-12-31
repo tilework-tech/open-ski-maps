@@ -1,0 +1,14 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"256966143","name":"Crystal Carpets","archetype":"carpet","seats":1,"path":[[514,301],[477,201]],"rise_m":9,"minutes":2.5,"estimated":true},
+{"id":"256966144","name":"Crystal Carpets","archetype":"carpet","seats":1,"path":[[489,302],[484,288]],"rise_m":1,"minutes":0.4,"estimated":true},
+{"id":"256966145","name":"Loki Quad","archetype":"quad","seats":4,"path":[[455,349],[424,308],[381,257],[338,207],[305,170],[285,148]],"rise_m":77,"minutes":2,"estimated":true},
+{"id":"256967160","name":"Crystal Clipper High Speed Quad","archetype":"quad","seats":4,"path":[[343,425],[315,403],[311,400],[276,372],[269,366],[228,333],[221,327],[148,268],[71,205],[66,202],[-17,135],[-26,128],[-117,54],[-165,14],[-166,13]],"detachable":true,"rise_m":94,"minutes":2.2,"estimated":true},
+{"id":"256967162","name":"Buck Quad","archetype":"quad","seats":4,"path":[[230,631],[183,600],[141,570],[89,534],[52,511],[16,488],[-11,476],[-33,463]],"rise_m":88,"minutes":2.4,"estimated":true},
+{"id":"256967163","name":"Ridge Triple","archetype":"triple","seats":3,"path":[[-461,53],[-418,30],[-417,29],[-366,4],[-363,3],[-311,-22],[-304,-25],[-255,-50],[-224,-65]],"rise_m":60,"minutes":2,"estimated":true},
+{"id":"256967164","name":"North Face Quad","archetype":"quad","seats":4,"path":[[-171,-663],[-181,-617],[-196,-542],[-212,-467],[-228,-387],[-236,-349],[-239,-332]],"rise_m":68,"minutes":2.5,"estimated":true},
+{"id":"562088687","name":"Backyard Triple","archetype":"triple","seats":3,"path":[[-533,-189],[-494,-193],[-438,-202],[-381,-209],[-326,-217],[-306,-220]],"rise_m":42,"minutes":1.7,"estimated":true}
+]
+}

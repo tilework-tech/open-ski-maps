@@ -1,0 +1,244 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "norway-mountain-michigan",
+  "slug": "norway-mountain",
+  "name": "Norway Mountain Ski Resort",
+  "region": "Michigan",
+  "state": "Michigan",
+  "country": "US",
+  "website": "https://www.norwaymt.com/",
+  "center": [
+    45.7913,
+    -87.8675
+  ],
+  "bounds": [
+    -87.90608,
+    45.76431,
+    -87.82892,
+    45.81829
+  ],
+  "timezone": "America/Menominee",
+  "projection": {
+    "origin": [
+      45.7913,
+      -87.8675
+    ],
+    "metersPerDegree": [
+      111148.4,
+      77754.1
+    ]
+  },
+  "radius_m": 3000,
+  "elevation": {
+    "summit_m": 402,
+    "base_m": 308
+  },
+  "stats": {
+    "lifts": 5,
+    "trails": 24,
+    "vertical_m": 94,
+    "trailLength_km": 8,
+    "easy": 7,
+    "intermediate": 10,
+    "advanced": 7,
+    "expert": 0,
+    "glades": 0,
+    "lit": 0,
+    "longestRun_m": 779
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "https://www.norwaymt.com/tickets"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 601,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 1536,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 1
+    }
+  },
+  "areas": [
+    {
+      "name": "Briar Hill",
+      "point": [
+        218,
+        462
+      ]
+    },
+    {
+      "name": "Thor Double",
+      "point": [
+        -220,
+        140
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Norway Mountain Ski Resort",
+      "icon": "peak",
+      "target": [
+        45,
+        11
+      ],
+      "elevation_m": 366,
+      "eye": [
+        421,
+        465,
+        -1440
+      ],
+      "width_m": 1680
+    },
+    {
+      "name": "Base area",
+      "icon": "camera",
+      "target": [
+        -120,
+        -182
+      ],
+      "eye": [
+        323,
+        520,
+        -1104
+      ],
+      "labels": [
+        "256986647",
+        "256986648",
+        "256986785",
+        "256986786",
+        "1057550045"
+      ],
+      "readout": [
+        -69,
+        -355
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        -600,
+        -200
+      ],
+      "eye": [
+        376,
+        900,
+        -1452
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        2,
+        2
+      ],
+      "eye": [
+        0,
+        2801,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 1820
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        45.78814,
+        -87.8665
+      ],
+      "elevation_m": 402
+    },
+    "base": {
+      "coordinates": [
+        45.79449,
+        -87.86839
+      ],
+      "elevation_m": 308
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/MQT/140,34/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KIMT/observations?limit=240",
+      "label": "NWS MQT and Iron Mountain / Kingsford, Ford Airport"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS · USGS 3DEP, GMTED2010 and SRTM",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "Public domain (USGS)"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS MQT and Iron Mountain / Kingsford, Ford Airport",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-31T06:31:54.118Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-31T05:48:29Z",
+    "elevation": [
+      "MI_FEMA_2019_C19 100%"
+    ],
+    "warnings": []
+  },
+  "backcountry": {
+    "available": false,
+    "because": []
+  },
+  "files": {
+    "weather": "weather.json"
+  }
+}

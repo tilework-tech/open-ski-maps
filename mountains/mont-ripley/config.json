@@ -1,0 +1,24 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Mont Ripley Ski Area",
+  "slug": "mont-ripley",
+  "region": "Michigan",
+  "state": "Michigan",
+  "country": "US",
+  "center": [
+    47.1334,
+    -88.5608
+  ],
+  "website": "https://www.mtu.edu/mont-ripley/",
+  "trails": {
+    "1475065714": {
+      "name": "Rhythm Terrain Park"
+    }
+  },
+  "lodges": {
+    "186239150": {
+      "name": "Mont Ripley Chalet"
+    },
+    "1437064533": {}
+  }
+}

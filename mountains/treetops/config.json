@@ -1,0 +1,22 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Treetops Sylvan Resort",
+  "slug": "treetops",
+  "region": "Michigan",
+  "state": "Michigan",
+  "country": "US",
+  "center": [
+    45.0381,
+    -84.5918
+  ],
+  "website": "https://www.treetops.com/",
+  "lifts": {
+    "256985197": {
+      "name": "Magic Carpet",
+      "archetype": "carpet"
+    }
+  },
+  "lodges": {
+    "934152253": {}
+  }
+}

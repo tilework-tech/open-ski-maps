@@ -9307,5 +9307,271 @@
     "night": true,
     "source": "https://www.wilmotmountain.com/",
     "liveOps": false
+  },
+  {
+    "slug": "crystal-mountain-mi",
+    "name": "Crystal Mountain",
+    "state": "MI",
+    "region": "MI",
+    "center": [
+      -85.9966,
+      44.5238
+    ],
+    "status": "live",
+    "vertical": 335,
+    "trails": 56,
+    "lifts": 8,
+    "glades": true,
+    "backcountry": false,
+    "night": true,
+    "source": "https://www.crystalmountain.com/",
+    "liveOps": false
+  },
+  {
+    "slug": "schuss-mountain",
+    "name": "Schuss Mountain",
+    "state": "MI",
+    "region": "MI",
+    "center": [
+      -85.1364,
+      44.9438
+    ],
+    "status": "live",
+    "vertical": 341,
+    "trails": 38,
+    "lifts": 8,
+    "glades": true,
+    "backcountry": false,
+    "night": true,
+    "source": "https://www.shantycreek.com/",
+    "liveOps": false,
+    "aliases": [
+      "shanty-creek"
+    ]
+  },
+  {
+    "slug": "caberfae-peaks",
+    "name": "Caberfae Peaks",
+    "state": "MI",
+    "region": "MI",
+    "center": [
+      -85.7181,
+      44.2417
+    ],
+    "status": "live",
+    "vertical": 364,
+    "trails": 26,
+    "lifts": 5,
+    "glades": true,
+    "backcountry": false,
+    "night": true,
+    "source": "https://caberfaepeaks.com/",
+    "liveOps": false
+  },
+  {
+    "slug": "treetops",
+    "name": "Treetops Sylvan Resort",
+    "state": "MI",
+    "region": "MI",
+    "center": [
+      -84.5903,
+      45.038
+    ],
+    "status": "live",
+    "vertical": 223,
+    "trails": 21,
+    "lifts": 4,
+    "glades": false,
+    "backcountry": false,
+    "night": false,
+    "source": "https://www.treetops.com/",
+    "liveOps": false,
+    "aliases": [
+      "treetops-sylvan-resort"
+    ]
+  },
+  {
+    "slug": "marquette-mountain",
+    "name": "Marquette Mountain",
+    "state": "MI",
+    "region": "MI",
+    "center": [
+      -87.4191,
+      46.5053
+    ],
+    "status": "live",
+    "vertical": 531,
+    "trails": 29,
+    "lifts": 2,
+    "glades": false,
+    "backcountry": false,
+    "night": true,
+    "source": "https://www.marquettemountain.com/",
+    "liveOps": false
+  },
+  {
+    "slug": "jackson-creek-summit",
+    "name": "Jackson Creek Summit",
+    "state": "MI",
+    "region": "MI",
+    "center": [
+      -89.9727,
+      46.5043
+    ],
+    "status": "live",
+    "vertical": 545,
+    "trails": 34,
+    "lifts": 6,
+    "glades": false,
+    "backcountry": false,
+    "night": false,
+    "source": "https://www.snowriver.com/",
+    "liveOps": false,
+    "aliases": [
+      "indianhead",
+      "indianhead-mountain",
+      "snowriver-jackson-creek-summit"
+    ]
+  },
+  {
+    "slug": "black-river-basin",
+    "name": "Black River Basin",
+    "state": "MI",
+    "region": "MI",
+    "center": [
+      -90.0046,
+      46.5031
+    ],
+    "status": "live",
+    "vertical": 427,
+    "trails": 22,
+    "lifts": 5,
+    "glades": false,
+    "backcountry": false,
+    "night": false,
+    "source": "https://www.snowriver.com/",
+    "liveOps": false,
+    "aliases": [
+      "blackjack",
+      "blackjack-ski-resort",
+      "snowriver-black-river-basin"
+    ]
+  },
+  {
+    "slug": "porcupine-mountains",
+    "name": "Porcupine Mountains Winter Sports Complex",
+    "state": "MI",
+    "region": "MI",
+    "center": [
+      -89.6555,
+      46.8148
+    ],
+    "status": "live",
+    "vertical": 627,
+    "trails": 24,
+    "lifts": 3,
+    "glades": true,
+    "backcountry": false,
+    "night": false,
+    "source": "https://www.michigan.gov/skitheporkies",
+    "liveOps": false,
+    "aliases": [
+      "porcupine-mountains-winter-sports-complex"
+    ]
+  },
+  {
+    "slug": "mount-zion",
+    "name": "Mount Zion Ski Area",
+    "state": "MI",
+    "region": "MI",
+    "center": [
+      -90.1656,
+      46.4754
+    ],
+    "status": "live",
+    "vertical": 295,
+    "trails": 15,
+    "lifts": 3,
+    "glades": false,
+    "backcountry": false,
+    "night": true,
+    "source": "https://www.gogebic.edu/community/mtzion.html",
+    "liveOps": false
+  },
+  {
+    "slug": "mont-ripley",
+    "name": "Mont Ripley Ski Area",
+    "state": "MI",
+    "region": "MI",
+    "center": [
+      -88.56,
+      47.1304
+    ],
+    "status": "live",
+    "vertical": 430,
+    "trails": 35,
+    "lifts": 4,
+    "glades": true,
+    "backcountry": false,
+    "night": true,
+    "source": "https://www.mtu.edu/mont-ripley/",
+    "liveOps": false
+  },
+  {
+    "slug": "ski-brule",
+    "name": "Ski Brule",
+    "state": "MI",
+    "region": "MI",
+    "center": [
+      -88.7055,
+      46.0283
+    ],
+    "status": "live",
+    "vertical": 312,
+    "trails": 24,
+    "lifts": 12,
+    "glades": false,
+    "backcountry": false,
+    "night": true,
+    "source": "https://skibrule.com/",
+    "liveOps": false
+  },
+  {
+    "slug": "pine-mountain",
+    "name": "Pine Mountain Ski Hill",
+    "state": "MI",
+    "region": "MI",
+    "center": [
+      -88.0858,
+      45.8369
+    ],
+    "status": "live",
+    "vertical": 367,
+    "trails": 35,
+    "lifts": 4,
+    "glades": true,
+    "backcountry": false,
+    "night": false,
+    "source": "https://www.pinemountainresort.com/",
+    "liveOps": false
+  },
+  {
+    "slug": "norway-mountain",
+    "name": "Norway Mountain Ski Resort",
+    "state": "MI",
+    "region": "MI",
+    "center": [
+      -87.8675,
+      45.7913
+    ],
+    "status": "live",
+    "vertical": 308,
+    "trails": 24,
+    "lifts": 5,
+    "glades": false,
+    "backcountry": false,
+    "night": true,
+    "source": "https://www.norwaymt.com/",
+    "liveOps": false
   }
 ]

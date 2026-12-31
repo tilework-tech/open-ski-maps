@@ -1,0 +1,30 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Crystal Mountain",
+  "slug": "crystal-mountain-mi",
+  "region": "Michigan",
+  "state": "Michigan",
+  "country": "US",
+  "center": [
+    44.523,
+    -85.992
+  ],
+  "website": "https://www.crystalmountain.com/",
+  "lodges": {
+    "351986736": {},
+    "460045836": {},
+    "460078562": {}
+  },
+  "trails": {
+    "896069439": {
+      "park": true
+    },
+    "896069454": {
+      "name": "Glacier Valley Glades"
+    },
+    "896360545": {
+      "name": "E.I.O. Glades",
+      "glade": true
+    }
+  }
+}

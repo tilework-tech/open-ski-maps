@@ -1,0 +1,243 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "treetops-michigan",
+  "slug": "treetops",
+  "name": "Treetops Sylvan Resort",
+  "region": "Michigan",
+  "state": "Michigan",
+  "country": "US",
+  "website": "https://www.treetops.com/",
+  "center": [
+    45.038,
+    -84.5903
+  ],
+  "bounds": [
+    -84.62837,
+    45.01101,
+    -84.55223,
+    45.06499
+  ],
+  "timezone": "America/Detroit",
+  "projection": {
+    "origin": [
+      45.038,
+      -84.5903
+    ],
+    "metersPerDegree": [
+      111133.7,
+      78794.8
+    ]
+  },
+  "radius_m": 3000,
+  "elevation": {
+    "summit_m": 408,
+    "base_m": 340
+  },
+  "stats": {
+    "lifts": 4,
+    "trails": 21,
+    "vertical_m": 68,
+    "trailLength_km": 5.7,
+    "easy": 3,
+    "intermediate": 7,
+    "advanced": 10,
+    "expert": 1,
+    "glades": 0,
+    "lit": 0,
+    "longestRun_m": 636
+  },
+  "nightSkiing": {
+    "available": null
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 601,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 1536,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 1
+    }
+  },
+  "areas": [
+    {
+      "name": "Treetops Resort",
+      "point": [
+        -91,
+        289
+      ]
+    },
+    {
+      "name": "Magic Carpet",
+      "point": [
+        257,
+        -8
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Treetops Sylvan Resort",
+      "icon": "peak",
+      "target": [
+        -25,
+        -2
+      ],
+      "elevation_m": 382,
+      "eye": [
+        74,
+        472,
+        -1520
+      ],
+      "width_m": 1680
+    },
+    {
+      "name": "Treetops Resort",
+      "icon": "camera",
+      "target": [
+        -100,
+        469
+      ],
+      "eye": [
+        56,
+        520,
+        -1149
+      ],
+      "labels": [
+        "934152253",
+        "256985194",
+        "256985195",
+        "256985196",
+        "256985197"
+      ],
+      "readout": [
+        -91,
+        289
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        200,
+        -200
+      ],
+      "eye": [
+        -44,
+        900,
+        -1499
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        2,
+        4
+      ],
+      "eye": [
+        0,
+        2801,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 1820
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        45.03658,
+        -84.591
+      ],
+      "elevation_m": 408
+    },
+    "base": {
+      "coordinates": [
+        45.03983,
+        -84.59204
+      ],
+      "elevation_m": 340
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/APX/62,62/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KGLR/observations?limit=240",
+      "label": "NWS APX and Gaylord Regional Airport"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS · USGS 3DEP, GMTED2010 and SRTM",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "Public domain (USGS)"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS APX and Gaylord Regional Airport",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-31T06:31:13.842Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-31T05:42:20Z",
+    "elevation": [
+      "MI_FEMA_2019_C19 100%"
+    ],
+    "warnings": []
+  },
+  "backcountry": {
+    "available": false,
+    "because": []
+  },
+  "files": {
+    "weather": "weather.json"
+  }
+}

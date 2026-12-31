@@ -76,6 +76,19 @@ const counts = [
   ["the-highlands", 54, 7, 1, 51, 0],
   ["big-powderhorn-mountain", 48, 10, 0, 39, 0],
   ["nubs-nob", 45, 9, 0, 75, 0],
+  ["crystal-mountain-mi", 56, 8, 22, 49, 0],
+  ["schuss-mountain", 38, 8, 0, 71, 0],
+  ["caberfae-peaks", 26, 5, 15, 59, 0],
+  ["treetops", 21, 4, 0, 6, 0],
+  ["marquette-mountain", 29, 2, 0, 107, 0],
+  ["jackson-creek-summit", 34, 6, 0, 17, 0],
+  ["black-river-basin", 22, 5, 0, 22, 0],
+  ["porcupine-mountains", 24, 3, 0, 5, 0],
+  ["mount-zion", 15, 3, 13, 81, 0],
+  ["mont-ripley", 35, 4, 31, 108, 0],
+  ["ski-brule", 24, 12, 3, 24, 0],
+  ["pine-mountain", 35, 4, 0, 39, 0],
+  ["norway-mountain", 24, 5, 0, 24, 0],
   ["antelope-butte", 47, 3, 0, 13, 0],
   ["red-river", 83, 7, 0, 59, 1],
   ["sunlight-mountain", 67, 3, 0, 27, 1],
@@ -502,6 +515,22 @@ const counts = [
 ];
 // Lifts whose model says something about the place.
 const lifts = {
+  "caberfae-peaks": [
+    ["East Peak Triple", { archetype: "triple", seats: 3 }],
+    ["Green Mountain Flying Carpet", { archetype: "carpet" }],
+  ],
+  "jackson-creek-summit": [
+    ["Voyageur Express", { archetype: "six", seats: 6, detachable: true }],
+  ],
+  "black-river-basin": [
+    ["Ascender", { id: "181603081", archetype: "double", seats: 2 }],
+    ["Brigantine", { id: "181603079", seats: 2 }],
+    ["Capstan", { id: "181603080", seats: 2 }],
+    ["Draw Stroke", { id: "181603078", archetype: "double", seats: 2 }],
+  ],
+  "marquette-mountain": [["River Lift", { archetype: "double", seats: 2 }]],
+  treetops: [["Magic Carpet", { archetype: "carpet" }]],
+  "ski-brule": [["Homestead Chair", { archetype: "double", seats: 2 }]],
   "cuchara-mountain-park": [["Chair 4", { archetype: "double", seats: 2 }]],
   "howelsen-hill": [["Schnackenberg Poma Lift", { surface: "platter" }]],
   "lee-canyon": [["Sherwood", { archetype: "triple", seats: 3 }]],
@@ -881,6 +910,9 @@ const outlines = {
   "boyne-mountain": 1,
   "the-highlands": 1,
   "nubs-nob": 3,
+  "crystal-mountain-mi": 7,
+  "porcupine-mountains": 13,
+  "mont-ripley": 8,
   "sunlight-mountain": 9,
   sipapu: 1,
   "silverton-mountain": 1,
@@ -1433,8 +1465,8 @@ const warnings = {
   heavenly: /Gates only · Unpatrolled/,
 };
 
-test("486 mountains are live, and each has its own pack folder", () => {
-  assert.equal(live.length, 486);
+test("499 mountains are live, and each has its own pack folder", () => {
+  assert.equal(live.length, 499);
   assert.deepEqual(live.map((m) => m.slug).sort(), [...slugs].sort());
   assert.deepEqual(
     [...counts.map(([slug]) => slug), "killington"].sort(),

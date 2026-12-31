@@ -1,0 +1,11 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"181603078","name":"Draw Stroke","archetype":"double","seats":2,"path":[[-321,-345],[-321,-328],[-318,-226],[-315,-148],[-313,-68],[-312,-42],[-310,14],[-307,109],[-304,190],[-303,224],[-302,271]],"aliases":["D"],"rise_m":126,"minutes":4.6,"estimated":true},
+{"id":"181603079","name":"Brigantine","archetype":"double","seats":2,"path":[[342,-133],[328,-123],[297,-98],[230,-44],[193,-15],[144,24],[64,88],[-42,173],[-67,193],[-92,213]],"aliases":["B"],"rise_m":127,"minutes":4.1,"estimated":true},
+{"id":"181603080","name":"Capstan","archetype":"double","seats":2,"path":[[-240,-289],[-242,-256],[-245,-210],[-249,-131],[-253,-75],[-256,-14],[-264,114],[-270,221]],"aliases":["C"],"rise_m":128,"minutes":3.8,"estimated":true},
+{"id":"181603081","name":"Ascender","archetype":"double","seats":2,"path":[[451,-123],[435,-112],[398,-86],[363,-63],[323,-35],[279,-6],[224,32],[159,76],[94,120],[30,164],[-76,236]],"aliases":["A"],"rise_m":127,"minutes":4.7,"estimated":true},
+{"id":"181603160","name":"Surface lift","archetype":"surface","seats":1,"path":[[568,-136],[592,67]],"surface":"rope","rise_m":33,"minutes":1.5,"estimated":true}
+]
+}

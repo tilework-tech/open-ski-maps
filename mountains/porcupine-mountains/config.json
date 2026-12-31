@@ -1,0 +1,16 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Porcupine Mountains Winter Sports Complex",
+  "slug": "porcupine-mountains",
+  "region": "Michigan",
+  "state": "Michigan",
+  "country": "US",
+  "center": [
+    46.8202,
+    -89.6501
+  ],
+  "website": "https://www.michigan.gov/skitheporkies",
+  "lodges": {
+    "416718890": {}
+  }
+}

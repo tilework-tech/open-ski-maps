@@ -1,0 +1,46 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Schuss Mountain",
+  "slug": "schuss-mountain",
+  "region": "Michigan",
+  "state": "Michigan",
+  "country": "US",
+  "center": [
+    44.9484,
+    -85.1346
+  ],
+  "website": "https://www.shantycreek.com/",
+  "nightSkiing": {
+    "available": true,
+    "source": "https://www.shantycreek.com/winter/lift-tickets/"
+  },
+  "lifts": {
+    "256973836": {
+      "name": "Low Rider Handle Tow"
+    },
+    "1113457106": {
+      "name": "Elf Buster II Handle Tow"
+    },
+    "1113457107": {
+      "name": "Elf Buster Magic Carpet"
+    }
+  },
+  "trails": {
+    "1113457105": {
+      "difficulty": null,
+      "park": true
+    },
+    "1113457116": {
+      "difficulty": null,
+      "park": true
+    },
+    "1113472308": {
+      "glade": true
+    }
+  },
+  "lodges": {
+    "293875809": {
+      "name": "Cedar River Village"
+    }
+  }
+}

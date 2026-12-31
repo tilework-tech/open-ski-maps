@@ -1,0 +1,11 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"95985030","name":"South Peak Triple","archetype":"triple","seats":3,"path":[[-278,149],[-262,164],[-230,195],[-201,223],[-174,248],[-138,283],[-128,292],[-110,310],[-20,396],[0,415],[9,424],[17,431],[31,444]],"rise_m":107,"minutes":3.2,"estimated":true},
+{"id":"95985031","name":"North Peak Quad","archetype":"quad","seats":4,"path":[[-216,-138],[-181,-105],[-126,-52],[-8,62],[35,103],[95,161],[158,222]],"rise_m":111,"minutes":3.9,"estimated":true},
+{"id":"95985032","name":"Green Mountain Flying Carpet","archetype":"carpet","seats":1,"path":[[-31,-374],[5,-451]],"aliases":["Taxi Surface Lift"],"rise_m":6,"minutes":2,"estimated":true},
+{"id":"256964997","name":"East Peak Triple","archetype":"triple","seats":3,"path":[[-46,-342],[-24,-303],[26,-218],[72,-139],[141,-20],[201,82],[249,165],[269,199]],"rise_m":78,"minutes":4.6,"estimated":true},
+{"id":"761116243","name":"Vista 1561' Triple","archetype":"triple","seats":3,"path":[[-195,-159],[-140,-107],[-94,-64],[-19,6],[41,62],[126,142],[152,166]],"rise_m":108,"minutes":3.5,"estimated":true}
+]
+}

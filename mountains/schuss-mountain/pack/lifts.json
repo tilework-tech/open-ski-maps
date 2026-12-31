@@ -1,0 +1,14 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"127363766","name":"Yellow Lift","archetype":"quad","seats":4,"path":[[266,180],[222,179],[149,179],[82,178],[73,178],[6,178],[-74,177],[-139,176]],"rise_m":98,"minutes":3,"estimated":true},
+{"id":"127363768","name":"Purple Lift","archetype":"quad","seats":4,"path":[[-95,-247],[-105,-202],[-119,-130],[-147,6],[-163,85],[-179,164]],"rise_m":67,"minutes":3.1,"estimated":true},
+{"id":"127363770","name":"Blue Lift","archetype":"quad","seats":4,"path":[[153,340],[109,319],[34,283],[-44,246],[-83,227],[-114,211],[-148,195]],"rise_m":100,"minutes":2.5,"estimated":true},
+{"id":"127363771","name":"Pink Lift","archetype":"quad","seats":4,"path":[[129,445],[87,414],[22,367],[-48,316],[-115,267],[-152,240],[-183,218]],"rise_m":102,"minutes":2.9,"estimated":true},
+{"id":"256973836","name":"Low Rider Handle Tow","archetype":"surface","seats":1,"path":[[227,303],[163,239]],"surface":"rope","rise_m":10,"minutes":0.7,"estimated":true},
+{"id":"256973837","name":"Red Lift","archetype":"quad","seats":4,"path":[[321,-359],[294,-341],[232,-299],[169,-258],[75,-196]],"rise_m":67,"minutes":2.2,"estimated":true},
+{"id":"1113457106","name":"Elf Buster II Handle Tow","archetype":"surface","seats":1,"path":[[-331,-100],[-314,33]],"surface":"rope","rise_m":12,"minutes":1,"estimated":true},
+{"id":"1113457107","name":"Elf Buster Magic Carpet","archetype":"carpet","seats":1,"path":[[-278,-101],[-264,15]],"rise_m":14,"minutes":2.8,"estimated":true}
+]
+}

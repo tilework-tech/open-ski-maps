@@ -1,0 +1,32 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"268922137","name":"Shelter","difficulty":"easy","path":[[41,-165],[33,-202],[0,-244],[-24,-283],[-44,-342],[-51,-359]],"grooming":"classic","lit":true,"length_m":221,"drop_m":35,"maxSlope_deg":13},
+{"id":"268922138","name":"Easy Street","difficulty":"easy","path":[[85,40],[58,27],[39,17],[24,0],[20,-20],[23,-53],[16,-88],[-5,-123],[-48,-160],[-75,-172],[-135,-182],[-164,-197],[-174,-195],[-206,-160]],"grooming":"classic","lit":true,"length_m":447,"drop_m":69,"maxSlope_deg":26},
+{"id":"761116244","name":"Smiling Irishman","difficulty":"easy","path":[[163,158],[181,127],[181,126],[179,94],[158,84],[134,68],[106,54],[94,45],[85,1],[66,-26],[55,-98],[45,-146],[35,-164],[17,-174],[-31,-196],[-54,-193],[-80,-199],[-128,-217],[-146,-219],[-182,-199],[-212,-161]],"grooming":"classic","lit":true,"length_m":680,"drop_m":108,"maxSlope_deg":32},
+{"id":"761116245","name":"Canyon","difficulty":"intermediate","path":[[150,149],[112,82],[-69,-48],[-221,-151]],"grooming":"classic","lit":true,"length_m":496,"drop_m":108,"maxSlope_deg":28},
+{"id":"761116246","name":"Bullet","difficulty":"advanced","path":[[16,448],[-140,354],[-219,335],[-259,306],[-278,260],[-288,212],[-289,150]],"grooming":"classic","length_m":489,"drop_m":105,"maxSlope_deg":28},
+{"id":"761116247","name":"Stagshead Bowl","difficulty":"advanced","path":[[-57,436],[-124,431],[-169,430],[-217,420],[-248,420],[-271,404],[-277,393],[-271,377],[-265,365],[-255,350],[-259,330],[-259,306]],"grooming":"backcountry","length_m":334,"drop_m":65,"maxSlope_deg":22},
+{"id":"761116248","name":"Olympia","difficulty":"advanced","path":[[33,427],[39,407],[35,381],[42,338],[80,274],[67,251],[16,221],[-74,191],[-145,195],[-167,186],[-234,158],[-271,144]],"grooming":"classic","lit":true,"length_m":566,"drop_m":105,"maxSlope_deg":22},
+{"id":"761116249","name":"Liberty","difficulty":"intermediate","path":[[25,422],[24,394],[13,353],[-9,308],[-17,263],[-38,239],[-114,208],[-145,195]],"grooming":"classic","lit":true,"length_m":324,"drop_m":78,"maxSlope_deg":22},
+{"id":"761116250","name":"Notch","difficulty":"advanced","path":[[-8,390],[-61,360],[-108,317],[-169,345]],"grooming":"backcountry","length_m":198,"drop_m":49,"maxSlope_deg":27},
+{"id":"1241940634","name":"Ski Shop","difficulty":"easy","path":[[-26,-199],[-32,-209],[-58,-232],[-77,-258],[-104,-288],[-113,-307],[-73,-346]],"grooming":"classic","lit":true,"length_m":197,"drop_m":20,"maxSlope_deg":11},
+{"id":"1241940635","name":"BB Boulevard","difficulty":"easy","path":[[-70,-237],[-116,-260],[-133,-260],[-149,-261],[-177,-236],[-217,-159]],"grooming":"unknown","length_m":210,"drop_m":21,"maxSlope_deg":20},
+{"id":"1241940636","name":"Bubble Gum","difficulty":"easy","path":[[-66,-233],[-111,-239],[-150,-238],[-183,-217]],"grooming":"unknown","length_m":124,"drop_m":14,"maxSlope_deg":10},
+{"id":"1241940637","name":"Hot Dog","difficulty":"easy","path":[[11,-452],[13,-430],[8,-413],[-1,-391],[-20,-380]],"grooming":"unknown","length_m":86,"drop_m":5,"maxSlope_deg":6},
+{"id":"1241940638","name":"Lift Line","difficulty":"advanced","path":[[149,157],[61,68],[-24,28],[-116,-56],[-149,-89]],"grooming":"classic","lit":true,"length_m":404,"drop_m":103,"maxSlope_deg":21},
+{"id":"1241940639","name":"Starkey","difficulty":"intermediate","path":[[-3,-107],[-50,-97],[-83,-88],[-135,-99]],"grooming":"classic","lit":true,"length_m":140,"drop_m":35,"maxSlope_deg":22},
+{"id":"1241940640","name":"Number One","difficulty":"intermediate","path":[[65,78],[-14,74],[-88,47],[-135,12],[-183,-46],[-211,-118],[-222,-146]],"grooming":"classic","lit":true,"length_m":407,"drop_m":77,"maxSlope_deg":19},
+{"id":"1241940641","name":"RW","difficulty":"intermediate","path":[[-112,24],[-131,-8],[-140,-46],[-155,-97],[-217,-144]],"grooming":"classic","lit":true,"length_m":210,"drop_m":27,"maxSlope_deg":18},
+{"id":"1241940642","name":"North Peak Trail","difficulty":"intermediate","path":[[-115,199],[-120,155],[-137,117],[-147,54],[-172,23],[-194,-38],[-194,-62]],"grooming":"classic","lit":true,"length_m":279,"drop_m":20,"maxSlope_deg":14},
+{"id":"1241940643","name":"Holmberg Glade","difficulty":"advanced","path":[[54,300],[11,266],[-6,235],[-59,203]],"glade":true,"grooming":"backcountry","length_m":157,"drop_m":37,"maxSlope_deg":26},
+{"id":"1241940644","name":"I-75","difficulty":"expert","path":[[163,197],[145,201],[96,190],[40,200],[-17,203]],"grooming":"backcountry","length_m":196,"drop_m":67,"maxSlope_deg":37},
+{"id":"1241940645","name":"South Peak Trail","difficulty":"advanced","path":[[149,180],[7,156],[-69,171],[-92,181]],"grooming":"backcountry","length_m":258,"drop_m":75,"maxSlope_deg":36},
+{"id":"1241940646","name":"Jenkins","difficulty":"intermediate","path":[[66,97],[-41,90],[-134,75]],"grooming":"classic","lit":true,"length_m":207,"drop_m":48,"maxSlope_deg":17},
+{"id":"1241940647","name":"Charlie","difficulty":"intermediate","path":[[16,410],[-37,324],[-80,254],[-167,186]],"grooming":"classic","lit":true,"length_m":305,"drop_m":81,"maxSlope_deg":19},
+{"id":"1241940648","name":"Slot","difficulty":"advanced","path":[[-25,367],[-83,309],[-117,285],[-115,233]],"grooming":"backcountry","length_m":182,"drop_m":46,"maxSlope_deg":21},
+{"id":"1241940649","name":"GG's Ride","difficulty":"advanced","path":[[-4,444],[-140,403],[-215,376],[-237,358],[-255,315]],"grooming":"classic","length_m":308,"drop_m":80,"maxSlope_deg":24},
+{"id":"1436850766","name":"Funnel Cake","difficulty":"intermediate","path":[[294,198],[276,152],[243,111],[215,69],[171,17],[145,-36],[132,-86],[129,-144],[126,-233],[118,-265],[96,-291],[59,-318],[19,-322],[-11,-325],[-26,-334]],"grooming":"classic","lit":true,"length_m":687,"drop_m":75,"maxSlope_deg":35}
+]
+}

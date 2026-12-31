@@ -1,0 +1,49 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Black River Basin",
+  "slug": "black-river-basin",
+  "region": "Michigan",
+  "state": "Michigan",
+  "country": "US",
+  "center": [
+    46.5008,
+    -89.993
+  ],
+  "website": "https://www.snowriver.com/",
+  "lifts": {
+    "181603078": {
+      "name": "Draw Stroke",
+      "aliases": [
+        "D"
+      ]
+    },
+    "181603079": {
+      "name": "Brigantine",
+      "aliases": [
+        "B"
+      ]
+    },
+    "181603080": {
+      "name": "Capstan",
+      "aliases": [
+        "C"
+      ]
+    },
+    "181603081": {
+      "name": "Ascender",
+      "aliases": [
+        "A"
+      ]
+    }
+  },
+  "lodges": {
+    "lodge-ornl-16941112": {
+      "name": "Black River Basin Chalet"
+    }
+  },
+  "trails": {
+    "1283812550": {
+      "name": "Upper Spillway"
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"256987672","name":"Hematite","archetype":"double","seats":2,"path":[[-252,-186],[-242,-162],[-216,-98],[-191,-36],[-177,-2],[-139,93],[-126,125],[-119,142]],"rise_m":89,"minutes":2.7,"estimated":true},
+{"id":"256987673","name":"Panorama","archetype":"triple","seats":3,"path":[[-116,-334],[-115,-320],[-114,-299],[-112,-261],[-110,-208],[-105,-114],[-103,-59],[-102,-35],[-99,22],[-97,76],[-95,107],[-94,128],[-93,158],[-90,224],[-86,310],[-84,342]],"rise_m":112,"minutes":5,"estimated":true},
+{"id":"256987674","name":"Spruce","archetype":"double","seats":2,"path":[[-27,-406],[-21,-388],[-16,-375],[8,-308],[44,-211],[60,-166],[88,-90],[112,-24],[130,27],[158,102],[180,163],[203,224],[227,290],[247,347],[270,409]],"rise_m":105,"minutes":6.3,"estimated":true},
+{"id":"256987745","name":"Bunny","archetype":"surface","seats":1,"path":[[-142,-354],[-136,-268]],"surface":"rope","rise_m":6,"minutes":0.6,"estimated":true}
+]
+}

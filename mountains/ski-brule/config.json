@@ -1,0 +1,40 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Ski Brule",
+  "slug": "ski-brule",
+  "region": "Michigan",
+  "state": "Michigan",
+  "country": "US",
+  "center": [
+    46.0315,
+    -88.7105
+  ],
+  "website": "https://skibrule.com/",
+  "lifts": {
+    "256988427": {
+      "seats": 2
+    },
+    "256988428": {
+      "seats": 2
+    },
+    "256988610": {
+      "seats": 2
+    },
+    "256989591": {
+      "seats": 2
+    },
+    "256989592": {
+      "seats": 2
+    }
+  },
+  "lodges": {
+    "756340749": {},
+    "756340764": {},
+    "756340767": {}
+  },
+  "trails": {
+    "756340776": {
+      "name": "Bambi and Bunny Playground"
+    }
+  }
+}
