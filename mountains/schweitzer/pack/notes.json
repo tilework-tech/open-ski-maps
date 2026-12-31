@@ -1,0 +1,4 @@
+[
+{"id":"schweitzer-gates","targetType":"lift","targetId":"129602929","title":"Leave through a gate only","body":"Schweitzer allows access out of bounds only through designated gates. Never cross a rope. Computed ski lines and hike zones do not show gate closures or permission to enter.","category":"access","author":"Open Ski Maps","createdAt":"2026-12-30T23:00:00Z"},
+{"id":"schweitzer-watershed","targetType":"lift","targetId":"13739800","title":"Sandpoint’s drinking watershed","body":"The valley southeast of the summit supplies Sandpoint with drinking water. Gates limit access to most of the city’s land there. The computed ski lines stay out of this basin, but the hike zones and cut-back lines do not. Check the current rules with the city.","category":"access","author":"Open Ski Maps","createdAt":"2026-12-30T23:00:00Z"}
+]

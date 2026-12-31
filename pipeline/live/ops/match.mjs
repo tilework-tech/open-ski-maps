@@ -257,7 +257,13 @@ export function matchFeatures(rows, { lifts, trails }, aliases = {}) {
         if (entries.length) parkCounts.set(id, Object.fromEntries(entries));
       }
     }
-    if (found.some((row) => row.groomed)) groomed.add(id);
+    // Two names are two parts of the run, and one groomed part is not all of it.
+    if (
+      isOne
+        ? found.some((row) => row.groomed)
+        : found.every((row) => row.groomed)
+    )
+      groomed.add(id);
     // Rows that give different waits or closing times say nothing for sure.
     for (const [key, values] of [
       ["wait", waits],

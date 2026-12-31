@@ -1,0 +1,13 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Brundage Mountain",
+  "slug": "brundage",
+  "region": "Salmon River Mountains",
+  "state": "Idaho",
+  "country": "US",
+  "center": [
+    45.0014,
+    -116.1432
+  ],
+  "website": "https://brundage.com/"
+}

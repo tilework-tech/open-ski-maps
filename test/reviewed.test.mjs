@@ -435,6 +435,12 @@ const counts = [
   ["mount-timothy", 38, 4, 0, 9, 1],
   ["purden-ski-village", 23, 2, 0, 2, 0],
   ["alpental", 36, 6, 1, 2, 2],
+  ["schweitzer", 118, 10, 6, 133, 2],
+  ["bogus-basin", 149, 10, 46, 101, 1],
+  ["tamarack", 91, 7, 0, 122, 1],
+  ["silver-mountain", 98, 7, 0, 56, 2],
+  ["brundage", 97, 6, 0, 107, 0],
+  ["lost-trail", 69, 8, 0, 54, 2],
   ["arctic-valley", 21, 3, 0, 12, 2],
   ["donner-ski-ranch", 67, 7, 0, 154, 0],
   ["eaglecrest", 37, 3, 0, 2, 0],
@@ -463,6 +469,19 @@ const lifts = {
     ["Red Skyride", { archetype: "tram", seats: 100 }],
     ["Short Cut Handle Tow", { surface: "rope" }],
   ],
+  schweitzer: [
+    ["Stella", { archetype: "six", detachable: true }],
+    ["Great Escape Quad", { archetype: "quad", detachable: true }],
+    ["Creekside Express", { archetype: "quad", detachable: true }],
+  ],
+  "bogus-basin": [["Bitterroot #5", { archetype: "quad", seats: 4 }]],
+  tamarack: [
+    ["Tamarack Express", { archetype: "quad", detachable: true }],
+    ["Buttercup Chair", { archetype: "quad", seats: 4 }],
+  ],
+  "silver-mountain": [["Silver Mountain Gondola", { archetype: "gondola" }]],
+  brundage: [["Centennial Express", { archetype: "quad", detachable: true }]],
+  "lost-trail": [["Huckleberry Lift", { archetype: "double", seats: 2 }]],
   alpental: [
     ["Armstrong Express", { archetype: "quad", detachable: true }],
     ["Internationale", { archetype: "triple", seats: 3 }],
@@ -759,6 +778,10 @@ const outlines = {
   "grouse-mountain": 1,
   "mt-seymour": 4,
   alpental: 1,
+  schweitzer: 1,
+  "bogus-basin": 2,
+  "silver-mountain": 1,
+  "lost-trail": 10,
   "hudson-bay-mountain": 1,
   "mount-ashland": 8,
   "willamette-pass": 2,
@@ -886,6 +909,10 @@ const steep = {
   "manning-park": 4,
   "mt-seymour": 1,
   alpental: 2,
+  "bogus-basin": 6,
+  tamarack: 14,
+  "silver-mountain": 2,
+  brundage: 5,
   bluewood: 2,
   "mt-shasta-ski-park": 2,
   "mt-hood-skibowl": 1,
@@ -1271,8 +1298,8 @@ const warnings = {
   heavenly: /Gates only · Unpatrolled/,
 };
 
-test("429 mountains are live, and each has its own pack folder", () => {
-  assert.equal(live.length, 429);
+test("435 mountains are live, and each has its own pack folder", () => {
+  assert.equal(live.length, 435);
   assert.deepEqual(live.map((m) => m.slug).sort(), [...slugs].sort());
   assert.deepEqual(
     [...counts.map(([slug]) => slug), "killington"].sort(),
@@ -1546,8 +1573,24 @@ test("Alpental keeps gated terrain and the Summit uphill route off its run list"
   assert.ok(trails.some((t) => t.name === "Snake Dance"));
   assert.ok(!offmap.some((t) => t.id === "1008786595"));
 });
+test("a run called Half Pipe is no pipe unless its resort lists it as one", () => {
+  for (const slug of ["silver-mountain", "tamarack"]) {
+    const run = load(slug).trails.find((t) => t.name === "Half Pipe");
+    assert.ok(run && !run.park && !run.halfpipe, slug);
+  }
+});
+test("Silver Mountain's vertical drop starts at its lowest run, not in Kellogg", () => {
+  const { vertical } = live.find((m) => m.slug === "silver-mountain"),
+    { trails, elevation, mountain } = load("silver-mountain");
+  const lowest = Math.min(
+    ...trails.flatMap((t) => t.path.map((p) => elevation(...p))),
+  );
+  const drop = (mountain.elevation.summit_m - lowest) * 3.28084;
+  assert.ok(Math.abs(vertical - drop) < 30, `${vertical} and ${drop}`);
+});
 test("a tow for snow tubing is not a ski lift", () => {
   assert.ok(!load("dry-hill").lifts.some((l) => l.id === "1546783317"));
+  assert.ok(!load("bogus-basin").lifts.some((l) => l.id === "1239002101"));
 });
 test("ski lines beyond the gates are tours, never runs of the resort", () => {
   const { trails, offmap } = load("jackson-hole");

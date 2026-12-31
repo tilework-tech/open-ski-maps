@@ -708,6 +708,7 @@
         "bear-mountain",
         "deer-valley",
         "mammoth-mountain",
+        "schweitzer",
         "snow-summit",
         "snow-valley-mountain-resort",
         "steamboat",
@@ -2879,6 +2880,44 @@
       "mountains": ["cascade-mountain"],
       "basis": "The website answers an identified program with a bot check, even for robots.txt.",
       "contact": "https://www.cascademountain.com/"
+    },
+    "bogus-basin": {
+      "name": "Bogus Basin",
+      "status": "wired",
+      "mountains": ["bogus-basin"],
+      "basis": "robots.txt allows both pages. The trail page carries the status of each lift and run. The published policies do not cover use of the website.",
+      "contact": "https://bogusbasin.org/about-bogus/contact/"
+    },
+    "tamarack": {
+      "name": "Tamarack Resort",
+      "status": "wired",
+      "mountains": ["tamarack"],
+      "basis": "robots.txt allows the page and asks for ten seconds between requests. The published policies do not limit automated reading or reuse of the report. Lifts, runs and snow have separate update dates.",
+      "contact": "https://tamarackidaho.com/about/contact-us",
+      "terms": "https://tamarackidaho.com/resort-policies"
+    },
+    "silver-mountain": {
+      "name": "Silver Mountain Resort",
+      "status": "wired",
+      "mountains": ["silver-mountain"],
+      "basis": "robots.txt allows both pages. The published terms do not limit automated reading or reuse of the report. The status page lists each chair with its runs.",
+      "terms": "https://silvermt.com/terms-of-use/",
+      "contact": "https://silvermt.com/contact-us/"
+    },
+    "brundage": {
+      "name": "Brundage Mountain",
+      "status": "blocked",
+      "mountains": ["brundage"],
+      "basis": "The website refuses an identified program. (403)",
+      "contact": "https://brundage.com/"
+    },
+    "lost-trail": {
+      "name": "Lost Trail Ski Area",
+      "status": "wired",
+      "mountains": ["lost-trail"],
+      "basis": "robots.txt allows the daily report. The published policies do not limit automated reading or reuse. The report counts the open lifts and runs without naming them, so only all or none gives a status.",
+      "contact": "https://losttrail.com/contact-us/",
+      "terms": "https://losttrail.com/lost-trail-policies/"
     }
   }
 }

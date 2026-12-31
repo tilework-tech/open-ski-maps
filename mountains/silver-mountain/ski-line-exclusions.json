@@ -1,0 +1,2442 @@
+[
+  {
+    "source": "U.S. EPA Superfund Site Boundaries · IDD048340921 · Bunker HIll Box Boundary · https://cumulis.epa.gov/supercpad/cursites/csitinfo.cfm?id=1000195",
+    "license": "Public domain",
+    "landuse": "superfund",
+    "coordinates": [
+      [47.555373, -116.195096],
+      [47.555373, -116.087866],
+      [47.533086, -116.086874],
+      [47.533504, -116.086394],
+      [47.534278, -116.086004],
+      [47.535943, -116.086366],
+      [47.536005, -116.085531],
+      [47.534757, -116.085084],
+      [47.533627, -116.084901],
+      [47.532644, -116.085422],
+      [47.531779, -116.086207],
+      [47.531178, -116.087011],
+      [47.523296, -116.086876],
+      [47.511646, -116.086211],
+      [47.511726, -116.097593],
+      [47.51161, -116.116561],
+      [47.511672, -116.183752],
+      [47.511639, -116.195096],
+      [47.555373, -116.195096]
+    ]
+  },
+  {
+    "source": "U.S. EPA Superfund Site Boundaries · IDD048340921 · OU3 Mining and Processing aggregate boundary · https://cumulis.epa.gov/supercpad/cursites/csitinfo.cfm?id=1000195",
+    "license": "Public domain",
+    "landuse": "superfund",
+    "coordinates": [
+      [47.470827, -116.158758],
+      [47.485287, -116.15885],
+      [47.4854, -116.136467],
+      [47.485852, -116.136465],
+      [47.486147, -116.093159],
+      [47.493181, -116.093263],
+      [47.493391, -116.072451],
+      [47.486093, -116.072414],
+      [47.486096, -116.070304],
+      [47.543493, -116.070304],
+      [47.543498, -116.07201],
+      [47.543501, -116.072682],
+      [47.555373, -116.072751],
+      [47.555373, -116.070304],
+      [47.470827, -116.070304],
+      [47.470827, -116.158758]
+    ]
+  },
+  {
+    "source": "© OpenStreetMap contributors · https://www.openstreetmap.org/way/270969964",
+    "license": "ODbL-1.0",
+    "landuse": "quarry",
+    "coordinates": [
+      [47.548009, -116.174256],
+      [47.548095, -116.174589],
+      [47.548251, -116.174884],
+      [47.548577, -116.175324],
+      [47.54929, -116.176783],
+      [47.549469, -116.176765],
+      [47.550073, -116.175717],
+      [47.551155, -116.174794],
+      [47.551679, -116.17421],
+      [47.552208, -116.173304],
+      [47.552371, -116.172757],
+      [47.552379, -116.17215],
+      [47.551835, -116.170798],
+      [47.551608, -116.17072],
+      [47.551377, -116.17087],
+      [47.550967, -116.17087],
+      [47.550736, -116.171074],
+      [47.550245, -116.171092],
+      [47.550063, -116.1709],
+      [47.549852, -116.17107],
+      [47.549531, -116.170981],
+      [47.549514, -116.172175],
+      [47.549342, -116.172356],
+      [47.548573, -116.1724],
+      [47.54853, -116.172572],
+      [47.54828, -116.172545],
+      [47.548124, -116.172652],
+      [47.548001, -116.173757],
+      [47.548009, -116.174256]
+    ]
+  },
+  {
+    "source": "© OpenStreetMap contributors · https://www.openstreetmap.org/way/270979923",
+    "license": "ODbL-1.0",
+    "landuse": "industrial",
+    "coordinates": [
+      [47.540248, -116.138119],
+      [47.540073, -116.138154],
+      [47.539906, -116.138419],
+      [47.539752, -116.138883],
+      [47.539758, -116.139237],
+      [47.540287, -116.141214],
+      [47.540352, -116.141821],
+      [47.540534, -116.141681],
+      [47.540665, -116.141747],
+      [47.540775, -116.141509],
+      [47.540843, -116.140968],
+      [47.541099, -116.140441],
+      [47.541304, -116.139526],
+      [47.541407, -116.139279],
+      [47.541471, -116.138807],
+      [47.540546, -116.137673],
+      [47.540248, -116.138119]
+    ]
+  },
+  {
+    "source": "© OpenStreetMap contributors · https://www.openstreetmap.org/way/307263725",
+    "license": "ODbL-1.0",
+    "landuse": "tailings_pond",
+    "coordinates": [
+      [47.541528, -116.14801],
+      [47.541058, -116.146481],
+      [47.540975, -116.146323],
+      [47.540837, -116.146338],
+      [47.540749, -116.146425],
+      [47.540941, -116.147618],
+      [47.541125, -116.148377],
+      [47.541205, -116.148436],
+      [47.541503, -116.148223],
+      [47.541528, -116.14801]
+    ]
+  },
+  {
+    "source": "© OpenStreetMap contributors · https://www.openstreetmap.org/way/308520998",
+    "license": "ODbL-1.0",
+    "landuse": "industrial",
+    "coordinates": [
+      [47.508019, -116.098151],
+      [47.508085, -116.098852],
+      [47.508023, -116.09907],
+      [47.507818, -116.099159],
+      [47.507745, -116.099328],
+      [47.507911, -116.100599],
+      [47.507976, -116.100735],
+      [47.508403, -116.101087],
+      [47.508807, -116.101247],
+      [47.508909, -116.100925],
+      [47.508829, -116.100104],
+      [47.508697, -116.099465],
+      [47.508581, -116.099282],
+      [47.508476, -116.09876],
+      [47.508474, -116.098293],
+      [47.508411, -116.098018],
+      [47.508319, -116.097886],
+      [47.508057, -116.097758],
+      [47.50797, -116.097482],
+      [47.507894, -116.097485],
+      [47.507859, -116.097576],
+      [47.507904, -116.097885],
+      [47.508019, -116.098151]
+    ]
+  },
+  {
+    "source": "© OpenStreetMap contributors · https://www.openstreetmap.org/way/1336611883",
+    "license": "ODbL-1.0",
+    "landuse": "brownfield",
+    "coordinates": [
+      [47.482563, -116.177754],
+      [47.482332, -116.178137],
+      [47.482213, -116.178158],
+      [47.481824, -116.177921],
+      [47.481541, -116.177204],
+      [47.481889, -116.177175],
+      [47.482769, -116.176593],
+      [47.483432, -116.176303],
+      [47.483579, -116.176308],
+      [47.483707, -116.17637],
+      [47.484321, -116.17714],
+      [47.484939, -116.177669],
+      [47.485412, -116.177931],
+      [47.485704, -116.178386],
+      [47.485556, -116.178421],
+      [47.485124, -116.178254],
+      [47.484834, -116.178308],
+      [47.484426, -116.178219],
+      [47.48369, -116.17736],
+      [47.483361, -116.177243],
+      [47.483045, -116.177278],
+      [47.482867, -116.177392],
+      [47.482563, -116.177754]
+    ]
+  },
+  {
+    "source": "© OpenStreetMap contributors · https://www.openstreetmap.org/way/1337245986",
+    "license": "ODbL-1.0",
+    "landuse": "industrial",
+    "coordinates": [
+      [47.492662, -116.143234],
+      [47.493182, -116.14323],
+      [47.493295, -116.143336],
+      [47.493317, -116.143602],
+      [47.493061, -116.143748],
+      [47.492855, -116.143685],
+      [47.49265, -116.143753],
+      [47.492614, -116.143703],
+      [47.492606, -116.1433],
+      [47.492662, -116.143234]
+    ]
+  },
+  {
+    "source": "© OpenStreetMap contributors · https://www.openstreetmap.org/way/1346974899",
+    "license": "ODbL-1.0",
+    "landuse": "industrial",
+    "coordinates": [
+      [47.504691, -116.074489],
+      [47.503953, -116.074079],
+      [47.503576, -116.073237],
+      [47.503959, -116.073069],
+      [47.504337, -116.073515],
+      [47.505027, -116.0741],
+      [47.505443, -116.07427],
+      [47.50543, -116.074539],
+      [47.505078, -116.07445],
+      [47.504691, -116.074489]
+    ]
+  },
+  {
+    "source": "© OpenStreetMap contributors · https://www.openstreetmap.org/way/1347203014",
+    "license": "ODbL-1.0",
+    "landuse": "landfill",
+    "coordinates": [
+      [47.545862, -116.163196],
+      [47.546414, -116.16518],
+      [47.546632, -116.165418],
+      [47.547244, -116.165578],
+      [47.547717, -116.159958],
+      [47.547824, -116.15765],
+      [47.548143, -116.140845],
+      [47.548069, -116.139519],
+      [47.547976, -116.138909],
+      [47.547837, -116.1383],
+      [47.547331, -116.138072],
+      [47.547227, -116.137938],
+      [47.545553, -116.135196],
+      [47.545113, -116.135429],
+      [47.543451, -116.13586],
+      [47.542823, -116.135897],
+      [47.542645, -116.135963],
+      [47.541561, -116.137076],
+      [47.541497, -116.137744],
+      [47.541405, -116.138167],
+      [47.54141, -116.138454],
+      [47.541347, -116.138607],
+      [47.54146, -116.138749],
+      [47.541407, -116.139279],
+      [47.541304, -116.139526],
+      [47.541117, -116.140404],
+      [47.540843, -116.140968],
+      [47.540775, -116.141509],
+      [47.540665, -116.141747],
+      [47.540536, -116.141689],
+      [47.540352, -116.141821],
+      [47.540576, -116.142208],
+      [47.540936, -116.143508],
+      [47.5421, -116.147191],
+      [47.542992, -116.150253],
+      [47.543229, -116.151533],
+      [47.544634, -116.156041],
+      [47.545037, -116.158415],
+      [47.545516, -116.161877],
+      [47.545862, -116.163196]
+    ]
+  },
+  {
+    "source": "© OpenStreetMap contributors · https://www.openstreetmap.org/way/1347203015",
+    "license": "ODbL-1.0",
+    "landuse": "landfill",
+    "coordinates": [
+      [47.543999, -116.159174],
+      [47.543375, -116.158945],
+      [47.54284, -116.15857],
+      [47.542513, -116.158469],
+      [47.5421, -116.158473],
+      [47.541964, -116.158644],
+      [47.541779, -116.15905],
+      [47.541627, -116.159178],
+      [47.541291, -116.159309],
+      [47.540925, -116.159317],
+      [47.540423, -116.159512],
+      [47.5403, -116.159735],
+      [47.540259, -116.160071],
+      [47.54018, -116.160271],
+      [47.53984, -116.16057],
+      [47.539867, -116.162152],
+      [47.539621, -116.162309],
+      [47.539502, -116.162455],
+      [47.539468, -116.162615],
+      [47.539485, -116.162855],
+      [47.539532, -116.162978],
+      [47.53964, -116.163075],
+      [47.53988, -116.163224],
+      [47.54096, -116.163428],
+      [47.541481, -116.163655],
+      [47.541572, -116.163764],
+      [47.541738, -116.164368],
+      [47.54187, -116.164657],
+      [47.541878, -116.164827],
+      [47.542035, -116.164873],
+      [47.542215, -116.16506],
+      [47.542839, -116.164459],
+      [47.543257, -116.164247],
+      [47.543374, -116.163972],
+      [47.543413, -116.163648],
+      [47.543535, -116.163484],
+      [47.543514, -116.163114],
+      [47.543663, -116.160765],
+      [47.543757, -116.1601],
+      [47.543999, -116.159174]
+    ]
+  },
+  {
+    "source": "Open Ski Maps, approximate, around features © OpenStreetMap contributors · https://www.openstreetmap.org/node/358659544 · The resort marks a permanently closed area here · https://silvermt.com/trail-map/",
+    "license": "ODbL-1.0",
+    "landuse": "closed terrain",
+    "coordinates": [
+      [47.491694, -116.143055],
+      [47.491694, -116.151286],
+      [47.49781, -116.151286],
+      [47.49781, -116.146507],
+      [47.494752, -116.145843],
+      [47.495201, -116.14279],
+      [47.491694, -116.143055]
+    ]
+  },
+  {
+    "source": "USGS USMIN · https://energy.usgs.gov/arcgis/rest/services/Hosted/USMin_Prospect_and_mine_related_map_features/FeatureServer",
+    "license": "Public domain",
+    "landuse": "adit",
+    "coordinates": [
+      [47.487188, -116.188589],
+      [47.486635, -116.188928],
+      [47.486406, -116.189744],
+      [47.486635, -116.190561],
+      [47.487188, -116.190899],
+      [47.487741, -116.190561],
+      [47.487971, -116.189744],
+      [47.487741, -116.188928],
+      [47.487188, -116.188589]
+    ]
+  },
+  {
+    "source": "USGS USMIN · https://energy.usgs.gov/arcgis/rest/services/Hosted/USMin_Prospect_and_mine_related_map_features/FeatureServer",
+    "license": "Public domain",
+    "landuse": "adit",
+    "coordinates": [
+      [47.530466, -116.073972],
+      [47.529913, -116.07431],
+      [47.529683, -116.075127],
+      [47.529913, -116.075943],
+      [47.530466, -116.076282],
+      [47.531019, -116.075943],
+      [47.531248, -116.075127],
+      [47.531019, -116.07431],
+      [47.530466, -116.073972]
+    ]
+  },
+  {
+    "source": "USGS USMIN · https://energy.usgs.gov/arcgis/rest/services/Hosted/USMin_Prospect_and_mine_related_map_features/FeatureServer",
+    "license": "Public domain",
+    "landuse": "adit",
+    "coordinates": [
+      [47.49532, -116.105335],
+      [47.494767, -116.105673],
+      [47.494538, -116.10649],
+      [47.494767, -116.107306],
+      [47.49532, -116.107645],
+      [47.495874, -116.107306],
+      [47.496103, -116.10649],
+      [47.495874, -116.105673],
+      [47.49532, -116.105335]
+    ]
+  },
+  {
+    "source": "USGS USMIN · https://energy.usgs.gov/arcgis/rest/services/Hosted/USMin_Prospect_and_mine_related_map_features/FeatureServer",
+    "license": "Public domain",
+    "landuse": "adit",
+    "coordinates": [
+      [47.494039, -116.102111],
+      [47.493485, -116.102449],
+      [47.493256, -116.103266],
+      [47.493485, -116.104083],
+      [47.494039, -116.104421],
+      [47.494592, -116.104083],
+      [47.494821, -116.103266],
+      [47.494592, -116.102449],
+      [47.494039, -116.102111]
+    ]
+  },
+  {
+    "source": "USGS USMIN · https://energy.usgs.gov/arcgis/rest/services/Hosted/USMin_Prospect_and_mine_related_map_features/FeatureServer",
+    "license": "Public domain",
+    "landuse": "adit",
+    "coordinates": [
+      [47.495143, -116.112086],
+      [47.49459, -116.112424],
+      [47.49436, -116.113241],
+      [47.49459, -116.114058],
+      [47.495143, -116.114396],
+      [47.495696, -116.114058],
+      [47.495925, -116.113241],
+      [47.495696, -116.112424],
+      [47.495143, -116.112086]
+    ]
+  },
+  {
+    "source": "USGS USMIN · https://energy.usgs.gov/arcgis/rest/services/Hosted/USMin_Prospect_and_mine_related_map_features/FeatureServer",
+    "license": "Public domain",
+    "landuse": "adit",
+    "coordinates": [
+      [47.49244, -116.101489],
+      [47.491886, -116.101828],
+      [47.491657, -116.102644],
+      [47.491886, -116.103461],
+      [47.49244, -116.103799],
+      [47.492993, -116.103461],
+      [47.493222, -116.102644],
+      [47.492993, -116.101828],
+      [47.49244, -116.101489]
+    ]
+  },
+  {
+    "source": "USGS USMIN · https://energy.usgs.gov/arcgis/rest/services/Hosted/USMin_Prospect_and_mine_related_map_features/FeatureServer",
+    "license": "Public domain",
+    "landuse": "adit",
+    "coordinates": [
+      [47.518381, -116.075438],
+      [47.517828, -116.075777],
+      [47.517599, -116.076593],
+      [47.517828, -116.07741],
+      [47.518381, -116.077748],
+      [47.518935, -116.07741],
+      [47.519164, -116.076593],
+      [47.518935, -116.075777],
+      [47.518381, -116.075438]
+    ]
+  },
+  {
+    "source": "USGS USMIN · https://energy.usgs.gov/arcgis/rest/services/Hosted/USMin_Prospect_and_mine_related_map_features/FeatureServer",
+    "license": "Public domain",
+    "landuse": "adit",
+    "coordinates": [
+      [47.529184, -116.074646],
+      [47.528631, -116.074984],
+      [47.528401, -116.075801],
+      [47.528631, -116.076617],
+      [47.529184, -116.076956],
+      [47.529737, -116.076617],
+      [47.529966, -116.075801],
+      [47.529737, -116.074984],
+      [47.529184, -116.074646]
+    ]
+  },
+  {
+    "source": "USGS USMIN · https://energy.usgs.gov/arcgis/rest/services/Hosted/USMin_Prospect_and_mine_related_map_features/FeatureServer",
+    "license": "Public domain",
+    "landuse": "adit",
+    "coordinates": [
+      [47.502941, -116.078414],
+      [47.502388, -116.078752],
+      [47.502159, -116.079569],
+      [47.502388, -116.080386],
+      [47.502941, -116.080724],
+      [47.503494, -116.080386],
+      [47.503724, -116.079569],
+      [47.503494, -116.078752],
+      [47.502941, -116.078414]
+    ]
+  },
+  {
+    "source": "USGS USMIN · https://energy.usgs.gov/arcgis/rest/services/Hosted/USMin_Prospect_and_mine_related_map_features/FeatureServer",
+    "license": "Public domain",
+    "landuse": "adit",
+    "coordinates": [
+      [47.50451, -116.082621],
+      [47.503957, -116.082959],
+      [47.503727, -116.083776],
+      [47.503957, -116.084592],
+      [47.50451, -116.084931],
+      [47.505063, -116.084592],
+      [47.505292, -116.083776],
+      [47.505063, -116.082959],
+      [47.50451, -116.082621]
+    ]
+  },
+  {
+    "source": "USGS USMIN · https://energy.usgs.gov/arcgis/rest/services/Hosted/USMin_Prospect_and_mine_related_map_features/FeatureServer",
+    "license": "Public domain",
+    "landuse": "adit",
+    "coordinates": [
+      [47.526379, -116.076152],
+      [47.525825, -116.076491],
+      [47.525596, -116.077307],
+      [47.525825, -116.078124],
+      [47.526379, -116.078462],
+      [47.526932, -116.078124],
+      [47.527161, -116.077307],
+      [47.526932, -116.076491],
+      [47.526379, -116.076152]
+    ]
+  },
+  {
+    "source": "USGS USMIN · https://energy.usgs.gov/arcgis/rest/services/Hosted/USMin_Prospect_and_mine_related_map_features/FeatureServer",
+    "license": "Public domain",
+    "landuse": "adit",
+    "coordinates": [
+      [47.535627, -116.072115],
+      [47.535074, -116.072454],
+      [47.534844, -116.07327],
+      [47.535074, -116.074087],
+      [47.535627, -116.074425],
+      [47.53618, -116.074087],
+      [47.536409, -116.07327],
+      [47.53618, -116.072454],
+      [47.535627, -116.072115]
+    ]
+  },
+  {
+    "source": "USGS USMIN · https://energy.usgs.gov/arcgis/rest/services/Hosted/USMin_Prospect_and_mine_related_map_features/FeatureServer",
+    "license": "Public domain",
+    "landuse": "adit",
+    "coordinates": [
+      [47.497897, -116.072352],
+      [47.497343, -116.07269],
+      [47.497114, -116.073507],
+      [47.497343, -116.074324],
+      [47.497897, -116.074662],
+      [47.49845, -116.074324],
+      [47.498679, -116.073507],
+      [47.49845, -116.07269],
+      [47.497897, -116.072352]
+    ]
+  },
+  {
+    "source": "USGS USMIN · https://energy.usgs.gov/arcgis/rest/services/Hosted/USMin_Prospect_and_mine_related_map_features/FeatureServer",
+    "license": "Public domain",
+    "landuse": "adit",
+    "coordinates": [
+      [47.505614, -116.078709],
+      [47.505061, -116.079048],
+      [47.504832, -116.079864],
+      [47.505061, -116.080681],
+      [47.505614, -116.081019],
+      [47.506168, -116.080681],
+      [47.506397, -116.079864],
+      [47.506168, -116.079048],
+      [47.505614, -116.078709]
+    ]
+  },
+  {
+    "source": "USGS USMIN · https://energy.usgs.gov/arcgis/rest/services/Hosted/USMin_Prospect_and_mine_related_map_features/FeatureServer",
+    "license": "Public domain",
+    "landuse": "adit",
+    "coordinates": [
+      [47.499293, -116.0722],
+      [47.498739, -116.072538],
+      [47.49851, -116.073355],
+      [47.498739, -116.074171],
+      [47.499293, -116.07451],
+      [47.499846, -116.074171],
+      [47.500075, -116.073355],
+      [47.499846, -116.072538],
+      [47.499293, -116.0722]
+    ]
+  },
+  {
+    "source": "USGS USMIN · https://energy.usgs.gov/arcgis/rest/services/Hosted/USMin_Prospect_and_mine_related_map_features/FeatureServer",
+    "license": "Public domain",
+    "landuse": "adit",
+    "coordinates": [
+      [47.527802, -116.072723],
+      [47.527249, -116.073061],
+      [47.52702, -116.073878],
+      [47.527249, -116.074695],
+      [47.527802, -116.075033],
+      [47.528355, -116.074695],
+      [47.528585, -116.073878],
+      [47.528355, -116.073061],
+      [47.527802, -116.072723]
+    ]
+  },
+  {
+    "source": "USGS USMIN · https://energy.usgs.gov/arcgis/rest/services/Hosted/USMin_Prospect_and_mine_related_map_features/FeatureServer",
+    "license": "Public domain",
+    "landuse": "adit",
+    "coordinates": [
+      [47.535086, -116.07264],
+      [47.534533, -116.072978],
+      [47.534303, -116.073795],
+      [47.534533, -116.074611],
+      [47.535086, -116.07495],
+      [47.535639, -116.074611],
+      [47.535868, -116.073795],
+      [47.535639, -116.072978],
+      [47.535086, -116.07264]
+    ]
+  },
+  {
+    "source": "USGS USMIN · https://energy.usgs.gov/arcgis/rest/services/Hosted/USMin_Prospect_and_mine_related_map_features/FeatureServer",
+    "license": "Public domain",
+    "landuse": "adit",
+    "coordinates": [
+      [47.494864, -116.110588],
+      [47.49431, -116.110927],
+      [47.494081, -116.111743],
+      [47.49431, -116.11256],
+      [47.494864, -116.112898],
+      [47.495417, -116.11256],
+      [47.495646, -116.111743],
+      [47.495417, -116.110927],
+      [47.494864, -116.110588]
+    ]
+  },
+  {
+    "source": "USGS USMIN · https://energy.usgs.gov/arcgis/rest/services/Hosted/USMin_Prospect_and_mine_related_map_features/FeatureServer",
+    "license": "Public domain",
+    "landuse": "adit",
+    "coordinates": [
+      [47.517717, -116.075295],
+      [47.517164, -116.075633],
+      [47.516935, -116.07645],
+      [47.517164, -116.077267],
+      [47.517717, -116.077605],
+      [47.518271, -116.077267],
+      [47.5185, -116.07645],
+      [47.518271, -116.075633],
+      [47.517717, -116.075295]
+    ]
+  },
+  {
+    "source": "USGS USMIN · https://energy.usgs.gov/arcgis/rest/services/Hosted/USMin_Prospect_and_mine_related_map_features/FeatureServer",
+    "license": "Public domain",
+    "landuse": "prospect pit",
+    "coordinates": [
+      [47.493709, -116.098469],
+      [47.493155, -116.098807],
+      [47.492926, -116.099624],
+      [47.493155, -116.100441],
+      [47.493709, -116.100779],
+      [47.494262, -116.100441],
+      [47.494491, -116.099624],
+      [47.494262, -116.098807],
+      [47.493709, -116.098469]
+    ]
+  },
+  {
+    "source": "USGS USMIN · https://energy.usgs.gov/arcgis/rest/services/Hosted/USMin_Prospect_and_mine_related_map_features/FeatureServer",
+    "license": "Public domain",
+    "landuse": "prospect pit",
+    "coordinates": [
+      [47.506506, -116.093298],
+      [47.505953, -116.093636],
+      [47.505723, -116.094453],
+      [47.505953, -116.09527],
+      [47.506506, -116.095608],
+      [47.507059, -116.09527],
+      [47.507288, -116.094453],
+      [47.507059, -116.093636],
+      [47.506506, -116.093298]
+    ]
+  },
+  {
+    "source": "USGS USMIN · https://energy.usgs.gov/arcgis/rest/services/Hosted/USMin_Prospect_and_mine_related_map_features/FeatureServer",
+    "license": "Public domain",
+    "landuse": "prospect pit",
+    "coordinates": [
+      [47.51643, -116.077029],
+      [47.515877, -116.077368],
+      [47.515647, -116.078184],
+      [47.515877, -116.079001],
+      [47.51643, -116.079339],
+      [47.516983, -116.079001],
+      [47.517212, -116.078184],
+      [47.516983, -116.077368],
+      [47.51643, -116.077029]
+    ]
+  },
+  {
+    "source": "USGS USMIN · https://energy.usgs.gov/arcgis/rest/services/Hosted/USMin_Prospect_and_mine_related_map_features/FeatureServer",
+    "license": "Public domain",
+    "landuse": "prospect pit",
+    "coordinates": [
+      [47.502716, -116.076149],
+      [47.502163, -116.076487],
+      [47.501934, -116.077304],
+      [47.502163, -116.078121],
+      [47.502716, -116.078459],
+      [47.503269, -116.078121],
+      [47.503499, -116.077304],
+      [47.503269, -116.076487],
+      [47.502716, -116.076149]
+    ]
+  },
+  {
+    "source": "USGS USMIN · https://energy.usgs.gov/arcgis/rest/services/Hosted/USMin_Prospect_and_mine_related_map_features/FeatureServer",
+    "license": "Public domain",
+    "landuse": "prospect pit",
+    "coordinates": [
+      [47.496209, -116.111578],
+      [47.495656, -116.111917],
+      [47.495426, -116.112733],
+      [47.495656, -116.11355],
+      [47.496209, -116.113888],
+      [47.496762, -116.11355],
+      [47.496991, -116.112733],
+      [47.496762, -116.111917],
+      [47.496209, -116.111578]
+    ]
+  },
+  {
+    "source": "USGS USMIN · https://energy.usgs.gov/arcgis/rest/services/Hosted/USMin_Prospect_and_mine_related_map_features/FeatureServer",
+    "license": "Public domain",
+    "landuse": "prospect pit",
+    "coordinates": [
+      [47.515987, -116.077964],
+      [47.515434, -116.078302],
+      [47.515205, -116.079119],
+      [47.515434, -116.079936],
+      [47.515987, -116.080274],
+      [47.51654, -116.079936],
+      [47.51677, -116.079119],
+      [47.51654, -116.078302],
+      [47.515987, -116.077964]
+    ]
+  },
+  {
+    "source": "USGS USMIN · https://energy.usgs.gov/arcgis/rest/services/Hosted/USMin_Prospect_and_mine_related_map_features/FeatureServer",
+    "license": "Public domain",
+    "landuse": "prospect pit",
+    "coordinates": [
+      [47.537721, -116.075216],
+      [47.537167, -116.075555],
+      [47.536938, -116.076371],
+      [47.537167, -116.077188],
+      [47.537721, -116.077526],
+      [47.538274, -116.077188],
+      [47.538503, -116.076371],
+      [47.538274, -116.075555],
+      [47.537721, -116.075216]
+    ]
+  },
+  {
+    "source": "USGS USMIN · https://energy.usgs.gov/arcgis/rest/services/Hosted/USMin_Prospect_and_mine_related_map_features/FeatureServer",
+    "license": "Public domain",
+    "landuse": "prospect pit",
+    "coordinates": [
+      [47.507517, -116.100759],
+      [47.506964, -116.101097],
+      [47.506735, -116.101914],
+      [47.506964, -116.102731],
+      [47.507517, -116.103069],
+      [47.50807, -116.102731],
+      [47.5083, -116.101914],
+      [47.50807, -116.101097],
+      [47.507517, -116.100759]
+    ]
+  },
+  {
+    "source": "USGS USMIN · https://energy.usgs.gov/arcgis/rest/services/Hosted/USMin_Prospect_and_mine_related_map_features/FeatureServer",
+    "license": "Public domain",
+    "landuse": "prospect pit",
+    "coordinates": [
+      [47.505656, -116.085603],
+      [47.505103, -116.085941],
+      [47.504874, -116.086758],
+      [47.505103, -116.087575],
+      [47.505656, -116.087913],
+      [47.50621, -116.087575],
+      [47.506439, -116.086758],
+      [47.50621, -116.085941],
+      [47.505656, -116.085603]
+    ]
+  },
+  {
+    "source": "USGS USMIN · https://energy.usgs.gov/arcgis/rest/services/Hosted/USMin_Prospect_and_mine_related_map_features/FeatureServer",
+    "license": "Public domain",
+    "landuse": "prospect pit",
+    "coordinates": [
+      [47.495079, -116.111147],
+      [47.494526, -116.111485],
+      [47.494297, -116.112302],
+      [47.494526, -116.113118],
+      [47.495079, -116.113457],
+      [47.495633, -116.113118],
+      [47.495862, -116.112302],
+      [47.495633, -116.111485],
+      [47.495079, -116.111147]
+    ]
+  },
+  {
+    "source": "USGS USMIN · https://energy.usgs.gov/arcgis/rest/services/Hosted/USMin_Prospect_and_mine_related_map_features/FeatureServer",
+    "license": "Public domain",
+    "landuse": "prospect pit",
+    "coordinates": [
+      [47.503099, -116.078165],
+      [47.502545, -116.078503],
+      [47.502316, -116.07932],
+      [47.502545, -116.080137],
+      [47.503099, -116.080475],
+      [47.503652, -116.080137],
+      [47.503881, -116.07932],
+      [47.503652, -116.078503],
+      [47.503099, -116.078165]
+    ]
+  },
+  {
+    "source": "USGS USMIN · https://energy.usgs.gov/arcgis/rest/services/Hosted/USMin_Prospect_and_mine_related_map_features/FeatureServer",
+    "license": "Public domain",
+    "landuse": "prospect pit",
+    "coordinates": [
+      [47.516502, -116.076825],
+      [47.515949, -116.077164],
+      [47.51572, -116.07798],
+      [47.515949, -116.078797],
+      [47.516502, -116.079135],
+      [47.517055, -116.078797],
+      [47.517285, -116.07798],
+      [47.517055, -116.077164],
+      [47.516502, -116.076825]
+    ]
+  },
+  {
+    "source": "USGS USMIN · https://energy.usgs.gov/arcgis/rest/services/Hosted/USMin_Prospect_and_mine_related_map_features/FeatureServer",
+    "license": "Public domain",
+    "landuse": "prospect pit",
+    "coordinates": [
+      [47.518628, -116.075623],
+      [47.518075, -116.075961],
+      [47.517846, -116.076778],
+      [47.518075, -116.077594],
+      [47.518628, -116.077933],
+      [47.519181, -116.077594],
+      [47.519411, -116.076778],
+      [47.519181, -116.075961],
+      [47.518628, -116.075623]
+    ]
+  },
+  {
+    "source": "USGS USMIN · https://energy.usgs.gov/arcgis/rest/services/Hosted/USMin_Prospect_and_mine_related_map_features/FeatureServer",
+    "license": "Public domain",
+    "landuse": "adit",
+    "coordinates": [
+      [47.510869, -116.141322],
+      [47.510315, -116.14166],
+      [47.510086, -116.142477],
+      [47.510315, -116.143294],
+      [47.510869, -116.143632],
+      [47.511422, -116.143294],
+      [47.511651, -116.142477],
+      [47.511422, -116.14166],
+      [47.510869, -116.141322]
+    ]
+  },
+  {
+    "source": "USGS USMIN · https://energy.usgs.gov/arcgis/rest/services/Hosted/USMin_Prospect_and_mine_related_map_features/FeatureServer",
+    "license": "Public domain",
+    "landuse": "adit",
+    "coordinates": [
+      [47.507153, -116.143778],
+      [47.5066, -116.144116],
+      [47.50637, -116.144933],
+      [47.5066, -116.145749],
+      [47.507153, -116.146088],
+      [47.507706, -116.145749],
+      [47.507935, -116.144933],
+      [47.507706, -116.144116],
+      [47.507153, -116.143778]
+    ]
+  },
+  {
+    "source": "USGS USMIN · https://energy.usgs.gov/arcgis/rest/services/Hosted/USMin_Prospect_and_mine_related_map_features/FeatureServer",
+    "license": "Public domain",
+    "landuse": "adit",
+    "coordinates": [
+      [47.507627, -116.139217],
+      [47.507074, -116.139556],
+      [47.506845, -116.140372],
+      [47.507074, -116.141189],
+      [47.507627, -116.141527],
+      [47.50818, -116.141189],
+      [47.50841, -116.140372],
+      [47.50818, -116.139556],
+      [47.507627, -116.139217]
+    ]
+  },
+  {
+    "source": "USGS USMIN · https://energy.usgs.gov/arcgis/rest/services/Hosted/USMin_Prospect_and_mine_related_map_features/FeatureServer",
+    "license": "Public domain",
+    "landuse": "adit",
+    "coordinates": [
+      [47.510044, -116.140841],
+      [47.50949, -116.14118],
+      [47.509261, -116.141996],
+      [47.50949, -116.142813],
+      [47.510044, -116.143151],
+      [47.510597, -116.142813],
+      [47.510826, -116.141996],
+      [47.510597, -116.14118],
+      [47.510044, -116.140841]
+    ]
+  },
+  {
+    "source": "USGS USMIN · https://energy.usgs.gov/arcgis/rest/services/Hosted/USMin_Prospect_and_mine_related_map_features/FeatureServer",
+    "license": "Public domain",
+    "landuse": "adit",
+    "coordinates": [
+      [47.511518, -116.14431],
+      [47.510965, -116.144649],
+      [47.510736, -116.145465],
+      [47.510965, -116.146282],
+      [47.511518, -116.14662],
+      [47.512072, -116.146282],
+      [47.512301, -116.145465],
+      [47.512072, -116.144649],
+      [47.511518, -116.14431]
+    ]
+  },
+  {
+    "source": "USGS USMIN · https://energy.usgs.gov/arcgis/rest/services/Hosted/USMin_Prospect_and_mine_related_map_features/FeatureServer",
+    "license": "Public domain",
+    "landuse": "adit",
+    "coordinates": [
+      [47.51057, -116.143862],
+      [47.510017, -116.1442],
+      [47.509787, -116.145017],
+      [47.510017, -116.145834],
+      [47.51057, -116.146172],
+      [47.511123, -116.145834],
+      [47.511352, -116.145017],
+      [47.511123, -116.1442],
+      [47.51057, -116.143862]
+    ]
+  },
+  {
+    "source": "USGS USMIN · https://energy.usgs.gov/arcgis/rest/services/Hosted/USMin_Prospect_and_mine_related_map_features/FeatureServer",
+    "license": "Public domain",
+    "landuse": "adit",
+    "coordinates": [
+      [47.508543, -116.142232],
+      [47.50799, -116.14257],
+      [47.507761, -116.143387],
+      [47.50799, -116.144203],
+      [47.508543, -116.144542],
+      [47.509096, -116.144203],
+      [47.509326, -116.143387],
+      [47.509096, -116.14257],
+      [47.508543, -116.142232]
+    ]
+  },
+  {
+    "source": "USGS USMIN · https://energy.usgs.gov/arcgis/rest/services/Hosted/USMin_Prospect_and_mine_related_map_features/FeatureServer",
+    "license": "Public domain",
+    "landuse": "adit",
+    "coordinates": [
+      [47.505527, -116.132234],
+      [47.504974, -116.132572],
+      [47.504745, -116.133389],
+      [47.504974, -116.134205],
+      [47.505527, -116.134544],
+      [47.506081, -116.134205],
+      [47.50631, -116.133389],
+      [47.506081, -116.132572],
+      [47.505527, -116.132234]
+    ]
+  },
+  {
+    "source": "USGS USMIN · https://energy.usgs.gov/arcgis/rest/services/Hosted/USMin_Prospect_and_mine_related_map_features/FeatureServer",
+    "license": "Public domain",
+    "landuse": "adit",
+    "coordinates": [
+      [47.510823, -116.140289],
+      [47.51027, -116.140627],
+      [47.510041, -116.141444],
+      [47.51027, -116.142261],
+      [47.510823, -116.142599],
+      [47.511377, -116.142261],
+      [47.511606, -116.141444],
+      [47.511377, -116.140627],
+      [47.510823, -116.140289]
+    ]
+  },
+  {
+    "source": "USGS USMIN · https://energy.usgs.gov/arcgis/rest/services/Hosted/USMin_Prospect_and_mine_related_map_features/FeatureServer",
+    "license": "Public domain",
+    "landuse": "prospect pit",
+    "coordinates": [
+      [47.492634, -116.123433],
+      [47.492081, -116.123772],
+      [47.491852, -116.124588],
+      [47.492081, -116.125405],
+      [47.492634, -116.125743],
+      [47.493187, -116.125405],
+      [47.493417, -116.124588],
+      [47.493187, -116.123772],
+      [47.492634, -116.123433]
+    ]
+  },
+  {
+    "source": "USGS USMIN · https://energy.usgs.gov/arcgis/rest/services/Hosted/USMin_Prospect_and_mine_related_map_features/FeatureServer",
+    "license": "Public domain",
+    "landuse": "prospect pit",
+    "coordinates": [
+      [47.492872, -116.132892],
+      [47.492319, -116.13323],
+      [47.49209, -116.134047],
+      [47.492319, -116.134864],
+      [47.492872, -116.135202],
+      [47.493425, -116.134864],
+      [47.493655, -116.134047],
+      [47.493425, -116.13323],
+      [47.492872, -116.132892]
+    ]
+  },
+  {
+    "source": "USGS USMIN · https://energy.usgs.gov/arcgis/rest/services/Hosted/USMin_Prospect_and_mine_related_map_features/FeatureServer",
+    "license": "Public domain",
+    "landuse": "prospect pit",
+    "coordinates": [
+      [47.487915, -116.138682],
+      [47.487361, -116.13902],
+      [47.487132, -116.139837],
+      [47.487361, -116.140654],
+      [47.487915, -116.140992],
+      [47.488468, -116.140654],
+      [47.488697, -116.139837],
+      [47.488468, -116.13902],
+      [47.487915, -116.138682]
+    ]
+  },
+  {
+    "source": "USGS USMIN · https://energy.usgs.gov/arcgis/rest/services/Hosted/USMin_Prospect_and_mine_related_map_features/FeatureServer",
+    "license": "Public domain",
+    "landuse": "mine shaft",
+    "coordinates": [
+      [47.510677, -116.14339],
+      [47.510124, -116.143728],
+      [47.509895, -116.144545],
+      [47.510124, -116.145362],
+      [47.510677, -116.1457],
+      [47.511231, -116.145362],
+      [47.51146, -116.144545],
+      [47.511231, -116.143728],
+      [47.510677, -116.14339]
+    ]
+  },
+  {
+    "source": "USGS USMIN · https://energy.usgs.gov/arcgis/rest/services/Hosted/USMin_Prospect_and_mine_related_map_features/FeatureServer",
+    "license": "Public domain",
+    "landuse": "prospect pit",
+    "coordinates": [
+      [47.511042, -116.143999],
+      [47.510489, -116.144337],
+      [47.51026, -116.145154],
+      [47.510489, -116.14597],
+      [47.511042, -116.146309],
+      [47.511595, -116.14597],
+      [47.511825, -116.145154],
+      [47.511595, -116.144337],
+      [47.511042, -116.143999]
+    ]
+  },
+  {
+    "source": "USGS USMIN · https://energy.usgs.gov/arcgis/rest/services/Hosted/USMin_Prospect_and_mine_related_map_features/FeatureServer",
+    "license": "Public domain",
+    "landuse": "adit",
+    "coordinates": [
+      [47.485508, -116.183527],
+      [47.484954, -116.183865],
+      [47.484725, -116.184682],
+      [47.484954, -116.185498],
+      [47.485508, -116.185837],
+      [47.486061, -116.185498],
+      [47.48629, -116.184682],
+      [47.486061, -116.183865],
+      [47.485508, -116.183527]
+    ]
+  },
+  {
+    "source": "USGS USMIN · https://energy.usgs.gov/arcgis/rest/services/Hosted/USMin_Prospect_and_mine_related_map_features/FeatureServer",
+    "license": "Public domain",
+    "landuse": "adit",
+    "coordinates": [
+      [47.47942, -116.167516],
+      [47.478866, -116.167855],
+      [47.478637, -116.168671],
+      [47.478866, -116.169488],
+      [47.47942, -116.169826],
+      [47.479973, -116.169488],
+      [47.480202, -116.168671],
+      [47.479973, -116.167855],
+      [47.47942, -116.167516]
+    ]
+  },
+  {
+    "source": "USGS USMIN · https://energy.usgs.gov/arcgis/rest/services/Hosted/USMin_Prospect_and_mine_related_map_features/FeatureServer",
+    "license": "Public domain",
+    "landuse": "adit",
+    "coordinates": [
+      [47.479433, -116.161692],
+      [47.47888, -116.16203],
+      [47.478651, -116.162847],
+      [47.47888, -116.163663],
+      [47.479433, -116.164002],
+      [47.479986, -116.163663],
+      [47.480216, -116.162847],
+      [47.479986, -116.16203],
+      [47.479433, -116.161692]
+    ]
+  },
+  {
+    "source": "USGS USMIN · https://energy.usgs.gov/arcgis/rest/services/Hosted/USMin_Prospect_and_mine_related_map_features/FeatureServer",
+    "license": "Public domain",
+    "landuse": "adit",
+    "coordinates": [
+      [47.483985, -116.177197],
+      [47.483431, -116.177536],
+      [47.483202, -116.178352],
+      [47.483431, -116.179169],
+      [47.483985, -116.179507],
+      [47.484538, -116.179169],
+      [47.484767, -116.178352],
+      [47.484538, -116.177536],
+      [47.483985, -116.177197]
+    ]
+  },
+  {
+    "source": "USGS USMIN · https://energy.usgs.gov/arcgis/rest/services/Hosted/USMin_Prospect_and_mine_related_map_features/FeatureServer",
+    "license": "Public domain",
+    "landuse": "adit",
+    "coordinates": [
+      [47.479703, -116.162676],
+      [47.479149, -116.163014],
+      [47.47892, -116.163831],
+      [47.479149, -116.164648],
+      [47.479703, -116.164986],
+      [47.480256, -116.164648],
+      [47.480485, -116.163831],
+      [47.480256, -116.163014],
+      [47.479703, -116.162676]
+    ]
+  },
+  {
+    "source": "USGS USMIN · https://energy.usgs.gov/arcgis/rest/services/Hosted/USMin_Prospect_and_mine_related_map_features/FeatureServer",
+    "license": "Public domain",
+    "landuse": "adit",
+    "coordinates": [
+      [47.475319, -116.182232],
+      [47.474765, -116.182571],
+      [47.474536, -116.183387],
+      [47.474765, -116.184204],
+      [47.475319, -116.184542],
+      [47.475872, -116.184204],
+      [47.476101, -116.183387],
+      [47.475872, -116.182571],
+      [47.475319, -116.182232]
+    ]
+  },
+  {
+    "source": "USGS USMIN · https://energy.usgs.gov/arcgis/rest/services/Hosted/USMin_Prospect_and_mine_related_map_features/FeatureServer",
+    "license": "Public domain",
+    "landuse": "prospect pit",
+    "coordinates": [
+      [47.480876, -116.183685],
+      [47.480322, -116.184024],
+      [47.480093, -116.18484],
+      [47.480322, -116.185657],
+      [47.480876, -116.185995],
+      [47.481429, -116.185657],
+      [47.481658, -116.18484],
+      [47.481429, -116.184024],
+      [47.480876, -116.183685]
+    ]
+  },
+  {
+    "source": "USGS USMIN · https://energy.usgs.gov/arcgis/rest/services/Hosted/USMin_Prospect_and_mine_related_map_features/FeatureServer",
+    "license": "Public domain",
+    "landuse": "prospect pit",
+    "coordinates": [
+      [47.489476, -116.179164],
+      [47.488922, -116.179503],
+      [47.488693, -116.180319],
+      [47.488922, -116.181136],
+      [47.489476, -116.181474],
+      [47.490029, -116.181136],
+      [47.490258, -116.180319],
+      [47.490029, -116.179503],
+      [47.489476, -116.179164]
+    ]
+  },
+  {
+    "source": "USGS USMIN · https://energy.usgs.gov/arcgis/rest/services/Hosted/USMin_Prospect_and_mine_related_map_features/FeatureServer",
+    "license": "Public domain",
+    "landuse": "prospect pit",
+    "coordinates": [
+      [47.487763, -116.18263],
+      [47.48721, -116.182968],
+      [47.486981, -116.183785],
+      [47.48721, -116.184601],
+      [47.487763, -116.18494],
+      [47.488317, -116.184601],
+      [47.488546, -116.183785],
+      [47.488317, -116.182968],
+      [47.487763, -116.18263]
+    ]
+  },
+  {
+    "source": "USGS USMIN · https://energy.usgs.gov/arcgis/rest/services/Hosted/USMin_Prospect_and_mine_related_map_features/FeatureServer",
+    "license": "Public domain",
+    "landuse": "prospect pit",
+    "coordinates": [
+      [47.47948, -116.176071],
+      [47.478926, -116.176409],
+      [47.478697, -116.177226],
+      [47.478926, -116.178043],
+      [47.47948, -116.178381],
+      [47.480033, -116.178043],
+      [47.480262, -116.177226],
+      [47.480033, -116.176409],
+      [47.47948, -116.176071]
+    ]
+  },
+  {
+    "source": "USGS USMIN · https://energy.usgs.gov/arcgis/rest/services/Hosted/USMin_Prospect_and_mine_related_map_features/FeatureServer",
+    "license": "Public domain",
+    "landuse": "prospect pit",
+    "coordinates": [
+      [47.486361, -116.181281],
+      [47.485808, -116.18162],
+      [47.485579, -116.182436],
+      [47.485808, -116.183253],
+      [47.486361, -116.183591],
+      [47.486914, -116.183253],
+      [47.487144, -116.182436],
+      [47.486914, -116.18162],
+      [47.486361, -116.181281]
+    ]
+  },
+  {
+    "source": "USGS USMIN · https://energy.usgs.gov/arcgis/rest/services/Hosted/USMin_Prospect_and_mine_related_map_features/FeatureServer",
+    "license": "Public domain",
+    "landuse": "prospect pit",
+    "coordinates": [
+      [47.478956, -116.174596],
+      [47.478403, -116.174934],
+      [47.478174, -116.175751],
+      [47.478403, -116.176568],
+      [47.478956, -116.176906],
+      [47.479509, -116.176568],
+      [47.479739, -116.175751],
+      [47.479509, -116.174934],
+      [47.478956, -116.174596]
+    ]
+  },
+  {
+    "source": "USGS USMIN · https://energy.usgs.gov/arcgis/rest/services/Hosted/USMin_Prospect_and_mine_related_map_features/FeatureServer",
+    "license": "Public domain",
+    "landuse": "prospect pit",
+    "coordinates": [
+      [47.481462, -116.172105],
+      [47.480909, -116.172444],
+      [47.48068, -116.17326],
+      [47.480909, -116.174077],
+      [47.481462, -116.174415],
+      [47.482016, -116.174077],
+      [47.482245, -116.17326],
+      [47.482016, -116.172444],
+      [47.481462, -116.172105]
+    ]
+  },
+  {
+    "source": "USGS USMIN · https://energy.usgs.gov/arcgis/rest/services/Hosted/USMin_Prospect_and_mine_related_map_features/FeatureServer",
+    "license": "Public domain",
+    "landuse": "prospect pit",
+    "coordinates": [
+      [47.487696, -116.187727],
+      [47.487143, -116.188065],
+      [47.486913, -116.188882],
+      [47.487143, -116.189698],
+      [47.487696, -116.190037],
+      [47.488249, -116.189698],
+      [47.488478, -116.188882],
+      [47.488249, -116.188065],
+      [47.487696, -116.187727]
+    ]
+  },
+  {
+    "source": "USGS USMIN · https://energy.usgs.gov/arcgis/rest/services/Hosted/USMin_Prospect_and_mine_related_map_features/FeatureServer",
+    "license": "Public domain",
+    "landuse": "adit",
+    "coordinates": [
+      [47.479556, -116.164276],
+      [47.479003, -116.164614],
+      [47.478774, -116.165431],
+      [47.479003, -116.166247],
+      [47.479556, -116.166586],
+      [47.48011, -116.166247],
+      [47.480339, -116.165431],
+      [47.48011, -116.164614],
+      [47.479556, -116.164276]
+    ]
+  },
+  {
+    "source": "USGS USMIN · https://energy.usgs.gov/arcgis/rest/services/Hosted/USMin_Prospect_and_mine_related_map_features/FeatureServer",
+    "license": "Public domain",
+    "landuse": "prospect pit",
+    "coordinates": [
+      [47.495773, -116.182252],
+      [47.495219, -116.18259],
+      [47.49499, -116.183407],
+      [47.495219, -116.184224],
+      [47.495773, -116.184562],
+      [47.496326, -116.184224],
+      [47.496555, -116.183407],
+      [47.496326, -116.18259],
+      [47.495773, -116.182252]
+    ]
+  },
+  {
+    "source": "USGS USMIN · https://energy.usgs.gov/arcgis/rest/services/Hosted/USMin_Prospect_and_mine_related_map_features/FeatureServer",
+    "license": "Public domain",
+    "landuse": "prospect pit",
+    "coordinates": [
+      [47.508797, -116.108188],
+      [47.508244, -116.108526],
+      [47.508015, -116.109343],
+      [47.508244, -116.110159],
+      [47.508797, -116.110498],
+      [47.509351, -116.110159],
+      [47.50958, -116.109343],
+      [47.509351, -116.108526],
+      [47.508797, -116.108188]
+    ]
+  },
+  {
+    "source": "USGS USMIN · https://energy.usgs.gov/arcgis/rest/services/Hosted/USMin_Prospect_and_mine_related_map_features/FeatureServer",
+    "license": "Public domain",
+    "landuse": "prospect pit",
+    "coordinates": [
+      [47.497865, -116.146695],
+      [47.497312, -116.147033],
+      [47.497082, -116.14785],
+      [47.497312, -116.148667],
+      [47.497865, -116.149005],
+      [47.498418, -116.148667],
+      [47.498647, -116.14785],
+      [47.498418, -116.147033],
+      [47.497865, -116.146695]
+    ]
+  },
+  {
+    "source": "USGS USMIN · https://energy.usgs.gov/arcgis/rest/services/Hosted/USMin_Prospect_and_mine_related_map_features/FeatureServer",
+    "license": "Public domain",
+    "landuse": "prospect pit",
+    "coordinates": [
+      [47.501125, -116.14194],
+      [47.500572, -116.142278],
+      [47.500342, -116.143095],
+      [47.500572, -116.143911],
+      [47.501125, -116.14425],
+      [47.501678, -116.143911],
+      [47.501907, -116.143095],
+      [47.501678, -116.142278],
+      [47.501125, -116.14194]
+    ]
+  },
+  {
+    "source": "USGS USMIN · https://energy.usgs.gov/arcgis/rest/services/Hosted/USMin_Prospect_and_mine_related_map_features/FeatureServer",
+    "license": "Public domain",
+    "landuse": "prospect pit",
+    "coordinates": [
+      [47.508082, -116.135878],
+      [47.507529, -116.136217],
+      [47.507299, -116.137033],
+      [47.507529, -116.13785],
+      [47.508082, -116.138188],
+      [47.508635, -116.13785],
+      [47.508864, -116.137033],
+      [47.508635, -116.136217],
+      [47.508082, -116.135878]
+    ]
+  },
+  {
+    "source": "USGS USMIN · https://energy.usgs.gov/arcgis/rest/services/Hosted/USMin_Prospect_and_mine_related_map_features/FeatureServer",
+    "license": "Public domain",
+    "landuse": "prospect pit",
+    "coordinates": [
+      [47.495847, -116.185381],
+      [47.495294, -116.185719],
+      [47.495064, -116.186536],
+      [47.495294, -116.187353],
+      [47.495847, -116.187691],
+      [47.4964, -116.187353],
+      [47.496629, -116.186536],
+      [47.4964, -116.185719],
+      [47.495847, -116.185381]
+    ]
+  },
+  {
+    "source": "USGS USMIN · https://energy.usgs.gov/arcgis/rest/services/Hosted/USMin_Prospect_and_mine_related_map_features/FeatureServer",
+    "license": "Public domain",
+    "landuse": "prospect pit",
+    "coordinates": [
+      [47.510853, -116.140601],
+      [47.5103, -116.140939],
+      [47.51007, -116.141756],
+      [47.5103, -116.142572],
+      [47.510853, -116.142911],
+      [47.511406, -116.142572],
+      [47.511635, -116.141756],
+      [47.511406, -116.140939],
+      [47.510853, -116.140601]
+    ]
+  },
+  {
+    "source": "USGS USMIN · https://energy.usgs.gov/arcgis/rest/services/Hosted/USMin_Prospect_and_mine_related_map_features/FeatureServer",
+    "license": "Public domain",
+    "landuse": "adit",
+    "coordinates": [
+      [47.494549, -116.109916],
+      [47.493996, -116.110255],
+      [47.493767, -116.111071],
+      [47.493996, -116.111888],
+      [47.494549, -116.112226],
+      [47.495103, -116.111888],
+      [47.495332, -116.111071],
+      [47.495103, -116.110255],
+      [47.494549, -116.109916]
+    ]
+  },
+  {
+    "source": "USGS USMIN · https://energy.usgs.gov/arcgis/rest/services/Hosted/USMin_Prospect_and_mine_related_map_features/FeatureServer",
+    "license": "Public domain",
+    "landuse": "adit",
+    "coordinates": [
+      [47.510669, -116.142792],
+      [47.510115, -116.143131],
+      [47.509886, -116.143947],
+      [47.510115, -116.144764],
+      [47.510669, -116.145102],
+      [47.511222, -116.144764],
+      [47.511451, -116.143947],
+      [47.511222, -116.143131],
+      [47.510669, -116.142792]
+    ]
+  },
+  {
+    "source": "USGS USMIN · https://energy.usgs.gov/arcgis/rest/services/Hosted/USMin_Prospect_and_mine_related_map_features/FeatureServer",
+    "license": "Public domain",
+    "landuse": "prospect pit",
+    "coordinates": [
+      [47.50793, -116.135947],
+      [47.507377, -116.136286],
+      [47.507148, -116.137102],
+      [47.507377, -116.137919],
+      [47.50793, -116.138257],
+      [47.508484, -116.137919],
+      [47.508713, -116.137102],
+      [47.508484, -116.136286],
+      [47.50793, -116.135947]
+    ]
+  },
+  {
+    "source": "USGS USMIN · https://energy.usgs.gov/arcgis/rest/services/Hosted/USMin_Prospect_and_mine_related_map_features/FeatureServer",
+    "license": "Public domain",
+    "landuse": "prospect pit",
+    "coordinates": [
+      [47.506887, -116.143652],
+      [47.506333, -116.143991],
+      [47.506104, -116.144807],
+      [47.506333, -116.145624],
+      [47.506887, -116.145962],
+      [47.50744, -116.145624],
+      [47.507669, -116.144807],
+      [47.50744, -116.143991],
+      [47.506887, -116.143652]
+    ]
+  },
+  {
+    "source": "USGS USMIN · https://energy.usgs.gov/arcgis/rest/services/Hosted/USMin_Prospect_and_mine_related_map_features/FeatureServer",
+    "license": "Public domain",
+    "landuse": "prospect pit",
+    "coordinates": [
+      [47.508918, -116.10817],
+      [47.508364, -116.108508],
+      [47.508135, -116.109325],
+      [47.508364, -116.110141],
+      [47.508918, -116.11048],
+      [47.509471, -116.110141],
+      [47.5097, -116.109325],
+      [47.509471, -116.108508],
+      [47.508918, -116.10817]
+    ]
+  },
+  {
+    "source": "USGS USMIN · https://energy.usgs.gov/arcgis/rest/services/Hosted/USMin_Prospect_and_mine_related_map_features/FeatureServer",
+    "license": "Public domain",
+    "landuse": "prospect pit",
+    "coordinates": [
+      [47.4996, -116.116052],
+      [47.499046, -116.116391],
+      [47.498817, -116.117207],
+      [47.499046, -116.118024],
+      [47.4996, -116.118362],
+      [47.500153, -116.118024],
+      [47.500382, -116.117207],
+      [47.500153, -116.116391],
+      [47.4996, -116.116052]
+    ]
+  },
+  {
+    "source": "USGS USMIN · https://energy.usgs.gov/arcgis/rest/services/Hosted/USMin_Prospect_and_mine_related_map_features/FeatureServer",
+    "license": "Public domain",
+    "landuse": "prospect pit",
+    "coordinates": [
+      [47.505337, -116.085921],
+      [47.504784, -116.08626],
+      [47.504554, -116.087076],
+      [47.504784, -116.087893],
+      [47.505337, -116.088231],
+      [47.50589, -116.087893],
+      [47.506119, -116.087076],
+      [47.50589, -116.08626],
+      [47.505337, -116.085921]
+    ]
+  },
+  {
+    "source": "USGS USMIN · https://energy.usgs.gov/arcgis/rest/services/Hosted/USMin_Prospect_and_mine_related_map_features/FeatureServer",
+    "license": "Public domain",
+    "landuse": "prospect pit",
+    "coordinates": [
+      [47.506174, -116.110775],
+      [47.505621, -116.111114],
+      [47.505391, -116.11193],
+      [47.505621, -116.112747],
+      [47.506174, -116.113085],
+      [47.506727, -116.112747],
+      [47.506956, -116.11193],
+      [47.506727, -116.111114],
+      [47.506174, -116.110775]
+    ]
+  },
+  {
+    "source": "USGS USMIN · https://energy.usgs.gov/arcgis/rest/services/Hosted/USMin_Prospect_and_mine_related_map_features/FeatureServer",
+    "license": "Public domain",
+    "landuse": "prospect pit",
+    "coordinates": [
+      [47.501503, -116.074789],
+      [47.50095, -116.075127],
+      [47.500721, -116.075944],
+      [47.50095, -116.07676],
+      [47.501503, -116.077099],
+      [47.502056, -116.07676],
+      [47.502286, -116.075944],
+      [47.502056, -116.075127],
+      [47.501503, -116.074789]
+    ]
+  },
+  {
+    "source": "USGS USMIN · https://energy.usgs.gov/arcgis/rest/services/Hosted/USMin_Prospect_and_mine_related_map_features/FeatureServer",
+    "license": "Public domain",
+    "landuse": "prospect pit",
+    "coordinates": [
+      [47.497884, -116.071871],
+      [47.497331, -116.072209],
+      [47.497102, -116.073026],
+      [47.497331, -116.073843],
+      [47.497884, -116.074181],
+      [47.498438, -116.073843],
+      [47.498667, -116.073026],
+      [47.498438, -116.072209],
+      [47.497884, -116.071871]
+    ]
+  },
+  {
+    "source": "USGS USMIN · https://energy.usgs.gov/arcgis/rest/services/Hosted/USMin_Prospect_and_mine_related_map_features/FeatureServer",
+    "license": "Public domain",
+    "landuse": "prospect pit",
+    "coordinates": [
+      [47.50468, -116.082417],
+      [47.504127, -116.082755],
+      [47.503898, -116.083572],
+      [47.504127, -116.084388],
+      [47.50468, -116.084727],
+      [47.505233, -116.084388],
+      [47.505463, -116.083572],
+      [47.505233, -116.082755],
+      [47.50468, -116.082417]
+    ]
+  },
+  {
+    "source": "USGS USMIN · https://energy.usgs.gov/arcgis/rest/services/Hosted/USMin_Prospect_and_mine_related_map_features/FeatureServer",
+    "license": "Public domain",
+    "landuse": "adit",
+    "coordinates": [
+      [47.535513, -116.072343],
+      [47.53496, -116.072681],
+      [47.53473, -116.073498],
+      [47.53496, -116.074315],
+      [47.535513, -116.074653],
+      [47.536066, -116.074315],
+      [47.536295, -116.073498],
+      [47.536066, -116.072681],
+      [47.535513, -116.072343]
+    ]
+  },
+  {
+    "source": "USGS USMIN · https://energy.usgs.gov/arcgis/rest/services/Hosted/USMin_Prospect_and_mine_related_map_features/FeatureServer",
+    "license": "Public domain",
+    "landuse": "prospect pit",
+    "coordinates": [
+      [47.537424, -116.077815],
+      [47.536871, -116.078153],
+      [47.536642, -116.07897],
+      [47.536871, -116.079787],
+      [47.537424, -116.080125],
+      [47.537977, -116.079787],
+      [47.538207, -116.07897],
+      [47.537977, -116.078153],
+      [47.537424, -116.077815]
+    ]
+  },
+  {
+    "source": "USGS USMIN · https://energy.usgs.gov/arcgis/rest/services/Hosted/USMin_Prospect_and_mine_related_map_features/FeatureServer",
+    "license": "Public domain",
+    "landuse": "adit",
+    "coordinates": [
+      [47.509181, -116.140481],
+      [47.508628, -116.14082],
+      [47.508399, -116.141636],
+      [47.508628, -116.142453],
+      [47.509181, -116.142791],
+      [47.509735, -116.142453],
+      [47.509964, -116.141636],
+      [47.509735, -116.14082],
+      [47.509181, -116.140481]
+    ]
+  },
+  {
+    "source": "USGS USMIN · https://energy.usgs.gov/arcgis/rest/services/Hosted/USMin_Prospect_and_mine_related_map_features/FeatureServer",
+    "license": "Public domain",
+    "landuse": "adit",
+    "coordinates": [
+      [47.505723, -116.078173],
+      [47.50517, -116.078512],
+      [47.50494, -116.079328],
+      [47.50517, -116.080145],
+      [47.505723, -116.080483],
+      [47.506276, -116.080145],
+      [47.506505, -116.079328],
+      [47.506276, -116.078512],
+      [47.505723, -116.078173]
+    ]
+  },
+  {
+    "source": "USGS USMIN · https://energy.usgs.gov/arcgis/rest/services/Hosted/USMin_Prospect_and_mine_related_map_features/FeatureServer",
+    "license": "Public domain",
+    "landuse": "prospect pit",
+    "coordinates": [
+      [47.495036, -116.105381],
+      [47.494483, -116.10572],
+      [47.494253, -116.106536],
+      [47.494483, -116.107353],
+      [47.495036, -116.107691],
+      [47.495589, -116.107353],
+      [47.495818, -116.106536],
+      [47.495589, -116.10572],
+      [47.495036, -116.105381]
+    ]
+  },
+  {
+    "source": "USGS USMIN · https://energy.usgs.gov/arcgis/rest/services/Hosted/USMin_Prospect_and_mine_related_map_features/FeatureServer",
+    "license": "Public domain",
+    "landuse": "prospect pit",
+    "coordinates": [
+      [47.506908, -116.093331],
+      [47.506355, -116.093669],
+      [47.506126, -116.094486],
+      [47.506355, -116.095303],
+      [47.506908, -116.095641],
+      [47.507462, -116.095303],
+      [47.507691, -116.094486],
+      [47.507462, -116.093669],
+      [47.506908, -116.093331]
+    ]
+  },
+  {
+    "source": "USGS USMIN · https://energy.usgs.gov/arcgis/rest/services/Hosted/USMin_Prospect_and_mine_related_map_features/FeatureServer",
+    "license": "Public domain",
+    "landuse": "prospect pit",
+    "coordinates": [
+      [47.500943, -116.141993],
+      [47.500389, -116.142331],
+      [47.50016, -116.143148],
+      [47.500389, -116.143964],
+      [47.500943, -116.144303],
+      [47.501496, -116.143964],
+      [47.501725, -116.143148],
+      [47.501496, -116.142331],
+      [47.500943, -116.141993]
+    ]
+  },
+  {
+    "source": "USGS USMIN · https://energy.usgs.gov/arcgis/rest/services/Hosted/USMin_Prospect_and_mine_related_map_features/FeatureServer",
+    "license": "Public domain",
+    "landuse": "prospect pit",
+    "coordinates": [
+      [47.527859, -116.072532],
+      [47.527306, -116.07287],
+      [47.527077, -116.073687],
+      [47.527306, -116.074503],
+      [47.527859, -116.074842],
+      [47.528413, -116.074503],
+      [47.528642, -116.073687],
+      [47.528413, -116.07287],
+      [47.527859, -116.072532]
+    ]
+  },
+  {
+    "source": "USGS USMIN · https://energy.usgs.gov/arcgis/rest/services/Hosted/USMin_Prospect_and_mine_related_map_features/FeatureServer",
+    "license": "Public domain",
+    "landuse": "adit",
+    "coordinates": [
+      [47.484192, -116.177055],
+      [47.483638, -116.177393],
+      [47.483409, -116.17821],
+      [47.483638, -116.179026],
+      [47.484192, -116.179365],
+      [47.484745, -116.179026],
+      [47.484974, -116.17821],
+      [47.484745, -116.177393],
+      [47.484192, -116.177055]
+    ]
+  },
+  {
+    "source": "USGS USMIN · https://energy.usgs.gov/arcgis/rest/services/Hosted/USMin_Prospect_and_mine_related_map_features/FeatureServer",
+    "license": "Public domain",
+    "landuse": "prospect pit",
+    "coordinates": [
+      [47.502435, -116.075234],
+      [47.501881, -116.075573],
+      [47.501652, -116.076389],
+      [47.501881, -116.077206],
+      [47.502435, -116.077544],
+      [47.502988, -116.077206],
+      [47.503217, -116.076389],
+      [47.502988, -116.075573],
+      [47.502435, -116.075234]
+    ]
+  },
+  {
+    "source": "USGS USMIN · https://energy.usgs.gov/arcgis/rest/services/Hosted/USMin_Prospect_and_mine_related_map_features/FeatureServer",
+    "license": "Public domain",
+    "landuse": "prospect pit",
+    "coordinates": [
+      [47.544042, -116.081451],
+      [47.543488, -116.08179],
+      [47.543259, -116.082606],
+      [47.543488, -116.083423],
+      [47.544042, -116.083761],
+      [47.544595, -116.083423],
+      [47.544824, -116.082606],
+      [47.544595, -116.08179],
+      [47.544042, -116.081451]
+    ]
+  },
+  {
+    "source": "USGS USMIN · https://energy.usgs.gov/arcgis/rest/services/Hosted/USMin_Prospect_and_mine_related_map_features/FeatureServer",
+    "license": "Public domain",
+    "landuse": "prospect pit",
+    "coordinates": [
+      [47.502758, -116.074503],
+      [47.502205, -116.074841],
+      [47.501976, -116.075658],
+      [47.502205, -116.076475],
+      [47.502758, -116.076813],
+      [47.503312, -116.076475],
+      [47.503541, -116.075658],
+      [47.503312, -116.074841],
+      [47.502758, -116.074503]
+    ]
+  },
+  {
+    "source": "USGS USMIN · https://energy.usgs.gov/arcgis/rest/services/Hosted/USMin_Prospect_and_mine_related_map_features/FeatureServer",
+    "license": "Public domain",
+    "landuse": "prospect pit",
+    "coordinates": [
+      [47.537549, -116.077487],
+      [47.536995, -116.077825],
+      [47.536766, -116.078642],
+      [47.536995, -116.079458],
+      [47.537549, -116.079797],
+      [47.538102, -116.079458],
+      [47.538331, -116.078642],
+      [47.538102, -116.077825],
+      [47.537549, -116.077487]
+    ]
+  },
+  {
+    "source": "USGS USMIN · https://energy.usgs.gov/arcgis/rest/services/Hosted/USMin_Prospect_and_mine_related_map_features/FeatureServer",
+    "license": "Public domain",
+    "landuse": "prospect pit",
+    "coordinates": [
+      [47.53846, -116.075148],
+      [47.537907, -116.075486],
+      [47.537678, -116.076303],
+      [47.537907, -116.077119],
+      [47.53846, -116.077458],
+      [47.539014, -116.077119],
+      [47.539243, -116.076303],
+      [47.539014, -116.075486],
+      [47.53846, -116.075148]
+    ]
+  },
+  {
+    "source": "USGS USMIN · https://energy.usgs.gov/arcgis/rest/services/Hosted/USMin_Prospect_and_mine_related_map_features/FeatureServer",
+    "license": "Public domain",
+    "landuse": "prospect pit",
+    "coordinates": [
+      [47.516655, -116.07655],
+      [47.516102, -116.076888],
+      [47.515873, -116.077705],
+      [47.516102, -116.078521],
+      [47.516655, -116.07886],
+      [47.517209, -116.078521],
+      [47.517438, -116.077705],
+      [47.517209, -116.076888],
+      [47.516655, -116.07655]
+    ]
+  },
+  {
+    "source": "USGS USMIN · https://energy.usgs.gov/arcgis/rest/services/Hosted/USMin_Prospect_and_mine_related_map_features/FeatureServer",
+    "license": "Public domain",
+    "landuse": "prospect pit",
+    "coordinates": [
+      [47.501323, -116.074876],
+      [47.50077, -116.075214],
+      [47.500541, -116.076031],
+      [47.50077, -116.076847],
+      [47.501323, -116.077186],
+      [47.501877, -116.076847],
+      [47.502106, -116.076031],
+      [47.501877, -116.075214],
+      [47.501323, -116.074876]
+    ]
+  },
+  {
+    "source": "USGS USMIN · https://energy.usgs.gov/arcgis/rest/services/Hosted/USMin_Prospect_and_mine_related_map_features/FeatureServer",
+    "license": "Public domain",
+    "landuse": "prospect pit",
+    "coordinates": [
+      [47.494162, -116.110221],
+      [47.493609, -116.11056],
+      [47.493379, -116.111376],
+      [47.493609, -116.112193],
+      [47.494162, -116.112531],
+      [47.494715, -116.112193],
+      [47.494944, -116.111376],
+      [47.494715, -116.11056],
+      [47.494162, -116.110221]
+    ]
+  },
+  {
+    "source": "USGS USMIN · https://energy.usgs.gov/arcgis/rest/services/Hosted/USMin_Prospect_and_mine_related_map_features/FeatureServer",
+    "license": "Public domain",
+    "landuse": "prospect pit",
+    "coordinates": [
+      [47.493073, -116.101275],
+      [47.49252, -116.101613],
+      [47.492291, -116.10243],
+      [47.49252, -116.103247],
+      [47.493073, -116.103585],
+      [47.493627, -116.103247],
+      [47.493856, -116.10243],
+      [47.493627, -116.101613],
+      [47.493073, -116.101275]
+    ]
+  },
+  {
+    "source": "USGS USMIN · https://energy.usgs.gov/arcgis/rest/services/Hosted/USMin_Prospect_and_mine_related_map_features/FeatureServer",
+    "license": "Public domain",
+    "landuse": "prospect pit",
+    "coordinates": [
+      [47.476307, -116.179958],
+      [47.475754, -116.180296],
+      [47.475524, -116.181113],
+      [47.475754, -116.181929],
+      [47.476307, -116.182268],
+      [47.47686, -116.181929],
+      [47.47709, -116.181113],
+      [47.47686, -116.180296],
+      [47.476307, -116.179958]
+    ]
+  },
+  {
+    "source": "USGS USMIN · https://energy.usgs.gov/arcgis/rest/services/Hosted/USMin_Prospect_and_mine_related_map_features/FeatureServer",
+    "license": "Public domain",
+    "landuse": "prospect pit",
+    "coordinates": [
+      [47.487682, -116.189439],
+      [47.487129, -116.189777],
+      [47.4869, -116.190594],
+      [47.487129, -116.191411],
+      [47.487682, -116.191749],
+      [47.488236, -116.191411],
+      [47.488465, -116.190594],
+      [47.488236, -116.189777],
+      [47.487682, -116.189439]
+    ]
+  },
+  {
+    "source": "USGS USMIN · https://energy.usgs.gov/arcgis/rest/services/Hosted/USMin_Prospect_and_mine_related_map_features/FeatureServer",
+    "license": "Public domain",
+    "landuse": "prospect pit",
+    "coordinates": [
+      [47.489678, -116.178328],
+      [47.489125, -116.178667],
+      [47.488895, -116.179483],
+      [47.489125, -116.1803],
+      [47.489678, -116.180638],
+      [47.490231, -116.1803],
+      [47.49046, -116.179483],
+      [47.490231, -116.178667],
+      [47.489678, -116.178328]
+    ]
+  },
+  {
+    "source": "USGS USMIN · https://energy.usgs.gov/arcgis/rest/services/Hosted/USMin_Prospect_and_mine_related_map_features/FeatureServer",
+    "license": "Public domain",
+    "landuse": "prospect pit",
+    "coordinates": [
+      [47.489853, -116.181565],
+      [47.4893, -116.181903],
+      [47.489071, -116.18272],
+      [47.4893, -116.183536],
+      [47.489853, -116.183875],
+      [47.490407, -116.183536],
+      [47.490636, -116.18272],
+      [47.490407, -116.181903],
+      [47.489853, -116.181565]
+    ]
+  },
+  {
+    "source": "USGS USMIN · https://energy.usgs.gov/arcgis/rest/services/Hosted/USMin_Prospect_and_mine_related_map_features/FeatureServer",
+    "license": "Public domain",
+    "landuse": "prospect pit",
+    "coordinates": [
+      [47.486091, -116.179394],
+      [47.485538, -116.179732],
+      [47.485309, -116.180549],
+      [47.485538, -116.181365],
+      [47.486091, -116.181704],
+      [47.486645, -116.181365],
+      [47.486874, -116.180549],
+      [47.486645, -116.179732],
+      [47.486091, -116.179394]
+    ]
+  },
+  {
+    "source": "USGS USMIN · https://energy.usgs.gov/arcgis/rest/services/Hosted/USMin_Prospect_and_mine_related_map_features/FeatureServer",
+    "license": "Public domain",
+    "landuse": "adit",
+    "coordinates": [
+      [47.487709, -116.188326],
+      [47.487156, -116.188665],
+      [47.486927, -116.189481],
+      [47.487156, -116.190298],
+      [47.487709, -116.190636],
+      [47.488262, -116.190298],
+      [47.488492, -116.189481],
+      [47.488262, -116.188665],
+      [47.487709, -116.188326]
+    ]
+  },
+  {
+    "source": "USGS USMIN · https://energy.usgs.gov/arcgis/rest/services/Hosted/USMin_Prospect_and_mine_related_map_features/FeatureServer",
+    "license": "Public domain",
+    "landuse": "prospect pit",
+    "coordinates": [
+      [47.487744, -116.190514],
+      [47.487191, -116.190853],
+      [47.486961, -116.191669],
+      [47.487191, -116.192486],
+      [47.487744, -116.192824],
+      [47.488297, -116.192486],
+      [47.488526, -116.191669],
+      [47.488297, -116.190853],
+      [47.487744, -116.190514]
+    ]
+  },
+  {
+    "source": "USGS USMIN · https://energy.usgs.gov/arcgis/rest/services/Hosted/USMin_Prospect_and_mine_related_map_features/FeatureServer",
+    "license": "Public domain",
+    "landuse": "prospect pit",
+    "coordinates": [
+      [47.508444, -116.141604],
+      [47.50789, -116.141942],
+      [47.507661, -116.142759],
+      [47.50789, -116.143575],
+      [47.508444, -116.143914],
+      [47.508997, -116.143575],
+      [47.509226, -116.142759],
+      [47.508997, -116.141942],
+      [47.508444, -116.141604]
+    ]
+  },
+  {
+    "source": "USGS USMIN · https://energy.usgs.gov/arcgis/rest/services/Hosted/USMin_Prospect_and_mine_related_map_features/FeatureServer",
+    "license": "Public domain",
+    "landuse": "adit",
+    "coordinates": [
+      [47.516908, -116.076541],
+      [47.516354, -116.076879],
+      [47.516125, -116.077696],
+      [47.516354, -116.078513],
+      [47.516908, -116.078851],
+      [47.517461, -116.078513],
+      [47.51769, -116.077696],
+      [47.517461, -116.076879],
+      [47.516908, -116.076541]
+    ]
+  },
+  {
+    "source": "USGS USMIN · https://energy.usgs.gov/arcgis/rest/services/Hosted/USMin_Prospect_and_mine_related_map_features/FeatureServer",
+    "license": "Public domain",
+    "landuse": "adit",
+    "coordinates": [
+      [47.535271, -116.07299],
+      [47.534718, -116.073328],
+      [47.534489, -116.074145],
+      [47.534718, -116.074962],
+      [47.535271, -116.0753],
+      [47.535824, -116.074962],
+      [47.536054, -116.074145],
+      [47.535824, -116.073328],
+      [47.535271, -116.07299]
+    ]
+  },
+  {
+    "source": "USGS USMIN · https://energy.usgs.gov/arcgis/rest/services/Hosted/USMin_Prospect_and_mine_related_map_features/FeatureServer",
+    "license": "Public domain",
+    "landuse": "prospect pit",
+    "coordinates": [
+      [47.516142, -116.077846],
+      [47.515588, -116.078185],
+      [47.515359, -116.079001],
+      [47.515588, -116.079818],
+      [47.516142, -116.080156],
+      [47.516695, -116.079818],
+      [47.516924, -116.079001],
+      [47.516695, -116.078185],
+      [47.516142, -116.077846]
+    ]
+  },
+  {
+    "source": "USGS USMIN · https://energy.usgs.gov/arcgis/rest/services/Hosted/USMin_Prospect_and_mine_related_map_features/FeatureServer",
+    "license": "Public domain",
+    "landuse": "prospect pit",
+    "coordinates": [
+      [47.531213, -116.072199],
+      [47.530659, -116.072537],
+      [47.53043, -116.073354],
+      [47.530659, -116.074171],
+      [47.531213, -116.074509],
+      [47.531766, -116.074171],
+      [47.531995, -116.073354],
+      [47.531766, -116.072537],
+      [47.531213, -116.072199]
+    ]
+  },
+  {
+    "source": "USGS USMIN · https://energy.usgs.gov/arcgis/rest/services/Hosted/USMin_Prospect_and_mine_related_map_features/FeatureServer",
+    "license": "Public domain",
+    "landuse": "prospect pit",
+    "coordinates": [
+      [47.52983, -116.077057],
+      [47.529276, -116.077396],
+      [47.529047, -116.078212],
+      [47.529276, -116.079029],
+      [47.52983, -116.079367],
+      [47.530383, -116.079029],
+      [47.530612, -116.078212],
+      [47.530383, -116.077396],
+      [47.52983, -116.077057]
+    ]
+  },
+  {
+    "source": "USGS USMIN · https://energy.usgs.gov/arcgis/rest/services/Hosted/USMin_Prospect_and_mine_related_map_features/FeatureServer",
+    "license": "Public domain",
+    "landuse": "prospect pit",
+    "coordinates": [
+      [47.537669, -116.074991],
+      [47.537115, -116.07533],
+      [47.536886, -116.076146],
+      [47.537115, -116.076963],
+      [47.537669, -116.077301],
+      [47.538222, -116.076963],
+      [47.538451, -116.076146],
+      [47.538222, -116.07533],
+      [47.537669, -116.074991]
+    ]
+  },
+  {
+    "source": "USGS USMIN · https://energy.usgs.gov/arcgis/rest/services/Hosted/USMin_Prospect_and_mine_related_map_features/FeatureServer",
+    "license": "Public domain",
+    "landuse": "prospect pit",
+    "coordinates": [
+      [47.537464, -116.077314],
+      [47.536911, -116.077652],
+      [47.536681, -116.078469],
+      [47.536911, -116.079285],
+      [47.537464, -116.079624],
+      [47.538017, -116.079285],
+      [47.538246, -116.078469],
+      [47.538017, -116.077652],
+      [47.537464, -116.077314]
+    ]
+  },
+  {
+    "source": "USGS USMIN · https://energy.usgs.gov/arcgis/rest/services/Hosted/USMin_Prospect_and_mine_related_map_features/FeatureServer",
+    "license": "Public domain",
+    "landuse": "prospect pit",
+    "coordinates": [
+      [47.517812, -116.075211],
+      [47.517259, -116.075549],
+      [47.517029, -116.076366],
+      [47.517259, -116.077183],
+      [47.517812, -116.077521],
+      [47.518365, -116.077183],
+      [47.518594, -116.076366],
+      [47.518365, -116.075549],
+      [47.517812, -116.075211]
+    ]
+  },
+  {
+    "source": "USGS USMIN · https://energy.usgs.gov/arcgis/rest/services/Hosted/USMin_Prospect_and_mine_related_map_features/FeatureServer",
+    "license": "Public domain",
+    "landuse": "prospect pit",
+    "coordinates": [
+      [47.50277, -116.075952],
+      [47.502217, -116.076291],
+      [47.501988, -116.077107],
+      [47.502217, -116.077924],
+      [47.50277, -116.078262],
+      [47.503323, -116.077924],
+      [47.503553, -116.077107],
+      [47.503323, -116.076291],
+      [47.50277, -116.075952]
+    ]
+  },
+  {
+    "source": "USGS USMIN · https://energy.usgs.gov/arcgis/rest/services/Hosted/USMin_Prospect_and_mine_related_map_features/FeatureServer",
+    "license": "Public domain",
+    "landuse": "prospect pit",
+    "coordinates": [
+      [47.503002, -116.074089],
+      [47.502449, -116.074427],
+      [47.50222, -116.075244],
+      [47.502449, -116.076061],
+      [47.503002, -116.076399],
+      [47.503555, -116.076061],
+      [47.503785, -116.075244],
+      [47.503555, -116.074427],
+      [47.503002, -116.074089]
+    ]
+  },
+  {
+    "source": "USGS USMIN · https://energy.usgs.gov/arcgis/rest/services/Hosted/USMin_Prospect_and_mine_related_map_features/FeatureServer",
+    "license": "Public domain",
+    "landuse": "prospect pit",
+    "coordinates": [
+      [47.502392, -116.074924],
+      [47.501839, -116.075263],
+      [47.501609, -116.076079],
+      [47.501839, -116.076896],
+      [47.502392, -116.077234],
+      [47.502945, -116.076896],
+      [47.503174, -116.076079],
+      [47.502945, -116.075263],
+      [47.502392, -116.074924]
+    ]
+  },
+  {
+    "source": "USGS USMIN · https://energy.usgs.gov/arcgis/rest/services/Hosted/USMin_Prospect_and_mine_related_map_features/FeatureServer",
+    "license": "Public domain",
+    "landuse": "prospect pit",
+    "coordinates": [
+      [47.538416, -116.07481],
+      [47.537862, -116.075149],
+      [47.537633, -116.075965],
+      [47.537862, -116.076782],
+      [47.538416, -116.07712],
+      [47.538969, -116.076782],
+      [47.539198, -116.075965],
+      [47.538969, -116.075149],
+      [47.538416, -116.07481]
+    ]
+  },
+  {
+    "source": "USGS USMIN · https://energy.usgs.gov/arcgis/rest/services/Hosted/USMin_Prospect_and_mine_related_map_features/FeatureServer",
+    "license": "Public domain",
+    "landuse": "adit",
+    "coordinates": [
+      [47.511305, -116.141894],
+      [47.510752, -116.142232],
+      [47.510523, -116.143049],
+      [47.510752, -116.143866],
+      [47.511305, -116.144204],
+      [47.511858, -116.143866],
+      [47.512088, -116.143049],
+      [47.511858, -116.142232],
+      [47.511305, -116.141894]
+    ]
+  },
+  {
+    "source": "USGS USMIN · https://energy.usgs.gov/arcgis/rest/services/Hosted/USMin_Prospect_and_mine_related_map_features/FeatureServer",
+    "license": "Public domain",
+    "landuse": "prospect pit",
+    "coordinates": [
+      [47.511085, -116.146514],
+      [47.510532, -116.146853],
+      [47.510303, -116.147669],
+      [47.510532, -116.148486],
+      [47.511085, -116.148824],
+      [47.511638, -116.148486],
+      [47.511868, -116.147669],
+      [47.511638, -116.146853],
+      [47.511085, -116.146514]
+    ]
+  },
+  {
+    "source": "USGS USMIN · https://energy.usgs.gov/arcgis/rest/services/Hosted/USMin_Prospect_and_mine_related_map_features/FeatureServer",
+    "license": "Public domain",
+    "landuse": "prospect pit",
+    "coordinates": [
+      [47.507532, -116.100577],
+      [47.506979, -116.100916],
+      [47.50675, -116.101732],
+      [47.506979, -116.102549],
+      [47.507532, -116.102887],
+      [47.508086, -116.102549],
+      [47.508315, -116.101732],
+      [47.508086, -116.100916],
+      [47.507532, -116.100577]
+    ]
+  },
+  {
+    "source": "USGS USMIN · https://energy.usgs.gov/arcgis/rest/services/Hosted/USMin_Prospect_and_mine_related_map_features/FeatureServer",
+    "license": "Public domain",
+    "landuse": "prospect pit",
+    "coordinates": [
+      [47.499197, -116.116906],
+      [47.498643, -116.117244],
+      [47.498414, -116.118061],
+      [47.498643, -116.118877],
+      [47.499197, -116.119216],
+      [47.49975, -116.118877],
+      [47.499979, -116.118061],
+      [47.49975, -116.117244],
+      [47.499197, -116.116906]
+    ]
+  },
+  {
+    "source": "USGS USMIN · https://energy.usgs.gov/arcgis/rest/services/Hosted/USMin_Prospect_and_mine_related_map_features/FeatureServer",
+    "license": "Public domain",
+    "landuse": "prospect pit",
+    "coordinates": [
+      [47.511261, -116.095349],
+      [47.510707, -116.095687],
+      [47.510478, -116.096504],
+      [47.510707, -116.097321],
+      [47.511261, -116.097659],
+      [47.511814, -116.097321],
+      [47.512043, -116.096504],
+      [47.511814, -116.095687],
+      [47.511261, -116.095349]
+    ]
+  },
+  {
+    "source": "USGS USMIN · https://energy.usgs.gov/arcgis/rest/services/Hosted/USMin_Prospect_and_mine_related_map_features/FeatureServer",
+    "license": "Public domain",
+    "landuse": "prospect pit",
+    "coordinates": [
+      [47.50931, -116.120257],
+      [47.508757, -116.120595],
+      [47.508528, -116.121412],
+      [47.508757, -116.122228],
+      [47.50931, -116.122567],
+      [47.509864, -116.122228],
+      [47.510093, -116.121412],
+      [47.509864, -116.120595],
+      [47.50931, -116.120257]
+    ]
+  },
+  {
+    "source": "USGS USMIN · https://energy.usgs.gov/arcgis/rest/services/Hosted/USMin_Prospect_and_mine_related_map_features/FeatureServer",
+    "license": "Public domain",
+    "landuse": "prospect pit",
+    "coordinates": [
+      [47.498883, -116.116404],
+      [47.49833, -116.116743],
+      [47.4981, -116.117559],
+      [47.49833, -116.118376],
+      [47.498883, -116.118714],
+      [47.499436, -116.118376],
+      [47.499665, -116.117559],
+      [47.499436, -116.116743],
+      [47.498883, -116.116404]
+    ]
+  },
+  {
+    "source": "USGS USMIN · https://energy.usgs.gov/arcgis/rest/services/Hosted/USMin_Prospect_and_mine_related_map_features/FeatureServer",
+    "license": "Public domain",
+    "landuse": "prospect pit",
+    "coordinates": [
+      [47.505435, -116.132064],
+      [47.504882, -116.132403],
+      [47.504652, -116.133219],
+      [47.504882, -116.134036],
+      [47.505435, -116.134374],
+      [47.505988, -116.134036],
+      [47.506217, -116.133219],
+      [47.505988, -116.132403],
+      [47.505435, -116.132064]
+    ]
+  },
+  {
+    "source": "USGS USMIN · https://energy.usgs.gov/arcgis/rest/services/Hosted/USMin_Prospect_and_mine_related_map_features/FeatureServer",
+    "license": "Public domain",
+    "landuse": "prospect pit",
+    "coordinates": [
+      [47.508998, -116.122113],
+      [47.508445, -116.122451],
+      [47.508216, -116.123268],
+      [47.508445, -116.124084],
+      [47.508998, -116.124423],
+      [47.509551, -116.124084],
+      [47.509781, -116.123268],
+      [47.509551, -116.122451],
+      [47.508998, -116.122113]
+    ]
+  },
+  {
+    "source": "USGS USMIN · https://energy.usgs.gov/arcgis/rest/services/Hosted/USMin_Prospect_and_mine_related_map_features/FeatureServer",
+    "license": "Public domain",
+    "landuse": "adit",
+    "coordinates": [
+      [47.485989, -116.177304],
+      [47.485436, -116.177643],
+      [47.485206, -116.178459],
+      [47.485436, -116.179276],
+      [47.485989, -116.179614],
+      [47.486542, -116.179276],
+      [47.486771, -116.178459],
+      [47.486542, -116.177643],
+      [47.485989, -116.177304]
+    ]
+  },
+  {
+    "source": "USGS USMIN · https://energy.usgs.gov/arcgis/rest/services/Hosted/USMin_Prospect_and_mine_related_map_features/FeatureServer",
+    "license": "Public domain",
+    "landuse": "adit",
+    "coordinates": [
+      [47.480503, -116.171376],
+      [47.47995, -116.171714],
+      [47.47972, -116.172531],
+      [47.47995, -116.173347],
+      [47.480503, -116.173686],
+      [47.481056, -116.173347],
+      [47.481285, -116.172531],
+      [47.481056, -116.171714],
+      [47.480503, -116.171376]
+    ]
+  },
+  {
+    "source": "USGS USMIN · https://energy.usgs.gov/arcgis/rest/services/Hosted/USMin_Prospect_and_mine_related_map_features/FeatureServer",
+    "license": "Public domain",
+    "landuse": "adit",
+    "coordinates": [
+      [47.485381, -116.182152],
+      [47.484828, -116.182491],
+      [47.484599, -116.183307],
+      [47.484828, -116.184124],
+      [47.485381, -116.184462],
+      [47.485935, -116.184124],
+      [47.486164, -116.183307],
+      [47.485935, -116.182491],
+      [47.485381, -116.182152]
+    ]
+  },
+  {
+    "source": "USGS USMIN · https://energy.usgs.gov/arcgis/rest/services/Hosted/USMin_Prospect_and_mine_related_map_features/FeatureServer",
+    "license": "Public domain",
+    "landuse": "prospect pit",
+    "coordinates": [
+      [47.487605, -116.190018],
+      [47.487052, -116.190357],
+      [47.486822, -116.191173],
+      [47.487052, -116.19199],
+      [47.487605, -116.192328],
+      [47.488158, -116.19199],
+      [47.488387, -116.191173],
+      [47.488158, -116.190357],
+      [47.487605, -116.190018]
+    ]
+  },
+  {
+    "source": "USGS USMIN · https://energy.usgs.gov/arcgis/rest/services/Hosted/USMin_Prospect_and_mine_related_map_features/FeatureServer",
+    "license": "Public domain",
+    "landuse": "prospect pit",
+    "coordinates": [
+      [47.487446, -116.189398],
+      [47.486893, -116.189736],
+      [47.486664, -116.190553],
+      [47.486893, -116.19137],
+      [47.487446, -116.191708],
+      [47.487999, -116.19137],
+      [47.488229, -116.190553],
+      [47.487999, -116.189736],
+      [47.487446, -116.189398]
+    ]
+  },
+  {
+    "source": "USGS USMIN · https://energy.usgs.gov/arcgis/rest/services/Hosted/USMin_Prospect_and_mine_related_map_features/FeatureServer",
+    "license": "Public domain",
+    "landuse": "prospect pit",
+    "coordinates": [
+      [47.497494, -116.185904],
+      [47.496941, -116.186242],
+      [47.496712, -116.187059],
+      [47.496941, -116.187875],
+      [47.497494, -116.188214],
+      [47.498048, -116.187875],
+      [47.498277, -116.187059],
+      [47.498048, -116.186242],
+      [47.497494, -116.185904]
+    ]
+  }
+]

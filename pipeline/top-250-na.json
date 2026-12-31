@@ -783,7 +783,8 @@
     },
     {
       "rank": 50,
-      "status": "next",
+      "slug": "schweitzer",
+      "status": "live",
       "name": "Schweitzer Mountain Resort",
       "state": "ID",
       "country": "US",
@@ -878,7 +879,8 @@
     },
     {
       "rank": 56,
-      "status": "next",
+      "slug": "bogus-basin",
+      "status": "live",
       "name": "Bogus Basin Mountain Recreation Area",
       "state": "ID",
       "country": "US",
@@ -909,7 +911,8 @@
     },
     {
       "rank": 58,
-      "status": "next",
+      "slug": "tamarack",
+      "status": "live",
       "name": "Tamarack Resort",
       "state": "ID",
       "country": "US",
@@ -1305,7 +1308,8 @@
     },
     {
       "rank": 83,
-      "status": "next",
+      "slug": "silver-mountain",
+      "status": "live",
       "name": "Silver Mountain Resort",
       "state": "ID",
       "country": "US",
@@ -1416,7 +1420,8 @@
     },
     {
       "rank": 90,
-      "status": "next",
+      "slug": "brundage",
+      "status": "live",
       "name": "Brundage Mountain",
       "state": "ID",
       "country": "US",
@@ -1749,7 +1754,8 @@
     },
     {
       "rank": 111,
-      "status": "next",
+      "slug": "lost-trail",
+      "status": "live",
       "name": "Lost Trail",
       "state": "ID",
       "country": "US",

@@ -1,0 +1,285 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "tamarack-idaho",
+  "slug": "tamarack",
+  "name": "Tamarack Resort",
+  "region": "West Mountains",
+  "state": "Idaho",
+  "country": "US",
+  "website": "https://tamarackidaho.com/",
+  "center": [
+    44.6879,
+    -116.1429
+  ],
+  "bounds": [
+    -116.19336,
+    44.65191,
+    -116.09244,
+    44.72389
+  ],
+  "timezone": "America/Boise",
+  "projection": {
+    "origin": [
+      44.6879,
+      -116.1429
+    ],
+    "metersPerDegree": [
+      111126.9,
+      79273.8
+    ]
+  },
+  "radius_m": 4000,
+  "elevation": {
+    "summit_m": 2330,
+    "base_m": 1488
+  },
+  "stats": {
+    "lifts": 7,
+    "trails": 91,
+    "vertical_m": 842,
+    "trailLength_km": 61,
+    "easy": 21,
+    "intermediate": 33,
+    "advanced": 37,
+    "expert": 0,
+    "glades": 0,
+    "lit": 0,
+    "longestRun_m": 4301
+  },
+  "nightSkiing": {
+    "available": null
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 801,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 2048,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 801,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 1
+    },
+    "navigation": {
+      "file": "navigation.bin",
+      "size": 801,
+      "type": "uint8",
+      "planes": 2
+    }
+  },
+  "areas": [
+    {
+      "name": "Tamarack Summit",
+      "point": [
+        -1545,
+        841
+      ]
+    },
+    {
+      "name": "Tamarack Express",
+      "point": [
+        -522,
+        608
+      ]
+    },
+    {
+      "name": "Wildwood Express",
+      "point": [
+        -498,
+        -178
+      ]
+    },
+    {
+      "name": "Buttercup Chair",
+      "point": [
+        1030,
+        1087
+      ]
+    },
+    {
+      "name": "Discovery Chair",
+      "point": [
+        1259,
+        1948
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Tamarack Resort",
+      "icon": "peak",
+      "target": [
+        26,
+        733
+      ],
+      "elevation_m": 2010,
+      "eye": [
+        4990,
+        1550,
+        -300
+      ],
+      "width_m": 4778
+    },
+    {
+      "name": "The Alfredo Miguel Afif Mid Mountain Lodge",
+      "icon": "camera",
+      "target": [
+        -678,
+        672
+      ],
+      "eye": [
+        1148,
+        520,
+        -69
+      ],
+      "labels": [
+        "1472837080",
+        "257183862"
+      ],
+      "readout": [
+        -498,
+        661
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        -200,
+        -1600
+      ],
+      "eye": [
+        1459,
+        900,
+        350
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        5,
+        309
+      ],
+      "eye": [
+        0,
+        7966,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 5177
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        44.67995,
+        -116.16265
+      ],
+      "elevation_m": 2330
+    },
+    "base": {
+      "coordinates": [
+        44.67314,
+        -116.1221
+      ],
+      "elevation_m": 1488
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/BOI/142,135/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KMYL/observations?limit=240",
+      "label": "NWS BOI and McCall Airport"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS · USGS 3DEP, GMTED2010 and SRTM",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "Public domain (USGS)"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS BOI and McCall Airport",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-30T23:27:19.027Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-30T22:30:21Z",
+    "elevation": [
+      "ID_NorthForkPayette_2020_B20 74%",
+      "ID_AdamsCounty_2019_B19 26%"
+    ],
+    "warnings": [
+      "Freeride run 1261359794 (Wildwood Bowl) went to backcountry. Review it, then set trails.1261359794.difficulty or formerWays",
+      "Freeride run 1261359795 (Half Moon Bowl) went to backcountry. Review it, then set trails.1261359795.difficulty or formerWays",
+      "Freeride run 1261359796 (The Upper Grove) went to backcountry. Review it, then set trails.1261359796.difficulty or formerWays",
+      "Freeride run 1261359797 (Bananna Bowl) went to backcountry. Review it, then set trails.1261359797.difficulty or formerWays",
+      "Freeride run 1356309571 (unnamed) went to backcountry. Review it, then set trails.1356309571.difficulty or formerWays",
+      "Freeride run 1356535136 (Big Tree) went to backcountry. Review it, then set trails.1356535136.difficulty or formerWays",
+      "Freeride run 1356535137 (Big Tree) went to backcountry. Review it, then set trails.1356535137.difficulty or formerWays",
+      "Freeride run 1356535140 (Wildwood Bowl) went to backcountry. Review it, then set trails.1356535140.difficulty or formerWays",
+      "Freeride run 1356535141 (Wildwood Bowl) went to backcountry. Review it, then set trails.1356535141.difficulty or formerWays",
+      "Freeride run 1356799056 (Summer's Ridge) went to backcountry. Review it, then set trails.1356799056.difficulty or formerWays",
+      "Freeride run 1356799057 (unnamed) went to backcountry. Review it, then set trails.1356799057.difficulty or formerWays",
+      "Freeride run 1582518016 (Bananna Bowl) went to backcountry. Review it, then set trails.1582518016.difficulty or formerWays"
+    ]
+  },
+  "backcountry": {
+    "available": true,
+    "because": [
+      "7 mapped ski routes, up to 672 m of descent",
+      "a continuous slope of 821 m and 205 ha off the runs"
+    ]
+  },
+  "files": {
+    "weather": "weather.json",
+    "navigation": "navigation.json"
+  }
+}

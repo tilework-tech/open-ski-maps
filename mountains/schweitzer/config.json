@@ -1,0 +1,44 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Schweitzer",
+  "slug": "schweitzer",
+  "region": "Selkirk Mountains",
+  "state": "Idaho",
+  "country": "US",
+  "center": [
+    48.3734,
+    -116.6178
+  ],
+  "website": "https://www.schweitzer.com/",
+  "nightSkiing": {
+    "available": true,
+    "source": "https://www.schweitzer.com/things-to-do/activities/twilight-skiing"
+  },
+  "lifts": {
+    "13739800": {
+      "detachable": true
+    }
+  },
+  "trails": {
+    "328737060": {
+      "name": "Glade-iator"
+    },
+    "328737123": {
+      "name": "SARS Spur"
+    },
+    "328737101": {
+      "name": "Kohli's Big Timber"
+    }
+  },
+  "backcountry": {
+    "327164639": null,
+    "327164857": null
+  },
+  "weather": {
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/OTX/170,119/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KSZT/observations?limit=240",
+      "label": "NWS OTX and Sandpoint Airport"
+    }
+  }
+}

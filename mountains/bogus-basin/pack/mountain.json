@@ -1,0 +1,284 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "bogus-basin-idaho",
+  "slug": "bogus-basin",
+  "name": "Bogus Basin",
+  "region": "Boise Mountains",
+  "state": "Idaho",
+  "country": "US",
+  "website": "https://bogusbasin.org/",
+  "center": [
+    43.7689,
+    -116.0856
+  ],
+  "bounds": [
+    -116.12907,
+    43.7374,
+    -116.04213,
+    43.8004
+  ],
+  "timezone": "America/Boise",
+  "projection": {
+    "origin": [
+      43.7689,
+      -116.0856
+    ],
+    "metersPerDegree": [
+      111108.9,
+      80516.9
+    ]
+  },
+  "radius_m": 3500,
+  "elevation": {
+    "summit_m": 2305,
+    "base_m": 1758
+  },
+  "stats": {
+    "lifts": 10,
+    "trails": 149,
+    "vertical_m": 547,
+    "trailLength_km": 78.2,
+    "easy": 20,
+    "intermediate": 70,
+    "advanced": 39,
+    "expert": 20,
+    "glades": 15,
+    "lit": 46,
+    "longestRun_m": 1943
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "https://bogusbasin.org/your-mountain/maps-statistics/"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 701,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 1792,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 701,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 0.9994
+    },
+    "navigation": {
+      "file": "navigation.bin",
+      "size": 701,
+      "type": "uint8",
+      "planes": 2
+    }
+  },
+  "areas": [
+    {
+      "name": "Shafer Butte",
+      "point": [
+        -270,
+        -300
+      ]
+    },
+    {
+      "name": "Deer Point",
+      "point": [
+        -1079,
+        1557
+      ]
+    },
+    {
+      "name": "Bob's Knob",
+      "point": [
+        1552,
+        868
+      ]
+    },
+    {
+      "name": "J. R. Simplot Lodge",
+      "point": [
+        -1414,
+        488
+      ]
+    },
+    {
+      "name": "Pioneer Lodge",
+      "point": [
+        -1322,
+        -268
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Bogus Basin",
+      "icon": "peak",
+      "target": [
+        -531,
+        124
+      ],
+      "elevation_m": 2097,
+      "eye": [
+        529,
+        1493,
+        -4787
+      ],
+      "width_m": 3821
+    },
+    {
+      "name": "J. R. Simplot Lodge",
+      "icon": "camera",
+      "target": [
+        -1434,
+        667
+      ],
+      "eye": [
+        126,
+        520,
+        -1143
+      ],
+      "labels": [
+        "319974780",
+        "158794848",
+        "158794849",
+        "158794851",
+        "319975149",
+        "319975150",
+        "1237638153",
+        "1263931356"
+      ],
+      "readout": [
+        -1414,
+        488
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        700,
+        -1100
+      ],
+      "eye": [
+        -281,
+        900,
+        -1473
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        -101,
+        -3
+      ],
+      "eye": [
+        0,
+        6370,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 4139
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        43.77147,
+        -116.08766
+      ],
+      "elevation_m": 2305
+    },
+    "base": {
+      "coordinates": [
+        43.76623,
+        -116.07058
+      ],
+      "elevation_m": 1758
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/BOI/138,92/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KBOI/observations?limit=240",
+      "label": "NWS BOI and Boise Air Terminal"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS · USGS 3DEP, GMTED2010 and SRTM",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "Public domain (USGS)"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS BOI and Boise Air Terminal",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-30T23:26:36.204Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-30T22:30:21Z",
+    "elevation": [
+      "NV_USFSR4_D23 100%",
+      "USGS 1/3 arc-second 0%"
+    ],
+    "warnings": [
+      "Freeride run 1337849737 (unnamed) went to backcountry. Review it, then set trails.1337849737.difficulty or formerWays",
+      "Freeride run 1337849738 (unnamed) went to backcountry. Review it, then set trails.1337849738.difficulty or formerWays",
+      "Freeride run 1337849739 (unnamed) went to backcountry. Review it, then set trails.1337849739.difficulty or formerWays",
+      "Freeride area 1328694375 (Main Park) is not drawn. Review it, then set trails.1328694375.difficulty"
+    ]
+  },
+  "backcountry": {
+    "available": true,
+    "because": [
+      "1 mapped ski routes, up to 268 m of descent",
+      "a continuous slope of 594 m and 585 ha off the runs"
+    ]
+  },
+  "files": {
+    "weather": "weather.json",
+    "navigation": "navigation.json"
+  }
+}
