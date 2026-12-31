@@ -1,0 +1,29 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"265536966","name":"Call It Quits","difficulty":"intermediate","path":[[-251,22],[-274,14],[-288,2],[-305,-21],[-311,-51],[-311,-72],[-300,-96],[-278,-112],[-266,-131],[-248,-150],[-221,-161],[-207,-166],[-192,-181],[-178,-207],[-158,-225],[-134,-228],[-113,-225],[-91,-216],[-75,-212],[-55,-215]],"grooming":"classic","lit":true,"length_m":461,"drop_m":69,"maxSlope_deg":30},
+{"id":"265536967","name":"White House","difficulty":"intermediate","path":[[-251,22],[-255,10],[-255,0],[-250,-9],[-245,-14],[-231,-24],[-215,-32],[-191,-44],[-156,-66],[-127,-89],[-103,-113],[-81,-129],[-59,-154],[-58,-192],[-55,-215]],"grooming":"classic","lit":true,"length_m":345,"drop_m":68,"maxSlope_deg":27},
+{"id":"265536968","name":"Thanks L.P.","difficulty":"advanced","path":[[-255,0],[-269,-10],[-276,-17],[-279,-25],[-279,-32],[-275,-39],[-248,-66],[-219,-95],[-190,-127]],"grooming":"classic","lit":true,"length_m":181,"drop_m":46,"maxSlope_deg":28},
+{"id":"265536969","name":"Damnation","difficulty":"expert","path":[[-118,258],[-129,253],[-119,234],[-108,202],[-89,136],[-77,87],[-64,-7]],"grooming":"classic","lit":true,"length_m":304,"drop_m":108,"maxSlope_deg":32},
+{"id":"265536970","name":"Applebottom Loop","difficulty":"easy","path":[[59,51],[76,37],[95,24],[124,11],[146,11],[157,12],[187,16],[225,19],[245,23],[264,26],[283,22],[304,11],[313,-6],[318,-28],[316,-47],[311,-73],[301,-101],[281,-126],[264,-139],[245,-151],[201,-177],[175,-194],[158,-205],[135,-210],[127,-211],[80,-216]],"grooming":"classic","lit":true,"length_m":639,"drop_m":60,"maxSlope_deg":22},
+{"id":"265536971","name":"Thunderation","difficulty":"intermediate","path":[[-129,253],[-136,239],[-154,197],[-166,163],[-180,135],[-196,95],[-198,89],[-214,64],[-234,40],[-251,22]],"grooming":"classic","lit":true,"length_m":272,"drop_m":57,"maxSlope_deg":32},
+{"id":"265536972","name":"Lower Salvo","difficulty":"intermediate","path":[[-64,-7],[-63,-50],[-61,-91],[-59,-154]],"grooming":"unknown","lit":true,"length_m":148,"drop_m":13,"maxSlope_deg":9},
+{"id":"265536973","name":"Aug's Access","difficulty":"intermediate","path":[[59,51],[57,11],[52,-28],[46,-55],[38,-85],[23,-110],[-3,-128],[-18,-141],[-40,-162]],"grooming":"classic","lit":true,"length_m":255,"drop_m":55,"maxSlope_deg":19},
+{"id":"265536975","name":"Midway","difficulty":"intermediate","path":[[59,51],[69,10],[79,-34],[87,-76],[88,-117],[88,-127],[85,-182],[80,-216]],"grooming":"classic","lit":true,"length_m":278,"drop_m":59,"maxSlope_deg":20},
+{"id":"265536976","name":"Salvation","difficulty":"advanced","path":[[0,195],[-17,170],[-33,153],[-48,125],[-58,89],[-64,-7]],"grooming":"classic","lit":true,"length_m":235,"drop_m":82,"maxSlope_deg":31},
+{"id":"265536977","name":"Rainy Day","difficulty":"advanced","path":[[-198,89],[-188,43],[-170,12],[-152,-15],[-135,-38],[-59,-154]],"grooming":"classic","lit":true,"length_m":296,"drop_m":78,"maxSlope_deg":30},
+{"id":"265536978","name":"Applebottom","difficulty":"intermediate","path":[[316,-47],[301,-55],[284,-64],[272,-72],[260,-84],[241,-108],[237,-114],[227,-130],[210,-150],[201,-177]],"grooming":"classic","lit":true,"length_m":181,"drop_m":24,"maxSlope_deg":16},
+{"id":"265536979","name":"Mileaway","difficulty":"easy","path":[[4,281],[-13,283],[-34,284],[-50,281],[-62,277],[-80,271],[-93,264],[-118,258],[-97,252],[-66,239],[-35,226],[-7,207],[0,195],[13,177],[35,141],[45,94],[59,51]],"grooming":"classic","lit":true,"length_m":429,"drop_m":67,"maxSlope_deg":33},
+{"id":"265537688","name":"Lower Loop","difficulty":"intermediate","path":[[-278,-112],[-259,-111],[-243,-111],[-219,-114],[-203,-120],[-190,-127],[-176,-136],[-139,-149]],"grooming":"classic","lit":true,"length_m":149,"drop_m":22,"maxSlope_deg":30},
+{"id":"265538301","name":"Area 23 Terrain Park","difficulty":null,"path":[[146,11],[154,-19],[159,-38],[159,-49],[159,-89],[154,-121],[146,-159],[127,-211]],"park":true,"grooming":"no","lit":true,"length_m":235,"drop_m":52,"maxSlope_deg":22},
+{"id":"265539036","name":"Area 23 Terrain Park","difficulty":null,"path":[[159,-49],[138,-68],[123,-83],[88,-117]],"park":true,"grooming":"no","lit":true,"length_m":100,"drop_m":20,"maxSlope_deg":16},
+{"id":"265539037","name":"Area 23 Terrain Park","difficulty":null,"path":[[159,-49],[180,-60],[200,-69],[214,-79],[225,-95],[237,-114]],"park":true,"grooming":"no","lit":true,"length_m":107,"drop_m":24,"maxSlope_deg":17},
+{"id":"265545879","name":"","difficulty":"easy","path":[[215,63],[208,58],[197,48],[183,35],[170,25],[157,12]],"grooming":"classic","lit":true,"length_m":79,"drop_m":11,"maxSlope_deg":28},
+{"id":"265545880","name":"Schoolyard","difficulty":"novice","path":[[-230,-205],[-165,-280]],"grooming":"classic","lit":true,"length_m":100,"drop_m":9,"maxSlope_deg":12},
+{"id":"1422354337","name":"Ahnna's Dive","difficulty":"intermediate","path":[[264,26],[267,-5],[267,-23],[269,-51],[260,-84]],"grooming":"classic","lit":true,"length_m":115,"drop_m":28,"maxSlope_deg":21},
+{"id":"1422354338","name":"Catwalk","difficulty":"easy","path":[[-40,-162],[-26,-186],[8,-194],[51,-208],[80,-216],[110,-233],[126,-222]],"grooming":"classic","lit":true,"length_m":192,"drop_m":7,"maxSlope_deg":17},
+{"id":"1422354339","name":"Spotlight","difficulty":"intermediate","path":[[-269,-10],[-242,-40],[-192,-96],[-139,-149],[-86,-195],[-55,-215]],"grooming":"classic","lit":true,"length_m":307,"drop_m":69,"maxSlope_deg":26},
+{"id":"1422354340","name":"Catwalk","difficulty":"easy","path":[[-55,-215],[5,-211],[55,-217],[80,-216]],"grooming":"classic","lit":true,"length_m":136,"drop_m":4,"maxSlope_deg":13}
+]
+}

@@ -1,0 +1,12 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"256902679","name":"Main","archetype":"double","seats":2,"path":[[573,-504],[564,-501],[558,-499],[533,-489],[471,-467],[406,-442],[321,-411],[265,-390],[226,-375],[155,-349],[131,-340]],"rise_m":79,"minutes":3.5,"estimated":true},
+{"id":"256907753","name":"Midway","archetype":"double","seats":2,"path":[[-54,-628],[-59,-602],[-73,-535],[-87,-464],[-116,-318],[-133,-228],[-144,-172],[-152,-135]],"rise_m":98,"minutes":3.7,"estimated":true},
+{"id":"256907756","name":"North Pole","archetype":"double","seats":2,"path":[[-435,-606],[-429,-592],[-411,-550],[-395,-513],[-361,-436],[-357,-429],[-338,-384],[-322,-347],[-308,-317],[-273,-236],[-234,-147],[-217,-107]],"rise_m":98,"minutes":4,"estimated":true},
+{"id":"256908586","name":"Triple Chair","archetype":"triple","seats":3,"path":[[281,252],[256,231],[231,210],[203,187],[173,162],[142,137],[98,100],[57,67],[16,33],[-34,-8],[-82,-48],[-115,-76],[-159,-111]],"rise_m":97,"minutes":4.2,"estimated":true},
+{"id":"1340407222","name":"Rope Tow","archetype":"surface","seats":1,"path":[[593,-392],[588,-300]],"surface":"rope","rise_m":14,"minutes":0.7,"estimated":true},
+{"id":"1340407226","name":"South Pole","archetype":"double","seats":2,"path":[[80,575],[75,564],[60,529],[26,449],[14,423],[5,401],[-21,341],[-63,244],[-68,233],[-85,192]],"rise_m":89,"minutes":3.2,"estimated":true}
+]
+}

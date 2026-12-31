@@ -1,0 +1,48 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Christie Mountain",
+  "slug": "christie-mountain",
+  "region": "Blue Hills",
+  "state": "Wisconsin",
+  "country": "US",
+  "website": "https://www.christiemountain.com/",
+  "center": [45.5075, -91.3834],
+  "nightSkiing": {
+    "available": true,
+    "source": "https://www.christiemountain.com/trail-map"
+  },
+  "lifts": {
+    "256899277": {
+      "name": "Chairlift"
+    },
+    "256899278": {
+      "name": "T-Bar"
+    },
+    "256899279": {
+      "name": "Beginner Tow Rope"
+    },
+    "256899280": null,
+    "264494868": {
+      "name": "Beginner Tow Rope"
+    }
+  },
+  "trails": {
+    "1339944197": {
+      "name": "Porky's Cliff"
+    },
+    "1339944212": {
+      "park": true
+    },
+    "1339944215": {
+      "glade": true
+    },
+    "1339944216": {
+      "glade": true
+    }
+  },
+  "lodges": {
+    "443261708": {
+      "name": "Chalet"
+    }
+  }
+}

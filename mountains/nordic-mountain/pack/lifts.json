@@ -1,0 +1,12 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"256897932","name":"Triple Chair","archetype":"triple","seats":3,"path":[[90,-105],[65,-65],[36,-16],[4,36],[-41,110],[-83,179]],"rise_m":59,"minutes":2.4,"estimated":true},
+{"id":"256897933","name":"Double Chair","archetype":"double","seats":2,"path":[[5,-139],[1,-129],[-21,-73],[-48,-4],[-79,77],[-103,137],[-108,151],[-111,160]],"rise_m":55,"minutes":2.4,"estimated":true},
+{"id":"256897934","name":"Terrain Park Rope Tow","archetype":"surface","seats":1,"path":[[241,3],[131,206]],"surface":"rope","rise_m":39,"minutes":1.7,"estimated":true},
+{"id":"256897935","name":"Conveyor","archetype":"carpet","seats":1,"path":[[52,-237],[36,-145]],"rise_m":7,"minutes":2.2,"estimated":true},
+{"id":"256897936","name":"Element Handle Tow","archetype":"surface","seats":1,"path":[[-39,-206],[-100,-103]],"surface":"rope","rise_m":12,"minutes":0.9,"estimated":true},
+{"id":"736284374","name":"Conveyor","archetype":"carpet","seats":1,"path":[[18,-225],[-6,-187]],"rise_m":3,"minutes":1.1,"estimated":true}
+]
+}

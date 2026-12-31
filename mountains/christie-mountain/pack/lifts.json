@@ -1,0 +1,10 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"256899277","name":"Chairlift","archetype":"double","seats":2,"path":[[286,-186],[237,-156],[193,-129],[140,-98],[88,-66],[36,-35],[-29,4],[-85,38],[-95,44],[-150,77],[-212,115],[-227,123]],"rise_m":99,"minutes":4.4,"estimated":true},
+{"id":"256899278","name":"T-Bar","archetype":"surface","seats":2,"path":[[60,137],[-294,247]],"surface":"t-bar","rise_m":82,"minutes":2.8,"estimated":true},
+{"id":"256899279","name":"Beginner Tow Rope","archetype":"surface","seats":1,"path":[[178,-216],[81,-157]],"surface":"rope","rise_m":13,"minutes":0.8,"estimated":true},
+{"id":"264494868","name":"Beginner Tow Rope","archetype":"surface","seats":1,"path":[[306,-225],[266,-226]],"surface":"rope","rise_m":4,"minutes":0.3,"estimated":true}
+]
+}

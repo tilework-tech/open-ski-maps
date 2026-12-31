@@ -1,0 +1,43 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Mt. La Crosse",
+  "slug": "mt-la-crosse",
+  "region": "Driftless Area",
+  "state": "Wisconsin",
+  "country": "US",
+  "website": "https://mtlacrosse.com/",
+  "center": [43.7459, -91.1834],
+  "lifts": {
+    "207993087": {
+      "name": "Bluff Runner",
+      "aliases": ["Chair 1", "Spotlight Chair"]
+    },
+    "207993088": {
+      "name": "Cobbie’s Ride",
+      "aliases": ["Chair 2", "Mountaintop Chair"]
+    },
+    "207993089": {
+      "name": "Helke’s Haul",
+      "aliases": ["Chair 3", "Applebottom Chair"]
+    }
+  },
+  "trails": {
+    "265538301": {
+      "difficulty": null,
+      "park": true
+    },
+    "265539036": {
+      "difficulty": null,
+      "park": true
+    },
+    "265539037": {
+      "difficulty": null,
+      "park": true
+    }
+  },
+  "lodges": {
+    "676274392": {
+      "name": "Chalet"
+    }
+  }
+}

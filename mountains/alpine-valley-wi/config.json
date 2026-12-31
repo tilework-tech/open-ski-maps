@@ -1,0 +1,35 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Alpine Valley Resort",
+  "slug": "alpine-valley-wi",
+  "region": "Walworth County",
+  "state": "Wisconsin",
+  "country": "US",
+  "website": "https://www.alpinevalleyresort.com/",
+  "center": [42.7331, -88.4282],
+  "lifts": {
+    "256884217": {
+      "detachable": true
+    },
+    "256884219": {
+      "detachable": true
+    },
+    "256884220": {
+      "name": "EZ Rider",
+      "detachable": true
+    },
+    "256884225": {
+      "name": "Snowdrift",
+      "archetype": "triple",
+      "seats": 3
+    }
+  },
+  "trails": {
+    "1455213811": null
+  },
+  "lodges": {
+    "867162859": {
+      "name": "Main Lodge"
+    }
+  }
+}

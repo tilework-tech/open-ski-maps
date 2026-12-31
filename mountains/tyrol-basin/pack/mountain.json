@@ -1,0 +1,252 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "tyrol-basin-wisconsin",
+  "slug": "tyrol-basin",
+  "name": "Tyrol Basin",
+  "region": "Driftless Area",
+  "state": "Wisconsin",
+  "country": "US",
+  "website": "https://tyrolbasin.com/",
+  "center": [
+    43.0441,
+    -89.7846
+  ],
+  "bounds": [
+    -89.82142,
+    43.0171,
+    -89.74778,
+    43.0711
+  ],
+  "timezone": "America/Chicago",
+  "projection": {
+    "origin": [
+      43.0441,
+      -89.7846
+    ],
+    "metersPerDegree": [
+      111094.8,
+      81482.7
+    ]
+  },
+  "radius_m": 3000,
+  "elevation": {
+    "summit_m": 350,
+    "base_m": 265
+  },
+  "stats": {
+    "lifts": 5,
+    "trails": 18,
+    "vertical_m": 85,
+    "trailLength_km": 4.3,
+    "easy": 5,
+    "intermediate": 6,
+    "advanced": 6,
+    "expert": 1,
+    "glades": 0,
+    "lit": 0,
+    "longestRun_m": 358
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "https://tyrolbasin.com/wp-content/uploads/New-Trail-Map-2023-2024.pdf"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 601,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 1536,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 1
+    }
+  },
+  "areas": [
+    {
+      "name": "Chalet",
+      "point": [
+        243,
+        -216
+      ]
+    },
+    {
+      "name": "Chair A",
+      "point": [
+        66,
+        155
+      ]
+    },
+    {
+      "name": "Chair C",
+      "point": [
+        -324,
+        -31
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Tyrol Basin",
+      "icon": "peak",
+      "target": [
+        -49,
+        -17
+      ],
+      "elevation_m": 318,
+      "eye": [
+        653,
+        465,
+        -1351
+      ],
+      "width_m": 1680
+    },
+    {
+      "name": "Chalet",
+      "icon": "camera",
+      "target": [
+        165,
+        -54
+      ],
+      "eye": [
+        500,
+        520,
+        -1035
+      ],
+      "labels": [
+        "416821320",
+        "256889930",
+        "256889931",
+        "256889932",
+        "1013345197",
+        "1013345198"
+      ],
+      "readout": [
+        243,
+        -216
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        200,
+        400
+      ],
+      "eye": [
+        1487,
+        900,
+        198
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        -4,
+        4
+      ],
+      "eye": [
+        0,
+        2801,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 1820
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        43.04438,
+        -89.78858
+      ],
+      "elevation_m": 350
+    },
+    "base": {
+      "coordinates": [
+        43.04576,
+        -89.78189
+      ],
+      "elevation_m": 265
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/MKX/25,62/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KC29/observations?limit=240",
+      "label": "NWS MKX and Middleton Muni - Morey Field"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS · USGS 3DEP, GMTED2010 and SRTM",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "Public domain (USGS)"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS MKX and Middleton Muni - Morey Field",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-31T06:00:49.644Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-31T05:41:13Z",
+    "elevation": [
+      "WI_4CountyStatewide_2017_A17 100%"
+    ],
+    "warnings": []
+  },
+  "backcountry": {
+    "available": false,
+    "because": []
+  },
+  "files": {
+    "weather": "weather.json"
+  }
+}

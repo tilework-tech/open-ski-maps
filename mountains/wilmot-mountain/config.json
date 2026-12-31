@@ -1,0 +1,61 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Wilmot Mountain",
+  "slug": "wilmot-mountain",
+  "region": "Kenosha County",
+  "state": "Wisconsin",
+  "country": "US",
+  "website": "https://www.wilmotmountain.com/",
+  "center": [42.4996, -88.1895],
+  "lifts": {
+    "132554405": {
+      "name": "Lift 3"
+    },
+    "132554406": {
+      "name": "Lift 4"
+    },
+    "132555206": {
+      "name": "Lift 1"
+    },
+    "132555208": null,
+    "132555209": {
+      "name": "Lift 6"
+    },
+    "132555210": {
+      "name": "Lift 5"
+    },
+    "181662476": {
+      "name": "Lift 9"
+    },
+    "798496301": {
+      "name": "Lift 2"
+    },
+    "798496318": {
+      "name": "Lift 11"
+    },
+    "798496319": {
+      "name": "Lift 10"
+    },
+    "798496324": {
+      "name": "Lift 8"
+    },
+    "798496327": null,
+    "798496328": null
+  },
+  "trails": {
+    "798496320": {
+      "park": true
+    },
+    "798496321": {
+      "park": true
+    }
+  },
+  "lodges": {
+    "673220282": {
+      "name": "Walt’s Tavern and Rentals"
+    },
+    "673220329": {
+      "name": "Main Lodge"
+    }
+  }
+}

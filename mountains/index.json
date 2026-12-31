@@ -9117,5 +9117,195 @@
     "night": false,
     "source": "https://www.leecanyonlv.com/",
     "liveOps": false
+  },
+  {
+    "slug": "whitecap-mountain",
+    "name": "Whitecap Mountain",
+    "state": "WI",
+    "region": "WI",
+    "center": [
+      -90.4033,
+      46.4041
+    ],
+    "status": "live",
+    "vertical": 328,
+    "trails": 54,
+    "lifts": 6,
+    "glades": false,
+    "backcountry": false,
+    "night": false,
+    "source": "https://www.whitecapresort.com/",
+    "liveOps": false
+  },
+  {
+    "slug": "mt-la-crosse",
+    "name": "Mt. La Crosse",
+    "state": "WI",
+    "region": "WI",
+    "center": [
+      -91.1823,
+      43.7414
+    ],
+    "status": "live",
+    "vertical": 433,
+    "trails": 23,
+    "lifts": 4,
+    "glades": false,
+    "backcountry": false,
+    "night": true,
+    "source": "https://mtlacrosse.com/",
+    "liveOps": false
+  },
+  {
+    "slug": "devils-head",
+    "name": "Devil's Head Ski Area",
+    "state": "WI",
+    "region": "WI",
+    "center": [
+      -89.6274,
+      43.4226
+    ],
+    "status": "live",
+    "vertical": 499,
+    "trails": 25,
+    "lifts": 8,
+    "glades": false,
+    "backcountry": false,
+    "night": true,
+    "source": "https://www.devilsheadresort.com/",
+    "liveOps": false
+  },
+  {
+    "slug": "little-switzerland",
+    "name": "Little Switzerland",
+    "state": "WI",
+    "region": "WI",
+    "center": [
+      -88.277,
+      43.3371
+    ],
+    "status": "live",
+    "vertical": 157,
+    "trails": 29,
+    "lifts": 7,
+    "glades": false,
+    "backcountry": false,
+    "night": true,
+    "source": "https://www.littleswitz.com/",
+    "liveOps": false
+  },
+  {
+    "slug": "trollhaugen",
+    "name": "Trollhaugen Ski Area",
+    "state": "WI",
+    "region": "WI",
+    "center": [
+      -92.6197,
+      45.3495
+    ],
+    "status": "live",
+    "vertical": 236,
+    "trails": 30,
+    "lifts": 8,
+    "glades": true,
+    "backcountry": false,
+    "night": true,
+    "source": "https://trollhaugen.com/",
+    "liveOps": false
+  },
+  {
+    "slug": "nordic-mountain",
+    "name": "Nordic Mountain",
+    "state": "WI",
+    "region": "WI",
+    "center": [
+      -89.1826,
+      44.1201
+    ],
+    "status": "live",
+    "vertical": 210,
+    "trails": 21,
+    "lifts": 6,
+    "glades": true,
+    "backcountry": false,
+    "night": true,
+    "source": "https://www.nordicmountain.com/",
+    "liveOps": false
+  },
+  {
+    "slug": "alpine-valley-wi",
+    "name": "Alpine Valley Resort",
+    "state": "WI",
+    "region": "WI",
+    "center": [
+      -88.4283,
+      42.7333
+    ],
+    "status": "live",
+    "vertical": 295,
+    "trails": 22,
+    "lifts": 15,
+    "glades": false,
+    "backcountry": false,
+    "night": true,
+    "source": "https://www.alpinevalleyresort.com/",
+    "liveOps": false
+  },
+  {
+    "slug": "christie-mountain",
+    "name": "Christie Mountain",
+    "state": "WI",
+    "region": "WI",
+    "center": [
+      -91.384,
+      45.507
+    ],
+    "status": "live",
+    "vertical": 348,
+    "trails": 24,
+    "lifts": 4,
+    "glades": true,
+    "backcountry": false,
+    "night": true,
+    "source": "https://www.christiemountain.com/",
+    "liveOps": false
+  },
+  {
+    "slug": "tyrol-basin",
+    "name": "Tyrol Basin",
+    "state": "WI",
+    "region": "WI",
+    "center": [
+      -89.7846,
+      43.0441
+    ],
+    "status": "live",
+    "vertical": 279,
+    "trails": 18,
+    "lifts": 5,
+    "glades": false,
+    "backcountry": false,
+    "night": true,
+    "source": "https://tyrolbasin.com/",
+    "liveOps": false
+  },
+  {
+    "slug": "wilmot-mountain",
+    "name": "Wilmot Mountain",
+    "state": "WI",
+    "region": "WI",
+    "center": [
+      -88.1909,
+      42.4984
+    ],
+    "status": "live",
+    "vertical": 194,
+    "trails": 24,
+    "lifts": 10,
+    "glades": false,
+    "backcountry": false,
+    "night": true,
+    "source": "https://www.wilmotmountain.com/",
+    "liveOps": false
   }
 ]

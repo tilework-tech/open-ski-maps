@@ -1,0 +1,263 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "wilmot-mountain-wisconsin",
+  "slug": "wilmot-mountain",
+  "name": "Wilmot Mountain",
+  "region": "Kenosha County",
+  "state": "Wisconsin",
+  "country": "US",
+  "website": "https://www.wilmotmountain.com/",
+  "center": [
+    42.4984,
+    -88.1909
+  ],
+  "bounds": [
+    -88.2274,
+    42.47139,
+    -88.1544,
+    42.52541
+  ],
+  "timezone": "America/Chicago",
+  "projection": {
+    "origin": [
+      42.4984,
+      -88.1909
+    ],
+    "metersPerDegree": [
+      111084.1,
+      82201.2
+    ]
+  },
+  "radius_m": 3000,
+  "elevation": {
+    "summit_m": 291,
+    "base_m": 232
+  },
+  "stats": {
+    "lifts": 10,
+    "trails": 24,
+    "vertical_m": 59,
+    "trailLength_km": 5.3,
+    "easy": 10,
+    "intermediate": 6,
+    "advanced": 6,
+    "expert": 0,
+    "glades": 0,
+    "lit": 21,
+    "longestRun_m": 456
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit runs"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 601,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 1536,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 0.9998
+    }
+  },
+  "areas": [
+    {
+      "name": "Gander Mountain",
+      "point": [
+        -139,
+        530
+      ]
+    },
+    {
+      "name": "Walt’s Tavern and Rentals",
+      "point": [
+        307,
+        59
+      ]
+    },
+    {
+      "name": "Lift 3",
+      "point": [
+        -14,
+        23
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Wilmot Mountain",
+      "icon": "peak",
+      "target": [
+        -15,
+        94
+      ],
+      "elevation_m": 269,
+      "eye": [
+        1259,
+        485,
+        -931
+      ],
+      "width_m": 1680
+    },
+    {
+      "name": "Walt’s Tavern and Rentals",
+      "icon": "camera",
+      "target": [
+        162,
+        166
+      ],
+      "eye": [
+        925,
+        520,
+        -683
+      ],
+      "labels": [
+        "673220282",
+        "132554405",
+        "132554406",
+        "132555206",
+        "132555209",
+        "132555210",
+        "181662476",
+        "798496301"
+      ],
+      "readout": [
+        307,
+        59
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        0,
+        0
+      ],
+      "eye": [
+        1024,
+        900,
+        -1096
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        55,
+        -2
+      ],
+      "eye": [
+        0,
+        2801,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 1820
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        42.49525,
+        -88.19241
+      ],
+      "elevation_m": 291
+    },
+    "base": {
+      "coordinates": [
+        42.4954,
+        -88.18842
+      ],
+      "elevation_m": 232
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/LOT/55,100/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KENW/observations?limit=240",
+      "label": "NWS LOT and Kenosha, Kenosha Regional Airport"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Forest gaps filled from ESA WorldCover 2021 v200",
+      "url": "https://esa-worldcover.org/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS · USGS 3DEP, GMTED2010 and SRTM",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "Public domain (USGS)"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS LOT and Kenosha, Kenosha Regional Airport",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-31T05:48:23.295Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-31T05:41:13Z",
+    "elevation": [
+      "IL_4_County_QL1_LiDAR_2016_B16 54%",
+      "WI_Kenosha_Racine_Counties_SEWI_Lidar_2017_B17 46%",
+      "USGS 1/3 arc-second 0%"
+    ],
+    "warnings": [
+      "0.4% of the forest map comes from ESA WorldCover, because Meta canopy data is missing there"
+    ]
+  },
+  "backcountry": {
+    "available": false,
+    "because": []
+  },
+  "files": {
+    "weather": "weather.json"
+  }
+}

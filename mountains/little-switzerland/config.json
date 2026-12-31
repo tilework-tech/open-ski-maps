@@ -1,0 +1,59 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Little Switzerland",
+  "slug": "little-switzerland",
+  "region": "Kettle Moraine",
+  "state": "Wisconsin",
+  "country": "US",
+  "website": "https://www.littleswitz.com/",
+  "center": [43.3383, -88.2807],
+  "nightSkiing": {
+    "available": true,
+    "source": "https://www.littleswitz.com/"
+  },
+  "lifts": {
+    "376556125": {
+      "name": "Red Quad",
+      "aliases": ["Chair 1"]
+    },
+    "728113288": {
+      "name": "41 Rope Tow"
+    },
+    "728113289": {
+      "name": "Conveyor Lift 1"
+    },
+    "728113290": null,
+    "728113291": {
+      "name": "Black Quad",
+      "aliases": ["Chair 2"]
+    }
+  },
+  "trails": {
+    "376556113": {
+      "park": true
+    },
+    "728113273": {
+      "name": "41 Park",
+      "park": true
+    },
+    "728113277": {
+      "name": "Easy Cheesy"
+    },
+    "728113284": null,
+    "733681550": {
+      "name": "Happy Trail Park",
+      "park": true
+    },
+    "1303182006": {
+      "name": "Jane's Deal"
+    }
+  },
+  "lodges": {
+    "24672184": {
+      "name": "Main Lodge"
+    },
+    "376556148": {
+      "name": "Base Camp"
+    }
+  }
+}

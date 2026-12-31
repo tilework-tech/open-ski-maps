@@ -1,0 +1,32 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Trollhaugen Ski Area",
+  "slug": "trollhaugen",
+  "region": "St. Croix Valley",
+  "state": "Wisconsin",
+  "country": "US",
+  "website": "https://trollhaugen.com/",
+  "center": [
+    45.3496,
+    -92.622
+  ],
+  "lifts": {
+    "256898650": null
+  },
+  "trails": {
+    "1344832386": {
+      "park": true
+    },
+    "1345174366": {
+      "glade": true
+    },
+    "768986992": {
+      "name": "Nissebakken"
+    }
+  },
+  "lodges": {
+    "769061044": {},
+    "769061050": {},
+    "769061051": {}
+  }
+}

@@ -1,0 +1,13 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"376556107","name":"Chair 3","archetype":"double","seats":2,"path":[[-165,-132],[-118,-110],[-111,-107],[-29,-68],[0,-55],[36,-38],[49,-32]],"rise_m":40,"minutes":1.7,"estimated":true},
+{"id":"376556125","name":"Red Quad","archetype":"quad","seats":4,"path":[[-190,-69],[-181,-64],[-117,-24],[-38,28],[-8,48]],"aliases":["Chair 1"],"rise_m":45,"minutes":1.6,"estimated":true},
+{"id":"728113287","name":"Big Deal Rope Tow","archetype":"surface","seats":1,"path":[[-219,-47],[-7,79]],"surface":"rope","rise_m":48,"minutes":1.8,"estimated":true},
+{"id":"728113288","name":"41 Rope Tow","archetype":"surface","seats":1,"path":[[-128,-143],[20,-25]],"surface":"rope","rise_m":33,"minutes":1.4,"estimated":true},
+{"id":"728113289","name":"Conveyor Lift 1","archetype":"carpet","seats":1,"path":[[-244,-18],[-174,60]],"rise_m":13,"minutes":2.5,"estimated":true},
+{"id":"728113291","name":"Black Quad","archetype":"quad","seats":4,"path":[[223,149],[182,127],[148,109],[101,85],[52,58],[27,45],[18,40]],"aliases":["Chair 2"],"rise_m":45,"minutes":1.7,"estimated":true},
+{"id":"728113292","name":"Chair 4","archetype":"double","seats":2,"path":[[275,71],[221,47],[164,21],[102,-8],[70,-23],[64,-25]],"rise_m":41,"minutes":1.7,"estimated":true}
+]
+}

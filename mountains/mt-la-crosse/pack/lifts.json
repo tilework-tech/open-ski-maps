@@ -1,0 +1,10 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"207993087","name":"Bluff Runner","archetype":"double","seats":2,"path":[[-74,-225],[-119,-180],[-159,-139],[-228,-68],[-258,-38],[-272,-24]],"aliases":["Chair 1","Spotlight Chair"],"rise_m":70,"minutes":2.5},
+{"id":"207993088","name":"Cobbie’s Ride","archetype":"double","seats":2,"path":[[130,-236],[126,-222],[118,-191],[107,-142],[78,-22],[66,24],[58,58],[30,173],[17,229],[11,253],[7,269],[4,281]],"aliases":["Chair 2","Mountaintop Chair"],"rise_m":128,"minutes":5.5},
+{"id":"207993089","name":"Helke’s Haul","archetype":"double","seats":2,"path":[[175,-236],[177,-220],[180,-197],[187,-145],[195,-84],[206,-3],[213,48],[213,54],[215,63]],"aliases":["Chair 3","Applebottom Chair"],"rise_m":65,"minutes":2.2,"estimated":true},
+{"id":"207993090","name":"Moving Carpet","archetype":"carpet","seats":1,"path":[[-195,-276],[-230,-205]],"rise_m":9,"minutes":1.9,"estimated":true}
+]
+}
