@@ -1,0 +1,19 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Mont du Lac",
+  "slug": "mont-du-lac",
+  "region": "Douglas County",
+  "state": "Wisconsin",
+  "country": "US",
+  "center": [
+    46.6523,
+    -92.2884
+  ],
+  "website": "https://www.mdlresort.com/",
+  "lifts": {
+    "1154036264": {
+      "name": "Rope Tow"
+    },
+    "1364134675": null
+  }
+}

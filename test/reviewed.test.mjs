@@ -14,6 +14,16 @@ const live = catalog.filter((m) => m.status === "live");
 // data, review the difference and update the row.
 // slug, mapped runs, lifts, lit runs, off-map features, notes
 const counts = [
+  ["sunburst", 11, 8, 0, 9, 0],
+  ["grand-geneva", 19, 6, 0, 6, 0],
+  ["christmas-mountain", 13, 2, 5, 0, 0],
+  ["bruce-mound", 13, 5, 0, 5, 0],
+  ["camp-10", 15, 2, 0, 13, 0],
+  ["mont-du-lac", 11, 3, 0, 18, 0],
+  ["ausblick", 9, 2, 0, 0, 1],
+  ["heiliger-huegel", 7, 2, 0, 0, 1],
+  ["crystal-ridge", 9, 5, 0, 13, 0],
+  ["blackhawk-ski-club", 5, 3, 0, 0, 1],
   ["cuchara-mountain-park", 9, 1, 0, 31, 1],
   ["echo-mountain", 7, 2, 0, 19, 0],
   ["howelsen-hill", 16, 4, 1, 17, 0],
@@ -515,6 +525,17 @@ const counts = [
 ];
 // Lifts whose model says something about the place.
 const lifts = {
+  "grand-geneva": [
+    ["Grand Notch", { archetype: "double", seats: 2 }],
+    ["Grand Valley", { archetype: "double", seats: 2 }],
+    ["Grand Slope", { archetype: "double", seats: 2 }],
+  ],
+  "bruce-mound": [["Chairlift", { archetype: "triple", seats: 3 }]],
+  "camp-10": [["Double Chair", { archetype: "double", seats: 2 }]],
+  ausblick: [["Triple Chair", { archetype: "triple", seats: 3 }]],
+  "blackhawk-ski-club": [
+    ["East Side Rope Tow", { surface: "rope", archetype: "surface" }],
+  ],
   "caberfae-peaks": [
     ["East Peak Triple", { archetype: "triple", seats: 3 }],
     ["Green Mountain Flying Carpet", { archetype: "carpet" }],
@@ -1465,8 +1486,8 @@ const warnings = {
   heavenly: /Gates only · Unpatrolled/,
 };
 
-test("499 mountains are live, and each has its own pack folder", () => {
-  assert.equal(live.length, 499);
+test("509 mountains are live, and each has its own pack folder", () => {
+  assert.equal(live.length, 509);
   assert.deepEqual(live.map((m) => m.slug).sort(), [...slugs].sort());
   assert.deepEqual(
     [...counts.map(([slug]) => slug), "killington"].sort(),
@@ -1638,12 +1659,14 @@ test("neighbors in the Wasatch share no run and no lift", () => {
 test("private clubs say who may visit", () => {
   for (const slug of [
     "alpine-ski-club",
+    "ausblick",
     "beaver-valley",
     "caledon-ski-club",
     "cazenovia-ski-club",
     "craigleith-ski-club",
     "devils-glen-country-club",
     "georgian-peaks-club",
+    "heiliger-huegel",
     "hunt-hollow-ski-club",
     "mansfield-ski-club",
     "mystic-mountain",
@@ -1659,6 +1682,7 @@ test("private clubs say who may visit", () => {
       slug,
     );
   for (const [slug, visitors] of [
+    ["blackhawk-ski-club", /members only/],
     ["holimont", /for members and/],
     ["mount-greylock-ski-club", /members and their guests/],
     ["proctor", /private training hill/],
@@ -1777,6 +1801,13 @@ test("Silver Mountain's vertical drop starts at its lowest run, not in Kellogg",
 test("a tow for snow tubing is not a ski lift", () => {
   assert.ok(!load("dry-hill").lifts.some((l) => l.id === "1546783317"));
   assert.ok(!load("bogus-basin").lifts.some((l) => l.id === "1239002101"));
+  for (const [slug, carpets] of [
+    ["sunburst", ["256888578", "736279721"]],
+    ["bruce-mound", ["1360484139"]],
+    ["mont-du-lac", ["1364134675"]],
+    ["crystal-ridge", ["733681543"]],
+  ])
+    assert.ok(!load(slug).lifts.some((l) => carpets.includes(l.id)), slug);
 });
 test("ski lines beyond the gates are tours, never runs of the resort", () => {
   const { trails, offmap } = load("jackson-hole");
@@ -1975,6 +2006,10 @@ test("Midwest terrain parks are the ones that their resorts name", () => {
       ],
     ],
     ["welch-village", ["Heidi's Hollow", "Ski Bob"]],
+    ["sunburst", ["North Park", "Ridge Runner", "South Park"]],
+    ["grand-geneva", ["The Basin Terrain Park"]],
+    ["bruce-mound", ["Show Off", "Terrain Park"]],
+    ["crystal-ridge", ["Freestyle Terrain", "Pebble Park", "Rubble Stoke"]],
     ["christie-mountain", ["Rusty's Revenge"]],
     ["devils-head", ["Devil's Air Park"]],
     [
@@ -2003,4 +2038,14 @@ test("Midwest terrain parks are the ones that their resorts name", () => {
 test("Cascade Mountain leaves out the lines that have neither a name nor a grade", () => {
   const { trails } = load("cascade-mountain");
   assert.ok(!trails.some((t) => !t.name && !t.difficulty));
+});
+test("no route leads out of a private Wisconsin club", () => {
+  for (const slug of ["ausblick", "heiliger-huegel", "blackhawk-ski-club"]) {
+    const { offmap, navigation } = load(slug);
+    assert.deepEqual(offmap, [], slug);
+    assert.equal(navigation, null, slug);
+  }
+});
+test("tubing lanes are not ski runs at Sunburst", () => {
+  assert.ok(!load("sunburst").trails.some((t) => /tubing/i.test(t.name)));
 });

@@ -1,0 +1,13 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"1285802920","name":"South run","difficulty":"intermediate","path":[[-185,5],[-176,25],[-166,35],[-146,44],[-31,64],[13,83],[67,111],[109,111],[131,95],[174,38]],"grooming":"classic","length_m":432,"drop_m":75,"maxSlope_deg":22},
+{"id":"1285802921","name":"Upper North run","difficulty":"intermediate","path":[[-185,5],[-165,-10],[-150,-15],[-58,-24],[-11,-25],[27,-19],[72,-4],[118,16],[128,21],[155,34]],"grooming":"classic","length_m":365,"drop_m":76,"maxSlope_deg":27},
+{"id":"1285802922","name":"Lower North run","difficulty":"intermediate","path":[[-150,-15],[-5,-51],[24,-55],[62,-45],[122,-18],[158,21]],"grooming":"classic","length_m":344,"drop_m":69,"maxSlope_deg":22},
+{"id":"1285802923","name":"Double Trouble","difficulty":"advanced","path":[[-185,5],[-196,-23],[-187,-42],[-171,-57],[-158,-68],[-130,-79],[-102,-77],[-77,-78],[-54,-84],[6,-98],[47,-98],[73,-91],[104,-71],[158,21]],"grooming":"classic","length_m":479,"drop_m":75,"maxSlope_deg":28},
+{"id":"1285802924","name":"The Plunge","difficulty":"advanced","path":[[-130,-79],[-111,-114],[-94,-136],[-79,-144],[-48,-151],[-20,-152],[10,-146],[73,-91]],"grooming":"classic","length_m":265,"drop_m":45,"maxSlope_deg":33},
+{"id":"1285802925","name":"South run","difficulty":"intermediate","path":[[-176,25],[-93,29],[-61,31],[4,42],[29,47],[60,54],[78,61],[89,63],[98,61],[161,41]],"grooming":"classic","length_m":352,"drop_m":72,"maxSlope_deg":21},
+{"id":"1442266788","name":"Bunny hill","difficulty":"novice","path":[[20,109],[103,122],[179,128]],"grooming":"classic","length_m":162,"drop_m":23,"maxSlope_deg":14}
+]
+}

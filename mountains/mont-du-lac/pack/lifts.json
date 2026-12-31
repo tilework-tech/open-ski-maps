@@ -1,0 +1,9 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"1154035755","name":"Chairlift","archetype":"double","seats":2,"path":[[-119,-188],[-114,-141],[-107,-67],[-101,7],[-95,67],[-86,171],[-82,208]],"rise_m":84,"minutes":2.9,"estimated":true},
+{"id":"1154036264","name":"Rope Tow","archetype":"surface","seats":1,"path":[[-37,-128],[-34,78]],"surface":"rope","rise_m":47,"minutes":1.5,"estimated":true},
+{"id":"1341150849","name":"Pancake Conveyor","archetype":"carpet","seats":1,"path":[[-83,-230],[-49,-199]],"rise_m":3,"minutes":1.1,"estimated":true}
+]
+}

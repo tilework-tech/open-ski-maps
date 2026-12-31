@@ -1,0 +1,42 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "The Mountain Top at Grand Geneva",
+  "slug": "grand-geneva",
+  "region": "Lake Geneva",
+  "state": "Wisconsin",
+  "country": "US",
+  "center": [
+    42.611,
+    -88.3853
+  ],
+  "website": "https://www.grandgeneva.com/ski-snow-sports",
+  "nightSkiing": {
+    "available": true,
+    "source": "https://www.grandgeneva.com/ski-snow-sports"
+  },
+  "lifts": {
+    "256886681": {
+      "archetype": "double",
+      "seats": 2
+    },
+    "256886682": {
+      "archetype": "double",
+      "seats": 2
+    },
+    "256886683": {
+      "archetype": "double",
+      "seats": 2
+    }
+  },
+  "trails": {
+    "1493493223": {
+      "difficulty": null,
+      "park": true
+    }
+  },
+  "lodges": {
+    "493595077": {
+      "name": "The Mountain Top Ski Chalet"
+    }
+  }
+}

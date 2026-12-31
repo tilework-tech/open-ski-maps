@@ -1,0 +1,11 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"1238611784","name":"Hill 3/4","difficulty":null,"path":[[-89,208],[-78,195],[-73,174],[-77,143],[-86,109],[-95,79],[-104,55],[-109,15],[-113,7]],"grooming":"unknown","length_m":213,"drop_m":27,"maxSlope_deg":21},
+{"id":"1238611785","name":"Hill 2","difficulty":null,"path":[[-116,197],[-126,136],[-136,83],[-135,44],[-129,8]],"grooming":"unknown","length_m":194,"drop_m":29,"maxSlope_deg":13},
+{"id":"1238611786","name":"Hill 1","difficulty":null,"path":[[-129,229],[-150,228],[-174,221],[-187,204],[-188,180],[-190,154],[-188,144]],"grooming":"unknown","length_m":129,"drop_m":16,"maxSlope_deg":11},
+{"id":"1238611787","name":"Leonards Way","difficulty":null,"path":[[140,-11],[142,-45],[145,-88],[143,-142],[144,-179],[147,-204],[157,-228]],"grooming":"unknown","length_m":225,"drop_m":44,"maxSlope_deg":23},
+{"id":"1238611788","name":"Hill 6","difficulty":null,"path":[[167,-10],[179,-20],[190,-37],[194,-56],[198,-81],[196,-106],[186,-134],[180,-164],[177,-185],[177,-197],[177,-209],[176,-220],[173,-228]],"grooming":"unknown","length_m":234,"drop_m":38,"maxSlope_deg":23}
+]
+}

@@ -1,0 +1,11 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors · ORNL USA Structures · BUILD_ID 53194449",
+"lodges": [
+{"id":"lodge-ornl-53194449","name":"Lodge","point":[35,-146]}
+],
+"places": [],
+"buildings": [
+{"height_m":22,"path":[[59,-140],[51,-128],[27,-143],[28,-144],[23,-148],[27,-154],[29,-153],[32,-158],[59,-140]]}
+]
+}

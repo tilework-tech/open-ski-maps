@@ -1,0 +1,18 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Christmas Mountain",
+  "slug": "christmas-mountain",
+  "region": "Wisconsin Dells",
+  "state": "Wisconsin",
+  "country": "US",
+  "center": [
+    43.6054,
+    -89.8582
+  ],
+  "website": "https://christmasmountainvillage.co/",
+  "lodges": {
+    "482760021": {
+      "name": "Mulligans"
+    }
+  }
+}

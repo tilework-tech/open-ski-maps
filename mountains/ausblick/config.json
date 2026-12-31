@@ -1,0 +1,34 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Ausblick Ski Hill",
+  "slug": "ausblick",
+  "region": "Waukesha County",
+  "state": "Wisconsin",
+  "country": "US",
+  "center": [
+    43.1342,
+    -88.2689
+  ],
+  "website": "https://www.ausblick.org/",
+  "nightSkiing": {
+    "available": true,
+    "source": "https://www.ausblick.org/guest-passes"
+  },
+  "navigation": false,
+  "reviewedRoutesOnly": true,
+  "lifts": {
+    "256888020": {
+      "name": "Triple Chair",
+      "archetype": "triple",
+      "seats": 3
+    },
+    "1303179707": {
+      "name": "Handle Tow"
+    }
+  },
+  "lodges": {
+    "1042344104": {
+      "name": "Lodge"
+    }
+  }
+}

@@ -81,7 +81,7 @@ const byRegion = {
   'North Carolina': 'appalachian-mountain beech cataloochee hatley-pointe sugar',
   Tennessee: 'ober-mountain',
   Michigan: 'alpine-valley-mi big-powderhorn-mountain bittersweet black-river-basin boyne-mountain caberfae-peaks cannonsburg crystal-mountain-mi jackson-creek-summit marquette-mountain missaukee-mountain mont-ripley mount-bohemia mount-zion mt-brighton mt-holly norway-mountain nubs-nob otsego-club pine-knob pine-mountain porcupine-mountains schuss-mountain ski-brule snow-snake swiss-valley the-highlands the-homestead-mi timber-ridge treetops',
-  Wisconsin: 'alpine-valley-wi cascade-mountain christie-mountain devils-head granite-peak little-switzerland mt-la-crosse nordic-mountain trollhaugen tyrol-basin whitecap-mountain wilmot-mountain',
+  Wisconsin: 'alpine-valley-wi ausblick blackhawk-ski-club bruce-mound camp-10 cascade-mountain christie-mountain christmas-mountain crystal-ridge devils-head grand-geneva granite-peak heiliger-huegel little-switzerland mont-du-lac mt-la-crosse nordic-mountain sunburst trollhaugen tyrol-basin whitecap-mountain wilmot-mountain',
   Minnesota: 'afton-alps lutsen-mountains welch-village',
   'South Dakota': 'terry-peak',
   Colorado: 'arapahoe-basin aspen-highlands aspen-mountain aspen-snowmass beaver-creek breckenridge buttermilk copper-mountain crested-butte cuchara-mountain-park echo-mountain eldora granby-ranch howelsen-hill kendall-mountain keystone loveland-basin monarch-mountain powderhorn purgatory silverton-mountain ski-cooper steamboat sunlight-mountain telluride vail winter-park wolf-creek',
@@ -115,8 +115,8 @@ test('regions hold all live maps between them', () => {
     expect(live.map((m) => m.slug).sort()).toEqual(byRegion[name as keyof typeof byRegion].split(' '))
   }
   const listed = Object.values(byRegion).flatMap((slugs) => slugs.split(' '))
-  expect(listed).toHaveLength(499)
-  expect(selectMountains(MountainRegistry, {})).toHaveLength(499)
+  expect(listed).toHaveLength(509)
+  expect(selectMountains(MountainRegistry, {})).toHaveLength(509)
 })
 test('the site speaks of mountains everywhere, not of one coast', () => {
   for (const file of ['README.md', 'web/index.html', 'web/src/main.ts', 'web/docs.md', 'pack.schema.json'])

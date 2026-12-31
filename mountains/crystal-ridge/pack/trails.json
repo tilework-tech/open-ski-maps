@@ -1,0 +1,15 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"733681547","name":"Crystal Bowl","difficulty":"intermediate","path":[[-71,110],[-64,-171]],"grooming":"unknown","length_m":287,"drop_m":56,"maxSlope_deg":23},
+{"id":"733681548","name":"Whitnall Way","difficulty":"advanced","path":[[-109,70],[-115,22],[-120,-21],[-127,-66],[-135,-112],[-139,-128],[-137,-138],[-135,-146],[-134,-154],[-131,-165],[-127,-170],[-120,-176],[-111,-180],[-101,-181],[-96,-180],[-89,-177],[-85,-172],[-89,-163]],"grooming":"unknown","length_m":310,"drop_m":56,"maxSlope_deg":18},
+{"id":"733681549","name":"Easy Street","difficulty":"easy","path":[[74,119],[59,11],[57,6],[53,4],[43,2],[32,-1],[23,-6],[13,-16],[6,-29],[1,-47],[-2,-57],[-8,-81],[-19,-121],[-27,-162],[-28,-167],[-31,-170],[-33,-171],[-36,-171],[-37,-169],[-38,-166]],"grooming":"unknown","length_m":339,"drop_m":35,"maxSlope_deg":13},
+{"id":"741726412","name":"The Drop","difficulty":"advanced","path":[[-113,142],[-109,125],[-109,70]],"grooming":"unknown","length_m":74,"drop_m":13,"maxSlope_deg":16},
+{"id":"741726413","name":"Ridge Runner","difficulty":"intermediate","path":[[-64,135],[70,123],[72,122],[74,119]],"grooming":"unknown","length_m":142,"drop_m":19,"maxSlope_deg":13},
+{"id":"741726414","name":"Rubble Stoke","difficulty":null,"path":[[-54,119],[-49,83],[-19,-121]],"grooming":"no","park":true,"length_m":247,"drop_m":48,"maxSlope_deg":17},
+{"id":"741726415","name":"Pebble Park","difficulty":null,"path":[[-54,119],[-12,79],[7,54],[17,24],[23,-6]],"grooming":"no","park":true,"length_m":156,"drop_m":34,"maxSlope_deg":20},
+{"id":"741726416","name":"Freestyle Terrain","difficulty":null,"path":[[-61,119],[-54,119],[74,119]],"grooming":"no","park":true,"length_m":136,"drop_m":19,"maxSlope_deg":14},
+{"id":"1446639815","name":"Ricci Road","difficulty":"easy","path":[[-2,-57],[11,-74],[21,-98],[17,-118],[2,-139],[-21,-162],[-28,-167]],"grooming":"unknown","length_m":135,"drop_m":13,"maxSlope_deg":10}
+]
+}

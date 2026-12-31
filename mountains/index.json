@@ -9573,5 +9573,195 @@
     "night": true,
     "source": "https://www.norwaymt.com/",
     "liveOps": false
+  },
+  {
+    "slug": "sunburst",
+    "name": "Sunburst Ski Area",
+    "state": "WI",
+    "region": "WI",
+    "center": [
+      -88.2243,
+      43.4946
+    ],
+    "status": "live",
+    "vertical": 203,
+    "trails": 11,
+    "lifts": 8,
+    "glades": false,
+    "backcountry": false,
+    "night": true,
+    "source": "https://skisunburst.com/",
+    "liveOps": false
+  },
+  {
+    "slug": "grand-geneva",
+    "name": "The Mountain Top at Grand Geneva",
+    "state": "WI",
+    "region": "WI",
+    "center": [
+      -88.3882,
+      42.6106
+    ],
+    "status": "live",
+    "vertical": 121,
+    "trails": 19,
+    "lifts": 6,
+    "glades": false,
+    "backcountry": false,
+    "night": true,
+    "source": "https://www.grandgeneva.com/ski-snow-sports",
+    "liveOps": false
+  },
+  {
+    "slug": "christmas-mountain",
+    "name": "Christmas Mountain",
+    "state": "WI",
+    "region": "WI",
+    "center": [
+      -89.8616,
+      43.6074
+    ],
+    "status": "live",
+    "vertical": 194,
+    "trails": 13,
+    "lifts": 2,
+    "glades": false,
+    "backcountry": false,
+    "night": true,
+    "source": "https://christmasmountainvillage.co/",
+    "liveOps": false
+  },
+  {
+    "slug": "bruce-mound",
+    "name": "Bruce Mound",
+    "state": "WI",
+    "region": "WI",
+    "center": [
+      -90.7877,
+      44.4452
+    ],
+    "status": "live",
+    "vertical": 325,
+    "trails": 13,
+    "lifts": 5,
+    "glades": false,
+    "backcountry": false,
+    "night": true,
+    "source": "https://www.clarkcountywi.gov/brucemound",
+    "liveOps": false
+  },
+  {
+    "slug": "camp-10",
+    "name": "Camp 10",
+    "state": "WI",
+    "region": "WI",
+    "center": [
+      -89.5047,
+      45.549
+    ],
+    "status": "live",
+    "vertical": 210,
+    "trails": 15,
+    "lifts": 2,
+    "glades": false,
+    "backcountry": false,
+    "night": false,
+    "source": "https://www.openstreetmap.org",
+    "liveOps": false
+  },
+  {
+    "slug": "mont-du-lac",
+    "name": "Mont du Lac",
+    "state": "WI",
+    "region": "WI",
+    "center": [
+      -92.2846,
+      46.6501
+    ],
+    "status": "live",
+    "vertical": 279,
+    "trails": 11,
+    "lifts": 3,
+    "glades": false,
+    "backcountry": false,
+    "night": false,
+    "source": "https://www.mdlresort.com/",
+    "liveOps": false
+  },
+  {
+    "slug": "ausblick",
+    "name": "Ausblick Ski Hill",
+    "state": "WI",
+    "region": "WI",
+    "center": [
+      -88.266,
+      43.1334
+    ],
+    "status": "live",
+    "vertical": 184,
+    "trails": 9,
+    "lifts": 2,
+    "glades": false,
+    "backcountry": false,
+    "night": true,
+    "source": "https://www.ausblick.org/",
+    "liveOps": false
+  },
+  {
+    "slug": "heiliger-huegel",
+    "name": "Heiliger Huegel Ski Club",
+    "state": "WI",
+    "region": "WI",
+    "center": [
+      -88.3131,
+      43.2526
+    ],
+    "status": "live",
+    "vertical": 256,
+    "trails": 7,
+    "lifts": 2,
+    "glades": false,
+    "backcountry": false,
+    "night": true,
+    "source": "https://www.hhskiclub.com/",
+    "liveOps": false
+  },
+  {
+    "slug": "crystal-ridge",
+    "name": "Crystal Ridge",
+    "state": "WI",
+    "region": "WI",
+    "center": [
+      -88.0165,
+      42.9216
+    ],
+    "status": "live",
+    "vertical": 226,
+    "trails": 9,
+    "lifts": 5,
+    "glades": false,
+    "backcountry": false,
+    "night": true,
+    "source": "https://crystalridge.com/",
+    "liveOps": false
+  },
+  {
+    "slug": "blackhawk-ski-club",
+    "name": "Blackhawk Ski Club",
+    "state": "WI",
+    "region": "WI",
+    "center": [
+      -89.5688,
+      43.0845
+    ],
+    "status": "live",
+    "vertical": 141,
+    "trails": 5,
+    "lifts": 3,
+    "glades": false,
+    "backcountry": false,
+    "night": true,
+    "source": "https://blackhawkskiclub.org/",
+    "liveOps": false
   }
 ]

@@ -1,0 +1,19 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Heiliger Huegel Ski Club",
+  "slug": "heiliger-huegel",
+  "region": "Kettle Moraine",
+  "state": "Wisconsin",
+  "country": "US",
+  "center": [
+    43.2517,
+    -88.3151
+  ],
+  "website": "https://www.hhskiclub.com/",
+  "nightSkiing": {
+    "available": true,
+    "source": "https://www.hhskiclub.com/"
+  },
+  "navigation": false,
+  "reviewedRoutesOnly": true
+}

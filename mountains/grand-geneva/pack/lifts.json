@@ -1,0 +1,12 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"256886679","name":"Grand Prairie","archetype":"carpet","seats":1,"path":[[57,-126],[40,-172]],"rise_m":3,"minutes":1.2,"estimated":true},
+{"id":"256886680","name":"Grand Meadow","archetype":"carpet","seats":1,"path":[[-23,-86],[-50,-37]],"rise_m":5,"minutes":1.3,"estimated":true},
+{"id":"256886681","name":"Grand Slope","archetype":"double","seats":2,"path":[[-124,-106],[-127,-94],[-136,-65],[-150,-16],[-166,40],[-177,79]],"rise_m":24,"minutes":1.4,"estimated":true},
+{"id":"256886682","name":"Grand Valley","archetype":"double","seats":2,"path":[[68,-85],[60,-77],[39,-55],[-22,6],[-37,21],[-98,84],[-105,91]],"rise_m":37,"minutes":1.8,"estimated":true},
+{"id":"256886683","name":"Grand Notch","archetype":"double","seats":2,"path":[[191,-77],[188,-69],[176,-21],[166,16],[162,31],[159,42]],"rise_m":36,"minutes":0.9,"estimated":true},
+{"id":"1493493222","name":"Terrain Park","archetype":"surface","seats":1,"path":[[59,172],[-27,118]],"surface":"rope","rise_m":26,"minutes":0.8,"estimated":true}
+]
+}

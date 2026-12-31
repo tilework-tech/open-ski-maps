@@ -1,0 +1,234 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "heiliger-huegel-wisconsin",
+  "slug": "heiliger-huegel",
+  "name": "Heiliger Huegel Ski Club",
+  "region": "Kettle Moraine",
+  "state": "Wisconsin",
+  "country": "US",
+  "website": "https://www.hhskiclub.com/",
+  "center": [
+    43.2526,
+    -88.3131
+  ],
+  "bounds": [
+    -88.35004,
+    43.2256,
+    -88.27616,
+    43.2796
+  ],
+  "timezone": "America/Chicago",
+  "projection": {
+    "origin": [
+      43.2526,
+      -88.3131
+    ],
+    "metersPerDegree": [
+      111098.8,
+      81206.2
+    ]
+  },
+  "radius_m": 3000,
+  "elevation": {
+    "summit_m": 390,
+    "base_m": 312
+  },
+  "stats": {
+    "lifts": 2,
+    "trails": 7,
+    "vertical_m": 78,
+    "trailLength_km": 2.4,
+    "easy": 1,
+    "intermediate": 4,
+    "advanced": 2,
+    "expert": 0,
+    "glades": 0,
+    "lit": 0,
+    "longestRun_m": 479
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "https://www.hhskiclub.com/"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 601,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 1536,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 1
+    }
+  },
+  "areas": [
+    {
+      "name": "Lift 1",
+      "point": [
+        -172,
+        3
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Heiliger Huegel Ski Club",
+      "icon": "peak",
+      "target": [
+        6,
+        5
+      ],
+      "elevation_m": 360,
+      "eye": [
+        1495,
+        465,
+        127
+      ],
+      "width_m": 1680
+    },
+    {
+      "name": "Base area",
+      "icon": "camera",
+      "target": [
+        11,
+        128
+      ],
+      "eye": [
+        1146,
+        520,
+        97
+      ],
+      "labels": [
+        "1285802919",
+        "1449570660"
+      ],
+      "readout": [
+        190,
+        143
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        -200,
+        0
+      ],
+      "eye": [
+        368,
+        900,
+        -1454
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        -3,
+        -4
+      ],
+      "eye": [
+        0,
+        2801,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 1820
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        43.25257,
+        -88.31522
+      ],
+      "elevation_m": 390
+    },
+    "base": {
+      "coordinates": [
+        43.25131,
+        -88.31076
+      ],
+      "elevation_m": 312
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/MKX/74,74/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KUES/observations?limit=240",
+      "label": "NWS MKX and Waukesha County Airport"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS · USGS 3DEP, GMTED2010 and SRTM",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "Public domain (USGS)"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS MKX and Waukesha County Airport",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-31T06:01:42.643Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-31T05:49:29Z",
+    "elevation": [
+      "WI_SEWRPC_2017 100%"
+    ],
+    "warnings": []
+  },
+  "backcountry": {
+    "available": false,
+    "because": []
+  },
+  "files": {
+    "weather": "weather.json"
+  }
+}

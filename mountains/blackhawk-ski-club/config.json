@@ -1,0 +1,37 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Blackhawk Ski Club",
+  "slug": "blackhawk-ski-club",
+  "region": "Dane County",
+  "state": "Wisconsin",
+  "country": "US",
+  "center": [
+    43.082,
+    -89.5714
+  ],
+  "website": "https://blackhawkskiclub.org/",
+  "nightSkiing": {
+    "available": true,
+    "source": "https://blackhawkskiclub.org/hours-conditions-maps"
+  },
+  "navigation": false,
+  "reviewedRoutesOnly": true,
+  "lifts": {
+    "256889430": {
+      "name": "East Side Rope Tow",
+      "archetype": "surface",
+      "surface": "rope",
+      "seats": 1
+    },
+    "256889432": {
+      "name": "Hill 2 Rope Tow"
+    },
+    "256889433": {
+      "name": "Hill 1 Rope Tow"
+    }
+  },
+  "lodges": {
+    "675750769": {},
+    "675750795": {}
+  }
+}

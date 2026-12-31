@@ -1,0 +1,30 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Camp 10",
+  "slug": "camp-10",
+  "region": "Northwoods",
+  "state": "Wisconsin",
+  "country": "US",
+  "center": [
+    45.5502,
+    -89.504
+  ],
+  "usgsSurveys": [
+    {
+      "survey": "Lincoln_County_WI_QL2_LiDAR_BAA/WI_LincolnCo_2015",
+      "heights": "feet"
+    }
+  ],
+  "lifts": {
+    "256899705": {
+      "name": "Double Chair",
+      "archetype": "double",
+      "seats": 2
+    }
+  },
+  "lodges": {
+    "lodge-ornl-53194449": {
+      "name": "Lodge"
+    }
+  }
+}

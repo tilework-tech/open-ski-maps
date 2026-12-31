@@ -1,0 +1,243 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "blackhawk-ski-club-wisconsin",
+  "slug": "blackhawk-ski-club",
+  "name": "Blackhawk Ski Club",
+  "region": "Dane County",
+  "state": "Wisconsin",
+  "country": "US",
+  "website": "https://blackhawkskiclub.org/",
+  "center": [
+    43.0845,
+    -89.5688
+  ],
+  "bounds": [
+    -89.60564,
+    43.0575,
+    -89.53196,
+    43.1115
+  ],
+  "timezone": "America/Chicago",
+  "projection": {
+    "origin": [
+      43.0845,
+      -89.5688
+    ],
+    "metersPerDegree": [
+      111095.5,
+      81429.2
+    ]
+  },
+  "radius_m": 3000,
+  "elevation": {
+    "summit_m": 326,
+    "base_m": 283
+  },
+  "stats": {
+    "lifts": 3,
+    "trails": 5,
+    "vertical_m": 43,
+    "trailLength_km": 1,
+    "easy": 0,
+    "intermediate": 0,
+    "advanced": 0,
+    "expert": 0,
+    "glades": 0,
+    "lit": 0,
+    "longestRun_m": 234
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "https://blackhawkskiclub.org/hours-conditions-maps"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 601,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 1536,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 1
+    }
+  },
+  "areas": [
+    {
+      "name": "East Chalet",
+      "point": [
+        124,
+        21
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Blackhawk Ski Club",
+      "icon": "peak",
+      "target": [
+        -77,
+        8
+      ],
+      "elevation_m": 310,
+      "eye": [
+        -134,
+        465,
+        -1494
+      ],
+      "width_m": 1680
+    },
+    {
+      "name": "East Chalet",
+      "icon": "camera",
+      "target": [
+        140,
+        200
+      ],
+      "eye": [
+        -103,
+        520,
+        -1145
+      ],
+      "labels": [
+        "675750769",
+        "256889430",
+        "256889432",
+        "256889433"
+      ],
+      "readout": [
+        124,
+        21
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        200,
+        -200
+      ],
+      "eye": [
+        -1132,
+        900,
+        -984
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        4,
+        0
+      ],
+      "eye": [
+        0,
+        2801,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 1820
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        43.08464,
+        -89.56698
+      ],
+      "elevation_m": 326
+    },
+    "base": {
+      "coordinates": [
+        43.08656,
+        -89.56681
+      ],
+      "elevation_m": 283
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/MKX/32,64/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KC29/observations?limit=240",
+      "label": "NWS MKX and Middleton Muni - Morey Field"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Forest gaps filled from ESA WorldCover 2021 v200",
+      "url": "https://esa-worldcover.org/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS · USGS 3DEP, GMTED2010 and SRTM",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "Public domain (USGS)"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS MKX and Middleton Muni - Morey Field",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-31T06:01:52.026Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-31T05:51:35Z",
+    "elevation": [
+      "WI_4CountyStatewide_2017_A17 100%"
+    ],
+    "warnings": [
+      "0.5% of the forest map comes from ESA WorldCover, because Meta canopy data is missing there"
+    ]
+  },
+  "backcountry": {
+    "available": false,
+    "because": []
+  },
+  "files": {
+    "weather": "weather.json"
+  }
+}
