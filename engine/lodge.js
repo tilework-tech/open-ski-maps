@@ -55,7 +55,7 @@ export function lodgePanel({ panel, link, onClose }) {
         "div",
         details.length
           ? "Seasonal offerings · Check hours before visiting"
-          : "No services are listed yet. Add a note if you know this lodge.",
+          : "No services are listed yet. If you know this lodge, add a personal note and share it with Copy JSON for PR.",
         "season",
       ),
     );

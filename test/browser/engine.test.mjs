@@ -378,12 +378,15 @@ for (const [name, { open: decode, source }] of Object.entries(mountains))
         await ui.shot(`${name} ${size} lodge`);
 
         // Notes
-        const add = panel.getByRole("button", { name: "Add note" });
+        const add = panel.getByRole("button", {
+          name: "Add personal note",
+        });
         await add.click();
         await page.locator("#editor [name=title]").fill("Test <b>note</b>");
         await page.locator("#editor [name=body]").fill("Quiet before ten.");
         await click("Save note");
         assert.ok((await panel.innerText()).includes("Test <b>note</b>"));
+        assert.match(await panel.innerText(), /private · this device only/i);
         await click("Copy JSON for PR");
         const json = JSON.parse(await panel.locator("textarea").inputValue());
         assert.equal(json.targetId, lodge.id);
@@ -685,7 +688,7 @@ for (const size of ["desktop", "phone"])
   test(`a mountain without a report is a plain map that takes requests on ${size}`, async (t) => {
     const ui = await openPage(t, sizes[size]),
       panel = ui.$("#conditions"),
-      ask = ui.page.getByRole("button", { name: /want live trail updates/i });
+      ask = ui.page.getByRole("button", { name: /vote to prioritize/i });
     await mountHistory(ui, {}, { ask: true });
     // Until the host has looked for a report, nobody knows.
     assert.equal(await ask.isVisible(), false);
@@ -728,12 +731,20 @@ for (const size of ["desktop", "phone"])
     await ui.set({ previous: false });
     assert.match(
       await ask.innerText(),
-      /Want live trail updates for this mountain\? Request live data here\./,
+      /Live lift & trail status isn’t available here yet\. Vote to prioritize it\./,
     );
     await ask.click();
     assert.match(
       await panel.getByRole("status").innerText(),
-      /Thanks — we noted your interest in live updates for Testberg/,
+      /Vote recorded — we’ll use it to prioritize live status for Testberg\./,
+    );
+    assert.equal(
+      await panel
+        .getByRole("status")
+        .filter({ hasText: "Vote recorded" })
+        .evaluate((el) => el.getRootNode().activeElement === el),
+      true,
+      "the keyboard moves to the answer",
     );
     assert.equal(await ask.count(), 0);
     assert.deepEqual(await ui.page.evaluate(() => asked), ["testberg"]);
@@ -745,7 +756,7 @@ for (const size of ["desktop", "phone"])
         today: { lifts: { cabin: { open: true } }, closedTrails: [] },
       }),
     );
-    assert.doesNotMatch(await panel.innerText(), /thanks|want live/i);
+    assert.doesNotMatch(await panel.innerText(), /vote|isn’t available/i);
     await ui.shot(`static ${size}`);
     assert.deepEqual(ui.errors, []);
   });
@@ -1849,7 +1860,7 @@ test("panels on a phone stay on the screen and out of each other's way", async (
   await click("Find");
   await ui.toggle("Steepness Warning");
   await click("Layers");
-  await click("Drop map note");
+  await click("Drop personal note");
   const covered = await $("#dropHint").evaluate((hint) => {
     const { left, right, top, bottom } = hint.getBoundingClientRect(),
       y = (top + bottom) / 2;
@@ -2574,6 +2585,69 @@ test("a hill without backcountry offers no trace of it", async (t) => {
   assert.match(await $("#results").innerText(), /No matches/);
   assert.deepEqual(ui.errors, []);
 });
+
+for (const size of ["desktop", "phone"])
+  test(`a visitor's own notes are marked as private everywhere on ${size}`, async (t) => {
+    const ui = await openPage(t, sizes[size]),
+      { page, $, click } = ui,
+      card = $("#feature"),
+      badge = /private · this device only/i;
+    // A note that the visitor wrote on the day that `mountHistory` calls yesterday.
+    await page.evaluate(() => {
+      const { mountain } = resort();
+      localStorage.setItem(
+        "open-ski-maps:" + mountain.id + ":notes",
+        JSON.stringify([
+          {
+            id: "mine",
+            targetType: "lift",
+            targetId: "bubble",
+            category: "tip",
+            title: "Sit on the left",
+            body: "Out of the wind.",
+            author: "Anonymous",
+            createdAt: "2026-12-26T17:00:00Z",
+          },
+        ]),
+      );
+    });
+    await mountHistory(ui);
+
+    if (sizes[size].touch) await click("Layers");
+    await click("Drop personal note");
+    assert.match(await $("#dropHint").innerText(), /personal note/i);
+    const { width, height } = sizes[size];
+    await page.mouse.click(width / 2, height * 0.6);
+    const dialog = page.getByRole("dialog", { name: "Add personal note" });
+    assert.match(await dialog.innerText(), /on this device only/i);
+    await dialog.getByLabel("Title").fill("Meet here");
+    await dialog.getByRole("textbox", { name: "Note" }).fill("At noon.");
+    await ui.shot(`personal note dialog ${size}`);
+    await click("Save note");
+    assert.match(await card.innerText(), /personal note/i);
+    assert.match(await card.innerText(), badge);
+    assert.doesNotMatch(await card.innerText(), /community|map note/i);
+    await ui.shot(`personal note ${size}`);
+    await click("Dismiss");
+
+    await click("Find");
+    await page.getByRole("searchbox").fill("Meet here");
+    assert.match(await $("#results").innerText(), /personal note/i);
+    await click("Find");
+
+    // Beside the notes of the resort
+    await click("Previous Day");
+    await expandReport(ui);
+    const day = $("#dayNotes li").filter({ hasText: "Sit on the left" });
+    assert.match(await day.innerText(), badge);
+
+    // A note that comes with the map is for everyone.
+    await page.evaluate(() => map.select("b2"));
+    assert.match(await card.innerText(), /Crosses private land/);
+    assert.match(await card.innerText(), /curated/i);
+    assert.doesNotMatch(await card.innerText(), badge);
+    assert.deepEqual(ui.errors, []);
+  });
 
 test("a note cannot open a feature of a hill without backcountry", async (t) => {
   const ui = await openPage(t, sizes.desktop),

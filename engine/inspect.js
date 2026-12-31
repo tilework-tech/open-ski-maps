@@ -40,7 +40,11 @@ const title = (f) =>
       : "Unnamed trail");
 const kind = (f) =>
   ({
-    pin: f.feature ? "Community pin · " + f.feature : "Map note",
+    pin: f.feature
+      ? (f.personal ? "Personal" : "Community") + " pin · " + f.feature
+      : f.personal
+        ? "Personal note"
+        : "Map note",
     lodge: "Lodge",
     lift: "Lift",
     trail: f.halfpipe
@@ -225,7 +229,7 @@ export function inspection({
     $("#dropHint").hidden = !on;
     $("#drop").setAttribute("aria-pressed", String(on));
     ui.root.classList.toggle("dropping", on);
-    $("#dropHint span").textContent = "Tap terrain to place a note";
+    $("#dropHint span").textContent = "Tap terrain to place a personal note";
   }
   $("#placeNote").onclick = $("#drop").onclick = () => {
     const active = !state.dropping;
@@ -685,7 +689,7 @@ export function inspection({
           "p",
           f.halfpipe
             ? "OpenStreetMap halfpipe · Shape and dimensions are illustrative."
-            : "OpenStreetMap route · Model counts and positions are illustrative. Pins mark community reports.",
+            : "OpenStreetMap route · Model counts and positions are illustrative. Pins mark community reports and your personal notes.",
         );
       }
       const told = ops.reported(f, state.previous),

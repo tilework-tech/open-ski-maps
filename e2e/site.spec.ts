@@ -375,9 +375,9 @@ test('direct links show the on-demand report, or else the published one, with it
   await expect(panel.getByRole('link', { name: 'On demand' })).toBeVisible()
   await expect(panel).toContainText(/checked/)
   await expect(panel).toContainText(/Snow base\s*18″/)
-  await expect(page.getByRole('button', { name: /want live trail updates/i })).toHaveCount(0)
+  await expect(page.getByRole('button', { name: /vote to prioritize/i })).toHaveCount(0)
 })
-test('direct links to a mountain without a report take a request for one, once', async ({ page }) => {
+test('direct links to a mountain without a report take a vote for one, once', async ({ page }) => {
   const events: string[] = []
   page.on('console', async (m) => {
     if (m.type() === 'info') events.push(JSON.stringify(await Promise.all(m.args().map((a) => a.jsonValue()))))
@@ -387,12 +387,12 @@ test('direct links to a mountain without a report take a request for one, once',
   await page.goto('/m/killington')
   await drawn(page, 'killington')
   const panel = page.locator('#conditions'),
-    ask = page.getByRole('button', { name: 'Want live trail updates for this mountain? Request live data here.' })
+    ask = page.getByRole('button', { name: 'Live lift & trail status isn’t available here yet. Vote to prioritize it.' })
   await unfold(page)
   await expect(ask).toBeVisible()
   await expect(panel).not.toContainText(/sample|illustrative|open|closed/i)
   await ask.click()
-  await expect(panel).toContainText('Thanks — we noted your interest in live updates for Killington')
+  await expect(panel).toContainText('Vote recorded — we’ll use it to prioritize live status for Killington.')
   await expect(ask).toHaveCount(0)
   await expect
     .poll(() => events.filter((e) => e.includes('live_updates_requested')))

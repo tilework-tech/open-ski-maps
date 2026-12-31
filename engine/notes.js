@@ -75,7 +75,7 @@ export function notebook({ pack, ui, onSave }) {
     key = "open-ski-maps:" + pack.mountain.id + ":notes";
   let local = [],
     storage;
-  // Sandboxed frames refuse storage. Notes then last until reload.
+  // Sandboxed frames refuse storage. Notes then last until the visitor leaves the map.
   try {
     storage = window.localStorage;
     const saved = JSON.parse(storage.getItem(key) || "[]");
@@ -89,6 +89,9 @@ export function notebook({ pack, ui, onSave }) {
     ...local,
     ...curated.filter((n) => valid(n) && !local.some((l) => l.id === n.id)),
   ];
+  /** Says on each of the visitor's own notes that nobody else can see it. */
+  const scope = () =>
+    "Private · this " + (storage ? "device" : "visit") + " only";
   function save(note) {
     local = [note, ...local.filter((n) => n.id !== note.id)];
     if (storage)
@@ -111,6 +114,7 @@ export function notebook({ pack, ui, onSave }) {
           coordinates: n.coordinates,
           id: n.id,
           name: n.title,
+          personal: local.includes(n),
           ...(n.category === "park" && {
             feature: features[n.feature],
             featureId: n.feature,
@@ -128,25 +132,26 @@ export function notebook({ pack, ui, onSave }) {
     const group = mk("div", "");
     group.className = "beta";
     const header = mk("div", "");
-    header.append(mk("strong", "Community notes"));
+    header.append(mk("strong", "Notes"));
     if (f.type !== "pin") {
-      const b = mk("button", "Add note");
+      const b = mk("button", "Add personal note");
       b.onclick = () => compose(f);
       header.append(b);
     }
     group.append(header);
     for (const n of list) {
-      const item = mk("article", "");
+      const item = mk("article", ""),
+        mine = local.includes(n);
+      if (mine) {
+        const badge = mk("small", scope());
+        badge.className = "private";
+        item.append(badge);
+      }
       item.append(
         mk(
           "small",
           (n.category === "park" ? "Terrain park feature" : n.category) +
-            " · " +
-            (local.includes(n)
-              ? storage
-                ? "Local"
-                : "This visit"
-              : "Curated"),
+            (mine ? "" : " · Curated"),
         ),
       );
       if (f.type !== "pin") item.append(mk("b", n.title));
@@ -175,7 +180,7 @@ export function notebook({ pack, ui, onSave }) {
         }
         item.append(checks);
       }
-      if (local.includes(n)) {
+      if (mine) {
         const copy = mk("button", "Copy JSON for PR");
         copy.onclick = () => copyNote(n, item, copy);
         item.append(copy);
@@ -204,9 +209,12 @@ export function notebook({ pack, ui, onSave }) {
     category.onchange();
     $("#target").textContent =
       f.type === "pin" ? f.coordinates.join(", ") : f.name || "Unnamed trail";
-    $("#storage").textContent = storage
-      ? "Saved on this device only. Copy JSON to contribute."
-      : "Kept until reload. Copy JSON before leaving.";
+    $("#storage").textContent =
+      (storage
+        ? "Saved privately on this device only."
+        : "Kept privately until you leave this map.") +
+      " Not published unless you share it with Copy JSON for PR.";
+    $("#refused").textContent = "";
     form.onsubmit = (e) => {
       e.preventDefault();
       const data = Object.fromEntries(
@@ -231,7 +239,7 @@ export function notebook({ pack, ui, onSave }) {
         createdAt: now,
       };
       if (!valid(n)) {
-        $("#storage").textContent = "Enter a title and a note.";
+        $("#refused").textContent = "Enter a title and a note.";
         return;
       }
       save(n);
@@ -242,13 +250,17 @@ export function notebook({ pack, ui, onSave }) {
   }
   ui.signal.addEventListener("abort", () => dialog.close(), { once: true });
   dialog.querySelector("[type=button]").onclick = () => dialog.close();
-  /** The notes that people wrote on one day, as { title, body, target }. */
+  /**
+   * The notes that people wrote on one day, as { title, body, scope, target }.
+   * Only the visitor's own notes have a `scope`.
+   */
   const written = (day) =>
     notes()
       .filter((n) => ui.dayOf(n.createdAt) === day)
       .map((n) => ({
         title: n.title,
         body: n.body,
+        scope: local.includes(n) ? scope() : "",
         target:
           n.targetType === "pin"
             ? pins().find((p) => p.id === n.id)

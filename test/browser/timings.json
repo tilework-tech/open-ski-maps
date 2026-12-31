@@ -67,6 +67,8 @@
     "nothing explains the colors over the map, and Layers does": 11,
     "the legend explains the backcountry lines only while they show": 6,
     "a hill without backcountry offers no trace of it": 6,
+    "a visitor's own notes are marked as private everywhere on desktop": 14,
+    "a visitor's own notes are marked as private everywhere on phone": 9,
     "a note cannot open a feature of a hill without backcountry": 2,
     "Backcountry survives a lost graphics context": 12,
     "Backcountry tints hike zones and tree density on desktop": 16,
