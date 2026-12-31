@@ -15,8 +15,9 @@ import {
 } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, relative, resolve } from "node:path";
+import { isDeepStrictEqual } from "node:util";
 import { matrix } from "../tools/ci-matrix.mjs";
-import { plan } from "./browser/plan.mjs";
+import { plan, smoke } from "./browser/plan.mjs";
 
 const root = new URL("..", import.meta.url).pathname,
   suites = join(root, "test/browser");
@@ -71,17 +72,14 @@ test("the shards together run every browser test once, also those without a reco
   const run = runner(
     t,
     {
-      e2e: 3,
-      browser: {
-        "a.test.mjs": {
-          "one (3d) × two?": 5,
-          one: 4,
-          "both have this": 3,
-          "renamed since": 9,
-        },
-        "b.test.mjs": { three: 4, four: 2 },
-        "removed.test.mjs": { gone: 6 },
+      "a.test.mjs": {
+        "one (3d) × two?": 5,
+        one: 4,
+        "both have this": 3,
+        "renamed since": 9,
       },
+      "b.test.mjs": { three: 4, four: 2 },
+      "removed.test.mjs": { gone: 6 },
     },
     Object.fromEntries(
       Object.entries(files).map(([file, names]) => [
@@ -107,7 +105,7 @@ test("the shards together run every browser test once, also those without a reco
 });
 
 test("a shard fails with its tests, its setup or a file that does not load", (t) => {
-  const timings = { e2e: 0, browser: { "a.test.mjs": { good: 1, bad: 1 } } };
+  const timings = { "a.test.mjs": { good: 1, bad: 1 } };
   for (const [body, reason] of [
     [`test("bad", () => { throw new Error("wrong color") });`, /wrong color/],
     [
@@ -125,44 +123,75 @@ test("a shard fails with its tests, its setup or a file that does not load", (t)
 });
 
 test("a shard that does not exist is refused", (t) => {
-  const run = runner(
-    t,
-    { e2e: 0, browser: {} },
-    { "a.test.mjs": passing("a", ["one"]) },
-  );
+  const run = runner(t, {}, { "a.test.mjs": passing("a", ["one"]) });
   for (const shard of ["0/3", "4/3", "2", "x/y"])
     assert.notEqual(run(`--shard=${shard}`).status, 0, shard);
 });
 
-test("a smoke test that was renamed fails the run instead of vanishing", (t) => {
-  const { status, output } = runner(
-    t,
-    { e2e: 0, browser: {} },
-    {
-      "engine.test.mjs": passing("engine", ["something else"]),
-      "offline.test.mjs": passing("offline", ["another"]),
-    },
-  )("--smoke");
-  assert.equal(status, 1);
-  assert.match(output, /did not run/i);
+test("a smoke test that was renamed fails a smoke run and a full run", (t) => {
+  const name = "invented resort works on phone",
+    run = runner(
+      t,
+      { "engine.test.mjs": { other: 5, [name]: 1 } },
+      {
+        "engine.test.mjs": passing("engine", ["other", "renamed"]),
+        "offline.test.mjs": passing("offline", ["another"]),
+      },
+    );
+  for (const arg of ["--smoke", "--shard=1/1", "--shard=2/2"]) {
+    const { status, output } = run(arg);
+    assert.equal(status, 1, arg);
+    assert.match(output, /did not run: invented resort works on phone/);
+  }
 });
 
-test("six shards take about as long as each other", () => {
+test("the smoke tests have a time, so that a full run looks for them", () => {
   const timings = JSON.parse(readFileSync(join(suites, "timings.json")));
-  const files = Object.keys(timings.browser);
-  const lengths = Array.from({ length: 6 }, (_, i) =>
-    plan(timings, files, 6)[i].reduce(
+  for (const { file, only } of smoke)
+    for (const name of only) assert.ok(timings[file][name], name);
+});
+
+test("the shards share the recorded time evenly", () => {
+  const timings = { a: {}, b: {} };
+  for (let i = 1; i <= 40; i++) timings[i % 3 ? "a" : "b"]["test " + i] = i;
+  const lengths = plan(timings, ["a", "b"], 5).map((parts) =>
+    parts.reduce(
       (sum, { file, only }) =>
-        sum + only.reduce((s, name) => s + timings.browser[file][name], 0),
-      i === 5 ? timings.e2e : 0,
+        sum + only.reduce((s, name) => s + timings[file][name], 0),
+      0,
     ),
   );
-  const mean = lengths.reduce((a, b) => a + b) / 6;
-  assert.ok(Math.max(...lengths) < mean * 1.05, lengths.join());
+  assert.ok(Math.max(...lengths) - Math.min(...lengths) <= 2, lengths.join());
 });
 
-const jobs = (...changed) => matrix(changed);
-const heavy = (...changed) => !jobs(...changed).some((j) => j.name === "smoke");
+const full = matrix([]);
+const commands = (jobs) => jobs.map((job) => job.run);
+/** Whether CI runs every browser test for these files, and not only the smoke tests. */
+function heavy(...changed) {
+  const jobs = matrix(changed);
+  if (isDeepStrictEqual(jobs, full)) return true;
+  assert.deepEqual(commands(jobs), [
+    "npm run test:browser:part -- --smoke",
+    ...site,
+  ]);
+  return false;
+}
+const site = ["desktop", "mobile"].map(
+  (device) =>
+    `npm run test:e2e -- --project=${device} --grep "leaving while|direct links|table numeric"`,
+);
+
+test("a full run covers all shards and the site on both devices", () => {
+  const shards = commands(full).slice(0, -2);
+  assert.ok(shards.length > 1);
+  assert.deepEqual(commands(full), [
+    ...shards.map(
+      (_, i) =>
+        `ONLY=saskadena-six npm run test:browser:part -- --shard=${i + 1}/${shards.length}`,
+    ),
+    ...site,
+  ]);
+});
 
 test("a pull request that only adds mountains runs the smoke and site tests alone", () => {
   assert.equal(
@@ -181,11 +210,9 @@ test("a pull request that only adds mountains runs the smoke and site tests alon
     ),
     false,
   );
-  assert.ok(jobs("mountains/index.json").some((j) => j.e2e));
 });
 
 test("anything else runs every browser test", () => {
-  assert.ok(heavy(), "no list, as on main");
   for (const file of [
     "engine/index.js",
     "engine/docs.md",
@@ -216,16 +243,6 @@ test("the mountains that the browser tests open run every browser test", () => {
     assert.ok(heavy(`mountains/${slug}/pack/lifts.json`), slug);
 });
 
-test("a full run covers all shards and the site tests once", () => {
-  const all = jobs("engine/index.js"),
-    shards = all.map((j) => j.args).filter(Boolean);
-  assert.deepEqual(
-    shards,
-    shards.map((_, i) => `--shard=${i + 1}/${shards.length}`),
-  );
-  assert.equal(all.filter((j) => j.e2e).length, 1);
-});
-
 test("CI reads the changed files from a pipe and gets the jobs as an output", () => {
   const ask = (input) =>
     execFileSync(process.execPath, [join(root, "tools/ci-matrix.mjs")], {
@@ -251,9 +268,11 @@ test("no code that the browser tests load counts as out of their sight", () => {
     seen.add(found);
     if (!/\.(m?js|ts|html)$/.test(found)) return;
     for (const [, path] of readFileSync(found, "utf8").matchAll(
-      /(?:from|import|URL\(|Worker\()[\s(]*["'](\.{1,2}\/[^"']+)["']/g,
+      /(?:from|import|URL\(|Worker\()[\s(]*["'](\.{0,2}\/[^"']+)["']/g,
     ))
-      visit(resolve(dirname(found), path));
+      visit(
+        path.startsWith("/") ? join(root, path) : resolve(dirname(found), path),
+      );
   };
   for (const folder of ["test/browser", "e2e", "web/src", "engine"])
     for (const file of readdirSync(join(root, folder), { recursive: true }))

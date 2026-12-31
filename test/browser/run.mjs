@@ -1,5 +1,5 @@
 // Runs a part of the browser tests, one test at a time:
-//   node test/browser/run.mjs --shard=2/6
+//   node test/browser/run.mjs --shard=2/10
 //   node test/browser/run.mjs --smoke
 import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
@@ -14,7 +14,7 @@ const { values } = parseArgs({
 });
 const [, shard, total] = values.shard?.match(/^(\d+)\/(\d+)$/) ?? [];
 if (!values.smoke && !(+shard >= 1 && +shard <= +total))
-  throw new Error("Use --smoke, or --shard=1/6 up to --shard=6/6.");
+  throw new Error("Use --smoke, or a shard such as --shard=2/10.");
 
 const timings = JSON.parse(readFileSync(join(folder, "timings.json"))),
   files = readdirSync(folder)
@@ -52,16 +52,18 @@ async function check({ file, only, skip }) {
 }
 
 const parts = values.smoke ? smoke : plan(timings, files, +total)[shard - 1];
+const always = new Set(smoke.flatMap(({ only }) => only));
 for (const part of parts) {
   const seconds = await check(part);
-  if (values.smoke) {
-    const missing = part.only.filter((name) => !(name in seconds));
-    if (missing.length) {
-      console.error(`${part.file} did not run: ${missing.join(", ")}`);
-      process.exitCode = 1;
-    }
+  // Any run that should include a smoke test notices when it was renamed.
+  const missing = part.only.filter(
+    (name) => always.has(name) && !(name in seconds),
+  );
+  if (missing.length) {
+    console.error(`${part.file} did not run: ${missing.join(", ")}`);
+    process.exitCode = 1;
   }
-  const known = timings.browser[part.file] ?? {},
+  const known = timings[part.file] ?? {},
     unknown = Object.entries(seconds).filter(([name]) => !(name in known));
   if (part.skip && unknown.length)
     console.log(

@@ -3,9 +3,19 @@
 import { readFileSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
 
-const SHARDS = 6
+const SHARDS = 10
 
-// The browser tests load nothing from these. test/ci.test.mjs follows their imports to check that.
+const site = ['desktop', 'mobile'].map((device) => ({
+  name: `site on ${device}`,
+  run: `npm run test:e2e -- --project=${device} --grep "leaving while|direct links|table numeric"`,
+}))
+const smoke = { name: 'smoke', run: 'npm run test:browser:part -- --smoke' }
+const shards = Array.from({ length: SHARDS }, (_, i) => ({
+  name: `${i + 1} of ${SHARDS}`,
+  run: `ONLY=saskadena-six npm run test:browser:part -- --shard=${i + 1}/${SHARDS}`,
+}))
+
+// The browser tests load nothing from these. test/ci.test.mjs follows their imports to look for exceptions.
 const unseen = [
   /^docs\//,
   /^(pipeline|web)\/docs\.md$/,
@@ -27,21 +37,11 @@ const code = readdirSync(suites)
 /** A map that no browser test names can only break the build and the catalog, which the smoke tests open. */
 const light = (file) => {
   const [, slug] = file.match(/^mountains\/([^/]+)/) ?? []
-  return slug ? !new RegExp(`["'/]${slug}["'/]`).test(code) : unseen.some((path) => path.test(file))
+  if (!slug) return unseen.some((path) => path.test(file))
+  return !code.includes(`"${slug}"`) && !code.includes(`/${slug}/`)
 }
 
-export function matrix(changed) {
-  if (changed.length && changed.every(light))
-    return [
-      { name: 'smoke', args: '--smoke' },
-      { name: 'site', e2e: true },
-    ]
-  return Array.from({ length: SHARDS }, (_, i) => ({
-    name: `${i + 1}/${SHARDS}`,
-    args: `--shard=${i + 1}/${SHARDS}`,
-    e2e: i === SHARDS - 1,
-  }))
-}
+export const matrix = (changed) => [...(changed.length && changed.every(light) ? [smoke] : shards), ...site]
 
 if (process.argv[1] === import.meta.filename)
   console.log(`matrix=${JSON.stringify(matrix(readFileSync(0, 'utf8').split('\n').filter(Boolean)))}`)
