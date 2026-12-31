@@ -118,10 +118,11 @@ export function software(canvas, state, place, pack, ui) {
             ((h[i + 1] - h[i - 1]) * 0.65 + (h[i + n] - h[i - n]) * 0.45) *
               (demScale / 25),
         ) || 0.4;
-      const v = d[4 * i] > 120 && state.layers.trees ? 0.58 : 1;
+      const wood = d[4 * i] / 255,
+        v = state.layers.trees ? 1 - 0.42 * wood : 1;
       const warn = state.layers.steepness && flags[i],
-        { wood, zone } = pack.navigation
-          ? tintsAt(pack.navigation, i, state)
+        { trees, zone } = pack.navigation
+          ? tintsAt(pack.navigation, i, wood, state)
           : {},
         tint = (tone, color, j) =>
           color
@@ -155,7 +156,7 @@ export function software(canvas, state, place, pack, ui) {
                 j
               ];
               return tint(
-                tint(base, wood, j) * (1 - over) + over * sky,
+                tint(base, trees, j) * (1 - over) + over * sky,
                 zone,
                 j,
               );

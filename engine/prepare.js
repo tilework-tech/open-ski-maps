@@ -39,12 +39,13 @@ function plant({ radius, height }, densities) {
             cells * Math.floor((z + radius) * perMeter)
         ];
       if (!density) continue;
-      // A glade keeps about half of its trees. Fewer would look like a cut run.
-      const glade = density < 125;
+      // Crowns are wider than real ones and hide the ground between them, so
+      // spaced woods need about half of the trees to read as spaced.
+      // Fewer still would look like a cut run.
+      const dense = density > 200;
       const clump = Math.sin(x * 0.036) * Math.cos(z * 0.028);
-      if (rand() > (glade ? 0.48 : density < 200 ? 0.54 : 0.88 + 0.16 * clump))
-        continue;
-      const s = (glade ? 22 : 25) + (glade ? 15 : 21) * rand() + clump * 4;
+      if (rand() > (dense ? 0.88 + 0.16 * clump : 0.48)) continue;
+      const s = (dense ? 25 : 21) + (dense ? 21 : 14) * rand() + clump * 4;
       points.push([x, height(x, z) - 4, z, s]);
     }
   }
@@ -204,14 +205,17 @@ export const masks = (pack, { mask, previous }, createCanvas, sendDensity) => {
 };
 
 // The work comes in two parts that can run side by side. The mask needs only
-// the canopy, and the terrain needs everything else. The forest comes last,
+// how closely trees stand, and the terrain needs everything else. The forest comes last,
 // because it stands on the terrain where the mask has density.
-export const MASK_GRIDS = ["canopy"];
+export const MASK_GRIDS = ["canopy", "navigation"];
 
 /** The first part: { density, made }. `want.mask` names the texture format. */
 export function prepareMask(raw, want, createCanvas, sendDensity) {
   const { pack, fill } = outlinePack(raw),
-    grids = decodeGrids(raw, MASK_GRIDS);
+    grids = decodeGrids(
+      raw,
+      MASK_GRIDS.filter((name) => name in raw.mountain.terrain),
+    );
   fill(grids);
   const { density, ...land } = masks(pack, want, createCanvas, sendDensity);
   return { density, made: { grids, land } };
