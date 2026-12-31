@@ -1,0 +1,7 @@
+# Soldier Mountain
+
+USGS 3DEP ID_SouthernID_2018_D19 and ID_FEMAHQ_2018 cover the map at 1 m (public domain). NWS forecasts use the mountain grid cells. Friedman Memorial Airport supplies the history because Fairfield observations produced an incomplete weather series.
+
+Geometry and IDs are © OpenStreetMap contributors, ODbL 1.0. Way 341688230 is the large lodge footprint above the parking area next to the lower lift. High Trail Express is a fixed-grip double despite its name. Freeride ways 1365441175–1365441177 stay in Backcountry without assigned resort grades.
+
+[Uphill travel is restricted](https://soldiermountain.com/restrictions-policies/). The search requires lift access and excludes ground outside [Forest Service land](https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_BasicOwnership_01/MapServer/0). The search also leaves a margin around a [private track](https://www.openstreetmap.org/way/13760802) (© OpenStreetMap contributors, ODbL 1.0). The resulting lines avoid [Idaho private parcels](https://services2.arcgis.com/1cvrwLhZRFh3okEF/ArcGIS/rest/services/Idaho_Surface_Management_Agency/FeatureServer/6), OSM restricted areas, industrial and military sites, landfills, quarries and [recorded mines](https://services.arcgis.com/WLhB60Nqwp4NnHz3/ArcGIS/rest/services/Mines_and_Prospects_of_Idaho/FeatureServer/0). No closed drinking watershed was identified. Follow posted closures.

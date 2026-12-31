@@ -1,0 +1,84 @@
+[
+  {
+    "source": "USDA Forest Service Basic Ownership (public domain) · https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_BasicOwnership_01/MapServer/0",
+    "license": "Public domain",
+    "landuse": "ski line exclusion",
+    "coordinates": [
+      [
+        42.7445447,
+        -112.190067
+      ],
+      [
+        42.7445447,
+        -112.1686604
+      ],
+      [
+        42.7467373,
+        -112.1686622
+      ],
+      [
+        42.7467302,
+        -112.1640819
+      ],
+      [
+        42.7468081,
+        -112.1638578
+      ],
+      [
+        42.7469732,
+        -112.1637521
+      ],
+      [
+        42.7615417,
+        -112.1638044
+      ],
+      [
+        42.7761515,
+        -112.1636954
+      ],
+      [
+        42.7906737,
+        -112.1638034
+      ],
+      [
+        42.7994553,
+        -112.1638041
+      ],
+      [
+        42.7994553,
+        -112.190067
+      ],
+      [
+        42.7445447,
+        -112.190067
+      ]
+    ]
+  },
+  {
+    "source": "USGS USMIN · Bonneville Peak 1968 · gravel pit 5430781 with setback · https://energy.usgs.gov/arcgis/rest/services/Hosted/USMin_Prospect_and_mine_related_map_features/FeatureServer/17",
+    "license": "Public domain",
+    "landuse": "ski line exclusion",
+    "coordinates": [
+      [
+        42.7812,
+        -112.1631
+      ],
+      [
+        42.7835,
+        -112.1631
+      ],
+      [
+        42.7835,
+        -112.16
+      ],
+      [
+        42.7812,
+        -112.16
+      ],
+      [
+        42.7812,
+        -112.1631
+      ]
+    ]
+  }
+]

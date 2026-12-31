@@ -211,6 +211,14 @@ class Corridors(unittest.TestCase):
             zones = {int(at(found["zones"], *p)) for p in points(line["path"])}
             self.assertLessEqual(zones, {navigation.CLEAR, navigation.HIKE_IN})
 
+    def test_lift_access_only_keeps_ski_lines_out_of_hike_in_cells(self):
+        found = navigate(valley(X, Z), np.full(X.shape, GLADED), liftAccessOnly=True)
+        self.assertTrue(found["corridors"])
+        self.assertIn(navigation.HIKE_IN, found["zones"])
+        for line in found["corridors"]:
+            cells = navigation.Grid(SIZE, SPACING).crossed(line["path"])
+            self.assertTrue(np.all(found["zones"][cells] == navigation.CLEAR))
+
     def test_lines_avoid_excluded_land_even_in_an_open_lane(self):
         parcel = [[420, 210], [580, 210], [580, 390], [420, 390], [420, 210]]
         found = self.forest(exclusions=[parcel])

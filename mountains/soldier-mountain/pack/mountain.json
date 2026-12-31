@@ -1,0 +1,272 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "soldier-mountain-idaho",
+  "slug": "soldier-mountain",
+  "name": "Soldier Mountain Ski Area",
+  "region": "Soldier Mountains",
+  "state": "Idaho",
+  "country": "US",
+  "website": "https://soldiermountain.com/",
+  "center": [
+    43.4855,
+    -114.844
+  ],
+  "bounds": [
+    -114.88108,
+    43.4585,
+    -114.80692,
+    43.5125
+  ],
+  "timezone": "America/Denver",
+  "projection": {
+    "origin": [
+      43.4855,
+      -114.844
+    ],
+    "metersPerDegree": [
+      111103.4,
+      80896.1
+    ]
+  },
+  "radius_m": 3000,
+  "elevation": {
+    "summit_m": 2187,
+    "base_m": 1758
+  },
+  "stats": {
+    "lifts": 3,
+    "trails": 44,
+    "vertical_m": 429,
+    "trailLength_km": 23.5,
+    "easy": 13,
+    "intermediate": 15,
+    "advanced": 16,
+    "expert": 0,
+    "glades": 0,
+    "lit": 0,
+    "longestRun_m": 2611
+  },
+  "nightSkiing": {
+    "available": null
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 601,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 1536,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 1
+    },
+    "navigation": {
+      "file": "navigation.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2
+    }
+  },
+  "areas": [
+    {
+      "name": "Soldier Peak",
+      "point": [
+        -786,
+        -174
+      ]
+    },
+    {
+      "name": "Monument Peak",
+      "point": [
+        -287,
+        -335
+      ]
+    },
+    {
+      "name": "Pioneer Peak",
+      "point": [
+        249,
+        -705
+      ]
+    },
+    {
+      "name": "Day Lodge",
+      "point": [
+        1184,
+        7
+      ]
+    },
+    {
+      "name": "High Trail Express",
+      "point": [
+        116,
+        165
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Soldier Mountain Ski Area",
+      "icon": "peak",
+      "target": [
+        237,
+        -196
+      ],
+      "elevation_m": 2024,
+      "eye": [
+        2911,
+        906,
+        242
+      ],
+      "width_m": 2879
+    },
+    {
+      "name": "Day Lodge",
+      "icon": "camera",
+      "target": [
+        1005,
+        -8
+      ],
+      "eye": [
+        1146,
+        520,
+        95
+      ],
+      "labels": [
+        "341688230",
+        "341688228",
+        "1213965722"
+      ],
+      "readout": [
+        1184,
+        7
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        1600,
+        800
+      ],
+      "eye": [
+        1158,
+        900,
+        -954
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        1,
+        5
+      ],
+      "eye": [
+        0,
+        4799,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 3119
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        43.48705,
+        -114.85347
+      ],
+      "elevation_m": 2187
+    },
+    "base": {
+      "coordinates": [
+        43.48164,
+        -114.82741
+      ],
+      "elevation_m": 1758
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/BOI/177,73/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KSUN/observations?limit=240",
+      "label": "NWS BOI and Friedman Memorial Airport"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS · USGS 3DEP, GMTED2010 and SRTM",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "Public domain (USGS)"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS BOI and Friedman Memorial Airport",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-30T22:37:03.718Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-30T22:30:21Z",
+    "elevation": [
+      "ID_SouthernID_2018_D19 99%",
+      "ID_FEMAHQ_2018 1%"
+    ],
+    "warnings": []
+  },
+  "backcountry": {
+    "available": true,
+    "because": [
+      "a continuous slope of 417 m and 162 ha off the runs"
+    ]
+  },
+  "files": {
+    "weather": "weather.json",
+    "navigation": "navigation.json"
+  }
+}

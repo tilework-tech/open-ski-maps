@@ -1,0 +1,41 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Pomerelle Mountain Resort",
+  "slug": "pomerelle",
+  "region": "Albion Mountains",
+  "state": "Idaho",
+  "country": "US",
+  "center": [
+    42.3138,
+    -113.6137
+  ],
+  "timezone": "America/Denver",
+  "website": "https://www.pomerelle.com/",
+  "lifts": {
+    "158789252": {
+      "seats": 3
+    }
+  },
+  "lodges": {
+    "lodge-ornl-3616277": {
+      "name": "Base Lodge"
+    }
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "https://www.pomerelle.com/trail-map"
+  },
+  "trails": {
+    "1302779624": {
+      "park": false,
+      "halfpipe": false
+    }
+  },
+  "weather": {
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/PIH/64,27/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KBYI/observations?limit=240",
+      "label": "NWS PIH and Burley Municipal Airport"
+    }
+  }
+}

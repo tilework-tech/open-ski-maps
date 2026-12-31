@@ -1,0 +1,9 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"341688228","name":"High Trail Express","archetype":"double","seats":2,"path":[[1217,93],[1204,94],[1153,97],[1091,101],[1005,107],[985,108],[940,111],[876,115],[810,119],[775,122],[705,126],[638,131],[563,136],[460,142],[426,145],[320,152],[243,157],[199,160],[147,163],[116,165]],"detachable":false,"rise_m":250,"minutes":8.2,"estimated":true},
+{"id":"341688229","name":"Bird's Eye","archetype":"double","seats":2,"path":[[-138,28],[-190,12],[-244,-5],[-326,-32],[-368,-45],[-411,-59],[-502,-88],[-571,-110],[-633,-130],[-657,-138],[-766,-172]],"rise_m":182,"minutes":5,"estimated":true},
+{"id":"1213965722","name":"Miss Bells","archetype":"carpet","seats":1,"path":[[1243,166],[1174,184]],"rise_m":11,"minutes":1.7,"estimated":true}
+]
+}
