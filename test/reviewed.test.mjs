@@ -14,6 +14,12 @@ const live = catalog.filter((m) => m.status === "live");
 // data, review the difference and update the row.
 // slug, mapped runs, lifts, lit runs, off-map features, notes
 const counts = [
+  ["taos-ski-valley", 172, 12, 0, 56, 1],
+  ["angel-fire", 106, 8, 0, 34, 2],
+  ["ski-santa-fe", 87, 7, 0, 9, 1],
+  ["ski-apache", 46, 9, 0, 20, 1],
+  ["arizona-snowbowl", 57, 8, 0, 15, 1],
+  ["sunrise-park", 52, 7, 0, 58, 1],
   ["aspen-snowmass", 143, 16, 0, 44, 0],
   ["aspen-mountain", 163, 6, 0, 77, 0],
   ["aspen-highlands", 118, 5, 0, 58, 0],
@@ -463,6 +469,11 @@ const counts = [
 ];
 // Lifts whose model says something about the place.
 const lifts = {
+  "angel-fire": [["Lift #2", { retired: true }]],
+  "ski-apache": [
+    ["Lincoln Triple Chair #2", { archetype: "triple", seats: 3 }],
+  ],
+  "arizona-snowbowl": [["Arizona Gondola", { archetype: "chondola" }]],
   "aspen-snowmass": [
     ["Two Creeks", { archetype: "quad", detachable: true }],
     ["Elk Camp", { archetype: "six", detachable: true }],
@@ -796,6 +807,8 @@ const lifts = {
 };
 // Every outline and warned route, by count.
 const outlines = {
+  "taos-ski-valley": 1,
+  "ski-santa-fe": 12,
   "aspen-snowmass": 3,
   "aspen-mountain": 9,
   "aspen-highlands": 6,
@@ -940,6 +953,7 @@ const outlines = {
   "baldy-mountain-bc": 11,
 };
 const steep = {
+  "angel-fire": 2,
   "aspen-highlands": 2,
   "crested-butte": 9,
   "the-highlands": 5,
@@ -1351,8 +1365,8 @@ const warnings = {
   heavenly: /Gates only · Unpatrolled/,
 };
 
-test("447 mountains are live, and each has its own pack folder", () => {
-  assert.equal(live.length, 447);
+test("453 mountains are live, and each has its own pack folder", () => {
+  assert.equal(live.length, 453);
   assert.deepEqual(live.map((m) => m.slug).sort(), [...slugs].sort());
   assert.deepEqual(
     [...counts.map(([slug]) => slug), "killington"].sort(),

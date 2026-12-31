@@ -8566,5 +8566,119 @@
     "night": false,
     "source": "https://www.skidiscovery.com/",
     "liveOps": true
+  },
+  {
+    "slug": "taos-ski-valley",
+    "name": "Taos Ski Valley",
+    "state": "NM",
+    "region": "NM",
+    "center": [
+      -105.451,
+      36.5789
+    ],
+    "status": "live",
+    "vertical": 3097,
+    "trails": 172,
+    "lifts": 12,
+    "glades": true,
+    "backcountry": true,
+    "night": false,
+    "source": "https://www.openstreetmap.org",
+    "liveOps": true
+  },
+  {
+    "slug": "angel-fire",
+    "name": "Angel Fire Resort",
+    "state": "NM",
+    "region": "NM",
+    "center": [
+      -105.2488,
+      36.3794
+    ],
+    "status": "live",
+    "vertical": 2231,
+    "trails": 106,
+    "lifts": 7,
+    "glades": true,
+    "backcountry": true,
+    "night": false,
+    "source": "https://www.openstreetmap.org",
+    "liveOps": true
+  },
+  {
+    "slug": "ski-santa-fe",
+    "name": "Ski Santa Fe",
+    "state": "NM",
+    "region": "NM",
+    "center": [
+      -105.7895,
+      35.7913
+    ],
+    "status": "live",
+    "vertical": 1759,
+    "trails": 87,
+    "lifts": 7,
+    "glades": true,
+    "backcountry": true,
+    "night": false,
+    "source": "https://www.openstreetmap.org",
+    "liveOps": true
+  },
+  {
+    "slug": "ski-apache",
+    "name": "Ski Apache",
+    "state": "NM",
+    "region": "NM",
+    "center": [
+      -105.7997,
+      33.3926
+    ],
+    "status": "live",
+    "vertical": 1798,
+    "trails": 46,
+    "lifts": 9,
+    "glades": true,
+    "backcountry": true,
+    "night": false,
+    "source": "https://www.openstreetmap.org",
+    "liveOps": true
+  },
+  {
+    "slug": "arizona-snowbowl",
+    "name": "Arizona Snowbowl",
+    "state": "AZ",
+    "region": "AZ",
+    "center": [
+      -111.6969,
+      35.3306
+    ],
+    "status": "live",
+    "vertical": 2589,
+    "trails": 57,
+    "lifts": 8,
+    "glades": true,
+    "backcountry": true,
+    "night": false,
+    "source": "https://www.openstreetmap.org",
+    "liveOps": true
+  },
+  {
+    "slug": "sunrise-park",
+    "name": "Sunrise Park Resort",
+    "state": "AZ",
+    "region": "AZ",
+    "center": [
+      -109.5678,
+      33.9564
+    ],
+    "status": "live",
+    "vertical": 1565,
+    "trails": 52,
+    "lifts": 7,
+    "glades": false,
+    "backcountry": false,
+    "night": true,
+    "source": "https://www.openstreetmap.org",
+    "liveOps": true
   }
 ]

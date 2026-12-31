@@ -1,0 +1,22 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Arizona Snowbowl",
+  "slug": "arizona-snowbowl",
+  "region": "San Francisco Peaks",
+  "state": "Arizona",
+  "country": "US",
+  "center": [35.3301, -111.6981],
+  "website": "https://www.snowbowl.ski/",
+  "trails": {
+    "868878243": {
+      "name": "Old Hart Prairie Liftline"
+    }
+  },
+  "weather": {
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/FGZ/74,95/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KFLG/observations?limit=240",
+      "label": "NWS FGZ and Flagstaff Pulliam Airport"
+    }
+  }
+}

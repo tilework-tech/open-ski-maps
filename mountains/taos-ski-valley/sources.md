@@ -1,0 +1,15 @@
+# Taos Ski Valley · source notes
+
+Reviewed 30 December 2026. Map features and building outlines © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0.
+
+[USGS 3DEP](https://www.usgs.gov/3d-elevation-program) 1 m lidar (public domain) from `NM_CO_SouthernSanLuis_2015` and `NM_CO_Southern_San_Luis_TL_2015`.
+
+Weather uses the summit and base NWS forecasts and [station KAXX](https://api.weather.gov/stations/KAXX) observations. The station can be far from the slopes.
+
+Names were checked against the [resort map](https://www.skitaos.com/weather) for 2026-27. OSM tags Maxie’s as a terrain park, but the resort marks it as a regular run. The [report](https://www.skitaos.com/weather) lists Bambi Glade as a terrain park. The K1 to K5 chutes have no proven match in the report, which numbers three Kachina chutes. OSM draws Zipper 1 and Zipper 2 twice. The resort map shows both beside Pioneers, so the older pair beside the Gondolita is left out. Neither line is proven to be the Pika Peak carpet, which this map does not show.
+
+## Ski line review
+
+Checked each complete line against OSM private, industrial, quarry, military and watershed features, [Forest Service surface ownership](https://apps.fs.usda.gov/ArcX/rest/services/EDW/EDW_SurfaceOwnership_01/MapServer/0), [Forest Service wilderness areas](https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_Wilderness_01/MapServer/0), [Southwestern Region forest orders](https://services1.arcgis.com/gGHDlz6USftL5Pau/arcgis/rest/services/r03_ForestOrder/FeatureServer/1), tribal land from the [Bureau of Indian Affairs](https://biamaps.geoplatform.gov/server/rest/services/DivLTR/BIA_AIAN_National_LAR/MapServer/0) and the [Census Bureau](https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/AIANNHA/MapServer/2), and [USGS USMIN](https://energy.usgs.gov/arcgis/rest/services/Hosted/USMin_Prospect_and_mine_related_map_features/FeatureServer) mine features. All 8 lines passed. The resort map calls the ski area boundary a permanent closure and does not allow skiing beyond it. The lines therefore stay inside the [OSM ski area](https://www.openstreetmap.org/relation/13573224), which also keeps them out of the Wheeler Peak and Columbine-Hondo Wilderness and at least 300 m from Taos Pueblo land, which is [closed to the public](https://taospueblo-nsn.gov/natural-resources/). The resort also closes some ground inside the boundary for good. Buffers of 150 m around the OSM chutes beside it, and the ground between Lorelei, Longhorn and Winkelried, are left out. These are cautious estimates, not the resort’s outlines. Uphill travel is allowed only on set routes before the lifts open, so ground that needs a hike in is left out.
+
+The exclusion file groups 50 m review cells into rectangles. A cell counts as excluded unless all of it is allowed. The rectangles are cautious search limits, not property or closure boundaries. The review used 75 m around mines and industrial sites. Hike zones and cut-back lines still describe terrain only. The forest order layer says that it does not show every order.

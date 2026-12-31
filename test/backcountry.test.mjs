@@ -278,6 +278,11 @@ const away = ([x, z], paths) =>
   );
 // Until every map is refreshed, the others still hold lines from an older search.
 for (const slug of [
+  "angel-fire",
+  "arizona-snowbowl",
+  "ski-apache",
+  "ski-santa-fe",
+  "taos-ski-valley",
   "bogus-basin",
   "brundage",
   "lost-trail",

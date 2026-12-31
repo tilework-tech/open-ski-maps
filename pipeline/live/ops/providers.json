@@ -2979,6 +2979,51 @@
       "mountains": ["discovery"],
       "basis": "Robots.txt allows the public trail report and asks for 30 seconds between requests. The site publishes no website terms.",
       "contact": "https://www.skidiscovery.com/snow-report/"
+    },
+    "taos-ski-valley": {
+      "name": "Taos Ski Valley",
+      "status": "wired",
+      "mountains": ["taos-ski-valley"],
+      "basis": "Robots.txt allows the public weather page and disallows /api/. The report is read from the data inside the page, never from /api/. It gives no date.",
+      "contact": "https://www.skitaos.com/contact"
+    },
+    "angel-fire": {
+      "name": "Angel Fire Resort",
+      "status": "wired",
+      "mountains": ["angel-fire"],
+      "basis": "Robots.txt allows the public status page. It lists lifts, runs and grooming. Only its snow report gives a time, without a date.",
+      "contact": "https://www.angelfireresort.com/contact-us/"
+    },
+    "ski-santa-fe": {
+      "name": "Ski Santa Fe",
+      "status": "wired",
+      "mountains": ["ski-santa-fe"],
+      "basis": "Robots.txt allows the public JSON lists that the report page loads without a key. The terms allow personal use only and prohibit automated systems. Only facts are kept. Grooming is left out, because old marks stay in the list.",
+      "terms": "https://www.skisantafe.com/terms-of-service",
+      "contact": "https://www.skisantafe.com/"
+    },
+    "ski-apache": {
+      "name": "Ski Apache",
+      "status": "wired",
+      "mountains": ["ski-apache"],
+      "basis": "Robots.txt allows the dated status page. The terms prohibit systematic or automated data collection. Only facts are kept.",
+      "terms": "https://www.skiapache.com/terms-conditions/",
+      "contact": "https://www.skiapache.com/contact/"
+    },
+    "arizona-snowbowl": {
+      "name": "Arizona Snowbowl",
+      "status": "wired",
+      "mountains": ["arizona-snowbowl"],
+      "basis": "Robots.txt allows the public conditions page. The terms allow personal use only and prohibit robots. Only facts are kept. The page gives no date.",
+      "terms": "https://www.snowbowl.ski/website-terms-of-use/",
+      "contact": "https://www.snowbowl.ski/contact-us/"
+    },
+    "sunrise-park": {
+      "name": "Sunrise Park Resort",
+      "status": "wired",
+      "mountains": ["sunrise-park"],
+      "basis": "Robots.txt allows the dated snow report. It lists lifts, runs and grooming.",
+      "contact": "https://sunrise.ski/contact-us/"
     }
   }
 }

@@ -1,0 +1,51 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Ski Apache",
+  "slug": "ski-apache",
+  "region": "Sacramento Mountains",
+  "state": "New Mexico",
+  "country": "US",
+  "center": [33.3926, -105.7997],
+  "website": "https://www.skiapache.com/",
+  "lodges": {
+    "63080973": {
+      "name": "Main Lodge"
+    },
+    "832186562": {
+      "name": "Elk Lodge"
+    }
+  },
+  "lifts": {
+    "14505588": {
+      "name": "Lincoln Triple Chair #2",
+      "archetype": "triple",
+      "seats": 3
+    },
+    "257374956": {
+      "name": "Bunny Triple Chair #5"
+    },
+    "257375333": {
+      "name": "Easy Street Quad Chair #3"
+    },
+    "257375596": {
+      "name": "Moonshine Triple Chair #7"
+    }
+  },
+  "trails": {
+    "330869181": {
+      "name": "Lower Peebles"
+    },
+    "330869199": {
+      "name": "Upper Peebles"
+    },
+    "330869192": {
+      "name": "Screaming Eagle"
+    },
+    "330869197": {
+      "name": "Top Notch"
+    },
+    "330869200": {
+      "name": "Upper Peebles"
+    }
+  }
+}

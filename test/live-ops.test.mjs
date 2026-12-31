@@ -2175,6 +2175,12 @@ test("every other name that a source gives is a feature of its map", () => {
         "buttermilk",
         "copper-mountain",
         "crested-butte",
+        "taos-ski-valley",
+        "angel-fire",
+        "ski-santa-fe",
+        "ski-apache",
+        "arizona-snowbowl",
+        "sunrise-park",
       ].includes(slug)
     )
       continue;

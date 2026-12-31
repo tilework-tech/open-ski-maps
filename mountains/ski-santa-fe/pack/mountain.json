@@ -1,0 +1,284 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "ski-santa-fe-new-mexico",
+  "slug": "ski-santa-fe",
+  "name": "Ski Santa Fe",
+  "region": "Sangre de Cristo Mountains",
+  "state": "New Mexico",
+  "country": "US",
+  "website": "https://www.skisantafe.com/",
+  "center": [
+    35.7913,
+    -105.7895
+  ],
+  "bounds": [
+    -105.82269,
+    35.76426,
+    -105.75631,
+    35.81834
+  ],
+  "timezone": "America/Denver",
+  "projection": {
+    "origin": [
+      35.7913,
+      -105.7895
+    ],
+    "metersPerDegree": [
+      110956.1,
+      90400.7
+    ]
+  },
+  "radius_m": 3000,
+  "elevation": {
+    "summit_m": 3686,
+    "base_m": 3150
+  },
+  "stats": {
+    "lifts": 7,
+    "trails": 87,
+    "vertical_m": 536,
+    "trailLength_km": 31.5,
+    "easy": 22,
+    "intermediate": 25,
+    "advanced": 33,
+    "expert": 0,
+    "glades": 1,
+    "lit": 0,
+    "longestRun_m": 2002
+  },
+  "nightSkiing": {
+    "available": null
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 601,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 1536,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 1
+    },
+    "navigation": {
+      "file": "navigation.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2
+    }
+  },
+  "areas": [
+    {
+      "name": "Deception Peak",
+      "point": [
+        1477,
+        -332
+      ]
+    },
+    {
+      "name": "Tesuque Peak",
+      "point": [
+        706,
+        696
+      ]
+    },
+    {
+      "name": "La Casa Lodge",
+      "point": [
+        -1069,
+        -564
+      ]
+    },
+    {
+      "name": "Totemoff's Bar & Grill",
+      "point": [
+        -723,
+        -64
+      ]
+    },
+    {
+      "name": "Millennium",
+      "point": [
+        1110,
+        -126
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Ski Santa Fe",
+      "icon": "peak",
+      "target": [
+        -120,
+        -1
+      ],
+      "elevation_m": 3482,
+      "eye": [
+        -2118,
+        743,
+        -1118
+      ],
+      "width_m": 1801
+    },
+    {
+      "name": "La Casa Lodge",
+      "icon": "camera",
+      "target": [
+        -910,
+        -480
+      ],
+      "eye": [
+        -1017,
+        520,
+        -537
+      ],
+      "labels": [
+        "91810954",
+        "14602708",
+        "91810960",
+        "92511755",
+        "257376652",
+        "257376792"
+      ],
+      "readout": [
+        -1069,
+        -564
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        800,
+        -800
+      ],
+      "eye": [
+        -298,
+        900,
+        -1470
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        -4,
+        -2
+      ],
+      "eye": [
+        0,
+        3002,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 1951
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        35.79239,
+        -105.77713
+      ],
+      "elevation_m": 3686
+    },
+    "base": {
+      "coordinates": [
+        35.79657,
+        -105.802
+      ],
+      "elevation_m": 3150
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/ABQ/133,150/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KSAF/observations?limit=240",
+      "label": "NWS ABQ and Santa Fe County Municipal Airport"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Forest gaps filled from ESA WorldCover 2021 v200",
+      "url": "https://esa-worldcover.org/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS · USGS 3DEP, GMTED2010 and SRTM",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "Public domain (USGS)"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS ABQ and Santa Fe County Municipal Airport",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-30T23:27:04.284Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-30T23:06:51Z",
+    "elevation": [
+      "NM_HermitsPeak_D23 5%",
+      "NM_North_Central_FEMA_R6_Lidar_2016_D17 26%",
+      "Santa_Fe_County_QL2_Lidar 69%"
+    ],
+    "warnings": [
+      "12 elevation rasters are listed but missing",
+      "0.4% of the forest map comes from ESA WorldCover, because Meta canopy data is missing there"
+    ]
+  },
+  "backcountry": {
+    "available": true,
+    "because": [
+      "a continuous slope of 790 m and 396 ha off the runs"
+    ]
+  },
+  "files": {
+    "weather": "weather.json",
+    "navigation": "navigation.json"
+  }
+}
