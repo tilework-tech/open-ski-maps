@@ -1,0 +1,73 @@
+name: deploy-stack
+
+# Updates the hosting stack from infra/site.cfn.yaml, only when started by hand. See infra/README.md.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# The same group as deploy.yml. Both change the functions, so they must not overlap.
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  # Dependencies run here, without access to AWS.
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+      - run: npm ci
+      - run: npx vitest run infra
+      - run: node infra/live-ops-lambda/build.mjs
+      - run: node infra/group-share-lambda/build.mjs
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: functions
+          path: |
+            dist-lambda
+            dist-group-lambda
+          if-no-files-found: error
+
+  stack:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: functions
+          path: .
+      - uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6.3.3
+        with:
+          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: us-east-1
+          mask-aws-account-id: true
+      # The bucket name ends in the account ID, which does not belong in a public repository.
+      - name: Package the template and the functions
+        run: |
+          account=$(aws sts get-caller-identity --query Account --output text)
+          aws cloudformation package --region us-east-1 --template-file infra/site.cfn.yaml \
+            --s3-bucket "openskimaps-com-deploy-artifacts-$account" --s3-prefix open-ski-maps \
+            --output-template-file "$RUNNER_TEMP/site.packaged.yaml" > /dev/null
+      # Parameters that are not named here keep the values that the stack already has.
+      - name: Update the stack
+        run: |
+          aws cloudformation deploy --region us-east-1 --stack-name open-ski-maps-site \
+            --template-file "$RUNNER_TEMP/site.packaged.yaml" --capabilities CAPABILITY_NAMED_IAM \
+            --no-fail-on-empty-changeset \
+            --tags Project=open-ski-maps Repository=tilework-tech/open-ski-maps ManagedBy=Nori
