@@ -18,6 +18,8 @@ const shards = Array.from({ length: SHARDS }, (_, i) => ({
 // The browser tests load nothing from these. test/ci.test.mjs follows their imports to look for exceptions.
 const unseen = [
   /^docs\//,
+  // The site tests, which every run includes.
+  /^e2e\//,
   /^(pipeline|web)\/docs\.md$/,
   /^[A-Z]+\.md$/,
   /^infra\/live-ops-lambda\//,

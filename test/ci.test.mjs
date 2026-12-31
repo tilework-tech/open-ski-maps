@@ -224,6 +224,7 @@ test("a pull request that only adds mountains runs the smoke and site tests alon
   assert.equal(
     heavy(
       "docs/live-feeds.md",
+      "e2e/site.spec.ts",
       "infra/live-ops-lambda/index.mjs",
       "mountains/index.json",
       "mountains/stevens-pass/pack/lifts.json",
@@ -301,7 +302,7 @@ test("no code that the browser tests load counts as out of their sight", () => {
         path.startsWith("/") ? join(root, path) : resolve(dirname(found), path),
       );
   };
-  for (const folder of ["test/browser", "e2e", "web/src", "engine"])
+  for (const folder of ["test/browser", "web/src", "engine"])
     for (const file of readdirSync(join(root, folder), { recursive: true }))
       visit(join(root, folder, file));
   visit(join(root, "vite.config.ts"));
