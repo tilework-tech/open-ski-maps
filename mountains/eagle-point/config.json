@@ -11,6 +11,7 @@
   ],
   "timezone": "America/Denver",
   "website": "https://www.eaglepointresort.com/",
+  "liftAccessOnly": true,
   "weather": {
     "nws": {
       "forecast": "https://api.weather.gov/gridpoints/SLC/70,69/forecast/hourly",

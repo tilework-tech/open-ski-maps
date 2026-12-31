@@ -16,6 +16,7 @@
     "557341973": null
   },
   "website": "https://www.snowbird.com/",
+  "liftAccessOnly": true,
   "lifts": {
     "137691201": {
       "name": "Chickadee",

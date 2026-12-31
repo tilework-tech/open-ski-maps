@@ -11,6 +11,7 @@
   ],
   "timezone": "America/Denver",
   "website": "https://www.skicpr.com/",
+  "liftAccessOnly": true,
   "weather": {
     "nws": {
       "forecast": "https://api.weather.gov/gridpoints/SLC/112,227/forecast/hourly",

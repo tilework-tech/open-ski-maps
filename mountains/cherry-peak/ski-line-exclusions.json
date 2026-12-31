@@ -1,29 +1,831 @@
 [
   {
-    "landuse": "access review limit",
-    "source": "Open Ski Maps review limit in the map frame for https://www.openstreetmap.org/way/1275118072 (© OpenStreetMap contributors). See sources.md.",
+    "landuse": "private or unverified",
+    "source": "Bureau of Land Management, Surface Management Agency https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_SMA_LimitedScale/MapServer/1 and USDA Forest Service, Basic Ownership https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_BasicOwnership_01/MapServer/0 · less the ski area © OpenStreetMap contributors https://www.openstreetmap.org/way/1275118072",
     "license": "ODbL-1.0",
     "coordinates": [
-      [
-        41.958312,
-        -111.797121
-      ],
-      [
-        41.958312,
-        -111.742872
-      ],
-      [
-        41.886288,
-        -111.742872
-      ],
-      [
-        41.886288,
-        -111.797121
-      ],
-      [
-        41.958312,
-        -111.797121
-      ]
+      [41.89439, -111.75769],
+      [41.897012, -111.757805],
+      [41.897094, -111.75786],
+      [41.897141, -111.758147],
+      [41.897076, -111.762678],
+      [41.904034, -111.762874],
+      [41.904061, -111.758135],
+      [41.903825, -111.748389],
+      [41.903848, -111.748294],
+      [41.903923, -111.74824],
+      [41.921878, -111.748413],
+      [41.921987, -111.74852],
+      [41.922182, -111.748539],
+      [41.922239, -111.748666],
+      [41.922239, -111.753262],
+      [41.925364, -111.753293],
+      [41.925364, -111.753447],
+      [41.921885, -111.75343],
+      [41.921893, -111.748585],
+      [41.918265, -111.748544],
+      [41.918246, -111.758371],
+      [41.926977, -111.758484],
+      [41.927114, -111.758031],
+      [41.927134, -111.757359],
+      [41.927146, -111.756537],
+      [41.927067, -111.754887],
+      [41.926826, -111.754143],
+      [41.926196, -111.753548],
+      [41.926091, -111.753339],
+      [41.925999, -111.752589],
+      [41.926043, -111.752422],
+      [41.926007, -111.752047],
+      [41.925635, -111.751618],
+      [41.925391, -111.751551],
+      [41.925394, -111.748594],
+      [41.925481, -111.748452],
+      [41.92912, -111.748487],
+      [41.92938, -111.748616],
+      [41.929411, -111.748718],
+      [41.929411, -111.753332],
+      [41.947185, -111.75366],
+      [41.947212, -111.74887],
+      [41.947296, -111.748818],
+      [41.95021, -111.748854],
+      [41.95021, -111.786271],
+      [41.89439, -111.786271],
+      [41.89439, -111.75769]
+    ]
+  },
+  {
+    "landuse": "mine",
+    "source": "© OpenStreetMap contributors https://www.openstreetmap.org/node/10766829225",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [41.90041, -111.734498],
+      [41.900588, -111.734571],
+      [41.900731, -111.73473],
+      [41.900819, -111.73495],
+      [41.900837, -111.735198],
+      [41.900782, -111.735437],
+      [41.900663, -111.735629],
+      [41.900499, -111.735746],
+      [41.900314, -111.73577],
+      [41.900136, -111.735697],
+      [41.899992, -111.735538],
+      [41.899905, -111.735318],
+      [41.899887, -111.73507],
+      [41.899942, -111.734831],
+      [41.90006, -111.734639],
+      [41.900225, -111.734522],
+      [41.90041, -111.734498]
+    ]
+  },
+  {
+    "landuse": "cliff",
+    "source": "© OpenStreetMap contributors https://www.openstreetmap.org/way/1173103875",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [41.89439, -111.716585],
+      [41.89439, -111.716391],
+      [41.894858, -111.716448],
+      [41.897236, -111.718067],
+      [41.899217, -111.720852],
+      [41.899224, -111.720973],
+      [41.899171, -111.721015],
+      [41.899113, -111.720986],
+      [41.897152, -111.718225],
+      [41.894813, -111.716632],
+      [41.89439, -111.716585]
+    ]
+  },
+  {
+    "landuse": "cliff",
+    "source": "© OpenStreetMap contributors https://www.openstreetmap.org/way/1543291419",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [41.925426, -111.75437],
+      [41.925424, -111.753884],
+      [41.925472, -111.753847],
+      [41.925525, -111.753866],
+      [41.925553, -111.75393],
+      [41.92557, -111.754417],
+      [41.925481, -111.754547],
+      [41.925427, -111.754531],
+      [41.925398, -111.754469],
+      [41.925426, -111.75437]
+    ]
+  },
+  {
+    "landuse": "cliff",
+    "source": "© OpenStreetMap contributors https://www.openstreetmap.org/way/1543291420",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [41.925424, -111.753554],
+      [41.925485, -111.753473],
+      [41.925561, -111.753527],
+      [41.925563, -111.753766],
+      [41.925522, -111.753839],
+      [41.925467, -111.753843],
+      [41.925426, -111.753793],
+      [41.925424, -111.753554]
+    ]
+  },
+  {
+    "landuse": "cliff",
+    "source": "© OpenStreetMap contributors https://www.openstreetmap.org/way/1543291421",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [41.925867, -111.754881],
+      [41.925923, -111.754785],
+      [41.926005, -111.754839],
+      [41.926011, -111.754984],
+      [41.925941, -111.755109],
+      [41.925886, -111.755109],
+      [41.925847, -111.755058],
+      [41.925867, -111.754881]
+    ]
+  },
+  {
+    "landuse": "cliff",
+    "source": "© OpenStreetMap contributors https://www.openstreetmap.org/way/1543291422",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [41.924474, -111.75274],
+      [41.924402, -111.752702],
+      [41.924208, -111.75275],
+      [41.924164, -111.752706],
+      [41.924156, -111.752633],
+      [41.924198, -111.752568],
+      [41.9244, -111.752505],
+      [41.924555, -111.752576],
+      [41.924633, -111.752731],
+      [41.9246, -111.752912],
+      [41.924423, -111.752944],
+      [41.92437, -111.752916],
+      [41.924349, -111.752852],
+      [41.924365, -111.752787],
+      [41.924474, -111.75274]
+    ]
+  },
+  {
+    "landuse": "cliff",
+    "source": "© OpenStreetMap contributors https://www.openstreetmap.org/way/1543291423",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [41.922904, -111.75217],
+      [41.922782, -111.752069],
+      [41.922787, -111.751976],
+      [41.922854, -111.751918],
+      [41.922933, -111.751931],
+      [41.922978, -111.752009],
+      [41.922963, -111.752125],
+      [41.922904, -111.75217]
+    ]
+  },
+  {
+    "landuse": "cliff",
+    "source": "© OpenStreetMap contributors https://www.openstreetmap.org/way/1543291424",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [41.923951, -111.751756],
+      [41.923981, -111.751655],
+      [41.924065, -111.751658],
+      [41.924115, -111.751914],
+      [41.924038, -111.752064],
+      [41.923863, -111.752122],
+      [41.923821, -111.752074],
+      [41.923816, -111.752],
+      [41.92385, -111.751946],
+      [41.923953, -111.751901],
+      [41.923951, -111.751756]
+    ]
+  },
+  {
+    "landuse": "cliff",
+    "source": "© OpenStreetMap contributors https://www.openstreetmap.org/way/1543291694",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [41.924468, -111.753683],
+      [41.924494, -111.753604],
+      [41.924487, -111.753463],
+      [41.924531, -111.753419],
+      [41.924586, -111.753431],
+      [41.924643, -111.753621],
+      [41.924535, -111.753887],
+      [41.924417, -111.75398],
+      [41.924168, -111.754078],
+      [41.924089, -111.754039],
+      [41.924078, -111.753966],
+      [41.924108, -111.753905],
+      [41.924362, -111.753801],
+      [41.924468, -111.753683]
+    ]
+  },
+  {
+    "landuse": "cliff",
+    "source": "© OpenStreetMap contributors https://www.openstreetmap.org/way/1543291425",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [41.924113, -111.74986],
+      [41.923609, -111.749614],
+      [41.923299, -111.749201],
+      [41.923246, -111.749186],
+      [41.923046, -111.749297],
+      [41.922992, -111.749249],
+      [41.922989, -111.749162],
+      [41.923217, -111.748992],
+      [41.92336, -111.749022],
+      [41.923682, -111.749447],
+      [41.924134, -111.749669],
+      [41.924358, -111.749696],
+      [41.924438, -111.749815],
+      [41.924422, -111.749886],
+      [41.924374, -111.749921],
+      [41.924303, -111.74988],
+      [41.924113, -111.74986]
+    ]
+  },
+  {
+    "landuse": "cliff",
+    "source": "© OpenStreetMap contributors https://www.openstreetmap.org/way/1543291426",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [41.922583, -111.749252],
+      [41.922524, -111.749179],
+      [41.922552, -111.749079],
+      [41.922681, -111.749076],
+      [41.922729, -111.749116],
+      [41.922738, -111.749259],
+      [41.922678, -111.74941],
+      [41.922628, -111.749425],
+      [41.922582, -111.749391],
+      [41.922583, -111.749252]
+    ]
+  },
+  {
+    "landuse": "cliff",
+    "source": "© OpenStreetMap contributors https://www.openstreetmap.org/way/1543291427",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [41.922077, -111.749853],
+      [41.922151, -111.74986],
+      [41.922182, -111.74995],
+      [41.922157, -111.750012],
+      [41.92206, -111.750085],
+      [41.922, -111.75009],
+      [41.921884, -111.749989],
+      [41.921879, -111.749915],
+      [41.921915, -111.749859],
+      [41.922026, -111.749891],
+      [41.922077, -111.749853]
+    ]
+  },
+  {
+    "landuse": "cliff",
+    "source": "© OpenStreetMap contributors https://www.openstreetmap.org/way/1543291428",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [41.922863, -111.748807],
+      [41.922752, -111.748821],
+      [41.922718, -111.748678],
+      [41.922616, -111.748755],
+      [41.922561, -111.74875],
+      [41.922525, -111.748695],
+      [41.922528, -111.748621],
+      [41.922636, -111.748506],
+      [41.92275, -111.748474],
+      [41.922864, -111.748566],
+      [41.922992, -111.748574],
+      [41.92304, -111.748706],
+      [41.922986, -111.748836],
+      [41.922928, -111.748871],
+      [41.922863, -111.748807]
+    ]
+  },
+  {
+    "landuse": "cliff",
+    "source": "© OpenStreetMap contributors https://www.openstreetmap.org/way/1543291429",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [41.925438, -111.748748],
+      [41.92563, -111.748278],
+      [41.92563, -111.74794],
+      [41.925615, -111.747891],
+      [41.925322, -111.747847],
+      [41.925292, -111.747753],
+      [41.925344, -111.747676],
+      [41.925691, -111.747713],
+      [41.925771, -111.747896],
+      [41.925772, -111.748323],
+      [41.925579, -111.74883],
+      [41.925481, -111.748964],
+      [41.925424, -111.74898],
+      [41.925224, -111.748718],
+      [41.925236, -111.748628],
+      [41.925301, -111.748592],
+      [41.925438, -111.748748]
+    ]
+  },
+  {
+    "landuse": "cliff",
+    "source": "© OpenStreetMap contributors https://www.openstreetmap.org/way/1544355243",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [41.920542, -111.748461],
+      [41.920702, -111.748716],
+      [41.920731, -111.748712],
+      [41.920742, -111.748533],
+      [41.920694, -111.748226],
+      [41.920775, -111.748171],
+      [41.920872, -111.74828],
+      [41.920875, -111.748756],
+      [41.920818, -111.748875],
+      [41.920635, -111.748898],
+      [41.920449, -111.74861],
+      [41.920254, -111.748444],
+      [41.920234, -111.748352],
+      [41.920267, -111.748293],
+      [41.920322, -111.748282],
+      [41.920542, -111.748461]
+    ]
+  },
+  {
+    "landuse": "cliff",
+    "source": "© OpenStreetMap contributors https://www.openstreetmap.org/way/1544355244",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [41.921154, -111.747635],
+      [41.921186, -111.747317],
+      [41.921231, -111.747274],
+      [41.921285, -111.747286],
+      [41.921346, -111.747405],
+      [41.921279, -111.747755],
+      [41.921235, -111.747811],
+      [41.921125, -111.747829],
+      [41.92108, -111.747786],
+      [41.92107, -111.747714],
+      [41.921098, -111.747657],
+      [41.921154, -111.747635]
+    ]
+  },
+  {
+    "landuse": "cliff",
+    "source": "© OpenStreetMap contributors https://www.openstreetmap.org/way/1544355245",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [41.920959, -111.747281],
+      [41.921141, -111.747179],
+      [41.921188, -111.747204],
+      [41.921212, -111.747267],
+      [41.921199, -111.747332],
+      [41.921104, -111.747442],
+      [41.920975, -111.747416],
+      [41.920946, -111.747353],
+      [41.920959, -111.747281]
+    ]
+  },
+  {
+    "landuse": "cliff",
+    "source": "© OpenStreetMap contributors https://www.openstreetmap.org/way/1544355246",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [41.921931, -111.747522],
+      [41.92176, -111.747531],
+      [41.921722, -111.747486],
+      [41.921717, -111.747412],
+      [41.921765, -111.747348],
+      [41.921855, -111.747352],
+      [41.92192, -111.747297],
+      [41.921977, -111.747315],
+      [41.921991, -111.746962],
+      [41.922027, -111.746906],
+      [41.922082, -111.746901],
+      [41.922131, -111.746981],
+      [41.922133, -111.747473],
+      [41.922049, -111.747568],
+      [41.921931, -111.747522]
+    ]
+  },
+  {
+    "landuse": "cliff",
+    "source": "© OpenStreetMap contributors https://www.openstreetmap.org/way/1544355247",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [41.921514, -111.74763],
+      [41.921557, -111.747548],
+      [41.921634, -111.747563],
+      [41.921658, -111.747624],
+      [41.921651, -111.74779],
+      [41.921581, -111.747909],
+      [41.921457, -111.747976],
+      [41.921413, -111.747932],
+      [41.921404, -111.747859],
+      [41.92151, -111.747729],
+      [41.921514, -111.74763]
+    ]
+  },
+  {
+    "landuse": "cliff",
+    "source": "© OpenStreetMap contributors https://www.openstreetmap.org/way/1544355266",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [41.923689, -111.748727],
+      [41.923729, -111.748587],
+      [41.923848, -111.7485],
+      [41.923757, -111.748193],
+      [41.923551, -111.748153],
+      [41.923513, -111.748037],
+      [41.923582, -111.747969],
+      [41.923854, -111.74803],
+      [41.924006, -111.74851],
+      [41.924002, -111.748591],
+      [41.923835, -111.748728],
+      [41.923815, -111.748868],
+      [41.923777, -111.74892],
+      [41.923496, -111.74887],
+      [41.923224, -111.748727],
+      [41.923131, -111.748534],
+      [41.92291, -111.747861],
+      [41.922919, -111.747761],
+      [41.922979, -111.747726],
+      [41.923035, -111.747768],
+      [41.923331, -111.748592],
+      [41.923689, -111.748727]
+    ]
+  },
+  {
+    "landuse": "cliff",
+    "source": "© OpenStreetMap contributors https://www.openstreetmap.org/way/1544355267",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [41.923264, -111.747587],
+      [41.9234, -111.747502],
+      [41.923451, -111.747585],
+      [41.923437, -111.747651],
+      [41.923344, -111.747775],
+      [41.923209, -111.747772],
+      [41.923097, -111.747632],
+      [41.923101, -111.747559],
+      [41.923144, -111.747511],
+      [41.923195, -111.747515],
+      [41.923264, -111.747587]
+    ]
+  },
+  {
+    "landuse": "mine",
+    "source": "USGS USMIN https://energy.usgs.gov/arcgis/rest/services/Hosted/USMin_Prospect_and_mine_related_map_features/FeatureServer · 80 m around each feature",
+    "license": "Public domain",
+    "coordinates": [
+      [41.900359, -111.734197],
+      [41.900638, -111.734311],
+      [41.900863, -111.734559],
+      [41.901, -111.734903],
+      [41.901028, -111.735292],
+      [41.900943, -111.735665],
+      [41.900758, -111.735967],
+      [41.9005, -111.73615],
+      [41.90021, -111.736188],
+      [41.899931, -111.736074],
+      [41.899706, -111.735826],
+      [41.899569, -111.735481],
+      [41.899541, -111.735092],
+      [41.899626, -111.734719],
+      [41.899812, -111.734418],
+      [41.900069, -111.734234],
+      [41.900359, -111.734197]
+    ]
+  },
+  {
+    "landuse": "access limit",
+    "source": "Open Ski Maps 50 m review grid · © OpenStreetMap contributors https://www.openstreetmap.org/copyright · see sources.md",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [41.95021, -111.7489],
+      [41.947059, -111.7489],
+      [41.947059, -111.768791],
+      [41.95021, -111.768791],
+      [41.95021, -111.7489]
+    ]
+  },
+  {
+    "landuse": "access limit",
+    "source": "Open Ski Maps 50 m review grid · © OpenStreetMap contributors https://www.openstreetmap.org/copyright · see sources.md",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [41.947509, -111.768791],
+      [41.944358, -111.768791],
+      [41.944358, -111.771805],
+      [41.947509, -111.771805],
+      [41.947509, -111.768791]
+    ]
+  },
+  {
+    "landuse": "access limit",
+    "source": "Open Ski Maps 50 m review grid · © OpenStreetMap contributors https://www.openstreetmap.org/copyright · see sources.md",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [41.947059, -111.771805],
+      [41.943457, -111.771805],
+      [41.943457, -111.77301],
+      [41.947059, -111.77301],
+      [41.947059, -111.771805]
+    ]
+  },
+  {
+    "landuse": "access limit",
+    "source": "Open Ski Maps 50 m review grid · © OpenStreetMap contributors https://www.openstreetmap.org/copyright · see sources.md",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [41.947059, -111.764572],
+      [41.945258, -111.764572],
+      [41.945258, -111.768791],
+      [41.947059, -111.768791],
+      [41.947059, -111.764572]
+    ]
+  },
+  {
+    "landuse": "access limit",
+    "source": "Open Ski Maps 50 m review grid · © OpenStreetMap contributors https://www.openstreetmap.org/copyright · see sources.md",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [41.946608, -111.77301],
+      [41.943457, -111.77301],
+      [41.943457, -111.774216],
+      [41.946608, -111.774216],
+      [41.946608, -111.77301]
+    ]
+  },
+  {
+    "landuse": "access limit",
+    "source": "Open Ski Maps 50 m review grid · © OpenStreetMap contributors https://www.openstreetmap.org/copyright · see sources.md",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [41.946158, -111.774216],
+      [41.943007, -111.774216],
+      [41.943007, -111.775422],
+      [41.946158, -111.775422],
+      [41.946158, -111.774216]
+    ]
+  },
+  {
+    "landuse": "access limit",
+    "source": "Open Ski Maps 50 m review grid · © OpenStreetMap contributors https://www.openstreetmap.org/copyright · see sources.md",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [41.945708, -111.775422],
+      [41.943007, -111.775422],
+      [41.943007, -111.77723],
+      [41.945708, -111.77723],
+      [41.945708, -111.775422]
+    ]
+  },
+  {
+    "landuse": "access limit",
+    "source": "Open Ski Maps 50 m review grid · © OpenStreetMap contributors https://www.openstreetmap.org/copyright · see sources.md",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [41.945258, -111.77723],
+      [41.942557, -111.77723],
+      [41.942557, -111.783257],
+      [41.945258, -111.783257],
+      [41.945258, -111.77723]
+    ]
+  },
+  {
+    "landuse": "access limit",
+    "source": "Open Ski Maps 50 m review grid · © OpenStreetMap contributors https://www.openstreetmap.org/copyright · see sources.md",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [41.945258, -111.768188],
+      [41.944358, -111.768188],
+      [41.944358, -111.768791],
+      [41.945258, -111.768791],
+      [41.945258, -111.768188]
+    ]
+  },
+  {
+    "landuse": "access limit",
+    "source": "Open Ski Maps 50 m review grid · © OpenStreetMap contributors https://www.openstreetmap.org/copyright · see sources.md",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [41.944358, -111.769394],
+      [41.943907, -111.769394],
+      [41.943907, -111.771805],
+      [41.944358, -111.771805],
+      [41.944358, -111.769394]
+    ]
+  },
+  {
+    "landuse": "access limit",
+    "source": "Open Ski Maps 50 m review grid · © OpenStreetMap contributors https://www.openstreetmap.org/copyright · see sources.md",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [41.943907, -111.783257],
+      [41.942557, -111.783257],
+      [41.942557, -111.786271],
+      [41.943907, -111.786271],
+      [41.943907, -111.783257]
+    ]
+  },
+  {
+    "landuse": "access limit",
+    "source": "Open Ski Maps 50 m review grid · © OpenStreetMap contributors https://www.openstreetmap.org/copyright · see sources.md",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [41.943007, -111.776627],
+      [41.942557, -111.776627],
+      [41.942557, -111.77723],
+      [41.943007, -111.77723],
+      [41.943007, -111.776627]
+    ]
+  },
+  {
+    "landuse": "access limit",
+    "source": "Open Ski Maps 50 m review grid · © OpenStreetMap contributors https://www.openstreetmap.org/copyright · see sources.md",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [41.942557, -111.779038],
+      [41.942107, -111.779038],
+      [41.942107, -111.781449],
+      [41.942557, -111.781449],
+      [41.942557, -111.779038]
+    ]
+  },
+  {
+    "landuse": "access limit",
+    "source": "Open Ski Maps 50 m review grid · © OpenStreetMap contributors https://www.openstreetmap.org/copyright · see sources.md",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [41.942107, -111.780244],
+      [41.941657, -111.780244],
+      [41.941657, -111.781449],
+      [41.942107, -111.781449],
+      [41.942107, -111.780244]
+    ]
+  },
+  {
+    "landuse": "access limit",
+    "source": "Open Ski Maps 50 m review grid · © OpenStreetMap contributors https://www.openstreetmap.org/copyright · see sources.md",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [41.940306, -111.773613],
+      [41.938055, -111.773613],
+      [41.938055, -111.780244],
+      [41.940306, -111.780244],
+      [41.940306, -111.773613]
+    ]
+  },
+  {
+    "landuse": "access limit",
+    "source": "Open Ski Maps 50 m review grid · © OpenStreetMap contributors https://www.openstreetmap.org/copyright · see sources.md",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [41.939406, -111.77301],
+      [41.900242, -111.77301],
+      [41.900242, -111.773613],
+      [41.939406, -111.773613],
+      [41.939406, -111.77301]
+    ]
+  },
+  {
+    "landuse": "access limit",
+    "source": "Open Ski Maps 50 m review grid · © OpenStreetMap contributors https://www.openstreetmap.org/copyright · see sources.md",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [41.938956, -111.772408],
+      [41.900242, -111.772408],
+      [41.900242, -111.77301],
+      [41.938956, -111.77301],
+      [41.938956, -111.772408]
+    ]
+  },
+  {
+    "landuse": "access limit",
+    "source": "Open Ski Maps 50 m review grid · © OpenStreetMap contributors https://www.openstreetmap.org/copyright · see sources.md",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [41.938055, -111.773613],
+      [41.937605, -111.773613],
+      [41.937605, -111.779641],
+      [41.938055, -111.779641],
+      [41.938055, -111.773613]
+    ]
+  },
+  {
+    "landuse": "access limit",
+    "source": "Open Ski Maps 50 m review grid · © OpenStreetMap contributors https://www.openstreetmap.org/copyright · see sources.md",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [41.938055, -111.771202],
+      [41.900242, -111.771202],
+      [41.900242, -111.772408],
+      [41.938055, -111.772408],
+      [41.938055, -111.771202]
+    ]
+  },
+  {
+    "landuse": "access limit",
+    "source": "Open Ski Maps 50 m review grid · © OpenStreetMap contributors https://www.openstreetmap.org/copyright · see sources.md",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [41.937605, -111.773613],
+      [41.936705, -111.773613],
+      [41.936705, -111.779038],
+      [41.937605, -111.779038],
+      [41.937605, -111.773613]
+    ]
+  },
+  {
+    "landuse": "access limit",
+    "source": "Open Ski Maps 50 m review grid · © OpenStreetMap contributors https://www.openstreetmap.org/copyright · see sources.md",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [41.937605, -111.769997],
+      [41.900242, -111.769997],
+      [41.900242, -111.771202],
+      [41.937605, -111.771202],
+      [41.937605, -111.769997]
+    ]
+  },
+  {
+    "landuse": "access limit",
+    "source": "Open Ski Maps 50 m review grid · © OpenStreetMap contributors https://www.openstreetmap.org/copyright · see sources.md",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [41.937155, -111.767586],
+      [41.900242, -111.767586],
+      [41.900242, -111.769997],
+      [41.937155, -111.769997],
+      [41.937155, -111.767586]
+    ]
+  },
+  {
+    "landuse": "access limit",
+    "source": "Open Ski Maps 50 m review grid · © OpenStreetMap contributors https://www.openstreetmap.org/copyright · see sources.md",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [41.936705, -111.773613],
+      [41.900242, -111.773613],
+      [41.900242, -111.777833],
+      [41.936705, -111.777833],
+      [41.936705, -111.773613]
+    ]
+  },
+  {
+    "landuse": "access limit",
+    "source": "Open Ski Maps 50 m review grid · © OpenStreetMap contributors https://www.openstreetmap.org/copyright · see sources.md",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [41.936705, -111.757941],
+      [41.903844, -111.757941],
+      [41.903844, -111.767586],
+      [41.936705, -111.767586],
+      [41.936705, -111.757941]
+    ]
+  },
+  {
+    "landuse": "access limit",
+    "source": "Open Ski Maps 50 m review grid · © OpenStreetMap contributors https://www.openstreetmap.org/copyright · see sources.md",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [41.918699, -111.748297],
+      [41.903844, -111.748297],
+      [41.903844, -111.757941],
+      [41.918699, -111.757941],
+      [41.918699, -111.748297]
+    ]
+  },
+  {
+    "landuse": "access limit",
+    "source": "Open Ski Maps 50 m review grid · © OpenStreetMap contributors https://www.openstreetmap.org/copyright · see sources.md",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [41.914197, -111.777833],
+      [41.903844, -111.777833],
+      [41.903844, -111.782052],
+      [41.914197, -111.782052],
+      [41.914197, -111.777833]
+    ]
+  },
+  {
+    "landuse": "access limit",
+    "source": "Open Ski Maps 50 m review grid · © OpenStreetMap contributors https://www.openstreetmap.org/copyright · see sources.md",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [41.913747, -111.782052],
+      [41.903844, -111.782052],
+      [41.903844, -111.784463],
+      [41.913747, -111.784463],
+      [41.913747, -111.782052]
+    ]
+  },
+  {
+    "landuse": "access limit",
+    "source": "Open Ski Maps 50 m review grid · © OpenStreetMap contributors https://www.openstreetmap.org/copyright · see sources.md",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [41.913297, -111.784463],
+      [41.903844, -111.784463],
+      [41.903844, -111.786271],
+      [41.913297, -111.786271],
+      [41.913297, -111.784463]
     ]
   }
 ]

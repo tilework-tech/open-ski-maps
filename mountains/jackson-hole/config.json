@@ -10,6 +10,7 @@
     -110.85
   ],
   "website": "https://www.jacksonhole.com/",
+  "liftAccessOnly": true,
   "lifts": {
     "15779211": {
       "detachable": true

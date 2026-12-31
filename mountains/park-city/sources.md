@@ -14,3 +14,14 @@
 ## Terrain parks
 
 The [resort guide](https://www.parkcitymountain.com/the-mountain/about-the-mountain/terrain-parks.aspx) identifies Pick Axe as a park. The 2026-12-29 OSM extract describes 3 Kings and Pick'n Shovel as terrain parks. The nearby pipes lack distinct mapped lines.
+
+## Ski lines and land
+
+Checked on 2026-12-31 against the complete lines and their ways up.
+
+- None of the 18 computed ski lines leaves the [ski area](https://www.openstreetmap.org/way/918681867), except onto land that the [Surface Management Agency layer](https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_SMA_LimitedScale/MapServer/1) of the Bureau of Land Management lists as open federal land. National forest counts only where the [ownership layer](https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_BasicOwnership_01/MapServer/0) of the Forest Service and the [state ownership layer](https://gis.trustlands.utah.gov/mapping/rest/services/Land_Ownership/FeatureServer/0) agree. [ski-line-exclusions.json](ski-line-exclusions.json) holds everything else, including private, state and town land. Public ownership alone does not prove access.
+- The resort lets skiers leave [only through its gates](https://www.parkcitymountain.com/the-mountain/about-the-mountain/safety/our-multi-use-mountain.aspx). OpenStreetMap maps none here, so a line that crosses the boundary does not show a gate.
+- They also avoid the neighboring ski areas and the Richardson Flat Superfund site, from [EPA](https://www.epa.gov/superfund/superfund-data-and-reports).
+- The [forest order layer](https://apps.fs.usda.gov/fsgisx02/rest/services/r04/R04_Alerts_And_Closures_01/MapServer/0) has no order here that closes ground to skiers.
+- The exclusions also hold 80 m around the mine features of [USGS USMIN](https://energy.usgs.gov/arcgis/rest/services/Hosted/USMin_Prospect_and_mine_related_map_features/FeatureServer); quarries, industrial land, areas without public access and cliffs in OpenStreetMap; 55 m on each side of major roads.
+- Hike zones and cut-back lines still cross excluded land. They describe terrain only.

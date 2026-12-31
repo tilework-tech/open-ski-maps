@@ -1,0 +1,2239 @@
+[
+  {
+    "landuse": "private or unverified",
+    "source": "Bureau of Land Management, Surface Management Agency https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_SMA_LimitedScale/MapServer/1 and USDA Forest Service, Basic Ownership https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_BasicOwnership_01/MapServer/0 · less the ski area © OpenStreetMap contributors https://www.openstreetmap.org/way/1244099443",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [43.687311, -114.412639],
+      [43.68701, -114.414967],
+      [43.686965, -114.415062],
+      [43.686895, -114.415088],
+      [43.684667, -114.413891],
+      [43.68385, -114.412296],
+      [43.682211, -114.412279],
+      [43.68215, -114.412165],
+      [43.681401, -114.407862],
+      [43.680617, -114.407867],
+      [43.682714, -114.405945],
+      [43.683201, -114.405648],
+      [43.683563, -114.402393],
+      [43.68316, -114.400119],
+      [43.683243, -114.400065],
+      [43.684416, -114.400059],
+      [43.687319, -114.396096],
+      [43.688542, -114.386273],
+      [43.687481, -114.38629],
+      [43.687391, -114.386198],
+      [43.687416, -114.382452],
+      [43.686267, -114.381377],
+      [43.683898, -114.381443],
+      [43.683812, -114.381389],
+      [43.683821, -114.376442],
+      [43.672982, -114.376543],
+      [43.672875, -114.375973],
+      [43.672875, -114.371467],
+      [43.672308, -114.371473],
+      [43.672183, -114.369607],
+      [43.679024, -114.369607],
+      [43.679073, -114.369747],
+      [43.67916, -114.369789],
+      [43.679598, -114.370382],
+      [43.679623, -114.370487],
+      [43.67971, -114.370528],
+      [43.680148, -114.371122],
+      [43.680173, -114.371227],
+      [43.680252, -114.371259],
+      [43.680691, -114.371851],
+      [43.680722, -114.37197],
+      [43.6808, -114.372002],
+      [43.68116, -114.372489],
+      [43.6808, -114.371999],
+      [43.680775, -114.371888],
+      [43.680691, -114.371846],
+      [43.680252, -114.371255],
+      [43.680227, -114.371148],
+      [43.680149, -114.371116],
+      [43.67971, -114.370525],
+      [43.679678, -114.370408],
+      [43.679599, -114.370376],
+      [43.679376, -114.370076],
+      [43.679153, -114.369775],
+      [43.679128, -114.369668],
+      [43.679028, -114.369607],
+      [43.68063, -114.369607],
+      [43.680924, -114.370006],
+      [43.680949, -114.370111],
+      [43.681028, -114.370143],
+      [43.681467, -114.370736],
+      [43.681498, -114.370855],
+      [43.681575, -114.370887],
+      [43.682014, -114.37148],
+      [43.682043, -114.371624],
+      [43.682122, -114.371666],
+      [43.68257, -114.372279],
+      [43.682115, -114.37165],
+      [43.682093, -114.371517],
+      [43.682014, -114.371475],
+      [43.681576, -114.370883],
+      [43.681551, -114.370773],
+      [43.681467, -114.370731],
+      [43.681028, -114.370139],
+      [43.681003, -114.370032],
+      [43.680925, -114.370001],
+      [43.680633, -114.369607],
+      [43.682233, -114.369607],
+      [43.682274, -114.369739],
+      [43.682351, -114.369771],
+      [43.682797, -114.370375],
+      [43.682819, -114.370504],
+      [43.682899, -114.370547],
+      [43.68335, -114.371165],
+      [43.683398, -114.371096],
+      [43.68293, -114.370475],
+      [43.682908, -114.370347],
+      [43.682828, -114.370305],
+      [43.682397, -114.369724],
+      [43.682364, -114.369607],
+      [43.698701, -114.369607],
+      [43.698701, -114.386147],
+      [43.69421, -114.386173],
+      [43.694212, -114.407714],
+      [43.694112, -114.407806],
+      [43.68412, -114.407848],
+      [43.683787, -114.409145],
+      [43.684, -114.409387],
+      [43.684108, -114.409435],
+      [43.685102, -114.4114],
+      [43.687251, -114.412558],
+      [43.687311, -114.412639]
+    ]
+  },
+  {
+    "landuse": "private or unverified",
+    "source": "Bureau of Land Management, Surface Management Agency https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_SMA_LimitedScale/MapServer/1 and USDA Forest Service, Basic Ownership https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_BasicOwnership_01/MapServer/0 · less the ski area © OpenStreetMap contributors https://www.openstreetmap.org/way/1244099443",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [43.672183, -114.369607],
+      [43.672133, -114.368855],
+      [43.678464, -114.368855],
+      [43.678523, -114.369007],
+      [43.678602, -114.369039],
+      [43.679024, -114.369607],
+      [43.672183, -114.369607]
+    ]
+  },
+  {
+    "landuse": "private or unverified",
+    "source": "Bureau of Land Management, Surface Management Agency https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_SMA_LimitedScale/MapServer/1 and USDA Forest Service, Basic Ownership https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_BasicOwnership_01/MapServer/0 · less the ski area © OpenStreetMap contributors https://www.openstreetmap.org/way/1244099443",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [43.679028, -114.369607],
+      [43.678603, -114.369034],
+      [43.678578, -114.368928],
+      [43.678469, -114.368855],
+      [43.680072, -114.368855],
+      [43.680375, -114.369266],
+      [43.6804, -114.369371],
+      [43.680478, -114.369403],
+      [43.68063, -114.369607],
+      [43.679028, -114.369607]
+    ]
+  },
+  {
+    "landuse": "private or unverified",
+    "source": "Bureau of Land Management, Surface Management Agency https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_SMA_LimitedScale/MapServer/1 and USDA Forest Service, Basic Ownership https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_BasicOwnership_01/MapServer/0 · less the ski area © OpenStreetMap contributors https://www.openstreetmap.org/way/1244099443",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [43.680633, -114.369607],
+      [43.680479, -114.369399],
+      [43.680454, -114.369292],
+      [43.680376, -114.36926],
+      [43.680075, -114.368855],
+      [43.681675, -114.368855],
+      [43.681726, -114.368996],
+      [43.681804, -114.369028],
+      [43.682233, -114.369607],
+      [43.680633, -114.369607]
+    ]
+  },
+  {
+    "landuse": "private or unverified",
+    "source": "Bureau of Land Management, Surface Management Agency https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_SMA_LimitedScale/MapServer/1 and USDA Forest Service, Basic Ownership https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_BasicOwnership_01/MapServer/0 · less the ski area © OpenStreetMap contributors https://www.openstreetmap.org/way/1244099443",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [43.682364, -114.369607],
+      [43.68228, -114.369562],
+      [43.681842, -114.36897],
+      [43.681817, -114.368863],
+      [43.681772, -114.368855],
+      [43.683957, -114.368855],
+      [43.68449, -114.369534],
+      [43.684013, -114.368855],
+      [43.688336, -114.368855],
+      [43.68867, -114.368902],
+      [43.688674, -114.368855],
+      [43.698701, -114.368855],
+      [43.698701, -114.369607],
+      [43.682364, -114.369607]
+    ]
+  },
+  {
+    "landuse": "private or unverified",
+    "source": "Bureau of Land Management, Surface Management Agency https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_SMA_LimitedScale/MapServer/1 and USDA Forest Service, Basic Ownership https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_BasicOwnership_01/MapServer/0 · less the ski area © OpenStreetMap contributors https://www.openstreetmap.org/way/1244099443",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [43.672133, -114.368855],
+      [43.672083, -114.368524],
+      [43.67822, -114.368524],
+      [43.678464, -114.368855],
+      [43.672133, -114.368855]
+    ]
+  },
+  {
+    "landuse": "private or unverified",
+    "source": "Bureau of Land Management, Surface Management Agency https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_SMA_LimitedScale/MapServer/1 and USDA Forest Service, Basic Ownership https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_BasicOwnership_01/MapServer/0 · less the ski area © OpenStreetMap contributors https://www.openstreetmap.org/way/1244099443",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [43.678469, -114.368855],
+      [43.678224, -114.368524],
+      [43.679825, -114.368524],
+      [43.67985, -114.368631],
+      [43.679929, -114.368663],
+      [43.680072, -114.368855],
+      [43.678469, -114.368855]
+    ]
+  },
+  {
+    "landuse": "private or unverified",
+    "source": "Bureau of Land Management, Surface Management Agency https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_SMA_LimitedScale/MapServer/1 and USDA Forest Service, Basic Ownership https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_BasicOwnership_01/MapServer/0 · less the ski area © OpenStreetMap contributors https://www.openstreetmap.org/way/1244099443",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [43.680075, -114.368855],
+      [43.67993, -114.368659],
+      [43.679905, -114.368551],
+      [43.679832, -114.368524],
+      [43.681431, -114.368524],
+      [43.681675, -114.368855],
+      [43.680075, -114.368855]
+    ]
+  },
+  {
+    "landuse": "private or unverified",
+    "source": "Bureau of Land Management, Surface Management Agency https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_SMA_LimitedScale/MapServer/1 and USDA Forest Service, Basic Ownership https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_BasicOwnership_01/MapServer/0 · less the ski area © OpenStreetMap contributors https://www.openstreetmap.org/way/1244099443",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [43.681772, -114.368855],
+      [43.681512, -114.368524],
+      [43.683773, -114.368524],
+      [43.683958, -114.368835],
+      [43.681772, -114.368855]
+    ]
+  },
+  {
+    "landuse": "private or unverified",
+    "source": "Bureau of Land Management, Surface Management Agency https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_SMA_LimitedScale/MapServer/1 and USDA Forest Service, Basic Ownership https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_BasicOwnership_01/MapServer/0 · less the ski area © OpenStreetMap contributors https://www.openstreetmap.org/way/1244099443",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [43.684013, -114.368855],
+      [43.684006, -114.368768],
+      [43.683776, -114.368524],
+      [43.688356, -114.368524],
+      [43.688336, -114.368855],
+      [43.684013, -114.368855]
+    ]
+  },
+  {
+    "landuse": "private or unverified",
+    "source": "Bureau of Land Management, Surface Management Agency https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_SMA_LimitedScale/MapServer/1 and USDA Forest Service, Basic Ownership https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_BasicOwnership_01/MapServer/0 · less the ski area © OpenStreetMap contributors https://www.openstreetmap.org/way/1244099443",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [43.688674, -114.368855],
+      [43.688703, -114.368524],
+      [43.698701, -114.368524],
+      [43.698701, -114.368855],
+      [43.688674, -114.368855]
+    ]
+  },
+  {
+    "landuse": "private or unverified",
+    "source": "Bureau of Land Management, Surface Management Agency https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_SMA_LimitedScale/MapServer/1 and USDA Forest Service, Basic Ownership https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_BasicOwnership_01/MapServer/0 · less the ski area © OpenStreetMap contributors https://www.openstreetmap.org/way/1244099443",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [43.672083, -114.368524],
+      [43.672006, -114.368113],
+      [43.677913, -114.368113],
+      [43.677973, -114.368267],
+      [43.678052, -114.368299],
+      [43.67822, -114.368524],
+      [43.672083, -114.368524]
+    ]
+  },
+  {
+    "landuse": "private or unverified",
+    "source": "Bureau of Land Management, Surface Management Agency https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_SMA_LimitedScale/MapServer/1 and USDA Forest Service, Basic Ownership https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_BasicOwnership_01/MapServer/0 · less the ski area © OpenStreetMap contributors https://www.openstreetmap.org/way/1244099443",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [43.678224, -114.368524],
+      [43.678054, -114.368294],
+      [43.678029, -114.368187],
+      [43.677918, -114.368113],
+      [43.679521, -114.368113],
+      [43.679825, -114.368524],
+      [43.678224, -114.368524]
+    ]
+  },
+  {
+    "landuse": "private or unverified",
+    "source": "Bureau of Land Management, Surface Management Agency https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_SMA_LimitedScale/MapServer/1 and USDA Forest Service, Basic Ownership https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_BasicOwnership_01/MapServer/0 · less the ski area © OpenStreetMap contributors https://www.openstreetmap.org/way/1244099443",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [43.679832, -114.368524],
+      [43.679525, -114.368113],
+      [43.681125, -114.368113],
+      [43.681177, -114.368255],
+      [43.681255, -114.368287],
+      [43.681431, -114.368524],
+      [43.679832, -114.368524]
+    ]
+  },
+  {
+    "landuse": "private or unverified",
+    "source": "Bureau of Land Management, Surface Management Agency https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_SMA_LimitedScale/MapServer/1 and USDA Forest Service, Basic Ownership https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_BasicOwnership_01/MapServer/0 · less the ski area © OpenStreetMap contributors https://www.openstreetmap.org/way/1244099443",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [43.681512, -114.368524],
+      [43.681293, -114.368229],
+      [43.681268, -114.368122],
+      [43.68122, -114.368113],
+      [43.683452, -114.368113],
+      [43.683773, -114.368524],
+      [43.681512, -114.368524]
+    ]
+  },
+  {
+    "landuse": "private or unverified",
+    "source": "Bureau of Land Management, Surface Management Agency https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_SMA_LimitedScale/MapServer/1 and USDA Forest Service, Basic Ownership https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_BasicOwnership_01/MapServer/0 · less the ski area © OpenStreetMap contributors https://www.openstreetmap.org/way/1244099443",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [43.683776, -114.368524],
+      [43.683476, -114.368113],
+      [43.698701, -114.368113],
+      [43.698701, -114.368524],
+      [43.688703, -114.368524],
+      [43.688733, -114.36818],
+      [43.688377, -114.368146],
+      [43.688356, -114.368524],
+      [43.683776, -114.368524]
+    ]
+  },
+  {
+    "landuse": "private or unverified",
+    "source": "Bureau of Land Management, Surface Management Agency https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_SMA_LimitedScale/MapServer/1 and USDA Forest Service, Basic Ownership https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_BasicOwnership_01/MapServer/0 · less the ski area © OpenStreetMap contributors https://www.openstreetmap.org/way/1244099443",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [43.672006, -114.368113],
+      [43.671989, -114.368026],
+      [43.677849, -114.368026],
+      [43.677913, -114.368113],
+      [43.672006, -114.368113]
+    ]
+  },
+  {
+    "landuse": "private or unverified",
+    "source": "Bureau of Land Management, Surface Management Agency https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_SMA_LimitedScale/MapServer/1 and USDA Forest Service, Basic Ownership https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_BasicOwnership_01/MapServer/0 · less the ski area © OpenStreetMap contributors https://www.openstreetmap.org/way/1244099443",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [43.677918, -114.368113],
+      [43.677853, -114.368026],
+      [43.679457, -114.368026],
+      [43.679521, -114.368113],
+      [43.677918, -114.368113]
+    ]
+  },
+  {
+    "landuse": "private or unverified",
+    "source": "Bureau of Land Management, Surface Management Agency https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_SMA_LimitedScale/MapServer/1 and USDA Forest Service, Basic Ownership https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_BasicOwnership_01/MapServer/0 · less the ski area © OpenStreetMap contributors https://www.openstreetmap.org/way/1244099443",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [43.679525, -114.368113],
+      [43.67946, -114.368026],
+      [43.681061, -114.368026],
+      [43.681125, -114.368113],
+      [43.679525, -114.368113]
+    ]
+  },
+  {
+    "landuse": "private or unverified",
+    "source": "Bureau of Land Management, Surface Management Agency https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_SMA_LimitedScale/MapServer/1 and USDA Forest Service, Basic Ownership https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_BasicOwnership_01/MapServer/0 · less the ski area © OpenStreetMap contributors https://www.openstreetmap.org/way/1244099443",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [43.68122, -114.368113],
+      [43.681142, -114.368026],
+      [43.683398, -114.368026],
+      [43.68341, -114.368106],
+      [43.683452, -114.368113],
+      [43.68122, -114.368113]
+    ]
+  },
+  {
+    "landuse": "private or unverified",
+    "source": "Bureau of Land Management, Surface Management Agency https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_SMA_LimitedScale/MapServer/1 and USDA Forest Service, Basic Ownership https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_BasicOwnership_01/MapServer/0 · less the ski area © OpenStreetMap contributors https://www.openstreetmap.org/way/1244099443",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [43.683476, -114.368113],
+      [43.683462, -114.368026],
+      [43.698701, -114.368026],
+      [43.698701, -114.368113],
+      [43.683476, -114.368113]
+    ]
+  },
+  {
+    "landuse": "private or unverified",
+    "source": "Bureau of Land Management, Surface Management Agency https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_SMA_LimitedScale/MapServer/1 and USDA Forest Service, Basic Ownership https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_BasicOwnership_01/MapServer/0 · less the ski area © OpenStreetMap contributors https://www.openstreetmap.org/way/1244099443",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [43.671989, -114.368026],
+      [43.671866, -114.367367],
+      [43.677359, -114.367367],
+      [43.677423, -114.367526],
+      [43.677502, -114.367558],
+      [43.677849, -114.368026],
+      [43.671989, -114.368026]
+    ]
+  },
+  {
+    "landuse": "private or unverified",
+    "source": "Bureau of Land Management, Surface Management Agency https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_SMA_LimitedScale/MapServer/1 and USDA Forest Service, Basic Ownership https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_BasicOwnership_01/MapServer/0 · less the ski area © OpenStreetMap contributors https://www.openstreetmap.org/way/1244099443",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [43.677853, -114.368026],
+      [43.677504, -114.367553],
+      [43.677479, -114.367446],
+      [43.677364, -114.367367],
+      [43.678968, -114.367367],
+      [43.679276, -114.367785],
+      [43.679301, -114.36789],
+      [43.679457, -114.368026],
+      [43.677853, -114.368026]
+    ]
+  },
+  {
+    "landuse": "private or unverified",
+    "source": "Bureau of Land Management, Surface Management Agency https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_SMA_LimitedScale/MapServer/1 and USDA Forest Service, Basic Ownership https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_BasicOwnership_01/MapServer/0 · less the ski area © OpenStreetMap contributors https://www.openstreetmap.org/way/1244099443",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [43.67946, -114.368026],
+      [43.679356, -114.367811],
+      [43.679277, -114.367779],
+      [43.678971, -114.367367],
+      [43.680573, -114.367367],
+      [43.680628, -114.367515],
+      [43.680706, -114.367547],
+      [43.681061, -114.368026],
+      [43.67946, -114.368026]
+    ]
+  },
+  {
+    "landuse": "private or unverified",
+    "source": "Bureau of Land Management, Surface Management Agency https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_SMA_LimitedScale/MapServer/1 and USDA Forest Service, Basic Ownership https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_BasicOwnership_01/MapServer/0 · less the ski area © OpenStreetMap contributors https://www.openstreetmap.org/way/1244099443",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [43.681142, -114.368026],
+      [43.680745, -114.367488],
+      [43.68072, -114.36738],
+      [43.680665, -114.367367],
+      [43.682898, -114.367367],
+      [43.683398, -114.368026],
+      [43.681142, -114.368026]
+    ]
+  },
+  {
+    "landuse": "private or unverified",
+    "source": "Bureau of Land Management, Surface Management Agency https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_SMA_LimitedScale/MapServer/1 and USDA Forest Service, Basic Ownership https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_BasicOwnership_01/MapServer/0 · less the ski area © OpenStreetMap contributors https://www.openstreetmap.org/way/1244099443",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [43.683462, -114.368026],
+      [43.683378, -114.367983],
+      [43.682928, -114.367367],
+      [43.685168, -114.367367],
+      [43.685592, -114.367958],
+      [43.685647, -114.36788],
+      [43.685252, -114.367367],
+      [43.698701, -114.367367],
+      [43.698701, -114.368026],
+      [43.683462, -114.368026]
+    ]
+  },
+  {
+    "landuse": "private or unverified",
+    "source": "Bureau of Land Management, Surface Management Agency https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_SMA_LimitedScale/MapServer/1 and USDA Forest Service, Basic Ownership https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_BasicOwnership_01/MapServer/0 · less the ski area © OpenStreetMap contributors https://www.openstreetmap.org/way/1244099443",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [43.671866, -114.367367],
+      [43.671759, -114.36679],
+      [43.669318, -114.365603],
+      [43.667184, -114.366494],
+      [43.658661, -114.366647],
+      [43.651292, -114.366526],
+      [43.6513, -114.367367],
+      [43.629369, -114.367367],
+      [43.629368, -114.364309],
+      [43.6767, -114.364309],
+      [43.677046, -114.36478],
+      [43.677037, -114.364963],
+      [43.677108, -114.364925],
+      [43.677186, -114.364967],
+      [43.677624, -114.36556],
+      [43.677648, -114.365668],
+      [43.677737, -114.365709],
+      [43.678175, -114.366302],
+      [43.6782, -114.366409],
+      [43.678288, -114.366451],
+      [43.678726, -114.367044],
+      [43.678751, -114.36715],
+      [43.67883, -114.367182],
+      [43.678968, -114.367367],
+      [43.677364, -114.367367],
+      [43.676953, -114.366812],
+      [43.676928, -114.366704],
+      [43.67684, -114.366662],
+      [43.676382, -114.366019],
+      [43.6764, -114.365882],
+      [43.676916, -114.365138],
+      [43.676407, -114.365866],
+      [43.67632, -114.365911],
+      [43.675577, -114.364911],
+      [43.675543, -114.36496],
+      [43.676252, -114.365875],
+      [43.676285, -114.365979],
+      [43.676043, -114.366385],
+      [43.675936, -114.36642],
+      [43.675919, -114.366564],
+      [43.675576, -114.367026],
+      [43.675602, -114.36706],
+      [43.676263, -114.366079],
+      [43.676353, -114.366046],
+      [43.67684, -114.366668],
+      [43.676872, -114.366786],
+      [43.676952, -114.366817],
+      [43.677359, -114.367367],
+      [43.671866, -114.367367]
+    ]
+  },
+  {
+    "landuse": "private or unverified",
+    "source": "Bureau of Land Management, Surface Management Agency https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_SMA_LimitedScale/MapServer/1 and USDA Forest Service, Basic Ownership https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_BasicOwnership_01/MapServer/0 · less the ski area © OpenStreetMap contributors https://www.openstreetmap.org/way/1244099443",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [43.629368, -114.364309],
+      [43.629365, -114.363663],
+      [43.677945, -114.363663],
+      [43.67783, -114.363828],
+      [43.677954, -114.363838],
+      [43.678304, -114.364309],
+      [43.676706, -114.364309],
+      [43.676356, -114.363779],
+      [43.676313, -114.363842],
+      [43.6767, -114.364309],
+      [43.629368, -114.364309]
+    ]
+  },
+  {
+    "landuse": "private or unverified",
+    "source": "Bureau of Land Management, Surface Management Agency https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_SMA_LimitedScale/MapServer/1 and USDA Forest Service, Basic Ownership https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_BasicOwnership_01/MapServer/0 · less the ski area © OpenStreetMap contributors https://www.openstreetmap.org/way/1244099443",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [43.678304, -114.364309],
+      [43.678425, -114.36455],
+      [43.678515, -114.364592],
+      [43.678953, -114.365185],
+      [43.678978, -114.365292],
+      [43.679065, -114.365333],
+      [43.679504, -114.365926],
+      [43.679528, -114.366034],
+      [43.679615, -114.366075],
+      [43.680054, -114.366669],
+      [43.680079, -114.366773],
+      [43.680157, -114.366805],
+      [43.680573, -114.367367],
+      [43.678971, -114.367367],
+      [43.678831, -114.367178],
+      [43.678806, -114.367069],
+      [43.678719, -114.367028],
+      [43.678281, -114.366436],
+      [43.678256, -114.366328],
+      [43.678177, -114.366296],
+      [43.677738, -114.365705],
+      [43.677706, -114.365585],
+      [43.677625, -114.365553],
+      [43.677186, -114.364962],
+      [43.677153, -114.364858],
+      [43.677177, -114.364762],
+      [43.677051, -114.364771],
+      [43.676706, -114.364309],
+      [43.678304, -114.364309]
+    ]
+  },
+  {
+    "landuse": "private or unverified",
+    "source": "Bureau of Land Management, Surface Management Agency https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_SMA_LimitedScale/MapServer/1 and USDA Forest Service, Basic Ownership https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_BasicOwnership_01/MapServer/0 · less the ski area © OpenStreetMap contributors https://www.openstreetmap.org/way/1244099443",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [43.629365, -114.363663],
+      [43.629365, -114.363568],
+      [43.680101, -114.363568],
+      [43.680116, -114.363657],
+      [43.68016, -114.363663],
+      [43.677969, -114.363663],
+      [43.677981, -114.36361],
+      [43.677945, -114.363663],
+      [43.629365, -114.363663]
+    ]
+  },
+  {
+    "landuse": "private or unverified",
+    "source": "Bureau of Land Management, Surface Management Agency https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_SMA_LimitedScale/MapServer/1 and USDA Forest Service, Basic Ownership https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_BasicOwnership_01/MapServer/0 · less the ski area © OpenStreetMap contributors https://www.openstreetmap.org/way/1244099443",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [43.68016, -114.363663],
+      [43.680635, -114.364281],
+      [43.680666, -114.3644],
+      [43.680711, -114.364406],
+      [43.678476, -114.364406],
+      [43.678, -114.363788],
+      [43.677968, -114.363684],
+      [43.68016, -114.363663]
+    ]
+  },
+  {
+    "landuse": "private or unverified",
+    "source": "Bureau of Land Management, Surface Management Agency https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_SMA_LimitedScale/MapServer/1 and USDA Forest Service, Basic Ownership https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_BasicOwnership_01/MapServer/0 · less the ski area © OpenStreetMap contributors https://www.openstreetmap.org/way/1244099443",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [43.680711, -114.364406],
+      [43.681184, -114.365024],
+      [43.681217, -114.365139],
+      [43.681266, -114.365149],
+      [43.679025, -114.365149],
+      [43.678553, -114.364533],
+      [43.678522, -114.364411],
+      [43.678476, -114.364406],
+      [43.680711, -114.364406]
+    ]
+  },
+  {
+    "landuse": "private or unverified",
+    "source": "Bureau of Land Management, Surface Management Agency https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_SMA_LimitedScale/MapServer/1 and USDA Forest Service, Basic Ownership https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_BasicOwnership_01/MapServer/0 · less the ski area © OpenStreetMap contributors https://www.openstreetmap.org/way/1244099443",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [43.681266, -114.365149],
+      [43.681733, -114.365763],
+      [43.681765, -114.365882],
+      [43.681811, -114.36589],
+      [43.679574, -114.36589],
+      [43.679104, -114.365275],
+      [43.679072, -114.365156],
+      [43.679025, -114.365149],
+      [43.681266, -114.365149]
+    ]
+  },
+  {
+    "landuse": "private or unverified",
+    "source": "Bureau of Land Management, Surface Management Agency https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_SMA_LimitedScale/MapServer/1 and USDA Forest Service, Basic Ownership https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_BasicOwnership_01/MapServer/0 · less the ski area © OpenStreetMap contributors https://www.openstreetmap.org/way/1244099443",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [43.681811, -114.36589],
+      [43.682282, -114.366506],
+      [43.682314, -114.366622],
+      [43.68236, -114.366631],
+      [43.680121, -114.366631],
+      [43.679654, -114.366017],
+      [43.679622, -114.365898],
+      [43.679574, -114.36589],
+      [43.681811, -114.36589]
+    ]
+  },
+  {
+    "landuse": "private or unverified",
+    "source": "Bureau of Land Management, Surface Management Agency https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_SMA_LimitedScale/MapServer/1 and USDA Forest Service, Basic Ownership https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_BasicOwnership_01/MapServer/0 · less the ski area © OpenStreetMap contributors https://www.openstreetmap.org/way/1244099443",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [43.68236, -114.366631],
+      [43.682898, -114.367367],
+      [43.680665, -114.367367],
+      [43.680203, -114.366757],
+      [43.680171, -114.36664],
+      [43.680121, -114.366631],
+      [43.68236, -114.366631]
+    ]
+  },
+  {
+    "landuse": "private or unverified",
+    "source": "Bureau of Land Management, Surface Management Agency https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_SMA_LimitedScale/MapServer/1 and USDA Forest Service, Basic Ownership https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_BasicOwnership_01/MapServer/0 · less the ski area © OpenStreetMap contributors https://www.openstreetmap.org/way/1244099443",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [43.6513, -114.367367],
+      [43.651326, -114.370404],
+      [43.64953, -114.369626],
+      [43.645409, -114.37145],
+      [43.643905, -114.371432],
+      [43.643916, -114.372111],
+      [43.643178, -114.372438],
+      [43.640106, -114.386465],
+      [43.636629, -114.386402],
+      [43.629369, -114.386553],
+      [43.629277, -114.386487],
+      [43.629369, -114.367367],
+      [43.6513, -114.367367]
+    ]
+  },
+  {
+    "landuse": "private or unverified",
+    "source": "Bureau of Land Management, Surface Management Agency https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_SMA_LimitedScale/MapServer/1 and USDA Forest Service, Basic Ownership https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_BasicOwnership_01/MapServer/0 · less the ski area © OpenStreetMap contributors https://www.openstreetmap.org/way/1244099443",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [43.682928, -114.367367],
+      [43.682915, -114.367284],
+      [43.682871, -114.367276],
+      [43.685055, -114.367276],
+      [43.685168, -114.367367],
+      [43.682928, -114.367367]
+    ]
+  },
+  {
+    "landuse": "private or unverified",
+    "source": "Bureau of Land Management, Surface Management Agency https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_SMA_LimitedScale/MapServer/1 and USDA Forest Service, Basic Ownership https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_BasicOwnership_01/MapServer/0 · less the ski area © OpenStreetMap contributors https://www.openstreetmap.org/way/1244099443",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [43.682871, -114.367276],
+      [43.682399, -114.366661],
+      [43.682367, -114.366543],
+      [43.68232, -114.366534],
+      [43.68455, -114.366534],
+      [43.685023, -114.367152],
+      [43.685055, -114.367256],
+      [43.682871, -114.367276]
+    ]
+  },
+  {
+    "landuse": "private or unverified",
+    "source": "Bureau of Land Management, Surface Management Agency https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_SMA_LimitedScale/MapServer/1 and USDA Forest Service, Basic Ownership https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_BasicOwnership_01/MapServer/0 · less the ski area © OpenStreetMap contributors https://www.openstreetmap.org/way/1244099443",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [43.68232, -114.366534],
+      [43.681776, -114.365793],
+      [43.684007, -114.365793],
+      [43.68455, -114.366534],
+      [43.68232, -114.366534]
+    ]
+  },
+  {
+    "landuse": "private or unverified",
+    "source": "Bureau of Land Management, Surface Management Agency https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_SMA_LimitedScale/MapServer/1 and USDA Forest Service, Basic Ownership https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_BasicOwnership_01/MapServer/0 · less the ski area © OpenStreetMap contributors https://www.openstreetmap.org/way/1244099443",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [43.681776, -114.365793],
+      [43.681302, -114.365177],
+      [43.68127, -114.365061],
+      [43.681221, -114.365051],
+      [43.683457, -114.365051],
+      [43.683928, -114.365668],
+      [43.68396, -114.365785],
+      [43.684007, -114.365793],
+      [43.681776, -114.365793]
+    ]
+  },
+  {
+    "landuse": "private or unverified",
+    "source": "Bureau of Land Management, Surface Management Agency https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_SMA_LimitedScale/MapServer/1 and USDA Forest Service, Basic Ownership https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_BasicOwnership_01/MapServer/0 · less the ski area © OpenStreetMap contributors https://www.openstreetmap.org/way/1244099443",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [43.681221, -114.365051],
+      [43.680754, -114.364437],
+      [43.680722, -114.364317],
+      [43.680676, -114.36431],
+      [43.682909, -114.36431],
+      [43.68338, -114.364927],
+      [43.683412, -114.365043],
+      [43.683457, -114.365051],
+      [43.681221, -114.365051]
+    ]
+  },
+  {
+    "landuse": "private or unverified",
+    "source": "Bureau of Land Management, Surface Management Agency https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_SMA_LimitedScale/MapServer/1 and USDA Forest Service, Basic Ownership https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_BasicOwnership_01/MapServer/0 · less the ski area © OpenStreetMap contributors https://www.openstreetmap.org/way/1244099443",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [43.680676, -114.36431],
+      [43.680204, -114.363694],
+      [43.680172, -114.363574],
+      [43.680127, -114.363568],
+      [43.68236, -114.363568],
+      [43.682909, -114.36431],
+      [43.680676, -114.36431]
+    ]
+  },
+  {
+    "landuse": "private or unverified",
+    "source": "Bureau of Land Management, Surface Management Agency https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_SMA_LimitedScale/MapServer/1 and USDA Forest Service, Basic Ownership https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_BasicOwnership_01/MapServer/0 · less the ski area © OpenStreetMap contributors https://www.openstreetmap.org/way/1244099443",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [43.685252, -114.367367],
+      [43.685143, -114.367135],
+      [43.685061, -114.367094],
+      [43.684623, -114.366502],
+      [43.684598, -114.366393],
+      [43.684514, -114.366351],
+      [43.684076, -114.365759],
+      [43.684051, -114.365651],
+      [43.683966, -114.365609],
+      [43.683509, -114.364972],
+      [43.685092, -114.364972],
+      [43.685297, -114.365251],
+      [43.685322, -114.365358],
+      [43.685406, -114.3654],
+      [43.685844, -114.365993],
+      [43.685868, -114.366107],
+      [43.685951, -114.366149],
+      [43.686409, -114.36679],
+      [43.686429, -114.366762],
+      [43.685944, -114.366132],
+      [43.685919, -114.36602],
+      [43.685837, -114.365978],
+      [43.685398, -114.365386],
+      [43.685374, -114.365277],
+      [43.685298, -114.365245],
+      [43.685095, -114.364972],
+      [43.698701, -114.364972],
+      [43.698701, -114.367367],
+      [43.685252, -114.367367]
+    ]
+  },
+  {
+    "landuse": "private or unverified",
+    "source": "Bureau of Land Management, Surface Management Agency https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_SMA_LimitedScale/MapServer/1 and USDA Forest Service, Basic Ownership https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_BasicOwnership_01/MapServer/0 · less the ski area © OpenStreetMap contributors https://www.openstreetmap.org/way/1244099443",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [43.683509, -114.364972],
+      [43.683503, -114.36491],
+      [43.683419, -114.364868],
+      [43.682961, -114.364229],
+      [43.684543, -114.364229],
+      [43.68475, -114.364509],
+      [43.684775, -114.364615],
+      [43.684851, -114.364647],
+      [43.685092, -114.364972],
+      [43.683509, -114.364972]
+    ]
+  },
+  {
+    "landuse": "private or unverified",
+    "source": "Bureau of Land Management, Surface Management Agency https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_SMA_LimitedScale/MapServer/1 and USDA Forest Service, Basic Ownership https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_BasicOwnership_01/MapServer/0 · less the ski area © OpenStreetMap contributors https://www.openstreetmap.org/way/1244099443",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [43.685095, -114.364972],
+      [43.684852, -114.364643],
+      [43.684827, -114.364535],
+      [43.684751, -114.364503],
+      [43.684546, -114.364229],
+      [43.698701, -114.364229],
+      [43.698701, -114.364972],
+      [43.685095, -114.364972]
+    ]
+  },
+  {
+    "landuse": "private or unverified",
+    "source": "Bureau of Land Management, Surface Management Agency https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_SMA_LimitedScale/MapServer/1 and USDA Forest Service, Basic Ownership https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_BasicOwnership_01/MapServer/0 · less the ski area © OpenStreetMap contributors https://www.openstreetmap.org/way/1244099443",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [43.682961, -114.364229],
+      [43.682955, -114.364169],
+      [43.682879, -114.364137],
+      [43.682456, -114.363568],
+      [43.684056, -114.363568],
+      [43.684202, -114.363767],
+      [43.684227, -114.363873],
+      [43.684304, -114.363906],
+      [43.684543, -114.364229],
+      [43.682961, -114.364229]
+    ]
+  },
+  {
+    "landuse": "private or unverified",
+    "source": "Bureau of Land Management, Surface Management Agency https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_SMA_LimitedScale/MapServer/1 and USDA Forest Service, Basic Ownership https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_BasicOwnership_01/MapServer/0 · less the ski area © OpenStreetMap contributors https://www.openstreetmap.org/way/1244099443",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [43.684546, -114.364229],
+      [43.684304, -114.363902],
+      [43.68428, -114.363794],
+      [43.684059, -114.363568],
+      [43.698701, -114.363568],
+      [43.698701, -114.364229],
+      [43.684546, -114.364229]
+    ]
+  },
+  {
+    "landuse": "private or unverified",
+    "source": "Bureau of Land Management, Surface Management Agency https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_SMA_LimitedScale/MapServer/1 and USDA Forest Service, Basic Ownership https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_BasicOwnership_01/MapServer/0 · less the ski area © OpenStreetMap contributors https://www.openstreetmap.org/way/1244099443",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [43.629365, -114.363568],
+      [43.629365, -114.363524],
+      [43.680073, -114.363524],
+      [43.680101, -114.363568],
+      [43.629365, -114.363568]
+    ]
+  },
+  {
+    "landuse": "private or unverified",
+    "source": "Bureau of Land Management, Surface Management Agency https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_SMA_LimitedScale/MapServer/1 and USDA Forest Service, Basic Ownership https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_BasicOwnership_01/MapServer/0 · less the ski area © OpenStreetMap contributors https://www.openstreetmap.org/way/1244099443",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [43.680127, -114.363568],
+      [43.680078, -114.363524],
+      [43.682315, -114.363524],
+      [43.68236, -114.363568],
+      [43.680127, -114.363568]
+    ]
+  },
+  {
+    "landuse": "private or unverified",
+    "source": "Bureau of Land Management, Surface Management Agency https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_SMA_LimitedScale/MapServer/1 and USDA Forest Service, Basic Ownership https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_BasicOwnership_01/MapServer/0 · less the ski area © OpenStreetMap contributors https://www.openstreetmap.org/way/1244099443",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [43.682456, -114.363568],
+      [43.682426, -114.363524],
+      [43.684023, -114.363524],
+      [43.684056, -114.363568],
+      [43.682456, -114.363568]
+    ]
+  },
+  {
+    "landuse": "private or unverified",
+    "source": "Bureau of Land Management, Surface Management Agency https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_SMA_LimitedScale/MapServer/1 and USDA Forest Service, Basic Ownership https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_BasicOwnership_01/MapServer/0 · less the ski area © OpenStreetMap contributors https://www.openstreetmap.org/way/1244099443",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [43.684059, -114.363568],
+      [43.684026, -114.363524],
+      [43.698701, -114.363524],
+      [43.698701, -114.363568],
+      [43.684059, -114.363568]
+    ]
+  },
+  {
+    "landuse": "private or unverified",
+    "source": "Bureau of Land Management, Surface Management Agency https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_SMA_LimitedScale/MapServer/1 and USDA Forest Service, Basic Ownership https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_BasicOwnership_01/MapServer/0 · less the ski area © OpenStreetMap contributors https://www.openstreetmap.org/way/1244099443",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [43.629365, -114.363524],
+      [43.629363, -114.362926],
+      [43.679621, -114.362926],
+      [43.680073, -114.363524],
+      [43.629365, -114.363524]
+    ]
+  },
+  {
+    "landuse": "private or unverified",
+    "source": "Bureau of Land Management, Surface Management Agency https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_SMA_LimitedScale/MapServer/1 and USDA Forest Service, Basic Ownership https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_BasicOwnership_01/MapServer/0 · less the ski area © OpenStreetMap contributors https://www.openstreetmap.org/way/1244099443",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [43.629363, -114.362926],
+      [43.62936, -114.36208],
+      [43.678984, -114.36208],
+      [43.678993, -114.362174],
+      [43.679091, -114.362201],
+      [43.679537, -114.362803],
+      [43.679561, -114.362915],
+      [43.679621, -114.362926],
+      [43.629363, -114.362926]
+    ]
+  },
+  {
+    "landuse": "private or unverified",
+    "source": "Bureau of Land Management, Surface Management Agency https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_SMA_LimitedScale/MapServer/1 and USDA Forest Service, Basic Ownership https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_BasicOwnership_01/MapServer/0 · less the ski area © OpenStreetMap contributors https://www.openstreetmap.org/way/1244099443",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [43.62936, -114.36208],
+      [43.629357, -114.361334],
+      [43.680696, -114.361334],
+      [43.681257, -114.36208],
+      [43.67903, -114.362077],
+      [43.678651, -114.361612],
+      [43.678984, -114.36208],
+      [43.62936, -114.36208]
+    ]
+  },
+  {
+    "landuse": "private or unverified",
+    "source": "Bureau of Land Management, Surface Management Agency https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_SMA_LimitedScale/MapServer/1 and USDA Forest Service, Basic Ownership https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_BasicOwnership_01/MapServer/0 · less the ski area © OpenStreetMap contributors https://www.openstreetmap.org/way/1244099443",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [43.681257, -114.36208],
+      [43.681808, -114.362825],
+      [43.679579, -114.362825],
+      [43.679099, -114.362205],
+      [43.679066, -114.362101],
+      [43.681257, -114.36208]
+    ]
+  },
+  {
+    "landuse": "private or unverified",
+    "source": "Bureau of Land Management, Surface Management Agency https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_SMA_LimitedScale/MapServer/1 and USDA Forest Service, Basic Ownership https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_BasicOwnership_01/MapServer/0 · less the ski area © OpenStreetMap contributors https://www.openstreetmap.org/way/1244099443",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [43.681808, -114.362825],
+      [43.682315, -114.363524],
+      [43.680078, -114.363524],
+      [43.679646, -114.36294],
+      [43.679622, -114.362828],
+      [43.679579, -114.362825],
+      [43.681808, -114.362825]
+    ]
+  },
+  {
+    "landuse": "private or unverified",
+    "source": "Bureau of Land Management, Surface Management Agency https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_SMA_LimitedScale/MapServer/1 and USDA Forest Service, Basic Ownership https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_BasicOwnership_01/MapServer/0 · less the ski area © OpenStreetMap contributors https://www.openstreetmap.org/way/1244099443",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [43.629357, -114.361334],
+      [43.629354, -114.360519],
+      [43.681803, -114.360519],
+      [43.682007, -114.360796],
+      [43.682032, -114.360904],
+      [43.682111, -114.360936],
+      [43.682407, -114.361334],
+      [43.680805, -114.361334],
+      [43.68076, -114.361192],
+      [43.680676, -114.361161],
+      [43.680274, -114.360619],
+      [43.68019, -114.36062],
+      [43.680696, -114.361334],
+      [43.629357, -114.361334]
+    ]
+  },
+  {
+    "landuse": "private or unverified",
+    "source": "Bureau of Land Management, Surface Management Agency https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_SMA_LimitedScale/MapServer/1 and USDA Forest Service, Basic Ownership https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_BasicOwnership_01/MapServer/0 · less the ski area © OpenStreetMap contributors https://www.openstreetmap.org/way/1244099443",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [43.682407, -114.361334],
+      [43.682558, -114.361539],
+      [43.682582, -114.361649],
+      [43.682669, -114.36169],
+      [43.683107, -114.362284],
+      [43.683132, -114.362391],
+      [43.683217, -114.362433],
+      [43.683655, -114.363026],
+      [43.68368, -114.363132],
+      [43.683756, -114.363164],
+      [43.684023, -114.363524],
+      [43.682426, -114.363524],
+      [43.682408, -114.363426],
+      [43.682331, -114.363394],
+      [43.681892, -114.362803],
+      [43.68186, -114.362682],
+      [43.681781, -114.36265],
+      [43.681342, -114.362059],
+      [43.681311, -114.361938],
+      [43.68123, -114.361906],
+      [43.680805, -114.361334],
+      [43.682407, -114.361334]
+    ]
+  },
+  {
+    "landuse": "private or unverified",
+    "source": "Bureau of Land Management, Surface Management Agency https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_SMA_LimitedScale/MapServer/1 and USDA Forest Service, Basic Ownership https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_BasicOwnership_01/MapServer/0 · less the ski area © OpenStreetMap contributors https://www.openstreetmap.org/way/1244099443",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [43.629354, -114.360519],
+      [43.629353, -114.360335],
+      [43.684341, -114.360335],
+      [43.684476, -114.360519],
+      [43.681807, -114.360519],
+      [43.681672, -114.360336],
+      [43.681803, -114.360519],
+      [43.629354, -114.360519]
+    ]
+  },
+  {
+    "landuse": "private or unverified",
+    "source": "Bureau of Land Management, Surface Management Agency https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_SMA_LimitedScale/MapServer/1 and USDA Forest Service, Basic Ownership https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_BasicOwnership_01/MapServer/0 · less the ski area © OpenStreetMap contributors https://www.openstreetmap.org/way/1244099443",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [43.684476, -114.360519],
+      [43.684525, -114.360584],
+      [43.684571, -114.360519],
+      [43.698701, -114.360519],
+      [43.698701, -114.361261],
+      [43.682357, -114.361261],
+      [43.682112, -114.360929],
+      [43.682087, -114.360822],
+      [43.682009, -114.36079],
+      [43.681807, -114.360519],
+      [43.684476, -114.360519]
+    ]
+  },
+  {
+    "landuse": "private or unverified",
+    "source": "Bureau of Land Management, Surface Management Agency https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_SMA_LimitedScale/MapServer/1 and USDA Forest Service, Basic Ownership https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_BasicOwnership_01/MapServer/0 · less the ski area © OpenStreetMap contributors https://www.openstreetmap.org/way/1244099443",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [43.698701, -114.361261],
+      [43.698701, -114.362003],
+      [43.682904, -114.362003],
+      [43.682663, -114.361676],
+      [43.682638, -114.361564],
+      [43.682559, -114.361533],
+      [43.682357, -114.361261],
+      [43.698701, -114.361261]
+    ]
+  },
+  {
+    "landuse": "private or unverified",
+    "source": "Bureau of Land Management, Surface Management Agency https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_SMA_LimitedScale/MapServer/1 and USDA Forest Service, Basic Ownership https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_BasicOwnership_01/MapServer/0 · less the ski area © OpenStreetMap contributors https://www.openstreetmap.org/way/1244099443",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [43.698701, -114.362003],
+      [43.698701, -114.362745],
+      [43.683451, -114.362745],
+      [43.68321, -114.362419],
+      [43.683185, -114.36231],
+      [43.683109, -114.362278],
+      [43.682904, -114.362003],
+      [43.698701, -114.362003]
+    ]
+  },
+  {
+    "landuse": "private or unverified",
+    "source": "Bureau of Land Management, Surface Management Agency https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_SMA_LimitedScale/MapServer/1 and USDA Forest Service, Basic Ownership https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_BasicOwnership_01/MapServer/0 · less the ski area © OpenStreetMap contributors https://www.openstreetmap.org/way/1244099443",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [43.698701, -114.362745],
+      [43.698701, -114.363487],
+      [43.683999, -114.363487],
+      [43.683757, -114.36316],
+      [43.683732, -114.363052],
+      [43.683656, -114.36302],
+      [43.683451, -114.362745],
+      [43.698701, -114.362745]
+    ]
+  },
+  {
+    "landuse": "private or unverified",
+    "source": "Bureau of Land Management, Surface Management Agency https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_SMA_LimitedScale/MapServer/1 and USDA Forest Service, Basic Ownership https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_BasicOwnership_01/MapServer/0 · less the ski area © OpenStreetMap contributors https://www.openstreetmap.org/way/1244099443",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [43.683999, -114.363487],
+      [43.698701, -114.363524],
+      [43.684026, -114.363524],
+      [43.683999, -114.363487]
+    ]
+  },
+  {
+    "landuse": "private or unverified",
+    "source": "Bureau of Land Management, Surface Management Agency https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_SMA_LimitedScale/MapServer/1 and USDA Forest Service, Basic Ownership https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_BasicOwnership_01/MapServer/0 · less the ski area © OpenStreetMap contributors https://www.openstreetmap.org/way/1244099443",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [43.684571, -114.360519],
+      [43.684639, -114.360424],
+      [43.684578, -114.360335],
+      [43.698701, -114.360335],
+      [43.698701, -114.360519],
+      [43.684571, -114.360519]
+    ]
+  },
+  {
+    "landuse": "private or unverified",
+    "source": "Bureau of Land Management, Surface Management Agency https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_SMA_LimitedScale/MapServer/1 and USDA Forest Service, Basic Ownership https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_BasicOwnership_01/MapServer/0 · less the ski area © OpenStreetMap contributors https://www.openstreetmap.org/way/1244099443",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [43.629353, -114.360335],
+      [43.629338, -114.356105],
+      [43.624899, -114.356098],
+      [43.624899, -114.33867],
+      [43.698701, -114.33867],
+      [43.698701, -114.360335],
+      [43.684578, -114.360335],
+      [43.684403, -114.360079],
+      [43.684231, -114.360186],
+      [43.684341, -114.360335],
+      [43.629353, -114.360335]
+    ]
+  },
+  {
+    "landuse": "private or unverified",
+    "source": "Bureau of Land Management, Surface Management Agency https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_SMA_LimitedScale/MapServer/1 and USDA Forest Service, Basic Ownership https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_BasicOwnership_01/MapServer/0 · less the ski area © OpenStreetMap contributors https://www.openstreetmap.org/way/1244099443",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [43.674405, -114.429483],
+      [43.673403, -114.424094],
+      [43.677299, -114.416278],
+      [43.677375, -114.416236],
+      [43.684296, -114.416328],
+      [43.684371, -114.416371],
+      [43.684411, -114.416489],
+      [43.684451, -114.419038],
+      [43.684417, -114.41915],
+      [43.674568, -114.429537],
+      [43.674478, -114.429564],
+      [43.674405, -114.429483]
+    ]
+  },
+  {
+    "landuse": "winter_sports",
+    "source": "© OpenStreetMap contributors https://www.openstreetmap.org/way/1244098768",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [43.676557, -114.344217],
+      [43.673803, -114.342872],
+      [43.675356, -114.33867],
+      [43.680899, -114.33867],
+      [43.681, -114.340357],
+      [43.685038, -114.341358],
+      [43.687148, -114.342171],
+      [43.690583, -114.344148],
+      [43.690543, -114.346691],
+      [43.690466, -114.347004],
+      [43.689043, -114.350661],
+      [43.686561, -114.350831],
+      [43.682409, -114.349175],
+      [43.676557, -114.344217]
+    ]
+  },
+  {
+    "landuse": "no access",
+    "source": "© OpenStreetMap contributors https://www.openstreetmap.org/way/1466070965",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [43.678714, -114.362664],
+      [43.678746, -114.36266],
+      [43.678837, -114.362777],
+      [43.678783, -114.362889],
+      [43.678667, -114.362769],
+      [43.678714, -114.362664]
+    ]
+  },
+  {
+    "landuse": "highway",
+    "source": "© OpenStreetMap contributors https://www.openstreetmap.org/way/264592053",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [43.646051, -114.34943],
+      [43.646704, -114.348563],
+      [43.647136, -114.347888],
+      [43.647489, -114.347502],
+      [43.647828, -114.347207],
+      [43.648211, -114.346949],
+      [43.648576, -114.346759],
+      [43.649004, -114.34662],
+      [43.649523, -114.346546],
+      [43.650173, -114.346618],
+      [43.650481, -114.346702],
+      [43.652759, -114.347578],
+      [43.653962, -114.348181],
+      [43.654142, -114.348427],
+      [43.654216, -114.348761],
+      [43.654186, -114.349042],
+      [43.654047, -114.34933],
+      [43.653872, -114.349475],
+      [43.653668, -114.349516],
+      [43.653519, -114.349476],
+      [43.652435, -114.348946],
+      [43.650046, -114.348046],
+      [43.649574, -114.347985],
+      [43.649153, -114.348044],
+      [43.648861, -114.348143],
+      [43.648354, -114.34845],
+      [43.647999, -114.348769],
+      [43.647704, -114.349145],
+      [43.647563, -114.349407],
+      [43.647071, -114.350098],
+      [43.646723, -114.35053],
+      [43.646199, -114.351049],
+      [43.645699, -114.351411],
+      [43.640549, -114.353938],
+      [43.636244, -114.355997],
+      [43.635489, -114.356305],
+      [43.634714, -114.356539],
+      [43.634133, -114.356656],
+      [43.633159, -114.356779],
+      [43.63148, -114.356775],
+      [43.624899, -114.356117],
+      [43.624899, -114.354673],
+      [43.631509, -114.355338],
+      [43.633111, -114.355342],
+      [43.634014, -114.355227],
+      [43.63496, -114.355001],
+      [43.635793, -114.354689],
+      [43.637758, -114.353765],
+      [43.644775, -114.350361],
+      [43.645427, -114.349998],
+      [43.646051, -114.34943]
+    ]
+  },
+  {
+    "landuse": "highway",
+    "source": "© OpenStreetMap contributors https://www.openstreetmap.org/way/264544379",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [43.655093, -114.34867],
+      [43.657171, -114.349788],
+      [43.662965, -114.352559],
+      [43.668788, -114.355774],
+      [43.669399, -114.356167],
+      [43.669605, -114.356341],
+      [43.669939, -114.35672],
+      [43.672281, -114.359997],
+      [43.672703, -114.360393],
+      [43.672811, -114.360627],
+      [43.672844, -114.360833],
+      [43.672834, -114.361043],
+      [43.672779, -114.36124],
+      [43.672602, -114.361496],
+      [43.672361, -114.361604],
+      [43.672113, -114.361545],
+      [43.671813, -114.361309],
+      [43.671309, -114.360714],
+      [43.669208, -114.357746],
+      [43.668917, -114.357444],
+      [43.668567, -114.357207],
+      [43.662593, -114.353903],
+      [43.656817, -114.35114],
+      [43.655136, -114.350222],
+      [43.653957, -114.349687],
+      [43.653754, -114.349478],
+      [43.653658, -114.349227],
+      [43.65364, -114.348947],
+      [43.6537, -114.348679],
+      [43.653831, -114.348464],
+      [43.654011, -114.348334],
+      [43.654265, -114.34832],
+      [43.655093, -114.34867]
+    ]
+  },
+  {
+    "landuse": "highway",
+    "source": "© OpenStreetMap contributors https://www.openstreetmap.org/way/264544380",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [43.653714, -114.34808],
+      [43.654382, -114.348374],
+      [43.65451, -114.348492],
+      [43.654631, -114.348717],
+      [43.654675, -114.348923],
+      [43.654664, -114.349203],
+      [43.654576, -114.349456],
+      [43.654424, -114.349643],
+      [43.654232, -114.349736],
+      [43.654029, -114.34972],
+      [43.653434, -114.349422],
+      [43.653279, -114.349234],
+      [43.653179, -114.348913],
+      [43.653178, -114.348702],
+      [43.65322, -114.348499],
+      [43.653304, -114.348322],
+      [43.653421, -114.348186],
+      [43.653562, -114.348103],
+      [43.653714, -114.34808]
+    ]
+  },
+  {
+    "landuse": "highway",
+    "source": "© OpenStreetMap contributors https://www.openstreetmap.org/way/13729330",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [43.686491, -114.366887],
+      [43.692539, -114.36737],
+      [43.693477, -114.367505],
+      [43.698701, -114.368744],
+      [43.698701, -114.370203],
+      [43.693354, -114.368933],
+      [43.692464, -114.368805],
+      [43.686479, -114.368323],
+      [43.686281, -114.368252],
+      [43.686119, -114.368082],
+      [43.686016, -114.367839],
+      [43.685989, -114.367561],
+      [43.686041, -114.36729],
+      [43.686164, -114.367067],
+      [43.686338, -114.366927],
+      [43.686491, -114.366887]
+    ]
+  },
+  {
+    "landuse": "highway",
+    "source": "© OpenStreetMap contributors https://www.openstreetmap.org/way/13729079",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [43.672997, -114.360423],
+      [43.673956, -114.36048],
+      [43.677568, -114.36055],
+      [43.677762, -114.360636],
+      [43.677917, -114.360818],
+      [43.67801, -114.361068],
+      [43.678026, -114.361347],
+      [43.677965, -114.361611],
+      [43.677872, -114.361779],
+      [43.677745, -114.361904],
+      [43.677552, -114.36198],
+      [43.673937, -114.361918],
+      [43.67318, -114.361886],
+      [43.672641, -114.361794],
+      [43.672049, -114.361498],
+      [43.671932, -114.361362],
+      [43.671849, -114.361185],
+      [43.671802, -114.360912],
+      [43.671835, -114.360635],
+      [43.671942, -114.360397],
+      [43.672107, -114.360233],
+      [43.672255, -114.360174],
+      [43.672408, -114.360177],
+      [43.672997, -114.360423]
+    ]
+  },
+  {
+    "landuse": "highway",
+    "source": "© OpenStreetMap contributors https://www.openstreetmap.org/way/953617540",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [43.683134, -114.366254],
+      [43.683606, -114.366513],
+      [43.684161, -114.366675],
+      [43.686641, -114.36691],
+      [43.686825, -114.367032],
+      [43.68696, -114.367242],
+      [43.687027, -114.367507],
+      [43.687015, -114.367787],
+      [43.686928, -114.368036],
+      [43.686819, -114.368185],
+      [43.686684, -114.368284],
+      [43.686533, -114.368324],
+      [43.684271, -114.368136],
+      [43.683798, -114.368052],
+      [43.683256, -114.367869],
+      [43.682812, -114.367631],
+      [43.682382, -114.36734],
+      [43.681959, -114.366966],
+      [43.681842, -114.366741],
+      [43.681799, -114.366539],
+      [43.681811, -114.366259],
+      [43.6819, -114.366006],
+      [43.682052, -114.36582],
+      [43.682244, -114.365728],
+      [43.682499, -114.365767],
+      [43.683134, -114.366254]
+    ]
+  },
+  {
+    "landuse": "highway",
+    "source": "© OpenStreetMap contributors https://www.openstreetmap.org/way/1466070950",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [43.678178, -114.362084],
+      [43.677721, -114.361878],
+      [43.677559, -114.361614],
+      [43.677505, -114.36134],
+      [43.677551, -114.360996],
+      [43.677707, -114.360725],
+      [43.677892, -114.360599],
+      [43.678093, -114.360581],
+      [43.678428, -114.360678],
+      [43.67873, -114.360852],
+      [43.679044, -114.361119],
+      [43.679746, -114.36203],
+      [43.679953, -114.362336],
+      [43.680029, -114.36252],
+      [43.680063, -114.362729],
+      [43.680037, -114.363007],
+      [43.679936, -114.363251],
+      [43.679775, -114.363423],
+      [43.679578, -114.363496],
+      [43.679376, -114.363461],
+      [43.679199, -114.363322],
+      [43.678432, -114.362284],
+      [43.678178, -114.362084]
+    ]
+  },
+  {
+    "landuse": "highway",
+    "source": "© OpenStreetMap contributors https://www.openstreetmap.org/way/1466070951",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [43.677831, -114.360551],
+      [43.678175, -114.360605],
+      [43.678313, -114.360694],
+      [43.678427, -114.360835],
+      [43.678507, -114.361015],
+      [43.678548, -114.361286],
+      [43.678527, -114.361495],
+      [43.678463, -114.361687],
+      [43.678319, -114.36189],
+      [43.67808, -114.362009],
+      [43.677447, -114.361978],
+      [43.677212, -114.361856],
+      [43.67707, -114.361655],
+      [43.676994, -114.361395],
+      [43.676997, -114.361114],
+      [43.677077, -114.360857],
+      [43.677184, -114.3607],
+      [43.677362, -114.360573],
+      [43.677831, -114.360551]
+    ]
+  },
+  {
+    "landuse": "highway",
+    "source": "© OpenStreetMap contributors https://www.openstreetmap.org/way/1524625888",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [43.68017, -114.362612],
+      [43.682428, -114.365684],
+      [43.68251, -114.365941],
+      [43.682515, -114.366221],
+      [43.682442, -114.366483],
+      [43.682301, -114.366686],
+      [43.682162, -114.366782],
+      [43.682011, -114.366817],
+      [43.681813, -114.366769],
+      [43.681678, -114.366662],
+      [43.679179, -114.363296],
+      [43.679086, -114.363129],
+      [43.679032, -114.362932],
+      [43.679028, -114.362651],
+      [43.679103, -114.36239],
+      [43.679244, -114.362188],
+      [43.679431, -114.362076],
+      [43.679632, -114.362071],
+      [43.67978, -114.362139],
+      [43.68017, -114.362612]
+    ]
+  },
+  {
+    "landuse": "highway",
+    "source": "© OpenStreetMap contributors https://www.openstreetmap.org/way/1524625892",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [43.682679, -114.365924],
+      [43.682771, -114.366088],
+      [43.682825, -114.366285],
+      [43.682818, -114.366638],
+      [43.682756, -114.366827],
+      [43.682655, -114.366987],
+      [43.682426, -114.367143],
+      [43.682222, -114.367148],
+      [43.682033, -114.367045],
+      [43.681605, -114.366566],
+      [43.681491, -114.36625],
+      [43.681487, -114.365969],
+      [43.681562, -114.365708],
+      [43.681704, -114.365507],
+      [43.681891, -114.365395],
+      [43.682092, -114.36539],
+      [43.682237, -114.365457],
+      [43.682679, -114.365924]
+    ]
+  },
+  {
+    "landuse": "mine",
+    "source": "USGS USMIN https://energy.usgs.gov/arcgis/rest/services/Hosted/USMin_Prospect_and_mine_related_map_features/FeatureServer · 80 m around each feature",
+    "license": "Public domain",
+    "coordinates": [
+      [43.655641, -114.432423],
+      [43.655781, -114.432482],
+      [43.655967, -114.432636],
+      [43.656154, -114.432949],
+      [43.656226, -114.43323],
+      [43.656241, -114.43343],
+      [43.656226, -114.433635],
+      [43.656154, -114.433916],
+      [43.655969, -114.434227],
+      [43.655767, -114.434389],
+      [43.655628, -114.434598],
+      [43.655442, -114.434751],
+      [43.655154, -114.43483],
+      [43.654939, -114.434786],
+      [43.654804, -114.434709],
+      [43.654578, -114.434455],
+      [43.654441, -114.434101],
+      [43.654411, -114.433702],
+      [43.654496, -114.433318],
+      [43.65468, -114.433007],
+      [43.654882, -114.432844],
+      [43.655019, -114.432638],
+      [43.655141, -114.432526],
+      [43.65542, -114.432408],
+      [43.655641, -114.432423]
+    ]
+  },
+  {
+    "landuse": "access limit",
+    "source": "Open Ski Maps 50 m review grid · © OpenStreetMap contributors https://www.openstreetmap.org/copyright · see sources.md",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [43.698701, -114.366564],
+      [43.691051, -114.366564],
+      [43.691051, -114.44033],
+      [43.698701, -114.44033],
+      [43.698701, -114.366564]
+    ]
+  },
+  {
+    "landuse": "access limit",
+    "source": "Open Ski Maps 50 m review grid · © OpenStreetMap contributors https://www.openstreetmap.org/copyright · see sources.md",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [43.691051, -114.38826],
+      [43.690601, -114.38826],
+      [43.690601, -114.44033],
+      [43.691051, -114.44033],
+      [43.691051, -114.38826]
+    ]
+  },
+  {
+    "landuse": "access limit",
+    "source": "Open Ski Maps 50 m review grid · © OpenStreetMap contributors https://www.openstreetmap.org/copyright · see sources.md",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [43.691051, -114.366564],
+      [43.690601, -114.366564],
+      [43.690601, -114.38702],
+      [43.691051, -114.38702],
+      [43.691051, -114.366564]
+    ]
+  },
+  {
+    "landuse": "access limit",
+    "source": "Open Ski Maps 50 m review grid · © OpenStreetMap contributors https://www.openstreetmap.org/copyright · see sources.md",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [43.690601, -114.395079],
+      [43.690151, -114.395079],
+      [43.690151, -114.44033],
+      [43.690601, -114.44033],
+      [43.690601, -114.395079]
+    ]
+  },
+  {
+    "landuse": "access limit",
+    "source": "Open Ski Maps 50 m review grid · © OpenStreetMap contributors https://www.openstreetmap.org/copyright · see sources.md",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [43.690601, -114.366564],
+      [43.690151, -114.366564],
+      [43.690151, -114.383921],
+      [43.690601, -114.383921],
+      [43.690601, -114.366564]
+    ]
+  },
+  {
+    "landuse": "access limit",
+    "source": "Open Ski Maps 50 m review grid · © OpenStreetMap contributors https://www.openstreetmap.org/copyright · see sources.md",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [43.690151, -114.398178],
+      [43.689701, -114.398178],
+      [43.689701, -114.44033],
+      [43.690151, -114.44033],
+      [43.690151, -114.398178]
+    ]
+  },
+  {
+    "landuse": "access limit",
+    "source": "Open Ski Maps 50 m review grid · © OpenStreetMap contributors https://www.openstreetmap.org/copyright · see sources.md",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [43.690151, -114.366564],
+      [43.689701, -114.366564],
+      [43.689701, -114.382061],
+      [43.690151, -114.382061],
+      [43.690151, -114.366564]
+    ]
+  },
+  {
+    "landuse": "access limit",
+    "source": "Open Ski Maps 50 m review grid · © OpenStreetMap contributors https://www.openstreetmap.org/copyright · see sources.md",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [43.689701, -114.415535],
+      [43.689251, -114.415535],
+      [43.689251, -114.44033],
+      [43.689701, -114.44033],
+      [43.689701, -114.415535]
+    ]
+  },
+  {
+    "landuse": "access limit",
+    "source": "Open Ski Maps 50 m review grid · © OpenStreetMap contributors https://www.openstreetmap.org/copyright · see sources.md",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [43.689701, -114.398798],
+      [43.689251, -114.398798],
+      [43.689251, -114.414915],
+      [43.689701, -114.414915],
+      [43.689701, -114.398798]
+    ]
+  },
+  {
+    "landuse": "access limit",
+    "source": "Open Ski Maps 50 m review grid · © OpenStreetMap contributors https://www.openstreetmap.org/copyright · see sources.md",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [43.689701, -114.366564],
+      [43.689251, -114.366564],
+      [43.689251, -114.380202],
+      [43.689701, -114.380202],
+      [43.689701, -114.366564]
+    ]
+  },
+  {
+    "landuse": "access limit",
+    "source": "Open Ski Maps 50 m review grid · © OpenStreetMap contributors https://www.openstreetmap.org/copyright · see sources.md",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [43.689251, -114.416155],
+      [43.688801, -114.416155],
+      [43.688801, -114.44033],
+      [43.689251, -114.44033],
+      [43.689251, -114.416155]
+    ]
+  },
+  {
+    "landuse": "access limit",
+    "source": "Open Ski Maps 50 m review grid · © OpenStreetMap contributors https://www.openstreetmap.org/copyright · see sources.md",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [43.689251, -114.399418],
+      [43.688801, -114.399418],
+      [43.688801, -114.414295],
+      [43.689251, -114.414295],
+      [43.689251, -114.399418]
+    ]
+  },
+  {
+    "landuse": "access limit",
+    "source": "Open Ski Maps 50 m review grid · © OpenStreetMap contributors https://www.openstreetmap.org/copyright · see sources.md",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [43.689251, -114.366564],
+      [43.688801, -114.366564],
+      [43.688801, -114.378962],
+      [43.689251, -114.378962],
+      [43.689251, -114.366564]
+    ]
+  },
+  {
+    "landuse": "access limit",
+    "source": "Open Ski Maps 50 m review grid · © OpenStreetMap contributors https://www.openstreetmap.org/copyright · see sources.md",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [43.688801, -114.417395],
+      [43.687901, -114.417395],
+      [43.687901, -114.44033],
+      [43.688801, -114.44033],
+      [43.688801, -114.417395]
+    ]
+  },
+  {
+    "landuse": "access limit",
+    "source": "Open Ski Maps 50 m review grid · © OpenStreetMap contributors https://www.openstreetmap.org/copyright · see sources.md",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [43.688801, -114.400038],
+      [43.688351, -114.400038],
+      [43.688351, -114.413675],
+      [43.688801, -114.413675],
+      [43.688801, -114.400038]
+    ]
+  },
+  {
+    "landuse": "access limit",
+    "source": "Open Ski Maps 50 m review grid · © OpenStreetMap contributors https://www.openstreetmap.org/copyright · see sources.md",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [43.688801, -114.366564],
+      [43.688351, -114.366564],
+      [43.688351, -114.377722],
+      [43.688801, -114.377722],
+      [43.688801, -114.366564]
+    ]
+  },
+  {
+    "landuse": "access limit",
+    "source": "Open Ski Maps 50 m review grid · © OpenStreetMap contributors https://www.openstreetmap.org/copyright · see sources.md",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [43.688351, -114.400658],
+      [43.687901, -114.400658],
+      [43.687901, -114.413056],
+      [43.688351, -114.413056],
+      [43.688351, -114.400658]
+    ]
+  },
+  {
+    "landuse": "access limit",
+    "source": "Open Ski Maps 50 m review grid · © OpenStreetMap contributors https://www.openstreetmap.org/copyright · see sources.md",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [43.688351, -114.366564],
+      [43.687901, -114.366564],
+      [43.687901, -114.375863],
+      [43.688351, -114.375863],
+      [43.688351, -114.366564]
+    ]
+  },
+  {
+    "landuse": "access limit",
+    "source": "Open Ski Maps 50 m review grid · © OpenStreetMap contributors https://www.openstreetmap.org/copyright · see sources.md",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [43.687901, -114.418015],
+      [43.687451, -114.418015],
+      [43.687451, -114.44033],
+      [43.687901, -114.44033],
+      [43.687901, -114.418015]
+    ]
+  },
+  {
+    "landuse": "access limit",
+    "source": "Open Ski Maps 50 m review grid · © OpenStreetMap contributors https://www.openstreetmap.org/copyright · see sources.md",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [43.687901, -114.401278],
+      [43.687451, -114.401278],
+      [43.687451, -114.413056],
+      [43.687901, -114.413056],
+      [43.687901, -114.401278]
+    ]
+  },
+  {
+    "landuse": "access limit",
+    "source": "Open Ski Maps 50 m review grid · © OpenStreetMap contributors https://www.openstreetmap.org/copyright · see sources.md",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [43.687901, -114.366564],
+      [43.687451, -114.366564],
+      [43.687451, -114.374623],
+      [43.687901, -114.374623],
+      [43.687901, -114.366564]
+    ]
+  },
+  {
+    "landuse": "access limit",
+    "source": "Open Ski Maps 50 m review grid · © OpenStreetMap contributors https://www.openstreetmap.org/copyright · see sources.md",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [43.687451, -114.418634],
+      [43.686551, -114.418634],
+      [43.686551, -114.44033],
+      [43.687451, -114.44033],
+      [43.687451, -114.418634]
+    ]
+  },
+  {
+    "landuse": "access limit",
+    "source": "Open Ski Maps 50 m review grid · © OpenStreetMap contributors https://www.openstreetmap.org/copyright · see sources.md",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [43.687451, -114.401898],
+      [43.686551, -114.401898],
+      [43.686551, -114.413056],
+      [43.687451, -114.413056],
+      [43.687451, -114.401898]
+    ]
+  },
+  {
+    "landuse": "access limit",
+    "source": "Open Ski Maps 50 m review grid · © OpenStreetMap contributors https://www.openstreetmap.org/copyright · see sources.md",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [43.687451, -114.366564],
+      [43.687001, -114.366564],
+      [43.687001, -114.372763],
+      [43.687451, -114.372763],
+      [43.687451, -114.366564]
+    ]
+  },
+  {
+    "landuse": "access limit",
+    "source": "Open Ski Maps 50 m review grid · © OpenStreetMap contributors https://www.openstreetmap.org/copyright · see sources.md",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [43.687001, -114.366564],
+      [43.686101, -114.366564],
+      [43.686101, -114.372143],
+      [43.687001, -114.372143],
+      [43.687001, -114.366564]
+    ]
+  },
+  {
+    "landuse": "access limit",
+    "source": "Open Ski Maps 50 m review grid · © OpenStreetMap contributors https://www.openstreetmap.org/copyright · see sources.md",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [43.686551, -114.419254],
+      [43.678001, -114.419254],
+      [43.678001, -114.44033],
+      [43.686551, -114.44033],
+      [43.686551, -114.419254]
+    ]
+  },
+  {
+    "landuse": "access limit",
+    "source": "Open Ski Maps 50 m review grid · © OpenStreetMap contributors https://www.openstreetmap.org/copyright · see sources.md",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [43.686551, -114.402518],
+      [43.686101, -114.402518],
+      [43.686101, -114.413056],
+      [43.686551, -114.413056],
+      [43.686551, -114.402518]
+    ]
+  },
+  {
+    "landuse": "access limit",
+    "source": "Open Ski Maps 50 m review grid · © OpenStreetMap contributors https://www.openstreetmap.org/copyright · see sources.md",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [43.686101, -114.403137],
+      [43.685651, -114.403137],
+      [43.685651, -114.413056],
+      [43.686101, -114.413056],
+      [43.686101, -114.403137]
+    ]
+  },
+  {
+    "landuse": "access limit",
+    "source": "Open Ski Maps 50 m review grid · © OpenStreetMap contributors https://www.openstreetmap.org/copyright · see sources.md",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [43.686101, -114.366564],
+      [43.685201, -114.366564],
+      [43.685201, -114.371523],
+      [43.686101, -114.371523],
+      [43.686101, -114.366564]
+    ]
+  },
+  {
+    "landuse": "access limit",
+    "source": "Open Ski Maps 50 m review grid · © OpenStreetMap contributors https://www.openstreetmap.org/copyright · see sources.md",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [43.685651, -114.403757],
+      [43.685201, -114.403757],
+      [43.685201, -114.413056],
+      [43.685651, -114.413056],
+      [43.685651, -114.403757]
+    ]
+  },
+  {
+    "landuse": "access limit",
+    "source": "Open Ski Maps 50 m review grid · © OpenStreetMap contributors https://www.openstreetmap.org/copyright · see sources.md",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [43.685201, -114.403757],
+      [43.684751, -114.403757],
+      [43.684751, -114.412436],
+      [43.685201, -114.412436],
+      [43.685201, -114.403757]
+    ]
+  },
+  {
+    "landuse": "access limit",
+    "source": "Open Ski Maps 50 m review grid · © OpenStreetMap contributors https://www.openstreetmap.org/copyright · see sources.md",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [43.685201, -114.366564],
+      [43.684751, -114.366564],
+      [43.684751, -114.370904],
+      [43.685201, -114.370904],
+      [43.685201, -114.366564]
+    ]
+  },
+  {
+    "landuse": "access limit",
+    "source": "Open Ski Maps 50 m review grid · © OpenStreetMap contributors https://www.openstreetmap.org/copyright · see sources.md",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [43.684751, -114.404377],
+      [43.684301, -114.404377],
+      [43.684301, -114.411816],
+      [43.684751, -114.411816],
+      [43.684751, -114.404377]
+    ]
+  },
+  {
+    "landuse": "access limit",
+    "source": "Open Ski Maps 50 m review grid · © OpenStreetMap contributors https://www.openstreetmap.org/copyright · see sources.md",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [43.684751, -114.366564],
+      [43.683851, -114.366564],
+      [43.683851, -114.369664],
+      [43.684751, -114.369664],
+      [43.684751, -114.366564]
+    ]
+  },
+  {
+    "landuse": "access limit",
+    "source": "Open Ski Maps 50 m review grid · © OpenStreetMap contributors https://www.openstreetmap.org/copyright · see sources.md",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [43.684301, -114.406237],
+      [43.683851, -114.406237],
+      [43.683851, -114.411196],
+      [43.684301, -114.411196],
+      [43.684301, -114.406237]
+    ]
+  },
+  {
+    "landuse": "access limit",
+    "source": "Open Ski Maps 50 m review grid · © OpenStreetMap contributors https://www.openstreetmap.org/copyright · see sources.md",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [43.683851, -114.366564],
+      [43.683401, -114.366564],
+      [43.683401, -114.369044],
+      [43.683851, -114.369044],
+      [43.683851, -114.366564]
+    ]
+  },
+  {
+    "landuse": "access limit",
+    "source": "Open Ski Maps 50 m review grid · © OpenStreetMap contributors https://www.openstreetmap.org/copyright · see sources.md",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [43.683401, -114.366564],
+      [43.682951, -114.366564],
+      [43.682951, -114.368424],
+      [43.683401, -114.368424],
+      [43.683401, -114.366564]
+    ]
+  },
+  {
+    "landuse": "access limit",
+    "source": "Open Ski Maps 50 m review grid · © OpenStreetMap contributors https://www.openstreetmap.org/copyright · see sources.md",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [43.682951, -114.366564],
+      [43.682501, -114.366564],
+      [43.682501, -114.367804],
+      [43.682951, -114.367804],
+      [43.682951, -114.366564]
+    ]
+  },
+  {
+    "landuse": "access limit",
+    "source": "Open Ski Maps 50 m review grid · © OpenStreetMap contributors https://www.openstreetmap.org/copyright · see sources.md",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [43.678001, -114.419874],
+      [43.677101, -114.419874],
+      [43.677101, -114.44033],
+      [43.678001, -114.44033],
+      [43.678001, -114.419874]
+    ]
+  },
+  {
+    "landuse": "access limit",
+    "source": "Open Ski Maps 50 m review grid · © OpenStreetMap contributors https://www.openstreetmap.org/copyright · see sources.md",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [43.677101, -114.420494],
+      [43.676201, -114.420494],
+      [43.676201, -114.44033],
+      [43.677101, -114.44033],
+      [43.677101, -114.420494]
+    ]
+  },
+  {
+    "landuse": "access limit",
+    "source": "Open Ski Maps 50 m review grid · © OpenStreetMap contributors https://www.openstreetmap.org/copyright · see sources.md",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [43.676201, -114.421114],
+      [43.675301, -114.421114],
+      [43.675301, -114.44033],
+      [43.676201, -114.44033],
+      [43.676201, -114.421114]
+    ]
+  },
+  {
+    "landuse": "access limit",
+    "source": "Open Ski Maps 50 m review grid · © OpenStreetMap contributors https://www.openstreetmap.org/copyright · see sources.md",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [43.675301, -114.422354],
+      [43.674851, -114.422354],
+      [43.674851, -114.44033],
+      [43.675301, -114.44033],
+      [43.675301, -114.422354]
+    ]
+  },
+  {
+    "landuse": "access limit",
+    "source": "Open Ski Maps 50 m review grid · © OpenStreetMap contributors https://www.openstreetmap.org/copyright · see sources.md",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [43.674851, -114.422974],
+      [43.6744, -114.422974],
+      [43.6744, -114.44033],
+      [43.674851, -114.44033],
+      [43.674851, -114.422974]
+    ]
+  },
+  {
+    "landuse": "access limit",
+    "source": "Open Ski Maps 50 m review grid · © OpenStreetMap contributors https://www.openstreetmap.org/copyright · see sources.md",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [43.6744, -114.424833],
+      [43.67395, -114.424833],
+      [43.67395, -114.44033],
+      [43.6744, -114.44033],
+      [43.6744, -114.424833]
+    ]
+  },
+  {
+    "landuse": "access limit",
+    "source": "Open Ski Maps 50 m review grid · © OpenStreetMap contributors https://www.openstreetmap.org/copyright · see sources.md",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [43.67395, -114.428553],
+      [43.6735, -114.428553],
+      [43.6735, -114.44033],
+      [43.67395, -114.44033],
+      [43.67395, -114.428553]
+    ]
+  },
+  {
+    "landuse": "access limit",
+    "source": "Open Ski Maps 50 m review grid · © OpenStreetMap contributors https://www.openstreetmap.org/copyright · see sources.md",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [43.6735, -114.429792],
+      [43.67305, -114.429792],
+      [43.67305, -114.44033],
+      [43.6735, -114.44033],
+      [43.6735, -114.429792]
+    ]
+  },
+  {
+    "landuse": "access limit",
+    "source": "Open Ski Maps 50 m review grid · © OpenStreetMap contributors https://www.openstreetmap.org/copyright · see sources.md",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [43.67305, -114.430412],
+      [43.6726, -114.430412],
+      [43.6726, -114.44033],
+      [43.67305, -114.44033],
+      [43.67305, -114.430412]
+    ]
+  },
+  {
+    "landuse": "access limit",
+    "source": "Open Ski Maps 50 m review grid · © OpenStreetMap contributors https://www.openstreetmap.org/copyright · see sources.md",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [43.6726, -114.431652],
+      [43.67215, -114.431652],
+      [43.67215, -114.44033],
+      [43.6726, -114.44033],
+      [43.6726, -114.431652]
+    ]
+  },
+  {
+    "landuse": "access limit",
+    "source": "Open Ski Maps 50 m review grid · © OpenStreetMap contributors https://www.openstreetmap.org/copyright · see sources.md",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [43.67215, -114.432272],
+      [43.67125, -114.432272],
+      [43.67125, -114.44033],
+      [43.67215, -114.44033],
+      [43.67215, -114.432272]
+    ]
+  },
+  {
+    "landuse": "access limit",
+    "source": "Open Ski Maps 50 m review grid · © OpenStreetMap contributors https://www.openstreetmap.org/copyright · see sources.md",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [43.67125, -114.432892],
+      [43.6708, -114.432892],
+      [43.6708, -114.44033],
+      [43.67125, -114.44033],
+      [43.67125, -114.432892]
+    ]
+  },
+  {
+    "landuse": "access limit",
+    "source": "Open Ski Maps 50 m review grid · © OpenStreetMap contributors https://www.openstreetmap.org/copyright · see sources.md",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [43.6708, -114.434132],
+      [43.67035, -114.434132],
+      [43.67035, -114.44033],
+      [43.6708, -114.44033],
+      [43.6708, -114.434132]
+    ]
+  },
+  {
+    "landuse": "access limit",
+    "source": "Open Ski Maps 50 m review grid · © OpenStreetMap contributors https://www.openstreetmap.org/copyright · see sources.md",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [43.67035, -114.434751],
+      [43.6699, -114.434751],
+      [43.6699, -114.44033],
+      [43.67035, -114.44033],
+      [43.67035, -114.434751]
+    ]
+  },
+  {
+    "landuse": "access limit",
+    "source": "Open Ski Maps 50 m review grid · © OpenStreetMap contributors https://www.openstreetmap.org/copyright · see sources.md",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [43.6699, -114.435371],
+      [43.669, -114.435371],
+      [43.669, -114.44033],
+      [43.6699, -114.44033],
+      [43.6699, -114.435371]
+    ]
+  },
+  {
+    "landuse": "access limit",
+    "source": "Open Ski Maps 50 m review grid · © OpenStreetMap contributors https://www.openstreetmap.org/copyright · see sources.md",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [43.669, -114.435991],
+      [43.6681, -114.435991],
+      [43.6681, -114.44033],
+      [43.669, -114.44033],
+      [43.669, -114.435991]
+    ]
+  },
+  {
+    "landuse": "access limit",
+    "source": "Open Ski Maps 50 m review grid · © OpenStreetMap contributors https://www.openstreetmap.org/copyright · see sources.md",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [43.6681, -114.436611],
+      [43.66765, -114.436611],
+      [43.66765, -114.44033],
+      [43.6681, -114.44033],
+      [43.6681, -114.436611]
+    ]
+  },
+  {
+    "landuse": "access limit",
+    "source": "Open Ski Maps 50 m review grid · © OpenStreetMap contributors https://www.openstreetmap.org/copyright · see sources.md",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [43.66765, -114.437231],
+      [43.6672, -114.437231],
+      [43.6672, -114.44033],
+      [43.66765, -114.44033],
+      [43.66765, -114.437231]
+    ]
+  }
+]
