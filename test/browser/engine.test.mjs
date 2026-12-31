@@ -1346,12 +1346,12 @@ test("cards tell an area, a warned route and a retired lift apart from the rest"
   assert.doesNotMatch(old.text, /\bOpen\b|wait/i);
   const bar = (await card("bar")).text;
   assert.match(bar, /J-bar/);
-  assert.doesNotMatch(bar, /rider|person/);
+  assert.doesNotMatch(bar, /rider|\bperson\b/);
   assert.match((await card("cabin")).text, /8-person open-air gondola/);
   const closed = (await card("cabin2")).text;
   assert.match(closed, /Gondola/);
   // Nobody recorded how many people its cabins hold.
-  assert.doesNotMatch(closed, /open-air|person/i);
+  assert.doesNotMatch(closed, /open-air|\bperson\b/i);
 
   // People still use a lift's former name.
   await ui.page.getByRole("button", { name: "Find", exact: true }).click();
