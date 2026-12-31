@@ -1,0 +1,44 @@
+[
+  {
+    "source": "© OpenStreetMap contributors · https://www.openstreetmap.org/way/143179076",
+    "license": "ODbL-1.0",
+    "landuse": "reservoir",
+    "coordinates": [[50.3605, -119.065601], [50.360327, -119.06569], [50.360221, -119.065856], [50.360039, -119.065525], [50.360101, -119.065379], [50.360239, -119.065263], [50.360532, -119.065517], [50.3605, -119.065601]]
+  },
+  {
+    "source": "© OpenStreetMap contributors · https://www.openstreetmap.org/way/143179072",
+    "license": "ODbL-1.0",
+    "landuse": "reservoir",
+    "coordinates": [[50.348756, -119.057913], [50.348695, -119.05811], [50.348572, -119.058159], [50.348319, -119.058085], [50.348277, -119.057943], [50.348296, -119.057778], [50.34838, -119.05763], [50.348704, -119.057794], [50.348756, -119.057913]]
+  },
+  {
+    "source": "© OpenStreetMap contributors · https://www.openstreetmap.org/way/143179073",
+    "license": "ODbL-1.0",
+    "landuse": "reservoir",
+    "coordinates": [[50.349119, -119.057545], [50.349059, -119.057693], [50.349008, -119.05774], [50.348707, -119.057638], [50.348634, -119.057561], [50.348674, -119.057221], [50.348754, -119.057161], [50.348972, -119.057265], [50.349106, -119.057394], [50.349119, -119.057545]]
+  },
+  {
+    "source": "© OpenStreetMap contributors · https://www.openstreetmap.org/way/171778430",
+    "license": "ODbL-1.0",
+    "landuse": "reservoir",
+    "coordinates": [[50.379058, -119.037344], [50.378636, -119.037173], [50.378173, -119.036892], [50.378087, -119.036764], [50.378039, -119.036572], [50.377985, -119.034162], [50.378012, -119.033289], [50.378044, -119.033183], [50.378479, -119.033108], [50.378757, -119.032948], [50.378834, -119.032955], [50.378904, -119.033044], [50.37902, -119.033503], [50.379174, -119.034436], [50.379313, -119.034966], [50.379415, -119.035183], [50.379544, -119.035358], [50.379608, -119.035589], [50.379626, -119.035718], [50.379515, -119.035974], [50.379342, -119.037193], [50.379197, -119.037344], [50.379058, -119.037344]]
+  },
+  {
+    "source": "© OpenStreetMap contributors · https://www.openstreetmap.org/way/874484352",
+    "license": "ODbL-1.0",
+    "landuse": "cliff",
+    "coordinates": [[50.383821, -119.023745], [50.383668, -119.02337], [50.383745, -119.023557], [50.383821, -119.023745]]
+  },
+  {
+    "source": "Open Ski Maps review limit in the map frame for https://www.openstreetmap.org/way/476840539 (© OpenStreetMap contributors). See sources.md.",
+    "license": "ODbL-1.0",
+    "landuse": "access review limit",
+    "coordinates": [[50.400273, -119.060664], [50.39488, -119.060664], [50.39488, -119.051104], [50.400273, -119.051104], [50.400273, -119.060664]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[50.343458, -119.103681], [50.336446, -119.103681], [50.336446, -119.108461], [50.343458, -119.108461], [50.343458, -119.103681]]
+  }
+]

@@ -9,21 +9,6 @@
 {"id":"cutback-4","path":[[1335,-897],[1360,-889],[1387,-867],[1420,-830],[1436,-798],[1437,-778],[1419,-721],[1408,-642],[1388,-592],[1307,-453],[1247,-383],[1202,-298],[1182,-278],[1163,-272],[1136,-277],[1109,-299],[1086,-336],[1071,-381],[1067,-434],[1080,-497],[1089,-621],[1108,-652],[1163,-685],[1172,-740],[1189,-771],[1256,-824],[1297,-882],[1328,-897]]}
 ],
 "corridors": [
-{"id":"corridor-1","path":[[260,510],[268,548],[296,626],[301,771],[320,820]],"drop_m":98,"length_m":341,"slope_deg":17,"maxSlope_deg":37,"cover":0.4},
-{"id":"corridor-2","path":[[900,-1010],[1060,-1020],[1201,-1002],[1290,-1020]],"drop_m":146,"length_m":429,"slope_deg":21,"maxSlope_deg":30,"cover":0.73},
-{"id":"corridor-3","path":[[720,-930],[800,-890],[820,-870],[840,-860],[880,-820],[920,-800],[930,-790]],"drop_m":170,"length_m":309,"slope_deg":33,"maxSlope_deg":41,"cover":0.77},
-{"id":"corridor-4","path":[[1730,40],[1634,90],[1544,152],[1445,175],[1354,218],[1313,255],[1270,330]],"drop_m":276,"length_m":646,"slope_deg":26,"maxSlope_deg":40,"cover":0.82,"hike":true,"brook":true},
-{"id":"corridor-5","path":[[1750,-160],[1568,-88],[1531,-81],[1465,-86],[1360,-128],[1310,-129],[1270,-120]],"drop_m":256,"length_m":586,"slope_deg":28,"maxSlope_deg":41,"cover":0.89,"hike":true,"brook":true},
-{"id":"corridor-6","path":[[1800,-330],[1772,-346],[1746,-350],[1609,-349],[1558,-338],[1458,-290],[1383,-231],[1313,-189],[1270,-150]],"drop_m":292,"length_m":682,"slope_deg":26,"maxSlope_deg":38,"cover":0.93,"hike":true,"brook":true},
-{"id":"corridor-7","path":[[-480,910],[-575,962],[-741,991],[-900,1060]],"drop_m":207,"length_m":513,"slope_deg":26,"maxSlope_deg":46,"cover":0.86,"brook":true},
-{"id":"corridor-8","path":[[1840,-390],[1770,-490],[1640,-736],[1600,-790]],"drop_m":182,"length_m":508,"slope_deg":23,"maxSlope_deg":35,"cover":0.88,"hike":true,"brook":true},
-{"id":"corridor-9","path":[[1930,-680],[1866,-703],[1678,-792],[1600,-800]],"drop_m":181,"length_m":405,"slope_deg":24,"maxSlope_deg":38,"cover":0.97,"hike":true},
-{"id":"corridor-10","path":[[1600,-10],[1470,60],[1338,163],[1306,206],[1260,320]],"drop_m":220,"length_m":556,"slope_deg":23,"maxSlope_deg":39,"cover":0.98,"hike":true,"brook":true},
-{"id":"corridor-11","path":[[1560,1010],[1502,1027],[1378,1032],[1231,1059],[1191,1059],[1160,1050]],"drop_m":176,"length_m":454,"slope_deg":23,"maxSlope_deg":33,"cover":0.96,"hike":true,"brook":true},
-{"id":"corridor-12","path":[[1900,-520],[1742,-650],[1630,-760]],"drop_m":177,"length_m":407,"slope_deg":27,"maxSlope_deg":36,"cover":0.97,"hike":true},
-{"id":"corridor-13","path":[[1720,130],[1648,198],[1612,216],[1570,219],[1481,201],[1390,200]],"drop_m":176,"length_m":414,"slope_deg":27,"maxSlope_deg":39,"cover":0.94,"hike":true},
-{"id":"corridor-14","path":[[1680,-250],[1618,-248],[1567,-237],[1434,-184],[1300,-180]],"drop_m":244,"length_m":474,"slope_deg":30,"maxSlope_deg":40,"cover":0.91,"hike":true,"brook":true},
-{"id":"corridor-15","path":[[1570,850],[1528,872],[1387,970],[1220,1060]],"drop_m":162,"length_m":445,"slope_deg":26,"maxSlope_deg":34,"cover":0.88,"hike":true},
-{"id":"corridor-16","path":[[1590,400],[1531,378],[1363,287],[1320,287],[1280,310]],"drop_m":118,"length_m":386,"slope_deg":23,"maxSlope_deg":35,"cover":0.97,"hike":true,"brook":true}
+{"id":"corridor-1","path":[[586,-439],[661,-391],[778,-372],[896,-310],[926,-306],[959,-311]],"drop_m":191,"length_m":465,"slope_deg":27,"maxSlope_deg":31,"cover":0.61}
 ]
 }

@@ -27,3 +27,13 @@ Read on 2026-12-29, for facts only:
 ## Live status
 
 The report page loads one file with every lift and run, and another with the snow at the weather station. Runs keep their own status after the lifts close for the day. The date is the newest time of any lift or run.
+
+## Ski lines
+
+Refreshed on 2026-12-31. [ski-line-exclusions.json](ski-line-exclusions.json) keeps the 18 computed ski lines off the ground described here. No line crosses it. Hike zones and cut-back lines still show it.
+
+- **Private land:** land outside the ski area that [ParcelMap BC](https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric) does not list as provincial or local government land is excluded, as rectangles of 20 m cells with a 10 m margin. The ski area mapped in OpenStreetMap and 40 m around the runs and lifts stay open to the lines. Contains information licensed under the [Open Government Licence – British Columbia](https://www2.gov.bc.ca/gov/content?id=A519A56BC2BF44E4A008B33FCF527F61).
+- **Closures:** The trail map allows no access between Red and Granite below Southside Road, so a review limit covers that ground. It was read from an [older copy](https://www.snow-forecast.com/resorts/Red-Mountain/pistemap), because the site refuses programs.
+- **Other mapped ground:** from OpenStreetMap, 2 quarries and major roads with 55 m on each side.
+- **Uphill travel:** The [safety page](https://www.redresort.com/safety-awareness/) allows no hiking or touring inside the boundary. The config therefore sets `liftAccessOnly`, so no line needs a climb.
+- **Not verified:** Review limits are drawn by hand from artistic trail maps or resort rules, so their edges are approximate. ParcelMap BC is not a legal survey, and land without a parcel counts as Crown land. Most lines are in the Topping Creek community watershed, as is much of the resort, and one is in the West Little Sheep Creek watershed. A [2008 report](https://www.bctwa.org/ToppingReport-July9-08.pdf) shows a no-trespassing sign at the intake, and the city’s current rule was not found. No ban on skiers was found there. Temporary closures and leases are not included. Nobody has checked the lines on the ground, and they give no right of access.
