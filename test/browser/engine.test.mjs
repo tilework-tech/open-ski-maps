@@ -3561,6 +3561,7 @@ test("a corrected grooming report changes near snow and working machines, never 
       target: [400, 444],
       eye: [42, 37, 24],
     });
+    raw.mountain.cameras[1].eye = [1500, 2100, 2700];
     window.map = mountSkiMap(document.querySelector("#host"), raw);
     await map.ready;
     window.stamp = new Date().toISOString();
@@ -3597,7 +3598,8 @@ test("a corrected grooming report changes near snow and working machines, never 
     };
     const a = await shot(["t1"]),
       b = await shot([]);
-    return [differing(a, b, 3), differing(a, b, 42)];
+    // Ridges are up to 100 levels darker than snow, and a machine more.
+    return [differing(a, b, 3), differing(a, b, 110)];
   }
   const [ribs, bright] = await compare("Midday");
   assert.ok(ribs > 250, "visible corduroy: " + ribs);
@@ -3607,6 +3609,273 @@ test("a corrected grooming report changes near snow and working machines, never 
     assert.ok(machine > 120, time + " machine pixels: " + machine);
   }
   assert.deepEqual(await compare("Midday", true), [0, 0]);
+  assert.deepEqual(ui.errors, []);
+});
+
+/** Mounts a resort with a straight run and one camera for each distance to it. */
+async function mountRun(
+  ui,
+  distances,
+  { woods = false, track = false, low = false } = {},
+) {
+  await ui.page.evaluate(
+    async ([distances, woods, track, low]) => {
+      const { encodeGrid } = await import("/engine/pack.js"),
+        raw = resort(),
+        path = [
+          [400, 100],
+          [400, 800],
+        ];
+      raw.trails.features = [{ ...raw.trails.features[0], path }];
+      if (track)
+        raw.backcountry.features = [
+          { id: "road", name: "Work road", kind: "track", path },
+        ];
+      if (!woods)
+        raw.grids.canopy = encodeGrid(new Uint8Array(1024 ** 2), 1024);
+      raw.mountain.cameras = distances.map((d) => ({
+        name: d + " m",
+        target: [400, 444],
+        eye: [0.75 * d, (low ? 0.3 : 0.6) * d, 0.28 * d].map(Math.round),
+      }));
+      window.map = mountSkiMap(document.querySelector("#host"), raw);
+      await map.ready;
+      map.set({
+        time: "Midday",
+        weather: "Clear",
+        layers: { lifts: false, trees: false, trails: false, places: false },
+      });
+    },
+    [distances, woods, track, low],
+  );
+  await groundOnly(ui.page);
+  /** A picture from one of the distances, with or without a groomed run. */
+  return async (camera, groomed) => {
+    await ui.page.evaluate(
+      ([camera, groomed]) => {
+        map.camera(camera);
+        map.operations({
+          fetchedAt: new Date().toISOString(),
+          today: {
+            lifts: {},
+            closedTrails: [],
+            groomedTrails: groomed ? ["t1"] : [],
+          },
+        });
+      },
+      [camera, groomed],
+    );
+    await ui.frames();
+    await ui.frames();
+    return ui.shot(
+      `run ${distances[camera]} m ${groomed ? "groomed" : "bare"}${woods ? " woods" : ""}${track ? " track" : ""}`,
+    );
+  };
+}
+
+test("corduroy covers a cleared run from close up to mid distance, and stays out of the woods", async (t) => {
+  const size = { width: 900, height: 600 },
+    distances = [150, 600, 900, 3000];
+  const measure = async (options) => {
+    const ui = await openPage(t, size),
+      shot = await mountRun(ui, distances, options),
+      seen = [];
+    for (let i = 0; i < distances.length; i++)
+      seen.push(differing(await shot(i, true), await shot(i, false), 7));
+    assert.deepEqual(ui.errors, []);
+    return seen;
+  };
+  const [close, mid, far, distant] = await measure();
+  assert.ok(close > 100000, "at 150 m: " + close);
+  assert.ok(mid > 25000, "at 600 m: " + mid);
+  assert.ok(far > 10000, "at 900 m: " + far);
+  assert.equal(distant, 0);
+  // Trees leave a strip of 16 m here.
+  const [narrow] = await measure({ woods: true });
+  assert.ok(narrow > 5000, "in the woods: " + narrow);
+  assert.ok(narrow < close * 0.6, `${narrow} in the woods, ${close} outside`);
+  // Snowcats groom a work road that is a ski run in winter.
+  assert.deepEqual(await measure({ track: true }), [close, mid, far, distant]);
+});
+
+test("corduroy keeps to the ground along a flight and after a lost graphics context", async (t) => {
+  const ui = await openPage(t, { width: 900, height: 600 }),
+    { page } = ui;
+  // One long run over the hill, with a stop every 500 m.
+  const stops = [-1100, -600, -100, 400, 900, 400, -600];
+  await page.evaluate(async (stops) => {
+    const { encodeGrid } = await import("/engine/pack.js"),
+      raw = resort();
+    raw.trails.features = [
+      {
+        ...raw.trails.features[0],
+        path: [
+          [-1700, -1500],
+          [0, -300],
+          [1700, 700],
+        ],
+      },
+    ];
+    raw.grids.canopy = encodeGrid(new Uint8Array(1024 ** 2), 1024);
+    raw.mountain.cameras = stops.map((x, i) => ({
+      name: "Stop " + i,
+      target: [x, -300 + (x < 0 ? 0.7059 : 0.5882) * x],
+      eye: [-190, 150, 120],
+    }));
+    window.map = mountSkiMap(document.querySelector("#host"), raw);
+    await map.ready;
+    map.set({
+      time: "Midday",
+      weather: "Clear",
+      layers: { lifts: false, trees: false, trails: false, places: false },
+    });
+    window.groom = (on) =>
+      map.operations({
+        fetchedAt: new Date().toISOString(),
+        today: {
+          lifts: {},
+          closedTrails: [],
+          groomedTrails: on ? ["t1"] : [],
+        },
+      });
+    groom(true);
+  }, stops);
+  await groundOnly(page);
+  const look = async (name) => {
+    await ui.frames();
+    await ui.frames();
+    return ui.shot("flight " + name);
+  };
+  const flown = [];
+  for (const i of stops.keys()) {
+    await page.evaluate((i) => map.camera(i), i);
+    flown.push(await look("stop " + i));
+  }
+  for (const i of stops.keys()) {
+    await page.evaluate((i) => map.camera(i), i);
+    await page.evaluate(() => groom(false));
+    const bare = await look("bare " + i);
+    // A new report paints everything again.
+    await page.evaluate(() => groom(true));
+    const fresh = await look("fresh " + i);
+    assert.ok(differing(fresh, bare, 7) > 20000, "corduroy at stop " + i);
+    assert.equal(differing(fresh, flown[i], 2), 0, "after flying to stop " + i);
+  }
+  await page.evaluate(async () => {
+    const canvas = document
+        .querySelector("#host")
+        .firstElementChild.shadowRoot.querySelector("#map"),
+      lose = canvas.getContext("webgl2").getExtension("WEBGL_lose_context"),
+      event = (name) =>
+        new Promise((r) => canvas.addEventListener(name, r, { once: true }));
+    const lost = event("webglcontextlost");
+    lose.loseContext();
+    await lost;
+    await new Promise((r) => setTimeout(r, 100));
+    const back = event("webglcontextrestored");
+    lose.restoreContext();
+    await back;
+  });
+  await ui.frames();
+  await ui.frames();
+  assert.ok(
+    differing(await look("restored"), flown.at(-1), 12) < 2700,
+    "corduroy comes back",
+  );
+  assert.deepEqual(ui.errors, []);
+});
+
+test("corduroy fades with distance and sinks into fog", async (t) => {
+  const ui = await openPage(t, { width: 900, height: 600 }),
+    shot = await mountRun(ui, [600, 1900], { low: true });
+  const count = async (camera, limit) =>
+    differing(await shot(camera, true), await shot(camera, false), limit);
+  const near = await count(0, 7);
+  assert.ok(near > 5000, "at 600 m: " + near);
+  assert.equal(await count(1, 2), 0);
+  await ui.set({ weather: "Fog" });
+  const strong = await count(0, 25);
+  await ui.set({ weather: "Clear" });
+  const clear = await count(0, 25);
+  assert.ok(strong < clear * 0.3, `${strong} in fog, ${clear} in clear air`);
+  assert.deepEqual(ui.errors, []);
+});
+
+test("bare snow has soft grain and no hard-edged blocks when seen close", async (t) => {
+  const ui = await openPage(t, { width: 900, height: 600 }),
+    distances = [60, 150],
+    shot = await mountRun(ui, distances);
+  // Moonlit snow is far from white, so its texture shows best.
+  await ui.set({ time: "Night" });
+  for (const [i, distance] of distances.entries()) {
+    const { data, width } = await shot(i, false);
+    let steps = 0,
+      low = 255,
+      high = 0;
+    // The middle of the picture, on open snow.
+    for (let y = 200; y < 400; y++)
+      for (let x = 300; x < 600; x++) {
+        const at = 4 * (y * width + x) + 1;
+        low = Math.min(low, data[at]);
+        high = Math.max(high, data[at]);
+        for (const next of [at + 4, at + 4 * width])
+          if (Math.abs(data[next] - data[at]) > 4) steps++;
+      }
+    assert.ok(high - low >= 4, `grain at ${distance} m: ${high - low}`);
+    assert.ok(steps < 20, `${steps} hard steps at ${distance} m`);
+  }
+  assert.deepEqual(ui.errors, []);
+});
+
+test("the shadow of a building falls on close snow with soft edges, not in blocks", async (t) => {
+  const ui = await openPage(t, { width: 900, height: 600 });
+  await ui.page.evaluate(async () => {
+    const { encodeGrid } = await import("/engine/pack.js"),
+      raw = resort();
+    raw.grids.canopy = encodeGrid(new Uint8Array(1024 ** 2), 1024);
+    raw.lodges.lodges = raw.lodges.places = [];
+    raw.lodges.buildings = [
+      {
+        height_m: 22,
+        path: [
+          [400, 400],
+          [440, 400],
+          [440, 440],
+          [400, 440],
+          [400, 400],
+        ],
+      },
+    ];
+    // Straight down on the snow behind the building, seen from the moon.
+    raw.mountain.cameras[0] = {
+      name: "Shadow",
+      target: [480, 425],
+      eye: [0, 90, 1],
+    };
+    window.map = mountSkiMap(document.querySelector("#host"), raw);
+    await map.ready;
+    map.set({
+      time: "Night",
+      weather: "Clear",
+      layers: { lifts: false, trees: false, trails: false },
+    });
+  });
+  await groundOnly(ui.page);
+  await ui.frames();
+  const { data, width } = await ui.shot("building shadow");
+  let steps = 0,
+    dark = 0,
+    count = 0;
+  for (let y = 150; y < 450; y++)
+    for (let x = 450; x < 750; x++) {
+      const at = 4 * (y * width + x) + 1;
+      count++;
+      if (data[at] < 58) dark++;
+      for (const next of [at + 4, at + 4 * width])
+        if (Math.abs(data[next] - data[at]) > 9) steps++;
+    }
+  assert.ok(dark > count * 0.05 && dark < count * 0.98, "an edge: " + dark);
+  assert.ok(steps < 10, steps + " hard steps");
   assert.deepEqual(ui.errors, []);
 });
 

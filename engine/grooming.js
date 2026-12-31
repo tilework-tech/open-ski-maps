@@ -1,89 +1,281 @@
 import * as T from "three";
 import { contains } from "./geometry.js";
 
-// Signed metres across the piste. A moving window keeps the cost independent
-// of resort size. Its grid is locked to the ground, including after a pan.
-const side = 512,
-  step = 2,
+// Signed distance across the nearest groomed run. A moving window keeps the
+// cost independent of resort size. Cells stand still on the ground and the
+// texture repeats, so a pan only paints those that it uncovers.
+const side = 768,
+  step = 3,
   half = (side * step) / 2;
-export function groomingField(
-  runs,
-  exclusions,
-  cx,
-  cz,
-  data = new Uint8Array(side * side * 2),
-) {
-  data.fill(0);
-  const left = cx - half,
-    top = cz - half;
-  function raster(path, width, erase, area) {
-    const index = (x, z) => 2 * (z * side + x);
-    for (let k = 1; k < path.length; k++) {
-      const [a, b] = path[k - 1],
-        [u, v] = path[k],
-        dx = u - a,
-        dz = v - b,
-        len = Math.hypot(dx, dz);
-      if (!len) continue;
-      const x0 = Math.max(0, Math.ceil((Math.min(a, u) - width - left) / step)),
-        x1 = Math.min(side - 1, (Math.max(a, u) + width - left) / step),
-        z0 = Math.max(0, Math.ceil((Math.min(b, v) - width - top) / step)),
-        z1 = Math.min(side - 1, (Math.max(b, v) + width - top) / step);
-      for (let j = z0; j <= z1; j++)
-        for (let i = x0; i <= x1; i++) {
-          const x = left + i * step - a,
-            z = top + j * step - b,
-            along = (x * dx + z * dz) / len,
-            d = (x * dz - z * dx) / len;
-          const beyond = Math.max(0, -along, along - len);
-          if ((!erase && beyond > 0) || d * d + beyond * beyond > width * width)
-            continue;
-          const at = index(i, j);
-          if (erase) data[at + 1] = 0;
-          else if (
-            !data[at + 1] ||
-            Math.abs(d) * 15 < Math.abs(data[at] - 128)
-          ) {
-            data[at] = 128 + Math.round(d * 15);
-            data[at + 1] = 255;
-          }
-        }
+const wrap = (cell) => ((cell % side) + side) % side;
+/** Machines groom this far to each side of the line of a run, in meters. */
+const REACH = 28,
+  // An ungroomed line keeps at least this much for itself.
+  CORE = 8;
+// Corduroy fades out over this distance beside ungroomed snow.
+const MARGIN = 6;
+// Each cell holds whole 1/32 m of distance, and in its five low bits how much
+// corduroy there is.
+const METER = 32,
+  FULL = 31,
+  NOWHERE = (REACH + step) * METER * (FULL + 1);
+const metersAt = (v) => (v >> 5) / METER;
+
+/** The points of a line that move it by more than `slack` meters. */
+function simplify(path, slack) {
+  const keep = new Set([0, path.length - 1]),
+    todo = [[0, path.length - 1]];
+  for (let part; (part = todo.pop());) {
+    const [from, to] = part,
+      [a, b] = path[from],
+      u = path[to][0] - a,
+      v = path[to][1] - b,
+      long = u * u + v * v || 1;
+    let most = slack * slack,
+      far = 0;
+    for (let k = from + 1; k < to; k++) {
+      const x = path[k][0] - a,
+        z = path[k][1] - b,
+        t = Math.max(0, Math.min(1, (x * u + z * v) / long)),
+        d = (x - t * u) ** 2 + (z - t * v) ** 2;
+      if (d > most) [most, far] = [d, k];
     }
-    if (area) {
-      const xs = path.map((p) => p[0]),
-        zs = path.map((p) => p[1]);
-      const maxX = Math.max(...xs),
-        maxZ = Math.max(...zs);
-      for (
-        let j = Math.max(0, Math.ceil((Math.min(...zs) - top) / step));
-        j < side && top + j * step <= maxZ;
-        j++
-      )
-        for (
-          let i = Math.max(0, Math.ceil((Math.min(...xs) - left) / step));
-          i < side && left + i * step <= maxX;
-          i++
-        )
-          if (contains([left + i * step, top + j * step], path))
-            data[index(i, j) + 1] = 0;
+    if (far) {
+      keep.add(far);
+      todo.push([from, far], [far, to]);
     }
   }
-  for (const { path } of runs) raster(path, 8, false, false);
-  for (const { path, area, glade, width_m } of exclusions)
-    raster(path, glade && !area ? (width_m ?? 68) / 2 : 8, true, area);
+  return path.filter((_, k) => keep.has(k));
+}
+/** Rounds the bends of a mapped line, like a machine that turns on snow. */
+function rounded(path) {
+  const out = [path[0]];
+  for (let k = 1; k < path.length - 1; k++) {
+    const corner = path[k],
+      ends = [path[k - 1], path[k + 1]].map(([x, z]) => {
+        const dx = x - corner[0],
+          dz = z - corner[1],
+          len = Math.hypot(dx, dz),
+          cut = len && Math.min(0.5, 25 / len);
+        return [corner[0] + dx * cut, corner[1] + dz * cut];
+      }),
+      [a, b] = ends;
+    const pieces = Math.min(5, Math.ceil(Math.abs(bend(a, corner, b)) / 0.2));
+    if (pieces < 2) {
+      out.push(corner);
+      continue;
+    }
+    for (let i = 0; i <= pieces; i++) {
+      const t = i / pieces,
+        [p, q, r] = [(1 - t) ** 2, 2 * t * (1 - t), t * t];
+      out.push([0, 1].map((n) => p * a[n] + q * corner[n] + r * b[n]));
+    }
+  }
+  out.push(path.at(-1));
+  return out;
+}
+/** How far a line turns at its middle point, in radians. */
+function bend([a, b], [c, d], [e, f]) {
+  const u = c - a,
+    v = d - b,
+    x = e - c,
+    z = f - d;
+  return Math.atan2(u * z - v * x, u * x + v * z);
+}
+/**
+ * The parts of a line. `before` and `after` say how much of a circle of radius
+ * 1 around each end the next part leaves open.
+ */
+function parts(path, ends) {
+  const points = path.filter(
+      ([x, z], k) => !k || x !== path[k - 1][0] || z !== path[k - 1][1],
+    ),
+    gap = (k) => {
+      if (k === 0 || k === points.length - 1) return ends ? 1 : 0;
+      const turn = Math.abs(bend(points[k - 1], points[k], points[k + 1]));
+      return turn > Math.PI / 2 ? 1 : Math.sin(turn);
+    };
+  return points.slice(1).map((to, k) => ({
+    from: points[k],
+    to,
+    before: gap(k),
+    after: gap(k + 1),
+  }));
+}
+// Reports change which runs are groomed, but not where the lines are.
+const smooth = new WeakMap(),
+  plain = new WeakMap();
+const cached = (cache, path, make) => {
+  if (!cache.has(path)) cache.set(path, make(path));
+  return cache.get(path);
+};
+const groomedParts = (path) =>
+    cached(smooth, path, () => parts(rounded(simplify(path, 0.5)), false)),
+  bareParts = (path) =>
+    cached(plain, path, () => parts(simplify(path, 0.5), true));
+
+/** Whether a line comes within `width` of some cells. */
+const reaches = (path, [i0, j0, i1, j1], width) => {
+  let [west, north, east, south] = [Infinity, Infinity, -Infinity, -Infinity];
+  for (const [x, z] of path) {
+    west = Math.min(west, x);
+    east = Math.max(east, x);
+    north = Math.min(north, z);
+    south = Math.max(south, z);
+  }
+  return (
+    east + width >= i0 * step &&
+    west - width <= i1 * step &&
+    south + width >= j0 * step &&
+    north - width <= j1 * step
+  );
+};
+
+/** Paints the cells from i0, j0 up to and including i1, j1. */
+function paint(data, runs, exclusions, cells) {
+  const [i0, j0, i1, j1] = cells;
+  const from = wrap(i0),
+    to = from + i1 - i0 + 1;
+  for (let j = j0; j <= j1; j++) {
+    const row = wrap(j) * side;
+    data.fill(NOWHERE, row + from, row + Math.min(side, to));
+    if (to > side) data.fill(NOWHERE, row, row + to - side);
+  }
+  /** Visits the cells near some parts of a line with the distance to each. */
+  function sweep(parts, width, visit) {
+    for (const { from, to, before, after } of parts) {
+      if (!reaches([from, to], cells, width)) continue;
+      const [a, b] = from,
+        [u, v] = to,
+        len = Math.hypot(u - a, v - b),
+        ux = (u - a) / len,
+        uz = (v - b) / len,
+        first = -before * width,
+        last = len + after * width,
+        top = Math.max(j0, Math.ceil((Math.min(b, v) - width) / step)),
+        bottom = Math.min(j1, (Math.max(b, v) + width) / step);
+      for (let j = top; j <= bottom; j++) {
+        const z = j * step - b;
+        // Where the row is close enough to the line, and beside this part.
+        let x0 = Math.min(a, u) - width - a,
+          x1 = Math.max(a, u) + width - a;
+        if (uz) {
+          const p = (z * ux - width) / uz,
+            q = (z * ux + width) / uz;
+          x0 = Math.max(x0, Math.min(p, q));
+          x1 = Math.min(x1, Math.max(p, q));
+        }
+        if (ux) {
+          const p = (first - z * uz) / ux,
+            q = (last - z * uz) / ux;
+          x0 = Math.max(x0, Math.min(p, q));
+          x1 = Math.min(x1, Math.max(p, q));
+        } else if (z * uz < first || z * uz > last) continue;
+        const row = wrap(j) * side,
+          start = Math.max(i0, Math.ceil((x0 + a) / step - 1e-6)),
+          end = Math.min(i1, (x1 + a) / step + 1e-6);
+        for (let i = start, k = wrap(start); i <= end; i++, k++) {
+          if (k === side) k = 0;
+          const x = i * step - a,
+            along = x * ux + z * uz,
+            d = x * uz - z * ux,
+            beyond = along < 0 ? along : along > len ? along - len : 0;
+          if (!beyond) visit(row + k, d);
+          else {
+            const far = Math.sqrt(d * d + beyond * beyond);
+            if (far <= width) visit(row + k, d < 0 ? -far : far);
+          }
+        }
+      }
+    }
+  }
+  /** Leaves corduroy in a cell for as much as `spare` meters allow. */
+  const limit = (at, spare) => {
+    const level = Math.max(0, Math.min(FULL, (spare / MARGIN) * FULL)) | 0;
+    if (level < (data[at] & FULL)) data[at] = (data[at] & ~FULL) | level;
+  };
+  // Beyond the reach there are distances for the cells that an edge crosses.
+  for (const { path } of runs)
+    if (reaches(path, cells, REACH + step))
+      sweep(groomedParts(path), REACH + step, (at, d) => {
+        if (Math.abs(d) < Math.abs(metersAt(data[at])))
+          data[at] = (Math.round(d * METER) << 5) | FULL;
+      });
+  for (const { type, path, area, glade, width_m = 68 } of exclusions) {
+    const apart = area || type === "offmap",
+      width = apart ? CORE : glade ? width_m / 2 : REACH;
+    if (!path || !reaches(path, cells, width + MARGIN)) continue;
+    sweep(bareParts(path), width + MARGIN, (at, d) => {
+      if (!(data[at] & FULL)) return;
+      const far = Math.abs(d);
+      if (apart) return limit(at, far - CORE);
+      // Beside a run that is not groomed, corduroy stops halfway.
+      const halfway = far - Math.abs(metersAt(data[at]));
+      limit(at, Math.max(far - width, Math.min(far - CORE, halfway)));
+    });
+    if (!area) continue;
+    const xs = path.map((p) => p[0]),
+      zs = path.map((p) => p[1]),
+      right = Math.min(i1, Math.max(...xs) / step),
+      bottom = Math.min(j1, Math.max(...zs) / step);
+    for (
+      let j = Math.max(j0, Math.ceil(Math.min(...zs) / step));
+      j <= bottom;
+      j++
+    )
+      for (
+        let i = Math.max(i0, Math.ceil(Math.min(...xs) / step));
+        i <= right;
+        i++
+      ) {
+        const at = wrap(j) * side + wrap(i);
+        if (data[at] & FULL && contains([i * step, j * step], path))
+          limit(at, 0);
+      }
+  }
+}
+
+/**
+ * Corduroy around a point. Returns a function that gives the signed distance
+ * across the run at x and z, or null where the snow is bare.
+ */
+export function groomingField(runs, exclusions, cx, cz) {
+  const data = new Int16Array(side * side),
+    i0 = Math.round(cx / step) - side / 2,
+    j0 = Math.round(cz / step) - side / 2;
+  paint(data, runs, exclusions, [i0, j0, i0 + side - 1, j0 + side - 1]);
   return (x, z) => {
-    const i = Math.round((x - left) / step),
-      j = Math.round((z - top) / step),
-      k = 2 * (j * side + i);
-    return i >= 0 && i < side && j >= 0 && j < side && data[k + 1]
-      ? (data[k] - 128) / 15
-      : null;
+    const i = Math.round(x / step),
+      j = Math.round(z / step);
+    if (i < i0 || i >= i0 + side || j < j0 || j >= j0 + side) return null;
+    const v = data[wrap(j) * side + wrap(i)],
+      d = metersAt(v);
+    return v & FULL && Math.abs(d) <= REACH ? d : null;
   };
 }
 
+// Corduroy is drawn up to this far from the eye, in meters.
+const SEEN = 1450;
+// How far the eye or the view may move before the window follows, and how far
+// ahead of the eye its middle is. Together they keep its edge beyond the fade.
+const SLACK = 300,
+  AHEAD = 600;
+const field = (size) =>
+  new T.DataTexture(
+    new Int16Array(size * size),
+    size,
+    size,
+    T.RedIntegerFormat,
+    T.ShortType,
+  );
 export function corduroy(pack) {
-  const ribs = { value: null },
-    center = new T.Vector2();
+  // The GPU draws no ground at all while a sampler of whole numbers has a
+  // texture of another kind, so a single texel waits for the first close view.
+  const ribs = { value: field(1) },
+    center = new T.Vector2(),
+    // Work roads lie on the ski runs that machines groom in winter.
+    outside = pack.offmap.filter((f) => f.kind !== "track");
+  ribs.value.needsUpdate = true;
   let day,
     report,
     runs = [],
@@ -102,7 +294,7 @@ export function corduroy(pack) {
       day = previous;
       report = list;
       runs = [];
-      excluded = [...pack.offmap];
+      excluded = [...outside];
       for (const t of pack.trails) {
         const path = pack.ops.groomedPath(t, previous);
         if (path) runs.push({ path });
@@ -111,40 +303,100 @@ export function corduroy(pack) {
       ready = false;
       return runs;
     },
-    focus({ x, y, z }) {
-      enabled.value = runs.length > 0 && y < pack.height(x, z) + 1100;
+    /** Keeps the window on the ground between the eye and what it looks at. */
+    focus({ x, y, z }, target) {
+      enabled.value = runs.length > 0 && y < pack.height(x, z) + SEEN;
+      if (!enabled.value) return;
+      const dx = target.x - x,
+        dz = target.z - z,
+        ahead = Math.min(4, AHEAD / (Math.hypot(dx, dz) || 1)),
+        cx = x + dx * ahead,
+        cz = z + dz * ahead;
       if (
-        !enabled.value ||
-        (ready &&
-          Math.max(Math.abs(center.x - x), Math.abs(center.y - z)) < 160)
+        ready &&
+        Math.max(Math.abs(center.x - cx), Math.abs(center.y - cz)) < SLACK
       )
         return;
-      center.set(Math.round(x / step) * step, Math.round(z / step) * step);
+      const i = Math.round(cx / step),
+        j = Math.round(cz / step),
+        right = i - center.x / step,
+        down = j - center.y / step;
+      center.set(i * step, j * step);
       // Overview maps never sample corduroy. Allocate both the field and its
       // GPU texture on the first close view of a groomed mountain.
-      if (!ribs.value) {
-        const bytes = new Uint8Array(side * side * 2);
-        ribs.value = new T.DataTexture(bytes, side, side, T.RGFormat);
-        ribs.value.magFilter = ribs.value.minFilter = T.LinearFilter;
+      if (ribs.value.image.width < side) {
+        ribs.value.dispose();
+        ribs.value = field(side);
       }
-      const texture = ribs.value;
-      groomingField(runs, excluded, center.x, center.y, texture.image.data);
-      texture.needsUpdate = ready = true;
+      const { data } = ribs.value.image,
+        [i0, j0] = [i - side / 2, j - side / 2],
+        [i1, j1] = [i0 + side - 1, j0 + side - 1];
+      // What a move uncovers are full columns on one side and rows on another.
+      const uncovered =
+        ready && Math.max(Math.abs(right), Math.abs(down)) < side
+          ? [
+              right > 0 && [i1 - right + 1, j0, i1, j1],
+              right < 0 && [i0, j0, i0 - right - 1, j1],
+              down > 0 && [i0, j1 - down + 1, i1, j1],
+              down < 0 && [i0, j0, i1, j0 - down - 1],
+            ].filter(Boolean)
+          : [[i0, j0, i1, j1]];
+      for (const cells of uncovered) paint(data, runs, excluded, cells);
+      ribs.value.needsUpdate = ready = true;
     },
     dispose() {
-      ribs.value?.dispose();
+      ribs.value.dispose();
     },
   };
 }
+
+// `ridges` gives the lit and shaded sides of ridges that are `size` m apart.
+// `light` says how far the sun stands to one side of the run. The contrast goes
+// before a pixel holds half a ridge.
+export const ribsParsGLSL = `
+ uniform highp isampler2D ribs; uniform vec2 ribCenter; uniform bool ribbed;
+ // The rest of a negative whole number is undefined, so move them all above 0.
+ int ribAt(ivec2 cell){return texelFetch(ribs,(cell+${side * 64})%${side},0).r;}
+ float ridges(float across,float size,float light,float footprint){
+  float turn=across*6.2832/size,fine=footprint/size;
+  float side=dot(vec2(cos(turn),sin(turn)),normalize(vec2(.45,light)));
+  float crisp=mix(.3,1.2,smoothstep(.02,.16,fine));
+  return side*sqrt((1.+crisp*crisp)/(side*side+crisp*crisp))*(1.-smoothstep(.22,.46,fine));
+ }
+`;
+// Runs before the haze, which covers corduroy like the snow around it. `mask`
+// keeps corduroy off trees and water.
 export const ribsGLSL = `
- if(ribbed && dist<340.){
-   vec2 field=texture2D(ribs,(loc.xz-ribCenter+1.)/${side * step}.+.5).rg;
-   float across=(field.x*255.-128.)/15.;
-   float footprint=fwidth(across);
-   float edge=smoothstep(.995,1.,field.y)*(1.-smoothstep(4.7,7.3,abs(across)));
-   // Roll off before the pixel footprint reaches half a period.
-   float fineRib=cos(across*17.45)*(1.-smoothstep(.06,.165,footprint));
-   float broadRib=cos(across*6.98)*(1.-smoothstep(.16,.42,footprint));
-   tone+=edge*(1.-smoothstep(230.,335.,dist))*(.050*fineRib+.029*broadRib)*(night?.52:1.);
+ vec2 perX=dFdx(loc.xz),perY=dFdy(loc.xz);
+ if(ribbed && dist<${SEEN}.){
+  vec2 spot=loc.xz/${step}.,part=fract(spot);
+  ivec2 cell=ivec2(floor(spot));
+  ivec4 raw=ivec4(ribAt(cell),ribAt(cell+ivec2(1,0)),ribAt(cell+ivec2(0,1)),ribAt(cell+1));
+  vec4 meters=vec4(raw>>5)/${METER}.;
+  // Between two runs the side can change at once. Both are equally far there,
+  // and ridges look the same on both sides, so forget the side.
+  vec2 range=vec2(min(min(meters.x,meters.y),min(meters.z,meters.w)),max(max(meters.x,meters.y),max(meters.z,meters.w)));
+  if(range.y-range.x>${(2.9 * step).toFixed(1)})meters=abs(meters);
+  vec4 share=vec4((1.-part.x)*(1.-part.y),part.x*(1.-part.y),(1.-part.x)*part.y,part.x*part.y);
+  float across=dot(meters,share);
+  vec2 slope=vec2(mix(meters.y-meters.x,meters.w-meters.z,part.y),mix(meters.z-meters.x,meters.w-meters.y,part.x))/${step}.;
+  float footprint=length(vec2(dot(slope,perX),dot(slope,perY)));
+  vec2 inside=smoothstep(vec2(0.),vec2(80.),${half}.-abs(loc.xz-ribCenter));
+  float groomed=smoothstep(0.,1.,dot(vec4(raw&${FULL}),share)/${FULL}.)*(1.-smoothstep(${REACH - 4}.,${REACH}.,abs(across)))
+   *(1.-smoothstep(.12,.45,mask.r))*(1.-mask.b)*(1.-rock)
+   *inside.x*inside.y*(1.-smoothstep(${SEEN - 500}.,${SEEN}.,dist));
+  if(groomed>0.){
+   vec3 sky=(vec4(directionalLights[0].direction,0.)*viewMatrix).xyz;
+   float light=dot(slope,sky.xz);
+   // Ridges join into wider ones, and those into the lanes of the machines, as
+   // they grow small.
+   float near=1.-smoothstep(.2,.42,footprint/2.),middle=1.-smoothstep(.2,.42,footprint/4.);
+   float pattern=.24*ridges(across,2.,light,footprint)
+    +mix(.32,.07,near)*ridges(across,4.,light,footprint)
+    +mix(.44,.12,middle)*ridges(across,12.,light,footprint);
+   // Sunlit snow is almost white, so there the shaded sides carry the relief.
+   pattern-=.12+.2*smoothstep(.95,1.2,tone.g);
+   tone+=groomed*pattern*(night?.72:1.)*(.35+.65*sun)*(snow-shade+vec3(.12,.05,0.));
+  }
  }
 `;

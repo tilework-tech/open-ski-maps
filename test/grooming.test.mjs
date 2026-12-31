@@ -195,20 +195,61 @@ test("corduroy follows a turn and leaves the adjoining mogul trail bare", async 
     0,
   );
   for (const [x, z] of [
-    [2, -30],
-    [4, -30],
-    [25, 2],
-    [25, 4],
+    [6, -30],
+    [12, -30],
+    [30, 6],
+    [30, 12],
   ])
     assert.notEqual(across(x, z), null);
   assert.equal(across(0, -60), null);
-  assert.equal(across(20, -20), null);
+  assert.equal(across(42, -42), null);
   assert.equal(across(54, 0), null);
-  assert.equal(across(85, 0), null);
-  assert.equal(across(2, -30), across(2, -40));
-  assert.notEqual(across(2, -30), across(4, -30));
-  assert.equal(across(25, 2), across(35, 2));
-  assert.notEqual(across(25, 2), across(25, 4));
+  assert.equal(across(84, 0), null);
+  assert.equal(across(6, -30), across(6, -42));
+  assert.notEqual(across(6, -30), across(12, -30));
+  assert.equal(across(30, 6), across(36, 6));
+  assert.notEqual(across(30, 6), across(30, 12));
+});
+
+test("corduroy fills a wide run, also around the outside of a bend", async () => {
+  const { groomingField } = await import("../engine/grooming.js");
+  const run = {
+    path: [
+      [0, -100],
+      [0, 0],
+      [80, 60],
+    ],
+  };
+  const across = groomingField([run], [], 0, 0);
+  for (const x of [-18, -12, 12, 18])
+    assert.ok(Math.abs(Math.abs(across(x, -48)) - Math.abs(x)) < 0.05, x + "");
+  // Snowcats turn around the corner without leaving a wedge of bare snow.
+  for (let turn = 0; turn <= 1; turn += 0.1) {
+    const angle = Math.PI - turn * 0.93,
+      x = 2 * Math.round(7 * Math.cos(angle)),
+      z = 2 * Math.round(7 * Math.sin(angle));
+    assert.notEqual(across(x, z), null, [x, z].join());
+  }
+  for (const x of [-42, 42]) assert.equal(across(x, -48), null);
+  // The ends are flat, because the run goes no further.
+  assert.equal(across(0, -108), null);
+});
+
+test("corduroy stops halfway to an ungroomed run or glade beside it", async () => {
+  const { groomingField } = await import("../engine/grooming.js");
+  const line = (x) => [
+    [x, -100],
+    [x, 100],
+  ];
+  const across = groomingField(
+    [{ path: line(0) }],
+    [{ path: line(36) }, { path: line(-30), glade: true }],
+    0,
+    0,
+  );
+  for (const x of [-12, -6, 0, 6, 12])
+    assert.notEqual(across(x, 18), null, x + "");
+  for (const x of [-18, 18, 24]) assert.equal(across(x, 18), null, x + "");
 });
 
 test("grooming comes from a report first, then from static map data, and is never guessed", () => {

@@ -2,7 +2,7 @@ import * as T from "three";
 import { REST } from "./bc7.js";
 import { BARE, FOREST, GAP, LEAN, LINE } from "./eac.js";
 import { EXAGGERATION } from "./pack.js";
-import { corduroy, ribsGLSL } from "./grooming.js";
+import { corduroy, ribsGLSL, ribsParsGLSL } from "./grooming.js";
 import { forest } from "./forest.js";
 import { groundTiles, placeGround } from "./ground.js";
 import { COLORS, groundColors } from "./palette.js";
@@ -18,16 +18,26 @@ import {
 import { litTexture } from "./surface.js";
 
 // Read the sun's depth texture in place of the packed colors three.js expects.
+// The GPU compares and blends four texels in each read. One texel is 3 m of
+// ground, so hard steps between them would show as blocks on close snow.
 const sunLoop = swap(
     T.ShaderChunk.lights_fragment_begin,
     "directionalShadowMap[ i ]",
     "sunDepth",
   ),
-  sunDepthPars = swap(
-    T.ShaderChunk.shadowmap_pars_fragment,
-    "unpackRGBAToDepth( texture2D( depths, uv ) )",
-    "texture2D( depths, uv ).r",
-  );
+  sunDepthPars = `
+ uniform sampler2DShadow sunDepth;
+ ${T.ShaderChunk.shadowmap_pars_fragment}
+ float getShadow(sampler2DShadow depths,vec2 size,float intensity,float bias,float radius,vec4 coord){
+  vec3 at=coord.xyz/coord.w;
+  at.z+=bias;
+  if(any(lessThan(at.xy,vec2(0.)))||any(greaterThan(at,vec3(1.))))return 1.;
+  vec2 near=.5*radius/size;
+  float lit=texture(depths,at+vec3(-near.x,-near.y,0.))+texture(depths,at+vec3(near.x,-near.y,0.))
+   +texture(depths,at+vec3(-near.x,near.y,0.))+texture(depths,at+vec3(near.x,near.y,0.));
+  return mix(1.,.25*lit,intensity);
+ }
+`;
 
 // How each device's texture format holds forest, lit roads and water.
 const formats = {
@@ -73,6 +83,23 @@ const readMask = (kind, size) =>
 const woodPars =
   "uniform sampler2D woodMap;\nuniform float densityOn;\nuniform vec4 frame;\nflat varying float wood;\n";
 const ANISOTROPY = 4;
+// Soft grain of snow and forest floor, from 0 to 1. Its size follows that of a
+// pixel in meters, so it has no edges close up and does not shimmer far away.
+// Two sizes, each twice the other, blend into each other as the view moves.
+const grainGLSL = `
+ float hash(vec2 q){vec3 p=fract(vec3(q.xyx)*.1031);p+=dot(p,p.yzx+33.33);return fract((p.x+p.y)*p.z);}
+ float bumps(vec2 q){
+  vec2 i=floor(q),f=q-i;
+  f*=f*(3.-2.*f);
+  return mix(mix(hash(i),hash(i+vec2(1.,0.)),f.x),mix(hash(i+vec2(0.,1.)),hash(i+1.),f.x),f.y)-.5;
+ }
+ float grain(vec2 at,float pixel){
+  float size=log2(clamp(pixel*6.,.6,48.)),next=fract(size),scale=exp2(-floor(size));
+  // Turn the grid away from the edges of the terrain.
+  at=mat2(.8,.6,-.6,.8)*at*scale;
+  return clamp(.5+1.2*mix(bumps(at),bumps(at*.5),next)/length(vec2(next,1.-next)),0.,1.);
+ }
+`;
 const plainMap = (pixels, size) =>
   sampled(
     new T.DataTexture(
@@ -216,7 +243,7 @@ export function landscape(scene, pack, land, gl, sunDepth) {
           swap(
             s.fragmentShader,
             "#include <shadowmap_pars_fragment>",
-            "uniform sampler2D sunDepth;\n" + sunDepthPars,
+            sunDepthPars,
           ),
           "#include <lights_fragment_begin>",
           sunLoop,
@@ -239,7 +266,6 @@ export function landscape(scene, pack, land, gl, sunDepth) {
         `
  varying vec3 loc;
  ${rooted ? "flat varying float wood;" : ""}
- uniform sampler2D ribs; uniform vec2 ribCenter; uniform bool ribbed;
  uniform sampler2D coverMap,coverHalf,steepMap,lights;
  ${tinted ? "uniform sampler2D wayMap; uniform float zonesOn,densityOn;" : ""}
  uniform vec4 frame; uniform vec2 contour;
@@ -255,7 +281,7 @@ export function landscape(scene, pack, land, gl, sunDepth) {
   float line=clamp(abs(v.g)/${GAP}.-1.,0.,1.);
   return vec3((v.r+v.g*(1.-line)*${LEAN}.)/${31 * FOREST}.,vec2(max(-v.g,0.),max(v.g,0.))*line/${31 * LINE}.);
  }
- float hash(vec2 q){vec3 p=fract(vec3(q.xyx)*.1031);p+=dot(p,p.yzx+33.33);return fract((p.x+p.y)*p.z);}
+ ${near ? grainGLSL + ribsParsGLSL : ""}
  ` +
         swap(
           s.fragmentShader,
@@ -270,7 +296,6 @@ ${warns ? " vec3 steep=texture2D(steepMap,uv0).rgb*vec3(31./30.,1.,1.);\n vec2 d
  float elev=loc.y/${EXAGGERATION.toFixed(2)}+frame.y;
  // 0 at the resort base and 1 at its summit.
  float level=(elev-frame.z)/frame.w;
- float fleck=hash(floor(loc.xz/3.));
  float patchy=.05*sin(loc.x*.017+sin(loc.z*.027))+.035*cos(loc.z*.051+sin(loc.x*.04));
  bool night=styleId==3.;
  vec3 tone=mix(shade,snow,sun);
@@ -280,6 +305,7 @@ ${warns ? " vec3 steep=texture2D(steepMap,uv0).rgb*vec3(31./30.,1.,1.);\n vec2 d
      ? `
  // Snow shows between the trees of a glade. Dense woods hide it.
  float wood=mask.r,timber=smoothstep(.5,1.,wood)*treesOn;
+ float fleck=grain(loc.xz,length(vViewPosition)*abs(dFdx(vViewPosition.x/vViewPosition.z)));
  if(rainAmount>0.){
   float wet=clamp(.57+patchy*3.+fleck*.13,0.,1.);
   float gloss=pow(1.-abs(dot(normalize(vViewPosition),normal)),3.5);
@@ -299,6 +325,7 @@ ${warns ? " vec3 steep=texture2D(steepMap,uv0).rgb*vec3(31./30.,1.,1.);\n vec2 d
  if(night){
  tone+=smoothstep(.68,1.,sun)*vec3(.08,.1,.13)*(1.-timber);
  }
+${ribsGLSL}
  `
      : tree
        ? `
@@ -337,7 +364,6 @@ ${warns ? " if(max(danger.r,danger.g)>.09)discard;" : ""}
  // Lamps shine through haze and fog, so they come after both.
 ${nightRuns ? " if(night)tone=mix(tone,vec3(1.6,1.35,.81),texture2D(lights,uv0).r*trailsOn);" : ""}
  if(night)tone=mix(tone,vec3(1.65,.84,.33),mask.g);
-${ribsGLSL}
  // A light line with a dark casing, to stand out from snow and from forest. The
  // distance to it is in CSS pixels.
  float apart=abs(elev-contour.x)/max(fwidth(elev)*contour.y,.001);
@@ -416,7 +442,7 @@ ${ribsGLSL}
         item?.dispose();
     },
     detail(cam, focus, pushed) {
-      snow.focus(cam.position);
+      snow.focus(cam.position, focus);
       return stand.thin(cam.position, focus, pushed, cam);
     },
     groom: snow.update,
