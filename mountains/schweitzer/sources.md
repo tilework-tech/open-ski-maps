@@ -8,4 +8,4 @@
 - No quarry, landfill, industrial or military area, Superfund site or closed public land in PAD-US lies on the map. Two routes tagged as winter hikes, Screech Owl and Rolling Thunder, are left out because they are not ski routes.
 - [USGS 3DEP](https://www.usgs.gov/3d-elevation-program), public domain. ID_NorthernID_2019_D19 covers the whole map at 1 m.
 - Observations come from [Sandpoint](https://api.weather.gov/stations/KSZT), because the sensor on the mountain reports no clouds. The resort confirms [twilight skiing](https://www.schweitzer.com/things-to-do/activities/twilight-skiing) on some evenings. Lit runs follow OSM.
-- The [report](https://www.schweitzer.com/mountain-info/mountain-report) is read from the public [Mountain Powder directory](https://www.mtnpowder.com/feed/). Lifts marked “scheduled” have no status.
+- The [report](https://www.schweitzer.com/mountain-info/mountain-report) is read from the public [Mountain Powder directory](https://www.mtnpowder.com/feed/).

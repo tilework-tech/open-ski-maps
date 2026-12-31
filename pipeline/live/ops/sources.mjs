@@ -1989,7 +1989,7 @@ export const sources = [
     ].map((group) => ({
       ...group,
       name: ".gg-condition-label",
-      status: suffix("is-"),
+      status: suffix("is-", ".gg-condition-pill"),
     })),
     aliases: {
       "Handle Tow (Park Ave)": "Park Ave Tow",
@@ -2241,7 +2241,7 @@ export const sources = [
       {
         kind: "any",
         rows: "li:has(.trailStatus)",
-        status: attribute(".trailStatus", "class"),
+        status: suffix("", ".trailStatus"),
         clean: /(open|closed)$/i,
       },
     ],
@@ -2819,9 +2819,9 @@ export const sources = [
         kind: "any",
         rows: ".lift-box, .trail-box",
         name: "h4",
-        status: attribute(
+        status: suffix(
+          "status-",
           '[class*="status-"]:not(.w-condition-invisible)',
-          "class",
         ),
       },
     ],
@@ -3520,7 +3520,11 @@ export const sources = [
         kind: "trail",
         rows: ".tsr-report-app-trail-list-trail",
         name: "span:nth-child(2)",
-        status: suffix("tsr-report-app-icon-"),
+        // Terrain that takes a hike has an icon for that beside its status.
+        status: suffix(
+          "tsr-report-app-icon-",
+          '[class*="tsr-report-app-icon-"]:not(.tsr-report-app-icon-hike)',
+        ),
         groomed: ".tsr-report-app-icon-groomed",
       },
     ],
@@ -3884,7 +3888,9 @@ export const sources = [
             name: tidy(name.textContent),
             // Other rows give grooming or avalanche closures. The end of a closure
             // does not say that the run is open.
-            ...(isLift || status.open !== true ? status : { open: null }),
+            ...(isLift || status.open === false || status.said
+              ? status
+              : { open: null }),
           };
         }),
       );
@@ -4177,7 +4183,7 @@ export const sources = [
       kind,
       rows: `#${kind}s_tab .snow-dashboard__status`,
       name: ".snow-dashboard__status-name",
-      status: attribute(".circle-status", "class"),
+      status: suffix("", ".circle-status"),
       clean: /\s*\([A-Z]-Lift\)$/,
       groomed: kind === "trail" ? /\bGroomed/ : undefined,
     })),
@@ -4314,7 +4320,7 @@ export const sources = [
         kind: "lift",
         rows: ".flexible_statuts_list_row",
         name: ".-name",
-        status: attribute(".flexible_statuts_dot", "class"),
+        status: suffix("-", ".flexible_statuts_dot"),
       },
       {
         kind: "trail",
@@ -4342,7 +4348,7 @@ export const sources = [
         kind: "trail",
         rows: ".table-row",
         name: ".name",
-        status: suffix("slope-"),
+        status: suffix("slope-", '[class*="slope-"]:not(.slope-state)'),
         groomed: ".icon-damee",
       },
     ],
@@ -4356,9 +4362,9 @@ export const sources = [
         kind: "any",
         rows: ".m_TableInfoLiveElement_item",
         name: ".m_TableInfoLiveElement_title",
-        status: attribute(
+        status: suffix(
+          "a_LiveStatusIcon-",
           ".m_TableInfoLiveElement_header .a_LiveStatusIcon",
-          "class",
         ),
         clean: /\s*\(\w+\)$/,
         groomed: '.a_LiveStatusIcon-groom[title="Damée"]',
@@ -4419,7 +4425,7 @@ export const sources = [
         kind: "any",
         rows: "tr",
         name: cell(1),
-        status: attribute(cell(2), "class"),
+        status: suffix("", cell(2)),
       },
     ],
     snow: { base: "Base Depth", unit: "cm" },

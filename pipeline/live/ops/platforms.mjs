@@ -202,11 +202,21 @@ export function boyne(
   };
 }
 
-/** The status on the websites of Mountain Capital Partners, from a class. */
-export const mountainCapital = (row) =>
-  ["m-status-", "m-lift-status-", "m-terrain-status-"]
-    .map((prefix) => suffix(prefix)(row))
-    .find(Boolean);
+/** The badges of a row, without those with the color of its difficulty. */
+const mountainCapitalBadge = suffix(
+  "m-status-",
+  '[class*="m-status-"]:not([class*="blue"]):not([class*="green"]):not([class*="black"])',
+);
+/**
+ * The status on the websites of Mountain Capital Partners, from a class. A row that
+ * shows none can still name one, but that alone opens nothing.
+ */
+export const mountainCapital = (row) => {
+  const shown = mountainCapitalBadge(row);
+  if (shown) return shown;
+  const own = suffix("m-lift-status-")(row) || suffix("m-terrain-status-")(row);
+  return own === "open" ? "" : own;
+};
 
 /** Rows of a Markdown table, by the names of its columns. */
 function markdown(text) {
@@ -381,7 +391,7 @@ export const pgri = {
     ...group,
     rows: "tr",
     // The icon beside a closed run is a tick too, so only the class counts.
-    status: attribute('td[data-title="Status"]', "class"),
+    status: suffix("", 'td[data-title="Status"]'),
   })),
   snow: { base: "Current Base", fresh: "Last 24 hrs\\." },
 };

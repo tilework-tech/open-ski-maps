@@ -53,13 +53,18 @@ export const attribute = (selector, name) => (row) =>
     .filter((element) => element.matches(selector))
     .map((element) => element.getAttribute(name) ?? "")
     .join(" ");
-/** What follows a prefix in the classes of a row, such as "open" in "status-open". */
-export function suffix(prefix) {
-  const classes = attribute(`[class*="${prefix}"]`, "class");
+/**
+ * What follows a prefix in the classes of a row, such as "open" in "status-open".
+ * A selector says whose classes count. With "" as the prefix, these are all except
+ * those that the selector names.
+ */
+export function suffix(prefix, selector = `[class*="${prefix}"]`) {
+  const classes = attribute(selector, "class");
   return (row) =>
     classes(row)
       .split(/\s+/)
       .filter((name) => name.startsWith(prefix))
+      .filter((name) => !selector.includes("." + name))
       .map((name) => name.slice(prefix.length))
       .join(" ");
 }

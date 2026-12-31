@@ -3,6 +3,7 @@
 // one feature fits. Spelling differences need an alias that a person checked.
 import { joined, statusIn } from "./status.mjs";
 
+const isKnown = (status) => status !== "unknown";
 const ARTICLES = /^(?:the|la|le|les|l|a) /;
 const GENERIC = {
   lift: new Set(
@@ -172,8 +173,10 @@ export function matchFeatures(rows, { lifts, trails }, aliases = {}) {
     unmatched = [],
     isLift = new Set(lifts.map((f) => f.id));
   const claim = (features, row, name) => {
-    // A person joined it to a run, or it says itself that it is a section.
-    const part = name !== row.name || !!sectionOf(row.name).section;
+    // "Upper Bear", or "East Bear" when a person joined it to Bear.
+    const part =
+      !!sectionOf(row.name).section ||
+      (name !== row.name && plain(row.name).includes(plain(name)));
     for (const feature of features) {
       const exact = plain(feature.name) === plain(name);
       // Alpine and park rows can share a name and disagree on opening.
@@ -212,12 +215,19 @@ export function matchFeatures(rows, { lifts, trails }, aliases = {}) {
       const other = sectionOf(name);
       return other.section && other.whole === whole;
     });
-    const answer = joined(rows);
+    const answer = joined(rows),
+      bySection = [...Map.groupBy(parts, (part) => part.section).values()];
+    // Two rows of one section that disagree say nothing about the run.
+    const isSure = bySection.every(
+      (same) =>
+        new Set(same.map(({ row }) => statusIn(row)).filter(isKnown)).size < 2,
+    );
     if (
       features &&
       !isSplit &&
-      new Set(parts.map((part) => part.section)).size > 1 &&
-      statusIn(answer) !== "unknown" &&
+      isSure &&
+      bySection.length > 1 &&
+      isKnown(statusIn(answer)) &&
       !features.some(({ id }) => claims.has(id))
     )
       claim(

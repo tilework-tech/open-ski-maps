@@ -147,7 +147,7 @@ export const idaho = [
       ),
     aliases: {
       "Waltz (Easy Way Down)": "Waltz",
-      // The map has a blue and a green part under one name, so both must agree.
+      // The map has a blue and a green part under one name, so one of them alone makes it partly open.
       "Wildwood Way Blue": "Wildwood Way",
       "Wildwood Way Green": "Wildwood Way",
     },

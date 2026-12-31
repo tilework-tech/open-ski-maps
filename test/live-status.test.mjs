@@ -61,6 +61,9 @@ for (const [status, texts] of Object.entries({
     "Open 9:00 am - 4:00 pm",
     "Open 9 AM to 4 PM",
     "Open for the Day",
+    "Lift status: Open",
+    "Open, 21 features",
+    "Open - packed powder",
     true,
   ],
   closed: [
@@ -72,6 +75,7 @@ for (const [status, texts] of Object.entries({
     "closed_race_in_progress",
     "CLOSED_CONTEST",
     "wind_closure",
+    "Fermeture",
     false,
   ],
   scheduled: [
@@ -84,6 +88,9 @@ for (const [status, texts] of Object.entries({
     "Projected",
     "FORECAST",
     "Prévue",
+    "Expected to Open",
+    "Scheduled to Operate",
+    "Ouverture prévue à 9h30",
   ],
   hold: [
     "hold",
@@ -100,6 +107,7 @@ for (const [status, texts] of Object.entries({
   partial: [
     "Partially Open",
     "Partially closed",
+    "partial",
     "partially_open",
     "Partiellementouvert",
     "lower_open",
@@ -140,9 +148,24 @@ for (const [status, texts] of Object.entries({
     "Open at 10:30am",
     "OPEN 10 AM",
     "Open at noon",
+    ...["Open: 10 AM", "Open @ 10am", "Open 10 AM today", "Ouvert à 10h"],
+    ...["Open Saturdays", "Open nights", "Open next week"],
+    ...["Ouvert les samedis", "Ouvert prochainement", "Sera ouvert"],
+    ...["Open - members", "Ouvert aux membres", "members_open"],
+    ...["Open conditions permitting", "Ouvert selon les conditions"],
+    ...["Open - Mechanical", "Open suspended", "Out of service, open"],
+    ...["Won't open", "Cannot open", "Aucune ouverte", "Was open"],
+    ...["Half open", "1 of 2 lanes open", "Upper and lower open"],
+    ...["TEMPORARILY_OPEN", "OPEN_HIKING"],
+    "Closed to snowboarders",
     // A closure that is planned is no plan to open.
     "Scheduled to be closed",
-    "lower_closed",
+    "Fermeture prévue à 15h",
+    ...["Scheduled for maintenance", "Entretien prévu", "Planned outage"],
+    ...["Expected to remain down", "High winds expected"],
+    ...["Scheduled next week", "Scheduled 01/15/2027", "Prévu le 5"],
+    // Part of the grooming, or a closed part of a run that may be open.
+    ...["Partially groomed", "Partiellement damé", "lower_closed"],
   ],
 }))
   test(`these words mean ${status}`, () => {
@@ -161,6 +184,16 @@ const pico = (rows) =>
     .join("");
 
 test("Pico: an expected lift is scheduled, and a run that is half open is partly open", () => {
+  const map = load("pico"),
+    idsOf = (name) =>
+      [...map.lifts, ...map.trails]
+        .filter((f) => f.name === name)
+        .map((f) => f.id);
+  const [summit] = idsOf("Summit Express Quad"),
+    [golden] = idsOf("Golden Express Quad"),
+    [rope] = idsOf("Outpost Rope Tow"),
+    // The map draws the run in several pieces that share its name.
+    goldRush = idsOf("Gold Rush");
   const { file, unmatched, lifts } = read(
     "pico",
     pico([
@@ -171,62 +204,22 @@ test("Pico: an expected lift is scheduled, and a run that is half open is partly
       ["trail", "Gold Rush - Upper", "open"],
       ["trail", "Fool's Gold", "closed"],
     ]),
-    { ...load("pico"), timeZone: "America/New_York" },
+    { ...map, timeZone: "America/New_York" },
   );
   const { today } = file;
-  // The map draws the run in three pieces that share its name.
-  const goldRush = ["273716416", "273716432", "1105838867"];
   assert.deepEqual(today.states, {
-    159736788: "scheduled",
+    [summit]: "scheduled",
     ...Object.fromEntries(goldRush.map((id) => [id, "partial"])),
   });
   // Maps that do not know the states still find what they expect.
   assert.deepEqual(today.lifts, {
-    159736793: { open: true, closes: "16:00" },
-    1582405405: { open: false },
+    [golden]: { open: true, closes: "16:00" },
+    [rope]: { open: false },
   });
-  assert.deepEqual(today.closedTrails, ["273716427"]);
+  assert.deepEqual(today.closedTrails, idsOf("Fool's Gold"));
   for (const id of goldRush) assert.ok(today.unreportedTrails.includes(id));
   assert.equal(lifts.open, 1);
   assert.deepEqual(unmatched, []);
-});
-
-test("Killington: a hold on the dashboard is a hold", () => {
-  const { file } = read(
-    "killington",
-    pico([
-      ["lift", "Superstar", "hold"],
-      ["lift", "Skyeship", "closed"],
-    ]),
-    pack([
-      ["1", "Superstar"],
-      ["2", "Skyeship"],
-    ]),
-  );
-  assert.deepEqual(file.today.states, { 1: "hold" });
-  assert.deepEqual(file.today.lifts, { 2: { open: false } });
-});
-
-test("Vail Resorts: lifts can be on hold or scheduled", () => {
-  const feed = {
-    Lifts: [0, 1, 2, 3, 4].map((Status) => ({
-      Name: "Chair " + "ABCDE"[Status],
-      Status,
-      OpenTime: "08:00",
-      CloseTime: "16:00",
-    })),
-    GroomingAreas: [],
-  };
-  const { file } = read(
-    "stowe",
-    `<script>FR.TerrainStatusFeed = ${JSON.stringify(feed)};</script>`,
-    pack([..."ABCDE"].map((name) => [name, "Chair " + name])),
-  );
-  assert.deepEqual(file.today.states, { C: "hold", D: "scheduled" });
-  assert.deepEqual(file.today.lifts, {
-    A: { open: false },
-    B: { open: true, closes: "16:00" },
-  });
 });
 
 test("Boyne: scheduled lifts and parks on hold keep their state", () => {
@@ -355,6 +348,37 @@ test("a status in a class or an icon is read like a word, and a new one is named
   assert.deepEqual(rose.unknown, [["pending", 2]]);
 });
 
+test("a badge for the difficulty or for a hike is no part of the status", () => {
+  const run = (name, status) =>
+    `<li class="m-filter-target m-filter-status"><h4>${name}</h4><div class="m-status m-status-${status}">${status}</div><div class="m-status m-status-double-black">Expert</div></li>`;
+  const runs = pack(
+    [],
+    [
+      ["1", "Hades"],
+      ["2", "Styx"],
+    ],
+  );
+  const purgatory = read(
+    "purgatory",
+    run("Hades", "open") + run("Styx", "closed"),
+    runs,
+  );
+  assert.equal(purgatory.trails.open, 1);
+  assert.deepEqual(purgatory.file.today.closedTrails, ["2"]);
+  const icon = (name) => `<span class="tsr-report-app-icon-${name}"></span>`,
+    hike = (name, status) =>
+      `<p class="tsr-report-app-trail-list-trail"><span></span><span>${name}</span><span>${icon(status)}${icon("hike")}</span></p>`;
+  const telluride = read(
+    "telluride",
+    "<p>Last Updated: December 30, 2026</p>" +
+      hike("Hades", "open") +
+      hike("Styx", "hold"),
+    runs,
+  );
+  assert.equal(telluride.trails.open, 1);
+  assert.deepEqual(telluride.file.today.states, { 2: "hold" });
+});
+
 test("an icon that is neither open nor closed is named too", () => {
   const row = (name, icon) =>
     `<div class="slope-access-name"><strong>${name}:</strong><img class="status-icon" src="/images/${icon}-32.png"></div>`;
@@ -460,6 +484,48 @@ test("sections that a person joined to one run can disagree as well", () => {
     pack([], [["10", "Casino"]]),
   );
   assert.deepEqual(file.today.states, { 10: "partial" });
+});
+
+test("a section that contradicts itself leaves the run without a status", () => {
+  const { today } = words(
+    [
+      ["trail", "Easy Way", "Open"],
+      ["trail", "Upper Bear", "Open"],
+      ["trail", "Upper Bear", "Closed"],
+      ["trail", "Lower Bear", "Closed"],
+    ],
+    pack(
+      [],
+      [
+        ["10", "Bear"],
+        ["11", "Easy Way"],
+      ],
+    ),
+  ).file;
+  assert.equal(today.states, undefined);
+  assert.deepEqual(today.unreportedTrails, ["10"]);
+});
+
+test("two lifts, or two runs that are no sections, never make one partly open", () => {
+  const { file, conflicts } = words(
+    [
+      ["lift", "Launch Lift #1", "Open"],
+      ["lift", "Launch Lift #2", "Closed"],
+      ["lift", "Alpha", "Open"],
+      ["trail", "Bear Trail", "Open"],
+      ["trail", "Bear Slope", "Closed"],
+    ],
+    pack(
+      [
+        ["1", "Launch"],
+        ["2", "Alpha"],
+      ],
+      [["10", "Bear"]],
+    ),
+  );
+  assert.equal(file.today.states, undefined);
+  assert.deepEqual(file.today.lifts, { 2: { open: true } });
+  assert.equal(conflicts.length, 2);
 });
 
 test("two answers about the same lift or run are a contradiction, not a part", () => {

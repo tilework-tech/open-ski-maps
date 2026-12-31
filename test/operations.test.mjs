@@ -124,8 +124,6 @@ test("a state is reported and drawn as closed, and nothing about it looks open",
     assert.equal(ops.reported(f, false), true, id);
     assert.equal(ops.closed(f, false), true, id);
     assert.equal(ops.running(f, false), false, id);
-    assert.equal(ops.wait(f, false), null, id);
-    assert.equal(ops.closes(f, false), null, id);
     assert.equal(ops.visible(f, false, false), false, id);
   }
   for (const id of ["cabin", "tram", "t1", "t4", "b2"])

@@ -2398,6 +2398,9 @@ for (const size of ["desktop", "phone"])
       assert.match(await select("tram"), /Closed/);
       assert.match(await select("t1"), /Status not reported/);
       assert.match(await select("cabin"), /Open/);
+      // Nobody closed it, so the button does not say so.
+      assert.match(await select("t3"), /Show this run/);
+      assert.match(await select("t2"), /Show closed runs/);
       // The numbers count neither as open, and call neither of them missing.
       const panel = (await ui.$("#conditions").textContent()).replace(
         /\s+/g,

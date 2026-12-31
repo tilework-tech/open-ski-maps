@@ -314,7 +314,7 @@ test("Discovery's headings report the lifts, two in one line where it does so", 
     "Silver Chief": true,
   });
 });
-test("a plan or a condition beside a lift at Discovery is no status", () => {
+test("a plan or a condition beside a lift at Discovery does not open it", () => {
   const lift = (status) =>
     read("discovery", discovery("December 30, 2026", status)).lifts.Jubilee;
   assert.equal(lift("OPEN"), true);

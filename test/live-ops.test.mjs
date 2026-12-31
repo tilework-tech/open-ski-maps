@@ -865,7 +865,6 @@ test("Sunshine Village's rows give status, grooming and hours, with no hours or 
       open: true,
       hours: "9:30am-4:30pm",
     },
-    // Standby is not a status.
     { kind: "lift", name: "Bravo", open: null, state: "hold" },
     { kind: "trail", name: "Charlie", open: true, groomed: true },
     { kind: "trail", name: "Delta", open: false, groomed: false },
@@ -2254,7 +2253,7 @@ function shown(slug, html, { lifts = [], trails = [], timeZone }) {
   };
 }
 
-test("Grouse Mountain leaves lifts on standby and partly open runs unreported and keeps parks apart", () => {
+test("Grouse Mountain opens neither a lift on standby nor a partly open run, and keeps parks apart", () => {
   const row = (name, status, extra = "", note = "") =>
     `<li><span><span class='runs-blue'></span>
     ${name}${extra}</span><span><div class='note'>${note}</div></span>

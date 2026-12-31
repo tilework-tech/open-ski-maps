@@ -36,7 +36,8 @@ At 17:00 UTC every day, a schedule starts the same function to read every wired 
   "today": {
     "lifts": { "204726132": { "open": true, "wait_min": 10, "closes": "16:00" } },
     "closedTrails": ["255900833"],
-    "unreportedTrails": ["255901786"],
+    "unreportedTrails": ["255901786", "255901787"],
+    "states": { "204726133": "scheduled", "255901787": "partial" },
     "groomedTrails": ["255900834"],
     "openParks": ["255900835"],
     "parkCounts": { "255900835": { "jumps": 3, "jibs": 7 } },
@@ -61,13 +62,15 @@ At 17:00 UTC every day, a schedule starts the same function to read every wired 
 
 The function never answers 403 or 404, because the distribution replaces those with a page of the site.
 
-- **IDs:** the keys are feature IDs from the map. A lift that is missing, or a trail in `unreportedTrails`, has no status. The map draws it as closed, and its card says that the status is not reported. A source that lists only lifts therefore hides every run. Words such as "on hold", "scheduled" and "open Friday" are not a status either, so most lifts have none before opening time. Hoodoo and Mt Seymour list hours for their lifts. Hours are a plan, so there only "Closed" counts. For a report with day and night columns, the answer holds the day.
+- **IDs:** the keys are feature IDs from the map. A lift that is missing, or a trail in `unreportedTrails`, is not known to be open or closed. The map draws it as closed. Unless it is in `states`, its card says that the status is not reported. A source that lists only lifts therefore hides every run. For a report with day and night columns, the answer holds the day.
+- **`states`** is there only when the report calls a lift, trail or park `scheduled` (expected to open), `hold` (on hold, on standby or delayed) or `partial` (partly open). Such a lift is not in `lifts`, and such a trail stays in `unreportedTrails`, so saved maps and older clients still work. The map draws both as closed and never counts them as open. The card and the search say "Scheduled to open", "On hold" or "Partly open". Snapshots of the previous day can have the field too.
+- **`open` is strict.** It means open now, for everybody and in full, and every word beside it must be understood, or there is no status. A plan for another day, a start time or a limit gives no status, as in "Open Friday", "Open Weekends", "Open at 10:30", "Limited Open" and "experts only". "Delayed Open" and "Open on standby" are `hold`. [status.mjs](../pipeline/live/ops/status.mjs) alone decides what the words mean, for every source.
 - **`openParks`** lists mapped trail IDs with an explicit open park or pipe report. A park needs a matching name or reviewed alias in a park row. An open alpine trail with the same name cannot open the park. Closed and unreported parks use the usual trail lists. Older snapshots without this field cannot establish an opening.
 - **`parkCounts`** gives optional counts by park ID. Mountain Powder supplies a `total` per park. Its default zero also appears on runs without a report, so only positive totals are shown. Boyne reports open `jumps` and `jibs`, including explicit zeroes. The map can also read `rails`, `halfpipes` and `superpipes` when supplied. A missing field is unknown. Resort-wide totals, park size labels, illustrative models and community pins never supply a count.
-- **Runs in sections:** where the map keeps a run whole and the report splits it, the run has a status only when all its sections share one, and the map has none of those sections by itself. Revelstoke repeats run names by elevation band. Conflicting or unknown openings leave the run unreported. Every band must report grooming for the run to count as groomed. When aliases match rows with different names to one run, as at Tamarack, the openings must also agree, and every row must be groomed for the run to count as groomed.
+- **Runs in sections:** where the map keeps a run whole and the report splits it, the run takes the status that all its sections share. It is `partial` when one section is open, or partly open, and another is known not to be. Any other mix gives no status. This applies only if the map has none of those sections by itself. The elevation bands at Revelstoke and rows that aliases join to one run, as at Tamarack, follow the same rule. All parts must be groomed for the run to count as groomed. Elsewhere, rows with the same name that contradict each other give no status. Rows with different names that aliases join to one lift must all agree.
 - **`reportedOn`** is the date that the report gives. Many sources give none, and the map then says "undated report". So does Eaglecrest, whose only date is that of the weather table. Sundance also dates only its weather. Alta dates its weather and its lifts separately, so the newest `updated_at` of a lift or run is the date. A page left over from last season would look the same, so compare undated sources with the resort's home page before the season starts.
 - **An "Updated" time can be the time of the visit.** Homewood's page prints the current time there, so an old report would always look fresh. Before you use such a time as the report date, fetch the page twice, some minutes apart. If the time follows the clock, leave the source undated.
-- **`groomedTrails`** is missing when the report marks no run as groomed, because many reports leave grooming out. Grooming is separate from opening. Skibowl lists its groomed runs but never says which runs are open, so those runs are in both `groomedTrails` and `unreportedTrails`. The map shows such runs only with Highlight groomed runs or All trail lines on. Alta's `status` can say "Groomed" for a run that has not opened, so only its `open` field counts. Beaver Mountain gives each run one mark and counts groomed runs as open.
+- **`groomedTrails`** is missing when the report marks no run as groomed, because many reports leave grooming out. Grooming is separate from opening. Skibowl lists its groomed runs but never says which runs are open, so those runs are in both `groomedTrails` and `unreportedTrails`. The map shows such runs only with Highlight groomed runs or All trail lines on. Alta's `status` can say "Groomed" for a run that has not opened, so only its `open` field counts. Revelstoke and Mt. Ashland can write "Groomed" in place of a status. That does not open a run, because neither resort publishes a count of open runs that could show it does (checked 31 December 2026). Beaver Mountain gives each run one mark and counts groomed runs as open.
 - **`wait_min`** is the wait in minutes that the resort reports. It is there only for an open lift, and only from 0 to 240. Only the pages of Vail Resorts give one. The map never estimates a wait.
 - **`closes`** is the time today when the resort closes the lift, such as `16:00`, in 24-hour time at the resort. It is there only for an open lift, and only when the report gives the hours of that lift. `00:00` to `02:00` are after midnight. History that was saved before this field existed does not have it. [Closing times](#closing-times) lists what counts.
 - **`openAcres` and `totalAcres`** are the resort's own numbers. Many reports give none, and the map and the [summary](#summary) then use an estimate, marked ≈ on the site. Zero open acres beside an open run count as not filled in.
@@ -86,7 +89,7 @@ The function never answers 403 or 404, because the distribution replaces those w
 
 [Four resorts of the Midwest](../pipeline/live/ops/midwest.mjs) have a reader in one file:
 
-- **Lutsen Mountains and Granite Peak** share a system with one icon for each lift and run. "Projected", "On Hold" and an icon with only a number are not a status. Granite Peak lists some runs under two lifts, and both rows must agree. Only the words on their pages have a date, and the time beside the snow follows the clock, so both reports are undated.
+- **Lutsen Mountains and Granite Peak** share a system with one icon for each lift and run. "Projected" means scheduled. An icon with only a number is not a status. Granite Peak lists some runs under two lifts, and both rows must agree. Only the words on their pages have a date, and the time beside the snow follows the clock, so both reports are undated.
 - **Terry Peak:** lifts and runs can share a name, so each comes from its own section of the page.
 - **Welch Village:** the report lists runs and parks, but no lifts. The day beside the list counts, not the one above the words.
 
@@ -94,7 +97,7 @@ The function never answers 403 or 404, because the distribution replaces those w
 
 - **Bogus Basin:** the page holds the status of every lift and run as data for its own scripts. Runs groomed that morning or the evening before count as groomed. A mark for the last 48 hours does not.
 - **Tamarack:** lifts, runs and snow each have a date, and each lift has its hours. The report is as old as the older of its lift and run lists, and snow that is older than them is left out, as at Bogus Basin and Silver Mountain. Nordic trails share names with runs, so only the downhill list counts.
-- **Silver Mountain:** the report splits runs that the map keeps whole. All parts must share a status, and all must be groomed for the run to count as groomed.
+- **Silver Mountain:** the report splits runs that the map keeps whole. They follow the rule for [runs in sections](#response).
 
 Schweitzer comes from the public directory of Mountain Powder. Its cross-country trails are an area of their own there and are left out.
 
@@ -102,7 +105,7 @@ Schweitzer comes from the public directory of Mountain Powder. Its cross-country
 
 - **Taos:** robots.txt disallows `/api/`. The reader takes the report from the data that the weather page streams to its own scripts. Both morning and night grooming count.
 - **Ski Santa Fe:** lifts, trails and the state of the mountain come from three lists. If the mountain is closed, every lift and run counts as closed. Without that state there is no status, because a lift can keep “Open” from last season. “Groomed Today” stays for weeks, so grooming is left out.
-- **Sections:** Arizona Snowbowl, Sunrise and others split some runs that the map draws whole, such as Casino and Upper Casino. `sections` in the source joins them. If the sections disagree, the run has no status.
+- **Sections:** Arizona Snowbowl, Sunrise and others split some runs that the map draws whole, such as Casino and Upper Casino. `sections` in the source joins them. The run is partly open when only some of its sections are.
 - **Ski Apache:** the page shows the last report until the next one is posted, with its date. The usual limit of two days applies.
 - **Angel Fire:** the time on the page belongs to the snow report and has no date, so the report counts as undated.
 
@@ -136,7 +139,7 @@ Reports stay out of this repository and out of its licenses.
 }
 ```
 
-- **A missing field was not reported.** The totals count the mapped trails and lifts that the report covers, not all that are mapped.
+- **A missing field was not reported.** The totals count the mapped trails and lifts that the report covers, not all that are mapped. They include those that are scheduled, on hold or partly open, which never count as open.
 - **Rows follow the [rules of the map](../engine/operations.js).** A resort is missing when its last status is 12 hours old or from another day at the resort. `validUntil` is that moment, for a page that stays open.
 - **Acres** are the resort's own, or an estimate with `acresEstimated`. The estimate adds up the ground under the runs that are reported open. Without an open run there is none.
 - **A request never reads a resort.** The function updates `ops-history/summary.json` whenever it reads one, and rebuilds a missing file from today's snapshots. If the daily visit cannot save the summary, it fails and Lambda repeats it, without reading the resorts again.
@@ -157,7 +160,7 @@ Reports stay out of this repository and out of its licenses.
 
 - **Only the hours of the lift itself count.** Hours of the resort, of the ticket window or of "all lifts", and sentences about the day, give no closing time. White Pass counts only for the chairs that it names.
 - **Two sources that disagree give none.** Some Boyne lifts have a comment such as "8AM-3:30PM" beside another `closeTime`.
-- **Planned hours are not a status.** Hoodoo, Mt Seymour, Mt. Spokane and Mt. Ashland write hours in place of "Open", so their lifts have neither. Jackson Hole gives only opening times.
+- **Planned hours are not a status.** Hoodoo, Mt Seymour, Mt. Spokane and Mt. Ashland write hours in place of "Open", so their lifts have neither. Hours alone do not make a lift `scheduled` either. Jackson Hole gives only opening times.
 - **A closing time is a plan.** A report can still say "Open" after it, because some resorts change the status later or not at all.
 
 The shared systems of Vail Resorts, Boyne, Mountain Powder (Alterra), Killington, Mountain Capital, Sun Valley and Snowbasin, the PGRI and SnowReport widgets, and the tables for programs all have hours. So do about twenty reports of single resorts. To add them to a source, give `hours` in a group or return it from `read`. [Tests](../test/closing-times.test.mjs) hold an example of each.
@@ -166,7 +169,7 @@ The shared systems of Vail Resorts, Boyne, Mountain Powder (Alterra), Killington
 
 ```sh
 npm run live:ops                                   # every wired source, into .cache/live/ops
-npm run live:ops -- --only burke,cannon --names    # some mountains, with the names that did not match
+npm run live:ops -- --only burke,cannon --names    # some mountains, with unmatched names and unknown status words
 npm run live:ops -- --out dist/live/ops            # into a build, to try it with npm run preview
 ```
 
@@ -175,7 +178,7 @@ A run reads each page once and writes `<slug>.json` for each mountain, and `inde
 - robots.txt disallows the page, or the server refuses robots.txt
 - the page redirects to another website, or is a bot challenge
 - the report has a date and is more than two days old. A source can set a stricter limit with `oldest`. Hoodoo’s report counts only on its own day, because the resort closes on some weekdays
-- the page has no status, or too few of its names match the map
+- the page has no status, or too few of its names match the map. The error "No status on the page" names the most frequent words that [status.mjs](../pipeline/live/ops/status.mjs) does not know
 
 ## Rules for sources
 
@@ -195,9 +198,10 @@ Add its slug to [opt-out.mjs](../pipeline/live/ops/opt-out.mjs), with the date. 
 
 1. Add the verdict to [providers.json](../pipeline/live/ops/providers.json).
 2. Add the page to [sources.mjs](../pipeline/live/ops/sources.mjs). Most need only selectors. [platforms.mjs](../pipeline/live/ops/platforms.mjs) has the systems that several resorts share, such as those of Vail Resorts and Boyne. For shared Boyne reports, `area` selects a single area and its base snow by exact name. Summit uses `without` to exclude Alpental and all its snow stations. Both maps omit resort-wide acres.
+   - Hand the raw words of a status to [status.mjs](../pipeline/live/ops/status.mjs), and never interpret them in the source. In a group, `status` is a selector, or a function when the words are in a class, an attribute or the name of a picture: `suffix`, `attribute` and `picture` in [read.mjs](../pipeline/live/ops/read.mjs). For signs that are no words, such as a tick and a cross, give `open` and `closed` selectors, and `mark` to name any other sign. A `read` function uses `told`, `ticked` for signs, and `joined` for sections.
    - If the page with the status has no date, use a dated report as the `url` and read the status page through `also`. An old report then stops both, as for White Pass.
    - If you join two dated pages, use the second only when both have the same date, as for 49° North.
-3. Run it with `--only <slug> --names`. Check the lift and trail counts separately against the report. Review unmatched names and conflicting rows. When checking several resorts, read the final refresh count. The command can succeed with only one resort refreshed, and a failed source can leave an older file in place.
+3. Run it with `--only <slug> --names`. Check the lift and trail counts separately against the report. Review unmatched names and conflicting rows. Check the unknown status words too. Add a word to [status.mjs](../pipeline/live/ops/status.mjs) only when its meaning is clear, with a case in the [tests](../test/live-status.test.mjs). When checking several resorts, read the final refresh count. The command can succeed with only one resort refreshed, and a failed source can leave an older file in place.
 4. Add an alias only when the page or the map proves that two names are one feature. Without proof, leave the name unmatched.
 5. Run `node pipeline/live/ops/coverage.mjs` to update the tables below and `liveOps` in [mountains/index.json](../mountains/index.json), which marks the mountain "Live data" in the explorer's table. A test fails when either is out of date.
 6. After merge, verify the [deploy workflow](../.github/workflows/deploy.yml) publishes both the site and the live status function. Check the response at `/api/ops/<slug>`. A website can answer your computer and still refuse the function, as Lost Trail does. If the function keeps getting a refusal, set the provider to `blocked`.
