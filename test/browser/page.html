@@ -26,9 +26,15 @@
     <script type="module">
       import * as THREE from "three";
       import { mountSkiMap } from "/engine/index.js";
-      import { resort } from "/test/fixtures/resort.mjs";
+      import { alpine, resort } from "/test/fixtures/resort.mjs";
       import { createGroup } from "/web/src/group.ts";
-      Object.assign(window, { THREE, mountSkiMap, resort, createGroup });
+      Object.assign(window, {
+        THREE,
+        mountSkiMap,
+        resort,
+        alpine,
+        createGroup,
+      });
     </script>
   </body>
 </html>

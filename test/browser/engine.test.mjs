@@ -3776,6 +3776,207 @@ for (const size of ["desktop", "phone"]) {
   });
 }
 
+/** The labels that a visitor can see now, as one line each. */
+const labels = (ui) =>
+  ui
+    .$("#labels")
+    .evaluate((el) =>
+      [...el.children]
+        .filter((label) => label.checkVisibility({ visibilityProperty: true }))
+        .map((label) => label.textContent.trim()),
+    );
+const mountAlpine = (ui, options, limit) =>
+  ui.page.evaluate(
+    async ([options, limit]) => {
+      window.map = mountSkiMap(
+        document.querySelector("#host"),
+        alpine(limit),
+        options,
+      );
+      await map.ready;
+    },
+    [options, limit],
+  );
+const words = async (locator) =>
+  (await locator.innerText()).replace(/\s+/g, " ").trim();
+
+for (const size of ["desktop", "phone", "relief"])
+  test(`the map gives the altitude of its summit and treeline on ${size}`, async (t) => {
+    const ui = await openPage(t, sizes[size]),
+      { page, $ } = ui;
+    await mountAlpine(ui, sizes[size].options);
+    // The label uses the shape of its text, so compare without case.
+    const seen = await labels(ui);
+    assert.ok(seen.includes("Testberg · 2,789 ft"), seen.join(" | "));
+
+    await expandReport(ui);
+    assert.match(
+      await words($("#conditions")),
+      /Peak 2,789 ft Treeline ≈ ?2,300 ft/i,
+    );
+    await ui.shot("altitude panel " + size);
+
+    await ui.find("Testberg");
+    const card = await words($("#feature"));
+    assert.match(card, /summit ?\/ ?2,789 ft Testberg/i);
+    assert.match(card, /highest/i);
+    // On a phone the card takes the place of the readout.
+    if (size !== "phone")
+      assert.match(await words($("output")), /Elevation 2,789 ft/i);
+    assert.deepEqual(ui.errors, []);
+  });
+
+test("the label of a summit at the edge of a phone moves aside to stay on the screen", async (t) => {
+  const ui = await openPage(t, sizes.phone);
+  await ui.page.evaluate(async () => {
+    const raw = alpine();
+    raw.mountain.name = "Testberg Mountain Resort";
+    raw.mountain.cameras[0] = {
+      name: "Overview",
+      target: [900, 0],
+      eye: [0, 2600, 2600],
+    };
+    window.map = mountSkiMap(document.querySelector("#host"), raw);
+    await map.ready;
+  });
+  const name = "Testberg Mountain Resort · 2,789 ft";
+  assert.ok((await labels(ui)).includes(name), "it shows");
+  const box = await ui
+      .$("#labels .peak")
+      .filter({ hasText: name })
+      .boundingBox(),
+    // Its stem still stands on the summit, near the left edge.
+    stem = await ui
+      .$("#labels .peak")
+      .filter({ hasText: name })
+      .evaluate((el) => parseFloat(getComputedStyle(el, "::after").left));
+  assert.ok(box.x >= 0 && box.x + box.width <= sizes.phone.width);
+  assert.ok(stem < box.width / 2 - 10, `the stem is ${stem} px along it`);
+  assert.deepEqual(ui.errors, []);
+});
+
+test("a hill with trees to its top says so and offers no treeline to draw", async (t) => {
+  const ui = await openPage(t, sizes.desktop);
+  await ui.page.clock.setFixedTime(Date.UTC(2026, 11, 27, 17));
+  await ui.mount(null);
+  await expandReport(ui);
+  assert.match(await words(ui.$("#conditions")), /Below treeline/i);
+  await ui.click("Layers");
+  assert.equal(
+    await ui.page.getByRole("switch", { name: /treeline/i }).isVisible(),
+    false,
+  );
+  // A host cannot switch on what is not there either.
+  await ui.click("Layers");
+  await ui.set({});
+  await ui.frames();
+  const plain = await ui.shot("no treeline");
+  await ui.set({ layers: { treeline: true } });
+  await ui.frames();
+  assert.ok(changed(plain, await ui.shot("no treeline asked")) < 30);
+  assert.deepEqual(ui.errors, []);
+});
+
+test("a map with too few trees claims no treeline", async (t) => {
+  const ui = await openPage(t, sizes.desktop);
+  await mountAlpine(ui, {}, 0);
+  await expandReport(ui);
+  const text = await words(ui.$("#conditions"));
+  assert.match(text, /Peak 2,789 ft/i);
+  assert.doesNotMatch(text, /treeline/i);
+  assert.deepEqual(ui.errors, []);
+});
+
+for (const size of ["desktop", "phone", "relief"])
+  test(`the treeline is drawn only when asked, at its own height, on ${size}`, async (t) => {
+    const ui = await openPage(t, sizes[size]),
+      { page, $ } = ui;
+    await page.clock.setFixedTime(Date.UTC(2026, 11, 27, 17));
+    await mountAlpine(ui, {
+      ...sizes[size].options,
+      layers: { lifts: false, trails: false, places: false, water: false },
+    });
+    await ui.set({ time: "Midday", weather: "Clear" });
+    // Straight down, no slope hides another and the whole ring is in view.
+    await page.evaluate(() => map.camera("Top-Down"));
+    await ui.frames();
+    const choice = page.getByRole("switch", { name: /^Treeline/ });
+    const layers = async (use) => {
+      await ui.click("Layers");
+      await use();
+      await ui.click("Layers");
+      // The button fades out of its pressed look.
+      await page.waitForTimeout(300);
+      await ui.frames();
+    };
+    const toggle = () => layers(() => choice.click());
+    await layers(async () => assert.equal(await choice.isChecked(), false));
+    const plain = await ui.shot("treeline off " + size);
+    await toggle();
+    const drawn = await ui.shot("treeline on " + size);
+    await toggle();
+    assert.ok(
+      changed(plain, await ui.shot("treeline off again " + size)) < 30,
+      "nothing of it stays",
+    );
+    await toggle();
+    const ratio = plain.width / sizes[size].width,
+      line = [];
+    for (let i = 0; i < plain.data.length; i += 4)
+      if (Math.abs(plain.data[i] - drawn.data[i]) > 40) {
+        const k = i / 4;
+        line.push([
+          (k % plain.width) / ratio,
+          Math.floor(k / plain.width) / ratio,
+        ]);
+      }
+    assert.ok(line.length > 150, line.length + " pixels of line");
+    assert.ok(line.length < 0.03 * plain.width * plain.height, "it is thin");
+
+    // The readout under some of its points gives the height that the panel gives.
+    const heights = [];
+    for (let i = 1; i < 8; i++) {
+      const [x, y] = line[Math.floor((line.length * i) / 8)];
+      const clear = await page.evaluate(
+        ([x, y]) =>
+          document
+            .querySelector("#host")
+            .firstElementChild.shadowRoot.elementFromPoint(x, y)?.id === "map",
+        [x, y],
+      );
+      if (!clear) continue;
+      await page.mouse.click(x, y);
+      const text = await words($("output"));
+      heights.push(+text.match(/Elevation ([\d,]+) ft/i)[1].replace(",", ""));
+      await page.keyboard.press("Escape");
+      await $("#feature").waitFor({ state: "hidden" });
+      // A second click soon after would count as a double click.
+      await page.waitForTimeout(400);
+    }
+    assert.ok(heights.length >= 3, "the line is where a visitor can point");
+    for (const feet of heights)
+      assert.ok(Math.abs(feet - 2300) < 60, heights.join(", "));
+    assert.deepEqual(ui.errors, []);
+  });
+
+for (const [width, height, least] of [
+  [390, 844, 82],
+  [360, 640, 75],
+])
+  test(`altitudes leave a ${width}×${height} phone its mountain`, async (t) => {
+    const ui = await openPage(t, { width, height, touch: true, dpr: 3 });
+    await mountAlpine(ui, { layers: { treeline: true } });
+    await ui.frames();
+    await ui.shot(`altitudes ${width}`);
+    const { open, problems } = await layout(ui.page);
+    assert.deepEqual(problems, []);
+    assert.ok(open >= least, `${open}% is open`);
+    assert.ok((await labels(ui)).includes("Testberg · 2,789 ft"));
+    await expandReport(ui);
+    assert.deepEqual((await layout(ui.page)).problems, []);
+    assert.deepEqual(ui.errors, []);
+  });
+
 test("a dense stand draws each tree exactly once through bough transitions", async (t) => {
   const ui = await openPage(t, sizes.desktop);
   const views = await ui.page.evaluate(async () => {

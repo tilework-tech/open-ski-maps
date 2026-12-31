@@ -114,7 +114,18 @@
     "a dense stand draws each tree exactly once through bough transitions": 2,
     "Tree density leaves a cut run bare and lightens a glade on desktop": 11,
     "Tree density leaves a cut run bare and lightens a glade on phone": 5,
-    "Tree density leaves a cut run bare and lightens a glade on relief": 3
+    "Tree density leaves a cut run bare and lightens a glade on relief": 3,
+    "the map gives the altitude of its summit and treeline on desktop": 5,
+    "the treeline is drawn only when asked, at its own height, on desktop": 9,
+    "the map gives the altitude of its summit and treeline on phone": 3,
+    "the treeline is drawn only when asked, at its own height, on phone": 7,
+    "the map gives the altitude of its summit and treeline on relief": 2,
+    "the treeline is drawn only when asked, at its own height, on relief": 6,
+    "the label of a summit at the edge of a phone moves aside to stay on the screen": 2,
+    "a hill with trees to its top says so and offers no treeline to draw": 4,
+    "a map with too few trees claims no treeline": 2,
+    "altitudes leave a 390×844 phone its mountain": 4,
+    "altitudes leave a 360×640 phone its mountain": 4
   },
   "group.test.mjs": {
     "two friends find each other through a link, on a computer and a phone": 47,
@@ -167,6 +178,7 @@
     "a map can leave before its first frame": 6,
     "opening a mountain sends a single copy of each grid to workers": 1,
     "close lift trips pause, resume and leave no graphics objects after switching": 76,
-    "an open lift shows moving passengers and ambient visitors without a reported wait": 12
+    "an open lift shows moving passengers and ambient visitors without a reported wait": 12,
+    "drawing the treeline costs no texture, buffer or shader": 8
   }
 }

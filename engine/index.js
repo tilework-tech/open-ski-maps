@@ -4,6 +4,7 @@ import { fetchForecast, forecastAt } from "./avalanche.js";
 import { preparer } from "./background.js";
 import { conditions as weatherFor } from "./conditions.js";
 import { forecastCard } from "./forecast-card.js";
+import { feet } from "./geometry.js";
 import { hud } from "./hud.js";
 import { icon } from "./icons.js";
 import { inspection } from "./inspect.js";
@@ -33,6 +34,7 @@ import { weatherReport } from "./report.js";
 import { software } from "./software.js";
 import { maskFormat } from "./terrain.js";
 import { MARKS, timeline } from "./timeline.js";
+import { treeline } from "./treeline.js";
 import { createUi } from "./ui.js";
 import { roomy, world } from "./world.js";
 
@@ -55,6 +57,7 @@ const layerNames = {
   lifts: "Lifts",
   trees: "Tree Cover",
   steepness: "Steepness Warning",
+  treeline: "Treeline",
   places: "Lodges/POIs",
   water: "Rivers",
   weather: "Weather",
@@ -66,6 +69,7 @@ const defaults = {
   lifts: true,
   trees: true,
   steepness: false,
+  treeline: false,
   places: true,
   water: true,
   weather: true,
@@ -78,6 +82,9 @@ const defaults = {
   // There can be hundreds, so they wait until somebody asks for them.
   tracks: false,
 };
+
+/** Where the label of the summit may stand, from its middle to either end. */
+const SLIDES = [0, 0.25, -0.25, 0.5, -0.5, 0.75, -0.75, 1, -1];
 
 /** How long live weather and avalanche forecasts stand before the next look. */
 const REFRESH = 900000;
@@ -259,6 +266,8 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
     offered: mountain.backcountry?.available ?? true,
     /** Whether only groomed runs stand out now. */
     spotlight: false,
+    /** The height where the forest ends, in meters, on a map that has one. */
+    treeline: null,
     /** Whether a part of the Backcountry view shows now. */
     shows: (part) => state.layers.backcountry && state.layers[part],
   };
@@ -495,29 +504,42 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
   ui.fadeEdges($("#areas .chips"));
   $("#areas").hidden = !areas.length;
 
-  // Labels
-  const patrol = pack.places.filter((p) => p.kind === "patrol" && p.lodge),
-    peaks = pack.places.filter((p) => p.kind === "peak"),
-    spots = [
+  // Labels. They wait for the terrain, which tells how high the peaks are.
+  let markers = [],
+    pins = [],
+    styles = [],
+    // Which labels go first when they compete for space.
+    priority = [];
+  function buildLabels() {
+    const patrol = pack.places.filter((p) => p.kind === "patrol" && p.lodge),
+      // The summit comes first, and then the others by height.
+      peaks = pack.places
+        .filter((p) => p.kind === "peak")
+        .sort(
+          (a, b) =>
+            (b === pack.summit) - (a === pack.summit) ||
+            b.elevation_m - a.elevation_m,
+        ),
+      stages = pack.lifts
+        .filter((l) => l.label)
+        .map((lift) => {
+          const [x, z] = lift.path[Math.floor(lift.path.length / 2)],
+            y = pack.height(x, z) + 22;
+          return { id: lift.id, lift, name: lift.label, x, z, y };
+        });
+    markers = [
       ...peaks,
       ...pack.lodges,
       ...pack.places.filter((p) => !patrol.includes(p) && !peaks.includes(p)),
-    ],
-    stages = pack.lifts
-      .filter((l) => l.label)
-      .map((lift) => {
-        const [x, z] = lift.path[Math.floor(lift.path.length / 2)];
-        return {
-          id: lift.id,
-          lift,
-          name: lift.label,
-          x,
-          z,
-          y: 0,
-        };
-      }),
-    markers = [...spots, ...stages];
-  const pins = markers.map((l) => {
+      ...stages,
+    ];
+    pins = markers.map((l) => pinOf(l, patrol));
+    styles = pins.map(() => ({ visibility: "", transform: "" }));
+    priority = markers.map((_, i) => i);
+    $("#labels").replaceChildren(...pins);
+    for (const pin of pins) resized.observe(pin);
+  }
+  function pinOf(l, patrol) {
     if (l.lift) {
       const button = document.createElement("button");
       button.className = "label stage";
@@ -527,18 +549,20 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
         if (e.pointerType === "mouse") details.hover(l.lift, e);
       };
       button.onpointerleave = details.leave;
-      $("#labels").append(button);
       return button;
     }
     const el = details.link(l, true);
     el.className = "label " + (l.kind === "peak" ? "peak" : "");
     el.innerHTML = icon({ peak: "peak", patrol: "plus" }[l.kind] ?? "lodge");
     el.append(l.name);
-    const aid = patrol.find((p) => p.lodge === l.id);
-    if (!aid) {
-      $("#labels").append(el);
-      return el;
+    if (l.kind === "peak") {
+      const altitude = document.createElement("span");
+      altitude.className = "altitude";
+      altitude.textContent = "· " + feet(l.elevation_m);
+      el.append(" ", altitude);
     }
+    const aid = patrol.find((p) => p.lodge === l.id);
+    if (!aid) return el;
     const group = document.createElement("div");
     group.className = "label base";
     el.className = "";
@@ -548,25 +572,13 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
     firstAid.innerHTML =
       '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg>';
     group.append(el, firstAid);
-    $("#labels").append(group);
     return group;
-  });
+  }
   // Measuring the page forces a layout, so keep each size until something
   // resizes or the controls change.
   const weatherPanel = $("#conditions"),
     warnings = $("#warnings"),
-    needle = $("#north svg"),
-    styles = pins.map(() => ({ visibility: "", transform: "" }));
-  // Which labels go first when they compete for space. The highest peaks win,
-  // once the terrain tells how high they are.
-  let priority = markers.map((_, i) => i);
-  function rankPeaks() {
-    const high = priority
-      .slice(0, peaks.length)
-      .sort((a, b) => markers[b].y - markers[a].y);
-    priority = [...high, ...priority.slice(peaks.length)];
-    $("#labels").prepend(...high.map((i) => pins[i]));
-  }
+    needle = $("#north svg");
   let boxes;
   function remeasure() {
     boxes = null;
@@ -579,8 +591,7 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
     remeasure();
     engine?.redraw?.();
   });
-  for (const el of [weatherPanel, warnings, bar, readout, ...pins])
-    resized.observe(el);
+  for (const el of [weatherPanel, warnings, bar, readout]) resized.observe(el);
   cleanups.push(() => resized.disconnect());
   function sizeOf(el) {
     let size = boxes.sizes.get(el);
@@ -589,7 +600,8 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
   }
   function restyle(i, name, value) {
     if (styles[i][name] === value) return;
-    pins[i].style[name] = styles[i][name] = value;
+    styles[i][name] = value;
+    pins[i].style.setProperty(name, value);
   }
   function place(view, yaw, paths, range) {
     const { project, projectLine } = view;
@@ -648,13 +660,8 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
         [x, y, behind] = project(l),
         [wid, tall] = sizeOf(p),
         top = y - tall - (w < 700 && l.lift ? 15 : 25);
-      const skip =
-        behind ||
-        (range < 240 && !l.lift) ||
-        (l.lift
-          ? !favorites.includes(l.id) || !state.layers.lifts
-          : !state.layers.places) ||
-        top < (w < 600 ? 66 : 88) ||
+      /** Whether something is in the way of a label with its middle at `x`. */
+      const crowded = (x) =>
         (top < panel.bottom + 5 && x - wid / 2 < panel.right + 5) ||
         (top < alert.bottom + 4 && x - wid / 2 < alert.right + 4) ||
         (y > low.top - 5 &&
@@ -670,20 +677,36 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
           ([u, v, b]) =>
             Math.abs(x - u) < (wid + b) / 2 + (w < 700 ? 3 : 12) &&
             Math.abs(y - v) < (l.lift && w < 700 ? 34 : l.lift ? 39 : 62),
-        ) ||
+        );
+      // The summit has the one label that every map should show, so it moves
+      // aside as far as its stem allows. All others stand above their place.
+      const stand = () =>
+        (l === pack.summit ? SLIDES : [0])
+          .map((part) => x + part * (wid / 2 - 14))
+          .find((x) => !crowded(x));
+      const hidden =
+        behind ||
+        (range < 240 && !l.lift) ||
+        (l.lift
+          ? !favorites.includes(l.id) || !state.layers.lifts
+          : !state.layers.places) ||
+        top < (w < 600 ? 66 : 88) ||
         occupied.length - guests.length >= (w < 620 ? 6 : 9);
+      const middle = hidden ? undefined : stand(),
+        skip = middle === undefined;
       restyle(i, "visibility", skip ? "hidden" : "visible");
       if (!skip) {
         restyle(
           i,
           "transform",
           "translate(" +
-            Math.round(x - wid / 2) +
+            Math.round(middle - wid / 2) +
             "px," +
             Math.round(top) +
             "px)",
         );
-        occupied.push([x, y, wid]);
+        restyle(i, "--stem", Math.round(wid / 2 + x - middle) + "px");
+        occupied.push([middle, y, wid]);
       }
     }
   }
@@ -965,6 +988,8 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
       if (s.dataset.layer === "closed") s.parentElement.hidden = !closures;
       if (s.dataset.layer === "groomed")
         s.parentElement.hidden = !combed.length;
+      if (s.dataset.layer === "treeline")
+        s.parentElement.hidden = state.treeline === null;
     }
     backcountry.setAttribute("aria-pressed", String(layers.backcountry));
     $("#warnings").hidden = !layers.steepness;
@@ -1002,15 +1027,15 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
     }
   }
   let last;
-  function read(x, z) {
-    last = [x, z];
-    const feet = Math.round(elevation(x, z) * 3.28084);
+  /** A peak brings its own altitude, which the grid can miss by a little. */
+  function read(x, z, altitude = elevation(x, z)) {
+    last = [x, z, altitude];
     $("output").innerHTML =
       '<div class="metric">' +
       icon("peak") +
       "<span>Elevation</span><strong>" +
-      feet.toLocaleString("en-US") +
-      ' ft</strong></div><div class="metric">' +
+      feet(altitude) +
+      '</strong></div><div class="metric">' +
       icon("angle") +
       "<span>Slope</span><strong>" +
       pack.slope[cell(x, z)] +
@@ -1087,9 +1112,17 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
   conditions();
   const [land] = await Promise.all([preparing, document.fonts.ready]);
   signal.throwIfAborted();
-  // Now the terrain is known. The highest peaks get their labels first.
-  for (const stage of stages) stage.y = pack.height(stage.x, stage.z) + 22;
-  rankPeaks();
+  // Now the terrain is known.
+  buildLabels();
+  const forest = treeline(pack);
+  report.heights(forest);
+  if (forest.found === "line") {
+    state.treeline = forest.elevation_m;
+    $('#options input[data-layer="treeline"]').before(
+      " · ≈" + feet(forest.elevation_m),
+    );
+  }
+  update(true);
   if (gl) await idle(gl, signal);
   engine = (gl ? world : software)(
     canvas,

@@ -408,6 +408,9 @@ output {
   letter-spacing: 1px;
   font-weight: 500;
 }
+.label .altitude {
+  color: #ffe3b5;
+}
 .label svg {
   color: var(--gold);
   width: 16px;
@@ -418,7 +421,7 @@ output {
   content: "";
   position: absolute;
   top: 100%;
-  left: 50%;
+  left: var(--stem, 50%);
   background: #fff9df;
 }
 .label:after {
@@ -2066,7 +2069,7 @@ a[role="button"] {
 .folded #gist {
   display: block;
 }
-.folded :is(#readings, .availability, #status, #dayNotes) {
+.folded :is(#readings, #heights, .availability, #status, #dayNotes) {
   display: none;
 }
 #readings table {
@@ -3491,6 +3494,20 @@ a[role="button"] {
 #stats [title] small {
   text-decoration: underline dotted #ffffff80;
   text-underline-offset: 3px;
+}
+#heights {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 12px;
+  margin-top: 6px;
+  color: #d1d9ee;
+  white-space: nowrap;
+}
+#heights b {
+  color: #fffaf0;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
 }
 #status {
   margin-top: 6px;

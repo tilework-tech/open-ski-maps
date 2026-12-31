@@ -2,11 +2,17 @@
 // suggests about the snow. Everything in it was measured or reported, and says by
 // whom. The only estimate is that of the acres, and it is marked as one.
 import { RUN_WIDTH, acreage, rough } from "./acreage.js";
+import { feet } from "./geometry.js";
 import { icon, skyIcon } from "./icons.js";
 
 const ESTIMATE = `Estimate from the mapped runs, counted as ${RUN_WIDTH} m wide, without the bowls and woods between them. No acres are reported for this day.`;
 
 const GROOMED = "Runs that the resort’s report lists as groomed.";
+
+const TREELINE = {
+  line: "Measured from elevation and canopy height. Above it, trees cover less than 10% of the ground that nobody cleared.",
+  none: "Measured from elevation and canopy height. Trees grow up to the summit, or leave too little open ground below it to tell.",
+};
 
 const CAVEAT =
   "A cue from the weather alone, not a look at the snow. It does not know about grooming, snowmaking or skier traffic.";
@@ -407,6 +413,23 @@ export function weatherReport({
     return [button];
   }
   return {
+    /** The altitude of the summit and what `treeline` found, which never change. */
+    heights({ found, elevation_m }) {
+      const { summit } = pack,
+        fact = (name, value, title) => {
+          const box = node("span", "", name);
+          box.title = title;
+          box.append(node("b", "", value));
+          return box;
+        },
+        facts = [fact("Peak ", feet(summit.elevation_m), summit.name)];
+      if (found === "line")
+        facts.push(fact("Treeline ", "≈" + feet(elevation_m), TREELINE.line));
+      else if (found === "none")
+        facts.push(fact("", "Below treeline", TREELINE.none));
+      $("#heights").replaceChildren(...facts);
+      $("#heights").hidden = false;
+    },
     /**
      * Shows the reading `w` out of the weather `data`. `live` says it is new, and
      * `readAt` when it was read, which nobody knows about the weather of a pack.
