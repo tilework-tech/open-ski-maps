@@ -8,3 +8,7 @@ export function contains([x, z], polygon) {
   }
   return odd;
 }
+
+/** A height or length in meters, as visitors read it. */
+export const feet = (m) =>
+  Math.round(m * 3.28084).toLocaleString("en-US") + " ft";

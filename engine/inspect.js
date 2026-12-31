@@ -1,6 +1,6 @@
 import { icon } from "./icons.js";
 import { lodgePanel } from "./lodge.js";
-import { contains } from "./geometry.js";
+import { contains, feet } from "./geometry.js";
 import { mapLine, traceLine } from "./lines.js";
 import { notebook } from "./notes.js";
 import { ago } from "./people.js";
@@ -14,7 +14,6 @@ import {
 import { remoteness, ribbons } from "./ribbons.js";
 import { whereabouts } from "./whereabouts.js";
 
-const feet = (m) => Math.round(m * 3.28084).toLocaleString("en-US") + " ft";
 const surfaces = {
   platter: "Platter",
   "t-bar": "T-bar",
@@ -63,7 +62,7 @@ const kind = (f) =>
           : f.glade
             ? "Glade area"
             : "Ski area",
-    place: placeType[f.kind],
+    place: f.measured ? "Resort summit" : placeType[f.kind],
   })[f.type] ?? routeStyles[routeGroup(f)].label;
 const miles = (path) =>
   (
@@ -98,7 +97,8 @@ export function inspection({
     { ops, trails, lifts, places, lodges, navigation } = pack,
     offmap = state.offered ? pack.offmap : [],
     { elevation, height, cell } = pack,
-    labels = [...lodges, ...places];
+    // The summit can join the places only once the terrain is there.
+    labels = () => [...lodges, ...places];
   const canvas = $("#map"),
     trace = $("#trace"),
     pen = trace.getContext("2d"),
@@ -494,7 +494,7 @@ export function inspection({
       position(x, y);
       return;
     }
-    read(...midpoint(f));
+    read(...midpoint(f), f.elevation_m);
     if (lock) reading(true);
     if (lock && f.type === "lodge") {
       lodge.show(f, state, feet(elevation(f.x, f.z)));
@@ -606,7 +606,8 @@ export function inspection({
       fly.onclick = () => focus(f);
       card.append(fly);
     } else if (f.type === "lodge" || f.type === "place") {
-      row("small", kind(f) + "  /  " + feet(elevation(f.x, f.z)));
+      const altitude = f.elevation_m ?? elevation(f.x, f.z);
+      row("small", kind(f) + "  /  " + feet(altitude));
       row("h3", f.name);
       if (f.description) row("p", f.description);
       if (lock) {
@@ -799,7 +800,7 @@ export function inspection({
       }
     }
     if (hit && state.layers.places) {
-      const place = labels.find(
+      const place = labels().find(
         (l) => Math.hypot(l.x - hit[0], l.z - hit[1]) < 27,
       );
       if (place) return place;
@@ -930,7 +931,7 @@ export function inspection({
       name.toLowerCase().replaceAll("–", "-").includes(query);
     const items = [
       ...places.filter((p) => p.kind === "patrol"),
-      ...labels.filter((l) => l.kind !== "patrol"),
+      ...labels().filter((l) => l.kind !== "patrol"),
       ...lifts,
       ...trails.filter((t) => t.name || t.park),
       ...book.pins(),

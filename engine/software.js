@@ -105,6 +105,12 @@ export function software(canvas, state, place, pack, ui) {
       );
     if (pack.navigation && state.shows("zones"))
       [low, high] = [low, high].map((color) => plainGround(color, state));
+    const contour = state.layers.treeline ? state.treeline : null,
+      /** How many cells away the treeline is. */
+      apart = (i) =>
+        Math.abs(h[i] * demScale - contour) /
+        (Math.hypot(h[i + 1] - h[i - 1], h[i + n] - h[i - n]) *
+          (demScale / 2) || 1);
     for (let i = 0; i < h.length; i++) {
       const light =
         clamp(
@@ -122,6 +128,11 @@ export function software(canvas, state, place, pack, ui) {
             ? tone * (1 - color[3]) +
               color[j] * 255 * color[3] * (0.5 + 0.5 * light)
             : tone;
+      const line = contour === null ? Infinity : apart(i);
+      if (line < 1.6 && !warn) {
+        d.set(line < 0.6 ? [246, 255, 214] : [18, 58, 50], i * 4);
+        continue;
+      }
       d.set(
         warn
           ? warn & 8

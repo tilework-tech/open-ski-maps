@@ -2,6 +2,7 @@
 // needs. No DOM or WebGL here, so Node tools and tests use the same code.
 import { unzlibSync, zlibSync } from "fflate";
 import { operations } from "./operations.js";
+import { findSummit } from "./summit.js";
 
 export const FORMAT = "OpenSkiMountainPack";
 export const VERSION = 1;
@@ -377,6 +378,15 @@ export function outlinePack(raw) {
     }
     if (!grids.dem) return;
     dem = grids.dem;
+    if (!pack.summit) {
+      const summit = findSummit(pack);
+      pack.summit = summit;
+      if (!places.includes(summit)) {
+        while (index.has(summit.id)) summit.id += "-";
+        places.push(summit);
+        index.set(summit.id, summit);
+      }
+    }
     for (const f of [...lodges, ...places]) f.y = height(f.x, f.z);
   }
   return { pack, fill };

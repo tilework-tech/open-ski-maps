@@ -179,6 +179,9 @@ export function landscape(scene, pack, land, gl, sunDepth) {
     trailsOn: { value: 1 },
     waterOn: { value: 1 },
     steepOn: { value: 0 },
+    // Height of the treeline in meters, or 0 while it does not show, and the
+    // pixels of the canvas in one CSS pixel.
+    contour: { value: new T.Vector2(0, 1) },
     deck: { value: 0 },
     hazeAmount: { value: 0 },
     // 1 in daylight under a closed deck of clouds.
@@ -229,7 +232,7 @@ export function landscape(scene, pack, land, gl, sunDepth) {
  uniform sampler2D ribs; uniform vec2 ribCenter; uniform bool ribbed;
  uniform sampler2D coverMap,coverHalf,steepMap,lights;
  ${tinted ? "uniform sampler2D wayMap; uniform float zonesOn,densityOn;" : ""}
- uniform vec4 frame;
+ uniform vec4 frame; uniform vec2 contour;
  uniform float cloudiness,styleId,treesOn,trailsOn,waterOn,steepOn,deck,hazeAmount,veilAmount,rainAmount,grey;
  uniform vec3 ${COLORS};
  // Red refines the forest in alpha.
@@ -324,6 +327,13 @@ ${warns ? " if(max(danger.r,danger.g)>.09)discard;" : ""}
 ${nightRuns ? " if(night)tone=mix(tone,vec3(1.6,1.35,.81),texture2D(lights,uv0).r*trailsOn);" : ""}
  if(night)tone=mix(tone,vec3(1.65,.84,.33),mask.g);
 ${ribsGLSL}
+ // A light line with a dark casing, to stand out from snow and from forest. The
+ // distance to it is in CSS pixels.
+ float apart=abs(elev-contour.x)/max(fwidth(elev)*contour.y,.001);
+ if(contour.x>0.){
+  tone=mix(tone,vec3(.06,.2,.17),.9*(1.-smoothstep(2.4,3.4,apart)));
+  tone=mix(tone,vec3(.96,1.,.8)*(night?.72:1.),1.-smoothstep(.8,1.7,apart));
+ }
  vec3 heat=danger.r>.71?vec3(1.29,.095,.22):vec3(1.27,.49,.065);
  heat=mix(heat,vec3(1.28,1.02,.23),smoothstep(.1,.65,danger.g));
  float stripes=smoothstep(.4,.56,fract((loc.x+loc.z)/22.));
@@ -398,6 +408,8 @@ ${ribsGLSL}
       return stand.thin(cam.position, focus, pushed);
     },
     groom: snow.update,
+    /** Keep lines on the ground as wide on every screen. */
+    fit: (ratio) => (uniforms.contour.value.y = ratio),
     update(state) {
       const { trails, trees: wood, steepness: warning, water } = state.layers;
       if (previous !== state.previous || status !== state.ops.version) {
@@ -433,6 +445,9 @@ ${ribsGLSL}
         cloudiness: state.sky.cloudiness,
       }))
         uniforms[name].value = +value;
+      uniforms.contour.value.x = state.layers.treeline
+        ? (state.treeline ?? 0)
+        : 0;
       const colors = groundColors(state.style, state.sky);
       for (const name of COLORS)
         uniforms[name].value.fromArray(

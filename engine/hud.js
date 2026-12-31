@@ -89,6 +89,14 @@ function about(mountain, exaggeration, { avalanche }) {
         the lines of people beside a lift show only a reported wait. My location
         stays on your device. Only a group that you start or join shares it.
       </p>
+      <p>
+        A peak shows the highest point of the elevation grid around it, which can
+        miss the tip of a sharp summit by some feet. The treeline is measured from
+        elevation and canopy height. Above it, trees over 4.5 m cover less than
+        10% of the ground that nobody cleared, within 2 km of the runs. It is
+        rounded to 100 ft. Wind, rock and old cuts can end the forest lower than
+        the climate would.
+      </p>
       ${
         terrain.navigation
           ? `<p>
@@ -182,6 +190,7 @@ export function hud(mountain, options, exaggeration) {
         ><i data-icon="down"></i>
       </button>
       <div id="stats"></div>
+      <p id="heights" hidden></p>
       <div id="status" hidden></div>
       <div class="stamp"></div>
       <div class="skyname"></div>

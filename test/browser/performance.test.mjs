@@ -18,7 +18,7 @@ import {
 import { bundle, launchOptions, serve } from "../../bench/serve.mjs";
 import { load, slugs } from "../packs.mjs";
 import { writePack } from "../../pipeline/lib/files.mjs";
-import { computed, resort } from "../fixtures/resort.mjs";
+import { alpine, computed, resort } from "../fixtures/resort.mjs";
 
 // SMOOTH=1 runs all of them with smooth edges, as on a graphics card.
 // ONLY=stowe,burke limits these tests to some mountains, as in engine.test.mjs.
@@ -290,6 +290,43 @@ test("Backcountry costs one small texture, when it first opens, and no shader", 
   const again = await ui.memory();
   assert.equal(again.programs, before.programs);
   assert.equal(again.textureBytes, open.textureBytes);
+  const left = await ui.page.evaluate(() => {
+    const renderer = renderers.at(-1).deref();
+    window.bench.close();
+    return { ...renderer.info.memory };
+  });
+  assert.deepEqual(left, { geometries: 0, textures: 0 });
+  assert.deepEqual(ui.errors, []);
+});
+
+test("drawing the treeline costs no texture, buffer or shader", async (t) => {
+  const ui = await openPage(t),
+    folder = mkdtempSync(tmpdir() + "/alpine-") + "/";
+  t.after(() => rmSync(folder, { recursive: true }));
+  writePack(folder, alpine());
+  await ui.page.route("**/mountains/testberg/pack/*", (route) =>
+    route.fulfill({
+      path: folder + new URL(route.request().url()).pathname.split("/").at(-1),
+    }),
+  );
+  await ui.open("testberg");
+  await ui.set({ time: "Midday", weather: "Clear" });
+  await ui.quiet();
+  const count = async () => {
+      const { programs, buffers, textureBytes } = await ui.memory();
+      return { programs, buffers, textureBytes };
+    },
+    before = await count(),
+    picture = async () => PNG.sync.read(await ui.page.screenshot()).data,
+    plain = await picture();
+  await ui.set({ layers: { treeline: true } });
+  await ui.frames(6);
+  const drawn = await picture();
+  let differ = 0;
+  for (let i = 0; i < plain.length; i += 4)
+    if (Math.abs(plain[i] - drawn[i]) > 40) differ++;
+  assert.ok(differ > 300, differ + " pixels of line");
+  assert.deepEqual(await count(), before);
   const left = await ui.page.evaluate(() => {
     const renderer = renderers.at(-1).deref();
     window.bench.close();

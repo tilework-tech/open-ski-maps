@@ -8,10 +8,14 @@ const RADIUS = 2000,
   FAR = 81,
   FAR_SPACING = 125,
   CANOPY = 1024;
-const ground = (x, z) =>
+const hill = (x, z) =>
   420 + 430 * Math.exp(-(x * x + z * z) / 1.6e6) + 6 * Math.sin(x / 90);
 
-export function resort(change = {}) {
+/**
+ * `ground` gives the height of a place in meters, and `trees` its canopy class:
+ * 0 open, 1 patchy or 2 dense.
+ */
+export function resort(change = {}, { ground = hill, trees = () => 2 } = {}) {
   const dem = new Uint16Array(SIZE * SIZE),
     hazards = new Uint8Array(2 * SIZE * SIZE);
   for (let j = 0; j < SIZE; j++)
@@ -33,7 +37,12 @@ export function resort(change = {}) {
         ),
     ),
   );
-  const canopy = new Uint8Array(CANOPY * CANOPY).fill(2);
+  const meters = (k) => ((k + 0.5) * 2 * RADIUS) / CANOPY - RADIUS;
+  const canopy = new Uint8Array(CANOPY * CANOPY).map((_, k) => {
+    const x = meters(k % CANOPY),
+      z = meters(Math.floor(k / CANOPY));
+    return trees(x, z, ground(x, z));
+  });
   const day = (closedLift, closedTrail) => ({
     lifts: {
       tram: { open: true, wait_min: 12 },
@@ -381,6 +390,27 @@ export function resort(change = {}) {
     },
     ...change,
   };
+}
+
+/**
+ * The invented resort with open slopes above the forest, which ends at `limit`
+ * meters. OpenStreetMap has only a knob on its flank, and not the summit.
+ */
+export function alpine(limit = 700) {
+  const raw = resort({}, { trees: (x, z, height) => (height < limit ? 2 : 0) });
+  raw.lodges.places[0] = {
+    id: "knob",
+    name: "Little Knob",
+    kind: "peak",
+    point: [-1100, 700],
+  };
+  raw.mountain.cameras.push({
+    name: "Top-Down",
+    target: [0, 0],
+    eye: [0, 5200, 1],
+    width_m: 3400,
+  });
+  return raw;
 }
 
 /** The invented resort with computed navigation. The zones run from west to east. */

@@ -529,6 +529,7 @@ export function world(canvas, context, state, place, pack, ui, prepared) {
       Math.sqrt(2150000 / (w * h)),
     );
     renderer.setPixelRatio(ratio);
+    land.fit(ratio);
     renderer.setSize(w, h, false);
     rt.setSize(canvas.width, canvas.height);
     bloom.setSize(canvas.width * 0.56, canvas.height * 0.56);
