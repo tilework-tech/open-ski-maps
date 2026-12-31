@@ -2428,10 +2428,19 @@ test("a note cannot open a feature of a hill without backcountry", async (t) => 
 test("Backcountry survives a lost graphics context", async (t) => {
   const ui = await above(t, sizes.desktop),
     { page, frames } = ui;
+  await ui.set({ layers: { trees: true } });
   await ui.click("Backcountry");
   await frames();
-  const spot = [Math.round(700 + 270), Math.round(450 + 120)];
-  const before = colorAt(await ui.shot("before a lost context"), ...spot);
+  // Open ground that is a hike out, and dense woods.
+  const spots = [
+    [970, 570],
+    [820, 250],
+  ];
+  const look = async (name) => {
+    const shot = await ui.shot(name);
+    return spots.flatMap((spot) => colorAt(shot, ...spot));
+  };
+  const before = await look("before a lost context");
   await page.evaluate(async () => {
     const canvas = document
         .querySelector("#host")
@@ -2446,7 +2455,7 @@ test("Backcountry survives a lost graphics context", async (t) => {
     await back;
   });
   await page.waitForTimeout(1500);
-  const after = colorAt(await ui.shot("after a lost context"), ...spot);
+  const after = await look("after a lost context");
   before.forEach((v, i) => assert.ok(Math.abs(v - after[i]) < 8, `${after}`));
 });
 
@@ -2589,6 +2598,101 @@ for (const size of ["desktop", "relief"])
       row,
     );
     assert.ok(r > 1.25 * g, "the sunset stays pink");
+    assert.deepEqual(ui.errors, []);
+  });
+
+for (const size of ["desktop", "phone", "relief"])
+  test(`Tree density leaves a cut run bare and lightens a glade on ${size}`, async (t) => {
+    const box = [
+      [-1150, -1550],
+      [-450, -1550],
+      [-450, -850],
+      [-1150, -850],
+      [-1150, -1550],
+    ];
+    // The whole north was measured as dense. A glade thins its west, a run that
+    // winds back and forth clears a square in its east, and the middle stays.
+    const winding = Array.from({ length: 71 }, (_, i) => i).flatMap((i) => {
+      const row = -1550 + 10 * i,
+        ends = [
+          [450, row],
+          [1150, row],
+        ];
+      return i % 2 ? ends.reverse() : ends;
+    });
+    const raw = computed();
+    const ui = await above(t, sizes[size], {
+        trails: {
+          ...raw.trails,
+          features: [
+            {
+              id: "glade",
+              name: "Glade",
+              difficulty: "advanced",
+              glade: true,
+              area: true,
+              path: box,
+            },
+            {
+              id: "winding",
+              name: "Winding",
+              difficulty: "easy",
+              path: winding,
+            },
+          ],
+        },
+        lifts: { ...raw.lifts, features: [] },
+        roads: { ...raw.roads, features: [] },
+        streams: { ...raw.streams, features: [] },
+      }),
+      { width, height } = sizes[size],
+      scale = (Math.min(width, height) * 0.3) / 1400,
+      look = async (name) => {
+        await ui.frames();
+        const shot = await ui.shot(`${size} density ${name}`);
+        return [-800, 0, 800].map((x) =>
+          perceived(
+            colorAt(
+              shot,
+              Math.round(width / 2 + x * scale),
+              Math.round(height / 2 - 1200 * scale),
+              8,
+            ),
+          ),
+        );
+      };
+    const apart = (a, b) => Math.hypot(...a.map((v, i) => v - b[i]));
+    await ui.set({ layers: { trails: false } });
+    const plain = await look("off");
+    await ui.click("Backcountry");
+    for (const chip of ["Hike zones", "Mapped routes", "Ski lines"])
+      await ui.click(chip);
+    const [glade, dense, run] = await look("on"),
+      seen = JSON.stringify({ plain, glade, dense, run });
+    assert.ok(apart(run, plain[2]) < 3, "a cut run stays snow " + seen);
+    assert.ok(apart(dense, plain[1]) > 25, "dense woods show " + seen);
+    assert.ok(apart(glade, plain[0]) > 8, "the glade shows " + seen);
+    // Compare what the layer darkens, because slopes differ in light.
+    const darker = [glade, dense].map((c, i) => plain[i][0] - c[0]);
+    assert.ok(darker[0] < darker[1] - 10, "and is lighter than woods " + seen);
+    if (size !== "relief")
+      // The trees hide the ground, so they carry the tint too, also in the
+      // shader that cuts them away from steep ground.
+      for (const steepness of [false, true]) {
+        const wood = {};
+        for (const density of [false, true]) {
+          await ui.set({ layers: { trees: true, steepness, density } });
+          wood[density] = await look(`trees ${steepness} ${density}`);
+        }
+        const [thin, thick, bare] = wood.true.map((c, i) =>
+            apart(c, wood.false[i]),
+          ),
+          told = JSON.stringify({ steepness, thin, thick, bare });
+        assert.ok(thick > 4, "trees of dense woods have a tint " + told);
+        assert.ok(thin > 4, "and those of a glade " + told);
+        assert.ok(bare < 3, "a cut run has none " + told);
+        assert.ok(wood.true[0][0] > wood.true[1][0] + 15, "glades are lighter");
+      }
     assert.deepEqual(ui.errors, []);
   });
 
