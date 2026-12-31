@@ -23,3 +23,13 @@ Elevation processing averages 1 m bare earth into 2 m cells. Cliff candidates re
 [Open-Meteo](https://open-meteo.com/) under CC BY 4.0 supplies modeled conditions at Stratton Mountain and Main Base Lodge. The [NWS Albany forecast](https://api.weather.gov/gridpoints/ALY/96,87/forecast/hourly) and off-mountain [KDDH observations](https://api.weather.gov/stations/KDDH/observations) inform the sky. The snapshot covers 27 December 2026 at 03:45 EST and 26 December at noon EST. A later snapshot from the national weather service replaced this one. See [live weather](../../docs/live-weather.md).
 
 Lift models and speeds are illustrative. No resort feed is used. Trails and tracks can cross private land. Verify access, closures and conditions locally. Terrain hazards are unverified. Do not use this visualization for navigation.
+
+## Computed ski lines
+
+Checked on 2026-12-31.
+
+- `ski-line-exclusions.json` (ODbL) holds the land that is neither inside the [ski area](https://www.openstreetmap.org/way/682228180) and its [second outline](https://www.openstreetmap.org/way/1367311040) nor public. It is stored as rectangles of 20 m cells. Public land comes from [PAD-US 4.1](https://doi.org/10.5066/P96WBCHS) of the U.S. Geological Survey and the [ownership layer](https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_BasicOwnership_02/MapServer/0) of the U.S. Forest Service, both public domain. Ground within 11 m of a mapped run or lift always stays open. The file also holds each closure below that lies on open ground.
+- All 9 computed ski lines stay inside the ski area and off the closures listed below.
+- No current policy on leaving the ski area was found. No line leaves it.
+- Closures: the quarry, landfill, industrial, military, reservoir and closed areas and the cliffs in OpenStreetMap (ODbL), [Superfund boundaries](https://www.epa.gov/superfund/superfund-data-and-reports) from EPA and [mine features](https://doi.org/10.5066/F78W3CHG) from USGS (80 m around each point), both public domain. No line crosses one.
+- Not verified: property lines on the ground, forest orders and seasonal closures. Hike zones and cut-back lines still show closed and private land, and public ownership alone does not prove access.

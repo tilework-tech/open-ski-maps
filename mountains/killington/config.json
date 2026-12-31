@@ -338,5 +338,6 @@
   "brand": {
     "accent": "#009fea"
   },
-  "navigation": true
+  "navigation": true,
+  "liftAccessOnly": true
 }

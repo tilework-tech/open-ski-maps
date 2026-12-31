@@ -218,5 +218,6 @@
       "license": "Public domain"
     }
   ],
-  "navigation": true
+  "navigation": true,
+  "liftAccessOnly": true
 }

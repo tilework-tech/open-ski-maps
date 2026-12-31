@@ -300,5 +300,6 @@
       "label": "NWS Burlington and KMPV"
     }
   },
-  "navigation": true
+  "navigation": true,
+  "liftAccessOnly": true
 }
