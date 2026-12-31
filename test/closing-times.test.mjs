@@ -641,6 +641,20 @@ for (const [slug, text, expected, extra] of [
     },
   ],
   [
+    "red-lodge-mountain",
+    `<div id="sr-page-title"><span class="left">Wed, December 30, 2026</span></div>${[
+      ["Triple Chair", "open", "OPEN<br>Hrs: 9:30am-3:30pm"],
+      ["Miami Beach", "open", "CLOSED<br>Hrs: 9:30am-3:30pm"],
+      ["Willow Creek", "closed", "OPEN<br>Hrs: 9:00am-4:00pm"],
+    ]
+      .map(
+        ([name, status, schedule]) =>
+          `<div class="chair-header"><div class="chair-status"><img alt="${status}"></div><span class="chair-schd">${schedule}</span><h2>${name}</h2></div>`,
+      )
+      .join("")}`,
+    { "Triple Chair": "15:30", "Miami Beach": null, "Willow Creek": "closed" },
+  ],
+  [
     "sundance",
     `<p>Updated Dec 30 8:00 am</p><div id="lift-status"><table><tbody>${[
       [

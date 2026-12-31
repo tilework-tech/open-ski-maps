@@ -4132,6 +4132,11 @@ export const sources = [
         name: "h2",
         open: '.chair-status img[alt="open"]',
         closed: '.chair-status img[alt="closed"]',
+        // The schedule of the day stands beside the status.
+        hours: (row) =>
+          tidy(row.querySelector(".chair-schd")?.textContent ?? "").match(
+            /^open\s*hrs:\s*(.+)$/i,
+          )?.[1],
       },
       {
         kind: "trail",
