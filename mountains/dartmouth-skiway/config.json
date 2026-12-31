@@ -246,5 +246,6 @@
       "label": "NWS KLEB"
     }
   },
-  "navigation": true
+  "navigation": true,
+  "liftAccessOnly": true
 }

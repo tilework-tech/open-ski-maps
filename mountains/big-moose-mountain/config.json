@@ -264,5 +264,6 @@
       "label": "NWS Caribou and KMLT"
     }
   },
-  "navigation": true
+  "navigation": true,
+  "liftAccessOnly": true
 }

@@ -316,5 +316,6 @@
       "label": "KHIE"
     }
   },
-  "navigation": true
+  "navigation": true,
+  "liftAccessOnly": true
 }

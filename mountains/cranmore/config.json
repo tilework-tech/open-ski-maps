@@ -241,5 +241,6 @@
       "label": "NWS KIZG"
     }
   },
-  "navigation": true
+  "navigation": true,
+  "liftAccessOnly": true
 }

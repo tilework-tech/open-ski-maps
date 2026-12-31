@@ -1,0 +1,134 @@
+[
+  {
+    "source": "© OpenStreetMap contributors · https://www.openstreetmap.org/way/1228623824 · all ground outside this ski area and more than 40 m from its runs and lifts",
+    "license": "ODbL-1.0",
+    "landuse": "outside the ski area",
+    "coordinates": [
+      [43.997849, -70.816827],
+      [43.997849, -70.741782],
+      [44.106191, -70.741782],
+      [44.106191, -70.816827],
+      [44.059584, -70.816827],
+      [44.059938, -70.815604],
+      [44.049006, -70.805334],
+      [44.048962, -70.805508],
+      [44.048827, -70.80559],
+      [44.048735, -70.805723],
+      [44.048673, -70.805996],
+      [44.048551, -70.806246],
+      [44.048261, -70.808437],
+      [44.046247, -70.816827],
+      [43.997849, -70.816827]
+    ]
+  },
+  {
+    "source": "© OpenStreetMap contributors · https://www.openstreetmap.org/way/1228623824 · all ground outside this ski area and more than 40 m from its runs and lifts",
+    "license": "ODbL-1.0",
+    "landuse": "outside the ski area",
+    "coordinates": [
+      [44.106191, -70.892038],
+      [43.997849, -70.892038],
+      [43.997849, -70.816827],
+      [44.046247, -70.816827],
+      [44.046068, -70.817573],
+      [44.04606, -70.817805],
+      [44.045826, -70.818371],
+      [44.045785, -70.818917],
+      [44.045979, -70.820259],
+      [44.045945, -70.821274],
+      [44.046964, -70.823653],
+      [44.047004, -70.824155],
+      [44.047049, -70.82432],
+      [44.047355, -70.824747],
+      [44.047405, -70.824997],
+      [44.047508, -70.825285],
+      [44.047636, -70.825441],
+      [44.047763, -70.825518],
+      [44.048187, -70.826508],
+      [44.058096, -70.821969],
+      [44.059584, -70.816827],
+      [44.106191, -70.816827],
+      [44.106191, -70.892038]
+    ]
+  },
+  {
+    "source": "USGS Protected Areas Database of the United States 4.1 · Saco River Watershed Pleasant Mountain, Loon Echo Land Trust · https://edits.nationalmap.gov/arcgis/rest/services/PAD-US/PAD_US_4_1/MapServer/0",
+    "license": "Public domain",
+    "landuse": "land trust",
+    "coordinates": [
+      [44.047622, -70.825303],
+      [44.048301, -70.826873],
+      [44.048298, -70.82689],
+      [44.048214, -70.826922],
+      [44.048133, -70.82692],
+      [44.048057, -70.826886],
+      [44.047989, -70.826822],
+      [44.047939, -70.826735],
+      [44.04756, -70.825851],
+      [44.047429, -70.82574],
+      [44.047298, -70.825577],
+      [44.047622, -70.825303]
+    ]
+  },
+  {
+    "source": "USGS Protected Areas Database of the United States 4.1 · Saco River Watershed Pleasant Mountain, Loon Echo Land Trust · https://edits.nationalmap.gov/arcgis/rest/services/PAD-US/PAD_US_4_1/MapServer/0",
+    "license": "Public domain",
+    "landuse": "land trust",
+    "coordinates": [
+      [44.045913, -70.81883],
+      [44.046074, -70.819785],
+      [44.046403, -70.821113],
+      [44.046901, -70.822286],
+      [44.04698, -70.823152],
+      [44.046959, -70.823822],
+      [44.046696, -70.824029],
+      [44.046682, -70.82399],
+      [44.046672, -70.823777],
+      [44.045687, -70.821478],
+      [44.045656, -70.821374],
+      [44.045648, -70.821263],
+      [44.04568, -70.820299],
+      [44.045599, -70.819686],
+      [44.045506, -70.819171],
+      [44.045488, -70.819],
+      [44.045523, -70.818362],
+      [44.045589, -70.818095],
+      [44.045913, -70.81883]
+    ]
+  },
+  {
+    "source": "USGS Protected Areas Database of the United States 4.1 · Saco River Watershed Pleasant Mountain, Loon Echo Land Trust · https://edits.nationalmap.gov/arcgis/rest/services/PAD-US/PAD_US_4_1/MapServer/0",
+    "license": "Public domain",
+    "landuse": "land trust",
+    "coordinates": [
+      [44.047711, -70.809973],
+      [44.048059, -70.810698],
+      [44.047917, -70.81156],
+      [44.047652, -70.813364],
+      [44.047207, -70.814778],
+      [44.046807, -70.816161],
+      [44.046445, -70.817318],
+      [44.045869, -70.817138],
+      [44.047792, -70.809117],
+      [44.047999, -70.809373],
+      [44.047711, -70.809973]
+    ]
+  },
+  {
+    "source": "USGS Protected Areas Database of the United States 4.1 · Pleasant Mountain Preserve, Loon Echo Land Trust · https://edits.nationalmap.gov/arcgis/rest/services/PAD-US/PAD_US_4_1/MapServer/0",
+    "license": "Public domain",
+    "landuse": "land trust",
+    "coordinates": [
+      [44.048147, -70.809637],
+      [44.048429, -70.810444],
+      [44.04815, -70.812218],
+      [44.047729, -70.813568],
+      [44.047105, -70.815073],
+      [44.046457, -70.817086],
+      [44.045907, -70.816977],
+      [44.047925, -70.808548],
+      [44.048381, -70.809215],
+      [44.048147, -70.809637]
+    ]
+  }
+]

@@ -296,5 +296,6 @@
       "label": "NWS Gray and KIWI"
     }
   },
-  "navigation": true
+  "navigation": true,
+  "liftAccessOnly": true
 }

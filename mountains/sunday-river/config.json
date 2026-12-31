@@ -338,5 +338,6 @@
       "label": "NWS KBML"
     }
   },
-  "navigation": true
+  "navigation": true,
+  "liftAccessOnly": true
 }

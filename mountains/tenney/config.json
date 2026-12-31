@@ -266,5 +266,6 @@
       "label": "NWS Gray and K1P1"
     }
   },
-  "navigation": true
+  "navigation": true,
+  "liftAccessOnly": true
 }
