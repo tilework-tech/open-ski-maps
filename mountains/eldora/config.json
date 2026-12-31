@@ -1,0 +1,17 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Eldora",
+  "slug": "eldora",
+  "region": "Rocky Mountains",
+  "state": "Colorado",
+  "country": "US",
+  "center": [
+    39.9336,
+    -105.5864
+  ],
+  "website": "https://www.eldora.com/",
+  "reviewedRoutesOnly": true,
+  "lodges": {
+    "154719230": {}
+  }
+}

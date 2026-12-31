@@ -611,6 +611,7 @@
       "name": "Alterra Mountain Company (Ikon)",
       "status": "wired",
       "mountains": [
+        "arapahoe-basin",
         "bear-mountain",
         "deer-valley",
         "mammoth-mountain",
@@ -2515,6 +2516,43 @@
       "mountains": ["eaglecrest"],
       "basis": "Robots.txt allows the public conditions page. It lists chairs, runs and gates, and dates only its weather.",
       "contact": "https://skieaglecrest.com/info/#contact"
+    },
+    "eldora": {
+      "name": "Eldora",
+      "status": "wired",
+      "mountains": ["eldora"],
+      "basis": "The page explicitly offers three Markdown reports to automated readers. The API redirects robots.txt to the resort home page. Use only the offered addresses. General terms restrict automated access.",
+      "terms": "https://www.powdr.com/terms",
+      "contact": "https://www.eldora.com/the-mountain/about-contact-sustainability/contact-us/"
+    },
+    "purgatory": {
+      "name": "Purgatory Resort",
+      "status": "wired",
+      "mountains": ["purgatory"],
+      "basis": "robots.txt allows the lift, trail and park report. Website terms restrict automated access.",
+      "terms": "https://www.purgatory.ski/website-terms-of-use/",
+      "contact": "https://www.purgatory.ski/contact-us/"
+    },
+    "monarch-mountain": {
+      "name": "Monarch Mountain",
+      "status": "wired",
+      "mountains": ["monarch-mountain"],
+      "basis": "robots.txt allows the dated lift and trail tables. No website terms found.",
+      "contact": "https://skimonarch.com/contact-us/"
+    },
+    "loveland-basin": {
+      "name": "Loveland Basin Ski Area",
+      "status": "none",
+      "mountains": ["loveland-basin"],
+      "basis": "The resort says it does not update the lift and trail report for daily weather or mechanical closures and holds. The daily snow report gives totals only.",
+      "contact": "https://skiloveland.com/"
+    },
+    "wolf-creek": {
+      "name": "Wolf Creek Ski Area",
+      "status": "none",
+      "mountains": ["wolf-creek"],
+      "basis": "The report gives a lift count and hike-to area openings. It does not identify individual open lifts or runs. Grooming alone cannot establish openings.",
+      "contact": "https://wolfcreekski.com/"
     }
   }
 }

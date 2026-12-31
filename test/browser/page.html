@@ -24,10 +24,17 @@
     <input id="outside" />
     <div id="host"></div>
     <script type="module">
+      import * as THREE from "three";
       import { mountSkiMap } from "/engine/index.js";
       import { alpine, resort } from "/test/fixtures/resort.mjs";
       import { createGroup } from "/web/src/group.ts";
-      Object.assign(window, { mountSkiMap, resort, alpine, createGroup });
+      Object.assign(window, {
+        THREE,
+        mountSkiMap,
+        resort,
+        alpine,
+        createGroup,
+      });
     </script>
   </body>
 </html>
