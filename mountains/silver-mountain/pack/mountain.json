@@ -1,0 +1,270 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "silver-mountain-idaho",
+  "slug": "silver-mountain",
+  "name": "Silver Mountain Resort",
+  "region": "Bitterroot Range",
+  "state": "Idaho",
+  "country": "US",
+  "website": "https://silvermt.com/",
+  "center": [
+    47.5131,
+    -116.1327
+  ],
+  "bounds": [
+    -116.19244,
+    47.47263,
+    -116.07296,
+    47.55357
+  ],
+  "timezone": "America/Los_Angeles",
+  "projection": {
+    "origin": [
+      47.5131,
+      -116.1327
+    ],
+    "metersPerDegree": [
+      111182,
+      75324.9
+    ]
+  },
+  "radius_m": 4500,
+  "elevation": {
+    "summit_m": 1908,
+    "base_m": 697
+  },
+  "stats": {
+    "lifts": 7,
+    "trails": 98,
+    "vertical_m": 1211,
+    "trailLength_km": 48.9,
+    "easy": 18,
+    "intermediate": 32,
+    "advanced": 39,
+    "expert": 9,
+    "glades": 3,
+    "lit": 0,
+    "longestRun_m": 1846
+  },
+  "nightSkiing": {
+    "available": null
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 901,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 2304,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 901,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 1
+    },
+    "navigation": {
+      "file": "navigation.bin",
+      "size": 901,
+      "type": "uint8",
+      "planes": 2
+    }
+  },
+  "areas": [
+    {
+      "name": "Kellogg Peak",
+      "point": [
+        300,
+        2734
+      ]
+    },
+    {
+      "name": "Wardner Peak",
+      "point": [
+        -813,
+        2299
+      ]
+    },
+    {
+      "name": "Haystack Peak",
+      "point": [
+        -207,
+        -1500
+      ]
+    },
+    {
+      "name": "Silver Mountain Gondola",
+      "point": [
+        1020,
+        1565
+      ]
+    },
+    {
+      "name": "Chair 4",
+      "point": [
+        -337,
+        2513
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Silver Mountain Resort",
+      "icon": "peak",
+      "target": [
+        346,
+        1949
+      ],
+      "elevation_m": 1448,
+      "eye": [
+        -491,
+        1029,
+        -3284
+      ],
+      "width_m": 7390
+    },
+    {
+      "name": "Base area",
+      "icon": "camera",
+      "target": [
+        -27,
+        -2899
+      ],
+      "eye": [
+        -170,
+        520,
+        -1137
+      ],
+      "labels": [
+        "164663471"
+      ],
+      "readout": [
+        -54,
+        -3077
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        -500,
+        900
+      ],
+      "eye": [
+        -198,
+        900,
+        -1487
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        -3,
+        2
+      ],
+      "eye": [
+        0,
+        10200,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 8005
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        47.48888,
+        -116.12812
+      ],
+      "elevation_m": 1908
+    },
+    "base": {
+      "coordinates": [
+        47.54019,
+        -116.13322
+      ],
+      "elevation_m": 697
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/OTX/180,75/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KMLP/observations?limit=240",
+      "label": "NWS OTX and Mullan Pass"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS · USGS 3DEP, GMTED2010 and SRTM",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "Public domain (USGS)"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS OTX and Mullan Pass",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-30T23:37:58.134Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-30T22:32:19Z",
+    "elevation": [
+      "ID_NorthCentral_D22 33%",
+      "ID_NorthernID_2019_D19 67%"
+    ],
+    "warnings": []
+  },
+  "backcountry": {
+    "available": true,
+    "because": [
+      "a continuous slope of 998 m and 639 ha off the runs"
+    ]
+  },
+  "files": {
+    "weather": "weather.json",
+    "navigation": "navigation.json"
+  }
+}

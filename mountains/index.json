@@ -8224,5 +8224,119 @@
     "night": false,
     "source": "https://terrypeak.com/",
     "liveOps": true
+  },
+  {
+    "slug": "schweitzer",
+    "name": "Schweitzer",
+    "state": "ID",
+    "region": "ID",
+    "center": [
+      -116.6209,
+      48.378
+    ],
+    "status": "live",
+    "vertical": 2392,
+    "trails": 118,
+    "lifts": 10,
+    "glades": true,
+    "backcountry": true,
+    "night": true,
+    "source": "https://www.schweitzer.com/",
+    "liveOps": true
+  },
+  {
+    "slug": "bogus-basin",
+    "name": "Bogus Basin",
+    "state": "ID",
+    "region": "ID",
+    "center": [
+      -116.0856,
+      43.7689
+    ],
+    "status": "live",
+    "vertical": 1795,
+    "trails": 149,
+    "lifts": 10,
+    "glades": true,
+    "backcountry": true,
+    "night": true,
+    "source": "https://bogusbasin.org/",
+    "liveOps": true
+  },
+  {
+    "slug": "tamarack",
+    "name": "Tamarack Resort",
+    "state": "ID",
+    "region": "ID",
+    "center": [
+      -116.1429,
+      44.6879
+    ],
+    "status": "live",
+    "vertical": 2762,
+    "trails": 91,
+    "lifts": 7,
+    "glades": true,
+    "backcountry": true,
+    "night": false,
+    "source": "https://tamarackidaho.com/",
+    "liveOps": true
+  },
+  {
+    "slug": "silver-mountain",
+    "name": "Silver Mountain Resort",
+    "state": "ID",
+    "region": "ID",
+    "center": [
+      -116.1327,
+      47.5131
+    ],
+    "status": "live",
+    "vertical": 2087,
+    "trails": 98,
+    "lifts": 7,
+    "glades": true,
+    "backcountry": true,
+    "night": false,
+    "source": "https://silvermt.com/",
+    "liveOps": true
+  },
+  {
+    "slug": "brundage",
+    "name": "Brundage Mountain",
+    "state": "ID",
+    "region": "ID",
+    "center": [
+      -116.1421,
+      45.0049
+    ],
+    "status": "live",
+    "vertical": 1778,
+    "trails": 97,
+    "lifts": 6,
+    "glades": true,
+    "backcountry": true,
+    "night": false,
+    "source": "https://brundage.com/",
+    "liveOps": false
+  },
+  {
+    "slug": "lost-trail",
+    "name": "Lost Trail Ski Area",
+    "state": "ID",
+    "region": "ID",
+    "center": [
+      -113.9575,
+      45.6964
+    ],
+    "status": "live",
+    "vertical": 1759,
+    "trails": 69,
+    "lifts": 8,
+    "glades": true,
+    "backcountry": true,
+    "night": false,
+    "source": "https://losttrail.com/",
+    "liveOps": true
   }
 ]

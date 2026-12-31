@@ -1,0 +1,282 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "brundage-idaho",
+  "slug": "brundage",
+  "name": "Brundage Mountain",
+  "region": "Salmon River Mountains",
+  "state": "Idaho",
+  "country": "US",
+  "website": "https://brundage.com/",
+  "center": [
+    45.0049,
+    -116.1421
+  ],
+  "bounds": [
+    -116.18649,
+    44.97341,
+    -116.09771,
+    45.03639
+  ],
+  "timezone": "America/Boise",
+  "projection": {
+    "origin": [
+      45.0049,
+      -116.1421
+    ],
+    "metersPerDegree": [
+      111133,
+      78840.2
+    ]
+  },
+  "radius_m": 3500,
+  "elevation": {
+    "summit_m": 2333,
+    "base_m": 1791
+  },
+  "stats": {
+    "lifts": 6,
+    "trails": 97,
+    "vertical_m": 542,
+    "trailLength_km": 51.9,
+    "easy": 29,
+    "intermediate": 28,
+    "advanced": 32,
+    "expert": 8,
+    "glades": 0,
+    "lit": 0,
+    "longestRun_m": 2718
+  },
+  "nightSkiing": {
+    "available": null
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 701,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 1792,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 701,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 1
+    },
+    "navigation": {
+      "file": "navigation.bin",
+      "size": 701,
+      "type": "uint8",
+      "planes": 2
+    }
+  },
+  "areas": [
+    {
+      "name": "Brundage Benchmark",
+      "point": [
+        572,
+        281
+      ]
+    },
+    {
+      "name": "Brundage Mountain Lodge",
+      "point": [
+        -965,
+        -56
+      ]
+    },
+    {
+      "name": "Bluebird Express",
+      "point": [
+        587,
+        -155
+      ]
+    },
+    {
+      "name": "Lakeview Lift",
+      "point": [
+        707,
+        682
+      ]
+    },
+    {
+      "name": "Bear Chair",
+      "point": [
+        -584,
+        319
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Brundage Mountain",
+      "icon": "peak",
+      "target": [
+        -185,
+        383
+      ],
+      "elevation_m": 2127,
+      "eye": [
+        -3714,
+        1282,
+        1816
+      ],
+      "width_m": 3715
+    },
+    {
+      "name": "Brundage Mountain Lodge",
+      "icon": "camera",
+      "target": [
+        -803,
+        -135
+      ],
+      "eye": [
+        -1033,
+        520,
+        505
+      ],
+      "labels": [
+        "767376807",
+        "254846392",
+        "254846396",
+        "1283400638"
+      ],
+      "readout": [
+        -965,
+        -56
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        700,
+        -700
+      ],
+      "eye": [
+        -865,
+        900,
+        -1226
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        -28,
+        388
+      ],
+      "eye": [
+        0,
+        6194,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 4025
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        45.00958,
+        -116.13325
+      ],
+      "elevation_m": 2333
+    },
+    "base": {
+      "coordinates": [
+        44.99794,
+        -116.15766
+      ],
+      "elevation_m": 1791
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/BOI/146,150/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KMYL/observations?limit=240",
+      "label": "NWS BOI and McCall Airport"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS · USGS 3DEP, GMTED2010 and SRTM",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "Public domain (USGS)"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS BOI and McCall Airport",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-31T00:02:31.183Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-30T22:33:19Z",
+    "elevation": [
+      "NV_USFSR4_D23 10%",
+      "ID_NorthForkPayette_2020_B20 5%",
+      "ID_AdamsCounty_2019_B19 8%",
+      "ID_Payette_NF_QL1_2017 77%"
+    ],
+    "warnings": [
+      "Freeride run 1297215865 (unnamed) went to backcountry. Review it, then set trails.1297215865.difficulty or formerWays",
+      "Freeride run 1372210445 (unnamed) went to backcountry. Review it, then set trails.1372210445.difficulty or formerWays",
+      "Freeride run 1372210446 (unnamed) went to backcountry. Review it, then set trails.1372210446.difficulty or formerWays",
+      "Freeride run 1372210447 (unnamed) went to backcountry. Review it, then set trails.1372210447.difficulty or formerWays",
+      "Freeride area 1372210440 (Lakeview Lift-Served Backcountry) is not drawn. Review it, then set trails.1372210440.difficulty"
+    ]
+  },
+  "backcountry": {
+    "available": true,
+    "because": [
+      "3 mapped ski routes, up to 535 m of descent",
+      "a continuous slope of 538 m and 110 ha off the runs"
+    ]
+  },
+  "files": {
+    "weather": "weather.json",
+    "navigation": "navigation.json"
+  }
+}

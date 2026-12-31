@@ -1,0 +1,274 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "schweitzer-idaho",
+  "slug": "schweitzer",
+  "name": "Schweitzer",
+  "region": "Selkirk Mountains",
+  "state": "Idaho",
+  "country": "US",
+  "website": "https://www.schweitzer.com/",
+  "center": [
+    48.378,
+    -116.6209
+  ],
+  "bounds": [
+    -116.66815,
+    48.34652,
+    -116.57365,
+    48.40948
+  ],
+  "timezone": "America/Los_Angeles",
+  "projection": {
+    "origin": [
+      48.378,
+      -116.6209
+    ],
+    "metersPerDegree": [
+      111198.8,
+      74078.6
+    ]
+  },
+  "radius_m": 3500,
+  "elevation": {
+    "summit_m": 1950,
+    "base_m": 1221
+  },
+  "stats": {
+    "lifts": 10,
+    "trails": 118,
+    "vertical_m": 729,
+    "trailLength_km": 82,
+    "easy": 5,
+    "intermediate": 41,
+    "advanced": 50,
+    "expert": 10,
+    "glades": 5,
+    "lit": 6,
+    "longestRun_m": 2495
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "https://www.schweitzer.com/things-to-do/activities/twilight-skiing"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 701,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 1792,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 701,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 1
+    },
+    "navigation": {
+      "file": "navigation.bin",
+      "size": 701,
+      "type": "uint8",
+      "planes": 2
+    }
+  },
+  "areas": [
+    {
+      "name": "Lakeview Lodge",
+      "point": [
+        -142,
+        1115
+      ]
+    },
+    {
+      "name": "Great Escape Quad",
+      "point": [
+        -967,
+        -192
+      ]
+    },
+    {
+      "name": "Cedar Park Express",
+      "point": [
+        -693,
+        -631
+      ]
+    },
+    {
+      "name": "Stella",
+      "point": [
+        815,
+        -521
+      ]
+    },
+    {
+      "name": "Sunny Side",
+      "point": [
+        191,
+        30
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Schweitzer",
+      "icon": "peak",
+      "target": [
+        -159,
+        -376
+      ],
+      "elevation_m": 1673,
+      "eye": [
+        4878,
+        1512,
+        37
+      ],
+      "width_m": 5244
+    },
+    {
+      "name": "Lakeview Lodge",
+      "icon": "camera",
+      "target": [
+        -322,
+        1114
+      ],
+      "eye": [
+        1150,
+        520,
+        9
+      ],
+      "labels": [
+        "327164360",
+        "13737296",
+        "13739800",
+        "129602926",
+        "129602927"
+      ],
+      "readout": [
+        -142,
+        1115
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        -700,
+        -300
+      ],
+      "eye": [
+        1359,
+        900,
+        -636
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        4,
+        0
+      ],
+      "eye": [
+        0,
+        8742,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 5681
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        48.36726,
+        -116.64481
+      ],
+      "elevation_m": 1950
+    },
+    "base": {
+      "coordinates": [
+        48.39758,
+        -116.6081
+      ],
+      "elevation_m": 1221
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/OTX/170,119/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KSZT/observations?limit=240",
+      "label": "NWS OTX and Sandpoint Airport"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS · USGS 3DEP, GMTED2010 and SRTM",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "Public domain (USGS)"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS OTX and Sandpoint Airport",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-30T23:26:30.982Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-30T22:28:17Z",
+    "elevation": [
+      "ID_NorthernID_2019_D19 100%"
+    ],
+    "warnings": []
+  },
+  "backcountry": {
+    "available": true,
+    "because": [
+      "a continuous slope of 589 m and 25 ha off the runs"
+    ]
+  },
+  "files": {
+    "weather": "weather.json",
+    "navigation": "navigation.json"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Tamarack Resort",
+  "slug": "tamarack",
+  "region": "West Mountains",
+  "state": "Idaho",
+  "country": "US",
+  "center": [
+    44.6851,
+    -116.1428
+  ],
+  "website": "https://tamarackidaho.com/",
+  "lifts": {
+    "257183859": {
+      "seats": 4,
+      "archetype": "quad"
+    },
+    "257183861": {
+      "seats": 4,
+      "archetype": "quad"
+    },
+    "257183862": {
+      "seats": 4,
+      "archetype": "quad"
+    },
+    "257183863": {
+      "seats": 4,
+      "archetype": "quad"
+    }
+  },
+  "trails": {
+    "1356799053": {
+      "name": "Hillary Step"
+    },
+    "1373473346": {
+      "park": false,
+      "halfpipe": false
+    }
+  }
+}

@@ -64,7 +64,7 @@ The function never answers 403 or 404, because the distribution replaces those w
 - **IDs:** the keys are feature IDs from the map. A lift that is missing, or a trail in `unreportedTrails`, has no status. The map draws it as closed, and its card says that the status is not reported. A source that lists only lifts therefore hides every run. Words such as "on hold", "scheduled" and "open Friday" are not a status either, so most lifts have none before opening time. Hoodoo and Mt Seymour list hours for their lifts. Hours are a plan, so there only "Closed" counts. For a report with day and night columns, the answer holds the day.
 - **`openParks`** lists mapped trail IDs with an explicit open park or pipe report. A park needs a matching name or reviewed alias in a park row. An open alpine trail with the same name cannot open the park. Closed and unreported parks use the usual trail lists. Older snapshots without this field cannot establish an opening.
 - **`parkCounts`** gives optional counts by park ID. Mountain Powder supplies a `total` per park. Its default zero also appears on runs without a report, so only positive totals are shown. Boyne reports open `jumps` and `jibs`, including explicit zeroes. The map can also read `rails`, `halfpipes` and `superpipes` when supplied. A missing field is unknown. Resort-wide totals, park size labels, illustrative models and community pins never supply a count.
-- **Runs in sections:** where the map keeps a run whole and the report splits it, the run has a status only when all its sections share one, and the map has none of those sections by itself. Revelstoke repeats run names by elevation band. Conflicting or unknown openings leave the run unreported. Every band must report grooming for the run to count as groomed.
+- **Runs in sections:** where the map keeps a run whole and the report splits it, the run has a status only when all its sections share one, and the map has none of those sections by itself. Revelstoke repeats run names by elevation band. Conflicting or unknown openings leave the run unreported. Every band must report grooming for the run to count as groomed. When aliases match rows with different names to one run, as at Tamarack, the openings must also agree, and every row must be groomed for the run to count as groomed.
 - **`reportedOn`** is the date that the report gives. Many sources give none, and the map then says "undated report". So does Eaglecrest, whose only date is that of the weather table. Sundance also dates only its weather. Alta dates its weather and its lifts separately, so the newest `updated_at` of a lift or run is the date. A page left over from last season would look the same, so compare undated sources with the resort's home page before the season starts.
 - **An "Updated" time can be the time of the visit.** Homewood's page prints the current time there, so an old report would always look fresh. Before you use such a time as the report date, fetch the page twice, some minutes apart. If the time follows the clock, leave the source undated.
 - **`groomedTrails`** is missing when the report marks no run as groomed, because many reports leave grooming out. Grooming is separate from opening. Skibowl lists its groomed runs but never says which runs are open, so those runs are in both `groomedTrails` and `unreportedTrails`. The map shows such runs only with Highlight groomed runs or All trail lines on. Alta's `status` can say "Groomed" for a run that has not opened, so only its `open` field counts. Beaver Mountain gives each run one mark and counts groomed runs as open.
@@ -89,6 +89,15 @@ The function never answers 403 or 404, because the distribution replaces those w
 - **Lutsen Mountains and Granite Peak** share a system with one icon for each lift and run. "Projected", "On Hold" and an icon with only a number are not a status. Granite Peak lists some runs under two lifts, and both rows must agree. Only the words on their pages have a date, and the time beside the snow follows the clock, so both reports are undated.
 - **Terry Peak:** lifts and runs can share a name, so each comes from its own section of the page.
 - **Welch Village:** the report lists runs and parks, but no lifts. The day beside the list counts, not the one above the words.
+
+[Four ski areas in Idaho](../pipeline/live/ops/idaho.mjs) also have their own readers:
+
+- **Bogus Basin:** the page holds the status of every lift and run as data for its own scripts. Runs groomed that morning or the evening before count as groomed. A mark for the last 48 hours does not.
+- **Tamarack:** lifts, runs and snow each have a date, and each lift has its hours. The report is as old as the older of its lift and run lists, and snow that is older than them is left out, as at Bogus Basin and Silver Mountain. Nordic trails share names with runs, so only the downhill list counts.
+- **Silver Mountain:** the report splits runs that the map keeps whole. All parts must share a status, and all must be groomed for the run to count as groomed.
+- **Lost Trail:** the report counts open lifts and runs, such as "5/5" and "69/69", and gives an hour for each chair. All or none gives a status to the five chairs and to the runs that the resort's trail map names, if the page says that the area runs on that day of the week. Any other count gives none. Terrain behind gates never has a status. The count may stay on the page when the area is closed, so it holds only on the day of the report.
+
+Schweitzer comes from the public directory of Mountain Powder. Its cross-country trails are an area of their own there and are left out.
 
 Planned lift hours without an opening status, as at Arctic Valley, are not a status. Read the legend of the page too, because “Open” can mean open for the season, as at Snowy Range.
 
@@ -198,7 +207,7 @@ Checked 2026-12-30.
 
 ### Allowed and wired
 
-238 mapped mountains.
+243 mapped mountains.
 
 | Provider | Mountains | Basis | Terms | Ask |
 | --- | --- | --- | --- | --- |
@@ -292,7 +301,7 @@ Checked 2026-12-30.
 | Ski Wentworth | ski-wentworth | robots.txt allows the page. The site publishes no website terms. | None found | [Contact](https://www.skiwentworth.ca/contact-us-group) |
 | Sugarloaf Provincial Park | sugarloaf-provincial-park | robots.txt allows the page. The site publishes no website terms. | None found | [Contact](https://parcsugarloafpark.ca/contact/) |
 | Vail Resorts (Epic) | afton-alps, attitash, beaver-creek, big-boulder-ski-resort-area, boston-mills, brandywine, breckenridge, crotched-mountain, heavenly, hidden-valley, hunter-mountain, jack-frost, keystone, kirkwood, laurel-mountain, liberty, mount-snow, mount-sunapee, northstar, okemo, park-city, roundtop, seven-springs, stevens-pass, stowe, vail, whistler-blackcomb, whitetail, wildcat | The report page is public and robots.txt allows it. The website terms restrict automated reading or reuse. Only facts and a short, credited excerpt are kept. | [Terms](https://www.epicpass.com/policies) | [Contact](https://www.vailresorts.com/) |
-| Alterra Mountain Company (Ikon) | arapahoe-basin, bear-mountain, deer-valley, mammoth-mountain, snow-summit, snow-valley-mountain-resort, steamboat, winter-park | These resorts publish public reports through Mountain Powder. The feeds require no key and robots.txt allows them. The website terms restrict automated reading or reuse. | [Terms](https://www.alterramtn.co/en/terms-of-use) | [Contact](https://www.alterramtnco.com/) |
+| Alterra Mountain Company (Ikon) | arapahoe-basin, bear-mountain, deer-valley, mammoth-mountain, schweitzer, snow-summit, snow-valley-mountain-resort, steamboat, winter-park | These resorts publish public reports through Mountain Powder. The feeds require no key and robots.txt allows them. The website terms restrict automated reading or reuse. | [Terms](https://www.alterramtn.co/en/terms-of-use) | [Contact](https://www.alterramtnco.com/) |
 | Willamette Pass | willamette-pass | robots.txt allows the public lift and trail page. Website terms prohibit automated access and restrict reuse. | [Terms](https://www.willamettepass.ski/website-terms-of-use/) | [Contact](https://www.willamettepass.ski/contact-us/) |
 | Mt. Ashland Ski Area | mount-ashland | robots.txt allows the public mountain report. No restriction on automated reading was found in the published terms. | [Terms](https://www.mtashland.com/terms-privacy/) | [Contact](https://www.mtashland.com/contact-us/) |
 | Mt. Bachelor (POWDR) | mt-bachelor | The report page offers these addresses to programs. The website terms restrict automated reading. Only facts are kept. | [Terms](https://www.powdr.com/terms/) | [Contact](https://www.mtbachelor.com/culture/community/contact-us/) |
@@ -386,6 +395,10 @@ Checked 2026-12-30.
 | Granite Peak Ski Area | granite-peak | Robots.txt allows the public mountain report. It lists lifts, runs, parks and grooming, and dates only its words. The published terms do not limit automated reading or reuse of the report. | [Terms](https://www.skigranitepeak.com/terms-conditions) | [Contact](https://www.skigranitepeak.com/contact-us) |
 | Terry Peak Ski Area | terry-peak | Robots.txt allows the public trails and lifts page. It has a time and lists lifts, runs and grooming. | None found | [Contact](https://terrypeak.com/contact) |
 | Welch Village | welch-village | Robots.txt allows the public snow report. It dates its list of open and closed runs. It lists no lifts or grooming. The published terms do not limit automated reading or reuse of the report. | [Terms](https://www.welchvillage.com/terms-and-conditions/) | [Contact](https://www.welchvillage.com/contact/) |
+| Bogus Basin | bogus-basin | robots.txt allows both pages. The trail page carries the status of each lift and run. The published policies do not cover use of the website. | None found | [Contact](https://bogusbasin.org/about-bogus/contact/) |
+| Tamarack Resort | tamarack | robots.txt allows the page and asks for ten seconds between requests. The published policies do not limit automated reading or reuse of the report. Lifts, runs and snow have separate update dates. | [Terms](https://tamarackidaho.com/resort-policies) | [Contact](https://tamarackidaho.com/about/contact-us) |
+| Silver Mountain Resort | silver-mountain | robots.txt allows both pages. The published terms do not limit automated reading or reuse of the report. The status page lists each chair with its runs. | [Terms](https://silvermt.com/terms-of-use/) | [Contact](https://silvermt.com/contact-us/) |
+| Lost Trail Ski Area | lost-trail | robots.txt allows the daily report. The published policies do not limit automated reading or reuse. The report counts the open lifts and runs without naming them, so only all or none gives a status. | [Terms](https://losttrail.com/lost-trail-policies/) | [Contact](https://losttrail.com/contact-us/) |
 
 ### Allowed only with a key or an agreement
 
@@ -401,7 +414,7 @@ Checked 2026-12-30.
 
 ### Blocked by robots.txt, a firewall or a challenge
 
-40 mapped mountains.
+41 mapped mountains.
 
 | Provider | Mountains | Basis | Terms | Ask |
 | --- | --- | --- | --- | --- |
@@ -447,6 +460,7 @@ Checked 2026-12-30.
 | Snow King Mountain | snow-king-mountain | robots.txt allows the website, but it answers an identified program with a bot challenge. No report was read. | None found | [Contact](https://snowkingmountain.com/) |
 | Great Divide Ski Area | great-divide | The conditions page needs a script whose host returns 403 for robots.txt. The site terms also prohibit automated collection. | [Terms](https://www.skigd.com/terms-of-use) | [Contact](https://www.skigd.com/contact-us) |
 | Cascade Mountain | cascade-mountain | The website answers an identified program with a bot check, even for robots.txt. | None found | [Contact](https://www.cascademountain.com/) |
+| Brundage Mountain | brundage | The website refuses an identified program. (403) | None found | [Contact](https://brundage.com/) |
 
 ### No feed that a program can read
 

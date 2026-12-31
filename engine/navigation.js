@@ -1,4 +1,6 @@
 import * as T from "three";
+/** The least height of the eye above the ground, in meters. */
+const CLEAR_OF_GROUND = 30;
 export const distance = ([a, b], [c, d]) => Math.hypot(a - c, b - d);
 export function endpoints(f, height) {
   const a = f.path[0],
@@ -84,7 +86,18 @@ export function frameFeature(f, action, height, cam) {
       offset.y = base ? 133 : 243;
     }
   }
-  return [target, target.clone().add(offset)];
+  const eye = target.clone().add(offset);
+  // In a narrow valley the far slope or a spur can stand in the way. Raise the
+  // eye until the line to the target passes over the ground.
+  if (action !== "Full")
+    for (let t = 0.2; t < 1.01; t += 0.1) {
+      const ground = height(target.x + offset.x * t, target.z + offset.z * t);
+      eye.y = Math.max(
+        eye.y,
+        target.y + (ground - target.y) / t + CLEAR_OF_GROUND,
+      );
+    }
+  return [target, eye];
 }
 
 /** Distance and downhill direction on a mapped line in the horizontal plane. */

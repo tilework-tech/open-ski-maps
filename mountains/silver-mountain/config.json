@@ -1,0 +1,58 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Silver Mountain Resort",
+  "slug": "silver-mountain",
+  "region": "Bitterroot Range",
+  "state": "Idaho",
+  "country": "US",
+  "center": [
+    47.5131,
+    -116.1327
+  ],
+  "website": "https://silvermt.com/",
+  "lifts": {
+    "164663471": {
+      "name": "Silver Mountain Gondola"
+    },
+    "257035233": {
+      "seats": 2
+    }
+  },
+  "trails": {
+    "386846118": {
+      "name": "Silver Basin"
+    },
+    "1340853523": {
+      "name": "Silver Basin Traverse"
+    },
+    "1340853522": {
+      "name": "Sheer Bliss"
+    },
+    "386851437": {
+      "name": "Quicksilver"
+    },
+    "386851587": {
+      "name": "Alpenway"
+    },
+    "1340853525": {
+      "name": "Lower Paymaster"
+    },
+    "1340853526": {
+      "name": "Lower Terrible Edith"
+    },
+    "386850928": {
+      "name": "Heaven"
+    },
+    "1340648716": {
+      "park": false,
+      "halfpipe": false
+    }
+  },
+  "weather": {
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/OTX/180,75/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KMLP/observations?limit=240",
+      "label": "NWS OTX and Mullan Pass"
+    }
+  }
+}

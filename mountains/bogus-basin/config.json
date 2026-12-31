@@ -1,0 +1,35 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Bogus Basin",
+  "slug": "bogus-basin",
+  "region": "Boise Mountains",
+  "state": "Idaho",
+  "country": "US",
+  "center": [
+    43.7784,
+    -116.0924
+  ],
+  "website": "https://bogusbasin.org/",
+  "nightSkiing": {
+    "available": true,
+    "source": "https://bogusbasin.org/your-mountain/maps-statistics/"
+  },
+  "lifts": {
+    "1263931355": {
+      "name": "Bitterroot #5"
+    },
+    "1239002101": null
+  },
+  "weather": {
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/BOI/138,92/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KBOI/observations?limit=240",
+      "label": "NWS BOI and Boise Air Terminal"
+    }
+  },
+  "trails": {
+    "1328694372": {
+      "park": true
+    }
+  }
+}

@@ -1,0 +1,22 @@
+[
+  {
+    "id": "lost-trail-white-house",
+    "targetType": "lift",
+    "targetId": "257007840",
+    "title": "The White House: gates only",
+    "body": "Hollywood Bowl, The Play Ground, Burnt Trees, Lost Woods and the chutes beside them are for experts. Enter only through an open gate.",
+    "category": "access",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-30T23:00:00Z"
+  },
+  {
+    "id": "lost-trail-uphill",
+    "targetType": "lift",
+    "targetId": "257007836",
+    "title": "Uphill travel",
+    "body": "The uphill route is closed while the lifts run. The ski area then asks tourers to buy a one-ride or day ticket to reach the backcountry.",
+    "category": "access",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-30T23:00:00Z"
+  }
+]

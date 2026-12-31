@@ -278,6 +278,12 @@ const away = ([x, z], paths) =>
   );
 // Until every map is refreshed, the others still hold lines from an older search.
 for (const slug of [
+  "bogus-basin",
+  "brundage",
+  "lost-trail",
+  "schweitzer",
+  "silver-mountain",
+  "tamarack",
   "alta",
   "arapahoe-basin",
   "beaver-mountain",
@@ -347,6 +353,12 @@ for (const slug of [
 // A densely wooded mountain can have hike zones without a single ski line.
 test("the reviewed maps retain their cut-back lines and ski corridors", () => {
   for (const slug of [
+    "bogus-basin",
+    "brundage",
+    "lost-trail",
+    "schweitzer",
+    "silver-mountain",
+    "tamarack",
     "49-degrees-north",
     "alpental",
     "alyeska",
@@ -429,6 +441,25 @@ test("Sugarloaf's Burnt Mountain needs a hike in, and Brackett Basin glides back
   assert.ok(burnt("hike-in") > 0.6, String(burnt("hike-in")));
   assert.ok(brackett("clear") > 0.6, String(brackett("clear")));
   assert.ok(burnt("hike-out") + burnt("no-way-out") < 0.05);
+});
+test("Silver Mountain's ski lines stay out of the Bunker Hill Superfund site and closed terrain", () => {
+  const { navigation, project } = load("silver-mountain");
+  // Wardner, Deadwood Gulch, the capped smelter site and the west side of Wardner Peak
+  for (const spot of [
+    [47.5236, -116.1336],
+    [47.52, -116.16],
+    [47.5415, -116.155],
+    [47.4925, -116.147],
+  ]) {
+    const [x, z] = project(spot, true);
+    for (const { id, path, approach = [] } of navigation.corridors)
+      assert.ok(
+        [...path, ...approach].every(
+          ([a, b]) => Math.hypot(a - x, b - z) > 250,
+        ),
+        id + " passes " + spot,
+      );
+  }
 });
 for (const slug of navigable)
   test(

@@ -1,0 +1,20 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Lost Trail Ski Area",
+  "slug": "lost-trail",
+  "region": "Bitterroot Range",
+  "state": "Idaho / Montana",
+  "country": "US",
+  "center": [
+    45.6964,
+    -113.9575
+  ],
+  "website": "https://losttrail.com/",
+  "weather": {
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/MSO/98,76/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KHRF/observations?limit=240",
+      "label": "NWS MSO and Ravalli County Airport"
+    }
+  }
+}

@@ -24,6 +24,7 @@
 // - `invited`: the resort's page offers this address to programs.
 import { community } from "./community.mjs";
 import { localDate, reportDate } from "./dates.mjs";
+import { idaho } from "./idaho.mjs";
 import { between } from "./hours.mjs";
 import { midwest } from "./midwest.mjs";
 import { rockies } from "./rockies.mjs";
@@ -541,7 +542,7 @@ const mountainPowder = {
 };
 
 // The public directory includes separate summer entries with similar names.
-const sharedPowder = (name, areaName) => ({
+const sharedPowder = (name, areas) => ({
   ...mountainPowder,
   provider: "alterra",
   url: "https://www.mtnpowder.com/feed/",
@@ -554,8 +555,8 @@ const sharedPowder = (name, areaName) => ({
     return JSON.stringify({
       reportedOn: SnowReport.LastUpdate,
       SnowReport,
-      MountainAreas: areaName
-        ? MountainAreas.filter((area) => area.Name === areaName)
+      MountainAreas: areas
+        ? MountainAreas.filter((area) => areas.includes(area.Name))
         : MountainAreas,
     });
   },
@@ -565,7 +566,7 @@ const sharedPowder = (name, areaName) => ({
 const bigBear = (name) => ({
   name,
   page: "https://www.bigbearmountainresort.com/mountain-information",
-  ...sharedPowder(name, name),
+  ...sharedPowder(name, [name]),
 });
 
 /** Alta's page carries its lifts, runs and weather for its own scripts. */
@@ -4562,6 +4563,27 @@ export const sources = [
         fresh: centimetres(conditions.snow24, "in"),
       }),
   },
+  {
+    slug: "schweitzer",
+    name: "Schweitzer",
+    page: "https://www.schweitzer.com/mountain-info/mountain-report",
+    // The other areas hold cross-country trails and activities.
+    ...sharedPowder("Schweitzer", ["Schweitzer Bowl", "Outback Bowl"]),
+    aliases: {
+      "Sunnyside Double": "Sunny Side",
+      // The map names one section and keeps the rest under the plain name.
+      "G-3 (lower)": "G-3",
+      "Kaniksu (lower)": "Kaniksu",
+      "Sam's Alley (upper)": "Sam's Alley",
+      "Stiles (upper)": "Stiles",
+      // Spelling, and the letter of a chute
+      "Jimmy's Run (lower)": "Jimmie's Run (J.R.)",
+      "Jimmy's Run (upper)": "Jimmie's Run (J.R.)",
+      "Bud's Chute (B)": "Bud's Chute",
+      "K-MAC's (D)": "K-Mac's",
+    },
+  },
+  ...idaho,
 ].map((source) => ({
   provider: source.slug,
   ...source,

@@ -88,7 +88,7 @@ const byRegion = {
   Utah: 'alta beaver-mountain brian-head brighton cherry-peak deer-valley eagle-point nordic-valley park-city powder-mountain snowbasin snowbird solitude sundance wasatch-peaks-ranch',
   Wyoming: 'antelope-butte grand-targhee jackson-hole pine-creek snow-king-mountain snowy-range',
   Montana: 'big-sky blacktail-mountain great-divide montana-snowbowl red-lodge-mountain showdown turner-mountain',
-  Idaho: 'kelly-canyon lookout-pass pebble-creek pomerelle soldier-mountain sun-valley',
+  Idaho: 'bogus-basin brundage kelly-canyon lookout-pass lost-trail pebble-creek pomerelle schweitzer silver-mountain soldier-mountain sun-valley tamarack',
   'New Mexico': 'pajarito-mountain red-river sandia-peak sipapu',
   Nevada: 'diamond-peak mount-rose',
   California:
@@ -114,8 +114,8 @@ test('regions hold all live maps between them', () => {
     expect(live.map((m) => m.slug).sort()).toEqual(byRegion[name as keyof typeof byRegion].split(' '))
   }
   const listed = Object.values(byRegion).flatMap((slugs) => slugs.split(' '))
-  expect(listed).toHaveLength(429)
-  expect(selectMountains(MountainRegistry, {})).toHaveLength(429)
+  expect(listed).toHaveLength(435)
+  expect(selectMountains(MountainRegistry, {})).toHaveLength(435)
 })
 test('the site speaks of mountains everywhere, not of one coast', () => {
   for (const file of ['README.md', 'web/index.html', 'web/src/main.ts', 'web/docs.md', 'pack.schema.json'])
