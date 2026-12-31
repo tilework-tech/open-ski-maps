@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
 import { readFileSync } from 'node:fs'
 import { afterEach, beforeEach, expect, test, vi } from 'vitest'
-import { MountainRegistry, regions } from '../src/registry'
+import { MountainRegistry, broadRegions, regions } from '../src/registry'
 import names from '../../mountains/regions.json'
 
 const live = MountainRegistry.filter((m) => m.status === 'live')
@@ -34,7 +34,7 @@ async function open(width: number, height: number) {
   Object.defineProperty(root, 'clientHeight', { value: height })
   const { atlas } = await import('../src/atlas')
   const chosen: string[] = []
-  const focus = atlas(
+  const { focus } = atlas(
     root,
     (m) => chosen.push(m.slug),
     (region) => focus(region, false),
@@ -131,12 +131,13 @@ for (const [device, [width, height]] of Object.entries(sizes)) {
     expect(Math.min(topLeft.x, topLeft.y)).toBeGreaterThanOrEqual(-0.01)
     expect(Math.max(bottomRight.x, bottomRight.y)).toBeLessThanOrEqual(WORLD)
   })
-  test.each(Object.entries(regions))(
+  const places = [...Object.keys(regions).map((code) => [code, [code]] as const), ...Object.entries(broadRegions)]
+  test.each(places)(
     `region %s shows each of its mountains on a ${device}, with some country around them`,
-    async (code) => {
+    async (place, codes) => {
       const map = await open(width, height)
-      map.focus(code, false)
-      for (const m of live.filter((m) => m.region === code)) {
+      map.focus(place, false)
+      for (const m of live.filter((m) => codes.includes(m.region))) {
         const pin = map.named(m.name)
         expect(pin, m.name).toBeDefined()
         expect(inside(pin!), m.name).toBe(true)
@@ -195,6 +196,12 @@ test.each([
   let seen = named()
   for (let i = 0; i < 4; i++, seen = [...seen, ...named()]) map.key('+')
   expect(seen).toContain(name)
+})
+test('a broad region outlines all of its states', async () => {
+  const map = await open(...sizes.desktop)
+  map.focus('Rockies & Southwest', false)
+  const outlined = [...map.root.querySelectorAll('path.selected')].map((path) => path.getAttribute('data-region'))
+  expect(outlined.sort()).toEqual([...broadRegions['Rockies & Southwest']].sort())
 })
 test('zooming in stops where the terrain is still sharp, by button, key and wheel', async () => {
   const map = await open(...sizes.desktop)

@@ -212,28 +212,30 @@ p {
   width: 18px;
   height: 18px;
 }
-.scope {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px 24px;
-  margin: 20px 0;
+.heading {
+  gap: 14px;
 }
-#regions {
+.title {
+  margin-right: auto;
+}
+#regions,
+#states {
   display: flex;
   flex-wrap: wrap;
-  gap: 9px;
-  /* Three rows and the top of the next, which shows that there are more. */
-  max-height: 160px;
-  overflow: auto;
-  scrollbar-width: thin;
-  scrollbar-color: #ffffff40 transparent;
+  gap: 8px;
 }
-.counts {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 18px;
+#regions {
+  margin: 18px 0 14px;
+}
+/* The states belong to the pressed region above them. */
+#states {
+  width: fit-content;
+  gap: 4px;
+  margin: -4px 0 14px;
+  padding: 5px;
+  border: 1px solid var(--stroke);
+  border-radius: 14px;
+  background: #1c1c30;
 }
 #site #offline-maps {
   padding: 9px 15px;
@@ -257,6 +259,7 @@ p {
   display: flex;
   align-items: center;
   gap: 7px;
+  margin-top: 5px;
   color: #d9d7e4;
   font-size: 14px;
   white-space: nowrap;
@@ -264,21 +267,31 @@ p {
 #live-count b {
   color: #fffaf1;
 }
-#regions button {
-  padding: 9px 17px;
+#regions button,
+#states button {
+  padding: 9px 16px;
   border-radius: 30px;
   border: 1px solid #ffffff30;
   background: #1c1c30;
   color: #d5d4e1;
   font-size: 14px;
   font-weight: 650;
-  white-space: nowrap;
+  line-height: 1.2;
+}
+#states button {
+  padding: 7px 12px;
+  border-radius: 9px;
+  border-color: transparent;
+  background: none;
+  font-size: 13px;
 }
 #regions button:hover,
+#states button:hover,
 #site .tabs button[aria-pressed='false']:hover {
   background: #37354b;
 }
-#regions button[aria-pressed='true'] {
+#regions button[aria-pressed='true'],
+#states button[aria-pressed='true'] {
   color: #ffb888;
   background: #ff935419;
   border-color: #ff9a66;
@@ -526,27 +539,112 @@ p {
   height: 17px;
   accent-color: var(--sun);
 }
-.filters select,
-.search {
+.filters select {
   border: 1px solid var(--stroke);
   background: #131325;
   border-radius: 9px;
   color: white;
   padding: 10px 12px;
 }
+.search {
+  position: relative;
+  /* Its list lies over the map and the table. */
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  flex: 0 1 440px;
+  min-width: 0;
+  height: 48px;
+  padding-left: 15px;
+  border: 1px solid #ffffff40;
+  border-radius: 12px;
+  background: #222236;
+}
+.search:hover {
+  border-color: #fff6;
+}
 .search:focus-within {
-  outline: 3px solid #ffca87;
-  outline-offset: 2px;
+  border-color: #ffca87;
+  box-shadow: 0 0 0 2px #ffca87;
+}
+.search > i {
+  color: #ffaf78;
+}
+.search input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0 12px 0 10px;
+  border: 0;
+  background: none;
+  color: white;
+  font-size: 16px;
 }
 #site .search input:focus-visible {
   outline: none;
 }
-.search input {
-  width: 100%;
-  background: none;
-  border: 0;
+.search input::placeholder {
+  color: var(--quiet);
+  opacity: 1;
+}
+#site .search button {
+  width: 44px;
+  height: 100%;
+  font-size: 24px;
+  color: var(--quiet);
+}
+#site .search button:hover {
   color: white;
-  min-width: 0;
+}
+#matches {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: -1px;
+  right: -1px;
+  max-height: min(480px, 60dvh);
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 6px;
+  border: 1px solid #ffffff40;
+  border-radius: 12px;
+  background: #1c1c30;
+  box-shadow: 0 14px 40px #0b0b18b3;
+}
+#matches p {
+  padding: 9px 11px;
+  color: var(--quiet);
+  font-size: 13px;
+}
+#match-elsewhere {
+  font-weight: 750;
+}
+#matches [role='option'] {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  column-gap: 12px;
+  padding: 7px 11px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+#matches [role='option'] > :first-child {
+  font-size: 15px;
+  font-weight: 750;
+}
+#matches [role='option'] > :nth-child(2) {
+  grid-row: 2;
+  color: var(--quiet);
+  font-size: 13px;
+}
+#matches .status {
+  grid-area: 1 / 2 / 3;
+}
+#matches [role='option']:hover,
+#matches [aria-selected='true'] {
+  background: #37354b;
+}
+#matches [aria-selected='true'] {
+  box-shadow: inset 0 0 0 2px #ffca87;
 }
 #result {
   margin-left: auto;
@@ -756,27 +854,41 @@ th span {
   min-height: 44px;
   padding: 0 16px;
 }
+/* All broad regions stay in one row on a laptop. */
+@media (max-width: 1300px) {
+  #regions {
+    gap: 6px;
+  }
+  #regions button {
+    padding: 9px 11px;
+    font-size: 13px;
+  }
+}
+/* Below that they stand in two rows of four, so that no name is cut off. */
+@media (max-width: 1130px) {
+  #regions {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+  }
+  #regions button {
+    padding-inline: 4px;
+    border-radius: 12px;
+  }
+}
 @media (max-width: 1050px) {
   #site .wrap {
     width: 92%;
   }
-  #regions {
-    flex-wrap: nowrap;
-    overflow: auto;
-    scrollbar-width: none;
-    padding: 4px;
+  .heading {
+    flex-wrap: wrap;
   }
-  .scope {
-    flex-direction: column;
-    align-items: stretch;
-    margin: 14px -4px;
+  /* A row of its own, which leaves room for the Offline maps button. */
+  .search {
+    order: 1;
+    flex: 1 1 60%;
   }
-  #live-count {
-    padding-left: 6px;
-  }
-  #regions button {
-    font-size: 13px;
-    padding: 9px 14px;
+  #site #offline-maps {
+    order: 2;
   }
   #site footer {
     gap: 22px;
@@ -854,7 +966,8 @@ th span {
     width: 15px;
     margin: 0;
   }
-  #site main {
+  #site main,
+  #site.compact main {
     padding-top: 18px;
   }
   #site h2 {
@@ -868,8 +981,39 @@ th span {
   #site .tabs svg {
     width: 14px;
   }
+  .heading {
+    gap: 12px;
+  }
+  #live-count {
+    margin-top: 2px;
+    font-size: 13px;
+  }
+  /* The name stays for screen readers. */
+  #site #offline-maps {
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border-radius: 12px;
+    font-size: 0;
+    gap: 3px;
+  }
+  #offline-maps b {
+    font-size: 13px;
+  }
   #regions {
-    margin: 10px -4px;
+    margin: 12px 0;
+    gap: 6px;
+  }
+  #regions button {
+    font-size: clamp(10.5px, 3.05vw, 13px);
+    padding: 5px 2px;
+  }
+  #states {
+    margin-top: -6px;
+    gap: 0;
+  }
+  #states button {
+    padding: 7px;
   }
   #atlas,
   #site.compact #atlas {
@@ -892,8 +1036,7 @@ th span {
     font-size: 12px;
     padding: 10px;
   }
-  .filters select,
-  .search {
+  .filters select {
     width: 100%;
   }
   .filters label {
@@ -941,6 +1084,7 @@ th span {
   #site nav a,
   #site .tabs button,
   #regions button,
+  #states button,
   .filters label,
   #site #offline-maps,
   #empty button {
@@ -954,14 +1098,10 @@ th span {
     width: 44px;
     height: 44px;
   }
-  #site .filters select,
-  #site .search input {
+  #site .filters select {
     height: 44px;
-    font-size: 16px;
-  }
-  .filters select,
-  .filters .search {
     padding-block: 0;
+    font-size: 16px;
   }
   #empty button {
     padding: 0 10px;

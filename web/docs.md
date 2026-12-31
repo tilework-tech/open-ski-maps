@@ -14,7 +14,7 @@ Path: @/web
 tiles.mapterhorn.com --> terrain.worker.ts --> basemap.ts <-- shipped tiles
                                                    |
 mountains/index.json                               v
-mountains/regions.json --> registry.ts --> atlas.ts, directory.ts   (explorer)
+mountains/regions.json --> registry.ts --> atlas.ts, directory.ts, search.ts   (explorer)
                              ^               |  choose a mountain
 mountains/<slug>/pack        |               v
    --> tools/packs.mjs --> virtual:packs --> main.ts --> mountSkiMap (engine/)
@@ -33,12 +33,15 @@ tools/offline.mjs --> /sw.js: the page and the list of app files
 
 ### Core Implementation
 
-- **Explorer:** [atlas.ts](src/atlas.ts) holds the camera, pins, names and state outlines. Each camera frame [merges nearby pins](src/explorer.ts) by screen distance, so zooming separates clusters. Each group tracks its nearest later neighbor. If the horizontal or vertical gap alone exceeds the current best distance, the search skips that candidate. Ties go to the earlier pin. Choosing a region fits the map to its mountains, or filters the [table](src/directory.ts) when that is showing. The fitted map is at least about 50 miles wide, so a region with one mountain still shows its surroundings. It shifts when a pin, or the cluster that holds it, would lie under the zoom buttons or past the edge. A state name moves up or down when a pin stands in the middle of the state. It takes its place before the labels of the pins, and is hidden when no place is free. Pins and table rows share one selection handler.
+- **Explorer:** [atlas.ts](src/atlas.ts) holds the camera, pins, names and state outlines. Each camera frame [merges nearby pins](src/explorer.ts) by screen distance, so zooming separates clusters. Each group tracks its nearest later neighbor. If the horizontal or vertical gap alone exceeds the current best distance, the search skips that candidate. Ties go to the earlier pin. Choosing a place hides the pins outside it and fits the map to the rest, or filters the [table](src/directory.ts) when that is showing. The fitted map is at least about 50 miles wide, so a region with one mountain still shows its surroundings. It shifts when a pin, or the cluster that holds it, would lie under the zoom buttons or past the edge. A state name moves up or down when a pin stands in the middle of the state. It takes its place before the labels of the pins, and is hidden when no place is free. Pins, table rows and search results share one selection handler.
 - **No mountain comes first.** The table and the map's switcher list mountains by name until the visitor picks another order.
 - **Table status:** "Live data" or "Map only" comes from `liveOps`, and the filter uses it. A mountain without a report today still says "Live data".
 - **Open counts:** the trails, lifts and acres that are open come from one request to [`/api/ops/summary`](../docs/live-feeds.md#summary) when the table is shown. The totals beside them are what the resort reports on, as in the map's panel, and not the mapped counts of the other columns. A dash means that nothing was reported, and such rows sort last in both directions.
-- **Table search** matches the mountain name, the region code and the full state or province name, with or without accents.
-- **Regions:** `regions` in [registry.ts](src/registry.ts) keeps the entries of [regions.json](../mountains/regions.json) that hold a mountain in the catalog, in the order of that file. Only these get a filter button and react to a tap on the map.
+- **One place and one search:** [main.ts](src/main.ts) holds the chosen place and the search text for both views, so they stay when the view changes. The address holds neither. The number of live maps follows both.
+- **Search:** `searcher` in [explorer.ts](src/explorer.ts) ranks the matches. The name as typed comes first, then short forms such as Mt, Mount and Mont, then older addresses, and the state or province. Accents, punctuation and spaces do not matter. The name of a broad region counts only when no mountain matches otherwise, so "Alaska" means the state and not all of West Coast & Alaska.
+- **Search results:** on the map, a search hides the pins that do not match. The camera moves only when every match lies outside the view, and comes back when the search ends. [search.ts](src/search.ts) lists the best matches, with those outside the chosen place under "Elsewhere". Enter opens the active result, or the first one. Escape clears the search. In the table the rows are the results, so no list opens.
+- **Regions:** `regions` in [registry.ts](src/registry.ts) keeps the entries of [regions.json](../mountains/regions.json) that hold a mountain in the catalog, in the order of that file. Those with a live map react to a tap on the map.
+- **Broad regions:** `BROAD` in [registry.ts](src/registry.ts) groups the states and provinces and sets the order of their buttons. A place is the code of a state, the name of a broad region, or empty for everything, and `inPlace` tests it. The explorer shows a row of broad regions, and under it the states of the open one. Only those with a live map get a button. A tap on a state on the map also opens its broad region.
 - **Camera:** positions are in Web Mercator units from [mercator.ts](src/mercator.ts), where the whole world is 256 wide. At a scale of 2^z, one unit is one pixel of zoom z.
 - **Relief:** [basemap.ts](src/basemap.ts) draws 512-pixel tiles on a canvas under the outlines and pins. [tiles.ts](src/tiles.ts) picks them for each view. Until a tile arrives, the matching part of a coarser one stands in.
 
@@ -68,12 +71,13 @@ tools/offline.mjs --> /sw.js: the page and the list of app files
 
 ### Add a region
 
-In the United States and Canada, the explorer already knows every state and province. Build or import the first mountain there, and its filter appears. Then add the region to the lists in [explorer.test.ts](test/explorer.test.ts) and [site.spec.ts](../e2e/site.spec.ts).
+In the United States and Canada, the explorer already knows every state and province. Build or import the first mountain there, and its button appears under its broad region. Then add the region to the lists in [explorer.test.ts](test/explorer.test.ts) and [site.spec.ts](../e2e/site.spec.ts). The second list also names the broad region.
 
-For another country, start with these steps:
+For another country, follow these steps, then add the region to the same test lists:
 
 1. Add the code and name of the region to [regions.json](../mountains/regions.json). The builder refuses a new mountain in a region that is not listed. If a postal code is already taken, use an ISO 3166-2 style code.
-2. Include the country's shapes and region names, under the same codes, in [bake-atlas.mjs](../tools/bake-atlas.mjs), and run it. It stops when a listed region has no outline. Without an outline, the filter and pins work, but the region cannot be highlighted or tapped on the map.
+2. Include the country's shapes and region names, under the same codes, in [bake-atlas.mjs](../tools/bake-atlas.mjs), and run it. It stops when a listed region has no outline. Without an outline, the button and pins work, but the region cannot be highlighted or tapped on the map.
+3. To group the regions your own way, add a broad region with their codes to `BROAD` in [registry.ts](src/registry.ts). Otherwise, regions with ISO 3166-2 style codes, such as `JP-01`, share the name of their country. Any other region stands alone, without a second row.
 
 The relief needs no change, because elevation tiles cover land worldwide.
 

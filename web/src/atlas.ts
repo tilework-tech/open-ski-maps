@@ -1,15 +1,17 @@
 import outlines from './outlines.json'
 import places from './places.json'
 import { basemap } from './basemap'
-import { cluster, type Point } from './explorer'
+import { cluster, searcher, type Point } from './explorer'
 import { WORLD, meters, project } from './mercator'
-import { MountainRegistry, regions, type Mountain } from './registry'
+import { MountainRegistry, broadRegions, inPlace, type Mountain } from './registry'
 import { MAX_ZOOM } from './tiles'
 import { feet } from './directory'
 import { icon } from './icons'
 import type { Keeper } from './offline'
 
 const points = MountainRegistry.map((m) => ({ ...project(m.center), m }))
+/** The states and provinces that have a button, and so can be tapped on the map. */
+const inUse = new Set(Object.values(broadRegions).flat())
 /** Names by importance. `from` and `to` are the zooms between which each one helps. */
 const names = [
   ...places.countries.map(([name, lon, lat, from]) => ({ name, lon, lat, from, to: 3.4, kind: 'state' })),
@@ -45,7 +47,7 @@ export function atlas(
     const path = document.createElementNS(land.namespaceURI, 'path')
     path.setAttribute('d', d)
     if (code) path.setAttribute('data-code', code)
-    if (code && regions[code]) path.setAttribute('data-region', code)
+    if (code && inUse.has(code)) path.setAttribute('data-region', code)
     shapes.append(path)
     return path
   }
@@ -60,6 +62,11 @@ export function atlas(
     home = 1,
     frame = 0,
     active = '',
+    // The pins in the chosen region that match the search.
+    listed = points,
+    query = '',
+    // Whether a search moved the camera away from what the visitor chose.
+    strayed = false,
     // Whether the map still shows a region as it was fitted, so that a new size fits it again.
     fitted = true,
     calm = 0,
@@ -68,10 +75,10 @@ export function atlas(
   const relief = basemap(root.querySelector('#relief')!, () => relief.draw(view(), !!calm))
   const view = ({ x, y, z } = cam) => ({ x, y, scale: z, width: w, height: h, ratio: devicePixelRatio || 1 })
   const screen = (p: Point, { x, y, z } = cam) => ({ x: (p.x - x) * z + w / 2, y: (p.y - y) * z + h / 2 })
-  const pinsIn = (view: Camera) => {
+  const pinsIn = (view: Camera, ps: typeof points) => {
     const close = view.z >= CLOSEST
     const groups = cluster(
-      points.map((p) => ({ ...screen(p, view), p })),
+      ps.map((p) => ({ ...screen(p, view), p })),
       close ? 32 : w < 520 ? 44 : 51,
     )
     if (!close) return groups
@@ -95,7 +102,7 @@ export function atlas(
       b = Math.max(...ys)
     let view: Camera
     // Keep pins whole and out from under the zoom buttons. Move the map down if there is room, or left.
-    // A pin can also merge with neighbors past the edge, so try right too.
+    // A cluster can also end up further right, so try right too.
     for (const [right, top] of [
       [0, 0],
       [0, 110],
@@ -106,7 +113,7 @@ export function atlas(
       // At least 50 miles across, so that a region with one mountain still shows where it is.
       const z = Math.min((w - 95 - Math.abs(right)) / Math.max(0.7, r - l), (h - 144 - top) / Math.max(0.47, b - t))
       view = bound({ x: (l + r + right / z) / 2, y: (t + b - top / z) / 2, z }, 0)
-      const shown = pinsIn(view).filter(({ members }) => members.some(({ p }) => ps.includes(p)))
+      const shown = pinsIn(view, ps)
       const free = ({ x, y }: Point) =>
         x > 22 &&
         x < w - 22 &&
@@ -129,7 +136,7 @@ export function atlas(
     calm = window.setTimeout(rest, 90)
     const miles = ((80 / cam.z) * meters(cam.y)) / 1609.344
     scale.textContent = (miles >= 10 ? Math.round(miles) : miles.toFixed(1)) + ' mi'
-    const visible = pinsIn(cam).filter((p) => p.x >= -15 && p.x < w + 15 && p.y >= -15 && p.y < h + 15)
+    const visible = pinsIn(cam, listed).filter((p) => p.x >= -15 && p.x < w + 15 && p.y >= -15 && p.y < h + 15)
     const occupied = [...visible.map((p) => ({ x: p.x, y: p.y, width: 48 })), ...corners]
     function space(x: number, y: number, width: number) {
       if (
@@ -296,12 +303,40 @@ export function atlas(
     }
     frame = requestAnimationFrame(tick)
   }
-  function focus(region: string, animate = true) {
-    active = region
+  function choosePins() {
+    const rank = searcher(query)
+    listed = points.filter(({ m }) => inPlace(m, active) && rank(m) !== undefined)
+  }
+  /** Shows a place: a state by its code, a broad region by its name, or everything. */
+  function focus(place: string, animate = true) {
+    active = place
+    strayed = false
+    choosePins()
+    const codes = broadRegions[place] ?? [place]
     for (const path of shapes.children)
-      path.classList.toggle('selected', path.getAttribute('data-region') === region)
-    if (w) fly(fit(region ? points.filter((p) => p.m.region === region) : points), animate)
+      path.classList.toggle('selected', codes.includes(path.getAttribute('data-region') ?? ' '))
+    const inside = points.filter(({ m }) => inPlace(m, place))
+    if (w) fly(fit(inside), animate)
     fitted = true
+  }
+  /**
+   * Leaves only the pins that match. The camera moves only when all of them lie outside the view, and
+   * comes back when the search ends.
+   */
+  function search(q: string) {
+    query = q
+    choosePins()
+    if (!w) return
+    if (!q && strayed) {
+      focus(active)
+      return
+    }
+    const seen = listed.map((p) => screen(p)).some(({ x, y }) => x >= 0 && x <= w && y >= 0 && y <= h)
+    if (seen || !listed.length) draw()
+    else {
+      fly(fit(listed))
+      strayed = true
+    }
   }
   function zoom(factor: number, p = { x: w / 2, y: h / 2 }, animate = true) {
     const z = limit(cam.z * factor, min, CLOSEST)
@@ -395,5 +430,5 @@ export function atlas(
     },
     true,
   )
-  return focus
+  return { focus, search }
 }
