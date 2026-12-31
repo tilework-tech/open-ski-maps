@@ -1,0 +1,58 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "WinSport",
+  "slug": "winsport",
+  "region": "Calgary",
+  "state": "Alberta",
+  "country": "CA",
+  "website": "https://www.winsport.ca/",
+  "center": [
+    51.0797,
+    -114.215
+  ],
+  "nightSkiing": {
+    "available": true,
+    "source": "https://www.winsport.ca/explore-winsport/general-information/hours-of-operation/"
+  },
+  "lifts": {
+    "189427410": {
+      "name": "88 Lift Express",
+      "detachable": true
+    },
+    "173111793": {
+      "name": "Legacy Chairlift",
+      "detachable": true
+    },
+    "206716837": {
+      "name": "Bronze Carpet"
+    },
+    "206716835": {
+      "name": "Silver 1 Carpet"
+    },
+    "1469627126": {
+      "name": "Silver 2 Carpet"
+    },
+    "206716836": {
+      "name": "Gold Carpet"
+    },
+    "1469627127": null
+  },
+  "trails": {
+    "1487780542": null,
+    "222949669": {
+      "name": "Advanced Terrain Park"
+    },
+    "222949665": {
+      "name": "22 Foot Halfpipe"
+    },
+    "222949660": {
+      "name": "Beginner Area"
+    }
+  },
+  "timezone": "America/Edmonton",
+  "lodges": {
+    "206716834": {
+      "name": "WinSport Day Lodge"
+    }
+  }
+}

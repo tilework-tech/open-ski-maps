@@ -1,0 +1,9 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"365907845","name":"Bunnyhill Carpet","archetype":"carpet","seats":1,"path":[[187,-298],[308,-259]],"rise_m":11,"minutes":3,"estimated":true},
+{"id":"365907849","name":"Luckey's Lift","archetype":"quad","seats":4,"path":[[127,-285],[124,-243],[120,-189],[115,-115],[109,-24],[105,36],[100,98],[94,195],[89,263],[88,277],[87,292]],"rise_m":100,"minutes":4.3,"estimated":true},
+{"id":"365907851","name":"Silver Summit Lift","archetype":"quad","seats":4,"path":[[8,-280],[5,-212],[3,-157],[0,-71],[-3,12],[-7,113],[-11,233],[-12,253],[-13,300]],"rise_m":100,"minutes":4.3,"estimated":true}
+]
+}

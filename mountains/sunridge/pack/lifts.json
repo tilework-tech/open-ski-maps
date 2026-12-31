@@ -1,0 +1,11 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"257979305","name":"Parkview Quad Chairlift","archetype":"quad","seats":4,"path":[[-175,68],[-133,60],[-69,47],[5,32],[64,20],[110,10]],"rise_m":51,"minutes":2.1,"estimated":true},
+{"id":"257979306","name":"Coal Miner Triple Chairlift","archetype":"triple","seats":3,"path":[[-20,-190],[-11,-178],[9,-149],[49,-93],[87,-48],[113,-21],[121,-13]],"rise_m":50,"minutes":1.7,"estimated":true},
+{"id":"257979307","name":"Thunder Snail Carpet Lift","archetype":"carpet","seats":1,"path":[[46,172],[47,144]],"rise_m":2,"minutes":0.7,"estimated":true},
+{"id":"257979308","name":"Sunrunner Carpet Lift","archetype":"carpet","seats":1,"path":[[51,189],[58,80]],"rise_m":8,"minutes":2.6,"estimated":true},
+{"id":"257979309","name":"Porcupine Carpet Lift","archetype":"carpet","seats":1,"path":[[102,177],[116,22]],"rise_m":19,"minutes":3.7,"estimated":true}
+]
+}

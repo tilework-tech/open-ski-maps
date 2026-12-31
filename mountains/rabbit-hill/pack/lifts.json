@@ -1,0 +1,13 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"257977998","name":"Bunny Rope West","archetype":"surface","seats":1,"path":[[-162,-182],[-158,-58]],"surface":"rope","rise_m":22,"minutes":0.9,"estimated":true},
+{"id":"257977999","name":"Chairlift","archetype":"triple","seats":3,"path":[[-145,-212],[-137,-181],[-127,-139],[-118,-103],[-114,-90],[-104,-48],[-97,-21],[-83,34],[-74,72],[-66,103],[-59,130],[-50,168],[-47,180]],"rise_m":69,"minutes":3,"estimated":true},
+{"id":"257978001","name":"East Carpet","archetype":"carpet","seats":1,"path":[[38,-162],[-23,-177]],"rise_m":5,"minutes":1.5,"estimated":true},
+{"id":"257978002","name":"West Carpet","archetype":"carpet","seats":1,"path":[[-61,-185],[-33,-181]],"rise_m":2,"minutes":0.7,"estimated":true},
+{"id":"257978004","name":"A-Side T-Bar","archetype":"surface","seats":2,"path":[[-12,-161],[-11,-82],[-10,-18],[-9,42],[-7,148],[-6,205]],"surface":"t-bar","rise_m":67,"minutes":2.7,"estimated":true},
+{"id":"257978005","name":"B-Side T-Bar","archetype":"surface","seats":2,"path":[[-8,-161],[-6,-81],[-5,-18],[-4,42],[-3,148],[-2,205]],"surface":"t-bar","rise_m":66,"minutes":2.7,"estimated":true},
+{"id":"257978008","name":"Mountain Rope","archetype":"surface","seats":1,"path":[[1,216],[63,160]],"surface":"rope","rise_m":9,"minutes":0.6,"estimated":true}
+]
+}

@@ -110,7 +110,9 @@ const byRegion = {
   'Nova Scotia': 'ben-eoin cape-smokey martock ski-wentworth',
   'Prince Edward Island': 'mark-arendz-provincial-ski-park-at-brookvale',
   'Newfoundland and Labrador': 'marble-mountain northern-lights-ski-club smokey-mountain-ski-club white-hills',
-  Alberta: 'banff-sunshine castle-mountain lake-louise marmot-basin mt-norquay nakiska',
+  Manitoba: 'asessippi holiday-mountain-mb minnedosa-ski-valley springhill-winter-park',
+  Saskatchewan: 'mission-ridge-sk table-mountain wapiti-valley',
+  Alberta: 'banff-sunshine canyon-ski-resort castle-mountain hidden-valley-ab kinosoo-ridge lake-louise marmot-basin misery-mountain mt-norquay nakiska rabbit-hill snow-valley-ab sunridge vista-ridge whispering-pines winsport',
   'British Columbia': 'apex-mountain baldy-mountain-bc big-white cypress-mountain fernie grouse-mountain hudson-bay-mountain kicking-horse kimberley manning-park mount-timothy mount-washington-bc mt-seymour murray-ridge panorama powder-king purden-ski-village red-mountain revelstoke sasquatch shames-mountain silver-star sun-peaks troll-resort whistler-blackcomb whitewater',
 }
 test('regions hold all live maps between them', () => {
@@ -120,8 +122,8 @@ test('regions hold all live maps between them', () => {
     expect(live.map((m) => m.slug).sort()).toEqual(byRegion[name as keyof typeof byRegion].split(' '))
   }
   const listed = Object.values(byRegion).flatMap((slugs) => slugs.split(' '))
-  expect(listed).toHaveLength(559)
-  expect(selectMountains(MountainRegistry, {})).toHaveLength(559)
+  expect(listed).toHaveLength(576)
+  expect(selectMountains(MountainRegistry, {})).toHaveLength(576)
 })
 test('the site speaks of mountains everywhere, not of one coast', () => {
   for (const file of ['README.md', 'web/index.html', 'web/src/main.ts', 'web/docs.md', 'pack.schema.json'])
@@ -139,6 +141,9 @@ test('the table finds a mountain by its state or province, with or without accen
   expect(found('tennessee')).toEqual(['ober-mountain'])
   expect(found('colorado').sort()).toEqual(byRegion.Colorado.split(' '))
   expect(found('alberta').sort()).toEqual(byRegion.Alberta.split(' '))
+  expect(found('manitoba').sort()).toEqual(byRegion.Manitoba.split(' '))
+  expect(found('saskatchewan').sort()).toEqual(byRegion.Saskatchewan.split(' '))
+  expect(found('canada olympic park')).toEqual(['winsport'])
   expect(found('utah').sort()).toEqual(byRegion.Utah.split(' '))
   expect(found('montana').sort()).toEqual(byRegion.Montana.split(' '))
   expect(found('idaho').sort()).toEqual(byRegion.Idaho.split(' '))

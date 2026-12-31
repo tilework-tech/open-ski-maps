@@ -10713,5 +10713,331 @@
     "night": false,
     "source": "https://cooperspur.com/",
     "liveOps": false
+  },
+  {
+    "slug": "asessippi",
+    "name": "Asessippi",
+    "state": "MB",
+    "region": "MB",
+    "center": [
+      -101.3325,
+      50.9481
+    ],
+    "status": "live",
+    "vertical": 348,
+    "trails": 22,
+    "lifts": 3,
+    "glades": false,
+    "backcountry": false,
+    "night": true,
+    "source": "https://asessippi.com/",
+    "liveOps": false
+  },
+  {
+    "slug": "canyon-ski-resort",
+    "name": "Canyon Ski Resort",
+    "state": "AB",
+    "region": "AB",
+    "center": [
+      -113.6873,
+      52.3053
+    ],
+    "status": "live",
+    "vertical": 502,
+    "trails": 31,
+    "lifts": 5,
+    "glades": false,
+    "backcountry": false,
+    "night": true,
+    "source": "https://canyonski.ca/",
+    "liveOps": false
+  },
+  {
+    "slug": "hidden-valley-ab",
+    "name": "Hidden Valley Ski Resort",
+    "state": "AB",
+    "region": "AB",
+    "center": [
+      -110.2695,
+      49.6536
+    ],
+    "status": "live",
+    "vertical": 518,
+    "trails": 12,
+    "lifts": 3,
+    "glades": false,
+    "backcountry": false,
+    "night": false,
+    "source": "https://www.albertaparks.ca/parks/south/cypress-hills-pp/information-facilities/special-facilities/hidden-valley-ski-resort/",
+    "liveOps": false
+  },
+  {
+    "slug": "holiday-mountain-mb",
+    "name": "Holiday Mountain Resort",
+    "state": "MB",
+    "region": "MB",
+    "center": [
+      -98.6955,
+      49.2352
+    ],
+    "status": "live",
+    "vertical": 226,
+    "trails": 12,
+    "lifts": 3,
+    "glades": false,
+    "backcountry": false,
+    "night": true,
+    "source": "https://www.holidaymountain.ca/",
+    "liveOps": false
+  },
+  {
+    "slug": "kinosoo-ridge",
+    "name": "Kinosoo Ridge Resort",
+    "state": "AB",
+    "region": "AB",
+    "center": [
+      -110.0124,
+      54.4384
+    ],
+    "status": "live",
+    "vertical": 318,
+    "trails": 13,
+    "lifts": 3,
+    "glades": false,
+    "backcountry": false,
+    "night": true,
+    "source": "https://www.kinosoo.ca/",
+    "liveOps": false
+  },
+  {
+    "slug": "minnedosa-ski-valley",
+    "name": "Ski Valley",
+    "state": "MB",
+    "region": "MB",
+    "center": [
+      -99.8793,
+      50.3178
+    ],
+    "status": "live",
+    "vertical": 262,
+    "trails": 8,
+    "lifts": 2,
+    "glades": false,
+    "backcountry": false,
+    "night": true,
+    "source": "https://skivalley.ca/",
+    "liveOps": false
+  },
+  {
+    "slug": "misery-mountain",
+    "name": "Misery Mountain",
+    "state": "AB",
+    "region": "AB",
+    "center": [
+      -117.3088,
+      56.2231
+    ],
+    "status": "live",
+    "vertical": 561,
+    "trails": 32,
+    "lifts": 3,
+    "glades": false,
+    "backcountry": false,
+    "night": true,
+    "source": "https://miserymountain.ca/",
+    "liveOps": false
+  },
+  {
+    "slug": "mission-ridge-sk",
+    "name": "Mission Ridge Winter Park",
+    "state": "SK",
+    "region": "SK",
+    "center": [
+      -103.7808,
+      50.7528
+    ],
+    "status": "live",
+    "vertical": 279,
+    "trails": 9,
+    "lifts": 3,
+    "glades": false,
+    "backcountry": false,
+    "night": true,
+    "source": "https://missionridge.ca/",
+    "liveOps": false
+  },
+  {
+    "slug": "rabbit-hill",
+    "name": "Rabbit Hill Snow Resort",
+    "state": "AB",
+    "region": "AB",
+    "center": [
+      -113.6703,
+      53.3793
+    ],
+    "status": "live",
+    "vertical": 256,
+    "trails": 8,
+    "lifts": 7,
+    "glades": false,
+    "backcountry": false,
+    "night": true,
+    "source": "https://www.rabbithill.com/",
+    "liveOps": false
+  },
+  {
+    "slug": "snow-valley-ab",
+    "name": "Snow Valley Ski Club",
+    "state": "AB",
+    "region": "AB",
+    "center": [
+      -113.5588,
+      53.4839
+    ],
+    "status": "live",
+    "vertical": 151,
+    "trails": 10,
+    "lifts": 4,
+    "glades": false,
+    "backcountry": false,
+    "night": true,
+    "source": "https://www.snowvalley.ca/",
+    "liveOps": false
+  },
+  {
+    "slug": "springhill-winter-park",
+    "name": "Springhill Winter Park",
+    "state": "MB",
+    "region": "MB",
+    "center": [
+      -96.9828,
+      49.9632
+    ],
+    "status": "live",
+    "vertical": 112,
+    "trails": 5,
+    "lifts": 3,
+    "glades": false,
+    "backcountry": false,
+    "night": true,
+    "source": "https://www.springhillwinterpark.com/",
+    "liveOps": false
+  },
+  {
+    "slug": "sunridge",
+    "name": "Sunridge Ski Area",
+    "state": "AB",
+    "region": "AB",
+    "center": [
+      -113.3721,
+      53.5668
+    ],
+    "status": "live",
+    "vertical": 167,
+    "trails": 16,
+    "lifts": 5,
+    "glades": false,
+    "backcountry": false,
+    "night": true,
+    "source": "https://www.skisunridge.com/",
+    "liveOps": false
+  },
+  {
+    "slug": "table-mountain",
+    "name": "Table Mountain",
+    "state": "SK",
+    "region": "SK",
+    "center": [
+      -108.6055,
+      52.8122
+    ],
+    "status": "live",
+    "vertical": 331,
+    "trails": 11,
+    "lifts": 3,
+    "glades": false,
+    "backcountry": false,
+    "night": true,
+    "source": "https://www.tablemountain.ca/",
+    "liveOps": false
+  },
+  {
+    "slug": "vista-ridge",
+    "name": "Vista Ridge",
+    "state": "AB",
+    "region": "AB",
+    "center": [
+      -111.1348,
+      56.6645
+    ],
+    "status": "live",
+    "vertical": 410,
+    "trails": 12,
+    "lifts": 4,
+    "glades": false,
+    "backcountry": false,
+    "night": true,
+    "source": "https://vistaridge.ab.ca/",
+    "liveOps": false
+  },
+  {
+    "slug": "wapiti-valley",
+    "name": "Wapiti Valley",
+    "state": "SK",
+    "region": "SK",
+    "center": [
+      -104.4571,
+      53.2341
+    ],
+    "status": "live",
+    "vertical": 269,
+    "trails": 16,
+    "lifts": 2,
+    "glades": false,
+    "backcountry": false,
+    "night": true,
+    "source": "https://www.skiwapiti.com/",
+    "liveOps": false
+  },
+  {
+    "slug": "whispering-pines",
+    "name": "Whispering Pines",
+    "state": "AB",
+    "region": "AB",
+    "center": [
+      -119.3988,
+      56.6026
+    ],
+    "status": "live",
+    "vertical": 472,
+    "trails": 19,
+    "lifts": 3,
+    "glades": false,
+    "backcountry": false,
+    "night": false,
+    "source": "https://www.skiworsley.com/",
+    "liveOps": false
+  },
+  {
+    "slug": "winsport",
+    "name": "WinSport",
+    "state": "AB",
+    "region": "AB",
+    "center": [
+      -114.2149,
+      51.0798
+    ],
+    "status": "live",
+    "vertical": 463,
+    "trails": 13,
+    "lifts": 6,
+    "glades": false,
+    "backcountry": false,
+    "night": true,
+    "source": "https://www.winsport.ca/",
+    "liveOps": false,
+    "aliases": [
+      "canada-olympic-park"
+    ]
   }
 ]

@@ -1,0 +1,238 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "whispering-pines-alberta",
+  "slug": "whispering-pines",
+  "name": "Whispering Pines",
+  "region": "Worsley",
+  "state": "Alberta",
+  "country": "CA",
+  "website": "https://www.skiworsley.com/",
+  "center": [
+    56.6026,
+    -119.3988
+  ],
+  "bounds": [
+    -119.44765,
+    56.57566,
+    -119.34995,
+    56.62954
+  ],
+  "timezone": "America/Edmonton",
+  "projection": {
+    "origin": [
+      56.6026,
+      -119.3988
+    ],
+    "metersPerDegree": [
+      111353.5,
+      61418.4
+    ]
+  },
+  "radius_m": 3000,
+  "elevation": {
+    "summit_m": 1062,
+    "base_m": 918
+  },
+  "stats": {
+    "lifts": 3,
+    "trails": 19,
+    "vertical_m": 144,
+    "trailLength_km": 7.2,
+    "easy": 7,
+    "intermediate": 5,
+    "advanced": 7,
+    "expert": 0,
+    "glades": 0,
+    "lit": 0,
+    "longestRun_m": 1009
+  },
+  "nightSkiing": {
+    "available": null
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 601,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 1536,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 30,
+      "cliffs": false,
+      "lidarShare": 0
+    }
+  },
+  "areas": [
+    {
+      "name": "Triple Chair",
+      "point": [
+        -301,
+        166
+      ]
+    },
+    {
+      "name": "Conveyor",
+      "point": [
+        295,
+        -92
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Whispering Pines",
+      "icon": "peak",
+      "target": [
+        -4,
+        -27
+      ],
+      "elevation_m": 1007,
+      "eye": [
+        1298,
+        465,
+        -751
+      ],
+      "width_m": 1680
+    },
+    {
+      "name": "Base area",
+      "icon": "camera",
+      "target": [
+        158,
+        -113
+      ],
+      "eye": [
+        995,
+        520,
+        -576
+      ],
+      "labels": [
+        "371398041",
+        "371398042",
+        "371398043"
+      ],
+      "readout": [
+        314,
+        -203
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        271,
+        -121
+      ],
+      "eye": [
+        1219,
+        900,
+        -873
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        2,
+        -4
+      ],
+      "eye": [
+        0,
+        2801,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 1820
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        56.6019,
+        -119.40554
+      ],
+      "elevation_m": 1062
+    },
+    "base": {
+      "coordinates": [
+        56.60456,
+        -119.39403
+      ],
+      "elevation_m": 918
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Ground from NRCan MRDEM-30. Contains information licensed under the Open Government Licence – Canada",
+      "url": "https://open.canada.ca/data/en/dataset/18752265-bda3-498c-a4ba-9dfe68cb98da",
+      "license": "OGL-Canada-2.0"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS · Canadian terrain contains information licensed under the Open Government Licence – Canada",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "OGL-Canada-2.0"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimates. Data Source: Environment and Climate Change Canada and NAV CANADA",
+      "url": "https://eccc-msc.github.io/open-data/en/licence/",
+      "license": "ECCC Data Services End-use Licence"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-31T08:29:38.857Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-31T08:28:02Z",
+    "elevation": [
+      "NRCan MRDEM 30 m 100%"
+    ],
+    "warnings": [
+      "1 m lidar covers 0% of the map, so all cliff flags are missing"
+    ]
+  },
+  "backcountry": {
+    "available": false,
+    "because": []
+  },
+  "files": {
+    "weather": "weather.json"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Misery Mountain",
+  "slug": "misery-mountain",
+  "region": "Peace River",
+  "state": "Alberta",
+  "country": "CA",
+  "website": "https://miserymountain.ca/",
+  "center": [
+    56.225,
+    -117.3085
+  ],
+  "nightSkiing": {
+    "available": true,
+    "source": "https://www.travelalberta.com/listings/misery-mountain-ski-area-12809"
+  },
+  "trails": {
+    "780024385": {
+      "park": true
+    }
+  },
+  "lodges": {
+    "392924162": {
+      "name": "Misery Mountain Chalet"
+    }
+  }
+}

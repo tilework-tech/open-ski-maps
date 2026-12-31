@@ -1,0 +1,36 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Hidden Valley Ski Resort",
+  "slug": "hidden-valley-ab",
+  "region": "Cypress Hills",
+  "state": "Alberta",
+  "country": "CA",
+  "website": "https://www.albertaparks.ca/parks/south/cypress-hills-pp/information-facilities/special-facilities/hidden-valley-ski-resort/",
+  "center": [
+    49.655,
+    -110.263
+  ],
+  "lifts": {
+    "257976099": null
+  },
+  "trails": {
+    "910064722": null,
+    "949759303": null,
+    "958255315": null,
+    "962360524": null,
+    "1002668240": null,
+    "1002675529": null,
+    "1002679465": null,
+    "1002683714": null,
+    "1002687040": null,
+    "366504352": {
+      "park": true
+    },
+    "366504344": {
+      "name": "Terrain Park"
+    }
+  },
+  "backcountry": {
+    "1024728844": null
+  }
+}

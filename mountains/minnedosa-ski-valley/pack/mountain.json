@@ -1,0 +1,242 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "minnedosa-ski-valley-manitoba",
+  "slug": "minnedosa-ski-valley",
+  "name": "Ski Valley",
+  "region": "Minnedosa",
+  "state": "Manitoba",
+  "country": "CA",
+  "website": "https://skivalley.ca/",
+  "center": [
+    50.3178,
+    -99.8793
+  ],
+  "bounds": [
+    -99.92142,
+    50.29083,
+    -99.83718,
+    50.34477
+  ],
+  "timezone": "America/Winnipeg",
+  "projection": {
+    "origin": [
+      50.3178,
+      -99.8793
+    ],
+    "metersPerDegree": [
+      111236.3,
+      71222
+    ]
+  },
+  "radius_m": 3000,
+  "elevation": {
+    "summit_m": 598,
+    "base_m": 518
+  },
+  "stats": {
+    "lifts": 2,
+    "trails": 8,
+    "vertical_m": 80,
+    "trailLength_km": 2.8,
+    "easy": 2,
+    "intermediate": 3,
+    "advanced": 2,
+    "expert": 0,
+    "glades": 0,
+    "lit": 0,
+    "longestRun_m": 669
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "https://skivalley.ca/prices-and-information"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 601,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 1536,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 1
+    }
+  },
+  "areas": [
+    {
+      "name": "Chalet",
+      "point": [
+        126,
+        -198
+      ]
+    },
+    {
+      "name": "Chairlift",
+      "point": [
+        -150,
+        85
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Ski Valley",
+      "icon": "peak",
+      "target": [
+        -39,
+        32
+      ],
+      "elevation_m": 568,
+      "eye": [
+        1231,
+        465,
+        -857
+      ],
+      "width_m": 1680
+    },
+    {
+      "name": "Chalet",
+      "icon": "camera",
+      "target": [
+        -22,
+        -95
+      ],
+      "eye": [
+        944,
+        520,
+        -657
+      ],
+      "labels": [
+        "77442736",
+        "1293326916",
+        "1293326926"
+      ],
+      "readout": [
+        126,
+        -198
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        -400,
+        0
+      ],
+      "eye": [
+        -164,
+        900,
+        -1491
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        1,
+        3
+      ],
+      "eye": [
+        0,
+        2801,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 1820
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        50.31704,
+        -99.88141
+      ],
+      "elevation_m": 598
+    },
+    "base": {
+      "coordinates": [
+        50.31938,
+        -99.87677
+      ],
+      "elevation_m": 518
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Lidar from NRCan HRDEM. Contains information licensed under the Open Government Licence – Canada",
+      "url": "https://open.canada.ca/data/dataset/957782bf-847c-4644-a757-e383c0057995",
+      "license": "OGL-Canada-2.0"
+    },
+    {
+      "text": "Ground from NRCan MRDEM-30. Contains information licensed under the Open Government Licence – Canada",
+      "url": "https://open.canada.ca/data/en/dataset/18752265-bda3-498c-a4ba-9dfe68cb98da",
+      "license": "OGL-Canada-2.0"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS · Canadian terrain contains information licensed under the Open Government Licence – Canada",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "OGL-Canada-2.0"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimates. Data Source: Environment and Climate Change Canada and NAV CANADA",
+      "url": "https://eccc-msc.github.io/open-data/en/licence/",
+      "license": "ECCC Data Services End-use Licence"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-31T08:34:50.871Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-31T08:27:04Z",
+    "elevation": [
+      "NRCAN-FHIMP_PICAI_MB_SouthWest_Manitoba_2024-1m 100%"
+    ],
+    "warnings": []
+  },
+  "backcountry": {
+    "available": false,
+    "because": []
+  },
+  "files": {
+    "weather": "weather.json"
+  }
+}

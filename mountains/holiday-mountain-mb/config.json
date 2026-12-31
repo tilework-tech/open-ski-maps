@@ -1,0 +1,29 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Holiday Mountain Resort",
+  "slug": "holiday-mountain-mb",
+  "region": "La Rivière",
+  "state": "Manitoba",
+  "country": "CA",
+  "website": "https://www.holidaymountain.ca/",
+  "center": [
+    49.2355,
+    -98.695
+  ],
+  "nightSkiing": {
+    "available": true,
+    "source": "https://www.holidaymountain.ca/ski-snowboard"
+  },
+  "lifts": {
+    "257030313": null,
+    "257030314": {
+      "name": "Blue Chair"
+    },
+    "257030315": {
+      "name": "Green Chair"
+    },
+    "257030316": {
+      "name": "Wonder Carpet"
+    }
+  }
+}

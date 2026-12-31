@@ -1,0 +1,249 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "rabbit-hill-alberta",
+  "slug": "rabbit-hill",
+  "name": "Rabbit Hill Snow Resort",
+  "region": "Edmonton",
+  "state": "Alberta",
+  "country": "CA",
+  "website": "https://www.rabbithill.com/",
+  "center": [
+    53.3793,
+    -113.6703
+  ],
+  "bounds": [
+    -113.71538,
+    53.35234,
+    -113.62522,
+    53.40626
+  ],
+  "timezone": "America/Edmonton",
+  "projection": {
+    "origin": [
+      53.3793,
+      -113.6703
+    ],
+    "metersPerDegree": [
+      111294.4,
+      66547.4
+    ]
+  },
+  "radius_m": 3000,
+  "elevation": {
+    "summit_m": 708,
+    "base_m": 630
+  },
+  "stats": {
+    "lifts": 7,
+    "trails": 8,
+    "vertical_m": 78,
+    "trailLength_km": 2.3,
+    "easy": 3,
+    "intermediate": 4,
+    "advanced": 1,
+    "expert": 0,
+    "glades": 0,
+    "lit": 0,
+    "longestRun_m": 566
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "https://www.rabbithill.com/lift-tickets/"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 601,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 1536,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 1
+    }
+  },
+  "areas": [
+    {
+      "name": "Day Lodge",
+      "point": [
+        -98,
+        -221
+      ]
+    },
+    {
+      "name": "Chairlift",
+      "point": [
+        -47,
+        180
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Rabbit Hill Snow Resort",
+      "icon": "peak",
+      "target": [
+        -10,
+        3
+      ],
+      "elevation_m": 678,
+      "eye": [
+        -161,
+        465,
+        -1491
+      ],
+      "width_m": 1680
+    },
+    {
+      "name": "Day Lodge",
+      "icon": "camera",
+      "target": [
+        -79,
+        -42
+      ],
+      "eye": [
+        -124,
+        520,
+        -1143
+      ],
+      "labels": [
+        "673462859",
+        "257977998",
+        "257977999",
+        "257978001",
+        "257978002",
+        "257978004",
+        "257978005",
+        "257978008"
+      ],
+      "readout": [
+        -98,
+        -221
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        -200,
+        -400
+      ],
+      "eye": [
+        16,
+        900,
+        1500
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        2,
+        2
+      ],
+      "eye": [
+        0,
+        2801,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 1820
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        53.37786,
+        -113.66935
+      ],
+      "elevation_m": 708
+    },
+    "base": {
+      "coordinates": [
+        53.38076,
+        -113.66973
+      ],
+      "elevation_m": 630
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Lidar from NRCan HRDEM. Contains information licensed under the Open Government Licence – Canada",
+      "url": "https://open.canada.ca/data/dataset/957782bf-847c-4644-a757-e383c0057995",
+      "license": "OGL-Canada-2.0"
+    },
+    {
+      "text": "Ground from NRCan MRDEM-30. Contains information licensed under the Open Government Licence – Canada",
+      "url": "https://open.canada.ca/data/en/dataset/18752265-bda3-498c-a4ba-9dfe68cb98da",
+      "license": "OGL-Canada-2.0"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS · Canadian terrain contains information licensed under the Open Government Licence – Canada",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "OGL-Canada-2.0"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimates. Data Source: Environment and Climate Change Canada and NAV CANADA",
+      "url": "https://eccc-msc.github.io/open-data/en/licence/",
+      "license": "ECCC Data Services End-use Licence"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-31T09:03:51.909Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-31T08:29:06Z",
+    "elevation": [
+      "NRCAN-Edmonton_2018-1m 23%",
+      "AB-Edmonton-1m 77%",
+      "NRCan MRDEM 30 m 0%"
+    ],
+    "warnings": []
+  },
+  "backcountry": {
+    "available": false,
+    "because": []
+  },
+  "files": {
+    "weather": "weather.json"
+  }
+}

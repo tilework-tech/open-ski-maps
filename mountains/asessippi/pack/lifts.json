@@ -1,0 +1,9 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"257031038","name":"Squirrel Chair","archetype":"quad","seats":4,"path":[[-318,-363],[-319,-325],[-319,-276],[-319,-218],[-320,-169],[-320,-139],[-321,-81],[-321,-8],[-322,60],[-322,104],[-323,153]],"rise_m":87,"minutes":3.8,"estimated":true},
+{"id":"257031039","name":"Porcupine Chair","archetype":"triple","seats":3,"path":[[160,-67],[140,-31],[117,11],[95,50],[66,102],[49,134],[13,198],[-4,229],[-21,259]],"rise_m":106,"minutes":2.8,"estimated":true},
+{"id":"257031040","name":"Bear Chair","archetype":"triple","seats":3,"path":[[391,-15],[411,31],[428,70],[435,85],[454,130],[476,181],[503,244],[530,304],[547,344]],"rise_m":105,"minutes":3,"estimated":true}
+]
+}

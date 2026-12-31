@@ -50,7 +50,7 @@ test("the Interior maps credit the provincial lidar they use", () => {
   }
 });
 test("US maps credit USGS, and Canadian maps credit Canada or Québec instead", () => {
-  assert.equal(canadian.length, 153);
+  assert.equal(canadian.length, 170);
   for (const m of mountains)
     if (m.country === "US") assert.match(text(m), /USGS/, m.slug);
     else {

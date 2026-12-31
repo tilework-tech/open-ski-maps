@@ -1,0 +1,11 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"257975590","name":"Red T-Bar","archetype":"surface","seats":2,"path":[[355,370],[-86,329],[-107,327]],"surface":"t-bar","rise_m":134,"minutes":3.5,"estimated":true},
+{"id":"257975591","name":"Triple Chair","archetype":"triple","seats":3,"path":[[271,79],[235,79],[170,79],[141,78],[60,78],[-27,78],[-50,78],[-119,77],[-187,77],[-239,77]],"rise_m":144,"minutes":3.9,"estimated":true},
+{"id":"257975592","name":"Blue T-Bar","archetype":"surface","seats":2,"path":[[270,54],[-72,-240]],"surface":"t-bar","rise_m":76,"minutes":3.3,"estimated":true},
+{"id":"257975594","name":"Double Chair","archetype":"double","seats":2,"path":[[248,-420],[208,-419],[160,-418],[86,-416],[30,-414],[-78,-412],[-169,-410],[-205,-409],[-218,-408]],"rise_m":141,"minutes":3.6,"estimated":true},
+{"id":"1547290957","name":"Magic Carpet","archetype":"carpet","seats":1,"path":[[237,59],[177,-16]],"rise_m":15,"minutes":2.3,"estimated":true}
+]
+}

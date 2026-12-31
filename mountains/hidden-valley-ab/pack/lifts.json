@@ -1,0 +1,9 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"257976096","name":"Magic Carpet","archetype":"carpet","seats":1,"path":[[660,-271],[688,-182]],"rise_m":6,"minutes":2.2,"estimated":true},
+{"id":"257976097","name":"Quad Chair","archetype":"quad","seats":4,"path":[[597,-315],[558,-284],[508,-245],[451,-201],[397,-158],[334,-109],[276,-64],[246,-40],[205,-8],[159,28],[127,53],[42,120],[-18,167]],"rise_m":154,"minutes":5.8,"estimated":true},
+{"id":"257976098","name":"Handle Tow","archetype":"surface","seats":1,"path":[[594,-284],[561,-253]],"surface":"rope","rise_m":12,"minutes":0.3,"estimated":true}
+]
+}

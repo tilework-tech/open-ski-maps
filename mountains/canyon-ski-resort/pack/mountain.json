@@ -1,0 +1,254 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "canyon-ski-resort-alberta",
+  "slug": "canyon-ski-resort",
+  "name": "Canyon Ski Resort",
+  "region": "Red Deer",
+  "state": "Alberta",
+  "country": "CA",
+  "website": "https://canyonski.ca/",
+  "center": [
+    52.3053,
+    -113.6873
+  ],
+  "bounds": [
+    -113.73128,
+    52.27834,
+    -113.64332,
+    52.33226
+  ],
+  "timezone": "America/Edmonton",
+  "projection": {
+    "origin": [
+      52.3053,
+      -113.6873
+    ],
+    "metersPerDegree": [
+      111274.2,
+      68209.8
+    ]
+  },
+  "radius_m": 3000,
+  "elevation": {
+    "summit_m": 969,
+    "base_m": 816
+  },
+  "stats": {
+    "lifts": 5,
+    "trails": 31,
+    "vertical_m": 153,
+    "trailLength_km": 10,
+    "easy": 10,
+    "intermediate": 10,
+    "advanced": 10,
+    "expert": 1,
+    "glades": 0,
+    "lit": 0,
+    "longestRun_m": 794
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "https://canyonski.ca/about-the-resort/"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 601,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 1536,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 0.8076
+    }
+  },
+  "areas": [
+    {
+      "name": "Triple Chair",
+      "point": [
+        -239,
+        77
+      ]
+    },
+    {
+      "name": "Double Chair",
+      "point": [
+        -218,
+        -408
+      ]
+    },
+    {
+      "name": "Magic Carpet",
+      "point": [
+        177,
+        -16
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Canyon Ski Resort",
+      "icon": "peak",
+      "target": [
+        46,
+        6
+      ],
+      "elevation_m": 911,
+      "eye": [
+        1884,
+        590,
+        272
+      ],
+      "width_m": 1680
+    },
+    {
+      "name": "Base area",
+      "icon": "camera",
+      "target": [
+        177,
+        344
+      ],
+      "eye": [
+        1138,
+        520,
+        164
+      ],
+      "labels": [
+        "257975590",
+        "257975591",
+        "257975592",
+        "1547290957"
+      ],
+      "readout": [
+        355,
+        370
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        600,
+        -200
+      ],
+      "eye": [
+        -1500,
+        900,
+        20
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        51,
+        0
+      ],
+      "eye": [
+        0,
+        2801,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 1820
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        52.30461,
+        -113.6908
+      ],
+      "elevation_m": 969
+    },
+    "base": {
+      "coordinates": [
+        52.30197,
+        -113.6821
+      ],
+      "elevation_m": 816
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Lidar from NRCan HRDEM. Contains information licensed under the Open Government Licence – Canada",
+      "url": "https://open.canada.ca/data/dataset/957782bf-847c-4644-a757-e383c0057995",
+      "license": "OGL-Canada-2.0"
+    },
+    {
+      "text": "Ground from NRCan MRDEM-30. Contains information licensed under the Open Government Licence – Canada",
+      "url": "https://open.canada.ca/data/en/dataset/18752265-bda3-498c-a4ba-9dfe68cb98da",
+      "license": "OGL-Canada-2.0"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS · Canadian terrain contains information licensed under the Open Government Licence – Canada",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "OGL-Canada-2.0"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimates. Data Source: Environment and Climate Change Canada and NAV CANADA",
+      "url": "https://eccc-msc.github.io/open-data/en/licence/",
+      "license": "ECCC Data Services End-use Licence"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-31T08:34:34.896Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-31T08:27:04Z",
+    "elevation": [
+      "NRCAN-Red_Deer_2019-1m 22%",
+      "AB-Red_Deer-1m 59%",
+      "NRCan MRDEM 30 m 19%"
+    ],
+    "warnings": [
+      "1 m lidar covers 81% of the map, so some cliff flags are missing"
+    ]
+  },
+  "backcountry": {
+    "available": false,
+    "because": []
+  },
+  "files": {
+    "weather": "weather.json"
+  }
+}

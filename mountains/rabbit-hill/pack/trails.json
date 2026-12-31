@@ -1,0 +1,17 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"289807700","name":"River Run","difficulty":"easy","path":[[97,141],[165,118],[223,98],[256,48],[279,3],[29,-120],[13,-156]],"grooming":"unknown","length_m":566,"drop_m":70,"maxSlope_deg":33},
+{"id":"673462840","name":"Route 27","difficulty":"intermediate","path":[[165,118],[208,46],[213,27],[202,17],[155,-10],[58,-66],[29,-120]],"grooming":"unknown","length_m":351,"drop_m":59,"maxSlope_deg":25},
+{"id":"673462845","name":"Avalanche","difficulty":"advanced","path":[[30,171],[37,92],[23,-32],[29,-120]],"grooming":"unknown","length_m":300,"drop_m":66,"maxSlope_deg":21},
+{"id":"673462846","name":"Bay Street","difficulty":"intermediate","path":[[-43,116],[-63,59],[-79,-162]],"grooming":"unknown","length_m":289,"drop_m":65,"maxSlope_deg":16},
+{"id":"673462851","name":"Bunny Hop","difficulty":"intermediate","path":[[-78,124],[-91,88],[-119,4],[-139,-18],[-195,-50],[-243,-78],[-203,-149],[-177,-166]],"grooming":"unknown","length_m":395,"drop_m":64,"maxSlope_deg":19},
+{"id":"673462852","name":"Easter Bowl","difficulty":"intermediate","path":[[-91,88],[-171,52],[-195,-50]],"grooming":"unknown","length_m":196,"drop_m":30,"maxSlope_deg":21},
+{"id":"673462854","name":"Bunny Hill","difficulty":"easy","path":[[-136,-75],[-146,-170]],"grooming":"unknown","length_m":97,"drop_m":17,"maxSlope_deg":17},
+{"id":"673462857","name":"Skill Development Zone","difficulty":"novice","path":[[51,-169],[1,-193]],"grooming":"unknown","length_m":56,"drop_m":4,"maxSlope_deg":9},
+{"id":"289807702","name":"Main Park","difficulty":"advanced","path":[[80,130],[81,-36],[116,-21],[148,-3],[159,27],[159,74],[144,114],[103,128],[80,130]],"area":true,"park":true},
+{"id":"673462853","name":"Cross Track","difficulty":"advanced","path":[[-105,102],[-135,-2],[-251,-75],[-195,-171],[-225,-154],[-275,-73],[-205,-38],[-201,28],[-151,96],[-105,102]],"area":true},
+{"id":"673462861","name":"Terrain Park","difficulty":"intermediate","path":[[234,116],[176,131],[152,153],[211,146],[242,135],[234,116]],"area":true,"park":true}
+]
+}

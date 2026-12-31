@@ -1,0 +1,26 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Asessippi",
+  "slug": "asessippi",
+  "region": "Inglis",
+  "state": "Manitoba",
+  "country": "CA",
+  "website": "https://asessippi.com/",
+  "center": [
+    50.948,
+    -101.333
+  ],
+  "nightSkiing": {
+    "available": true,
+    "source": "https://travelmanitoba.com/directory/asessippi-ski-area-and-resort"
+  },
+  "lifts": {
+    "257031037": null,
+    "257031039": {
+      "seats": 3
+    },
+    "257031040": {
+      "seats": 3
+    }
+  }
+}

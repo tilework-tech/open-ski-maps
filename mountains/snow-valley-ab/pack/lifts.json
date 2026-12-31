@@ -1,0 +1,10 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"257978288","name":"Discover Carpet","archetype":"carpet","seats":1,"path":[[147,-41],[131,-77]],"rise_m":4,"minutes":1,"estimated":true},
+{"id":"257978289","name":"Rainbow Valley Chair","archetype":"triple","seats":3,"path":[[63,-66],[23,-70],[-24,-75],[-79,-81],[-103,-83]],"rise_m":32,"minutes":1.2,"estimated":true},
+{"id":"257978290","name":"Wish Bone Quad","archetype":"quad","seats":4,"path":[[83,-20],[48,-4],[4,15],[-42,35],[-83,53],[-117,68],[-144,80]],"rise_m":45,"minutes":1.8,"estimated":true},
+{"id":"257978291","name":"Snow Flake Carpet","archetype":"carpet","seats":1,"path":[[105,8],[94,86]],"rise_m":17,"minutes":1.9,"estimated":true}
+]
+}

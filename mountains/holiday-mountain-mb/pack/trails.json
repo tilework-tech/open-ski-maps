@@ -1,0 +1,18 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"365913825","name":"Barclay Bowl","difficulty":"intermediate","path":[[-8,174],[43,197],[61,199],[70,198],[78,195],[85,189],[99,176],[122,147],[129,140],[157,102],[182,74],[191,58],[192,39],[185,11],[161,-35]],"grooming":"unknown","length_m":376,"drop_m":55,"maxSlope_deg":18},
+{"id":"365913826","name":"Bunnyhill","difficulty":"easy","path":[[90,-65],[111,-82],[134,-116],[141,-136],[142,-150],[141,-164],[134,-180]],"grooming":"unknown","length_m":136,"drop_m":15,"maxSlope_deg":10},
+{"id":"365913827","name":"Champagne Bowl","difficulty":"easy","path":[[-162,35],[-163,25],[-168,17],[-201,-20],[-205,-29],[-209,-48],[-203,-65],[-191,-79],[-177,-90],[-136,-115],[-90,-153],[-66,-181],[-42,-199],[-25,-206],[-7,-205]],"grooming":"unknown","length_m":371,"drop_m":69,"maxSlope_deg":18},
+{"id":"365913828","name":"Deacon","difficulty":"intermediate","path":[[-27,192],[-8,174],[15,143],[66,137],[122,147]],"grooming":"unknown","length_m":174,"drop_m":19,"maxSlope_deg":17},
+{"id":"365913829","name":"Groff","difficulty":"advanced","path":[[-137,128],[-135,81],[-131,62],[-122,45],[-111,31],[-89,12],[-59,-26],[-13,-110],[12,-149],[31,-171],[45,-183],[52,-188],[72,-194]],"park":true,"grooming":"no","length_m":408,"drop_m":68,"maxSlope_deg":19},
+{"id":"365913830","name":"Irving","difficulty":"intermediate","path":[[15,143],[57,74],[87,-4],[111,-82]],"grooming":"unknown","length_m":251,"drop_m":51,"maxSlope_deg":18},
+{"id":"365913831","name":"McCoubrey","difficulty":"intermediate","path":[[-137,128],[-111,119],[-86,104],[-73,91],[-50,60],[-45,53],[-40,34],[-32,16],[12,-46],[46,-115],[67,-151],[74,-169],[72,-194]],"grooming":"unknown","length_m":408,"drop_m":68,"maxSlope_deg":20},
+{"id":"365913832","name":"Nowak Express","difficulty":"intermediate","path":[[57,74],[69,72],[80,65],[113,41],[140,12],[154,-10],[161,-35],[160,-88],[152,-114],[141,-136]],"grooming":"unknown","length_m":267,"drop_m":37,"maxSlope_deg":20},
+{"id":"365913833","name":"Reid","difficulty":"advanced","path":[[-168,17],[-159,-16],[-152,-28],[-118,-73],[-105,-99],[-94,-116],[-80,-132],[-69,-148],[-57,-154],[-42,-168],[-25,-206]],"grooming":"unknown","length_m":278,"drop_m":64,"maxSlope_deg":21},
+{"id":"365913834","name":"Ridley","difficulty":"easy","path":[[-27,192],[-28,124],[-22,97],[6,50],[43,-22],[64,-86],[76,-110],[96,-161],[114,-182],[128,-184]],"grooming":"unknown","length_m":429,"drop_m":67,"maxSlope_deg":19},
+{"id":"365913835","name":"Turner","difficulty":"advanced","path":[[-162,35],[-143,30],[-128,20],[-107,1],[-82,-27],[-38,-104],[-7,-166],[0,-193],[-7,-205]],"park":true,"grooming":"no","length_m":312,"drop_m":68,"maxSlope_deg":21},
+{"id":"1559800766","name":"Barclay Bowl","difficulty":"intermediate","path":[[191,58],[199,45],[212,15],[214,-3],[216,-11],[214,-38],[206,-83],[188,-149],[178,-175]],"grooming":"unknown","length_m":244,"drop_m":20,"maxSlope_deg":10}
+]
+}
