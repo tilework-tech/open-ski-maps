@@ -25,7 +25,12 @@ jobs:
       - run: npm run test:web
       - run: npm run build
   engine:
+    name: engine ${{ matrix.part }}
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1/2, 2/2]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -38,6 +43,7 @@ jobs:
       - run: npm run test:engine
         env:
           TEST_CONCURRENCY: 4
+          TEST_SHARD: ${{ matrix.part }}
   terrain:
     runs-on: ubuntu-latest
     steps:
