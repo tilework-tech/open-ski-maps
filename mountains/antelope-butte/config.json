@@ -1,0 +1,18 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Antelope Butte",
+  "slug": "antelope-butte",
+  "region": "Wyoming",
+  "state": "Wyoming",
+  "country": "US",
+  "center": [
+    44.6058,
+    -107.5124
+  ],
+  "website": "https://www.skiantelopebutte.com/",
+  "lodges": {
+    "880151464": {
+      "name": "Base Lodge"
+    }
+  }
+}

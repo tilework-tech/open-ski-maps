@@ -1,0 +1,269 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "boyne-mountain-michigan",
+  "slug": "boyne-mountain",
+  "name": "Boyne Mountain",
+  "region": "Michigan",
+  "state": "Michigan",
+  "country": "US",
+  "website": "https://www.boynemountain.com/",
+  "center": [
+    45.1634,
+    -84.9409
+  ],
+  "bounds": [
+    -84.97906,
+    45.13641,
+    -84.90274,
+    45.19039
+  ],
+  "timezone": "America/Detroit",
+  "projection": {
+    "origin": [
+      45.1634,
+      -84.9409
+    ],
+    "metersPerDegree": [
+      111136.1,
+      78622.5
+    ]
+  },
+  "radius_m": 3000,
+  "elevation": {
+    "summit_m": 352,
+    "base_m": 218
+  },
+  "stats": {
+    "lifts": 10,
+    "trails": 62,
+    "vertical_m": 134,
+    "trailLength_km": 26.7,
+    "easy": 30,
+    "intermediate": 17,
+    "advanced": 13,
+    "expert": 2,
+    "glades": 0,
+    "lit": 0,
+    "longestRun_m": 1586
+  },
+  "nightSkiing": {
+    "available": null
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 601,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 1536,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 1
+    }
+  },
+  "areas": [
+    {
+      "name": "Boyne Mountain",
+      "point": [
+        154,
+        531
+      ]
+    },
+    {
+      "name": "Mountain Express",
+      "point": [
+        125,
+        205
+      ]
+    },
+    {
+      "name": "Super Bowl",
+      "point": [
+        590,
+        840
+      ]
+    },
+    {
+      "name": "Disciples 8",
+      "point": [
+        -261,
+        -1
+      ]
+    },
+    {
+      "name": "Boyneland",
+      "point": [
+        96,
+        -114
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Boyne Mountain",
+      "icon": "peak",
+      "target": [
+        22,
+        -101
+      ],
+      "elevation_m": 301,
+      "eye": [
+        2376,
+        981,
+        -2088
+      ],
+      "width_m": 2068
+    },
+    {
+      "name": "Mountain Grand Lodge and Spa",
+      "icon": "camera",
+      "target": [
+        732,
+        88
+      ],
+      "eye": [
+        864,
+        520,
+        -759
+      ],
+      "labels": [
+        "304550960",
+        "130101418",
+        "130101419",
+        "130101420",
+        "130101422",
+        "130101423",
+        "256977006",
+        "1212404348"
+      ],
+      "readout": [
+        867,
+        -31
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        0,
+        0
+      ],
+      "eye": [
+        927,
+        900,
+        -1179
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        -3,
+        -2
+      ],
+      "eye": [
+        0,
+        3447,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 2240
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        45.16156,
+        -84.93931
+      ],
+      "elevation_m": 352
+    },
+    "base": {
+      "coordinates": [
+        45.16395,
+        -84.93265
+      ],
+      "elevation_m": 218
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/APX/50,67/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KBFA/observations?limit=240",
+      "label": "NWS APX and Boyne Mountain Airport"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS · USGS 3DEP, GMTED2010 and SRTM",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "Public domain (USGS)"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS APX and Boyne Mountain Airport",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-31T00:01:57.945Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-30T23:58:26Z",
+    "elevation": [
+      "MI_CharlevoixCounty_2018_A18 100%"
+    ],
+    "warnings": [
+      "2 elevation rasters are listed but missing"
+    ]
+  },
+  "backcountry": {
+    "available": false,
+    "because": []
+  },
+  "files": {
+    "weather": "weather.json"
+  }
+}

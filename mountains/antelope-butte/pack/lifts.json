@@ -1,0 +1,9 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"777144224","name":"Park Double Lift","archetype":"double","seats":2,"path":[[-127,-587],[-123,-565],[-115,-525],[-101,-444],[-93,-401],[-87,-365],[-86,-359]],"rise_m":45,"minutes":1.7,"estimated":true},
+{"id":"777144225","name":"Summit Double Lift","archetype":"double","seats":2,"path":[[-223,-629],[-218,-587],[-212,-546],[-198,-442],[-182,-325],[-165,-205],[-161,-175],[-132,29],[-127,66],[-101,250],[-76,427],[-74,452]],"rise_m":293,"minutes":8.8},
+{"id":"1467363685","name":"Pole'R Express Carpet Lift","archetype":"carpet","seats":1,"path":[[-103,-638],[-42,-689]],"detachable":true,"rise_m":5,"minutes":1.9,"estimated":true}
+]
+}

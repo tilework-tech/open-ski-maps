@@ -110,6 +110,34 @@ const ownText = (element) =>
   );
 /** Names that the report and the map spell differently. A person checked each one. */
 const spellings = {
+  "big-powderhorn-mountain": {
+    "Lift 1": "1 Alpen",
+    "Lift 2": "2 Flintlock",
+    "Lift 3": "3 Buckshot",
+    "Lift 4": "4 Bovidae",
+    "Lift 5": "5 Smoke",
+    "Lift 6": "6 Ricochet",
+    "Lift 7": "7 Big Bird",
+    "Lift 8": "8 Tamarou",
+    "Lift 9": "9 Shotgun",
+    "Handle Tow": "Surface lift",
+  },
+  "boyne-mountain": {
+    "South McLouth": "South McClouth",
+    "Center McLouth": "Center McClouth",
+    "North McLouth": "North McClouth",
+    "Crazy Mustache": "Crazy Moustache",
+    "Grice's Way": "Griece's Way",
+    "Shepard's Glade": "Shepherd's Glade",
+  },
+  "the-highlands": {
+    "Amy's Park": "Amy's Terrain Park",
+    "Funland Park": "Funland Terrain Park",
+    "FunCross Park": "Fun Cross Terrain Park",
+    "Loren's Lollapalooza Glade": "Loren's Lollapaloosa Glade",
+    "The Gulch": "The Gultch",
+    "Sendlhofer's Legacy": "Sendelhofer's Legacy",
+  },
   "deer-valley": {
     "East Village Gondola Mid Station": "East Village Gondola I",
     "East Village Gondola": "East Village Gondola II",
@@ -2632,6 +2660,67 @@ export const sources = [
   boyne("big-sky", "Big Sky Resort", "bigskyresort.com", "bs", {
     page: "https://www.bigskyresort.com/current-conditions",
   }),
+  boyne("boyne-mountain", "Boyne Mountain", "boynemountain.com", "bm"),
+  boyne(
+    "the-highlands",
+    "The Highlands at Harbor Springs",
+    "highlandsharborsprings.com",
+    "th",
+  ),
+  {
+    slug: "mount-bohemia",
+    name: "Mount Bohemia",
+    url: "https://www.mtbohemia.com/current-conditions/",
+    updated: /UPDATED\s+(\w+ \d{1,2}, 20\d\d)/i,
+    // Bold paragraphs describe entire areas, not individual runs.
+    read: (text) =>
+      lines(
+        ".wpb_text_column p:not(:has(strong))",
+        /^(.+?)\s*[-–—]\s*(OPEN|CLOSED)$/i,
+      )(text).map((row) => ({ ...row, kind: "trail" })),
+  },
+  {
+    slug: "big-powderhorn-mountain",
+    name: "Big Powderhorn Mountain Resort",
+    page: "https://bigpowderhorn.net/trail-map/",
+    url: "https://bigpowderhorn.net/wp-json/bpm-trail-map/v1/status",
+    updated: (text) => new Date(JSON.parse(text).updated).toISOString(),
+    read: (text) => {
+      const { lifts, runs } = JSON.parse(text);
+      return [
+        ...lifts.map(({ name, status }) => ({
+          kind: "lift",
+          name,
+          open: word(status),
+        })),
+        ...runs.map(({ name, status }) => ({
+          kind: "trail",
+          name,
+          open: word(status),
+          park: /\bPark$/i.test(name),
+        })),
+      ];
+    },
+  },
+  {
+    slug: "nubs-nob",
+    name: "Nub's Nob",
+    url: "https://www.nubsnob.com/conditions-tables/",
+    updated: /Date:\s*(\d{1,2}\/\d{1,2}\/\d{2,4})/i,
+    groups: ["lift", "trail"].map((kind) => ({
+      kind,
+      rows:
+        ".glm-ski-conditions[data-region]" +
+        (kind === "lift"
+          ? "[data-region='ski-lift-information']"
+          : ":not([data-region='ski-lift-information'])") +
+        " .glm-conditions-record",
+      name: ".cell-0",
+      open: ".cell-1 .open-icon",
+      closed: ".cell-1 .closed-icon",
+    })),
+    aliases: { "Terrain Parks": null },
+  },
   boyne("sugarloaf", "Sugarloaf", "sugarloaf.com", "sl"),
   boyne("sunday-river", "Sunday River", "sundayriver.com", "sr"),
   boyne("loon", "Loon Mountain Resort", "loonmtn.com", "loon"),

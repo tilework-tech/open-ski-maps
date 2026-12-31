@@ -192,7 +192,7 @@ Checked 2026-12-30.
 
 ### Allowed and wired
 
-222 mapped mountains.
+227 mapped mountains.
 
 | Provider | Mountains | Basis | Terms | Ask |
 | --- | --- | --- | --- | --- |
@@ -284,7 +284,7 @@ Checked 2026-12-30.
 | Willamette Pass | willamette-pass | robots.txt allows the public lift and trail page. Website terms prohibit automated access and restrict reuse. | [Terms](https://www.willamettepass.ski/website-terms-of-use/) | [Contact](https://www.willamettepass.ski/contact-us/) |
 | Mt. Ashland Ski Area | mount-ashland | robots.txt allows the public mountain report. No restriction on automated reading was found in the published terms. | [Terms](https://www.mtashland.com/terms-privacy/) | [Contact](https://www.mtashland.com/contact-us/) |
 | Mt. Bachelor (POWDR) | mt-bachelor | The report page offers these addresses to programs. The website terms restrict automated reading. Only facts are kept. | [Terms](https://www.powdr.com/terms/) | [Contact](https://www.mtbachelor.com/culture/community/contact-us/) |
-| Boyne Resorts | alpental, big-sky, brighton, cypress-mountain, loon, pleasant-mountain, sugarloaf, summit-at-snoqualmie, sunday-river | The report page is public and robots.txt allows it. The website terms restrict automated reading or reuse. Only facts and a short, credited excerpt are kept. | [Terms](https://www.boyneresorts.com/terms-and-conditions) | [Contact](https://www.boyneresorts.com/) |
+| Boyne Resorts | alpental, big-sky, boyne-mountain, brighton, cypress-mountain, loon, pleasant-mountain, sugarloaf, summit-at-snoqualmie, sunday-river, the-highlands | The report page is public and robots.txt allows it. The website terms restrict automated reading or reuse. Only facts and a short, credited excerpt are kept. | [Terms](https://www.boyneresorts.com/terms-and-conditions) | [Contact](https://www.boyneresorts.com/) |
 | Killington and Pico | killington, pico | The report page is public and robots.txt allows it. The website terms restrict automated reading or reuse. Only facts and a short, credited excerpt are kept. | [Terms](https://picomountain.com/terms-of-use) | [Contact](https://picomountain.com/media-contact) |
 | Resorts of the Canadian Rockies | station-touristique-stoneham, fernie, kicking-horse, kimberley | The report page is public and robots.txt allows it. The website terms restrict automated reading or reuse. Only facts and a short, credited excerpt are kept. | [Terms](https://skircr.com/legal/privacy-policy/) | [Contact](https://mont-sainte-anne.com/nous-joindre/) |
 | Elk Mountain Ski Resort | elk-mountain | The report page is public and robots.txt allows it. The website terms restrict automated reading or reuse. Only facts and a short, credited excerpt are kept. | [Terms](https://www.elkskier.com/terms-and-conditions/) | [Contact](https://www.elkskier.com/contact-us/) |
@@ -367,6 +367,9 @@ Checked 2026-12-30.
 | Montana Snowbowl | montana-snowbowl | Robots.txt allows the dated report. Only explicit lift and trail status counts. Hours and past grooming do not count. | None found | [Contact](https://montanasnowbowl.com/sbblog/contact-us/) |
 | Red Lodge Mountain | red-lodge-mountain | Robots.txt allows the dated snow report. Terms restrict copying and limit use to personal, noncommercial purposes. Only chair, trail and grooming facts are read. | [Terms](https://www.redlodgemountain.com/terms-conditions/) | [Contact](https://www.redlodgemountain.com/contact-us/) |
 | Blacktail Mountain Ski Area | blacktail-mountain | Robots.txt allows the JSON report used by the public mountain page. The dated report lists lift status and grooming. Grooming alone gives no trail status. | None found | [Contact](https://adventure.blacktailmountain.com/mountain-report/) |
+| Mount Bohemia | mount-bohemia | Robots.txt allows the dated conditions page. The terms limit reuse to personal, noncommercial use. Only individual trail status facts are read. | [Terms](https://www.mtbohemia.com/terms-of-use/) | [Contact](https://www.mtbohemia.com/contact/) |
+| Big Powderhorn Mountain Resort | big-powderhorn-mountain | Robots.txt allows the public status file loaded by the trail map. No website terms restricting access were found. | None found | [Contact](https://bigpowderhorn.net/contact/) |
+| Nub’s Nob | nubs-nob | Robots.txt allows the dated conditions tables. One page lists lifts and trails. No website terms restricting access were found. | None found | [Contact](https://www.nubsnob.com/) |
 
 ### Allowed only with a key or an agreement
 
@@ -430,7 +433,7 @@ Checked 2026-12-30.
 
 ### No feed that a program can read
 
-144 mapped mountains.
+145 mapped mountains.
 
 | Provider | Mountains | Basis | Terms | Ask |
 | --- | --- | --- | --- | --- |
@@ -585,5 +588,6 @@ Checked 2026-12-30.
 | Snowy Range Ski Area | snowy-range | The lift report explains “Open” as open for the season and has no date. On 30 December 2026 it listed the Virginian lift as open while the home page listed it as closed. | None found | [Contact](https://snowyrangeski.com/hours-and-directions/) |
 | Pine Creek Ski Area | pine-creek | The website gives planned lift hours and public days. Its conditions page still shows the end of last season. | None found | [Contact](https://www.pinecreekskiresort.com/contact-info) |
 | Turner Mountain | turner-mountain | The resort publishes operating dates and hours, cameras and a weather station, without individual lift or trail status. | None found | [Contact](https://www.skiturner.com/contact.html) |
+| Antelope Butte | antelope-butte | The public report describes planned operations. The map cannot distinguish plans from confirmed openings. | None found | [Contact](https://www.skiantelopebutte.com/weather-reports) |
 
 <!-- coverage: end -->

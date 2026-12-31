@@ -733,13 +733,15 @@
       "mountains": [
         "alpental",
         "big-sky",
+        "boyne-mountain",
         "brighton",
         "cypress-mountain",
         "loon",
         "pleasant-mountain",
         "sugarloaf",
         "summit-at-snoqualmie",
-        "sunday-river"
+        "sunday-river",
+        "the-highlands"
       ],
       "basis": "The report page is public and robots.txt allows it. The website terms restrict automated reading or reuse. Only facts and a short, credited excerpt are kept.",
       "terms": "https://www.boyneresorts.com/terms-and-conditions",
@@ -2762,6 +2764,35 @@
       "mountains": ["blacktail-mountain"],
       "basis": "Robots.txt allows the JSON report used by the public mountain page. The dated report lists lift status and grooming. Grooming alone gives no trail status.",
       "contact": "https://adventure.blacktailmountain.com/mountain-report/"
+    },
+    "mount-bohemia": {
+      "name": "Mount Bohemia",
+      "status": "wired",
+      "mountains": ["mount-bohemia"],
+      "basis": "Robots.txt allows the dated conditions page. The terms limit reuse to personal, noncommercial use. Only individual trail status facts are read.",
+      "contact": "https://www.mtbohemia.com/contact/",
+      "terms": "https://www.mtbohemia.com/terms-of-use/"
+    },
+    "big-powderhorn-mountain": {
+      "name": "Big Powderhorn Mountain Resort",
+      "status": "wired",
+      "mountains": ["big-powderhorn-mountain"],
+      "basis": "Robots.txt allows the public status file loaded by the trail map. No website terms restricting access were found.",
+      "contact": "https://bigpowderhorn.net/contact/"
+    },
+    "nubs-nob": {
+      "name": "Nub’s Nob",
+      "status": "wired",
+      "mountains": ["nubs-nob"],
+      "basis": "Robots.txt allows the dated conditions tables. One page lists lifts and trails. No website terms restricting access were found.",
+      "contact": "https://www.nubsnob.com/"
+    },
+    "antelope-butte": {
+      "name": "Antelope Butte",
+      "status": "none",
+      "mountains": ["antelope-butte"],
+      "basis": "The public report describes planned operations. The map cannot distinguish plans from confirmed openings.",
+      "contact": "https://www.skiantelopebutte.com/weather-reports"
     }
   }
 }

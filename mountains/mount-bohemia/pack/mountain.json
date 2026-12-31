@@ -1,0 +1,241 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "mount-bohemia-michigan",
+  "slug": "mount-bohemia",
+  "name": "Mount Bohemia",
+  "region": "Michigan",
+  "state": "Michigan",
+  "country": "US",
+  "website": "https://www.mtbohemia.com/",
+  "center": [
+    47.3899,
+    -88.0089
+  ],
+  "bounds": [
+    -88.04863,
+    47.36292,
+    -87.96917,
+    47.41688
+  ],
+  "timezone": "America/Detroit",
+  "projection": {
+    "origin": [
+      47.3899,
+      -88.0089
+    ],
+    "metersPerDegree": [
+      111179.6,
+      75501
+    ]
+  },
+  "radius_m": 3000,
+  "elevation": {
+    "summit_m": 444,
+    "base_m": 194
+  },
+  "stats": {
+    "lifts": 2,
+    "trails": 148,
+    "vertical_m": 250,
+    "trailLength_km": 41,
+    "easy": 0,
+    "intermediate": 5,
+    "advanced": 17,
+    "expert": 107,
+    "glades": 115,
+    "lit": 6,
+    "longestRun_m": 1629
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit runs"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 601,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 1536,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 1
+    }
+  },
+  "areas": [
+    {
+      "name": "Mount Bohemia",
+      "point": [
+        -322,
+        -186
+      ]
+    },
+    {
+      "name": "Cafeteria Yurt",
+      "point": [
+        -910,
+        206
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Mount Bohemia",
+      "icon": "peak",
+      "target": [
+        -136,
+        -47
+      ],
+      "elevation_m": 349,
+      "eye": [
+        -199,
+        882,
+        2839
+      ],
+      "width_m": 1680
+    },
+    {
+      "name": "Cafeteria Yurt",
+      "icon": "camera",
+      "target": [
+        -897,
+        26
+      ],
+      "eye": [
+        -80,
+        520,
+        1147
+      ],
+      "labels": [
+        "1022658174",
+        "127262425"
+      ],
+      "readout": [
+        -910,
+        206
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        -200,
+        200
+      ],
+      "eye": [
+        605,
+        900,
+        1373
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        2,
+        -1
+      ],
+      "eye": [
+        0,
+        2801,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 1820
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        47.39161,
+        -88.01379
+      ],
+      "elevation_m": 444
+    },
+    "base": {
+      "coordinates": [
+        47.38482,
+        -88.01605
+      ],
+      "elevation_m": 194
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/MQT/131,109/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KCMX/observations?limit=240",
+      "label": "NWS MQT and Houghton County Memorial Airport"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS · USGS 3DEP, GMTED2010 and SRTM",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "Public domain (USGS)"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS MQT and Houghton County Memorial Airport",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-31T00:05:20.760Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-30T23:57:22Z",
+    "elevation": [
+      "MI_FEMA_2019_C19 100%"
+    ],
+    "warnings": []
+  },
+  "backcountry": {
+    "available": false,
+    "because": []
+  },
+  "files": {
+    "weather": "weather.json"
+  }
+}

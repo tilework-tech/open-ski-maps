@@ -1,0 +1,258 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "nubs-nob-michigan",
+  "slug": "nubs-nob",
+  "name": "Nub's Nob",
+  "region": "Michigan",
+  "state": "Michigan",
+  "country": "US",
+  "website": "https://www.nubsnob.com/",
+  "center": [
+    45.4654,
+    -84.9032
+  ],
+  "bounds": [
+    -84.94156,
+    45.43841,
+    -84.86484,
+    45.49239
+  ],
+  "timezone": "America/Detroit",
+  "projection": {
+    "origin": [
+      45.4654,
+      -84.9032
+    ],
+    "metersPerDegree": [
+      111142,
+      78206
+    ]
+  },
+  "radius_m": 3000,
+  "elevation": {
+    "summit_m": 404,
+    "base_m": 280
+  },
+  "stats": {
+    "lifts": 9,
+    "trails": 45,
+    "vertical_m": 124,
+    "trailLength_km": 16.7,
+    "easy": 15,
+    "intermediate": 20,
+    "advanced": 8,
+    "expert": 2,
+    "glades": 7,
+    "lit": 0,
+    "longestRun_m": 1006
+  },
+  "nightSkiing": {
+    "available": null
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 601,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 1536,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 1
+    }
+  },
+  "areas": [
+    {
+      "name": "Nub's Knob",
+      "point": [
+        138,
+        -138
+      ]
+    },
+    {
+      "name": "Tower Hill",
+      "point": [
+        246,
+        262
+      ]
+    },
+    {
+      "name": "Pintail Peak",
+      "point": [
+        44,
+        588
+      ]
+    },
+    {
+      "name": "Race Arena",
+      "point": [
+        509,
+        -840
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Nub's Nob",
+      "icon": "peak",
+      "target": [
+        -63,
+        -44
+      ],
+      "elevation_m": 357,
+      "eye": [
+        -2614,
+        831,
+        -594
+      ],
+      "width_m": 2065
+    },
+    {
+      "name": "Pintail Lodge",
+      "icon": "camera",
+      "target": [
+        250,
+        703
+      ],
+      "eye": [
+        -1121,
+        520,
+        -255
+      ],
+      "labels": [
+        "1311861420",
+        "216972468",
+        "216972474"
+      ],
+      "readout": [
+        74,
+        663
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        -200,
+        -400
+      ],
+      "eye": [
+        -949,
+        900,
+        -1162
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        1,
+        4
+      ],
+      "eye": [
+        0,
+        3443,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 2237
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        45.46699,
+        -84.90114
+      ],
+      "elevation_m": 404
+    },
+    "base": {
+      "coordinates": [
+        45.458,
+        -84.90824
+      ],
+      "elevation_m": 280
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/APX/50,81/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KMGN/observations?limit=240",
+      "label": "NWS APX and Harbor Springs, Harbor Springs Airport"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS · USGS 3DEP, GMTED2010 and SRTM",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "Public domain (USGS)"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS APX and Harbor Springs, Harbor Springs Airport",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-31T00:04:47.033Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-31T00:00:26Z",
+    "elevation": [
+      "MI_13County_2015_C16 100%",
+      "USGS 1/3 arc-second 0%"
+    ],
+    "warnings": [
+      "1 elevation rasters are listed but missing"
+    ]
+  },
+  "backcountry": {
+    "available": false,
+    "because": []
+  },
+  "files": {
+    "weather": "weather.json"
+  }
+}

@@ -80,9 +80,10 @@ const byRegion = {
   Virginia: 'bryce massanutten the-homestead wintergreen',
   'North Carolina': 'appalachian-mountain beech cataloochee hatley-pointe sugar',
   Tennessee: 'ober-mountain',
+  Michigan: 'big-powderhorn-mountain boyne-mountain mount-bohemia nubs-nob the-highlands',
   Colorado: 'arapahoe-basin beaver-creek breckenridge eldora granby-ranch keystone loveland-basin monarch-mountain powderhorn purgatory silverton-mountain ski-cooper steamboat sunlight-mountain telluride vail winter-park wolf-creek',
   Utah: 'alta beaver-mountain brighton deer-valley park-city powder-mountain snowbasin snowbird solitude sundance wasatch-peaks-ranch',
-  Wyoming: 'grand-targhee jackson-hole pine-creek snow-king-mountain snowy-range',
+  Wyoming: 'antelope-butte grand-targhee jackson-hole pine-creek snow-king-mountain snowy-range',
   Montana: 'big-sky blacktail-mountain great-divide montana-snowbowl red-lodge-mountain showdown turner-mountain',
   Idaho: 'kelly-canyon lookout-pass pebble-creek pomerelle soldier-mountain sun-valley',
   'New Mexico': 'pajarito-mountain red-river sandia-peak sipapu',
@@ -110,8 +111,8 @@ test('regions hold all live maps between them', () => {
     expect(live.map((m) => m.slug).sort()).toEqual(byRegion[name as keyof typeof byRegion].split(' '))
   }
   const listed = Object.values(byRegion).flatMap((slugs) => slugs.split(' '))
-  expect(listed).toHaveLength(411)
-  expect(selectMountains(MountainRegistry, {})).toHaveLength(411)
+  expect(listed).toHaveLength(417)
+  expect(selectMountains(MountainRegistry, {})).toHaveLength(417)
 })
 test('the site speaks of mountains everywhere, not of one coast', () => {
   for (const file of ['README.md', 'web/index.html', 'web/src/main.ts', 'web/docs.md', 'pack.schema.json'])
@@ -132,6 +133,8 @@ test('the table finds a mountain by its state or province, with or without accen
   expect(found('montana').sort()).toEqual(byRegion.Montana.split(' '))
   expect(found('idaho').sort()).toEqual(byRegion.Idaho.split(' '))
   expect(found('wyoming').sort()).toEqual(byRegion.Wyoming.split(' '))
+  expect(found('michigan').sort()).toEqual(byRegion.Michigan.split(' '))
+  expect(found('Boyne Highlands')).toEqual(['the-highlands'])
   expect(found('british columbia').sort()).toEqual(byRegion['British Columbia'].split(' '))
   expect(found('val saint-come')).toEqual(['station-touristique-val-saint-come'])
 })
@@ -177,6 +180,8 @@ test('a search finds the mountains of a broad region, but only by its own name',
   expect(west).not.toContain('crystal-mountain')
 })
 test.each([
+  ['boyne-highlands', 'the-highlands'],
+  ['boyne-highlands-resort', 'the-highlands'],
   ['burke-mountain', 'burke'],
   ['hunter', 'hunter-mountain'],
   ['hunter-mountain', 'hunter-mountain'],

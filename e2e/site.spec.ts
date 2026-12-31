@@ -23,6 +23,7 @@ const regions = [
   ['Virginia', 'VA', 'Mid-Atlantic & South'],
   ['North Carolina', 'NC', 'Mid-Atlantic & South'],
   ['Tennessee', 'TN', 'Mid-Atlantic & South'],
+  ['Michigan', 'MI', 'Midwest'],
   ['California', 'CA', 'West Coast & Alaska'],
   ['Washington', 'WA', 'West Coast & Alaska'],
   ['Oregon', 'OR', 'West Coast & Alaska'],

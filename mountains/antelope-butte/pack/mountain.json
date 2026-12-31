@@ -1,0 +1,243 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "antelope-butte-wyoming",
+  "slug": "antelope-butte",
+  "name": "Antelope Butte",
+  "region": "Wyoming",
+  "state": "Wyoming",
+  "country": "US",
+  "website": "https://www.skiantelopebutte.com/",
+  "center": [
+    44.6058,
+    -107.5124
+  ],
+  "bounds": [
+    -107.55019,
+    44.5788,
+    -107.47461,
+    44.6328
+  ],
+  "timezone": "America/Denver",
+  "projection": {
+    "origin": [
+      44.6058,
+      -107.5124
+    ],
+    "metersPerDegree": [
+      111125.2,
+      79385.7
+    ]
+  },
+  "radius_m": 3000,
+  "elevation": {
+    "summit_m": 2874,
+    "base_m": 2560
+  },
+  "stats": {
+    "lifts": 3,
+    "trails": 47,
+    "vertical_m": 314,
+    "trailLength_km": 19.8,
+    "easy": 6,
+    "intermediate": 10,
+    "advanced": 14,
+    "expert": 16,
+    "glades": 0,
+    "lit": 0,
+    "longestRun_m": 1489
+  },
+  "nightSkiing": {
+    "available": null
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 601,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 1536,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 1
+    }
+  },
+  "areas": [
+    {
+      "name": "Base Lodge",
+      "point": [
+        -163,
+        -643
+      ]
+    },
+    {
+      "name": "Summit Double Lift",
+      "point": [
+        -74,
+        452
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Antelope Butte",
+      "icon": "peak",
+      "target": [
+        -164,
+        158
+      ],
+      "elevation_m": 2755,
+      "eye": [
+        -372,
+        749,
+        -2388
+      ],
+      "width_m": 1680
+    },
+    {
+      "name": "Base Lodge",
+      "icon": "camera",
+      "target": [
+        -135,
+        -465
+      ],
+      "eye": [
+        -177,
+        520,
+        -1136
+      ],
+      "labels": [
+        "880151464",
+        "777144224",
+        "777144225",
+        "1467363685"
+      ],
+      "readout": [
+        -163,
+        -643
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        0,
+        600
+      ],
+      "eye": [
+        -1361,
+        900,
+        631
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        2,
+        1
+      ],
+      "eye": [
+        0,
+        2801,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 1820
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        44.59973,
+        -107.50923
+      ],
+      "elevation_m": 2874
+    },
+    "base": {
+      "coordinates": [
+        44.61151,
+        -107.51612
+      ],
+      "elevation_m": 2560
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/RIW/155,179/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KGEY/observations?limit=240",
+      "label": "NWS RIW and South Big Horn County Airport"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS · USGS 3DEP, GMTED2010 and SRTM",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "Public domain (USGS)"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS RIW and South Big Horn County Airport",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-31T00:04:49.196Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-31T00:01:26Z",
+    "elevation": [
+      "WY_North_Converse_2020_D20 96%",
+      "WY_Sheridan_2020_D20 4%"
+    ],
+    "warnings": []
+  },
+  "backcountry": {
+    "available": false,
+    "because": []
+  },
+  "files": {
+    "weather": "weather.json"
+  }
+}
