@@ -145,7 +145,7 @@ const written = (minutes) =>
  * closing time. The opening may be missing. A date limits them to that day.
  */
 export const between = (open, close, date = "") =>
-  close
+  typeof close === "string" && close
     ? { hours: `${date} ${open ? `${open} - ` : "until "}${close}`.trim() }
     : undefined;
 
@@ -155,7 +155,7 @@ export const between = (open, close, date = "") =>
  */
 export function closingTime(text, date) {
   if (typeof text !== "string") return null;
-  const entries = entriesOf(text.normalize("NFC").trim());
+  const entries = entriesOf(text.normalize("NFC").replace(/\s+/g, " ").trim());
   if (!entries) return null;
   const today = new Date(date).getUTCDay(),
     now = entries.filter(
@@ -170,11 +170,8 @@ export function closingTime(text, date) {
   if (spans.every((s) => s.close === closes))
     return now.every((entry) => entry.isLater) ? null : written(closes);
   if (now.some((entry) => entry.isLater)) return null;
-  // The day and the night count as one when the lift does not stop in between.
-  const isOne = spans.every(
-    ({ open, close }, i) =>
-      open !== null &&
-      (!i || (open <= spans[i - 1].close && close > spans[i - 1].close)),
-  );
+  // The day and the night count as one when the lift does not stop in between. Hours
+  // that overlap are two answers, and nobody says which one is right.
+  const isOne = spans.every(({ open }, i) => !i || open === spans[i - 1].close);
   return isOne ? written(closes) : null;
 }

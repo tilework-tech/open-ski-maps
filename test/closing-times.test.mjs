@@ -163,6 +163,10 @@ test("hours that are unclear, missing or not for sure give no closing time", () 
     "December 18th - January 2nd: 9:15am - 8:00pm | Closed 4 PM Dec 24 & 31",
     "10am-4pm during April operations",
     "9am-4pm, Fri 9am-9pm",
+    // Two answers for the same hours
+    "9:00am - 4:00pm, 9:00am - 8:00pm",
+    "9am - 4pm, 3pm - 9pm",
+    "Daily 9am-4pm, Wed 9am-9pm",
     // It closes twice.
     "9am - 12pm, 1pm - 4pm",
     "Mon - Thurs, 3:00pm - 8:00pm.  Fri - Sun & Holidays, 12:00pm - 8:00pm",
@@ -264,6 +268,14 @@ test("Boyne's closing time counts unless the comment beside it names another", (
                   "DAY OPERATIONS ONLY",
                 ),
                 lift("Pine", "Open", null, null, null),
+                ...[
+                  "9a-3p",
+                  "Closes at noon",
+                  "Closing at 2:30 today",
+                  "Closes 14:30",
+                ].map((comment, i) =>
+                  lift("Changed " + (i + 1), "Open", "09:00", "16:00", comment),
+                ),
                 lift("Aurora", "Closed", "09:00", "15:45"),
               ],
             },
@@ -279,6 +291,10 @@ test("Boyne's closing time counts unless the comment beside it names another", (
     "White Cap": null,
     "Triple 60": "16:00",
     Pine: null,
+    "Changed 1": null,
+    "Changed 2": null,
+    "Changed 3": null,
+    "Changed 4": null,
     Aurora: "closed",
   });
 });
@@ -821,6 +837,105 @@ test("Cannon gives a time for each weekday, and Bromley one with its date", () =
       "Blue Ribbon Quad": "closed",
     },
   );
+});
+
+test("hours in a shape that nobody expects cost nothing but the closing time", () => {
+  const powder = (more) =>
+    JSON.stringify({
+      LastUpdate: "2026-12-30",
+      MountainAreas: [
+        {
+          Trails: [],
+          Lifts: [{ Name: "Alpha", StatusEnglish: "open", ...more }],
+        },
+      ],
+      SnowReport: {
+        LastUpdate: "2026-12-30",
+        BaseArea: {},
+        SnowBaseRangeCM: "",
+      },
+    });
+  const day = { Open: "9:00 AM", Close: "4:00 PM" };
+  for (const [more, closes] of [
+    [{}, null],
+    [{ Hours: null, NightHours: null }, null],
+    [{ Hours: { Wednesday: null }, NightHours: 0 }, null],
+    [{ Hours: { Wednesday: { Open: 9, Close: 16 } } }, null],
+    [{ Hours: { Wednesday: day }, NightHours: null }, "16:00"],
+    [{ Hours: { Wednesday: day, Friday: null } }, "16:00"],
+  ])
+    check(resort("deer-valley"), powder(more), { Alpha: closes });
+
+  for (const dailyHours of [null, [null], [{ open: 9, close: 16 }], "daily"])
+    check(
+      resort("cannon"),
+      `<p>Last Updated: December 30, 2026</p><script id="__NEXT_DATA__" type="application/json">${JSON.stringify(
+        {
+          props: {
+            pageProps: {
+              data: {
+                trailsLiftsEntries: [
+                  {
+                    lifts: [{ title: "Alpha", liftStatus: "open", dailyHours }],
+                  },
+                ],
+              },
+            },
+          },
+        },
+      )}</script>`,
+      { Alpha: null },
+    );
+
+  for (const openingTimesReal of [null, [null], "all day"])
+    check(
+      resort("mt-hood-meadows"),
+      JSON.stringify({ data: [] }),
+      { Alpha: null },
+      {
+        extra: {
+          lifts: JSON.stringify({
+            data: [
+              {
+                lifts: [
+                  { name: "Alpha", openingStatus: "OPEN", openingTimesReal },
+                ],
+              },
+            ],
+          }),
+        },
+      },
+    );
+
+  const at = Date.parse(WEDNESDAY) / 1000;
+  check(
+    resort("silver-star"),
+    JSON.stringify({
+      trail: [],
+      lift: [
+        {
+          name: "Alpha",
+          status: "open",
+          hours: { open: 9 },
+          season: "winter",
+          updated: at,
+          updated_at: at,
+        },
+      ],
+    }),
+    { Alpha: null },
+  );
+
+  const bromley = (data) =>
+    `<div class="basis-full"><div class="flex"><svg><path fill="#6A9769"></path></svg></div>Alpha [beginner]</div><script type="application/json">{"lifts":${data}}</script>`;
+  const hours =
+    '"scheduledOpen":"2026-12-30T08:30:00-05:00","scheduledClose":"2026-12-30T16:00:00-05:00"';
+  for (const [data, closes] of [
+    [`[{"name":"Alpha [beginner]","tags":["x"],${hours}}]`, "16:00"],
+    [`[{"name":"Alpha [beginner]","scheduledClose":null}]`, null],
+    ["[{", null],
+  ])
+    check(resort("bromley"), bromley(data), { "Alpha [beginner]": closes });
 });
 
 test("White Pass names the chairs that close early above its lift table", () => {

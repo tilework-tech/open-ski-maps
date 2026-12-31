@@ -454,18 +454,15 @@ const spellings = {
 };
 
 /** The hours of each weekday, and those of the night when a lift has any. */
-function powderHours({ Hours, NightHours = "--" }) {
-  const night = NightHours.trim();
-  const days = Object.entries(Hours ?? {}).flatMap(([day, { Open, Close }]) =>
-    /^closed$/i.test(Close)
-      ? `${day} closed`
-      : Open && Close
-        ? [
-            `${day} ${Open} - ${Close}`,
-            ...(/\p{L}/u.test(night) ? [`${day} ${night}`] : []),
-          ]
-        : [],
-  );
+function powderHours({ Hours, NightHours }) {
+  // Two dashes stand for no hours.
+  const night = /[\p{L}\d]/u.test(NightHours || "") ? NightHours : null;
+  const days = Object.entries(Hours ?? {}).flatMap(([day, hours]) => {
+    if (/^closed$/i.test(hours?.Close)) return `${day} closed`;
+    if (!hours?.Open || !hours.Close) return [];
+    const daytime = `${day} ${hours.Open} - ${hours.Close}`;
+    return night ? [daytime, `${day} ${night}`] : daytime;
+  });
   return days.length ? { hours: days.join(", ") } : undefined;
 }
 
@@ -729,10 +726,10 @@ const mountainCapitalGroups = [
 
 /** The times of today at Mt. Hood Meadows, as one text. */
 const realHours = (times) =>
-  times?.length
+  Array.isArray(times)
     ? {
         hours: times
-          .map(({ beginTime, endTime }) => `${beginTime} - ${endTime}`)
+          .map((time) => `${time?.beginTime} - ${time?.endTime}`)
           .join(", "),
       }
     : undefined;
@@ -747,7 +744,9 @@ const clockOf = (minutes) =>
 
 /** One time of Cannon or Bromley, such as 2026-12-30T16:00:00-05:00, as its day and its clock. */
 const stampOf = (stamp) =>
-  stamp?.match(/^(20\d\d-\d\d-\d\d)T(\d\d:\d\d)/)?.slice(1) ?? [];
+  String(stamp)
+    .match(/^(20\d\d-\d\d-\d\d)T(\d\d:\d\d)/)
+    ?.slice(1) ?? [];
 function stamped(open, close) {
   const [day, time] = stampOf(close);
   return between(stampOf(open)[1], time, day);
@@ -966,7 +965,7 @@ export const sources = [
           kind: "lift",
           name: l.name,
           open: word(l.status),
-          ...(l.hours && { hours: tidy(l.hours) }),
+          ...(typeof l.hours === "string" && { hours: tidy(l.hours) }),
         })),
         ...trail.map((t) => ({
           kind: "trail",
@@ -1446,10 +1445,12 @@ export const sources = [
           .filter(([key]) => key.endsWith("TrailsFieldEntries"))
           .flatMap(([, entries]) => entries);
       return [
-        ...lifts.map(({ title, liftStatus, dailyHours = [] }) => {
+        ...lifts.map(({ title, liftStatus, dailyHours }) => {
           // Seven entries carry the date of today, so only equal ones are clear.
           const [first, ...others] = new Set(
-            dailyHours.map((day) => stamped(day.open, day.close)?.hours),
+            (Array.isArray(dailyHours) ? dailyHours : []).map(
+              (day) => stamped(day?.open, day?.close)?.hours,
+            ),
           );
           return {
             kind: "lift",
@@ -3398,13 +3399,14 @@ export const sources = [
     // The page lists lifts only. The colors are those of its own legend, and the
     // hours are in the data for its scripts.
     read(text) {
-      const data = text.match(/"lifts":(\[\{"name":[^\]]*\])/)?.[1],
-        hours = new Map(
-          (data ? JSON.parse(data) : []).map((lift) => [
-            lift.name,
-            stamped(lift.scheduledOpen, lift.scheduledClose),
-          ]),
-        );
+      const hours = new Map(
+        Array.from(
+          text.matchAll(
+            /\{"name":"([^"\\]*)"[^{}]*"scheduledOpen":"([^"]*)","scheduledClose":"([^"]*)"/g,
+          ),
+          ([, name, open, close]) => [name, stamped(open, close)],
+        ),
+      );
       return readStatus(text, {
         groups: [
           {

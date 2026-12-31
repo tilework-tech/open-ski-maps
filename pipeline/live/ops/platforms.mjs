@@ -97,14 +97,14 @@ export function vail(
   };
 }
 
-/** The hours of a Boyne lift. A comment that names other times makes them unsure. */
+/** The hours of a Boyne lift. A comment about other times makes them unsure. */
 function boyneHours({ openTime, closeTime, comment }) {
   const found = between(openTime, closeTime),
     // Neither field has a weekday, so any date will do.
     [stated, other] = [found?.hours, comment].map((text) =>
       closingTime(text, "2026-01-01"),
     );
-  return /\d\s*[ap]\.?m/i.test(comment ?? "") && other !== stated
+  return /\d|noon|clos/i.test(comment ?? "") && other !== stated
     ? undefined
     : found;
 }
