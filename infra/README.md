@@ -2,7 +2,7 @@
 
 [site.cfn.yaml](site.cfn.yaml) creates a private S3 bucket, a CloudFront distribution, a TLS certificate, DNS records, a role that lets the `deploy` workflow publish from `main`, the [live status](#live-status) function with its daily schedule, and the [group sharing](#group-sharing) function with its table. `www` redirects to the apex domain. The viewer-request function routes `/explore` to `/index.html` and `/m/<slug>` to `/m/<slug>/index.html`, with the original query. Missing pages, missing assets and unrelated paths get the app as the error page, with status 404.
 
-The `deploy` workflow publishes the mountain pages but not this function. The mountain addresses serve their own pages only after a stack update (step 2 of [Set up](#set-up)). Until then they serve the homepage's file and still work.
+The `deploy` workflow publishes the mountain pages but not this function, which changes only with a stack update (step 2 of [Set up](#set-up)).
 
 ## Set up
 
@@ -12,20 +12,18 @@ The `deploy` workflow publishes the mountain pages but not this function. The mo
    gh api repos/OWNER/REPO/actions/oidc/customization/sub --jq .sub_claim_prefix
    ```
 
-2. Build both functions, upload them, and deploy the stack in `us-east-1`. The upload needs any private bucket of the account in that region. Do not use the site bucket.
+2. Update the stack `open-ski-maps-site` with the [deploy-stack workflow](../.github/workflows/deploy-stack.yml). Never update it from a computer.
 
    ```sh
-   npm ci
-   node infra/live-ops-lambda/build.mjs
-   node infra/group-share-lambda/build.mjs
-   aws cloudformation package --region us-east-1 --template-file infra/site.cfn.yaml \
-     --s3-bucket ... --s3-prefix open-ski-maps --output-template-file dist-lambda/site.packaged.yaml
-   aws cloudformation deploy --region us-east-1 --stack-name open-ski-maps-site \
-     --template-file dist-lambda/site.packaged.yaml --capabilities CAPABILITY_NAMED_IAM \
-     --parameter-overrides HostedZoneId=... SiteBucketName=... GitHubOidcProviderArn=... GitHubSubjectPrefix=...
+   gh workflow run deploy-stack.yml --ref main
+   gh run list --workflow deploy-stack.yml --limit 1
    ```
 
-   Parameters keep their values when you leave them out of an update.
+   The workflow runs only when someone starts it, and only from `main`. It builds both functions, uploads them to the private bucket `openskimaps-com-deploy-artifacts-<account ID>` and deploys [site.cfn.yaml](site.cfn.yaml) in `us-east-1`. Parameters keep the values that the stack has. Without a change, it succeeds and does nothing.
+
+   - **First time:** the workflow signs in with a role that the stack creates, so it cannot create the stack. An administrator of the AWS account creates the stack and the upload bucket once.
+   - **Permissions:** the template gives the role only what the `deploy` workflow needs. An administrator adds the rest as the inline policy `deploy-stack`. It covers the two functions, the daily rule, the viewer-request function and the upload folder. A change to IAM, DNS, the table, the site bucket or the distribution needs more, and fails and rolls back without it.
+   - **Waiting:** the workflow shares a queue with `deploy`. GitHub keeps only the newest waiting run and cancels the older one, so start it when no `deploy` run is waiting. If a merge cancels it, start it again.
 
 3. Add these GitHub Actions repository variables. The first three are stack outputs.
 
@@ -39,7 +37,7 @@ The `deploy` workflow publishes the mountain pages but not this function. The mo
 
 ## Deploy
 
-The `deploy` workflow runs automatically on pushes to `main`. You can also trigger it manually from `main`:
+The `deploy` workflow publishes the site and the code of both functions. It runs automatically on pushes to `main`. You can also trigger it manually from `main`:
 
 ```sh
 gh workflow run deploy.yml --ref main
@@ -56,12 +54,12 @@ A deploy also removes files that are not in the build.
 CloudFront sends `/api/ops/*` to a function that reads one resort's report on demand, and counts what is open at all of them for `/api/ops/summary`. A daily schedule starts the same function to read every resort. [Live lift and trail status](../docs/live-feeds.md) explains what it reads and answers.
 
 - **History protection:** the [deploy workflow](../.github/workflows/deploy.yml) passes `--exclude "ops-history/*"` to `aws s3 sync ... --delete` so site deploys do not delete saved history.
-- **Daily visit:** the rule `LiveOpsDailyRule` starts the function at 17:00 UTC. The rule, its permission and the function's timeout of 300 seconds take effect only after a stack update (step 2 of [Set up](#set-up)). Until then the summary holds only resorts that people looked at. Visits on demand still end after 18 seconds.
+- **Daily visit:** the rule `LiveOpsDailyRule` starts the function at 17:00 UTC. The rule, its permission and the function's timeout of 300 seconds change only with a stack update (step 2 of [Set up](#set-up)). Visits on demand still end after 18 seconds.
 - **Access:** only this distribution and the daily rule can call the function. The function can read and write `ops-history/` in the site bucket and nothing else, and CloudFront cannot serve that folder. Its files expire after 30 days.
 - **Load:** queries and headers do not reach the function or the cache key, so they cannot get past the cache. At most 20 copies of the function run at once.
 - **Update:** the `deploy` workflow publishes both the site and the `open-ski-maps-live-ops` function code on pushes to `main`. Template or IAM changes still use step 2 of [Set up](#set-up).
 - **Check:** `curl -s https://openskimaps.com/api/ops/killington`, and the same with `summary` as the name. The log group is `/aws/lambda/open-ski-maps-live-ops`. Each daily visit logs a line that starts with "The daily visit" and counts the resorts with a status.
-- **Stop:** set `ReservedConcurrentExecutions` to 0 and deploy the stack. Maps then have no live status, and the table has no open counts. To stop only the daily visit, set `State` of `LiveOpsDailyRule` to `DISABLED` and deploy the stack.
+- **Stop:** set `ReservedConcurrentExecutions` to 0 and update the stack. Maps then have no live status, and the table has no open counts. To stop only the daily visit, set `State` of `LiveOpsDailyRule` to `DISABLED` and update the stack.
 
 ## Group sharing
 
@@ -78,4 +76,4 @@ CloudFront sends `/api/group/*` to a function that keeps the last position of fr
     -d '{}' https://openskimaps.com/api/group/rooms
   ```
 
-- **Stop:** set `ReservedConcurrentExecutions` to 0 and deploy the stack. Maps then say that group sharing is offline when someone starts or joins a group. Stored positions still expire.
+- **Stop:** set `ReservedConcurrentExecutions` to 0 and update the stack. Maps then say that group sharing is offline when someone starts or joins a group. Stored positions still expire.

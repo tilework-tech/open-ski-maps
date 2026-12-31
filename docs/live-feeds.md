@@ -17,7 +17,7 @@ The deploy workflow updates the function along with the website. See [Hosting](.
 
 ## Daily visit
 
-At 17:00 UTC every day, a schedule starts the same function to read every wired resort that has not opted out. This fills the summary, and gives resorts without visitors a snapshot for the day. The project's owner approved the schedule. It starts with a [stack update](../infra/README.md#live-status). Until then, only visits by people fill the summary.
+At 17:00 UTC every day, a schedule starts the same function to read every wired resort that has not opted out. This fills the summary, and gives resorts without visitors a snapshot for the day. The project's owner approved the schedule. It changes only with a [stack update](../infra/README.md#live-status).
 
 - It reads 8 resorts at a time, but sends one request at a time to each website and keeps to its `Crawl-delay`. A page that several resorts share is read once.
 - It skips a resort that was read in the last ten minutes.
