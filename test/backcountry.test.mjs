@@ -278,6 +278,8 @@ const away = ([x, z], paths) =>
   );
 // Until every map is refreshed, the others still hold lines from an older search.
 for (const slug of [
+  "teton-pass",
+  "loup-loup",
   "cuchara-mountain-park",
   "sky-tavern",
   "lee-canyon",
@@ -334,7 +336,7 @@ for (const slug of [
   test(slug + "'s computed lines run from a real start to a way home", () => {
     const pack = load(slug),
       { corridors } = pack.navigation,
-      lifts = pack.lifts.filter((l) => !l.retired),
+      lifts = pack.lifts.filter((l) => !l.retired && !l.outOfService),
       stations = lifts.map((l) => [l.path[0], l.path.at(-1)]),
       open = (t) => !t.outOfService && !t.glade && !t.area,
       runs = pack.trails.filter(open).map((t) => t.path),
@@ -366,6 +368,17 @@ for (const slug of [
         assert.match(pack.navigation.at(x, z).zone, /clear|hike-in/, line.id);
       }
     }
+  });
+
+for (const [slug, id] of [
+  ["teton-pass", "257010002"],
+  ["whitefish", "320737212"],
+])
+  test(slug + " needs a hike to the top of a lift that does not run", () => {
+    const pack = load(slug),
+      lift = pack.lifts.find((l) => l.id === id);
+    assert.ok(lift.outOfService);
+    assert.equal(pack.navigation.at(...lift.path.at(-1)).zone, "hike-in");
   });
 
 // These mountains have enough open terrain for multiple distinct descents.

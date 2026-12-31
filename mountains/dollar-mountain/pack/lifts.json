@@ -1,0 +1,11 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"13728601","name":"Half Dollar","archetype":"double","seats":2,"path":[[-244,-870],[-256,-845],[-281,-794],[-309,-739],[-338,-680],[-365,-624],[-388,-577],[-399,-555]],"rise_m":57,"minutes":2.5},
+{"id":"13728602","name":"Dollar","archetype":"quad","seats":4,"path":[[-172,-814],[-182,-743],[-192,-675],[-202,-607],[-214,-518],[-224,-447],[-243,-312],[-256,-224],[-266,-149],[-273,-105],[-279,-61],[-284,-25]],"detachable":true,"rise_m":194,"minutes":2.6},
+{"id":"13729890","name":"Quarter Dollar","archetype":"quad","seats":4,"path":[[-145,-817],[-132,-780],[-112,-717],[-89,-647],[-65,-575],[-41,-499],[-9,-404]],"detachable":true,"rise_m":55,"minutes":2.9},
+{"id":"234511260","name":"Elkhorn","archetype":"triple","seats":3,"path":[[699,392],[650,390],[589,388],[524,386],[449,383],[347,380],[315,379],[296,378],[239,376],[158,373],[110,372],[36,369],[-11,368]],"rise_m":167,"minutes":5.3},
+{"id":"776090995","name":"The Accelerator","archetype":"carpet","seats":1,"path":[[-220,-823],[-233,-803]],"rise_m":3,"minutes":0.6,"estimated":true}
+]
+}

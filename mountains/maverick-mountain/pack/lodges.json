@@ -1,0 +1,16 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"lodges": [
+{"id":"769385580","name":"Maverick Mountain Lodge","point":[484,226],"url":"https://www.skimaverick.com/about-us"}
+],
+"places": [
+{"id":"769385582","name":"Ski Patrol","kind":"patrol","point":[484,226],"lodge":"769385580"}
+],
+"buildings": [
+{"name":"Maverick Mountain Lodge","height_m":22,"path":[[472,237],[471,224],[477,224],[477,221],[492,221],[492,223],[494,223],[494,236],[472,237]]},
+{"name":"Ski Patrol","path":[[538,200],[528,196],[526,204],[536,207],[538,200]]},
+{"path":[[616,338],[623,322],[603,313],[600,320],[605,322],[605,324],[611,326],[607,334],[616,338]]},
+{"name":"Midway Unload","path":[[-23,-51],[-16,-51],[-16,-48],[-23,-48],[-23,-51]]}
+]
+}

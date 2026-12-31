@@ -1,0 +1,33 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Maverick Mountain",
+  "slug": "maverick-mountain",
+  "region": "Pioneer Mountains",
+  "state": "Montana",
+  "country": "US",
+  "center": [45.434, -113.1277],
+  "website": "https://www.skimaverick.com/",
+  "navigation": false,
+  "lifts": {
+    "265132775": {
+      "outOfService": "No chairlift this winter after the 2026 Sand Creek Fire"
+    }
+  },
+  "trails": {
+    "769385606": {
+      "name": "Easy Street"
+    }
+  },
+  "lodges": {
+    "769385580": {
+      "url": "https://www.skimaverick.com/about-us"
+    }
+  },
+  "weather": {
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/TFX/26,55/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KDLN/observations?limit=240",
+      "label": "NWS TFX and Dillon Airport"
+    }
+  }
+}

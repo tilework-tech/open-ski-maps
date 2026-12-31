@@ -14,6 +14,16 @@ const live = catalog.filter((m) => m.status === "live");
 // data, review the difference and update the row.
 // slug, mapped runs, lifts, lit runs, off-map features, notes
 const counts = [
+  ["maverick-mountain", 23, 1, 0, 16, 1],
+  ["teton-pass", 39, 3, 0, 9, 1],
+  ["bear-paw-ski-bowl", 27, 2, 0, 16, 1],
+  ["magic-mountain-id", 32, 2, 0, 84, 0],
+  ["dollar-mountain", 28, 5, 0, 0, 0],
+  ["loup-loup", 18, 3, 0, 16, 1],
+  ["sitzmark", 11, 2, 0, 6, 0],
+  ["anthony-lakes", 23, 3, 0, 28, 1],
+  ["warner-canyon", 21, 1, 0, 20, 0],
+  ["cooper-spur", 9, 1, 0, 20, 0],
   ["boreal", 30, 7, 5, 129, 0],
   ["soda-springs", 18, 4, 0, 95, 1],
   ["tahoe-donner", 18, 5, 0, 158, 1],
@@ -565,6 +575,27 @@ const counts = [
 ];
 // Lifts whose model says something about the place.
 const lifts = {
+  "maverick-mountain": [
+    [
+      "Maverick Double",
+      {
+        outOfService: "No chairlift this winter after the 2026 Sand Creek Fire",
+      },
+    ],
+  ],
+  "teton-pass": [
+    [
+      "No-Name Lift",
+      { outOfService: "Not operating, by the resort’s trail map" },
+    ],
+  ],
+  "dollar-mountain": [
+    ["Dollar", { archetype: "quad", seats: 4, detachable: true }],
+    ["Quarter Dollar", { archetype: "quad", seats: 4, detachable: true }],
+    ["Elkhorn", { archetype: "triple", seats: 3 }],
+  ],
+  "loup-loup": [["Quad Chair", { archetype: "quad", seats: 4 }]],
+  "anthony-lakes": [["Rock Garden", { archetype: "triple", seats: 3 }]],
   boreal: [
     ["Accelerator", { archetype: "quad", detachable: true }],
     ["Lost Dutchman", { archetype: "triple", seats: 3 }],
@@ -1135,6 +1166,8 @@ const outlines = {
   "baldy-mountain-bc": 11,
 };
 const steep = {
+  "magic-mountain-id": 11,
+  "anthony-lakes": 2,
   "soda-springs": 1,
   "cuchara-mountain-park": 22,
   "angel-fire": 2,
@@ -1553,8 +1586,8 @@ const warnings = {
   heavenly: /Gates only · Unpatrolled/,
 };
 
-test("549 mountains are live, and each has its own pack folder", () => {
-  assert.equal(live.length, 549);
+test("559 mountains are live, and each has its own pack folder", () => {
+  assert.equal(live.length, 559);
   assert.deepEqual(live.map((m) => m.slug).sort(), [...slugs].sort());
   assert.deepEqual(
     [...counts.map(([slug]) => slug), "killington"].sort(),

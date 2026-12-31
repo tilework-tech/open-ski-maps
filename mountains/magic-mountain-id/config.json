@@ -1,0 +1,115 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Magic Mountain",
+  "slug": "magic-mountain-id",
+  "region": "South Hills",
+  "state": "Idaho",
+  "country": "US",
+  "center": [42.1868, -114.2855],
+  "website": "https://magicmountainresort.com/",
+  "lifts": {
+    "1213962094": null
+  },
+  "lodges": {
+    "341689333": {
+      "name": "Magic Mountain Lodge",
+      "url": "https://magicmountainresort.com/"
+    }
+  },
+  "trails": {
+    "1239002045": null,
+    "1239002046": null,
+    "1239002047": null,
+    "1441640698": null,
+    "1365443232": null,
+    "1283079995": null,
+    "1283079996": null,
+    "1283079997": null
+  },
+  "routes": {
+    "1239002045": {
+      "name": "Open Sesame",
+      "kind": "tour"
+    },
+    "1239002046": {
+      "name": "Hocus",
+      "kind": "tour"
+    },
+    "1239002047": {
+      "name": "Pocus",
+      "kind": "tour"
+    },
+    "1441640698": {
+      "kind": "tour"
+    },
+    "1365443232": {
+      "kind": "tour"
+    },
+    "1283079995": {
+      "kind": "tour"
+    },
+    "1283079996": {
+      "kind": "tour"
+    },
+    "1283079997": {
+      "kind": "tour"
+    },
+    "1283079992": {
+      "name": "Old T-Bar Line",
+      "kind": "tour"
+    },
+    "1365443231": {
+      "kind": "tour"
+    },
+    "1365443236": {
+      "kind": "tour"
+    },
+    "1441640699": {
+      "kind": "tour"
+    },
+    "1441640700": {
+      "kind": "tour"
+    }
+  },
+  "backcountry": {
+    "1239002045": {
+      "accessLabel": "No lift · On foot or skins"
+    },
+    "1239002046": {
+      "accessLabel": "No lift · On foot or skins"
+    },
+    "1239002047": {
+      "accessLabel": "No lift · On foot or skins"
+    },
+    "1441640698": {
+      "accessLabel": "No lift · On foot or skins"
+    },
+    "1365443232": {
+      "accessLabel": "No lift · On foot or skins"
+    },
+    "1283079995": {
+      "accessLabel": "Outside the ski area · Not patrolled"
+    },
+    "1283079996": {
+      "accessLabel": "Outside the ski area · Not patrolled"
+    },
+    "1283079997": {
+      "accessLabel": "Outside the ski area · Not patrolled"
+    },
+    "1283079992": {
+      "accessLabel": "Outside the ski area · Not patrolled"
+    },
+    "1365443231": {
+      "accessLabel": "Outside the ski area · Not patrolled"
+    },
+    "1365443236": {
+      "accessLabel": "Outside the ski area · Not patrolled"
+    },
+    "1441640699": {
+      "accessLabel": "Outside the ski area · Not patrolled"
+    },
+    "1441640700": {
+      "accessLabel": "Outside the ski area · Not patrolled"
+    }
+  }
+}

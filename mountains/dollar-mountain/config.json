@@ -1,0 +1,42 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Sun Valley - Dollar Mountain",
+  "slug": "dollar-mountain",
+  "region": "Rocky Mountains",
+  "state": "Idaho",
+  "country": "US",
+  "center": [43.6866, -114.3508],
+  "website": "https://www.sunvalley.com/The-Mountain/Dollar-Mountain",
+  "lifts": {
+    "13728602": {
+      "detachable": true
+    },
+    "13729890": {
+      "detachable": true
+    },
+    "776090995": {
+      "name": "The Accelerator"
+    }
+  },
+  "trails": {
+    "776091019": {
+      "name": "Elkhorn Face"
+    },
+    "1305837567": {
+      "name": "Bitterroot Bowl"
+    }
+  },
+  "lodges": {
+    "233440025": {
+      "name": "Carol’s Dollar Mountain Lodge",
+      "url": "https://www.sunvalley.com/The-Mountain/Dollar-Mountain"
+    }
+  },
+  "backcountry": {
+    "342092705": null,
+    "342092717": null,
+    "342307992": null,
+    "1335185600": null,
+    "1563332166": null
+  }
+}

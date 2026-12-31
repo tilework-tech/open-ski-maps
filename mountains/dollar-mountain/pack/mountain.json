@@ -1,0 +1,258 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "dollar-mountain-idaho",
+  "slug": "dollar-mountain",
+  "name": "Sun Valley - Dollar Mountain",
+  "region": "Rocky Mountains",
+  "state": "Idaho",
+  "country": "US",
+  "website": "https://www.sunvalley.com/The-Mountain/Dollar-Mountain",
+  "center": [
+    43.6825,
+    -114.3437
+  ],
+  "bounds": [
+    -114.38091,
+    43.6555,
+    -114.30649,
+    43.7095
+  ],
+  "timezone": "America/Boise",
+  "projection": {
+    "origin": [
+      43.6825,
+      -114.3437
+    ],
+    "metersPerDegree": [
+      111107.2,
+      80632.7
+    ]
+  },
+  "radius_m": 3000,
+  "elevation": {
+    "summit_m": 2006,
+    "base_m": 1811
+  },
+  "stats": {
+    "lifts": 5,
+    "trails": 28,
+    "vertical_m": 195,
+    "trailLength_km": 13.7,
+    "easy": 15,
+    "intermediate": 10,
+    "advanced": 2,
+    "expert": 0,
+    "glades": 0,
+    "lit": 0,
+    "longestRun_m": 1272
+  },
+  "nightSkiing": {
+    "available": null
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 601,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 1536,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 1
+    }
+  },
+  "areas": [
+    {
+      "name": "Dollar Mountain",
+      "point": [
+        -377,
+        -56
+      ]
+    },
+    {
+      "name": "Elkhorn",
+      "point": [
+        -11,
+        368
+      ]
+    },
+    {
+      "name": "Half Dollar",
+      "point": [
+        -399,
+        -555
+      ]
+    },
+    {
+      "name": "Quarter Dollar",
+      "point": [
+        -9,
+        -404
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Sun Valley - Dollar Mountain",
+      "icon": "peak",
+      "target": [
+        -89,
+        -178
+      ],
+      "elevation_m": 1932,
+      "eye": [
+        1430,
+        774,
+        -2046
+      ],
+      "width_m": 2081
+    },
+    {
+      "name": "Carol’s Dollar Mountain Lodge",
+      "icon": "camera",
+      "target": [
+        -291,
+        -737
+      ],
+      "eye": [
+        659,
+        520,
+        -943
+      ],
+      "labels": [
+        "233440025",
+        "13728601",
+        "13728602",
+        "13729890",
+        "776090995"
+      ],
+      "readout": [
+        -188,
+        -885
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        -800,
+        -200
+      ],
+      "eye": [
+        -1389,
+        900,
+        -567
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        -3,
+        -3
+      ],
+      "eye": [
+        0,
+        3469,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 2254
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        43.67918,
+        -114.34412
+      ],
+      "elevation_m": 2006
+    },
+    "base": {
+      "coordinates": [
+        43.69033,
+        -114.34673
+      ],
+      "elevation_m": 1811
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/PIH/49,93/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KSUN/observations?limit=240",
+      "label": "NWS PIH and Hailey, Friedman Memorial Airport"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS · USGS 3DEP, GMTED2010 and SRTM",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "Public domain (USGS)"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS PIH and Hailey, Friedman Memorial Airport",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-31T08:17:27.379Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-31T08:02:36Z",
+    "elevation": [
+      "ID_SouthernGaps_D23 57%",
+      "ID_SouthernID_2018_D19 43%"
+    ],
+    "warnings": []
+  },
+  "backcountry": {
+    "available": false,
+    "because": []
+  },
+  "files": {
+    "weather": "weather.json"
+  }
+}

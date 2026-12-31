@@ -1,0 +1,9 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"257010000","name":"Conveyor Lift","archetype":"carpet","seats":1,"path":[[458,117],[373,40]],"rise_m":21,"minutes":2.8,"estimated":true},
+{"id":"257010001","name":"Big Bear Chair","archetype":"double","seats":2,"path":[[467,242],[458,241],[443,239],[430,237],[370,230],[293,221],[182,208],[157,205],[122,201],[57,193],[40,191],[20,188],[-15,184],[-19,184],[-23,183],[-27,183],[-238,157],[-313,149],[-353,144],[-376,141],[-431,134],[-434,134],[-449,132],[-457,131]],"rise_m":278,"minutes":7.1,"estimated":true},
+{"id":"257010002","name":"No-Name Lift","archetype":"surface","seats":1,"path":[[-214,-368],[-99,-531]],"outOfService":"Not operating, by the resort’s trail map","rise_m":44,"minutes":1.5,"estimated":true}
+]
+}

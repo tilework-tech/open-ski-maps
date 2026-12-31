@@ -1,0 +1,7 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"321346456","name":"Highlander","archetype":"triple","seats":3,"path":[[121,-391],[98,-354],[64,-302],[24,-238],[-4,-193],[-40,-137],[-78,-78],[-83,-69],[-87,-63],[-115,-19],[-165,59],[-201,116],[-253,199],[-300,272],[-310,288]],"rise_m":233,"minutes":6.1,"estimated":true}
+]
+}

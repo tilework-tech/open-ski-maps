@@ -21,7 +21,8 @@ const scripts = join(import.meta.dirname, "../raster");
 function linesOf({ trails, lifts, roads, backcountry, streams, lodges }) {
   const paths = (list) => list.map((f) => f.path).filter(Boolean);
   return {
-    lifts: paths(lifts.features.filter((l) => !l.retired)),
+    // A lift that does not run takes nobody up, so its top needs a hike.
+    lifts: paths(lifts.features.filter((l) => !l.retired && !l.outOfService)),
     // Glades and areas are ground to ski through, not groomed ways home.
     runs: paths(trails.features.filter((t) => !t.glade && !t.area)),
     roads: paths(roads.features),

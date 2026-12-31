@@ -1,0 +1,39 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Loup Loup Ski Bowl",
+  "slug": "loup-loup",
+  "region": "Okanogan Highlands",
+  "state": "Washington",
+  "country": "US",
+  "center": [48.3955, -119.9133],
+  "website": "https://skitheloup.org/",
+  "liftAccessOnly": true,
+  "lifts": {
+    "257772433": {
+      "name": "Quad Chair"
+    },
+    "257772434": {
+      "name": "Jr. Poma"
+    },
+    "257772435": {
+      "name": "Peanut Rope Tow"
+    }
+  },
+  "trails": {
+    "1361889819": null,
+    "1361889820": null
+  },
+  "lodges": {
+    "266484154": {
+      "name": "Wolf Den Day Lodge",
+      "url": "https://skitheloup.org/plan-your-visit/wolf-den-day-lodge/"
+    }
+  },
+  "weather": {
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/OTX/67,138/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KOMK/observations?limit=240",
+      "label": "NWS OTX and Omak Airport"
+    }
+  }
+}

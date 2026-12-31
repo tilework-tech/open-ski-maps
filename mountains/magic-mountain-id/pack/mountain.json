@@ -1,0 +1,242 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "magic-mountain-id-idaho",
+  "slug": "magic-mountain-id",
+  "name": "Magic Mountain",
+  "region": "South Hills",
+  "state": "Idaho",
+  "country": "US",
+  "website": "https://magicmountainresort.com/",
+  "center": [
+    42.187,
+    -114.285
+  ],
+  "bounds": [
+    -114.32132,
+    42.15999,
+    -114.24868,
+    42.21401
+  ],
+  "timezone": "America/Boise",
+  "projection": {
+    "origin": [
+      42.187,
+      -114.285
+    ],
+    "metersPerDegree": [
+      111078.1,
+      82607.8
+    ]
+  },
+  "radius_m": 3000,
+  "elevation": {
+    "summit_m": 2244,
+    "base_m": 2054
+  },
+  "stats": {
+    "lifts": 2,
+    "trails": 32,
+    "vertical_m": 190,
+    "trailLength_km": 8.1,
+    "easy": 9,
+    "intermediate": 11,
+    "advanced": 12,
+    "expert": 0,
+    "glades": 0,
+    "lit": 0,
+    "longestRun_m": 1183
+  },
+  "nightSkiing": {
+    "available": null
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 601,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 1536,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 1
+    }
+  },
+  "areas": [
+    {
+      "name": "Magic Mountain Lodge",
+      "point": [
+        -36,
+        -216
+      ]
+    },
+    {
+      "name": "Double Chair",
+      "point": [
+        -743,
+        258
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Magic Mountain",
+      "icon": "peak",
+      "target": [
+        -461,
+        123
+      ],
+      "elevation_m": 2172,
+      "eye": [
+        1391,
+        465,
+        -561
+      ],
+      "width_m": 1680
+    },
+    {
+      "name": "Magic Mountain Lodge",
+      "icon": "camera",
+      "target": [
+        -203,
+        -149
+      ],
+      "eye": [
+        1067,
+        520,
+        -430
+      ],
+      "labels": [
+        "341689333",
+        "341689335",
+        "1213962093"
+      ],
+      "readout": [
+        -36,
+        -216
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        -800,
+        600
+      ],
+      "eye": [
+        1401,
+        900,
+        -535
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        -428,
+        73
+      ],
+      "eye": [
+        0,
+        2801,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 1820
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        42.18468,
+        -114.29399
+      ],
+      "elevation_m": 2244
+    },
+    "base": {
+      "coordinates": [
+        42.18825,
+        -114.28614
+      ],
+      "elevation_m": 2054
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/BOI/187,11/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KTWF/observations?limit=240",
+      "label": "NWS BOI and Joslin Field - Magic Valley Regional Airport"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS · USGS 3DEP, GMTED2010 and SRTM",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "Public domain (USGS)"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS BOI and Joslin Field - Magic Valley Regional Airport",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-31T08:43:15.489Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-31T08:01:36Z",
+    "elevation": [
+      "ID_SouthernID_2018_D19 68%",
+      "NV_NorthWestElko_2020_D20 32%"
+    ],
+    "warnings": []
+  },
+  "backcountry": {
+    "available": false,
+    "because": []
+  },
+  "files": {
+    "weather": "weather.json"
+  }
+}

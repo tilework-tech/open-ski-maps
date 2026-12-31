@@ -1,0 +1,35 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Teton Pass",
+  "slug": "teton-pass",
+  "region": "Rocky Mountain Front",
+  "state": "Montana",
+  "country": "US",
+  "center": [47.9357, -112.8135],
+  "website": "https://www.skitetonmt.com/",
+  "usgsSurveys": ["MT_Statewide_Phase6_D24/MT_StatewideP6_3_D24"],
+  "lifts": {
+    "257010000": {
+      "name": "Conveyor Lift"
+    },
+    "257010001": {
+      "name": "Big Bear Chair"
+    },
+    "257010002": {
+      "outOfService": "Not operating, by the resort’s trail map"
+    }
+  },
+  "lodges": {
+    "525626827": {
+      "name": "Teton Pass Lodge",
+      "url": "https://www.skitetonmt.com/"
+    }
+  },
+  "weather": {
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/TFX/52,171/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KGTF/observations?limit=240",
+      "label": "NWS TFX and Great Falls International Airport"
+    }
+  }
+}

@@ -1,0 +1,253 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "sitzmark-washington",
+  "slug": "sitzmark",
+  "name": "Sitzmark",
+  "region": "Okanogan Highlands",
+  "state": "Washington",
+  "country": "US",
+  "website": "https://www.facebook.com/SitzmarkSkiArea",
+  "center": [
+    48.8632,
+    -119.161
+  ],
+  "bounds": [
+    -119.20189,
+    48.83622,
+    -119.12011,
+    48.89018
+  ],
+  "timezone": "America/Los_Angeles",
+  "projection": {
+    "origin": [
+      48.8632,
+      -119.161
+    ],
+    "metersPerDegree": [
+      111208.2,
+      73372
+    ]
+  },
+  "radius_m": 3000,
+  "elevation": {
+    "summit_m": 1492,
+    "base_m": 1339
+  },
+  "stats": {
+    "lifts": 2,
+    "trails": 11,
+    "vertical_m": 153,
+    "trailLength_km": 5.1,
+    "easy": 2,
+    "intermediate": 4,
+    "advanced": 5,
+    "expert": 0,
+    "glades": 0,
+    "lit": 0,
+    "longestRun_m": 1255
+  },
+  "nightSkiing": {
+    "available": null
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 601,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 1536,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 1
+    }
+  },
+  "areas": [
+    {
+      "name": "Knob Hill",
+      "point": [
+        9,
+        275
+      ]
+    },
+    {
+      "name": "Base Lodge",
+      "point": [
+        -301,
+        -74
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Sitzmark",
+      "icon": "peak",
+      "target": [
+        41,
+        -56
+      ],
+      "elevation_m": 1434,
+      "eye": [
+        -1138,
+        465,
+        -977
+      ],
+      "width_m": 1680
+    },
+    {
+      "name": "Base Lodge",
+      "icon": "camera",
+      "target": [
+        -164,
+        43
+      ],
+      "eye": [
+        -872,
+        520,
+        -749
+      ],
+      "labels": [
+        "lodge-ornl-13087487",
+        "386253973",
+        "386274492"
+      ],
+      "readout": [
+        -301,
+        -74
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        200,
+        400
+      ],
+      "eye": [
+        813,
+        900,
+        1261
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        -3,
+        -3
+      ],
+      "eye": [
+        0,
+        2801,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 1820
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        48.86114,
+        -119.15992
+      ],
+      "elevation_m": 1492
+    },
+    "base": {
+      "coordinates": [
+        48.86493,
+        -119.16461
+      ],
+      "elevation_m": 1339
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/OTX/95,156/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KOMK/observations?limit=240",
+      "label": "NWS OTX and Omak Airport"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Forest gaps filled from ESA WorldCover 2021 v200",
+      "url": "https://esa-worldcover.org/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Lodge outline from USA Structures, Oak Ridge National Laboratory and FEMA",
+      "url": "https://www.arcgis.com/home/item.html?id=0ec8512ad21e4bb987d7e848d14e7e24",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS · USGS 3DEP, GMTED2010 and SRTM",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "Public domain (USGS)"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS OTX and Omak Airport",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-31T08:43:13.597Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-31T08:03:35Z",
+    "elevation": [
+      "WA_NorthCentral_2021_B21 100%"
+    ],
+    "warnings": [
+      "10.5% of the forest map comes from ESA WorldCover, because Meta canopy data is missing there"
+    ]
+  },
+  "backcountry": {
+    "available": false,
+    "because": []
+  },
+  "files": {
+    "weather": "weather.json"
+  }
+}

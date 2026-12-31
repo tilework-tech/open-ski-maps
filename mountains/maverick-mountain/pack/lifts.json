@@ -1,0 +1,7 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"265132775","name":"Maverick Double","archetype":"double","seats":2,"path":[[568,164],[518,145],[475,132],[406,107],[335,82],[279,62],[244,50],[154,16],[77,-11],[35,-25],[-23,-46],[-69,-61],[-132,-83],[-204,-108],[-261,-129],[-360,-165],[-418,-184],[-464,-201],[-520,-219],[-592,-244],[-617,-252],[-637,-260],[-643,-263],[-679,-276]],"outOfService":"No chairlift this winter after the 2026 Sand Creek Fire","rise_m":443,"minutes":10}
+]
+}

@@ -1,0 +1,243 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "anthony-lakes-oregon",
+  "slug": "anthony-lakes",
+  "name": "Anthony Lakes",
+  "region": "Elkhorn Mountains",
+  "state": "Oregon",
+  "country": "US",
+  "website": "https://anthonylakes.com/",
+  "center": [
+    44.9594,
+    -118.2395
+  ],
+  "bounds": [
+    -118.27752,
+    44.93241,
+    -118.20148,
+    44.98639
+  ],
+  "timezone": "America/Los_Angeles",
+  "projection": {
+    "origin": [
+      44.9594,
+      -118.2395
+    ],
+    "metersPerDegree": [
+      111132.2,
+      78902.6
+    ]
+  },
+  "radius_m": 3000,
+  "elevation": {
+    "summit_m": 2418,
+    "base_m": 2172
+  },
+  "stats": {
+    "lifts": 3,
+    "trails": 23,
+    "vertical_m": 246,
+    "trailLength_km": 13.5,
+    "easy": 6,
+    "intermediate": 8,
+    "advanced": 9,
+    "expert": 0,
+    "glades": 0,
+    "lit": 0,
+    "longestRun_m": 1577
+  },
+  "nightSkiing": {
+    "available": null
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 601,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 1536,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 1
+    }
+  },
+  "areas": [
+    {
+      "name": "Anthony Lakes Lodge",
+      "point": [
+        471,
+        -395
+      ]
+    },
+    {
+      "name": "Rock Garden",
+      "point": [
+        -399,
+        98
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Anthony Lakes",
+      "icon": "peak",
+      "target": [
+        -20,
+        -97
+      ],
+      "elevation_m": 2325,
+      "eye": [
+        1413,
+        558,
+        -1114
+      ],
+      "width_m": 1702
+    },
+    {
+      "name": "Anthony Lakes Lodge",
+      "icon": "camera",
+      "target": [
+        330,
+        -284
+      ],
+      "eye": [
+        903,
+        520,
+        -712
+      ],
+      "labels": [
+        "778107118",
+        "170512683",
+        "257530671",
+        "257530672"
+      ],
+      "readout": [
+        471,
+        -395
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        -200,
+        1000
+      ],
+      "eye": [
+        1428,
+        900,
+        -458
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        -3,
+        3
+      ],
+      "eye": [
+        0,
+        2837,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 1843
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        44.95852,
+        -118.24456
+      ],
+      "elevation_m": 2418
+    },
+    "base": {
+      "coordinates": [
+        44.96323,
+        -118.23428
+      ],
+      "elevation_m": 2172
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/BOI/76,159/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KBKE/observations?limit=240",
+      "label": "NWS BOI and Baker City Municipal Airport"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS · USGS 3DEP, GMTED2010 and SRTM",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "Public domain (USGS)"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS BOI and Baker City Municipal Airport",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-31T08:29:25.138Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-31T08:04:36Z",
+    "elevation": [
+      "OR_UmatillaUnionMorrow_2021_D21 58%",
+      "OR_UpperJohnDay_2020_A20 42%"
+    ],
+    "warnings": []
+  },
+  "backcountry": {
+    "available": false,
+    "because": []
+  },
+  "files": {
+    "weather": "weather.json"
+  }
+}
