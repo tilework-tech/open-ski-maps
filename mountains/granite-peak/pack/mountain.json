@@ -1,0 +1,266 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "granite-peak-wisconsin",
+  "slug": "granite-peak",
+  "name": "Granite Peak Ski Area",
+  "region": "Rib Mountain",
+  "state": "Wisconsin",
+  "country": "US",
+  "website": "https://www.skigranitepeak.com/",
+  "center": [
+    44.9251,
+    -89.6856
+  ],
+  "bounds": [
+    -89.7236,
+    44.8981,
+    -89.6476,
+    44.9521
+  ],
+  "timezone": "America/Chicago",
+  "projection": {
+    "origin": [
+      44.9251,
+      -89.6856
+    ],
+    "metersPerDegree": [
+      111131.5,
+      78949.5
+    ]
+  },
+  "radius_m": 3000,
+  "elevation": {
+    "summit_m": 574,
+    "base_m": 371
+  },
+  "stats": {
+    "lifts": 7,
+    "trails": 58,
+    "vertical_m": 203,
+    "trailLength_km": 21.4,
+    "easy": 9,
+    "intermediate": 17,
+    "advanced": 22,
+    "expert": 5,
+    "glades": 3,
+    "lit": 6,
+    "longestRun_m": 981
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit runs"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 601,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 1536,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 1
+    }
+  },
+  "areas": [
+    {
+      "name": "Rib Mountain",
+      "point": [
+        -708,
+        478
+      ]
+    },
+    {
+      "name": "Sundance Chalet",
+      "point": [
+        190,
+        -453
+      ]
+    },
+    {
+      "name": "Comet",
+      "point": [
+        -261,
+        423
+      ]
+    },
+    {
+      "name": "Blitzen",
+      "point": [
+        222,
+        441
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Granite Peak Ski Area",
+      "icon": "peak",
+      "target": [
+        -427,
+        36
+      ],
+      "elevation_m": 497,
+      "eye": [
+        871,
+        1011,
+        -3144
+      ],
+      "width_m": 1680
+    },
+    {
+      "name": "Sundance Chalet",
+      "icon": "camera",
+      "target": [
+        142,
+        -280
+      ],
+      "eye": [
+        307,
+        520,
+        -1108
+      ],
+      "labels": [
+        "148285638",
+        "148285762",
+        "148285763",
+        "148285766",
+        "256900699",
+        "256900700"
+      ],
+      "readout": [
+        190,
+        -453
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        400,
+        400
+      ],
+      "eye": [
+        778,
+        900,
+        -1282
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        1,
+        5
+      ],
+      "eye": [
+        0,
+        2801,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 1820
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        44.92155,
+        -89.6939
+      ],
+      "elevation_m": 574
+    },
+    "base": {
+      "coordinates": [
+        44.92954,
+        -89.68065
+      ],
+      "elevation_m": 371
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/GRB/23,49/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KAUW/observations?limit=240",
+      "label": "NWS GRB and Wausau Downtown Airport"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Forest gaps filled from ESA WorldCover 2021 v200",
+      "url": "https://esa-worldcover.org/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS · USGS 3DEP, GMTED2010 and SRTM",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "Public domain (USGS)"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS GRB and Wausau Downtown Airport",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-31T00:13:44.614Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-31T00:04:33Z",
+    "elevation": [
+      "WI_Statewide_2021_B21 100%"
+    ],
+    "warnings": [
+      "0.8% of the forest map comes from ESA WorldCover, because Meta canopy data is missing there"
+    ]
+  },
+  "backcountry": {
+    "available": false,
+    "because": []
+  },
+  "files": {
+    "weather": "weather.json"
+  }
+}

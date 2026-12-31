@@ -1,0 +1,37 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Granite Peak Ski Area",
+  "slug": "granite-peak",
+  "region": "Rib Mountain",
+  "state": "Wisconsin",
+  "country": "US",
+  "website": "https://www.skigranitepeak.com/",
+  "center": [
+    44.9251,
+    -89.6856
+  ],
+  "navigation": false,
+  "trails": {
+    "459835286": {
+      "difficulty": null,
+      "park": true
+    },
+    "1063294394": {
+      "difficulty": null,
+      "park": true
+    },
+    "730934128": {
+      "park": true
+    },
+    "730934129": {
+      "park": true
+    },
+    "730208089": {
+      "name": "Sidewinder"
+    }
+  },
+  "lodges": {
+    "148285638": {},
+    "148285639": {}
+  }
+}

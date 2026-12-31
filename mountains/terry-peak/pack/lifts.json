@@ -1,0 +1,11 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"256858933","name":"Snow Carpet","archetype":"carpet","seats":1,"path":[[-705,-147],[-641,-66]],"rise_m":12,"minutes":2.5,"estimated":true},
+{"id":"256858935","name":"Stewart Lift","archetype":"triple","seats":3,"path":[[-723,-158],[-693,-122],[-642,-57],[-599,-4],[-553,54],[-502,119],[-476,151],[-469,160]],"rise_m":71,"minutes":3,"estimated":true},
+{"id":"256858937","name":"Surprise Express","archetype":"quad","seats":4,"path":[[-321,-384],[-319,-310],[-318,-282],[-316,-246],[-313,-141],[-309,-34],[-306,43],[-303,144],[-298,282],[-294,377],[-294,397]],"detachable":true,"rise_m":194,"minutes":2.7,"estimated":true},
+{"id":"256858939","name":"Kussy Express","archetype":"quad","seats":4,"path":[[571,-436],[535,-398],[452,-309],[386,-239],[346,-196],[294,-141],[206,-47],[129,35],[34,136],[-74,251],[-129,309],[-153,334],[-216,402],[-241,429]],"detachable":true,"rise_m":317,"minutes":4.1,"estimated":true},
+{"id":"256858941","name":"Coeur Wharf Express","archetype":"quad","seats":4,"path":[[712,198],[662,216],[620,231],[583,244],[515,268],[418,303],[326,335],[223,372],[119,409],[11,447],[-116,493],[-218,529],[-229,533],[-250,540]],"detachable":true,"rise_m":297,"minutes":3.6,"estimated":true}
+]
+}

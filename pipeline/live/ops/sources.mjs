@@ -25,6 +25,7 @@
 import { community } from "./community.mjs";
 import { localDate, reportDate } from "./dates.mjs";
 import { between } from "./hours.mjs";
+import { midwest } from "./midwest.mjs";
 import { rockies } from "./rockies.mjs";
 import {
   boyne,
@@ -2777,6 +2778,18 @@ export const sources = [
     area: "Brandywine",
     clean: / - Brandywine$/,
   }),
+  vail("afton-alps", "Afton Alps", "aftonalps.com", {
+    aliases: {
+      "Fannie's Folly": "Fannie's Folley",
+      "Vickie's Valley": "Vicky's Valley",
+      // The tubing hill, and two parks with their tows that OpenStreetMap lacks.
+      "Tubing Carpet": null,
+      "East Rope": null,
+      "West Rope": null,
+      East: null,
+      West: null,
+    },
+  }),
   vail("breckenridge", "Breckenridge", "breckenridge.com", {
     report: "terrain-and-lift-status.aspx",
   }),
@@ -4449,6 +4462,7 @@ export const sources = [
     aliases: { "Rodeo Grounds": "Rodeo Grounds Terrain Park" },
   },
   ...community,
+  ...midwest,
   {
     slug: "montana-snowbowl",
     aliases: {

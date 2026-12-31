@@ -1,0 +1,34 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Cascade Mountain",
+  "slug": "cascade-mountain",
+  "region": "Baraboo Hills",
+  "state": "Wisconsin",
+  "country": "US",
+  "website": "https://www.cascademountain.com/",
+  "center": [
+    43.4991,
+    -89.5135
+  ],
+  "trails": {
+    "1012592249": null,
+    "1285374901": null,
+    "1285374902": null,
+    "1285374903": null,
+    "1285374904": null,
+    "1285374905": null,
+    "1285374906": null,
+    "1285374907": null,
+    "1285374908": null,
+    "1285374909": null,
+    "1285374910": null,
+    "1597346847": null,
+    "1446576406": {
+      "difficulty": null,
+      "park": true
+    }
+  },
+  "lodges": {
+    "406588092": {}
+  }
+}

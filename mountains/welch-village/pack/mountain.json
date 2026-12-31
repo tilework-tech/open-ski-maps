@@ -1,0 +1,268 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "welch-village-minnesota",
+  "slug": "welch-village",
+  "name": "Welch Village",
+  "region": "Cannon River Valley",
+  "state": "Minnesota",
+  "country": "US",
+  "website": "https://www.welchvillage.com/",
+  "center": [
+    44.5549,
+    -92.7303
+  ],
+  "bounds": [
+    -92.76806,
+    44.5279,
+    -92.69254,
+    44.5819
+  ],
+  "timezone": "America/Chicago",
+  "projection": {
+    "origin": [
+      44.5549,
+      -92.7303
+    ],
+    "metersPerDegree": [
+      111124.3,
+      79455
+    ]
+  },
+  "radius_m": 3000,
+  "elevation": {
+    "summit_m": 315,
+    "base_m": 216
+  },
+  "stats": {
+    "lifts": 10,
+    "trails": 57,
+    "vertical_m": 99,
+    "trailLength_km": 15.4,
+    "easy": 17,
+    "intermediate": 11,
+    "advanced": 25,
+    "expert": 3,
+    "glades": 1,
+    "lit": 0,
+    "longestRun_m": 851
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "https://www.welchvillage.com/hours/"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 601,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 1536,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 1
+    }
+  },
+  "areas": [
+    {
+      "name": "East Chalet",
+      "point": [
+        457,
+        -296
+      ]
+    },
+    {
+      "name": "Main Chalet",
+      "point": [
+        -1,
+        -643
+      ]
+    },
+    {
+      "name": "Cannon Valley Quad",
+      "point": [
+        -22,
+        -86
+      ]
+    },
+    {
+      "name": "Sunrise Triple",
+      "point": [
+        119,
+        290
+      ]
+    },
+    {
+      "name": "Face Lift 2000",
+      "point": [
+        -395,
+        -213
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Welch Village",
+      "icon": "peak",
+      "target": [
+        18,
+        -180
+      ],
+      "elevation_m": 277,
+      "eye": [
+        1743,
+        684,
+        -1353
+      ],
+      "width_m": 1831
+    },
+    {
+      "name": "Main Chalet",
+      "icon": "camera",
+      "target": [
+        -143,
+        -533
+      ],
+      "eye": [
+        908,
+        520,
+        -705
+      ],
+      "labels": [
+        "93358331",
+        "93232987",
+        "93233007",
+        "256880496",
+        "256880497",
+        "256880498",
+        "1480370057",
+        "1497035525"
+      ],
+      "readout": [
+        -1,
+        -643
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        400,
+        400
+      ],
+      "eye": [
+        1236,
+        900,
+        850
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        2,
+        2
+      ],
+      "eye": [
+        0,
+        3053,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 1984
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        44.5505,
+        -92.73184
+      ],
+      "elevation_m": 315
+    },
+    "base": {
+      "coordinates": [
+        44.557,
+        -92.72418
+      ],
+      "elevation_m": 216
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/MPX/126,52/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KRGK/observations?limit=240",
+      "label": "NWS MPX and Red Wing - Red Wing Regional Airport"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS · USGS 3DEP, GMTED2010 and SRTM",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "Public domain (USGS)"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS MPX and Red Wing - Red Wing Regional Airport",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-31T00:13:42.052Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-31T00:02:28Z",
+    "elevation": [
+      "MN_GoodhueCounty_2020_A20 100%"
+    ],
+    "warnings": []
+  },
+  "backcountry": {
+    "available": false,
+    "because": []
+  },
+  "files": {
+    "weather": "weather.json"
+  }
+}
