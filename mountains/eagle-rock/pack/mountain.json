@@ -1,0 +1,242 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "eagle-rock-pennsylvania",
+  "slug": "eagle-rock",
+  "name": "Eagle Rock Ski Resort",
+  "region": "Schuylkill County",
+  "state": "Pennsylvania",
+  "country": "US",
+  "website": "https://ddresorts.com/eagle-rock/amenities/snow-sports/",
+  "center": [
+    40.9272,
+    -76.1074
+  ],
+  "bounds": [
+    -76.14302,
+    40.90019,
+    -76.07178,
+    40.95421
+  ],
+  "timezone": "America/New_York",
+  "projection": {
+    "origin": [
+      40.9272,
+      -76.1074
+    ],
+    "metersPerDegree": [
+      111053.6,
+      84227.8
+    ]
+  },
+  "radius_m": 3000,
+  "elevation": {
+    "summit_m": 549,
+    "base_m": 398
+  },
+  "stats": {
+    "lifts": 3,
+    "trails": 9,
+    "vertical_m": 151,
+    "trailLength_km": 2.7,
+    "easy": 2,
+    "intermediate": 3,
+    "advanced": 4,
+    "expert": 0,
+    "glades": 0,
+    "lit": 0,
+    "longestRun_m": 804
+  },
+  "nightSkiing": {
+    "available": false,
+    "source": "https://ddresorts.com/eagle-rock/wp-content/uploads/sites/4/ER-Ski-Calendar-2025.jpg"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 601,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 1536,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 1
+    }
+  },
+  "areas": [
+    {
+      "name": "Panorama Lodge",
+      "point": [
+        248,
+        389
+      ]
+    },
+    {
+      "name": "Base Lodge",
+      "point": [
+        -153,
+        -308
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Eagle Rock Ski Resort",
+      "icon": "peak",
+      "target": [
+        -2,
+        140
+      ],
+      "elevation_m": 492,
+      "eye": [
+        -688,
+        465,
+        -1333
+      ],
+      "width_m": 1680
+    },
+    {
+      "name": "Base Lodge",
+      "icon": "camera",
+      "target": [
+        -70,
+        -148
+      ],
+      "eye": [
+        -527,
+        520,
+        -1022
+      ],
+      "labels": [
+        "386383949",
+        "256647615",
+        "256647616"
+      ],
+      "readout": [
+        -153,
+        -308
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        -200,
+        0
+      ],
+      "eye": [
+        -395,
+        900,
+        -1447
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        -21,
+        29
+      ],
+      "eye": [
+        0,
+        2801,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 1820
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        40.92417,
+        -76.10419
+      ],
+      "elevation_m": 549
+    },
+    "base": {
+      "coordinates": [
+        40.93014,
+        -76.10821
+      ],
+      "elevation_m": 398
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/BGM/67,3/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KHZL/observations?limit=240",
+      "label": "NWS BGM and Hazleton Municipal Airport"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS · USGS 3DEP, GMTED2010 and SRTM",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "Public domain (USGS)"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS BGM and Hazleton Municipal Airport",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-31T08:37:45.008Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-31T08:28:02Z",
+    "elevation": [
+      "PA_17County_D24 100%"
+    ],
+    "warnings": []
+  },
+  "backcountry": {
+    "available": false,
+    "because": []
+  },
+  "files": {
+    "weather": "weather.json"
+  }
+}

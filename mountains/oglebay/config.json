@@ -1,0 +1,27 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Oglebay Ski and Snowboard Area",
+  "slug": "oglebay",
+  "region": "Ohio County",
+  "state": "West Virginia",
+  "country": "US",
+  "center": [
+    40.1095,
+    -80.6522
+  ],
+  "website": "https://oglebay.com/explore/winter-sports/",
+  "nightSkiing": {
+    "available": true,
+    "source": "https://wvtourism.com/night-skiing/"
+  },
+  "lifts": {
+    "1246736919": {
+      "name": "Triple Chair"
+    }
+  },
+  "lodges": {
+    "1246737233": {
+      "name": "Lodge"
+    }
+  }
+}

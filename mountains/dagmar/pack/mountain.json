@@ -1,0 +1,247 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "dagmar-ontario",
+  "slug": "dagmar",
+  "name": "Dagmar Ski Resort",
+  "region": "Durham Region",
+  "state": "Ontario",
+  "country": "CA",
+  "website": "https://www.skidagmar.com/",
+  "center": [
+    44.0102,
+    -79.0579
+  ],
+  "bounds": [
+    -79.09531,
+    43.9832,
+    -79.02049,
+    44.0372
+  ],
+  "timezone": "America/Toronto",
+  "projection": {
+    "origin": [
+      44.0102,
+      -79.0579
+    ],
+    "metersPerDegree": [
+      111113.6,
+      80192.5
+    ]
+  },
+  "radius_m": 3000,
+  "elevation": {
+    "summit_m": 334,
+    "base_m": 277
+  },
+  "stats": {
+    "lifts": 6,
+    "trails": 20,
+    "vertical_m": 57,
+    "trailLength_km": 4.9,
+    "easy": 6,
+    "intermediate": 5,
+    "advanced": 1,
+    "expert": 2,
+    "glades": 1,
+    "lit": 0,
+    "longestRun_m": 505
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "https://www.skidagmar.com/"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 601,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 1536,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 1
+    }
+  },
+  "areas": [
+    {
+      "name": "Main Chalet",
+      "point": [
+        -173,
+        -143
+      ]
+    },
+    {
+      "name": "Rendez-Vous",
+      "point": [
+        106,
+        92
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Dagmar Ski Resort",
+      "icon": "peak",
+      "target": [
+        -27,
+        4
+      ],
+      "elevation_m": 312,
+      "eye": [
+        -908,
+        465,
+        -1194
+      ],
+      "width_m": 1680
+    },
+    {
+      "name": "Main Chalet",
+      "icon": "camera",
+      "target": [
+        -64,
+        0
+      ],
+      "eye": [
+        -696,
+        520,
+        -915
+      ],
+      "labels": [
+        "380495058",
+        "257947944",
+        "257947945",
+        "257947946",
+        "257947947",
+        "257947948",
+        "257947949"
+      ],
+      "readout": [
+        -173,
+        -143
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        0,
+        200
+      ],
+      "eye": [
+        -524,
+        900,
+        1405
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        3,
+        6
+      ],
+      "eye": [
+        0,
+        2801,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 1820
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        44.00903,
+        -79.05795
+      ],
+      "elevation_m": 334
+    },
+    "base": {
+      "coordinates": [
+        44.01044,
+        -79.06099
+      ],
+      "elevation_m": 277
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Lidar from NRCan HRDEM. Contains information licensed under the Open Government Licence – Canada",
+      "url": "https://open.canada.ca/data/dataset/957782bf-847c-4644-a757-e383c0057995",
+      "license": "OGL-Canada-2.0"
+    },
+    {
+      "text": "Ground from NRCan MRDEM-30. Contains information licensed under the Open Government Licence – Canada",
+      "url": "https://open.canada.ca/data/en/dataset/18752265-bda3-498c-a4ba-9dfe68cb98da",
+      "license": "OGL-Canada-2.0"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS · Canadian terrain contains information licensed under the Open Government Licence – Canada",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "OGL-Canada-2.0"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimates. Data Source: Environment and Climate Change Canada and NAV CANADA",
+      "url": "https://eccc-msc.github.io/open-data/en/licence/",
+      "license": "ECCC Data Services End-use Licence"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-31T08:37:38.823Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-31T08:25:59Z",
+    "elevation": [
+      "ON-Central_East_2025-1m 74%",
+      "TRCA-GTA_2023-1m 26%"
+    ],
+    "warnings": []
+  },
+  "backcountry": {
+    "available": false,
+    "because": []
+  },
+  "files": {
+    "weather": "weather.json"
+  }
+}

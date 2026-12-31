@@ -1,0 +1,7 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"1220663807","name":"Double Chair","archetype":"double","seats":2,"path":[[174,-139],[161,-133],[102,-110],[92,-106],[19,-76],[-43,-51],[-71,-40],[-145,-10],[-171,1]],"detachable":false,"rise_m":78,"minutes":2.8,"estimated":true}
+]
+}

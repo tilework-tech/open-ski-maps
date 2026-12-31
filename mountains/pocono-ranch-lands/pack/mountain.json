@@ -1,0 +1,240 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "pocono-ranch-lands-pennsylvania",
+  "slug": "pocono-ranch-lands",
+  "name": "Pocono Ranch Lands Ski Mountain",
+  "region": "Pike County",
+  "state": "Pennsylvania",
+  "country": "US",
+  "website": "https://www.prlpoa.com/",
+  "center": [
+    41.1633,
+    -74.9614
+  ],
+  "bounds": [
+    -74.99715,
+    41.13629,
+    -74.92565,
+    41.19031
+  ],
+  "timezone": "America/New_York",
+  "projection": {
+    "origin": [
+      41.1633,
+      -74.9614
+    ],
+    "metersPerDegree": [
+      111058.2,
+      83927.3
+    ]
+  },
+  "radius_m": 3000,
+  "elevation": {
+    "summit_m": 336,
+    "base_m": 257
+  },
+  "stats": {
+    "lifts": 1,
+    "trails": 4,
+    "vertical_m": 79,
+    "trailLength_km": 1.5,
+    "easy": 2,
+    "intermediate": 1,
+    "advanced": 1,
+    "expert": 0,
+    "glades": 0,
+    "lit": 0,
+    "longestRun_m": 755
+  },
+  "nightSkiing": {
+    "available": null
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 601,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 1536,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 1
+    }
+  },
+  "areas": [
+    {
+      "name": "Chalet",
+      "point": [
+        170,
+        -166
+      ]
+    },
+    {
+      "name": "Double Chair",
+      "point": [
+        -171,
+        1
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Pocono Ranch Lands Ski Mountain",
+      "icon": "peak",
+      "target": [
+        1,
+        -2
+      ],
+      "elevation_m": 306,
+      "eye": [
+        1390,
+        465,
+        -564
+      ],
+      "width_m": 1680
+    },
+    {
+      "name": "Chalet",
+      "icon": "camera",
+      "target": [
+        3,
+        -98
+      ],
+      "eye": [
+        1066,
+        520,
+        -432
+      ],
+      "labels": [
+        "1220663809",
+        "1220663807"
+      ],
+      "readout": [
+        170,
+        -166
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        200,
+        400
+      ],
+      "eye": [
+        1193,
+        900,
+        909
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        -1,
+        10
+      ],
+      "eye": [
+        0,
+        2801,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 1820
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        41.16329,
+        -74.96344
+      ],
+      "elevation_m": 336
+    },
+    "base": {
+      "coordinates": [
+        41.16455,
+        -74.95933
+      ],
+      "elevation_m": 257
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/BGM/105,19/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/K12N/observations?limit=240",
+      "label": "NWS BGM and Andover, Aeroflex-Andover Airport"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS · USGS 3DEP, GMTED2010 and SRTM",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "Public domain (USGS)"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS BGM and Andover, Aeroflex-Andover Airport",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-31T08:37:51.908Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-31T08:28:02Z",
+    "elevation": [
+      "PA_Northcentral_2019_B19 100%"
+    ],
+    "warnings": []
+  },
+  "backcountry": {
+    "available": false,
+    "because": []
+  },
+  "files": {
+    "weather": "weather.json"
+  }
+}

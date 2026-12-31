@@ -64,6 +64,12 @@ const counts = [
   ["coffee-mill", 14, 3, 0, 7, 0],
   ["mount-ski-gull", 12, 4, 0, 13, 0],
   ["chester-bowl", 5, 1, 3, 18, 0],
+  ["dagmar", 20, 6, 0, 0, 0],
+  ["double-h-ranch", 3, 2, 0, 0, 1],
+  ["eagle-rock", 9, 3, 0, 0, 1],
+  ["oglebay", 2, 1, 0, 3, 0],
+  ["pocono-ranch-lands", 4, 1, 0, 0, 2],
+  ["sapphire-valley", 2, 2, 0, 0, 0],
   ["mount-itasca", 2, 2, 0, 58, 0],
   ["sunburst", 11, 8, 0, 9, 0],
   ["grand-geneva", 19, 6, 0, 6, 0],
@@ -592,6 +598,13 @@ const counts = [
 ];
 // Lifts whose model says something about the place.
 const lifts = {
+  dagmar: [
+    ["Big Daddy", { archetype: "quad", seats: 4 }],
+    ["Favourite", { archetype: "quad", seats: 4 }],
+    ["Little Momma", { archetype: "triple", seats: 3 }],
+    ["Rendez-Vous", { archetype: "triple", seats: 3 }],
+  ],
+  "pocono-ranch-lands": [["Double Chair", { archetype: "double", seats: 2 }]],
   "maverick-mountain": [
     [
       "Maverick Double",
@@ -1604,8 +1617,8 @@ const warnings = {
   heavenly: /Gates only · Unpatrolled/,
 };
 
-test("576 mountains are live, and each has its own pack folder", () => {
-  assert.equal(live.length, 576);
+test("582 mountains are live, and each has its own pack folder", () => {
+  assert.equal(live.length, 582);
   assert.deepEqual(live.map((m) => m.slug).sort(), [...slugs].sort());
   assert.deepEqual(
     [...counts.map(([slug]) => slug), "killington"].sort(),
@@ -1693,6 +1706,17 @@ test("Yellowstone Club and Big Sky share no run, lift or route", () => {
   const neighbor = new Set(ids("big-sky"));
   assert.deepEqual(
     ids("yellowstone-club").filter((id) => neighbor.has(id)),
+    [],
+  );
+});
+test("Dagmar and Ski Lakeridge, on the same ridge, share no run, lift or route", () => {
+  const ids = (slug) => {
+    const { trails, lifts, offmap } = load(slug);
+    return [...trails, ...lifts, ...offmap].map((f) => f.id);
+  };
+  const neighbor = new Set(ids("ski-lakeridge"));
+  assert.deepEqual(
+    ids("dagmar").filter((id) => neighbor.has(id)),
     [],
   );
 });
@@ -1801,8 +1825,11 @@ test("private clubs say who may visit", () => {
     );
   for (const [slug, visitors] of [
     ["blackhawk-ski-club", /members only/],
+    ["double-h-ranch", /campers and their families/],
+    ["eagle-rock", /property owners and their guests/],
     ["holimont", /for members and/],
     ["mount-greylock-ski-club", /members and their guests/],
+    ["pocono-ranch-lands", /property owners and their guests/],
     ["proctor", /private training hill/],
     ["saw-creek-estates", /homeowners and authorized guests/],
     ["the-hideout", /for members and their guests/],

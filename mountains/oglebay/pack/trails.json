@@ -1,0 +1,8 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"1246736915","name":"","difficulty":"easy","path":[[-47,97],[-86,92],[-67,-150],[-16,-148]],"grooming":"classic","length_m":338,"drop_m":52,"maxSlope_deg":21},
+{"id":"1246736916","name":"","difficulty":"easy","path":[[-47,97],[3,51],[35,-160],[-16,-148]],"grooming":"classic","length_m":338,"drop_m":50,"maxSlope_deg":21}
+]
+}

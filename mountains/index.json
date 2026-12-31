@@ -11039,5 +11039,119 @@
     "aliases": [
       "canada-olympic-park"
     ]
+  },
+  {
+    "slug": "dagmar",
+    "name": "Dagmar Ski Resort",
+    "state": "ON",
+    "region": "ON",
+    "center": [
+      -79.0579,
+      44.0102
+    ],
+    "status": "live",
+    "vertical": 187,
+    "trails": 20,
+    "lifts": 6,
+    "glades": true,
+    "backcountry": false,
+    "night": true,
+    "source": "https://www.skidagmar.com/",
+    "liveOps": false
+  },
+  {
+    "slug": "double-h-ranch",
+    "name": "Double H Ranch",
+    "state": "NY",
+    "region": "NY",
+    "center": [
+      -73.7899,
+      43.3772
+    ],
+    "status": "live",
+    "vertical": 92,
+    "trails": 3,
+    "lifts": 2,
+    "glades": false,
+    "backcountry": false,
+    "night": false,
+    "source": "https://www.doublehranch.org/programs/winter/",
+    "liveOps": false
+  },
+  {
+    "slug": "eagle-rock",
+    "name": "Eagle Rock Ski Resort",
+    "state": "PA",
+    "region": "PA",
+    "center": [
+      -76.1074,
+      40.9272
+    ],
+    "status": "live",
+    "vertical": 495,
+    "trails": 9,
+    "lifts": 3,
+    "glades": false,
+    "backcountry": false,
+    "night": false,
+    "source": "https://ddresorts.com/eagle-rock/amenities/snow-sports/",
+    "liveOps": false
+  },
+  {
+    "slug": "oglebay",
+    "name": "Oglebay Ski and Snowboard Area",
+    "state": "WV",
+    "region": "WV",
+    "center": [
+      -80.6519,
+      40.1094
+    ],
+    "status": "live",
+    "vertical": 167,
+    "trails": 2,
+    "lifts": 1,
+    "glades": false,
+    "backcountry": false,
+    "night": true,
+    "source": "https://oglebay.com/explore/winter-sports/",
+    "liveOps": false
+  },
+  {
+    "slug": "pocono-ranch-lands",
+    "name": "Pocono Ranch Lands Ski Mountain",
+    "state": "PA",
+    "region": "PA",
+    "center": [
+      -74.9614,
+      41.1633
+    ],
+    "status": "live",
+    "vertical": 259,
+    "trails": 4,
+    "lifts": 1,
+    "glades": false,
+    "backcountry": false,
+    "night": false,
+    "source": "https://www.prlpoa.com/",
+    "liveOps": false
+  },
+  {
+    "slug": "sapphire-valley",
+    "name": "Sapphire Valley Ski Resort",
+    "state": "NC",
+    "region": "NC",
+    "center": [
+      -83.0592,
+      35.1225
+    ],
+    "status": "live",
+    "vertical": 131,
+    "trails": 2,
+    "lifts": 2,
+    "glades": false,
+    "backcountry": false,
+    "night": true,
+    "source": "https://sapphirevalleyresorts.com/amenities/ski-sapphire-valley/",
+    "liveOps": false
   }
 ]

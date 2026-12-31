@@ -1,0 +1,26 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"1240646804","name":"Favourite","difficulty":"easy","path":[[-111,183],[-130,161],[-165,111],[-201,48],[-238,-10],[-248,-27],[-249,-32],[-247,-37]],"grooming":"unknown","length_m":266,"drop_m":44,"maxSlope_deg":33},
+{"id":"1240646805","name":"Elbow","difficulty":"intermediate","path":[[-110,190],[-139,177],[-179,151],[-236,128],[-252,98],[-256,57],[-244,22],[-234,8]],"grooming":"unknown","length_m":275,"drop_m":42,"maxSlope_deg":27},
+{"id":"1240646806","name":"Alleyway","difficulty":"intermediate","path":[[-157,132],[-175,120],[-216,109],[-240,87],[-247,78]],"grooming":"unknown","length_m":110,"drop_m":21,"maxSlope_deg":14},
+{"id":"1240646807","name":"The Dagger","difficulty":"expert","path":[[-112,196],[-141,207],[-178,188],[-210,164],[-233,149],[-246,141],[-257,129],[-263,116],[-260,92],[-258,81]],"grooming":"unknown","length_m":226,"drop_m":38,"maxSlope_deg":25},
+{"id":"1240646808","name":"The Glades","difficulty":"expert","path":[[-149,210],[-179,215],[-196,220],[-208,216],[-212,212],[-226,198],[-244,175],[-247,154],[-248,146]],"glade":true,"grooming":"unknown","length_m":149,"drop_m":25,"maxSlope_deg":29},
+{"id":"1240646809","name":"Bomber","difficulty":"advanced","path":[[97,96],[61,87],[16,66],[-40,26],[-96,-16],[-158,-67],[-167,-87],[-161,-105]],"grooming":"unknown","length_m":352,"drop_m":54,"maxSlope_deg":20},
+{"id":"1240646810","name":"Rendez-Vous","difficulty":"intermediate","path":[[82,82],[58,71],[35,46],[-5,14],[-43,-16],[-136,-84],[-156,-102]],"grooming":"unknown","length_m":307,"drop_m":53,"maxSlope_deg":32},
+{"id":"1240646811","name":"The Chute","difficulty":"intermediate","path":[[119,78],[92,46],[76,19],[47,-1],[18,-22],[-18,-41]],"grooming":"unknown","length_m":188,"drop_m":29,"maxSlope_deg":22},
+{"id":"1240646812","name":"Pony","difficulty":"easy","path":[[3,-43],[-27,-48],[-64,-68],[-100,-100],[-116,-132],[-116,-155]],"grooming":"unknown","length_m":181,"drop_m":22,"maxSlope_deg":12},
+{"id":"1240646813","name":"Little Momma","difficulty":"easy","path":[[1,-52],[-81,-183]],"grooming":"unknown","length_m":156,"drop_m":21,"maxSlope_deg":9},
+{"id":"1240646814","name":"Clubhouse","difficulty":"intermediate","path":[[-47,132],[-68,134],[-86,131],[-92,124],[-100,94],[-127,57],[-128,38]],"grooming":"unknown","length_m":146,"drop_m":16,"maxSlope_deg":20},
+{"id":"1240646815","name":"Lower Lover's Lane","difficulty":"easy","path":[[-8,106],[-33,102],[-54,74],[-83,47],[-116,36],[-157,4],[-196,-23],[-215,-51]],"grooming":"unknown","length_m":272,"drop_m":45,"maxSlope_deg":26},
+{"id":"1240646816","name":"Upper Lover's Lane","difficulty":"easy","path":[[98,103],[57,119],[-4,130],[-47,127],[-56,118]],"grooming":"unknown","length_m":167,"drop_m":24,"maxSlope_deg":33},
+{"id":"1240646817","name":"Compound","difficulty":null,"path":[[74,11],[34,-73],[-17,-160],[-21,-189],[-18,-200]],"grooming":"no","park":true,"length_m":237,"drop_m":32,"maxSlope_deg":25},
+{"id":"1240646818","name":"Compound Snow Zone","difficulty":null,"path":[[137,73],[127,51],[98,-14],[59,-94],[18,-179],[11,-194],[1,-203]],"grooming":"no","park":true,"length_m":313,"drop_m":48,"maxSlope_deg":20},
+{"id":"1240646819","name":"Impound Jumpline","difficulty":null,"path":[[150,69],[151,51],[145,19],[119,-29],[82,-89],[31,-168]],"grooming":"no","park":true,"length_m":273,"drop_m":43,"maxSlope_deg":18},
+{"id":"1240646820","name":"Impound","difficulty":null,"path":[[159,49],[155,21],[135,-27],[66,-147],[47,-171]],"grooming":"no","park":true,"length_m":253,"drop_m":39,"maxSlope_deg":17},
+{"id":"1240646821","name":"Dog Pound","difficulty":null,"path":[[174,44],[191,29],[207,1],[204,-34],[184,-61],[157,-91],[133,-131],[102,-153],[89,-166],[63,-178]],"grooming":"no","park":true,"length_m":299,"drop_m":39,"maxSlope_deg":22},
+{"id":"1240646822","name":"Puppy Pound","difficulty":null,"path":[[211,-7],[215,-31],[210,-62],[181,-89],[148,-129],[125,-155],[74,-184]],"grooming":"no","park":true,"length_m":243,"drop_m":30,"maxSlope_deg":27},
+{"id":"1240646823","name":"Park View","difficulty":"easy","path":[[159,68],[187,59],[229,46],[255,25],[268,-6],[264,-55],[258,-68],[244,-81],[215,-96],[164,-133],[141,-161],[121,-174],[82,-194],[42,-206],[7,-209]],"grooming":"unknown","length_m":505,"drop_m":46,"maxSlope_deg":27}
+]
+}

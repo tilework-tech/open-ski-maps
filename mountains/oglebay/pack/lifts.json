@@ -1,0 +1,7 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"1246736919","name":"Triple Chair","archetype":"triple","seats":3,"path":[[-16,-148],[-22,-105],[-27,-62],[-37,15],[-43,66],[-47,97]],"rise_m":50,"minutes":1.8,"estimated":true}
+]
+}

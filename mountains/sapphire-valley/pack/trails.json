@@ -1,0 +1,8 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"1247000295","name":"Bunny Learning Slope","difficulty":"novice","path":[[-83,-115],[-65,-100],[-8,-134],[16,-146],[16,-130]],"grooming":"unknown","length_m":133,"drop_m":9,"maxSlope_deg":7},
+{"id":"1247000296","name":"Main Ski Hill","difficulty":"easy","path":[[-27,131],[-7,134],[22,72],[51,6],[61,-53],[63,-127],[25,-146],[16,-130]],"grooming":"unknown","length_m":358,"drop_m":40,"maxSlope_deg":23}
+]
+}
