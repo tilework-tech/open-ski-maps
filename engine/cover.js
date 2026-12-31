@@ -51,7 +51,7 @@ export function paintCover(pack, canvas) {
       ctx.fill();
     }
   }
-  // An area is the outline of a bowl or a basin, not cleared ground.
+  // An area is only the outline of a bowl, not cleared ground.
   // Its trees stay as they were measured.
   for (const { path, glade, area } of pack.trails)
     if (!glade && !area) draw(path, "#000", 16);
