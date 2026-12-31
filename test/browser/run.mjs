@@ -33,8 +33,10 @@ async function check({ file, only, skip }) {
   const events = run({
     files: [path],
     concurrency: false,
+    // When the other shards run every test of a file, its `after` runs before a
+    // slow `before` is done. The server that this opens would keep it running.
     ...(skip
-      ? { testSkipPatterns: exactly(skip) }
+      ? { testSkipPatterns: exactly(skip), execArgv: ["--test-force-exit"] }
       : { testNamePatterns: exactly(only) }),
   });
   for (const type of ["test:pass", "test:fail"])

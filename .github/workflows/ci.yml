@@ -73,6 +73,7 @@ jobs:
     name: browser ${{ matrix.name }}
     needs: scope
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:

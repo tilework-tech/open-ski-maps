@@ -32,7 +32,8 @@ function runner(t, timings, files) {
   for (const [file, body] of Object.entries(files))
     writeFileSync(
       join(folder, file),
-      `import test, { before } from "node:test";\n` +
+      `import test, { after, before } from "node:test";\n` +
+        `import { createServer } from "node:http";\n` +
         `import { appendFileSync } from "node:fs";\n` +
         `const ran = (name) => appendFileSync(process.env.RAN, name + "\\n");\n` +
         body,
@@ -46,7 +47,7 @@ function runner(t, timings, files) {
     const { status, stdout, stderr } = spawnSync(
       process.execPath,
       [join(folder, "run.mjs"), ...args],
-      { env, encoding: "utf8" },
+      { env, encoding: "utf8", timeout: 20000 },
     );
     return {
       status,
@@ -102,6 +103,30 @@ test("the shards together run every browser test once, also those without a reco
       `${total} shards`,
     );
   }
+});
+
+test("a file whose tests all run on other shards does not hold up the first", (t) => {
+  const run = runner(
+    t,
+    { "a.test.mjs": { long: 9 }, "b.test.mjs": { short: 1 } },
+    {
+      "a.test.mjs": passing("a", ["long"]),
+      "b.test.mjs":
+        `let server;\n` +
+        `before(async () => {\n` +
+        `  await new Promise((done) => setTimeout(done, 300));\n` +
+        `  await new Promise((done) => { server = createServer().listen(0, done) });\n` +
+        `});\n` +
+        `after(() => server?.close());\n` +
+        passing("b", ["short"]),
+    },
+  );
+  const [first, second] = [run("--shard=1/2"), run("--shard=2/2")];
+  assert.equal(first.status, 0, first.output);
+  assert.deepEqual([...first.ran, ...second.ran].sort(), [
+    "a: long",
+    "b: short",
+  ]);
 });
 
 test("a shard fails with its tests, its setup or a file that does not load", (t) => {
