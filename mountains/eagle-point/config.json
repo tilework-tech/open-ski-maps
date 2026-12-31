@@ -1,0 +1,31 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Eagle Point",
+  "slug": "eagle-point",
+  "state": "Utah",
+  "region": "Rocky Mountains",
+  "country": "US",
+  "center": [
+    38.3227,
+    -112.3788
+  ],
+  "timezone": "America/Denver",
+  "website": "https://www.eaglepointresort.com/",
+  "weather": {
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/SLC/70,69/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KU52/observations?limit=240",
+      "label": "NWS SLC and BEAVER MUNICIPAL AIRPORT"
+    }
+  },
+  "trails": {
+    "1111634536": null
+  },
+  "backcountry": {
+    "1111185668": null,
+    "1111185669": null,
+    "1111185672": null,
+    "1208946847": null,
+    "1214266393": null
+  }
+}

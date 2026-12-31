@@ -1,0 +1,19 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Castle Mountain Resort",
+  "slug": "castle-mountain",
+  "state": "Alberta",
+  "region": "Canadian Rockies",
+  "country": "CA",
+  "center": [
+    49.3089,
+    -114.4289
+  ],
+  "timezone": "America/Edmonton",
+  "website": "https://www.skicastle.ca/",
+  "lodges": {
+    "263844614": {
+      "name": "Day Lodge"
+    }
+  }
+}

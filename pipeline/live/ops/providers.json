@@ -1,6 +1,53 @@
 {
   "checked": "2026-12-30",
   "providers": {
+    "brian-head": {
+      "name": "Brian Head Resort",
+      "status": "wired",
+      "mountains": ["brian-head"],
+      "basis": "robots.txt allows the public lift and trail report. Website terms prohibit automated access and restrict reuse.",
+      "terms": "https://www.brianhead.com/website-terms-of-use/",
+      "contact": "https://www.brianhead.com/contact-us/"
+    },
+    "nordic-valley": {
+      "name": "Nordic Valley Resort",
+      "status": "wired",
+      "mountains": ["nordic-valley"],
+      "basis": "robots.txt allows the public lift and trail report. Website terms prohibit automated access and restrict reuse.",
+      "terms": "https://www.nordicvalley.ski/website-terms-of-use/",
+      "contact": "https://www.nordicvalley.ski/contact-us-at-nordic-valley/"
+    },
+    "eagle-point": {
+      "name": "Eagle Point",
+      "status": "wired",
+      "mountains": ["eagle-point"],
+      "basis": "robots.txt allows the public lift and trail report. The terms restrict use to personal access and prohibit downloads without consent.",
+      "terms": "https://www.eaglepointresort.com/terms-and-conditions/",
+      "contact": "https://www.eaglepointresort.com/contact-us/"
+    },
+    "cherry-peak": {
+      "name": "Cherry Peak Ski Area",
+      "status": "wired",
+      "mountains": ["cherry-peak"],
+      "basis": "robots.txt allows the public lift and trail report. The reciprocal pass terms cover tickets. No site terms found.",
+      "contact": "https://www.skicpr.com/contact"
+    },
+    "castle-mountain": {
+      "name": "Castle Mountain Resort",
+      "status": "wired",
+      "mountains": ["castle-mountain"],
+      "basis": "robots.txt allows the public lift and trail report. The published policy covers privacy.",
+      "terms": "https://www.skicastle.ca/privacy-policy/",
+      "contact": "https://www.skicastle.ca/contact-us/"
+    },
+    "marmot-basin": {
+      "name": "Marmot Basin",
+      "status": "wired",
+      "mountains": ["marmot-basin"],
+      "basis": "robots.txt allows the public lift and trail report. The published policy covers privacy.",
+      "terms": "https://www.skimarmot.com/privacy-policy/",
+      "contact": "https://www.skimarmot.com/contact-us/"
+    },
     "red-river": {
       "name": "Red River Ski Area",
       "status": "wired",

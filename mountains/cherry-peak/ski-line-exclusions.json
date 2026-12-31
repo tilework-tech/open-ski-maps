@@ -1,0 +1,29 @@
+[
+  {
+    "landuse": "access review limit",
+    "source": "Open Ski Maps review limit in the map frame for https://www.openstreetmap.org/way/1275118072 (© OpenStreetMap contributors). See sources.md.",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [
+        41.958312,
+        -111.797121
+      ],
+      [
+        41.958312,
+        -111.742872
+      ],
+      [
+        41.886288,
+        -111.742872
+      ],
+      [
+        41.886288,
+        -111.797121
+      ],
+      [
+        41.958312,
+        -111.797121
+      ]
+    ]
+  }
+]

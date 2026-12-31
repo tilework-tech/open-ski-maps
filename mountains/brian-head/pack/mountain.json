@@ -1,0 +1,274 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "brian-head-utah",
+  "slug": "brian-head",
+  "name": "Brian Head Resort",
+  "region": "Rocky Mountains",
+  "state": "Utah",
+  "country": "US",
+  "website": "https://www.brianhead.com/",
+  "center": [
+    37.6911,
+    -112.847
+  ],
+  "bounds": [
+    -112.88101,
+    37.66407,
+    -112.81299,
+    37.71813
+  ],
+  "timezone": "America/Denver",
+  "projection": {
+    "origin": [
+      37.6911,
+      -112.847
+    ],
+    "metersPerDegree": [
+      110991.7,
+      88199.7
+    ]
+  },
+  "radius_m": 3000,
+  "elevation": {
+    "summit_m": 3325,
+    "base_m": 2928
+  },
+  "stats": {
+    "lifts": 13,
+    "trails": 72,
+    "vertical_m": 397,
+    "trailLength_km": 39.1,
+    "easy": 22,
+    "intermediate": 30,
+    "advanced": 19,
+    "expert": 1,
+    "glades": 0,
+    "lit": 0,
+    "longestRun_m": 1441
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "https://www.brianhead.com/night-tickets/"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 601,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 1536,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 1
+    }
+  },
+  "areas": [
+    {
+      "name": "Brian Head",
+      "point": [
+        1382,
+        1111
+      ]
+    },
+    {
+      "name": "Navajo Point",
+      "point": [
+        -1632,
+        525
+      ]
+    },
+    {
+      "name": "Navajo Lodge",
+      "point": [
+        -261,
+        -1225
+      ]
+    },
+    {
+      "name": "Giant Steps Lodge",
+      "point": [
+        -53,
+        -169
+      ]
+    },
+    {
+      "name": "Giant Steps Express",
+      "point": [
+        1000,
+        834
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Brian Head Resort",
+      "icon": "peak",
+      "target": [
+        397,
+        177
+      ],
+      "elevation_m": 3174,
+      "eye": [
+        -2150,
+        1073,
+        -2711
+      ],
+      "width_m": 2968
+    },
+    {
+      "name": "Navajo Lodge",
+      "icon": "camera",
+      "target": [
+        -149,
+        -1084
+      ],
+      "eye": [
+        -715,
+        520,
+        -901
+      ],
+      "labels": [
+        "958220317",
+        "27185099",
+        "153261048",
+        "257797051",
+        "1464505488",
+        "1464505495"
+      ],
+      "readout": [
+        -261,
+        -1225
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        1400,
+        1000
+      ],
+      "eye": [
+        -1007,
+        900,
+        -1112
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        1,
+        -3
+      ],
+      "eye": [
+        0,
+        4947,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 3215
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        37.68359,
+        -112.83566
+      ],
+      "elevation_m": 3325
+    },
+    "base": {
+      "coordinates": [
+        37.70217,
+        -112.84886
+      ],
+      "elevation_m": 2928
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/SLC/50,42/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KCDC/observations?limit=240",
+      "label": "NWS SLC and Cedar City Municipal Airport"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Forest gaps filled from ESA WorldCover 2021 v200",
+      "url": "https://esa-worldcover.org/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS · USGS 3DEP, GMTED2010 and SRTM",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "Public domain (USGS)"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS SLC and Cedar City Municipal Airport",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-30T22:38:43.493Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-30T22:28:17Z",
+    "elevation": [
+      "UT_StatewideSouth_2020_A20 7%",
+      "UT_Southern_QL1_2018 93%"
+    ],
+    "warnings": [
+      "2.6% of the forest map comes from ESA WorldCover, because Meta canopy data is missing there"
+    ]
+  },
+  "backcountry": {
+    "available": false,
+    "because": []
+  },
+  "files": {
+    "weather": "weather.json"
+  }
+}

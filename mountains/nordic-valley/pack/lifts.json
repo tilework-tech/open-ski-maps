@@ -1,0 +1,12 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"257799883","name":"Little Cub","archetype":"carpet","seats":1,"path":[[233,-947],[184,-902]],"rise_m":6,"minutes":1.6,"estimated":true},
+{"id":"257799884","name":"Crocket","archetype":"triple","seats":3,"path":[[222,-1002],[174,-988],[121,-972],[50,-950],[-35,-925],[-122,-898],[-203,-874],[-246,-861],[-284,-849]],"rise_m":98,"minutes":3.9,"estimated":true},
+{"id":"257799885","name":"Bridger","archetype":"double","seats":2,"path":[[251,-977],[213,-963],[160,-943],[102,-922],[45,-901],[-12,-879],[-87,-851],[-130,-835]],"rise_m":75,"minutes":3,"estimated":true},
+{"id":"257799886","name":"Apollo","archetype":"double","seats":2,"path":[[233,-756],[216,-746],[178,-722],[151,-705],[125,-689],[63,-651],[-13,-604],[-55,-578],[-87,-558],[-109,-544],[-123,-535],[-216,-478],[-285,-435],[-353,-393],[-389,-371],[-430,-345],[-471,-320],[-491,-307]],"rise_m":287,"minutes":6.6,"estimated":true},
+{"id":"843302010","name":"Nordic Express","archetype":"six","seats":6,"path":[[115,-70],[105,-51],[77,-4],[55,33],[16,102],[-30,180],[-93,297],[-133,367],[-160,413],[-224,524],[-294,647],[-360,766],[-447,922],[-475,972],[-486,992]],"detachable":true,"rise_m":424,"minutes":4.3,"estimated":true},
+{"id":"1110626199","name":"Surface lift","archetype":"surface","seats":1,"path":[[194,-1024],[25,-1025]],"surface":"rope","rise_m":24,"minutes":1.2,"estimated":true}
+]
+}

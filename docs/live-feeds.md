@@ -192,10 +192,16 @@ Checked 2026-12-30.
 
 ### Allowed and wired
 
-227 mapped mountains.
+233 mapped mountains.
 
 | Provider | Mountains | Basis | Terms | Ask |
 | --- | --- | --- | --- | --- |
+| Brian Head Resort | brian-head | robots.txt allows the public lift and trail report. Website terms prohibit automated access and restrict reuse. | [Terms](https://www.brianhead.com/website-terms-of-use/) | [Contact](https://www.brianhead.com/contact-us/) |
+| Nordic Valley Resort | nordic-valley | robots.txt allows the public lift and trail report. Website terms prohibit automated access and restrict reuse. | [Terms](https://www.nordicvalley.ski/website-terms-of-use/) | [Contact](https://www.nordicvalley.ski/contact-us-at-nordic-valley/) |
+| Eagle Point | eagle-point | robots.txt allows the public lift and trail report. The terms restrict use to personal access and prohibit downloads without consent. | [Terms](https://www.eaglepointresort.com/terms-and-conditions/) | [Contact](https://www.eaglepointresort.com/contact-us/) |
+| Cherry Peak Ski Area | cherry-peak | robots.txt allows the public lift and trail report. The reciprocal pass terms cover tickets. No site terms found. | None found | [Contact](https://www.skicpr.com/contact) |
+| Castle Mountain Resort | castle-mountain | robots.txt allows the public lift and trail report. The published policy covers privacy. | [Terms](https://www.skicastle.ca/privacy-policy/) | [Contact](https://www.skicastle.ca/contact-us/) |
+| Marmot Basin | marmot-basin | robots.txt allows the public lift and trail report. The published policy covers privacy. | [Terms](https://www.skimarmot.com/privacy-policy/) | [Contact](https://www.skimarmot.com/contact-us/) |
 | Red River Ski Area | red-river | robots.txt allows the public lift and trail report. No website terms governing the report were found. | None found | [Contact](https://www.redriverskiarea.com/explore/about/contact-us/) |
 | Pajarito Mountain | pajarito-mountain | robots.txt allows the public lift and trail report. Website terms prohibit automated access and restrict reuse. | [Terms](https://www.pajarito.ski/website-terms-of-use/) | [Contact](https://www.pajarito.ski/) |
 | Sandia Peak Ski Area | sandia-peak | robots.txt allows the public lift and trail report. Website terms prohibit automated access and restrict reuse. | [Terms](https://sandia.ski/website-terms-of-use/) | [Contact](https://sandia.ski/contact-us/) |

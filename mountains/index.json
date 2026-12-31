@@ -7996,5 +7996,119 @@
     "night": false,
     "source": "https://www.skiantelopebutte.com/",
     "liveOps": false
+  },
+  {
+    "slug": "brian-head",
+    "name": "Brian Head Resort",
+    "state": "UT",
+    "region": "UT",
+    "center": [
+      -112.847,
+      37.6911
+    ],
+    "status": "live",
+    "vertical": 1302,
+    "trails": 72,
+    "lifts": 13,
+    "glades": false,
+    "backcountry": false,
+    "night": true,
+    "source": "https://www.brianhead.com/",
+    "liveOps": true
+  },
+  {
+    "slug": "nordic-valley",
+    "name": "Nordic Valley Resort",
+    "state": "UT",
+    "region": "UT",
+    "center": [
+      -111.8672,
+      41.3024
+    ],
+    "status": "live",
+    "vertical": 1719,
+    "trails": 41,
+    "lifts": 6,
+    "glades": true,
+    "backcountry": true,
+    "night": true,
+    "source": "https://www.nordicvalley.ski/",
+    "liveOps": true
+  },
+  {
+    "slug": "eagle-point",
+    "name": "Eagle Point",
+    "state": "UT",
+    "region": "UT",
+    "center": [
+      -112.3788,
+      38.3227
+    ],
+    "status": "live",
+    "vertical": 1394,
+    "trails": 42,
+    "lifts": 5,
+    "glades": true,
+    "backcountry": true,
+    "night": false,
+    "source": "https://www.eaglepointresort.com/",
+    "liveOps": true
+  },
+  {
+    "slug": "cherry-peak",
+    "name": "Cherry Peak Ski Area",
+    "state": "UT",
+    "region": "UT",
+    "center": [
+      -111.7489,
+      41.9223
+    ],
+    "status": "live",
+    "vertical": 1211,
+    "trails": 36,
+    "lifts": 4,
+    "glades": true,
+    "backcountry": true,
+    "night": true,
+    "source": "https://www.skicpr.com/",
+    "liveOps": true
+  },
+  {
+    "slug": "castle-mountain",
+    "name": "Castle Mountain Resort",
+    "state": "AB",
+    "region": "AB",
+    "center": [
+      -114.4289,
+      49.3089
+    ],
+    "status": "live",
+    "vertical": 2795,
+    "trails": 161,
+    "lifts": 7,
+    "glades": true,
+    "backcountry": true,
+    "night": false,
+    "source": "https://www.skicastle.ca/",
+    "liveOps": true
+  },
+  {
+    "slug": "marmot-basin",
+    "name": "Marmot Basin",
+    "state": "AB",
+    "region": "AB",
+    "center": [
+      -118.1047,
+      52.7951
+    ],
+    "status": "live",
+    "vertical": 2871,
+    "trails": 99,
+    "lifts": 6,
+    "glades": false,
+    "backcountry": false,
+    "night": false,
+    "source": "https://www.skimarmot.com/",
+    "liveOps": true
   }
 ]

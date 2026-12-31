@@ -82,7 +82,7 @@ const byRegion = {
   Tennessee: 'ober-mountain',
   Michigan: 'big-powderhorn-mountain boyne-mountain mount-bohemia nubs-nob the-highlands',
   Colorado: 'arapahoe-basin beaver-creek breckenridge eldora granby-ranch keystone loveland-basin monarch-mountain powderhorn purgatory silverton-mountain ski-cooper steamboat sunlight-mountain telluride vail winter-park wolf-creek',
-  Utah: 'alta beaver-mountain brighton deer-valley park-city powder-mountain snowbasin snowbird solitude sundance wasatch-peaks-ranch',
+  Utah: 'alta beaver-mountain brian-head brighton cherry-peak deer-valley eagle-point nordic-valley park-city powder-mountain snowbasin snowbird solitude sundance wasatch-peaks-ranch',
   Wyoming: 'antelope-butte grand-targhee jackson-hole pine-creek snow-king-mountain snowy-range',
   Montana: 'big-sky blacktail-mountain great-divide montana-snowbowl red-lodge-mountain showdown turner-mountain',
   Idaho: 'kelly-canyon lookout-pass pebble-creek pomerelle soldier-mountain sun-valley',
@@ -101,7 +101,7 @@ const byRegion = {
   'Nova Scotia': 'ben-eoin cape-smokey martock ski-wentworth',
   'Prince Edward Island': 'mark-arendz-provincial-ski-park-at-brookvale',
   'Newfoundland and Labrador': 'marble-mountain northern-lights-ski-club smokey-mountain-ski-club white-hills',
-  Alberta: 'banff-sunshine lake-louise',
+  Alberta: 'banff-sunshine castle-mountain lake-louise marmot-basin',
   'British Columbia': 'apex-mountain baldy-mountain-bc big-white cypress-mountain fernie grouse-mountain hudson-bay-mountain kicking-horse kimberley manning-park mount-timothy mount-washington-bc mt-seymour murray-ridge panorama powder-king purden-ski-village red-mountain revelstoke sasquatch shames-mountain silver-star sun-peaks troll-resort whistler-blackcomb whitewater',
 }
 test('regions hold all live maps between them', () => {
@@ -111,8 +111,8 @@ test('regions hold all live maps between them', () => {
     expect(live.map((m) => m.slug).sort()).toEqual(byRegion[name as keyof typeof byRegion].split(' '))
   }
   const listed = Object.values(byRegion).flatMap((slugs) => slugs.split(' '))
-  expect(listed).toHaveLength(417)
-  expect(selectMountains(MountainRegistry, {})).toHaveLength(417)
+  expect(listed).toHaveLength(423)
+  expect(selectMountains(MountainRegistry, {})).toHaveLength(423)
 })
 test('the site speaks of mountains everywhere, not of one coast', () => {
   for (const file of ['README.md', 'web/index.html', 'web/src/main.ts', 'web/docs.md', 'pack.schema.json'])
@@ -129,6 +129,7 @@ test('the table finds a mountain by its state or province, with or without accen
   expect(found('Prince Edward')).toEqual(['mark-arendz-provincial-ski-park-at-brookvale'])
   expect(found('tennessee')).toEqual(['ober-mountain'])
   expect(found('colorado').sort()).toEqual(byRegion.Colorado.split(' '))
+  expect(found('alberta').sort()).toEqual(byRegion.Alberta.split(' '))
   expect(found('utah').sort()).toEqual(byRegion.Utah.split(' '))
   expect(found('montana').sort()).toEqual(byRegion.Montana.split(' '))
   expect(found('idaho').sort()).toEqual(byRegion.Idaho.split(' '))

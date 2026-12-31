@@ -1,0 +1,14 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"lodges": [
+{"id":"263844614","name":"Day Lodge","point":[1056,-1075],"amenities":["pub"]}
+],
+"places": [
+{"id":"2689327990","name":"Gravenstafel Ridge","kind":"peak","point":[-989,-122]}
+],
+"buildings": [
+{"height_m":22,"path":[[1074,-1092],[1033,-1087],[1037,-1058],[1079,-1064],[1074,-1092]]},
+{"path":[[1051,-1035],[1062,-1038],[1066,-1022],[1055,-1019],[1051,-1035]]}
+]
+}

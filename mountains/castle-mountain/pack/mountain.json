@@ -1,0 +1,284 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "castle-mountain-alberta",
+  "slug": "castle-mountain",
+  "name": "Castle Mountain Resort",
+  "region": "Canadian Rockies",
+  "state": "Alberta",
+  "country": "CA",
+  "website": "https://www.skicastle.ca/",
+  "center": [
+    49.3089,
+    -114.4289
+  ],
+  "bounds": [
+    -114.47703,
+    49.27743,
+    -114.38077,
+    49.34037
+  ],
+  "timezone": "America/Edmonton",
+  "projection": {
+    "origin": [
+      49.3089,
+      -114.4289
+    ],
+    "metersPerDegree": [
+      111216.8,
+      72718.2
+    ]
+  },
+  "radius_m": 3500,
+  "elevation": {
+    "summit_m": 2260,
+    "base_m": 1408
+  },
+  "stats": {
+    "lifts": 7,
+    "trails": 161,
+    "vertical_m": 852,
+    "trailLength_km": 84,
+    "easy": 23,
+    "intermediate": 33,
+    "advanced": 80,
+    "expert": 14,
+    "glades": 10,
+    "lit": 0,
+    "longestRun_m": 2508
+  },
+  "nightSkiing": {
+    "available": null
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 701,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 1792,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 701,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 0.741
+    },
+    "navigation": {
+      "file": "navigation.bin",
+      "size": 701,
+      "type": "uint8",
+      "planes": 2
+    }
+  },
+  "areas": [
+    {
+      "name": "Gravenstafel Ridge",
+      "point": [
+        -989,
+        -122
+      ]
+    },
+    {
+      "name": "Day Lodge",
+      "point": [
+        1056,
+        -1075
+      ]
+    },
+    {
+      "name": "Stagecoach Express",
+      "point": [
+        18,
+        1496
+      ]
+    },
+    {
+      "name": "T-Rex T-Bar",
+      "point": [
+        -258,
+        -731
+      ]
+    },
+    {
+      "name": "Huckleberry Triple Chair",
+      "point": [
+        735,
+        412
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Castle Mountain Resort",
+      "icon": "peak",
+      "target": [
+        414,
+        -417
+      ],
+      "elevation_m": 1936,
+      "eye": [
+        4414,
+        1587,
+        -2594
+      ],
+      "width_m": 4931
+    },
+    {
+      "name": "Day Lodge",
+      "icon": "camera",
+      "target": [
+        901,
+        -984
+      ],
+      "eye": [
+        991,
+        520,
+        -583
+      ],
+      "labels": [
+        "263844614",
+        "151401801",
+        "151401805",
+        "151402204",
+        "151454173",
+        "839995174"
+      ],
+      "readout": [
+        1056,
+        -1075
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        -700,
+        -1900
+      ],
+      "eye": [
+        -811,
+        900,
+        -1262
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        -3,
+        5
+      ],
+      "eye": [
+        0,
+        8220,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 5342
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        49.31242,
+        -114.44074
+      ],
+      "elevation_m": 2260
+    },
+    "base": {
+      "coordinates": [
+        49.31911,
+        -114.41522
+      ],
+      "elevation_m": 1408
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Forest gaps filled from ESA WorldCover 2021 v200",
+      "url": "https://esa-worldcover.org/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Lidar from NRCan HRDEM. Contains information licensed under the Open Government Licence – Canada",
+      "url": "https://open.canada.ca/data/dataset/957782bf-847c-4644-a757-e383c0057995",
+      "license": "OGL-Canada-2.0"
+    },
+    {
+      "text": "Ground from NRCan MRDEM-30. Contains information licensed under the Open Government Licence – Canada",
+      "url": "https://open.canada.ca/data/en/dataset/18752265-bda3-498c-a4ba-9dfe68cb98da",
+      "license": "OGL-Canada-2.0"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS · Canadian terrain contains information licensed under the Open Government Licence – Canada",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "OGL-Canada-2.0"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimates. Data Source: Environment and Climate Change Canada and NAV CANADA",
+      "url": "https://eccc-msc.github.io/open-data/en/licence/",
+      "license": "ECCC Data Services End-use Licence"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-30T22:36:56.895Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-30T22:31:18Z",
+    "elevation": [
+      "BC-BC_East_Kootenay_UTM11_2016-1m 74%",
+      "NRCan MRDEM 30 m 26%",
+      "Terrain Tiles 0%"
+    ],
+    "warnings": [
+      "0.3% of the forest map comes from ESA WorldCover, because Meta canopy data is missing there",
+      "1 m lidar covers 74% of the map, so some cliff flags are missing"
+    ]
+  },
+  "backcountry": {
+    "available": true,
+    "because": [
+      "a continuous slope of 774 m and 110 ha off the runs"
+    ]
+  },
+  "files": {
+    "weather": "weather.json",
+    "navigation": "navigation.json"
+  }
+}

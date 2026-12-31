@@ -1,0 +1,24 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Marmot Basin",
+  "slug": "marmot-basin",
+  "state": "Alberta",
+  "region": "Canadian Rockies",
+  "country": "CA",
+  "center": [
+    52.7951,
+    -118.1047
+  ],
+  "timezone": "America/Edmonton",
+  "website": "https://www.skimarmot.com/",
+  "navigation": false,
+  "reviewedRoutesOnly": true,
+  "lodges": {
+    "775845547": {
+      "name": "Eagle Chalet"
+    },
+    "775845552": {
+      "name": "Caribou Chalet"
+    }
+  }
+}

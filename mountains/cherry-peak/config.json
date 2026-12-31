@@ -1,0 +1,38 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Cherry Peak Ski Area",
+  "slug": "cherry-peak",
+  "state": "Utah",
+  "region": "Rocky Mountains",
+  "country": "US",
+  "center": [
+    41.9223,
+    -111.7534
+  ],
+  "timezone": "America/Denver",
+  "website": "https://www.skicpr.com/",
+  "weather": {
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/SLC/112,227/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KLGU/observations?limit=240",
+      "label": "NWS SLC and Logan-Cache Airport"
+    }
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "https://www.skicpr.com/mountain-policies"
+  },
+  "reviewedRoutesOnly": true,
+  "trails": {
+    "1472113978": null,
+    "1472113979": null,
+    "1472113980": null,
+    "1472113981": null,
+    "1472113982": null,
+    "1543291418": null,
+    "1543291430": null,
+    "1543291431": null,
+    "1543293809": null,
+    "1543293813": null
+  }
+}
