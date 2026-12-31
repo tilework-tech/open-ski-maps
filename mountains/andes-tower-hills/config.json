@@ -1,0 +1,32 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Andes Tower Hills",
+  "slug": "andes-tower-hills",
+  "region": "Alexandria Lakes",
+  "state": "Minnesota",
+  "country": "US",
+  "website": "https://www.andestowerhills.com/",
+  "center": [45.851, -95.63],
+  "lifts": {
+    "313009493": {
+      "name": "Tubing Magic Carpet",
+      "archetype": "carpet"
+    }
+  },
+  "trails": {
+    "1316544320": null,
+    "1316544321": {
+      "name": "Terrain Park"
+    }
+  },
+  "lodges": {
+    "312997009": {}
+  },
+  "backcountry": {
+    "313023273": null
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "https://www.indyskipass.com/our-resorts/andes-tower-hills"
+  }
+}

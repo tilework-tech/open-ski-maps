@@ -1,0 +1,12 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"256869392","name":"Chairlift","archetype":"double","seats":2,"seatsEstimated":true,"path":[[-127,-13],[-77,-27],[-19,-43],[25,-55],[39,-59]],"rise_m":51,"minutes":1.3,"estimated":true},
+{"id":"256869393","name":"Chairlift","archetype":"double","seats":2,"seatsEstimated":true,"path":[[-136,-54],[-97,-85],[-13,-153],[3,-165]],"rise_m":42,"minutes":1.3,"estimated":true},
+{"id":"256869395","name":"Chairlift","archetype":"double","seats":2,"seatsEstimated":true,"path":[[-184,95],[-85,132],[4,165]],"rise_m":31,"minutes":1.5,"estimated":true},
+{"id":"256869396","name":"Rope Tow","archetype":"surface","seats":1,"path":[[-214,117],[-204,214]],"surface":"rope","rise_m":9,"minutes":0.7,"estimated":true},
+{"id":"256869397","name":"Chairlift","archetype":"double","seats":2,"seatsEstimated":true,"path":[[221,-105],[171,-93],[103,-75],[58,-63]],"rise_m":45,"minutes":1.3,"estimated":true},
+{"id":"1318025012","name":"J-Bar","archetype":"surface","seats":1,"path":[[-164,-79],[-150,-144]],"surface":"j-bar","rise_m":12,"minutes":0.5,"estimated":true}
+]
+}

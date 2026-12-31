@@ -1,0 +1,28 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"681729987","name":"Riptide","difficulty":"intermediate","path":[[69,-137],[27,-173],[-1,-190],[-21,-189],[-65,-173],[-100,-179],[-160,-167],[-196,-153],[-236,-120]],"grooming":"classic","length_m":347,"drop_m":55,"maxSlope_deg":20},
+{"id":"681729988","name":"Gear Grinder","difficulty":"intermediate","path":[[-1,-190],[-11,-211],[-22,-221],[-35,-221],[-58,-208],[-76,-195],[-100,-179]],"grooming":"classic","length_m":131,"drop_m":22,"maxSlope_deg":16},
+{"id":"681729989","name":"Long Haul","difficulty":"easy","path":[[94,-171],[107,-179],[120,-188],[139,-195],[165,-200],[181,-195],[188,-185],[195,-176],[206,-132],[203,-87],[205,-48],[199,-4],[192,22],[171,53],[145,82],[120,111],[92,142],[35,186]],"grooming":"classic","length_m":550,"drop_m":42,"maxSlope_deg":14},
+{"id":"681729990","name":"West","difficulty":"advanced","path":[[37,-107],[-217,-89]],"grooming":"unknown","length_m":262,"drop_m":60,"maxSlope_deg":21},
+{"id":"774713487","name":"MR. O","difficulty":"easy","path":[[76,-129],[98,-140],[123,-145],[146,-145],[154,-133],[156,-102],[156,-96],[154,-46],[149,30],[136,73],[120,111]],"grooming":"unknown","length_m":340,"drop_m":39,"maxSlope_deg":17},
+{"id":"774713488","name":"","difficulty":"easy","path":[[107,-179],[118,-170],[133,-159],[146,-145]],"grooming":"unknown","length_m":53,"drop_m":10,"maxSlope_deg":15},
+{"id":"774713489","name":"Dixdon","difficulty":"intermediate","path":[[146,-145],[164,-165],[178,-174],[188,-185]],"grooming":"unknown","length_m":59,"drop_m":5,"maxSlope_deg":13},
+{"id":"774713490","name":"Sugarloaf","difficulty":"easy","path":[[80,-117],[105,-119],[125,-117],[144,-111],[156,-102]],"grooming":"unknown","length_m":82,"drop_m":17,"maxSlope_deg":17},
+{"id":"774713491","name":"Pura Vida","difficulty":"intermediate","path":[[86,-88],[107,-71],[131,-58],[154,-46]],"grooming":"unknown","length_m":82,"drop_m":19,"maxSlope_deg":20},
+{"id":"774713492","name":"Money Run","difficulty":"intermediate","path":[[70,-104],[74,-84],[88,-51],[106,-19],[122,13],[130,43],[136,73]],"grooming":"unknown","length_m":195,"drop_m":40,"maxSlope_deg":24},
+{"id":"774713493","name":"Bad Medicine","difficulty":"intermediate","path":[[45,-84],[42,-42],[43,7],[41,54],[37,130],[21,182]],"grooming":"unknown","length_m":274,"drop_m":50,"maxSlope_deg":17},
+{"id":"774713494","name":"Heavy Metal","difficulty":"advanced","path":[[53,6],[90,37],[113,80],[120,111]],"grooming":"unknown","length_m":133,"drop_m":32,"maxSlope_deg":23},
+{"id":"774713495","name":"Railyard","difficulty":null,"path":[[-22,47],[-54,70],[-208,180]],"park":true,"grooming":"no","length_m":231,"drop_m":34,"maxSlope_deg":14},
+{"id":"774713497","name":"Milky Way","difficulty":"intermediate","path":[[80,-177],[70,-212],[49,-230],[20,-241],[-1,-255],[-20,-264],[-35,-266],[-64,-256],[-88,-229],[-119,-206],[-152,-182],[-160,-167]],"grooming":"unknown","length_m":323,"drop_m":44,"maxSlope_deg":20},
+{"id":"774713498","name":"Thunder Road","difficulty":"advanced","path":[[35,-94],[26,-89],[17,-77],[13,-62],[11,-47],[2,-29],[-15,-17],[-33,-14],[-69,-14],[-94,-19],[-128,-32],[-160,-51]],"grooming":"unknown","length_m":258,"drop_m":55,"maxSlope_deg":28},
+{"id":"774713499","name":"","difficulty":"expert","path":[[36,-62],[13,-62]],"grooming":"unknown","length_m":26,"drop_m":13,"maxSlope_deg":32},
+{"id":"774713500","name":"","difficulty":"expert","path":[[22,-6],[5,-8],[-15,-17]],"grooming":"unknown","length_m":43,"drop_m":18,"maxSlope_deg":37},
+{"id":"774713501","name":"","difficulty":"advanced","path":[[6,10],[-5,19],[-20,24],[-36,23],[-49,16],[-57,1],[-69,-14]],"grooming":"unknown","length_m":102,"drop_m":27,"maxSlope_deg":33},
+{"id":"774713502","name":"Mad Dog","difficulty":"advanced","path":[[-36,23],[-50,32],[-68,36],[-87,30],[-113,16],[-140,1],[-151,-3],[-166,-9],[-191,-16],[-197,-25],[-202,-46],[-211,-74]],"grooming":"unknown","length_m":234,"drop_m":32,"maxSlope_deg":21},
+{"id":"774713505","name":"Explorer","difficulty":"easy","path":[[153,122],[95,182]],"grooming":"unknown","length_m":83,"drop_m":3,"maxSlope_deg":6},
+{"id":"774713506","name":"Cruiser","difficulty":"easy","path":[[240,271],[114,219]],"grooming":"unknown","length_m":137,"drop_m":14,"maxSlope_deg":12},
+{"id":"774713518","name":"","difficulty":"advanced","path":[[-94,-19],[-112,-16],[-132,-9],[-151,-3]],"grooming":"unknown","length_m":60,"drop_m":7,"maxSlope_deg":9}
+]
+}

@@ -1,0 +1,12 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"149840577","name":"Gun Powder Double","archetype":"double","seats":2,"path":[[27,166],[9,155],[-49,117],[-101,84],[-164,43],[-208,14]],"rise_m":66,"minutes":2.1,"estimated":true},
+{"id":"149840578","name":"Powder Puff Quad","archetype":"quad","seats":4,"path":[[254,-50],[212,-57],[146,-65],[81,-71],[8,-77],[-76,-83],[-201,-93],[-219,-94],[-224,-95]],"rise_m":70,"minutes":3.5,"estimated":true},
+{"id":"149840579","name":"Zonker Quad","archetype":"quad","seats":4,"path":[[174,124],[141,111],[101,96],[42,74],[-17,52],[-87,25],[-158,-2],[-196,-16],[-207,-20]],"rise_m":76,"minutes":3,"estimated":true},
+{"id":"256877116","name":"Tubing Conveyor","archetype":"carpet","seats":1,"path":[[60,224],[-132,213]],"rise_m":26,"minutes":4.6,"estimated":true},
+{"id":"256877117","name":"J-Bar","archetype":"surface","seats":1,"path":[[167,52],[33,18]],"surface":"j-bar","rise_m":18,"minutes":1,"estimated":true},
+{"id":"256877118","name":"Terrain Park Tow Rope","archetype":"surface","seats":1,"path":[[6,-101],[-171,-168]],"surface":"rope","rise_m":34,"minutes":1.4,"estimated":true}
+]
+}

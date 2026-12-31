@@ -1,0 +1,7 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"918324100","name":"Chester Double Chairlift","archetype":"double","seats":2,"path":[[18,-124],[18,-81],[18,-40],[18,15],[18,63],[18,96],[18,132]],"rise_m":45,"minutes":1.9,"estimated":true}
+]
+}

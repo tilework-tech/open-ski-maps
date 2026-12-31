@@ -14,6 +14,21 @@ const live = catalog.filter((m) => m.status === "live");
 // data, review the difference and update the row.
 // slug, mapped runs, lifts, lit runs, off-map features, notes
 const counts = [
+  ["giants-ridge", 37, 9, 0, 27, 0],
+  ["spirit-mountain", 22, 7, 18, 71, 0],
+  ["mount-kato", 19, 10, 18, 10, 0],
+  ["wild-mountain", 20, 8, 19, 1, 0],
+  ["andes-tower-hills", 18, 5, 0, 8, 0],
+  ["steeplechase", 22, 4, 0, 4, 0],
+  ["buck-hill", 16, 10, 0, 5, 0],
+  ["hyland-hills", 15, 8, 0, 6, 0],
+  ["buena-vista", 19, 6, 0, 3, 0],
+  ["detroit-mountain", 22, 4, 0, 14, 0],
+  ["powder-ridge-mn", 13, 6, 0, 4, 0],
+  ["coffee-mill", 14, 3, 0, 7, 0],
+  ["mount-ski-gull", 12, 4, 0, 13, 0],
+  ["chester-bowl", 5, 1, 3, 18, 0],
+  ["mount-itasca", 2, 2, 0, 58, 0],
   ["sunburst", 11, 8, 0, 9, 0],
   ["grand-geneva", 19, 6, 0, 6, 0],
   ["christmas-mountain", 13, 2, 5, 0, 0],
@@ -913,6 +928,10 @@ const lifts = {
 };
 // Every outline and warned route, by count.
 const outlines = {
+  "mount-kato": 2,
+  "wild-mountain": 1,
+  "andes-tower-hills": 1,
+  "buena-vista": 2,
   "echo-mountain": 2,
   "hogadon-basin": 1,
   "lee-canyon": 1,
@@ -1486,8 +1505,8 @@ const warnings = {
   heavenly: /Gates only · Unpatrolled/,
 };
 
-test("509 mountains are live, and each has its own pack folder", () => {
-  assert.equal(live.length, 509);
+test("524 mountains are live, and each has its own pack folder", () => {
+  assert.equal(live.length, 524);
   assert.deepEqual(live.map((m) => m.slug).sort(), [...slugs].sort());
   assert.deepEqual(
     [...counts.map(([slug]) => slug), "killington"].sort(),
@@ -2048,4 +2067,100 @@ test("no route leads out of a private Wisconsin club", () => {
 });
 test("tubing lanes are not ski runs at Sunburst", () => {
   assert.ok(!load("sunburst").trails.some((t) => /tubing/i.test(t.name)));
+});
+test("Spirit Mountain and Wild Mountain show their rebuilt chairs on the new lines", () => {
+  const chairs = (slug) =>
+    load(slug).lifts.filter((l) => /double|triple|quad|six/.test(l.archetype));
+  const bearing = ({ path: [[x, z], [u, v]] }) => Math.atan2(u - x, v - z);
+  assert.deepEqual(
+    chairs("spirit-mountain")
+      .map((l) => l.name)
+      .sort(),
+    ["Big Air Chair", "Highline", "Spirit Express II"],
+  );
+  const [{ point: chalet }] = load("spirit-mountain").lodges.filter(
+    (l) => l.name === "Skyline Chalet",
+  );
+  const highline = load("spirit-mountain").find("146915068"),
+    [from, to] = [highline.path[0], highline.path.at(-1)];
+  assert.ok(
+    to[0] < from[0] - 500 && to[1] < from[1] - 100,
+    "it climbs northwest",
+  );
+  assert.ok(Math.hypot(to[0] - chalet[0], to[1] - chalet[1]) < 200);
+  const wild = chairs("wild-mountain");
+  assert.deepEqual(
+    wild.map((l) => [l.name, l.seats]).sort(),
+    [1, 2, 3, 4].map((n) => ["Chair " + n, 4]),
+  );
+  const [second, third] = ["Chair 2", "Chair 3"].map((name) =>
+    wild.find((l) => l.name === name),
+  );
+  assert.ok(
+    Math.abs(bearing(second) - bearing(third)) < 0.1,
+    "Chair 3 has run beside Chair 2 since 2023",
+  );
+});
+test("Buck Hill has the ten lifts on its winter map", () => {
+  assert.deepEqual(
+    load("buck-hill")
+      .lifts.map((l) => l.name)
+      .sort(),
+    [
+      "Freeway Rope Tow",
+      "Kildow's Climb Rope Tow",
+      "Lakeview Quad",
+      "Little Jibber Rope Tow",
+      "Lookout Quad",
+      "Magic Carpet",
+      "Redtail Rope Tow",
+      "Snow Days Triple",
+      "Snow Tubing Carpet",
+      "Wonder Carpet",
+    ],
+  );
+});
+test("Minnesota terrain parks are the ones that their resorts name", () => {
+  for (const [slug, names] of [
+    [
+      "buck-hill",
+      ["Halfpipe", "Little Jibber", "Redtail Ridge Park", "The Knob"],
+    ],
+    ["coffee-mill", ["Off Chute", "Singing Hill"]],
+    ["hyland-hills", ["North Terrain Park", "South Terrain Park"]],
+    [
+      "wild-mountain",
+      [
+        "Back Stage",
+        "Front Stage",
+        "Main Stage",
+        "Quarter Rabbit",
+        "Terrain Park",
+      ],
+    ],
+  ])
+    assert.deepEqual(
+      load(slug)
+        .trails.filter((t) => t.park)
+        .map((t) => t.name)
+        .sort(),
+      names,
+      slug,
+    );
+});
+test("Minnesota maps point to the ski lodge, not to a hotel or a closed chalet", () => {
+  for (const [slug, names] of [
+    ["giants-ridge", ["Main Chalet", "South Chalet"]],
+    ["spirit-mountain", ["Grand Avenue Chalet", "Skyline Chalet"]],
+    ["steeplechase", ["Chalet"]],
+    ["powder-ridge-mn", ["Lodge"]],
+    ["chester-bowl", []],
+  ])
+    assert.deepEqual(
+      load(slug)
+        .lodges.map((l) => l.name)
+        .sort(),
+      names,
+      slug,
+    );
 });

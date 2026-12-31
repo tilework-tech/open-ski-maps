@@ -1,0 +1,269 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "giants-ridge-minnesota",
+  "slug": "giants-ridge",
+  "name": "Giants Ridge Resort",
+  "region": "Mesabi Range",
+  "state": "Minnesota",
+  "country": "US",
+  "website": "https://www.giantsridge.com/",
+  "center": [
+    47.5745,
+    -92.3078
+  ],
+  "bounds": [
+    -92.34767,
+    47.54752,
+    -92.26793,
+    47.60148
+  ],
+  "timezone": "America/Chicago",
+  "projection": {
+    "origin": [
+      47.5745,
+      -92.3078
+    ],
+    "metersPerDegree": [
+      111183.2,
+      75237
+    ]
+  },
+  "radius_m": 3000,
+  "elevation": {
+    "summit_m": 563,
+    "base_m": 431
+  },
+  "stats": {
+    "lifts": 9,
+    "trails": 37,
+    "vertical_m": 132,
+    "trailLength_km": 12.3,
+    "easy": 12,
+    "intermediate": 17,
+    "advanced": 8,
+    "expert": 0,
+    "glades": 0,
+    "lit": 0,
+    "longestRun_m": 870
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "https://mn.gov/irrrb/assets/2024%20Giants%20Ridge%20Mountain%20Operations%20Assessment%20FINAL_tcm1047-767841.pdf"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 601,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 1536,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 1
+    }
+  },
+  "areas": [
+    {
+      "name": "Main Chalet",
+      "point": [
+        290,
+        -381
+      ]
+    },
+    {
+      "name": "Sarajevo Express",
+      "point": [
+        -215,
+        165
+      ]
+    },
+    {
+      "name": "Placid Rope Tow",
+      "point": [
+        -101,
+        -137
+      ]
+    },
+    {
+      "name": "Snow Tubing Lift",
+      "point": [
+        315,
+        -5
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Giants Ridge Resort",
+      "icon": "peak",
+      "target": [
+        -29,
+        -64
+      ],
+      "elevation_m": 513,
+      "eye": [
+        1536,
+        588,
+        -1115
+      ],
+      "width_m": 1680
+    },
+    {
+      "name": "South Chalet",
+      "icon": "camera",
+      "target": [
+        169,
+        -178
+      ],
+      "eye": [
+        931,
+        520,
+        -675
+      ],
+      "labels": [
+        "138889927",
+        "148220933",
+        "148221714",
+        "148221724",
+        "256872418",
+        "1202057831",
+        "1202110117",
+        "1587144195"
+      ],
+      "readout": [
+        315,
+        -284
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        0,
+        0
+      ],
+      "eye": [
+        775,
+        900,
+        -1284
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        0,
+        3
+      ],
+      "eye": [
+        0,
+        2801,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 1820
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        47.57302,
+        -92.31066
+      ],
+      "elevation_m": 563
+    },
+    "base": {
+      "coordinates": [
+        47.5764,
+        -92.30377
+      ],
+      "elevation_m": 431
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/DLH/84,106/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KEVM/observations?limit=240",
+      "label": "NWS DLH and Eveleth-Virginia Municipal Airport"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Forest gaps filled from ESA WorldCover 2021 v200",
+      "url": "https://esa-worldcover.org/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS · USGS 3DEP, GMTED2010 and SRTM",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "Public domain (USGS)"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS DLH and Eveleth-Virginia Municipal Airport",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-31T05:56:06.782Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-31T05:39:06Z",
+    "elevation": [
+      "MN_LakeSuperior_2021_B21 58%",
+      "MN_RainyLake_2020_B20 42%"
+    ],
+    "warnings": [
+      "0.4% of the forest map comes from ESA WorldCover, because Meta canopy data is missing there"
+    ]
+  },
+  "backcountry": {
+    "available": false,
+    "because": []
+  },
+  "files": {
+    "weather": "weather.json"
+  }
+}

@@ -1,0 +1,18 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"1318140694","name":"Bunny Hill","difficulty":"novice","path":[[91,2],[78,-60],[56,-164]],"grooming":"unknown","length_m":171,"drop_m":18,"maxSlope_deg":11},
+{"id":"1318140696","name":"Terrain Park","difficulty":null,"path":[[245,-24],[120,-208]],"park":true,"grooming":"no","length_m":225,"drop_m":32,"maxSlope_deg":14},
+{"id":"1318140697","name":"Super 8","difficulty":"easy","path":[[-22,183],[-39,184],[-49,184],[-78,194],[-98,207],[-118,214],[-141,215],[-169,204],[-205,163],[-228,135],[-253,88],[-266,53],[-266,32],[-260,10],[-244,-11],[-213,-36],[-182,-50],[-152,-59],[-127,-71],[-109,-84],[-95,-94]],"grooming":"unknown","length_m":584,"drop_m":60,"maxSlope_deg":21},
+{"id":"1318140698","name":"Paul Bunyan","difficulty":"advanced","path":[[-39,184],[-80,109],[-129,0],[-136,-33],[-129,-54],[-109,-84]],"grooming":"unknown","length_m":303,"drop_m":57,"maxSlope_deg":25},
+{"id":"1318140699","name":"Iven's","difficulty":"intermediate","path":[[-78,194],[-120,170],[-145,152],[-159,133],[-163,107],[-162,72],[-136,-33]],"grooming":"unknown","length_m":276,"drop_m":48,"maxSlope_deg":16},
+{"id":"1318140700","name":"Kavanaugh's","difficulty":"advanced","path":[[-6,181],[-11,135],[-27,80],[-27,71],[-30,23],[-42,-13],[-57,-42],[-66,-78],[-72,-96]],"grooming":"unknown","length_m":295,"drop_m":60,"maxSlope_deg":27},
+{"id":"1318140701","name":"Madden's","difficulty":"advanced","path":[[-27,71],[-55,43],[-78,7],[-88,-12],[-101,-38],[-105,-63],[-92,-88]],"grooming":"unknown","length_m":190,"drop_m":31,"maxSlope_deg":30},
+{"id":"1318140702","name":"Cragun's Cutoff","difficulty":"advanced","path":[[2,183],[46,42],[71,-37]],"grooming":"unknown","length_m":235,"drop_m":45,"maxSlope_deg":22},
+{"id":"1318140703","name":"Breezy","difficulty":"intermediate","path":[[46,42],[40,6],[23,-20],[-2,-39],[-11,-47],[-35,-70],[-65,-102]],"grooming":"unknown","length_m":190,"drop_m":25,"maxSlope_deg":18},
+{"id":"1318140704","name":"","difficulty":"intermediate","path":[[-30,23],[-18,0],[-14,-28],[-11,-47]],"grooming":"unknown","length_m":75,"drop_m":12,"maxSlope_deg":21},
+{"id":"1318140705","name":"Quarterdeck","difficulty":"intermediate","path":[[2,183],[11,187],[29,194],[47,205],[60,209],[68,208],[75,205],[80,193],[80,99],[80,37],[71,-37],[59,-95],[50,-110],[36,-122],[20,-128],[-30,-122],[-67,-113]],"grooming":"unknown","length_m":528,"drop_m":60,"maxSlope_deg":16},
+{"id":"1318140706","name":"Nisswa","difficulty":"advanced","path":[[11,187],[30,176],[46,158],[70,123],[80,99]],"grooming":"unknown","length_m":119,"drop_m":29,"maxSlope_deg":22}
+]
+}

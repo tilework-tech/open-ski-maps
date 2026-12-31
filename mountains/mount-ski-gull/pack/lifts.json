@@ -1,0 +1,10 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"256877705","name":"Terrain Park Rope Tow","archetype":"surface","seats":1,"path":[[136,-210],[258,-26]],"surface":"rope","rise_m":30,"minutes":1.6,"estimated":true},
+{"id":"256877706","name":"Triple Chairlift","archetype":"triple","seats":3,"path":[[-80,-94],[-72,-58],[-59,-6],[-48,39],[-39,73],[-28,119],[-14,175]],"rise_m":60,"minutes":2.1,"estimated":true},
+{"id":"1318140688","name":"Tubing Magic Carpet","archetype":"carpet","seats":1,"path":[[156,-219],[263,-42]],"rise_m":29,"minutes":5,"estimated":true},
+{"id":"1318140690","name":"Bunny Hill Magic Carpet","archetype":"carpet","seats":1,"path":[[73,-167],[97,-51]],"rise_m":11,"minutes":2.8,"estimated":true}
+]
+}

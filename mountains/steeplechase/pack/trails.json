@@ -1,0 +1,28 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"1210622308","name":"Bunny Hill","difficulty":"easy","path":[[129,-17],[154,-22],[201,-37],[236,-60]],"grooming":"unknown","length_m":117,"drop_m":9,"maxSlope_deg":8},
+{"id":"1210622309","name":"Left Hook","difficulty":"easy","path":[[236,-60],[262,-72],[281,-82],[279,-103],[270,-125],[252,-151],[232,-161],[210,-166]],"grooming":"unknown","length_m":173,"drop_m":23,"maxSlope_deg":22},
+{"id":"1210622310","name":"Lower Rock Road","difficulty":"easy","path":[[210,-166],[189,-174],[163,-185],[138,-199],[111,-222],[89,-230],[53,-235],[36,-234],[17,-221]],"grooming":"unknown","length_m":217,"drop_m":26,"maxSlope_deg":20},
+{"id":"1210622311","name":"Bennie's Bend","difficulty":"easy","path":[[73,-11],[73,17],[97,47],[123,69],[121,81],[118,92],[102,127],[88,145]],"grooming":"unknown","length_m":186,"drop_m":6,"maxSlope_deg":11},
+{"id":"1210622312","name":"Wide Open","difficulty":"easy","path":[[-11,223],[27,186],[28,168],[11,125],[-11,78],[-26,53],[-62,41],[-69,38],[-73,37],[-112,23],[-127,-11],[-126,-54]],"grooming":"unknown","length_m":375,"drop_m":59,"maxSlope_deg":16},
+{"id":"1210622313","name":"Send It","difficulty":"easy","path":[[121,81],[100,74],[64,71],[10,63],[7,62],[-26,53]],"grooming":"unknown","length_m":153,"drop_m":28,"maxSlope_deg":18},
+{"id":"1210622314","name":"Pipeline","difficulty":"easy","path":[[-69,38],[-82,13],[-87,-14],[-74,-56],[-59,-88],[-40,-135],[-13,-167],[9,-209]],"grooming":"unknown","length_m":276,"drop_m":20,"maxSlope_deg":21},
+{"id":"1210622315","name":"Smooth Sailing","difficulty":"easy","path":[[-182,211],[-183,172],[-177,154],[-168,122],[-146,59],[-148,34],[-153,-24]],"grooming":"unknown","length_m":244,"drop_m":38,"maxSlope_deg":15},
+{"id":"1210622316","name":"Hard Left","difficulty":"easy","path":[[-260,215],[-242,227],[-211,226],[-182,211]],"grooming":"unknown","length_m":87,"drop_m":17,"maxSlope_deg":13},
+{"id":"1210622317","name":"Wrap Around","difficulty":"easy","path":[[-44,233],[-70,231],[-90,233],[-96,234],[-126,235],[-159,227],[-182,211]],"grooming":"unknown","length_m":146,"drop_m":20,"maxSlope_deg":14},
+{"id":"1210622318","name":"Cam's Corner","difficulty":"intermediate","path":[[97,-42],[136,-51],[175,-82],[190,-87],[196,-99],[204,-115],[211,-144],[210,-166]],"grooming":"unknown","length_m":192,"drop_m":32,"maxSlope_deg":15},
+{"id":"1210622319","name":"Quick Drop","difficulty":"intermediate","path":[[201,-37],[197,-59],[196,-99]],"grooming":"unknown","length_m":63,"drop_m":9,"maxSlope_deg":12},
+{"id":"1210622320","name":"Short Cut","difficulty":"intermediate","path":[[73,17],[49,38],[7,62]],"grooming":"unknown","length_m":83,"drop_m":20,"maxSlope_deg":18},
+{"id":"1210622321","name":"Terrain Park","difficulty":"intermediate","path":[[111,186],[96,156],[88,145],[60,116],[7,62]],"park":true,"grooming":"unknown","length_m":166,"drop_m":28,"maxSlope_deg":18},
+{"id":"1210622322","name":"Moonshine","difficulty":"intermediate","path":[[-25,225],[-31,196],[-43,135],[-54,61],[-62,41]],"grooming":"unknown","length_m":194,"drop_m":44,"maxSlope_deg":20},
+{"id":"1210622323","name":"Mayhem","difficulty":"intermediate","path":[[-48,225],[-59,203],[-77,157],[-97,75],[-112,23]],"grooming":"unknown","length_m":219,"drop_m":50,"maxSlope_deg":20},
+{"id":"1210622324","name":"Bee Bop","difficulty":"intermediate","path":[[-246,145],[-226,112],[-201,86],[-148,34]],"grooming":"unknown","length_m":155,"drop_m":44,"maxSlope_deg":21},
+{"id":"1210622325","name":"Steepledrop","difficulty":"advanced","path":[[88,-49],[93,-72],[90,-98],[79,-132],[66,-155],[31,-216]],"grooming":"unknown","length_m":191,"drop_m":56,"maxSlope_deg":25},
+{"id":"1210622326","name":"Pop Over","difficulty":"advanced","path":[[-90,233],[-101,223],[-103,206],[-105,179],[-111,163],[-134,156],[-177,154]],"grooming":"unknown","length_m":145,"drop_m":22,"maxSlope_deg":19},
+{"id":"1210622327","name":"Decent","difficulty":"advanced","path":[[-254,167],[-233,166],[-183,172]],"grooming":"unknown","length_m":74,"drop_m":20,"maxSlope_deg":19},
+{"id":"1210622328","name":"Dani's Diamond","difficulty":"advanced","path":[[-264,209],[-254,167],[-246,145],[-233,84],[-204,16],[-197,-21]],"grooming":"unknown","length_m":249,"drop_m":55,"maxSlope_deg":24},
+{"id":"1210622329","name":"Far Edge","difficulty":"advanced","path":[[-285,203],[-274,153],[-261,100],[-245,20],[-223,-27]],"grooming":"unknown","length_m":248,"drop_m":56,"maxSlope_deg":26}
+]
+}

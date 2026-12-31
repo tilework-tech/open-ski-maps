@@ -1,0 +1,11 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors · ORNL USA Structures · BUILD_ID 52311676",
+"lodges": [
+{"id":"lodge-ornl-52311676","name":"Chalet","point":[105,-3]}
+],
+"places": [],
+"buildings": [
+{"height_m":22,"path":[[93,-7],[103,-18],[111,-9],[113,-12],[126,1],[118,10],[110,2],[101,11],[87,-3],[92,-8],[93,-7]]}
+]
+}

@@ -1,0 +1,37 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Coffee Mill",
+  "slug": "coffee-mill",
+  "region": "Mississippi River Bluffs",
+  "state": "Minnesota",
+  "country": "US",
+  "website": "https://coffeemillskiarea.com/",
+  "center": [44.3602, -92.0437],
+  "nightSkiing": {
+    "available": true,
+    "source": "https://coffeemillskiarea.com/pages/hours-of-operation"
+  },
+  "lifts": {
+    "256871194": {
+      "seats": 2
+    },
+    "256871196": {
+      "seats": 2
+    }
+  },
+  "trails": {
+    "1238316926": {
+      "difficulty": null,
+      "park": true
+    },
+    "1238316927": {
+      "difficulty": null,
+      "park": true
+    }
+  },
+  "lodges": {
+    "922787867": {
+      "name": "Chalet"
+    }
+  }
+}

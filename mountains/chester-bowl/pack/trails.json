@@ -1,0 +1,11 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"120779536","name":"Blueberry Run","difficulty":"advanced","path":[[18,132],[14,123],[9,117],[2,113],[-15,108],[-28,106],[-36,104],[-41,98],[-41,90],[-42,80],[-42,79],[-42,67],[-51,-1],[-56,-14],[-56,-39],[-55,-41],[-51,-60],[-46,-74],[-42,-86],[-34,-99],[-23,-110],[-8,-121],[1,-124],[18,-124]],"grooming":"classic","lit":true,"length_m":343,"drop_m":46,"maxSlope_deg":26},
+{"id":"918324101","name":"Strawberry Run","difficulty":"easy","path":[[9,117],[-1,85],[-5,61],[-8,37],[-10,-17],[-10,-30],[-1,-93],[2,-111],[9,-118],[18,-124]],"grooming":"classic","lit":true,"length_m":256,"drop_m":43,"maxSlope_deg":17},
+{"id":"918324102","name":"Raspberry Run","difficulty":"intermediate","path":[[18,132],[27,120],[33,113],[35,87],[32,58],[40,10],[41,-32],[36,-47],[35,-61],[38,-92],[39,-105],[36,-113],[30,-118],[18,-124]],"grooming":"classic","lit":true,"length_m":278,"drop_m":45,"maxSlope_deg":21},
+{"id":"1489470472","name":"Boysenberry","difficulty":"intermediate","path":[[-42,80],[-56,59],[-67,7],[-70,-16],[-55,-41]],"grooming":"classic","length_m":133,"drop_m":22,"maxSlope_deg":22},
+{"id":"1489473944","name":"Huckleberry Run","difficulty":"advanced","path":[[27,120],[42,114],[52,105],[53,64],[52,32],[58,15],[69,3],[76,-12],[72,-29],[70,-35],[66,-39],[53,-45],[42,-46],[36,-47]],"grooming":"classic","length_m":216,"drop_m":26,"maxSlope_deg":15}
+]
+}

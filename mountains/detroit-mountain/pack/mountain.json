@@ -1,0 +1,251 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "detroit-mountain-minnesota",
+  "slug": "detroit-mountain",
+  "name": "Detroit Mountain",
+  "region": "Detroit Lakes",
+  "state": "Minnesota",
+  "country": "US",
+  "website": "https://detroitmountain.com/",
+  "center": [
+    46.8153,
+    -95.7841
+  ],
+  "bounds": [
+    -95.82341,
+    46.78831,
+    -95.74479,
+    46.84229
+  ],
+  "timezone": "America/Chicago",
+  "projection": {
+    "origin": [
+      46.8153,
+      -95.7841
+    ],
+    "metersPerDegree": [
+      111168.4,
+      76317.7
+    ]
+  },
+  "radius_m": 3000,
+  "elevation": {
+    "summit_m": 499,
+    "base_m": 439
+  },
+  "stats": {
+    "lifts": 4,
+    "trails": 22,
+    "vertical_m": 60,
+    "trailLength_km": 4,
+    "easy": 6,
+    "intermediate": 7,
+    "advanced": 6,
+    "expert": 2,
+    "glades": 0,
+    "lit": 0,
+    "longestRun_m": 550
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "https://detroitmountain.com/pricing-hours/"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 601,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 1536,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 1
+    }
+  },
+  "areas": [
+    {
+      "name": "Detroit Mountain",
+      "point": [
+        44,
+        -96
+      ]
+    },
+    {
+      "name": "Lodge",
+      "point": [
+        64,
+        246
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Detroit Mountain",
+      "icon": "peak",
+      "target": [
+        36,
+        -62
+      ],
+      "elevation_m": 476,
+      "eye": [
+        -1295,
+        465,
+        757
+      ],
+      "width_m": 1680
+    },
+    {
+      "name": "Lodge",
+      "icon": "camera",
+      "target": [
+        219,
+        155
+      ],
+      "eye": [
+        -993,
+        520,
+        581
+      ],
+      "labels": [
+        "681729993",
+        "681729984",
+        "681729985",
+        "774713503",
+        "774713504"
+      ],
+      "readout": [
+        64,
+        246
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        0,
+        0
+      ],
+      "eye": [
+        -742,
+        900,
+        1304
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        4,
+        3
+      ],
+      "eye": [
+        0,
+        2801,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 1820
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        46.81641,
+        -95.7835
+      ],
+      "elevation_m": 499
+    },
+    "base": {
+      "coordinates": [
+        46.8163,
+        -95.78701
+      ],
+      "elevation_m": 439
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/FGF/133,53/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KDTL/observations?limit=240",
+      "label": "NWS FGF and Detroit Lakes Airport-Wething Field"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Forest gaps filled from ESA WorldCover 2021 v200",
+      "url": "https://esa-worldcover.org/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS · USGS 3DEP, GMTED2010 and SRTM",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "Public domain (USGS)"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS FGF and Detroit Lakes Airport-Wething Field",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-31T05:56:35.698Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-31T05:44:23Z",
+    "elevation": [
+      "MN_BeckerCounty_2021_D21 100%"
+    ],
+    "warnings": [
+      "1.3% of the forest map comes from ESA WorldCover, because Meta canopy data is missing there"
+    ]
+  },
+  "backcountry": {
+    "available": false,
+    "because": []
+  },
+  "files": {
+    "weather": "weather.json"
+  }
+}

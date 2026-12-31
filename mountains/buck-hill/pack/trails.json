@@ -1,0 +1,22 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"749919232","name":"Halfpipe","difficulty":null,"path":[[215,229],[210,140]],"park":true,"halfpipe":true,"grooming":"no","length_m":91,"drop_m":18,"maxSlope_deg":20},
+{"id":"749919233","name":"Rail Yard","difficulty":"easy","path":[[-131,187],[-116,205],[-97,220],[-58,228],[4,228],[50,223],[100,180],[172,108]],"grooming":"unknown","length_m":369,"drop_m":66,"maxSlope_deg":16},
+{"id":"749919234","name":"The Knob","difficulty":"intermediate","path":[[131,222],[183,117]],"grooming":"unknown","park":true,"length_m":119,"drop_m":21,"maxSlope_deg":17},
+{"id":"749919235","name":"Warner's Way","difficulty":"intermediate","path":[[-135,137],[-80,161],[-48,172],[-13,178],[13,170],[47,159],[165,104]],"grooming":"unknown","length_m":330,"drop_m":68,"maxSlope_deg":17},
+{"id":"749919236","name":"Olympic Dreams","difficulty":"intermediate","path":[[-57,112],[160,71]],"grooming":"unknown","length_m":229,"drop_m":60,"maxSlope_deg":18},
+{"id":"749919237","name":"Mouse Pass","difficulty":"easy","path":[[-145,126],[-157,114],[-172,105],[-184,101],[-196,97],[-205,91],[-212,79],[-213,60],[-205,36],[-200,14],[-196,4],[-135,-44]],"grooming":"unknown","length_m":241,"drop_m":22,"maxSlope_deg":30},
+{"id":"749919238","name":"Crossroads","difficulty":"advanced","path":[[-124,79],[180,26]],"grooming":"unknown","length_m":316,"drop_m":68,"maxSlope_deg":19},
+{"id":"749919239","name":"Milk Run","difficulty":"advanced","path":[[-162,49],[-30,5],[155,-16]],"grooming":"unknown","length_m":334,"drop_m":73,"maxSlope_deg":20},
+{"id":"749919240","name":"Redtail Ridge","difficulty":"intermediate","path":[[-176,21],[-141,-3],[-72,-42]],"grooming":"unknown","length_m":124,"drop_m":22,"maxSlope_deg":14},
+{"id":"749919241","name":"Redtail Ridge Park","difficulty":null,"path":[[-72,-42],[87,-69]],"grooming":"no","park":true,"length_m":165,"drop_m":33,"maxSlope_deg":18},
+{"id":"749919243","name":"Teacher's Pet","difficulty":"easy","path":[[-191,-60],[87,-120]],"grooming":"unknown","length_m":287,"drop_m":41,"maxSlope_deg":12},
+{"id":"749919244","name":"Little Jibber","difficulty":null,"path":[[-197,-89],[-148,-121],[-55,-182]],"grooming":"no","park":true,"length_m":172,"drop_m":25,"maxSlope_deg":12},
+{"id":"749919245","name":"Woodchuck Way","difficulty":"novice","path":[[-199,-46],[-201,-88],[-202,-180],[-197,-187],[-185,-190],[-173,-192]],"grooming":"unknown","length_m":168,"drop_m":12,"maxSlope_deg":11},
+{"id":"749919246","name":"Deer Run","difficulty":"intermediate","path":[[-173,-192],[-55,-182]],"grooming":"unknown","length_m":120,"drop_m":18,"maxSlope_deg":12},
+{"id":"749919247","name":"School Yard","difficulty":"easy","path":[[-55,-182],[76,-155]],"grooming":"unknown","length_m":134,"drop_m":12,"maxSlope_deg":10},
+{"id":"1030840325","name":"Sailer's Chute","difficulty":null,"path":[[-57,112],[13,170]],"grooming":"unknown","length_m":94,"drop_m":23,"maxSlope_deg":18}
+]
+}

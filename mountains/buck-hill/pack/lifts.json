@@ -1,0 +1,16 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"246969628","name":"Kildow's Climb Rope Tow","archetype":"surface","seats":1,"path":[[158,55],[-126,112]],"surface":"rope","rise_m":66,"minutes":2.2,"estimated":true},
+{"id":"246969629","name":"Snow Days Triple","archetype":"triple","seats":3,"path":[[102,-92],[64,-85],[4,-76],[-63,-65],[-130,-54],[-184,-45]],"rise_m":44,"minutes":2.1,"estimated":true},
+{"id":"246969630","name":"Lakeview Quad","archetype":"quad","seats":4,"path":[[192,90],[158,99],[108,110],[51,123],[-8,137],[-127,165]],"rise_m":71,"minutes":2.4,"estimated":true},
+{"id":"246969632","name":"Lookout Quad","archetype":"quad","seats":4,"path":[[186,0],[158,4],[130,9],[112,12],[91,16],[51,22],[12,29],[-25,35],[-66,42],[-97,47],[-130,53],[-161,58]],"rise_m":76,"minutes":2.6,"estimated":true},
+{"id":"246969633","name":"Magic Carpet","archetype":"carpet","seats":1,"path":[[76,-138],[-32,-156],[-117,-169],[-160,-176]],"rise_m":29,"minutes":5.7,"estimated":true},
+{"id":"256868614","name":"Little Jibber Rope Tow","archetype":"surface","seats":1,"path":[[-68,-152],[-131,-115],[-189,-81]],"surface":"rope","rise_m":22,"minutes":1,"estimated":true},
+{"id":"256868615","name":"Wonder Carpet","archetype":"carpet","seats":1,"path":[[76,-136],[45,-141]],"rise_m":4,"minutes":0.8,"estimated":true},
+{"id":"256868617","name":"Freeway Rope Tow","archetype":"surface","seats":1,"path":[[189,141],[194,229]],"surface":"rope","rise_m":24,"minutes":0.7,"estimated":true},
+{"id":"749919242","name":"Redtail Rope Tow","archetype":"surface","seats":1,"path":[[69,-58],[-69,-32]],"surface":"rope","rise_m":34,"minutes":1,"estimated":true},
+{"id":"1030840330","name":"Snow Tubing Carpet","archetype":"carpet","seats":1,"path":[[7,-218],[-163,-218]],"rise_m":23,"minutes":4.1,"estimated":true}
+]
+}

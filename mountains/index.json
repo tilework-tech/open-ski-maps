@@ -9763,5 +9763,290 @@
     "night": true,
     "source": "https://blackhawkskiclub.org/",
     "liveOps": false
+  },
+  {
+    "slug": "giants-ridge",
+    "name": "Giants Ridge Resort",
+    "state": "MN",
+    "region": "MN",
+    "center": [
+      -92.3078,
+      47.5745
+    ],
+    "status": "live",
+    "vertical": 433,
+    "trails": 37,
+    "lifts": 9,
+    "glades": false,
+    "backcountry": false,
+    "night": true,
+    "source": "https://www.giantsridge.com/",
+    "liveOps": false
+  },
+  {
+    "slug": "spirit-mountain",
+    "name": "Spirit Mountain",
+    "state": "MN",
+    "region": "MN",
+    "center": [
+      -92.2135,
+      46.7175
+    ],
+    "status": "live",
+    "vertical": 568,
+    "trails": 22,
+    "lifts": 7,
+    "glades": false,
+    "backcountry": false,
+    "night": true,
+    "source": "https://spiritmt.com/",
+    "liveOps": false
+  },
+  {
+    "slug": "mount-kato",
+    "name": "Mount Kato Ski Area",
+    "state": "MN",
+    "region": "MN",
+    "center": [
+      -94.0364,
+      44.1302
+    ],
+    "status": "live",
+    "vertical": 223,
+    "trails": 19,
+    "lifts": 10,
+    "glades": false,
+    "backcountry": false,
+    "night": true,
+    "source": "https://www.mountkato.com/",
+    "liveOps": false
+  },
+  {
+    "slug": "wild-mountain",
+    "name": "Wild Mountain",
+    "state": "MN",
+    "region": "MN",
+    "center": [
+      -92.709,
+      45.4879
+    ],
+    "status": "live",
+    "vertical": 269,
+    "trails": 20,
+    "lifts": 8,
+    "glades": false,
+    "backcountry": false,
+    "night": true,
+    "source": "https://wildmountain.com/",
+    "liveOps": false
+  },
+  {
+    "slug": "andes-tower-hills",
+    "name": "Andes Tower Hills",
+    "state": "MN",
+    "region": "MN",
+    "center": [
+      -95.6314,
+      45.8492
+    ],
+    "status": "live",
+    "vertical": 213,
+    "trails": 18,
+    "lifts": 5,
+    "glades": false,
+    "backcountry": false,
+    "night": true,
+    "source": "https://www.andestowerhills.com/",
+    "liveOps": false
+  },
+  {
+    "slug": "steeplechase",
+    "name": "Steeplechase Ski & Snowboard",
+    "state": "MN",
+    "region": "MN",
+    "center": [
+      -92.5159,
+      44.2451
+    ],
+    "status": "live",
+    "vertical": 217,
+    "trails": 22,
+    "lifts": 4,
+    "glades": false,
+    "backcountry": false,
+    "night": true,
+    "source": "https://www.steeplechaseevents.com/ski-snowboard",
+    "liveOps": false
+  },
+  {
+    "slug": "buck-hill",
+    "name": "Buck Hill",
+    "state": "MN",
+    "region": "MN",
+    "center": [
+      -93.2854,
+      44.7237
+    ],
+    "status": "live",
+    "vertical": 259,
+    "trails": 16,
+    "lifts": 10,
+    "glades": false,
+    "backcountry": false,
+    "night": true,
+    "source": "https://buckhill.com/",
+    "liveOps": false
+  },
+  {
+    "slug": "hyland-hills",
+    "name": "Hyland Hills Ski Area",
+    "state": "MN",
+    "region": "MN",
+    "center": [
+      -93.3654,
+      44.8433
+    ],
+    "status": "live",
+    "vertical": 174,
+    "trails": 15,
+    "lifts": 8,
+    "glades": false,
+    "backcountry": false,
+    "night": true,
+    "source": "https://www.threeriversparks.org/location/hyland-hills-ski-area",
+    "liveOps": false
+  },
+  {
+    "slug": "buena-vista",
+    "name": "Buena Vista Ski Area",
+    "state": "MN",
+    "region": "MN",
+    "center": [
+      -94.8768,
+      47.6584
+    ],
+    "status": "live",
+    "vertical": 174,
+    "trails": 19,
+    "lifts": 6,
+    "glades": false,
+    "backcountry": false,
+    "night": true,
+    "source": "https://bvskiarea.com/",
+    "liveOps": false
+  },
+  {
+    "slug": "detroit-mountain",
+    "name": "Detroit Mountain",
+    "state": "MN",
+    "region": "MN",
+    "center": [
+      -95.7841,
+      46.8153
+    ],
+    "status": "live",
+    "vertical": 197,
+    "trails": 22,
+    "lifts": 4,
+    "glades": false,
+    "backcountry": false,
+    "night": true,
+    "source": "https://detroitmountain.com/",
+    "liveOps": false
+  },
+  {
+    "slug": "powder-ridge-mn",
+    "name": "Powder Ridge Winter Recreation Area",
+    "state": "MN",
+    "region": "MN",
+    "center": [
+      -94.3081,
+      45.3441
+    ],
+    "status": "live",
+    "vertical": 256,
+    "trails": 13,
+    "lifts": 6,
+    "glades": false,
+    "backcountry": false,
+    "night": true,
+    "source": "https://powderridge.com/",
+    "liveOps": false
+  },
+  {
+    "slug": "coffee-mill",
+    "name": "Coffee Mill",
+    "state": "MN",
+    "region": "MN",
+    "center": [
+      -92.0437,
+      44.3603
+    ],
+    "status": "live",
+    "vertical": 410,
+    "trails": 14,
+    "lifts": 3,
+    "glades": false,
+    "backcountry": false,
+    "night": true,
+    "source": "https://coffeemillskiarea.com/",
+    "liveOps": false
+  },
+  {
+    "slug": "mount-ski-gull",
+    "name": "Mount Ski Gull",
+    "state": "MN",
+    "region": "MN",
+    "center": [
+      -94.3782,
+      46.4453
+    ],
+    "status": "live",
+    "vertical": 197,
+    "trails": 12,
+    "lifts": 4,
+    "glades": false,
+    "backcountry": false,
+    "night": true,
+    "source": "https://www.mountskigull.com/",
+    "liveOps": false
+  },
+  {
+    "slug": "chester-bowl",
+    "name": "Chester Bowl",
+    "state": "MN",
+    "region": "MN",
+    "center": [
+      -92.0959,
+      46.8121
+    ],
+    "status": "live",
+    "vertical": 148,
+    "trails": 5,
+    "lifts": 1,
+    "glades": false,
+    "backcountry": false,
+    "night": true,
+    "source": "https://www.chesterbowl.org/",
+    "liveOps": false
+  },
+  {
+    "slug": "mount-itasca",
+    "name": "Mount Itasca",
+    "state": "MN",
+    "region": "MN",
+    "center": [
+      -93.4485,
+      47.2836
+    ],
+    "status": "live",
+    "vertical": 174,
+    "trails": 2,
+    "lifts": 2,
+    "glades": false,
+    "backcountry": false,
+    "night": false,
+    "source": "https://www.mtitasca.com/",
+    "liveOps": false
   }
 ]

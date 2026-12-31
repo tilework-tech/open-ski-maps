@@ -1,0 +1,14 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"50612621","name":"North Quad","archetype":"quad","seats":4,"path":[[139,-228],[95,-225],[35,-222],[-5,-220],[-38,-219]],"rise_m":43,"minutes":1.3,"estimated":true},
+{"id":"50612622","name":"Central Park Quad","archetype":"quad","seats":4,"path":[[97,8],[70,8],[27,8],[-24,8],[-74,8]],"rise_m":33,"minutes":1.3,"estimated":true},
+{"id":"50612623","name":"South Park Quad","archetype":"quad","seats":4,"path":[[23,164],[2,185],[-32,220],[-80,267],[-115,303],[-135,323]],"rise_m":46,"minutes":1.7,"estimated":true},
+{"id":"195174157","name":"Rope Tow","archetype":"surface","seats":1,"path":[[129,-106],[45,-119],[-45,-134]],"surface":"rope","rise_m":36,"minutes":1.3,"estimated":true},
+{"id":"256873094","name":"Magic carpet","archetype":"carpet","seats":1,"path":[[86,55],[26,51]],"rise_m":6,"minutes":1.4,"estimated":true},
+{"id":"874948711","name":"Race Tow","archetype":"surface","seats":1,"path":[[141,-342],[6,-339]],"surface":"rope","rise_m":33,"minutes":1,"estimated":true},
+{"id":"1587154683","name":"Magic carpet","archetype":"carpet","seats":1,"path":[[52,120],[14,121]],"rise_m":5,"minutes":0.9,"estimated":true},
+{"id":"1587154684","name":"Rope Tow","archetype":"surface","seats":1,"path":[[86,59],[26,55]],"surface":"rope","rise_m":6,"minutes":0.4,"estimated":true}
+]
+}

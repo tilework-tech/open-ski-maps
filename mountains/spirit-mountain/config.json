@@ -1,0 +1,51 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Spirit Mountain",
+  "slug": "spirit-mountain",
+  "region": "Duluth",
+  "state": "Minnesota",
+  "country": "US",
+  "website": "https://spiritmt.com/",
+  "center": [46.718, -92.212],
+  "lifts": {
+    "146915068": {
+      "name": "Highline",
+      "seats": 4,
+      "coordinates": [
+        [46.718276, -92.208745],
+        [46.719404, -92.215676]
+      ]
+    },
+    "1494790145": null,
+    "146915080": {
+      "seats": 4,
+      "detachable": true
+    },
+    "146915076": {
+      "seats": 4
+    }
+  },
+  "trails": {
+    "1040615400": null,
+    "1494790146": {
+      "name": "Skyhooker"
+    }
+  },
+  "lodges": {
+    "146915066": {
+      "name": "Skyline Chalet",
+      "description": "At the top of the hill."
+    },
+    "1150220697": {
+      "name": "Grand Avenue Chalet",
+      "description": "At the base of the Spirit Express II chair."
+    }
+  },
+  "attribution": [
+    {
+      "text": "USDA NAIP aerial imagery of September 27, 2025 (Highline chair)",
+      "url": "https://naip-usdaonline.hub.arcgis.com/",
+      "license": "Public domain"
+    }
+  ]
+}

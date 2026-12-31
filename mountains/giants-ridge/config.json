@@ -1,0 +1,27 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Giants Ridge Resort",
+  "slug": "giants-ridge",
+  "region": "Mesabi Range",
+  "state": "Minnesota",
+  "country": "US",
+  "website": "https://www.giantsridge.com/",
+  "center": [47.571, -92.314],
+  "nightSkiing": {
+    "available": true,
+    "source": "https://mn.gov/irrrb/assets/2024%20Giants%20Ridge%20Mountain%20Operations%20Assessment%20FINAL_tcm1047-767841.pdf"
+  },
+  "lifts": {
+    "256872418": {
+      "name": "Greely's Way Conveyor"
+    },
+    "1202057831": {
+      "name": "St. Moritz Conveyor"
+    }
+  },
+  "lodges": {
+    "138889914": null,
+    "138889920": {},
+    "138889927": {}
+  }
+}

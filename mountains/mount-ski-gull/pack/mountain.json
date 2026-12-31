@@ -1,0 +1,244 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "mount-ski-gull-minnesota",
+  "slug": "mount-ski-gull",
+  "name": "Mount Ski Gull",
+  "region": "Brainerd Lakes",
+  "state": "Minnesota",
+  "country": "US",
+  "website": "https://www.mountskigull.com/",
+  "center": [
+    46.4453,
+    -94.3782
+  ],
+  "bounds": [
+    -94.41724,
+    46.41831,
+    -94.33916,
+    46.47229
+  ],
+  "timezone": "America/Chicago",
+  "projection": {
+    "origin": [
+      46.4453,
+      -94.3782
+    ],
+    "metersPerDegree": [
+      111161.2,
+      76839.6
+    ]
+  },
+  "radius_m": 3000,
+  "elevation": {
+    "summit_m": 443,
+    "base_m": 383
+  },
+  "stats": {
+    "lifts": 4,
+    "trails": 12,
+    "vertical_m": 60,
+    "trailLength_km": 3.2,
+    "easy": 2,
+    "intermediate": 4,
+    "advanced": 5,
+    "expert": 0,
+    "glades": 0,
+    "lit": 0,
+    "longestRun_m": 584
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "https://exploreminnesota.com/profile/mount-ski-gull/1658"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 601,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 1536,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 1
+    }
+  },
+  "areas": [
+    {
+      "name": "Chalet",
+      "point": [
+        23,
+        -211
+      ]
+    },
+    {
+      "name": "Triple Chairlift",
+      "point": [
+        -14,
+        175
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Mount Ski Gull",
+      "icon": "peak",
+      "target": [
+        -30,
+        7
+      ],
+      "elevation_m": 420,
+      "eye": [
+        -563,
+        465,
+        -1390
+      ],
+      "width_m": 1680
+    },
+    {
+      "name": "Chalet",
+      "icon": "camera",
+      "target": [
+        91,
+        -44
+      ],
+      "eye": [
+        -432,
+        520,
+        -1066
+      ],
+      "labels": [
+        "1318140685",
+        "256877705",
+        "256877706",
+        "1318140688",
+        "1318140690"
+      ],
+      "readout": [
+        23,
+        -211
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        -88,
+        -12
+      ],
+      "eye": [
+        -465,
+        900,
+        -1426
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        -1,
+        -2
+      ],
+      "eye": [
+        0,
+        2801,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 1820
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        46.44373,
+        -94.37838
+      ],
+      "elevation_m": 443
+    },
+    "base": {
+      "coordinates": [
+        46.44632,
+        -94.37907
+      ],
+      "elevation_m": 383
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/DLH/17,52/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KBRD/observations?limit=240",
+      "label": "NWS DLH and Brainerd - Crow Wing County Airport"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS · USGS 3DEP, GMTED2010 and SRTM",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "Public domain (USGS)"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS DLH and Brainerd - Crow Wing County Airport",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-31T05:58:14.959Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-31T05:45:23Z",
+    "elevation": [
+      "MN_UpperMissRiver_B22 100%"
+    ],
+    "warnings": []
+  },
+  "backcountry": {
+    "available": false,
+    "because": []
+  },
+  "files": {
+    "weather": "weather.json"
+  }
+}

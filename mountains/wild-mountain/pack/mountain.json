@@ -1,0 +1,260 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "wild-mountain-minnesota",
+  "slug": "wild-mountain",
+  "name": "Wild Mountain",
+  "region": "St. Croix Valley",
+  "state": "Minnesota",
+  "country": "US",
+  "website": "https://wildmountain.com/",
+  "center": [
+    45.4879,
+    -92.709
+  ],
+  "bounds": [
+    -92.74738,
+    45.46091,
+    -92.67062,
+    45.51489
+  ],
+  "timezone": "America/Chicago",
+  "projection": {
+    "origin": [
+      45.4879,
+      -92.709
+    ],
+    "metersPerDegree": [
+      111142.5,
+      78174.9
+    ]
+  },
+  "radius_m": 3000,
+  "elevation": {
+    "summit_m": 319,
+    "base_m": 237
+  },
+  "stats": {
+    "lifts": 8,
+    "trails": 20,
+    "vertical_m": 82,
+    "trailLength_km": 6.1,
+    "easy": 4,
+    "intermediate": 7,
+    "advanced": 8,
+    "expert": 1,
+    "glades": 0,
+    "lit": 19,
+    "longestRun_m": 989
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit runs"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 601,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 1536,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 1
+    }
+  },
+  "areas": [
+    {
+      "name": "Wild Mountain",
+      "point": [
+        -316,
+        28
+      ]
+    },
+    {
+      "name": "Wild Mountain Chalet",
+      "point": [
+        290,
+        -99
+      ]
+    },
+    {
+      "name": "Chair 1",
+      "point": [
+        104,
+        230
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Wild Mountain",
+      "icon": "peak",
+      "target": [
+        20,
+        -63
+      ],
+      "elevation_m": 288,
+      "eye": [
+        1399,
+        495,
+        -770
+      ],
+      "width_m": 1680
+    },
+    {
+      "name": "Wild Mountain Chalet",
+      "icon": "camera",
+      "target": [
+        132,
+        -12
+      ],
+      "eye": [
+        1008,
+        520,
+        -554
+      ],
+      "labels": [
+        "504491825",
+        "256882333",
+        "256882334",
+        "256882335",
+        "256882336",
+        "256882337",
+        "256882338",
+        "504490734"
+      ],
+      "readout": [
+        290,
+        -99
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        -200,
+        -600
+      ],
+      "eye": [
+        463,
+        900,
+        -1427
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        0,
+        -4
+      ],
+      "eye": [
+        0,
+        2801,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 1820
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        45.48801,
+        -92.71018
+      ],
+      "elevation_m": 319
+    },
+    "base": {
+      "coordinates": [
+        45.49012,
+        -92.70622
+      ],
+      "elevation_m": 237
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/MPX/126,96/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KOEO/observations?limit=240",
+      "label": "NWS MPX and L O Simenstad Municipal Airport"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS · USGS 3DEP, GMTED2010 and SRTM",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "Public domain (USGS)"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS MPX and L O Simenstad Municipal Airport",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    },
+    {
+      "text": "USDA NAIP aerial imagery of 2025 (Chair 3)",
+      "url": "https://naip-usdaonline.hub.arcgis.com/",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-31T06:15:18.099Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-31T05:41:13Z",
+    "elevation": [
+      "MN_CentralMissRiver_B22 76%",
+      "WI_12County_B22 24%"
+    ],
+    "warnings": []
+  },
+  "backcountry": {
+    "available": false,
+    "because": []
+  },
+  "files": {
+    "weather": "weather.json"
+  }
+}

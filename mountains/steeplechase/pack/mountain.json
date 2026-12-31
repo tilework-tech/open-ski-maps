@@ -1,0 +1,249 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "steeplechase-minnesota",
+  "slug": "steeplechase",
+  "name": "Steeplechase Ski & Snowboard",
+  "region": "Zumbro River Valley",
+  "state": "Minnesota",
+  "country": "US",
+  "website": "https://www.steeplechaseevents.com/ski-snowboard",
+  "center": [
+    44.2451,
+    -92.5159
+  ],
+  "bounds": [
+    -92.55346,
+    44.2181,
+    -92.47834,
+    44.2721
+  ],
+  "timezone": "America/Chicago",
+  "projection": {
+    "origin": [
+      44.2451,
+      -92.5159
+    ],
+    "metersPerDegree": [
+      111118.2,
+      79875.3
+    ]
+  },
+  "radius_m": 3000,
+  "elevation": {
+    "summit_m": 340,
+    "base_m": 274
+  },
+  "stats": {
+    "lifts": 4,
+    "trails": 22,
+    "vertical_m": 66,
+    "trailLength_km": 4,
+    "easy": 10,
+    "intermediate": 7,
+    "advanced": 5,
+    "expert": 0,
+    "glades": 0,
+    "lit": 0,
+    "longestRun_m": 375
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "https://www.steeplechaseevents.com/ski-snowboard"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 601,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 1536,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 1
+    }
+  },
+  "areas": [
+    {
+      "name": "Chalet",
+      "point": [
+        105,
+        -3
+      ]
+    },
+    {
+      "name": "Chair 1",
+      "point": [
+        -273,
+        202
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Steeplechase Ski & Snowboard",
+      "icon": "peak",
+      "target": [
+        -40,
+        53
+      ],
+      "elevation_m": 315,
+      "eye": [
+        -403,
+        465,
+        -1445
+      ],
+      "width_m": 1680
+    },
+    {
+      "name": "Chalet",
+      "icon": "camera",
+      "target": [
+        153,
+        170
+      ],
+      "eye": [
+        -309,
+        520,
+        -1108
+      ],
+      "labels": [
+        "lodge-ornl-52311676",
+        "1210622304",
+        "1210622305",
+        "1210622306",
+        "1210622307"
+      ],
+      "readout": [
+        105,
+        -3
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        -400,
+        0
+      ],
+      "eye": [
+        1234,
+        900,
+        853
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        -2,
+        0
+      ],
+      "eye": [
+        0,
+        2801,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 1820
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        44.24303,
+        -92.51629
+      ],
+      "elevation_m": 340
+    },
+    "base": {
+      "coordinates": [
+        44.24721,
+        -92.51545
+      ],
+      "elevation_m": 274
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/ARX/21,81/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KTOB/observations?limit=240",
+      "label": "NWS ARX and Dodge Center Airport"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Lodge outline from USA Structures, Oak Ridge National Laboratory and FEMA",
+      "url": "https://www.arcgis.com/home/item.html?id=0ec8512ad21e4bb987d7e848d14e7e24",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS · USGS 3DEP, GMTED2010 and SRTM",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "Public domain (USGS)"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS ARX and Dodge Center Airport",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-31T05:56:23.226Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-31T05:42:20Z",
+    "elevation": [
+      "MN_SE_Driftless_2021_B21 100%"
+    ],
+    "warnings": []
+  },
+  "backcountry": {
+    "available": false,
+    "because": []
+  },
+  "files": {
+    "weather": "weather.json"
+  }
+}

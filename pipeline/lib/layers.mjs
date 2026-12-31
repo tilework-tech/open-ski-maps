@@ -164,7 +164,9 @@ export function buildLayers({
       if (table[key] === null) return null;
       const { coordinates, ...fields } = table[key];
       Object.assign(feature, fields);
-      if (coordinates) feature.point = frame.project(coordinates);
+      if (coordinates && kind === "lifts")
+        feature.path = coordinates.map((c) => frame.project(c));
+      else if (coordinates) feature.point = frame.project(coordinates);
     }
     return feature;
   }
@@ -374,7 +376,6 @@ export function buildLayers({
       );
       continue;
     }
-    if (elevation(...path[0]) > elevation(...path.at(-1)) + 3) path.reverse();
     const id = String(e.id),
       fix = config.lifts?.[id],
       isEstimated = fix !== null && guessesSeats(t, fix),
@@ -395,6 +396,8 @@ export function buildLayers({
       ],
     });
     if (!feature) continue;
+    ({ path } = feature);
+    if (elevation(...path[0]) > elevation(...path.at(-1)) + 3) path.reverse();
     // A corrected model implies its seat count, and a corrected count its model.
     if (fix?.archetype && !fix.seats)
       feature.seats = +(
@@ -428,7 +431,9 @@ export function buildLayers({
             : feature.detachable && feature.archetype !== "surface"
               ? 5
               : 2.3;
-    const minutes = feature.minutes ?? minutesOf(t);
+    // The tag times the ride on the line that OpenStreetMap has.
+    const minutes =
+      feature.minutes ?? (fix?.coordinates ? undefined : minutesOf(t));
     lifts.push(
       omit({
         ...feature,

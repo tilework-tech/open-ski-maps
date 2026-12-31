@@ -323,6 +323,48 @@ test("lifts board at the bottom even when OSM draws them downhill", () => {
   ]).lifts.features;
   assert.deepEqual(lift.path[0], [0, 600]);
 });
+test("a rebuilt lift takes its line, climb and ride time from the coordinates in the config", () => {
+  const moved = [
+    [100, 300],
+    [100, -300],
+  ];
+  const [lift] = build(
+    [
+      way(
+        {
+          aerialway: "chair_lift",
+          name: "Old Line",
+          "aerialway:duration": "9",
+        },
+        uphill,
+        61,
+      ),
+    ],
+    {
+      lifts: {
+        61: {
+          name: "New Line",
+          seats: 4,
+          // From top to bottom, which the builder turns around.
+          coordinates: at(frame(config()), [...moved].reverse()).map((p) => [
+            p.lat,
+            p.lon,
+          ]),
+        },
+      },
+    },
+  ).lifts.features;
+  assert.equal(lift.name, "New Line");
+  assert.deepEqual(
+    lift.path.map((p) => p.map((v) => Math.round(v))),
+    moved,
+  );
+  assert.equal(lift.rise_m, 180);
+  // 626 m of rope at 2.3 m/s.
+  assert.equal(lift.minutes, 4.5);
+  assert.equal(lift.estimated, true);
+  assert.equal(lift.point, undefined);
+});
 test("a gondola across a valley climbs from its lower station, not from the valley floor", () => {
   const valley = (x) => 100 + Math.abs(x);
   const [lift] = build(

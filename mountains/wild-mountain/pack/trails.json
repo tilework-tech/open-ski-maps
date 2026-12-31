@@ -1,0 +1,27 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"503901862","name":"Northern Route","difficulty":"easy","path":[[-189,-32],[-199,-15],[-216,-5],[-237,-7],[-254,-27],[-267,-96],[-271,-115],[-275,-148],[-280,-179],[-291,-230],[-301,-253],[-323,-272],[-336,-302],[-332,-334],[-304,-365],[-266,-384],[-132,-441],[-97,-455],[-64,-462],[-51,-457],[-23,-438],[32,-409],[77,-384],[102,-362],[153,-335],[162,-330],[170,-326]],"grooming":"classic","lit":true,"length_m":989,"drop_m":80,"maxSlope_deg":23},
+{"id":"503901864","name":"Upper Easy Rider","difficulty":"easy","path":[[-267,-96],[-264,-113],[-245,-132],[-201,-152],[-149,-201],[-122,-234],[-84,-265]],"grooming":"classic","lit":true,"length_m":257,"drop_m":28,"maxSlope_deg":13},
+{"id":"503901865","name":"Lower Easy Rider","difficulty":"easy","path":[[-84,-265],[-70,-281],[-66,-286],[-40,-317],[-24,-336],[3,-354],[29,-366],[62,-367],[91,-364],[102,-362]],"grooming":"unknown","lit":true,"length_m":230,"drop_m":31,"maxSlope_deg":13},
+{"id":"503901866","name":"Broadway","difficulty":"intermediate","path":[[-159,-45],[-145,-66],[-128,-99],[-109,-156],[-91,-214],[-81,-254],[-70,-281]],"grooming":"classic","lit":true,"length_m":259,"drop_m":48,"maxSlope_deg":19},
+{"id":"503901867","name":"Upper Sunshine","difficulty":"intermediate","path":[[-149,-14],[-146,3],[-115,25],[-28,52],[35,65],[56,65]],"grooming":"classic","lit":true,"length_m":235,"drop_m":39,"maxSlope_deg":17},
+{"id":"503901868","name":"Quarter Rabbit","difficulty":"intermediate","path":[[-177,-24],[-189,-16],[-207,-3],[-207,10],[-201,20],[-187,25],[-179,27],[-170,30],[-166,36],[-167,41],[-169,51],[-167,54],[-160,55],[-154,53],[-149,53],[-143,55],[-137,63],[-137,74],[-137,78],[-129,84],[-119,89],[-98,99],[-76,103],[-62,103],[-42,99],[-26,96],[-5,85],[17,74],[35,65]],"grooming":"classic","lit":true,"park":true,"length_m":359,"drop_m":37,"maxSlope_deg":13},
+{"id":"503901869","name":"Lower Sunshine","difficulty":"intermediate","path":[[56,65],[79,64],[103,58],[127,42],[148,18],[178,-19],[201,-47],[235,-63],[268,-73],[273,-80],[272,-87],[267,-91]],"grooming":"unknown","lit":true,"length_m":290,"drop_m":41,"maxSlope_deg":14},
+{"id":"503901870","name":"Ego Alley","difficulty":"advanced","path":[[-92,-12],[-92,-9],[-81,-8],[-62,-11],[-22,-21],[36,-30],[79,-44],[114,-53],[132,-59],[143,-71],[168,-81],[198,-87],[231,-98],[250,-102],[257,-103],[260,-98],[260,-96]],"grooming":"unknown","lit":true,"length_m":387,"drop_m":82,"maxSlope_deg":19},
+{"id":"503901871","name":"South Wild","difficulty":"advanced","path":[[-92,-21],[-91,-30],[-83,-36],[-66,-49],[-19,-82],[20,-102],[82,-118],[149,-137],[187,-141],[203,-138],[224,-125],[240,-114]],"grooming":"unknown","lit":true,"length_m":384,"drop_m":81,"maxSlope_deg":26},
+{"id":"503901872","name":"North Wild","difficulty":"advanced","path":[[-113,-35],[-110,-30],[-101,-29],[-88,-38],[-55,-63],[-54,-84],[3,-122],[16,-129],[52,-148],[109,-176],[132,-189],[146,-195],[171,-216],[189,-231],[206,-243],[217,-247],[223,-243],[221,-239],[219,-237]],"grooming":"classic","lit":true,"length_m":436,"drop_m":81,"maxSlope_deg":23},
+{"id":"503901873","name":"You Asked For It","difficulty":"advanced","path":[[16,-129],[16,-139],[28,-162],[46,-180],[57,-191],[67,-213]],"grooming":"mogul","lit":true,"length_m":104,"drop_m":23,"maxSlope_deg":23},
+{"id":"503901874","name":"Moonshine","difficulty":"intermediate","path":[[-115,-41],[-113,-45],[-104,-50],[-96,-56],[-90,-75],[-80,-99],[-64,-128],[-50,-151],[-44,-175],[-38,-227],[-21,-287],[0,-311],[22,-325],[54,-328],[104,-328],[130,-328],[162,-325]],"grooming":"unknown","lit":true,"length_m":476,"drop_m":80,"maxSlope_deg":28},
+{"id":"503901876","name":"The Wall","difficulty":"expert","path":[[-2,-174],[2,-179],[4,-192],[3,-210],[2,-224],[3,-234],[10,-246],[19,-253],[101,-302],[110,-307],[131,-312],[153,-317]],"grooming":"classic","lit":true,"length_m":248,"drop_m":53,"maxSlope_deg":28},
+{"id":"504490736","name":"Dandy","difficulty":"easy","path":[[179,68],[252,19]],"grooming":"classic","lit":true,"length_m":89,"drop_m":13,"maxSlope_deg":9},
+{"id":"504490738","name":"Front Stage","difficulty":"intermediate","path":[[199,85],[277,24]],"park":true,"grooming":"no","lit":true,"length_m":100,"drop_m":16,"maxSlope_deg":11},
+{"id":"504491068","name":"Expressway","difficulty":"intermediate","path":[[103,205],[283,59],[331,21]],"grooming":"classic","lit":true,"length_m":298,"drop_m":54,"maxSlope_deg":17},
+{"id":"504491069","name":"Competition","difficulty":"advanced","path":[[128,239],[321,54],[334,41]],"grooming":"classic","lit":true,"length_m":292,"drop_m":57,"maxSlope_deg":23},
+{"id":"504491072","name":"Main Stage","difficulty":"advanced","path":[[271,378],[293,192]],"park":true,"grooming":"no","lit":true,"length_m":190,"drop_m":33,"maxSlope_deg":14},
+{"id":"1240327172","name":"Challenger","difficulty":"advanced","path":[[197,273],[336,44]],"grooming":"classic","lit":true,"length_m":273,"drop_m":53,"maxSlope_deg":23},
+{"id":"1462971156","name":"Back Stage","difficulty":"advanced","path":[[121,244],[215,383]],"park":true,"grooming":"no","length_m":169,"drop_m":16,"maxSlope_deg":10},
+{"id":"1240327171","name":"Terrain Park","difficulty":null,"path":[[159,248],[148,243],[134,246],[107,259],[229,453],[294,416],[318,215],[314,143],[329,82],[324,73],[279,157],[203,318],[159,248]],"area":true,"park":true}
+]
+}
