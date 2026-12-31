@@ -1,0 +1,15 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Pajarito Mountain",
+  "slug": "pajarito-mountain",
+  "region": "Jemez Mountains",
+  "state": "New Mexico",
+  "country": "US",
+  "center": [
+    35.8922,
+    -106.3904
+  ],
+  "website": "https://www.pajarito.ski/",
+  "timezone": "America/Denver",
+  "liftAccessOnly": true
+}

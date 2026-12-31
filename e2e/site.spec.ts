@@ -28,6 +28,7 @@ const regions = [
   ['Oregon', 'OR', 'West Coast & Alaska'],
   ['Alaska', 'AK', 'West Coast & Alaska'],
   ['Colorado', 'CO', 'Rockies & Southwest'],
+  ['New Mexico', 'NM', 'Rockies & Southwest'],
   ['Utah', 'UT', 'Rockies & Southwest'],
   ['Wyoming', 'WY', 'Rockies & Southwest'],
   ['Montana', 'MT', 'Rockies & Southwest'],

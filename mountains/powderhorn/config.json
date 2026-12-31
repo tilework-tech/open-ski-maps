@@ -1,0 +1,35 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Powderhorn",
+  "slug": "powderhorn",
+  "region": "Grand Mesa",
+  "state": "Colorado",
+  "country": "US",
+  "center": [
+    39.0612,
+    -108.154
+  ],
+  "website": "https://www.powderhorn.com/",
+  "timezone": "America/Denver",
+  "lodges": {
+    "439766756": {
+      "name": "Slopeside Cafe"
+    }
+  },
+  "weather": {
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/GJT/109,100/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KGJT/observations?limit=500",
+      "label": "NWS GJT and Grand Junction Regional Airport"
+    }
+  },
+  "liftAccessOnly": true,
+  "lifts": {
+    "258658038": {
+      "name": "Wild West Express",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": true
+    }
+  }
+}

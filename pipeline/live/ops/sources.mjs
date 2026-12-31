@@ -754,6 +754,102 @@ function stamped(open, close) {
 
 export const sources = [
   {
+    slug: "red-river",
+    name: "Red River Ski Area",
+    url: "https://www.redriverskiarea.com/winter/winter-mountain/snow-report/",
+    ...widget,
+    groups: widget.groups.map((group) =>
+      group.kind === "trail" ? { ...group, park: /^Pot O[’'] Gold$/i } : group,
+    ),
+    notes: undefined,
+    aliases: {
+      "Copper Toll Road": "Copper Toll Rd.",
+      "Toni’s Twist": "Tony's Twist",
+      "Whoop De Doo Haven": "Whoop Dee Do Haven",
+    },
+  },
+  {
+    slug: "pajarito-mountain",
+    name: "Pajarito Mountain",
+    url: "https://www.pajarito.ski/weather-conditions-webcams/lifts-and-trails/",
+    groups: mountainCapitalGroups,
+  },
+  {
+    slug: "sipapu",
+    name: "Sipapu Ski and Summer Resort",
+    url: "https://www.sipapu.ski/snow-report/",
+    aliases: {
+      "Lift 5": "Jackalope",
+      "Ski School Magic Carpet": "Magic Carpet",
+      "Jimbo Gully": "Jimbo Gulley",
+      "Thunder Bunny": "Thinder Bunny",
+    },
+    groups: mountainCapitalGroups,
+  },
+  {
+    slug: "sandia-peak",
+    name: "Sandia Peak Ski Area",
+    url: "https://sandia.ski/snow-report/",
+    aliases: { "Double Eagle 2": "Double Eagle II" },
+    updated: /Observed (\w+ \d+)/,
+    oldest: 0,
+    groups: ["lift", "trail"].map((kind) => ({
+      kind,
+      rows: ".sf-view-" + kind + "s tr[data-status]",
+      name: "th",
+      open: '[data-status="open"]',
+      closed: '[data-status="closed"]',
+      groomed: kind === "trail" ? /· Groomed/i : undefined,
+    })),
+    snow: { base: "Base depth", fresh: "24-hour snow" },
+  },
+  {
+    slug: "sunlight-mountain",
+    name: "Sunlight Mountain Resort",
+    url: "https://sunlightmtn.com/explore/mountain-status/",
+    groups: [
+      {
+        kind: "lift",
+        rows: ".elementor-shortcode li:has(.condens_lgt)",
+        name: ".condens_lgt",
+        status: ".condens_bld",
+      },
+      {
+        kind: "trail",
+        rows: "li:has(.trl_nm)",
+        name: ".trl_nm",
+        park: /^Sherick Park$/i,
+        clean: /\s*\((?:[A-Z_]*GROOMED|UNDEF)\)$/,
+        status: ".trl_opn",
+        groomed: /\(MORNING_GROOMED\)/,
+      },
+    ],
+  },
+  {
+    slug: "powderhorn",
+    name: "Powderhorn",
+    url: "https://www.powderhorn.com/conditions/",
+    updated: /Updated (\w+ \d+, 20\d\d)/,
+    groups: [
+      {
+        kind: "lift",
+        rows: ".pgri-clist--lifts .pgri-clist__row",
+        name: ".pgri-clist__name",
+        open: ".pgri-clist__pill--open",
+        closed: ".pgri-clist__pill--closed",
+      },
+      {
+        kind: "trail",
+        rows: ".pgri-groom__run",
+        name: ".pgri-groom__name",
+        park: /\bpark$/i,
+        clean: /^[●■◆]+\s*/,
+        open: ".pgri-groom__status--open",
+        closed: ".pgri-groom__status--closed",
+      },
+    ],
+  },
+  {
     slug: "lookout-pass",
     name: "Lookout Pass",
     url: "https://skilookout.com/snow-report/",

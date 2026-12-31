@@ -1950,7 +1950,8 @@
     },
     {
       "rank": 124,
-      "status": "next",
+      "slug": "red-river",
+      "status": "live",
       "name": "Red River Ski Area",
       "state": "NM",
       "country": "US",
@@ -2044,7 +2045,8 @@
     },
     {
       "rank": 130,
-      "status": "next",
+      "slug": "sunlight-mountain",
+      "status": "live",
       "name": "Sunlight Mountain Resort",
       "state": "CO",
       "country": "US",
@@ -2154,7 +2156,8 @@
     },
     {
       "rank": 137,
-      "status": "next",
+      "slug": "pajarito-mountain",
+      "status": "live",
       "name": "Pajarito Mountain",
       "state": "NM",
       "country": "US",
@@ -2185,7 +2188,8 @@
     },
     {
       "rank": 139,
-      "status": "next",
+      "slug": "sandia-peak",
+      "status": "live",
       "name": "Sandia Peak Ski Area",
       "state": "NM",
       "country": "US",
@@ -2216,7 +2220,8 @@
     },
     {
       "rank": 141,
-      "status": "next",
+      "slug": "powderhorn",
+      "status": "live",
       "name": "Powderhorn",
       "state": "CO",
       "country": "US",
@@ -2916,7 +2921,8 @@
     },
     {
       "rank": 185,
-      "status": "next",
+      "slug": "sipapu",
+      "status": "live",
       "name": "Sipapu Ski and Summer Resort",
       "state": "NM",
       "country": "US",

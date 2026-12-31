@@ -1,6 +1,51 @@
 {
   "checked": "2026-12-30",
   "providers": {
+    "red-river": {
+      "name": "Red River Ski Area",
+      "status": "wired",
+      "mountains": ["red-river"],
+      "basis": "robots.txt allows the public lift and trail report. No website terms governing the report were found.",
+      "contact": "https://www.redriverskiarea.com/explore/about/contact-us/"
+    },
+    "pajarito-mountain": {
+      "name": "Pajarito Mountain",
+      "status": "wired",
+      "mountains": ["pajarito-mountain"],
+      "basis": "robots.txt allows the public lift and trail report. Website terms prohibit automated access and restrict reuse.",
+      "terms": "https://www.pajarito.ski/website-terms-of-use/",
+      "contact": "https://www.pajarito.ski/"
+    },
+    "sandia-peak": {
+      "name": "Sandia Peak Ski Area",
+      "status": "wired",
+      "mountains": ["sandia-peak"],
+      "basis": "robots.txt allows the public lift and trail report. Website terms prohibit automated access and restrict reuse.",
+      "terms": "https://sandia.ski/website-terms-of-use/",
+      "contact": "https://sandia.ski/contact-us/"
+    },
+    "sipapu": {
+      "name": "Sipapu Ski and Summer Resort",
+      "status": "wired",
+      "mountains": ["sipapu"],
+      "basis": "robots.txt allows the public lift and trail report. Website terms prohibit automated access and restrict reuse.",
+      "terms": "https://www.sipapu.ski/website-terms-of-use/",
+      "contact": "https://www.sipapu.ski/"
+    },
+    "sunlight-mountain": {
+      "name": "Sunlight Mountain Resort",
+      "status": "wired",
+      "mountains": ["sunlight-mountain"],
+      "basis": "robots.txt allows the public lift and trail report. No website terms governing the report were found.",
+      "contact": "https://sunlightmtn.com/contact/"
+    },
+    "powderhorn": {
+      "name": "Powderhorn",
+      "status": "wired",
+      "mountains": ["powderhorn"],
+      "basis": "robots.txt allows the public lift and trail report. No website terms governing the report were found.",
+      "contact": "https://www.powderhorn.com/contact/"
+    },
     "smugglers-notch": {
       "name": "Smugglers’ Notch Resort",
       "status": "wired",

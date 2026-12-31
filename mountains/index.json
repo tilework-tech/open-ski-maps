@@ -7759,5 +7759,119 @@
     "night": false,
     "source": "https://adventure.blacktailmountain.com/",
     "liveOps": true
+  },
+  {
+    "slug": "red-river",
+    "name": "Red River Ski Area",
+    "state": "NM",
+    "region": "NM",
+    "center": [
+      -105.4088,
+      36.6987
+    ],
+    "status": "live",
+    "vertical": 1631,
+    "trails": 83,
+    "lifts": 7,
+    "glades": true,
+    "backcountry": true,
+    "night": false,
+    "source": "https://www.redriverskiarea.com/",
+    "liveOps": true
+  },
+  {
+    "slug": "pajarito-mountain",
+    "name": "Pajarito Mountain",
+    "state": "NM",
+    "region": "NM",
+    "center": [
+      -106.3904,
+      35.8922
+    ],
+    "status": "live",
+    "vertical": 1457,
+    "trails": 63,
+    "lifts": 6,
+    "glades": true,
+    "backcountry": true,
+    "night": false,
+    "source": "https://www.pajarito.ski/",
+    "liveOps": true
+  },
+  {
+    "slug": "sandia-peak",
+    "name": "Sandia Peak Ski Area",
+    "state": "NM",
+    "region": "NM",
+    "center": [
+      -106.423,
+      35.2012
+    ],
+    "status": "live",
+    "vertical": 1608,
+    "trails": 67,
+    "lifts": 4,
+    "glades": true,
+    "backcountry": true,
+    "night": false,
+    "source": "https://sandia.ski/",
+    "liveOps": true
+  },
+  {
+    "slug": "sipapu",
+    "name": "Sipapu Ski and Summer Resort",
+    "state": "NM",
+    "region": "NM",
+    "center": [
+      -105.5529,
+      36.1495
+    ],
+    "status": "live",
+    "vertical": 1070,
+    "trails": 64,
+    "lifts": 6,
+    "glades": true,
+    "backcountry": true,
+    "night": false,
+    "source": "https://www.sipapu.ski/",
+    "liveOps": true
+  },
+  {
+    "slug": "sunlight-mountain",
+    "name": "Sunlight Mountain Resort",
+    "state": "CO",
+    "region": "CO",
+    "center": [
+      -107.3394,
+      39.3916
+    ],
+    "status": "live",
+    "vertical": 1959,
+    "trails": 67,
+    "lifts": 3,
+    "glades": false,
+    "backcountry": false,
+    "night": false,
+    "source": "https://sunlightmtn.com/",
+    "liveOps": true
+  },
+  {
+    "slug": "powderhorn",
+    "name": "Powderhorn",
+    "state": "CO",
+    "region": "CO",
+    "center": [
+      -108.154,
+      39.0612
+    ],
+    "status": "live",
+    "vertical": 1654,
+    "trails": 57,
+    "lifts": 5,
+    "glades": true,
+    "backcountry": true,
+    "night": false,
+    "source": "https://www.powderhorn.com/",
+    "liveOps": true
   }
 ]

@@ -290,6 +290,10 @@ for (const slug of [
   "solitude",
   "sugarloaf",
   "sundance",
+  "red-river",
+  "sandia-peak",
+  "powderhorn",
+  "sipapu",
   "whistler-blackcomb",
   "wolf-creek",
 ])

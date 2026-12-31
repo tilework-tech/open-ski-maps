@@ -1,0 +1,26 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Sandia Peak Ski Area",
+  "slug": "sandia-peak",
+  "region": "Sandia Mountains",
+  "state": "New Mexico",
+  "country": "US",
+  "center": [
+    35.1992,
+    -106.4456
+  ],
+  "website": "https://sandia.ski/",
+  "timezone": "America/Denver",
+  "bbox": [
+    -106.4338,
+    35.17,
+    -106.39,
+    35.23
+  ],
+  "lifts": {
+    "151810727": {
+      "seats": 2
+    }
+  },
+  "liftAccessOnly": true
+}
