@@ -18,3 +18,13 @@ Terrain provenance records the [USGS 3DEP](https://www.usgs.gov/3d-elevation-pro
 [Open-Meteo](https://open-meteo.com/) (CC BY 4.0) models conditions at the [Worth Mountain geographic summit](https://www.openstreetmap.org/node/356555357) and base lodge centroid. [USGS EPQS](https://epqs.nationalmap.gov/) 1 m raster 30252 gives 987 m and 556 m respectively. The geographic summit is about two kilometres south of the upper lift terminal. The [NWS Burlington hourly forecast](https://api.weather.gov/gridpoints/BTV/101,32/forecast/hourly) and [KRUT observations](https://api.weather.gov/stations/KRUT/observations) supply regional sky information for the snapshot. A later snapshot from the national weather service replaced this one. See [live weather](../../docs/live-weather.md).
 
 The cliff and slope estimates have no field verification. Do not use this map for navigation.
+
+## Computed ski lines
+
+Checked on 2026-12-31.
+
+- `ski-line-exclusions.json` (ODbL) holds the land that is neither inside the [ski area](https://www.openstreetmap.org/way/32644222) nor public. It is stored as rectangles of 20 m cells. Public land comes from [PAD-US 4.1](https://doi.org/10.5066/P96WBCHS) of the U.S. Geological Survey and the [ownership layer](https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_BasicOwnership_02/MapServer/0) of the U.S. Forest Service, both public domain. 40 m around the mapped runs and lifts stays open. The file also holds each closure below that lies on open ground.
+- All 2 computed ski lines stay inside the ski area and off the closures listed below.
+- The [uphill policy](https://middleburysnowbowl.com/uphill-policy/) asks people who climb to stay inside the ski area on the way down. No line needs a climb. No line enters the Breadloaf or Joseph Battell wilderness areas.
+- Closures: the quarry, landfill, industrial, military, reservoir and closed areas and the cliffs in OpenStreetMap (ODbL), [Superfund boundaries](https://www.epa.gov/superfund/superfund-data-and-reports) from EPA and [mine features](https://doi.org/10.5066/F78W3CHG) from USGS (80 m around each point), both public domain. No line crosses one.
+- Not verified: property lines on the ground, forest orders and seasonal closures. Hike zones and cut-back lines still show closed and private land, and public ownership alone does not prove access.

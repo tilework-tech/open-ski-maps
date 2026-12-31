@@ -21,3 +21,13 @@ Terrain provenance records the USGS 3DEP query, VT Statewide A23 tiles, NAVD 88 
 [Lift Blog’s inventory](https://liftblog.com/mad-river-glen-vt/) supplies chair types and published travel times in lift specifications. The [Single Chair rebuild](https://liftblog.com/2015/10/09/rebuilding-mad-river-glens-single-chair/) documents its lattice towers, vaulted base terminal and single-seat carriers. Both the Single Chair and [Sunnyside Double](https://liftblog.com/sunnyside-mad-river-glen-vt/) have intermediate unloads. Their modeled positions use approximate OSM vertices.
 
 Weather points are Stark’s Nest and Basebox. [Open-Meteo](https://open-meteo.com/) (CC BY 4.0) models temperatures, wind and snowfall at those elevations. [NWS Burlington grid 100,45](https://api.weather.gov/gridpoints/BTV/100,45/forecast/hourly) and regional [KMPV observations](https://api.weather.gov/stations/KMPV/observations) inform sky conditions. The snapshot covers 27 December 2026 at 03:30 EST and 26 December at noon EST. The station is off mountain. A later snapshot from the national weather service replaced this one. See [live weather](../../docs/live-weather.md).
+
+## Computed ski lines
+
+Checked on 2026-12-31.
+
+- The [woods policy](https://www.madriverglen.com/woods-skiing-policy/) says not to leave the ski area boundary. `ski-line-exclusions.json` (ODbL) therefore holds everything outside the [ski area](https://www.openstreetmap.org/way/1094318196), as rectangles of 20 m cells. 40 m around the mapped runs and lifts stays open.
+- All 2 computed ski lines stay inside the ski area and off the closures listed below.
+- The cooperative [bought land around the ski area](https://www.madriverglen.com/20th_land_acquisition/) in 2026. OpenStreetMap does not include it yet, and the policy has not changed, so it stays out.
+- Closures: the quarry, landfill, industrial, military, reservoir and closed areas and the cliffs in OpenStreetMap (ODbL), [Superfund boundaries](https://www.epa.gov/superfund/superfund-data-and-reports) from EPA and [mine features](https://doi.org/10.5066/F78W3CHG) from USGS (80 m around each point), both public domain. No line crosses one.
+- Not verified: property lines on the ground, forest orders and seasonal closures. Hike zones and cut-back lines still show closed and private land, and public ownership alone does not prove access.
