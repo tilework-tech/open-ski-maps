@@ -1,0 +1,12 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"258665988","name":"Pony Carpet Lift","archetype":"carpet","seats":1,"path":[[-344,-234],[-360,-236]],"rise_m":2,"minutes":0.4,"estimated":true},
+{"id":"258665989","name":"Conquest","archetype":"triple","seats":3,"path":[[-335,-203],[-367,-188],[-429,-158],[-490,-129],[-552,-99],[-617,-67],[-712,-22],[-778,10],[-860,50],[-917,77],[-987,111],[-1060,146],[-1131,181],[-1202,215],[-1228,227],[-1243,235]],"rise_m":232,"minutes":7.5,"estimated":true},
+{"id":"258665990","name":"Milestone","archetype":"double","seats":2,"path":[[-285,-189],[-280,-157],[-273,-108],[-265,-56],[-261,-28]],"rise_m":23,"minutes":1.2,"estimated":true},
+{"id":"258665991","name":"Quick Draw Express","archetype":"quad","seats":4,"path":[[-234,-232],[-216,-223],[-155,-192],[-76,-153],[-33,-131],[-15,-122],[72,-78],[108,-61],[196,-16],[293,32],[408,90],[493,133],[580,177],[668,220],[746,259],[853,314],[894,334],[934,354]],"detachable":true,"rise_m":256,"minutes":4.4,"estimated":true},
+{"id":"258665992","name":"Kicking Horse Lift","archetype":"quad","seats":4,"path":[[69,-676],[99,-640],[170,-555],[240,-471],[307,-390],[386,-295],[424,-249],[440,-230]],"rise_m":74,"minutes":4.2,"estimated":true},
+{"id":"1353990703","name":"Stagecoach Carpet","archetype":"carpet","seats":1,"path":[[-314,-190],[-326,-63]],"surface":"rope","rise_m":15,"minutes":3,"estimated":true}
+]
+}

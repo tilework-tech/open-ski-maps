@@ -1,0 +1,284 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "solitude-utah",
+  "slug": "solitude",
+  "name": "Solitude Mountain Resort",
+  "region": "Rocky Mountains",
+  "state": "Utah",
+  "country": "US",
+  "website": "https://www.solitudemountain.com/",
+  "center": [
+    40.6115,
+    -111.6038
+  ],
+  "bounds": [
+    -111.63925,
+    40.58448,
+    -111.56835,
+    40.63852
+  ],
+  "timezone": "America/Denver",
+  "projection": {
+    "origin": [
+      40.6115,
+      -111.6038
+    ],
+    "metersPerDegree": [
+      111047.5,
+      84627.3
+    ]
+  },
+  "radius_m": 3000,
+  "elevation": {
+    "summit_m": 3192,
+    "base_m": 2438
+  },
+  "stats": {
+    "lifts": 9,
+    "trails": 83,
+    "vertical_m": 754,
+    "trailLength_km": 51.1,
+    "easy": 5,
+    "intermediate": 42,
+    "advanced": 26,
+    "expert": 10,
+    "glades": 2,
+    "lit": 0,
+    "longestRun_m": 2819
+  },
+  "nightSkiing": {
+    "available": null
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 601,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 1536,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 1
+    },
+    "navigation": {
+      "file": "navigation.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2
+    }
+  },
+  "areas": [
+    {
+      "name": "Moonbeam",
+      "point": [
+        533,
+        -1299
+      ]
+    },
+    {
+      "name": "Solitude Village",
+      "point": [
+        956,
+        -866
+      ]
+    },
+    {
+      "name": "Honeycomb Canyon",
+      "point": [
+        -609,
+        611
+      ]
+    },
+    {
+      "name": "Summit Express",
+      "point": [
+        -228,
+        1399
+      ]
+    },
+    {
+      "name": "Eagle Express",
+      "point": [
+        237,
+        -555
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Solitude Mountain Resort",
+      "icon": "peak",
+      "target": [
+        18,
+        -290
+      ],
+      "elevation_m": 2905,
+      "eye": [
+        766,
+        914,
+        -2847
+      ],
+      "width_m": 4102
+    },
+    {
+      "name": "Last Chance Southwest Grill",
+      "icon": "camera",
+      "target": [
+        737,
+        -723
+      ],
+      "eye": [
+        299,
+        520,
+        -1111
+      ],
+      "labels": [
+        "130469743",
+        "137735976",
+        "137770105",
+        "137770107",
+        "137770108",
+        "975730213"
+      ],
+      "readout": [
+        784,
+        -897
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        -1000,
+        600
+      ],
+      "eye": [
+        -600,
+        900,
+        -1375
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        1,
+        3
+      ],
+      "eye": [
+        0,
+        6838,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 4443
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        40.59837,
+        -111.61005
+      ],
+      "elevation_m": 3192
+    },
+    "base": {
+      "coordinates": [
+        40.62652,
+        -111.60207
+      ],
+      "elevation_m": 2438
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/SLC/109,167/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KHCR/observations?limit=240",
+      "label": "NWS SLC and Heber Valley Airport"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS · USGS 3DEP, GMTED2010 and SRTM",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "Public domain (USGS)"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS SLC and Heber Valley Airport",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-30T23:49:45.390Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-30T22:35:22Z",
+    "elevation": [
+      "NV_USFSR4_D23 80%",
+      "UT_StatewideNCentral_2020_A20 20%",
+      "UT_Central_QL1_B1_2018 0%"
+    ],
+    "warnings": [
+      "Freeride run 1465441869 (Honeycomb Chutes) went to backcountry. Review it, then set trails.1465441869.difficulty or formerWays",
+      "Freeride run 1465441870 (Honeycomb Chutes) went to backcountry. Review it, then set trails.1465441870.difficulty or formerWays",
+      "Freeride run 1465441871 (Honeycomb Chutes) went to backcountry. Review it, then set trails.1465441871.difficulty or formerWays",
+      "Freeride run 1465441872 (Black Bess Chutes) went to backcountry. Review it, then set trails.1465441872.difficulty or formerWays",
+      "Freeride run 1465441873 (Black Bess Chutes) went to backcountry. Review it, then set trails.1465441873.difficulty or formerWays",
+      "Freeride run 1465441874 (Black Bess Chutes) went to backcountry. Review it, then set trails.1465441874.difficulty or formerWays",
+      "1 elevation rasters are listed but missing"
+    ]
+  },
+  "backcountry": {
+    "available": true,
+    "because": [
+      "a continuous slope of 635 m and 57 ha off the runs"
+    ]
+  },
+  "files": {
+    "weather": "weather.json",
+    "navigation": "navigation.json"
+  }
+}

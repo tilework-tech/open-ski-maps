@@ -1,0 +1,22 @@
+[
+  {
+    "id": "brighton-1",
+    "targetType": "lift",
+    "targetId": "137706718",
+    "title": "Backcountry gates",
+    "body": "Brighton marks its exits to the backcountry with gates. Terrain beyond them is unpatrolled avalanche terrain. Check the Utah Avalanche Center forecast at utahavalanchecenter.org first.",
+    "category": "access",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-30T23:00:00Z"
+  },
+  {
+    "id": "brighton-2",
+    "targetType": "lift",
+    "targetId": "10125436",
+    "title": "Private land and camps",
+    "body": "Private parcels, summer camps and an old mine lie around the ski area. The computed ski lines stay out of them. The hike zones and cut-back lines do not.",
+    "category": "backcountry",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-30T23:00:00Z"
+  }
+]

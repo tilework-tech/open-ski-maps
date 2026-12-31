@@ -1,10 +1,11 @@
 // Friends on one map in real browsers. The real client talks to the real service,
 // which runs in this process behind the rules of the distribution.
-import test, { after, before } from "node:test";
+import test from "node:test";
 import assert from "node:assert/strict";
 import { mkdirSync } from "node:fs";
 import { chromium } from "playwright";
 import { createServer } from "vite";
+import { after, before } from "./hooks.mjs";
 import { installProbe, isError } from "../../bench/probe.js";
 import { distribution, groupService } from "../fixtures/group-service.mjs";
 

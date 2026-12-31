@@ -1,0 +1,15 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"206185260","name":"Summit Gondola","archetype":"gondola","seats":8,"path":[[-52,-758],[-59,-703],[-81,-552],[-103,-399],[-118,-290],[-137,-158],[-153,-44],[-179,126],[-197,245],[-203,292]],"detachable":true,"rise_m":477,"minutes":3.6,"estimated":true},
+{"id":"206185262","name":"Cougar Triple","archetype":"triple","seats":3,"path":[[-36,-703],[-18,-554],[-5,-459],[10,-347],[23,-246],[37,-142],[49,-55],[51,-41]],"rise_m":250,"minutes":5.2,"estimated":true},
+{"id":"969252277","name":"Rafferty Chairlift","archetype":"quad","seats":4,"path":[[353,-784],[363,-750],[384,-677],[405,-607],[426,-535],[449,-458],[472,-379],[485,-338],[500,-284],[527,-194],[557,-91],[578,-17],[602,62]],"rise_m":263,"minutes":6.7,"estimated":true},
+{"id":"969252286","name":"Sunnyside","archetype":"quad","seats":4,"path":[[-144,841],[-110,815],[-43,764],[-1,732],[65,681],[144,621],[229,556],[290,509],[366,451],[412,416],[445,390]],"rise_m":224,"minutes":5.6,"estimated":true},
+{"id":"1125559598","name":"Magic Carpet 1","archetype":"carpet","seats":1,"path":[[197,-842],[292,-841]],"rise_m":8,"minutes":2.3,"estimated":true},
+{"id":"1211717708","name":"Surface Tow","archetype":"surface","seats":1,"path":[[52,332],[-192,315]],"rise_m":17,"minutes":1.8,"estimated":true},
+{"id":"1285656823","name":"Magic Carpet 3","archetype":"carpet","seats":1,"path":[[-440,357],[-357,431]],"rise_m":15,"minutes":2.7,"estimated":true},
+{"id":"1285656824","name":"Magic Carpet 2","archetype":"carpet","seats":1,"path":[[-386,291],[-280,301]],"rise_m":15,"minutes":2.5,"estimated":true},
+{"id":"1285965652","name":"King Tubes tow","archetype":"carpet","seats":1,"path":[[-135,-715],[-143,-619]],"rise_m":20,"minutes":2.3,"estimated":true}
+]
+}

@@ -1,0 +1,19 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Pine Creek Ski Area",
+  "slug": "pine-creek",
+  "region": "Rocky Mountains",
+  "state": "Wyoming",
+  "country": "US",
+  "center": [
+    42.0958,
+    -110.8232
+  ],
+  "website": "https://www.pinecreekskiresort.com/",
+  "liftAccessOnly": true,
+  "lodges": {
+    "197897648": {
+      "name": "Base lodge"
+    }
+  }
+}

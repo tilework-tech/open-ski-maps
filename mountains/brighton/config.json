@@ -1,0 +1,122 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Brighton Resort",
+  "slug": "brighton",
+  "region": "Rocky Mountains",
+  "state": "Utah",
+  "country": "US",
+  "center": [
+    40.592,
+    -111.58
+  ],
+  "weather": {
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/SLC/111,166/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KHCR/observations?limit=240",
+      "label": "NWS SLC and Heber Valley Airport"
+    }
+  },
+  "website": "https://www.brightonresort.com/",
+  "lifts": {
+    "137706713": {
+      "name": "Crest 6"
+    }
+  },
+  "trails": {
+    "911054095": {
+      "park": true
+    },
+    "911054096": {
+      "park": true
+    },
+    "1047704531": {
+      "park": true
+    },
+    "422522339": {
+      "name": "Lower Thunder Road"
+    },
+    "422672267": {
+      "name": "Easy Out (Snake Creek)"
+    }
+  },
+  "lodges": {
+    "182573700": {
+      "name": "Alpine Rose",
+      "description": "At the base.",
+      "url": "https://brightonresort.com/mountain-dining"
+    },
+    "609870422": {
+      "name": "Molly Green's",
+      "description": "At the base.",
+      "url": "https://brightonresort.com/mountain-dining"
+    },
+    "604078731": {
+      "name": "Milly Chalet",
+      "description": "At the bottom of Milly Express.",
+      "url": "https://brightonresort.com/mountain-dining"
+    },
+    "1304564943": {
+      "name": "The Sidewinder",
+      "description": "Mid-mountain.",
+      "url": "https://brightonresort.com/mountain-dining"
+    },
+    "967124190": null
+  },
+  "backcountry": {
+    "10133310": {
+      "accessLabel": "Alta · Check its uphill status"
+    },
+    "10133310-1": {
+      "accessLabel": "Alta · Check its uphill status"
+    },
+    "1441976983": {
+      "accessLabel": "Solitude · Check its uphill policy"
+    },
+    "266250110": {
+      "accessLabel": "Park City Mountain side · Check its boundary and access"
+    },
+    "274289335": {
+      "accessLabel": "Park City Mountain side · Check its boundary and access"
+    },
+    "274289336": {
+      "accessLabel": "Park City Mountain side · Check its boundary and access"
+    }
+  },
+  "areas": [
+    {
+      "name": "Brighton Base",
+      "coordinates": [
+        40.5981,
+        -111.5834
+      ]
+    },
+    {
+      "name": "Milly",
+      "coordinates": [
+        40.5955,
+        -111.594
+      ]
+    },
+    {
+      "name": "Majestic",
+      "coordinates": [
+        40.5925,
+        -111.579
+      ]
+    },
+    {
+      "name": "Snake Creek",
+      "coordinates": [
+        40.585,
+        -111.5715
+      ]
+    },
+    {
+      "name": "Great Western",
+      "coordinates": [
+        40.5926,
+        -111.563
+      ]
+    }
+  ]
+}

@@ -1,0 +1,257 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "silverton-mountain-colorado",
+  "slug": "silverton-mountain",
+  "name": "Silverton Mountain",
+  "region": "Rocky Mountains",
+  "state": "Colorado",
+  "country": "US",
+  "website": "https://silvertonmountain.com/",
+  "center": [
+    37.8743,
+    -107.6561
+  ],
+  "bounds": [
+    -107.6902,
+    37.84727,
+    -107.622,
+    37.90133
+  ],
+  "timezone": "America/Denver",
+  "projection": {
+    "origin": [
+      37.8743,
+      -107.6561
+    ],
+    "metersPerDegree": [
+      110995.1,
+      87982.3
+    ]
+  },
+  "radius_m": 3000,
+  "elevation": {
+    "summit_m": 4085,
+    "base_m": 3114
+  },
+  "stats": {
+    "lifts": 1,
+    "trails": 54,
+    "vertical_m": 971,
+    "trailLength_km": 37.5,
+    "easy": 1,
+    "intermediate": 1,
+    "advanced": 9,
+    "expert": 41,
+    "glades": 3,
+    "lit": 0,
+    "longestRun_m": 2407
+  },
+  "nightSkiing": {
+    "available": null
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 601,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 1536,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 1
+    },
+    "navigation": {
+      "file": "navigation.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2
+    }
+  },
+  "areas": [
+    {
+      "name": "Storm Peak",
+      "point": [
+        751,
+        1680
+      ]
+    },
+    {
+      "name": "Chairlift",
+      "point": [
+        197,
+        -298
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Silverton Mountain",
+      "icon": "peak",
+      "target": [
+        24,
+        -168
+      ],
+      "elevation_m": 3716,
+      "eye": [
+        -2855,
+        1112,
+        -2172
+      ],
+      "width_m": 4014
+    },
+    {
+      "name": "Base area",
+      "icon": "camera",
+      "target": [
+        -721,
+        -996
+      ],
+      "eye": [
+        -915,
+        520,
+        -696
+      ],
+      "labels": [
+        "198246802"
+      ],
+      "readout": [
+        -864,
+        -1105
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        1400,
+        1400
+      ],
+      "eye": [
+        -926,
+        900,
+        -1180
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        0,
+        -4
+      ],
+      "eye": [
+        0,
+        6692,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 4349
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        37.85927,
+        -107.64745
+      ],
+      "elevation_m": 4085
+    },
+    "base": {
+      "coordinates": [
+        37.87342,
+        -107.6726
+      ],
+      "elevation_m": 3114
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/GJT/122,45/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KTEX/observations?limit=240",
+      "label": "NWS GJT and Telluride, Telluride Regional Airport"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Forest gaps filled from ESA WorldCover 2021 v200",
+      "url": "https://esa-worldcover.org/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS · USGS 3DEP, GMTED2010 and SRTM",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "Public domain (USGS)"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS GJT and Telluride, Telluride Regional Airport",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-31T00:23:56.403Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-30T23:57:22Z",
+    "elevation": [
+      "UT_COUTAML_D24 94%",
+      "CO_SanLuisJuanMiguel_2020_D20 1%",
+      "CO_SanJuan_NF_2017 6%"
+    ],
+    "warnings": [
+      "2.4% of the forest map comes from ESA WorldCover, because Meta canopy data is missing there"
+    ]
+  },
+  "backcountry": {
+    "available": true,
+    "because": [
+      "a continuous slope of 692 m and 78 ha off the runs"
+    ]
+  },
+  "files": {
+    "weather": "weather.json",
+    "navigation": "navigation.json"
+  }
+}

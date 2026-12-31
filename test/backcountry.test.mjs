@@ -269,20 +269,29 @@ const away = ([x, z], paths) =>
   );
 // Until every map is refreshed, the others still hold lines from an older search.
 for (const slug of [
+  "alta",
+  "arapahoe-basin",
+  "beaver-mountain",
+  "brighton",
+  "eldora",
   "grand-targhee",
-  "lookout-pass",
-  "pebble-creek",
-  "soldier-mountain",
   "jackson-hole",
   "jay-peak",
-  "sugarloaf",
-  "whistler-blackcomb",
-  "arapahoe-basin",
+  "lookout-pass",
   "loveland-basin",
-  "wolf-creek",
-  "purgatory",
-  "eldora",
   "monarch-mountain",
+  "pebble-creek",
+  "pine-creek",
+  "purgatory",
+  "silverton-mountain",
+  "ski-cooper",
+  "snow-king-mountain",
+  "soldier-mountain",
+  "solitude",
+  "sugarloaf",
+  "sundance",
+  "whistler-blackcomb",
+  "wolf-creek",
 ])
   test(slug + "'s computed lines run from a real start to a way home", () => {
     const pack = load(slug),
@@ -330,6 +339,9 @@ test("the reviewed maps retain their cut-back lines and ski corridors", () => {
     "alyeska",
     "beaver-creek",
     "big-sky",
+    "alta",
+    "beaver-mountain",
+    "brighton",
     "deer-valley",
     "jackson-hole",
     "jay-peak",
@@ -347,7 +359,9 @@ test("the reviewed maps retain their cut-back lines and ski corridors", () => {
     "powder-mountain",
     "snowbasin",
     "snowbird",
+    "solitude",
     "steamboat",
+    "sundance",
     "stevens-pass",
     "summit-at-snoqualmie",
     "telluride",
@@ -364,6 +378,11 @@ test("the reviewed maps retain their cut-back lines and ski corridors", () => {
       slug,
     );
   }
+});
+test("a private club whose slopes lead to closed land has no computed lines", () => {
+  const { mountain, navigation } = load("wasatch-peaks-ranch");
+  assert.equal(mountain.backcountry.available, true);
+  assert.ok(!navigation);
 });
 /** Shares of each zone inside a mapped outline. */
 function shares(pack, name) {

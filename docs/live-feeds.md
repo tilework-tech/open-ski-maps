@@ -65,9 +65,9 @@ The function never answers 403 or 404, because the distribution replaces those w
 - **`openParks`** lists mapped trail IDs with an explicit open park or pipe report. A park needs a matching name or reviewed alias in a park row. An open alpine trail with the same name cannot open the park. Closed and unreported parks use the usual trail lists. Older snapshots without this field cannot establish an opening.
 - **`parkCounts`** gives optional counts by park ID. Mountain Powder supplies a `total` per park. Its default zero also appears on runs without a report, so only positive totals are shown. Boyne reports open `jumps` and `jibs`, including explicit zeroes. The map can also read `rails`, `halfpipes` and `superpipes` when supplied. A missing field is unknown. Resort-wide totals, park size labels, illustrative models and community pins never supply a count.
 - **Runs in sections:** where the map keeps a run whole and the report splits it, the run has a status only when all its sections share one, and the map has none of those sections by itself. Revelstoke repeats run names by elevation band. Conflicting or unknown openings leave the run unreported. Every band must report grooming for the run to count as groomed.
-- **`reportedOn`** is the date that the report gives. Many sources give none, and the map then says "undated report". So does Eaglecrest, whose only date is that of the weather table. A page left over from last season would look the same, so compare undated sources with the resort's home page before the season starts.
+- **`reportedOn`** is the date that the report gives. Many sources give none, and the map then says "undated report". So does Eaglecrest, whose only date is that of the weather table. Sundance also dates only its weather. Alta dates its weather and its lifts separately, so the newest `updated_at` of a lift or run is the date. A page left over from last season would look the same, so compare undated sources with the resort's home page before the season starts.
 - **An "Updated" time can be the time of the visit.** Homewood's page prints the current time there, so an old report would always look fresh. Before you use such a time as the report date, fetch the page twice, some minutes apart. If the time follows the clock, leave the source undated.
-- **`groomedTrails`** is missing when the report marks no run as groomed, because many reports leave grooming out. Grooming is separate from opening. Skibowl lists its groomed runs but never says which runs are open, so those runs are in both `groomedTrails` and `unreportedTrails`. The map shows such runs only with Highlight groomed runs or All trail lines on.
+- **`groomedTrails`** is missing when the report marks no run as groomed, because many reports leave grooming out. Grooming is separate from opening. Skibowl lists its groomed runs but never says which runs are open, so those runs are in both `groomedTrails` and `unreportedTrails`. The map shows such runs only with Highlight groomed runs or All trail lines on. Alta's `status` can say "Groomed" for a run that has not opened, so only its `open` field counts. Beaver Mountain gives each run one mark and counts groomed runs as open.
 - **`wait_min`** is the wait in minutes that the resort reports. It is there only for an open lift, and only from 0 to 240. Only the pages of Vail Resorts give one. The map never estimates a wait.
 - **`openAcres` and `totalAcres`** are the resort's own numbers. Many reports give none, and the map and the [summary](#summary) then use an estimate, marked ≈ on the site. Zero open acres beside an open run count as not filled in.
 - **`snow`** is in centimetres. `baseMax_cm` is the upper end of a range. A reported base of zero counts as not reported.
@@ -83,7 +83,7 @@ The function never answers 403 or 404, because the distribution replaces those w
 - **Mount Timothy:** the lift list and the snow report have separate dates. Snow that is older than the lift list is left out.
 - **Purden:** "CLOSED" counts even though the day of the next opening stands below it. "OPEN" beside a day or a condition is a plan, not a status.
 
-Planned lift hours without an opening status, as at Arctic Valley, are not a status.
+Planned lift hours without an opening status, as at Arctic Valley, are not a status. Read the legend of the page too, because “Open” can mean open for the season, as at Snowy Range.
 
 A [saved mountain](offline-maps.md) keeps its last report on the visitor's device, for times without a connection or an answer. The map marks it "Saved" with the time of `fetchedAt`, and refuses it by the same rules as any other report: after 12 hours, or on another day at the resort.
 
@@ -171,7 +171,7 @@ Checked 2026-12-30.
 
 ### Allowed and wired
 
-208 mapped mountains.
+213 mapped mountains.
 
 | Provider | Mountains | Basis | Terms | Ask |
 | --- | --- | --- | --- | --- |
@@ -257,7 +257,7 @@ Checked 2026-12-30.
 | Willamette Pass | willamette-pass | robots.txt allows the public lift and trail page. Website terms prohibit automated access and restrict reuse. | [Terms](https://www.willamettepass.ski/website-terms-of-use/) | [Contact](https://www.willamettepass.ski/contact-us/) |
 | Mt. Ashland Ski Area | mount-ashland | robots.txt allows the public mountain report. No restriction on automated reading was found in the published terms. | [Terms](https://www.mtashland.com/terms-privacy/) | [Contact](https://www.mtashland.com/contact-us/) |
 | Mt. Bachelor (POWDR) | mt-bachelor | The report page offers these addresses to programs. The website terms restrict automated reading. Only facts are kept. | [Terms](https://www.powdr.com/terms/) | [Contact](https://www.mtbachelor.com/culture/community/contact-us/) |
-| Boyne Resorts | alpental, big-sky, cypress-mountain, loon, pleasant-mountain, sugarloaf, summit-at-snoqualmie, sunday-river | The report page is public and robots.txt allows it. The website terms restrict automated reading or reuse. Only facts and a short, credited excerpt are kept. | [Terms](https://www.boyneresorts.com/terms-and-conditions) | [Contact](https://www.boyneresorts.com/) |
+| Boyne Resorts | alpental, big-sky, brighton, cypress-mountain, loon, pleasant-mountain, sugarloaf, summit-at-snoqualmie, sunday-river | The report page is public and robots.txt allows it. The website terms restrict automated reading or reuse. Only facts and a short, credited excerpt are kept. | [Terms](https://www.boyneresorts.com/terms-and-conditions) | [Contact](https://www.boyneresorts.com/) |
 | Killington and Pico | killington, pico | The report page is public and robots.txt allows it. The website terms restrict automated reading or reuse. Only facts and a short, credited excerpt are kept. | [Terms](https://picomountain.com/terms-of-use) | [Contact](https://picomountain.com/media-contact) |
 | Resorts of the Canadian Rockies | station-touristique-stoneham, fernie, kicking-horse, kimberley | The report page is public and robots.txt allows it. The website terms restrict automated reading or reuse. Only facts and a short, credited excerpt are kept. | [Terms](https://skircr.com/legal/privacy-policy/) | [Contact](https://mont-sainte-anne.com/nous-joindre/) |
 | Elk Mountain Ski Resort | elk-mountain | The report page is public and robots.txt allows it. The website terms restrict automated reading or reuse. Only facts and a short, credited excerpt are kept. | [Terms](https://www.elkskier.com/terms-and-conditions/) | [Contact](https://www.elkskier.com/contact-us/) |
@@ -333,21 +333,25 @@ Checked 2026-12-30.
 | Monarch Mountain | monarch-mountain | robots.txt allows the dated lift and trail tables. No website terms found. | None found | [Contact](https://skimonarch.com/contact-us/) |
 | Lookout Pass | lookout-pass | Robots.txt allows the dated snow report. It lists each chair, run and park separately and marks groomed trails. No website terms were found. | None found | [Contact](https://skilookout.com/contact/) |
 | Grand Targhee Resort | grand-targhee | Robots.txt allows the public winter lift and trail report. Its status rows have no report date. The terms limit copying to personal, noncommercial use. Only opening and grooming facts are extracted. | [Terms](https://www.grandtarghee.com/policies/terms-conditions) | [Contact](https://www.grandtarghee.com/about/contact) |
+| Alta Ski Area | alta | Robots.txt allows the public status page, which carries its lifts and runs. The website terms prohibit automated access without written permission. Only facts are kept. | [Terms](https://www.alta.com/privacy-policy) | [Contact](https://www.alta.com/contact) |
+| Sundance Mountain Resort | sundance | Robots.txt allows the public mountain report. The site publishes no website terms. It dates only its weather. | None found | [Contact](https://www.sundanceresort.com/contact/) |
+| Beaver Mountain | beaver-mountain | Robots.txt allows the public conditions page. The website terms limit use to personal use. Only facts are kept. | [Terms](https://www.skithebeav.com/terms-conditions/) | [Contact](https://www.skithebeav.com/contact-us/) |
+| Granby Ranch | granby-ranch | robots.txt allows the dated report of lifts, runs, parks and snow. The website terms grant personal use and restrict copying and deep links, but do not mention automated reading. Only facts are kept. | [Terms](https://granbyranch.com/terms-conditions/) | [Contact](https://granbyranch.com/contact-us/) |
 
 ### Allowed only with a key or an agreement
 
-4 mapped mountains.
+5 mapped mountains.
 
 | Provider | Mountains | Basis | Terms | Ask |
 | --- | --- | --- | --- | --- |
-| Alterra Mountain Company, keyed reports | blue-mountain, june-mountain, palisades-tahoe, sugarbush | The page loads its status by script from a feed service, and names no address there that answers without a key. | [Terms](https://www.alterramtn.co/en/terms-of-use) | [Contact](https://www.alterramtnco.com/) |
+| Alterra Mountain Company, keyed reports | blue-mountain, june-mountain, palisades-tahoe, solitude, sugarbush | The page loads its status by script from a feed service, and names no address there that answers without a key. | [Terms](https://www.alterramtn.co/en/terms-of-use) | [Contact](https://www.alterramtnco.com/) |
 | SnoCountry | – | The feed needs a key and an agreement. Ski Maine and others take their reports from it. | [Terms](https://snocountry.com/privacy-policy-terms) | [Contact](https://snocountry.com/) |
 | OpenSnow | – | Terms prohibit automated access. A data licence is available. | [Terms](https://support.opensnow.com/legal/terms) | [Contact](https://support.opensnow.com/legal/partnerships) |
 | Lumiplan (Skiplan) | – | Runs the status systems of many resorts. Its terms allow personal use only. | [Terms](https://www.lumiplan.com/mentions-legales) | [Contact](https://www.lumiplan.com/) |
 
 ### Blocked by robots.txt, a firewall or a challenge
 
-37 mapped mountains.
+38 mapped mountains.
 
 | Provider | Mountains | Basis | Terms | Ask |
 | --- | --- | --- | --- | --- |
@@ -390,10 +394,11 @@ Checked 2026-12-30.
 | Mountain High | mountain-high | robots.txt disallows the whole website. | None found | [Contact](https://www.mthigh.com/) |
 | Pebble Creek | pebble-creek | Robots.txt disallows /umbraco/, which serves the trail conditions and snow report data. | None found | [Contact](https://pebblecreekskiarea.com/contact-us/) |
 | Soldier Mountain Ski Area | soldier-mountain | The site returned HTTP 403 for robots.txt. The reader cannot confirm access. | None found | [Contact](https://soldiermountain.com/) |
+| Snow King Mountain | snow-king-mountain | robots.txt allows the website, but it answers an identified program with a bot challenge. No report was read. | None found | [Contact](https://snowkingmountain.com/) |
 
 ### No feed that a program can read
 
-138 mapped mountains.
+143 mapped mountains.
 
 | Provider | Mountains | Basis | Terms | Ask |
 | --- | --- | --- | --- | --- |
@@ -542,5 +547,10 @@ Checked 2026-12-30.
 | Wolf Creek Ski Area | wolf-creek | The report gives a lift count and hike-to area openings. It does not identify individual open lifts or runs. Grooming alone cannot establish openings. | None found | [Contact](https://wolfcreekski.com/) |
 | Kelly Canyon Ski Resort | kelly-canyon | The snow report gives snow measurements and grooming without individual opening status. The terms limit use to personal, noncommercial purposes. | [Terms](https://kellycanyonresort.com/terms-and-conditions) | [Contact](https://kellycanyonresort.com/) |
 | Pomerelle Mountain Resort | pomerelle | The conditions page gives totals. The lift table lists scheduled hours and has empty status cells. Run icons mark difficulty. | None found | [Contact](https://www.pomerelle.com/contact) |
+| Wasatch Peaks Ranch | wasatch-peaks-ranch | Private club. No public status report was found, and its website closed the connection before it answered with robots.txt. | None found | [Contact](https://www.wasatchpeaksranch.com/) |
+| Silverton Mountain | silverton-mountain | The snow report page gives a forecast and road news, without an opening status for the lift or any run. | None found | [Contact](https://silvertonmountain.com/) |
+| Ski Cooper | ski-cooper | The daily report of lifts and runs exists only as pictures, without text that a program can read. | None found | [Contact](https://www.skicooper.com/contact-us/) |
+| Snowy Range Ski Area | snowy-range | The lift report explains “Open” as open for the season and has no date. On 30 December 2026 it listed the Virginian lift as open while the home page listed it as closed. | None found | [Contact](https://snowyrangeski.com/hours-and-directions/) |
+| Pine Creek Ski Area | pine-creek | The website gives planned lift hours and public days. Its conditions page still shows the end of last season. | None found | [Contact](https://www.pinecreekskiresort.com/contact-info) |
 
 <!-- coverage: end -->

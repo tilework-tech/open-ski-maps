@@ -7417,5 +7417,233 @@
     "night": false,
     "source": "https://www.grandtarghee.com/",
     "liveOps": true
+  },
+  {
+    "slug": "alta",
+    "name": "Alta Ski Area",
+    "state": "UT",
+    "region": "UT",
+    "center": [
+      -111.6245,
+      40.579
+    ],
+    "status": "live",
+    "vertical": 2526,
+    "trails": 138,
+    "lifts": 11,
+    "glades": true,
+    "backcountry": true,
+    "night": false,
+    "source": "https://www.alta.com/",
+    "liveOps": true
+  },
+  {
+    "slug": "solitude",
+    "name": "Solitude Mountain Resort",
+    "state": "UT",
+    "region": "UT",
+    "center": [
+      -111.6038,
+      40.6115
+    ],
+    "status": "live",
+    "vertical": 2474,
+    "trails": 83,
+    "lifts": 9,
+    "glades": true,
+    "backcountry": true,
+    "night": false,
+    "source": "https://www.solitudemountain.com/",
+    "liveOps": false
+  },
+  {
+    "slug": "brighton",
+    "name": "Brighton Resort",
+    "state": "UT",
+    "region": "UT",
+    "center": [
+      -111.58,
+      40.592
+    ],
+    "status": "live",
+    "vertical": 1716,
+    "trails": 89,
+    "lifts": 8,
+    "glades": true,
+    "backcountry": true,
+    "night": true,
+    "source": "https://www.brightonresort.com/",
+    "liveOps": true
+  },
+  {
+    "slug": "sundance",
+    "name": "Sundance Resort",
+    "state": "UT",
+    "region": "UT",
+    "center": [
+      -111.5884,
+      40.3798
+    ],
+    "status": "live",
+    "vertical": 2149,
+    "trails": 91,
+    "lifts": 10,
+    "glades": true,
+    "backcountry": true,
+    "night": true,
+    "source": "https://www.sundanceresort.com/",
+    "liveOps": true
+  },
+  {
+    "slug": "wasatch-peaks-ranch",
+    "name": "Wasatch Peaks Ranch",
+    "state": "UT",
+    "region": "UT",
+    "center": [
+      -111.8295,
+      41.0956
+    ],
+    "status": "live",
+    "vertical": 3678,
+    "trails": 58,
+    "lifts": 7,
+    "glades": true,
+    "backcountry": true,
+    "night": false,
+    "source": "https://www.openstreetmap.org",
+    "liveOps": false
+  },
+  {
+    "slug": "beaver-mountain",
+    "name": "Beaver Mountain",
+    "state": "UT",
+    "region": "UT",
+    "center": [
+      -111.5524,
+      41.9677
+    ],
+    "status": "live",
+    "vertical": 1604,
+    "trails": 54,
+    "lifts": 6,
+    "glades": true,
+    "backcountry": true,
+    "night": false,
+    "source": "https://www.skithebeav.com/",
+    "liveOps": true
+  },
+  {
+    "slug": "silverton-mountain",
+    "name": "Silverton Mountain",
+    "state": "CO",
+    "region": "CO",
+    "center": [
+      -107.6561,
+      37.8743
+    ],
+    "status": "live",
+    "vertical": 3186,
+    "trails": 54,
+    "lifts": 1,
+    "glades": true,
+    "backcountry": true,
+    "night": false,
+    "source": "https://silvertonmountain.com/",
+    "liveOps": false
+  },
+  {
+    "slug": "ski-cooper",
+    "name": "Ski Cooper",
+    "state": "CO",
+    "region": "CO",
+    "center": [
+      -106.2888,
+      39.3544
+    ],
+    "status": "live",
+    "vertical": 1161,
+    "trails": 63,
+    "lifts": 5,
+    "glades": true,
+    "backcountry": true,
+    "night": false,
+    "source": "https://www.skicooper.com/",
+    "liveOps": false
+  },
+  {
+    "slug": "granby-ranch",
+    "name": "Granby Ranch",
+    "state": "CO",
+    "region": "CO",
+    "center": [
+      -105.9027,
+      40.0422
+    ],
+    "status": "live",
+    "vertical": 840,
+    "trails": 40,
+    "lifts": 6,
+    "glades": true,
+    "backcountry": false,
+    "night": true,
+    "source": "https://granbyranch.com/",
+    "liveOps": true
+  },
+  {
+    "slug": "snow-king-mountain",
+    "name": "Snow King Mountain",
+    "state": "WY",
+    "region": "WY",
+    "center": [
+      -110.7601,
+      43.4657
+    ],
+    "status": "live",
+    "vertical": 1703,
+    "trails": 46,
+    "lifts": 9,
+    "glades": true,
+    "backcountry": true,
+    "night": false,
+    "source": "https://snowkingmountain.com/",
+    "liveOps": false
+  },
+  {
+    "slug": "snowy-range",
+    "name": "Snowy Range",
+    "state": "WY",
+    "region": "WY",
+    "center": [
+      -106.1781,
+      41.3376
+    ],
+    "status": "live",
+    "vertical": 873,
+    "trails": 36,
+    "lifts": 5,
+    "glades": false,
+    "backcountry": false,
+    "night": false,
+    "source": "https://snowyrangeski.com/",
+    "liveOps": false
+  },
+  {
+    "slug": "pine-creek",
+    "name": "Pine Creek Ski Area",
+    "state": "WY",
+    "region": "WY",
+    "center": [
+      -110.8232,
+      42.0958
+    ],
+    "status": "live",
+    "vertical": 1362,
+    "trails": 34,
+    "lifts": 2,
+    "glades": true,
+    "backcountry": true,
+    "night": false,
+    "source": "https://www.pinecreekskiresort.com/",
+    "liveOps": false
   }
 ]

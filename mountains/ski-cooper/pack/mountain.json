@@ -1,0 +1,260 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "ski-cooper-colorado",
+  "slug": "ski-cooper",
+  "name": "Ski Cooper",
+  "region": "Rocky Mountains",
+  "state": "Colorado",
+  "country": "US",
+  "website": "https://www.skicooper.com/",
+  "center": [
+    39.3544,
+    -106.2888
+  ],
+  "bounds": [
+    -106.32361,
+    39.32738,
+    -106.25399,
+    39.38142
+  ],
+  "timezone": "America/Denver",
+  "projection": {
+    "origin": [
+      39.3544,
+      -106.2888
+    ],
+    "metersPerDegree": [
+      111023.3,
+      86192.7
+    ]
+  },
+  "radius_m": 3000,
+  "elevation": {
+    "summit_m": 3580,
+    "base_m": 3226
+  },
+  "stats": {
+    "lifts": 5,
+    "trails": 63,
+    "vertical_m": 354,
+    "trailLength_km": 38.1,
+    "easy": 12,
+    "intermediate": 18,
+    "advanced": 18,
+    "expert": 15,
+    "glades": 3,
+    "lit": 0,
+    "longestRun_m": 1809
+  },
+  "nightSkiing": {
+    "available": null
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 601,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 1536,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 0.9994
+    },
+    "navigation": {
+      "file": "navigation.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2
+    }
+  },
+  "areas": [
+    {
+      "name": "Cooper Hill",
+      "point": [
+        421,
+        582
+      ]
+    },
+    {
+      "name": "Ski Cooper Lodge",
+      "point": [
+        -1062,
+        -646
+      ]
+    },
+    {
+      "name": "Buckeye Platter",
+      "point": [
+        72,
+        -340
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Ski Cooper",
+      "icon": "peak",
+      "target": [
+        300,
+        -110
+      ],
+      "elevation_m": 3445,
+      "eye": [
+        -1320,
+        770,
+        -2105
+      ],
+      "width_m": 2162
+    },
+    {
+      "name": "Tennessee Pass Nordic Center",
+      "icon": "camera",
+      "target": [
+        -1104,
+        -493
+      ],
+      "eye": [
+        -611,
+        520,
+        -974
+      ],
+      "labels": [
+        "462175498",
+        "153859387",
+        "258663199",
+        "258663200"
+      ],
+      "readout": [
+        -1200,
+        -645
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        1400,
+        800
+      ],
+      "eye": [
+        -1399,
+        900,
+        -540
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        1,
+        3
+      ],
+      "eye": [
+        0,
+        3605,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 2343
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        39.34982,
+        -106.2841
+      ],
+      "elevation_m": 3580
+    },
+    "base": {
+      "coordinates": [
+        39.35964,
+        -106.30163
+      ],
+      "elevation_m": 3226
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/PUB/41,118/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KLXV/observations?limit=240",
+      "label": "NWS PUB and Leadville, Lake County Airport"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS · USGS 3DEP, GMTED2010 and SRTM",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "Public domain (USGS)"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS PUB and Leadville, Lake County Airport",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-31T00:24:06.356Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-30T23:57:22Z",
+    "elevation": [
+      "CO_SanLuisJuanMiguel_2020_D20 68%",
+      "CO_Central_Western_2016 32%",
+      "USGS 1/3 arc-second 0%"
+    ],
+    "warnings": []
+  },
+  "backcountry": {
+    "available": true,
+    "because": [
+      "a continuous slope of 376 m and 93 ha off the runs"
+    ]
+  },
+  "files": {
+    "weather": "weather.json",
+    "navigation": "navigation.json"
+  }
+}

@@ -3,7 +3,7 @@
 This covers the map packs. The GeoJSON contribution layers use the repository's MIT license.
 
 - `*/pack/trails.json`, `lifts.json`, `backcountry.json`, `lodges.json`, `streams.json` and `roads.json` contain information from [OpenStreetMap](https://www.openstreetmap.org/copyright) and are available under the [Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/).
-- Computed ski lines and cut-back lines in `*/pack/navigation.json` and any `*/ski-line-exclusions.json` use OpenStreetMap data and remain under ODbL 1.0.
+- Computed ski lines and cut-back lines in `*/pack/navigation.json` use OpenStreetMap data and remain under ODbL 1.0. Each outline in `*/ski-line-exclusions.json` names its own source and license: OpenStreetMap under ODbL 1.0, or a dataset of a U.S. government agency (public domain).
 - Some buildings in `lodges.json` come from other sources. Each keeps its own license, and the map's credits name it:
   - Microsoft Building Footprints, ODbL 1.0, or CDLA Permissive 2.0 where the map says so.
   - FEMA USA Structures. The maps that use the ArcGIS edition take it under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

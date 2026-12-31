@@ -1,0 +1,123 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Alta Ski Area",
+  "slug": "alta",
+  "region": "Rocky Mountains",
+  "state": "Utah",
+  "country": "US",
+  "center": [
+    40.579,
+    -111.6245
+  ],
+  "skipLidar": [
+    "NV_USFSR4_D23"
+  ],
+  "weather": {
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/SLC/108,166/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KHCR/observations?limit=240",
+      "label": "NWS SLC and Heber Valley Airport"
+    }
+  },
+  "website": "https://www.alta.com/",
+  "lifts": {
+    "1374872808": {
+      "detachable": true
+    }
+  },
+  "trails": {
+    "977024755": {
+      "name": "Condo & Bypass Road Parking Access"
+    },
+    "1593716580": null
+  },
+  "lodges": {
+    "328606382": {
+      "name": "Alf's Restaurant",
+      "description": "On the Albion side of the mountain.",
+      "url": "https://www.alta.com/stories/alta-dining-guide"
+    },
+    "951274606": null
+  },
+  "backcountry": {
+    "10133310": {
+      "accessLabel": "Summer Road · Check Alta’s uphill status"
+    },
+    "1080413374": {
+      "accessLabel": "Hike-to route in the ski area · Check with patrol"
+    },
+    "1335849269": {
+      "accessLabel": "Hike-to route in the ski area · Check with patrol"
+    },
+    "1335849270": {
+      "accessLabel": "Hike-to route in the ski area · Check with patrol"
+    },
+    "1598089997": {
+      "accessLabel": "Hike-to route in the ski area · Check with patrol"
+    },
+    "1336684444": {
+      "accessLabel": "Hike-to route in the ski area · Check with patrol"
+    },
+    "1335849282": {
+      "accessLabel": "Snowbird · Check openings with its patrol"
+    },
+    "1336684442": {
+      "accessLabel": "Snowbird · Check openings with its patrol"
+    },
+    "1336684443": {
+      "accessLabel": "Snowbird · Check openings with its patrol"
+    },
+    "1456991700": {
+      "accessLabel": "Leaves Snowbird · Unpatrolled beyond the boundary"
+    },
+    "1441976983": {
+      "accessLabel": "Solitude · Check its uphill policy"
+    }
+  },
+  "areas": [
+    {
+      "name": "Wildcat Base",
+      "coordinates": [
+        40.58885,
+        -111.6384
+      ]
+    },
+    {
+      "name": "Albion Base",
+      "coordinates": [
+        40.5908,
+        -111.6282
+      ]
+    },
+    {
+      "name": "Collins",
+      "coordinates": [
+        40.5745,
+        -111.633
+      ]
+    },
+    {
+      "name": "Sugarloaf",
+      "coordinates": [
+        40.567,
+        -111.63
+      ]
+    },
+    {
+      "name": "Supreme",
+      "coordinates": [
+        40.5734,
+        -111.605
+      ]
+    }
+  ],
+  "places": {
+    "Watson Shelter": {
+      "coordinates": [
+        40.5807,
+        -111.6373
+      ],
+      "kind": "food"
+    }
+  }
+}

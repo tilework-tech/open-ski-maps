@@ -1,0 +1,263 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "wasatch-peaks-ranch-utah",
+  "slug": "wasatch-peaks-ranch",
+  "name": "Wasatch Peaks Ranch",
+  "region": "Rocky Mountains",
+  "state": "Utah",
+  "country": "US",
+  "center": [
+    41.0956,
+    -111.8295
+  ],
+  "bounds": [
+    -111.87116,
+    41.06408,
+    -111.78784,
+    41.12712
+  ],
+  "timezone": "America/Denver",
+  "projection": {
+    "origin": [
+      41.0956,
+      -111.8295
+    ],
+    "metersPerDegree": [
+      111056.9,
+      84013.6
+    ]
+  },
+  "radius_m": 3500,
+  "elevation": {
+    "summit_m": 2901,
+    "base_m": 1780
+  },
+  "stats": {
+    "lifts": 7,
+    "trails": 58,
+    "vertical_m": 1121,
+    "trailLength_km": 47.4,
+    "easy": 3,
+    "intermediate": 18,
+    "advanced": 31,
+    "expert": 6,
+    "glades": 0,
+    "lit": 0,
+    "longestRun_m": 4029
+  },
+  "nightSkiing": {
+    "available": null
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 701,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 1792,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 701,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 1
+    }
+  },
+  "areas": [
+    {
+      "name": "Oak Lodge",
+      "point": [
+        1116,
+        -486
+      ]
+    },
+    {
+      "name": "Diamond Peak",
+      "point": [
+        -1236,
+        300
+      ]
+    },
+    {
+      "name": "South Pointe",
+      "point": [
+        -386,
+        1394
+      ]
+    },
+    {
+      "name": "The Ridge Lift",
+      "point": [
+        -1890,
+        -94
+      ]
+    },
+    {
+      "name": "Lift 10",
+      "point": [
+        934,
+        695
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Wasatch Peaks Ranch",
+      "icon": "peak",
+      "target": [
+        -98,
+        54
+      ],
+      "elevation_m": 2475,
+      "eye": [
+        3163,
+        996,
+        -569
+      ],
+      "width_m": 3367
+    },
+    {
+      "name": "Oak Lodge",
+      "icon": "camera",
+      "target": [
+        939,
+        -454
+      ],
+      "eye": [
+        1132,
+        520,
+        -204
+      ],
+      "labels": [
+        "1117642528",
+        "900877548",
+        "1117506372"
+      ],
+      "readout": [
+        1116,
+        -486
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        -1700,
+        900
+      ],
+      "eye": [
+        1494,
+        900,
+        130
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        2,
+        3
+      ],
+      "eye": [
+        0,
+        5613,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 3648
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        41.09694,
+        -111.85189
+      ],
+      "elevation_m": 2901
+    },
+    "base": {
+      "coordinates": [
+        41.09838,
+        -111.8061
+      ],
+      "elevation_m": 1780
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/SLC/104,190/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KOGD/observations?limit=240",
+      "label": "NWS SLC and Ogden-Hinckley Airport"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS · USGS 3DEP, GMTED2010 and SRTM",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "Public domain (USGS)"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS SLC and Ogden-Hinckley Airport",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-30T23:50:17.280Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-30T22:36:22Z",
+    "elevation": [
+      "UT_StatewideNCentral_2020_A20 100%"
+    ],
+    "warnings": []
+  },
+  "backcountry": {
+    "available": true,
+    "because": [
+      "a continuous slope of 1155 m and 598 ha off the runs"
+    ]
+  },
+  "files": {
+    "weather": "weather.json"
+  }
+}

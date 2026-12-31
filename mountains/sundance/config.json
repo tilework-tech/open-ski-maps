@@ -1,0 +1,53 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Sundance Resort",
+  "slug": "sundance",
+  "region": "Rocky Mountains",
+  "state": "Utah",
+  "country": "US",
+  "center": [40.3798, -111.5884],
+  "website": "https://www.sundanceresort.com/",
+  "lifts": {
+    "1117238059": {
+      "name": "Magic Carpet 1"
+    },
+    "1117238057": {
+      "name": "Magic Carpet 2"
+    },
+    "1117238058": {
+      "name": "Magic Carpet 3"
+    }
+  },
+  "trails": {
+    "1113196975": {
+      "park": true
+    },
+    "48664541": {
+      "name": "Bearclaw"
+    },
+    "48838913": {
+      "name": "Bearclaw"
+    },
+    "48838917": {
+      "name": "Cassidy's Traverse"
+    }
+  },
+  "areas": [
+    {
+      "name": "Base",
+      "coordinates": [40.3925, -111.579]
+    },
+    {
+      "name": "Bearclaw Cabin",
+      "place": "Bear Claw"
+    },
+    {
+      "name": "Jake’s",
+      "coordinates": [40.383, -111.579]
+    },
+    {
+      "name": "Electric Horseman",
+      "coordinates": [40.3722, -111.5875]
+    }
+  ]
+}
