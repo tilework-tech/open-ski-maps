@@ -1,0 +1,14 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Monarch Mountain",
+  "slug": "monarch-mountain",
+  "region": "Rocky Mountains",
+  "state": "Colorado",
+  "country": "US",
+  "center": [
+    38.514,
+    -106.3427
+  ],
+  "website": "https://skimonarch.com/",
+  "reviewedRoutesOnly": true
+}
