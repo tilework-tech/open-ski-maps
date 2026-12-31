@@ -51,3 +51,33 @@ function screens() {
     [390, 844, 53],
   ].map(([w, h, fov]) => new PerspectiveCamera(fov, w / h, 4, 34000));
 }
+test("the ground never hides a lift station from its own view", () => {
+  const lift = {
+    type: "lift",
+    path: [
+      [5, 0],
+      [800, 0],
+    ],
+  };
+  const grounds = {
+    // The lift climbs one side from the creek, and the other side is as steep.
+    "a narrow valley": (x) => 1000 + Math.abs(x) * 0.9,
+    // A spur stands between the station and the eye.
+    "a spur": (x) =>
+      1000 + Math.max(0, x) * 0.4 + 45 * Math.exp(-(((x + 60) / 18) ** 2)),
+  };
+  for (const [place, ground] of Object.entries(grounds))
+    for (const aspect of [390 / 844, 1440 / 900])
+      for (const action of ["Bottom", "Top"]) {
+        const cam = new PerspectiveCamera(43, aspect),
+          [target, eye] = frameFeature(lift, action, ground, cam);
+        for (let t = 0.2; t <= 1; t += 0.05) {
+          const at = target.clone().lerp(eye, t);
+          assert.ok(
+            at.y > ground(at.x),
+            `${place}, ${action} at ${aspect.toFixed(2)}: ${t.toFixed(2)}`,
+          );
+        }
+        assert.ok(eye.y - ground(eye.x) >= 25, place + ", " + action);
+      }
+});
