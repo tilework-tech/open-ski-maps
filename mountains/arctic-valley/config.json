@@ -8,6 +8,7 @@
   "center": [61.25, -149.5215],
   "timezone": "America/Anchorage",
   "website": "https://arcticvalley.org/",
+  "liftAccessOnly": true,
   "usgsSurveys": ["Anchorage_Lidar/AK_Anchorage_2015"],
   "lifts": {
     "257385602": {

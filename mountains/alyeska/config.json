@@ -8,6 +8,7 @@
   "center": [60.9623, -149.0859],
   "timezone": "America/Anchorage",
   "website": "https://www.alyeskaresort.com/",
+  "liftAccessOnly": true,
   "bbox": [-149.1145, 60.945, -149.05, 60.98],
   "usgsSurveys": ["Anchorage_Lidar/AK_Anchorage_2015"],
   "nightSkiing": {

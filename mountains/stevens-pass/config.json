@@ -8,6 +8,7 @@
   "center": [47.7353, -121.0886],
   "timezone": "America/Los_Angeles",
   "website": "https://www.stevenspass.com/",
+  "liftAccessOnly": true,
   "weather": {
     "nws": {
       "forecast": "https://api.weather.gov/gridpoints/SEW/165,66/forecast/hourly",
