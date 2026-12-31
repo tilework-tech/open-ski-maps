@@ -5,6 +5,7 @@
   "region": "Coast Mountains",
   "state": "British Columbia",
   "country": "CA",
+  "liftAccessOnly": true,
   "center": [
     49.392,
     -123.1917

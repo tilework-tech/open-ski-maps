@@ -5,6 +5,7 @@
   "region": "Vancouver Island",
   "state": "British Columbia",
   "country": "CA",
+  "liftAccessOnly": true,
   "center": [
     49.7508,
     -125.2982

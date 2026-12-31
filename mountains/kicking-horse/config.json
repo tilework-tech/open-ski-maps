@@ -5,6 +5,7 @@
   "region": "Kootenay Rockies",
   "state": "British Columbia",
   "country": "CA",
+  "liftAccessOnly": true,
   "center": [
     51.2849,
     -117.0716

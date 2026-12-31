@@ -23,3 +23,12 @@ No open 1 m lidar covers this map. [NRCan MRDEM-30](https://open.canada.ca/data/
 ## Live status
 
 None. The status page loads a public file, but its host answers for robots.txt with a web page, so its rules are unknown.
+
+## Ski lines
+
+Refreshed on 2026-12-31. [ski-line-exclusions.json](ski-line-exclusions.json) keeps the 18 computed ski lines off the ground described here. No line crosses it. Hike zones and cut-back lines still show it.
+
+- **Closures:** The whole map is national park. Review limits cover the three permanently closed areas on the [front](https://www.skilouise.com/wp-content/uploads/2025/12/llsr-front-side-and-larch-trail-map-25-26-v1.jpg) and [back](https://www.skilouise.com/wp-content/uploads/2025/12/llsr-backside-trail-map-25-26-v1.jpg) maps. Another closes the ground outside and west of the ski area, because the [site guidelines](https://pcweb2.azureedge.net/-/media/pn-np/ab/banff/wet4/pdf/pdf/2015-llsa_sg-final.pdf) discourage descents into the Whitehorn Wildlife Corridor.
+- **Other mapped ground:** from OpenStreetMap, 2 cliffs, 3 industrial areas, major roads with 55 m on each side and railways with 30 m on each side.
+- **Uphill travel:** The [resort’s FAQ](https://www.skilouise.com/faq/) allows no uphill traffic. The config therefore sets `liftAccessOnly`, so no line needs a climb.
+- **Not verified:** Review limits are drawn by hand from artistic trail maps or resort rules, so their edges are approximate. The map has no lidar and no cliff flags. A line avoids a cliff only if OpenStreetMap maps it or the coarse model is too steep there. Temporary closures and leases are not included. Nobody has checked the lines on the ground, and they give no right of access.

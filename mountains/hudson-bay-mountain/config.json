@@ -5,6 +5,7 @@
   "region": "Northern British Columbia",
   "state": "British Columbia",
   "country": "CA",
+  "liftAccessOnly": true,
   "center": [
     54.7764,
     -127.2403

@@ -1,0 +1,428 @@
+[
+  {
+    "source": "© OpenStreetMap contributors · https://www.openstreetmap.org/way/1482431927",
+    "license": "ODbL-1.0",
+    "landuse": "closed avalanche terrain",
+    "coordinates": [[51.276573, -117.065361], [51.277472, -117.065524], [51.278007, -117.065772], [51.278495, -117.066199], [51.279001, -117.066113], [51.279263, -117.067231], [51.277941, -117.067604], [51.276783, -117.067773], [51.276475, -117.067706], [51.276261, -117.066726], [51.276209, -117.066146], [51.276573, -117.065361]]
+  },
+  {
+    "source": "© OpenStreetMap contributors · https://www.openstreetmap.org/way/316623706",
+    "license": "ODbL-1.0",
+    "landuse": "bear refuge",
+    "coordinates": [[51.292283, -117.057124], [51.29199, -117.057619], [51.291432, -117.05838], [51.290985, -117.059694], [51.290757, -117.060171], [51.290292, -117.059958], [51.290128, -117.059824], [51.289791, -117.058983], [51.289561, -117.058868], [51.28918, -117.059286], [51.288929, -117.059109], [51.289284, -117.058517], [51.289543, -117.057947], [51.289904, -117.057081], [51.290103, -117.056384], [51.290267, -117.056198], [51.290326, -117.056246], [51.290596, -117.055498], [51.29063, -117.055484], [51.291177, -117.05589], [51.291621, -117.056274], [51.292073, -117.056742], [51.292283, -117.057124]]
+  },
+  {
+    "source": "Open Ski Maps review limit in the map frame for https://www.openstreetmap.org/way/476843455 (© OpenStreetMap contributors). See sources.md.",
+    "license": "ODbL-1.0",
+    "landuse": "access review limit",
+    "coordinates": [[51.271417, -117.06687], [51.268272, -117.06687], [51.268272, -117.0587], [51.271417, -117.0587], [51.271417, -117.06687]]
+  },
+  {
+    "source": "Open Ski Maps review limit in the map frame for https://www.openstreetmap.org/way/476843455 (© OpenStreetMap contributors). See sources.md.",
+    "license": "ODbL-1.0",
+    "landuse": "access review limit",
+    "coordinates": [[51.279867, -117.070167], [51.273665, -117.070167], [51.273665, -117.06472], [51.279867, -117.06472], [51.279867, -117.070167]]
+  },
+  {
+    "source": "Open Ski Maps review limit in the map frame for https://www.openstreetmap.org/way/476843455 (© OpenStreetMap contributors). See sources.md.",
+    "license": "ODbL-1.0",
+    "landuse": "access review limit",
+    "coordinates": [[51.28454, -117.1017], [51.279867, -117.1017], [51.279867, -117.09525], [51.28454, -117.09525], [51.28454, -117.1017]]
+  },
+  {
+    "source": "Open Ski Maps review limit in the map frame for https://www.openstreetmap.org/way/476843455 (© OpenStreetMap contributors). See sources.md.",
+    "license": "ODbL-1.0",
+    "landuse": "access review limit",
+    "coordinates": [[51.287597, -117.07762], [51.283552, -117.07762], [51.283552, -117.07246], [51.287597, -117.07246], [51.287597, -117.07762]]
+  },
+  {
+    "source": "Open Ski Maps review limit in the map frame for https://www.openstreetmap.org/way/476843455 (© OpenStreetMap contributors). See sources.md.",
+    "license": "ODbL-1.0",
+    "landuse": "access review limit",
+    "coordinates": [[51.276271, -117.082493], [51.274114, -117.082493], [51.274114, -117.07848], [51.276271, -117.07848], [51.276271, -117.082493]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[51.304135, -117.054113], [51.299102, -117.054113], [51.299102, -117.055547], [51.304135, -117.055547], [51.304135, -117.054113]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[51.303955, -117.055547], [51.299102, -117.055547], [51.299102, -117.056407], [51.303955, -117.056407], [51.303955, -117.055547]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[51.303955, -117.053827], [51.298383, -117.053827], [51.298383, -117.054113], [51.303955, -117.054113], [51.303955, -117.053827]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[51.303776, -117.056407], [51.299281, -117.056407], [51.299281, -117.05698], [51.303776, -117.05698], [51.303776, -117.056407]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[51.303596, -117.05698], [51.3, -117.05698], [51.3, -117.05784], [51.303596, -117.05784], [51.303596, -117.05698]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[51.303416, -117.05784], [51.30018, -117.05784], [51.30018, -117.058413], [51.303416, -117.058413], [51.303416, -117.05784]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[51.303236, -117.058413], [51.300899, -117.058413], [51.300899, -117.058987], [51.303236, -117.058987], [51.303236, -117.058413]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[51.303057, -117.058987], [51.300899, -117.058987], [51.300899, -117.059847], [51.303057, -117.059847], [51.303057, -117.058987]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[51.303057, -117.05354], [51.298383, -117.05354], [51.298383, -117.053827], [51.303057, -117.053827], [51.303057, -117.05354]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[51.302877, -117.059847], [51.301259, -117.059847], [51.301259, -117.06042], [51.302877, -117.06042], [51.302877, -117.059847]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[51.302697, -117.06042], [51.301798, -117.06042], [51.301798, -117.060993], [51.302697, -117.060993], [51.302697, -117.06042]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[51.302517, -117.060993], [51.302158, -117.060993], [51.302158, -117.06128], [51.302517, -117.06128], [51.302517, -117.060993]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[51.301978, -117.05182], [51.298383, -117.05182], [51.298383, -117.05354], [51.301978, -117.05354], [51.301978, -117.05182]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[51.301798, -117.06042], [51.301618, -117.06042], [51.301618, -117.060707], [51.301798, -117.060707], [51.301798, -117.06042]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[51.301798, -117.051533], [51.298562, -117.051533], [51.298562, -117.05182], [51.301798, -117.05182], [51.301798, -117.051533]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[51.301618, -117.051247], [51.298562, -117.051247], [51.298562, -117.051533], [51.301618, -117.051533], [51.301618, -117.051247]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[51.301439, -117.05096], [51.298742, -117.05096], [51.298742, -117.051247], [51.301439, -117.051247], [51.301439, -117.05096]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[51.301259, -117.059847], [51.301079, -117.059847], [51.301079, -117.060133], [51.301259, -117.060133], [51.301259, -117.059847]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[51.301079, -117.050673], [51.298742, -117.050673], [51.298742, -117.05096], [51.301079, -117.05096], [51.301079, -117.050673]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[51.300899, -117.050387], [51.298742, -117.050387], [51.298742, -117.050673], [51.300899, -117.050673], [51.300899, -117.050387]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[51.30018, -117.05784], [51.3, -117.05784], [51.3, -117.058127], [51.30018, -117.058127], [51.30018, -117.05784]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[51.3, -117.05698], [51.299641, -117.05698], [51.299641, -117.057553], [51.3, -117.057553], [51.3, -117.05698]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[51.299641, -117.05698], [51.299461, -117.05698], [51.299461, -117.057267], [51.299641, -117.057267], [51.299641, -117.05698]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[51.299281, -117.056407], [51.299102, -117.056407], [51.299102, -117.056693], [51.299281, -117.056693], [51.299281, -117.056407]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[51.299281, -117.0501], [51.298742, -117.0501], [51.298742, -117.050387], [51.299281, -117.050387], [51.299281, -117.0501]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[51.299102, -117.054113], [51.298922, -117.054113], [51.298922, -117.05526], [51.299102, -117.05526], [51.299102, -117.054113]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[51.299102, -117.049813], [51.298742, -117.049813], [51.298742, -117.0501], [51.299102, -117.0501], [51.299102, -117.049813]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[51.298922, -117.054113], [51.298742, -117.054113], [51.298742, -117.054973], [51.298922, -117.054973], [51.298922, -117.054113]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[51.298742, -117.054113], [51.298562, -117.054113], [51.298562, -117.054687], [51.298742, -117.054687], [51.298742, -117.054113]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[51.298383, -117.046086], [51.298203, -117.046086], [51.298203, -117.04666], [51.298383, -117.04666], [51.298383, -117.046086]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[51.298203, -117.045226], [51.298023, -117.045226], [51.298023, -117.046086], [51.298203, -117.046086], [51.298203, -117.045226]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[51.298023, -117.04494], [51.297843, -117.04494], [51.297843, -117.045513], [51.298023, -117.045513], [51.298023, -117.04494]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[51.297843, -117.044653], [51.297663, -117.044653], [51.297663, -117.04494], [51.297843, -117.04494], [51.297843, -117.044653]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[51.297663, -117.044366], [51.297484, -117.044366], [51.297484, -117.044653], [51.297663, -117.044653], [51.297663, -117.044366]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[51.297484, -117.04408], [51.297124, -117.04408], [51.297124, -117.044366], [51.297484, -117.044366], [51.297484, -117.04408]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[51.297124, -117.044653], [51.293709, -117.044653], [51.293709, -117.045226], [51.297124, -117.045226], [51.297124, -117.044653]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[51.296944, -117.045226], [51.296225, -117.045226], [51.296225, -117.046086], [51.296944, -117.046086], [51.296944, -117.045226]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[51.296765, -117.046086], [51.296585, -117.046086], [51.296585, -117.04666], [51.296765, -117.04666], [51.296765, -117.046086]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[51.296585, -117.046086], [51.296405, -117.046086], [51.296405, -117.046373], [51.296585, -117.046373], [51.296585, -117.046086]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[51.296585, -117.04408], [51.295686, -117.04408], [51.295686, -117.044653], [51.296585, -117.044653], [51.296585, -117.04408]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[51.296405, -117.043793], [51.296046, -117.043793], [51.296046, -117.04408], [51.296405, -117.04408], [51.296405, -117.043793]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[51.296225, -117.045226], [51.295866, -117.045226], [51.295866, -117.0458], [51.296225, -117.0458], [51.296225, -117.045226]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[51.295866, -117.045226], [51.293349, -117.045226], [51.293349, -117.045513], [51.295866, -117.045513], [51.295866, -117.045226]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[51.295327, -117.046373], [51.294967, -117.046373], [51.294967, -117.046946], [51.295327, -117.046946], [51.295327, -117.046373]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[51.295327, -117.045513], [51.293709, -117.045513], [51.293709, -117.046086], [51.295327, -117.046086], [51.295327, -117.045513]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[51.295147, -117.046086], [51.293709, -117.046086], [51.293709, -117.046373], [51.295147, -117.046373], [51.295147, -117.046086]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[51.295147, -117.044366], [51.293709, -117.044366], [51.293709, -117.044653], [51.295147, -117.044653], [51.295147, -117.044366]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[51.294967, -117.046373], [51.294248, -117.046373], [51.294248, -117.04666], [51.294967, -117.04666], [51.294967, -117.046373]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[51.294787, -117.04408], [51.293709, -117.04408], [51.293709, -117.044366], [51.294787, -117.044366], [51.294787, -117.04408]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[51.294428, -117.042646], [51.291731, -117.042646], [51.291731, -117.04408], [51.294428, -117.04408], [51.294428, -117.042646]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[51.294248, -117.04236], [51.291731, -117.04236], [51.291731, -117.042646], [51.294248, -117.042646], [51.294248, -117.04236]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[51.294068, -117.042073], [51.291911, -117.042073], [51.291911, -117.04236], [51.294068, -117.04236], [51.294068, -117.042073]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[51.293888, -117.041786], [51.291911, -117.041786], [51.291911, -117.042073], [51.293888, -117.042073], [51.293888, -117.041786]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[51.293709, -117.045513], [51.293529, -117.045513], [51.293529, -117.0458], [51.293709, -117.0458], [51.293709, -117.045513]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[51.293709, -117.04494], [51.293529, -117.04494], [51.293529, -117.045226], [51.293709, -117.045226], [51.293709, -117.04494]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[51.293709, -117.0415], [51.292091, -117.0415], [51.292091, -117.041786], [51.293709, -117.041786], [51.293709, -117.0415]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[51.293169, -117.041213], [51.29227, -117.041213], [51.29227, -117.0415], [51.293169, -117.0415], [51.293169, -117.041213]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[51.29299, -117.04408], [51.291731, -117.04408], [51.291731, -117.044366], [51.29299, -117.044366], [51.29299, -117.04408]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[51.29281, -117.0458], [51.29227, -117.0458], [51.29227, -117.046086], [51.29281, -117.046086], [51.29281, -117.0458]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[51.29281, -117.044366], [51.292091, -117.044366], [51.292091, -117.04494], [51.29281, -117.04494], [51.29281, -117.044366]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[51.29263, -117.04494], [51.29227, -117.04494], [51.29227, -117.0458], [51.29263, -117.0458], [51.29263, -117.04494]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[51.29245, -117.046086], [51.29227, -117.046086], [51.29227, -117.046373], [51.29245, -117.046373], [51.29245, -117.046086]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[51.292091, -117.044366], [51.291911, -117.044366], [51.291911, -117.044653], [51.292091, -117.044653], [51.292091, -117.044366]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[51.291731, -117.04322], [51.291551, -117.04322], [51.291551, -117.043506], [51.291731, -117.043506], [51.291731, -117.04322]]
+  }
+]

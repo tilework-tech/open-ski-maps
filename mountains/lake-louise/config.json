@@ -5,6 +5,7 @@
   "region": "Canadian Rockies",
   "state": "Alberta",
   "country": "CA",
+  "liftAccessOnly": true,
   "center": [
     51.4555,
     -116.1325

@@ -5,6 +5,7 @@
   "region": "Thompson Okanagan",
   "state": "British Columbia",
   "country": "CA",
+  "liftAccessOnly": true,
   "center": [
     50.3689,
     -119.0452
