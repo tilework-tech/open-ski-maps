@@ -800,6 +800,7 @@ export const sources = [
         rows: ".lifts-trails .node--type-lift.season-winter",
         name: ".title button",
         status: ".status",
+        hours: ".field--name-field-hours",
       },
       {
         kind: "trail",

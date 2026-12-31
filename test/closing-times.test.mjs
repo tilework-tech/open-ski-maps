@@ -641,6 +641,19 @@ for (const [slug, text, expected, extra] of [
     },
   ],
   [
+    "grand-targhee",
+    `<div class="lifts-trails">${[
+      ["Shoshone", "Open"],
+      ["Blackfoot", "Closed"],
+    ]
+      .map(
+        ([name, status]) =>
+          `<article class="node--type-lift season-winter"><div class="title"><button>${name}</button></div><div class="detail"><div class="field--name-field-hours"> 9:00am - 3:30pm </div></div><div class="status"> ${status} </div></article>`,
+      )
+      .join("")}</div>`,
+    { Shoshone: "15:30", Blackfoot: "closed" },
+  ],
+  [
     "sasquatch",
     JSON.stringify({
       status_updated: "2026-12-30 08:00:00",
