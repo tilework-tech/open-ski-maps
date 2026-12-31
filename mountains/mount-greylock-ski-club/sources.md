@@ -23,7 +23,7 @@ USGS 3DEP 1 m lidar, 4 tiles: MA_Western_B24.
 
 Checked on 2026-12-31.
 
-- `ski-line-exclusions.json` (ODbL) holds the land that is neither inside the [ski area](https://www.openstreetmap.org/way/29785325) nor public. It is stored as rectangles of 20 m cells. Public land comes from [PAD-US 4.1](https://doi.org/10.5066/P96WBCHS) of the U.S. Geological Survey, public domain. 40 m around the mapped runs and lifts stays open. The file also holds each closure below that lies on open ground.
+- `ski-line-exclusions.json` (ODbL) holds the land that is neither inside the [ski area](https://www.openstreetmap.org/way/29785325) nor public. It is stored as rectangles of 20 m cells. Public land comes from [PAD-US 4.1](https://doi.org/10.5066/P96WBCHS) of the U.S. Geological Survey, public domain. Ground within 11 m of a mapped run or lift always stays open. The file also holds each closure below that lies on open ground.
 - The search finds no line that meets its rules, so the map has no **Ski lines** button. The 11 lines published before began partway up the mountain, without a way there from the club.
 - Water supply land of Adams, Cheshire and North Adams stays out, because its [public access](https://arcgisserver.digital.mass.gov/arcgisserver/rest/services/AGOL/openspace/FeatureServer/0) is unknown for much of it.
 - Closures: the quarry, landfill, industrial, military, reservoir and closed areas and the cliffs in OpenStreetMap (ODbL), [Superfund boundaries](https://www.epa.gov/superfund/superfund-data-and-reports) from EPA and [mine features](https://doi.org/10.5066/F78W3CHG) from USGS (80 m around each point), both public domain. No line crosses one.

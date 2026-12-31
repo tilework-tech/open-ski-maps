@@ -26,7 +26,7 @@ Weather points are Stark’s Nest and Basebox. [Open-Meteo](https://open-meteo.c
 
 Checked on 2026-12-31.
 
-- The [woods policy](https://www.madriverglen.com/woods-skiing-policy/) says not to leave the ski area boundary. `ski-line-exclusions.json` (ODbL) therefore holds everything outside the [ski area](https://www.openstreetmap.org/way/1094318196), as rectangles of 20 m cells. 40 m around the mapped runs and lifts stays open.
+- The [woods policy](https://www.madriverglen.com/woods-skiing-policy/) says not to leave the ski area boundary. `ski-line-exclusions.json` (ODbL) therefore holds everything outside the [ski area](https://www.openstreetmap.org/way/1094318196), as rectangles of 20 m cells. Ground within 11 m of a mapped run or lift always stays open.
 - All 2 computed ski lines stay inside the ski area and off the closures listed below.
 - The cooperative [bought land around the ski area](https://www.madriverglen.com/20th_land_acquisition/) in 2026. OpenStreetMap does not include it yet, and the policy has not changed, so it stays out.
 - Closures: the quarry, landfill, industrial, military, reservoir and closed areas and the cliffs in OpenStreetMap (ODbL), [Superfund boundaries](https://www.epa.gov/superfund/superfund-data-and-reports) from EPA and [mine features](https://doi.org/10.5066/F78W3CHG) from USGS (80 m around each point), both public domain. No line crosses one.
