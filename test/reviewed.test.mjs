@@ -38,6 +38,12 @@ const counts = [
   ["purgatory", 112, 12, 0, 0, 1],
   ["eldora", 66, 10, 0, 0, 1],
   ["monarch-mountain", 79, 9, 0, 0, 1],
+  ["montana-snowbowl", 64, 6, 0, 33, 1],
+  ["red-lodge-mountain", 64, 7, 0, 12, 1],
+  ["great-divide", 127, 6, 0, 70, 1],
+  ["showdown", 40, 4, 0, 34, 0],
+  ["turner-mountain", 29, 1, 0, 64, 1],
+  ["blacktail-mountain", 23, 4, 0, 35, 1],
   ["hudson-bay-mountain", 44, 4, 0, 42, 1],
   ["powder-king", 40, 3, 0, 10, 1],
   ["troll-resort", 38, 5, 0, 2, 1],
@@ -415,6 +421,7 @@ const counts = [
 ];
 // Lifts whose model says something about the place.
 const lifts = {
+  showdown: [["Payload", { archetype: "triple", seats: 3 }]],
   "grouse-mountain": [
     ["Red Skyride", { archetype: "tram", seats: 100 }],
     ["Short Cut Handle Tow", { surface: "rope" }],
@@ -704,6 +711,7 @@ const outlines = {
   "wolf-creek": 31,
   eldora: 7,
   "monarch-mountain": 9,
+  "montana-snowbowl": 3,
   eaglecrest: 3,
   "grouse-mountain": 1,
   "mt-seymour": 4,
@@ -827,6 +835,7 @@ const steep = {
   "soldier-mountain": 10,
   "grand-targhee": 6,
   "wolf-creek": 1,
+  "montana-snowbowl": 1,
   "grouse-mountain": 2,
   hoodoo: 15,
   "manning-park": 4,
@@ -1216,8 +1225,8 @@ const warnings = {
   heavenly: /Gates only · Unpatrolled/,
 };
 
-test("399 mountains are live, and each has its own pack folder", () => {
-  assert.equal(live.length, 399);
+test("405 mountains are live, and each has its own pack folder", () => {
+  assert.equal(live.length, 405);
   assert.deepEqual(live.map((m) => m.slug).sort(), [...slugs].sort());
   assert.deepEqual(
     [...counts.map(([slug]) => slug), "killington"].sort(),

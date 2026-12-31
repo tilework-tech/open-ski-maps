@@ -1398,7 +1398,8 @@
     },
     {
       "rank": 89,
-      "status": "next",
+      "slug": "montana-snowbowl",
+      "status": "live",
       "name": "Montana Snowbowl",
       "state": "MT",
       "country": "US",
@@ -1428,7 +1429,8 @@
     },
     {
       "rank": 91,
-      "status": "next",
+      "slug": "red-lodge-mountain",
+      "status": "live",
       "name": "Red Lodge Mountain",
       "state": "MT",
       "country": "US",
@@ -1443,7 +1445,8 @@
     },
     {
       "rank": 92,
-      "status": "next",
+      "slug": "great-divide",
+      "status": "live",
       "name": "Great Divide Ski Area",
       "state": "MT",
       "country": "US",
@@ -2785,7 +2788,8 @@
     },
     {
       "rank": 177,
-      "status": "next",
+      "slug": "showdown",
+      "status": "live",
       "name": "Showdown",
       "state": "MT",
       "country": "US",
@@ -2880,7 +2884,8 @@
     },
     {
       "rank": 183,
-      "status": "next",
+      "slug": "turner-mountain",
+      "status": "live",
       "name": "Turner Mountain",
       "state": "MT",
       "country": "US",
@@ -3085,7 +3090,8 @@
     },
     {
       "rank": 196,
-      "status": "next",
+      "slug": "blacktail-mountain",
+      "status": "live",
       "name": "Blacktail Mountain Ski Area",
       "state": "MT",
       "country": "US",

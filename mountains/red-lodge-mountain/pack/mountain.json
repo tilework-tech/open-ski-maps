@@ -1,0 +1,275 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "red-lodge-mountain-montana",
+  "slug": "red-lodge-mountain",
+  "name": "Red Lodge Mountain",
+  "region": "Beartooth Mountains",
+  "state": "Montana",
+  "country": "US",
+  "website": "https://www.redlodgemountain.com/",
+  "center": [
+    45.1897,
+    -109.3565
+  ],
+  "bounds": [
+    -109.39467,
+    45.16271,
+    -109.31833,
+    45.21669
+  ],
+  "timezone": "America/Denver",
+  "projection": {
+    "origin": [
+      45.1897,
+      -109.3565
+    ],
+    "metersPerDegree": [
+      111136.7,
+      78586.3
+    ]
+  },
+  "radius_m": 3000,
+  "elevation": {
+    "summit_m": 2857,
+    "base_m": 2158
+  },
+  "stats": {
+    "lifts": 7,
+    "trails": 64,
+    "vertical_m": 699,
+    "trailLength_km": 40.1,
+    "easy": 9,
+    "intermediate": 20,
+    "advanced": 27,
+    "expert": 8,
+    "glades": 8,
+    "lit": 0,
+    "longestRun_m": 1676
+  },
+  "nightSkiing": {
+    "available": null
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 601,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 1536,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 0.9988
+    },
+    "navigation": {
+      "file": "navigation.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2
+    }
+  },
+  "areas": [
+    {
+      "name": "Grizzly Peak",
+      "point": [
+        42,
+        1224
+      ]
+    },
+    {
+      "name": "Nichols Peak",
+      "point": [
+        -1139,
+        621
+      ]
+    },
+    {
+      "name": "Main Lodge",
+      "point": [
+        1581,
+        -121
+      ]
+    },
+    {
+      "name": "Triple Chair",
+      "point": [
+        52,
+        181
+      ]
+    },
+    {
+      "name": "Palisades",
+      "point": [
+        517,
+        -364
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Red Lodge Mountain",
+      "icon": "peak",
+      "target": [
+        381,
+        140
+      ],
+      "elevation_m": 2591,
+      "eye": [
+        2032,
+        941,
+        -2254
+      ],
+      "width_m": 3108
+    },
+    {
+      "name": "Main Lodge",
+      "icon": "camera",
+      "target": [
+        1461,
+        13
+      ],
+      "eye": [
+        770,
+        520,
+        -854
+      ],
+      "labels": [
+        "334247002",
+        "256997682",
+        "256997683",
+        "256997684",
+        "256997685"
+      ],
+      "readout": [
+        1581,
+        -121
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        -200,
+        -800
+      ],
+      "eye": [
+        1431,
+        900,
+        -450
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        0,
+        -4
+      ],
+      "eye": [
+        0,
+        5181,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 3367
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        45.18409,
+        -109.3708
+      ],
+      "elevation_m": 2857
+    },
+    "base": {
+      "coordinates": [
+        45.20136,
+        -109.35609
+      ],
+      "elevation_m": 2158
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/BYZ/72,66/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/K6S0/observations?limit=240",
+      "label": "NWS BYZ and Big Timber Airport"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS · USGS 3DEP, GMTED2010 and SRTM",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "Public domain (USGS)"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS BYZ and Big Timber Airport",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-30T22:37:07.474Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-30T22:29:19Z",
+    "elevation": [
+      "MT_Statewide_Phase5_D23 41%",
+      "MT_StatewideP6_2_D24 59%",
+      "USGS 1/3 arc-second 0%"
+    ],
+    "warnings": []
+  },
+  "backcountry": {
+    "available": true,
+    "because": [
+      "a continuous slope of 935 m and 744 ha off the runs"
+    ]
+  },
+  "files": {
+    "weather": "weather.json",
+    "navigation": "navigation.json"
+  }
+}

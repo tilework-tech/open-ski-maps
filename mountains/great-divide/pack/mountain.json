@@ -1,0 +1,274 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "great-divide-montana",
+  "slug": "great-divide",
+  "name": "Great Divide Ski Area",
+  "region": "Continental Divide",
+  "state": "Montana",
+  "country": "US",
+  "website": "https://www.skigd.com/",
+  "center": [
+    46.7512,
+    -112.3261
+  ],
+  "bounds": [
+    -112.36536,
+    46.72421,
+    -112.28684,
+    46.77819
+  ],
+  "timezone": "America/Denver",
+  "projection": {
+    "origin": [
+      46.7512,
+      -112.3261
+    ],
+    "metersPerDegree": [
+      111167.1,
+      76408.4
+    ]
+  },
+  "radius_m": 3000,
+  "elevation": {
+    "summit_m": 2210,
+    "base_m": 1768
+  },
+  "stats": {
+    "lifts": 6,
+    "trails": 127,
+    "vertical_m": 442,
+    "trailLength_km": 52.5,
+    "easy": 10,
+    "intermediate": 59,
+    "advanced": 40,
+    "expert": 18,
+    "glades": 0,
+    "lit": 0,
+    "longestRun_m": 2206
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "https://www.skigd.com/hours-of-operations"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 601,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 1536,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 1
+    },
+    "navigation": {
+      "file": "navigation.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2
+    }
+  },
+  "areas": [
+    {
+      "name": "Mount Belmont",
+      "point": [
+        -427,
+        357
+      ]
+    },
+    {
+      "name": "Base Lodge",
+      "point": [
+        965,
+        -204
+      ]
+    },
+    {
+      "name": "Huggins Lodge",
+      "point": [
+        646,
+        -464
+      ]
+    },
+    {
+      "name": "Wild West",
+      "point": [
+        -589,
+        -133
+      ]
+    },
+    {
+      "name": "Good Luck",
+      "point": [
+        272,
+        -293
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Great Divide Ski Area",
+      "icon": "peak",
+      "target": [
+        102,
+        -136
+      ],
+      "elevation_m": 2042,
+      "eye": [
+        3362,
+        1115,
+        -1278
+      ],
+      "width_m": 3400
+    },
+    {
+      "name": "Base Lodge",
+      "icon": "camera",
+      "target": [
+        797,
+        -140
+      ],
+      "eye": [
+        1075,
+        520,
+        -408
+      ],
+      "labels": [
+        "953809944",
+        "352828058",
+        "352828059",
+        "352828060",
+        "1133008774"
+      ],
+      "readout": [
+        965,
+        -204
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        400,
+        600
+      ],
+      "eye": [
+        1474,
+        900,
+        278
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        2,
+        0
+      ],
+      "eye": [
+        0,
+        5667,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 3683
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        46.7491,
+        -112.33072
+      ],
+      "elevation_m": 2210
+    },
+    "base": {
+      "coordinates": [
+        46.76395,
+        -112.32838
+      ],
+      "elevation_m": 1768
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/TFX/61,113/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KHLN/observations?limit=240",
+      "label": "NWS TFX and Helena Regional Airport"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS · USGS 3DEP, GMTED2010 and SRTM",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "Public domain (USGS)"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS TFX and Helena Regional Airport",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-30T22:37:18.127Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-30T22:30:21Z",
+    "elevation": [
+      "MT_Statewide_Phase4_B22 100%"
+    ],
+    "warnings": []
+  },
+  "backcountry": {
+    "available": true,
+    "because": [
+      "a continuous slope of 380 m and 194 ha off the runs"
+    ]
+  },
+  "files": {
+    "weather": "weather.json",
+    "navigation": "navigation.json"
+  }
+}

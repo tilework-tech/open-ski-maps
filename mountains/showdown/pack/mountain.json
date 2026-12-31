@@ -1,0 +1,252 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "showdown-montana",
+  "slug": "showdown",
+  "name": "Showdown",
+  "region": "Little Belt Mountains",
+  "state": "Montana",
+  "country": "US",
+  "website": "https://www.showdownmontana.com/",
+  "center": [
+    46.8358,
+    -110.7085
+  ],
+  "bounds": [
+    -110.74782,
+    46.80881,
+    -110.66918,
+    46.86279
+  ],
+  "timezone": "America/Denver",
+  "projection": {
+    "origin": [
+      46.8358,
+      -110.7085
+    ],
+    "metersPerDegree": [
+      111168.8,
+      76288.7
+    ]
+  },
+  "radius_m": 3000,
+  "elevation": {
+    "summit_m": 2498,
+    "base_m": 2092
+  },
+  "stats": {
+    "lifts": 4,
+    "trails": 40,
+    "vertical_m": 406,
+    "trailLength_km": 27.2,
+    "easy": 12,
+    "intermediate": 15,
+    "advanced": 12,
+    "expert": 0,
+    "glades": 0,
+    "lit": 0,
+    "longestRun_m": 2332
+  },
+  "nightSkiing": {
+    "available": null
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 601,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 1536,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 1
+    }
+  },
+  "areas": [
+    {
+      "name": "Porphyry Peak",
+      "point": [
+        -745,
+        -246
+      ]
+    },
+    {
+      "name": "Base Lodge",
+      "point": [
+        624,
+        -259
+      ]
+    },
+    {
+      "name": "Hoxters Express",
+      "point": [
+        -386,
+        -483
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Showdown",
+      "icon": "peak",
+      "target": [
+        35,
+        -101
+      ],
+      "elevation_m": 2344,
+      "eye": [
+        2086,
+        714,
+        977
+      ],
+      "width_m": 2348
+    },
+    {
+      "name": "Base Lodge",
+      "icon": "camera",
+      "target": [
+        461,
+        -335
+      ],
+      "eye": [
+        1041,
+        520,
+        488
+      ],
+      "labels": [
+        "837402311",
+        "256998656",
+        "256998657",
+        "256998658"
+      ],
+      "readout": [
+        624,
+        -259
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        -400,
+        200
+      ],
+      "eye": [
+        1491,
+        900,
+        -167
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        2,
+        -5
+      ],
+      "eye": [
+        0,
+        3915,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 2544
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        46.83803,
+        -110.71854
+      ],
+      "elevation_m": 2498
+    },
+    "base": {
+      "coordinates": [
+        46.82714,
+        -110.69914
+      ],
+      "elevation_m": 2092
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/TFX/113,111/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KGTF/observations?limit=240",
+      "label": "NWS TFX and Great Falls International Airport"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS · USGS 3DEP, GMTED2010 and SRTM",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "Public domain (USGS)"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS TFX and Great Falls International Airport",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-30T22:39:08.993Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-30T22:31:18Z",
+    "elevation": [
+      "MT_Statewide_Phase5_D23 56%",
+      "MT_Statewide_Phase3_2021_B21 44%",
+      "MT_Statewide_P3_3_B21 0%",
+      "USGS 1/3 arc-second 0%"
+    ],
+    "warnings": []
+  },
+  "backcountry": {
+    "available": false,
+    "because": []
+  },
+  "files": {
+    "weather": "weather.json"
+  }
+}

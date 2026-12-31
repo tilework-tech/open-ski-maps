@@ -1,0 +1,249 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "turner-mountain-montana",
+  "slug": "turner-mountain",
+  "name": "Turner Mountain",
+  "region": "Purcell Mountains",
+  "state": "Montana",
+  "country": "US",
+  "website": "https://www.skiturner.com/",
+  "center": [
+    48.6061,
+    -115.6434
+  ],
+  "bounds": [
+    -115.68408,
+    48.57912,
+    -115.60272,
+    48.63308
+  ],
+  "timezone": "America/Denver",
+  "projection": {
+    "origin": [
+      48.6061,
+      -115.6434
+    ],
+    "metersPerDegree": [
+      111203.2,
+      73747.1
+    ]
+  },
+  "radius_m": 3000,
+  "elevation": {
+    "summit_m": 1814,
+    "base_m": 1173
+  },
+  "stats": {
+    "lifts": 1,
+    "trails": 29,
+    "vertical_m": 641,
+    "trailLength_km": 17.2,
+    "easy": 3,
+    "intermediate": 12,
+    "advanced": 11,
+    "expert": 0,
+    "glades": 0,
+    "lit": 0,
+    "longestRun_m": 2249
+  },
+  "nightSkiing": {
+    "available": null
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 601,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 1536,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 1
+    },
+    "navigation": {
+      "file": "navigation.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2
+    }
+  },
+  "areas": [
+    {
+      "name": "Turner Mountain",
+      "point": [
+        -541,
+        -428
+      ]
+    },
+    {
+      "name": "Turner Mountain Lodge",
+      "point": [
+        926,
+        131
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Turner Mountain",
+      "icon": "peak",
+      "target": [
+        255,
+        -80
+      ],
+      "elevation_m": 1570,
+      "eye": [
+        1911,
+        625,
+        639
+      ],
+      "width_m": 1680
+    },
+    {
+      "name": "Turner Mountain Lodge",
+      "icon": "camera",
+      "target": [
+        755,
+        74
+      ],
+      "eye": [
+        1091,
+        520,
+        365
+      ],
+      "labels": [
+        "227021856",
+        "5751370"
+      ],
+      "readout": [
+        926,
+        131
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        0,
+        800
+      ],
+      "eye": [
+        -377,
+        900,
+        1452
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        3,
+        -2
+      ],
+      "eye": [
+        0,
+        2801,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 1820
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        48.60974,
+        -115.64998
+      ],
+      "elevation_m": 1814
+    },
+    "base": {
+      "coordinates": [
+        48.60543,
+        -115.63012
+      ],
+      "elevation_m": 1173
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/MSO/65,221/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KGPI/observations?limit=240",
+      "label": "NWS MSO and Glacier Park International Airport"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS · USGS 3DEP, GMTED2010 and SRTM",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "Public domain (USGS)"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS MSO and Glacier Park International Airport",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-30T22:39:12.875Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-30T22:31:18Z",
+    "elevation": [
+      "MT_Lincoln_D24 100%"
+    ],
+    "warnings": []
+  },
+  "backcountry": {
+    "available": true,
+    "because": [
+      "a continuous slope of 855 m and 362 ha off the runs"
+    ]
+  },
+  "files": {
+    "weather": "weather.json",
+    "navigation": "navigation.json"
+  }
+}
