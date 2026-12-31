@@ -313,5 +313,6 @@
       "label": "NWS Gray and KAUG"
     }
   },
-  "navigation": true
+  "navigation": true,
+  "liftAccessOnly": true
 }

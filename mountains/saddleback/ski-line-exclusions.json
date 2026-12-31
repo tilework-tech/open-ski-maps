@@ -1,0 +1,106 @@
+[
+  {
+    "source": "© OpenStreetMap contributors · https://www.openstreetmap.org/way/255571392 · all ground outside this ski area and more than 40 m from its runs and lifts",
+    "license": "ODbL-1.0",
+    "landuse": "outside the ski area",
+    "coordinates": [
+      [44.88883, -70.522659],
+      [44.88883, -70.442725],
+      [44.99717, -70.442725],
+      [44.99717, -70.522659],
+      [44.949752, -70.522659],
+      [44.94808, -70.520345],
+      [44.946044, -70.514066],
+      [44.944855, -70.506562],
+      [44.941757, -70.502837],
+      [44.939124, -70.502782],
+      [44.936923, -70.504812],
+      [44.934463, -70.508867],
+      [44.933868, -70.509028],
+      [44.932971, -70.509752],
+      [44.932614, -70.509936],
+      [44.932325, -70.510274],
+      [44.932058, -70.510489],
+      [44.932083, -70.51072],
+      [44.932032, -70.511034],
+      [44.932071, -70.511217],
+      [44.932155, -70.511374],
+      [44.932607, -70.515312],
+      [44.933751, -70.520182],
+      [44.933982, -70.521533],
+      [44.934024, -70.522659],
+      [44.88883, -70.522659]
+    ]
+  },
+  {
+    "source": "© OpenStreetMap contributors · https://www.openstreetmap.org/way/255571392 · all ground outside this ski area and more than 40 m from its runs and lifts",
+    "license": "ODbL-1.0",
+    "landuse": "outside the ski area",
+    "coordinates": [
+      [44.99717, -70.595275],
+      [44.88883, -70.595275],
+      [44.88883, -70.522659],
+      [44.934024, -70.522659],
+      [44.934329, -70.530881],
+      [44.935004, -70.534238],
+      [44.938218, -70.534959],
+      [44.940618, -70.536235],
+      [44.947142, -70.546876],
+      [44.949031, -70.547113],
+      [44.950225, -70.545778],
+      [44.954323, -70.534428],
+      [44.954631, -70.533487],
+      [44.953871, -70.528365],
+      [44.949752, -70.522659],
+      [44.99717, -70.522659],
+      [44.99717, -70.595275]
+    ]
+  },
+  {
+    "source": "USGS Protected Areas Database of the United States 4.1 · Appalachian National Scenic Trail, NPS · https://edits.nationalmap.gov/arcgis/rest/services/PAD-US/PAD_US_4_1/MapServer/0",
+    "license": "Public domain",
+    "landuse": "Appalachian Trail corridor",
+    "coordinates": [
+      [44.931776, -70.510749],
+      [44.93176, -70.510744],
+      [44.931777, -70.51067],
+      [44.931759, -70.510457],
+      [44.9318, -70.510272],
+      [44.931876, -70.510156],
+      [44.932111, -70.509972],
+      [44.931776, -70.510749]
+    ]
+  },
+  {
+    "source": "USGS Protected Areas Database of the United States 4.1 · Appalachian National Scenic Trail, NPS · https://edits.nationalmap.gov/arcgis/rest/services/PAD-US/PAD_US_4_1/MapServer/0",
+    "license": "Public domain",
+    "landuse": "Appalachian Trail corridor",
+    "coordinates": [
+      [44.933782, -70.508746],
+      [44.933271, -70.509057],
+      [44.933259, -70.509051],
+      [44.933724, -70.508663],
+      [44.93385, -70.508611],
+      [44.933852, -70.508629],
+      [44.933782, -70.508746]
+    ]
+  },
+  {
+    "source": "USGS Protected Areas Database of the United States 4.1 · Appalachian National Scenic Trail, NPS · https://edits.nationalmap.gov/arcgis/rest/services/PAD-US/PAD_US_4_1/MapServer/0",
+    "license": "Public domain",
+    "landuse": "Appalachian Trail corridor",
+    "coordinates": [
+      [44.939952, -70.502554],
+      [44.938706, -70.50282],
+      [44.938216, -70.503377],
+      [44.935459, -70.508066],
+      [44.934525, -70.508137],
+      [44.936737, -70.504485],
+      [44.939015, -70.502392],
+      [44.939123, -70.502363],
+      [44.940078, -70.502387],
+      [44.940078, -70.502405],
+      [44.939952, -70.502554]
+    ]
+  }
+]

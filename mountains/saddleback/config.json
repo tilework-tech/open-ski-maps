@@ -188,5 +188,6 @@
       "label": "K8B0"
     }
   },
-  "navigation": true
+  "navigation": true,
+  "liftAccessOnly": true
 }

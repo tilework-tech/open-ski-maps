@@ -256,5 +256,6 @@
       "label": "NWS Gray and KIZG"
     }
   },
-  "navigation": true
+  "navigation": true,
+  "liftAccessOnly": true
 }

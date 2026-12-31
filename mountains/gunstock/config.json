@@ -786,5 +786,6 @@
       "label": "NWS KLCI"
     }
   },
-  "navigation": true
+  "navigation": true,
+  "liftAccessOnly": true
 }

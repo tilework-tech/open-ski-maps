@@ -1,0 +1,169 @@
+[
+  {
+    "source": "© OpenStreetMap contributors · https://www.openstreetmap.org/way/1366642639 · all ground outside this ski area and more than 40 m from its runs and lifts",
+    "license": "ODbL-1.0",
+    "landuse": "outside the ski area",
+    "coordinates": [
+      [44.159445, -69.141015],
+      [44.159445, -69.06487],
+      [44.267815, -69.06487],
+      [44.267815, -69.141015],
+      [44.217486, -69.141015],
+      [44.217964, -69.139733],
+      [44.217731, -69.13665],
+      [44.217233, -69.132916],
+      [44.215273, -69.131083],
+      [44.212763, -69.131264],
+      [44.211287, -69.133229],
+      [44.209621, -69.137377],
+      [44.210028, -69.141015],
+      [44.159445, -69.141015]
+    ]
+  },
+  {
+    "source": "© OpenStreetMap contributors · https://www.openstreetmap.org/way/1366642639 · all ground outside this ski area and more than 40 m from its runs and lifts",
+    "license": "ODbL-1.0",
+    "landuse": "outside the ski area",
+    "coordinates": [
+      [44.267815, -69.21577],
+      [44.159445, -69.21577],
+      [44.159445, -69.141015],
+      [44.210028, -69.141015],
+      [44.210385, -69.144198],
+      [44.210775, -69.148564],
+      [44.211817, -69.151882],
+      [44.213985, -69.150388],
+      [44.217486, -69.141015],
+      [44.267815, -69.141015],
+      [44.267815, -69.21577]
+    ]
+  },
+  {
+    "source": "USGS Protected Areas Database of the United States 4.1 · Ragged Mountain Preserve, Coastal Mountains Land Trust · https://edits.nationalmap.gov/arcgis/rest/services/PAD-US/PAD_US_4_1/MapServer/0",
+    "license": "Public domain",
+    "landuse": "land trust",
+    "coordinates": [
+      [44.215308, -69.146046],
+      [44.215856, -69.144949],
+      [44.215281, -69.144383],
+      [44.215391, -69.144208],
+      [44.215508, -69.144084],
+      [44.215538, -69.144024],
+      [44.215665, -69.143678],
+      [44.216025, -69.143004],
+      [44.216351, -69.142144],
+      [44.216572, -69.141729],
+      [44.217439, -69.140277],
+      [44.217534, -69.14014],
+      [44.217738, -69.139908],
+      [44.218068, -69.140351],
+      [44.215744, -69.146573],
+      [44.215731, -69.146574],
+      [44.215308, -69.146046]
+    ]
+  },
+  {
+    "source": "USGS Protected Areas Database of the United States 4.1 · Ragged Mountain Preserve, Coastal Mountains Land Trust · https://edits.nationalmap.gov/arcgis/rest/services/PAD-US/PAD_US_4_1/MapServer/0",
+    "license": "Public domain",
+    "landuse": "land trust",
+    "coordinates": [
+      [44.209662, -69.140423],
+      [44.209971, -69.139808],
+      [44.210822, -69.140646],
+      [44.211141, -69.142548],
+      [44.210732, -69.143316],
+      [44.209887, -69.142429],
+      [44.209662, -69.140423]
+    ]
+  },
+  {
+    "source": "USGS Protected Areas Database of the United States 4.1 · Bald And Ragged Mtns, Coastal Mountains Land Trust · https://edits.nationalmap.gov/arcgis/rest/services/PAD-US/PAD_US_4_1/MapServer/0",
+    "license": "Public domain",
+    "landuse": "land trust",
+    "coordinates": [
+      [44.210354, -69.136721],
+      [44.211421, -69.134278],
+      [44.212553, -69.13543],
+      [44.210487, -69.14032],
+      [44.209547, -69.139387],
+      [44.209484, -69.138836],
+      [44.210354, -69.136721]
+    ]
+  },
+  {
+    "source": "USGS Protected Areas Database of the United States 4.1 · Ragged Mountain Preserve-Foote - Ragged Mountain Preserve, Coastal Mountains Land Trust · https://edits.nationalmap.gov/arcgis/rest/services/PAD-US/PAD_US_4_1/MapServer/0",
+    "license": "Public domain",
+    "landuse": "land trust",
+    "coordinates": [
+      [44.2099, -69.142414],
+      [44.210849, -69.143417],
+      [44.211165, -69.142905],
+      [44.211178, -69.142904],
+      [44.2114, -69.144142],
+      [44.210276, -69.14626],
+      [44.210091, -69.144255],
+      [44.209888, -69.142416],
+      [44.2099, -69.142414]
+    ]
+  },
+  {
+    "source": "USGS Protected Areas Database of the United States 4.1 · Bald and Ragged Mountains of Penobscot Bay, Coastal Mountains Land Trust · https://edits.nationalmap.gov/arcgis/rest/services/PAD-US/PAD_US_4_1/MapServer/0",
+    "license": "Public domain",
+    "landuse": "land trust",
+    "coordinates": [
+      [44.21015, -69.137145],
+      [44.210364, -69.136616],
+      [44.211406, -69.134189],
+      [44.212659, -69.135596],
+      [44.210722, -69.140132],
+      [44.209494, -69.138922],
+      [44.209469, -69.138691],
+      [44.21015, -69.137145]
+    ]
+  },
+  {
+    "source": "USGS Protected Areas Database of the United States 4.1 · Ragged Mountain Preserve, Coastal Mountains Land Trust · https://edits.nationalmap.gov/arcgis/rest/services/PAD-US/PAD_US_4_1/MapServer/0",
+    "license": "Public domain",
+    "landuse": "land trust",
+    "coordinates": [
+      [44.215363, -69.145939],
+      [44.214723, -69.145],
+      [44.217619, -69.140295],
+      [44.217778, -69.140528],
+      [44.217934, -69.140709],
+      [44.215777, -69.146485],
+      [44.215363, -69.145939]
+    ]
+  },
+  {
+    "source": "USGS Protected Areas Database of the United States 4.1 · Ragged Mountain Preserve, Coastal Mountains Land Trust · https://edits.nationalmap.gov/arcgis/rest/services/PAD-US/PAD_US_4_1/MapServer/0",
+    "license": "Public domain",
+    "landuse": "land trust",
+    "coordinates": [
+      [44.209495, -69.138911],
+      [44.210728, -69.140116],
+      [44.210846, -69.140831],
+      [44.209981, -69.142521],
+      [44.209885, -69.142415],
+      [44.209495, -69.138911]
+    ]
+  },
+  {
+    "source": "USGS Protected Areas Database of the United States 4.1 · Ragged Mountain Preserve, Coastal Mountains Land Trust · https://edits.nationalmap.gov/arcgis/rest/services/PAD-US/PAD_US_4_1/MapServer/0",
+    "license": "Public domain",
+    "landuse": "land trust",
+    "coordinates": [
+      [44.209983, -69.142491],
+      [44.210831, -69.14082],
+      [44.210843, -69.140817],
+      [44.21119, -69.14291],
+      [44.211409, -69.144141],
+      [44.21028, -69.146275],
+      [44.21027, -69.146264],
+      [44.210091, -69.144255],
+      [44.209886, -69.142407],
+      [44.209898, -69.142402],
+      [44.209983, -69.142491]
+    ]
+  }
+]

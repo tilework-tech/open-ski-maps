@@ -225,5 +225,6 @@
       "label": "NWS GYX and KVSF"
     }
   },
-  "navigation": true
+  "navigation": true,
+  "liftAccessOnly": true
 }
