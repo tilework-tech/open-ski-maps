@@ -1,5 +1,6 @@
 // Resorts of Minnesota, Wisconsin and South Dakota with a report of their own.
-import { onPage, tidy, verdict, wording } from "./read.mjs";
+import { onPage, suffix, tidy } from "./read.mjs";
+import { told } from "./status.mjs";
 
 /** The words of an element without those of its parts that match `cut`. */
 function textWithout(element, cut) {
@@ -35,7 +36,7 @@ const sisters = (slug, name, site, more) => ({
             ".level, .status, .t-micetype",
           ),
           ...(level === "Terrain Park" && { park: true }),
-          open: wording(status ?? ""),
+          ...told(status ?? ""),
           ...(!isRun && {
             hours: row
               .querySelector(".t-micetype")
@@ -78,8 +79,7 @@ export const midwest = [
       kind,
       rows: `.dor-status-display__section:nth-of-type(${i + 2}) .dor-status-display__item`,
       name: ".dor-status-display__name",
-      open: ".dor-status-display__badge--open",
-      closed: ".dor-status-display__badge--closed",
+      status: suffix("dor-status-display__badge--"),
       groomed: kind === "trail" ? '[title="Groomed"]' : undefined,
     })),
     snow: { page: "snow", base: "Base Depth", fresh: "New Snow \\(24H\\)" },
@@ -108,7 +108,7 @@ export const midwest = [
             ...(words.some((word) => /^terrain park/i.test(word ?? "")) && {
               park: true,
             }),
-            open: verdict(status.matches(".open"), status.matches(".closed")),
+            ...told(status.className.replace(/(?<!\S)status(?!\S)/, "")),
           };
         }),
       ),

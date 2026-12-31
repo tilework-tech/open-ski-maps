@@ -38,7 +38,7 @@ test("RED's report keeps holds apart, reads each shared run once and dates itsel
   const red = sources.find((s) => s.slug === "red-mountain");
   assert.deepEqual(readStatus(page, red), [
     { kind: "lift", name: "Alpha Chair", open: false },
-    { kind: "lift", name: "Bravo Chair", open: null },
+    { kind: "lift", name: "Bravo Chair", open: null, state: "hold" },
     { kind: "trail", name: "Charlie", open: true, groomed: true },
     { kind: "trail", name: "Delta (Upper)", open: false, groomed: false },
     {
@@ -87,7 +87,7 @@ test("Mount Washington's pills give status, and its tags stay out of the names",
     { kind: "lift", name: "Bravo", open: false },
     { kind: "trail", name: "Charlie Lower", open: true },
     { kind: "trail", name: "Delta", open: false },
-    { kind: "trail", name: "Echo", open: null },
+    { kind: "trail", name: "Echo", open: null, state: "hold" },
     { kind: "trail", name: "Foxtrot Terrain Park", park: true, open: true },
   ]);
   const washington = sources.find((s) => s.slug === "mount-washington-bc");
@@ -130,12 +130,12 @@ test("Whitewater's grooming marks never open a run, but its closures count", () 
   const whitewater = sources.find((s) => s.slug === "whitewater");
   assert.deepEqual(readStatus(page, whitewater, { status }), [
     { kind: "lift", name: "Alpha Chair", open: true },
-    { kind: "lift", name: "Bravo Tow", open: null },
+    { kind: "lift", name: "Bravo Tow", open: null, state: "hold" },
     { kind: "trail", name: "Charlie", open: false },
     // The closure ended, but nobody said that the run is open.
     { kind: "trail", name: "Golf", open: null },
-    { kind: "trail", name: "Delta", open: null },
-    { kind: "trail", name: "Echo's", open: null },
+    { kind: "trail", name: "Delta", open: null, said: "fresh" },
+    { kind: "trail", name: "Echo's", open: null, said: "ungroomed" },
   ]);
 });
 test("a missing or old status file at Whitewater gives no status", () => {
@@ -187,7 +187,7 @@ test("Kimberley's lifts, snow and words come out of the script that fills its pa
   assert.deepEqual(readStatus(page, kimberley), [
     { kind: "lift", name: "ALPHA EXPRESS QUAD", open: true },
     { kind: "lift", name: "BRAVO", open: false },
-    { kind: "lift", name: "CHARLIE T-BAR", open: null },
+    { kind: "lift", name: "CHARLIE T-BAR", open: null, state: "hold" },
   ]);
   assert.match(kimberley.updated(page), /Dec 29, 2026/);
   assert.deepEqual(readSnow(page, kimberley), {

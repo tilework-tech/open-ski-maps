@@ -1,7 +1,17 @@
 // Report systems that several resorts share. Each one is a part of a source, or
 // a function that makes one. See sources.mjs for the fields.
 import { between, closingTime } from "./hours.mjs";
-import { centimetres, excerpt, onPage, plainText, snowfall } from "./read.mjs";
+import {
+  attribute,
+  centimetres,
+  excerpt,
+  onPage,
+  picture,
+  plainText,
+  snowfall,
+  suffix,
+} from "./read.mjs";
+import { statusOf, told } from "./status.mjs";
 
 /** Cell of a table row, counted from one. */
 export const cell = (n) => `td:nth-child(${n})`;
@@ -12,10 +22,6 @@ export const table = (rows, kind, name, status, more) => ({
   status: cell(status),
   ...more,
 });
-
-/** The word of a status field. Words such as "scheduled" are no answer. */
-export const word = (status) =>
-  ({ open: true, closed: false })[status?.toLowerCase()] ?? null;
 
 /** The value that a script of the page assigns to a variable, or undefined. */
 function assigned(html, variable) {
@@ -38,6 +44,8 @@ function assigned(html, variable) {
   return undefined;
 }
 
+/** The status of a Vail lift, in the order of the numbers that its page lists. */
+const VAIL_LIFT = ["closed", "open", "on hold", "scheduled", "unknown"];
 /**
  * The websites of Vail Resorts. Each page holds the data for its own scripts.
  * `area` picks one of the mountains that share a website, and `clean` cuts names.
@@ -66,8 +74,7 @@ export function vail(
         ...feed.Lifts.filter((lift) => here(lift.Mountain)).map((lift) => ({
           kind: "lift",
           name: named(lift),
-          // The page lists 0 closed, 1 open, 2 on hold, 3 scheduled and 4 unknown.
-          open: [false, true][lift.Status] ?? null,
+          ...told(VAIL_LIFT[lift.Status] ?? `Status ${lift.Status}`),
           ...(Number.isFinite(lift.WaitTimeInMinutes) && {
             wait: lift.WaitTimeInMinutes,
           }),
@@ -79,7 +86,7 @@ export function vail(
             kind: "trail",
             name: named(trail),
             ...(trail.Difficulty === 5 && { park: true }),
-            open: trail.IsOpen,
+            ...told(trail.IsOpen),
             groomed: !!trail.IsGroomed,
           })),
       ];
@@ -142,7 +149,7 @@ export function boyne(
           ...(area.lifts?.lift ?? []).map((lift) => ({
             kind: "lift",
             name: lift.name,
-            open: word(lift.status),
+            ...told(lift.status),
             ...boyneHours(lift),
           })),
           ...[
@@ -152,14 +159,14 @@ export function boyne(
             kind: "trail",
             name: park.name,
             park: true,
-            open: word(park.status),
+            ...told(park.status),
             groomed: !!park.groomed,
             counts: { jumps: park.jumpsOpen, jibs: park.jibsOpen },
           })),
           ...(area.trails?.trail ?? []).map((trail) => ({
             kind: "trail",
             name: trail.name,
-            open: word(trail.status),
+            ...told(trail.status),
             groomed: !!trail.groomed,
           })),
         ]),
@@ -194,6 +201,12 @@ export function boyne(
     ...more,
   };
 }
+
+/** The status on the websites of Mountain Capital Partners, from a class. */
+export const mountainCapital = (row) =>
+  ["m-status-", "m-lift-status-", "m-terrain-status-"]
+    .map((prefix) => suffix(prefix)(row))
+    .find(Boolean);
 
 /** Rows of a Markdown table, by the names of its columns. */
 function markdown(text) {
@@ -232,10 +245,12 @@ export function forAgents(
         name: spell(row.Name),
         ...(parks && row.Sector === parks && { park: true }),
         // An open run whose note starts with "Closed" has no clear status.
-        open:
-          /^\W*closed\b/i.test(row["Additional Notes"]) && word(row.Status)
-            ? null
-            : word(row.Status),
+        ...told(
+          /^\W*closed\b/i.test(row["Additional Notes"]) &&
+            statusOf(row.Status) === "open"
+            ? "open, closed"
+            : row.Status,
+        ),
         ...(kind === "trail"
           ? { groomed: /^groomed/.test(row["Groom Status"]) }
           : row.Hours && { hours: row.Hours }),
@@ -280,7 +295,7 @@ export function aspen(slug, name, folder, mountain, more) {
       ...(lifts ? JSON.parse(lifts).liftStatuses : []).map((lift) => ({
         kind: "lift",
         name: lift.liftName,
-        open: word(lift.status),
+        ...told(lift.status),
         hours: lift.hoursOfOperation,
       })),
       ...(trails ? JSON.parse(trails).areas : [])
@@ -291,7 +306,7 @@ export function aspen(slug, name, folder, mountain, more) {
           name: trail.name,
           ...(trail.difficulty === "terrain-park" && { park: true }),
           // `isOpen` says whether gated terrain has opened this season.
-          open: trail.isDayOpen,
+          ...told(trail.isDayOpen),
           groomed: trail.isGroomed,
         })),
     ],
@@ -313,16 +328,14 @@ export const dashboard = {
       kind: "lift",
       rows: ".lift-row",
       name: ".lift-name",
-      open: '[data-lift-status="open"]',
-      closed: '[data-lift-status="closed"]',
+      status: attribute("[data-lift-status]", "data-lift-status"),
       hours: ".lift-hours",
     },
     {
       kind: "trail",
       rows: '.trail-row[data-type="alpine_trail"]',
       name: ".trail-name",
-      open: '[data-trail-status="open"]',
-      closed: '[data-trail-status="closed"]',
+      status: attribute("[data-trail-status]", "data-trail-status"),
       groomed: '[data-filter-values*="trail-feature::groomed"]',
     },
     {
@@ -330,8 +343,7 @@ export const dashboard = {
       park: true,
       rows: '.trail-row[data-type="terrain_park_trail"]',
       name: ".trail-name",
-      open: '[data-trail-status="open"]',
-      closed: '[data-trail-status="closed"]',
+      status: attribute("[data-trail-status]", "data-trail-status"),
     },
   ],
   snow: { fresh: "24 Hour" },
@@ -369,8 +381,7 @@ export const pgri = {
     ...group,
     rows: "tr",
     // The icon beside a closed run is a tick too, so only the class counts.
-    open: 'td[data-title="Status"].open',
-    closed: 'td[data-title="Status"].closed',
+    status: attribute('td[data-title="Status"]', "class"),
   })),
   snow: { base: "Current Base", fresh: "Last 24 hrs\\." },
 };
@@ -382,6 +393,7 @@ export const slopeAccess = {
     name: "strong",
     open: '.status-icon[src*="green-check"]',
     closed: '.status-icon[src*="red-x"]',
+    mark: picture(".status-icon"),
     clean: /:$/,
   })),
   snow: { base: "Base Lo", max: "Base Hi", fresh: "Snow Last 24 Hours" },

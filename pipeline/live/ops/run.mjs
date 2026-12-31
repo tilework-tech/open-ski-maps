@@ -1,6 +1,7 @@
 // Refreshes live lift and trail status:
 //   node pipeline/live/ops/run.mjs [--out <folder>] [--only <slug,slug>] [--names]
-// --names also prints the names that did not match. See docs/live-feeds.md.
+// --names also prints the names that did not match, and the status words that
+// status.mjs does not know. See docs/live-feeds.md.
 import { readFileSync } from "node:fs";
 import { parseArgs } from "node:util";
 import { registry } from "./coverage.mjs";
@@ -50,6 +51,11 @@ for (const r of results) {
     console.log("    not in the report: " + r.unreported.join(", "));
     if (r.conflicts.length)
       console.log("    contradictory: " + r.conflicts.join(", "));
+    if (r.unknown.length)
+      console.log(
+        "    unknown status words: " +
+          r.unknown.map(([words, n]) => `${words} ×${n}`).join(", "),
+      );
   }
 }
 const good = results.filter((r) => !r.error).length;

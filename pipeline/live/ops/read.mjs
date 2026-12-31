@@ -1,17 +1,5 @@
 import { Window } from "happy-dom";
-import { CALENDAR } from "./dates.mjs";
-
-const word = (words) =>
-  new RegExp(`(?<![\\p{L}])(?:${words})(?![\\p{L}])`, "iu");
-const OPEN = word("open|opened|ouverte?s?|✅|✔️?");
-// Plans and denials: "Not open", "Open Friday", "Ouverte bientôt".
-const HEDGED = word(
-  "not|never|no|non|pas|yet|encore|soon|bient[ôo]t|will|plan\\p{L}*|until|" +
-    "tomorrow|demain|scheduled|pr[ée]vue?s?|later|" +
-    "jusqu\\p{L}*|reopen\\p{L}*|opening|hold|pending|partial\\p{L}*|expected|" +
-    CALENDAR,
-);
-const CLOSED = word("closed?|ferm[ée]e?s?|❌");
+import { ticked, told } from "./status.mjs";
 
 /** Leaves out every part from `open` to its end. A part without an end goes to the end. */
 function without(html, open, closing) {
@@ -59,10 +47,28 @@ export function onPage(html, use) {
 }
 export const tidy = (text) => text.normalize("NFC").replace(/\s+/g, " ").trim();
 
-/** True for open, false for closed, and null for anything else or for both. */
-export const verdict = (open, closed) => (open === closed ? null : !!open);
-export const wording = (text) =>
-  HEDGED.test(text) ? null : verdict(OPEN.test(text), CLOSED.test(text));
+/** An attribute of the elements of a row that a selector finds, as one text. */
+export const attribute = (selector, name) => (row) =>
+  [row, ...row.querySelectorAll(selector)]
+    .filter((element) => element.matches(selector))
+    .map((element) => element.getAttribute(name) ?? "")
+    .join(" ");
+/** What follows a prefix in the classes of a row, such as "open" in "status-open". */
+export function suffix(prefix) {
+  const classes = attribute(`[class*="${prefix}"]`, "class");
+  return (row) =>
+    classes(row)
+      .split(/\s+/)
+      .filter((name) => name.startsWith(prefix))
+      .map((name) => name.slice(prefix.length))
+      .join(" ");
+}
+/** The name of the picture that a selector finds, also when it loads later. */
+export const picture = (selector) => (row) =>
+  ["data-src", "src"]
+    .map((name) => row.querySelector(selector)?.getAttribute(name) ?? "")
+    .find((address) => address && !address.startsWith("data:"))
+    ?.match(/([^/]+?)(?:\.\w+)?(?:\?.*)?$/)?.[1];
 
 /** The words, labels, classes and icon names of an element, as one text. */
 function signs(element) {
@@ -113,11 +119,13 @@ const isGroomed = (row, mark) =>
   mark instanceof RegExp ? mark.test(pieces(row).join(" ")) : shows(row, mark);
 
 /**
- * The rows of a page, as { kind, name, open, groomed }. Each group of a source
- * gives the selectors of its rows and names, and either the element with the
- * status (`status`) or marks that only open and closed rows have (`open`,
- * `closed`). A name in several elements is a list of selectors. `clean` cuts the
- * rest. `park` is true, or a pattern for the names of terrain parks. `groomed` is a mark or a pattern that only groomed runs have.
+ * The rows of a page, as { kind, name, open, state, said, groomed }. Each group of
+ * a source gives the selectors of its rows and names, and the element with the status
+ * (`status`). When its words are in a class or an attribute, `status` is a function
+ * that takes them from the row. For signs that are no words, such as a tick, `open`
+ * and `closed` select them, and `mark` is a function that names any other sign.
+ * status.mjs says what the words mean. A name in several elements is a list of
+ * selectors. `clean` cuts the rest. `park` is true, or a pattern for the names of terrain parks. `groomed` is a mark or a pattern that only groomed runs have.
  * `hours` selects the elements with the hours of a lift, or is a function that gives them. `extra` holds the texts of the source's other pages.
  */
 export function readStatus(text, source, extra = {}) {
@@ -125,27 +133,28 @@ export function readStatus(text, source, extra = {}) {
   return onPage(text, (page) =>
     source.groups.flatMap((group) =>
       [...page.querySelectorAll(group.rows)].flatMap((row) => {
-        const { kind, name, status, open, closed, clean, groomed, hours } =
+        const { kind, name, status, open, closed, mark, clean, groomed } =
           group;
         const label = name
           ? [name].flat().map((part) => row.querySelector(part)?.textContent)
           : [row.textContent];
         const title = tidy(tidy(label.join(" ")).replace(clean ?? "", ""));
-        const place = status ? row.querySelector(status) : null;
-        if (!title || (status && !place)) return [];
+        const isWord = typeof status === "string",
+          place = isWord ? row.querySelector(status) : null;
+        if (!title || (isWord && !place)) return [];
         return {
           kind,
           name: title,
           ...((group.park instanceof RegExp
             ? group.park.test(title)
             : group.park) && { park: true }),
-          open: status
-            ? HEDGED.test(said(place))
-              ? null
-              : verdict(OPEN.test(signs(place)), CLOSED.test(signs(place)))
-            : verdict(shows(row, open), shows(row, closed)),
+          ...(place
+            ? told(said(place), signs(place))
+            : status
+              ? told(status(row))
+              : ticked(shows(row, open), shows(row, closed), mark?.(row))),
           ...(groomed && { groomed: isGroomed(row, groomed) }),
-          ...(hours && hoursOf(row, hours)),
+          ...(group.hours && hoursOf(row, group.hours)),
         };
       }),
     ),

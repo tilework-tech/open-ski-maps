@@ -330,16 +330,16 @@ test("a plan or a condition beside a lift at Discovery is no status", () => {
 test("the snow depths in Discovery's header have no date and stay out", () => {
   assert.equal(read("discovery", discovery()).file.snow, undefined);
 });
-test("Discovery's run in two parts has a status only when both parts agree", () => {
+test("Discovery's run in two parts is partly open when only one part is", () => {
   const seen = read("discovery", discovery());
   assert.deepEqual(seen.open, ["Catchwave", "Claimjumper", "Lum's Run"]);
   assert.deepEqual(seen.closed, ["Russel", "Sapphire", "Tap Lite"]);
-  assert.deepEqual(seen.unmatched, [
-    "Sunnyvale Terrain Park",
-    "Upper Southern Cross",
-    "Lower Southern Cross",
-  ]);
+  assert.deepEqual(seen.unmatched, ["Sunnyvale Terrain Park"]);
   assert.ok(seen.unreported.includes("Southern Cross"));
+  const southernCross = load("discovery").trails.find(
+    (f) => f.name === "Southern Cross",
+  );
+  assert.equal(seen.file.today.states[southernCross.id], "partial");
   assert.deepEqual(seen.groomed, ["Lum's Run", "Sapphire"]);
   assert.equal(seen.file.reportedOn, "2026-12-30");
 });

@@ -362,7 +362,7 @@ test("Mountain Powder gives hours for each weekday and for the night", () => {
     Night: "21:00",
     Perhaps: null,
     Mayflower: "closed",
-    Sterling: "unreported",
+    Sterling: "closed",
   });
 });
 

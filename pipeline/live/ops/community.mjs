@@ -6,20 +6,15 @@ import {
   readSnow,
   snowfall,
   tidy,
-  verdict,
-  wording,
 } from "./read.mjs";
+import { ticked, told } from "./status.mjs";
 
 /** The text of an element, one line for each line break. */
 function linesOf(element) {
   for (const br of element.querySelectorAll("br")) br.replaceWith("\n");
   return element.textContent.split("\n").map(tidy).filter(Boolean);
 }
-const lift = (name, open) => ({ kind: "lift", name, open });
-// Shorter plans than those that `wording` knows: "Open Sat/Sun", "Open weekends only".
-const PLANNED =
-  /\b(?:except|only|if|when|weekends?|weekdays?|mon|tues?|wed|thu(?:rs?)?|fri|sat|sun)\b/i;
-const status = (text) => (PLANNED.test(text) ? null : wording(text));
+const lift = (name, status) => ({ kind: "lift", name, ...told(status) });
 /** A written day such as "December 29, 2026" as a number, or NaN. */
 const dayOf = (text) => Date.parse((text ?? "") + " UTC");
 
@@ -55,7 +50,11 @@ function baldyStatus(text, { home }) {
           kind: "trail",
           name,
           ...(name === "Terrain Park" && { park: true }),
-          open: verdict(shows(open, "open"), shows(open, "closed")),
+          ...ticked(
+            shows(open, "open"),
+            shows(open, "closed"),
+            open.querySelector("[alt]")?.getAttribute("alt"),
+          ),
           groomed: shows(groomed, "open"),
         };
       });
@@ -230,7 +229,7 @@ export const community = [
         list = all.slice(all.indexOf("Current Lift Status") + 1);
       return list.flatMap((name, i) =>
         /\b(?:chair|t-bar|carpet|platter)\b/i.test(name)
-          ? [lift(name, status(list[i + 1] ?? ""))]
+          ? [lift(name, list[i + 1])]
           : [],
       );
     },
@@ -258,10 +257,8 @@ export const community = [
           if (!value || !/^\w+(?: creek)? chair$/i.test(name)) return [];
           // Under "CLOSED" stands the day of the next opening. Under "OPEN" a day is a plan.
           const words = linesOf(value);
-          const open = /^closed\W*$/i.test(words[0] ?? "")
-            ? false
-            : status(words.join(" "));
-          return [lift(name, open)];
+          const isClosed = /^closed\W*$/i.test(words[0] ?? "");
+          return [lift(name, isClosed ? false : words.join(" "))];
         }),
       ),
     aliases: { "Baker Chair": "Baker Creek Lift" },

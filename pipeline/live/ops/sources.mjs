@@ -3,7 +3,8 @@
 //
 // - `selectReport`: extract one resort from a shared feed before checking its date.
 // - `groups`: the rows of the page. See readStatus in read.mjs.
-// - `read`: for pages that rows cannot describe. Returns { kind, name, open }. A
+// - `read`: for pages that rows cannot describe. Returns { kind, name } with the
+//   status from `told` in status.mjs, which knows what the words mean. A
 //   lift may also have a `wait` in minutes and `hours` as text, only if the resort
 //   reports them.
 // - `updated`: finds the date of the report in the text of the page. A function also
@@ -35,25 +36,27 @@ import {
   cell,
   dashboard,
   forAgents,
+  mountainCapital,
   pgri,
   slopeAccess,
   table,
   vail,
   widget,
-  word,
 } from "./platforms.mjs";
 import {
+  attribute,
   centimetres,
   nextData,
   onPage,
+  picture,
   plainText,
   readSnow,
   readStatus,
   snowfall,
+  suffix,
   tidy,
-  verdict,
-  wording,
 } from "./read.mjs";
+import { joined, ticked, told } from "./status.mjs";
 
 const texts = (page, selector) =>
   [...page.querySelectorAll(selector)].map((element) => {
@@ -67,7 +70,7 @@ const lines = (selector, pattern) => (text) =>
       .flatMap((block) => block.split("\n"))
       .flatMap((line) => {
         const [, name, status] = tidy(line).match(pattern) ?? [];
-        return name ? [{ kind: "any", name, open: wording(status) }] : [];
+        return name ? [{ kind: "any", name, ...told(status) }] : [];
       }),
   );
 /** Text blocks where a name is followed by a block with only its status. */
@@ -81,7 +84,7 @@ const pairs = (selector, clean) => (text) =>
             {
               kind: "any",
               name: blocks[i - 1].replace(clean ?? "", ""),
-              open: wording(block),
+              ...told(block),
             },
           ]
         : [],
@@ -98,7 +101,7 @@ const marks = (names, open, closed) => (text) =>
           name = tidy(part.textContent) || name;
           return [];
         }
-        const row = { kind: "any", name, open: part.matches(open) };
+        const row = { kind: "any", name, ...told(part.matches(open)) };
         name = undefined;
         return row.name ? [row] : [];
       },
@@ -505,13 +508,13 @@ const mountainPowder = {
       ...area.Lifts.map((lift) => ({
         kind: "lift",
         name: lift.Name,
-        open: word(lift.StatusEnglish),
+        ...told(lift.StatusEnglish),
         ...powderHours(lift),
       })),
       ...area.Trails.map((trail) => ({
         kind: "trail",
         name: trail.Name,
-        open: word(trail.StatusEnglish),
+        ...told(trail.StatusEnglish),
         ...((["Park", "Halfpipe"].includes(trail.TrailIcon) ||
           trail.TerrainParkOnRun === "Yes") && {
           park: true,
@@ -594,7 +597,7 @@ function ashlandStatus(text) {
           rows.push({
             kind,
             name: cells[0].replace(/ \(easiest\)$/i, ""),
-            open: word(cells.at(-1)),
+            ...told(cells.at(-1)),
           });
         }
       }
@@ -682,6 +685,23 @@ function silverStarAlpine(text) {
   };
 }
 
+/**
+ * The words of a status at Revelstoke. "Marginal" has the class of a standby, so
+ * the class counts only without words. "Groomed" stands in place of a status there,
+ * and nothing on the page says that such a run is open.
+ */
+const revelstokeStatus = (name) => (row) => {
+  const text = row.querySelector(`.${name} .status-text`);
+  return (text && ownText(text)) || suffix(`${name}--`)(row);
+};
+
+/** A note at Grouse Mountain, such as "To Midstation", says that only a part is meant. */
+function grouseStatus(status, note) {
+  if (!note) return told(status);
+  const row = told(`${status} ${note}`);
+  return row.open === null ? row : told(null);
+}
+
 const bigWhiteDate = (text) =>
   text.match(/Last Updated:\s*<strong>(\w+ \d+\w*, 20\d\d)/i)?.[1];
 
@@ -714,7 +734,7 @@ function hudsonBay(text) {
               {
                 kind: lift ? "lift" : "trail",
                 name,
-                open: wording(status),
+                ...told(status),
                 park,
                 ...(lift && regularHours(card)),
               },
@@ -742,16 +762,14 @@ const mountainCapitalGroups = [
     kind: "lift",
     rows: 'li[class*="m-lift-status-"]',
     name: "h3",
-    open: ".m-status-open",
-    closed: ".m-status-closed",
+    status: mountainCapital,
     hours: ".has-m-h-small-font-size:not(.m-status)",
   },
   {
     kind: "trail",
     rows: "li.m-filter-target.m-filter-status",
     name: "h4",
-    open: ".m-status-open",
-    closed: ".m-status-closed",
+    status: mountainCapital,
     groomed: ".m-filter-value-groomed",
   },
 ];
@@ -829,7 +847,7 @@ function cherryRows(text) {
           {
             kind,
             name,
-            open: wording(status),
+            ...told(status),
             groomed: kind === "trail" && /^groomed$/i.test(condition),
           },
         ];
@@ -862,7 +880,7 @@ function marmotRows(text) {
             {
               kind,
               name,
-              open: wording(badges[0]),
+              ...told(badges[0]),
               groomed:
                 kind === "trail" && badges.some((t) => /^groomed$/i.test(t)),
             },
@@ -880,9 +898,7 @@ function eagleRows(text) {
       const name = tidy(heading?.querySelector(".label")?.textContent ?? "");
       if (!name) return [];
       const park = name === "Terrain Parks";
-      const open = wording(
-        heading.querySelector(".main-status")?.textContent ?? "",
-      );
+      const status = heading.querySelector(".main-status")?.textContent;
       const runs = [
         ...table.querySelectorAll("tr:not(.label-status-row)"),
       ].flatMap((row) => {
@@ -892,13 +908,13 @@ function eagleRows(text) {
           {
             kind: "trail",
             name: cells[0],
-            open: wording(cells[1]),
+            ...told(cells[1]),
             groomed: /^groomed$/i.test(cells[2]),
             park,
           },
         ];
       });
-      return park ? runs : [{ kind: "lift", name, open }, ...runs];
+      return park ? runs : [{ kind: "lift", name, ...told(status) }, ...runs];
     }),
   );
 }
@@ -1010,8 +1026,7 @@ export const sources = [
       kind,
       rows: ".sf-view-" + kind + "s tr[data-status]",
       name: "th",
-      open: '[data-status="open"]',
-      closed: '[data-status="closed"]',
+      status: attribute("[data-status]", "data-status"),
       groomed: kind === "trail" ? /· Groomed/i : undefined,
     })),
     snow: { base: "Base depth", fresh: "24-hour snow" },
@@ -1048,8 +1063,7 @@ export const sources = [
         kind: "lift",
         rows: ".pgri-clist--lifts .pgri-clist__row",
         name: ".pgri-clist__name",
-        open: ".pgri-clist__pill--open",
-        closed: ".pgri-clist__pill--closed",
+        status: suffix("pgri-clist__pill--"),
       },
       {
         kind: "trail",
@@ -1057,8 +1071,7 @@ export const sources = [
         name: ".pgri-groom__name",
         park: /\bpark$/i,
         clean: /^[●■◆]+\s*/,
-        open: ".pgri-groom__status--open",
-        closed: ".pgri-groom__status--closed",
+        status: suffix("pgri-groom__status--"),
       },
     ],
   },
@@ -1162,8 +1175,7 @@ export const sources = [
         park: true,
         rows: 'li[class*="m-terrain-status-"]',
         name: "h3",
-        open: ".m-status-open",
-        closed: ".m-status-closed",
+        status: mountainCapital,
       },
     ],
     aliases: {
@@ -1246,7 +1258,7 @@ export const sources = [
           if (e.matches(".jet-toggle__label-text")) {
             const status = e.querySelector(".lift-status")?.textContent ?? "";
             const name = tidy(e.textContent.replace(status, ""));
-            rows.push({ kind: "lift", name, open: wording(status) });
+            rows.push({ kind: "lift", name, ...told(status) });
           } else if (e.matches(".conditions-run-name"))
             rows.push({
               kind: "trail",
@@ -1256,10 +1268,7 @@ export const sources = [
             });
           else if (row?.kind !== "trail") continue;
           else if (e.matches(".run-status"))
-            row.open = verdict(
-              e.matches(".status-open"),
-              e.matches(".status-closed"),
-            );
+            Object.assign(row, told(suffix("status-")(e)));
           else row.groomed = e.matches(".groomed-groomed");
         }
         return rows;
@@ -1338,7 +1347,7 @@ export const sources = [
           .flatMap((heading) => heading.textContent.split("\u00a0"))
           .flatMap((part) => {
             const [, name, status] = tidy(part).match(/^(.+?) - (.+)$/) ?? [];
-            return name ? { kind: "lift", name, open: word(status) } : [];
+            return name ? { kind: "lift", name, ...told(status) } : [];
           }),
         ...[...page.querySelectorAll("#section1 tr")].flatMap((row) => {
           const [, name, status, condition] = row.querySelectorAll("td");
@@ -1346,7 +1355,7 @@ export const sources = [
           return {
             kind: "trail",
             name: tidy(name.textContent),
-            open: wording(status.textContent),
+            ...told(status.textContent),
             groomed: /^groomed$/i.test(tidy(condition.textContent)),
           };
         }),
@@ -1376,7 +1385,8 @@ export const sources = [
             return {
               kind: isLift ? "lift" : "trail",
               name: tidy(name),
-              open: /race in progress/i.test(status) ? false : wording(status),
+              // A run with a race on it is closed to everybody else.
+              ...told(/race in progress/i.test(status) ? "closed" : status),
               groomed: !!row.querySelector(".groomed-icon"),
               ...(hours && { hours: tidy(hours) }),
             };
@@ -1413,13 +1423,13 @@ export const sources = [
         ...lift.map((l) => ({
           kind: "lift",
           name: l.name,
-          open: word(l.status),
+          ...told(l.status),
           ...(typeof l.hours === "string" && { hours: tidy(l.hours) }),
         })),
         ...trail.map((t) => ({
           kind: "trail",
           name: t.name,
-          open: word(t.status),
+          ...told(t.status),
           groomed: /^groomed_/.test(t.groom_status),
         })),
       ];
@@ -1470,7 +1480,7 @@ export const sources = [
           return {
             kind: "trail",
             name: tidy(title.textContent),
-            open: wording(label),
+            ...told(label),
             groomed: label === "Open and Groomed",
           };
         }),
@@ -1506,7 +1516,7 @@ export const sources = [
             tidy(line).match(
               /^(chair lift|t\s*-\s*bar|handle tow)(?: \([^)]+\))?\s*-\s*(.+)$/i,
             ) ?? [];
-          return name ? [{ kind: "lift", name, open: wording(status) }] : [];
+          return name ? [{ kind: "lift", name, ...told(status) }] : [];
         });
         const runs = [...page.querySelectorAll("tr")].flatMap((row) => {
           const [, label, result, extra] = row.querySelectorAll("td");
@@ -1520,9 +1530,9 @@ export const sources = [
             return parts.map(([, section, status]) => ({
               kind: "trail",
               name: section + " " + name,
-              open: wording(status),
+              ...told(status),
             }));
-          return [{ kind: "trail", name, open: wording(result.textContent) }];
+          return [{ kind: "trail", name, ...told(result.textContent) }];
         });
         return lifts.concat(runs);
       }),
@@ -1543,13 +1553,11 @@ export const sources = [
               /^(?:([a-z +]+?) lifts?|(terrain park)):\s*(.+)$/i,
             ) ?? [];
           if (park)
-            return [
-              { kind: "trail", name: park, park: true, open: wording(status) },
-            ];
+            return [{ kind: "trail", name: park, park: true, ...told(status) }];
           return names
             ? names
                 .split(/\s*\+\s*/)
-                .map((name) => ({ kind: "lift", name, open: wording(status) }))
+                .map((name) => ({ kind: "lift", name, ...told(status) }))
             : [];
         }),
       ),
@@ -1573,13 +1581,13 @@ export const sources = [
         {
           kind: "lift",
           name: lift.lift_name,
-          open: wording(lift.lift_status),
+          ...told(lift.lift_status),
           ...between(lift.open_time, lift.close_time),
         },
         ...(lift.runs ?? []).map((run) => ({
           kind: "trail",
           name: run.run_name.replace(/^[🟢🟦◆♦️\s]+/u, ""),
-          open: wording(run.run_status),
+          ...told(run.run_status),
           groomed: run.groomed === true,
           park: /terrain park$/i.test(run.run_name),
         })),
@@ -1598,30 +1606,32 @@ export const sources = [
             kind: "lift",
             rows: ".lifts-runs__header:has(.lift-status)",
             name: "h2",
-            open: ".lift-status--open",
-            closed: ".lift-status--closed",
+            status: revelstokeStatus("lift-status"),
           },
           {
             kind: "trail",
             rows: ".lifts-runs__table tr",
             name: ".run-name",
-            open: ".run-status--open",
-            closed: ".run-status--closed",
+            status: revelstokeStatus("run-status"),
             groomed: ".run-status--groomed",
           },
         ],
       });
       // Each elevation band reports independently. An uncertain or conflicting
       // section cannot establish an opening or grooming of the entire run.
-      const runs = new Map();
-      for (const row of rows.filter((r) => r.kind === "trail")) {
-        const previous = runs.get(row.name);
-        if (previous) {
-          if (previous.open !== row.open) previous.open = null;
-          previous.groomed &&= row.groomed;
-        } else runs.set(row.name, row);
-      }
-      return [...rows.filter((r) => r.kind === "lift"), ...runs.values()];
+      const runs = Map.groupBy(
+        rows.filter((r) => r.kind === "trail"),
+        (r) => r.name,
+      );
+      return [
+        ...rows.filter((r) => r.kind === "lift"),
+        ...[...runs].map(([name, bands]) => ({
+          kind: "trail",
+          name,
+          ...joined(bands),
+          groomed: bands.every((band) => band.groomed),
+        })),
+      ];
     },
   },
 
@@ -1650,7 +1660,7 @@ export const sources = [
         ...rows(extra.lifts, "lifts").map((lift) => ({
           kind: "lift",
           name: tidy(lift.name),
-          open: word(lift.openingStatus),
+          ...told(lift.openingStatus),
           ...realHours(lift.openingTimesReal),
         })),
         ...rows(text, "trails")
@@ -1658,7 +1668,7 @@ export const sources = [
           .map((t) => ({
             kind: "trail",
             name: tidy(t.name),
-            open: word(t.openingStatus),
+            ...told(t.openingStatus),
             groomed: t.groomingStatus === "GROOMED",
             ...(t.trailLevel === "TERRAIN_PARKS" && { park: true }),
           })),
@@ -1689,14 +1699,14 @@ export const sources = [
                 kind: "trail",
                 name: park ? name.replace(/ Terrain Park$/i, "") : name,
                 ...(park && { park: true }),
-                open: word(comment),
+                ...told(/^(?:open|closed)$/i.test(comment) ? comment : null),
                 groomed: /^(AM|PM|Groomed)$/i.test(grooming),
               };
             }
             return {
               kind: title === "Lifts" ? "lift" : "trail",
               name,
-              open: wording(status),
+              ...told(status),
               ...(title === "Terrain Parks" && { park: true }),
               ...(title === "Lifts" && comment && { hours: comment }),
             };
@@ -1723,7 +1733,7 @@ export const sources = [
                   {
                     kind: "lift",
                     name: tidy(name.textContent),
-                    open: wording(status.textContent),
+                    ...told(status.textContent),
                     ...(hours && { hours: tidy(hours.textContent) }),
                   },
                 ]
@@ -1747,7 +1757,7 @@ export const sources = [
             return {
               kind: "trail",
               name,
-              open: wording(status.textContent),
+              ...told(status.textContent),
               ...(row.querySelector(
                 '.run_difficulty_icon[data-difficulty="5"]',
               ) && { park: true }),
@@ -1788,7 +1798,7 @@ export const sources = [
           return {
             kind: row.matches(".sierra_lift") ? "lift" : "trail",
             name,
-            open: word(status),
+            ...told(status),
             ...(park && { park: true }),
             ...(grooming && { groomed: grooming === "Yes" }),
           };
@@ -1836,6 +1846,7 @@ export const sources = [
         name: "td:first-child",
         open: '[uk-icon*="circle-check"]',
         closed: '[uk-icon*="x-square"]',
+        mark: attribute("[uk-icon]", "uk-icon"),
       },
       {
         kind: "trail",
@@ -1844,6 +1855,7 @@ export const sources = [
         clean: /\(Race Training\)$/,
         open: '[uk-icon*="circle-check"]',
         closed: '[uk-icon*="x-square"]',
+        mark: attribute("[uk-icon]", "uk-icon"),
       },
     ],
     aliases: {
@@ -1904,7 +1916,7 @@ export const sources = [
           return {
             kind: "lift",
             name: title,
-            open: word(liftStatus),
+            ...told(liftStatus),
             ...(first && !others.length && { hours: first }),
           };
         }),
@@ -1913,11 +1925,11 @@ export const sources = [
         ...trails.map(({ title, trailStatus }) => ({
           kind: "trail",
           name: title,
-          open: trailStatus.includes("open")
-            ? true
-            : trailStatus.includes("pendingInspection")
-              ? null
-              : false,
+          ...told(
+            ["open", "pendingInspection"].find((part) =>
+              trailStatus.includes(part),
+            ) ?? "closed",
+          ),
           groomed: trailStatus.includes("groomed"),
         })),
       ];
@@ -1977,8 +1989,7 @@ export const sources = [
     ].map((group) => ({
       ...group,
       name: ".gg-condition-label",
-      open: ".gg-condition-pill.is-open",
-      closed: ".gg-condition-pill.is-closed",
+      status: suffix("is-"),
     })),
     aliases: {
       "Handle Tow (Park Ave)": "Park Ave Tow",
@@ -1990,8 +2001,8 @@ export const sources = [
     name: "Saddleback Mountain",
     url: "https://saddlebackapi.netlify.app/.netlify/functions/getAll",
     page: "https://www.saddlebackmaine.com/mountain-report/",
-    // Every status is for this minute. After hours most turn into "out of
-    // period" or "forecast", which say nothing about the day.
+    // Every status is for this minute. After hours most turn into "out of period",
+    // which says nothing about the day, or "forecast", which is a plan.
     read: (text) => {
       const { lifts, trailsByName } = JSON.parse(text).data;
       return [
@@ -2002,7 +2013,7 @@ export const sources = [
           ({ name, openingStatus, groomingStatus, operatingHours }) => ({
             kind,
             name,
-            open: { OPEN: true, CLOSED: false }[openingStatus] ?? null,
+            ...told(openingStatus),
             groomed: groomingStatus === "GROOMED",
             ...(kind === "lift" &&
               between(operatingHours?.beginTime, operatingHours?.endTime)),
@@ -2077,7 +2088,7 @@ export const sources = [
         features.map(({ Name, Status }) => ({
           kind,
           name: Name,
-          open: Status.Open,
+          ...told(Status.Open),
           groomed: !!Status.Grooming,
         })),
       );
@@ -2096,8 +2107,12 @@ export const sources = [
             const cells = [...row.querySelectorAll(".cell")].map((e) =>
               tidy(e.textContent),
             );
-            const open = { Yes: true, No: false }[cells[2]] ?? null;
-            return { kind, name: cells[0], open };
+            const [name, , isOpen] = cells;
+            return {
+              kind,
+              name,
+              ...ticked(isOpen === "Yes", isOpen === "No", isOpen),
+            };
           }),
         ),
       ),
@@ -2226,8 +2241,7 @@ export const sources = [
       {
         kind: "any",
         rows: "li:has(.trailStatus)",
-        open: ".trailStatus.Open",
-        closed: ".trailStatus.Closed",
+        status: attribute(".trailStatus", "class"),
         clean: /(open|closed)$/i,
       },
     ],
@@ -2320,15 +2334,16 @@ export const sources = [
             return {
               kind: "lift",
               name: "Lift " + number,
-              open: verdict(/\d[AP]M/i.test(title), /closed$/i.test(title)),
+              ...ticked(/\d[AP]M/i.test(title), /closed$/i.test(title)),
               hours: name.querySelector(".scheduled-time")?.textContent,
             };
           return {
             kind: "trail",
             name: title,
-            open: verdict(
+            ...ticked(
               !!day?.querySelector(".fa-check-square"),
               !!day?.querySelector(".fa-times, .fa-window-close"),
+              day?.querySelector("[class*='fa-']")?.className,
             ),
           };
         }),
@@ -2376,8 +2391,7 @@ export const sources = [
         kind: "any",
         rows: ".cf26-run",
         name: ".cf26-run__name",
-        open: ".cf26-chip--open",
-        closed: ".cf26-chip--closed",
+        status: suffix("cf26-chip--"),
       },
     ],
   },
@@ -2423,6 +2437,7 @@ export const sources = [
         name: ".nom",
         open: ".jour.ok",
         closed: ".jour.not-ok",
+        mark: attribute(".jour", "class"),
       },
     ],
   },
@@ -2447,6 +2462,7 @@ export const sources = [
         name: ".name",
         open: '[data-open-day="true"]',
         closed: '[data-open-day="false"]',
+        mark: attribute("[data-open-day]", "data-open-day"),
         groomed: '[data-groomed="true"]',
       },
     ],
@@ -2462,8 +2478,7 @@ export const sources = [
         kind: "any",
         rows: ".mgf_liveInfo_item:has(.mgf_opening)",
         name: ".mgf_liveInfo_name",
-        open: ".mgf_opening-open",
-        closed: ".mgf_opening-close",
+        status: suffix("mgf_opening-"),
         clean: /^\d+[A-Z]?\s/,
       },
     ],
@@ -2489,8 +2504,7 @@ export const sources = [
         // A mountain is an item too, around those of its lifts.
         rows: "li.item:not(.domain)",
         name: ".title .name",
-        open: '.status[data-tippy^="Ouvert"]',
-        closed: '.status[data-tippy^="Fermé"]',
+        status: attribute(".status[data-tippy]", "data-tippy"),
         hours: ".hours",
       },
     ],
@@ -2542,9 +2556,10 @@ export const sources = [
           .map((row) => ({
             kind: "lift",
             name: tidy(row.querySelector("h6").textContent),
-            open: verdict(
+            ...ticked(
               !!row.querySelector(".services_status_icon_available"),
               !!row.querySelector(".services_status_icon_unavailable"),
+              suffix("services_status_icon_")(row),
             ),
           }))
           .filter((row) => /^(télé|tapis)/i.test(row.name));
@@ -2596,7 +2611,7 @@ export const sources = [
               kind,
               // "(14-A) Baldy" begins with its number on the paper map.
               name: Name.replace(/^\(\d+-? ?[A-Z]?\)\s*/, ""),
-              open: IsDay ? IsDayOpen : null,
+              ...told(IsDay ? IsDayOpen : null),
             }),
           ),
         );
@@ -2804,8 +2819,10 @@ export const sources = [
         kind: "any",
         rows: ".lift-box, .trail-box",
         name: "h4",
-        open: ".status-open:not(.w-condition-invisible)",
-        closed: ".status-closed:not(.w-condition-invisible)",
+        status: attribute(
+          '[class*="status-"]:not(.w-condition-invisible)',
+          "class",
+        ),
       },
     ],
     aliases: {
@@ -3037,12 +3054,12 @@ export const sources = [
         ...lifts.map(({ name, status }) => ({
           kind: "lift",
           name,
-          open: word(status),
+          ...told(status),
         })),
         ...runs.map(({ name, status }) => ({
           kind: "trail",
           name,
-          open: word(status),
+          ...told(status),
           park: /\bPark$/i.test(name),
         })),
       ];
@@ -3064,6 +3081,7 @@ export const sources = [
       name: ".cell-0",
       open: ".cell-1 .open-icon",
       closed: ".cell-1 .closed-icon",
+      mark: attribute(".cell-1 i", "class"),
     })),
     aliases: { "Terrain Parks": null },
   },
@@ -3154,7 +3172,9 @@ export const sources = [
             groomed: /Groomed$/,
           },
         ],
-      }).map((row) => (row.groomed ? { ...row, open: true } : row));
+      }).map(({ said, ...row }) =>
+        row.groomed ? { ...row, open: true } : { ...row, said },
+      );
       if (!isSameDay(conditions, text)) return trails;
       // The report names the chairs that run and says nothing about the others.
       const chairs = onPage(conditions, (page) =>
@@ -3214,7 +3234,7 @@ export const sources = [
               kind: "trail",
               name,
               park: true,
-              open: word(status),
+              ...told(status),
               counts: { total: features },
             }
           : [];
@@ -3242,7 +3262,7 @@ export const sources = [
             const [name, status] = [".title", ".summit"].map((part) =>
               tidy(row.querySelector("td" + part)?.textContent ?? ""),
             );
-            return name ? [{ kind: "lift", name, open: word(status) }] : [];
+            return name ? [{ kind: "lift", name, ...told(status) }] : [];
           },
         ),
         ...[...page.querySelectorAll("table.status.trail tr")].flatMap(
@@ -3259,7 +3279,7 @@ export const sources = [
               name,
               ...(isPark && { park: true }),
               // The key on the page: AM and PM say when an open run was groomed.
-              open: { O: true, AM: true, PM: true, X: false }[status] ?? null,
+              ...ticked(/^(?:O|AM|PM)$/.test(status), status === "X", status),
               groomed: /^[AP]M$/.test(status),
             };
           },
@@ -3299,8 +3319,7 @@ export const sources = [
         rows: ".fx-table-groom",
         name: ".fx-table-cell:nth-child(2)",
         // The grooming icon can replace the status icon.
-        open: 'img[data-src$="/open.svg"], img[src$="/open.svg"]',
-        closed: 'img[data-src$="/closed.svg"], img[src$="/closed.svg"]',
+        status: picture("img"),
         groomed:
           'img[data-src$="/groomed-v2.svg"], img[src$="/groomed-v2.svg"]',
       },
@@ -3337,7 +3356,7 @@ export const sources = [
           if (!label || !status) continue;
           if (grooming === undefined) {
             const name = label.replace(/,\s*Chair\s*\d+$/i, "");
-            rows.push({ kind: "lift", name, open: word(status) });
+            rows.push({ kind: "lift", name, ...told(status) });
             continue;
           }
           if (/experts? only/i.test(status))
@@ -3345,15 +3364,17 @@ export const sources = [
           rows.push({
             kind: "trail",
             name: label,
-            open: word(status),
+            ...told(status),
             groomed: /^Yes\s*\/\s*(?:AM|PM)\b/i.test(grooming),
             ...(/^(Half Hitch|Lamonga Pass)$/i.test(label) && { park: true }),
           });
         }
         // Another chair can list the same run without its expert restriction.
         for (const row of rows)
-          if (row.kind === "trail" && restricted.has(row.name.toLowerCase()))
+          if (row.kind === "trail" && restricted.has(row.name.toLowerCase())) {
             row.open = null;
+            delete row.state;
+          }
         return rows;
       });
     },
@@ -3388,10 +3409,7 @@ export const sources = [
           return [...section.querySelectorAll(".gbr-trail-row")].map((row) => ({
             kind,
             name: tidy(row.querySelector(".gbr-trail-row__name").textContent),
-            open: verdict(
-              row.matches(".gbr-trail-row--open"),
-              row.matches(".gbr-trail-row--closed"),
-            ),
+            ...told(suffix("gbr-trail-row--")(row)),
             ...(kind === "trail" && {
               groomed: !!row.querySelector(".gbr-trail-row__groomed"),
             }),
@@ -3426,7 +3444,7 @@ export const sources = [
               kind,
               // "OVER EASY, LOWER (Below top of Manzanita)"
               name: tidy(name.textContent.replace(/\(.*/s, "")),
-              open: word(tidy((kind === "lift" ? second : status).textContent)),
+              ...told(tidy((kind === "lift" ? second : status).textContent)),
               ...(kind === "trail" && {
                 groomed: !!groomed?.querySelector('img[src*="black-check"]'),
               }),
@@ -3472,7 +3490,7 @@ export const sources = [
             const [name, status] = [...tr.querySelectorAll("td")].map((td) =>
               tidy(td.textContent),
             );
-            return name && status ? [{ kind, name, open: word(status) }] : [];
+            return name && status ? [{ kind, name, ...told(status) }] : [];
           });
         }),
       );
@@ -3502,8 +3520,7 @@ export const sources = [
         kind: "trail",
         rows: ".tsr-report-app-trail-list-trail",
         name: "span:nth-child(2)",
-        open: ".tsr-report-app-icon-open",
-        closed: ".tsr-report-app-icon-closed",
+        status: suffix("tsr-report-app-icon-"),
         groomed: ".tsr-report-app-icon-groomed",
       },
     ],
@@ -3735,7 +3752,7 @@ export const sources = [
         Object.values(features).map((f) => ({
           kind,
           name: f.name,
-          open: word(f.openingStatus),
+          ...told(f.openingStatus),
           ...(kind === "trail" && {
             groomed: /^groomed/i.test(f.groomingStatus ?? ""),
           }),
@@ -3781,6 +3798,7 @@ export const sources = [
       name: ".field--name-title",
       open: ".icon-open, .icon-tick",
       closed: ".icon-close",
+      mark: attribute('[class^="icon-"]', "class"),
       groomed: kind === "trail" ? ".icon-tick" : undefined,
       hours: kind === "lift" ? ".notes" : undefined,
     })),
@@ -3817,14 +3835,14 @@ export const sources = [
           kind: "trail",
           name: run.name,
           ...more,
-          open: word(run.status),
+          ...told(run.status),
           groomed: run.grooming === "GROOMED",
         });
       return [
         ...lifts.map((lift) => ({
           kind: "lift",
           name: lift.name.replace(/\s*\(.*\)$/, ""),
-          open: word(lift.status),
+          ...told(lift.status),
           ...between(lift.operatingHours?.open, lift.operatingHours?.close),
         })),
         ...[...runs.values()].map((run) => trail(run)),
@@ -3860,13 +3878,13 @@ export const sources = [
                 ?.querySelector(".status__item__heading");
           if (!name || group === "nordic_trails") return [];
           const isLift = group === "terrain",
-            open = word(lifts[group]?.runs[run]?.key);
+            status = told(lifts[group]?.runs[run]?.key);
           return {
             kind: isLift ? "lift" : "trail",
             name: tidy(name.textContent),
             // Other rows give grooming or avalanche closures. The end of a closure
             // does not say that the run is open.
-            open: isLift || open === false ? open : null,
+            ...(isLift || status.open !== true ? status : { open: null }),
           };
         }),
       );
@@ -3888,8 +3906,7 @@ export const sources = [
       name: ".pgri-clist__name",
       clean: / Snowmaking$/,
       park: /\bterrain park$/i,
-      open: ".pgri-clist__pill--open",
-      closed: ".pgri-clist__pill--closed",
+      status: suffix("pgri-clist__pill--"),
     })),
     snow: {
       before: true,
@@ -3919,10 +3936,10 @@ export const sources = [
           [...page.querySelectorAll(`#${tab} .data-table li`)].map((row) => ({
             kind,
             name: ownText(row.firstElementChild),
-            // A note such as "To Midstation" says that only a part is meant.
-            open: tidy(row.querySelector(".note")?.textContent ?? "")
-              ? null
-              : word(ownText(row.lastElementChild)),
+            ...grouseStatus(
+              ownText(row.lastElementChild),
+              tidy(row.querySelector(".note")?.textContent ?? ""),
+            ),
             ...(tab === "parks" && { park: true }),
           })),
         ),
@@ -3953,14 +3970,14 @@ export const sources = [
             ...[...table.querySelectorAll("tr:has(> th)")].map((row) => ({
               kind: park ? "trail" : "lift",
               name: ownText(row.querySelector("th")),
-              open: word(tidy(row.querySelector("td").textContent)),
+              ...told(tidy(row.querySelector("td").textContent)),
               ...(park && { park: true }),
             })),
             ...[...table.querySelectorAll(".node--type-trail")].map((row) => ({
               kind: "trail",
               name: ownText(row.querySelector(".title")),
               // The first of two columns is the day.
-              open: word(
+              ...told(
                 row
                   .querySelector(".cell.status")
                   ?.querySelector("[title]")
@@ -3994,8 +4011,7 @@ export const sources = [
       kind,
       rows: kind === "lift" ? "#lifts li" : "#runs li",
       name: ".mtn-list__name",
-      open: '[data-status="open"]',
-      closed: '[data-status="closed"]',
+      status: attribute("[data-status]", "data-status"),
       groomed: kind === "trail" ? '[data-groomed="true"]' : undefined,
       hours: kind === "lift" ? '[data-note="hours"]' : undefined,
     })),
@@ -4029,6 +4045,7 @@ export const sources = [
             rows: ".basis-full:has(> .flex svg)",
             open: 'path[fill="#6A9769"]',
             closed: 'path[fill="#A6002D"]',
+            mark: attribute("path[fill]", "fill"),
           },
         ],
       }).map((row) => ({ ...row, ...hours.get(row.name) }));
@@ -4045,6 +4062,7 @@ export const sources = [
         name: ".col-trail-name",
         open: '.col-open-closed img[alt="yes"]',
         closed: '.col-open-closed img[alt="no"]',
+        mark: attribute(".col-open-closed img", "alt"),
       },
     ],
   },
@@ -4061,6 +4079,7 @@ export const sources = [
       name: "h6",
       open: '[id="OpenIcon"]',
       closed: '[id="ClosedIcon"]',
+      mark: attribute('[id$="Icon"]', "id"),
     })),
   },
   {
@@ -4073,8 +4092,7 @@ export const sources = [
         rows: ".trail-reports__table-item",
         name: ".trail-reports__table-item--name",
         clean: /\s*\((?:[A-Z ]{2,}|Ski School Only)\)$/,
-        open: '[data-status="open"]',
-        closed: '[data-status="closed"]',
+        status: attribute("[data-status]", "data-status"),
         hours: ".trail-reports__table-item--hours",
       },
     ],
@@ -4121,6 +4139,7 @@ export const sources = [
         rows: '[class^="col-"]:has(.fa-check, .fa-remove)',
         open: ".fa-check",
         closed: ".fa-remove",
+        mark: attribute(".fa", "class"),
         groomed: 'img[src*="snowcat"]',
       },
     ],
@@ -4145,7 +4164,7 @@ export const sources = [
         [...page.querySelectorAll("div[data-info]")].map((popup) => ({
           kind: /Difficulty:/.test(popup.textContent) ? "trail" : "lift",
           name: tidy(popup.querySelector("h3")?.textContent ?? ""),
-          open: wording(popup.querySelector("strong")?.textContent ?? ""),
+          ...told(popup.querySelector("strong")?.textContent ?? ""),
         })),
       ),
     snow: { base: "Base depth", fresh: "New snow \\(24 hours\\)" },
@@ -4158,8 +4177,7 @@ export const sources = [
       kind,
       rows: `#${kind}s_tab .snow-dashboard__status`,
       name: ".snow-dashboard__status-name",
-      open: ".circle-status.open",
-      closed: ".circle-status.closed",
+      status: attribute(".circle-status", "class"),
       clean: /\s*\([A-Z]-Lift\)$/,
       groomed: kind === "trail" ? /\bGroomed/ : undefined,
     })),
@@ -4186,6 +4204,7 @@ export const sources = [
         name: ".lift-col-name",
         open: ".lift-col-day.lift-open",
         closed: ".lift-col-day.lift-closed",
+        mark: (row) => row.querySelector(".lift-col-day")?.textContent,
         hours: ({ dataset }) =>
           between(clockOf(dataset.liftOpen), clockOf(dataset.liftClose))?.hours,
       },
@@ -4207,11 +4226,11 @@ export const sources = [
               !!row.querySelector(
                 `.trail_icon.${mark}:not(.w-condition-invisible)`,
               );
-          if (lift) return { kind: "lift", name: lift, open: wording(status) };
+          if (lift) return { kind: "lift", name: lift, ...told(status) };
           return {
             kind: "trail",
             name: title.replace(/[\s-]*\(?(?:closes at|top only).*$/i, ""),
-            open: verdict(shown("open"), shown("closed")),
+            ...ticked(shown("open"), shown("closed")),
             groomed: shown("groomed"),
           };
         }),
@@ -4227,8 +4246,7 @@ export const sources = [
         kind: "any",
         rows: "tr:has(img)",
         name: "td:first-child",
-        open: 'img[src*="status-open"]',
-        closed: 'img[src*="status-closed"]',
+        status: picture('img[src*="status-"]'),
       },
     ],
   },
@@ -4280,12 +4298,9 @@ export const sources = [
       kind,
       rows: `[data-cjs="jour"] .${kind}-column-row${kind === "lift" ? "-element" : ""}`,
       name: kind === "lift" ? ".lift-name-element" : ".trail-name",
-      open:
-        (kind === "lift" ? ".lift-open-element" : ".trail-open") +
-        ' img[src*="/open.png"]',
-      closed:
-        (kind === "lift" ? ".lift-open-element" : ".trail-open") +
-        ' img[src*="/close.png"]',
+      status: picture(
+        (kind === "lift" ? ".lift-open-element" : ".trail-open") + " img",
+      ),
       clean: /^\d*[A-Z]*\s*-\s*/,
       groomed: kind === "trail" ? ".trail-groom .gcircle" : undefined,
     })),
@@ -4299,8 +4314,7 @@ export const sources = [
         kind: "lift",
         rows: ".flexible_statuts_list_row",
         name: ".-name",
-        open: ".flexible_statuts_dot.-open",
-        closed: ".flexible_statuts_dot.-closed",
+        status: attribute(".flexible_statuts_dot", "class"),
       },
       {
         kind: "trail",
@@ -4328,8 +4342,7 @@ export const sources = [
         kind: "trail",
         rows: ".table-row",
         name: ".name",
-        open: ".slope-open",
-        closed: ".slope-close",
+        status: suffix("slope-"),
         groomed: ".icon-damee",
       },
     ],
@@ -4343,8 +4356,10 @@ export const sources = [
         kind: "any",
         rows: ".m_TableInfoLiveElement_item",
         name: ".m_TableInfoLiveElement_title",
-        open: ".m_TableInfoLiveElement_header .a_LiveStatusIcon-open",
-        closed: ".m_TableInfoLiveElement_header .a_LiveStatusIcon-close",
+        status: attribute(
+          ".m_TableInfoLiveElement_header .a_LiveStatusIcon",
+          "class",
+        ),
         clean: /\s*\(\w+\)$/,
         groomed: '.a_LiveStatusIcon-groom[title="Damée"]',
       },
@@ -4366,6 +4381,7 @@ export const sources = [
               name: "td.titre",
               open: '.ouverture img[alt="Oui"]',
               closed: '.ouverture img[alt="Non"]',
+              mark: attribute(".ouverture img", "alt"),
               groomed: '.travaillee img[alt="Oui"]',
             },
           ],
@@ -4382,8 +4398,7 @@ export const sources = [
         kind: "trail",
         rows: "tr:has(.pistes-etat)",
         name: "td:nth-child(2)",
-        open: ".pistes-etat--ouverte",
-        closed: ".pistes-etat--fermee",
+        status: suffix("pistes-etat--"),
       },
     ],
     snow: { fresh: "Accumulation 24 h", unit: "cm", before: true },
@@ -4404,8 +4419,7 @@ export const sources = [
         kind: "any",
         rows: "tr",
         name: cell(1),
-        open: "td:nth-child(2).open",
-        closed: "td:nth-child(2).closed",
+        status: attribute(cell(2), "class"),
       },
     ],
     snow: { base: "Base Depth", unit: "cm" },
@@ -4421,6 +4435,7 @@ export const sources = [
         name: ".run-name",
         open: 'img[alt="Open Day"]',
         closed: 'img[alt="Closed Day"]',
+        mark: attribute("img", "alt"),
       },
     ],
     snow: { base: "Base Depth", unit: "cm" },
@@ -4450,8 +4465,7 @@ export const sources = [
       rows: `table[aria-label="${list}"] tbody tr`,
       name: cell(1),
       // Amber stands for a lift or run that opens later.
-      open: ".s-open",
-      closed: ".s-closed",
+      status: suffix("s-"),
       groomed: list === "Trails" ? ".rg" : undefined,
     })),
     aliases: {
@@ -4471,7 +4485,7 @@ export const sources = [
           return {
             kind: "lift",
             name: tidy(name),
-            open: word(tidy(status)),
+            ...told(tidy(status)),
             hours: tidy(hours),
           };
         }),
@@ -4481,7 +4495,7 @@ export const sources = [
             return {
               kind: "trail",
               name: tidy(name.textContent),
-              open: word(row.dataset.status),
+              ...told(row.dataset.status),
               groomed: /· Groomed$/.test(tidy(detail.textContent)),
             };
           },
@@ -4508,9 +4522,13 @@ export const sources = [
           const [name, status, note = ""] = [...row.children].map((part) =>
               tidy(part.textContent),
             ),
-            open = word(status);
+            { open, ...more } = told(status);
           // A note beside an open lift limits it, such as to an hour or to racers.
-          return { kind: "lift", name, open: open && note ? null : open };
+          return {
+            kind: "lift",
+            name,
+            ...(open && note ? told(null) : { open, ...more }),
+          };
         }),
         ...[...page.querySelectorAll(".sbc-groom tbody tr")]
           .filter((row) =>
@@ -4548,7 +4566,7 @@ export const sources = [
             return {
               kind: "lift",
               name: name.replace(/ - .*$/, ""),
-              open: word(status),
+              ...told(status),
             };
           const groomed = status === "groomed";
           return {
@@ -4556,7 +4574,7 @@ export const sources = [
             name,
             // The parks are "The Village" and the run that they stand on.
             ...(name.startsWith("The Village - ") && { park: true }),
-            open: groomed || word(status),
+            ...told(groomed ? "open" : status),
             groomed,
           };
         }),
@@ -4610,13 +4628,13 @@ export const sources = [
         {
           kind: "lift",
           name: lift.name,
-          open: lift.open,
+          ...told(lift.open),
           ...between(lift.opening_at, lift.closing_at),
         },
         ...runs.map(({ name, open, groomed }) => ({
           kind: "trail",
           name,
-          open,
+          ...told(open),
           groomed,
         })),
       ]),
@@ -4688,7 +4706,7 @@ export const sources = [
             name: ownText(row),
             // The parks have a rating of their own.
             ...(row.matches(".terrain") && { park: true }),
-            open: groomed || word(status),
+            ...told(groomed ? "open" : status),
             groomed,
           };
         }),
@@ -4718,13 +4736,13 @@ export const sources = [
           const [name, status, condition] = cells;
           if (!name) return [];
           if (cells.length === 2)
-            return [{ kind: "lift", name, open: word(status) }];
+            return [{ kind: "lift", name, ...told(status) }];
           if (cells.length !== 4) return [];
           return [
             {
               kind: "trail",
               name,
-              open: word(status),
+              ...told(status),
               groomed: /^groomed$/i.test(condition),
             },
           ];
@@ -4745,8 +4763,7 @@ export const sources = [
         kind: "lift",
         rows: ".chair-header",
         name: "h2",
-        open: '.chair-status img[alt="open"]',
-        closed: '.chair-status img[alt="closed"]',
+        status: attribute(".chair-status img", "alt"),
         // The schedule of the day stands beside the status.
         hours: (row) =>
           tidy(row.querySelector(".chair-schd")?.textContent ?? "").match(
@@ -4757,9 +4774,7 @@ export const sources = [
         kind: "trail",
         rows: ".run",
         name: ".run-name",
-        open: '.run-status img[alt="open"]',
-        closed:
-          '.run-status img[alt="closed"], .run-status img[alt="closed-contest"]',
+        status: attribute(".run-status img", "alt"),
         groomed:
           '.run-groomed img[alt="groomed_am"], .run-groomed img[alt="groomed"]',
         park: /terrain park/i,
@@ -4782,7 +4797,7 @@ export const sources = [
       ...lifts.map(({ name, status }) => ({
         kind: "lift",
         name,
-        open: word(status),
+        ...told(status),
       })),
       ...grooming.map(({ name, groomed }) => ({
         kind: "trail",
