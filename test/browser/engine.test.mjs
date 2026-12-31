@@ -2428,10 +2428,19 @@ test("a note cannot open a feature of a hill without backcountry", async (t) => 
 test("Backcountry survives a lost graphics context", async (t) => {
   const ui = await above(t, sizes.desktop),
     { page, frames } = ui;
+  await ui.set({ layers: { trees: true } });
   await ui.click("Backcountry");
   await frames();
-  const spot = [Math.round(700 + 270), Math.round(450 + 120)];
-  const before = colorAt(await ui.shot("before a lost context"), ...spot);
+  // Open ground that is a hike out, and dense woods.
+  const spots = [
+    [970, 570],
+    [820, 250],
+  ];
+  const look = async (name) => {
+    const shot = await ui.shot(name);
+    return spots.flatMap((spot) => colorAt(shot, ...spot));
+  };
+  const before = await look("before a lost context");
   await page.evaluate(async () => {
     const canvas = document
         .querySelector("#host")
@@ -2446,7 +2455,7 @@ test("Backcountry survives a lost graphics context", async (t) => {
     await back;
   });
   await page.waitForTimeout(1500);
-  const after = colorAt(await ui.shot("after a lost context"), ...spot);
+  const after = await look("after a lost context");
   before.forEach((v, i) => assert.ok(Math.abs(v - after[i]) < 8, `${after}`));
 });
 
@@ -2666,6 +2675,24 @@ for (const size of ["desktop", "phone", "relief"])
     // Compare what the layer darkens, because slopes differ in light.
     const darker = [glade, dense].map((c, i) => plain[i][0] - c[0]);
     assert.ok(darker[0] < darker[1] - 10, "and is lighter than woods " + seen);
+    if (size !== "relief")
+      // The trees hide the ground, so they carry the tint too, also in the
+      // shader that cuts them away from steep ground.
+      for (const steepness of [false, true]) {
+        const wood = {};
+        for (const density of [false, true]) {
+          await ui.set({ layers: { trees: true, steepness, density } });
+          wood[density] = await look(`trees ${steepness} ${density}`);
+        }
+        const [thin, thick, bare] = wood.true.map((c, i) =>
+            apart(c, wood.false[i]),
+          ),
+          told = JSON.stringify({ steepness, thin, thick, bare });
+        assert.ok(thick > 4, "trees of dense woods have a tint " + told);
+        assert.ok(thin > 4, "and those of a glade " + told);
+        assert.ok(bare < 3, "a cut run has none " + told);
+        assert.ok(wood.true[0][0] > wood.true[1][0] + 15, "glades are lighter");
+      }
     assert.deepEqual(ui.errors, []);
   });
 

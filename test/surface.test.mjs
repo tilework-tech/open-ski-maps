@@ -15,7 +15,7 @@ import {
 } from "../engine/prepare.js";
 import { readPack } from "../pipeline/lib/files.mjs";
 import { decodeBlocks } from "./fixtures/blocks.mjs";
-import { resort } from "./fixtures/resort.mjs";
+import { computed, resort } from "./fixtures/resort.mjs";
 import { folder } from "./packs.mjs";
 
 const canvas = () => createCanvas(1, 1);
@@ -202,8 +202,9 @@ test("the 2D relief asks for the grids alone", () => {
 });
 
 test("transferring forest density leaves the same trees, lights and ground as on the page", () => {
-  const raw = resort();
-  for (const mask of ["bc7", "eac", "plain"]) {
+  for (const [raw, mask] of [resort(), computed()].flatMap((raw) =>
+    ["bc7", "eac", "plain"].map((mask) => [raw, mask]),
+  )) {
     const finish = prepareTerrain(raw);
     let terrain;
     const { made } = prepareMask(raw, { mask }, canvas, (density) => {

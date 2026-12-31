@@ -34,6 +34,10 @@ function withRun(run) {
 function ground(paint, run) {
   const canvas = createCanvas(1, 1);
   paint(createPack(withRun(run)), canvas);
+  return shade(canvas);
+}
+/** Red of the texel at `inside`. */
+function shade(canvas) {
   const { width } = canvas,
     at = (v) => Math.floor(((v + 2000) / 4000) * width);
   const [red] = canvas
@@ -49,6 +53,14 @@ test("a glade area thins the trees inside it, and an open area keeps them", () =
   assert.ok(forest > 200, "dense outside any area");
   assert.ok(glade > 30 && glade < 125, "spaced trees: " + glade);
   assert.ok(open > 200, "measured trees stay: " + open);
+});
+test("glades that overlap thin the trees once", () => {
+  const raw = withRun(zone({ glade: true }));
+  for (const id of ["again", "third"])
+    raw.trails.features.push({ ...zone({ glade: true }), id });
+  const canvas = createCanvas(1, 1);
+  paintCover(createPack(raw), canvas);
+  assert.equal(shade(canvas), ground(paintCover, zone({ glade: true })));
 });
 test("a narrow glade line leaves the woods beside it alone", () => {
   // Both runs pass 25 m from the point that `ground` reads.

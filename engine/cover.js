@@ -37,7 +37,8 @@ export function paintCover(pack, canvas) {
   ctx.putImageData(image, 0, 0);
   const draw = pen(ctx, pack.radius);
   // Glades thin the forest that is there. They never add trees.
-  ctx.globalCompositeOperation = "multiply";
+  // Where glades overlap, they thin it once.
+  ctx.globalCompositeOperation = "darken";
   for (const { path, glade, area, width_m = 68 } of pack.trails)
     if (glade) draw(path, "#560000", area ? 1 : width_m, area);
   ctx.globalCompositeOperation = "source-over";
