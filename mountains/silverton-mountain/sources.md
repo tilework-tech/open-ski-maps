@@ -1,0 +1,11 @@
+# Silverton Mountain · source notes
+
+© [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0. Extract and checks dated 2026-12-30.
+
+- **Closure:** the BLM closes the public land here to all entry from November 1 to the end of the ski season, and no later than June 15 ([72 FR 29545](https://www.govinfo.gov/content/pkg/FR-2007-05-29/html/E7-10166.htm), 2007). Nobody confirmed with the BLM that the notice is still in force. The resort offers [guided skiing, and unguided skiing in spring](https://silvertonmountain.com/mountain/schedule/). A note on the map says so, and forest tracks in the ski area carry a label.
+- **Ski lines** need no hike and stay inside the [mapped ski area](https://www.openstreetmap.org/way/528964433), on [BLM land](https://gis.blm.gov/coarcgis/rest/services/lands/BLM_Colorado_Surface_Management_Agency/MapServer/1) and off private mining claims. Some of those claims belong to the resort, but the public data does not tell them apart.
+- **Mines:** [ski-line-exclusions.json](ski-line-exclusions.json) keeps the lines 80 m from the mine points and areas of [USGS USMIN](https://energy.usgs.gov/arcgis/rest/services/Hosted/USMin_Prospect_and_mine_related_map_features/FeatureServer) and from the [EPA source mines](https://services.arcgis.com/cJ9YHowT8TU7DUyn/arcgis/rest/services/BPMD_Source_Mines_StoryMap/FeatureServer/0) of the Bonita Peak Mining District, a Superfund site. The EPA has no boundary for the site yet, only a placeholder. All 12 lines are also at least 50 m from the openings, piles and areas in the [Colorado and Forest Service inventory](https://cgsarcimage.mines.edu/arcgis/rest/services/AML/CGS_USFS_AML/MapServer), which covers only Forest Service land. No list of old mines is complete.
+- **Avalanches:** almost every run has a pitch over 35°, and the resort requires avalanche gear at all times. County Road 110 can close for avalanches.
+- Nobody has checked the lines on the ground, and they imply no right of access.
+- The snow report page gives no opening status for the lift or any run. OpenStreetMap has one building at the base without a name, so the map shows no lodge.
+- [USGS 3DEP](https://www.usgs.gov/3d-elevation-program) 1 m lidar covers the whole map: UT_COUTAML_D24 94%, CO_SanJuan_NF_2017 6% and CO_SanLuisJuanMiguel_2020_D20 1%.

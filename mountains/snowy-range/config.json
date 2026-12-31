@@ -1,0 +1,23 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Snowy Range",
+  "slug": "snowy-range",
+  "region": "Rocky Mountains",
+  "state": "Wyoming",
+  "country": "US",
+  "center": [
+    41.3376,
+    -106.1781
+  ],
+  "website": "https://snowyrangeski.com/",
+  "lifts": {
+    "257372559": {
+      "seats": 2
+    }
+  },
+  "lodges": {
+    "258407857": {
+      "name": "Day lodge"
+    }
+  }
+}

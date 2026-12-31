@@ -1,0 +1,35 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Granby Ranch",
+  "slug": "granby-ranch",
+  "region": "Rocky Mountains",
+  "state": "Colorado",
+  "country": "US",
+  "center": [
+    40.0311,
+    -105.9027
+  ],
+  "website": "https://granbyranch.com/",
+  "lifts": {
+    "1353990703": {
+      "name": "Stagecoach Carpet",
+      "archetype": "carpet"
+    }
+  },
+  "trails": {
+    "771150221": {
+      "name": "Bronc Rider"
+    },
+    "771150228": {
+      "name": "Prairie Dog"
+    }
+  },
+  "lodges": {
+    "1131069909": {}
+  },
+  "backcountry": {
+    "1353990707": {
+      "accessLabel": "Uphill pass, waiver and armband required"
+    }
+  }
+}

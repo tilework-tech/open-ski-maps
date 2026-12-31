@@ -1,0 +1,258 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "snowy-range-wyoming",
+  "slug": "snowy-range",
+  "name": "Snowy Range",
+  "region": "Rocky Mountains",
+  "state": "Wyoming",
+  "country": "US",
+  "website": "https://snowyrangeski.com/",
+  "center": [
+    41.3376,
+    -106.1781
+  ],
+  "bounds": [
+    -106.21394,
+    41.31059,
+    -106.14226,
+    41.36461
+  ],
+  "timezone": "America/Denver",
+  "projection": {
+    "origin": [
+      41.3376,
+      -106.1781
+    ],
+    "metersPerDegree": [
+      111061.6,
+      83704.5
+    ]
+  },
+  "radius_m": 3000,
+  "elevation": {
+    "summit_m": 2940,
+    "base_m": 2674
+  },
+  "stats": {
+    "lifts": 5,
+    "trails": 36,
+    "vertical_m": 266,
+    "trailLength_km": 19.5,
+    "easy": 9,
+    "intermediate": 16,
+    "advanced": 10,
+    "expert": 0,
+    "glades": 0,
+    "lit": 0,
+    "longestRun_m": 1661
+  },
+  "nightSkiing": {
+    "available": null
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 601,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 1536,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 0.9994
+    }
+  },
+  "areas": [
+    {
+      "name": "Day lodge",
+      "point": [
+        -448,
+        -402
+      ]
+    },
+    {
+      "name": "Sundance Lift",
+      "point": [
+        220,
+        200
+      ]
+    },
+    {
+      "name": "Chute Lift",
+      "point": [
+        -996,
+        101
+      ]
+    },
+    {
+      "name": "Pioneer Lift",
+      "point": [
+        -82,
+        -284
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Snowy Range",
+      "icon": "peak",
+      "target": [
+        -325,
+        26
+      ],
+      "elevation_m": 2839,
+      "eye": [
+        2044,
+        756,
+        -1332
+      ],
+      "width_m": 1680
+    },
+    {
+      "name": "Day lodge",
+      "icon": "camera",
+      "target": [
+        -599,
+        -304
+      ],
+      "eye": [
+        963,
+        520,
+        -628
+      ],
+      "labels": [
+        "258407857",
+        "257372555",
+        "257372557",
+        "257372559",
+        "257372561"
+      ],
+      "readout": [
+        -448,
+        -402
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        -1000,
+        200
+      ],
+      "eye": [
+        -1282,
+        900,
+        778
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        4,
+        -1
+      ],
+      "eye": [
+        0,
+        2801,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 1820
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        41.33704,
+        -106.1902
+      ],
+      "elevation_m": 2940
+    },
+    "base": {
+      "coordinates": [
+        41.33672,
+        -106.1659
+      ],
+      "elevation_m": 2674
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/CYS/63,26/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KLAR/observations?limit=240",
+      "label": "NWS CYS and Laramie Regional Airport"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS · USGS 3DEP, GMTED2010 and SRTM",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "Public domain (USGS)"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS CYS and Laramie Regional Airport",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-31T00:24:31.152Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-31T00:00:26Z",
+    "elevation": [
+      "WY_SouthCentral_2020_D20 100%",
+      "USGS 1/3 arc-second 0%"
+    ],
+    "warnings": []
+  },
+  "backcountry": {
+    "available": false,
+    "because": []
+  },
+  "files": {
+    "weather": "weather.json"
+  }
+}

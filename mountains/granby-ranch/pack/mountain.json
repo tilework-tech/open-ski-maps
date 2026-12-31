@@ -1,0 +1,260 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "granby-ranch-colorado",
+  "slug": "granby-ranch",
+  "name": "Granby Ranch",
+  "region": "Rocky Mountains",
+  "state": "Colorado",
+  "country": "US",
+  "website": "https://granbyranch.com/",
+  "center": [
+    40.0422,
+    -105.9027
+  ],
+  "bounds": [
+    -105.93785,
+    40.01518,
+    -105.86755,
+    40.06922
+  ],
+  "timezone": "America/Denver",
+  "projection": {
+    "origin": [
+      40.0422,
+      -105.9027
+    ],
+    "metersPerDegree": [
+      111036.6,
+      85341.3
+    ]
+  },
+  "radius_m": 3000,
+  "elevation": {
+    "summit_m": 2795,
+    "base_m": 2539
+  },
+  "stats": {
+    "lifts": 6,
+    "trails": 40,
+    "vertical_m": 256,
+    "trailLength_km": 24.2,
+    "easy": 16,
+    "intermediate": 14,
+    "advanced": 10,
+    "expert": 0,
+    "glades": 1,
+    "lit": 4,
+    "longestRun_m": 1980
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit runs"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 601,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 1536,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 1
+    }
+  },
+  "areas": [
+    {
+      "name": "East Peak",
+      "point": [
+        951,
+        367
+      ]
+    },
+    {
+      "name": "West Peak",
+      "point": [
+        -1304,
+        273
+      ]
+    },
+    {
+      "name": "Granby Ranch Base Area",
+      "point": [
+        -307,
+        -271
+      ]
+    },
+    {
+      "name": "Kicking Horse Lift",
+      "point": [
+        440,
+        -230
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Granby Ranch",
+      "icon": "peak",
+      "target": [
+        217,
+        145
+      ],
+      "elevation_m": 2698,
+      "eye": [
+        -793,
+        1159,
+        -3652
+      ],
+      "width_m": 1985
+    },
+    {
+      "name": "Granby Ranch Base Area",
+      "icon": "camera",
+      "target": [
+        -269,
+        -95
+      ],
+      "eye": [
+        -244,
+        520,
+        -1124
+      ],
+      "labels": [
+        "1131069909",
+        "258665988",
+        "258665989",
+        "258665990",
+        "258665991",
+        "258665992",
+        "1353990703"
+      ],
+      "readout": [
+        -307,
+        -271
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        1400,
+        -200
+      ],
+      "eye": [
+        1500,
+        900,
+        -24
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        -2,
+        -1
+      ],
+      "eye": [
+        0,
+        3309,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 2150
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        40.03901,
+        -105.89176
+      ],
+      "elevation_m": 2795
+    },
+    "base": {
+      "coordinates": [
+        40.04431,
+        -105.90673
+      ],
+      "elevation_m": 2539
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/BOU/33,77/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KGNB/observations?limit=240",
+      "label": "NWS BOU and Granby-Grand County Airport"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS · USGS 3DEP, GMTED2010 and SRTM",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "Public domain (USGS)"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS BOU and Granby-Grand County Airport",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-31T00:24:16.953Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-30T23:58:26Z",
+    "elevation": [
+      "CO_NorthwestCO_2020_D20 100%"
+    ],
+    "warnings": []
+  },
+  "backcountry": {
+    "available": false,
+    "because": []
+  },
+  "files": {
+    "weather": "weather.json"
+  }
+}

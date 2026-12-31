@@ -7531,5 +7531,119 @@
     "night": false,
     "source": "https://www.skithebeav.com/",
     "liveOps": true
+  },
+  {
+    "slug": "silverton-mountain",
+    "name": "Silverton Mountain",
+    "state": "CO",
+    "region": "CO",
+    "center": [
+      -107.6561,
+      37.8743
+    ],
+    "status": "live",
+    "vertical": 3186,
+    "trails": 54,
+    "lifts": 1,
+    "glades": true,
+    "backcountry": true,
+    "night": false,
+    "source": "https://silvertonmountain.com/",
+    "liveOps": false
+  },
+  {
+    "slug": "ski-cooper",
+    "name": "Ski Cooper",
+    "state": "CO",
+    "region": "CO",
+    "center": [
+      -106.2888,
+      39.3544
+    ],
+    "status": "live",
+    "vertical": 1161,
+    "trails": 63,
+    "lifts": 5,
+    "glades": true,
+    "backcountry": true,
+    "night": false,
+    "source": "https://www.skicooper.com/",
+    "liveOps": false
+  },
+  {
+    "slug": "granby-ranch",
+    "name": "Granby Ranch",
+    "state": "CO",
+    "region": "CO",
+    "center": [
+      -105.9027,
+      40.0422
+    ],
+    "status": "live",
+    "vertical": 840,
+    "trails": 40,
+    "lifts": 6,
+    "glades": true,
+    "backcountry": false,
+    "night": true,
+    "source": "https://granbyranch.com/",
+    "liveOps": true
+  },
+  {
+    "slug": "snow-king-mountain",
+    "name": "Snow King Mountain",
+    "state": "WY",
+    "region": "WY",
+    "center": [
+      -110.7601,
+      43.4657
+    ],
+    "status": "live",
+    "vertical": 1703,
+    "trails": 46,
+    "lifts": 9,
+    "glades": true,
+    "backcountry": true,
+    "night": false,
+    "source": "https://snowkingmountain.com/",
+    "liveOps": false
+  },
+  {
+    "slug": "snowy-range",
+    "name": "Snowy Range",
+    "state": "WY",
+    "region": "WY",
+    "center": [
+      -106.1781,
+      41.3376
+    ],
+    "status": "live",
+    "vertical": 873,
+    "trails": 36,
+    "lifts": 5,
+    "glades": false,
+    "backcountry": false,
+    "night": false,
+    "source": "https://snowyrangeski.com/",
+    "liveOps": false
+  },
+  {
+    "slug": "pine-creek",
+    "name": "Pine Creek Ski Area",
+    "state": "WY",
+    "region": "WY",
+    "center": [
+      -110.8232,
+      42.0958
+    ],
+    "status": "live",
+    "vertical": 1362,
+    "trails": 34,
+    "lifts": 2,
+    "glades": true,
+    "backcountry": true,
+    "night": false,
+    "source": "https://www.pinecreekskiresort.com/",
+    "liveOps": false
   }
 ]

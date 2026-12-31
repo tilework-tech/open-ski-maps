@@ -2629,6 +2629,49 @@
       "mountains": ["wasatch-peaks-ranch"],
       "basis": "Private club. No public status report was found, and its website closed the connection before it answered with robots.txt.",
       "contact": "https://www.wasatchpeaksranch.com/"
+    },
+    "silverton-mountain": {
+      "name": "Silverton Mountain",
+      "status": "none",
+      "mountains": ["silverton-mountain"],
+      "basis": "The snow report page gives a forecast and road news, without an opening status for the lift or any run.",
+      "contact": "https://silvertonmountain.com/"
+    },
+    "ski-cooper": {
+      "name": "Ski Cooper",
+      "status": "none",
+      "mountains": ["ski-cooper"],
+      "basis": "The daily report of lifts and runs exists only as pictures, without text that a program can read.",
+      "contact": "https://www.skicooper.com/contact-us/"
+    },
+    "granby-ranch": {
+      "name": "Granby Ranch",
+      "status": "wired",
+      "mountains": ["granby-ranch"],
+      "basis": "robots.txt allows the dated report of lifts, runs, parks and snow. The website terms grant personal use and restrict copying and deep links, but do not mention automated reading. Only facts are kept.",
+      "terms": "https://granbyranch.com/terms-conditions/",
+      "contact": "https://granbyranch.com/contact-us/"
+    },
+    "snow-king-mountain": {
+      "name": "Snow King Mountain",
+      "status": "blocked",
+      "mountains": ["snow-king-mountain"],
+      "basis": "robots.txt allows the website, but it answers an identified program with a bot challenge. No report was read.",
+      "contact": "https://snowkingmountain.com/"
+    },
+    "snowy-range": {
+      "name": "Snowy Range Ski Area",
+      "status": "none",
+      "mountains": ["snowy-range"],
+      "basis": "The lift report explains “Open” as open for the season and has no date. On 30 December 2026 it listed the Virginian lift as open while the home page listed it as closed.",
+      "contact": "https://snowyrangeski.com/hours-and-directions/"
+    },
+    "pine-creek": {
+      "name": "Pine Creek Ski Area",
+      "status": "none",
+      "mountains": ["pine-creek"],
+      "basis": "The website gives planned lift hours and public days. Its conditions page still shows the end of last season.",
+      "contact": "https://www.pinecreekskiresort.com/contact-info"
     }
   }
 }
