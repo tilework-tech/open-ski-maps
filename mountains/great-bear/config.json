@@ -1,0 +1,36 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Great Bear Recreation Park",
+  "slug": "great-bear",
+  "region": "Minnehaha County",
+  "state": "South Dakota",
+  "country": "US",
+  "website": "https://www.greatbearpark.com/",
+  "center": [
+    43.5779,
+    -96.6653
+  ],
+  "nightSkiing": {
+    "available": true,
+    "source": "https://www.greatbearpark.com/faqs/"
+  },
+  "lifts": {
+    "1212413170": null
+  },
+  "trails": {
+    "1214114434": {
+      "name": "Beginner Area"
+    },
+    "1214114442": {
+      "name": "Gary's Gulch"
+    },
+    "1214114445": {
+      "name": "Old Lift Line"
+    }
+  },
+  "lodges": {
+    "1336502366": {
+      "name": "Lodge"
+    }
+  }
+}

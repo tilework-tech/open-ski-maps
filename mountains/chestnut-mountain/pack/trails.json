@@ -1,0 +1,26 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"554389089","name":"Geronimo","difficulty":"intermediate","path":[[210,-97],[246,-200],[251,-244]],"grooming":"unknown","length_m":155,"drop_m":19,"maxSlope_deg":15},
+{"id":"554389090","name":"Bunny","difficulty":"easy","path":[[242,-96],[265,-138],[286,-180]],"grooming":"unknown","length_m":95,"drop_m":7,"maxSlope_deg":18},
+{"id":"554389091","name":"Acorn","difficulty":"easy","path":[[230,-93],[253,-134],[274,-177]],"grooming":"unknown","length_m":95,"drop_m":8,"maxSlope_deg":9},
+{"id":"554389092","name":"Old Main","difficulty":"easy","path":[[251,-244],[193,-260],[-21,-299],[-95,-311],[-117,-315],[-142,-316],[-182,-318],[-221,-318],[-291,-318],[-301,-313],[-317,-305],[-325,-301],[-337,-294]],"grooming":"unknown","length_m":610,"drop_m":104,"maxSlope_deg":14},
+{"id":"554389093","name":"Black Hawk","difficulty":"intermediate","path":[[184,-145],[158,-163],[108,-196],[68,-219],[19,-230],[-26,-236],[-79,-234],[-101,-237]],"grooming":"unknown","length_m":317,"drop_m":71,"maxSlope_deg":23},
+{"id":"554389094","name":"Chute","difficulty":"intermediate","path":[[-101,-237],[-110,-265],[-129,-301],[-142,-316]],"grooming":"unknown","length_m":93,"drop_m":22,"maxSlope_deg":19},
+{"id":"554389095","name":"Fever","difficulty":"intermediate","path":[[-101,-237],[-182,-261],[-230,-278],[-277,-288],[-325,-301]],"grooming":"unknown","length_m":239,"drop_m":48,"maxSlope_deg":19},
+{"id":"554389096","name":"Eagle","difficulty":"advanced","path":[[155,-126],[80,-136],[67,-138],[54,-140],[-4,-156],[-86,-185]],"grooming":"unknown","length_m":260,"drop_m":61,"maxSlope_deg":27},
+{"id":"554389097","name":"Mine Shaft","difficulty":"advanced","path":[[-86,-185],[-172,-206],[-206,-195],[-229,-188],[-269,-182],[-297,-189],[-309,-204],[-327,-235]],"grooming":"unknown","length_m":281,"drop_m":60,"maxSlope_deg":22},
+{"id":"554389098","name":"Moser","difficulty":"intermediate","path":[[195,-61],[135,-66],[84,-68],[47,-74],[5,-83],[-20,-92],[-46,-101],[-65,-113],[-83,-122],[-93,-134],[-96,-145],[-98,-156]],"grooming":"unknown","length_m":333,"drop_m":64,"maxSlope_deg":22},
+{"id":"554389099","name":"Fox","difficulty":"intermediate","path":[[-98,-156],[-122,-168],[-138,-176],[-175,-181],[-217,-169],[-223,-168],[-241,-164],[-264,-165],[-294,-171],[-312,-184]],"grooming":"unknown","length_m":234,"drop_m":59,"maxSlope_deg":21},
+{"id":"554389100","name":"Buck","difficulty":"intermediate","path":[[98,81],[27,-16],[-23,-67],[-57,-90]],"grooming":"unknown","length_m":238,"drop_m":47,"maxSlope_deg":20},
+{"id":"554389101","name":"Catwalk","difficulty":"intermediate","path":[[-57,-90],[-106,-109],[-169,-128],[-198,-140],[-223,-168]],"grooming":"unknown","length_m":194,"drop_m":49,"maxSlope_deg":20},
+{"id":"554389102","name":"Apache","difficulty":"intermediate","path":[[98,81],[21,31],[-23,2],[-67,-45],[-151,-89],[-165,-94],[-211,-112],[-242,-128],[-272,-142],[-297,-147],[-316,-144],[-340,-139]],"grooming":"unknown","length_m":524,"drop_m":126,"maxSlope_deg":29},
+{"id":"554389103","name":"Warpath","difficulty":"advanced","path":[[64,88],[36,87],[-10,72],[-72,42],[-140,2],[-218,-25],[-253,-39],[-277,-51],[-304,-71],[-320,-88],[-339,-110],[-339,-125]],"grooming":"unknown","length_m":495,"drop_m":124,"maxSlope_deg":34},
+{"id":"554389104","name":"Crazy Horse","difficulty":"intermediate","path":[[36,87],[-23,102],[-79,110],[-125,109],[-174,104],[-225,82],[-252,43],[-281,10],[-313,-19],[-331,-44],[-337,-72],[-339,-110]],"grooming":"unknown","length_m":519,"drop_m":123,"maxSlope_deg":27},
+{"id":"1463267042","name":"Terrain Park","difficulty":null,"path":[[-221,-318],[-248,-304],[-301,-313]],"park":true,"grooming":"unknown","length_m":85,"drop_m":11,"maxSlope_deg":12},
+{"id":"1487318841","name":"Bobcat","difficulty":"intermediate","path":[[67,-138],[59,-135],[53,-127],[47,-115],[40,-106],[32,-96],[20,-88],[5,-83]],"grooming":"unknown","length_m":89,"drop_m":19,"maxSlope_deg":23},
+{"id":"1487318842","name":"Rookie's Ridge","difficulty":"easy","path":[[188,33],[47,-38]],"grooming":"unknown","length_m":159,"drop_m":15,"maxSlope_deg":10},
+{"id":"1487318843","name":"Farside Terrain Park","difficulty":"advanced","path":[[170,105],[180,105],[187,107],[195,115],[240,157],[257,185],[266,197],[284,214],[298,229],[305,245],[308,267],[309,301],[316,333]],"park":true,"grooming":"unknown","length_m":295,"drop_m":50,"maxSlope_deg":25}
+]
+}

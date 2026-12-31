@@ -1,0 +1,15 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"256776224","name":"Skid Row Lift","archetype":"carpet","seats":1,"path":[[-169,-255],[-82,-230]],"rise_m":8,"minutes":2.2,"estimated":true},
+{"id":"256776225","name":"Fanny Hill Lift","archetype":"surface","seats":1,"path":[[-130,-332],[-28,-284]],"surface":"rope","rise_m":10,"minutes":0.8,"estimated":true},
+{"id":"256776229","name":"Discovery Lift","archetype":"surface","seats":1,"path":[[-176,-229],[-197,-163]],"surface":"rope","rise_m":4,"minutes":0.5,"estimated":true},
+{"id":"256776230","name":"Sundowner Triple Chair","archetype":"triple","seats":3,"path":[[-184,-127],[-158,-100],[-128,-67],[-53,8],[-11,48],[38,94],[74,128],[104,156],[138,189]],"rise_m":67,"minutes":3.3,"estimated":true},
+{"id":"256776232","name":"Fourstar Express","archetype":"quad","seats":4,"path":[[-282,-107],[-263,-76],[-223,-19],[-192,25],[-150,87],[-112,137],[-57,208],[-18,260]],"detachable":false,"rise_m":88,"minutes":3.3,"estimated":true},
+{"id":"256776233","name":"Flight Deck","archetype":"double","seats":2,"path":[[-335,-77],[-337,-29],[-340,18],[-342,55],[-345,96],[-348,154],[-350,180],[-352,217]],"rise_m":42,"minutes":2.2,"estimated":true},
+{"id":"256776234","name":"Sugarbush Chair","archetype":"double","seats":2,"path":[[-283,-21],[-242,31],[-198,85],[-154,141],[-105,197],[-64,239],[-38,269]],"rise_m":83,"minutes":2.8,"estimated":true},
+{"id":"451956491","name":"Adventure Place Lift","archetype":"surface","seats":1,"path":[[-152,-285],[-85,-262]],"surface":"rope","rise_m":7,"minutes":0.5,"estimated":true},
+{"id":"1126798756","name":"Momentum Triple Chair","archetype":"triple","seats":3,"path":[[-63,-179],[-19,-155],[46,-121],[141,-73],[223,-31],[291,4],[338,28]],"rise_m":58,"minutes":3.3,"estimated":true}
+]
+}

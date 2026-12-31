@@ -1,0 +1,13 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"1238047969","name":"Run 3","difficulty":"intermediate","path":[[103,-39],[92,-79],[25,-123],[-10,-128]],"grooming":"unknown","lit":true,"length_m":158,"drop_m":16,"maxSlope_deg":14},
+{"id":"1238047970","name":"Run 4","difficulty":"intermediate","path":[[96,-29],[58,-41],[-2,-85],[-15,-122]],"grooming":"unknown","lit":true,"length_m":154,"drop_m":16,"maxSlope_deg":12},
+{"id":"1238047971","name":"Run 5","difficulty":"easy","path":[[95,-6],[72,-25],[9,-44],[-5,-32]],"grooming":"unknown","lit":true,"length_m":115,"drop_m":10,"maxSlope_deg":11},
+{"id":"1238047972","name":"Run 6","difficulty":"easy","path":[[93,3],[60,4],[25,-10],[10,-22],[-8,-30]],"grooming":"unknown","lit":true,"length_m":110,"drop_m":9,"maxSlope_deg":9},
+{"id":"1238047973","name":"Run 10","difficulty":"intermediate","path":[[-2,121],[-10,67],[-46,-9],[-65,-55],[-84,-106],[-109,-133]],"grooming":"unknown","lit":true,"length_m":282,"drop_m":36,"maxSlope_deg":16},
+{"id":"1238047974","name":"Run 11","difficulty":"advanced","path":[[-16,139],[-23,112],[-51,79],[-66,66]],"grooming":"unknown","lit":true,"length_m":93,"drop_m":19,"maxSlope_deg":17},
+{"id":"1238047975","name":"Run 12","difficulty":"expert","path":[[-21,144],[-54,129],[-91,90],[-101,66]],"grooming":"unknown","lit":true,"park":true,"length_m":118,"drop_m":21,"maxSlope_deg":20}
+]
+}

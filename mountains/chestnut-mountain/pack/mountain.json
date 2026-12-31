@@ -1,0 +1,246 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "chestnut-mountain-illinois",
+  "slug": "chestnut-mountain",
+  "name": "Chestnut Mountain Resort",
+  "region": "Jo Daviess County",
+  "state": "Illinois",
+  "country": "US",
+  "website": "https://www.chestnutmtn.com/",
+  "center": [
+    42.3174,
+    -90.3978
+  ],
+  "bounds": [
+    -90.43419,
+    42.29039,
+    -90.36141,
+    42.34441
+  ],
+  "timezone": "America/Chicago",
+  "projection": {
+    "origin": [
+      42.3174,
+      -90.3978
+    ],
+    "metersPerDegree": [
+      111080.6,
+      82437.8
+    ]
+  },
+  "radius_m": 3000,
+  "elevation": {
+    "summit_m": 311,
+    "base_m": 184
+  },
+  "stats": {
+    "lifts": 8,
+    "trails": 20,
+    "vertical_m": 127,
+    "trailLength_km": 5.3,
+    "easy": 4,
+    "intermediate": 11,
+    "advanced": 4,
+    "expert": 0,
+    "glades": 0,
+    "lit": 0,
+    "longestRun_m": 610
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "https://www.chestnutmtn.com/hours-of-operation/"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 601,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 1536,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 1
+    }
+  },
+  "areas": [
+    {
+      "name": "Resort Hotel",
+      "point": [
+        332,
+        -169
+      ]
+    },
+    {
+      "name": "Apache Quad",
+      "point": [
+        80,
+        86
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Chestnut Mountain Resort",
+      "icon": "peak",
+      "target": [
+        -57,
+        -122
+      ],
+      "elevation_m": 263,
+      "eye": [
+        -1438,
+        465,
+        -428
+      ],
+      "width_m": 1680
+    },
+    {
+      "name": "Mountainside Outfitters",
+      "icon": "camera",
+      "target": [
+        468,
+        -15
+      ],
+      "eye": [
+        -1102,
+        520,
+        -328
+      ],
+      "labels": [
+        "554386864",
+        "202623102",
+        "202623172",
+        "202623237",
+        "202623335",
+        "554664957"
+      ],
+      "readout": [
+        295,
+        -66
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        -200,
+        200
+      ],
+      "eye": [
+        -1370,
+        900,
+        -611
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        -12,
+        8
+      ],
+      "eye": [
+        0,
+        2801,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 1820
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        42.31663,
+        -90.39683
+      ],
+      "elevation_m": 311
+    },
+    "base": {
+      "coordinates": [
+        42.31865,
+        -90.40192
+      ],
+      "elevation_m": 184
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/DVN/72,103/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KDBQ/observations?limit=240",
+      "label": "NWS DVN and Dubuque Regional Airport"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS · USGS 3DEP, GMTED2010 and SRTM",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "Public domain (USGS)"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS DVN and Dubuque Regional Airport",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-31T08:13:07.926Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-31T07:17:41Z",
+    "elevation": [
+      "IA_EasternIA_2019_B19 54%",
+      "IL_8County_PlusChampaign_2019_B19 46%"
+    ],
+    "warnings": []
+  },
+  "backcountry": {
+    "available": false,
+    "because": []
+  },
+  "files": {
+    "weather": "weather.json"
+  }
+}

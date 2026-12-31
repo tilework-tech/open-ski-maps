@@ -1,0 +1,10 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"256861327","name":"Pearson Triple Chair","archetype":"triple","seats":3,"path":[[-37,-5],[-8,-15],[14,-23],[36,-30],[91,-49],[109,-56],[191,-84],[233,-99],[244,-102],[255,-105]],"rise_m":55,"minutes":2.3,"estimated":true},
+{"id":"256861328","name":"Fox T-Bar","archetype":"surface","seats":2,"path":[[-42,64],[200,99]],"surface":"t-bar","rise_m":42,"minutes":1.8,"estimated":true},
+{"id":"256861331","name":"Pony Magic Carpet","archetype":"carpet","seats":1,"path":[[-87,4],[-179,3]],"rise_m":12,"minutes":2.2,"estimated":true},
+{"id":"1214155328","name":"Bunny Magic Carpet","archetype":"carpet","seats":1,"path":[[-215,6],[-262,66]],"rise_m":5,"minutes":1.8,"estimated":true}
+]
+}

@@ -1,0 +1,254 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "perfect-north-indiana",
+  "slug": "perfect-north",
+  "name": "Perfect North Slopes",
+  "region": "Dearborn County",
+  "state": "Indiana",
+  "country": "US",
+  "website": "https://perfectnorth.com/",
+  "center": [
+    39.1456,
+    -84.8869
+  ],
+  "bounds": [
+    -84.9216,
+    39.11858,
+    -84.8522,
+    39.17262
+  ],
+  "timezone": "America/New_York",
+  "projection": {
+    "origin": [
+      39.1456,
+      -84.8869
+    ],
+    "metersPerDegree": [
+      111019.3,
+      86448.7
+    ]
+  },
+  "radius_m": 3000,
+  "elevation": {
+    "summit_m": 259,
+    "base_m": 145
+  },
+  "stats": {
+    "lifts": 12,
+    "trails": 21,
+    "vertical_m": 114,
+    "trailLength_km": 7.1,
+    "easy": 2,
+    "intermediate": 14,
+    "advanced": 4,
+    "expert": 1,
+    "glades": 0,
+    "lit": 3,
+    "longestRun_m": 821
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit runs"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 601,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 1536,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 1
+    }
+  },
+  "areas": [
+    {
+      "name": "Main Lodge",
+      "point": [
+        94,
+        -210
+      ]
+    },
+    {
+      "name": "Orange Chair",
+      "point": [
+        -132,
+        257
+      ]
+    },
+    {
+      "name": "Rope Tow",
+      "point": [
+        522,
+        -108
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Perfect North Slopes",
+      "icon": "peak",
+      "target": [
+        -14,
+        13
+      ],
+      "elevation_m": 216,
+      "eye": [
+        -155,
+        584,
+        -1877
+      ],
+      "width_m": 1680
+    },
+    {
+      "name": "Main Lodge",
+      "icon": "camera",
+      "target": [
+        109,
+        -31
+      ],
+      "eye": [
+        -95,
+        520,
+        -1146
+      ],
+      "labels": [
+        "28742824",
+        "28742250",
+        "256851050",
+        "256851051",
+        "256851052",
+        "256851053",
+        "256851054",
+        "256851055"
+      ],
+      "readout": [
+        94,
+        -210
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        800,
+        -200
+      ],
+      "eye": [
+        -534,
+        900,
+        -1402
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        26,
+        2
+      ],
+      "eye": [
+        0,
+        2801,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 1820
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        39.14243,
+        -84.88591
+      ],
+      "elevation_m": 259
+    },
+    "base": {
+      "coordinates": [
+        39.14871,
+        -84.88793
+      ],
+      "elevation_m": 145
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/ILN/22,39/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KI67/observations?limit=240",
+      "label": "NWS ILN and Cincinnati W Airport"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS · USGS 3DEP, GMTED2010 and SRTM",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "Public domain (USGS)"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS ILN and Cincinnati W Airport",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-31T07:43:05.659Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-31T07:18:47Z",
+    "elevation": [
+      "IN_Indiana_Statewide_LiDAR_2017_B17 100%"
+    ],
+    "warnings": []
+  },
+  "backcountry": {
+    "available": false,
+    "because": []
+  },
+  "files": {
+    "weather": "weather.json"
+  }
+}

@@ -1,0 +1,244 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "paoli-peaks-indiana",
+  "slug": "paoli-peaks",
+  "name": "Paoli Peaks",
+  "region": "Orange County",
+  "state": "Indiana",
+  "country": "US",
+  "website": "https://www.paolipeaks.com/",
+  "center": [
+    38.5584,
+    -86.5102
+  ],
+  "bounds": [
+    -86.54462,
+    38.53137,
+    -86.47578,
+    38.58543
+  ],
+  "timezone": "America/Indiana/Indianapolis",
+  "projection": {
+    "origin": [
+      38.5584,
+      -86.5102
+    ],
+    "metersPerDegree": [
+      111008.1,
+      87162.4
+    ]
+  },
+  "radius_m": 3000,
+  "elevation": {
+    "summit_m": 251,
+    "base_m": 165
+  },
+  "stats": {
+    "lifts": 5,
+    "trails": 12,
+    "vertical_m": 86,
+    "trailLength_km": 4.3,
+    "easy": 5,
+    "intermediate": 6,
+    "advanced": 1,
+    "expert": 0,
+    "glades": 0,
+    "lit": 0,
+    "longestRun_m": 580
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "https://www.paolipeaks.com/the-mountain/about-the-mountain/mountain-info.aspx"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 601,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 1536,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 1
+    }
+  },
+  "areas": [
+    {
+      "name": "Main Lodge",
+      "point": [
+        -188,
+        330
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Paoli Peaks",
+      "icon": "peak",
+      "target": [
+        -87,
+        127
+      ],
+      "elevation_m": 218,
+      "eye": [
+        747,
+        470,
+        -1319
+      ],
+      "width_m": 1680
+    },
+    {
+      "name": "Main Lodge",
+      "icon": "camera",
+      "target": [
+        -277,
+        487
+      ],
+      "eye": [
+        567,
+        520,
+        -1001
+      ],
+      "labels": [
+        "1120229255",
+        "256848876",
+        "256848878",
+        "256848879",
+        "256848881"
+      ],
+      "readout": [
+        -188,
+        330
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        200,
+        400
+      ],
+      "eye": [
+        687,
+        900,
+        -1333
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        1,
+        1
+      ],
+      "eye": [
+        0,
+        2801,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 1820
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        38.5553,
+        -86.51153
+      ],
+      "elevation_m": 251
+    },
+    "base": {
+      "coordinates": [
+        38.55757,
+        -86.50737
+      ],
+      "elevation_m": 165
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/LMK/22,90/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KHNB/observations?limit=240",
+      "label": "NWS LMK and Huntingburg"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Forest gaps filled from ESA WorldCover 2021 v200",
+      "url": "https://esa-worldcover.org/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS · USGS 3DEP, GMTED2010 and SRTM",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "Public domain (USGS)"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS LMK and Huntingburg",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-31T07:43:08.339Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-31T07:19:48Z",
+    "elevation": [
+      "IN_Indiana_Statewide_LiDAR_2017_B17 100%"
+    ],
+    "warnings": [
+      "0.1% of the forest map comes from ESA WorldCover, because Meta canopy data is missing there"
+    ]
+  },
+  "backcountry": {
+    "available": false,
+    "because": []
+  },
+  "files": {
+    "weather": "weather.json"
+  }
+}

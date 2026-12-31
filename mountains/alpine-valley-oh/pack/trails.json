@@ -1,0 +1,15 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"1318344073","name":"Main Street","difficulty":"intermediate","path":[[-268,46],[174,152]],"grooming":"classic","lit":true,"length_m":459,"drop_m":63,"maxSlope_deg":15},
+{"id":"1318344074","name":"Alpine Twist","difficulty":"easy","path":[[-262,-107],[-227,-112],[-93,-130],[17,-140],[112,-98],[219,-90]],"grooming":"classic","lit":true,"length_m":496,"drop_m":58,"maxSlope_deg":14},
+{"id":"1318344075","name":"Outer Limits","difficulty":"intermediate","path":[[-153,-137],[-96,-174],[-13,-181],[39,-171],[68,-127]],"grooming":"classic","lit":true,"length_m":259,"drop_m":32,"maxSlope_deg":13},
+{"id":"1318344076","name":"Exhibition","difficulty":"intermediate","path":[[-227,-112],[-206,-98],[-196,-48],[-135,-26],[-24,-23],[57,-27],[223,-54]],"grooming":"classic","lit":true,"length_m":505,"drop_m":55,"maxSlope_deg":14},
+{"id":"1318344077","name":"The Meadow","difficulty":"intermediate","path":[[-256,30],[63,55]],"grooming":"classic","lit":true,"length_m":323,"drop_m":47,"maxSlope_deg":19},
+{"id":"1318344078","name":"Mill Stream","difficulty":"easy","path":[[154,71],[248,-24]],"grooming":"classic","lit":true,"length_m":134,"drop_m":13,"maxSlope_deg":8},
+{"id":"1318344079","name":"322 Park","difficulty":null,"path":[[-144,21],[76,16]],"grooming":"classic","lit":true,"park":true,"length_m":222,"drop_m":27,"maxSlope_deg":11},
+{"id":"1318344080","name":"Upper Exhibition","difficulty":"advanced","path":[[-242,-18],[-135,-26]],"grooming":"classic","length_m":111,"drop_m":27,"maxSlope_deg":18},
+{"id":"1318344082","name":"Nugget","difficulty":"advanced","path":[[130,63],[160,143]],"grooming":"unknown","lit":true,"length_m":87,"drop_m":18,"maxSlope_deg":18}
+]
+}

@@ -36,10 +36,10 @@ uv venv .venv && uv pip install --python .venv/bin/python -r pipeline/raster/req
 Then give the resort's rough center. Outside the United States, add the country, for example `--state Québec --country CA`:
 
 ```sh
-npm run mountain -- mad-river-mountain --init --name "Mad River Mountain" --state Ohio --center 40.3166,-83.6754
+npm run mountain -- big-creek --init --name "Big Creek Ski Area" --state Ohio --center 41.6471,-81.1839
 ```
 
-This downloads terrain, forest, map and weather data, writes and validates `mountains/mad-river-mountain/pack/`, and puts the mountain on the explorer. It ends with a list of what a person should review. Correct `mountains/mad-river-mountain/config.json` and run `npm run mountain -- mad-river-mountain` again until the list is clean.
+This downloads terrain, forest, map and weather data, writes and validates `mountains/big-creek/pack/`, and puts the mountain on the explorer. It ends with a list of what a person should review. Correct `mountains/big-creek/config.json` and run `npm run mountain -- big-creek` again until the list is clean.
 
 To add a pack that was built elsewhere, run `npm run import:pack -- <pack folder>`. Its mountain must be in [mountains/index.json](mountains/index.json).
 

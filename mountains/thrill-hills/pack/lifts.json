@@ -1,0 +1,8 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"497195314","name":"Rope Tow","archetype":"surface","seats":1,"path":[[196,-52],[104,-45]],"surface":"rope","rise_m":11,"minutes":0.7,"estimated":true},
+{"id":"497195315","name":"Chairlift","archetype":"double","seats":2,"path":[[182,8],[148,12],[100,19],[47,26],[-4,33],[-48,40],[-83,44],[-134,51],[-167,56],[-190,59],[-200,60]],"rise_m":79,"minutes":2.9,"estimated":true}
+]
+}

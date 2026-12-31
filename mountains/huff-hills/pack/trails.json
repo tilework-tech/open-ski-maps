@@ -1,0 +1,25 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"846739502","name":"Bunny","difficulty":"easy","path":[[129,-41],[179,-87]],"grooming":"unknown","length_m":69,"drop_m":10,"maxSlope_deg":11},
+{"id":"1214157670","name":"Pheasant Run","difficulty":"easy","path":[[-262,267],[-272,234],[-254,225],[-230,219],[-217,210],[-202,189],[-193,182],[-184,175],[-164,171],[-116,131],[-108,120],[-80,79],[-70,49],[-66,39],[-57,-12],[-50,-52],[-30,-74],[-8,-75],[26,-77],[56,-96],[67,-101],[100,-116],[148,-145],[166,-156]],"grooming":"unknown","length_m":680,"drop_m":99,"maxSlope_deg":19},
+{"id":"1214157671","name":"Wild Turkey","difficulty":"easy","path":[[-164,171],[-127,175],[-84,176],[-44,190],[6,212],[11,214],[34,222],[63,229],[97,240],[119,240],[165,228],[214,200],[257,160],[275,101],[259,56],[244,23],[240,-15],[228,-36],[216,-58],[208,-82],[188,-139]],"grooming":"unknown","length_m":781,"drop_m":76,"maxSlope_deg":19},
+{"id":"1214157672","name":"T-Bone","difficulty":"easy","path":[[-241,-82],[-196,-85],[-148,-85],[-96,-82],[-30,-74]],"grooming":"unknown","length_m":216,"drop_m":41,"maxSlope_deg":22},
+{"id":"1214157673","name":"Annabelle","difficulty":"easy","path":[[-239,-245],[-259,-217],[-274,-191],[-276,-170],[-268,-155],[-228,-156],[-133,-183],[-116,-191],[-36,-228],[1,-238],[7,-240],[71,-240],[105,-224],[118,-207],[139,-185]],"grooming":"unknown","length_m":553,"drop_m":75,"maxSlope_deg":22},
+{"id":"1214157674","name":"Annabelle","difficulty":"easy","path":[[-108,120],[-93,125],[-80,130],[-60,131],[-34,135],[-23,136],[-7,120],[21,76]],"grooming":"unknown","length_m":163,"drop_m":14,"maxSlope_deg":24},
+{"id":"1214157675","name":"Buffalo Jump","difficulty":"intermediate","path":[[-193,182],[-189,155],[-162,141],[-108,120]],"grooming":"unknown","length_m":117,"drop_m":17,"maxSlope_deg":22},
+{"id":"1214157676","name":"Badger","difficulty":"intermediate","path":[[-70,49],[-44,53],[-20,60],[-9,63],[21,76],[49,79],[73,60],[115,64],[157,62],[175,49],[181,12],[228,-36]],"grooming":"unknown","length_m":371,"drop_m":45,"maxSlope_deg":26},
+{"id":"1214157677","name":"Haux Hill","difficulty":"intermediate","path":[[-57,-12],[26,-77]],"grooming":"unknown","length_m":108,"drop_m":24,"maxSlope_deg":17},
+{"id":"1214157678","name":"South Face","difficulty":"intermediate","path":[[-251,-108],[-240,-140],[-199,-154],[-161,-157],[-114,-153],[-83,-152],[-32,-152],[-20,-154],[56,-166],[109,-163],[143,-158]],"grooming":"unknown","length_m":427,"drop_m":65,"maxSlope_deg":23},
+{"id":"1214157679","name":"Snowshoe","difficulty":"intermediate","path":[[-218,-259],[-160,-253],[-94,-237],[-58,-230],[-10,-220],[74,-182],[160,-163]],"grooming":"unknown","length_m":400,"drop_m":75,"maxSlope_deg":18},
+{"id":"1214157680","name":"Northwest Face","difficulty":"intermediate","path":[[-213,-267],[-164,-270],[-110,-258],[1,-238]],"grooming":"unknown","length_m":222,"drop_m":47,"maxSlope_deg":24},
+{"id":"1214157681","name":"Bad Business","difficulty":"advanced","path":[[-162,141],[-171,106],[-168,75],[-150,43],[-118,12],[-57,-12]],"grooming":"unknown","length_m":218,"drop_m":36,"maxSlope_deg":28},
+{"id":"1214157682","name":"Antelope","difficulty":"advanced","path":[[-233,266],[-197,248],[-151,224],[-118,223],[-80,225],[11,214]],"grooming":"unknown","length_m":259,"drop_m":40,"maxSlope_deg":19},
+{"id":"1214157683","name":"Rattlesnake","difficulty":"advanced","path":[[-241,262],[-160,190],[-127,175]],"grooming":"unknown","length_m":147,"drop_m":25,"maxSlope_deg":25},
+{"id":"1214157684","name":"Lift Line","difficulty":"advanced","path":[[-93,125],[-42,79],[-20,60],[14,22],[83,-46],[92,-55],[151,-113],[181,-136]],"grooming":"unknown","length_m":385,"drop_m":62,"maxSlope_deg":21},
+{"id":"1214157685","name":"Big Rock","difficulty":"advanced","path":[[83,-46],[76,-69],[67,-101]],"grooming":"unknown","length_m":58,"drop_m":9,"maxSlope_deg":14},
+{"id":"1214157686","name":"Cougar","difficulty":"advanced","path":[[73,60],[98,39],[123,7],[142,-29],[208,-82]],"grooming":"unknown","length_m":204,"drop_m":42,"maxSlope_deg":28},
+{"id":"1214157687","name":"Coyote","difficulty":"advanced","path":[[-222,-233],[-181,-217],[-116,-191],[-20,-154]],"grooming":"unknown","length_m":223,"drop_m":50,"maxSlope_deg":24}
+]
+}

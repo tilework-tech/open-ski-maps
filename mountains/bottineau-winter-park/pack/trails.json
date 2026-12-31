@@ -1,0 +1,14 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"1214155327","name":"Pony Hill","difficulty":"easy","path":[[-92,-2],[-178,-5]],"grooming":"unknown","length_m":87,"drop_m":12,"maxSlope_deg":10},
+{"id":"1214155329","name":"Bunny Hill","difficulty":"easy","path":[[-249,69],[-208,12]],"grooming":"unknown","length_m":70,"drop_m":5,"maxSlope_deg":5},
+{"id":"1214155330","name":"Tower Trail","difficulty":"easy","path":[[250,-113],[238,-131],[222,-143],[194,-149],[164,-147],[117,-140],[68,-129],[33,-113],[6,-102],[-22,-84],[-35,-46],[-53,-19]],"grooming":"unknown","length_m":377,"drop_m":56,"maxSlope_deg":18},
+{"id":"1214155331","name":"Raceway","difficulty":"intermediate","path":[[238,-109],[216,-104],[192,-97],[135,-84],[113,-79],[57,-69],[18,-56],[-22,-28]],"grooming":"unknown","length_m":281,"drop_m":53,"maxSlope_deg":19},
+{"id":"1214155332","name":"Fox Trail","difficulty":"intermediate","path":[[194,93],[171,88],[68,67],[-47,47]],"grooming":"unknown","length_m":249,"drop_m":42,"maxSlope_deg":18},
+{"id":"1214155333","name":"Lone Tree","difficulty":"advanced","path":[[171,88],[168,62],[166,52],[161,44],[110,36],[8,34],[-44,30]],"grooming":"unknown","length_m":256,"drop_m":41,"maxSlope_deg":19},
+{"id":"1214155334","name":"Sunnyside","difficulty":"intermediate","path":[[183,105],[162,116],[128,131],[84,129],[43,120],[3,109],[-38,91],[-67,65]],"park":false,"grooming":"unknown","length_m":276,"drop_m":42,"maxSlope_deg":14},
+{"id":"1214155335","name":"Calamity","difficulty":"expert","path":[[216,-104],[201,-77],[189,-52],[187,-28],[158,-22],[135,-22],[22,-5],[-20,4]],"grooming":"unknown","length_m":299,"drop_m":48,"maxSlope_deg":22}
+]
+}

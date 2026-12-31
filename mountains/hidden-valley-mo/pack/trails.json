@@ -1,0 +1,19 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"1214431482","name":"Easy Street","difficulty":"easy","path":[[338,93],[373,58],[391,23]],"grooming":"unknown","length_m":89,"drop_m":7,"maxSlope_deg":11},
+{"id":"1214431483","name":"Red Bird Lane","difficulty":"easy","path":[[307,75],[318,56],[352,-3],[358,-29],[351,-58],[347,-78],[329,-107]],"grooming":"unknown","length_m":202,"drop_m":21,"maxSlope_deg":9},
+{"id":"1214431484","name":"T-Rav Way","difficulty":"easy","path":[[416,-95],[381,-98],[329,-107],[284,-143]],"grooming":"unknown","length_m":146,"drop_m":7,"maxSlope_deg":12},
+{"id":"1214431485","name":"Spirit Lane","difficulty":"easy","path":[[198,61],[226,12],[290,-104]],"grooming":"unknown","length_m":191,"drop_m":29,"maxSlope_deg":14},
+{"id":"1214431486","name":"Eureka","difficulty":"intermediate","path":[[142,163],[166,141],[216,110],[263,83],[318,56]],"grooming":"unknown","length_m":212,"drop_m":43,"maxSlope_deg":21},
+{"id":"1214431487","name":"Show Me","difficulty":"intermediate","path":[[148,182],[182,171],[226,151],[279,115],[307,75]],"grooming":"unknown","length_m":202,"drop_m":42,"maxSlope_deg":18},
+{"id":"1214431488","name":"270","difficulty":"intermediate","path":[[104,183],[128,136],[170,58],[225,-45],[267,-125]],"grooming":"unknown","length_m":356,"drop_m":69,"maxSlope_deg":18},
+{"id":"1214431489","name":"Arch Way","difficulty":"intermediate","path":[[128,136],[127,73],[133,-14],[147,-77],[163,-105],[180,-136],[226,-141]],"grooming":"unknown","length_m":334,"drop_m":55,"maxSlope_deg":18},
+{"id":"1214431490","name":"Meramec Valley","difficulty":"intermediate","path":[[163,-105],[125,-126],[74,-154],[24,-177],[-13,-199],[-44,-211]],"grooming":"unknown","length_m":236,"drop_m":34,"maxSlope_deg":19},
+{"id":"1214431491","name":"Route 66","difficulty":"intermediate","path":[[-407,72],[-420,7],[-408,-41],[-334,-88],[-233,-153],[-176,-186],[-103,-221]],"grooming":"unknown","length_m":476,"drop_m":66,"maxSlope_deg":18},
+{"id":"1214431492","name":"Cold Rush","difficulty":"advanced","path":[[-385,88],[-308,60],[-241,29],[-161,-2],[-156,-4],[-129,-27],[-113,-83],[-95,-143],[-69,-204]],"grooming":"unknown","length_m":477,"drop_m":66,"maxSlope_deg":21},
+{"id":"1214431493","name":"Ice Man's Ridge","difficulty":"advanced","path":[[98,202],[57,181],[46,174],[-15,136],[-101,85],[-161,-2]],"grooming":"unknown","length_m":347,"drop_m":83,"maxSlope_deg":24},
+{"id":"1214431494","name":"Continental Divide","difficulty":"advanced","path":[[46,174],[23,115],[-15,40],[-65,-39],[-113,-83]],"grooming":"unknown","length_m":315,"drop_m":75,"maxSlope_deg":22}
+]
+}

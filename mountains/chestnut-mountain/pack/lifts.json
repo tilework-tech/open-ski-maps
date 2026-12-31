@@ -1,0 +1,14 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"202623102","name":"Bunny Carpet","archetype":"carpet","seats":1,"path":[[266,-181],[218,-94]],"rise_m":8,"minutes":2.4,"estimated":true},
+{"id":"202623135","name":"Village Quad","archetype":"quad","seats":4,"path":[[-322,-245],[-250,-222],[-242,-219],[-164,-193],[-114,-177],[-105,-174],[-20,-147],[-3,-141],[58,-121],[138,-95],[177,-83],[203,-74]],"rise_m":125,"minutes":4.1,"estimated":true},
+{"id":"202623161","name":"Blackhawk Triple","archetype":"triple","seats":3,"path":[[-326,-287],[-283,-274],[-215,-252],[-158,-235],[-88,-213],[-18,-192],[43,-173],[80,-162],[141,-143],[172,-134]],"rise_m":121,"minutes":3.9,"estimated":true},
+{"id":"202623172","name":"Rookie's Ridge I","archetype":"triple","seats":3,"path":[[64,-42],[104,-44],[151,-45],[180,-46],[201,-46]],"rise_m":17,"minutes":1,"estimated":true},
+{"id":"202623236","name":"Apache Quad","archetype":"quad","seats":4,"path":[[-331,-130],[-268,-97],[-253,-89],[-213,-67],[-96,-6],[-63,11],[19,54],[80,86]],"rise_m":127,"minutes":3.5,"estimated":true},
+{"id":"202623237","name":"Rookie's Ridge II","archetype":"triple","seats":3,"path":[[39,-29],[56,-4],[78,27],[100,59],[114,79]],"rise_m":20,"minutes":1,"estimated":true},
+{"id":"202623335","name":"Far Side Triple","archetype":"triple","seats":3,"path":[[309,334],[282,291],[265,264],[237,218],[211,177],[186,137],[175,121]],"rise_m":50,"minutes":1.9,"estimated":true},
+{"id":"554664957","name":"Park Place Tow","archetype":"surface","seats":1,"path":[[65,208],[155,131]],"surface":"rope","rise_m":12,"minutes":0.9,"estimated":true}
+]
+}

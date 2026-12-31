@@ -1,0 +1,11 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"256856824","name":"Tiger Lift","archetype":"double","seats":2,"path":[[-127,-118],[-125,-99],[-121,-69],[-115,-25],[-110,11],[-109,17]],"rise_m":21,"minutes":1,"estimated":true},
+{"id":"256856825","name":"Show Me Lift","archetype":"triple","seats":3,"path":[[-77,-120],[-68,-75],[-55,-14],[-39,62],[-21,142],[-17,168]],"rise_m":69,"minutes":2.2,"estimated":true},
+{"id":"256856826","name":"Jayhawk Lift","archetype":"triple","seats":3,"path":[[116,-68],[116,-14],[117,23],[117,95],[118,168],[118,203]],"rise_m":71,"minutes":2,"estimated":true},
+{"id":"442940093","name":"Easy Rider","archetype":"carpet","seats":1,"path":[[-163,-198],[-210,-190]],"rise_m":3,"minutes":1.1,"estimated":true},
+{"id":"442940100","name":"Long Rider","archetype":"surface","seats":1,"path":[[-157,-128],[-176,-1]],"surface":"rope","rise_m":14,"minutes":0.9,"estimated":true}
+]
+}

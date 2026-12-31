@@ -1,0 +1,246 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "sundown-mountain-iowa",
+  "slug": "sundown-mountain",
+  "name": "Sundown Mountain Resort",
+  "region": "Dubuque County",
+  "state": "Iowa",
+  "country": "US",
+  "website": "https://sundownmtn.com/",
+  "center": [
+    42.5165,
+    -90.8228
+  ],
+  "bounds": [
+    -90.85931,
+    42.48949,
+    -90.78629,
+    42.54351
+  ],
+  "timezone": "America/Chicago",
+  "projection": {
+    "origin": [
+      42.5165,
+      -90.8228
+    ],
+    "metersPerDegree": [
+      111084.5,
+      82177.5
+    ]
+  },
+  "radius_m": 3000,
+  "elevation": {
+    "summit_m": 351,
+    "base_m": 220
+  },
+  "stats": {
+    "lifts": 6,
+    "trails": 20,
+    "vertical_m": 131,
+    "trailLength_km": 3.9,
+    "easy": 8,
+    "intermediate": 8,
+    "advanced": 4,
+    "expert": 0,
+    "glades": 0,
+    "lit": 0,
+    "longestRun_m": 415
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "https://sundownmtn.com/the-mountain/"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 601,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 1536,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 1
+    }
+  },
+  "areas": [
+    {
+      "name": "Sundown Mountain",
+      "point": [
+        229,
+        -39
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Sundown Mountain Resort",
+      "icon": "peak",
+      "target": [
+        -24,
+        -8
+      ],
+      "elevation_m": 301,
+      "eye": [
+        -1460,
+        465,
+        -344
+      ],
+      "width_m": 1680
+    },
+    {
+      "name": "South Lodge",
+      "icon": "camera",
+      "target": [
+        372,
+        139
+      ],
+      "eye": [
+        -1119,
+        520,
+        -264
+      ],
+      "labels": [
+        "904567409",
+        "202634978",
+        "202635522",
+        "202635523",
+        "202635524",
+        "202635525",
+        "202635526"
+      ],
+      "readout": [
+        197,
+        98
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        -600,
+        -200
+      ],
+      "eye": [
+        557,
+        900,
+        1393
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        1,
+        0
+      ],
+      "eye": [
+        0,
+        2801,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 1820
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        42.51804,
+        -90.81894
+      ],
+      "elevation_m": 351
+    },
+    "base": {
+      "coordinates": [
+        42.51803,
+        -90.82667
+      ],
+      "elevation_m": 220
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/DVN/58,112/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KDBQ/observations?limit=240",
+      "label": "NWS DVN and Dubuque Regional Airport"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Forest gaps filled from ESA WorldCover 2021 v200",
+      "url": "https://esa-worldcover.org/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS · USGS 3DEP, GMTED2010 and SRTM",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "Public domain (USGS)"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS DVN and Dubuque Regional Airport",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-31T07:42:48.784Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-31T07:15:37Z",
+    "elevation": [
+      "IA_EasternIA_2019_B19 100%"
+    ],
+    "warnings": [
+      "2.4% of the forest map comes from ESA WorldCover, because Meta canopy data is missing there"
+    ]
+  },
+  "backcountry": {
+    "available": false,
+    "because": []
+  },
+  "files": {
+    "weather": "weather.json"
+  }
+}

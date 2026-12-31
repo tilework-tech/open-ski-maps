@@ -1,0 +1,22 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"442940088","name":"Grenier's Gamble","difficulty":"intermediate","path":[[53,54],[76,11],[93,-76],[108,-86]],"grooming":"unknown","lit":true,"length_m":158,"drop_m":25,"maxSlope_deg":18},
+{"id":"442940090","name":"Rattlesnake","difficulty":"intermediate","path":[[103,196],[111,131],[136,88],[169,-62],[148,-75],[140,-79],[108,-86]],"park":true,"grooming":"no","lit":true,"length_m":343,"drop_m":68,"maxSlope_deg":18},
+{"id":"442940094","name":"Flatlands","difficulty":"easy","path":[[-141,18],[-150,-32],[-140,-137]],"grooming":"unknown","lit":true,"length_m":157,"drop_m":18,"maxSlope_deg":11},
+{"id":"442940095","name":"Gunslinger","difficulty":"intermediate","path":[[30,-6],[69,-86]],"grooming":"unknown","lit":true,"park":true,"length_m":90,"drop_m":14,"maxSlope_deg":14},
+{"id":"442940096","name":"Holiday Bowl","difficulty":"intermediate","path":[[-6,179],[38,175],[62,146],[53,54],[30,-6],[19,-26]],"grooming":"unknown","lit":true,"length_m":268,"drop_m":53,"maxSlope_deg":22},
+{"id":"442940097","name":"Holiday Bowl","difficulty":"intermediate","path":[[117,213],[103,196],[62,146]],"grooming":"unknown","lit":true,"length_m":90,"drop_m":24,"maxSlope_deg":19},
+{"id":"442940099","name":"Jayme's Way","difficulty":"intermediate","path":[[19,-26],[11,-41],[1,-47],[-3,-54],[-34,-86],[-53,-127]],"grooming":"unknown","length_m":128,"drop_m":16,"maxSlope_deg":14},
+{"id":"442940101","name":"Lower Six Shooter","difficulty":"intermediate","path":[[-80,17],[-108,-138]],"grooming":"unknown","length_m":159,"drop_m":22,"maxSlope_deg":14},
+{"id":"442940102","name":"Oregon Trail","difficulty":"easy","path":[[108,-86],[69,-86],[50,-87],[4,-98],[-53,-127],[-96,-148]],"grooming":"unknown","lit":true,"length_m":217,"drop_m":7,"maxSlope_deg":8},
+{"id":"442940104","name":"Rainbow Ridge","difficulty":"novice","path":[[-210,-190],[-213,-203],[-169,-206]],"grooming":"unknown","lit":true,"length_m":58,"drop_m":3,"maxSlope_deg":5},
+{"id":"442940105","name":"Rainbow Ridge","difficulty":"novice","path":[[-210,-190],[-207,-177],[-165,-185]],"grooming":"unknown","lit":true,"length_m":56,"drop_m":3,"maxSlope_deg":4},
+{"id":"442940107","name":"Santa Fe Trail","difficulty":"intermediate","path":[[-56,92],[-15,53],[8,1],[19,-26]],"grooming":"unknown","lit":true,"length_m":145,"drop_m":24,"maxSlope_deg":18},
+{"id":"442940111","name":"Six Shooter","difficulty":"advanced","path":[[-24,174],[-47,142],[-56,92],[-80,17]],"grooming":"unknown","lit":true,"length_m":176,"drop_m":47,"maxSlope_deg":22},
+{"id":"442940113","name":"Wagon Wheel","difficulty":"intermediate","path":[[-3,-54],[4,-98]],"grooming":"unknown","length_m":46,"drop_m":11,"maxSlope_deg":21},
+{"id":"442940114","name":"Wild Turkey","difficulty":"intermediate","path":[[-111,75],[-80,17]],"grooming":"unknown","lit":true,"length_m":66,"drop_m":8,"maxSlope_deg":21},
+{"id":"442940116","name":"Wild Turkey","difficulty":"intermediate","path":[[-47,142],[-89,107],[-111,75],[-130,45],[-141,18]],"grooming":"unknown","lit":true,"length_m":163,"drop_m":40,"maxSlope_deg":23}
+]
+}

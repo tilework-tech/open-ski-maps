@@ -1,0 +1,36 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Huff Hills Ski Resort",
+  "slug": "huff-hills",
+  "region": "Morton County",
+  "state": "North Dakota",
+  "country": "US",
+  "website": "https://www.huffhills.com/",
+  "center": [46.6292, -100.7225],
+  "nightSkiing": {
+    "available": true,
+    "source": "https://www.huffhills.com/events"
+  },
+  "lifts": {
+    "846739533": {
+      "name": "Bunny Tow"
+    },
+    "846739534": {
+      "name": "Blue Lift",
+      "seats": 2
+    },
+    "846739535": {
+      "name": "Green Lift",
+      "seats": 2
+    },
+    "846739536": null
+  },
+  "trails": {
+    "1214157670": {
+      "name": "Pheasant Run"
+    },
+    "1214157684": {
+      "name": "Lift Line"
+    }
+  }
+}

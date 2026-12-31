@@ -1,0 +1,8 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"237074794","name":"Subaru SkyTrac","archetype":"quad","seats":4,"path":[[-80,-41],[-82,-34],[-95,4],[-110,53],[-132,119],[-147,165],[-158,199],[-160,206]],"rise_m":55,"minutes":1.9,"estimated":true},
+{"id":"256858161","name":"Magic carpet","archetype":"carpet","seats":1,"path":[[38,-27],[114,20]],"rise_m":8,"minutes":2.1,"estimated":true}
+]
+}

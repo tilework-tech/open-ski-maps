@@ -1,0 +1,30 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Paoli Peaks",
+  "slug": "paoli-peaks",
+  "region": "Orange County",
+  "state": "Indiana",
+  "country": "US",
+  "website": "https://www.paolipeaks.com/",
+  "center": [38.5578, -86.5103],
+  "nightSkiing": {
+    "available": true,
+    "source": "https://www.paolipeaks.com/the-mountain/about-the-mountain/mountain-info.aspx"
+  },
+  "lifts": {
+    "256848875": {
+      "name": "CTEC-I"
+    },
+    "256848880": null
+  },
+  "trails": {
+    "1340471659": {
+      "park": true
+    }
+  },
+  "lodges": {
+    "1120229255": {
+      "name": "Main Lodge"
+    }
+  }
+}

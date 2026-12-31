@@ -1,0 +1,41 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Chestnut Mountain Resort",
+  "slug": "chestnut-mountain",
+  "region": "Jo Daviess County",
+  "state": "Illinois",
+  "country": "US",
+  "website": "https://www.chestnutmtn.com/",
+  "center": [
+    42.3206,
+    -90.402
+  ],
+  "nightSkiing": {
+    "available": true,
+    "source": "https://www.chestnutmtn.com/hours-of-operation/"
+  },
+  "lifts": {
+    "202623102": {
+      "name": "Bunny Carpet"
+    },
+    "202623172": {
+      "archetype": "triple",
+      "seats": 3
+    },
+    "202623237": {
+      "archetype": "triple",
+      "seats": 3
+    }
+  },
+  "lodges": {
+    "554386862": {
+      "name": "Resort Hotel"
+    },
+    "554386864": {
+      "name": "Mountainside Outfitters"
+    }
+  },
+  "trails": {
+    "1463267043": null
+  }
+}

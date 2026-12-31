@@ -1,0 +1,234 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "frost-fire-north-dakota",
+  "slug": "frost-fire",
+  "name": "Frost Fire Park",
+  "region": "Pembina Gorge",
+  "state": "North Dakota",
+  "country": "US",
+  "website": "https://frostfirepark.org/",
+  "center": [
+    48.9108,
+    -98.0671
+  ],
+  "bounds": [
+    -98.10803,
+    48.88382,
+    -98.02617,
+    48.93778
+  ],
+  "timezone": "America/Chicago",
+  "projection": {
+    "origin": [
+      48.9108,
+      -98.0671
+    ],
+    "metersPerDegree": [
+      111209.1,
+      73302.4
+    ]
+  },
+  "radius_m": 3000,
+  "elevation": {
+    "summit_m": 438,
+    "base_m": 336
+  },
+  "stats": {
+    "lifts": 2,
+    "trails": 9,
+    "vertical_m": 102,
+    "trailLength_km": 2.6,
+    "easy": 3,
+    "intermediate": 2,
+    "advanced": 4,
+    "expert": 0,
+    "glades": 0,
+    "lit": 0,
+    "longestRun_m": 461
+  },
+  "nightSkiing": {
+    "available": null
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 601,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 1536,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 1
+    }
+  },
+  "areas": [
+    {
+      "name": "Lyle & Margie's Day Lodge",
+      "point": [
+        -116,
+        -132
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Frost Fire Park",
+      "icon": "peak",
+      "target": [
+        -81,
+        40
+      ],
+      "elevation_m": 399,
+      "eye": [
+        1443,
+        465,
+        -411
+      ],
+      "width_m": 1680
+    },
+    {
+      "name": "Lyle & Margie's Day Lodge",
+      "icon": "camera",
+      "target": [
+        -289,
+        -83
+      ],
+      "eye": [
+        1106,
+        520,
+        -315
+      ],
+      "labels": [
+        "656372486",
+        "256862446",
+        "656392577"
+      ],
+      "readout": [
+        -116,
+        -132
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        -200,
+        400
+      ],
+      "eye": [
+        1155,
+        900,
+        957
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        -20,
+        7
+      ],
+      "eye": [
+        0,
+        2801,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 1820
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        48.90951,
+        -98.07013
+      ],
+      "elevation_m": 438
+    },
+    "base": {
+      "coordinates": [
+        48.91091,
+        -98.06366
+      ],
+      "elevation_m": 336
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/FGF/61,154/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KD55/observations?limit=240",
+      "label": "NWS FGF and Langdon"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS · USGS 3DEP, GMTED2010 and SRTM",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "Public domain (USGS)"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS FGF and Langdon",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-31T07:42:40.181Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-31T07:21:51Z",
+    "elevation": [
+      "ND_3DEPProcessing_D22 100%"
+    ],
+    "warnings": []
+  },
+  "backcountry": {
+    "available": false,
+    "because": []
+  },
+  "files": {
+    "weather": "weather.json"
+  }
+}

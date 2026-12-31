@@ -1,0 +1,8 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"256862446","name":"Lyle's Lift","archetype":"quad","seats":4,"path":[[252,-12],[202,4],[140,24],[54,53],[-34,81],[-118,109],[-190,133],[-222,143]],"rise_m":102,"minutes":3.7,"estimated":true},
+{"id":"656392577","name":"Magic Carpet","archetype":"carpet","seats":1,"path":[[67,-154],[-67,-153]],"rise_m":15,"minutes":3.2,"estimated":true}
+]
+}

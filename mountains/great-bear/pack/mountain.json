@@ -1,0 +1,235 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "great-bear-south-dakota",
+  "slug": "great-bear",
+  "name": "Great Bear Recreation Park",
+  "region": "Minnehaha County",
+  "state": "South Dakota",
+  "country": "US",
+  "website": "https://www.greatbearpark.com/",
+  "center": [
+    43.5774,
+    -96.6643
+  ],
+  "bounds": [
+    -96.70144,
+    43.5504,
+    -96.62716,
+    43.6044
+  ],
+  "timezone": "America/Chicago",
+  "projection": {
+    "origin": [
+      43.5774,
+      -96.6643
+    ],
+    "metersPerDegree": [
+      111105.2,
+      80773.4
+    ]
+  },
+  "radius_m": 3000,
+  "elevation": {
+    "summit_m": 467,
+    "base_m": 412
+  },
+  "stats": {
+    "lifts": 2,
+    "trails": 15,
+    "vertical_m": 55,
+    "trailLength_km": 2.3,
+    "easy": 2,
+    "intermediate": 6,
+    "advanced": 7,
+    "expert": 0,
+    "glades": 0,
+    "lit": 0,
+    "longestRun_m": 316
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "https://www.greatbearpark.com/faqs/"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 601,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 1536,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 1
+    }
+  },
+  "areas": [
+    {
+      "name": "Lodge",
+      "point": [
+        -13,
+        -63
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Great Bear Recreation Park",
+      "icon": "peak",
+      "target": [
+        -49,
+        135
+      ],
+      "elevation_m": 446,
+      "eye": [
+        266,
+        465,
+        -1476
+      ],
+      "width_m": 1680
+    },
+    {
+      "name": "Lodge",
+      "icon": "camera",
+      "target": [
+        -45,
+        114
+      ],
+      "eye": [
+        204,
+        520,
+        -1132
+      ],
+      "labels": [
+        "1336502366",
+        "237074794",
+        "256858161"
+      ],
+      "readout": [
+        -13,
+        -63
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        -400,
+        200
+      ],
+      "eye": [
+        -1277,
+        900,
+        -787
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        -24,
+        87
+      ],
+      "eye": [
+        0,
+        2801,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 1820
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        43.57561,
+        -96.66626
+      ],
+      "elevation_m": 467
+    },
+    "base": {
+      "coordinates": [
+        43.57777,
+        -96.66529
+      ],
+      "elevation_m": 412
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/FSD/100,66/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KFSD/observations?limit=240",
+      "label": "NWS FSD and Sioux Falls, Foss Field"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS · USGS 3DEP, GMTED2010 and SRTM",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "Public domain (USGS)"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS FSD and Sioux Falls, Foss Field",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-31T08:13:05.426Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-31T07:16:36Z",
+    "elevation": [
+      "SD_EasternSD_2020_B20 100%"
+    ],
+    "warnings": []
+  },
+  "backcountry": {
+    "available": false,
+    "because": []
+  },
+  "files": {
+    "weather": "weather.json"
+  }
+}

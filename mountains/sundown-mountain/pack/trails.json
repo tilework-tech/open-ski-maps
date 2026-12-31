@@ -1,0 +1,26 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"1238047169","name":"Buckeroo","difficulty":"intermediate","path":[[-108,-154],[-148,-153],[-190,-169],[-220,-177],[-236,-181],[-288,-187],[-306,-180]],"grooming":"classic","length_m":210,"drop_m":45,"maxSlope_deg":20},
+{"id":"1238047170","name":"Sun Express","difficulty":"intermediate","path":[[126,-149],[43,-166],[-25,-167],[-108,-154]],"grooming":"classic","length_m":242,"drop_m":47,"maxSlope_deg":18},
+{"id":"1238047171","name":"Turkey Ridge","difficulty":"intermediate","path":[[225,-62],[203,-110],[185,-153],[148,-156],[126,-149]],"grooming":"classic","length_m":164,"drop_m":36,"maxSlope_deg":18},
+{"id":"1238047172","name":"North Slope","difficulty":"intermediate","path":[[43,-166],[-121,-185],[-220,-177]],"grooming":"no","park":true,"length_m":270,"drop_m":52,"maxSlope_deg":17},
+{"id":"1240668496","name":"Sunbowl","difficulty":"easy","path":[[209,-16],[185,15],[170,42],[151,78],[125,108],[111,125],[101,130],[94,131],[88,128],[85,118],[85,107],[86,94],[82,80],[75,73],[63,68]],"grooming":"unknown","length_m":274,"drop_m":46,"maxSlope_deg":20},
+{"id":"1240668497","name":"Bullet","difficulty":"intermediate","path":[[133,82],[63,42]],"grooming":"unknown","length_m":85,"drop_m":26,"maxSlope_deg":25},
+{"id":"1240668498","name":"Pistol","difficulty":"easy","path":[[39,60],[10,58],[-6,53],[-25,46],[-63,26],[-83,20],[-95,13],[-169,-13],[-193,-38]],"grooming":"unknown","length_m":262,"drop_m":50,"maxSlope_deg":19},
+{"id":"1240668499","name":"Stampede","difficulty":"easy","path":[[56,12],[54,-29],[26,-46],[-27,-53],[-57,-55],[-131,-61],[-166,-86]],"grooming":"unknown","length_m":278,"drop_m":42,"maxSlope_deg":15},
+{"id":"1240668500","name":"Gun Barrel","difficulty":"advanced","path":[[176,-8],[66,-42]],"grooming":"unknown","length_m":123,"drop_m":43,"maxSlope_deg":29},
+{"id":"1240668501","name":"Hawkeye","difficulty":"intermediate","path":[[121,-138],[93,-121],[55,-108],[12,-94],[-47,-82],[-71,-85],[-87,-89],[-103,-95],[-132,-120]],"grooming":"unknown","length_m":278,"drop_m":45,"maxSlope_deg":16},
+{"id":"1240668502","name":"Mustang","difficulty":"easy","path":[[39,26],[-1,5],[-41,-6],[-71,-4],[-103,-10],[-119,-11]],"grooming":"unknown","length_m":169,"drop_m":32,"maxSlope_deg":17},
+{"id":"1240668503","name":"Andrew's","difficulty":"advanced","path":[[90,167],[47,149],[11,129],[-2,102],[-20,87],[-61,71],[-89,79],[-155,62],[-181,50],[-204,40],[-227,19],[-237,7]],"grooming":"no","length_m":392,"drop_m":80,"maxSlope_deg":23},
+{"id":"1240668504","name":"Snow Devil","difficulty":"advanced","path":[[85,187],[-6,172],[-43,172],[-75,170],[-105,164],[-132,154],[-155,135],[-198,102],[-211,77],[-217,58],[-235,25],[-242,11]],"grooming":"no","park":true,"length_m":415,"drop_m":82,"maxSlope_deg":24},
+{"id":"1240668505","name":"Racer's Edge","difficulty":"intermediate","path":[[-24,161],[-38,155],[-48,140],[-58,124],[-92,106],[-125,95],[-168,80],[-198,59]],"grooming":"no","park":true,"length_m":213,"drop_m":47,"maxSlope_deg":22},
+{"id":"1240668506","name":"Round Up","difficulty":"easy","path":[[-207,-41],[-235,-63],[-252,-92],[-276,-133]],"grooming":"unknown","length_m":118,"drop_m":18,"maxSlope_deg":24},
+{"id":"1240668507","name":"Coyote","difficulty":"intermediate","path":[[-155,-62],[-202,-57],[-232,-69]],"grooming":"unknown","length_m":83,"drop_m":22,"maxSlope_deg":23},
+{"id":"1240668508","name":"Sunshine","difficulty":"easy","path":[[248,11],[153,141]],"grooming":"unknown","length_m":162,"drop_m":13,"maxSlope_deg":15},
+{"id":"1240668509","name":"Kids Park","difficulty":"easy","path":[[262,-158],[319,-154]],"grooming":"unknown","length_m":57,"drop_m":5,"maxSlope_deg":7},
+{"id":"1335728252","name":"Cyclone","difficulty":"easy","path":[[171,178],[156,143]],"grooming":"unknown","length_m":39,"drop_m":8,"maxSlope_deg":14},
+{"id":"1335728253","name":"Headwall","difficulty":"advanced","path":[[-169,-93],[-248,-105]],"grooming":"unknown","length_m":84,"drop_m":27,"maxSlope_deg":21}
+]
+}

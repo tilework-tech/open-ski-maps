@@ -10219,5 +10219,309 @@
     "night": true,
     "source": "https://www.woodwardparkcity.com/",
     "liveOps": false
+  },
+  {
+    "slug": "huff-hills",
+    "name": "Huff Hills Ski Resort",
+    "state": "ND",
+    "region": "ND",
+    "center": [
+      -100.726,
+      46.6255
+    ],
+    "status": "live",
+    "vertical": 328,
+    "trails": 19,
+    "lifts": 3,
+    "glades": false,
+    "backcountry": false,
+    "night": true,
+    "source": "https://www.huffhills.com/",
+    "liveOps": false
+  },
+  {
+    "slug": "frost-fire",
+    "name": "Frost Fire Park",
+    "state": "ND",
+    "region": "ND",
+    "center": [
+      -98.0671,
+      48.9108
+    ],
+    "status": "live",
+    "vertical": 335,
+    "trails": 9,
+    "lifts": 2,
+    "glades": false,
+    "backcountry": false,
+    "night": false,
+    "source": "https://frostfirepark.org/",
+    "liveOps": false
+  },
+  {
+    "slug": "thrill-hills",
+    "name": "Thrill Hills",
+    "state": "ND",
+    "region": "ND",
+    "center": [
+      -97.9386,
+      46.5315
+    ],
+    "status": "live",
+    "vertical": 259,
+    "trails": 12,
+    "lifts": 2,
+    "glades": false,
+    "backcountry": false,
+    "night": false,
+    "source": "https://skithrillhills.com/",
+    "liveOps": false
+  },
+  {
+    "slug": "bottineau-winter-park",
+    "name": "Bottineau Winter Park",
+    "state": "ND",
+    "region": "ND",
+    "center": [
+      -100.4722,
+      48.9505
+    ],
+    "status": "live",
+    "vertical": 180,
+    "trails": 8,
+    "lifts": 4,
+    "glades": false,
+    "backcountry": false,
+    "night": true,
+    "source": "https://skibwp.com/",
+    "liveOps": false
+  },
+  {
+    "slug": "sundown-mountain",
+    "name": "Sundown Mountain Resort",
+    "state": "IA",
+    "region": "IA",
+    "center": [
+      -90.8228,
+      42.5165
+    ],
+    "status": "live",
+    "vertical": 430,
+    "trails": 20,
+    "lifts": 6,
+    "glades": false,
+    "backcountry": false,
+    "night": true,
+    "source": "https://sundownmtn.com/",
+    "liveOps": false
+  },
+  {
+    "slug": "crescent-hill",
+    "name": "Crescent Hill",
+    "state": "IA",
+    "region": "IA",
+    "center": [
+      -95.8634,
+      41.3937
+    ],
+    "status": "live",
+    "vertical": 233,
+    "trails": 16,
+    "lifts": 2,
+    "glades": false,
+    "backcountry": false,
+    "night": true,
+    "source": "https://explorecrescenthill.com/",
+    "liveOps": false
+  },
+  {
+    "slug": "seven-oaks",
+    "name": "Seven Oaks",
+    "state": "IA",
+    "region": "IA",
+    "center": [
+      -93.9547,
+      42.0296
+    ],
+    "status": "live",
+    "vertical": 180,
+    "trails": 11,
+    "lifts": 4,
+    "glades": false,
+    "backcountry": false,
+    "night": true,
+    "source": "https://sevenoaksrec.com/",
+    "liveOps": false
+  },
+  {
+    "slug": "great-bear",
+    "name": "Great Bear Recreation Park",
+    "state": "SD",
+    "region": "SD",
+    "center": [
+      -96.6643,
+      43.5774
+    ],
+    "status": "live",
+    "vertical": 180,
+    "trails": 15,
+    "lifts": 2,
+    "glades": false,
+    "backcountry": false,
+    "night": true,
+    "source": "https://www.greatbearpark.com/",
+    "liveOps": false
+  },
+  {
+    "slug": "chestnut-mountain",
+    "name": "Chestnut Mountain Resort",
+    "state": "IL",
+    "region": "IL",
+    "center": [
+      -90.3978,
+      42.3174
+    ],
+    "status": "live",
+    "vertical": 417,
+    "trails": 20,
+    "lifts": 8,
+    "glades": false,
+    "backcountry": false,
+    "night": true,
+    "source": "https://www.chestnutmtn.com/",
+    "liveOps": false
+  },
+  {
+    "slug": "villa-olivia",
+    "name": "Villa Olivia",
+    "state": "IL",
+    "region": "IL",
+    "center": [
+      -88.2217,
+      42.013
+    ],
+    "status": "live",
+    "vertical": 121,
+    "trails": 7,
+    "lifts": 4,
+    "glades": false,
+    "backcountry": false,
+    "night": true,
+    "source": "https://bartlettparks.org/villa-olivia/winter-sports/",
+    "liveOps": false
+  },
+  {
+    "slug": "perfect-north",
+    "name": "Perfect North Slopes",
+    "state": "IN",
+    "region": "IN",
+    "center": [
+      -84.8869,
+      39.1456
+    ],
+    "status": "live",
+    "vertical": 374,
+    "trails": 21,
+    "lifts": 12,
+    "glades": false,
+    "backcountry": false,
+    "night": true,
+    "source": "https://perfectnorth.com/",
+    "liveOps": false
+  },
+  {
+    "slug": "paoli-peaks",
+    "name": "Paoli Peaks",
+    "state": "IN",
+    "region": "IN",
+    "center": [
+      -86.5102,
+      38.5584
+    ],
+    "status": "live",
+    "vertical": 282,
+    "trails": 12,
+    "lifts": 5,
+    "glades": false,
+    "backcountry": false,
+    "night": true,
+    "source": "https://www.paolipeaks.com/",
+    "liveOps": false
+  },
+  {
+    "slug": "hidden-valley-mo",
+    "name": "Hidden Valley",
+    "state": "MO",
+    "region": "MO",
+    "center": [
+      -90.6556,
+      38.5354
+    ],
+    "status": "live",
+    "vertical": 302,
+    "trails": 13,
+    "lifts": 7,
+    "glades": false,
+    "backcountry": false,
+    "night": true,
+    "source": "https://www.hiddenvalleyski.com/",
+    "liveOps": false
+  },
+  {
+    "slug": "snow-creek",
+    "name": "Snow Creek",
+    "state": "MO",
+    "region": "MO",
+    "center": [
+      -94.9693,
+      39.4655
+    ],
+    "status": "live",
+    "vertical": 262,
+    "trails": 16,
+    "lifts": 5,
+    "glades": false,
+    "backcountry": false,
+    "night": true,
+    "source": "https://www.skisnowcreek.com/",
+    "liveOps": false
+  },
+  {
+    "slug": "mad-river-mountain",
+    "name": "Mad River Mountain",
+    "state": "OH",
+    "region": "OH",
+    "center": [
+      -83.6751,
+      40.3157
+    ],
+    "status": "live",
+    "vertical": 295,
+    "trails": 14,
+    "lifts": 9,
+    "glades": true,
+    "backcountry": false,
+    "night": true,
+    "source": "https://www.skimadriver.com/",
+    "liveOps": false
+  },
+  {
+    "slug": "alpine-valley-oh",
+    "name": "Alpine Valley",
+    "state": "OH",
+    "region": "OH",
+    "center": [
+      -81.2623,
+      41.5285
+    ],
+    "status": "live",
+    "vertical": 233,
+    "trails": 9,
+    "lifts": 5,
+    "glades": false,
+    "backcountry": false,
+    "night": true,
+    "source": "https://www.alpinevalleyohio.com/",
+    "liveOps": false
   }
 ]

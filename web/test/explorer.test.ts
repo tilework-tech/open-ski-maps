@@ -74,16 +74,21 @@ const byRegion = {
   'New Jersey': 'campgaw-mountain mountain-creek',
   Pennsylvania:
     'bear-creek-mountain-resort-ski-slopes big-bear big-boulder-ski-resort-area blue blue-knob boyce-park camelback elk-mountain hidden-valley jack-frost laurel-mountain liberty montage-mountain mount-pleasant-of-edinboro mystic-mountain roundtop saw-creek-estates seven-springs shawnee-mountain ski-sawmill-family spring-mountain the-hideout tussey-mountain whitetail',
-  Ohio: 'boston-mills brandywine snow-trails',
+  Ohio: 'alpine-valley-oh boston-mills brandywine mad-river-mountain snow-trails',
   Maryland: 'wisp',
   'West Virginia': 'canaan-valley snowshoe-mountain timberline-mountain winterplace',
   Virginia: 'bryce massanutten the-homestead wintergreen',
   'North Carolina': 'appalachian-mountain beech cataloochee hatley-pointe sugar',
   Tennessee: 'ober-mountain',
+  Indiana: 'paoli-peaks perfect-north',
+  Illinois: 'chestnut-mountain villa-olivia',
   Michigan: 'alpine-valley-mi big-powderhorn-mountain bittersweet black-river-basin boyne-mountain caberfae-peaks cannonsburg crystal-mountain-mi jackson-creek-summit marquette-mountain missaukee-mountain mont-ripley mount-bohemia mount-zion mt-brighton mt-holly norway-mountain nubs-nob otsego-club pine-knob pine-mountain porcupine-mountains schuss-mountain ski-brule snow-snake swiss-valley the-highlands the-homestead-mi timber-ridge treetops',
   Wisconsin: 'alpine-valley-wi ausblick blackhawk-ski-club bruce-mound camp-10 cascade-mountain christie-mountain christmas-mountain crystal-ridge devils-head grand-geneva granite-peak heiliger-huegel little-switzerland mont-du-lac mt-la-crosse nordic-mountain sunburst trollhaugen tyrol-basin whitecap-mountain wilmot-mountain',
   Minnesota: 'afton-alps andes-tower-hills buck-hill buena-vista chester-bowl coffee-mill detroit-mountain giants-ridge hyland-hills lutsen-mountains mount-itasca mount-kato mount-ski-gull powder-ridge-mn spirit-mountain steeplechase welch-village wild-mountain',
-  'South Dakota': 'terry-peak',
+  Iowa: 'crescent-hill seven-oaks sundown-mountain',
+  Missouri: 'hidden-valley-mo snow-creek',
+  'North Dakota': 'bottineau-winter-park frost-fire huff-hills thrill-hills',
+  'South Dakota': 'great-bear terry-peak',
   Colorado: 'arapahoe-basin aspen-highlands aspen-mountain aspen-snowmass beaver-creek breckenridge buttermilk copper-mountain crested-butte cuchara-mountain-park echo-mountain eldora granby-ranch howelsen-hill kendall-mountain keystone loveland-basin monarch-mountain powderhorn purgatory silverton-mountain ski-cooper steamboat sunlight-mountain telluride vail winter-park wolf-creek',
   Utah: 'alta beaver-mountain brian-head brighton cherry-peak deer-valley eagle-point nordic-valley park-city powder-mountain snowbasin snowbird solitude sundance utah-olympic-park wasatch-peaks-ranch woodward-park-city',
   Wyoming: 'antelope-butte grand-targhee hogadon-basin jackson-hole meadowlark pine-creek sleeping-giant snow-king-mountain snowy-range white-pine',
@@ -115,8 +120,8 @@ test('regions hold all live maps between them', () => {
     expect(live.map((m) => m.slug).sort()).toEqual(byRegion[name as keyof typeof byRegion].split(' '))
   }
   const listed = Object.values(byRegion).flatMap((slugs) => slugs.split(' '))
-  expect(listed).toHaveLength(533)
-  expect(selectMountains(MountainRegistry, {})).toHaveLength(533)
+  expect(listed).toHaveLength(549)
+  expect(selectMountains(MountainRegistry, {})).toHaveLength(549)
 })
 test('the site speaks of mountains everywhere, not of one coast', () => {
   for (const file of ['README.md', 'web/index.html', 'web/src/main.ts', 'web/docs.md', 'pack.schema.json'])
@@ -128,7 +133,7 @@ test('the table finds a mountain by its state or province, with or without accen
   expect(found('quebec')).toHaveLength(70)
   expect(found('Ontario')).toHaveLength(38)
   expect(found('newfoundland').sort()).toEqual(['marble-mountain', 'northern-lights-ski-club', 'smokey-mountain-ski-club', 'white-hills'])
-  expect(found('ohio').sort()).toEqual(['boston-mills', 'brandywine', 'snow-trails'])
+  expect(found('ohio').sort()).toEqual(byRegion.Ohio.split(' '))
   expect(found('rhode island')).toEqual(['yawgoo-valley'])
   expect(found('Prince Edward')).toEqual(['mark-arendz-provincial-ski-park-at-brookvale'])
   expect(found('tennessee')).toEqual(['ober-mountain'])
