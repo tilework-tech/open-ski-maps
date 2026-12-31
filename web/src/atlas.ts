@@ -63,7 +63,7 @@ export function atlas(
     // Whether the map still shows a region as it was fitted, so that a new size fits it again.
     fitted = true,
     calm = 0,
-    // The legend, the scale and the buttons, which names must not run under.
+    // The scale and the buttons, which names must not run under.
     corners: { x: number; y: number; width: number; height: number }[] = []
   const relief = basemap(root.querySelector('#relief')!, () => relief.draw(view(), !!calm))
   const view = ({ x, y, z } = cam) => ({ x, y, scale: z, width: w, height: h, ratio: devicePixelRatio || 1 })
@@ -94,8 +94,8 @@ export function atlas(
       t = Math.min(...ys),
       b = Math.max(...ys)
     let view: Camera
-    // Keep pins whole and out from under the legend and the zoom buttons. Move the map down if there is
-    // room, or left. A pin can also merge with neighbors past the edge, so try right too.
+    // Keep pins whole and out from under the zoom buttons. Move the map down if there is room, or left.
+    // A pin can also merge with neighbors past the edge, so try right too.
     for (const [right, top] of [
       [0, 0],
       [0, 110],
@@ -107,14 +107,12 @@ export function atlas(
       const z = Math.min((w - 95 - Math.abs(right)) / Math.max(0.7, r - l), (h - 144 - top) / Math.max(0.47, b - t))
       view = bound({ x: (l + r + right / z) / 2, y: (t + b - top / z) / 2, z }, 0)
       const shown = pinsIn(view).filter(({ members }) => members.some(({ p }) => ps.includes(p)))
-      const [legend] = corners
       const free = ({ x, y }: Point) =>
         x > 22 &&
         x < w - 22 &&
         y > 22 &&
         y < h - 22 &&
-        (x < w - 76 || y > 164) &&
-        (x > legend.x + legend.width / 2 + 20 || y > legend.y + legend.height / 2 + 20)
+        (x < w - 76 || y > 164)
       if (shown.every(free)) break
     }
     return view!
@@ -322,7 +320,7 @@ export function atlas(
     w = root.clientWidth
     h = root.clientHeight
     const frame = root.getBoundingClientRect()
-    corners = [...root.querySelectorAll('.legend, .scale, .zoom button')].map((node) => {
+    corners = [...root.querySelectorAll('.scale, .zoom button')].map((node) => {
       const { left, top, width, height } = node.getBoundingClientRect()
       return { x: left - frame.left + width / 2, y: top - frame.top + height / 2, width, height }
     })

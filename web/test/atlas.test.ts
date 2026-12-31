@@ -146,6 +146,12 @@ for (const [device, [width, height]] of Object.entries(sizes)) {
     },
   )
 }
+test('the map shows names, pins and its controls, without a key to statuses', async () => {
+  const { root } = await open(...sizes.desktop)
+  expect(root.textContent).not.toMatch(/3D Live|Queued|Planned/)
+  for (const label of ['Zoom in', 'Zoom out', 'Fit all mountains', 'Map scale'])
+    expect(root.querySelector(`[aria-label="${label}"]`), label).not.toBeNull()
+})
 test('the map outlines every state and province, whether or not it has mountains yet', async () => {
   const { root } = await open(...sizes.desktop)
   for (const [code, name] of Object.entries(names)) {
