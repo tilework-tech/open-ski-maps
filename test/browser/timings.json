@@ -111,7 +111,10 @@
     "every trail card says what is known about grooming, and from whom, on phone": 16,
     "one switch finds the groomed runs from the overview on phone": 12,
     "the panel counts the groomed runs of a report on phone": 6,
-    "a dense stand draws each tree exactly once through bough transitions": 2
+    "a dense stand draws each tree exactly once through bough transitions": 2,
+    "Tree density leaves a cut run bare and lightens a glade on desktop": 11,
+    "Tree density leaves a cut run bare and lightens a glade on phone": 5,
+    "Tree density leaves a cut run bare and lightens a glade on relief": 3
   },
   "group.test.mjs": {
     "two friends find each other through a link, on a computer and a phone": 47,

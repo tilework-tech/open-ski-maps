@@ -141,6 +141,12 @@ async function openPage(
         await page.waitForTimeout(500);
       }
     },
+    /** How many workers are left. Chrome tells about a stopped one a while later, more so when it is busy. */
+    async working() {
+      for (let i = 0; i < 50 && page.workers().length; i++)
+        await page.waitForTimeout(100);
+      return page.workers().length;
+    },
     async held() {
       for (let i = 0; i < 3; i++) await cdp.send("HeapProfiler.collectGarbage");
       const { usedSize, backingStorageSize } = await cdp.send(
@@ -584,8 +590,8 @@ test("leaving while the workers prepare the map stops them", async (t) => {
   }, pick("killington"));
   assert.equal(outcome, "AbortError");
   assert.equal(ui.workers.length, 2, "there were workers to stop");
+  assert.equal(await ui.working(), 0);
   await ui.page.waitForTimeout(1000);
-  assert.equal(ui.page.workers().length, 0);
   assert.equal((await ui.memory()).buffers, 0);
   assert.deepEqual(ui.errors, []);
 });
@@ -706,10 +712,7 @@ test("a damaged grid says what is wrong, also from a worker", async (t) => {
   }, pick("bolton-valley"));
   assert.match(message, /zlib/i);
   assert.ok(shown.includes(message));
-  // Chrome tells about a stopped worker a while later, more so when it is busy.
-  for (let i = 0; i < 50 && ui.page.workers().length; i++)
-    await ui.page.waitForTimeout(100);
-  assert.equal(ui.page.workers().length, 0);
+  assert.equal(await ui.working(), 0);
 });
 
 /** Press on the map and turn it, then look before and after letting go. */
