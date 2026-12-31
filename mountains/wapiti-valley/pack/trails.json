@@ -1,0 +1,22 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"365911591","name":"","difficulty":"advanced","path":[[124,-104],[80,-110],[20,-110]],"grooming":"unknown","length_m":106,"drop_m":15,"maxSlope_deg":14},
+{"id":"365911592","name":"Terrain Park","difficulty":null,"path":[[-52,-209],[-51,-203],[-56,-189],[-66,-175],[-77,-168],[-100,-160],[-131,-154],[-164,-153],[-178,-157]],"park":true,"grooming":"no","length_m":156,"drop_m":20,"maxSlope_deg":10},
+{"id":"365911593","name":"Bunny Hill","difficulty":"novice","path":[[-52,-209],[-77,-217],[-91,-218],[-105,-216],[-125,-210],[-141,-200],[-166,-180],[-177,-166],[-178,-157]],"grooming":"unknown","length_m":155,"drop_m":20,"maxSlope_deg":11},
+{"id":"365911594","name":"Captain Hook","difficulty":"advanced","path":[[258,-58],[222,-67],[191,-84],[124,-104],[106,-123],[96,-153]],"grooming":"unknown","length_m":205,"drop_m":40,"maxSlope_deg":24},
+{"id":"365911595","name":"Devil's Drop","difficulty":"advanced","path":[[238,-11],[212,-16],[140,-16],[87,-24],[78,-24],[37,-13],[11,-12],[-14,-19],[-24,-25]],"grooming":"unknown","length_m":273,"drop_m":52,"maxSlope_deg":24},
+{"id":"365911596","name":"Dragon's Tail","difficulty":"intermediate","path":[[264,-103],[214,-124],[155,-144],[96,-153],[71,-160],[50,-167]],"grooming":"unknown","length_m":229,"drop_m":44,"maxSlope_deg":20},
+{"id":"365911597","name":"Grey Owl","difficulty":"intermediate","path":[[227,101],[208,116],[185,125],[88,127],[57,123],[32,96],[5,53],[-20,32]],"grooming":"unknown","length_m":302,"drop_m":45,"maxSlope_deg":20},
+{"id":"365911598","name":"Mickey Mouse","difficulty":"easy","path":[[255,-34],[258,-58],[264,-103],[264,-129],[258,-177],[246,-202],[233,-215],[199,-223],[162,-221],[98,-209],[-2,-167],[-103,-143],[-130,-139],[-232,-138],[-248,-132],[-253,-126],[-260,-108]],"grooming":"unknown","length_m":719,"drop_m":82,"maxSlope_deg":22},
+{"id":"365911599","name":"Pluto","difficulty":"easy","path":[[199,-223],[194,-216],[165,-195],[133,-180],[107,-171],[89,-168],[50,-167],[15,-166],[-2,-167]],"grooming":"unknown","length_m":219,"drop_m":28,"maxSlope_deg":14},
+{"id":"365911600","name":"Rogers' Pass","difficulty":"intermediate","path":[[204,168],[150,161],[73,161],[45,163],[17,167],[-38,169]],"grooming":"unknown","length_m":246,"drop_m":39,"maxSlope_deg":25},
+{"id":"365911601","name":"Show Off","difficulty":"intermediate","path":[[66,-67],[36,-100],[20,-110],[13,-114],[-3,-122],[-21,-125],[-84,-125],[-111,-129],[-119,-132],[-130,-139]],"grooming":"unknown","length_m":221,"drop_m":21,"maxSlope_deg":10},
+{"id":"365911602","name":"Show Off","difficulty":"intermediate","path":[[66,-67],[24,-48],[-7,-30],[-24,-25],[-42,-23],[-68,-27],[-86,-32],[-144,-55],[-197,-65],[-236,-78],[-261,-75]],"grooming":"unknown","length_m":348,"drop_m":37,"maxSlope_deg":12},
+{"id":"365911603","name":"Show Off","difficulty":"advanced","path":[[255,-34],[246,-34],[178,-49],[115,-53],[81,-57],[73,-61],[66,-67]],"grooming":"unknown","length_m":200,"drop_m":46,"maxSlope_deg":22},
+{"id":"365911604","name":"Southern Comfort","difficulty":"intermediate","path":[[229,23],[164,25],[102,15],[76,14],[28,27],[-20,32],[-46,30],[-82,22],[-157,20],[-197,11]],"grooming":"unknown","length_m":438,"drop_m":71,"maxSlope_deg":20},
+{"id":"365911605","name":"Sunshine","difficulty":"intermediate","path":[[164,25],[154,58],[137,75],[85,109],[57,123],[-38,169]],"grooming":"unknown","length_m":259,"drop_m":29,"maxSlope_deg":17},
+{"id":"365911606","name":"Wapiti Way","difficulty":"easy","path":[[255,-34],[238,-11],[231,5],[229,23],[229,84],[227,101],[215,151],[204,168],[195,192],[174,210],[152,221],[126,227],[100,227],[67,219],[-38,169],[-102,142],[-117,134],[-142,111],[-146,103],[-171,47],[-197,11],[-217,-8],[-238,-24],[-259,-66],[-261,-75],[-260,-108]],"grooming":"unknown","length_m":878,"drop_m":83,"maxSlope_deg":23}
+]
+}

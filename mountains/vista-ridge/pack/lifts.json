@@ -1,0 +1,10 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"257979968","name":"Wilson Chair","archetype":"quad","seats":4,"path":[[172,-310],[167,-264],[161,-209],[154,-139],[140,-4],[135,41],[122,170],[117,221],[113,257]],"rise_m":123,"minutes":4.3},
+{"id":"257979970","name":"Bison Chair","archetype":"quad","seats":4,"path":[[-255,-347],[-254,-295],[-251,-204],[-250,-129],[-248,-50],[-246,11],[-244,72],[-243,130],[-241,193],[-241,227]],"rise_m":124,"minutes":4.3},
+{"id":"257979971","name":"Bunny Hill Carpet","archetype":"carpet","seats":1,"path":[[181,339],[210,347]],"rise_m":3,"minutes":0.7,"estimated":true},
+{"id":"257979972","name":"Bunny Hill Carpet","archetype":"carpet","seats":1,"path":[[312,320],[227,361]],"rise_m":10,"minutes":2.3,"estimated":true}
+]
+}

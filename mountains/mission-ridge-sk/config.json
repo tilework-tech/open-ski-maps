@@ -1,0 +1,26 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Mission Ridge Winter Park",
+  "slug": "mission-ridge-sk",
+  "region": "Qu'Appelle Valley",
+  "state": "Saskatchewan",
+  "country": "CA",
+  "website": "https://missionridge.ca/",
+  "center": [
+    50.753,
+    -103.78
+  ],
+  "timezone": "America/Regina",
+  "nightSkiing": {
+    "available": true,
+    "source": "https://missionridge.ca/day-passes"
+  },
+  "trails": {
+    "365601489": {
+      "park": true
+    },
+    "365601492": {
+      "difficulty": "intermediate"
+    }
+  }
+}

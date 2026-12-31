@@ -1,0 +1,22 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"361489068","name":"Yellowhead Trail","difficulty":"easy","path":[[144,-222],[101,-235],[68,-241],[25,-236],[-1,-222],[-18,-195]],"grooming":"unknown","lit":true,"length_m":186,"drop_m":28,"maxSlope_deg":21},
+{"id":"361489069","name":"Harold's Way","difficulty":"intermediate","path":[[-57,240],[-115,206],[-144,187],[-164,171],[-174,160],[-182,146],[-187,133],[-187,122],[-186,111],[-183,94],[-179,79],[-175,72]],"grooming":"unknown","lit":true,"length_m":239,"drop_m":32,"maxSlope_deg":16},
+{"id":"361489070","name":"Ridge Run","difficulty":"easy","path":[[135,-28],[134,-66],[135,-102],[140,-121],[139,-129],[133,-172],[133,-192],[144,-222]],"grooming":"unknown","lit":true,"length_m":198,"drop_m":20,"maxSlope_deg":15},
+{"id":"361489071","name":"Andy's Gully","difficulty":"easy","path":[[-17,159],[-56,142],[-82,121],[-115,105],[-151,100]],"grooming":"unknown","length_m":152,"drop_m":30,"maxSlope_deg":32},
+{"id":"361489072","name":"Coyote Crossing","difficulty":"advanced","path":[[135,-28],[59,-64],[26,-98],[-15,-127],[-23,-186]],"grooming":"unknown","lit":true,"length_m":247,"drop_m":48,"maxSlope_deg":24},
+{"id":"361489073","name":"Eagle Ridge","difficulty":"intermediate","path":[[135,-102],[95,-153],[71,-169],[48,-176],[-18,-195]],"grooming":"unknown","lit":true,"length_m":191,"drop_m":40,"maxSlope_deg":21},
+{"id":"361489074","name":"Whitetail","difficulty":"advanced","path":[[124,-71],[72,-76]],"grooming":"unknown","lit":true,"length_m":54,"drop_m":13,"maxSlope_deg":17},
+{"id":"361489075","name":"Prairie Chicken","difficulty":"easy","path":[[139,-129],[158,-135],[173,-155],[182,-173],[176,-197],[144,-222]],"grooming":"unknown","length_m":131,"drop_m":9,"maxSlope_deg":11},
+{"id":"361489076","name":"Tornado Alley","difficulty":"advanced","path":[[133,-192],[112,-206],[93,-208],[56,-209],[24,-218],[-1,-222]],"grooming":"unknown","lit":true,"length_m":143,"drop_m":29,"maxSlope_deg":23},
+{"id":"971530094","name":"Kona Avenue","difficulty":"advanced","path":[[20,97],[-2,87],[-39,69],[-66,55],[-95,37],[-119,35],[-151,41],[-173,59],[-175,68]],"grooming":"mogul","length_m":230,"drop_m":39,"maxSlope_deg":21},
+{"id":"971530095","name":"Andy's Gully","difficulty":"easy","path":[[-151,100],[-166,95],[-175,77],[-175,72],[-175,68]],"grooming":"classic","length_m":45,"drop_m":2,"maxSlope_deg":9},
+{"id":"971530096","name":"Big Park","difficulty":null,"path":[[110,10],[107,-1],[96,-2],[66,-4],[12,1],[-67,19],[-119,35]],"park":true,"grooming":"no","lit":true,"length_m":247,"drop_m":48,"maxSlope_deg":22},
+{"id":"971530097","name":"Skier/Snowboard Cross","difficulty":null,"path":[[12,1],[-17,-21],[-35,-48],[-45,-79],[-46,-116],[-31,-159],[-23,-186]],"park":true,"grooming":"no","lit":true,"length_m":215,"drop_m":25,"maxSlope_deg":20},
+{"id":"971530098","name":"Porcupine","difficulty":"easy","path":[[116,22],[103,30],[97,46],[89,88],[82,152],[85,169],[93,175],[102,177]],"grooming":"classic","length_m":177,"drop_m":19,"maxSlope_deg":18},
+{"id":"1086262058","name":"Bunny Hill","difficulty":"easy","path":[[47,76],[28,125],[29,171],[46,172]],"grooming":"classic","lit":true,"length_m":116,"drop_m":8,"maxSlope_deg":8},
+{"id":"1086262059","name":"Bunny Hill","difficulty":"easy","path":[[29,171],[35,186],[51,189]],"grooming":"classic","lit":true,"length_m":32,"drop_m":1,"maxSlope_deg":3}
+]
+}

@@ -1,0 +1,9 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"371398041","name":"Triple Chair","archetype":"triple","seats":3,"path":[[404,-36],[360,-24],[299,-6],[230,14],[154,36],[77,58],[-2,81],[-91,106],[-179,131],[-259,154],[-301,166]],"rise_m":129,"minutes":5.4,"estimated":true},
+{"id":"371398042","name":"T-Bar","archetype":"surface","seats":2,"path":[[68,-304],[-414,78]],"surface":"t-bar","rise_m":116,"minutes":4.5,"estimated":true},
+{"id":"371398043","name":"Conveyor","archetype":"carpet","seats":1,"path":[[314,-203],[295,-92]],"rise_m":19,"minutes":2.7,"estimated":true}
+]
+}

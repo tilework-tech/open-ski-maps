@@ -1,0 +1,9 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"107920719","name":"Quad Chair Lift","archetype":"quad","seats":4,"path":[[-75,64],[-33,72],[18,81],[55,88],[77,92]],"rise_m":34,"minutes":1.2,"estimated":true},
+{"id":"107920720","name":"South Rope Tow","archetype":"surface","seats":1,"path":[[-75,-24],[-42,-18],[13,-8],[44,-2],[77,5]],"surface":"rope","rise_m":24,"minutes":1.1,"estimated":true},
+{"id":"1342554669","name":"North Rope Tow","archetype":"surface","seats":1,"path":[[-62,-88],[63,-74]],"surface":"rope","rise_m":19,"minutes":0.9,"estimated":true}
+]
+}

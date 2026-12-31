@@ -1,0 +1,25 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Whispering Pines",
+  "slug": "whispering-pines",
+  "region": "Worsley",
+  "state": "Alberta",
+  "country": "CA",
+  "website": "https://www.skiworsley.com/",
+  "center": [
+    56.603,
+    -119.398
+  ],
+  "lifts": {
+    "371398041": {
+      "name": "Triple Chair"
+    },
+    "371398042": {
+      "name": "T-Bar"
+    },
+    "371398043": {
+      "name": "Conveyor",
+      "archetype": "carpet"
+    }
+  }
+}

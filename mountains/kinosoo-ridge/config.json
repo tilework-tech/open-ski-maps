@@ -1,0 +1,38 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Kinosoo Ridge Resort",
+  "slug": "kinosoo-ridge",
+  "region": "Cold Lake",
+  "state": "Alberta",
+  "country": "CA",
+  "website": "https://www.kinosoo.ca/",
+  "center": [
+    54.4385,
+    -110.0145
+  ],
+  "nightSkiing": {
+    "available": true,
+    "source": "https://www.kinosoo.ca/27/Resort-Information"
+  },
+  "lifts": {
+    "971498037": {
+      "name": "Green Chair",
+      "seats": 4
+    },
+    "971498041": {
+      "name": "Blue Chair"
+    },
+    "971498053": null
+  },
+  "trails": {
+    "971498043": {
+      "name": "Poplar's Paradise"
+    },
+    "971498047": {
+      "name": "Aurora Alley"
+    },
+    "971498050": {
+      "name": "Kritters Crib"
+    }
+  }
+}

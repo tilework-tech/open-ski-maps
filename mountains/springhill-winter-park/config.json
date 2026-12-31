@@ -1,0 +1,51 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Springhill Winter Park",
+  "slug": "springhill-winter-park",
+  "region": "Winnipeg",
+  "state": "Manitoba",
+  "country": "CA",
+  "website": "https://www.springhillwinterpark.com/",
+  "center": [
+    49.963,
+    -96.983
+  ],
+  "nightSkiing": {
+    "available": true,
+    "source": "https://www.springhillwinterpark.com/hours-run-status"
+  },
+  "lifts": {
+    "107920719": {
+      "name": "Quad Chair Lift",
+      "seats": 4
+    },
+    "107920720": {
+      "name": "South Rope Tow"
+    },
+    "1342554669": {
+      "name": "North Rope Tow"
+    }
+  },
+  "trails": {
+    "1342554665": {
+      "name": "South Race Run"
+    },
+    "1342554666": {
+      "name": "Main Hill"
+    },
+    "1342554667": {
+      "name": "Tabletop"
+    },
+    "1342554668": {
+      "park": true
+    },
+    "1342554670": {
+      "name": "Bunny Hill"
+    }
+  },
+  "lodges": {
+    "1054082995": {
+      "name": "Chalet"
+    }
+  }
+}

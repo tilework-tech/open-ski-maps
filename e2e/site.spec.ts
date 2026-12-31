@@ -50,6 +50,8 @@ const regions = [
   ['Nova Scotia', 'NS', 'Eastern Canada'],
   ['Prince Edward Island', 'PE', 'Eastern Canada'],
   ['Newfoundland and Labrador', 'NL', 'Eastern Canada'],
+  ['Manitoba', 'MB', 'Western Canada'],
+  ['Saskatchewan', 'SK', 'Western Canada'],
   ['Alberta', 'AB', 'Western Canada'],
   ['British Columbia', 'BC', 'Western Canada'],
 ] as const

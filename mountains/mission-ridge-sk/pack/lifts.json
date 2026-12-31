@@ -1,0 +1,9 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"257032327","name":"Mission Magic Conveyor","archetype":"carpet","seats":1,"path":[[-38,-233],[-49,-148]],"rise_m":10,"minutes":2,"estimated":true},
+{"id":"257032328","name":"Big John Triple Chair","archetype":"triple","seats":3,"path":[[63,-252],[58,-227],[46,-174],[33,-112],[31,-102],[16,-28],[-8,84],[-18,130],[-30,189],[-37,223]],"rise_m":86,"minutes":3.6,"estimated":true},
+{"id":"1344586780","name":"Grindstone Conveyor","archetype":"carpet","seats":1,"path":[[81,-214],[60,-131]],"rise_m":13,"minutes":2.1,"estimated":true}
+]
+}

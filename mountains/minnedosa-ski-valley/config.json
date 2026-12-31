@@ -1,0 +1,35 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Ski Valley",
+  "slug": "minnedosa-ski-valley",
+  "region": "Minnedosa",
+  "state": "Manitoba",
+  "country": "CA",
+  "website": "https://skivalley.ca/",
+  "center": [
+    50.3185,
+    -99.879
+  ],
+  "nightSkiing": {
+    "available": true,
+    "source": "https://skivalley.ca/prices-and-information"
+  },
+  "lifts": {
+    "1293326916": {
+      "name": "Chairlift"
+    },
+    "1293326926": {
+      "name": "Rope Tow"
+    }
+  },
+  "trails": {
+    "1293326919": {
+      "name": "Buermeyer Bowl"
+    }
+  },
+  "lodges": {
+    "77442736": {
+      "name": "Chalet"
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"365911589","name":"Quad Chairlift","archetype":"quad","seats":4,"path":[[-260,-108],[-198,-99],[-130,-89],[-65,-80],[-8,-71],[14,-68],[87,-58],[154,-48],[182,-44],[255,-34]],"rise_m":82,"minutes":3.8,"estimated":true},
+{"id":"365911590","name":"Magic Carpet","archetype":"carpet","seats":1,"path":[[-178,-157],[-52,-209]],"rise_m":20,"minutes":3.3,"estimated":true}
+]
+}

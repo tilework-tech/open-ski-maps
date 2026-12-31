@@ -1,0 +1,31 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Table Mountain",
+  "slug": "table-mountain",
+  "region": "Battleford",
+  "state": "Saskatchewan",
+  "country": "CA",
+  "website": "https://www.tablemountain.ca/",
+  "center": [
+    52.813,
+    -108.603
+  ],
+  "timezone": "America/Regina",
+  "nightSkiing": {
+    "available": true,
+    "source": "https://www.tablemountain.ca/lifts-rentals/"
+  },
+  "lifts": {
+    "365907852": null
+  },
+  "trails": {
+    "365907841": {
+      "name": "Terrain Park"
+    }
+  },
+  "lodges": {
+    "289909321": {
+      "name": "Chalet"
+    }
+  }
+}

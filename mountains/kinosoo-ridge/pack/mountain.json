@@ -1,0 +1,258 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "kinosoo-ridge-alberta",
+  "slug": "kinosoo-ridge",
+  "name": "Kinosoo Ridge Resort",
+  "region": "Cold Lake",
+  "state": "Alberta",
+  "country": "CA",
+  "website": "https://www.kinosoo.ca/",
+  "center": [
+    54.4384,
+    -110.0124
+  ],
+  "bounds": [
+    -110.05864,
+    54.41145,
+    -109.96616,
+    54.46535
+  ],
+  "timezone": "America/Edmonton",
+  "projection": {
+    "origin": [
+      54.4384,
+      -110.0124
+    ],
+    "metersPerDegree": [
+      111314.1,
+      64884.8
+    ]
+  },
+  "radius_m": 3000,
+  "elevation": {
+    "summit_m": 644,
+    "base_m": 547
+  },
+  "stats": {
+    "lifts": 3,
+    "trails": 13,
+    "vertical_m": 97,
+    "trailLength_km": 6.6,
+    "easy": 4,
+    "intermediate": 7,
+    "advanced": 2,
+    "expert": 0,
+    "glades": 0,
+    "lit": 0,
+    "longestRun_m": 1142
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "https://www.kinosoo.ca/27/Resort-Information"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 601,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 1536,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 30,
+      "cliffs": false,
+      "lidarShare": 0.4628
+    }
+  },
+  "areas": [
+    {
+      "name": "Green Chair",
+      "point": [
+        438,
+        163
+      ]
+    },
+    {
+      "name": "Blue Chair",
+      "point": [
+        -324,
+        299
+      ]
+    },
+    {
+      "name": "Magic Carpet",
+      "point": [
+        -206,
+        -202
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Kinosoo Ridge Resort",
+      "icon": "peak",
+      "target": [
+        -206,
+        22
+      ],
+      "elevation_m": 607,
+      "eye": [
+        -1149,
+        506,
+        -1158
+      ],
+      "width_m": 1680
+    },
+    {
+      "name": "Base area",
+      "icon": "camera",
+      "target": [
+        -265,
+        -73
+      ],
+      "eye": [
+        -810,
+        520,
+        -817
+      ],
+      "labels": [
+        "971498037",
+        "971498041",
+        "971498051"
+      ],
+      "readout": [
+        -392,
+        -201
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        600,
+        0
+      ],
+      "eye": [
+        -474,
+        900,
+        -1423
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        -2,
+        5
+      ],
+      "eye": [
+        0,
+        2801,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 1820
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        54.4369,
+        -110.00548
+      ],
+      "elevation_m": 644
+    },
+    "base": {
+      "coordinates": [
+        54.44017,
+        -110.01863
+      ],
+      "elevation_m": 547
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Forest gaps filled from ESA WorldCover 2021 v200",
+      "url": "https://esa-worldcover.org/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Lidar from NRCan HRDEM. Contains information licensed under the Open Government Licence – Canada",
+      "url": "https://open.canada.ca/data/dataset/957782bf-847c-4644-a757-e383c0057995",
+      "license": "OGL-Canada-2.0"
+    },
+    {
+      "text": "Ground from NRCan MRDEM-30. Contains information licensed under the Open Government Licence – Canada",
+      "url": "https://open.canada.ca/data/en/dataset/18752265-bda3-498c-a4ba-9dfe68cb98da",
+      "license": "OGL-Canada-2.0"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS · Canadian terrain contains information licensed under the Open Government Licence – Canada",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "OGL-Canada-2.0"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimates. Data Source: Environment and Climate Change Canada and NAV CANADA",
+      "url": "https://eccc-msc.github.io/open-data/en/licence/",
+      "license": "ECCC Data Services End-use Licence"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-31T08:30:17.576Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-31T08:28:02Z",
+    "elevation": [
+      "SK-SK_Meadow_Lake_Provincial_Park_South_Part1_UTM12_2022-1m 46%",
+      "NRCan MRDEM 30 m 54%"
+    ],
+    "warnings": [
+      "0.4% of the forest map comes from ESA WorldCover, because Meta canopy data is missing there",
+      "1 m lidar covers 46% of the map, so all cliff flags are missing"
+    ]
+  },
+  "backcountry": {
+    "available": false,
+    "because": []
+  },
+  "files": {
+    "weather": "weather.json"
+  }
+}

@@ -1,0 +1,11 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"lodges": [
+{"id":"289909321","name":"Chalet","point":[67,-282],"url":"http://www.tablemountainregionalpark.com"}
+],
+"places": [],
+"buildings": [
+{"height_m":22,"path":[[44,-300],[88,-302],[89,-263],[45,-262],[44,-300]]}
+]
+}

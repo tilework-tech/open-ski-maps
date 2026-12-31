@@ -1,0 +1,65 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Rabbit Hill Snow Resort",
+  "slug": "rabbit-hill",
+  "region": "Edmonton",
+  "state": "Alberta",
+  "country": "CA",
+  "website": "https://www.rabbithill.com/",
+  "center": [
+    53.3795,
+    -113.671
+  ],
+  "nightSkiing": {
+    "available": true,
+    "source": "https://www.rabbithill.com/lift-tickets/"
+  },
+  "lifts": {
+    "257977999": {
+      "name": "Chairlift"
+    },
+    "257978004": {
+      "name": "A-Side T-Bar"
+    },
+    "257978005": {
+      "name": "B-Side T-Bar"
+    },
+    "257977998": {
+      "name": "Bunny Rope West"
+    },
+    "257978008": {
+      "name": "Mountain Rope"
+    },
+    "257978009": null,
+    "257978001": {
+      "name": "East Carpet"
+    },
+    "257978002": {
+      "name": "West Carpet"
+    }
+  },
+  "trails": {
+    "673462845": {
+      "name": "Avalanche"
+    },
+    "673462846": {
+      "name": "Bay Street"
+    },
+    "673462851": {
+      "difficulty": "intermediate"
+    },
+    "289807702": {
+      "name": "Main Park",
+      "park": true,
+      "difficulty": "advanced"
+    },
+    "673462861": {
+      "park": true
+    }
+  },
+  "lodges": {
+    "673462859": {
+      "name": "Day Lodge"
+    }
+  }
+}

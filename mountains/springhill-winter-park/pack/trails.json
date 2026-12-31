@@ -1,0 +1,11 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"1342554665","name":"South Race Run","difficulty":"intermediate","path":[[77,92],[75,101],[69,107],[60,109],[27,111],[2,111],[-19,110],[-45,108],[-56,104],[-63,99],[-71,88],[-75,78],[-75,64]],"grooming":"unknown","length_m":195,"drop_m":34,"maxSlope_deg":21},
+{"id":"1342554666","name":"Main Hill","difficulty":"intermediate","path":[[77,92],[78,86],[77,81],[75,76],[72,62],[68,57],[60,53],[37,48],[-20,38],[-40,37],[-55,39],[-65,43],[-72,51],[-74,58],[-75,64]],"grooming":"unknown","length_m":202,"drop_m":34,"maxSlope_deg":16},
+{"id":"1342554667","name":"Tabletop","difficulty":"intermediate","path":[[77,5],[72,13],[65,17],[55,20],[38,21],[-2,13],[-36,3],[-58,-3],[-67,-8],[-72,-15],[-75,-24]],"grooming":"unknown","length_m":175,"drop_m":24,"maxSlope_deg":14},
+{"id":"1342554668","name":"Terrain Park","difficulty":"easy","path":[[76,-23],[24,-33],[-25,-42],[-48,-43],[-64,-36],[-75,-24]],"park":true,"grooming":"unknown","length_m":161,"drop_m":22,"maxSlope_deg":11},
+{"id":"1342554670","name":"Bunny Hill","difficulty":"easy","path":[[63,-74],[59,-83],[55,-88],[45,-94],[33,-98],[10,-100],[-28,-103],[-42,-101],[-51,-96],[-62,-88]],"grooming":"unknown","length_m":141,"drop_m":19,"maxSlope_deg":11}
+]
+}

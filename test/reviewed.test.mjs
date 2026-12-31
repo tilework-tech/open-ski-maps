@@ -14,6 +14,23 @@ const live = catalog.filter((m) => m.status === "live");
 // data, review the difference and update the row.
 // slug, mapped runs, lifts, lit runs, off-map features, notes
 const counts = [
+  ["canyon-ski-resort", 31, 5, 0, 21, 0],
+  ["misery-mountain", 32, 3, 0, 32, 0],
+  ["hidden-valley-ab", 12, 3, 0, 11, 0],
+  ["whispering-pines", 19, 3, 0, 26, 0],
+  ["vista-ridge", 12, 4, 0, 27, 0],
+  ["winsport", 13, 6, 9, 47, 0],
+  ["kinosoo-ridge", 13, 3, 0, 4, 0],
+  ["sunridge", 16, 5, 11, 42, 0],
+  ["rabbit-hill", 8, 7, 0, 41, 0],
+  ["snow-valley-ab", 10, 4, 10, 52, 0],
+  ["asessippi", 22, 3, 0, 5, 0],
+  ["holiday-mountain-mb", 12, 3, 0, 25, 0],
+  ["minnedosa-ski-valley", 8, 2, 0, 9, 0],
+  ["springhill-winter-park", 5, 3, 0, 20, 0],
+  ["table-mountain", 11, 3, 0, 26, 0],
+  ["wapiti-valley", 16, 2, 0, 37, 0],
+  ["mission-ridge-sk", 9, 3, 0, 101, 0],
   ["maverick-mountain", 23, 1, 0, 16, 1],
   ["teton-pass", 39, 3, 0, 9, 1],
   ["bear-paw-ski-bowl", 27, 2, 0, 16, 1],
@@ -1004,6 +1021,7 @@ const lifts = {
 };
 // Every outline and warned route, by count.
 const outlines = {
+  "rabbit-hill": 3,
   "perfect-north": 1,
   "paoli-peaks": 2,
   "mount-kato": 2,
@@ -1586,8 +1604,8 @@ const warnings = {
   heavenly: /Gates only · Unpatrolled/,
 };
 
-test("559 mountains are live, and each has its own pack folder", () => {
-  assert.equal(live.length, 559);
+test("576 mountains are live, and each has its own pack folder", () => {
+  assert.equal(live.length, 576);
   assert.deepEqual(live.map((m) => m.slug).sort(), [...slugs].sort());
   assert.deepEqual(
     [...counts.map(([slug]) => slug), "killington"].sort(),

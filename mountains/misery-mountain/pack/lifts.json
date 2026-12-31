@@ -1,0 +1,9 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"780024354","name":"Frontline Chairlift","archetype":"quad","seats":4,"path":[[415,-334],[402,-319],[346,-255],[294,-195],[240,-133],[168,-51],[119,6],[58,76],[8,134],[-55,206],[-121,281],[-171,339],[-219,394],[-241,419]],"rise_m":171,"minutes":7},
+{"id":"780024356","name":"Dawson T-bar","archetype":"surface","seats":2,"path":[[416,-363],[223,-305]],"surface":"t-bar","rise_m":31,"minutes":1.5,"estimated":true},
+{"id":"780024357","name":"Misery T-bar","archetype":"surface","seats":2,"path":[[177,-309],[-378,-135]],"surface":"t-bar","rise_m":117,"minutes":4.3,"estimated":true}
+]
+}

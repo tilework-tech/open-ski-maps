@@ -1,0 +1,9 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"971498037","name":"Green Chair","archetype":"quad","seats":4,"path":[[-392,-201],[-333,-176],[-264,-145],[-180,-108],[-96,-71],[-13,-35],[15,-23],[109,18],[184,51],[285,96],[386,140],[438,163]],"rise_m":96,"minutes":8},
+{"id":"971498041","name":"Blue Chair","archetype":"quad","seats":4,"path":[[-389,-153],[-384,-116],[-377,-65],[-368,-1],[-357,71],[-347,140],[-338,204],[-331,252],[-324,299]],"rise_m":65,"minutes":5},
+{"id":"971498051","name":"Magic Carpet","archetype":"carpet","seats":1,"path":[[-297,-249],[-206,-202]],"rise_m":10,"minutes":2}
+]
+}

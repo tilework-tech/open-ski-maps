@@ -1,0 +1,55 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Vista Ridge",
+  "slug": "vista-ridge",
+  "region": "Fort McMurray",
+  "state": "Alberta",
+  "country": "CA",
+  "website": "https://vistaridge.ab.ca/",
+  "center": [
+    56.664,
+    -111.134
+  ],
+  "nightSkiing": {
+    "available": true,
+    "source": "https://vistaridge.ab.ca/rates-hours/"
+  },
+  "lifts": {
+    "257979968": {
+      "name": "Wilson Chair"
+    },
+    "257979970": {
+      "name": "Bison Chair"
+    },
+    "257979969": null,
+    "257979971": {
+      "name": "Bunny Hill Carpet"
+    },
+    "257979972": {
+      "name": "Bunny Hill Carpet"
+    }
+  },
+  "trails": {
+    "371412477": {
+      "name": "Terrain Park"
+    },
+    "371412481": {
+      "difficulty": "advanced"
+    },
+    "371412486": {
+      "name": "Wilson Chairline",
+      "difficulty": "intermediate"
+    },
+    "371412480": {
+      "name": "Bison Chairline"
+    },
+    "371412485": {
+      "difficulty": "intermediate"
+    }
+  },
+  "lodges": {
+    "421342111": {
+      "name": "Day Lodge"
+    }
+  }
+}

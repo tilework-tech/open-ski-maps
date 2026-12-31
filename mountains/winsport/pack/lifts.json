@@ -1,0 +1,12 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"173111793","name":"Legacy Chairlift","archetype":"quad","seats":4,"path":[[-108,-251],[-116,-194],[-125,-131],[-136,-49],[-149,39],[-160,122],[-173,212],[-185,308],[-191,352]],"detachable":true,"rise_m":116,"minutes":4},
+{"id":"189427410","name":"88 Lift Express","archetype":"quad","seats":4,"path":[[2,-243],[1,-223],[-3,-182],[-8,-120],[-14,-52],[-20,23],[-26,91],[-33,171],[-38,237],[-46,338]],"detachable":true,"rise_m":138,"minutes":4},
+{"id":"206716835","name":"Silver 1 Carpet","archetype":"carpet","seats":1,"path":[[50,-316],[38,-270]],"rise_m":5,"minutes":1.1,"estimated":true},
+{"id":"206716836","name":"Gold Carpet","archetype":"carpet","seats":1,"path":[[64,-237],[51,-109]],"rise_m":14,"minutes":3.1,"estimated":true},
+{"id":"206716837","name":"Bronze Carpet","archetype":"carpet","seats":1,"path":[[89,-362],[79,-327]],"rise_m":2,"minutes":0.9,"estimated":true},
+{"id":"1469627126","name":"Silver 2 Carpet","archetype":"carpet","seats":1,"path":[[94,-310],[81,-239]],"rise_m":5,"minutes":1.7,"estimated":true}
+]
+}

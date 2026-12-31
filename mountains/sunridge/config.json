@@ -1,0 +1,41 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Sunridge Ski Area",
+  "slug": "sunridge",
+  "region": "Edmonton",
+  "state": "Alberta",
+  "country": "CA",
+  "website": "https://www.skisunridge.com/",
+  "center": [
+    53.5665,
+    -113.372
+  ],
+  "nightSkiing": {
+    "available": true,
+    "source": "https://www.skisunridge.com/about-us/winter"
+  },
+  "lifts": {
+    "257979305": {
+      "name": "Parkview Quad Chairlift"
+    },
+    "257979307": {
+      "name": "Thunder Snail Carpet Lift"
+    }
+  },
+  "trails": {
+    "971530096": {
+      "difficulty": null,
+      "park": true
+    },
+    "971530097": {
+      "name": "Skier/Snowboard Cross",
+      "difficulty": null,
+      "park": true
+    }
+  },
+  "lodges": {
+    "422572503": {
+      "name": "Sunridge Ski Area Chalet"
+    }
+  }
+}

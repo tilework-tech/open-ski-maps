@@ -1,0 +1,41 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Snow Valley Ski Club",
+  "slug": "snow-valley-ab",
+  "region": "Edmonton",
+  "state": "Alberta",
+  "country": "CA",
+  "website": "https://www.snowvalley.ca/",
+  "center": [
+    53.484,
+    -113.558
+  ],
+  "nightSkiing": {
+    "available": true,
+    "source": "https://www.snowvalley.ca/hours-conditions-winter/"
+  },
+  "lifts": {
+    "257978291": {
+      "name": "Snow Flake Carpet"
+    },
+    "257978289": {
+      "seats": 3
+    }
+  },
+  "trails": {
+    "643010100": {
+      "name": "Wish Bone"
+    },
+    "643010102": {
+      "name": "Wish Bone"
+    },
+    "1047738010": {
+      "name": "Snow Flake"
+    }
+  },
+  "lodges": {
+    "321731443": {
+      "name": "The Lodge at Snow Valley"
+    }
+  }
+}

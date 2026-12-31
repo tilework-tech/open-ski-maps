@@ -1,0 +1,16 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"643010097","name":"Rainbow Ridge","difficulty":"advanced","path":[[-81,-94],[57,-84]],"grooming":"unknown","lit":true,"length_m":141,"drop_m":28,"maxSlope_deg":22},
+{"id":"643010098","name":"Cascade","difficulty":"intermediate","path":[[-56,-67],[-7,-25]],"grooming":"unknown","lit":true,"length_m":65,"drop_m":7,"maxSlope_deg":18},
+{"id":"643010099","name":"Cascade","difficulty":"intermediate","path":[[-99,19],[-7,-25],[59,-33]],"grooming":"unknown","lit":true,"length_m":172,"drop_m":35,"maxSlope_deg":17},
+{"id":"643010100","name":"Wish Bone","difficulty":"intermediate","path":[[-105,75],[14,29],[50,18]],"grooming":"unknown","lit":true,"length_m":169,"drop_m":34,"maxSlope_deg":21},
+{"id":"643010101","name":"Discover","difficulty":"novice","path":[[105,-78],[125,-31]],"grooming":"unknown","lit":true,"length_m":51,"drop_m":3,"maxSlope_deg":11},
+{"id":"643010102","name":"Wish Bone","difficulty":"intermediate","path":[[-88,95],[-7,53],[14,29]],"grooming":"unknown","lit":true,"length_m":125,"drop_m":23,"maxSlope_deg":22},
+{"id":"643010103","name":"Old Road","difficulty":"easy","path":[[-143,96],[-88,95],[1,92],[63,91],[106,90]],"grooming":"unknown","lit":true,"length_m":250,"drop_m":25,"maxSlope_deg":14},
+{"id":"643010104","name":"Klaus's Korner","difficulty":"easy","path":[[63,91],[80,57],[44,37],[50,18],[89,3]],"grooming":"unknown","lit":true,"length_m":143,"drop_m":21,"maxSlope_deg":19},
+{"id":"643010105","name":"South Paw","difficulty":"intermediate","path":[[1,92],[44,37]],"grooming":"unknown","lit":true,"length_m":71,"drop_m":15,"maxSlope_deg":17},
+{"id":"1047738010","name":"Snow Flake","difficulty":"intermediate","path":[[106,90],[116,9]],"grooming":"classic","lit":true,"length_m":83,"drop_m":15,"maxSlope_deg":14}
+]
+}

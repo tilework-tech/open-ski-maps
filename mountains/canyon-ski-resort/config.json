@@ -1,0 +1,23 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Canyon Ski Resort",
+  "slug": "canyon-ski-resort",
+  "region": "Red Deer",
+  "state": "Alberta",
+  "country": "CA",
+  "website": "https://canyonski.ca/",
+  "center": [
+    52.3055,
+    -113.687
+  ],
+  "nightSkiing": {
+    "available": true,
+    "source": "https://canyonski.ca/about-the-resort/"
+  },
+  "lifts": {
+    "1547290956": null,
+    "1547290957": {
+      "name": "Magic Carpet"
+    }
+  }
+}
