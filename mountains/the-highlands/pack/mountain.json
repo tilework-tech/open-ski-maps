@@ -1,0 +1,270 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "the-highlands-michigan",
+  "slug": "the-highlands",
+  "name": "The Highlands at Harbor Springs",
+  "region": "Michigan",
+  "state": "Michigan",
+  "country": "US",
+  "website": "https://www.highlandsharborsprings.com/",
+  "center": [
+    45.4751,
+    -84.9443
+  ],
+  "bounds": [
+    -84.98267,
+    45.44811,
+    -84.90593,
+    45.50209
+  ],
+  "timezone": "America/Detroit",
+  "projection": {
+    "origin": [
+      45.4751,
+      -84.9443
+    ],
+    "metersPerDegree": [
+      111142.2,
+      78192.6
+    ]
+  },
+  "radius_m": 3000,
+  "elevation": {
+    "summit_m": 400,
+    "base_m": 240
+  },
+  "stats": {
+    "lifts": 7,
+    "trails": 54,
+    "vertical_m": 160,
+    "trailLength_km": 23.6,
+    "easy": 20,
+    "intermediate": 16,
+    "advanced": 15,
+    "expert": 2,
+    "glades": 0,
+    "lit": 1,
+    "longestRun_m": 1216
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit runs"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 601,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 1536,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 1
+    }
+  },
+  "areas": [
+    {
+      "name": "Graham Benchmark",
+      "point": [
+        -423,
+        175
+      ]
+    },
+    {
+      "name": "Emmet Heights",
+      "point": [
+        -819,
+        -638
+      ]
+    },
+    {
+      "name": "The Highlands Main Lodge",
+      "point": [
+        689,
+        424
+      ]
+    },
+    {
+      "name": "Camelot 6",
+      "point": [
+        -206,
+        483
+      ]
+    },
+    {
+      "name": "Amy's",
+      "point": [
+        -143,
+        -3
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "The Highlands at Harbor Springs",
+      "icon": "peak",
+      "target": [
+        10,
+        104
+      ],
+      "elevation_m": 339,
+      "eye": [
+        2903,
+        903,
+        257
+      ],
+      "width_m": 2636
+    },
+    {
+      "name": "The Highlands Main Lodge",
+      "icon": "camera",
+      "target": [
+        510,
+        408
+      ],
+      "eye": [
+        1146,
+        520,
+        101
+      ],
+      "labels": [
+        "1134398956",
+        "130101581",
+        "130101582",
+        "130101583",
+        "130101586",
+        "130101589",
+        "1212433241"
+      ],
+      "readout": [
+        689,
+        424
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        200,
+        1000
+      ],
+      "eye": [
+        1265,
+        900,
+        806
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        -2,
+        5
+      ],
+      "eye": [
+        0,
+        4395,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 2856
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        45.48081,
+        -84.95208
+      ],
+      "elevation_m": 400
+    },
+    "base": {
+      "coordinates": [
+        45.46889,
+        -84.93605
+      ],
+      "elevation_m": 240
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/APX/48,82/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KMGN/observations?limit=240",
+      "label": "NWS APX and Harbor Springs, Harbor Springs Airport"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS · USGS 3DEP, GMTED2010 and SRTM",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "Public domain (USGS)"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS APX and Harbor Springs, Harbor Springs Airport",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-31T00:02:00.057Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-30T23:58:26Z",
+    "elevation": [
+      "MI_13County_2015_C16 100%",
+      "USGS 1/3 arc-second 0%"
+    ],
+    "warnings": [
+      "4 elevation rasters are listed but missing"
+    ]
+  },
+  "backcountry": {
+    "available": false,
+    "because": []
+  },
+  "files": {
+    "weather": "weather.json"
+  }
+}

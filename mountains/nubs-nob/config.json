@@ -1,0 +1,36 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Nub's Nob",
+  "slug": "nubs-nob",
+  "region": "Michigan",
+  "state": "Michigan",
+  "country": "US",
+  "center": [
+    45.4678,
+    -84.9036
+  ],
+  "website": "https://www.nubsnob.com/",
+  "lifts": {
+    "216972468": {
+      "seats": 3
+    },
+    "216972472": {
+      "seats": 3
+    },
+    "216972474": {
+      "seats": 4
+    },
+    "216972475": {
+      "seats": 3
+    },
+    "216972477": {
+      "seats": 4
+    },
+    "216972478": {
+      "seats": 2
+    },
+    "216972479": {
+      "seats": 3
+    }
+  }
+}

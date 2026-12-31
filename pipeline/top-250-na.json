@@ -2395,7 +2395,8 @@
     },
     {
       "rank": 152,
-      "status": "next",
+      "slug": "mount-bohemia",
+      "status": "live",
       "name": "Mount Bohemia",
       "state": "MI",
       "country": "US",
@@ -3081,7 +3082,8 @@
     },
     {
       "rank": 195,
-      "status": "next",
+      "slug": "boyne-mountain",
+      "status": "live",
       "name": "Boyne Mountain",
       "state": "MI",
       "country": "US",
@@ -3381,7 +3383,8 @@
     },
     {
       "rank": 214,
-      "status": "next",
+      "slug": "the-highlands",
+      "status": "live",
       "name": "Boyne Highlands Resort",
       "state": "MI",
       "country": "US",
@@ -3507,7 +3510,8 @@
     },
     {
       "rank": 222,
-      "status": "next",
+      "slug": "antelope-butte",
+      "status": "live",
       "name": "Antelope Butte",
       "state": "WY",
       "country": "US",
@@ -3714,7 +3718,8 @@
     },
     {
       "rank": 235,
-      "status": "next",
+      "slug": "big-powderhorn-mountain",
+      "status": "live",
       "name": "Big Powderhorn Mountain Resort",
       "state": "MI",
       "country": "US",
@@ -3809,7 +3814,8 @@
     },
     {
       "rank": 241,
-      "status": "next",
+      "slug": "nubs-nob",
+      "status": "live",
       "name": "Nub's Nob",
       "state": "MI",
       "country": "US",

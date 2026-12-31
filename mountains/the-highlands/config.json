@@ -1,0 +1,16 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "The Highlands at Harbor Springs",
+  "slug": "the-highlands",
+  "region": "Michigan",
+  "state": "Michigan",
+  "country": "US",
+  "center": [
+    45.479,
+    -84.942
+  ],
+  "website": "https://www.highlandsharborsprings.com/",
+  "lodges": {
+    "1134398956": {}
+  }
+}

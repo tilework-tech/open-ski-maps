@@ -1,0 +1,254 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "big-powderhorn-mountain-michigan",
+  "slug": "big-powderhorn-mountain",
+  "name": "Big Powderhorn Mountain Resort",
+  "region": "Michigan",
+  "state": "Michigan",
+  "country": "US",
+  "website": "https://bigpowderhorn.net/",
+  "center": [
+    46.5061,
+    -90.0931
+  ],
+  "bounds": [
+    -90.13219,
+    46.47911,
+    -90.05401,
+    46.53309
+  ],
+  "timezone": "America/Menominee",
+  "projection": {
+    "origin": [
+      46.5061,
+      -90.0931
+    ],
+    "metersPerDegree": [
+      111162.4,
+      76754.1
+    ]
+  },
+  "radius_m": 3000,
+  "elevation": {
+    "summit_m": 499,
+    "base_m": 369
+  },
+  "stats": {
+    "lifts": 10,
+    "trails": 48,
+    "vertical_m": 130,
+    "trailLength_km": 14.4,
+    "easy": 13,
+    "intermediate": 17,
+    "advanced": 17,
+    "expert": 1,
+    "glades": 0,
+    "lit": 0,
+    "longestRun_m": 739
+  },
+  "nightSkiing": {
+    "available": null
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 601,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 1536,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 1
+    }
+  },
+  "areas": [
+    {
+      "name": "Big Powderhorn Mountain",
+      "point": [
+        -223,
+        221
+      ]
+    },
+    {
+      "name": "Gun Barrel Lodge",
+      "point": [
+        -210,
+        -353
+      ]
+    },
+    {
+      "name": "4 Bovidae",
+      "point": [
+        105,
+        121
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Big Powderhorn Mountain Resort",
+      "icon": "peak",
+      "target": [
+        -69,
+        15
+      ],
+      "elevation_m": 450,
+      "eye": [
+        554,
+        646,
+        -2009
+      ],
+      "width_m": 1680
+    },
+    {
+      "name": "Caribou Lodge",
+      "icon": "camera",
+      "target": [
+        -300,
+        -127
+      ],
+      "eye": [
+        305,
+        520,
+        -1109
+      ],
+      "labels": [
+        "737321136",
+        "181442864",
+        "181443823",
+        "181443825",
+        "181443827",
+        "181444281",
+        "181444282",
+        "996490010"
+      ],
+      "readout": [
+        -252,
+        -301
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        1000,
+        400
+      ],
+      "eye": [
+        -1459,
+        900,
+        -347
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        4,
+        2
+      ],
+      "eye": [
+        0,
+        2801,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 1820
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        46.50318,
+        -90.09578
+      ],
+      "elevation_m": 499
+    },
+    "base": {
+      "coordinates": [
+        46.50989,
+        -90.09547
+      ],
+      "elevation_m": 369
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/MQT/66,64/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KIWD/observations?limit=240",
+      "label": "NWS MQT and Ironwood, Gogebic-Iron County Airport"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS · USGS 3DEP, GMTED2010 and SRTM",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "Public domain (USGS)"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS MQT and Ironwood, Gogebic-Iron County Airport",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-31T00:04:43.936Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-30T23:59:25Z",
+    "elevation": [
+      "MI_FEMA_2019_C19 99%",
+      "MI_Ottawa_NF_2017 1%"
+    ],
+    "warnings": []
+  },
+  "backcountry": {
+    "available": false,
+    "because": []
+  },
+  "files": {
+    "weather": "weather.json"
+  }
+}

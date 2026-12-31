@@ -7873,5 +7873,128 @@
     "night": false,
     "source": "https://www.powderhorn.com/",
     "liveOps": true
+  },
+  {
+    "slug": "mount-bohemia",
+    "name": "Mount Bohemia",
+    "state": "MI",
+    "region": "MI",
+    "center": [
+      -88.0089,
+      47.3899
+    ],
+    "status": "live",
+    "vertical": 820,
+    "trails": 148,
+    "lifts": 2,
+    "glades": true,
+    "backcountry": false,
+    "night": true,
+    "source": "https://www.mtbohemia.com/",
+    "liveOps": true
+  },
+  {
+    "slug": "boyne-mountain",
+    "name": "Boyne Mountain",
+    "state": "MI",
+    "region": "MI",
+    "center": [
+      -84.9409,
+      45.1634
+    ],
+    "status": "live",
+    "vertical": 440,
+    "trails": 62,
+    "lifts": 10,
+    "glades": false,
+    "backcountry": false,
+    "night": false,
+    "source": "https://www.boynemountain.com/",
+    "liveOps": true
+  },
+  {
+    "slug": "the-highlands",
+    "name": "The Highlands at Harbor Springs",
+    "state": "MI",
+    "region": "MI",
+    "center": [
+      -84.9443,
+      45.4751
+    ],
+    "status": "live",
+    "vertical": 525,
+    "trails": 54,
+    "lifts": 7,
+    "glades": false,
+    "backcountry": false,
+    "night": true,
+    "source": "https://www.highlandsharborsprings.com/",
+    "liveOps": true,
+    "aliases": [
+      "boyne-highlands",
+      "boyne-highlands-resort",
+      "the-highlands-at-harbor-springs"
+    ]
+  },
+  {
+    "slug": "big-powderhorn-mountain",
+    "name": "Big Powderhorn Mountain Resort",
+    "state": "MI",
+    "region": "MI",
+    "center": [
+      -90.0931,
+      46.5061
+    ],
+    "status": "live",
+    "vertical": 427,
+    "trails": 48,
+    "lifts": 10,
+    "glades": false,
+    "backcountry": false,
+    "night": false,
+    "source": "https://bigpowderhorn.net/",
+    "liveOps": true,
+    "aliases": [
+      "big-powderhorn",
+      "big-powderhorn-mountain-resort"
+    ]
+  },
+  {
+    "slug": "nubs-nob",
+    "name": "Nub's Nob",
+    "state": "MI",
+    "region": "MI",
+    "center": [
+      -84.9032,
+      45.4654
+    ],
+    "status": "live",
+    "vertical": 407,
+    "trails": 45,
+    "lifts": 9,
+    "glades": true,
+    "backcountry": false,
+    "night": false,
+    "source": "https://www.nubsnob.com/",
+    "liveOps": true
+  },
+  {
+    "slug": "antelope-butte",
+    "name": "Antelope Butte",
+    "state": "WY",
+    "region": "WY",
+    "center": [
+      -107.5124,
+      44.6058
+    ],
+    "status": "live",
+    "vertical": 1030,
+    "trails": 47,
+    "lifts": 3,
+    "glades": false,
+    "backcountry": false,
+    "night": false,
+    "source": "https://www.skiantelopebutte.com/",
+    "liveOps": false
   }
 ]

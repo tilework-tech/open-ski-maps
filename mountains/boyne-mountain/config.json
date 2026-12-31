@@ -1,0 +1,17 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Boyne Mountain",
+  "slug": "boyne-mountain",
+  "region": "Michigan",
+  "state": "Michigan",
+  "country": "US",
+  "center": [
+    45.1636,
+    -84.9442
+  ],
+  "website": "https://www.boynemountain.com/",
+  "lodges": {
+    "304550960": {},
+    "304550964": {}
+  }
+}

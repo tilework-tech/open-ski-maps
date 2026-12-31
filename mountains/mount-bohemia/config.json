@@ -1,0 +1,87 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Mount Bohemia",
+  "slug": "mount-bohemia",
+  "region": "Michigan",
+  "state": "Michigan",
+  "country": "US",
+  "center": [
+    47.3899,
+    -88.0089
+  ],
+  "website": "https://www.mtbohemia.com/",
+  "lodges": {
+    "1022658174": {},
+    "1443803204": {}
+  },
+  "reviewedRoutesOnly": true,
+  "trails": {
+    "517748947": {
+      "difficulty": null
+    },
+    "517748948": {
+      "difficulty": null
+    },
+    "518022436": {
+      "difficulty": null
+    },
+    "564164774": {
+      "difficulty": null
+    },
+    "564167666": null,
+    "623112331": {
+      "difficulty": null
+    },
+    "623112332": {
+      "difficulty": null
+    },
+    "623112333": {
+      "difficulty": null
+    },
+    "623112334": null,
+    "623112335": {
+      "difficulty": null
+    },
+    "623112336": {
+      "difficulty": null
+    },
+    "623112337": {
+      "difficulty": null
+    },
+    "623112338": {
+      "difficulty": null
+    },
+    "623112339": {
+      "difficulty": null
+    },
+    "623112340": {
+      "difficulty": null
+    },
+    "623112341": {
+      "difficulty": null
+    },
+    "1299152778": {
+      "difficulty": null
+    },
+    "1299152779": {
+      "difficulty": null
+    },
+    "1301023763": {
+      "difficulty": null
+    },
+    "1363965571": {
+      "difficulty": null
+    },
+    "1363965581": null,
+    "1363965582": {
+      "difficulty": null
+    }
+  },
+  "weather": {
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/MQT/131,109/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KCMX/observations?limit=240",
+      "label": "NWS MQT and Houghton County Memorial Airport"
+    }
+  }
+}

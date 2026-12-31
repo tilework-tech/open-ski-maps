@@ -14,6 +14,12 @@ const live = catalog.filter((m) => m.status === "live");
 // data, review the difference and update the row.
 // slug, mapped runs, lifts, lit runs, off-map features, notes
 const counts = [
+  ["mount-bohemia", 148, 2, 6, 0, 0],
+  ["boyne-mountain", 62, 10, 0, 48, 0],
+  ["the-highlands", 54, 7, 1, 51, 0],
+  ["big-powderhorn-mountain", 48, 10, 0, 39, 0],
+  ["nubs-nob", 45, 9, 0, 75, 0],
+  ["antelope-butte", 47, 3, 0, 13, 0],
   ["red-river", 83, 7, 0, 59, 1],
   ["sunlight-mountain", 67, 3, 0, 27, 1],
   ["pajarito-mountain", 63, 6, 0, 43, 1],
@@ -427,6 +433,15 @@ const counts = [
 ];
 // Lifts whose model says something about the place.
 const lifts = {
+  "nubs-nob": [
+    ["Gray Lift", { seats: 3 }],
+    ["Brown Lift", { seats: 3 }],
+    ["Black Lift", { seats: 4 }],
+    ["Orange Lift", { seats: 3 }],
+    ["Red Lift", { seats: 4 }],
+    ["Purple Lift", { seats: 2 }],
+    ["Yellow Lift", { seats: 3 }],
+  ],
   powderhorn: [
     ["Wild West Express", { archetype: "quad", seats: 4, detachable: true }],
   ],
@@ -710,6 +725,9 @@ const lifts = {
 };
 // Every outline and warned route, by count.
 const outlines = {
+  "boyne-mountain": 1,
+  "the-highlands": 1,
+  "nubs-nob": 3,
   "sunlight-mountain": 9,
   sipapu: 1,
   "silverton-mountain": 1,
@@ -838,6 +856,8 @@ const outlines = {
   "baldy-mountain-bc": 11,
 };
 const steep = {
+  "the-highlands": 5,
+  "nubs-nob": 9,
   "granby-ranch": 1,
   alta: 11,
   solitude: 8,
@@ -1237,8 +1257,8 @@ const warnings = {
   heavenly: /Gates only · Unpatrolled/,
 };
 
-test("411 mountains are live, and each has its own pack folder", () => {
-  assert.equal(live.length, 411);
+test("417 mountains are live, and each has its own pack folder", () => {
+  assert.equal(live.length, 417);
   assert.deepEqual(live.map((m) => m.slug).sort(), [...slugs].sort());
   assert.deepEqual(
     [...counts.map(([slug]) => slug), "killington"].sort(),

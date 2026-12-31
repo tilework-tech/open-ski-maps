@@ -1,0 +1,17 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Big Powderhorn Mountain Resort",
+  "slug": "big-powderhorn-mountain",
+  "region": "Michigan",
+  "state": "Michigan",
+  "country": "US",
+  "center": [
+    46.5061,
+    -90.0931
+  ],
+  "website": "https://bigpowderhorn.net/",
+  "lodges": {
+    "737321135": {},
+    "737321136": {}
+  }
+}
