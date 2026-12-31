@@ -1,0 +1,37 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Sky Tavern",
+  "slug": "sky-tavern",
+  "region": "Sierra Nevada",
+  "state": "Nevada",
+  "country": "US",
+  "center": [39.3345, -119.8765],
+  "website": "https://skytavern.org/",
+  "lifts": {
+    "38795552": {
+      "archetype": "triple",
+      "seats": 3
+    },
+    "38795553": {
+      "name": "Sky Ridge",
+      "archetype": "triple",
+      "seats": 3
+    },
+    "1211522974": {
+      "name": "Webster"
+    }
+  },
+  "weather": {
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/REV/41,98/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KCXP/observations?limit=500",
+      "label": "NWS REV and Carson City Airport"
+    }
+  },
+  "lodges": {
+    "lodge-ornl-64470": {
+      "name": "Sky Tavern Lodge"
+    }
+  },
+  "liftAccessOnly": true
+}

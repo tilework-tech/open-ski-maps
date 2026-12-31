@@ -1,0 +1,43 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Soda Springs",
+  "slug": "soda-springs",
+  "region": "Sierra Nevada",
+  "state": "California",
+  "country": "US",
+  "center": [39.319, -120.383],
+  "website": "https://www.skisodasprings.com/",
+  "bbox": [-120.3895, 39.3155, -120.3785, 39.3225],
+  "lifts": {
+    "144931287": {
+      "archetype": "triple",
+      "seats": 3
+    },
+    "144931286": {
+      "archetype": "double",
+      "seats": 2
+    },
+    "236772145": null,
+    "258164606": {
+      "name": "West Meadows Carpet"
+    },
+    "258164607": {
+      "name": "East Sunrise Carpet"
+    }
+  },
+  "weather": {
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/STO/85,93/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KTRK/observations?limit=500",
+      "label": "NWS STO and Truckee, Truckee-Tahoe Airport"
+    }
+  },
+  "lodges": {
+    "144931284": {
+      "name": "Soda Lodge"
+    }
+  },
+  "places": {
+    "Royal Gorge Ski Patrol": null
+  }
+}

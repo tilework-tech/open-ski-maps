@@ -1,0 +1,24 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"236772146","name":"Sunshine","difficulty":"easy","path":[[177,130],[290,-17],[400,-166]],"grooming":"unknown","length_m":374,"drop_m":48,"maxSlope_deg":12},
+{"id":"236772147","name":"Cream Puff","difficulty":"easy","path":[[154,88],[240,-25],[369,-193]],"grooming":"unknown","length_m":357,"drop_m":49,"maxSlope_deg":10},
+{"id":"879899955","name":"Alley Cat","difficulty":"easy","path":[[144,110],[122,118],[98,115],[63,93],[55,80],[48,69],[44,47],[46,8],[57,-30],[67,-61],[65,-79],[46,-117],[45,-146],[62,-179],[68,-189],[90,-224],[123,-283]],"grooming":"unknown","length_m":503,"drop_m":59,"maxSlope_deg":15},
+{"id":"879899956","name":"Meadow Trail","difficulty":"easy","path":[[-8,128],[-11,104],[-4,80],[19,67],[33,24],[45,-13],[72,-83],[103,-143],[146,-268]],"grooming":"unknown","length_m":441,"drop_m":72,"maxSlope_deg":21},
+{"id":"879899957","name":"Lodge Return","difficulty":"easy","path":[[55,80],[73,67],[100,45],[131,24],[167,-5],[240,-25]],"grooming":"unknown","length_m":218,"drop_m":26,"maxSlope_deg":10},
+{"id":"879899958","name":"Fun Slope","difficulty":"easy","path":[[240,-25],[242,-45],[249,-64],[268,-103],[288,-136],[299,-159],[306,-185],[307,-207]],"grooming":"unknown","length_m":198,"drop_m":25,"maxSlope_deg":9},
+{"id":"879899959","name":"Home Run","difficulty":"intermediate","path":[[-78,126],[-91,90],[-106,66],[-131,25],[-138,-11],[-135,-30]],"grooming":"unknown","length_m":174,"drop_m":31,"maxSlope_deg":18},
+{"id":"879899960","name":"Lower Mad Dog","difficulty":"intermediate","path":[[-135,-30],[-111,-95],[-74,-143],[-36,-183],[7,-227],[50,-262],[69,-276],[96,-299]],"grooming":"unknown","length_m":365,"drop_m":54,"maxSlope_deg":13},
+{"id":"879899961","name":"Cat Track","difficulty":"easy","path":[[-158,335],[-201,325],[-231,319],[-263,315],[-289,313],[-316,309],[-342,292],[-368,257],[-380,234],[-384,227],[-383,219],[-378,212],[-351,215],[-330,209],[-281,198],[-254,203],[-232,213],[-222,217],[-192,219],[-153,209],[-126,202],[-148,182],[-172,152],[-173,143],[-149,124],[-131,123],[-89,130],[-60,121],[-17,128],[-8,128],[16,130],[62,118],[85,123],[160,123]],"grooming":"unknown","length_m":978,"drop_m":121,"maxSlope_deg":28},
+{"id":"879899962","name":"Tree Trail","difficulty":"easy","path":[[208,117],[239,127],[270,140],[304,153],[328,163],[329,144],[326,123],[320,88],[321,71],[313,43],[300,3],[290,-17]],"grooming":"unknown","length_m":316,"drop_m":23,"maxSlope_deg":16},
+{"id":"879899963","name":"Upper Crystal","difficulty":null,"path":[[-137,336],[-113,241],[-84,163],[-78,126]],"grooming":"unknown","length_m":233,"drop_m":77,"maxSlope_deg":31},
+{"id":"879899964","name":"Lower Crystal","difficulty":"intermediate","path":[[-78,126],[-47,40],[-15,-22],[22,-95],[28,-110],[45,-146]],"grooming":"unknown","length_m":306,"drop_m":64,"maxSlope_deg":22},
+{"id":"879899965","name":"Upper Mad Dog","difficulty":"advanced","path":[[-263,315],[-249,265],[-232,213],[-217,144],[-193,78],[-177,39],[-135,-30]],"grooming":"unknown","length_m":389,"drop_m":115,"maxSlope_deg":27},
+{"id":"879899966","name":"Race Course","difficulty":"advanced","path":[[-388,221],[-341,73],[-324,38],[-295,-4],[-281,-31],[-227,-92],[-187,-127],[-162,-164],[-124,-217],[-93,-251],[-80,-283]],"grooming":"unknown","length_m":618,"drop_m":137,"maxSlope_deg":23},
+{"id":"879899967","name":"Nose Dive","difficulty":"advanced","path":[[-388,221],[-396,202],[-396,147],[-384,95],[-364,5],[-336,-67],[-311,-113],[-270,-181],[-224,-243],[-190,-274],[-153,-306]],"grooming":"unknown","length_m":620,"drop_m":138,"maxSlope_deg":23},
+{"id":"879899968","name":"Scooter","difficulty":"easy","path":[[-153,-306],[-115,-299],[-80,-283],[-29,-281],[10,-278],[34,-277],[69,-276]],"grooming":"unknown","length_m":226,"drop_m":6,"maxSlope_deg":10},
+{"id":"879899969","name":"Roaring 20's","difficulty":"advanced","path":[[-117,343],[-88,343],[-40,328],[6,298],[52,265],[97,226],[125,190],[152,161],[177,130]],"grooming":"unknown","length_m":392,"drop_m":109,"maxSlope_deg":29},
+{"id":"879899970","name":"Crespillo","difficulty":"advanced","path":[[52,265],[88,273],[159,280],[220,276],[263,273],[304,254],[332,225],[336,202],[333,179],[328,163]],"grooming":"unknown","length_m":371,"drop_m":79,"maxSlope_deg":30}
+]
+}

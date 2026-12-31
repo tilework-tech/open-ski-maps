@@ -1,0 +1,271 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "sky-tavern-nevada",
+  "slug": "sky-tavern",
+  "name": "Sky Tavern",
+  "region": "Sierra Nevada",
+  "state": "Nevada",
+  "country": "US",
+  "website": "https://skytavern.org/",
+  "center": [
+    39.3339,
+    -119.8769
+  ],
+  "bounds": [
+    -119.9117,
+    39.30688,
+    -119.8421,
+    39.36092
+  ],
+  "timezone": "America/Los_Angeles",
+  "projection": {
+    "origin": [
+      39.3339,
+      -119.8769
+    ],
+    "metersPerDegree": [
+      111022.9,
+      86217.9
+    ]
+  },
+  "radius_m": 3000,
+  "elevation": {
+    "summit_m": 2512,
+    "base_m": 2307
+  },
+  "stats": {
+    "lifts": 4,
+    "trails": 22,
+    "vertical_m": 205,
+    "trailLength_km": 6.8,
+    "easy": 8,
+    "intermediate": 7,
+    "advanced": 7,
+    "expert": 0,
+    "glades": 0,
+    "lit": 0,
+    "longestRun_m": 1398
+  },
+  "nightSkiing": {
+    "available": null
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 601,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 1536,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 1
+    },
+    "navigation": {
+      "file": "navigation.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2
+    }
+  },
+  "areas": [
+    {
+      "name": "Sky Tavern Lodge",
+      "point": [
+        223,
+        -363
+      ]
+    },
+    {
+      "name": "Sky Ridge",
+      "point": [
+        -172,
+        201
+      ]
+    },
+    {
+      "name": "America",
+      "point": [
+        167,
+        87
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Sky Tavern",
+      "icon": "peak",
+      "target": [
+        -64,
+        -99
+      ],
+      "elevation_m": 2434,
+      "eye": [
+        898,
+        476,
+        -1247
+      ],
+      "width_m": 1680
+    },
+    {
+      "name": "Sky Tavern Lodge",
+      "icon": "camera",
+      "target": [
+        118,
+        -217
+      ],
+      "eye": [
+        672,
+        520,
+        -933
+      ],
+      "labels": [
+        "lodge-ornl-64470",
+        "38795552",
+        "38795553",
+        "1211522973",
+        "1211522974"
+      ],
+      "readout": [
+        223,
+        -363
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        600,
+        0
+      ],
+      "eye": [
+        -1356,
+        900,
+        -641
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        -4,
+        -1
+      ],
+      "eye": [
+        0,
+        2801,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 1820
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        39.33209,
+        -119.87889
+      ],
+      "elevation_m": 2512
+    },
+    "base": {
+      "coordinates": [
+        39.3358,
+        -119.87249
+      ],
+      "elevation_m": 2307
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/REV/41,98/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KCXP/observations?limit=500",
+      "label": "NWS REV and Carson City Airport"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Forest gaps filled from ESA WorldCover 2021 v200",
+      "url": "https://esa-worldcover.org/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Lodge outline from USA Structures, Oak Ridge National Laboratory and FEMA",
+      "url": "https://www.arcgis.com/home/item.html?id=0ec8512ad21e4bb987d7e848d14e7e24",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS · USGS 3DEP, GMTED2010 and SRTM",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "Public domain (USGS)"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS REV and Carson City Airport",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-31T08:32:53.305Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-31T07:41:12Z",
+    "elevation": [
+      "NV_USFSR4_D23 100%"
+    ],
+    "warnings": [
+      "2.3% of the forest map comes from ESA WorldCover, because Meta canopy data is missing there"
+    ]
+  },
+  "backcountry": {
+    "available": true,
+    "because": [
+      "a continuous slope of 419 m and 220 ha off the runs"
+    ]
+  },
+  "files": {
+    "weather": "weather.json",
+    "navigation": "navigation.json"
+  }
+}

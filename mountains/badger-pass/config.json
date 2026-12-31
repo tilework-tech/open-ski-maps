@@ -1,0 +1,22 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Badger Pass Ski Area",
+  "slug": "badger-pass",
+  "region": "Sierra Nevada",
+  "state": "California",
+  "country": "US",
+  "center": [37.6585, -119.6635],
+  "website": "https://www.travelyosemite.com/winter/badger-pass-ski-area/",
+  "lifts": {
+    "10426456": {
+      "surface": "rope"
+    }
+  },
+  "weather": {
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/HNX/64,139/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KMAE/observations?limit=500",
+      "label": "NWS HNX and Madera Municipal Airport"
+    }
+  }
+}

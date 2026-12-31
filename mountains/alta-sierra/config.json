@@ -1,0 +1,17 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Alta Sierra Ski Resort",
+  "slug": "alta-sierra",
+  "region": "Greenhorn Mountains",
+  "state": "California",
+  "country": "US",
+  "center": [35.71, -118.559],
+  "website": "https://www.altasierra.com/",
+  "weather": {
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/HNX/87,46/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KTSP/observations?limit=500",
+      "label": "NWS HNX and Tehachapi Municipal Airport"
+    }
+  }
+}

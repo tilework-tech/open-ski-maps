@@ -1,0 +1,28 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"1211522968","name":"Barry's Cornice","difficulty":"advanced","path":[[176,94],[236,76]],"grooming":"unknown","length_m":66,"drop_m":19,"maxSlope_deg":28},
+{"id":"1211522969","name":"9 Lives","difficulty":"advanced","path":[[236,76],[261,96],[296,99],[329,98],[369,84],[385,75],[388,57],[397,-3],[412,-50],[421,-164],[405,-191],[380,-211],[346,-232]],"grooming":"unknown","length_m":528,"drop_m":129,"maxSlope_deg":27},
+{"id":"1211522970","name":"Pieces of Eight","difficulty":"advanced","path":[[236,76],[253,38],[284,-10],[301,-36],[305,-43],[335,-76],[379,-117],[421,-164]],"grooming":"unknown","length_m":332,"drop_m":127,"maxSlope_deg":29},
+{"id":"1211522971","name":"7th Heaven","difficulty":"advanced","path":[[301,-36],[315,-91],[325,-134],[348,-189],[339,-223]],"grooming":"unknown","length_m":210,"drop_m":72,"maxSlope_deg":28},
+{"id":"1211522972","name":"Six Gun","difficulty":"advanced","path":[[156,82],[168,36],[202,-55],[219,-112],[263,-190],[282,-241]],"grooming":"unknown","length_m":377,"drop_m":143,"maxSlope_deg":30},
+{"id":"1211522975","name":"Olsen Cutoff","difficulty":"easy","path":[[-186,190],[-208,162],[-264,128],[-268,125],[-308,101],[-313,91],[-348,24],[-361,-10],[-393,-94],[-404,-113],[-420,-139],[-429,-180],[-424,-196],[-416,-218],[-412,-230],[-406,-243],[-399,-257],[-392,-269],[-384,-281],[-377,-289],[-371,-295],[-364,-299],[-357,-302],[-349,-302],[-340,-301],[-327,-297],[-306,-291],[-298,-286],[-288,-281],[-280,-276],[-271,-267],[-252,-250],[-236,-234],[-223,-222],[-211,-209],[-202,-198],[-192,-185],[-184,-172],[-176,-162],[-167,-154],[-152,-140],[-139,-131],[-126,-124],[-116,-120],[-102,-114],[-92,-107],[-75,-99],[-66,-97],[-64,-93],[-55,-91],[-38,-88],[-12,-87],[-4,-86],[6,-86],[24,-92],[37,-102],[49,-118],[60,-130],[70,-138],[78,-144],[102,-161],[113,-166],[121,-171],[129,-173],[146,-179],[162,-182],[176,-184],[185,-184],[195,-184],[207,-181],[225,-207],[246,-268]],"grooming":"unknown","length_m":1398,"drop_m":194,"maxSlope_deg":29},
+{"id":"1211522976","name":"Lower Cascade","difficulty":"easy","path":[[-21,-292],[62,-280],[95,-285]],"grooming":"unknown","length_m":118,"drop_m":10,"maxSlope_deg":8},
+{"id":"1211522977","name":"Schoolyard","difficulty":"easy","path":[[110,-288],[167,-294],[208,-309]],"grooming":"unknown","length_m":101,"drop_m":8,"maxSlope_deg":6},
+{"id":"1211522978","name":"Creekside","difficulty":"easy","path":[[-27,-310],[0,-311],[84,-310]],"grooming":"unknown","length_m":111,"drop_m":10,"maxSlope_deg":8},
+{"id":"1211522979","name":"Pony Express","difficulty":"easy","path":[[115,-314],[145,-320],[195,-328]],"grooming":"unknown","length_m":81,"drop_m":7,"maxSlope_deg":21},
+{"id":"1211522980","name":"Rich's Run","difficulty":"easy","path":[[-184,208],[-193,230],[-208,255],[-233,268],[-252,280],[-283,262],[-306,197],[-316,148],[-313,91]],"grooming":"unknown","length_m":320,"drop_m":44,"maxSlope_deg":24},
+{"id":"1211522981","name":"Hertz Trail","difficulty":"easy","path":[[-158,218],[-138,254],[-147,290],[-161,315],[-180,326],[-234,313],[-270,286],[-306,245],[-331,213],[-364,175],[-383,118],[-381,59],[-381,17],[-394,-13],[-409,-58],[-410,-80],[-404,-113]],"grooming":"unknown","length_m":678,"drop_m":72,"maxSlope_deg":21},
+{"id":"1211522982","name":"Chicken Chute","difficulty":"easy","path":[[-66,-97],[-37,-132],[0,-182],[42,-223],[103,-252],[174,-278],[207,-295]],"grooming":"unknown","length_m":353,"drop_m":59,"maxSlope_deg":23},
+{"id":"1211522983","name":"Four Fun","difficulty":"intermediate","path":[[-156,209],[-122,218],[-80,216],[-40,209],[-20,207],[-5,205],[8,201],[21,195],[32,156],[21,101],[17,46],[17,36],[13,-42],[6,-86]],"grooming":"unknown","length_m":489,"drop_m":146,"maxSlope_deg":31},
+{"id":"1211522984","name":"4 of a Kind","difficulty":"advanced","path":[[-122,218],[-77,149],[-31,95],[17,46]],"grooming":"unknown","length_m":236,"drop_m":81,"maxSlope_deg":27},
+{"id":"1211522985","name":"High Five","difficulty":"intermediate","path":[[-208,162],[-180,123],[-122,67],[-77,13],[-55,-91]],"grooming":"unknown","length_m":332,"drop_m":135,"maxSlope_deg":30},
+{"id":"1211522986","name":"5 Bowl","difficulty":"intermediate","path":[[-264,128],[-219,69],[-201,45],[-144,-30],[-102,-114]],"grooming":"unknown","length_m":312,"drop_m":105,"maxSlope_deg":28},
+{"id":"1211522987","name":"Flat Pine","difficulty":"intermediate","path":[[-219,69],[-230,31],[-234,-10],[-244,-43]],"grooming":"unknown","length_m":117,"drop_m":22,"maxSlope_deg":26},
+{"id":"1211522988","name":"5 Trees","difficulty":"advanced","path":[[-244,-43],[-215,-94],[-167,-154]],"grooming":"unknown","length_m":149,"drop_m":63,"maxSlope_deg":31},
+{"id":"1211522989","name":"Upper Cascade","difficulty":"intermediate","path":[[-361,-10],[-372,-67],[-379,-120],[-362,-150],[-329,-158]],"grooming":"unknown","length_m":181,"drop_m":18,"maxSlope_deg":23},
+{"id":"1211522990","name":"Cascade","difficulty":"intermediate","path":[[-329,-158],[-302,-176],[-223,-222]],"grooming":"unknown","length_m":132,"drop_m":45,"maxSlope_deg":28},
+{"id":"1211522991","name":"10 G","difficulty":"intermediate","path":[[-223,-222],[-177,-236],[-119,-251],[-63,-265],[-25,-276]],"grooming":"unknown","length_m":214,"drop_m":59,"maxSlope_deg":28}
+]
+}

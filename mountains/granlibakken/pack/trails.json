@@ -1,0 +1,7 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"879956950","name":"Granlibakken Trail","difficulty":"intermediate","path":[[-11,75],[5,67],[11,50],[13,16],[13,-7],[14,-41],[12,-60],[7,-78],[2,-90],[-4,-95],[-14,-98]],"grooming":"unknown","length_m":208,"drop_m":64,"maxSlope_deg":27}
+]
+}

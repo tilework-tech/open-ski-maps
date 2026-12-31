@@ -1,0 +1,11 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"151444010","name":"Snowbird Chairlift","archetype":"triple","seats":3,"path":[[375,-296],[374,-259],[373,-226],[371,-153],[370,-112],[368,-47],[367,10],[365,79],[363,131],[362,180],[361,205]],"rise_m":69,"minutes":3.7,"estimated":true},
+{"id":"151445854","name":"Eagle Rock Chairlift","archetype":"quad","seats":4,"path":[[366,-310],[326,-278],[268,-230],[206,-180],[158,-141],[99,-92],[37,-41],[-24,9],[-85,59],[-100,71],[-111,80]],"rise_m":149,"minutes":4.6,"estimated":true},
+{"id":"245730851","name":"Caterpillar Conveyor","archetype":"carpet","seats":1,"path":[[407,-255],[402,-135]],"rise_m":17,"minutes":2.9,"estimated":true},
+{"id":"245730852","name":"Beginner carpet","archetype":"carpet","seats":1,"path":[[424,-263],[435,-240]],"rise_m":1,"minutes":0.6,"estimated":true},
+{"id":"245730853","name":"Beginner carpet","archetype":"carpet","seats":1,"path":[[353,-270],[351,-225]],"rise_m":4,"minutes":1.1,"estimated":true}
+]
+}

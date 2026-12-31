@@ -1,0 +1,8 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"773813220","name":"Hot Laps","archetype":"quad","seats":4,"path":[[-76,-241],[-78,-194],[-82,-113],[-84,-31],[-86,56],[-88,144],[-87,230],[-87,248]],"rise_m":106,"minutes":3.6,"estimated":true},
+{"id":"992330433","name":"Gateway","archetype":"carpet","seats":1,"path":[[-181,-214],[-181,-107]],"rise_m":13,"minutes":2.6,"estimated":true}
+]
+}

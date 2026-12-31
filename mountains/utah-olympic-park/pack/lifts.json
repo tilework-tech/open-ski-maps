@@ -1,0 +1,11 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"844372239","name":"Nordic Chairlift","archetype":"double","seats":2,"path":[[634,-322],[604,-247],[567,-161],[525,-61],[511,-22],[507,-12]],"rise_m":137,"minutes":2.6,"estimated":true},
+{"id":"844372240","name":"Freestyle Chairlift","archetype":"double","seats":2,"path":[[533,-368],[526,-361],[491,-326],[459,-294],[451,-286]],"rise_m":48,"minutes":0.9,"estimated":true},
+{"id":"844372241","name":"Mighty Mite Tow","archetype":"surface","seats":1,"path":[[249,-304],[278,-241],[308,-177]],"surface":"rope","rise_m":44,"minutes":1.1,"estimated":true},
+{"id":"844372242","name":"Alpine Chairlift","archetype":"quad","seats":4,"path":[[147,-312],[187,-263],[228,-213],[271,-160],[312,-109],[357,-54],[383,-22]],"rise_m":114,"minutes":2.8,"estimated":true},
+{"id":"844372243","name":"Game Changer","archetype":"quad","seats":4,"path":[[-62,-446],[-94,-394],[-156,-291],[-206,-208],[-254,-129],[-331,-1],[-430,164],[-578,409]],"detachable":true,"rise_m":367,"minutes":3.6,"estimated":true}
+]
+}

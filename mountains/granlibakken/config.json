@@ -1,0 +1,30 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Granlibakken",
+  "slug": "granlibakken",
+  "region": "Sierra Nevada",
+  "state": "California",
+  "country": "US",
+  "center": [39.1538, -120.1544],
+  "website": "https://www.granlibakken.com/winter",
+  "lifts": {
+    "569474843": {
+      "archetype": "surface",
+      "surface": "platter",
+      "seats": 1
+    }
+  },
+  "weather": {
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/REV/30,92/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KTRK/observations?limit=500",
+      "label": "NWS REV and Truckee, Truckee-Tahoe Airport"
+    }
+  },
+  "lodges": {
+    "1264134063": {
+      "name": "Ski Hut"
+    },
+    "1264134062": null
+  }
+}

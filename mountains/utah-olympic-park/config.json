@@ -1,0 +1,41 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Utah Olympic Park",
+  "slug": "utah-olympic-park",
+  "region": "Rocky Mountains",
+  "state": "Utah",
+  "country": "US",
+  "center": [40.7095, -111.564],
+  "website": "https://utaholympiclegacy.org/",
+  "navigation": false,
+  "lifts": {
+    "844372243": {
+      "name": "Game Changer",
+      "detachable": true
+    },
+    "844372242": {
+      "name": "Alpine Chairlift"
+    }
+  },
+  "trails": {
+    "1071774922": null,
+    "1071774923": null,
+    "1071774925": null,
+    "1071774927": null,
+    "1299864353": null,
+    "1299864354": null
+  },
+  "lodges": {
+    "lodge-ornl-51142906": {
+      "name": "Joe Quinney Welcome Center"
+    }
+  },
+  "weather": {
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/SLC/111,171/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KHCR/observations?limit=500",
+      "label": "NWS SLC and Heber Valley Airport"
+    }
+  },
+  "reviewedRoutesOnly": true
+}
