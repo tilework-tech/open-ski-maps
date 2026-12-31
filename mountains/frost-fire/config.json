@@ -1,0 +1,40 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Frost Fire Park",
+  "slug": "frost-fire",
+  "region": "Pembina Gorge",
+  "state": "North Dakota",
+  "country": "US",
+  "website": "https://frostfirepark.org/",
+  "center": [48.9109, -98.071],
+  "lifts": {
+    "256862445": null,
+    "256862446": {
+      "name": "Lyle's Lift",
+      "archetype": "quad",
+      "seats": 4
+    },
+    "656392577": {
+      "name": "Magic Carpet"
+    }
+  },
+  "trails": {
+    "656392576": null,
+    "656392581": {
+      "park": true
+    },
+    "656392582": {
+      "difficulty": "advanced"
+    },
+    "656392586": {
+      "name": "Wild Columbine",
+      "park": false,
+      "grooming": "unknown"
+    }
+  },
+  "lodges": {
+    "656372486": {
+      "name": "Lyle & Margie's Day Lodge"
+    }
+  }
+}

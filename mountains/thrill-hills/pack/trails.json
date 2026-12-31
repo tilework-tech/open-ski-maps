@@ -1,0 +1,18 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"1214156508","name":"Chicken Alley","difficulty":"easy","path":[[-201,81],[-193,104],[-190,109],[-174,134],[-153,135],[-99,120],[-57,91],[-30,78],[52,103],[87,115],[94,91],[108,66],[132,43],[187,14]],"grooming":"unknown","length_m":497,"drop_m":78,"maxSlope_deg":24},
+{"id":"1214156509","name":"Bunny Hill","difficulty":"easy","path":[[105,-29],[138,-32],[198,-36]],"grooming":"unknown","length_m":94,"drop_m":10,"maxSlope_deg":9},
+{"id":"1214156511","name":"Turkey Lane","difficulty":"easy","path":[[59,-71],[162,-87]],"grooming":"unknown","length_m":106,"drop_m":17,"maxSlope_deg":19},
+{"id":"1214156512","name":"Fox Trot","difficulty":"easy","path":[[-97,11],[-83,-9],[-67,-21],[-50,-24],[-30,-23],[11,-22],[71,-21],[89,-21]],"grooming":"unknown","length_m":205,"drop_m":40,"maxSlope_deg":18},
+{"id":"1214156513","name":"Moose Knuckle","difficulty":"intermediate","path":[[-195,73],[-113,60],[-105,59],[-90,57],[-78,56],[-69,55],[-48,56],[-41,58],[-23,63],[-2,69],[40,65],[81,63],[121,34],[131,28]],"grooming":"unknown","length_m":349,"drop_m":71,"maxSlope_deg":21},
+{"id":"1214156514","name":"","difficulty":"intermediate","path":[[-41,58],[-10,50],[11,47],[31,42],[63,29],[121,34]],"grooming":"unknown","length_m":171,"drop_m":39,"maxSlope_deg":19},
+{"id":"1214156515","name":"","difficulty":"intermediate","path":[[-78,56],[-36,43],[17,27],[91,25],[193,-9]],"grooming":"unknown","length_m":287,"drop_m":55,"maxSlope_deg":19},
+{"id":"1214156516","name":"Antler Alley","difficulty":"intermediate","path":[[-119,-62],[-130,-82],[-129,-105],[-118,-115],[-103,-115],[-87,-112],[-64,-129],[-41,-132],[-2,-121],[16,-115],[64,-124],[157,-118]],"grooming":"unknown","length_m":350,"drop_m":51,"maxSlope_deg":23},
+{"id":"1214156517","name":"","difficulty":"intermediate","path":[[-191,41],[-150,-15],[-126,-49]],"grooming":"unknown","length_m":112,"drop_m":16,"maxSlope_deg":18},
+{"id":"1214156518","name":"Coyote Valley","difficulty":"intermediate","path":[[-113,60],[-73,29],[-15,12],[65,3],[184,-16]],"grooming":"unknown","length_m":318,"drop_m":57,"maxSlope_deg":19},
+{"id":"1214156519","name":"","difficulty":"intermediate","path":[[-150,-15],[-117,3],[-97,11],[-73,29]],"grooming":"unknown","length_m":91,"drop_m":15,"maxSlope_deg":27},
+{"id":"1214156520","name":"","difficulty":"intermediate","path":[[-190,109],[-113,60]],"grooming":"unknown","length_m":93,"drop_m":20,"maxSlope_deg":18}
+]
+}

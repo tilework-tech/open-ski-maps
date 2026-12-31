@@ -1,0 +1,10 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"256855871","name":"Chair Lift","archetype":"quad","seats":4,"path":[[-114,-135],[-98,-98],[-80,-54],[-56,4],[-31,63],[-6,122]],"rise_m":37,"minutes":2,"estimated":true},
+{"id":"256855872","name":"Tow Rope","archetype":"surface","seats":1,"path":[[-13,-125],[98,-37]],"surface":"rope","rise_m":16,"minutes":1,"estimated":true},
+{"id":"256855873","name":"Tow Rope","archetype":"surface","seats":1,"path":[[-8,-30],[94,-1]],"surface":"rope","rise_m":9,"minutes":0.8,"estimated":true},
+{"id":"256855874","name":"Tow Rope","archetype":"surface","seats":1,"path":[[-83,76],[-20,140]],"surface":"rope","rise_m":18,"minutes":0.7,"estimated":true}
+]
+}

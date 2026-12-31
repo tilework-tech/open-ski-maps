@@ -1,0 +1,245 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "alpine-valley-oh-ohio",
+  "slug": "alpine-valley-oh",
+  "name": "Alpine Valley",
+  "region": "Geauga County",
+  "state": "Ohio",
+  "country": "US",
+  "website": "https://www.alpinevalleyohio.com/",
+  "center": [
+    41.5285,
+    -81.2623
+  ],
+  "bounds": [
+    -81.29825,
+    41.50149,
+    -81.22635,
+    41.55551
+  ],
+  "timezone": "America/New_York",
+  "projection": {
+    "origin": [
+      41.5285,
+      -81.2623
+    ],
+    "metersPerDegree": [
+      111065.3,
+      83459.6
+    ]
+  },
+  "radius_m": 3000,
+  "elevation": {
+    "summit_m": 411,
+    "base_m": 340
+  },
+  "stats": {
+    "lifts": 5,
+    "trails": 9,
+    "vertical_m": 71,
+    "trailLength_km": 2.6,
+    "easy": 2,
+    "intermediate": 4,
+    "advanced": 2,
+    "expert": 0,
+    "glades": 0,
+    "lit": 8,
+    "longestRun_m": 505
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit runs"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 601,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 1536,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 1
+    }
+  },
+  "areas": [
+    {
+      "name": "Alpine Valley Ski Lodge",
+      "point": [
+        271,
+        1
+      ]
+    },
+    {
+      "name": "Snowbelt",
+      "point": [
+        -269,
+        65
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Alpine Valley",
+      "icon": "peak",
+      "target": [
+        9,
+        -26
+      ],
+      "elevation_m": 384,
+      "eye": [
+        1499,
+        465,
+        -40
+      ],
+      "width_m": 1680
+    },
+    {
+      "name": "Alpine Valley Ski Lodge",
+      "icon": "camera",
+      "target": [
+        91,
+        6
+      ],
+      "eye": [
+        1150,
+        520,
+        -31
+      ],
+      "labels": [
+        "313077178",
+        "256781568",
+        "256781570",
+        "868879367",
+        "1318344072",
+        "1318344081"
+      ],
+      "readout": [
+        271,
+        1
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        63,
+        55
+      ],
+      "eye": [
+        1363,
+        900,
+        627
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        -3,
+        -3
+      ],
+      "eye": [
+        0,
+        2801,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 1820
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        41.52864,
+        -81.26536
+      ],
+      "elevation_m": 411
+    },
+    "base": {
+      "coordinates": [
+        41.52713,
+        -81.26022
+      ],
+      "elevation_m": 340
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/CLE/98,68/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KBKL/observations?limit=240",
+      "label": "NWS CLE and Cleveland, Burke Lakefront Airport"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS · USGS 3DEP, GMTED2010 and SRTM",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "Public domain (USGS)"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS CLE and Cleveland, Burke Lakefront Airport",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-31T07:43:18.613Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-31T07:21:51Z",
+    "elevation": [
+      "OH_Statewide_Phase1_2019_B19 100%"
+    ],
+    "warnings": []
+  },
+  "backcountry": {
+    "available": false,
+    "because": []
+  },
+  "files": {
+    "weather": "weather.json"
+  }
+}

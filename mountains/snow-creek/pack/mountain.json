@@ -1,0 +1,254 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "snow-creek-missouri",
+  "slug": "snow-creek",
+  "name": "Snow Creek",
+  "region": "Platte County",
+  "state": "Missouri",
+  "country": "US",
+  "website": "https://www.skisnowcreek.com/",
+  "center": [
+    39.4655,
+    -94.9693
+  ],
+  "bounds": [
+    -95.00416,
+    39.43848,
+    -94.93444,
+    39.49252
+  ],
+  "timezone": "America/Chicago",
+  "projection": {
+    "origin": [
+      39.4655,
+      -94.9693
+    ],
+    "metersPerDegree": [
+      111025.5,
+      86056
+    ]
+  },
+  "radius_m": 3000,
+  "elevation": {
+    "summit_m": 331,
+    "base_m": 251
+  },
+  "stats": {
+    "lifts": 5,
+    "trails": 16,
+    "vertical_m": 80,
+    "trailLength_km": 2.3,
+    "easy": 4,
+    "intermediate": 11,
+    "advanced": 1,
+    "expert": 0,
+    "glades": 0,
+    "lit": 13,
+    "longestRun_m": 343
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit runs"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 601,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 1536,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 1
+    }
+  },
+  "areas": [
+    {
+      "name": "Main Lodge",
+      "point": [
+        -132,
+        -215
+      ]
+    },
+    {
+      "name": "Jayhawk Lift",
+      "point": [
+        118,
+        203
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Snow Creek",
+      "icon": "peak",
+      "target": [
+        -21,
+        -25
+      ],
+      "elevation_m": 301,
+      "eye": [
+        -105,
+        465,
+        -1496
+      ],
+      "width_m": 1680
+    },
+    {
+      "name": "Main Lodge",
+      "icon": "camera",
+      "target": [
+        -119,
+        -35
+      ],
+      "eye": [
+        -80,
+        520,
+        -1147
+      ],
+      "labels": [
+        "828920437",
+        "256856824",
+        "256856825",
+        "256856826",
+        "442940093",
+        "442940100"
+      ],
+      "readout": [
+        -132,
+        -215
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        -400,
+        -200
+      ],
+      "eye": [
+        550,
+        900,
+        1396
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        -22,
+        4
+      ],
+      "eye": [
+        0,
+        2801,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 1820
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        39.46367,
+        -94.96793
+      ],
+      "elevation_m": 331
+    },
+    "base": {
+      "coordinates": [
+        39.46665,
+        -94.97112
+      ],
+      "elevation_m": 251
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/EAX/30,67/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KMCI/observations?limit=240",
+      "label": "NWS EAX and Kansas City, Kansas City International Airport"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Forest gaps filled from ESA WorldCover 2021 v200",
+      "url": "https://esa-worldcover.org/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS · USGS 3DEP, GMTED2010 and SRTM",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "Public domain (USGS)"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS EAX and Kansas City, Kansas City International Airport",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-31T07:43:13.778Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-31T07:20:50Z",
+    "elevation": [
+      "MO_FEMANRCS_2020_D20 99%",
+      "KS_Statewide_2018_A18 1%"
+    ],
+    "warnings": [
+      "2 elevation rasters are listed but missing",
+      "1.9% of the forest map comes from ESA WorldCover, because Meta canopy data is missing there"
+    ]
+  },
+  "backcountry": {
+    "available": false,
+    "because": []
+  },
+  "files": {
+    "weather": "weather.json"
+  }
+}

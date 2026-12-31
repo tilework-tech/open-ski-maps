@@ -1,0 +1,22 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"1271645057","name":"Merry Lane","difficulty":"intermediate","path":[[-214,80],[-208,86],[-193,98],[-163,99],[-138,100],[-118,114],[-87,120],[-56,121],[-30,125],[-3,131],[14,128],[28,122]],"grooming":"classic","length_m":258,"drop_m":27,"maxSlope_deg":17},
+{"id":"1271645058","name":"Mach 1","difficulty":"intermediate","path":[[28,122],[53,108],[75,91],[145,29],[156,19],[192,-10],[225,-39]],"grooming":"classic","length_m":260,"drop_m":47,"maxSlope_deg":18},
+{"id":"1271645059","name":"Breezeway","difficulty":"intermediate","path":[[-214,80],[-218,75],[-221,53],[-221,37],[-215,16],[-207,-13],[-200,-23],[-191,-30],[-182,-36],[-159,-47],[-138,-47],[-121,-37],[-100,-23],[-77,-11],[-59,-6]],"grooming":"classic","length_m":270,"drop_m":35,"maxSlope_deg":17},
+{"id":"1271645060","name":"Easy Street","difficulty":"easy","path":[[-191,-30],[-181,-22],[-174,-5],[-165,4],[-147,7],[-119,7],[-72,-3],[-59,-6],[-16,-15],[46,-28],[122,-44],[143,-48],[173,-54],[197,-59],[210,-60],[219,-57]],"grooming":"classic","length_m":439,"drop_m":54,"maxSlope_deg":14},
+{"id":"1271645061","name":"Highway Run","difficulty":"intermediate","path":[[-221,37],[-203,28],[-176,22],[-165,19],[-144,13],[-119,7]],"grooming":"classic","length_m":109,"drop_m":22,"maxSlope_deg":21},
+{"id":"1271645062","name":"Exhibition","difficulty":"advanced","path":[[14,128],[28,113],[40,88],[57,59],[92,3],[108,-11]],"grooming":"classic","length_m":173,"drop_m":36,"maxSlope_deg":19},
+{"id":"1271645063","name":"Blackjack","difficulty":"advanced","path":[[-138,100],[-132,93],[-123,87],[-109,85],[-96,82],[-84,72],[-74,56],[-68,45],[-62,38]],"grooming":"classic","length_m":108,"drop_m":29,"maxSlope_deg":26},
+{"id":"1271645064","name":"Highway Run","difficulty":"intermediate","path":[[-127,56],[-83,44],[-62,38],[32,11],[48,6],[108,-11],[143,-23],[173,-54]],"grooming":"classic","length_m":327,"drop_m":39,"maxSlope_deg":24},
+{"id":"1271645065","name":"Double Trouble Chute","difficulty":"expert","path":[[-208,86],[-198,77],[-127,56]],"grooming":"mogul","length_m":92,"drop_m":27,"maxSlope_deg":29},
+{"id":"1271645066","name":"Twister","difficulty":"intermediate","path":[[-56,121],[-36,111],[-22,101],[-15,93],[-8,82],[-3,67],[1,59],[7,49],[16,36],[26,27],[36,18],[48,6]],"grooming":"classic","length_m":163,"drop_m":29,"maxSlope_deg":23},
+{"id":"1271645067","name":"Jaws","difficulty":"advanced","path":[[-125,-69],[-113,-93],[-102,-107],[-95,-114],[-95,-114],[-86,-118],[-75,-118],[-56,-117],[-18,-112],[8,-107],[42,-99],[73,-97]],"grooming":"classic","length_m":229,"drop_m":32,"maxSlope_deg":16},
+{"id":"1271645068","name":"Showboat","difficulty":"intermediate","path":[[-159,-47],[-125,-69],[-93,-73],[-16,-81],[63,-95],[73,-97],[109,-102],[113,-102],[148,-105],[167,-105],[175,-102],[180,-97],[190,-76],[195,-66],[197,-59]],"grooming":"classic","length_m":396,"drop_m":49,"maxSlope_deg":17},
+{"id":"1271645069","name":"Easy Street","difficulty":"easy","path":[[73,-97],[82,-94],[89,-89],[95,-80],[105,-71],[118,-67],[134,-64],[147,-62],[197,-59]],"grooming":"classic","length_m":137,"drop_m":15,"maxSlope_deg":12},
+{"id":"1382652515","name":"Highway Run","difficulty":"intermediate","path":[[-165,19],[-157,19],[-150,22],[-141,28],[-133,34],[-125,38],[-111,42],[-99,43],[-83,44]],"grooming":"unknown","length_m":90,"drop_m":18,"maxSlope_deg":19},
+{"id":"1382653024","name":"Mach 1","difficulty":"intermediate","path":[[145,29],[147,24],[149,19],[148,12],[143,-23]],"grooming":"unknown","length_m":54,"drop_m":8,"maxSlope_deg":13},
+{"id":"1573224361","name":"Terrain Park","difficulty":null,"path":[[-95,-114],[-88,-128],[-56,-139],[-5,-133],[59,-129],[113,-102]],"park":true,"grooming":"no","length_m":229,"drop_m":34,"maxSlope_deg":19}
+]
+}

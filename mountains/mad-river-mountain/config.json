@@ -1,0 +1,59 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Mad River Mountain",
+  "slug": "mad-river-mountain",
+  "region": "Logan County",
+  "state": "Ohio",
+  "country": "US",
+  "website": "https://www.skimadriver.com/",
+  "center": [
+    40.3183,
+    -83.6801
+  ],
+  "nightSkiing": {
+    "available": true,
+    "source": "https://www.skimadriver.com/the-mountain/about-the-mountain/mountain-info.aspx"
+  },
+  "lifts": {
+    "256776224": {
+      "name": "Skid Row Lift"
+    },
+    "256776225": {
+      "name": "Fanny Hill Lift"
+    },
+    "256776227": null,
+    "256776228": null,
+    "256776229": {
+      "name": "Discovery Lift"
+    },
+    "256776230": {
+      "name": "Sundowner Triple Chair"
+    },
+    "256776232": {
+      "detachable": false
+    },
+    "256776233": {
+      "name": "Flight Deck"
+    },
+    "256776234": {
+      "name": "Sugarbush Chair"
+    },
+    "451956491": {
+      "name": "Adventure Place Lift"
+    },
+    "1126798756": {
+      "name": "Momentum Triple Chair"
+    }
+  },
+  "trails": {
+    "1126798748": {
+      "name": "Capital Park"
+    },
+    "1126798749": {
+      "name": "L.V.L.P."
+    },
+    "1317916060": {
+      "glade": true
+    }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Sundown Mountain Resort",
+  "slug": "sundown-mountain",
+  "region": "Dubuque County",
+  "state": "Iowa",
+  "country": "US",
+  "website": "https://sundownmtn.com/",
+  "center": [42.5182, -90.8278],
+  "nightSkiing": {
+    "available": true,
+    "source": "https://sundownmtn.com/the-mountain/"
+  },
+  "lifts": {
+    "202634978": {
+      "detachable": false
+    }
+  },
+  "trails": {
+    "1238047172": {
+      "difficulty": "intermediate",
+      "park": true
+    },
+    "1240668503": {
+      "difficulty": "advanced"
+    },
+    "1240668504": {
+      "name": "Snow Devil",
+      "difficulty": "advanced",
+      "park": true
+    },
+    "1240668505": {
+      "difficulty": "intermediate",
+      "park": true
+    }
+  }
+}

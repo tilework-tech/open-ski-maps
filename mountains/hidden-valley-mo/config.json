@@ -1,0 +1,60 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Hidden Valley",
+  "slug": "hidden-valley-mo",
+  "region": "St. Louis County",
+  "state": "Missouri",
+  "country": "US",
+  "website": "https://www.hiddenvalleyski.com/",
+  "center": [
+    38.5332,
+    -90.6491
+  ],
+  "nightSkiing": {
+    "available": true,
+    "source": "https://www.hiddenvalleyski.com/the-mountain/about-the-mountain/mountain-info.aspx"
+  },
+  "lifts": {
+    "256856492": {
+      "name": "Magic Carpet"
+    },
+    "256856493": null,
+    "256856494": {
+      "name": "Rope Tow"
+    },
+    "256856497": {
+      "name": "Lewis & Clark"
+    },
+    "276433358": {
+      "name": "The Great Devine"
+    }
+  },
+  "lodges": {
+    "442464622": {
+      "name": "Main Lodge"
+    }
+  },
+  "trails": {
+    "1214431483": {
+      "name": "Red Bird Lane"
+    },
+    "1214431484": {
+      "name": "T-Rav Way"
+    },
+    "1214431485": {
+      "name": "Spirit Lane"
+    },
+    "1214431488": {
+      "name": "270"
+    },
+    "1214431489": {
+      "name": "Arch Way"
+    },
+    "1214431490": {
+      "name": "Meramec Valley"
+    },
+    "1214431492": {
+      "name": "Cold Rush"
+    }
+  }
+}

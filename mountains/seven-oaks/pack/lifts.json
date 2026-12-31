@@ -1,0 +1,10 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"256857518","name":"Cyclone Triple","archetype":"triple","seats":3,"path":[[85,-89],[76,-54],[64,-1],[49,59],[34,122],[25,159]],"rise_m":49,"minutes":1.9,"estimated":true},
+{"id":"256857519","name":"Valley View Triple","archetype":"triple","seats":3,"path":[[42,-115],[16,-81],[-16,-41],[-57,10],[-87,48],[-105,71],[-111,79],[-117,87]],"rise_m":54,"minutes":1.9,"estimated":true},
+{"id":"256857520","name":"Bella's Bunny","archetype":"surface","seats":1,"path":[[11,-128],[-84,-73]],"surface":"rope","rise_m":12,"minutes":0.8,"estimated":true},
+{"id":"256857521","name":"Slow Poke","archetype":"surface","seats":1,"path":[[-12,-167],[-121,-102]],"surface":"rope","rise_m":13,"minutes":0.9,"estimated":true}
+]
+}

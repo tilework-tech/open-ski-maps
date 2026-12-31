@@ -1,0 +1,23 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Seven Oaks",
+  "slug": "seven-oaks",
+  "region": "Boone County",
+  "state": "Iowa",
+  "country": "US",
+  "website": "https://sevenoaksrec.com/",
+  "center": [42.0314, -93.9554],
+  "nightSkiing": {
+    "available": true,
+    "source": "https://sevenoaksrec.com/group-discounts-specials-winter/"
+  },
+  "trails": {
+    "1246300782": {
+      "difficulty": null,
+      "park": true
+    },
+    "1246300787": {
+      "name": "Willett's Way"
+    }
+  }
+}

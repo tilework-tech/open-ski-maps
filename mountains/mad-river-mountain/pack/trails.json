@@ -1,0 +1,20 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"256776226","name":"Deer Run","difficulty":"easy","path":[[338,28],[353,7],[361,-35],[359,-72],[346,-111],[299,-141],[238,-152],[210,-156],[114,-165],[38,-166],[-63,-179]],"grooming":"unknown","length_m":571,"drop_m":58,"maxSlope_deg":14},
+{"id":"1126798745","name":"Mad River","difficulty":"intermediate","path":[[-22,266],[-50,243],[-90,199],[-144,132],[-156,62],[-269,-110]],"grooming":"unknown","length_m":467,"drop_m":87,"maxSlope_deg":20},
+{"id":"1126798746","name":"Kicker Lane","difficulty":null,"path":[[-47,310],[-151,253],[-249,156],[-252,127],[-255,84],[-327,57]],"park":true,"grooming":"no","length_m":411,"drop_m":68,"maxSlope_deg":22},
+{"id":"1126798747","name":"Sugarbush","difficulty":"advanced","path":[[-44,286],[-97,261],[-244,50],[-290,-15]],"grooming":"unknown","length_m":404,"drop_m":81,"maxSlope_deg":20},
+{"id":"1126798748","name":"Capital Park","difficulty":null,"path":[[-47,310],[-91,322],[-160,310],[-263,222],[-317,157],[-327,68],[-327,57],[-319,-72]],"park":true,"grooming":"no","length_m":572,"drop_m":83,"maxSlope_deg":16},
+{"id":"1126798749","name":"L.V.L.P.","difficulty":null,"path":[[-365,194],[-349,-77]],"park":true,"grooming":"no","length_m":274,"drop_m":34,"maxSlope_deg":15},
+{"id":"1126798750","name":"Regulator","difficulty":"intermediate","path":[[8,241],[-64,142],[-121,31],[-219,-114]],"grooming":"unknown","length_m":429,"drop_m":81,"maxSlope_deg":24},
+{"id":"1126798751","name":"Sidewinder","difficulty":"intermediate","path":[[14,247],[52,217],[53,137],[40,63],[33,11],[-25,-29],[-58,-46],[-89,-62],[-198,-117]],"grooming":"unknown","length_m":527,"drop_m":78,"maxSlope_deg":23},
+{"id":"1126798752","name":"Twister","difficulty":"intermediate","path":[[122,114],[23,67],[18,65],[-36,17],[-198,-117]],"grooming":"unknown","length_m":401,"drop_m":55,"maxSlope_deg":14},
+{"id":"1126798753","name":"Sundowner","difficulty":"easy","path":[[157,161],[125,138],[122,114],[121,93],[117,50],[98,5],[61,-38],[8,-77],[-44,-99],[-184,-127]],"grooming":"unknown","length_m":503,"drop_m":62,"maxSlope_deg":18},
+{"id":"1126798754","name":"Valley View","difficulty":"easy","path":[[153,192],[157,161],[162,136],[173,82],[161,22],[126,-38],[41,-98],[-28,-139],[-101,-135],[-184,-127]],"grooming":"unknown","length_m":587,"drop_m":67,"maxSlope_deg":15},
+{"id":"1126798755","name":"Eagle's Nest","difficulty":"intermediate","path":[[338,28],[311,27],[280,9],[254,-37],[223,-115],[210,-156]],"grooming":"unknown","length_m":246,"drop_m":41,"maxSlope_deg":16},
+{"id":"1317916059","name":"Summit Trail","difficulty":"easy","path":[[-12,267],[31,298],[92,283],[141,234],[148,207]],"grooming":"classic","length_m":214,"drop_m":18,"maxSlope_deg":21},
+{"id":"1317916060","name":"Sidewinder Glades","difficulty":"advanced","path":[[14,238],[23,67]],"glade":true,"grooming":"backcountry","length_m":175,"drop_m":35,"maxSlope_deg":20}
+]
+}

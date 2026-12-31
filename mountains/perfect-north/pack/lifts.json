@@ -1,0 +1,18 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"28742250","name":"Orange Chair","archetype":"quad","seats":4,"path":[[-186,-250],[-179,-183],[-174,-141],[-166,-66],[-158,12],[-145,131],[-135,219],[-133,240],[-132,257]],"rise_m":109,"minutes":3.8,"estimated":true},
+{"id":"256851050","name":"Green Chair","archetype":"triple","seats":3,"path":[[-70,-256],[-77,-228],[-82,-211],[-90,-180],[-99,-146],[-115,-85],[-118,-74],[-126,-46]],"rise_m":29,"minutes":1.6,"estimated":true},
+{"id":"256851051","name":"Carpet 5","archetype":"carpet","seats":1,"path":[[-89,-345],[-14,-344]],"rise_m":6,"minutes":1.8,"estimated":true},
+{"id":"256851052","name":"Carpet 3","archetype":"carpet","seats":1,"path":[[-35,-279],[-57,-184]],"rise_m":7,"minutes":2.3,"estimated":true},
+{"id":"256851053","name":"Carpet 2","archetype":"carpet","seats":1,"path":[[-1,-274],[-11,-180]],"rise_m":6,"minutes":2.3,"estimated":true},
+{"id":"256851054","name":"Carpet 1","archetype":"carpet","seats":1,"path":[[-7,-158],[-48,-156]],"rise_m":2,"minutes":1,"estimated":true},
+{"id":"256851055","name":"Blue Chair","archetype":"triple","seats":3,"path":[[43,-147],[43,-135],[44,-117],[44,-108],[46,-59],[47,-39],[48,-18],[50,24],[51,46]],"rise_m":40,"minutes":1.4,"estimated":true},
+{"id":"256851056","name":"White Chair","archetype":"quad","seats":4,"path":[[114,-147],[112,-105],[110,-55],[106,8],[97,133],[96,163],[95,182],[93,236],[91,290],[87,335],[86,352]],"rise_m":106,"minutes":3.7,"estimated":true},
+{"id":"256851057","name":"Red Chair","archetype":"quad","seats":4,"path":[[190,-172],[187,-154],[184,-136],[178,-101],[173,-66],[166,-22],[154,50],[147,95],[142,128],[135,173],[133,183],[131,197],[127,219]],"rise_m":106,"minutes":3,"estimated":true},
+{"id":"432397424","name":"Rope Tow","archetype":"surface","seats":1,"path":[[379,-183],[522,-108]],"surface":"rope","rise_m":25,"minutes":1.2,"estimated":true},
+{"id":"432397425","name":"Rope Tow","archetype":"surface","seats":1,"path":[[382,-185],[523,-112]],"surface":"rope","rise_m":25,"minutes":1.2,"estimated":true},
+{"id":"1012568124","name":"Carpet 4","archetype":"carpet","seats":1,"path":[[-89,-343],[-14,-342]],"rise_m":6,"minutes":1.8,"estimated":true}
+]
+}

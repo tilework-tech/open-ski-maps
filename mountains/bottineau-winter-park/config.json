@@ -1,0 +1,42 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Bottineau Winter Park",
+  "slug": "bottineau-winter-park",
+  "region": "Turtle Mountains",
+  "state": "North Dakota",
+  "country": "US",
+  "website": "https://skibwp.com/",
+  "center": [48.9505, -100.4719],
+  "nightSkiing": {
+    "available": true,
+    "source": "https://skibwp.com/hours/"
+  },
+  "lifts": {
+    "256861327": {
+      "name": "Pearson Triple Chair"
+    },
+    "256861328": {
+      "name": "Fox T-Bar"
+    },
+    "256861329": null,
+    "256861330": null,
+    "256861331": {
+      "name": "Pony Magic Carpet"
+    },
+    "1214155328": {
+      "name": "Bunny Magic Carpet"
+    }
+  },
+  "trails": {
+    "1214155334": {
+      "name": "Sunnyside",
+      "difficulty": "intermediate",
+      "park": false
+    }
+  },
+  "lodges": {
+    "487076285": {
+      "name": "Annie's House"
+    }
+  }
+}

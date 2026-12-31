@@ -1,0 +1,33 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Alpine Valley",
+  "slug": "alpine-valley-oh",
+  "region": "Geauga County",
+  "state": "Ohio",
+  "country": "US",
+  "website": "https://www.alpinevalleyohio.com/",
+  "center": [
+    41.5265,
+    -81.2629
+  ],
+  "lifts": {
+    "256781568": {
+      "archetype": "double",
+      "seats": 2
+    }
+  },
+  "trails": {
+    "1318344073": {
+      "name": "Main Street"
+    },
+    "1318344076": {
+      "name": "Exhibition"
+    },
+    "1318344079": {
+      "park": true
+    },
+    "1318344080": {
+      "name": "Upper Exhibition"
+    }
+  }
+}

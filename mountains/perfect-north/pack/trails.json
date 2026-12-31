@@ -1,0 +1,28 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"28742174","name":"Backstage","difficulty":"intermediate","path":[[145,271],[201,326],[221,329],[236,318],[243,260],[250,209],[262,167],[272,132],[282,103],[294,76],[306,47],[312,16],[311,-13],[265,-139]],"grooming":"unknown","length_m":602,"drop_m":96,"maxSlope_deg":19},
+{"id":"28742346","name":"Tuff Enuff","difficulty":"intermediate","path":[[143,207],[149,172],[155,161],[218,104],[242,80],[259,47],[262,18],[237,-128]],"grooming":"unknown","length_m":394,"drop_m":96,"maxSlope_deg":23},
+{"id":"28742350","name":"Center Stage","difficulty":"advanced","path":[[109,254],[147,-139]],"grooming":"unknown","length_m":407,"drop_m":100,"maxSlope_deg":26},
+{"id":"28742360","name":"Deception","difficulty":"advanced","path":[[87,173],[48,139],[-4,70],[-28,13],[-50,-14]],"grooming":"unknown","length_m":247,"drop_m":74,"maxSlope_deg":24},
+{"id":"28742370","name":"Clyde’s Super Slide","difficulty":"intermediate","path":[[66,281],[37,266],[14,251],[-2,235],[-16,224],[-22,205],[-24,184],[-31,156],[-42,104],[-61,53],[-70,24],[-72,-4],[-57,-58],[-35,-95]],"grooming":"unknown","length_m":445,"drop_m":87,"maxSlope_deg":19},
+{"id":"28742387","name":"The Far Side","difficulty":"intermediate","path":[[-135,287],[-210,233],[-276,198],[-306,173],[-371,107],[-405,69],[-450,31],[-471,10],[-492,-34],[-497,-60],[-499,-103],[-490,-124],[-452,-154],[-376,-206],[-333,-233],[-294,-252]],"grooming":"unknown","length_m":821,"drop_m":105,"maxSlope_deg":20},
+{"id":"28742750","name":"Runway","difficulty":"intermediate","path":[[-135,287],[-144,255],[-158,219],[-181,182],[-224,155],[-264,127],[-287,108],[-314,87],[-340,63],[-351,52],[-389,14],[-400,-10],[-383,-86],[-356,-190]],"grooming":"unknown","length_m":605,"drop_m":91,"maxSlope_deg":25},
+{"id":"28742845","name":"Hoyt Connection","difficulty":"intermediate","path":[[63,366],[9,368],[-48,348],[-78,332],[-78,316],[-70,303],[-57,283],[-44,267],[-31,250],[-25,237]],"grooming":"unknown","length_m":263,"drop_m":36,"maxSlope_deg":25},
+{"id":"432397099","name":"Intermission","difficulty":"intermediate","path":[[-351,52],[-350,18],[-328,-57],[-279,-215]],"grooming":"unknown","length_m":287,"drop_m":72,"maxSlope_deg":23},
+{"id":"432397101","name":"The Meadow","difficulty":"intermediate","path":[[29,37],[22,-6],[14,-100]],"grooming":"unknown","length_m":142,"drop_m":31,"maxSlope_deg":17},
+{"id":"432397102","name":"Rehearsal","difficulty":"easy","path":[[-36,-181],[-17,-278]],"grooming":"unknown","length_m":99,"drop_m":7,"maxSlope_deg":4},
+{"id":"432397104","name":"Prime Time","difficulty":"advanced","path":[[-287,108],[-285,98],[-278,61],[-254,-11],[-253,-112],[-239,-210]],"grooming":"unknown","length_m":336,"drop_m":85,"maxSlope_deg":23},
+{"id":"432397107","name":"Hollywood","difficulty":"expert","path":[[149,172],[153,132],[163,84],[164,49],[179,-6]],"grooming":"unknown","length_m":194,"drop_m":67,"maxSlope_deg":27},
+{"id":"432397109","name":"Ski Wiz","difficulty":"intermediate","path":[[-99,-58],[-83,-139],[-73,-176]],"grooming":"unknown","length_m":122,"drop_m":14,"maxSlope_deg":10},
+{"id":"1012322876","name":"Special Effects","difficulty":"advanced","path":[[-389,14],[-351,-100],[-323,-178]],"grooming":"unknown","lit":true,"length_m":211,"drop_m":57,"maxSlope_deg":26},
+{"id":"1012568120","name":"Rewind","difficulty":"intermediate","path":[[-117,299],[-94,295],[-73,284],[-49,258],[-42,234],[-36,212],[-39,189],[-50,144],[-66,77],[-79,42],[-102,12],[-114,5],[-126,-1],[-140,-9],[-154,-22],[-167,-34],[-174,-44],[-183,-55],[-189,-65],[-202,-80],[-222,-95],[-237,-118],[-235,-153],[-234,-201]],"grooming":"unknown","lit":true,"length_m":627,"drop_m":96,"maxSlope_deg":23},
+{"id":"1012568125","name":"Understudy","difficulty":"easy","path":[[-13,-363],[-90,-364]],"grooming":"unknown","park":true,"length_m":77,"drop_m":6,"maxSlope_deg":5},
+{"id":"1117280505","name":"Ella Mae Way","difficulty":"intermediate","path":[[250,209],[319,120],[350,82],[378,66],[410,70],[477,82],[525,94],[545,89],[550,72],[549,54],[547,35],[534,15],[513,-20],[470,-64],[430,-93],[367,-102],[272,-204]],"grooming":"unknown","lit":true,"length_m":802,"drop_m":66,"maxSlope_deg":25},
+{"id":"1580333046","name":"Audition","difficulty":"intermediate","path":[[79,32],[79,-18],[78,-116]],"grooming":"unknown","park":true,"length_m":151,"drop_m":32,"maxSlope_deg":15},
+{"id":"1580333047","name":"Jam Session - Hillside","difficulty":"intermediate","path":[[493,-101],[452,-122],[405,-150],[370,-176]],"grooming":"no","park":true,"length_m":146,"drop_m":19,"maxSlope_deg":12},
+{"id":"1580333048","name":"Jam Session - Lake Side","difficulty":"intermediate","path":[[516,-137],[471,-158],[433,-178],[400,-195]],"grooming":"no","park":true,"length_m":132,"drop_m":22,"maxSlope_deg":13},
+{"id":"relation-19915883","name":"Jam Session Beginner Terrain Park","difficulty":"intermediate","path":[[358,-171],[370,-176],[417,-196],[541,-135],[507,-51],[358,-171]],"area":true,"park":true}
+]
+}

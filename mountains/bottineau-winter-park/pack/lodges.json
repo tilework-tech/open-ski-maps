@@ -1,0 +1,11 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"lodges": [
+{"id":"487076285","name":"Annie's House","point":[-224,-34]}
+],
+"places": [],
+"buildings": [
+{"name":"Annie's House","height_m":22,"path":[[-215,-51],[-233,-51],[-233,-18],[-215,-18],[-215,-51]]}
+]
+}

@@ -1,0 +1,10 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"322760598","name":"Forest track","kind":"track","path":[[-494,-2816],[-424,-2776],[-390,-2763]],"access":"private"},
+{"id":"880308402","name":"Forest track","kind":"track","path":[[1492,-1662],[1395,-1664],[1364,-1672]],"access":"private"},
+{"id":"1030780740","name":"Forest track","kind":"track","path":[[-515,1912],[-530,1923],[-539,1935],[-543,1967],[-541,2317],[-536,2328]]},
+{"id":"1030780741","name":"Forest track","kind":"track","path":[[-532,1926],[-547,1926],[-552,1923]]}
+]
+}

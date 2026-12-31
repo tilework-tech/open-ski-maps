@@ -1,0 +1,17 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"1246300780","name":"Mic Drop","difficulty":"advanced","path":[[32,158],[77,158],[102,150],[124,82],[123,21],[116,-56],[90,-87]],"grooming":"unknown","length_m":327,"drop_m":49,"maxSlope_deg":25},
+{"id":"1246300781","name":"Nick Nack","difficulty":"advanced","path":[[32,158],[71,123],[104,48],[116,-56]],"grooming":"unknown","length_m":245,"drop_m":49,"maxSlope_deg":21},
+{"id":"1246300782","name":"Drop Zone","difficulty":null,"path":[[32,158],[60,97],[80,15],[98,-55],[90,-87]],"grooming":"no","park":true,"length_m":263,"drop_m":49,"maxSlope_deg":22},
+{"id":"1246300783","name":"Abby's Alley","difficulty":"easy","path":[[19,163],[-27,155],[-31,133],[-18,115],[-3,99],[4,92],[12,84],[37,43],[50,-12],[59,-44],[79,-86]],"grooming":"unknown","length_m":323,"drop_m":50,"maxSlope_deg":19},
+{"id":"1246300785","name":"Carter's Crossing","difficulty":"easy","path":[[4,92],[1,73],[0,50],[13,23],[25,6],[50,-12]],"grooming":"unknown","length_m":126,"drop_m":22,"maxSlope_deg":21},
+{"id":"1246300786","name":"Freeway","difficulty":"intermediate","path":[[-116,93],[-78,70],[-44,34],[-7,-12],[30,-66],[46,-107]],"grooming":"unknown","length_m":269,"drop_m":54,"maxSlope_deg":19},
+{"id":"1246300787","name":"Willett's Way","difficulty":"intermediate","path":[[-121,83],[-125,54],[-129,20],[-123,-15],[-113,-39]],"grooming":"unknown","length_m":128,"drop_m":24,"maxSlope_deg":19},
+{"id":"1246300788","name":"Kenzie's Korner","difficulty":"intermediate","path":[[-113,-39],[-68,-62],[-14,-88],[35,-119]],"grooming":"unknown","length_m":171,"drop_m":27,"maxSlope_deg":21},
+{"id":"1246300789","name":"Central Park","difficulty":"intermediate","path":[[-129,20],[-115,0],[-75,-29],[-42,-51],[3,-88],[35,-119]],"grooming":"unknown","length_m":222,"drop_m":43,"maxSlope_deg":22},
+{"id":"1246300790","name":"Elwood's Hideout","difficulty":"intermediate","path":[[-125,54],[-118,37],[-88,28],[-71,16],[-45,-14],[2,-73],[35,-119]],"grooming":"unknown","length_m":248,"drop_m":46,"maxSlope_deg":24},
+{"id":"1246300791","name":"School Yard","difficulty":"easy","path":[[-115,-85],[2,-146]],"grooming":"unknown","length_m":133,"drop_m":16,"maxSlope_deg":15}
+]
+}

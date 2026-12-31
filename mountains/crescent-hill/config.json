@@ -1,0 +1,39 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Crescent Hill",
+  "slug": "crescent-hill",
+  "region": "Loess Hills",
+  "state": "Iowa",
+  "country": "US",
+  "website": "https://explorecrescenthill.com/",
+  "center": [41.3944, -95.8621],
+  "nightSkiing": {
+    "available": true,
+    "source": "https://explorecrescenthill.com/tickets/"
+  },
+  "lifts": {
+    "880308407": {
+      "name": "Quad Chair"
+    },
+    "1185732765": {
+      "name": "Double Chair"
+    }
+  },
+  "trails": {
+    "1271645059": {
+      "difficulty": "intermediate"
+    },
+    "1271645064": {
+      "difficulty": "intermediate"
+    },
+    "1573224361": {
+      "difficulty": null,
+      "park": true
+    }
+  },
+  "lodges": {
+    "706214454": {
+      "name": "Lodge"
+    }
+  }
+}

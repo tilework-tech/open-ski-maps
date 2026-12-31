@@ -1,0 +1,8 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"880308407","name":"Quad Chair","archetype":"quad","seats":4,"path":[[143,-88],[109,-81],[68,-71],[22,-60],[-15,-52],[-94,-35],[-133,-26],[-161,-17]],"rise_m":47,"minutes":2.3,"estimated":true},
+{"id":"1185732765","name":"Double Chair","archetype":"double","seats":2,"path":[[209,-45],[163,-32],[126,-21],[75,-6],[9,13],[-47,29],[-120,51],[-129,53],[-154,61],[-197,73],[-208,76]],"rise_m":70,"minutes":3.2,"estimated":true}
+]
+}

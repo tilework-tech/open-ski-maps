@@ -1,0 +1,48 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Thrill Hills",
+  "slug": "thrill-hills",
+  "region": "Sheyenne River Valley",
+  "state": "North Dakota",
+  "country": "US",
+  "website": "https://skithrillhills.com/",
+  "center": [46.5305, -97.9418],
+  "lifts": {
+    "497195313": null,
+    "497195314": {
+      "name": "Rope Tow"
+    },
+    "497195315": {
+      "seats": 2
+    }
+  },
+  "trails": {
+    "1214156508": {
+      "name": "Chicken Alley"
+    },
+    "1214156509": {
+      "name": "Bunny Hill"
+    },
+    "1214156510": null,
+    "1214156511": {
+      "name": "Turkey Lane"
+    },
+    "1214156512": {
+      "name": "Fox Trot"
+    },
+    "1214156513": {
+      "name": "Moose Knuckle"
+    },
+    "1214156516": {
+      "name": "Antler Alley"
+    },
+    "1214156518": {
+      "name": "Coyote Valley"
+    }
+  },
+  "lodges": {
+    "497195308": {
+      "name": "Thrill Hills Chalet"
+    }
+  }
+}

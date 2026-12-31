@@ -1,0 +1,36 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Snow Creek",
+  "slug": "snow-creek",
+  "region": "Platte County",
+  "state": "Missouri",
+  "country": "US",
+  "website": "https://www.skisnowcreek.com/",
+  "center": [
+    39.4633,
+    -94.9677
+  ],
+  "lifts": {
+    "256856827": null
+  },
+  "lodges": {
+    "828920437": {
+      "name": "Main Lodge"
+    }
+  },
+  "trails": {
+    "442940090": {
+      "name": "Rattlesnake"
+    },
+    "442940095": {
+      "name": "Gunslinger",
+      "park": true
+    },
+    "442940101": {
+      "name": "Lower Six Shooter"
+    },
+    "442940111": {
+      "name": "Six Shooter"
+    }
+  }
+}

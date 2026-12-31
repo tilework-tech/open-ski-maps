@@ -98,6 +98,22 @@ const counts = [
   ["tyrol-basin", 18, 5, 0, 14, 0],
   ["whitecap-mountain", 54, 6, 0, 11, 0],
   ["wilmot-mountain", 24, 10, 21, 33, 0],
+  ["huff-hills", 19, 3, 0, 57, 0],
+  ["frost-fire", 9, 2, 0, 46, 0],
+  ["thrill-hills", 12, 2, 0, 105, 0],
+  ["bottineau-winter-park", 8, 4, 0, 82, 0],
+  ["sundown-mountain", 20, 6, 0, 55, 0],
+  ["crescent-hill", 16, 2, 0, 4, 0],
+  ["seven-oaks", 11, 4, 0, 77, 0],
+  ["great-bear", 15, 2, 0, 15, 0],
+  ["chestnut-mountain", 20, 8, 0, 7, 0],
+  ["villa-olivia", 7, 4, 7, 13, 0],
+  ["perfect-north", 21, 12, 3, 91, 0],
+  ["paoli-peaks", 12, 5, 0, 4, 0],
+  ["hidden-valley-mo", 13, 7, 0, 19, 0],
+  ["snow-creek", 16, 5, 13, 12, 0],
+  ["mad-river-mountain", 14, 9, 0, 3, 0],
+  ["alpine-valley-oh", 9, 5, 8, 23, 0],
   ["terry-peak", 28, 5, 0, 17, 0],
   ["brian-head", 72, 13, 0, 112, 1],
   ["nordic-valley", 41, 6, 0, 14, 1],
@@ -957,6 +973,8 @@ const lifts = {
 };
 // Every outline and warned route, by count.
 const outlines = {
+  "perfect-north": 1,
+  "paoli-peaks": 2,
   "mount-kato": 2,
   "wild-mountain": 1,
   "andes-tower-hills": 1,
@@ -1535,8 +1553,8 @@ const warnings = {
   heavenly: /Gates only · Unpatrolled/,
 };
 
-test("533 mountains are live, and each has its own pack folder", () => {
-  assert.equal(live.length, 533);
+test("549 mountains are live, and each has its own pack folder", () => {
+  assert.equal(live.length, 549);
   assert.deepEqual(live.map((m) => m.slug).sort(), [...slugs].sort());
   assert.deepEqual(
     [...counts.map(([slug]) => slug), "killington"].sort(),

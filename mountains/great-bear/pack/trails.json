@@ -1,0 +1,21 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"1214114434","name":"Beginner Area","difficulty":"easy","path":[[120,11],[46,-37]],"grooming":"unknown","length_m":89,"drop_m":8,"maxSlope_deg":13},
+{"id":"1214114435","name":"Kodiak","difficulty":"intermediate","path":[[-135,208],[-134,191],[-133,187],[-131,161],[-130,150],[-128,61],[-118,18],[-103,-44]],"grooming":"unknown","length_m":260,"drop_m":47,"maxSlope_deg":15},
+{"id":"1214114436","name":"Gute Chute","difficulty":"intermediate","path":[[-118,18],[-103,4],[-80,-8],[-64,-24]],"grooming":"unknown","length_m":71,"drop_m":14,"maxSlope_deg":18},
+{"id":"1214114437","name":"Grizzly Park","difficulty":"advanced","path":[[-163,181],[-169,139],[-165,82],[-163,25],[-153,-8],[-110,-45]],"grooming":"unknown","length_m":252,"drop_m":47,"maxSlope_deg":16},
+{"id":"1214114438","name":"The Valley","difficulty":"advanced","path":[[-131,161],[-111,137],[-83,103],[-73,61],[-67,31],[-56,-11]],"grooming":"unknown","length_m":197,"drop_m":41,"maxSlope_deg":22},
+{"id":"1214114439","name":"Polar Pass","difficulty":"intermediate","path":[[-133,187],[-95,166],[-63,140],[-44,75],[-46,8]],"grooming":"unknown","length_m":224,"drop_m":43,"maxSlope_deg":16},
+{"id":"1214114440","name":"Long Way Home","difficulty":"easy","path":[[-134,191],[-94,172],[-49,143],[-44,140],[-28,123],[-8,77],[-14,48],[-22,36],[-36,14],[-46,8],[-56,-11],[-64,-24],[-71,-38]],"grooming":"unknown","length_m":316,"drop_m":49,"maxSlope_deg":19},
+{"id":"1214114441","name":"JJ's Way","difficulty":"intermediate","path":[[-130,217],[-85,218],[-62,219],[-41,219],[5,217],[26,210],[59,192]],"grooming":"unknown","length_m":196,"drop_m":18,"maxSlope_deg":17},
+{"id":"1214114442","name":"Gary's Gulch","difficulty":"intermediate","path":[[59,192],[75,182],[81,173],[79,160],[67,151],[50,135]],"grooming":"unknown","length_m":83,"drop_m":15,"maxSlope_deg":16},
+{"id":"1214114443","name":"The Road","difficulty":"intermediate","path":[[50,135],[40,99],[30,65],[13,22],[-1,-2],[-5,-5],[-27,-19],[-67,-41]],"grooming":"unknown","length_m":224,"drop_m":16,"maxSlope_deg":17},
+{"id":"1214114444","name":"The Falls","difficulty":"advanced","path":[[-22,36],[-5,-5]],"grooming":"unknown","length_m":45,"drop_m":10,"maxSlope_deg":19},
+{"id":"1214114445","name":"Old Lift Line","difficulty":"advanced","path":[[-62,219],[-49,183],[-49,168],[-49,143]],"grooming":"unknown","length_m":79,"drop_m":9,"maxSlope_deg":19},
+{"id":"1214114446","name":"L&S Adventure","difficulty":"advanced","path":[[-49,168],[-25,163],[-6,162],[11,161],[39,143],[43,140],[50,135]],"grooming":"unknown","length_m":109,"drop_m":17,"maxSlope_deg":19},
+{"id":"1214114447","name":"Sanford Street","difficulty":"advanced","path":[[59,192],[43,140]],"grooming":"unknown","length_m":56,"drop_m":14,"maxSlope_deg":24},
+{"id":"1214114448","name":"No Name","difficulty":"advanced","path":[[-44,140],[-25,137],[-3,137],[39,143]],"grooming":"unknown","length_m":86,"drop_m":18,"maxSlope_deg":21}
+]
+}

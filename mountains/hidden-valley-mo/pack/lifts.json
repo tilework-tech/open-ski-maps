@@ -1,0 +1,13 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"256856492","name":"Magic Carpet","archetype":"carpet","seats":1,"path":[[378,6],[330,78]],"rise_m":7,"minutes":2.1,"estimated":true},
+{"id":"256856494","name":"Rope Tow","archetype":"surface","seats":1,"path":[[296,-91],[259,-23],[228,34]],"surface":"rope","rise_m":20,"minutes":1,"estimated":true},
+{"id":"256856495","name":"Gateway","archetype":"triple","seats":3,"path":[[279,-115],[271,-101],[263,-84],[259,-77],[239,-39],[215,5],[192,48],[170,90],[145,137],[135,155],[130,166],[124,177]],"rise_m":71,"minutes":2.5,"estimated":true},
+{"id":"256856496","name":"Ozark","archetype":"triple","seats":3,"path":[[250,-130],[241,-112],[234,-97],[217,-65],[191,-16],[163,37],[137,86],[115,129],[99,160],[86,183]],"rise_m":70,"minutes":2.6,"estimated":true},
+{"id":"256856497","name":"Lewis & Clark","archetype":"quad","seats":4,"path":[[-53,-161],[-34,-111],[-14,-56],[9,6],[32,66],[56,131],[74,181],[89,221]],"rise_m":92,"minutes":3,"estimated":true},
+{"id":"276433270","name":"East Mountain","archetype":"double","seats":2,"path":[[311,-158],[332,-148],[363,-134],[404,-115],[420,-107]],"rise_m":9,"minutes":0.9,"estimated":true},
+{"id":"276433358","name":"The Great Devine","archetype":"quad","seats":4,"path":[[-78,-224],[-134,-171],[-191,-116],[-276,-34],[-314,3],[-330,19],[-363,50],[-385,71],[-401,86]],"rise_m":72,"minutes":3.3,"estimated":true}
+]
+}

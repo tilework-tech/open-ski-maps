@@ -1,0 +1,15 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"656392575","name":"Yarrow","difficulty":"easy","path":[[-81,-130],[42,-115],[221,-48]],"grooming":"unknown","length_m":319,"drop_m":47,"maxSlope_deg":18},
+{"id":"656392579","name":"Appleton Meadows","difficulty":"easy","path":[[-230,138],[-254,136],[-275,124],[-285,100],[-292,68],[-287,35],[-268,2],[-240,-25],[-211,-40],[-203,-69],[-179,-88],[-147,-103]],"grooming":"unknown","length_m":350,"drop_m":47,"maxSlope_deg":16},
+{"id":"656392580","name":"Chicory","difficulty":"intermediate","path":[[-200,112],[-194,27],[-210,-34]],"grooming":"unknown","length_m":152,"drop_m":32,"maxSlope_deg":20},
+{"id":"656392581","name":"Lion's Tooth","difficulty":"easy","path":[[-186,15],[-31,-110]],"grooming":"unknown","park":true,"length_m":202,"drop_m":33,"maxSlope_deg":15},
+{"id":"656392582","name":"Prairie Smoke","difficulty":"advanced","path":[[-204,125],[221,-24]],"grooming":"unknown","length_m":461,"drop_m":99,"maxSlope_deg":25},
+{"id":"656392583","name":"Spiderwort","difficulty":"intermediate","path":[[-174,89],[-107,42],[73,-30],[161,-51]],"grooming":"unknown","length_m":374,"drop_m":76,"maxSlope_deg":19},
+{"id":"656392584","name":"Oxeye","difficulty":"advanced","path":[[-119,130],[-73,122],[-30,106],[108,95],[125,90],[136,79],[156,50],[172,40],[201,36]],"grooming":"unknown","length_m":355,"drop_m":68,"maxSlope_deg":24},
+{"id":"656392585","name":"Wild Columbine","difficulty":"advanced","path":[[107,149],[156,134],[239,37]],"grooming":"unknown","length_m":181,"drop_m":28,"maxSlope_deg":18},
+{"id":"656392586","name":"Wild Columbine","difficulty":"advanced","path":[[-140,168],[61,154]],"park":false,"grooming":"unknown","length_m":205,"drop_m":40,"maxSlope_deg":23}
+]
+}

@@ -1,0 +1,56 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Villa Olivia",
+  "slug": "villa-olivia",
+  "region": "Cook County",
+  "state": "Illinois",
+  "country": "US",
+  "website": "https://bartlettparks.org/villa-olivia/winter-sports/",
+  "center": [42.0119, -88.2231],
+  "lifts": {
+    "256855871": {
+      "name": "Chair Lift",
+      "archetype": "quad",
+      "seats": 4
+    },
+    "256855872": {
+      "name": "Tow Rope"
+    },
+    "256855873": {
+      "name": "Tow Rope"
+    },
+    "256855874": {
+      "name": "Tow Rope"
+    },
+    "1455707030": null
+  },
+  "trails": {
+    "1238047969": {
+      "name": "Run 3"
+    },
+    "1238047970": {
+      "name": "Run 4"
+    },
+    "1238047971": {
+      "name": "Run 5"
+    },
+    "1238047972": {
+      "name": "Run 6"
+    },
+    "1238047973": {
+      "name": "Run 10"
+    },
+    "1238047974": {
+      "name": "Run 11"
+    },
+    "1238047975": {
+      "name": "Run 12",
+      "park": true
+    }
+  },
+  "lodges": {
+    "605617461": {
+      "name": "Ski Lodge"
+    }
+  }
+}

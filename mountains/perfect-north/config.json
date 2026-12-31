@@ -1,0 +1,46 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Perfect North Slopes",
+  "slug": "perfect-north",
+  "region": "Dearborn County",
+  "state": "Indiana",
+  "country": "US",
+  "website": "https://perfectnorth.com/",
+  "center": [39.1448, -84.8825],
+  "lifts": {
+    "256851047": null,
+    "256851057": {
+      "archetype": "quad",
+      "seats": 4
+    },
+    "432397424": {
+      "name": "Rope Tow"
+    },
+    "432397425": {
+      "name": "Rope Tow"
+    },
+    "1012568128": null
+  },
+  "trails": {
+    "432397100": {
+      "name": "Runway"
+    },
+    "1012322876": {
+      "difficulty": "advanced"
+    },
+    "1012568125": {
+      "park": true
+    },
+    "1580333046": {
+      "park": true
+    },
+    "1580333047": {
+      "difficulty": "intermediate",
+      "park": true
+    },
+    "1580333048": {
+      "difficulty": "intermediate",
+      "park": true
+    }
+  }
+}
