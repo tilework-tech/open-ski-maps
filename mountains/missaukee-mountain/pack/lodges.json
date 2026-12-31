@@ -1,0 +1,11 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"lodges": [
+{"id":"1014084297","name":"Missaukee Mountain Ski Club Lodge","point":[198,-56]}
+],
+"places": [],
+"buildings": [
+{"name":"Missaukee Mountain Ski Club Lodge","height_m":22,"path":[[196,-70],[208,-46],[200,-42],[188,-66],[196,-70]]}
+]
+}

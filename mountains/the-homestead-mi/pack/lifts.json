@@ -1,0 +1,10 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"256967679","name":"Magic carpet","archetype":"carpet","seats":1,"path":[[159,228],[201,226]],"rise_m":3,"minutes":1,"estimated":true},
+{"id":"256967680","name":"Sunnyside","archetype":"triple","seats":3,"path":[[121,219],[94,168],[69,118],[43,68],[28,40],[14,11],[4,-8]],"rise_m":39,"minutes":1.9,"estimated":true},
+{"id":"256967681","name":"North Face","archetype":"triple","seats":3,"path":[[-143,-172],[-111,-148],[-76,-122],[-41,-96],[-2,-68],[10,-59]],"rise_m":44,"minutes":1.4,"estimated":true},
+{"id":"256967682","name":"Whatta View","archetype":"double","seats":2,"path":[[-207,-170],[-196,-135],[-181,-86],[-159,-11],[-137,61],[-132,78]],"rise_m":61,"minutes":1.9,"estimated":true}
+]
+}

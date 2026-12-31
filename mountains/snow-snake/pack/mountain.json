@@ -1,0 +1,250 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "snow-snake-michigan",
+  "slug": "snow-snake",
+  "name": "Snow Snake Ski Resort",
+  "region": "Clare County",
+  "state": "Michigan",
+  "country": "US",
+  "website": "https://snowsnake.net/",
+  "center": [
+    43.9587,
+    -84.7827
+  ],
+  "bounds": [
+    -84.82008,
+    43.9317,
+    -84.74532,
+    43.9857
+  ],
+  "timezone": "America/Detroit",
+  "projection": {
+    "origin": [
+      43.9587,
+      -84.7827
+    ],
+    "metersPerDegree": [
+      111112.6,
+      80261.9
+    ]
+  },
+  "radius_m": 3000,
+  "elevation": {
+    "summit_m": 367,
+    "base_m": 317
+  },
+  "stats": {
+    "lifts": 3,
+    "trails": 10,
+    "vertical_m": 50,
+    "trailLength_km": 1.9,
+    "easy": 3,
+    "intermediate": 2,
+    "advanced": 5,
+    "expert": 0,
+    "glades": 0,
+    "lit": 0,
+    "longestRun_m": 311
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "https://snowsnake.net/ski-board-rates-hours/"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 601,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 1536,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 1
+    }
+  },
+  "areas": [
+    {
+      "name": "Lodge",
+      "point": [
+        143,
+        -49
+      ]
+    },
+    {
+      "name": "Triple",
+      "point": [
+        -207,
+        17
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Snow Snake Ski Resort",
+      "icon": "peak",
+      "target": [
+        21,
+        23
+      ],
+      "elevation_m": 348,
+      "eye": [
+        1398,
+        465,
+        -543
+      ],
+      "width_m": 1680
+    },
+    {
+      "name": "Lodge",
+      "icon": "camera",
+      "target": [
+        -25,
+        16
+      ],
+      "eye": [
+        1072,
+        520,
+        -417
+      ],
+      "labels": [
+        "1287841430",
+        "256921837",
+        "256921838",
+        "1092214093"
+      ],
+      "readout": [
+        143,
+        -49
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        -200,
+        0
+      ],
+      "eye": [
+        -52,
+        900,
+        -1499
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        -34,
+        -24
+      ],
+      "eye": [
+        0,
+        2801,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 1820
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        43.9585,
+        -84.78524
+      ],
+      "elevation_m": 367
+    },
+    "base": {
+      "coordinates": [
+        43.95885,
+        -84.78137
+      ],
+      "elevation_m": 317
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/GRR/67,95/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KMOP/observations?limit=240",
+      "label": "NWS GRR and Mount Pleasant, Mount Pleasant Municipal Airport"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Forest gaps filled from ESA WorldCover 2021 v200",
+      "url": "https://esa-worldcover.org/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS · USGS 3DEP, GMTED2010 and SRTM",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "Public domain (USGS)"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS GRR and Mount Pleasant, Mount Pleasant Municipal Airport",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-31T06:23:55.454Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-31T05:37:48Z",
+    "elevation": [
+      "MI_16Co_Clare_2015 100%"
+    ],
+    "warnings": [
+      "2.0% of the forest map comes from ESA WorldCover, because Meta canopy data is missing there"
+    ]
+  },
+  "backcountry": {
+    "available": false,
+    "because": []
+  },
+  "files": {
+    "weather": "weather.json"
+  }
+}

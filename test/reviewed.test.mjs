@@ -14,6 +14,18 @@ const live = catalog.filter((m) => m.status === "live");
 // data, review the difference and update the row.
 // slug, mapped runs, lifts, lit runs, off-map features, notes
 const counts = [
+  ["mt-holly", 18, 12, 18, 13, 0],
+  ["pine-knob", 16, 12, 17, 6, 0],
+  ["bittersweet", 17, 10, 0, 5, 0],
+  ["alpine-valley-mi", 18, 8, 18, 33, 0],
+  ["timber-ridge", 22, 9, 0, 2, 0],
+  ["cannonsburg", 16, 8, 0, 25, 0],
+  ["mt-brighton", 25, 11, 0, 3, 0],
+  ["otsego-club", 25, 5, 2, 63, 0],
+  ["the-homestead-mi", 15, 4, 0, 33, 0],
+  ["swiss-valley", 13, 5, 0, 3, 0],
+  ["snow-snake", 10, 3, 0, 31, 0],
+  ["missaukee-mountain", 4, 2, 0, 52, 0],
   ["taos-ski-valley", 172, 12, 0, 56, 1],
   ["angel-fire", 106, 8, 0, 34, 2],
   ["ski-santa-fe", 87, 7, 0, 9, 1],
@@ -807,6 +819,9 @@ const lifts = {
 };
 // Every outline and warned route, by count.
 const outlines = {
+  "pine-knob": 1,
+  "otsego-club": 3,
+  "the-homestead-mi": 1,
   "taos-ski-valley": 1,
   "ski-santa-fe": 12,
   "aspen-snowmass": 3,
@@ -1198,6 +1213,9 @@ const steep = {
   "cypress-mountain": 13,
 };
 const areas = {
+  "pine-knob": ["The Wall"],
+  "otsego-club": ["Bowl", "Mumps Glade", "Fun Police Glades"],
+  "the-homestead-mi": ["Goat's Beard"],
   "copper-mountain": ["Union Meadows"],
   "crested-butte": ["Headwall", "Spellbound Bowl"],
   "granite-peak": ["Kingdom", "Beyond", "Westwood"],
@@ -1365,8 +1383,8 @@ const warnings = {
   heavenly: /Gates only · Unpatrolled/,
 };
 
-test("453 mountains are live, and each has its own pack folder", () => {
-  assert.equal(live.length, 453);
+test("465 mountains are live, and each has its own pack folder", () => {
+  assert.equal(live.length, 465);
   assert.deepEqual(live.map((m) => m.slug).sort(), [...slugs].sort());
   assert.deepEqual(
     [...counts.map(([slug]) => slug), "killington"].sort(),

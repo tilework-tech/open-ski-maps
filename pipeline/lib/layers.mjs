@@ -404,6 +404,8 @@ export function buildLayers({
       );
     else if (fix?.seats && !fix.archetype)
       feature.archetype = archetypeOf(t, fix.seats);
+    // The carrier comes from the OSM tag, which a corrected model can contradict.
+    if (feature.archetype === "carpet") delete feature.surface;
     // After the corrections, because a new seat count changes the lift's speed.
     feature.detachable ??=
       /express|high[- ]speed|flyer|detachable/i.test(feature.name) ||

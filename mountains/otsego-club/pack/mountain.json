@@ -1,0 +1,250 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "otsego-club-michigan",
+  "slug": "otsego-club",
+  "name": "Otsego Club",
+  "region": "Otsego County",
+  "state": "Michigan",
+  "country": "US",
+  "website": "https://otsegoclub.com/",
+  "center": [
+    45.0373,
+    -84.6523
+  ],
+  "bounds": [
+    -84.69037,
+    45.01031,
+    -84.61423,
+    45.06429
+  ],
+  "timezone": "America/Detroit",
+  "projection": {
+    "origin": [
+      45.0373,
+      -84.6523
+    ],
+    "metersPerDegree": [
+      111133.7,
+      78795.7
+    ]
+  },
+  "radius_m": 3000,
+  "elevation": {
+    "summit_m": 425,
+    "base_m": 329
+  },
+  "stats": {
+    "lifts": 5,
+    "trails": 25,
+    "vertical_m": 96,
+    "trailLength_km": 7.9,
+    "easy": 7,
+    "intermediate": 7,
+    "advanced": 9,
+    "expert": 1,
+    "glades": 3,
+    "lit": 2,
+    "longestRun_m": 720
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit runs"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 601,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 1536,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 1
+    }
+  },
+  "areas": [
+    {
+      "name": "Otsego Club",
+      "point": [
+        41,
+        593
+      ]
+    },
+    {
+      "name": "Chairlift #5",
+      "point": [
+        -226,
+        -354
+      ]
+    },
+    {
+      "name": "Chairlift #4",
+      "point": [
+        -195,
+        -26
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Otsego Club",
+      "icon": "peak",
+      "target": [
+        -40,
+        -162
+      ],
+      "elevation_m": 389,
+      "eye": [
+        1478,
+        514,
+        -751
+      ],
+      "width_m": 1680
+    },
+    {
+      "name": "Otsego Club",
+      "icon": "camera",
+      "target": [
+        -119,
+        675
+      ],
+      "eye": [
+        1025,
+        520,
+        -521
+      ],
+      "labels": [
+        "1002130497",
+        "256983006",
+        "256983007",
+        "256983008"
+      ],
+      "readout": [
+        41,
+        593
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        0,
+        -400
+      ],
+      "eye": [
+        1497,
+        900,
+        90
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        -2,
+        -1
+      ],
+      "eye": [
+        0,
+        2801,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 1820
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        45.04049,
+        -84.65517
+      ],
+      "elevation_m": 425
+    },
+    "base": {
+      "coordinates": [
+        45.04118,
+        -84.64779
+      ],
+      "elevation_m": 329
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/APX/60,62/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KGLR/observations?limit=240",
+      "label": "NWS APX and Gaylord Regional Airport"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS · USGS 3DEP, GMTED2010 and SRTM",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "Public domain (USGS)"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS APX and Gaylord Regional Airport",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-31T06:23:49.268Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-31T05:37:00Z",
+    "elevation": [
+      "MI_FEMA_2019_C19 100%"
+    ],
+    "warnings": []
+  },
+  "backcountry": {
+    "available": false,
+    "because": []
+  },
+  "files": {
+    "weather": "weather.json"
+  }
+}

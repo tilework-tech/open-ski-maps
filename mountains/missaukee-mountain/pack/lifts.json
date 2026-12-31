@@ -1,0 +1,8 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"1187615165","name":"Rope Tow","archetype":"surface","seats":1,"path":[[179,-102],[133,-91],[98,-83],[61,-75],[17,-65]],"surface":"rope","rise_m":17,"minutes":1.2,"estimated":true},
+{"id":"1187615166","name":"Rope Tow","archetype":"surface","seats":1,"path":[[41,-116],[26,-110],[-41,-85],[-105,-60],[-138,-48],[-186,-29]],"surface":"rope","rise_m":50,"minutes":1.8,"estimated":true}
+]
+}

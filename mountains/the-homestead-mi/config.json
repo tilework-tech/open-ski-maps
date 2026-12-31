@@ -1,0 +1,24 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "The Homestead",
+  "slug": "the-homestead-mi",
+  "region": "Leelanau Peninsula",
+  "state": "Michigan",
+  "country": "US",
+  "website": "https://www.thehomesteadresort.com/",
+  "center": [
+    44.9185,
+    -85.9668
+  ],
+  "lifts": {
+    "256967681": {
+      "name": "North Face"
+    }
+  },
+  "trails": {
+    "1339938742": {
+      "name": "Bunch Berry",
+      "park": true
+    }
+  }
+}

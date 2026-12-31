@@ -1,0 +1,46 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Alpine Valley Ski Area",
+  "slug": "alpine-valley-mi",
+  "region": "Oakland County",
+  "state": "Michigan",
+  "country": "US",
+  "website": "https://skialpinevalley.com/",
+  "center": [
+    42.6531,
+    -83.5233
+  ],
+  "lifts": {
+    "256917602": {
+      "seats": 4
+    },
+    "256917603": {
+      "seats": 2
+    },
+    "256917605": {
+      "seats": 3
+    },
+    "256917606": {
+      "seats": 3
+    },
+    "256917609": {
+      "name": "Rope 1"
+    },
+    "256917818": null,
+    "278853536": null
+  },
+  "trails": {
+    "278853538": null,
+    "278853539": null,
+    "278853541": null,
+    "278853543": null,
+    "278853545": null,
+    "278853551": {
+      "name": "Rumpelstiltskin"
+    },
+    "278853562": {
+      "name": "Ridge Run",
+      "grooming": "unknown"
+    }
+  }
+}

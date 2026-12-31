@@ -1,0 +1,27 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Cannonsburg Ski Area",
+  "slug": "cannonsburg",
+  "region": "Kent County",
+  "state": "Michigan",
+  "country": "US",
+  "website": "https://cannonsburg.com/",
+  "center": [
+    43.0516,
+    -85.5032
+  ],
+  "nightSkiing": {
+    "available": true,
+    "source": "https://cannonsburg.com/tickets-passes/"
+  },
+  "lifts": {
+    "256915918": {
+      "detachable": false
+    }
+  },
+  "trails": {
+    "1260579713": {
+      "name": "I-96"
+    }
+  }
+}

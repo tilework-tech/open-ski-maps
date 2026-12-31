@@ -1,0 +1,16 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"256914703","name":"Wild Rose Rope","archetype":"surface","seats":1,"path":[[97,-228],[5,-93]],"surface":"rope","rise_m":36,"minutes":1.2,"estimated":true},
+{"id":"256914704","name":"Sweet Express","archetype":"quad","seats":4,"path":[[54,-268],[16,-213],[-21,-157],[-85,-61],[-152,39],[-204,117],[-234,160],[-246,178]],"detachable":true,"rise_m":92,"minutes":1.8,"estimated":true},
+{"id":"256914705","name":"Hawthorne Lift","archetype":"triple","seats":3,"path":[[-106,-254],[-114,-233],[-126,-201],[-152,-132],[-171,-80],[-193,-21],[-211,26],[-246,118],[-258,152]],"rise_m":71,"minutes":3.2,"estimated":true},
+{"id":"256914706","name":"Snowflyer Lift","archetype":"quad","seats":4,"path":[[166,-188],[125,-145],[65,-83],[0,-17],[-77,62],[-151,139],[-197,186],[-212,201]],"detachable":true,"rise_m":95,"minutes":1.8,"estimated":true},
+{"id":"256914707","name":"Chickory Lift","archetype":"triple","seats":3,"path":[[189,-9],[163,7],[115,37],[63,70],[11,102],[-105,175],[-149,203],[-160,210]],"rise_m":65,"minutes":3,"estimated":true},
+{"id":"256914708","name":"Creeping Myrtle Lift","archetype":"double","seats":2,"path":[[187,17],[152,40],[52,105],[-7,143],[-104,206],[-136,227],[-143,231]],"rise_m":63,"minutes":2.9,"estimated":true},
+{"id":"1252352820","name":"Buttercup Belt","archetype":"carpet","seats":1,"path":[[195,-183],[179,-69]],"rise_m":12,"minutes":2.8,"estimated":true},
+{"id":"1252352821","name":"Blizzard Belt","archetype":"carpet","seats":1,"path":[[255,-182],[250,-67]],"rise_m":11,"minutes":2.8,"estimated":true},
+{"id":"1252352822","name":"Sweet Pea Lift","archetype":"triple","seats":3,"path":[[218,-181],[217,-160],[211,-80],[208,-38],[202,55],[197,124],[196,141]],"rise_m":39,"minutes":2.4,"estimated":true},
+{"id":"1252352823","name":"Snowflake Belt","archetype":"carpet","seats":1,"path":[[267,-200],[295,-183]],"rise_m":2,"minutes":0.8,"estimated":true}
+]
+}

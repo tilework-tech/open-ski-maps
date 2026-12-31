@@ -1,0 +1,23 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"1249475099","name":"Snowberry","difficulty":"intermediate","path":[[-212,177],[-134,80],[-23,-21],[0,-40],[92,-129],[154,-184]],"grooming":"classic","length_m":524,"drop_m":93,"maxSlope_deg":16},
+{"id":"1249475100","name":"Columbine","difficulty":"intermediate","path":[[-190,186],[-56,105],[2,65],[28,12],[134,-72],[166,-177]],"grooming":"classic","length_m":539,"drop_m":89,"maxSlope_deg":23},
+{"id":"1249475101","name":"Chickory","difficulty":"easy","path":[[-154,222],[-18,139],[2,94],[119,15],[182,-8]],"grooming":"classic","length_m":422,"drop_m":64,"maxSlope_deg":19},
+{"id":"1249475102","name":"Creeping Myrtle","difficulty":"easy","path":[[-91,189],[-23,224],[14,233],[82,190],[119,103],[199,29]],"grooming":"classic","length_m":402,"drop_m":51,"maxSlope_deg":25},
+{"id":"1249475103","name":"Oak","difficulty":"intermediate","path":[[-138,241],[-93,275],[-18,259],[11,238]],"grooming":"classic","length_m":172,"drop_m":30,"maxSlope_deg":30},
+{"id":"1252352818","name":"Sweet Pea","difficulty":"easy","path":[[207,142],[228,18],[230,-56],[235,-150],[237,-191]],"grooming":"classic","length_m":337,"drop_m":39,"maxSlope_deg":11},
+{"id":"1252352819","name":"Apple Blossom","difficulty":"easy","path":[[193,-27],[208,-202]],"grooming":"classic","length_m":176,"drop_m":15,"maxSlope_deg":7},
+{"id":"1252352824","name":"Babies Breath","difficulty":"novice","path":[[292,-178],[258,-195]],"grooming":"unknown","length_m":38,"drop_m":2,"maxSlope_deg":11},
+{"id":"1252352825","name":"Wild Rose","difficulty":"advanced","path":[[17,-92],[127,-222]],"grooming":"classic","length_m":174,"drop_m":34,"maxSlope_deg":16},
+{"id":"1252352826","name":"Sassafras","difficulty":"intermediate","path":[[-23,-21],[-17,-63],[17,-92]],"grooming":"classic","length_m":88,"drop_m":8,"maxSlope_deg":18},
+{"id":"1252352827","name":"Honeysuckle","difficulty":"intermediate","path":[[-227,146],[-151,75],[-46,-57]],"grooming":"classic","length_m":277,"drop_m":50,"maxSlope_deg":18},
+{"id":"1252352828","name":"Poison Ivy","difficulty":"advanced","path":[[-41,-72],[15,-166],[78,-255]],"grooming":"backcountry","park":true,"length_m":221,"drop_m":36,"maxSlope_deg":17},
+{"id":"1252352829","name":"Trillium","difficulty":"intermediate","path":[[-57,-128],[-85,-241]],"grooming":"classic","length_m":118,"drop_m":18,"maxSlope_deg":16},
+{"id":"1252352830","name":"Hawthorne","difficulty":"advanced","path":[[-229,135],[-160,-14],[-129,-116],[-93,-232]],"grooming":"classic","length_m":401,"drop_m":81,"maxSlope_deg":19},
+{"id":"1252352831","name":"Thistle","difficulty":"advanced","path":[[-160,56],[-101,-57],[-62,-115],[-29,-176],[40,-273]],"grooming":"backcountry","park":true,"length_m":391,"drop_m":63,"maxSlope_deg":21},
+{"id":"1252352832","name":"Sequoia","difficulty":"advanced","path":[[-269,169],[-293,84],[-282,7],[-266,-50],[-235,-70]],"grooming":"unknown","length_m":268,"drop_m":49,"maxSlope_deg":33},
+{"id":"1252352833","name":"Sumac","difficulty":"intermediate","path":[[-266,146],[-254,59],[-224,-47],[-237,-82],[-249,-117],[-231,-171],[-182,-204],[-148,-219],[-125,-258],[-86,-281],[42,-282]],"grooming":"unknown","length_m":652,"drop_m":82,"maxSlope_deg":35}
+]
+}

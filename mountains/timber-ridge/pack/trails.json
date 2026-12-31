@@ -1,0 +1,28 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"1339866847","name":"Willow","difficulty":"easy","path":[[-244,-19],[-232,-54],[-205,-110],[-168,-206],[-152,-255],[-140,-276],[-120,-291],[-92,-293],[-64,-288]],"grooming":"unknown","length_m":363,"drop_m":50,"maxSlope_deg":18},
+{"id":"1339866848","name":"Sequoia","difficulty":"intermediate","path":[[-244,-19],[-235,-12],[-226,-17],[-186,-74],[-165,-106],[-82,-235],[-75,-245],[-64,-270],[-64,-288]],"grooming":"unknown","length_m":344,"drop_m":50,"maxSlope_deg":19},
+{"id":"1339866849","name":"Tamarack","difficulty":"easy","path":[[-244,-19],[-235,-12],[-210,-7],[-181,-20],[-144,-45],[-97,-84],[-82,-97],[-53,-125]],"grooming":"unknown","length_m":238,"drop_m":39,"maxSlope_deg":16},
+{"id":"1339866851","name":"Crossover","difficulty":"easy","path":[[-53,-125],[-44,-165],[-37,-213],[-43,-244],[-53,-268],[-64,-288]],"grooming":"unknown","length_m":170,"drop_m":11,"maxSlope_deg":10},
+{"id":"1339866852","name":"Fox Run","difficulty":"advanced","path":[[-186,-74],[-158,-81],[-118,-90],[-82,-97]],"grooming":"unknown","length_m":109,"drop_m":23,"maxSlope_deg":22},
+{"id":"1339866853","name":"North Face","difficulty":"advanced","path":[[-165,-106],[-138,-122],[-109,-144],[-98,-157],[-90,-176],[-84,-217],[-82,-235]],"grooming":"unknown","length_m":168,"drop_m":26,"maxSlope_deg":20},
+{"id":"1339866854","name":"Lumberjack","difficulty":"intermediate","path":[[-189,153],[-185,162],[-172,162],[-149,149],[-115,124],[-70,82],[5,31],[59,6],[132,-21],[181,-24]],"grooming":"unknown","length_m":435,"drop_m":63,"maxSlope_deg":24},
+{"id":"1339866855","name":"Harry's Hollow","difficulty":"easy","path":[[-149,149],[-141,120],[-141,97],[-135,79],[-121,64],[-93,49],[-73,36],[-63,22],[-57,5],[-56,-13],[-54,-75],[-53,-125]],"grooming":"unknown","length_m":316,"drop_m":36,"maxSlope_deg":15},
+{"id":"1339866856","name":"Burt's Road","difficulty":"easy","path":[[-189,153],[-174,178],[-120,198],[-102,208],[-88,229],[-77,242],[-48,272],[-22,288],[9,295],[41,295],[60,293]],"grooming":"unknown","length_m":308,"drop_m":38,"maxSlope_deg":25},
+{"id":"1339866857","name":"Oak","difficulty":"intermediate","path":[[-48,196],[-37,202],[-12,204],[31,193],[114,152],[172,123],[196,105],[208,77]],"grooming":"unknown","length_m":307,"drop_m":61,"maxSlope_deg":22},
+{"id":"1339866858","name":"Hemlock","difficulty":"advanced","path":[[-35,180],[-16,163],[27,139],[120,93],[177,67],[201,63]],"grooming":"unknown","length_m":275,"drop_m":62,"maxSlope_deg":29},
+{"id":"1339866859","name":"Sycamore","difficulty":"intermediate","path":[[-48,196],[-47,169],[-43,139],[-35,112],[-20,92],[11,73],[75,46],[138,19],[163,3],[178,-13],[181,-24]],"grooming":"unknown","length_m":354,"drop_m":62,"maxSlope_deg":22},
+{"id":"1339866860","name":"Gord's Gnarly","difficulty":"expert","path":[[-16,163],[-9,151],[0,136],[6,117],[11,105],[23,95],[51,84],[138,63],[201,63]],"grooming":"unknown","length_m":271,"drop_m":58,"maxSlope_deg":29},
+{"id":"1339866861","name":"North Twigg","difficulty":"easy","path":[[78,203],[79,194],[86,185],[104,178],[167,155],[181,155],[188,159]],"grooming":"unknown","length_m":130,"drop_m":18,"maxSlope_deg":19},
+{"id":"1339866862","name":"Walnut Terrain Park","difficulty":"intermediate","path":[[-21,255],[-6,260],[17,263],[46,259],[143,232],[178,218],[194,201]],"park":true,"grooming":"unknown","length_m":234,"drop_m":39,"maxSlope_deg":16},
+{"id":"1339866863","name":"Pumpkin Terrain Park","difficulty":"easy","path":[[45,286],[60,293],[71,292],[126,275],[163,261],[174,252],[177,243]],"park":true,"grooming":"unknown","length_m":150,"drop_m":18,"maxSlope_deg":12},
+{"id":"1339866864","name":"Upper Burt's Road","difficulty":"intermediate","path":[[-102,208],[-83,185],[-62,153],[-35,112]],"grooming":"unknown","length_m":119,"drop_m":12,"maxSlope_deg":24},
+{"id":"1339866865","name":"Dean's Pass","difficulty":"easy","path":[[-63,22],[-44,-7],[-28,-24],[-11,-32],[15,-37],[61,-37],[132,-21]],"grooming":"unknown","length_m":224,"drop_m":26,"maxSlope_deg":15},
+{"id":"1339866866","name":"South Pine","difficulty":"novice","path":[[102,-60],[121,-49],[167,-47],[223,-49],[242,-61]],"grooming":"unknown","length_m":147,"drop_m":9,"maxSlope_deg":11},
+{"id":"1339866867","name":"North Pine","difficulty":"novice","path":[[103,-65],[124,-83],[164,-87],[202,-85],[221,-79],[242,-61]],"grooming":"unknown","length_m":154,"drop_m":9,"maxSlope_deg":6},
+{"id":"1339866868","name":"South Butternut","difficulty":"novice","path":[[-15,-93],[2,-82],[35,-83],[94,-97],[130,-113],[139,-134]],"grooming":"unknown","length_m":177,"drop_m":16,"maxSlope_deg":19},
+{"id":"1339866869","name":"North Butternut","difficulty":"novice","path":[[-15,-93],[-3,-115],[34,-131],[81,-142],[119,-142],[139,-134]],"grooming":"unknown","length_m":174,"drop_m":18,"maxSlope_deg":19}
+]
+}

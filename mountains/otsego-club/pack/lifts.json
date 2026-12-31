@@ -1,0 +1,11 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"256983006","name":"Chairlift #1","archetype":"double","seats":2,"path":[[241,148],[236,164],[214,237],[187,329],[148,459],[118,560],[115,571]],"rise_m":60,"minutes":3.2,"estimated":true},
+{"id":"256983007","name":"Chairlift #3","archetype":"quad","seats":4,"path":[[229,91],[174,89],[86,85],[-8,81],[-98,77],[-163,74]],"rise_m":82,"minutes":2.9,"estimated":true},
+{"id":"256983008","name":"Chairlift #2","archetype":"double","seats":2,"path":[[147,177],[138,182],[90,208],[-73,298],[-109,318]],"rise_m":55,"minutes":2.2,"estimated":true},
+{"id":"256983009","name":"Chairlift #4","archetype":"double","seats":2,"path":[[355,-431],[339,-419],[309,-397],[242,-348],[178,-301],[167,-293],[98,-242],[17,-182],[-49,-133],[-128,-75],[-176,-40],[-195,-26]],"rise_m":86,"minutes":5,"estimated":true},
+{"id":"256983010","name":"Chairlift #5","archetype":"triple","seats":3,"path":[[289,-498],[255,-488],[233,-482],[161,-462],[45,-430],[-46,-405],[-101,-389],[-211,-358],[-226,-354]],"rise_m":95,"minutes":3.9,"estimated":true}
+]
+}

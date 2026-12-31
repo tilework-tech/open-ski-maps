@@ -1,0 +1,10 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"1187615167","name":"","difficulty":null,"path":[[-70,127],[63,-28]],"grooming":"unknown","length_m":205,"drop_m":19,"maxSlope_deg":14},
+{"id":"1187615168","name":"","difficulty":null,"path":[[-139,-33],[45,-28],[63,-28],[146,-29],[172,-29]],"grooming":"unknown","length_m":317,"drop_m":54,"maxSlope_deg":21},
+{"id":"1187615169","name":"","difficulty":null,"path":[[34,181],[146,-29]],"grooming":"unknown","length_m":242,"drop_m":45,"maxSlope_deg":22},
+{"id":"1187615170","name":"","difficulty":null,"path":[[-129,-186],[-43,-154],[18,-126]],"grooming":"unknown","length_m":160,"drop_m":21,"maxSlope_deg":15}
+]
+}

@@ -1,0 +1,61 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Mt. Brighton",
+  "slug": "mt-brighton",
+  "region": "Livingston County",
+  "state": "Michigan",
+  "country": "US",
+  "website": "https://www.mtbrighton.com/",
+  "center": [
+    42.5394,
+    -83.8089
+  ],
+  "nightSkiing": {
+    "available": true,
+    "source": "https://www.skicentral.com/mtbrighton.html"
+  },
+  "lifts": {
+    "256916921": {
+      "name": "Chair 1"
+    },
+    "256916922": {
+      "name": "Chair 2"
+    },
+    "256916923": {
+      "name": "Chair 5"
+    },
+    "256916924": {
+      "name": "Chair 3"
+    },
+    "256916925": {
+      "name": "Chair 4"
+    },
+    "1057669065": {
+      "name": "Rope Tow",
+      "seats": 1
+    },
+    "1057669066": {
+      "name": "Rope Tow"
+    },
+    "1057669088": {
+      "name": "Rope Tow"
+    },
+    "1450795918": {
+      "name": "Rope Tow",
+      "seats": 1
+    }
+  },
+  "trails": {
+    "1057669061": {
+      "name": "Snowshoe"
+    },
+    "1057669073": {
+      "name": "Blue Sky"
+    }
+  },
+  "lodges": {
+    "lodge-ornl-15143281": {
+      "name": "Base Lodge"
+    }
+  }
+}

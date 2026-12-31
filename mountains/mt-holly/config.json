@@ -1,0 +1,45 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Mt. Holly Ski & Snowboard Resort",
+  "slug": "mt-holly",
+  "region": "Oakland County",
+  "state": "Michigan",
+  "country": "US",
+  "website": "https://skimtholly.com/",
+  "center": [
+    42.8295,
+    -83.5644
+  ],
+  "lifts": {
+    "49089909": {
+      "name": "Mach 1 Express",
+      "detachable": true
+    },
+    "49089910": {
+      "name": "Lift 2"
+    },
+    "49233044": {
+      "name": "Lift 4"
+    },
+    "49233046": null,
+    "49233054": {
+      "name": "Lift 5"
+    },
+    "49233064": {
+      "name": "Conveyor 1"
+    },
+    "256920167": {
+      "name": "Lift 1"
+    },
+    "256921028": null,
+    "256921349": null,
+    "256921457": {
+      "name": "Lift 7"
+    }
+  },
+  "trails": {
+    "49233057": {
+      "name": "Slalom"
+    }
+  }
+}

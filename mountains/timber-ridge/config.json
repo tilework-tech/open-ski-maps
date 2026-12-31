@@ -1,0 +1,47 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Timber Ridge Ski Area",
+  "slug": "timber-ridge",
+  "region": "Van Buren County",
+  "state": "Michigan",
+  "country": "US",
+  "website": "https://www.timberridgeski.com/",
+  "center": [
+    42.392,
+    -85.7835
+  ],
+  "nightSkiing": {
+    "available": true,
+    "source": "https://www.timberridgeski.com/hours/"
+  },
+  "lifts": {
+    "256914238": {
+      "name": "Rope Tow"
+    },
+    "256914239": {
+      "name": "Rope Tow"
+    },
+    "256914240": {
+      "name": "Rope Tow"
+    },
+    "256914244": {
+      "name": "Conveyor",
+      "archetype": "carpet"
+    },
+    "256914245": {
+      "archetype": "surface",
+      "surface": "rope",
+      "name": "Rope Tow"
+    }
+  },
+  "trails": {
+    "1339866861": {
+      "name": "North Twigg"
+    }
+  },
+  "lodges": {
+    "1567706055": {
+      "name": "Base Lodge"
+    }
+  }
+}

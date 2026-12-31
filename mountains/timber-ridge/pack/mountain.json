@@ -1,0 +1,250 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "timber-ridge-michigan",
+  "slug": "timber-ridge",
+  "name": "Timber Ridge Ski Area",
+  "region": "Van Buren County",
+  "state": "Michigan",
+  "country": "US",
+  "website": "https://www.timberridgeski.com/",
+  "center": [
+    42.3925,
+    -85.7838
+  ],
+  "bounds": [
+    -85.82023,
+    42.36549,
+    -85.74737,
+    42.41951
+  ],
+  "timezone": "America/Detroit",
+  "projection": {
+    "origin": [
+      42.3925,
+      -85.7838
+    ],
+    "metersPerDegree": [
+      111082.1,
+      82339.7
+    ]
+  },
+  "radius_m": 3000,
+  "elevation": {
+    "summit_m": 288,
+    "base_m": 222
+  },
+  "stats": {
+    "lifts": 9,
+    "trails": 22,
+    "vertical_m": 66,
+    "trailLength_km": 5.2,
+    "easy": 12,
+    "intermediate": 6,
+    "advanced": 3,
+    "expert": 1,
+    "glades": 0,
+    "lit": 0,
+    "longestRun_m": 435
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "https://www.timberridgeski.com/hours/"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 601,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 1536,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 1
+    }
+  },
+  "areas": [
+    {
+      "name": "Base Lodge",
+      "point": [
+        231,
+        112
+      ]
+    },
+    {
+      "name": "Triple Chair",
+      "point": [
+        -189,
+        153
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Timber Ridge Ski Area",
+      "icon": "peak",
+      "target": [
+        -16,
+        36
+      ],
+      "elevation_m": 263,
+      "eye": [
+        1338,
+        465,
+        -677
+      ],
+      "width_m": 1680
+    },
+    {
+      "name": "Base Lodge",
+      "icon": "camera",
+      "target": [
+        70,
+        193
+      ],
+      "eye": [
+        1026,
+        520,
+        -519
+      ],
+      "labels": [
+        "1567706055",
+        "256914238",
+        "256914239",
+        "256914240",
+        "256914241",
+        "256914242",
+        "256914243",
+        "256914244"
+      ],
+      "readout": [
+        231,
+        112
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        0,
+        200
+      ],
+      "eye": [
+        1469,
+        900,
+        302
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        -1,
+        1
+      ],
+      "eye": [
+        0,
+        2801,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 1820
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        42.39112,
+        -85.7861
+      ],
+      "elevation_m": 288
+    },
+    "base": {
+      "coordinates": [
+        42.39305,
+        -85.78086
+      ],
+      "elevation_m": 222
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/GRR/39,20/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KAZO/observations?limit=240",
+      "label": "NWS GRR and Kalamazoo/Battle Creek International Airport"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS · USGS 3DEP, GMTED2010 and SRTM",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "Public domain (USGS)"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS GRR and Kalamazoo/Battle Creek International Airport",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-31T06:23:42.721Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-31T05:35:58Z",
+    "elevation": [
+      "MI_13County_2015_C16 90%",
+      "MI_Kalamazoo_2015 10%"
+    ],
+    "warnings": [
+      "4 elevation rasters are listed but missing"
+    ]
+  },
+  "backcountry": {
+    "available": false,
+    "because": []
+  },
+  "files": {
+    "weather": "weather.json"
+  }
+}

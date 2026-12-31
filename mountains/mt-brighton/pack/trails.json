@@ -1,0 +1,31 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"1057669060","name":"Bunny","difficulty":"easy","path":[[-294,-57],[-267,-62],[-247,-60]],"grooming":"classic","length_m":48,"drop_m":5,"maxSlope_deg":8},
+{"id":"1057669061","name":"Snowshoe","difficulty":"easy","path":[[-292,-25],[-268,-24],[-245,-29]],"grooming":"classic","length_m":48,"drop_m":7,"maxSlope_deg":9},
+{"id":"1057669062","name":"Thalackers","difficulty":"intermediate","path":[[-33,247],[-244,95],[-265,77],[-277,35]],"grooming":"classic","length_m":335,"drop_m":48,"maxSlope_deg":13},
+{"id":"1057669063","name":"Spike's Folly","difficulty":"intermediate","path":[[-20,232],[-41,204],[-249,6]],"grooming":"classic","length_m":326,"drop_m":49,"maxSlope_deg":16},
+{"id":"1057669064","name":"Sawtooth Ridge","difficulty":"intermediate","path":[[-41,204],[-49,163],[-228,-37]],"park":true,"grooming":"no","length_m":313,"drop_m":45,"maxSlope_deg":19},
+{"id":"1057669067","name":"Easy Street","difficulty":"intermediate","path":[[-49,163],[-50,140],[-40,108],[10,24],[16,7]],"grooming":"classic","length_m":174,"drop_m":20,"maxSlope_deg":19},
+{"id":"1057669068","name":"Gasoline Alley","difficulty":"intermediate","path":[[-186,-40],[-60,106]],"park":true,"grooming":"no","length_m":195,"drop_m":29,"maxSlope_deg":14},
+{"id":"1057669069","name":"Ryan's Run","difficulty":"intermediate","path":[[-171,-55],[-45,91]],"park":true,"grooming":"no","length_m":194,"drop_m":26,"maxSlope_deg":16},
+{"id":"1057669070","name":"Flatiron","difficulty":"easy","path":[[-83,3],[-133,-40]],"grooming":"classic","length_m":66,"drop_m":8,"maxSlope_deg":10},
+{"id":"1057669071","name":"Larkspur","difficulty":"easy","path":[[-73,-9],[-124,-51]],"grooming":"classic","length_m":66,"drop_m":7,"maxSlope_deg":10},
+{"id":"1057669072","name":"Crosscut","difficulty":"intermediate","path":[[5,10],[-11,18],[-56,5]],"grooming":"classic","length_m":65,"drop_m":7,"maxSlope_deg":9},
+{"id":"1057669073","name":"Blue Sky","difficulty":"intermediate","path":[[16,-1],[-150,-111]],"grooming":"classic","length_m":200,"drop_m":20,"maxSlope_deg":11},
+{"id":"1057669074","name":"Chicken Chute","difficulty":"intermediate","path":[[130,-48],[114,-30],[77,-16],[12,-41],[-15,-58],[-134,-129]],"park":true,"grooming":"no","length_m":307,"drop_m":43,"maxSlope_deg":20},
+{"id":"1057669075","name":"Big Riskey","difficulty":"advanced","path":[[80,-58],[43,-80],[-103,-166]],"grooming":"classic","length_m":217,"drop_m":44,"maxSlope_deg":20},
+{"id":"1057669076","name":"Cheetah","difficulty":"advanced","path":[[43,-80],[-15,-58]],"grooming":"classic","length_m":64,"drop_m":16,"maxSlope_deg":21},
+{"id":"1057669077","name":"Grand River","difficulty":"advanced","path":[[99,-75],[-76,-200]],"grooming":"classic","length_m":219,"drop_m":44,"maxSlope_deg":20},
+{"id":"1057669078","name":"Osprey","difficulty":"advanced","path":[[99,-75],[130,-188],[240,-250]],"grooming":"classic","length_m":249,"drop_m":44,"maxSlope_deg":24},
+{"id":"1057669079","name":"Golden Eagle","difficulty":"advanced","path":[[129,-70],[249,-241]],"grooming":"classic","length_m":213,"drop_m":42,"maxSlope_deg":22},
+{"id":"1057669080","name":"Ore Creek","difficulty":"advanced","path":[[141,-51],[271,-229]],"grooming":"classic","length_m":225,"drop_m":43,"maxSlope_deg":27},
+{"id":"1057669081","name":"Wolverine Way","difficulty":"intermediate","path":[[3,240],[20,230],[33,232],[43,232],[302,24]],"grooming":"classic","length_m":379,"drop_m":54,"maxSlope_deg":18},
+{"id":"1057669082","name":"Spartan Street","difficulty":"intermediate","path":[[-1,234],[282,4]],"grooming":"classic","length_m":368,"drop_m":53,"maxSlope_deg":23},
+{"id":"1057669083","name":"Jax Bowl","difficulty":"intermediate","path":[[-1,234],[6,126],[116,92],[177,42],[236,14],[284,-5]],"grooming":"classic","length_m":424,"drop_m":53,"maxSlope_deg":24},
+{"id":"1057669085","name":"Perk's Folly","difficulty":"expert","path":[[130,-48],[141,-51],[246,-79]],"grooming":"unknown","length_m":129,"drop_m":45,"maxSlope_deg":33},
+{"id":"1057669086","name":"Challenge","difficulty":"expert","path":[[130,-48],[136,-40],[236,14]],"grooming":"backcountry","length_m":133,"drop_m":47,"maxSlope_deg":31},
+{"id":"1057669087","name":"Snyder's Escape","difficulty":"advanced","path":[[130,-48],[121,-29],[94,-3],[66,12],[57,19],[54,38],[59,47],[82,52],[159,44],[177,42]],"grooming":"classic","length_m":255,"drop_m":43,"maxSlope_deg":25}
+]
+}

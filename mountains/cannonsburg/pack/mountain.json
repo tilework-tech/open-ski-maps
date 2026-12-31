@@ -1,0 +1,254 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "cannonsburg-michigan",
+  "slug": "cannonsburg",
+  "name": "Cannonsburg Ski Area",
+  "region": "Kent County",
+  "state": "Michigan",
+  "country": "US",
+  "website": "https://cannonsburg.com/",
+  "center": [
+    43.0515,
+    -85.5042
+  ],
+  "bounds": [
+    -85.54102,
+    43.0245,
+    -85.46738,
+    43.0785
+  ],
+  "timezone": "America/Detroit",
+  "projection": {
+    "origin": [
+      43.0515,
+      -85.5042
+    ],
+    "metersPerDegree": [
+      111094.9,
+      81472.9
+    ]
+  },
+  "radius_m": 3000,
+  "elevation": {
+    "summit_m": 274,
+    "base_m": 210
+  },
+  "stats": {
+    "lifts": 8,
+    "trails": 16,
+    "vertical_m": 64,
+    "trailLength_km": 4.3,
+    "easy": 3,
+    "intermediate": 4,
+    "advanced": 3,
+    "expert": 0,
+    "glades": 0,
+    "lit": 0,
+    "longestRun_m": 467
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "https://cannonsburg.com/tickets-passes/"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 601,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 1536,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 1
+    }
+  },
+  "areas": [
+    {
+      "name": "Cannonsburg Ski Lodge",
+      "point": [
+        216,
+        -312
+      ]
+    },
+    {
+      "name": "Quad Chair",
+      "point": [
+        35,
+        128
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Cannonsburg Ski Area",
+      "icon": "peak",
+      "target": [
+        35,
+        -56
+      ],
+      "elevation_m": 250,
+      "eye": [
+        413,
+        465,
+        -1442
+      ],
+      "width_m": 1680
+    },
+    {
+      "name": "Cannonsburg Ski Lodge",
+      "icon": "camera",
+      "target": [
+        166,
+        -139
+      ],
+      "eye": [
+        317,
+        520,
+        -1105
+      ],
+      "labels": [
+        "601411946",
+        "256915906",
+        "256915908",
+        "256915910",
+        "256915912",
+        "256915914",
+        "256915916",
+        "256915918"
+      ],
+      "readout": [
+        216,
+        -312
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        0,
+        200
+      ],
+      "eye": [
+        1462,
+        900,
+        337
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        1,
+        3
+      ],
+      "eye": [
+        0,
+        2801,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 1820
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        43.04901,
+        -85.50678
+      ],
+      "elevation_m": 274
+    },
+    "base": {
+      "coordinates": [
+        43.05382,
+        -85.50337
+      ],
+      "elevation_m": 210
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/GRR/46,51/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/K8D4/observations?limit=240",
+      "label": "NWS GRR and Paul C Miller/Sparta Airport"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Forest gaps filled from ESA WorldCover 2021 v200",
+      "url": "https://esa-worldcover.org/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS · USGS 3DEP, GMTED2010 and SRTM",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "Public domain (USGS)"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS GRR and Paul C Miller/Sparta Airport",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-31T06:23:44.296Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-31T05:35:58Z",
+    "elevation": [
+      "MI_31Co_Kent_2016 100%"
+    ],
+    "warnings": [
+      "0.4% of the forest map comes from ESA WorldCover, because Meta canopy data is missing there"
+    ]
+  },
+  "backcountry": {
+    "available": false,
+    "because": []
+  },
+  "files": {
+    "weather": "weather.json"
+  }
+}

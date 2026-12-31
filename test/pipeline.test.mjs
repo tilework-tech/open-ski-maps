@@ -215,6 +215,22 @@ for (const [tags, archetype, seats, surface] of archetypes)
     assert.equal(lift.rise_m, 360);
     assert.ok(lift.minutes > 0);
   });
+test("a rope tow that a person corrects to a conveyor is no longer a rope", () => {
+  const { lifts } = build(
+    [
+      way({ aerialway: "rope_tow", name: "Belt" }, uphill, 61),
+      way({ aerialway: "rope_tow", name: "Tow" }, uphill, 62),
+    ],
+    { lifts: { 61: { archetype: "carpet" } } },
+  );
+  assert.deepEqual(
+    lifts.features.map((l) => [l.name, l.archetype, l.surface]),
+    [
+      ["Belt", "carpet", undefined],
+      ["Tow", "surface", "rope"],
+    ],
+  );
+});
 test("a seat count that nobody recorded is marked as an estimate", () => {
   const { lifts, warnings } = build(
     [
