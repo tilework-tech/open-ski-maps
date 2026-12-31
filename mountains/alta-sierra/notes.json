@@ -1,0 +1,12 @@
+[
+  {
+    "id": "alta-sierra-fire",
+    "targetType": "lift",
+    "targetId": "258017232",
+    "title": "Burned forest around the ski area",
+    "body": "The French Fire of August 2021 burned most of the land on this map, but almost none of the ski area. The tree data is from 2018, so there may be far fewer trees around the ski area than the map shows.",
+    "category": "hazard",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-31T08:00:00Z"
+  }
+]

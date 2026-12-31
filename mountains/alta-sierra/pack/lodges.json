@@ -1,0 +1,11 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"lodges": [],
+"places": [
+{"id":"358802171","name":"Shirley Peak","kind":"peak","point":[-103,384]}
+],
+"buildings": [
+{"path":[[-192,-261],[-170,-259],[-169,-273],[-191,-274],[-192,-261]]}
+]
+}

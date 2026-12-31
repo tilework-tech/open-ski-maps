@@ -1,0 +1,9 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"258017230","name":"The Meadow Handle Tow","archetype":"surface","seats":1,"path":[[22,-245],[-42,-162]],"surface":"rope","rise_m":14,"minutes":0.8,"estimated":true},
+{"id":"258017231","name":"Lakeview Chair","archetype":"double","seats":2,"path":[[89,-89],[58,-82],[-13,-66],[-53,-57],[-61,-56],[-98,-47],[-113,-44]],"rise_m":49,"minutes":1.5,"estimated":true},
+{"id":"258017232","name":"Ridgeview Chair","archetype":"double","seats":2,"path":[[137,-24],[121,-8],[110,3],[90,24],[43,72],[-30,147],[-71,188],[-104,222],[-120,239]],"rise_m":117,"minutes":2.8,"estimated":true}
+]
+}

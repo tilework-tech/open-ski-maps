@@ -1,0 +1,16 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"206273831","name":"Eagle","difficulty":"intermediate","path":[[296,476],[298,383],[279,230],[244,155],[202,58],[150,-207],[46,-306],[-123,-429]],"grooming":"unknown","length_m":1074,"drop_m":173,"maxSlope_deg":23},
+{"id":"206274063","name":"Red Fox","difficulty":"advanced","path":[[136,-29],[39,-89],[-2,-203],[-71,-357],[-132,-428]],"grooming":"unknown","length_m":511,"drop_m":94,"maxSlope_deg":26},
+{"id":"206274589","name":"Bruin","difficulty":"easy","path":[[-509,-341],[-453,-380],[-362,-424],[-273,-457],[-196,-465]],"grooming":"unknown","length_m":344,"drop_m":40,"maxSlope_deg":13},
+{"id":"206275220","name":"Rabbit","difficulty":"intermediate","path":[[471,-83],[395,-158],[354,-189],[315,-205],[284,-224],[247,-252],[183,-310],[71,-355],[-111,-427]],"grooming":"unknown","length_m":696,"drop_m":113,"maxSlope_deg":18},
+{"id":"206275222","name":"Gray Owl","difficulty":"intermediate","path":[[-440,-142],[-396,-126],[-328,-150],[-245,-194],[-184,-286]],"grooming":"unknown","length_m":332,"drop_m":72,"maxSlope_deg":21},
+{"id":"206275224","name":"Beaver","difficulty":"intermediate","path":[[293,325],[347,57],[365,0],[425,-44],[461,-70],[471,-83],[484,-104],[488,-113],[495,-159],[503,-206],[433,-279],[404,-295],[359,-331],[311,-345],[196,-346],[71,-355]],"grooming":"unknown","length_m":1090,"drop_m":139,"maxSlope_deg":16},
+{"id":"206275226","name":"Turtle","difficulty":"easy","path":[[63,-391],[-114,-440]],"grooming":"unknown","length_m":184,"drop_m":13,"maxSlope_deg":8},
+{"id":"206275229","name":"Wildcat","difficulty":"advanced","path":[[76,-24],[-47,-140],[-100,-216],[-128,-283],[-144,-359],[-159,-427]],"grooming":"unknown","length_m":492,"drop_m":97,"maxSlope_deg":22},
+{"id":"206275232","name":"Badger","difficulty":"advanced","path":[[-395,-157],[-328,-290],[-277,-399]],"grooming":"unknown","length_m":280,"drop_m":77,"maxSlope_deg":26},
+{"id":"206275233","name":"Chipmunk","difficulty":"intermediate","path":[[244,155],[216,128],[188,64],[145,35],[97,4],[15,-20],[-137,-37],[-165,-53],[-190,-133],[-201,-202],[-184,-286],[-171,-358],[-163,-438]],"grooming":"unknown","length_m":895,"drop_m":139,"maxSlope_deg":21}
+]
+}

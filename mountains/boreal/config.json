@@ -1,0 +1,43 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Boreal Mountain",
+  "slug": "boreal",
+  "region": "Sierra Nevada",
+  "state": "California",
+  "country": "US",
+  "center": [39.3325, -120.349],
+  "website": "https://www.rideboreal.com/",
+  "bbox": [-120.362, 39.3258, -120.3378, 39.3375],
+  "lifts": {
+    "187436935": {
+      "detachable": true
+    },
+    "187436936": {
+      "name": "Lost Dutchman",
+      "archetype": "triple",
+      "seats": 3
+    }
+  },
+  "weather": {
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/STO/87,94/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KTRK/observations?limit=500",
+      "label": "NWS STO and Truckee, Truckee-Tahoe Airport"
+    }
+  },
+  "trails": {
+    "1042765280": {
+      "difficulty": null,
+      "park": true,
+      "halfpipe": true
+    }
+  },
+  "lodges": {
+    "107397934": {
+      "name": "Boreal Base Lodge"
+    },
+    "336021493": {
+      "name": "Woodward Tahoe"
+    }
+  }
+}

@@ -85,15 +85,15 @@ const byRegion = {
   Minnesota: 'afton-alps andes-tower-hills buck-hill buena-vista chester-bowl coffee-mill detroit-mountain giants-ridge hyland-hills lutsen-mountains mount-itasca mount-kato mount-ski-gull powder-ridge-mn spirit-mountain steeplechase welch-village wild-mountain',
   'South Dakota': 'terry-peak',
   Colorado: 'arapahoe-basin aspen-highlands aspen-mountain aspen-snowmass beaver-creek breckenridge buttermilk copper-mountain crested-butte cuchara-mountain-park echo-mountain eldora granby-ranch howelsen-hill kendall-mountain keystone loveland-basin monarch-mountain powderhorn purgatory silverton-mountain ski-cooper steamboat sunlight-mountain telluride vail winter-park wolf-creek',
-  Utah: 'alta beaver-mountain brian-head brighton cherry-peak deer-valley eagle-point nordic-valley park-city powder-mountain snowbasin snowbird solitude sundance wasatch-peaks-ranch',
+  Utah: 'alta beaver-mountain brian-head brighton cherry-peak deer-valley eagle-point nordic-valley park-city powder-mountain snowbasin snowbird solitude sundance utah-olympic-park wasatch-peaks-ranch woodward-park-city',
   Wyoming: 'antelope-butte grand-targhee hogadon-basin jackson-hole meadowlark pine-creek sleeping-giant snow-king-mountain snowy-range white-pine',
   Montana: 'big-sky blacktail-mountain bridger-bowl discovery great-divide montana-snowbowl red-lodge-mountain showdown turner-mountain whitefish yellowstone-club',
   Idaho: 'bogus-basin brundage kelly-canyon lookout-pass lost-trail pebble-creek pomerelle schweitzer silver-mountain soldier-mountain sun-valley tamarack',
   'New Mexico': 'angel-fire pajarito-mountain red-river sandia-peak sipapu ski-apache ski-cloudcroft ski-santa-fe taos-ski-valley',
   Arizona: 'arizona-snowbowl mount-lemmon-ski-valley sunrise-park',
-  Nevada: 'diamond-peak lee-canyon mount-rose',
+  Nevada: 'diamond-peak lee-canyon mount-rose sky-tavern',
   California:
-    'bear-mountain bear-valley china-peak dodge-ridge donner-ski-ranch heavenly homewood june-mountain kirkwood mammoth-mountain mountain-high mt-baldy mt-shasta-ski-park northstar palisades-tahoe sierra-at-tahoe snow-summit snow-valley-mountain-resort sugar-bowl',
+    'alta-sierra badger-pass bear-mountain bear-valley boreal china-peak dodge-ridge donner-ski-ranch granlibakken heavenly homewood june-mountain kirkwood mammoth-mountain mountain-high mt-baldy mt-shasta-ski-park northstar palisades-tahoe sierra-at-tahoe snow-summit snow-valley-mountain-resort soda-springs sugar-bowl tahoe-donner',
   Washington: '49-degrees-north alpental bluewood crystal-mountain mission-ridge mt-baker mt-spokane stevens-pass summit-at-snoqualmie white-pass',
   Oregon: 'hoodoo mount-ashland mt-bachelor mt-hood-meadows mt-hood-skibowl timberline-lodge willamette-pass',
   Alaska: 'alyeska arctic-valley eaglecrest ski-land',
@@ -115,8 +115,8 @@ test('regions hold all live maps between them', () => {
     expect(live.map((m) => m.slug).sort()).toEqual(byRegion[name as keyof typeof byRegion].split(' '))
   }
   const listed = Object.values(byRegion).flatMap((slugs) => slugs.split(' '))
-  expect(listed).toHaveLength(524)
-  expect(selectMountains(MountainRegistry, {})).toHaveLength(524)
+  expect(listed).toHaveLength(533)
+  expect(selectMountains(MountainRegistry, {})).toHaveLength(533)
 })
 test('the site speaks of mountains everywhere, not of one coast', () => {
   for (const file of ['README.md', 'web/index.html', 'web/src/main.ts', 'web/docs.md', 'pack.schema.json'])

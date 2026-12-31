@@ -14,6 +14,15 @@ const live = catalog.filter((m) => m.status === "live");
 // data, review the difference and update the row.
 // slug, mapped runs, lifts, lit runs, off-map features, notes
 const counts = [
+  ["boreal", 30, 7, 5, 129, 0],
+  ["soda-springs", 18, 4, 0, 95, 1],
+  ["tahoe-donner", 18, 5, 0, 158, 1],
+  ["badger-pass", 10, 5, 0, 5, 1],
+  ["alta-sierra", 8, 3, 0, 28, 1],
+  ["granlibakken", 1, 1, 0, 41, 0],
+  ["sky-tavern", 22, 4, 0, 148, 1],
+  ["utah-olympic-park", 8, 5, 0, 0, 1],
+  ["woodward-park-city", 13, 2, 13, 38, 1],
   ["giants-ridge", 37, 9, 0, 27, 0],
   ["spirit-mountain", 22, 7, 18, 71, 0],
   ["mount-kato", 19, 10, 18, 10, 0],
@@ -540,6 +549,26 @@ const counts = [
 ];
 // Lifts whose model says something about the place.
 const lifts = {
+  boreal: [
+    ["Accelerator", { archetype: "quad", detachable: true }],
+    ["Lost Dutchman", { archetype: "triple", seats: 3 }],
+  ],
+  "soda-springs": [
+    ["Crystal Bowl", { archetype: "triple", seats: 3 }],
+    ["Lion's Head", { archetype: "double", seats: 2 }],
+  ],
+  "tahoe-donner": [["Snowbird Chairlift", { archetype: "triple", seats: 3 }]],
+  "badger-pass": [["Eagle", { archetype: "triple", seats: 3 }]],
+  granlibakken: [
+    ["Granlibakken Poma", { archetype: "surface", surface: "platter" }],
+  ],
+  "sky-tavern": [
+    ["America", { archetype: "triple", seats: 3 }],
+    ["Sky Ridge", { archetype: "triple", seats: 3 }],
+  ],
+  "utah-olympic-park": [
+    ["Game Changer", { archetype: "quad", detachable: true }],
+  ],
   "grand-geneva": [
     ["Grand Notch", { archetype: "double", seats: 2 }],
     ["Grand Valley", { archetype: "double", seats: 2 }],
@@ -1088,6 +1117,7 @@ const outlines = {
   "baldy-mountain-bc": 11,
 };
 const steep = {
+  "soda-springs": 1,
   "cuchara-mountain-park": 22,
   "angel-fire": 2,
   "aspen-highlands": 2,
@@ -1505,8 +1535,8 @@ const warnings = {
   heavenly: /Gates only · Unpatrolled/,
 };
 
-test("524 mountains are live, and each has its own pack folder", () => {
-  assert.equal(live.length, 524);
+test("533 mountains are live, and each has its own pack folder", () => {
+  assert.equal(live.length, 533);
   assert.deepEqual(live.map((m) => m.slug).sort(), [...slugs].sort());
   assert.deepEqual(
     [...counts.map(([slug]) => slug), "killington"].sort(),
@@ -1708,6 +1738,7 @@ test("private clubs say who may visit", () => {
     ["saw-creek-estates", /homeowners and authorized guests/],
     ["the-hideout", /for members and their guests/],
     ["wasatch-peaks-ranch", /members and their invited guests/],
+    ["sky-tavern", /for members and their registered visitors/],
     ["victor-constant", /authorized sponsor/],
   ])
     assert.ok(
@@ -1817,10 +1848,22 @@ test("Silver Mountain's vertical drop starts at its lowest run, not in Kellogg",
   const drop = (mountain.elevation.summit_m - lowest) * 3.28084;
   assert.ok(Math.abs(vertical - drop) < 30, `${vertical} and ${drop}`);
 });
+test("a training park surrounded by private land shows no way out", () => {
+  const { notes, offmap, navigation } = load("utah-olympic-park");
+  assert.deepEqual(offmap, []);
+  assert.equal(navigation, null);
+  assert.equal(
+    live.find((m) => m.slug === "utah-olympic-park").backcountry,
+    false,
+  );
+  assert.ok(notes.some((n) => /athlete training/.test(n.body)));
+});
 test("a tow for snow tubing is not a ski lift", () => {
   assert.ok(!load("dry-hill").lifts.some((l) => l.id === "1546783317"));
   assert.ok(!load("bogus-basin").lifts.some((l) => l.id === "1239002101"));
   for (const [slug, carpets] of [
+    ["soda-springs", ["236772145"]],
+    ["woodward-park-city", ["992330431", "992330432"]],
     ["sunburst", ["256888578", "736279721"]],
     ["bruce-mound", ["1360484139"]],
     ["mont-du-lac", ["1364134675"]],

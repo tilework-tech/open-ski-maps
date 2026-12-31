@@ -10048,5 +10048,176 @@
     "night": false,
     "source": "https://www.mtitasca.com/",
     "liveOps": false
+  },
+  {
+    "slug": "sky-tavern",
+    "name": "Sky Tavern",
+    "state": "NV",
+    "region": "NV",
+    "center": [
+      -119.8769,
+      39.3339
+    ],
+    "status": "live",
+    "vertical": 673,
+    "trails": 22,
+    "lifts": 4,
+    "glades": true,
+    "backcountry": true,
+    "night": false,
+    "source": "https://skytavern.org/",
+    "liveOps": false
+  },
+  {
+    "slug": "boreal",
+    "name": "Boreal Mountain",
+    "state": "CA",
+    "region": "CA",
+    "center": [
+      -120.3483,
+      39.3313
+    ],
+    "status": "live",
+    "vertical": 528,
+    "trails": 30,
+    "lifts": 7,
+    "glades": false,
+    "backcountry": false,
+    "night": true,
+    "source": "https://www.rideboreal.com/",
+    "liveOps": false
+  },
+  {
+    "slug": "soda-springs",
+    "name": "Soda Springs",
+    "state": "CA",
+    "region": "CA",
+    "center": [
+      -120.3842,
+      39.3193
+    ],
+    "status": "live",
+    "vertical": 568,
+    "trails": 18,
+    "lifts": 4,
+    "glades": false,
+    "backcountry": false,
+    "night": false,
+    "source": "https://www.skisodasprings.com/",
+    "liveOps": false
+  },
+  {
+    "slug": "tahoe-donner",
+    "name": "Tahoe Donner Downhill Ski Area",
+    "state": "CA",
+    "region": "CA",
+    "center": [
+      -120.2636,
+      39.351
+    ],
+    "status": "live",
+    "vertical": 489,
+    "trails": 18,
+    "lifts": 5,
+    "glades": false,
+    "backcountry": false,
+    "night": false,
+    "source": "https://www.tahoedonner.com/amenities/amenities/downhill-ski/",
+    "liveOps": false
+  },
+  {
+    "slug": "badger-pass",
+    "name": "Badger Pass Ski Area",
+    "state": "CA",
+    "region": "CA",
+    "center": [
+      -119.6624,
+      37.6578
+    ],
+    "status": "live",
+    "vertical": 574,
+    "trails": 10,
+    "lifts": 5,
+    "glades": false,
+    "backcountry": false,
+    "night": false,
+    "source": "https://www.travelyosemite.com/winter/badger-pass-ski-area/",
+    "liveOps": false
+  },
+  {
+    "slug": "alta-sierra",
+    "name": "Alta Sierra Ski Resort",
+    "state": "CA",
+    "region": "CA",
+    "center": [
+      -118.5593,
+      35.7098
+    ],
+    "status": "live",
+    "vertical": 381,
+    "trails": 8,
+    "lifts": 3,
+    "glades": false,
+    "backcountry": false,
+    "night": false,
+    "source": "https://www.altasierra.com/",
+    "liveOps": false
+  },
+  {
+    "slug": "granlibakken",
+    "name": "Granlibakken",
+    "state": "CA",
+    "region": "CA",
+    "center": [
+      -120.1542,
+      39.1537
+    ],
+    "status": "live",
+    "vertical": 223,
+    "trails": 1,
+    "lifts": 1,
+    "glades": false,
+    "backcountry": false,
+    "night": false,
+    "source": "https://www.granlibakken.com/winter",
+    "liveOps": false
+  },
+  {
+    "slug": "utah-olympic-park",
+    "name": "Utah Olympic Park",
+    "state": "UT",
+    "region": "UT",
+    "center": [
+      -111.5651,
+      40.7083
+    ],
+    "status": "live",
+    "vertical": 1224,
+    "trails": 8,
+    "lifts": 5,
+    "glades": false,
+    "backcountry": false,
+    "night": false,
+    "source": "https://utaholympiclegacy.org/",
+    "liveOps": false
+  },
+  {
+    "slug": "woodward-park-city",
+    "name": "Woodward Park City",
+    "state": "UT",
+    "region": "UT",
+    "center": [
+      -111.5835,
+      40.7514
+    ],
+    "status": "live",
+    "vertical": 358,
+    "trails": 13,
+    "lifts": 2,
+    "glades": false,
+    "backcountry": false,
+    "night": true,
+    "source": "https://www.woodwardparkcity.com/",
+    "liveOps": false
   }
 ]

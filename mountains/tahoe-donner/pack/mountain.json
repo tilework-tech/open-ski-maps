@@ -1,0 +1,251 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "tahoe-donner-california",
+  "slug": "tahoe-donner",
+  "name": "Tahoe Donner Downhill Ski Area",
+  "region": "Sierra Nevada",
+  "state": "California",
+  "country": "US",
+  "website": "https://www.tahoedonner.com/amenities/amenities/downhill-ski/",
+  "center": [
+    39.351,
+    -120.2636
+  ],
+  "bounds": [
+    -120.2984,
+    39.32398,
+    -120.2288,
+    39.37802
+  ],
+  "timezone": "America/Los_Angeles",
+  "projection": {
+    "origin": [
+      39.351,
+      -120.2636
+    ],
+    "metersPerDegree": [
+      111023.3,
+      86196.9
+    ]
+  },
+  "radius_m": 3000,
+  "elevation": {
+    "summit_m": 2219,
+    "base_m": 2070
+  },
+  "stats": {
+    "lifts": 5,
+    "trails": 18,
+    "vertical_m": 149,
+    "trailLength_km": 8.8,
+    "easy": 3,
+    "intermediate": 11,
+    "advanced": 3,
+    "expert": 0,
+    "glades": 0,
+    "lit": 0,
+    "longestRun_m": 1893
+  },
+  "nightSkiing": {
+    "available": null
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 601,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 1536,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 1
+    }
+  },
+  "areas": [
+    {
+      "name": "Downhill Ski Lodge",
+      "point": [
+        373,
+        -362
+      ]
+    },
+    {
+      "name": "Eagle Rock Chairlift",
+      "point": [
+        -111,
+        80
+      ]
+    },
+    {
+      "name": "Snowbird Chairlift",
+      "point": [
+        361,
+        205
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Tahoe Donner Downhill Ski Area",
+      "icon": "peak",
+      "target": [
+        -84,
+        41
+      ],
+      "elevation_m": 2162,
+      "eye": [
+        909,
+        524,
+        -1425
+      ],
+      "width_m": 1680
+    },
+    {
+      "name": "Downhill Ski Lodge",
+      "icon": "camera",
+      "target": [
+        276,
+        -210
+      ],
+      "eye": [
+        618,
+        520,
+        -970
+      ],
+      "labels": [
+        "151377067",
+        "151444010",
+        "151445854",
+        "245730851",
+        "245730852",
+        "245730853"
+      ],
+      "readout": [
+        373,
+        -362
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        -200,
+        0
+      ],
+      "eye": [
+        -969,
+        900,
+        -1145
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        -2,
+        5
+      ],
+      "eye": [
+        0,
+        2801,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 1820
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        39.35028,
+        -120.26489
+      ],
+      "elevation_m": 2219
+    },
+    "base": {
+      "coordinates": [
+        39.35379,
+        -120.25935
+      ],
+      "elevation_m": 2070
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/REV/28,101/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KTRK/observations?limit=500",
+      "label": "NWS REV and Truckee, Truckee-Tahoe Airport"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS · USGS 3DEP, GMTED2010 and SRTM",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "Public domain (USGS)"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS REV and Truckee, Truckee-Tahoe Airport",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-31T08:32:44.850Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-31T07:44:13Z",
+    "elevation": [
+      "CA_SierraNevada_B22 100%"
+    ],
+    "warnings": []
+  },
+  "backcountry": {
+    "available": false,
+    "because": []
+  },
+  "files": {
+    "weather": "weather.json"
+  }
+}

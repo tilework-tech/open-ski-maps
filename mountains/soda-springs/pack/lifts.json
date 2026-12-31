@@ -1,0 +1,10 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"144931286","name":"Lion's Head","archetype":"double","seats":2,"path":[[395,-183],[379,-161],[355,-129],[328,-93],[300,-55],[277,-24],[239,26],[206,71],[177,109]],"rise_m":49,"minutes":2.7,"estimated":true},
+{"id":"144931287","name":"Crystal Bowl","archetype":"triple","seats":3,"path":[[142,-287],[125,-250],[105,-209],[88,-171],[63,-118],[37,-62],[6,3],[-22,65],[-45,114],[-61,147],[-78,185],[-111,255],[-140,317],[-148,333]],"rise_m":165,"minutes":5.1,"estimated":true},
+{"id":"258164606","name":"West Meadows Carpet","archetype":"carpet","seats":1,"path":[[-62,-336],[-74,-306]],"rise_m":3,"minutes":0.8,"estimated":true},
+{"id":"258164607","name":"East Sunrise Carpet","archetype":"carpet","seats":1,"path":[[-20,-316],[-25,-305]],"rise_m":2,"minutes":0.3,"estimated":true}
+]
+}

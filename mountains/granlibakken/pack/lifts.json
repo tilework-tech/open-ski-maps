@@ -1,0 +1,7 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"569474843","name":"Granlibakken Poma","archetype":"surface","seats":1,"path":[[-19,-98],[-16,90]],"surface":"platter","rise_m":68,"minutes":1.4,"estimated":true}
+]
+}

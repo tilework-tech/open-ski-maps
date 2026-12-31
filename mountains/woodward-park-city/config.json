@@ -1,0 +1,47 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Woodward Park City",
+  "slug": "woodward-park-city",
+  "region": "Rocky Mountains",
+  "state": "Utah",
+  "country": "US",
+  "center": [40.7518, -111.5843],
+  "website": "https://www.woodwardparkcity.com/",
+  "lifts": {
+    "992330431": null,
+    "992330432": null
+  },
+  "trails": {
+    "1219604693": {
+      "name": "Progression Park 1",
+      "park": true
+    },
+    "1219604694": {
+      "name": "Progression Park 2",
+      "park": true
+    },
+    "1219604692": {
+      "name": "Progression Park 3",
+      "park": true
+    },
+    "1219604695": {
+      "park": true
+    },
+    "1219604056": {
+      "park": true,
+      "halfpipe": true
+    }
+  },
+  "lodges": {
+    "837687073": {
+      "name": "Woodward Park City"
+    }
+  },
+  "weather": {
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/SLC/111,174/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KHCR/observations?limit=500",
+      "label": "NWS SLC and Heber Valley Airport"
+    }
+  }
+}

@@ -1,0 +1,257 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "soda-springs-california",
+  "slug": "soda-springs",
+  "name": "Soda Springs",
+  "region": "Sierra Nevada",
+  "state": "California",
+  "country": "US",
+  "website": "https://www.skisodasprings.com/",
+  "center": [
+    39.3193,
+    -120.3842
+  ],
+  "bounds": [
+    -120.41899,
+    39.29228,
+    -120.34941,
+    39.34632
+  ],
+  "timezone": "America/Los_Angeles",
+  "projection": {
+    "origin": [
+      39.3193,
+      -120.3842
+    ],
+    "metersPerDegree": [
+      111022.7,
+      86235.8
+    ]
+  },
+  "radius_m": 3000,
+  "elevation": {
+    "summit_m": 2236,
+    "base_m": 2063
+  },
+  "stats": {
+    "lifts": 4,
+    "trails": 18,
+    "vertical_m": 173,
+    "trailLength_km": 7.1,
+    "easy": 9,
+    "intermediate": 3,
+    "advanced": 5,
+    "expert": 0,
+    "glades": 0,
+    "lit": 0,
+    "longestRun_m": 978
+  },
+  "nightSkiing": {
+    "available": null
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 601,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 1536,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 1
+    }
+  },
+  "areas": [
+    {
+      "name": "Soda Lodge",
+      "point": [
+        338,
+        -224
+      ]
+    },
+    {
+      "name": "Crystal Bowl",
+      "point": [
+        -148,
+        333
+      ]
+    },
+    {
+      "name": "Lion's Head",
+      "point": [
+        177,
+        109
+      ]
+    },
+    {
+      "name": "West Meadows Carpet",
+      "point": [
+        -74,
+        -306
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Soda Springs",
+      "icon": "peak",
+      "target": [
+        6,
+        69
+      ],
+      "elevation_m": 2170,
+      "eye": [
+        696,
+        465,
+        -1329
+      ],
+      "width_m": 1680
+    },
+    {
+      "name": "Soda Lodge",
+      "icon": "camera",
+      "target": [
+        254,
+        -65
+      ],
+      "eye": [
+        534,
+        520,
+        -1019
+      ],
+      "labels": [
+        "144931284",
+        "144931286",
+        "144931287",
+        "258164606",
+        "258164607"
+      ],
+      "readout": [
+        338,
+        -224
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        -600,
+        200
+      ],
+      "eye": [
+        -1486,
+        900,
+        203
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        2,
+        4
+      ],
+      "eye": [
+        0,
+        2801,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 1820
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        39.31637,
+        -120.38653
+      ],
+      "elevation_m": 2236
+    },
+    "base": {
+      "coordinates": [
+        39.32189,
+        -120.38255
+      ],
+      "elevation_m": 2063
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/STO/85,93/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KTRK/observations?limit=500",
+      "label": "NWS STO and Truckee, Truckee-Tahoe Airport"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS · USGS 3DEP, GMTED2010 and SRTM",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "Public domain (USGS)"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS STO and Truckee, Truckee-Tahoe Airport",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-31T08:32:48.924Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-31T07:43:15Z",
+    "elevation": [
+      "CA_SierraNevada_B22 100%"
+    ],
+    "warnings": []
+  },
+  "backcountry": {
+    "available": false,
+    "because": []
+  },
+  "files": {
+    "weather": "weather.json"
+  }
+}

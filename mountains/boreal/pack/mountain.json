@@ -1,0 +1,276 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "boreal-california",
+  "slug": "boreal",
+  "name": "Boreal Mountain",
+  "region": "Sierra Nevada",
+  "state": "California",
+  "country": "US",
+  "website": "https://www.rideboreal.com/",
+  "center": [
+    39.3313,
+    -120.3483
+  ],
+  "bounds": [
+    -120.38309,
+    39.30428,
+    -120.31351,
+    39.35832
+  ],
+  "timezone": "America/Los_Angeles",
+  "projection": {
+    "origin": [
+      39.3313,
+      -120.3483
+    ],
+    "metersPerDegree": [
+      111022.9,
+      86221.1
+    ]
+  },
+  "radius_m": 3000,
+  "elevation": {
+    "summit_m": 2346,
+    "base_m": 2185
+  },
+  "stats": {
+    "lifts": 7,
+    "trails": 30,
+    "vertical_m": 161,
+    "trailLength_km": 14.2,
+    "easy": 7,
+    "intermediate": 9,
+    "advanced": 10,
+    "expert": 0,
+    "glades": 0,
+    "lit": 5,
+    "longestRun_m": 1655
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit runs"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 601,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 1536,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 0.993
+    }
+  },
+  "areas": [
+    {
+      "name": "Boreal Base Lodge",
+      "point": [
+        -147,
+        -569
+      ]
+    },
+    {
+      "name": "Accelerator",
+      "point": [
+        281,
+        102
+      ]
+    },
+    {
+      "name": "49er",
+      "point": [
+        -163,
+        305
+      ]
+    },
+    {
+      "name": "Cedar Ridge",
+      "point": [
+        678,
+        59
+      ]
+    },
+    {
+      "name": "Castle Peak Quad",
+      "point": [
+        151,
+        -236
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Boreal Mountain",
+      "icon": "peak",
+      "target": [
+        7,
+        -20
+      ],
+      "elevation_m": 2285,
+      "eye": [
+        -1610,
+        816,
+        -2082
+      ],
+      "width_m": 1680
+    },
+    {
+      "name": "Boreal Base Lodge",
+      "icon": "camera",
+      "target": [
+        -37,
+        -427
+      ],
+      "eye": [
+        -703,
+        520,
+        -910
+      ],
+      "labels": [
+        "107397934",
+        "187436928",
+        "187436932",
+        "187436933",
+        "187436935",
+        "1039221744",
+        "1370990331"
+      ],
+      "readout": [
+        -147,
+        -569
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        800,
+        -400
+      ],
+      "eye": [
+        -96,
+        900,
+        -1497
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        -1,
+        -5
+      ],
+      "eye": [
+        0,
+        2801,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 1820
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        39.33038,
+        -120.34504
+      ],
+      "elevation_m": 2346
+    },
+    "base": {
+      "coordinates": [
+        39.33582,
+        -120.3507
+      ],
+      "elevation_m": 2185
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/STO/87,94/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KTRK/observations?limit=500",
+      "label": "NWS STO and Truckee, Truckee-Tahoe Airport"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Forest gaps filled from ESA WorldCover 2021 v200",
+      "url": "https://esa-worldcover.org/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS · USGS 3DEP, GMTED2010 and SRTM",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "Public domain (USGS)"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS STO and Truckee, Truckee-Tahoe Airport",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-31T08:17:02.479Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-31T07:43:15Z",
+    "elevation": [
+      "CA_SierraNevada_B22 99%",
+      "USGS 1/3 arc-second 1%",
+      "Terrain Tiles 0%"
+    ],
+    "warnings": [
+      "0.4% of the forest map comes from ESA WorldCover, because Meta canopy data is missing there"
+    ]
+  },
+  "backcountry": {
+    "available": false,
+    "because": []
+  },
+  "files": {
+    "weather": "weather.json"
+  }
+}

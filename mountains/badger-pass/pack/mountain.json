@@ -1,0 +1,251 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "badger-pass-california",
+  "slug": "badger-pass",
+  "name": "Badger Pass Ski Area",
+  "region": "Sierra Nevada",
+  "state": "California",
+  "country": "US",
+  "website": "https://www.travelyosemite.com/winter/badger-pass-ski-area/",
+  "center": [
+    37.6578,
+    -119.6624
+  ],
+  "bounds": [
+    -119.6964,
+    37.63077,
+    -119.6284,
+    37.68483
+  ],
+  "timezone": "America/Los_Angeles",
+  "projection": {
+    "origin": [
+      37.6578,
+      -119.6624
+    ],
+    "metersPerDegree": [
+      110991,
+      88239.1
+    ]
+  },
+  "radius_m": 3000,
+  "elevation": {
+    "summit_m": 2378,
+    "base_m": 2203
+  },
+  "stats": {
+    "lifts": 5,
+    "trails": 10,
+    "vertical_m": 175,
+    "trailLength_km": 5.9,
+    "easy": 2,
+    "intermediate": 5,
+    "advanced": 3,
+    "expert": 0,
+    "glades": 0,
+    "lit": 0,
+    "longestRun_m": 1090
+  },
+  "nightSkiing": {
+    "available": null
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 601,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 1536,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 1
+    }
+  },
+  "areas": [
+    {
+      "name": "Badger Pass Ski Lodge",
+      "point": [
+        -98,
+        -506
+      ]
+    },
+    {
+      "name": "Eagle",
+      "point": [
+        287,
+        472
+      ]
+    },
+    {
+      "name": "Badger",
+      "point": [
+        -419,
+        -149
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Badger Pass Ski Area",
+      "icon": "peak",
+      "target": [
+        15,
+        -202
+      ],
+      "elevation_m": 2312,
+      "eye": [
+        -349,
+        530,
+        -1674
+      ],
+      "width_m": 1680
+    },
+    {
+      "name": "Badger Pass Ski Lodge",
+      "icon": "camera",
+      "target": [
+        -61,
+        -330
+      ],
+      "eye": [
+        -235,
+        520,
+        -1126
+      ],
+      "labels": [
+        "142171057",
+        "10426454",
+        "10426455",
+        "10426456",
+        "39836777",
+        "206198581"
+      ],
+      "readout": [
+        -98,
+        -506
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        200,
+        -600
+      ],
+      "eye": [
+        -1010,
+        900,
+        1109
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        -3,
+        6
+      ],
+      "eye": [
+        0,
+        2801,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 1820
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        37.65355,
+        -119.65915
+      ],
+      "elevation_m": 2378
+    },
+    "base": {
+      "coordinates": [
+        37.66199,
+        -119.66462
+      ],
+      "elevation_m": 2203
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/HNX/64,139/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KMAE/observations?limit=500",
+      "label": "NWS HNX and Madera Municipal Airport"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS · USGS 3DEP, GMTED2010 and SRTM",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "Public domain (USGS)"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS HNX and Madera Municipal Airport",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-31T08:32:58.982Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-31T07:44:13Z",
+    "elevation": [
+      "CA_YosemiteNP_2019_D19 100%"
+    ],
+    "warnings": []
+  },
+  "backcountry": {
+    "available": false,
+    "because": []
+  },
+  "files": {
+    "weather": "weather.json"
+  }
+}
