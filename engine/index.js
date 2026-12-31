@@ -299,7 +299,7 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
     `<span><svg viewBox="0 0 26 16" aria-hidden="true"><path stroke="${grades.advanced.ink}" stroke-width="2.6" stroke-dasharray="6 4" d="M0 14h26"/><path fill="${gladeStyle.tree}" d="M13 0 9.6 5.4h1.5L8.4 11h9.2l-2.7-5.6h1.5z"/></svg>${gladeStyle.label}</span>` +
     `<span id="ribbed"><svg viewBox="0 0 26 16" aria-hidden="true"><path stroke="${grades.intermediate.ink}" stroke-opacity="${ribStyle.alpha}" stroke-width="10" stroke-dasharray="${ribStyle.dash.join(" ")}" d="M0 8h26"/><path stroke="${grades.intermediate.ink}" stroke-width="2.7" d="M0 8h26"/></svg><span></span></span>` +
     '<span id="faint">Faint = not marked as groomed</span>' +
-    '<span id="fade">Faded = closed or not reported</span>' +
+    '<span id="fade">Faded = not fully open or not reported</span>' +
     `<span id="offmap"><i style="--ink:${routeStyles.backcountry.color}"></i>Backcountry</span></div>`;
   const row = (key, name) =>
     `<label>${name}<input data-layer="${key}" type="checkbox" role="switch"></label>`;
@@ -422,7 +422,7 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
     $("#statusHelp").textContent = !ops.known(false)
       ? "There is no lift and trail report for this map, so all of them are drawn the same way. Moving lifts are only a picture."
       : ops.live
-        ? `Lift and trail status comes from ${ops.source} and can change at any time. ${lines} Whatever the source does not report as open is drawn as closed: lifts stand still with a dashed line, trails show only with all trail lines, and parks show no obstacles. The card says whether it is closed or not reported. On a Previous Day without a saved report, lines keep their usual look, and mint does not mean open.`
+        ? `Lift and trail status comes from ${ops.source} and can change at any time. ${lines} Whatever the source does not report as open is drawn as closed: lifts stand still with a dashed line, trails show only with all trail lines, and parks show no obstacles. The card says which it is: closed, scheduled to open, on hold, partly open or not reported. On a Previous Day without a saved report, lines keep their usual look, and mint does not mean open.`
         : `${lines} Dashed ones are closed.`;
   }
   statusHelp();

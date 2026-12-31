@@ -192,7 +192,8 @@ export function weatherReport({
     if (lights.length && !told.length)
       return `Night skiing · ${lights.length} lit on the map, status not reported`;
     if (lights.length && !open)
-      return told.length === lights.length
+      return told.length === lights.length &&
+        !told.some((t) => ops.state(t, state.previous))
         ? "Night skiing · lit trails closed"
         : "Night skiing · no lit trail is reported open";
     if (open)

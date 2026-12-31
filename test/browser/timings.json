@@ -130,7 +130,9 @@
     "corduroy keeps to the ground along a flight and after a lost graphics context": 10,
     "corduroy fades with distance and sinks into fog": 6,
     "bare snow has soft grain and no hard-edged blocks when seen close": 3,
-    "the shadow of a building falls on close snow with soft edges, not in blocks": 3
+    "the shadow of a building falls on close snow with soft edges, not in blocks": 3,
+    "a card on a desktop says what is scheduled, on hold or partly open": 9,
+    "a card on a phone says what is scheduled, on hold or partly open": 5
   },
   "group.test.mjs": {
     "two friends find each other through a link, on a computer and a phone": 47,

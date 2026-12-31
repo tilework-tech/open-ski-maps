@@ -1,13 +1,7 @@
 // Resorts of the Canadian Rockies populate the snow report from an iframe.
 // Read its literal assignments as data, without running the site's scripts.
-import {
-  centimetres,
-  onPage,
-  plainText,
-  snowfall,
-  tidy,
-  wording,
-} from "./read.mjs";
+import { centimetres, onPage, plainText, snowfall, tidy } from "./read.mjs";
+import { told } from "./status.mjs";
 
 function fields(text) {
   const assignments =
@@ -71,8 +65,7 @@ function read(text, extra) {
     if (/^snowReport\w+Status$/.test(key) && !/Park|CrossCountry/.test(key)) {
       const [, name, status] =
         value.match(/^([^:<]+):\s*<span\b[^>]*>([^<]+)<\/span>/i) ?? [];
-      if (name)
-        rows.push({ kind: "lift", name: tidy(name), open: wording(status) });
+      if (name) rows.push({ kind: "lift", name: tidy(name), ...told(status) });
     }
     if (bowls && value.includes("bowlTblStatus")) tables.push(value);
     if (
@@ -85,7 +78,7 @@ function read(text, extra) {
         const [, name, status] =
           line.replace(/<[^>]*>/g, "").match(/^([^:]+):(.+)$/) ?? [];
         if (name)
-          rows.push({ kind: "trail", name: tidy(name), open: wording(status) });
+          rows.push({ kind: "trail", name: tidy(name), ...told(status) });
       }
     }
     if (sameDay && /-element/.test(key) && !key.startsWith("xcountry"))
@@ -97,7 +90,7 @@ function read(text, extra) {
       if (!title) continue;
       const label = tidy(title.textContent);
       for (const name of pairs.get(label) ?? [label])
-        rows.push({ kind: "trail", name, open: wording(status.textContent) });
+        rows.push({ kind: "trail", name, ...told(status.textContent) });
     }
     for (const row of page.querySelectorAll(".groomTable tr")) {
       const title = row.querySelector(".run-name");

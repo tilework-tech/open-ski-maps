@@ -20,6 +20,7 @@ import {
   readStatus,
   tidy,
 } from "./read.mjs";
+import { statusIn } from "./status.mjs";
 
 /** A report older than this says nothing about today, unless its source is stricter. */
 const OLDEST_REPORT_DAYS = 2;
@@ -48,6 +49,14 @@ export async function gather({ url, also = {}, invited = false }, get) {
     ),
   );
   return { text, extra: Object.fromEntries(others.flat()) };
+}
+
+/** The words that no reader knows, as [words, rows], the most frequent first. */
+function unknownWords(rows) {
+  const counts = new Map();
+  for (const { said } of rows)
+    if (said) counts.set(said, (counts.get(said) ?? 0) + 1);
+  return [...counts].sort((a, b) => b[1] - a[1]);
 }
 
 /**
@@ -81,10 +90,15 @@ export function convert({ text, extra }, source, pack, now) {
     open: typeof row.open === "boolean" ? row.open : null,
     closes: closingTime(hours, today) ?? undefined,
   }));
-  if (!rows.some((row) => row.open !== null))
-    throw new Error("No status on the page");
+  const unknown = unknownWords(rows);
+  if (rows.every((row) => statusIn(row) === "unknown"))
+    throw new Error(
+      "No status on the page" +
+        (unknown.length ? `, only "${unknown[0][0]}"` : ""),
+    );
   const {
     status,
+    states,
     parkCounts,
     waits,
     closes,
@@ -96,7 +110,7 @@ export function convert({ text, extra }, source, pack, now) {
   const found = rows.length - unmatched.length,
     named = [...pack.lifts, ...pack.trails].filter((f) => f.name && !f.retired);
   if (
-    !status.size ||
+    !(status.size || states.size) ||
     (found < rows.length * LEAST_MATCHED &&
       matched < named.length * LEAST_MATCHED)
   )
@@ -148,6 +162,9 @@ export function convert({ text, extra }, source, pack, now) {
       unreportedTrails: trails
         .filter((f) => !status.has(f.id))
         .map((f) => f.id),
+      // Scheduled, on hold or partly open. Those lifts are not in `lifts`, and those
+      // trails are in `unreportedTrails`, for maps that do not know this field.
+      states: states.size ? Object.fromEntries(states) : undefined,
       // A report without one groomed run may be one that leaves grooming out.
       groomedTrails: groomed.size
         ? trails.filter((f) => groomed.has(f.id)).map((f) => f.id)
@@ -157,8 +174,9 @@ export function convert({ text, extra }, source, pack, now) {
     },
     snow: readSnow(text, source, extra) ?? undefined,
   };
+  const isKnown = (f) => status.has(f.id) || states.has(f.id);
   const count = (features) => ({
-    reported: features.filter((f) => status.has(f.id)).length,
+    reported: features.filter(isKnown).length,
     open: features.filter((f) => status.get(f.id)).length,
     mapped: features.length,
   });
@@ -171,10 +189,11 @@ export function convert({ text, extra }, source, pack, now) {
     acres: file.today.openAcres ?? null,
     unmatched,
     conflicts,
+    unknown,
     unreported: [
       ...new Set(
         [...lifts, ...trails]
-          .filter((f) => f.name && !status.has(f.id))
+          .filter((f) => f.name && !isKnown(f))
           .map((f) => f.name),
       ),
     ],

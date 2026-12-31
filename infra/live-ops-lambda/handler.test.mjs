@@ -300,6 +300,22 @@ test('the summary counts what each resort reported, and estimates acres that it 
   expect(visits).toBe(1)
 })
 
+test('a lift on hold and a partly open run keep their state, and are never counted as open', async () => {
+  page = {
+    body: `<table><tr><td>Summit</td><td>On hold</td></tr><tr><td>Easy Way</td><td>Open</td></tr>
+      <tr><td>Upper Steep</td><td>Open</td></tr><tr><td>Lower Steep</td><td>Closed</td></tr></table>`,
+  }
+  const { today } = (await ask()).body
+  expect(today.states).toEqual({ 1: 'hold', 11: 'partial' })
+  expect(today.lifts).toEqual({})
+  expect(today.unreportedTrails).toEqual(['11'])
+  expect((await rows()).example).toMatchObject({ trailsOpen: 1, trailsTotal: 2, liftsOpen: 0, liftsTotal: 1, acresOpen: 100 })
+  // The next day the map can still show it.
+  at('2026-12-29T17:00:00Z')
+  const { previousDay } = (await ask()).body
+  expect(previousDay.snapshots[0].states).toEqual({ 1: 'hold', 11: 'partial' })
+})
+
 test('ground that two open runs share is estimated once', async () => {
   page = { body: '<table><tr><td>Easy Way</td><td>Open</td></tr><tr><td>Steep</td><td>Open</td></tr></table>' }
   await ask()

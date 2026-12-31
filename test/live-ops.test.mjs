@@ -249,7 +249,6 @@ test("a plan or a denial is not a status", () => {
     "Will be open Dec 30",
     "Reopening, closed today",
     "Open tomorrow",
-    "Scheduled to be open",
     "Pas ouverte",
     "Ouverte bientôt",
     "Not closed",
@@ -259,7 +258,7 @@ test("a plan or a denial is not a status", () => {
         `<table id="lifts"><tr><td>Summit</td><td class="open">${words}</td></tr></table>`,
         table,
       ),
-      [{ kind: "lift", name: "Summit", open: null }],
+      [{ kind: "lift", name: "Summit", open: null, said: words }],
       words,
     );
 });
@@ -410,11 +409,10 @@ test("the Vail feed gives status, grooming and snow", () => {
     FR.TerrainStatusFeed = FR.TerrainStatusFeed || {};</script>`;
   const stowe = sources.find((s) => s.slug === "stowe");
   assert.deepEqual(readStatus(page, stowe), [
-    // On hold and scheduled are not a status.
     { kind: "lift", name: "Lift 0", open: false },
     { kind: "lift", name: "Lift 1", open: true },
-    { kind: "lift", name: "Lift 2", open: null },
-    { kind: "lift", name: "Lift 3", open: null },
+    { kind: "lift", name: "Lift 2", open: null, state: "hold" },
+    { kind: "lift", name: "Lift 3", open: null, state: "scheduled" },
     { kind: "trail", name: "Alpha", open: true, groomed: true },
     { kind: "trail", name: "Bravo", open: false, groomed: false },
   ]);
@@ -546,7 +544,7 @@ test("the Boyne feed gives status, grooming, snow and notes", () => {
   });
   const loon = sources.find((s) => s.slug === "loon");
   assert.deepEqual(readStatus(feed, loon), [
-    { kind: "lift", name: "Summit", open: null },
+    { kind: "lift", name: "Summit", open: null, state: "scheduled" },
     { kind: "trail", name: "Alpha", open: true, groomed: true },
   ]);
   assert.deepEqual(readSnow(feed, loon), {
@@ -643,7 +641,13 @@ test("the tables that Mt. Bachelor offers to programs are read as they are", () 
   const bachelor = sources.find((s) => s.slug === "mt-bachelor");
   assert.deepEqual(readStatus(trails, bachelor, { lifts }), [
     { kind: "trail", name: "Alpha", open: true, groomed: true },
-    { kind: "trail", name: "Bravo (upper)", open: null, groomed: false },
+    {
+      kind: "trail",
+      name: "Bravo (upper)",
+      open: null,
+      state: "scheduled",
+      groomed: false,
+    },
     { kind: "lift", name: "Summit", open: false },
   ]);
   assert.deepEqual(readSnow(trails, bachelor, { snow }), {
@@ -663,7 +667,7 @@ test("the Killington dashboard gives status and grooming", () => {
         trail("Bravo", "closed"),
     ),
     [
-      { kind: "lift", name: "Summit", open: null },
+      { kind: "lift", name: "Summit", open: null, state: "scheduled" },
       { kind: "trail", name: "Alpha", open: true, groomed: true },
       { kind: "trail", name: "Bravo", open: false, groomed: false },
     ],
@@ -703,8 +707,14 @@ test("Deer Valley distinguishes partial openings and both grooming shifts", () =
     ],
   });
   assert.deepEqual(readAs("deer-valley", feed), [
-    { kind: "lift", name: "Summit", open: null },
-    { kind: "trail", name: "Run 0", open: null, groomed: true },
+    { kind: "lift", name: "Summit", open: null, state: "hold" },
+    {
+      kind: "trail",
+      name: "Run 0",
+      open: null,
+      state: "partial",
+      groomed: true,
+    },
     { kind: "trail", name: "Run 1", open: true, groomed: true },
     { kind: "trail", name: "Run 2", open: true, groomed: false },
   ]);
@@ -781,7 +791,7 @@ test("Mammoth's feed gives status, grooming, a range of snow and a note", () => 
   });
   const mammoth = sources.find((s) => s.slug === "mammoth-mountain");
   assert.deepEqual(readStatus(feed, mammoth), [
-    { kind: "lift", name: "Summit", open: null },
+    { kind: "lift", name: "Summit", open: null, state: "scheduled" },
     { kind: "trail", name: "Alpha", open: true, groomed: true },
     { kind: "trail", name: "Bravo", open: false, groomed: false },
   ]);
@@ -809,7 +819,13 @@ test("Jackson Hole's file gives status and grooming, and snow only where it is m
   assert.deepEqual(readStatus(full, jackson), [
     { kind: "lift", name: "Tram", open: false },
     { kind: "trail", name: "Alpha", open: true, groomed: true },
-    { kind: "trail", name: "Bravo", open: null, groomed: false },
+    {
+      kind: "trail",
+      name: "Bravo",
+      open: null,
+      said: "Unknown",
+      groomed: false,
+    },
   ]);
   assert.deepEqual(readSnow(full, jackson), {
     baseDepth_cm: 99.1,
@@ -849,8 +865,7 @@ test("Sunshine Village's rows give status, grooming and hours, with no hours or 
       open: true,
       hours: "9:30am-4:30pm",
     },
-    // Standby is not a status.
-    { kind: "lift", name: "Bravo", open: null },
+    { kind: "lift", name: "Bravo", open: null, state: "hold" },
     { kind: "trail", name: "Charlie", open: true, groomed: true },
     { kind: "trail", name: "Delta", open: false, groomed: false },
     {
@@ -1666,10 +1681,16 @@ test("Mount Rose reads lift text and lazy trail icons without treating grooming 
     <div class="column"><span>Open</span></div></div></div>`,
     ),
     [
-      { kind: "lift", name: "Summit", open: null },
+      { kind: "lift", name: "Summit", open: null, state: "hold" },
       { kind: "trail", name: "Pines", open: true, groomed: false },
       { kind: "trail", name: "Ridge", open: false, groomed: false },
-      { kind: "trail", name: "Grove", open: null, groomed: true },
+      {
+        kind: "trail",
+        name: "Grove",
+        open: null,
+        said: "groomed-v2",
+        groomed: true,
+      },
       { kind: "trail", name: "Test Park", open: true, park: true },
     ],
   );
@@ -1689,9 +1710,15 @@ test("Mt. Spokane separates lift hours from status and reads the grooming column
     </table>`,
     ),
     [
-      { kind: "lift", name: "Summit", open: null },
+      { kind: "lift", name: "Summit", open: null, said: "9am to 4pm" },
       { kind: "lift", name: "Double", open: false },
-      { kind: "trail", name: "Ridge", open: null, groomed: true },
+      {
+        kind: "trail",
+        name: "Ridge",
+        open: null,
+        said: "Open EXPERTS ONLY",
+        groomed: true,
+      },
       { kind: "trail", name: "Ridge", open: null, groomed: false },
       { kind: "trail", name: "Glade", open: false, groomed: false },
       {
@@ -1731,7 +1758,7 @@ test("Meadows keeps alpine trails when the lift report fails and omits gates", (
     readAs("mt-hood-meadows", report, { lifts }).filter(
       (r) => r.kind === "lift",
     ),
-    [{ kind: "lift", name: "Chair", open: null }],
+    [{ kind: "lift", name: "Chair", open: null, state: "scheduled" }],
   );
 });
 
@@ -1947,7 +1974,7 @@ test("Mission Ridge's letters give open, closed and groomed runs, and parks apar
     [
       { kind: "lift", name: "Chair 1", open: true },
       { kind: "lift", name: "Chair 3", open: false },
-      { kind: "lift", name: "Chair 4", open: null },
+      { kind: "lift", name: "Chair 4", open: null, state: "hold" },
       { kind: "trail", name: "Alpha", open: true, groomed: false },
       { kind: "trail", name: "Bravo", open: false, groomed: false },
       { kind: "trail", name: "Charlie", open: true, groomed: true },
@@ -2226,7 +2253,7 @@ function shown(slug, html, { lifts = [], trails = [], timeZone }) {
   };
 }
 
-test("Grouse Mountain leaves lifts on standby and partly open runs unreported and keeps parks apart", () => {
+test("Grouse Mountain opens neither a lift on standby nor a partly open run, and keeps parks apart", () => {
   const row = (name, status, extra = "", note = "") =>
     `<li><span><span class='runs-blue'></span>
     ${name}${extra}</span><span><div class='note'>${note}</div></span>

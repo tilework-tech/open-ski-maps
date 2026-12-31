@@ -24,7 +24,7 @@ No open 1 m lidar covers this map. [NRCan MRDEM-30](https://open.canada.ca/data/
 
 ## Live status
 
-The status page marks each lift and run as open, closed or on standby. Standby is not a status.
+The status page marks each lift and run as open, closed or on standby. The map shows standby as on hold.
 
 ## Ski lines
 

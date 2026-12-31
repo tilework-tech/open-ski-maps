@@ -1,7 +1,9 @@
 // Joins the names in a report to the features of a map. It prefers no status
 // over a wrong one. A name matches in full, or without its generic words when
 // one feature fits. Spelling differences need an alias that a person checked.
+import { joined, statusIn } from "./status.mjs";
 
+const isKnown = (status) => status !== "unknown";
 const ARTICLES = /^(?:the|la|le|les|l|a) /;
 const GENERIC = {
   lift: new Set(
@@ -115,16 +117,18 @@ function namesOf(features) {
 
 /**
  * Finds the feature for each row. Returns `status`, a map from feature ID to
- * whether it is open, and `groomed`, the IDs of groomed runs, with the names that
- * found no feature and those whose rows disagree. `aliases` maps a name in the report to a name on the map, or to
- * null for something that the map leaves out on purpose.
+ * whether it is open, `states`, a map from the ID of any other feature to
+ * "scheduled", "hold" or "partial", and `groomed`, the IDs of groomed runs, with
+ * the names that found no feature and those whose rows disagree. `aliases` maps a
+ * name in the report to a name on the map, or to null for something that the map
+ * leaves out on purpose.
  */
 export function matchFeatures(rows, { lifts, trails }, aliases = {}) {
   const names = { lift: namesOf(lifts), trail: namesOf(trails) };
   const known = new Map(
     Object.entries(aliases).map(([from, to]) => [plain(from), to]),
   );
-  const joined = (name) => plain(name).replaceAll(" ", "");
+  const unspaced = (name) => plain(name).replaceAll(" ", "");
   const exactly = (name, kind) => names[kind].get(plain(name));
   function loosely(name, kind) {
     const heart = core(name, kind),
@@ -138,7 +142,7 @@ export function matchFeatures(rows, { lifts, trails }, aliases = {}) {
       return found.length === 1 ? found[0][1] : undefined;
     };
     return (
-      only((other) => joined(other) === joined(name)) ??
+      only((other) => unspaced(other) === unspaced(name)) ??
       only((other) => ordered(other) === ordered(name)) ??
       // One of the two leaves out its number. Two different numbers never match.
       only((_, other) => {
@@ -166,8 +170,13 @@ export function matchFeatures(rows, { lifts, trails }, aliases = {}) {
 
   const claims = new Map(),
     sections = new Map(),
-    unmatched = [];
+    unmatched = [],
+    isLift = new Set(lifts.map((f) => f.id));
   const claim = (features, row, name) => {
+    // "Upper Bear", or "East Bear" when a person joined it to Bear.
+    const part =
+      !!sectionOf(row.name).section ||
+      (name !== row.name && plain(row.name).includes(plain(name)));
     for (const feature of features) {
       const exact = plain(feature.name) === plain(name);
       // Alpine and park rows can share a name and disagree on opening.
@@ -178,7 +187,7 @@ export function matchFeatures(rows, { lifts, trails }, aliases = {}) {
         continue;
       claims.set(feature.id, [
         ...(claims.get(feature.id) ?? []),
-        { ...row, exact },
+        { ...row, exact, part },
       ]);
     }
   };
@@ -196,7 +205,8 @@ export function matchFeatures(rows, { lifts, trails }, aliases = {}) {
       sections.set(whole, [...(sections.get(whole) ?? []), { section, row }]);
     else unmatched.push(row.name);
   }
-  // A run that the map keeps whole has a status when all its sections share one.
+  // A run that the map keeps whole has the status that all its sections share. When
+  // only some of them are open, it is partly open.
   for (const [whole, parts] of sections) {
     const features = find(whole, ["trail"]),
       rows = parts.map((part) => part.row);
@@ -205,16 +215,26 @@ export function matchFeatures(rows, { lifts, trails }, aliases = {}) {
       const other = sectionOf(name);
       return other.section && other.whole === whole;
     });
-    const shared =
+    const answer = joined(rows),
+      bySection = [...Map.groupBy(parts, (part) => part.section).values()];
+    // Two rows of one section that disagree say nothing about the run.
+    const isSure = bySection.every(
+      (same) =>
+        new Set(same.map(({ row }) => statusIn(row)).filter(isKnown)).size < 2,
+    );
+    if (
+      features &&
       !isSplit &&
-      new Set(parts.map((part) => part.section)).size > 1 &&
-      rows.every((row) => row.open !== null && row.open === rows[0].open);
-    if (features && shared && !features.some(({ id }) => claims.has(id)))
+      isSure &&
+      bySection.length > 1 &&
+      isKnown(statusIn(answer)) &&
+      !features.some(({ id }) => claims.has(id))
+    )
       claim(
         features,
         {
           name: whole,
-          open: rows[0].open,
+          ...answer,
           groomed: rows.every((row) => row.groomed),
         },
         whole,
@@ -222,6 +242,7 @@ export function matchFeatures(rows, { lifts, trails }, aliases = {}) {
     else unmatched.push(...rows.map((row) => row.name));
   }
   const status = new Map(),
+    states = new Map(),
     parkCounts = new Map(),
     waits = new Map(),
     closes = new Map(),
@@ -237,13 +258,16 @@ export function matchFeatures(rows, { lifts, trails }, aliases = {}) {
     // A row without a clear status says nothing, so it cannot disagree with another
     // row of the same name. Two names may be two lifts, and then both must be clear.
     const isOne = new Set(found.map((row) => plain(row.name))).size === 1;
-    if (!isOne && found.some((row) => row.open === null)) continue;
-    const answers = new Set(
-      found.map((row) => row.open).filter((open) => open !== null),
-    );
+    const isParts = !isOne && !isLift.has(id) && found.some((row) => row.part);
+    const answers = new Set((isParts ? [joined(found)] : found).map(statusIn)),
+      isUnsure = answers.delete("unknown");
+    if (!isOne && isUnsure) continue;
     if (answers.size > 1) conflicts.add(found[0].name);
     else if (answers.size) {
-      status.set(id, [...answers][0]);
+      const [answer] = answers;
+      if (answer === "open" || answer === "closed")
+        status.set(id, answer === "open");
+      else states.set(id, answer);
       // Duplicate rows may describe separate sections. Never add them up.
       if (found.length === 1 && found[0].counts) {
         const entries = Object.entries(found[0].counts)
@@ -276,6 +300,7 @@ export function matchFeatures(rows, { lifts, trails }, aliases = {}) {
   }
   return {
     status,
+    states,
     parkCounts,
     waits,
     closes,

@@ -113,6 +113,100 @@ test("what a report leaves out is drawn as closed, on the days that have a repor
   );
   assert.deepEqual(shut(true), ["cabin", "t1", "t3"]);
 });
+test("a state is reported and drawn as closed, and nothing about it looks open", () => {
+  const { ops, find, use } = open({ operations: undefined });
+  const { today } = live();
+  const states = { bubble: "scheduled", old: "hold", t2: "partial" };
+  use(live({ today: { ...today, unreportedTrails: ["b2", "t2"], states } }));
+  for (const [id, state] of Object.entries(states)) {
+    const f = find(id);
+    assert.equal(ops.state(f, false), state, id);
+    assert.equal(ops.reported(f, false), true, id);
+    assert.equal(ops.closed(f, false), true, id);
+    assert.equal(ops.running(f, false), false, id);
+    assert.equal(ops.visible(f, false, false), false, id);
+  }
+  for (const id of ["cabin", "tram", "t1", "t4", "b2"])
+    assert.equal(ops.state(find(id), false), null, id);
+  assert.equal(ops.closed(find("cabin"), false), false);
+});
+test("a state never opens anything, whatever else the report says about it", () => {
+  const { ops, find, use } = open({ operations: undefined });
+  const lifts = { cabin: { open: true, wait_min: 5, closes: "16:00" } };
+  const states = { cabin: "hold", t2: "partial" };
+  use(
+    live({
+      today: { lifts, closedTrails: [], unreportedTrails: [], states },
+    }),
+  );
+  for (const id of ["cabin", "t2"]) {
+    assert.equal(ops.closed(find(id), false), true, id);
+    assert.equal(ops.state(find(id), false), states[id]);
+  }
+  assert.equal(ops.wait(find("cabin"), false), null);
+  assert.equal(ops.closes(find("cabin"), false), null);
+});
+test("a park can be on hold", () => {
+  const raw = resort({ operations: undefined });
+  raw.trails.features.find((f) => f.id === "t2").park = true;
+  const pack = createPack(raw),
+    { day } = conditions(pack.mountain),
+    park = pack.find("t2");
+  const { today } = live();
+  const unreported = { ...today, unreportedTrails: ["t2"] };
+  pack.ops.use(live({ today: unreported }), now, day);
+  assert.equal(pack.ops.reported(park, false), false);
+  pack.ops.use(
+    live({ today: { ...unreported, states: { t2: "hold" } } }),
+    now,
+    day,
+  );
+  assert.equal(pack.ops.reported(park, false), true);
+  assert.equal(pack.ops.closed(park, false), true);
+  assert.equal(pack.ops.state(park, false), "hold");
+});
+test("a status that was saved before states existed, or has strange ones, still counts", () => {
+  const { ops, find, use } = open({ operations: undefined });
+  const { today } = live();
+  for (const states of [
+    undefined,
+    null,
+    "hold",
+    ["hold"],
+    { bubble: "open", b2: "<b>hold</b>", old: 3, tram: "constructor" },
+  ]) {
+    assert.equal(use(live({ today: { ...today, states } })), true);
+    assert.equal(ops.state(find("tram"), false), null);
+    for (const id of ["bubble", "b2", "old"]) {
+      assert.equal(ops.state(find(id), false), null);
+      assert.equal(ops.reported(find(id), false), false);
+      assert.equal(ops.closed(find(id), false), true);
+    }
+    assert.equal(ops.closed(find("cabin"), false), false);
+  }
+});
+test("the day before has states of its own", () => {
+  const { ops, find, use } = open({ operations: undefined });
+  use(
+    live({
+      previousDay: {
+        date: "2026-12-26",
+        snapshots: [
+          {
+            at: "2026-12-26T17:30:00Z",
+            lifts: {},
+            closedTrails: [],
+            unreportedTrails: ["t2"],
+            states: { bubble: "hold", t2: "partial" },
+          },
+        ],
+      },
+    }),
+  );
+  assert.equal(ops.state(find("bubble"), true), "hold");
+  assert.equal(ops.state(find("t2"), true), "partial");
+  assert.equal(ops.state(find("bubble"), false), null);
+});
 test("open acres are shown only as a number that could be real", () => {
   const { ops, use } = open({ operations: undefined });
   const acres = (change) => {

@@ -23,6 +23,12 @@ const placeType = {
   patrol: "Patrol",
   viewpoint: "Viewpoint",
 };
+/** Why something is drawn as closed when nobody said that it is closed. */
+const waitings = {
+  scheduled: "Scheduled to open",
+  hold: "On hold",
+  partial: "Partly open",
+};
 const title = (f) =>
   f.name ||
   (f.kind === "cut"
@@ -685,11 +691,12 @@ export function inspection({
       const told = ops.reported(f, state.previous),
         // Somebody said that it is closed, today or until further notice.
         sure = told || f.retired || f.outOfService;
+      const waiting = waitings[ops.state(f, state.previous)];
       const text = f.retired
         ? "Retired · Historical animation"
         : told
           ? shut
-            ? "Closed"
+            ? (waiting ?? "Closed")
             : running({
                 wait: ops.wait(f, state.previous),
                 closes: ops.closes(f, state.previous),
@@ -711,7 +718,11 @@ export function inspection({
         if (f.type === "trail" && (!state.layers.trails || !drawn(f, state))) {
           const revealLine = node(
             "button",
-            !shut ? "Show trails" : sure ? "Show closed runs" : "Show this run",
+            !shut
+              ? "Show trails"
+              : sure && !waiting
+                ? "Show closed runs"
+                : "Show this run",
           );
           revealLine.onclick = () => {
             reveal(shut);
@@ -933,11 +944,13 @@ export function inspection({
           "span",
           kind(f) +
             (["trail", "lift"].includes(f.type) && ops.closed(f, state.previous)
-              ? f.retired
-                ? " · Retired"
-                : f.outOfService || ops.reported(f, state.previous)
-                  ? " · Closed"
-                  : " · Not reported"
+              ? " · " +
+                (f.retired
+                  ? "Retired"
+                  : (waitings[ops.state(f, state.previous)] ??
+                    (f.outOfService || ops.reported(f, state.previous)
+                      ? "Closed"
+                      : "Not reported")))
               : ""),
         ),
       );

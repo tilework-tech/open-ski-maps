@@ -1680,6 +1680,21 @@ test("the night report counts only the lit runs that are open that day", async (
     });
   });
   assert.match(await report(), /no lit trail is reported open/i);
+  // A run that is partly open is not closed.
+  await ui.page.evaluate(() =>
+    map.operations({
+      fetchedAt: new Date().toISOString(),
+      source: "Testberg",
+      today: {
+        lifts: {},
+        closedTrails: ["t2"],
+        unreportedTrails: ["t4"],
+        states: { t4: "partial" },
+      },
+    }),
+  );
+  assert.match(await report(), /no lit trail is reported open/i);
+  assert.doesNotMatch(await report(), /closed/i);
   assert.deepEqual(ui.errors, []);
 });
 
@@ -2322,6 +2337,85 @@ for (const size of ["desktop", "phone"])
       // Nor on the day before.
       await ui.page.evaluate(() => map.set({ previous: true }));
       assert.doesNotMatch(await select("bubble"), /closes|wait/i);
+      assert.deepEqual(ui.errors, []);
+    },
+  );
+
+for (const size of ["desktop", "phone"])
+  test(
+    "a card on a " + size + " says what is scheduled, on hold or partly open",
+    async (t) => {
+      const ui = await openPage(t, sizes[size]),
+        card = ui.$("#feature"),
+        select = async (id) => {
+          await ui.page.evaluate((id) => map.select(id), id);
+          return (await card.innerText()).replace(/\s+/g, " ");
+        };
+      await ui.page.evaluate(async () => {
+        window.map = mountSkiMap(
+          document.querySelector("#host"),
+          resort({ operations: undefined }),
+        );
+        await map.ready;
+        map.operations({
+          fetchedAt: new Date().toISOString(),
+          source: "Testberg",
+          today: {
+            lifts: { cabin: { open: true }, tram: { open: false } },
+            closedTrails: ["t2"],
+            unreportedTrails: ["t1", "t3"],
+            states: { bubble: "scheduled", old: "hold", t3: "partial" },
+          },
+        });
+      });
+      const { width } = ui.page.viewportSize(),
+        colorOf = (line) => line.evaluate((e) => getComputedStyle(e).color);
+      await select("tram");
+      const closed = await colorOf(card.locator("em"));
+      for (const [id, words] of [
+        ["bubble", "Scheduled to open"],
+        ["old", "On hold"],
+        ["t3", "Partly open"],
+      ]) {
+        const text = await select(id);
+        assert.match(text, new RegExp(words), id);
+        assert.doesNotMatch(text, /status not reported|closed/i, id);
+        // It looks like what is closed.
+        const line = card.locator("em");
+        assert.equal(await line.innerText(), words);
+        assert.equal(await colorOf(line), closed);
+        const box = await card.boundingBox();
+        assert.ok(
+          box.x >= 0 && box.x + box.width <= width,
+          JSON.stringify(box),
+        );
+        if (proof)
+          await ui.page.screenshot({
+            path: `${proof}/state-${id}-${size}.png`,
+          });
+      }
+      // What is closed or missing keeps its words.
+      assert.match(await select("tram"), /Closed/);
+      assert.match(await select("t1"), /Status not reported/);
+      assert.match(await select("cabin"), /Open/);
+      // Nobody closed it, so the button does not say so.
+      assert.match(await select("t3"), /Show this run/);
+      assert.match(await select("t2"), /Show closed runs/);
+      // The numbers count neither as open, and call neither of them missing.
+      const panel = (await ui.$("#conditions").textContent()).replace(
+        /\s+/g,
+        " ",
+      );
+      assert.match(panel, /3 ?\/ ?5 trails open/i);
+      assert.match(panel, /1 ?\/ ?4 lifts open/i);
+      assert.match(panel, /not reported.*1 trail, 3 lifts/i);
+      // Search says the same.
+      await ui.click("Find");
+      const results = ui.$("#results");
+      await ui.page.getByRole("searchbox").fill("orange");
+      assert.match(await results.innerText(), /Scheduled to open/);
+      await ui.page.getByRole("searchbox").fill("middle");
+      assert.match(await results.innerText(), /Partly open/);
       assert.deepEqual(ui.errors, []);
     },
   );
@@ -4041,7 +4135,7 @@ for (const size of ["desktop", "phone"]) {
     assert.match(await legend(ui), /faint = not marked as groomed/i);
     assert.doesNotMatch(await legend(ui), /faded/i);
     await report({ groomedTrails: ["t3"], closedTrails: ["t3"] });
-    assert.match(await legend(ui), /faded = closed/i);
+    assert.match(await legend(ui), /faded = not fully open/i);
 
     // Static map data about a closed run leaves nothing to find either.
     await report({ closedTrails: ["t2"] });

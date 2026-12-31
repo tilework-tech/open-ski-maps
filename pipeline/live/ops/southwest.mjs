@@ -1,15 +1,24 @@
 // Resorts in New Mexico and Arizona. sources.mjs describes the fields.
 import { between } from "./hours.mjs";
-import { word } from "./platforms.mjs";
-import { centimetres, onPage, readStatus, snowfall, tidy } from "./read.mjs";
+import { mountainCapital } from "./platforms.mjs";
+import {
+  centimetres,
+  onPage,
+  picture,
+  readStatus,
+  snowfall,
+  suffix,
+  tidy,
+} from "./read.mjs";
+import { joined, statusOf, told } from "./status.mjs";
 
 const inches = ({ base, fresh }) =>
   snowfall({ base: centimetres(base, "in"), fresh: centimetres(fresh, "in") });
 
 const sameName = (name) => name.replaceAll("’", "'").toLowerCase();
 /**
- * Joins the sections of runs that the map draws whole. A run has a status only
- * when all its sections in the report share one, and is groomed only when all are.
+ * Joins the sections of runs that the map draws whole. A run is partly open when
+ * only some of its sections in the report are, and groomed only when all are.
  * `sections` lists the names in the report by the name on the map.
  */
 function joinSections(rows, sections) {
@@ -25,11 +34,10 @@ function joinSections(rows, sections) {
     ...Object.keys(sections).flatMap((name) => {
       const parts = rows.filter((row) => nameOf(row) === name);
       if (!parts.length) return [];
-      const [{ open }] = parts;
       return {
         kind: "trail",
         name,
-        open: parts.every((row) => row.open === open) ? open : null,
+        ...joined(parts),
         groomed: parts.every((row) => row.groomed),
       };
     }),
@@ -56,7 +64,7 @@ const santaFeRows = (json, kind, closed) =>
   JSON.parse(json).docs.map((row) => ({
     kind,
     name: row.name,
-    open: closed ? false : word(row.status),
+    ...told(closed ? "closed" : row.status),
     ...between(row.openTime, row.closeTime),
     ...(row.difficulty === "Terrain Park" && { park: true }),
   }));
@@ -78,12 +86,12 @@ const resorts = [
         ...lifts.map(({ name, status }) => ({
           kind: "lift",
           name,
-          open: word(status),
+          ...told(status),
         })),
         ...slopes.map(({ name, open, difficulty, conditions }) => ({
           kind: "trail",
           name,
-          open,
+          ...told(open),
           groomed: /^grooming-(morning|night)$/.test(conditions),
           ...(/^terrain-park/.test(difficulty) && { park: true }),
         })),
@@ -105,8 +113,7 @@ const resorts = [
         kind: "lift",
         rows: ".lift-report tr",
         name: "td",
-        open: ".status-open",
-        closed: ".status-closed",
+        status: suffix("status-"),
         hours: (row) =>
           row.textContent
             .match(/closes at [\d:]+ [ap]m/i)?.[0]
@@ -116,8 +123,7 @@ const resorts = [
         kind: "trail",
         rows: ".trail-report tr",
         name: "td",
-        open: ".status-open",
-        closed: ".status-closed",
+        status: suffix("status-"),
         groomed: /(?<!not )\bgroomed$/i,
       },
     ],
@@ -137,7 +143,7 @@ const resorts = [
     read(text, { trails, conditions }) {
       const { mountainStatus } = conditions ? JSON.parse(conditions) : {};
       const closed = /\bclosed\b/i.test(mountainStatus);
-      if (!closed && word(mountainStatus) !== true)
+      if (!closed && statusOf(mountainStatus) !== "open")
         throw new Error("Ski Santa Fe did not say if it is open");
       return [
         ...santaFeRows(text, "lift", closed),
@@ -186,7 +192,7 @@ const resorts = [
               const [name, status] = [...row.querySelectorAll("td")].map((td) =>
                 tidy(td.textContent),
               );
-              return { kind: kind.toLowerCase(), name, open: word(status) };
+              return { kind: kind.toLowerCase(), name, ...told(status) };
             });
           },
         );
@@ -209,16 +215,14 @@ const resorts = [
         kind: "lift",
         rows: 'li[class*="m-lift-status-"]',
         name: "h3",
-        open: ".m-status-open",
-        closed: ".m-status-closed",
+        status: mountainCapital,
         hours: ".has-m-h-small-font-size:not(.m-status)",
       },
       {
         kind: "trail",
         rows: "li.m-filter-target.m-filter-status",
         name: "h4",
-        open: ".m-status-open",
-        closed: ".m-status-closed",
+        status: mountainCapital,
         groomed: ".m-filter-value-groomed",
       },
       {
@@ -226,8 +230,7 @@ const resorts = [
         park: true,
         rows: 'li[class*="m-terrain-status-"]',
         name: "h3",
-        open: ".m-status-open",
-        closed: ".m-status-closed",
+        status: mountainCapital,
       },
     ],
     snow: { base: "Base Depth", fresh: "24 Hr", before: true },
@@ -252,15 +255,13 @@ const resorts = [
         kind: "lift",
         rows: ".liftsrow",
         name: "h4",
-        open: 'img[src*="/open_check."]',
-        closed: 'img[src*="/closed_x."]',
+        status: picture('img[src*="/open"], img[src*="/closed"]'),
       },
       {
         kind: "trail",
         rows: ".trailsrow",
         name: "h4",
-        open: 'img[src*="/open_check."]',
-        closed: 'img[src*="/closed_x."]',
+        status: picture('img[src*="/open"], img[src*="/closed"]'),
         groomed: 'img[src*="/snow_groomer."]',
       },
     ],

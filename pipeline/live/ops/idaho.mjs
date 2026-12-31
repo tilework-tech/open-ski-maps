@@ -1,7 +1,7 @@
 // Reports of ski areas in Idaho. See sources.mjs for the fields.
-import { word } from "./platforms.mjs";
 import { reportDate } from "./dates.mjs";
-import { onPage, plainText, readSnow, tidy } from "./read.mjs";
+import { attribute, onPage, plainText, readSnow, tidy } from "./read.mjs";
+import { told } from "./status.mjs";
 
 /** Whether snow with its own date is at least as new as the report. */
 const isAsNew = (snow, report) => {
@@ -74,7 +74,7 @@ export const idaho = [
               {
                 kind: "lift",
                 name: lift.title,
-                open: word(lift.openingStatus),
+                ...told(lift.openingStatus),
               },
             ]),
         ...lift.trails
@@ -83,7 +83,7 @@ export const idaho = [
             kind: "trail",
             name: run.title,
             ...(run.trailType === "SNOWPARK" && { park: true }),
-            open: word(run.openingStatus),
+            ...told(run.openingStatus),
             // "H48" was groomed the day before.
             groomed: /^(?:MORNING|EVENING)_GROOMED$/.test(run.groomingStatus),
           })),
@@ -136,7 +136,7 @@ export const idaho = [
               kind: list === "lift" ? "lift" : "trail",
               name: tidy(name.textContent),
               ...(list === "park" && { park: true }),
-              open: word(said("Status")),
+              ...told(said("Status")),
               ...(list === "lift" && { hours: said("Operating Hours") }),
               ...(list !== "lift" && {
                 groomed: said("Condition") === "Groomed",
@@ -147,7 +147,7 @@ export const idaho = [
       ),
     aliases: {
       "Waltz (Easy Way Down)": "Waltz",
-      // The map has a blue and a green part under one name, so both must agree.
+      // The map has a blue and a green part under one name, so one of them alone makes it partly open.
       "Wildwood Way Blue": "Wildwood Way",
       "Wildwood Way Green": "Wildwood Way",
     },
@@ -174,15 +174,13 @@ export const idaho = [
         kind: "lift",
         rows: ".status-list__head",
         name: ".status-list__name",
-        open: '.status-badge[data-status="open"]',
-        closed: '.status-badge[data-status="closed"]',
+        status: attribute(".status-badge", "data-status"),
       },
       {
         kind: "trail",
         rows: ".status-list__row",
         name: ".status-list__row-name",
-        open: '.status-badge[data-status="open"]',
-        closed: '.status-badge[data-status="closed"]',
+        status: attribute(".status-badge", "data-status"),
         groomed: ".groomed-tag",
         park: /terrain park$/i,
       },

@@ -8,7 +8,7 @@
 - The [Capilano Watershed](https://www.openstreetmap.org/relation/13691312) west of the resort is closed to the public. The [Grouse Mountain Regional Park plan](https://metrovancouver.org/services/regional-parks/Documents/grouse-mountain-regional-park-management-plan-2018.pdf) says that it is closed to protect drinking water. Its outline in [ski-line-exclusions.json](ski-line-exclusions.json) keeps computed ski lines out. Mapped tracks that lie at least half inside carry a label. The [Snowshoe Grind](https://www.openstreetmap.org/way/39996490), a public trail along the edge, does not. The hike zones and one cut-back line still cover the watershed, and a note on the map says so.
 - A separate search found no mapped ski area gate. The computed ski lines have no field verification and imply no right of access. No ski line crosses mapped quarry, landfill, industrial or military land.
 - NRCan HRDEM 1 m lidar (Lower Mainland 2016) covers 34% of the map. NRCan MRDEM-30, a 30 m ground model, fills the rest, so the map shows no cliff flags and the pitch of the upper runs is smoother than the ground. See [data licences](../DATA.md).
-- The report gives no date. Lifts on standby have no status, and neither has a run with a note such as “To Midstation”, because only a part is meant. It lists Blazes and Upper Blazes, and Side Cut and Lower Side Cut, where the map has one name, so both must agree.
+- The report gives no date. Lifts on standby count as on hold. An open run with a note such as “To Midstation” is partly open, because only a part is meant. It lists Blazes and Upper Blazes, and Side Cut and Lower Side Cut, where the map has one name, so the run is partly open when only one of the two is.
 
 ## Ski lines
 

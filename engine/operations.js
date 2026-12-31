@@ -1,7 +1,8 @@
 // Open, closed, groomed and waiting, from a live report. A pack may also hold a
 // status of its own. A sample is none: only what somebody reported is shown,
 // and a feature that nobody reported on has no status. On a day with a report,
-// such a feature is drawn as closed, because nobody said that it is open.
+// such a feature is drawn as closed, because nobody said that it is open. So is
+// one that is scheduled, on hold or partly open.
 
 import legacy from "../assets/grooming.json" with { type: "json" };
 import { pathKey } from "./grooming-key.js";
@@ -21,6 +22,8 @@ const DAY = 24 * HOUR;
 const DEEPEST = 500;
 /** No ski area is larger than this, in acres. */
 const LARGEST = 50000;
+/** What a report can say about a lift or a run besides open and closed. */
+const STATES = new Set(["scheduled", "hold", "partial"]);
 
 const link = (url) => (/^https?:\/\//i.test(url ?? "") ? url : "");
 const isObject = (value) =>
@@ -68,6 +71,12 @@ function report(day, complete = false) {
     unreported = new Set(day.unreportedTrails);
   return {
     lifts: day.lifts,
+    // Older reports have none.
+    states: new Map(
+      Object.entries(isObject(day.states) ? day.states : {}).filter(
+        ([, state]) => STATES.has(state),
+      ),
+    ),
     closed,
     openParks: new Set(Array.isArray(day.openParks) ? day.openParks : []),
     parkCounts: isObject(day.parkCounts) ? day.parkCounts : {},
@@ -154,9 +163,12 @@ export function operations(packed) {
     const { past } = data;
     return past.findLast((r) => !(r.at > moment)) ?? past[0] ?? null;
   }
+  /** "scheduled", "hold" or "partial", or null for any other status or none. */
+  const state = (f, previous) => day(previous)?.states.get(f.id) ?? null;
   function reported(f, previous) {
     const now = day(previous);
     if (!now) return false;
+    if (now.states.has(f.id)) return true;
     // An omitted ID can mean the park was mapped after this report.
     if (f.park)
       return (
@@ -165,11 +177,11 @@ export function operations(packed) {
     return f.type === "lift" ? Object.hasOwn(now.lifts, f.id) : now.tells(f.id);
   }
   /**
-   * Whether a feature is drawn as closed. Ask `reported` as well before saying
-   * that somebody closed it.
+   * Whether a feature is drawn as closed. Ask `reported` and `state` as well
+   * before saying that somebody closed it.
    */
   function closed(f, previous) {
-    if (f.retired) return true;
+    if (f.retired || state(f, previous)) return true;
     const now = day(previous);
     if (!reported(f, previous)) return !!now || !!f.outOfService;
     return f.type === "lift" ? !now.lifts[f.id].open : now.closed.has(f.id);
@@ -226,7 +238,11 @@ export function operations(packed) {
     if (list?.has(f.id)) return "reported";
     if (f.area || f.glade) return null;
     // A run without a status may be on the list under a name nobody matched.
-    if (list?.size) return reported(f, previous) ? "unlisted" : "unknown";
+    // One section of a partly open run may be groomed without the rest.
+    if (list?.size)
+      return reported(f, previous) && state(f, previous) !== "partial"
+        ? "unlisted"
+        : "unknown";
     return groomedPath(f, previous) ? "typical" : "unknown";
   }
   return {
@@ -291,6 +307,7 @@ export function operations(packed) {
     running: (f, previous) => !closed(f, previous) && !unrecorded(f, previous),
     /** Whether the source says anything about a feature that day. */
     reported,
+    state,
     /** Recorded park totals or counts by type. Missing fields are unknown. */
     parkCounts(f, previous) {
       if (!f.park || !reported(f, previous)) return null;

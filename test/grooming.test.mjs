@@ -285,6 +285,14 @@ test("grooming comes from a report first, then from static map data, and is neve
     t5: "reported",
   });
   assert.deepEqual(all(true), usual);
+  // One section of a partly open run may be groomed, which the list cannot say.
+  report({
+    groomedTrails: ["t1"],
+    unreportedTrails: ["t2", "t4"],
+    states: { t2: "partial", t4: "scheduled" },
+  });
+  assert.equal(ops.grooming(find("t2")), "unknown");
+  assert.equal(ops.grooming(find("t4")), "unlisted");
   // A list without a run may come from a report that leaves grooming out.
   report({ groomedTrails: [] });
   assert.equal(ops.grooming(find("t2")), "unknown");
