@@ -1,0 +1,30 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Copper Mountain",
+  "slug": "copper-mountain",
+  "region": "Rocky Mountains",
+  "state": "Colorado",
+  "country": "US",
+  "center": [39.4777, -106.1612],
+  "timezone": "America/Denver",
+  "website": "https://www.coppercolorado.com/",
+  "lifts": {
+    "48031625": {
+      "detachable": true
+    }
+  },
+  "lodges": {
+    "87102575": {
+      "name": "Flyer's"
+    },
+    "87104447": {
+      "name": "Union Creek"
+    },
+    "1230158292": {
+      "name": "Aerie"
+    },
+    "1255456387": {
+      "name": "Koko's Hut"
+    }
+  }
+}

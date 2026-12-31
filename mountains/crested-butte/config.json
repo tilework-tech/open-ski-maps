@@ -1,0 +1,37 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Crested Butte Mountain Resort",
+  "slug": "crested-butte",
+  "region": "Rocky Mountains",
+  "state": "Colorado",
+  "country": "US",
+  "center": [38.8967, -106.9436],
+  "timezone": "America/Denver",
+  "website": "https://www.skicb.com/",
+  "lifts": {
+    "139860357": {
+      "name": "Gold Link Lift"
+    }
+  },
+  "trails": {
+    "1046111492": {
+      "park": false,
+      "halfpipe": false
+    }
+  },
+  "lodges": {
+    "139862057": {
+      "name": "Uley's"
+    },
+    "543790960": {
+      "name": "Umbrella Bar"
+    }
+  },
+  "weather": {
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/GJT/151,88/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KGUC/observations?limit=240",
+      "label": "NWS GJT and Gunnison-Crested Butte Regional Airport"
+    }
+  }
+}

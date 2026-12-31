@@ -1,0 +1,279 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "aspen-mountain-colorado",
+  "slug": "aspen-mountain",
+  "name": "Aspen Mountain",
+  "region": "Rocky Mountains",
+  "state": "Colorado",
+  "country": "US",
+  "website": "https://www.aspensnowmass.com/four-mountains/aspen-mountain",
+  "center": [
+    39.1653,
+    -106.8191
+  ],
+  "bounds": [
+    -106.86538,
+    39.12927,
+    -106.77282,
+    39.20133
+  ],
+  "timezone": "America/Denver",
+  "projection": {
+    "origin": [
+      39.1653,
+      -106.8191
+    ],
+    "metersPerDegree": [
+      111019.7,
+      86424.6
+    ]
+  },
+  "radius_m": 4000,
+  "elevation": {
+    "summit_m": 3435,
+    "base_m": 2423
+  },
+  "stats": {
+    "lifts": 6,
+    "trails": 163,
+    "vertical_m": 1012,
+    "trailLength_km": 70.7,
+    "easy": 0,
+    "intermediate": 57,
+    "advanced": 38,
+    "expert": 68,
+    "glades": 0,
+    "lit": 0,
+    "longestRun_m": 3561
+  },
+  "nightSkiing": {
+    "available": null
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 801,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 2048,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 801,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 1
+    },
+    "navigation": {
+      "file": "navigation.bin",
+      "size": 801,
+      "type": "uint8",
+      "planes": 2
+    }
+  },
+  "areas": [
+    {
+      "name": "Aspen Mountain",
+      "point": [
+        -93,
+        1491
+      ]
+    },
+    {
+      "name": "Aspen Mountain North Peak",
+      "point": [
+        -684,
+        330
+      ]
+    },
+    {
+      "name": "Bell Mountain",
+      "point": [
+        -33,
+        189
+      ]
+    },
+    {
+      "name": "Shadow Mountain",
+      "point": [
+        -937,
+        -2334
+      ]
+    },
+    {
+      "name": "Hero's",
+      "point": [
+        112,
+        1827
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Aspen Mountain",
+      "icon": "peak",
+      "target": [
+        -219,
+        -453
+      ],
+      "elevation_m": 3050,
+      "eye": [
+        421,
+        912,
+        -2912
+      ],
+      "width_m": 5611
+    },
+    {
+      "name": "Bonnie's",
+      "icon": "camera",
+      "target": [
+        -485,
+        565
+      ],
+      "eye": [
+        164,
+        520,
+        -1138
+      ],
+      "labels": [
+        "423510564",
+        "130102108",
+        "451945806"
+      ],
+      "readout": [
+        -459,
+        387
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        -1000,
+        -2400
+      ],
+      "eye": [
+        -1327,
+        900,
+        -699
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        -2,
+        -5
+      ],
+      "eye": [
+        0,
+        9354,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 6079
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        39.14799,
+        -106.81732
+      ],
+      "elevation_m": 3435
+    },
+    "base": {
+      "coordinates": [
+        39.18625,
+        -106.81842
+      ],
+      "elevation_m": 2423
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/GJT/156,100/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KASE/observations?limit=240",
+      "label": "NWS GJT and Aspen-Pitkin County Airport"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Forest gaps filled from ESA WorldCover 2021 v200",
+      "url": "https://esa-worldcover.org/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS · USGS 3DEP, GMTED2010 and SRTM",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "Public domain (USGS)"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS GJT and Aspen-Pitkin County Airport",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-30T22:40:35.289Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-30T22:29:19Z",
+    "elevation": [
+      "CO_CONMGaps_D24 86%",
+      "CO_SanLuisJuanMiguel_2020_D20 14%"
+    ],
+    "warnings": [
+      "0.3% of the forest map comes from ESA WorldCover, because Meta canopy data is missing there"
+    ]
+  },
+  "backcountry": {
+    "available": true,
+    "because": [
+      "a continuous slope of 1032 m and 394 ha off the runs"
+    ]
+  },
+  "files": {
+    "weather": "weather.json",
+    "navigation": "navigation.json"
+  }
+}

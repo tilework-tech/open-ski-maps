@@ -230,7 +230,8 @@
     },
     {
       "rank": 15,
-      "status": "next",
+      "slug": "aspen-snowmass",
+      "status": "live",
       "name": "Aspen Snowmass",
       "state": "CO",
       "country": "US",
@@ -325,7 +326,8 @@
     },
     {
       "rank": 21,
-      "status": "next",
+      "slug": "copper-mountain",
+      "status": "live",
       "name": "Copper Mountain",
       "state": "CO",
       "country": "US",
@@ -563,7 +565,8 @@
     },
     {
       "rank": 36,
-      "status": "next",
+      "slug": "crested-butte",
+      "status": "live",
       "name": "Crested Butte Mountain Resort",
       "state": "CO",
       "country": "US",
@@ -594,7 +597,8 @@
     },
     {
       "rank": 38,
-      "status": "next",
+      "slug": "aspen-mountain",
+      "status": "live",
       "name": "Aspen Mountain",
       "state": "CO",
       "country": "US",
@@ -720,7 +724,8 @@
     },
     {
       "rank": 46,
-      "status": "next",
+      "slug": "aspen-highlands",
+      "status": "live",
       "name": "Aspen Highlands",
       "state": "CO",
       "country": "US",
@@ -1832,7 +1837,8 @@
     },
     {
       "rank": 116,
-      "status": "next",
+      "slug": "buttermilk",
+      "status": "live",
       "name": "Buttermilk",
       "state": "CO",
       "country": "US",

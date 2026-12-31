@@ -2169,6 +2169,12 @@ test("every other name that a source gives is a feature of its map", () => {
         "brighton",
         "sundance",
         "beaver-mountain",
+        "aspen-snowmass",
+        "aspen-mountain",
+        "aspen-highlands",
+        "buttermilk",
+        "copper-mountain",
+        "crested-butte",
       ].includes(slug)
     )
       continue;

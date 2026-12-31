@@ -1,0 +1,295 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "copper-mountain-colorado",
+  "slug": "copper-mountain",
+  "name": "Copper Mountain",
+  "region": "Rocky Mountains",
+  "state": "Colorado",
+  "country": "US",
+  "website": "https://www.coppercolorado.com/",
+  "center": [
+    39.4777,
+    -106.1612
+  ],
+  "bounds": [
+    -106.20769,
+    39.44167,
+    -106.11471,
+    39.51373
+  ],
+  "timezone": "America/Denver",
+  "projection": {
+    "origin": [
+      39.4777,
+      -106.1612
+    ],
+    "metersPerDegree": [
+      111025.7,
+      86041
+    ]
+  },
+  "radius_m": 4000,
+  "elevation": {
+    "summit_m": 3766,
+    "base_m": 2959
+  },
+  "stats": {
+    "lifts": 23,
+    "trails": 151,
+    "vertical_m": 807,
+    "trailLength_km": 119.8,
+    "easy": 36,
+    "intermediate": 39,
+    "advanced": 51,
+    "expert": 24,
+    "glades": 1,
+    "lit": 0,
+    "longestRun_m": 2967
+  },
+  "nightSkiing": {
+    "available": null
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 801,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 2048,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 801,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 1
+    },
+    "navigation": {
+      "file": "navigation.bin",
+      "size": 801,
+      "type": "uint8",
+      "planes": 2
+    }
+  },
+  "areas": [
+    {
+      "name": "Copper Mountain",
+      "point": [
+        354,
+        966
+      ]
+    },
+    {
+      "name": "Tucker Mountain",
+      "point": [
+        -1631,
+        2496
+      ]
+    },
+    {
+      "name": "Union Mountain",
+      "point": [
+        -1183,
+        1040
+      ]
+    },
+    {
+      "name": "Flyer's",
+      "point": [
+        -756,
+        46
+      ]
+    },
+    {
+      "name": "Union Creek",
+      "point": [
+        -208,
+        -2449
+      ]
+    },
+    {
+      "name": "Aerie",
+      "point": [
+        433,
+        -683
+      ]
+    },
+    {
+      "name": "Koko's Hut",
+      "point": [
+        -1137,
+        -2135
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Copper Mountain",
+      "icon": "peak",
+      "target": [
+        -194,
+        -580
+      ],
+      "elevation_m": 3459,
+      "eye": [
+        2071,
+        1359,
+        -3863
+      ],
+      "width_m": 5876
+    },
+    {
+      "name": "Union Creek",
+      "icon": "camera",
+      "target": [
+        -293,
+        -2290
+      ],
+      "eye": [
+        543,
+        520,
+        -1014
+      ],
+      "labels": [
+        "87104447",
+        "48031578",
+        "48031628",
+        "54672537",
+        "55660820",
+        "1410963169"
+      ],
+      "readout": [
+        -208,
+        -2449
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        -2200,
+        1800
+      ],
+      "eye": [
+        -1313,
+        900,
+        -726
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        -4,
+        4
+      ],
+      "eye": [
+        0,
+        9796,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 6366
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        39.46266,
+        -106.18226
+      ],
+      "elevation_m": 3766
+    },
+    "base": {
+      "coordinates": [
+        39.49888,
+        -106.14621
+      ],
+      "elevation_m": 2959
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/BOU/21,52/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KCCU/observations?limit=240",
+      "label": "NWS BOU and Copper Mountain - Red Cliff Pass"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Forest gaps filled from ESA WorldCover 2021 v200",
+      "url": "https://esa-worldcover.org/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS · USGS 3DEP, GMTED2010 and SRTM",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "Public domain (USGS)"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS BOU and Copper Mountain - Red Cliff Pass",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-30T22:41:09.142Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-30T22:29:19Z",
+    "elevation": [
+      "CO_Central_Western_2016 100%"
+    ],
+    "warnings": [
+      "0.1% of the forest map comes from ESA WorldCover, because Meta canopy data is missing there"
+    ]
+  },
+  "backcountry": {
+    "available": true,
+    "because": [
+      "a continuous slope of 792 m and 516 ha off the runs"
+    ]
+  },
+  "files": {
+    "weather": "weather.json",
+    "navigation": "navigation.json"
+  }
+}

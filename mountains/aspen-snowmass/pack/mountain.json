@@ -1,0 +1,291 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "aspen-snowmass-colorado",
+  "slug": "aspen-snowmass",
+  "name": "Aspen Snowmass",
+  "region": "Rocky Mountains",
+  "state": "Colorado",
+  "country": "US",
+  "website": "https://www.aspensnowmass.com/four-mountains/snowmass",
+  "center": [
+    39.1864,
+    -106.9503
+  ],
+  "bounds": [
+    -107.00238,
+    39.14587,
+    -106.89822,
+    39.22693
+  ],
+  "timezone": "America/Denver",
+  "projection": {
+    "origin": [
+      39.1864,
+      -106.9503
+    ],
+    "metersPerDegree": [
+      111020.1,
+      86398.7
+    ]
+  },
+  "radius_m": 4500,
+  "elevation": {
+    "summit_m": 3819,
+    "base_m": 2473
+  },
+  "stats": {
+    "lifts": 16,
+    "trails": 143,
+    "vertical_m": 1346,
+    "trailLength_km": 147.9,
+    "easy": 12,
+    "intermediate": 63,
+    "advanced": 29,
+    "expert": 39,
+    "glades": 3,
+    "lit": 0,
+    "longestRun_m": 3900
+  },
+  "nightSkiing": {
+    "available": null
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 901,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 2304,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 901,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 1
+    },
+    "navigation": {
+      "file": "navigation.bin",
+      "size": 901,
+      "type": "uint8",
+      "planes": 2
+    }
+  },
+  "areas": [
+    {
+      "name": "Burnt Mountain",
+      "point": [
+        2356,
+        1711
+      ]
+    },
+    {
+      "name": "Sam's Knob",
+      "point": [
+        -1951,
+        -115
+      ]
+    },
+    {
+      "name": "Two Creeks Café",
+      "point": [
+        2570,
+        -2954
+      ]
+    },
+    {
+      "name": "Up 4 Pizza",
+      "point": [
+        -1692,
+        1823
+      ]
+    },
+    {
+      "name": "High Alpine",
+      "point": [
+        -263,
+        541
+      ]
+    },
+    {
+      "name": "Ullrhof",
+      "point": [
+        -1138,
+        -334
+      ]
+    },
+    {
+      "name": "Elk Camp",
+      "point": [
+        1300,
+        -120
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Aspen Snowmass",
+      "icon": "peak",
+      "target": [
+        -108,
+        -154
+      ],
+      "elevation_m": 3308,
+      "eye": [
+        1016,
+        1612,
+        -5100
+      ],
+      "width_m": 7037
+    },
+    {
+      "name": "Elk Camp",
+      "icon": "camera",
+      "target": [
+        1265,
+        57
+      ],
+      "eye": [
+        225,
+        520,
+        -1128
+      ],
+      "labels": [
+        "lodge-ornl-7552731",
+        "17117918",
+        "135480768"
+      ],
+      "readout": [
+        1300,
+        -120
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        -2300,
+        900
+      ],
+      "eye": [
+        -1500,
+        900,
+        -29
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        1,
+        -5
+      ],
+      "eye": [
+        0,
+        10200,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 7623
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        39.16004,
+        -106.96466
+      ],
+      "elevation_m": 3819
+    },
+    "base": {
+      "coordinates": [
+        39.21269,
+        -106.92061
+      ],
+      "elevation_m": 2473
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/GJT/151,101/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KASE/observations?limit=240",
+      "label": "NWS GJT and Aspen-Pitkin County Airport"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Lodge outline from USA Structures, Oak Ridge National Laboratory and FEMA",
+      "url": "https://www.arcgis.com/home/item.html?id=0ec8512ad21e4bb987d7e848d14e7e24",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS · USGS 3DEP, GMTED2010 and SRTM",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "Public domain (USGS)"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS GJT and Aspen-Pitkin County Airport",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-30T22:40:18.536Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-30T22:31:18Z",
+    "elevation": [
+      "CO_CONMGaps_D24 74%",
+      "CO_SanLuisJuanMiguel_2020_D20 26%"
+    ],
+    "warnings": []
+  },
+  "backcountry": {
+    "available": true,
+    "because": [
+      "a continuous slope of 1432 m and 367 ha off the runs"
+    ]
+  },
+  "files": {
+    "weather": "weather.json",
+    "navigation": "navigation.json"
+  }
+}

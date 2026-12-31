@@ -29,6 +29,7 @@ import { between } from "./hours.mjs";
 import { midwest } from "./midwest.mjs";
 import { rockies } from "./rockies.mjs";
 import {
+  aspen,
   boyne,
   cell,
   dashboard,
@@ -2798,6 +2799,16 @@ export const sources = [
     report: "terrain-and-lift-status.aspx",
     snow: "weather-report.aspx",
   }),
+  vail("crested-butte", "Crested Butte Mountain Resort", "skicb.com", {
+    snow: "weather-report.aspx",
+    aliases: {
+      "High Lift T-Bar": "The High Lift",
+      "Gunsight Pass": "Gunsight Pass Road",
+      "Houston's Access": "Houston Access",
+      "Little Lizzy": "Little Lizzie",
+      "Upper Keystone": "Keystone",
+    },
+  }),
   vail("vail", "Vail", "vail.com", {
     report: "terrain-and-lift-status.aspx",
     aliases: {
@@ -3487,6 +3498,89 @@ export const sources = [
   },
   forAgents("mt-bachelor", "powdr", "Mt. Bachelor", "mtbachelor.com"),
   forAgents("snowbird", "snowbird", "Snowbird", "snowbird.com"),
+  forAgents(
+    "copper-mountain",
+    "copper-mountain",
+    "Copper Mountain",
+    "coppercolorado.com",
+    {
+      page: "https://www.coppercolorado.com/the-mountain/conditions-weather/snow-report/",
+      parks: "Woodward Mountain Park",
+      exclude: (row) =>
+        [
+          "Uphill Trails",
+          "Mountain Biking",
+          "Cross Country Skiing",
+          "Hiking",
+        ].includes(row.Sector),
+      spell: (name) =>
+        name.replace(/\(U\)$/, "(Upper)").replace(/\(L\)$/, "(Lower)"),
+      aliases: {
+        "Carefree (Upper)": "Carefree",
+        "Easy Road": "EZ Road",
+        "Marvin Garden": "Marvin Gardens",
+        "Slip Not": "Slip Knot",
+        "Stinger/Tubing Hill": "Stinger",
+        "Superpipe on Main Vein": "Main Vein Superpipe",
+        "The Taco": "The Taco / Curecanti",
+        "Rocky Mountain Coaster": null,
+        "Summer Hike Park": null,
+      },
+      // The tables have no date. The daily report has one.
+      updated: (_, { snow = "" }) =>
+        snow.match(/Published Date: (\d{4}-\d\d-\d\d)/)?.[1],
+    },
+  ),
+  aspen("aspen-snowmass", "Aspen Snowmass", "snowmass", "Snowmass", {
+    aliases: {
+      "Elk Camp Chairlift": "Elk Camp",
+      "Meadows Chairlift": "Meadows",
+      "Meadows Carpet": null,
+      "Bear Bottom Carpet": null,
+      "Treehouse Carpet": null,
+      "A.M.F.": "AMF",
+      "Hanging Vly Glades": "Hanging Valley Glades",
+      "Hanging Vly Headwall": "Headwall",
+    },
+  }),
+  aspen("aspen-mountain", "Aspen Mountain", "aspen-mountain", "AspenMountain", {
+    aliases: {
+      "5th Avenue (West)": "West 5th Ave",
+      "Gentleman's Ridge": "Gent's Ridge",
+      "One And Two Leaf": "1 & 2 Leaf",
+    },
+  }),
+  aspen(
+    "aspen-highlands",
+    "Aspen Highlands",
+    "aspen-highlands",
+    "AspenHighlands",
+    {
+      aliases: {
+        "Ace's & 8\"s": "Aces & Eights",
+        "Face of Oly": "Face of Olly",
+        "Filip's Leap": "Flip's Leap",
+        "G-Zero": "G-0",
+        "Hot Y's": "Hot Y's (Y-3 to Y-8)",
+        "Riverside Drive": "Riverside Dr.",
+        Sepperator: "Separator",
+        "Sherwood Forrest": "Sherwood Forest",
+        "Steep & Deep": "Steep 'N Deep",
+        "T-Lazy-7 Catwalk": "T-Lazy Catwalk",
+        "Why Not": "Why Knot",
+      },
+    },
+  ),
+  aspen("buttermilk", "Buttermilk", "buttermilk", "Buttermilk", {
+    aliases: {
+      "Alex's Alley (formerly Jacob's ladder)": "Jacob's Ladder",
+      "Midway Avenue": "Midway Ave",
+      "Oregon Trail": "Oregon Trail (To Tiehack)",
+      "Savio (Upper)": "Savio",
+      "Super Pipe": "Superpipe",
+      "Timberdoodle Glad": "Timber Doodle Glade",
+    },
+  }),
   {
     slug: "jackson-hole",
     name: "Jackson Hole Mountain Resort",

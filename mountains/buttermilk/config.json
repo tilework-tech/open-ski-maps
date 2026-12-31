@@ -1,0 +1,37 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Buttermilk",
+  "slug": "buttermilk",
+  "region": "Rocky Mountains",
+  "state": "Colorado",
+  "country": "US",
+  "center": [39.1926, -106.87],
+  "timezone": "America/Denver",
+  "website": "https://www.aspensnowmass.com/four-mountains/buttermilk",
+  "lifts": {
+    "40233630": {
+      "seats": 2
+    }
+  },
+  "trails": {
+    "99957824": {
+      "name": "Red's Rover"
+    },
+    "99957832": {
+      "name": "Big Face Hollow"
+    },
+    "99961333": {
+      "name": "Uncle Chuck's Glades"
+    },
+    "99961340": {
+      "name": "Savio"
+    }
+  },
+  "weather": {
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/GJT/154,102/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KASE/observations?limit=240",
+      "label": "NWS GJT and Aspen-Pitkin County Airport"
+    }
+  }
+}

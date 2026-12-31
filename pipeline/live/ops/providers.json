@@ -673,6 +673,7 @@
         "boston-mills",
         "brandywine",
         "breckenridge",
+        "crested-butte",
         "crotched-mountain",
         "heavenly",
         "hidden-valley",
@@ -2918,6 +2919,27 @@
       "basis": "robots.txt allows the daily report. The published policies do not limit automated reading or reuse. The report counts the open lifts and runs without naming them, so only all or none gives a status.",
       "contact": "https://losttrail.com/contact-us/",
       "terms": "https://losttrail.com/lost-trail-policies/"
+    },
+    "aspen-skiing-company": {
+      "name": "Aspen Skiing Company",
+      "status": "wired",
+      "mountains": [
+        "aspen-highlands",
+        "aspen-mountain",
+        "aspen-snowmass",
+        "buttermilk"
+      ],
+      "basis": "The public report pages load lift, run and snow files without a key, and robots.txt allows everything. The website terms allow personal use only. Only facts and a short, credited excerpt are kept.",
+      "terms": "https://www.aspensnowmass.com/aspen-snowmass-app/terms-and-conditions",
+      "contact": "https://www.aspensnowmass.com/"
+    },
+    "copper-mountain": {
+      "name": "Copper Mountain (POWDR)",
+      "status": "wired",
+      "mountains": ["copper-mountain"],
+      "basis": "The report page offers these addresses to programs. The website terms restrict automated reading. Only facts are kept.",
+      "terms": "https://www.powdr.com/terms/",
+      "contact": "https://www.coppercolorado.com/"
     }
   }
 }

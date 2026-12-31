@@ -1,0 +1,10 @@
+# Copper Mountain · source notes
+
+© [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0. Extract and checks dated 2026-12-30.
+
+- OSM gives Excelerator a ride of 2.9 minutes over 940 m. Only a detachable chair is that fast.
+- OSM names the outlines of Flyer's, Union Creek, Koko's Hut and the Aerie.
+- One 2016 [USGS 3DEP](https://www.usgs.gov/3d-elevation-program) survey at 1 m covers the whole terrain.
+- None of the 18 computed ski lines, or their ways up, enters the four industrial areas in OSM. It has no quarry, landfill, military or closed area here.
+- Observations come from [Red Cliff Pass](https://api.weather.gov/stations/KCCU) beside the ski area.
+- The [report page](https://www.coppercolorado.com/the-mountain/conditions-weather/snow-report/) offers lift, trail and snow tables to programs. The trail table also lists uphill, bike, cross-country and hiking routes, which are left out. Its date is that of the daily snow report. Most parks are named after the run they stand on and are not on the map. An open run whose note starts with “Closed” gets no status.
