@@ -237,7 +237,7 @@
     "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
   },
   "generated": {
-    "at": "2026-12-31T06:32:22.471Z",
+    "at": "2026-12-31T07:24:04.849Z",
     "by": "pipeline/build-mountain.mjs",
     "osm": "2026-12-31T05:48:29Z",
     "elevation": [
