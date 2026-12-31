@@ -605,7 +605,13 @@ export function buildLayers({
   const spots = elements
     .filter(
       (e) =>
-        e.tags && (e.type === "node" || (e.type === "way" && !e.tags.highway)),
+        e.tags &&
+        (e.type === "node" ||
+          // A road, lift or run is a line. "Ski Patrol" in its name marks no post.
+          (e.type === "way" &&
+            !e.tags.highway &&
+            !isLift(e, config) &&
+            !isDownhill(e.tags))),
     )
     .map((e) => ({
       e,

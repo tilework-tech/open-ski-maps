@@ -2487,3 +2487,17 @@ test("Eaglecrest reads chairs, runs and gates, and needs all parts of Hillary's"
     /days old/,
   );
 });
+test("a page that names files to load ahead is read without loading them", async () => {
+  const failures = [],
+    note = (error) => failures.push(error);
+  process.on("unhandledRejection", note);
+  const rows = readStatus(
+    `<link rel="preload" as="fetch" href="/data/1.json"><script>const tag = "<link " + end;</script>
+    <ul><li><b>Summit</b> <i>Open</i></li></ul><script>later();</script>`,
+    { groups: [{ kind: "lift", rows: "li", name: "b", status: "i" }] },
+  );
+  await new Promise((done) => setTimeout(done, 20));
+  process.off("unhandledRejection", note);
+  assert.deepEqual(rows, [{ kind: "lift", name: "Summit", open: true }]);
+  assert.deepEqual(failures, []);
+});

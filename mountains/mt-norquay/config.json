@@ -1,0 +1,72 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Mt Norquay",
+  "slug": "mt-norquay",
+  "region": "Canadian Rockies",
+  "state": "Alberta",
+  "country": "CA",
+  "center": [51.2012, -115.6037],
+  "website": "https://banffnorquay.com/",
+  "nightSkiing": {
+    "available": true,
+    "source": "https://banffnorquay.com/night-skiing/"
+  },
+  "trails": {
+    "23302274": {
+      "name": "Giv'er Grandi"
+    },
+    "23302382": {
+      "name": "Edge Hunter"
+    }
+  },
+  "lodges": {
+    "1264237933": {
+      "name": "Cascade Lodge"
+    }
+  },
+  "cameras": [
+    {
+      "name": "Mt Norquay",
+      "icon": "peak",
+      "target": [-260, -681],
+      "elevation_m": 1855,
+      "eye": [2447, 1400, -1800],
+      "width_m": 3617
+    },
+    {
+      "name": "Cascade Lodge",
+      "icon": "camera",
+      "target": [227, -205],
+      "eye": [1031, 520, -510],
+      "labels": [
+        "1264237933",
+        "23259693",
+        "23259697",
+        "23259698",
+        "1016444718",
+        "1347196860",
+        "1464502225"
+      ],
+      "readout": [388, -285],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [-600, 600],
+      "eye": [1493, 900, -143],
+      "layers": ["steepness"],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [-2, 4],
+      "eye": [0, 6029, 1],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 3918
+    }
+  ]
+}

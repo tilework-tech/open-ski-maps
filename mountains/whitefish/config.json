@@ -1,0 +1,63 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Whitefish Mountain Resort",
+  "slug": "whitefish",
+  "region": "Rocky Mountains",
+  "state": "Montana",
+  "country": "US",
+  "center": [48.4764, -114.3268],
+  "website": "https://skiwhitefish.com/",
+  "weather": {
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/MSO/105,210/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KGPI/observations?limit=240",
+      "label": "NWS MSO and Glacier Park International Airport"
+    }
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "https://skiwhitefish.com/night-skiing/"
+  },
+  "lifts": {
+    "51721130": {
+      "name": "Heritage T-Bar"
+    },
+    "51721161": {
+      "name": "Bigfoot T-Bar"
+    },
+    "257013120": {
+      "name": "Chair 10 Bad Rock"
+    },
+    "257014978": {
+      "name": "Elk Highlands Chair (Homeowners Only)"
+    },
+    "320737212": {
+      "outOfService": "Closed until the resort installs a new motor"
+    }
+  },
+  "trails": {
+    "51721125": {
+      "park": true
+    },
+    "51721140": {
+      "park": true
+    },
+    "1362660752": {
+      "park": true
+    },
+    "51721110": {
+      "name": "Russ's Street"
+    },
+    "1244662564": {
+      "name": ""
+    },
+    "1244662565": {
+      "name": ""
+    }
+  },
+  "lodges": {
+    "251068464": {
+      "name": "Summit House"
+    }
+  }
+}

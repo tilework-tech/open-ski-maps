@@ -1,0 +1,4 @@
+[
+{"id":"bridger-bowl-boundary","targetType":"lift","targetId":"428090735","title":"Gates and boundary","body":"The boundary is closed except at designated Forest Service gates and access zones. Open source data has no gate positions, so the map shows none. The Ridge Terrain is open only through its gates and only with an avalanche transceiver.","category":"access","author":"Open Ski Maps","createdAt":"2026-12-30T23:00:00Z"},
+{"id":"bridger-bowl-private","targetType":"lift","targetId":"98064891","title":"Land outside the national forest","body":"The base, the lower ski area and most land to the east are not national forest. The computed ski lines stay out of that land, but the hike zones and cut-back lines do not.","category":"access","author":"Open Ski Maps","createdAt":"2026-12-30T23:00:00Z"}
+]

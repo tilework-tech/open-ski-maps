@@ -1,0 +1,4 @@
+[
+{"id":"nakiska-boundary","targetType":"lift","targetId":"4412032","title":"Beyond the ski area","body":"The resort does not patrol or control avalanches outside its boundary and strongly discourages leaving it. Nobody has checked the computed ski lines on the ground, and they give no right of access. The Centennial Ridge trail on Mount Allan is closed from April 1 to June 21 for bighorn sheep.","category":"access","author":"Open Ski Maps","createdAt":"2026-12-30T23:00:00Z"},
+{"id":"nakiska-terrain","targetType":"lift","targetId":"4412031","title":"Limits of the terrain model","body":"No open lidar covers this map. It uses a 30 m ground model and marks no cliffs. Small cliffs and gullies can be missing.","category":"hazard","author":"Open Ski Maps","createdAt":"2026-12-30T23:00:00Z"}
+]

@@ -303,6 +303,12 @@ for (const slug of [
   "snow-king-mountain",
   "soldier-mountain",
   "solitude",
+  "bridger-bowl",
+  "discovery",
+  "jackson-hole",
+  "jay-peak",
+  "mt-norquay",
+  "nakiska",
   "sugarloaf",
   "sundance",
   "red-river",
@@ -311,6 +317,10 @@ for (const slug of [
   "sipapu",
   "whistler-blackcomb",
   "wolf-creek",
+  "purgatory",
+  "eldora",
+  "monarch-mountain",
+  "whitefish",
 ])
   test(slug + "'s computed lines run from a real start to a way home", () => {
     const pack = load(slug),

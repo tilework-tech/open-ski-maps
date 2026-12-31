@@ -28,12 +28,13 @@ function without(html, open, closing) {
     at = end.lastIndex;
   }
 }
+// The parser would try to load what a link such as a preload names.
 const quiet = (html) =>
   without(
     without(html, /<!--/g, () => /-->/g),
     /<(script|style|noscript|iframe)\b/gi,
     ([, name]) => new RegExp(`</${name}\\s*>`, "gi"),
-  );
+  ).replace(/<link\b[^>]*>/gi, "");
 
 /**
  * Gives `use` a page as a document and returns its answer. Scripts, styles and

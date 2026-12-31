@@ -901,6 +901,14 @@ test("two unnamed patrol posts both appear", () => {
     ],
   );
 });
+test("a lift or run named after the ski patrol is no patrol post", () => {
+  const { lodges, lifts } = build([
+    way({ aerialway: "platter", name: "Platter (Ski Patrol Only)" }, uphill),
+    run({ name: "Ski Patrol Way" }, uphill),
+  ]);
+  assert.equal(lifts.features.length, 1);
+  assert.deepEqual(lodges.places, []);
+});
 test("a corrected seat count also corrects the ride time", () => {
   const chair = [way({ aerialway: "chair_lift", name: "Mystery" }, uphill, 80)];
   const ride = (lifts) => build(chair, { lifts }).lifts.features[0].minutes;

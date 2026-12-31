@@ -33,8 +33,9 @@ for (const slug of slugs) {
         lift.archetype === "carpet" ||
         lift.surface === "rope" ||
         (lift.archetype === "surface" && Math.hypot(u - x, v - z) < 100);
-      // Wapiti is a one-way platter along the China Bowl ridge, rising only 2 m.
-      const traverse = slug === "vail" && lift.id === "95469496";
+      // One-way platters along a level: Wapiti in China Bowl rises only 2 m, and
+      // Fandango at Yellowstone Club 5 m in 550 m.
+      const traverse = ["95469496", "282577377"].includes(lift.id);
       assert.ok(high - low > (flat ? -2 : traverse ? 0 : 5), lift.name);
     }
   });

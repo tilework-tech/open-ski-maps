@@ -1,0 +1,59 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Yellowstone Club",
+  "slug": "yellowstone-club",
+  "region": "Rocky Mountains",
+  "state": "Montana",
+  "country": "US",
+  "center": [45.2385, -111.4313],
+  "website": "https://yellowstoneclub.com/",
+  "weather": {
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/TFX/80,39/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KEKS/observations?limit=240",
+      "label": "NWS TFX and Ennis - Big Sky Airport"
+    }
+  },
+  "navigation": false,
+  "reviewedRoutesOnly": true,
+  "lifts": {
+    "282577247": {
+      "name": "Lodge"
+    },
+    "282577250": {
+      "detachable": true
+    },
+    "282577252": {
+      "archetype": "bubble-4",
+      "detachable": true,
+      "minutes": 5.4
+    },
+    "282577253": {
+      "archetype": "bubble-6",
+      "seats": 6,
+      "detachable": true,
+      "minutes": 5.9
+    },
+    "282577254": {
+      "archetype": "bubble-4"
+    },
+    "766531890": {
+      "name": "Little Dipper"
+    },
+    "766531891": {
+      "detachable": true
+    },
+    "766531892": {
+      "name": "Silvertip"
+    },
+    "776586443": {
+      "name": "Andesite Pointe 1"
+    },
+    "1461424418": {
+      "name": "Andesite Pointe 2"
+    },
+    "898751338": {
+      "archetype": "tram"
+    }
+  }
+}

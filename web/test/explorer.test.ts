@@ -87,7 +87,7 @@ const byRegion = {
   Colorado: 'arapahoe-basin aspen-highlands aspen-mountain aspen-snowmass beaver-creek breckenridge buttermilk copper-mountain crested-butte eldora granby-ranch keystone loveland-basin monarch-mountain powderhorn purgatory silverton-mountain ski-cooper steamboat sunlight-mountain telluride vail winter-park wolf-creek',
   Utah: 'alta beaver-mountain brian-head brighton cherry-peak deer-valley eagle-point nordic-valley park-city powder-mountain snowbasin snowbird solitude sundance wasatch-peaks-ranch',
   Wyoming: 'antelope-butte grand-targhee jackson-hole pine-creek snow-king-mountain snowy-range',
-  Montana: 'big-sky blacktail-mountain great-divide montana-snowbowl red-lodge-mountain showdown turner-mountain',
+  Montana: 'big-sky blacktail-mountain bridger-bowl discovery great-divide montana-snowbowl red-lodge-mountain showdown turner-mountain whitefish yellowstone-club',
   Idaho: 'bogus-basin brundage kelly-canyon lookout-pass lost-trail pebble-creek pomerelle schweitzer silver-mountain soldier-mountain sun-valley tamarack',
   'New Mexico': 'pajarito-mountain red-river sandia-peak sipapu',
   Nevada: 'diamond-peak mount-rose',
@@ -104,7 +104,7 @@ const byRegion = {
   'Nova Scotia': 'ben-eoin cape-smokey martock ski-wentworth',
   'Prince Edward Island': 'mark-arendz-provincial-ski-park-at-brookvale',
   'Newfoundland and Labrador': 'marble-mountain northern-lights-ski-club smokey-mountain-ski-club white-hills',
-  Alberta: 'banff-sunshine castle-mountain lake-louise marmot-basin',
+  Alberta: 'banff-sunshine castle-mountain lake-louise marmot-basin mt-norquay nakiska',
   'British Columbia': 'apex-mountain baldy-mountain-bc big-white cypress-mountain fernie grouse-mountain hudson-bay-mountain kicking-horse kimberley manning-park mount-timothy mount-washington-bc mt-seymour murray-ridge panorama powder-king purden-ski-village red-mountain revelstoke sasquatch shames-mountain silver-star sun-peaks troll-resort whistler-blackcomb whitewater',
 }
 test('regions hold all live maps between them', () => {
@@ -114,8 +114,8 @@ test('regions hold all live maps between them', () => {
     expect(live.map((m) => m.slug).sort()).toEqual(byRegion[name as keyof typeof byRegion].split(' '))
   }
   const listed = Object.values(byRegion).flatMap((slugs) => slugs.split(' '))
-  expect(listed).toHaveLength(441)
-  expect(selectMountains(MountainRegistry, {})).toHaveLength(441)
+  expect(listed).toHaveLength(447)
+  expect(selectMountains(MountainRegistry, {})).toHaveLength(447)
 })
 test('the site speaks of mountains everywhere, not of one coast', () => {
   for (const file of ['README.md', 'web/index.html', 'web/src/main.ts', 'web/docs.md', 'pack.schema.json'])

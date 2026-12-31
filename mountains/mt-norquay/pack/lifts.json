@@ -1,0 +1,13 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"23259693","name":"North American","archetype":"double","seats":2,"path":[[250,-13],[230,-8],[102,24],[-25,56],[-99,74],[-162,90],[-223,105],[-284,120],[-360,139],[-442,160],[-571,192]],"rise_m":386,"minutes":6.8,"estimated":true},
+{"id":"23259697","name":"Spirit","archetype":"quad","seats":4,"path":[[121,-813],[88,-789],[27,-744],[-27,-705],[-81,-664],[-146,-616],[-187,-587],[-226,-558],[-308,-497],[-324,-485],[-333,-479]],"rise_m":190,"minutes":4.3,"estimated":true},
+{"id":"23259698","name":"Cascade","archetype":"quad","seats":4,"path":[[315,-403],[270,-375],[221,-344],[164,-309],[92,-263],[23,-219],[-45,-177],[-95,-145]],"rise_m":103,"minutes":3.6,"estimated":true},
+{"id":"1016444718","name":"Sundance Carpet","archetype":"carpet","seats":1,"path":[[333,-356],[260,-315]],"rise_m":9,"minutes":2,"estimated":true},
+{"id":"1347194346","name":"Mystic Express","archetype":"quad","seats":4,"path":[[15,-1140],[0,-1130],[-5,-1127],[-32,-1109],[-93,-1069],[-160,-1023],[-228,-978],[-316,-919],[-379,-878],[-467,-819],[-560,-757],[-578,-745],[-608,-725],[-625,-714],[-680,-677],[-704,-661],[-751,-630],[-753,-628],[-772,-616]],"detachable":true,"rise_m":390,"minutes":6.7},
+{"id":"1347196860","name":"Tubing Carpet","archetype":"carpet","seats":1,"path":[[184,-113],[34,-110]],"rise_m":29,"minutes":3.6,"estimated":true},
+{"id":"1464502225","name":"Rundle Carpet","archetype":"carpet","seats":1,"path":[[322,-245],[210,-178]],"rise_m":15,"minutes":3.1,"estimated":true}
+]
+}

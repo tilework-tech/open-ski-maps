@@ -29,14 +29,43 @@ const pairs = new Map([
   ["BOOMERANG / LINDA'S", ["Boomerang", "Linda's Run"]],
 ]);
 
-function read(text) {
+/**
+ * The runs of Nakiska's two list pages. A list names a run without a word about
+ * it, and leaves out every other run. The list of open runs has no date, so it
+ * counts only while a report of the same day as the lifts gives as many open runs.
+ */
+function lists(data, { runs, grooming }) {
+  const date = Date.parse(liftDate(data) + " UTC"),
+    isToday = (text) => Date.parse(day(text) + " UTC") === date;
+  const names = (html) =>
+    onPage(html, (page) =>
+      [...page.querySelectorAll(".table-groom .run-name")].map((e) =>
+        tidy(e.textContent),
+      ),
+    );
+  const open = runs ? names(runs) : [];
+  const isCurrent =
+    isToday(data.snowReportTH_SnowreportTodaySaveDate) &&
+    open.length === Number(data.snowReportRunsOpen);
+  const stamp = grooming?.match(/>\s*(\p{L}+ \d+, 20\d\d) \|/u)?.[1];
+  const listed = new Set(isCurrent ? open : []),
+    groomed = new Set(stamp && isToday(stamp) ? names(grooming) : []);
+  return [...new Set([...listed, ...groomed])].map((name) => ({
+    kind: "trail",
+    name,
+    open: listed.has(name) || null,
+    groomed: groomed.has(name),
+  }));
+}
+
+function read(text, extra) {
   const data = fields(text),
     date = liftDate(data);
   const bowls = date && date === day(data.snowReportTH_SnowreportBowlsSaveDate);
   const grooming = data.GroomReportSaveDate?.match(/\d{4}-\d\d-\d\d/)?.[0];
   const sameDay =
     grooming && Date.parse(date + " UTC") === Date.parse(grooming);
-  const rows = [],
+  const rows = lists(data, extra),
     tables = [];
   for (const [key, value] of Object.entries(data)) {
     if (/^snowReport\w+Status$/.test(key) && !/Park|CrossCountry/.test(key)) {
@@ -84,9 +113,10 @@ function read(text) {
   });
 }
 
-export function rockies(slug, name, host, aliases) {
+export function rockies(slug, name, host, aliases, also) {
   return {
     slug,
+    also,
     provider: "resorts-of-the-canadian-rockies",
     name,
     url: "https://" + host + "/refresh/refresh.php",
