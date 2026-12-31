@@ -1,0 +1,247 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "sunburst-wisconsin",
+  "slug": "sunburst",
+  "name": "Sunburst Ski Area",
+  "region": "Kettle Moraine",
+  "state": "Wisconsin",
+  "country": "US",
+  "website": "https://skisunburst.com/",
+  "center": [
+    43.4946,
+    -88.2243
+  ],
+  "bounds": [
+    -88.26139,
+    43.4676,
+    -88.18721,
+    43.5216
+  ],
+  "timezone": "America/Chicago",
+  "projection": {
+    "origin": [
+      43.4946,
+      -88.2243
+    ],
+    "metersPerDegree": [
+      111103.5,
+      80883.9
+    ]
+  },
+  "radius_m": 3000,
+  "elevation": {
+    "summit_m": 358,
+    "base_m": 296
+  },
+  "stats": {
+    "lifts": 8,
+    "trails": 11,
+    "vertical_m": 62,
+    "trailLength_km": 2.2,
+    "easy": 2,
+    "intermediate": 6,
+    "advanced": 2,
+    "expert": 1,
+    "glades": 0,
+    "lit": 0,
+    "longestRun_m": 271
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "https://skisunburst.com/ski-snowboard/"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 601,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 1536,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 1
+    }
+  },
+  "areas": [
+    {
+      "name": "Main Chalet",
+      "point": [
+        188,
+        167
+      ]
+    },
+    {
+      "name": "Double Chair 3",
+      "point": [
+        -128,
+        71
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Sunburst Ski Area",
+      "icon": "peak",
+      "target": [
+        -47,
+        97
+      ],
+      "elevation_m": 334,
+      "eye": [
+        1462,
+        465,
+        -337
+      ],
+      "width_m": 1680
+    },
+    {
+      "name": "Rentals, Lessons and Ski Shop",
+      "icon": "camera",
+      "target": [
+        -46,
+        248
+      ],
+      "eye": [
+        1121,
+        520,
+        -258
+      ],
+      "labels": [
+        "734696807",
+        "256888572",
+        "256888573",
+        "256888574",
+        "256888575",
+        "256888576",
+        "256888577",
+        "736275948"
+      ],
+      "readout": [
+        129,
+        208
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        0,
+        200
+      ],
+      "eye": [
+        1402,
+        900,
+        533
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        -2,
+        67
+      ],
+      "eye": [
+        0,
+        2801,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 1820
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        43.49358,
+        -88.22566
+      ],
+      "elevation_m": 358
+    },
+    "base": {
+      "coordinates": [
+        43.49455,
+        -88.22274
+      ],
+      "elevation_m": 296
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/MKX/77,85/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KETB/observations?limit=240",
+      "label": "NWS MKX and West Bend Municipal Airport"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS · USGS 3DEP, GMTED2010 and SRTM",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "Public domain (USGS)"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS MKX and West Bend Municipal Airport",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-31T06:29:40.630Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-31T05:44:23Z",
+    "elevation": [
+      "WI_SEWRPC_2017 100%"
+    ],
+    "warnings": []
+  },
+  "backcountry": {
+    "available": false,
+    "because": []
+  },
+  "files": {
+    "weather": "weather.json"
+  }
+}

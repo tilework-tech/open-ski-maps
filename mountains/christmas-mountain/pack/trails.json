@@ -1,0 +1,19 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"1446639553","name":"Alley Cat","difficulty":"easy","path":[[2,147],[129,121],[138,120],[152,117],[186,112],[204,106],[211,104],[229,86]],"grooming":"unknown","lit":true,"length_m":241,"drop_m":28,"maxSlope_deg":20},
+{"id":"1446639554","name":"Hee Haw","difficulty":"easy","path":[[229,86],[236,67],[240,38],[233,-41],[218,-66],[212,-73],[193,-97]],"grooming":"unknown","length_m":200,"drop_m":26,"maxSlope_deg":13},
+{"id":"1446639555","name":"O'My","difficulty":"intermediate","path":[[204,106],[201,81],[206,-10],[210,-49],[212,-73]],"grooming":"unknown","lit":true,"length_m":183,"drop_m":29,"maxSlope_deg":21},
+{"id":"1446639556","name":"Blackburn","difficulty":"advanced","path":[[138,120],[149,79],[167,13],[187,-75],[193,-97]],"grooming":"unknown","lit":true,"length_m":228,"drop_m":41,"maxSlope_deg":20},
+{"id":"1446639557","name":"Y'Me","difficulty":"intermediate","path":[[149,79],[134,70],[122,59],[112,45],[112,25],[116,15],[120,7],[130,-12],[147,-34],[163,-54],[187,-75]],"grooming":"unknown","lit":true,"length_m":200,"drop_m":28,"maxSlope_deg":20},
+{"id":"1446639558","name":"Chute","difficulty":"advanced","path":[[2,147],[58,23],[66,8],[101,-53],[154,-125]],"grooming":"unknown","length_m":318,"drop_m":54,"maxSlope_deg":20},
+{"id":"1446639559","name":"","difficulty":"intermediate","path":[[66,8],[95,18],[116,15]],"grooming":"unknown","length_m":52,"drop_m":7,"maxSlope_deg":15},
+{"id":"1446639560","name":"Bunny Hill","difficulty":"easy","path":[[-33,37],[74,-105]],"grooming":"unknown","length_m":179,"drop_m":21,"maxSlope_deg":14},
+{"id":"1446639561","name":"Dancer","difficulty":"easy","path":[[-44,146],[-72,87],[-91,40],[-94,3]],"grooming":"unknown","lit":true,"length_m":156,"drop_m":28,"maxSlope_deg":19},
+{"id":"1446639562","name":"Gee-Whiz","difficulty":"intermediate","path":[[-94,3],[-72,-24],[-30,-58],[9,-91],[38,-115],[68,-144],[79,-149],[92,-155],[122,-156]],"grooming":"unknown","length_m":278,"drop_m":29,"maxSlope_deg":16},
+{"id":"1446639563","name":"Comet","difficulty":"advanced","path":[[-215,-19],[38,-147],[79,-149]],"grooming":"unknown","length_m":328,"drop_m":48,"maxSlope_deg":23},
+{"id":"1446639564","name":"Double Trouble","difficulty":"advanced","path":[[-145,26],[-94,3]],"grooming":"unknown","length_m":60,"drop_m":22,"maxSlope_deg":34},
+{"id":"1446639565","name":"Jim's Jump","difficulty":null,"path":[[-247,-92],[-187,-108],[-119,-121],[-73,-143],[38,-147]],"grooming":"backcountry","length_m":298,"drop_m":44,"maxSlope_deg":20}
+]
+}

@@ -1,0 +1,17 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"1314378059","name":"Main Face","difficulty":"intermediate","path":[[-58,210],[-60,107],[-81,-153],[-92,-177]],"grooming":"classic","length_m":399,"drop_m":83,"maxSlope_deg":18},
+{"id":"1341150848","name":"Ridge Run","difficulty":"intermediate","path":[[-82,208],[-58,210],[-44,214],[-24,221],[-21,223],[-3,232],[5,236],[14,238],[23,237],[36,231],[82,204],[88,199],[92,192],[101,173],[125,114],[140,75],[152,34],[155,14],[153,0],[150,-12],[142,-25],[127,-41],[97,-67],[75,-87],[56,-101],[49,-105],[13,-121],[-31,-141],[-54,-154],[-80,-171],[-92,-177],[-107,-185],[-119,-188]],"grooming":"unknown","length_m":743,"drop_m":84,"maxSlope_deg":24},
+{"id":"1341150850","name":"Pancake","difficulty":"novice","path":[[-49,-199],[-54,-192],[-59,-192],[-65,-194],[-72,-202],[-82,-212],[-86,-218],[-86,-223],[-83,-230]],"grooming":"unknown","length_m":65,"drop_m":3,"maxSlope_deg":6},
+{"id":"1341150851","name":"Free Fall","difficulty":"intermediate","path":[[36,231],[29,211],[21,184],[18,157],[20,133],[28,104],[48,75],[61,50],[62,47],[65,31],[70,-7],[71,-41],[70,-61],[65,-82],[56,-101]],"grooming":"unknown","length_m":356,"drop_m":64,"maxSlope_deg":28},
+{"id":"1341150852","name":"Bowl","difficulty":"advanced","path":[[-21,223],[-16,207],[-2,173],[10,148],[20,133]],"grooming":"unknown","length_m":106,"drop_m":38,"maxSlope_deg":27},
+{"id":"1341150853","name":"Little Bumpy","difficulty":"advanced","path":[[125,114],[111,106],[96,94],[83,82],[72,66],[64,52],[62,47]],"grooming":"unknown","length_m":98,"drop_m":25,"maxSlope_deg":23},
+{"id":"1341150854","name":"Terrain Park","difficulty":"intermediate","path":[[-34,78],[-27,73],[-14,57],[3,33],[15,6],[25,-19],[28,-44],[27,-68],[21,-86],[3,-107],[-21,-121],[-32,-126],[-37,-128]],"park":true,"grooming":"unknown","length_m":261,"drop_m":47,"maxSlope_deg":21},
+{"id":"1341150855","name":"Terrain Park","difficulty":"intermediate","path":[[-27,73],[-32,-126]],"park":true,"grooming":"unknown","length_m":204,"drop_m":45,"maxSlope_deg":17},
+{"id":"1341150856","name":"Chase","difficulty":"intermediate","path":[[-82,208],[-88,204],[-92,193],[-101,150],[-106,117],[-107,107],[-116,31],[-124,-40],[-125,-60],[-128,-105],[-131,-162],[-129,-174],[-125,-182],[-119,-188]],"grooming":"unknown","length_m":416,"drop_m":84,"maxSlope_deg":34},
+{"id":"1341150857","name":"Nose Dive","difficulty":"advanced","path":[[-82,208],[-96,207],[-121,200],[-135,191],[-160,173],[-179,153],[-189,135],[-190,116],[-190,111],[-186,89],[-177,57],[-170,26],[-159,3],[-138,-40],[-125,-60]],"grooming":"unknown","length_m":356,"drop_m":66,"maxSlope_deg":30},
+{"id":"1341150858","name":"Big Baby","difficulty":"advanced","path":[[-106,117],[-119,117],[-143,119],[-161,120],[-176,119],[-183,116],[-190,111]],"grooming":"unknown","length_m":92,"drop_m":28,"maxSlope_deg":30}
+]
+}

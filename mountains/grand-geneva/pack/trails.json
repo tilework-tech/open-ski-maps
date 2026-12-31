@@ -1,0 +1,25 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"805840102","name":"Timber","difficulty":"expert","path":[[159,42],[177,43],[198,33],[208,19],[212,-13],[210,-42],[205,-60],[198,-78]],"grooming":"unknown","length_m":163,"drop_m":36,"maxSlope_deg":25},
+{"id":"805840103","name":"Top Notch","difficulty":"expert","path":[[151,37],[177,-83]],"grooming":"unknown","length_m":128,"drop_m":35,"maxSlope_deg":27},
+{"id":"805840104","name":"Redwood Pass","difficulty":"advanced","path":[[151,37],[140,-4],[135,-29],[141,-53],[152,-70],[166,-82]],"grooming":"unknown","length_m":137,"drop_m":35,"maxSlope_deg":25},
+{"id":"805840105","name":"Hickory Hill","difficulty":"advanced","path":[[159,42],[151,37],[133,26],[122,14],[116,-11],[119,-41],[126,-62],[140,-73],[153,-79],[166,-82],[177,-83],[186,-83]],"grooming":"unknown","length_m":195,"drop_m":36,"maxSlope_deg":25},
+{"id":"805840106","name":"Walnut Way","difficulty":"advanced","path":[[123,65],[107,28],[102,5],[102,-16],[106,-38],[110,-58],[106,-76],[101,-81],[91,-94],[87,-99],[80,-105],[68,-105],[58,-100],[54,-88]],"grooming":"unknown","length_m":224,"drop_m":30,"maxSlope_deg":22},
+{"id":"805840107","name":"Black Oak","difficulty":"advanced","path":[[-94,102],[80,-82],[91,-94]],"grooming":"unknown","length_m":272,"drop_m":35,"maxSlope_deg":28},
+{"id":"805840108","name":"White Oak","difficulty":"advanced","path":[[-111,99],[-120,85],[-113,62],[-102,48],[-86,33],[-58,23],[-50,16],[-34,3],[-5,-35],[19,-69],[35,-81],[54,-88]],"grooming":"unknown","length_m":275,"drop_m":37,"maxSlope_deg":25},
+{"id":"805840109","name":"Blue Oak","difficulty":"intermediate","path":[[-111,99],[-94,102],[-66,96],[-33,78],[-4,54],[15,28],[66,-55],[80,-82]],"grooming":"unknown","length_m":284,"drop_m":36,"maxSlope_deg":20},
+{"id":"805840110","name":"Green Oak","difficulty":"easy","path":[[-111,99],[-100,111],[-72,110],[-38,102],[2,87],[6,85],[35,65],[41,56],[55,37],[75,2]],"grooming":"unknown","length_m":238,"drop_m":29,"maxSlope_deg":15},
+{"id":"805840111","name":"Willow Bend","difficulty":"intermediate","path":[[86,66],[76,29],[75,2],[83,-30],[101,-81]],"grooming":"unknown","length_m":155,"drop_m":23,"maxSlope_deg":21},
+{"id":"805840112","name":"Weeping Willow","difficulty":"intermediate","path":[[159,42],[123,65],[94,67],[86,66],[68,63],[41,56]],"grooming":"unknown","length_m":128,"drop_m":18,"maxSlope_deg":16},
+{"id":"805840113","name":"The Prairie","difficulty":"easy","path":[[40,-172],[40,-176],[36,-176],[33,-175],[30,-165],[32,-151],[38,-136],[46,-125],[54,-124],[57,-126]],"grooming":"unknown","length_m":77,"drop_m":3,"maxSlope_deg":11},
+{"id":"805840114","name":"The Meadows","difficulty":"easy","path":[[-50,-37],[-44,-32],[-33,-37],[-5,-82]],"grooming":"unknown","length_m":73,"drop_m":5,"maxSlope_deg":12},
+{"id":"805840115","name":"Red Pine Ridge","difficulty":"easy","path":[[-111,99],[-137,105],[-165,97],[-178,87]],"grooming":"unknown","length_m":73,"drop_m":13,"maxSlope_deg":23},
+{"id":"805840116","name":"Red Oak","difficulty":"easy","path":[[-50,16],[-81,-6],[-97,-25],[-105,-44],[-112,-100]],"grooming":"unknown","length_m":141,"drop_m":18,"maxSlope_deg":16},
+{"id":"805840117","name":"Foxtail Trail","difficulty":"easy","path":[[-178,87],[-158,83],[-144,65],[-124,32],[-121,-14],[-129,-54],[-138,-82],[-139,-100],[-132,-115]],"grooming":"unknown","length_m":236,"drop_m":28,"maxSlope_deg":22},
+{"id":"805840118","name":"Meadow Pine","difficulty":"easy","path":[[-194,76],[-188,45],[-178,12],[-173,-56],[-151,-105]],"grooming":"unknown","length_m":189,"drop_m":21,"maxSlope_deg":19},
+{"id":"805840119","name":"Birch Byway","difficulty":"easy","path":[[-178,87],[-194,76],[-206,65],[-207,27],[-203,-13],[-198,-49],[-188,-73],[-161,-102]],"grooming":"unknown","length_m":217,"drop_m":21,"maxSlope_deg":16},
+{"id":"1493493223","name":"The Basin Terrain Park","difficulty":null,"path":[[6,85],[40,118],[79,151],[82,166],[71,173],[59,172]],"park":true,"grooming":"no","length_m":141,"drop_m":22,"maxSlope_deg":22}
+]
+}

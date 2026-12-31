@@ -1,0 +1,8 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"256888020","name":"Triple Chair","archetype":"triple","seats":3,"path":[[110,-55],[68,-14],[30,24],[-17,70],[-82,134]],"rise_m":54,"minutes":2,"estimated":true},
+{"id":"1303179707","name":"Handle Tow","archetype":"surface","seats":1,"path":[[86,-154],[0,-145]],"surface":"rope","rise_m":6,"minutes":0.6,"estimated":true}
+]
+}

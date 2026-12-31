@@ -1,0 +1,17 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"736279708","name":"Wunderberg","difficulty":"easy","path":[[-47,284],[67,269]],"grooming":"unknown","length_m":116,"drop_m":14,"maxSlope_deg":11},
+{"id":"736279709","name":"Zig Zag","difficulty":"easy","path":[[-71,226],[109,159]],"grooming":"unknown","length_m":194,"drop_m":31,"maxSlope_deg":14},
+{"id":"736279710","name":"Second Chance","difficulty":"intermediate","path":[[-139,157],[-125,194],[-109,209],[-71,226]],"grooming":"unknown","length_m":105,"drop_m":22,"maxSlope_deg":16},
+{"id":"736279711","name":"Eco Alley","difficulty":"advanced","path":[[-143,142],[-1,151],[31,161],[104,156]],"grooming":"unknown","length_m":255,"drop_m":53,"maxSlope_deg":23},
+{"id":"736279712","name":"Edelweiss","difficulty":"intermediate","path":[[-134,129],[130,102]],"grooming":"unknown","length_m":271,"drop_m":56,"maxSlope_deg":16},
+{"id":"736279713","name":"Werner's Way","difficulty":"advanced","path":[[-124,93],[126,5]],"grooming":"unknown","length_m":271,"drop_m":58,"maxSlope_deg":24},
+{"id":"736279714","name":"The Other Way","difficulty":"expert","path":[[-96,47],[-20,-5],[86,-58]],"grooming":"unknown","length_m":218,"drop_m":52,"maxSlope_deg":32},
+{"id":"736279715","name":"Freida's Run","difficulty":"intermediate","path":[[-140,31],[-129,-12],[-98,-41],[-49,-51],[74,-64]],"grooming":"unknown","length_m":265,"drop_m":47,"maxSlope_deg":17},
+{"id":"736279716","name":"Ridge Runner","difficulty":"intermediate","path":[[-158,27],[-157,-102]],"grooming":"unknown","park":true,"length_m":130,"drop_m":13,"maxSlope_deg":15},
+{"id":"736279719","name":"South Park","difficulty":"intermediate","path":[[-156,-115],[8,-117]],"grooming":"unknown","park":true,"length_m":167,"drop_m":32,"maxSlope_deg":17},
+{"id":"736279720","name":"North Park","difficulty":"intermediate","path":[[-159,-165],[3,-167]],"grooming":"unknown","park":true,"length_m":165,"drop_m":29,"maxSlope_deg":24}
+]
+}

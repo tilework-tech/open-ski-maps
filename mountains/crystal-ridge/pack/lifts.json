@@ -1,0 +1,11 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"733681544","name":"Double Chair","archetype":"double","seats":2,"path":[[-89,-163],[-87,-102],[-85,-40],[-83,20],[-82,71]],"rise_m":50,"minutes":1.7,"estimated":true},
+{"id":"733681545","name":"High Speed Rope","archetype":"surface","seats":1,"path":[[-38,-166],[-62,111]],"surface":"rope","detachable":true,"rise_m":54,"minutes":2.1,"estimated":true},
+{"id":"741726417","name":"Beginner Conveyor","archetype":"carpet","seats":1,"path":[[47,187],[7,181]],"rise_m":5,"minutes":1,"estimated":true},
+{"id":"741726418","name":"Summit Handle Tow","archetype":"surface","seats":1,"path":[[-35,162],[-93,147],[-113,142]],"surface":"rope","rise_m":20,"minutes":0.6,"estimated":true},
+{"id":"1303381642","name":"Easy Street Conveyor","archetype":"carpet","seats":1,"path":[[49,9],[61,117]],"rise_m":14,"minutes":2.6,"estimated":true}
+]
+}

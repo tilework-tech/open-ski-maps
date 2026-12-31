@@ -1,0 +1,49 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Sunburst Ski Area",
+  "slug": "sunburst",
+  "region": "Kettle Moraine",
+  "state": "Wisconsin",
+  "country": "US",
+  "center": [
+    43.499,
+    -88.2242
+  ],
+  "website": "https://skisunburst.com/",
+  "nightSkiing": {
+    "available": true,
+    "source": "https://skisunburst.com/ski-snowboard/"
+  },
+  "lifts": {
+    "256888578": null,
+    "736279717": {
+      "name": "Park Rope Tow"
+    },
+    "736279718": null,
+    "736279721": null
+  },
+  "trails": {
+    "736279710": {
+      "name": "Second Chance"
+    },
+    "736279716": {
+      "park": true
+    },
+    "736279719": {
+      "park": true
+    },
+    "736279720": {
+      "park": true
+    },
+    "736279722": null,
+    "736279723": null
+  },
+  "lodges": {
+    "734696807": {
+      "name": "Rentals, Lessons and Ski Shop"
+    },
+    "734696809": {
+      "name": "Main Chalet"
+    }
+  }
+}

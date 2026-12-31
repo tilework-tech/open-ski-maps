@@ -1,0 +1,239 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "grand-geneva-wisconsin",
+  "slug": "grand-geneva",
+  "name": "The Mountain Top at Grand Geneva",
+  "region": "Lake Geneva",
+  "state": "Wisconsin",
+  "country": "US",
+  "website": "https://www.grandgeneva.com/ski-snow-sports",
+  "center": [
+    42.6106,
+    -88.3882
+  ],
+  "bounds": [
+    -88.42476,
+    42.58359,
+    -88.35164,
+    42.63761
+  ],
+  "timezone": "America/Chicago",
+  "projection": {
+    "origin": [
+      42.6106,
+      -88.3882
+    ],
+    "metersPerDegree": [
+      111086.3,
+      82054.1
+    ]
+  },
+  "radius_m": 3000,
+  "elevation": {
+    "summit_m": 293,
+    "base_m": 256
+  },
+  "stats": {
+    "lifts": 6,
+    "trails": 19,
+    "vertical_m": 37,
+    "trailLength_km": 3.3,
+    "easy": 8,
+    "intermediate": 3,
+    "advanced": 5,
+    "expert": 2,
+    "glades": 0,
+    "lit": 0,
+    "longestRun_m": 284
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "https://www.grandgeneva.com/ski-snow-sports"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 601,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 1536,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 1
+    }
+  },
+  "areas": [
+    {
+      "name": "Grand Valley",
+      "point": [
+        -105,
+        91
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "The Mountain Top at Grand Geneva",
+      "icon": "peak",
+      "target": [
+        40,
+        -6
+      ],
+      "elevation_m": 279,
+      "eye": [
+        1026,
+        465,
+        -1094
+      ],
+      "width_m": 1680
+    },
+    {
+      "name": "The Mountain Top Ski Chalet",
+      "icon": "camera",
+      "target": [
+        21,
+        21
+      ],
+      "eye": [
+        786,
+        520,
+        -839
+      ],
+      "labels": [
+        "493595077",
+        "256886679",
+        "256886680",
+        "256886681",
+        "256886682",
+        "256886683",
+        "1493493222"
+      ],
+      "readout": [
+        144,
+        -110
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        80,
+        -82
+      ],
+      "eye": [
+        -207,
+        900,
+        -1486
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        3,
+        -1
+      ],
+      "eye": [
+        0,
+        2801,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 1820
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        42.60978,
+        -88.38948
+      ],
+      "elevation_m": 293
+    },
+    "base": {
+      "coordinates": [
+        42.61173,
+        -88.38751
+      ],
+      "elevation_m": 256
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/MKX/73,44/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KBUU/observations?limit=240",
+      "label": "NWS MKX and Burlington Municipal Airport"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS · USGS 3DEP, GMTED2010 and SRTM",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "Public domain (USGS)"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS MKX and Burlington Municipal Airport",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-31T05:59:49.701Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-31T05:45:23Z",
+    "elevation": [
+      "WI_SEWRPC_2017 100%"
+    ],
+    "warnings": []
+  },
+  "backcountry": {
+    "available": false,
+    "because": []
+  },
+  "files": {
+    "weather": "weather.json"
+  }
+}

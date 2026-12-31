@@ -1,0 +1,15 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"1236285755","name":"Razor's Edge","difficulty":"intermediate","path":[[-82,134],[-71,142],[-53,144],[-40,140],[-13,128],[19,108],[42,88],[86,37],[121,-10],[129,-24],[131,-31],[129,-49],[125,-60],[119,-67],[115,-69],[111,-69],[102,-61]],"grooming":"unknown","length_m":357,"drop_m":54,"maxSlope_deg":17},
+{"id":"1236285756","name":"Big Dipper","difficulty":"intermediate","path":[[-82,134],[-81,116],[-75,103],[-24,46],[47,-21],[81,-53],[92,-59],[102,-61]],"grooming":"unknown","length_m":281,"drop_m":53,"maxSlope_deg":19},
+{"id":"1303179701","name":"Racers Ruin","difficulty":"advanced","path":[[-53,144],[13,147],[28,147],[43,137],[78,102],[96,85],[121,55],[134,33],[136,25],[136,4],[131,-31]],"grooming":"unknown","length_m":308,"drop_m":49,"maxSlope_deg":19},
+{"id":"1303179702","name":"Mach Schnell","difficulty":"advanced","path":[[28,147],[45,145],[64,140],[78,134],[106,120],[125,104],[133,95],[137,83],[140,58],[140,41],[136,4]],"grooming":"unknown","length_m":218,"drop_m":39,"maxSlope_deg":23},
+{"id":"1303179703","name":"Bunny's Run","difficulty":"easy","path":[[-82,134],[-98,89],[-116,40],[-125,14],[-142,-34],[-142,-47],[-139,-58],[-132,-68],[-116,-80],[-93,-88],[-67,-91],[-37,-92],[-26,-91],[8,-88],[61,-75],[88,-67],[102,-61],[110,-55]],"grooming":"unknown","length_m":473,"drop_m":54,"maxSlope_deg":16},
+{"id":"1303179704","name":"Long Chute","difficulty":"intermediate","path":[[-98,89],[-70,26],[-57,6],[-22,-28],[23,-65],[38,-72],[61,-75]],"grooming":"unknown","length_m":245,"drop_m":46,"maxSlope_deg":18},
+{"id":"1303179705","name":"Hesitation","difficulty":"intermediate","path":[[-125,14],[-26,-91]],"grooming":"unknown","length_m":147,"drop_m":28,"maxSlope_deg":14},
+{"id":"1303179706","name":"Devils Delight","difficulty":"advanced","path":[[78,134],[98,106],[104,95],[113,78],[124,60],[134,33]],"grooming":"unknown","length_m":119,"drop_m":28,"maxSlope_deg":22},
+{"id":"1303179708","name":"","difficulty":"easy","path":[[0,-145],[1,-137],[5,-130],[13,-126],[25,-123],[47,-124],[65,-126],[76,-131],[83,-137],[86,-146],[86,-154]],"grooming":"unknown","length_m":117,"drop_m":7,"maxSlope_deg":8}
+]
+}

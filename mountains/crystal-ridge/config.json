@@ -1,0 +1,42 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Crystal Ridge",
+  "slug": "crystal-ridge",
+  "region": "Milwaukee County",
+  "state": "Wisconsin",
+  "country": "US",
+  "center": [
+    42.9204,
+    -88.0163
+  ],
+  "website": "https://crystalridge.com/",
+  "nightSkiing": {
+    "available": true,
+    "source": "https://crystalridge.com/mountain-info/hours"
+  },
+  "lifts": {
+    "733681543": null
+  },
+  "trails": {
+    "741726414": {
+      "difficulty": null,
+      "park": true
+    },
+    "741726415": {
+      "difficulty": null,
+      "park": true
+    },
+    "741726416": {
+      "difficulty": null,
+      "park": true
+    }
+  },
+  "lodges": {
+    "664179732": {
+      "name": "Main Lodge"
+    },
+    "664179733": {
+      "name": "Rentals"
+    }
+  }
+}

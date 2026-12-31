@@ -1,0 +1,9 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"256889430","name":"East Side Rope Tow","archetype":"surface","seats":1,"path":[[162,-229],[148,-16]],"surface":"rope","rise_m":44,"minutes":1.6,"estimated":true},
+{"id":"256889432","name":"Hill 2 Rope Tow","archetype":"surface","seats":1,"path":[[-120,15],[-108,195]],"surface":"rope","rise_m":28,"minutes":1.3,"estimated":true},
+{"id":"256889433","name":"Hill 1 Rope Tow","archetype":"surface","seats":1,"path":[[-181,141],[-130,210]],"surface":"rope","rise_m":14,"minutes":0.6,"estimated":true}
+]
+}

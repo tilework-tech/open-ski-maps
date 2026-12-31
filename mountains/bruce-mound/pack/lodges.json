@@ -1,0 +1,13 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"lodges": [
+{"id":"676271477","name":"Bruce Mound Chalet","point":[156,-120]}
+],
+"places": [
+{"id":"349444042","name":"Bruce Mound","kind":"peak","point":[-371,150]}
+],
+"buildings": [
+{"height_m":22,"path":[[135,-127],[147,-125],[148,-132],[168,-129],[167,-121],[176,-119],[172,-101],[132,-107],[135,-127]]}
+]
+}

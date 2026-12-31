@@ -1,0 +1,8 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"1285802919","name":"Lift 1","archetype":"double","seats":2,"path":[[180,28],[123,24],[34,17],[-28,13],[-126,5],[-172,3]],"rise_m":76,"minutes":2.6,"estimated":true},
+{"id":"1449570660","name":"Tow Rope 1","archetype":"carpet","seats":1,"path":[[190,143],[71,128],[35,123],[5,119]],"rise_m":24,"minutes":4.5,"estimated":true}
+]
+}

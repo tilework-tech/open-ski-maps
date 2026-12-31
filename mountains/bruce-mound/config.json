@@ -1,0 +1,40 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Bruce Mound",
+  "slug": "bruce-mound",
+  "region": "Clark County",
+  "state": "Wisconsin",
+  "country": "US",
+  "center": [
+    44.4459,
+    -90.7814
+  ],
+  "website": "https://www.clarkcountywi.gov/brucemound",
+  "nightSkiing": {
+    "available": true,
+    "source": "https://www.clarkcountywi.gov/brucemound"
+  },
+  "navigation": false,
+  "lifts": {
+    "676271468": {
+      "archetype": "triple",
+      "seats": 3
+    },
+    "1360484139": null
+  },
+  "trails": {
+    "676271465": {
+      "difficulty": null,
+      "park": true
+    },
+    "1360484141": {
+      "difficulty": null,
+      "park": true
+    }
+  },
+  "lodges": {
+    "676271477": {
+      "name": "Bruce Mound Chalet"
+    }
+  }
+}

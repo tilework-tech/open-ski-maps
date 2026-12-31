@@ -1,0 +1,8 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"256899705","name":"Double Chair","archetype":"double","seats":2,"path":[[74,-120],[59,-79],[43,-39],[25,9],[-1,76],[-27,145],[-54,217]],"rise_m":62,"minutes":2.7,"estimated":true},
+{"id":"256899707","name":"Blue T-Bar","archetype":"surface","seats":2,"path":[[-46,-229],[-196,80]],"surface":"t-bar","rise_m":58,"minutes":2.5,"estimated":true}
+]
+}

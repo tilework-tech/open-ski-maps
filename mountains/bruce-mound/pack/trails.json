@@ -1,0 +1,19 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"676271465","name":"Show Off","difficulty":null,"path":[[249,95],[154,-25]],"grooming":"no","park":true,"length_m":154,"drop_m":18,"maxSlope_deg":28},
+{"id":"676271466","name":"Ahl-The-Way","difficulty":"advanced","path":[[-258,89],[-193,92],[-148,94],[-76,96],[112,126]],"grooming":"unknown","length_m":382,"drop_m":84,"maxSlope_deg":27},
+{"id":"676271467","name":"John's Run","difficulty":"advanced","path":[[-258,89],[-250,68],[-209,41],[-171,19],[-92,-26],[-44,-55],[14,-90],[43,-102],[81,-115]],"grooming":"unknown","length_m":413,"drop_m":90,"maxSlope_deg":38},
+{"id":"676271469","name":"Jackson Banks","difficulty":"easy","path":[[279,66],[188,-69]],"grooming":"unknown","length_m":164,"drop_m":23,"maxSlope_deg":13},
+{"id":"676271470","name":"Half-Moon","difficulty":"intermediate","path":[[-258,89],[-294,109],[-308,124],[-312,140],[-306,158],[-292,198],[-274,232],[-241,249],[-188,262],[-136,255],[-77,241],[19,197],[80,157],[112,126]],"grooming":"unknown","length_m":613,"drop_m":84,"maxSlope_deg":30},
+{"id":"676271471","name":"Gorgeous Gorge","difficulty":"expert","path":[[-242,-45],[-288,-112],[-314,-151],[-323,-180],[-327,-197],[-306,-236],[-294,-250],[-275,-252],[-243,-243],[-216,-234],[-178,-229]],"grooming":"unknown","length_m":364,"drop_m":45,"maxSlope_deg":31},
+{"id":"676271472","name":"Mound Beach","difficulty":"advanced","path":[[-258,89],[-306,158]],"grooming":"unknown","length_m":84,"drop_m":11,"maxSlope_deg":23},
+{"id":"676271473","name":"Sunny Slope","difficulty":"advanced","path":[[-258,89],[-243,159],[-219,187],[-149,226],[-77,241]],"grooming":"unknown","length_m":271,"drop_m":64,"maxSlope_deg":30},
+{"id":"676271474","name":"Silent Hill","difficulty":"advanced","path":[[-250,68],[-255,25],[-251,-11],[-242,-45],[-233,-56],[-213,-81],[-194,-96],[-148,-102],[-96,-105],[-62,-108],[-10,-105],[43,-102]],"grooming":"unknown","length_m":435,"drop_m":85,"maxSlope_deg":32},
+{"id":"676271475","name":"Curious Gorge","difficulty":"expert","path":[[-288,-112],[-271,-158],[-244,-194],[-222,-213],[-178,-229]],"grooming":"unknown","length_m":176,"drop_m":45,"maxSlope_deg":29},
+{"id":"676271476","name":"","difficulty":"expert","path":[[-178,-229],[-136,-235],[-106,-230],[-71,-214],[-16,-180],[65,-132],[81,-115]],"grooming":"unknown","length_m":296,"drop_m":28,"maxSlope_deg":22},
+{"id":"1360484137","name":"Quick Draw","difficulty":"intermediate","path":[[292,145],[181,161]],"grooming":"unknown","length_m":113,"drop_m":16,"maxSlope_deg":23},
+{"id":"1360484141","name":"Terrain Park","difficulty":null,"path":[[332,22],[275,-123]],"park":true,"grooming":"no","length_m":157,"drop_m":22,"maxSlope_deg":21}
+]
+}
