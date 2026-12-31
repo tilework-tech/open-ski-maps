@@ -1,0 +1,23 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"243687904","name":"Chair 6","archetype":"double","seats":2,"path":[[122,-510],[102,-466],[75,-408],[72,-400],[29,-306],[18,-284],[1,-246],[-21,-197],[-39,-158]],"rise_m":74,"minutes":2.9,"estimated":true},
+{"id":"243687905","name":"Chair 4","archetype":"double","seats":2,"path":[[-150,-483],[-159,-433],[-170,-373],[-175,-348],[-176,-343]],"rise_m":18,"minutes":1,"estimated":true},
+{"id":"243687906","name":"Chair 17","archetype":"double","seats":2,"path":[[126,417],[83,412],[31,406],[-53,396],[-86,393],[-126,388],[-189,381],[-228,376],[-237,375]],"rise_m":70,"minutes":2.7,"estimated":true},
+{"id":"243687907","name":"Chair 16","archetype":"double","seats":2,"path":[[167,348],[158,345],[108,331],[20,305],[-34,290],[-67,280],[-74,278]],"rise_m":63,"minutes":1.9,"estimated":true},
+{"id":"243687908","name":"Chair 7","archetype":"double","seats":2,"path":[[181,-444],[178,-390],[174,-322],[168,-252],[168,-221]],"rise_m":58,"minutes":1.7,"estimated":true},
+{"id":"243687909","name":"Chair 3","archetype":"triple","seats":3,"path":[[-236,-493],[-254,-446],[-268,-409],[-280,-377],[-298,-332],[-314,-291],[-322,-269],[-340,-222]],"rise_m":71,"minutes":2.2,"estimated":true},
+{"id":"243687910","name":"Chair 2","archetype":"quad","seats":4,"path":[[-317,-488],[-330,-454],[-347,-406],[-352,-393],[-375,-331],[-388,-296],[-400,-262],[-419,-211],[-426,-193],[-434,-166]],"rise_m":83,"minutes":2.6,"estimated":true},
+{"id":"243687911","name":"Chair 1","archetype":"double","seats":2,"path":[[-369,-507],[-372,-500],[-375,-487],[-403,-389],[-420,-331],[-437,-273],[-453,-215],[-464,-177],[-466,-170]],"rise_m":82,"minutes":2.6,"estimated":true},
+{"id":"243687913","name":"Chair 12","archetype":"double","seats":2,"path":[[336,35],[327,27],[289,-2],[271,-17],[218,-58],[208,-66]],"rise_m":53,"minutes":1.3,"estimated":true},
+{"id":"243687914","name":"Chair 9","archetype":"double","seats":2,"path":[[403,-491],[385,-441],[361,-371],[342,-317],[322,-262],[302,-205],[292,-176],[290,-170]],"rise_m":50,"minutes":2.5,"estimated":true},
+{"id":"243687915","name":"Chair 5","archetype":"double","seats":2,"path":[[-73,-443],[-77,-434],[-79,-430],[-91,-401],[-125,-323],[-157,-249],[-170,-218],[-204,-140],[-223,-95]],"rise_m":82,"minutes":2.8,"estimated":true},
+{"id":"243736722","name":"Chair 15","archetype":"double","seats":2,"path":[[217,270],[154,253],[92,235],[38,221],[-23,204],[-87,186],[-147,170],[-217,150],[-246,144]],"rise_m":84,"minutes":3.5,"estimated":true},
+{"id":"243736723","name":"Chair 13","archetype":"triple","seats":3,"path":[[310,124],[250,119],[193,115],[81,107],[33,103],[-34,98],[-95,94],[-161,89],[-223,85],[-240,84],[-246,83]],"rise_m":89,"minutes":4.1,"estimated":true},
+{"id":"244790555","name":"Chair 11","archetype":"double","seats":2,"path":[[505,-245],[454,-218],[394,-187],[363,-170],[323,-149],[239,-105],[214,-92]],"rise_m":58,"minutes":2.4,"estimated":true},
+{"id":"244790556","name":"Chair 10","archetype":"double","seats":2,"path":[[487,-413],[459,-374],[418,-319],[379,-267],[346,-222],[322,-189],[317,-182]],"rise_m":46,"minutes":2.1,"estimated":true},
+{"id":"892414179","name":"Meadows Conveyor","archetype":"carpet","seats":1,"path":[[528,-402],[513,-362]],"rise_m":4,"minutes":1,"estimated":true},
+{"id":"1318146186","name":"Magic Conveyor","archetype":"carpet","seats":1,"path":[[-87,-433],[-113,-391]],"rise_m":6,"minutes":1.2,"estimated":true}
+]
+}

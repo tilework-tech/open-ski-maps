@@ -2255,7 +2255,8 @@
     },
     {
       "rank": 143,
-      "status": "next",
+      "slug": "lutsen-mountains",
+      "status": "live",
       "name": "Lutsen Mountains",
       "state": "MN",
       "country": "US",
@@ -3183,7 +3184,8 @@
     },
     {
       "rank": 201,
-      "status": "next",
+      "slug": "afton-alps",
+      "status": "live",
       "name": "Afton Alps",
       "state": "MN",
       "country": "US",
@@ -3278,7 +3280,8 @@
     },
     {
       "rank": 207,
-      "status": "next",
+      "slug": "cascade-mountain",
+      "status": "live",
       "name": "Cascade Mountain",
       "state": "WI",
       "country": "US",
@@ -3293,7 +3296,8 @@
     },
     {
       "rank": 208,
-      "status": "next",
+      "slug": "granite-peak",
+      "status": "live",
       "name": "Granite Peak Ski Area",
       "state": "WI",
       "country": "US",
@@ -3548,7 +3552,8 @@
     },
     {
       "rank": 224,
-      "status": "next",
+      "slug": "terry-peak",
+      "status": "live",
       "name": "Terry Peak Ski Area",
       "state": "SD",
       "country": "US",
@@ -3916,7 +3921,8 @@
     },
     {
       "rank": 247,
-      "status": "next",
+      "slug": "welch-village",
+      "status": "live",
       "name": "Welch Village",
       "state": "MN",
       "country": "US",

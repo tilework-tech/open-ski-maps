@@ -1,0 +1,69 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Afton Alps",
+  "slug": "afton-alps",
+  "region": "St. Croix Valley",
+  "state": "Minnesota",
+  "country": "US",
+  "website": "https://www.aftonalps.com/",
+  "center": [
+    44.8529,
+    -92.7859
+  ],
+  "lifts": {
+    "243687911": {
+      "name": "Chair 1"
+    },
+    "243687910": {
+      "name": "Chair 2"
+    },
+    "243687909": {
+      "name": "Chair 3"
+    },
+    "243687905": {
+      "name": "Chair 4"
+    },
+    "243687915": {
+      "name": "Chair 5"
+    },
+    "243687904": {
+      "name": "Chair 6"
+    },
+    "243687908": {
+      "name": "Chair 7"
+    },
+    "243687914": {
+      "name": "Chair 9"
+    },
+    "244790556": {
+      "name": "Chair 10"
+    },
+    "244790555": {
+      "name": "Chair 11"
+    },
+    "243687913": {
+      "name": "Chair 12"
+    },
+    "243736723": {
+      "name": "Chair 13"
+    },
+    "243736722": {
+      "name": "Chair 15"
+    },
+    "243687907": {
+      "name": "Chair 16"
+    },
+    "243687906": {
+      "name": "Chair 17"
+    },
+    "1318146186": {
+      "name": "Magic Conveyor"
+    },
+    "892414179": {
+      "name": "Meadows Conveyor"
+    },
+    "243687912": null,
+    "256864080": null,
+    "243736724": null
+  }
+}

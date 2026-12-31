@@ -1,0 +1,268 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "cascade-mountain-wisconsin",
+  "slug": "cascade-mountain",
+  "name": "Cascade Mountain",
+  "region": "Baraboo Hills",
+  "state": "Wisconsin",
+  "country": "US",
+  "website": "https://www.cascademountain.com/",
+  "center": [
+    43.4991,
+    -89.5135
+  ],
+  "bounds": [
+    -89.55059,
+    43.4721,
+    -89.47641,
+    43.5261
+  ],
+  "timezone": "America/Chicago",
+  "projection": {
+    "origin": [
+      43.4991,
+      -89.5135
+    ],
+    "metersPerDegree": [
+      111103.6,
+      80877.9
+    ]
+  },
+  "radius_m": 3000,
+  "elevation": {
+    "summit_m": 381,
+    "base_m": 254
+  },
+  "stats": {
+    "lifts": 11,
+    "trails": 58,
+    "vertical_m": 127,
+    "trailLength_km": 16.9,
+    "easy": 26,
+    "intermediate": 20,
+    "advanced": 11,
+    "expert": 0,
+    "glades": 0,
+    "lit": 46,
+    "longestRun_m": 758
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit runs"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 601,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 1536,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 1
+    }
+  },
+  "areas": [
+    {
+      "name": "Cascade Mountain",
+      "point": [
+        -423,
+        673
+      ]
+    },
+    {
+      "name": "Peak Lodge",
+      "point": [
+        -357,
+        -546
+      ]
+    },
+    {
+      "name": "Mountain Top Express",
+      "point": [
+        -447,
+        242
+      ]
+    },
+    {
+      "name": "B-Dub",
+      "point": [
+        79,
+        375
+      ]
+    },
+    {
+      "name": "Cottontail",
+      "point": [
+        -786,
+        -296
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Cascade Mountain",
+      "icon": "peak",
+      "target": [
+        -333,
+        -15
+      ],
+      "elevation_m": 333,
+      "eye": [
+        525,
+        648,
+        -2024
+      ],
+      "width_m": 1680
+    },
+    {
+      "name": "Peak Lodge",
+      "icon": "camera",
+      "target": [
+        -402,
+        -372
+      ],
+      "eye": [
+        288,
+        520,
+        -1113
+      ],
+      "labels": [
+        "406588090",
+        "256893687",
+        "256893688",
+        "256893690",
+        "256893691",
+        "256893692",
+        "256893693",
+        "256893694"
+      ],
+      "readout": [
+        -357,
+        -546
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        -1000,
+        -600
+      ],
+      "eye": [
+        834,
+        900,
+        -1247
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        -185,
+        -98
+      ],
+      "eye": [
+        0,
+        2801,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 1820
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        43.49675,
+        -89.51831
+      ],
+      "elevation_m": 381
+    },
+    "base": {
+      "coordinates": [
+        43.50405,
+        -89.51894
+      ],
+      "elevation_m": 254
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/MKX/33,84/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KDLL/observations?limit=240",
+      "label": "NWS MKX and Baraboo Wisconsin Dells Airport"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS · USGS 3DEP, GMTED2010 and SRTM",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "Public domain (USGS)"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS MKX and Baraboo Wisconsin Dells Airport",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-31T00:10:42.836Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-31T00:03:30Z",
+    "elevation": [
+      "WI_8County_2020_A20 100%"
+    ],
+    "warnings": []
+  },
+  "backcountry": {
+    "available": false,
+    "because": []
+  },
+  "files": {
+    "weather": "weather.json"
+  }
+}

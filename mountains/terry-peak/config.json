@@ -1,0 +1,19 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Terry Peak Ski Area",
+  "slug": "terry-peak",
+  "region": "Black Hills",
+  "state": "South Dakota",
+  "country": "US",
+  "website": "https://terrypeak.com/",
+  "center": [
+    44.3329,
+    -103.8317
+  ],
+  "lodges": {
+    "329911575": {},
+    "lodge-ornl-2610740": {
+      "name": "Nevada Gulch Lodge"
+    }
+  }
+}

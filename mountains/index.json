@@ -8110,5 +8110,119 @@
     "night": false,
     "source": "https://www.skimarmot.com/",
     "liveOps": true
+  },
+  {
+    "slug": "lutsen-mountains",
+    "name": "Lutsen Mountains",
+    "state": "MN",
+    "region": "MN",
+    "center": [
+      -90.7207,
+      47.6574
+    ],
+    "status": "live",
+    "vertical": 781,
+    "trails": 103,
+    "lifts": 8,
+    "glades": true,
+    "backcountry": false,
+    "night": false,
+    "source": "https://www.lutsen.com/",
+    "liveOps": true
+  },
+  {
+    "slug": "afton-alps",
+    "name": "Afton Alps",
+    "state": "MN",
+    "region": "MN",
+    "center": [
+      -92.7859,
+      44.8529
+    ],
+    "status": "live",
+    "vertical": 315,
+    "trails": 59,
+    "lifts": 17,
+    "glades": false,
+    "backcountry": false,
+    "night": true,
+    "source": "https://www.aftonalps.com/",
+    "liveOps": true
+  },
+  {
+    "slug": "welch-village",
+    "name": "Welch Village",
+    "state": "MN",
+    "region": "MN",
+    "center": [
+      -92.7303,
+      44.5549
+    ],
+    "status": "live",
+    "vertical": 325,
+    "trails": 57,
+    "lifts": 10,
+    "glades": true,
+    "backcountry": false,
+    "night": true,
+    "source": "https://www.welchvillage.com/",
+    "liveOps": true
+  },
+  {
+    "slug": "cascade-mountain",
+    "name": "Cascade Mountain",
+    "state": "WI",
+    "region": "WI",
+    "center": [
+      -89.5135,
+      43.4991
+    ],
+    "status": "live",
+    "vertical": 417,
+    "trails": 58,
+    "lifts": 11,
+    "glades": false,
+    "backcountry": false,
+    "night": true,
+    "source": "https://www.cascademountain.com/",
+    "liveOps": false
+  },
+  {
+    "slug": "granite-peak",
+    "name": "Granite Peak Ski Area",
+    "state": "WI",
+    "region": "WI",
+    "center": [
+      -89.6856,
+      44.9251
+    ],
+    "status": "live",
+    "vertical": 666,
+    "trails": 58,
+    "lifts": 7,
+    "glades": true,
+    "backcountry": false,
+    "night": true,
+    "source": "https://www.skigranitepeak.com/",
+    "liveOps": true
+  },
+  {
+    "slug": "terry-peak",
+    "name": "Terry Peak Ski Area",
+    "state": "SD",
+    "region": "SD",
+    "center": [
+      -103.8317,
+      44.3329
+    ],
+    "status": "live",
+    "vertical": 1079,
+    "trails": 28,
+    "lifts": 5,
+    "glades": false,
+    "backcountry": false,
+    "night": false,
+    "source": "https://terrypeak.com/",
+    "liveOps": true
   }
 ]

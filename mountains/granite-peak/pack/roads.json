@@ -1,0 +1,12 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"name":"Snowbird Avenue","path":[[345,-1021],[353,-618]]},
+{"name":"North Mountain Road","path":[[311,-1020],[209,-1017],[-719,-1005],[-818,-1005],[-986,-1001],[-1268,-997],[-2029,-994]]},
+{"name":"Robin Lane","path":[[1468,-615],[1218,-615],[802,-618]]},
+{"name":"Partridge Avenue","path":[[791,-1024],[802,-618]]},
+{"name":"North Mountain Road","path":[[1108,-1004],[1081,-1011],[1052,-1016],[980,-1020],[765,-1025],[670,-1025],[391,-1021]]},
+{"name":"North Mountain Road","path":[[391,-1021],[311,-1020]]}
+]
+}

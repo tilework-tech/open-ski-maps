@@ -1,0 +1,269 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "afton-alps-minnesota",
+  "slug": "afton-alps",
+  "name": "Afton Alps",
+  "region": "St. Croix Valley",
+  "state": "Minnesota",
+  "country": "US",
+  "website": "https://www.aftonalps.com/",
+  "center": [
+    44.8529,
+    -92.7859
+  ],
+  "bounds": [
+    -92.82385,
+    44.8259,
+    -92.74795,
+    44.8799
+  ],
+  "timezone": "America/Chicago",
+  "projection": {
+    "origin": [
+      44.8529,
+      -92.7859
+    ],
+    "metersPerDegree": [
+      111130.1,
+      79048.4
+    ]
+  },
+  "radius_m": 3000,
+  "elevation": {
+    "summit_m": 309,
+    "base_m": 213
+  },
+  "stats": {
+    "lifts": 17,
+    "trails": 59,
+    "vertical_m": 96,
+    "trailLength_km": 13.7,
+    "easy": 15,
+    "intermediate": 27,
+    "advanced": 12,
+    "expert": 0,
+    "glades": 0,
+    "lit": 1,
+    "longestRun_m": 561
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit runs"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 601,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 1536,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 1
+    }
+  },
+  "areas": [
+    {
+      "name": "Alps Lodge",
+      "point": [
+        -181,
+        -529
+      ]
+    },
+    {
+      "name": "Alpine Lodge",
+      "point": [
+        -358,
+        -166
+      ]
+    },
+    {
+      "name": "Meadows Lodge",
+      "point": [
+        450,
+        -396
+      ]
+    },
+    {
+      "name": "Highlands Lodge",
+      "point": [
+        -129,
+        260
+      ]
+    },
+    {
+      "name": "Chair 7",
+      "point": [
+        168,
+        -221
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Afton Alps",
+      "icon": "peak",
+      "target": [
+        72,
+        -101
+      ],
+      "elevation_m": 273,
+      "eye": [
+        1447,
+        577,
+        -1172
+      ],
+      "width_m": 1680
+    },
+    {
+      "name": "Alps Lodge",
+      "icon": "camera",
+      "target": [
+        -321,
+        -416
+      ],
+      "eye": [
+        894,
+        520,
+        -724
+      ],
+      "labels": [
+        "1352621951",
+        "243687904",
+        "243687905",
+        "243687908",
+        "243687909",
+        "243687910",
+        "243687911",
+        "243687914"
+      ],
+      "readout": [
+        -181,
+        -529
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        400,
+        -600
+      ],
+      "eye": [
+        -453,
+        900,
+        1430
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        0,
+        1
+      ],
+      "eye": [
+        0,
+        2801,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 1820
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        44.85215,
+        -92.78901
+      ],
+      "elevation_m": 309
+    },
+    "base": {
+      "coordinates": [
+        44.8551,
+        -92.77951
+      ],
+      "elevation_m": 213
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/MPX/124,66/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/K21D/observations?limit=240",
+      "label": "NWS MPX and Lake Elmo Airport"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS · USGS 3DEP, GMTED2010 and SRTM",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "Public domain (USGS)"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS MPX and Lake Elmo Airport",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-31T00:10:36.645Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-31T00:00:26Z",
+    "elevation": [
+      "MN_CentralMissRiver_B22 88%",
+      "WI_Statewide_2021_B21 12%"
+    ],
+    "warnings": []
+  },
+  "backcountry": {
+    "available": false,
+    "because": []
+  },
+  "files": {
+    "weather": "weather.json"
+  }
+}

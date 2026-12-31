@@ -666,6 +666,7 @@
       "name": "Vail Resorts (Epic)",
       "status": "wired",
       "mountains": [
+        "afton-alps",
         "attitash",
         "beaver-creek",
         "big-boulder-ski-resort-area",
@@ -2840,6 +2841,44 @@
       "mountains": ["antelope-butte"],
       "basis": "The public report describes planned operations. The map cannot distinguish plans from confirmed openings.",
       "contact": "https://www.skiantelopebutte.com/weather-reports"
+    },
+    "lutsen-mountains": {
+      "name": "Lutsen Mountains",
+      "status": "wired",
+      "mountains": ["lutsen-mountains"],
+      "basis": "Robots.txt allows the public mountain report. It lists lifts, runs and grooming, and dates only its words. The published terms do not limit automated reading or reuse of the report.",
+      "terms": "https://www.lutsen.com/terms-and-responsibilities",
+      "contact": "https://www.lutsen.com/contact-us"
+    },
+    "granite-peak": {
+      "name": "Granite Peak Ski Area",
+      "status": "wired",
+      "mountains": ["granite-peak"],
+      "basis": "Robots.txt allows the public mountain report. It lists lifts, runs, parks and grooming, and dates only its words. The published terms do not limit automated reading or reuse of the report.",
+      "terms": "https://www.skigranitepeak.com/terms-conditions",
+      "contact": "https://www.skigranitepeak.com/contact-us"
+    },
+    "terry-peak": {
+      "name": "Terry Peak Ski Area",
+      "status": "wired",
+      "mountains": ["terry-peak"],
+      "basis": "Robots.txt allows the public trails and lifts page. It has a time and lists lifts, runs and grooming.",
+      "contact": "https://terrypeak.com/contact"
+    },
+    "welch-village": {
+      "name": "Welch Village",
+      "status": "wired",
+      "mountains": ["welch-village"],
+      "basis": "Robots.txt allows the public snow report. It dates its list of open and closed runs. It lists no lifts or grooming. The published terms do not limit automated reading or reuse of the report.",
+      "terms": "https://www.welchvillage.com/terms-and-conditions/",
+      "contact": "https://www.welchvillage.com/contact/"
+    },
+    "cascade-mountain": {
+      "name": "Cascade Mountain",
+      "status": "blocked",
+      "mountains": ["cascade-mountain"],
+      "basis": "The website answers an identified program with a bot check, even for robots.txt.",
+      "contact": "https://www.cascademountain.com/"
     }
   }
 }

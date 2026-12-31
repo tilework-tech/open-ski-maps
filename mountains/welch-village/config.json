@@ -1,0 +1,32 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Welch Village",
+  "slug": "welch-village",
+  "region": "Cannon River Valley",
+  "state": "Minnesota",
+  "country": "US",
+  "website": "https://www.welchvillage.com/",
+  "center": [
+    44.5549,
+    -92.7303
+  ],
+  "nightSkiing": {
+    "available": true,
+    "source": "https://www.welchvillage.com/hours/"
+  },
+  "lifts": {
+    "1497035525": {
+      "name": "Rope Tow"
+    }
+  },
+  "trails": {
+    "889409507": null
+  },
+  "lodges": {
+    "93358331": {},
+    "93358291": {}
+  },
+  "backcountry": {
+    "889409507": null
+  }
+}

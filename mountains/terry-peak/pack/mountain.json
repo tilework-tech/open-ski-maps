@@ -1,0 +1,268 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "terry-peak-south-dakota",
+  "slug": "terry-peak",
+  "name": "Terry Peak Ski Area",
+  "region": "Black Hills",
+  "state": "South Dakota",
+  "country": "US",
+  "website": "https://terrypeak.com/",
+  "center": [
+    44.3329,
+    -103.8317
+  ],
+  "bounds": [
+    -103.86931,
+    44.3059,
+    -103.79409,
+    44.3599
+  ],
+  "timezone": "America/Denver",
+  "projection": {
+    "origin": [
+      44.3329,
+      -103.8317
+    ],
+    "metersPerDegree": [
+      111119.9,
+      79756.4
+    ]
+  },
+  "radius_m": 3000,
+  "elevation": {
+    "summit_m": 2131,
+    "base_m": 1802
+  },
+  "stats": {
+    "lifts": 5,
+    "trails": 28,
+    "vertical_m": 329,
+    "trailLength_km": 15.8,
+    "easy": 5,
+    "intermediate": 13,
+    "advanced": 10,
+    "expert": 0,
+    "glades": 0,
+    "lit": 0,
+    "longestRun_m": 1485
+  },
+  "nightSkiing": {
+    "available": null
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 601,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 1536,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 1
+    }
+  },
+  "areas": [
+    {
+      "name": "Terry Peak",
+      "point": [
+        -279,
+        602
+      ]
+    },
+    {
+      "name": "Bald Mountain",
+      "point": [
+        873,
+        -972
+      ]
+    },
+    {
+      "name": "Green Mountain",
+      "point": [
+        -235,
+        -1096
+      ]
+    },
+    {
+      "name": "Stewart Lodge",
+      "point": [
+        -689,
+        -189
+      ]
+    },
+    {
+      "name": "Nevada Gulch Lodge",
+      "point": [
+        609,
+        -422
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Terry Peak Ski Area",
+      "icon": "peak",
+      "target": [
+        -111,
+        -61
+      ],
+      "elevation_m": 2006,
+      "eye": [
+        1486,
+        771,
+        -1993
+      ],
+      "width_m": 1822
+    },
+    {
+      "name": "Stewart Lodge",
+      "icon": "camera",
+      "target": [
+        -797,
+        -45
+      ],
+      "eye": [
+        687,
+        520,
+        -922
+      ],
+      "labels": [
+        "329911575",
+        "256858933",
+        "256858935",
+        "256858937"
+      ],
+      "readout": [
+        -689,
+        -189
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        -200,
+        -1000
+      ],
+      "eye": [
+        -535,
+        900,
+        -1401
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        -2,
+        -3
+      ],
+      "eye": [
+        0,
+        3037,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 1973
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        44.32804,
+        -103.83483
+      ],
+      "elevation_m": 2131
+    },
+    "base": {
+      "coordinates": [
+        44.33725,
+        -103.82443
+      ],
+      "elevation_m": 1802
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/UNR/78,71/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KSPF/observations?limit=240",
+      "label": "NWS UNR and Spearfish / Clyde Ice"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Lodge outline from USA Structures, Oak Ridge National Laboratory and FEMA",
+      "url": "https://www.arcgis.com/home/item.html?id=0ec8512ad21e4bb987d7e848d14e7e24",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS · USGS 3DEP, GMTED2010 and SRTM",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "Public domain (USGS)"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS UNR and Spearfish / Clyde Ice",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-31T00:10:48.998Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-31T00:04:33Z",
+    "elevation": [
+      "SD_BlackHills_D23 100%"
+    ],
+    "warnings": []
+  },
+  "backcountry": {
+    "available": false,
+    "because": []
+  },
+  "files": {
+    "weather": "weather.json"
+  }
+}

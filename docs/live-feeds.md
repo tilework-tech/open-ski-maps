@@ -84,6 +84,12 @@ The function never answers 403 or 404, because the distribution replaces those w
 - **Mount Timothy:** the lift list and the snow report have separate dates. Snow that is older than the lift list is left out.
 - **Purden:** "CLOSED" counts even though the day of the next opening stands below it. "OPEN" beside a day or a condition is a plan, not a status.
 
+[Four resorts of the Midwest](../pipeline/live/ops/midwest.mjs) have a reader in one file:
+
+- **Lutsen Mountains and Granite Peak** share a system with one icon for each lift and run. "Projected", "On Hold" and an icon with only a number are not a status. Granite Peak lists some runs under two lifts, and both rows must agree. Only the words on their pages have a date, and the time beside the snow follows the clock, so both reports are undated.
+- **Terry Peak:** lifts and runs can share a name, so each comes from its own section of the page.
+- **Welch Village:** the report lists runs and parks, but no lifts. The day beside the list counts, not the one above the words.
+
 Planned lift hours without an opening status, as at Arctic Valley, are not a status. Read the legend of the page too, because “Open” can mean open for the season, as at Snowy Range.
 
 A [saved mountain](offline-maps.md) keeps its last report on the visitor's device, for times without a connection or an answer. The map marks it "Saved" with the time of `fetchedAt`, and refuses it by the same rules as any other report: after 12 hours, or on another day at the resort.
@@ -192,7 +198,7 @@ Checked 2026-12-30.
 
 ### Allowed and wired
 
-233 mapped mountains.
+238 mapped mountains.
 
 | Provider | Mountains | Basis | Terms | Ask |
 | --- | --- | --- | --- | --- |
@@ -285,7 +291,7 @@ Checked 2026-12-30.
 | Poley Mountain | poley-mountain | robots.txt allows the page. The site publishes no website terms. | None found | [Contact](https://www.poleymountain.com/contact-us/) |
 | Ski Wentworth | ski-wentworth | robots.txt allows the page. The site publishes no website terms. | None found | [Contact](https://www.skiwentworth.ca/contact-us-group) |
 | Sugarloaf Provincial Park | sugarloaf-provincial-park | robots.txt allows the page. The site publishes no website terms. | None found | [Contact](https://parcsugarloafpark.ca/contact/) |
-| Vail Resorts (Epic) | attitash, beaver-creek, big-boulder-ski-resort-area, boston-mills, brandywine, breckenridge, crotched-mountain, heavenly, hidden-valley, hunter-mountain, jack-frost, keystone, kirkwood, laurel-mountain, liberty, mount-snow, mount-sunapee, northstar, okemo, park-city, roundtop, seven-springs, stevens-pass, stowe, vail, whistler-blackcomb, whitetail, wildcat | The report page is public and robots.txt allows it. The website terms restrict automated reading or reuse. Only facts and a short, credited excerpt are kept. | [Terms](https://www.epicpass.com/policies) | [Contact](https://www.vailresorts.com/) |
+| Vail Resorts (Epic) | afton-alps, attitash, beaver-creek, big-boulder-ski-resort-area, boston-mills, brandywine, breckenridge, crotched-mountain, heavenly, hidden-valley, hunter-mountain, jack-frost, keystone, kirkwood, laurel-mountain, liberty, mount-snow, mount-sunapee, northstar, okemo, park-city, roundtop, seven-springs, stevens-pass, stowe, vail, whistler-blackcomb, whitetail, wildcat | The report page is public and robots.txt allows it. The website terms restrict automated reading or reuse. Only facts and a short, credited excerpt are kept. | [Terms](https://www.epicpass.com/policies) | [Contact](https://www.vailresorts.com/) |
 | Alterra Mountain Company (Ikon) | arapahoe-basin, bear-mountain, deer-valley, mammoth-mountain, snow-summit, snow-valley-mountain-resort, steamboat, winter-park | These resorts publish public reports through Mountain Powder. The feeds require no key and robots.txt allows them. The website terms restrict automated reading or reuse. | [Terms](https://www.alterramtn.co/en/terms-of-use) | [Contact](https://www.alterramtnco.com/) |
 | Willamette Pass | willamette-pass | robots.txt allows the public lift and trail page. Website terms prohibit automated access and restrict reuse. | [Terms](https://www.willamettepass.ski/website-terms-of-use/) | [Contact](https://www.willamettepass.ski/contact-us/) |
 | Mt. Ashland Ski Area | mount-ashland | robots.txt allows the public mountain report. No restriction on automated reading was found in the published terms. | [Terms](https://www.mtashland.com/terms-privacy/) | [Contact](https://www.mtashland.com/contact-us/) |
@@ -376,6 +382,10 @@ Checked 2026-12-30.
 | Mount Bohemia | mount-bohemia | Robots.txt allows the dated conditions page. The terms limit reuse to personal, noncommercial use. Only individual trail status facts are read. | [Terms](https://www.mtbohemia.com/terms-of-use/) | [Contact](https://www.mtbohemia.com/contact/) |
 | Big Powderhorn Mountain Resort | big-powderhorn-mountain | Robots.txt allows the public status file loaded by the trail map. No website terms restricting access were found. | None found | [Contact](https://bigpowderhorn.net/contact/) |
 | Nub’s Nob | nubs-nob | Robots.txt allows the dated conditions tables. One page lists lifts and trails. No website terms restricting access were found. | None found | [Contact](https://www.nubsnob.com/) |
+| Lutsen Mountains | lutsen-mountains | Robots.txt allows the public mountain report. It lists lifts, runs and grooming, and dates only its words. The published terms do not limit automated reading or reuse of the report. | [Terms](https://www.lutsen.com/terms-and-responsibilities) | [Contact](https://www.lutsen.com/contact-us) |
+| Granite Peak Ski Area | granite-peak | Robots.txt allows the public mountain report. It lists lifts, runs, parks and grooming, and dates only its words. The published terms do not limit automated reading or reuse of the report. | [Terms](https://www.skigranitepeak.com/terms-conditions) | [Contact](https://www.skigranitepeak.com/contact-us) |
+| Terry Peak Ski Area | terry-peak | Robots.txt allows the public trails and lifts page. It has a time and lists lifts, runs and grooming. | None found | [Contact](https://terrypeak.com/contact) |
+| Welch Village | welch-village | Robots.txt allows the public snow report. It dates its list of open and closed runs. It lists no lifts or grooming. The published terms do not limit automated reading or reuse of the report. | [Terms](https://www.welchvillage.com/terms-and-conditions/) | [Contact](https://www.welchvillage.com/contact/) |
 
 ### Allowed only with a key or an agreement
 
@@ -391,7 +401,7 @@ Checked 2026-12-30.
 
 ### Blocked by robots.txt, a firewall or a challenge
 
-39 mapped mountains.
+40 mapped mountains.
 
 | Provider | Mountains | Basis | Terms | Ask |
 | --- | --- | --- | --- | --- |
@@ -436,6 +446,7 @@ Checked 2026-12-30.
 | Soldier Mountain Ski Area | soldier-mountain | The site returned HTTP 403 for robots.txt. The reader cannot confirm access. | None found | [Contact](https://soldiermountain.com/) |
 | Snow King Mountain | snow-king-mountain | robots.txt allows the website, but it answers an identified program with a bot challenge. No report was read. | None found | [Contact](https://snowkingmountain.com/) |
 | Great Divide Ski Area | great-divide | The conditions page needs a script whose host returns 403 for robots.txt. The site terms also prohibit automated collection. | [Terms](https://www.skigd.com/terms-of-use) | [Contact](https://www.skigd.com/contact-us) |
+| Cascade Mountain | cascade-mountain | The website answers an identified program with a bot check, even for robots.txt. | None found | [Contact](https://www.cascademountain.com/) |
 
 ### No feed that a program can read
 

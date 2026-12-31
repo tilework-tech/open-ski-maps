@@ -1,0 +1,17 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"256893687","name":"Carpet Lift","archetype":"carpet","seats":1,"path":[[32,-220],[112,-73]],"rise_m":26,"minutes":4,"estimated":true},
+{"id":"256893688","name":"Cindy Pop Express","archetype":"quad","seats":4,"path":[[-133,-314],[-140,-293],[-153,-250],[-176,-173],[-196,-108],[-213,-54],[-235,18],[-244,50],[-269,135],[-287,199],[-307,267],[-312,285]],"detachable":true,"rise_m":119,"minutes":2.1,"estimated":true},
+{"id":"256893690","name":"JL2","archetype":"quad","seats":4,"path":[[-341,-449],[-345,-398],[-350,-330],[-356,-235],[-361,-168],[-362,-115],[-368,-43],[-374,54],[-380,136],[-388,240],[-389,261]],"rise_m":125,"minutes":5.3,"estimated":true},
+{"id":"256893691","name":"Mountain Top Express","archetype":"quad","seats":4,"path":[[-394,-483],[-398,-436],[-402,-371],[-420,-120],[-424,-74],[-430,17],[-437,108],[-444,206],[-447,242]],"detachable":true,"rise_m":123,"minutes":2.5,"estimated":true},
+{"id":"256893692","name":"Manitou","archetype":"quad","seats":4,"path":[[-464,-375],[-467,-330],[-471,-271],[-475,-217],[-478,-180],[-481,-130],[-486,-74],[-490,-8]],"rise_m":80,"minutes":2.7,"estimated":true},
+{"id":"256893693","name":"Magic Carpet","archetype":"carpet","seats":1,"path":[[-473,-467],[-492,-453]],"rise_m":2,"minutes":0.6,"estimated":true},
+{"id":"256893694","name":"Schoolmarm","archetype":"double","seats":2,"path":[[-432,-489],[-485,-467],[-536,-447],[-591,-425],[-640,-406],[-662,-398]],"rise_m":27,"minutes":1.8,"estimated":true},
+{"id":"256893695","name":"Bunny","archetype":"double","seats":2,"path":[[-440,-550],[-477,-540],[-499,-535],[-534,-526],[-562,-518]],"rise_m":12,"minutes":0.9,"estimated":true},
+{"id":"256893696","name":"Cottontail","archetype":"triple","seats":3,"path":[[-582,-566],[-604,-537],[-629,-504],[-653,-471],[-683,-431],[-719,-385],[-755,-337],[-786,-296]],"rise_m":38,"minutes":2.5,"estimated":true},
+{"id":"478979189","name":"B-Dub","archetype":"quad","seats":4,"path":[[359,-151],[326,-89],[288,-18],[252,50],[216,118],[171,202],[142,257],[99,338],[79,375]],"rise_m":115,"minutes":4.4,"estimated":true},
+{"id":"1293540799","name":"Rope Tow","archetype":"surface","seats":1,"path":[[-408,58],[-428,206]],"surface":"rope","rise_m":16,"minutes":1.1,"estimated":true}
+]
+}

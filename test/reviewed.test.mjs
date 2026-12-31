@@ -14,6 +14,12 @@ const live = catalog.filter((m) => m.status === "live");
 // data, review the difference and update the row.
 // slug, mapped runs, lifts, lit runs, off-map features, notes
 const counts = [
+  ["lutsen-mountains", 103, 8, 0, 69, 0],
+  ["afton-alps", 59, 17, 1, 20, 0],
+  ["welch-village", 57, 10, 0, 13, 0],
+  ["cascade-mountain", 58, 11, 46, 0, 0],
+  ["granite-peak", 58, 7, 6, 35, 0],
+  ["terry-peak", 28, 5, 0, 17, 0],
   ["brian-head", 72, 13, 0, 112, 1],
   ["nordic-valley", 41, 6, 0, 14, 1],
   ["eagle-point", 42, 5, 0, 66, 1],
@@ -731,6 +737,7 @@ const lifts = {
 };
 // Every outline and warned route, by count.
 const outlines = {
+  "granite-peak": 3,
   "boyne-mountain": 1,
   "the-highlands": 1,
   "nubs-nob": 3,
@@ -1099,6 +1106,7 @@ const steep = {
   "cypress-mountain": 13,
 };
 const areas = {
+  "granite-peak": ["Kingdom", "Beyond", "Westwood"],
   belleayre: ["Belleayre Glades", "Papoose Landing Learning Area"],
   bromley: ["Everglade", "Avalanche Glade", "The Plunge"],
   "hunter-mountain": ["Woodstock"],
@@ -1263,8 +1271,8 @@ const warnings = {
   heavenly: /Gates only · Unpatrolled/,
 };
 
-test("423 mountains are live, and each has its own pack folder", () => {
-  assert.equal(live.length, 423);
+test("429 mountains are live, and each has its own pack folder", () => {
+  assert.equal(live.length, 429);
   assert.deepEqual(live.map((m) => m.slug).sort(), [...slugs].sort());
   assert.deepEqual(
     [...counts.map(([slug]) => slug), "killington"].sort(),
@@ -1707,4 +1715,45 @@ test("Utah and Alberta route review keeps restricted tracks out of navigation", 
   const marmot = load("marmot-basin");
   assert.equal(marmot.navigation, null);
   assert.ok(marmot.notes.some((n) => /caribou/i.test(n.body)));
+});
+test("Afton Alps shows the chairs that its resort lists, and no removed ones", () => {
+  const names = load("afton-alps").lifts.map((l) => l.name);
+  assert.deepEqual(
+    names.filter((n) => n.startsWith("Chair")).sort(),
+    [1, 2, 3, 4, 5, 6, 7, 9, 10, 11, 12, 13, 15, 16, 17]
+      .map((n) => "Chair " + n)
+      .sort(),
+  );
+});
+test("Granite Peak never sends skiers beyond its leased ground in the state park", () => {
+  const { mountain, navigation } = load("granite-peak");
+  assert.equal(mountain.backcountry.available, false);
+  assert.equal(navigation, null);
+});
+test("Midwest terrain parks are the ones that their resorts name", () => {
+  for (const [slug, names] of [
+    [
+      "granite-peak",
+      [
+        "Aspen",
+        "Gem Stone",
+        "Red Quartz",
+        "Sky High",
+        "The Grom Park",
+        "Upper Dusky",
+      ],
+    ],
+    ["welch-village", ["Heidi's Hollow", "Ski Bob"]],
+  ])
+    assert.deepEqual(
+      load(slug)
+        .trails.filter((t) => t.park)
+        .map((t) => t.name)
+        .sort(),
+      names,
+    );
+});
+test("Cascade Mountain leaves out the lines that have neither a name nor a grade", () => {
+  const { trails } = load("cascade-mountain");
+  assert.ok(!trails.some((t) => !t.name && !t.difficulty));
 });
