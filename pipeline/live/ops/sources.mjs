@@ -3992,8 +3992,13 @@ export const sources = [
     // A run under two lifts is listed twice. `status` can say "Groomed" for a
     // run that has not opened, so only `open` counts.
     read: (text) =>
-      altaStatus(text).liftStatus.lifts.flatMap(({ name, open, runs }) => [
-        { kind: "lift", name, open },
+      altaStatus(text).liftStatus.lifts.flatMap(({ runs, ...lift }) => [
+        {
+          kind: "lift",
+          name: lift.name,
+          open: lift.open,
+          ...between(lift.opening_at, lift.closing_at),
+        },
         ...runs.map(({ name, open, groomed }) => ({
           kind: "trail",
           name,
@@ -4041,6 +4046,7 @@ export const sources = [
       rows: `#${id} tbody tr:not(.operation-status__group)`,
       name: "td:first-child .hdr-three",
       status: ".status-indicator",
+      hours: kind === "lift" ? cell(3) : undefined,
     })),
     snow: { base: "Base", fresh: "24hr", before: true },
     aliases: {

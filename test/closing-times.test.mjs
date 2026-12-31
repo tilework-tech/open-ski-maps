@@ -641,6 +641,44 @@ for (const [slug, text, expected, extra] of [
     },
   ],
   [
+    "sundance",
+    `<p>Updated Dec 30 8:00 am</p><div id="lift-status"><table><tbody>${[
+      [
+        "Outlaw Express",
+        "open",
+        "Daily: 9:00am - 4:30pm, Mon/Wed/Fri/Sat: 4:30pm - 9:00pm",
+      ],
+      ["Stairway", "open", "Fri/Sat/Sun & Holidays: 9:00am - 4:00pm"],
+      ["Wildwood", "closed", "Daily: 9:00am - 4:00pm"],
+    ]
+      .map(
+        ([name, status, hours]) =>
+          `<tr><td><span class="hdr-three">${name}</span></td><td><span class="status-indicator">${status}</span></td><td><span class="hdr-three">${hours}</span></td></tr>`,
+      )
+      .join("")}</tbody></table></div>`,
+    { "Outlaw Express": "21:00", Stairway: null, Wildwood: "closed" },
+  ],
+  [
+    "alta",
+    `<script>window.Alta = ${JSON.stringify({
+      liftStatus: {
+        lifts: [
+          ["Supreme", true, "15:30"],
+          ["Sugarloaf", false, "16:00"],
+        ].map(([name, open, closing_at]) => ({
+          name,
+          open,
+          opening_at: "09:15",
+          closing_at,
+          updated_at: "2026-12-30 09:43:48",
+          runs: [],
+        })),
+      },
+      conditions: {},
+    })};</script>`,
+    { Supreme: "15:30", Sugarloaf: "closed" },
+  ],
+  [
     "grand-targhee",
     `<div class="lifts-trails">${[
       ["Shoshone", "Open"],

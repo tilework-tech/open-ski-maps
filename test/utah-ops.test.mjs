@@ -203,7 +203,7 @@ test("Sundance: parks and Nordic tracks do not change a run of the same name", (
   // The date belongs to the weather, so the lift list stays undated.
   assert.equal(file.reportedOn, undefined);
   assert.deepEqual(file.today.lifts, {
-    l1: { open: true },
+    l1: { open: true, closes: "16:30" },
     l2: { open: false },
   });
   assert.deepEqual(file.today.closedTrails, ["run"]);
@@ -219,7 +219,7 @@ test("Sundance: a lift with any other word has no status", () => {
     "status-indicator--hold",
   );
   const { file } = read("sundance", held, sundanceMap);
-  assert.deepEqual(file.today.lifts, { l1: { open: true } });
+  assert.deepEqual(file.today.lifts, { l1: { open: true, closes: "16:30" } });
 });
 test("Sundance: an old page is refused", () => {
   assert.throws(
