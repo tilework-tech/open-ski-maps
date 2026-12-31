@@ -23,6 +23,8 @@ jobs:
       - run: npm run lint
       - run: npm run check:mountains
       - run: npm test
+        env:
+          TEST_CONCURRENCY: 4
       - run: npm run build
   terrain:
     runs-on: ubuntu-latest
@@ -34,8 +36,35 @@ jobs:
           python3 -m venv .venv
           .venv/bin/pip install --quiet -r pipeline/raster/requirements.txt
           .venv/bin/python -m unittest discover -s pipeline/raster -p 'test_*.py'
-  browser:
+  # A pull request that only touches maps and reports runs fewer browser tests. See tools/ci-matrix.mjs.
+  scope:
     runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.jobs.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+          sparse-checkout: |
+            test/browser
+            tools
+      - id: jobs
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = pull_request ]; then
+            git diff --name-only --no-renames HEAD^1 HEAD > "$RUNNER_TEMP/changed"
+          else
+            : > "$RUNNER_TEMP/changed"
+          fi
+          node tools/ci-matrix.mjs < "$RUNNER_TEMP/changed" >> "$GITHUB_OUTPUT"
+  browser-part:
+    name: browser ${{ matrix.name }}
+    needs: scope
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.scope.outputs.matrix) }}
     env:
       CHROME: /usr/bin/google-chrome
     steps:
@@ -47,7 +76,18 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
-      - run: npm run test:browser
+      - if: matrix.args
+        run: npm run test:browser:part -- ${{ matrix.args }}
         env:
           ONLY: saskadena-six
-      - run: npm run test:e2e -- --grep "leaving while|direct links|table numeric"
+      - if: matrix.e2e
+        run: npm run test:e2e -- --grep "leaving while|direct links|table numeric"
+  # One result for all parts, under the name that the single job had.
+  browser:
+    needs: browser-part
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - run: test "$RESULT" = success
+        env:
+          RESULT: ${{ needs.browser-part.result }}
