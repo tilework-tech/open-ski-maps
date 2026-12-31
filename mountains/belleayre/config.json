@@ -284,5 +284,6 @@
       "label": "NWS KMSV"
     }
   },
-  "navigation": true
+  "navigation": true,
+  "liftAccessOnly": true
 }

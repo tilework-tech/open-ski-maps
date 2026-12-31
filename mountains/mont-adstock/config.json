@@ -259,5 +259,6 @@
     },
     "nws": null
   },
-  "navigation": true
+  "navigation": true,
+  "liftAccessOnly": true
 }

@@ -16,3 +16,7 @@
 ## Terrain
 
 Lidar © Gouvernement du Québec, Ministère des Ressources naturelles et des Forêts.
+
+## Access review · 31 December 2026
+
+The resort tells skiers [never to venture off the trails](https://montstemarie.com/collections/lift-tickets). The map therefore shows no computed ski lines. One rectangle over the whole map in `ski-line-exclusions.json` keeps them off. It is an editorial limit, not a property line. Hike zones and cut-back lines remain as terrain estimates and give no permission to ski there.

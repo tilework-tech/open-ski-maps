@@ -19,3 +19,7 @@ Adapted from Meta and WRI Canopy Height v2 (2026), CC BY 4.0, imagery © 2016 Va
 - [N45W075](https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N45W075_Map.tif)
 
 Open-Meteo model estimates, CC BY 4.0. Summit and base elevations come from the display terrain. Snowfall and previous noon are grouped in America/Toronto. A later snapshot from the national weather service replaced this one. See [live weather](../../docs/live-weather.md).
+
+## Access review · 31 December 2026
+
+The resort tells skiers [never to leave the runs](https://montorford.com/fr-ca/hiver/condition-randonnee/). The national park around it allows alpine touring [only in set zones](https://sepaq.com/resources/docs/pq/mor/mor_guide_sentiers_hiver.pdf). The map therefore shows no computed ski lines. One rectangle over the whole map in `ski-line-exclusions.json` keeps them off. It is an editorial limit, not a property line. Hike zones and cut-back lines remain as terrain estimates and give no permission to ski there.

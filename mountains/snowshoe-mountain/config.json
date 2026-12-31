@@ -321,5 +321,6 @@
       "label": "NWS Charleston and KEKN"
     }
   },
-  "navigation": true
+  "navigation": true,
+  "liftAccessOnly": true
 }

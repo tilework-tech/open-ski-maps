@@ -21,3 +21,7 @@ Candidate cliffs require 50° slope, 3 m local relief, 24 m² footprint and 4 m 
 ## Conditions
 
 [Open-Meteo model sample](https://api.open-meteo.com/v1/forecast?latitude=46.2200615,46.2098472&longitude=-74.5534083,-74.5853408&elevation=866,234&current=temperature_2m,wind_speed_10m,snowfall,cloud_cover,weather_code,visibility&hourly=temperature_2m,wind_speed_10m,snowfall,cloud_cover,weather_code,visibility&past_days=2&forecast_days=2&temperature_unit=fahrenheit&wind_speed_unit=mph&precipitation_unit=inch&timeformat=unixtime) under CC BY 4.0. The saved times are 2026-12-27T09:45:00.000Z and 2026-12-26T17:00:00.000Z. Summit and base readings represent lodge locations. Lift models and travel times are illustrative where OSM lacks dimensions or timing. No resort feed was queried. A later snapshot from the national weather service replaced this one. See [live weather](../../docs/live-weather.md).
+
+## Access review · 31 December 2026
+
+Nearly all of the ski area mapped in OpenStreetMap lies in Parc national du Mont-Tremblant, which allows [only the activities on its list](https://www.sepaq.com/sites/default/files/documents/mot_activites.pdf). The resort asks people who climb to use [designated trails and to come down on open runs](https://blogue.tremblant.ca/tips-alpine-touring-tremblant/). The map therefore shows no computed ski lines. One rectangle over the whole map in `ski-line-exclusions.json` keeps them off. It is an editorial limit, not a property line. Hike zones and cut-back lines remain as terrain estimates and give no permission to ski there.

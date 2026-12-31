@@ -21,3 +21,12 @@ Candidate cliffs require 50° slope, 3 m local relief, 24 m² footprint and 4 m 
 ## Conditions
 
 [Open-Meteo model sample](https://api.open-meteo.com/v1/forecast?latitude=47.2791899,47.2779619&longitude=-70.6089638,-70.5747576&elevation=712,54&current=temperature_2m,wind_speed_10m,snowfall,cloud_cover,weather_code,visibility&hourly=temperature_2m,wind_speed_10m,snowfall,cloud_cover,weather_code,visibility&past_days=2&forecast_days=2&temperature_unit=fahrenheit&wind_speed_unit=mph&precipitation_unit=inch&timeformat=unixtime) under CC BY 4.0. The saved times are 2026-12-27T09:45:00.000Z and 2026-12-26T17:00:00.000Z. Summit and base readings represent lodge locations. Lift models and travel times are illustrative where OSM lacks dimensions or timing. No resort feed was queried. A later snapshot from the national weather service replaced this one. See [live weather](../../docs/live-weather.md).
+
+## Access review · 31 December 2026
+
+The 8 computed ski lines stay on the ski area mapped in OpenStreetMap. `ski-line-exclusions.json` holds everything else.
+
+- **Rules:** The resort allows climbs [on designated routes only](https://www.lemassif.com/en/activities-events/charlevoix-attractions/backcountry-off-piste) and opens an off-piste area on Mont à Liguori, north of the ski area. The map does not show the limits of that area, so the lines stay inside the ski area. `liftAccessOnly` therefore keeps the lines on ground that needs no climb.
+- **Land:** Nothing outside the ski area is open to the lines, so no ownership layer decides them.
+- **Closures:** [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) (ODbL 1.0) for quarries, landfills, industrial and military land, closed areas, watershed land, cliffs with a 10 m margin, and, outside the ski area, major roads (55 m) and railways (30 m). The Québec layer of [protected areas](https://geo.environnement.gouv.qc.ca/donnees/rest/services/Biodiversite/Aires_protegees/MapServer/23) (Gouvernement du Québec, CC BY 4.0) adds the reserves.
+- **Not verified:** old mine openings, leases on public land, municipal bylaws, and private lots inside the mapped ski area. We found no closed drinking-water watershed, which does not prove that there is none. Hike zones and cut-back lines ignore these limits. Public ownership alone does not prove access.
