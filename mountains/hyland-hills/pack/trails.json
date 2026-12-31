@@ -1,0 +1,21 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"200671612","name":"Big Foot","difficulty":"easy","path":[[-141,343],[-139,351],[-134,362],[-121,368],[-110,368],[-83,355],[-45,324],[-33,302],[-13,271],[2,248],[18,219],[34,185],[42,161]],"grooming":"unknown","length_m":314,"drop_m":46,"maxSlope_deg":11},
+{"id":"200671723","name":"Gilboa","difficulty":"intermediate","path":[[-130,333],[-119,326],[-110,318],[-72,293],[34,163]],"grooming":"unknown","length_m":243,"drop_m":46,"maxSlope_deg":20},
+{"id":"200671972","name":"Sitz","difficulty":"advanced","path":[[-137,316],[-121,288],[-62,216],[11,155]],"grooming":"unknown","length_m":225,"drop_m":45,"maxSlope_deg":17},
+{"id":"200672128","name":"Upper Ridge Run","difficulty":"easy","path":[[-140,311],[-115,251],[-103,200],[-95,134],[-78,94],[-71,87]],"grooming":"unknown","length_m":239,"drop_m":23,"maxSlope_deg":16},
+{"id":"200672285","name":"Tattle Tale","difficulty":"easy","path":[[-85,23],[-84,45],[-71,87],[-47,114],[-5,135],[22,146]],"grooming":"unknown","length_m":181,"drop_m":31,"maxSlope_deg":14},
+{"id":"200672382","name":"Kinderwaltzen","difficulty":"intermediate","path":[[-64,-10],[96,-9]],"grooming":"unknown","length_m":163,"drop_m":30,"maxSlope_deg":13},
+{"id":"200672525","name":"Big Moe","difficulty":"advanced","path":[[-34,-203],[141,-209]],"grooming":"unknown","length_m":180,"drop_m":40,"maxSlope_deg":20},
+{"id":"200672734","name":"French Cliff","difficulty":"advanced","path":[[-7,-248],[145,-255]],"grooming":"unknown","length_m":156,"drop_m":37,"maxSlope_deg":18},
+{"id":"874948707","name":"Lower Ridge Run","difficulty":"intermediate","path":[[-71,87],[-58,73],[12,17],[46,14],[97,13]],"grooming":"unknown","length_m":195,"drop_m":22,"maxSlope_deg":21},
+{"id":"874948709","name":"South Terrain Park","difficulty":null,"path":[[-45,-77],[103,-49]],"park":true,"grooming":"no","length_m":153,"drop_m":29,"maxSlope_deg":13},
+{"id":"874948710","name":"North Terrain Park","difficulty":null,"path":[[-42,-169],[131,-136]],"park":true,"grooming":"no","length_m":180,"drop_m":37,"maxSlope_deg":19},
+{"id":"874948712","name":"Skyline","difficulty":"intermediate","path":[[7,-300],[136,-305]],"grooming":"unknown","length_m":133,"drop_m":34,"maxSlope_deg":16},
+{"id":"1460370528","name":"Borealis","difficulty":"intermediate","path":[[-28,-252],[-25,-301],[-25,-302],[-25,-332],[-11,-357],[3,-366],[6,-368],[17,-375],[30,-377],[73,-373],[108,-370],[124,-367],[140,-364],[144,-362],[145,-359],[146,-339]],"grooming":"unknown","length_m":297,"drop_m":39,"maxSlope_deg":21},
+{"id":"1587154685","name":"","difficulty":"novice","path":[[19,76],[76,78]],"grooming":"unknown","length_m":57,"drop_m":7,"maxSlope_deg":9},
+{"id":"1587154686","name":"","difficulty":"novice","path":[[23,41],[92,46]],"grooming":"unknown","length_m":70,"drop_m":7,"maxSlope_deg":13}
+]
+}

@@ -1,0 +1,11 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"256867846","name":"Turtle Express Magic Carpet","archetype":"carpet","seats":1,"path":[[60,-158],[78,-91]],"detachable":true,"rise_m":4,"minutes":1.6,"estimated":true},
+{"id":"256867848","name":"Little America Quad Chairlift","archetype":"quad","seats":4,"path":[[-309,-132],[-298,-119],[-275,-89],[-245,-52],[-226,-28],[-209,-6],[-203,1],[-195,12],[-162,53],[-134,89],[-123,102],[-91,143],[-81,156]],"rise_m":58,"minutes":2.7,"estimated":true},
+{"id":"313009493","name":"Tubing Magic Carpet","archetype":"carpet","seats":1,"path":[[200,-180],[317,-83]],"rise_m":28,"minutes":3.7,"estimated":true},
+{"id":"313017574","name":"Hollywood Triple Chairlift","archetype":"triple","seats":3,"path":[[119,-163],[131,-128],[146,-83],[161,-40],[171,-11],[181,19],[191,49]],"rise_m":54,"minutes":1.7,"estimated":true},
+{"id":"313017575","name":"Milky Way Triple Chairlift","archetype":"triple","seats":3,"path":[[26,-109],[21,-95],[5,-52],[-11,-11],[-29,37],[-41,69],[-56,109],[-63,128]],"rise_m":46,"minutes":1.9,"estimated":true}
+]
+}

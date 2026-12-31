@@ -1,0 +1,8 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"1250547202","name":"Main Chairlift","archetype":"double","seats":2,"seatsEstimated":true,"path":[[78,-138],[69,-115],[49,-66],[32,-20],[12,30],[-6,75],[-21,115],[-33,144]],"rise_m":53,"minutes":2.2,"estimated":true},
+{"id":"1250547204","name":"Poma Lift","archetype":"surface","seats":1,"path":[[-30,-174],[-42,-150],[-51,-132],[-64,-107],[-85,-61],[-99,-30],[-127,37]],"rise_m":42,"minutes":1.7,"estimated":true}
+]
+}

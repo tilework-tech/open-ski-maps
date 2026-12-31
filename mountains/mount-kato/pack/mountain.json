@@ -1,0 +1,246 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "mount-kato-minnesota",
+  "slug": "mount-kato",
+  "name": "Mount Kato Ski Area",
+  "region": "Minnesota River Valley",
+  "state": "Minnesota",
+  "country": "US",
+  "website": "https://www.mountkato.com/",
+  "center": [
+    44.1302,
+    -94.0364
+  ],
+  "bounds": [
+    -94.07389,
+    44.1032,
+    -93.99891,
+    44.1572
+  ],
+  "timezone": "America/Chicago",
+  "projection": {
+    "origin": [
+      44.1302,
+      -94.0364
+    ],
+    "metersPerDegree": [
+      111116,
+      80030.6
+    ]
+  },
+  "radius_m": 3000,
+  "elevation": {
+    "summit_m": 308,
+    "base_m": 240
+  },
+  "stats": {
+    "lifts": 10,
+    "trails": 19,
+    "vertical_m": 68,
+    "trailLength_km": 5.4,
+    "easy": 4,
+    "intermediate": 9,
+    "advanced": 5,
+    "expert": 1,
+    "glades": 0,
+    "lit": 18,
+    "longestRun_m": 850
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit runs"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 601,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 1536,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 1
+    }
+  },
+  "areas": [
+    {
+      "name": "Chalet",
+      "point": [
+        253,
+        -324
+      ]
+    },
+    {
+      "name": "Chair 6",
+      "point": [
+        -166,
+        -4
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Mount Kato Ski Area",
+      "icon": "peak",
+      "target": [
+        -2,
+        -30
+      ],
+      "elevation_m": 282,
+      "eye": [
+        -1438,
+        519,
+        -859
+      ],
+      "width_m": 1680
+    },
+    {
+      "name": "Chalet",
+      "icon": "camera",
+      "target": [
+        408,
+        -232
+      ],
+      "eye": [
+        -987,
+        520,
+        -590
+      ],
+      "labels": [
+        "461449889",
+        "256876629",
+        "256876630",
+        "256876632",
+        "256876634",
+        "1103945659",
+        "1103945660"
+      ],
+      "readout": [
+        253,
+        -324
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        0,
+        -600
+      ],
+      "eye": [
+        -1103,
+        900,
+        1016
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        0,
+        -3
+      ],
+      "eye": [
+        0,
+        2801,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 1820
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        44.13118,
+        -94.03511
+      ],
+      "elevation_m": 308
+    },
+    "base": {
+      "coordinates": [
+        44.12791,
+        -94.04155
+      ],
+      "elevation_m": 240
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/MPX/83,32/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KMKT/observations?limit=240",
+      "label": "NWS MPX and Mankato, Mankato Regional Airport"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS · USGS 3DEP, GMTED2010 and SRTM",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "Public domain (USGS)"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS MPX and Mankato, Mankato Regional Airport",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-31T05:57:00.836Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-31T05:40:13Z",
+    "elevation": [
+      "MN_RiverEast_B23 100%"
+    ],
+    "warnings": []
+  },
+  "backcountry": {
+    "available": false,
+    "because": []
+  },
+  "files": {
+    "weather": "weather.json"
+  }
+}

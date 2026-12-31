@@ -1,0 +1,27 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"1415487843","name":"Big Bear","difficulty":"advanced","path":[[-93,276],[-115,275],[-168,277],[-211,284],[-273,286],[-325,295],[-382,313]],"grooming":"unknown","lit":true,"length_m":300,"drop_m":57,"maxSlope_deg":20},
+{"id":"1415487844","name":"Tomahawk Chute","difficulty":"expert","path":[[-104,264],[-123,244],[-148,230],[-174,219],[-197,213]],"grooming":"classic","length_m":115,"drop_m":38,"maxSlope_deg":28},
+{"id":"1415487845","name":"Little Crow","difficulty":"intermediate","path":[[-83,282],[-67,300],[-55,312],[-50,308],[-44,285],[-42,248],[-45,229],[-68,193],[-83,174],[-126,170]],"grooming":"classic","lit":true,"length_m":241,"drop_m":37,"maxSlope_deg":17},
+{"id":"1415487846","name":"Sleepy Hollow","difficulty":"easy","path":[[105,-78],[119,-88],[181,-61],[195,-37],[196,-11],[188,11],[150,46],[100,85],[42,113],[-18,133],[-107,155],[-173,181],[-247,223],[-277,243],[-338,263],[-421,307]],"grooming":"classic","lit":true,"length_m":850,"drop_m":68,"maxSlope_deg":22},
+{"id":"1415487847","name":"Birch Pass","difficulty":"easy","path":[[-160,-14],[-144,-22],[-118,-33],[-99,-35],[-81,-31]],"grooming":"classic","length_m":84,"drop_m":4,"maxSlope_deg":9},
+{"id":"1415487848","name":"Big Hawk Ridge","difficulty":"intermediate","path":[[-152,-26],[-166,-30],[-182,-26],[-209,-9],[-280,79],[-308,115],[-333,177],[-354,228],[-374,235],[-412,254]],"grooming":"classic","lit":true,"length_m":412,"drop_m":58,"maxSlope_deg":32},
+{"id":"1415487849","name":"Little Forest","difficulty":"intermediate","path":[[-166,-4],[-183,29],[-207,84],[-231,128],[-277,200],[-299,223],[-329,239],[-367,246],[-411,277]],"grooming":"classic","lit":true,"length_m":396,"drop_m":59,"maxSlope_deg":18},
+{"id":"1415487850","name":"Sleepy Creek Cutoff","difficulty":"intermediate","path":[[-151,1],[-169,57],[-187,109],[-199,140],[-207,179],[-220,193]],"grooming":"classic","lit":true,"length_m":211,"drop_m":44,"maxSlope_deg":20},
+{"id":"1415487851","name":"Birch Coulee","difficulty":"intermediate","path":[[104,-93],[68,-93],[25,-65],[-50,-18],[-64,46],[-101,126],[-135,157]],"grooming":"classic","lit":true,"length_m":379,"drop_m":47,"maxSlope_deg":12},
+{"id":"1415487852","name":"Timberwolf Trail","difficulty":"easy","path":[[120,-98],[203,-79],[264,-70],[327,-63],[342,-71],[349,-104],[318,-208],[304,-253]],"grooming":"classic","lit":true,"length_m":420,"drop_m":54,"maxSlope_deg":14},
+{"id":"1415487853","name":"Little Beaver","difficulty":"novice","path":[[383,-109],[381,-146],[368,-208],[346,-294],[330,-302]],"grooming":"classic","lit":true,"length_m":209,"drop_m":25,"maxSlope_deg":17},
+{"id":"1415487854","name":"Wolf Ridge Chute","difficulty":"advanced","path":[[276,-97],[289,-120],[297,-143],[301,-174],[300,-202]],"grooming":"classic","length_m":115,"drop_m":34,"maxSlope_deg":28},
+{"id":"1415487855","name":"Wolf Ridge","difficulty":"intermediate","path":[[134,-103],[170,-98],[213,-113],[245,-118],[261,-168],[271,-221],[260,-252]],"grooming":"unknown","lit":true,"length_m":260,"drop_m":54,"maxSlope_deg":19},
+{"id":"1415487856","name":"Big Brave","difficulty":"advanced","path":[[126,-108],[157,-155],[235,-287]],"grooming":"classic","lit":true,"length_m":216,"drop_m":54,"maxSlope_deg":23},
+{"id":"1415487857","name":"Brave Chute","difficulty":"advanced","path":[[95,-110],[140,-205],[171,-270]],"grooming":"classic","lit":true,"length_m":186,"drop_m":56,"maxSlope_deg":25},
+{"id":"1415487858","name":"Little Brave","difficulty":"advanced","path":[[74,-123],[76,-151],[104,-203],[139,-273]],"grooming":"classic","lit":true,"length_m":174,"drop_m":53,"maxSlope_deg":23},
+{"id":"1415487859","name":"Wild Deer","difficulty":"intermediate","path":[[69,-114],[42,-166],[52,-195],[80,-220],[134,-284]],"grooming":"classic","lit":true,"length_m":217,"drop_m":53,"maxSlope_deg":21},
+{"id":"1415487860","name":"Eagle Ridge","difficulty":"intermediate","path":[[62,-108],[24,-167],[22,-215],[60,-250],[122,-294]],"grooming":"classic","lit":true,"length_m":252,"drop_m":52,"maxSlope_deg":21},
+{"id":"1415487861","name":"Sundance","difficulty":"intermediate","path":[[57,-105],[13,-147],[-2,-162],[-17,-206],[-24,-236],[2,-260],[28,-276],[98,-295],[121,-306]],"grooming":"classic","lit":true,"length_m":328,"drop_m":54,"maxSlope_deg":21},
+{"id":"1106864804","name":"Wolf Chute","difficulty":"advanced","path":[[264,-105],[279,-108],[286,-127],[289,-157],[290,-184],[289,-199],[295,-212],[300,-202],[321,-157],[307,-145],[295,-124],[287,-100],[288,-88],[276,-97],[264,-105]],"area":true,"lit":true},
+{"id":"1106864818","name":"Sleepy Creek","difficulty":"intermediate","path":[[-155,1],[-151,1],[-131,4],[-141,41],[-164,93],[-170,99],[-176,118],[-186,147],[-189,166],[-188,173],[-181,175],[-220,193],[-246,205],[-229,189],[-213,166],[-216,150],[-198,102],[-187,65],[-164,16],[-155,1]],"area":true,"lit":true}
+]
+}

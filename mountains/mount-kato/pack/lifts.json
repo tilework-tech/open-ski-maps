@@ -1,0 +1,16 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"256876629","name":"Chair 4","archetype":"double","seats":2,"path":[[316,-298],[323,-278],[327,-266],[334,-245],[347,-205],[367,-144],[375,-121],[377,-114]],"rise_m":26,"minutes":1.4,"estimated":true},
+{"id":"256876630","name":"Chair 3","archetype":"quad","seats":4,"path":[[246,-251],[200,-192],[175,-158],[156,-133],[146,-121],[139,-111]],"rise_m":53,"minutes":1.3,"estimated":true},
+{"id":"256876632","name":"Chair 2","archetype":"quad","seats":4,"path":[[212,-304],[184,-253],[154,-200],[133,-161],[118,-135],[111,-122],[103,-109]],"rise_m":57,"minutes":1.7,"estimated":true},
+{"id":"256876634","name":"Chair 1","archetype":"double","seats":2,"path":[[174,-333],[159,-298],[135,-246],[129,-231],[106,-179],[91,-145],[80,-122],[76,-113]],"rise_m":57,"minutes":1.8,"estimated":true},
+{"id":"256876635","name":"Chair 6","archetype":"quad","seats":4,"path":[[-391,227],[-343,171],[-310,138],[-257,85],[-208,37],[-178,8],[-166,-4]],"rise_m":59,"minutes":2.4,"estimated":true},
+{"id":"256876637","name":"Chair 8","archetype":"quad","seats":4,"path":[[-402,284],[-385,271],[-375,263],[-337,234],[-301,207],[-286,195],[-233,154],[-165,102],[-91,45],[-28,-3],[17,-38],[58,-70],[78,-87]],"rise_m":67,"minutes":5},
+{"id":"256876639","name":"Chair 7","archetype":"double","seats":2,"path":[[-382,326],[-344,320],[-304,313],[-275,309],[-262,307],[-213,299],[-182,294],[-134,286],[-106,282],[-96,280]],"rise_m":57,"minutes":2.2,"estimated":true},
+{"id":"1103945659","name":"Little Beaver Conveyor","archetype":"carpet","seats":1,"path":[[331,-233],[342,-198]],"rise_m":4,"minutes":0.9,"estimated":true},
+{"id":"1103945660","name":"Tubing Conveyor Lift","archetype":"carpet","seats":1,"path":[[420,-271],[411,-164]],"rise_m":18,"minutes":2.6,"estimated":true},
+{"id":"1104980720","name":"Chair 5","archetype":"double","seats":2,"path":[[-154,156],[-149,152],[-122,126],[-86,96],[-25,39],[-3,20],[35,-13],[63,-38],[101,-73],[112,-82]],"rise_m":48,"minutes":2.6,"estimated":true}
+]
+}

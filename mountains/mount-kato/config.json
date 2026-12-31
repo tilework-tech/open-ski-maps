@@ -1,0 +1,19 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Mount Kato Ski Area",
+  "slug": "mount-kato",
+  "region": "Minnesota River Valley",
+  "state": "Minnesota",
+  "country": "US",
+  "website": "https://www.mountkato.com/",
+  "center": [44.131, -94.036],
+  "trails": {
+    "1415487852": {
+      "name": "Timberwolf Trail"
+    },
+    "1106864820": null
+  },
+  "lodges": {
+    "461449889": {}
+  }
+}

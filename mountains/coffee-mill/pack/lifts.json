@@ -1,0 +1,9 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"256871194","name":"Run of the Mill Chair","archetype":"double","seats":2,"path":[[2,-274],[-72,-192],[-116,-144],[-141,-117],[-184,-69],[-204,-47]],"rise_m":109,"minutes":2.4,"estimated":true},
+{"id":"256871196","name":"Barnstormer Chair","archetype":"double","seats":2,"path":[[44,-293],[59,-230],[69,-193],[80,-148],[98,-74],[153,153],[162,188],[171,223],[180,263],[185,280]],"rise_m":123,"minutes":4.4,"estimated":true},
+{"id":"256871198","name":"Handle Tow","archetype":"surface","seats":1,"path":[[-12,-428],[-59,-335]],"surface":"rope","rise_m":15,"minutes":0.8,"estimated":true}
+]
+}

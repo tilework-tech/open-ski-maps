@@ -1,0 +1,251 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "coffee-mill-minnesota",
+  "slug": "coffee-mill",
+  "name": "Coffee Mill",
+  "region": "Mississippi River Bluffs",
+  "state": "Minnesota",
+  "country": "US",
+  "website": "https://coffeemillskiarea.com/",
+  "center": [
+    44.3603,
+    -92.0437
+  ],
+  "bounds": [
+    -92.08133,
+    44.3333,
+    -92.00607,
+    44.3873
+  ],
+  "timezone": "America/Chicago",
+  "projection": {
+    "origin": [
+      44.3603,
+      -92.0437
+    ],
+    "metersPerDegree": [
+      111120.5,
+      79719.3
+    ]
+  },
+  "radius_m": 3000,
+  "elevation": {
+    "summit_m": 352,
+    "base_m": 227
+  },
+  "stats": {
+    "lifts": 3,
+    "trails": 14,
+    "vertical_m": 125,
+    "trailLength_km": 4.7,
+    "easy": 4,
+    "intermediate": 3,
+    "advanced": 5,
+    "expert": 0,
+    "glades": 0,
+    "lit": 0,
+    "longestRun_m": 587
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "https://coffeemillskiarea.com/pages/hours-of-operation"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 601,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 1536,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 1
+    }
+  },
+  "areas": [
+    {
+      "name": "Chalet",
+      "point": [
+        17,
+        -374
+      ]
+    },
+    {
+      "name": "Barnstormer Chair",
+      "point": [
+        185,
+        280
+      ]
+    },
+    {
+      "name": "Run of the Mill Chair",
+      "point": [
+        -204,
+        -47
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Coffee Mill",
+      "icon": "peak",
+      "target": [
+        19,
+        81
+      ],
+      "elevation_m": 305,
+      "eye": [
+        357,
+        482,
+        -1512
+      ],
+      "width_m": 1680
+    },
+    {
+      "name": "Chalet",
+      "icon": "camera",
+      "target": [
+        -24,
+        -199
+      ],
+      "eye": [
+        264,
+        520,
+        -1119
+      ],
+      "labels": [
+        "922787867",
+        "256871194",
+        "256871196",
+        "256871198"
+      ],
+      "readout": [
+        17,
+        -374
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        0,
+        200
+      ],
+      "eye": [
+        -421,
+        900,
+        -1440
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        -3,
+        -5
+      ],
+      "eye": [
+        0,
+        2801,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 1820
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        44.35778,
+        -92.04138
+      ],
+      "elevation_m": 352
+    },
+    "base": {
+      "coordinates": [
+        44.36415,
+        -92.04385
+      ],
+      "elevation_m": 227
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/ARX/37,87/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KONA/observations?limit=240",
+      "label": "NWS ARX and Winona, Winona Municipal Airport-Max Conrad Field"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS · USGS 3DEP, GMTED2010 and SRTM",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "Public domain (USGS)"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS ARX and Winona, Winona Municipal Airport-Max Conrad Field",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-31T05:56:44.712Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-31T05:45:23Z",
+    "elevation": [
+      "WI_2County_B23 5%",
+      "MN_SE_Driftless_2021_B21 95%"
+    ],
+    "warnings": []
+  },
+  "backcountry": {
+    "available": false,
+    "because": []
+  },
+  "files": {
+    "weather": "weather.json"
+  }
+}

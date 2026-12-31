@@ -1,0 +1,27 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Detroit Mountain",
+  "slug": "detroit-mountain",
+  "region": "Detroit Lakes",
+  "state": "Minnesota",
+  "country": "US",
+  "website": "https://detroitmountain.com/",
+  "center": [46.8125, -95.785],
+  "nightSkiing": {
+    "available": true,
+    "source": "https://detroitmountain.com/pricing-hours/"
+  },
+  "lifts": {
+    "774713504": {
+      "name": "Explorer Carpet"
+    },
+    "774713503": {
+      "name": "Cruiser Carpet"
+    }
+  },
+  "lodges": {
+    "681729993": {
+      "name": "Lodge"
+    }
+  }
+}

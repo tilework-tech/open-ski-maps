@@ -1,0 +1,35 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Powder Ridge Winter Recreation Area",
+  "slug": "powder-ridge-mn",
+  "region": "Central Minnesota",
+  "state": "Minnesota",
+  "country": "US",
+  "website": "https://powderridge.com/",
+  "center": [45.3441, -94.3079],
+  "nightSkiing": {
+    "available": true,
+    "source": "https://www.powderridge.com/trail-map"
+  },
+  "lifts": {
+    "149840578": {
+      "seats": 4
+    },
+    "256877116": {
+      "name": "Tubing Conveyor"
+    },
+    "256877118": {
+      "name": "Terrain Park Tow Rope"
+    }
+  },
+  "trails": {
+    "1249703760": {
+      "name": "High Noon"
+    }
+  },
+  "lodges": {
+    "lodge-ornl-51146051": {
+      "name": "Lodge"
+    }
+  }
+}

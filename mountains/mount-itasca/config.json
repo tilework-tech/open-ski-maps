@@ -1,0 +1,24 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Mount Itasca",
+  "slug": "mount-itasca",
+  "region": "Mesabi Range",
+  "state": "Minnesota",
+  "country": "US",
+  "website": "https://www.mtitasca.com/",
+  "center": [47.2836, -93.4505],
+  "lifts": {
+    "1250547202": {
+      "name": "Main Chairlift"
+    },
+    "1250547204": {
+      "name": "Poma Lift",
+      "archetype": "surface"
+    }
+  },
+  "lodges": {
+    "1250547158": {
+      "name": "Chalet"
+    }
+  }
+}

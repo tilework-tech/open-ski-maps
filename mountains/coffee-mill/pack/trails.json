@@ -1,0 +1,20 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"1238316925","name":"Run of the Mill","difficulty":"intermediate","path":[[-223,-32],[-283,-63],[-303,-87],[-311,-111],[-310,-131],[-292,-151],[-263,-167],[-194,-205],[-46,-280],[1,-299]],"grooming":"unknown","length_m":512,"drop_m":110,"maxSlope_deg":18},
+{"id":"1238316926","name":"Off Chute","difficulty":null,"path":[[-283,-63],[-324,-81],[-344,-101],[-353,-124],[-348,-145],[-328,-169],[-268,-221],[-227,-256],[-193,-273],[-158,-286],[-126,-299],[-64,-300],[-38,-300]],"grooming":"no","park":true,"length_m":491,"drop_m":86,"maxSlope_deg":32},
+{"id":"1238316927","name":"Singing Hill","difficulty":null,"path":[[-45,-333],[-1,-422]],"grooming":"no","park":true,"length_m":100,"drop_m":12,"maxSlope_deg":15},
+{"id":"1238316928","name":"Midway","difficulty":"easy","path":[[67,-86],[66,-95],[49,-180],[27,-292]],"grooming":"unknown","length_m":211,"drop_m":18,"maxSlope_deg":9},
+{"id":"1238316929","name":"O Chute","difficulty":"advanced","path":[[-206,-35],[-147,-58],[-107,-64],[-63,-84],[-38,-105],[19,-134]],"grooming":"unknown","length_m":267,"drop_m":93,"maxSlope_deg":31},
+{"id":"1238316930","name":"Chippewa Connect","difficulty":"easy","path":[[183,299],[173,310],[164,320],[142,338],[110,346],[-3,377],[-35,397],[-53,411],[-66,417],[-77,415]],"grooming":"unknown","length_m":295,"drop_m":27,"maxSlope_deg":21},
+{"id":"1238316931","name":"Chippewa","difficulty":"easy","path":[[-77,415],[-82,406],[-82,384],[-76,347],[-64,259],[-51,198],[-24,105],[-15,72],[8,31],[44,-25],[66,-95]],"grooming":"unknown","length_m":546,"drop_m":79,"maxSlope_deg":15},
+{"id":"1238316932","name":"Kitty Walk","difficulty":"easy","path":[[-76,347],[-98,313],[-104,294],[-104,270],[-95,245],[-89,214],[-87,176],[-94,131],[-101,97],[-100,68],[-88,42],[-58,3],[-17,-48],[10,-94],[19,-134],[49,-180]],"grooming":"unknown","length_m":587,"drop_m":72,"maxSlope_deg":25},
+{"id":"1238316933","name":"Fall Line","difficulty":"advanced","path":[[173,310],[140,320],[130,320],[118,317],[107,309],[40,236],[32,228],[26,218],[6,186],[-16,149],[-24,105]],"grooming":"unknown","length_m":332,"drop_m":88,"maxSlope_deg":23},
+{"id":"1238316934","name":"Dick's Dive","difficulty":"advanced","path":[[110,346],[84,340],[60,318],[47,293],[40,236]],"grooming":"unknown","length_m":151,"drop_m":39,"maxSlope_deg":23},
+{"id":"1238316935","name":"Wind Down","difficulty":"advanced","path":[[26,218],[28,174],[36,140],[55,99],[78,67],[89,52],[96,33],[96,13],[84,-63]],"grooming":"unknown","length_m":305,"drop_m":54,"maxSlope_deg":31},
+{"id":"1238316936","name":"Nellie's Pass","difficulty":"intermediate","path":[[192,300],[205,305],[222,311],[270,323],[290,328],[317,345],[332,349],[342,348]],"grooming":"unknown","length_m":161,"drop_m":23,"maxSlope_deg":25},
+{"id":"1238316937","name":"Barnstormer","difficulty":"intermediate","path":[[342,348],[346,332],[341,308],[317,226],[316,222],[298,166],[280,114],[269,81],[242,31],[220,10],[178,-6],[120,-34],[84,-63],[67,-86]],"grooming":"unknown","length_m":558,"drop_m":83,"maxSlope_deg":18},
+{"id":"1238316938","name":"Auggie's Chute","difficulty":"advanced","path":[[205,305],[241,285],[279,258],[317,226]],"grooming":"unknown","length_m":146,"drop_m":49,"maxSlope_deg":26}
+]
+}

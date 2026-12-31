@@ -1,0 +1,37 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Mount Ski Gull",
+  "slug": "mount-ski-gull",
+  "region": "Brainerd Lakes",
+  "state": "Minnesota",
+  "country": "US",
+  "website": "https://www.mountskigull.com/",
+  "center": [46.4449, -94.3785],
+  "lifts": {
+    "256877706": {
+      "name": "Triple Chairlift"
+    },
+    "256877705": {
+      "name": "Terrain Park Rope Tow"
+    },
+    "1318140688": {
+      "name": "Tubing Magic Carpet"
+    },
+    "1318140690": {
+      "name": "Bunny Hill Magic Carpet"
+    },
+    "1318140689": null
+  },
+  "trails": {
+    "1318140705": {
+      "name": "Quarterdeck"
+    }
+  },
+  "lodges": {
+    "1318140685": {}
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "https://exploreminnesota.com/profile/mount-ski-gull/1658"
+  }
+}

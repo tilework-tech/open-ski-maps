@@ -1,0 +1,60 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Wild Mountain",
+  "slug": "wild-mountain",
+  "region": "St. Croix Valley",
+  "state": "Minnesota",
+  "country": "US",
+  "website": "https://wildmountain.com/",
+  "center": [45.489, -92.705],
+  "lifts": {
+    "256882337": {
+      "name": "Chair 1"
+    },
+    "256882335": {
+      "name": "Chair 2"
+    },
+    "256882334": {
+      "name": "Chair 3",
+      "seats": 4,
+      "coordinates": [
+        [45.488956, -92.705839],
+        [45.488186, -92.710167]
+      ]
+    },
+    "256882333": {
+      "name": "Chair 4",
+      "seats": 4
+    },
+    "256882336": {
+      "name": "Front Stage Rope Tow"
+    },
+    "504490734": {
+      "name": "Beginner Hill Rope Tow"
+    }
+  },
+  "trails": {
+    "503901867": {
+      "name": "Upper Sunshine"
+    },
+    "503901870": {
+      "name": "Ego Alley"
+    },
+    "504491068": {
+      "name": "Expressway"
+    },
+    "503901868": {
+      "park": true
+    }
+  },
+  "lodges": {
+    "504491825": {}
+  },
+  "attribution": [
+    {
+      "text": "USDA NAIP aerial imagery of 2025 (Chair 3)",
+      "url": "https://naip-usdaonline.hub.arcgis.com/",
+      "license": "Public domain"
+    }
+  ]
+}

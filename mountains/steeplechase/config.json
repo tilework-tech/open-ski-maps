@@ -1,0 +1,19 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Steeplechase Ski & Snowboard",
+  "slug": "steeplechase",
+  "region": "Zumbro River Valley",
+  "state": "Minnesota",
+  "country": "US",
+  "website": "https://www.steeplechaseevents.com/ski-snowboard",
+  "center": [44.245, -92.516],
+  "nightSkiing": {
+    "available": true,
+    "source": "https://www.steeplechaseevents.com/ski-snowboard"
+  },
+  "lodges": {
+    "lodge-ornl-52311676": {
+      "name": "Chalet"
+    }
+  }
+}

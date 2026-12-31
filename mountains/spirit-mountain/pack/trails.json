@@ -1,0 +1,28 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"1016595884","name":"Juggler Joe","difficulty":"intermediate","path":[[-291,208],[-253,237],[-200,241],[-175,261],[-143,276],[-90,276],[-37,295],[19,296],[71,289],[112,297],[162,312],[199,305],[236,317],[289,312],[307,310],[345,283],[373,266],[411,234],[435,203]],"grooming":"classic","length_m":808,"drop_m":132,"maxSlope_deg":20},
+{"id":"1016595885","name":"Double Jaw","difficulty":"easy","path":[[-315,161],[-292,177],[-246,185],[-203,187],[-177,193],[-45,237],[48,224],[83,237],[154,242],[197,254],[270,248],[302,248],[365,197]],"grooming":"classic","length_m":728,"drop_m":124,"maxSlope_deg":16},
+{"id":"1016595886","name":"Sour Dough Sam","difficulty":"easy","path":[[-517,116],[-469,118],[-414,122],[-382,112],[-327,133],[-307,151]],"grooming":"classic","lit":true,"length_m":224,"drop_m":26,"maxSlope_deg":16},
+{"id":"1016654702","name":"Powder Monkey","difficulty":"easy","path":[[-518,71],[-435,55],[-371,45],[-304,40],[-212,15]],"grooming":"classic","lit":true,"length_m":314,"drop_m":38,"maxSlope_deg":13},
+{"id":"1016654703","name":"Four Pipe","difficulty":"easy","path":[[-291,142],[365,197],[533,212]],"grooming":"classic","lit":true,"length_m":840,"drop_m":144,"maxSlope_deg":18},
+{"id":"1016654704","name":"Scissor Bill","difficulty":"intermediate","path":[[-267,83],[-195,94],[-143,111],[-41,112],[53,105],[121,95],[195,103],[224,122],[279,143],[315,151],[338,171]],"grooming":"classic","lit":true,"length_m":639,"drop_m":114,"maxSlope_deg":16},
+{"id":"1016654705","name":"Bindle Stiff","difficulty":"intermediate","path":[[-178,13],[-73,22],[30,30],[104,17],[180,18],[225,-5],[268,-13],[327,-2]],"grooming":"classic","lit":true,"length_m":526,"drop_m":108,"maxSlope_deg":19},
+{"id":"1016654706","name":"Log Roller","difficulty":"intermediate","path":[[214,98],[258,79],[290,47],[320,26],[327,-2]],"grooming":"classic","lit":true,"length_m":160,"drop_m":21,"maxSlope_deg":16},
+{"id":"1016885248","name":"Skyhooker","difficulty":"intermediate","path":[[-170,-34],[-123,-43],[-46,-45],[40,-39],[116,-30],[145,-28],[219,-18],[327,-2]],"grooming":"classic","lit":true,"length_m":512,"drop_m":108,"maxSlope_deg":19},
+{"id":"1016885249","name":"Prospector","difficulty":"novice","path":[[-220,-180],[-212,-90]],"grooming":"classic","lit":true,"length_m":91,"drop_m":10,"maxSlope_deg":9},
+{"id":"1016885250","name":"Downhill Musher","difficulty":"easy","path":[[327,-2],[350,6],[384,10],[408,23],[432,46],[454,76],[462,100],[489,122],[533,147],[550,166],[548,183]],"grooming":"classic","lit":true,"length_m":311,"drop_m":20,"maxSlope_deg":11},
+{"id":"1016885251","name":"Summit Chute","difficulty":"advanced","path":[[-169,-3],[-128,-5],[-106,-8],[-88,-15]],"grooming":"classic","lit":true,"length_m":85,"drop_m":19,"maxSlope_deg":22},
+{"id":"1016885252","name":"Flume","difficulty":"intermediate","path":[[-167,-89],[-131,-55]],"grooming":"classic","lit":true,"length_m":51,"drop_m":11,"maxSlope_deg":18},
+{"id":"1016885253","name":"Bull Wacker/Blue Ruin","difficulty":"advanced","path":[[-163,-188],[-134,-156],[-100,-124],[-61,-113],[3,-114],[52,-116],[101,-119],[159,-113],[205,-98],[238,-103],[292,-134],[329,-143]],"grooming":"classic","lit":true,"length_m":548,"drop_m":122,"maxSlope_deg":24},
+{"id":"1016885254","name":"Gandy Dancer","difficulty":"advanced","path":[[-166,-204],[359,-147]],"grooming":"classic","lit":true,"length_m":544,"drop_m":129,"maxSlope_deg":22},
+{"id":"1016885255","name":"Bear Claw","difficulty":"advanced","path":[[-146,-226],[-35,-219],[22,-230],[71,-241],[131,-243],[194,-228],[240,-213],[281,-204],[342,-187],[360,-172]],"grooming":"classic","lit":true,"length_m":538,"drop_m":126,"maxSlope_deg":20},
+{"id":"1016885256","name":"Cinder Snapper","difficulty":"intermediate","path":[[-177,-270],[-27,-280],[21,-289],[83,-297],[143,-300],[194,-301],[208,-292],[232,-276],[260,-255],[287,-237],[321,-215],[328,-208],[344,-194],[353,-186]],"grooming":"classic","lit":true,"length_m":582,"drop_m":119,"maxSlope_deg":22},
+{"id":"1016885257","name":"Big Air","difficulty":"intermediate","path":[[203,-308],[303,-321],[370,-326],[412,-331]],"grooming":"classic","lit":true,"length_m":215,"drop_m":44,"maxSlope_deg":21},
+{"id":"1016885258","name":"Spirit Park","difficulty":"easy","path":[[-171,-301],[-86,-349],[-54,-365],[-9,-368],[67,-383],[122,-380],[198,-377],[272,-382],[330,-373],[391,-346],[408,-338]],"park":true,"grooming":"no","lit":true,"length_m":616,"drop_m":110,"maxSlope_deg":30},
+{"id":"1016885259","name":"Lone Oak Rope Park","difficulty":"easy","path":[[-500,37],[-437,19],[-336,5],[-298,4],[-280,4]],"park":true,"grooming":"no","lit":true,"length_m":225,"drop_m":27,"maxSlope_deg":13},
+{"id":"1040615401","name":"Timber Cruiser","difficulty":"intermediate","path":[[-271,258],[-259,281],[-235,302],[-230,304],[-215,309],[-194,310],[-180,329],[-164,339],[-152,336],[-145,335],[-125,334],[-105,335],[-86,345],[-67,348],[-39,343],[-22,353],[-7,355],[5,356],[18,350],[43,362],[58,372],[74,370],[98,353],[118,357],[143,357],[160,350],[178,354],[200,362],[238,366],[271,336],[274,333],[289,312]],"grooming":"classic","length_m":652,"drop_m":102,"maxSlope_deg":23},
+{"id":"1494790146","name":"Skyhooker","difficulty":"intermediate","path":[[145,-28],[175,-53],[224,-61],[283,-66],[357,-65]],"grooming":"unknown","length_m":225,"drop_m":37,"maxSlope_deg":14}
+]
+}

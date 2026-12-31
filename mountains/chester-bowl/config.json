@@ -1,0 +1,10 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Chester Bowl",
+  "slug": "chester-bowl",
+  "region": "Duluth",
+  "state": "Minnesota",
+  "country": "US",
+  "website": "https://www.chesterbowl.org/",
+  "center": [46.8123, -92.0959]
+}

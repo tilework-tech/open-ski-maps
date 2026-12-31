@@ -1,0 +1,14 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"256882333","name":"Chair 4","archetype":"quad","seats":4,"path":[[171,-314],[128,-282],[91,-254],[-13,-176],[-59,-141],[-90,-117],[-143,-78],[-186,-45]],"rise_m":81,"minutes":4},
+{"id":"256882334","name":"Chair 3","archetype":"quad","seats":4,"path":[[247,-117],[-91,-32]],"rise_m":80,"minutes":2.6,"estimated":true},
+{"id":"256882335","name":"Chair 2","archetype":"quad","seats":4,"path":[[248,-88],[206,-80],[154,-68],[101,-57],[49,-46],[-6,-34],[-41,-26],[-84,-17]],"rise_m":80,"minutes":2},
+{"id":"256882336","name":"Front Stage Rope Tow","archetype":"surface","seats":1,"path":[[271,18],[185,84]],"surface":"rope","rise_m":16,"minutes":0.8,"estimated":true},
+{"id":"256882337","name":"Chair 1","archetype":"quad","seats":4,"path":[[317,43],[285,71],[247,104],[205,142],[163,179],[126,212],[104,230]],"rise_m":58,"minutes":2},
+{"id":"256882338","name":"Main Stage Rope Tow","archetype":"surface","seats":1,"path":[[285,160],[261,213],[246,256],[235,297],[227,342]],"surface":"rope","rise_m":40,"minutes":0.5},
+{"id":"504490734","name":"Beginner Hill Rope Tow","archetype":"surface","seats":1,"path":[[269,16],[184,82]],"surface":"rope","rise_m":17,"minutes":0.8,"estimated":true},
+{"id":"504491070","name":"Back Stage Rope Tow","archetype":"surface","seats":1,"path":[[197,388],[131,277]],"surface":"rope","rise_m":13,"minutes":0.9,"estimated":true}
+]
+}

@@ -1,0 +1,27 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Buena Vista Ski Area",
+  "slug": "buena-vista",
+  "region": "Bemidji Lakes",
+  "state": "Minnesota",
+  "country": "US",
+  "website": "https://bvskiarea.com/",
+  "center": [47.6582, -94.8766],
+  "nightSkiing": {
+    "available": true,
+    "source": "https://bvskiarea.com/about/"
+  },
+  "lifts": {
+    "256869396": {
+      "name": "Rope Tow"
+    },
+    "1318025012": {
+      "name": "J-Bar"
+    }
+  },
+  "lodges": {
+    "550673273": {
+      "name": "Chalet"
+    }
+  }
+}

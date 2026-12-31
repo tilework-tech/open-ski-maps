@@ -1,0 +1,244 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "buena-vista-minnesota",
+  "slug": "buena-vista",
+  "name": "Buena Vista Ski Area",
+  "region": "Bemidji Lakes",
+  "state": "Minnesota",
+  "country": "US",
+  "website": "https://bvskiarea.com/",
+  "center": [
+    47.6584,
+    -94.8768
+  ],
+  "bounds": [
+    -94.91674,
+    47.63142,
+    -94.83686,
+    47.68538
+  ],
+  "timezone": "America/Chicago",
+  "projection": {
+    "origin": [
+      47.6584,
+      -94.8768
+    ],
+    "metersPerDegree": [
+      111184.8,
+      75116.7
+    ]
+  },
+  "radius_m": 3000,
+  "elevation": {
+    "summit_m": 468,
+    "base_m": 415
+  },
+  "stats": {
+    "lifts": 6,
+    "trails": 19,
+    "vertical_m": 53,
+    "trailLength_km": 3.5,
+    "easy": 4,
+    "intermediate": 10,
+    "advanced": 5,
+    "expert": 0,
+    "glades": 0,
+    "lit": 0,
+    "longestRun_m": 300
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "https://bvskiarea.com/about/"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 601,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 1536,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 1
+    }
+  },
+  "areas": [
+    {
+      "name": "Chalet",
+      "point": [
+        -159,
+        35
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Buena Vista Ski Area",
+      "icon": "peak",
+      "target": [
+        -66,
+        -54
+      ],
+      "elevation_m": 448,
+      "eye": [
+        -1445,
+        465,
+        402
+      ],
+      "width_m": 1680
+    },
+    {
+      "name": "Chalet",
+      "icon": "camera",
+      "target": [
+        14,
+        -13
+      ],
+      "eye": [
+        -1108,
+        520,
+        308
+      ],
+      "labels": [
+        "550673273",
+        "256869392",
+        "256869393",
+        "256869395",
+        "256869396",
+        "256869397",
+        "1318025012"
+      ],
+      "readout": [
+        -159,
+        35
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        64,
+        2
+      ],
+      "eye": [
+        -763,
+        900,
+        1291
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        -2,
+        -2
+      ],
+      "eye": [
+        0,
+        2801,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 1820
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        47.65897,
+        -94.87603
+      ],
+      "elevation_m": 468
+    },
+    "base": {
+      "coordinates": [
+        47.65889,
+        -94.87861
+      ],
+      "elevation_m": 415
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/FGF/162,93/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KBJI/observations?limit=240",
+      "label": "NWS FGF and Bemidji"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS · USGS 3DEP, GMTED2010 and SRTM",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "Public domain (USGS)"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS FGF and Bemidji",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-31T05:56:32.847Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-31T05:43:20Z",
+    "elevation": [
+      "MN_UpperMissRiver_B22 100%"
+    ],
+    "warnings": [
+      "Lift 256869392 (unnamed) has no seat count in OSM. Set lifts.256869392.seats",
+      "Lift 256869393 (unnamed) has no seat count in OSM. Set lifts.256869393.seats",
+      "Lift 256869395 (unnamed) has no seat count in OSM. Set lifts.256869395.seats",
+      "Lift 256869397 (unnamed) has no seat count in OSM. Set lifts.256869397.seats"
+    ]
+  },
+  "backcountry": {
+    "available": false,
+    "because": []
+  },
+  "files": {
+    "weather": "weather.json"
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Buck Hill",
+  "slug": "buck-hill",
+  "region": "Twin Cities",
+  "state": "Minnesota",
+  "country": "US",
+  "website": "https://buckhill.com/",
+  "center": [44.723, -93.286],
+  "nightSkiing": {
+    "available": true,
+    "source": "https://buckhill.com/hours/"
+  },
+  "lifts": {
+    "246969630": {
+      "name": "Lakeview Quad"
+    },
+    "246969632": {
+      "name": "Lookout Quad"
+    },
+    "246969629": {
+      "name": "Snow Days Triple"
+    },
+    "749919242": {
+      "name": "Redtail Rope Tow"
+    },
+    "256868614": {
+      "name": "Little Jibber Rope Tow"
+    },
+    "1030840330": {
+      "name": "Snow Tubing Carpet"
+    },
+    "659236997": null,
+    "659236996": null,
+    "246969633": {
+      "coordinates": [
+        [44.7249454, -93.2844396],
+        [44.7250996, -93.285799],
+        [44.7252215, -93.286874],
+        [44.7252831, -93.2874173]
+      ]
+    }
+  },
+  "trails": {
+    "749919232": {
+      "difficulty": null,
+      "park": true,
+      "halfpipe": true
+    },
+    "749919241": {
+      "difficulty": null,
+      "park": true,
+      "name": "Redtail Ridge Park"
+    },
+    "749919244": {
+      "difficulty": null,
+      "park": true
+    },
+    "1204269238": null,
+    "749919234": {
+      "park": true
+    }
+  },
+  "lodges": {
+    "529097999": {}
+  }
+}

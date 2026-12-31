@@ -1,0 +1,238 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "andes-tower-hills-minnesota",
+  "slug": "andes-tower-hills",
+  "name": "Andes Tower Hills",
+  "region": "Alexandria Lakes",
+  "state": "Minnesota",
+  "country": "US",
+  "website": "https://www.andestowerhills.com/",
+  "center": [
+    45.8492,
+    -95.6314
+  ],
+  "bounds": [
+    -95.67002,
+    45.82221,
+    -95.59278,
+    45.87619
+  ],
+  "timezone": "America/Chicago",
+  "projection": {
+    "origin": [
+      45.8492,
+      -95.6314
+    ],
+    "metersPerDegree": [
+      111149.5,
+      77673.5
+    ]
+  },
+  "radius_m": 3000,
+  "elevation": {
+    "summit_m": 493,
+    "base_m": 428
+  },
+  "stats": {
+    "lifts": 5,
+    "trails": 18,
+    "vertical_m": 65,
+    "trailLength_km": 4.6,
+    "easy": 5,
+    "intermediate": 5,
+    "advanced": 8,
+    "expert": 0,
+    "glades": 0,
+    "lit": 0,
+    "longestRun_m": 434
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "https://www.indyskipass.com/our-resorts/andes-tower-hills"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 601,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 1536,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 1
+    }
+  },
+  "areas": [
+    {
+      "name": "Andes Tower Hills Chalet",
+      "point": [
+        80,
+        -202
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Andes Tower Hills",
+      "icon": "peak",
+      "target": [
+        -35,
+        2
+      ],
+      "elevation_m": 468,
+      "eye": [
+        -522,
+        465,
+        -1406
+      ],
+      "width_m": 1680
+    },
+    {
+      "name": "Andes Tower Hills Chalet",
+      "icon": "camera",
+      "target": [
+        143,
+        -33
+      ],
+      "eye": [
+        -400,
+        520,
+        -1078
+      ],
+      "labels": [
+        "312997009",
+        "256867846",
+        "256867848",
+        "313009493",
+        "313017574",
+        "313017575"
+      ],
+      "readout": [
+        80,
+        -202
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        200,
+        0
+      ],
+      "eye": [
+        -1200,
+        900,
+        -900
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        -3,
+        3
+      ],
+      "eye": [
+        0,
+        2801,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 1820
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        45.84876,
+        -95.62894
+      ],
+      "elevation_m": 493
+    },
+    "base": {
+      "coordinates": [
+        45.85006,
+        -95.63561
+      ],
+      "elevation_m": 428
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/MPX/30,113/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KAXN/observations?limit=240",
+      "label": "NWS MPX and Alexandria, Chandler Field"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS · USGS 3DEP, GMTED2010 and SRTM",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "Public domain (USGS)"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS MPX and Alexandria, Chandler Field",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-31T05:58:12.884Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-31T05:41:13Z",
+    "elevation": [
+      "MN_DouglasCounty_A22 100%"
+    ],
+    "warnings": []
+  },
+  "backcountry": {
+    "available": false,
+    "because": []
+  },
+  "files": {
+    "weather": "weather.json"
+  }
+}

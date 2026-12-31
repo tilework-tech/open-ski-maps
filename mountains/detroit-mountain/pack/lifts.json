@@ -1,0 +1,10 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"681729984","name":"Z-Lift","archetype":"triple","seats":3,"path":[[0,213],[6,181],[17,121],[29,57],[42,-10],[52,-62],[56,-83]],"rise_m":51,"minutes":2.2,"estimated":true},
+{"id":"681729985","name":"Q-Lift","archetype":"triple","seats":3,"path":[[-222,-111],[-186,-113],[-124,-115],[-56,-119],[13,-122],[46,-123]],"rise_m":60,"minutes":2,"estimated":true},
+{"id":"774713503","name":"Cruiser Carpet","archetype":"carpet","seats":1,"path":[[133,214],[243,260]],"rise_m":14,"minutes":2.9,"estimated":true},
+{"id":"774713504","name":"Explorer Carpet","archetype":"carpet","seats":1,"path":[[125,173],[163,135]],"rise_m":3,"minutes":1.3,"estimated":true}
+]
+}

@@ -1,0 +1,15 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"148220933","name":"Helsinki Chair","archetype":"quad","seats":4,"path":[[417,106],[358,117],[303,128],[251,138],[148,158],[89,170],[38,180],[-76,202],[-121,211]],"rise_m":127,"minutes":4.8},
+{"id":"148221714","name":"Calgary Chair","archetype":"triple","seats":3,"path":[[303,-211],[297,-207],[281,-194],[224,-149],[187,-120],[124,-70],[71,-28],[29,4],[-25,47],[-87,96],[-113,117],[-133,132],[-165,157]],"rise_m":128,"minutes":4.3},
+{"id":"148221716","name":"Chamonix Chair","archetype":"double","seats":2,"path":[[473,312],[445,310],[409,308],[334,304],[238,298],[185,295],[144,293],[108,290],[70,288],[19,285],[-36,282],[-65,280],[-118,277],[-140,276]],"rise_m":122,"minutes":4.7},
+{"id":"148221719","name":"Rocky Top Chair","archetype":"double","seats":2,"path":[[-265,-445],[-266,-428],[-270,-395],[-278,-338],[-285,-286],[-296,-212],[-310,-124],[-318,-61],[-323,-25],[-328,9],[-332,38],[-336,65],[-340,93]],"rise_m":97,"minutes":5.2},
+{"id":"148221724","name":"Sarajevo Express","archetype":"quad","seats":4,"path":[[224,-355],[216,-344],[173,-293],[142,-256],[109,-216],[79,-182],[46,-142],[7,-97],[-33,-49],[-101,33],[-133,70],[-159,101],[-176,122],[-199,149],[-215,165]],"detachable":true,"rise_m":130,"minutes":2.3},
+{"id":"256872418","name":"Greely's Way Conveyor","archetype":"carpet","seats":1,"path":[[259,-309],[228,-273]],"rise_m":4,"minutes":1.1,"estimated":true},
+{"id":"1202057831","name":"St. Moritz Conveyor","archetype":"carpet","seats":1,"path":[[284,-260],[246,-229]],"rise_m":6,"minutes":1.2,"estimated":true},
+{"id":"1202110117","name":"Snow Tubing Lift","archetype":"surface","seats":1,"path":[[310,-111],[315,-5]],"surface":"rope","rise_m":11,"minutes":0.8,"estimated":true},
+{"id":"1587144195","name":"Placid Rope Tow","archetype":"surface","seats":1,"path":[[7,-330],[-101,-137]],"surface":"rope","rise_m":33,"minutes":1.6,"estimated":true}
+]
+}

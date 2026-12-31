@@ -1,0 +1,35 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Hyland Hills Ski Area",
+  "slug": "hyland-hills",
+  "region": "Twin Cities",
+  "state": "Minnesota",
+  "country": "US",
+  "website": "https://www.threeriversparks.org/location/hyland-hills-ski-area",
+  "center": [44.843, -93.364],
+  "nightSkiing": {
+    "available": true,
+    "source": "https://www.threeriversparks.org/sites/default/files/pdfs/SnowSports/HylandHills_SnowSports_2025-26_web.pdf"
+  },
+  "lifts": {
+    "195174157": {
+      "name": "Rope Tow"
+    },
+    "1587154684": {
+      "name": "Rope Tow"
+    }
+  },
+  "trails": {
+    "874948709": {
+      "difficulty": null,
+      "park": true
+    },
+    "874948710": {
+      "difficulty": null,
+      "park": true
+    }
+  },
+  "lodges": {
+    "195174806": {}
+  }
+}

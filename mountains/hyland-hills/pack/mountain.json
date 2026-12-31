@@ -1,0 +1,254 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "hyland-hills-minnesota",
+  "slug": "hyland-hills",
+  "name": "Hyland Hills Ski Area",
+  "region": "Twin Cities",
+  "state": "Minnesota",
+  "country": "US",
+  "website": "https://www.threeriversparks.org/location/hyland-hills-ski-area",
+  "center": [
+    44.8433,
+    -93.3654
+  ],
+  "bounds": [
+    -93.40335,
+    44.8163,
+    -93.32745,
+    44.8703
+  ],
+  "timezone": "America/Chicago",
+  "projection": {
+    "origin": [
+      44.8433,
+      -93.3654
+    ],
+    "metersPerDegree": [
+      111129.9,
+      79061.5
+    ]
+  },
+  "radius_m": 3000,
+  "elevation": {
+    "summit_m": 310,
+    "base_m": 257
+  },
+  "stats": {
+    "lifts": 8,
+    "trails": 15,
+    "vertical_m": 53,
+    "trailLength_km": 2.8,
+    "easy": 5,
+    "intermediate": 5,
+    "advanced": 3,
+    "expert": 0,
+    "glades": 0,
+    "lit": 0,
+    "longestRun_m": 314
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "https://www.threeriversparks.org/sites/default/files/pdfs/SnowSports/HylandHills_SnowSports_2025-26_web.pdf"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 601,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 1536,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 1
+    }
+  },
+  "areas": [
+    {
+      "name": "Mount Gilboa",
+      "point": [
+        -139,
+        341
+      ]
+    },
+    {
+      "name": "Hyland Hills Chalet",
+      "point": [
+        137,
+        -41
+      ]
+    },
+    {
+      "name": "Race Tow",
+      "point": [
+        6,
+        -339
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Hyland Hills Ski Area",
+      "icon": "peak",
+      "target": [
+        2,
+        45
+      ],
+      "elevation_m": 290,
+      "eye": [
+        1601,
+        502,
+        -241
+      ],
+      "width_m": 1680
+    },
+    {
+      "name": "Hyland Hills Chalet",
+      "icon": "camera",
+      "target": [
+        -41,
+        -14
+      ],
+      "eye": [
+        1137,
+        520,
+        -172
+      ],
+      "labels": [
+        "195174806",
+        "50612621",
+        "50612622",
+        "50612623",
+        "195174157",
+        "256873094",
+        "874948711",
+        "1587154683"
+      ],
+      "readout": [
+        137,
+        -41
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        0,
+        -600
+      ],
+      "eye": [
+        1025,
+        900,
+        -1095
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        3,
+        -4
+      ],
+      "eye": [
+        0,
+        2801,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 1820
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        44.84039,
+        -93.36711
+      ],
+      "elevation_m": 310
+    },
+    "base": {
+      "coordinates": [
+        44.84635,
+        -93.36355
+      ],
+      "elevation_m": 257
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/MPX/105,66/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KFCM/observations?limit=240",
+      "label": "NWS MPX and Minneapolis - Flying Cloud Airport"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS · USGS 3DEP, GMTED2010 and SRTM",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "Public domain (USGS)"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS MPX and Minneapolis - Flying Cloud Airport",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-31T05:56:29.700Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-31T05:42:20Z",
+    "elevation": [
+      "MN_CentralMissRiver_B22 100%"
+    ],
+    "warnings": []
+  },
+  "backcountry": {
+    "available": false,
+    "because": []
+  },
+  "files": {
+    "weather": "weather.json"
+  }
+}
