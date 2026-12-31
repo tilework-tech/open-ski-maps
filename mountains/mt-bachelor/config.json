@@ -6,6 +6,7 @@
   "state": "Oregon",
   "country": "US",
   "website": "https://www.mtbachelor.com/",
+  "liftAccessOnly": true,
   "center": [
     43.984,
     -121.688

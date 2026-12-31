@@ -1,0 +1,29 @@
+[
+  {
+    "source": "U.S. Bureau of Land Management, Surface Management Agency · https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_SMA_LimitedScale/MapServer/1 · less the ski area © OpenStreetMap contributors, https://www.openstreetmap.org/way/1579069374, https://www.openstreetmap.org/relation/4764744",
+    "license": "ODbL-1.0",
+    "landuse": "private or unverified",
+    "coordinates": [
+      [42.083537, -122.679343],
+      [42.069043, -122.679198],
+      [42.061706, -122.679083],
+      [42.061749, -122.675299],
+      [42.083559, -122.675299],
+      [42.083537, -122.679343]
+    ]
+  },
+  {
+    "source": "U.S. Bureau of Land Management, Surface Management Agency · https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_SMA_LimitedScale/MapServer/1 · less the ski area © OpenStreetMap contributors, https://www.openstreetmap.org/way/1579069374, https://www.openstreetmap.org/relation/4764744",
+    "license": "ODbL-1.0",
+    "landuse": "private or unverified",
+    "coordinates": [
+      [42.06175, -122.708396],
+      [42.056838, -122.708323],
+      [42.056838, -122.698544],
+      [42.069059, -122.698672],
+      [42.068955, -122.718324],
+      [42.061701, -122.718184],
+      [42.06175, -122.708396]
+    ]
+  }
+]

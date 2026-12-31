@@ -1,0 +1,69 @@
+[
+  {
+    "source": "U.S. Bureau of Land Management, Surface Management Agency · https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_SMA_LimitedScale/MapServer/1 · less the ski area © OpenStreetMap contributors, https://www.openstreetmap.org/way/1010412985",
+    "license": "ODbL-1.0",
+    "landuse": "private or unverified",
+    "coordinates": [
+      [58.289356, -134.514314],
+      [58.289362, -134.49839],
+      [58.291099, -134.500524],
+      [58.293986, -134.500538],
+      [58.293986, -134.514327],
+      [58.289356, -134.514314]
+    ]
+  },
+  {
+    "source": "U.S. Bureau of Land Management, Surface Management Agency · https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_SMA_LimitedScale/MapServer/1 · less the ski area © OpenStreetMap contributors, https://www.openstreetmap.org/way/1010412985",
+    "license": "ODbL-1.0",
+    "landuse": "private or unverified",
+    "coordinates": [
+      [58.292943, -134.543943],
+      [58.292937, -134.541136],
+      [58.292969, -134.541181],
+      [58.292969, -134.539913],
+      [58.292945, -134.539881],
+      [58.29301, -134.533564],
+      [58.293986, -134.533563],
+      [58.293986, -134.543961],
+      [58.292943, -134.543943]
+    ]
+  },
+  {
+    "source": "Open Ski Maps · ground of this map that needs a climb, inside the ski area © OpenStreetMap contributors, https://www.openstreetmap.org/way/1010412985",
+    "license": "ODbL-1.0",
+    "landuse": "uphill travel limited",
+    "coordinates": [
+      [58.259021, -134.510523],
+      [58.25877, -134.510384],
+      [58.258318, -134.509798],
+      [58.258054, -134.509375],
+      [58.257958, -134.508896],
+      [58.258103, -134.508206],
+      [58.258365, -134.507337],
+      [58.258819, -134.5067],
+      [58.259553, -134.506237],
+      [58.259557, -134.506729],
+      [58.259491, -134.506774],
+      [58.259376, -134.507072],
+      [58.259252, -134.50708],
+      [58.259196, -134.507243],
+      [58.259048, -134.507276],
+      [58.259019, -134.50741],
+      [58.25894, -134.507487],
+      [58.258929, -134.507751],
+      [58.258863, -134.507796],
+      [58.258837, -134.507924],
+      [58.258713, -134.507932],
+      [58.258664, -134.508036],
+      [58.258665, -134.508443],
+      [58.258752, -134.508555],
+      [58.258751, -134.508769],
+      [58.258664, -134.508888],
+      [58.258662, -134.509255],
+      [58.258752, -134.509405],
+      [58.258755, -134.509976],
+      [58.259019, -134.510419],
+      [58.259021, -134.510523]
+    ]
+  }
+]

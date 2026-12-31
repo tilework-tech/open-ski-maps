@@ -6,6 +6,7 @@
   "state": "Oregon",
   "country": "US",
   "website": "https://www.skihood.com/",
+  "liftAccessOnly": true,
   "center": [
     45.3398,
     -121.6594
