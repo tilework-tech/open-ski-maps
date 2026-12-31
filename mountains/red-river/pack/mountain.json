@@ -1,0 +1,267 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "red-river-new-mexico",
+  "slug": "red-river",
+  "name": "Red River Ski Area",
+  "region": "Sangre de Cristo Mountains",
+  "state": "New Mexico",
+  "country": "US",
+  "website": "https://www.redriverskiarea.com/",
+  "center": [
+    36.6987,
+    -105.4088
+  ],
+  "bounds": [
+    -105.44237,
+    36.67167,
+    -105.37523,
+    36.72573
+  ],
+  "timezone": "America/Denver",
+  "projection": {
+    "origin": [
+      36.6987,
+      -105.4088
+    ],
+    "metersPerDegree": [
+      110973,
+      89361.7
+    ]
+  },
+  "radius_m": 3000,
+  "elevation": {
+    "summit_m": 3132,
+    "base_m": 2635
+  },
+  "stats": {
+    "lifts": 7,
+    "trails": 83,
+    "vertical_m": 497,
+    "trailLength_km": 29.7,
+    "easy": 28,
+    "intermediate": 24,
+    "advanced": 30,
+    "expert": 0,
+    "glades": 0,
+    "lit": 0,
+    "longestRun_m": 1217
+  },
+  "nightSkiing": {
+    "available": null
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 601,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 1536,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 1
+    },
+    "navigation": {
+      "file": "navigation.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2
+    }
+  },
+  "areas": [
+    {
+      "name": "Red River Ski Area Chalet",
+      "point": [
+        -359,
+        -838
+      ]
+    },
+    {
+      "name": "Platinum Chair",
+      "point": [
+        14,
+        517
+      ]
+    },
+    {
+      "name": "Silver Chair",
+      "point": [
+        -372,
+        768
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Red River Ski Area",
+      "icon": "peak",
+      "target": [
+        -77,
+        200
+      ],
+      "elevation_m": 2943,
+      "eye": [
+        145,
+        513,
+        -1647
+      ],
+      "width_m": 2688
+    },
+    {
+      "name": "Red River Ski Area Chalet",
+      "icon": "camera",
+      "target": [
+        -375,
+        -659
+      ],
+      "eye": [
+        101,
+        520,
+        -1146
+      ],
+      "labels": [
+        "846884937",
+        "53124814",
+        "53125129",
+        "257380788",
+        "257380789"
+      ],
+      "readout": [
+        -359,
+        -838
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        -800,
+        400
+      ],
+      "eye": [
+        -1055,
+        900,
+        -1066
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        1,
+        5
+      ],
+      "eye": [
+        0,
+        4481,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 2912
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        36.69178,
+        -105.41296
+      ],
+      "elevation_m": 3132
+    },
+    "base": {
+      "coordinates": [
+        36.70875,
+        -105.40982
+      ],
+      "elevation_m": 2635
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/ABQ/149,189/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KAXX/observations?limit=240",
+      "label": "NWS ABQ and Angel Fire Airport"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Forest gaps filled from ESA WorldCover 2021 v200",
+      "url": "https://esa-worldcover.org/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS · USGS 3DEP, GMTED2010 and SRTM",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "Public domain (USGS)"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS ABQ and Angel Fire Airport",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-31T00:12:47.536Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-30T23:58:26Z",
+    "elevation": [
+      "NM_USFSEnchantedCircle_1_D24 100%"
+    ],
+    "warnings": [
+      "2 elevation rasters are listed but missing",
+      "0.7% of the forest map comes from ESA WorldCover, because Meta canopy data is missing there"
+    ]
+  },
+  "backcountry": {
+    "available": true,
+    "because": [
+      "a continuous slope of 510 m and 188 ha off the runs"
+    ]
+  },
+  "files": {
+    "weather": "weather.json",
+    "navigation": "navigation.json"
+  }
+}

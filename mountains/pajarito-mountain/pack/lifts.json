@@ -1,0 +1,12 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"198471543","name":"Mother Double","archetype":"double","seats":2,"path":[[-392,-419],[-444,-348],[-502,-270],[-643,-78],[-703,5],[-754,73],[-805,143],[-843,195],[-961,356],[-987,392]],"rise_m":359,"minutes":7.8,"estimated":true},
+{"id":"257377164","name":"Beginner Double","archetype":"double","seats":2,"path":[[51,-213],[28,-169],[-3,-113],[-39,-46],[-78,25],[-105,75]],"rise_m":81,"minutes":2.4,"estimated":true},
+{"id":"257377165","name":"Spruce Double","archetype":"double","seats":2,"path":[[186,-159],[180,-138],[163,-73],[141,12],[117,101],[90,202],[67,291],[50,353],[34,414],[16,484],[1,541],[-22,625],[-31,659],[-36,681],[-47,718]],"rise_m":277,"minutes":6.9,"estimated":true},
+{"id":"257377166","name":"Townsight Quad","archetype":"quad","seats":4,"path":[[1207,276],[1156,303],[1081,343],[996,388],[910,434],[819,482],[728,530],[632,581],[559,619],[486,658],[440,682],[421,693],[379,715],[376,716]],"rise_m":309,"minutes":7.2,"estimated":true},
+{"id":"257377167","name":"Aspen Triple","archetype":"triple","seats":3,"path":[[-202,-349],[-205,-338],[-216,-297],[-257,-144],[-282,-49],[-292,-9],[-304,33],[-325,113],[-348,199],[-376,305],[-406,417],[-434,523],[-448,575]],"rise_m":336,"minutes":7.4,"estimated":true},
+{"id":"986823782","name":"Magic Carpet","archetype":"carpet","seats":1,"path":[[29,-269],[60,-228]],"rise_m":3,"minutes":1.2,"estimated":true}
+]
+}

@@ -14,6 +14,12 @@ const live = catalog.filter((m) => m.status === "live");
 // data, review the difference and update the row.
 // slug, mapped runs, lifts, lit runs, off-map features, notes
 const counts = [
+  ["red-river", 83, 7, 0, 59, 1],
+  ["sunlight-mountain", 67, 3, 0, 27, 1],
+  ["pajarito-mountain", 63, 6, 0, 43, 1],
+  ["sandia-peak", 67, 4, 0, 16, 1],
+  ["powderhorn", 57, 5, 0, 15, 1],
+  ["sipapu", 64, 6, 0, 7, 1],
   ["silverton-mountain", 54, 1, 0, 38, 1],
   ["ski-cooper", 63, 5, 0, 25, 1],
   ["granby-ranch", 40, 6, 4, 74, 0],
@@ -421,6 +427,10 @@ const counts = [
 ];
 // Lifts whose model says something about the place.
 const lifts = {
+  powderhorn: [
+    ["Wild West Express", { archetype: "quad", seats: 4, detachable: true }],
+  ],
+  "red-river": [["Rug Rat", { archetype: "carpet" }]],
   showdown: [["Payload", { archetype: "triple", seats: 3 }]],
   "grouse-mountain": [
     ["Red Skyride", { archetype: "tram", seats: 100 }],
@@ -700,6 +710,8 @@ const lifts = {
 };
 // Every outline and warned route, by count.
 const outlines = {
+  "sunlight-mountain": 9,
+  sipapu: 1,
   "silverton-mountain": 1,
   "granby-ranch": 1,
   alta: 13,
@@ -1225,8 +1237,8 @@ const warnings = {
   heavenly: /Gates only · Unpatrolled/,
 };
 
-test("405 mountains are live, and each has its own pack folder", () => {
-  assert.equal(live.length, 405);
+test("411 mountains are live, and each has its own pack folder", () => {
+  assert.equal(live.length, 411);
   assert.deepEqual(live.map((m) => m.slug).sort(), [...slugs].sort());
   assert.deepEqual(
     [...counts.map(([slug]) => slug), "killington"].sort(),

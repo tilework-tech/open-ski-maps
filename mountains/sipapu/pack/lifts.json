@@ -1,0 +1,12 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"257378477","name":"Magic Carpet","archetype":"carpet","seats":1,"path":[[445,-472],[439,-447]],"rise_m":2,"minutes":0.6,"estimated":true},
+{"id":"257378478","name":"1","archetype":"triple","seats":3,"path":[[390,-460],[362,-420],[328,-372],[277,-300],[234,-238],[188,-173],[122,-80],[53,18],[-8,104],[-50,165],[-74,198],[-88,218]],"rise_m":263,"minutes":6.3,"estimated":true},
+{"id":"257378479","name":"2","archetype":"surface","seats":1,"path":[[370,-464],[259,-378]],"surface":"rope","rise_m":28,"minutes":1,"estimated":true},
+{"id":"257378480","name":"4","archetype":"triple","seats":3,"path":[[-43,375],[-65,369],[-90,361],[-131,350],[-144,346],[-235,321],[-240,319],[-247,318],[-257,315]],"rise_m":77,"minutes":1.7,"estimated":true},
+{"id":"755938392","name":"Jackalope","archetype":"quad","seats":4,"path":[[298,-490],[255,-458],[176,-403],[112,-358],[66,-325],[-2,-275],[-14,-267]],"rise_m":111,"minutes":2.9,"estimated":true},
+{"id":"1471454034","name":"3","archetype":"double","seats":2,"path":[[197,352],[61,402],[13,420],[-8,428],[-88,458],[-127,472]],"rise_m":62,"minutes":2.5,"estimated":true}
+]
+}

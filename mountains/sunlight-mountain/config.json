@@ -1,0 +1,32 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Sunlight Mountain Resort",
+  "slug": "sunlight-mountain",
+  "region": "Elk Mountains",
+  "state": "Colorado",
+  "country": "US",
+  "center": [
+    39.3916,
+    -107.3394
+  ],
+  "website": "https://sunlightmtn.com/",
+  "timezone": "America/Denver",
+  "weather": {
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/GJT/139,112/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KRIL/observations?limit=500",
+      "label": "NWS GJT and Garfield County Regional Airport"
+    }
+  },
+  "liftAccessOnly": true,
+  "trails": {
+    "1459077765": {
+      "park": true
+    }
+  },
+  "lodges": {
+    "lodge-ornl-7480782": {
+      "name": "Base Lodge"
+    }
+  }
+}

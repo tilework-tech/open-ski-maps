@@ -1,0 +1,13 @@
+# Powderhorn
+
+The [Slopeside cafe node](https://www.openstreetmap.org/node/10095498111) falls in [building 439766756](https://www.openstreetmap.org/way/439766756). The [resort report](https://www.powderhorn.com/conditions/) lists Lower Peacemaker and Lower Peace Park separately. The [park guide](https://www.powderhorn.com/terrain-park/) places the park on the run without defining its extent. Only the run has a mapped line. The unnamed conveyors have no confirmed individual match. [Wild West Express](https://www.powderhorn.com/wild-west-weekly/) replaced the West End double. The new detachable quad uses the old [OSM corridor](https://www.openstreetmap.org/way/258658038) as an approximation.
+
+Grand Mesa Skyway Point had no recent observations. The map pairs the summit forecast with Grand Junction Regional Airport observations. Keep computed lines off private land around the base and follow the [West End uphill policy](https://www.powderhorn.com/uphill-policy/).
+
+[USGS 3DEP](https://www.usgs.gov/3d-elevation-program) lidar at 1 m covers the full terrain grid. The builder used `CO_MesaCo_QL2_UTM12_2016`. The pack credits NWS weather, canopy, land cover and horizon sources.
+
+## Access review · 31 December 2026
+
+The [exclusions](ski-line-exclusions.json) keep computed descents inside Forest Service land according to both [USFS surface ownership](https://apps.fs.usda.gov/ArcX/rest/services/EDW/EDW_SurfaceOwnership_01/MapServer/0) and [BLM](https://gis.blm.gov/coarcgis/rest/services/lands/BLM_Colorado_Surface_Management_Agency/FeatureServer/1). The screen includes [tribal lands](https://apps.fs.usda.gov/ArcX/rest/services/EDW/EDW_TribalIndianLands_01/MapServer/0), [wilderness](https://apps.fs.usda.gov/ArcX/rest/services/EDW/EDW_Wilderness_01/MapServer/0) and 80 m around [USGS mine points](https://energy.usgs.gov/arcgis/rest/services/Hosted/USMin_Prospect_and_mine_related_map_features/FeatureServer/17) and [footprints](https://energy.usgs.gov/arcgis/rest/services/Hosted/USMin_Prospect_and_mine_related_map_features/FeatureServer/18). These federal layers are public domain. [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) supply the ODbL 1.0 map features and separate access, industrial, military, quarry, landfill, cliff, water and road checks.
+
+The final search retained 18 computed descents. All segments were checked for intersections. No closed watershed was identified in the available sources. Some forest alerts were unavailable. The map omits computed climbs. Terrain shading and cut-back lines can extend onto restricted land. Check posted closures before travel.

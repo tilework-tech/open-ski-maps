@@ -192,10 +192,16 @@ Checked 2026-12-30.
 
 ### Allowed and wired
 
-216 mapped mountains.
+222 mapped mountains.
 
 | Provider | Mountains | Basis | Terms | Ask |
 | --- | --- | --- | --- | --- |
+| Red River Ski Area | red-river | robots.txt allows the public lift and trail report. No website terms governing the report were found. | None found | [Contact](https://www.redriverskiarea.com/explore/about/contact-us/) |
+| Pajarito Mountain | pajarito-mountain | robots.txt allows the public lift and trail report. Website terms prohibit automated access and restrict reuse. | [Terms](https://www.pajarito.ski/website-terms-of-use/) | [Contact](https://www.pajarito.ski/) |
+| Sandia Peak Ski Area | sandia-peak | robots.txt allows the public lift and trail report. Website terms prohibit automated access and restrict reuse. | [Terms](https://sandia.ski/website-terms-of-use/) | [Contact](https://sandia.ski/contact-us/) |
+| Sipapu Ski and Summer Resort | sipapu | robots.txt allows the public lift and trail report. Website terms prohibit automated access and restrict reuse. | [Terms](https://www.sipapu.ski/website-terms-of-use/) | [Contact](https://www.sipapu.ski/) |
+| Sunlight Mountain Resort | sunlight-mountain | robots.txt allows the public lift and trail report. No website terms governing the report were found. | None found | [Contact](https://sunlightmtn.com/contact/) |
+| Powderhorn | powderhorn | robots.txt allows the public lift and trail report. No website terms governing the report were found. | None found | [Contact](https://www.powderhorn.com/contact/) |
 | Smugglers’ Notch Resort | smugglers-notch | robots.txt allows the page. The published terms do not limit automated reading or reuse of the report. | [Terms](https://www.smuggs.com/resort-policies/) | [Contact](https://www.smuggs.com/contact-us/) |
 | Bolton Valley Resort | bolton-valley | robots.txt allows the page. The site publishes no website terms. | None found | [Contact](https://www.boltonvalley.com/the-resort/contact-us/) |
 | Burke Mountain | burke | robots.txt allows the page. The published terms do not limit automated reading or reuse of the report. | [Terms](https://www.skiburke.com/privacy-policies) | [Contact](https://www.skiburke.com/plan-your-trip/contact-us) |

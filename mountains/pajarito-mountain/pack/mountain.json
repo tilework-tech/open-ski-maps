@@ -1,0 +1,276 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "pajarito-mountain-new-mexico",
+  "slug": "pajarito-mountain",
+  "name": "Pajarito Mountain",
+  "region": "Jemez Mountains",
+  "state": "New Mexico",
+  "country": "US",
+  "website": "https://www.pajarito.ski/",
+  "center": [
+    35.8922,
+    -106.3904
+  ],
+  "bounds": [
+    -106.42363,
+    35.86516,
+    -106.35717,
+    35.91924
+  ],
+  "timezone": "America/Denver",
+  "projection": {
+    "origin": [
+      35.8922,
+      -106.3904
+    ],
+    "metersPerDegree": [
+      110958,
+      90286.3
+    ]
+  },
+  "radius_m": 3000,
+  "elevation": {
+    "summit_m": 3180,
+    "base_m": 2736
+  },
+  "stats": {
+    "lifts": 6,
+    "trails": 63,
+    "vertical_m": 444,
+    "trailLength_km": 35.3,
+    "easy": 14,
+    "intermediate": 21,
+    "advanced": 8,
+    "expert": 5,
+    "glades": 0,
+    "lit": 0,
+    "longestRun_m": 1990
+  },
+  "nightSkiing": {
+    "available": null
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 601,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 1536,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 1
+    },
+    "navigation": {
+      "file": "navigation.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2
+    }
+  },
+  "areas": [
+    {
+      "name": "Pajarito Mountain",
+      "point": [
+        -920,
+        488
+      ]
+    },
+    {
+      "name": "Pajarito Lodge",
+      "point": [
+        -26,
+        -286
+      ]
+    },
+    {
+      "name": "Aspen Triple",
+      "point": [
+        -448,
+        575
+      ]
+    },
+    {
+      "name": "Townsight Quad",
+      "point": [
+        376,
+        716
+      ]
+    },
+    {
+      "name": "Spruce Double",
+      "point": [
+        -47,
+        718
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Pajarito Mountain",
+      "icon": "peak",
+      "target": [
+        -236,
+        158
+      ],
+      "elevation_m": 3011,
+      "eye": [
+        1923,
+        1134,
+        -3111
+      ],
+      "width_m": 2199
+    },
+    {
+      "name": "Pajarito Lodge",
+      "icon": "camera",
+      "target": [
+        -121,
+        -133
+      ],
+      "eye": [
+        605,
+        520,
+        -978
+      ],
+      "labels": [
+        "198474096",
+        "198471543",
+        "257377164",
+        "257377165",
+        "257377167",
+        "986823782"
+      ],
+      "readout": [
+        -26,
+        -286
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        400,
+        -400
+      ],
+      "eye": [
+        375,
+        900,
+        -1452
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        -2,
+        1
+      ],
+      "eye": [
+        0,
+        3666,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 2382
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        35.88859,
+        -106.40146
+      ],
+      "elevation_m": 3180
+    },
+    "base": {
+      "coordinates": [
+        35.8896,
+        -106.37694
+      ],
+      "elevation_m": 2736
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/ABQ/110,156/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KLAM/observations?limit=240",
+      "label": "NWS ABQ and Los Alamos Airport"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS · USGS 3DEP, GMTED2010 and SRTM",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "Public domain (USGS)"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS ABQ and Los Alamos Airport",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-31T00:08:23.623Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-30T23:58:26Z",
+    "elevation": [
+      "NM_North_Central_FEMA_R6_Lidar_2016_D17 100%"
+    ],
+    "warnings": [
+      "6 elevation rasters are listed but missing"
+    ]
+  },
+  "backcountry": {
+    "available": true,
+    "because": [
+      "a continuous slope of 585 m and 190 ha off the runs"
+    ]
+  },
+  "files": {
+    "weather": "weather.json",
+    "navigation": "navigation.json"
+  }
+}

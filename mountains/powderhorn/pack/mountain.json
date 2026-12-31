@@ -1,0 +1,266 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "powderhorn-colorado",
+  "slug": "powderhorn",
+  "name": "Powderhorn",
+  "region": "Grand Mesa",
+  "state": "Colorado",
+  "country": "US",
+  "website": "https://www.powderhorn.com/",
+  "center": [
+    39.0612,
+    -108.154
+  ],
+  "bounds": [
+    -108.18866,
+    39.03418,
+    -108.11934,
+    39.08822
+  ],
+  "timezone": "America/Denver",
+  "projection": {
+    "origin": [
+      39.0612,
+      -108.154
+    ],
+    "metersPerDegree": [
+      111017.7,
+      86551.8
+    ]
+  },
+  "radius_m": 3000,
+  "elevation": {
+    "summit_m": 2997,
+    "base_m": 2493
+  },
+  "stats": {
+    "lifts": 5,
+    "trails": 57,
+    "vertical_m": 504,
+    "trailLength_km": 38.8,
+    "easy": 13,
+    "intermediate": 15,
+    "advanced": 26,
+    "expert": 3,
+    "glades": 9,
+    "lit": 0,
+    "longestRun_m": 3266
+  },
+  "nightSkiing": {
+    "available": null
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 601,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 1536,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 1
+    },
+    "navigation": {
+      "file": "navigation.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2
+    }
+  },
+  "areas": [
+    {
+      "name": "Slopeside Cafe",
+      "point": [
+        399,
+        -904
+      ]
+    },
+    {
+      "name": "Wild West Express",
+      "point": [
+        -1323,
+        917
+      ]
+    },
+    {
+      "name": "Flat Top Flyer",
+      "point": [
+        1316,
+        629
+      ]
+    },
+    {
+      "name": "Easy Rider",
+      "point": [
+        218,
+        -478
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Powderhorn",
+      "icon": "peak",
+      "target": [
+        353,
+        112
+      ],
+      "elevation_m": 2805,
+      "eye": [
+        -277,
+        1317,
+        -4240
+      ],
+      "width_m": 2243
+    },
+    {
+      "name": "Slopeside Cafe",
+      "icon": "camera",
+      "target": [
+        411,
+        -724
+      ],
+      "eye": [
+        -75,
+        520,
+        -1148
+      ],
+      "labels": [
+        "439766756",
+        "258657820",
+        "258657821",
+        "258657822",
+        "1338156053"
+      ],
+      "readout": [
+        399,
+        -904
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        1000,
+        -400
+      ],
+      "eye": [
+        -275,
+        900,
+        -1475
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        -3,
+        3
+      ],
+      "eye": [
+        0,
+        3739,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 2430
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        39.05294,
+        -108.16929
+      ],
+      "elevation_m": 2997
+    },
+    "base": {
+      "coordinates": [
+        39.06932,
+        -108.15967
+      ],
+      "elevation_m": 2493
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/GJT/109,100/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KGJT/observations?limit=500",
+      "label": "NWS GJT and Grand Junction Regional Airport"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS · USGS 3DEP, GMTED2010 and SRTM",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "Public domain (USGS)"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS GJT and Grand Junction Regional Airport",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-31T00:12:44.776Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-30T23:59:25Z",
+    "elevation": [
+      "CO_MesaCo_QL2_UTM12_2016 100%"
+    ],
+    "warnings": []
+  },
+  "backcountry": {
+    "available": true,
+    "because": [
+      "a continuous slope of 456 m and 78 ha off the runs"
+    ]
+  },
+  "files": {
+    "weather": "weather.json",
+    "navigation": "navigation.json"
+  }
+}

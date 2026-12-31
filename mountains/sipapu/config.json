@@ -1,0 +1,28 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Sipapu Ski and Summer Resort",
+  "slug": "sipapu",
+  "region": "Sangre de Cristo Mountains",
+  "state": "New Mexico",
+  "country": "US",
+  "center": [
+    36.1495,
+    -105.5529
+  ],
+  "website": "https://www.sipapu.ski/",
+  "timezone": "America/Denver",
+  "lodges": {
+    "755938388": {
+      "name": "Sipapu Ski & Summer Resort"
+    }
+  },
+  "usgsSurveys": [
+    "NM_USFSEnchantedCircle_D24/NM_USFSEnchantedCircle_1_D24"
+  ],
+  "skipLidar": [
+    "NM_CO_SouthernSanLuis_2015",
+    "NM_HermitsPeak_D23",
+    "Santa_Fe_County_QL2_Lidar"
+  ],
+  "liftAccessOnly": true
+}

@@ -80,11 +80,12 @@ const byRegion = {
   Virginia: 'bryce massanutten the-homestead wintergreen',
   'North Carolina': 'appalachian-mountain beech cataloochee hatley-pointe sugar',
   Tennessee: 'ober-mountain',
-  Colorado: 'arapahoe-basin beaver-creek breckenridge eldora granby-ranch keystone loveland-basin monarch-mountain purgatory silverton-mountain ski-cooper steamboat telluride vail winter-park wolf-creek',
+  Colorado: 'arapahoe-basin beaver-creek breckenridge eldora granby-ranch keystone loveland-basin monarch-mountain powderhorn purgatory silverton-mountain ski-cooper steamboat sunlight-mountain telluride vail winter-park wolf-creek',
   Utah: 'alta beaver-mountain brighton deer-valley park-city powder-mountain snowbasin snowbird solitude sundance wasatch-peaks-ranch',
   Wyoming: 'grand-targhee jackson-hole pine-creek snow-king-mountain snowy-range',
   Montana: 'big-sky blacktail-mountain great-divide montana-snowbowl red-lodge-mountain showdown turner-mountain',
   Idaho: 'kelly-canyon lookout-pass pebble-creek pomerelle soldier-mountain sun-valley',
+  'New Mexico': 'pajarito-mountain red-river sandia-peak sipapu',
   Nevada: 'diamond-peak mount-rose',
   California:
     'bear-mountain bear-valley china-peak dodge-ridge donner-ski-ranch heavenly homewood june-mountain kirkwood mammoth-mountain mountain-high mt-baldy mt-shasta-ski-park northstar palisades-tahoe sierra-at-tahoe snow-summit snow-valley-mountain-resort sugar-bowl',
@@ -109,8 +110,8 @@ test('regions hold all live maps between them', () => {
     expect(live.map((m) => m.slug).sort()).toEqual(byRegion[name as keyof typeof byRegion].split(' '))
   }
   const listed = Object.values(byRegion).flatMap((slugs) => slugs.split(' '))
-  expect(listed).toHaveLength(405)
-  expect(selectMountains(MountainRegistry, {})).toHaveLength(405)
+  expect(listed).toHaveLength(411)
+  expect(selectMountains(MountainRegistry, {})).toHaveLength(411)
 })
 test('the site speaks of mountains everywhere, not of one coast', () => {
   for (const file of ['README.md', 'web/index.html', 'web/src/main.ts', 'web/docs.md', 'pack.schema.json'])

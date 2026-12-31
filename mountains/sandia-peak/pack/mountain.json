@@ -1,0 +1,260 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "sandia-peak-new-mexico",
+  "slug": "sandia-peak",
+  "name": "Sandia Peak Ski Area",
+  "region": "Sandia Mountains",
+  "state": "New Mexico",
+  "country": "US",
+  "website": "https://sandia.ski/",
+  "center": [
+    35.2012,
+    -106.423
+  ],
+  "bounds": [
+    -106.45594,
+    35.17416,
+    -106.39006,
+    35.22824
+  ],
+  "timezone": "America/Denver",
+  "projection": {
+    "origin": [
+      35.2012,
+      -106.423
+    ],
+    "metersPerDegree": [
+      110945.2,
+      91064.2
+    ]
+  },
+  "radius_m": 3000,
+  "elevation": {
+    "summit_m": 3135,
+    "base_m": 2645
+  },
+  "stats": {
+    "lifts": 4,
+    "trails": 67,
+    "vertical_m": 490,
+    "trailLength_km": 26.1,
+    "easy": 29,
+    "intermediate": 25,
+    "advanced": 13,
+    "expert": 0,
+    "glades": 0,
+    "lit": 0,
+    "longestRun_m": 1808
+  },
+  "nightSkiing": {
+    "available": null
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 601,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 1536,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 1
+    },
+    "navigation": {
+      "file": "navigation.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2
+    }
+  },
+  "areas": [
+    {
+      "name": "Double Eagle Day Lodge",
+      "point": [
+        868,
+        -648
+      ]
+    },
+    {
+      "name": "Chairlift #3",
+      "point": [
+        -1010,
+        477
+      ]
+    },
+    {
+      "name": "Chairlift #4",
+      "point": [
+        449,
+        -457
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Sandia Peak Ski Area",
+      "icon": "peak",
+      "target": [
+        149,
+        -61
+      ],
+      "elevation_m": 2949,
+      "eye": [
+        1365,
+        474,
+        -689
+      ],
+      "width_m": 1744
+    },
+    {
+      "name": "Double Eagle Day Lodge",
+      "icon": "camera",
+      "target": [
+        707,
+        -567
+      ],
+      "eye": [
+        1027,
+        520,
+        -518
+      ],
+      "labels": [
+        "151810729",
+        "151810726",
+        "151810727",
+        "199295490"
+      ],
+      "readout": [
+        868,
+        -648
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        -1200,
+        800
+      ],
+      "eye": [
+        -1094,
+        900,
+        1026
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        -1,
+        -2
+      ],
+      "eye": [
+        0,
+        2907,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 1889
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        35.19557,
+        -106.43354
+      ],
+      "elevation_m": 3135
+    },
+    "base": {
+      "coordinates": [
+        35.20658,
+        -106.41324
+      ],
+      "elevation_m": 2645
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/ABQ/107,125/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KABQ/observations?limit=240",
+      "label": "NWS ABQ and Albuquerque, Albuquerque International Airport"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS · USGS 3DEP, GMTED2010 and SRTM",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "Public domain (USGS)"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS ABQ and Albuquerque, Albuquerque International Airport",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-31T00:09:03.699Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-31T00:00:26Z",
+    "elevation": [
+      "NM_North_Central_FEMA_R6_Lidar_2016_D17 100%"
+    ],
+    "warnings": [
+      "6 elevation rasters are listed but missing"
+    ]
+  },
+  "backcountry": {
+    "available": true,
+    "because": [
+      "a continuous slope of 625 m and 50 ha off the runs"
+    ]
+  },
+  "files": {
+    "weather": "weather.json",
+    "navigation": "navigation.json"
+  }
+}

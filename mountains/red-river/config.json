@@ -1,0 +1,37 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Red River Ski Area",
+  "slug": "red-river",
+  "region": "Sangre de Cristo Mountains",
+  "state": "New Mexico",
+  "country": "US",
+  "center": [
+    36.6987,
+    -105.4088
+  ],
+  "website": "https://www.redriverskiarea.com/",
+  "timezone": "America/Denver",
+  "lodges": {
+    "846884937": {
+      "name": "Red River Ski Area Chalet"
+    }
+  },
+  "trails": {
+    "331312368": {
+      "park": true
+    }
+  },
+  "usgsSurveys": [
+    "NM_USFSEnchantedCircle_D24/NM_USFSEnchantedCircle_1_D24"
+  ],
+  "skipLidar": [
+    "NM_CO_SouthernSanLuis_2015",
+    "NM_North_Central_FEMA_R6_Lidar_2016_D17"
+  ],
+  "liftAccessOnly": true,
+  "lifts": {
+    "257380789": {
+      "name": "Rug Rat"
+    }
+  }
+}

@@ -1,0 +1,262 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "sunlight-mountain-colorado",
+  "slug": "sunlight-mountain",
+  "name": "Sunlight Mountain Resort",
+  "region": "Elk Mountains",
+  "state": "Colorado",
+  "country": "US",
+  "website": "https://sunlightmtn.com/",
+  "center": [
+    39.3916,
+    -107.3394
+  ],
+  "bounds": [
+    -107.37422,
+    39.36458,
+    -107.30458,
+    39.41862
+  ],
+  "timezone": "America/Denver",
+  "projection": {
+    "origin": [
+      39.3916,
+      -107.3394
+    ],
+    "metersPerDegree": [
+      111024.1,
+      86147
+    ]
+  },
+  "radius_m": 3000,
+  "elevation": {
+    "summit_m": 3011,
+    "base_m": 2414
+  },
+  "stats": {
+    "lifts": 3,
+    "trails": 67,
+    "vertical_m": 597,
+    "trailLength_km": 38.5,
+    "easy": 11,
+    "intermediate": 25,
+    "advanced": 15,
+    "expert": 16,
+    "glades": 0,
+    "lit": 0,
+    "longestRun_m": 3387
+  },
+  "nightSkiing": {
+    "available": null
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 601,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 1536,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 1
+    }
+  },
+  "areas": [
+    {
+      "name": "Base Lodge",
+      "point": [
+        51,
+        -916
+      ]
+    },
+    {
+      "name": "Primo",
+      "point": [
+        -8,
+        1047
+      ]
+    },
+    {
+      "name": "Segundo",
+      "point": [
+        -405,
+        289
+      ]
+    },
+    {
+      "name": "Tercero",
+      "point": [
+        126,
+        -115
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Sunlight Mountain Resort",
+      "icon": "peak",
+      "target": [
+        14,
+        -199
+      ],
+      "elevation_m": 2784,
+      "eye": [
+        232,
+        852,
+        -2739
+      ],
+      "width_m": 2518
+    },
+    {
+      "name": "Base Lodge",
+      "icon": "camera",
+      "target": [
+        36,
+        -737
+      ],
+      "eye": [
+        97,
+        520,
+        -1146
+      ],
+      "labels": [
+        "lodge-ornl-7480782",
+        "99573792",
+        "99573793",
+        "99573794"
+      ],
+      "readout": [
+        51,
+        -916
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        1200,
+        -1000
+      ],
+      "eye": [
+        642,
+        900,
+        1355
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        2,
+        -2
+      ],
+      "eye": [
+        0,
+        4197,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 2727
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        39.38217,
+        -107.33949
+      ],
+      "elevation_m": 3011
+    },
+    "base": {
+      "coordinates": [
+        39.39968,
+        -107.33065
+      ],
+      "elevation_m": 2414
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/GJT/139,112/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KRIL/observations?limit=500",
+      "label": "NWS GJT and Garfield County Regional Airport"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Lodge outline from USA Structures, Oak Ridge National Laboratory and FEMA",
+      "url": "https://www.arcgis.com/home/item.html?id=0ec8512ad21e4bb987d7e848d14e7e24",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS · USGS 3DEP, GMTED2010 and SRTM",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "Public domain (USGS)"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS GJT and Garfield County Regional Airport",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-31T00:08:33.068Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-30T23:58:26Z",
+    "elevation": [
+      "CO_SanLuisJuanMiguel_2020_D20 13%",
+      "CO_Central_Western_2016 87%"
+    ],
+    "warnings": []
+  },
+  "backcountry": {
+    "available": false,
+    "because": []
+  },
+  "files": {
+    "weather": "weather.json"
+  }
+}
