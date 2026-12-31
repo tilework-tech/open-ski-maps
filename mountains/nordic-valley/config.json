@@ -11,6 +11,7 @@
   ],
   "timezone": "America/Denver",
   "website": "https://www.nordicvalley.ski/",
+  "liftAccessOnly": true,
   "weather": {
     "nws": {
       "forecast": "https://api.weather.gov/gridpoints/SLC/104,199/forecast/hourly",

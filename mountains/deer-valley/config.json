@@ -10,6 +10,7 @@
     -111.4832
   ],
   "website": "https://www.deervalley.com/",
+  "liftAccessOnly": true,
   "navigation": true,
   "weather": {
     "nws": {

@@ -178,5 +178,126 @@
       [45.1843012, -109.3348677],
       [45.1861008, -109.3348677]
     ]
+  },
+  {
+    "landuse": "private or unverified",
+    "source": "Bureau of Land Management, Surface Management Agency https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_SMA_LimitedScale/MapServer/1 and USDA Forest Service, Basic Ownership https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_BasicOwnership_01/MapServer/0 · less the ski area © OpenStreetMap contributors https://www.openstreetmap.org/way/1266090145",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [45.211265, -109.362484],
+      [45.211296, -109.37269],
+      [45.211248, -109.372818],
+      [45.200029, -109.372636],
+      [45.19994, -109.372567],
+      [45.199957, -109.364852],
+      [45.199914, -109.358211],
+      [45.202797, -109.356929],
+      [45.19834, -109.346469],
+      [45.20366, -109.346609],
+      [45.203727, -109.346753],
+      [45.203769, -109.351687],
+      [45.210914, -109.351868],
+      [45.210811, -109.341901],
+      [45.203505, -109.341779],
+      [45.20343, -109.341633],
+      [45.203446, -109.336633],
+      [45.199879, -109.336584],
+      [45.199779, -109.336487],
+      [45.199794, -109.317053],
+      [45.217594, -109.317053],
+      [45.217594, -109.362733],
+      [45.211265, -109.362484]
+    ]
+  },
+  {
+    "landuse": "private or unverified",
+    "source": "Bureau of Land Management, Surface Management Agency https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_SMA_LimitedScale/MapServer/1 and USDA Forest Service, Basic Ownership https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_BasicOwnership_01/MapServer/0 · less the ski area © OpenStreetMap contributors https://www.openstreetmap.org/way/1266090145",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [45.185119, -109.333979],
+      [45.185052, -109.333932],
+      [45.18502, -109.333824],
+      [45.185001, -109.328447],
+      [45.185098, -109.328325],
+      [45.186694, -109.32835],
+      [45.186712, -109.323825],
+      [45.186752, -109.323709],
+      [45.186852, -109.323674],
+      [45.186876, -109.323463],
+      [45.18696, -109.323407],
+      [45.190711, -109.323421],
+      [45.190788, -109.323566],
+      [45.190798, -109.325962],
+      [45.192495, -109.325963],
+      [45.192618, -109.326086],
+      [45.192627, -109.33109],
+      [45.194403, -109.331101],
+      [45.194503, -109.331195],
+      [45.194519, -109.337503],
+      [45.194239, -109.336845],
+      [45.190277, -109.331609],
+      [45.187578, -109.333975],
+      [45.185119, -109.333979]
+    ]
+  },
+  {
+    "landuse": "private or unverified",
+    "source": "Bureau of Land Management, Surface Management Agency https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_SMA_LimitedScale/MapServer/1 and USDA Forest Service, Basic Ownership https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_BasicOwnership_01/MapServer/0 · less the ski area © OpenStreetMap contributors https://www.openstreetmap.org/way/1266090145",
+    "license": "ODbL-1.0",
+    "coordinates": [
+      [45.196237, -109.341336],
+      [45.19633, -109.341443],
+      [45.196336, -109.341767],
+      [45.196152, -109.341336],
+      [45.196237, -109.341336]
+    ]
+  },
+  {
+    "landuse": "mine",
+    "source": "USGS USMIN https://energy.usgs.gov/arcgis/rest/services/Hosted/USMin_Prospect_and_mine_related_map_features/FeatureServer · 80 m around each feature",
+    "license": "Public domain",
+    "coordinates": [
+      [45.209369, -109.358024],
+      [45.209638, -109.358183],
+      [45.209844, -109.358474],
+      [45.209955, -109.358855],
+      [45.209955, -109.359268],
+      [45.209843, -109.359648],
+      [45.209636, -109.359939],
+      [45.209367, -109.360096],
+      [45.209075, -109.360095],
+      [45.208806, -109.359937],
+      [45.208601, -109.359645],
+      [45.20849, -109.359264],
+      [45.20849, -109.358852],
+      [45.208602, -109.358471],
+      [45.208809, -109.35818],
+      [45.209078, -109.358023],
+      [45.209369, -109.358024]
+    ]
+  },
+  {
+    "landuse": "mine",
+    "source": "USGS USMIN https://energy.usgs.gov/arcgis/rest/services/Hosted/USMin_Prospect_and_mine_related_map_features/FeatureServer · 80 m around each feature",
+    "license": "Public domain",
+    "coordinates": [
+      [45.163773, -109.393175],
+      [45.164042, -109.393333],
+      [45.164248, -109.393625],
+      [45.164359, -109.394006],
+      [45.164358, -109.394418],
+      [45.164246, -109.394799],
+      [45.16404, -109.39509],
+      [45.16377, -109.395247],
+      [45.163479, -109.395246],
+      [45.16321, -109.395088],
+      [45.163004, -109.394796],
+      [45.162893, -109.394415],
+      [45.162894, -109.394003],
+      [45.163006, -109.393622],
+      [45.163212, -109.393331],
+      [45.163482, -109.393174],
+      [45.163773, -109.393175]
+    ]
   }
 ]
