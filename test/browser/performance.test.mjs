@@ -1,11 +1,12 @@
 // What the renderer costs, measured where it meets the browser: WebGL calls,
 // memory and pixels.
-import test, { after, before } from "node:test";
+import test from "node:test";
 import assert from "node:assert/strict";
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { chromium } from "playwright";
 import { PNG } from "pngjs";
+import { after, before } from "./hooks.mjs";
 import {
   installProbe,
   isError,
@@ -127,15 +128,27 @@ async function openPage(
         const c = window.bench.root().querySelector("#trace");
         return c.toDataURL();
       }),
-    /** Wait until the map stops preparing things in idle time. */
+    /**
+     * Wait until the map stops preparing things in idle time, and draws nothing
+     * more. A label that changes size late, such as with its font, takes a frame.
+     */
     async quiet() {
+      const end = Date.now() + 120000;
       for (let last, same = 0; same < 4;) {
+        assert.ok(Date.now() < end, "the map comes to rest");
         const { buffers, programs } = await this.memory(),
-          now = buffers + "/" + programs;
+          draws = await page.evaluate(() => window.__probe.draws),
+          now = [buffers, programs, draws].join("/");
         same = now === last ? same + 1 : 0;
         last = now;
         await page.waitForTimeout(500);
       }
+    },
+    /** How many workers are left. Chrome tells about a stopped one a while later, more so when it is busy. */
+    async working() {
+      for (let i = 0; i < 50 && page.workers().length; i++)
+        await page.waitForTimeout(100);
+      return page.workers().length;
     },
     async held() {
       for (let i = 0; i < 3; i++) await cdp.send("HeapProfiler.collectGarbage");
@@ -580,8 +593,8 @@ test("leaving while the workers prepare the map stops them", async (t) => {
   }, pick("killington"));
   assert.equal(outcome, "AbortError");
   assert.equal(ui.workers.length, 2, "there were workers to stop");
+  assert.equal(await ui.working(), 0);
   await ui.page.waitForTimeout(1000);
-  assert.equal(ui.page.workers().length, 0);
   assert.equal((await ui.memory()).buffers, 0);
   assert.deepEqual(ui.errors, []);
 });
@@ -702,10 +715,7 @@ test("a damaged grid says what is wrong, also from a worker", async (t) => {
   }, pick("bolton-valley"));
   assert.match(message, /zlib/i);
   assert.ok(shown.includes(message));
-  // Chrome tells about a stopped worker a while later, more so when it is busy.
-  for (let i = 0; i < 50 && ui.page.workers().length; i++)
-    await ui.page.waitForTimeout(100);
-  assert.equal(ui.page.workers().length, 0);
+  assert.equal(await ui.working(), 0);
 });
 
 /** Press on the map and turn it, then look before and after letting go. */

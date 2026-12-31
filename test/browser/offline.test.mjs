@@ -1,6 +1,6 @@
 // The site as it is published, in a real browser that loses its connection. The
 // server follows the rules of the distribution in infra/site.cfn.yaml.
-import test, { after, before } from "node:test";
+import test from "node:test";
 import assert from "node:assert/strict";
 import {
   mkdirSync,
@@ -15,6 +15,7 @@ import { tmpdir } from "node:os";
 import { extname, join, normalize } from "node:path";
 import { chromium } from "playwright";
 import { build } from "vite";
+import { after, before } from "./hooks.mjs";
 import { installProbe, isError } from "../../bench/probe.js";
 import { launchOptions } from "../../bench/serve.mjs";
 import { nws } from "../fixtures/weather.mjs";
