@@ -1,0 +1,10 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"256985194","name":"Triple Chair #1","archetype":"triple","seats":3,"path":[[371,68],[269,78],[192,86],[115,94],[45,101],[30,102]],"rise_m":55,"minutes":2.5,"estimated":true},
+{"id":"256985195","name":"Triple Chair #3","archetype":"triple","seats":3,"path":[[-137,-203],[-121,-163],[-93,-95],[-66,-28],[-41,32],[-21,80],[-10,107]],"rise_m":67,"minutes":2.5,"estimated":true},
+{"id":"256985196","name":"Triple Chair #4","archetype":"triple","seats":3,"path":[[-281,-160],[-261,-132],[-231,-90],[-198,-44],[-173,-9],[-158,13],[-123,62],[-83,119],[-55,158]],"rise_m":66,"minutes":2.9,"estimated":true},
+{"id":"256985197","name":"Magic Carpet","archetype":"carpet","seats":1,"path":[[393,-4],[257,-8]],"rise_m":15,"minutes":3.3,"estimated":true}
+]
+}

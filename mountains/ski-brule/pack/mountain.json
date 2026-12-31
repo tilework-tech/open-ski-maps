@@ -1,0 +1,257 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "ski-brule-michigan",
+  "slug": "ski-brule",
+  "name": "Ski Brule",
+  "region": "Michigan",
+  "state": "Michigan",
+  "country": "US",
+  "website": "https://skibrule.com/",
+  "center": [
+    46.0283,
+    -88.7055
+  ],
+  "bounds": [
+    -88.74425,
+    46.00131,
+    -88.66675,
+    46.05529
+  ],
+  "timezone": "America/Menominee",
+  "projection": {
+    "origin": [
+      46.0283,
+      -88.7055
+    ],
+    "metersPerDegree": [
+      111153,
+      77423.8
+    ]
+  },
+  "radius_m": 3000,
+  "elevation": {
+    "summit_m": 564,
+    "base_m": 469
+  },
+  "stats": {
+    "lifts": 12,
+    "trails": 24,
+    "vertical_m": 95,
+    "trailLength_km": 8.8,
+    "easy": 8,
+    "intermediate": 12,
+    "advanced": 3,
+    "expert": 1,
+    "glades": 0,
+    "lit": 3,
+    "longestRun_m": 995
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit runs"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 601,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 1536,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 1
+    }
+  },
+  "areas": [
+    {
+      "name": "Sheridan Hill",
+      "point": [
+        -57,
+        94
+      ]
+    },
+    {
+      "name": "Homestead Lodge",
+      "point": [
+        -354,
+        -235
+      ]
+    },
+    {
+      "name": "Brule Lodge",
+      "point": [
+        310,
+        -147
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Ski Brule",
+      "icon": "peak",
+      "target": [
+        -57,
+        70
+      ],
+      "elevation_m": 528,
+      "eye": [
+        1129,
+        527,
+        -1273
+      ],
+      "width_m": 1680
+    },
+    {
+      "name": "Brule Lodge",
+      "icon": "camera",
+      "target": [
+        191,
+        -12
+      ],
+      "eye": [
+        763,
+        520,
+        -860
+      ],
+      "labels": [
+        "756340764",
+        "256988427",
+        "256988428",
+        "256988429",
+        "256988610",
+        "256988611",
+        "256989591",
+        "256989592"
+      ],
+      "readout": [
+        310,
+        -147
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        -400,
+        -400
+      ],
+      "eye": [
+        -107,
+        900,
+        -1496
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        0,
+        2
+      ],
+      "eye": [
+        0,
+        2801,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 1820
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        46.02732,
+        -88.70702
+      ],
+      "elevation_m": 564
+    },
+    "base": {
+      "coordinates": [
+        46.02851,
+        -88.70036
+      ],
+      "elevation_m": 469
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/MQT/112,44/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KLNL/observations?limit=240",
+      "label": "NWS MQT and Land O' Lakes, Kings Land O' Lakes Airport"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS · USGS 3DEP, GMTED2010 and SRTM",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "Public domain (USGS)"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS MQT and Land O' Lakes, Kings Land O' Lakes Airport",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-31T06:31:49.272Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-31T05:46:22Z",
+    "elevation": [
+      "MI_FEMA_2019_C19 73%",
+      "WI_AshlandIronFlorence_2019_D19 4%",
+      "MI_Ottawa_NF_2017 6%",
+      "WI_Forest_2016 17%"
+    ],
+    "warnings": []
+  },
+  "backcountry": {
+    "available": false,
+    "because": []
+  },
+  "files": {
+    "weather": "weather.json"
+  }
+}

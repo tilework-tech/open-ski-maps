@@ -1,0 +1,28 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"1193263375","name":"Just Cuz","difficulty":"easy","path":[[-72,249],[-49,277],[-19,307],[1,340],[19,364],[43,386],[72,410],[107,419],[131,416],[145,393],[193,328],[217,298],[246,275],[262,275],[278,274],[337,284],[362,284],[379,265],[426,202],[481,139],[499,117],[551,53],[563,30],[563,-3],[550,-134]],"grooming":"unknown","length_m":1075,"drop_m":124,"maxSlope_deg":14},
+{"id":"1193263376","name":"Crosscut","difficulty":"easy","path":[[262,275],[289,240],[331,184],[367,144],[384,137],[481,139]],"grooming":"unknown","length_m":284,"drop_m":23,"maxSlope_deg":14},
+{"id":"1193263377","name":"Gig Trail","difficulty":"easy","path":[[-65,16],[72,12],[265,17],[379,16],[398,11],[406,10],[441,-13],[485,-56],[491,-66],[515,-109],[518,-127]],"grooming":"unknown","length_m":659,"drop_m":68,"maxSlope_deg":20},
+{"id":"1193263378","name":"Thornapple","difficulty":"intermediate","path":[[19,364],[41,368],[55,362],[85,335],[129,276],[161,236],[203,204],[242,155],[287,105],[335,61],[371,32],[398,11]],"grooming":"unknown","length_m":536,"drop_m":72,"maxSlope_deg":17},
+{"id":"1193263379","name":"Oxbow","difficulty":"advanced","path":[[-49,277],[-19,276],[8,269],[45,255],[95,224],[122,206],[152,178],[171,138],[185,111],[207,84]],"grooming":"unknown","length_m":346,"drop_m":66,"maxSlope_deg":21},
+{"id":"1193263380","name":"Family X Cross","difficulty":null,"path":[[-104,223],[-139,209],[-147,196],[-145,184],[-138,170],[-105,133],[-52,94],[2,59],[24,34],[32,29],[86,-9],[132,-54],[163,-68],[207,-79],[249,-88],[295,-118],[331,-141]],"grooming":"unknown","length_m":667,"drop_m":127,"maxSlope_deg":24},
+{"id":"1193263381","name":"Shanty Girl","difficulty":null,"path":[[-72,249],[40,173],[88,140],[92,137],[169,76],[242,29],[331,-33],[390,-74],[432,-124]],"grooming":"unknown","length_m":643,"drop_m":126,"maxSlope_deg":24},
+{"id":"1193263382","name":"Shanty Boy","difficulty":"advanced","path":[[40,173],[41,126],[61,83],[104,46],[154,-5],[190,-38],[221,-63],[249,-88]],"grooming":"unknown","length_m":361,"drop_m":91,"maxSlope_deg":22},
+{"id":"1193263383","name":"Nastar Trail","difficulty":"advanced","path":[[88,140],[100,87],[122,56],[154,31],[203,-7],[248,-45],[370,-140]],"grooming":"unknown","length_m":419,"drop_m":91,"maxSlope_deg":22},
+{"id":"1193263384","name":"River Drive","difficulty":"intermediate","path":[[-258,220],[-223,213],[-199,182],[-193,174],[-166,144],[-144,119],[-84,31],[-65,16],[-10,-27],[35,-60],[91,-84],[96,-89],[122,-110],[134,-122],[145,-127],[177,-124],[237,-123],[286,-131],[311,-137],[331,-141],[347,-142],[370,-140],[455,-131]],"grooming":"unknown","length_m":872,"drop_m":129,"maxSlope_deg":32},
+{"id":"1193263385","name":"Horseshoe","difficulty":"easy","path":[[-303,283],[-334,277],[-342,272],[-348,257],[-356,220],[-364,170],[-382,121],[-407,66],[-438,24],[-482,-13],[-544,-66],[-560,-82],[-587,-108],[-604,-137],[-609,-182],[-610,-265],[-611,-303],[-605,-346],[-592,-381],[-570,-406],[-541,-423],[-507,-425],[-459,-423],[-416,-406],[-344,-372],[-329,-362]],"grooming":"unknown","length_m":1091,"drop_m":125,"maxSlope_deg":15},
+{"id":"1193263386","name":"No Name Trail","difficulty":"intermediate","path":[[-560,-82],[-554,-132],[-541,-168],[-537,-211],[-537,-271],[-542,-303],[-550,-338],[-567,-361],[-592,-381]],"grooming":"unknown","length_m":324,"drop_m":37,"maxSlope_deg":25},
+{"id":"1193263387","name":"Whitesides Crossing","difficulty":"intermediate","path":[[-382,121],[-337,77],[-244,14],[-186,-15],[-169,-21],[-111,-41],[-45,-63],[36,-75],[96,-89]],"grooming":"unknown","length_m":538,"drop_m":73,"maxSlope_deg":30},
+{"id":"1193263388","name":"Blue Ox","difficulty":"intermediate","path":[[207,84],[251,48],[351,-23],[396,-61],[461,-113]],"grooming":"unknown","length_m":327,"drop_m":55,"maxSlope_deg":17},
+{"id":"1193263389","name":"Duke's Mixture","difficulty":"intermediate","path":[[-438,24],[-456,-50],[-472,-105],[-475,-151],[-464,-202],[-450,-258],[-447,-304],[-439,-333],[-434,-342],[-424,-350],[-344,-372]],"grooming":"unknown","length_m":481,"drop_m":88,"maxSlope_deg":21},
+{"id":"1193263390","name":"Lower Spillway","difficulty":"advanced","path":[[-169,-21],[-169,-62],[-174,-207],[-181,-224],[-222,-264],[-230,-293]],"grooming":"backcountry","length_m":302,"drop_m":66,"maxSlope_deg":27},
+{"id":"1193263391","name":"Log Jam","difficulty":"advanced","path":[[-199,182],[-204,133],[-221,84],[-232,38],[-233,-16],[-229,-88],[-227,-152],[-236,-224],[-232,-265],[-230,-293]],"grooming":"unknown","length_m":494,"drop_m":115,"maxSlope_deg":22},
+{"id":"1193263392","name":"Steiger's Mill","difficulty":"advanced","path":[[-286,275],[-279,167],[-282,102],[-301,71],[-321,8],[-338,-69],[-358,-151],[-367,-200],[-370,-262],[-357,-322],[-329,-362]],"grooming":"unknown","length_m":674,"drop_m":126,"maxSlope_deg":23},
+{"id":"1193263393","name":"Cameron Spur","difficulty":"advanced","path":[[-221,84],[-257,46],[-290,9],[-293,2],[-306,-52],[-307,-73],[-301,-121],[-295,-139],[-279,-173],[-257,-220],[-230,-293]],"grooming":"unknown","length_m":432,"drop_m":94,"maxSlope_deg":24},
+{"id":"1283812549","name":"","difficulty":"easy","path":[[367,144],[499,4],[502,-8],[499,-28],[491,-66]],"grooming":"backcountry","length_m":267,"drop_m":36,"maxSlope_deg":16},
+{"id":"1283812550","name":"Upper Spillway","difficulty":"advanced","path":[[-166,144],[-150,86],[-148,30],[-153,12],[-169,-21]],"grooming":"unknown","length_m":177,"drop_m":40,"maxSlope_deg":20},
+{"id":"1283812551","name":"Uncharted Park","difficulty":"easy","path":[[592,67],[603,63],[610,57],[614,47],[591,-130],[587,-134],[580,-136],[568,-136]],"grooming":"unknown","length_m":238,"drop_m":33,"maxSlope_deg":18}
+]
+}

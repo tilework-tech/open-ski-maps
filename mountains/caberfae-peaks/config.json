@@ -1,0 +1,44 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Caberfae Peaks",
+  "slug": "caberfae-peaks",
+  "region": "Michigan",
+  "state": "Michigan",
+  "country": "US",
+  "center": [
+    44.244,
+    -85.72
+  ],
+  "website": "https://caberfaepeaks.com/",
+  "lifts": {
+    "95985032": {
+      "name": "Green Mountain Flying Carpet",
+      "archetype": "carpet",
+      "aliases": [
+        "Taxi Surface Lift"
+      ]
+    },
+    "256964997": {
+      "name": "East Peak Triple",
+      "archetype": "triple",
+      "seats": 3
+    }
+  },
+  "trails": {
+    "761116244": {
+      "name": "Smiling Irishman"
+    },
+    "1241940635": {
+      "name": "BB Boulevard"
+    },
+    "1241940643": {
+      "glade": true
+    },
+    "1241940644": {
+      "name": "I-75"
+    }
+  },
+  "lodges": {
+    "896035399": {}
+  }
+}

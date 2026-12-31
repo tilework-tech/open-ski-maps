@@ -1,0 +1,20 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Norway Mountain Ski Resort",
+  "slug": "norway-mountain",
+  "region": "Michigan",
+  "state": "Michigan",
+  "country": "US",
+  "center": [
+    45.7938,
+    -87.8702
+  ],
+  "website": "https://www.norwaymt.com/",
+  "nightSkiing": {
+    "available": true,
+    "source": "https://www.norwaymt.com/tickets"
+  },
+  "backcountry": {
+    "1330304489": null
+  }
+}

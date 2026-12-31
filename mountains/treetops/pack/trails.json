@@ -1,0 +1,27 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"1339864213","name":"Chute","difficulty":"intermediate","path":[[30,102],[32,120],[38,126],[49,128],[88,128],[188,119],[301,103],[349,91],[368,80],[371,68]],"grooming":"unknown","length_m":380,"drop_m":55,"maxSlope_deg":17},
+{"id":"1339864214","name":"Birch Run","difficulty":"easy","path":[[30,102],[32,87],[38,73],[51,62],[79,51],[159,39],[262,32],[299,29],[328,33],[350,41],[365,52],[371,68]],"grooming":"unknown","length_m":392,"drop_m":55,"maxSlope_deg":16},
+{"id":"1339864215","name":"Round House","difficulty":"intermediate","path":[[-10,107],[-1,99],[-1,86],[-9,72],[-20,47],[-22,27],[-21,9],[-12,-10],[-4,-30],[0,-51],[-1,-56],[-1,-76],[-6,-95],[-25,-125],[-45,-141],[-80,-163],[-107,-184],[-115,-189],[-137,-203]],"grooming":"unknown","length_m":395,"drop_m":67,"maxSlope_deg":21},
+{"id":"1339864216","name":"Old Face Full","difficulty":"intermediate","path":[[-21,9],[-30,-1],[-33,-10],[-35,-30],[-40,-48],[-50,-73],[-66,-93],[-82,-115],[-101,-148],[-115,-189]],"grooming":"unknown","length_m":228,"drop_m":47,"maxSlope_deg":19},
+{"id":"1339864217","name":"Hemlock Hollow","difficulty":"advanced","path":[[-1,99],[12,85],[17,71],[19,55],[15,40],[13,23],[13,2],[16,-24],[14,-38],[7,-48],[-1,-56]],"grooming":"unknown","length_m":173,"drop_m":40,"maxSlope_deg":19},
+{"id":"1339864218","name":"Timber Trail","difficulty":"expert","path":[[17,71],[28,54],[44,32],[57,18],[63,4],[66,-2],[72,-18],[76,-25],[83,-39],[86,-53],[90,-63],[102,-71],[118,-73],[140,-70],[155,-62],[176,-46],[187,-38],[209,-18],[225,-4],[234,5],[262,32]],"grooming":"unknown","length_m":370,"drop_m":35,"maxSlope_deg":23},
+{"id":"1339864219","name":"Kathryn's Way","difficulty":"advanced","path":[[76,-25],[66,-34],[57,-40],[43,-44],[26,-49],[-1,-56]],"grooming":"unknown","length_m":88,"drop_m":23,"maxSlope_deg":26},
+{"id":"1339864220","name":"Lookout","difficulty":"advanced","path":[[90,-63],[80,-85],[69,-99],[59,-106],[13,-116],[-25,-125]],"grooming":"unknown","length_m":145,"drop_m":31,"maxSlope_deg":25},
+{"id":"1339864221","name":"Sitzmark","difficulty":"novice","path":[[257,-8],[261,-21],[281,-26],[312,-28],[357,-24],[379,-16],[393,-4]],"grooming":"unknown","length_m":153,"drop_m":16,"maxSlope_deg":12},
+{"id":"1339864222","name":"Sweet Caroline","difficulty":"intermediate","path":[[187,-38],[215,-50],[232,-61],[247,-71],[264,-77],[281,-77],[294,-74],[313,-60],[357,-24]],"grooming":"unknown","length_m":199,"drop_m":21,"maxSlope_deg":17},
+{"id":"1339864223","name":"Cross Cut","difficulty":"intermediate","path":[[66,-2],[91,-8],[123,-18],[148,-31],[176,-46]],"grooming":"unknown","length_m":121,"drop_m":16,"maxSlope_deg":21},
+{"id":"1339864224","name":"Al's Bypass","difficulty":"intermediate","path":[[66,-2],[114,-5],[164,-10],[209,-18]],"grooming":"unknown","length_m":146,"drop_m":22,"maxSlope_deg":20},
+{"id":"1339864225","name":"Money Pit","difficulty":"intermediate","path":[[38,73],[53,46],[67,35],[102,24],[164,13],[234,5]],"grooming":"unknown","length_m":221,"drop_m":31,"maxSlope_deg":16},
+{"id":"1339864226","name":"Jumpin' Judas","difficulty":"advanced","path":[[-10,107],[-29,103],[-39,92],[-55,73],[-71,56],[-100,36],[-128,15],[-153,-10],[-167,-38],[-175,-66],[-175,-94],[-174,-123],[-173,-134],[-167,-158],[-153,-188],[-137,-203]],"grooming":"unknown","length_m":404,"drop_m":67,"maxSlope_deg":20},
+{"id":"1339864227","name":"Schuss Away","difficulty":"advanced","path":[[-22,27],[-46,-1],[-76,-31],[-110,-65],[-147,-98],[-174,-123]],"grooming":"unknown","length_m":219,"drop_m":47,"maxSlope_deg":18},
+{"id":"1339864228","name":"Ridge Run","difficulty":"advanced","path":[[-55,73],[-56,56],[-60,44],[-67,33],[-69,25],[-72,10],[-79,-2],[-91,-14],[-107,-23],[-117,-31],[-128,-43],[-142,-64],[-174,-123]],"grooming":"unknown","length_m":244,"drop_m":51,"maxSlope_deg":20},
+{"id":"1339864229","name":"Loafer","difficulty":"easy","path":[[-55,158],[-67,166],[-78,163],[-96,148],[-129,111],[-157,79],[-193,32],[-222,-13],[-248,-65],[-270,-111],[-275,-121],[-279,-128],[-286,-150],[-281,-160]],"grooming":"unknown","length_m":422,"drop_m":66,"maxSlope_deg":12},
+{"id":"1339864230","name":"The Yard","difficulty":"advanced","path":[[-96,148],[-149,129],[-184,109],[-212,87],[-241,54],[-263,3],[-275,-43],[-270,-111]],"grooming":"unknown","length_m":352,"drop_m":55,"maxSlope_deg":16},
+{"id":"1339864231","name":"Tournament Hill","difficulty":"advanced","path":[[-96,148],[-127,152],[-152,157],[-185,158],[-205,154],[-229,154],[-244,168],[-266,193],[-282,211],[-297,210],[-318,202],[-335,187],[-355,162],[-373,123],[-384,95],[-389,72],[-385,40],[-366,9],[-336,-44],[-324,-65],[-307,-78],[-292,-95],[-275,-121]],"grooming":"unknown","length_m":636,"drop_m":56,"maxSlope_deg":27},
+{"id":"1339864232","name":"Hunter's Drop","difficulty":"advanced","path":[[-229,154],[-250,140],[-285,125],[-344,109],[-384,95]],"grooming":"unknown","length_m":172,"drop_m":37,"maxSlope_deg":25},
+{"id":"1339864233","name":"The Lark","difficulty":"advanced","path":[[-285,125],[-295,100],[-309,67],[-316,41],[-319,14],[-316,-15],[-303,-47],[-293,-74],[-275,-121]],"grooming":"unknown","length_m":266,"drop_m":48,"maxSlope_deg":24}
+]
+}

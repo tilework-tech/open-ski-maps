@@ -1,0 +1,11 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors · ORNL USA Structures · BUILD_ID 16941112",
+"lodges": [
+{"id":"lodge-ornl-16941112","name":"Black River Basin Chalet","point":[503,-162]}
+],
+"places": [],
+"buildings": [
+{"height_m":22,"path":[[498,-153],[481,-153],[481,-169],[483,-169],[483,-184],[533,-185],[534,-155],[520,-154],[520,-150],[498,-149],[498,-153]]}
+]
+}

@@ -1,0 +1,21 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"1218935300","name":"Terrain Park","difficulty":null,"path":[[130,-28],[136,-38],[151,-41],[195,-32],[239,-19],[262,-3]],"park":true,"grooming":"no","lit":true,"length_m":147,"drop_m":20,"maxSlope_deg":10},
+{"id":"1218935302","name":"Bunny Bowl","difficulty":"novice","path":[[107,144],[132,138],[161,142],[181,155],[190,170]],"grooming":"classic","lit":true,"length_m":97,"drop_m":9,"maxSlope_deg":8},
+{"id":"1218935303","name":"Park Road","difficulty":"easy","path":[[-169,-120],[-174,-132],[-185,-142],[-193,-149],[-202,-152],[-209,-152],[-216,-150],[-232,-138],[-246,-119],[-262,-87],[-263,-69],[-260,-50],[-250,-40],[-221,-18],[-195,-4],[-173,3],[-138,-6],[-126,-5],[-115,-4],[-106,-1],[-83,22],[-71,47],[-54,49],[26,75],[128,109],[200,130],[246,151],[256,154],[262,150]],"grooming":"classic","lit":true,"length_m":770,"drop_m":89,"maxSlope_deg":23},
+{"id":"1218935304","name":"Sunshine","difficulty":"easy","path":[[-260,-50],[-260,-17],[-259,11],[-245,38],[-223,67],[-188,87],[-149,90],[-128,90],[-100,91],[-82,84],[-73,81],[-57,76],[-25,84],[29,101],[73,110],[128,109]],"grooming":"classic","lit":true,"length_m":496,"drop_m":62,"maxSlope_deg":16},
+{"id":"1218935305","name":"Main Slope","difficulty":"intermediate","path":[[-96,-48],[-61,-10],[-5,27],[51,42],[123,63],[164,79],[192,93],[265,129],[269,136],[266,143]],"grooming":"classic","lit":true,"length_m":431,"drop_m":68,"maxSlope_deg":22},
+{"id":"1218935306","name":"Given'er","difficulty":"advanced","path":[[5,-171],[13,-162],[28,-125],[39,-105],[56,-87],[73,-63],[87,-26],[99,19],[113,40],[164,79]],"grooming":"classic","lit":true,"length_m":307,"drop_m":29,"maxSlope_deg":14},
+{"id":"1218935307","name":"The Chute","difficulty":"intermediate","path":[[-151,-132],[-133,-90],[-120,-78],[-96,-48]],"grooming":"classic","lit":true,"length_m":104,"drop_m":20,"maxSlope_deg":21},
+{"id":"1218935308","name":"Terminator","difficulty":"advanced","path":[[-147,-139],[-107,-129],[-87,-124],[-73,-117],[-70,-113],[-48,-88],[-30,-65],[-21,-37],[-19,-2],[-5,27]],"grooming":"classic","lit":true,"length_m":249,"drop_m":55,"maxSlope_deg":31},
+{"id":"1218935309","name":"Dog Leg","difficulty":"intermediate","path":[[-70,-113],[-69,-100],[-96,-48]],"grooming":"classic","lit":true,"length_m":72,"drop_m":10,"maxSlope_deg":16},
+{"id":"1218935310","name":"Powerline","difficulty":"advanced","path":[[-87,-124],[-77,-126],[-63,-142],[-38,-159],[-11,-165],[13,-162]],"grooming":"backcountry","lit":true,"length_m":121,"drop_m":42,"maxSlope_deg":31},
+{"id":"1560245616","name":"","difficulty":"advanced","path":[[13,-162],[59,-157],[85,-153],[109,-140],[133,-119],[147,-96],[158,-77],[170,-66],[181,-61],[187,-45],[195,-32]],"grooming":"unknown","length_m":244,"drop_m":29,"maxSlope_deg":18},
+{"id":"1560245617","name":"","difficulty":"advanced","path":[[56,-87],[65,-82],[77,-83],[83,-79],[97,-69],[110,-60],[126,-49],[151,-41]],"grooming":"classic","lit":true,"length_m":111,"drop_m":21,"maxSlope_deg":20},
+{"id":"1560245618","name":"Given'er","difficulty":"advanced","path":[[-147,-139],[-101,-163],[-50,-180],[-47,-180],[-24,-182],[-10,-181],[-4,-178],[5,-171]],"grooming":"backcountry","lit":true,"length_m":172,"drop_m":50,"maxSlope_deg":28},
+{"id":"1560245619","name":"","difficulty":"intermediate","path":[[-96,-48],[-115,-4]],"grooming":"unknown","lit":true,"length_m":49,"drop_m":12,"maxSlope_deg":15},
+{"id":"1560245620","name":"","difficulty":"intermediate","path":[[-115,-4],[-125,11],[-133,33],[-130,47],[-121,61],[-111,71],[-98,79],[-82,84]],"grooming":"unknown","length_m":120,"drop_m":15,"maxSlope_deg":15}
+]
+}

@@ -1,0 +1,245 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "marquette-mountain-michigan",
+  "slug": "marquette-mountain",
+  "name": "Marquette Mountain",
+  "region": "Michigan",
+  "state": "Michigan",
+  "country": "US",
+  "website": "https://www.marquettemountain.com/",
+  "center": [
+    46.5053,
+    -87.4191
+  ],
+  "bounds": [
+    -87.45819,
+    46.47831,
+    -87.38001,
+    46.53229
+  ],
+  "timezone": "America/Detroit",
+  "projection": {
+    "origin": [
+      46.5053,
+      -87.4191
+    ],
+    "metersPerDegree": [
+      111162.4,
+      76755.2
+    ]
+  },
+  "radius_m": 3000,
+  "elevation": {
+    "summit_m": 397,
+    "base_m": 235
+  },
+  "stats": {
+    "lifts": 2,
+    "trails": 29,
+    "vertical_m": 162,
+    "trailLength_km": 10,
+    "easy": 5,
+    "intermediate": 8,
+    "advanced": 10,
+    "expert": 0,
+    "glades": 0,
+    "lit": 0,
+    "longestRun_m": 1269
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "https://www.marquettemountain.com/hours/"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 601,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 1536,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 0.9896
+    }
+  },
+  "areas": [
+    {
+      "name": "Marquette Mountain Chalet",
+      "point": [
+        -100,
+        -337
+      ]
+    },
+    {
+      "name": "Snowfield Lift",
+      "point": [
+        -177,
+        261
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Marquette Mountain",
+      "icon": "peak",
+      "target": [
+        -31,
+        24
+      ],
+      "elevation_m": 335,
+      "eye": [
+        -14,
+        541,
+        -1746
+      ],
+      "width_m": 1680
+    },
+    {
+      "name": "Marquette Mountain Chalet",
+      "icon": "camera",
+      "target": [
+        -99,
+        -157
+      ],
+      "eye": [
+        -9,
+        520,
+        -1150
+      ],
+      "labels": [
+        "511406519",
+        "256985537",
+        "256985793"
+      ],
+      "readout": [
+        -100,
+        -337
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        200,
+        400
+      ],
+      "eye": [
+        1420,
+        900,
+        483
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        1,
+        -2
+      ],
+      "eye": [
+        0,
+        2801,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 1820
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        46.50182,
+        -87.41821
+      ],
+      "elevation_m": 397
+    },
+    "base": {
+      "coordinates": [
+        46.50883,
+        -87.41747
+      ],
+      "elevation_m": 235
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/MQT/153,68/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KSAW/observations?limit=240",
+      "label": "NWS MQT and Marquette Sawyer Regional Airport"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS · USGS 3DEP, GMTED2010 and SRTM",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "Public domain (USGS)"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS MQT and Marquette Sawyer Regional Airport",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-31T06:31:16.503Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-31T05:42:20Z",
+    "elevation": [
+      "MI_13County_2015_C16 99%",
+      "USGS 1/3 arc-second 1%"
+    ],
+    "warnings": [
+      "4 elevation rasters are listed but missing"
+    ]
+  },
+  "backcountry": {
+    "available": false,
+    "because": []
+  },
+  "files": {
+    "weather": "weather.json"
+  }
+}

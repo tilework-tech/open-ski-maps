@@ -1,0 +1,40 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Pine Mountain Ski Hill",
+  "slug": "pine-mountain",
+  "region": "Michigan",
+  "state": "Michigan",
+  "country": "US",
+  "center": [
+    45.833,
+    -88.0812
+  ],
+  "website": "https://www.pinemountainresort.com/",
+  "trails": {
+    "1089064581": null,
+    "1251286219": {
+      "name": "Bonzai"
+    },
+    "1251286222": {
+      "name": "Fred's Folly",
+      "park": true
+    },
+    "1251286223": {
+      "park": true
+    },
+    "1251286228": {
+      "name": "Irving's Ravine"
+    },
+    "1251286239": {
+      "name": "C'est La Vie"
+    },
+    "1251286246": {
+      "name": "Ricochet"
+    }
+  },
+  "lodges": {
+    "285977700": {
+      "name": "The Lodge"
+    }
+  }
+}

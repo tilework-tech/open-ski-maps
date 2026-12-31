@@ -1,0 +1,33 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Jackson Creek Summit",
+  "slug": "jackson-creek-summit",
+  "region": "Michigan",
+  "state": "Michigan",
+  "country": "US",
+  "center": [
+    46.497,
+    -89.9745
+  ],
+  "website": "https://www.snowriver.com/",
+  "lifts": {
+    "256992633": {
+      "name": "Sugar Hills Conveyor",
+      "aliases": [
+        "Magic Carpet Lift"
+      ]
+    },
+    "256993682": {
+      "name": "Maple Tow",
+      "aliases": [
+        "Pinecone Poma"
+      ]
+    },
+    "1191516980": {
+      "detachable": true
+    }
+  },
+  "lodges": {
+    "1479964896": {}
+  }
+}

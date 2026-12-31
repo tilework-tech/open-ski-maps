@@ -1,0 +1,18 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"256988427","name":"Homestead Chair","archetype":"double","seats":2,"path":[[-216,-402],[-213,-382],[-208,-346],[-196,-262],[-185,-175],[-173,-90],[-159,10],[-150,80],[-148,89],[-144,123]],"rise_m":93,"minutes":3.9,"estimated":true},
+{"id":"256988428","name":"North Forty Chair","archetype":"double","seats":2,"path":[[-222,-395],[-221,-382],[-215,-341],[-210,-298],[-200,-224],[-189,-141],[-180,-70],[-169,13],[-162,66],[-159,95]],"rise_m":93,"minutes":3.6,"estimated":true},
+{"id":"256988429","name":"Spillway T-Bar","archetype":"surface","seats":2,"path":[[-203,-389],[-200,-365],[-194,-320],[-185,-256],[-178,-200],[-171,-141],[-163,-82],[-161,-63],[-159,-48],[-150,16],[-141,87]],"surface":"t-bar","rise_m":92,"minutes":3.5,"estimated":true},
+{"id":"256988610","name":"Big Bear Chair","archetype":"double","seats":2,"path":[[278,-109],[269,-104],[221,-79],[135,-34],[94,-11],[49,12],[1,38],[-47,63],[-101,92],[-123,104]],"rise_m":89,"minutes":3.4,"estimated":true},
+{"id":"256988611","name":"Whitewater T-Bar","archetype":"surface","seats":2,"path":[[291,-88],[-118,109],[-134,116]],"surface":"t-bar","rise_m":89,"minutes":3.5,"estimated":true},
+{"id":"256989591","name":"Sunrise Chair","archetype":"double","seats":2,"path":[[370,53],[351,57],[282,69],[181,87],[94,103],[-2,120],[-82,134],[-96,137],[-120,141]],"rise_m":93,"minutes":3.7,"estimated":true},
+{"id":"256989592","name":"Snowshoe Chair","archetype":"double","seats":2,"path":[[369,70],[356,73],[328,78],[248,92],[144,110],[78,122],[10,134],[-46,144],[-89,151]],"rise_m":91,"minutes":3.4,"estimated":true},
+{"id":"256989593","name":"Fast Track Pony","archetype":"surface","seats":1,"path":[[357,107],[206,262]],"surface":"rope","rise_m":42,"minutes":1.6,"estimated":true},
+{"id":"756340753","name":"Whitewater Tube Tow","archetype":"surface","seats":1,"path":[[317,0],[249,24]],"surface":"rope","rise_m":17,"minutes":0.5,"estimated":true},
+{"id":"756340774","name":"Bunny Rope","archetype":"surface","seats":1,"path":[[398,-23],[328,-126]],"surface":"rope","rise_m":10,"minutes":0.9,"estimated":true},
+{"id":"756340775","name":"Bambi Rope","archetype":"surface","seats":1,"path":[[368,-31],[319,-100]],"surface":"rope","rise_m":7,"minutes":0.6,"estimated":true},
+{"id":"756340777","name":"Gentle Ben Rope","archetype":"surface","seats":1,"path":[[393,-110],[357,-147]],"surface":"rope","rise_m":3,"minutes":0.4,"estimated":true}
+]
+}

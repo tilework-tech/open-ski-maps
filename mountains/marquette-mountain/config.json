@@ -1,0 +1,29 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Marquette Mountain",
+  "slug": "marquette-mountain",
+  "region": "Michigan",
+  "state": "Michigan",
+  "country": "US",
+  "center": [
+    46.5083,
+    -87.42
+  ],
+  "website": "https://www.marquettemountain.com/",
+  "nightSkiing": {
+    "available": true,
+    "source": "https://www.marquettemountain.com/hours/"
+  },
+  "lifts": {
+    "256985791": null,
+    "256985792": null,
+    "256985793": {
+      "seats": 2
+    }
+  },
+  "lodges": {
+    "511406519": {
+      "name": "Marquette Mountain Chalet"
+    }
+  }
+}

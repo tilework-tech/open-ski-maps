@@ -1,0 +1,260 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "schuss-mountain-michigan",
+  "slug": "schuss-mountain",
+  "name": "Schuss Mountain",
+  "region": "Michigan",
+  "state": "Michigan",
+  "country": "US",
+  "website": "https://www.shantycreek.com/",
+  "center": [
+    44.9438,
+    -85.1364
+  ],
+  "bounds": [
+    -85.17441,
+    44.91681,
+    -85.09839,
+    44.97079
+  ],
+  "timezone": "America/Detroit",
+  "projection": {
+    "origin": [
+      44.9438,
+      -85.1364
+    ],
+    "metersPerDegree": [
+      111131.9,
+      78923.9
+    ]
+  },
+  "radius_m": 3000,
+  "elevation": {
+    "summit_m": 357,
+    "base_m": 253
+  },
+  "stats": {
+    "lifts": 8,
+    "trails": 38,
+    "vertical_m": 104,
+    "trailLength_km": 9.4,
+    "easy": 13,
+    "intermediate": 9,
+    "advanced": 14,
+    "expert": 0,
+    "glades": 1,
+    "lit": 0,
+    "longestRun_m": 481
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "https://www.shantycreek.com/winter/lift-tickets/"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 601,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 1536,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 0.994
+    }
+  },
+  "areas": [
+    {
+      "name": "Cedar River Village",
+      "point": [
+        -239,
+        -325
+      ]
+    },
+    {
+      "name": "Pink Lift",
+      "point": [
+        -183,
+        218
+      ]
+    },
+    {
+      "name": "Red Lift",
+      "point": [
+        75,
+        -196
+      ]
+    },
+    {
+      "name": "Low Rider Handle Tow",
+      "point": [
+        163,
+        239
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Schuss Mountain",
+      "icon": "peak",
+      "target": [
+        15,
+        -86
+      ],
+      "elevation_m": 317,
+      "eye": [
+        1836,
+        570,
+        -94
+      ],
+      "width_m": 1680
+    },
+    {
+      "name": "Cedar River Village",
+      "icon": "camera",
+      "target": [
+        -419,
+        -316
+      ],
+      "eye": [
+        1149,
+        520,
+        -59
+      ],
+      "labels": [
+        "293875809",
+        "127363768",
+        "256973837",
+        "1113457106",
+        "1113457107"
+      ],
+      "readout": [
+        -239,
+        -325
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        0,
+        200
+      ],
+      "eye": [
+        1349,
+        900,
+        657
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        -2,
+        -2
+      ],
+      "eye": [
+        0,
+        2801,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 1820
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        44.94205,
+        -85.13828
+      ],
+      "elevation_m": 357
+    },
+    "base": {
+      "coordinates": [
+        44.94703,
+        -85.13233
+      ],
+      "elevation_m": 253
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/APX/44,56/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KACB/observations?limit=240",
+      "label": "NWS APX and Bellaire, Antrim County Airport"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS · USGS 3DEP, GMTED2010 and SRTM",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "Public domain (USGS)"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS APX and Bellaire, Antrim County Airport",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-31T06:31:07.102Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-31T05:41:13Z",
+    "elevation": [
+      "MI_FEMA_2019_C19 99%",
+      "USGS 1/3 arc-second 1%",
+      "Terrain Tiles 0%"
+    ],
+    "warnings": []
+  },
+  "backcountry": {
+    "available": false,
+    "because": []
+  },
+  "files": {
+    "weather": "weather.json"
+  }
+}

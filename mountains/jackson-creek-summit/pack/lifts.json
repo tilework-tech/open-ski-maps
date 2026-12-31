@@ -1,0 +1,12 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"256992633","name":"Sugar Hills Conveyor","archetype":"carpet","seats":1,"path":[[132,353],[107,423]],"aliases":["Magic Carpet Lift"],"rise_m":8,"minutes":1.8,"estimated":true},
+{"id":"256993682","name":"Maple Tow","archetype":"surface","seats":1,"path":[[85,288],[81,456]],"aliases":["Pinecone Poma"],"rise_m":21,"minutes":1.2,"estimated":true},
+{"id":"256993683","name":"East T-Bar","archetype":"surface","seats":2,"path":[[610,-166],[443,266]],"surface":"t-bar","rise_m":103,"minutes":3.4,"estimated":true},
+{"id":"256993687","name":"Cloudfront Double","archetype":"double","seats":2,"path":[[-121,-460],[-119,-440],[-110,-374],[-103,-314],[-100,-297],[-95,-257],[-79,-128],[-67,-33],[-60,18],[-55,60],[-46,124],[-39,183],[-34,220],[-29,265]],"rise_m":150,"minutes":5.4,"estimated":true},
+{"id":"256993689","name":"Bear Creek Double","archetype":"double","seats":2,"path":[[-691,54],[-671,68],[-664,73],[-651,82],[-631,96],[-588,126],[-537,162],[-453,220],[-404,255],[-344,297],[-339,300],[-287,337],[-272,347],[-217,385],[-175,415],[-124,450],[-83,479],[-64,492]],"rise_m":112,"minutes":5.6,"estimated":true},
+{"id":"1191516980","name":"Voyageur Express","archetype":"six","seats":6,"path":[[76,-485],[88,-407],[110,-247],[127,-123],[144,8],[157,99],[174,225],[192,358],[202,435]],"detachable":true,"rise_m":162,"minutes":3.5}
+]
+}
