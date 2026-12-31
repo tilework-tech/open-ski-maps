@@ -2915,9 +2915,9 @@
     },
     "lost-trail": {
       "name": "Lost Trail Ski Area",
-      "status": "wired",
+      "status": "blocked",
       "mountains": ["lost-trail"],
-      "basis": "robots.txt allows the daily report. The published policies do not limit automated reading or reuse. The report counts the open lifts and runs without naming them, so only all or none gives a status.",
+      "basis": "The website refuses the status service. (403 for robots.txt) Its report counts open lifts and runs without naming them.",
       "contact": "https://losttrail.com/contact-us/",
       "terms": "https://losttrail.com/lost-trail-policies/"
     },

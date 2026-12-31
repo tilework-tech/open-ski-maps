@@ -90,12 +90,11 @@ The function never answers 403 or 404, because the distribution replaces those w
 - **Terry Peak:** lifts and runs can share a name, so each comes from its own section of the page.
 - **Welch Village:** the report lists runs and parks, but no lifts. The day beside the list counts, not the one above the words.
 
-[Four ski areas in Idaho](../pipeline/live/ops/idaho.mjs) also have their own readers:
+[Three ski areas in Idaho](../pipeline/live/ops/idaho.mjs) also have their own readers:
 
 - **Bogus Basin:** the page holds the status of every lift and run as data for its own scripts. Runs groomed that morning or the evening before count as groomed. A mark for the last 48 hours does not.
 - **Tamarack:** lifts, runs and snow each have a date, and each lift has its hours. The report is as old as the older of its lift and run lists, and snow that is older than them is left out, as at Bogus Basin and Silver Mountain. Nordic trails share names with runs, so only the downhill list counts.
 - **Silver Mountain:** the report splits runs that the map keeps whole. All parts must share a status, and all must be groomed for the run to count as groomed.
-- **Lost Trail:** the report counts open lifts and runs, such as "5/5" and "69/69", and gives an hour for each chair. All or none gives a status to the five chairs and to the runs that the resort's trail map names, if the page says that the area runs on that day of the week. Any other count gives none. Terrain behind gates never has a status. The count may stay on the page when the area is closed, so it holds only on the day of the report.
 
 Schweitzer comes from the public directory of Mountain Powder. Its cross-country trails are an area of their own there and are left out.
 
@@ -201,7 +200,7 @@ Add its slug to [opt-out.mjs](../pipeline/live/ops/opt-out.mjs), with the date. 
 3. Run it with `--only <slug> --names`. Check the lift and trail counts separately against the report. Review unmatched names and conflicting rows. When checking several resorts, read the final refresh count. The command can succeed with only one resort refreshed, and a failed source can leave an older file in place.
 4. Add an alias only when the page or the map proves that two names are one feature. Without proof, leave the name unmatched.
 5. Run `node pipeline/live/ops/coverage.mjs` to update the tables below and `liveOps` in [mountains/index.json](../mountains/index.json), which marks the mountain "Live data" in the explorer's table. A test fails when either is out of date.
-6. After merge, verify the [deploy workflow](../.github/workflows/deploy.yml) publishes both the site and the live status function. Check the response at `/api/ops/<slug>`.
+6. After merge, verify the [deploy workflow](../.github/workflows/deploy.yml) publishes both the site and the live status function. Check the response at `/api/ops/<slug>`. A website can answer your computer and still refuse the function, as Lost Trail does. If the function keeps getting a refusal, set the provider to `blocked`.
 
 [top-250-na.json](../pipeline/top-250-na.json) lists the 250 largest resorts of the United States and Canada, and which of them still need a map. Run `node tools/rank-resorts.mjs` after you add a mountain.
 
@@ -215,7 +214,7 @@ Checked 2026-12-30.
 
 ### Allowed and wired
 
-260 mapped mountains.
+259 mapped mountains.
 
 | Provider | Mountains | Basis | Terms | Ask |
 | --- | --- | --- | --- | --- |
@@ -406,7 +405,6 @@ Checked 2026-12-30.
 | Bogus Basin | bogus-basin | robots.txt allows both pages. The trail page carries the status of each lift and run. The published policies do not cover use of the website. | None found | [Contact](https://bogusbasin.org/about-bogus/contact/) |
 | Tamarack Resort | tamarack | robots.txt allows the page and asks for ten seconds between requests. The published policies do not limit automated reading or reuse of the report. Lifts, runs and snow have separate update dates. | [Terms](https://tamarackidaho.com/resort-policies) | [Contact](https://tamarackidaho.com/about/contact-us) |
 | Silver Mountain Resort | silver-mountain | robots.txt allows both pages. The published terms do not limit automated reading or reuse of the report. The status page lists each chair with its runs. | [Terms](https://silvermt.com/terms-of-use/) | [Contact](https://silvermt.com/contact-us/) |
-| Lost Trail Ski Area | lost-trail | robots.txt allows the daily report. The published policies do not limit automated reading or reuse. The report counts the open lifts and runs without naming them, so only all or none gives a status. | [Terms](https://losttrail.com/lost-trail-policies/) | [Contact](https://losttrail.com/contact-us/) |
 | Aspen Skiing Company | aspen-highlands, aspen-mountain, aspen-snowmass, buttermilk | The public report pages load lift, run and snow files without a key, and robots.txt allows everything. The website terms allow personal use only. Only facts and a short, credited excerpt are kept. | [Terms](https://www.aspensnowmass.com/aspen-snowmass-app/terms-and-conditions) | [Contact](https://www.aspensnowmass.com/) |
 | Copper Mountain (POWDR) | copper-mountain | The report page offers these addresses to programs. The website terms restrict automated reading. Only facts are kept. | [Terms](https://www.powdr.com/terms/) | [Contact](https://www.coppercolorado.com/) |
 | Mt Norquay | mt-norquay | Robots.txt allows the public conditions page. The website terms prohibit crawling, scraping and copying. Only facts are kept. | [Terms](https://banffnorquay.com/terms-conditions/) | [Contact](https://banffnorquay.com/contact/) |
@@ -434,7 +432,7 @@ Checked 2026-12-30.
 
 ### Blocked by robots.txt, a firewall or a challenge
 
-41 mapped mountains.
+42 mapped mountains.
 
 | Provider | Mountains | Basis | Terms | Ask |
 | --- | --- | --- | --- | --- |
@@ -481,6 +479,7 @@ Checked 2026-12-30.
 | Great Divide Ski Area | great-divide | The conditions page needs a script whose host returns 403 for robots.txt. The site terms also prohibit automated collection. | [Terms](https://www.skigd.com/terms-of-use) | [Contact](https://www.skigd.com/contact-us) |
 | Cascade Mountain | cascade-mountain | The website answers an identified program with a bot check, even for robots.txt. | None found | [Contact](https://www.cascademountain.com/) |
 | Brundage Mountain | brundage | The website refuses an identified program. (403) | None found | [Contact](https://brundage.com/) |
+| Lost Trail Ski Area | lost-trail | The website refuses the status service. (403 for robots.txt) Its report counts open lifts and runs without naming them. | [Terms](https://losttrail.com/lost-trail-policies/) | [Contact](https://losttrail.com/contact-us/) |
 
 ### No feed that a program can read
 
