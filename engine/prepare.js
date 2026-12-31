@@ -142,7 +142,7 @@ export function arrange(points, block = 1000) {
         first.set(
           [
             (slot + i) * CLUSTER,
-            i * CLUSTER,
+            0, // One bit per tree replaced with snow boughs.
             Math.cos(i * CLUSTER * TURN),
             Math.sin(i * CLUSTER * TURN),
           ],

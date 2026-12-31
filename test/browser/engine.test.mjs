@@ -3774,3 +3774,79 @@ for (const size of ["desktop", "phone"]) {
     assert.deepEqual(ui.errors, []);
   });
 }
+
+test("a dense stand draws each tree exactly once through bough transitions", async (t) => {
+  const ui = await openPage(t, sizes.desktop);
+  const views = await ui.page.evaluate(async () => {
+    const { forest } = await import("/engine/forest.js");
+    const { arrange } = await import("/engine/prepare.js");
+    const T = window.THREE;
+    const renderer = new T.WebGLRenderer({ alpha: true });
+    // Each 10 m square holds one tree. Read each batch separately from above
+    // to detect both gaps and overlapping crowns when the pool fills.
+    const side = 65,
+      span = side * 10,
+      half = span / 2;
+    const cellPixels = 30,
+      size = side * cellPixels;
+    renderer.setSize(size, size);
+    const trees = Array.from({ length: side ** 2 }, (_, i) => [
+      (i % side) * 10 - half + 5,
+      0,
+      Math.floor(i / side) * 10 - half + 5,
+      8,
+    ]);
+    const gl = renderer.getContext();
+    const grove = forest(arrange(trees), gl);
+    const camera = new T.OrthographicCamera(-half, half, half, -half, 1, 5000);
+    camera.up.set(0, 0, -1);
+    const scene = new T.Scene();
+    scene.add(grove.group, grove.hero);
+    scene.overrideMaterial = grove.hero.customDepthMaterial;
+    const pixels = new Uint8Array(size * size * 4);
+    function crowns(batch) {
+      const visible = grove.hero.visible;
+      grove.group.visible = batch === grove.group;
+      grove.hero.visible = batch === grove.hero;
+      renderer.render(scene, camera);
+      gl.readPixels(0, 0, size, size, gl.RGBA, gl.UNSIGNED_BYTE, pixels);
+      grove.hero.visible = visible;
+      grove.group.visible = true;
+      const cells = new Set();
+      for (let y = 0; y < size; y++)
+        for (let x = 0; x < size; x++)
+          if (pixels[(y * size + x) * 4 + 3])
+            cells.add(
+              Math.floor(y / cellPixels) * side + Math.floor(x / cellPixels),
+            );
+      return cells;
+    }
+    const result = [];
+    for (const range of [350, 900, 2100, 500]) {
+      camera.position.y = range;
+      camera.lookAt(0, 0, 0);
+      camera.updateMatrixWorld();
+      grove.thin(camera.position, new T.Vector3(), 0, camera);
+      const detail = grove.hero.visible ? crowns(grove.hero) : new Set(),
+        cones = crowns(grove.group);
+      result.push({
+        range,
+        detail: detail.size,
+        cones: cones.size,
+        all: new Set([...detail, ...cones]).size,
+        center: detail.has((trees.length - 1) / 2),
+      });
+    }
+    grove.dispose();
+    renderer.dispose();
+    return result;
+  });
+  assert.deepEqual(ui.errors, []);
+  for (const v of views) {
+    assert.equal(v.all, 65 ** 2, "every tree remains visible");
+    assert.equal(v.detail + v.cones, v.all, "each has just one crown");
+    assert.equal(v.center, v.range < 2000);
+    if (v.range === 2100) assert.equal(v.detail, 0);
+    else assert.ok(v.detail >= 2500 && v.detail <= 4000, JSON.stringify(v));
+  }
+});
