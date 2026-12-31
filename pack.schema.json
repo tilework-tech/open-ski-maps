@@ -994,6 +994,10 @@
                 "type": "integer",
                 "minimum": 1
               },
+              "seatsEstimated": {
+                "type": "boolean",
+                "description": "Nobody recorded how many people a chair or cabin holds, so seats only selects the 3D model and is never shown"
+              },
               "path": {
                 "$ref": "#/$defs/path",
                 "description": "Boarding end first"

@@ -110,7 +110,7 @@ test("Homewood shows a run by its own status, not by that of its lift", () => {
   );
   assert.deepEqual(today.lifts, {
     "Ellis Chair": { open: false },
-    "Old Homewood Express": { open: true },
+    "Old Homewood Express": { open: true, closes: "16:00" },
   });
   assert.deepEqual(today.closedTrails, ["Main Cirque"]);
   assert.deepEqual(today.unreportedTrails, ["Juniper"]);
@@ -257,7 +257,7 @@ test("a lift that is open with conditions has no status", () => {
           ["Quail Chair", "Open"],
         ]),
       ),
-      { "Quail Chair": { open: true } },
+      { "Quail Chair": { open: true, closes: "16:00" } },
       status,
     );
     assert.deepEqual(

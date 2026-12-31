@@ -7,7 +7,8 @@ import {
   writeFileSync,
 } from "node:fs";
 import { join } from "node:path";
-import { reportDate } from "./dates.mjs";
+import { localDate, reportDate } from "./dates.mjs";
+import { closingTime } from "./hours.mjs";
 import { matchFeatures } from "./match.mjs";
 import { OPTED_OUT } from "./opt-out.mjs";
 import { politeFetcher } from "./polite.mjs";
@@ -74,14 +75,24 @@ export function convert({ text, extra }, source, pack, now) {
     if (report.age > (source.oldest ?? OLDEST_REPORT_DAYS))
       throw new Error(`The report is ${report.age} days old`);
   }
-  const rows = readStatus(text, source, extra).map((row) => ({
+  const today = localDate(now, pack.timeZone);
+  const rows = readStatus(text, source, extra).map(({ hours, ...row }) => ({
     ...row,
     open: typeof row.open === "boolean" ? row.open : null,
+    closes: closingTime(hours, today) ?? undefined,
   }));
   if (!rows.some((row) => row.open !== null))
     throw new Error("No status on the page");
-  const { status, parkCounts, waits, groomed, matched, unmatched, conflicts } =
-    matchFeatures(rows, pack, source.aliases);
+  const {
+    status,
+    parkCounts,
+    waits,
+    closes,
+    groomed,
+    matched,
+    unmatched,
+    conflicts,
+  } = matchFeatures(rows, pack, source.aliases);
   const found = rows.length - unmatched.length,
     named = [...pack.lifts, ...pack.trails].filter((f) => f.name && !f.retired);
   if (
@@ -117,7 +128,12 @@ export function convert({ text, extra }, source, pack, now) {
             const real = open && wait >= 0 && wait <= LONGEST_WAIT;
             return [
               f.id,
-              { open, ...(real && { wait_min: Math.round(wait) }) },
+              {
+                open,
+                ...(real && { wait_min: Math.round(wait) }),
+                // The hours of a closed lift say nothing about today.
+                ...(open && closes.has(f.id) && { closes: closes.get(f.id) }),
+              },
             ];
           }),
       ),

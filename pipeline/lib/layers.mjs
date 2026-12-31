@@ -46,14 +46,18 @@ const numbers = {
   "six-pack": 6,
   eight: 8,
 };
-function seatsOf(t) {
+/** The people that one chair or cabin holds, by the count or the name in OpenStreetMap. */
+function recordedSeats(t) {
   const tagged = parseInt(t["aerialway:occupancy"]);
   if (tagged > 0) return tagged;
   const word = (t.name ?? "")
     .toLowerCase()
     .match(/\b(6-pack|six-pack|single|double|triple|quad|sixer|six|eight)\b/);
-  if (word) return numbers[word[1]];
-  return {
+  return word ? numbers[word[1]] : undefined;
+}
+/** A common size for the 3D model when nobody recorded one. */
+const usualSeats = (t) =>
+  ({
     gondola: 8,
     cable_car: 60,
     mixed_lift: 6,
@@ -63,8 +67,7 @@ function seatsOf(t) {
     rope_tow: 1,
     drag_lift: 1,
     magic_carpet: 1,
-  }[t.aerialway];
-}
+  })[t.aerialway] ?? 2;
 function archetypeOf(t, seats) {
   if (t.aerialway === "cable_car") return "tram";
   if (t.aerialway === "gondola") return "gondola";
@@ -96,6 +99,32 @@ function minutesOf(t) {
   return minutes > 0 && minutes < 60 ? minutes : undefined;
 }
 const seatsFor = { eight: 8, six: 6, quad: 4, triple: 3, double: 2, single: 1 };
+/**
+ * Whether the seats of a lift are only a guess. A surface lift has none to count. In
+ * the config, a chair model such as "six" names its seats, but "gondola" does not.
+ */
+const guessesSeats = (t, fix) =>
+  !recordedSeats(t) &&
+  !fix?.seats &&
+  !(fix?.archetype in seatsFor) &&
+  !/\d$/.test(fix?.archetype ?? "") &&
+  !["surface", "carpet"].includes(fix?.archetype ?? archetypeOf(t, 2));
+/**
+ * Sets `seatsEstimated` on the lifts of a finished pack and gives the names of those
+ * that have it. `tags` holds the OpenStreetMap tags by way ID, and `fixes` the lifts of
+ * the config. Another count than the usual one was looked up, so it is no guess. A lift
+ * that left OpenStreetMap keeps what its build said.
+ */
+export function markSeats(lifts, tags, fixes = {}) {
+  for (const lift of lifts) {
+    const t = tags.get(lift.id);
+    if (!t) continue;
+    if (guessesSeats(t, fixes[lift.id]) && lift.seats === usualSeats(t))
+      lift.seatsEstimated = true;
+    else delete lift.seatsEstimated;
+  }
+  return lifts.filter((l) => l.seatsEstimated).map((l) => l.name);
+}
 const liftNames = {
   tram: "Tram",
   gondola: "Gondola",
@@ -346,21 +375,20 @@ export function buildLayers({
       continue;
     }
     if (elevation(...path[0]) > elevation(...path.at(-1)) + 3) path.reverse();
-    let seats = seatsOf(t);
     const id = String(e.id),
-      fix = config.lifts?.[id];
-    if (!seats) {
-      seats = 2;
-      if (fix !== null && !fix?.seats && !fix?.archetype)
-        warnings.push(
-          `Lift ${id} (${t.name ?? "unnamed"}) has no seat count in OSM. Set lifts.${id}.seats`,
-        );
-    }
+      fix = config.lifts?.[id],
+      isEstimated = fix !== null && guessesSeats(t, fix),
+      seats = recordedSeats(t) ?? usualSeats(t);
+    if (isEstimated)
+      warnings.push(
+        `Lift ${id} (${t.name ?? "unnamed"}) has no seat count in OSM. Set lifts.${id}.seats`,
+      );
     const feature = change("lifts", [id], {
       id,
       name: t.name ?? "",
       archetype: archetypeOf(t, seats),
       seats,
+      seatsEstimated: isEstimated || undefined,
       path,
       surface: { "t-bar": "t-bar", "j-bar": "j-bar", rope_tow: "rope" }[
         t.aerialway

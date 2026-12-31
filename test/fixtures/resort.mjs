@@ -223,6 +223,7 @@ export function resort(change = {}, { ground = hill, trees = () => 2 } = {}) {
           "gondola",
           8,
           line([30, 0], [-300, -200], [-700, -300]),
+          { seatsEstimated: true },
         ),
         lift(
           "bubble",

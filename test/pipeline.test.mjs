@@ -11,7 +11,7 @@ import {
   pickRasters,
   skipSurveys,
 } from "../pipeline/lib/elevation.mjs";
-import { buildLayers } from "../pipeline/lib/layers.mjs";
+import { buildLayers, markSeats } from "../pipeline/lib/layers.mjs";
 import { resolveConfig } from "../pipeline/lib/config.mjs";
 import { structures } from "../pipeline/lib/structures.mjs";
 import { weatherStations } from "../pipeline/lib/weather.mjs";
@@ -215,6 +215,92 @@ for (const [tags, archetype, seats, surface] of archetypes)
     assert.equal(lift.rise_m, 360);
     assert.ok(lift.minutes > 0);
   });
+test("a seat count that nobody recorded is marked as an estimate", () => {
+  const { lifts, warnings } = build(
+    [
+      way({ aerialway: "chair_lift", name: "Unknown" }, uphill, 50),
+      way({ aerialway: "gondola", name: "Cabins" }, uphill, 51),
+      way({ aerialway: "cable_car", name: "Tram" }, uphill, 52),
+      way({ aerialway: "mixed_lift", name: "Both" }, uphill, 53),
+      way({ aerialway: "chair_lift", name: "Valley Triple" }, uphill, 54),
+      way(
+        { aerialway: "gondola", name: "Tagged", "aerialway:occupancy": "10" },
+        uphill,
+        55,
+      ),
+      way({ aerialway: "chair_lift", name: "Counted" }, uphill, 56),
+      way({ aerialway: "chair_lift", name: "Modelled" }, uphill, 57),
+      way({ aerialway: "gondola", name: "Colored" }, uphill, 58),
+      // One or two people at a time say nothing about these.
+      way({ aerialway: "magic_carpet", name: "Carpet" }, uphill, 59),
+      way({ aerialway: "rope_tow", name: "Rope" }, uphill, 60),
+    ],
+    {
+      lifts: {
+        56: { seats: 4 },
+        57: { archetype: "six" },
+        58: { color: "#ff7a00" },
+      },
+    },
+  );
+  assert.deepEqual(
+    lifts.features.map((l) => [l.name, l.seats, !!l.seatsEstimated]),
+    [
+      ["Unknown", 2, true],
+      ["Cabins", 8, true],
+      ["Tram", 60, true],
+      ["Both", 6, true],
+      ["Valley Triple", 3, false],
+      ["Tagged", 10, false],
+      ["Counted", 4, false],
+      ["Modelled", 6, false],
+      ["Colored", 8, true],
+      ["Carpet", 1, false],
+      ["Rope", 1, false],
+    ],
+  );
+  assert.match(warnings.join("\n"), /51 \(Cabins\) has no seat count/);
+});
+test("a finished pack learns which of its seat counts were guesses", () => {
+  const lifts = [
+    ["1", "gondola", 8],
+    ["2", "gondola", 8],
+    ["3", "gondola", 15],
+    ["4", "double", 2],
+    ["5", "double", 2],
+    ["6", "tram", 60],
+    ["7", "surface", 1],
+    ["8", "quad", 4, { seatsEstimated: true }],
+    ["9", "quad", 4, { seatsEstimated: true }],
+  ].map(([id, archetype, seats, extra]) => ({
+    id,
+    name: "Lift " + id,
+    archetype,
+    seats,
+    ...extra,
+  }));
+  const tags = new Map([
+    ["1", { aerialway: "gondola" }],
+    ["2", { aerialway: "gondola", "aerialway:occupancy": "8" }],
+    // Not the usual size, so somebody looked it up.
+    ["3", { aerialway: "gondola" }],
+    ["4", { aerialway: "chair_lift" }],
+    ["5", { aerialway: "chair_lift" }],
+    ["7", { aerialway: "platter" }],
+    // Counted since the build.
+    ["8", { aerialway: "chair_lift", "aerialway:occupancy": "4" }],
+    // Lifts 6 and 9 left OpenStreetMap, so nothing new is known about them.
+  ]);
+  assert.deepEqual(markSeats(lifts, tags, { 5: { archetype: "double" } }), [
+    "Lift 1",
+    "Lift 4",
+    "Lift 9",
+  ]);
+  assert.deepEqual(
+    lifts.filter((l) => l.seatsEstimated).map((l) => l.id),
+    ["1", "4", "9"],
+  );
+});
 test("lifts board at the bottom even when OSM draws them downhill", () => {
   const [lift] = build([
     way({ aerialway: "chair_lift", name: "Backwards" }, [...uphill].reverse()),

@@ -124,6 +124,27 @@ test('a request reads the resort and answers with its status', async () => {
   })
 })
 
+test('the answer and its history keep the closing times of open lifts, and older history has none', async () => {
+  Object.assign(options.sources[0].groups[0], { hours: cell(4) })
+  const hours = (summit) => ({
+    body: `<table><tr><td>Summit</td><td>${summit}</td><td></td><td>9am - 4pm</td></tr><tr><td>Easy Way</td><td>Open</td><td></td><td></td></tr></table>`,
+  })
+  // Saved before reports had closing times.
+  await store.write('example', '2026-12-27', {
+    snapshots: [{ at: '2026-12-27T17:00:00.000Z', lifts: { 1: { open: true } }, closedTrails: [], unreportedTrails: [] }],
+  })
+  page = hours('Open')
+  const today = await ask()
+  expect(today.body.today.lifts).toEqual({ 1: { open: true, closes: '16:00' } })
+  expect(today.body.previousDay.snapshots[0].lifts).toEqual({ 1: { open: true } })
+  page = hours('Closed')
+  at('2026-12-28T21:30:00Z')
+  expect((await ask()).body.today.lifts).toEqual({ 1: { open: false } })
+  at('2026-12-29T17:00:00Z')
+  const [morning, evening] = (await ask()).body.previousDay.snapshots
+  expect([morning.lifts, evening.lifts]).toEqual([{ 1: { open: true, closes: '16:00' } }, { 1: { open: false } }])
+})
+
 test('a resort is read at most once in ten minutes, wherever people ask', async () => {
   await ask()
   page = report('Closed')

@@ -18,6 +18,7 @@ mountains/<slug>/pack --> readFiles --> worker.js --> prepare.js   grids, summit
                                                        |-- world.js     WebGL 2
                                                        |-- software.js  2D relief
                                                        |-- inspect.js   cards, search, trail lines
+                                                       |                  lift-card.js has the words for a lift
                                                        |-- report.js    panel: open counts, acres, altitudes, weather
                                                        |-- treeline.js  where the forest ends
                                                        |-- location.js  the visitor's place on the map
@@ -180,6 +181,8 @@ mountains/<slug>/pack --> readFiles --> worker.js --> prepare.js   grids, summit
 - **A run without a status is never `unlisted`.** The list may hold it under a name that nobody matched, so its grooming is `unknown`.
 - **Grooming names its day.** A report with an earlier date says "on Dec 29" instead of "today", and Previous Day says "that day", with "Resort report read that day". The card adds "undated" when the report has no date. `groomedWhen` in [inspect.js](inspect.js) gives the words to the card and the legend.
 - **Reported waits.** Only a valid `wait_min` for an open lift reaches the card or the longest-wait panel through [operations.js](operations.js). [corral.js](corral.js) scales the queue with the reported minutes up to the space available. A reported zero leaves the corral empty.
+- **Closing times.** `closes` in [operations.js](operations.js) gives the time only for a lift that the report calls open, and only when the resort gave one. The card adds it to the status, as in "Open · 6 min wait · Closes 4:00 PM". The panel and the labels leave it out. It is a clock time at the resort, so the time zone of the visitor never changes it.
+- **Seats are a size, not a count.** [lift-card.js](lift-card.js) writes the seats of one chair or cabin as "6-person chairlift", so that nobody reads them as people on the lift. Surface lifts have none. With `seatsEstimated` in the pack nobody recorded the number. It then only selects the 3D model, and the card gives the type alone.
 - **Ambient visitors.** If a lift is reported open without a wait, the renderer draws illustrative groups near the entrance. Their size varies with station elevation, lift capacity, detachable service and the resort's local hour from [conditions.js](conditions.js), including during replay. They produce no wait, crowd estimate or label. Closed, stopped and unreported lifts have empty corrals.
 - **Park reports.** [operations.js](operations.js) checks `openParks` and `closedTrails` for the park's own ID. An unreported park stays unreported even if the underlying trail is open. The card shows only counts the resort supplies in [`parkCounts`](../docs/live-feeds.md#response) for that ID. Missing counts stay unknown. Models and pins never contribute to totals.
 - **Out of service lasts until a report.** `outOfService` on a trail or lift holds the reviewed reason why it is closed. The feature stays closed, with that reason on its card, until live status reports on it. Use `retired` for a lift that is gone for good.

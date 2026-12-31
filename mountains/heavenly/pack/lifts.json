@@ -3,7 +3,7 @@
 "source": "OpenStreetMap contributors",
 "features": [
 {"id":"258139827","name":"Magic carpet","archetype":"carpet","seats":1,"path":[[1795,-2823],[1761,-2789]],"rise_m":8,"minutes":1.2,"estimated":true},
-{"id":"313466491","name":"Aerial Tramway","archetype":"tram","seats":60,"path":[[-2347,289],[-1827,962],[-1698,1129],[-1646,1195]],"detachable":true,"rise_m":479,"minutes":2.6,"estimated":true},
+{"id":"313466491","name":"Aerial Tramway","archetype":"tram","seats":60,"path":[[-2347,289],[-1827,962],[-1698,1129],[-1646,1195]],"detachable":true,"rise_m":479,"minutes":2.6,"estimated":true,"seatsEstimated":true},
 {"id":"313466503","name":"Big Easy","archetype":"quad","seats":4,"path":[[261,313],[289,292],[333,259],[389,216],[438,180],[455,167],[481,147]],"rise_m":42,"minutes":5},
 {"id":"313466515","name":"Boulder","archetype":"triple","seats":3,"path":[[1879,-2883],[1863,-2836],[1844,-2777],[1779,-2576],[1745,-2471],[1730,-2426],[1706,-2351],[1691,-2304],[1652,-2180],[1633,-2120],[1611,-2053],[1606,-2040]],"rise_m":132,"minutes":6.5,"estimated":true},
 {"id":"313466519","name":"Canyon Express","archetype":"quad","seats":4,"path":[[-414,1872],[-370,1932],[-321,2004],[-280,2065],[-228,2143],[-171,2226],[-110,2316],[-59,2391],[13,2497],[45,2544],[104,2632],[179,2749],[213,2798],[233,2831]],"detachable":true,"rise_m":309,"minutes":4,"estimated":true},

@@ -1,5 +1,6 @@
 // Report systems that several resorts share. Each one is a part of a source, or
 // a function that makes one. See sources.mjs for the fields.
+import { between, closingTime } from "./hours.mjs";
 import { centimetres, excerpt, onPage, plainText, snowfall } from "./read.mjs";
 
 /** Cell of a table row, counted from one. */
@@ -70,6 +71,7 @@ export function vail(
           ...(Number.isFinite(lift.WaitTimeInMinutes) && {
             wait: lift.WaitTimeInMinutes,
           }),
+          ...between(lift.OpenTime, lift.CloseTime),
         })),
         ...feed.GroomingAreas.filter((part) => here(part.Name))
           .flatMap((part) => part.Trails)
@@ -93,6 +95,18 @@ export function vail(
     },
     ...more,
   };
+}
+
+/** The hours of a Boyne lift. A comment that names other times makes them unsure. */
+function boyneHours({ openTime, closeTime, comment }) {
+  const found = between(openTime, closeTime),
+    // Neither field has a weekday, so any date will do.
+    [stated, other] = [found?.hours, comment].map((text) =>
+      closingTime(text, "2026-01-01"),
+    );
+  return /\d\s*[ap]\.?m/i.test(comment ?? "") && other !== stated
+    ? undefined
+    : found;
 }
 
 /**
@@ -129,6 +143,7 @@ export function boyne(
             kind: "lift",
             name: lift.name,
             open: word(lift.status),
+            ...boyneHours(lift),
           })),
           ...[
             ...(area.freestyleTerrain?.parks?.park ?? []),
@@ -205,9 +220,9 @@ export function forAgents(slug, provider, name, site, more) {
         kind,
         name: row.Name,
         open: word(row.Status),
-        ...(kind === "trail" && {
-          groomed: /^groomed/.test(row["Groom Status"]),
-        }),
+        ...(kind === "trail"
+          ? { groomed: /^groomed/.test(row["Groom Status"]) }
+          : row.Hours && { hours: row.Hours }),
       }));
   return {
     slug,
@@ -236,6 +251,7 @@ export const dashboard = {
       name: ".lift-name",
       open: '[data-lift-status="open"]',
       closed: '[data-lift-status="closed"]',
+      hours: ".lift-hours",
     },
     {
       kind: "trail",
@@ -266,6 +282,7 @@ export const widget = {
     name: ".SnowReport-feature-title",
     status: ".SnowReport-item-status:not(:has(.pti-groomed))",
     groomed: kind === "trail" ? ".pti-groomed" : undefined,
+    hours: kind === "lift" ? ".time-lift" : undefined,
   })),
   snow: { base: "Base Depth", fresh: "(?:Past|Last) 24 Hours" },
   acres: "Open Acres|Acreage Open",
@@ -274,7 +291,11 @@ export const widget = {
 
 export const pgri = {
   groups: [
-    { kind: "lift", name: '[data-title="Lift Name"]' },
+    {
+      kind: "lift",
+      name: '[data-title="Lift Name"]',
+      hours: '[data-title="Hours of Operation"]',
+    },
     {
       kind: "trail",
       name: '[data-title="Run Name"]',

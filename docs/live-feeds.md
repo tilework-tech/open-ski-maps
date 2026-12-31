@@ -1,8 +1,8 @@
 # Live lift and trail status
 
-The status service reports open and closed lifts, trails and terrain parks, park feature counts, lift waits, grooming, open acres and snow depth when the resort supplies them. The answer for a mountain links to the report and gives the time it was checked. A [summary](#summary) counts what is open at every resort, for the explorer's table. The map and the table work without the service. [web/docs.md](../web/docs.md) explains what the website reads.
+The status service reports open and closed lifts, trails and terrain parks, park feature counts, lift waits, lift closing times, grooming, open acres and snow depth when the resort supplies them. The answer for a mountain links to the report and gives the time it was checked. A [summary](#summary) counts what is open at every resort, for the explorer's table. The map and the table work without the service. [web/docs.md](../web/docs.md) explains what the website reads.
 
-[On demand](#on-demand) · [Daily visit](#daily-visit) · [Response](#response) · [Try sources on a computer](#try-sources-on-a-computer) · [Rules for sources](#rules-for-sources) · [Stop reading a resort](#stop-reading-a-resort) · [Add a source](#add-a-source) · [Coverage](#coverage)
+[On demand](#on-demand) · [Daily visit](#daily-visit) · [Response](#response) · [Closing times](#closing-times) · [Try sources on a computer](#try-sources-on-a-computer) · [Rules for sources](#rules-for-sources) · [Stop reading a resort](#stop-reading-a-resort) · [Add a source](#add-a-source) · [Coverage](#coverage)
 
 ## On demand
 
@@ -34,7 +34,7 @@ At 17:00 UTC every day, a schedule starts the same function to read every wired 
   "source": "Example Mountain",
   "sourceUrl": "https://example.com/report",
   "today": {
-    "lifts": { "204726132": { "open": true, "wait_min": 10 } },
+    "lifts": { "204726132": { "open": true, "wait_min": 10, "closes": "16:00" } },
     "closedTrails": ["255900833"],
     "unreportedTrails": ["255901786"],
     "groomedTrails": ["255900834"],
@@ -69,6 +69,7 @@ The function never answers 403 or 404, because the distribution replaces those w
 - **An "Updated" time can be the time of the visit.** Homewood's page prints the current time there, so an old report would always look fresh. Before you use such a time as the report date, fetch the page twice, some minutes apart. If the time follows the clock, leave the source undated.
 - **`groomedTrails`** is missing when the report marks no run as groomed, because many reports leave grooming out. Grooming is separate from opening. Skibowl lists its groomed runs but never says which runs are open, so those runs are in both `groomedTrails` and `unreportedTrails`. The map shows such runs only with Highlight groomed runs or All trail lines on. Alta's `status` can say "Groomed" for a run that has not opened, so only its `open` field counts. Beaver Mountain gives each run one mark and counts groomed runs as open.
 - **`wait_min`** is the wait in minutes that the resort reports. It is there only for an open lift, and only from 0 to 240. Only the pages of Vail Resorts give one. The map never estimates a wait.
+- **`closes`** is the time today when the resort closes the lift, such as `16:00`, in 24-hour time at the resort. It is there only for an open lift, and only when the report gives the hours of that lift. `00:00` to `02:00` are after midnight. History that was saved before this field existed does not have it. [Closing times](#closing-times) lists what counts.
 - **`openAcres` and `totalAcres`** are the resort's own numbers. Many reports give none, and the map and the [summary](#summary) then use an estimate, marked ≈ on the site. Zero open acres beside an open run count as not filled in.
 - **`snow`** is in centimetres. `baseMax_cm` is the upper end of a range. A reported base of zero counts as not reported.
 - **`resortNotes`** quotes at most two short parts of the resort's own words. Always show them with the link to the report.
@@ -119,6 +120,26 @@ Reports stay out of this repository and out of its licenses.
 - **A request never reads a resort.** The function updates `ops-history/summary.json` whenever it reads one, and rebuilds a missing file from today's snapshots. If the daily visit cannot save the summary, it fails and Lambda repeats it, without reading the resorts again.
 - CloudFront keeps the answer as long as that of a mountain. If the summary cannot be read, the answer is 503.
 
+### Closing times
+
+[hours.mjs](../pipeline/live/ops/hours.mjs) reads the hours that a report gives beside a lift. It must understand every word, or the lift has no closing time. A closing time never opens a lift.
+
+| Hours in the report | Closing time |
+| --- | --- |
+| `9:00 AM - 4:00 PM`, `9a-4p`, `08:30 - 15:45`, `8 h 30 à 16 h` | The end of the range |
+| `9a-4p M–F / 8:30a–3p S, Su`, or hours for each weekday | That of the weekday at the resort. None on a day without hours |
+| `9:00am - 4:00pm, 4:00pm - 8:30pm` | The last one, because the lift does not stop in between |
+| `9:30am to 4:00pm`, then `9:00am to 4:00pm, starting February 1` | `16:00`, because both agree |
+| `9:00 - 4:00`, `9:00 AM - 3:30 AM`, `9am -` | None. The hours are unclear, wrong or incomplete |
+| `9:00am - 4:00pm daily, 4:00pm - 8:30pm for night skiing`, `8:30 AM - 10 PM for winter`, `Dec 18 - Jan 2: …`, `Select Days Only` | None. Nobody says that they apply today |
+
+- **Only the hours of the lift itself count.** Hours of the resort, of the ticket window or of "all lifts", and sentences about the day, give no closing time. White Pass counts only for the chairs that it names.
+- **Two sources that disagree give none.** Some Boyne lifts have a comment such as "8AM-3:30PM" beside another `closeTime`.
+- **Planned hours are not a status.** Hoodoo, Mt Seymour, Mt. Spokane and Mt. Ashland write hours in place of "Open", so their lifts have neither. Jackson Hole gives only opening times.
+- **A closing time is a plan.** A report can still say "Open" after it, because some resorts change the status later or not at all.
+
+The shared systems of Vail Resorts, Boyne, Mountain Powder (Alterra), Killington, Mountain Capital, Sun Valley and Snowbasin, the PGRI and SnowReport widgets, and the tables for programs all have hours. So do about twenty reports of single resorts. To add them to a source, give `hours` in a group or return it from `read`. [Tests](../test/closing-times.test.mjs) hold an example of each.
+
 ## Try sources on a computer
 
 ```sh
@@ -138,7 +159,7 @@ A run reads each page once and writes `<slug>.json` for each mountain, and `inde
 
 1. Read only public pages and the files that they load, with a request that names this project. Read robots.txt first.
 2. Never get past a login, a paywall, a key, a CAPTCHA, a firewall or a bot challenge, and never look for another way to the data of a resort that refuses. A refusal is an answer.
-3. Keep the name matched to a map ID, opening and grooming status, lift waits, open and total acres, reported park counts and snow depth. Quote notes only in part, with a link.
+3. Keep the name matched to a map ID, opening and grooming status, lift waits and closing times, open and total acres, reported park counts and snow depth. Quote notes only in part, with a link.
 4. Website terms do not decide whether a source is wired. This is a decision of the project's owner from 29 December 2026. Record what the terms say in the basis, and honor every request to stop.
 5. Record the verdict in [providers.json](../pipeline/live/ops/providers.json). Only providers with the status `wired` are contacted.
 
