@@ -60,19 +60,37 @@
       </header>
       <main class="wrap">
         <div class="heading">
-          <h2>Mountain Explorer</h2>
+          <div class="title">
+            <h2>Mountain Explorer</h2>
+            <p id="live-count" aria-live="polite"></p>
+          </div>
+          <div class="search" id="find" role="search">
+            <i data-symbol="search"></i>
+            <input
+              type="text"
+              role="combobox"
+              aria-label="Search mountains"
+              aria-autocomplete="list"
+              aria-expanded="false"
+              placeholder="Search mountains or states"
+              inputmode="search"
+              enterkeyhint="search"
+              autocomplete="off"
+              autocapitalize="off"
+              autocorrect="off"
+              spellcheck="false"
+            />
+            <button aria-label="Clear search" hidden>×</button>
+            <div id="matches" tabindex="-1" hidden></div>
+          </div>
+          <button id="offline-maps" hidden></button>
           <div class="tabs" role="group" aria-label="View">
             <button id="show-map" aria-pressed="true"><i data-symbol="map"></i>Map</button>
             <button id="show-table" aria-pressed="false"><i data-symbol="table"></i>Table</button>
           </div>
         </div>
-        <div class="scope">
-          <div id="regions" role="group" aria-label="Regions"></div>
-          <div class="counts">
-            <button id="offline-maps" hidden></button>
-            <p id="live-count" aria-live="polite"></p>
-          </div>
-        </div>
+        <div id="regions" role="group" aria-label="Regions"></div>
+        <div id="states" role="group" aria-label="States and provinces" hidden></div>
         <div id="atlas" role="region" aria-label="Regional map" tabindex="0">
           <canvas id="relief" aria-hidden="true"></canvas>
           <svg id="land" aria-hidden="true"><g></g></svg>
@@ -88,10 +106,6 @@
         </div>
         <div id="directory" hidden>
           <div class="filters">
-            <label class="search"
-              ><i data-symbol="search"></i
-              ><input type="search" aria-label="Search mountains" placeholder="Search mountains"
-            /></label>
             <select aria-label="Filter by status">
               <option value="">All statuses</option>
             </select>

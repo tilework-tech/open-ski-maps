@@ -6,7 +6,7 @@ import { MountainRegistry, statuses, type Mountain } from './registry'
 export const feet = (m: Mountain) => m.vertical.toLocaleString('en-US') + ' ft'
 export const badge = (m: Mountain) => `<span class="status ${m.status}">${statuses[m.status]}</span>`
 /** Whether the resort has a live report that the map can read. */
-const feed = ({ liveOps }: Mountain) =>
+export const feed = ({ liveOps }: Mountain) =>
   liveOps ? '<span class="status live">Live data</span>' : '<span class="status">Map only</span>'
 const columns: Record<SortKey, string> = {
   name: 'Mountain',
@@ -50,7 +50,7 @@ function age({ reportedOn, fetchedAt }: OpenCounts) {
   )
 }
 
-/** `today` reads what is open at every resort. A table without it has dashes there. */
+/** `clear` resets the region and the search, which belong to the whole explorer. `today` reads what is open at every resort. A table without it has dashes there. */
 export function directory(
   root: HTMLElement,
   choose: (m: Mountain) => void,
@@ -78,8 +78,7 @@ export function directory(
   }
   const saved = root.querySelector<HTMLInputElement>('#kept')!
   saved.parentElement!.hidden = !keeper
-  const search = root.querySelector('input')!,
-    select = root.querySelector('select')!,
+  const select = root.querySelector('select')!,
     body = root.querySelector('tbody')!
   for (const [value, label] of [
     ['live', 'Live data'],
@@ -141,10 +140,6 @@ export function directory(
       }),
     )
   }
-  search.oninput = () => {
-    filters.q = search.value
-    render()
-  }
   select.onchange = () => {
     filters.liveOps = select.value ? select.value === 'live' : undefined
     render()
@@ -169,13 +164,13 @@ export function directory(
     document.addEventListener('visibilitychange', redraw)
   }
   root.querySelector<HTMLButtonElement>('#empty button')!.onclick = () => {
-    select.value = search.value = ''
+    select.value = ''
     for (const box of root.querySelectorAll<HTMLInputElement>('[type=checkbox]')) box.checked = false
-    Object.assign(filters, { q: '', liveOps: undefined, night: false, glades: false })
+    Object.assign(filters, { liveOps: undefined, night: false, glades: false })
     clear()
   }
-  return (region: string) => {
-    filters.region = region
+  return (region: string, q = '') => {
+    Object.assign(filters, { region, q })
     render()
   }
 }

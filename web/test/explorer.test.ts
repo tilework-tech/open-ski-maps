@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { afterEach, expect, test, vi } from 'vitest'
-import { cluster, selectMountains } from '../src/explorer'
+import { cluster, findMountains, selectMountains } from '../src/explorer'
 import { MountainRegistry, findMountain, regions } from '../src/registry'
 
 test('a tight group breaks into pairs then single mountains as scale increases', () => {
@@ -133,6 +133,47 @@ test('the table finds a mountain by its state or province, with or without accen
   expect(found('wyoming').sort()).toEqual(byRegion.Wyoming.split(' '))
   expect(found('british columbia').sort()).toEqual(byRegion['British Columbia'].split(' '))
   expect(found('val saint-come')).toEqual(['station-touristique-val-saint-come'])
+})
+test.each([
+  ['Mt Baker', 'mt-baker'],
+  ['mount baker', 'mt-baker'],
+  ['mt. baker, wa', 'mt-baker'],
+  ['Mt Tremblant', 'mont-tremblant'],
+  ['Mont Sainte Anne', 'mont-sainte-anne'],
+  ['mont ste-anne', 'mont-sainte-anne'],
+  ['val st come', 'station-touristique-val-saint-come'],
+  ['Mount Saint Louis', 'mount-st-louis-moonstone'],
+  ['Owl’s Head', 'owls-head'],
+  ['owls head', 'owls-head'],
+  ['smugglers notch', 'smugglers-notch'],
+  ['49 degrees', '49-degrees-north'],
+  ['snow bird', 'snowbird'],
+  ['killington vermont', 'killington'],
+  ['Alpine Meadows', 'palisades-tahoe'],
+])('a search for %s finds only %s', (q, slug) => {
+  expect(selectMountains(MountainRegistry, { q }).map((m) => m.slug)).toEqual([slug])
+})
+test('what someone typed comes before what it may stand for', () => {
+  const [baldy] = findMountains(MountainRegistry, 'Mt. Baldy').here
+  expect(baldy.name).toBe('Mt. Baldy')
+  const names = findMountains(MountainRegistry, 'st').here.map((m) => m.name)
+  expect(names).toContain('Mont Ste-Marie')
+  expect(names.indexOf('Stowe')).toBeLessThan(names.indexOf('Mont Ste-Marie'))
+})
+test('a search finds the mountains of a broad region, but only by its own name', () => {
+  const found = (q: string) => selectMountains(MountainRegistry, { q })
+  const newEngland = ['VT', 'NH', 'ME', 'MA', 'CT', 'RI'].flatMap((region) => selectMountains(MountainRegistry, { region }))
+  expect(new Set(found('new england'))).toEqual(new Set(newEngland))
+  expect(found('rockies and southwest').map((m) => m.slug)).toContain('vail')
+  // The start of a name wins over Mid-Atlantic, Midwest, Rockies and Southwest.
+  expect(found('mid').map((m) => m.slug)).toContain('middlebury-snow-bowl')
+  for (const q of ['mid', 'rock', 'south']) expect(found(q).map((m) => m.region), q).not.toContain('CO')
+  expect(found('midwes').map((m) => m.region)).toContain('OH')
+  // Alaska is a state, and also the end of a broad region's name.
+  expect(new Set(found('alaska'))).toEqual(new Set(selectMountains(MountainRegistry, { region: 'AK' })))
+  const west = found('west mountain').map((m) => m.slug)
+  expect(west).toContain('west-mountain')
+  expect(west).not.toContain('crystal-mountain')
 })
 test.each([
   ['burke-mountain', 'burke'],

@@ -37,6 +37,7 @@ test('explorer map in the sandboxed preview makes no request outside its own fil
   })
   await page.goto('https://sandbox.test/')
   const map = page.getByRole('region', { name: 'Regional map' })
+  await page.getByRole('button', { name: 'New England', exact: true }).click()
   await page.getByRole('button', { name: 'Vermont', exact: true }).click()
   await expect(map).toHaveAttribute('aria-busy', 'false')
   const reds = () =>
@@ -50,6 +51,7 @@ test('explorer map in the sandboxed preview makes no request outside its own fil
   await expect(map).toHaveAttribute('aria-busy', 'false')
   // From afar the relief comes with the build.
   await expect.poll(async () => spread(await reds())).toBeGreaterThan(30)
+  await page.getByRole('button', { name: 'New England', exact: true }).click()
   await page.getByRole('button', { name: 'Vermont', exact: true }).click()
   await expect(map).toHaveAttribute('aria-busy', 'false')
   const plus = map.getByLabel('Zoom in')

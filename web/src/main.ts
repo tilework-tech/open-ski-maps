@@ -1,13 +1,15 @@
 import { startAnalytics } from './analytics'
-import { MountainRegistry as mountains, findMountain, openPack, regions, type Mountain } from './registry'
+import { MountainRegistry as mountains, broadRegions, findMountain, inPlace, openPack, regions, type Mountain } from './registry'
 import { atlas } from './atlas'
 import { directory, feet, badge } from './directory'
+import { findMountains, searcher } from './explorer'
 import { icon } from './icons'
 import { createGroup, invitation } from './group'
 import { keepLive, readOpenToday } from './live-ops'
 import { SITE, mountainTitle } from './meta'
 import { disconnected, startOffline } from './offline'
 import { savedMaps } from './saved'
+import { searchBox } from './search'
 import sizes from 'virtual:pack-sizes'
 
 const analytics = startAnalytics({
@@ -71,39 +73,72 @@ function choose(m: Mountain) {
   if (here.includes(m)) navigate('/m/' + m.slug)
   else info(m)
 }
-const focus = atlas(map, choose, changeRegion, keeper)
+const pins = atlas(map, choose, changeRegion, keeper)
 // The sandbox has no network.
 const openToday = sandbox ? undefined : async () => (disconnected() ? undefined : readOpenToday())
-const filter = directory(table, choose, () => changeRegion(''), keeper, openToday)
+const filter = directory(table, choose, resetAll, keeper, openToday)
 if (keeper) savedMaps({ keeper, opener: get('#offline-maps'), dialog, box: get('#details'), find: findMountain, open: choose })
 /** What the engine asks from other sites would only fill the log with errors when there is no connection. */
 const reach: typeof fetch = async (input, init) => {
   if (disconnected() && new URL(String(input), location.href).origin !== location.origin) throw new TypeError('No connection')
   return fetch(input, init)
 }
-let region = ''
-const pills = Object.entries({ '': 'All regions', ...regions }).map(([code, name]) => {
-  const b = document.createElement('button')
-  b.textContent = name
-  if (code === 'NY') b.title = 'Adirondacks & Catskills'
-  b.onclick = () => changeRegion(code)
-  get('#regions').append(b)
-  return { b, code }
+/** What the explorer shows: the code of a state or the name of a broad region, and the search. */
+let region = '',
+  query = ''
+const search = searchBox({
+  root: get('#find'),
+  // The rows of the table are its results.
+  find: (q) => (map.hidden ? undefined : findMountains(mountains, q, region)),
+  change(q) {
+    query = q
+    count()
+    if (map.hidden) filter(region, query)
+    else pins.search(query)
+  },
+  choose,
 })
-function changeRegion(code: string) {
-  region = code
-  for (const pill of pills) {
-    pill.b.setAttribute('aria-pressed', String(code === pill.code))
-    // The regions scroll, sideways on a phone, and a tap on the map can choose one out of sight.
-    if (code === pill.code) {
-      const box = pill.b.parentElement!
-      box.scrollTo(pill.b.offsetLeft - box.offsetLeft - 40, pill.b.offsetTop - box.offsetTop - 48)
-    }
+function count() {
+  const matches = searcher(query),
+    n = live.filter((m) => inPlace(m, region) && matches(m) !== undefined).length
+  get('#live-count').innerHTML = `<i class="dot live"></i><b>${n}</b> live 3D ${n === 1 ? 'map' : 'maps'}`
+}
+function pill(place: string, text: string) {
+  const b = document.createElement('button')
+  b.textContent = text
+  if (!place) b.setAttribute('aria-label', 'All regions')
+  if (place === 'NY') b.title = 'Adirondacks & Catskills'
+  b.onclick = () => changeRegion(place)
+  return { b, place }
+}
+const broad = [pill('', 'All'), ...Object.keys(broadRegions).map((name) => pill(name, name))]
+get('#regions').append(...broad.map(({ b }) => b))
+let states: typeof broad = [],
+  opened = ''
+/** Chooses a state, a broad region or everything, and shows the states around the choice. */
+function changeRegion(place: string) {
+  region = place
+  const around = mountains.find((m) => place && inPlace(m, place))?.broad ?? ''
+  if (around !== opened) {
+    opened = around
+    const codes = broadRegions[around] ?? []
+    // A region that stands alone has the name of its only part.
+    states = codes.some((code) => regions[code] !== around)
+      ? [pill(around, 'All ' + around), ...codes.map((code) => pill(code, regions[code]))]
+      : []
+    get('#states').replaceChildren(...states.map(({ b }) => b))
+    get('#states').hidden = !states.length
   }
-  const count = live.filter((m) => !code || m.region === code).length
-  get('#live-count').innerHTML = `<i class="dot live"></i><b>${count}</b> live 3D ${count === 1 ? 'map' : 'maps'}`
-  if (!map.hidden) focus(code)
-  else filter(code)
+  for (const { b, place } of broad) b.setAttribute('aria-pressed', String(place === around))
+  for (const { b, place } of states) b.setAttribute('aria-pressed', String(place === region))
+  count()
+  search.refresh()
+  if (!map.hidden) pins.focus(region)
+  else filter(region, query)
+}
+function resetAll() {
+  search.reset()
+  changeRegion('')
 }
 changeRegion('')
 for (const view of ['map', 'table']) {
@@ -113,8 +148,12 @@ for (const view of ['map', 'table']) {
     table.hidden = !map.hidden
     get('#show-map').setAttribute('aria-pressed', String(!map.hidden))
     get('#show-table').setAttribute('aria-pressed', String(!table.hidden))
-    if (map.hidden) filter(region)
-    else focus(region, false)
+    search.refresh()
+    if (map.hidden) filter(region, query)
+    else {
+      pins.search(query)
+      pins.focus(region, false)
+    }
   }
 }
 let current: AbortController | undefined
@@ -154,7 +193,7 @@ async function render() {
   window.scrollTo(0, 0)
   if (!viewing) {
     // The counts in the table may have ended while a map was open.
-    if (!table.hidden) filter(region)
+    if (!table.hidden) filter(region, query)
     if (path !== '/' && path !== '/explore') {
       info(mountain)
       dialog.addEventListener(

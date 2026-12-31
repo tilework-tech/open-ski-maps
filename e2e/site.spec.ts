@@ -8,36 +8,39 @@ type Entry = { slug: string; name: string; region: string; status: string; night
 const catalog: Entry[] = JSON.parse(readFileSync('mountains/index.json', 'utf8'))
 const live = catalog.filter((m) => m.status === 'live')
 const regions = [
-  ['Vermont', 'VT'],
-  ['New Hampshire', 'NH'],
-  ['Maine', 'ME'],
-  ['New York', 'NY'],
-  ['Massachusetts', 'MA'],
-  ['Connecticut', 'CT'],
-  ['Rhode Island', 'RI'],
-  ['New Jersey', 'NJ'],
-  ['Pennsylvania', 'PA'],
-  ['Ohio', 'OH'],
-  ['Maryland', 'MD'],
-  ['West Virginia', 'WV'],
-  ['Virginia', 'VA'],
-  ['North Carolina', 'NC'],
-  ['Tennessee', 'TN'],
-  ['California', 'CA'],
-  ['Washington', 'WA'],
-  ['Oregon', 'OR'],
-  ['Alaska', 'AK'],
-  ['Colorado', 'CO'],
-  ['Utah', 'UT'],
-  ['Wyoming', 'WY'],
-  ['Québec', 'QC'],
-  ['Ontario', 'ON'],
-  ['New Brunswick', 'NB'],
-  ['Nova Scotia', 'NS'],
-  ['Prince Edward Island', 'PE'],
-  ['Newfoundland and Labrador', 'NL'],
-  ['Alberta', 'AB'],
-  ['British Columbia', 'BC'],
+  ['Vermont', 'VT', 'New England'],
+  ['New Hampshire', 'NH', 'New England'],
+  ['Maine', 'ME', 'New England'],
+  ['New York', 'NY', 'Mid-Atlantic & South'],
+  ['Massachusetts', 'MA', 'New England'],
+  ['Connecticut', 'CT', 'New England'],
+  ['Rhode Island', 'RI', 'New England'],
+  ['New Jersey', 'NJ', 'Mid-Atlantic & South'],
+  ['Pennsylvania', 'PA', 'Mid-Atlantic & South'],
+  ['Ohio', 'OH', 'Midwest'],
+  ['Maryland', 'MD', 'Mid-Atlantic & South'],
+  ['West Virginia', 'WV', 'Mid-Atlantic & South'],
+  ['Virginia', 'VA', 'Mid-Atlantic & South'],
+  ['North Carolina', 'NC', 'Mid-Atlantic & South'],
+  ['Tennessee', 'TN', 'Mid-Atlantic & South'],
+  ['California', 'CA', 'West Coast & Alaska'],
+  ['Washington', 'WA', 'West Coast & Alaska'],
+  ['Oregon', 'OR', 'West Coast & Alaska'],
+  ['Alaska', 'AK', 'West Coast & Alaska'],
+  ['Colorado', 'CO', 'Rockies & Southwest'],
+  ['Utah', 'UT', 'Rockies & Southwest'],
+  ['Wyoming', 'WY', 'Rockies & Southwest'],
+  ['Montana', 'MT', 'Rockies & Southwest'],
+  ['Idaho', 'ID', 'Rockies & Southwest'],
+  ['Nevada', 'NV', 'West Coast & Alaska'],
+  ['Québec', 'QC', 'Eastern Canada'],
+  ['Ontario', 'ON', 'Eastern Canada'],
+  ['New Brunswick', 'NB', 'Eastern Canada'],
+  ['Nova Scotia', 'NS', 'Eastern Canada'],
+  ['Prince Edward Island', 'PE', 'Eastern Canada'],
+  ['Newfoundland and Labrador', 'NL', 'Eastern Canada'],
+  ['Alberta', 'AB', 'Western Canada'],
+  ['British Columbia', 'BC', 'Western Canada'],
 ] as const
 
 // The weather services answer from here, so that the tests need no network and stay polite.
@@ -126,6 +129,14 @@ async function drawn(page: Page, slug: string) {
   await expect(terrain(page)).toHaveCount(1)
   await expect.poll(() => contexts(page)).toBe(1)
 }
+/** Opens the broad region around a state, unless it is open, and presses the state. */
+async function chooseState(page: Page, name: string) {
+  const [, , broad] = regions.find(([state]) => state === name)!
+  const pill = page.getByRole('group', { name: 'Regions' }).getByRole('button', { name: broad, exact: true })
+  if ((await pill.getAttribute('aria-pressed')) !== 'true') await pill.click()
+  await page.getByRole('button', { name, exact: true }).click()
+}
+const searchOf = (page: Page) => page.getByRole('combobox', { name: 'Search mountains' })
 function packRequests(page: Page) {
   const slugs: string[] = []
   page.on('request', (req) => {
@@ -168,7 +179,7 @@ test('homepage, animated region and cluster zoom, then pin to terrain and back',
   const map = page.getByRole('region', { name: 'Regional map' })
   const scale = map.getByLabel('Map scale')
   const original = await scale.innerText()
-  await page.getByRole('button', { name: 'Vermont', exact: true }).click()
+  await chooseState(page, 'Vermont')
   await expect(map).toHaveAttribute('aria-busy', 'true')
   await settled(page)
   await expect(scale).not.toHaveText(original)
@@ -199,7 +210,7 @@ test('table numeric sorting, search, filters and terrain round-trip', async ({ p
   )
   expect(drops).toHaveLength(live.length)
   expect(drops).toEqual([...drops].sort((a, b) => b - a))
-  const search = page.getByRole('searchbox', { name: 'Search mountains' })
+  const search = searchOf(page)
   for (const [status, reports] of [['Map only', false], ['Live data', true]] as const) {
     await page.getByLabel('Filter by status').selectOption(status)
     await expect(page.locator('tbody tr')).toHaveCount(live.filter((m) => m.liveOps === reports).length)
@@ -433,14 +444,96 @@ test('explorer controls are large enough to tap on a phone', async ({ page, isMo
   expect(await small('nav a, .actions a')).toEqual([])
   await page.goto('/explore')
   await settled(page)
-  expect(await small('nav a, .tabs button, #regions button, .zoom button')).toEqual([])
+  expect(await small('nav a, .tabs button, .search input, #regions button, .zoom button')).toEqual([])
+  await page.getByRole('button', { name: 'Eastern Canada' }).click()
+  expect(await small('#states button')).toEqual([])
+  await searchOf(page).fill('mount')
+  expect(await small('.search button, [role=option]')).toEqual([])
+  await page.getByRole('button', { name: 'Clear search' }).click()
   await page.getByRole('button', { name: 'Table', exact: true }).click()
-  expect(await small('.filters :is([type=search], select), .filters > label, th:nth-child(-n + 2) button')).toEqual([])
+  expect(await small('.filters select, .filters > label, th:nth-child(-n + 2) button')).toEqual([])
   // iOS zooms the page when a field with smaller text gets the focus.
-  for (const field of await page.locator('.filters :is(input[type=search], select)').all())
+  for (const field of await page.locator('.filters select, .search input').all())
     expect(await field.evaluate((node) => parseFloat(getComputedStyle(node).fontSize))).toBeGreaterThanOrEqual(16)
   // The page itself never scrolls sideways.
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0)
+})
+test('explorer regions never clip a name or scroll sideways, and stay in one row on a desktop', async ({ page, isMobile }) => {
+  for (const width of isMobile ? [320, 360, 390, 430] : [768, 1024, 1160, 1280, 1440, 1920]) {
+    await page.setViewportSize({ width, height: 844 })
+    await page.goto('/explore')
+    await settled(page)
+    // The development server cannot save maps, so the button that takes up room on the site is shown here.
+    await page.locator('#offline-maps').evaluate((button) => {
+      button.hidden = false
+      button.append('Offline maps 12')
+    })
+    expect((await page.locator('.search').boundingBox())!.width, `search at ${width}`).toBeGreaterThan(220)
+    const rows = (id: string) =>
+      page.locator(id).evaluate((box) => {
+        const outer = box.getBoundingClientRect()
+        const buttons = [...box.querySelectorAll('button')].map((node) => ({ node, at: node.getBoundingClientRect() }))
+        return {
+          count: buttons.length,
+          rows: new Set(buttons.map(({ at }) => Math.round(at.top))).size,
+          cut: buttons
+            .filter(
+              ({ node, at }) =>
+                node.scrollWidth > node.clientWidth + 1 ||
+                at.left < outer.left - 1 ||
+                at.right > Math.min(outer.right, innerWidth) + 1 ||
+                at.bottom > outer.bottom + 1,
+            )
+            .map(({ node }) => node.textContent),
+        }
+      })
+    for (const broad of new Set(regions.map(([, , broad]) => broad))) {
+      await page.getByRole('group', { name: 'Regions' }).getByRole('button', { name: broad, exact: true }).click()
+      const [first, second] = [await rows('#regions'), await rows('#states')]
+      expect([...first.cut, ...second.cut], `${broad} at ${width}`).toEqual([])
+      expect(first.rows, `${broad} at ${width}`).toBe(width > 1130 ? 1 : Math.ceil(first.count / 4))
+      if (width >= 1280) expect(second.rows, `${broad} at ${width}`).toBe(1)
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0)
+    }
+  }
+})
+test('explorer search narrows the map, lists results over it, and opens a mountain', async ({ page }) => {
+  await page.goto('/explore')
+  await settled(page)
+  const search = searchOf(page),
+    options = page.getByRole('option')
+  await search.fill('Mt Baker')
+  await expect(options).toHaveCount(1)
+  await expect(options).toContainText(/Mt\. Baker\s*Washington/)
+  await expect(page.locator('#pins button')).toHaveCount(1)
+  await search.press('Escape')
+  await expect(search).toHaveValue('')
+  await expect(options).toHaveCount(0)
+  await search.fill('Quebec')
+  await expect(options).toHaveCount(8)
+  // The list lies over the map, inside the page.
+  const seen = await options.evaluateAll((nodes) =>
+    nodes.filter((node) => {
+      node.scrollIntoView({ block: 'nearest' })
+      const { left, top, width, height } = node.getBoundingClientRect()
+      return left >= 0 && left + width <= innerWidth && node.contains(document.elementFromPoint(left + width / 2, top + height / 2))
+    }).length,
+  )
+  expect(seen).toBe(8)
+  // The same search goes on in the table.
+  await page.getByRole('button', { name: 'Table', exact: true }).click()
+  await expect(page.locator('tbody tr')).toHaveCount(live.filter((m) => m.region === 'QC').length)
+  await page.getByRole('button', { name: 'Map', exact: true }).click()
+  await search.fill('Mont Sainte Anne')
+  await search.press('Enter')
+  await drawn(page, 'mont-sainte-anne')
+  await page.goBack()
+  await expect(search).toHaveValue('Mont Sainte Anne')
+  await search.fill('saskadena')
+  // A finger or a mouse, whichever the device has.
+  if (test.info().project.name === 'mobile') await options.first().tap()
+  else await options.first().click()
+  await drawn(page, 'saskadena-six')
 })
 test('direct links that fail to load say so and leave a way to try again', async ({ page }) => {
   let fail = () => {}
@@ -464,7 +557,7 @@ test('a region polygon changes the table scope and filters are reversible', asyn
   await page.goto('/explore')
   await expect(page.getByLabel('Map scale')).toHaveText(/mi$/)
   // On a phone the pins cover the small states until the map is closer.
-  await page.getByRole('button', { name: 'New Hampshire', exact: true }).click()
+  await chooseState(page, 'New Hampshire')
   await settled(page)
   const polygon = page.locator('path[data-region="ME"]')
   const hit = await polygon.evaluate((path) => {
@@ -543,7 +636,7 @@ test('explorer map stays usable when the terrain service is down, and does not h
     return route.abort()
   })
   await page.goto('/explore')
-  await page.getByRole('button', { name: 'Vermont', exact: true }).click()
+  await chooseState(page, 'Vermont')
   const pin = await pinFor(page, 'Killington')
   await expect.poll(() => asked.length).toBeGreaterThan(0)
   await page.waitForTimeout(2500)
@@ -563,7 +656,7 @@ test('explorer map gets its detail back by itself after an outage', async ({ pag
     return route.abort()
   })
   await page.goto('/explore')
-  await page.getByRole('button', { name: 'Vermont', exact: true }).click()
+  await chooseState(page, 'Vermont')
   await expect.poll(() => refused).toBeGreaterThan(0)
   await expect(page.locator('#relief')).toHaveAttribute('data-loading', 'false')
   expect(tileCalls.get(page)).toEqual([])
@@ -581,7 +674,7 @@ test('explorer map finishes tiles that it left behind and came back to', async (
   })
   await page.goto('/explore')
   const show = async (region: string) => {
-    await page.getByRole('button', { name: region, exact: true }).click()
+    await chooseState(page, region)
     await settled(page)
     await page.waitForTimeout(150)
   }
@@ -630,7 +723,7 @@ test('explorer map fits, names and filters mountains from coast to coast', async
   await settled(page)
   const map = page.getByRole('region', { name: 'Regional map' })
   for (const [name, code, state] of [...west, ...real]) {
-    await page.getByRole('button', { name: state, exact: true }).click()
+    await chooseState(page, state)
     await settled(page)
     // A mountain close to others stands in their cluster, whose label names it.
     await expect(map.getByRole('button', { name: new RegExp('\\b' + name) })).toBeVisible()
@@ -680,11 +773,11 @@ test('every region zooms until each of its live pins stands alone, without fetch
   await page.goto('/explore')
   const map = page.getByRole('region', { name: 'Regional map' })
   for (const [area, code] of regions) {
-    await page.getByRole('button', { name: area, exact: true }).click()
+    await chooseState(page, area)
     const count = live.filter((m) => m.region === code).length
     await expect(page.locator('#live-count')).toHaveText(`${count} live 3D ${count === 1 ? 'map' : 'maps'}`)
     for (const { name } of live.filter((m) => m.region === code)) {
-      await page.getByRole('button', { name: area, exact: true }).click()
+      await chooseState(page, area)
       await pinFor(page, name)
       await map.getByLabel('Fit all mountains').click()
       await settled(page)
@@ -716,7 +809,7 @@ test('every live mountain has a pin on the map of all regions, and a row that se
   for (const m of live) expect(names).toContain(m.name)
   await page.getByRole('button', { name: 'Table', exact: true }).click()
   for (const m of live) {
-    await page.getByRole('searchbox', { name: 'Search mountains' }).fill(m.name)
+    await searchOf(page).fill(m.name)
     await expect(page.getByRole('row').filter({ has: page.getByRole('button', { name: m.name, exact: true }) })).toHaveCount(1)
     expect(await page.locator('tbody tr').count(), m.name).toBeLessThan(5)
   }
