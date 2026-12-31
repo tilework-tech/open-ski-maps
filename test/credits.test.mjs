@@ -37,6 +37,7 @@ test("every map credits its street map, forest and weather sources with a link",
 test("the Interior maps credit the provincial lidar they use", () => {
   for (const slug of [
     "panorama",
+    "fairmont-hot-springs",
     "fernie",
     "silver-star",
     "big-white",
@@ -50,7 +51,7 @@ test("the Interior maps credit the provincial lidar they use", () => {
   }
 });
 test("US maps credit USGS, and Canadian maps credit Canada or Québec instead", () => {
-  assert.equal(canadian.length, 171);
+  assert.equal(canadian.length, 174);
   for (const m of mountains)
     if (m.country === "US") assert.match(text(m), /USGS/, m.slug);
     else {

@@ -1,0 +1,270 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "fairmont-hot-springs-british-columbia",
+  "slug": "fairmont-hot-springs",
+  "name": "Fairmont Hot Springs",
+  "region": "Columbia Valley",
+  "state": "British Columbia",
+  "country": "CA",
+  "website": "https://www.fairmonthotsprings.com/fairmont-hot-springs-ski-area",
+  "center": [
+    50.336,
+    -115.8271
+  ],
+  "bounds": [
+    -115.86924,
+    50.30903,
+    -115.78496,
+    50.36297
+  ],
+  "timezone": "America/Edmonton",
+  "projection": {
+    "origin": [
+      50.336,
+      -115.8271
+    ],
+    "metersPerDegree": [
+      111236.6,
+      71194.8
+    ]
+  },
+  "radius_m": 3000,
+  "elevation": {
+    "summit_m": 1476,
+    "base_m": 1035
+  },
+  "stats": {
+    "lifts": 3,
+    "trails": 25,
+    "vertical_m": 441,
+    "trailLength_km": 13.1,
+    "easy": 10,
+    "intermediate": 6,
+    "advanced": 6,
+    "expert": 0,
+    "glades": 0,
+    "lit": 0,
+    "longestRun_m": 2245
+  },
+  "nightSkiing": {
+    "available": false,
+    "source": "https://www.fairmonthotsprings.com/fairmont-hot-springs-ski-area"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 601,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 1536,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 0.9666
+    },
+    "navigation": {
+      "file": "navigation.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2
+    }
+  },
+  "areas": [
+    {
+      "name": "Lodge",
+      "point": [
+        91,
+        -325
+      ]
+    },
+    {
+      "name": "Sundance Triple Chair",
+      "point": [
+        896,
+        40
+      ]
+    },
+    {
+      "name": "Happy Trails Platter",
+      "point": [
+        554,
+        -581
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Fairmont Hot Springs",
+      "icon": "peak",
+      "target": [
+        357,
+        -102
+      ],
+      "elevation_m": 1308,
+      "eye": [
+        -2410,
+        750,
+        -224
+      ],
+      "width_m": 1680
+    },
+    {
+      "name": "Lodge",
+      "icon": "camera",
+      "target": [
+        270,
+        -308
+      ],
+      "eye": [
+        -1145,
+        520,
+        -106
+      ],
+      "labels": [
+        "1126753911",
+        "258194983",
+        "258194984",
+        "258194985"
+      ],
+      "readout": [
+        91,
+        -325
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        800,
+        -800
+      ],
+      "eye": [
+        -1498,
+        900,
+        -82
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        1,
+        -1
+      ],
+      "eye": [
+        0,
+        2801,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 1820
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        50.33564,
+        -115.81451
+      ],
+      "elevation_m": 1476
+    },
+    "base": {
+      "coordinates": [
+        50.33201,
+        -115.83969
+      ],
+      "elevation_m": 1035
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Lidar from NRCan HRDEM. Contains information licensed under the Open Government Licence – Canada",
+      "url": "https://open.canada.ca/data/dataset/957782bf-847c-4644-a757-e383c0057995",
+      "license": "OGL-Canada-2.0"
+    },
+    {
+      "text": "Lidar from LidarBC. Contains information licensed under the Open Government Licence – British Columbia",
+      "url": "https://lidar.gov.bc.ca/",
+      "license": "OGL-BC-2.0"
+    },
+    {
+      "text": "Ground from NRCan MRDEM-30. Contains information licensed under the Open Government Licence – Canada",
+      "url": "https://open.canada.ca/data/en/dataset/18752265-bda3-498c-a4ba-9dfe68cb98da",
+      "license": "OGL-Canada-2.0"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS · Canadian terrain contains information licensed under the Open Government Licence – Canada",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "OGL-Canada-2.0"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimates. Data Source: Environment and Climate Change Canada and NAV CANADA",
+      "url": "https://eccc-msc.github.io/open-data/en/licence/",
+      "license": "ECCC Data Services End-use Licence"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-31T08:52:12.884Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-31T08:01:36Z",
+    "elevation": [
+      "BC-BC_East_Kootenay_UTM11_2015-1m 47%",
+      "bc_082j031_xli1m_utm11_2018 49%",
+      "bc_082j031_xli1m_utm11_2015 0%",
+      "bc_082j032_xli1m_utm11_2015 0%",
+      "NRCan MRDEM 30 m 3%"
+    ],
+    "warnings": [
+      "1 m lidar covers 97% of the map, so some cliff flags are missing"
+    ]
+  },
+  "backcountry": {
+    "available": true,
+    "because": [
+      "a continuous slope of 975 m and 334 ha off the runs"
+    ]
+  },
+  "files": {
+    "weather": "weather.json",
+    "navigation": "navigation.json"
+  }
+}

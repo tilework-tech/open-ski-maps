@@ -1,0 +1,33 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Birch Hill Ski and Snowboard Area",
+  "slug": "birch-hill",
+  "region": "Fort Wainwright",
+  "state": "Alaska",
+  "country": "US",
+  "center": [
+    64.8612,
+    -147.626
+  ],
+  "website": "https://wainwright.armymwr.com/programs/birch-hill-ski-snowboard-area",
+  "timezone": "America/Anchorage",
+  "navigation": false,
+  "reviewedRoutesOnly": true,
+  "usgsSurveys": [
+    {
+      "survey": "AK_Fairbanks_NSB_Lidar_2017_B17/AK_FairbanksNSB_QL1_2017",
+      "heights": "feet"
+    }
+  ],
+  "lifts": {
+    "933399436": null,
+    "922721931": {
+      "name": "Magic Carpet"
+    }
+  },
+  "lodges": {
+    "922721944": {
+      "name": "Birch Hill Lodge"
+    }
+  }
+}

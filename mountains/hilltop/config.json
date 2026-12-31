@@ -1,0 +1,47 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Hilltop Ski Area",
+  "slug": "hilltop",
+  "region": "Anchorage",
+  "state": "Alaska",
+  "country": "US",
+  "center": [
+    61.141,
+    -149.739
+  ],
+  "website": "https://www.hilltopskiarea.org/",
+  "timezone": "America/Anchorage",
+  "liftAccessOnly": true,
+  "usgsSurveys": [
+    "Anchorage_Lidar/AK_Anchorage_2015"
+  ],
+  "weather": {
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/AER/146,233/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/PAMR/observations?limit=240",
+      "label": "NWS AER and Merrill Field"
+    }
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "https://www.hilltopskiarea.org/hours-and-location"
+  },
+  "lifts": {
+    "257385495": {
+      "surface": "platter"
+    }
+  },
+  "trails": {
+    "938218285": {
+      "park": true
+    },
+    "938218289": {
+      "park": true
+    }
+  },
+  "lodges": {
+    "64625019": {
+      "name": "Base Lodge"
+    }
+  }
+}

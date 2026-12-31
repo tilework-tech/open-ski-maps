@@ -1,0 +1,22 @@
+[
+  {
+    "id": "mount-sima-uphill",
+    "targetType": "lift",
+    "targetId": "257991366",
+    "title": "Uphill nights",
+    "body": "Uphill travel is allowed on set evenings only, on the marked track beside Hailey's, with a pass or ticket. The way down is Hailey's or Pokey.",
+    "category": "access",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-31T08:30:00Z"
+  },
+  {
+    "id": "mount-sima-t-bar",
+    "targetType": "lift",
+    "targetId": "257991367",
+    "title": "T-bar",
+    "body": "The T-bar stood still from 2013. It returned in November 2026 for race training before the season. The resort's lift list does not include it, so ask whether it is open to the public.",
+    "category": "tip",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-31T08:30:00Z"
+  }
+]

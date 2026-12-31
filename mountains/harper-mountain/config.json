@@ -1,0 +1,23 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Harper Mountain",
+  "slug": "harper-mountain",
+  "region": "Kamloops",
+  "state": "British Columbia",
+  "country": "CA",
+  "center": [
+    50.7222,
+    -120.1319
+  ],
+  "website": "https://harpermountain.com/",
+  "timezone": "America/Vancouver",
+  "liftAccessOnly": true,
+  "lifts": {
+    "1100753271": null
+  },
+  "trails": {
+    "374408615": {
+      "name": "Bush Whacker"
+    }
+  }
+}

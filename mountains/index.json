@@ -11153,5 +11153,157 @@
     "night": true,
     "source": "https://sapphirevalleyresorts.com/amenities/ski-sapphire-valley/",
     "liveOps": false
+  },
+  {
+    "slug": "mount-eyak",
+    "name": "Mount Eyak Ski Area",
+    "state": "AK",
+    "region": "AK",
+    "center": [
+      -145.7406,
+      60.5521
+    ],
+    "status": "live",
+    "vertical": 843,
+    "trails": 15,
+    "lifts": 2,
+    "glades": true,
+    "backcountry": true,
+    "night": false,
+    "source": "https://www.mteyak.org/",
+    "liveOps": false
+  },
+  {
+    "slug": "birch-hill",
+    "name": "Birch Hill Ski and Snowboard Area",
+    "state": "AK",
+    "region": "AK",
+    "center": [
+      -147.6267,
+      64.8616
+    ],
+    "status": "live",
+    "vertical": 541,
+    "trails": 15,
+    "lifts": 2,
+    "glades": false,
+    "backcountry": false,
+    "night": true,
+    "source": "https://wainwright.armymwr.com/programs/birch-hill-ski-snowboard-area",
+    "liveOps": false
+  },
+  {
+    "slug": "hilltop",
+    "name": "Hilltop Ski Area",
+    "state": "AK",
+    "region": "AK",
+    "center": [
+      -149.738,
+      61.1409
+    ],
+    "status": "live",
+    "vertical": 295,
+    "trails": 14,
+    "lifts": 2,
+    "glades": false,
+    "backcountry": false,
+    "night": true,
+    "source": "https://www.hilltopskiarea.org/",
+    "liveOps": false
+  },
+  {
+    "slug": "skeetawk",
+    "name": "Skeetawk",
+    "state": "AK",
+    "region": "AK",
+    "center": [
+      -149.2378,
+      61.7434
+    ],
+    "status": "live",
+    "vertical": 285,
+    "trails": 12,
+    "lifts": 1,
+    "glades": false,
+    "backcountry": false,
+    "night": true,
+    "source": "https://skeetawk.com/",
+    "liveOps": false
+  },
+  {
+    "slug": "hillberg",
+    "name": "Hillberg Ski Area",
+    "state": "AK",
+    "region": "AK",
+    "center": [
+      -149.817,
+      61.2737
+    ],
+    "status": "live",
+    "vertical": 236,
+    "trails": 18,
+    "lifts": 2,
+    "glades": false,
+    "backcountry": false,
+    "night": true,
+    "source": "https://www.jberlife.com/hillberg/",
+    "liveOps": false
+  },
+  {
+    "slug": "harper-mountain",
+    "name": "Harper Mountain",
+    "state": "BC",
+    "region": "BC",
+    "center": [
+      -120.1327,
+      50.7222
+    ],
+    "status": "live",
+    "vertical": 1309,
+    "trails": 21,
+    "lifts": 3,
+    "glades": true,
+    "backcountry": true,
+    "night": true,
+    "source": "https://harpermountain.com/",
+    "liveOps": false
+  },
+  {
+    "slug": "fairmont-hot-springs",
+    "name": "Fairmont Hot Springs",
+    "state": "BC",
+    "region": "BC",
+    "center": [
+      -115.8271,
+      50.336
+    ],
+    "status": "live",
+    "vertical": 1447,
+    "trails": 25,
+    "lifts": 3,
+    "glades": true,
+    "backcountry": true,
+    "night": false,
+    "source": "https://www.fairmonthotsprings.com/fairmont-hot-springs-ski-area",
+    "liveOps": false
+  },
+  {
+    "slug": "mount-sima",
+    "name": "Mount Sima",
+    "state": "YT",
+    "region": "YT",
+    "center": [
+      -135.0567,
+      60.6081
+    ],
+    "status": "live",
+    "vertical": 1037,
+    "trails": 18,
+    "lifts": 3,
+    "glades": true,
+    "backcountry": false,
+    "night": false,
+    "source": "https://mountsima.com/",
+    "liveOps": false
   }
 ]

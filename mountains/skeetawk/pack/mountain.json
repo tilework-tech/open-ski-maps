@@ -1,0 +1,246 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "skeetawk-alaska",
+  "slug": "skeetawk",
+  "name": "Skeetawk",
+  "region": "Hatcher Pass",
+  "state": "Alaska",
+  "country": "US",
+  "website": "https://skeetawk.com/",
+  "center": [
+    61.7434,
+    -149.2378
+  ],
+  "bounds": [
+    -149.29458,
+    61.71648,
+    -149.18102,
+    61.77032
+  ],
+  "timezone": "America/Anchorage",
+  "projection": {
+    "origin": [
+      61.7434,
+      -149.2378
+    ],
+    "metersPerDegree": [
+      111441.8,
+      52838.3
+    ]
+  },
+  "radius_m": 3000,
+  "elevation": {
+    "summit_m": 531,
+    "base_m": 444
+  },
+  "stats": {
+    "lifts": 1,
+    "trails": 12,
+    "vertical_m": 87,
+    "trailLength_km": 3.1,
+    "easy": 3,
+    "intermediate": 5,
+    "advanced": 4,
+    "expert": 0,
+    "glades": 0,
+    "lit": 0,
+    "longestRun_m": 733
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "https://skeetawk.com/hours-events"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 601,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 1536,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 0.9649
+    }
+  },
+  "areas": [
+    {
+      "name": "Yurt",
+      "point": [
+        215,
+        43
+      ]
+    },
+    {
+      "name": "Lift 1",
+      "point": [
+        -185,
+        118
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Skeetawk",
+      "icon": "peak",
+      "target": [
+        20,
+        40
+      ],
+      "elevation_m": 498,
+      "eye": [
+        1475,
+        465,
+        -272
+      ],
+      "width_m": 1680
+    },
+    {
+      "name": "Yurt",
+      "icon": "camera",
+      "target": [
+        38,
+        76
+      ],
+      "eye": [
+        1131,
+        520,
+        -208
+      ],
+      "labels": [
+        "1023086865",
+        "881053565"
+      ],
+      "readout": [
+        215,
+        43
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        400,
+        200
+      ],
+      "eye": [
+        -1388,
+        900,
+        -569
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        0,
+        -6
+      ],
+      "eye": [
+        0,
+        2801,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 1820
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        61.74234,
+        -149.2413
+      ],
+      "elevation_m": 531
+    },
+    "base": {
+      "coordinates": [
+        61.74295,
+        -149.23432
+      ],
+      "elevation_m": 444
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/AER/154,256/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/PAAQ/observations?limit=240",
+      "label": "NWS AER and Palmer airport"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS · USGS 3DEP, GMTED2010 and SRTM",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "Public domain (USGS)"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS AER and Palmer airport",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-31T08:52:05.954Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-31T08:02:36Z",
+    "elevation": [
+      "AK_MatSuBorough_B2_2019 96%",
+      "USGS 1/3 arc-second 3%",
+      "Terrain Tiles 0%"
+    ],
+    "warnings": [
+      "The weather service did not answer: Cannot read properties of undefined (reading 'id')",
+      "1 m lidar covers 96% of the map, so some cliff flags are missing"
+    ]
+  },
+  "backcountry": {
+    "available": false,
+    "because": []
+  },
+  "files": {
+    "weather": "weather.json"
+  }
+}

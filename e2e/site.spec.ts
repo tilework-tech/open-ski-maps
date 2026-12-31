@@ -54,6 +54,7 @@ const regions = [
   ['Saskatchewan', 'SK', 'Western Canada'],
   ['Alberta', 'AB', 'Western Canada'],
   ['British Columbia', 'BC', 'Western Canada'],
+  ['Yukon', 'YT', 'Western Canada'],
 ] as const
 
 // The weather services answer from here, so that the tests need no network and stay polite.

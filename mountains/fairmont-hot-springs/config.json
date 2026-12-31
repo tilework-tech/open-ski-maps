@@ -1,0 +1,34 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Fairmont Hot Springs",
+  "slug": "fairmont-hot-springs",
+  "region": "Columbia Valley",
+  "state": "British Columbia",
+  "country": "CA",
+  "center": [
+    50.3376,
+    -115.8207
+  ],
+  "website": "https://www.fairmonthotsprings.com/fairmont-hot-springs-ski-area",
+  "timezone": "America/Edmonton",
+  "liftAccessOnly": true,
+  "nightSkiing": {
+    "available": false,
+    "source": "https://www.fairmonthotsprings.com/fairmont-hot-springs-ski-area"
+  },
+  "trails": {
+    "305921463": {
+      "name": "Terrain Park",
+      "outOfService": "Terrain parks tentatively closed for the 2026-27 season"
+    },
+    "305921473": {
+      "lit": false
+    },
+    "1126753908": {
+      "outOfService": "Terrain parks tentatively closed for the 2026-27 season"
+    },
+    "1126753909": {
+      "outOfService": "Terrain parks tentatively closed for the 2026-27 season"
+    }
+  }
+}

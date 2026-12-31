@@ -1,0 +1,8 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"64625741","name":"The Triple","archetype":"triple","seats":3,"path":[[-307,-6],[-280,-4],[-223,2],[-180,6],[-130,10],[-79,15],[-21,20],[51,27],[118,33],[175,39],[246,45],[275,48],[321,52]],"rise_m":89,"minutes":4.6,"estimated":true},
+{"id":"257385495","name":"The Platter","archetype":"surface","seats":1,"path":[[-55,-162],[263,-81]],"surface":"platter","rise_m":44,"minutes":2.4,"estimated":true}
+]
+}

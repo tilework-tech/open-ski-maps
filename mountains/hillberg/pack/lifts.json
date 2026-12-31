@@ -1,0 +1,8 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"993089082","name":"Hillberg Chairlift","archetype":"double","seats":2,"path":[[-177,-120],[-122,-60],[-89,-26],[-49,18],[10,81],[45,119],[58,133],[74,150]],"rise_m":65,"minutes":2.7,"estimated":true},
+{"id":"993089083","name":"T-Bar","archetype":"surface","seats":2,"path":[[-144,-217],[-93,-204],[-32,-189],[32,-173],[144,-145],[189,-134]],"surface":"t-bar","rise_m":60,"minutes":2.5,"estimated":true}
+]
+}
