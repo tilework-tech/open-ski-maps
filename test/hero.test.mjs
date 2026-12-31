@@ -154,9 +154,9 @@ test("detailed riders are the closest visible carvers, with snow spray and both 
 test("a close orbit swaps detailed trees even at constant range", () => {
   const grove = forest(
     arrange([
-      [200, 0, 0, 30],
-      [250, 0, 0, 40],
-      [-200, 0, 0, 35],
+      [650, 0, 0, 30],
+      [700, 0, 0, 40],
+      [-650, 0, 0, 35],
     ]),
     { getExtension: () => null },
   );
@@ -164,8 +164,8 @@ test("a close orbit swaps detailed trees even at constant range", () => {
     grove.thin(new T.Vector3(x, 25, 0), new T.Vector3());
     return grove.hero?.visible ? grove.hero.geometry.instanceCount : 0;
   };
-  assert.equal(count(200), 2);
-  assert.equal(count(-200), 1);
+  assert.equal(count(650), 2);
+  assert.equal(count(-650), 1);
   assert.equal(count(3500), 0);
 });
 

@@ -86,53 +86,98 @@ export function forest({ places, rows, blocks }, gl) {
           0,
           1,
         );
-  // A 225 m disk meets at most 26 by 26 of the 19 m planting cells.
-  const detail = boughs(),
-    slots = 26 ** 2;
-  const ids = new T.InstancedBufferAttribute(
-    new Float32Array(4 * slots),
-    4,
-  ).setUsage(T.DynamicDrawUsage);
-  detail.setAttribute("first", ids);
-  detail.setAttribute(
-    "stand",
-    new T.InstancedBufferAttribute(
-      new Float32Array([0, 0, 0, -1]),
-      4,
-      false,
-      slots,
-    ),
-  );
+  const slots = 4000,
+    detail = boughs(slots),
+    ids = detail.attributes.first;
   const hero = new T.Mesh(detail);
   hero.name = "Snow boughs";
   hero.visible = false;
   hero.frustumCulled = false;
   hero.castShadow = hero.receiveShadow = true;
-  const center = { value: new T.Vector4(0, 0, 0, 0) };
-  function select(eye) {
-    const { value: c } = center;
-    if (c.w && Math.hypot(eye.x - c.x, eye.y - c.y, eye.z - c.z) < 5) return;
+
+  const frustum = new T.Frustum(),
+    projection = new T.Matrix4(),
+    crown = new T.Sphere();
+  const candidates = [],
+    masked = new Set();
+  let revision = 0;
+  function select(eye, focus, range, camera) {
+    if (range >= 2000 && !detail.instanceCount) return;
+    // Keep the foreground as well as the inspected slope. Shrink the focus
+    // patch gradually as we back away, even when the eye is high above it.
+    const near = 750 * T.MathUtils.clamp((2000 - range) / 700, 0, 1),
+      patch = 500 * T.MathUtils.clamp((1400 - range) / 500, 0, 1);
+    if (camera)
+      frustum.setFromProjectionMatrix(
+        projection.multiplyMatrices(
+          camera.projectionMatrix,
+          camera.matrixWorldInverse,
+        ),
+      );
     let n = 0;
-    for (const { first, stand, radius, trees } of blocks) {
+    for (const { geometry, userData } of group.children) {
+      const bounds = geometry.boundingSphere;
       if (
-        Math.hypot(eye.x - stand[0], eye.y - stand[1], eye.z - stand[2]) >
-        radius + 225
+        (!near || bounds.distanceToPoint(eye) > near) &&
+        (!patch || bounds.distanceToPoint(focus) > patch)
       )
         continue;
-      for (let j = 0; j < trees; j++) {
-        const id = first[0] + j,
+      const first = geometry.attributes.first;
+      for (let j = 0; j < userData.trees; j++) {
+        const id = first.getX(0) + j,
           i = id * 4;
-        if (
-          (places[i] - eye.x) ** 2 +
-            (places[i + 1] - eye.y) ** 2 +
-            (places[i + 2] - eye.z) ** 2 >
-          225 ** 2
-        )
-          continue;
-        ids.setXYZW(n++, id, j, Math.cos(j * TURN), Math.sin(j * TURN));
+        crown.center.fromArray(places, i);
+        const score = Math.min(
+          near ? crown.center.distanceToSquared(eye) / (near * near) : Infinity,
+          patch
+            ? crown.center.distanceToSquared(focus) / (patch * patch)
+            : Infinity,
+        );
+        // Vary the cutoff by tree ID to avoid a visible ring.
+        if (score > 1 - ((id * 73) % 256) / 1024) continue;
+        const size = places[i + 3];
+        crown.center.y += size * 0.5;
+        crown.radius = size * 0.65 + 5;
+        if (camera && !frustum.intersectsSphere(crown)) continue;
+        const pick = (candidates[n++] ??= {});
+        pick.first = first;
+        pick.j = j;
+        pick.score = score;
       }
     }
-    c.set(...eye, n ? 225 : 0);
+    if (n > slots) {
+      candidates.length = n;
+      candidates.sort((a, b) => a.score - b.score);
+      n = slots;
+    }
+    // One bit per cone in its 16-tree cluster. Only blocks that gained
+    // or lost boughs need to send their small instance buffers again.
+    let changed = n !== detail.instanceCount;
+    for (let k = 0; k < n && !changed; k++) {
+      const { first, j } = candidates[k];
+      changed = ids.getX(k) !== first.getX(0) + j;
+    }
+    if (!changed) return;
+    revision++;
+    for (const first of masked) {
+      for (let k = 0; k < first.count; k++) first.setY(k, 0);
+      first.needsUpdate = true;
+    }
+    masked.clear();
+    for (let k = 0; k < n; k++) {
+      const { first, j } = candidates[k],
+        cluster = Math.floor(j / CLUSTER);
+      first.setY(cluster, first.getY(cluster) | (1 << (j % CLUSTER)));
+      masked.add(first);
+      ids.setXYZW(
+        k,
+        first.getX(0) + j,
+        j,
+        Math.cos(j * TURN),
+        Math.sin(j * TURN),
+      );
+    }
+    for (const first of masked) first.needsUpdate = true;
     detail.instanceCount = n;
     hero.visible = n > 0;
     if (n) {
@@ -145,7 +190,6 @@ export function forest({ places, rows, blocks }, gl) {
   function place(shader) {
     shader.uniforms.treePlaces = { value: texture };
     shader.uniforms.treeView = view;
-    shader.uniforms.treeCenter = center;
     let code = swap(
       shader.vertexShader,
       "void main() {",
@@ -157,7 +201,7 @@ export function forest({ places, rows, blocks }, gl) {
  float shown=floor(stand.w*(1.-.61*clamp((length(vec4(stand.xyz-treeView.xyz,treeView.w))-4800.)/2600.,0.,1.)));
  bool detailed=stand.w<0.;
  if(detailed)turn=first.zw;
- else if(first.y+member.x>=shown || (treeCenter.w>0. && distance(treeCenter.xyz,spot.xyz)<=treeCenter.w))spot.w=0.;
+ else if(float(gl_InstanceID*${CLUSTER})+member.x>=shown || (int(first.y) & (1 << int(member.x))) != 0)spot.w=0.;
  `,
     );
     code = swap(
@@ -188,7 +232,7 @@ export function forest({ places, rows, blocks }, gl) {
  `,
     );
     shader.vertexShader =
-      "uniform highp sampler2D treePlaces;\nuniform vec4 treeView,treeCenter;\nattribute vec4 first;\nattribute vec4 stand;\nattribute vec3 member;\n" +
+      "uniform highp sampler2D treePlaces;\nuniform vec4 treeView;\nattribute vec4 first;\nattribute vec4 stand;\nattribute vec3 member;\n" +
       code;
   }
   // Vertices shared between sides also break the shadow offset, which three.js
@@ -229,7 +273,10 @@ export function forest({ places, rows, blocks }, gl) {
     g.setIndex(tree.index);
     for (const name of ["position", "normal", "member"])
       g.setAttribute(name, tree.attributes[name]);
-    g.setAttribute("first", new T.InstancedBufferAttribute(first, 4));
+    g.setAttribute(
+      "first",
+      new T.InstancedBufferAttribute(first, 4).setUsage(T.DynamicDrawUsage),
+    );
     g.setAttribute(
       "stand",
       new T.InstancedBufferAttribute(stands, 4, false, count),
@@ -245,25 +292,23 @@ export function forest({ places, rows, blocks }, gl) {
   let drawn = 0;
   /**
    * Thin the forest for an eye that turns around `focus`. Leaves out what the
-   * ground pushed the eye away. Triangle count tells the shadow pass when to
-   * redraw after a density or detail change.
+   * ground pushed the eye away. The shadow key tracks cone
+   * density and tiers as well as changes in which trees carry boughs.
    */
-  function thin(eye, focus, pushed = 0) {
-    select(eye);
+  function thin(eye, focus, pushed = 0, camera) {
     // Turning changes both in their last digits. Ignore moves under a meter.
     const { value: last } = view,
       range = Math.max(0, eye.distanceTo(focus) - pushed);
+    select(eye, focus, range, camera);
     if (drawn && focus.distanceTo(last) + Math.abs(range - last.w) < 1)
-      return (
-        drawn + (detail.instanceCount * detail.attributes.position.count) / 3
-      );
+      return `${drawn}/${revision}`;
     last.set(...focus, range);
     drawn = 0;
     for (const { geometry, userData } of group.children) {
       const close =
-        range < 900 && focus.distanceTo(geometry.boundingSphere.center) < 1500;
+        range < 2000 && focus.distanceTo(geometry.boundingSphere.center) < 2500;
       // Match the projected crown width when four faces replace five.
-      const far = range > 2500;
+      const far = range > 4000;
       geometry.setDrawRange(
         far ? CLUSTER * 15 * 3 : 0,
         CLUSTER * (far ? 8 : close ? 15 : 10) * 3,
@@ -274,9 +319,7 @@ export function forest({ places, rows, blocks }, gl) {
       );
       drawn += (geometry.instanceCount * geometry.drawRange.count) / 3;
     }
-    return (
-      drawn + (detail.instanceCount * detail.attributes.position.count) / 3
-    );
+    return `${drawn}/${revision}`;
   }
   return {
     group,

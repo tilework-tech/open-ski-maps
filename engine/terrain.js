@@ -395,7 +395,7 @@ ${ribsGLSL}
     },
     detail(cam, focus, pushed) {
       snow.focus(cam.position);
-      return stand.thin(cam.position, focus, pushed);
+      return stand.thin(cam.position, focus, pushed, cam);
     },
     groom: snow.update,
     update(state) {
