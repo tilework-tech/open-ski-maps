@@ -217,5 +217,6 @@
       "label": "NWS ALY and KMSV"
     }
   },
-  "navigation": true
+  "navigation": true,
+  "liftAccessOnly": true
 }

@@ -207,5 +207,6 @@
       "label": "NWS BTV and KPBG"
     }
   },
-  "navigation": true
+  "navigation": true,
+  "liftAccessOnly": true
 }

@@ -339,5 +339,6 @@
       "label": "KGFL"
     }
   },
-  "navigation": true
+  "navigation": true,
+  "liftAccessOnly": true
 }

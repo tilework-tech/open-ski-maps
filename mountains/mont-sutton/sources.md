@@ -20,3 +20,7 @@ Adapted from Meta and WRI Canopy Height v2 (2026), CC BY 4.0, imagery © 2016 Va
 - [0302330001](https://dataforgood-fb-data.s3.amazonaws.com/forests/v2/global/dinov3_global_chm_v2_ml3/chm/0302330001.tif)
 
 Open-Meteo model estimates, CC BY 4.0. Summit and base elevations come from the display terrain. Snowfall and previous noon are grouped in America/Toronto. A later snapshot from the national weather service replaced this one. See [live weather](../../docs/live-weather.md).
+
+## Access review · 31 December 2026
+
+The resort tells skiers [never to venture between trails or out of bounds](https://montsutton.com/en/safety-and-ski-patrol/). The Réserve naturelle des Montagnes-Vertes beside it [forbids off-trail skiing](https://sutton.ca/en/alpine-touring-and-off-piste-skiing-a-place-for-everything2023/). The map therefore shows no computed ski lines. One rectangle over the whole map in `ski-line-exclusions.json` keeps them off. It is an editorial limit, not a property line. Hike zones and cut-back lines remain as terrain estimates and give no permission to ski there.

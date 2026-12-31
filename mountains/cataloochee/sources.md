@@ -13,3 +13,7 @@
 ## Terrain
 
 USGS 3DEP 1 m lidar, 4 tiles: NC_Phase5_2018_A18.
+
+## Access review · 31 December 2026
+
+North Carolina law tells skiers [not to ski outside the ski trail boundaries](https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_99C/GS_99C-2.html) (G.S. 99C-2). The resort also [prohibits skiing beyond its boundary](https://cataloochee.com/the-mountain/trail-map/). The map therefore shows no computed ski lines. One rectangle over the whole map in `ski-line-exclusions.json` keeps them off. It is an editorial limit, not a property line. Hike zones and cut-back lines remain as terrain estimates and give no permission to ski there.

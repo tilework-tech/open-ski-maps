@@ -300,5 +300,6 @@
       "label": "NWS Burlington and KSLK"
     }
   },
-  "navigation": true
+  "navigation": true,
+  "liftAccessOnly": true
 }
