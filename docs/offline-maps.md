@@ -64,3 +64,4 @@ The build writes `/sw.js`, a service worker that holds the HTML of the page, a l
 - [tools/packs.mjs](../tools/packs.mjs) gives the size of each mountain before the download.
 - [tools/draw-icons.mjs](../tools/draw-icons.mjs) draws the app icons from the favicon. Run it after changing the favicon.
 - [offline.test.mjs](../test/browser/offline.test.mjs) builds the site, serves it by the rules of the distribution, and opens it in Chrome without a connection. It is part of `npm run test:browser`.
+
