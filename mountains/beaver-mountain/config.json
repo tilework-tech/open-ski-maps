@@ -1,0 +1,57 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Beaver Mountain",
+  "slug": "beaver-mountain",
+  "region": "Rocky Mountains",
+  "state": "Utah",
+  "country": "US",
+  "center": [41.9731, -111.5524],
+  "website": "https://www.skithebeav.com/",
+  "lifts": {
+    "10082613": {
+      "seats": 2
+    }
+  },
+  "lodges": {
+    "317588775": {
+      "name": "Beaver Mountain Lodge",
+      "description": "At the base.",
+      "url": "https://www.skithebeav.com/mountain/"
+    }
+  },
+  "backcountry": {
+    "1184001496": {
+      "accessLabel": "Marked as not patrolled · Check with the resort"
+    },
+    "1184001497": {
+      "accessLabel": "Marked as not patrolled · Check with the resort"
+    },
+    "1184001498": {
+      "accessLabel": "Marked as not patrolled · Check with the resort"
+    },
+    "1184001501": {
+      "accessLabel": "Marked as not patrolled · Check with the resort"
+    },
+    "1184001504": {
+      "accessLabel": "Marked as not patrolled · Check with the resort"
+    },
+    "1422867888": {
+      "accessLabel": "Marked as not patrolled · Check with the resort"
+    },
+    "1184001503": {
+      "accessLabel": "On the resort’s run list · Marked as not patrolled"
+    },
+    "317588779": {
+      "accessLabel": "On the resort’s run list · Marked as not patrolled"
+    },
+    "1422867886": {
+      "accessLabel": "On the resort’s run list · Marked as not patrolled"
+    },
+    "1422867887": {
+      "accessLabel": "On the resort’s run list · Marked as not patrolled"
+    },
+    "1130711512": {
+      "accessLabel": "Outside the ski area · Unpatrolled"
+    }
+  }
+}

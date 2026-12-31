@@ -7417,5 +7417,119 @@
     "night": false,
     "source": "https://www.grandtarghee.com/",
     "liveOps": true
+  },
+  {
+    "slug": "alta",
+    "name": "Alta Ski Area",
+    "state": "UT",
+    "region": "UT",
+    "center": [
+      -111.6245,
+      40.579
+    ],
+    "status": "live",
+    "vertical": 2526,
+    "trails": 138,
+    "lifts": 11,
+    "glades": true,
+    "backcountry": true,
+    "night": false,
+    "source": "https://www.alta.com/",
+    "liveOps": true
+  },
+  {
+    "slug": "solitude",
+    "name": "Solitude Mountain Resort",
+    "state": "UT",
+    "region": "UT",
+    "center": [
+      -111.6038,
+      40.6115
+    ],
+    "status": "live",
+    "vertical": 2474,
+    "trails": 83,
+    "lifts": 9,
+    "glades": true,
+    "backcountry": true,
+    "night": false,
+    "source": "https://www.solitudemountain.com/",
+    "liveOps": false
+  },
+  {
+    "slug": "brighton",
+    "name": "Brighton Resort",
+    "state": "UT",
+    "region": "UT",
+    "center": [
+      -111.58,
+      40.592
+    ],
+    "status": "live",
+    "vertical": 1716,
+    "trails": 89,
+    "lifts": 8,
+    "glades": true,
+    "backcountry": true,
+    "night": true,
+    "source": "https://www.brightonresort.com/",
+    "liveOps": true
+  },
+  {
+    "slug": "sundance",
+    "name": "Sundance Resort",
+    "state": "UT",
+    "region": "UT",
+    "center": [
+      -111.5884,
+      40.3798
+    ],
+    "status": "live",
+    "vertical": 2149,
+    "trails": 91,
+    "lifts": 10,
+    "glades": true,
+    "backcountry": true,
+    "night": true,
+    "source": "https://www.sundanceresort.com/",
+    "liveOps": true
+  },
+  {
+    "slug": "wasatch-peaks-ranch",
+    "name": "Wasatch Peaks Ranch",
+    "state": "UT",
+    "region": "UT",
+    "center": [
+      -111.8295,
+      41.0956
+    ],
+    "status": "live",
+    "vertical": 3678,
+    "trails": 58,
+    "lifts": 7,
+    "glades": true,
+    "backcountry": true,
+    "night": false,
+    "source": "https://www.openstreetmap.org",
+    "liveOps": false
+  },
+  {
+    "slug": "beaver-mountain",
+    "name": "Beaver Mountain",
+    "state": "UT",
+    "region": "UT",
+    "center": [
+      -111.5524,
+      41.9677
+    ],
+    "status": "live",
+    "vertical": 1604,
+    "trails": 54,
+    "lifts": 6,
+    "glades": true,
+    "backcountry": true,
+    "night": false,
+    "source": "https://www.skithebeav.com/",
+    "liveOps": true
   }
 ]

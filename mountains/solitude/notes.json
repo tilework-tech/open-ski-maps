@@ -1,0 +1,32 @@
+[
+  {
+    "id": "solitude-1",
+    "targetType": "trail",
+    "targetId": "863627863",
+    "title": "Open gates only",
+    "body": "Solitude allows skiers to leave the ski area only through open gates. Ducking a rope is unlawful in Utah ski areas. Check the Utah Avalanche Center forecast at utahavalanchecenter.org before you go beyond the boundary.",
+    "category": "access",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-30T23:00:00Z"
+  },
+  {
+    "id": "solitude-2",
+    "targetType": "offmap",
+    "targetId": "1441976983",
+    "title": "Uphill travel",
+    "body": "Solitude limits uphill travel to set routes and times. Check its current uphill policy before you use this route.",
+    "category": "access",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-30T23:00:00Z"
+  },
+  {
+    "id": "solitude-3",
+    "targetType": "lift",
+    "targetId": "400353161",
+    "title": "Private land and old mines",
+    "body": "Parts of these canyons are private, and old mines are common. The computed ski lines stay out of mapped mine ground, neighboring ski areas and private land outside Solitude. The hike zones and cut-back lines do not.",
+    "category": "backcountry",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-30T23:00:00Z"
+  }
+]

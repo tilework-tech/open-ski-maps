@@ -226,7 +226,10 @@ export function matchFeatures(rows, { lifts, trails }, aliases = {}) {
     waits = new Map(),
     groomed = new Set(),
     conflicts = new Set();
-  for (const [id, all] of claims) {
+  for (const [id, rows] of claims) {
+    // A park on a run speaks for the run only when the run has no row itself.
+    const runs = rows.filter((row) => !row.park),
+      all = runs.length ? runs : rows;
     // The row with the feature's own name counts alone, if there is one.
     const own = all.filter((row) => row.exact),
       found = own.length ? own : all;

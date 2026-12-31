@@ -667,6 +667,7 @@
         "blue-mountain",
         "june-mountain",
         "palisades-tahoe",
+        "solitude",
         "sugarbush"
       ],
       "basis": "The page loads its status by script from a feed service, and names no address there that answers without a key.",
@@ -687,6 +688,7 @@
       "mountains": [
         "alpental",
         "big-sky",
+        "brighton",
         "cypress-mountain",
         "loon",
         "pleasant-mountain",
@@ -2597,6 +2599,36 @@
       "mountains": ["pomerelle"],
       "basis": "The conditions page gives totals. The lift table lists scheduled hours and has empty status cells. Run icons mark difficulty.",
       "contact": "https://www.pomerelle.com/contact"
+    },
+    "alta": {
+      "name": "Alta Ski Area",
+      "status": "wired",
+      "mountains": ["alta"],
+      "basis": "Robots.txt allows the public status page, which carries its lifts and runs. The website terms prohibit automated access without written permission. Only facts are kept.",
+      "terms": "https://www.alta.com/privacy-policy",
+      "contact": "https://www.alta.com/contact"
+    },
+    "sundance": {
+      "name": "Sundance Mountain Resort",
+      "status": "wired",
+      "mountains": ["sundance"],
+      "basis": "Robots.txt allows the public mountain report. The site publishes no website terms. It dates only its weather.",
+      "contact": "https://www.sundanceresort.com/contact/"
+    },
+    "beaver-mountain": {
+      "name": "Beaver Mountain",
+      "status": "wired",
+      "mountains": ["beaver-mountain"],
+      "basis": "Robots.txt allows the public conditions page. The website terms limit use to personal use. Only facts are kept.",
+      "terms": "https://www.skithebeav.com/terms-conditions/",
+      "contact": "https://www.skithebeav.com/contact-us/"
+    },
+    "wasatch-peaks-ranch": {
+      "name": "Wasatch Peaks Ranch",
+      "status": "none",
+      "mountains": ["wasatch-peaks-ranch"],
+      "basis": "Private club. No public status report was found, and its website closed the connection before it answered with robots.txt.",
+      "contact": "https://www.wasatchpeaksranch.com/"
     }
   }
 }

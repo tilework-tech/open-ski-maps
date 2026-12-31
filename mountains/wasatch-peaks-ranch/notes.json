@@ -1,0 +1,32 @@
+[
+  {
+    "id": "wasatch-peaks-ranch-1",
+    "targetType": "lift",
+    "targetId": "900877548",
+    "title": "Private club",
+    "body": "Wasatch Peaks Ranch is private. Only members and their invited guests may ski here, and the public has no access to its land. This map does not grant access.",
+    "category": "access",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-30T23:00:00Z"
+  },
+  {
+    "id": "wasatch-peaks-ranch-2",
+    "targetType": "lift",
+    "targetId": "900877549",
+    "title": "No computed ski lines",
+    "body": "The slopes east of the ridge lead down to private land, so this map leaves out ski lines and hike zones. Most of the ridge is national forest.",
+    "category": "backcountry",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-30T23:00:00Z"
+  },
+  {
+    "id": "wasatch-peaks-ranch-3",
+    "targetType": "lift",
+    "targetId": "1408189021",
+    "title": "Working name",
+    "body": "OpenStreetMap calls this chair Lift 10. We found no public source for its name.",
+    "category": "tip",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-30T23:00:00Z"
+  }
+]

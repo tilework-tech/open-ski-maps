@@ -1,0 +1,5 @@
+[
+{"id":"beaver-mountain-1","targetType":"offmap","targetId":"1184001496","title":"Not patrolled","body":"OpenStreetMap marks this line as not patrolled. Check with the resort before you ski it, and read the Logan forecast at utahavalanchecenter.org.","category":"backcountry","author":"Open Ski Maps","createdAt":"2026-12-30T23:00:00Z"},
+{"id":"beaver-mountain-2","targetType":"lift","targetId":"257798053","title":"Runs missing from the map","body":"The resort reports a few runs, such as Tunnel of Love and Black Forest, that OpenStreetMap does not have yet.","category":"tip","author":"Open Ski Maps","createdAt":"2026-12-30T23:00:00Z"},
+{"id":"beaver-mountain-3","targetType":"lift","targetId":"10082611","title":"Private land nearby","body":"Some of the land around the ski area is private. The computed ski lines stay off it. The hike zones and one cut-back line do not.","category":"access","author":"Open Ski Maps","createdAt":"2026-12-30T23:00:00Z"}
+]
