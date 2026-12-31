@@ -1,0 +1,278 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "crested-butte-colorado",
+  "slug": "crested-butte",
+  "name": "Crested Butte Mountain Resort",
+  "region": "Rocky Mountains",
+  "state": "Colorado",
+  "country": "US",
+  "website": "https://www.skicb.com/",
+  "center": [
+    38.8967,
+    -106.9436
+  ],
+  "bounds": [
+    -106.98394,
+    38.86517,
+    -106.90326,
+    38.92823
+  ],
+  "timezone": "America/Denver",
+  "projection": {
+    "origin": [
+      38.8967,
+      -106.9436
+    ],
+    "metersPerDegree": [
+      111014.6,
+      86752.3
+    ]
+  },
+  "radius_m": 3500,
+  "elevation": {
+    "summit_m": 3682,
+    "base_m": 2782
+  },
+  "stats": {
+    "lifts": 15,
+    "trails": 149,
+    "vertical_m": 900,
+    "trailLength_km": 79.4,
+    "easy": 24,
+    "intermediate": 50,
+    "advanced": 30,
+    "expert": 45,
+    "glades": 29,
+    "lit": 0,
+    "longestRun_m": 2052
+  },
+  "nightSkiing": {
+    "available": null
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 701,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 1792,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 701,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 1
+    },
+    "navigation": {
+      "file": "navigation.bin",
+      "size": 701,
+      "type": "uint8",
+      "planes": 2
+    }
+  },
+  "areas": [
+    {
+      "name": "Crested Butte",
+      "point": [
+        -5,
+        1485
+      ]
+    },
+    {
+      "name": "Uley's",
+      "point": [
+        -841,
+        14
+      ]
+    },
+    {
+      "name": "Paradise Warming Hut",
+      "point": [
+        653,
+        -740
+      ]
+    },
+    {
+      "name": "Umbrella Bar",
+      "point": [
+        -738,
+        -1237
+      ]
+    },
+    {
+      "name": "Silver Queen Express Lift",
+      "point": [
+        -17,
+        1034
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Crested Butte Mountain Resort",
+      "icon": "peak",
+      "target": [
+        207,
+        335
+      ],
+      "elevation_m": 3340,
+      "eye": [
+        -2006,
+        1238,
+        -3454
+      ],
+      "width_m": 4694
+    },
+    {
+      "name": "Paradise Warming Hut",
+      "icon": "camera",
+      "target": [
+        743,
+        -584
+      ],
+      "eye": [
+        -578,
+        520,
+        -994
+      ],
+      "labels": [
+        "139862065",
+        "17063449",
+        "771419035"
+      ],
+      "readout": [
+        653,
+        -740
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        -100,
+        1700
+      ],
+      "eye": [
+        -407,
+        900,
+        1444
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        -4,
+        0
+      ],
+      "eye": [
+        0,
+        7826,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 5086
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        38.88343,
+        -106.94343
+      ],
+      "elevation_m": 3682
+    },
+    "base": {
+      "coordinates": [
+        38.90592,
+        -106.92666
+      ],
+      "elevation_m": 2782
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/GJT/151,88/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KGUC/observations?limit=240",
+      "label": "NWS GJT and Gunnison-Crested Butte Regional Airport"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Forest gaps filled from ESA WorldCover 2021 v200",
+      "url": "https://esa-worldcover.org/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS · USGS 3DEP, GMTED2010 and SRTM",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "Public domain (USGS)"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS GJT and Gunnison-Crested Butte Regional Airport",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-30T22:41:13.550Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-30T22:29:19Z",
+    "elevation": [
+      "CO_WestCentral_2019_A19 100%"
+    ],
+    "warnings": [
+      "0.1% of the forest map comes from ESA WorldCover, because Meta canopy data is missing there"
+    ]
+  },
+  "backcountry": {
+    "available": true,
+    "because": [
+      "a continuous slope of 552 m and 88 ha off the runs"
+    ]
+  },
+  "files": {
+    "weather": "weather.json",
+    "navigation": "navigation.json"
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Aspen Snowmass",
+  "slug": "aspen-snowmass",
+  "region": "Rocky Mountains",
+  "state": "Colorado",
+  "country": "US",
+  "center": [39.1864, -106.9502],
+  "timezone": "America/Denver",
+  "website": "https://www.aspensnowmass.com/four-mountains/snowmass",
+  "lifts": {
+    "17117822": {
+      "detachable": true
+    },
+    "17118727": {
+      "detachable": true
+    },
+    "135480770": {
+      "detachable": true
+    },
+    "233059990": {
+      "detachable": true
+    },
+    "556749646": {
+      "detachable": true
+    },
+    "1210150815": null
+  },
+  "trails": {
+    "556749617": {
+      "name": "Adam's Avenue (Lower)"
+    },
+    "556749625": {
+      "name": "Adam's Avenue (Upper)"
+    },
+    "556749669": {
+      "name": "Bear Claw"
+    },
+    "556749687": {
+      "name": "Sheer Bliss"
+    },
+    "556749717": {
+      "name": "Upper Wildcat"
+    }
+  },
+  "lodges": {
+    "232152062": {
+      "name": "Two Creeks Café"
+    },
+    "233059922": {
+      "name": "Up 4 Pizza"
+    },
+    "233059926": {
+      "name": "High Alpine"
+    },
+    "233059927": {
+      "name": "Sam's"
+    },
+    "233059985": {
+      "name": "Ullrhof"
+    },
+    "lodge-ornl-7552731": {
+      "name": "Elk Camp"
+    }
+  },
+  "weather": {
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/GJT/151,101/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KASE/observations?limit=240",
+      "label": "NWS GJT and Aspen-Pitkin County Airport"
+    }
+  }
+}

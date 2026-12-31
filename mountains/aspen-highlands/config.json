@@ -1,0 +1,55 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Aspen Highlands",
+  "slug": "aspen-highlands",
+  "region": "Rocky Mountains",
+  "state": "Colorado",
+  "country": "US",
+  "center": [39.1581, -106.8627],
+  "timezone": "America/Denver",
+  "website": "https://www.aspensnowmass.com/four-mountains/aspen-highlands",
+  "lifts": {
+    "17117676": {
+      "detachable": true
+    },
+    "17117678": {
+      "detachable": true
+    },
+    "17118210": {
+      "detachable": true
+    },
+    "1212154522": null
+  },
+  "trails": {
+    "772755570": {
+      "name": "Exhibition"
+    },
+    "772755573": {
+      "name": "Thunderbowl"
+    },
+    "1049084953": {
+      "name": "Aerobie"
+    },
+    "1049084957": {
+      "name": "Olympic Bowl Exit"
+    },
+    "1080644837": {
+      "name": "Grand Prix"
+    }
+  },
+  "lodges": {
+    "151179407": {
+      "name": "Cloud Nine Alpine Bistro"
+    },
+    "151179417": {
+      "name": "Merry-Go-Round"
+    }
+  },
+  "weather": {
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/GJT/154,99/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KASE/observations?limit=240",
+      "label": "NWS GJT and Aspen-Pitkin County Airport"
+    }
+  }
+}

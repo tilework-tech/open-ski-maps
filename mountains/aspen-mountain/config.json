@@ -1,0 +1,63 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Aspen Mountain",
+  "slug": "aspen-mountain",
+  "region": "Rocky Mountains",
+  "state": "Colorado",
+  "country": "US",
+  "center": [39.1653, -106.8191],
+  "timezone": "America/Denver",
+  "website": "https://www.aspensnowmass.com/four-mountains/aspen-mountain",
+  "lifts": {
+    "17117679": {
+      "detachable": true
+    },
+    "17117689": {
+      "seats": 6
+    },
+    "908942216": {
+      "detachable": true
+    },
+    "1414863961": {
+      "detachable": true
+    }
+  },
+  "trails": {
+    "423507039": {
+      "name": "Buckhorn Cutoff"
+    },
+    "423526680": {
+      "name": "Kleenex Corner"
+    },
+    "423526685": {
+      "name": "Back of Bell Cut-off"
+    },
+    "1049271296": {
+      "name": "Dipsy Headwall"
+    },
+    "1049271337": {
+      "name": "Buckhorn Cutoff"
+    },
+    "1443980875": {
+      "name": "Legal Tender"
+    },
+    "1443980876": {
+      "name": "Here's to..."
+    }
+  },
+  "lodges": {
+    "339894841": {
+      "name": "The Sundeck"
+    },
+    "423510564": {
+      "name": "Bonnie's"
+    }
+  },
+  "weather": {
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/GJT/156,100/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KASE/observations?limit=240",
+      "label": "NWS GJT and Aspen-Pitkin County Airport"
+    }
+  }
+}

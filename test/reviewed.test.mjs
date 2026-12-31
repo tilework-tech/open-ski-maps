@@ -14,6 +14,12 @@ const live = catalog.filter((m) => m.status === "live");
 // data, review the difference and update the row.
 // slug, mapped runs, lifts, lit runs, off-map features, notes
 const counts = [
+  ["aspen-snowmass", 143, 16, 0, 44, 0],
+  ["aspen-mountain", 163, 6, 0, 77, 0],
+  ["aspen-highlands", 118, 5, 0, 58, 0],
+  ["buttermilk", 50, 8, 0, 38, 0],
+  ["copper-mountain", 151, 23, 0, 34, 0],
+  ["crested-butte", 149, 15, 0, 80, 0],
   ["lutsen-mountains", 103, 8, 0, 69, 0],
   ["afton-alps", 59, 17, 1, 20, 0],
   ["welch-village", 57, 10, 0, 13, 0],
@@ -451,6 +457,21 @@ const counts = [
 ];
 // Lifts whose model says something about the place.
 const lifts = {
+  "aspen-snowmass": [
+    ["Two Creeks", { archetype: "quad", detachable: true }],
+    ["Elk Camp", { archetype: "six", detachable: true }],
+  ],
+  "aspen-mountain": [
+    ["Silver Queen", { archetype: "gondola", seats: 6 }],
+    ["Nell Bell", { archetype: "quad", detachable: true }],
+  ],
+  "aspen-highlands": [["Loge Peak", { archetype: "quad", detachable: true }]],
+  buttermilk: [["Panda Peak", { archetype: "double", seats: 2 }]],
+  "copper-mountain": [
+    ["American Eagle", { archetype: "chondola", detachable: true }],
+    ["Excelerator", { archetype: "quad", detachable: true }],
+  ],
+  "crested-butte": [["The High Lift", { surface: "t-bar" }]],
   "nubs-nob": [
     ["Gray Lift", { seats: 3 }],
     ["Brown Lift", { seats: 3 }],
@@ -756,6 +777,11 @@ const lifts = {
 };
 // Every outline and warned route, by count.
 const outlines = {
+  "aspen-snowmass": 3,
+  "aspen-mountain": 9,
+  "aspen-highlands": 6,
+  "copper-mountain": 3,
+  "crested-butte": 117,
   "granite-peak": 3,
   "boyne-mountain": 1,
   "the-highlands": 1,
@@ -892,6 +918,8 @@ const outlines = {
   "baldy-mountain-bc": 11,
 };
 const steep = {
+  "aspen-highlands": 2,
+  "crested-butte": 9,
   "the-highlands": 5,
   "nubs-nob": 9,
   "granby-ranch": 1,
@@ -1133,6 +1161,8 @@ const steep = {
   "cypress-mountain": 13,
 };
 const areas = {
+  "copper-mountain": ["Union Meadows"],
+  "crested-butte": ["Headwall", "Spellbound Bowl"],
   "granite-peak": ["Kingdom", "Beyond", "Westwood"],
   belleayre: ["Belleayre Glades", "Papoose Landing Learning Area"],
   bromley: ["Everglade", "Avalanche Glade", "The Plunge"],
@@ -1298,8 +1328,8 @@ const warnings = {
   heavenly: /Gates only · Unpatrolled/,
 };
 
-test("435 mountains are live, and each has its own pack folder", () => {
-  assert.equal(live.length, 435);
+test("441 mountains are live, and each has its own pack folder", () => {
+  assert.equal(live.length, 441);
   assert.deepEqual(live.map((m) => m.slug).sort(), [...slugs].sort());
   assert.deepEqual(
     [...counts.map(([slug]) => slug), "killington"].sort(),

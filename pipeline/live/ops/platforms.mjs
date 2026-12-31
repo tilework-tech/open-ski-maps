@@ -210,16 +210,32 @@ function markdown(text) {
     Object.fromEntries(head.map((name, i) => [name, row[i]])),
   );
 }
-/** Tables that a resort's report page offers "for AI agents crawling this page". */
-export function forAgents(slug, provider, name, site, more) {
+/**
+ * Tables that a resort's report page offers "for AI agents crawling this page".
+ * `parks` is the sector that holds the terrain parks. `exclude` tells
+ * which rows are no downhill runs, such as bike trails. `spell` writes out the
+ * short forms in a name.
+ */
+export function forAgents(
+  slug,
+  provider,
+  name,
+  site,
+  { parks, exclude, spell = (name) => name, ...more } = {},
+) {
   const api = `https://api.${site}/api/v1/dor/agent-friendly/`;
   const rows = (text, kind) =>
     markdown(text ?? "")
-      .filter((row) => !more?.exclude?.(row))
+      .filter((row) => !exclude?.(row))
       .map((row) => ({
         kind,
-        name: row.Name,
-        open: word(row.Status),
+        name: spell(row.Name),
+        ...(parks && row.Sector === parks && { park: true }),
+        // An open run whose note starts with "Closed" has no clear status.
+        open:
+          /^\W*closed\b/i.test(row["Additional Notes"]) && word(row.Status)
+            ? null
+            : word(row.Status),
         ...(kind === "trail"
           ? { groomed: /^groomed/.test(row["Groom Status"]) }
           : row.Hours && { hours: row.Hours }),
@@ -237,6 +253,54 @@ export function forAgents(slug, provider, name, site, more) {
       ...rows(extra.lifts, "lift"),
     ],
     snow: { page: "snow", base: "Base Depth", fresh: "24 Hour Total" },
+    ...more,
+  };
+}
+
+/**
+ * The four mountains of Aspen Skiing Company. Their pages load one file each for
+ * the snow, the lifts and the runs, without a key. Only the snow report has a
+ * date, so an old one stops the other two. `folder` is the mountain's part of the
+ * website and `mountain` its name in the files.
+ */
+export function aspen(slug, name, folder, mountain, more) {
+  const site = "https://www.aspensnowmass.com",
+    file = (report) =>
+      `${site}/AspenSnowmass/${report}/Feed?mountain=${mountain}`,
+    inches = (measure) => centimetres(measure?.inches ?? null, "in");
+  return {
+    slug,
+    provider: "aspen-skiing-company",
+    name,
+    url: file("SnowReport"),
+    also: { lifts: file("LiftStatus"), trails: file("GroomingReport") },
+    page: `${site}/four-mountains/${folder}/snow-and-grooming-report`,
+    updated: (text) => JSON.parse(text).lastUpdated,
+    read: (_, { lifts, trails }) => [
+      ...(lifts ? JSON.parse(lifts).liftStatuses : []).map((lift) => ({
+        kind: "lift",
+        name: lift.liftName,
+        open: word(lift.status),
+        hours: lift.hoursOfOperation,
+      })),
+      ...(trails ? JSON.parse(trails).areas : [])
+        .filter((area) => area.name !== "Uphill Routes")
+        .flatMap((area) => area.trails)
+        .map((trail) => ({
+          kind: "trail",
+          name: trail.name,
+          ...(trail.difficulty === "terrain-park" && { park: true }),
+          // `isOpen` says whether gated terrain has opened this season.
+          open: trail.isDayOpen,
+          groomed: trail.isGroomed,
+        })),
+    ],
+    snow(text) {
+      const { snowBase, snow24Hours } = JSON.parse(text);
+      return snowfall({ base: inches(snowBase), fresh: inches(snow24Hours) });
+    },
+    acres: (text) => JSON.parse(text).acres ?? {},
+    notes: (text) => [plainText(JSON.parse(text).today ?? "")],
     ...more,
   };
 }

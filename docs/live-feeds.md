@@ -207,7 +207,7 @@ Checked 2026-12-30.
 
 ### Allowed and wired
 
-243 mapped mountains.
+249 mapped mountains.
 
 | Provider | Mountains | Basis | Terms | Ask |
 | --- | --- | --- | --- | --- |
@@ -300,7 +300,7 @@ Checked 2026-12-30.
 | Poley Mountain | poley-mountain | robots.txt allows the page. The site publishes no website terms. | None found | [Contact](https://www.poleymountain.com/contact-us/) |
 | Ski Wentworth | ski-wentworth | robots.txt allows the page. The site publishes no website terms. | None found | [Contact](https://www.skiwentworth.ca/contact-us-group) |
 | Sugarloaf Provincial Park | sugarloaf-provincial-park | robots.txt allows the page. The site publishes no website terms. | None found | [Contact](https://parcsugarloafpark.ca/contact/) |
-| Vail Resorts (Epic) | afton-alps, attitash, beaver-creek, big-boulder-ski-resort-area, boston-mills, brandywine, breckenridge, crotched-mountain, heavenly, hidden-valley, hunter-mountain, jack-frost, keystone, kirkwood, laurel-mountain, liberty, mount-snow, mount-sunapee, northstar, okemo, park-city, roundtop, seven-springs, stevens-pass, stowe, vail, whistler-blackcomb, whitetail, wildcat | The report page is public and robots.txt allows it. The website terms restrict automated reading or reuse. Only facts and a short, credited excerpt are kept. | [Terms](https://www.epicpass.com/policies) | [Contact](https://www.vailresorts.com/) |
+| Vail Resorts (Epic) | afton-alps, attitash, beaver-creek, big-boulder-ski-resort-area, boston-mills, brandywine, breckenridge, crested-butte, crotched-mountain, heavenly, hidden-valley, hunter-mountain, jack-frost, keystone, kirkwood, laurel-mountain, liberty, mount-snow, mount-sunapee, northstar, okemo, park-city, roundtop, seven-springs, stevens-pass, stowe, vail, whistler-blackcomb, whitetail, wildcat | The report page is public and robots.txt allows it. The website terms restrict automated reading or reuse. Only facts and a short, credited excerpt are kept. | [Terms](https://www.epicpass.com/policies) | [Contact](https://www.vailresorts.com/) |
 | Alterra Mountain Company (Ikon) | arapahoe-basin, bear-mountain, deer-valley, mammoth-mountain, schweitzer, snow-summit, snow-valley-mountain-resort, steamboat, winter-park | These resorts publish public reports through Mountain Powder. The feeds require no key and robots.txt allows them. The website terms restrict automated reading or reuse. | [Terms](https://www.alterramtn.co/en/terms-of-use) | [Contact](https://www.alterramtnco.com/) |
 | Willamette Pass | willamette-pass | robots.txt allows the public lift and trail page. Website terms prohibit automated access and restrict reuse. | [Terms](https://www.willamettepass.ski/website-terms-of-use/) | [Contact](https://www.willamettepass.ski/contact-us/) |
 | Mt. Ashland Ski Area | mount-ashland | robots.txt allows the public mountain report. No restriction on automated reading was found in the published terms. | [Terms](https://www.mtashland.com/terms-privacy/) | [Contact](https://www.mtashland.com/contact-us/) |
@@ -399,6 +399,8 @@ Checked 2026-12-30.
 | Tamarack Resort | tamarack | robots.txt allows the page and asks for ten seconds between requests. The published policies do not limit automated reading or reuse of the report. Lifts, runs and snow have separate update dates. | [Terms](https://tamarackidaho.com/resort-policies) | [Contact](https://tamarackidaho.com/about/contact-us) |
 | Silver Mountain Resort | silver-mountain | robots.txt allows both pages. The published terms do not limit automated reading or reuse of the report. The status page lists each chair with its runs. | [Terms](https://silvermt.com/terms-of-use/) | [Contact](https://silvermt.com/contact-us/) |
 | Lost Trail Ski Area | lost-trail | robots.txt allows the daily report. The published policies do not limit automated reading or reuse. The report counts the open lifts and runs without naming them, so only all or none gives a status. | [Terms](https://losttrail.com/lost-trail-policies/) | [Contact](https://losttrail.com/contact-us/) |
+| Aspen Skiing Company | aspen-highlands, aspen-mountain, aspen-snowmass, buttermilk | The public report pages load lift, run and snow files without a key, and robots.txt allows everything. The website terms allow personal use only. Only facts and a short, credited excerpt are kept. | [Terms](https://www.aspensnowmass.com/aspen-snowmass-app/terms-and-conditions) | [Contact](https://www.aspensnowmass.com/) |
+| Copper Mountain (POWDR) | copper-mountain | The report page offers these addresses to programs. The website terms restrict automated reading. Only facts are kept. | [Terms](https://www.powdr.com/terms/) | [Contact](https://www.coppercolorado.com/) |
 
 ### Allowed only with a key or an agreement
 
