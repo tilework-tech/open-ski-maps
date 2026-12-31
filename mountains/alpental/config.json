@@ -8,6 +8,7 @@
   "center": [47.4411, -121.4359],
   "timezone": "America/Los_Angeles",
   "website": "https://www.summitatsnoqualmie.com/alpental",
+  "liftAccessOnly": true,
   "nightSkiing": {
     "available": true,
     "source": "https://www.summitatsnoqualmie.com/activities/night-skiing"
