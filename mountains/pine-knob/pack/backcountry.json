@@ -1,0 +1,12 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"93953156","name":"Unpaved road","kind":"track","path":[[-1451,-3000],[-1446,-2953],[-1453,-2932],[-1485,-2928],[-1497,-2922]]},
+{"id":"753845612","name":"Beachwood Street","kind":"track","path":[[1893,-2953],[1894,-2895]]},
+{"id":"902951649","name":"Unpaved road","kind":"track","path":[[-985,1210],[-979,1208],[-973,1202],[-972,1179]]},
+{"id":"1104609650","name":"Forest track","kind":"track","path":[[-672,-546],[-821,-539],[-837,-508],[-837,-504],[-830,-493],[-816,-488],[-670,-493]]},
+{"id":"1104609651","name":"Forest track","kind":"track","path":[[-837,-504],[-671,-511]]},
+{"id":"1104609652","name":"Forest track","kind":"track","path":[[-829,-523],[-672,-529]]}
+]
+}

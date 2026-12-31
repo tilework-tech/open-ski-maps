@@ -1,0 +1,18 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"49089909","name":"Mach 1 Express","archetype":"quad","seats":4,"path":[[-6,-179],[-40,-120],[-78,-53],[-131,37],[-174,110],[-210,174],[-226,201]],"detachable":true,"rise_m":73,"minutes":1.5,"estimated":true},
+{"id":"49089910","name":"Lift 2","archetype":"quad","seats":4,"path":[[-39,-204],[-59,-167],[-95,-100],[-135,-25],[-177,54],[-219,132],[-247,183]],"rise_m":70,"minutes":3.2,"estimated":true},
+{"id":"49233044","name":"Lift 4","archetype":"quad","seats":4,"path":[[51,-131],[19,-90],[8,-75],[-23,-35],[-49,-1],[-69,25],[-98,63],[-133,108],[-149,130],[-170,157]],"rise_m":54,"minutes":2.7,"estimated":true},
+{"id":"49233054","name":"Lift 5","archetype":"triple","seats":3,"path":[[199,82],[174,91],[142,101],[115,110],[72,125],[17,143],[-40,162],[-92,179],[-146,197],[-196,214],[-213,219]],"rise_m":78,"minutes":3.2,"estimated":true},
+{"id":"49233060","name":"Rope 2","archetype":"surface","seats":1,"path":[[-45,-277],[-216,-260]],"surface":"rope","rise_m":17,"minutes":1.3,"estimated":true},
+{"id":"49233064","name":"Conveyor 1","archetype":"carpet","seats":1,"path":[[-2,-248],[15,-234]],"rise_m":2,"minutes":0.5,"estimated":true},
+{"id":"49233065","name":"Conveyor 2","archetype":"carpet","seats":1,"path":[[-49,-301],[-137,-296]],"rise_m":7,"minutes":2.1,"estimated":true},
+{"id":"256920167","name":"Lift 1","archetype":"double","seats":2,"path":[[-68,-222],[-83,-191],[-102,-149],[-147,-52],[-173,4],[-197,56],[-222,110]],"rise_m":51,"minutes":2.7,"estimated":true},
+{"id":"256921457","name":"Lift 7","archetype":"triple","seats":3,"path":[[92,302],[58,299],[11,294],[-41,289],[-106,282],[-149,278],[-180,275],[-195,274]],"rise_m":69,"minutes":2.2,"estimated":true},
+{"id":"278925792","name":"Rope 1","archetype":"surface","seats":1,"path":[[-45,-273],[-217,-257]],"surface":"rope","rise_m":17,"minutes":1.3,"estimated":true},
+{"id":"278925794","name":"Rope 3","archetype":"surface","seats":1,"path":[[88,-111],[19,29]],"surface":"rope","rise_m":21,"minutes":1.1,"estimated":true},
+{"id":"1513890529","name":"Lightning Express","archetype":"quad","seats":4,"path":[[289,160],[273,163],[223,171],[150,183],[67,196],[-45,214],[-174,234],[-195,238]],"detachable":true,"rise_m":80,"minutes":1.7,"estimated":true}
+]
+}

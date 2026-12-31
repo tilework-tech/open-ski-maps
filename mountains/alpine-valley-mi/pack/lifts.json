@@ -1,0 +1,14 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"256917601","name":"Wonder Carpet","archetype":"carpet","seats":1,"path":[[40,-73],[-29,-104]],"rise_m":9,"minutes":1.8,"estimated":true},
+{"id":"256917602","name":"Chair 8","archetype":"quad","seats":4,"path":[[-88,-239],[-104,-229],[-120,-219],[-136,-209],[-182,-180],[-236,-146],[-286,-115],[-316,-95],[-328,-88]],"rise_m":67,"minutes":2.1,"estimated":true},
+{"id":"256917603","name":"Chair 7","archetype":"double","seats":2,"path":[[-73,-209],[-121,-181],[-181,-147],[-239,-112],[-271,-94],[-291,-82]],"rise_m":52,"minutes":1.9,"estimated":true},
+{"id":"256917605","name":"Chair 5","archetype":"triple","seats":3,"path":[[35,42],[-47,16],[-103,-3],[-135,-13],[-200,-33],[-266,-54],[-291,-62]],"rise_m":58,"minutes":2.5,"estimated":true},
+{"id":"256917606","name":"Chair 4","archetype":"triple","seats":3,"path":[[27,63],[-41,40],[-95,22],[-163,-1],[-237,-26],[-269,-37],[-287,-43]],"rise_m":52,"minutes":2.4,"estimated":true},
+{"id":"256917609","name":"Rope 1","archetype":"surface","seats":1,"path":[[-29,243],[-195,236]],"surface":"rope","rise_m":24,"minutes":1.2,"estimated":true},
+{"id":"256917817","name":"Rope 4","archetype":"surface","seats":1,"path":[[76,-75],[158,-59]],"surface":"rope","rise_m":13,"minutes":0.6,"estimated":true},
+{"id":"1208362073","name":"Chair 2","archetype":"triple","seats":3,"path":[[10,132],[-34,123],[-95,112],[-253,82],[-320,69],[-350,63]],"rise_m":64,"minutes":2.7,"estimated":true}
+]
+}

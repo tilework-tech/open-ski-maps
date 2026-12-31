@@ -1,0 +1,24 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"49233036","name":"White Lightning","difficulty":"advanced","path":[[-193,249],[-166,247],[60,239],[106,235],[156,218],[251,169],[280,132]],"grooming":"unknown","lit":true,"length_m":514,"drop_m":85,"maxSlope_deg":19},
+{"id":"49233038","name":"White Out","difficulty":"advanced","path":[[140,173],[137,144],[253,104],[264,102]],"park":true,"grooming":"no","lit":true,"length_m":166,"drop_m":29,"maxSlope_deg":16},
+{"id":"49233040","name":"Thunderbolt","difficulty":"advanced","path":[[-192,263],[112,286],[171,261],[200,244],[221,225],[251,169]],"grooming":"unknown","lit":true,"length_m":503,"drop_m":79,"maxSlope_deg":18},
+{"id":"49233042","name":"Woodward","difficulty":"intermediate","path":[[-236,194],[-45,-159],[-25,-192]],"grooming":"unknown","lit":true,"length_m":446,"drop_m":72,"maxSlope_deg":12},
+{"id":"49233043","name":"Snowstream","difficulty":"intermediate","path":[[-222,209],[-192,161],[-182,146],[-168,139],[-143,136],[-80,97],[-7,23],[72,-110]],"grooming":"unknown","lit":true,"length_m":453,"drop_m":67,"maxSlope_deg":15},
+{"id":"49233052","name":"Glacier Gap","difficulty":"advanced","path":[[-152,209],[-106,200],[-14,174],[-1,154],[8,140]],"grooming":"unknown","lit":true,"length_m":186,"drop_m":34,"maxSlope_deg":25},
+{"id":"49233053","name":"Mozart","difficulty":"intermediate","path":[[-211,206],[5,124],[199,68]],"grooming":"unknown","lit":true,"length_m":440,"drop_m":78,"maxSlope_deg":15},
+{"id":"49233057","name":"Slalom","difficulty":"advanced","path":[[-76,109],[-41,93],[29,85],[102,63],[148,59]],"park":true,"grooming":"no","lit":true,"length_m":236,"drop_m":47,"maxSlope_deg":18},
+{"id":"49233059","name":"North Face","difficulty":"intermediate","path":[[-252,187],[-275,146],[-286,114],[-277,75]],"grooming":"unknown","lit":true,"length_m":124,"drop_m":28,"maxSlope_deg":20},
+{"id":"49233061","name":"Rabbit Ridge","difficulty":"easy","path":[[-217,-244],[-49,-259]],"grooming":"unknown","lit":true,"length_m":169,"drop_m":16,"maxSlope_deg":9},
+{"id":"49233067","name":"Bugs Bunny","difficulty":"easy","path":[[-206,-276],[-47,-288]],"grooming":"unknown","lit":true,"length_m":160,"drop_m":16,"maxSlope_deg":9},
+{"id":"256920163","name":"Grant's Trail","difficulty":"easy","path":[[-231,115],[-240,120],[-250,119],[-262,113],[-270,102],[-276,88],[-277,75],[-266,13],[-248,-30],[-229,-79],[-207,-134],[-189,-169],[-166,-193],[-80,-240]],"grooming":"unknown","lit":true,"length_m":471,"drop_m":51,"maxSlope_deg":17},
+{"id":"256920248","name":"Pine Run","difficulty":"intermediate","path":[[-232,108],[-211,66],[-185,5],[-128,-115],[-90,-214]],"grooming":"unknown","lit":true,"length_m":356,"drop_m":50,"maxSlope_deg":30},
+{"id":"277995479","name":"Mogul Mania","difficulty":"advanced","path":[[60,239],[140,173],[280,132]],"grooming":"unknown","lit":true,"length_m":253,"drop_m":33,"maxSlope_deg":15},
+{"id":"277995482","name":"Snow White","difficulty":"advanced","path":[[-3,32],[9,34],[19,38],[28,34],[48,4],[73,-38],[102,-106]],"park":true,"grooming":"no","lit":true,"length_m":193,"drop_m":22,"maxSlope_deg":12},
+{"id":"277995484","name":"Grant's Gorge","difficulty":"intermediate","path":[[-211,66],[-217,37],[-248,-30]],"grooming":"unknown","lit":true,"length_m":105,"drop_m":15,"maxSlope_deg":15},
+{"id":"277995487","name":"Canyon","difficulty":"advanced","path":[[-165,130],[-142,100],[25,-155]],"grooming":"unknown","lit":true,"length_m":347,"drop_m":57,"maxSlope_deg":17},
+{"id":"278929476","name":"","difficulty":"intermediate","path":[[-202,253],[-211,254],[-219,248],[-226,235],[-229,221]],"grooming":"classic","lit":true,"length_m":48,"drop_m":5,"maxSlope_deg":17}
+]
+}

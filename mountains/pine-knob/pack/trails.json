@@ -1,0 +1,23 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"278379821","name":"Seedling","difficulty":"easy","path":[[-304,-116],[-250,-182]],"grooming":"classic","lit":true,"length_m":86,"drop_m":8,"maxSlope_deg":11},
+{"id":"278379822","name":"Tamarack","difficulty":"easy","path":[[-288,-12],[-199,-161]],"grooming":"classic","lit":true,"length_m":175,"drop_m":25,"maxSlope_deg":11},
+{"id":"278379824","name":"Bristlecone","difficulty":"easy","path":[[-317,-44],[-228,-170]],"grooming":"classic","lit":true,"length_m":156,"drop_m":20,"maxSlope_deg":10},
+{"id":"278379826","name":"Cedar Bowl","difficulty":"intermediate","path":[[-198,61],[-250,74],[-280,78],[-296,75],[-307,64],[-321,43],[-324,15],[-324,-24],[-317,-44]],"grooming":"classic","lit":true,"length_m":233,"drop_m":38,"maxSlope_deg":17},
+{"id":"278379829","name":"Landslide","difficulty":"easy","path":[[-291,55],[-220,-61],[-165,-150]],"grooming":"classic","lit":true,"length_m":244,"drop_m":39,"maxSlope_deg":16},
+{"id":"278379833","name":"Phase 1","difficulty":"advanced","path":[[-200,44],[-121,-72],[-78,-145],[-46,-215]],"grooming":"classic","lit":true,"length_m":311,"drop_m":73,"maxSlope_deg":19},
+{"id":"278379835","name":"Bumper","difficulty":"advanced","path":[[-185,29],[-86,-58]],"grooming":"classic","lit":true,"length_m":136,"drop_m":34,"maxSlope_deg":18},
+{"id":"278379837","name":"Moguls","difficulty":"advanced","path":[[-86,-58],[-24,-114]],"grooming":"classic","lit":true,"length_m":86,"drop_m":22,"maxSlope_deg":18},
+{"id":"278379839","name":"Bumper","difficulty":"advanced","path":[[-24,-114],[47,-158]],"grooming":"classic","lit":true,"length_m":84,"drop_m":12,"maxSlope_deg":15},
+{"id":"278379840","name":"Shaboom","difficulty":"advanced","path":[[-177,44],[-134,17],[-62,-30],[2,-77],[47,-112],[72,-138]],"grooming":"classic","lit":true,"length_m":318,"drop_m":71,"maxSlope_deg":19},
+{"id":"278379842","name":"Crisis","difficulty":"intermediate","path":[[-106,29],[-81,12],[-31,-11],[22,-35],[95,-60],[138,-70],[184,-81]],"grooming":"classic","lit":true,"length_m":318,"drop_m":53,"maxSlope_deg":22},
+{"id":"278379844","name":"Snowbird","difficulty":"advanced","path":[[-87,43],[-14,27],[41,5],[88,-12],[134,-33],[199,-64]],"park":true,"grooming":"no","lit":true,"length_m":311,"drop_m":52,"maxSlope_deg":20},
+{"id":"278379846","name":"Pinery","difficulty":"advanced","path":[[70,35],[125,16],[158,-7],[171,-32]],"park":true,"grooming":"no","lit":true,"length_m":129,"drop_m":23,"maxSlope_deg":20},
+{"id":"278379849","name":"Quicksilver","difficulty":"intermediate","path":[[-172,61],[-34,63],[86,63],[323,68]],"grooming":"classic","lit":true,"length_m":501,"drop_m":78,"maxSlope_deg":13},
+{"id":"278379851","name":"Mansion Run","difficulty":"intermediate","path":[[-85,72],[-75,96],[-64,114],[-49,123],[-18,128],[20,122],[67,115],[116,114],[158,115],[194,106],[234,84]],"grooming":"classic","lit":true,"length_m":359,"drop_m":48,"maxSlope_deg":20},
+{"id":"278383198","name":"Timberline","difficulty":"advanced","path":[[59,182],[162,170],[227,165],[271,162],[295,154],[312,140],[329,118]],"park":true,"grooming":"no","lit":true,"length_m":292,"drop_m":43,"maxSlope_deg":19},
+{"id":"278379831","name":"The Wall","difficulty":"expert","path":[[-191,-2],[-199,-5],[-216,-28],[-219,-38],[-216,-47],[-179,-94],[-154,-115],[-139,-122],[-127,-124],[-122,-123],[-121,-119],[-187,-4],[-191,-2]],"area":true,"lit":true}
+]
+}

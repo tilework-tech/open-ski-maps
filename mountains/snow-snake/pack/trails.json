@@ -1,0 +1,16 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"1339935640","name":"Nugget","difficulty":"advanced","path":[[-207,17],[-204,22],[-200,23],[-195,23],[-174,18],[-136,9],[-46,-12],[28,-29],[45,-33],[71,-39],[76,-42],[79,-47],[80,-50],[79,-53]],"grooming":"unknown","length_m":311,"drop_m":50,"maxSlope_deg":19},
+{"id":"1339935641","name":"Cat Walk","difficulty":"easy","path":[[-207,17],[-206,23],[-202,27],[-196,29],[-172,34],[-124,51],[-102,61],[-93,64],[-68,75],[-56,80],[-50,83],[-46,85],[-42,89],[-38,94],[-35,101],[-30,109]],"grooming":"unknown","length_m":209,"drop_m":17,"maxSlope_deg":30},
+{"id":"1339935642","name":"Race Hill","difficulty":"advanced","path":[[-18,122],[6,93],[37,59],[83,16],[108,-8],[107,-17]],"grooming":"unknown","length_m":194,"drop_m":34,"maxSlope_deg":15},
+{"id":"1339935643","name":"Roll Away","difficulty":"intermediate","path":[[-30,109],[-18,122],[-13,129],[-6,132],[9,134],[24,132],[45,128],[56,125],[68,117],[73,105],[75,89],[78,78],[86,72],[100,71],[117,67],[126,56],[131,44],[130,32],[121,22],[114,13],[112,2],[108,-8]],"grooming":"unknown","length_m":282,"drop_m":33,"maxSlope_deg":16},
+{"id":"1339935644","name":"Lady Lil","difficulty":"intermediate","path":[[56,125],[71,122],[90,118],[109,107],[125,94],[136,80],[139,69],[139,57],[135,43],[130,32]],"grooming":"unknown","length_m":147,"drop_m":23,"maxSlope_deg":16},
+{"id":"1339935645","name":"Rupert's Run","difficulty":"advanced","path":[[-12,93],[-15,86],[-15,78],[-11,67],[-5,57],[17,33],[55,5],[82,-12],[97,-15],[107,-17]],"grooming":"unknown","length_m":180,"drop_m":34,"maxSlope_deg":20},
+{"id":"1339935646","name":"Buff's Run","difficulty":"easy","path":[[-102,61],[-96,48],[-88,36],[-73,24],[-61,22],[-46,23],[-27,25],[-15,24],[0,21],[16,13],[27,2],[36,-14],[45,-33]],"grooming":"unknown","length_m":197,"drop_m":29,"maxSlope_deg":19},
+{"id":"1339935647","name":"Nose Dive","difficulty":"advanced","path":[[-50,83],[-15,24]],"grooming":"unknown","length_m":70,"drop_m":13,"maxSlope_deg":19},
+{"id":"1339935648","name":"Bone Yard","difficulty":"advanced","path":[[-136,9],[-89,-17],[-72,-30],[-56,-37],[-27,-44],[38,-57],[55,-58],[79,-53]],"grooming":"unknown","park":true,"length_m":233,"drop_m":37,"maxSlope_deg":15},
+{"id":"1339935649","name":"Bunny Hill","difficulty":"novice","path":[[57,-182],[67,-183],[78,-180],[85,-172],[95,-152],[97,-135],[90,-126]],"grooming":"unknown","length_m":83,"drop_m":6,"maxSlope_deg":13}
+]
+}

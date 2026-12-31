@@ -1,0 +1,259 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "mt-brighton-michigan",
+  "slug": "mt-brighton",
+  "name": "Mt. Brighton",
+  "region": "Livingston County",
+  "state": "Michigan",
+  "country": "US",
+  "website": "https://www.mtbrighton.com/",
+  "center": [
+    42.5395,
+    -83.8092
+  ],
+  "bounds": [
+    -83.84572,
+    42.51249,
+    -83.77268,
+    42.56651
+  ],
+  "timezone": "America/Detroit",
+  "projection": {
+    "origin": [
+      42.5395,
+      -83.8092
+    ],
+    "metersPerDegree": [
+      111084.9,
+      82147.3
+    ]
+  },
+  "radius_m": 3000,
+  "elevation": {
+    "summit_m": 340,
+    "base_m": 285
+  },
+  "stats": {
+    "lifts": 11,
+    "trails": 25,
+    "vertical_m": 55,
+    "trailLength_km": 5.2,
+    "easy": 4,
+    "intermediate": 12,
+    "advanced": 7,
+    "expert": 2,
+    "glades": 0,
+    "lit": 0,
+    "longestRun_m": 424
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "https://www.skicentral.com/mtbrighton.html"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 601,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 1536,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 1
+    }
+  },
+  "areas": [
+    {
+      "name": "Base Lodge",
+      "point": [
+        -194,
+        -142
+      ]
+    },
+    {
+      "name": "Chair 5",
+      "point": [
+        6,
+        254
+      ]
+    },
+    {
+      "name": "Chair 4",
+      "point": [
+        133,
+        -57
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Mt. Brighton",
+      "icon": "peak",
+      "target": [
+        3,
+        5
+      ],
+      "elevation_m": 319,
+      "eye": [
+        -580,
+        465,
+        -1383
+      ],
+      "width_m": 1680
+    },
+    {
+      "name": "Base Lodge",
+      "icon": "camera",
+      "target": [
+        -124,
+        24
+      ],
+      "eye": [
+        -445,
+        520,
+        -1060
+      ],
+      "labels": [
+        "lodge-ornl-15143281",
+        "256916921",
+        "256916922",
+        "256916923",
+        "256916924",
+        "256916925",
+        "1057669058",
+        "1057669059"
+      ],
+      "readout": [
+        -194,
+        -142
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        0,
+        200
+      ],
+      "eye": [
+        1283,
+        900,
+        777
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        4,
+        2
+      ],
+      "eye": [
+        0,
+        2801,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 1820
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        42.53747,
+        -83.80936
+      ],
+      "elevation_m": 340
+    },
+    "base": {
+      "coordinates": [
+        42.5394,
+        -83.80557
+      ],
+      "elevation_m": 285
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/DTX/39,41/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KOZW/observations?limit=240",
+      "label": "NWS DTX and Howell, Livingston County Airport"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Lodge outline from USA Structures, Oak Ridge National Laboratory and FEMA",
+      "url": "https://www.arcgis.com/home/item.html?id=0ec8512ad21e4bb987d7e848d14e7e24",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS · USGS 3DEP, GMTED2010 and SRTM",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "Public domain (USGS)"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS DTX and Howell, Livingston County Airport",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-31T06:23:46.942Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-31T05:35:03Z",
+    "elevation": [
+      "MI_31Co_Livingston_2018 100%"
+    ],
+    "warnings": []
+  },
+  "backcountry": {
+    "available": false,
+    "because": []
+  },
+  "files": {
+    "weather": "weather.json"
+  }
+}

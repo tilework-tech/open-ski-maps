@@ -1,0 +1,31 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Missaukee Mountain",
+  "slug": "missaukee-mountain",
+  "region": "Missaukee County",
+  "state": "Michigan",
+  "country": "US",
+  "website": "https://cityoflakecity.com/missaukee-mountain/",
+  "center": [
+    44.3918,
+    -85.2297
+  ],
+  "nightSkiing": {
+    "available": true,
+    "source": "https://cityoflakecity.com/missaukee-mountain/"
+  },
+  "lifts": {
+    "1187615165": {
+      "archetype": "surface",
+      "surface": "rope",
+      "name": "Rope Tow",
+      "seats": 1
+    },
+    "1187615166": {
+      "archetype": "surface",
+      "surface": "rope",
+      "name": "Rope Tow",
+      "seats": 1
+    }
+  }
+}

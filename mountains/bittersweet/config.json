@@ -1,0 +1,61 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Bittersweet Resort",
+  "slug": "bittersweet",
+  "region": "Allegan County",
+  "state": "Michigan",
+  "country": "US",
+  "website": "https://skibittersweet.com/",
+  "center": [
+    42.4649,
+    -85.761
+  ],
+  "nightSkiing": {
+    "available": true,
+    "source": "https://skibittersweet.com/hours/"
+  },
+  "lifts": {
+    "256914704": {
+      "seats": 4
+    },
+    "256914706": {
+      "name": "Snowflyer Lift",
+      "seats": 4
+    },
+    "256914707": {
+      "seats": 3
+    },
+    "1252352820": {
+      "name": "Buttercup Belt"
+    },
+    "1252352821": {
+      "name": "Blizzard Belt"
+    },
+    "1252352822": {
+      "seats": 3
+    }
+  },
+  "trails": {
+    "1249475101": {
+      "name": "Chickory"
+    },
+    "1249475102": {
+      "name": "Creeping Myrtle"
+    },
+    "1252352828": {
+      "park": true
+    },
+    "1252352829": {
+      "name": "Trillium"
+    },
+    "1252352831": {
+      "name": "Thistle",
+      "park": true
+    }
+  },
+  "lodges": {
+    "lodge-ornl-19683920": {
+      "name": "Base Lodge"
+    }
+  }
+}

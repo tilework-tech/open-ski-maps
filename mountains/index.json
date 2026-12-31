@@ -8680,5 +8680,233 @@
     "night": true,
     "source": "https://www.openstreetmap.org",
     "liveOps": true
+  },
+  {
+    "slug": "mt-holly",
+    "name": "Mt. Holly Ski & Snowboard Resort",
+    "state": "MI",
+    "region": "MI",
+    "center": [
+      -83.5648,
+      42.8291
+    ],
+    "status": "live",
+    "vertical": 282,
+    "trails": 18,
+    "lifts": 12,
+    "glades": false,
+    "backcountry": false,
+    "night": true,
+    "source": "https://skimtholly.com/",
+    "liveOps": false
+  },
+  {
+    "slug": "pine-knob",
+    "name": "Pine Knob Ski & Snowboard Resort",
+    "state": "MI",
+    "region": "MI",
+    "center": [
+      -83.367,
+      42.7439
+    ],
+    "status": "live",
+    "vertical": 256,
+    "trails": 16,
+    "lifts": 12,
+    "glades": false,
+    "backcountry": false,
+    "night": true,
+    "source": "https://skipineknob.com/",
+    "liveOps": false
+  },
+  {
+    "slug": "bittersweet",
+    "name": "Bittersweet Resort",
+    "state": "MI",
+    "region": "MI",
+    "center": [
+      -85.7607,
+      42.465
+    ],
+    "status": "live",
+    "vertical": 315,
+    "trails": 17,
+    "lifts": 10,
+    "glades": false,
+    "backcountry": false,
+    "night": true,
+    "source": "https://skibittersweet.com/",
+    "liveOps": false
+  },
+  {
+    "slug": "alpine-valley-mi",
+    "name": "Alpine Valley Ski Area",
+    "state": "MI",
+    "region": "MI",
+    "center": [
+      -83.5237,
+      42.6542
+    ],
+    "status": "live",
+    "vertical": 246,
+    "trails": 18,
+    "lifts": 8,
+    "glades": false,
+    "backcountry": false,
+    "night": true,
+    "source": "https://skialpinevalley.com/",
+    "liveOps": false
+  },
+  {
+    "slug": "timber-ridge",
+    "name": "Timber Ridge Ski Area",
+    "state": "MI",
+    "region": "MI",
+    "center": [
+      -85.7838,
+      42.3925
+    ],
+    "status": "live",
+    "vertical": 217,
+    "trails": 22,
+    "lifts": 9,
+    "glades": false,
+    "backcountry": false,
+    "night": true,
+    "source": "https://www.timberridgeski.com/",
+    "liveOps": false
+  },
+  {
+    "slug": "cannonsburg",
+    "name": "Cannonsburg Ski Area",
+    "state": "MI",
+    "region": "MI",
+    "center": [
+      -85.5042,
+      43.0515
+    ],
+    "status": "live",
+    "vertical": 210,
+    "trails": 16,
+    "lifts": 8,
+    "glades": false,
+    "backcountry": false,
+    "night": true,
+    "source": "https://cannonsburg.com/",
+    "liveOps": false
+  },
+  {
+    "slug": "mt-brighton",
+    "name": "Mt. Brighton",
+    "state": "MI",
+    "region": "MI",
+    "center": [
+      -83.8092,
+      42.5395
+    ],
+    "status": "live",
+    "vertical": 180,
+    "trails": 25,
+    "lifts": 11,
+    "glades": false,
+    "backcountry": false,
+    "night": true,
+    "source": "https://www.mtbrighton.com/",
+    "liveOps": false
+  },
+  {
+    "slug": "otsego-club",
+    "name": "Otsego Club",
+    "state": "MI",
+    "region": "MI",
+    "center": [
+      -84.6523,
+      45.0373
+    ],
+    "status": "live",
+    "vertical": 315,
+    "trails": 25,
+    "lifts": 5,
+    "glades": true,
+    "backcountry": false,
+    "night": true,
+    "source": "https://otsegoclub.com/",
+    "liveOps": false
+  },
+  {
+    "slug": "the-homestead-mi",
+    "name": "The Homestead",
+    "state": "MI",
+    "region": "MI",
+    "center": [
+      -85.9663,
+      44.9183
+    ],
+    "status": "live",
+    "vertical": 200,
+    "trails": 15,
+    "lifts": 4,
+    "glades": false,
+    "backcountry": false,
+    "night": false,
+    "source": "https://www.thehomesteadresort.com/",
+    "liveOps": false
+  },
+  {
+    "slug": "swiss-valley",
+    "name": "Swiss Valley Ski Area",
+    "state": "MI",
+    "region": "MI",
+    "center": [
+      -85.8249,
+      41.9534
+    ],
+    "status": "live",
+    "vertical": 180,
+    "trails": 13,
+    "lifts": 5,
+    "glades": false,
+    "backcountry": false,
+    "night": true,
+    "source": "https://skiswissvalley.com/",
+    "liveOps": false
+  },
+  {
+    "slug": "snow-snake",
+    "name": "Snow Snake Ski Resort",
+    "state": "MI",
+    "region": "MI",
+    "center": [
+      -84.7827,
+      43.9587
+    ],
+    "status": "live",
+    "vertical": 164,
+    "trails": 10,
+    "lifts": 3,
+    "glades": false,
+    "backcountry": false,
+    "night": true,
+    "source": "https://snowsnake.net/",
+    "liveOps": false
+  },
+  {
+    "slug": "missaukee-mountain",
+    "name": "Missaukee Mountain",
+    "state": "MI",
+    "region": "MI",
+    "center": [
+      -85.2299,
+      44.3917
+    ],
+    "status": "live",
+    "vertical": 200,
+    "trails": 4,
+    "lifts": 2,
+    "glades": false,
+    "backcountry": false,
+    "night": true,
+    "source": "https://cityoflakecity.com/missaukee-mountain/",
+    "liveOps": false
   }
 ]

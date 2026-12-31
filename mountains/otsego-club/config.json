@@ -1,0 +1,46 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Otsego Club",
+  "slug": "otsego-club",
+  "region": "Otsego County",
+  "state": "Michigan",
+  "country": "US",
+  "website": "https://otsegoclub.com/",
+  "center": [
+    45.0375,
+    -84.6518
+  ],
+  "lifts": {
+    "256983006": {
+      "seats": 2
+    },
+    "256983007": {
+      "seats": 4
+    },
+    "256983008": {
+      "seats": 2
+    },
+    "256983009": {
+      "seats": 2
+    },
+    "256983010": {
+      "seats": 3
+    }
+  },
+  "trails": {
+    "1179534032": {
+      "glade": true
+    },
+    "1179534041": {
+      "glade": true
+    },
+    "1179534051": {
+      "glade": true
+    }
+  },
+  "lodges": {
+    "1002130497": {
+      "name": "Otsego Club"
+    }
+  }
+}

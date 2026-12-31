@@ -1,0 +1,19 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Pine Knob Ski & Snowboard Resort",
+  "slug": "pine-knob",
+  "region": "Oakland County",
+  "state": "Michigan",
+  "country": "US",
+  "website": "https://skipineknob.com/",
+  "center": [
+    42.745,
+    -83.3661
+  ],
+  "lifts": {
+    "256918879": {
+      "name": "Rope 5",
+      "seats": 1
+    }
+  }
+}

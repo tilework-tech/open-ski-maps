@@ -1,0 +1,9 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"256921837","name":"Triple","archetype":"triple","seats":3,"path":[[79,-53],[44,-44],[30,-41],[21,-39],[-5,-32],[-48,-22],[-114,-5],[-164,7],[-175,10],[-207,17]],"rise_m":49,"minutes":2.4},
+{"id":"256921838","name":"Rope Tow","archetype":"surface","seats":1,"path":[[107,-17],[-12,93]],"surface":"rope","rise_m":34,"minutes":1.2,"estimated":true},
+{"id":"1092214093","name":"Magic Carpet","archetype":"carpet","seats":1,"path":[[90,-126],[57,-182]],"rise_m":6,"minutes":1.5,"estimated":true}
+]
+}

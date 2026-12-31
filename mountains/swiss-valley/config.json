@@ -1,0 +1,32 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Swiss Valley Ski Area",
+  "slug": "swiss-valley",
+  "region": "Cass County",
+  "state": "Michigan",
+  "country": "US",
+  "website": "https://skiswissvalley.com/",
+  "center": [
+    41.953,
+    -85.825
+  ],
+  "nightSkiing": {
+    "available": true,
+    "source": "https://skiswissvalley.com/hours/"
+  },
+  "trails": {
+    "1339869133": {
+      "name": "Sandy's Dandy"
+    },
+    "1339869141": {
+      "park": true
+    },
+    "1455862759": {
+      "park": true
+    },
+    "1468520922": {
+      "difficulty": null,
+      "park": true
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Snow Snake Ski Resort",
+  "slug": "snow-snake",
+  "region": "Clare County",
+  "state": "Michigan",
+  "country": "US",
+  "website": "https://snowsnake.net/",
+  "center": [
+    43.9588,
+    -84.7827
+  ],
+  "nightSkiing": {
+    "available": true,
+    "source": "https://snowsnake.net/ski-board-rates-hours/"
+  },
+  "lifts": {
+    "256921838": {
+      "name": "Rope Tow"
+    },
+    "256921839": null,
+    "256921840": null,
+    "1092214093": {
+      "name": "Magic Carpet"
+    }
+  },
+  "trails": {
+    "1339935648": {
+      "name": "Bone Yard",
+      "park": true
+    }
+  },
+  "lodges": {
+    "1287841430": {
+      "name": "Lodge"
+    }
+  }
+}

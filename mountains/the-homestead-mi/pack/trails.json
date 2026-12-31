@@ -1,0 +1,22 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"1339938731","name":"Lamb's Quarters","difficulty":"novice","path":[[201,226],[196,231],[190,234],[182,235],[173,235],[166,234],[161,232],[159,228]],"grooming":"unknown","length_m":48,"drop_m":3,"maxSlope_deg":8},
+{"id":"1339938732","name":"Sweet Cicely","difficulty":"easy","path":[[4,-8],[4,-16],[8,-22],[14,-25],[19,-28],[37,-27],[63,-22],[80,-12],[103,15],[118,42],[126,70],[130,90],[131,123],[134,169],[133,206],[127,215],[121,219]],"grooming":"unknown","length_m":345,"drop_m":39,"maxSlope_deg":16},
+{"id":"1339938733","name":"Sarsaparilla","difficulty":"intermediate","path":[[14,-25],[25,-18],[36,-8],[44,4],[51,21],[53,35],[53,48],[55,58],[64,68],[76,75],[85,83],[90,97],[95,106],[113,133],[125,154],[134,169]],"grooming":"unknown","length_m":241,"drop_m":34,"maxSlope_deg":20},
+{"id":"1339938734","name":"White Trillium","difficulty":"intermediate","path":[[-132,78],[-129,77],[-124,76],[-114,68],[-111,61],[-110,46],[-108,14],[-108,-30],[-126,-90],[-134,-115],[-140,-133],[-152,-151],[-174,-161],[-196,-167],[-199,-168],[-207,-170]],"grooming":"unknown","length_m":316,"drop_m":61,"maxSlope_deg":25},
+{"id":"1339938735","name":"Yellow Rocket","difficulty":"advanced","path":[[-129,77],[-191,-139],[-199,-168]],"grooming":"unknown","length_m":262,"drop_m":61,"maxSlope_deg":25},
+{"id":"1339938736","name":"Forget-Me-Not","difficulty":"intermediate","path":[[-114,68],[-97,57],[-79,41],[-67,27],[-58,12],[-52,-12],[-52,-29],[-57,-49],[-65,-61],[-76,-71]],"grooming":"unknown","length_m":177,"drop_m":41,"maxSlope_deg":19},
+{"id":"1339938737","name":"Star Thistle","difficulty":"intermediate","path":[[-76,-71],[-96,-85],[-114,-99],[-134,-115]],"grooming":"unknown","length_m":73,"drop_m":9,"maxSlope_deg":13},
+{"id":"1339938738","name":"Wild Grape","difficulty":"advanced","path":[[-132,78],[-126,91],[-114,102],[-91,112],[-58,118],[-11,120],[17,120],[28,121]],"grooming":"unknown","length_m":182,"drop_m":44,"maxSlope_deg":28},
+{"id":"1339938739","name":"Stinking Benjamin","difficulty":"intermediate","path":[[-97,57],[-77,59],[-53,61],[-41,64],[-25,72],[6,101],[13,107],[28,121],[56,148],[74,173],[105,212],[113,217],[121,219]],"grooming":"unknown","length_m":291,"drop_m":50,"maxSlope_deg":25},
+{"id":"1339938740","name":"Purple Clover","difficulty":"intermediate","path":[[-67,27],[-58,18],[-50,14],[-39,12],[-24,16],[-17,22],[-13,28],[-7,36],[0,53],[10,93],[13,107]],"grooming":"unknown","length_m":153,"drop_m":26,"maxSlope_deg":21},
+{"id":"1339938741","name":"Purple Clover","difficulty":"intermediate","path":[[4,-8],[-5,-10],[-11,-7],[-15,1],[-15,14],[-13,28]],"grooming":"unknown","length_m":53,"drop_m":9,"maxSlope_deg":21},
+{"id":"1339938742","name":"Bunch Berry","difficulty":"intermediate","path":[[10,-59],[12,-64],[12,-72],[11,-82],[3,-92],[-6,-98],[-15,-107],[-21,-113],[-28,-126],[-50,-160],[-62,-177],[-74,-192],[-85,-200],[-89,-201],[-98,-203],[-126,-195],[-136,-188],[-143,-172]],"grooming":"unknown","park":true,"length_m":255,"drop_m":44,"maxSlope_deg":22},
+{"id":"1339938743","name":"Pearly Everlasting","difficulty":"easy","path":[[10,-59],[19,-67],[29,-86],[35,-108],[42,-143],[42,-169],[41,-205],[38,-216],[34,-224],[26,-230],[18,-232],[2,-227],[-11,-220],[-23,-217],[-41,-216],[-58,-211],[-89,-201]],"grooming":"unknown","length_m":308,"drop_m":39,"maxSlope_deg":26},
+{"id":"1339938744","name":"Spring Beauty","difficulty":"intermediate","path":[[35,-108],[23,-125],[9,-154],[0,-174],[-11,-188],[-24,-203],[-31,-209],[-41,-216]],"grooming":"unknown","length_m":137,"drop_m":27,"maxSlope_deg":22},
+{"id":"1339938746","name":"White Trillium","difficulty":null,"path":[[-152,-151],[-152,-157],[-151,-164],[-148,-168],[-143,-172]],"grooming":"unknown","length_m":25,"drop_m":1,"maxSlope_deg":7},
+{"id":"1339938745","name":"Goat's Beard","difficulty":"advanced","path":[[1,-53],[-50,-90],[-97,-127],[-136,-161],[-146,-153],[-125,-139],[-120,-116],[-87,-90],[-71,-78],[-59,-69],[-32,-63],[-18,-54],[-3,-48],[1,-53]],"area":true}
+]
+}

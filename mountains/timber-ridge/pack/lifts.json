@@ -1,0 +1,15 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"256914238","name":"Rope Tow","archetype":"surface","seats":1,"path":[[194,201],[-21,255]],"surface":"rope","rise_m":39,"minutes":1.6,"estimated":true},
+{"id":"256914239","name":"Rope Tow","archetype":"surface","seats":1,"path":[[188,159],[78,203]],"surface":"rope","rise_m":17,"minutes":0.9,"estimated":true},
+{"id":"256914240","name":"Rope Tow","archetype":"surface","seats":1,"path":[[177,243],[45,286]],"surface":"rope","rise_m":18,"minutes":1,"estimated":true},
+{"id":"256914241","name":"Double Chair 1","archetype":"double","seats":2,"path":[[208,77],[166,97],[85,134],[-7,177],[-48,196]],"rise_m":61,"minutes":2.1,"estimated":true},
+{"id":"256914242","name":"Double Chair 2","archetype":"double","seats":2,"path":[[201,63],[165,81],[118,104],[61,132],[50,138],[-8,167],[-35,180]],"rise_m":62,"minutes":2,"estimated":true},
+{"id":"256914243","name":"Triple Chair","archetype":"triple","seats":3,"path":[[181,-24],[153,-10],[111,10],[79,25],[18,54],[-23,74],[-64,94],[-111,116],[-173,146],[-189,153]],"rise_m":63,"minutes":3,"estimated":true},
+{"id":"256914244","name":"Conveyor","archetype":"carpet","seats":1,"path":[[242,-61],[103,-65]],"rise_m":9,"minutes":3.3,"estimated":true},
+{"id":"256914245","name":"Rope Tow","archetype":"surface","seats":1,"path":[[139,-134],[-15,-93]],"surface":"rope","rise_m":16,"minutes":1.2,"estimated":true},
+{"id":"256914246","name":"Quad Chair","archetype":"quad","seats":4,"path":[[-64,-288],[-82,-261],[-100,-234],[-119,-205],[-142,-172],[-164,-138],[-222,-53],[-244,-19]],"rise_m":50,"minutes":2.4,"estimated":true}
+]
+}
